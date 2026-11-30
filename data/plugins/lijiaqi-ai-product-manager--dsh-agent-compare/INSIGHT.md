@@ -1,18 +1,18 @@
-# AgentCompare
+# 鲸挑细选 · Agent Compare
 
 [返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)
 
-源码版本：[29e6ab8](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/tree/29e6ab84e7c9cd1c070b2a5f5fa4ab0ff42109e1)
+源码版本：[83706cc](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/tree/83706cc744d8e80ceea5ac45b49e2ed0b0444fff)
 
 <!-- BEGIN META -->
-[![GitHub ★ 425](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=425&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare) [![npm 30d 96,195](https://img.shields.io/static/v1?label=npm+30d&message=96%2C195&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-agent-compare) [![最新发布 2026-11-10](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-10&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-agent-compare)
+[![GitHub ★ 551](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=551&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare) [![npm 30d 378,029](https://img.shields.io/static/v1?label=npm+30d&message=378%2C029&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-agent-compare) [![最新发布 2026-11-26](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-26&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-agent-compare)
 <!-- END META -->
 
-> **功能**：在 DSH 主对话内生成并比较 2–4 版回答、文件或网页，选择后审查采用。
+> **功能**：在 DSH 对话中并行生成两至四个候选，比较回答、文件或预览页面，并检查采用结果。
 
-> **亮点**：把 2–4 个候选生成、共同验收、盲看/公开视图、运行 trace 与预览接入 DSH 对话，形成可比较的交付流程；这提供过程可见性，尚无证据表明候选质量或决策结果优于单版。[Q01](#research-q01) [Q02](#research-q02)
+> **亮点**：[Q01](#research-q01)、[Q02](#research-q02) 显示插件把候选生成、同一验收、追踪和体验带进主对话。[Q03](#research-q03) 的按路径保护及采用预检提供明确的人机交接。
 
-> **主要限制**：工作区和依赖副本只隔离文件，不约束脚本的系统权限；pre-adopt 日志记录文件恢复点，外部副作用需另行隔离。[Q02](#research-q02) [Q03](#research-q03)
+> **主要限制**：[Q02](#research-q02) 的项目副本与 UI 无法单独承担权限隔离。[Q03](#research-q03) 的文件撤销也无法恢复脚本外部状态，必须确认预览与进程终止。
 
 **本文目录**
 
@@ -26,10 +26,11 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 比较流程面向什么任务，当前版本增加了哪些可见能力？](#detail-section-11)
-  - [Q02 · 候选执行、预览和追踪如何工作，依赖与隔离边界是什么？](#detail-section-12)
-  - [Q03 · 采用与恢复如何处理目标变化及工程风险？](#detail-section-13)
-  - [Q04 · 如何衡量增量价值、成本及采用条件？](#detail-section-14)
+  - [Q01 · 什么任务值得多候选，哪些输入让比较具有可比性？](#detail-section-11)
+  - [Q02 · 候选、预览及文本验收实际依赖哪些边界？](#detail-section-12)
+  - [Q03 · 选中后的采用和撤销怎样保护用户编辑？](#detail-section-13)
+  - [Q04 · 什么时候值得试用，如何计算一个合格方案的成本？](#detail-section-14)
+  - [Q05 · 共同验收与留痕能否降低选择错误？](#detail-section-15)
 
 <a id="detail-section-1"></a>
 
@@ -39,69 +40,74 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：面向需要比较方案、文件或页面结果的 DSH 用户。相比手动开多个会话，它把候选运行、共同验收、盲看/公开视图、追踪和采用检查整合到对话入口；集成不等于比较结果更优。当前提交的 trace 与候选 UI 增强了过程可见性，但提示或模型变化仍影响归因，盲看也无法消除文本泄露。
+> **用途**：适合需要比较几份都可能成立的答案、文件或页面方案，且能为同一任务设定共同验收的 DSH 用户。
 
-基线为手工完成相同任务或旧研究固定版本；没有同条件效果测量。
+手工开多个会话和副本能独立完成比较，但会增加同步输入、运行状态和验收证据的负担；普通单解修复不需要这套流程。
 
 <a id="detail-section-3"></a>
 
 ### 1.2 能力、流程与成本
 
-**能力**
+#### 能力
 
-| 能力 | 用途 | 边界 |
-| --- | --- | --- |
-| 候选编排 | 独立生成和共同验收 | 需要模型和宿主支持 |
-| 盲选与公开比较 | 查看与选择内容 | 可见结果可能暴露来源线索 |
-| 导出和采用 | 保存选中结果 | 目标漂移需复核，原地采用有条件 |
+| 能力 | 主要用途 | 使用条件与边界 |
+|---|---|---|
+| 候选生成 | 执行二至四份候选 | 需宿主、模型与项目进程边界 |
+| 盲看或公开比较 | 核对任务结果和过程 | 内容仍可能透露身份 |
+| 预检及采用 | 将候选写入已确认目标 | 文件保护无法撤回外部影响 |
 
-**流程与依赖**
+#### 启动与依赖
 
-| 依赖 | 用途 | 边界 |
-| --- | --- | --- |
-| Node 与 DSH | 加载候选和预览 | 以固定包声明为门槛，实际宿主另测 |
-| 项目运行工具 | 安装、验收与预览 | 普通文件可走内容比较，非运行验收 |
-| 模型路线 | 生成两至四份候选 | 分别计费和等待 |
+| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
+|---|---|---|---|
+| Node 与支持 tools、agents、Web 客户端的 DSH | 必需 | 组织候选及呈现状态 | 入口及界面可能不可用 |
+| 宿主项目进程边界 | 必需 | 准备候选执行 | 启动拒绝 |
+| 项目工具链与模型路线 | 按任务 | 生成、运行和验收 | 对应候选失败或只能比较内容 |
 
-| 阶段 | 操作 | 异常 |
-| --- | --- | --- |
-| 首次 | 普通非 Git 隔离目录用两版无敏感文件任务 | 先核查工作目录权限 |
-| 持续 | 对照共同验收后挑选并导出 | 保存失败时检查保留的部分输出 |
-| 退出 | 取消并查残留预览和临时副本 | 撤销冲突保留后编辑文件 |
+#### 启动步骤
 
-**效果与成本**
+| 步骤 | 执行者与动作 | 成功判据或失败处理 |
+|---|---|---|
+| 定义任务 | 用户固定输入、候选数及验收 | 可检查的共同判据 |
+| 比较 | 宿主运行，用户检查状态与结果 | 核对实际进程和候选 |
+| 采用 | 用户在确认目标后选用 | 检查文件和退出结果 |
 
-| 成本 | 单位 | 边界 |
-| --- | --- | --- |
-| 模型与运行 | 每个合格结果所有候选的 token 和生成／构建时长 | 不能只计胜出一版 |
-| 人工 | 比较、检查、修订与恢复时间 | 未实测 |
+#### 成本
 
-| 效果 | 判据 | 限制 |
-| --- | --- | --- |
-| 比较可追溯 | 同需求验收且可查看选择理由 | 不证明模型排名 |
-| 写回有边界 | 重叠拒绝与撤销保留后编辑 | 目标宿主与外部副作用待查 |
+| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
+|---|---|---|---|
+| 首次 | 安装、依赖及副本空间 | 设置隔离和验收 | 未量化 |
+| 持续 | 全部候选的模型、运行和预览 | 检查并选择 | 每个合格交付的实际成本未知 |
+| 恢复 | 保留副本及重试资源 | 复核文件与进程 | 外部状态需独立处理 |
 
-> **思考**：工作区和依赖副本只隔离文件，不约束脚本的系统权限；pre-adopt 日志记录文件恢复点，外部副作用需另行隔离。[Q02](#research-q02) [Q03](#research-q03)
+#### 效果
+
+| 效果项 | 当前证据支持 | 尚不能确定 |
+|---|---|---|
+| 候选可比性 | 固定输入及共同验收 | 质量提升及用户名义盲看效果 |
+| 采用控制 | 校验目标和文件，保护后编辑 | 全部运行环境中的实际回退效果 |
+
+> **思考**：[Q02](#research-q02) 的项目副本与 UI 无法单独承担权限隔离。[Q03](#research-q03) 的文件撤销也无法恢复脚本外部状态，必须确认预览与进程终止。
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：把 2–4 个候选生成、共同验收、盲看/公开视图、运行 trace 与预览接入 DSH 对话，形成可比较的交付流程；这提供过程可见性，尚无证据表明候选质量或决策结果优于单版。[Q01](#research-q01) [Q02](#research-q02)
+> **亮点**：[Q01](#research-q01)、[Q02](#research-q02) 显示插件把候选生成、同一验收、追踪和体验带进主对话。[Q03](#research-q03) 的按路径保护及采用预检提供明确的人机交接。
 
-采用先计算预期树，按路径撤销以保留后编辑，值得复用。外部执行副作用与候选盲选仍需独立验证。
+[Q01](#research-q01) 的内容与角色摘要及 [Q03](#research-q03) 的条件写回可复用，[Q02](#research-q02) 仍需进程隔离和退出接线。
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-工作区和依赖副本只隔离文件，不约束脚本的系统权限；pre-adopt 日志记录文件恢复点，外部副作用需另行隔离。[Q02](#research-q02) [Q03](#research-q03)
+[Q02](#research-q02) 的项目副本与 UI 无法单独承担权限隔离。[Q03](#research-q03) 的文件撤销也无法恢复脚本外部状态，必须确认预览与进程终止。
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-仅适合需要比较候选交付且能隔离项目环境的 DSH 用户。先在无敏感数据临时项目跑两版，检查候选权限、trace、预览关闭和最终文件，再决定扩大；若出现越界网络/文件副作用、预览未退出或单个合格结果的总成本高于单版，即停止并回到人工比较。[Q02](#research-q02) [Q04](#research-q04)
+[Q04](#research-q04) 建议在独立项目先试两个候选。核对共同验收、实际目标和进程停止；条件不成立时停用并手工比较。
 
 <a id="detail-section-7"></a>
 
@@ -109,18 +115,18 @@
 
 **核查状态**：已检查源码。
 
-固定提交源码支持接线与关键机制；真实宿主、外部服务、用户效果及实际成本均未在本轮验证。
+固定源码支持候选、上下文绑定、可见文本检查与采用保护机制。宿主效果、质量、耗时与费用没有本次执行证据。
 
-- 已检查：作者 README、包清单、源码路径 README.md、lib/host/index.js、lib/core/trace.js、lib/core/deps-warm.js、lib/core/preview.js、lib/host/trace.js、lib/core/orchestrator.js 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 src/host/index.ts、src/host/conversation-context.ts、src/core/orchestrator.ts、src/core/checks.ts、src/host/action-access.ts、CHANGELOG.md 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：读取本轮固定组件源码、既有目录统计及上一版本研究；未安装或运行插件，未执行宿主、浏览器、外部服务或真实用户验证。
-- 下一步：在目标宿主隔离环境按 [Q04](#research-q04) 逐项执行小规模任务，记录失败、质量、人工时间与资源成本；任一停止条件触发则回滚。
+- 边界：核对固定源码、根包及发布声明、上一研究与 Git 树路径差异。未运行插件、候选、宿主或浏览器。
+- 下一步：在无敏感数据的独立目录固定宿主与模型，比较同一任务的单版和双版，检查实际验收、文件变化及进程退出。
 
 **分析版本**
 
 - **仓库**：[lijiaqi-AI-Product-Manager/dsh-agent-compare](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare)
-- **版本号**：3.1.0（[固定提交 29e6ab8](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/tree/29e6ab84e7c9cd1c070b2a5f5fa4ab0ff42109e1)）
-- **版本日期**：2026-11-16（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：3.4.1（[固定提交 83706cc](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/tree/83706cc744d8e80ceea5ac45b49e2ed0b0444fff)）
+- **版本日期**：2026-11-30（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -128,9 +134,9 @@
 
 <a id="innovation"></a>
 
-待验证假设：在需要探索方案的真实任务中，同时生成多个候选并保留运行轨迹，可减少从首个方案到合格结果的总时间，并让采用选择更可追溯。用无敏感数据临时项目比较两候选与单候选，按合格结果质量、总耗时、模型/运行成本及人工审查量计；若质量无提升或总成本更高则推翻。[Q04](#research-q04)
+[Q05](#research-q05) 提出相同验收加全过程状态可能减少误采用，按任务质量、全部候选及人工投入比较，尚未验证。
 
-在目标宿主隔离环境按 [Q04](#research-q04) 逐项执行小规模任务，记录失败、质量、人工时间与资源成本；任一停止条件触发则回滚。
+在无敏感数据的独立目录固定宿主与模型，比较同一任务的单版和双版，检查实际验收、文件变化及进程退出。
 
 <a id="detail-section-9"></a>
 
@@ -143,1063 +149,604 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 33 | 3800 | — | — | 75877 |
+| .md | source | 34 | 5658 | — | — | 103014 |
 | .tsx | example | 2 | 29 | 27 | 0 | — |
 | .ts | example | 2 | 24 | 22 | 0 | — |
-| .js | source | 48 | 9202 | 8332 | 895 | — |
+| .js | source | 49 | 9679 | 8793 | 912 | — |
 | .cjs | source | 4 | 723 | 687 | 38 | — |
-| .mjs | source | 21 | 3090 | 2877 | 143 | — |
-| .tsx | source | 10 | 2527 | 2247 | 227 | — |
-| .ts | source | 56 | 10731 | 8940 | 1234 | — |
+| .mjs | source | 25 | 3994 | 3734 | 155 | — |
+| .tsx | source | 11 | 2935 | 2632 | 233 | — |
+| .ts | source | 62 | 11240 | 9443 | 1224 | — |
 | .cts | source | 3 | 544 | 487 | 37 | — |
-| .ts | test | 66 | 7330 | 6749 | 173 | — |
-| .mjs | test | 3 | 130 | 124 | 2 | — |
+| .ts | test | 66 | 7654 | 7049 | 179 | — |
+| .mjs | test | 3 | 193 | 185 | 8 | — |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 0](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=0&color=737b86&logo=github)](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 88](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=88&color=737b86&logo=github)](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/issues?q=is%3Aissue+created%3A2026-10-17T02%3A08%3A04.910Z..2026-11-16T02%3A08%3A04.910Z) [![近30天关闭 88](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=88&color=737b86&logo=github)](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-10-17T02%3A08%3A04.910Z..2026-11-16T02%3A08%3A04.910Z)
+[![Issue 未关闭 0](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=0&color=737b86&logo=github)](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 109](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=109&color=737b86&logo=github)](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/issues?q=is%3Aissue+created%3A2026-10-31T07%3A40%3A10.738Z..2026-11-30T07%3A40%3A10.738Z) [![近30天关闭 109](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=109&color=737b86&logo=github)](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-10-31T07%3A40%3A10.738Z..2026-11-30T07%3A40%3A10.738Z)
 
 
 
-统计日期：2026-11-16。
+统计日期：2026-11-30。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：固定提交的 DSH 集成如何把多候选比较与可控采用连起来，新增过程可见性是否足以改善真实决策？
+**插件研究总目标**：需要对照多份候选的 DSH 用户，怎样判断运行口径、盲看和采用回执能否支持一次可靠选择？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 比较流程面向什么任务，当前版本增加了哪些可见能力？
+### Q01 · 什么任务值得多候选，哪些输入让比较具有可比性？
 
-**研究主题**：场景与需求、贡献与相对优势
+**研究主题**：场景与需求、功能与机制、贡献与相对优势
 
 #### 完整回答
 
-面向需要比较方案、文件或页面结果的 DSH 用户。相比手动开多个会话，它把候选运行、共同验收、盲看/公开视图、追踪和采用检查整合到对话入口；集成不等于比较结果更优。当前提交的 trace 与候选 UI 增强了过程可见性，但提示或模型变化仍影响归因，盲看也无法消除文本泄露。
+适用于需求存在几种合理表达、页面布局或输出内容的用户。一种合格结果须满足共同验收，并可解释为什么选择它。宿主工具接受任务、候选数量及比较模式，交给编排器，随后可读取异步状态；子 Agent 不能再次发起比较。手工开两个对话也能做同一任务，但要自行保存提示、进程与共同验收。
+
+手动选择对话上下文时，内容和角色绑定到消息摘要。用户提供摘要而历史已不匹配，程序要求重选；不提供摘要的选取只核对标识是否还存在。关掉上下文会返回无内容。相同上下文减少比较起点差异，同模型不同风格与跨模型比较仍是不同实验，不能从选择直接推出模型排名。
 
 #### 证据与依据
 
-**依据 1 · 作者声明**：[README.md:27-43](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/blob/29e6ab84e7c9cd1c070b2a5f5fa4ab0ff42109e1/README.md#L27-L43)
+**依据 1 · 源码核查**：[src/host/index.ts:487-510](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/blob/83706cc744d8e80ceea5ac45b49e2ed0b0444fff/src/host/index.ts#L487-L510)
 
-作者描述 2–4 个回答、文件或网页候选及选择步骤。
+启动工具、限额选择、委派拒绝及共享上下文入口。
 
 <details>
-<summary>查看原文（17行）</summary>
+<summary>查看原文（24行）</summary>
 
 ```text
-> **本页对应 3.1.0；npm 已发布版本见上方徽章。** DSH 桌面端与 Web 端，中英双语。在主对话内比较 2–4 版回答、文件或网页；每版的思考和工具调用都能展开查看，回复与成品同等显示。
-
-<a id="demo"></a>
-
-## 看一场完整的大肥鱼赛马
-
-[![固定候选流程示例：各版工作时每版一只随进度注水的 DeepSeek 蓝鲸、实时展开过程，4 版番茄钟页面同时运行，专注 C 时回复与页面并排，选择 C 并点选理由](https://raw.githubusercontent.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/main/docs/media/comparison-preview.gif)](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/blob/main/docs/media/comparison-workflow.mp4)
-
-四条大肥鱼、四版番茄钟：在真实 DSH 宿主里录制的固定候选演示（3.1.0 发布候选源码，中文界面）：
-- 在普通文件夹里让 4 版各写一个番茄钟页面，比较卡片有两颗彗星绕边框奔跑；
-- 各版工作时打开大窗口：每版一只 DeepSeek 蓝鲸随进度注水，头上冒出想法，下方实时滚动最新的步骤；戳一下会回话；展开「过程」，看到思考和写文件；
-- 回复先于页面出现，随后 4 个实时页面都能直接操作；
-- 排除两版，专注 C：回复在左、页面在右；选择后揭晓每版的风格；
-- 点选两个理由（布局、更简洁），主对话的下一条请求会带上它们；保存到新文件夹后，继续主对话。
-
-视频剪去了等待，保留的部分按原速播放，本地路径已隐藏。
-
+  ctx.effect(() => ctx.tools.register(defineTool({
+    name: 'agent_compare_start',
+    description:
+      'Build two to four independent versions of one task (a UI, a page, files or an answer) in isolated copies, run and serve each, and run the same bound checks on each. ' +
+      'Use it when the user asks to compare versions or styles, or wants to try several approaches before choosing; do not use it for bug fixes or refactors with a single right answer. ' +
+      'Returns immediately after admission with a runId; generation, verification and previews continue in the conversation A|B card while the main conversation remains available. The saved number of versions, styles, blind or open comparison, models and time budget are reused unless explicitly overridden. The user then tries every version, picks one, and reviews adoption. Use agent_compare_status for progress; do not start another comparison to poll. In a blind comparison, never claim which style or model produced which version before the user has chosen.',
+    parameters: {
+      task: { type: 'string', required: true, description: 'The complete task, as the user stated it, plus every requirement and constraint. Every version receives exactly this text.' },
+      time_limit_minutes: { type: 'number', description: 'Optional per-version generation budget, 5 to 120 minutes; defaults to the saved conversation setting.' },
+      mode: { type: 'string', enum: ['same-model', 'cross-model'], description: 'Optional override; defaults to the saved comparison mode. Same-model gives each version a saved style; cross-model uses the saved model for each version.' },
+      versions: { type: 'number', description: 'Optional number of versions, 2 to 4; defaults to the saved setting. More versions use more model usage.' },
+    },
+    output: {
+      schema: { type: 'json' },
+      render: (_args: unknown, value: unknown) => [{ type: 'text', text: JSON.stringify(value, null, 2) }],
+    },
+    async execute(args: StartToolArgs, exec: ToolExec) {
+      if (exec.agent === undefined) throw new Error('agent_compare_start must be called by an agent')
+      if (isDelegated(exec.agent)) return { error: 'A delegated or candidate agent cannot start another comparison.' }
+      return startToolComparison(args, { ...exec, agent: exec.agent }, {
+        preferences: sessionId => preferences.load(sessionId), currentRoute, repoFor,
+        start: input => comparer.start(input),
+        // A tool call has no ticked messages; a saved manual selection falls back to the recent exchanges.
+        conversationContext: async (agent, saved) => buildConversationContext(agent.session.snapshotEvents(0), contextRequestOf(saved), await pendingNotes(agent.session)),
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[lib/host/index.js:451-489](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/blob/29e6ab84e7c9cd1c070b2a5f5fa4ab0ff42109e1/lib/host/index.js#L451-L489)
+**依据 2 · 源码核查**：[src/host/conversation-context.ts:65-73](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/blob/83706cc744d8e80ceea5ac45b49e2ed0b0444fff/src/host/conversation-context.ts#L65-L73)
 
-宿主实际注册比较工具。
-
-<details>
-<summary>查看原文（39行）</summary>
+摘要包含完整文本及角色。
 
 ```text
-    ctx.effect(() => ctx.tools.register(defineTool({
-        name: 'agent_compare_start',
-        description: 'Build two to four independent versions of one task (a UI, a page, files or an answer) in isolated copies, run and serve each, and run the same bound checks on each. ' +
-            'Use it when the user asks to compare versions or styles, or wants to try several approaches before choosing; do not use it for bug fixes or refactors with a single right answer. ' +
-            'Returns immediately after admission with a runId; generation, verification and previews continue in the conversation A|B card while the main conversation remains available. The saved number of versions, styles, blind or open comparison, models and time budget are reused unless explicitly overridden. The user then tries every version, picks one, and reviews adoption. Use agent_compare_status for progress; do not start another comparison to poll. In a blind comparison, never claim which style or model produced which version before the user has chosen.',
-        parameters: {
-            task: { type: 'string', required: true, description: 'The complete task, as the user stated it, plus every requirement and constraint. Every version receives exactly this text.' },
-            time_limit_minutes: { type: 'number', description: 'Optional per-version generation budget, 5 to 120 minutes; defaults to the saved conversation setting.' },
-            mode: { type: 'string', enum: ['same-model', 'cross-model'], description: 'Optional override; defaults to the saved comparison mode. Same-model gives each version a saved style; cross-model uses the saved model for each version.' },
-            versions: { type: 'number', description: 'Optional number of versions, 2 to 4; defaults to the saved setting. More versions use more model usage.' },
-        },
-        output: {
-            schema: { type: 'json' },
-            render: (_args, value) => [{ type: 'text', text: JSON.stringify(value, null, 2) }],
-        },
-        async execute(args, exec) {
-            if (exec.agent === undefined)
-                throw new Error('agent_compare_start must be called by an agent');
-            if (isDelegated(exec.agent))
-                return { error: 'A delegated or candidate agent cannot start another comparison.' };
-            return startToolComparison(args, { ...exec, agent: exec.agent }, {
-                preferences: sessionId => preferences.load(sessionId), currentRoute, repoFor,
-                start: input => comparer.start(input),
-                // A tool call has no ticked messages; a saved manual selection falls back to the recent exchanges.
-                conversationContext: async (agent, saved) => buildConversationContext(agent.session.snapshotEvents(0), contextRequestOf(saved), await pendingNotes(agent.session)),
-            });
-        },
-    })), 'agent-compare: agent_compare_start tool');
-    ctx.effect(() => ctx.tools.register(defineTool({
-        name: 'agent_compare_status',
-        description: 'Report the state of an AgentCompare run (or the latest one for this main conversation): candidate stages, checks, adoption eligibility, the user\'s choice and adoption result. Reconcile interruption and owned previews when a previous host has exited. In a blind comparison, style and model names appear only after the user chose; an open comparison shows them throughout.',
-        parameters: { run_id: { type: 'string', description: 'Run id; omit for the latest run of this conversation.' } },
-        output: { schema: { type: 'json' }, render: (_a, v) => [{ type: 'text', text: JSON.stringify(v, null, 2) }] },
-        async execute(args, exec) {
-            const status = await readComparisonStatus(comparer, exec.agent, args.run_id, exec.signal);
-            return 'error' in status ? status : { ...brief(status.record), control: status.control };
-        },
-    })), 'agent-compare: agent_compare_status tool');
-    ctx.inject(['commands'], (sub) => {
+
+function entryDigest(entry: ContextEntry): string {
+  return createHash('sha256').update(entry.role).update('\0').update(entry.text).digest('hex')
+}
+
+/** The digest identifies the complete message even when just its opening fits in the picker. */
+export function listedEntries(events: readonly ContextSourceEvent[]): Array<ContextEntry & { chars: number; digest: string }> {
+  return conversationEntries(events).slice(-LISTED_ENTRIES).map(entry => ({
+    ...entry, chars: entry.text.length, digest: entryDigest(entry),
 ```
 
-</details>
+**依据 3 · 源码核查**：[src/host/conversation-context.ts:97-106](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/blob/83706cc744d8e80ceea5ac45b49e2ed0b0444fff/src/host/conversation-context.ts#L97-L106)
 
-**依据 3 · 源码核查**：[lib/core/trace.js:66-75](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/blob/29e6ab84e7c9cd1c070b2a5f5fa4ab0ff42109e1/lib/core/trace.js#L66-L75)
-
-traceView 支持摘要及盲选遮罩。
+关闭和选择不一致的实际分支。
 
 <details>
 <summary>查看原文（10行）</summary>
 
 ```text
- * What a reader is shown of a stored trace. Before a blind pick, words that
- * name the version's style are masked. A summary keeps the counts and the
- * newest few steps, enough to show live what the version is doing.
- */
-export const SUMMARY_ITEMS = 3;
-export function traceView(stored, options) {
-    const wanted = options.summary === true ? { ...stored, items: stored.items.slice(-SUMMARY_ITEMS) } : stored;
-    return { ...(options.blind ? maskTrace(wanted, options.strategy) : wanted), masked: options.blind };
-}
-export function traceFile(artifacts, label) {
+export function buildConversationContext(events: readonly ContextSourceEvent[], request: ConversationContextRequest, pending: readonly string[] = []): ConversationContext | undefined {
+  if (request.mode === 'none') return undefined
+  const entries = conversationEntries(events)
+  let chosen: ContextEntry[]
+  if (request.mode === 'selected') {
+    const ids = new Map(request.ids?.map((id, index) => [id, request.digests?.[index]]))
+    chosen = entries.filter(entry => ids.has(entry.id))
+    if (chosen.length !== ids.size || (request.digests && chosen.some(entry => ids.get(entry.id) !== entryDigest(entry)))) {
+      throw new ChangedContextSelectionError()
+    }
 ```
 
 </details>
 
 #### 缺口
 
-- 没有真实用户研究或盲测对照，无法判断是否提升选择质量。
-  **影响**：影响贡献收益判断
-  **进一步探讨**：用同任务和验收规则比较人工多会话、普通并行及盲看流程。
+- 真实宿主的历史恢复与候选质量未测
+  **影响**：不能证明比较结果更优
+  **进一步探讨**：固定同一任务和输入比较单版与双版
 
 <a id="research-q02"></a>
 
 <a id="detail-section-12"></a>
 
-### Q02 · 候选执行、预览和追踪如何工作，依赖与隔离边界是什么？
+### Q02 · 候选、预览及文本验收实际依赖哪些边界？
 
-**研究主题**：功能与机制、依赖、兼容与流程
+**研究主题**：依赖、兼容与流程、功能与机制、工程质量与复用、缺陷与关键质疑
 
 #### 完整回答
 
-预热目录被复制到候选的独立目录，内部链接重建到各自副本。逃逸或悬空链接、根重定向及非空目标使复制失败，再由候选走冻结安装。依赖副本隔离可变状态，子进程仍有宿主允许的系统权限。静态页优先由插件进程供给，失败后用辅助进程。辅助进程随机 localhost 名和空闲端口，默认等待 60 秒，只有端口冲突退出才换入口，最多三次。失败尝试杀进程树并再杀未退出子进程；停止已就绪预览等 close，5 秒未确认报错。项目脚本预览的网络和子进程行为不由静态服务器约束。作者说明旧版把含同进程预览字段的记录列为只读历史。
+编排要求宿主提供项目进程准备接口，空任务提前拒绝，接着在开辟私人目录之前解析候选计划。Git 项目使用固定树，普通目录走私有工作区。共同验收由快照及检查规则生成，再进入候选流程。候选 Agent 的工作区写模式和不自动追加审批作为会话策略交给宿主执行；文件副本、预热目录与流程顺序无法单独证明操作系统隔离。
+
+页面验收检查渲染状态，透明祖先或透明区里的文字不能像普通可见文字一样直接通过。可执行项目仍可能运行外部依赖，预览生命周期和停机状态需要核对。盲看处理隐藏候选身份与部分追踪字段，体验材料可能泄露文字或风格。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[lib/host/index.js:349-371](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/blob/29e6ab84e7c9cd1c070b2a5f5fa4ab0ff42109e1/lib/host/index.js#L349-L371)
+**依据 1 · 源码核查**：[src/core/orchestrator.ts:195-223](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/blob/83706cc744d8e80ceea5ac45b49e2ed0b0444fff/src/core/orchestrator.ts#L195-L223)
 
-宿主装配比较运行器和必要服务。
+进程接口、并行限额及工作区的准备次序。
 
 <details>
-<summary>查看原文（23行）</summary>
+<summary>查看原文（29行）</summary>
 
 ```text
-export async function apply(ctx, config = {}) {
-    const { defineTool } = (await import(__rewriteRelativeImportExtension('@deepseek-ai/dsh-tools')));
-    const agents = ctx.get('agents');
-    const subagents = ctx.get('subagents');
-    let runner;
-    if (config.isolation !== 'shared-root' && typeof agents?.create === 'function')
-        runner = new IsolatedSessionRunner(agents);
-    else if (subagents !== undefined) {
-        runner = new SubagentRunner(subagents, config.provider ?? 'spawn');
-        if (config.isolation !== 'shared-root')
-            ctx.logger.warn('agent-compare: no agent factory on this host; falling back to shared-root subagents (escapes are detected, not prevented)');
-    }
-    else
-        throw new Error('agent-compare needs ctx.agents (or ctx.subagents) to run candidates');
-    const environmentContract = import(__rewriteRelativeImportExtension('@deepseek-ai/dsh-subprocess')).then(service => typeof service.scrubbedParentEnv === 'function', () => false);
-    const runtimeVersion = import(__rewriteRelativeImportExtension('@deepseek-ai/dsh-app-boot')).then(service => typeof service.getDshRuntimeVersion === 'function' ? service.getDshRuntimeVersion() : undefined).catch(() => undefined);
-    const capabilities = async () => hostCapabilities({
-        isolation: runner.isolation,
-        agents,
-        subagents,
-        sandbox: ctx.get('sandbox'),
-        commands: ctx.get('commands'),
-        sessionController: ctx.get('sessionController'),
+  private async startRun(input: StartInput): Promise<RunRecord> {
+    if (this.opts.prepareProjectProcess === undefined) throw new Error('项目命令没有可用的写入边界；请由宿主提供进程沙箱后开始比较')
+    const task = input.task
+    if (task.trim() === '') throw new Error('任务描述为空')
+    if (input.windowsProcessCompat !== undefined && !['auto', 'off'].includes(input.windowsProcessCompat)) throw new Error('Windows 进程兼容设置无效')
+    const active = [...this.live.values()].filter((l) => l.record.state === 'running').length
+    if (active + this.startReservations.size >= (this.opts.maxActiveRuns ?? 1)) throw new BusyError('已有一轮比较正在准备或生成，请等它结束或停止后再开始新的一轮')
+    const reservation = {}
+    this.startReservations.add(reservation)
+    try { return await this.prepareStart(input, task, reservation) }
+    finally { this.startReservations.delete(reservation) }
+  }
+
+  private async prepareStart(input: StartInput, task: string, reservation: object): Promise<RunRecord> {
+    // Any directory works: a repository is copied as it is; anything else
+    // starts both versions in a private, empty repository of this run.
+    const { mode, routes, strategies } = candidatePlan(input)
+    const workspace = await resolveWorkspace(input.repo)
+    this.assertOpen()
+    const runId = newRunId()
+    let root: string
+    let projectPath: string | undefined
+    let target: FolderTarget | undefined
+    if (workspace.kind === 'repository') {
+      root = workspace.root
+      projectPath = workspace.projectPath || undefined
+    } else {
+      root = await createPrivateWorkspace(this.store.workspace(runId))
+      target = { kind: 'folder', ...(workspace.folder ? { folder: workspace.folder } : {}) }
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[lib/core/deps-warm.js:1-25](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/blob/29e6ab84e7c9cd1c070b2a5f5fa4ab0ff42109e1/lib/core/deps-warm.js#L1-L25)
+**依据 2 · 源码核查**：[src/core/orchestrator.ts:225-236](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/blob/83706cc744d8e80ceea5ac45b49e2ed0b0444fff/src/core/orchestrator.ts#L225-L236)
 
-依赖预热逻辑说明独立工作区和副本边界。
+从固定树生成验收条件。
 
 <details>
-<summary>查看原文（25行）</summary>
+<summary>查看原文（12行）</summary>
 
 ```text
-/**
- * Install dependencies once, while the versions are still being generated.
- *
- * Most versions do not change a project's dependencies. For an npm project
- * with a lockfile, the baseline's manifest is installed with the same frozen
- * command into a private directory of the run as soon as the copies exist.
- * A version whose manifest files are byte-identical to that baseline gets
- * its own copy of that tree instead of running its own install.
- * Anything unusual (another package manager, local `file:` packages, root
- * install scripts, a changed manifest, a failed or unfinished warm install,
- * a copy error) falls back to the version's own frozen install.
- *
- * The warm tree is outside every version's copy and each version gets its own
- * files, so no version can change the warm tree or another version.
- */
-import { createHash } from 'node:crypto';
-import { constants, existsSync } from 'node:fs';
-import { copyFile, lstat, mkdir, opendir, readFile, readdir, realpath, rm, stat, symlink } from 'node:fs/promises';
-import path from 'node:path';
-/** Files that decide what `npm ci` installs. */
-export const NPM_MANIFESTS = ['package.json', 'package-lock.json', 'npm-shrinkwrap.json', '.npmrc'];
-const ROOT_SCRIPTS = ['preinstall', 'install', 'postinstall', 'prepare', 'prepublish'];
-const digest = (bytes) => createHash('sha256').update(bytes).digest('hex');
-/** Fingerprint the manifest files of a project directory; absent files are recorded as absent. */
-export async function manifestDigests(projectDir) {
+    const info = await inspectProject(projectDirectory(root, projectPath))
+    const blind = input.blind !== false
+
+    const scratch = this.store.artifacts(runId)
+    await mkdir(scratch, { recursive: true })
+    const head = await headCommit(root)
+    const tree = await snapshotTree(root, scratch, ALWAYS_EXCLUDED)
+    const dirty = head === undefined ? true : tree !== (await treeOf(root, head))
+    const acceptance = await buildAcceptance(root, tree, info, input.checks, input.windowsProcessCompat ?? 'auto', projectPath)
+    const snapshotCommit = await commitTree(root, tree, [head], `agent-compare baseline ${runId}`)
+
+    // A blind comparison must not let the settings' order reveal who is who.
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[lib/core/preview.js:70-116](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/blob/29e6ab84e7c9cd1c070b2a5f5fa4ab0ff42109e1/lib/core/preview.js#L70-L116)
+**依据 3 · 源码核查**：[src/host/index.ts:279-291](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/blob/83706cc744d8e80ceea5ac45b49e2ed0b0444fff/src/host/index.ts#L279-L291)
 
-启动 Vite 预览并处理失败/超时。
+委派设定和取消接线。
 
 <details>
-<summary>查看原文（47行）</summary>
+<summary>查看原文（13行）</summary>
 
 ```text
-export async function startVitePreview(dir, opts = {}) {
-    const viteBin = path.join(dir, 'node_modules', 'vite', 'bin', 'vite.js');
-    const project = await inspectProject(dir);
-    const modernYarn = project.packageManager === 'yarn' && project.modernYarn === true;
-    if (!modernYarn && !existsSync(viteBin))
-        throw new PreviewError('副本里没有安装 vite', '');
-    const kind = opts.kind ?? 'build';
-    const timeoutMs = opts.timeoutMs ?? 60_000;
-    const host = `ac-${randomBytes(16).toString('hex')}.localhost`;
-    let lastError;
-    for (let attempt = 0; attempt < 3; attempt++) {
-        const port = await freePort();
-        const root = `http://${host}:${port}/`;
-        const args = kind === 'build' ? ['preview'] : [];
-        const command = modernYarn ? ['yarn', '--cwd', dir, 'exec', 'vite'] : ['node', viteBin];
-        const prepared = await prepareProjectProcess({ argv: [...command, ...args, '--host', '127.0.0.1', '--port', String(port), '--strictPort'], cwd: dir,
-            env: { BROWSER: 'none', FORCE_COLOR: '0', NO_COLOR: '1' }, signal: opts.signal }, opts.prepareProjectProcess);
-        const child = startLongRunning(prepared.argv, {
-            cwd: dir,
-            env: prepared.env,
-        });
-        const log = new DiagnosticLog(6000);
-        let closed = false;
-        const exit = new Promise((resolve) => child.once('close', () => { closed = true; resolve(); }));
-        child.stdout?.setEncoding('utf8').on('data', (d) => log.push(d));
-        child.stderr?.setEncoding('utf8').on('data', (d) => { log.push(d); prepared.observeStderr?.(d); });
-        const entry = () => {
-            const printed = new RegExp(`http://127\\.0\\.0\\.1:${port}/[^\\s\\u001b]*`).exec(log.toString())?.[0];
-            const url = new URL(printed ?? root);
-            url.hostname = host;
-            return url.href;
-        };
-        const outcome = await waitReady(child, entry, timeoutMs, opts.signal);
-        if (outcome === 'ready' && child.pid !== undefined) {
-            const pid = child.pid;
-            let stopping;
-            return { url: entry(), port, pid, log, ...(modernYarn ? { launcher: 'yarn' } : {}), stop: () => closed ? Promise.resolve() : stopping ??= (async () => {
-                    try {
-                        await killTree(pid);
-                    }
-                    finally {
-                        if (!closed && child.exitCode === null && child.signalCode === null)
-                            child.kill('SIGKILL');
-                    }
-                    let timer;
-                    try {
-                        await Promise.race([exit, new Promise((_, reject) => { timer = setTimeout(() => reject(new Error(`预览进程 ${pid} 未在终止后退出`)), 5000); })]);
+      setup: (childCtx: ChildCtx, child: AgentLike) => {
+        child.session.append('sandbox/mode', { mode: 'workspace-write', source: 'delegation' })
+        if (childCtx.get('approval') !== undefined) child.session.append('approval/policy', { policy: 'never', source: 'delegation' })
+        presets?.composeFrom?.(childCtx, parent.ctx)
+        let order: number | undefined
+        try { order = childCtx.systemPrompt?.getContextOrder?.('SUBAGENT_DELEGATION') } catch { order = undefined }
+        childCtx.systemPrompt?.context({ name: 'agent-compare:candidate', ...(order === undefined ? {} : { order }), text: DELEGATION_TEXT })
+      },
+    })
+    const child = handle.agent
+    const start = child.session.seq
+    const onAbort = (): void => { try { child.cancel({ kind: 'parent' }) } catch { /* already stopped */ } }
+    req.signal.addEventListener('abort', onAbort, { once: true })
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[lib/core/trace.js:6-23](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/blob/29e6ab84e7c9cd1c070b2a5f5fa4ab0ff42109e1/lib/core/trace.js#L6-L23)
+**依据 4 · 源码核查**：[src/core/checks.ts:73-93](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/blob/83706cc744d8e80ceea5ac45b49e2ed0b0444fff/src/core/checks.ts#L73-L93)
 
-trace 设置项目数量和文本长度边界。
+透明内容与渲染可见性处理。
 
 <details>
-<summary>查看原文（18行）</summary>
+<summary>查看原文（21行）</summary>
 
 ```text
- * A trace is bounded: long texts are cut and a very long session keeps its
- * opening and its latest steps. It is stored next to the run's other
- * artifacts, not in the run record.
- */
-import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
-import path from 'node:path';
-export const TRACE_LIMITS = { items: 320, head: 40, thinking: 6000, text: 4000, input: 1500, output: 2000, target: 140 };
-export function clip(text, max) {
-    return text.length <= max ? { text, cut: false } : { text: `${text.slice(0, max)}…`, cut: true };
-}
-/** Keep the opening and the latest items of a long session. */
-export function boundItems(items) {
-    if (items.length <= TRACE_LIMITS.items)
-        return { items, cut: false, omitted: 0 };
-    const tail = TRACE_LIMITS.items - TRACE_LIMITS.head;
-    return { items: [...items.slice(0, TRACE_LIMITS.head), ...items.slice(-tail)], cut: true, omitted: items.length - TRACE_LIMITS.items };
-}
-export const EMPTY_TRACE = { items: [], steps: 0, tools: 0, thinking: 0, truncated: false, done: false, updatedAt: 0 };
+  if ([document.documentElement, body].some(el => getComputedStyle(el).opacity === '0')) return false
+
+  // innerText already accounts for layout, line breaks and hidden elements, but includes
+  // content under opacity:0. Split only where a transparent subtree contains rendered text.
+  const transparent = new Set<Element>()
+  const mixed = new Set<Element>()
+  for (const element of body.querySelectorAll('*')) {
+    if (getComputedStyle(element).opacity !== '0' || !element.getClientRects().length) continue
+    const text = element instanceof HTMLElement ? element.innerText : element.textContent
+    if (!text?.trim()) continue
+    transparent.add(element)
+    for (let p = element.parentElement; p && !mixed.has(p); p = p.parentElement) mixed.add(p)
+  }
+  if (!transparent.size) return true
+
+  // Keep native whitespace for matching. Ignore layout whitespace only to locate the
+  // transparent characters within that same native string.
+  const compact = (value: string): string => value.replace(/[ \t\r\n\f]/g, '')
+  const hidden: Array<[number, number]> = []
+  let characters = ''
+  let visibleMatch = false
 ```
 
 </details>
 
-**依据 5 · 源码核查**：[lib/host/trace.js:48-62](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/blob/29e6ab84e7c9cd1c070b2a5f5fa4ab0ff42109e1/lib/host/trace.js#L48-L62)
+**依据 5 · 源码核查**：[src/host/index.ts:824-838](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/blob/83706cc744d8e80ceea5ac45b49e2ed0b0444fff/src/host/index.ts#L824-L838)
 
-从 DSH 会话事件组装候选 trace。
+追踪遮盖和揭晓前差异拒绝。
 
 <details>
 <summary>查看原文（15行）</summary>
 
 ```text
-export function traceOf(events, startedAt = events.find(event => typeof event.time === 'number')?.time ?? Date.now()) {
-    const items = [];
-    const tools = new Map();
-    let steps = 0, toolCount = 0, thinking = 0, cut = false, stepStarted, done = false;
-    let lastTextIndex = -1;
-    const at = (event) => Math.max(0, (typeof event.time === 'number' ? event.time : startedAt) - startedAt);
-    const bounded = (text, max) => { const c = clip(text, max); if (c.cut)
-        cut = true; return c.text; };
-    for (const event of events) {
-        const data = event.data ?? {};
-        if (event.type === 'step/start') {
-            steps++;
-            stepStarted = typeof event.time === 'number' ? event.time : undefined;
-            continue;
-        }
-```
-
-</details>
-
-**依据 6 · 源码核查**：[lib/core/deps-warm.js:76-106](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/blob/29e6ab84e7c9cd1c070b2a5f5fa4ab0ff42109e1/lib/core/deps-warm.js#L76-L106)
-
-预热树与链接的检查。
-
-<details>
-<summary>查看原文（31行）</summary>
-
-```text
- * Recreate `from` at `to` as an independent copy, so nothing a version's
- * checks write can reach the warm tree or another version. Files are copied
- * many at a time, and cloned where the file system can share blocks until a
- * write. Internal links are relocated into the copy. Escaping or dangling
- * links, redirected roots and a nonempty destination reject the copy so
- * the caller can use the version's own frozen install instead.
- */
-export async function copyTree(from, to) {
-    const plainDirectory = async (dir, role) => {
-        const info = await lstat(dir);
-        if (!info.isDirectory() || info.isSymbolicLink())
-            throw new Error(`${role} must be a plain directory`);
-    };
-    const inside = (root, target) => {
-        const relative = path.relative(root, target);
-        return relative !== '..' && !relative.startsWith(`..${path.sep}`) && !path.isAbsolute(relative);
-    };
-    await plainDirectory(from, 'Dependency source');
-    const sourceRoot = await realpath(from);
-    await mkdir(to, { recursive: true });
-    await plainDirectory(to, 'Dependency destination');
-    const targetRoot = await realpath(to);
-    if (inside(sourceRoot, targetRoot) || inside(targetRoot, sourceRoot))
-        throw new Error('Dependency source and destination must be separate directories');
-    if ((await readdir(targetRoot)).length)
-        throw new Error('Dependency destination must be empty');
-    const files = [];
-    const links = [];
-    const walk = async (src, dest) => {
-        await plainDirectory(src, 'Dependency source');
-        await mkdir(dest, { recursive: true });
-```
-
-</details>
-
-**依据 7 · 源码核查**：[lib/core/deps-warm.js:124-150](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/blob/29e6ab84e7c9cd1c070b2a5f5fa4ab0ff42109e1/lib/core/deps-warm.js#L124-L150)
-
-失败复制等待在途写入。
-
-<details>
-<summary>查看原文（27行）</summary>
-
-```text
-        const kind = link.directory ? 'junction' : 'file';
-        const target = process.platform === 'win32' && link.directory ? link.target : path.relative(path.dirname(link.dest), link.target) || '.';
-        await symlink(target, link.dest, process.platform === 'win32' ? kind : undefined);
-    }
-    let next = 0, failed = false;
-    // A rejected copy must not leave other workers writing into the caller's
-    // fallback installation. Stop queued work and drain every in-flight write.
-    const results = await Promise.allSettled(Array.from({ length: Math.min(COPY_CONCURRENCY, files.length) }, async () => {
-        while (!failed && next < files.length) {
-            const [s, d] = files[next++];
-            try {
-                await copyFile(s, d, constants.COPYFILE_FICLONE);
-            }
-            catch (error) {
-                failed = true;
-                throw error;
-            }
-        }
-    }));
-    const error = results.find(result => result.status === 'rejected');
-    if (error?.status === 'rejected')
-        throw error.reason;
-    return files.length;
-}
-export async function removeTree(dir) {
-    await rm(dir, { recursive: true, force: true, maxRetries: 3 });
-}
-```
-
-</details>
-
-**依据 8 · 源码核查**：[lib/core/preview.js:147-161](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/blob/29e6ab84e7c9cd1c070b2a5f5fa4ab0ff42109e1/lib/core/preview.js#L147-L161)
-
-静态预览实现分流。
-
-<details>
-<summary>查看原文（15行）</summary>
-
-```text
-export async function startStaticPreview(dir, entry, opts = {}) {
-    if (!entry || path.isAbsolute(entry) || entry.split(/[\\/]/).includes('..'))
-        throw new PreviewError('静态页面入口无效', '');
-    opts.signal?.throwIfAborted();
-    try {
-        return await serveStaticHere(dir, entry);
-    }
-    catch { /* fall back to the helper process */ }
-    return startStaticHelperPreview(dir, entry, opts);
-}
-/** The same files served by the helper process: the fallback when this process cannot listen. */
-export function startStaticHelperPreview(dir, entry, opts = {}) {
-    if (!entry || path.isAbsolute(entry) || entry.split(/[\\/]/).includes('..'))
-        return Promise.reject(new PreviewError('静态页面入口无效', ''));
-    return startHelperPreview(dir, opts, async (port, host) => ({
-```
-
-</details>
-
-**依据 9 · 源码核查**：[lib/core/preview.js:318-370](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/blob/29e6ab84e7c9cd1c070b2a5f5fa4ab0ff42109e1/lib/core/preview.js#L318-L370)
-
-预览重试、清理和停止确认。
-
-<details>
-<summary>查看原文（53行）</summary>
-
-```text
-async function startHelperPreview(dir, opts, launch) {
-    if (!existsSync(PREVIEW_RUNNER))
-        throw new PreviewError('预览辅助进程缺失，请重新安装插件', '');
-    const timeoutMs = opts.timeoutMs ?? 60_000;
-    const host = `ac-${randomBytes(16).toString('hex')}.localhost`;
-    let lastError;
-    for (let attempt = 0; attempt < 3; attempt++) {
-        opts.signal?.throwIfAborted();
-        const port = await freePort();
-        const launched = await launch(port, host);
-        const child = startLongRunning(launched.argv, { cwd: dir, env: launched.env });
-        const log = new DiagnosticLog(6000);
-        let closed = false;
-        const exit = new Promise((resolve) => child.once('close', () => { closed = true; resolve(); }));
-        child.stdout?.setEncoding('utf8').on('data', (d) => log.push(d));
-        child.stderr?.setEncoding('utf8').on('data', (d) => { log.push(d); launched.observeStderr?.(d); });
-        const url = `http://${host}:${port}/`;
-        const outcome = await waitReady(child, () => url, timeoutMs, opts.signal, ANSWERING);
-        if (outcome === 'ready' && child.pid !== undefined) {
-            const pid = child.pid;
-            let stopping;
-            return { url, port, pid, log, stop: () => closed ? Promise.resolve() : stopping ??= (async () => {
-                    try {
-                        await killTree(pid);
-                    }
-                    finally {
-                        if (!closed && child.exitCode === null && child.signalCode === null)
-                            child.kill('SIGKILL');
-                    }
-                    let timer;
-                    try {
-                        await Promise.race([exit, new Promise((_, reject) => { timer = setTimeout(() => reject(new Error(`预览进程 ${pid} 未在终止后退出`)), 5000); })]);
-                    }
-                    finally {
-                        if (timer)
-                            clearTimeout(timer);
-                    }
-                })().catch((error) => { stopping = undefined; throw error; }) };
-        }
-        try {
-            await killTree(child.pid);
-        }
-        finally {
-            if (!closed && child.exitCode === null && child.signalCode === null)
-                child.kill('SIGKILL');
-        }
-        lastError = new PreviewError(outcome === 'exited' ? '预览服务在响应前退出' : outcome === 'aborted' ? 'cancelled' : `预览服务 ${Math.round(timeoutMs / 1000)} 秒内没有在指定端口响应`, log.toString());
-        if (outcome === 'aborted')
-            break;
-        if (outcome !== 'exited' || !/(EADDRINUSE|port .* (in use|already))/i.test(log.toString()))
-            break;
-    }
-    throw lastError ?? new PreviewError('预览服务启动失败', '');
+    async trace(b) {
+      const runId = runIdOf(b), r = await comparer.get(runId)
+      const c = r?.candidates.find((x) => x.label === label(b.label))
+      if (r === undefined || c === undefined) throw new HttpError(404, '没有这个候选')
+      const stored = await comparer.readTrace(runId, c.label) ?? EMPTY_TRACE
+      return traceView(stored, { blind: !identitiesShown(r), ...(c.strategy ? { strategy: c.strategy } : {}), summary: b.summary === true })
+    },
+    async patch(b) {
+      const r = await comparer.get(runIdOf(b))
+      const c = r?.candidates.find((x) => x.label === label(b.label))
+      if (r === undefined || c?.patchFile === undefined) throw new HttpError(404, 'no patch')
+      // An open comparison shows every change from the start; a blind one after the pick.
+      if (!identitiesShown(r)) throw new HttpError(403, '选择之后才能查看改动')
+      const text = await readFile(c.patchFile, 'utf8')
+      return { sha256: c.patchSha256, truncated: text.length > 400_000, text: text.slice(0, 400_000) }
 ```
 
 </details>
 
 #### 缺口
 
-- 未运行预览、安装或隔离检查，外部进程权限、网络策略和退出回收未知。
-  **影响**：可能让不可信项目影响工作区或留下进程
-  **进一步探讨**：在一次性非敏感项目监测目录、网络及退出资源。
+- 宿主与预览真实终止及权限执行未验证
+  **影响**：不能将文件和 UI 层作为完整隔离
+  **进一步探讨**：在独立环境核对网络、文件和预览退出状态
 
 <a id="research-q03"></a>
 
 <a id="detail-section-13"></a>
 
-### Q03 · 采用与恢复如何处理目标变化及工程风险？
+### Q03 · 选中后的采用和撤销怎样保护用户编辑？
 
-**研究主题**：缺陷与关键质疑、工程质量与复用
+**研究主题**：缺陷与关键质疑、工程质量与复用、功能与机制
 
 #### 完整回答
 
-工作区采用需要已选 ready 候选、补丁 SHA 与封存树都匹配，并先通过共同验收。纯回答不走文件采用，非 Git 目录改走目录导出，分支模式可另行检查未验收候选。工作区路径先拒绝与用户改动重叠，再计算预期树；树不同就在暂存副本重跑验收。预演失败、停止未确认或预演期间目标变化都会阻止写入。
+选中之后并不马上写入。宿主提供预检与三类用途入口。核心会核对封存的候选提交是否仍匹配，工作区写回要求共同验收合格，已存在但未确认停止的预演会阻塞。未通过的候选可另存分支供审阅，该路径给出未验收提示。对于已有采用记录的撤销，先比较受影响文件当前树与候选树，发现后编辑即拒绝，然后交给受保护恢复流程。
 
-写前固定 pre-adopt 引用并保存日志，写后核对结果树、HEAD、index 和并行变化。已触及文件正确但其他位置出现并发变化时标 needs-attention，组合结果仍未预演。预演取消入口不能撤销已开始的交接；文件恢复也不覆盖脚本和网络副作用。盲选只遮罩策略指定文本。
+跨会话操作核对宿主解析出的会话，发现与运行记录不符需明确确认。该确认限制误操作，文件撤销本身无法恢复已执行脚本的外部影响。长路径和行尾修订是固定作者说明，不能直接宣称在所有 Windows 或文件系统运行通过。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[lib/core/orchestrator.js:1060-1116](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/blob/29e6ab84e7c9cd1c070b2a5f5fa4ab0ff42109e1/lib/core/orchestrator.js#L1060-L1116)
+**依据 1 · 源码核查**：[src/host/index.ts:757-765](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/blob/83706cc744d8e80ceea5ac45b49e2ed0b0444fff/src/host/index.ts#L757-L765)
 
-采用前复核候选/目标状态，保存恢复信息并执行写入核验。
-
-<details>
-<summary>查看原文（57行）</summary>
+采用理由绑定选择，预检和采用为不同入口。
 
 ```text
-            return { ok: false, eligible: c.verdict?.eligible === true, reasons: ['这次比较从非 Git 目录开始，请用「保存到当前目录」把选中的版本存成新文件夹'] };
-        if (c.result === 'answer')
-            return { ok: false, eligible: false, reasons: ['这一版只有回答，没有可以写入的文件；回答已写入主对话'] };
-        const nameStatus = await nameStatusOf(r.baseline.repoRoot, r.baseline.snapshotCommit, c.candidateCommit);
-        const p = await preflight({ baseline: r.baseline, candidateCommit: c.candidateCommit, nameStatus, scratchDir: this.store.artifacts(runId) });
-        const verdict = c.verdict ?? { eligible: false, reasons: ['没有验收结论'], warnings: [] };
-        return p.ok
-            ? { ok: verdict.eligible, eligible: verdict.eligible, reasons: verdict.reasons, targetChanged: p.targetChanged, rehearsal: p.expectedTree !== c.candidateTree }
-            : { ok: false, eligible: verdict.eligible, reasons: verdict.reasons, overlapping: p.overlapping };
-    }
-    /**
-     * Land the chosen candidate.
-     *
-     * `worktree` (eligible candidates only): compute the tree the checkout will
-     * have afterwards; when it differs from the checked candidate (the user
-     * changed other files since), build and check it in a scratch copy first.
-     * Only then persist a journal, write, and verify the checkout equals that
-     * tree. HEAD, the index and commits are never touched.
-     *
-     * `branch`: create a branch with the candidate, switching nothing. Allowed
-     * for any finished candidate, so an unverified one can still be inspected.
-     */
-    adopt(runId, mode = 'worktree') {
-        if (mode === 'folder')
-            return this.operation(() => this.exportPick(runId), runId);
-        const controller = new AbortController();
-        return this.operation(() => this.adoptRun(runId, mode, controller), runId).finally(() => {
-            if (this.adoptionControllers.get(runId)?.controller === controller)
-                this.adoptionControllers.delete(runId);
-        });
-    }
-    /** Interrupt only this owner's rehearsal; file handoff must finish once writing begins. */
-    async cancelAdoption(runId) {
-        this.assertOpen();
-        const pending = this.adoptionControllers.get(runId);
-        if (!pending || pending.record.state !== 'adopting' || pending.record.adoption?.state !== 'rehearsing') {
-            throw new AdoptError('state', '当前没有可停止的采用预演；文件交接开始后必须等待核验完成。');
-        }
-        pending.controller.abort(new Error('已停止采用预演'));
-        return pending.record;
-    }
-    async adoptRun(runId, mode, controller) {
-        const first = await this.mustLoad(runId);
-        if (first.target !== undefined)
-            throw new AdoptError('state', '这次比较从非 Git 目录开始，请用「保存到当前目录」把选中的版本存成新文件夹');
-        return withRepositoryWrite(first.baseline.repoRoot, () => this.serial(runId, async () => {
-            const r = await this.fresh(runId);
-            if (r.state !== 'revealed')
-                throw new AdoptError('state', `现在不能采用（${r.state}）`);
-            const pick = r.choice?.pick;
-            if (pick === undefined || pick === 'none')
-                throw new AdoptError('state', '没有选中的候选');
-            const c = r.candidates.find((x) => x.label === pick);
-            if (c.stage !== 'ready' || c.candidateCommit === undefined || c.candidateTree === undefined || c.patchFile === undefined || c.patchSha256 === undefined)
-                throw new AdoptError('state', '这个候选没有可采用的结果');
-            if (c.result === 'answer')
-                throw new AdoptError('state', '这一版只有回答，没有可以写入的文件；回答已写入主对话');
+    async explain(b) {
+      if (!(CANDIDATE_LABELS as readonly unknown[]).includes(b.pick)) throw new HttpError(400, 'pick must name the version being explained')
+      const reasons = Array.isArray(b.reasons) ? b.reasons : []
+      if (reasons.length > PICK_REASONS.length || reasons.some(reason => !(PICK_REASONS as readonly unknown[]).includes(reason))) throw new HttpError(400, 'reasons must be known pick reasons')
+      if (b.note !== undefined && typeof b.note !== 'string') throw new HttpError(400, 'note must be text')
+      return present(await comparer.explainChoice(runIdOf(b), reasons as PickReason[], typeof b.note === 'string' ? b.note : undefined, b.pick as CandidateLabel))
+    },
+    async preflight(b) { return { ...await comparer.adoptPreflight(runIdOf(b)), protectedWorktreeApply: true } },
+    async adopt(b) { return present(await comparer.adopt(runIdOf(b), b.mode === 'branch' ? 'branch' : b.mode === 'folder' ? 'folder' : 'worktree')) },
+```
+
+**依据 2 · 源码核查**：[src/host/action-access.ts:29-36](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/blob/83706cc744d8e80ceea5ac45b49e2ed0b0444fff/src/host/action-access.ts#L29-L36)
+
+跨会话检查及确认要求。
+
+```text
+export async function authorizeComparisonAction(comparer: Pick<Comparer, 'get'>, caller: { session: { id: string; header?: { origin?: string } } } | undefined, runId: string, confirmation: unknown, signal?: AbortSignal): Promise<void> {
+  if (!caller?.session.id || caller.session.header?.origin === 'subagent') throw new HttpError(403, '请从主对话操作这次比较。')
+  signal?.throwIfAborted()
+  const record = await comparer.get(runId)
+  signal?.throwIfAborted()
+  if (!record) throw new HttpError(404, '没有这次比较')
+  if ((!record.sessionId || record.sessionId !== caller.session.id) && confirmation !== true) {
+    throw new HttpError(409, '这次比较不属于当前对话。请核对项目和运行编号，再确认操作。', 'other-session-confirmation')
+```
+
+**依据 3 · 源码核查**：[src/core/orchestrator.ts:1110-1129](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/blob/83706cc744d8e80ceea5ac45b49e2ed0b0444fff/src/core/orchestrator.ts#L1110-L1129)
+
+候选树完整性、分支和工作区采用的不同门槛。
+
+<details>
+<summary>查看原文（20行）</summary>
+
+```text
+      if ((await treeOf(r.baseline.repoRoot, c.candidateCommit)) !== c.candidateTree) throw new AdoptError('integrity', '候选提交和封存的内容不一致')
+      const repo = r.baseline.repoRoot
+      const scratch = this.store.artifacts(runId)
+      const nameStatus = await nameStatusOf(repo, r.baseline.snapshotCommit, c.candidateCommit)
+      const touched = nameStatus.map((n) => n.path)
+
+      if (mode === 'branch') {
+        this.assertOpen()
+        const verified = c.verdict?.eligible === true
+        const { branch } = await adoptAsBranch({ baseline: r.baseline, candidateCommit: c.candidateCommit, nameStatus, scratchDir: scratch, branch: `agent-compare/${runId}-${pick}`, ...(verified ? {} : { note: 'not verified' }) })
+        r.adoption = { label: pick, mode, state: 'adopted', startedAt: Date.now(), endedAt: Date.now(), branch, message: `已创建分支 ${branch}（含一个提交）；当前 checkout、文件和 index 均未改动${verified ? '' : '。注意：这一版没有通过共同验收'}` }
+        r.state = 'adopted'
+        await this.save(r)
+        return r
+      }
+
+      if (c.verdict?.eligible !== true) {
+        throw new AdoptError('ineligible', `这一版没有通过共同验收，不能写入工作区：${(c.verdict?.reasons ?? ['没有验收结论']).join('；')}。可以另存为分支查看。`)
+      }
+      if (r.adoption?.rehearsal?.stopUnconfirmed) throw new AdoptError('state', '先前预演的进程停止状态未知，副本仍保留；请先检查该任务进程')
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[lib/core/trace.js:52-74](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/blob/29e6ab84e7c9cd1c070b2a5f5fa4ab0ff42109e1/lib/core/trace.js#L52-L74)
+**依据 4 · 源码核查**：[src/core/orchestrator.ts:1338-1352](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/blob/83706cc744d8e80ceea5ac45b49e2ed0b0444fff/src/core/orchestrator.ts#L1338-L1352)
 
-盲选视图只遮罩策略指定文本并限制摘要项目。
+按受影响路径保护后编辑并保存撤销状态。
 
 <details>
-<summary>查看原文（23行）</summary>
+<summary>查看原文（15行）</summary>
 
 ```text
-export function maskTrace(trace, strategy) {
-    const mask = (value) => value === undefined ? undefined : maskStyle(value, strategy);
-    return {
-        ...trace,
-        items: trace.items.map(item => ({
-            ...item,
-            ...(item.text === undefined ? {} : { text: mask(item.text) }),
-            ...(item.target === undefined ? {} : { target: mask(item.target) }),
-            ...(item.input === undefined ? {} : { input: mask(item.input) }),
-            ...(item.output === undefined ? {} : { output: mask(item.output) }),
-        })),
-    };
-}
-/**
- * What a reader is shown of a stored trace. Before a blind pick, words that
- * name the version's style are masked. A summary keeps the counts and the
- * newest few steps, enough to show live what the version is doing.
- */
-export const SUMMARY_ITEMS = 3;
-export function traceView(stored, options) {
-    const wanted = options.summary === true ? { ...stored, items: stored.items.slice(-SUMMARY_ITEMS) } : stored;
-    return { ...(options.blind ? maskTrace(wanted, options.strategy) : wanted), masked: options.blind };
-}
+      if (r.state !== 'adopted' || a?.mode !== 'worktree' || a.preAdoptCommit === undefined || a.writtenPaths === undefined) throw new AdoptError('state', '只有写入工作区或保存到文件夹的采用可以撤销')
+      const c = r.candidates.find((x) => x.label === a.label)!
+      const repo = r.baseline.repoRoot
+      const candidateTree = await treeOf(repo, c.candidateCommit!)
+      const now = await snapshotTree(repo, this.store.artifacts(runId), ALWAYS_EXCLUDED)
+      const edited = await changedPaths(repo, candidateTree, now, a.writtenPaths)
+      if (edited.length > 0) throw new AdoptError('overlap', `采用之后你改过这些文件，为避免覆盖，没有撤销：${edited.slice(0, 10).join('、')}`)
+      const protectedApply = a.fileTransfer !== undefined && a.transferDirection !== 'undo'
+      if (!protectedApply) {
+        if (a.fileTransfer) (a.retainedTransfers ??= []).push(a.fileTransfer)
+        a.fileTransfer = newFileTransferRef(); a.transferDirection = 'undo'; a.transferReturn = 'adopted'
+      }
+      a.state = 'reverting'; r.state = 'adopting'
+      await this.save(r)
+      const undo = await undoAdoption(repo, this.store.artifacts(runId), { preAdoptCommit: a.preAdoptCommit, candidateCommit: c.candidateCommit!, touched: a.writtenPaths,
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[lib/host/index.js:451-489](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/blob/29e6ab84e7c9cd1c070b2a5f5fa4ab0ff42109e1/lib/host/index.js#L451-L489)
+**依据 5 · 作者声明**：[CHANGELOG.md:14-17](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/blob/83706cc744d8e80ceea5ac45b49e2ed0b0444fff/CHANGELOG.md#L14-L17)
 
-控制动作通过宿主工具注册路径暴露。
-
-<details>
-<summary>查看原文（39行）</summary>
+作者记录文本验收和普通目录保存方面的改动。
 
 ```text
-    ctx.effect(() => ctx.tools.register(defineTool({
-        name: 'agent_compare_start',
-        description: 'Build two to four independent versions of one task (a UI, a page, files or an answer) in isolated copies, run and serve each, and run the same bound checks on each. ' +
-            'Use it when the user asks to compare versions or styles, or wants to try several approaches before choosing; do not use it for bug fixes or refactors with a single right answer. ' +
-            'Returns immediately after admission with a runId; generation, verification and previews continue in the conversation A|B card while the main conversation remains available. The saved number of versions, styles, blind or open comparison, models and time budget are reused unless explicitly overridden. The user then tries every version, picks one, and reviews adoption. Use agent_compare_status for progress; do not start another comparison to poll. In a blind comparison, never claim which style or model produced which version before the user has chosen.',
-        parameters: {
-            task: { type: 'string', required: true, description: 'The complete task, as the user stated it, plus every requirement and constraint. Every version receives exactly this text.' },
-            time_limit_minutes: { type: 'number', description: 'Optional per-version generation budget, 5 to 120 minutes; defaults to the saved conversation setting.' },
-            mode: { type: 'string', enum: ['same-model', 'cross-model'], description: 'Optional override; defaults to the saved comparison mode. Same-model gives each version a saved style; cross-model uses the saved model for each version.' },
-            versions: { type: 'number', description: 'Optional number of versions, 2 to 4; defaults to the saved setting. More versions use more model usage.' },
-        },
-        output: {
-            schema: { type: 'json' },
-            render: (_args, value) => [{ type: 'text', text: JSON.stringify(value, null, 2) }],
-        },
-        async execute(args, exec) {
-            if (exec.agent === undefined)
-                throw new Error('agent_compare_start must be called by an agent');
-            if (isDelegated(exec.agent))
-                return { error: 'A delegated or candidate agent cannot start another comparison.' };
-            return startToolComparison(args, { ...exec, agent: exec.agent }, {
-                preferences: sessionId => preferences.load(sessionId), currentRoute, repoFor,
-                start: input => comparer.start(input),
-                // A tool call has no ticked messages; a saved manual selection falls back to the recent exchanges.
-                conversationContext: async (agent, saved) => buildConversationContext(agent.session.snapshotEvents(0), contextRequestOf(saved), await pendingNotes(agent.session)),
-            });
-        },
-    })), 'agent-compare: agent_compare_start tool');
-    ctx.effect(() => ctx.tools.register(defineTool({
-        name: 'agent_compare_status',
-        description: 'Report the state of an AgentCompare run (or the latest one for this main conversation): candidate stages, checks, adoption eligibility, the user\'s choice and adoption result. Reconcile interruption and owned previews when a previous host has exited. In a blind comparison, style and model names appear only after the user chose; an open comparison shows them throughout.',
-        parameters: { run_id: { type: 'string', description: 'Run id; omit for the latest run of this conversation.' } },
-        output: { schema: { type: 'json' }, render: (_a, v) => [{ type: 'text', text: JSON.stringify(v, null, 2) }] },
-        async execute(args, exec) {
-            const status = await readComparisonStatus(comparer, exec.agent, args.run_id, exec.signal);
-            return 'error' in status ? status : { ...brief(status.record), control: status.control };
-        },
-    })), 'agent-compare: agent_compare_status tool');
-    ctx.inject(['commands'], (sub) => {
+- Page and interaction text checks wait for fully transparent confirmations to become visible. A visible copy of the same message can still satisfy the check.
+- Screen readers can identify the current candidate stage, navigate the preview sizes as one group, and distinguish a tool receipt from the comparison in the main conversation.
+- Reject invalid candidate counts, styles and model selections before allocating a private workspace for a folder comparison.
+- Plain-folder comparisons preserve generated line endings when saving files. On Windows, adoption and undo work when the private checkout extends beyond the usual path-length limit.
 ```
-
-</details>
-
-**依据 4 · 源码核查**：[lib/core/orchestrator.js:1101-1138](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/blob/29e6ab84e7c9cd1c070b2a5f5fa4ab0ff42109e1/lib/core/orchestrator.js#L1101-L1138)
-
-候选指纹、分支模式和共同验收。
-
-<details>
-<summary>查看原文（38行）</summary>
-
-```text
-    async adoptRun(runId, mode, controller) {
-        const first = await this.mustLoad(runId);
-        if (first.target !== undefined)
-            throw new AdoptError('state', '这次比较从非 Git 目录开始，请用「保存到当前目录」把选中的版本存成新文件夹');
-        return withRepositoryWrite(first.baseline.repoRoot, () => this.serial(runId, async () => {
-            const r = await this.fresh(runId);
-            if (r.state !== 'revealed')
-                throw new AdoptError('state', `现在不能采用（${r.state}）`);
-            const pick = r.choice?.pick;
-            if (pick === undefined || pick === 'none')
-                throw new AdoptError('state', '没有选中的候选');
-            const c = r.candidates.find((x) => x.label === pick);
-            if (c.stage !== 'ready' || c.candidateCommit === undefined || c.candidateTree === undefined || c.patchFile === undefined || c.patchSha256 === undefined)
-                throw new AdoptError('state', '这个候选没有可采用的结果');
-            if (c.result === 'answer')
-                throw new AdoptError('state', '这一版只有回答，没有可以写入的文件；回答已写入主对话');
-            if (!existsSync(c.patchFile) || (await readPatchSha(c.patchFile)) !== c.patchSha256)
-                throw new AdoptError('integrity', '记录的补丁和验收时的不一致');
-            if ((await treeOf(r.baseline.repoRoot, c.candidateCommit)) !== c.candidateTree)
-                throw new AdoptError('integrity', '候选提交和封存的内容不一致');
-            const repo = r.baseline.repoRoot;
-            const scratch = this.store.artifacts(runId);
-            const nameStatus = await nameStatusOf(repo, r.baseline.snapshotCommit, c.candidateCommit);
-            const touched = nameStatus.map((n) => n.path);
-            if (mode === 'branch') {
-                this.assertOpen();
-                const verified = c.verdict?.eligible === true;
-                const { branch } = await adoptAsBranch({ baseline: r.baseline, candidateCommit: c.candidateCommit, nameStatus, scratchDir: scratch, branch: `agent-compare/${runId}-${pick}`, ...(verified ? {} : { note: 'not verified' }) });
-                r.adoption = { label: pick, mode, state: 'adopted', startedAt: Date.now(), endedAt: Date.now(), branch, message: `已创建分支 ${branch}（含一个提交）；当前 checkout、文件和 index 均未改动${verified ? '' : '。注意：这一版没有通过共同验收'}` };
-                r.state = 'adopted';
-                await this.save(r);
-                return r;
-            }
-            if (c.verdict?.eligible !== true) {
-                throw new AdoptError('ineligible', `这一版没有通过共同验收，不能写入工作区：${(c.verdict?.reasons ?? ['没有验收结论']).join('；')}。可以另存为分支查看。`);
-            }
-            if (r.adoption?.rehearsal?.stopUnconfirmed)
-                throw new AdoptError('state', '先前预演的进程停止状态未知，副本仍保留；请先检查该任务进程');
-```
-
-</details>
-
-**依据 5 · 源码核查**：[lib/core/orchestrator.js:1156-1189](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/blob/29e6ab84e7c9cd1c070b2a5f5fa4ab0ff42109e1/lib/core/orchestrator.js#L1156-L1189)
-
-重叠拒绝、预演、目标重查和写前记录。
-
-<details>
-<summary>查看原文（34行）</summary>
-
-```text
-            let pf;
-            try {
-                pf = await preflight({ baseline: r.baseline, candidateCommit: c.candidateCommit, nameStatus, scratchDir: scratch });
-            }
-            catch (error) {
-                return blocked(`无法完成采用检查：${error.message}。`);
-            }
-            if (signal.aborted)
-                return blocked(this.closing ? '宿主正在停止，已取消采用。' : '已停止采用预演，候选成果仍保留。');
-            if (!pf.ok)
-                return blocked(`基线之后你改过这些文件，和这一版的改动重叠：${pf.overlapping.slice(0, 10).join('、')}。`, pf.overlapping);
-            if (pf.expectedTree === c.candidateTree) {
-                r.adoption.rehearsal = { reused: true, tree: pf.expectedTree };
-            }
-            else {
-                const rehearsal = await this.rehearse(r, pf.expectedTree, pf.target.head, signal);
-                r.adoption.rehearsal = rehearsal.record;
-                if (signal.aborted)
-                    return blocked(rehearsal.record.stopUnconfirmed
-                        ? '已收到停止预演请求，但进程退出尚未确认；预演副本继续保留，请检查任务进程。'
-                        : this.closing ? '宿主正在停止，已取消采用。' : '已停止采用预演，候选成果仍保留。');
-                if (!rehearsal.ok)
-                    return blocked(`把这一版接到你当前的项目上预演后，验收没有通过：${rehearsal.reasons.join('；')}。`);
-            }
-            const changed = await targetChanges(repo, scratch, pf.target);
-            if (changed.length > 0)
-                return blocked(`预演期间项目发生了变化，请检查后重新采用：${changed.slice(0, 10).join('、')}。`, changed);
-            // Journal: everything needed to undo is durable before the first byte changes.
-            const preAdopt = await pinPreAdopt(repo, pf.target);
-            await pinRef(repo, `refs/agent-compare/${runId}/pre-adopt`, preAdopt);
-            if (signal.aborted)
-                return blocked(this.closing ? '宿主正在停止，已取消采用。' : '已停止采用预演，候选成果仍保留。');
-            this.adoptionControllers.delete(runId);
-            Object.assign(r.adoption, { state: 'writing', preAdoptCommit: preAdopt, expectedTree: pf.expectedTree, headBefore: pf.target.head, stagedBefore: pf.target.staged, writtenPaths: [], fileTransfer: newFileTransferRef(), transferDirection: 'apply' });
-```
-
-</details>
-
-**依据 6 · 源码核查**：[lib/core/orchestrator.js:1193-1222](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/blob/29e6ab84e7c9cd1c070b2a5f5fa4ab0ff42109e1/lib/core/orchestrator.js#L1193-L1222)
-
-写后并发变化判断。
-
-<details>
-<summary>查看原文（30行）</summary>
-
-```text
-            let completed = false;
-            try {
-                attempted = await writeCandidate(repo, c.candidateCommit, nameStatus, {
-                    expected: pf.target,
-                    scratchDir: scratch,
-                    transfer: r.adoption.fileTransfer,
-                    beforeWrite: async (paths) => {
-                        r.adoption.writtenPaths = [...paths];
-                        await this.save(r);
-                    },
-                });
-                const chk = await checkWritten(repo, scratch, { expectedTree: pf.expectedTree, candidateCommit: c.candidateCommit, touched, before: pf.target });
-                if (chk.mismatched.length > 0)
-                    problem = `写入后这些文件和验收过的版本不一致：${chk.mismatched.slice(0, 10).join('、')}`;
-                else {
-                    r.adoption.endedAt = Date.now();
-                    const others = [...chk.concurrent, ...(chk.headChanged ? ['HEAD'] : []), ...(chk.stagedChanged ? ['index'] : [])];
-                    if (others.length > 0) {
-                        r.adoption.state = 'needs-attention';
-                        r.adoption.attention = others;
-                        r.adoption.message = `已写入 ${touched.length} 个文件，内容与验收过的一致；但写入期间这些位置也变了，组合结果没有经过预演：${others.slice(0, 10).join('、')}`;
-                    }
-                    else {
-                        r.adoption.state = 'adopted';
-                        r.adoption.message = `已写入 ${touched.length} 个文件，项目现在与${r.adoption.rehearsal?.reused ? '验收过的版本' : '预演通过的版本'}完全一致；未提交，index 和 HEAD 未改动。采用前的原始文件已保留，可从记录撤销`;
-                    }
-                    r.state = 'adopted';
-                    await this.save(r);
-                    completed = true;
-                }
-```
-
-</details>
 
 #### 缺口
 
-- 未实际注入并发文件修改、取消或进程崩溃，恢复和清理路径仍需验证。
-  **影响**：影响是否适用于有用户改动的真实 repo
-  **进一步探讨**：用一次性 repo 覆盖重叠、取消、恢复和残留进程。
+- 跨会话权限、恢复后的文件与外部副作用未实际验证
+  **影响**：不能承诺全范围撤销
+  **进一步探讨**：分别核对工作区、分支与普通目录的受影响文件和外部状态
 
 <a id="research-q04"></a>
 
 <a id="detail-section-14"></a>
 
-### Q04 · 如何衡量增量价值、成本及采用条件？
+### Q04 · 什么时候值得试用，如何计算一个合格方案的成本？
 
-**研究主题**：效果与总成本、采用判断、新假设与验证
+**研究主题**：效果与总成本、采用判断
 
 #### 完整回答
 
-可先在无敏感数据的临时项目用两个候选完成一个可验收页面，再检查 trace、预览关闭和导出。待验证假设是并行候选降低探索时间并改善决策可追溯性；每个候选都消耗模型和运行资源，应按合格结果计全量候选与人工选择成本。若候选质量不一致或总等待/费用高于单版，回到单版或人工比较。
+在确实需要比较合理候选、能准备无敏感数据临时项目并可人工检查输出时，先用两个版本做有限试用。确认同一输入和验收、检查结果和采用目标一致，以及预览与候选均退出。普通目录在私有工作区生成，用户仍需确认最终复制的位置。
+
+成本以一个合格交付计入每个候选的模型请求、依赖和运行消耗、人工比较、采用和回退。并行可缩短等待，无法从并行推出总成本低。候选文本、共同验收结果、工具回执和用途页面是不同状态来源；状态一旦不可靠，暂停采用，保留原任务材料并转人工比较。
 
 #### 证据与依据
 
-**依据 1 · 作者声明**：[README.md:35-43](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/blob/29e6ab84e7c9cd1c070b2a5f5fa4ab0ff42109e1/README.md#L35-L43)
+**依据 1 · 源码核查**：[src/host/index.ts:503-518](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/blob/83706cc744d8e80ceea5ac45b49e2ed0b0444fff/src/host/index.ts#L503-L518)
 
-演示流程展示候选并行、查看、选择和保存。
-
-```text
-四条大肥鱼、四版番茄钟：在真实 DSH 宿主里录制的固定候选演示（3.1.0 发布候选源码，中文界面）：
-- 在普通文件夹里让 4 版各写一个番茄钟页面，比较卡片有两颗彗星绕边框奔跑；
-- 各版工作时打开大窗口：每版一只 DeepSeek 蓝鲸随进度注水，头上冒出想法，下方实时滚动最新的步骤；戳一下会回话；展开「过程」，看到思考和写文件；
-- 回复先于页面出现，随后 4 个实时页面都能直接操作；
-- 排除两版，专注 C：回复在左、页面在右；选择后揭晓每版的风格；
-- 点选两个理由（布局、更简洁），主对话的下一条请求会带上它们；保存到新文件夹后，继续主对话。
-
-视频剪去了等待，保留的部分按原速播放，本地路径已隐藏。
-
-```
-
-**依据 2 · 源码核查**：[lib/core/orchestrator.js:375-414](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/blob/29e6ab84e7c9cd1c070b2a5f5fa4ab0ff42109e1/lib/core/orchestrator.js#L375-L414)
-
-候选运行有独立状态与预算。
+启动和异步状态明示为不同工具。
 
 <details>
-<summary>查看原文（40行）</summary>
+<summary>查看原文（16行）</summary>
 
 ```text
-                        lr.managerFailure = error.message;
-                    throw error;
-                }
-            }
-            // The first finished copy is still the untouched baseline: install its dependencies while everyone generates.
-            if (!lr.warmStarted) {
-                lr.warmStarted = true;
-                await this.startWarmInstall(lr, projectDirectory(dir, record.baseline.projectPath), project).catch(() => { });
-            }
-            prepared();
-            // Candidate tools may invoke Git too. Finish both copies' shared Git
-            // metadata before either candidate can run a command in its copy.
-            await allPrepared;
-            signal.throwIfAborted();
-            if (lr.managerFailure)
-                throw new StageFailure('preparing', lr.managerFailure);
-            await enter('generating');
-            signal.throwIfAborted();
-            const budget = AbortSignal.timeout(record.budget.generationMs);
-            let lastSave = 0;
-            // Steps are written in order, each write replacing the last; a reader sees the latest whole trace.
-            const traceTarget = traceFile(this.store.artifacts(record.runId), c.label);
-            let traceWrites = Promise.resolve();
-            const saveTrace = (trace) => { traceWrites = traceWrites.then(() => writeTrace(traceTarget, trace)).catch(() => { }); };
-            const result = await this.opts.runner.run({
-                label: c.label,
-                cwd: dir,
-                prompt: candidatePrompt(record.task, c.strategy, record.isolation, record.conversationContext?.text, record.target ? { kind: 'folder' } : { kind: 'repository', ...(record.baseline.projectPath ? { projectPath: record.baseline.projectPath } : {}), answers: nothingToRun(record) }, { candidates: record.candidates.length, blind: record.blind !== false }),
-                route: c.route,
-                signal: AbortSignal.any([signal, budget]),
-                hostContext: lr.hostContext,
-                onProgress: (p) => {
-                    c.progress = { steps: p.steps, lastActivityAt: Date.now(), ...(p.lastAction === undefined ? {} : { lastAction: p.lastAction.slice(0, 160) }), ...(p.tokens === undefined ? {} : { tokens: p.tokens }) };
-                    if (p.trace)
-                        saveTrace(p.trace);
-                    if (Date.now() - lastSave > 3000) {
-                        lastSave = Date.now();
-                        void this.persist(record).catch(() => { });
-                    }
-                },
+    async execute(args: StartToolArgs, exec: ToolExec) {
+      if (exec.agent === undefined) throw new Error('agent_compare_start must be called by an agent')
+      if (isDelegated(exec.agent)) return { error: 'A delegated or candidate agent cannot start another comparison.' }
+      return startToolComparison(args, { ...exec, agent: exec.agent }, {
+        preferences: sessionId => preferences.load(sessionId), currentRoute, repoFor,
+        start: input => comparer.start(input),
+        // A tool call has no ticked messages; a saved manual selection falls back to the recent exchanges.
+        conversationContext: async (agent, saved) => buildConversationContext(agent.session.snapshotEvents(0), contextRequestOf(saved), await pendingNotes(agent.session)),
+      })
+    },
+  })), 'agent-compare: agent_compare_start tool')
+
+  ctx.effect(() => ctx.tools.register(defineTool({
+    name: 'agent_compare_status',
+    description: 'Report the state of an AgentCompare run (or the latest one for this main conversation): candidate stages, checks, adoption eligibility, the user\'s choice and adoption result. Reconcile interruption and owned previews when a previous host has exited. In a blind comparison, style and model names appear only after the user chose; an open comparison shows them throughout.',
+    parameters: { run_id: { type: 'string', description: 'Run id; omit for the latest run of this conversation.' } },
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[lib/core/deps-warm.js:61-90](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/blob/29e6ab84e7c9cd1c070b2a5f5fa4ab0ff42109e1/lib/core/deps-warm.js#L61-L90)
+**依据 2 · 源码核查**：[src/core/orchestrator.ts:218-234](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/blob/83706cc744d8e80ceea5ac45b49e2ed0b0444fff/src/core/orchestrator.ts#L218-L234)
 
-预热复制清单并检查依赖文件。
+普通目录及 Git 起点的差异。
 
 <details>
-<summary>查看原文（30行）</summary>
+<summary>查看原文（17行）</summary>
 
 ```text
-export async function stageManifests(projectDir, warmDir) {
-    await mkdir(warmDir, { recursive: true });
-    for (const file of NPM_MANIFESTS) {
-        const from = path.join(projectDir, file);
-        if (existsSync(from))
-            await copyFile(from, path.join(warmDir, file));
+    if (workspace.kind === 'repository') {
+      root = workspace.root
+      projectPath = workspace.projectPath || undefined
+    } else {
+      root = await createPrivateWorkspace(this.store.workspace(runId))
+      target = { kind: 'folder', ...(workspace.folder ? { folder: workspace.folder } : {}) }
     }
-    return { manifests: await manifestDigests(warmDir) };
-}
-export function sameManifests(a, b) {
-    return NPM_MANIFESTS.every(file => (a[file] ?? null) === (b[file] ?? null));
-}
-/** Files copied at once: enough to keep the disk busy, few enough to stay clear of open-file limits. */
-export const COPY_CONCURRENCY = 32;
-/**
- * Recreate `from` at `to` as an independent copy, so nothing a version's
- * checks write can reach the warm tree or another version. Files are copied
- * many at a time, and cloned where the file system can share blocks until a
- * write. Internal links are relocated into the copy. Escaping or dangling
- * links, redirected roots and a nonempty destination reject the copy so
- * the caller can use the version's own frozen install instead.
- */
-export async function copyTree(from, to) {
-    const plainDirectory = async (dir, role) => {
-        const info = await lstat(dir);
-        if (!info.isDirectory() || info.isSymbolicLink())
-            throw new Error(`${role} must be a plain directory`);
-    };
-    const inside = (root, target) => {
-        const relative = path.relative(root, target);
+    const info = await inspectProject(projectDirectory(root, projectPath))
+    const blind = input.blind !== false
+
+    const scratch = this.store.artifacts(runId)
+    await mkdir(scratch, { recursive: true })
+    const head = await headCommit(root)
+    const tree = await snapshotTree(root, scratch, ALWAYS_EXCLUDED)
+    const dirty = head === undefined ? true : tree !== (await treeOf(root, head))
+    const acceptance = await buildAcceptance(root, tree, info, input.checks, input.windowsProcessCompat ?? 'auto', projectPath)
+    const snapshotCommit = await commitTree(root, tree, [head], `agent-compare baseline ${runId}`)
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[lib/core/preview.js:301-370](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/blob/29e6ab84e7c9cd1c070b2a5f5fa4ab0ff42109e1/lib/core/preview.js#L301-L370)
+**依据 3 · 源码核查**：[src/core/orchestrator.ts:1126-1134](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/blob/83706cc744d8e80ceea5ac45b49e2ed0b0444fff/src/core/orchestrator.ts#L1126-L1134)
 
-项目脚本预览增加独立运行生命周期。
-
-<details>
-<summary>查看原文（70行）</summary>
+验收和预演状态门槛。
 
 ```text
-export function startScriptPreview(dir, command, opts = {}) {
-    return startHelperPreview(dir, opts, async (port) => {
-        const prepared = await prepareProjectProcess({ argv: command, cwd: dir, signal: opts.signal,
-            env: { PORT: String(port), HOST: '127.0.0.1', HOSTNAME: '127.0.0.1', BROWSER: 'none', FORCE_COLOR: '0', NO_COLOR: '1', CI: '1' } }, opts.prepareProjectProcess);
-        // Resolve the confined command exactly as other project processes are spawned.
-        const spec = spawnSpec(prepared.argv);
-        return {
-            argv: [process.execPath, PREVIEW_RUNNER, 'script', '--port', String(port), '--cwd', dir, ...(spec.shell ? ['--shell', '--', spec.file] : ['--', spec.file, ...spec.args])],
-            env: { ...prepared.env, ...helperEnvironment() },
-            ...(prepared.observeStderr ? { observeStderr: prepared.observeStderr } : {}),
-        };
-    });
-}
-/** The helper runs on the host's own runtime, which may be Electron. */
-function helperEnvironment() {
-    return { ELECTRON_RUN_AS_NODE: '1', ...(process.env.SystemRoot ? { SystemRoot: process.env.SystemRoot } : {}) };
-}
-async function startHelperPreview(dir, opts, launch) {
-    if (!existsSync(PREVIEW_RUNNER))
-        throw new PreviewError('预览辅助进程缺失，请重新安装插件', '');
-    const timeoutMs = opts.timeoutMs ?? 60_000;
-    const host = `ac-${randomBytes(16).toString('hex')}.localhost`;
-    let lastError;
-    for (let attempt = 0; attempt < 3; attempt++) {
-        opts.signal?.throwIfAborted();
-        const port = await freePort();
-        const launched = await launch(port, host);
-        const child = startLongRunning(launched.argv, { cwd: dir, env: launched.env });
-        const log = new DiagnosticLog(6000);
-        let closed = false;
-        const exit = new Promise((resolve) => child.once('close', () => { closed = true; resolve(); }));
-        child.stdout?.setEncoding('utf8').on('data', (d) => log.push(d));
-        child.stderr?.setEncoding('utf8').on('data', (d) => { log.push(d); launched.observeStderr?.(d); });
-        const url = `http://${host}:${port}/`;
-        const outcome = await waitReady(child, () => url, timeoutMs, opts.signal, ANSWERING);
-        if (outcome === 'ready' && child.pid !== undefined) {
-            const pid = child.pid;
-            let stopping;
-            return { url, port, pid, log, stop: () => closed ? Promise.resolve() : stopping ??= (async () => {
-                    try {
-                        await killTree(pid);
-                    }
-                    finally {
-                        if (!closed && child.exitCode === null && child.signalCode === null)
-                            child.kill('SIGKILL');
-                    }
-                    let timer;
-                    try {
-                        await Promise.race([exit, new Promise((_, reject) => { timer = setTimeout(() => reject(new Error(`预览进程 ${pid} 未在终止后退出`)), 5000); })]);
-                    }
-                    finally {
-                        if (timer)
-                            clearTimeout(timer);
-                    }
-                })().catch((error) => { stopping = undefined; throw error; }) };
+      if (c.verdict?.eligible !== true) {
+        throw new AdoptError('ineligible', `这一版没有通过共同验收，不能写入工作区：${(c.verdict?.reasons ?? ['没有验收结论']).join('；')}。可以另存为分支查看。`)
+      }
+      if (r.adoption?.rehearsal?.stopUnconfirmed) throw new AdoptError('state', '先前预演的进程停止状态未知，副本仍保留；请先检查该任务进程')
+      this.adoptionControllers.set(runId, { controller, record: r })
+      const signal = AbortSignal.any([this.lifetime.signal, controller.signal])
+      r.adoption = { label: pick, mode, state: 'rehearsing', startedAt: Date.now() }
+      r.state = 'adopting'
+      await this.save(r)
+```
+
+#### 缺口
+
+- 候选全量耗时、费用与人工比较成本未测
+  **影响**：不足以推广持续采用
+  **进一步探讨**：以同一验收用例记录所有候选和人手审阅的时间与模型额度
+
+<a id="research-q05"></a>
+
+<a id="detail-section-15"></a>
+
+### Q05 · 共同验收与留痕能否降低选择错误？
+
+**研究主题**：新假设与验证、贡献与相对优势
+
+#### 完整回答
+
+固定任务和同一验收，比较人工单版、双版但不显示过程、双版保留追踪和分阶段预检三种做法。事先定义误采用为选中后因共同验收、受影响文件或预览退出失败回退。分开记录选择错误、运行资源、到合格交付的时间与人工复核。可见文字检查可能降低把隐藏结果误判为完成的次数；会话和用户可见追踪也可能增加审阅负担。如果误采用不减少或总合格交付成本增长且质量无改善，假设不成立。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[src/core/checks.ts:93-119](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/blob/83706cc744d8e80ceea5ac45b49e2ed0b0444fff/src/core/checks.ts#L93-L119)
+
+实际检视可见文本而非仅依赖存在。
+
+<details>
+<summary>查看原文（27行）</summary>
+
+```text
+  let visibleMatch = false
+  const read = (element: Element): void => {
+    const style = getComputedStyle(element)
+    if (style.display === 'none' || style.contentVisibility === 'hidden') return
+    if (transparent.has(element)) {
+      const from = characters.length
+      characters += compact(element instanceof HTMLElement ? element.innerText : element.textContent ?? '')
+      hidden.push([from, characters.length])
+    } else if (!mixed.has(element) && style.display !== 'contents' && element instanceof HTMLElement) {
+      const text = element.innerText
+      if (text.includes(expected)) visibleMatch = true
+      characters += compact(text)
+    } else {
+      for (const child of element.childNodes) {
+        if (child instanceof Element) read(child)
+        else if (child.nodeType === Node.TEXT_NODE && style.visibility === 'visible') {
+          let value = child.nodeValue ?? ''
+          if (style.textTransform === 'uppercase') value = value.toUpperCase()
+          else if (style.textTransform === 'lowercase') value = value.toLowerCase()
+          else if (style.textTransform === 'capitalize') value = value.replace(/(^|\s)(\p{L})/gu, (_, space: string, letter: string) => space + letter.toUpperCase())
+          characters += compact(value)
         }
-        try {
-            await killTree(child.pid);
-        }
-        finally {
-            if (!closed && child.exitCode === null && child.signalCode === null)
-                child.kill('SIGKILL');
-        }
-        lastError = new PreviewError(outcome === 'exited' ? '预览服务在响应前退出' : outcome === 'aborted' ? 'cancelled' : `预览服务 ${Math.round(timeoutMs / 1000)} 秒内没有在指定端口响应`, log.toString());
-        if (outcome === 'aborted')
-            break;
-        if (outcome !== 'exited' || !/(EADDRINUSE|port .* (in use|already))/i.test(log.toString()))
-            break;
+      }
     }
-    throw lastError ?? new PreviewError('预览服务启动失败', '');
+  }
+  read(body)
+  if (visibleMatch) return true
+```
+
+</details>
+
+**依据 2 · 源码核查**：[src/host/index.ts:824-838](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare/blob/83706cc744d8e80ceea5ac45b49e2ed0b0444fff/src/host/index.ts#L824-L838)
+
+比较追踪和揭晓限制可作为实验变量。
+
+<details>
+<summary>查看原文（15行）</summary>
+
+```text
+    async trace(b) {
+      const runId = runIdOf(b), r = await comparer.get(runId)
+      const c = r?.candidates.find((x) => x.label === label(b.label))
+      if (r === undefined || c === undefined) throw new HttpError(404, '没有这个候选')
+      const stored = await comparer.readTrace(runId, c.label) ?? EMPTY_TRACE
+      return traceView(stored, { blind: !identitiesShown(r), ...(c.strategy ? { strategy: c.strategy } : {}), summary: b.summary === true })
+    },
+    async patch(b) {
+      const r = await comparer.get(runIdOf(b))
+      const c = r?.candidates.find((x) => x.label === label(b.label))
+      if (r === undefined || c?.patchFile === undefined) throw new HttpError(404, 'no patch')
+      // An open comparison shows every change from the start; a blind one after the pick.
+      if (!identitiesShown(r)) throw new HttpError(403, '选择之后才能查看改动')
+      const text = await readFile(c.patchFile, 'utf8')
+      return { sha256: c.patchSha256, truncated: text.length > 400_000, text: text.slice(0, 400_000) }
 ```
 
 </details>
 
 #### 缺口
 
-- 没有相同任务质量、模型用量和人工时间对照。
-  **影响**：无法判断净收益
-  **进一步探讨**：记录合格候选率、所有候选用量、人工时间和退出清理结果。
+- 只有机制和假设
+  **影响**：不能声称减少采用错误
+  **进一步探讨**：用非敏感临时目录固定任务并对三组采相同口径
 
 [返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)

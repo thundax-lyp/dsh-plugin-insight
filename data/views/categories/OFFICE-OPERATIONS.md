@@ -63,10 +63,11 @@
 | [QQBot 增强版](#plugin-1357268674-root) | 为 DeepSeek Harness 接入 QQ 群聊和单聊，支持管理会话、切换模型及发送交付文件。 | 已有 QQ 应用的 DSH 用户可以用专用单聊做一次低风险试用。 |
 | [Reactive Resume](#plugin-249995750-root) | 独立简历/求职文档应用，以认证MCP/API编辑用户文档、保留版本并生成PDF导出。 | [Q05](../../plugins/reactive-resume--reactive-resume/INSIGHT.md#research-q05)独立账户虚构数据/只读起步，版本+差异核后小写，PDF逐页验；不明退Web和本机已验文档。 |
 | [Recruiting Copilot](#plugin-1294614772-root) | 将招聘 Skill、平台浏览器观察和本地招聘看板接入 DSH。 | [Q03](../../plugins/viy1204--recruiting-copilot/INSIGHT.md#research-q03) 先用独立工作区。 |
+| [SystemOne 决策插件](#plugin-1369398336-packages-dsh-decision) | 为 DeepSeek Harness 提供 SystemOne 兼容的结构化判断工具，支持分类、条件概率和量表评分。 | [Q04](../../plugins/ecnu--eduwork--packages-dsh-decision/INSIGHT.md#research-q04) 用获准的样例问三个明确问题，再让复核人核对证据和拒选。 |
 | [Tencent Meeting CLI](#plugin-1203725733-root) | 基于 OAuth2 的腾讯会议命令行工具，支持会议、录制、纪要、报告及事件操作。 | [Q04](../../plugins/tencentcloud--tencentmeeting-cli/INSIGHT.md#research-q04) 小范围只读核身份/分页/原文，写和上传须具体授权；状态不明停并回GUI。 |
 | [WeLink DSH 插件](#plugin-1184366339-plugins-dsh-welink) | 在 DSH 中按需查看授权 WeLink 会话的日期，并在获准时读取或搜索有限消息。 | 先用虚构聊天与假后端，区分日期与正文许可；无法验证后端拒绝或结果去向时保留手工复制。 |
-| [Windows MCP 桌面集成](#plugin-1413849053-root) | 通过 DSH 的 MCP 桥连接 Windows 桌面工具，并提供会话开关、诊断和依赖版本管理。 | [Q06](../../plugins/hellohub1212--dsh-windows-mcp/INSIGHT.md#research-q06) 建议保持观察。 |
 | [公文全流程处理专家](#plugin-1306637593-root) | 在 DSH 中调用公文检查、修复与修订工具 | [Q04](../../plugins/linhut--gongwen-skill/INSIGHT.md#research-q04) 用虚构文档验证原件、取消与渲染。 |
+| [公文写作助手](#plugin-1288906094-root) | 在 DeepSeek Harness 中加载公文写作技能，提供文种模板、草稿核对清单和可选 Word 导出。 | [Q04](../../plugins/onlylt--wow-gongwen-writing/INSIGHT.md#research-q04) 建议先比对公开例行任务，用本单位流程核对初稿、来源与打印呈现。 |
 | [新诉讼可视化](#plugin-1294942686-root) | 把案件材料整理成有出处、可编辑和可打印的图表 | [Q04](../../plugins/miaoqichuan--new-litigation-visualization/INSIGHT.md#research-q04) 先以虚构材料试用时间轴，限制目标格式并保留复核。 |
 | [赤诚推送 chicheng-push](#plugin-1335382133-root) | 统一管理多种推送渠道，通过设置页、pushNotifier服务和HTTP API发送任务通知。 | 观察，继续从本机认证、最小凭证/目标与脱敏内容及明确受理证据入手。 |
 
@@ -886,6 +887,22 @@
 
 [查看完整分析](../../plugins/viy1204--recruiting-copilot/INSIGHT.md) · [返回表格](#category-index)
 
+<a id="plugin-1369398336-packages-dsh-decision"></a>
+
+## [SystemOne 决策插件](../../plugins/ecnu--eduwork--packages-dsh-decision/INSIGHT.md)
+
+[![GitHub ★ 435](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=435&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/ECNU/EduWork) [![npm 30d 1,751](https://img.shields.io/static/v1?label=npm+30d&message=1%2C751&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@eduwork/dsh-decision) [![最新发布 2026-11-12](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-12&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@eduwork/dsh-decision)
+
+> **用途**：有明确分流和材料验收规则的团队，可用同一份材料取得按题号保存的分类、概率及量表建议。[Q01](../../plugins/ecnu--eduwork--packages-dsh-decision/INSIGHT.md#research-q01)
+
+> **亮点**：把明确标准的决策问题变成可按题号核对的宿主工具，并由配置固定服务与身份。多个针对同一材料的判断共享请求、还能分别保留拒选或小数值。[Q01](../../plugins/ecnu--eduwork--packages-dsh-decision/INSIGHT.md#research-q01) [Q03](../../plugins/ecnu--eduwork--packages-dsh-decision/INSIGHT.md#research-q03)
+
+> **思考**：类型和范围校验不能确认建议准确。团队还要约定拒选、相近概率和服务超时由谁复核。[Q03](../../plugins/ecnu--eduwork--packages-dsh-decision/INSIGHT.md#research-q03) [Q04](../../plugins/ecnu--eduwork--packages-dsh-decision/INSIGHT.md#research-q04)
+
+> **建议**：将拒选和证据冲突交人工待查，保留原题和来源。用对照验证能否减少错误分流和复核时间。[Q05](../../plugins/ecnu--eduwork--packages-dsh-decision/INSIGHT.md#research-q05)
+
+[查看完整分析](../../plugins/ecnu--eduwork--packages-dsh-decision/INSIGHT.md) · [返回表格](#category-index)
+
 <a id="plugin-1203725733-root"></a>
 
 ## [Tencent Meeting CLI](../../plugins/tencentcloud--tencentmeeting-cli/INSIGHT.md)
@@ -918,22 +935,6 @@
 
 [查看完整分析](../../plugins/runzhliu--welink--plugins-dsh-welink/INSIGHT.md) · [返回表格](#category-index)
 
-<a id="plugin-1413849053-root"></a>
-
-## [Windows MCP 桌面集成](../../plugins/hellohub1212--dsh-windows-mcp/INSIGHT.md)
-
-[![GitHub ★ 2,200](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=2%2C200&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/helloHub1212/dsh-windows-mcp) [![npm 30d 826,247](https://img.shields.io/static/v1?label=npm+30d&message=826%2C247&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-windows-mcp) [![最新发布 2026-11-15](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-15&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-windows-mcp)
-
-> **用途**：适用对象是需要检查没有稳定 API 的 Windows 应用、且能准备独立测试桌面的 DSH 使用者。一个合格观察任务应同时给出当前窗口的可读描述与对应画面，由使用者核对目标，而不能只接受工具返回成功。原办法是人工截图并交接窗口状态，或自己维护 Windows-MCP 与宿主桥的配置。本包把桥配置、诊断、依赖版本管理和会话控制放入宿主，减少的是这些接线工作的分散，而非证明桌面任务更快。
-
-> **亮点**：[Q01](../../plugins/hellohub1212--dsh-windows-mcp/INSIGHT.md#research-q01) 显示，本包把官方桌面桥、依赖维护和诊断接到 DSH；[Q02](../../plugins/hellohub1212--dsh-windows-mcp/INSIGHT.md#research-q02) 与 [Q03](../../plugins/hellohub1212--dsh-windows-mcp/INSIGHT.md#research-q03) 进一步将授权按会话判定，并将工具可见性和分派拒绝分层。增量属于宿主集成及权限组织，Windows 操作能力仍归上游，节时收益没有实测。
-
-> **思考**：[Q02](../../plugins/hellohub1212--dsh-windows-mcp/INSIGHT.md#research-q02) 的有界决定表可能淘汰显式撤销，使判定回落到默认或祖先授权；[Q03](../../plugins/hellohub1212--dsh-windows-mcp/INSIGHT.md#research-q03) 的认证不可观察配置仍可处理写入。两者是源码边界，未复现越权；它们使“会话开关就是完整安全边界”的主张不能直接成立。
-
-> **建议**：[Q04](../../plugins/hellohub1212--dsh-windows-mcp/INSIGHT.md#research-q04) 提出将诊断冲突作为观察到交互的分阶段门槛；[Q02](../../plugins/hellohub1212--dsh-windows-mcp/INSIGHT.md#research-q02) 提出将明确撤销与可淘汰的允许缓存分开。二者均未验证，应分别比较错目标操作、撤销后分派、误拦及额外人工；若改善不能抵偿新增负担，就退回简单禁用桥和人工确认。
-
-[查看完整分析](../../plugins/hellohub1212--dsh-windows-mcp/INSIGHT.md) · [返回表格](#category-index)
-
 <a id="plugin-1306637593-root"></a>
 
 ## [公文全流程处理专家](../../plugins/linhut--gongwen-skill/INSIGHT.md)
@@ -949,6 +950,22 @@
 > **建议**：[Q05](../../plugins/linhut--gongwen-skill/INSIGHT.md#research-q05) 能减少固定排版工时而保持文本可核查。
 
 [查看完整分析](../../plugins/linhut--gongwen-skill/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1288906094-root"></a>
+
+## [公文写作助手](../../plugins/onlylt--wow-gongwen-writing/INSIGHT.md)
+
+[![GitHub ★ 61](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=61&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/onlyLT/wow-gongwen-writing)
+
+> **用途**：整理公共会议材料和例行通知的人，可以先将已知事实与待核事项拆出来，再用既有核稿流程验证初稿。
+
+> **亮点**：[Q01](../../plugins/onlylt--wow-gongwen-writing/INSIGHT.md#research-q01) 确认宿主技能注册。[Q02](../../plugins/onlylt--wow-gongwen-writing/INSIGHT.md#research-q02) 的占位与文种流程、[Q03](../../plugins/onlylt--wow-gongwen-writing/INSIGHT.md#research-q03) 的结构渲染把起草、复核和打印前确认分成可检查的步骤。
+
+> **思考**：[Q02](../../plugins/onlylt--wow-gongwen-writing/INSIGHT.md#research-q02) 的规则由模型执行，[Q03](../../plugins/onlylt--wow-gongwen-writing/INSIGHT.md#research-q03) 的保存结果不能证明事实真实、审签完成或实际 Word 版式符合机构要求。
+
+> **建议**：[Q04](../../plugins/onlylt--wow-gongwen-writing/INSIGHT.md#research-q04) 提出待验证的来源索引，让核稿人逐条从占位或事实回到同一份材料。
+
+[查看完整分析](../../plugins/onlylt--wow-gongwen-writing/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1294942686-root"></a>
 
@@ -986,4 +1003,4 @@
 
 ## 更新时间
 
-2026-11-23
+2026-11-30

@@ -1,0 +1,45 @@
+{
+    "repository": "xgone/dsh-remote",
+    "repository_id": 1335750234,
+    "captured_at": "2026-11-30T07:40:10.738Z",
+    "window_start": "2026-10-31T07:40:10.738Z",
+    "stars": 48,
+    "pushed_at": "2026-11-29T12:23:51Z",
+    "issues": {
+        "open": 1,
+        "closed": 13,
+        "created_30d": 3,
+        "closed_30d": 4,
+        "updated_30d": 5
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-11-29T12:39:16.266Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "0516564af780930e942818a7ac43418a6757e9ed",
+        "blob_sha": "3dda3cc44a06c99c69c834d9effb6219c28467ca",
+        "errors_blob_sha": "106180b943dc48f5c70b53d8fc9f38de62132c12",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "@xgone/dsh-remote",
+        "captured_at": "2026-11-30T00:22:11.941Z",
+        "window_start": "2026-10-31",
+        "window_end": "2026-11-29",
+        "downloads_30d": 3989,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-31:2026-11-29/%40xgone%2Fdsh-remote",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-08-16T09:00:42.816Z",
+            "captured_at": "2026-11-30T00:22:11.941Z",
+            "source_url": "https://registry.npmjs.org/%40xgone%2Fdsh-remote",
+            "error": null,
+            "latest_version": "0.4.4",
+            "latest_published_at": "2026-11-29T12:25:53.556Z",
+            "latest_error": null
+        }
+    }
+}

@@ -1,0 +1,45 @@
+{
+    "repository": "xohmai/dsh-session-delete",
+    "repository_id": 1338268249,
+    "captured_at": "2026-11-30T07:40:10.738Z",
+    "window_start": "2026-10-31T07:40:10.738Z",
+    "stars": 49,
+    "pushed_at": "2026-11-20T09:33:23Z",
+    "issues": {
+        "open": 0,
+        "closed": 3,
+        "created_30d": 1,
+        "closed_30d": 1,
+        "updated_30d": 1
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-11-29T12:39:16.266Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "0516564af780930e942818a7ac43418a6757e9ed",
+        "blob_sha": "3dda3cc44a06c99c69c834d9effb6219c28467ca",
+        "errors_blob_sha": "106180b943dc48f5c70b53d8fc9f38de62132c12",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-session-delete",
+        "captured_at": "2026-11-30T07:40:10.738Z",
+        "window_start": "2026-10-31",
+        "window_end": "2026-11-29",
+        "downloads_30d": 3246,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-31:2026-11-29/dsh-session-delete",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-08-18T18:05:11.747Z",
+            "captured_at": "2026-11-30T07:40:10.738Z",
+            "source_url": "https://registry.npmjs.org/dsh-session-delete",
+            "error": null,
+            "latest_version": "0.1.0",
+            "latest_published_at": "2026-08-18T18:05:11.949Z",
+            "latest_error": null
+        }
+    }
+}

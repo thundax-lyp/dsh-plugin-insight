@@ -15,6 +15,7 @@
 | [@a9i5k4/dsh-ark9canvas](#plugin-1352959121-root) | 提供Harness生图与改图工作台、Agent生图工具、人工审批、多渠道和生成记录。 | 建议观察，先在低余额独立渠道评估审批对象、长提示词、渠道切换和超时查询。 |
 | [Adult Tension](#plugin-1339714338-root) | 面向成年人的中文互动叙事 Skill，用本地 Python 运行时管理剧情状态、时间、边界与存档。 | 只用中性合成内容和隔离项目验证存档恢复。 |
 | [AI Novel Writer for DeepSeek Harness](#plugin-1275436512-plugins-dsh-ai-novel-writer) | 在DSH Web管理本地小说项目，通过V1单资产审批或V2人审提案协作写作。 | 新用户观察冻结版本，先核兼容/备份恢复；已有用户在独立副本核read-propose-human apply-read，逐item核状态，不以Git替代DB备份。 |
+| [AiToEarn](#plugin-937970237-skills-dsh-plugin-aitoearn) | 在 DeepSeek Harness 对接 AiToEarn 的内容工具，生成文案、图像、视频和音频，并对接发布渠道。 | [Q05](../../plugins/yikart--aitoearn--skills-dsh-plugin-aitoearn/INSIGHT.md#research-q05) 先核对测试站点和只读工具，用样稿检查素材地址。 |
 | [Answer me with HTML](#plugin-1401476500-root) | 将 Agent 的短 Markdown 草稿与图关系渲染为单页 HTML，DSH bundle 安装文件系统 Skill。 | [Q04](../../plugins/qingyuna--answer-me-with-html/INSIGHT.md#research-q04) 先用非敏感项目对比原流程，按合格交付计事实差错、用时、输入及输出 token。 |
 | [Atlas Cloud Skills](#plugin-1175716983-root) | 提供 Atlas Cloud 多媒体生成指南、视频提示技能和示例工作流。 | [Q04](../../plugins/atlascloudai--atlas-cloud-skills/INSIGHT.md#research-q04) 建议先核素材许可、服务政策和预算，使用非敏感小样；任务状态未知时保留 ID 回查，不盲目新提交。 |
 | [Awesome GPT-Image2](#plugin-1220744720-root) | 收录 GPT-Image2 画廊案例和工业提示词模板，并提供辅助选择模板与风格的 Skill。 | [Q04](../../plugins/freestylefly--awesome-gpt-image-2/INSIGHT.md#research-q04) 先用一份商品海报简报对比两种写法，再按文案、比例、构图和返工次数决定是否继续参考。 |
@@ -142,6 +143,22 @@
 > **建议**：[Q05](../../plugins/ethanyoq--ai-novel-writer--plugins-dsh-ai-novel-writer/INSIGHT.md#research-q05)提出未验证的基线差异/叙事约束冲突预览加应用后回读；同章对照错误接受、返工与人审成本，不改善就放弃，不能借用桌面审稿或算当前贡献。
 
 [查看完整分析](../../plugins/ethanyoq--ai-novel-writer--plugins-dsh-ai-novel-writer/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-937970237-skills-dsh-plugin-aitoearn"></a>
+
+## [AiToEarn](../../plugins/yikart--aitoearn--skills-dsh-plugin-aitoearn/INSIGHT.md)
+
+[![GitHub ★ 28,869](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=28%2C869&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/yikart/AiToEarn)
+
+> **用途**：运营人员可在 DSH 里整理一份内容样稿，交回可打开的素材和各目标渠道的任务状态。[Q01](../../plugins/yikart--aitoearn--skills-dsh-plugin-aitoearn/INSIGHT.md#research-q01)
+
+> **亮点**：在同一 DSH 配置中载入按制作场景组织的 Skill，并按授权动态更新可用工具。对反复提交相似素材的运营人员，能在候选工具可用时接上制作、确认与查询过程。[Q01](../../plugins/yikart--aitoearn--skills-dsh-plugin-aitoearn/INSIGHT.md#research-q01) [Q02](../../plugins/yikart--aitoearn--skills-dsh-plugin-aitoearn/INSIGHT.md#research-q02)
+
+> **思考**：拿到任务号、等待队列或渠道引导后，仍须查明每个渠道是否完成。客户端对非文本和提示的呈现也有边界。[Q03](../../plugins/yikart--aitoearn--skills-dsh-plugin-aitoearn/INSIGHT.md#research-q03) [Q04](../../plugins/yikart--aitoearn--skills-dsh-plugin-aitoearn/INSIGHT.md#research-q04)
+
+> **建议**：可给每个渠道输出带记录和证据的状态回执，单独标出排队、人工交接及失败。用合成状态序列验证是否减少误报与重复创建。[Q06](../../plugins/yikart--aitoearn--skills-dsh-plugin-aitoearn/INSIGHT.md#research-q06)
+
+[查看完整分析](../../plugins/yikart--aitoearn--skills-dsh-plugin-aitoearn/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1401476500-root"></a>
 
@@ -1411,4 +1428,4 @@
 
 ## 更新时间
 
-2026-11-23
+2026-11-30

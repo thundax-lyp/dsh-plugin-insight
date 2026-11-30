@@ -1,0 +1,45 @@
+{
+    "repository": "klarkxy/dsh-plugins",
+    "repository_id": 1355954142,
+    "captured_at": "2026-11-30T07:40:10.738Z",
+    "window_start": "2026-10-31T07:40:10.738Z",
+    "stars": 34,
+    "pushed_at": "2026-11-30T07:48:40Z",
+    "issues": {
+        "open": 0,
+        "closed": 9,
+        "created_30d": 9,
+        "closed_30d": 9,
+        "updated_30d": 9
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-11-30T02:57:58.649Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "0516564af780930e942818a7ac43418a6757e9ed",
+        "blob_sha": "3dda3cc44a06c99c69c834d9effb6219c28467ca",
+        "errors_blob_sha": "106180b943dc48f5c70b53d8fc9f38de62132c12",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "@klarkxy/dsh-dev-index",
+        "captured_at": "2026-11-30T00:22:11.941Z",
+        "window_start": "2026-10-31",
+        "window_end": "2026-11-29",
+        "downloads_30d": 4142,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-31:2026-11-29/%40klarkxy%2Fdsh-dev-index",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-09-26T01:20:50.914Z",
+            "captured_at": "2026-11-30T00:22:11.941Z",
+            "source_url": "https://registry.npmjs.org/%40klarkxy%2Fdsh-dev-index",
+            "error": null,
+            "latest_version": "0.3.7",
+            "latest_published_at": "2026-11-24T06:55:16.387Z",
+            "latest_error": null
+        }
+    }
+}
