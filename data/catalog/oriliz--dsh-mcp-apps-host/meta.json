@@ -1,0 +1,45 @@
+{
+    "repository": "oriliz/dsh-mcp-apps-host",
+    "repository_id": 1340857382,
+    "captured_at": "2026-11-30T07:40:10.738Z",
+    "window_start": "2026-10-31T07:40:10.738Z",
+    "stars": 214,
+    "pushed_at": "2026-11-17T17:06:47Z",
+    "issues": {
+        "open": 0,
+        "closed": 0,
+        "created_30d": 0,
+        "closed_30d": 0,
+        "updated_30d": 0
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-11-29T12:39:16.266Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "0516564af780930e942818a7ac43418a6757e9ed",
+        "blob_sha": "3dda3cc44a06c99c69c834d9effb6219c28467ca",
+        "errors_blob_sha": "106180b943dc48f5c70b53d8fc9f38de62132c12",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "@deepseek-ai/dsh-mcp-apps-host",
+        "captured_at": "2026-11-30T07:40:10.738Z",
+        "window_start": "2026-10-31",
+        "window_end": "2026-11-29",
+        "downloads_30d": null,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-31:2026-11-29/%40deepseek-ai%2Fdsh-mcp-apps-host",
+        "error": "HTTP 404",
+        "publication": {
+            "first_published_at": null,
+            "captured_at": "2026-11-30T07:40:10.738Z",
+            "source_url": "https://registry.npmjs.org/%40deepseek-ai%2Fdsh-mcp-apps-host",
+            "error": "HTTP 404",
+            "latest_version": null,
+            "latest_published_at": null,
+            "latest_error": "HTTP 404"
+        }
+    }
+}

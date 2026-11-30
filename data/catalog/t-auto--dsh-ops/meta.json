@@ -1,34 +1,34 @@
 {
     "repository": "T-Auto/dsh-ops",
     "repository_id": 1409893258,
-    "captured_at": "2026-11-23T02:28:08.405Z",
-    "window_start": "2026-10-24T02:28:08.405Z",
-    "stars": 5977,
-    "pushed_at": "2026-11-22T09:43:54Z",
+    "captured_at": "2026-11-30T07:40:10.738Z",
+    "window_start": "2026-10-31T07:40:10.738Z",
+    "stars": 6083,
+    "pushed_at": "2026-11-28T23:00:25Z",
     "issues": {
-        "open": 29,
-        "closed": 526,
-        "created_30d": 375,
-        "closed_30d": 387,
-        "updated_30d": 417
+        "open": 43,
+        "closed": 542,
+        "created_30d": 330,
+        "closed_30d": 334,
+        "updated_30d": 377
     },
     "errors": [],
     "archived": false,
     "npm": {
         "package_name": "dsh-ops",
-        "captured_at": "2026-11-22T11:31:46.615Z",
-        "window_start": "2026-10-23",
-        "window_end": "2026-11-21",
-        "downloads_30d": 258191,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-23:2026-11-21/dsh-ops",
+        "captured_at": "2026-11-28T17:36:20.592Z",
+        "window_start": "2026-10-29",
+        "window_end": "2026-11-27",
+        "downloads_30d": 229610,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-29:2026-11-27/dsh-ops",
         "error": null,
         "publication": {
             "first_published_at": "2026-10-08T11:18:08.527Z",
-            "captured_at": "2026-11-22T11:31:46.615Z",
+            "captured_at": "2026-11-28T17:36:20.592Z",
             "source_url": "https://registry.npmjs.org/dsh-ops",
             "error": null,
-            "latest_version": "0.5.5",
-            "latest_published_at": "2026-11-14T11:56:18.686Z",
+            "latest_version": "0.5.7",
+            "latest_published_at": "2026-11-27T08:02:19.338Z",
             "latest_error": null
         }
     }

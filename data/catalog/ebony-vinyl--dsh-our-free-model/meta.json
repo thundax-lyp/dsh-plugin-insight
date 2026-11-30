@@ -1,27 +1,27 @@
 {
     "repository": "Ebony-Vinyl/dsh-our-free-model",
     "repository_id": 1385896447,
-    "captured_at": "2026-11-14T11:35:36.890Z",
-    "window_start": "2026-10-15T11:35:36.890Z",
-    "stars": 72723,
-    "pushed_at": "2026-11-13T07:47:23Z",
+    "captured_at": "2026-11-30T07:40:10.738Z",
+    "window_start": "2026-10-31T07:40:10.738Z",
+    "stars": 90737,
+    "pushed_at": "2026-11-30T07:19:06Z",
     "issues": {
-        "open": 146,
-        "closed": 368,
-        "created_30d": 291,
-        "closed_30d": 312,
-        "updated_30d": 429
+        "open": 97,
+        "closed": 504,
+        "created_30d": 169,
+        "closed_30d": 144,
+        "updated_30d": 210
     },
     "errors": [],
     "archived": false,
     "git_cache": {
-        "captured_at": "2026-11-13T20:19:06.833Z",
+        "captured_at": "2026-11-30T02:57:58.649Z",
         "source_repository": "thundax-lyp/dsh-plugin-meta",
         "path": "data/GIT-META.jsonl",
         "errors_path": "data/GIT-ERRORS.jsonl",
-        "commit_sha": "1df1813a06fccf07f8cea14e5e23bd87133eec77",
-        "blob_sha": "d871afc1dbd83319c94b275acde8f27704d39aa2",
-        "errors_blob_sha": "89da96286f5fdd559e776fe9d6fd582058e6f94f",
+        "commit_sha": "0516564af780930e942818a7ac43418a6757e9ed",
+        "blob_sha": "3dda3cc44a06c99c69c834d9effb6219c28467ca",
+        "errors_blob_sha": "106180b943dc48f5c70b53d8fc9f38de62132c12",
         "latest_error": null
     }
 }

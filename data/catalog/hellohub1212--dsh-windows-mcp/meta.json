@@ -1,16 +1,16 @@
 {
     "repository": "helloHub1212/dsh-windows-mcp",
     "repository_id": 1413849053,
-    "captured_at": "2026-11-23T02:28:08.405Z",
-    "window_start": "2026-10-24T02:28:08.405Z",
-    "stars": 2200,
-    "pushed_at": "2026-11-15T12:12:09Z",
+    "captured_at": "2026-11-30T07:40:10.738Z",
+    "window_start": "2026-10-31T07:40:10.738Z",
+    "stars": 2955,
+    "pushed_at": "2026-11-29T05:26:10Z",
     "issues": {
-        "open": 0,
-        "closed": 11,
-        "created_30d": 11,
-        "closed_30d": 11,
-        "updated_30d": 11
+        "open": 1,
+        "closed": 13,
+        "created_30d": 14,
+        "closed_30d": 13,
+        "updated_30d": 14
     },
     "errors": [],
     "archived": false,

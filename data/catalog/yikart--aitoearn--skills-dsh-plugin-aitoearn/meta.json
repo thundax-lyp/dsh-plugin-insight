@@ -1,0 +1,45 @@
+{
+    "repository": "yikart/AiToEarn",
+    "repository_id": 937970237,
+    "captured_at": "2026-11-30T07:40:10.738Z",
+    "window_start": "2026-10-31T07:40:10.738Z",
+    "stars": 28869,
+    "pushed_at": "2026-11-27T13:58:30Z",
+    "issues": {
+        "open": 0,
+        "closed": 382,
+        "created_30d": 6,
+        "closed_30d": 27,
+        "updated_30d": 27
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-11-29T12:39:16.266Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "0516564af780930e942818a7ac43418a6757e9ed",
+        "blob_sha": "3dda3cc44a06c99c69c834d9effb6219c28467ca",
+        "errors_blob_sha": "106180b943dc48f5c70b53d8fc9f38de62132c12",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-plugin-aitoearn",
+        "captured_at": "2026-11-30T07:40:10.738Z",
+        "window_start": "2026-10-31",
+        "window_end": "2026-11-29",
+        "downloads_30d": null,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-31:2026-11-29/dsh-plugin-aitoearn",
+        "error": "HTTP 404",
+        "publication": {
+            "first_published_at": null,
+            "captured_at": "2026-11-30T07:40:10.738Z",
+            "source_url": "https://registry.npmjs.org/dsh-plugin-aitoearn",
+            "error": "HTTP 404",
+            "latest_version": null,
+            "latest_published_at": null,
+            "latest_error": "HTTP 404"
+        }
+    }
+}

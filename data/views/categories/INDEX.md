@@ -8,20 +8,20 @@
 
 | 分类 | 适用任务 | 插件数 |
 | --- | --- | ---: |
-| [个人效率](PERSONAL-PRODUCTIVITY.md) | 输入、会话、快捷操作与个人工作体验 | 425 |
-| [办公与运营](OFFICE-OPERATIONS.md) | 工作记录、日程、团队用量与日常运营 | 57 |
-| [研究与知识](RESEARCH-KNOWLEDGE.md) | 信息检索、网页读取、笔记与长期知识 | 175 |
-| [软件交付](SOFTWARE-DELIVERY.md) | 代码开发、任务编排、调试与交付流程 | 444 |
-| [内容生产](CONTENT-CREATION.md) | 写作、语音、图片与视频内容生产 | 82 |
+| [个人效率](PERSONAL-PRODUCTIVITY.md) | 输入、会话、快捷操作与个人工作体验 | 429 |
+| [办公与运营](OFFICE-OPERATIONS.md) | 工作记录、日程、团队用量与日常运营 | 58 |
+| [研究与知识](RESEARCH-KNOWLEDGE.md) | 信息检索、网页读取、笔记与长期知识 | 176 |
+| [软件交付](SOFTWARE-DELIVERY.md) | 代码开发、任务编排、调试与交付流程 | 449 |
+| [内容生产](CONTENT-CREATION.md) | 写作、语音、图片与视频内容生产 | 83 |
 | [客户服务](CUSTOMER-SERVICE.md) | 客户沟通、服务响应与支持流程 | 1 |
-| [基础设施](INFRASTRUCTURE.md) | 模型接入、认证、运行环境与系统支撑 | 226 |
+| [基础设施](INFRASTRUCTURE.md) | 模型接入、认证、运行环境与系统支撑 | 228 |
 | [其他](OTHER.md) | 其他尚未归入上述场景的插件 | 5 |
 
 ## 分类 Star 榜
 
 > 各类按 GitHub Star 排序。Star 反映关注度，使用建议请看完整分析。
 
-### [个人效率（425）](PERSONAL-PRODUCTIVITY.md)
+### [个人效率（429）](PERSONAL-PRODUCTIVITY.md)
 
 | 插件 | 主要用途 | GitHub Star |
 | --- | --- | ---: |
@@ -33,7 +33,7 @@
 
 [查看全部插件 →](PERSONAL-PRODUCTIVITY.md)
 
-### [办公与运营（57）](OFFICE-OPERATIONS.md)
+### [办公与运营（58）](OFFICE-OPERATIONS.md)
 
 | 插件 | 主要用途 | GitHub Star |
 | --- | --- | ---: |
@@ -41,11 +41,11 @@
 | [NocoBase](../../plugins/nocobase--nocobase/INSIGHT.md) | 用于构建、运行和持续演进业务系统的开源应用平台，提供权限、工作流及 Agent 集成。 | [![GitHub Star 24,868](https://img.shields.io/static/v1?label=&message=24%2C868&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/nocobase/nocobase) |
 | [BrowserSkill for DeepSeek Harness](../../plugins/tencent--browserskill--packages-dsh-plugin-browserskill/INSIGHT.md) | 在 DeepSeek Harness 中注册 BrowserSkill 技能，并为 bsk 命令提供路径配置和首次安装指引。 | [![GitHub Star 10,508](https://img.shields.io/static/v1?label=&message=10%2C508&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/Tencent/BrowserSkill) |
 | [BrowserSkill](../../plugins/tencent--browserskill/INSIGHT.md) | 把可调用 bsk 的 Agent 接入 Chrome 或 Edge 的任务窗口，支持网页观察、交互和人工协作。 | [![GitHub Star 10,163](https://img.shields.io/static/v1?label=&message=10%2C163&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/Tencent/BrowserSkill) |
-| [Windows MCP 桌面集成](../../plugins/hellohub1212--dsh-windows-mcp/INSIGHT.md) | 通过 DSH 的 MCP 桥连接 Windows 桌面工具，并提供会话开关、诊断和依赖版本管理。 | [![GitHub Star 2,200](https://img.shields.io/static/v1?label=&message=2%2C200&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/helloHub1212/dsh-windows-mcp) |
+| [dsh-univer-office](../../plugins/dream-num--dsh-univer-office/INSIGHT.md) | 在 DeepSeek Harness 中创建、编辑和审阅电子表格、文档与演示文稿，并导出受支持的办公文件。 | [![GitHub Star 706](https://img.shields.io/static/v1?label=&message=706&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/dream-num/dsh-univer-office) |
 
 [查看全部插件 →](OFFICE-OPERATIONS.md)
 
-### [研究与知识（175）](RESEARCH-KNOWLEDGE.md)
+### [研究与知识（176）](RESEARCH-KNOWLEDGE.md)
 
 | 插件 | 主要用途 | GitHub Star |
 | --- | --- | ---: |
@@ -57,27 +57,27 @@
 
 [查看全部插件 →](RESEARCH-KNOWLEDGE.md)
 
-### [软件交付（444）](SOFTWARE-DELIVERY.md)
+### [软件交付（449）](SOFTWARE-DELIVERY.md)
 
 | 插件 | 主要用途 | GitHub Star |
 | --- | --- | ---: |
 | [REA](../../plugins/morluto--rea/INSIGHT.md) | 通过终端或 MCP 调查原生二进制、JavaScript、Electron、.NET 与网站，输出分析证据及限制。 | [![GitHub Star 462,580](https://img.shields.io/static/v1?label=&message=462%2C580&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/morluto/rea) |
 | [OpenDesign](../../plugins/nexu-io--open-design/INSIGHT.md) | 连接编码 Agent、设计系统、原型预览和团队反馈的独立设计工作区。 | [![GitHub Star 106,098](https://img.shields.io/static/v1?label=&message=106%2C098&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/nexu-io/open-design) |
-| [Archify DSH](../../plugins/tt-a1i--archify--integrations-deepseek-harness/INSIGHT.md) | 通过 DeepSeek Harness 文件系统 Skill 提供器加载随包分发的 Archify 图表技能。 | [![GitHub Star 96,236](https://img.shields.io/static/v1?label=&message=96%2C236&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/tt-a1i/archify) |
+| [Archify DSH](../../plugins/tt-a1i--archify--integrations-deepseek-harness/INSIGHT.md) | 为 DeepSeek Harness 的文件系统 Skill 提供器分发 Archify，支持生成仓库架构图与交互式说明页面。 | [![GitHub Star 101,418](https://img.shields.io/static/v1?label=&message=101%2C418&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/tt-a1i/archify) |
 | [Archify](../../plugins/tt-a1i--archify/INSIGHT.md) | 让 Agent 将需求或代码关系制作成可交互的独立 HTML 图表和说明页。 | [![GitHub Star 94,540](https://img.shields.io/static/v1?label=&message=94%2C540&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/tt-a1i/archify) |
 | [Ruflo](../../plugins/ruvnet--ruflo/INSIGHT.md) | 独立CLI/MCP协调工具，登记角色和任务、路由模型请求并集中记录状态与策略。 | [![GitHub Star 80,987](https://img.shields.io/static/v1?label=&message=80%2C987&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/ruvnet/ruflo) |
 
 [查看全部插件 →](SOFTWARE-DELIVERY.md)
 
-### [内容生产（82）](CONTENT-CREATION.md)
+### [内容生产（83）](CONTENT-CREATION.md)
 
 | 插件 | 主要用途 | GitHub Star |
 | --- | --- | ---: |
 | [Next AI Draw.io DSH](../../plugins/dayuanjiang--next-ai-draw-io--packages-dsh-plugin/INSIGHT.md) | 在 DSH 接入 draw.io MCP 工具和可手工编辑、带版本与撤销的侧栏画布。 | [![GitHub Star 36,815](https://img.shields.io/static/v1?label=&message=36%2C815&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/DayuanJiang/next-ai-draw-io) |
 | [Awesome GPT-Image2](../../plugins/freestylefly--awesome-gpt-image-2/INSIGHT.md) | 收录 GPT-Image2 画廊案例和工业提示词模板，并提供辅助选择模板与风格的 Skill。 | [![GitHub Star 35,670](https://img.shields.io/static/v1?label=&message=35%2C670&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/freestylefly/awesome-gpt-image-2) |
+| [AiToEarn](../../plugins/yikart--aitoearn--skills-dsh-plugin-aitoearn/INSIGHT.md) | 在 DeepSeek Harness 对接 AiToEarn 的内容工具，生成文案、图像、视频和音频，并对接发布渠道。 | [![GitHub Star 28,869](https://img.shields.io/static/v1?label=&message=28%2C869&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/yikart/AiToEarn) |
 | [PicGo](../../plugins/molunerfinn--picgo/INSIGHT.md) | 桌面图片上传与管理工具，支持多图床配置、剪贴板和外部工具接入，并返回可粘贴链接。 | [![GitHub Star 27,409](https://img.shields.io/static/v1?label=&message=27%2C409&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/Molunerfinn/PicGo) |
 | [OpenPencil](../../plugins/zseven-w--openpencil/INSIGHT.md) | 独立桌面与 Web 设计应用，支持通过 MCP 读写可编辑 .op 文档和导出代码。 | [![GitHub Star 7,134](https://img.shields.io/static/v1?label=&message=7%2C134&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/ZSeven-W/openpencil) |
-| [Answer me with HTML](../../plugins/qingyuna--answer-me-with-html/INSIGHT.md) | 将 Agent 的短 Markdown 草稿与图关系渲染为单页 HTML，DSH bundle 安装文件系统 Skill。 | [![GitHub Star 6,062](https://img.shields.io/static/v1?label=&message=6%2C062&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/QingYunA/answer-me-with-html) |
 
 [查看全部插件 →](CONTENT-CREATION.md)
 
@@ -89,15 +89,15 @@
 
 [查看全部插件 →](CUSTOMER-SERVICE.md)
 
-### [基础设施（226）](INFRASTRUCTURE.md)
+### [基础设施（228）](INFRASTRUCTURE.md)
 
 | 插件 | 主要用途 | GitHub Star |
 | --- | --- | ---: |
 | [DeepSeek Harness](../../plugins/deepseek-ai--deepseek-harness/INSIGHT.md) | 基于 Cordis 插件架构的开源 Agent 宿主，可组合模型、工具、执行策略、会话与交互界面。 | [![GitHub Star 273,708](https://img.shields.io/static/v1?label=&message=273%2C708&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness) |
-| [Our Free Model](../../plugins/ebony-vinyl--dsh-our-free-model/INSIGHT.md) | 在 DeepSeek Harness 中接入匿名与已配置的模型通道，提供组合路由、设置面板和本地转发。 | [![GitHub Star 72,723](https://img.shields.io/static/v1?label=&message=72%2C723&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/Ebony-Vinyl/dsh-our-free-model) |
+| [Our Free Model](../../plugins/ebony-vinyl--dsh-our-free-model/INSIGHT.md) | 为 DeepSeek Harness 提供免费及已配置的模型渠道、候选模型组合和本地转发，并在设置页查看状态与用量。 | [![GitHub Star 90,737](https://img.shields.io/static/v1?label=&message=90%2C737&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/Ebony-Vinyl/dsh-our-free-model) |
 | [OpenViking](../../plugins/volcengine--openviking/INSIGHT.md) | 为 AI Agent 组织、浏览、检索与复用知识、记忆和技能的上下文数据库。 | [![GitHub Star 41,761](https://img.shields.io/static/v1?label=&message=41%2C761&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/volcengine/OpenViking) |
 | [EverOS](../../plugins/evermind-ai--everos/INSIGHT.md) | 面向 Agent 和应用的本地 Markdown 记忆运行时，提供提取、后台索引、检索与删除接口。 | [![GitHub Star 13,823](https://img.shields.io/static/v1?label=&message=13%2C823&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/EverMind-AI/EverOS) |
-| [DSH Market 插件市场](../../plugins/dsh-market--dsh-market/INSIGHT.md) | 在 DSH 中浏览、搜索、安装和更新社区插件，提供 AI 查找、配置备份与恢复入口。 | [![GitHub Star 13,234](https://img.shields.io/static/v1?label=&message=13%2C234&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/dsh-market/dsh-market) |
+| [DSH 插件市场](../../plugins/dsh-market--dsh-market/INSIGHT.md) | 在 DeepSeek Harness 中查找插件、比较兼容版本、安装和更新包，并管理配置备份和更新提醒。 | [![GitHub Star 13,797](https://img.shields.io/static/v1?label=&message=13%2C797&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/dsh-market/dsh-market) |
 
 [查看全部插件 →](INFRASTRUCTURE.md)
 
@@ -115,4 +115,4 @@
 
 ## 更新时间
 
-2026-11-23
+2026-11-30

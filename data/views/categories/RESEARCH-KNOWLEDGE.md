@@ -186,6 +186,7 @@
 | [乔木 RSS](#plugin-1396833540-root) | 把 RSS 订阅阅读、版本切换和带原文的伴读放进 DSH | [Q04](../../plugins/joeseesun--qiaomu-rss-dsh/INSIGHT.md#research-q04) 先用公开或虚构 RSS，保持实验室关闭。 |
 | [乔木 UI 学习](#plugin-1435757109-root) | 在 DSH 浏览设计参考、学习UI词汇与测验，并保存点评和Markdown。 | [Q03](../../plugins/joeseesun--qiaomu-ui-learn-dsh/INSIGHT.md#research-q03) 先独立目录验证一条笔记。 |
 | [刷 B 站（子代理版）](#plugin-1425127697-root) | 让 DSH 伙伴派子代理搜索 B 站、阅读字幕与评论，形成内部报告并按配置传递给用户。 | 保留观察。 |
+| [同花顺金融数据](#plugin-1263497845-dsh-plugins-hithink-finance) | 在 DeepSeek Harness 接入同花顺金融数据，显示行情、财报与图表，并保存可回访和刷新的工作台看板。 | [Q05](../../plugins/hithink-tech-org--financial-api--dsh-plugins-hithink-finance/INSIGHT.md#research-q05) 用已许可的历史数据做一页小看板，先对照原表确认记录日及实际来源，再判断定期回访是否有价值。 |
 | [灵枢（Lingshu）](#plugin-1334211162-root) | 把 DSH 会话接入 Markdown 认知图，支持长期记忆、检索与反思。 | 先用合成会话与临时根，核对 guest 拒写和可追溯召回。 |
 
 <a id="plugin-1390987906-root"></a>
@@ -2972,6 +2973,22 @@
 
 [查看完整分析](../../plugins/yuuyuko-uu--dsh-bili-subagent/INSIGHT.md) · [返回表格](#category-index)
 
+<a id="plugin-1263497845-dsh-plugins-hithink-finance"></a>
+
+## [同花顺金融数据](../../plugins/hithink-tech-org--financial-api--dsh-plugins-hithink-finance/INSIGHT.md)
+
+[![GitHub ★ 4,718](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=4%2C718&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Hithink-Tech-Org/Financial-API) [![npm 30d 697](https://img.shields.io/static/v1?label=npm+30d&message=697&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@hithink-tech/dsh-finance) [![最新发布 2026-11-27](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-27&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@hithink-tech/dsh-finance)
+
+> **用途**：获准使用历史行情和财报的人可用 DSH 把一次取数保存成之后能回访、核对和刷新的主题看板。[Q01](../../plugins/hithink-tech-org--financial-api--dsh-plugins-hithink-finance/INSIGHT.md#research-q01)
+
+> **亮点**：把已有金融查询的结果转成 DSH 图表和可保存的修订页面，其受约束的刷新可返回来源。适合反复核对历史专题的使用者。[Q01](../../plugins/hithink-tech-org--financial-api--dsh-plugins-hithink-finance/INSIGHT.md#research-q01) [Q03](../../plugins/hithink-tech-org--financial-api--dsh-plugins-hithink-finance/INSIGHT.md#research-q03)
+
+> **思考**：自动选源在特定 CLI 上会回退远端。应检查实际来源和记录时间，再解读页面上的刷新时间。[Q03](../../plugins/hithink-tech-org--financial-api--dsh-plugins-hithink-finance/INSIGHT.md#research-q03)
+
+> **建议**：在页面顶部保存记录日、实际来源和刷新完成时间三栏，并绑定现有修订。用缺数据和来源切换场景验证是否减少误读。[Q06](../../plugins/hithink-tech-org--financial-api--dsh-plugins-hithink-finance/INSIGHT.md#research-q06)
+
+[查看完整分析](../../plugins/hithink-tech-org--financial-api--dsh-plugins-hithink-finance/INSIGHT.md) · [返回表格](#category-index)
+
 <a id="plugin-1334211162-root"></a>
 
 ## [灵枢（Lingshu）](../../plugins/furongjun-1999--dsh-memory/INSIGHT.md)
@@ -2992,4 +3009,4 @@
 
 ## 更新时间
 
-2026-11-23
+2026-11-30
