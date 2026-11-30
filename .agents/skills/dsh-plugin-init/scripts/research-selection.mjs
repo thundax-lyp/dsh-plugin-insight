@@ -1,4 +1,10 @@
+import blacklist from '../assets/research-blacklist.json' with { type: 'json' };
 import { sortByHeat } from '../../_shared/scripts/heat-score.mjs';
+
+const blacklistedComponents = new Set(blacklist.map(({ id }) => id));
+
+export const blacklistedResearchIds = (items) =>
+    items.filter(({ id }) => blacklistedComponents.has(id)).map(({ id }) => id);
 
 export const excludedResearchIds = (items) =>
     items.filter((item) => /^deepseek-ai\//i.test(item.repository)).map((item) => item.id);
@@ -101,7 +107,8 @@ export function snapshotSelection(
     cooldownCheckedAt = null,
     heat = null,
     quotas = null,
-    exclusionPolicy = false
+    exclusionPolicy = false,
+    blacklistIds = undefined
 ) {
     const published = new Set(base.publication.records.map((record) => record.id));
     const researched = [
@@ -112,6 +119,7 @@ export function snapshotSelection(
     ];
     const researchedSet = new Set(researched);
     const blockedSelection = {};
+    const blacklisted = new Set(blacklistIds);
     if (items) {
         const incoming = new Map(items.map((item) => [item.id, item]));
         if (
@@ -119,10 +127,12 @@ export function snapshotSelection(
             retryIds.some((id) => !incoming.has(id) || !base.research_blocks?.[id])
         )
             throw Error('retry must name distinct known blocked candidates');
+        if (retryIds.some((id) => blacklisted.has(id))) throw Error('retry cannot select a blacklisted component');
         blockedSelection.retry_ids = [...retryIds];
         blockedSelection.suppressed_ids = items
             .filter(
                 (item) =>
+                    !blacklisted.has(item.id) &&
                     item.revision &&
                     base.research_blocks?.[item.id]?.revision === item.revision &&
                     !retryIds.includes(item.id)
@@ -132,11 +142,14 @@ export function snapshotSelection(
     return {
         mode: 'incremental',
         ...(exclusionPolicy ? { excluded_ids: excludedResearchIds(items ?? []) } : {}),
+        ...(blacklistIds !== undefined ? { blacklist_ids: blacklistIds } : {}),
         ...(quotas ? { quotas } : {}),
         ...(heat ? { heat } : {}),
         ...blockedSelection,
         ...(metadataPolicy ? { metadata_only_ids: metadataOnlyIds(base, items ?? []) } : {}),
-        ...(cooldownCheckedAt !== null ? { cooldown_ids: cooldownIds(base, items ?? [], cooldownCheckedAt) } : {}),
+        ...(cooldownCheckedAt !== null
+            ? { cooldown_ids: cooldownIds(base, items ?? [], cooldownCheckedAt).filter((id) => !blacklisted.has(id)) }
+            : {}),
         researched_ids: researched,
         review_required_ids: base.catalog.plugins
             .filter(
@@ -160,9 +173,11 @@ export function incrementalSelection(session) {
     const metadataOnly = new Set(session.selection.metadata_only_ids ?? []);
     const cooldown = new Set(session.selection.cooldown_ids ?? []);
     const excluded = new Set(session.selection.excluded_ids ?? []);
+    const blacklisted = new Set(session.selection.blacklist_ids ?? []);
     const eligible = session.items.filter(
         (item) =>
             !excluded.has(item.id) &&
+            !blacklisted.has(item.id) &&
             !suppressed.has(item.id) &&
             (!cooldown.has(item.id) || required.has(item.id) || retries.has(item.id))
     );

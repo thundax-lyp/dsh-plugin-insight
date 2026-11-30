@@ -1,4 +1,9 @@
-import { snapshotSelection, incrementalSelection, resolveResearchCounts } from './research-selection.mjs';
+import {
+    snapshotSelection,
+    incrementalSelection,
+    resolveResearchCounts,
+    blacklistedResearchIds
+} from './research-selection.mjs';
 import { subsetHeat } from '../../_shared/scripts/heat-score.mjs';
 import { heatFromCaches } from '../../_shared/scripts/research-metrics.mjs';
 import { validateDisplay } from '../../_shared/scripts/publication-validation.mjs';
@@ -130,7 +135,8 @@ function startWorkUnlocked(input, path, limit, root, retryIds, heat, counts) {
         session.checked_at,
         fixedHeat,
         { additions: resolved.additions, updates: resolved.updates },
-        true
+        true,
+        blacklistedResearchIds(session.items)
     );
     session.selected_ids = incrementalSelection(session);
     session.base_digest = digest(base);

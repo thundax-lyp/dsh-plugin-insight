@@ -81,6 +81,9 @@ export function validateSession(session, root = ROOT, embeddedArtifacts = null) 
             digest(session.selection.excluded_ids) !== digest(excludedResearchIds(session.items))
         )
             throw Error('invalid research exclusions');
+        const blacklisted = new Set(session.selection.blacklist_ids ?? []);
+        if ([...blacklisted].some((id) => !candidates.has(id) || suppressed.has(id) || retries.has(id)))
+            throw Error('invalid research blacklist selection');
         if (
             [...suppressed, ...retries].some((id) => !candidates.has(id)) ||
             [...retries].some((id) => suppressed.has(id))

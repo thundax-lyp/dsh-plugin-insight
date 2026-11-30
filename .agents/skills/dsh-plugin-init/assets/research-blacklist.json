@@ -1,0 +1,86 @@
+[
+    {
+        "id": "github:1024118326:root",
+        "repository": "Tencent/WeKnora",
+        "revision": "a33076802b6932168a515c6e3ee0332d7b55e7e4",
+        "reason": "仓库根是 WeKnora 知识库服务项目。其 DSH 插件是同提交下独立发布的 packages/dsh-weknora 子包，固定 INPUT 已包含该子组件的独立身份。"
+    },
+    {
+        "id": "github:1128123594:root",
+        "repository": "volcengine/OpenViking",
+        "revision": "585e854831b689f44afa8510bfc671617912838f",
+        "reason": "根项目是 OpenViking 上下文数据库。真正的宿主内存插件在 examples/dsh-memory-plugin，固定 INPUT 已含其独立身份，本轮入选的是根记录。"
+    },
+    {
+        "id": "github:1195243030:root",
+        "repository": "walkinglabs/learn-harness-engineering",
+        "revision": "fe2c4ebd2010aa877b504e141437729296c934e8",
+        "reason": "固定项目提供 Harness 工程课程、练习代码和通用脚手架 Skill。DeepSeek Harness 是课程分析对象，固定树没有可加载的 DSH 组件。"
+    },
+    {
+        "id": "github:1209966933:root",
+        "repository": "morluto/rea",
+        "revision": "e18ed55bac14191010efe91ba61489cab1d2ba55",
+        "reason": "根包分发独立 CLI 与 MCP 服务。DSH 的接入由 CLI 为宿主自己提供的通用 MCP 客户端写连接配置，REA 继续作为外部进程运行；未发现该项目另行分发的 DSH 挂载组件。"
+    },
+    {
+        "id": "github:1211139949:root",
+        "repository": "tt-a1i/archify",
+        "revision": "fe63737a0e06dc59db4d4e0f11e44bd4c0ff6ffd",
+        "reason": "根清单是私有仓库开发与测试工作区。目录指向的 DSH 能力由 integrations/deepseek-harness 下的独立 npm 包挂载，该子包已作为本轮另一固定组件。"
+    },
+    {
+        "id": "github:1220744720:root",
+        "repository": "freestylefly/awesome-gpt-image-2",
+        "revision": "0999cbfa1f860086db384602ee5ee5485671cb58",
+        "reason": "固定项目分发提示图集网站与一份通用 Agent Skill。已核查根包及 Skill 子包，未发现 DSH 挂载、宿主入口或实际插件子目录。"
+    },
+    {
+        "id": "github:1223170290:root",
+        "repository": "nexu-io/open-design",
+        "revision": "556ccc524a803e5d914883d888ee7e15c46b42ce",
+        "reason": "根包是私有 OpenDesign 工作区。实际向 DSH 加载并接入 OpenDesign 协议的是独立的 packages/dsh-runtime，固定 INPUT 仅含根组件，须交回 INIT 作路径纠正。"
+    },
+    {
+        "id": "github:1333321333:root",
+        "repository": "anywhere-labs/dsh-desktop",
+        "revision": "cad11ae885edb6bc4d3061832afb176a5a6390c9",
+        "reason": "入选根是桌面产品工作区。实际插件属于多个分别声明 DSH bundle 的子包，固定 INPUT 仅含根记录，须交回 INIT 核对实际组件和发布变体后纠正。"
+    },
+    {
+        "id": "github:1333708301:root",
+        "repository": "Nexus-Aethra/DSHBox",
+        "revision": "a8157770525c80c18141374337869a6ed126f724",
+        "reason": "根是 Tauri 桌面外壳和构建入口。实际 DSH 插件在 plugins/dsh-box-sandbox，需用子组件身份。"
+    },
+    {
+        "id": "github:1335030435:root",
+        "repository": "agi-fans/oh-my-dsh",
+        "revision": "b6799772c710a3ed100296e90b9a9551a1cbdf94",
+        "reason": "根包是私有 TUI 项目工作区。可加载的组合配置在 apps/omdsh，另有一个真实注册命令但仅用于演示的本地插件 examples/hello，两个位置均需保持独立范围。"
+    },
+    {
+        "id": "github:1340583919:root",
+        "repository": "chumingjun/dsh-harness-one",
+        "revision": "092fdd7e691c74eb2ed4a1351741d654b7ccac36",
+        "reason": "仓库根是私有开发工作区，无本组件的 DSH 挂载；实际发布与可挂载的组件位于 dsh-plugins/dsh-ccpg-one，另有可单独定位的子包。"
+    },
+    {
+        "id": "github:249995750:root",
+        "repository": "reactive-resume/reactive-resume",
+        "revision": "95ac79da40bace8980eb790edfe67ac96a41cf27",
+        "reason": "固定根包是私有 Reactive Resume 应用工作区，DSH 挂载属于同仓库可独立分发的 packages/dsh-plugin 子包。已定位真实插件，需由 INIT 在纠正输入里为子组件固定身份。"
+    },
+    {
+        "id": "github:306829688:root",
+        "repository": "nocobase/nocobase",
+        "revision": "f2abfd0645abaadb5c9171731db54c3b9e941d57",
+        "reason": "根是 NocoBase 业务应用工作区。DSH 接线在 NocoBase 的 ACP 桥，作为外部进程启动；固定树内未发现由 DSH 挂载的组件。"
+    },
+    {
+        "id": "github:995029641:root",
+        "repository": "ruvnet/ruflo",
+        "revision": "c2f4d419ca9e55b8087421c31e74e928ecf1ebe7",
+        "reason": "根是 Claude Code/Ruflo 编排工具。带 DeepSeek Harness 名称的组件实际是 Ruflo 与 Claude Code 使用的插件，请求 DeepSeek 模型服务；固定树无 DSH 宿主入口。"
+    }
+]

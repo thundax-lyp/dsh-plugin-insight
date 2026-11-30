@@ -26,7 +26,8 @@ function assemble(base, work, root = ROOT) {
         selection?.cooldown_ids !== undefined ? work.session.checked_at : null,
         selection?.heat ?? null,
         selection?.quotas ?? null,
-        selection?.excluded_ids !== undefined
+        selection?.excluded_ids !== undefined,
+        selection?.blacklist_ids
     );
     if (selection && digest(selection) !== digest(expectedSelection))
         throw Error('incremental selection baseline differs from snapshot');
@@ -108,7 +109,7 @@ function assemble(base, work, root = ROOT) {
     delete next.publication.recommendations;
     next.checked_at = work.session.checked_at;
     next.publication.checked_at = next.checked_at;
-    next.publication.scope = `本轮所选 ${selected.size}，完成 ${Object.keys(work.records).length}，受阻 ${selectedItems(work.session).filter((i) => i.status === 'blocked').length}；已知同版本受阻跳过 ${work.session.selection?.suppressed_ids?.length ?? 0}；频繁更新窗口内跳过 ${work.session.selection?.cooldown_ids?.filter((id) => !selected.has(id) && !work.session.selection?.suppressed_ids?.includes(id)).length ?? 0}；当前发布 ${records.size}`;
+    next.publication.scope = `本轮所选 ${selected.size}，完成 ${Object.keys(work.records).length}，受阻 ${selectedItems(work.session).filter((i) => i.status === 'blocked').length}；已知同版本受阻跳过 ${work.session.selection?.suppressed_ids?.length ?? 0}；频繁更新窗口内跳过 ${work.session.selection?.cooldown_ids?.filter((id) => !selected.has(id) && !work.session.selection?.suppressed_ids?.includes(id)).length ?? 0}${work.session.selection?.blacklist_ids ? `；黑名单跳过 ${work.session.selection.blacklist_ids.length}` : ''}；当前发布 ${records.size}`;
     // Directory scans remain exclusively in this round; compare future rounds with completed research.
     next.discovery.sources = structuredClone(work.input.sources);
     next.transaction = { id: work.session.id, work_digest: digest(work) };
