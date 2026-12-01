@@ -1,0 +1,45 @@
+{
+    "repository": "miuzel/dsh-graph",
+    "repository_id": 1342087639,
+    "captured_at": "2026-12-01T06:13:18.235Z",
+    "window_start": "2026-11-01T06:13:18.235Z",
+    "stars": 28,
+    "pushed_at": "2026-11-29T17:40:45Z",
+    "issues": {
+        "open": 0,
+        "closed": 2,
+        "created_30d": 1,
+        "closed_30d": 1,
+        "updated_30d": 1
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-11-30T14:30:35.446Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "3d94713b8e41608bd04007420f153f9755f027cb",
+        "blob_sha": "60d1d319d971bb528b329344717a4f6b60fd02bd",
+        "errors_blob_sha": "ffc6aa5e70890d47183518d9bdbc548bad22611f",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-graph",
+        "captured_at": "2026-11-25T19:21:01.716Z",
+        "window_start": "2026-10-26",
+        "window_end": "2026-11-24",
+        "downloads_30d": 3147,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-26:2026-11-24/dsh-graph",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-08-22T02:24:48.894Z",
+            "captured_at": "2026-11-25T19:21:01.716Z",
+            "source_url": "https://registry.npmjs.org/dsh-graph",
+            "error": null,
+            "latest_version": "1.0.0",
+            "latest_published_at": "2026-11-21T05:19:38.204Z",
+            "latest_error": null
+        }
+    }
+}

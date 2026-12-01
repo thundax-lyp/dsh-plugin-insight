@@ -1,44 +1,38 @@
 {
     "repository": "MichengAI/dsh-codex-ui",
-    "repository_id": 1334346564,
-    "captured_at": "2026-11-13T07:23:12.079Z",
-    "window_start": "2026-10-14T07:23:12.079Z",
-    "stars": 293,
-    "pushed_at": "2026-11-13T03:49:25Z",
+    "repository_id": null,
+    "captured_at": "2026-12-01T06:13:18.235Z",
+    "window_start": "2026-11-01T06:13:18.235Z",
+    "stars": null,
+    "pushed_at": null,
     "issues": {
-        "open": 1,
-        "closed": 81,
-        "created_30d": 48,
-        "closed_30d": 47,
-        "updated_30d": 48
+        "open": null,
+        "closed": null,
+        "created_30d": null,
+        "closed_30d": null,
+        "updated_30d": null
     },
-    "errors": [],
-    "archived": false,
-    "git_cache": {
-        "captured_at": "2026-11-12T20:34:20.698Z",
-        "source_repository": "thundax-lyp/dsh-plugin-meta",
-        "path": "data/GIT-META.jsonl",
-        "errors_path": "data/GIT-ERRORS.jsonl",
-        "commit_sha": "27249509a856f88da0b5cac5f260309aa1019090",
-        "blob_sha": "2844b9d1153d2ba2d869c918690b459d4e0d60f5",
-        "errors_blob_sha": "3318b08a91343c2fea882039af89fb59c9ccf627",
-        "latest_error": null
-    },
+    "errors": [
+        {
+            "target": "MichengAI/dsh-codex-ui",
+            "message": "GitHub request failed for repositories/1334346564: Get \"https://api.github.com/repositories/1334346564\": EOF"
+        }
+    ],
     "npm": {
         "package_name": "@michengai/dsh-codex-ui",
-        "captured_at": "2026-11-11T17:12:43.057Z",
-        "window_start": "2026-10-12",
-        "window_end": "2026-11-10",
-        "downloads_30d": 84147,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-12:2026-11-10/%40michengai%2Fdsh-codex-ui",
+        "captured_at": "2026-11-30T00:22:11.941Z",
+        "window_start": "2026-10-31",
+        "window_end": "2026-11-29",
+        "downloads_30d": 83113,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-31:2026-11-29/%40michengai%2Fdsh-codex-ui",
         "error": null,
         "publication": {
             "first_published_at": "2026-08-16T09:34:07.373Z",
-            "captured_at": "2026-11-11T17:12:43.057Z",
+            "captured_at": "2026-11-30T00:22:11.941Z",
             "source_url": "https://registry.npmjs.org/%40michengai%2Fdsh-codex-ui",
             "error": null,
-            "latest_version": "2.0.22",
-            "latest_published_at": "2026-11-11T04:24:50.508Z",
+            "latest_version": "2.4.10",
+            "latest_published_at": "2026-11-29T12:55:16.665Z",
             "latest_error": null
         }
     }

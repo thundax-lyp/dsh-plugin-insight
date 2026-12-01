@@ -65,6 +65,7 @@
 | [DSH OpenContext](#plugin-1329484633-plugins-dsh-opencontext) | 将OpenContext记忆工具、自动捕获与有界证据召回接入DSH。 | [Q03](../../plugins/melandlabs--opencontext--plugins-dsh-opencontext/INSIGHT.md#research-q03) 单scope关闭捕获先核工具闭环。 |
 | [DSH Origin Plugin](#plugin-1335203486-root) | 通过 MCP 驱动 Windows 上的 Origin，从实验数据生成图、反读属性，并交付可继续编辑的工程。 | [Q04](../../plugins/fantasality--dsh-origin-plugin/INSIGHT.md#research-q04) 已有 Origin 环境时先试一份无敏感数据的 CSV 和独立工程。 |
 | [DSH Paper Reader](#plugin-1373309426-root) | 在 DSH 联动 PDF 文献库、分块检索与论文会话，提供可回查的页码跳转入口。 | [Q01](../../plugins/ggboya--dsh-paper-reader/INSIGHT.md#research-q01) 先用公开短 PDF 试查一处原句，核对文献、页码和文字。 |
+| [DSH PDF MinerU](#plugin-1344578303-root) | 在 DeepSeek Harness 中读取 PDF 证据、后台解析文档，并检查对应原始页。 | [Q04](../../plugins/yurzi--dsh-pdf-mineru/INSIGHT.md#research-q04) 试一份公开 PDF、回核原页，渠道不明时回原阅读器。 |
 | [DSH PDF Reader](#plugin-1346064150-root) | 提供PDF内容扫描、单页文本与图像混合读取，以及区域渲染工具。 | 适合已经有Python环境且经常读图表论文的人在非关键材料上小范围试用。 |
 | [DSH Plugin Memory](#plugin-1338123290-root) | 用 Markdown 保存 DSH 跨会话记忆和角色设定，提供启动注入、回顾和整理。 | 仅以隔离低敏笔记观察，关闭不需要的自动记录与提交，验证模型收到的上下文。 |
 | [DSH Plugins 中文导航](#plugin-1335045464-root) | 提供带安装、起步建议与限制的插件发现目录 | [Q04](../../plugins/gityuanbao--dsh-plugins/INSIGHT.md#research-q04) 只作发现源，回源固定包版本并独立验收。 |
@@ -160,7 +161,7 @@
 | [MinerU文档解析桥](#plugin-1328601495-root) | 把本地文档上传到外部MinerU服务，通过DSH模型工具查询异步任务并返回Markdown/结果路径。 | [Q03](../../plugins/huanlinoto--dsh-plugin-mineru/INSIGHT.md#research-q03)观察；可信服务和可丢弃小样前提下人工核验，不敏感批量无人值守。 |
 | [Mnemon](#plugin-1162230313-root) | 为 Agent 提供由宿主模型监督的本地持久记忆、图关联、意图检索与生命周期管理 CLI。 | [Q04](../../plugins/mnemon-dev--mnemon/INSIGHT.md#research-q04) 先在非敏感副本库试用 Memory CLI，明确指定库并保留笔记备份。 |
 | [ModLens](#plugin-1163808211-root) | 在 DSH 文本会话中读取截图、图表和扫描件，输出摘要、布局、OCR 与不确定项。 | [Q04](../../plugins/liustack--modlens/INSIGHT.md#research-q04) 先查清允许使用的路线与费用上限，再用非敏感图像按字段核对。 |
-| [ModSearch](#plugin-1163808542-root) | 为 DSH 提供多引擎网页搜索、X 搜索和页面读取。 | 先用公开查询核对目标引擎、输出和引用，再检查代理与管理权限。 |
+| [modsearch](#plugin-1163808542-root) | 在 DSH 提供网页搜索、X 检索和页面读取，支持多引擎及项目级搜索偏好。 | [Q04](../../plugins/liustack--modsearch/INSIGHT.md#research-q04) 从固定公开查询试用，对照实际引擎与原来源，范围不明回原生。 |
 | [Molio DSH 知识库插件](#plugin-1259108597-packages-dsh-plugin-molio) | 让 DSH 通过只读工具列出、搜索和读取 Molio 本地知识库。 | [Q04](../../plugins/zhuzhaoyun--molio--packages-dsh-plugin-molio/INSIGHT.md#research-q04)本机小库固定id，先搜索再核原文，异常回界面/CLI。 |
 | [Multisim MCP for DSH](#plugin-1327922805-integrations-deepseek-harness) | 将 Multisim MCP 的电路诊断和实验工具接入 DeepSeek Harness。 | 先用已知理论的 RC 测例核工具、模型、输出与真实量测，未知时回到人工，见 [Q04](../../plugins/yxy050208--multisim-mcp--integrations-deepseek-harness/INSIGHT.md#research-q04)。 |
 | [Oh My Knowledge](#plugin-1190633989-root) | 面向 AI 工作记录的知识提取、维护和载体评测工具集。 | [Q04](../../plugins/lizhiyao--oh-my-knowledge/INSIGHT.md#research-q04) 先用可信非敏感材料复核来源和模型目标；无法验证来源或执行环境不可信时停止。 |
@@ -1039,6 +1040,22 @@
 > **建议**：[Q05](../../plugins/ggboya--dsh-paper-reader/INSIGHT.md#research-q05) 用跨页关键词、错域文献与过期链接的成对例子，可以验证自动引用在具体阅读任务的准确性。
 
 [查看完整分析](../../plugins/ggboya--dsh-paper-reader/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1344578303-root"></a>
+
+## [DSH PDF MinerU](../../plugins/yurzi--dsh-pdf-mineru/INSIGHT.md)
+
+[![GitHub ★ 29](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=29&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Yurzi/dsh-pdf-mineru) [![npm 30d 18,614](https://img.shields.io/static/v1?label=npm+30d&message=18%2C614&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-pdf-mineru) [![最新发布 2026-11-28](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-28&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-pdf-mineru)
+
+> **用途**：研究者需要定位长 PDF 中可回查的原始依据。
+
+> **亮点**：[Q01](../../plugins/yurzi--dsh-pdf-mineru/INSIGHT.md#research-q01) [Q02](../../plugins/yurzi--dsh-pdf-mineru/INSIGHT.md#research-q02) 连接了会话读面、后台任务和原页复核。
+
+> **思考**：[Q03](../../plugins/yurzi--dsh-pdf-mineru/INSIGHT.md#research-q03) 文本选择完成不证明 OCR 及表格正确。
+
+> **建议**：[Q04](../../plugins/yurzi--dsh-pdf-mineru/INSIGHT.md#research-q04) 将解析与原页并列后可检验是否减少误引，尚未验证。
+
+[查看完整分析](../../plugins/yurzi--dsh-pdf-mineru/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1346064150-root"></a>
 
@@ -2562,17 +2579,17 @@
 
 <a id="plugin-1163808542-root"></a>
 
-## [ModSearch](../../plugins/liustack--modsearch/INSIGHT.md)
+## [modsearch](../../plugins/liustack--modsearch/INSIGHT.md)
 
-[![GitHub ★ 962](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=962&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/liustack/modsearch) [![npm 30d 63,136](https://img.shields.io/static/v1?label=npm+30d&message=63%2C136&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@liustack/modsearch) [![最新发布 2026-11-07](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-07&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@liustack/modsearch)
+[![GitHub ★ 1,060](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=1%2C060&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/liustack/modsearch) [![npm 30d 85,953](https://img.shields.io/static/v1?label=npm+30d&message=85%2C953&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@liustack/modsearch) [![最新发布 2026-11-25](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-25&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@liustack/modsearch)
 
-> **用途**：需要在 DSH 中检索公开资料的用户，可把网页或 X 结果纳入回答，并对照原始链接验证。
+> **用途**：用户在 DSH 查公开技术文档时需要可回查的来源，并区别二手网页和真实平台语料。
 
-> **亮点**：为宿主既有网页搜索增加多引擎与超时回退，并在 X 降级时标出实际语料。HTTP 引擎复用同一代理选择规则，便于受限网络配置。见 [Q01](../../plugins/liustack--modsearch/INSIGHT.md#research-q01) 至 [Q03](../../plugins/liustack--modsearch/INSIGHT.md#research-q03)。
+> **亮点**：[Q01](../../plugins/liustack--modsearch/INSIGHT.md#research-q01) [Q02](../../plugins/liustack--modsearch/INSIGHT.md#research-q02) 在宿主检索入口保留 CLI 路由能力，同时区分项目偏好与用户全局配置。
 
-> **思考**：网页输出无法回溯每次回退。代理 DNS 与云取页另有边界，设置端点是否受鉴权保护也依赖部署。见 [Q03](../../plugins/liustack--modsearch/INSIGHT.md#research-q03) 与 [Q04](../../plugins/liustack--modsearch/INSIGHT.md#research-q04)。
+> **思考**：[Q03](../../plugins/liustack--modsearch/INSIGHT.md#research-q03) 网页投影不等于全部路由，[Q04](../../plugins/liustack--modsearch/INSIGHT.md#research-q04) 代理和共享管理需另核。
 
-> **建议**：把实际语料、引擎和回退标志加入同一份脱敏摘要，可能减少对搜索来源的误判。以固定回退场景和合格检索数比较识别效果。见 [Q05](../../plugins/liustack--modsearch/INSIGHT.md#research-q05)。
+> **建议**：[Q04](../../plugins/liustack--modsearch/INSIGHT.md#research-q04) 提出对照项目偏好、真正引擎及语料的脱敏摘要，尚未验证。
 
 [查看完整分析](../../plugins/liustack--modsearch/INSIGHT.md) · [返回表格](#category-index)
 

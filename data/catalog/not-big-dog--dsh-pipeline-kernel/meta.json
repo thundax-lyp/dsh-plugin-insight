@@ -1,0 +1,50 @@
+{
+    "repository": "not-big-dog/DSH-pipeline-kernel",
+    "repository_id": 1335960835,
+    "captured_at": "2026-12-01T06:13:18.235Z",
+    "window_start": "2026-11-01T06:13:18.235Z",
+    "stars": 28,
+    "pushed_at": "2026-08-25T09:24:39Z",
+    "issues": {
+        "open": null,
+        "closed": 0,
+        "created_30d": 0,
+        "closed_30d": 0,
+        "updated_30d": 0
+    },
+    "errors": [
+        {
+            "target": "open",
+            "message": "GitHub request failed for search/issues?q=repo%3Anot-big-dog%2FDSH-pipeline-kernel%20is%3Aissue%20is%3Aopen&per_page=1: Get \"https://api.github.com/search/issues?q=repo%3Anot-big-dog%2FDSH-pipeline-kernel%20is%3Aissue%20is%3Aopen&per_page=1\": EOF"
+        }
+    ],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-11-30T14:30:35.446Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "3d94713b8e41608bd04007420f153f9755f027cb",
+        "blob_sha": "60d1d319d971bb528b329344717a4f6b60fd02bd",
+        "errors_blob_sha": "ffc6aa5e70890d47183518d9bdbc548bad22611f",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-pipeline-kernel",
+        "captured_at": "2026-12-01T06:13:18.235Z",
+        "window_start": "2026-11-01",
+        "window_end": "2026-11-30",
+        "downloads_30d": null,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/dsh-pipeline-kernel",
+        "error": "HTTP 404",
+        "publication": {
+            "first_published_at": null,
+            "captured_at": "2026-12-01T06:13:18.235Z",
+            "source_url": "https://registry.npmjs.org/dsh-pipeline-kernel",
+            "error": "HTTP 404",
+            "latest_version": null,
+            "latest_published_at": null,
+            "latest_error": "HTTP 404"
+        }
+    }
+}

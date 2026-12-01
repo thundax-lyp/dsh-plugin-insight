@@ -1,44 +1,39 @@
 {
     "repository": "zhu1090093659/dsh-web",
     "repository_id": 1331636953,
-    "captured_at": "2026-11-19T03:16:38.300Z",
-    "window_start": "2026-10-20T03:16:38.300Z",
-    "stars": 10524,
-    "pushed_at": "2026-11-18T13:49:58Z",
+    "captured_at": "2026-12-01T06:13:18.235Z",
+    "window_start": "2026-11-01T06:13:18.235Z",
+    "stars": 10695,
+    "pushed_at": "2026-12-01T05:11:40Z",
     "issues": {
         "open": 0,
-        "closed": 1320,
-        "created_30d": 141,
-        "closed_30d": 143,
-        "updated_30d": 145
+        "closed": 1363,
+        "created_30d": null,
+        "closed_30d": 107,
+        "updated_30d": 108
     },
-    "errors": [],
+    "errors": [
+        {
+            "target": "created_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Azhu1090093659%2Fdsh-web%20is%3Aissue%20created%3A2026-11-01T06%3A13%3A18.235Z..2026-12-01T06%3A13%3A18.235Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 5DFE:17650A:1CDB2B2:59FB187:6B0E6619 and timestamp 2026-12-01 06:15:54 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
     "archived": false,
-    "git_cache": {
-        "captured_at": "2026-11-19T03:04:10.200Z",
-        "source_repository": "thundax-lyp/dsh-plugin-meta",
-        "path": "data/GIT-META.jsonl",
-        "errors_path": "data/GIT-ERRORS.jsonl",
-        "commit_sha": "c57962304b6863725bb7ae25f37e7fad059e84e1",
-        "blob_sha": "c1709834fc1eae4e4b6cbdbc7cc4c0387bfa8911",
-        "errors_blob_sha": "927776150e84df930352379154c405b1f8e90be6",
-        "latest_error": null
-    },
     "npm": {
         "package_name": "@linxin666/dsh-web-all",
-        "captured_at": "2026-11-18T00:59:31.345Z",
-        "window_start": "2026-10-19",
-        "window_end": "2026-11-17",
-        "downloads_30d": 96508,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-19:2026-11-17/%40linxin666%2Fdsh-web-all",
+        "captured_at": "2026-11-28T23:43:00.699Z",
+        "window_start": "2026-10-29",
+        "window_end": "2026-11-27",
+        "downloads_30d": 78957,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-29:2026-11-27/%40linxin666%2Fdsh-web-all",
         "error": null,
         "publication": {
             "first_published_at": "2026-08-24T13:12:56.160Z",
-            "captured_at": "2026-11-18T00:59:31.345Z",
+            "captured_at": "2026-11-28T23:43:00.699Z",
             "source_url": "https://registry.npmjs.org/%40linxin666%2Fdsh-web-all",
             "error": null,
-            "latest_version": "0.4.19",
-            "latest_published_at": "2026-11-16T02:14:57.550Z",
+            "latest_version": "0.4.22",
+            "latest_published_at": "2026-11-24T09:14:30.956Z",
             "latest_error": null
         }
     }

@@ -1,44 +1,39 @@
 {
     "repository": "omdsh-dev/dsh-genui",
     "repository_id": 1333128726,
-    "captured_at": "2026-11-10T02:28:35.946Z",
-    "window_start": "2026-10-11T02:28:35.946Z",
-    "stars": 948,
-    "pushed_at": "2026-11-09T08:19:05Z",
+    "captured_at": "2026-12-01T06:13:18.235Z",
+    "window_start": "2026-11-01T06:13:18.235Z",
+    "stars": 1082,
+    "pushed_at": "2026-11-30T11:31:25Z",
     "issues": {
-        "open": 15,
-        "closed": 143,
-        "created_30d": 54,
-        "closed_30d": 48,
-        "updated_30d": 63
+        "open": 9,
+        "closed": 166,
+        "created_30d": 25,
+        "closed_30d": null,
+        "updated_30d": 38
     },
-    "errors": [],
+    "errors": [
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Aomdsh-dev%2Fdsh-genui%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-01T06%3A13%3A18.235Z..2026-12-01T06%3A13%3A18.235Z&per_page=1: Get \"https://api.github.com/search/issues?q=repo%3Aomdsh-dev%2Fdsh-genui%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-01T06%3A13%3A18.235Z..2026-12-01T06%3A13%3A18.235Z&per_page=1\": EOF"
+        }
+    ],
     "archived": false,
-    "git_cache": {
-        "captured_at": "2026-11-09T12:10:01.010Z",
-        "source_repository": "thundax-lyp/dsh-plugin-meta",
-        "path": "data/GIT-META.jsonl",
-        "errors_path": "data/GIT-ERRORS.jsonl",
-        "commit_sha": "871709d75580333afd8414a2816707c6388a8fe5",
-        "blob_sha": "6da3f1d553070c6102319cb5c25a418dbbc4cc1d",
-        "errors_blob_sha": "69708e191992943575962d364615257d88e218f9",
-        "latest_error": null
-    },
     "npm": {
         "package_name": "@changfenhuang/dsh-genui",
-        "captured_at": "2026-11-09T06:42:47.767Z",
-        "window_start": "2026-10-10",
-        "window_end": "2026-11-08",
-        "downloads_30d": 64772,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-10:2026-11-08/%40changfenhuang%2Fdsh-genui",
+        "captured_at": "2026-11-28T23:43:00.699Z",
+        "window_start": "2026-10-29",
+        "window_end": "2026-11-27",
+        "downloads_30d": 64724,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-29:2026-11-27/%40changfenhuang%2Fdsh-genui",
         "error": null,
         "publication": {
             "first_published_at": "2026-08-24T03:05:58.512Z",
-            "captured_at": "2026-11-09T06:42:47.767Z",
+            "captured_at": "2026-11-28T23:43:00.699Z",
             "source_url": "https://registry.npmjs.org/%40changfenhuang%2Fdsh-genui",
             "error": null,
-            "latest_version": "0.15.0",
-            "latest_published_at": "2026-10-28T05:20:43.791Z",
+            "latest_version": "0.17.0",
+            "latest_published_at": "2026-11-22T04:12:38.796Z",
             "latest_error": null
         }
     }
