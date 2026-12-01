@@ -1,18 +1,18 @@
-# ModSearch
+# modsearch
 
 [返回分类](../../views/categories/RESEARCH-KNOWLEDGE.md) · [返回首页](../../../README.md)
 
-源码版本：[1ebc893](https://github.com/liustack/modsearch/tree/1ebc893da64208288d7882b125c50108b1270dea)
+源码版本：[4adb573](https://github.com/liustack/modsearch/tree/4adb573bfb3332dc05da89debb26ba52fd86d060)
 
 <!-- BEGIN META -->
-[![GitHub ★ 962](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=962&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/liustack/modsearch) [![npm 30d 63,136](https://img.shields.io/static/v1?label=npm+30d&message=63%2C136&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@liustack/modsearch) [![最新发布 2026-11-07](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-07&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@liustack/modsearch)
+[![GitHub ★ 1,060](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=1%2C060&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/liustack/modsearch) [![npm 30d 85,953](https://img.shields.io/static/v1?label=npm+30d&message=85%2C953&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@liustack/modsearch) [![最新发布 2026-11-25](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-25&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@liustack/modsearch)
 <!-- END META -->
 
-> **功能**：为 DSH 提供多引擎网页搜索、X 搜索和页面读取。
+> **功能**：在 DSH 提供网页搜索、X 检索和页面读取，支持多引擎及项目级搜索偏好。
 
-> **亮点**：为宿主既有网页搜索增加多引擎与超时回退，并在 X 降级时标出实际语料。HTTP 引擎复用同一代理选择规则，便于受限网络配置。见 [Q01](#research-q01) 至 [Q03](#research-q03)。
+> **亮点**：[Q01](#research-q01) [Q02](#research-q02) 在宿主检索入口保留 CLI 路由能力，同时区分项目偏好与用户全局配置。
 
-> **主要限制**：网页输出无法回溯每次回退。代理 DNS 与云取页另有边界，设置端点是否受鉴权保护也依赖部署。见 [Q03](#research-q03) 与 [Q04](#research-q04)。
+> **主要限制**：[Q03](#research-q03) 网页投影不等于全部路由，[Q04](#research-q04) 代理和共享管理需另核。
 
 **本文目录**
 
@@ -26,11 +26,10 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 包怎样接入 DSH，搜索与阅读走哪条路径？](#detail-section-11)
-  - [Q02 · 引擎回退和代理规则怎样影响一次检索？](#detail-section-12)
-  - [Q03 · 模型看到的来源能否说明实际搜索过哪里？](#detail-section-13)
-  - [Q04 · 代理、云读取和配置写入分别有什么边界？](#detail-section-14)
-  - [Q05 · 怎样验证统一脱敏路由摘要能减少误判？](#detail-section-15)
+  - [Q01 · 网页查询与阅读如何走不同提供方？](#detail-section-11)
+  - [Q02 · 项目配置可以改变哪些偏好，能否替用户同意外发？](#detail-section-12)
+  - [Q03 · 当请求 X 但结果为 Web 时，怎样判断引用和预算？](#detail-section-13)
+  - [Q04 · 怎么区分自带读取、外部网络与管理边界，何时回原生？](#detail-section-14)
 
 <a id="detail-section-1"></a>
 
@@ -40,9 +39,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：需要在 DSH 中检索公开资料的用户，可把网页或 X 结果纳入回答，并对照原始链接验证。
+> **用途**：用户在 DSH 查公开技术文档时需要可回查的来源，并区别二手网页和真实平台语料。
 
-宿主原生搜索与单一服务足以处理普通查询。ModSearch 在一个入口下组织多引擎、X 后备和按问题阅读，用户仍需核对结果和数据流。
+原生搜索可返回默认来源。插件增加供应商回退和项目偏好，但正文仍以原来源为准。
 
 <a id="detail-section-3"></a>
 
@@ -52,64 +51,60 @@
 
 | 能力 | 主要用途 | 使用条件与边界 |
 | --- | --- | --- |
-| 网页搜索 | 按预算检索公开网页 | 依服务与网络，宿主不展示完整尝试 |
-| X 搜索 | 获取 X 或网页二手资料 | X 不可用时保留降级标记 |
-| 页面读取 | 摘要或按问题抽取内容 | 云与代理各有外发和解析边界 |
+| 网页及 X 查询 | 检索公开资料 | 核对实际语料 |
+| 页面读取 | 打开原始内容 | 区分 HTTP 和云 |
 
 #### 启动与依赖
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
 | --- | --- | --- | --- |
-| Node 22.13+ 与构建产物 | CLI 必需 | 运行搜索 | 检查包安装和 dist |
-| 兼容 DSH provider 与工具 API | 宿主使用需用 | 注册入口 | 跳过或部分功能缺失 |
-| 可达引擎及相应账号 | 视引擎而定 | 外部检索 | 按预算回退或失败 |
-| 宿主或反代鉴权 | 开放管理界面前需核实 | 保护配置读写 | 限制访问或关设置卡 |
+| 兼容 DSH 与 CLI | 必需 | 注册和执行 | 保留原生入口 |
+| 批准引擎与网络 | 按能力 | 查询或读取 | 回退或不可用 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
 | --- | --- | --- |
-| 1 | 用户核对包、profile、引擎和代理 | 确认可恢复原宿主路由 |
-| 2 | 用户发一条公开测试查询 | 对照引用原文与实际语料 |
-| 3 | 用户检查回退或读取警告 | 无法核对时停用并回原工具 |
+| 准备 | 用户使用固定公开查询 | 预知可核来源 |
+| 核对 | 分别看 CLI 与宿主结果 | 识别实际语料 |
+| 退出 | 来源不明则回原生 | 不沿用未知摘要 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
 | --- | --- | --- | --- |
-| 首次 | 包下载和引擎额度，费用未知 | 配置 profile、凭据和代理 | 兼容和用时未知 |
-| 持续 | 搜索、回退及传输，金额未知 | 打开来源并核对语料 | 每份合格结果费用未知 |
-| 失败与退出 | 重试消耗配额，数值未知 | 查 CLI 轨迹、保护配置并恢复原路由 | 宿主输出不能重建完整轨迹 |
+| 首次 | 安装和宿主未知 | 核配置与引擎 | 未执行 |
+| 持续 | 配额及网络未测 | 打开并核对出处 | 节时未知 |
+| 恢复 | 重试资源未知 | 切回原路由 | 留错误状态 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
 | --- | --- | --- |
-| 多引擎搜索 | 依据时间、可用性和失败种类安排后备 | 查询质量和稳定性 |
-| 代理接入 | HTTP 请求显式使用代理分流 | 真实出口和各服务接受情况 |
-| X 来源核对 | 网页回答标记为二手语料 | 用户能否一致识别及是否正确引用 |
+| 多引擎搜索 | 候选与路径 | 真实质量 |
+| 来源降级 | 可区分 X 与 web | 用户识别率 |
 
-> **思考**：网页输出无法回溯每次回退。代理 DNS 与云取页另有边界，设置端点是否受鉴权保护也依赖部署。见 [Q03](#research-q03) 与 [Q04](#research-q04)。
+> **思考**：[Q03](#research-q03) 网页投影不等于全部路由，[Q04](#research-q04) 代理和共享管理需另核。
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：为宿主既有网页搜索增加多引擎与超时回退，并在 X 降级时标出实际语料。HTTP 引擎复用同一代理选择规则，便于受限网络配置。见 [Q01](#research-q01) 至 [Q03](#research-q03)。
+> **亮点**：[Q01](#research-q01) [Q02](#research-q02) 在宿主检索入口保留 CLI 路由能力，同时区分项目偏好与用户全局配置。
 
-宿主绑定、预算调度、HTTP 请求和页面安全检查分层。运行事实由调度器覆盖，Web 与 X 的输出协议不同。见 [Q02](#research-q02) 与 [Q03](#research-q03)。
+分离宿主结果投影和 CLI 运行信息，单独标记项目来源便于核对意图。
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-网页输出无法回溯每次回退。代理 DNS 与云取页另有边界，设置端点是否受鉴权保护也依赖部署。见 [Q03](#research-q03) 与 [Q04](#research-q04)。
+[Q03](#research-q03) 网页投影不等于全部路由，[Q04](#research-q04) 代理和共享管理需另核。
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-先用公开查询核对目标引擎、输出和引用，再检查代理与管理权限。来源无法核对或请求不应外发时回原生工具。见 [Q04](#research-q04)。
+[Q04](#research-q04) 从固定公开查询试用，对照实际引擎与原来源，范围不明回原生。
 
 <a id="detail-section-7"></a>
 
@@ -117,18 +112,18 @@
 
 **核查状态**：已检查源码。
 
-固定源码支持多引擎接线、代理适配及 X 降级语料标记。真实服务可用性、数据流与检索质量待验，统一摘要是未验证设想。
+固定源码支持接线、项目配置和 X 降级。真实网络、账务以及部署鉴权未核验。
 
-- 已检查：作者 README、包清单、源码路径 CHANGELOG.md、cordis.patch.yml、dsh/index.js、package.json、src/providers/firecrawl.ts、src/providers/http/network.ts、src/providers/httpFetch.ts、src/providers/keenable.ts、src/providers/youcom.ts、src/router.ts、src/search.ts、src/util/proxy.ts、src/util/timedRequest.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 cordis.patch.yml、dsh/index.js、src/config.ts、src/providers/httpFetch.ts、src/router.ts、src/search.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：检查包和宿主入口、代理、预算、X 降级、云及本地读取和配置路径。第三方服务内部、具体出网和宿主运行未核验。
-- 下一步：用隔离环境做代理绕过、引擎拒绝、X 降级、云 URL 与匿名配置访问对照，记录原始来源和实际出网。
+- 边界：抽读根包、宿主、项目配置和路由，未审全部外部引擎、账务和部署。
+- 下一步：计划以公开查询对照 CLI 与宿主。未运行目标。
 
 **分析版本**
 
 - **仓库**：[liustack/modsearch](https://github.com/liustack/modsearch)
-- **版本号**：5.10.12（[固定提交 1ebc893](https://github.com/liustack/modsearch/tree/1ebc893da64208288d7882b125c50108b1270dea)）
-- **版本日期**：2026-11-07（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：5.10.17（[固定提交 4adb573](https://github.com/liustack/modsearch/tree/4adb573bfb3332dc05da89debb26ba52fd86d060)）
+- **版本日期**：2026-11-26（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -136,9 +131,9 @@
 
 <a id="innovation"></a>
 
-把实际语料、引擎和回退标志加入同一份脱敏摘要，可能减少对搜索来源的误判。以固定回退场景和合格检索数比较识别效果。见 [Q05](#research-q05)。
+[Q04](#research-q04) 提出对照项目偏好、真正引擎及语料的脱敏摘要，尚未验证。
 
-用隔离环境做代理绕过、引擎拒绝、X 降级、云 URL 与匿名配置访问对照，记录原始来源和实际出网。
+计划以公开查询对照 CLI 与宿主。未运行目标。
 
 <a id="detail-section-9"></a>
 
@@ -151,92 +146,47 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 32 | 4191 | — | — | 54462 |
-| .js | source | 4 | 2231 | 1666 | 476 | — |
-| .mjs | source | 11 | 670 | 540 | 95 | — |
+| .md | source | 32 | 4464 | — | — | 60896 |
+| .js | source | 4 | 2609 | 1974 | 536 | — |
+| .mjs | source | 12 | 839 | 687 | 122 | — |
 | .mjs | test | 3 | 104 | 87 | 3 | — |
-| .ts | test | 29 | 8951 | 7679 | 745 | — |
-| .ts | source | 32 | 6625 | 4948 | 1147 | — |
+| .ts | test | 31 | 10309 | 8859 | 829 | — |
+| .ts | source | 33 | 7408 | 5539 | 1299 | — |
 | .ts | example | 1 | 50 | 39 | 10 | — |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 1](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=1&color=737b86&logo=github)](https://github.com/liustack/modsearch/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 10](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=10&color=737b86&logo=github)](https://github.com/liustack/modsearch/issues?q=is%3Aissue+created%3A2026-10-11T02%3A28%3A35.946Z..2026-11-10T02%3A28%3A35.946Z) [![近30天关闭 12](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=12&color=737b86&logo=github)](https://github.com/liustack/modsearch/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-10-11T02%3A28%3A35.946Z..2026-11-10T02%3A28%3A35.946Z)
+[![Issue 未关闭 0](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=0&color=737b86&logo=github)](https://github.com/liustack/modsearch/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 9](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=9&color=737b86&logo=github)](https://github.com/liustack/modsearch/issues?q=is%3Aissue+created%3A2026-11-01T06%3A13%3A18.235Z..2026-12-01T06%3A13%3A18.235Z) [![近30天关闭 9](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=9&color=737b86&logo=github)](https://github.com/liustack/modsearch/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-01T06%3A13%3A18.235Z..2026-12-01T06%3A13%3A18.235Z)
 
 
 
-统计日期：2026-11-10。
+统计日期：2026-12-01。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：DSH 用户用 ModSearch 搜索公开网页或 X 时，如何判断真正的来源、回退和网络边界？
+**插件研究总目标**：判断 DSH 搜索实际使用的资料来源、覆盖配置与读取边界。
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 包怎样接入 DSH，搜索与阅读走哪条路径？
+### Q01 · 网页查询与阅读如何走不同提供方？
 
-**研究主题**：场景与需求、功能与机制、依赖、兼容与流程
+**研究主题**：场景与需求、功能与机制、贡献与相对优势、依赖、兼容与流程
 
 #### 完整回答
 
-需要在 DSH 对话查公开资料的用户，可以让宿主原有 web_search 路由到 ModSearch，并使用单独的 x_search 和 read_page。根包导出 DSH 模块、声明 bundle patch，同时提供编译后的 CLI。patch 把 searchProvider 指向 modsearch，保留 web_fetch 的 http 提供者选择。宿主如果缺注册搜索提供者的 API，插件会跳过该注册并打印诊断。真正的 search、X 和页面阅读都调用 Node 子进程中的 CLI，根据调用加不同预算和参数，再解析 JSON。源码仓库若缺 dist，调用前会报缺构建产物，不能把插件成功显示在宿主列表当作已能搜索。read_page 输出可含摘要、正文和链接，原生 web_fetch 则继续负责宿主的原始取页入口。对比原生单引擎，新增的是路由、X 和聚焦阅读的组合。验收应核对选定 profile 下实际调用到的工具和能打开的来源。
+需要在 DSH 里查公开项目资料的开发者可使用宿主搜索。补丁显式将 searchProvider 指向 modsearch，fetchProvider 保留 HTTP；模块另外提供 focused 页面读取与 X 工具。宿主网页搜索将查询及预算传给独立 CLI，读取第一条可用来源、返回摘要与链接。缺少宿主 provider API 时该功能会跳过。相较原生单一网页查询，增加多来源调度与 focused 工具，仍需核对实际阅读路径。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[package.json:2-8](https://github.com/liustack/modsearch/blob/1ebc893da64208288d7882b125c50108b1270dea/package.json#L2-L8)
+**依据 1 · 源码核查**：[cordis.patch.yml:11-18](https://github.com/liustack/modsearch/blob/4adb573bfb3332dc05da89debb26ba52fd86d060/cordis.patch.yml#L11-L18)
 
-CLI 包版本及 bin。
-
-```text
-  "name": "@liustack/modsearch",
-  "version": "5.10.12",
-  "description": "The strongest free web search plugin for coding agents. Plug-in web search, X search, and page fetch for models without native web access. Free out of the box: no signup, no API key (Firecrawl keyless, 1,000 free credits/month)",
-  "type": "module",
-  "bin": {
-    "modsearch": "./dist/main.js"
-  },
-```
-
-**依据 2 · 源码核查**：[package.json:55-73](https://github.com/liustack/modsearch/blob/1ebc893da64208288d7882b125c50108b1270dea/package.json#L55-L73)
-
-Node 要求、宿主入口和 bundle。
-
-<details>
-<summary>查看原文（19行）</summary>
-
-```text
-  "engines": {
-    "node": ">=22.13"
-  },
-  "exports": {
-    ".": "./dsh/index.js",
-    "./dsh": "./dsh/index.js",
-    "./client": "./dsh/client.js",
-    "./package.json": "./package.json"
-  },
-  "dsh": {
-    "bundle": {
-      "patch": "./cordis.patch.yml"
-    },
-    "client": {
-      "inject": [],
-      "platform": "web",
-      "immediately": true
-    }
-  },
-```
-
-</details>
-
-**依据 3 · 源码核查**：[cordis.patch.yml:9-16](https://github.com/liustack/modsearch/blob/1ebc893da64208288d7882b125c50108b1270dea/cordis.patch.yml#L9-L16)
-
-接管搜索，保留原 fetch 选择。
+挂载及默认搜索和阅读路由。
 
 ```text
 - id: web
@@ -249,12 +199,41 @@ Node 要求、宿主入口和 bundle。
       name: '@liustack/modsearch'
 ```
 
-**依据 4 · 源码核查**：[dsh/index.js:135-174](https://github.com/liustack/modsearch/blob/1ebc893da64208288d7882b125c50108b1270dea/dsh/index.js#L135-L174)
+**依据 2 · 源码核查**：[dsh/index.js:73-89](https://github.com/liustack/modsearch/blob/4adb573bfb3332dc05da89debb26ba52fd86d060/dsh/index.js#L73-L89)
 
-宿主注册、预算和 CLI 调用。
+宿主注册各扩展。
 
 <details>
-<summary>查看原文（40行）</summary>
+<summary>查看原文（17行）</summary>
+
+```text
+export function apply(ctx, config = {}) {
+  if (config.searchProvider !== false) {
+    registerSearchProvider(ctx, config);
+  }
+  if (config.fetchProvider !== false) {
+    registerFetchProvider(ctx, config);
+  }
+  // Registered as raw JSON-Schema tool definitions (no dsh package imports:
+  // the developer-preview registry accepts these and out-of-tree resolution
+  // of @deepseek-ai/dsh-tools is not yet reliable), so this plugin owns its
+  // own argument validation inside execute.
+  if (config.xSearch !== false) {
+    registerXSearchTool(ctx);
+  }
+  if (config.readPage !== false) {
+    registerReadPageTool(ctx);
+  }
+```
+
+</details>
+
+**依据 3 · 源码核查**：[dsh/index.js:149-185](https://github.com/liustack/modsearch/blob/4adb573bfb3332dc05da89debb26ba52fd86d060/dsh/index.js#L149-L185)
+
+CLI 预算及返回投影。
+
+<details>
+<summary>查看原文（37行）</summary>
 
 ```text
 function registerSearchProvider(ctx, config) {
@@ -294,88 +273,265 @@ function registerSearchProvider(ctx, config) {
         sources: toSources(entry.items),
         // The CLI already enforces --max-results; the seam re-caps regardless.
         truncated: false,
-      };
-    },
-  });
 ```
 
 </details>
 
-**依据 5 · 源码核查**：[dsh/index.js:226-241](https://github.com/liustack/modsearch/blob/1ebc893da64208288d7882b125c50108b1270dea/dsh/index.js#L226-L241)
+#### 缺口
 
-独立 X 工具调用。
+- 未执行已知宿主和发行物。
+  **影响**：宿主接线可判断、实际网络尚未知。
+  **进一步探讨**：在隔离配置核对公开网页、单独读取和实际使用的提供者。
 
-<details>
-<summary>查看原文（16行）</summary>
+<a id="research-q02"></a>
 
-```text
-        throw new Error('x_search needs a non-empty string "query".');
-      }
-      const cliArgs = ['-q', args.query, '--source', 'x', ...ownToolBudget()];
-      if (typeof args.max_results === 'number' && args.max_results > 0) {
-        cliArgs.push('--max-results', String(Math.floor(args.max_results)));
-      }
-      const entry = await runCli(cliArgs, exec.signal);
-      // The canonical value is the evidence plus its provenance; routing
-      // details (attempts, durations, engine spend) stay operational.
-      return {
-        status: entry.status,
-        source: entry.source,
-        summary: entry.summary,
-        items: Array.isArray(entry.items) ? entry.items : [],
-        uncertainty: Array.isArray(entry.uncertainty) ? entry.uncertainty : [],
-      };
-```
+<a id="detail-section-12"></a>
 
-</details>
+### Q02 · 项目配置可以改变哪些偏好，能否替用户同意外发？
 
-**依据 6 · 源码核查**：[dsh/index.js:289-303](https://github.com/liustack/modsearch/blob/1ebc893da64208288d7882b125c50108b1270dea/dsh/index.js#L289-L303)
+**研究主题**：功能与机制、缺陷与关键质疑、工程质量与复用
 
-独立阅读路径。
+#### 完整回答
+
+新版先读全局配置，允许最近项目配置覆盖一部分引擎和模型偏好。覆盖过的 engine/fetchEngine 由单独映射标记，涉及配置偏好的 keyless cloud fetch 同意判定时，项目来源不会被识别为用户全局选择。帮助文本同时明确凭据、端点和网络来自全局配置。实际 resolver 会跳过不能处理该用途或本机没准备的项目偏好，用户需要看最终实际状态。配置来源控制与出网规则是两层条件，前者不能单独验证真实出口。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[src/config.ts:443-470](https://github.com/liustack/modsearch/blob/4adb573bfb3332dc05da89debb26ba52fd86d060/src/config.ts#L443-L470)
+
+项目选择的来源标记与用户同意判定。
 
 <details>
-<summary>查看原文（15行）</summary>
+<summary>查看原文（28行）</summary>
 
 ```text
-      if (typeof args?.url !== 'string' || !/^https?:\/\//i.test(args.url.trim())) {
-        throw new Error('read_page needs an http(s) "url".');
-      }
-      const cliArgs = ['-u', args.url, ...ownToolBudget()];
-      if (typeof args.query === 'string' && args.query.trim() !== '') {
-        cliArgs.push('-q', args.query);
-      }
-      const entry = await runCli(cliArgs, exec.signal);
-      return {
-        summary: entry.summary,
-        content: typeof entry.content === 'string' ? entry.content : '',
-        ...(Array.isArray(entry.links) ? { links: entry.links } : {}),
-        uncertainty: Array.isArray(entry.uncertainty) ? entry.uncertainty : [],
-        warnings: Array.isArray(entry.warnings) ? entry.warnings : [],
-      };
-```
-
-</details>
-
-**依据 7 · 源码核查**：[dsh/index.js:337-374](https://github.com/liustack/modsearch/blob/1ebc893da64208288d7882b125c50108b1270dea/dsh/index.js#L337-L374)
-
-检查构建、启动进程和解析响应。
-
-<details>
-<summary>查看原文（38行）</summary>
-
-```text
-function cliPath() {
-  const cli = process.env.MODSEARCH_DSH_CLI || CLI_PATH;
-  if (!existsSync(cli)) {
-    throw new Error(
-      `modsearch's CLI build is missing (${cli}). This happens when the plugin was ` +
-        'installed from its GitHub repository, which ships source only. Remove the ' +
-        'plugin and add it again by package name: @liustack/modsearch',
-    );
+    merged.engine = project.engine;
+    fromProject.add('engine');
   }
-  return cli;
+  if (project.fetchEngine !== undefined) {
+    merged.fetchEngine = project.fetchEngine;
+    fromProject.add('fetchEngine');
+  }
+  if (fromProject.size > 0) {
+    PROJECT_ENGINE_CHOICE.set(merged, fromProject);
+  }
+  const seen = SEEN_API_KEYS.get(global);
+  if (seen) {
+    SEEN_API_KEYS.set(merged, seen);
+  }
+  return merged;
 }
 
+/**
+ * Does the engine named in this preference field count as the user's consent
+ * to its keyless cloud fetch, overriding `keylessFetch: false`? Only when the
+ * user chose it in their own global config. A project file cannot opt anyone
+ * into the cloud.
+ */
+export function engineChoiceIsConsent(
+  config: ModsearchConfig,
+  field: PreferenceField = 'engine',
+): boolean {
+  return !PROJECT_ENGINE_CHOICE.get(config)?.has(field);
+```
+
+</details>
+
+**依据 2 · 源码核查**：[src/config.ts:479-505](https://github.com/liustack/modsearch/blob/4adb573bfb3332dc05da89debb26ba52fd86d060/src/config.ts#L479-L505)
+
+最近项目配置组合及限制。
+
+<details>
+<summary>查看原文（27行）</summary>
+
+```text
+/** The global config with the nearest project file laid over it. */
+export function loadEffectiveConfig(
+  options: {
+    cwd?: string;
+    env?: NodeJS.ProcessEnv;
+    configPath?: string;
+    home?: string;
+  } = {},
+): EffectiveConfig {
+  const global = loadConfigFile(options.configPath ?? currentConfigPath());
+  if (projectConfigDisabled(options.env ?? process.env)) {
+    return { config: global };
+  }
+  const projectPath = findProjectConfigPath(options.cwd, options.home);
+  if (!projectPath) {
+    return { config: global };
+  }
+  const project = loadProjectConfig(projectPath);
+  return { config: applyProjectConfig(global, project), project };
+}
+
+/** One line for stderr when a project file set things it may not. */
+export function describeIgnoredProjectFields(project: ProjectConfig): string | undefined {
+  if (project.ignored.length === 0) {
+    return undefined;
+  }
+  return `modsearch: ignored ${project.ignored.join(', ')} in ${project.path}. A project config may set only engine, fetchEngine, engines.<name>.enabled false, and engines.<name>.model. Keys, binaries, endpoints, and network settings come from ~/.modsearch/config.json.`;
+```
+
+</details>
+
+**依据 3 · 源码核查**：[src/router.ts:156-183](https://github.com/liustack/modsearch/blob/4adb573bfb3332dc05da89debb26ba52fd86d060/src/router.ts#L156-L183)
+
+偏好无效、停用或不可用时降级。
+
+<details>
+<summary>查看原文（28行）</summary>
+
+```text
+    if (!engine) {
+      notes.push(
+        `Unknown engine "${configured}" (${field} in the config file), so modsearch chose one that works.`,
+      );
+    } else if (field === 'fetchEngine' && !engine.roles.includes(role)) {
+      // Unlike `engine`, this field exists only to pick a fetcher, so naming
+      // one that cannot fetch is a mistake worth saying out loud.
+      notes.push(
+        `The configured fetchEngine ${engine.name} cannot fetch pages, so modsearch chose one that can.`,
+      );
+    } else if (engine.roles.includes(role)) {
+      if (!enabled(engine)) {
+        notes.push(
+          `The configured ${engine.name} preference is disabled by engines.${engine.name}.enabled, so modsearch skipped it.`,
+        );
+      } else if (engineChoiceIsConsent(config, field) || usable(engine)) {
+        // The user's own choice is added even when not usable on its face:
+        // choosing a cloud engine is consent to its keyless fetch, and a
+        // missing key should fail loudly rather than be skipped. A project
+        // file's choice carries no such weight, so it must be usable as is.
+        add(engine);
+      } else {
+        notes.push(
+          `The project config prefers ${engine.name}, which is not set up for ${role} here, so modsearch skipped it.`,
+        );
+      }
+    }
+    // A configured search engine that cannot fetch is the normal case, not a
+```
+
+</details>
+
+#### 缺口
+
+- 未测试 DSH 子进程实际工作目录和命令行配置来源。
+  **影响**：不能假定在终端和宿主下总用同项目设置。
+  **进一步探讨**：以无敏感查询对照批准的终端和宿主工作区，核实际设置来源。
+
+<a id="research-q03"></a>
+
+<a id="detail-section-13"></a>
+
+### Q03 · 当请求 X 但结果为 Web 时，怎样判断引用和预算？
+
+**研究主题**：功能与机制、缺陷与关键质疑、效果与总成本
+
+#### 完整回答
+
+引擎列表按当前计划与后备依次尝试，调度和每次供应商费用需要独立核查。若用普通网页引擎回答 X 请求，CLI 将实际来源改为 web 并标 degraded，网页来源只能作为二手线索。宿主网页提供方仅投影摘要、uncertainty 和来源条目，无法凭回答复建每次尝试。诊断要结合 CLI 原记录并保护敏感配置。没有匹配或缺少真实 X 数据时，应缩小断言而非改成直接平台证据。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[src/search.ts:291-313](https://github.com/liustack/modsearch/blob/4adb573bfb3332dc05da89debb26ba52fd86d060/src/search.ts#L291-L313)
+
+按候选安排和记录尝试。
+
+<details>
+<summary>查看原文（23行）</summary>
+
+```text
+  const candidates = [plan.engine, ...plan.fallbacks].filter(Boolean) as SearchEngine[];
+
+  if (candidates.length === 0) {
+    const base = noEngineMessage(SOURCE_ROLE[plan.source] === 'social' ? 'social' : mode);
+    // A typo in --engine is the actual problem: do not bury it under generic
+    // setup advice.
+    throw new SourceRunError(plan.notes.length > 0 ? `${plan.notes.join(' ')}\n${base}` : base, []);
+  }
+
+  const controller = options.cooldown;
+  const failures: string[] = [];
+  const attempts: EngineAttempt[] = [];
+  // Global network policy for the run: the config's top-level switch, or the
+  // --allow-private-network flag as a one-off override for this run.
+  const allowPrivateNetwork =
+    options.allowPrivateNetwork === true || config.allowPrivateNetwork === true;
+  // Notes about engines that hit a quota wall this run, surfaced on the entry
+  // that finally answers so the reader sees who is now cooling and until when.
+  const cooldownNotes: string[] = [];
+  for (const engine of candidates) {
+    const failuresBeforeEngine = failures.length;
+    const settings = engineSettings(engine.name, config, env);
+    const model = options.model || settings.model || engine.defaultModel;
+```
+
+</details>
+
+**依据 2 · 源码核查**：[src/search.ts:435-452](https://github.com/liustack/modsearch/blob/4adb573bfb3332dc05da89debb26ba52fd86d060/src/search.ts#L435-L452)
+
+实际语料与降级状态。
+
+<details>
+<summary>查看原文（18行）</summary>
+
+```text
+      // A web engine answering an X request is second-hand evidence whether the
+      // X engine was missing or died mid-run.
+      if (plan.degradeNote && !engine.roles.includes('social')) {
+        warnings.push(plan.degradeNote);
+      }
+    }
+
+    // The corpus this answer really came from. An X plan served by a web engine
+    // (Grok missing or dead) is second-hand web data: label it `web` with
+    // `status: "degraded"` so nobody reads it as X coverage. A social engine
+    // answering an X plan is the real thing.
+    const requestedSource = plan.source;
+    let actualSource: Source = plan.source;
+    let status: SourceStatus = 'ok';
+    if (plan.source === 'x' && !engine.roles.includes('social')) {
+      actualSource = 'web';
+      status = 'degraded';
+    }
+```
+
+</details>
+
+**依据 3 · 源码核查**：[dsh/index.js:175-185](https://github.com/liustack/modsearch/blob/4adb573bfb3332dc05da89debb26ba52fd86d060/dsh/index.js#L175-L185)
+
+网页 provider 返回摘要与来源。
+
+<details>
+<summary>查看原文（11行）</summary>
+
+```text
+      const entry = await runCli(args, signal);
+      const lines = [entry.summary];
+      const uncertainty = Array.isArray(entry.uncertainty) ? entry.uncertainty : [];
+      if (uncertainty.length > 0) {
+        lines.push(`Uncertain: ${uncertainty.join('; ')}`);
+      }
+      return {
+        content: lines.filter(Boolean).join('\n'),
+        sources: toSources(entry.items),
+        // The CLI already enforces --max-results; the seam re-caps regardless.
+        truncated: false,
+```
+
+</details>
+
+**依据 4 · 源码核查**：[dsh/index.js:512-537](https://github.com/liustack/modsearch/blob/4adb573bfb3332dc05da89debb26ba52fd86d060/dsh/index.js#L512-L537)
+
+CLI 错误或不可用状态。
+
+<details>
+<summary>查看原文（26行）</summary>
+
+```text
 async function runCli(args, signal) {
   const cli = cliPath();
   const { stdout, stderr, code } = await run(process.execPath, [cli, ...args], signal, childEnv());
@@ -408,766 +564,58 @@ async function runCli(args, signal) {
 
 #### 缺口
 
-- 未在真实 DSH profile 加载本版本。
-  **影响**：宿主接口及包构建可用性仍未知。
-  **进一步探讨**：在隔离 profile 检查工具表和实际子进程，以一条公开查询验收。
-
-<a id="research-q02"></a>
-
-<a id="detail-section-12"></a>
-
-### Q02 · 引擎回退和代理规则怎样影响一次检索？
-
-**研究主题**：功能与机制、贡献与相对优势、工程质量与复用
-
-#### 完整回答
-
-HTTP 引擎请求使用统一 requestText。它用 URL 协议读代理变量，HTTPS 可回退 HTTP 代理，用 no_proxy 的通配、域后缀和端口排除相应目标。选中代理时为这次 fetch 加 undici dispatcher，请求和读正文沿同一 abort 信号，结束后关闭 dispatcher。传输错误会附一层 cause 并脱敏，但超时路径会输出自己的超时提示。对受支持的 HTTP 引擎，这让只通过代理出网的环境可以配置一条确定的路径，而子进程引擎是否遵守该规则还取决于自己的客户端。一次运行根据剩余总预算分配每个尝试，没有预算会记录跳过。密钥类错误才在同引擎旋转下一把钥匙，其他错误进入下一引擎。Firecrawl 无钥匙遇到 401 或 403 且响应含 VPN 或 proxy 提示时会给特定错误，即使代理已能连上也可能被提供方拒绝，不能把共享额度或可用性视为保证。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[src/util/proxy.ts:17-24](https://github.com/liustack/modsearch/blob/1ebc893da64208288d7882b125c50108b1270dea/src/util/proxy.ts#L17-L24)
-
-协议和大小写变量优先级。
-
-```text
-function proxyUriForProtocol(protocol: string, env: NodeJS.ProcessEnv): string | null {
-  if (protocol === 'http:') {
-    return firstNonEmpty([env.http_proxy, env.HTTP_PROXY]);
-  }
-  if (protocol === 'https:') {
-    return firstNonEmpty([env.https_proxy, env.HTTPS_PROXY, env.http_proxy, env.HTTP_PROXY]);
-  }
-  return null;
-```
-
-**依据 2 · 源码核查**：[src/util/proxy.ts:34-80](https://github.com/liustack/modsearch/blob/1ebc893da64208288d7882b125c50108b1270dea/src/util/proxy.ts#L34-L80)
-
-排除列表的实际匹配。
-
-<details>
-<summary>查看原文（47行）</summary>
-
-```text
-function isExcludedByNoProxy(url: URL, env: NodeJS.ProcessEnv): boolean {
-  const raw = env.no_proxy ?? env.NO_PROXY;
-  if (raw === undefined) {
-    return false;
-  }
-  const trimmed = raw.trim();
-  if (trimmed === '') {
-    return false;
-  }
-  if (trimmed === '*') {
-    return true;
-  }
-
-  const hostname = url.hostname.toLowerCase();
-  const port = urlPort(url);
-
-  for (const part of trimmed.split(/[,\s]/)) {
-    if (!part) {
-      continue;
-    }
-    if (part === '*') {
-      return true;
-    }
-    const parsed = part.match(/^(.+):(\d+)$/);
-    const hostRaw = parsed ? parsed[1] : part;
-    const entryHost = hostRaw.replace(/^\*?\./, '').toLowerCase();
-    const entryPort = parsed ? Number.parseInt(parsed[2], 10) : undefined;
-    if (entryPort !== undefined && entryPort !== port) {
-      continue;
-    }
-    if (hostname === entryHost || hostname.endsWith(`.${entryHost}`)) {
-      return true;
-    }
-  }
-  return false;
-}
-
-/** Which system HTTP proxy to use for this URL, or null to go direct. */
-export function resolveProxyForUrl(url: URL, env: NodeJS.ProcessEnv): string | null {
-  const proxyUrl = proxyUriForProtocol(url.protocol, env);
-  if (!proxyUrl) {
-    return null;
-  }
-  if (isExcludedByNoProxy(url, env)) {
-    return null;
-  }
-  return proxyUrl;
-```
-
-</details>
-
-**依据 3 · 源码核查**：[src/util/timedRequest.ts:23-70](https://github.com/liustack/modsearch/blob/1ebc893da64208288d7882b125c50108b1270dea/src/util/timedRequest.ts#L23-L70)
-
-代理 dispatcher、cause、正文和清理。
-
-<details>
-<summary>查看原文（48行）</summary>
-
-```text
-export async function requestText(
-  label: string,
-  url: string,
-  init: RequestInit,
-  signal: AbortSignal,
-  timeoutMs: number,
-  secrets: ReadonlyArray<string | undefined | null>,
-): Promise<{ response: Response; text: string }> {
-  const fail = (error: unknown): Error =>
-    signal.aborted
-      ? new Error(`${label} timed out after ${timeoutMs} ms.`)
-      : new Error(
-          `${label} request failed: ${redactSecrets(
-            formatErrorWithCause(error),
-            secrets,
-          )}`,
-        );
-
-  const proxyUrl = resolveProxyForUrl(new URL(url), process.env);
-  // NO_PROXY was already applied above, so the agent gets an empty one and
-  // always takes the proxy it is handed.
-  const dispatcher = proxyUrl
-    ? new EnvHttpProxyAgent({ httpProxy: proxyUrl, httpsProxy: proxyUrl, noProxy: '' })
-    : undefined;
-  try {
-    let response: Response;
-    try {
-      // `dispatcher` is a Node/undici extension to fetch's options, not in the
-      // DOM RequestInit type, so it is attached through a cast.
-      response = await fetch(url, {
-        ...init,
-        signal,
-        ...(dispatcher ? { dispatcher } : {}),
-      } as RequestInit & { dispatcher?: Dispatcher });
-    } catch (error) {
-      throw fail(error);
-    }
-    try {
-      return { response, text: await response.text() };
-    } catch (error) {
-      if (!response.ok && !signal.aborted) {
-        return { response, text: '' };
-      }
-      throw fail(error);
-    }
-  } finally {
-    await dispatcher?.close();
-  }
-```
-
-</details>
-
-**依据 4 · 源码核查**：[src/providers/youcom.ts:38-48](https://github.com/liustack/modsearch/blob/1ebc893da64208288d7882b125c50108b1270dea/src/providers/youcom.ts#L38-L48)
-
-真实 HTTP 引擎经公共包装发送查询。
-
-<details>
-<summary>查看原文（11行）</summary>
-
-```text
-  const url = new URL(YOUCOM_KEYLESS_ENDPOINT);
-  url.searchParams.set('query', options.query);
-  url.searchParams.set('count', String(maxResults));
-  const { response, text } = await requestText(
-    'youcom',
-    url.toString(),
-    { method: 'GET', headers: { accept: 'application/json' } },
-    AbortSignal.timeout(options.timeoutMs),
-    options.timeoutMs,
-    [],
-  );
-```
-
-</details>
-
-**依据 5 · 源码核查**：[src/search.ts:332-360](https://github.com/liustack/modsearch/blob/1ebc893da64208288d7882b125c50108b1270dea/src/search.ts#L332-L360)
-
-剩余预算约束与跳过。
-
-<details>
-<summary>查看原文（29行）</summary>
-
-```text
-    for (let runIndex = 0; runIndex < keyRuns.length; runIndex += 1) {
-      const keyRun = keyRuns[runIndex];
-      const budget = attemptBudget(timeoutMs, deadline);
-      if (!budget) {
-        // The run is out of time: record the engine as skipped rather than
-        // starting it, so the trail shows the deadline, not a silent gap.
-        const message = `skipped: the run deadline of ${deadline?.ms} ms was used up before it could start.`;
-        failures.push(`${engine.name}: ${message}`);
-        attempts.push({ engine: engine.name, ok: false, error: message, durationSeconds: null });
-        break;
-      }
-      const startedAt = Date.now();
-      try {
-        output = await callEngine(
-          engine,
-          {
-            mode,
-            query,
-            url,
-            model,
-            maxResults: options.maxResults,
-            extraPrompt: options.prompt,
-            workdir: options.workdir,
-            timeoutMs: budget.engineTimeoutMs,
-            settings: { ...settings, apiKey: keyRun.apiKey },
-            apiKeySecrets: apiKeys,
-            allowPrivateNetwork,
-          },
-          budget.killAfterMs,
-```
-
-</details>
-
-**依据 6 · 源码核查**：[src/search.ts:365-402](https://github.com/liustack/modsearch/blob/1ebc893da64208288d7882b125c50108b1270dea/src/search.ts#L365-L402)
-
-脱敏尝试、冷却及同引擎换钥匙条件。
-
-<details>
-<summary>查看原文（38行）</summary>
-
-```text
-      } catch (error) {
-        // Engines redact their own errors, but attempts and warnings travel into
-        // output and model contexts, so the record gets the belt too.
-        const message = redactSecrets(
-          error instanceof Error ? error.message : String(error),
-          apiKeys,
-        );
-        const keyLabel = apiKeys.length > 1 ? ` (API key ${Number(keyRun.keyIndex) + 1})` : '';
-        failures.push(`${engine.name}${keyLabel}: ${message}`);
-        attempts.push({
-          engine: engine.name,
-          ...(apiKeys.length > 1 ? { keyIndex: keyRun.keyIndex } : {}),
-          ok: false,
-          error: message,
-          durationSeconds: (Date.now() - startedAt) / 1000,
-        });
-        // A lasting failure (quota, region lock) is remembered so a later run
-        // fails over first. A transient one (rate limit, timeout) records nothing.
-        if (controller) {
-          const entry = controller.record(engine.name, error, keyRun.keyIndex);
-          if (entry) {
-            const keyNote = keyRun.keyIndex === undefined ? '' : ` API key ${keyRun.keyIndex + 1}`;
-            cooldownNotes.push(
-              `The ${engine.name} engine${keyNote} hit a lasting limit (quota or region) and is now cooling until ${entry.until}.`,
-            );
-          }
-        }
-        const hasNextKey = runIndex + 1 < keyRuns.length;
-        if (hasNextKey && isApiKeyFailure(error)) {
-          continue;
-        }
-        break;
-      }
-    }
-
-    if (!output) {
-      continue;
-    }
-```
-
-</details>
-
-**依据 7 · 源码核查**：[src/providers/firecrawl.ts:109-137](https://github.com/liustack/modsearch/blob/1ebc893da64208288d7882b125c50108b1270dea/src/providers/firecrawl.ts#L109-L137)
-
-区分额度、认证和提供方代理拒绝。
-
-<details>
-<summary>查看原文（29行）</summary>
-
-```text
-  // The API's error body is foreign text that loves to echo the Authorization
-  // header; scrub it before it travels into messages.
-  const detail = redactSecrets(text.trim(), apiKeySecrets);
-  const message = `firecrawl returned ${response.status} ${response.statusText}.${detail ? ` ${detail}` : ''}`;
-  if (response.status >= 500) {
-    throw new Error(message);
-  }
-  // A 402 or a credit/quota message is the quota class the cooldown layer reads.
-  if (response.status === 402 || isQuotaFailureMessage(detail)) {
-    throw new ApiKeyFailureError(
-      `firecrawl is out of credits: ${detail || `HTTP ${response.status}`}. Add credit or set your own key at https://firecrawl.dev, or use another engine.`,
-    );
-  }
-  if (response.status === 401 || response.status === 403) {
-    if (!apiKey) {
-      // Firecrawl turns anonymous calls away from IPs it reads as a VPN or a
-      // proxy, which a machine behind a corporate or Clash-style proxy always
-      // is. Waiting does not help there, so say what does.
-      if (/VPN or proxy/i.test(detail)) {
-        throw new Error(
-          `firecrawl does not allow keyless use from a proxy or VPN exit IP. Set a free key: modsearch config set firecrawl.apiKey <key>, or use keenable or youcom. (${detail})`,
-        );
-      }
-      throw new Error(
-        `firecrawl rejected the keyless request (${response.status}). Anonymous access may be unavailable or rate-limited. Set your own key: modsearch config set firecrawl.apiKey <key>${detail ? ` (${detail})` : ''}`,
-      );
-    }
-    throw new ApiKeyFailureError(
-      `firecrawl rejected the API key (${response.status}). Fix it: modsearch config set firecrawl.apiKey <key>${detail ? ` (${detail})` : ''}`,
-```
-
-</details>
-
-#### 缺口
-
-- 实际代理出口、服务配额和跨提供方耗时未测。
-  **影响**：不能保证接通、自动回退质量或总调用费用。
-  **进一步探讨**：用同一测试请求分别走直连、代理、排除规则和注入的拒绝，记录每次实际出口和耗时。
-
-<a id="research-q03"></a>
-
-<a id="detail-section-13"></a>
-
-### Q03 · 模型看到的来源能否说明实际搜索过哪里？
-
-**研究主题**：功能与机制、贡献与相对优势、缺陷与关键质疑
-
-#### 完整回答
-
-CLI 的路由器先按请求语料决定尝试链。X 单独请求时可用网页引擎作为后备，若同时已请求网页且没有 X 引擎，会保留显式不可用的 X 槽。X 计划由网页引擎回答时由调度器重写 actual source 为 web、status 为 degraded，并剥掉提供方返回的路由字段，避免引擎自己改写尝试信息。DSH 的 x_search 保留 source 和 status，可以知道是网页二手覆盖，却没有返回完整尝试和实际引擎。网页 provider 只交付摘要、不确定性与引用源，成功时不保留引擎、回退警告与尝试轨迹。read_page 会保留 warnings，能显示部分云或代理提示。读者可打开引用原文，但引用列表只能说明输出带了哪些链接，无法重构调用或证明提供方摘要准确。跨源补位应以实际语料、最终引擎和原始链接分别核对。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[src/router.ts:248-294](https://github.com/liustack/modsearch/blob/1ebc893da64208288d7882b125c50108b1270dea/src/router.ts#L248-L294)
-
-X 不可用和网页回退的选择。
-
-<details>
-<summary>查看原文（47行）</summary>
-
-```text
-    if (source === 'x') {
-      // X has one engine. When it is unusable, the web is the only thing left,
-      // and the answer must say it is second-hand. An explicit --engine carries
-      // into that fallback too, so a hard force stays a hard force.
-      const web = planRole('search', input.config, input.requestedEngine, env, input.cooldown);
-      const social = chain.filter((engine) => engine.roles.includes('social'));
-      if (social.length === 0) {
-        if (webRequested) {
-          // The web entry already answers this ground, so do not run a second
-          // identical search. But do not silently drop the X slot either: emit
-          // an explicit empty entry marked unavailable, so nobody mistakes the
-          // web result for X coverage.
-          return [
-            {
-              source: 'x' as Source,
-              fallbacks: [],
-              notes: [...notes, X_DEGRADE_NOTE],
-              unavailable: true,
-            },
-          ];
-        }
-        return [
-          {
-            source: 'x' as Source,
-            engine: web.chain[0],
-            fallbacks: web.chain.slice(1),
-            notes: [...notes, X_DEGRADE_NOTE],
-          },
-        ];
-      }
-      return [
-        {
-          source: 'x' as Source,
-          engine: social[0],
-          fallbacks: [...social.slice(1), ...web.chain],
-          // Falling back to a web engine mid-run is still second-hand evidence,
-          // so the caveat has to travel with the plan, not just the no-grok case.
-          degradeNote: X_DEGRADE_NOTE,
-          notes,
-        },
-      ];
-    }
-
-    // A web result answering a web request is not degraded. When X was also
-    // asked for and is unreachable, the explicit unavailable X entry above
-    // carries that caveat, so this entry stays a clean web answer.
-    return [{ source, engine: chain[0], fallbacks: chain.slice(1), notes }];
-```
-
-</details>
-
-**依据 2 · 源码核查**：[src/search.ts:419-447](https://github.com/liustack/modsearch/blob/1ebc893da64208288d7882b125c50108b1270dea/src/search.ts#L419-L447)
-
-成功后补回退提示并标出实际语料。
-
-<details>
-<summary>查看原文（29行）</summary>
-
-```text
-    const warnings = [...plan.notes, ...cooldownNotes, ...(controller?.warnings ?? [])];
-    if (failures.length > 0) {
-      const rotatedWithinEngine =
-        failuresBeforeEngine === 0 &&
-        failures.length > failuresBeforeEngine &&
-        successfulKeyIndex !== undefined;
-      warnings.push(
-        rotatedWithinEngine && successfulKeyIndex !== undefined
-          ? `Rotated to ${engine.name} API key ${successfulKeyIndex + 1} after: ${failures.join(' | ')}`
-          : `Fell back to ${engine.name} after: ${failures.join(' | ')}`,
-      );
-      // A web engine answering an X request is second-hand evidence whether the
-      // X engine was missing or died mid-run.
-      if (plan.degradeNote && !engine.roles.includes('social')) {
-        warnings.push(plan.degradeNote);
-      }
-    }
-
-    // The corpus this answer really came from. An X plan served by a web engine
-    // (Grok missing or dead) is second-hand web data: label it `web` with
-    // `status: "degraded"` so nobody reads it as X coverage. A social engine
-    // answering an X plan is the real thing.
-    const requestedSource = plan.source;
-    let actualSource: Source = plan.source;
-    let status: SourceStatus = 'ok';
-    if (plan.source === 'x' && !engine.roles.includes('social')) {
-      actualSource = 'web';
-      status = 'degraded';
-    }
-```
-
-</details>
-
-**依据 3 · 源码核查**：[src/search.ts:454-470](https://github.com/liustack/modsearch/blob/1ebc893da64208288d7882b125c50108b1270dea/src/search.ts#L454-L470)
-
-调度器移除提供方自报路由字段。
-
-<details>
-<summary>查看原文（17行）</summary>
-
-```text
-    // The local engine hands its own runtime notices back as `warnings`. Merge
-    // those in after the routing ones. Other engines emit no warnings key.
-    const engineWarnings = Array.isArray(body.warnings)
-      ? (body.warnings as unknown[]).filter((line): line is string => typeof line === 'string')
-      : [];
-
-    // Routing facts and the warnings/attempts channels are stamped by modsearch,
-    // never by the engine: strip any key the engine returned with these names so
-    // it cannot rewrite who answered or forge a routing warning.
-    delete body.source;
-    delete body.requestedSource;
-    delete body.engine;
-    delete body.model;
-    delete body.status;
-    delete body.durationSeconds;
-    delete body.warnings;
-    delete body.attempts;
-```
-
-</details>
-
-**依据 4 · 源码核查**：[dsh/index.js:161-172](https://github.com/liustack/modsearch/blob/1ebc893da64208288d7882b125c50108b1270dea/dsh/index.js#L161-L172)
-
-网页结果只投影内容和来源。
-
-<details>
-<summary>查看原文（12行）</summary>
-
-```text
-      const entry = await runCli(args, signal);
-      const lines = [entry.summary];
-      const uncertainty = Array.isArray(entry.uncertainty) ? entry.uncertainty : [];
-      if (uncertainty.length > 0) {
-        lines.push(`Uncertain: ${uncertainty.join('; ')}`);
-      }
-      return {
-        content: lines.filter(Boolean).join('\n'),
-        sources: toSources(entry.items),
-        // The CLI already enforces --max-results; the seam re-caps regardless.
-        truncated: false,
-      };
-```
-
-</details>
-
-**依据 5 · 源码核查**：[dsh/index.js:232-241](https://github.com/liustack/modsearch/blob/1ebc893da64208288d7882b125c50108b1270dea/dsh/index.js#L232-L241)
-
-X 保留状态和语料，不返回尝试。
-
-<details>
-<summary>查看原文（10行）</summary>
-
-```text
-      const entry = await runCli(cliArgs, exec.signal);
-      // The canonical value is the evidence plus its provenance; routing
-      // details (attempts, durations, engine spend) stay operational.
-      return {
-        status: entry.status,
-        source: entry.source,
-        summary: entry.summary,
-        items: Array.isArray(entry.items) ? entry.items : [],
-        uncertainty: Array.isArray(entry.uncertainty) ? entry.uncertainty : [],
-      };
-```
-
-</details>
-
-**依据 6 · 源码核查**：[dsh/index.js:296-303](https://github.com/liustack/modsearch/blob/1ebc893da64208288d7882b125c50108b1270dea/dsh/index.js#L296-L303)
-
-页面阅读保留 warnings。
-
-```text
-      const entry = await runCli(cliArgs, exec.signal);
-      return {
-        summary: entry.summary,
-        content: typeof entry.content === 'string' ? entry.content : '',
-        ...(Array.isArray(entry.links) ? { links: entry.links } : {}),
-        uncertainty: Array.isArray(entry.uncertainty) ? entry.uncertainty : [],
-        warnings: Array.isArray(entry.warnings) ? entry.warnings : [],
-      };
-```
-
-#### 缺口
-
-- 宿主界面与模型上下文如何消费这些字段尚未验收。
-  **影响**：不能推断用户一定能识别回退或证据的二手性质。
-  **进一步探讨**：用固定代理返回一次 X 失败和网页成功，分别读取 CLI JSON、宿主工具输出和用户所见卡片。
+- 未核对供应商当前接入、请求数和真实费用。
+  **影响**：成功结果不能证明请求路径和账务。
+  **进一步探讨**：以固定公开问题比对原始链接、CLI 与宿主文本。
 
 <a id="research-q04"></a>
 
 <a id="detail-section-14"></a>
 
-### Q04 · 代理、云读取和配置写入分别有什么边界？
+### Q04 · 怎么区分自带读取、外部网络与管理边界，何时回原生？
 
-**研究主题**：缺陷与关键质疑、效果与总成本、采用判断
+**研究主题**：采用判断、新假设与验证、效果与总成本、依赖、兼容与流程
 
 #### 完整回答
 
-本地取页每次重定向都先检查目标。直连使用检查结果钉住地址，代理路径仍有本地预检，但由代理重新解析，因此无法用本机预检证明代理实际连接相同地址。Firecrawl 另外拦字面私有和保留地址，对域名只在解析出的地址都被判私有或保留时阻止披露。普通 DNS 失败会视为未证实私有，混合公私地址也可能放行；实际抓取会把 URL 发送到提供方。搜索引擎同样需要接收查询，不能把默认网络限制理解成查询不外发。配置页路由可 GET 摘要、POST 写设置，限制请求体但该 handler 未检查身份或 Origin；部署应由宿主或反代保护。设置代码可改默认引擎和键控引擎地址，使用共享配置文件，所以同机不同 profile 不构成配置隔离。只适合在可控制出网和配置的环境先用公开、无敏感资料试用，遇到来源无法核对、路由外发不符合要求或配置端点可未授权访问时停用并回原生工具或本地资料。
+先在独立 profile 对同一公开问题比较原生搜索与插件，只接受能回原文的答复。读取会涉及本机 HTTP、代理及可选外部云路径，代理负责实际解析这一边界需要与直连区分。配置管理路由响应 GET/POST，能看到服务逻辑但本轮未确认部署鉴权，不能在共享配置下沿用个人假设。安装、设置和复查来源均有人工成本；假设是把项目偏好来源、实际引擎和语料合成一条不含查询原文的状态，可以减少误认为使用了预期来源。若仍错认或人工核对时间增加，就保留 CLI 与原生独立核对。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/providers/httpFetch.ts:106-142](https://github.com/liustack/modsearch/blob/1ebc893da64208288d7882b125c50108b1270dea/src/providers/httpFetch.ts#L106-L142)
+**依据 1 · 源码核查**：[src/providers/httpFetch.ts:199-214](https://github.com/liustack/modsearch/blob/4adb573bfb3332dc05da89debb26ba52fd86d060/src/providers/httpFetch.ts#L199-L214)
 
-逐跳预检、代理与直接钉址分流。
-
-<details>
-<summary>查看原文（37行）</summary>
-
-```text
-  try {
-    for (let i = 0; i <= maxRedirects; i += 1) {
-      // Preflight every hop. Pin the socket on the direct path. A system HTTP
-      // proxy does DNS itself, so that path does not pin.
-      let pinned: PinnedTarget;
-      try {
-        pinned = await assertSafeRemoteTarget(currentUrl, allowPrivateNetwork, deadline);
-      } catch (error) {
-        if (deadline.aborted) {
-          throw new Error(`Request timed out after ${timeoutMs} ms.`);
-        }
-        throw error;
-      }
-      const proxyUrl = resolveProxyForUrl(currentUrl, process.env);
-      const dispatcher = proxyUrl
-        ? proxyDispatcher(proxyUrl, allowPrivateNetwork)
-        : pinnedDispatcher(pinned, allowPrivateNetwork);
-      if (proxyUrl) {
-        proxied = true;
-      }
-      dispatchers.push(dispatcher);
-
-      const { response } = await fetchOnce(currentUrl, dispatcher, deadline, timeoutMs, userAgent);
-      if (isRedirectStatus(response.status)) {
-        const location = response.headers.get('location');
-        if (!location) {
-          throw new Error(`Redirect response (${response.status}) missing location header.`);
-        }
-
-        if (i === maxRedirects) {
-          throw new Error(`Too many redirects. Max redirects: ${maxRedirects}.`);
-        }
-
-        const nextUrl = new URL(location, currentUrl);
-        redirectChain.push(currentUrl.toString());
-        currentUrl = nextUrl;
-        continue;
-```
-
-</details>
-
-**依据 2 · 源码核查**：[src/providers/http/network.ts:208-228](https://github.com/liustack/modsearch/blob/1ebc893da64208288d7882b125c50108b1270dea/src/providers/http/network.ts#L208-L228)
-
-云预检混合地址及普通 DNS 失败路径。
+代理和连接的职责边界。
 
 <details>
-<summary>查看原文（21行）</summary>
+<summary>查看原文（16行）</summary>
 
 ```text
-  const hostname = stripIpv6Brackets(url.hostname);
-  const ipFamily = isIP(hostname);
-  if (ipFamily > 0) {
-    return { reserved: isPrivateIpAddress(hostname), addresses: [hostname] };
-  }
-
-  try {
-    const resolved = await lookupAll(hostname, signal);
-    const addresses = resolved.map((record) => record.address);
-    return {
-      reserved:
-        addresses.length > 0 && addresses.every((address) => isPrivateForCloudDisclosure(address)),
-      addresses,
-    };
-  } catch {
-    // Out of time is the caller's deadline, not an unknown target.
-    if (signal?.aborted) {
-      throw signal.reason;
-    }
-    // Cannot confirm it is private from here, so do not block the cloud engine.
-    return { reserved: false, addresses: [] };
-```
-
-</details>
-
-**依据 3 · 源码核查**：[src/providers/firecrawl.ts:216-245](https://github.com/liustack/modsearch/blob/1ebc893da64208288d7882b125c50108b1270dea/src/providers/firecrawl.ts#L216-L245)
-
-私有地址挡下，允许的 URL 发往云 API。
-
-<details>
-<summary>查看原文（30行）</summary>
-
-```text
-  if (isLiteralReservedTarget(target)) {
-    throw new Error(
-      `firecrawl does not fetch the private or reserved target ${target.hostname}. Use the local engine instead.`,
-    );
-  }
-  let disclosure: CloudDisclosureInspection;
-  try {
-    disclosure = await inspectCloudDisclosureTarget(target, deadline);
-  } catch (error) {
-    if (deadline.aborted) {
-      throw new Error(`firecrawl timed out after ${options.timeoutMs} ms.`);
-    }
-    throw error;
-  }
-  if (disclosure.reserved) {
-    const resolved =
-      disclosure.addresses.length > 0 ? ` -> ${disclosure.addresses.join(', ')}` : '';
-    throw new Error(
-      `firecrawl does not fetch the private or reserved target ${target.hostname}${resolved}. If a VPN or proxy on this machine uses fake-IP DNS, a public hostname may look reserved here. Use the local engine instead.`,
-    );
-  }
-
-  const startedAt = Date.now();
-  const data = await firecrawlPost<FirecrawlScrapeResponse>(
-    resolveEndpoint(options.settings.baseURL, FIRECRAWL_DEFAULT_BASE, '/v2/scrape'),
-    apiKey,
-    apiKeySecrets,
-    {
-      url: target.toString(),
-      formats: ['markdown', 'links'],
-```
-
-</details>
-
-**依据 4 · 源码核查**：[src/providers/keenable.ts:54-68](https://github.com/liustack/modsearch/blob/1ebc893da64208288d7882b125c50108b1270dea/src/providers/keenable.ts#L54-L68)
-
-搜索文本进入提供方请求。
-
-<details>
-<summary>查看原文（15行）</summary>
-
-```text
-  const { response, text } = await requestText(
-    'keenable',
-    resolveEndpoint(
-      options.settings.baseURL,
-      KEENABLE_DEFAULT_BASE,
-      apiKey ? '/v1/search' : '/v1/search/public',
-    ),
-    {
-      method: 'POST',
-      headers,
-      body: JSON.stringify({ query: options.query, max_results: maxResults }),
-    },
-    AbortSignal.timeout(options.timeoutMs),
-    options.timeoutMs,
-    [...apiKeySecrets, options.settings.baseURL],
-```
-
-</details>
-
-**依据 5 · 源码核查**：[dsh/index.js:548-551](https://github.com/liustack/modsearch/blob/1ebc893da64208288d7882b125c50108b1270dea/dsh/index.js#L548-L551)
-
-设置读写共享文件路径。
-
-```text
-/** ~/.modsearch/config.json, the one file every harness shares. */
-function modsearchConfigPath() {
-  return join(homedir(), '.modsearch', 'config.json');
+/**
+ * TCP goes to the proxy host, not the target, so pinning lookup to the checked
+ * IP would mis-route the socket. The proxy does DNS.
+ * ProxyAgent ignores AgentOptions.connect. Origin TLS is requestTls, TLS to
+ * the proxy is proxyTls.
+ */
+function proxyDispatcher(proxyUrl: string, allowPrivateNetwork: boolean): EnvHttpProxyAgent {
+  const ca = allowPrivateNetwork ? mergedOsCaCertificates() : undefined;
+  const tls = ca ? { ca } : undefined;
+  return new EnvHttpProxyAgent({
+    httpProxy: proxyUrl,
+    httpsProxy: proxyUrl,
+    noProxy: '',
+    ...(tls ? { requestTls: tls, proxyTls: tls } : {}),
+  });
 }
 ```
 
-**依据 6 · 源码核查**：[dsh/index.js:665-692](https://github.com/liustack/modsearch/blob/1ebc893da64208288d7882b125c50108b1270dea/dsh/index.js#L665-L692)
-
-可设置引擎和提供方选项。
-
-<details>
-<summary>查看原文（28行）</summary>
-
-```text
-function applyCardSettings(patch) {
-  const config = readModsearchConfig();
-  if (patch?.engine !== undefined) {
-    const pin = typeof patch.engine === 'string' ? patch.engine.trim() : '';
-    if (pin === '') {
-      // Empty is the CLI's own spelling of automatic, not a missing value.
-      config.engine = '';
-    } else {
-      const engine = canonicalEngine(pin);
-      if (!CARD_ENGINES.includes(engine)) {
-        throw new Error(`unknown engine: ${patch.engine}`);
-      }
-      config.engine = engine;
-    }
-  }
-  // Engine fields are edited one engine at a time, named by `target`. Absent
-  // means this save touched no engine settings, which is what a pin-only save
-  // looks like.
-  if (patch?.target !== undefined) {
-    const engine = canonicalEngine(patch.target);
-    if (!CARD_ENGINES.includes(engine)) {
-      throw new Error(`unknown engine: ${patch.target}`);
-    }
-    if (
-      !KEYED_ENGINES.includes(engine) &&
-      (patch.apiKey !== undefined || patch.baseURL !== undefined)
-    ) {
-      throw new Error(`${engine} takes no API key or base URL`);
-```
-
 </details>
 
-**依据 7 · 源码核查**：[dsh/index.js:709-716](https://github.com/liustack/modsearch/blob/1ebc893da64208288d7882b125c50108b1270dea/dsh/index.js#L709-L716)
+**依据 2 · 源码核查**：[dsh/index.js:1077-1115](https://github.com/liustack/modsearch/blob/4adb573bfb3332dc05da89debb26ba52fd86d060/dsh/index.js#L1077-L1115)
 
-可变更 baseURL。
-
-```text
-    const settings = { ...config.engines[target] };
-    if (patch.baseURL !== undefined) {
-      const baseURL = typeof patch.baseURL === 'string' ? patch.baseURL.trim() : '';
-      if (baseURL === '') {
-        // Empty unsets the override, back to the official endpoint.
-        delete settings.baseURL;
-      } else if (!/^https?:\/\//i.test(baseURL)) {
-        // The same rule the CLI applies, and for the same reason: this host
-```
-
-**依据 8 · 源码核查**：[dsh/index.js:900-951](https://github.com/liustack/modsearch/blob/1ebc893da64208288d7882b125c50108b1270dea/dsh/index.js#L900-L951)
-
-管理路由的 GET/POST、上限及写入点。
+配置管理 HTTP 的实现。
 
 <details>
-<summary>查看原文（52行）</summary>
+<summary>查看原文（39行）</summary>
 
 ```text
 function registerConfigRoute(ctx) {
@@ -1209,99 +657,49 @@ function registerConfigRoute(ctx) {
             return;
           }
           chunks.push(chunk);
-        }
-        applyCardSettings(JSON.parse(Buffer.concat(chunks).toString('utf8')));
-        // The cached verdict was about the file this save just rewrote. Serving
-        // it for another minute would tell the card an engine is still unset
-        // right after the key that sets it was stored.
-        readinessCache = null;
-        send(200, engineSummary());
-      } catch (error) {
-        send(400, { error: String(error?.message ?? error) });
-      }
-    },
-  };
-  ctx.effect(() => ctx.webServer.register(route), 'modsearch: settings route');
 ```
 
 </details>
 
-#### 缺口
+**依据 3 · 源码核查**：[src/config.ts:479-497](https://github.com/liustack/modsearch/blob/4adb573bfb3332dc05da89debb26ba52fd86d060/src/config.ts#L479-L497)
 
-- 实际宿主和反代的鉴权及代理 DNS 行为未验证。
-  **影响**：部署层能否保护设置路由、是否允许敏感数据外发仍未知。
-  **进一步探讨**：先以无敏感配置核对匿名请求和代理出口，再用隔离目标验证重定向和云拒绝。
-
-<a id="research-q05"></a>
-
-<a id="detail-section-15"></a>
-
-### Q05 · 怎样验证统一脱敏路由摘要能减少误判？
-
-**研究主题**：新假设与验证、效果与总成本
-
-#### 完整回答
-
-可以比较一个只呈现必要字段的摘要，列出请求语料、实际语料、实际引擎和是否回退。它应从调度器生成的事实取值，沿用 X 已有状态，避免把错误正文、查询、凭据和代理地址加入用户输出。对照现有 DSH 网页和 X 投影，与模拟的统一摘要分别完成同一组任务。样本包括代理可达但提供方拒绝、密钥回退、X 改由网页回答，以及同时请求两个语料但 X 不可用。逐次对比用户能否指出实际语料和回退，核对真实来源链接，并记录每份合格结果的额外请求、输出 token、排障时间。若错误识别没有减少，或字段使凭据、查询或代理信息被披露，应回到现有最小输出。当前既没有这层统一输出，也没有真实成本对照。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[src/search.ts:365-380](https://github.com/liustack/modsearch/blob/1ebc893da64208288d7882b125c50108b1270dea/src/search.ts#L365-L380)
-
-已有结构化尝试记录及脱敏入口。
+合成状态可以核对配置来源。
 
 <details>
-<summary>查看原文（16行）</summary>
+<summary>查看原文（19行）</summary>
 
 ```text
-      } catch (error) {
-        // Engines redact their own errors, but attempts and warnings travel into
-        // output and model contexts, so the record gets the belt too.
-        const message = redactSecrets(
-          error instanceof Error ? error.message : String(error),
-          apiKeys,
-        );
-        const keyLabel = apiKeys.length > 1 ? ` (API key ${Number(keyRun.keyIndex) + 1})` : '';
-        failures.push(`${engine.name}${keyLabel}: ${message}`);
-        attempts.push({
-          engine: engine.name,
-          ...(apiKeys.length > 1 ? { keyIndex: keyRun.keyIndex } : {}),
-          ok: false,
-          error: message,
-          durationSeconds: (Date.now() - startedAt) / 1000,
-        });
+/** The global config with the nearest project file laid over it. */
+export function loadEffectiveConfig(
+  options: {
+    cwd?: string;
+    env?: NodeJS.ProcessEnv;
+    configPath?: string;
+    home?: string;
+  } = {},
+): EffectiveConfig {
+  const global = loadConfigFile(options.configPath ?? currentConfigPath());
+  if (projectConfigDisabled(options.env ?? process.env)) {
+    return { config: global };
+  }
+  const projectPath = findProjectConfigPath(options.cwd, options.home);
+  if (!projectPath) {
+    return { config: global };
+  }
+  const project = loadProjectConfig(projectPath);
+  return { config: applyProjectConfig(global, project), project };
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[src/search.ts:417-447](https://github.com/liustack/modsearch/blob/1ebc893da64208288d7882b125c50108b1270dea/src/search.ts#L417-L447)
+**依据 4 · 源码核查**：[src/search.ts:442-452](https://github.com/liustack/modsearch/blob/4adb573bfb3332dc05da89debb26ba52fd86d060/src/search.ts#L442-L452)
 
-已有实际语料和回退的运行事实。
+实际语料标记。
 
 <details>
-<summary>查看原文（31行）</summary>
+<summary>查看原文（11行）</summary>
 
 ```text
-    // Routing and runtime warnings, kept apart from the engine's epistemic
-    // uncertainty. Config typos and degrade caveats travel on the plan.
-    const warnings = [...plan.notes, ...cooldownNotes, ...(controller?.warnings ?? [])];
-    if (failures.length > 0) {
-      const rotatedWithinEngine =
-        failuresBeforeEngine === 0 &&
-        failures.length > failuresBeforeEngine &&
-        successfulKeyIndex !== undefined;
-      warnings.push(
-        rotatedWithinEngine && successfulKeyIndex !== undefined
-          ? `Rotated to ${engine.name} API key ${successfulKeyIndex + 1} after: ${failures.join(' | ')}`
-          : `Fell back to ${engine.name} after: ${failures.join(' | ')}`,
-      );
-      // A web engine answering an X request is second-hand evidence whether the
-      // X engine was missing or died mid-run.
-      if (plan.degradeNote && !engine.roles.includes('social')) {
-        warnings.push(plan.degradeNote);
-      }
-    }
-
     // The corpus this answer really came from. An X plan served by a web engine
     // (Grok missing or dead) is second-hand web data: label it `web` with
     // `status: "degraded"` so nobody reads it as X coverage. A social engine
@@ -1317,56 +715,10 @@ function registerConfigRoute(ctx) {
 
 </details>
 
-**依据 3 · 源码核查**：[dsh/index.js:161-172](https://github.com/liustack/modsearch/blob/1ebc893da64208288d7882b125c50108b1270dea/dsh/index.js#L161-L172)
-
-网页投影作为对照。
-
-<details>
-<summary>查看原文（12行）</summary>
-
-```text
-      const entry = await runCli(args, signal);
-      const lines = [entry.summary];
-      const uncertainty = Array.isArray(entry.uncertainty) ? entry.uncertainty : [];
-      if (uncertainty.length > 0) {
-        lines.push(`Uncertain: ${uncertainty.join('; ')}`);
-      }
-      return {
-        content: lines.filter(Boolean).join('\n'),
-        sources: toSources(entry.items),
-        // The CLI already enforces --max-results; the seam re-caps regardless.
-        truncated: false,
-      };
-```
-
-</details>
-
-**依据 4 · 源码核查**：[dsh/index.js:232-241](https://github.com/liustack/modsearch/blob/1ebc893da64208288d7882b125c50108b1270dea/dsh/index.js#L232-L241)
-
-X 已保留的状态与来源。
-
-<details>
-<summary>查看原文（10行）</summary>
-
-```text
-      const entry = await runCli(cliArgs, exec.signal);
-      // The canonical value is the evidence plus its provenance; routing
-      // details (attempts, durations, engine spend) stay operational.
-      return {
-        status: entry.status,
-        source: entry.source,
-        summary: entry.summary,
-        items: Array.isArray(entry.items) ? entry.items : [],
-        uncertainty: Array.isArray(entry.uncertainty) ? entry.uncertainty : [],
-      };
-```
-
-</details>
-
 #### 缺口
 
-- 缺少已有输出的来源误判率和额外字段的代价。
-  **影响**：不能判断统一摘要是否提高合格检索数。
-  **进一步探讨**：用相同伪引擎、样本和验收规则比较两种显示，并单列泄漏测试。
+- 无同问题对照、部署鉴权及收益测量。
+  **影响**：建议仅在公开问题上隔离试用。
+  **进一步探讨**：固定同一查询和来源，记录误判率、外发状态和人工总耗时。
 
 [返回分类](../../views/categories/RESEARCH-KNOWLEDGE.md) · [返回首页](../../../README.md)
