@@ -1,0 +1,45 @@
+{
+    "repository": "PerryLink/dsh-click",
+    "repository_id": 1336055574,
+    "captured_at": "2026-12-01T06:13:18.235Z",
+    "window_start": "2026-11-01T06:13:18.235Z",
+    "stars": 28,
+    "pushed_at": "2026-11-23T05:09:26Z",
+    "issues": {
+        "open": 1,
+        "closed": 12,
+        "created_30d": 2,
+        "closed_30d": 1,
+        "updated_30d": 2
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-11-30T14:30:35.446Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "3d94713b8e41608bd04007420f153f9755f027cb",
+        "blob_sha": "60d1d319d971bb528b329344717a4f6b60fd02bd",
+        "errors_blob_sha": "ffc6aa5e70890d47183518d9bdbc548bad22611f",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-click",
+        "captured_at": "2026-11-29T17:55:07.315Z",
+        "window_start": "2026-10-30",
+        "window_end": "2026-11-28",
+        "downloads_30d": 7005,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-30:2026-11-28/dsh-click",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-08-16T15:20:31.073Z",
+            "captured_at": "2026-11-29T17:55:07.315Z",
+            "source_url": "https://registry.npmjs.org/dsh-click",
+            "error": null,
+            "latest_version": "0.3.34",
+            "latest_published_at": "2026-11-23T05:14:23.504Z",
+            "latest_error": null
+        }
+    }
+}

@@ -1,0 +1,441 @@
+{
+    "schema_version": 4,
+    "id": "8b83dc397cc21c71b73da58ddcada888",
+    "identity": "github:1336179025:packages-gateway-core",
+    "slug": "temotee2103--dsh-overdrive--packages-gateway-core",
+    "data": {
+        "catalog.plugins": {
+            "id": "github:1336179025:packages-gateway-core",
+            "repository_id": 1336179025,
+            "component_id": "packages-gateway-core",
+            "repository": "temotee2103/dsh-overdrive",
+            "path": "packages/gateway-core",
+            "aliases": [],
+            "name": "DSH Overdrive Gateway Core",
+            "entry_type": "plugin",
+            "technical_category": "agent-workflow",
+            "business_category": "office-operations",
+            "tags": [],
+            "availability": "unknown",
+            "research_depth": "source",
+            "fingerprints": {
+                "directory": "097320359fb5081c94939e7c5b2977ece85bf3b2025d2953d5a9af993bb1392d",
+                "code": "b551e3d1f91230108901aa644ae1960156a9712f",
+                "maintenance": "df01082d2d1cf4f5f3e0f322ceb987a7c273a1eacaa605e316383503f9931b0f"
+            },
+            "sources": [
+                {
+                    "id": "2026-12-01-02-github-1336179025-packages-gateway-core-directory-0",
+                    "url": "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin",
+                    "revision": "eea5b39f0179ac4ea67c4b8a260b4f692c8dd953",
+                    "retrieved_at": "2026-12-01T06:40:50.324Z",
+                    "membership": "present"
+                }
+            ],
+            "evidence": [
+                {
+                    "id": "2026-12-01-02-github-1336179025-packages-gateway-core-author",
+                    "kind": "author_claim",
+                    "url": "https://github.com/temotee2103/dsh-overdrive/blob/b551e3d1f91230108901aa644ae1960156a9712f/README.md",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/temotee2103/dsh-overdrive",
+                            "commit": "b551e3d1f91230108901aa644ae1960156a9712f",
+                            "path": "README.md",
+                            "content_sha256": "9ba2fea4cc7fdf9c28bb21d72638d87b7998a05638d074320822c787e6906dfe"
+                        }
+                    ],
+                    "revision": "b551e3d1f91230108901aa644ae1960156a9712f",
+                    "captured_at": "2026-12-01T06:40:50.324Z",
+                    "summary": "在 DeepSeek Harness 宿主内桥接消息渠道、会话和用户审批。",
+                    "artifact": "data/runs/2026-12-01-02/temotee2103--dsh-overdrive--packages-gateway-core/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "功能摘要根据作者固定版本材料归纳，不是逐字引文或独立效果验证。"
+                    ]
+                },
+                {
+                    "id": "2026-12-01-02-github-1336179025-packages-gateway-core-source",
+                    "kind": "source_inspection",
+                    "url": "https://github.com/temotee2103/dsh-overdrive/blob/b551e3d1f91230108901aa644ae1960156a9712f/packages/gateway-core/package.json",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/temotee2103/dsh-overdrive",
+                            "commit": "b551e3d1f91230108901aa644ae1960156a9712f",
+                            "path": "packages/gateway-core/package.json",
+                            "content_sha256": "f80334cbd795ab37d8d637ae9b9bc8ee69949dc4d3a111269840907645f331e8"
+                        },
+                        {
+                            "repository_url": "https://github.com/temotee2103/dsh-overdrive",
+                            "commit": "b551e3d1f91230108901aa644ae1960156a9712f",
+                            "path": "packages/gateway-core/cordis.patch.yml",
+                            "content_sha256": "5a1be61ffddeecd5a445b3fbc0f3f7a9f0649beed8f68a588885bcb54a7570d4"
+                        },
+                        {
+                            "repository_url": "https://github.com/temotee2103/dsh-overdrive",
+                            "commit": "b551e3d1f91230108901aa644ae1960156a9712f",
+                            "path": "packages/gateway-core/src/index.ts",
+                            "content_sha256": "1c21f67c705269c6b5e64909ad469b0e1533ea39f17f62ff979347146441277b"
+                        },
+                        {
+                            "repository_url": "https://github.com/temotee2103/dsh-overdrive",
+                            "commit": "b551e3d1f91230108901aa644ae1960156a9712f",
+                            "path": "packages/gateway-core/src/bridge.ts",
+                            "content_sha256": "58a7352f4eef2c12be5046920073e61de860c08b99b8b8eeaf444851f2c5b3af"
+                        }
+                    ],
+                    "revision": "b551e3d1f91230108901aa644ae1960156a9712f",
+                    "captured_at": "2026-12-01T06:40:50.324Z",
+                    "summary": "核查 packages/gateway-core/package.json、packages/gateway-core/cordis.patch.yml、packages/gateway-core/src/index.ts、packages/gateway-core/src/bridge.ts；外部协议的普通消息从平台、渠道和用户标识定位会话，交给 Agent 的后续消息入口后返回运行标识。它没有在该方法等待模型完成或外部渠道投递。审批另用请求对象跟踪待决状态，收到结果后消费，超过等待时限进入拒绝，运行中止会标取消。审批结果仅说明该次决策，不能证明任务结果，也不能据此推断先前已发生的操作被撤销。应对原始会话、运行反馈、审批回执与最终结果分别核对。",
+                    "artifact": "data/runs/2026-12-01-02/temotee2103--dsh-overdrive--packages-gateway-core/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "检查固定提交中所列源码、宿主补丁及包清单。",
+                        "只执行本工程的统计和结构验证；没有执行目标插件、测试、安装或真实宿主验收。",
+                        "GitHub/npm 活跃度只作采集背景，未核实独立用户采用或同条件收益对照。"
+                    ]
+                }
+            ],
+            "findings": [
+                {
+                    "id": "scenario",
+                    "topic": "positioning",
+                    "basis": "interpretation",
+                    "text": "已有 DSH 会话且能独立授权消息渠道的开发者，希望在离开主界面后提交任务并核对其落点。实际可装配的是 gateway-core 子包，补丁指向它的宿主入口，根仓库还含外部网关等代码。宿主入口可启动进程内 Telegram，或者在具备另一组配置后启动外部网关所用的协议端。两种条件分别判断，不能以一条已启动日志推断另一条路径可用。与手工从聊天复制到 DSH 相比，插件增加实时提交和反馈，但要求确认目标渠道、宿主会话和真正交付结果。",
+                    "evidence_ids": [
+                        "2026-12-01-02-github-1336179025-packages-gateway-core-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1336179025:packages-gateway-core",
+                            "area": "code",
+                            "fingerprint": "b551e3d1f91230108901aa644ae1960156a9712f"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-01T06:40:50.324Z",
+                    "status": "current"
+                },
+                {
+                    "id": "mechanism",
+                    "topic": "mechanism",
+                    "basis": "supported",
+                    "text": "外部协议的普通消息从平台、渠道和用户标识定位会话，交给 Agent 的后续消息入口后返回运行标识。它没有在该方法等待模型完成或外部渠道投递。审批另用请求对象跟踪待决状态，收到结果后消费，超过等待时限进入拒绝，运行中止会标取消。审批结果仅说明该次决策，不能证明任务结果，也不能据此推断先前已发生的操作被撤销。应对原始会话、运行反馈、审批回执与最终结果分别核对。",
+                    "evidence_ids": [
+                        "2026-12-01-02-github-1336179025-packages-gateway-core-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1336179025:packages-gateway-core",
+                            "area": "code",
+                            "fingerprint": "b551e3d1f91230108901aa644ae1960156a9712f"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-01T06:40:50.324Z",
+                    "status": "current"
+                },
+                {
+                    "id": "scope",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "检查固定提交中所列源码、宿主补丁及包清单。",
+                    "evidence_ids": [
+                        "2026-12-01-02-github-1336179025-packages-gateway-core-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1336179025:packages-gateway-core",
+                            "area": "code",
+                            "fingerprint": "b551e3d1f91230108901aa644ae1960156a9712f"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-01T06:40:50.324Z",
+                    "status": "current"
+                },
+                {
+                    "id": "distribution",
+                    "topic": "engineering",
+                    "basis": "supported",
+                    "text": "包与入口以固定清单为据，未安装或验证发行物。",
+                    "evidence_ids": [
+                        "2026-12-01-02-github-1336179025-packages-gateway-core-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1336179025:packages-gateway-core",
+                            "area": "code",
+                            "fingerprint": "b551e3d1f91230108901aa644ae1960156a9712f"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-01T06:40:50.324Z",
+                    "status": "current"
+                },
+                {
+                    "id": "dependencies",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |\n| --- | --- | --- | --- |\n| DSH agents | 必需 | 会话运行和消息衔接 | 宿主服务缺失不能加载 |\n| 受批准的渠道 | 按路径必需 | 接收外部消息与回执 | 未配置保持禁用 |",
+                    "evidence_ids": [
+                        "2026-12-01-02-github-1336179025-packages-gateway-core-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1336179025:packages-gateway-core",
+                            "area": "code",
+                            "fingerprint": "b551e3d1f91230108901aa644ae1960156a9712f"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-01T06:40:50.324Z",
+                    "status": "current"
+                },
+                {
+                    "id": "cost",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |\n| --- | --- | --- | --- |\n| 首次 | 宿主与外部渠道 | 检查身份、工作区及停止手段 | 未测 |\n| 持续 | 消息与模型调用 | 确认目标与外部传输 | 费用未测 |\n| 恢复 | 释放服务和等待项 | 核对原始会话 | 未知不能盲重发 |",
+                    "evidence_ids": [
+                        "2026-12-01-02-github-1336179025-packages-gateway-core-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1336179025:packages-gateway-core",
+                            "area": "code",
+                            "fingerprint": "b551e3d1f91230108901aa644ae1960156a9712f"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-01T06:40:50.324Z",
+                    "status": "current"
+                },
+                {
+                    "id": "adoption",
+                    "topic": "adoption",
+                    "basis": "interpretation",
+                    "text": "[Q04](#research-q04) 先观察无副作用且不含敏感资料的合成消息。",
+                    "evidence_ids": [
+                        "2026-12-01-02-github-1336179025-packages-gateway-core-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1336179025:packages-gateway-core",
+                            "area": "code",
+                            "fingerprint": "b551e3d1f91230108901aa644ae1960156a9712f"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-01T06:40:50.324Z",
+                    "status": "current"
+                },
+                {
+                    "id": "value",
+                    "topic": "business_value",
+                    "basis": "interpretation",
+                    "text": "| 效果项 | 当前证据支持 | 尚不能确定 |\n| --- | --- | --- |\n| 消息桥接 | 两种真实宿主接线 | 真实投递未证实 |\n| 取消和到期 | 处理待决审批 | 已有副作用不由它撤销 |",
+                    "evidence_ids": [
+                        "2026-12-01-02-github-1336179025-packages-gateway-core-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1336179025:packages-gateway-core",
+                            "area": "code",
+                            "fingerprint": "b551e3d1f91230108901aa644ae1960156a9712f"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-01T06:40:50.324Z",
+                    "status": "current"
+                },
+                {
+                    "id": "engineering",
+                    "topic": "engineering",
+                    "basis": "interpretation",
+                    "text": "[Q02](#research-q02) 待决审批、普通提交与渠道交付分开解释。",
+                    "evidence_ids": [
+                        "2026-12-01-02-github-1336179025-packages-gateway-core-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1336179025:packages-gateway-core",
+                            "area": "code",
+                            "fingerprint": "b551e3d1f91230108901aa644ae1960156a9712f"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-01T06:40:50.324Z",
+                    "status": "current"
+                },
+                {
+                    "id": "contribution",
+                    "topic": "technical_innovation",
+                    "basis": "interpretation",
+                    "text": "[Q01](#research-q01) 和 [Q02](#research-q02) 支持两种宿主连接和结构化的会话提交与审批过渡。",
+                    "evidence_ids": [
+                        "2026-12-01-02-github-1336179025-packages-gateway-core-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1336179025:packages-gateway-core",
+                            "area": "code",
+                            "fingerprint": "b551e3d1f91230108901aa644ae1960156a9712f"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-01T06:40:50.324Z",
+                    "status": "current"
+                },
+                {
+                    "id": "critical_question",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "[Q02](#research-q02) 提交确认不能证明模型已完成或消息已被对端接收。",
+                    "evidence_ids": [
+                        "2026-12-01-02-github-1336179025-packages-gateway-core-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1336179025:packages-gateway-core",
+                            "area": "code",
+                            "fingerprint": "b551e3d1f91230108901aa644ae1960156a9712f"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-01T06:40:50.324Z",
+                    "status": "current"
+                },
+                {
+                    "id": "innovation_hypothesis",
+                    "topic": "technical_innovation",
+                    "basis": "unverified",
+                    "text": "[Q04](#research-q04) 分列提交、执行及投递回执可能降低错误重发。",
+                    "evidence_ids": [
+                        "2026-12-01-02-github-1336179025-packages-gateway-core-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1336179025:packages-gateway-core",
+                            "area": "code",
+                            "fingerprint": "b551e3d1f91230108901aa644ae1960156a9712f"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-01T06:40:50.324Z",
+                    "status": "current"
+                }
+            ],
+            "last_checked_at": "2026-12-01T06:40:50.324Z",
+            "innovation_scores": {
+                "rubric": "innovation-v1",
+                "revision": "b551e3d1f91230108901aa644ae1960156a9712f",
+                "reviewed_at": "2026-12-01T06:40:50.324Z",
+                "status": "current",
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1336179025:packages-gateway-core",
+                        "area": "code",
+                        "fingerprint": "b551e3d1f91230108901aa644ae1960156a9712f"
+                    }
+                ],
+                "technical": {
+                    "criteria": {
+                        "novelty": 9,
+                        "mechanism": 15,
+                        "transferability": 10,
+                        "simplification": 4
+                    },
+                    "rationale": "[Q02](#research-q02) 通道与宿主状态的转换可为其他消息场景借鉴，仍依赖实际服务。",
+                    "basis": "interpretation",
+                    "score": 38,
+                    "evidence_ids": [
+                        "2026-12-01-02-github-1336179025-packages-gateway-core-source"
+                    ]
+                },
+                "business": {
+                    "criteria": {
+                        "workflow": 18,
+                        "delivery": 8,
+                        "reach": 10,
+                        "economics": 0
+                    },
+                    "rationale": "[Q01](#research-q01) 为已有 DSH 用户引入第二交互入口，未实测人工费用节约。",
+                    "basis": "interpretation",
+                    "score": 36,
+                    "evidence_ids": [
+                        "2026-12-01-02-github-1336179025-packages-gateway-core-source"
+                    ]
+                }
+            },
+            "recommendation": {
+                "rubric": "adoption-v1",
+                "decision": "observe",
+                "reason": "已获准使用外部聊天连接的 DSH 开发者可观察其跨设备会话衔接。相比手工转贴，它为普通消息提交和审批提供分开的宿主回执。若会话或渠道身份不能核实，就回到原宿主并避免重复提交。",
+                "criteria": {
+                    "scenario": {
+                        "score": 23,
+                        "rationale": "[Q01](#research-q01) 有具体跨设备交接任务，真实频率未测。"
+                    },
+                    "advantage": {
+                        "score": 13,
+                        "rationale": "[Q02](#research-q02) 有回执但不代表交付。"
+                    },
+                    "evidence": {
+                        "score": 13,
+                        "rationale": "[Q03](#research-q03) 固定挂载和终止链有据，未验证实际权限。"
+                    },
+                    "cost": {
+                        "score": 5,
+                        "rationale": "[Q04](#research-q04) 有手工退路，渠道与数据范围增加核验。"
+                    }
+                },
+                "score": 54,
+                "revision": "b551e3d1f91230108901aa644ae1960156a9712f",
+                "reviewed_at": "2026-12-01T06:40:50.324Z",
+                "status": "current",
+                "evaluator": "ai",
+                "evidence_ids": [
+                    "2026-12-01-02-github-1336179025-packages-gateway-core-source"
+                ],
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1336179025:packages-gateway-core",
+                        "area": "code",
+                        "fingerprint": "b551e3d1f91230108901aa644ae1960156a9712f"
+                    }
+                ]
+            }
+        },
+        "publication.records": {
+            "id": "github:1336179025:packages-gateway-core",
+            "repository": "temotee2103/dsh-overdrive",
+            "path": "packages/gateway-core",
+            "revision": "b551e3d1f91230108901aa644ae1960156a9712f",
+            "fingerprints": {
+                "directory": "097320359fb5081c94939e7c5b2977ece85bf3b2025d2953d5a9af993bb1392d",
+                "code": "b551e3d1f91230108901aa644ae1960156a9712f",
+                "maintenance": "df01082d2d1cf4f5f3e0f322ceb987a7c273a1eacaa605e316383503f9931b0f"
+            },
+            "source_urls": [
+                "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin"
+            ],
+            "status": "complete",
+            "checked_at": "2026-12-01T06:04:06Z",
+            "analysis_sha256": "4d6f1d0767497f66732b291a1b6ef001cbd554fec4e46e955442a484394e9d3b"
+        },
+        "publication.metadata": "data/catalog/temotee2103--dsh-overdrive--packages-gateway-core/meta.json",
+        "publication.summaries": {
+            "text": "在 DeepSeek Harness 宿主内桥接消息渠道、会话和用户审批。",
+            "revision": "b551e3d1f91230108901aa644ae1960156a9712f",
+            "source_url": "https://github.com/temotee2103/dsh-overdrive/blob/b551e3d1f91230108901aa644ae1960156a9712f/README.md"
+        },
+        "publication.capabilities": {
+            "revision": "b551e3d1f91230108901aa644ae1960156a9712f",
+            "items": {
+                "事件监听": "会话事件和待审批请求",
+                "后台": "渠道桥接与运行时关闭"
+            },
+            "table": "| 能力 | 主要用途 | 使用条件与边界 |\n| --- | --- | --- |\n| 宿主消息桥接 | 把渠道关联到会话 | 需要已授权的账号和启用形态 |\n| 审批转发 | 等待用户处理候选请求 | 接收或结束不能替代业务验证 |"
+        },
+        "publication.advice": {
+            "revision": "b551e3d1f91230108901aa644ae1960156a9712f",
+            "text": "[Q04](#research-q04) 先观察无副作用且不含敏感资料的合成消息。"
+        },
+        "registry": "data/plugins/temotee2103--dsh-overdrive--packages-gateway-core",
+        "reports": "# DSH Overdrive Gateway Core\n\n> 在 DeepSeek Harness 宿主内桥接消息渠道、会话和用户审批。\n\n## 研究范围\n\n- **仓库**：[temotee2103/dsh-overdrive](https://github.com/temotee2103/dsh-overdrive)\n- **版本号**：0.2.1（[固定提交 b551e3d1f91230108901aa644ae1960156a9712f](https://github.com/temotee2103/dsh-overdrive/tree/b551e3d1f91230108901aa644ae1960156a9712f)）\n- **版本日期**：2026-09-05（固定提交日期，北京时间；不是包发布日期）\n\n## 结论状态\n\n固定源码支持上述接线。运行结果、采用效果与假设仍待验证。\n\n## 洞察短评\n\n- **用途**：已有 DSH 会话且能独立授权消息渠道的开发者，希望在离开主界面后提交任务并核对其落点。实际可装配的是 gateway-core 子包，补丁指向它的宿主入口，根仓库还含外部网关等代码。宿主入口可启动进程内 Telegram，或者在具备另一组配置后启动外部网关所用的协议端。两种条件分别判断，不能以一条已启动日志推断另一条路径可用。与手工从聊天复制到 DSH 相比，插件增加实时提交和反馈，但要求确认目标渠道、宿主会话和真正交付结果。\n- **亮点**：[Q01](#research-q01) 和 [Q02](#research-q02) 支持两种宿主连接和结构化的会话提交与审批过渡。\n- **思考**：[Q02](#research-q02) 提交确认不能证明模型已完成或消息已被对端接收。\n- **建议**：[Q04](#research-q04) 分列提交、执行及投递回执可能降低错误重发。\n\n采用建议：[Q04](#research-q04) 先观察无副作用且不含敏感资料的合成消息。\n\n## 核心贡献\n\n[Q01](#research-q01) 和 [Q02](#research-q02) 支持两种宿主连接和结构化的会话提交与审批过渡。\n\n## 关键质疑\n\n[Q02](#research-q02) 提交确认不能证明模型已完成或消息已被对端接收。\n\n<a id=\"innovation\"></a>\n\n## 重点创新推演与最小验证\n\n[Q04](#research-q04) 分列提交、执行及投递回执可能降低错误重发。\n\n仅检查固定源码。未执行目标插件、真实宿主或外部请求。用同一合成问题比较人工转贴与插件交给宿主。核对实际会话、收到的文本、正确反馈及退出所需的总用时。待验证假设是把收到确认、宿主执行与渠道投递三种状态并列呈现会减少重复提交。若会话归属不清、断连后无法分辨是否已转交，或原宿主反而更快，立即退回现有界面。试用场景不包含执行有副作用的工具。\n\n## 场景与替代办法\n\n已有 DSH 会话且能独立授权消息渠道的开发者，希望在离开主界面后提交任务并核对其落点。实际可装配的是 gateway-core 子包，补丁指向它的宿主入口，根仓库还含外部网关等代码。宿主入口可启动进程内 Telegram，或者在具备另一组配置后启动外部网关所用的协议端。两种条件分别判断，不能以一条已启动日志推断另一条路径可用。与手工从聊天复制到 DSH 相比，插件增加实时提交和反馈，但要求确认目标渠道、宿主会话和真正交付结果。\n\n人工把已获授权的测试消息带回原宿主并独立复核会话。\n\n## 依赖与流程\n\n| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |\n| --- | --- | --- | --- |\n| DSH agents | 必需 | 会话运行和消息衔接 | 宿主服务缺失不能加载 |\n| 受批准的渠道 | 按路径必需 | 接收外部消息与回执 | 未配置保持禁用 |\n\n| 步骤 | 执行者与动作 | 成功判据或失败处理 |\n| --- | --- | --- |\n| 准备 | 管理员核对使用形态及受控账号 | 明确只启用预期模式 |\n| 查看 | 对照合成消息和目标宿主会话 | 核对接收和会话身份 |\n| 退出 | 停用并回读连接、会话和审批 | 状态未知则不重复发送 |\n\n## 成本与效果\n\n| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |\n| --- | --- | --- | --- |\n| 首次 | 宿主与外部渠道 | 检查身份、工作区及停止手段 | 未测 |\n| 持续 | 消息与模型调用 | 确认目标与外部传输 | 费用未测 |\n| 恢复 | 释放服务和等待项 | 核对原始会话 | 未知不能盲重发 |\n\n| 效果项 | 当前证据支持 | 尚不能确定 |\n| --- | --- | --- |\n| 消息桥接 | 两种真实宿主接线 | 真实投递未证实 |\n| 取消和到期 | 处理待决审批 | 已有副作用不由它撤销 |\n\n## 研究问题与完整回答\n\n**插件研究总目标**：核查已获准的 DSH 使用者能否从第二个消息渠道提交与追踪合成会话，以及如何解释审批、超时与退出。\n\n<a id=\"research-q01\"></a>\n\n### Q01 · 它如何把渠道接到真实宿主，和仓库根有什么区别？\n\n**研究主题**：场景与需求、功能与机制、贡献与相对优势\n\n#### 完整回答\n\n已有 DSH 会话且能独立授权消息渠道的开发者，希望在离开主界面后提交任务并核对其落点。实际可装配的是 gateway-core 子包，补丁指向它的宿主入口，根仓库还含外部网关等代码。宿主入口可启动进程内 Telegram，或者在具备另一组配置后启动外部网关所用的协议端。两种条件分别判断，不能以一条已启动日志推断另一条路径可用。与手工从聊天复制到 DSH 相比，插件增加实时提交和反馈，但要求确认目标渠道、宿主会话和真正交付结果。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[packages/gateway-core/package.json:5-16](https://github.com/temotee2103/dsh-overdrive/blob/b551e3d1f91230108901aa644ae1960156a9712f/packages/gateway-core/package.json#L5-L16)\n\n发布主入口与补丁归属子包。\n\n<details>\n<summary>查看原文（12行）</summary>\n\n```text\n  \"main\": \"./dist/index.js\",\n  \"types\": \"./dist/index.d.ts\",\n  \"exports\": {\n    \".\": {\n      \"types\": \"./dist/index.d.ts\",\n      \"import\": \"./dist/index.js\"\n    }\n  },\n  \"files\": [\n    \"dist\",\n    \"cordis.patch.yml\"\n  ],\n```\n\n</details>\n\n**依据 2 · 源码核查**：[packages/gateway-core/cordis.patch.yml:11-14](https://github.com/temotee2103/dsh-overdrive/blob/b551e3d1f91230108901aa644ae1960156a9712f/packages/gateway-core/cordis.patch.yml#L11-L14)\n\n补丁插入所选模块。\n\n```text\n- insert:\n    - id: overdrive-gateway-core\n      name: '@dsh-overdrive/gateway-core'\n      config:\n```\n\n**依据 3 · 源码核查**：[packages/gateway-core/src/index.ts:151-184](https://github.com/temotee2103/dsh-overdrive/blob/b551e3d1f91230108901aa644ae1960156a9712f/packages/gateway-core/src/index.ts#L151-L184)\n\n原生模式和协议桥有不同条件。\n\n<details>\n<summary>查看原文（34行）</summary>\n\n```text\n  const telegram = resolveTelegramOptions({ ui: uiSettings, config: rawConfig, env: process.env });\n  if (telegram) {\n    startNativeTelegram(ctx, rawConfig, {\n      telegram,\n      sessionPrefix,\n      cwd,\n      reminderTimers,\n      onStart: (p) => {\n        native.push(p);\n        console.log('[dsh-overdrive-gateway-core] telegram 原生桥接已启动（进程内，无外部 gateway）');\n      },\n      onStop: (stop) => stopFns.push(stop),\n    });\n  }\n\n  // —— 旧模式：外部 gateway 的协议服务端（仅当显式配置 token）——\n  const token = rawConfig.token ?? process.env.DSH_OVERDRIVE_TOKEN;\n  let server: ProtocolServer | undefined;\n  let ready: Promise<{ port: number }> | undefined;\n  let bridge: DshBridge | undefined;\n  if (token) {\n    const port = rawConfig.port ?? 3192;\n    const approvalTimeoutMs = rawConfig.approvalTimeoutMs ?? 120_000;\n    const handlers = {} as ProtocolHandlers;\n    server = new ProtocolServer({ token, handlers, version: '0.1.0' });\n    const runtime = createDshRuntime(ctx, { cwd, sessionPrefix, model: rawConfig.model });\n    bridge = new DshBridge(server, runtime, { approvalTimeoutMs, cwd });\n    Object.assign(handlers, bridge.handlers());\n    bridge.start();\n    ready = server.listen(port).then((p) => ({ port: p }));\n    stopFns.push(() => {\n      bridge?.dispose();\n      void server?.close();\n    });\n```\n\n</details>\n\n#### 缺口\n\n- 未实测两种路由或发行物\n  **影响**：不知道配置和版本组合能否稳定接线\n  **进一步探讨**：仅在独立 profile 使用一个明确批准的渠道验证\n\n<a id=\"research-q02\"></a>\n\n### Q02 · 发送收到确认和审批通过各能证明什么？\n\n**研究主题**：功能与机制、工程质量与复用、缺陷与关键质疑\n\n#### 完整回答\n\n外部协议的普通消息从平台、渠道和用户标识定位会话，交给 Agent 的后续消息入口后返回运行标识。它没有在该方法等待模型完成或外部渠道投递。审批另用请求对象跟踪待决状态，收到结果后消费，超过等待时限进入拒绝，运行中止会标取消。审批结果仅说明该次决策，不能证明任务结果，也不能据此推断先前已发生的操作被撤销。应对原始会话、运行反馈、审批回执与最终结果分别核对。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[packages/gateway-core/src/bridge.ts:177-195](https://github.com/temotee2103/dsh-overdrive/blob/b551e3d1f91230108901aa644ae1960156a9712f/packages/gateway-core/src/bridge.ts#L177-L195)\n\n普通消息先提交，审批单独完成并移除等待项。\n\n<details>\n<summary>查看原文（19行）</summary>\n\n```text\n  handlers(): ProtocolHandlers {\n    return {\n      upsertSession: async ({ platform, channel, user }) => {\n        await this.runtime.ensureAgent(toDshSessionId(platform, channel, user));\n        return { sessionId: sessionKey(platform, channel, user) };\n      },\n      sendMessage: async (protocolSessionId, req) => {\n        const { platform, channel, user } = parseSessionKey(protocolSessionId);\n        const agent = await this.runtime.ensureAgent(toDshSessionId(platform, channel, user));\n        agent.followup(await this.runtime.buildUserMessage(req.text, req.media));\n        return { runId: `${Date.now()}` };\n      },\n      resolveApproval: async (reqId, decision) => {\n        const pending = this.pendings.get(reqId);\n        if (!pending) return { ok: false };\n        clearTimeout(pending.timeout);\n        this.pendings.delete(reqId);\n        pending.resolve(decision === 'approve' ? 'allowed-once' : 'rejected');\n        return { ok: true };\n```\n\n</details>\n\n**依据 2 · 源码核查**：[packages/gateway-core/src/bridge.ts:259-286](https://github.com/temotee2103/dsh-overdrive/blob/b551e3d1f91230108901aa644ae1960156a9712f/packages/gateway-core/src/bridge.ts#L259-L286)\n\n定时拒绝和中止取消各有状态。\n\n<details>\n<summary>查看原文（28行）</summary>\n\n```text\n    return new Promise<ApprovalOutcome>((resolve) => {\n      const pending: PendingApproval = {\n        sessionId,\n        resolve,\n        timeout: setTimeout(() => {\n          this.pendings.delete(reqId);\n          resolve('rejected');\n        }, this.approvalTimeoutMs),\n      };\n      pending.timeout.unref?.();\n      this.pendings.set(reqId, pending);\n\n      this.server.emit({\n        type: 'approval.request',\n        sessionId,\n        ts: Date.now(),\n        reqId,\n        summary: `工具 ${req.toolName}${req.reason ? `：${req.reason}` : ''}`,\n        timeoutMs: this.approvalTimeoutMs,\n      });\n\n      req.signal?.addEventListener('abort', () => {\n        const current = this.pendings.get(reqId);\n        if (current !== pending) return;\n        clearTimeout(pending.timeout);\n        this.pendings.delete(reqId);\n        resolve('cancelled');\n      }, { once: true });\n```\n\n</details>\n\n#### 缺口\n\n- 没有丢失回执或退出时的真实对照\n  **影响**：未知提交容易被当成失败重发\n  **进一步探讨**：合成通知和测试审批分别记录发送、宿主和对端事件\n\n<a id=\"research-q03\"></a>\n\n### Q03 · 可信身份、运行成本和退出如何独立检查？\n\n**研究主题**：依赖、兼容与流程、效果与总成本、工程质量与复用\n\n#### 完整回答\n\n宿主需要 Agent 服务；Telegram 入口把用户列表和开放模式传给驱动，平台真实身份及宿主部署权限仍需要核对。设置声明重启生效，修改后应回读实际状态。清理走宿主 effect 调用此前登记的各模式停止函数；收到关闭信号不能推定外部已接收的事件或历史也消失。初始需核查渠道授权、宿主版本、真实工作区及可控退出；持续有网络与模型消耗和人工核对；恢复要回原宿主查看任务、待审及已发送消息。没有测得时延或费用。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[packages/gateway-core/src/index.ts:129-148](https://github.com/temotee2103/dsh-overdrive/blob/b551e3d1f91230108901aa644ae1960156a9712f/packages/gateway-core/src/index.ts#L129-L148)\n\n设置作用域标记重启生效。\n\n<details>\n<summary>查看原文（20行）</summary>\n\n```text\n  // —— 注册 DSH 设置页命名空间（有 settings 服务才注册；失败仅告警）——\n  let settingsRegistered = false;\n  let uiSettings: Partial<OverdriveUiSettings> | undefined;\n  try {\n    const get = (ctx as unknown as { get?: (key: string) => unknown }).get?.bind(ctx);\n    const settings = get?.('settings') as\n      | { register?: (ns: unknown, schema: unknown, opts?: unknown) => { get?: () => Partial<OverdriveUiSettings> } }\n      | undefined;\n    if (settings?.register) {\n      const scope = settings.register(settingsNamespace(OVERDRIVE_SETTINGS_NAMESPACE), OverdriveUiSettingsSchema, {\n        applies: 'restart',\n      });\n      uiSettings = scope.get?.();\n      settingsRegistered = true;\n      console.log('[dsh-overdrive-gateway-core] 已注册设置项：DSH 设置 → Plugins → overdrive（保存后重启生效）');\n    }\n  } catch (error) {\n    console.warn(\n      `[dsh-overdrive-gateway-core] 设置项注册跳过：${error instanceof Error ? error.message : String(error)}`,\n    );\n```\n\n</details>\n\n**依据 2 · 源码核查**：[packages/gateway-core/src/index.ts:195-225](https://github.com/temotee2103/dsh-overdrive/blob/b551e3d1f91230108901aa644ae1960156a9712f/packages/gateway-core/src/index.ts#L195-L225)\n\n生命周期和渠道驱动的安全条件接线。\n\n<details>\n<summary>查看原文（31行）</summary>\n\n```text\n    return { native, settingsRegistered, disabled: true as const };\n  }\n\n  if (stopFns.length > 0) {\n    ctx.effect(() => () => {\n      for (const stop of stopFns) stop();\n    });\n  }\n\n  return { server, ready, bridge, native, settingsRegistered };\n}\n\n/** 启动进程内原生 telegram 桥接（含 /remind /trace /help /new /clear 与审批回投）。 */\nfunction startNativeTelegram(\n  ctx: Context,\n  rawConfig: GatewayCoreConfig,\n  opts: {\n    telegram: TelegramOverrides;\n    sessionPrefix: string;\n    cwd?: string;\n    reminderTimers: Set<ReturnType<typeof setTimeout>>;\n    onStart: (platform: string) => void;\n    onStop: (stop: () => void) => void;\n  },\n): void {\n  try {\n    const driver = new TelegramNativeDriver({\n      token: opts.telegram.token,\n      allowedUserIds: opts.telegram.allowedUserIds,\n      allowAllUsers: opts.telegram.allowAllUsers,\n    });\n```\n\n</details>\n\n#### 缺口\n\n- 没有真实权限矩阵和费用数据\n  **影响**：不宜用于不可信多租户或不可逆任务\n  **进一步探讨**：先确认账号和通道属于测试环境，仅观察不含敏感资料的消息\n\n<a id=\"research-q04\"></a>\n\n### Q04 · 如何验证跨渠道衔接有可观察的好处？\n\n**研究主题**：新假设与验证、采用判断\n\n#### 完整回答\n\n用同一合成问题比较人工转贴与插件交给宿主。核对实际会话、收到的文本、正确反馈及退出所需的总用时。待验证假设是把收到确认、宿主执行与渠道投递三种状态并列呈现会减少重复提交。若会话归属不清、断连后无法分辨是否已转交，或原宿主反而更快，立即退回现有界面。试用场景不包含执行有副作用的工具。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[packages/gateway-core/src/bridge.ts:177-195](https://github.com/temotee2103/dsh-overdrive/blob/b551e3d1f91230108901aa644ae1960156a9712f/packages/gateway-core/src/bridge.ts#L177-L195)\n\n返回提交和等待决策的契约不同。\n\n<details>\n<summary>查看原文（19行）</summary>\n\n```text\n  handlers(): ProtocolHandlers {\n    return {\n      upsertSession: async ({ platform, channel, user }) => {\n        await this.runtime.ensureAgent(toDshSessionId(platform, channel, user));\n        return { sessionId: sessionKey(platform, channel, user) };\n      },\n      sendMessage: async (protocolSessionId, req) => {\n        const { platform, channel, user } = parseSessionKey(protocolSessionId);\n        const agent = await this.runtime.ensureAgent(toDshSessionId(platform, channel, user));\n        agent.followup(await this.runtime.buildUserMessage(req.text, req.media));\n        return { runId: `${Date.now()}` };\n      },\n      resolveApproval: async (reqId, decision) => {\n        const pending = this.pendings.get(reqId);\n        if (!pending) return { ok: false };\n        clearTimeout(pending.timeout);\n        this.pendings.delete(reqId);\n        pending.resolve(decision === 'approve' ? 'allowed-once' : 'rejected');\n        return { ok: true };\n```\n\n</details>\n\n#### 缺口\n\n- 复核提示的实用性未测\n  **影响**：不能主张降低重复提交及人工费用\n  **进一步探讨**：统计两条路径的错投、重复数和核对总时\n\n## 工程统计\n\n统计范围：git tracked files at exact commit; component scope only；组件：packages/gateway-core；内容摘要：52827d099d599ee2dd53aa85b19099d29eceafb77e80552f38fc8a3be8bd549b。sloc 0.3.2，TypeScript 5.9.3。\n\n仅统计 Markdown 和指定的 JavaScript／TypeScript 扩展名；Python 等其他语言不纳入，表格不代表全语言代码规模。\n\n| 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |\n|---|---|---:|---:|---:|---:|---:|\n| .ts | source | 11 | 1616 | 1330 | 178 | — |\n| .ts | test | 10 | 1290 | 1139 | 54 | — |\n\n排除 0 项，解析错误 0 项；默认排除规则是启发式，源文件与打包产物可能重复，不能从行数推算原创量或工时。Markdown 字数与代码行分别计量，未知不填0。\n\n## 能力清单\n\n| 能力 | 主要用途 | 使用条件与边界 |\n| --- | --- | --- |\n| 宿主消息桥接 | 把渠道关联到会话 | 需要已授权的账号和启用形态 |\n| 审批转发 | 等待用户处理候选请求 | 接收或结束不能替代业务验证 |\n\n## 工程亮点\n\n[Q02](#research-q02) 待决审批、普通提交与渠道交付分开解释。\n\n## 验证与边界\n\n- 已检查：作者 README、包清单、源码路径 packages/gateway-core/package.json、packages/gateway-core/cordis.patch.yml、packages/gateway-core/src/index.ts、packages/gateway-core/src/bridge.ts 及固定范围 inventory；组件：packages/gateway-core。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。\n- 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。\n- 边界：检查固定提交中所列源码、宿主补丁及包清单。\n- 下一步：仅检查固定源码。未执行目标插件、真实宿主或外部请求。用同一合成问题比较人工转贴与插件交给宿主。核对实际会话、收到的文本、正确反馈及退出所需的总用时。待验证假设是把收到确认、宿主执行与渠道投递三种状态并列呈现会减少重复提交。若会话归属不清、断连后无法分辨是否已转交，或原宿主反而更快，立即退回现有界面。试用场景不包含执行有副作用的工具。\n"
+    },
+    "artifacts": {
+        "data/runs/2026-12-01-02/temotee2103--dsh-overdrive--packages-gateway-core/REVIEWED-SOURCE.json": {
+            "content": "{\n  \"repository\": \"temotee2103/dsh-overdrive\",\n  \"revision\": \"b551e3d1f91230108901aa644ae1960156a9712f\",\n  \"component\": \"packages/gateway-core\",\n  \"inspected_paths\": [\n    \"packages/gateway-core/package.json\",\n    \"README.md\",\n    \"package.json\",\n    \"packages/gateway-core/cordis.patch.yml\",\n    \"packages/gateway-core/src/index.ts\",\n    \"packages/gateway-core/src/bridge.ts\"\n  ],\n  \"research_questions\": {\n    \"goal\": \"核查已获准的 DSH 使用者能否从第二个消息渠道提交与追踪合成会话，以及如何解释审批、超时与退出。\",\n    \"questions\": [\n      {\n        \"id\": \"Q01\",\n        \"question\": \"它如何把渠道接到真实宿主，和仓库根有什么区别？\",\n        \"topics\": [\n          \"scenario\",\n          \"mechanism\",\n          \"contribution\"\n        ],\n        \"answer\": \"已有 DSH 会话且能独立授权消息渠道的开发者，希望在离开主界面后提交任务并核对其落点。实际可装配的是 gateway-core 子包，补丁指向它的宿主入口，根仓库还含外部网关等代码。宿主入口可启动进程内 Telegram，或者在具备另一组配置后启动外部网关所用的协议端。两种条件分别判断，不能以一条已启动日志推断另一条路径可用。与手工从聊天复制到 DSH 相比，插件增加实时提交和反馈，但要求确认目标渠道、宿主会话和真正交付结果。\",\n        \"evidence\": [\n          {\n            \"source_path\": \"packages/gateway-core/package.json\",\n            \"line_start\": 5,\n            \"line_end\": 16,\n            \"observation\": \"发布主入口与补丁归属子包。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"packages/gateway-core/cordis.patch.yml\",\n            \"line_start\": 11,\n            \"line_end\": 14,\n            \"observation\": \"补丁插入所选模块。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"packages/gateway-core/src/index.ts\",\n            \"line_start\": 151,\n            \"line_end\": 184,\n            \"observation\": \"原生模式和协议桥有不同条件。\",\n            \"kind\": \"source_inspection\"\n          }\n        ],\n        \"status\": \"partial\",\n        \"unknowns\": [\n          {\n            \"issue\": \"未实测两种路由或发行物\",\n            \"impact\": \"不知道配置和版本组合能否稳定接线\",\n            \"next_step\": \"仅在独立 profile 使用一个明确批准的渠道验证\"\n          }\n        ]\n      },\n      {\n        \"id\": \"Q02\",\n        \"question\": \"发送收到确认和审批通过各能证明什么？\",\n        \"topics\": [\n          \"mechanism\",\n          \"engineering\",\n          \"limitations\"\n        ],\n        \"answer\": \"外部协议的普通消息从平台、渠道和用户标识定位会话，交给 Agent 的后续消息入口后返回运行标识。它没有在该方法等待模型完成或外部渠道投递。审批另用请求对象跟踪待决状态，收到结果后消费，超过等待时限进入拒绝，运行中止会标取消。审批结果仅说明该次决策，不能证明任务结果，也不能据此推断先前已发生的操作被撤销。应对原始会话、运行反馈、审批回执与最终结果分别核对。\",\n        \"evidence\": [\n          {\n            \"source_path\": \"packages/gateway-core/src/bridge.ts\",\n            \"line_start\": 177,\n            \"line_end\": 195,\n            \"observation\": \"普通消息先提交，审批单独完成并移除等待项。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"packages/gateway-core/src/bridge.ts\",\n            \"line_start\": 259,\n            \"line_end\": 286,\n            \"observation\": \"定时拒绝和中止取消各有状态。\",\n            \"kind\": \"source_inspection\"\n          }\n        ],\n        \"status\": \"partial\",\n        \"unknowns\": [\n          {\n            \"issue\": \"没有丢失回执或退出时的真实对照\",\n            \"impact\": \"未知提交容易被当成失败重发\",\n            \"next_step\": \"合成通知和测试审批分别记录发送、宿主和对端事件\"\n          }\n        ]\n      },\n      {\n        \"id\": \"Q03\",\n        \"question\": \"可信身份、运行成本和退出如何独立检查？\",\n        \"topics\": [\n          \"dependencies\",\n          \"cost\",\n          \"engineering\"\n        ],\n        \"answer\": \"宿主需要 Agent 服务；Telegram 入口把用户列表和开放模式传给驱动，平台真实身份及宿主部署权限仍需要核对。设置声明重启生效，修改后应回读实际状态。清理走宿主 effect 调用此前登记的各模式停止函数；收到关闭信号不能推定外部已接收的事件或历史也消失。初始需核查渠道授权、宿主版本、真实工作区及可控退出；持续有网络与模型消耗和人工核对；恢复要回原宿主查看任务、待审及已发送消息。没有测得时延或费用。\",\n        \"evidence\": [\n          {\n            \"source_path\": \"packages/gateway-core/src/index.ts\",\n            \"line_start\": 129,\n            \"line_end\": 148,\n            \"observation\": \"设置作用域标记重启生效。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"packages/gateway-core/src/index.ts\",\n            \"line_start\": 195,\n            \"line_end\": 225,\n            \"observation\": \"生命周期和渠道驱动的安全条件接线。\",\n            \"kind\": \"source_inspection\"\n          }\n        ],\n        \"status\": \"partial\",\n        \"unknowns\": [\n          {\n            \"issue\": \"没有真实权限矩阵和费用数据\",\n            \"impact\": \"不宜用于不可信多租户或不可逆任务\",\n            \"next_step\": \"先确认账号和通道属于测试环境，仅观察不含敏感资料的消息\"\n          }\n        ]\n      },\n      {\n        \"id\": \"Q04\",\n        \"question\": \"如何验证跨渠道衔接有可观察的好处？\",\n        \"topics\": [\n          \"hypothesis\",\n          \"adoption\"\n        ],\n        \"answer\": \"用同一合成问题比较人工转贴与插件交给宿主。核对实际会话、收到的文本、正确反馈及退出所需的总用时。待验证假设是把收到确认、宿主执行与渠道投递三种状态并列呈现会减少重复提交。若会话归属不清、断连后无法分辨是否已转交，或原宿主反而更快，立即退回现有界面。试用场景不包含执行有副作用的工具。\",\n        \"evidence\": [\n          {\n            \"source_path\": \"packages/gateway-core/src/bridge.ts\",\n            \"line_start\": 177,\n            \"line_end\": 195,\n            \"observation\": \"返回提交和等待决策的契约不同。\",\n            \"kind\": \"source_inspection\"\n          }\n        ],\n        \"status\": \"partial\",\n        \"unknowns\": [\n          {\n            \"issue\": \"复核提示的实用性未测\",\n            \"impact\": \"不能主张降低重复提交及人工费用\",\n            \"next_step\": \"统计两条路径的错投、重复数和核对总时\"\n          }\n        ]\n      }\n    ]\n  },\n  \"files\": [\n    {\n      \"path\": \"packages/gateway-core/package.json\",\n      \"content\": \"{\\n  \\\"name\\\": \\\"@dsh-overdrive/gateway-core\\\",\\n  \\\"version\\\": \\\"0.2.1\\\",\\n  \\\"type\\\": \\\"module\\\",\\n  \\\"main\\\": \\\"./dist/index.js\\\",\\n  \\\"types\\\": \\\"./dist/index.d.ts\\\",\\n  \\\"exports\\\": {\\n    \\\".\\\": {\\n      \\\"types\\\": \\\"./dist/index.d.ts\\\",\\n      \\\"import\\\": \\\"./dist/index.js\\\"\\n    }\\n  },\\n  \\\"files\\\": [\\n    \\\"dist\\\",\\n    \\\"cordis.patch.yml\\\"\\n  ],\\n  \\\"scripts\\\": {\\n    \\\"build\\\": \\\"tsc\\\",\\n    \\\"prepack\\\": \\\"npm run build\\\"\\n  },\\n  \\\"dependencies\\\": {\\n    \\\"@dsh-overdrive/sdk\\\": \\\"^0.1.2\\\",\\n    \\\"@deepseek-ai/cordis\\\": \\\"^4.0.1\\\",\\n    \\\"@deepseek-ai/dsh-agent\\\": \\\"^0.1.0-rc.6\\\",\\n    \\\"@deepseek-ai/dsh-llm\\\": \\\"^0.1.0-rc.6\\\",\\n    \\\"@deepseek-ai/dsh-session\\\": \\\"^0.1.0-rc.6\\\"\\n  },\\n  \\\"devDependencies\\\": {\\n    \\\"@deepseek-ai/dsh-settings\\\": \\\"^0.1.0-rc.6\\\",\\n    \\\"@deepseek-ai/schemastery\\\": \\\"^3.18.1\\\"\\n  },\\n  \\\"peerDependencies\\\": {\\n    \\\"@deepseek-ai/dsh-settings\\\": \\\"^0.1.0-rc.6\\\",\\n    \\\"@deepseek-ai/schemastery\\\": \\\"^3.18.1\\\"\\n  },\\n  \\\"license\\\": \\\"MIT\\\",\\n  \\\"description\\\": \\\"dsh-overdrive: DeepSeek Harness plugin - multi-platform chat bridge core (trajectory / approval / multi-agent)\\\",\\n  \\\"repository\\\": {\\n    \\\"type\\\": \\\"git\\\",\\n    \\\"url\\\": \\\"https://github.com/temotee2103/dsh-overdrive.git\\\"\\n  },\\n  \\\"publishConfig\\\": {\\n    \\\"access\\\": \\\"public\\\"\\n  },\\n  \\\"dsh\\\": {\\n    \\\"bundle\\\": {\\n      \\\"patch\\\": \\\"./cordis.patch.yml\\\"\\n    }\\n  }\\n}\\n\"\n    },\n    {\n      \"path\": \"README.md\",\n      \"content\": \"# ⚡ dsh-overdrive\\n\\n> **The OpenClaw of DeepSeek Harness — turn DSH into the chat agent you can see thinking, ready in one command.**\\n\\n**English** | [**中文**](README.zh-CN.md)\\n\\n`dsh-overdrive` is the **Hermes Agent / OpenClaw alternative built on DeepSeek Harness** — bridging into **WhatsApp · Telegram · Discord · Slack · 飞书 · 钉钉 · 企业微信**, with the difference they don't have: **every thought and tool call is visible inside the chat**, and dangerous operations always wait for your tap.\\n\\n[![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)\\n[![CI](https://github.com/temotee2103/dsh-overdrive/actions/workflows/ci.yml/badge.svg)](https://github.com/temotee2103/dsh-overdrive/actions/workflows/ci.yml)\\n[![DSH](https://img.shields.io/badge/DSH-0.1.0--rc.6-blueviolet)](https://github.com/deepseek-ai/DeepSeek-Harness)\\n[![npm](https://img.shields.io/npm/v/@dsh-overdrive/gateway-core)](https://www.npmjs.com/package/@dsh-overdrive/gateway-core)\\n[![Platforms](https://img.shields.io/badge/platforms-8-green)](#supported-platforms)\\n[![Listed in awesome-dsh-plugin](https://img.shields.io/badge/listed%20in-awesome--dsh--plugin-blue)](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin)\\n\\n---\\n\\n## Why not just OpenClaw?\\n\\nHermes / OpenClaw give you a terminal agent behind 20+ chat channels — but it's a **black box**. You see the answer, not the work.\\n\\nDSH's append-only session log is the one thing they can't copy. `dsh-overdrive` makes that power **chat-native**:\\n\\n- 🧠 **See it think** — `/trace` replays the agent's full reasoning & tool-call trajectory as a summary card, right in the chat\\n- 🤖 **Command a team** — `/task` spawns parallel subagents, `/cron 0 9 * * * …` schedules recurring jobs on a built-in scheduler\\n- 🔒 **You approve the dangerous stuff** — a risky tool call pauses until you tap **✅ Approve / 🚫 Reject** (native buttons on Telegram / Discord / Slack / WhatsApp)\\n- 🚀 **One command to deploy** — `docker compose up`, scan a QR, start chatting. No public URL needed for most platforms.\\n\\n---\\n\\n## What it looks like\\n\\n<p align=\\\"center\\\">\\n  <img src=\\\"https://raw.githubusercontent.com/temotee2103/dsh-overdrive/main/docs/demo-animation.gif\\\" alt=\\\"dsh-overdrive animated demo\\\" width=\\\"680\\\">\\n</p>\\n\\n<details>\\n<summary>As plain text / 纯文本版</summary>\\n\\n```\\nYou:  帮我看看这个项目有多少个包\\nAgent:\\n       📋 Trajectory (2 steps)\\n       🧠 Analyzing message\\n       🛠️ mock.tool: echo\\n       ✅ Mock agent received: 帮我看看这个项目有多少个包\\n\\nYou:  /task 写一句营销口号\\nAgent:\\n       🤖 Subagent spawned\\n       ✅ Task done 5c399346…\\n\\nYou:  /cron 0 9 * * * 每天给我一条技术新闻\\nAgent:\\n       ⏰ Cron job registered\\n\\nYou:  dangerous rm -rf /\\nAgent:\\n       ⚠️ Approval required: run dangerous operation (valid 120s)\\n       [✅ Approve] [🚫 Reject]   ← one tap, the agent continues or stops\\n```\\n\\n</details>\\n\\n<details>\\n<summary>🎬 Full demo script → docs/demo.md</summary>\\n\\nFollow the 3-minute script in [docs/demo.md](docs/demo.md): chat → `/trace` replay → `/task` subagent → `/cron` schedule → approval tap → wrap-up.\\n</details>\\n\\n---\\n\\n## Supported platforms\\n\\n| Platform | Integration | Status |\\n|---|---|---|\\n| **Telegram** | Bot API (long-polling) | ✅ verified on real DSH (2026-08-16) |\\n| **WhatsApp** | Baileys + QR pairing, native interactive buttons | ✅ |\\n| **Discord** | Bot token, native buttons | ✅ |\\n| **Slack** | Socket Mode (no public URL) | ✅ |\\n| **飞书 Feishu** | Official SDK, WS long-connection | ✅ |\\n| **钉钉 DingTalk** | Stream mode (WebSocket, no public URL) | ✅ |\\n| **企业微信 WeCom** | Callback API (AES) | ✅ |\\n| **WeChat** (personal) | iLink / ClawBot protocol (experimental, v0.2b) | 🧪 已实现，需真实设备验证 |\\n| CLI | stdin/stdout (dev & E2E) | ✅ |\\n\\n## Quick start\\n\\n**Docker — one command (recommended):**\\n\\n```bash\\ngit clone https://github.com/temotee2103/dsh-overdrive && cd dsh-overdrive\\ncp deploy/.env.example .env        # fill DEEPSEEK_API_KEY + TELEGRAM_BOT_TOKEN\\ndocker compose -f deploy/docker-compose.yml up -d --build\\n# Console http://localhost:3190/   DSH Web UI http://localhost:3080/\\n```\\n\\n**Already running DSH? One line:**\\n\\n```bash\\nnpx dsh-overdrive-setup        # guided setup: API key + platform tokens (verified live)\\ndsh plugin --profile web add @dsh-overdrive/gateway-core   # plugin\\nnpx dsh-overdrive-gateway                                   # gateway\\n```\\n\\n> **gateway-core 的 token 配置**：\\n> - **图形界面（推荐给非技术用户）**：装好插件后，在 **DSH Web 设置 → Plugins → overdrive** 里填 Telegram Bot Token（保存后重启 `dsh web` 生效）。\\n> - **进程内原生模式**：设置环境变量 `DSH_TELEGRAM_TOKEN=<bot token>`（@BotFather 创建）后重启 `dsh web`，直接在 DSH 里聊 Telegram。\\n> - 旧外部 gateway 模式：设置 `DSH_OVERDRIVE_TOKEN=<token>`（DSH 与 gateway 进程共用），或\\n> - 在 profile 的 `cordis.patch.yml` 覆盖条目：`- update: [{ id: overdrive-gateway-core, config: { token: <token> } }]`\\n> - 未配置任何 token 时插件**以禁用态加载**（打印告警、桥接不启动），**不会**阻塞 `dsh` 启动，可随时补配后重启。\\n\\nFirst message to your bot? Run `/help` inside the chat. Full options: [docs/quickstart.md](docs/quickstart.md)\\n\\n## Don't code? Do this.\\n\\nNo terminal skills needed. dsh-overdrive is designed to be **installed by one person, used by everyone**.\\n\\n1. Ask a tech-savvy friend for **10 minutes**\\n2. Send them this:\\n\\n   **macOS / Linux:**\\n   ```bash\\n   curl -fsSL https://raw.githubusercontent.com/temotee2103/dsh-overdrive/main/install.sh | bash\\n   ```\\n   **Windows:** download [install.ps1](https://raw.githubusercontent.com/temotee2103/dsh-overdrive/main/install.ps1), right-click → \\\"Run with PowerShell\\\" (or double-click)\\n\\n3. The installer asks 3 questions (API key → platform → bot token) and starts everything for you\\n4. From then on **you** just chat: send messages, `/help` for commands, tap **✅ Approve / 🚫 Reject** for dangerous actions\\n\\n> 中文：不需要会写代码。找懂行的朋友花 10 分钟装好，之后你只需要聊天：发消息、`/help`、危险操作点【同意/拒绝】。\\n\\n## Chat commands\\n\\n| Command | What it does |\\n|---|---|\\n| `/help` | List commands |\\n| `/trace` | Replay the latest turn's trajectory (thoughts + tool calls) |\\n| `/task <prompt>` | Spawn a subagent |\\n| `/cron <min hour dom mon dow> <prompt> [--tz <IANA>]` | Schedule a recurring job (optional timezone) |\\n| `/crons` | List scheduled cron jobs (with next run time) |\\n| `/cronrm <task-id>` | Delete a scheduled cron job |\\n| `/remind in 10 分钟 <text>` | One-shot reminder (`at HH:MM` also works) |\\n| `/context <topic>` | Bind a topic to this conversation (`off` clears, no arg shows) |\\n| `/remember <fact>` | Remember something about the user (long-term memory) |\\n| `/recall <query>` | Recall relevant memories |\\n| `/forget <memory-id>` | Delete a memory |\\n| `/send <path>` | Send a local file/image into this chat |\\n| `/status` | Adapter / memory / cron status overview |\\n| `/digest` · `/digest daily 09:00` | Instant or scheduled daily summary |\\n| `/feed add <rss-url>` · `/feed list` · `/feed rm <id>` | RSS subscriptions pushed into the chat |\\n| `/agents` | Subagent status (simplified) |\\n| `/new` | Reset the conversation |\\n\\n> Agent-produced files (images/docs) are **auto-sent** to the chat at the end of each turn (scan the agent workspace, base64 over the protocol).\\n\\n> Group chats: with `GROUP_MENTION=1`, the agent only responds in groups when mentioned / replied (private chats always respond). Long replies are auto-chunked with `(i/n)` markers; approvals accept keywords too (`批准` / `拒绝` / `yes` / `no`).\\n\\n## Architecture\\n\\n```mermaid\\nflowchart LR\\n    subgraph PLAT[\\\"Your chat apps\\\"]\\n      WA[WhatsApp] & TG[Telegram] & DC[Discord] & SL[Slack]\\n      FS[飞书] & DT[钉钉] & WM[企业微信]\\n    end\\n    subgraph GW[\\\"dsh-overdrive gateway (Node process)\\\"]\\n      AD[Platform Adapters] --> CORE[Session Map · Allowlist · Commands · Trajectory Cards]\\n    end\\n    subgraph DSH[\\\"DeepSeek Harness (docker)\\\"]\\n      PLUGIN[gateway-core plugin] --> AG[DSH Agent]\\n      AG --> LLM[DeepSeek / any model]\\n      AG --> TOOLS[Tools · Sandbox]\\n    end\\n    PLAT <-->|Remote Session Driver / HTTP+WS+token| GW\\n    GW <-->|protocol| PLUGIN\\n    AG -. session/event .-> PLUGIN\\n```\\n\\n`packages/gateway-core` is a **DSH plugin** (`dsh.bundle.patch` ready) exposing a Remote Session Driver API; `packages/gateway` is a standalone multi-platform gateway. The \\\"soul\\\" — trajectory, approval, multi-agent — lives in the plugin, so the narrative survives plugin-API churn.\\n\\n## Development\\n\\n```bash\\nnpm install\\nnpm run build\\nnpx vitest run     # 128+ unit tests\\nnpm run e2e        # full-stack mock E2E (message / approval / allowlist)\\n```\\n\\n## Docs\\n\\n- 📦 [Quick start](docs/quickstart.md) · 🎬 [Demo script](docs/demo.md) · 📣 [Launch plan](docs/launch.md) · 📤 [npm publishing](docs/publish.md)\\n- 🧪 [Platform acceptance checklist](docs/smoke-platforms.md)\\n- 📐 [Design spec](docs/superpowers/specs/2026-08-16-dsh-overdrive-design.md) · 🔭 [DSH interface research](docs/interface-report.md)\\n\\n## Roadmap\\n\\n- [x] M1–M2b: protocol, real DSH bridge, international platforms\\n- [x] M3: 飞书 / 钉钉 / 企业微信\\n- [x] M4: trajectory cards, `/task` `/cron`, streaming typing, media, WhatsApp native buttons\\n- [x] M5: docker-compose, web console, MIT + CI, npm distribution\\n- [x] v0.2a: ASR voice transcription (OpenAI-compatible endpoint, `ASR_API_KEY`), Feishu interactive approval cards, DingTalk actionCard approval\\n- [x] v0.2b: personal WeChat via official iLink / ClawBot protocol (experimental — implemented, needs real-device verification)\\n\\n## 📚 Listings\\n\\nListed in community indexes and curated lists:\\n\\n| List | Entry |\\n| --- | --- |\\n| [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) (community pick) | `dsh-overdrive#gateway-core` |\\n| [dsh-index](https://github.com/Sunrisepeak/dsh-index) (official plugin index) | `dsh-overdrive` |\\n| [0xsline/awesome-deepseek-harness](https://github.com/0xsline/awesome-deepseek-harness) | `dsh-overdrive` |\\n| [Dominic789654/awesome-deepseek-harness](https://github.com/Dominic789654/awesome-deepseek-harness) | `dsh-overdrive` |\\n| [Anil-matcha/awesome-dsh-plugin](https://github.com/Anil-matcha/awesome-dsh-plugin) | `dsh-overdrive` |\\n| [losebird/dsh-plugin-market](https://github.com/losebird/dsh-plugin-market) | `dsh-overdrive` |\\n\\n## License\\n\\n[MIT](LICENSE) © dsh-overdrive contributors\\n\"\n    },\n    {\n      \"path\": \"package.json\",\n      \"content\": \"{\\n  \\\"name\\\": \\\"dsh-overdrive\\\",\\n  \\\"private\\\": true,\\n  \\\"version\\\": \\\"0.1.1\\\",\\n  \\\"type\\\": \\\"module\\\",\\n  \\\"workspaces\\\": [\\n    \\\"packages/*\\\"\\n  ],\\n  \\\"scripts\\\": {\\n    \\\"build\\\": \\\"npm run build -w @dsh-overdrive/sdk && npm run build --workspaces --if-present\\\",\\n    \\\"test\\\": \\\"vitest run\\\",\\n    \\\"e2e\\\": \\\"node test/e2e.mjs\\\"\\n  },\\n  \\\"devDependencies\\\": {\\n    \\\"@deepseek-ai/dsh\\\": \\\"^0.1.0-rc.6\\\",\\n    \\\"@types/node\\\": \\\"^22.0.0\\\",\\n    \\\"typescript\\\": \\\"^5.6.0\\\",\\n    \\\"vitest\\\": \\\"^2.1.0\\\"\\n  },\\n  \\\"license\\\": \\\"MIT\\\",\\n  \\\"description\\\": \\\"dsh-overdrive: turn DeepSeek Harness into a multi-platform chat agent you can see thinking\\\",\\n  \\\"repository\\\": {\\n    \\\"type\\\": \\\"git\\\",\\n    \\\"url\\\": \\\"https://github.com/temotee2103/dsh-overdrive.git\\\"\\n  },\\n  \\\"publishConfig\\\": {\\n    \\\"access\\\": \\\"public\\\"\\n  }\\n}\\n\"\n    },\n    {\n      \"path\": \"packages/gateway-core/cordis.patch.yml\",\n      \"content\": \"# dsh-overdrive gateway-core — DSH 侧桥接插件（bundle patch 层）\\n#\\n# 未配置 token 时插件以禁用态加载并打印告警，不会阻塞 dsh 启动。\\n# 配置方式（任选其一，然后重启 dsh）：\\n#   1) 环境变量：DSH_OVERDRIVE_TOKEN=<token>（与外部 gateway 进程共用同一 token）\\n#   2) 在本 profile 的 cordis.patch.yml 增加覆盖：\\n#        - update:\\n#            - id: overdrive-gateway-core\\n#              config:\\n#                token: <token>\\n- insert:\\n    - id: overdrive-gateway-core\\n      name: '@dsh-overdrive/gateway-core'\\n      config:\\n        token: !!js process.env.DSH_OVERDRIVE_TOKEN\\n        port: 3192\\n        sessionPrefix: dsh\\n        approvalTimeoutMs: 120000\\n\"\n    },\n    {\n      \"path\": \"packages/gateway-core/src/index.ts\",\n      \"content\": \"import { Context } from '@deepseek-ai/cordis';\\nimport Schema from '@deepseek-ai/schemastery';\\nimport { settingsNamespace } from '@deepseek-ai/dsh-settings';\\nimport { ProtocolServer, type ProtocolHandlers } from '@dsh-overdrive/sdk';\\nimport { DshBridge } from './bridge.js';\\nimport { createDshRuntime } from './dsh-runtime.js';\\nimport { toDshSessionId } from './keys.js';\\nimport { createNativeBridge } from './native.js';\\nimport { describeRemindDelay, parseRemindCommand } from './commands.js';\\nimport {\\n  TelegramNativeDriver,\\n  telegramCommand,\\n  telegramHelpText,\\n} from './drivers/telegram.js';\\n\\nexport const name = 'dsh-overdrive-gateway-core';\\n\\n/** 依赖注入：agents 是桥接的硬依赖；subagents 按需探测（不 inject，避免无 provider 的部署加载失败）。 */\\nexport const inject = ['agents'];\\n\\nexport interface GatewayCoreConfig {\\n  /** 旧外部 gateway 模式共享 token（DSH_OVERDRIVE_TOKEN）。 */\\n  token?: string;\\n  port?: number;\\n  sessionPrefix?: string;\\n  cwd?: string;\\n  model?: { provider?: string; model?: string };\\n  approvalTimeoutMs?: number;\\n  /** 进程内原生模式：Telegram bot token（缺省回落 DSH_TELEGRAM_TOKEN）。 */\\n  telegramToken?: string;\\n  telegramAllowedUserIds?: number[];\\n  telegramAllowAllUsers?: boolean;\\n}\\n\\n/** 配置 schema（对齐 apply 默认值；供 DSH 设置面/校验使用）。 */\\nexport const Config: Schema<GatewayCoreConfig> = Schema.object({\\n  token: Schema.string().default(''),\\n  port: Schema.number().default(3192),\\n  sessionPrefix: Schema.string().default('dsh'),\\n  cwd: Schema.string().default(''),\\n  model: Schema.object({\\n    provider: Schema.string().default(''),\\n    model: Schema.string().default(''),\\n  }).default({ provider: '', model: '' }),\\n  approvalTimeoutMs: Schema.number().default(120000),\\n  telegramToken: Schema.string().default(''),\\n  telegramAllowedUserIds: Schema.array(Schema.number()).default([]),\\n  telegramAllowAllUsers: Schema.boolean().default(false),\\n});\\n\\n/** DSH 设置页命名空间（小写 kebab；设置 → Plugins 区按此显示）。 */\\nexport const OVERDRIVE_SETTINGS_NAMESPACE = 'overdrive';\\n\\n/** 设置页表单 schema：非技术用户在此配置（保存后需重启生效）。 */\\nexport const OverdriveUiSettingsSchema: Schema<{\\n  telegramToken: string;\\n  telegramAllowedUserIds: number[];\\n  telegramAllowAllUsers: boolean;\\n  sessionPrefix: string;\\n  approvalTimeoutMs: number;\\n}> = Schema.object({\\n  telegramToken: Schema.string().default(''),\\n  telegramAllowedUserIds: Schema.array(Schema.number()).default([]),\\n  telegramAllowAllUsers: Schema.boolean().default(false),\\n  sessionPrefix: Schema.string().default('dsh'),\\n  approvalTimeoutMs: Schema.number().default(120000),\\n});\\n\\n/** 设置页用户值的外形（读写都在 DSH 设置服务）。 */\\nexport interface OverdriveUiSettings {\\n  telegramToken?: string;\\n  telegramAllowedUserIds?: number[];\\n  telegramAllowAllUsers?: boolean;\\n  sessionPrefix?: string;\\n  approvalTimeoutMs?: number;\\n}\\n\\n/** 纯函数：telegram 启动参数解析链 = 设置页(UI) > patch config > 环境变量。 */\\nexport function resolveTelegramOptions(opts: {\\n  ui?: Partial<OverdriveUiSettings>;\\n  config?: GatewayCoreConfig;\\n  env?: NodeJS.ProcessEnv;\\n}): { token: string; allowedUserIds?: number[]; allowAllUsers?: boolean } | undefined {\\n  const { ui, config, env } = opts;\\n  const token = ui?.telegramToken?.trim() || config?.telegramToken?.trim() || env?.DSH_TELEGRAM_TOKEN?.trim() || undefined;\\n  if (!token) return undefined;\\n  return {\\n    token,\\n    allowedUserIds: ui?.telegramAllowedUserIds?.length\\n      ? ui.telegramAllowedUserIds\\n      : config?.telegramAllowedUserIds,\\n    allowAllUsers: ui?.telegramAllowAllUsers ?? config?.telegramAllowAllUsers,\\n  };\\n}\\n\\nexport interface GatewayCoreHandle {\\n  server?: ProtocolServer;\\n  ready?: Promise<{ port: number }>;\\n  bridge?: DshBridge;\\n  /** 已启动的进程内原生平台（如 ['telegram']）。 */\\n  native: string[];\\n  /** 是否成功注册 DSH 设置页命名空间。 */\\n  settingsRegistered?: boolean;\\n  disabled?: true;\\n}\\n\\ninterface TelegramOverrides {\\n  token: string;\\n  allowedUserIds?: number[];\\n  allowAllUsers?: boolean;\\n}\\n\\n/**\\n * DSH 插件入口。\\n *\\n * 1) 进程内原生（推荐）：telegram token 就绪即在本进程内驱动 ctx.agents 会话。\\n *    token 来源链：DSH 设置页(overdrive) > patch config > DSH_TELEGRAM_TOKEN。\\n * 2) 旧模式（legacy）：DSH_OVERDRIVE_TOKEN + 外部 gateway 协议服务端。\\n *\\n * 任意缺失都不抛异常：禁用态加载 + 告警，绝不影响 profile 启动。\\n */\\nexport function apply(ctx: Context, rawConfig: GatewayCoreConfig = {}): GatewayCoreHandle {\\n  const cwd = rawConfig.cwd;\\n  const sessionPrefix = rawConfig.sessionPrefix ?? 'dsh';\\n  const stopFns: Array<() => void> = [];\\n  const native: string[] = [];\\n  const reminderTimers = new Set<ReturnType<typeof setTimeout>>();\\n\\n  // —— 注册 DSH 设置页命名空间（有 settings 服务才注册；失败仅告警）——\\n  let settingsRegistered = false;\\n  let uiSettings: Partial<OverdriveUiSettings> | undefined;\\n  try {\\n    const get = (ctx as unknown as { get?: (key: string) => unknown }).get?.bind(ctx);\\n    const settings = get?.('settings') as\\n      | { register?: (ns: unknown, schema: unknown, opts?: unknown) => { get?: () => Partial<OverdriveUiSettings> } }\\n      | undefined;\\n    if (settings?.register) {\\n      const scope = settings.register(settingsNamespace(OVERDRIVE_SETTINGS_NAMESPACE), OverdriveUiSettingsSchema, {\\n        applies: 'restart',\\n      });\\n      uiSettings = scope.get?.();\\n      settingsRegistered = true;\\n      console.log('[dsh-overdrive-gateway-core] 已注册设置项：DSH 设置 → Plugins → overdrive（保存后重启生效）');\\n    }\\n  } catch (error) {\\n    console.warn(\\n      `[dsh-overdrive-gateway-core] 设置项注册跳过：${error instanceof Error ? error.message : String(error)}`,\\n    );\\n  }\\n\\n  const telegram = resolveTelegramOptions({ ui: uiSettings, config: rawConfig, env: process.env });\\n  if (telegram) {\\n    startNativeTelegram(ctx, rawConfig, {\\n      telegram,\\n      sessionPrefix,\\n      cwd,\\n      reminderTimers,\\n      onStart: (p) => {\\n        native.push(p);\\n        console.log('[dsh-overdrive-gateway-core] telegram 原生桥接已启动（进程内，无外部 gateway）');\\n      },\\n      onStop: (stop) => stopFns.push(stop),\\n    });\\n  }\\n\\n  // —— 旧模式：外部 gateway 的协议服务端（仅当显式配置 token）——\\n  const token = rawConfig.token ?? process.env.DSH_OVERDRIVE_TOKEN;\\n  let server: ProtocolServer | undefined;\\n  let ready: Promise<{ port: number }> | undefined;\\n  let bridge: DshBridge | undefined;\\n  if (token) {\\n    const port = rawConfig.port ?? 3192;\\n    const approvalTimeoutMs = rawConfig.approvalTimeoutMs ?? 120_000;\\n    const handlers = {} as ProtocolHandlers;\\n    server = new ProtocolServer({ token, handlers, version: '0.1.0' });\\n    const runtime = createDshRuntime(ctx, { cwd, sessionPrefix, model: rawConfig.model });\\n    bridge = new DshBridge(server, runtime, { approvalTimeoutMs, cwd });\\n    Object.assign(handlers, bridge.handlers());\\n    bridge.start();\\n    ready = server.listen(port).then((p) => ({ port: p }));\\n    stopFns.push(() => {\\n      bridge?.dispose();\\n      void server?.close();\\n    });\\n    console.log(`[dsh-overdrive-gateway-core] loaded, protocol server on 127.0.0.1:${port} (token: ***)`);\\n  }\\n\\n  if (native.length === 0 && !token) {\\n    console.warn(\\n      '[dsh-overdrive-gateway-core] 未配置任何桥接（插件保持加载，不影响 dsh 其它功能）。\\\\n' +\\n        '  配置方式：在 DSH 设置 → Plugins → overdrive 填入 Telegram Bot Token（最省心）；\\\\n' +\\n        '  或设置环境变量 DSH_TELEGRAM_TOKEN=<bot token> 后重启。\\\\n' +\\n        '  旧外部 gateway 模式：DSH_OVERDRIVE_TOKEN=<token>。',\\n    );\\n    return { native, settingsRegistered, disabled: true as const };\\n  }\\n\\n  if (stopFns.length > 0) {\\n    ctx.effect(() => () => {\\n      for (const stop of stopFns) stop();\\n    });\\n  }\\n\\n  return { server, ready, bridge, native, settingsRegistered };\\n}\\n\\n/** 启动进程内原生 telegram 桥接（含 /remind /trace /help /new /clear 与审批回投）。 */\\nfunction startNativeTelegram(\\n  ctx: Context,\\n  rawConfig: GatewayCoreConfig,\\n  opts: {\\n    telegram: TelegramOverrides;\\n    sessionPrefix: string;\\n    cwd?: string;\\n    reminderTimers: Set<ReturnType<typeof setTimeout>>;\\n    onStart: (platform: string) => void;\\n    onStop: (stop: () => void) => void;\\n  },\\n): void {\\n  try {\\n    const driver = new TelegramNativeDriver({\\n      token: opts.telegram.token,\\n      allowedUserIds: opts.telegram.allowedUserIds,\\n      allowAllUsers: opts.telegram.allowAllUsers,\\n    });\\n    const bridge = createNativeBridge(ctx, {\\n      driver,\\n      cwd: opts.cwd,\\n      sessionPrefix: opts.sessionPrefix,\\n      model: rawConfig.model,\\n      approvalTimeoutMs: rawConfig.approvalTimeoutMs,\\n    });\\n    void driver\\n      .start(async (m) => {\\n        const remind = parseRemindCommand(m.text);\\n        if (remind) {\\n          const timer = setTimeout(() => {\\n            opts.reminderTimers.delete(timer);\\n            void driver.send(\\n              { channel: m.channel, user: m.user },\\n              { kind: 'complete', text: `⏰ 提醒：${remind.prompt}` },\\n            );\\n          }, remind.delayMs);\\n          opts.reminderTimers.add(timer);\\n          void driver.send(\\n            { channel: m.channel, user: m.user },\\n            { kind: 'complete', text: `已设置提醒（${describeRemindDelay(remind.delayMs)} 后）：${remind.prompt}` },\\n          );\\n          return;\\n        }\\n        if (m.text.trim() === '/trace') {\\n          const steps = bridge.trajectoryOf({ channel: m.channel, user: m.user });\\n          const body = steps.length > 0\\n            ? `🧭 最近轨迹：\\\\n${steps.map((s) => `  · ${s}`).join('\\\\n')}`\\n            : '（该会话暂无工具轨迹）';\\n          void driver.send({ channel: m.channel, user: m.user }, { kind: 'complete', text: body });\\n          return;\\n        }\\n        const cmd = telegramCommand(m.text);\\n        if (cmd === '/help') {\\n          void driver.send({ channel: m.channel, user: m.user }, { kind: 'complete', text: telegramHelpText });\\n          return;\\n        }\\n        if (cmd === '/new' || cmd === '/clear') {\\n          await bridge.runtime.destroyAgent?.(\\n            toDshSessionId(driver.platform, m.channel, m.user, opts.sessionPrefix),\\n          );\\n          void driver.send(\\n            { channel: m.channel, user: m.user },\\n            { kind: 'complete', text: cmd === '/new' ? '🆕 已开启新会话' : '🧹 已重置当前会话' },\\n          );\\n          return;\\n        }\\n        await bridge.handleUserMessage({ channel: m.channel, user: m.user }, m.text, m.media);\\n      })\\n      .catch((error) => {\\n        console.warn(\\n          `[dsh-overdrive-gateway-core] telegram 原生启动失败（token 无效？）：${error instanceof Error ? error.message : String(error)}`,\\n        );\\n      });\\n    opts.onStop(() => {\\n      driver.stop();\\n      for (const t of opts.reminderTimers) clearTimeout(t);\\n      opts.reminderTimers.clear();\\n    });\\n    opts.onStart('telegram');\\n  } catch (error) {\\n    console.warn(\\n      `[dsh-overdrive-gateway-core] telegram 原生初始化失败：${error instanceof Error ? error.message : String(error)}`,\\n    );\\n  }\\n}\\n\"\n    },\n    {\n      \"path\": \"packages/gateway-core/src/bridge.ts\",\n      \"content\": \"import {\\n  ProtocolServer,\\n  parseSessionKey,\\n  sessionKey,\\n  type ProtocolHandlers,\\n  type ServerEvent,\\n} from '@dsh-overdrive/sdk';\\nimport type { ApprovalOutcome, ApprovalRequestLike, DshRuntime } from './dsh-runtime.js';\\nimport { cronMatches, nextRunTime, parseCron, type CronSchedule } from './cron.js';\\nimport { deriveProtocolEvents } from './derive.js';\\nimport { fromDshSessionId, toDshSessionId } from './keys.js';\\nimport { findNewMediaFiles, mediaKindForName } from './autosend.js';\\nimport { readFileSync } from 'node:fs';\\n\\nexport interface BridgeOptions {\\n  /** 审批超时（毫秒），超时自动拒绝。 */\\n  approvalTimeoutMs?: number;\\n  /** cron 调度循环间隔（毫秒），默认 30s；测试可注入缩短。 */\\n  cronLoopIntervalMs?: number;\\n  /** agent 工作目录（自动发送扫描的目录），默认 process.cwd()。 */\\n  cwd?: string;\\n  /** 自动发送单文件大小上限（字节），默认 4MB；超限跳过。 */\\n  autosendMaxBytes?: number;\\n}\\n\\ninterface PendingApproval {\\n  sessionId: string;\\n  resolve: (outcome: ApprovalOutcome) => void;\\n  timeout: NodeJS.Timeout;\\n}\\n\\n/** 一条已注册的 cron 任务。id 为唯一键；sessionId 存协议会话键（platform:channel:user）。 */\\ninterface CronJob {\\n  id: string;\\n  sessionId: string;\\n  schedule: string;\\n  cron: CronSchedule;\\n  prompt: string;\\n  /** 一次性任务（/remind）：触发一次后自动删除。 */\\n  once?: boolean;\\n  /** IANA 时区（如 Asia/Shanghai）；缺省用宿主本地时区。 */\\n  timeZone?: string;\\n  /** 上次触发的分钟桶（ms），防止同一分钟重复触发。 */\\n  lastFiredAtMs: number;\\n}\\n\\nconst CRON_LOOP_INTERVAL_MS = 30_000;\\n\\n/**\\n * 协议层与 DSH 之间的桥：会话 upsert/注入、事件转发（含轨迹派生）、\\n * 审批应答（answerer，M0 报告 D5：网关侧自建应答通道）、子任务委托。\\n */\\nexport class DshBridge {\\n  private readonly pendings = new Map<string, PendingApproval>();\\n  private readonly cronJobs = new Map<string, CronJob>();\\n  private readonly approvalTimeoutMs: number;\\n  private readonly cronLoopIntervalMs: number;\\n  private readonly autosendCwd: string;\\n  private readonly autosendMaxBytes: number;\\n  /** 每个会话已自动发送过的文件名（跨 turn 去重，上限 200）。 */\\n  private readonly seenFiles = new Map<string, Set<string>>();\\n  private cronTimer?: NodeJS.Timeout;\\n\\n  constructor(\\n    private readonly server: ProtocolServer,\\n    private readonly runtime: DshRuntime,\\n    opts: BridgeOptions = {},\\n  ) {\\n    this.approvalTimeoutMs = opts.approvalTimeoutMs ?? 120_000;\\n    this.cronLoopIntervalMs = opts.cronLoopIntervalMs ?? CRON_LOOP_INTERVAL_MS;\\n    this.autosendCwd = opts.cwd ?? process.cwd();\\n    this.autosendMaxBytes = opts.autosendMaxBytes ?? 4 * 1024 * 1024;\\n  }\\n\\n  /** 订阅 DSH 事件与审批 waterfall，并启动 cron 调度循环。 */\\n  start(): void {\\n    this.runtime.onSessionEvent((sessionId, event) => {\\n      // DSH 事件 sessionId 带 `dsh:` 前缀（DSH 侧会话 id）；协议事件必须用协议键\\n      // `platform:channel:user`，否则 gateway 无法映射回聊天（真机验证发现的 bug）。\\n      const protocolSessionId = this.toProtocolSessionId(sessionId);\\n      for (const ev of deriveProtocolEvents(protocolSessionId, event)) this.server.emit(ev);\\n      // 自动发送：turn 结束后扫描 agent 工作目录里新产生的媒体文件，经协议事件发回聊天\\n      if (event.type === 'turn/end') this.scanAndEmitAutosend(protocolSessionId);\\n    });\\n    this.runtime.onApprovalRequest((req, next) => this.answerApproval(req, next));\\n    this.startCronLoop();\\n  }\\n\\n  /** 扫描工作目录：未被 seen 记录的媒体文件 → 读字节 → 发 file.created（base64）。 */\\n  private scanAndEmitAutosend(protocolSessionId: string): void {\\n    const seen = this.seenFiles.get(protocolSessionId) ?? new Set<string>();\\n    try {\\n      for (const found of findNewMediaFiles(this.autosendCwd, seen)) {\\n        if (found.bytes > this.autosendMaxBytes) {\\n          console.warn(`[gateway-core] 自动发送跳过超大文件 ${found.name}（${found.bytes} 字节 > ${this.autosendMaxBytes}）`);\\n          seen.add(found.name);\\n          continue;\\n        }\\n        try {\\n          const data = readFileSync(found.path).toString('base64');\\n          this.server.emit({\\n            type: 'file.created',\\n            sessionId: protocolSessionId,\\n            ts: Date.now(),\\n            name: found.name,\\n            kind: found.kind,\\n            data,\\n          });\\n          console.log(`[gateway-core] 自动发送: ${found.name} → ${protocolSessionId}`);\\n        } catch (error) {\\n          console.warn(`[gateway-core] 自动发送读取失败 ${found.name}: ${error instanceof Error ? error.message : String(error)}`);\\n        }\\n        seen.add(found.name);\\n      }\\n      if (seen.size > 200) {\\n        // 防无限增长：只保留最近 200 个文件名\\n        this.seenFiles.set(protocolSessionId, new Set([...seen].slice(-200)));\\n      } else {\\n        this.seenFiles.set(protocolSessionId, seen);\\n      }\\n    } catch {\\n      /* 扫描失败不影响主流程 */\\n    }\\n  }\\n\\n  /** DSH 会话 id（dsh:platform:channel:user）→ 协议会话键（platform:channel:user）。 */\\n  private toProtocolSessionId(dshSessionId: string): string {\\n    try {\\n      const { platform, channel, user } = fromDshSessionId(dshSessionId);\\n      return sessionKey(platform, channel, user);\\n    } catch {\\n      return dshSessionId; // 非本网关前缀（如 mock）原样透传\\n    }\\n  }\\n\\n  /** 释放定时器资源（ctx.effect / server 关闭时调用）。 */\\n  dispose(): void {\\n    if (this.cronTimer) {\\n      clearInterval(this.cronTimer);\\n      this.cronTimer = undefined;\\n    }\\n  }\\n\\n  /** 每 30s 检查 cronJobs：命中且分钟未触发过 → 空闲唤醒 agent 发 followup。 */\\n  private startCronLoop(): void {\\n    if (this.cronTimer) return;\\n    const timer = setInterval(() => void this.checkCronJobs(), this.cronLoopIntervalMs);\\n    timer.unref?.(); // 不阻塞进程退出\\n    this.cronTimer = timer;\\n  }\\n\\n  private async checkCronJobs(): Promise<void> {\\n    const now = new Date();\\n    const bucket = new Date(now);\\n    bucket.setSeconds(0, 0);\\n    const bucketMs = bucket.getTime();\\n\\n    for (const job of this.cronJobs.values()) {\\n      if (job.lastFiredAtMs === bucketMs) continue; // 本分钟已触发\\n      if (!cronMatches(job.cron, now, job.timeZone)) continue;\\n      job.lastFiredAtMs = bucketMs;\\n      try {\\n        const { platform, channel, user } = parseSessionKey(job.sessionId);\\n        const agent = await this.runtime.ensureAgent(toDshSessionId(platform, channel, user));\\n        agent.followup(await this.runtime.buildUserMessage(job.prompt));\\n        console.log(`[dsh-overdrive-gateway-core] cron 触发: ${job.schedule} → ${job.sessionId}（${job.prompt}）`);\\n        if (job.once) {\\n          this.cronJobs.delete(job.id); // 一次性任务（/remind）触发后移除\\n          console.log(`[dsh-overdrive-gateway-core] 一次性任务 ${job.id} 已触发并移除`);\\n        }\\n      } catch (error) {\\n        console.warn(`[dsh-overdrive-gateway-core] cron 触发失败（${job.sessionId}）: ${error instanceof Error ? error.message : String(error)}`);\\n      }\\n    }\\n  }\\n\\n  handlers(): ProtocolHandlers {\\n    return {\\n      upsertSession: async ({ platform, channel, user }) => {\\n        await this.runtime.ensureAgent(toDshSessionId(platform, channel, user));\\n        return { sessionId: sessionKey(platform, channel, user) };\\n      },\\n      sendMessage: async (protocolSessionId, req) => {\\n        const { platform, channel, user } = parseSessionKey(protocolSessionId);\\n        const agent = await this.runtime.ensureAgent(toDshSessionId(platform, channel, user));\\n        agent.followup(await this.runtime.buildUserMessage(req.text, req.media));\\n        return { runId: `${Date.now()}` };\\n      },\\n      resolveApproval: async (reqId, decision) => {\\n        const pending = this.pendings.get(reqId);\\n        if (!pending) return { ok: false };\\n        clearTimeout(pending.timeout);\\n        this.pendings.delete(reqId);\\n        pending.resolve(decision === 'approve' ? 'allowed-once' : 'rejected');\\n        return { ok: true };\\n      },\\n      createTask: async (req) => {\\n        if (req.kind === 'cron') {\\n          if (!req.schedule) throw new Error('cron 任务需要 schedule（5 字段：分 时 日 月 周）');\\n          const cron = parseCron(req.schedule); // 非法表达式直接抛错，注册失败\\n          // 用唯一 id 作键（曾用 prompt 作键：相同 prompt 的定时任务会互相覆盖）\\n          const taskId = `cron-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;\\n          this.cronJobs.set(taskId, {\\n            id: taskId,\\n            sessionId: req.sessionId,\\n            schedule: req.schedule,\\n            cron,\\n            prompt: req.prompt,\\n            once: req.once ?? false,\\n            timeZone: req.timeZone,\\n            lastFiredAtMs: -1,\\n          });\\n          return { taskId };\\n        }\\n        const result = await this.runtime.spawnSubagent({\\n          label: req.prompt.slice(0, 40),\\n          prompt: req.prompt,\\n        });\\n        return { taskId: result.taskId };\\n      },\\n      listTasks: async () => {\\n        const now = new Date();\\n        const tasks = [...this.cronJobs.values()].map((job) => ({\\n          id: job.id,\\n          schedule: job.schedule,\\n          prompt: job.prompt,\\n          sessionId: job.sessionId,\\n          once: job.once ?? false,\\n          timeZone: job.timeZone,\\n          nextRunAt: (() => {\\n            try {\\n              return nextRunTime(job.cron, now, job.timeZone).toISOString();\\n            } catch {\\n              return null; // 一年内无下次触发（极端 schedule）\\n            }\\n          })(),\\n        }));\\n        return { tasks };\\n      },\\n      removeTask: async (taskId) => {\\n        return { ok: this.cronJobs.delete(taskId) };\\n      },\\n      resetSession: async (sessionId) => {\\n        const { platform, channel, user } = parseSessionKey(sessionId);\\n        await this.runtime.destroyAgent?.(toDshSessionId(platform, channel, user));\\n        return { ok: true };\\n      },\\n    };\\n  }\\n\\n  private answerApproval(\\n    req: ApprovalRequestLike,\\n    _next: () => Promise<ApprovalOutcome>,\\n  ): Promise<ApprovalOutcome> {\\n    const dshSessionId = req.agent.session.header.id;\\n    const sessionId = this.toProtocolSessionId(dshSessionId);\\n    const reqId = `approval-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;\\n\\n    return new Promise<ApprovalOutcome>((resolve) => {\\n      const pending: PendingApproval = {\\n        sessionId,\\n        resolve,\\n        timeout: setTimeout(() => {\\n          this.pendings.delete(reqId);\\n          resolve('rejected');\\n        }, this.approvalTimeoutMs),\\n      };\\n      pending.timeout.unref?.();\\n      this.pendings.set(reqId, pending);\\n\\n      this.server.emit({\\n        type: 'approval.request',\\n        sessionId,\\n        ts: Date.now(),\\n        reqId,\\n        summary: `工具 ${req.toolName}${req.reason ? `：${req.reason}` : ''}`,\\n        timeoutMs: this.approvalTimeoutMs,\\n      });\\n\\n      req.signal?.addEventListener('abort', () => {\\n        const current = this.pendings.get(reqId);\\n        if (current !== pending) return;\\n        clearTimeout(pending.timeout);\\n        this.pendings.delete(reqId);\\n        resolve('cancelled');\\n      }, { once: true });\\n    });\\n  }\\n}\\n\\n// 让 ServerEvent 的联合类型在编译期被引用，避免未使用告警（审批事件经 server.emit 发送）。\\nexport type { ServerEvent };\\n\"\n    }\n  ],\n  \"inventory\": {\n    \"schema_version\": 1,\n    \"revision\": \"b551e3d1f91230108901aa644ae1960156a9712f\",\n    \"component\": \"packages/gateway-core\",\n    \"coverage\": \"git tracked files at exact commit; component scope only\",\n    \"omitted_non_regular\": [],\n    \"tools\": {\n      \"loc\": {\n        \"name\": \"sloc\",\n        \"version\": \"0.3.2\",\n        \"command\": \"node node_modules/sloc/bin/sloc --format json --details <selected-files-directory>\"\n      },\n      \"parser\": {\n        \"name\": \"typescript\",\n        \"version\": \"5.9.3\"\n      }\n    },\n    \"content_digest\": \"52827d099d599ee2dd53aa85b19099d29eceafb77e80552f38fc8a3be8bd549b\",\n    \"groups\": [\n      {\n        \"extension\": \".ts\",\n        \"role\": \"source\",\n        \"files\": 11,\n        \"lines\": 1616,\n        \"code\": 1330,\n        \"comments\": 178,\n        \"blank\": 127\n      },\n      {\n        \"extension\": \".ts\",\n        \"role\": \"test\",\n        \"files\": 10,\n        \"lines\": 1290,\n        \"code\": 1139,\n        \"comments\": 54,\n        \"blank\": 128\n      }\n    ],\n    \"excluded\": [],\n    \"skills\": {\n      \"entry_candidates\": [],\n      \"non_example_candidates\": 0,\n      \"status\": \"ownership_and_runtime_registration_require_review\"\n    },\n    \"capabilities\": {\n      \"agents\": [],\n      \"tools\": [],\n      \"commands\": [],\n      \"events\": [\n        {\n          \"path\": \"packages/gateway-core/src/dsh-runtime.ts\",\n          \"line\": 225,\n          \"api\": \"ctx.on\",\n          \"name\": \"session/event\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"packages/gateway-core/src/dsh-runtime.ts\",\n          \"line\": 236,\n          \"api\": \"ctx.on\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        }\n      ],\n      \"timers\": [\n        {\n          \"path\": \"packages/gateway-core/src/bridge.ts\",\n          \"line\": 147,\n          \"api\": \"setInterval\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"packages/gateway-core/src/bridge.ts\",\n          \"line\": 263,\n          \"api\": \"setTimeout\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"packages/gateway-core/src/drivers/telegram.ts\",\n          \"line\": 120,\n          \"api\": \"setTimeout\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"packages/gateway-core/src/dsh-runtime.ts\",\n          \"line\": 146,\n          \"api\": \"setTimeout\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"packages/gateway-core/src/index.ts\",\n          \"line\": 237,\n          \"api\": \"setTimeout\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"packages/gateway-core/src/native.ts\",\n          \"line\": 169,\n          \"api\": \"setTimeout\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"packages/gateway-core/test/bridge.test.ts\",\n          \"line\": 223,\n          \"api\": \"setTimeout\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"test\"\n        },\n        {\n          \"path\": \"packages/gateway-core/test/bridge.test.ts\",\n          \"line\": 248,\n          \"api\": \"setTimeout\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"test\"\n        },\n        {\n          \"path\": \"packages/gateway-core/test/bridge.test.ts\",\n          \"line\": 256,\n          \"api\": \"setTimeout\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"test\"\n        },\n        {\n          \"path\": \"packages/gateway-core/test/drivers.telegram.test.ts\",\n          \"line\": 38,\n          \"api\": \"setTimeout\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"test\"\n        },\n        {\n          \"path\": \"packages/gateway-core/test/native.test.ts\",\n          \"line\": 193,\n          \"api\": \"setTimeout\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"test\"\n        },\n        {\n          \"path\": \"packages/gateway-core/test/native.test.ts\",\n          \"line\": 209,\n          \"api\": \"setTimeout\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"test\"\n        }\n      ],\n      \"ui\": []\n    },\n    \"capability_summary\": {\n      \"agents\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"tools\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"commands\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"events\": {\n        \"literal_names\": [\n          \"session/event\"\n        ],\n        \"unresolved_sites\": 1,\n        \"literal_count\": 1,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"timers\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 6,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"ui\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      }\n    },\n    \"parse_errors\": [],\n    \"limitations\": [\n      \"LOC uses pinned sloc total; comment and source counts can overlap. Files use visible synthetic staging names because sloc ignores dot-prefixed paths; Markdown is staged as HTML for total lines only, and cjs/mts/cts are staged as js/ts because CLI aliases are ineffective.\",\n      \"Markdown words: one Han character or one contiguous non-Han letter/number word; markup and fenced code included.\",\n      \"Generated/vendor exclusions are heuristics; manually identify copied or bundled third-party code.\",\n      \"Agent counts are preset-definition candidates, not AGENTS.md, prompt roles, spawned instances or runtime availability.\",\n      \"Zero static candidates means not detected, not confirmed absent. YAML/JSON preset composition, aliases, dynamic factories and external providers need manual review.\"\n    ]\n  }\n}\n",
+            "sha256": "88d04fceb0043cda9565745fe85eefa0d6e1efbe574ff89f5cfe845702a7ab1e"
+        }
+    },
+    "unavailable_artifacts": []
+}

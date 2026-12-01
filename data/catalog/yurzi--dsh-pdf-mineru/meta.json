@@ -1,0 +1,50 @@
+{
+    "repository": "Yurzi/dsh-pdf-mineru",
+    "repository_id": 1344578303,
+    "captured_at": "2026-12-01T06:13:18.235Z",
+    "window_start": "2026-11-01T06:13:18.235Z",
+    "stars": 29,
+    "pushed_at": "2026-11-30T07:02:33Z",
+    "issues": {
+        "open": 0,
+        "closed": null,
+        "created_30d": 2,
+        "closed_30d": 2,
+        "updated_30d": 2
+    },
+    "errors": [
+        {
+            "target": "closed",
+            "message": "GitHub request failed for search/issues?q=repo%3AYurzi%2Fdsh-pdf-mineru%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 4772:3F88C:1A12FC4:513486B:6B0E6658 and timestamp 2026-12-01 06:16:57 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-11-30T14:30:35.446Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "3d94713b8e41608bd04007420f153f9755f027cb",
+        "blob_sha": "60d1d319d971bb528b329344717a4f6b60fd02bd",
+        "errors_blob_sha": "ffc6aa5e70890d47183518d9bdbc548bad22611f",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-pdf-mineru",
+        "captured_at": "2026-11-28T17:36:20.592Z",
+        "window_start": "2026-10-29",
+        "window_end": "2026-11-27",
+        "downloads_30d": 18614,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-29:2026-11-27/dsh-pdf-mineru",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-08-24T08:13:34.264Z",
+            "captured_at": "2026-11-28T17:36:20.592Z",
+            "source_url": "https://registry.npmjs.org/dsh-pdf-mineru",
+            "error": null,
+            "latest_version": "0.2.5",
+            "latest_published_at": "2026-11-28T09:12:26.869Z",
+            "latest_error": null
+        }
+    }
+}

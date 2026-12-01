@@ -1,49 +1,34 @@
 {
     "repository": "zhu1090093659/dsh-web",
     "repository_id": 1331636953,
-    "captured_at": "2026-11-17T02:10:05.734Z",
-    "window_start": "2026-10-18T02:10:05.734Z",
-    "stars": 10442,
-    "pushed_at": "2026-11-16T16:21:27Z",
+    "captured_at": "2026-12-01T06:13:18.235Z",
+    "window_start": "2026-11-01T06:13:18.235Z",
+    "stars": 10695,
+    "pushed_at": "2026-12-01T05:11:40Z",
     "issues": {
-        "open": 3,
-        "closed": 1324,
-        "created_30d": 155,
-        "closed_30d": 152,
-        "updated_30d": null
+        "open": 0,
+        "closed": 1363,
+        "created_30d": 105,
+        "closed_30d": 107,
+        "updated_30d": 108
     },
-    "errors": [
-        {
-            "target": "updated_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3Azhu1090093659%2Fdsh-web%20is%3Aissue%20updated%3A2026-10-18T02%3A10%3A05.734Z..2026-11-17T02%3A10%3A05.734Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 1CDC:C5C9:86F29:9036F:6AFBB8CF and timestamp 2026-11-17 02:15:44 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        }
-    ],
+    "errors": [],
     "archived": false,
-    "git_cache": {
-        "captured_at": "2026-11-16T07:19:34.507Z",
-        "source_repository": "thundax-lyp/dsh-plugin-meta",
-        "path": "data/GIT-META.jsonl",
-        "errors_path": "data/GIT-ERRORS.jsonl",
-        "commit_sha": "572161efeb99239b86daa40647f37a484fe2b337",
-        "blob_sha": "99727b798b036a8e717c9eda7b31946fd2982eb2",
-        "errors_blob_sha": "56053fd596203e574b298c609c88f9cff4840f40",
-        "latest_error": null
-    },
     "npm": {
         "package_name": "@linxin666/dsh-client-ui-task-board",
-        "captured_at": "2026-11-14T01:28:07.895Z",
-        "window_start": "2026-10-15",
-        "window_end": "2026-11-13",
-        "downloads_30d": 125421,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-15:2026-11-13/%40linxin666%2Fdsh-client-ui-task-board",
+        "captured_at": "2026-11-30T00:22:11.941Z",
+        "window_start": "2026-10-31",
+        "window_end": "2026-11-29",
+        "downloads_30d": 98825,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-31:2026-11-29/%40linxin666%2Fdsh-client-ui-task-board",
         "error": null,
         "publication": {
             "first_published_at": "2026-08-13T15:05:56.624Z",
-            "captured_at": "2026-11-14T01:28:07.895Z",
+            "captured_at": "2026-11-30T00:22:11.941Z",
             "source_url": "https://registry.npmjs.org/%40linxin666%2Fdsh-client-ui-task-board",
             "error": null,
-            "latest_version": "0.4.18",
-            "latest_published_at": "2026-11-12T15:23:56.874Z",
+            "latest_version": "0.4.22",
+            "latest_published_at": "2026-11-24T09:18:49.030Z",
             "latest_error": null
         }
     }

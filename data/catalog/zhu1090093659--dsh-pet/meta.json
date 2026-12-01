@@ -1,34 +1,34 @@
 {
     "repository": "zhu1090093659/dsh-pet",
     "repository_id": 1383592161,
-    "captured_at": "2026-11-17T02:10:05.734Z",
-    "window_start": "2026-10-18T02:10:05.734Z",
-    "stars": 71,
-    "pushed_at": "2026-11-16T13:56:47Z",
+    "captured_at": "2026-12-01T06:13:18.235Z",
+    "window_start": "2026-11-01T06:13:18.235Z",
+    "stars": 77,
+    "pushed_at": "2026-11-29T01:08:30Z",
     "issues": {
         "open": 0,
         "closed": 6,
-        "created_30d": 2,
-        "closed_30d": 2,
-        "updated_30d": 2
+        "created_30d": 1,
+        "closed_30d": 1,
+        "updated_30d": 1
     },
     "errors": [],
     "archived": false,
     "npm": {
         "package_name": "@linxin666/dsh-pet",
-        "captured_at": "2026-11-16T19:39:05.779Z",
-        "window_start": "2026-10-17",
-        "window_end": "2026-11-15",
-        "downloads_30d": 136499,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-17:2026-11-15/%40linxin666%2Fdsh-pet",
+        "captured_at": "2026-11-30T00:22:11.941Z",
+        "window_start": "2026-10-31",
+        "window_end": "2026-11-29",
+        "downloads_30d": 86108,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-31:2026-11-29/%40linxin666%2Fdsh-pet",
         "error": null,
         "publication": {
             "first_published_at": "2026-08-13T15:05:49.415Z",
-            "captured_at": "2026-11-16T19:39:05.779Z",
+            "captured_at": "2026-11-30T00:22:11.941Z",
             "source_url": "https://registry.npmjs.org/%40linxin666%2Fdsh-pet",
             "error": null,
-            "latest_version": "0.4.19",
-            "latest_published_at": "2026-11-16T01:56:20.476Z",
+            "latest_version": "0.4.22",
+            "latest_published_at": "2026-11-24T08:55:59.837Z",
             "latest_error": null
         }
     }

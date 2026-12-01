@@ -1,0 +1,45 @@
+{
+    "repository": "zuoyunlai/lunheng-article-pipeline-dsh",
+    "repository_id": 1336782782,
+    "captured_at": "2026-12-01T06:13:18.235Z",
+    "window_start": "2026-11-01T06:13:18.235Z",
+    "stars": 28,
+    "pushed_at": "2026-11-30T06:18:19Z",
+    "issues": {
+        "open": 0,
+        "closed": 5,
+        "created_30d": 2,
+        "closed_30d": 2,
+        "updated_30d": 2
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-11-30T14:30:35.446Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "3d94713b8e41608bd04007420f153f9755f027cb",
+        "blob_sha": "60d1d319d971bb528b329344717a4f6b60fd02bd",
+        "errors_blob_sha": "ffc6aa5e70890d47183518d9bdbc548bad22611f",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "lunheng-article-pipeline",
+        "captured_at": "2026-11-21T11:13:05.395Z",
+        "window_start": "2026-10-22",
+        "window_end": "2026-11-20",
+        "downloads_30d": 12427,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-22:2026-11-20/lunheng-article-pipeline",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-08-17T06:22:12.780Z",
+            "captured_at": "2026-11-21T11:13:05.395Z",
+            "source_url": "https://registry.npmjs.org/lunheng-article-pipeline",
+            "error": null,
+            "latest_version": "19.27.21",
+            "latest_published_at": "2026-11-19T08:03:46.390Z",
+            "latest_error": null
+        }
+    }
+}
