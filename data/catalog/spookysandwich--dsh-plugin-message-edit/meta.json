@@ -1,0 +1,66 @@
+{
+    "repository": "SpookySandwich/dsh-plugin-message-edit",
+    "repository_id": 1341925998,
+    "captured_at": "2026-12-01T04:48:20.777Z",
+    "window_start": "2026-11-01T04:48:20.777Z",
+    "stars": 33,
+    "pushed_at": "2026-11-22T12:04:51Z",
+    "issues": {
+        "open": null,
+        "closed": null,
+        "created_30d": null,
+        "closed_30d": null,
+        "updated_30d": null
+    },
+    "errors": [
+        {
+            "target": "open",
+            "message": "GitHub request failed for search/issues?q=repo%3ASpookySandwich%2Fdsh-plugin-message-edit%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID C6C4:E73A4:12AF667:3A2E696:6B0E5257 and timestamp 2026-12-01 04:51:36 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed",
+            "message": "GitHub request failed for search/issues?q=repo%3ASpookySandwich%2Fdsh-plugin-message-edit%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID C6FC:AD9ED:12F2971:3B0C93C:6B0E5259 and timestamp 2026-12-01 04:51:38 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "created_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3ASpookySandwich%2Fdsh-plugin-message-edit%20is%3Aissue%20created%3A2026-11-01T04%3A48%3A20.777Z..2026-12-01T04%3A48%3A20.777Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID C750:18FFC0:154656E:42FE097:6B0E525B and timestamp 2026-12-01 04:51:39 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3ASpookySandwich%2Fdsh-plugin-message-edit%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-01T04%3A48%3A20.777Z..2026-12-01T04%3A48%3A20.777Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID C798:C69E3:130B585:3B2AE77:6B0E525C and timestamp 2026-12-01 04:51:41 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3ASpookySandwich%2Fdsh-plugin-message-edit%20is%3Aissue%20updated%3A2026-11-01T04%3A48%3A20.777Z..2026-12-01T04%3A48%3A20.777Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID C7EE:303F43:139B6D6:3D2BE22:6B0E525E and timestamp 2026-12-01 04:51:43 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-11-30T14:30:35.446Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "3d94713b8e41608bd04007420f153f9755f027cb",
+        "blob_sha": "60d1d319d971bb528b329344717a4f6b60fd02bd",
+        "errors_blob_sha": "ffc6aa5e70890d47183518d9bdbc548bad22611f",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-plugin-message-edit",
+        "captured_at": "2026-11-30T13:50:01.118Z",
+        "window_start": "2026-10-31",
+        "window_end": "2026-11-29",
+        "downloads_30d": 5585,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-31:2026-11-29/dsh-plugin-message-edit",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-08-23T06:30:23.358Z",
+            "captured_at": "2026-11-30T13:50:01.118Z",
+            "source_url": "https://registry.npmjs.org/dsh-plugin-message-edit",
+            "error": null,
+            "latest_version": "1.6.5",
+            "latest_published_at": "2026-11-22T12:07:11.364Z",
+            "latest_error": null
+        }
+    }
+}

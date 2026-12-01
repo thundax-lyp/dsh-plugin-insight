@@ -1,44 +1,34 @@
 {
     "repository": "zhu1090093659/dsh-web",
     "repository_id": 1331636953,
-    "captured_at": "2026-11-17T02:10:05.734Z",
-    "window_start": "2026-10-18T02:10:05.734Z",
-    "stars": 10442,
-    "pushed_at": "2026-11-16T16:21:27Z",
+    "captured_at": "2026-12-01T04:48:20.777Z",
+    "window_start": "2026-11-01T04:48:20.777Z",
+    "stars": 10696,
+    "pushed_at": "2026-12-01T03:03:37Z",
     "issues": {
-        "open": 3,
-        "closed": 1324,
-        "created_30d": 155,
-        "closed_30d": 152,
-        "updated_30d": 156
+        "open": 0,
+        "closed": 1363,
+        "created_30d": 106,
+        "closed_30d": 107,
+        "updated_30d": 108
     },
     "errors": [],
     "archived": false,
-    "git_cache": {
-        "captured_at": "2026-11-16T07:19:34.507Z",
-        "source_repository": "thundax-lyp/dsh-plugin-meta",
-        "path": "data/GIT-META.jsonl",
-        "errors_path": "data/GIT-ERRORS.jsonl",
-        "commit_sha": "572161efeb99239b86daa40647f37a484fe2b337",
-        "blob_sha": "99727b798b036a8e717c9eda7b31946fd2982eb2",
-        "errors_blob_sha": "56053fd596203e574b298c609c88f9cff4840f40",
-        "latest_error": null
-    },
     "npm": {
         "package_name": "@linxin666/dsh-client-ui-skill-explorer",
-        "captured_at": "2026-11-16T19:39:05.779Z",
-        "window_start": "2026-10-17",
-        "window_end": "2026-11-15",
-        "downloads_30d": 160579,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-17:2026-11-15/%40linxin666%2Fdsh-client-ui-skill-explorer",
+        "captured_at": "2026-11-27T23:29:36.426Z",
+        "window_start": "2026-10-28",
+        "window_end": "2026-11-26",
+        "downloads_30d": 140157,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-28:2026-11-26/%40linxin666%2Fdsh-client-ui-skill-explorer",
         "error": null,
         "publication": {
             "first_published_at": "2026-08-18T04:15:05.801Z",
-            "captured_at": "2026-11-16T19:39:05.779Z",
+            "captured_at": "2026-11-27T23:29:36.426Z",
             "source_url": "https://registry.npmjs.org/%40linxin666%2Fdsh-client-ui-skill-explorer",
             "error": null,
-            "latest_version": "0.4.19",
-            "latest_published_at": "2026-11-16T02:13:20.626Z",
+            "latest_version": "0.4.22",
+            "latest_published_at": "2026-11-24T09:14:13.159Z",
             "latest_error": null
         }
     }

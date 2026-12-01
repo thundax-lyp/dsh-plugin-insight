@@ -1,0 +1,442 @@
+{
+    "schema_version": 4,
+    "id": "0872bdd12e030909eb071b8f460f592e",
+    "identity": "github:1336347608:root",
+    "slug": "xiaozhe7772222--dsh-opencode-zen",
+    "data": {
+        "catalog.plugins": {
+            "id": "github:1336347608:root",
+            "repository_id": 1336347608,
+            "component_id": "root",
+            "repository": "xiaozhe7772222/dsh-opencode-zen",
+            "path": "",
+            "aliases": [],
+            "name": "dsh-opencode-zen",
+            "entry_type": "plugin",
+            "technical_category": "model-provider",
+            "business_category": "software-delivery",
+            "tags": [],
+            "availability": "unknown",
+            "research_depth": "source",
+            "fingerprints": {
+                "directory": "93026d7165bad0b92ca48ae4d47861dbbf7099c580fe38872bb34afd06918c13",
+                "code": "62e90514d64aaf3920a27e7fab6678e13ccf810a",
+                "maintenance": "37493abf4b0d8679b1cd09cd5f6b023d7ce99632190f0d6d46c823135bb1696e"
+            },
+            "sources": [
+                {
+                    "id": "2026-12-01-01-github-1336347608-root-directory-0",
+                    "url": "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin",
+                    "revision": "eea5b39f0179ac4ea67c4b8a260b4f692c8dd953",
+                    "retrieved_at": "2026-12-01T05:17:20.438Z",
+                    "membership": "present"
+                },
+                {
+                    "id": "2026-12-01-01-github-1336347608-root-directory-1",
+                    "url": "https://github.com/0xsline/awesome-deepseek-harness",
+                    "revision": "e080d529318c1131c7e17e6a85ce7b5e108e8c5d",
+                    "retrieved_at": "2026-12-01T05:17:20.438Z",
+                    "membership": "present"
+                }
+            ],
+            "evidence": [
+                {
+                    "id": "2026-12-01-01-github-1336347608-root-author",
+                    "kind": "author_claim",
+                    "url": "https://github.com/xiaozhe7772222/dsh-opencode-zen/blob/62e90514d64aaf3920a27e7fab6678e13ccf810a/README.md",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/xiaozhe7772222/dsh-opencode-zen",
+                            "commit": "62e90514d64aaf3920a27e7fab6678e13ccf810a",
+                            "path": "README.md",
+                            "content_sha256": "0bb47607b9bbdc17ccc7201a557cda103dcae9f58a90bededa27879d4e95abd3"
+                        }
+                    ],
+                    "revision": "62e90514d64aaf3920a27e7fab6678e13ccf810a",
+                    "captured_at": "2026-12-01T05:17:20.438Z",
+                    "summary": "为 DeepSeek Harness 接入 OpenCode Zen 文本模型，在宿主内提供流式文本、推理和工具调用。",
+                    "artifact": "data/runs/2026-12-01-01/xiaozhe7772222--dsh-opencode-zen/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "功能摘要根据作者固定版本材料归纳，不是逐字引文或独立效果验证。"
+                    ]
+                },
+                {
+                    "id": "2026-12-01-01-github-1336347608-root-source",
+                    "kind": "source_inspection",
+                    "url": "https://github.com/xiaozhe7772222/dsh-opencode-zen/blob/62e90514d64aaf3920a27e7fab6678e13ccf810a/package.json",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/xiaozhe7772222/dsh-opencode-zen",
+                            "commit": "62e90514d64aaf3920a27e7fab6678e13ccf810a",
+                            "path": "package.json",
+                            "content_sha256": "05bceb16c147fa3c837097588fb742dfad86c610eae0bbf3dcec0c270abc1c3d"
+                        },
+                        {
+                            "repository_url": "https://github.com/xiaozhe7772222/dsh-opencode-zen",
+                            "commit": "62e90514d64aaf3920a27e7fab6678e13ccf810a",
+                            "path": "cordis.patch.yml",
+                            "content_sha256": "9f8a325ec7a21b6dfa6d8fa0125c074adee6e75af98f20bba9abc0254eebfe55"
+                        },
+                        {
+                            "repository_url": "https://github.com/xiaozhe7772222/dsh-opencode-zen",
+                            "commit": "62e90514d64aaf3920a27e7fab6678e13ccf810a",
+                            "path": "lib/index.js",
+                            "content_sha256": "4c29508f9d17ad5a9331029a9c9c1308707a07d9b1b1a9bcc82feaf48123a4b9"
+                        }
+                    ],
+                    "revision": "62e90514d64aaf3920a27e7fab6678e13ccf810a",
+                    "captured_at": "2026-12-01T05:17:20.438Z",
+                    "summary": "核查 package.json、cordis.patch.yml、lib/index.js；注册模型适配器，把 DSH 文本和工具调用转成外部流式请求，并映射回宿主事件。",
+                    "artifact": "data/runs/2026-12-01-01/xiaozhe7772222--dsh-opencode-zen/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "固定源码的正常模型适配和服务边界。",
+                        "只执行本工程的统计和结构验证；没有执行目标插件、测试、安装或真实宿主验收。",
+                        "GitHub/npm 活跃度只作采集背景，未核实独立用户采用或同条件收益对照。"
+                    ]
+                }
+            ],
+            "findings": [
+                {
+                    "id": "scenario",
+                    "topic": "positioning",
+                    "basis": "interpretation",
+                    "text": "开发者想在同一 DSH 会话测试一个允许使用的文本模型。合格结果是来源、权限及回执明确。",
+                    "evidence_ids": [
+                        "2026-12-01-01-github-1336347608-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1336347608:root",
+                            "area": "code",
+                            "fingerprint": "62e90514d64aaf3920a27e7fab6678e13ccf810a"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-01T05:17:20.438Z",
+                    "status": "current"
+                },
+                {
+                    "id": "mechanism",
+                    "topic": "mechanism",
+                    "basis": "supported",
+                    "text": "注册模型适配器，把 DSH 文本和工具调用转成外部流式请求，并映射回宿主事件。",
+                    "evidence_ids": [
+                        "2026-12-01-01-github-1336347608-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1336347608:root",
+                            "area": "code",
+                            "fingerprint": "62e90514d64aaf3920a27e7fab6678e13ccf810a"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-01T05:17:20.438Z",
+                    "status": "current"
+                },
+                {
+                    "id": "scope",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "固定源码的正常模型适配和服务边界。",
+                    "evidence_ids": [
+                        "2026-12-01-01-github-1336347608-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1336347608:root",
+                            "area": "code",
+                            "fingerprint": "62e90514d64aaf3920a27e7fab6678e13ccf810a"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-01T05:17:20.438Z",
+                    "status": "current"
+                },
+                {
+                    "id": "distribution",
+                    "topic": "engineering",
+                    "basis": "supported",
+                    "text": "包清单 0.1.0，CommonJS 入口。分发实际内容待核。",
+                    "evidence_ids": [
+                        "2026-12-01-01-github-1336347608-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1336347608:root",
+                            "area": "code",
+                            "fingerprint": "62e90514d64aaf3920a27e7fab6678e13ccf810a"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-01T05:17:20.438Z",
+                    "status": "current"
+                },
+                {
+                    "id": "dependencies",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |\n|---|---|---|---|\n| DSH LLM 服务 | 必需 | 注册适配器 | 保留原 provider |\n| 获准服务路径 | 必需 | 执行请求 | 不发送资料 |",
+                    "evidence_ids": [
+                        "2026-12-01-01-github-1336347608-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1336347608:root",
+                            "area": "code",
+                            "fingerprint": "62e90514d64aaf3920a27e7fab6678e13ccf810a"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-01T05:17:20.438Z",
+                    "status": "current"
+                },
+                {
+                    "id": "cost",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |\n|---|---|---|---|\n| 首次使用 | 宿主环境 | 核查 peer 和许可 | 工时未知 |\n| 持续使用 | 外部请求 | 核查限额与回执 | 费率未知 |\n| 恢复 | 原有服务资源 | 处理未完成回合 | 未实测 |",
+                    "evidence_ids": [
+                        "2026-12-01-01-github-1336347608-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1336347608:root",
+                            "area": "code",
+                            "fingerprint": "62e90514d64aaf3920a27e7fab6678e13ccf810a"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-01T05:17:20.438Z",
+                    "status": "current"
+                },
+                {
+                    "id": "adoption",
+                    "topic": "adoption",
+                    "basis": "interpretation",
+                    "text": "[Q04](#research-q04) 先观察接线和发布范围，未确认服务许可或终止行为时留在原渠道。",
+                    "evidence_ids": [
+                        "2026-12-01-01-github-1336347608-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1336347608:root",
+                            "area": "code",
+                            "fingerprint": "62e90514d64aaf3920a27e7fab6678e13ccf810a"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-01T05:17:20.438Z",
+                    "status": "current"
+                },
+                {
+                    "id": "value",
+                    "topic": "business_value",
+                    "basis": "interpretation",
+                    "text": "| 效果项 | 当前证据支持 | 尚不能确定 |\n|---|---|---|\n| 宿主入口 | 有协议适配 | 实际稳定性 |\n| 减少切换 | 在同会话选择 | 真正节时和费用 |",
+                    "evidence_ids": [
+                        "2026-12-01-01-github-1336347608-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1336347608:root",
+                            "area": "code",
+                            "fingerprint": "62e90514d64aaf3920a27e7fab6678e13ccf810a"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-01T05:17:20.438Z",
+                    "status": "current"
+                },
+                {
+                    "id": "engineering",
+                    "topic": "engineering",
+                    "basis": "interpretation",
+                    "text": "流式分块和工具事件分别映射，跨层重试与长流取消待测试。",
+                    "evidence_ids": [
+                        "2026-12-01-01-github-1336347608-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1336347608:root",
+                            "area": "code",
+                            "fingerprint": "62e90514d64aaf3920a27e7fab6678e13ccf810a"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-01T05:17:20.438Z",
+                    "status": "current"
+                },
+                {
+                    "id": "contribution",
+                    "topic": "technical_innovation",
+                    "basis": "interpretation",
+                    "text": "[Q01](#research-q01) 为文本模型提供宿主内入口。[Q02](#research-q02) 分别还原正文、推理和工具调用。",
+                    "evidence_ids": [
+                        "2026-12-01-01-github-1336347608-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1336347608:root",
+                            "area": "code",
+                            "fingerprint": "62e90514d64aaf3920a27e7fab6678e13ccf810a"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-01T05:17:20.438Z",
+                    "status": "current"
+                },
+                {
+                    "id": "critical_question",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "[Q03](#research-q03) 外部服务条件未知，请求阶段的取消不能覆盖整个响应流。",
+                    "evidence_ids": [
+                        "2026-12-01-01-github-1336347608-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1336347608:root",
+                            "area": "code",
+                            "fingerprint": "62e90514d64aaf3920a27e7fab6678e13ccf810a"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-01T05:17:20.438Z",
+                    "status": "current"
+                },
+                {
+                    "id": "innovation_hypothesis",
+                    "topic": "technical_innovation",
+                    "basis": "unverified",
+                    "text": "[Q04](#research-q04) 比较工具成功率、退出和人工切换开销，检验宿主内入口的增量。",
+                    "evidence_ids": [
+                        "2026-12-01-01-github-1336347608-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1336347608:root",
+                            "area": "code",
+                            "fingerprint": "62e90514d64aaf3920a27e7fab6678e13ccf810a"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-01T05:17:20.438Z",
+                    "status": "current"
+                }
+            ],
+            "last_checked_at": "2026-12-01T05:17:20.438Z",
+            "innovation_scores": {
+                "rubric": "innovation-v1",
+                "revision": "62e90514d64aaf3920a27e7fab6678e13ccf810a",
+                "reviewed_at": "2026-12-01T05:17:20.438Z",
+                "status": "current",
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1336347608:root",
+                        "area": "code",
+                        "fingerprint": "62e90514d64aaf3920a27e7fab6678e13ccf810a"
+                    }
+                ],
+                "technical": {
+                    "criteria": {
+                        "novelty": 9,
+                        "mechanism": 8,
+                        "transferability": 10,
+                        "simplification": 4
+                    },
+                    "rationale": "[Q01](#research-q01) 采用现有模型和协议，局部集成。[Q02](#research-q02) 转换可搬用，目录与授权配置仍在，简化小幅。",
+                    "basis": "interpretation",
+                    "score": 31,
+                    "evidence_ids": [
+                        "2026-12-01-01-github-1336347608-root-source"
+                    ]
+                },
+                "business": {
+                    "criteria": {
+                        "workflow": 9,
+                        "delivery": 8,
+                        "reach": 5,
+                        "economics": 0
+                    },
+                    "rationale": "[Q01](#research-q01) 提供宿主内入口，流程、交付与可达性小幅；[Q04](#research-q04) 无证实经济结构变化。",
+                    "basis": "interpretation",
+                    "score": 22,
+                    "evidence_ids": [
+                        "2026-12-01-01-github-1336347608-root-source"
+                    ]
+                }
+            },
+            "recommendation": {
+                "rubric": "adoption-v1",
+                "decision": "observe",
+                "reason": "想在 DSH 比较文本模型的开发者可以先观察适配器接线。它提供原会话内的文本和工具事件映射，实际模型仍由服务方决定。若规则、收费或数据边界未明确，就保留既有渠道。",
+                "criteria": {
+                    "scenario": {
+                        "score": 15,
+                        "rationale": "[Q01](#research-q01) 有具体任务且高于偶发便利8；持续摩擦未证实不取23。"
+                    },
+                    "advantage": {
+                        "score": 13,
+                        "rationale": "[Q02](#research-q02) 有协议转换超过简单入口6，真实结果未知不取19。"
+                    },
+                    "evidence": {
+                        "score": 13,
+                        "rationale": "[Q02](#research-q02) 与[Q03](#research-q03) 覆盖机制和失败超过局部6，未运行不取19。"
+                    },
+                    "cost": {
+                        "score": 5,
+                        "rationale": "[Q04](#research-q04) 有退出退路，实际服务和价格未知不取10。"
+                    }
+                },
+                "score": 46,
+                "revision": "62e90514d64aaf3920a27e7fab6678e13ccf810a",
+                "reviewed_at": "2026-12-01T05:17:20.438Z",
+                "status": "current",
+                "evaluator": "ai",
+                "evidence_ids": [
+                    "2026-12-01-01-github-1336347608-root-source"
+                ],
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1336347608:root",
+                        "area": "code",
+                        "fingerprint": "62e90514d64aaf3920a27e7fab6678e13ccf810a"
+                    }
+                ]
+            }
+        },
+        "publication.records": {
+            "id": "github:1336347608:root",
+            "repository": "xiaozhe7772222/dsh-opencode-zen",
+            "path": "",
+            "revision": "62e90514d64aaf3920a27e7fab6678e13ccf810a",
+            "fingerprints": {
+                "directory": "93026d7165bad0b92ca48ae4d47861dbbf7099c580fe38872bb34afd06918c13",
+                "code": "62e90514d64aaf3920a27e7fab6678e13ccf810a",
+                "maintenance": "37493abf4b0d8679b1cd09cd5f6b023d7ce99632190f0d6d46c823135bb1696e"
+            },
+            "source_urls": [
+                "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin",
+                "https://github.com/0xsline/awesome-deepseek-harness"
+            ],
+            "status": "complete",
+            "checked_at": "2026-12-01T04:40:04Z",
+            "analysis_sha256": "2cb00731ea00ecf465bdca388dbabfcbe200e3d3bc725aa3a3ce7dddd550b42a"
+        },
+        "publication.metadata": "data/catalog/xiaozhe7772222--dsh-opencode-zen/meta.json",
+        "publication.summaries": {
+            "text": "为 DeepSeek Harness 接入 OpenCode Zen 文本模型，在宿主内提供流式文本、推理和工具调用。",
+            "revision": "62e90514d64aaf3920a27e7fab6678e13ccf810a",
+            "source_url": "https://github.com/xiaozhe7772222/dsh-opencode-zen/blob/62e90514d64aaf3920a27e7fab6678e13ccf810a/README.md"
+        },
+        "publication.capabilities": {
+            "revision": "62e90514d64aaf3920a27e7fab6678e13ccf810a",
+            "items": {
+                "后台": "宿主模型适配及流式事件转换"
+            },
+            "table": "| 能力 | 主要用途 | 使用条件与边界 |\n|---|---|---|\n| 模型适配 | 进入 DSH 会话 | 依赖宿主和服务授权 |\n| 流式转换 | 传回正文或工具调用 | 模型能力待核 |"
+        },
+        "publication.advice": {
+            "revision": "62e90514d64aaf3920a27e7fab6678e13ccf810a",
+            "text": "[Q04](#research-q04) 先观察接线和发布范围，未确认服务许可或终止行为时留在原渠道。"
+        },
+        "registry": "data/plugins/xiaozhe7772222--dsh-opencode-zen",
+        "reports": "# dsh-opencode-zen\n\n> 为 DeepSeek Harness 接入 OpenCode Zen 文本模型，在宿主内提供流式文本、推理和工具调用。\n\n## 研究范围\n\n- **仓库**：[xiaozhe7772222/dsh-opencode-zen](https://github.com/xiaozhe7772222/dsh-opencode-zen)\n- **版本号**：0.1.0（[固定提交 62e90514d64aaf3920a27e7fab6678e13ccf810a](https://github.com/xiaozhe7772222/dsh-opencode-zen/tree/62e90514d64aaf3920a27e7fab6678e13ccf810a)）\n- **版本日期**：2026-08-21（固定提交日期，北京时间；不是包发布日期）\n\n## 结论状态\n\n固定源码支持 DSH 挂载和流转换。服务、费用和效果待核。\n\n## 洞察短评\n\n- **用途**：开发者想在同一 DSH 会话测试一个允许使用的文本模型。合格结果是来源、权限及回执明确。\n- **亮点**：[Q01](#research-q01) 为文本模型提供宿主内入口。[Q02](#research-q02) 分别还原正文、推理和工具调用。\n- **思考**：[Q03](#research-q03) 外部服务条件未知，请求阶段的取消不能覆盖整个响应流。\n- **建议**：[Q04](#research-q04) 比较工具成功率、退出和人工切换开销，检验宿主内入口的增量。\n\n采用建议：[Q04](#research-q04) 先观察接线和发布范围，未确认服务许可或终止行为时留在原渠道。\n\n## 核心贡献\n\n[Q01](#research-q01) 为文本模型提供宿主内入口。[Q02](#research-q02) 分别还原正文、推理和工具调用。\n\n## 关键质疑\n\n[Q03](#research-q03) 外部服务条件未知，请求阶段的取消不能覆盖整个响应流。\n\n<a id=\"innovation\"></a>\n\n## 重点创新推演与最小验证\n\n[Q04](#research-q04) 比较工具成功率、退出和人工切换开销，检验宿主内入口的增量。\n\n未运行、安装或发送外部调用。\n\n## 场景与替代办法\n\n开发者想在同一 DSH 会话测试一个允许使用的文本模型。合格结果是来源、权限及回执明确。\n\n原有 DSH 模型 provider，或在受支持的 OpenCode 客户端执行同一任务。\n\n## 依赖与流程\n\n| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |\n|---|---|---|---|\n| DSH LLM 服务 | 必需 | 注册适配器 | 保留原 provider |\n| 获准服务路径 | 必需 | 执行请求 | 不发送资料 |\n\n| 步骤 | 执行者与动作 | 成功判据或失败处理 |\n|---|---|---|\n| 确认 | 用户核对规则及版本 | 范围明确才验证 |\n| 回查 | 用户检查模拟回执 | 终止不明时停用 |\n\n## 成本与效果\n\n| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |\n|---|---|---|---|\n| 首次使用 | 宿主环境 | 核查 peer 和许可 | 工时未知 |\n| 持续使用 | 外部请求 | 核查限额与回执 | 费率未知 |\n| 恢复 | 原有服务资源 | 处理未完成回合 | 未实测 |\n\n| 效果项 | 当前证据支持 | 尚不能确定 |\n|---|---|---|\n| 宿主入口 | 有协议适配 | 实际稳定性 |\n| 减少切换 | 在同会话选择 | 真正节时和费用 |\n\n## 研究问题与完整回答\n\n**插件研究总目标**：核查 OpenCode Zen 模型适配器的 DSH 挂载、流式转换、外部服务条件和试用边界。\n\n<a id=\"research-q01\"></a>\n\n### Q01 · 开发者怎样在原 DSH 会话接入 OpenCode Zen 文本模型？\n\n**研究主题**：场景与需求、功能与机制、贡献与相对优势、依赖、兼容与流程\n\n#### 完整回答\n\n根包声明 bundle 与 CommonJS 入口，apply 通过宿主 LLM 注册 provider。模型选择条目来自静态列表，并声明输入为文本。相对单独打开 OpenCode 再搬运结果，增量是宿主内模型入口。合格结果还需要正确归属、服务方明确允许、真实模型可用且能回退到原服务。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[package.json:5-25](https://github.com/xiaozhe7772222/dsh-opencode-zen/blob/62e90514d64aaf3920a27e7fab6678e13ccf810a/package.json#L5-L25)\n\n根导出、补丁和 peer 要求。\n\n<details>\n<summary>查看原文（21行）</summary>\n\n```text\n  \"type\": \"commonjs\",\n  \"main\": \"lib/index.js\",\n  \"exports\": {\n    \".\": {\n      \"default\": \"./lib/index.js\"\n    },\n    \"./package.json\": \"./package.json\"\n  },\n  \"files\": [\n    \"lib\"\n  ],\n  \"license\": \"MIT\",\n  \"dsh\": {\n    \"bundle\": {\n      \"patch\": \"./cordis.patch.yml\"\n    }\n  },\n  \"peerDependencies\": {\n    \"@deepseek-ai/cordis\": \"^4.0.1\",\n    \"@deepseek-ai/dsh-llm\": \"^0.1.0-rc.6\",\n    \"@deepseek-ai/schemastery\": \"^3.18.1\"\n```\n\n</details>\n\n**依据 2 · 源码核查**：[cordis.patch.yml:1-4](https://github.com/xiaozhe7772222/dsh-opencode-zen/blob/62e90514d64aaf3920a27e7fab6678e13ccf810a/cordis.patch.yml#L1-L4)\n\n注入 DSH 模型服务。\n\n```text\n- insert:\n    - id: dsh-opencode-zen\n      name: dsh-opencode-zen\n      inject: [llm]\n```\n\n**依据 3 · 源码核查**：[lib/index.js:270-288](https://github.com/xiaozhe7772222/dsh-opencode-zen/blob/62e90514d64aaf3920a27e7fab6678e13ccf810a/lib/index.js#L270-L288)\n\n静态列表和文本模态。\n\n<details>\n<summary>查看原文（19行）</summary>\n\n```text\n  listModels() {\n    return Promise.resolve(MODELS.map((m) => ({ provider: PROVIDER, id: m.id, name: m.name, description: m.description, inputModalities: ['text'] })))\n  }\n  resolveModel(provider, model) {\n    const found = MODELS.find((m) => m.id === model)\n    const reasoning = {\n      efforts: REASONING_LEVELS,\n      defaultEffort: DEFAULT_REASONING,\n    }\n    return Promise.resolve({\n      provider,\n      id: model,\n      name: found?.name || model,\n      ...(found?.description ? { description: found.description } : {}),\n      inputModalities: ['text'],\n      context: { contextWindow: found?.contextWindow || DEFAULT_CONTEXT_WINDOW },\n      defaultMaxTokens: DEFAULT_MAX_TOKENS,\n      reasoning,\n    })\n```\n\n</details>\n\n**依据 4 · 源码核查**：[lib/index.js:365-366](https://github.com/xiaozhe7772222/dsh-opencode-zen/blob/62e90514d64aaf3920a27e7fab6678e13ccf810a/lib/index.js#L365-L366)\n\n实际注册模型路由。\n\n```text\nfunction apply(ctx) {\n  ctx.llm.registerAdapter([PROVIDER], new OpenCodeZenAdapter(ctx))\n```\n\n#### 缺口\n\n- 真实宿主接口、服务计划和模型可用性未知\n  **影响**：影响能否试用该入口\n  **进一步探讨**：先确认官方当前服务规则，再用模拟端点校验挂载\n\n<a id=\"research-q02\"></a>\n\n### Q02 · 文本和工具结果如何经过适配器？\n\n**研究主题**：功能与机制、工程质量与复用、贡献与相对优势\n\n#### 完整回答\n\n适配器把会话消息转换为文本及工具调用结果，文本提取只保留文本块。模型可接收工具定义，回流的推理、正文和工具调用被拆成不同宿主事件。能够映射结构不能推断各模型均支持全部能力。非文本输入和工具输出的非文本块没有同等表示。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[lib/index.js:110-135](https://github.com/xiaozhe7772222/dsh-opencode-zen/blob/62e90514d64aaf3920a27e7fab6678e13ccf810a/lib/index.js#L110-L135)\n\n提取文本与映射工具。\n\n<details>\n<summary>查看原文（26行）</summary>\n\n```text\n    const text = flattenText(m.content)\n    if (text || toolResults.length === 0) wire.push({ role: 'user', content: text })\n    for (const r of toolResults) {\n      wire.push({ role: 'tool', tool_call_id: r.toolCallId, content: flattenText(r.content) || '(no output)' })\n    }\n  }\n  return wire\n}\n\nfunction flattenText(content) {\n  if (Array.isArray(content)) {\n    return content.filter((b) => b.type === 'text').map((b) => b.text).join('')\n  }\n  return typeof content === 'string' ? content : ''\n}\n\nfunction blocksOf(content, type) {\n  return Array.isArray(content) ? content.filter((b) => b.type === type) : []\n}\n\nfunction serializeTools(tools) {\n  if (!tools || tools.length === 0) return undefined\n  return tools.map((t) => ({\n    type: 'function',\n    function: { name: t.name, description: t.description, parameters: t.parameters },\n  }))\n```\n\n</details>\n\n**依据 2 · 源码核查**：[lib/index.js:165-210](https://github.com/xiaozhe7772222/dsh-opencode-zen/blob/62e90514d64aaf3920a27e7fab6678e13ccf810a/lib/index.js#L165-L210)\n\n推理、正文及工具调用分别转换。\n\n<details>\n<summary>查看原文（46行）</summary>\n\n```text\nasync function* translateStream(rawChunks, estimateInput) {\n  let nextIndex = 0\n  let textBlock = null\n  let reasoningBlock = null\n  const toolBlocks = new Map()\n  const order = []\n  let finish = null\n  let usage = null\n\n  const open = (kind) => {\n    const block = { index: nextIndex++, kind, text: '' }\n    order.push(block)\n    return block\n  }\n\n  for await (const chunk of rawChunks) {\n    const choices = chunk.choices || []\n    for (const choice of choices) {\n      const delta = choice.delta || {}\n      const rc = delta.reasoning_content\n      if (typeof rc === 'string' && rc.length > 0) {\n        if (!reasoningBlock) {\n          reasoningBlock = open('reasoning')\n          yield { type: 'block-start', index: reasoningBlock.index, blockType: 'reasoning' }\n        }\n        reasoningBlock.text += rc\n        yield { type: 'reasoning-delta', index: reasoningBlock.index, text: rc }\n      }\n      const content = delta.content\n      if (typeof content === 'string' && content.length > 0) {\n        if (!textBlock) {\n          textBlock = open('text')\n          yield { type: 'block-start', index: textBlock.index, blockType: 'text' }\n        }\n        textBlock.text += content\n        yield { type: 'text-delta', index: textBlock.index, text: content }\n      }\n      for (const call of delta.tool_calls || []) {\n        const idx = call.index || 0\n        let block = toolBlocks.get(idx)\n        if (!block) {\n          block = open('tool-call')\n          toolBlocks.set(idx, block)\n          yield { type: 'block-start', index: block.index, blockType: 'tool-call' }\n        }\n        const fn = call.function || {}\n```\n\n</details>\n\n#### 缺口\n\n- 缺真实文本、工具回合和中途中断对照\n  **影响**：不能确认完整往返和流式显示\n  **进一步探讨**：用无副作用工具模拟一轮文本与工具结果\n\n<a id=\"research-q03\"></a>\n\n### Q03 · 外部请求和中断有什么边界？\n\n**研究主题**：缺陷与关键质疑、依赖、兼容与流程、效果与总成本\n\n#### 完整回答\n\nHost 消息与工具定义会进入外部请求，固定源码无法证明条款、留存和可用性。请求阶段的计时器和取消监听在取得响应后移除，因此该阶段结束不保证流可立刻取消。宿主重试策略与适配器自身处理均存在，可能叠加时间，实际次数取决于宿主是否采用该策略。作者的零成本表述不证明当前限额、定价或任务完成成本。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[lib/index.js:262-268](https://github.com/xiaozhe7772222/dsh-opencode-zen/blob/62e90514d64aaf3920a27e7fab6678e13ccf810a/lib/index.js#L262-L268)\n\n适配器提供宿主重试契约。\n\n```text\n  providerRetryPolicy() {\n    return {\n      mode: 'normal',\n      maxRetries: 2,\n      retryableCodes: ['RATE_LIMITED', 'TIMEOUT', 'TRANSPORT'],\n      backoff: { initialDelayMs: 800, maxDelayMs: 5000, jitterRatio: 0.1 },\n    }\n```\n\n**依据 2 · 源码核查**：[lib/index.js:291-308](https://github.com/xiaozhe7772222/dsh-opencode-zen/blob/62e90514d64aaf3920a27e7fab6678e13ccf810a/lib/index.js#L291-L308)\n\n组装外发的会话与工具内容。\n\n<details>\n<summary>查看原文（18行）</summary>\n\n```text\n  async *stream(options) {\n    const { model, messages, system, tools, maxTokens, reasoningEffort, temperature, signal } = options\n\n    const effort = reasoningEffort && reasoningEffort !== 'off' ? reasoningEffort : undefined\n    const wireMessages = serializeMessages(messages, system)\n    const wireTools = serializeTools(tools)\n\n    const body = {\n      model,\n      messages: wireMessages,\n      stream: true,\n      stream_options: { include_usage: true },\n      max_tokens: maxTokens || DEFAULT_MAX_TOKENS,\n      top_p: 0.95,\n      ...(temperature !== undefined ? { temperature } : {}),\n      ...(wireTools ? { tools: wireTools, tool_choice: 'auto' } : {}),\n      ...(effort ? { reasoning_effort: effort } : {}),\n    }\n```\n\n</details>\n\n**依据 3 · 源码核查**：[lib/index.js:331-338](https://github.com/xiaozhe7772222/dsh-opencode-zen/blob/62e90514d64aaf3920a27e7fab6678e13ccf810a/lib/index.js#L331-L338)\n\n请求计时清理与错误分类。\n\n```text\n        } finally {\n          clearTimeout(timer)\n          if (signal) signal.removeEventListener('abort', onAbort)\n        }\n\n        if (!response.ok) {\n          const raw = await response.text().catch(() => '')\n          const code = response.status === 429 ? 'RATE_LIMITED' : response.status >= 500 ? 'TRANSPORT' : 'PROVIDER_ERROR'\n```\n\n#### 缺口\n\n- 预算、限额和数据政策未独立确认\n  **影响**：不宜据声明采用真实资料\n  **进一步探讨**：在模拟端点核对错误和断流行为\n\n<a id=\"research-q04\"></a>\n\n### Q04 · 用什么条件判断值得采用？\n\n**研究主题**：新假设与验证、采用判断、效果与总成本、工程质量与复用\n\n#### 完整回答\n\n发布文件清单未显式列出 bundle 补丁，检出包含该文件，实际包内容要比对。假设宿主内模型入口能减少人工切换且保持工具协议和退出行为。对照原生 provider 与适配器，分别用合成文本记录成功、延迟、取消回执、人工操作和费用。若服务许可、回执或数据边界未明确，应保留原渠道。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[package.json:13-25](https://github.com/xiaozhe7772222/dsh-opencode-zen/blob/62e90514d64aaf3920a27e7fab6678e13ccf810a/package.json#L13-L25)\n\n发布文件声明及运行条件。\n\n<details>\n<summary>查看原文（13行）</summary>\n\n```text\n  \"files\": [\n    \"lib\"\n  ],\n  \"license\": \"MIT\",\n  \"dsh\": {\n    \"bundle\": {\n      \"patch\": \"./cordis.patch.yml\"\n    }\n  },\n  \"peerDependencies\": {\n    \"@deepseek-ai/cordis\": \"^4.0.1\",\n    \"@deepseek-ai/dsh-llm\": \"^0.1.0-rc.6\",\n    \"@deepseek-ai/schemastery\": \"^3.18.1\"\n```\n\n</details>\n\n**依据 2 · 源码核查**：[lib/index.js:270-288](https://github.com/xiaozhe7772222/dsh-opencode-zen/blob/62e90514d64aaf3920a27e7fab6678e13ccf810a/lib/index.js#L270-L288)\n\n固定模型列表可与真实服务核对。\n\n<details>\n<summary>查看原文（19行）</summary>\n\n```text\n  listModels() {\n    return Promise.resolve(MODELS.map((m) => ({ provider: PROVIDER, id: m.id, name: m.name, description: m.description, inputModalities: ['text'] })))\n  }\n  resolveModel(provider, model) {\n    const found = MODELS.find((m) => m.id === model)\n    const reasoning = {\n      efforts: REASONING_LEVELS,\n      defaultEffort: DEFAULT_REASONING,\n    }\n    return Promise.resolve({\n      provider,\n      id: model,\n      name: found?.name || model,\n      ...(found?.description ? { description: found.description } : {}),\n      inputModalities: ['text'],\n      context: { contextWindow: found?.contextWindow || DEFAULT_CONTEXT_WINDOW },\n      defaultMaxTokens: DEFAULT_MAX_TOKENS,\n      reasoning,\n    })\n```\n\n</details>\n\n#### 缺口\n\n- 缺分发包与真实宿主测试\n  **影响**：无法确认零配置或依赖兼容\n  **进一步探讨**：先比对分发文件再模拟验证注册\n\n## 工程统计\n\n统计范围：git tracked files at exact commit; component scope only；组件：根；内容摘要：ac4f3180b2f02017fbd4fa9f5ff6d4356d7fff514b68a118f73d3f843d3f7ae3。sloc 0.3.2，TypeScript 5.9.3。\n\n仅统计 Markdown 和指定的 JavaScript／TypeScript 扩展名；Python 等其他语言不纳入，表格不代表全语言代码规模。\n\n| 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |\n|---|---|---:|---:|---:|---:|---:|\n| .js | source | 1 | 371 | 316 | 28 | — |\n| .md | source | 2 | 150 | — | — | 1149 |\n\n排除 0 项，解析错误 0 项；默认排除规则是启发式，源文件与打包产物可能重复，不能从行数推算原创量或工时。Markdown 字数与代码行分别计量，未知不填0。\n\n## 能力清单\n\n| 能力 | 主要用途 | 使用条件与边界 |\n|---|---|---|\n| 模型适配 | 进入 DSH 会话 | 依赖宿主和服务授权 |\n| 流式转换 | 传回正文或工具调用 | 模型能力待核 |\n\n## 工程亮点\n\n流式分块和工具事件分别映射，跨层重试与长流取消待测试。\n\n## 验证与边界\n\n- 已检查：作者 README、包清单、源码路径 package.json、cordis.patch.yml、lib/index.js 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。\n- 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。\n- 边界：固定源码的正常模型适配和服务边界。\n- 下一步：未运行、安装或发送外部调用。\n"
+    },
+    "artifacts": {
+        "data/runs/2026-12-01-01/xiaozhe7772222--dsh-opencode-zen/REVIEWED-SOURCE.json": {
+            "content": "{\n  \"repository\": \"xiaozhe7772222/dsh-opencode-zen\",\n  \"revision\": \"62e90514d64aaf3920a27e7fab6678e13ccf810a\",\n  \"component\": \"\",\n  \"inspected_paths\": [\n    \"README.md\",\n    \"package.json\",\n    \"cordis.patch.yml\",\n    \"lib/index.js\"\n  ],\n  \"research_questions\": {\n    \"goal\": \"核查 OpenCode Zen 模型适配器的 DSH 挂载、流式转换、外部服务条件和试用边界。\",\n    \"questions\": [\n      {\n        \"id\": \"Q01\",\n        \"topics\": [\n          \"scenario\",\n          \"mechanism\",\n          \"contribution\",\n          \"dependencies\"\n        ],\n        \"question\": \"开发者怎样在原 DSH 会话接入 OpenCode Zen 文本模型？\",\n        \"answer\": \"根包声明 bundle 与 CommonJS 入口，apply 通过宿主 LLM 注册 provider。模型选择条目来自静态列表，并声明输入为文本。相对单独打开 OpenCode 再搬运结果，增量是宿主内模型入口。合格结果还需要正确归属、服务方明确允许、真实模型可用且能回退到原服务。\",\n        \"evidence\": [\n          {\n            \"source_path\": \"package.json\",\n            \"line_start\": 5,\n            \"line_end\": 25,\n            \"observation\": \"根导出、补丁和 peer 要求。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"cordis.patch.yml\",\n            \"line_start\": 1,\n            \"line_end\": 4,\n            \"observation\": \"注入 DSH 模型服务。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"lib/index.js\",\n            \"line_start\": 270,\n            \"line_end\": 288,\n            \"observation\": \"静态列表和文本模态。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"lib/index.js\",\n            \"line_start\": 365,\n            \"line_end\": 366,\n            \"observation\": \"实际注册模型路由。\",\n            \"kind\": \"source_inspection\"\n          }\n        ],\n        \"status\": \"partial\",\n        \"unknowns\": [\n          {\n            \"issue\": \"真实宿主接口、服务计划和模型可用性未知\",\n            \"impact\": \"影响能否试用该入口\",\n            \"next_step\": \"先确认官方当前服务规则，再用模拟端点校验挂载\"\n          }\n        ]\n      },\n      {\n        \"id\": \"Q02\",\n        \"topics\": [\n          \"mechanism\",\n          \"engineering\",\n          \"contribution\"\n        ],\n        \"question\": \"文本和工具结果如何经过适配器？\",\n        \"answer\": \"适配器把会话消息转换为文本及工具调用结果，文本提取只保留文本块。模型可接收工具定义，回流的推理、正文和工具调用被拆成不同宿主事件。能够映射结构不能推断各模型均支持全部能力。非文本输入和工具输出的非文本块没有同等表示。\",\n        \"evidence\": [\n          {\n            \"source_path\": \"lib/index.js\",\n            \"line_start\": 110,\n            \"line_end\": 135,\n            \"observation\": \"提取文本与映射工具。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"lib/index.js\",\n            \"line_start\": 165,\n            \"line_end\": 210,\n            \"observation\": \"推理、正文及工具调用分别转换。\",\n            \"kind\": \"source_inspection\"\n          }\n        ],\n        \"status\": \"partial\",\n        \"unknowns\": [\n          {\n            \"issue\": \"缺真实文本、工具回合和中途中断对照\",\n            \"impact\": \"不能确认完整往返和流式显示\",\n            \"next_step\": \"用无副作用工具模拟一轮文本与工具结果\"\n          }\n        ]\n      },\n      {\n        \"id\": \"Q03\",\n        \"topics\": [\n          \"limitations\",\n          \"dependencies\",\n          \"cost\"\n        ],\n        \"question\": \"外部请求和中断有什么边界？\",\n        \"answer\": \"Host 消息与工具定义会进入外部请求，固定源码无法证明条款、留存和可用性。请求阶段的计时器和取消监听在取得响应后移除，因此该阶段结束不保证流可立刻取消。宿主重试策略与适配器自身处理均存在，可能叠加时间，实际次数取决于宿主是否采用该策略。作者的零成本表述不证明当前限额、定价或任务完成成本。\",\n        \"evidence\": [\n          {\n            \"source_path\": \"lib/index.js\",\n            \"line_start\": 262,\n            \"line_end\": 268,\n            \"observation\": \"适配器提供宿主重试契约。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"lib/index.js\",\n            \"line_start\": 291,\n            \"line_end\": 308,\n            \"observation\": \"组装外发的会话与工具内容。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"lib/index.js\",\n            \"line_start\": 331,\n            \"line_end\": 338,\n            \"observation\": \"请求计时清理与错误分类。\",\n            \"kind\": \"source_inspection\"\n          }\n        ],\n        \"status\": \"partial\",\n        \"unknowns\": [\n          {\n            \"issue\": \"预算、限额和数据政策未独立确认\",\n            \"impact\": \"不宜据声明采用真实资料\",\n            \"next_step\": \"在模拟端点核对错误和断流行为\"\n          }\n        ]\n      },\n      {\n        \"id\": \"Q04\",\n        \"topics\": [\n          \"hypothesis\",\n          \"adoption\",\n          \"cost\",\n          \"engineering\"\n        ],\n        \"question\": \"用什么条件判断值得采用？\",\n        \"answer\": \"发布文件清单未显式列出 bundle 补丁，检出包含该文件，实际包内容要比对。假设宿主内模型入口能减少人工切换且保持工具协议和退出行为。对照原生 provider 与适配器，分别用合成文本记录成功、延迟、取消回执、人工操作和费用。若服务许可、回执或数据边界未明确，应保留原渠道。\",\n        \"evidence\": [\n          {\n            \"source_path\": \"package.json\",\n            \"line_start\": 13,\n            \"line_end\": 25,\n            \"observation\": \"发布文件声明及运行条件。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"lib/index.js\",\n            \"line_start\": 270,\n            \"line_end\": 288,\n            \"observation\": \"固定模型列表可与真实服务核对。\",\n            \"kind\": \"source_inspection\"\n          }\n        ],\n        \"status\": \"partial\",\n        \"unknowns\": [\n          {\n            \"issue\": \"缺分发包与真实宿主测试\",\n            \"impact\": \"无法确认零配置或依赖兼容\",\n            \"next_step\": \"先比对分发文件再模拟验证注册\"\n          }\n        ]\n      }\n    ]\n  },\n  \"files\": [\n    {\n      \"path\": \"README.md\",\n      \"content\": \"# dsh-opencode-zen\\n\\n**Six free LLMs for DeepSeek Harness, zero config, zero cost.** Brings the OpenCode Zen free tier into your DSH model picker — no signup, no API key, no billing.\\n\\n[中文说明](README.zh.md)\\n\\n---\\n\\n## Why?\\n\\nThe conversation you're reading right now is powered by this plugin: **DeepSeek V4 Flash on the free tier, for free.**\\n\\n- 💰 **Actually free** — the official free tier authenticates with the literal key `public`; no account, no signup, no API key.\\n- 🧮 **Six free models** — DeepSeek V4 Flash, Xiaomi MiMo, Tencent Hunyuan, two NVIDIA Nemotrons, and Laguna S 2.1.\\n- ⚡ **Install & go** — restart `dsh web` and the `opencode` route appears in the model selector; no configuration needed.\\n- 🔑 **Stack quotas** — pairs with dsh-api-key-pool for round-robin rotation across multiple free accounts, automatically.\\n- 🛡️ **Quota-aware** — built-in 429/5xx backoff and request throttling so you never blow through the free quota.\\n- 🧠 **Full parity** — streaming, reasoning-content passthrough, and tool calls, same experience as paid models.\\n\\n## Models (6 free models)\\n\\n| Model | Context window | Notes |\\n|---|---|---|\\n| `deepseek-v4-flash-free` | 200k | DeepSeek V4 Flash · reasoning + tool calls, daily driver |\\n| `mimo-v2.5-free` | 200k | Xiaomi MiMo 2.5 |\\n| `hy3-free` | 200k | Tencent Hunyuan |\\n| `nemotron-3-ultra-free` | 131,072 | NVIDIA Nemotron 3 Ultra |\\n| `nemotron-3.5-lightning-free` | 131,072 | NVIDIA Nemotron 3.5 Lightning |\\n| `laguna-s-2.1-free` | 200k | Laguna S 2.1 |\\n\\nReasoning effort: `off` / `low` / `high` (default) / `max`.\\n\\n## Installation\\n\\n```sh\\ndsh plugin --profile web add github:xiaozhe7772222/dsh-opencode-zen\\n```\\n\\nRestart `dsh web` → **Settings → Models** → pick provider `opencode` → choose a free model (start with `deepseek-v4-flash-free`).\\n\\n## Configuration (optional — zero config by default)\\n\\n### Stack multiple accounts\\n\\n1. Install [dsh-api-key-pool](https://github.com/xiaozhe7772222/dsh-api-key-pool).\\n2. Add your keys under the `opencode` pool.\\n3. The plugin picks them up automatically and rotates round-robin.\\n\\n### Environment variables\\n\\nSet `OPENCODE_ZEN_API_KEY` or `OPENCODE_GO_API_KEY` before starting `dsh web`.\\n\\nNothing configured? It falls back to the official public tier (`public`).\\n\\n## Troubleshooting\\n\\n**Q: Model returns 429 Too Many Requests?**\\nA: The free tier has per-IP rate limits. Wait 30–60 seconds, or install [dsh-api-key-pool](https://github.com/xiaozhe7772222/dsh-api-key-pool) to rotate across multiple keys automatically.\\n\\n**Q: `opencode` provider doesn't appear in model selector?**\\nA: Restart `dsh web` fully (not just refresh). Verify installation with `dsh plugin --profile web list`.\\n\\n**Q: Which DSH versions are supported?**\\nA: DSH 0.8.0+ with the `ctx.llm.registerAdapter` API. Older versions may need manual route registration.\\n\\n**Q: Are these models really free forever?**\\nA: They use OpenCode Zen's official public free tier. Service availability and quota limits are subject to OpenCode Zen's policies — this plugin is just a client adapter.\\n\\n## How it works\\n\\nRegisters an `opencode` LLM provider route via `ctx.llm.registerAdapter(['opencode'], adapter)`, exposing the OpenCode Zen free models to session models and sub-agents alike.\\n\\n## License\\n\\nMIT\\n\"\n    },\n    {\n      \"path\": \"package.json\",\n      \"content\": \"{\\n  \\\"name\\\": \\\"dsh-opencode-zen\\\",\\n  \\\"description\\\": \\\"OpenCode Zen free-tier models for DeepSeek Harness: zero-config public-key provider with quota-aware pacing.\\\",\\n  \\\"version\\\": \\\"0.1.0\\\",\\n  \\\"type\\\": \\\"commonjs\\\",\\n  \\\"main\\\": \\\"lib/index.js\\\",\\n  \\\"exports\\\": {\\n    \\\".\\\": {\\n      \\\"default\\\": \\\"./lib/index.js\\\"\\n    },\\n    \\\"./package.json\\\": \\\"./package.json\\\"\\n  },\\n  \\\"files\\\": [\\n    \\\"lib\\\"\\n  ],\\n  \\\"license\\\": \\\"MIT\\\",\\n  \\\"dsh\\\": {\\n    \\\"bundle\\\": {\\n      \\\"patch\\\": \\\"./cordis.patch.yml\\\"\\n    }\\n  },\\n  \\\"peerDependencies\\\": {\\n    \\\"@deepseek-ai/cordis\\\": \\\"^4.0.1\\\",\\n    \\\"@deepseek-ai/dsh-llm\\\": \\\"^0.1.0-rc.6\\\",\\n    \\\"@deepseek-ai/schemastery\\\": \\\"^3.18.1\\\"\\n  },\\n  \\\"repository\\\": {\\n    \\\"type\\\": \\\"git\\\",\\n    \\\"url\\\": \\\"https://github.com/xiaozhe7772222/dsh-opencode-zen.git\\\"\\n  },\\n  \\\"homepage\\\": \\\"https://github.com/xiaozhe7772222/dsh-opencode-zen\\\",\\n  \\\"keywords\\\": [\\n    \\\"dsh\\\",\\n    \\\"dsh-plugin\\\",\\n    \\\"opencode\\\",\\n    \\\"zen\\\",\\n    \\\"free\\\",\\n    \\\"llm\\\",\\n    \\\"provider\\\"\\n  ]\\n}\\n\"\n    },\n    {\n      \"path\": \"cordis.patch.yml\",\n      \"content\": \"- insert:\\n    - id: dsh-opencode-zen\\n      name: dsh-opencode-zen\\n      inject: [llm]\"\n    },\n    {\n      \"path\": \"lib/index.js\",\n      \"content\": \"'use strict'\\n/**\\n * dsh-opencode-zen — OpenCode Zen 免费模型接入插件（服务端）\\n *\\n * 原理：通过 ctx.llm.registerAdapter(['opencode'], adapter) 注册一个\\n * provider 路由，让 OpenCode Zen 的免费模型出现在 DSH 模型选择器里。\\n *\\n * - 免费模型用字面量 key \\\"public\\\" 认证（服务商官方免费档，无需注册）\\n * - 若在 key pool (pool-config.json) 里为 opencode 配置了多个 key，\\n *   自动轮换使用（多账号额度叠加）\\n * - 支持流式输出、reasoning_content（推理内容）透传、tool calls\\n * - 内置简易 429/5xx 退避与请求节流，防止打爆免费额度\\n *\\n * 注入：llm（注册 adapter）\\n */\\n\\nconst { readFileSync, existsSync } = require('node:fs')\\nconst { join } = require('node:path')\\nconst { homedir } = require('node:os')\\nconst name = 'dsh-opencode-zen'\\nconst inject = ['llm']\\n\\nconst PROVIDER = 'opencode'\\nconst OPENCODE_BASE = 'https://opencode.ai/zen/v1'\\nconst OPENCODE_UA = 'opencode/1.18.18 ai-sdk/provider-utils/4.0.23 runtime/bun/1.3.14'\\nconst POOL_FILE = join(homedir(), '.dsh', 'profiles', 'web', 'plugins', 'dsh-api-key-pool', 'pool-config.json')\\n\\nconst MODELS = [\\n  { id: 'deepseek-v4-flash-free', name: 'DeepSeek V4 Flash (Free)', contextWindow: 200000, description: 'OpenCode Zen 免费档：推理 + 工具调用，日常主力' },\\n  { id: 'mimo-v2.5-free', name: 'MiMo 2.5 (Free)', contextWindow: 200000, description: 'OpenCode Zen 免费档' },\\n  { id: 'hy3-free', name: 'Hunyuan 3 (Free)', contextWindow: 200000, description: 'OpenCode Zen 免费档（腾讯混元）' },\\n  { id: 'nemotron-3-ultra-free', name: 'Nemotron 3 Ultra (Free)', contextWindow: 131072, description: 'OpenCode Zen 免费档（NVIDIA）' },\\n  { id: 'nemotron-3.5-lightning-free', name: 'Nemotron 3.5 Lightning (Free)', contextWindow: 131072, description: 'OpenCode Zen 免费档（NVIDIA）' },\\n  { id: 'laguna-s-2.1-free', name: 'Laguna S 2.1 (Free)', contextWindow: 200000, description: 'OpenCode Zen 免费档' },\\n]\\n\\nconst REASONING_LEVELS = [\\n  { id: 'off', name: 'Off', description: '不思考，最快' },\\n  { id: 'low', name: 'Low', description: '轻量思考' },\\n  { id: 'high', name: 'High', description: '深度思考（默认）' },\\n  { id: 'max', name: 'Max', description: '极限思考，最耗额度' },\\n]\\n\\nconst DEFAULT_REASONING = 'high'\\nconst DEFAULT_MAX_TOKENS = 128000\\nconst DEFAULT_CONTEXT_WINDOW = 200000\\nconst DEFAULT_STREAM_IDLE_TIMEOUT_MS = 30000\\nconst MAX_REQUEST_ATTEMPTS = 2\\n\\nfunction log(ctx, level, msg) {\\n  try { ctx.logger[level](`[dsh-opencode-zen] ${msg}`) } catch { /* noop */ }\\n}\\n\\nfunction sleep(ms) { return new Promise((r) => setTimeout(r, ms)) }\\n\\n/**\\n * 读取 key pool 里的 opencode 配置，解析出可用 key 列表；\\n * 找不到则回退到 env OPENCODE_ZEN_API_KEY / OPENCODE_GO_API_KEY，最后是 \\\"public\\\"\\n */\\nlet _poolKeys = null\\nlet _poolIdx = 0\\nfunction loadPoolKeys() {\\n  if (_poolKeys) return _poolKeys\\n  const sources = []\\n  try {\\n    if (existsSync(POOL_FILE)) {\\n      const raw = JSON.parse(readFileSync(POOL_FILE, 'utf8'))\\n      const oc = raw?.pools?.opencode || raw?.pools?.['opencode-zen']\\n      if (oc && Array.isArray(oc.keys)) sources.push(...oc.keys.filter((k) => k && k !== 'public'))\\n    }\\n  } catch { /* ignore */ }\\n  const env = process.env.OPENCODE_ZEN_API_KEY || process.env.OPENCODE_GO_API_KEY\\n  if (env) sources.push(env)\\n  const dedup = [...new Set(sources)]\\n  _poolKeys = dedup.length > 0 ? dedup : ['public']\\n  return _poolKeys\\n}\\n\\n/** 轮换取一个 key */\\nfunction resolveApiKey() {\\n  const keys = loadPoolKeys()\\n  const key = keys[_poolIdx % keys.length]\\n  _poolIdx = (_poolIdx + 1) % keys.length\\n  return key\\n}\\n\\n/** 将 Harness 消息转成 OpenAI chat.completions 请求体 */\\nfunction serializeMessages(messages, systemPrompt) {\\n  const wire = []\\n  if (systemPrompt) wire.push({ role: 'system', content: systemPrompt })\\n  for (const m of messages || []) {\\n    const role = m.role\\n    if (role === 'system') {\\n      wire.push({ role: 'system', content: flattenText(m.content) })\\n      continue\\n    }\\n    if (role === 'assistant') {\\n      const text = flattenText(m.content)\\n      const reasoning = blocksOf(m.content, 'reasoning').map((b) => b.text).join('')\\n      const toolCalls = blocksOf(m.content, 'tool-call').map((b) => ({\\n        id: b.id, type: 'function', function: { name: b.name, arguments: b.arguments },\\n      }))\\n      const msg = { role: 'assistant', content: text }\\n      if (reasoning) msg.reasoning_content = reasoning\\n      if (toolCalls.length) msg.tool_calls = toolCalls\\n      wire.push(msg)\\n      continue\\n    }\\n    const toolResults = blocksOf(m.content, 'tool-result')\\n    const text = flattenText(m.content)\\n    if (text || toolResults.length === 0) wire.push({ role: 'user', content: text })\\n    for (const r of toolResults) {\\n      wire.push({ role: 'tool', tool_call_id: r.toolCallId, content: flattenText(r.content) || '(no output)' })\\n    }\\n  }\\n  return wire\\n}\\n\\nfunction flattenText(content) {\\n  if (Array.isArray(content)) {\\n    return content.filter((b) => b.type === 'text').map((b) => b.text).join('')\\n  }\\n  return typeof content === 'string' ? content : ''\\n}\\n\\nfunction blocksOf(content, type) {\\n  return Array.isArray(content) ? content.filter((b) => b.type === type) : []\\n}\\n\\nfunction serializeTools(tools) {\\n  if (!tools || tools.length === 0) return undefined\\n  return tools.map((t) => ({\\n    type: 'function',\\n    function: { name: t.name, description: t.description, parameters: t.parameters },\\n  }))\\n}\\n\\n/** SSE 解析：一行行拿 data，拼出 OpenAI 流式 chunks */\\nasync function* parseSse(response) {\\n  const reader = response.body.getReader()\\n  const decoder = new TextDecoder()\\n  let buffer = ''\\n  try {\\n    while (true) {\\n      const { done, value } = await reader.read()\\n      if (done) break\\n      buffer += decoder.decode(value, { stream: true })\\n      let idx\\n      while ((idx = buffer.indexOf('\\\\n')) >= 0) {\\n        const line = buffer.slice(0, idx).trim()\\n        buffer = buffer.slice(idx + 1)\\n        if (!line.startsWith('data:')) continue\\n        const data = line.slice(5).trim()\\n        if (!data) continue\\n        if (data === '[DONE]') return\\n        try { yield JSON.parse(data) } catch { /* 忽略坏行 */ }\\n      }\\n    }\\n  } finally {\\n    reader.releaseLock()\\n  }\\n}\\n\\n/** 把 OpenAI 流式 chunk 翻译成 DSH 需要的块事件 */\\nasync function* translateStream(rawChunks, estimateInput) {\\n  let nextIndex = 0\\n  let textBlock = null\\n  let reasoningBlock = null\\n  const toolBlocks = new Map()\\n  const order = []\\n  let finish = null\\n  let usage = null\\n\\n  const open = (kind) => {\\n    const block = { index: nextIndex++, kind, text: '' }\\n    order.push(block)\\n    return block\\n  }\\n\\n  for await (const chunk of rawChunks) {\\n    const choices = chunk.choices || []\\n    for (const choice of choices) {\\n      const delta = choice.delta || {}\\n      const rc = delta.reasoning_content\\n      if (typeof rc === 'string' && rc.length > 0) {\\n        if (!reasoningBlock) {\\n          reasoningBlock = open('reasoning')\\n          yield { type: 'block-start', index: reasoningBlock.index, blockType: 'reasoning' }\\n        }\\n        reasoningBlock.text += rc\\n        yield { type: 'reasoning-delta', index: reasoningBlock.index, text: rc }\\n      }\\n      const content = delta.content\\n      if (typeof content === 'string' && content.length > 0) {\\n        if (!textBlock) {\\n          textBlock = open('text')\\n          yield { type: 'block-start', index: textBlock.index, blockType: 'text' }\\n        }\\n        textBlock.text += content\\n        yield { type: 'text-delta', index: textBlock.index, text: content }\\n      }\\n      for (const call of delta.tool_calls || []) {\\n        const idx = call.index || 0\\n        let block = toolBlocks.get(idx)\\n        if (!block) {\\n          block = open('tool-call')\\n          toolBlocks.set(idx, block)\\n          yield { type: 'block-start', index: block.index, blockType: 'tool-call' }\\n        }\\n        const fn = call.function || {}\\n        if (call.id) block.callId = call.id\\n        if (fn.name) block.name = fn.name\\n        if (fn.arguments) {\\n          block.text += fn.arguments\\n          yield { type: 'tool-call-delta', index: block.index, name: block.name || '', argumentsDelta: fn.arguments }\\n        }\\n      }\\n      if (chunk.finish_reason === 'length') finish = { kind: 'max-tokens' }\\n    }\\n    if (chunk.usage) usage = mapUsage(chunk.usage)\\n  }\\n\\n  // 收尾：补全块\\n  for (const block of order) {\\n    switch (block.kind) {\\n      case 'text': yield { type: 'block-end', index: block.index, block: { type: 'text', text: block.text } }; break\\n      case 'reasoning': yield { type: 'block-end', index: block.index, block: { type: 'reasoning', text: block.text } }; break\\n      case 'tool-call':\\n        yield {\\n          type: 'block-end',\\n          index: block.index,\\n          block: { type: 'tool-call', id: block.callId || '', name: block.name || '', arguments: block.text },\\n        }\\n        break\\n    }\\n  }\\n\\n  if (!usage && estimateInput) {\\n    const inputText = estimateInput()\\n    usage = {\\n      inputTokens: Math.ceil(inputText.length / 4),\\n      outputTokens: (textBlock?.text || '').length > 0 ? Math.ceil(textBlock.text.length / 4) : 0,\\n    }\\n  }\\n  yield { type: 'usage', usage }\\n  yield { type: 'finish', reason: finish || { kind: 'stop' } }\\n}\\n\\nfunction mapUsage(usage) {\\n  const cacheRead = usage.prompt_tokens_details?.cached_tokens || 0\\n  return {\\n    inputTokens: (usage.prompt_tokens || 0) - (cacheRead || 0),\\n    outputTokens: usage.completion_tokens || 0,\\n    ...(cacheRead ? { cacheReadTokens: cacheRead } : {}),\\n  }\\n}\\n\\n/** LlmAdapter 核心实现 */\\nclass OpenCodeZenAdapter {\\n  constructor(ctx) { this.ctx = ctx }\\n  providerInfo(provider) { return { id: provider, name: 'OpenCode Zen' } }\\n  providerRetryPolicy() {\\n    return {\\n      mode: 'normal',\\n      maxRetries: 2,\\n      retryableCodes: ['RATE_LIMITED', 'TIMEOUT', 'TRANSPORT'],\\n      backoff: { initialDelayMs: 800, maxDelayMs: 5000, jitterRatio: 0.1 },\\n    }\\n  }\\n  listModels() {\\n    return Promise.resolve(MODELS.map((m) => ({ provider: PROVIDER, id: m.id, name: m.name, description: m.description, inputModalities: ['text'] })))\\n  }\\n  resolveModel(provider, model) {\\n    const found = MODELS.find((m) => m.id === model)\\n    const reasoning = {\\n      efforts: REASONING_LEVELS,\\n      defaultEffort: DEFAULT_REASONING,\\n    }\\n    return Promise.resolve({\\n      provider,\\n      id: model,\\n      name: found?.name || model,\\n      ...(found?.description ? { description: found.description } : {}),\\n      inputModalities: ['text'],\\n      context: { contextWindow: found?.contextWindow || DEFAULT_CONTEXT_WINDOW },\\n      defaultMaxTokens: DEFAULT_MAX_TOKENS,\\n      reasoning,\\n    })\\n  }\\n\\n  async *stream(options) {\\n    const { model, messages, system, tools, maxTokens, reasoningEffort, temperature, signal } = options\\n\\n    const effort = reasoningEffort && reasoningEffort !== 'off' ? reasoningEffort : undefined\\n    const wireMessages = serializeMessages(messages, system)\\n    const wireTools = serializeTools(tools)\\n\\n    const body = {\\n      model,\\n      messages: wireMessages,\\n      stream: true,\\n      stream_options: { include_usage: true },\\n      max_tokens: maxTokens || DEFAULT_MAX_TOKENS,\\n      top_p: 0.95,\\n      ...(temperature !== undefined ? { temperature } : {}),\\n      ...(wireTools ? { tools: wireTools, tool_choice: 'auto' } : {}),\\n      ...(effort ? { reasoning_effort: effort } : {}),\\n    }\\n\\n    let lastError = null\\n    for (let attempt = 0; attempt < MAX_REQUEST_ATTEMPTS; attempt++) {\\n      if (signal?.aborted) throw aborted()\\n      try {\\n        const controller = new AbortController()\\n        const timer = setTimeout(() => controller.abort(), options.timeoutMs || 60000)\\n        const onAbort = () => controller.abort()\\n        if (signal) signal.addEventListener('abort', onAbort)\\n\\n        let response\\n        try {\\n          response = await fetch(`${OPENCODE_BASE}/chat/completions`, {\\n            method: 'POST',\\n            headers: {\\n              'Content-Type': 'application/json',\\n              Authorization: `Bearer ${resolveApiKey()}`,\\n              'User-Agent': OPENCODE_UA,\\n            },\\n            body: JSON.stringify(body),\\n            signal: controller.signal,\\n          })\\n        } finally {\\n          clearTimeout(timer)\\n          if (signal) signal.removeEventListener('abort', onAbort)\\n        }\\n\\n        if (!response.ok) {\\n          const raw = await response.text().catch(() => '')\\n          const code = response.status === 429 ? 'RATE_LIMITED' : response.status >= 500 ? 'TRANSPORT' : 'PROVIDER_ERROR'\\n          lastError = new Error(`OpenCode Zen HTTP ${response.status}: ${raw.slice(0, 300)}`)\\n          lastError.code = code\\n          if (code !== 'RATE_LIMITED' && code !== 'TRANSPORT') throw lastError\\n          await sleep(400 * (attempt + 1))\\n          continue\\n        }\\n\\n        yield* translateStream(parseSse(response), () => JSON.stringify(wireMessages))\\n        return\\n      } catch (err) {\\n        if (signal?.aborted) throw aborted()\\n        if (err.name === 'AbortError' && !options.timeoutMs) throw err\\n        lastError = err\\n        if (attempt < MAX_REQUEST_ATTEMPTS - 1) await sleep(400 * (attempt + 1))\\n      }\\n    }\\n    throw lastError || new Error('OpenCode Zen request failed')\\n  }\\n}\\n\\nfunction aborted() {\\n  const e = new Error('OpenCode Zen request aborted by caller')\\n  e.code = 'ABORTED'\\n  return e\\n}\\n\\nfunction apply(ctx) {\\n  ctx.llm.registerAdapter([PROVIDER], new OpenCodeZenAdapter(ctx))\\n  const keys = loadPoolKeys()\\n  log(ctx, 'info', `provider \\\"${PROVIDER}\\\" registered, ${MODELS.length} free models, ${keys.length} key(s) in rotation`)\\n}\\n\\nmodule.exports = { apply, inject, name, OpenCodeZenAdapter, PROVIDER, MODELS, resolveApiKey }\"\n    }\n  ],\n  \"inventory\": {\n    \"schema_version\": 1,\n    \"revision\": \"62e90514d64aaf3920a27e7fab6678e13ccf810a\",\n    \"component\": \"\",\n    \"coverage\": \"git tracked files at exact commit; component scope only\",\n    \"omitted_non_regular\": [],\n    \"tools\": {\n      \"loc\": {\n        \"name\": \"sloc\",\n        \"version\": \"0.3.2\",\n        \"command\": \"node node_modules/sloc/bin/sloc --format json --details <selected-files-directory>\"\n      },\n      \"parser\": {\n        \"name\": \"typescript\",\n        \"version\": \"5.9.3\"\n      }\n    },\n    \"content_digest\": \"ac4f3180b2f02017fbd4fa9f5ff6d4356d7fff514b68a118f73d3f843d3f7ae3\",\n    \"groups\": [\n      {\n        \"extension\": \".js\",\n        \"role\": \"source\",\n        \"files\": 1,\n        \"lines\": 371,\n        \"code\": 316,\n        \"comments\": 28,\n        \"blank\": 31\n      },\n      {\n        \"extension\": \".md\",\n        \"role\": \"source\",\n        \"files\": 2,\n        \"lines\": 150,\n        \"words\": 1149\n      }\n    ],\n    \"excluded\": [],\n    \"skills\": {\n      \"entry_candidates\": [],\n      \"non_example_candidates\": 0,\n      \"status\": \"ownership_and_runtime_registration_require_review\"\n    },\n    \"capabilities\": {\n      \"agents\": [],\n      \"tools\": [],\n      \"commands\": [],\n      \"events\": [],\n      \"timers\": [\n        {\n          \"path\": \"lib/index.js\",\n          \"line\": 54,\n          \"api\": \"setTimeout\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"lib/index.js\",\n          \"line\": 315,\n          \"api\": \"setTimeout\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        }\n      ],\n      \"ui\": []\n    },\n    \"capability_summary\": {\n      \"agents\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"tools\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"commands\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"events\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"timers\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 2,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"ui\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      }\n    },\n    \"parse_errors\": [],\n    \"limitations\": [\n      \"LOC uses pinned sloc total; comment and source counts can overlap. Files use visible synthetic staging names because sloc ignores dot-prefixed paths; Markdown is staged as HTML for total lines only, and cjs/mts/cts are staged as js/ts because CLI aliases are ineffective.\",\n      \"Markdown words: one Han character or one contiguous non-Han letter/number word; markup and fenced code included.\",\n      \"Generated/vendor exclusions are heuristics; manually identify copied or bundled third-party code.\",\n      \"Agent counts are preset-definition candidates, not AGENTS.md, prompt roles, spawned instances or runtime availability.\",\n      \"Zero static candidates means not detected, not confirmed absent. YAML/JSON preset composition, aliases, dynamic factories and external providers need manual review.\"\n    ]\n  }\n}\n",
+            "sha256": "1b27a730b19b0e23ace99a4bfc1f596941c776c25a7ee9ccab8849ccc0765757"
+        }
+    },
+    "unavailable_artifacts": []
+}

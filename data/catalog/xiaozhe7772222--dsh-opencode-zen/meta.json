@@ -1,0 +1,58 @@
+{
+    "repository": "xiaozhe7772222/dsh-opencode-zen",
+    "repository_id": 1336347608,
+    "captured_at": "2026-12-01T04:48:20.777Z",
+    "window_start": "2026-11-01T04:48:20.777Z",
+    "stars": 31,
+    "pushed_at": "2026-08-20T18:06:48Z",
+    "issues": {
+        "open": null,
+        "closed": null,
+        "created_30d": null,
+        "closed_30d": 0,
+        "updated_30d": 1
+    },
+    "errors": [
+        {
+            "target": "open",
+            "message": "GitHub request failed for search/issues?q=repo%3Axiaozhe7772222%2Fdsh-opencode-zen%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID C9C8:E73A4:12B5B47:3A42131:6B0E5269 and timestamp 2026-12-01 04:51:53 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed",
+            "message": "GitHub request failed for search/issues?q=repo%3Axiaozhe7772222%2Fdsh-opencode-zen%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID CA1A:3AF4F5:128FEE9:39D55BF:6B0E526A and timestamp 2026-12-01 04:51:54 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "created_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Axiaozhe7772222%2Fdsh-opencode-zen%20is%3Aissue%20created%3A2026-11-01T04%3A48%3A20.777Z..2026-12-01T04%3A48%3A20.777Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID CA8A:2226BD:151CC8C:41DF5F7:6B0E526B and timestamp 2026-12-01 04:51:56 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-11-30T14:30:35.446Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "3d94713b8e41608bd04007420f153f9755f027cb",
+        "blob_sha": "60d1d319d971bb528b329344717a4f6b60fd02bd",
+        "errors_blob_sha": "ffc6aa5e70890d47183518d9bdbc548bad22611f",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-opencode-zen",
+        "captured_at": "2026-12-01T04:48:20.777Z",
+        "window_start": "2026-11-01",
+        "window_end": "2026-11-30",
+        "downloads_30d": 194,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/dsh-opencode-zen",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-09-23T13:01:58.538Z",
+            "captured_at": "2026-12-01T04:48:20.777Z",
+            "source_url": "https://registry.npmjs.org/dsh-opencode-zen",
+            "error": null,
+            "latest_version": "0.3.5",
+            "latest_published_at": "2026-09-24T04:30:32.155Z",
+            "latest_error": null
+        }
+    }
+}

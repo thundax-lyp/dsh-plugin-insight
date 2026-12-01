@@ -1,0 +1,54 @@
+{
+    "repository": "seven282/oss-prompt-optimizer",
+    "repository_id": 1335739077,
+    "captured_at": "2026-12-01T04:48:20.777Z",
+    "window_start": "2026-11-01T04:48:20.777Z",
+    "stars": 30,
+    "pushed_at": "2026-11-28T07:23:24Z",
+    "issues": {
+        "open": 5,
+        "closed": 0,
+        "created_30d": 0,
+        "closed_30d": null,
+        "updated_30d": null
+    },
+    "errors": [
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Aseven282%2Foss-prompt-optimizer%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-01T04%3A48%3A20.777Z..2026-12-01T04%3A48%3A20.777Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID AE1C:39AFD0:13D6D81:3DE4104:6B0E5293 and timestamp 2026-12-01 04:52:35 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Aseven282%2Foss-prompt-optimizer%20is%3Aissue%20updated%3A2026-11-01T04%3A48%3A20.777Z..2026-12-01T04%3A48%3A20.777Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 729E:14B3F9:10918CA:342EE79:6B0E5294 and timestamp 2026-12-01 04:52:38 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-11-30T14:30:35.446Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "3d94713b8e41608bd04007420f153f9755f027cb",
+        "blob_sha": "60d1d319d971bb528b329344717a4f6b60fd02bd",
+        "errors_blob_sha": "ffc6aa5e70890d47183518d9bdbc548bad22611f",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "oss-prompt-optimizer",
+        "captured_at": "2026-11-29T07:34:47.248Z",
+        "window_start": "2026-10-30",
+        "window_end": "2026-11-28",
+        "downloads_30d": 3563,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-30:2026-11-28/oss-prompt-optimizer",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-08-16T11:58:10.232Z",
+            "captured_at": "2026-11-29T07:34:47.248Z",
+            "source_url": "https://registry.npmjs.org/oss-prompt-optimizer",
+            "error": null,
+            "latest_version": "1.13.4",
+            "latest_published_at": "2026-11-24T01:09:27.744Z",
+            "latest_error": null
+        }
+    }
+}

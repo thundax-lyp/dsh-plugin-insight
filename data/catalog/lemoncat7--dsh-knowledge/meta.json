@@ -1,0 +1,54 @@
+{
+    "repository": "lemoncat7/dsh-knowledge",
+    "repository_id": 1336616218,
+    "captured_at": "2026-12-01T04:48:20.777Z",
+    "window_start": "2026-11-01T04:48:20.777Z",
+    "stars": 30,
+    "pushed_at": "2026-11-26T07:07:23Z",
+    "issues": {
+        "open": 1,
+        "closed": 13,
+        "created_30d": 3,
+        "closed_30d": null,
+        "updated_30d": null
+    },
+    "errors": [
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Alemoncat7%2Fdsh-knowledge%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-01T04%3A48%3A20.777Z..2026-12-01T04%3A48%3A20.777Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 7280:1188FE:1031618:330161A:6B0E5293 and timestamp 2026-12-01 04:52:36 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Alemoncat7%2Fdsh-knowledge%20is%3Aissue%20updated%3A2026-11-01T04%3A48%3A20.777Z..2026-12-01T04%3A48%3A20.777Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 72CC:2F2FD3:FD8108:320D58E:6B0E5295 and timestamp 2026-12-01 04:52:38 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-11-30T14:30:35.446Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "3d94713b8e41608bd04007420f153f9755f027cb",
+        "blob_sha": "60d1d319d971bb528b329344717a4f6b60fd02bd",
+        "errors_blob_sha": "ffc6aa5e70890d47183518d9bdbc548bad22611f",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "@lemoncat7/dsh-knowledge",
+        "captured_at": "2026-11-30T00:22:11.941Z",
+        "window_start": "2026-10-31",
+        "window_end": "2026-11-29",
+        "downloads_30d": 9424,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-31:2026-11-29/%40lemoncat7%2Fdsh-knowledge",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-08-18T03:31:34.487Z",
+            "captured_at": "2026-11-30T00:22:11.941Z",
+            "source_url": "https://registry.npmjs.org/%40lemoncat7%2Fdsh-knowledge",
+            "error": null,
+            "latest_version": "2.23.2",
+            "latest_published_at": "2026-11-26T07:23:57.736Z",
+            "latest_error": null
+        }
+    }
+}
