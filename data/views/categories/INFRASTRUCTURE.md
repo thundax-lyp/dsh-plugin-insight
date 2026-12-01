@@ -54,6 +54,7 @@
 | [DSH Desktop Hub](#plugin-1335654115-root) | 用桌面窗口运行 DSH Web UI，集中管理插件、MCP 和 Skills，提供转换预览、操作进度与配置备份。 | 先在隔离HOME试预览和小型扩展，分别检查配置文件、进程终态与功能；异常就停止新操作回原生工具和备份。 |
 | [DSH Ecosystem Spec](#plugin-1336850842-root) | 汇集 DSH 社区协议、实现与准入 Profile，并提供索引结构校验。 | [Q03](../../plugins/t-auto--dsh-ecosystem-spec/INSIGHT.md#research-q03) 小样本声明对照后评估维护负担。 |
 | [DSH Full Remote](#plugin-1334709708-root) | 以设备认证代理开放同一DSH宿主完整Web特权访问，并提供跨会话远程待答控制台。 | [Q05](../../plugins/juanwang-buaa--dsh-full-remote/INSIGHT.md#research-q05)可信个人设备/隔离Host受限试用；生产全权限长期暴露先观察，核撤销和不明提交后才扩大。 |
+| [DSH Harbor](#plugin-1343028017-root) | 在 DeepSeek Harness 查看插件能力声明、源码线索、运行时注册信息与冲突，并可执行升级前兼容预检。 | [Q03](../../plugins/zseven-w--dsh-harbor/INSIGHT.md#research-q03) 先用本地报告核一项声明。 |
 | [DSH HoneyBee / DSHB](#plugin-1355618827-packages-dshb) | 在 DSH 中管理 SSH/Docker 节点并路由文件、命令与终端，提供工作区指令和多实例会话同步。 | [Q03](../../plugins/artenx--dsh-honeybee--packages-dshb/INSIGHT.md#research-q03) 保持观察。 |
 | [DSH Interconnect](#plugin-1333084899-root) | 通过持久 WebSocket 连接 DeepSeek Harness 实例，提供配对、会话发现和消息交接。 | [Q04](../../plugins/chinesezjc--dsh-interconnect/INSIGHT.md#research-q04) 用隔离双实例合成消息试用，超时先核对目标，不盲目重发。 |
 | [DSH MCP Manager](#plugin-1333306299-root) | 在 DeepSeek Harness 中管理 OAuth 或 stdio MCP 服务、工作区工具范围及按需工具。 | 关注已知两个工作区在 native 显示的工具集能否正确分开，使用无凭据且只读的受控服务。 |
@@ -106,6 +107,7 @@
 | [dsh-launcher](#plugin-1333146829-root) | Windows轻量启动器，双击启动DSH并管理服务生命周期与诊断。 | [Q03](../../plugins/ruler4396--dsh-launcher/INSIGHT.md#research-q03)新增部署observe；既有用户先离线清点、备份与人工审诊断，副本评估退出，不为假设安装停更版本。 |
 | [dsh-llm-balance](#plugin-1366370702-root) | 在DSH常驻卡片显示DeepSeek/Moonshot余额与Kimi/OpenCode订阅窗口，按源缓存并保留失败旧值。 | 先观察；可信个人单账号route对照，限定sources并明确OAuth写回，默认先禁token持久化。 |
 | [dsh-llm-workbuddy](#plugin-1333868738-root) | 为 DSH 提供 WorkBuddy API Key、账号登录和会话独立凭据选择。 | [Q03](../../plugins/axiaohungry--dsh-llm-workbuddy/INSIGHT.md#research-q03) 单号验收后测试双号并发。 |
+| [dsh-login](#plugin-1336864972-root) | 为 DeepSeek Harness Web 提供多用户登录、账户管理与按角色控制的界面和会话访问。 | [Q03](../../plugins/islibaodong--dsh-login/INSIGHT.md#research-q03) 仅用私有隔离配置观察并核对常规角色动作。 |
 | [dsh-m 插件市场](#plugin-1355583974-root) | 为 DSH Web 提供社区与精选插件目录、安装管理、Agent 工具和独立 CLI。 | 在可丢弃的 Web profile 只试一个可信小包，记录 origin、精确版本、锁完整性及安装前状态，再验证卸载和失败回执。 |
 | [dsh-mcp-manager](#plugin-1336044501-packages-dsh-mcp-manager) | 在 DSH Web 中管理 MCP 服务目录、配置和生命周期。 | 先在回环的独立 profile 配置一个无需凭据的可信本地示例，核对作用域、连接与一次工具响应。 |
 | [dsh-mcp-panel](#plugin-1333768172-root) | 为官方MCP桥提供配置、诊断、备份写入和宿主管道试调用。 | [Q03](../../plugins/perrylink--dsh-mcp-panel/INSIGHT.md#research-q03) 只读trial和副本写入分开验收。 |
@@ -912,6 +914,22 @@
 > **建议**：[Q05](../../plugins/juanwang-buaa--dsh-full-remote/INSIGHT.md#research-q05)任务级短期能力票据/越界拒绝/回执，故障和授权对照验净收益，未实现不加分。
 
 [查看完整分析](../../plugins/juanwang-buaa--dsh-full-remote/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1343028017-root"></a>
+
+## [DSH Harbor](../../plugins/zseven-w--dsh-harbor/INSIGHT.md)
+
+[![GitHub ★ 31](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=31&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/ZSeven-W/dsh-harbor) [![npm 30d 823](https://img.shields.io/static/v1?label=npm+30d&message=823&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@zseven-w/dsh-harbor) [![最新发布 2026-10-06](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-10-06&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@zseven-w/dsh-harbor)
+
+> **用途**：维护多个 DSH profile、在升级前想解释安装声明与运行态差异的操作者。
+
+> **亮点**：[Q01](../../plugins/zseven-w--dsh-harbor/INSIGHT.md#research-q01) 在同一报告结合清单、源码及当前运行态。[Q02](../../plugins/zseven-w--dsh-harbor/INSIGHT.md#research-q02) 保留未归属与同名冲突，作为人工复核线索。
+
+> **思考**：[Q02](../../plugins/zseven-w--dsh-harbor/INSIGHT.md#research-q02) 声明键相合不足以证明实际定义者。[Q03](../../plugins/zseven-w--dsh-harbor/INSIGHT.md#research-q03) 升级预检与本地扫描有不同网络和执行边界。
+
+> **建议**：[Q04](../../plugins/zseven-w--dsh-harbor/INSIGHT.md#research-q04) 匹配静态路径与独立注册来源，比较是否减少同名或动态注册造成的误判。
+
+[查看完整分析](../../plugins/zseven-w--dsh-harbor/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1355618827-packages-dshb"></a>
 
@@ -1744,6 +1762,22 @@
 > **建议**：[Q03](../../plugins/axiaohungry--dsh-llm-workbuddy/INSIGHT.md#research-q03) 双账号对照错误归因与配置成本。
 
 [查看完整分析](../../plugins/axiaohungry--dsh-llm-workbuddy/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1336864972-root"></a>
+
+## [dsh-login](../../plugins/islibaodong--dsh-login/INSIGHT.md)
+
+[![GitHub ★ 34](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=34&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/islibaodong/dsh-login) [![npm 30d 4,977](https://img.shields.io/static/v1?label=npm+30d&message=4%2C977&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@islibaodong/dsh-login) [![最新发布 2026-11-23](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-23&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@islibaodong/dsh-login)
+
+> **用途**：想让少数可信成员各自使用同一私有 DSH Web 的自托管团队。
+
+> **亮点**：[Q01](../../plugins/islibaodong--dsh-login/INSIGHT.md#research-q01) 与 [Q02](../../plugins/islibaodong--dsh-login/INSIGHT.md#research-q02) 把可撤销的用户身份、宿主连接和会话可见性接入同一 Web 目标，支持跨会话关注归属。
+
+> **思考**：[Q02](../../plugins/islibaodong--dsh-login/INSIGHT.md#research-q02) 依赖接线管理会话归属，并无独立系统身份和宿主级资源隔离证明。[Q03](../../plugins/islibaodong--dsh-login/INSIGHT.md#research-q03) 不能据源码承诺公开多租户部署。
+
+> **建议**：[Q04](../../plugins/islibaodong--dsh-login/INSIGHT.md#research-q04) 将宿主版本、角色和实际允许行为绑定为验收资料，测试升级后配置变更是否导致权限判断变化。
+
+[查看完整分析](../../plugins/islibaodong--dsh-login/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1355583974-root"></a>
 
@@ -3893,4 +3927,4 @@
 
 ## 更新时间
 
-2026-11-30
+2026-12-01

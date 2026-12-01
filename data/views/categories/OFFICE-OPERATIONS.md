@@ -20,6 +20,7 @@
 | [chicheng-stats](#plugin-1335725068-root) | DSH Web 全局用量统计、历史会话回填和可配置侧栏面板，附 DeepSeek 平台余额提示。 | 先禁用平台 token 导入，仅测本地统计并对账；再评估同源 API 和浏览器凭据边界；详见[Q03](../../plugins/534119219--chicheng-stats/INSIGHT.md#research-q03)。 |
 | [DeepSeek Harness GenUI](#plugin-1334554248-root) | 以可保存任务状态和受控桥接的生成应用承接多轮任务 | [Q04](../../plugins/pengyue-polaron--deepseek-harness-genui/INSIGHT.md#research-q04) 先测无外部权限表单，再测撤权与回退。 |
 | [DeepSeek Harness Intelligent UI](#plugin-1412721907-root) | 在 DSH 会话内生成可交互组件、更新视图和运行隔离小部件。 | 先用固定非敏感小表核对实际筛选和一次补丁，结果不符则恢复原表，见 [Q04](../../plugins/dreamfarer-space--deepseek-harness-intelligent-ui/INSIGHT.md#research-q04)。 |
+| [DSH DingTalk](#plugin-1340650048-root) | 把钉钉消息连接到 DeepSeek Harness，可用聊天机器人接收任务并返回模型答复。 | [Q04](../../plugins/dingtalk-real-ai--dsh-dingtalk/INSIGHT.md#research-q04) 当前观察一个个人测试聊天，权限、工作区和回复均能对照才考虑继续。 |
 | [DSH Email](#plugin-1333512933-root) | 在 DSH 中浏览、搜索邮件并编辑回复草稿，支持确认发送与可选邮件任务。 | 试用只限虚构邮件的草稿预览与禁止外发的替身，关闭定时与邮件任务。 |
 | [DSH Files](#plugin-1333699356-root) | 在 DSH 内查找和引用已上传附件，通过宿主文件系统抽取常见办公文档的文字。 | [Q04](../../plugins/taxueseek--dsh-files/INSIGHT.md#research-q04) 在单用户测试 profile 用公开文字 PDF 验证检索、引用和按页抽取。 |
 | [DSH fnOS Integration](#plugin-1374007757-plugins-dsh-fnos-plugin) | 把NAS授权目录、文件打开和主题接入fnOS应用载体 | [Q04](../../plugins/fnosp--fnos-dsh--plugins-dsh-fnos-plugin/INSIGHT.md#research-q04) 只在单用户隔离测试目录观察，先审外层网关和直达宿主路径；依赖多用户隔离的部署应继续使用fnOS原生文件管理器，直至逐入口证明用户权限。 |
@@ -198,6 +199,22 @@
 > **建议**：让用户核对版本与来源，比较能否减少误把本地筛选当作数据更新，见 [Q05](../../plugins/dreamfarer-space--deepseek-harness-intelligent-ui/INSIGHT.md#research-q05)。
 
 [查看完整分析](../../plugins/dreamfarer-space--deepseek-harness-intelligent-ui/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1340650048-root"></a>
+
+## [DSH DingTalk](../../plugins/dingtalk-real-ai--dsh-dingtalk/INSIGHT.md)
+
+[![GitHub ★ 32](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=32&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/DingTalk-Real-AI/dsh-dingtalk) [![npm 30d 2,535](https://img.shields.io/static/v1?label=npm+30d&message=2%2C535&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@dingtalk-real-ai/dsh-dingtalk) [![最新发布 2026-10-14](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-10-14&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@dingtalk-real-ai/dsh-dingtalk)
+
+> **用途**：已经有 DSH 工作区和获准钉钉账号的用户希望从聊天交付一个非敏感任务。
+
+> **亮点**：[Q01](../../plugins/dingtalk-real-ai--dsh-dingtalk/INSIGHT.md#research-q01) 把钉钉输入映射到既有 DSH 工作区和会话，[Q02](../../plugins/dingtalk-real-ai--dsh-dingtalk/INSIGHT.md#research-q02) 对数字员工的已接受事件做串联审计和重复识别。
+
+> **思考**：[Q02](../../plugins/dingtalk-real-ai--dsh-dingtalk/INSIGHT.md#research-q02) 的事件登记早于实际回调，不能作为最终交付。[Q03](../../plugins/dingtalk-real-ai--dsh-dingtalk/INSIGHT.md#research-q03) 的恢复也可能改到新会话。
+
+> **建议**：[Q04](../../plugins/dingtalk-real-ai--dsh-dingtalk/INSIGHT.md#research-q04) 提议补充从已接受事件到实际模型结果和平台回执的状态，以检验不明交付时是否能少重试。
+
+[查看完整分析](../../plugins/dingtalk-real-ai--dsh-dingtalk/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1333512933-root"></a>
 
@@ -1003,4 +1020,4 @@
 
 ## 更新时间
 
-2026-11-30
+2026-12-01

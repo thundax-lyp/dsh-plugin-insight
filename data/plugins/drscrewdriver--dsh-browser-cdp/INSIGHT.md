@@ -2,17 +2,17 @@
 
 [返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)
 
-源码版本：[0f93d7b](https://github.com/drscrewdriver/dsh-browser-cdp/tree/0f93d7bfa9ec760a4a0045993a3bda7e8de2f808)
+源码版本：[29ad28b](https://github.com/drscrewdriver/dsh-browser-cdp/tree/29ad28b2ca974728424b1c9133ce45ccee5c630f)
 
 <!-- BEGIN META -->
-[![GitHub ★ 43](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=43&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/drscrewdriver/dsh-browser-cdp) [![npm 30d 30,270](https://img.shields.io/static/v1?label=npm+30d&message=30%2C270&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-browser-cdp) [![最新发布 2026-11-13](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-13&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-browser-cdp)
+[![GitHub ★ 51](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=51&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/drscrewdriver/dsh-browser-cdp) [![npm 30d 130,503](https://img.shields.io/static/v1?label=npm+30d&message=130%2C503&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-browser-cdp) [![最新发布 2026-11-29](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-29&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-browser-cdp)
 <!-- END META -->
 
-> **功能**：在 DeepSeek Harness 中接入结构化浏览器工具和可交互的页面观察窗。
+> **功能**：在 DSH 会话中接入浏览器操作工具和实时观察面板，可连接多种浏览后端。
 
-> **亮点**：[Q01](#research-q01) 和 [Q02](#research-q02) 说明，可以把按需浏览工具和人能看见的页面输入放进一个宿主流程，便于记录任务目标和人工接手。
+> **亮点**：[Q01](#research-q01) 让人工在同一宿主观察浏览目标和操作状态。[Q03](#research-q03) 将渲染读取与进程池接口分开，使维护方可单独核对进程状态。
 
-> **主要限制**：[Q02](#research-q02) 的输入门禁只检查 cookie 键形状，部分 CLI 帧有回退。[Q03](#research-q03) 的评审终止只是回执，仍需核实目标页面和外发边界。
+> **主要限制**：[Q02](#research-q02) 当前宿主信任委托与兼容路径的强度不同，浏览目标及远程部署仍需独立核对。[Q04](#research-q04) 评审停止回执不证明页面符合任务。
 
 **本文目录**
 
@@ -26,10 +26,10 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · DSH 的浏览工具怎样出现和收回？](#detail-section-11)
-  - [Q02 · 人能否看见实际目标并接过鼠标？](#detail-section-12)
-  - [Q03 · 自动评审回路给出什么结论，传送哪些材料？](#detail-section-13)
-  - [Q04 · 观察试用的成本、数据边界与退出怎么核查？](#detail-section-14)
+  - [Q01 · 如何从 DSH 发起浏览并核对正在观察的是同一个标签页？](#detail-section-11)
+  - [Q02 · 新版 Web 防护是否仍完全依赖插件自己的兼容检查？](#detail-section-12)
+  - [Q03 · 状态面从抓取服务独立出来之后有什么增量和限制？](#detail-section-13)
+  - [Q04 · 用什么判据决定是否从人工观察切换到插件，评审结论如何复核？](#detail-section-14)
 
 <a id="detail-section-1"></a>
 
@@ -39,9 +39,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：需要用 DSH 操作测试网页且希望随时查看真实标签页的开发者，可以先在空白浏览空间核对现状。
+> **用途**：需要检查测试网站的开发者希望观察代理的实际标签并在目标错误时接手。合格结果是面板目标和测试页一致且操作可复核。
 
-原办法是用普通浏览器手工打开、截图、操作和汇报结果，必要时另用 CLI 或 DevTools。
+手工打开测试页面、截图和确认，再将结论传回 DSH。若步骤很少，用户直接操作的准备成本可能更低。
 
 <a id="detail-section-3"></a>
 
@@ -51,64 +51,63 @@
 
 | 能力 | 主要用途 | 使用条件与边界 |
 |---|---|---|
-| 浏览工具 | 发出浏览及页面读取指令 | 工具深度按活动与配置 |
-| 观察及接手 | 从 DSH 看帧和发送输入 | 核对实时目标与图像 |
-| 评审回路 | 在预算内尝试网页任务 | 可向配置服务送页面状态，回执需要验收 |
+| 浏览工具 | 在会话中操作授权测试页 | 依赖浏览后端和有效目标 |
+| 观察面板 | 核对标签状态或人工接手 | 依赖 Web 和宿主信任服务 |
+| 池状态服务 | 核对浏览实例 | 由有权维护者使用，隔离未验收 |
 
 #### 启动与依赖
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
 |---|---|---|---|
-| DSH 与浏览器工具服务 | 必需 | 挂载模型工具 | 工具不可用于会话 |
-| Web Server 与可用浏览器后端 | 观察和接管必需 | 承载图像和输入 | 无观察或通道降级 |
-| FFmpeg 或远程评审 | 对应可选能力需要 | 编码或评审 | 对应能力不可用或回退 |
+| DSH 与 Node >=22 | 必需 | 加载宿主工具 | 无法确认可用 |
+| Web Server、浏览后端 | 面板所需 | 提供实际观察 | 界面缺失或能力降级 |
+| 评审服务 | 可选 | 辅助判断页面状态 | 使用人工判断 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
 |---|---|---|
-| 准备 | 开发者创建空白测试空间 | 无复用登录 |
-| 观察 | 核对 URL、目标和新帧 | 标签与当前任务一致 |
-| 接手 | 在公开页面试一次动作 | 页面状态确实改变 |
-| 退出 | 断开观察和浏览连接 | 回到普通浏览器 |
+| 准备 | 用户选空白配置与本地测试页 | 无真实账号资料 |
+| 观察 | 用户核对目标 ID、标题和画面 | 匹配后才继续 |
+| 退出 | 用户关闭观察连接 | 状态不明时退回手工 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
 |---|---|---|---|
-| 首次使用 | 浏览器进程和构建资源 | 核对兼容与空间 | 安装耗时未知 |
-| 持续使用 | 截图与评审开销 | 验证目标及外发条件 | 单任务成本未知 |
-| 失败恢复 | 重新连线或重新登录 | 核对误操作并恢复手工 | 停止和复原时间未知 |
+| 首次使用 | 浏览器进程、可选扩展 | 配置与核对 | 真实耗时未知 |
+| 持续使用 | 画面编码、进程及可选外部评审 | 人工确认页面 | 执行量和费用未知 |
+| 失败恢复 | 释放或重建临时实例 | 人工回查页面与状态 | 恢复耗时未知 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
 |---|---|---|
-| 工具分层 | 按活动和配置注册 | 模型上下文净降幅 |
-| 人工接手 | 实际输入转发并查目标 | 错帧、焦点和更新延迟 |
-| 评审回路 | 有限预算及停止回执 | 正确结束及数据边界 |
+| 人工接手 | 有工具及观察入口 | 实际切换准确率 |
+| 进程可见性 | 分开读取活动与停止状态 | 跨环境一致性 |
+| 状态评审 | 有停止理由与预算反馈 | 外部效果与误判率 |
 
-> **思考**：[Q02](#research-q02) 的输入门禁只检查 cookie 键形状，部分 CLI 帧有回退。[Q03](#research-q03) 的评审终止只是回执，仍需核实目标页面和外发边界。
+> **思考**：[Q02](#research-q02) 当前宿主信任委托与兼容路径的强度不同，浏览目标及远程部署仍需独立核对。[Q04](#research-q04) 评审停止回执不证明页面符合任务。
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q01](#research-q01) 和 [Q02](#research-q02) 说明，可以把按需浏览工具和人能看见的页面输入放进一个宿主流程，便于记录任务目标和人工接手。
+> **亮点**：[Q01](#research-q01) 让人工在同一宿主观察浏览目标和操作状态。[Q03](#research-q03) 将渲染读取与进程池接口分开，使维护方可单独核对进程状态。
 
-[Q02](#research-q02) 的 worker 复核目标存活与独立错误回执，便于区分画面和输入；[Q03](#research-q03) 的预算仍需要最终页面验收。
+生命周期注册和进程状态与浏览读取分开，支持用空池状态测试接口，按设置刷新观察目标。
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-[Q02](#research-q02) 的输入门禁只检查 cookie 键形状，部分 CLI 帧有回退。[Q03](#research-q03) 的评审终止只是回执，仍需核实目标页面和外发边界。
+[Q02](#research-q02) 当前宿主信任委托与兼容路径的强度不同，浏览目标及远程部署仍需独立核对。[Q04](#research-q04) 评审停止回执不证明页面符合任务。
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-[Q04](#research-q04) 先观察空白测试空间的公开页面，目标或状态不能确认时断开连接并退回手工操作。
+[Q04](#research-q04) 只在空白配置和授权合成测试网页上试查可观察性，先关外部评审。目标或来源拿不准时断开连接，退回普通浏览器。
 
 <a id="detail-section-7"></a>
 
@@ -116,18 +115,18 @@
 
 **核查状态**：已检查源码。
 
-固定源码支持宿主注册、Web 转发和有限动作路径。实际通道隔离、安全性、输出质量与控制效果等待独立验证。
+固定源码支持宿主接线、信任委托和进程池状态接口。跨会话隔离、出站范围与实际效果待验证。
 
-- 已检查：作者 README、包清单、源码路径 cordis.patch.yml、lib/index.js、src/index.ts、src/cast-server.ts、src/worker/cdp-cast-worker.ts、src/jev/attempt.ts、src/jev/judge.ts、package.json、src/cdp/capabilities.ts、README.md 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 package.json、cordis.patch.yml、src/index.ts、src/client/index.ts、src/gateway.ts、src/cast-server.ts、src/browser-fetch.ts、src/quick-search-service.ts、tests/host-smoke.test.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：固定宿主注册、Web 输入及帧代理、目标保护、任务作用域和有限评审路径。未执行宿主、浏览器、外部服务、下载、登录搬迁或内置运行时审计。
-- 下一步：用公开页面对照手工与插件浏览，以目标 ID、URL 和截图核对动作，再测试 [Q03](#research-q03) 所列数据约束能否减少误报。
+- 边界：源码核查限双端加载、目标与信任路径、独立进程池服务和评审边界。未逐一执行附加后端。
+- 下一步：仅检查固定源码、已提交清单和覆盖断言。未发起浏览会话、测试运行或远程调用。
 
 **分析版本**
 
 - **仓库**：[drscrewdriver/dsh-browser-cdp](https://github.com/drscrewdriver/dsh-browser-cdp)
-- **版本号**：1.9.51（[固定提交 0f93d7b](https://github.com/drscrewdriver/dsh-browser-cdp/tree/0f93d7bfa9ec760a4a0045993a3bda7e8de2f808)）
-- **版本日期**：2026-11-13（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：1.20.0-rc.12（[固定提交 29ad28b](https://github.com/drscrewdriver/dsh-browser-cdp/tree/29ad28b2ca974728424b1c9133ce45ccee5c630f)）
+- **版本日期**：2026-12-01（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -135,9 +134,9 @@
 
 <a id="innovation"></a>
 
-[Q03](#research-q03) 提出限定评审可送的数据类别，并分别核对模型停止决定与只读页面事实；用误报和额外调用成本检验。
+[Q04](#research-q04) 将实际标题和目标 ID 加入用户验收，并限制对外评审数据类别，可能减少错页或误判，需测时间成本。
 
-用公开页面对照手工与插件浏览，以目标 ID、URL 和截图核对动作，再测试 [Q03](#research-q03) 所列数据约束能否减少误报。
+仅检查固定源码、已提交清单和覆盖断言。未发起浏览会话、测试运行或远程调用。
 
 <a id="detail-section-9"></a>
 
@@ -150,138 +149,194 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .mjs | source | 23 | 14251 | 10604 | 3230 | — |
-| .md | source | 33 | 7907 | — | — | 137126 |
-| .js | source | 10 | 32759 | 29263 | 3512 | — |
-| .ts | source | 76 | 32227 | 23131 | 7634 | — |
-| .ts | test | 94 | 15477 | 12523 | 1718 | — |
-| .mjs | test | 1 | 21 | 11 | 7 | — |
+| .mjs | source | 23 | 15115 | 11218 | 3478 | — |
+| .md | source | 42 | 10287 | — | — | 177497 |
+| .js | source | 12 | 42506 | 37056 | 5504 | — |
+| .ts | source | 92 | 39340 | 27842 | 9712 | — |
+| .tsx | source | 1 | 369 | 288 | 62 | — |
+| .mjs | test | 2 | 221 | 159 | 44 | — |
+| .ts | test | 132 | 21939 | 17696 | 2574 | — |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 0](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=0&color=737b86&logo=github)](https://github.com/drscrewdriver/dsh-browser-cdp/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 9](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=9&color=737b86&logo=github)](https://github.com/drscrewdriver/dsh-browser-cdp/issues?q=is%3Aissue+created%3A2026-10-15T11%3A35%3A36.890Z..2026-11-14T11%3A35%3A36.890Z) [![近30天关闭 10](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=10&color=737b86&logo=github)](https://github.com/drscrewdriver/dsh-browser-cdp/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-10-15T11%3A35%3A36.890Z..2026-11-14T11%3A35%3A36.890Z)
+[![Issue 未关闭 1](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=1&color=737b86&logo=github)](https://github.com/drscrewdriver/dsh-browser-cdp/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 11](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=11&color=737b86&logo=github)](https://github.com/drscrewdriver/dsh-browser-cdp/issues?q=is%3Aissue+created%3A2026-11-01T04%3A48%3A20.777Z..2026-12-01T04%3A48%3A20.777Z) [![近30天关闭 12](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=12&color=737b86&logo=github)](https://github.com/drscrewdriver/dsh-browser-cdp/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-01T04%3A48%3A20.777Z..2026-12-01T04%3A48%3A20.777Z)
 
 
 
-统计日期：2026-11-14。
+统计日期：2026-12-01。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：浏览器交给 DSH 后，人能否看清实际页面并可靠接管，同时核实会话与工具范围？
+**插件研究总目标**：判断开发者能否用 DSH 浏览工具观察可接手的测试页面，并核查新版认证委托、进程池接口和评审边界。
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · DSH 的浏览工具怎样出现和收回？
+### Q01 · 如何从 DSH 发起浏览并核对正在观察的是同一个标签页？
 
-**研究主题**：场景与需求、功能与机制、贡献与相对优势
+**研究主题**：场景与需求、功能与机制、贡献与相对优势、依赖、兼容与流程
 
 #### 完整回答
 
-有一组公开网页测试、希望在 DSH 内发出浏览指令并观察页面的开发者，可以把手工切浏览器的步骤搬到同一宿主。补丁挂载根模块，工具注册根据活动、后端和配置分层，lazy 模式用 bcdp_status 作引导入口，闲置回收后重新收窄。若启用会话脉冲，工具注册深度取多个会话的最大值，单会话显示另依赖宿主 restrict，如果函数缺失或调用抛错则可能同时看到已经全局注册的工具。浏览空间由活动会话和配置派生，自动命名使用去掉前缀后的短 token，调用无会话时使用共享默认空间，明确的名称也可共享。命名与持久化是不同机制，遇到短前缀碰撞或后端附着差异不能用配置文字保证隔离。相比手工切窗，实际增量是可按需进入的工具分层和任务关联。
+开发者在 DSH 中检查临时测试页面时，需要让人工看到代理正在操作的页面，发现目标不对就接手。根入口实际注册浏览工具；Web 客户端的侧栏注册展示代理浏览器的实时画面，不接管任意聊天链接。宿主刷新选定的 CDP 目标，根据就绪结果切换地址，发生变化时请求回收旧画面 worker。相比手工截图与另开浏览器，可以在任务上下文中观察操作，但多个会话与目标状态必须核对。可选每会话工具限制依赖宿主接口，接口缺失会退化，因此工具可见性不能当作实际会话隔离证明。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[cordis.patch.yml:15-17](https://github.com/drscrewdriver/dsh-browser-cdp/blob/0f93d7bfa9ec760a4a0045993a3bda7e8de2f808/cordis.patch.yml#L15-L17)
+**依据 1 · 源码核查**：[package.json:5-13](https://github.com/drscrewdriver/dsh-browser-cdp/blob/29ad28b2ca974728424b1c9133ce45ccee5c630f/package.json#L5-L13)
 
-挂载包名对应的根模块。
+根、skill 和浏览器导出。
+
+```text
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./skill": "./lib/skill/index.js",
+    "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./dsh-plugin.json": "./dsh-plugin.json",
+    "./package.json": "./package.json"
+```
+
+**依据 2 · 源码核查**：[cordis.patch.yml:15-21](https://github.com/drscrewdriver/dsh-browser-cdp/blob/29ad28b2ca974728424b1c9133ce45ccee5c630f/cordis.patch.yml#L15-L21)
+
+DSH 加载根模块和随包 skill。
 
 ```text
 - insert:
     - id: dsh-browser-cdp
       name: "dsh-browser-cdp"
+    # 随包 skill（bcdp-browser：流程/铁律/配方 + /bcdp-browser 手动加载）与系统
+    # 提示段。子路径行合法；只有 client 行必须用裸包名（见上方注释）。
+    - id: dsh-browser-cdp-skill
+      name: "dsh-browser-cdp/skill"
 ```
 
-**依据 2 · 源码核查**：[lib/index.js:12248-12264](https://github.com/drscrewdriver/dsh-browser-cdp/blob/0f93d7bfa9ec760a4a0045993a3bda7e8de2f808/lib/index.js#L12248-L12264)
+**依据 3 · 源码核查**：[src/index.ts:3009-3013](https://github.com/drscrewdriver/dsh-browser-cdp/blob/29ad28b2ca974728424b1c9133ce45ccee5c630f/src/index.ts#L3009-L3013)
 
-实际发布文件接入工具注册。
-
-<details>
-<summary>查看原文（17行）</summary>
+注册宿主浏览工具。
 
 ```text
-	const maxSessionDepth = () => {
-		let m = 0;
-		for (const d of sessionDepth.values()) if (d > m) m = d;
-		return m;
-	};
-	const tiers = createTierInjector({
-		register: (tool) => {
-			const dispose = ctx.tools.register(tool);
-			ctx.effect?.(() => dispose);
-			return dispose;
-		},
-		policy: () => ({
-			injection: cfg.toolInjection,
-			toolBrowse: cfg.toolBrowse,
-			toolExtended: cfg.toolExtended,
-			toolEscape: cfg.toolEscape,
-			toolJudge: cfg.toolJudge,
+  registerEgoStatus(ctx, cfg, reg, tierView)
+  registerAuthFlush(ctx, cfg, reg)
+  registerLoginImport(ctx, cfg, reg)
+  registerActionTools(ctx, cfg, reg)
+  registerHelpAndDoctor(ctx, cfg, reg, tierView)
+```
+
+**依据 4 · 源码核查**：[src/client/index.ts:5791-5809](https://github.com/drscrewdriver/dsh-browser-cdp/blob/29ad28b2ca974728424b1c9133ce45ccee5c630f/src/client/index.ts#L5791-L5809)
+
+侧栏注册用户可观察的代理标签。
+
+<details>
+<summary>查看原文（19行）</summary>
+
+```text
+		// ── mountSidebarTab: register the CDP browser bridge watch tab ────────────────
+		function mountSidebarTab(ctx: any, betterSidebar: any) {
+			if (!betterSidebar) return function () {}
+			// Inject Tab CSS once (cleaned up on dispose)
+			var styleEl = document.createElement('style')
+			styleEl.textContent = TAB_CSS
+			document.head.appendChild(styleEl)
+
+			var disposeTab = betterSidebar.registerTab({
+				id: 'dsh-browser-cdp:watch',
+				title: function () { return wt('title') },
+				order: 70,
+				single: true,
+				// No urlTarget: this tab is a live screencast of the AGENT
+				// browser, not a renderer for arbitrary URLs. Claiming http(s)
+				// links here stole every chat link from the built-in browser
+				// tab and dead-ended on the empty state (issue #48).
+				component: EgoBrowserTab,
+			})
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[src/index.ts:2553-2588](https://github.com/drscrewdriver/dsh-browser-cdp/blob/0f93d7bfa9ec760a4a0045993a3bda7e8de2f808/src/index.ts#L2553-L2588)
+**依据 5 · 源码核查**：[src/gateway.ts:203-234](https://github.com/drscrewdriver/dsh-browser-cdp/blob/29ad28b2ca974728424b1c9133ce45ccee5c630f/src/gateway.ts#L203-L234)
 
-按配置、后端和活动设置工具面。
-
-<details>
-<summary>查看原文（36行）</summary>
-
-```text
-  let browserActive = false
-  // ── Per-session depth tracking ──────────────────────────────────────────
-  // When sessionScopedPulse is ON: each session's pulse advances only its own
-  // depth; the global browseBatchDepth (which drives tierAllowed/registration)
-  // is the MAX across all sessions. Visibility isolation requires host-level
-  // restrict; without it, registration stays process-wide but per-session
-  // idle sealing still works correctly.
-  const sessionDepth = new Map<string, number>()
-  let browseBatchDepth = 0
-
-  /** Compute max depth from all tracked sessions, or 0 if none. */
-  const maxSessionDepth = (): number => {
-    let m = 0
-    for (const d of sessionDepth.values()) if (d > m) m = d
-    return m
-  }
-
-  const tiers: TierInjector = createTierInjector({
-    register: (tool) => {
-      const dispose = ctx.tools.register(tool) as unknown as () => void
-      // Cordis lifecycle: unregister the tool when the plugin unmounts.
-      ctx.effect?.(() => dispose)
-      return dispose
-    },
-    policy: () => ({
-      injection: cfg.toolInjection,
-      toolBrowse: cfg.toolBrowse,
-      toolExtended: cfg.toolExtended,
-      toolEscape: cfg.toolEscape,
-      toolJudge: cfg.toolJudge,
-      judgeConfigured: judgeConfigured({ jevKey: cfg.jevKey, layaKey: cfg.layaKey }),
-      active: browserActive,
-      batchDepth: browseBatchDepth,
-      // kind 闸：链路类型是设置里的静态值（volatile），冷启动即可收窄；
-      // 未知 kind 走 'cdp'（全开），宁可多给不可误封。
-      backendKind: backendKindOf(resolveEffectiveLink(cfg.links, cfg.activeTargetId)?.link?.kind),
-```
-
-</details>
-
-**依据 4 · 源码核查**：[src/index.ts:2618-2649](https://github.com/drscrewdriver/dsh-browser-cdp/blob/0f93d7bfa9ec760a4a0045993a3bda7e8de2f808/src/index.ts#L2618-L2649)
-
-全局注册深度和可选会话限制。
+目标刷新和画面 worker 回收。
 
 <details>
 <summary>查看原文（32行）</summary>
 
 ```text
+            const attach = cfg.cdpMode === 'local'
+              ? await refreshLocalProbe({ cache: defaultAttachCache, timeoutMs: cfg.cdpProbeTimeoutMs })
+              : await refreshAttach({
+                  targets: cfg.links,
+                  activeTargetId: cfg.activeTargetId,
+                  mode: cfg.cdpMode,
+                  timeoutMs: cfg.cdpProbeTimeoutMs,
+                  cache: defaultAttachCache,
+                  // R7 — same wiring as triggerCdpRefresh(): a local ego CLI link
+                  // is probed through the host subprocess service.
+                  cliIo: createSubprocessCliIo(ctx.subprocess),
+                  sdkPath: fileURLToPath(new URL('../runtime/ego-browser/dist/out/index.js', import.meta.url)),
+                  bundledCli: fileURLToPath(new URL('../runtime/ego-linux/bin/ego-browser.mjs', import.meta.url)),
+                  // Lightpanda backend — managed-serve extra args for `lightpanda` rows.
+                  lightpandaArgs: cfg.lightpandaArgs,
+                  // Same cold-start gate as triggerCdpRefresh(): leaving this
+                  // undefined let an undefined value mean "cold start allowed",
+                  // so a panel refresh could pop a browser window that a settings
+                  // change would not. Both paths must read the same switch.
+                  cliProbeColdStart: cfg.allowProbeColdStart === true,
+                  tabbitProbe: (link) => {
+                    const cli = resolveTabbitCli(link.cliPath)
+                    return cli.found
+                      ? { ok: true, cliPath: cli.cliPath }
+                      : { ok: false, cliPath: cli.cliPath, code: 'tabbit-cli-missing', message: cli.error }
+                  },
+                })
+            const ws = attach.status === 'ready' && attach.wsUrl !== '' ? attach.wsUrl : null
+            if (setAttachEndpoint(ws, attach.status === 'ready' ? attach.engine ?? 'unknown' : null)) {
+              void recycleWorker('cdp manual refresh').catch(() => null)
+            }
+            writeJson(res, 200, envelopeOk({ attach }))
+```
+
+</details>
+
+**依据 6 · 源码核查**：[src/index.ts:2897-2933](https://github.com/drscrewdriver/dsh-browser-cdp/blob/29ad28b2ca974728424b1c9133ce45ccee5c630f/src/index.ts#L2897-L2933)
+
+会话工具限制依赖宿主实现。
+
+<details>
+<summary>查看原文（37行）</summary>
+
+```text
+  /**
+   * Apply per-session restrict to hide globally-registered tools that exceed
+   * the calling agent's own depth. Best-effort: silently no-ops when the host
+   * does not expose agent-scoped restriction (plugin fiber is not an agent scope).
+   */
+  const tryRestrictSession = (sessionId: string | undefined): void => {
+    if (!cfg.sessionScopedPulse || !sessionId) return
+    // Attempt via ctx.tools.restrict (host API).
+    try {
+      const depth = sessionDepth.get(sessionId) ?? 0
+      const allowed = new Set<string>()
+      // core always visible
+      for (const n of TIER_MEMBERS.core) allowed.add(n)
+      // Build a session-local policy: this session's own depth/active
+      const pol: TierPolicy = {
+        injection: cfg.toolInjection,
+        toolBrowse: cfg.toolBrowse,
+        toolExtended: cfg.toolExtended,
+        toolEscape: cfg.toolEscape,
+        toolJudge: cfg.toolJudge,
+        judgeConfigured: judgeConfigured({ jevKey: cfg.jevKey, layaKey: cfg.layaKey }),
+        active: depth > 0,
+        batchDepth: depth,
+        backendKind: backendKindOf(resolveEffectiveLink(cfg.links, cfg.activeTargetId)?.link?.kind),
+      }
       // Only restrict among tools that are ALREADY globally registered;
       // the filter hides those this session hasn't earned.
       for (const name of tiers.surface().live) {
@@ -294,153 +349,59 @@
     } catch {
       // Restrict unavailable from plugin fiber scope; degrade silently.
     }
-  }
-
-  /**
-   * Activity pulse: advance browse batch depth. When sessionScopedPulse is ON
-   * and a sessionId is given, only that session's depth advances; the global
-   * depth = max across sessions drives tier registration. Without restrict
-   * support the effect is still beneficial for per-session sealAfterReap.
-   */
-  const pulseActivity = (sessionId?: string): void => {
-    const before = browseBatchDepth
-    browserActive = true
-    if (cfg.sessionScopedPulse && sessionId) {
-      const cur = Math.min(BATCH_ORDER.length, (sessionDepth.get(sessionId) ?? 0) + 1)
-      sessionDepth.set(sessionId, cur)
-      browseBatchDepth = Math.max(browseBatchDepth, maxSessionDepth())
-    } else {
-      browseBatchDepth = Math.min(BATCH_ORDER.length, browseBatchDepth + 1)
-    }
-    if (before !== browseBatchDepth) tiers.reapply()
-    if (cfg.sessionScopedPulse && sessionId) tryRestrictSession(sessionId)
-```
-
-</details>
-
-**依据 5 · 源码核查**：[src/index.ts:2661-2673](https://github.com/drscrewdriver/dsh-browser-cdp/blob/0f93d7bfa9ec760a4a0045993a3bda7e8de2f808/src/index.ts#L2661-L2673)
-
-闲置时重置所启用的工具。
-
-<details>
-<summary>查看原文（13行）</summary>
-
-```text
-  const sealAfterReap = (): void => {
-    if (cfg.toolInjection !== 'lazy' || !browserActive) return
-    if (cfg.sessionScopedPulse && sessionDepth.size > 0) {
-      // All sessions idle → reset global; individual session reset handled by
-      // per-session timestamps in the reaper (simplified: bulk reset here).
-      sessionDepth.clear()
-      browseBatchDepth = 0
-    } else {
-      browseBatchDepth = 0
-    }
-    browserActive = false
-    tiers.reapply()
-  }
-```
-
-</details>
-
-**依据 6 · 源码核查**：[src/index.ts:288-319](https://github.com/drscrewdriver/dsh-browser-cdp/blob/0f93d7bfa9ec760a4a0045993a3bda7e8de2f808/src/index.ts#L288-L319)
-
-自动空间、无会话的共享和会话短 token。
-
-<details>
-<summary>查看原文（32行）</summary>
-
-```text
-export function deriveSlotDefaultName(
-  rc: { defaultSpace: string; isolateSpaces: boolean },
-  sessionKey: string,
-): string {
-  const name = rc.defaultSpace
-  if (name === AUTO_SPACE_SENTINEL) {
-    if (sessionKey === GLOBAL_SESSION_KEY) return DEFAULT_SPACE
-    return AUTO_SPACE_PREFIX + sessionSpaceToken(sessionKey)
-  }
-  return name
-}
-
-/**
- * A stable, space-name-safe 8-char token for a DSH session id.
- *
- * DSH session ids look like `session-52adc205-3251-…`, so the old
- * `slice(0, 8)` yielded the literal `session-` for EVERY session — silently
- * collapsing all sessions into one space, i.e. exactly the failure this
- * feature exists to prevent. The known prefix is stripped and
- * hyphens kept, other non-alphanumerics dropped, then sliced to 8; a short id
- * is used as-is (still unique), and only a degenerate/empty id falls back to a
- * deterministic FNV-1a hash so the name is never empty.
- * @internal exported for tests
- */
-export function sessionSpaceToken(sessionId: string): string {
-  // Keep hyphens (a space name may contain them, and it stays readable);
-  // drop everything else so the token is always a legal space name.
-  const bare = sessionId.replace(/^session-/, '').replace(/[^A-Za-z0-9-]/g, '')
-  if (bare.length > 0) return bare.slice(0, 8)
-  // An empty/degenerate id still needs a non-empty, deterministic token.
-  let h = 0x811c9dc5
-  for (let i = 0; i < sessionId.length; i += 1) {
 ```
 
 </details>
 
 #### 缺口
 
-- 缺同任务、宿主工具列表及共享空间的实测
-  **影响**：无法验证各会话的配置行为或上下文用量
-  **进一步探讨**：使用两个无凭据样例会话对照工具可见性及页面状态，再设置共享名和缺少 restrict 的宿主模拟
+- 同宿主多会话的观察目标与控制是否准确未知
+  **影响**：决定能否将面板作为可靠的人工接手入口
+  **进一步探讨**：在两个隔离的合成页面上比较选定目标 ID、标题、截图和人工操作后的状态
 
 <a id="research-q02"></a>
 
 <a id="detail-section-12"></a>
 
-### Q02 · 人能否看见实际目标并接过鼠标？
+### Q02 · 新版 Web 防护是否仍完全依赖插件自己的兼容检查？
 
-**研究主题**：功能与机制、缺陷与关键质疑、依赖、兼容与流程
+**研究主题**：缺陷与关键质疑、工程质量与复用、依赖、兼容与流程
 
 #### 完整回答
 
-宿主提供 webServer 才挂观察路由。观察输入经过 Host POST 转给浏览器 worker，worker 另查浏览器已连接、客户端有目标 ID 并且目标仍存在，然后派发输入。无浏览器、旧目标或失败都给不同状态，收到画面只能证明当前显示的帧可用。命名的 API 保护通过 cookie 头中是否有 dsh-auth- 前缀的键作启发式，代码没有验证 cookie 值；无 cookie 会拒绝，要验证监听能否被不受信网络访问以及值伪造时行为，才能扩大使用范围。CLI 帧路由在无原生帧时可转播缓存，按目标请求找不到确切画面时还可能挑当前圈内第一帧。对用户而言接手前应核实 URL、目标标识和截图，旧帧和动作回执不能单独证明操作落到正确目标。
+画面服务器会向宿主连接服务询问认证拒绝结果，优先复用宿主真正采用的信任方式。宿主尚未提供服务或其判定失败时，代码进入旧版兼容分支，兼容分支不能作为认证已验证的依据。这个包装只作用于插件自身注册，不替换整个宿主服务器。设置网关另有请求方法、来源和内容类型检查，不能把这些形状检查当作用户身份。供其他插件抓取的服务在导航前判断目标并限定额外请求头，源码可确认入口限制，不能由此覆盖全部连接状态、后续请求、页面内容或远程部署。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/cast-server.ts:966-1003](https://github.com/drscrewdriver/dsh-browser-cdp/blob/0f93d7bfa9ec760a4a0045993a3bda7e8de2f808/src/cast-server.ts#L966-L1003)
+**依据 1 · 源码核查**：[src/cast-server.ts:1098-1125](https://github.com/drscrewdriver/dsh-browser-cdp/blob/29ad28b2ca974728424b1c9133ce45ccee5c630f/src/cast-server.ts#L1098-L1125)
 
-Web 服务存在性与插件路由 cookie 键检查。
+宿主拒绝结果由插件路由应用，未决走兼容判断。
 
 <details>
-<summary>查看原文（38行）</summary>
+<summary>查看原文（28行）</summary>
 
 ```text
-  // The web shell exposes `webServer` — the only HTTP host surface the plugin
-  // uses. It is NOT a required inject (TUI / headless hosts have none), so we
-  // resolve it opportunistically via ctx.get('webServer'); if absent here there
-  // is nothing to register, so exit cleanly.
-  const rawServer = (ctx as EgoContext).get?.('webServer') as WebServerLike | undefined
-  if (!rawServer || typeof rawServer.register !== 'function') {
-    return
+  /** 401/403 when the request may not reach this plugin's routes, else undefined. */
+  const rejectionOf = (req: IncomingMessage): 401 | 403 | undefined => {
+    const trust = hostTrust()
+    if (trust !== undefined) {
+      try {
+        return trust.requestRejection({ headers: req.headers })
+      } catch {
+        // A fence that throws is not a licence to open up: fall through to the
+        // cookie carry-over, which still refuses a cross-site caller.
+      }
+    }
+    return legacyTrusted(req) ? undefined : 401
   }
-
-  // ── trust fence for /api/bcdp/* ────────────────────────────────────────────
-  // Exact-path routes match BEFORE the host's `/api` prefix trust-fence route,
-  // so every handler below would otherwise answer unauthenticated requests.
-  // The host issues a `dsh-auth-<processKey>` cookie that is HttpOnly AND
-  // SameSite=Strict: a cross-site page (CSRF driver-by) never carries it, so
-  // requiring its mere presence closes the remote surface. A local process can
-  // still forge the header, but that is the same threat tier as the host's own
-  // token fence (a local process can read the process token too).
-  const isTrustedRequest = (req: IncomingMessage): boolean =>
-    /(?:^|;\s*)dsh-auth-[^=]+=/.test(String(req.headers.cookie ?? ''))
   const guardHandler = (handler: NonNullable<RegisterRouteOptions['handler']>) =>
     async (req: unknown, resRaw: unknown) => {
       const res = resRaw as ServerResponse
-      if (!isTrustedRequest(req as IncomingMessage)) {
-        res.statusCode = 401
+      const rejection = rejectionOf(req as IncomingMessage)
+      if (rejection !== undefined) {
+        res.statusCode = rejection
         res.setHeader('Content-Type', 'application/json; charset=utf-8')
-        res.end('{"ok":false,"error":"unauthorized"}')
+        res.end(rejection === 403 ? '{"ok":false,"error":"forbidden"}' : '{"ok":false,"error":"unauthorized"}')
         return
       }
       return handler(req, res)
@@ -448,460 +409,343 @@ Web 服务存在性与插件路由 cookie 键检查。
   // Scope the guard to THIS plugin's registrations only: never patch the host
   // webServer singleton in place — other plugins' routes registered through the
   // same service instance must keep their own (unguarded) semantics.
-  const rawRegister = rawServer.register.bind(rawServer) as (opts: RegisterRouteOptions) => () => void
-  const server = Object.assign(Object.create(Object.getPrototypeOf(rawServer)), rawServer, {
-    register: (opts: RegisterRouteOptions) => rawRegister({
-      ...opts,
-      handler: opts.handler ? guardHandler(opts.handler) : opts.handler,
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[src/cast-server.ts:1114-1143](https://github.com/drscrewdriver/dsh-browser-cdp/blob/0f93d7bfa9ec760a4a0045993a3bda7e8de2f808/src/cast-server.ts#L1114-L1143)
+**依据 2 · 源码核查**：[src/gateway.ts:137-158](https://github.com/drscrewdriver/dsh-browser-cdp/blob/29ad28b2ca974728424b1c9133ce45ccee5c630f/src/gateway.ts#L137-L158)
 
-CLI 帧和 Tabbit 缓存回退。
+方法、来源和内容类型门槛。
 
 <details>
-<summary>查看原文（30行）</summary>
+<summary>查看原文（22行）</summary>
 
 ```text
-  // GET /api/bcdp/cli-frame — the ego-cli degraded frame source. Serves the
-  // newest CLI-captured viewport PNG (image/png) so the watch panel's <img> can
-  // load it directly; 204 when the poller has no frame yet (cold start, switch
-  // off, or a space with no active page). Local read-only, no SSE image mirror.
-  const disposeCliFrame = server.register({
-    kind: 'exact',
-    path: EGO_CLI_FRAME_ROUTE,
-    handler: async (reqRaw: unknown, resRaw: unknown) => {
-      const req = reqRaw as IncomingMessage
-      const res = resRaw as ServerResponse
-      const url = new URL(req.url ?? '/', 'http://127.0.0.1')
-      const want = url.searchParams.get('targetId') ?? ''
-      const pollerFrame = cliPoller && cliPoller.isRunning() ? cliPoller.getFrame() : null
-      let body: Buffer | null = pollerFrame?.png ?? null
-      let contentType = 'image/png'
-      let seq = String(pollerFrame?.seq ?? 0)
-      let servedTarget = ''
-      // tabbit frames never reach `cliPoller` — they are broadcast per tab and land
-      // in `lastCliFrames`. Serving only the poller left every tabbit panel on 204
-      // ("有图也不显示"), so fall back to the broadcast ring: exact target when
-      // asked, otherwise the newest frame of the last cycle.
-      if (body === null && lastCliFrames !== null && lastCliFrames.length > 0) {
-        const exact = want === '' ? undefined : lastCliFrames.find((img) => img.targetId === want)
-        const pick = exact ?? lastCliFrames[0]
-        if (pick !== undefined) {
-          body = pick.png
-          contentType = pick.fmt === 'jpeg' ? 'image/jpeg' : 'image/png'
-          seq = String(lastCliFrameAt)
-          servedTarget = pick.targetId
+        if (req.method !== 'POST') {
+          writeJson(res, 405, envelopeError('method-not-allowed', 'POST only'))
+          return
+        }
+        const origin = req.headers.origin
+        if (origin) {
+          let originHost: string
+          try {
+            originHost = new URL(origin).host
+          } catch {
+            writeJson(res, 400, envelopeError('invalid-origin', 'invalid Origin header'))
+            return
+          }
+          if (!req.headers.host || originHost !== req.headers.host) {
+            writeJson(res, 403, envelopeError('origin-not-allowed', 'same-origin requests only'))
+            return
+          }
+        }
+        if (!String(req.headers['content-type'] || '').toLowerCase().startsWith('application/json')) {
+          writeJson(res, 415, envelopeError('content-type-not-supported', 'application/json required'))
+          return
         }
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[src/cast-server.ts:1161-1176](https://github.com/drscrewdriver/dsh-browser-cdp/blob/0f93d7bfa9ec760a4a0045993a3bda7e8de2f808/src/cast-server.ts#L1161-L1176)
+**依据 3 · 源码核查**：[src/browser-fetch.ts:381-400](https://github.com/drscrewdriver/dsh-browser-cdp/blob/29ad28b2ca974728424b1c9133ce45ccee5c630f/src/browser-fetch.ts#L381-L400)
 
-Host 输入入口转发到 worker。
-
-<details>
-<summary>查看原文（16行）</summary>
-
-```text
-  // POST /api/bcdp/input — forward a watch-panel pointer/wheel intention to the
-  // real agent page. Coordinates are already in browser CSS pixels (the panel
-  // maps them). The web shell passes the raw body through to the worker.
-  const disposeInput = server.register({
-    kind: 'exact',
-    path: EGO_INPUT_ROUTE,
-    handler: async (reqRaw: unknown, resRaw: unknown) => {
-      const req = reqRaw as IncomingMessage
-      const res = resRaw as ServerResponse
-      const port = await ensureWorker()
-      if (port === null) return sendJson(res, 400, { ok: false, error: 'no live agent browser' })
-      const body = await readJsonBody(req).catch(() => ({}) as Record<string, unknown>)
-      const result = await proxyPost(port, '/api/input', body)
-      if (!result) return sendJson(res, 502, { ok: false, error: 'input worker unavailable' })
-      return sendJson(res, result.status, result.body)
-    },
-```
-
-</details>
-
-**依据 4 · 源码核查**：[src/worker/cdp-cast-worker.ts:517-529](https://github.com/drscrewdriver/dsh-browser-cdp/blob/0f93d7bfa9ec760a4a0045993a3bda7e8de2f808/src/worker/cdp-cast-worker.ts#L517-L529)
-
-worker 重新识别实时 targetId 和派发条件。
+初始目标与头部筛选。
 
 <details>
-<summary>查看原文（13行）</summary>
+<summary>查看原文（20行）</summary>
 
 ```text
-      if (req.method === 'POST' && url.pathname === '/api/input') {
-        const body = await readJson(req)
-        if (!active) return sendJson(res, 409, { ok: false, code: 'browser-disconnected', error: 'no live browser' })
-        if (!body.targetId) return sendJson(res, 400, { ok: false, code: 'target-required', error: 'targetId required' })
-        const targets = await listTargets()
-        if (!targets.some((target) => target.targetId === body.targetId)) {
-          return sendJson(res, 409, { ok: false, code: 'capture-target-stale', error: 'target is no longer available' })
-        }
-        try {
-          return sendJson(res, 200, await active.sessions.sendInput(body.targetId as string, body))
-        } catch (error) {
-          return sendJson(res, 503, { ok: false, code: 'input-dispatch-failed', error: (error as Error).message || String(error) })
-        }
+    async fetchRenderedHtml(req, signal) {
+      const t0 = Date.now()
+      let urlObj: URL
+      try {
+        urlObj = new URL(String(req?.url ?? ''))
+      } catch {
+        return err('bad-request', `invalid url: ${String(req?.url).slice(0, 120)}`)
+      }
+      const blocked = await blockedTargetReason(urlObj)
+      if (blocked !== '') return err('blocked-target', blocked)
+      const byteCap = Math.min(Math.max(Number(req.maxBytes) || DEFAULT_MAX_BYTES, 1024), MAX_BYTES_LIMIT)
+      const budgetMs = Math.min(Math.max(Number(req.timeoutMs) || DEFAULT_TIMEOUT_MS, 1000), 60000)
+
+      // 1.17.0: whitelist extra headers. cookie is refused HERE — before any
+      // endpoint resolve / target creation — so nothing can leak into the
+      // shared login context even on a half-open connection.
+      const headerWhitelist = ['referer', 'user-agent', 'accept-language']
+      for (const key of Object.keys(req.headers ?? {})) {
+        if (key.toLowerCase() === 'cookie') return err('bad-request', 'headers.cookie is refused: the transport never writes login-state')
+        if (!headerWhitelist.includes(key.toLowerCase())) delete (req.headers as Record<string, string>)[key]
 ```
 
 </details>
 
 #### 缺口
 
-- 没有界面适配、端口访问和不匹配目标的实测
-  **影响**：不推断实际 Web 信任边界或鼠标控制时延
-  **进一步探讨**：在只含测试标签页的环境比较过期帧、关页后输入和伪造 cookie 值，检查实际目标变化
+- 不同宿主和部署下认证状态、隔离及出站范围未验收
+  **影响**：不宜让试用接触真实登录浏览器或敏感页面
+  **进一步探讨**：由宿主维护者通过隔离环境检查正当身份的准入和安全策略的拒绝回执
 
 <a id="research-q03"></a>
 
 <a id="detail-section-13"></a>
 
-### Q03 · 自动评审回路给出什么结论，传送哪些材料？
+### Q03 · 状态面从抓取服务独立出来之后有什么增量和限制？
 
-**研究主题**：功能与机制、缺陷与关键质疑、工程质量与复用、新假设与验证
+**研究主题**：贡献与相对优势、功能与机制、工程质量与复用、效果与总成本
 
 #### 完整回答
 
-可选 bcdp_jev_attempt 先运行附着检查、解析任务与限制动作预算，导航成功后让评审在候选编号和 end 中选择。构造状态时纳入任务目标、成功条件、实际页面 URL、元素角色和名称，以及前序动作标签；内容可能含网站数据。已配置 HTTP 评审时向指定服务提交状态和问题，源码中的标题白名单约束状态结构，不能证明里面的内容没有敏感信息。end 也可能是页面没有进一步动作，结果回执明确要求再用目标截图或 CDP 确认。可以在派发前为目标设置允许接收的数据类别，再以单独只读验收器检查最终页面；比较误报、图像读取和多一步调用成本，若接收方提示不准或无法减少虚假完成，则否定设计。
+新版根入口分别提供渲染读取服务与临时浏览器进程池服务。池服务的构造只绑定方法，不在挂载时创建浏览器；它提供活动实例摘要和单实例状态，供维护者判断空池与停止，并将进程维护动作分开。这个接口分离有助于使用方明确最小依赖，但没有在此处逐个判断调用者权限。源码测试检查两服务实际向宿主上下文注册，没证明真实多用户权限隔离、重启后的进程健康或资源成本。异常路径应保留状态，避免让前台窗口是否出现成为唯一线索。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/index.ts:6034-6067](https://github.com/drscrewdriver/dsh-browser-cdp/blob/0f93d7bfa9ec760a4a0045993a3bda7e8de2f808/src/index.ts#L6034-L6067)
+**依据 1 · 源码核查**：[src/index.ts:4244-4263](https://github.com/drscrewdriver/dsh-browser-cdp/blob/29ad28b2ca974728424b1c9133ce45ccee5c630f/src/index.ts#L4244-L4263)
 
-实际评审工具和动作数范围。
+独立提供两个接口并分别处理异常。
 
 <details>
-<summary>查看原文（34行）</summary>
+<summary>查看原文（20行）</summary>
 
 ```text
-      name: 'bcdp_jev_attempt',
-      description:
-        "Open a URL and let the decision model attempt one goal: each round it picks from the page's DOM candidates plus `end`, up to N actions. Returns a receipt; verify yourself via bcdp_cdp/bcdp_screenshot (a receipt is a report, not proof).",
-      parameters: {
-        url: { type: 'string', required: true, description: 'Absolute URL to open.' },
-        goal: { type: 'string', required: true, description: 'The goal, in your own words.' },
-        successCriteria: { type: 'string', description: 'Success condition per line; helps the model decide when to stop.' },
-        maxActions: { type: 'integer', description: 'Action budget (default 5, max 20).' },
-      },
-      output: {
-        schema: {
-          type: 'object',
-          additionalProperties: false,
-          properties: { ok: { type: 'boolean', required: true }, text: { type: 'string', required: true } },
-        },
-        render: renderText,
-      },
-      timeoutMs: TOOL_TIMEOUT_MS,
-      execute: async (args: Record<string, unknown>, exec: ToolExec) => {
-        cfg.spaceTracker.setCurrentSession(callingSessionId(exec), resolveEffectiveLink(cfg.links, cfg.activeTargetId)?.link.id ?? ''); markEgoToolCall(callingSessionId(exec))
-          pendingViewport = cfg
-        const blocked = attachGate()
-        if (blocked !== '') return { ok: false, text: blocked }
-        const url = str(args.url, '')
-        const goal = str(args.goal, '')
-        if (url === '') return { ok: false, text: 'bcdp_jev_attempt: url is required' }
-        if (goal === '') return { ok: false, text: 'bcdp_jev_attempt: goal is required' }
-        const maxActions = Math.min(20, Math.max(1, num(args.maxActions, 5)))
-
-        const judge = judgeCfg()
-        const runtime = judgeRuntimeOf()
-        const effects = effectsOf(runtime)
-        const criteria = str(args.successCriteria, '')
-        const intent: IntentSpec = {
+  try {
+    const browserFetch = createBrowserFetchService()
+    const provide = (ctx as unknown as { provide?: (name: string, value: unknown) => () => void }).provide
+    if (typeof provide === 'function') {
+      provide(BROWSER_FETCH_SERVICE_NAME, browserFetch)
+    }
+  } catch (error) {
+    ctx.logger?.warn?.(`dsh-browser-cdp: browser-fetch service not provided (${String((error as Error)?.message ?? error)})`)
+  }
+  // quick-search 实例池的宿主面（1.20.0-rc.12 / task_1B.5）：doctor 问状态、面板按钮切有头/收摊。
+  // 与 browser-fetch **分开提供**：抓一页是消费方权限，管进程是运维面，混一起会被顺手杀窗口。
+  // 构造是零成本的（纯装配，不起进程、不读盘），真正的动作都在方法被调用时。
+  try {
+    const quickSearch = createQuickSearchService()
+    const provide = (ctx as unknown as { provide?: (name: string, value: unknown) => () => void }).provide
+    if (typeof provide === 'function') {
+      provide(QUICK_SEARCH_SERVICE_NAME, quickSearch)
+    }
+  } catch (error) {
+    ctx.logger?.warn?.(`dsh-browser-cdp: quick-search service not provided (${String((error as Error)?.message ?? error)})`)
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[src/index.ts:6076-6087](https://github.com/drscrewdriver/dsh-browser-cdp/blob/0f93d7bfa9ec760a4a0045993a3bda7e8de2f808/src/index.ts#L6076-L6087)
+**依据 2 · 源码核查**：[src/quick-search-service.ts:64-83](https://github.com/drscrewdriver/dsh-browser-cdp/blob/29ad28b2ca974728424b1c9133ce45ccee5c630f/src/quick-search-service.ts#L64-L83)
 
-导航、执行回路和不得以回执代替复核。
-
-<details>
-<summary>查看原文（12行）</summary>
-
-```text
-        const started = Date.now()
-        const nav = await effects.navigate(url)
-        if (!nav.ok) return { ok: false, text: `bcdp_jev_attempt: navigation failed �?${nav.error ?? 'unknown error'}` }
-
-        const result = await runAttempt({ intent, effects, maxActions })
-
-        const lines: string[] = [
-          `status     : ${result.status.toUpperCase()}  actions=${result.actions.length}/${maxActions}`,
-          `reason     : ${result.reason}`,
-          `page       : ${result.lastUrl || nav.url}`,
-          `elapsed    : ${Date.now() - started}ms  candidates(last round)=${result.candidates}`,
-          `verify via : bcdp_cdp / bcdp_screenshot on targetId=${effects.frames().at(-1)?.target.targetId ?? 'unknown'} �?the receipt is a report, not a proof`,
-```
-
-</details>
-
-**依据 3 · 源码核查**：[src/jev/attempt.ts:93-122](https://github.com/drscrewdriver/dsh-browser-cdp/blob/0f93d7bfa9ec760a4a0045993a3bda7e8de2f808/src/jev/attempt.ts#L93-L122)
-
-end 含义、状态字段和结构检查。
+池状态与维护方法的契约。
 
 <details>
-<summary>查看原文（30行）</summary>
+<summary>查看原文（20行）</summary>
 
 ```text
-function endOptionText(): string {
-  return 'the goal is already achieved, or nothing on this page can advance it — stop and report back'
+export interface QuickSearchService {
+  readonly name: typeof QUICK_SEARCH_SERVICE_NAME
+  readonly version: typeof QUICK_SEARCH_SERVICE_VERSION
+  /** 池视图：只列在跑的槽；`running` = 是否有任一槽在跑。 */
+  pool(): QuickSearchPoolStatus
+  /** 单槽视图，**含 `'stopped'`**；槽从没起过也返回 `{running:false, state:'stopped'}`。 */
+  slot(slotKey?: ChromeSlotKey): Promise<QuickSearchSlotStatus>
+  /** 无头 → 有头（同一 profile），供面板上的「我要自己过验证码」按钮。 */
+  escalate(slotKey?: ChromeSlotKey): Promise<QuickSearchEscalation>
+  /** 有头 → 无头（同一 profile），供面板上的「收摊」按钮；已无头则幂等。 */
+  revert(slotKey?: ChromeSlotKey): Promise<QuickSearchRevert>
+  /** 记一次成功（面板一般不用；doctor / 冒烟用例可以拿它模拟「N 次成功」）。 */
+  noteSuccess(slotKey?: ChromeSlotKey): Promise<QuickSearchRevert>
+  /** 关掉某槽（缺省 `'direct'`，与 1.18.0 兼容）。 */
+  shutdown(slotKey?: ChromeSlotKey): Promise<void>
+  /** 关掉所有槽 + 磁盘孤儿。 */
+  shutdownAll(): Promise<void>
+  /** 回落阈值（面板要显示「还差几次收摊」）。 */
+  readonly revertAfterSuccesses: number
 }
-
-export function buildAttemptState(frame: Frame, intent: IntentSpec, actions: readonly AttemptStep[], maxActions: number): string {
-  const nodes = frame.dom.nodes
-  const lines: string[] = []
-  lines.push('# INTENT')
-  lines.push(`goal: ${intent.goal}`)
-  for (const criterion of intent.successCriteria) lines.push(`success criterion: ${criterion}`)
-  lines.push(`actions left: ${Math.max(0, maxActions - actions.length)}`)
-  lines.push('')
-  lines.push('# FRAME')
-  lines.push(`url: ${frame.target.url}`)
-  if (frame.dom.truncated) {
-    lines.push(`(candidate list truncated: showing ${nodes.length} of ${frame.dom.total})`)
-  }
-  for (const node of nodes) lines.push(`${node.n}. ${candidateLine(node)}`)
-  if (actions.length > 0) {
-    lines.push('')
-    lines.push('# HISTORY')
-    for (const step of actions) {
-      lines.push(`${step.ok ? 'ok' : 'FAILED'}: ${step.label}`)
-    }
-  }
-  const state = lines.join('\n')
-  // Same guard the narrowing loop uses: if a heading ever leaks in that is not
-  // one of the whitelisted sections, this throws BEFORE anything is sent.
-  assertJudgeIsolation(state)
-  return state
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[src/jev/judge.ts:150-189](https://github.com/drscrewdriver/dsh-browser-cdp/blob/0f93d7bfa9ec760a4a0045993a3bda7e8de2f808/src/jev/judge.ts#L150-L189)
+**依据 3 · 源码核查**：[src/quick-search-service.ts:85-111](https://github.com/drscrewdriver/dsh-browser-cdp/blob/29ad28b2ca974728424b1c9133ce45ccee5c630f/src/quick-search-service.ts#L85-L111)
 
-HTTP 评审将状态与问题发至配置服务。
+方法式装配和缺省槽位。
 
 <details>
-<summary>查看原文（40行）</summary>
+<summary>查看原文（27行）</summary>
 
 ```text
-      // The whole reason this check exists: laya-api has no anonymous branch, so
-      // sending anyway guarantees a 401 and burns a round trip to learn nothing.
-      return { ok: false, reason: `${this.name}-no-api-key` }
-    }
-    if (this.config.model.trim() === '') return { ok: false, reason: `${this.name}-no-model` }
-    return { ok: true, reason: '' }
+/**
+ * 造一个服务实例。纯装配，不碰文件、不起进程——真正的动作发生在方法被调用时，
+ * 这样 `apply()` 里 provide 一个是零成本的（DSH 里插件频繁挂载/卸载）。
+ */
+export function createQuickSearchService(options: QuickSearchServiceOptions = {}): QuickSearchService {
+  const dir = options.stateDir
+  const revertAfter = Math.max(1, Math.floor(options.revertAfter ?? DEFAULT_REVERT_AFTER_SUCCESSES))
+  /** 只在真给了值时才带上可选字段（`exactOptionalPropertyTypes` 下传 `undefined` 不等价于缺省）。 */
+  const restartOptions = (): { keepAliveMs?: number; chromePath?: string; timeoutMs?: number } => ({
+    ...(options.keepAliveMs !== undefined ? { keepAliveMs: options.keepAliveMs } : {}),
+    ...(options.chromePath !== undefined ? { chromePath: options.chromePath } : {}),
+    ...(options.timeoutMs !== undefined ? { timeoutMs: options.timeoutMs } : {}),
+  })
+
+  return {
+    name: QUICK_SEARCH_SERVICE_NAME,
+    version: QUICK_SEARCH_SERVICE_VERSION,
+    revertAfterSuccesses: revertAfter,
+    pool: () => quickSearchChromeStatus(dir),
+    slot: (slotKey) => quickSearchSlotStatus(dir, slotKey ?? 'direct'),
+    escalate: (slotKey) => escalateQuickSearchChromeToHeaded(dir, slotKey ?? 'direct', restartOptions()),
+    revert: (slotKey) => revertQuickSearchChromeToHeadless(dir, slotKey ?? 'direct', restartOptions()),
+    noteSuccess: (slotKey) => noteQuickSearchSuccess(dir, slotKey ?? 'direct', { ...restartOptions(), revertAfter }),
+    shutdown: (slotKey) => shutdownQuickSearchChrome(dir, slotKey ?? 'direct'),
+    shutdownAll: () => shutdownAllQuickSearchChrome(dir),
   }
+}
+```
 
-  async decide(req: JudgeRequest, deps: JudgeDeps): Promise<JudgeResponse> {
-    const started = deps.now()
-    const issues = validateQuestions(req.questions)
-    const fatal = issues.filter((issue) => issue.code !== 'choice-criteria-over-limit')
-    if (fatal.length > 0) {
-      // Reject locally. A 422 says "bad request" and reads to a human as "the
-      // model refused", which is the most expensive kind of false signal.
-      return refuse(this.name, started, deps.now(), fatal.map((issue) => `${issue.code}:${issue.questionId}`))
-    }
+</details>
 
-    const body = buildSystemOneRequest(req.state, req.questions, this.config.model)
-    const url = `${this.config.baseUrl.replace(/\/+$/, '')}/v1/systemone`
-    const controller = new AbortController()
-    const timer = setTimeout(() => controller.abort(), this.config.timeoutMs)
-    try {
-      const response = await deps.fetch(url, {
-        method: 'POST',
-        headers: {
-          'content-type': 'application/json',
-          // Always sent. For jev this is the user's key; for laya it is the
-          // shared local key. An empty one was already caught by available().
-          authorization: `Bearer ${this.config.apiKey}`,
-        },
-        body: JSON.stringify(body),
-        signal: controller.signal,
-      })
-      if (!response.ok) {
-        return refuse(this.name, started, deps.now(), [`http-${response.status}`])
-      }
-      const payload = (await response.json()) as SystemOneEnvelope
-      const normalized = normalizeAnswers(payload.answers, Object.keys(req.questions))
-      const latencyMs = deps.now() - started
+**依据 4 · 源码核查**：[tests/host-smoke.test.ts:73-86](https://github.com/drscrewdriver/dsh-browser-cdp/blob/29ad28b2ca974728424b1c9133ce45ccee5c630f/tests/host-smoke.test.ts#L73-L86)
+
+源码测试断言宿主注册与空池，未运行。
+
+<details>
+<summary>查看原文（14行）</summary>
+
+```text
+  it('apply() 向宿主 provide 两个跨插件服务：browser-fetch + browser-quick-search', () => {
+    const { ctx, provides } = makeHost()
+    apply(ctx as never, {})
+
+    // 抓一页：消费方（union-search）用
+    expect(provides.has('browser-fetch')).toBe(true)
+    const fetchSvc = provides.get('browser-fetch') as { fetchRenderedHtml?: unknown }
+    expect(typeof fetchSvc.fetchRenderedHtml).toBe('function')
+
+    // 管进程池：doctor / 设置面板用（rc.12 / task_1B.5）
+    const qs = provides.get('browser-quick-search') as {
+      name?: string
+      version?: number
+      pool?: unknown
 ```
 
 </details>
 
 #### 缺口
 
-- 没有基准任务、实际配置或外发数据检查
-  **影响**：不能证明回路任务成功或发送边界符合具体环境
-  **进一步探讨**：用仿真服务记录出站字段、模拟每种停止原因并独立回读页面状态
+- 长会话进程退出、重启和权限委托成本未知
+  **影响**：可能影响个人试用以外的部署
+  **进一步探讨**：用隔离宿主检查空池、运行和停用状态的一致性，并记录实际资源与恢复时间
 
 <a id="research-q04"></a>
 
 <a id="detail-section-14"></a>
 
-### Q04 · 观察试用的成本、数据边界与退出怎么核查？
+### Q04 · 用什么判据决定是否从人工观察切换到插件，评审结论如何复核？
 
-**研究主题**：效果与总成本、采用判断、依赖、兼容与流程
+**研究主题**：新假设与验证、采用判断、效果与总成本、缺陷与关键质疑
 
 #### 完整回答
 
-最适合先观察无登录态、可随时销毁的公开测试页。用手工浏览器作对照，分别让 DSH 打开同一页面、核对目标标题并由人点击一次。CDP 观察依赖图形宿主 Web 和可附着浏览器；Lightpanda 会降级视图与元素选取，未知标识投影完整功能不保证存在，CLI 图像可能只是低频截图。切到直播 FFmpeg 或外部评审会增加资源、平台权限和可能的服务成本，均无同任务数据。日常费用还包括核对附着对象、登录态、手动退出和保存结果。出现携带旧页面状态、目标 ID 与实际画面不符，或同一输入在错误标签出现时，应断开连接、关闭插件的观察窗口并退回手工操作。考虑 cookie 导入的作者声明和 Host 路由验证能力，建议先保留观察结论，使用测试空间验证关联和退出。
+先在空白浏览空间比较同一授权测试页的手工查看与宿主面板。任务以一致的页面标题、目标 ID、观察者所见文案和人工可接手为验收；记录延迟、CPU、核对时间和清理耗时。可选评审代码会先捕获页面状态，再在预算内执行评审循环；输出含停止理由及剩余预算，缺明确判据时也可能给出完成提示。它不代替独立页面事实，图像送往外部评审前还需要核查发送范围。待验证假设是拟定明确页面判据并限制评审材料后，减少目标误判而不过度增加处理时间。试用只用合成页面，预先停用外部评审；状态冲突或非预期数据传输时退出，回普通浏览器。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[package.json:36-48](https://github.com/drscrewdriver/dsh-browser-cdp/blob/0f93d7bfa9ec760a4a0045993a3bda7e8de2f808/package.json#L36-L48)
+**依据 1 · 源码核查**：[src/index.ts:6409-6428](https://github.com/drscrewdriver/dsh-browser-cdp/blob/29ad28b2ca974728424b1c9133ce45ccee5c630f/src/index.ts#L6409-L6428)
 
-DSH 版本范围与 Web 依赖。
-
-<details>
-<summary>查看原文（13行）</summary>
-
-```text
-  "dsh": {
-    "engines": {
-      "dsh": ">=0.1.0-rc.2 <0.3.0-0"
-    },
-    "bundle": {
-      "patch": "./cordis.patch.yml"
-    },
-    "client": {
-      "platform": "web",
-      "inject": [
-        "@deepseek-ai/dsh-client-locale"
-      ]
-    },
-```
-
-</details>
-
-**依据 2 · 源码核查**：[src/cdp/capabilities.ts:69-108](https://github.com/drscrewdriver/dsh-browser-cdp/blob/0f93d7bfa9ec760a4a0045993a3bda7e8de2f808/src/cdp/capabilities.ts#L69-L108)
-
-不同浏览引擎的能力投影。
+评审入口读取目标和捕获状态。
 
 <details>
-<summary>查看原文（40行）</summary>
+<summary>查看原文（20行）</summary>
 
 ```text
-/**
- * The capability projection per engine. `chrome` / `unknown` → full
- * capabilities (bit-for-bit today's behavior); `lightpanda` → the analysis
- * (docs/plans/2026-10-04-lightpanda-backend-analysis.md §7) projection;
- * `tabbit` → CLI-protocol limitations (no download events, no overlay pick,
- * no raw CDP screencast through the plugin's usual path).
- */
-export function capabilitiesFor(engine: EngineId): BackendCapabilities {
-  if (engine === 'lightpanda') {
-    return {
-      engine: 'lightpanda',
-      screencast: false, // no screencast methods at all
-      overlay: false, // no Overlay domain (UnknownMethod on enable)
-      bindingCalled: false, // addBinding exists, the event never fires
-      imageFormat: 'png', // captureScreenshot rejects other formats (-32000)
-      loadEvent: false, // lifecycleEvent(load) replaces loadEventFired
-      downloadEvents: false, // no downloadWillBegin / downloadProgress
-      browserClose: false,
-    }
-  }
-  if (engine === 'tabbit') {
-    // Tabbit browser IS Chromium (CDP fully present), but the tabbit-cli
-    // connection model restricts what the plugin can reach:
-    //   - Browser.* and Target.* domains rejected (no tab enumeration)
-    //   - Playwright download events unavailable (connection-mode limit)
-    //   - Overlay/bindingCalled work only via newCDPSession (page-scoped)
-    //   - Screencast available (Page domain allowed) but needs 2nd CDP session
-    // The plugin gate uses these flags to skip tools that would hang/fail.
-    return {
-      engine: 'tabbit',
-      screencast: true,       // Page.startScreencast allowed via newCDPSession
-      overlay: false,         // Overlay domain works but plugin pick path needs Browser.*
-      bindingCalled: false,   // Runtime.addBinding not reliably reachable
-      imageFormat: 'jpeg',    // Tabbit is Chromium, jpeg native
-      loadEvent: true,        // Playwright handles load waiting
-      downloadEvents: false,  // SKILL.md: "download events unavailable"
-      browserClose: false,    // Browser.* rejected
-    }
-  }
-  return { ...FULL, engine }
-```
+          pendingViewport = cfg
+        const blocked = attachGate()
+        if (blocked !== '') return { ok: false, text: blocked }
+        const goal = str(args.goal, '')
+        if (goal === '') return { ok: false, text: 'bcdp_jev_ask: goal is required' }
 
-</details>
-
-**依据 3 · 作者声明**：[README.md:353-361](https://github.com/drscrewdriver/dsh-browser-cdp/blob/0f93d7bfa9ec760a4a0045993a3bda7e8de2f808/README.md#L353-L361)
-
-作者说明帧模式、权限和 FFmpeg 条件。
-
-```text
-### 画面后端
-
-- `cdp`：`Page.startScreencast` JPEG，默认 20 FPS。每个源帧立即按 Chrome 提供的帧 ID ACK，只保留最新待发帧；仅捕获当前观看标签，静态页恢复截图默认 3 秒一次。
-- `ffmpeg`：Windows 以 `gfxcapture(hwnd)` 直接采集目标 Chrome 窗口的 D3D11 surface；其他平台使用显示来源 crop。随后编码 H.264 fragmented MP4 → HTTP 二进制 chunk → MediaSource `<video>`，不经过 Base64/SSE。
-- `auto`：默认选择 CDP，不检测成功也不会自动下载 FFmpeg。FFmpeg 安装并通过能力检查后才可选择；已保存的 FFmpeg 后端若后来失效，本次观察会回退 CDP 并展示原因。
-- **非 CDP 连接模式（本机 ego CLI / 本机 Tabbit CLI）**：这两类通道拿不到 `Page.startScreencast` 直推，观察窗改走**后台轮询拍帧**——每 3s 一次，帧写到临时文件后由 host 读回再广播（回执只带路径，不带字节）。因此它是“看快照”而不是“看直播”：静态页约 3s 一帧，重页面（单帧接近 8s 截止线）会明显低于这个频率；拿不到帧时以 `skipped` 标记跳过，不会挂死面板。
-- Windows FFmpeg 必须包含 `gfxcapture`。插件按 browser PID、target title 和 CDP window bounds 匹配 HWND；窗口移动或被遮挡时仍捕获目标页面，并且不允许回退到桌面录制。若 target 是同一 Chrome 窗口里的后台 tab，会明确报错而不是展示当前可见 tab 或抢用户焦点。macOS 首次使用需要“屏幕录制”权限；X11 需要 Chromium 与 FFmpeg 共享 `DISPLAY`；Wayland 缺少 Portal/PipeWire 输入时会提示切回 CDP。
-
-托管 FFmpeg 安装到 `~/.dsh/cache/ego-browser/ffmpeg/`，不会写入插件目录。Windows/Linux 使用固定 BtbN release tag；macOS 使用固定的 `ffmpeg-static` GitHub release 资产（其 Intel/Apple Silicon 二进制分别来源于 Evermeet/OSXExperts）。所有下载均固定资源 SHA-256，只提取 FFmpeg 主程序，不安装 `ffprobe` 或 `ffplay`。Windows/Linux 解包使用系统 `tar`；缺少时会在下载前明确报错。
-```
-
-**依据 4 · 作者声明**：[README.md:418-430](https://github.com/drscrewdriver/dsh-browser-cdp/blob/0f93d7bfa9ec760a4a0045993a3bda7e8de2f808/README.md#L418-L430)
-
-作者说明附着能力与 Cookie 落盘边界。
-
-<details>
-<summary>查看原文（13行）</summary>
-
-```text
-- **安装环境**：本仓库的 DSH peer 包不全在公共 npm registry。普通 `pnpm install` 可能在解析 `@deepseek-ai/*` peer 时失败；DSH profile 安装应提供这些 peer。CDP 不依赖 FFmpeg，也不会在插件安装阶段下载二进制。
-- **快照质量**：Linux 用 CDP `DOMSnapshot` 重建语义树，非 macOS 内核级，复杂 iframe/画布场景可能降级。
-- **宿主可靠性（Linux）**：未合并的社区 PR，跨 CLI 调用间可能丢 tab/空间状态；插件已内置防御，简单流程稳定，复杂流程可能需重试。
-- **登录态持久化**：Chrome 运行期 Cookie 仅优雅关闭时落盘，强杀重启需重登。
-- **Tabbit 通道覆盖面**：仅 `space` / `navigate` / `snapshot` / `click` / `fill` / `screenshot` / `tab op=list` 已接入，其余工具返回明确错误而不回落其他后端；观察窗只能看帧、不能点选元素引用，无下载事件（`capabilities.ts` 的 `tabbit` 投影：`overlay` / `bindingCalled` / `downloadEvents` / `browserClose` 均为 false）。`bcdp_jev_*` 评审链在 Tabbit 下没有接入分发器，调用返回“尚未支持”而不是错驱另一个浏览器。
-- 输出 schema 为宽松 `additionalProperties: true`，客户端以实际返回值为准。
-
-## macOS 开箱与 Cookie 排查
-
-- **开箱可用**：macOS 上 Chrome 从不在 `PATH`，而在 `.app` 包内。本版自动探测 `/Applications` 与 `~/Applications` 下的 Chrome / Chromium / Edge / Brave / Tungsten Edge，并注入运行时；headed 启动不依赖 X11/Xvfb（macOS 图形栈是 Aqua/Quartz，本就无 `$DISPLAY`）。无需手动填 `chromePath`。
-- **Cookie 落盘路径**：macOS（与 Linux）用 `Default/Cookies`；**不是** Windows Chrome 127+ 的 `Default/Network/Cookies`。
-- **Cookie 不落盘诊断（macOS 27 + Chrome 156+，issue #93）**：若 `bcdp_auth_flush` 报告的 cookie jar 非空但 `Default/Cookies` 未变，可临时用 mock keychain 对照：设环境变量 `EGO_LINUX_USE_MOCK_KEYCHAIN=1`，或在设置页 `chromeArgs` 填 `--use-mock-keychain`，然后冷启动浏览器重测。**默认关闭**——它会降低静态加密强度，仅用于诊断。
-- **登录导入**：`bcdp_login_import` 在 macOS 从 `~/Library/Application Support/{Google/Chrome,Chromium,Microsoft Edge,BraveSoftware/Brave-Browser}` 定位源 profile。
-```
-
-</details>
-
-**依据 5 · 源码核查**：[src/worker/cdp-cast-worker.ts:517-528](https://github.com/drscrewdriver/dsh-browser-cdp/blob/0f93d7bfa9ec760a4a0045993a3bda7e8de2f808/src/worker/cdp-cast-worker.ts#L517-L528)
-
-失败或旧目标有可观察拒绝。
-
-<details>
-<summary>查看原文（12行）</summary>
-
-```text
-      if (req.method === 'POST' && url.pathname === '/api/input') {
-        const body = await readJson(req)
-        if (!active) return sendJson(res, 409, { ok: false, code: 'browser-disconnected', error: 'no live browser' })
-        if (!body.targetId) return sendJson(res, 400, { ok: false, code: 'target-required', error: 'targetId required' })
-        const targets = await listTargets()
-        if (!targets.some((target) => target.targetId === body.targetId)) {
-          return sendJson(res, 409, { ok: false, code: 'capture-target-stale', error: 'target is no longer available' })
-        }
+        const judge = judgeCfg()
+        const runtime = judgeRuntimeOf()
+        const effects = effectsOf(runtime)
+        let frame: Frame
         try {
-          return sendJson(res, 200, await active.sessions.sendInput(body.targetId as string, body))
+          frame = (await effects.capture()).frame
         } catch (error) {
-          return sendJson(res, 503, { ok: false, code: 'input-dispatch-failed', error: (error as Error).message || String(error) })
+          return { ok: false, text: `capture failed: ${error instanceof Error ? error.message : String(error)}` }
+        }
+
+        const maxCandidates = num(args.maxCandidates, judge.chunkSize)
+        const asked = str(args.round, 'control')
+        const roundKind = asked === 'chapter' || asked === 'pick' ? asked : 'control'
+        const chapterKey = str(args.chapter, '')
+```
+
+</details>
+
+**依据 2 · 源码核查**：[src/index.ts:6625-6651](https://github.com/drscrewdriver/dsh-browser-cdp/blob/29ad28b2ca974728424b1c9133ce45ccee5c630f/src/index.ts#L6625-L6651)
+
+预算与停止报告，缺判据的完成提示有限。
+
+<details>
+<summary>查看原文（27行）</summary>
+
+```text
+        const result = await runLoop({
+          intent,
+          effects,
+          budgets: {
+            ...DEFAULT_BUDGETS,
+            steps: num(args.stepBudget, judge.stepBudget),
+            wallMs: num(args.wallMs, judge.wallMs),
+          },
+          pipe: {
+            chunkSize: judge.chunkSize,
+            maxImageBytes: judge.maxImageBytes,
+            historyLimit: judge.historyLimit,
+            archiveImageBudget: judge.archiveImage ? 1 : 0,
+            model: judge.jevModel,
+          },
+        })
+
+        const lines: string[] = [
+          `status     : ${result.status.toUpperCase()}${result.exhaustedKind === undefined ? '' : ` (${result.exhaustedKind})`}`,
+          `reason     : ${result.reason}`,
+          `steps      : ${result.steps.length}  elapsed=${Date.now() - started}ms  degraded=${result.degraded}`,
+          `remaining  : steps=${result.remaining.steps} judge=${result.remaining.judge} captures=${result.remaining.captures} wall=${result.remaining.wallMs}ms`,
+        ]
+        if (effects.lastError() !== '') lines.push(`lastError  : ${effects.lastError()}`)
+        if (intent.successCriteria.length === 0 && result.status === 'done') {
+          lines.push('', 'WARNING: this run reported `done` with NO successCriteria, so the claim could only be checked against the goal text. Add criteria for a trustworthy verdict.')
+        }
+```
+
+</details>
+
+**依据 3 · 源码核查**：[src/client/index.ts:5799-5809](https://github.com/drscrewdriver/dsh-browser-cdp/blob/29ad28b2ca974728424b1c9133ce45ccee5c630f/src/client/index.ts#L5799-L5809)
+
+面板的实际观察对象。
+
+<details>
+<summary>查看原文（11行）</summary>
+
+```text
+			var disposeTab = betterSidebar.registerTab({
+				id: 'dsh-browser-cdp:watch',
+				title: function () { return wt('title') },
+				order: 70,
+				single: true,
+				// No urlTarget: this tab is a live screencast of the AGENT
+				// browser, not a renderer for arbitrary URLs. Claiming http(s)
+				// links here stole every chat link from the built-in browser
+				// tab and dead-ended on the empty state (issue #48).
+				component: EgoBrowserTab,
+			})
 ```
 
 </details>
 
 #### 缺口
 
-- 无同任务时延、资源或退出清理数据
-  **影响**：观察价值可提出，兼容、安全与实际成本不能外推
-  **进一步探讨**：用空白浏览 profile 对照手工和插件完成公开流程的目标、错误和复位步骤
+- 无真实同页对照或外部评审数据流验证
+  **影响**：采用只适合本地空白场景的小规模试用
+  **进一步探讨**：先复核目标与面板，再分别记录人工操作及停止状态
 
 [返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)

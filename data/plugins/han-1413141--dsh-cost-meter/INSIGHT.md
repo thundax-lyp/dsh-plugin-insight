@@ -2,17 +2,17 @@
 
 [返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)
 
-源码版本：[c876735](https://github.com/Han-1413141/dsh-cost-meter/tree/c876735d80760fc89d88fa99c19c90c56e984c23)
+源码版本：[136dd18](https://github.com/Han-1413141/dsh-cost-meter/tree/136dd1851b49c4f41c0904dee1ebd3fe72c69801)
 
 <!-- BEGIN META -->
-[![GitHub ★ 678](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=678&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Han-1413141/dsh-cost-meter) [![npm 30d 155,790](https://img.shields.io/static/v1?label=npm+30d&message=155%2C790&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-cost-meter) [![最新发布 2026-11-10](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-10&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-cost-meter)
+[![GitHub ★ 775](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=775&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Han-1413141/dsh-cost-meter) [![npm 30d 169,850](https://img.shields.io/static/v1?label=npm+30d&message=169%2C850&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-cost-meter) [![最新发布 2026-11-28](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-28&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-cost-meter)
 <!-- END META -->
 
-> **功能**：在 DSH 会话查看模型用量、估计费用、历史记录和订阅额度。
+> **功能**：在 DeepSeek Harness 查看会话与每日模型费用、历史用量和峰谷计价，并可查询订阅额度或供应商余额。
 
-> **亮点**：[Q01](#research-q01) 将宿主流的用量与会话、渠道和请求时段关联，提供可解释的本地归因。[Q02](#research-q02) 把包装模型 ID 的渠道前缀转为计价线索，并保留显式覆盖。[Q03](#research-q03) 的账本回执使丢失工作线程回报时可重读提交状态。
+> **亮点**：[Q01](#research-q01) 保留任务到用量、渠道和发起时刻的线索。[Q02](#research-q02) 按渠道分开 API 与订阅参考。[Q03](#research-q03) 给并发账本调整保留可复核的会话归属。
 
-> **主要限制**：[Q01](#research-q01) 的断流可能缺量，普通指纹也可能混同等量包装请求。[Q02](#research-q02) 的参考等价成本随定价设置变化。[Q04](#research-q04) 的余额与授权会访问外部服务及写入凭据，需和本地账本分开核查。 [Q06](#research-q06) 的自动桥还会改动匹配子进程的启动与加载，退出需另核既有代理。
+> **主要限制**：[Q01](#research-q01) 未观察到的用量及等量候选会限制归因。[Q02](#research-q02) 本地价表和外部额度都不能替代供应商结算。[Q05](#research-q05) 首次加载与历史回填处于不同阶段。
 
 **本文目录**
 
@@ -26,12 +26,12 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 账本能按会话归因到哪些调用，何时会漏记或重复？](#detail-section-11)
-  - [Q02 · Magpie 路由计价、订阅额度和本地节省能否合为真实消费？](#detail-section-12)
-  - [Q03 · 账本工作线程和会话读缓存怎样处理失联、重试和关闭？](#detail-section-13)
-  - [Q04 · 官方余额、设备授权和自定义余额会读写哪些外部状态？](#detail-section-14)
-  - [Q05 · 如何以可逆的小范围对账决定继续试用？](#detail-section-15)
-  - [Q06 · 自动接入 Billion Context 会改变哪些进程和源码状态？](#detail-section-16)
+  - [Q01 · 在 DSH 内切换多个模型后，用户能否按会话定位一次用量和金额差异？](#detail-section-11)
+  - [Q02 · 为什么本地价表计算、Plan 等价金额和供应商扣款必须分别解释？](#detail-section-12)
+  - [Q03 · 账本跨进程合并和旧账修复如何处理日合计有增量但丢会话明细？](#detail-section-13)
+  - [Q04 · 核对本地费用时，多账号额度和外部查询要付出什么额外成本？](#detail-section-14)
+  - [Q05 · Web 或 Desktop 恢复长会话时，哪些费用可立即看到，如何验收和退出？](#detail-section-15)
+  - [Q06 · 代理观测可逆到哪里，怎样让去重结果更具可解释性？](#detail-section-16)
 
 <a id="detail-section-1"></a>
 
@@ -41,9 +41,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：在多模型会话中开发并需要任务级对账的用户，可以查看本地用量估计，再把账单差额定位到会话、模型渠道或价格规则。
+> **用途**：日常切换供应商或模型，并希望将一次 DSH 任务与本地估算、官方账单差额关联的开发者。
 
-供应商账单提供结算，宿主事件日志提供会话来源。原办法是人工联结两者，插件添加本地归因及查价，仍需账单核对。
+官方用量或账单能确定结算，但不一定按 DSH 所选会话解释。本地日志手工补价可复核，需要每次找会话、渠道和价表。
 
 <a id="detail-section-3"></a>
 
@@ -53,68 +53,66 @@
 
 | 能力 | 主要用途 | 使用条件与边界 |
 | --- | --- | --- |
-| 流用量归因 | 关联调用和会话 | 依赖实际捕获的 usage 和渠道价格 |
-| 账本及历史 | 查同一会话用量并对账 | 需核对写入及历史版本 |
-| 额度与余额 | 查看特定账号的可用额度 | 需单独验证凭据、端点和权限 |
-| 本地参考估计 | 按选定参考单价折算 | 表示 API 等价成本，不计本地资源 |
+| 会话用量采集 | 把用量跟任务关联 | 依赖宿主流确实传出用量 |
+| 分轨估算 | 区分 API 与订阅参考消耗 | 依赖模型及渠道和价表，须对照供应商结算 |
+| 账本回填与修复 | 跨重启保留可追溯费用 | 历史材料完整性和写入状态须核实 |
+| 额度查询 | 看账号或工作区级余量 | 可选并依赖外部账号和接口 |
 
 #### 启动与依赖
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
-| --- | --- | --- | --- |
-| 声明范围内的 DSH Host 和 Web | 是 | 挂接流、投影及界面 | 范围外效果未知 |
-| 真实 usage、价表和币种 | 本地计价需要 | 按任务归因估价 | 缺量和无价需要单列 |
-| 供应商账单 | 对账需要 | 作为结算基准 | 只可观察本地值 |
-| 可信凭据与端点 | 可选额度功能需要 | 读取余额及设备授权 | 试用先关闭 |
+| --- | --- | --- |
+| 声明范围内 DSH profile、Web 或 Desktop | 界面必需 | 装载宿主服务及客户端 | 用官方工具观察 |
+| usage、模型渠道、适用价格 | 本地估算需要 | 按会话与请求估价 | 核对未捕获与未定价，不能宣告免费 |
+| 历史会话及可核实日志 | 回填或修复按需 | 查旧账和会话关系 | 只观察当前可见账目 |
+| 供应商账号、凭据与服务 | 可选查询需要 | 独立读取额度与余额 | 保留本地功能并改查官方页面 |
 
-#### 操作流程
+#### 启动步骤
 
-| 步骤 | 谁操作 | 操作与结果 | 失败处理 |
-| --- | --- | --- | --- |
-| 固定基准 | 用户 | 记录渠道、时间、币种和价表并备份 | 条件不全则先保留账单 |
-| 对照小调用集 | 用户及插件 | 匹配五桶、模型 ID 和会话费用 | 遇漏记或错价停止依据金额 |
-| 重启核对 | 用户 | 重启后读回账本及会话投影 | 保存证据后使用原日志 |
-| 退出 | 用户 | 禁用并保留账单与必要历史 | 若启用授权，核对测试凭据清理 |
+| 步骤 | 执行者与动作 | 成功判据或失败处理 |
+| --- | --- | --- |
+| 准备 | 开发者固定价表币种与模型渠道 | 先只用本地费用 |
+| 试用 | 少量同类调用并保留账单对照 | 会话和日明细可解释 |
+| 回读 | 重新打开并检查延后回填 | 不因首屏已有数字就判断历史齐全 |
+| 退出 | 停用入口并保留可核实账本 | 授权和外部代理如已使用另核退出 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
-| --- | --- | --- | --- |
-| 首次 | 少量对照调用和存储 | 固定价格、币种和渠道 | 资源和分钟均未测 |
-| 持续 | 工作线程、账本和可选网络 | 核对变化和异常差额 | 真实节约未测 |
-| 失败恢复 | 备份、日志及再次查询 | 区分持久化和供应商差额 | 关闭竞争未实测 |
-| 退出 | 保留必要账单及历史 | 禁用和清理可选凭据 | 具体退出成本未知 |
+| --- | --- | --- |
+| 首次 | 测试调用、读取历史和备份，金额未知 | 核对价表、模型、渠道 | 先减少可选接入 |
+| 持续 | 本地账本、用量与可选网络，量级未知 | 定期核对异常和价表 | 额度重试按来源 |
+| 恢复 | 备份及重读会话 | 区分缺量、跨日与结算差异 | 跨宿主写入恢复耗时未测 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
 | --- | --- | --- |
-| 本地归因 | 会话、渠道、实际捕获的用量 | 真实收费调用覆盖 |
-| 定价 | 固定路由匹配及参考折算 | 实际支付与净节约 |
-| 持久化 | 工作线程事务和收据检查 | 故障下完整性 |
-| 额度和余额 | 独立来源、缓存失效与失败状态 | 真实端点及凭据权限 |
+| 本地归因 | 会话和渠道的用量、费率 | 实际收费全覆盖 |
+| 历史和账本 | 运行时回填、并发合并、收据与离线核对 | 真实冷启收益和全部故障恢复 |
+| 额度 | 可选账号与有过期边界的查询 | 实际端点和权限成效 |
 
-> **思考**：[Q01](#research-q01) 的断流可能缺量，普通指纹也可能混同等量包装请求。[Q02](#research-q02) 的参考等价成本随定价设置变化。[Q04](#research-q04) 的余额与授权会访问外部服务及写入凭据，需和本地账本分开核查。 [Q06](#research-q06) 的自动桥还会改动匹配子进程的启动与加载，退出需另核既有代理。
+> **思考**：[Q01](#research-q01) 未观察到的用量及等量候选会限制归因。[Q02](#research-q02) 本地价表和外部额度都不能替代供应商结算。[Q05](#research-q05) 首次加载与历史回填处于不同阶段。
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q01](#research-q01) 将宿主流的用量与会话、渠道和请求时段关联，提供可解释的本地归因。[Q02](#research-q02) 把包装模型 ID 的渠道前缀转为计价线索，并保留显式覆盖。[Q03](#research-q03) 的账本回执使丢失工作线程回报时可重读提交状态。
+> **亮点**：[Q01](#research-q01) 保留任务到用量、渠道和发起时刻的线索。[Q02](#research-q02) 按渠道分开 API 与订阅参考。[Q03](#research-q03) 给并发账本调整保留可复核的会话归属。
 
-[Q01](#research-q01) 的取消传播、[Q03](#research-q03) 的收据回读与可取消读取隔离分别针对三类故障。[Q04](#research-q04) 的凭据引用变化清除余额基准，避免把多个钱包差值当消费。 [Q06](#research-q06) 区分只改内存源码的 loader 与宿主启动观察器的释放。
+前置计费入口与后台历史恢复分离；三方合并在日期调整中保存并发新增调用的归属。可选外部观测的宿主清理与既有进程生命周期不同。
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-[Q01](#research-q01) 的断流可能缺量，普通指纹也可能混同等量包装请求。[Q02](#research-q02) 的参考等价成本随定价设置变化。[Q04](#research-q04) 的余额与授权会访问外部服务及写入凭据，需和本地账本分开核查。 [Q06](#research-q06) 的自动桥还会改动匹配子进程的启动与加载，退出需另核既有代理。
+[Q01](#research-q01) 未观察到的用量及等量候选会限制归因。[Q02](#research-q02) 本地价表和外部额度都不能替代供应商结算。[Q05](#research-q05) 首次加载与历史回填处于不同阶段。
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-[Q05](#research-q05) 固定模型和价表，用小批调用查本地、重启回读及供应商账单。先关闭不需要的余额和授权，出现 [Q01](#research-q01) 的缺量或 [Q03](#research-q03) 的持久性异常就停止采用金额。
+[Q05](#research-q05) 先固定价表和渠道，用少量任务核对本地与支付端。[Q03](#research-q03) 任何旧账修复先看预览并备份；额外授权与代理在需求已确认后另行核对。
 
 <a id="detail-section-7"></a>
 
@@ -122,18 +120,18 @@
 
 **核查状态**：已检查源码。
 
-源码支持本地用量归因、估价和余额查询的各自机制。真正结算的覆盖和差额需同集对账，可信调用 ID 是待验证设计。
+源码支持用量捕获、定价分类、账本修复和 GUI 回填调度。所有实际账单、相同任务成本对照及假设均待验证。
 
-- 已检查：作者 README、包清单、源码路径 CHANGELOG.md、cordis.patch.yml、lib/backfill.js、lib/billing-stream.js、lib/billion-context-auto.js、lib/billion-context-history.js、lib/billion-context-loader.js、lib/billion-context-preload.js、lib/custom-balance.js、lib/gateway-quota-adapters.js、lib/index.js、lib/local-savings.js、lib/pricing.js、lib/store.js、lib/turn-cost.js、lib/usage-dedup.js、package.json、scripts/build.mjs、src/bootstrap.js 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 cordis.patch.yml、scripts/build.mjs、lib/billing-stream.js、lib/index.js、lib/usage-dedup.js、lib/pricing.js、lib/plan-billing.js、lib/store.js、lib/ledger-persistence.js、lib/backfill.js、lib/query-accounts.js、lib/opendesign.js、package.json、src/bootstrap.js、lib/gui-startup.js、lib/billion-context-auto.js 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：核对固定根包流和宿主入口、价格路由、账本及历史重算与清空、自动代理桥、余额凭据和代表性设备码授权。未穷尽全部供应商、桥覆盖或宿主凭据服务。
-- 下一步：在隔离环境以已知输入核对账单差额，模拟线程回报丢失和流中断；可选外部能力先用模拟凭据端点再另行验证真实授权。
+- 边界：静态核查根包、主流、价格、账本、GUI、代表额度和代理释放。没有执行宿主、供应商接口、账本修复或全量适配测试。
+- 下一步：以同一模型和价表运行小样本，对照成功、取消、转发及后台调用的独立观测。另在临时账本比较并发修订、补账、重启前后明细、日合计和模型合计。
 
 **分析版本**
 
 - **仓库**：[Han-1413141/dsh-cost-meter](https://github.com/Han-1413141/dsh-cost-meter)
-- **版本号**：1.9.64（[固定提交 c876735](https://github.com/Han-1413141/dsh-cost-meter/tree/c876735d80760fc89d88fa99c19c90c56e984c23)）
-- **版本日期**：2026-11-10（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：1.9.100（[固定提交 136dd18](https://github.com/Han-1413141/dsh-cost-meter/tree/136dd1851b49c4f41c0904dee1ebd3fe72c69801)）
+- **版本日期**：2026-11-30（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -141,9 +139,9 @@
 
 <a id="innovation"></a>
 
-[Q01](#research-q01) 提出让宿主传递可信调用 ID 和包装父关系，并明确区分缺用量及无价状态。用等量独立调用、包装和断流样本比较漏重和排查成本。
+[Q06](#research-q06) 将稳定调用 ID、包装父关系与未观测状态明确记入账本，可试验是否降低重复归并及对账时间。需验证旧宿主降级。
 
-在隔离环境以已知输入核对账单差额，模拟线程回报丢失和流中断；可选外部能力先用模拟凭据端点再另行验证真实授权。
+以同一模型和价表运行小样本，对照成功、取消、转发及后台调用的独立观测。另在临时账本比较并发修订、补账、重启前后明细、日合计和模型合计。
 
 <a id="detail-section-9"></a>
 
@@ -156,10 +154,10 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 344 | 16283 | — | — | 378940 |
-| .js | source | 153 | 42442 | 36482 | 5416 | — |
-| .mjs | source | 11 | 904 | 740 | 148 | — |
-| .mjs | test | 254 | 42120 | 38754 | 2491 | — |
+| .md | source | 388 | 18018 | — | — | 423073 |
+| .js | source | 207 | 57590 | 49576 | 7275 | — |
+| .mjs | source | 14 | 1131 | 940 | 182 | — |
+| .mjs | test | 287 | 48756 | 44894 | 2794 | — |
 | .mjs | example | 6 | 263 | 230 | 28 | — |
 | .md | example | 1 | 21 | — | — | 175 |
 | .js | example | 1 | 3 | 3 | 0 | — |
@@ -168,76 +166,34 @@
 
 **活跃度**
 
-[![Issue 未关闭 3](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=3&color=737b86&logo=github)](https://github.com/Han-1413141/dsh-cost-meter/issues?q=is%3Aissue+is%3Aopen) [![近30天关闭 107](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=107&color=737b86&logo=github)](https://github.com/Han-1413141/dsh-cost-meter/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-10-14T02%3A05%3A03.217Z..2026-11-13T02%3A05%3A03.217Z)
-
-暂未获取：近30天新建。
-
-统计日期：2026-11-13。
+Issue 活跃度数据暂未获取（查询日期：2026-12-01），可前往 [GitHub Issues](https://github.com/Han-1413141/dsh-cost-meter/issues) 查看。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：在多模型 DSH 会话中，何时可以用插件解释用量和账单差异，如何辨别归因、价格、凭据及持久化的缺口？
+**插件研究总目标**：判断多模型 DSH 开发者能否用本地用量数据定位会话预算和账单差异，核清实时覆盖、钱账、历史、额度与退出边界。
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 账本能按会话归因到哪些调用，何时会漏记或重复？
+### Q01 · 在 DSH 内切换多个模型后，用户能否按会话定位一次用量和金额差异？
 
-**研究主题**：场景与需求、功能与机制、贡献与相对优势、缺陷与关键质疑、新假设与验证
+**研究主题**：场景与需求、功能与机制、贡献与相对优势
 
 #### 完整回答
 
-在多模型和多会话中开发的 DSH 用户，可以用账本定位一次具体任务里的用量。供应商账单给出真正结算，通常缺少 DSH 会话标识，手动拼接日志才能按任务追溯。插件在宿主 LLM 流捕获最后一个 usage 块，传入发起时刻、会话、模型与供应商，因而能解释一次本地归因和请求时段。消费中断时尝试向下游传播 return，仍只有实际读取到 usage 才可能写账。没有用量块的远端收费不会从本地结果自动补全。
-
-同步嵌套在深度标记下透传，另外的十秒五桶指纹用于处理包装层重复。指纹相同只说明供应商、模型和数量匹配。遇到包装与原始观测数量相同而实际属于不同请求时，存在误去重风险。Billion Context 专链用 streamId 与 sourceSeqs 关联替换已报告用量，覆盖特定来源，普通流仍没有同等来源标识。一个待验证方案是让宿主在普通流透传可信 attempt ID 和包装父关系，分别标记未收到 usage 与有量但无价。对照现有窗口去重，测同量独立请求、转发和中断样本的漏重及额外成本，若追踪 ID 不稳定或误差不减就保留原有方式。
+日常用多个模型的人可以将会话费用放在回复和会话旁，再与供应商汇总核对。插件从宿主流保留 usage，用请求发起时间和渠道送入本地账本，并将事件交给调用者。流在取消时尝试向下游传递 return，取消前未返回的 usage 不会自动形成完整用量。嵌套调用在消费上下文中会透传；部分早发起的包装调用另外以会话、模型和用量桶做窗口归并。这个窗口用于识别转发对，不是全局账单唯一标识，等量多请求仍可能不可区分。没有会话身份的调用能进汇总，却无法归到同一会话明细。相比单看支付端按资源汇总，增量是同一任务的本地成因线索；合格结果要能说明所见行、价表和缺口，不把未捕获用量当免费。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[lib/index.js:4055-4078](https://github.com/Han-1413141/dsh-cost-meter/blob/c876735d80760fc89d88fa99c19c90c56e984c23/lib/index.js#L4055-L4078)
+**依据 1 · 源码核查**：[lib/billing-stream.js:41-74](https://github.com/Han-1413141/dsh-cost-meter/blob/136dd1851b49c4f41c0904dee1ebd3fe72c69801/lib/billing-stream.js#L41-L74)
 
-宿主挂接流计费与会话投影。
-
-<details>
-<summary>查看原文（24行）</summary>
-
-```text
-  ctx.on('llm/stream', createLlmStreamBilling({
-    activity: contextActivity(ctx),
-    bridge: billionContext,
-    account: (usage, model, sessionId, atMs, provider) => {
-      const buckets = {
-        input: usage.inputTokens ?? 0,
-        output: usage.outputTokens ?? 0,
-        cacheRead: usage.cacheReadTokens ?? 0,
-        cacheWrite: usage.cacheWriteTokens ?? 0,
-        reasoning: usage.reasoningTokens ?? 0,
-      }
-      // 非字符串 provider(个别路由 header 配置异常,日志渲染为 [object Object])
-      // 在去重器内归一为空串,由账本按缺省渠道处理,避免脏键。
-      const effective = usageDeduper.admit(sessionId, model, provider, buckets, atMs)
-      if (effective === null) return
-      ledger.account(buckets, model, sessionId, atMs, effective)
-    },
-  }), { global: true })
-
-  // costUsage 投影:向会话历史页/推送帧提供 token 桶(客户端计价)。
-  installNativeSearchBilling(ctx, ledger)
-
-  ctx.inject(['sessionProjections'], (projectionCtx) => {
-    projectionCtx.sessionProjections.register(makeCostUsageProjection(ledger))
-```
-
-</details>
-
-**依据 2 · 源码核查**：[lib/billing-stream.js:40-66](https://github.com/Han-1413141/dsh-cost-meter/blob/c876735d80760fc89d88fa99c19c90c56e984c23/lib/billing-stream.js#L40-L66)
-
-深度、发起时刻、实际用量块。
+按发起时刻和流上下文采集 usage，保持透传。
 
 <details>
-<summary>查看原文（27行）</summary>
+<summary>查看原文（34行）</summary>
 
 ```text
 export function createLlmStreamBilling({ account, now = Date.now, bridge, activity }) {
@@ -253,6 +209,7 @@ export function createLlmStreamBilling({ account, now = Date.now, bridge, activi
     const proxy = bridge?.createScope(options, startedAtMs)
     return (async function* costMeterStream() {
       let usage = null
+      let responseModel = ''
       const release = activity?.enter(options?.sessionId)
       let iterator
       let completed = false
@@ -267,13 +224,19 @@ export function createLlmStreamBilling({ account, now = Date.now, bridge, activi
           if (chunk !== null && chunk !== undefined && chunk.type === 'usage' && chunk.usage != null) {
             usage = chunk.usage
             proxy?.observe(usage)
+          } else if (chunk !== null && chunk !== undefined && chunk.type === 'finish') {
+            const candidate = responseModelOfReplayState(chunk.replayState)
+            if (candidate) responseModel = candidate
+          }
+          yield chunk
+        }
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[lib/billing-stream.js:76-93](https://github.com/Han-1413141/dsh-cost-meter/blob/c876735d80760fc89d88fa99c19c90c56e984c23/lib/billing-stream.js#L76-L93)
+**依据 2 · 源码核查**：[lib/billing-stream.js:81-98](https://github.com/Han-1413141/dsh-cost-meter/blob/136dd1851b49c4f41c0904dee1ebd3fe72c69801/lib/billing-stream.js#L81-L98)
 
-中断传播、专桥覆盖判断和入账。
+尝试取消，若已捕获且无需桥接才调用计费。
 
 <details>
 <summary>查看原文（18行）</summary>
@@ -292,7 +255,7 @@ export function createLlmStreamBilling({ account, now = Date.now, bridge, activi
         const covered = proxy ? await proxy.finish(usage) : false
         if (usage !== null && !covered) {
           try {
-            account(usage, options?.model, options?.sessionId, startedAtMs, options?.provider)
+            account(usage, options?.model, options?.sessionId, startedAtMs, options?.provider, responseModel || undefined)
           } catch (error) {
             console.warn(`[dsh-cost-meter] 计费失败: ${String(error)}`)
           }
@@ -301,420 +264,220 @@ export function createLlmStreamBilling({ account, now = Date.now, bridge, activi
 
 </details>
 
-**依据 4 · 源码核查**：[lib/usage-dedup.js:27-42](https://github.com/Han-1413141/dsh-cost-meter/blob/c876735d80760fc89d88fa99c19c90c56e984c23/lib/usage-dedup.js#L27-L42)
+**依据 3 · 源码核查**：[lib/index.js:4634-4657](https://github.com/Han-1413141/dsh-cost-meter/blob/136dd1851b49c4f41c0904dee1ebd3fe72c69801/lib/index.js#L4634-L4657)
 
-窗口与五桶指纹。
-
-<details>
-<summary>查看原文（16行）</summary>
-
-```text
-export const USAGE_DEDUP_WINDOW_MS = 10_000
-
-/**
- * (上游 provider, model, 五桶) 指纹:逐位精确比较。包装转发的双份 usage 实测逐位相同
- * (issue #48 报告「同 token 逐位相同 ×3」),无需模糊。
- */
-export function usageFingerprint(model, buckets, provider) {
-  return JSON.stringify([
-    String(provider ?? '').trim().toLowerCase().replace(/^llm-/, ''),
-    String(model ?? ''),
-    buckets?.input ?? 0,
-    buckets?.output ?? 0,
-    buckets?.cacheRead ?? 0,
-    buckets?.cacheWrite ?? 0,
-    buckets?.reasoning ?? 0,
-  ])
-```
-
-</details>
-
-**依据 5 · 源码核查**：[lib/billion-context-history.js:270-293](https://github.com/Han-1413141/dsh-cost-meter/blob/c876735d80760fc89d88fa99c19c90c56e984c23/lib/billion-context-history.js#L270-L293)
-
-专链流身份、来源序列及替换消费。
+会话空缺进入汇总，五个用量桶送入去重后入账。
 
 <details>
 <summary>查看原文（24行）</summary>
 
 ```text
-  for (const stream of streams.values()) {
-    const coverage = checkedBillionCoverage(stream, stream.coverage ?? coverageResult(stream, counts.get(stream.streamId) ?? coverageCounts()))
-    const host = coverage.mode === 'host' ? billionHostRecord(stream, coverage) : null
-    if (host) records.push(host)
-    if ((stream.covered || stream.hostSuppressed || coverage.mode === 'host' || coverage.mode === 'unresolved') && validUsage(stream.reported)) records.push({ type: BILLION_REPLACEMENT_EVENT, data: {
-      streamId: stream.streamId, sourceSeqs: stream.sourceSeqs ?? [], turn: stream.turn ?? null, step: stream.step ?? null, usage: stream.reported,
-      ...(unverifiedBillionHost(coverage) ? { exactUsageOnly: true } : {}),
-      provider: stream.provider, model: stream.model } })
-  }
-  return records
-}
-export function excludeBillionReportedUsage(records) {
-  const replacements = records.filter(row => row.type === BILLION_REPLACEMENT_EVENT).map(row => row.data)
-  if (!replacements.length) return records
-  return records.filter(row => {
-    const usage = row.type === 'assistant/message' || row.type === 'compaction/summary' ? row.data?.usage
-      : row.type === 'assistant/chunk' && row.data?.chunk?.type === 'usage' ? row.data.chunk.usage : null
-    if (!usage) return true
-    return !replacements.some(replacement => (!replacement.exactUsageOnly || usageSignature(usage) === usageSignature(replacement.usage))
-      && (replacement.sourceSeqs.includes(row.seq) || (replacement.step != null && replacement.turn != null
-      && row.data?.turn === replacement.turn && row.data?.step === replacement.step && (row.type === 'assistant/chunk' || usageSignature(usage) === usageSignature(replacement.usage))
-      && (!row.data?.message?.source?.model || row.data.message.source.model === replacement.model))))
-  })
-}
+  const usageDeduper = createUsageDeduper()
+  // 记忆插件等可创建隔离的 llm 服务；账本是全局观察者，须跨服务作用域接收用量。
+  // 子会话仍按自己的 sessionId 入账；无 sessionId 的后台调用只进入日/月总计。
+  const billionContext = installBillionContextBilling(ctx, ledger)
+  const billStream = createLlmStreamBilling({
+    activity: contextActivity(ctx),
+    bridge: billionContext,
+    account: (usage, model, sessionId, atMs, provider, responseModel) => {
+      const buckets = {
+        input: usage.inputTokens ?? 0,
+        output: usage.outputTokens ?? 0,
+        cacheRead: usage.cacheReadTokens ?? 0,
+        cacheWrite: usage.cacheWriteTokens ?? 0,
+        reasoning: usage.reasoningTokens ?? 0,
+      }
+      // 非字符串 provider(个别路由 header 配置异常,日志渲染为 [object Object])
+      // 在去重器内归一为空串,由账本按缺省渠道处理,避免脏键。
+      const dedupProvider = typeof provider === 'string' && isWrapperProviderId(provider)
+        ? (wrapperUpstreamProvider(provider) ?? provider) : provider
+      if (responseModel) model = resolveAccountBilling(ledger, dedupProvider, model, responseModel, buckets, atMs, sessionId).modelId
+      const effective = usageDeduper.admit(sessionId, model, provider, buckets, atMs)
+      if (effective === null) return
+      ledger.account(buckets, model, sessionId, atMs, effective, undefined, undefined, responseModel)
+    },
+```
+
+</details>
+
+**依据 4 · 源码核查**：[lib/usage-dedup.js:92-125](https://github.com/Han-1413141/dsh-cost-meter/blob/136dd1851b49c4f41c0904dee1ebd3fe72c69801/lib/usage-dedup.js#L92-L125)
+
+比较包装与非包装的对应指纹及窗口。
+
+<details>
+<summary>查看原文（34行）</summary>
+
+```text
+    admit(sessionId, model, provider, buckets, atMs) {
+      const prov = typeof provider === 'string' ? provider : ''
+      const wrapped = isWrapperProviderId(prov)
+      const effective = wrapped ? (wrapperUpstreamProvider(prov) ?? prov) : prov
+      const key = typeof sessionId === 'string' && sessionId.length > 0 ? sessionId : ''
+      const t = Number.isFinite(atMs) && atMs > 0 ? atMs : now()
+      const clock = now()
+      const fp = usageFingerprint(model, buckets, effective)
+      let entry = sessions.get(key)
+      if (entry === undefined) {
+        entry = { plain: new Map(), remapped: new Map() }
+        sessions.set(key, entry)
+      }
+      sweep(entry.plain, clock)
+      sweep(entry.remapped, clock)
+      const book = wrapped ? entry.remapped : entry.plain
+      // 包装样本与普通样本、改挂样本都互斥;普通样本只与改挂样本互斥。
+      const matches = source => source.get(fp)?.some(row => Math.abs(t - row.at) <= windowMs) === true
+      if (wrapped ? (matches(entry.plain) || matches(entry.remapped)) : matches(entry.remapped)) {
+        return null
+      }
+      book.set(fp, [...(book.get(fp) ?? []), { at: t, seen: clock }].slice(-maxEntries))
+      sessions.delete(key); sessions.set(key, entry)
+      pruneIfNeeded(clock)
+      while (sessions.size > 4096) sessions.delete(sessions.keys().next().value)
+      while ([...book.values()].reduce((sum, rows) => sum + rows.length, 0) > maxEntries) {
+        // 容量护栏:淘汰最旧条目(窗口语义只关心最近的转发对)。
+        let oldestFp = null
+        let oldestAt = Infinity
+        for (const [candidateFp, observations] of book) {
+          const at = observations[0].seen
+          if (at < oldestAt) { oldestAt = at; oldestFp = candidateFp }
+        }
+        if (oldestFp !== null) {
 ```
 
 </details>
 
 #### 缺口
 
-- 真实收费流的 usage 覆盖、漏重比例和宿主可用身份未验。
-  **影响**：会话金额不能直接替代供应商账单。
-  **进一步探讨**：在同一小集标记独立调用、包装层和断流，逐条比对结算与本地归因。
+- 供应商实际收费但宿主未观察到的比例未知。
+  **影响**：作为结算依据会低估或混同部分调用。
+  **进一步探讨**：对同渠道成功、提前取消与包装调用按独立请求记录核对。
 
 <a id="research-q02"></a>
 
 <a id="detail-section-12"></a>
 
-### Q02 · Magpie 路由计价、订阅额度和本地节省能否合为真实消费？
+### Q02 · 为什么本地价表计算、Plan 等价金额和供应商扣款必须分别解释？
 
-**研究主题**：功能与机制、效果与总成本、缺陷与关键质疑
+**研究主题**：功能与机制、缺陷与关键质疑、贡献与相对优势
 
 #### 完整回答
 
-这些字段服务不同判断。Magpie 路由模型 ID 的首段可用于重定向价格查找，函数避开 exact 模式、已知免费与本地规则、手动覆盖及原渠道精确价格，未知免费路由也有单独保护。解析再进入目标渠道的价格和峰谷处理，减少渠道名前缀导致的无价，但映射仍由已有价格目录和别名决定。连续换模型应核对每条调用原 ID、命中渠道和金额，作者所述回归没有在本轮执行。
-
-订阅额度采样按供应商和窗口计算用量差分，解释本地量与窗口变化，不能折成该次 API 实付。本地节省卡默认未开启，以当前选定参考模型和固定价格档位折算保留账本中匹配前缀的渠道，汇总日、周、月与累计值。按日汇总不能还原单请求长上下文门槛，历史日也用当前参考档位；本地硬件、人工时间、真实替代模型效果没有参与。因此卡片表达参考 API 等价成本，可用来估算替代情景，无法直接作省钱结论。
-
-账本在价格解析返回 priced=false 时仍可保存用量，金额分支取 0；Plan 分类还会将 apiCost 设为 0。显式免费规则则返回 priced=true 的零单价。回合明细保留 priced 并可将有量无价标为 unpriced，因此零额要结合用量、价格状态和计费类别核对。
+成本依赖模型与渠道匹配、请求发起时刻、币种和已捕获的输入、输出、推理及缓存桶。长上下文按每次输入及缓存量判断，不能用日总量恢复各调用档位。人民币价表还可折算入账，汇率不可用时的回退只维持数值可计算，不能保证结算准确。Plan 分类先看模型与渠道的手动覆盖，明确识别的 Trae 订阅路由可在没有成功额度快照时归为计划；专用的官方网络请求费有独立路径。对账时将 API 现金轨、订阅估算和供应商真实结算分别记录，这样价表不匹配或无实际收费证据不会被静默解释为账单相等。
 
 #### 证据与依据
 
-**依据 1 · 作者声明**：[CHANGELOG.md:3-11](https://github.com/Han-1413141/dsh-cost-meter/blob/c876735d80760fc89d88fa99c19c90c56e984c23/CHANGELOG.md#L3-L11)
+**依据 1 · 源码核查**：[lib/pricing.js:1473-1491](https://github.com/Han-1413141/dsh-cost-meter/blob/136dd1851b49c4f41c0904dee1ebd3fe72c69801/lib/pricing.js#L1473-L1491)
 
-作者声明价格前缀与连续切换覆盖。
-
-```text
-## [1.9.64] - 2026-11-10
-
-- 适配 Magpie 自带接入、dsh-magpie-connect、dsh-magpie-connector 和 @zhiqiangme/dsh-magpie，按模型 ID 中的来源前缀自动匹配价格。
-- 切换模型后使用对应单价，保留手动定价、渠道专属价格、免费模型及本地模型规则。
-- 同步前后端价格解析，补充实际连接插件目录和连续模型切换回归。
-
-- Match account-prefixed model IDs from Magpie and the dsh-magpie-connect, dsh-magpie-connector and @zhiqiangme/dsh-magpie integrations.
-- Select the corresponding price after model switches while preserving manual assignments, source-specific rates, free variants and local-model rules.
-- Keep host and client matching consistent and cover published connector catalogs and consecutive model switches.
-```
-
-**依据 2 · 源码核查**：[lib/pricing.js:1152-1189](https://github.com/Han-1413141/dsh-cost-meter/blob/c876735d80760fc89d88fa99c19c90c56e984c23/lib/pricing.js#L1152-L1189)
-
-路由前缀、显式价格和免费规则的优先级。
+按各用量桶和单次调用阈值计价。
 
 <details>
-<summary>查看原文（38行）</summary>
+<summary>查看原文（19行）</summary>
 
 ```text
-function magpiePriceTarget(provider, modelId, prices, mode, overrides) {
-  const override = overrides?.[(provider || 'deepseek') + ':' + modelId]
-  if (!provider || mode === 'exact' || typeof modelId !== 'string'
-    || isLocalOriginProviderOrModel(provider, modelId) || ['our-free-model', 'our-free-model-region'].includes(provider)
-    || typeof override === 'string' && override.length > 0
-    || Object.hasOwn(prices?.providers?.[provider]?.models ?? {}, modelId)) return null
-  const separator = modelId.indexOf('/')
-  if (separator <= 0 || separator === modelId.length - 1) return null
-  const route = modelId.slice(0, separator).toLowerCase()
-  const model = modelId.slice(separator + 1)
-  const aliases = { codex: 'openai', claude: 'anthropic', gemini: 'google', 'ollama-cloud': 'ollama-cloud', volcengine: 'volcengine', ark: 'ark' }
-  const magpie = /^(?:dsh-)?magpie(?:$|-)/.test(provider)
-  const knownRoute = Object.hasOwn(aliases, route) || SCOPED_PRICE_PROVIDERS.has(route)
-    || ['workbuddy', 'workbuddy-ai', 'qoder', 'qoder-cn', 'trae-cn', 'trae-global', 'zcode', 'mimo-app', 'commandcode-plan', 'cline', 'copilot', 'vercel'].includes(route)
-  if (!magpie && (!knownRoute || Object.hasOwn(MODEL_VENDOR_PREFIXES, provider) || SCOPED_PRICE_PROVIDERS.has(provider))) return null
-  // An unknown free-only route must not inherit a paid reference price.
-  if (/(?:^|-)free$/.test(route) && !Object.hasOwn(prices?.providers ?? {}, route)) return null
-  const upstream = aliases[route] ?? route
-  if (upstream === 'deepseek' && priceModelHit(model, prices?.models ?? {}, 'deepseek', 'auto', prices) === null) return null
-  return {
-    provider: Object.hasOwn(aliases, route) || SCOPED_PRICE_PROVIDERS.has(upstream)
-      || Object.hasOwn(MODEL_VENDOR_PREFIXES, upstream) || Object.hasOwn(prices?.providers ?? {}, upstream)
-      || isLocalOriginProviderOrModel(upstream, model) ? upstream : provider,
-    model,
-  }
-}
-
-export function providerPriceEntryFor(provider, modelId, prices, options) {
-  const rawProvider = typeof provider === 'string' ? provider.trim().toLowerCase() : ''
-  let normalized = rawProvider.startsWith('llm-') ? rawProvider.slice(4) : rawProvider
-  const route = magpiePriceTarget(normalized, modelId, prices, options?.mode, options?.overrides)
-  if (route) {
-    normalized = route.provider
-    modelId = route.model
-    options = { ...options, overrides: {} }
-  }
-  if (['our-free-model', 'our-free-model-region'].includes(normalized) && options?.overrides?.[normalized + ':*'] === '__free__') return { entry: { cacheHit: 0, cacheMiss: 0, cacheWrite: 0, output: 0, reasoning: 0 }, currency: 'USD', priced: true, billingMode: 'flat' }
-  const result = withProviderPeakSchedule(resolveProviderPriceEntry(normalized, modelId, prices, options), normalized, prices)
+export function costOf(tokens, entry, atMs, peak) {
+  let tier = tierFor(entry, atMs, peak)
+  const amount = value => { const n = Number(value); return Number.isFinite(n) && n > 0 ? n : 0 }
+  const input = amount(tokens?.input)
+  const output = amount(tokens?.output)
+  const cacheRead = amount(tokens?.cacheRead)
+  const cacheWrite = amount(tokens?.cacheWrite)
+  const reasoning = amount(tokens?.reasoning)
+  // 宿主的 input/cacheRead/cacheWrite 是互斥桶；输入长度包含缓存，输出不参与阈值。
+  // 此处必须传单次调用，日/会话聚合无法还原每次请求的上下文档位。
+  if (tier.longContext && input + cacheRead + cacheWrite > tier.longContext.aboveInputTokens) tier = tier.longContext
+  const reasoningPrice = typeof tier.reasoning === 'number' ? tier.reasoning : 0
+  const cost = (input * tier.cacheMiss
+    + output * tier.output
+    + cacheRead * tier.cacheHit
+    + cacheWrite * (tier.cacheWrite ?? tier.cacheHit)
+    + reasoning * reasoningPrice) / 1_000_000
+  // 终值防护:档位字段缺失/非法导致的 NaN/Infinity 与负值一律按 0 入账。
+  return Number.isFinite(cost) && cost > 0 ? cost : 0
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[lib/index.js:1851-1858](https://github.com/Han-1413141/dsh-cost-meter/blob/c876735d80760fc89d88fa99c19c90c56e984c23/lib/index.js#L1851-L1858)
+**依据 2 · 源码核查**：[lib/pricing.js:1505-1509](https://github.com/Han-1413141/dsh-cost-meter/blob/136dd1851b49c4f41c0904dee1ebd3fe72c69801/lib/pricing.js#L1505-L1509)
 
-按供应商与窗口记录额度采样。
+人民币入账折算具有无法用汇率时的数值回退。
 
 ```text
-  // 额度刷新成功后的百分比采样(issue #64):每 provider×window 记录
-  // {t,p,lt,lc,r,s},相邻样本差分推算每 1% 与满窗用量;本地累计按各窗口周期起点聚合。
-  const recordQuotaSamples = (providerId, windows) => {
-    const now = Date.now()
-    const enabled = enabledPlanSetOf(ledger.config)
-    ledger.planSamples = recordSamples(ledger.planSamples, providerId, windows, {
-      forWindow: (wk, win) => aggregateUsageSince(
-        ledger.days ?? {},
+export function usdFromCost(cost, currency, exchangeRate) {
+  const value = Math.max(0, Number(cost) || 0)
+  if (currency !== 'CNY') return value
+  const rate = Number(exchangeRate)
+  return value / (Number.isFinite(rate) && rate > 0 ? rate : 1)
 ```
 
-**依据 4 · 源码核查**：[lib/local-savings.js:45-62](https://github.com/Han-1413141/dsh-cost-meter/blob/c876735d80760fc89d88fa99c19c90c56e984c23/lib/local-savings.js#L45-L62)
+**依据 3 · 源码核查**：[lib/plan-billing.js:183-211](https://github.com/Han-1413141/dsh-cost-meter/blob/136dd1851b49c4f41c0904dee1ebd3fe72c69801/lib/plan-billing.js#L183-L211)
 
-可选折算与当前固定档位。
-
-<details>
-<summary>查看原文（18行）</summary>
-
-```text
-export function buildLocalSavings(days, config, now = Date.now()) {
-  if (config?.localSavings?.enabled !== true) return undefined
-  const settings = normalizeLocalSavings(config.localSavings)
-  const prefix = providerId(settings.providerPrefix)
-  const today = new Date(now), todayKey = dayKey(today), monthKey = todayKey.slice(0, 7)
-  const monday = new Date(now)
-  monday.setDate(monday.getDate() - (monday.getDay() + 6) % 7)
-  const weekStart = dayKey(monday)
-  const table = config.prices?.models
-  const entry = object(table) && Object.hasOwn(table, settings.referenceModel) ? normalizePrice(table[settings.referenceModel]) : null
-  const current = entry && entry.unpriced !== true ? priceAt(entry, now) : null
-  const priceTier = current && settings.priceTier !== 'base' && !current[settings.priceTier] ? 'base' : settings.priceTier
-  const selected = current ? multipliedTier(priceTier === 'base' ? current : current[priceTier], current, priceTier) : null
-  // Daily totals cannot recover per-request long-context thresholds. Use only the fixed tier's unit rates.
-  const rates = selected ? Object.fromEntries(['cacheHit', 'cacheMiss', 'cacheWrite', 'output', 'reasoning']
-    .filter(key => selected[key] !== undefined).map(key => [key, selected[key]])) : null
-  const exchangeRate = fxRatesOf(config).CNY
-  const result = {
-```
-
-</details>
-
-**依据 5 · 源码核查**：[lib/local-savings.js:71-92](https://github.com/Han-1413141/dsh-cost-meter/blob/c876735d80760fc89d88fa99c19c90c56e984c23/lib/local-savings.js#L71-L92)
-
-渠道前缀和分日期金额汇总。
+模型及渠道覆盖、Trae 订阅识别和 API 兜底顺序。
 
 <details>
-<summary>查看原文（22行）</summary>
+<summary>查看原文（29行）</summary>
 
 ```text
-  const models = new Map()
-  for (const [date, day] of Object.entries(object(days) ? days : {})) {
-    if (date > todayKey || !validDay(date)) continue
-    if (!result.retainedFrom || date < result.retainedFrom) result.retainedFrom = date
-    if (!object(day?.byProviderModel)) continue
-    for (const [key, bucket] of Object.entries(day.byProviderModel)) {
-      const separator = key.indexOf(':')
-      if (separator < 1 || !object(bucket) || !providerId(key.slice(0, separator)).startsWith(prefix)) continue
-      const tokens = tokenFields.reduce((sum, field) => sum + amount(bucket[field]), 0)
-      const cost = rates ? usdFromCost(costOf(bucket, rates), config.prices?.currency, exchangeRate) : 0
-      result.total += cost
-      if (date === todayKey) result.today += cost
-      if (date >= weekStart) result.week += cost
-      if (date.startsWith(monthKey)) result.month += cost
-      const model = models.get(key) ?? { key, tokens: 0, cost: 0 }
-      model.tokens += tokens
-      model.cost += cost
-      models.set(key, model)
+export function billingClassOf(provider, modelId, planBilling, enabledPlans, prices) {
+  // Official web request fees always draw from the API wallet, independently of model plans.
+  if (isWebRequestModel(provider, modelId)) return 'api'
+  let planId = planProviderIdOf(provider, planBilling, modelId)
+  if (planId === null && isRoutedThirdPartyCall(provider, modelId, prices)) planId = 'go'
+  const models = planBilling?.models
+  if (models !== null && typeof models === 'object') {
+    const direct = models[`${provider}:${modelId}`]
+    if (direct === 'plan' || direct === 'api') return direct
+    if (planId !== null) {
+      const canonical = models[`${planId}:${modelId}`]
+      if (canonical === 'plan' || canonical === 'api') return canonical
     }
   }
-  result.matchedModels = models.size
-  result.models = [...models.values()].sort((a, b) => b.cost - a.cost || a.key.localeCompare(b.key)).slice(0, 100)
-```
-
-</details>
-
-**依据 6 · 源码核查**：[lib/store.js:2431-2452](https://github.com/Han-1413141/dsh-cost-meter/blob/c876735d80760fc89d88fa99c19c90c56e984c23/lib/store.js#L2431-L2452)
-
-有量无价的金额分支取零，Plan 类也有独立零 API 金额。
-
-<details>
-<summary>查看原文（22行）</summary>
-
-```text
-    // 官方价格币种为人民币(issue #47)时,DeepSeek 主表(峰谷计费,含 default
-    // 兜底与跨厂商兑底命中)计出的成本为人民币,按展示汇率折算为美元入账;
-    // 第三方 flat 恒为美元价,直接入账。
-    const priced = requestFee ? requestFee.requests * requestFee.rateCny : resolved.priced ? costOf(tokens, entry, atMs, peak) : 0
-    const cost = usdFromCost(priced, requestFee ? 'CNY' : resolved.currency, fxRatesOf(pricing).CNY)
-    // Plan/API 双轨分类(issue #64):plan 类调用金额只记等值(cost),apiCost 记真金白银部分;
-    // Plan 类调用同时进入 provider×小时聚合桶(供 5 小时滚动窗本地量聚合)。
-    const planBilling = this.config.planBilling
-    const enabledPlans = enabledPlanSetOf(this.config)
-    const cls = requestFee ? 'api' : billingClassOf(provider, modelId, planBilling, enabledPlans, this.config.prices)
-    const apiCost = cls === 'api' ? cost : 0
-    // 归一化各桶 token 数:非有限/负数一律按 0 处理,防止污染账本聚合。
-    const num = value => {
-      const n = Number(value)
-      return Number.isFinite(n) && n > 0 ? n : 0
-    }
-    const buckets = {
-      input: num(tokens?.input),
-      output: num(tokens?.output),
-      cacheRead: num(tokens?.cacheRead),
-      cacheWrite: num(tokens?.cacheWrite),
-      reasoning: num(tokens?.reasoning),
-```
-
-</details>
-
-**依据 7 · 源码核查**：[lib/pricing.js:1179-1189](https://github.com/Han-1413141/dsh-cost-meter/blob/c876735d80760fc89d88fa99c19c90c56e984c23/lib/pricing.js#L1179-L1189)
-
-显式免费给出零单价并返回 priced=true。
-
-<details>
-<summary>查看原文（11行）</summary>
-
-```text
-export function providerPriceEntryFor(provider, modelId, prices, options) {
-  const rawProvider = typeof provider === 'string' ? provider.trim().toLowerCase() : ''
-  let normalized = rawProvider.startsWith('llm-') ? rawProvider.slice(4) : rawProvider
-  const route = magpiePriceTarget(normalized, modelId, prices, options?.mode, options?.overrides)
-  if (route) {
-    normalized = route.provider
-    modelId = route.model
-    options = { ...options, overrides: {} }
+  const providers = planBilling?.providers
+  for (const id of [provider, planId]) {
+    if (id == null) continue
+    const configured = providers?.[id]
+    if (configured === 'plan' || configured === 'api') return configured
   }
-  if (['our-free-model', 'our-free-model-region'].includes(normalized) && options?.overrides?.[normalized + ':*'] === '__free__') return { entry: { cacheHit: 0, cacheMiss: 0, cacheWrite: 0, output: 0, reasoning: 0 }, currency: 'USD', priced: true, billingMode: 'flat' }
-  const result = withProviderPeakSchedule(resolveProviderPriceEntry(normalized, modelId, prices, options), normalized, prices)
-```
-
-</details>
-
-**依据 8 · 源码核查**：[lib/turn-cost.js:51-73](https://github.com/Han-1413141/dsh-cost-meter/blob/c876735d80760fc89d88fa99c19c90c56e984c23/lib/turn-cost.js#L51-L73)
-
-回合明细保留 priced 状态并按状态计算费率。
-
-<details>
-<summary>查看原文（23行）</summary>
-
-```text
-    let tier = tierFor(sample.resolved.entry, sample.pricedAtMs ?? sample.atMs, sample.peak)
-    const longContext = !!tier.longContext && sample.buckets.input + sample.buckets.cacheRead + sample.buckets.cacheWrite > tier.longContext.aboveInputTokens
-    if (longContext) tier = tier.longContext
-    const call = { sessionId: sample.sessionId ?? '', kind: sample.kind, turn: sample.turn ?? null, step: sample.step ?? null, provider: sample.provider, model: sample.model, atMs: sample.atMs, cost: sample.cost, apiCost: sample.apiCost, plan: sample.plan, priced: sample.resolved.priced, longContext, rows: [] }
-    if (sample.webSource) call.webSource = sample.webSource
-    if (sample.webSelection) call.webSelection = sample.webSelection
-    if (sample.metering) call.metering = sample.metering
-    if (sample.requestFee) {
-      const { requests, rateCny, kind } = sample.requestFee
-      const rate = usdFromCost(rateCny, 'CNY', sample.exchangeRate) * (sample.displayFactor ?? 1)
-      const bucket = kind + 'Requests', key = JSON.stringify([sample.provider, sample.model, bucket, rate])
-      call.rows.push({ provider: sample.provider, model: sample.model, bucket, tokens: 0, requests, rate, cost: sample.cost, priced: true, plan: false })
-      const row = parts.get(key) ?? { ...call.rows[0], requests: 0, cost: 0 }
-      row.requests += requests; row.cost += sample.cost; parts.set(key, row)
-    }
-    for (const [bucket, priceKey] of Object.entries(fields)) {
-      const tokens = sample.buckets[bucket]
-      if (!tokens) continue
-      const rate = sample.resolved.priced ? usdFromCost(tier[priceKey] ?? (bucket === 'cacheWrite' ? tier.cacheHit : 0), sample.resolved.currency, sample.exchangeRate ?? config.exchangeRate) * (sample.displayFactor ?? 1) : 0
-      const plan = sample.plan
-      call.rows.push({ provider: sample.provider, model: sample.model, bucket, tokens, rate, cost: tokens * rate / 1e6, priced: sample.resolved.priced, plan })
-      const key = JSON.stringify([sample.provider, sample.model, bucket, rate, plan, sample.resolved.priced])
-      const row = parts.get(key) ?? { provider: sample.provider, model: sample.model, bucket, tokens: 0, rate, cost: 0, priced: sample.resolved.priced, plan }
-```
-
-</details>
-
-**依据 9 · 源码核查**：[lib/turn-cost.js:230-243](https://github.com/Han-1413141/dsh-cost-meter/blob/c876735d80760fc89d88fa99c19c90c56e984c23/lib/turn-cost.js#L230-L243)
-
-明细聚合将无价标为 unpriced。
-
-<details>
-<summary>查看原文（14行）</summary>
-
-```text
-  const detail = costFromSamples(selected, ledger.config)
-  // Rank against the full filtered history, before transporting a call page.
-  // Seven individual calls plus one remainder keep the chart and payload bounded.
-  const callShares = detail.calls.map((call, index) => ({ index, cost: call.cost, apiCost: call.apiCost, call,
-    tokens: call.rows.reduce((sum, row) => sum + (row.bucket === 'reasoning' ? 0 : row.tokens), 0), calls: 1, other: false,
-    unpriced: !call.priced && (query.basis === 'total' || (query.basis === 'plan' ? call.plan : !call.plan)) }))
-  const callValue = row => query.basis === 'total' ? row.cost : query.basis === 'plan' ? Math.max(0, row.cost - row.apiCost) : row.apiCost
-  callShares.sort((a, b) => callValue(b) - callValue(a) || a.index - b.index)
-  if (callShares.length > 7) {
-    const rest = { index: -1, cost: 0, apiCost: 0, tokens: 0, calls: 0, other: true, unpriced: false, call: null }
-    for (const row of callShares.splice(7)) {
-      for (const key of ['cost', 'apiCost', 'tokens', 'calls']) rest[key] += row[key]
-      rest.unpriced ||= row.unpriced
-    }
+  if (planId === null) return 'api'
+  const route = routedPlanProvider(provider, modelId)
+  const subscriptionProvider = route?.id === planId ? route.provider : provider
+  // Explicit subscription routes do not depend on an earlier quota-query snapshot.
+  if (planId === 'go' && /^(?:llm-)?(?:dsh-opencode-go|opencode-go(?:-plus)?)$/i.test(String(subscriptionProvider).trim())) return 'plan'
+  if (planId === 'trae' && /^(?:llm-)?(?:trae(?:-cn|-global|-enterprise)?|dsh-connect-trae)$/i.test(String(subscriptionProvider).trim())) return 'plan'
+  if (planId === 'kimi' && /^(?:llm-)?kimi-coding(?:-plan)?$/i.test(String(subscriptionProvider).trim())) return 'plan'
+  if (planId === 'minimax' && /^(?:llm-)?minimax-(?:m-?plan|token-plan)$/i.test(String(subscriptionProvider).trim())) return 'plan'
+  return enabledPlans instanceof Set && enabledPlans.has(planId) ? 'plan' : 'api'
 ```
 
 </details>
 
 #### 缺口
 
-- 未核对任何实时供应商价、渠道实际折扣、币种或订阅收费。
-  **影响**：仅能验证固定源码的估计语义。
-  **进一步探讨**：以两个测试模型、一个免费分支和一条手动覆盖检查解析，再对照已获授权的账单。
+- 地区促销、合同价、折算和订阅实际扣减未逐家核验。
+  **影响**：估算用于比较与排查，不能代替最终费用收据。
+  **进一步探讨**：固定模型、路径及价表，在相同时间窗分别比对三类数据。
 
 <a id="research-q03"></a>
 
 <a id="detail-section-13"></a>
 
-### Q03 · 账本工作线程和会话读缓存怎样处理失联、重试和关闭？
+### Q03 · 账本跨进程合并和旧账修复如何处理日合计有增量但丢会话明细？
 
 **研究主题**：工程质量与复用、缺陷与关键质疑
 
 #### 完整回答
 
-账本同步路径在跨进程锁内读取磁盘基线、合并待写差异并替换文件。后台事务绑定 transactionId；回报失败时先重读文件收据，匹配才接受已提交结果。暂时锁冲突安排再写，其他错误进入同步退路。合并保留事务发起后新增的待写对象，因此 UI 看到本地值、后台收到响应和盘上可回读提交是三种状态。当前路径的收据可以防止已写未回报时简单重放，但不能据此证明盘坏、退出超时或收据不可读后仍无漏重。
-
-读取侧，Billion Context 会话明细按账本路径、会话和文件修订指纹复用无取消信号的读取，显式可取消调用独立执行，过大或失败结果从缓存移出。指纹结合归档文件名、大小和时间，以及流目录状态；不对每个流文件逐字比对。并发切换可减少重复读取的设计有依据，是否能捕获所有就地改写和实际延迟仍需实验。关闭时先等已存在后台任务，再尝试限时提交；显示成功不能替代文件回读。
-
-历史操作仍有三条不同的实际路径。安装前历史导入通过宿主会话源回放，空结果按 RDB 或 JSONL 分别提示。手动重算必须明确确认，先以独占创建方式保存原账本，再从会话源回放；期间清空历史或价格变化会中止。只有账本中已有的完整会话日行才被改价，源记录或计量不一致会保留旧金额。重算保存失败会保留备份并提示。清空只重置账本中的日期、Plan 采样和小时桶、对账基准及待写项，并计划保存重置标记。它不擦除宿主原会话、此前创建的重算备份或外部源。
+后台写入生成事务 ID，工作线程即使写后没有回报，宿主可回读同一个文件中的收据判断提交，锁竞争也有单独处理路径。日期修订与另一宿主新增调用并发时，合并先按基线处理日合计及模型增量，再对一个分支删会话、另一分支继续增加的情况保留该会话及其新增模型明细，随后用最终会话增量重新校正总量。设计意在防止新调用在汇总有值而所有者消失。已存在的错账另走离线修复入口；预览要和原始会话记录及备份核对，不能把仅有汇总差异当作可安全扣除的依据。与普通追加文件比，事务回执和三方归属对持久追查有增量，仍需要故障注入验证。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[lib/store.js:2586-2603](https://github.com/Han-1413141/dsh-cost-meter/blob/c876735d80760fc89d88fa99c19c90c56e984c23/lib/store.js#L2586-L2603)
+**依据 1 · 源码核查**：[lib/store.js:2791-2815](https://github.com/Han-1413141/dsh-cost-meter/blob/136dd1851b49c4f41c0904dee1ebd3fe72c69801/lib/store.js#L2791-L2815)
 
-同步路径锁与读改写。
-
-<details>
-<summary>查看原文（18行）</summary>
-
-```text
-  flush(waitMs = 0) {
-    if (this.backgroundWrite && !this.backgroundWrite.wait(Math.max(8000, waitMs))) return
-    if (!this.pendingWrite || this.closed) return
-    try {
-      withLedgerLock(this.path, () => {
-        advancePricingHistory(this.pricingHistory, this.config)
-        const disk = this.readDiskSnapshot()
-        const local = this.snapshot()
-        const repaired = repairDailySessionTotals(local.days)
-        if (repaired.includes(local.balanceRef?.date)) local.balanceRef = null
-        const ownDisk = (disk === null || disk === this.writeBase) && !this.pendingPlanHourRepairs.length && !repaired.length
-        const merged = ownDisk ? local : mergeLedger(this.writeBase, local, disk, this.pendingAccounts, Date.now(), this.pendingPlanHourRepairs, { ownLocal: true })
-        // Keep runtime-only secret fallbacks in memory, never in the file or baseline.
-        writeLedger(this.path, merged, this.legacyPricingHistory)
-        this.legacyPricingHistory = false
-        if (!ownDisk) this.adoptSnapshot(merged)
-        // local is already detached; the common path needs no second clone or re-sanitize.
-        this.writeBase = ownDisk ? merged : this.snapshot()
-```
-
-</details>
-
-**依据 2 · 源码核查**：[lib/store.js:2624-2647](https://github.com/Han-1413141/dsh-cost-meter/blob/c876735d80760fc89d88fa99c19c90c56e984c23/lib/store.js#L2624-L2647)
-
-后台事务与失去回报的收据查询。
+后台事务丢回报后读回执，锁忙会另行调度。
 
 <details>
-<summary>查看原文（24行）</summary>
+<summary>查看原文（25行）</summary>
 
 ```text
-  /** Background transactions share the same exclusive lock and atomic replacement. */
   flushAsync() {
     if (this.backgroundWrite) return this.backgroundWrite.promise
     if (this.closed || !this.pendingWrite) return Promise.resolve()
@@ -738,571 +501,338 @@ export function providerPriceEntryFor(provider, modelId, prices, options) {
             if (result.error.code === 'EBUSY') { if (!this.closed) this.scheduleWrite() }
             else this.fallbackWrite(result.error)
             return
-```
-
-</details>
-
-**依据 3 · 源码核查**：[lib/store.js:2650-2666](https://github.com/Han-1413141/dsh-cost-meter/blob/c876735d80760fc89d88fa99c19c90c56e984c23/lib/store.js#L2650-L2666)
-
-合并期间新增待写与再次调度。
-
-<details>
-<summary>查看原文（17行）</summary>
-
-```text
-        const remaining = this.pendingAccounts === accounts ? accounts.slice(accountCount) : this.pendingAccounts
-        const remainingRepairs = this.pendingPlanHourRepairs === repairs ? repairs.slice(repairCount) : this.pendingPlanHourRepairs
-        if (result.ownDisk) {
-          this.writeReceipts = cleanWriteReceipts(result.writeReceipts)
-          local.writeReceipts = this.writeReceipts.slice()
-          this.writeBase = local
+          }
         }
-        else {
-          const current = mergeLedger(local, this.snapshot(), result.merged, remaining, Date.now(), remainingRepairs, { ownLocal: true })
-          this.adoptSnapshot(current)
-          this.writeBase = result.merged
-        }
-        this.pendingAccounts = remaining; this.pendingPlanHourRepairs = remainingRepairs
-        this.pendingWrite = generation !== this.writeGeneration || remaining.length > 0 || remainingRepairs.length > 0
-        this.legacyPricingHistory = false
-        this.diskRevision = result.revision
-        if (this.pendingWrite && !this.closed) this.scheduleWrite()
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[lib/store.js:2673-2690](https://github.com/Han-1413141/dsh-cost-meter/blob/c876735d80760fc89d88fa99c19c90c56e984c23/lib/store.js#L2673-L2690)
+**依据 2 · 源码核查**：[lib/ledger-persistence.js:289-310](https://github.com/Han-1413141/dsh-cost-meter/blob/136dd1851b49c4f41c0904dee1ebd3fe72c69801/lib/ledger-persistence.js#L289-L310)
 
-关闭顺序和等待边界。
-
-<details>
-<summary>查看原文（18行）</summary>
-
-```text
-  }
-
-  /** 停止后续写入并最终落盘(插件卸载/进程退出)。 */
-  close() {
-    // Keep the main loop running so worker completion/error events can reach
-    // Cordis while it awaits disposal. A synchronous join blocks those events.
-    if (this.backgroundWrite) return this.backgroundWrite.promise.then(() => this.close())
-    this.flush(5000)              // 退出时保留同步最终提交；日常写入遇锁立即让出并重试。
-    this.closed = true
-    if (this.writeTimer !== null) { clearTimeout(this.writeTimer); this.writeTimer = null }
-  }
-
-  /** 聚合某前缀(如 '2026-08')的全部天。 */
-  sumDays(prefix) {
-    const total = zeroDay(prefix === undefined ? 'total' : prefix)
-    for (const [date, day] of Object.entries(this.days)) {
-      if (prefix !== undefined && !date.startsWith(prefix)) continue
-      total.input += day.input ?? 0
-```
-
-</details>
-
-**依据 5 · 源码核查**：[lib/billion-context-history.js:202-240](https://github.com/Han-1413141/dsh-cost-meter/blob/c876735d80760fc89d88fa99c19c90c56e984c23/lib/billion-context-history.js#L202-L240)
-
-指纹、共享读取、失败与取消隔离。
+基线、当前与存盘记录三方合并，单独维护日与模型合计。
 
 <details>
-<summary>查看原文（39行）</summary>
+<summary>查看原文（22行）</summary>
 
 ```text
-function billionRecordsFingerprint(ledgerPath, sessionId) {
-  const root = billionRoot(ledgerPath), key = billionSessionKey(sessionId)
-  const fileRevision = dir => directories(dir).filter(entry => entry.isFile())
-    .map(entry => {
-      try { const stat = statSync(join(dir, entry.name)); return entry.name + ':' + stat.size + ':' + stat.mtimeMs } catch { return entry.name + ':-' }
-    })
-    .sort().join(',')
-  const calls = fileRevision(join(root, 'calls', key))
-  const archives = fileRevision(join(root, 'stream-archives', key))
-  const streamDir = join(root, 'streams', key)
-  let streams = '-'
-  try { const stat = statSync(streamDir); streams = stat.size + ':' + stat.mtimeMs + ':' + directories(streamDir).length } catch {}
-  return calls + '|' + streams + '|' + archives
-}
-
-/**
- * 会话级记忆化:一次切换会话会并发发起多条回合费用查询,而本函数的结果只取决于
- * 该会话的代理计费文件,与 turn 区间无关,因此并发调用共享同一次读取。
- * 可取消的回填独立读取,避免取消一个调用时中断其他调用,或忽略后来调用的取消信号。
- * 共享读取失败后移除缓存。
- */
-export function billionRecordsFor(ledgerPath, sessionId, signal) {
-  if (signal) return computeBillionRecordsFor(ledgerPath, sessionId, signal)
-  if (!ledgerPath) return Promise.resolve([])
-  const memoKey = ledgerPath + '\u0000' + sessionId
-  const fingerprint = billionRecordsFingerprint(ledgerPath, sessionId)
-  const cached = billionMemo.get(memoKey)
-  if (cached && cached.fingerprint === fingerprint) {
-    billionMemo.delete(memoKey); billionMemo.set(memoKey, cached)
-    return cached.pending
-  }
-  const entry = { fingerprint, pending: computeBillionRecordsFor(ledgerPath, sessionId) }
-  billionMemo.set(memoKey, entry)
-  while (billionMemo.size > BILLION_MEMO_LIMIT) billionMemo.delete(billionMemo.keys().next().value)
-  entry.pending.then(records => {
-    // 明细过大的会话不常驻内存,下次查询直接重算。
-    if (records.length > BILLION_MEMO_MAX_RECORDS && billionMemo.get(memoKey) === entry) billionMemo.delete(memoKey)
-  }).catch(() => { if (billionMemo.get(memoKey) === entry) billionMemo.delete(memoKey) })
-  return entry.pending
-```
-
-</details>
-
-**依据 6 · 源码核查**：[lib/index.js:2666-2693](https://github.com/Han-1413141/dsh-cost-meter/blob/c876735d80760fc89d88fa99c19c90c56e984c23/lib/index.js#L2666-L2693)
-
-显式确认、备份、重算及写失败提示。
-
-<details>
-<summary>查看原文（28行）</summary>
-
-```text
-    async repriceModelHistory(confirmed, model) {
-      if (typeof model !== 'string' || !model.length) throw new Error('Select a channel/model to recalculate')
-      return service.repriceHistory(confirmed, model)
-    },
-
-    async repriceHistory(confirmed, model = '') {
-      if (confirmed !== true) throw new Error('Explicit confirmation is required')
-      if (typeof model !== 'string' || model.length > 2048 || /[\r\n]/.test(model)
-        || (model && (model.indexOf(':') <= 0 || model.endsWith(':')))) throw new Error('Invalid channel/model')
-      if (repricing) throw new Error('Historical recalculation is already running')
-      repricing = true
-      const at = Date.now(), en = localeOf(ledger.config, ctx) === 'en'
-      try {
-        ledger.refresh()
-        if (model && !Object.values(ledger.days).some(day => Object.hasOwn(day.byProviderModel ?? {}, model))) throw new Error(en ? 'This channel/model has no retained history' : '此渠道模型没有保留的历史记录')
-        const sessions = model ? new Set(Object.values(ledger.days).flatMap(day => (day.sessions ?? [])
-          .filter(row => Object.hasOwn(row.byProviderModel ?? {}, model)).map(row => row.id))) : null
-        const backup = `${ledger.path}.before-reprice-${at}.json`
-        fs.writeFileSync(backup, JSON.stringify(ledger.snapshot()), { encoding: 'utf8', flag: 'wx', mode: 0o600 })
-        const stats = await recomputeLedgerPricingBasis(ledger, join(resolveDshHome(), 'sessions'), undefined, sessions, true, model, sessionSource)
-        ledger.pricingHistory.runs[String(at)] = { at, before: stats.before, after: stats.after, days: stats.recostedDays, sessions: stats.recostedSessions, skipped: stats.skippedSessions,
-          ...(model ? { model, beforeCny: stats.beforeCny, afterCny: stats.afterCny, beforeEur: stats.beforeEur, afterEur: stats.afterEur } : {}) }
-        ledger.scheduleWrite()
-        ledger.flush()
-        if (ledger.pendingWrite) throw new Error(en ? 'Could not save recalculation; original ledger backup retained.' : '重算结果未能写入，已保留原账本备份。')
-        schedulePlanHourRepair()
-        return { ok: true, message: en
-          ? `${model ? model + ': ' : ''}Recalculated ${stats.recostedSessions} session/day records; kept ${stats.skippedSessions} incomplete records. Original amounts retained.`
-```
-
-</details>
-
-**依据 7 · 源码核查**：[lib/backfill.js:1120-1159](https://github.com/Han-1413141/dsh-cost-meter/blob/c876735d80760fc89d88fa99c19c90c56e984c23/lib/backfill.js#L1120-L1159)
-
-回放、版本及重置校验和仅处理已有记录。
-
-<details>
-<summary>查看原文（40行）</summary>
-
-```text
-  const reset = JSON.stringify(ledger.historyReset ?? null)
-  const startedAt = Date.now()
-  const bySession = new Map()
-  for await (const records of sessionBillingRecords(ledger, sessionsRoot, onlySessionIds, sessionSource)) {
-    if ((result.scanned += 1) % 8 === 0) await new Promise(resolve => setImmediate(resolve))
-    let replayed
-    try {
-      if (records === null) continue
-      replayed = replaySessionRecords(records, pricingConfig, null)
-    } catch {
-      continue // 单文件损坏(含解压预算超限)不阻断整体重算。
+function mergeDays(base, local, disk) {
+  const out = {}
+  for (const date of new Set([...Object.keys(local), ...Object.keys(disk)])) {
+    if (!safe(date)) continue
+    const b = base[date], l = local[date], d = disk[date]
+    // A local row untouched since the baseline may still carry frozen FX amounts
+    // backfilled in memory only; adopt the disk row but merge that backfill in.
+    if (equalWithoutFrozen(b, l)) { if (d !== undefined) out[date] = mergeFrozenRow(clone(d), b, l); continue }
+    if (!l || !d) { if (l) out[date] = clone(l); continue }
+    if (equal(l, d)) { out[date] = clone(d); continue }
+    const merged = merge(b, l, d, true)
+    const bs = sessionMap(b), ls = sessionMap(l), ds = sessionMap(d)
+    const sessions = merge(bs, ls, ds, true)
+    // Rebase aggregate deltas instead of rebuilding totals from the retained
+    // sessions. Identical numbers can describe different imported sessions.
+    const totals = (base, local, disk) => Object.fromEntries(fields.map(key => [key,
+      (disk?.[key] ?? 0) + (local?.[key] ?? 0) - (base?.[key] ?? 0)]))
+    Object.assign(merged, totals(b, l, d))
+    merged.byProviderModel = {}
+    for (const key of new Set([...Object.keys(b?.byProviderModel ?? {}), ...Object.keys(l.byProviderModel ?? {}), ...Object.keys(d.byProviderModel ?? {})])) {
+      if (safe(key)) merged.byProviderModel[key] = totals(b?.byProviderModel?.[key], l.byProviderModel?.[key], d.byProviderModel?.[key])
     }
-    if (replayed.sessionId.length === 0) continue
-    const existing = bySession.get(replayed.sessionId)
-    if (existing === undefined) {
-      bySession.set(replayed.sessionId, replayed.days)
-      continue
+```
+
+</details>
+
+**依据 3 · 源码核查**：[lib/ledger-persistence.js:311-342](https://github.com/Han-1413141/dsh-cost-meter/blob/136dd1851b49c4f41c0904dee1ebd3fe72c69801/lib/ledger-persistence.js#L311-L342)
+
+删除分支与新增分支同时变化时保留新增会话并重新校准合计。
+
+<details>
+<summary>查看原文（32行）</summary>
+
+```text
+    // A date repair may remove a session while another host adds calls to
+    // it. Keep those new calls on the original date, with their model rows.
+    // Otherwise the day keeps the numeric delta but loses its session owner.
+    for (const id of new Set([...Object.keys(bs), ...Object.keys(ls)])) {
+      const before = bs[id], left = ls[id], right = ds[id]
+      if (equal(before, left) || equal(before, right)) continue
+      if (before && Boolean(left) !== Boolean(right)) {
+        const surviving = left ?? right
+        const added = rowDelta(surviving, before)
+        if (added.calls > 0) {
+          const models = {}
+          for (const [key, bucket] of Object.entries(surviving.byProviderModel ?? {})) {
+            const delta = rowDelta(bucket, before.byProviderModel?.[key])
+            if (delta.calls > 0) models[key] = delta
+          }
+          sessions[id] = { ...surviving, ...added, byProviderModel: models }
+        } else delete sessions[id]
+      }
+      // Replace both branches' session deltas with the single merged delta.
+      // Aggregate-only usage outside those sessions remains in the totals.
+      const retained = sessions[id]
+      const reconcile = (target, baseRow, localRow, diskRow, mergedRow) => {
+        for (const field of fields) target[field] += (mergedRow?.[field] ?? 0) + (baseRow?.[field] ?? 0)
+          - (localRow?.[field] ?? 0) - (diskRow?.[field] ?? 0)
+      }
+      reconcile(merged, before, left, right, retained)
+      const keys = new Set([before, left, right].flatMap(row => Object.keys(row?.byProviderModel ?? {})))
+      for (const key of keys) {
+        if (safe(key) && merged.byProviderModel[key]) reconcile(merged.byProviderModel[key],
+          before?.byProviderModel?.[key], left?.byProviderModel?.[key], right?.byProviderModel?.[key], retained?.byProviderModel?.[key])
+      }
     }
-    mergeDayMaps(existing, replayed.days)
-  }
-  const touchedDates = new Set()
-  if (explicit) ledger.refresh?.()
-  if (explicit && (ledger.closed || JSON.stringify(ledger.historyReset ?? null) !== reset
-    || JSON.stringify(pricingSnapshot(ledger.config)) !== originalPricing || pricingHistoryFingerprint(ledger.config) !== originalHistory)) {
-    throw new Error('价格或历史记录已在读取期间改变，本次未重算。请重新确认。')
-  }
-  const amount = day => model ? Number(day.byProviderModel?.[model]?.cost) || 0 : day.cost
-  if (explicit) result.before = Object.values(ledger.days).reduce((sum, day) => sum + amount(day), 0)
-  if (explicit && model) for (const [unit, field] of [['Cny', 'costCny'], ['Eur', 'costEur']]) result['before' + unit] = Object.values(ledger.days).reduce((sum, day) => sum + (Number(day.byProviderModel?.[model]?.[field]) || 0), 0)
-  const tokenFields = ['input', 'output', 'cacheRead', 'cacheWrite', 'reasoning', 'calls']
-  for (const [sessionId, days] of bySession) {
-    for (const [date, pm] of Object.entries(days)) {
-      const day = ledger.days?.[date]
-      const row = day === undefined ? undefined : (Array.isArray(day.sessions) ? day.sessions : []).find(s => s?.id === sessionId)
-      if (row === undefined) continue // 账本无此会话行:不新增(与实时计费互斥)。
-      const oldPm = row.byProviderModel !== null && typeof row.byProviderModel === 'object' ? row.byProviderModel : {}
-      if (model && !Object.hasOwn(oldPm, model)) continue
-      const newKeys = Object.keys(pm)
-      const dayPm = day.byProviderModel !== null && typeof day.byProviderModel === 'object' ? day.byProviderModel : {}
-      // 前置校验(全部通过才动账):键集合一致、逐键 token/calls 相等、日期聚合
 ```
 
 </details>
 
-**依据 8 · 源码核查**：[lib/index.js:3122-3146](https://github.com/Han-1413141/dsh-cost-meter/blob/c876735d80760fc89d88fa99c19c90c56e984c23/lib/index.js#L3122-L3146)
+**依据 4 · 源码核查**：[lib/backfill.js:1152-1177](https://github.com/Han-1413141/dsh-cost-meter/blob/136dd1851b49c4f41c0904dee1ebd3fe72c69801/lib/backfill.js#L1152-L1177)
 
-清空与导入分离，区别 RDB 空结果。
+离线修复针对指定日期和模型，需有可比较会话材料。
 
 <details>
-<summary>查看原文（25行）</summary>
+<summary>查看原文（26行）</summary>
 
 ```text
-    async resetHistory() {
-      // 清空全部历史:除 days 外,Plan 百分比采样/小时桶与余额对账基准一并
-      // 重置,否则残留样本仍会推算出 planStats、对账基准继续引用旧日合计,
-      // 与「清空全部历史」语义不一致。
-      ledger.resetHistory()
-      return build(false)
-    },
-
-    // 导入安装前历史(issue #27):回放宿主全部会话日志,为账本缺失的日期
-    // 重建费用条目(幂等:已有日期只追加未知会话,绝不与实时计费重复)。
-    async importLegacyHistory() {
-      const locale = localeOf(ledger.config, ctx)
-      try {
-        const stats = await importLegacyHistory(ledger, join(resolveDshHome(), 'sessions'), sessionSource)
-        if (stats.days || stats.sessions) schedulePlanHourRepair()
-        // 空结果要区分「SQLite 后端扫描 0 条(可能尚未持久化/数据库未就绪)」与
-        // 「确实没有安装前历史」,避免 JSONL 文案误导 better-session 用户。
-        const backendIsRdb = !isJsonlSessionBackend(sessionSource)
-        const message = stats.days === 0 && stats.sessions === 0
-          ? (backendIsRdb
-            ? tmsg(locale, 'legacyImportNoneRdb', { scanned: stats.scanned })
-            : tmsg(locale, 'legacyImportNone', { scanned: stats.scanned }))
-          : tmsg(locale, 'legacyImportDone', stats)
-        return {
-          ok: true,
+export async function repairDailyModelRemainder(path, sessionsRoot, { date, model, apply = false }) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(Date.parse(date))
+    || new Date(date).toISOString().slice(0, 10) !== date) throw Error('请指定有效的 --date YYYY-MM-DD')
+  if (typeof model !== 'string' || !/^.+:.+$/.test(model)) throw Error('请指定 --model provider:model')
+  const before = readLedger(path)
+  const day = before?.days?.[date], bucket = day?.byProviderModel?.[model]
+  if (!bucket || !Array.isArray(day.sessions)) throw Error('指定日期或模型没有账本记录')
+  const ledger = new Ledger(sanitizeConfig(before.config), structuredClone(before.days), path, before.migrations, before)
+  const logged = new Map(), dates = new Set([date])
+  const logs = listSessionLogFiles(sessionsRoot, null, false, true)
+  for (const file of logs) {
+    const records = await readSessionRecordsAsync(file, { strict: true })
+    const replay = replaySessionRecords(records, ledger.config, dates)
+    if (!replay.sessionId) throw Error('会话日志缺少会话 ID')
+    const usage = replay.days[date]?.[model]
+    if (!usage?.calls) continue
+    if (logged.has(replay.sessionId)) throw Error('多个日志包含同一会话的用量')
+    logged.set(replay.sessionId, usage)
+  }
+  const sessionBuckets = []
+  for (const row of day.sessions) {
+    const saved = row.byProviderModel?.[model]
+    if (!saved?.calls) continue
+    if (!logged.has(row.id) || !equalRecorded(saved, logged.get(row.id), usageFields)) throw Error('会话用量与日志不一致，账本未修改')
+    logged.delete(row.id)
+    sessionBuckets.push(saved)
 ```
 
 </details>
 
-**依据 9 · 源码核查**：[lib/store.js:2508-2517](https://github.com/Han-1413141/dsh-cost-meter/blob/c876735d80760fc89d88fa99c19c90c56e984c23/lib/store.js#L2508-L2517)
+**依据 5 · 源码核查**：[lib/backfill.js:1180-1209](https://github.com/Han-1413141/dsh-cost-meter/blob/136dd1851b49c4f41c0904dee1ebd3fe72c69801/lib/backfill.js#L1180-L1209)
 
-清空的持久状态范围。
-
-<details>
-<summary>查看原文（10行）</summary>
-
-```text
-  resetHistory() {
-    this.days = {}
-    this.planSamples = {}
-    this.planHourBuckets = {}
-    this.balanceRef = null
-    this.pendingAccounts = []
-    this.pendingPlanHourRepairs = []
-    this.historyReset = { id: randomUUID(), at: Date.now() }
-    this.scheduleWrite()
-  }
-```
-
-</details>
-
-#### 缺口
-
-- 未做跨进程抢锁、提交后失回报、进程关闭和等大小文件改写实验。
-  **影响**：不能承诺所有平台持久化和缓存新鲜度。
-  **进一步探讨**：在隔离账本注入失回报和关闭，核对收据、重启后总量，再做归档修订与取消对照。
-
-<a id="research-q04"></a>
-
-<a id="detail-section-14"></a>
-
-### Q04 · 官方余额、设备授权和自定义余额会读写哪些外部状态？
-
-**研究主题**：依赖、兼容与流程、功能与机制、缺陷与关键质疑
-
-#### 完整回答
-
-官方余额有手动账号、专用余额凭据及模型路由来源，默认且未使用专用凭据时跟踪模型路由。模型密钥引用、服务地址或可用性改变会失效余额缓存及对账基准，避免把两个钱包的差值当消费。Antigravity 的额度适配器列出 consumer daily 优先端点，作者说明存在异常时回退；这属于查询设计，未核验实际额度时效。
-
-OpenDesign 设备码流程以发起账号、工作区和配置构建 job 指纹，检查仍匹配再写对应凭据槽，通过后即先存控制面密钥，工作区查询或配额刷新可随后失败。短时授权材料写宿主日志，成功回执要结合额度状态，撤销前需检查所选凭据。自定义查询可携带凭据请求任意配置 HTTPS 端点。非本地 HTTP 需要显式开关及精确白名单，识别为敏感的头在有效非空名单下才做名单拒绝，未配置名单只是告警。重定向拒绝，POST 仍经过重试封装，请求体可重传不意味着对端动作没有副作用。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[lib/index.js:1745-1788](https://github.com/Han-1413141/dsh-cost-meter/blob/c876735d80760fc89d88fa99c19c90c56e984c23/lib/index.js#L1745-L1788)
-
-模型路由和凭据引用切换失效余额及基准。
-
-<details>
-<summary>查看原文（44行）</summary>
-
-```text
-  // 余额差对账提示(drift 时 ok=false 携带文案,其余静默)。
-  let reconcileNotice = { ok: true, message: '' }
-  let balanceAccountService = accountServiceIdentity(ctx?.get?.('deepseekAccount'))
-  let balanceRoute = balanceModelRoute(ctx)
-  let balanceRouteReadAt = Date.now(), readingBalanceRoute = false
-  let balanceSource = null
-  const usesModelBalanceRoute = () => selectedQueryAccount(ledger.config, 'balance') === 'default' && balanceSource !== 'dedicated'
-  const invalidateAccountBalance = () => {
-    if (!active) return
-    resetQueryCache('balance')
-    balanceSource = null
-    reconcileNotice = { ok: true, message: '' }
-    if (ledger.balanceRef !== null) {
-      ledger.balanceRef = null
-      ledger.scheduleWrite()
-    }
-  }
-  const syncBalanceModelRoute = (force = false) => {
-    // Modern describe() can emit document-updated synchronously; cache only this route.
-    if (readingBalanceRoute || !force && !balanceRoute.legacy && Date.now() - balanceRouteReadAt < 1000) return
-    readingBalanceRoute = true
-    try {
-      const route = balanceModelRoute(ctx, balanceRoute)
-      const changed = route.apiKeyEnv !== balanceRoute.apiKeyEnv || route.baseURL !== balanceRoute.baseURL || route.available !== balanceRoute.available
-      balanceRoute = route
-      balanceRouteReadAt = Date.now()
-      if (changed && usesModelBalanceRoute()) invalidateAccountBalance()
-    } finally { readingBalanceRoute = false }
-  }
-  const syncBalanceSource = () => {
-    syncBalanceModelRoute()
-    const account = accountServiceIdentity(ctx?.get?.('deepseekAccount'))
-    if (account === balanceAccountService) return
-    balanceAccountService = account
-    invalidateAccountBalance()
-  }
-  // 只观察公开生命周期事件,不读取 grant 或 getPlatformSession 中的 token。
-  ctx.on('credentials/reference-updated', ref => {
-    const selected = queryAccountTarget(ledger.config, 'balance', secretRefOf)
-    if (ref === selected?.ref || usesModelBalanceRoute() && ref === balanceRoute.apiKeyEnv) invalidateAccountBalance()
-  })
-  ctx.on('settings/document-updated', ns => {
-    if (ns === balanceRoute.settingsNs || ns === 'llm-deepseek' || ns === 'llm-deepseek-api-key') syncBalanceModelRoute(true)
-  })
-```
-
-</details>
-
-**依据 2 · 源码核查**：[lib/gateway-quota-adapters.js:155-169](https://github.com/Han-1413141/dsh-cost-meter/blob/c876735d80760fc89d88fa99c19c90c56e984c23/lib/gateway-quota-adapters.js#L155-L169)
-
-Antigravity 查询端点优先顺序。
-
-<details>
-<summary>查看原文（15行）</summary>
-
-```text
-/**
- * Consumer 账号优先使用 daily 端点(PR #492)，避免 production 返回滞后的额度。
- * 摘要无效或缺少 Gemini 时继续后续端点；已取得的窗口优先保留，后续只补缺项。
- * 有效摘要已包含 Gemini 时停止回退；摘要端点仍未提供 Gemini 时再查模型额度。
- */
-export const ANTIGRAVITY_QUOTA_URLS = [
-  'https://daily-cloudcode-pa.googleapis.com/v1internal:retrieveUserQuotaSummary',
-  'https://cloudcode-pa.googleapis.com/v1internal:retrieveUserQuotaSummary',
-  'https://daily-cloudcode-pa.sandbox.googleapis.com/v1internal:retrieveUserQuotaSummary',
-]
-
-export const ANTIGRAVITY_MODELS_URLS = [
-  'https://daily-cloudcode-pa.googleapis.com/v1internal:fetchAvailableModels',
-  'https://cloudcode-pa.googleapis.com/v1internal:fetchAvailableModels',
-]
-```
-
-</details>
-
-**依据 3 · 源码核查**：[lib/index.js:2869-2898](https://github.com/Han-1413141/dsh-cost-meter/blob/c876735d80760fc89d88fa99c19c90c56e984c23/lib/index.js#L2869-L2898)
-
-OpenDesign 账号绑定、取消和授权材料日志。
+生成修复结果，实际更改需显式应用并锁内备份和复核。
 
 <details>
 <summary>查看原文（30行）</summary>
 
 ```text
-      if (!active) return { ok: false, message: tmsg(locale, 'openDesignLoginCancelled') }
-      const target = queryAccountTarget(ledger.config, 'codingPlans.opendesign', secretRefOf)
-      if (target === null) return { ok: false, message: tmsg(locale, 'openDesignLoginFailed') }
-      // 授权始终属于发起时的账号和工作区设置，包括其他宿主刷新进来的变更。
-      const loginSettings = () => {
-        const entry = ledger.config?.codingPlans?.opendesign ?? {}
-        return [entry.enabled === true, entry.display ?? 'settings', entry.showInComposer === true, entry.refreshMinutes ?? 15,
-          queryAccountTarget(ledger.config, 'codingPlans.opendesign', secretRefOf)?.ref, entry.workspaceId ?? '']
-      }
-      const fingerprint = JSON.stringify([loginSettings(), locale])
-      if (openDesignLogin?.fingerprint === fingerprint && !openDesignLogin.controller.signal.aborted) return openDesignLogin.promise
-      openDesignLogin?.controller.abort()
-      // job 只承载「这次授权属于哪份配置」与取消信号:配置变了或插件卸载即作废。
-      const job = { fingerprint, credentialRef: target.ref, controller: new AbortController() }
-      openDesignLogin = job
-      const current = () => {
-        if (!active || openDesignLogin !== job || job.controller.signal.aborted) return false
-        ledger.refresh()
-        return JSON.stringify([loginSettings(), localeOf(ledger.config, ctx)]) === job.fingerprint
-      }
-      // 登录与后台额度查询打同一批端点,先让位。
-      codingPlanCaches.opendesign?.controller?.abort()
-      job.promise = (async () => {
-        await codingPlanCaches.opendesign?.inFlight
-        job.controller.signal.throwIfAborted()
-        if (!current()) throw Object.assign(new Error('cancelled'), { code: 'cancelled' })
-        const device = await startOpenDesignDeviceAuthorization(locale, { signal: job.controller.signal })
-        if (!current()) throw Object.assign(new Error('cancelled'), { code: 'cancelled' })
-        // 授权页只写入宿主日志:一次性材料不进快照、不进历史记录。
-        ctx.logger?.info?.(`[cost-meter] OpenDesign device authorization: ${device.url} code ${device.userCode}`)
-```
-
-</details>
-
-**依据 4 · 源码核查**：[lib/index.js:2899-2940](https://github.com/Han-1413141/dsh-cost-meter/blob/c876735d80760fc89d88fa99c19c90c56e984c23/lib/index.js#L2899-L2940)
-
-凭据先写与查询失败区分。
-
-<details>
-<summary>查看原文（42行）</summary>
-
-```text
-        openAuthorizationPage(device.url)
-        const approved = await waitOpenDesignDeviceAuthorization(device, locale, { signal: job.controller.signal })
-        job.controller.signal.throwIfAborted()
-        if (!current()) throw Object.assign(new Error('cancelled'), { code: 'cancelled' })
-        // 先落一次性的控制面密钥:设备码批准只能消费一次,不能因为后面的工作区读取失败而报废。
-        // 命名账号(selectedQueryAccount ≠ default)写入该账号自己的槽位,与解析器同源;
-        // 目标解析为 null 说明该账号已不存在,此时宁可失败也不能覆盖默认账号的凭据。
-        await writeCredential(target.ref, async () => {
-          if (!current()) throw Object.assign(new Error('cancelled'), { code: 'cancelled' })
-          await credentials.set(credentialRef(target.ref), approved.controlKey)
-        })
-        // 工作区 ID 只是补充信息:读不到就沿用配置里已有的值(可为空,由查询端读取当前工作区)。
-        let workspaceNote = ''
-        try {
-          const workspaceId = await resolveOpenDesignWorkspace(approved.controlKey, locale, { signal: job.controller.signal })
-          if (!current()) throw Object.assign(new Error('cancelled'), { code: 'cancelled' })
-          if (ledger.config?.codingPlans?.opendesign?.workspaceId !== workspaceId) {
-            const { config: next, errors } = applyConfigPatch(ledger.config, { codingPlans: { opendesign: { workspaceId } } })
-            if (errors.length === 0) {
-              ledger.config = next
-              job.fingerprint = JSON.stringify([loginSettings(), localeOf(ledger.config, ctx)])
-              ledger.scheduleWrite()
-            }
-          }
-        } catch (error) {
-          job.controller.signal.throwIfAborted()
-          if (!current()) throw error
-          workspaceNote = tmsg(locale, 'openDesignLoginWorkspaceFailed')
-          ctx.logger?.warn?.(`[cost-meter] OpenDesign workspace lookup failed after approval: ${String(error?.message ?? error)}`)
-        }
-        // 登录自己刚写了凭据与工作区,失效缓存时不能顺手取消自己(keepLogin)。
-        if (!current()) throw Object.assign(new Error('cancelled'), { code: 'cancelled' })
-        resetQueryCache('codingPlans.opendesign', { keepLogin: true })
-        await ensureCodingPlan('opendesign', true)
-        if (!current()) throw Object.assign(new Error('cancelled'), { code: 'cancelled' })
-        const value = codingPlanCaches.opendesign?.value ?? emptyCodingPlan()
-        return {
-          ok: true,
-          // 授权与凭据都已落地;工作区读取失败只是附注,不改变成功语义。
-          message: (value.status === 'ok' ? tmsg(locale, 'openDesignLoginSuccess') : tmsg(locale, 'openDesignLoginQuotaFailed', { message: value.message }))
-            + (workspaceNote.length > 0 ? ' ' + workspaceNote : ''),
-          state: await buildCurrentState(),
-```
-
-</details>
-
-**依据 5 · 源码核查**：[lib/custom-balance.js:123-151](https://github.com/Han-1413141/dsh-cost-meter/blob/c876735d80760fc89d88fa99c19c90c56e984c23/lib/custom-balance.js#L123-L151)
-
-协议与名单边界。
-
-<details>
-<summary>查看原文（29行）</summary>
-
-```text
-  const parsedUrl = resolveCustomBalanceUrl(request.url, ctx)
-  const loopbackTarget = isLoopbackHost(parsedUrl.hostname)
-  const host = parsedUrl.host.toLowerCase()
-  const allowed = Array.isArray(custom.allowedHosts)
-    ? custom.allowedHosts.filter(h => typeof h === 'string' && h.trim()).map(h => h.trim().toLowerCase()) : null
-  // #309: non-loopback HTTP requires both an explicit switch and the exact host:port.
-  if (parsedUrl.protocol !== 'https:' && !(parsedUrl.protocol === 'http:'
-    && (loopbackTarget || custom.allowInsecureHttp === true && allowed?.includes(host)))) {
-    throw new Error('customBalance.request.url must use https; non-loopback HTTP requires allowInsecureHttp and an exact allowedHosts entry (host:port)')
-  }
-  // 凭据外带防护(v1.6.8 → v1.7.6 扩展,issue #86):请求头里**解析出了真实凭据**
-  // ({{VAR}} 占位符)或**值本身疑似明文密钥**(Authorization / X-Api-Key / Bearer /
-  // sk- 等启发式,与 store.js 脱敏同一判定)时,把本次出站主机名与
-  // customBalance.allowedHosts(用户显式配置的白名单)比对——
-  //   · 配置了白名单 → 不在名单内直接拒绝(防导入他人配置导致密钥外带);
-  //   · 未配置白名单 → 放行但打一次警告,提示可配置 allowedHosts 收紧。
-  // 兼容取舍:硬性要求所有存量用户补 allowedHosts 会直接打断现有配置,故默认仅警告。
-  // v1.6.8 只认 {{VAR}} 占位符,明文 key(Bearer sk-xxx)完全绕过校验——而明文恰是
-  // 更常见、也更容易被「导入他人配置」带往任意主机的场景,v1.7.6 一并纳入。
-  const rawHeaders = request.headers ?? {}
-  const usesCredentials = Object.entries(rawHeaders).some(([name, value]) =>
-    hasCredentialPlaceholder(value) || looksLikeSecretHeaderValue(name, value))
-  if (usesCredentials) {
-    if (allowed !== null && allowed.length > 0 && !allowed.includes(host)) {
-      throw new Error(`customBalance request host "${host}" is not in customBalance.allowedHosts; refusing to send credentials there (add it explicitly to allow)`)
+  const retained = {}, removed = {}
+  for (const field of recordedFields) {
+    if (FX_FIELDS.includes(field) && !(field in bucket) && !sessionBuckets.some(row => field in row)) continue
+    const value = row => field === 'apiCost' ? row.apiCost ?? row.cost : row[field] ?? (usageFields.includes(field) ? 0 : NaN)
+    const checked = row => {
+      const n = value(row)
+      if (!Number.isFinite(n) || n < 0) throw Error('账本字段不完整：' + field)
+      return n
     }
-    if (allowed === null && !warnedHosts.has(host)) {
-      warnedHosts.add(host)
-      console.warn(`[dsh-cost-meter] 自定义余额请求携带凭据发往 ${host}:建议在 customBalance.allowedHosts 中显式列出该主机,防止导入他人配置导致密钥外带`)
-```
-
-</details>
-
-**依据 6 · 源码核查**：[lib/custom-balance.js:154-169](https://github.com/Han-1413141/dsh-cost-meter/blob/c876735d80760fc89d88fa99c19c90c56e984c23/lib/custom-balance.js#L154-L169)
-
-POST、重试、拒绝重定向。
-
-<details>
-<summary>查看原文（16行）</summary>
-
-```text
-  const method = typeof request.method === 'string' ? request.method.toUpperCase() : 'GET'
-  const headers = await resolveHeaders(rawHeaders, ctx)
-  const init = { method, headers, redirect: 'manual', signal }
-  if (method !== 'GET' && method !== 'HEAD' && request.body !== undefined) {
-    init.body = typeof request.body === 'string' ? request.body : JSON.stringify(request.body)
-    if (!Object.keys(headers).some(name => name.toLowerCase() === 'content-type')) {
-      init.headers = { ...headers, 'content-type': 'application/json' }
-    }
+    retained[field] = sessionBuckets.reduce((sum, row) => sum + checked(row), 0)
+    if (retained[field] > checked(bucket) && !equalRecorded(retained, bucket, [field])) throw Error('会话合计超过日账模型用量')
+    removed[field] = Math.max(0, checked(bucket) - retained[field])
+    const remaining = checked(day) - removed[field]
+    const assigned = day.sessions.reduce((sum, row) => sum + checked(row), 0)
+    if (remaining < assigned && !equalRecorded({ [field]: remaining }, { [field]: assigned }, [field])) throw Error('日合计不足以扣除该模型差额')
   }
-  // 瞬时网络错误自动重试(issue #28 同一封装;body 为字符串可安全重放)。
-  // redirect: 'manual'(v1.6.8):禁止自动跟随重定向——凭据头会被原样带到 3xx 的
-  // 目标主机,一次跨源重定向就足以把密钥发去别处;遇到重定向直接报错。
-  const response = await fetchWithRetry(parsedUrl.href, init, { timeoutMs: 15000 })
-  if (response.status >= 300 && response.status < 400) {
-    try { await response.body?.cancel?.() } catch {}
-    throw new Error(`custom balance endpoint redirected (HTTP ${String(response.status)}); redirects are refused to avoid forwarding credentials to another host`)
+  const result = { date, model, beforeCalls: bucket.calls, afterCalls: retained.calls, removed, applied: false }
+  if (!apply || !removed.calls) return result
+  return withLedgerLock(path, () => {
+    const current = readLedger(path)
+    if (!isDeepStrictEqual(current?.days?.[date], day) || !isDeepStrictEqual(current.historyReset, before.historyReset)) {
+      throw Error('核对日志期间账本已变化，请重新运行')
+    }
+    const backup = path + '.before-issue-620-' + randomUUID() + '.json'
+    copyFileSync(path, backup, constants.COPYFILE_EXCL)
+    Object.assign(current.days[date].byProviderModel[model], retained)
+    subtractRecorded(current.days[date], removed)
+    if (current.balanceRef?.date === date) current.balanceRef = null
+    writeDurableJson(path, current)
+    return { ...result, applied: true, backup }
 ```
 
 </details>
 
 #### 缺口
 
-- 未核查真实凭据后端、对端权限、网络副作用和跨 Host 竞争。
-  **影响**：可选网络能力须先单独核验，不能用余额卡状态代替凭据验收。
-  **进一步探讨**：先用无真实凭据的 fixture 验证错误目的地、重复请求及取消前后写入，再核授权端点。
+- 未实际执行双宿主的同日写入、跨日期修订与中断。
+  **影响**：无法衡量恢复算法在所有布局和旧账本形态中的正确率。
+  **进一步探讨**：在临时账本中运行可控的并发更改并逐项核对重启后日、会话和模型。
+
+<a id="research-q04"></a>
+
+<a id="detail-section-14"></a>
+
+### Q04 · 核对本地费用时，多账号额度和外部查询要付出什么额外成本？
+
+**研究主题**：依赖、兼容与流程、缺陷与关键质疑、效果与总成本
+
+#### 完整回答
+
+额度和余额依赖可选来源，与 DSH 已捕获用量不同。命名账号选择绑定具体凭据引用，失效监听可撤销对应槽的查询缓存，以免展示换号前的状态。OpenDesign 提供工作区级查询，限制等待和响应体，仍依赖服务可达及正确的凭据和权限。多账号能帮助人区分组织与个人资源，但本地配置只能声明来源及账户，不能证明该供应商余额变化与具体请求一一对应。只对本地会话估算时应省去多余授权，额度显示异常优先从供应商页面校验。授权、定期核对、错误重试和退出时回收账号的时间没有实测。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[lib/query-accounts.js:34-44](https://github.com/Han-1413141/dsh-cost-meter/blob/136dd1851b49c4f41c0904dee1ebd3fe72c69801/lib/query-accounts.js#L34-L44)
+
+从账号选择和具体凭据字段导出匹配引用。
+
+<details>
+<summary>查看原文（11行）</summary>
+
+```text
+export const queryAccountSource = target => target.replace(/\.(ak|sk)$/, '')
+export const selectedQueryAccount = (config, source) => config?.queryAccounts?.[source]?.selected ?? 'default'
+export function queryAccountTarget(config, target, defaultRef) {
+  if (typeof target !== 'string') return null
+  const [base, explicit, extra] = target.split('@'), source = queryAccountSource(base)
+  const legacy = defaultRef(base)
+  if (!legacy || extra !== undefined || (explicit !== undefined && !QUERY_ACCOUNT_SOURCES.includes(source))) return null
+  const id = explicit ?? selectedQueryAccount(config, source)
+  if (id !== 'default' && (!validId(id) || !config?.queryAccounts?.[source]?.accounts?.some(row => row.id === id))) return null
+  return { base, source, id, ref: id === 'default' ? legacy : 'DSH_COST_METER_ACCOUNT_' + base.replace(/[^a-z0-9]/gi, '_').toUpperCase() + '_' + id.replaceAll('-', '_').toUpperCase() }
+}
+```
+
+</details>
+
+**依据 2 · 源码核查**：[lib/index.js:1984-2003](https://github.com/Han-1413141/dsh-cost-meter/blob/136dd1851b49c4f41c0904dee1ebd3fe72c69801/lib/index.js#L1984-L2003)
+
+按账号槽与引用变化取消缓存请求。
+
+<details>
+<summary>查看原文（20行）</summary>
+
+```text
+  // 只观察公开生命周期事件,不读取 grant 或 getPlatformSession 中的 token。
+  ctx.on('credentials/reference-updated', ref => {
+    const goAccount = queryAccountTarget(ledger.config, 'goQuota', secretRefOf)
+    if (ref === goAccount?.ref || goAccount?.id === 'default' && goRoutes(ctx).refs.includes(ref)) resetQueryCache('goQuota')
+    if (String(ref).startsWith('DSH_COST_METER_ACCOUNT_BALANCE_') || ref === 'DEEPSEEK_BALANCE_API_KEY') balanceAccounts.reset()
+    const selected = queryAccountTarget(ledger.config, 'balance', secretRefOf)
+    if (ref === selected?.ref || usesModelBalanceRoute() && ref === balanceRoute.apiKeyEnv) invalidateAccountBalance()
+    for (const [slot, cache] of extraPlanCaches) {
+      const [id, accountId] = slot.split('@'), source = id === 'go' ? 'goQuota' : 'codingPlans.' + id
+      const bases = id === 'volcengine' ? [source + '.ak', source + '.sk'] : [source]
+      if (bases.some(base => queryAccountTarget(ledger.config, base + '@' + accountId, secretRefOf)?.ref === ref)
+        || accountId === 'default' && (CODING_PLAN_PROVIDERS[id]?.credentialEnvs?.includes(ref) || id === 'go' && ref === secretRefOf('goQuota'))) {
+        cache.controller.abort(); extraPlanCaches.delete(slot); queryEpoch++
+      }
+    }
+    const zai = queryAccountTarget(ledger.config, 'codingPlans.zai', secretRefOf)
+    if (ref === zai?.ref || zai?.id === 'default' && CODING_PLAN_PROVIDERS.zai.credentialEnvs.includes(ref)) {
+      resetQueryCache('codingPlans.zai')
+    }
+  })
+```
+
+</details>
+
+**依据 3 · 源码核查**：[lib/opendesign.js:114-151](https://github.com/Han-1413141/dsh-cost-meter/blob/136dd1851b49c4f41c0904dee1ebd3fe72c69801/lib/opendesign.js#L114-L151)
+
+带独立取消控制器，限制请求及回读体。
+
+<details>
+<summary>查看原文（38行）</summary>
+
+```text
+export async function queryOpenDesignQuota(key, locale, t, { workspaceId, signal, fetchImpl } = {}) {
+  const zh = locale === 'zh', auth = normalizeOpenDesignCredential(key)
+  let workspace = normalizeOpenDesignWorkspace(workspaceId)
+  if (!auth) throw queryError(zh
+    ? 'OpenDesign：请填写网页请求的完整 Cookie 或 Control Key，不能使用推理 API Key。'
+    : 'OpenDesign: paste the complete browser request Cookie or a Control Key, not an inference API key.', true, OPEN_DESIGN_QUOTA_FAILURES.invalidRequest)
+  if (workspace === null || !workspace && !auth.cookie) throw queryError(zh ? 'OpenDesign：请先填写工作区 ID。' : 'OpenDesign: configure a workspace ID first.', true, OPEN_DESIGN_QUOTA_FAILURES.invalidRequest)
+  const controller = new AbortController(), combined = signal ? AbortSignal.any([signal, controller.signal]) : controller.signal
+  combined.throwIfAborted()
+  const timer = setTimeout(() => controller.abort(queryError(zh ? 'OpenDesign：额度查询超时，请重试。' : 'OpenDesign: quota request timed out. Try again.', false, OPEN_DESIGN_QUOTA_FAILURES.network)), 15000)
+  timer.unref?.()
+  let onAbort
+  const cancelled = new Promise((_, reject) => {
+    onAbort = () => reject(combined.reason)
+    combined.addEventListener('abort', onAbort, { once: true })
+  })
+  let prefix = OPENDESIGN_API + '/workspaces'
+  // The preflight and wallet routes accept a Control Key without a browser cookie.
+  // Read both sides independently and only fail
+  // when both fail; a single 401 must never discard the other side's valid answer.
+  const read = async (path, side) => {
+    const url = prefix + path
+    let response
+    try {
+      response = await Promise.race([cancelled, fetchWithRetry(url, { method: 'GET', redirect: 'error', signal: combined,
+        headers: { accept: 'application/json', ...auth, ...(workspace ? { 'x-vela-workspace-id': workspace } : {}) } }, { attempts: 2, fetchImpl })])
+    } catch (error) {
+      if (combined.aborted) throw error // caller cancellation / 15 s deadline must not degrade to a partial card
+      return { ok: false, side, kind: OPEN_DESIGN_QUOTA_FAILURES.network, url }
+    }
+    if (!response.ok) {
+      try { Promise.resolve(response.body?.cancel?.()).catch(() => {}) } catch {}
+      const unauthorized = response.status === 401 || response.status === 403
+      return { ok: false, side, kind: unauthorized ? OPEN_DESIGN_QUOTA_FAILURES.unauthorized : OPEN_DESIGN_QUOTA_FAILURES.http, status: response.status, url }
+    }
+    try { return { ok: true, side, value: await readJsonBounded(response, 256 * 1024, { signal: combined }), url } }
+    catch (error) {
+      if (combined.aborted) throw error
+```
+
+</details>
+
+#### 缺口
+
+- 多账号授权与实际提供者的限额透明度未独立检查。
+  **影响**：进度读数只能当该来源的查询结果。
+  **进一步探讨**：在用户认可的账号上核对工作区、刷新时间和实际来源，保留备用官方视图。
 
 <a id="research-q05"></a>
 
 <a id="detail-section-15"></a>
 
-### Q05 · 如何以可逆的小范围对账决定继续试用？
+### Q05 · Web 或 Desktop 恢复长会话时，哪些费用可立即看到，如何验收和退出？
 
-**研究主题**：采用判断、效果与总成本
+**研究主题**：场景与需求、效果与总成本、采用判断
 
 #### 完整回答
 
-建议需要核对任务成本、已有独立账单的 DSH 用户先用隔离 profile 观察小批固定调用。先记录宿主、插件、模型渠道、请求时间和定价配置，关闭暂不需要的余额及授权功能。选择一个固定价模型和一个不同路由的模型，比较调用计数、五桶、币种和价表来源。先在 UI 查会话聚合，再重启回读账本，缺量、无价和估算明确留在差额里。合格结果是每笔差异可定位到具体调用、定价或账单规则。对账前单独保留存储副本，后台收据和缓存更新均须实际核对。
-
-相较手动把供应商汇总和 DSH 日志拼成任务表，插件可以先提供归因和价格估计，有机会省去部分记录，但核价、权限维护、失败补核及退出仍需用户处理。现金开销与人工时间均未测，不从本地节省卡推断净收益。如果账本丢记、模型错价、重启后记录不一致或外部凭据来源无法确认，停止用显示金额决策，保留账单和旧账本并禁用相应功能。
+启动入口按宿主类型选择路径。Web 或 Desktop 先挂实时计费监听并提供一个轻量服务，第一个调用或客户端请求可以拉起核心。直到首次 getLocalState 标记历史可见，才安排延迟后台回填；若已完成初次历史导入但正在打开的会话本地缺失，则以当前会话为单位合并同类请求并加载。这个顺序减少不相关历史抢占首屏的机会，但界面初见与全量历史完整是两个不同状态，性能和时延未实测。窄范围试用应固定渠道和价表，从小量已知调用检查即时价格、重启回读与官方账单，避免一开始配置所有外部来源。缺量或双进程对不上时先停用金额决策，保留账本备份和供应商记录。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[package.json:24-41](https://github.com/Han-1413141/dsh-cost-meter/blob/c876735d80760fc89d88fa99c19c90c56e984c23/package.json#L24-L41)
+**依据 1 · 源码核查**：[package.json:11-44](https://github.com/Han-1413141/dsh-cost-meter/blob/136dd1851b49c4f41c0904dee1ebd3fe72c69801/package.json#L11-L44)
 
-声明宿主兼容范围。
+宿主、Web、Typert 导出与兼容声明。
 
 <details>
-<summary>查看原文（18行）</summary>
+<summary>查看原文（34行）</summary>
 
 ```text
+  "exports": {
+    ".": {
+      "default": "./lib/bootstrap.js"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    },
+    "./typert": {
+      "import": "./lib/typert.host.js",
+      "require": "./lib/typert.host.js",
+      "default": "./lib/typert-registration.js"
+    },
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
@@ -1318,353 +848,213 @@ POST、重试、拒绝重定向。
         "0.2.1-alpha.5": "compatible",
         "0.2.1-rc.1": "compatible",
         "0.2.1-rc.2": "compatible",
-        "0.2.2-alpha.3": "compatible"
-      }
-    }
+        "0.2.2-alpha.3": "compatible",
+        "0.2.2-rc.5": "compatible",
+        "0.2.3-alpha.2": "compatible",
+        "0.2.3-alpha.3": "compatible"
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[lib/billing-stream.js:85-93](https://github.com/Han-1413141/dsh-cost-meter/blob/c876735d80760fc89d88fa99c19c90c56e984c23/lib/billing-stream.js#L85-L93)
+**依据 2 · 源码核查**：[src/bootstrap.js:23-30](https://github.com/Han-1413141/dsh-cost-meter/blob/136dd1851b49c4f41c0904dee1ebd3fe72c69801/src/bootstrap.js#L23-L30)
 
-只有捕获用量才入账。
-
-```text
-        release?.()
-        const covered = proxy ? await proxy.finish(usage) : false
-        if (usage !== null && !covered) {
-          try {
-            account(usage, options?.model, options?.sessionId, startedAtMs, options?.provider)
-          } catch (error) {
-            console.warn(`[dsh-cost-meter] 计费失败: ${String(error)}`)
-          }
-        }
-```
-
-**依据 3 · 源码核查**：[lib/pricing.js:1152-1189](https://github.com/Han-1413141/dsh-cost-meter/blob/c876735d80760fc89d88fa99c19c90c56e984c23/lib/pricing.js#L1152-L1189)
-
-渠道价格和手动覆盖的核查点。
-
-<details>
-<summary>查看原文（38行）</summary>
+分派 Web 与 Desktop 准备入口。
 
 ```text
-function magpiePriceTarget(provider, modelId, prices, mode, overrides) {
-  const override = overrides?.[(provider || 'deepseek') + ':' + modelId]
-  if (!provider || mode === 'exact' || typeof modelId !== 'string'
-    || isLocalOriginProviderOrModel(provider, modelId) || ['our-free-model', 'our-free-model-region'].includes(provider)
-    || typeof override === 'string' && override.length > 0
-    || Object.hasOwn(prices?.providers?.[provider]?.models ?? {}, modelId)) return null
-  const separator = modelId.indexOf('/')
-  if (separator <= 0 || separator === modelId.length - 1) return null
-  const route = modelId.slice(0, separator).toLowerCase()
-  const model = modelId.slice(separator + 1)
-  const aliases = { codex: 'openai', claude: 'anthropic', gemini: 'google', 'ollama-cloud': 'ollama-cloud', volcengine: 'volcengine', ark: 'ark' }
-  const magpie = /^(?:dsh-)?magpie(?:$|-)/.test(provider)
-  const knownRoute = Object.hasOwn(aliases, route) || SCOPED_PRICE_PROVIDERS.has(route)
-    || ['workbuddy', 'workbuddy-ai', 'qoder', 'qoder-cn', 'trae-cn', 'trae-global', 'zcode', 'mimo-app', 'commandcode-plan', 'cline', 'copilot', 'vercel'].includes(route)
-  if (!magpie && (!knownRoute || Object.hasOwn(MODEL_VENDOR_PREFIXES, provider) || SCOPED_PRICE_PROVIDERS.has(provider))) return null
-  // An unknown free-only route must not inherit a paid reference price.
-  if (/(?:^|-)free$/.test(route) && !Object.hasOwn(prices?.providers ?? {}, route)) return null
-  const upstream = aliases[route] ?? route
-  if (upstream === 'deepseek' && priceModelHit(model, prices?.models ?? {}, 'deepseek', 'auto', prices) === null) return null
-  return {
-    provider: Object.hasOwn(aliases, route) || SCOPED_PRICE_PROVIDERS.has(upstream)
-      || Object.hasOwn(MODEL_VENDOR_PREFIXES, upstream) || Object.hasOwn(prices?.providers ?? {}, upstream)
-      || isLocalOriginProviderOrModel(upstream, model) ? upstream : provider,
-    model,
-  }
+export function apply(ctx) {
+  clearTimeout(loadingTimer)
+  try {
+    const profile = ctx.get?.('profileContext')?.name
+    if (profile === 'web' || profile === 'desktop') return applyGui(ctx, loadCore, TYPERT)
+    return loadCore().apply(ctx)
+  } finally { releaseLoading() }
 }
-
-export function providerPriceEntryFor(provider, modelId, prices, options) {
-  const rawProvider = typeof provider === 'string' ? provider.trim().toLowerCase() : ''
-  let normalized = rawProvider.startsWith('llm-') ? rawProvider.slice(4) : rawProvider
-  const route = magpiePriceTarget(normalized, modelId, prices, options?.mode, options?.overrides)
-  if (route) {
-    normalized = route.provider
-    modelId = route.model
-    options = { ...options, overrides: {} }
-  }
-  if (['our-free-model', 'our-free-model-region'].includes(normalized) && options?.overrides?.[normalized + ':*'] === '__free__') return { entry: { cacheHit: 0, cacheMiss: 0, cacheWrite: 0, output: 0, reasoning: 0 }, currency: 'USD', priced: true, billingMode: 'flat' }
-  const result = withProviderPeakSchedule(resolveProviderPriceEntry(normalized, modelId, prices, options), normalized, prices)
 ```
 
-</details>
+**依据 3 · 源码核查**：[lib/gui-startup.js:18-41](https://github.com/Han-1413141/dsh-cost-meter/blob/136dd1851b49c4f41c0904dee1ebd3fe72c69801/lib/gui-startup.js#L18-L41)
 
-**依据 4 · 源码核查**：[lib/store.js:2632-2648](https://github.com/Han-1413141/dsh-cost-meter/blob/c876735d80760fc89d88fa99c19c90c56e984c23/lib/store.js#L2632-L2648)
-
-后台收据与失败退路。
+实时监听可触发核心，首次状态请求开启回填调度。
 
 <details>
-<summary>查看原文（17行）</summary>
+<summary>查看原文（24行）</summary>
 
 ```text
-    const transactionId = randomUUID()
-    try {
-      this.backgroundWrite = this.startWrite({ path: this.path, base: this.writeBase, local, transactionId, now: Date.now(),
-        pending: accounts.slice(), repairs: repairs.slice(), revision: this.diskRevision, backupHistory: this.legacyPricingHistory }, result => {
-        this.backgroundWrite = null
-        if (result.error) {
-          // A worker may commit successfully and exit before its acknowledgement.
-          // The receipt is part of the same atomic file, so replay cannot double-charge.
-          let committed
-          try { committed = this.readDiskSnapshot() } catch {}
-          if (cleanWriteReceipts(committed?.writeReceipts).includes(transactionId)) result = { merged: committed, revision: diskRevisionOf(this.path) }
-          else {
-            // Another host holding the lock is temporary contention, not a broken worker.
-            if (result.error.code === 'EBUSY') { if (!this.closed) this.scheduleWrite() }
-            else this.fallbackWrite(result.error)
-            return
-          }
-```
-
-</details>
-
-**依据 5 · 源码核查**：[lib/custom-balance.js:133-151](https://github.com/Han-1413141/dsh-cost-meter/blob/c876735d80760fc89d88fa99c19c90c56e984c23/lib/custom-balance.js#L133-L151)
-
-关闭可选授权的理由。
-
-<details>
-<summary>查看原文（19行）</summary>
-
-```text
-  // 凭据外带防护(v1.6.8 → v1.7.6 扩展,issue #86):请求头里**解析出了真实凭据**
-  // ({{VAR}} 占位符)或**值本身疑似明文密钥**(Authorization / X-Api-Key / Bearer /
-  // sk- 等启发式,与 store.js 脱敏同一判定)时,把本次出站主机名与
-  // customBalance.allowedHosts(用户显式配置的白名单)比对——
-  //   · 配置了白名单 → 不在名单内直接拒绝(防导入他人配置导致密钥外带);
-  //   · 未配置白名单 → 放行但打一次警告,提示可配置 allowedHosts 收紧。
-  // 兼容取舍:硬性要求所有存量用户补 allowedHosts 会直接打断现有配置,故默认仅警告。
-  // v1.6.8 只认 {{VAR}} 占位符,明文 key(Bearer sk-xxx)完全绕过校验——而明文恰是
-  // 更常见、也更容易被「导入他人配置」带往任意主机的场景,v1.7.6 一并纳入。
-  const rawHeaders = request.headers ?? {}
-  const usesCredentials = Object.entries(rawHeaders).some(([name, value]) =>
-    hasCredentialPlaceholder(value) || looksLikeSecretHeaderValue(name, value))
-  if (usesCredentials) {
-    if (allowed !== null && allowed.length > 0 && !allowed.includes(host)) {
-      throw new Error(`customBalance request host "${host}" is not in customBalance.allowedHosts; refusing to send credentials there (add it explicitly to allow)`)
+  function start() {
+    if (disposed) throw new Error('Cost Meter has been unloaded')
+    if (!runtime) {
+      runtime = loadCore().applyCore(ctx, startup)
+      attachNative(runtime.nativeSearch)
+      releaseProxy?.()
     }
-    if (allowed === null && !warnedHosts.has(host)) {
-      warnedHosts.add(host)
-      console.warn(`[dsh-cost-meter] 自定义余额请求携带凭据发往 ${host}:建议在 customBalance.allowedHosts 中显式列出该主机,防止导入他人配置导致密钥外带`)
+    return runtime
+  }
+  const service = Object.fromEntries(manifest.invocations.map(({ method }) => [method, (...args) => {
+    // The client requests its first local snapshot after DSH has opened the selected history.
+    if (method === 'getLocalState' && !historyVisible) {
+      historyVisible = true
+      afterOpen?.()
+      afterOpen = undefined
+    }
+    return start().service[method](...args)
+  }]))
+  Object.defineProperty(service, 'registerPriceCalculator', { value: spec => start().service.registerPriceCalculator(spec) })
+  Object.defineProperty(service, 'typertRemote', { value: { service, serviceKey: 'costMeter', namespace: 'costMeter' } })
+  ctx.effect(() => () => { disposed = true; afterOpen = undefined; releaseProxy?.() }, 'cost-meter: GUI host')
+  ctx.on('llm/stream', (options, next) => start().billStream(options, next), { global: true })
+  attachNative = watchNativeSearch(ctx, () => start().nativeSearch)
+  registerCostMeterTypert(ctx, manifest)
+```
+
+</details>
+
+**依据 4 · 源码核查**：[lib/index.js:1813-1825](https://github.com/Han-1413141/dsh-cost-meter/blob/136dd1851b49c4f41c0904dee1ebd3fe72c69801/lib/index.js#L1813-L1825)
+
+打开的单个会话缺失时按条件加载并共享并发请求。
+
+<details>
+<summary>查看原文（13行）</summary>
+
+```text
+  const emptySessions = new Map()
+  async function readOpenedSessionCost(sessionId) {
+    ledger.refresh()
+    const existing = await readSessionCost(ledger, ctx, sessionId)
+    if (existing.found || !sessionSource || (startup && !startup.historyVisible) || ledger.historyReset || !(ledger.config.legacyAutoImportedAt > 0)) return existing
+    if ((emptySessions.get(sessionId) ?? 0) > Date.now()) return existing
+    // A conversation recorded while the plugin was absent can be newer than the first
+    // history import. Read just this opened session, sharing concurrent requests.
+    let pending = sessionImports.get(sessionId)
+    if (!pending) {
+      pending = importLegacyHistory(ledger, join(resolveDshHome(), 'sessions'), sessionSource, { onlySessionIds: new Set([sessionId]) })
+        .then(result => {
+          if (!result.sessions && !result.unread) {
+```
+
+</details>
+
+**依据 5 · 源码核查**：[lib/index.js:4595-4617](https://github.com/Han-1413141/dsh-cost-meter/blob/136dd1851b49c4f41c0904dee1ebd3fe72c69801/lib/index.js#L4595-L4617)
+
+回填延时、退出取消和等待。
+
+<details>
+<summary>查看原文（23行）</summary>
+
+```text
+  let backfillTimer
+  const scheduleBackfill = () => {
+    backfillTimer = setTimeout(() => {
+      backfillTask = backfillTask.then(runBackfill).catch(error => {
+        if (!sessionLifetime.signal.aborted) console.warn(`[dsh-cost-meter] 启动期回填失败: ${String(error?.message ?? error)}`)
+      })
+      return backfillTask
+    }, 30_000)
+    backfillTimer.unref?.()
+  }
+  if (startup) startup.afterHistory(scheduleBackfill)
+  else scheduleBackfill()
+  // 已开始的扫描也要取消并等待结束，否则文件读取会阻止 Desktop Host 退出。
+  cancelBackfill = async () => {
+    active = false
+    clearTimeout(credentialTimer)
+    clearTimeout(backfillTimer)
+    sessionLifetime.abort()
+    openRouterPrices.dispose()
+    openDesignPrices.dispose()
+    await backfillTask
+  }
+  ctx.effect(() => () => clearTimeout(backfillTimer), 'cost-meter: backfill timer')
 ```
 
 </details>
 
 #### 缺口
 
-- 插件、宿主、供应商的同版本实际对账效果及净时间收益均未测。
-  **影响**：当前建议仅覆盖小范围验证。
-  **进一步探讨**：记录每个合格对账任务的漏重、错价、人工时间与写入异常，再决定是否持续采用。
+- 未取得同版本宿主长会话冷启动和退出轨迹。
+  **影响**：仅能确认调度意图与边界，无法给出首屏节省。
+  **进一步探讨**：用同一备份长会话比较插件启停与首段调用、明细回读。
 
 <a id="research-q06"></a>
 
 <a id="detail-section-16"></a>
 
-### Q06 · 自动接入 Billion Context 会改变哪些进程和源码状态？
+### Q06 · 代理观测可逆到哪里，怎样让去重结果更具可解释性？
 
-**研究主题**：依赖、兼容与流程、功能与机制、工程质量与复用、缺陷与关键质疑
+**研究主题**：工程质量与复用、新假设与验证
 
 #### 完整回答
 
-根入口在实际插件加载前安装自动观察，实际 apply 持有自己的生命周期引用。自动桥给宿主 ChildProcess.prototype.spawn 装包装，也订阅 undici 请求事件。它根据真实路径、包名、受支持版本、Node loader 能力及两份运行文件的补丁探测识别目标。只有匹配的 Node 或 Electron Node 子进程会添加 --import preload 和带目标脚本指纹的启动环境变量，探测失败仍走原启动。
-
-子进程 preload 消费并删除该环境变量，注册 loader。loader 仅在目标 URL、ESM 格式和 SHA-256 都匹配时返回内存改写的源码，失败回退原模块。这个兼容层不覆盖磁盘中的原包，但会改变所匹配进程的启动参数和运行时加载。最后一个宿主引用退出时取消诊断订阅并在仍持有包装身份时还原 spawn；release 本身没有关闭已启动子进程。退出时需要单独确认长驻代理状态；专链来源标识仍只覆盖实际接入的代理。
+可选代理观察器使用共享状态并按引用释放。最后一个观察者退出时取消订阅，只有全局原型仍为本次包装时才恢复原始启动函数。这个清理范围覆盖宿主中登记的观察器，不足以保证已经运行的外部代理进程或其历史数据自动退出。普通流的用量指纹和会话窗口会提供可操作的去重，但仍可能混淆请求或缺少 usage。因此可考虑由宿主把稳定调用 ID 与父调用关系带入账本并保留缺量、无价状态。用独立等量请求、同请求包装和取消前后样本对照，只有能降低错误归并且能说明旧宿主降级来源时才有价值。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/bootstrap.js:1-18](https://github.com/Han-1413141/dsh-cost-meter/blob/c876735d80760fc89d88fa99c19c90c56e984c23/src/bootstrap.js#L1-L18)
+**依据 1 · 源码核查**：[src/bootstrap.js:6-29](https://github.com/Han-1413141/dsh-cost-meter/blob/136dd1851b49c4f41c0904dee1ebd3fe72c69801/src/bootstrap.js#L6-L29)
 
-预加载观察并向正式生命周期移交。
-
-<details>
-<summary>查看原文（18行）</summary>
-
-```text
-/** Keep startup in one module so parallel plugin imports cannot delay the hook behind UI dependencies. */
-import { installBillionAuto } from '../lib/billion-context-auto.js'
-
-// Hold the launch observer while dependencies load. The real plugin owns the
-// applied lifetime, including tools that reload lib/index.js directly.
-const releaseLoading = installBillionAuto()
-let plugin
-try { plugin = await import('./index.js') }
-catch (error) { releaseLoading(); throw error }
-const loadingTimer = setTimeout(releaseLoading, 0)
-loadingTimer.unref?.()
-
-export const name = 'cost-meter'
-export function apply(ctx) {
-  clearTimeout(loadingTimer)
-  try { return plugin.apply(ctx) }
-  finally { releaseLoading() }
-}
-```
-
-</details>
-
-**依据 2 · 源码核查**：[lib/index.js:3893-3901](https://github.com/Han-1413141/dsh-cost-meter/blob/c876735d80760fc89d88fa99c19c90c56e984c23/lib/index.js#L3893-L3901)
-
-实际 apply 获取自动观察引用。
-
-```text
-export function apply(ctx) {
-  const release = installBillionAuto()
-  ctx.effect(() => release, 'cost-meter: original billion-context startup')
-  try { return applyCore(ctx) }
-  catch (error) { release(); throw error }
-}
-
-function applyCore(ctx) {
-  const ledger = Ledger.open()
-```
-
-**依据 3 · 源码核查**：[lib/billion-context-auto.js:36-59](https://github.com/Han-1413141/dsh-cost-meter/blob/c876735d80760fc89d88fa99c19c90c56e984c23/lib/billion-context-auto.js#L36-L59)
-
-目标识别、版本与两份源码探测。
+加载期代理观察和宿主启动切换边界。
 
 <details>
 <summary>查看原文（24行）</summary>
 
 ```text
-export function inspectBillionLaunch(args, options = {}, cache = new Map()) {
-  if (!Array.isArray(args) || typeof args[0] !== 'string' || args[0].startsWith('-')) return null
-  let script
-  try { script = realpathSync(resolve(options.cwd ?? process.cwd(), args[0])) } catch { return null }
-  if (basename(script) !== 'index.js' || basename(dirname(script)) !== 'dist') return null
-  const root = dirname(dirname(script))
-  let pkg
-  try { pkg = JSON.parse(readSource(join(root, 'package.json'))) } catch { return null }
-  if (pkg.name !== 'billion-context' || pkg.dshCostMeterCompatibility) return null
-  if (billionVersionSupported(pkg.version) !== true) return { version: pkg.version, reason: 'needs_update' }
-  if (typeof module.register !== 'function') return { version: pkg.version, reason: 'bridge_missing' }
+const releaseLoading = installBillionAuto()
+const require = createRequire(import.meta.url)
+export const name = 'cost-meter'
+const [settings, { TYPERT }] = await Promise.all([
+  import(new URL('./commandcode-settings-namespace.js', import.meta.url).href),
+  import(new URL('./typert-registration.js', import.meta.url).href),
+])
+export const Config = settings.Config ?? await settings.prepareCommandCodeConfig()
+const entry = require.resolve('./index.js')
+const core = new URL('./index.js', import.meta.url)
+core.search = new URL(import.meta.url).search
+// Hot reloads use the loader's revision. Older Node versions use an ESM import.
+const loaded = !process.features.require_module || require.cache[entry] ? await import(core.href) : undefined
+const loadCore = () => loaded ?? require(entry)
+const loadingTimer = setTimeout(releaseLoading, 0)
+loadingTimer.unref?.()
+
+export function apply(ctx) {
+  clearTimeout(loadingTimer)
   try {
-    const native = join(root, 'dist/agent/dsh-native.js')
-    const infos = [statSync(script), statSync(native)]
-    const revision = script + ':' + infos.map(info => [info.size, info.mtimeMs, info.ctimeMs].join(':')).join(':')
-    if (cache.has(revision)) return cache.get(revision)
-    const source = readSource(script)
-    patchBillionRuntime(source, 'proxy')
-    patchBillionRuntime(readSource(native), 'native')
-    const result = { script, version: pkg.version, fingerprint: createHash('sha256').update(source).digest('hex') }
-    cache.set(revision, result)
-    if (cache.size > 8) cache.delete(cache.keys().next().value)
-    return result
-  } catch { return { version: pkg.version, reason: 'changed' } }
+    const profile = ctx.get?.('profileContext')?.name
+    if (profile === 'web' || profile === 'desktop') return applyGui(ctx, loadCore, TYPERT)
+    return loadCore().apply(ctx)
+  } finally { releaseLoading() }
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[lib/billion-context-auto.js:61-105](https://github.com/Han-1413141/dsh-cost-meter/blob/c876735d80760fc89d88fa99c19c90c56e984c23/lib/billion-context-auto.js#L61-L105)
+**依据 2 · 源码核查**：[lib/billion-context-auto.js:61-75](https://github.com/Han-1413141/dsh-cost-meter/blob/136dd1851b49c4f41c0904dee1ebd3fe72c69801/lib/billion-context-auto.js#L61-L75)
 
-全局 spawn 包装、启动参数和诊断订阅。
+共享观察器按引用和回调记录释放。
 
 <details>
-<summary>查看原文（45行）</summary>
+<summary>查看原文（15行）</summary>
 
 ```text
-export function installBillionAuto() {
+export function installBillionAuto(onProxyLaunch) {
   let released = false
-  const cleanup = state => () => { if (released) return; released = true; release(state) }
+  const cleanup = state => {
+    if (onProxyLaunch) (state.onProxyLaunch ??= new Set()).add(onProxyLaunch)
+    return () => {
+      if (released) return
+      released = true
+      state.onProxyLaunch?.delete(onProxyLaunch)
+      release(state)
+    }
+  }
   let state = globalThis[key]
   if (state) {
     state.references++
     if (state.issue) globalThis[bridgeKey]?.adapterStatus?.(state.issue.version, state.issue.reason)
-    return cleanup(state)
-  }
-  const prototype = childProcess.ChildProcess.prototype, original = prototype.spawn
-  const cache = new Map(), requests = new WeakMap(), children = new Map()
-  // Keep only local handshake metadata across a cost-meter hot reload. No active hook survives disposal.
-  const origins = globalThis[peersKey] ??= new Map()
-  state = { references: 1, original, subscriptions: [], children, prototype }
-  const bridge = () => globalThis[bridgeKey]
-  // Native bili captures `spawn` before its asynchronous bootstrap completes.
-  // Its captured function still calls this prototype method at launch time.
-  const wrapped = function (options) {
-    if (state.references <= 0 || !options || !Array.isArray(options.args) || !Array.isArray(options.envPairs)) return original.apply(this, arguments)
-    const command = options.file, args = options.args.slice(1)
-    if (typeof command !== 'string' || !['node', 'node.exe', 'nodejs'].includes(basename(command).toLowerCase()) && !options.envPairs.includes('ELECTRON_RUN_AS_NODE=1')) return original.apply(this, arguments)
-    let launch
-    try { launch = inspectBillionLaunch(args, options, cache) } catch {}
-    try { if (launch?.reason) { state.issue = launch; bridge()?.adapterStatus?.(launch.version, launch.reason) } } catch {}
-    if (!launch || launch.reason) return original.apply(this, arguments)
-    state.issue = undefined
-    const envPairs = options.envPairs.filter(pair => !pair.startsWith('DSH_COST_METER_BILLION_LOADER='))
-    envPairs.push('DSH_COST_METER_BILLION_LOADER=' + JSON.stringify({ script: launch.script, fingerprint: launch.fingerprint }))
-    const result = original.call(this, { ...options, args: [options.args[0], '--import', preload, ...args], envPairs })
-    const child = this
-    children.set(child.pid, child)
-    const done = () => {
-      children.delete(child.pid)
-      for (const [origin, peer] of origins) if (peer.pid === child.pid) origins.delete(origin)
-    }
-    child.once('exit', done); child.once('error', done)
-    return result
-  }
-  state.wrapped = wrapped
-  prototype.spawn = wrapped
-  const subscribe = (name, listener) => {
-    const safe = message => { try { listener(message) } catch {} }
-    const events = channel(name); events.subscribe(safe); state.subscriptions.push(() => events.unsubscribe(safe))
-  }
-  subscribe('undici:request:create', ({ request }) => {
 ```
 
 </details>
 
-**依据 5 · 源码核查**：[lib/billion-context-preload.js:5-14](https://github.com/Han-1413141/dsh-cost-meter/blob/c876735d80760fc89d88fa99c19c90c56e984c23/lib/billion-context-preload.js#L5-L14)
+**依据 3 · 源码核查**：[lib/billion-context-auto.js:157-162](https://github.com/Han-1413141/dsh-cost-meter/blob/136dd1851b49c4f41c0904dee1ebd3fe72c69801/lib/billion-context-auto.js#L157-L162)
 
-删除环境变量并注册 loader。
-
-<details>
-<summary>查看原文（10行）</summary>
+最后释放取消订阅，按包装身份决定原型是否恢复。
 
 ```text
-const raw = process.env.DSH_COST_METER_BILLION_LOADER
-delete process.env.DSH_COST_METER_BILLION_LOADER
-try {
-  const data = JSON.parse(raw ?? 'null')
-  if (data && typeof module.register === 'function' && typeof data.script === 'string' && /^[a-f\d]{64}$/.test(data.fingerprint)) {
-    module.register(new URL('./billion-context-loader.js', import.meta.url), {
-      parentURL: import.meta.url, data: { target: pathToFileURL(data.script).href, fingerprint: data.fingerprint },
-    })
-  }
-} catch {} // Older runtimes retain normal billion-context operation and host billing.
-```
-
-</details>
-
-**依据 6 · 源码核查**：[lib/billion-context-loader.js:7-17](https://github.com/Han-1413141/dsh-cost-meter/blob/c876735d80760fc89d88fa99c19c90c56e984c23/lib/billion-context-loader.js#L7-L17)
-
-只有固定目标和指纹才改写加载源码。
-
-<details>
-<summary>查看原文（11行）</summary>
-
-```text
-export function initialize(data) { target = data.target; fingerprint = data.fingerprint }
-export async function load(url, context, nextLoad) {
-  const result = await nextLoad(url, context)
-  if (url !== target || result.format !== 'module') return result
-  try {
-    const source = result.source == null ? readFileSync(new URL(url), 'utf8') : Buffer.from(result.source).toString('utf8')
-    if (createHash('sha256').update(source).digest('hex') !== fingerprint) return result
-    const patched = patchBillionRuntime(source, 'proxy', { proxy: new URL('./billion-context-proxy.js', import.meta.url).href })
-    return { ...result, source: patched.source }
-  } catch { return result } // A collection failure must never stop the original proxy.
-}
-```
-
-</details>
-
-**依据 7 · 源码核查**：[lib/billion-context-auto.js:144-152](https://github.com/Han-1413141/dsh-cost-meter/blob/c876735d80760fc89d88fa99c19c90c56e984c23/lib/billion-context-auto.js#L144-L152)
-
-引用数归零时解除宿主 hook，没有关闭子进程逻辑。
-
-```text
-  globalThis[key] = state
-  return cleanup(state)
-}
 function release(state) {
   if (--state.references > 0 || globalThis[key] !== state) return
   for (const dispose of state.subscriptions) dispose()
@@ -1673,10 +1063,56 @@ function release(state) {
 }
 ```
 
+**依据 4 · 源码核查**：[lib/usage-dedup.js:92-125](https://github.com/Han-1413141/dsh-cost-meter/blob/136dd1851b49c4f41c0904dee1ebd3fe72c69801/lib/usage-dedup.js#L92-L125)
+
+当前使用指纹窗口判断候选转发。
+
+<details>
+<summary>查看原文（34行）</summary>
+
+```text
+    admit(sessionId, model, provider, buckets, atMs) {
+      const prov = typeof provider === 'string' ? provider : ''
+      const wrapped = isWrapperProviderId(prov)
+      const effective = wrapped ? (wrapperUpstreamProvider(prov) ?? prov) : prov
+      const key = typeof sessionId === 'string' && sessionId.length > 0 ? sessionId : ''
+      const t = Number.isFinite(atMs) && atMs > 0 ? atMs : now()
+      const clock = now()
+      const fp = usageFingerprint(model, buckets, effective)
+      let entry = sessions.get(key)
+      if (entry === undefined) {
+        entry = { plain: new Map(), remapped: new Map() }
+        sessions.set(key, entry)
+      }
+      sweep(entry.plain, clock)
+      sweep(entry.remapped, clock)
+      const book = wrapped ? entry.remapped : entry.plain
+      // 包装样本与普通样本、改挂样本都互斥;普通样本只与改挂样本互斥。
+      const matches = source => source.get(fp)?.some(row => Math.abs(t - row.at) <= windowMs) === true
+      if (wrapped ? (matches(entry.plain) || matches(entry.remapped)) : matches(entry.remapped)) {
+        return null
+      }
+      book.set(fp, [...(book.get(fp) ?? []), { at: t, seen: clock }].slice(-maxEntries))
+      sessions.delete(key); sessions.set(key, entry)
+      pruneIfNeeded(clock)
+      while (sessions.size > 4096) sessions.delete(sessions.keys().next().value)
+      while ([...book.values()].reduce((sum, rows) => sum + rows.length, 0) > maxEntries) {
+        // 容量护栏:淘汰最旧条目(窗口语义只关心最近的转发对)。
+        let oldestFp = null
+        let oldestAt = Infinity
+        for (const [candidateFp, observations] of book) {
+          const at = observations[0].seen
+          if (at < oldestAt) { oldestAt = at; oldestFp = candidateFp }
+        }
+        if (oldestFp !== null) {
+```
+
+</details>
+
 #### 缺口
 
-- 未实测与其他启动诊断插件的重载顺序和已运行代理退出。
-  **影响**：不能以宿主 hook 释放证明相关代理状态已恢复。
-  **进一步探讨**：用测试子进程对照受支持和变更过的指纹，比较卸载前后新启动及存量进程。
+- 稳定调用标识与旧宿主可行性未实证。
+  **影响**：无法宣称可替换现有去重或覆盖所有代理。
+  **进一步探讨**：以固定样本对照二者误重、漏重、未捕获分类和排查时长。
 
 [返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)

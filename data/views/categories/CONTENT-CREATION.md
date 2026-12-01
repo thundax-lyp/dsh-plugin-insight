@@ -49,6 +49,7 @@
 | [dsh-media-studio](#plugin-1399694663-root) | 在 DSH 会话生成或发送图片与视频，并提供内联预览和后台推送。 | [Q03](../../plugins/1497105876--dsh-media-studio/INSIGHT.md#research-q03) 先用可披露素材和测试模型核对同步，再检查后台是否可追踪。 |
 | [dsh-mimotts](#plugin-1397477851-root) | 为 DSH 助手回复合成语音，提供内联播放器、语音历史和工作区 WAV 工具。 | [Q03](../../plugins/1497105876--dsh-mimotts/INSIGHT.md#research-q03) 先用可披露文本，核对音频、索引和失败再扩大使用。 |
 | [dsh-novel-forge 小说锻炉](#plugin-1366449702-root) | 为 DeepSeek Harness 提供中文长篇写作的细纲、设定账本、章节检查与版本管理。 | [Q04](../../plugins/huangziyuan-general--dsh-novel-forge/INSIGHT.md#research-q04) 从隔离项目的一章对照开始，能解释拒绝与版本结果后再考虑扩大。 |
+| [dsh-novel-writer](#plugin-1335850864-root) | 在 DeepSeek Harness 中整理小说设定与章节资料、追加草稿，并用风格量化和跨章检查辅助改稿。 | [Q03](../../plugins/siweina--dsh-novel-writer/INSIGHT.md#research-q03) 在小书稿副本观察资料和草稿，保持正文备份。 |
 | [dsh-oil-creator](#plugin-1339110580-root) | 为 DSH Desktop 提供本地内容工作台，组织选题脚本、录屏工程、字幕封面、视觉审查与发布状态。 | [Q03](../../plugins/oil-oil--dsh-oil-creator/INSIGHT.md#research-q03)复制小库仅核心片库/脚本/自有会话trial，先预览不批量整理。 |
 | [dsh-pet 素材制作工程](#plugin-1333652151-root) | 将自动绿幕或手工抠像片段对齐并编码为桌宠动画，另提供 Safari 兼容素材派生。 | [Q04](../../plugins/pc2005-cloud--dsh-pet/INSIGHT.md#research-q04) 用隔离样片做第一段，保存旧产物并记录工具和人工成本。 |
 | [dsh-plugin-translation](#plugin-1336663562-root) | 为模型翻译提供切段、术语抽取、规则质检、语体指引与工作区翻译/术语记忆。 | 建议单用户明确cwd、有词表备份的辅助试用；不自动放行高风险翻译，高分语义错、覆盖或路径不明时停写库。 |
@@ -687,6 +688,22 @@
 > **建议**：[Q05](../../plugins/huangziyuan-general--dsh-novel-forge/INSIGHT.md#research-q05) 为每次写章记录可回查提交状态，可能减少部分完成后盲目续跑。
 
 [查看完整分析](../../plugins/huangziyuan-general--dsh-novel-forge/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1335850864-root"></a>
+
+## [dsh-novel-writer](../../plugins/siweina--dsh-novel-writer/INSIGHT.md)
+
+[![GitHub ★ 33](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=33&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/siweina/dsh-novel-writer) [![npm 30d 8,366](https://img.shields.io/static/v1?label=npm+30d&message=8%2C366&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-novel-writer) [![最新发布 2026-11-29](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-29&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-novel-writer)
+
+> **用途**：需要续写长篇并手工复核跨章设定、草稿和改稿建议的作者。
+
+> **亮点**：[Q01](../../plugins/siweina--dsh-novel-writer/INSIGHT.md#research-q01) 将参考章节、开写清单和草稿确认带入同一任务。[Q02](../../plugins/siweina--dsh-novel-writer/INSIGHT.md#research-q02) 提供可复看的指标、参照及结构候选。
+
+> **思考**：[Q02](../../plugins/siweina--dsh-novel-writer/INSIGHT.md#research-q02) 测量和候选不能代理审美。[Q01](../../plugins/siweina--dsh-novel-writer/INSIGHT.md#research-q01) 模型实际提交和草稿账本仍需回读。[Q03](../../plugins/siweina--dsh-novel-writer/INSIGHT.md#research-q03) 回收不替代备份。
+
+> **建议**：[Q04](../../plugins/siweina--dsh-novel-writer/INSIGHT.md#research-q04) 把章节证据和作者选择纳入复测，检查是否减少重复查证又保留风格变化。
+
+[查看完整分析](../../plugins/siweina--dsh-novel-writer/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1339110580-root"></a>
 
@@ -1428,4 +1445,4 @@
 
 ## 更新时间
 
-2026-11-30
+2026-12-01
