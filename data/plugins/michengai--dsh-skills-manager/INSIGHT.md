@@ -2,17 +2,17 @@
 
 [返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)
 
-源码版本：[5d9db87](https://github.com/MichengAI/dsh-skills-manager/tree/5d9db87081504d2c6751d5617665a54fb80c4bd5)
+源码版本：[3c1ad13](https://github.com/MichengAI/dsh-skills-manager/tree/3c1ad1317ca542c76155ada085cadbc6d1708f2b)
 
 <!-- BEGIN META -->
-[![GitHub ★ 550](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=550&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/MichengAI/dsh-skills-manager) [![npm 30d 160,217](https://img.shields.io/static/v1?label=npm+30d&message=160%2C217&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@michengai/dsh-skills-manager) [![最新发布 2026-11-10](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-10&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@michengai/dsh-skills-manager)
+[![GitHub ★ 633](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=633&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/MichengAI/dsh-skills-manager) [![npm 30d 143,229](https://img.shields.io/static/v1?label=npm+30d&message=143%2C229&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@michengai/dsh-skills-manager) [![最新发布 2026-11-29](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-29&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@michengai/dsh-skills-manager)
 <!-- END META -->
 
-> **功能**：在 DeepSeek Harness 中集中发现、加载和管理本机及仓库技能，支持工作区和自定义预设。
+> **功能**：在 DeepSeek Harness 设置中查看并管理本机 Agent 技能、配置来源与作用范围，预览仓库技能的安装、更新和回退。
 
-> **亮点**：把自定义预设纳入宿主的技能候选与启停策略，保留官方预设只读。批量变更支持固定目标、差异预览和逐项来源记录。见 [Q02](#research-q02)、[Q03](#research-q03)。
+> **亮点**：[Q01](#research-q01) 同时连接实际预设与技能内容，[Q03](#research-q03) 为仓库更新增加内容签名与恢复信息，配置不同的宿主入口通过 [Q02](#research-q02) 接到同一管理模型。
 
-> **主要限制**：成功复制技能不保证来源记录已落盘或宿主已刷新。调用和写入还依赖当前宿主作用域及审批。见 [Q02](#research-q02)、[Q03](#research-q03)、[Q04](#research-q04)。
+> **主要限制**：[Q03](#research-q03) 写入、来源更新和回滚可能在不同步骤失败。[Q01](#research-q01) 最终可见性仍由宿主 provider 决定，[Q02](#research-q02) 反代回退应按真实部署核实。
 
 **本文目录**
 
@@ -26,11 +26,11 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 集中面板怎样接到宿主实际的技能发现？](#detail-section-11)
-  - [Q02 · 如何区分内置预设与自定义预设的调用及写入？](#detail-section-12)
-  - [Q03 · 仓库批量变更怎样在文件与记录之间保留结果？](#detail-section-13)
-  - [Q04 · 面板 API、工具审批和插件更新由谁控制？](#detail-section-14)
-  - [Q05 · 何时值得试用，怎样判断新增核对是否有效？](#detail-section-15)
+  - [Q01 · 一个维护多个预设的用户如何避免把同名技能当作同一个实际调用？](#detail-section-11)
+  - [Q02 · 轻量宿主回退和反代前缀如何改变管理接口的采用条件？](#detail-section-12)
+  - [Q03 · 批量更新出错后，如何判定复制、来源记录和实际恢复？](#detail-section-13)
+  - [Q04 · 怎样以一次可撤回的更新验收宿主版本、审批与管理成本？](#detail-section-14)
+  - [Q05 · 能否把更新预览、来源记录和实际 Agent 可见性组成可验证验收？](#detail-section-15)
 
 <a id="detail-section-1"></a>
 
@@ -40,9 +40,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：在多个 DSH 项目与预设维护技能的用户，可在设置中核对来源、调用范围和安装记录。见 [Q01](#research-q01)。
+> **用途**：需要为多个项目和 Agent 预设维护可追溯技能的开发者。
 
-宿主原生发现可直接调用，手工 Git 和目录备份可管理版本。插件把多来源、实际作用域和变更回执连在同一流程。
+手工维护技能目录与来源也可完成更新；宿主最终可见性、同名优先级与来源追溯需要用户自己逐项核对。
 
 <a id="detail-section-3"></a>
 
@@ -52,68 +52,63 @@
 
 | 能力 | 主要用途 | 使用条件与边界 |
 | --- | --- | --- |
-| 多来源与预设浏览 | 查看本机技能和实际目标 | 内置及相对路径预设只读 |
-| Agent 候选控制 | 按工作区和预设限制实际调用 | 取决于宿主提供的作用域和刷新 |
-| 批量仓库变更 | 检查、更新、回退和卸载多个技能 | 逐项执行，失败后核文件和来源状态 |
-| 创建本机技能 | 将明确的复用需求写成文件 | 受宿主工具审批和目录约束 |
+| Agent 预设过滤 | 查看给定 Agent 的候选技能 | 依宿主生效参数及优先级 |
+| 仓库预览和换入 | 比较并更新已有来源 | 同一摘要且签名匹配，备份需保留 |
+| 管理界面 | 设置启停和来源 | 固定 Web 依赖，轻量回退仅受限适用 |
+| 创建技能 | 用授权工具写本机技能 | 受宿主审批和文件范围限制 |
 
-#### 启动与依赖
-
-| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
+| 依赖或条件 | 是否必需 | 用途 | 缺失时 |
 | --- | --- | --- | --- |
-| 兼容 Node、DSH、Skill 与连接服务 | 插件入口需要 | 注册 provider 和设置变更 | 缺少连接时不挂 API |
-| 已登记工作区或安全的自定义预设目录 | 对应范围写入需要 | 明确文件落点 | 重叠或不安全路径拒绝写入 |
-| 可访问仓库、Git 和本机磁盘 | 仓库安装及更新需要 | 获取与核对文件 | 网络、冲突或内容变化时核错误 |
-| 人工审阅技能内容 | 采用需要 | 评估指令及副作用 | 未核实内容暂不加载 |
+| 兼容的 DSH 技能及 Web 服务 | 是 | provider 和设置 | 核对分版本通道或退回手工 |
+| 已登记且可写的对应目录 | 对写入必需 | 固定改动目的地 | 保留只读或取消变更 |
+| 可访问仓库及文件系统 | 仓库更新必需 | 验归档、留备份 | 停止批量任务并检查已有结果 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
 | --- | --- | --- |
-| 准备 | 用户建隔离预设或项目，选一份已审阅技能 | 来源、目标和调用范围可辨认 |
-| 导入 | 在面板选明确目标并保存 | 核目录及来源记录 |
-| 验证 | 查看技能详情并从目标 Agent 核调用 | 手动及模型策略符合预期 |
-| 更新 | 阅读差异后确认一次替换及回退 | 文件变化或恢复失败则停止写入，保留备份 |
+| 准备 | 用户在隔离预设审阅技能和来源 | 目标与权限明确 |
+| 更新 | 管理员逐项检查预览及本地改动 | 应答与文件可互核 |
+| 验收 | 目标 Agent 查候选与正文 | 未生效或范围不清则停用 |
+| 退出 | 用户回滚并查实际内容 | 未能恢复时保留备份 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
 | --- | --- | --- | --- |
-| 首次使用 | 宿主、网络和测试目录 | 核来源及预设范围 | 初始化耗时未知 |
-| 持续使用 | Git 缓存及备份 | 审阅指令、差异及实际调用 | 使用技能产生的工具及模型开支另计 |
-| 失败恢复 | 保留原文件及回收站 | 核来源状态、恢复目标和 provider | 跨进程与断电恢复未验证 |
+| 首次 | 缓存和磁盘占用未知 | 找项目和审阅来源 | 实际耗时未测 |
+| 持续 | 仓库读取和备份规模未知 | 对照差异与实际作用域 | 依技能数量变化 |
+| 恢复 | 备份留存 | 核对来源、文件和缓存 | 异常写入恢复未执行 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
 | --- | --- | --- |
-| 多来源调用 | 预设作用域、同名与启停覆盖 | 真实宿主缓存和更新时序 |
-| 批量变更 | 意图先落盘，逐项处理文件及记录 | 多进程和异常写入结果 |
-| 更新回退 | 预览摘要及本地文件复核 | 真实用户时间与恢复率 |
+| 预设和界面 | 宿主 provider 作用域内读取 | 宿主兼容和同名时序 |
+| 更新可追溯 | 差异摘要、版本和目标复核 | 节时及跨进程成功率 |
+| 恢复 | 文件和记录失败分支、备份 | 真实中断与回退结果 |
 
-以一次在目标 Agent 生效且完成回退的技能更新为单位，对照手工目录管理。
-
-> **思考**：成功复制技能不保证来源记录已落盘或宿主已刷新。调用和写入还依赖当前宿主作用域及审批。见 [Q02](#research-q02)、[Q03](#research-q03)、[Q04](#research-q04)。
+> **思考**：[Q03](#research-q03) 写入、来源更新和回滚可能在不同步骤失败。[Q01](#research-q01) 最终可见性仍由宿主 provider 决定，[Q02](#research-q02) 反代回退应按真实部署核实。
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：把自定义预设纳入宿主的技能候选与启停策略，保留官方预设只读。批量变更支持固定目标、差异预览和逐项来源记录。见 [Q02](#research-q02)、[Q03](#research-q03)。
+> **亮点**：[Q01](#research-q01) 同时连接实际预设与技能内容，[Q03](#research-q03) 为仓库更新增加内容签名与恢复信息，配置不同的宿主入口通过 [Q02](#research-q02) 接到同一管理模型。
 
-全局及 Agent 作用域均挂 provider，使用候选覆盖处理同名。批量请求逐项保留结果，失败并不消除先前成功项。更新前核文件哈希及目标。
+仓库更新以内容签名绑定预览，换入前再检查，失败走尽力恢复。官方通道到位时回退让位，二者适用范围不同。
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-成功复制技能不保证来源记录已落盘或宿主已刷新。调用和写入还依赖当前宿主作用域及审批。见 [Q02](#research-q02)、[Q03](#research-q03)、[Q04](#research-q04)。
+[Q03](#research-q03) 写入、来源更新和回滚可能在不同步骤失败。[Q01](#research-q01) 最终可见性仍由宿主 provider 决定，[Q02](#research-q02) 反代回退应按真实部署核实。
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-先在隔离预设试一份已审阅的技能，核来源、版本和调用范围。状态与文件不符时停止写入，从本机备份恢复并回到手工管理。见 [Q05](#research-q05)。
+[Q04](#research-q04) 先更新临时预设的一份已审阅技能，核对内容和 Agent 可见状态。[Q03](#research-q03) 出现冲突时保留备份，停止批量写入。
 
 <a id="detail-section-7"></a>
 
@@ -121,18 +116,18 @@
 
 **核查状态**：已检查源码。
 
-源码支持预设发现、Agent 候选、路径校验和批量来源记录。宿主刷新与真实恢复未复现，逐项验收清单为待验证方案。
+固定源码支持多作用域管理、预览及回退，并为轻量宿主提供受限回退。客户端和真实宿主没有执行。验收记录属于待验证设计。
 
-- 已检查：作者 README、包清单、源码路径 README.md、package.json、cordis.patch.yml、lib/index.js、src/client.ts、src/index.ts、CHANGELOG.zh-CN.md、src/preset-skills.ts、src/core.ts、src/repositories.ts、src/repository-updates.ts、README.zh-CN.md 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 cordis.patch.yml、scripts/build.mjs、src/index.ts、src/client.ts、src/core.ts、src/api-base.ts、src/repository-updates.ts、src/repositories.ts、package.json、CHANGELOG.zh-CN.md 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：检查实际 DSH 接线、预设和候选、仓库批量操作及宿主审批边界。未执行插件、技能、网络请求或真实宿主。未审计全部目录后端、代理或跨进程竞态。
-- 下一步：在固定版本的隔离 DSH 用两份同名测试技能检查范围切换和普通会话批准，再测试两项批量更新中的单项写入失败。
+- 边界：固定源码核对加载、预设、代表性仓库更新、恢复、管理接口和审批。未执行代码、测试、真实宿主或第三方目录。
+- 下一步：使用同名但正文不同的两份测试技能，同一版本与三个更新结果对照；记录精确候选、文件摘要、来源提交及真实恢复。
 
 **分析版本**
 
 - **仓库**：[MichengAI/dsh-skills-manager](https://github.com/MichengAI/dsh-skills-manager)
-- **版本号**：1.4.3（[固定提交 5d9db87](https://github.com/MichengAI/dsh-skills-manager/tree/5d9db87081504d2c6751d5617665a54fb80c4bd5)）
-- **版本日期**：2026-11-12（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：1.5.6（[固定提交 3c1ad13](https://github.com/MichengAI/dsh-skills-manager/tree/3c1ad1317ca542c76155ada085cadbc6d1708f2b)）
+- **版本日期**：2026-11-29（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -140,9 +135,9 @@
 
 <a id="innovation"></a>
 
-可把来源、文件差异、目标预设及宿主可见状态组成逐项核对清单，验证是否能减少选错目录或误调用。若仍有误操作或审核负担持续高于人工，则缩小自动化范围。见 [Q05](#research-q05)。
+[Q05](#research-q05) 将预览摘要、文件提交、恢复收据和目标 Agent 读取合并为验收记录，通过同名、故障和恢复负对照判断是否有增量。
 
-在固定版本的隔离 DSH 用两份同名测试技能检查范围切换和普通会话批准，再测试两项批量更新中的单项写入失败。
+使用同名但正文不同的两份测试技能，同一版本与三个更新结果对照；记录精确候选、文件摘要、来源提交及真实恢复。
 
 <a id="detail-section-9"></a>
 
@@ -155,11 +150,11 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 11 | 2784 | — | — | 37669 |
-| .js | source | 13 | 7834 | 7811 | 102 | — |
-| .mjs | source | 9 | 952 | 894 | 24 | — |
-| .ts | source | 25 | 13463 | 12357 | 633 | — |
-| .mjs | test | 52 | 17363 | 16013 | 590 | — |
+| .md | source | 11 | 3064 | — | — | 42566 |
+| .js | source | 14 | 8576 | 8550 | 119 | — |
+| .mjs | source | 9 | 995 | 937 | 29 | — |
+| .ts | source | 26 | 14587 | 13336 | 722 | — |
+| .mjs | test | 59 | 19698 | 18009 | 713 | — |
 | .mjs | example | 2 | 141 | 137 | 2 | — |
 | .ts | test | 2 | 89 | 76 | 9 | — |
 
@@ -167,276 +162,38 @@
 
 **活跃度**
 
-[![Issue 未关闭 2](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=2&color=737b86&logo=github)](https://github.com/MichengAI/dsh-skills-manager/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 43](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=43&color=737b86&logo=github)](https://github.com/MichengAI/dsh-skills-manager/issues?q=is%3Aissue+created%3A2026-10-14T02%3A05%3A03.217Z..2026-11-13T02%3A05%3A03.217Z) [![近30天关闭 44](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=44&color=737b86&logo=github)](https://github.com/MichengAI/dsh-skills-manager/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-10-14T02%3A05%3A03.217Z..2026-11-13T02%3A05%3A03.217Z)
+[![Issue 未关闭 1](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=1&color=737b86&logo=github)](https://github.com/MichengAI/dsh-skills-manager/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 23](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=23&color=737b86&logo=github)](https://github.com/MichengAI/dsh-skills-manager/issues?q=is%3Aissue+created%3A2026-11-01T04%3A48%3A20.777Z..2026-12-01T04%3A48%3A20.777Z) [![近30天关闭 23](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=23&color=737b86&logo=github)](https://github.com/MichengAI/dsh-skills-manager/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-01T04%3A48%3A20.777Z..2026-12-01T04%3A48%3A20.777Z)
 
 
 
-统计日期：2026-11-13。
+统计日期：2026-12-01。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：在 DSH 管理多来源技能时，用户能否按实际工作区与预设限制调用和写入，并从批量变更中核对逐项结果？
+**插件研究总目标**：为维护多个 DSH 项目技能的人核对宿主生效、来源可追溯、更新恢复及新版部署前提。
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 集中面板怎样接到宿主实际的技能发现？
+### Q01 · 一个维护多个预设的用户如何避免把同名技能当作同一个实际调用？
 
-**研究主题**：场景与需求、依赖、兼容与流程、功能与机制
-
-#### 完整回答
-
-适合已有 DSH、多个本机技能目录或登记项目的维护者。手工管理可直接查看文件，但需要逐个查来源、同名和改动。此插件用一个设置入口看目录和文件，宿主端同时注册全局 provider 和 Agent 自身作用域的 provider。其状态接口刷新预设后附加仓库来源与来源信息，附加失败时返回诊断。设置列表看得到的条目还需进入对应 Agent 的 provider 候选，才能判断实际调用。包声明 Node 22.19 或 24 起以及 DSH 0.2.x 对应范围，作者宣称核过 0.2.2-rc.2，当前研究只核源码接线。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[package.json:45-57](https://github.com/MichengAI/dsh-skills-manager/blob/5d9db87081504d2c6751d5617665a54fb80c4bd5/package.json#L45-L57)
-
-声明补丁和 Web 依赖。
-
-<details>
-<summary>查看原文（13行）</summary>
-
-```text
-  "dsh": {
-    "manifestVersion": 1,
-    "bundle": {
-      "patch": "./cordis.patch.yml"
-    },
-    "client": {
-      "inject": [
-        "@deepseek-ai/dsh-client-ui-slots",
-        "@deepseek-ai/dsh-client-locale",
-        "@deepseek-ai/dsh-client-ui-primitives"
-      ],
-      "platform": "web"
-    }
-```
-
-</details>
-
-**依据 2 · 源码核查**：[package.json:106-109](https://github.com/MichengAI/dsh-skills-manager/blob/5d9db87081504d2c6751d5617665a54fb80c4bd5/package.json#L106-L109)
-
-版本范围。
-
-```text
-  "engines": {
-    "node": "^22.19.0 || >=24.0.0",
-    "dsh": ">=0.2.0-rc.1 <0.3.0-0"
-  },
-```
-
-**依据 3 · 源码核查**：[lib/index.js:289-320](https://github.com/MichengAI/dsh-skills-manager/blob/5d9db87081504d2c6751d5617665a54fb80c4bd5/lib/index.js#L289-L320)
-
-实际注册两层 provider 并创建仓库服务。
-
-<details>
-<summary>查看原文（32行）</summary>
-
-```text
-function apply(ctx, config) {
-  const log = makeLog();
-  const repositories = createRepositoryManager({
-    log,
-    maxRepositoryBytes: config?.maxRepositoryBytes,
-    maxTransientBytes: config?.maxTransientBytes,
-    gitTimeoutMs: config?.gitTimeoutMs,
-    registeredWorkspaces: () => registeredWorkspacePaths(ctx),
-    getPresetRoots: () => getPresetRootsCached(ctx)
-  });
-  const findUserRoot = (key) => userRoots().find((root) => root.key === key);
-  const providerInvalidators = /* @__PURE__ */ new Set();
-  const invalidateSkills = () => {
-    invalidatePresetRootsCache(ctx);
-    for (const invalidate of providerInvalidators) invalidate();
-  };
-  const afterWrite = () => notifyChatCatalog(ctx, invalidateSkills);
-  if (typeof ctx.on === "function") {
-    ctx.effect(() => ctx.on("agent-preset/selected", () => invalidatePresetRootsCache(ctx)), "skills-manager preset cache invalidation");
-  }
-  let mutationQueue = Promise.resolve();
-  const enqueueMutation = (task) => {
-    const queued = mutationQueue.then(task, task);
-    mutationQueue = queued.catch(() => void 0);
-    return queued;
-  };
-  ctx.effect(() => ctx.skills.registerProvider((control) => externalSkillProvider(control, providerInvalidators)), "skills-manager global external skills provider");
-  ctx.effect(() => registerAgentSkillProviders(ctx, providerInvalidators), "skills-manager agent-scoped external skills providers");
-  if (ctx.tools && typeof ctx.tools.register === "function") {
-    ctx.effect(() => ctx.tools.register({
-      name: "create_skill",
-      description: "Create a new local DSH skill in DSH_HOME/skills. Use only when the user explicitly asks to create or save a reusable skill.",
-```
-
-</details>
-
-**依据 4 · 源码核查**：[src/client.ts:1685-1694](https://github.com/MichengAI/dsh-skills-manager/blob/5d9db87081504d2c6751d5617665a54fb80c4bd5/src/client.ts#L1685-L1694)
-
-设置页真实注册与异常处理。
-
-<details>
-<summary>查看原文（10行）</summary>
-
-```text
-      const mountSettingsSection = () => {
-        if (!settingsSectionSupported || offSettingsSection) return;
-        if (sidebarController && !sidebarController.isSettingsSectionEnabled()) return;
-        try {
-          const unreg = ctx.slots.register({ name: "settings.section", id: "skills-manager", order: 25, label: function () { return ctx.locale.bind(NS)("title"); }, icon: "skill", locale: NS }, SkillManagerSection);
-          offSettingsSection = typeof unreg === "function" ? (unreg as () => void) : () => {};
-        } catch (reason) {
-          console.warn("skills-manager: register settings.section failed:", reason);
-          offSettingsSection = null;
-        }
-```
-
-</details>
-
-**依据 5 · 源码核查**：[src/index.ts:495-509](https://github.com/MichengAI/dsh-skills-manager/blob/5d9db87081504d2c6751d5617665a54fb80c4bd5/src/index.ts#L495-L509)
-
-读取面板状态、附加来源及诊断。
-
-<details>
-<summary>查看原文（15行）</summary>
-
-```text
-  const attachSources = async <T extends { roots: RootView[]; warnings: Diagnostic[] }>(snapshot: T) => {
-    try {
-      const sources = await repositories.sources();
-      for (const root of snapshot.roots) {
-        const realRoot = await realpath(root.path).catch(() => root.path);
-        for (const skill of root.skills || []) skill.installSource = sources[installationSourceKey(realRoot, skill.name)] ?? null;
-      }
-    } catch (caught) { const error = caught as CodedError; snapshot.warnings.push({ code: "error.repo.state", error: error.message }); }
-    try { await attachProvenance(snapshot); }
-    catch (caught) { const error = caught as CodedError; snapshot.warnings.push({ code: "error.repo.state", error: error.message }); }
-    return snapshot;
-  };
-  const stateWithSources = async (req: Request) => {
-    const presetRoots = await getPresetRootsCached(ctx, true);
-    return attachSources(await state({ ...projectOptions(req.headers.get("x-dsh-skills-session")), presetRoots }));
-```
-
-</details>
-
-**依据 6 · 作者声明**：[CHANGELOG.zh-CN.md:3-8](https://github.com/MichengAI/dsh-skills-manager/blob/5d9db87081504d2c6751d5617665a54fb80c4bd5/CHANGELOG.zh-CN.md#L3-L8)
-
-作者兼容核验声明。
-
-```text
-## [1.4.3] - 2026-11-12
-
-### 兼容性与维护优化
-
-- 完成 DeepSeek Harness `0.2.2-rc.2` 全量兼容验证，支持范围涵盖 `0.2.0-rc.1` 至 `0.2.2-rc.2` 全部 RC 宿主。
-- 对齐开发依赖至官方 `0.2.2-rc.2`、Cordis `4.1.0` 与 Schemastery `3.19.0`，并同步更新多语言说明文档中的版本徽章与兼容验证列表。
-```
-
-#### 缺口
-
-- 目标宿主下刷新、重启和 provider 重新选择效果未知。
-  **影响**：不能仅凭设置列表判断已能调用。
-  **进一步探讨**：以同一技能核面板、手动调用与模型候选，改变配置后重复。
-
-<a id="research-q02"></a>
-
-<a id="detail-section-12"></a>
-
-### Q02 · 如何区分内置预设与自定义预设的调用及写入？
-
-**研究主题**：功能与机制、贡献与相对优势、缺陷与关键质疑
+**研究主题**：场景与需求、功能与机制、贡献与相对优势
 
 #### 完整回答
 
-发现过程尝试宿主当前的预设注册表及随包目录。现有目录中，绝对路径且非官方来源的自定义预设可写可启停，内置和相对路径只读浏览。Agent 侧根据宿主查询到的实际合成预设 ID 只引入可开关的对应根。全局、项目和活动预设的同名候选先选优先项，必要时发布较高优先级的策略候选以阻止关闭后回落到宿主原生副本。模型与手动调用分别受文档声明和来源及技能启停约束。禁用模型调用可保留手动入口。读正文前重新确认候选根、真实文件和目录标识，随后保留候选原有的调用策略。要改变调用策略应触发刷新，不能仅替换文件并假设已取得最新候选。
-
-对自定义预设写入还要检查与全局目录是否重叠并核祖先路径；项目目录同样拒绝重叠及指向项目外的路径。该机制增量是把外部目录管理和实际 Agent 选择接起来。作用域依赖宿主提供合成预设，跨进程文件变化和内容信任仍需人工确认。
+管理多个项目技能的开发者需要知道宿主在当前 Agent 选择哪份技能，而手工查看目录只能看到文件存在。管理器在全局及活跃 Agent 注册 provider，列表与正文读取都依实际预设 scope 计算，并尝试在 Agent 层覆盖共享技能的禁用策略。浏览器设置页可查看技能。固定版本的 frontmatter 对顶层分隔符和缩进分隔文本区分处理，避免用多行描述遮断后续字段；这是宽松解析的特定改进，未证明可处理全部 YAML。相对手工目录，按实际宿主作用域解释候选有价值，但合格结果仍要在目标 Agent 核查正文和禁用后不可调用。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/preset-skills.ts:313-347](https://github.com/MichengAI/dsh-skills-manager/blob/5d9db87081504d2c6751d5617665a54fb80c4bd5/src/preset-skills.ts#L313-L347)
+**依据 1 · 源码核查**：[src/index.ts:331-367](https://github.com/MichengAI/dsh-skills-manager/blob/3c1ad1317ca542c76155ada085cadbc6d1708f2b/src/index.ts#L331-L367)
 
-发现与可写开关按预设来源及绝对路径区分。
-
-<details>
-<summary>查看原文（35行）</summary>
-
-```text
-    for (let i = 0; i < declaredDirs.length; i++) {
-      let dir = declaredDirs[i];
-      if (dir === "@deepseek-ai/dsh-agent-preset/skills" && cordisBundledSkillsDir) {
-        dir = cordisBundledSkillsDir;
-      }
-      // 依据宿主 @deepseek-ai/dsh-skill-filesystem/lib/index.js:78：
-      // 宿主直接以 resolve(root) 解析 customSkillDirs（相对路径随进程 cwd，且不展开 ~）。
-      // 为保证发现位置与宿主实际加载目录完全一致，这里对齐使用 resolve(trimmedDir)；
-      // 同时为防止相对路径或 ~ 写法因启动目录变化而误写入错位位置，仅对绝对路径且非宿主安装包内的自定义预设开放可写。
-      const trimmedDir = dir.trim();
-      const resolved = resolve(trimmedDir);
-      if (seenPaths.has(resolved)) continue;
-      if (!(await isExistingDir(resolved))) continue;
-      seenPaths.add(resolved);
-
-      const isBuiltin = presetBuiltin || isHostBuiltinLocation(resolved) || (Boolean(cordisBundledSkillsDir) && resolved === cordisBundledSkillsDir);
-      const rootKey = declaredDirs.length === 1 ? `preset-${preset.id}` : `preset-${preset.id}-${i + 1}`;
-      const presetName = preset.name || BUILTIN_PRESET_NAMES[preset.id] || preset.id;
-      const suffix = declaredDirs.length === 1 ? "" : ` (${i + 1})`;
-      const label = `预设: ${presetName}${suffix}`;
-
-      const mutable = !isBuiltin && isAbsolute(trimmedDir);
-      roots.push({
-        key: rootKey,
-        path: resolved,
-        label,
-        rank: 10000 + roots.length * 10,
-        mutable,
-        native: isBuiltin,
-        // 自定义绝对路径预设依托 agent-scoped provider 实现真开关拦截；内置、宿主包内目录或相对路径预设保持只读不可开关。
-        toggleable: mutable,
-        kind: "preset",
-        group: `${presetName}${suffix}`,
-        presetId: preset.id,
-        localeKey: `preset.${preset.id}`,
-```
-
-</details>
-
-**依据 2 · 源码核查**：[src/index.ts:260-274](https://github.com/MichengAI/dsh-skills-manager/blob/5d9db87081504d2c6751d5617665a54fb80c4bd5/src/index.ts#L260-L274)
-
-只取宿主当前可开关的实际预设。
+列表和正文共用预设作用域，按活跃 Agent 注册覆盖层。
 
 <details>
-<summary>查看原文（15行）</summary>
-
-```text
-async function resolveAgentPresetScope(
-  hostCtx?: HostContext,
-  agentCtx?: unknown,
-  options: ScopeOptions = {},
-): Promise<ScopeOptions> {
-  if (!hostCtx || !agentCtx) return options;
-  const getService = typeof hostCtx.get === "function" ? (hostCtx.get as (name: string) => unknown).bind(hostCtx) : undefined;
-  const agentPresets = getService?.("agentPresets") as { composedPreset?: (ctx: unknown) => unknown } | undefined;
-  const activePresetId = typeof agentPresets?.composedPreset === "function"
-    ? agentPresets.composedPreset(agentCtx)
-    : undefined;
-  if (typeof activePresetId !== "string" || !activePresetId.trim()) return options;
-  const allPresets = await getPresetRootsCached(hostCtx);
-  const matchingPresets = allPresets.filter((root) => root.presetId === activePresetId && root.toggleable);
-  return matchingPresets.length > 0 ? { ...options, presetRoots: matchingPresets } : options;
-```
-
-</details>
-
-**依据 3 · 源码核查**：[src/index.ts:277-320](https://github.com/MichengAI/dsh-skills-manager/blob/5d9db87081504d2c6751d5617665a54fb80c4bd5/src/index.ts#L277-L320)
-
-在 Agent 自身范围安装列候选和读正文逻辑。
-
-<details>
-<summary>查看原文（44行）</summary>
+<summary>查看原文（37行）</summary>
 
 ```text
 function externalSkillProvider(
@@ -476,389 +233,316 @@ function registerAgentSkillProviders(ctx: HostContext, invalidators: Set<() => v
     if (!skills || typeof skills.registerProvider !== "function") return;
     const dispose = skills.registerProvider((control) => externalSkillProvider(control, invalidators, ctx, agentCtx));
     registrations.set(agent.id, dispose);
-  };
-
-  const uninstall = (agent: Agent) => {
-    if (!agent) return;
-    const dispose = registrations.get(agent.id);
-    registrations.delete(agent.id);
-    if (typeof dispose === "function") dispose();
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[src/core.ts:4135-4179](https://github.com/MichengAI/dsh-skills-manager/blob/5d9db87081504d2c6751d5617665a54fb80c4bd5/src/core.ts#L4135-L4179)
+**依据 2 · 源码核查**：[src/index.ts:497-505](https://github.com/MichengAI/dsh-skills-manager/blob/3c1ad1317ca542c76155ada085cadbc6d1708f2b/src/index.ts#L497-L505)
 
-活动预设、同名组与调用策略覆盖。
-
-<details>
-<summary>查看原文（45行）</summary>
+全局和 Agent 生命周期都装载 provider。
 
 ```text
-  const activePresets = policyResult.writable === false
-    ? []
-    : (options.presetRoots || []).filter((root) => root.kind === "preset" && root.toggleable);
-  if (activePresets.length > 0) {
-    const presetScans = await scanDeduplicatedRoots(activePresets);
-    for (const root of activePresets) {
-      const scanned = presetScans.get(root.key);
-      if (!scanned) continue;
-      for (const entry of scanned.entries) {
-        items.push({ root, entry, policy: effectiveSkillPolicy(policyResult, root, entry) });
+  let mutationQueue: Promise<unknown> = Promise.resolve();
+  const enqueueMutation: Serialize = (task) => {
+    const queued = mutationQueue.then(task, task);
+    mutationQueue = queued.catch(() => undefined);
+    return queued;
+  };
+  ctx.effect(() => ctx.skills.registerProvider((control) => externalSkillProvider(control, providerInvalidators)), "skills-manager global external skills provider");
+  ctx.effect(() => registerAgentSkillProviders(ctx, providerInvalidators), "skills-manager agent-scoped external skills providers");
+
+```
+
+**依据 3 · 源码核查**：[src/client.ts:1768-1776](https://github.com/MichengAI/dsh-skills-manager/blob/3c1ad1317ca542c76155ada085cadbc6d1708f2b/src/client.ts#L1768-L1776)
+
+设置 section 交给宿主槽位。
+
+```text
+
+      const mountSettingsSection = () => {
+        if (!settingsSectionSupported || offSettingsSection) return;
+        if (sidebarController && !sidebarController.isSettingsSectionEnabled()) return;
+        try {
+          const unreg = ctx.slots.register({ name: "settings.section", id: "skills-manager", order: 25, label: function () { return ctx.locale.bind(NS)("title"); }, icon: "skill", locale: NS }, SkillManagerSection);
+          offSettingsSection = typeof unreg === "function" ? (unreg as () => void) : () => {};
+        } catch (reason) {
+          console.warn("skills-manager: register settings.section failed:", reason);
+```
+
+**依据 4 · 源码核查**：[src/core.ts:1799-1835](https://github.com/MichengAI/dsh-skills-manager/blob/3c1ad1317ca542c76155ada085cadbc6d1708f2b/src/core.ts#L1799-L1835)
+
+保留缩进分隔符作为描述正文。
+
+<details>
+<summary>查看原文（37行）</summary>
+
+```text
+export function parseSkillDoc(text: string): ParsedSkill {
+  const src = stripBom(String(text));
+  const lines = src.split(/\r?\n/);
+  const map: Record<string, string> = Object.create(null);
+  const fields = [];
+  let body = src;
+  let hasFrontmatter = false;
+  if (lines.length > 0 && lines[0].trim() === "---") {
+    let end = -1;
+    for (let i = 1; i < lines.length; i++) {
+      // 缩进的 --- 可以是 YAML 块标量内容。
+      if (/^---[ \t]*$/.test(lines[i])) {
+        end = i;
+        break;
       }
     }
-  }
-  for (const group of groupLoadableSkillsByName(items).values()) {
-    const { root, entry, policy } = selectSkillWinner(group);
-    // 关闭的外部来源不覆盖其他插件；原生副本、预设原生来源、分发链接及显式单技能禁用仍需阻断。
-    const hasNativeCopy = group.some(({ root, entry }) => root.native || root.kind === "preset" ||
-      entry.policyAliases?.some((alias) => user.some((item) => item.key === alias.rootKey && item.native)));
-    const hasExplicitDisable = group.some((item) => item.policy.override === false);
-    if (!hasNativeCopy && !hasExplicitDisable && !policy.sourceEnabled) continue;
-    const project = root.scope === "project";
-    // Shared Agent 继续由 manager 提供递归发现与链接副本，不因开放文件管理而丢失调用候选。
-    const policyOnly = root.mutable && root.key !== "agents";
-    // 回退副本也必须覆盖组内更高优先级的原生条目，防止宿主重新选中已停用副本。
-    const overlayRank = group.length > 1
-      ? Math.min(...group.map((item) => Math.min(item.root.rank, item.entry.providerRank ?? item.root.rank))) - 1
-      : undefined;
-    // 原生根与预设根由宿主自己的 provider 提供；来源停用或单技能停用必须发布覆盖层，否则停用不生效。
-    const needsOverlay =
-      !policyOnly ||
-      group.length > 1 ||
-      policy.override !== undefined ||
-      !entry.invocationPolicyValid ||
-      policyResult.writable === false ||
-      !policy.sourceEnabled;
-    if (!needsOverlay) continue;
-    const candidateName = canonicalSkillName({ root, entry, policy });
-    if (!KEBAB_RE.test(candidateName)) continue;
-    candidates.push({
-      name: candidateName,
-      description: entry.description,
-      invocation: {
-        modelInvocable: policy.modelInvocable,
-        userInvocable: policy.userInvocable,
-      },
-```
-
-</details>
-
-**依据 5 · 源码核查**：[src/core.ts:1895-1906](https://github.com/MichengAI/dsh-skills-manager/blob/5d9db87081504d2c6751d5617665a54fb80c4bd5/src/core.ts#L1895-L1906)
-
-Frontmatter 两种调用声明。
-
-<details>
-<summary>查看原文（12行）</summary>
-
-```text
-function entryOf(name: string, kind: string, docPath: string, doc: Pick<ParsedSkill, "map" | "hasFrontmatter">) {
-  const declaredName = doc.map.name !== undefined ? unquote(doc.map.name) : "";
-  const description =
-    doc.map.description !== undefined ? unquote(doc.map.description) : "";
-  const modelValue = parseBoolValue(doc.map["disable-model-invocation"]);
-  const userValue = parseBoolValue(doc.map["user-invocable"]);
-  const modelDisabled = modelValue === true;
-  const userDisabled = userValue === false;
-  const invocationPolicyValid =
-    (doc.map["disable-model-invocation"] === undefined ||
-      modelValue !== undefined) &&
-    (doc.map["user-invocable"] === undefined || userValue !== undefined);
-```
-
-</details>
-
-**依据 6 · 源码核查**：[src/core.ts:2443-2459](https://github.com/MichengAI/dsh-skills-manager/blob/5d9db87081504d2c6751d5617665a54fb80c4bd5/src/core.ts#L2443-L2459)
-
-总开关与有效调用方式。
-
-<details>
-<summary>查看原文（17行）</summary>
-
-```text
-  if ((!isReadonlyPreset && policyResult.writable === false) || !sourceEnabled || override === false) {
-    return {
-      override,
-      sourceEnabled,
-      modelInvocable: false,
-      userInvocable: false,
-      enabled: false,
-    };
-  }
-  const modelInvocable = entry.invocationPolicyValid ? entry.modelInvocable : true;
-  const userInvocable = entry.invocationPolicyValid ? entry.userInvocable : true;
-  return {
-    override,
-    sourceEnabled,
-    modelInvocable,
-    userInvocable,
-    enabled: true,
-```
-
-</details>
-
-**依据 7 · 源码核查**：[src/core.ts:4240-4273](https://github.com/MichengAI/dsh-skills-manager/blob/5d9db87081504d2c6751d5617665a54fb80c4bd5/src/core.ts#L4240-L4273)
-
-读正文前核真实路径，保留候选调用策略。
-
-<details>
-<summary>查看原文（34行）</summary>
-
-```text
-  if (!root && options.presetRoots) {
-    root = options.presetRoots.find((item) => item.key === locator.rootKey);
-  }
-  if (!root) return undefined;
-  try {
-    const entry = await resolveEntry(root, String(locator.entryName || ""));
-    if (!entry || resolve(entry.docPath) !== resolve(locator.path))
-      return undefined;
-    if (
-      pathIdentity(entry.realEntryPath) !== pathIdentity(locator.realEntryPath)
-    )
-      return undefined;
-    if (pathIdentity(entry.realDocPath) !== pathIdentity(locator.realDocPath))
-      return undefined;
-    const doc = parseSkillDoc(
-      await fs.readFile(entry.realDocPath || entry.docPath, "utf8"),
-    );
-    const summary = entryOf(locator.entryName, entry.kind, entry.docPath, doc);
-    if (!summary.loadable) return undefined;
-    const invocationName = KEBAB_RE.test(summary.declaredName) ? summary.declaredName : toKebab(summary.declaredName);
-    if (invocationName !== candidate.name && summary.declaredName !== candidate.name) return undefined;
-    return {
-      name: candidate.name,
-      description: candidate.description,
-      invocation: candidate.invocation,
-      provider: candidate.provider,
-      source: candidate.source,
-      resourceBase: candidate.resourceBase,
-      path: candidate.path,
-      metadata: candidate.metadata,
-      content: doc.body.trim(),
-    };
-  } catch {
-    return undefined;
-```
-
-</details>
-
-**依据 8 · 源码核查**：[src/core.ts:1375-1407](https://github.com/MichengAI/dsh-skills-manager/blob/5d9db87081504d2c6751d5617665a54fb80c4bd5/src/core.ts#L1375-L1407)
-
-预设与工作区写入路径保护。
-
-<details>
-<summary>查看原文（33行）</summary>
-
-```text
-async function checkedWritableRootDefinition(root: RootInput): Promise<SkillRoot | OperationError | null | undefined> {
-  const definition = writableRootDefinition(root);
-  if (definition?.key === "agents") {
-    return checkedUserRootAncestors(definition);
-  }
-  if (definition?.kind === "preset" && definition.native === false) {
-    if (await overlapsUserSkillRoot(definition.path)) {
-      return {
-        ok: false,
-        error: `预设技能目录与用户技能目录重叠，拒绝写入: ${definition.path}`,
-        code: "error.root.unsafe",
-        params: { path: definition.path },
-      };
-    }
-    return checkedUserRootAncestors(definition);
-  }
-  if (!definition || definition.scope !== "project") return definition;
-  if (await overlapsUserSkillRoot(definition.path)) {
-    return {
-      ok: false,
-      error: `项目技能目录与用户技能目录重叠，拒绝写入: ${definition.path}`,
-      code: "error.root.unsafe",
-      params: { path: definition.path },
-    };
-  }
-  // 项目仓库内容不可信；拒绝通过 .dsh 或 skills 链接把写入重定向到项目之外。
-  for (const path of [join(definition.projectRoot!, ".dsh"), definition.path]) {
-    const st = await lstatOrNull(path);
-    if (st && (!st.isDirectory() || st.isSymbolicLink())) {
-      return {
-        ok: false,
-        error: `项目技能目录不安全，拒绝写入: ${path}`,
-        code: "error.root.unsafe",
+    if (end >= 0) {
+      hasFrontmatter = true;
+      for (let i = 1; i < end; i++) {
+        const m = /^([A-Za-z0-9_-]+)\s*:\s*(.*)$/.exec(lines[i]);
+        if (m) {
+          fields.push({ key: m[1], raw: m[2] });
+          const block = /^([>|])(?:([1-9])[-+]?|[-+]([1-9])?)?\s*$/.exec(m[2]);
+          if (block) {
+            const content = [];
+            while (
+              i + 1 < end &&
+              (/^\s/.test(lines[i + 1]) || lines[i + 1] === "")
+            ) {
+              i++;
+              content.push(lines[i]);
+            }
+            const explicitIndentation = block[2] || block[3];
+            const indentation = explicitIndentation
+              ? Number(explicitIndentation)
+              : content
+                  .filter((line) => line.trim() !== "")
 ```
 
 </details>
 
 #### 缺口
 
-- 宿主快速换预设或直接改文件后的候选失效时序未测。
-  **影响**：不能保证每次调用都观察到最新策略。
-  **进一步探讨**：在隔离 Agent 中交替选择两个同名预设，验证候选、手动调用及停用行为。
+- 实际宿主在多个 provider 之间的优先级、同名与缓存未复跑。
+  **影响**：无法仅凭文件存在判断最终候选。
+  **进一步探讨**：在两个临时预设建同名已审阅样本并逐个核对候选正文。
 
-<a id="research-q03"></a>
+<a id="research-q02"></a>
 
-<a id="detail-section-13"></a>
+<a id="detail-section-12"></a>
 
-### Q03 · 仓库批量变更怎样在文件与记录之间保留结果？
+### Q02 · 轻量宿主回退和反代前缀如何改变管理接口的采用条件？
 
-**研究主题**：工程质量与复用、缺陷与关键质疑、效果与总成本
+**研究主题**：依赖、兼容与流程、缺陷与关键质疑、工程质量与复用
 
 #### 完整回答
 
-批量安装最多 100 项，共用一个已解析目标，对同名和重复输入逐项拒绝。文件复制前持久化包含 commit、目标及文件哈希的未完成意图；逐项复制、按适用条件启用并标记完成，再写回最终来源状态。若最后状态写失败，文件可能已经复制，返回来源状态未确认，不能直接重跑。卸载绑定具体安装记录和当前文件摘要，先记回收站意图，再移除目标。失败时只有能证明文件及状态符合恢复条件才清除意图。多个条目并非一个全有或全无的事务。
-
-更新或回退先返回每项预览摘要，目标位置、版本、原文件、新文件和操作方向共同决定令牌。替换前重新读取并拒绝内容变化或未经批准的本地覆盖。文件先备份再重命名，写来源记录失败时尝试恢复，失败保留备份。批量更新逐项复用这条路径并按顺序返回结果。相对手工 git 复制，预览和来源绑定可减少误更新。内容可信、多个宿主并发及断电恢复仍须单独验证。
+常规宿主优先由 connection.fetch 注册管理路由，晚到时撤销此前临时 Web server 路由，避免两个通道持续争夺同一个前缀。轻量回退是受限本机通道，源码检查连接来源、请求来源及已知方法，并给请求大小和迟到的宿主通道保留显式响应。客户端基于页面 base 解析根绝对接口，使反代前缀可能保留，但仍依赖页面给出正确 base、代理传递正确路径，且不能把本机回退解释为经过认证的远程管理。采用优先核对官方通道和退出后的注册状态。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/repositories.ts:859-899](https://github.com/MichengAI/dsh-skills-manager/blob/5d9db87081504d2c6751d5617665a54fb80c4bd5/src/repositories.ts#L859-L899)
+**依据 1 · 源码核查**：[src/api-base.ts:32-43](https://github.com/MichengAI/dsh-skills-manager/blob/3c1ad1317ca542c76155ada085cadbc6d1708f2b/src/api-base.ts#L32-L43)
 
-批量目标范围、冲突和来源意图内容。
+相对页面 base 构造插件 URL。
 
 <details>
-<summary>查看原文（41行）</summary>
+<summary>查看原文（12行）</summary>
 
 ```text
-    installMany: (input: { items?: Array<{ id?: unknown; path?: unknown }>; root?: unknown; workspace?: string }, registered?: string[]) => serialize(async () => {
-      const rawItems = Array.isArray(input?.items) ? input.items : [];
-      if (!rawItems.length) throw failure("批量安装项为空", "error.repo.empty");
-      if (rawItems.length > 100) throw failure("批量安装项超过上限（最多 100 项）", "error.repo.tooMany");
-      let root: any, workspaceRoot: string | undefined;
-      let presetRoots: SkillRoot[] | undefined;
-      if (input.workspace !== undefined) {
-        if (input.root !== undefined && input.root !== "dsh") throw failure("工作区只能安装到项目 DSH skills");
-        const target = await resolveWorkspaceTarget(input.workspace, registered);
-        if ("ok" in target && target.ok === false) throw failure(target.error, target.code, target.params);
-        root = (target as { root: any }).root;
-        workspaceRoot = root.projectRoot;
-      } else {
-        presetRoots = await fetchPresetRoots();
-        root = await recordInstallRoot({ root: input.root }, registered, undefined, presetRoots);
-      }
-      const data = await read();
-      const sameTarget = (await state({ projectCwds: workspaceRoot ? [workspaceRoot] : [], ...(presetRoots ? { presetRoots } : {}) })).roots.filter(item => workspaceRoot ? item.projectRoot === workspaceRoot && item.kind === "project-dsh" : root.kind === "preset" ? item.key === root.key : item.scope !== "project");
-      const taken = new Set<string>();
-      for (const item of sameTarget) for (const entry of item.skills || []) {
-        taken.add(entry.name.toLowerCase());
-        if (entry.declaredName) taken.add(entry.declaredName.toLowerCase());
-      }
-      type BulkInstallResult = { id: string; path: string; name?: string; ok: boolean; error?: string; code?: string; params?: unknown };
-      const results: BulkInstallResult[] = new Array(rawItems.length);
-      const prepared: Array<{ slot: number; id: string; path: string; name: string; record: InstallRecord; entries: Array<{ path: string; data: string }> }> = [];
-      const seen = new Set<string>();
-      for (const [slot, raw] of rawItems.entries()) {
-        const id = typeof raw?.id === "string" ? raw.id : "";
-        const path = typeof raw?.path === "string" ? raw.path : "";
-        const duplicate = JSON.stringify([id, path]);
-        if (seen.has(duplicate)) { results[slot] = { id, path, ok: false, error: "重复的安装项", code: "error.repo.duplicate" }; continue; }
-        seen.add(duplicate);
-        try {
-          const repo = repository(data, id);
-          const skill = repo.skills.find((s) => s.path === path);
-          if (!skill || !skill.valid) throw failure("技能不存在或格式无效");
-          const lowered = skill.name.toLowerCase();
-          if (taken.has(lowered)) throw failure("同名技能已存在，不会覆盖本地文件", "error.repo.conflict");
-          const entries = await preparedEntries(repo, skill, path);
-          const record: InstallRecord = { id, path, root: workspaceRoot ? "dsh" : root.key, ...(workspaceRoot ? { workspace: workspaceRoot } : {}), source: { owner: repo.owner, name: repo.name, ref: repo.ref, subdirectory: repo.subdirectory, ...(repo.url ? { url: repo.url } : {}) }, name: skill.name, commit: repo.commit, complete: false, files: entries.map((e) => ({ path: e.path, hash: hash(Buffer.from(e.data, "base64")) })) };
+ * @returns 基于页面 base 的绝对 URL；相对路径、完整 URL、协议相对 URL、无 document
+ *          或 base 非法时原样返回，保证非浏览器环境与测试夹具行为不变。
+ */
+export function resolveApiUrl(path: string): string {
+  if (typeof path !== "string" || path.charAt(0) !== "/" || path.charAt(1) === "/") return path;
+  const base = pageBaseHref();
+  if (base === undefined) return path;
+  try {
+    return new URL(path.slice(1), base).href;
+  } catch {
+    return path;
+  }
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[src/repositories.ts:908-932](https://github.com/MichengAI/dsh-skills-manager/blob/5d9db87081504d2c6751d5617665a54fb80c4bd5/src/repositories.ts#L908-L932)
+**依据 2 · 源码核查**：[src/index.ts:1030-1054](https://github.com/MichengAI/dsh-skills-manager/blob/3c1ad1317ca542c76155ada085cadbc6d1708f2b/src/index.ts#L1030-L1054)
 
-先意图，后复制，最终来源记录可能不确定。
+官方连接可用时撤销回退并注册受宿主管理的路由。
 
 <details>
 <summary>查看原文（25行）</summary>
 
 ```text
-      if (prepared.length) await write(data);
-      if (prepared.length) await resolveInstallRoot({ root: input.root, workspace: workspaceRoot }, registered, undefined, presetRoots);
-      for (const item of prepared) {
-        let copied = false;
-        try {
-          const result = await importUploadedSkill({ name: item.name, entries: item.entries }, log, { conflict: "skip", root });
-          if (result.ok === false || !result.imported?.length) throw failure(result.error || "技能安装失败或遇到同名冲突", typeof result.code === "string" ? result.code : "error.repo.conflict", result.params);
-          copied = true;
-          if (root.toggleable !== false && root.kind !== "preset") {
-            const enabled = await setSkillEnabled(root, item.name, true, log);
-            if (enabled && typeof enabled === "object" && "ok" in enabled && enabled.ok === false) throw failure(enabled.error || "技能启用状态无法写入", typeof enabled.code === "string" ? enabled.code : "error.repo.enableState", enabled.params);
+    if (!hasConnectionFetch(connCtx)) return () => {};
+    const connection = safeGetService<HostContext["connection"]>(connCtx, "connection")!;
+
+    // 官方 connection 服务一旦就绪，立即彻底注销 webServer 回退路由，消除 longest-prefix 压制
+    unregisterFallback();
+
+    const doRegister = () => {
+      const disposers = routes.map((route) =>
+        connection.fetch!.register({
+          path: route.path,
+          methods: route.methods,
+          requestBody: route.requestBody ?? "buffered",
+          fetch: route.fetch,
+        })
+      );
+      return () => {
+        for (const disposer of disposers) {
+          try {
+            disposer();
+          } catch {
+            /* ignore */
           }
-          item.record.complete = true;
-          results[item.slot] = { id: item.id, path: item.path, name: item.name, ok: true };
-        } catch (caught) { const error = caught as CodedError;
-          data.installs = data.installs.filter((record) => record !== item.record);
-          try { await write(data); }
-          catch { throw failure("安装未完成且来源记录无法撤销，请恢复磁盘写入后检查技能目录", "error.repo.installState"); }
-          if (copied) await fs.rm(join(root.path, item.name), { recursive: true, force: true }).catch(() => undefined);
-          results[item.slot] = { id: item.id, path: item.path, name: item.name, ok: false, error: error.message, code: String(error.code || "error.repo.invalid"), params: error.params };
         }
-      }
-      if (prepared.length) {
-        try { await write(data); }
-        catch { throw failure("技能文件已安装但来源状态未确认，请恢复磁盘写入后重新打开仓库页", "error.repo.installState"); }
+      };
+    };
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[src/repositories.ts:957-995](https://github.com/MichengAI/dsh-skills-manager/blob/5d9db87081504d2c6751d5617665a54fb80c4bd5/src/repositories.ts#L957-L995)
+**依据 3 · 源码核查**：[src/index.ts:1084-1115](https://github.com/MichengAI/dsh-skills-manager/blob/3c1ad1317ca542c76155ada085cadbc6d1708f2b/src/index.ts#L1084-L1115)
 
-卸载目标摘要、回收站意图及失败恢复。
+回退让位及本机、同源条件检查。
 
 <details>
-<summary>查看原文（39行）</summary>
+<summary>查看原文（32行）</summary>
 
 ```text
-        try {
-          const request = { id, path: entryPath, ...(raw?.root !== undefined ? { root: raw.root as SkillRequest["root"] } : {}), ...(typeof raw?.workspace === "string" ? { workspace: raw.workspace } : {}) };
-          const record = await pickInstallRecord(data.installs, request, index.registered, "没有可追溯的安装记录，不能卸载", presetRoots);
-          if (selected.has(record)) throw failure("重复的卸载项", "error.repo.duplicate");
-          selected.add(record);
-          rootKey = record.root || "dsh";
-          workspaceKey = record.workspace;
-          const root = await resolveInstallRoot(record, index.registered, await indexedFor(record), presetRoots);
-          const fingerprint = signature(fileIndex(await readSkillTree(join(root.path, record.name))));
-          const trashId = `${Date.now()}-${randomUUID()}`;
-          // 先持久化卸载意图；本进程失败凭据或中断恢复检查决定能否撤销。
-          const catalog = catalogCopies(data, root, record.name);
-          prepared.push({ slot, id, path: entryPath, record, root, fingerprint, trashId, catalog });
-        } catch (caught) { const error = caught as CodedError;
-          results[slot] = { id, path: entryPath, ...(rootKey ? { root: rootKey } : {}), ...(workspaceKey ? { workspace: workspaceKey } : {}), ok: false, error: error.message, code: String(error.code || "error.repo.invalid"), params: error.params };
-        }
-      }
-      for (const item of prepared) {
-        try {
-          item.record.trashId = item.trashId;
-          item.record.uninstallFingerprint = item.fingerprint;
-          for (const entry of item.catalog) entry.trashId = item.trashId;
-          try { await write(data); } catch (error) {
-            delete item.record.trashId; delete item.record.uninstallFingerprint;
-            for (const entry of item.catalog) delete entry.trashId;
-            throw error;
-          }
-          await resolveInstallRoot(item.record, index.registered, await indexedFor(item.record), presetRoots);
-          const result = await deleteSkill(item.root, item.record.name, log, { repositoryEntryOnly: true, repositoryTrash: { id: item.trashId, repository: { id: item.id, path: item.path } }, ...(item.catalog.length ? { catalogTrash: { id: item.trashId, ids: item.catalog.map(entry => entry.id) } } : {}) });
-          if ("ok" in result && result.ok === false) throw result;
-          results[item.slot] = { id: item.id, path: item.path, root: item.record.root || "dsh", ...(item.record.workspace ? { workspace: item.record.workspace } : {}), ok: true };
-        } catch (caught) { const error = caught as CodedError;
-          if (item.record.trashId && await deleteRolledBack(caught, item.record.trashId, item.record, item.fingerprint, await indexedFor(item.record))) {
-            delete item.record.trashId;
-            delete item.record.uninstallFingerprint;
-            for (const entry of item.catalog) delete entry.trashId;
-            await write(data);
-          }
-          results[item.slot] = { id: item.id, path: item.path, ...(item.record.root ? { root: item.record.root } : {}), ...(item.record.workspace ? { workspace: item.record.workspace } : {}), ok: false, error: error.message || (caught as { error?: string })?.error, code: String(error.code || "error.repo.invalid"), params: error.params };
+            // 惰性让位：若 connection 此时已就绪，立即注销自身回退路由并让位
+            if (hasConnectionFetch(ctx)) {
+              unregisterFallback();
+              sendJsonResponse(res, 503, {
+                ok: false,
+                code: "error.proto.serviceUnavailable",
+                error: "service transitioned to authenticated connection, please retry",
+              });
+              return;
+            }
+
+            // 安全守卫 1：校验 HTTP Host 头（防御 DNS Rebinding 攻击）
+            const host = extractHostName(req.headers?.host as string | undefined);
+            if (!host || !isLoopbackHost(host)) {
+              sendJsonResponse(res, 403, { ok: false, code: "error.proto.forbidden", error: "forbidden host header" });
+              return;
+            }
+
+            // 安全守卫 2：限制仅允许本机回环（Loopback）访问，彻底阻断远程外部调用
+            const remote = extractHostName(req.socket?.remoteAddress);
+            if (!remote || !isLoopbackHost(remote)) {
+              sendJsonResponse(res, 403, { ok: false, code: "error.proto.forbidden", error: "forbidden remote access" });
+              return;
+            }
+
+            // 安全守卫 3：如果存在 sec-fetch-site 且不为同源/无来源，拦截跨站调用
+            const site = req.headers?.["sec-fetch-site"];
+            const siteStr = Array.isArray(site) ? site[0] : site;
+            if (siteStr !== undefined && siteStr !== "same-origin" && siteStr !== "none") {
+              sendJsonResponse(res, 403, { ok: false, code: "error.proto.forbidden", error: "forbidden cross-origin request" });
+              return;
+            }
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[src/repository-updates.ts:127-170](https://github.com/MichengAI/dsh-skills-manager/blob/5d9db87081504d2c6751d5617665a54fb80c4bd5/src/repository-updates.ts#L127-L170)
+**依据 4 · 源码核查**：[src/index.ts:1142-1157](https://github.com/MichengAI/dsh-skills-manager/blob/3c1ad1317ca542c76155ada085cadbc6d1708f2b/src/index.ts#L1142-L1157)
 
-令牌及文件变更复验、备份及恢复。
+回退校验路由、方法及正文体量。
 
 <details>
-<summary>查看原文（44行）</summary>
+<summary>查看原文（16行）</summary>
 
 ```text
+            const route = routeMap.get(candidatePath);
+            if (!route) {
+              sendJsonResponse(res, 404, { ok: false, code: "error.proto.notFound", error: `unknown action: ${path}` });
+              return;
+            }
+            if (!route.methods.includes(req.method!)) {
+              sendJsonResponse(res, 405, { ok: false, code: "error.proto.methodNotAllowed", error: `method not allowed: ${req.method}` });
+              return;
+            }
+
+            // 请求体体量限制与中断监听
+            const contentLength = req.headers?.["content-length"];
+            if (contentLength && Number(contentLength) > MAX_BRIDGE_BODY_BYTES) {
+              sendJsonResponse(res, 413, { ok: false, code: "error.proto.bodyTooLarge", error: "request body too large" });
+              return;
+            }
+```
+
+</details>
+
+**依据 5 · 源码核查**：[src/index.ts:1303-1332](https://github.com/MichengAI/dsh-skills-manager/blob/3c1ad1317ca542c76155ada085cadbc6d1708f2b/src/index.ts#L1303-L1332)
+
+在服务就绪与退出时切换并清理。
+
+<details>
+<summary>查看原文（30行）</summary>
+
+```text
+  if (hasConnectionFetch(ctx)) {
+    // 官方 connection 服务已就绪：同步在当前上下文注册，错误立即向当前 plugin fiber 冒泡
+    connectionDisposer = registerConnectionRoutes(ctx);
+  } else {
+    // connection 尚不可用：挂载轻量宿主（dsh-go 等）webServer 回退路由
+    const hostInject = safeGetMethod(ctx, "inject");
+    if (hostInject) {
+      hostInject(["webServer"], (webScope: HostContext) => {
+        webServerDisposer = registerWebServerFallback(webScope);
+      });
+      // 监听晚到的 connection 服务（消除启动顺序竞态）：一旦就绪立即注销 webServer 回退并接管
+      hostInject(["connection"], (connScope: HostContext) => {
+        if (hasConnectionFetch(connScope)) {
+          connectionDisposer = registerConnectionRoutes(connScope);
+        }
+      });
+    } else {
+      if (safeGetService(ctx, "webServer")) {
+        webServerDisposer = registerWebServerFallback(ctx);
+      } else {
+        ctx.logger?.warn?.("Skills Manager routes require authenticated connection.fetch or webServer");
+      }
+    }
+  }
+
+  return () => {
+    try { connectionDisposer?.(); } catch {}
+    try { webServerDisposer?.(); } catch {}
+    unregisterFallback();
+  };
+```
+
+</details>
+
+#### 缺口
+
+- 真实反代、轻量宿主的时序及授权等价边界尚无独立证据。
+  **影响**：不能假定任一公开访问形态均受本地配置保护。
+  **进一步探讨**：在私有隔离部署核对路由归属、受保护操作和停用后的响应。
+
+<a id="research-q03"></a>
+
+<a id="detail-section-13"></a>
+
+### Q03 · 批量更新出错后，如何判定复制、来源记录和实际恢复？
+
+**研究主题**：贡献与相对优势、功能与机制、工程质量与复用
+
+#### 完整回答
+
+预览把来源固定提交、目标根、现有内容、拟更新内容与回退意图绑定摘要。应用重新取得目标和归档，校验下载与预览一致，拒绝未确认的本地覆盖，并在换入前再核本地内容。换入通过暂存和备份目录的改名完成，来源记录写失败时尝试恢复原文件，连恢复也失败则保留备份并报错。有未完成安装时，恢复分支须核实目标和内容；回收站恢复要有收据和匹配文件，意图本身不能代表通过。这使重复核对可机械化，但批量结果按项目保存，不能推断全部成功或跨进程事务。对照手工复制，差异预览和保留来源有价值，仍需实际调用确认。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[src/repository-updates.ts:125-151](https://github.com/MichengAI/dsh-skills-manager/blob/3c1ad1317ca542c76155ada085cadbc6d1708f2b/src/repository-updates.ts#L125-L151)
+
+版本、内容与目标摘要在预览、下载及换入前多次校验。
+
+<details>
+<summary>查看原文（27行）</summary>
+
+```text
+      next = skill.files; commit = repo.commit;
+      if (includeArchive) {
         const archive = await download(repo, path), prefix = path ? path + "/" : "";
         entries = Object.fromEntries(Object.entries(archive).filter(([p]) => p.startsWith(prefix)).map(([p, bytes]) => [p.slice(prefix.length), bytes]));
         if (signature(fileIndex(entries)) !== signature(next)) throw failure("下载内容与预览版本不同，请重新检查更新");
@@ -884,6 +568,18 @@ async function checkedWritableRootDefinition(root: RootInput): Promise<SkillRoot
       }
       // 下载期间仍可能编辑文件，替换前复验，避免覆盖预览之后的修改。
       if (signature(fileIndex(await readSkillTree(target))) !== signature(plan.current)) throw failure("本地文件已变化，请重新预览");
+```
+
+</details>
+
+**依据 2 · 源码核查**：[src/repository-updates.ts:152-170](https://github.com/MichengAI/dsh-skills-manager/blob/3c1ad1317ca542c76155ada085cadbc6d1708f2b/src/repository-updates.ts#L152-L170)
+
+换入和来源失败会触发备份恢复。
+
+<details>
+<summary>查看原文（19行）</summary>
+
+```text
       const previous = { ...record }; delete previous.backup;
       const nextRecord = rollback ? { ...record.backup!.record } : { ...previous, commit: plan.commit, files: plan.next };
       nextRecord.backup = { key, fingerprint: signature(plan.current), record: previous };
@@ -907,37 +603,49 @@ async function checkedWritableRootDefinition(root: RootInput): Promise<SkillRoot
 
 </details>
 
-**依据 5 · 源码核查**：[src/repository-updates.ts:204-246](https://github.com/MichengAI/dsh-skills-manager/blob/5d9db87081504d2c6751d5617665a54fb80c4bd5/src/repository-updates.ts#L204-L246)
+**依据 3 · 源码核查**：[src/repositories.ts:394-416](https://github.com/MichengAI/dsh-skills-manager/blob/3c1ad1317ca542c76155ada085cadbc6d1708f2b/src/repositories.ts#L394-L416)
 
-逐项预览、替换和状态。
+需按当前目标核对未完成记录或恢复收据。
 
 <details>
-<summary>查看原文（43行）</summary>
+<summary>查看原文（23行）</summary>
 
 ```text
-    // 批量预览：一次状态读取、一次返回全部 token；结果按请求顺序（结果[slot] 对应 items[slot]）。
-    previewMany: (input: { items?: BulkUpdateItem[] }) => serialize(async () => {
-      const rawItems = bulkItems(input, "批量预览");
-      const data = await read();
-      const results: BulkPreviewResult[] = new Array(rawItems.length);
-      const seen = new Set<string>();
-      for (const [slot, raw] of rawItems.entries()) {
-        const id = typeof raw.id === "string" ? raw.id : "";
-        const path = typeof raw.path === "string" ? raw.path : "";
-        const rollback = raw.rollback === true;
-        const duplicate = JSON.stringify([id, path, raw.root ?? null, typeof raw.workspace === "string" ? raw.workspace : null, rollback]);
-        if (seen.has(duplicate)) { results[slot] = { id, path, rollback, ok: false, error: "重复的更新项", code: "error.repo.duplicate" }; continue; }
-        seen.add(duplicate);
-        try {
-          const plan = await prepare({ ...(raw as unknown as SkillRequest), rollback }, false, data);
-          results[slot] = { id, path, rollback, ok: true, token: plan.token, commit: plan.commit, localModified: plan.localModified, changes: plan.changes };
-        } catch (caught) { const error = caught as CodedError;
-          results[slot] = { id, path, rollback, ok: false, error: error.message, code: String(error.code || "error.repo.invalid"), params: error.params };
-        }
+  async function recoverPending(loaded?: RepositoryState) {
+    catalogWarnings = [];
+    const data = loaded ?? await read(); let recovered = false;
+    const recoveredCatalogIds: string[] = [];
+    const recoveredInstallIds: string[] = [];
+    const restoredIds: string[] = [];
+    const registered = requestIndex().registered;
+    for (const record of data.installs.filter(item => item.trashId && item.uninstallFingerprint && !item.restoreFingerprint)) {
+      const id = record.trashId!;
+      const occupied = data.installs.some(other => other !== record && !other.trashId && (other.root || "dsh") === (record.root || "dsh") && (other.workspace ?? null) === (record.workspace ?? null) && other.name.toLowerCase() === record.name.toLowerCase());
+      if (!occupied && await absentTrashPath(join(trashRootPath(), id)) && await absentTrashPath(join(trashRootPath(), `.stage-${id}`)) && await matches(record, record.uninstallFingerprint, registered, await indexedFor(record))) {
+        delete record.trashId; delete record.uninstallFingerprint;
+        for (const item of catalogRecords(data).filter(item => item.trashId === id)) delete item.trashId;
+        recovered = true; recoveredInstallIds.push(`${record.id}:${record.path}`);
       }
-      return { results };
-    }),
-    // 批量替换：共享同一份状态数据（单项互不重叠，见去重键），逐项复用单技能 replace 的备份/回滚事务并各自写盘。
+    }
+    for (const record of data.installs.filter(record => !record.complete && !record.trashId)) {
+      if (await matches(record, signature(record.files), registered, await indexedFor(record))) { record.complete = true; recovered = true; recoveredInstallIds.push(`${record.id}:${record.path}`); }
+    }
+    for (const record of data.installs.filter(record => record.trashId && record.restoreFingerprint)) {
+      // Intent or Trash absence alone cannot authorize a same-name replacement.
+      // Require the atomic successful-restore receipt and exact restored files.
+      if (await hasRestoreReceipt(record) && await matches(record, record.restoreFingerprint, registered, await indexedFor(record))) {
+```
+
+</details>
+
+**依据 4 · 源码核查**：[src/repository-updates.ts:227-248](https://github.com/MichengAI/dsh-skills-manager/blob/3c1ad1317ca542c76155ada085cadbc6d1708f2b/src/repository-updates.ts#L227-L248)
+
+批量逐项执行和回报，各项可失败。
+
+<details>
+<summary>查看原文（22行）</summary>
+
+```text
     updateMany: (input: { items?: BulkUpdateItem[] }) => serialize(async () => {
       const rawItems = bulkItems(input, "批量更新");
       const data = await read();
@@ -958,116 +666,62 @@ async function checkedWritableRootDefinition(root: RootInput): Promise<SkillRoot
         }
       }
       return { results };
+    }),
+  };
 ```
 
 </details>
 
 #### 缺口
 
-- 批量崩溃、跨进程并发及状态存储异常缺真实宿主结果。
-  **影响**：不宜对重要目录执行大批替换。
-  **进一步探讨**：对隔离目录的两项更新注入第二项写入失败，核第一项、失败项及备份的实际状态。
+- 未验证断电、两个宿主并写及跨卷恢复。
+  **影响**：大范围更新可能需要人工比对未完成记录。
+  **进一步探讨**：在临时预设用可丢弃的两项更新和模拟写入失败核对应答与备份。
 
 <a id="research-q04"></a>
 
 <a id="detail-section-14"></a>
 
-### Q04 · 面板 API、工具审批和插件更新由谁控制？
+### Q04 · 怎样以一次可撤回的更新验收宿主版本、审批与管理成本？
 
-**研究主题**：工程质量与复用、依赖、兼容与流程、缺陷与关键质疑
+**研究主题**：效果与总成本、采用判断、缺陷与关键质疑
 
 #### 完整回答
 
-变更路由仅注册到宿主 connection.fetch。请求先做格式校验与限量解析，再解析工作区并排队执行。缺少该服务时记录警告并不注册这些路由。该边界依赖宿主的实际鉴权，插件代码不能证明反代或其他宿主扩展的整条安全链。create_skill 另由工具注册，只写一个本机技能。存在预执行事件接口时一般返回 ask，高权限会话会继续执行。这个工具的说明要求显式创建请求，实际授权和高权限选择还要核宿主。
-
-旧版面板自更新不再出现。固定 Git 树对照中原插件自更新、模型与 UI 模块已删除，发布声明将插件安装更新交回宿主插件中心。仓库中 Skill 的批量更新仍是插件自己的文件操作，不能将面板卸载等同于自动清除曾导入的技能文件。
+先核对包声明的宿主服务版本和官方说明，再在隔离预设导入一份已审阅文本。将来源提交、目标目录、安装结果和 Agent 实际 list/get 结果对照，再尝试停用和回退。包内 create_skill 是面向用户明确请求的工具，受宿主 pre-execute 与沙箱策略约束，管理员点击管理操作需要另按连接通道核对权限。与直接手工复制相比，登记和预览可减少重复核对，但配置托管、审阅内容及更新失败的恢复仍由用户承担。网络、缓存、备份资源和人工时间均未实测。来源内容或工作区落点不明时暂停写入，使用本机备份并回原有目录流程。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/index.ts:512-541](https://github.com/MichengAI/dsh-skills-manager/blob/5d9db87081504d2c6751d5617665a54fb80c4bd5/src/index.ts#L512-L541)
+**依据 1 · 源码核查**：[package.json:74-85](https://github.com/MichengAI/dsh-skills-manager/blob/3c1ad1317ca542c76155ada085cadbc6d1708f2b/package.json#L74-L85)
 
-请求验证、工作区检查与变更排队。
+声明本版 DSH 主依赖范围。
 
 <details>
-<summary>查看原文（30行）</summary>
+<summary>查看原文（12行）</summary>
 
 ```text
-  const handlePost = async (
-    req: Request,
-    action: (body: RequestBody, scope: { projectCwds: string[] } | null) => Promise<unknown>,
-    options?: { maxBytes?: number; afterSuccess?: (body: RequestBody) => void; isRepo?: boolean; queued?: boolean }
-  ) => {
-    const mutationError = validateMutationRequest(req);
-    if (mutationError) {
-      return jsonResponse(mutationError.statusCode, { ok: false, code: mutationError.code, error: mutationError.error });
-    }
-    let body: RequestBody;
-    try {
-      body = await readJsonBody(req, options?.maxBytes);
-    } catch (caught) {
-      const e = caught as CodedError;
-      return jsonResponse(Number.isInteger(e && e.statusCode) ? e.statusCode! : 400, {
-        ok: false,
-        code: (e && typeof e.code === "string") ? e.code : "error.proto.invalidJson",
-        error: String(e && e.message ? e.message : e),
-      });
-    }
-    if (options?.isRepo && (!body || typeof body !== "object" || Array.isArray(body))) {
-      return jsonResponse(400, { ok: false, code: "error.repo.invalid", error: "仓库参数必须是对象" });
-    }
-    const execute = async () => {
-      const scope = await workspaceScope(body);
-      if (scope && "ok" in scope && scope.ok === false) return scope;
-      return action(body, scope as { projectCwds: string[] } | null);
-    };
-    const afterSuccess = options?.afterSuccess ? () => options.afterSuccess!(body) : undefined;
-    return runFetch(() => (options?.queued !== false ? enqueueMutation(execute) : execute()), afterSuccess);
+  "peerDependencies": {
+    "@deepseek-ai/cordis": ">=4.0.1 <5.0.0",
+    "@deepseek-ai/dsh-client-locale": ">=0.2.2-rc.1 <0.3.0-0",
+    "@deepseek-ai/dsh-client-ui-primitives": ">=0.2.2-rc.1 <0.3.0-0",
+    "@deepseek-ai/dsh-client-ui-slots": ">=0.2.2-rc.1 <0.3.0-0",
+    "@deepseek-ai/dsh-host-webserver": ">=0.2.2-rc.1 <0.3.0-0",
+    "@deepseek-ai/dsh-session": ">=0.2.2-rc.1 <0.3.0-0",
+    "@deepseek-ai/dsh-skill": ">=0.2.2-rc.1 <0.3.0-0",
+    "@deepseek-ai/dsh-tools": ">=0.2.2-rc.1 <0.3.0-0",
+    "@deepseek-ai/dsh-web-app": ">=0.2.2-rc.1 <0.3.0-0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[src/index.ts:901-924](https://github.com/MichengAI/dsh-skills-manager/blob/5d9db87081504d2c6751d5617665a54fb80c4bd5/src/index.ts#L901-L924)
+**依据 2 · 源码核查**：[src/index.ts:506-529](https://github.com/MichengAI/dsh-skills-manager/blob/3c1ad1317ca542c76155ada085cadbc6d1708f2b/src/index.ts#L506-L529)
 
-只注册宿主连接，不提供裸路由回退。
+仅有宿主 tools 服务时注册创建工具并更新状态。
 
 <details>
 <summary>查看原文（24行）</summary>
-
-```text
-  ctx.effect(() => {
-    // 方案 A：优先官方标准 connection.fetch.register
-    if (ctx.connection?.fetch?.register) {
-      const disposers = routes.map((route) =>
-        ctx.connection!.fetch.register({
-          path: route.path,
-          methods: route.methods,
-          requestBody: route.requestBody ?? "buffered",
-          fetch: route.fetch,
-        })
-      );
-      return () => {
-        for (const disposer of disposers) {
-          try {
-            disposer();
-          } catch {
-            /* ignore */
-          }
-        }
-      };
-    }
-    ctx.logger?.warn?.("Skills Manager routes require authenticated connection.fetch");
-    return () => {};
-  }, "skills-manager: API routes");
-```
-
-</details>
-
-**依据 3 · 源码核查**：[src/index.ts:412-458](https://github.com/MichengAI/dsh-skills-manager/blob/5d9db87081504d2c6751d5617665a54fb80c4bd5/src/index.ts#L412-L458)
-
-工具实际写入路径及审批分支。
-
-<details>
-<summary>查看原文（47行）</summary>
 
 ```text
   if (ctx.tools && typeof ctx.tools.register === "function") {
@@ -1094,11 +748,18 @@ async function checkedWritableRootDefinition(root: RootInput): Promise<SkillRoot
           if (!result || result.ok !== false) afterWrite();
           return result;
         });
-      },
-      presentCall(args) {
-        return { card: "generic", title: "Create DSH skill", kind: "edit", rawInput: args && args.name ? String(args.name) : undefined };
-      },
-    }), "skills-manager create_skill tool");
+```
+
+</details>
+
+**依据 3 · 源码核查**：[src/index.ts:535-549](https://github.com/MichengAI/dsh-skills-manager/blob/3c1ad1317ca542c76155ada085cadbc6d1708f2b/src/index.ts#L535-L549)
+
+在相应宿主工具拦截存在时请求审批。
+
+<details>
+<summary>查看原文（15行）</summary>
+
+```text
     if (typeof ctx.on === "function") {
       const registerPreExecute = () => ctx.on!("tools/pre-execute", (exec, next) => {
         if (exec && exec.name === "create_skill") {
@@ -1114,77 +775,55 @@ async function checkedWritableRootDefinition(root: RootInput): Promise<SkillRoot
         }
         return next();
       });
-      if (typeof ctx.effect === "function") {
-        ctx.effect(registerPreExecute, "skills-manager create_skill pre-execute guard");
-      } else {
 ```
 
 </details>
 
-**依据 4 · 作者声明**：[CHANGELOG.zh-CN.md:38-47](https://github.com/MichengAI/dsh-skills-manager/blob/5d9db87081504d2c6751d5617665a54fb80c4bd5/CHANGELOG.zh-CN.md#L38-L47)
+**依据 4 · 作者声明**：[CHANGELOG.zh-CN.md:3-8](https://github.com/MichengAI/dsh-skills-manager/blob/3c1ad1317ca542c76155ada085cadbc6d1708f2b/CHANGELOG.zh-CN.md#L3-L8)
 
-作者注明移除面板自更新。
-
-<details>
-<summary>查看原文（10行）</summary>
+作者记录 0.2.3-alpha.3 支持。
 
 ```text
-## [1.4.0] - 2026-11-09
+## [1.5.6] - 2026-11-29
 
-### 新功能
+### DeepSeek Harness 0.2.3-alpha.3 官方宿主兼容
 
-- **全面支持官方内置 8 门语言**：新增德语、西班牙语、法语、日语、葡萄牙语与俄语的插件元信息清单（`locale/*.json`）及完整使用说明文档，在不同语言的宿主环境下均可展示地道的功能简介与操作指引。
-
-### 行为变更
-
-- **移除面板内的在线更新入口与配置开关**：技能管理器的安装、更新与卸载全生命周期由 DSH 宿主插件中心统一管理，面板顶栏不再展示「检查更新」按钮，插件配置页中同步移除多余的更新开关。
-- **完善插件标准化元数据**：补充发布者信息、规范图标导出路径与宿主清单版本声明，提升与宿主插件市场的兼容性。
+- **支持 DeepSeek Harness 0.2.3-alpha.3 官方宿主**：完成对最新官方宿主 `0.2.3-alpha.3` 的适配与兼容性验证（兼容 `0.2.2-rc.1` 至 `0.2.3-alpha.3`），确保在最新 Web 与桌面端宿主下稳定管理技能。
+- **支持矩阵文档与运行环境验证完善**：同步更新随包发布的宿主兼容说明，并强化多宿主兼容检查与新版 Node.js 运行环境下的自动化验证可靠性。
 ```
-
-</details>
 
 #### 缺口
 
-- 实际部署的 host 鉴权、高权限规则及卸载后目录保留状态未验。
-  **影响**：须防止把宿主配置默认值视为所有环境中的强制批准。
-  **进一步探讨**：在受控 profile 核未授权请求、普通工具批准及禁用后 provider 和文件留存。
+- 未取得实际宿主版本矩阵、审批策略与项目更新完整结果。
+  **影响**：暂只建议最小规模试用。
+  **进一步探讨**：以固定技能、宿主与预设对照人工和插件路径，保留权限与回退日志。
 
 <a id="research-q05"></a>
 
 <a id="detail-section-15"></a>
 
-### Q05 · 何时值得试用，怎样判断新增核对是否有效？
+### Q05 · 能否把更新预览、来源记录和实际 Agent 可见性组成可验证验收？
 
-**研究主题**：采用判断、新假设与验证、效果与总成本
+**研究主题**：新假设与验证
 
 #### 完整回答
 
-可先在隔离预设目录维护一份已审阅、无外部副作用的测试技能。用户核对来源和版本，预览新旧文件，先验证手动与模型调用符合预期，再做一次更新和回退。路径提示与实际目录不符、文件在预览后变化或来源状态未确认时停止写入，核对本机备份并回到手工目录管理。首次需要选择宿主、目录和来源，持续需要审查技能指令、占用网络与磁盘并核调用范围。技能后续引发的模型或外部工具开支单独记录。没有日常节省时间或安全效果的实测数据。
-
-可测试的下一步是把预览令牌绑定的目标及文件差异、调用作用域和宿主可见状态放进逐项核对清单。比较现有面板和人工清单在更新后误调用、选错预设、恢复与审阅耗时上的差异。若有额外提示仍频繁选择错误目标或明显慢于手工，就保留文件差异与独立回退，不扩大自动化范围。
+现有更新摘要只绑定目标及文件，provider 有单独的解析和缓存生命周期。可提出待验证的按项目验收记录，把来源提交、已写摘要、恢复收据和目标 Agent 的最终读取并列。用成功更新、同名冲突和故障回退三类固定样本，比较错误调用及人工复核时间；若汇报与 Agent 实际读取不一致或成本始终超过手工，应仅保留来源记录而不自动将调用状态标记生效。
 
 #### 证据与依据
 
-**依据 1 · 作者声明**：[README.zh-CN.md:194-198](https://github.com/MichengAI/dsh-skills-manager/blob/5d9db87081504d2c6751d5617665a54fb80c4bd5/README.zh-CN.md#L194-L198)
+**依据 1 · 源码核查**：[src/repository-updates.ts:128-138](https://github.com/MichengAI/dsh-skills-manager/blob/3c1ad1317ca542c76155ada085cadbc6d1708f2b/src/repository-updates.ts#L128-L138)
 
-作者说明自定义和内置预设的使用范围。
-
-```text
-### Agent 预设模式（Agent Presets）
-
-插件自动发现 DSH 中包含专属技能目录的 Agent 预设模式，并稳定归位于全局技能列表末尾：
-- **官方内置预设**（如创造模式）：随包内置的技能严格保持只读浏览，支持查看详情，不提供无意义开关且不改动宿主内置文件；
-- **自定义预设模式**：您在 DSH 中自行创建的自定义模式（通过 `customSkillDirs` 配置了专属技能目录），支持与全局技能完全一致的管理能力——包括启停单个技能或整组开关（实时拦截宿主调用）、整理分类与添加备注、在「创建技能」「导入」「仓库 / 市场安装」弹窗中直接选择目标预设模式写入，以及卸载删除至回收站和原路径恢复。与全局技能目录重叠的预设路径将被安全拦截以防误删；配置为相对路径的预设出于防写偏安全考虑，自动以「只读（相对路径）」模式展示（配置为绝对路径即可开放完整管理）。
-```
-
-**依据 2 · 源码核查**：[src/repository-updates.ts:132-151](https://github.com/MichengAI/dsh-skills-manager/blob/5d9db87081504d2c6751d5617665a54fb80c4bd5/src/repository-updates.ts#L132-L151)
-
-预览和目标的实际绑定。
+预览基线覆盖摘要和本地修改。
 
 <details>
-<summary>查看原文（20行）</summary>
+<summary>查看原文（11行）</summary>
 
 ```text
+        entries = Object.fromEntries(Object.entries(archive).filter(([p]) => p.startsWith(prefix)).map(([p, bytes]) => [p.slice(prefix.length), bytes]));
+        if (signature(fileIndex(entries)) !== signature(next)) throw failure("下载内容与预览版本不同，请重新检查更新");
+      }
+    }
     const token = hash(JSON.stringify({ id, path, root: record.root || "dsh", workspace: record.workspace ?? null, commit, current, next, rollback: input.rollback === true }));
     return { data, record, target, entries, next, current, token, commit, localModified: signature(current) !== signature(record.files), changes: changesBetween(current, next) };
   }
@@ -1192,52 +831,56 @@ async function checkedWritableRootDefinition(root: RootInput): Promise<SkillRoot
     const plan = await prepare({ ...input, rollback }, true, sharedData);
     if (typeof input.token !== "string" || input.token !== plan.token) throw failure("文件或版本已变化，请重新预览");
     if (plan.localModified && input.overwrite !== true) throw failure("存在本地修改，请确认备份后替换", "error.repo.modified");
-    const { data, record, target, entries } = plan;
-    const backupRoot = join(managerHomePath(), "repository-backups");
-    await fs.mkdir(backupRoot, { recursive: true }); await safeDirectory(backupRoot);
-    const key = randomUUID(), backup = join(backupRoot, key), stage = join(backupRoot, randomUUID());
-    await fs.mkdir(stage);
-    let moved = false, replaced = false, recoveryFailed = false;
-    try {
-      for (const [path, bytes] of Object.entries(entries!)) {
-        safePath(path); const file = join(stage, ...path.split("/"));
-        await fs.mkdir(dirname(file), { recursive: true }); await fs.writeFile(file, bytes, { flag: "wx" });
-      }
-      // 下载期间仍可能编辑文件，替换前复验，避免覆盖预览之后的修改。
-      if (signature(fileIndex(await readSkillTree(target))) !== signature(plan.current)) throw failure("本地文件已变化，请重新预览");
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[src/repositories.ts:920-932](https://github.com/MichengAI/dsh-skills-manager/blob/5d9db87081504d2c6751d5617665a54fb80c4bd5/src/repositories.ts#L920-L932)
+**依据 2 · 源码核查**：[src/index.ts:331-346](https://github.com/MichengAI/dsh-skills-manager/blob/3c1ad1317ca542c76155ada085cadbc6d1708f2b/src/index.ts#L331-L346)
 
-复制完成与来源记录可能不一致。
+候选和正文的实际结果由 provider 独立解释。
 
 <details>
-<summary>查看原文（13行）</summary>
+<summary>查看原文（16行）</summary>
 
 ```text
-          item.record.complete = true;
-          results[item.slot] = { id: item.id, path: item.path, name: item.name, ok: true };
-        } catch (caught) { const error = caught as CodedError;
-          data.installs = data.installs.filter((record) => record !== item.record);
-          try { await write(data); }
-          catch { throw failure("安装未完成且来源记录无法撤销，请恢复磁盘写入后检查技能目录", "error.repo.installState"); }
-          if (copied) await fs.rm(join(root.path, item.name), { recursive: true, force: true }).catch(() => undefined);
-          results[item.slot] = { id: item.id, path: item.path, name: item.name, ok: false, error: error.message, code: String(error.code || "error.repo.invalid"), params: error.params };
-        }
-      }
-      if (prepared.length) {
-        try { await write(data); }
-        catch { throw failure("技能文件已安装但来源状态未确认，请恢复磁盘写入后重新打开仓库页", "error.repo.installState"); }
+function externalSkillProvider(
+  control: ProviderControl,
+  invalidators: Set<() => void>,
+  hostCtx?: HostContext,
+  agentCtx?: unknown,
+) {
+  invalidators.add(control.invalidate);
+  if (control.signal && typeof control.signal.addEventListener === "function") {
+    control.signal.addEventListener("abort", () => {
+      invalidators.delete(control.invalidate);
+    }, { once: true });
+  }
+  return {
+    name: "dsh-skills-manager-external",
+    list: async (options?: ScopeOptions) => listProviderCandidates(await resolveAgentPresetScope(hostCtx, agentCtx, options)),
+    get: async (candidate: ProviderCandidate, options?: ScopeOptions) => getProviderSkill(candidate, await resolveAgentPresetScope(hostCtx, agentCtx, options)),
 ```
 
 </details>
+
+**依据 3 · 源码核查**：[src/repositories.ts:410-416](https://github.com/MichengAI/dsh-skills-manager/blob/3c1ad1317ca542c76155ada085cadbc6d1708f2b/src/repositories.ts#L410-L416)
+
+恢复要比较记录与磁盘内容。
+
+```text
+    for (const record of data.installs.filter(record => !record.complete && !record.trashId)) {
+      if (await matches(record, signature(record.files), registered, await indexedFor(record))) { record.complete = true; recovered = true; recoveredInstallIds.push(`${record.id}:${record.path}`); }
+    }
+    for (const record of data.installs.filter(record => record.trashId && record.restoreFingerprint)) {
+      // Intent or Trash absence alone cannot authorize a same-name replacement.
+      // Require the atomic successful-restore receipt and exact restored files.
+      if (await hasRestoreReceipt(record) && await matches(record, record.restoreFingerprint, registered, await indexedFor(record))) {
+```
 
 #### 缺口
 
-- 同版本的实际 Agent 使用和恢复时间未测。
-  **影响**：采用价值仅限可控试用。
-  **进一步探讨**：用两个同名测试技能比较手工和插件操作，记录有效作用域、回退与确认耗时。
+- 端到端同一验收对象没有实现或测量。
+  **影响**：改善是否超过人工记录未知。
+  **进一步探讨**：在相同可回退技能和两个预设上重复对照。
 
 [返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)

@@ -1,61 +1,35 @@
 {
     "repository": "xmanrui/dsh-im",
     "repository_id": 1334561781,
-    "captured_at": "2026-11-12T01:48:39.164Z",
-    "window_start": "2026-10-13T01:48:39.164Z",
-    "stars": 3501,
-    "pushed_at": "2026-11-07T05:03:35Z",
+    "captured_at": "2026-12-01T04:48:20.777Z",
+    "window_start": "2026-11-01T04:48:20.777Z",
+    "stars": 3908,
+    "pushed_at": "2026-11-26T05:48:40Z",
     "issues": {
         "open": null,
-        "closed": null,
-        "created_30d": null,
-        "closed_30d": null,
-        "updated_30d": null
+        "closed": 238,
+        "created_30d": 90,
+        "closed_30d": 13,
+        "updated_30d": 106
     },
     "errors": [
         {
             "target": "open",
-            "message": "GitHub request failed for search/issues?q=repo%3Axmanrui%2Fdsh-im%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID F11E:1688AD:1BDB9B2:575844F:6AF51C47 and timestamp 2026-11-12 01:54:15 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "closed",
-            "message": "GitHub request failed for search/issues?q=repo%3Axmanrui%2Fdsh-im%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID F1A8:141346:1EB9B6F:6003C8A:6AF51C48 and timestamp 2026-11-12 01:54:16 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "created_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3Axmanrui%2Fdsh-im%20is%3Aissue%20created%3A2026-10-13T01%3A48%3A39.164Z..2026-11-12T01%3A48%3A39.164Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID F256:8E45A:1A66960:52FB3EC:6AF51C49 and timestamp 2026-11-12 01:54:17 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "closed_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3Axmanrui%2Fdsh-im%20is%3Aissue%20is%3Aclosed%20closed%3A2026-10-13T01%3A48%3A39.164Z..2026-11-12T01%3A48%3A39.164Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID F2DE:260777:2B03AB2:86CF936:6AF51C4A and timestamp 2026-11-12 01:54:18 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "updated_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3Axmanrui%2Fdsh-im%20is%3Aissue%20updated%3A2026-10-13T01%3A48%3A39.164Z..2026-11-12T01%3A48%3A39.164Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID F358:121E98:68B3FD:1476A2D:6AF51C4B and timestamp 2026-11-12 01:54:19 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+            "message": "GitHub request failed for search/issues?q=repo%3Axmanrui%2Fdsh-im%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID BDD0:228AF:137013D:3C7DAF1:6B0E522E and timestamp 2026-12-01 04:50:54 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
         }
     ],
     "archived": false,
-    "git_cache": {
-        "captured_at": "2026-11-11T17:47:29.947Z",
-        "source_repository": "thundax-lyp/dsh-plugin-meta",
-        "path": "data/GIT-META.jsonl",
-        "errors_path": "data/GIT-ERRORS.jsonl",
-        "commit_sha": "a8cbab67eef7ecd342f726c8753eedae52b4a76f",
-        "blob_sha": "02aa9dc94320f57bb44f7f61909b2be832c4ef1c",
-        "errors_blob_sha": "fafbd22677e2d7abc8ce041be05fc26120fa5bce",
-        "latest_error": null
-    },
     "npm": {
         "package_name": "@xmanrui/dsh-im",
-        "captured_at": "2026-11-10T14:57:36.866Z",
-        "window_start": "2026-10-11",
-        "window_end": "2026-11-09",
-        "downloads_30d": 130158,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-11:2026-11-09/%40xmanrui%2Fdsh-im",
+        "captured_at": "2026-11-30T00:22:11.941Z",
+        "window_start": "2026-10-31",
+        "window_end": "2026-11-29",
+        "downloads_30d": 111263,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-31:2026-11-29/%40xmanrui%2Fdsh-im",
         "error": null,
         "publication": {
             "first_published_at": "2026-08-16T07:09:05.381Z",
-            "captured_at": "2026-11-10T14:57:36.866Z",
+            "captured_at": "2026-11-30T00:22:11.941Z",
             "source_url": "https://registry.npmjs.org/%40xmanrui%2Fdsh-im",
             "error": null,
             "latest_version": "5.10.0",

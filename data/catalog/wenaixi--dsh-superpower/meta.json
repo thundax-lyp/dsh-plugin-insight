@@ -1,0 +1,45 @@
+{
+    "repository": "Wenaixi/dsh-superpower",
+    "repository_id": 1342065278,
+    "captured_at": "2026-12-01T04:48:20.777Z",
+    "window_start": "2026-11-01T04:48:20.777Z",
+    "stars": 31,
+    "pushed_at": "2026-11-25T06:17:52Z",
+    "issues": {
+        "open": 0,
+        "closed": 4,
+        "created_30d": 3,
+        "closed_30d": 3,
+        "updated_30d": 3
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-11-30T14:30:35.446Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "3d94713b8e41608bd04007420f153f9755f027cb",
+        "blob_sha": "60d1d319d971bb528b329344717a4f6b60fd02bd",
+        "errors_blob_sha": "ffc6aa5e70890d47183518d9bdbc548bad22611f",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "@wenaixi/dsh-superpower",
+        "captured_at": "2026-11-30T00:22:11.941Z",
+        "window_start": "2026-10-31",
+        "window_end": "2026-11-29",
+        "downloads_30d": 4867,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-31:2026-11-29/%40wenaixi%2Fdsh-superpower",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-08-23T08:37:51.315Z",
+            "captured_at": "2026-11-30T00:22:11.941Z",
+            "source_url": "https://registry.npmjs.org/%40wenaixi%2Fdsh-superpower",
+            "error": null,
+            "latest_version": "8.1.3",
+            "latest_published_at": "2026-11-25T06:22:25.458Z",
+            "latest_error": null
+        }
+    }
+}
