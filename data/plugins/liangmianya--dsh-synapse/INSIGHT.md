@@ -1,18 +1,18 @@
 # DSH Synapse
 
-[返回分类](../../views/categories/PERSONAL-PRODUCTIVITY.md) · [返回首页](../../../README.md)
+[返回分类](../../views/categories/RESEARCH-KNOWLEDGE.md) · [返回首页](../../../README.md)
 
-源码版本：[fa62deb](https://github.com/liangmianya/dsh-synapse/tree/fa62deb836203a3196ef61c6404b4fdb66e56d0a)
+源码版本：[2c84823](https://github.com/liangmianya/dsh-synapse/tree/2c84823483ffbc869761a9a8ad1504e10b1421d7)
 
 <!-- BEGIN META -->
-[![GitHub ★ 636](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=636&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/liangmianya/dsh-synapse) [![npm 30d 6,154](https://img.shields.io/static/v1?label=npm+30d&message=6%2C154&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-synapse) [![最新发布 2026-10-30](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-10-30&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-synapse)
+[![GitHub ★ 964](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=964&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/liangmianya/dsh-synapse) [![npm 30d 24,679](https://img.shields.io/static/v1?label=npm+30d&message=24%2C679&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-synapse) [![最新发布 2026-11-24](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-24&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-synapse)
 <!-- END META -->
 
-> **功能**：把 DeepSeek Harness 的会话、追问与分支组织为可视地图。
+> **功能**：把同一 DSH 工作区内的会话、追问和分支组织成可交互地图。
 
-> **亮点**：[Q01](#research-q01) 与 [Q02](#research-q02) 将原生事件组织为可浏览地图，原生会话和模型仍由宿主负责。
+> **亮点**：[Q01](#research-q01) 的地图连接原生 fork 与追问，[Q02](#research-q02) 的按需读取避免让正文随完整布局复制。
 
-> **主要限制**：[Q02](#research-q02) 多实例修改仅警告仍可能覆盖；[Q04](#research-q04) 所查 API 的 Host 限制不足以证明全栈鉴权。
+> **主要限制**：[Q02](#research-q02) 的预算与预览不意味着正文完整；[Q03](#research-q03) 的部署访问控制与多进程覆盖仍要核对。
 
 **本文目录**
 
@@ -26,11 +26,10 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 什么用户需要会话地图，相比原生会话列表有何增量？](#detail-section-11)
-  - [Q02 · 地图怎样读取事件并组织会话与工作区？](#detail-section-12)
-  - [Q03 · 分支和追问是否真的调用宿主，失败时保存什么？](#detail-section-13)
-  - [Q04 · 删除、隐私、兼容及采用负担是什么？](#detail-section-14)
-  - [Q05 · 如何使分支结论的证据更便于比较？](#detail-section-15)
+  - [Q01 · 已有分支的研究者使用地图，相较原生列表有何增量？](#detail-section-11)
+  - [Q02 · 新版怎样减少正文在工作区和浏览器常驻，缺失时呈现什么？](#detail-section-12)
+  - [Q03 · 地图存储、访问控制与原生会话状态各由哪里负责？](#detail-section-13)
+  - [Q04 · 怎样测试地图确实帮助比较分支而没有新负担？](#detail-section-14)
 
 <a id="detail-section-1"></a>
 
@@ -40,9 +39,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：同工作区有多个会话与分支的 DSH 用户需要找回结论与来源。
+> **用途**：[Q01](#research-q01) 的用户需要在多个历史分支间定位原文并继续。
 
-原生会话列表和日志也能定位会话，但分支导航需人工操作。
+原生会话列表及日志。可视关系提供另一种导航，对答复和证明力仍要看来源。
 
 <a id="detail-section-3"></a>
 
@@ -51,65 +50,64 @@
 #### 能力
 
 | 能力 | 主要用途 | 使用条件与边界 |
-|---|---|---|
-| 事件投影 | 按工作区组织会话 | 依赖原生事件与日志 |
-| 地图浏览 | 查看分支和短预览 | 布局可能有多实例冲突 |
-| 原生 fork | 基于原会话创建分支 | 宿主拒绝时返回错误 |
-| 追问 | 向原会话提交消息 | retain/ready 后由宿主执行 |
+| --- | --- | --- |
+| 地图 | 定位已有会话或分支 | 原生是事实源 |
+| 按需正文 | 取出现有记录 | 缺失时只能显示预览 |
+| 原生继续 | 在原宿主 fork 或追问 | 接受请求不等于工作完成 |
 
-| 依赖或条件 | 是否必需 | 用途 | 不满足时 |
-|---|---|---|---|
-| 兼容 DSH 与 Node | 插件需要 | 会话与客户端 API | 启动或交互失败 |
-| 宿主会话日志 | 查看原文需要 | 构建投影和读取正文 | 不可读时返回 unavailable |
-| 本地存储 | 布局与预览需要 | 保存地图状态 | 布局无法持久保存 |
-| 模型供应商 | 发送追问需要 | 生成回复 | 调用失败或产生费用 |
+#### 启动与依赖
+
+| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
+| --- | --- | --- | --- |
+| 兼容 DSH Web 与会话服务 | 必需 | 挂载地图与原生会话 | 改用原生列表 |
+| 受控的原生日志目录 | 读取历史时所需 | 重建正文 | 只能预览或不可用 |
+| 独立布局状态 | 地图所需 | 保存布局和预览 | 核对写入与回退 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
-|---|---|---|
-| 准备 | 用户确认版本和工作区 | 多实例先停止冲突写入 |
-| 浏览 | 打开会话地图 | 缺失时回原生日志核对 |
-| 分支 | 选择原生 fork 点并追问 | 检查宿主是否接受及事件落盘 |
-| 恢复 | 备份布局并检查日志 | 不可读时不将地图当完整事实 |
+| --- | --- | --- |
+| 准备 | 用户选已有合成分支 | 标注原生来源 |
+| 查看 | 地图聚焦并查询正文 | 核对源序和完整性 |
+| 退出 | 正文不可用时回原生 | 单独核对留存状态 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
-|---|---|---|---|
-| 首次 | 安装与本地存储未知 | 核版本和工作区 | 兼容未测 |
-| 持续 | 追问模型费用未知 | 整理分支并核对来源 | 节时未知 |
-| 恢复 | 布局备份资源未知 | 核对并发写入与会话日志 | 全量恢复未测 |
+| --- | --- | --- | --- |
+| 首次 | 浏览器与宿主资源 | 选隔离配置 | 未测耗时 |
+| 持续 | 正文缓存和投影 | 核查布局与来源 | 大库未知 |
+| 失败恢复 | 可能重读原生日志 | 检查锁和分支 | 恢复成本未知 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
-|---|---|---|
-| 会话地图 | 已提交事件投影与原文读取 | 多实例或缺日志时完整性 |
-| 分支追问 | 调用宿主 fork 与 prompt | 模型任务正确或完成 |
-| 本地保存 | 临时文件替换与冲突警告 | 跨实例合并不丢布局 |
+| --- | --- | --- |
+| 分支导航 | 有联系和实际原生入口 | 查源准确率 |
+| 正文读取 | 按需分页与缺失预览 | 大日志与多会话质量 |
+| 退出 | 原生数据独立 | 实际状态清理 |
 
-> **思考**：[Q02](#research-q02) 多实例修改仅警告仍可能覆盖；[Q04](#research-q04) 所查 API 的 Host 限制不足以证明全栈鉴权。
+> **思考**：[Q02](#research-q02) 的预算与预览不意味着正文完整；[Q03](#research-q03) 的部署访问控制与多进程覆盖仍要核对。
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q01](#research-q01) 与 [Q02](#research-q02) 将原生事件组织为可浏览地图，原生会话和模型仍由宿主负责。
+> **亮点**：[Q01](#research-q01) 的地图连接原生 fork 与追问，[Q02](#research-q02) 的按需读取避免让正文随完整布局复制。
 
-[Q02](#research-q02) 事件和布局分离，但锁不自动合并其他实例更改；[Q03](#research-q03) 显式持有会话引用并释放。
+[Q02](#research-q02) 按版本限定缓存数据，[Q03](#research-q03) 的锁只限制竞争写入。
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-[Q02](#research-q02) 多实例修改仅警告仍可能覆盖；[Q04](#research-q04) 所查 API 的 Host 限制不足以证明全栈鉴权。
+[Q02](#research-q02) 的预算与预览不意味着正文完整；[Q03](#research-q03) 的部署访问控制与多进程覆盖仍要核对。
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-[Q04](#research-q04) 已有多分支的用户可先在隔离会话试地图并核对原生日志；地图缺项或多实例冲突时暂停并回原生列表。
+[Q04](#research-q04) 用隔离多分支和有答案的旧轮次核对来源；对不完整正文回原生查看。
 
 <a id="detail-section-7"></a>
 
@@ -117,18 +115,18 @@
 
 **核查状态**：已检查源码。
 
-固定版本投影与客户端桥接已查；未运行宿主和真实任务。
+已检查固定会话投影、正文分页、浏览器缓存及 API，未运行真实宿主。
 
-- 已检查：作者 README、包清单、源码路径 README.md、client.js、index.js、package.json 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 README.md、browser-cache.js、client.js、index.js、package.json、session-bodies.js 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：只读固定提交 README、清单、事件投影、文件持久化、客户端 fork/追问与 API 代表路径；未运行目标或宿主，未审计全部浏览器鉴权、迁移及布局交互。
-- 下一步：隔离宿主核对 fork 点、prompt、事件回放、日志缺失及双实例写入；按 [Q05](#research-q05) 比较分支来源找回。
+- 边界：固定根包、原生客户端、投影、日志读取及缓存源码；未操作实际会话。
+- 下一步：以合成分支核对原生位置、预览兜底、并发失败及退出。
 
 **分析版本**
 
 - **仓库**：[liangmianya/dsh-synapse](https://github.com/liangmianya/dsh-synapse)
-- **版本号**：0.5.6（[固定提交 fa62deb](https://github.com/liangmianya/dsh-synapse/tree/fa62deb836203a3196ef61c6404b4fdb66e56d0a)）
-- **版本日期**：2026-10-30（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：0.5.13（[固定提交 2c84823](https://github.com/liangmianya/dsh-synapse/tree/2c84823483ffbc869761a9a8ad1504e10b1421d7)）
+- **版本日期**：2026-11-30（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -136,9 +134,9 @@
 
 <a id="innovation"></a>
 
-[Q05](#research-q05) 假设用户选择的分支比较收据可改善证据回查；需排除现有等价界面并验证。
+[Q04](#research-q04) 的按分支证据比较，包含明确缺失与可追溯性验证。
 
-隔离宿主核对 fork 点、prompt、事件回放、日志缺失及双实例写入；按 [Q05](#research-q05) 比较分支来源找回。
+以合成分支核对原生位置、预览兜底、并发失败及退出。
 
 <a id="detail-section-9"></a>
 
@@ -151,240 +149,63 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .js | source | 3 | 3794 | 3201 | 401 | — |
-| .md | source | 5 | 781 | — | — | 6275 |
-| .js | test | 10 | 2300 | 1871 | 162 | — |
+| .js | source | 5 | 6766 | 5943 | 534 | — |
+| .md | source | 5 | 1120 | — | — | 13403 |
+| .js | test | 25 | 6090 | 5503 | 180 | — |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 23](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=23&color=737b86&logo=github)](https://github.com/liangmianya/dsh-synapse/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 16](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=16&color=737b86&logo=github)](https://github.com/liangmianya/dsh-synapse/issues?q=is%3Aissue+created%3A2026-10-02T09%3A18%3A30.076Z..2026-11-01T09%3A18%3A30.076Z) [![近30天关闭 10](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=10&color=737b86&logo=github)](https://github.com/liangmianya/dsh-synapse/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-10-02T09%3A18%3A30.076Z..2026-11-01T09%3A18%3A30.076Z)
+[![Issue 未关闭 30](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=30&color=737b86&logo=github)](https://github.com/liangmianya/dsh-synapse/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 10](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=10&color=737b86&logo=github)](https://github.com/liangmianya/dsh-synapse/issues?q=is%3Aissue+created%3A2026-11-02T03%3A14%3A18.784Z..2026-12-02T03%3A14%3A18.784Z) [![近30天关闭 3](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=3&color=737b86&logo=github)](https://github.com/liangmianya/dsh-synapse/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-02T03%3A14%3A18.784Z..2026-12-02T03%3A14%3A18.784Z)
 
 
 
-统计日期：2026-11-01。
+统计日期：2026-12-02。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：核查会话地图、原生 fork、追问和数据边界。
+**插件研究总目标**：以 fa62deb836203a3196ef61c6404b4fdb66e56d0a 为最后成功基线，核对新源码的分支导航、按需正文与退出成本。
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 什么用户需要会话地图，相比原生会话列表有何增量？
+### Q01 · 已有分支的研究者使用地图，相较原生列表有何增量？
 
-**研究主题**：场景与需求、贡献与相对优势
-
-#### 完整回答
-
-README:19、60-68 面向在同一工作区进行多次追问和分支的用户，把会话关系安排成可缩放地图；原生会话列表和直接打开日志是简单基线。源码投影已有事件，客户端调用宿主原生 fork 和 prompt，插件的增量是可视组织及导航，不是另一个模型或对话执行器。作者称保留原生会话事实源，实际来源找回准确率、节时和用户需求频率没有对照。
-
-#### 证据与依据
-
-**依据 1 · 作者声明**：[README.md:19-19](https://github.com/liangmianya/dsh-synapse/blob/fa62deb836203a3196ef61c6404b4fdb66e56d0a/README.md#L19-L19)
-
-作者描述工作区会话地图。
-
-```text
-把同一工作区中的会话、追问和分支组织成一张可浏览、可拖拽、可缩放的地图，同时保留 DSH 原生会话作为唯一事实来源。
-```
-
-**依据 2 · 作者声明**：[README.md:60-68](https://github.com/liangmianya/dsh-synapse/blob/fa62deb836203a3196ef61c6404b4fdb66e56d0a/README.md#L60-L68)
-
-作者列出地图、分支与归档操作。
-
-```text
-|---|---|
-| 对话地图 | 把连续追问、分支和不同会话放到同一张可操作的画布上。 |
-| 保留真实分支 | 按 DSH 原生 fork 关系连接卡片，不制造另一套会话历史。 |
-| 追问更顺手 | 选中回答中的文字可直接带入新的追问；常用补充词可编辑。 |
-| 双向同步 | 在地图或 DSH 原生对话中切换会话，当前上下文保持一致。 |
-| 过程不挡路 | 工具调用与结果按 `callId` 折叠进对应回答，只显示「工具 N」。 |
-| 可移动入口 | 顶部「对话 / 会话地图」开关可拖动、记忆位置、双击复位。 |
-| 详情侧栏 | 点卡片在右侧展开整轮详情：完整回答、工具过程、追问 / 分支 / 打开 DSH。 |
-| 归档一致 | 归档在地图与 DSH 侧栏之间共用同一份集合，不会各记一套。 |
-```
-
-**依据 3 · 源码核查**：[client.js:445-459](https://github.com/liangmianya/dsh-synapse/blob/fa62deb836203a3196ef61c6404b4fdb66e56d0a/client.js#L445-L459)
-
-调用原生 fork 与消息桥。
-
-<details>
-<summary>查看原文（15行）</summary>
-
-```text
-        if (event.data.type === 'synapse:fork-session') {
-          const atSeq = Number.isInteger(event.data.atSeq) ? event.data.atSeq : undefined
-          ctx.sessions.fork({ sessionId: event.data.sessionId, atSeq, increaseTitle: true }).then(id => {
-            const snapshot = ctx.sessions.list.getSnapshot()
-            send('synapse:forked-session', { requestId: event.data.requestId, session: { id, title: snapshot.byId[id]?.displayTitle ?? 'DSH 分支' } })
-          }).catch(() => { send('synapse:bridge-error', { message: 'DSH 分支创建失败，请确认源会话已经完成当前轮次' }) })
-          return
-        }
-        if (event.data.type === 'synapse:send-message') {
-          const text = typeof event.data.text === 'string' ? event.data.text.trim() : ''
-          if (text === '') return send('synapse:bridge-error', { requestId: event.data.requestId, message: '消息不能为空' })
-          prompt(event.data.sessionId, text).then(() => {
-            send('synapse:message-sent', { requestId: event.data.requestId, sessionId: event.data.sessionId })
-          }).catch(error => {
-            send('synapse:bridge-error', { requestId: event.data.requestId, message: error instanceof Error ? error.message : 'DSH 消息发送失败' })
-```
-
-</details>
-
-#### 缺口
-
-- 没有同任务对原生会话列表和人工查日志的对照
-  **影响**：不能推断来源定位准确率或节时
-  **进一步探讨**：固定多分支任务比较定位、恢复和人工时间。
-
-<a id="research-q02"></a>
-
-<a id="detail-section-12"></a>
-
-### Q02 · 地图怎样读取事件并组织会话与工作区？
-
-**研究主题**：功能与机制、工程质量与复用
+**研究主题**：场景与需求、贡献与相对优势、功能与机制
 
 #### 完整回答
 
-index.js:230-255 从 session.snapshotEvents 及后续提交事件投影到工作区和线程，并跳过隐藏会话；1082-1092 对打开会话从事件读正文，关闭会话从日志读取，不可读则返回 unavailable。README:98-103 说明本地保留布局及短预览，正文由 DSH 日志提供。index.js:336-349 在写入前检测其他实例修改并警告，之后以锁、临时文件和 rename 写入；该检查不是跨进程合并，注释明确仍可能覆盖。投影与磁盘可靠性、日志缺失及多实例最终状态未运行验证。
+同一个工作区多次追问后，用户要找回分支点、引用与下一轮上下文。地图把线性会话列表组织成关系图，可在宿主开分支或提交追问。插件接收只是回执，原生 Agent 执行和持久日志仍是依据。追问前保留会话引用并等就绪，调用后释放；创建分支也委托原生 sessions.fork，失败返回错误。因此增量主要是查看和导航，正确引用或模型交付不能从地图状态推断。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[index.js:230-255](https://github.com/liangmianya/dsh-synapse/blob/fa62deb836203a3196ef61c6404b4fdb66e56d0a/index.js#L230-L255)
+**依据 1 · 源码核查**：[index.js:1303-1309](https://github.com/liangmianya/dsh-synapse/blob/2c84823483ffbc869761a9a8ad1504e10b1421d7/index.js#L1303-L1309)
 
-已提交事件投影和隐藏会话。
-
-<details>
-<summary>查看原文（26行）</summary>
+宿主 Web 注册画布静态资源及投影 API。
 
 ```text
-  /** Replay one live DSH session into the dedicated projection workspace. */
-  async projectSession(session, replayFrom = 0, workspaceTitle = 'DSH 任务') {
-    return this.mutate(() => {
-      if (this.state.hiddenSessionIds.includes(session.id)) return null
-      const workspace = this.dshWorkspace(sessionCwd(session), workspaceTitle)
-      const thread = this.dshThread(workspace, session)
-      // `snapshotEvents()` replaces the removed `session.events` getter. It is
-      // marked deprecated because DSH is moving complete logs out of memory, but
-      // rebuilding this canvas from history needs the full sequence and the
-      // reader is the only complete-log access a plugin still has.
-      for (const event of session.snapshotEvents()) {
-        if (event.seq >= replayFrom) this.projectEventInto(workspace, thread, event)
-      }
-      return structuredClone(thread)
-    }, { deferred: true })
-  }
-
-  /** Project one committed DSH session event. Repeated sequence numbers are ignored. */
-  async projectEvent(session, event, workspaceTitle = 'DSH 任务') {
-    return this.mutate(() => {
-      if (this.state.hiddenSessionIds.includes(session.id)) return null
-      const workspace = this.dshWorkspace(sessionCwd(session), workspaceTitle)
-      const thread = this.dshThread(workspace, session)
-      this.projectEventInto(workspace, thread, event)
-      return structuredClone(thread)
-    }, { deferred: true })
+  ctx.effect(() => ctx.webServer.register({ kind: 'exact', path: '/synapse', handler: (_req, res) => { res.writeHead(302, { location: './synapse/' }); res.end() } }), 'synapse: redirect')
+  ctx.effect(() => ctx.webServer.register({ kind: 'exact', path: '/synapse/', handler: (_req, res) => { sendFile(res, 'text/html; charset=utf-8', page()) } }), 'synapse: page')
+  ctx.effect(() => ctx.webServer.register({ kind: 'exact', path: '/synapse/app.js', handler: async (_req, res) => { sendFile(res, 'text/javascript; charset=utf-8', await readFile(new URL('./app.js', import.meta.url), 'utf8')) } }), 'synapse: app')
+  ctx.effect(() => ctx.webServer.register({ kind: 'exact', path: '/synapse/browser-cache.js', handler: async (_req, res) => { sendFile(res, 'text/javascript; charset=utf-8', await readFile(new URL('./browser-cache.js', import.meta.url), 'utf8')) } }), 'synapse: browser cache')
+  ctx.effect(() => ctx.webServer.register({ kind: 'exact', path: '/synapse/styles.css', handler: async (_req, res) => { sendFile(res, 'text/css; charset=utf-8', await readFile(new URL('./styles.css', import.meta.url), 'utf8')) } }), 'synapse: styles')
+  ctx.effect(() => ctx.webServer.register({ kind: 'exact', path: '/synapse/deepseek-mark.svg', handler: async (_req, res) => { sendFile(res, 'image/svg+xml', await readFile(new URL('./deepseek-mark.svg', import.meta.url), 'utf8')) } }), 'synapse: DeepSeek mark')
+  ctx.effect(() => ctx.webServer.register({ kind: 'prefix', path: '/synapse/api', handler: api }), 'synapse: api')
 ```
 
-</details>
+**依据 2 · 源码核查**：[client.js:78-96](https://github.com/liangmianya/dsh-synapse/blob/2c84823483ffbc869761a9a8ad1504e10b1421d7/client.js#L78-L96)
 
-**依据 2 · 源码核查**：[index.js:1082-1092](https://github.com/liangmianya/dsh-synapse/blob/fa62deb836203a3196ef61c6404b4fdb66e56d0a/index.js#L1082-L1092)
-
-按需读在线事件或关闭会话日志。
-
-<details>
-<summary>查看原文（11行）</summary>
-
-```text
-        if (wanted !== null && !wanted.has(message.sourceSeq)) continue
-        messages[String(message.sourceSeq)] = { text: message.text, truncated: message.truncated === true, process: message.process ?? [], local: true }
-      }
-      return { messages }
-    }
-    const session = ctx.sessions.list().find(candidate => candidate.id === thread.dshSessionId)
-    if (session !== undefined) return { messages: bodiesFromEvents(thread, session.snapshotEvents(), seqs) }
-    // Closed session: read its log from disk, which is where the body lives.
-    const events = await sessionLog.events(thread.dshSessionId)
-    if (events === null) return { messages: {}, unavailable: true }
-    return { messages: bodiesFromEvents(thread, events, seqs) }
-```
-
-</details>
-
-**依据 3 · 源码核查**：[index.js:336-349](https://github.com/liangmianya/dsh-synapse/blob/fa62deb836203a3196ef61c6404b4fdb66e56d0a/index.js#L336-L349)
-
-外部修改警告与文件写入。
-
-<details>
-<summary>查看原文（14行）</summary>
-
-```text
-      this.lastKnownMtime = before
-      if (!this.externalModWarned) {
-        this.externalModWarned = true
-        process.stderr.write('synapse: workspaces.json 已被另一个 dsh web 实例修改，本实例的写入可能覆盖其更改——请只运行一个实例\n')
-      }
-    }
-    await this.acquireLock()
-    try {
-      const temporaryFile = `${this.dataFile}.${process.pid}.tmp`
-      await writeFile(temporaryFile, `${JSON.stringify(this.state)}\n`, 'utf8')
-      await rename(temporaryFile, this.dataFile)
-      this.lastKnownMtime = (await stat(this.dataFile)).mtimeMs
-    } finally {
-      await this.releaseLock()
-```
-
-</details>
-
-**依据 4 · 作者声明**：[README.md:98-103](https://github.com/liangmianya/dsh-synapse/blob/fa62deb836203a3196ef61c6404b4fdb66e56d0a/README.md#L98-L103)
-
-作者说明正文和本地预览边界。
-
-```text
-## 与 DSH 的边界
-
-- DSH session log 保存真实会话内容；Synapse 只投影已提交的事件。
-- Synapse 只保存画布布局和每轮对话的短预览，消息正文始终从 DSH 会话记录按需读取；`$DSH_HOME/synapse/` 删除后不会丢会话，只会丢布局。
-- 插件不修改 prompt、模型请求、工具 schema、provider 路由或可复用 KV-cache 前缀。
-- 内置 patch 由 profile 的 bundle 列表引入，桌面 App（`desktop`）与命令行（`web`）都适用。
-```
-
-#### 缺口
-
-- 未测试多实例并发、日志缺失和大量会话
-  **影响**：不能保证地图完整或布局写入无丢失
-  **进一步探讨**：隔离宿主重放事件并模拟两实例及日志不可读。
-
-<a id="research-q03"></a>
-
-<a id="detail-section-13"></a>
-
-### Q03 · 分支和追问是否真的调用宿主，失败时保存什么？
-
-**研究主题**：功能与机制、缺陷与关键质疑
-
-#### 完整回答
-
-client.js:78-96 对追问先 retain 目标会话并等待 ready，调用原生 session.prompt，finally 释放引用；445-459 创建分支调用 ctx.sessions.fork，发送消息经同一 prompt 封装并将成功或错误回给界面。一次调用成功代表宿主接受了相应操作，不证明模型回复正确或分支中的任务完成；无法打开会话或 fork 失败会进入错误分支。真实宿主、超时、取消和事件落盘未测。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[client.js:78-96](https://github.com/liangmianya/dsh-synapse/blob/fa62deb836203a3196ef61c6404b4fdb66e56d0a/client.js#L78-L96)
-
-retain、ready、prompt 与释放。
+浏览器保留宿主会话引用、排入提示并释放。
 
 <details>
 <summary>查看原文（19行）</summary>
 
 ```text
-    module.exports.inject = ['sessions', 'workspaces', 'uiWorkspace', 'uiConversation']
+    module.exports.inject = ['sessions', 'workspaces', 'uiWorkspace', 'uiConversation', 'layout']
     module.exports.apply = ctx => {
       const prompt = async (sessionId, text) => {
         // 0.1.7 owns Session lifetime explicitly: `scope()` only borrows an
@@ -407,12 +228,12 @@ retain、ready、prompt 与释放。
 
 </details>
 
-**依据 2 · 源码核查**：[client.js:445-459](https://github.com/liangmianya/dsh-synapse/blob/fa62deb836203a3196ef61c6404b4fdb66e56d0a/client.js#L445-L459)
+**依据 3 · 源码核查**：[client.js:770-785](https://github.com/liangmianya/dsh-synapse/blob/2c84823483ffbc869761a9a8ad1504e10b1421d7/client.js#L770-L785)
 
-原生 fork 和消息结果。
+调用宿主 fork 或 prompt 后回写结果。
 
 <details>
-<summary>查看原文（15行）</summary>
+<summary>查看原文（16行）</summary>
 
 ```text
         if (event.data.type === 'synapse:fork-session') {
@@ -430,120 +251,300 @@ retain、ready、prompt 与释放。
             send('synapse:message-sent', { requestId: event.data.requestId, sessionId: event.data.sessionId })
           }).catch(error => {
             send('synapse:bridge-error', { requestId: event.data.requestId, message: error instanceof Error ? error.message : 'DSH 消息发送失败' })
+          })
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[index.js:230-255](https://github.com/liangmianya/dsh-synapse/blob/fa62deb836203a3196ef61c6404b4fdb66e56d0a/index.js#L230-L255)
+**依据 4 · 作者声明**：[README.md:53-69](https://github.com/liangmianya/dsh-synapse/blob/2c84823483ffbc869761a9a8ad1504e10b1421d7/README.md#L53-L69)
 
-事件后续投影。
+作者说明聚焦、分支工作流及原生会话边界。
 
 <details>
-<summary>查看原文（26行）</summary>
+<summary>查看原文（17行）</summary>
 
 ```text
-  /** Replay one live DSH session into the dedicated projection workspace. */
-  async projectSession(session, replayFrom = 0, workspaceTitle = 'DSH 任务') {
-    return this.mutate(() => {
-      if (this.state.hiddenSessionIds.includes(session.id)) return null
-      const workspace = this.dshWorkspace(sessionCwd(session), workspaceTitle)
-      const thread = this.dshThread(workspace, session)
-      // `snapshotEvents()` replaces the removed `session.events` getter. It is
-      // marked deprecated because DSH is moving complete logs out of memory, but
-      // rebuilding this canvas from history needs the full sequence and the
-      // reader is the only complete-log access a plugin still has.
-      for (const event of session.snapshotEvents()) {
-        if (event.seq >= replayFrom) this.projectEventInto(workspace, thread, event)
-      }
-      return structuredClone(thread)
-    }, { deferred: true })
-  }
+| 🗺️ 对话地图 | 把连续追问、分支和不同会话放到同一张画布上，顺着连线回顾思路。 |
+| 🎯 聚焦与折叠 | 专注选中会话及其派生分支，收起暂时不看的内容；切换范围时保持镜头、缩放和卡片位置。 |
+| 🌿 原生分支 | 从历史回答尝试另一条路线，卡片按 DSH 原生 fork 关系连接。 |
+| 💬 快捷追问 | 选中回答中的文字直接带入新追问，常用补充词也可以自己编辑。 |
+| 🔄 双向同步 | 在地图或 DSH 原生对话中切换会话，当前上下文保持一致。 |
+| 🧰 折叠工具过程 | 工具调用与结果收进对应回答；卡片保留「工具 N」入口，需要时再查看。 |
+| 📖 整轮详情 | 点卡片在右侧阅读完整回答、工具过程，并继续追问、开分支或打开 DSH。 |
+| ✋ 自由布局 | 拖拽卡片、平移和缩放画布；顶部视图开关也能拖动、记忆位置、双击复位。 |
+| 🗂️ 一致归档 | 地图与 DSH 侧栏共用同一份归档集合。 |
 
-  /** Project one committed DSH session event. Repeated sequence numbers are ignored. */
-  async projectEvent(session, event, workspaceTitle = 'DSH 任务') {
-    return this.mutate(() => {
-      if (this.state.hiddenSessionIds.includes(session.id)) return null
-      const workspace = this.dshWorkspace(sessionCwd(session), workspaceTitle)
-      const thread = this.dshThread(workspace, session)
-      this.projectEventInto(workspace, thread, event)
-      return structuredClone(thread)
-    }, { deferred: true })
+**适合这些时刻**
+
+- **对比方案**：从同一个问题开出不同分支，保留各自的探索路径。
+- **回顾研究**：沿着会话链条找到关键回答，聚焦当前主题、折叠无关内容。
+- **继续追问**：点开一轮回答、带上选中的文字，在原有会话里继续推进。
+
+DSH 原生会话始终是唯一事实来源。Synapse 保存地图布局和短预览，完整正文按需读取；拖动卡片不会改变会话上下文。更多说明见[架构与边界](docs/architecture.md)。
 ```
 
 </details>
 
 #### 缺口
 
-- 未测试宿主的 fork 和写入竞态
-  **影响**：不能断言分支关系完整或消息已持久落盘
-  **进一步探讨**：固定宿主对照 fork 点、失败、关闭及会话日志。
+- 真实复杂分支任务、用户需求和来源查找耗时未验证
+  **影响**：不能承诺比原生列表更准确或更快
+  **进一步探讨**：以已有答案的多分支合成任务比较来源定位和正确继续率
 
-<a id="research-q04"></a>
+<a id="research-q02"></a>
 
-<a id="detail-section-14"></a>
+<a id="detail-section-12"></a>
 
-### Q04 · 删除、隐私、兼容及采用负担是什么？
+### Q02 · 新版怎样减少正文在工作区和浏览器常驻，缺失时呈现什么？
 
-**研究主题**：依赖、兼容与流程、效果与总成本、采用判断
+**研究主题**：功能与机制、工程质量与复用、缺陷与关键质疑
 
 #### 完整回答
 
-package.json:29-30、33-45 声明 Node >=22.19 与 Web 客户端依赖，README:23-27 声明 DSH >=0.1.7-rc.2；这些是依赖声明而不是当前宿主验收。index.js:1094-1107 的 /synapse API 本地检查 Host（可配置 trustedHosts），这些行未显示 Origin 或用户认证；宿主其它层的保护和实际可访问性未审计，不能据此宣称可被攻击或完全安全。README:100-101 说明地图目录含短预览和布局，删除它不等于删除原始会话；用户仍需保护本地记录。适合已有多分支的用户先在隔离会话比较原生列表，地图缺项、提示冲突或版本不兼容时回原生日志；时间和模型费用未知。
+本地布局状态更新到 v5，将旧正文变成预览并保留键与长度。画布按线程的源序请求一页正文；优先在活跃会话读快照，否则读原生日志。在日志超过限制或不可读时回带原因的短预览。实际响应按序列化字节分页，客户端给缓存和并发定义上限、只接收仍符合当前修订的结果。这样减少默认常驻数据，但字节限制、缺失和分页都不能被解释成该内容不存在。投影对分支的继承历史按原生切点避免重复，仍需要和原生会话逐项核对。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[package.json:29-30](https://github.com/liangmianya/dsh-synapse/blob/fa62deb836203a3196ef61c6404b4fdb66e56d0a/package.json#L29-L30)
+**依据 1 · 源码核查**：[index.js:844-868](https://github.com/liangmianya/dsh-synapse/blob/2c84823483ffbc869761a9a8ad1504e10b1421d7/index.js#L844-L868)
 
-Node 声明。
-
-```text
-  "engines": {
-    "node": ">=22.19.0"
-```
-
-**依据 2 · 源码核查**：[package.json:33-45](https://github.com/liangmianya/dsh-synapse/blob/fa62deb836203a3196ef61c6404b4fdb66e56d0a/package.json#L33-L45)
-
-bundle 和宿主客户端注入。
+v5 把明确受限的文本预览写入布局。
 
 <details>
-<summary>查看原文（13行）</summary>
+<summary>查看原文（25行）</summary>
 
 ```text
-  "dsh": {
-    "bundle": {
-      "patch": "./cordis.patch.yml"
-    },
-    "client": {
-      "platform": "web",
-      "inject": [
-        "@deepseek-ai/dsh-api-session-controller",
-        "@deepseek-ai/dsh-api-workspace-controller",
-        "@deepseek-ai/dsh-client-ui-conversation",
-        "@deepseek-ai/dsh-client-ui-workspace"
-      ],
-      "immediately": false
+  // re-read from the DSH session log on demand. Existing bodies become previews.
+  if (state.version < 5) {
+    for (const workspace of state.workspaces) {
+      for (const thread of workspace.threads ?? []) {
+        if (Array.isArray(thread.messages)) thread.messages = thread.messages.map(toStoredMessage)
+        if (Array.isArray(thread.pendingProcess)) thread.pendingProcess = thread.pendingProcess.map(toStoredProcess)
+      }
+    }
+    state.version = 5
+    migrated = true
+  }
+  return { state, migrated }
+}
+
+/** v4 message → v5 message: keep identity and a preview, drop the body. */
+function toStoredMessage(message) {
+  const normalized = typeof message?.text === 'string' ? message.text.trim() : ''
+  const text = normalized === '' ? '' : excerptOf(normalized)
+  const process = Array.isArray(message?.process) ? message.process.map(toStoredProcess) : message?.process
+  return {
+    ...message,
+    text,
+    length: normalized.length,
+    truncated: text.length < normalized.length,
+    ...(process === undefined ? {} : { process }),
 ```
 
 </details>
 
-**依据 3 · 作者声明**：[README.md:23-27](https://github.com/liangmianya/dsh-synapse/blob/fa62deb836203a3196ef61c6404b4fdb66e56d0a/README.md#L23-L27)
+**依据 2 · 源码核查**：[index.js:1165-1174](https://github.com/liangmianya/dsh-synapse/blob/2c84823483ffbc869761a9a8ad1504e10b1421d7/index.js#L1165-L1174)
 
-作者给出 DSH 最低版本。
-
-```text
-## 快速安装
-
-需要 DeepSeek Harness `>= 0.1.7-rc.2`（本插件依赖该版本的 Host 会话与 Client 服务接口）和 Node.js `>= 22.19.0`。
-
-> **兼容性提示：** 本版本包含破坏性变更，仅支持 DeepSeek Harness `>= 0.1.7-rc.2`，不再兼容更早版本。
-```
-
-**依据 4 · 源码核查**：[index.js:1094-1107](https://github.com/liangmianya/dsh-synapse/blob/fa62deb836203a3196ef61c6404b4fdb66e56d0a/index.js#L1094-L1107)
-
-所查 API 的 Host 限制及操作入口。
+父历史已投影，分支仅回放自己的事件。
 
 <details>
-<summary>查看原文（14行）</summary>
+<summary>查看原文（10行）</summary>
+
+```text
+  const replaySession = session => {
+    // Forks inherit their parent's log. The canvas already represents that
+    // history through the parent node, so only project the child's live tail:
+    // `inheritedEventCount` is 0 without a fork and the durable cut with one.
+    const replayFrom = session.inheritedEventCount ?? 0
+    void store.projectSession(session, replayFrom, projectionWorkspaceTitle, { returnThread: false }).catch(reportProjectionFailure)
+  }
+  // Buffer live events per session and flush them in one write per microtask,
+  // so a burst of turn events coalesces into a single save instead of N.
+  const projectionQueue = []
+```
+
+</details>
+
+**依据 3 · 源码核查**：[index.js:1204-1231](https://github.com/liangmianya/dsh-synapse/blob/2c84823483ffbc869761a9a8ad1504e10b1421d7/index.js#L1204-L1231)
+
+分批选择源序，读取 live 快照或日志，无法读取时保留显式预览。
+
+<details>
+<summary>查看原文（28行）</summary>
+
+```text
+    const located = await store.readThread(threadId)
+    if (located === null) throw new NotFoundError('会话不存在')
+    const { thread } = located
+    const wanted = seqs === null ? null : new Set(seqs)
+    const candidates = (thread.messages ?? []).filter(message => Number.isSafeInteger(message.sourceSeq) && (wanted === null || wanted.has(message.sourceSeq)))
+    const selected = candidates.slice(cursor, cursor + limit)
+    let payloads = {}
+    let unavailable = false
+    let warning
+    if (thread.dshSessionId === null) {
+      for (const message of selected) payloads[String(message.sourceSeq)] = { ...previewBody(message, 'local'), previewOnly: false, local: true }
+    } else if (selected.length > 0) {
+      const session = ctx.sessions.list().find(candidate => candidate.id === thread.dshSessionId)
+      let events
+      try {
+        events = session !== undefined ? session.snapshotEvents() : await sessionLog.events(thread.dshSessionId, bodySelection(selected))
+      } catch (error) {
+        if (!(error instanceof LogLimitError)) throw error
+        warning = error.message
+        for (const message of selected) payloads[String(message.sourceSeq)] = previewBody(message, 'limit')
+      }
+      if (events) payloads = bodiesFromEvents({ messages: selected }, events, null)
+      else if (!warning) {
+        unavailable = true
+        for (const message of selected) payloads[String(message.sourceSeq)] = previewBody(message, 'unavailable')
+      }
+    }
+    return { ...bodyPage(selected, payloads, cursor, candidates.length), ...(unavailable ? { unavailable: true } : {}), ...(warning ? { warning } : {}) }
+```
+
+</details>
+
+**依据 4 · 源码核查**：[session-bodies.js:192-212](https://github.com/liangmianya/dsh-synapse/blob/2c84823483ffbc869761a9a8ad1504e10b1421d7/session-bodies.js#L192-L212)
+
+正文预算、预览和后续分页。
+
+<details>
+<summary>查看原文（21行）</summary>
+
+```text
+export function previewBody(message, reason) {
+  return { ...boundedMessage(message, boundedString(message.text ?? '', BODY_LIMITS.textBytes, message.truncated === true)),
+    previewOnly: true, reason }
+}
+
+/** Reserve envelope space and count the actual escaped UTF-8 response. */
+export function bodyPage(messages, payloads, cursor, total) {
+  const response = { messages: {}, cursor, nextCursor: null, total }
+  let size = jsonBytes(response) + 1024
+  let consumed = 0
+  for (const message of messages) {
+    const key = String(message.sourceSeq)
+    const payload = payloads[key] ?? previewBody(message, 'missing')
+    const bytes = jsonBytes(key) + jsonBytes(payload) + 2
+    if (size + bytes > BODY_LIMITS.responseBytes) break
+    response.messages[key] = payload
+    size += bytes
+    consumed += 1
+  }
+  if (cursor + consumed < total) response.nextCursor = cursor + consumed
+  return response
+```
+
+</details>
+
+**依据 5 · 源码核查**：[browser-cache.js:1-8](https://github.com/liangmianya/dsh-synapse/blob/2c84823483ffbc869761a9a8ad1504e10b1421d7/browser-cache.js#L1-L8)
+
+缓存大小及调度边界。
+
+```text
+// Browser-only helpers, with no dependency on DSH or a DOM. Byte accounting
+// uses UTF-16 string storage plus object/key allowances, not exact heap size.
+const SynapseCache = (() => {
+  const LIMITS = Object.freeze({
+    bodyBytes: 16 * 1024 * 1024, bodyEntries: 512,
+    markdownBytes: 4 * 1024 * 1024, markdownEntries: 256,
+    markdownEntryBytes: 512 * 1024, requests: 2, batch: 20, wanted: 256,
+  })
+```
+
+**依据 6 · 源码核查**：[browser-cache.js:242-262](https://github.com/liangmianya/dsh-synapse/blob/2c84823483ffbc869761a9a8ad1504e10b1421d7/browser-cache.js#L242-L262)
+
+使用分页结果并检查当前 revision。
+
+<details>
+<summary>查看原文（21行）</summary>
+
+```text
+    async run(job) {
+      let changed = false
+      try {
+        let cursor = 0
+        while (this.jobs.has(job) && !job.controller.signal.aborted) {
+          const threadId = job.entries[0].threadId
+          const seqs = job.entries.map(entry => entry.seq)
+          const response = await this.request(`/synapse/api/threads/${threadId}/full?seqs=${seqs.join(',')}&cursor=${cursor}&limit=${this.batch}`, job.controller.signal)
+          if (!this.jobs.has(job) || job.controller.signal.aborted) return
+          for (const [seq, payload] of Object.entries(response.messages ?? {})) {
+            const entry = job.entries.find(item => item.seq === Number(seq))
+            if (!entry || !this.current(entry) || payload === null || typeof payload !== 'object') continue
+            this.cache.set(threadId, entry.seq, entry.revision, payload)
+            changed = true
+          }
+          if (response.nextCursor === null || response.nextCursor === undefined) break
+          if (!Number.isSafeInteger(response.nextCursor) || response.nextCursor <= cursor || response.nextCursor >= seqs.length) throw new Error('正文分页游标无效')
+          cursor = response.nextCursor
+        }
+        for (const entry of job.entries) {
+          if (this.current(entry) && this.cache.get(entry.threadId, entry.seq, entry.revision) === undefined) { this.failures.add(entry.key); changed = true }
+```
+
+</details>
+
+#### 缺口
+
+- 大体量日志、切换过程中缓存失效与真实性能未测
+  **影响**：无法以源码预算值代替内存或延迟实测
+  **进一步探讨**：使用合成的大对话对照页完整性、超限、缺失与渲染等待
+
+<a id="research-q03"></a>
+
+<a id="detail-section-13"></a>
+
+### Q03 · 地图存储、访问控制与原生会话状态各由哪里负责？
+
+**研究主题**：依赖、兼容与流程、缺陷与关键质疑、工程质量与复用
+
+#### 完整回答
+
+地图保存布局和短预览，原生会话为正文依据。状态写入有外部修改告警、排他锁、临时文件替换，锁冲突可能暂不保存并排重试；未合并多个实例内存状态，不能将锁当成协同编辑。地图 API 自己检查 Host，正文是需要额外关注的读取面，部署者应以实际访问策略判断。删除或停用地图不能据此认为原生记录已删除，浏览器缓存和历史也需要按各自作用范围查验。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[index.js:485-506](https://github.com/liangmianya/dsh-synapse/blob/2c84823483ffbc869761a9a8ad1504e10b1421d7/index.js#L485-L506)
+
+检测外部写入，锁和原子替换仍不进行状态合并。
+
+<details>
+<summary>查看原文（22行）</summary>
+
+```text
+    const before = await this.fileMtime()
+    if (this.lastKnownMtime !== null && before !== null && before !== this.lastKnownMtime) {
+      this.lastKnownMtime = before
+      if (!this.externalModWarned) {
+        this.externalModWarned = true
+        process.stderr.write('synapse: workspaces.json 已被另一个 dsh web 实例修改，本实例的写入可能覆盖其更改——请只运行一个实例\n')
+      }
+    }
+    if (!(await this.acquireLock())) {
+      this.dirty = true
+      this.scheduleRetry()
+      const error = new Error('synapse: 另一个 dsh web 实例正在写入 workspaces.json，本次修改暂未保存')
+      error.code = 'SYNAPSE_STORE_LOCKED'
+      throw error
+    }
+    try {
+      const temporaryFile = `${this.dataFile}.${process.pid}.tmp`
+      await writeFile(temporaryFile, `${JSON.stringify(this.state)}\n`, 'utf8')
+      await rename(temporaryFile, this.dataFile)
+      this.lastKnownMtime = (await stat(this.dataFile)).mtimeMs
+    } finally {
+      await this.releaseLock()
+```
+
+</details>
+
+**依据 2 · 源码核查**：[index.js:1233-1243](https://github.com/liangmianya/dsh-synapse/blob/2c84823483ffbc869761a9a8ad1504e10b1421d7/index.js#L1233-L1243)
+
+独立 API 采用自有 Host 限制，需要结合部署检查身份。
+
+<details>
+<summary>查看原文（11行）</summary>
 
 ```text
   // The DSH /api browser-trust fence does not cover /synapse routes, so this
@@ -556,66 +557,114 @@ bundle 和宿主客户端注入。
       const hostname = (typeof req.headers.host === 'string' ? req.headers.host : '').replace(/:\d+$/, '').toLowerCase()
       if (!trustedHosts.has(hostname)) return sendJson(res, 403, { error: '不被信任的 Host' })
       const path = new URL(req.url ?? '/', 'http://dsh.local').pathname
-      if (path === '/synapse/api/reset' && req.method === 'POST') return sendJson(res, 200, await store.clearLegacy(ctx.sessions.list()))
-      if (path === '/synapse/api/workspaces') {
-        if (req.method === 'GET') return sendJson(res, 200, { workspaces: await store.list() })
-        if (req.method === 'POST') return sendJson(res, 201, { workspace: await store.create((await readJson(req)).title) })
+      if (path === '/synapse/api/info' && req.method === 'GET') return sendJson(res, 200, PLUGIN_INFO)
 ```
 
 </details>
 
-**依据 5 · 作者声明**：[README.md:98-103](https://github.com/liangmianya/dsh-synapse/blob/fa62deb836203a3196ef61c6404b4fdb66e56d0a/README.md#L98-L103)
+**依据 3 · 源码核查**：[index.js:1204-1231](https://github.com/liangmianya/dsh-synapse/blob/2c84823483ffbc869761a9a8ad1504e10b1421d7/index.js#L1204-L1231)
 
-作者区分本地预览与原始日志。
+分批选择源序，读取 live 快照或日志，无法读取时保留显式预览。
+
+<details>
+<summary>查看原文（28行）</summary>
 
 ```text
-## 与 DSH 的边界
-
-- DSH session log 保存真实会话内容；Synapse 只投影已提交的事件。
-- Synapse 只保存画布布局和每轮对话的短预览，消息正文始终从 DSH 会话记录按需读取；`$DSH_HOME/synapse/` 删除后不会丢会话，只会丢布局。
-- 插件不修改 prompt、模型请求、工具 schema、provider 路由或可复用 KV-cache 前缀。
-- 内置 patch 由 profile 的 bundle 列表引入，桌面 App（`desktop`）与命令行（`web`）都适用。
+    const located = await store.readThread(threadId)
+    if (located === null) throw new NotFoundError('会话不存在')
+    const { thread } = located
+    const wanted = seqs === null ? null : new Set(seqs)
+    const candidates = (thread.messages ?? []).filter(message => Number.isSafeInteger(message.sourceSeq) && (wanted === null || wanted.has(message.sourceSeq)))
+    const selected = candidates.slice(cursor, cursor + limit)
+    let payloads = {}
+    let unavailable = false
+    let warning
+    if (thread.dshSessionId === null) {
+      for (const message of selected) payloads[String(message.sourceSeq)] = { ...previewBody(message, 'local'), previewOnly: false, local: true }
+    } else if (selected.length > 0) {
+      const session = ctx.sessions.list().find(candidate => candidate.id === thread.dshSessionId)
+      let events
+      try {
+        events = session !== undefined ? session.snapshotEvents() : await sessionLog.events(thread.dshSessionId, bodySelection(selected))
+      } catch (error) {
+        if (!(error instanceof LogLimitError)) throw error
+        warning = error.message
+        for (const message of selected) payloads[String(message.sourceSeq)] = previewBody(message, 'limit')
+      }
+      if (events) payloads = bodiesFromEvents({ messages: selected }, events, null)
+      else if (!warning) {
+        unavailable = true
+        for (const message of selected) payloads[String(message.sourceSeq)] = previewBody(message, 'unavailable')
+      }
+    }
+    return { ...bodyPage(selected, payloads, cursor, candidates.length), ...(unavailable ? { unavailable: true } : {}), ...(warning ? { warning } : {}) }
 ```
+
+</details>
+
+**依据 4 · 源码核查**：[index.js:844-868](https://github.com/liangmianya/dsh-synapse/blob/2c84823483ffbc869761a9a8ad1504e10b1421d7/index.js#L844-L868)
+
+布局只保留预览，但仍可能含敏感信息。
+
+<details>
+<summary>查看原文（25行）</summary>
+
+```text
+  // re-read from the DSH session log on demand. Existing bodies become previews.
+  if (state.version < 5) {
+    for (const workspace of state.workspaces) {
+      for (const thread of workspace.threads ?? []) {
+        if (Array.isArray(thread.messages)) thread.messages = thread.messages.map(toStoredMessage)
+        if (Array.isArray(thread.pendingProcess)) thread.pendingProcess = thread.pendingProcess.map(toStoredProcess)
+      }
+    }
+    state.version = 5
+    migrated = true
+  }
+  return { state, migrated }
+}
+
+/** v4 message → v5 message: keep identity and a preview, drop the body. */
+function toStoredMessage(message) {
+  const normalized = typeof message?.text === 'string' ? message.text.trim() : ''
+  const text = normalized === '' ? '' : excerptOf(normalized)
+  const process = Array.isArray(message?.process) ? message.process.map(toStoredProcess) : message?.process
+  return {
+    ...message,
+    text,
+    length: normalized.length,
+    truncated: text.length < normalized.length,
+    ...(process === undefined ? {} : { process }),
+```
+
+</details>
 
 #### 缺口
 
-- 未审计宿主其余鉴权、目录权限、版本和卸载
-  **影响**：不能判断完整安全性、兼容及清理效果
-  **进一步探讨**：隔离宿主核验身份、监听范围、恢复与卸载。
+- 宿主组合实际认证和双实例状态未验
+  **影响**：不支持声明外网安全或强数据删除
+  **进一步探讨**：在自有隔离 profile 查看访问边界和原生记录，避免并发写同一状态
 
-<a id="research-q05"></a>
+<a id="research-q04"></a>
 
-<a id="detail-section-15"></a>
+<a id="detail-section-14"></a>
 
-### Q05 · 如何使分支结论的证据更便于比较？
+### Q04 · 怎样测试地图确实帮助比较分支而没有新负担？
 
-**研究主题**：新假设与验证、贡献与相对优势
+**研究主题**：效果与总成本、采用判断、新假设与验证
 
 #### 完整回答
 
-现有地图已按会话、追问和原生 fork 关系组织节点，并能回原会话，单纯添加分支图或来源链接不是增量。未验证设想是为用户明确选择的同一问题的分支，建立可编辑比较收据：引用原生 fork 点、作者选定的结论、检验依据及未知项；证据被删或会话不可读时标 unknown，不按节点位置或模型自评宣称胜出。依赖原生日志可定位、人工选择可修订，需先核现有 UI 是否已等价支持。以相同任务的五条分支对照现有地图和原生列表，包含正确、相互矛盾、无证据和来源删除的情况，盲测来源定位和错误采纳、整理时间及泄露；若误把缺证据当通过、无净改善或人工成本过高则否定。
+已有大量分支且只用自有工作区的人适合用隔离数据试验。首次确认宿主、空间数据和导航，持续审查布局与缓存信息，失败退回原生会话。可验证旧设想是在画布筛选同一问题分支后，为每个结论加来源、证据状态和差异确认。用含可核实、矛盾、预览和删除来源的样本，与仅使用原生列表对照找源、误引用和人时。若仅改善图的外观，或缺失预览被误读为证据继续可信，保留原生入口。
 
 #### 证据与依据
 
-**依据 1 · 作者声明**：[README.md:60-68](https://github.com/liangmianya/dsh-synapse/blob/fa62deb836203a3196ef61c6404b4fdb66e56d0a/README.md#L60-L68)
+**依据 1 · 源码核查**：[client.js:770-785](https://github.com/liangmianya/dsh-synapse/blob/2c84823483ffbc869761a9a8ad1504e10b1421d7/client.js#L770-L785)
 
-现有分支与详情界面。
+调用宿主 fork 或 prompt 后回写结果。
 
-```text
-|---|---|
-| 对话地图 | 把连续追问、分支和不同会话放到同一张可操作的画布上。 |
-| 保留真实分支 | 按 DSH 原生 fork 关系连接卡片，不制造另一套会话历史。 |
-| 追问更顺手 | 选中回答中的文字可直接带入新的追问；常用补充词可编辑。 |
-| 双向同步 | 在地图或 DSH 原生对话中切换会话，当前上下文保持一致。 |
-| 过程不挡路 | 工具调用与结果按 `callId` 折叠进对应回答，只显示「工具 N」。 |
-| 可移动入口 | 顶部「对话 / 会话地图」开关可拖动、记忆位置、双击复位。 |
-| 详情侧栏 | 点卡片在右侧展开整轮详情：完整回答、工具过程、追问 / 分支 / 打开 DSH。 |
-| 归档一致 | 归档在地图与 DSH 侧栏之间共用同一份集合，不会各记一套。 |
-```
-
-**依据 2 · 源码核查**：[client.js:445-450](https://github.com/liangmianya/dsh-synapse/blob/fa62deb836203a3196ef61c6404b4fdb66e56d0a/client.js#L445-L450)
-
-原生 fork 标识。
+<details>
+<summary>查看原文（16行）</summary>
 
 ```text
         if (event.data.type === 'synapse:fork-session') {
@@ -624,25 +673,121 @@ bundle 和宿主客户端注入。
             const snapshot = ctx.sessions.list.getSnapshot()
             send('synapse:forked-session', { requestId: event.data.requestId, session: { id, title: snapshot.byId[id]?.displayTitle ?? 'DSH 分支' } })
           }).catch(() => { send('synapse:bridge-error', { message: 'DSH 分支创建失败，请确认源会话已经完成当前轮次' }) })
+          return
+        }
+        if (event.data.type === 'synapse:send-message') {
+          const text = typeof event.data.text === 'string' ? event.data.text.trim() : ''
+          if (text === '') return send('synapse:bridge-error', { requestId: event.data.requestId, message: '消息不能为空' })
+          prompt(event.data.sessionId, text).then(() => {
+            send('synapse:message-sent', { requestId: event.data.requestId, sessionId: event.data.sessionId })
+          }).catch(error => {
+            send('synapse:bridge-error', { requestId: event.data.requestId, message: error instanceof Error ? error.message : 'DSH 消息发送失败' })
+          })
 ```
 
-**依据 3 · 源码核查**：[index.js:1087-1092](https://github.com/liangmianya/dsh-synapse/blob/fa62deb836203a3196ef61c6404b4fdb66e56d0a/index.js#L1087-L1092)
+</details>
 
-来源不可用时返回 unavailable。
+**依据 2 · 源码核查**：[index.js:1204-1231](https://github.com/liangmianya/dsh-synapse/blob/2c84823483ffbc869761a9a8ad1504e10b1421d7/index.js#L1204-L1231)
+
+分批选择源序，读取 live 快照或日志，无法读取时保留显式预览。
+
+<details>
+<summary>查看原文（28行）</summary>
 
 ```text
-    const session = ctx.sessions.list().find(candidate => candidate.id === thread.dshSessionId)
-    if (session !== undefined) return { messages: bodiesFromEvents(thread, session.snapshotEvents(), seqs) }
-    // Closed session: read its log from disk, which is where the body lives.
-    const events = await sessionLog.events(thread.dshSessionId)
-    if (events === null) return { messages: {}, unavailable: true }
-    return { messages: bodiesFromEvents(thread, events, seqs) }
+    const located = await store.readThread(threadId)
+    if (located === null) throw new NotFoundError('会话不存在')
+    const { thread } = located
+    const wanted = seqs === null ? null : new Set(seqs)
+    const candidates = (thread.messages ?? []).filter(message => Number.isSafeInteger(message.sourceSeq) && (wanted === null || wanted.has(message.sourceSeq)))
+    const selected = candidates.slice(cursor, cursor + limit)
+    let payloads = {}
+    let unavailable = false
+    let warning
+    if (thread.dshSessionId === null) {
+      for (const message of selected) payloads[String(message.sourceSeq)] = { ...previewBody(message, 'local'), previewOnly: false, local: true }
+    } else if (selected.length > 0) {
+      const session = ctx.sessions.list().find(candidate => candidate.id === thread.dshSessionId)
+      let events
+      try {
+        events = session !== undefined ? session.snapshotEvents() : await sessionLog.events(thread.dshSessionId, bodySelection(selected))
+      } catch (error) {
+        if (!(error instanceof LogLimitError)) throw error
+        warning = error.message
+        for (const message of selected) payloads[String(message.sourceSeq)] = previewBody(message, 'limit')
+      }
+      if (events) payloads = bodiesFromEvents({ messages: selected }, events, null)
+      else if (!warning) {
+        unavailable = true
+        for (const message of selected) payloads[String(message.sourceSeq)] = previewBody(message, 'unavailable')
+      }
+    }
+    return { ...bodyPage(selected, payloads, cursor, candidates.length), ...(unavailable ? { unavailable: true } : {}), ...(warning ? { warning } : {}) }
 ```
+
+</details>
+
+**依据 3 · 源码核查**：[index.js:485-506](https://github.com/liangmianya/dsh-synapse/blob/2c84823483ffbc869761a9a8ad1504e10b1421d7/index.js#L485-L506)
+
+检测外部写入，锁和原子替换仍不进行状态合并。
+
+<details>
+<summary>查看原文（22行）</summary>
+
+```text
+    const before = await this.fileMtime()
+    if (this.lastKnownMtime !== null && before !== null && before !== this.lastKnownMtime) {
+      this.lastKnownMtime = before
+      if (!this.externalModWarned) {
+        this.externalModWarned = true
+        process.stderr.write('synapse: workspaces.json 已被另一个 dsh web 实例修改，本实例的写入可能覆盖其更改——请只运行一个实例\n')
+      }
+    }
+    if (!(await this.acquireLock())) {
+      this.dirty = true
+      this.scheduleRetry()
+      const error = new Error('synapse: 另一个 dsh web 实例正在写入 workspaces.json，本次修改暂未保存')
+      error.code = 'SYNAPSE_STORE_LOCKED'
+      throw error
+    }
+    try {
+      const temporaryFile = `${this.dataFile}.${process.pid}.tmp`
+      await writeFile(temporaryFile, `${JSON.stringify(this.state)}\n`, 'utf8')
+      await rename(temporaryFile, this.dataFile)
+      this.lastKnownMtime = (await stat(this.dataFile)).mtimeMs
+    } finally {
+      await this.releaseLock()
+```
+
+</details>
+
+**依据 4 · 作者声明**：[README.md:117-127](https://github.com/liangmianya/dsh-synapse/blob/2c84823483ffbc869761a9a8ad1504e10b1421d7/README.md#L117-L127)
+
+作者说明聚焦及滚动缩放等地图操作。
+
+<details>
+<summary>查看原文（11行）</summary>
+
+```text
+## 聚焦会话与折叠
+
+地图默认显示**全工作区**。在左侧选中会话后，点击右上角**聚焦会话**，只显示该会话的全部轮次及其派生分支。侧栏仍保留所有会话；在聚焦模式中点击侧栏另一会话，会切换聚焦对象。点击地图中的分支卡片会同步 DSH 当前会话并打开详情，保留当前聚焦范围。
+
+**全工作区 / 聚焦会话**只切换卡片和连线的显隐，保持当前镜头、缩放和卡片坐标。聚焦期间拖动画布或缩放后，返回全工作区也沿用当前视角；需要居中时可以单独点击**定位**。
+
+点击卡片右侧的 **−**，隐藏它的全部子卡片及后代，当前卡片保留；已折叠的子卡片也会一起隐藏。点击 **+** 再展开，子卡片原有的折叠状态和手动位置保留。
+
+## 操作与快捷键
+
+顶部保留**全工作区 / 聚焦会话**；旁边的 **···** 菜单提供自动整理卡片和快捷键帮助。左下角通过箭头 / 手掌切换选择阅读与平移；右下角提供定位、缩小、百分比菜单和放大。点击百分比可恢复 100%、适配当前范围或适配选中卡片；未选中卡片时对应项不可用。菜单支持方向键、Enter / Space、Tab 和 Esc。
+```
+
+</details>
 
 #### 缺口
 
-- 未穷尽 UI 是否已有等价比较与真实用户需求
-  **影响**：无法证明增量或节时
-  **进一步探讨**：先核现有分支详情，再做固定任务盲评。
+- 持久存储维护、响应预算下的体验及真实节时未知
+  **影响**：不能判装配价值或业务采用已成立
+  **进一步探讨**：用自有小样本记录安装、来源核对与恢复原流程的操作
 
-[返回分类](../../views/categories/PERSONAL-PRODUCTIVITY.md) · [返回首页](../../../README.md)
+[返回分类](../../views/categories/RESEARCH-KNOWLEDGE.md) · [返回首页](../../../README.md)

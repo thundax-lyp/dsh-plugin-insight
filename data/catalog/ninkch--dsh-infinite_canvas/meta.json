@@ -1,34 +1,39 @@
 {
     "repository": "NINKCH/dsh-infinite_canvas",
     "repository_id": 1412882758,
-    "captured_at": "2026-11-11T01:54:58.798Z",
-    "window_start": "2026-10-12T01:54:58.798Z",
-    "stars": 143,
-    "pushed_at": "2026-11-10T12:28:32Z",
+    "captured_at": "2026-12-02T04:21:16.756Z",
+    "window_start": "2026-11-02T04:21:16.756Z",
+    "stars": 129,
+    "pushed_at": "2026-11-23T09:19:58Z",
     "issues": {
-        "open": 0,
+        "open": 1,
         "closed": 5,
         "created_30d": 5,
-        "closed_30d": 5,
-        "updated_30d": 5
+        "closed_30d": 4,
+        "updated_30d": null
     },
-    "errors": [],
+    "errors": [
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3ANINKCH%2Fdsh-infinite_canvas%20is%3Aissue%20updated%3A2026-11-02T04%3A21%3A16.756Z..2026-12-02T04%3A21%3A16.756Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 176C:2B09C8:9205AE:9A8EB6:6B0F9DDF and timestamp 2026-12-02 04:26:07 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
     "archived": false,
     "npm": {
         "package_name": "@ninkch/dsh-infinite-canvas",
-        "captured_at": "2026-11-10T14:57:36.866Z",
-        "window_start": "2026-10-11",
-        "window_end": "2026-11-09",
-        "downloads_30d": 11413,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-11:2026-11-09/%40ninkch%2Fdsh-infinite-canvas",
+        "captured_at": "2026-12-01T05:50:15.276Z",
+        "window_start": "2026-11-01",
+        "window_end": "2026-11-30",
+        "downloads_30d": 9997,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/%40ninkch%2Fdsh-infinite-canvas",
         "error": null,
         "publication": {
             "first_published_at": "2026-10-10T08:22:00.854Z",
-            "captured_at": "2026-11-10T14:57:36.866Z",
+            "captured_at": "2026-12-01T05:50:15.276Z",
             "source_url": "https://registry.npmjs.org/%40ninkch%2Fdsh-infinite-canvas",
             "error": null,
-            "latest_version": "0.20.4",
-            "latest_published_at": "2026-11-10T11:17:44.535Z",
+            "latest_version": "0.21.3",
+            "latest_published_at": "2026-11-23T09:23:32.278Z",
             "latest_error": null
         }
     }

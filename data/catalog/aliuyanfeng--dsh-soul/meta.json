@@ -1,14 +1,14 @@
 {
     "repository": "Aliuyanfeng/dsh-soul",
     "repository_id": 1352089397,
-    "captured_at": "2026-11-02T05:16:13.796Z",
-    "window_start": "2026-10-03T05:16:13.796Z",
-    "stars": 9,
-    "pushed_at": "2026-11-02T03:44:02Z",
+    "captured_at": "2026-12-02T06:20:43.774Z",
+    "window_start": "2026-11-02T06:20:43.774Z",
+    "stars": 11,
+    "pushed_at": "2026-11-27T06:11:31Z",
     "issues": {
         "open": 0,
-        "closed": 2,
-        "created_30d": 0,
+        "closed": 4,
+        "created_30d": 2,
         "closed_30d": 2,
         "updated_30d": 2
     },
@@ -16,19 +16,19 @@
     "archived": false,
     "npm": {
         "package_name": "dsh-soul",
-        "captured_at": "2026-10-31T12:39:32.524Z",
-        "window_start": "2026-10-01",
-        "window_end": "2026-10-30",
-        "downloads_30d": 4466,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-01:2026-10-30/dsh-soul",
+        "captured_at": "2026-11-29T07:34:47.248Z",
+        "window_start": "2026-10-30",
+        "window_end": "2026-11-28",
+        "downloads_30d": 7440,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-30:2026-11-28/dsh-soul",
         "error": null,
         "publication": {
             "first_published_at": "2026-08-29T09:07:00.318Z",
-            "captured_at": "2026-10-31T12:39:32.524Z",
+            "captured_at": "2026-11-29T07:34:47.248Z",
             "source_url": "https://registry.npmjs.org/dsh-soul",
             "error": null,
-            "latest_version": "0.9.0",
-            "latest_published_at": "2026-10-29T03:39:17.282Z",
+            "latest_version": "0.16.2",
+            "latest_published_at": "2026-11-27T06:15:20.394Z",
             "latest_error": null
         }
     }

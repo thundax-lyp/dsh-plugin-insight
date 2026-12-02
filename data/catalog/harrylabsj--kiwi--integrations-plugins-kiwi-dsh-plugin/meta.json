@@ -1,0 +1,66 @@
+{
+    "repository": "harrylabsj/kiwi",
+    "repository_id": 1322298114,
+    "captured_at": "2026-12-02T04:21:16.756Z",
+    "window_start": "2026-11-02T04:21:16.756Z",
+    "stars": 22,
+    "pushed_at": "2026-12-01T22:27:36Z",
+    "issues": {
+        "open": null,
+        "closed": null,
+        "created_30d": null,
+        "closed_30d": null,
+        "updated_30d": null
+    },
+    "errors": [
+        {
+            "target": "open",
+            "message": "GitHub request failed for search/issues?q=repo%3Aharrylabsj%2Fkiwi%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 7F5E:142993:996F22:A1F6CD:6B0F9EAF and timestamp 2026-12-02 04:29:35 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed",
+            "message": "GitHub request failed for search/issues?q=repo%3Aharrylabsj%2Fkiwi%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 8022:1389BA:94F816:9D9348:6B0F9EB0 and timestamp 2026-12-02 04:29:36 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "created_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Aharrylabsj%2Fkiwi%20is%3Aissue%20created%3A2026-11-02T04%3A21%3A16.756Z..2026-12-02T04%3A21%3A16.756Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 80A8:63A33:9A0443:A298CD:6B0F9EB1 and timestamp 2026-12-02 04:29:38 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Aharrylabsj%2Fkiwi%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-02T04%3A21%3A16.756Z..2026-12-02T04%3A21%3A16.756Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 8186:136BAA:96B717:9F4931:6B0F9EB3 and timestamp 2026-12-02 04:29:40 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Aharrylabsj%2Fkiwi%20is%3Aissue%20updated%3A2026-11-02T04%3A21%3A16.756Z..2026-12-02T04%3A21%3A16.756Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 8200:155359:997462:A20FC0:6B0F9EB5 and timestamp 2026-12-02 04:29:41 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-02T03:38:21.551Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "55eee059a45e28669256741535962728271301f1",
+        "blob_sha": "6fb2293b0e4c4551c522551ac4e4bb8a5851407f",
+        "errors_blob_sha": "1c468a529a786760980288ae9699c4672e11423a",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "@harrylabsj/kiwi-dsh-plugin",
+        "captured_at": "2026-12-01T05:50:15.276Z",
+        "window_start": "2026-11-01",
+        "window_end": "2026-11-30",
+        "downloads_30d": 563,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/%40harrylabsj%2Fkiwi-dsh-plugin",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-08-18T13:14:59.348Z",
+            "captured_at": "2026-12-01T05:50:15.276Z",
+            "source_url": "https://registry.npmjs.org/%40harrylabsj%2Fkiwi-dsh-plugin",
+            "error": null,
+            "latest_version": "0.1.4",
+            "latest_published_at": "2026-11-09T15:35:25.859Z",
+            "latest_error": null
+        }
+    }
+}

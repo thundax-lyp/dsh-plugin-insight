@@ -1,0 +1,35 @@
+{
+    "repository": "yequ172672/dsh-codex-subscription",
+    "repository_id": 1333729444,
+    "captured_at": "2026-12-02T02:09:25.610Z",
+    "window_start": "2026-11-02T02:09:25.610Z",
+    "stars": 30,
+    "pushed_at": "2026-11-08T08:45:54Z",
+    "issues": {
+        "open": 2,
+        "closed": 0,
+        "created_30d": 0,
+        "closed_30d": 0,
+        "updated_30d": 0
+    },
+    "errors": [],
+    "archived": false,
+    "npm": {
+        "package_name": "dsh-llm-codex",
+        "captured_at": "2026-12-02T02:09:25.610Z",
+        "window_start": "2026-11-02",
+        "window_end": "2026-12-01",
+        "downloads_30d": 1613,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-02:2026-12-01/dsh-llm-codex",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-08-14T03:04:34.886Z",
+            "captured_at": "2026-12-02T02:09:25.610Z",
+            "source_url": "https://registry.npmjs.org/dsh-llm-codex",
+            "error": null,
+            "latest_version": "0.2.1",
+            "latest_published_at": "2026-11-08T09:01:06.965Z",
+            "latest_error": null
+        }
+    }
+}

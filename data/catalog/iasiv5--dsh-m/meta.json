@@ -1,44 +1,47 @@
 {
     "repository": "iasiv5/dsh-m",
     "repository_id": 1355583974,
-    "captured_at": "2026-11-16T02:08:04.910Z",
-    "window_start": "2026-10-17T02:08:04.910Z",
-    "stars": 33,
-    "pushed_at": "2026-11-15T11:16:06Z",
+    "captured_at": "2026-12-02T02:09:25.610Z",
+    "window_start": "2026-11-02T02:09:25.610Z",
+    "stars": 36,
+    "pushed_at": "2026-12-01T06:18:17Z",
     "issues": {
-        "open": 0,
-        "closed": 35,
-        "created_30d": 35,
-        "closed_30d": 35,
-        "updated_30d": 35
+        "open": 1,
+        "closed": null,
+        "created_30d": null,
+        "closed_30d": null,
+        "updated_30d": 27
     },
-    "errors": [],
+    "errors": [
+        {
+            "target": "closed",
+            "message": "GitHub request failed for search/issues?q=repo%3Aiasiv5%2Fdsh-m%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 8F18:1370AD:7763F3:7DEA2D:6B0F7E5E and timestamp 2026-12-02 02:11:45 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "created_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Aiasiv5%2Fdsh-m%20is%3Aissue%20created%3A2026-11-02T02%3A09%3A25.610Z..2026-12-02T02%3A09%3A25.610Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 91C0:5A64E:7302C3:798BAF:6B0F7E63 and timestamp 2026-12-02 02:11:47 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Aiasiv5%2Fdsh-m%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-02T02%3A09%3A25.610Z..2026-12-02T02%3A09%3A25.610Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 929E:77191:7CABD8:833412:6B0F7E64 and timestamp 2026-12-02 02:11:49 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
     "archived": false,
-    "git_cache": {
-        "captured_at": "2026-11-15T23:27:30.557Z",
-        "source_repository": "thundax-lyp/dsh-plugin-meta",
-        "path": "data/GIT-META.jsonl",
-        "errors_path": "data/GIT-ERRORS.jsonl",
-        "commit_sha": "b1c355cea7ab20f06c552cffc5c1804852bbfd30",
-        "blob_sha": "3bf7717912471ea73941042da6078f80ad033f25",
-        "errors_blob_sha": "d30c654eda70142f72e9e998db84dfd9d9ee2060",
-        "latest_error": null
-    },
     "npm": {
         "package_name": "dsh-m",
-        "captured_at": "2026-11-15T16:24:54.742Z",
-        "window_start": "2026-10-16",
-        "window_end": "2026-11-14",
-        "downloads_30d": 48707,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-16:2026-11-14/dsh-m",
+        "captured_at": "2026-11-30T13:50:01.118Z",
+        "window_start": "2026-10-31",
+        "window_end": "2026-11-29",
+        "downloads_30d": 45909,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-31:2026-11-29/dsh-m",
         "error": null,
         "publication": {
             "first_published_at": "2026-09-03T05:56:48.776Z",
-            "captured_at": "2026-11-15T16:24:54.742Z",
+            "captured_at": "2026-11-30T13:50:01.118Z",
             "source_url": "https://registry.npmjs.org/dsh-m",
             "error": null,
-            "latest_version": "0.12.19",
-            "latest_published_at": "2026-11-15T11:19:54.244Z",
+            "latest_version": "0.12.29",
+            "latest_published_at": "2026-11-30T03:13:22.961Z",
             "latest_error": null
         }
     }

@@ -1,0 +1,45 @@
+{
+    "repository": "mafeis/dsh-net-proxy",
+    "repository_id": 1334044795,
+    "captured_at": "2026-12-02T06:20:43.774Z",
+    "window_start": "2026-11-02T06:20:43.774Z",
+    "stars": 22,
+    "pushed_at": "2026-11-26T08:46:52Z",
+    "issues": {
+        "open": 0,
+        "closed": 9,
+        "created_30d": 3,
+        "closed_30d": 3,
+        "updated_30d": 3
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-01T06:25:58.838Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "55eee059a45e28669256741535962728271301f1",
+        "blob_sha": "6fb2293b0e4c4551c522551ac4e4bb8a5851407f",
+        "errors_blob_sha": "1c468a529a786760980288ae9699c4672e11423a",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-net-proxy",
+        "captured_at": "2026-11-28T17:36:20.592Z",
+        "window_start": "2026-10-29",
+        "window_end": "2026-11-27",
+        "downloads_30d": 2531,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-29:2026-11-27/dsh-net-proxy",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-09-15T02:14:32.211Z",
+            "captured_at": "2026-11-28T17:36:20.592Z",
+            "source_url": "https://registry.npmjs.org/dsh-net-proxy",
+            "error": null,
+            "latest_version": "0.8.3",
+            "latest_published_at": "2026-11-26T08:46:10.487Z",
+            "latest_error": null
+        }
+    }
+}

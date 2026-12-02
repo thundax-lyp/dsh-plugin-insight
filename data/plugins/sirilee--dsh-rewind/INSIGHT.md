@@ -2,17 +2,17 @@
 
 [返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)
 
-源码版本：[536d788](https://github.com/SiriLee/dsh-rewind/tree/536d78816cd753164977537301bf221385de3179)
+源码版本：[adb4309](https://github.com/SiriLee/dsh-rewind/tree/adb430901c805d2e2bd47cac2ead598728ec593b)
 
 <!-- BEGIN META -->
-[![npm 30d 52,411](https://img.shields.io/static/v1?label=npm+30d&message=52%2C411&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-rewind-plugin) [![最新发布 2026-11-14](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-14&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-rewind-plugin)
+[![GitHub ★ 317](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=317&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/SiriLee/dsh-rewind) [![npm 30d 64,040](https://img.shields.io/static/v1?label=npm+30d&message=64%2C040&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-rewind-plugin) [![最新发布 2026-11-30](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-30&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-rewind-plugin)
 <!-- END META -->
 
-> **功能**：在同一个 DSH 会话撤回到指定用户消息之前，回填原提示，并可选恢复被跟踪的工作区文件。
+> **功能**：在同一个 DSH 会话撤回到指定用户消息之前，回填提示，并按需恢复被跟踪的工作区文件。
 
-> **亮点**：[Q01](#research-q01) 使用同一条真实用户消息划定对话退回边界并回填草稿，[Q02](#research-q02) 可用消息检查点恢复已跟踪文件。[Q03](#research-q03) 的 Firefox 兜底只在测得面板越界时介入。
+> **亮点**：同一套绑定会话目标的预览、提交与回填可从自带命令、消息行和第三方按钮触发。[Q01](#research-q01) [Q03](#research-q03)
 
-> **主要限制**：[Q02](#research-q02) 的对话标记先于逐文件恢复，部分文件失败时会话仍已回退。快照不覆盖任意改动，回执和工作区差异需要分别核对。
+> **主要限制**：会话可先回退，文件和草稿可能只有部分成功。文件同大小且时间戳早于备份时，预览与实恢复可共同漏掉差异，须独立核对。[Q02](#research-q02) [Q05](#research-q05)
 
 **本文目录**
 
@@ -26,10 +26,11 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 同一对话如何撤回到选定消息，输入草稿如何回填？](#detail-section-11)
-  - [Q02 · 哪些文件进入快照，什么情况下会部分恢复？](#detail-section-12)
-  - [Q03 · Firefox 面板修复怎样工作，当前宿主兼容和退路有哪些条件？](#detail-section-13)
-  - [Q04 · 什么范围值得试用，怎样判断对话与文件之间的恢复偏差？](#detail-section-14)
+  - [Q01 · 改写已发指令时，同窗回退如何绑定目标并回收草稿？](#detail-section-11)
+  - [Q02 · 文件恢复涵盖哪些实际写入，回执怎样界定已恢复范围？](#detail-section-12)
+  - [Q03 · 第三方接管消息行按钮会接管哪些行为，原生入口如何恢复？](#detail-section-13)
+  - [Q04 · 持续保存和失效清理带来哪些可识别的运维负担？](#detail-section-14)
+  - [Q05 · 哪种试用可以核对会话、文件和草稿分别生效，何时退出？](#detail-section-15)
 
 <a id="detail-section-1"></a>
 
@@ -39,9 +40,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：在 DSH 会话里反复改写实现指令的开发者，可选择一条真实用户消息撤回，并在原会话修改后再发送。
+> **用途**：在同一个 DSH 会话反复修改实现要求的开发者，可从已发消息重新进入这一轮试错。
 
-以宿主内另开会话并复制指令为对话比较基线，以 Git 与独立备份为文件基线。会话回退缩短同窗重新尝试的操作路径，独立备份仍承担未跟踪文件及失败恢复。
+直接替代是另开会话复制提示、使用 Git 停靠点并手动核对改动。
 
 <a id="detail-section-3"></a>
 
@@ -51,68 +52,63 @@
 
 | 能力 | 主要用途 | 使用条件与边界 |
 | --- | --- | --- |
-| 会话回退 | 从当前投影撤回目标及之后的内容 | 目标必须是当前可见的人类用户消息 |
-| 文件检查点及恢复 | 按消息还原已跟踪路径 | 本机可映射的 write 或 edit 路径，可能部分恢复 |
-| 影响预览 | 查询候选和可能受影响的文件 | 未跟踪改动与异常文件不能由预览保证 |
-| 草稿回填 | 把目标指令带回同一会话 | 等待当前回执，保留现有文字草稿 |
-| Firefox 面板校正 | 面板越界时按触发按钮重新定位 | 命中 Firefox 且越界才启动 |
+| 同会话回退 | 撤回所选及后续模型可见内容 | 会话头变化需重新预览，旧事件日志仍可保留 |
+| 文件恢复 | 恢复检查点覆盖的文件 | 以逐项结果与实盘核对为准 |
+| 草稿回填 | 重新编辑所选用户提示 | 主视图须对应目标会话，非空草稿保留 |
+| 第三方按钮 | 复用回退面板 | 需要可用会话与连接锚点，接管权可释放 |
 
 #### 启动与依赖
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
 | --- | --- | --- | --- |
-| 清单声明 Node >=24.9.0 与 DSH >=0.2.2-rc.1、<0.3.0-0 | 必需 | 加载宿主和客户端产物 | 范围外兼容未核实 |
-| DSH 对话插件服务与 Web 插槽 | 界面必需 | 挂载历史消息动作和回填 | 按钮、预览或草稿可能不可用 |
-| 本机路径、fs 与 workingDirectory | 文件跟踪必需 | 工具目标解析与捕获 | 无本机映射时不能产生可靠文件覆盖 |
-| Git 基准或独立备份 | 文件试用需要 | 核对工具之外的差异及部分恢复 | 无法独立确认最终工作区 |
+| DSH Web profile 和插件包声明范围 | 必需 | 加载宿主和界面双入口 | 版本范围外未核实 |
+| 宿主 connection 与会话服务 | 回退必需 | 提供预览与提交 | 路由缺失时操作失败 |
+| 宿主 fs 和工作目录 | 跟踪文件必需 | 定位并读取工具改动前状态 | 工作区覆盖不足 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
 | --- | --- | --- |
-| 准备 | 用户在临时 Web profile 确认插件和会话版本 | 宿主命令与对应消息动作可用 |
-| 选择 | 用户选目标及只对话或加文件 | 目标是真实用户消息且仍处于投影 |
-| 执行 | 宿主等待空闲后附加标记，按模式恢复文件 | 若显示缺失或跳过，检查 Git 基线再继续 |
-| 复核 | 确认回填和工作区实际差异 | 空草稿按条件恢复，必要时人工找回 |
+| 选择 | 用户选择会话消息与模式 | 预览能解析真实用户消息 |
+| 确认 | 客户端携带本次会话头请求提交 | 会话变化时重新预览 |
+| 复核 | 用户检查草稿和工作区差异 | 部分成功时暂停续写并使用独立基线 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
 | --- | --- | --- | --- |
-| 首次 | 临时 profile 与独立备份的磁盘成本未知 | 核对包名、会话动作和浏览器 | 清单版本属于声明 |
-| 持续 | 按消息扫描已跟踪集合及保存变化副本，增量资源未知 | 确认预览、回执和 Git 差异 | 单会话窗口有限，实际空间和延迟未测 |
-| 失败恢复 | 保留 Git 或外部基线 | 按文件比对、辩明缺失版本或跳过 | 命令成功可能仍留未恢复文件 |
-| 退出 | 可能要另行管理本地快照 | 保存必要上下文，停用插件回到原工作流 | 会话原日志仍能含撤回内容 |
+| 首次 | 临时会话和备份需磁盘 | 核对版本和挂载 | 占用未测 |
+| 持续 | 被跟踪文件版本持续占用空间 | 检查回执、维护独立基线 | 规模和延迟未测 |
+| 失败恢复 | 保留工作区快照与 Git | 分别对照草稿、会话、文件 | 无法从成功回执确认全部结果 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
 | --- | --- | --- |
-| 同窗退回 | 按真实用户消息设定替换后缀 | 多种宿主部署下的实际投影和回填 |
-| 文件恢复 | 已跟踪且符合路径约束的文件可逐项恢复 | 外部写入和中断下的覆盖率 |
-| Firefox 可操作性 | 确认越界后根据按钮位置修正 | 实际版本、缩放和窄窗下的可点击性 |
+| 重新试错 | 会话投影可绑定所选用户消息 | 真实宿主停止和切回时的行为 |
+| 工作区复原 | 追踪范围内可逐文件恢复或报告失败 | 外部写入和存储失败时的覆盖率 |
 
-> **思考**：[Q02](#research-q02) 的对话标记先于逐文件恢复，部分文件失败时会话仍已回退。快照不覆盖任意改动，回执和工作区差异需要分别核对。
+> **思考**：会话可先回退，文件和草稿可能只有部分成功。文件同大小且时间戳早于备份时，预览与实恢复可共同漏掉差异，须独立核对。[Q02](#research-q02) [Q05](#research-q05)
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q01](#research-q01) 使用同一条真实用户消息划定对话退回边界并回填草稿，[Q02](#research-q02) 可用消息检查点恢复已跟踪文件。[Q03](#research-q03) 的 Firefox 兜底只在测得面板越界时介入。
+> **亮点**：同一套绑定会话目标的预览、提交与回填可从自带命令、消息行和第三方按钮触发。[Q01](#research-q01) [Q03](#research-q03)
 
-[Q02](#research-q02) 的每路径校验、备份副本与原子替换适合借鉴，跨路径和会话仍缺共同事务。[Q03](#research-q03) 先让官方布局生效，仅在 Firefox 发生越界后写入修正，并在卸载时释放当前实例的锚点。
+对话与文件模式共用头序号校验。客户端服务把按钮所有权与打开展示面板分开，还依赖宿主会话与 DOM 生命周期。Firefox 回退定位只覆盖该插件面板。
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-[Q02](#research-q02) 的对话标记先于逐文件恢复，部分文件失败时会话仍已回退。快照不覆盖任意改动，回执和工作区差异需要分别核对。
+会话可先回退，文件和草稿可能只有部分成功。文件同大小且时间戳早于备份时，预览与实恢复可共同漏掉差异，须独立核对。[Q02](#research-q02) [Q05](#research-q05)
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-[Q04](#research-q04) 建议先试只撤回对话。需要恢复文件时，使用隔离工作区和独立 Git 基线，预览后逐个查看被删除、恢复和跳过项目。发现草稿缺失或工作区差异留存时先人工核对再继续。
+先选择可丢弃的会话测试纯对话模式。确认原提示回到正确的草稿后，再给一次性目录设置独立 Git 检查点，用文件模式查看恢复和跳过项目。保留非空草稿时手工取回所需文字。[Q05](#research-q05)
 
 <a id="detail-section-7"></a>
 
@@ -120,18 +116,18 @@
 
 **核查状态**：已检查源码。
 
-固定源码支持对话退回、文件检查点、草稿回填和 Firefox 面板位置保护。真实浏览器、宿主鉴权及工作区故障条件未执行验证。
+固定源码可核查会话和文件模式、第三方按钮接管、草稿定位及跟踪范围。真实 DSH 宿主、Firefox 交互及外部写入恢复仍待验证。
 
-- 已检查：作者 README、包清单、源码路径 README.md、src/rewind.ts、src/index.ts、src/client/rewind-flow.ts、src/snapshot.ts、package.json、docs/compat/audit.md、src/client/placement-guard.ts、src/client/popover.ts、cordis.patch.yml、scripts/build.mjs 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 README.md、package.json、scripts/build.mjs、src/engine.ts、src/client/rewind-flow.ts、src/index.ts、src/client/index.ts、src/client/button-face.ts、src/client/popover.ts、src/client/placement-guard.ts、src/snapshot-cleanup.ts、CHANGELOG.md、src/snapshot.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：检查固定源码的双入口、消息替换、文件捕获和恢复、Firefox 面板定位与关键宿主接线。未执行安装、构建、目标插件、测试、真实宿主或浏览器。未完整审计所有清理命令、浏览器样式或宿主鉴权。
-- 下一步：按 [Q04](#research-q04) 在临时会话及可丢弃目录对照正常、备份缺失、外部时间戳、忙时撤回四种情形，记录能否继续正确完成任务及人工核对时间。另在 Firefox 滚动和缩放后检查面板。
+- 边界：仅检查选定提交和关键源码调用链；效果、包注册版本和真实宿主兼容不据源码扩大。
+- 下一步：在临时 Web profile 分别使用忙会话、缺文件版本、两个可切换的会话与保留旧时间戳的同尺寸不同内容文件，检查会话投影、实盘字节、回执和草稿结果。
 
 **分析版本**
 
 - **仓库**：[SiriLee/dsh-rewind](https://github.com/SiriLee/dsh-rewind)
-- **版本号**：0.22.2（[固定提交 536d788](https://github.com/SiriLee/dsh-rewind/tree/536d78816cd753164977537301bf221385de3179)）
-- **版本日期**：2026-11-16（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：0.26.0（[固定提交 adb4309](https://github.com/SiriLee/dsh-rewind/tree/adb430901c805d2e2bd47cac2ead598728ec593b)）
+- **版本日期**：2026-12-01（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -139,9 +135,9 @@
 
 <a id="innovation"></a>
 
-[Q04](#research-q04) 提出把对话、文件和草稿结果显示为三个可检查的状态。用缺失备份和同大小旧时间戳作对照，验证是否能降低开发者的误续写率。
+可试验让回执并列显示对话、文件及草稿各自的可检查结果，并衡量能否降低误续写。[Q05](#research-q05)
 
-按 [Q04](#research-q04) 在临时会话及可丢弃目录对照正常、备份缺失、外部时间戳、忙时撤回四种情形，记录能否继续正确完成任务及人工核对时间。另在 Firefox 滚动和缩放后检查面板。
+在临时 Web profile 分别使用忙会话、缺文件版本、两个可切换的会话与保留旧时间戳的同尺寸不同内容文件，检查会话投影、实盘字节、回执和草稿结果。
 
 <a id="detail-section-9"></a>
 
@@ -154,337 +150,283 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 26 | 3118 | — | — | 35660 |
-| .mjs | source | 7 | 959 | 668 | 219 | — |
-| .tsx | source | 4 | 850 | 524 | 253 | — |
-| .ts | source | 23 | 7292 | 4951 | 1862 | — |
-| .ts | test | 39 | 7851 | 6062 | 1031 | — |
+| .md | source | 28 | 3921 | — | — | 42751 |
+| .mjs | source | 7 | 955 | 667 | 215 | — |
+| .tsx | source | 5 | 903 | 560 | 269 | — |
+| .ts | source | 31 | 7161 | 4954 | 1693 | — |
+| .ts | test | 42 | 8604 | 6842 | 986 | — |
 
 </details>
 
 **活跃度**
 
-Issue 活跃度数据暂未获取（查询日期：2026-11-18），可前往 [GitHub Issues](https://github.com/SiriLee/dsh-rewind/issues) 查看。
+[![Issue 未关闭 1](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=1&color=737b86&logo=github)](https://github.com/SiriLee/dsh-rewind/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 25](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=25&color=737b86&logo=github)](https://github.com/SiriLee/dsh-rewind/issues?q=is%3Aissue+created%3A2026-11-02T02%3A09%3A25.610Z..2026-12-02T02%3A09%3A25.610Z) [![近30天关闭 24](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=24&color=737b86&logo=github)](https://github.com/SiriLee/dsh-rewind/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-02T02%3A09%3A25.610Z..2026-12-02T02%3A09%3A25.610Z)
+
+
+
+统计日期：2026-12-02。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：在同一个 DSH 会话试错时，如何让对话位置、重填草稿和工作区文件都到达用户预期的状态，当前 Firefox 绘制变化改善哪一段？
+**插件研究总目标**：DSH 用户修改已发指令或恢复受跟踪文件时，回退引擎、客户端与第三方入口分别保证什么，如何识别只完成一部分的回退？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 同一对话如何撤回到选定消息，输入草稿如何回填？
+### Q01 · 改写已发指令时，同窗回退如何绑定目标并回收草稿？
 
 **研究主题**：场景与需求、功能与机制、贡献与相对优势
 
 #### 完整回答
 
-适用者是在同一 DSH 会话中反复调整实现指令的开发者。新会话能隔离旧方向，手动复制提示需要另行找回上下文。此插件让真实用户消息同时充当可见对话边界和候选草稿的来源。计划按会话序号或倒数序位找事件，拒绝注入上下文、合成消息和已经被此前压缩或替换遮蔽的目标；目标消息本身和它后续的可见后缀一起退出当前对话投影。
-
-服务器按会话锁防重复，忙时取消当前轮并等待空闲，保留后续轮次队列，清掉待交付的引导输入，再追加带 replace 范围和引用序号的事件。原始日志仍可能含撤回内容，独立的计划模式状态也不会回滚。浏览器只等本次命令的新回执，最多等 20 秒。用户切去其他会话或已经在编辑非空文字时不会自动填原提示，附件尝试回填失败也不会阻断后续文字路径。因此应分别看上下文和草稿的结果。
+以新建会话再复制旧指令为基线，同窗试错能省去重新定位会话和搬运文字。引擎预览根据真实用户消息生成撤回内容和 headSeq，提交先校验目标、等待资格和检查头序号。文件模式忙时直接拒绝。会话模式可取消正在执行的轮次，等待空闲后再计划要替换的投影范围，因而可以把停止过程中追加的可见事件纳入范围。它追加替换标记，旧事件并未从原始记录消失。客户端复用预览的头序号提交。用户切换会话时放弃本次回填；仍在目标会话时先尝试补图片，再仅在同会话草稿为空时恢复文本。布局改变导致输入定位失败，或用户已有草稿，都需要手工处理。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/rewind.ts:213-245](https://github.com/SiriLee/dsh-rewind/blob/536d78816cd753164977537301bf221385de3179/src/rewind.ts#L213-L245)
+**依据 1 · 源码核查**：[src/engine.ts:245-260](https://github.com/SiriLee/dsh-rewind/blob/adb430901c805d2e2bd47cac2ead598728ec593b/src/engine.ts#L245-L260)
 
-目标必须是仍在投影中的人类用户消息，替换包括目标本身。
+预览返回头序号、撤回消息与文件影响。
 
 <details>
-<summary>查看原文（33行）</summary>
+<summary>查看原文（16行）</summary>
 
 ```text
-  const targetEvent = events.find(event => event.seq === targetSeq)
-  if (targetEvent === undefined) {
-    throw new RewindError('not-a-user-message', `no session event at seq ${targetSeq}`)
-  }
-  // Only a HUMAN user message is a valid rewind boundary: injected
-  // context / compaction checkpoints arrive as `user/message` with a
-  // non-`'user'` source and must not be rewindable.
-  if (!isHumanUserMessageEvent(targetEvent)) {
-    throw new RewindError(
-      'not-a-user-message',
-      `session event at seq ${targetSeq} is not a human user message (${targetEvent.type})`,
-    )
-  }
-
-  const targetIndex = surface.indexOf(targetSeq)
-  if (targetIndex === -1) {
-    throw new RewindError(
-      'not-on-surface',
-      `user message at seq ${targetSeq} is no longer in the model context (shadowed by compaction)`,
-    )
-  }
-  // Rewinding to a message WITHDRAWS it and everything after it (time-travel
-  // semantics: the conversation returns to before that message; its content
-  // is offered back in the composer for re-sending). The replacement range
-  // therefore ALWAYS includes the target.
-  const shadowedSeqs = surface.slice(targetIndex)
-  return {
-    targetSeq,
-    targetIndex,
-    shadowedSeqs,
-    surfaceStart: shadowedSeqs[0]!,
-    surfaceEnd: shadowedSeqs[shadowedSeqs.length - 1]!,
-  }
+  async preview(input: {
+    readonly session: Session
+    readonly seq: number
+  }): Promise<EngineResult<PreviewValue>> {
+    try {
+      const plan = this.planOf(input.session, input.seq)
+      const files = await this.previewFiles(input.session, plan.targetSeq)
+      return {
+        ok: true,
+        value: {
+          headSeq: input.session.seq - 1,
+          withdraw: withdrawOf(input.session, plan.targetSeq),
+          files,
+        },
+      }
+    } catch (error) {
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[src/index.ts:602-638](https://github.com/SiriLee/dsh-rewind/blob/536d78816cd753164977537301bf221385de3179/src/index.ts#L602-L638)
+**依据 2 · 源码核查**：[src/engine.ts:283-335](https://github.com/SiriLee/dsh-rewind/blob/adb430901c805d2e2bd47cac2ead598728ec593b/src/engine.ts#L283-L335)
 
-会话防重、取消繁忙轮、保留队列与清除待发引导的时序。
+会话内互斥、头部核验、停止、替换投影以及分模式执行的顺序。
+
+<details>
+<summary>查看原文（53行）</summary>
+
+```text
+    try {
+      // Resolve the target event before reserving the session; surface eligibility
+      // is checked after the head so a replayed conversation commit reports the
+      // stale binding (I2) rather than a generic missing target.
+      this.targetEventOf(session, input.seq)
+      if (this.inflight.has(sessionId)) {
+        throw new EngineFailureError('commit-in-flight', `a rewind is already running for session ${sessionId}`)
+      }
+      this.inflight.add(sessionId)
+      try {
+        const head = session.seq - 1
+        if (head !== input.headSeq) {
+          throw new EngineFailureError('head-changed', `session head is ${head}, expected ${input.headSeq}`)
+        }
+        if (mode === 'files') {
+          // A file-only restore must not kill the turn holding the workspace;
+          // surface eligibility is checked before the running-turn refusal, as
+          // before.
+          const plan = this.planOf(session, input.seq)
+          if (agent.status !== 'idle') {
+            throw new EngineFailureError('turn-running', 'the turn is still running')
+          }
+          return { ok: true, value: { files: await this.commitFiles(session, plan.targetSeq) } }
+        }
+        if (agent.status !== 'idle') {
+          agent.cancel({ kind: 'user' }, { keepInbox: true })
+          const stopped = await waitForAgentIdle(agent, input.signal)
+          if (!stopped) {
+            throw new EngineFailureError('turn-running', 'the running turn did not stop in time')
+          }
+        }
+        if (input.signal?.aborted === true) {
+          throw new EngineFailureError('turn-running', 'the commit was cancelled')
+        }
+        // Plan after quiescence: a tool result appended while the turn stopped
+        // belongs to the withdrawn surface and must be inside the marker range.
+        const plan = this.planOf(session, input.seq)
+        dropPendingSteering(agent)
+        session.append('user/message', buildMarker(), {
+          surfaceOp: {
+            op: 'replace',
+            startSeq: plan.surfaceStart as SessionSeq,
+            endSeq: plan.surfaceEnd as SessionSeq,
+          },
+          sourceEventSeqs: [...plan.shadowedSeqs] as SessionSeq[],
+        })
+        const value: CommitValue = {
+          conversation: { rewound: true as const },
+          ...(mode === 'conversation' ? {} : { files: await this.commitFiles(session, plan.targetSeq) }),
+        }
+        return { ok: true, value }
+      } finally {
+        this.inflight.delete(sessionId)
+```
+
+</details>
+
+**依据 3 · 源码核查**：[src/client/rewind-flow.ts:162-198](https://github.com/SiriLee/dsh-rewind/blob/adb430901c805d2e2bd47cac2ead598728ec593b/src/client/rewind-flow.ts#L162-L198)
+
+根据回执与目标视图管理图片及文字回填。
 
 <details>
 <summary>查看原文（37行）</summary>
 
 ```text
-  const { agent } = invocation
-  const sessionId = agent.session.id
-  // Per-session in-flight guard: two concurrent rewinds (double-click, a
-  // second tab) would both plan against the same surface; the second append's
-  // replace range would then target nodes the first marker already shadowed,
-  // and `Session.append` rejects with "start seq not found in surface".
-  if (inflight.has(sessionId)) {
-    return { kind: 'error', text: t('inflight') }
-  }
-  inflight.add(sessionId)
-  try {
-    // A running turn (the LLM is thinking or streaming) must be stopped before
-    // the surface can be cut: force-cancel it (user cause), wait for quiescence,
-    // then rewind. The inbox is KEPT by the cancel (keepInbox) — only the
-    // pending steering (next-step) messages are dropped below: they belong to
-    // the future being rolled back. Queued (next-turn) messages are left
-    // untouched: the harness QueueDock already offers per-item edit/remove, so
-    // a rewind must not silently drop messages the user may still want to send.
-    if (agent.status !== 'idle') {
-      agent.cancel({ kind: 'user' }, { keepInbox: true })
-      const stopped = await waitForAgentIdle(agent, invocation.signal)
-      if (!stopped) {
-        return { kind: 'error', text: t('stopFailed') }
-      }
-    }
-    // Idle or not, rewinding to a point before them must not keep pending
-    // steering messages alive to be delivered first on the next send.
-    dropPendingSteering(agent)
-    // The command was cancelled (or its caller aborted) while we waited for
-    // quiescence: stop here instead of executing a rewind nobody asked for.
-    if (invocation.signal.aborted) {
-      return { kind: 'error', text: t('cancelled') }
-    }
-    let plan: RewindPlan
-    try {
-      plan = resolveOrError(agent.session.snapshotEvents(), agent.session.surface.nodes, rawTarget)
-    } catch (error) {
-```
-
-</details>
-
-**依据 3 · 源码核查**：[src/index.ts:642-660](https://github.com/SiriLee/dsh-rewind/blob/536d78816cd753164977537301bf221385de3179/src/index.ts#L642-L660)
-
-附加替换标记，保留原日志及独立的计划模式。
-
-<details>
-<summary>查看原文（19行）</summary>
-
-```text
-    const marker = buildMarker()
-    let event: ReturnType<Session['append']>
-    try {
-      event = agent.session.append('user/message', marker, {
-        surfaceOp: { op: 'replace', startSeq: plan.surfaceStart as SessionSeq, endSeq: plan.surfaceEnd as SessionSeq },
-        sourceEventSeqs: [...plan.shadowedSeqs] as SessionSeq[],
-      })
-    } catch (error) {
-      return {
-        kind: 'error',
-        text: t('failed', { error: error instanceof Error ? error.message : String(error) }),
-      }
-    }
-
-    // A rewind cuts only the model-visible surface and never touches the
-    // log-only `plan/mode` events — plan mode is a separate state the plugin
-    // does not manage. `/plan text` is two independent actions (enter plan
-    // mode + steer the message); rewinding the message undoes only the
-    // message, leaving plan mode for the user to leave with `/plan off`.
-```
-
-</details>
-
-**依据 4 · 源码核查**：[src/client/rewind-flow.ts:158-183](https://github.com/SiriLee/dsh-rewind/blob/536d78816cd753164977537301bf221385de3179/src/client/rewind-flow.ts#L158-L183)
-
-等待本次成功命令，超时或切换会话时停止草稿回填。
-
-<details>
-<summary>查看原文（26行）</summary>
-
-```text
-  // The executed rewind lands as a CommandNode with a marker-carrying
-  // success outcome; wait for exactly that (longer than the preview route
-  // timeout: a running turn is cancelled first, which can take seconds).
-  let outcome: Awaited<ReturnType<typeof waitForCommand>>
-  try {
-    outcome = await waitForCommand(session, chatOf, node => isExecutedRewindCommand(node, seq) && !known.has(node.seq), 20_000, cb => watchChat(session.sessionId, cb))
-  } catch (error) {
-    rewindLog.warn('refill', `waiting for rewind @${seq} outcome threw`, error)
+  const withdraw = preview.value.withdraw
+  const result = await commitOverApi(session.sessionId, seq, preview.value.headSeq, mode)
+  if (result === null) {
+    rewindLog.warn('refill', `commit request timed out for @${seq}`)
+    showHint(session.sessionId, textOfFailure('internal'))
     return
   }
-  if (outcome === null) {
-    rewindLog.warn('refill', `rewind @${seq} never settled within timeout, no refill`)
+  if (result.kind === 'error') {
+    rewindLog.warn('refill', `commit rejected @${seq}: ${result.code}`, result.message)
+    showHint(session.sessionId, textOfFailure(result.code))
     return
   }
-  if (outcome.kind !== 'success') {
-    // The host rejected the rewind (e.g. the target was shadowed by
-    // compaction and is no longer in the model context). The refusal is the
-    // correct behavior, but it must not fail silently — surface the host's
-    // reason instead.
-    showHint(outcome.text ?? 'rewind failed')
-    return
+  if (result.value.files?.applied === false) {
+    rewindLog.warn('refill', `file effect unavailable for @${seq}: ${result.value.files.reason}`)
   }
-  // The user may have switched sessions while the rewind ran — fill only
-  // the composer of the session the rewind actually happened in.
-  if (!isMainViewSession(session.sessionId)) {
-    return
-```
-
-</details>
-
-**依据 5 · 源码核查**：[src/client/rewind-flow.ts:195-218](https://github.com/SiriLee/dsh-rewind/blob/536d78816cd753164977537301bf221385de3179/src/client/rewind-flow.ts#L195-L218)
-
-图片尽力恢复，非空文字草稿有保护。
-
-<details>
-<summary>查看原文（24行）</summary>
-
-```text
+  // The user may have switched sessions while the commit ran — fill only the
+  // composer of the session the rewind actually happened in.
+  if (!isMainViewSession(session.sessionId)) return
   // Restore the withdrawn message's images FIRST: adding draft attachments
   // never clobbers an in-progress draft, so this is NOT gated by the
-  // empty-composer guard below. Best-effort — a restore failure leaves the
-  // text refill intact (the image stays in the hidden history message).
-  if (restoreImages !== undefined && images !== undefined && images.length > 0) {
+  // empty-composer guard below. Best-effort — a restore failure leaves the text
+  // refill intact.
+  const images = imageRefsOfWithdraw(withdraw.attachments)
+  if (restoreImages !== undefined && images.length > 0) {
     try {
       await restoreImages(session.sessionId, images)
     } catch (error) {
       rewindLog.warn('refill', `image restore for @${seq} threw`, error)
     }
   }
-  if (text === undefined || text === '') {
-    return
-  }
+  if (withdraw.text === '') return
   // Empty-composer guard (Claude Code parity): never clobber a draft the user
   // is already editing.
-  if (composerText().trim() !== '') {
-    return
-  }
+  if (composerText(session.sessionId).trim() !== '') return
   try {
-    setComposerText(session.sessionId, text)
+    setComposerText(session.sessionId, withdraw.text)
   } catch (error) {
-    rewindLog.warn('refill', `composer refill @${seq} threw`, error)
-    return
+```
+
+</details>
+
+**依据 4 · 源码核查**：[src/client/rewind-flow.ts:203-216](https://github.com/SiriLee/dsh-rewind/blob/adb430901c805d2e2bd47cac2ead598728ec593b/src/client/rewind-flow.ts#L203-L216)
+
+DOM 兜底按会话标记限定范围。
+
+<details>
+<summary>查看原文（14行）</summary>
+
+```text
+/**
+ * The composer's text-holding element: the Lexical `contenteditable`
+ * div `[data-composer-input]` (the facade `setDraft` is preferred in
+ * `writeComposer`; this DOM path is the fallback). Scoped to the conversation
+ * root DSH marks with `data-conversation-session`, so another mounted view's
+ * composer can never be read or written.
+ * @param sessionId - the session whose composer to find.
+ */
+export function composerSurface(sessionId: string): HTMLElement | null {
+  for (const surface of document.querySelectorAll<HTMLElement>(COMPOSER_EDITABLE_SELECTOR)) {
+    const owner = surface.closest<HTMLElement>(CONVERSATION_SESSION_SELECTOR)
+    if (owner?.dataset.conversationSession === sessionId) return surface
+  }
+  return null
 ```
 
 </details>
 
 #### 缺口
 
-- 同版本宿主实际消息投影和附件回填未复核
-  **影响**：命令成功仍可能不回填文字或附件
-  **进一步探讨**：用临时会话分别验证空草稿、非空草稿、切会话和附件四种路径。
+- 多视图、切换会话与实际宿主停机耗时没有同版结果
+  **影响**：文本及图片能否回到预期草稿需单独检查
+  **进一步探讨**：在两个临时会话中分别保留非空草稿，交替测试撤回和切换。
 
 <a id="research-q02"></a>
 
 <a id="detail-section-12"></a>
 
-### Q02 · 哪些文件进入快照，什么情况下会部分恢复？
+### Q02 · 文件恢复涵盖哪些实际写入，回执怎样界定已恢复范围？
 
-**研究主题**：功能与机制、缺陷与关键质疑、工程质量与复用
+**研究主题**：功能与机制、缺陷与关键质疑、依赖、兼容与流程
 
 #### 完整回答
 
-进入用户轮前，以人类消息 ID 建立检查点。从本轮第一次受支持的文件工具访问前捕获状态，后续检查点遍历已跟踪集合并复用不变的版本。跟踪只识别 write 和 edit，目标必须解析为本机可映射路径，直接子 Agent 会话跳过；shell、自定义编辑工具、手工和外部进程改动的覆盖不能从界面预览推断。作者说明每会话保留 100 个最近检查点，关闭新快照会出现空窗。
-
-文件模式在会话标记提交后执行，按路径校验父目录和不安全目标，记录备份缺失与超尺寸等情况。保存记录中标为从前不存在的安全文件会尝试删除，曾存在的文件经独占临时副本和 rename 更换。单文件完成后不会因下一文件失败而回滚，旧或不支持的快照也可能无法恢复。遇到同大小且当前 mtime 早于备份 mtime 的文件，规划会跳过进一步逐字节比较；这使保留旧时间戳的同大小外部编辑成为合理的故障用例。截至该提交，命令可返回成功并附恢复、跳过或报错列表，文件恢复后的观察缓存刷新是另一条补偿路径。
+在宿主准入本轮用户指令后建立检查点。工具执行中在实际动作之前尝试首次读取，范围是具备宿主文件映射的 write、edit 和 apply_patch；后者解析新增、更新、删除和移动目标并去重。未经过这些路径的外部改动、记录暂停或子 Agent 工作没有完整覆盖。保存失败分支会告警并让工具继续，用户不能凭工具成功推断检查点已经建立。双作用模式先追加会话标记，再恢复文件。API 返回 restored、deleted、skipped 与 failed，applied 表示进入并得到逐项恢复结果，亦可能含失败；找不到检查点或存储格式过新时文件作用可单独缺失。Git 和独立备份仍承担完整工作区对照和手工找回。 对于时间戳被保留的外部替换，判断还有一个固定源码限制。保存检查点时，当前文件与已有备份字节数相同且宿主修改时间早于备份时直接沿用旧版本，未作流式字节比较；若快照要捕获的是一份不同内容，可能继续指向旧备份。恢复计划对同大小、较早时间戳的现存常规文件直接继续循环，这一分支不加入动作、跳过或失败清单；预览和实恢复都调用同一计划，因而都可能沉默地漏掉这类差异。外部同步、复制或还原工具可能保留旧时间戳，先用信任范围明确的 Git 差异或字节摘要比对判断是否有实际差异；有差异时转用独立备份，不以空预览作为可恢复证明。
 
 #### 证据与依据
 
-**依据 1 · 作者声明**：[README.md:68-73](https://github.com/SiriLee/dsh-rewind/blob/536d78816cd753164977537301bf221385de3179/README.md#L68-L73)
+**依据 1 · 源码核查**：[src/index.ts:142-176](https://github.com/SiriLee/dsh-rewind/blob/adb430901c805d2e2bd47cac2ead598728ec593b/src/index.ts#L142-L176)
 
-作者说明保留窗口和快照目录。
-
-```text
-
-## Snapshot management
-
-As you work with dsh-rewind, checkpointing automatically captures the state of your code before each prompt you send that starts a turn. This creates the session's **snapshots** and saves them to `<dsh home>/rewind-snapshots/` (default: `~/.dsh/rewind-snapshots/`). The plugin keeps file snapshots for the 100 most recent checkpoints in a session. Discarding an older checkpoint deletes the snapshot files that no remaining checkpoint references.
-
-The **Snapshot backups** feature (on by default) controls checkpointing. It can be switched off in this plugin's configuration card. When off, no new snapshots are created; file changes made while off cannot be restored. Users who do not need file restore can avoid the extra copies and read/write overhead.
-```
-
-**依据 2 · 源码核查**：[src/index.ts:117-135](https://github.com/SiriLee/dsh-rewind/blob/536d78816cd753164977537301bf221385de3179/src/index.ts#L117-L135)
-
-工具白名单和子会话排除。
+补丁和单文件工具的路径集合来自实际参数。
 
 <details>
-<summary>查看原文（19行）</summary>
+<summary>查看原文（35行）</summary>
 
 ```text
- * Tool names whose mutations the checkpoint tracker follows. `str_replace_editor`
- * is not tracked: it is an optional package, not a default tool.
- */
-const TRACKED_TOOLS = new Set(['write', 'edit'])
-
 /**
- * Whether a session is a subagent child: a direct-delegation session this
- * plugin neither tracks nor rewinds. THE single predicate for every skip site —
- * checkpoint creation, first-touch capture, the agent-created load, and the
- * lazy cleanup trigger. The Harness refuses every generic
- * Session RPC for such an identity (`session/agent-busy`, "use subagent
- * delivery for this child session"), so a checkpoint recorded under a child
- * session id could never be restored by ANY rewind — parent or child — and
- * `/rewind` cannot even execute there. One predicate keeps those facts from
- * drifting apart again (SiriLee/dsh-rewind#26).
+ * Paths a patch mutates, from its `*** Add/Update/Delete File:` headers and an
+ * update's optional `*** Move to:` line. Malformed input yields none; the tool
+ * reports the syntax. Exported for tests.
  */
-function isSubagentSession(session: Session): boolean {
-  const header = session.header
-  return header.origin === 'subagent' || (header.delegationDepth ?? 0) > 0
+export function applyPatchPaths(input: string): readonly string[] {
+  const paths: string[] = []
+  for (const line of input.split('\n')) {
+    const text = line.trimEnd()
+    const header = /^\*\*\* (?:Add|Update|Delete) File: (.+)$/.exec(text)
+    if (header !== null) {
+      const path = header[1]!.trim()
+      if (path.length > 0) paths.push(path)
+      continue
+    }
+    const move = /^\*\*\* Move to: (.+)$/.exec(text)
+    if (move !== null) {
+      const path = move[1]!.trim()
+      if (path.length > 0) paths.push(path)
+    }
+  }
+  return [...new Set(paths)]
+}
+
+/** Paths a tracked tool call mutates, in call order. */
+function mutationPathsOf(exec: ToolExecution): readonly string[] {
+  if (exec.name === 'write' || exec.name === 'edit') {
+    const path = (exec.arguments as { file_path?: unknown }).file_path
+    return typeof path === 'string' ? [path] : []
+  }
+  if (exec.name === 'apply_patch') {
+    const input = (exec.arguments as { input?: unknown }).input
+    return typeof input === 'string' ? applyPatchPaths(input) : []
+  }
+  return []
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[src/index.ts:263-276](https://github.com/SiriLee/dsh-rewind/blob/536d78816cd753164977537301bf221385de3179/src/index.ts#L263-L276)
+**依据 2 · 源码核查**：[src/index.ts:691-725](https://github.com/SiriLee/dsh-rewind/blob/adb430901c805d2e2bd47cac2ead598728ec593b/src/index.ts#L691-L725)
 
-首触要求可解析且可映射至本地文件。
-
-<details>
-<summary>查看原文（14行）</summary>
-
-```text
-  if (!TRACKED_TOOLS.has(exec.name)) return
-  const agent = exec.agent
-  if (agent === undefined) return
-  if (isSubagentSession(agent.session)) return
-  const path = mutationPathOf(exec)
-  if (path === undefined) return
-  const cwd = await workingDirectory.ensure(agent, exec.signal)
-  const target = await resolveTarget(fs, path, cwd, exec.signal)
-  if (target === undefined) return
-  // A non-local backend has no host path a node:fs restore could safely touch.
-  if (fs.processPathFromHostPath(target.displayPath) === undefined) return
-  await ensureStoreSession(store, agent.session, message => ctx.logger.warn(message))
-  const { warnings } = await store.captureFirstTouch(agent.session.id, target.displayPath)
-  for (const warning of warnings) ctx.logger.warn(`[dsh-rewind] ${warning}`)
-```
-
-</details>
-
-**依据 4 · 源码核查**：[src/index.ts:1174-1199](https://github.com/SiriLee/dsh-rewind/blob/536d78816cd753164977537301bf221385de3179/src/index.ts#L1174-L1199)
-
-用户轮开始前检查开关且按消息 ID 建检查点。
+预步创建及失败后放弃当前清单。
 
 <details>
-<summary>查看原文（26行）</summary>
+<summary>查看原文（35行）</summary>
 
 ```text
   ctx.on('agent/pre-step', async ({ agent }, next) => {
@@ -494,7 +436,7 @@ function isSubagentSession(session: Session): boolean {
     if (isSubagentSession(session)) return decision
     // Subagents returned above; only a real session may claim the sweep's
     // active-session exemption.
-    void maybeRunAutoCleanup(ctx, store, session.id, dshHome, config?.autoSweepIntervalMs, lifecycle.signal)
+    void maybeRunAutoCleanup(ctx, store, session.id, config, lifecycle.signal, cleanupGate)
     try {
       if (!isFileCheckpointingEnabled(config)) {
         // The off period is a coverage gap: the previous message's manifest
@@ -502,7 +444,7 @@ function isSubagentSession(session: Session): boolean {
         await store.abandonCurrent(session.id).catch(() => undefined)
         return decision
       }
-      if (inflight.has(session.id)) return decision
+      if (engine.isCommitting(session.id)) return decision
       await ensureStoreSession(store, session, message => ctx.logger.warn(message))
       const batch: string[] = []
       const seen = new Set<string>()
@@ -513,138 +455,219 @@ function isSubagentSession(session: Session): boolean {
       }
       if (batch.length === 0) return decision
       const { warnings } = await store.createCheckpoints(session.id, session.header.version, batch)
-```
-
-</details>
-
-**依据 5 · 源码核查**：[src/index.ts:675-716](https://github.com/SiriLee/dsh-rewind/blob/536d78816cd753164977537301bf221385de3179/src/index.ts#L675-L716)
-
-对话先前已修改，按文件结果拼接回执，同时刷新观察。
-
-<details>
-<summary>查看原文（42行）</summary>
-
-```text
-          outcome = await store.restoreAfter(agent.session.id, targetMessageId)
-        } catch (error) {
-          // A store written by a newer build fails the FILE RESTORE closed
-          // (nothing changed) while the conversation rewind above already
-          // succeeded — the two are independent.
-          if (!(error instanceof UnknownStoreVersionError)) throw error
-          const version = await store.readStoreVersion(agent.session.id)
-          restore = `${t('sep.clause')}${t('storeUnsupported', { version: version ?? error.version })}`
-        }
-      }
-      if (outcome !== undefined) {
-        // The restore wrote through plain node:fs, invisible to the harness
-        // observation policy: re-sync it so the session's next write of a
-        // restored/deleted file is not judged against the stale pre-restore
-        // observation (see syncRestoreObservations).
-        await syncRestoreObservations(ctx, fs, agent, outcome)
-        if (outcome.noCheckpoint) {
-          restore = `${t('sep.clause')}${t('noCheckpoint')}`
-        } else {
-          const parts: string[] = []
-          if (outcome.restored.length > 0) parts.push(t('restore.count', { count: outcome.restored.length }))
-          if (outcome.deleted.length > 0) parts.push(t('delete.count', { count: outcome.deleted.length }))
-          if (outcome.skipped.length > 0) {
-            parts.push(t('skip.count', { count: outcome.skipped.length }))
-            // A conservative leave-alone must still be visible, never a silent
-            // omission.
-            const skippedLines = renderSkipped(outcome, store.fileCapBytes)
-            if (skippedLines !== '') parts.push(skippedLines)
-          }
-          if (!checkpointingEnabled) parts.push(t('backupOff'))
-          restore = parts.length > 0 ? `${t('sep.clause')}${parts.join(t('sep.list'))}` : t('noRestorable')
-        }
-        restore += renderFailures(outcome.failed)
-      }
+      for (const warning of warnings) ctx.logger.warn(`[dsh-rewind] ${warning}`)
+    } catch (error) {
+      // A checkpoint failure must not consume the user's message. Drop the
+      // current reference so this turn's later first touches are skipped, and
+      // let the next admitted step retry from the same tracked set.
+      await store.abandonCurrent(agent.session.id).catch(() => undefined)
+      ctx.logger.warn(`[dsh-rewind] checkpoint creation failed: ${error instanceof Error ? error.message : String(error)}`)
     }
-
-    // Every rewind withdraws the target message and everything after it; its
-    // content is offered back in the composer for re-sending.
-    return {
-      kind: 'success',
-      text: t('success', { targetSeq: plan.targetSeq, restore }),
-      sourceEventSeq: event.seq,
+    return decision
 ```
 
 </details>
 
-**依据 6 · 源码核查**：[src/snapshot.ts:351-387](https://github.com/SiriLee/dsh-rewind/blob/536d78816cd753164977537301bf221385de3179/src/snapshot.ts#L351-L387)
+**依据 3 · 源码核查**：[src/index.ts:771-789](https://github.com/SiriLee/dsh-rewind/blob/adb430901c805d2e2bd47cac2ead598728ec593b/src/index.ts#L771-L789)
 
-逐文件修改和记录失败，后续仍继续。
+文件捕获在 next 前，异常日志后仍运行原工具。
 
 <details>
-<summary>查看原文（37行）</summary>
+<summary>查看原文（19行）</summary>
 
 ```text
+    scope.on('tools/execute', async (exec: ToolExecution, next): Promise<ToolExecutionResult> => {
+      if (lifecycle.signal.aborted) return next()
+      const session = exec.agent?.session
+      if (session !== undefined && !isSubagentSession(session)) {
+        void maybeRunAutoCleanup(ctx, store, session.id, config, lifecycle.signal, cleanupGate)
+      }
+      try {
+        if (!isFileCheckpointingEnabled(config)) {
+          if (session !== undefined && !isSubagentSession(session)) {
+            await store.abandonCurrent(session.id).catch(() => undefined)
+          }
+        } else {
+          await captureFirstTouch(ctx, fs, workingDirectory, store, exec)
+        }
+      } catch (error) {
+        ctx.logger.warn(`[dsh-rewind] first-touch capture failed for ${exec.name}: ${error instanceof Error ? error.message : String(error)}`)
+      }
+      return next()
+    })
+```
+
+</details>
+
+**依据 4 · 源码核查**：[src/engine.ts:317-332](https://github.com/SiriLee/dsh-rewind/blob/adb430901c805d2e2bd47cac2ead598728ec593b/src/engine.ts#L317-L332)
+
+会话投影标记先于文件恢复。
+
+<details>
+<summary>查看原文（16行）</summary>
+
+```text
+        // Plan after quiescence: a tool result appended while the turn stopped
+        // belongs to the withdrawn surface and must be inside the marker range.
+        const plan = this.planOf(session, input.seq)
+        dropPendingSteering(agent)
+        session.append('user/message', buildMarker(), {
+          surfaceOp: {
+            op: 'replace',
+            startSeq: plan.surfaceStart as SessionSeq,
+            endSeq: plan.surfaceEnd as SessionSeq,
+          },
+          sourceEventSeqs: [...plan.shadowedSeqs] as SessionSeq[],
+        })
+        const value: CommitValue = {
+          conversation: { rewound: true as const },
+          ...(mode === 'conversation' ? {} : { files: await this.commitFiles(session, plan.targetSeq) }),
+        }
+```
+
+</details>
+
+**依据 5 · 源码核查**：[src/engine.ts:384-406](https://github.com/SiriLee/dsh-rewind/blob/adb430901c805d2e2bd47cac2ead598728ec593b/src/engine.ts#L384-L406)
+
+不存在检查点及逐文件结果独立表达。
+
+<details>
+<summary>查看原文（23行）</summary>
+
+```text
+  /** Apply the file effect for one target, or report why it did not run. */
+  private async commitFiles(session: Session, targetSeq: number): Promise<FilesCommit> {
+    const messageId = targetMessageIdOf(session, targetSeq)
+    if (messageId === undefined) return { applied: false, reason: 'no-checkpoint' }
+    await ensureStoreSession(this.deps.store, session, this.log)
+    let outcome: RestoreOutcome
+    try {
+      outcome = await this.deps.store.restoreAfter(session.id, messageId)
+    } catch (error) {
+      if (error instanceof UnknownStoreVersionError) {
+        this.log(`[dsh-rewind] checkpoint store v${error.version} is newer than this plugin understands; file restore skipped`)
+        return { applied: false, reason: 'store-unsupported' }
+      }
+      throw error
+    }
+    if (outcome.noCheckpoint) return { applied: false, reason: this.noCheckpointReason() }
+    return {
+      applied: true,
+      restored: outcome.restored,
+      deleted: outcome.deleted,
+      skipped: outcome.skipped.map(contractSkip),
+      failed: outcome.failed,
+    }
+```
+
+</details>
+
+**依据 6 · 源码核查**：[src/snapshot.ts:327-351](https://github.com/SiriLee/dsh-rewind/blob/adb430901c805d2e2bd47cac2ead598728ec593b/src/snapshot.ts#L327-L351)
+
+预览和实恢复均生成 planLocked，前者只返回动作与可见跳过。
+
+<details>
+<summary>查看原文（25行）</summary>
+
+```text
+  async preview(sessionId: string, messageId: string): Promise<{
+    readonly files: readonly FileImpact[]
+    /** Paths the restore would leave alone, sorted by path. */
+    readonly skipped: readonly SkippedPath[]
+    /** The target has no recorded checkpoint. */
+    readonly noCheckpoint: boolean
+  }> {
+    return await this.withLock(sessionId, async (state) => {
+      this.assertUsable(state)
+      const plan = await this.planLocked(state, messageId)
+      return {
+        files: plan.actions
+          .map(action => ({ path: action.path, action: action.action }))
+          .sort((a, b) => a.path.localeCompare(b.path)),
+        skipped: [...plan.skipped].sort((a, b) => a.path.localeCompare(b.path)),
+        noCheckpoint: plan.noCheckpoint,
+      }
+    })
+  }
+
+  /** Restore the workspace to one message's checkpoint. */
   async restoreAfter(sessionId: string, messageId: string): Promise<RestoreOutcome> {
     return await this.withLock(sessionId, async (state) => {
       this.assertUsable(state)
       const plan = await this.planLocked(state, messageId)
-      const restored: string[] = []
-      const deleted: string[] = []
-      const skipped: SkippedPath[] = [...plan.skipped]
-      const failed: { path: string; message: string }[] = [...plan.failed]
-      if (plan.noCheckpoint) {
-        return { restored, deleted, skipped, failed, noCheckpoint: true }
-      }
-      for (const action of plan.actions) {
-        if (!(await parentStillMatches(action.path, action.parent))) {
-          skipped.push({ path: action.path, reason: 'parent' })
-          continue
-        }
-        if (await isUnsafeTarget(action.path)) {
-          skipped.push({ path: action.path, reason: 'unsafe' })
-          continue
-        }
-        if (action.action === 'delete') {
-          try {
-            await unlink(action.path)
-            deleted.push(action.path)
-          } catch (error) {
-            if (!isEnoent(error)) failed.push({ path: action.path, message: messageOf(error) })
-          }
-          continue
-        }
-        try {
-          await this.applyRestore(action)
-          restored.push(action.path)
-        } catch (error) {
-          failed.push({ path: action.path, message: messageOf(error) })
-        }
-      }
-      return { restored, deleted, skipped, failed, noCheckpoint: false }
 ```
 
 </details>
 
-**依据 7 · 源码核查**：[src/snapshot.ts:654-686](https://github.com/SiriLee/dsh-rewind/blob/536d78816cd753164977537301bf221385de3179/src/snapshot.ts#L654-L686)
+**依据 7 · 源码核查**：[src/snapshot.ts:516-533](https://github.com/SiriLee/dsh-rewind/blob/adb430901c805d2e2bd47cac2ead598728ec593b/src/snapshot.ts#L516-L533)
 
-备份和目标检查，同大小旧时间戳先行跳过。
+认为内容未变时沿用旧版本，而非写入新备份。
 
 <details>
-<summary>查看原文（33行）</summary>
+<summary>查看原文（18行）</summary>
 
 ```text
-      const source = join(this.versionsDir(state.sessionId), row.blob)
-      const version = await lstat(source).catch(() => undefined)
-      if (version === undefined || !version.isFile() || version.size !== row.size) {
-        failed.push({ path, message: 'recorded version is missing or has the wrong size' })
-        continue
-      }
-      if (!(await parentStillMatches(path, row.parent))) {
-        skipped.push({ path, reason: 'parent' })
-        continue
-      }
-      if (await isUnsafeTarget(path)) {
-        skipped.push({ path, reason: 'unsafe' })
-        continue
-      }
+    const same = await this.contentUnchanged(sessionId, path, previous, live)
+    if (same) {
+      return { ...previous, mode: live.mode & 0o7777, parent }
+    }
+    let written: { name: string; size: number }
+    try {
+      written = await this.writeVersion(sessionId, path, previous.v + 1)
+    } catch (error) {
+      warnings.push(`checkpoint copy failed for ${path}: ${messageOf(error)}`)
+      return previous
+    }
+    return {
+      v: previous.v + 1,
+      blob: written.name,
+      size: written.size,
+      mode: live.mode & 0o7777,
+      parent,
+    }
+```
+
+</details>
+
+**依据 8 · 源码核查**：[src/snapshot.ts:536-552](https://github.com/SiriLee/dsh-rewind/blob/adb430901c805d2e2bd47cac2ead598728ec593b/src/snapshot.ts#L536-L552)
+
+已有版本有效且同大小、较旧时间戳时，在字节比较前返回。
+
+<details>
+<summary>查看原文（17行）</summary>
+
+```text
+  /** `(size, mtime)` fast path, then a streaming byte compare. */
+  private async contentUnchanged(
+    sessionId: string,
+    path: string,
+    previous: FileState,
+    live: Stats,
+  ): Promise<boolean> {
+    if (previous.blob === null || previous.size === undefined) return false
+    const versionPath = join(this.versionsDir(sessionId), previous.blob)
+    const version = await lstat(versionPath).catch(() => undefined)
+    if (version === undefined || !version.isFile() || version.size !== previous.size) return false
+    if (live.size === previous.size && live.mtimeMs < version.mtimeMs) return true
+    try {
+      return await sameFileBytes(versionPath, path)
+    } catch {
+      return false
+    }
+```
+
+</details>
+
+**依据 9 · 源码核查**：[src/snapshot.ts:629-652](https://github.com/SiriLee/dsh-rewind/blob/adb430901c805d2e2bd47cac2ead598728ec593b/src/snapshot.ts#L629-L652)
+
+恢复计划在前置校验通过后对同大小、较旧时间戳的文件静默跳过；其余同类文件走字节核查。
+
+<details>
+<summary>查看原文（24行）</summary>
+
+```text
       const live = await lstat(path).catch(() => undefined)
       if (live !== undefined && live.isFile() && this.isOverFileCap(live.size)) {
-        uncovered.push({ path, size: live.size })
         skipped.push({ path, reason: 'oversized' })
         continue
       }
@@ -661,232 +684,164 @@ function isSubagentSession(session: Session): boolean {
         }
         if (same) continue
       }
-```
-
-</details>
-
-**依据 8 · 源码核查**：[src/snapshot.ts:710-735](https://github.com/SiriLee/dsh-rewind/blob/536d78816cd753164977537301bf221385de3179/src/snapshot.ts#L710-L735)
-
-单个文件先复制到独占临时路径再替换和恢复权限。
-
-<details>
-<summary>查看原文（26行）</summary>
-
-```text
-  /** Atomically replace one target with a version file. */
-  private async applyRestore(action: Extract<PlannedAction, { action: 'restore' }>): Promise<void> {
-    await mkdir(dirname(action.path), { recursive: true })
-    const temp = `${action.path}.rewind-tmp`
-    try {
-      // The target directory is workspace-writable; never follow a symlink an
-      // attacker planted at the temp name. EXCL refuses an existing entry.
-      await rm(temp, { force: true }).catch(() => undefined)
-      await copyFile(action.source, temp, constants.COPYFILE_EXCL)
-      const copied = await stat(temp)
-      if (copied.size !== action.size) throw new Error(`version ${basename(action.source)} changed size during restore`)
-      await this.hooks.beforeRestoreRename?.()
-      try {
-        await rename(temp, action.path)
-      } catch (error) {
-        // A read-only target can block replacement on some filesystems. The
-        // content is already complete in the temp file; widening the target
-        // for the rename never exposes a half-written file.
-        const current = await stat(action.path).catch(() => undefined)
-        if (current === undefined || (current.mode & 0o200) !== 0) throw error
-        await chmod(action.path, current.mode | 0o200).catch(() => undefined)
-        await rename(temp, action.path)
-      }
-      if (action.mode !== undefined) await chmod(action.path, action.mode).catch(() => undefined)
-    } finally {
-      await rm(temp, { force: true }).catch(() => undefined)
+      actions.push({
+        path,
+        action: 'restore',
+        source,
+        size: row.size!,
+        ...(row.mode !== undefined ? { mode: row.mode } : {}),
 ```
 
 </details>
 
 #### 缺口
 
-- 异步外部文件修改、异常备份和中断未运行测试
-  **影响**：预览可能漏掉未跟踪、相同大小旧时间戳或新出现的工作区差异
-  **进一步探讨**：以 Git 及独立备份为对照注入缺失版本、路径替换和同大小旧时间戳内容，逐项比对回执与文件。
+- 外部修改与中断场景下的完整恢复率未知
+  **影响**：据当前材料只能在有独立基线时试用文件模式
+  **进一步探讨**：在可丢弃目录设置缺失快照、补丁移动和外部改写，逐项对照 Git 差异与回执。
+- 未在真实文件系统重现保留旧时间戳的同大小外部替换
+  **影响**：源码已显示可能不进入变更清单，涉及哪些同步工具和文件系统仍未知
+  **进一步探讨**：在可丢弃目录准备不同字节但相同长度的文件，分别用较早和当前时间戳作对照，记录预览、回执、实盘差异与下一检查点恢复内容。
 
 <a id="research-q03"></a>
 
 <a id="detail-section-13"></a>
 
-### Q03 · Firefox 面板修复怎样工作，当前宿主兼容和退路有哪些条件？
+### Q03 · 第三方接管消息行按钮会接管哪些行为，原生入口如何恢复？
 
-**研究主题**：依赖、兼容与流程、工程质量与复用、缺陷与关键质疑
+**研究主题**：贡献与相对优势、工程质量与复用、依赖、兼容与流程
 
 #### 完整回答
 
-当前清单给出 Node >=24.9.0、DSH >=0.2.2-rc.1 且低于 0.3.0-0，以及具名 Web 插槽和宿主服务。宿主端从 Cordis 插入命令行与跟踪功能，预览 handler 从已附着的 Agent 中按 sessionId 查找并校验消息序号。作者将兼容审计目标移到 rc.3，真实 HTTP 桥、Cookie 鉴权、已服务页面与若干 provider 在作者列出的自动验证范围之外。该文档只证明作者口径，本轮未运行宿主。
-
-更新只在 navigator.userAgent 匹配 Firefox 时装配校正逻辑。面板进文档后，检查尺寸和边界；首检在内时原生 CSS 锚定继续负责。发生越界后，按动作按钮位置计算两侧可用位置，限制在可用视口，并用手工 insets 禁用锚点定位，余下检查仍沿用 pinned 状态。渲染和内容变化可重新检查，路径没有为滚动和缩放持续绑定监听。面板关闭时移除键盘、点击监听并在自己仍拥有锚点时恢复旧值。窄窗中超宽或超高的面板无法仅靠位置计算容纳，浏览器验证仍需覆盖缩放和长预览。
+Web 服务把命令服务和 buttons 合为 dshRewind。第三方可只增加一个自有触发器，open 会先查会话可用性和锚点连接，然后把已有面板交给引擎。可选 takeover 只改变原生按钮渲染并关掉现有面板，对引擎提交的所有权不作转移。自用 UI 配置、完整界面已接管、当前已有按钮接管或组件卸载均会拒绝申请；有效许可释放时恢复原生渲染。这样替代按钮可以继承预览、确认与草稿逻辑，相比自行解释会话及恢复文件，减少重复实现。对应成本是第三方插件需要把会话、消息序号和锚点生命周期接对，实际轮换和共享服务名冲突仍需真实宿主检查。旧报告的 Firefox 限位仍在。代码仅在 Firefox 且测得越界时改用固定位置，固定后跟随滚动和缩放的能力受限。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[package.json:24-39](https://github.com/SiriLee/dsh-rewind/blob/536d78816cd753164977537301bf221385de3179/package.json#L24-L39)
+**依据 1 · 源码核查**：[src/client/index.ts:532-557](https://github.com/SiriLee/dsh-rewind/blob/adb430901c805d2e2bd47cac2ead598728ec593b/src/client/index.ts#L532-L557)
 
-声明宿主版本及两套构建出口。
+服务暴露和锚点可用性门槛。
 
 <details>
-<summary>查看原文（16行）</summary>
+<summary>查看原文（26行）</summary>
 
 ```text
-  "engines": {
-    "node": ">=24.9.0",
-    "dsh": ">=0.2.2-rc.1 <0.3.0-0"
-  },
-  "type": "module",
-  "main": "lib/index.js",
-  "types": "lib/types/index.d.ts",
-  "exports": {
-    ".": {
-      "types": "./lib/types/index.d.ts",
-      "default": "./lib/index.js"
-    },
-    "./client": {
-      "types": "./lib/types/client/index.d.ts",
-      "default": "./lib/client.js"
-    },
+    // ---- button-face takeover (hide the trigger, lend the panel) ----
+    const buttons = createButtonFace({
+      open: input => {
+        if (!canRewindIn(input.sessionId)) return false
+        if (!(input.anchor instanceof HTMLElement) || !input.anchor.isConnected) return false
+        return openRewindFor(
+          { sessionId: input.sessionId, seq: input.seq, text: input.text ?? '' },
+          input.anchor,
+          input.placement,
+        )
+      },
+      available: canRewindIn,
+      readOwner,
+      isFullClaimed: () => takeover.getSnapshot().claimed,
+      setButtonTaken: taken => { takeover.setButtonTaken(taken) },
+      closePopover,
+    })
+    ctx.effect(() => () => buttons.dispose(), 'dsh-rewind button face')
+    try {
+      const face: RewindFace = { ...commandFace.service, buttons: buttons.service }
+      ctx.provide('dshRewind', face)
+    } catch (error) {
+      // Another copy of this bundle already owns the page-level services. The
+      // commands and the row action still work; the takeover channels are not
+      // this copy's to lend.
+      rewindLog.error('command', 'page-level service registration failed', error)
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[package.json:54-66](https://github.com/SiriLee/dsh-rewind/blob/536d78816cd753164977537301bf221385de3179/package.json#L54-L66)
+**依据 2 · 源码核查**：[src/client/button-face.ts:100-134](https://github.com/SiriLee/dsh-rewind/blob/adb430901c805d2e2bd47cac2ead598728ec593b/src/client/button-face.ts#L100-L134)
 
-Cordis 入口与 Web 插槽依赖。
-
-<details>
-<summary>查看原文（13行）</summary>
-
-```text
-  "dsh": {
-    "bundle": {
-      "patch": "./cordis.patch.yml"
-    },
-    "client": {
-      "inject": [
-        "@deepseek-ai/dsh-client-locale",
-        "@deepseek-ai/dsh-client-ui-commands",
-        "@deepseek-ai/dsh-client-ui-conversation",
-        "@deepseek-ai/dsh-client-ui-settings"
-      ],
-      "platform": "web"
-    }
-```
-
-</details>
-
-**依据 3 · 源码核查**：[src/index.ts:420-443](https://github.com/SiriLee/dsh-rewind/blob/536d78816cd753164977537301bf221385de3179/src/index.ts#L420-L443)
-
-候选和影响预览按会话与序号查找。
+接管条件、可释放许可及开放面板的独立性。
 
 <details>
-<summary>查看原文（24行）</summary>
+<summary>查看原文（35行）</summary>
 
 ```text
-      let payload: unknown
-      try {
-        payload = await request.json()
-      } catch {
-        return new Response('body is not JSON', { status: 400 })
+  const service: RewindButtons = {
+    takeover(): ButtonTakeoverPermission | null {
+      if (disposed) {
+        logRefusal('unloaded')
+        return null
       }
-      if (!isRecord(payload)) return queryResponse(queryFailure('rewind/bad-request', 'invalid payload'))
-      const sessionId = payload['sessionId']
-      if (typeof sessionId !== 'string' || sessionId.length === 0) {
-        return queryResponse(queryFailure('rewind/bad-request', 'sessionId must be a non-empty string'))
+      if (options.readOwner() === 'self') {
+        logRefusal('native-owner')
+        return null
       }
-      const agents = agentsOf()
-      if (agents === undefined) return queryResponse(queryFailure('rewind/agents-unavailable', 'agent registry is unavailable'))
-      const agent = agents.get(sessionId as SessionId)
-      if (agent === undefined) return queryResponse(queryFailure('rewind/session-not-found', `session ${sessionId} is not attached`))
-      const session = agent.session
-      if (query === 'preview') {
-        const seq = payload['seq']
-        if (!Number.isSafeInteger(seq)) return queryResponse(queryFailure('rewind/bad-request', 'seq must be an integer'))
-        return queryResponse({ ok: true, value: await previewImpact(ctx, store, session, seq as number, checkpointingEnabled()) })
+      if (options.isFullClaimed()) {
+        logRefusal('full-claim')
+        return null
       }
-      return queryResponse({
-        ok: true,
-        value: { candidates: listRewindCandidates(session.snapshotEvents(), session.surface.nodes) },
+      if (taken) {
+        logRefusal('already-taken')
+        return null
+      }
+      taken = true
+      options.setButtonTaken(true)
+      options.closePopover()
+      let released = false
+      return {
+        dispose: () => {
+          if (released) return
+          released = true
+          if (disposed || !taken) return
+          taken = false
+          options.setButtonTaken(false)
+        },
+      }
+    },
+    open(input: RewindOpenInput): boolean {
+      if (disposed) return false
+      return options.open(input)
 ```
 
 </details>
 
-**依据 4 · 作者声明**：[docs/compat/audit.md:144-157](https://github.com/SiriLee/dsh-rewind/blob/536d78816cd753164977537301bf221385de3179/docs/compat/audit.md#L144-L157)
+**依据 3 · 源码核查**：[src/client/popover.ts:283-301](https://github.com/SiriLee/dsh-rewind/blob/adb430901c805d2e2bd47cac2ead598728ec593b/src/client/popover.ts#L283-L301)
 
-作者明确列出真实 HTTP 桥和浏览器鉴权边界。
+面板挂载和位置检查注册。
 
 <details>
-<summary>查看原文（14行）</summary>
+<summary>查看原文（19行）</summary>
 
 ```text
-- **Providers outside the verification dependencies**: `dsh-attachment-local` (so image refill is
-  manual), `dsh-session-telemetry-otel`, `dsh-session-query-sqlite` (mounted in the shipped
-  profile; its index is configured `openAt: never`, so it is never opened) and
-  `dsh-session-persistence-jsonl` (a real JSONL write round-trip needs the platform prebuilt
-  `node-addon-system` flock addon).
-- **Real LLM streaming / auto title (L2 stubbed)**, and
-  **`session-reference`'s `SessionReferenceResolver.prepare`** (needs a full session-query
-  service; its data base is already covered by the G1 probe).
-- **Real HTTP carrier and browser authentication**: `verify-host` mounts the real
-  `HostConnectionService` and drives the exact `/api` routes through its shared Fetch handler;
-  the HTTP bridge, browser cookie authentication and the served page are verified manually on
-  a live Web host, not in CI.
-- **Policy-enabled restore sync**: the compensation is checked by its `fs/observed` emissions,
-  not by a following write under the re-enabled policy.
+function mountShell(root: HTMLElement, anchor: HTMLElement, onKeyDown: (event: KeyboardEvent) => void, placement: 'above' | 'below' = 'above'): PopoverShell {
+  if (placement === 'below') root.classList.add(CLASS.popoverBelow)
+  const anchorName = `--dsh-rewind-popover-${++anchorSequence}`
+  const previousAnchorName = anchor.style.getPropertyValue('anchor-name')
+  const previousPriority = anchor.style.getPropertyPriority('anchor-name')
+  const previousList = previousAnchorName.trim()
+  const ownAnchorName = previousList === '' || previousList === 'none'
+    ? anchorName
+    : `${previousList} ${anchorName}`
+  anchor.style.setProperty('anchor-name', ownAnchorName)
+  root.style.setProperty('position-anchor', anchorName)
+  const recheckPlacement = guardPlacement(root, anchor, placement)
+
+  /** Re-check the anchor after a content render; CSS owns placement. */
+  const recheck = (): void => {
+    if (!root.isConnected) return
+    if (!anchor.isConnected && popoverEl === root) closePopover()
+    recheckPlacement()
+  }
 ```
 
 </details>
 
-**依据 5 · 源码核查**：[src/client/placement-guard.ts:52-78](https://github.com/SiriLee/dsh-rewind/blob/536d78816cd753164977537301bf221385de3179/src/client/placement-guard.ts#L52-L78)
+**依据 4 · 源码核查**：[src/client/placement-guard.ts:80-117](https://github.com/SiriLee/dsh-rewind/blob/adb430901c805d2e2bd47cac2ead598728ec593b/src/client/placement-guard.ts#L80-L117)
 
-根据按钮、面板尺寸和视口决定翻转与坐标限位。
-
-<details>
-<summary>查看原文（27行）</summary>
-
-```text
-/** Pure pin math, kept separate from the DOM read/write. */
-function pinnedPosition(
-  anchor: AnchorEdges,
-  size: PanelSize,
-  viewport: ViewportSize,
-  placement: 'above' | 'below',
-  topInset: number,
-): { left: number; top: number } {
-  const maxLeft = Math.max(SIDE_INSET, viewport.width - size.width - SIDE_INSET)
-  const left = Math.min(Math.max(anchor.left, SIDE_INSET), maxLeft)
-
-  const above = anchor.top - size.height - GAP
-  const below = anchor.bottom + GAP
-  const preferred = placement === 'above' ? above : below
-  const opposite = placement === 'above' ? below : above
-  const maxTop = Math.max(topInset, viewport.height - size.height - SIDE_INSET)
-  const fits = (top: number): boolean => top >= topInset && top <= maxTop
-
-  const chosen = !fits(preferred) && fits(opposite) ? opposite : preferred
-  return { left, top: Math.min(Math.max(chosen, topInset), maxTop) }
-}
-
-/** The official top inset also reserves the host's frame overlay. */
-function readTopInset(panel: HTMLElement): number {
-  const raw = Number.parseFloat(getComputedStyle(panel).getPropertyValue('--dsh-frame-overlay-top'))
-  return Number.isFinite(raw) ? Math.max(SIDE_INSET, raw) : SIDE_INSET
-}
-```
-
-</details>
-
-**依据 6 · 源码核查**：[src/client/placement-guard.ts:81-118](https://github.com/SiriLee/dsh-rewind/blob/536d78816cd753164977537301bf221385de3179/src/client/placement-guard.ts#L81-L118)
-
-只在 Firefox 介入，首个越界后改用固定坐标。
+仅针对 Firefox，越界后切换到绝对计算的固定位置。
 
 <details>
 <summary>查看原文（38行）</summary>
 
 ```text
+/** One guard per mounted popover: inert until the panel leaves the viewport. */
 export function guardPlacement(
   panel: HTMLElement,
   anchor: HTMLElement,
@@ -924,169 +879,260 @@ export function guardPlacement(
     panel.style.setProperty('bottom', 'auto')
     panel.style.setProperty('left', `${Math.round(position.left)}px`)
     panel.style.setProperty('top', `${Math.round(position.top)}px`)
-  }
-```
-
-</details>
-
-**依据 7 · 源码核查**：[src/client/popover.ts:352-370](https://github.com/SiriLee/dsh-rewind/blob/536d78816cd753164977537301bf221385de3179/src/client/popover.ts#L352-L370)
-
-先装官方锚点再接定位检查。
-
-<details>
-<summary>查看原文（19行）</summary>
-
-```text
-function mountShell(root: HTMLElement, anchor: HTMLElement, onKeyDown: (event: KeyboardEvent) => void, placement: 'above' | 'below' = 'above'): PopoverShell {
-  if (placement === 'below') root.classList.add(CLASS.popoverBelow)
-  const anchorName = `--dsh-rewind-popover-${++anchorSequence}`
-  const previousAnchorName = anchor.style.getPropertyValue('anchor-name')
-  const previousPriority = anchor.style.getPropertyPriority('anchor-name')
-  const previousList = previousAnchorName.trim()
-  const ownAnchorName = previousList === '' || previousList === 'none'
-    ? anchorName
-    : `${previousList} ${anchorName}`
-  anchor.style.setProperty('anchor-name', ownAnchorName)
-  root.style.setProperty('position-anchor', anchorName)
-  const recheckPlacement = guardPlacement(root, anchor, placement)
-
-  /** Re-check the anchor after a content render; CSS owns placement. */
-  const recheck = (): void => {
-    if (!root.isConnected) return
-    if (!anchor.isConnected && popoverEl === root) closePopover()
-    recheckPlacement()
-  }
-```
-
-</details>
-
-**依据 8 · 源码核查**：[src/client/popover.ts:384-397](https://github.com/SiriLee/dsh-rewind/blob/536d78816cd753164977537301bf221385de3179/src/client/popover.ts#L384-L397)
-
-追加面板立即检查，关闭解除监听及锚点。
-
-<details>
-<summary>查看原文（14行）</summary>
-
-```text
-  }, 0)
-
-  document.body.append(root)
-  recheck()
-
-  const dispose = (): void => {
-    clearTimeout(deferred)
-    document.removeEventListener('pointerdown', onPointerDown)
-    document.removeEventListener('keydown', onKeyDown, true)
-    if (anchor.style.getPropertyValue('anchor-name') === ownAnchorName) {
-      anchor.style.setProperty('anchor-name', previousAnchorName, previousPriority)
-    }
-  }
-  return { recheck, dispose }
 ```
 
 </details>
 
 #### 缺口
 
-- 未在真实 Firefox、DSH Web 和缩放条件复现
-  **影响**：定位兜底可从源码追溯，但可操作范围和鉴权仍需各自验证
-  **进一步探讨**：在滚动后的消息、窄窗和缩放状态对比原版和新版，并独立确认预览请求只对已授权会话可用。
+- 第三方实现和 Firefox 不同版本均未进行宿主试验
+  **影响**：只能确认接入面存在，不能判断在目标环境的必要性
+  **进一步探讨**：比较自带按钮、附加按钮和接管后释放，并在滚动缩放后查可操作性。
 
 <a id="research-q04"></a>
 
 <a id="detail-section-14"></a>
 
-### Q04 · 什么范围值得试用，怎样判断对话与文件之间的恢复偏差？
+### Q04 · 持续保存和失效清理带来哪些可识别的运维负担？
 
-**研究主题**：效果与总成本、新假设与验证、采用判断
+**研究主题**：效果与总成本、工程质量与复用、缺陷与关键质疑
 
 #### 完整回答
 
-如果只想修改提示，可用对话模式先试同窗撤回，在不需要文件检查点时关闭新快照。在临时配置和可丢弃 Git 工作区中试文件模式时，准备两次相同任务回放，先确认目标消息、影响预览和拟保留草稿，再以 git diff 和备份对照实际恢复。从小文件开始，跳过或缺少检查点应先人工恢复，避免在上下文已后退而文件仍在后续状态时向模型续写。首次需要配置和备份，持续需要扫描已跟踪集合、保存变化副本与核对结果，暂无单位合格任务资源或人工数据。
-
-待验证设计是在执行结果面明确并列上下文已撤回、文件部分恢复或完成、草稿是否处理，外加预览覆盖的不确定性。它在当前合并回执之外直接暴露恢复阶段。在对照里故意删除一个合法备份或保留有误导性的 mtime，比较两种界面在开发者继续写之前能否发现偏差、耗费多久以及无故中断多少次。若误续写率和核对工时均未改善，则没有依据加入额外确认步骤。
+资源取决于工作区中被工具跟踪的文件以及版本留存；首次试用和使用中仍要为快照及独立基线留磁盘。宿主加载时协调存储并报告告警，遇新版本格式时文件部分可能被拒绝。自动清理默认关闭，当前实现使用本次挂载的内存检查标记，在首次普通会话活动触发后即消耗，挂载重启后可再次检查；旧的手动清理命令与时钟节流不是当前的使用入口。启用前要确定截止期是否与恢复要求匹配，卸载以后离线保存或处置快照也要由使用方决定。当前没有可靠时间、写放大或磁盘金额测量。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/index.ts:675-716](https://github.com/SiriLee/dsh-rewind/blob/536d78816cd753164977537301bf221385de3179/src/index.ts#L675-L716)
+**依据 1 · 源码核查**：[src/index.ts:668-685](https://github.com/SiriLee/dsh-rewind/blob/adb430901c805d2e2bd47cac2ead598728ec593b/src/index.ts#L668-L685)
 
-会话标记和文件结果存在独立状态，当前文件详情再合入成功文本。
+加载检查点和新格式的降级说明。
 
 <details>
-<summary>查看原文（42行）</summary>
+<summary>查看原文（18行）</summary>
 
 ```text
-          outcome = await store.restoreAfter(agent.session.id, targetMessageId)
-        } catch (error) {
-          // A store written by a newer build fails the FILE RESTORE closed
-          // (nothing changed) while the conversation rewind above already
-          // succeeded — the two are independent.
-          if (!(error instanceof UnknownStoreVersionError)) throw error
-          const version = await store.readStoreVersion(agent.session.id)
-          restore = `${t('sep.clause')}${t('storeUnsupported', { version: version ?? error.version })}`
-        }
-      }
-      if (outcome !== undefined) {
-        // The restore wrote through plain node:fs, invisible to the harness
-        // observation policy: re-sync it so the session's next write of a
-        // restored/deleted file is not judged against the stale pre-restore
-        // observation (see syncRestoreObservations).
-        await syncRestoreObservations(ctx, fs, agent, outcome)
-        if (outcome.noCheckpoint) {
-          restore = `${t('sep.clause')}${t('noCheckpoint')}`
-        } else {
-          const parts: string[] = []
-          if (outcome.restored.length > 0) parts.push(t('restore.count', { count: outcome.restored.length }))
-          if (outcome.deleted.length > 0) parts.push(t('delete.count', { count: outcome.deleted.length }))
-          if (outcome.skipped.length > 0) {
-            parts.push(t('skip.count', { count: outcome.skipped.length }))
-            // A conservative leave-alone must still be visible, never a silent
-            // omission.
-            const skippedLines = renderSkipped(outcome, store.fileCapBytes)
-            if (skippedLines !== '') parts.push(skippedLines)
-          }
-          if (!checkpointingEnabled) parts.push(t('backupOff'))
-          restore = parts.length > 0 ? `${t('sep.clause')}${parts.join(t('sep.list'))}` : t('noRestorable')
-        }
-        restore += renderFailures(outcome.failed)
-      }
+  // Load the session's checkpoint store before queued work runs. This is where
+  // the store reconciles meta, drops orphans/corrupt manifests, retains the
+  // newest window and GCs; a store from a newer build is marked unavailable
+  // (conversation rewind still works). Subagent sessions are skipped: their
+  // edits are not tracked and a rewind cannot execute there.
+  ctx.on('agent/created', async ({ agent }: { agent: Agent }) => {
+    const session = agent.session
+    if (isSubagentSession(session)) return
+    try {
+      if (lifecycle.signal.aborted) return
+      const { warnings } = await store.loadSession(storeSessionOf(session), { force: true })
+      for (const warning of warnings) ctx.logger.warn(`[dsh-rewind] ${warning}`)
+    } catch (error) {
+      ctx.logger.warn(`[dsh-rewind] checkpoint store load failed for ${session.id}: ${error instanceof Error ? error.message : String(error)}`)
     }
+  }, { global: true })
 
-    // Every rewind withdraws the target message and everything after it; its
-    // content is offered back in the composer for re-sending.
-    return {
-      kind: 'success',
-      text: t('success', { targetSeq: plan.targetSeq, restore }),
-      sourceEventSeq: event.seq,
+  // Pre-step is the message boundary: after `next()` so a rejected step or a
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[src/snapshot.ts:654-685](https://github.com/SiriLee/dsh-rewind/blob/536d78816cd753164977537301bf221385de3179/src/snapshot.ts#L654-L685)
+**依据 2 · 源码核查**：[src/index.ts:564-590](https://github.com/SiriLee/dsh-rewind/blob/adb430901c805d2e2bd47cac2ead598728ec593b/src/index.ts#L564-L590)
 
-可构造缺备份和时间戳捷径的对照。
+挂载内只做一次的检查分支。
 
 <details>
-<summary>查看原文（32行）</summary>
+<summary>查看原文（27行）</summary>
 
 ```text
-      const source = join(this.versionsDir(state.sessionId), row.blob)
-      const version = await lstat(source).catch(() => undefined)
-      if (version === undefined || !version.isFile() || version.size !== row.size) {
-        failed.push({ path, message: 'recorded version is missing or has the wrong size' })
-        continue
-      }
-      if (!(await parentStillMatches(path, row.parent))) {
-        skipped.push({ path, reason: 'parent' })
-        continue
-      }
-      if (await isUnsafeTarget(path)) {
-        skipped.push({ path, reason: 'unsafe' })
-        continue
-      }
+async function maybeRunAutoCleanup(
+  ctx: Context,
+  store: SnapshotStore,
+  sessionId: string | undefined,
+  config: Config | undefined,
+  signal: AbortSignal | undefined,
+  gate: CleanupGate,
+): Promise<void> {
+  if (gate.checked || signal?.aborted === true) return
+  gate.checked = true
+  try {
+    await runAutoCleanupCheck({
+      pruner: store,
+      readConfig: () => readCleanupPolicy(config),
+      log: msg => ctx.logger.warn(msg),
+      ...(signal === undefined ? {} : { signal }),
+    }, sessionId)
+  } catch (error) {
+    // The helper is contracted never to reject; this covers the one remaining
+    // path — a logger on an already-disposed context — so an unload can never
+    // surface as an unhandled rejection.
+    try {
+      ctx.logger.warn(`[dsh-rewind] snapshot auto-cleanup failed: ${error instanceof Error ? error.message : String(error)}`)
+    } catch {
+      // The context is disposed and its logger is gone: nothing left to report.
+    }
+  }
+```
+
+</details>
+
+**依据 3 · 源码核查**：[src/snapshot-cleanup.ts:24-33](https://github.com/SiriLee/dsh-rewind/blob/adb430901c805d2e2bd47cac2ead598728ec593b/src/snapshot-cleanup.ts#L24-L33)
+
+清理默认关闭，默认天数为 30。
+
+<details>
+<summary>查看原文（10行）</summary>
+
+```text
+export interface CleanupConfig {
+  readonly enabled: boolean
+  readonly maxAgeDays: number
+}
+
+/** The default keep threshold: finished sessions idle > 30 days are pruned. */
+export const DEFAULT_MAX_AGE_DAYS = 30
+
+/** The safe default policy (off) — a missing/corrupt value behaves like this. */
+export const DEFAULT_CLEANUP_CONFIG: CleanupConfig = { enabled: false, maxAgeDays: DEFAULT_MAX_AGE_DAYS }
+```
+
+</details>
+
+**依据 4 · 作者声明**：[CHANGELOG.md:59-65](https://github.com/SiriLee/dsh-rewind/blob/adb430901c805d2e2bd47cac2ead598728ec593b/CHANGELOG.md#L59-L65)
+
+作者记录手动入口及跨重启节流退役。
+
+```text
+- **文件检查点现在也记录 `apply_patch` 的改动。** 之前只记录 Write / Edit 的单个文件路径，用 `apply_patch` 新建、修改、移动或删除的文件不在记录里，回退时无法还原；现在按补丁头解析每个受影响的路径（包括尚不存在的目标），回退能还原更新并删除新建的文件。 @SiriLee
+
+### 其他变更
+
+- **兼容性目标对齐 DSH `0.2.3-alpha.3`。** 审计目标与 `@deepseek-ai/*` 开发依赖升到 0.2.3-alpha.3，客户端工具链随之改用 React 19；`engines.dsh` 范围保持 `>=0.2.2-rc.1 <0.3.0-0` 不变。 @SiriLee
+- **移除 `/snapshot-auto-cleanup` 命令及其手动清理入口。** 这是一条低频的手动触发渠道，却需要宿主侧的命令注册、参数解析、宿主文案和配置写入；移除后清理只保留自动路径，缩小宿主侧侵入面、减少维护面。需要调整清理行为时，直接在插件设置卡片或配置文件中修改开关与过期天数；要清理某个会话的快照，停止宿主后删除默认位于 `<dsh home>/rewind-snapshots/` 下的对应会话目录即可。（#104）@SiriLee
+- **移除自动清理的 24 小时节流配置与 `snapshot-cleanup-last-sweep.json` 状态文件。** 自动清理改为每次插件挂载后的第一次会话活动检查一次，并直接按失活天数清理，跨重启不再依赖磁盘计时；`autoSweepIntervalMs` 字段被移除（旧配置中的该字段会被忽略），旧的 `<dsh home>/snapshot-cleanup-last-sweep.json` 不再写入，可手动删除。（#104）@SiriLee
+```
+
+#### 缺口
+
+- 磁盘占用和延迟未量化
+  **影响**：无法判断大工作区的常态负担
+  **进一步探讨**：在代表性仓库以无插件、只对话与开启文件检查点三种条件比较增长及等待。
+
+<a id="research-q05"></a>
+
+<a id="detail-section-15"></a>
+
+### Q05 · 哪种试用可以核对会话、文件和草稿分别生效，何时退出？
+
+**研究主题**：新假设与验证、采用判断
+
+#### 完整回答
+
+经常在同一会话用不同指令试探实现的开发者可以先用可丢弃的会话试只撤回对话。先确认替换后的模型可见范围和原提示是否正确回填，再在有 Git 基线的一次性目录中加文件动作，对照改动清单、缺失文件与实盘差异。暂时把内置状态与工作区独立验证结合，避免把任一成功灯解释成全部恢复。未来可以做一个并列的三状态回执面，把 API 的会话和文件结果与客户端实际草稿写入状态分别呈现。这个设计尚未得到验证，可将当前界面和三状态草案分别用于缺快照、已有草稿及提交超时三类任务，比较误续写与复核时间；若正确识别没有提升或时间高于手工复核，放弃额外展示。 把同字节数但时间戳较旧的外部替换作为第四类对照，查看空预览时增加独立差异核对能否降低误续写。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[src/engine.ts:317-335](https://github.com/SiriLee/dsh-rewind/blob/adb430901c805d2e2bd47cac2ead598728ec593b/src/engine.ts#L317-L335)
+
+会话提交边界和文件效果可以分别理解。
+
+<details>
+<summary>查看原文（19行）</summary>
+
+```text
+        // Plan after quiescence: a tool result appended while the turn stopped
+        // belongs to the withdrawn surface and must be inside the marker range.
+        const plan = this.planOf(session, input.seq)
+        dropPendingSteering(agent)
+        session.append('user/message', buildMarker(), {
+          surfaceOp: {
+            op: 'replace',
+            startSeq: plan.surfaceStart as SessionSeq,
+            endSeq: plan.surfaceEnd as SessionSeq,
+          },
+          sourceEventSeqs: [...plan.shadowedSeqs] as SessionSeq[],
+        })
+        const value: CommitValue = {
+          conversation: { rewound: true as const },
+          ...(mode === 'conversation' ? {} : { files: await this.commitFiles(session, plan.targetSeq) }),
+        }
+        return { ok: true, value }
+      } finally {
+        this.inflight.delete(sessionId)
+```
+
+</details>
+
+**依据 2 · 源码核查**：[src/engine.ts:399-406](https://github.com/SiriLee/dsh-rewind/blob/adb430901c805d2e2bd47cac2ead598728ec593b/src/engine.ts#L399-L406)
+
+回执逐文件结果支持故障分项提示。
+
+```text
+    if (outcome.noCheckpoint) return { applied: false, reason: this.noCheckpointReason() }
+    return {
+      applied: true,
+      restored: outcome.restored,
+      deleted: outcome.deleted,
+      skipped: outcome.skipped.map(contractSkip),
+      failed: outcome.failed,
+    }
+```
+
+**依据 3 · 源码核查**：[src/client/rewind-flow.ts:162-198](https://github.com/SiriLee/dsh-rewind/blob/adb430901c805d2e2bd47cac2ead598728ec593b/src/client/rewind-flow.ts#L162-L198)
+
+传输失败或留有草稿时，客户端回填不是宿主提交的等价物。
+
+<details>
+<summary>查看原文（37行）</summary>
+
+```text
+  const withdraw = preview.value.withdraw
+  const result = await commitOverApi(session.sessionId, seq, preview.value.headSeq, mode)
+  if (result === null) {
+    rewindLog.warn('refill', `commit request timed out for @${seq}`)
+    showHint(session.sessionId, textOfFailure('internal'))
+    return
+  }
+  if (result.kind === 'error') {
+    rewindLog.warn('refill', `commit rejected @${seq}: ${result.code}`, result.message)
+    showHint(session.sessionId, textOfFailure(result.code))
+    return
+  }
+  if (result.value.files?.applied === false) {
+    rewindLog.warn('refill', `file effect unavailable for @${seq}: ${result.value.files.reason}`)
+  }
+  // The user may have switched sessions while the commit ran — fill only the
+  // composer of the session the rewind actually happened in.
+  if (!isMainViewSession(session.sessionId)) return
+  // Restore the withdrawn message's images FIRST: adding draft attachments
+  // never clobbers an in-progress draft, so this is NOT gated by the
+  // empty-composer guard below. Best-effort — a restore failure leaves the text
+  // refill intact.
+  const images = imageRefsOfWithdraw(withdraw.attachments)
+  if (restoreImages !== undefined && images.length > 0) {
+    try {
+      await restoreImages(session.sessionId, images)
+    } catch (error) {
+      rewindLog.warn('refill', `image restore for @${seq} threw`, error)
+    }
+  }
+  if (withdraw.text === '') return
+  // Empty-composer guard (Claude Code parity): never clobber a draft the user
+  // is already editing.
+  if (composerText(session.sessionId).trim() !== '') return
+  try {
+    setComposerText(session.sessionId, withdraw.text)
+  } catch (error) {
+```
+
+</details>
+
+**依据 4 · 源码核查**：[src/snapshot.ts:629-652](https://github.com/SiriLee/dsh-rewind/blob/adb430901c805d2e2bd47cac2ead598728ec593b/src/snapshot.ts#L629-L652)
+
+静默略过的文件差异需借助回执之外的独立核对。
+
+<details>
+<summary>查看原文（24行）</summary>
+
+```text
       const live = await lstat(path).catch(() => undefined)
       if (live !== undefined && live.isFile() && this.isOverFileCap(live.size)) {
-        uncovered.push({ path, size: live.size })
         skipped.push({ path, reason: 'oversized' })
         continue
       }
@@ -1102,83 +1148,21 @@ function mountShell(root: HTMLElement, anchor: HTMLElement, onKeyDown: (event: K
           continue
         }
         if (same) continue
+      }
+      actions.push({
+        path,
+        action: 'restore',
+        source,
+        size: row.size!,
+        ...(row.mode !== undefined ? { mode: row.mode } : {}),
 ```
-
-</details>
-
-**依据 3 · 源码核查**：[src/client/rewind-flow.ts:158-183](https://github.com/SiriLee/dsh-rewind/blob/536d78816cd753164977537301bf221385de3179/src/client/rewind-flow.ts#L158-L183)
-
-回填由浏览器在看到当前命令结果后单独执行。
-
-<details>
-<summary>查看原文（26行）</summary>
-
-```text
-  // The executed rewind lands as a CommandNode with a marker-carrying
-  // success outcome; wait for exactly that (longer than the preview route
-  // timeout: a running turn is cancelled first, which can take seconds).
-  let outcome: Awaited<ReturnType<typeof waitForCommand>>
-  try {
-    outcome = await waitForCommand(session, chatOf, node => isExecutedRewindCommand(node, seq) && !known.has(node.seq), 20_000, cb => watchChat(session.sessionId, cb))
-  } catch (error) {
-    rewindLog.warn('refill', `waiting for rewind @${seq} outcome threw`, error)
-    return
-  }
-  if (outcome === null) {
-    rewindLog.warn('refill', `rewind @${seq} never settled within timeout, no refill`)
-    return
-  }
-  if (outcome.kind !== 'success') {
-    // The host rejected the rewind (e.g. the target was shadowed by
-    // compaction and is no longer in the model context). The refusal is the
-    // correct behavior, but it must not fail silently — surface the host's
-    // reason instead.
-    showHint(outcome.text ?? 'rewind failed')
-    return
-  }
-  // The user may have switched sessions while the rewind ran — fill only
-  // the composer of the session the rewind actually happened in.
-  if (!isMainViewSession(session.sessionId)) {
-    return
-```
-
-</details>
-
-**依据 4 · 作者声明**：[README.md:68-86](https://github.com/SiriLee/dsh-rewind/blob/536d78816cd753164977537301bf221385de3179/README.md#L68-L86)
-
-作者描述快照窗口及卸载方式。
-
-<details>
-<summary>查看原文（19行）</summary>
-
-````text
-
-## Snapshot management
-
-As you work with dsh-rewind, checkpointing automatically captures the state of your code before each prompt you send that starts a turn. This creates the session's **snapshots** and saves them to `<dsh home>/rewind-snapshots/` (default: `~/.dsh/rewind-snapshots/`). The plugin keeps file snapshots for the 100 most recent checkpoints in a session. Discarding an older checkpoint deletes the snapshot files that no remaining checkpoint references.
-
-The **Snapshot backups** feature (on by default) controls checkpointing. It can be switched off in this plugin's configuration card. When off, no new snapshots are created; file changes made while off cannot be restored. Users who do not need file restore can avoid the extra copies and read/write overhead.
-
-The **Snapshot auto-cleanup** feature (off by default) deletes the snapshot directories of long-inactive sessions when enabled, once the session has been idle for about 30 days (by default). Configure and review it in this plugin's configuration card (the auto-cleanup switch and the idle-day cutoff). See [Snapshot auto-cleanup](docs/snapshot-auto-cleanup.md) for details.
-
-<img src="assets/screenshots/plugin-setting.png" alt="Plugin configuration card: snapshot backups and auto cleanup" width="600">
-
-## Uninstall
-
-```sh
-# Uninstall the plugin
-dsh plugin --profile <name> remove dsh-rewind-plugin
-
-# To also delete local data
-rm -rf <dsh home>/rewind-snapshots
-````
 
 </details>
 
 #### 缺口
 
-- 未实测误继续概率及恢复工时
-  **影响**：无法以源码估计是否需要额外确认
-  **进一步探讨**：对照故障注入和普通小任务，记录回退覆盖、通知发现率、误续写和退出用时。
+- 开发者误续写发生率及可接受核对时间未知
+  **影响**：新增提示是否值得引入无法评价
+  **进一步探讨**：录制盲测任务并分别检查实际会话、文件差异和输入草稿。
 
 [返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)

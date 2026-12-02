@@ -1,44 +1,51 @@
 {
     "repository": "xbzbing/dsh-git-panel",
     "repository_id": 1385903666,
-    "captured_at": "2026-11-11T01:54:58.798Z",
-    "window_start": "2026-10-12T01:54:58.798Z",
-    "stars": 45,
-    "pushed_at": "2026-11-09T15:01:45Z",
+    "captured_at": "2026-12-02T04:21:16.756Z",
+    "window_start": "2026-11-02T04:21:16.756Z",
+    "stars": 65,
+    "pushed_at": "2026-12-02T04:18:23Z",
     "issues": {
-        "open": 1,
-        "closed": 32,
-        "created_30d": 28,
-        "closed_30d": 29,
-        "updated_30d": 30
+        "open": 3,
+        "closed": null,
+        "created_30d": null,
+        "closed_30d": null,
+        "updated_30d": null
     },
-    "errors": [],
+    "errors": [
+        {
+            "target": "closed",
+            "message": "GitHub request failed for search/issues?q=repo%3Axbzbing%2Fdsh-git-panel%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 182A:29CA61:96A4E5:9F179F:6B0F9DE0 and timestamp 2026-12-02 04:26:09 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "created_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Axbzbing%2Fdsh-git-panel%20is%3Aissue%20created%3A2026-11-02T04%3A21%3A16.756Z..2026-12-02T04%3A21%3A16.756Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 1980:1B7012:92FFB1:9B7459:6B0F9DE2 and timestamp 2026-12-02 04:26:11 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Axbzbing%2Fdsh-git-panel%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-02T04%3A21%3A16.756Z..2026-12-02T04%3A21%3A16.756Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 1A4A:1173D4:981051:A09197:6B0F9DE4 and timestamp 2026-12-02 04:26:12 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Axbzbing%2Fdsh-git-panel%20is%3Aissue%20updated%3A2026-11-02T04%3A21%3A16.756Z..2026-12-02T04%3A21%3A16.756Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 1AEE:272CFB:988BB8:A10310:6B0F9DE5 and timestamp 2026-12-02 04:26:13 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
     "archived": false,
-    "git_cache": {
-        "captured_at": "2026-11-10T07:46:05.409Z",
-        "source_repository": "thundax-lyp/dsh-plugin-meta",
-        "path": "data/GIT-META.jsonl",
-        "errors_path": "data/GIT-ERRORS.jsonl",
-        "commit_sha": "5bfa2ec939b308c71408142c0fe8dd1eb99d5319",
-        "blob_sha": "11427f3d8e9ca5e47de3164ad0b14e11afaa810a",
-        "errors_blob_sha": "ac3bc08114281d3a385c5c7206b782b261afaf35",
-        "latest_error": null
-    },
     "npm": {
         "package_name": "@xbzbing/dsh-git-panel",
-        "captured_at": "2026-11-10T14:57:36.866Z",
-        "window_start": "2026-10-11",
-        "window_end": "2026-11-09",
-        "downloads_30d": 9327,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-11:2026-11-09/%40xbzbing%2Fdsh-git-panel",
+        "captured_at": "2026-12-01T05:50:15.276Z",
+        "window_start": "2026-11-01",
+        "window_end": "2026-11-30",
+        "downloads_30d": 9775,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/%40xbzbing%2Fdsh-git-panel",
         "error": null,
         "publication": {
             "first_published_at": "2026-09-25T05:29:34.577Z",
-            "captured_at": "2026-11-10T14:57:36.866Z",
+            "captured_at": "2026-12-01T05:50:15.276Z",
             "source_url": "https://registry.npmjs.org/%40xbzbing%2Fdsh-git-panel",
             "error": null,
-            "latest_version": "1.13.2",
-            "latest_published_at": "2026-11-08T07:26:54.218Z",
+            "latest_version": "1.17.3",
+            "latest_published_at": "2026-11-30T06:07:04.001Z",
             "latest_error": null
         }
     }

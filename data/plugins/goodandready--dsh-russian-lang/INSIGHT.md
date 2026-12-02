@@ -1,18 +1,18 @@
-# dsh-russian-lang
+# DSH 俄语界面与语言工具
 
 [返回分类](../../views/categories/PERSONAL-PRODUCTIVITY.md) · [返回首页](../../../README.md)
 
-源码版本：[efc8984](https://github.com/GooDAnDReaDY/dsh-russian-lang/tree/efc89845f1baafbb95dd54bd2b08840592a35ffa)
+源码版本：[ed8236e](https://github.com/GooDAnDReaDY/dsh-russian-lang/tree/ed8236e9eb056b6e4e0be1f448a434d87e261bef)
 
 <!-- BEGIN META -->
-[![GitHub ★ 73](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=73&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/GooDAnDReaDY/dsh-russian-lang) [![npm 30d 15,231](https://img.shields.io/static/v1?label=npm+30d&message=15%2C231&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@goodandready/dsh-russian-lang) [![最新发布 2026-11-10](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-10&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@goodandready/dsh-russian-lang)
+[![GitHub ★ 80](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=80&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/GooDAnDReaDY/dsh-russian-lang) [![npm 30d 16,301](https://img.shields.io/static/v1?label=npm+30d&message=16%2C301&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@goodandready/dsh-russian-lang) [![最新发布 2026-11-30](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-30&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@goodandready/dsh-russian-lang)
 <!-- END META -->
 
-> **功能**：为 DeepSeek Harness 核心及社区插件提供俄语界面词典、输入辅助和可选翻译。
+> **功能**：为核心和部分社区插件装入俄语字典、覆盖设置、别名和可选翻译。
 
-> **亮点**：[Q01](#research-q01) 通过固定命名空间和宿主字典路由交付俄语 UI。[Q04](#research-q04) 个人词典与版本状态帮助定位某个安装组合的缺口。
+> **亮点**：用户可从 Profile 分发俄语界面资源，新版证据包括扩充的字典。[Q01](#research-q01)
 
-> **主要限制**：[Q02](#research-q02) 关闭补译不会逐节点恢复旧文本，共享命名空间冲突的 disposer 为空。[Q03](#research-q03) 可选翻译和代理信任需要独立核对。
+> **主要限制**：词典换回与撤载后恢复需要实际核验，尤其重复命名空间被原位修改时。[Q02](#research-q02)
 
 **本文目录**
 
@@ -26,11 +26,10 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 俄语使用者如何获得核心和社区插件的翻译，覆盖数能说明什么？](#detail-section-11)
-  - [Q02 · 切换语言或卸载时，原生 locale 和 DOM 补译能恢复到哪里？](#detail-section-12)
-  - [Q03 · 反向代理兼容如何改变翻译和本机副作用的请求边界？](#detail-section-13)
-  - [Q04 · 新版依赖、个人词典和斜杠别名能降低哪类排障成本？](#detail-section-14)
-  - [Q05 · 怎样验证俄语适配值得保留，同时降低误操作和退出成本？](#detail-section-15)
+  - [Q01 · 俄语读者怎样获得核心和第三方界面翻译？](#detail-section-11)
+  - [Q02 · 切换与卸载能恢复哪些 locale 状态？](#detail-section-12)
+  - [Q03 · 代理周边的字典读取与翻译如何控制？](#detail-section-13)
+  - [Q04 · 如何验证翻译有帮助且可退出？](#detail-section-14)
 
 <a id="detail-section-1"></a>
 
@@ -40,9 +39,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：俄语使用者希望理解 DSH 设置、社区插件、审批和错误提示，同时保留查原文的路径。
+> **用途**：需要持续使用俄语 DSH 界面的用户。
 
-原生英语保留原始术语，整页翻译可临时覆盖陌生文案；专门词典可按宿主命名空间处理，但要跟随版本。
+使用原生界面语言或团队词典手工处理。
 
 <a id="detail-section-3"></a>
 
@@ -52,62 +51,59 @@
 
 | 能力 | 主要用途 | 使用条件与边界 |
 | --- | --- | --- |
-| 原生词典 | 俄语菜单和设置 | 以实际宿主与命名空间为准 |
-| DOM 补译 | 补齐部分非原生文本 | 退出后必要时刷新 |
-| 可选翻译 | 翻译聊天正文 | 依配置向服务发送文字 |
-| 词典诊断 | 核对用户覆盖与版本 | 发布基准和实际版本须核对 |
+| 词典 | 翻译 DSH 核心和部分插件 | 动态覆盖需打开界面检查 |
+| 别名 | 辅助输入原生指令 | 须核对应指令 |
+| 翻译 | 辅助阅读内容 | 依赖所选引擎与部署边界 |
 
 #### 启动与依赖
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
 | --- | --- | --- | --- |
-| DSH Web locale 与设置插槽 | 核心必需 | 注册词典与设置 | 缺失需核对宿主与包版本 |
-| 外部模型或翻译引擎 | 可选 | 翻译聊天正文 | 保持关闭时无需该服务 |
+| DSH Web 和 locale | 必需 | 加载词典与 UI | 回原语言 |
+| 所选翻译服务 | 可选 | 补充翻译 | 仅用固定词典 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
 | --- | --- | --- |
-| 配置 | 隔离环境启用俄语词典 | 固定宿主与插件版本 |
-| 核查 | 对照设置、任务、审批提示 | 含义明确且正文不误改 |
-| 退出 | 切回英语，刷新或禁用 | 恢复原文并核对辅助状态 |
+| 加载 | 选临时 Profile | 核心与插件文字可读 |
+| 验收 | 切换及重载 | 确认原路径复原 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
 | --- | --- | --- | --- |
-| 首次 | 词典与安装资源 | 核对术语和兼容范围 | 耗时待测 |
-| 持续 | 观察器与缓存，翻译费用依引擎 | 核对版本、词条与页面 | 没有节时实测 |
-| 失败 | 可选容器和外部请求成本 | 刷新或卸载及核查原文 | 容器需独立退出 |
+| 首次 | 通常使用原宿主 | 核版本和覆盖 | 未实测 |
+| 持续 | 模型或翻译服务可选 | 维护术语和核错误 | 按实际用量确认 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
 | --- | --- | --- |
-| 俄语界面 | 宿主词典和补译真实接线 | 完整覆盖与语义 |
-| 恢复原文 | 语言观察器会退出 | 已有 DOM 恢复和刷新成本 |
+| 覆盖 | 有静态词典 | 关键工作流效果未测 |
+| 退出 | 有清理入口 | 原位合并结果需核 |
 
-> **思考**：[Q02](#research-q02) 关闭补译不会逐节点恢复旧文本，共享命名空间冲突的 disposer 为空。[Q03](#research-q03) 可选翻译和代理信任需要独立核对。
+> **思考**：词典换回与撤载后恢复需要实际核验，尤其重复命名空间被原位修改时。[Q02](#research-q02)
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q01](#research-q01) 通过固定命名空间和宿主字典路由交付俄语 UI。[Q04](#research-q04) 个人词典与版本状态帮助定位某个安装组合的缺口。
+> **亮点**：用户可从 Profile 分发俄语界面资源，新版证据包括扩充的字典。[Q01](#research-q01)
 
-词典可按命名空间注册和增量加载。合并已有字典与正常注册退出方式不同，DOM 覆盖应记录来源以便恢复。
+先用宿主 locale 接口，并适配重复词典和额外翻译功能。
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-[Q02](#research-q02) 关闭补译不会逐节点恢复旧文本，共享命名空间冲突的 disposer 为空。[Q03](#research-q03) 可选翻译和代理信任需要独立核对。
+词典换回与撤载后恢复需要实际核验，尤其重复命名空间被原位修改时。[Q02](#research-q02)
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-[Q05](#research-q05) 先用隔离 DSH 配置验收包内词条和关键权限提示，关闭可选翻译。误改正文或术语不清时切回英语刷新，必要时停用。
+先核关键设置与退出，再决定是否持续使用。[Q04](#research-q04)
 
 <a id="detail-section-7"></a>
 
@@ -115,18 +111,18 @@
 
 **核查状态**：已检查源码。
 
-固定源码支持词典与界面接线，也显示直接替换和外部翻译边界。覆盖、语义及真实宿主表现需实测。
+仅固定源码，未运行 DSH 或代理。
 
-- 已检查：作者 README、包清单、源码路径 CHANGELOG.md、cordis.patch.yml、lib/client.js、lib/commands.js、lib/index.js、lib/locales.js、lib/plugin-updater.js、lib/translator.js、package.json 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 package.json、lib/locales.js、lib/locales/plugins/97-usage-billing.json、lib/safe-locale-proxy.js、lib/client.js、lib/translator.js、lib/index.js 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：固定源码抽查核心与社区字典、原生和 DOM 边界、命令及翻译网络。未逐词审稿或执行插件。
-- 下一步：在固定宿主比较俄英关键任务、旧节点和原文恢复。反代与外部引擎另用无敏感内容验证。
+- 边界：静态核对客户端分发、词典和宿主配置。
+- 下一步：以固定界面步骤比较可读性及恢复。
 
 **分析版本**
 
 - **仓库**：[GooDAnDReaDY/dsh-russian-lang](https://github.com/GooDAnDReaDY/dsh-russian-lang)
-- **版本号**：0.4.26（[固定提交 efc8984](https://github.com/GooDAnDReaDY/dsh-russian-lang/tree/efc89845f1baafbb95dd54bd2b08840592a35ffa)）
-- **版本日期**：2026-11-10（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：0.4.41（[固定提交 ed8236e](https://github.com/GooDAnDReaDY/dsh-russian-lang/tree/ed8236e9eb056b6e4e0be1f448a434d87e261bef)）
+- **版本日期**：2026-11-30（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -134,9 +130,9 @@
 
 <a id="innovation"></a>
 
-[Q05](#research-q05) 为关键任务保存带来源的双语验收卡并锁定版本，比较它能否比键覆盖多识别严重误译，且维护成本可接受。
+以关键设置和回执任务测俄语适配是否减少误操作。[Q04](#research-q04)
 
-在固定宿主比较俄英关键任务、旧节点和原文恢复。反代与外部引擎另用无敏感内容验证。
+以固定界面步骤比较可读性及恢复。
 
 <a id="detail-section-9"></a>
 
@@ -150,450 +146,249 @@
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
 | .mjs | source | 1 | 520 | 462 | 12 | — |
-| .md | source | 5 | 1184 | — | — | 11587 |
-| .js | source | 22 | 5261 | 4681 | 307 | — |
+| .md | source | 3 | 1073 | — | — | 11863 |
+| .js | source | 22 | 5420 | 4837 | 315 | — |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 1](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=1&color=737b86&logo=github)](https://github.com/GooDAnDReaDY/dsh-russian-lang/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 19](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=19&color=737b86&logo=github)](https://github.com/GooDAnDReaDY/dsh-russian-lang/issues?q=is%3Aissue+created%3A2026-10-14T02%3A05%3A03.217Z..2026-11-13T02%3A05%3A03.217Z) [![近30天关闭 19](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=19&color=737b86&logo=github)](https://github.com/GooDAnDReaDY/dsh-russian-lang/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-10-14T02%3A05%3A03.217Z..2026-11-13T02%3A05%3A03.217Z)
+[![Issue 未关闭 0](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=0&color=737b86&logo=github)](https://github.com/GooDAnDReaDY/dsh-russian-lang/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 23](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=23&color=737b86&logo=github)](https://github.com/GooDAnDReaDY/dsh-russian-lang/issues?q=is%3Aissue+created%3A2026-11-02T03%3A14%3A18.784Z..2026-12-02T03%3A14%3A18.784Z) [![近30天关闭 23](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=23&color=737b86&logo=github)](https://github.com/GooDAnDReaDY/dsh-russian-lang/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-02T03%3A14%3A18.784Z..2026-12-02T03%3A14%3A18.784Z)
 
 
 
-统计日期：2026-11-13。
+统计日期：2026-12-02。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：俄语使用者能否在固定 DSH 与社区插件组合下读懂关键操作，并控制补译、远程翻译和退出成本？
+**插件研究总目标**：核对俄语语言包的页面覆盖、退出语义和代理边界。
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 俄语使用者如何获得核心和社区插件的翻译，覆盖数能说明什么？
+### Q01 · 俄语读者怎样获得核心和第三方界面翻译？
 
-**研究主题**：场景与需求、功能与机制、贡献与相对优势
+**研究主题**：场景与需求、贡献与相对优势、功能与机制
 
 #### 完整回答
 
-面向经常使用 DSH 设置、审批和社区插件的俄语使用者。合格结果是能理解同一任务的菜单、动作和失败原因，并知道翻译缺失时如何查原文。原有办法是使用原生英语或翻译整页。插件将俄语命名空间注册给宿主，可让调用 locale 的组件直接消费词条，比整页临时翻译更贴近应用的占位符和动态渲染。不同组件若未调用宿主 locale，还需要另外核查。
-
-Host 以分片或组合形式供给核心字典。客户端先注册包内词条，随后使用缓存和 HTTP 字典注册更多命名空间；核心请求失败时尝试全量接口，社区词典可以按名称加载。新版作者报告 schedule.catalog 合并并保留旧 schedule.manager。覆盖分母会随上游版本、已安装组合和可用英语基准改变。固定 package 描述写 85 个插件和 13,055 键，作者更新记录另有 89 个及 15,673 键等数字；不能将不同出处的统计直接当作当前任务全覆盖。固定 Git 未跟踪 supported-inventory.json，package files 还排除 plugins-en 目录，发布构建是否补齐 inventory 需独立回读，不能从词典文件直接算同一分母。
+包提供核心字典及社区插件字典，前端还可访问翻译辅助。清单声明多个 Web 客户端依赖，新固定版本扩展字典范围。字典文件或条目数说明静态材料，不能证明每条动态标签覆盖。对比直接使用原界面，俄语使用者可先核设置、导航和错误回执，有既有 locale 支持时优先核重叠。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[package.json:1-12](https://github.com/GooDAnDReaDY/dsh-russian-lang/blob/efc89845f1baafbb95dd54bd2b08840592a35ffa/package.json#L1-L12)
+**依据 1 · 源码核查**：[package.json:48-75](https://github.com/GooDAnDReaDY/dsh-russian-lang/blob/ed8236e9eb056b6e4e0be1f448a434d87e261bef/package.json#L48-L75)
 
-固定包描述与 Web 导出。
+客户端依赖及声明兼容版本。
 
 <details>
-<summary>查看原文（12行）</summary>
+<summary>查看原文（28行）</summary>
 
 ```text
-{
-  "name": "@goodandready/dsh-russian-lang",
-  "version": "0.4.26",
-  "description": "Полная русская локализация DeepSeek Harness (DSH): ядро v0.2.2-rc.1 + 85 плагинов экосистемы, 13,055 UI keys, 100% покрытие экосистемы, естественный русский язык",
-  "type": "module",
-  "main": "lib/index.js",
-  "exports": {
-    ".": {
-      "types": "./lib/index.d.ts",
-      "import": "./lib/index.js"
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
     },
-    "./client": "./lib/client.js",
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-slots"
+      ]
+    },
+    "compatibility": {
+      "dshReleases": {
+        "0.2.0-rc.2": "compatible",
+        "0.2.1-rc.2": "compatible",
+        "0.2.1-rc.3": "compatible",
+        "0.2.1-rc.4": "compatible",
+        "0.2.1-rc.5": "compatible",
+        "0.2.2-rc.1": "compatible",
+        "0.2.2-rc.2": "compatible",
+        "0.2.2-rc.3": "compatible",
+        "0.2.2-rc.4": "compatible",
+        "0.2.2-rc.5": "compatible",
+        "0.2.3-alpha.2": "compatible"
+      },
+      "dsh": "0.2.0-rc.2 || >=0.2.1-rc.2 <0.2.2-0 || >=0.2.2-0 <0.3.0"
+    }
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[package.json:33-48](https://github.com/GooDAnDReaDY/dsh-russian-lang/blob/efc89845f1baafbb95dd54bd2b08840592a35ffa/package.json#L33-L48)
+**依据 2 · 源码核查**：[lib/locales.js:145-180](https://github.com/GooDAnDReaDY/dsh-russian-lang/blob/ed8236e9eb056b6e4e0be1f448a434d87e261bef/lib/locales.js#L145-L180)
 
-声明发布文件及英语基准排除。
+核心与插件词典分别取数。
 
 <details>
-<summary>查看原文（16行）</summary>
+<summary>查看原文（36行）</summary>
 
 ```text
-  "files": [
-    "lib",
-    "!lib/client.template.js",
-    "!lib/locales/plugins-en",
-    "!lib/locales/core.json",
-    "bin",
-    "glossary.json",
-    "cordis.patch.yml",
-    "README.md",
-    "README.ru.md",
-    "README.zh.md",
-    "DESIGN.md",
-    "NOTICE",
-    "LICENSE",
-    "supported-inventory.json"
-  ],
+export function getCoreDictionaries() {
+  let merged = {}
+  if (existsSync(CORE_BASE_FILE) && existsSync(CORE_EXTRA_FILE)) {
+    Object.assign(merged, getCoreBaseDictionaries(), getCoreExtraDictionaries())
+  } else if (existsSync(CORE_FILE)) {
+    try {
+      merged = JSON.parse(readFileSync(CORE_FILE, "utf8")) || {}
+    } catch (_) {
+      merged = {}
+    }
+    const userLocales = loadUserCustomLocales()
+    for (const [ns, dict] of Object.entries(userLocales)) {
+      if (!ns || ns === "__proto__" || ns === "constructor" || ns === "prototype") continue
+      if (merged[ns]) {
+        for (const [k, v] of Object.entries(dict)) {
+          if (!k || k === "__proto__" || k === "constructor" || k === "prototype") continue
+          if (typeof v === "string") {
+            merged[ns][k] = v
+          }
+        }
+      }
+    }
+  }
+  return merged
+}
+
+export function getPluginDictionaries() {
+  ensurePluginCache()
+  return Object.assign(
+    {},
+    _pluginCache
+  )
+}
+
+export function getPluginDictionariesByNames(names) {
+  ensurePluginCache()
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[lib/client.js:550-574](https://github.com/GooDAnDReaDY/dsh-russian-lang/blob/efc89845f1baafbb95dd54bd2b08840592a35ffa/lib/client.js#L550-L574)
+**依据 3 · 源码核查**：[lib/locales/plugins/97-usage-billing.json:1-1](https://github.com/GooDAnDReaDY/dsh-russian-lang/blob/ed8236e9eb056b6e4e0be1f448a434d87e261bef/lib/locales/plugins/97-usage-billing.json#L1-L1)
 
-注册、合并命名空间并维护本地缓存。
-
-<details>
-<summary>查看原文（25行）</summary>
+本次新增的第三方字典条目。
 
 ```text
-const registerOrUpdateNamespace = (ns,dict) => {if (disposed || !ns || typeof dict !== 'object' || !dict) return
-if (!RU[ns]){RU[ns] = Object.assign({},dict)} else if (RU[ns] !== dict){Object.assign(RU[ns],dict)}
-const prevDisposer = ownDisposers.get(ns)
-if (typeof prevDisposer === 'function'){try { prevDisposer() } catch (_err){ void _err }
-ownDisposers.delete(ns)}
-try {const disposer = ctx.locale.register(ns, 'ru', RU[ns])
-if (typeof disposer === 'function'){ownDisposers.set(ns,disposer)}} catch (err){console.warn('[dsh-russian-lang] Failed to register core locale for namespace:',ns,err)}}
-ctx.effect(() => {disposed = false
-for (const ns of Object.keys(RU)){registerOrUpdateNamespace(ns,RU[ns])}
-return () => {disposed = true
-for (const [ns,d] of ownDisposers.entries()){try { d() } catch (_err){ void _err }}
-ownDisposers.clear()}},'dsh-russian-lang: locale-registrations')
-ctx.effect(() => {if (disposed) return () => {}
-try { return ctx.locale.register(SETTINGS_NS_NAME, 'en', CARD_EN) } catch (err) {console.warn('[dsh-russian-lang] Failed to register en card fallback:', err)
-return () => {}}},'dsh-russian-lang: russian-lang-en')
-const registerDictMap = (dictMap) => {if (disposed || !dictMap || typeof dictMap !== 'object') return
-for (const ns of Object.keys(dictMap)){if (disposed) return
-if (ns === 'zhRu' || ns === 'plugins' || ns === 'core') continue
-const dict = dictMap[ns]
-if (typeof dict !== 'object' || !dict) continue
-registerOrUpdateNamespace(ns,dict)}}
-const CACHE_NAME = 'dsh-ru-cache-v1'
-const loadLocalDict = (key) => {try {const raw = typeof localStorage !== 'undefined' ? localStorage.getItem('dsh_ru_' + key) :null
-return raw ? JSON.parse(raw) :null} catch (_){ return null }}
-const saveLocalDict = (key,etag,data) => {try {if (typeof localStorage !== 'undefined'){localStorage.setItem('dsh_ru_' + key,JSON.stringify({ etag,data }))}} catch (_e){ void _e }}
+{"usageBilling":{"activeDays":"Активных дней","actual":"Фактически","adEngramDesc":"Долгосрочная память между сессиями: граф · гибридный поиск · самообучение","adEngramName":"DSH Engram · Чертоги памяти","adRainbowDesc":"Переливающаяся радужная рамка для поля ввода чата","adRainbowName":"RainbowSpeak","agentsChainTotal":"итого по цепочке","agentsCount":"агентов","agentsDelegations":"делегирований","agentsMostExpensive":"самая дорогая цепочка","agentsNoData":"Записей делегирования субагентам пока нет","agentsRoot":"диалог","agentsRoots":"диалогов","agentsSubagent":"субагент","agentsSummary":"Сеть агентов","anomaly":"Всплеск расходов","avgCost":"Средняя стоимость","avgRange7d":"7 дн","avgRangeAll":"Всё время","avgRangeCustom":"Свой","avgRangeMonth":"Месяц","avgRangeToday":"Сегодня","avgRangeWeek":"Неделя","balance":"Баланс","balanceDaily":"Расход в день","balanceDays":"хватит на ~{days} дн","balanceDaysLong":"~дней осталось","balanceDaysUnit":"дн","balanceGranted":"Бонусный","balanceLowBody":"Баланс {name}: {balance}, хватит примерно на ~{days} дн — пополните счёт","balanceStaleNotice":"Обновление баланса идёт медленно — показаны данные последнего успешного запроса","balanceTopped":"Пополненный","balanceUnauthorized":"Неверный ключ","balanceUnconfigured":"Не настроено","balanceUnreachable":"Недоступно","band":"Тарифная зона","bandPinHint":"нажмите, чтобы закрепить у поля ввода","budget":"Месячный бюджет","budgetAmount":"Сумма бюджета","budgetHint":"Задайте месячный лимит для прогнозов и оповещений","budgetRemain":"Остаток","budgetSummary":"Использовано {used} / {total} за месяц; предупреждение на 80%, красный сигнал на 100%","budgetTierBody":"В этом месяце {cost} достигло {pct}% от бюджета {budget}","cacheHit":"Попадание в кэш","cacheHitRate":"Попадание в кэш","calls":"Вызовы","cardDeltaBadge":"Бейдж динамики за день","cardDeltaHide":"Скрыть","cardDeltaShow":"Показать","cardDisplay":"Карточка биллинга","cardDisplayHint":"Выберите размер блока в боковой панели, метрику и период. Скрытый блок можно вернуть через Настройки или /usage. Учёт и оповещения продолжают работать.","cardMetric":"Основная метрика","cardMetricMoney":"Расходы","cardMetricTokens":"Токены","cardMode":"Блок в боковой панели","cardModeCompact":"Компактная иконка","cardModeFallback":"Этот хост не поддерживает встроенные настройки и /usage, поэтому режим «Скрыто» заменяется компактной иконкой.","cardModeFull":"Полная карточка","cardModeHidden":"Скрыто","cardModeHiddenHint":"Восстановление: откройте Настройки → Использование и биллинг → Полная карточка, либо откройте дашборд командой /usage или горячей клавишей.","cardSpan":"Период","cardSpanDay":"День","cardSpanMonth":"Месяц","cardSpanWeek":"Неделя","cellEstimateHint":"Прямое списание не зафиксировано (подписочные маршруты не тарифицируются за вызов); сумма оценена по каталогу","channelUnknown":"Неизвестные маршруты","channelVisibility":"Видимость каналов","channelVisibilityEmpty":"Данных по каналам пока нет","channelVisibilityHidden":"Скрыто каналов: {count} — их расход исключён из статистики","channelVisibilityHint":"Скрытые каналы исключаются из статистики: групп биллинга, сводки, трендов и расхода. Метрики сессий, инструментов и ролей остаются глобальными.","channelVisibilityShowAll":"Показать все","close":"Закрыть","collapseAll":"Свернуть все","commandUsageDescription":"Расходы за сегодня и месяц, разбивка использования и тарифы","commandUsageLabel":"Открыть дашборд биллинга","cost":"Расходы","costAbbr":"расход","currency":"Валюта","currencyCny":"CNY","currencyEur":"EUR","currencyUsd":"USD","customRangeEnd":"Дата окончания","customRangeStart":"Дата начала","densityComfortable":"Свободная","densityCompact":"Компактная","densityDefault":"Стандартная","densityHint":"Компактная уменьшает высоту строк и отступы, свободная добавляет пространство; применяется мгновенно","densityLabel":"Плотность интерфейса","directTag":"Прямой","emptyHint":"Проведите первый диалог, и здесь автоматически появится разбивка расхода и затрат по провайдерам","estimatedPricing":"Оценка","expandAll":"Развернуть все","export":"Экспорт","exportCsvDay":"CSV по дням","exportCsvSession":"CSV по сессиям","exportCsvSite":"CSV по сайтам","exportJson":"Полный JSON","flat":"Фикс.","floatMode":"Режим отображения","floatModeCombined":"Сводный","floatModeSubscription":"Карточка подписки","floatNoTargets":"Подписки не выбраны — выберите их в настройках.","floatNoTargetsHint":"Нет доступных каналов подписки.","floatPrimaryMonth":"Месяц","floatPrimaryToday":"Сегодня","floatPrimaryWeek":"Неделя","floatTargets":"Цели","floatWindow":"Всплывающая сводка расхода","floatWindowHint":"Всплывающая сводка на карточке внизу; Сводный — общий вид, Карточка подписки — по одной квоте с переключением.","footer":"Обновление каждые 30 с · только локальные сессии dsh","footerCredit":"dsh-ui-usage-billing {version} · MIT","free":"Бесплатно","healthDotFailed":"Проверка провайдера не удалась","healthDotLive":"Провайдер в сети","healthDotUnknown":"Статус провайдера неизвестен","healthModelsLive":"Активных моделей: {n}","healthVendorsDown":"Недоступно провайдеров: {n}","healthVendorsUnavailable":"Провайдеров без ответа: {n}","heatmap":"Тепловая карта использования","heatmapHalf":"Полгода","heatmapLess":"Меньше","heatmapMonth":"Месяц","heatmapMore":"Больше","heatmapTotal":"Всего","heatmapYear":"Год","input":"Вход","inputTokens":"Вход","kpiDescAvgCost":"Общие расходы ÷ число вызовов за выбранный период — средняя стоимость одного вызова.","kpiDescCacheHit":"Токены из кэша ÷ все входные токены. Чем выше показатель, тем ниже расходы на вход (чтение из кэша примерно в 10 раз дешевле промаха).","kpiDescCalls":"Вызовы LLM за выбранный период (без оценок веб-поиска).","kpiDescIo":"Входные токены ÷ выходные токены. Высокое соотношение обычно означает длинный контекст или многошаговый диалог.","kpiDescPeak":"День с наибольшим объёмом обработанных токенов (вход + выход) за период.","kpiDescReasoning":"Токены рассуждений ÷ выходные токены. Рассуждения модели тарифицируются и входят в выход.","kpiDescTokens":"Всего токенов = вход + выход. Чтение и запись кэша уже входят во вход и не учитываются дважды (issue #85).","kpiRange":"Период","language":"Язык интерфейса","lastActive":"Последняя активность","lastUpdated":"Обновлено","liveCostBar":"Капсула текущих расходов","liveCostBarHint":"Индикатор стоимости рядом с полем ввода; наведите для подробностей","liveCostBarPosAbove":"Над полем ввода","liveCostBarPosBelow":"Под полем ввода","liveCostBarPosToolbar":"Внутри поля ввода","liveCostBarPosition":"Расположение","liveSession":"Сессия","liveSessionSub":"вкл. субагентов {cost}","liveTurn":"Ход","metricCost":"Расходы","metricTokens":"Токены","model":"Модель","modelBudgetBody":"«{model}» израсходовала {cost} за этот месяц ({pct}% от {budget})","modelBudgetHint":"Задайте месячный лимит на модель (CNY); оповещения приходят при 80% и 100%. Пусто = без лимита.","modelBudgetPlaceholder":"Лимит","modelBudgetTitle":"Бюджет по моделям","models":"Биллинг моделей","monthCost":"За месяц","monthProjected":"Прогноз","monthProjectedHint":"Расход с начала месяца + темп за последние 7 дней × оставшиеся дни","moreWorksTitle":"Другие плагины","motionHint":"«Выкл» отключает все анимации появления и обновления данных, оставляя базовый отклик","motionLabel":"Интенсивность анимаций","motionOff":"Выкл","motionRich":"Насыщенная","motionSubtle":"Умеренная","nativeSettingsHiddenHint":"Блок в боковой панели скрыт. Выберите «Полная карточка» или «Компактная иконка», чтобы вернуть его; дашборд по-прежнему доступен по горячей клавише. Учёт и оповещения активны.","nativeSettingsIntro":"Выберите отображение блока биллинга в боковой панели. Изменения применяются мгновенно и синхронизируются с настройками дашборда.","nativeSettingsNav":"Использование и биллинг","noData":"Данных о расходах пока нет","noteBand":"Цены в пиковые и внепиковые часы различаются; вне пика примерно вдвое дешевле.","noteCache":"Попадания в кэш тарифицируются по льготной ставке, снижая расходы.","noteSource":"Цены берутся из актуального курса и каталога моделей; модели вне каталога считаются по 0 и помечаются.","offPeak":"Вне пика","offPeakSavings":"Перенос с пика на внепик: экономия ~{amount}","output":"Выход","outputTokens":"Выход","panelRelayQuota":"Квоты релеев","peak":"Пик","peakAlert":"Оповещение о пике / вне пика","peakAlertDescOff":"Скоро начнутся внепиковые часы — цена снизится вдвое, отлично для массовых задач","peakAlertDescOffZhipu":"Скоро внепиковые часы — кредиты Coding Plan будут списываться по 50% ставки","peakAlertDescPeak":"Скоро начнутся пиковые часы — цены вырастут, планируйте тяжёлые задачи заранее","peakAlertDescPeakZhipu":"Скоро пиковые часы (будни 14:00–18:00) — кредиты Coding Plan будут списываться по полной ставке","peakAlertHint":"Предупреждать перед сменой тарифной зоны, при желании — системным уведомлением","peakAlertLeadMin":"Предупреждать за (мин)","peakAlertMode":"Режим напоминания","peakAlertModeBoth":"Оба события","peakAlertModeOff":"Только перед внепиком","peakAlertModePeak":"Только перед пиком","peakAlertPos":"Позиция","peakAlertPosCenter":"По центру","peakAlertPosCorner":"Справа внизу","peakAlertPreview":"Проверить оповещение","peakAlertQueueOff":"Задачи в очереди ({count}) запустятся по порядку","peakAlertQueuePeak":"Задачи в очереди ({count}) дождутся следующего внепикового окна; запущенные задачи продолжат работу","peakAlertTitleOff":"Скоро внепиковый тариф","peakAlertTitlePeak":"Скоро пиковый тариф","peakAlertWebNotify":"Дублировать системным уведомлением","peakBand":"Пик / вне пика","peakShare":"Пик и вне пика","peakSharePerCall":"учёт по каждому вызову за всю историю","perfAll":"Все","perfChartEmpty":"Модель не выбрана или нет данных для метрики","perfEmpty":"Данных производительности пока нет","perfEstimated":"Оценка","perfHint":"По моделям и часам; оценочные замеры — шаги продолжения инструментов","perfLatency":"Общая задержка","perfMax":"Макс. TTFT","perfP50":"P50","perfP90":"P90","perfSamples":"Замеры","perfTitle":"Производительность","perfTps":"Скорость","perfTpsUnit":"ток/с","perfTtft":"TTFT","planCountUnit":"тариф(ов)","planTypeCode":"Подписка","planTypeToken":"По факту","pluginAuthor":"Автор","pluginLicense":"Лицензия","pluginNpm":"npm","pluginRepository":"Репозиторий","popDirectLead":"Прямой","popNoConsumption":"Расхода пока нет","popSubLead":"Подписка","popTitle":"Обзор расхода","popTodayModel":"Баланс основной модели","pricing":"Тарифы моделей","pricingNotes":"Примечания к тарифам","pricingSearch":"Поиск модели или провайдера","pricingSource":"Источник данных","pricingSyncNow":"Синхронизировать","pricingSyncedAt":"Синхронизировано","pricingSyncing":"Синхронизация…","pricingTip":"Тарифы DeepSeek: V4.1 Flash вне пика ¥1 промах / ¥0.02 кэш / ¥4 выход; V4 Pro вне пика ¥4.5 промах / ¥0.15 кэш / ¥13.5 выход; пик = 2× вне пика. Будни 9-12 / 14-18 — пик, остальное время (включая выходные) — вне пика.","pricingUnit":"Единица: CNY / за 1M токенов","promoBadge":"Промо","promoOpenEnded":"Дата окончания не объявлена; тарификация со скидкой до дальнейшего уведомления, затем стандартный тариф","promoUntil":"Промо-цена до {date}, далее автоматически действует стандартный тариф","providerBilling":"Биллинг провайдеров и подписки","queueActive":"Задачи и история","queueClearFinished":"Очистить завершённые","queueEmpty":"Очередь пуста. Добавьте несрочную задачу для запуска в ближайшее внепиковое окно.","queueEnqueue":"Поставить в очередь на внепик","queueFallbackReason":"Переключено на новую сессию: {reason}","queueImport":"Импорт JSON","queueImportFormat":"Импорт должен быть непустым JSON-массивом строк промптов или объектов задач","queueImportHint":"JSON-массив строк промптов или объектов { prompt, cwd?, provider?, model? }; пропущенные поля берутся из текущего выбора. Весь пакет проверяется перед атомарной постановкой в очередь.","queueImportTooLarge":"Размер импорта превышает 10 МиБ; задачи не загружены","queueImported":"Импортировано задач: {count}","queueLoading":"Загрузка очереди…","queueModel":"Официальная модель с зональной тарификацией","queueNoOptions":"Нет доступной рабочей области или встроенной официальной модели DeepSeek с зональной тарификацией. Релей-зеркала не подходят.","queueOpenSession":"Открыть сессию","queuePrivacy":"Файл очереди доступен только владельцу; выполненные промпты попадают в логи сессий хоста. Не вводите пароли и секреты.","queuePromptLabel":"Промпт задачи","queuePromptPlaceholder":"Опишите несрочную задачу для автономного запуска. Постановка в очередь разрешает хосту выполнить её в ближайшее внепиковое окно.","queueRemoveHistory":"Удалить запись","queueRemoveQueued":"Убрать","queueReuseDone":"Продолжено в сессии {session}","queueReuseModelNote":"Используется текущая модель исходной сессии","queueReusePlanned":"Продолжится в сессии {session} (при недоступности будет создана новая сессия)","queueSafety":"Безопасность: запущенная задача продолжает работу при наступлении пика и не прерывается. Сбои и неизвестные результаты не перезапускаются автоматически.","queueSafetyIsolated":"Текущий режим: каждая задача выполняется в отдельной сессии с действующими разрешениями инструментов хоста.","queueSafetyReuse":"Текущий режим: задачи продолжаются в исходной сессии (сохраняя контекст и рабочую область), а при её недоступности запускаются в новой сессии.","queueStatusCompleted":"Завершено","queueStatusFailed":"Требует проверки","queueStatusQueued":"В очереди","queueStatusRunning":"Выполняется","queueStatusStarting":"Запуск","queueSubtitle":"Несрочные задачи запускаются строго в официальные внепиковые часы DeepSeek по одной","queueUnsupportedBody":"Для очереди требуются создание сессий, отправка промптов и стриминг от более нового хоста. Сейчас активен режим чтения: биллинг и оповещения работают, фиктивные задачи не создаются.","queueUnsupportedTitle":"Этот хост не поддерживает очередь задач","queueUntilOffPeak":"До внепика","queueUntilPeak":"До пика","queueWorkspace":"Рабочая область","quickQueueAttachments":"Черновики с вложениями или ссылками нельзя поставить в очередь — используйте обычный текст","quickQueueBusy":"Черновик сейчас отправляется — попробуйте добавить позже","quickQueueClear":"Очистить после добавления","quickQueueContext":"Не удалось определить текущую рабочую область или модель — повторите на более новом хосте","quickQueueDraftChanged":"Добавлено в очередь; черновик изменился и не был очищен","quickQueueEmpty":"Черновик пуст — сначала введите текст задачи","quickQueueEnqueue":"В очередь","quickQueueEnqueued":"Добавлено во внепиковую очередь; запуск по расписанию очереди","quickQueueEnqueueing":"Добавление…","quickQueueEntry":"Кнопка внепиковой очереди","quickQueueEntryHint":"Показывать кнопку внепиковой очереди и постановки задач рядом с полем ввода","quickQueueFailed":"Не удалось добавить в очередь: {message}","quickQueueReuseEntry":"Продолжать задачи в исходной сессии","quickQueueReuseEntryHint":"Если включено, задача продолжится в исходной сессии в ближайшее внепиковое окно (с сохранением контекста и рабочей области). Если сессия удалена, занята или в архиве — создаётся новая. По умолчанию выключено.","quickQueueRoute":"Эта рабочая область или модель не подходит — выберите официальную модель с зональной тарификацией","quickQueueToggle":"Внепиковая очередь","quickQueueUnsupported":"Этот хост не поддерживает добавление черновиков в очередь — обновите хост","quickQueueWaiting":"Задач в ожидании: {count}","rateBuiltin":"Встроенный","rateLive":"Актуальный","recharge":"Пополнить","rechargeHint":"Открыть официальную страницу пополнения провайдера","reconcileDismiss":"Понятно","reconcileDrift":"Официальный баланс {provider} изменился на {spent}, а панель зафиксировала {today}; разница обычно вызвана расходами других инструментов или API","relayBalance":"Баланс","relayKindNewApi":"New API","relayKindSub2Api":"Sub2API","relayKindUnknown":"Неизвестно","relayNoQuota":"Нет квоты","relayTag":"Релей","relayWindowUsed":"использовано","roleAssistant":"Ответ ассистента","roleCost":"Разбивка расходов","roleHint":"Оценка: выход рассчитан точно, вход распределён по размеру сообщений","roleTool":"Результаты инструментов","roleUser":"Ввод пользователя","rounds":"Стоимость за ход","roundsHint":"Последние {count} ходов · сверху сумма · заливка = пик/вне пика","roundsUnit":"ходов","searchEstimateHint":"Включает оценку стоимости {count} запросов веб-поиска (~{each} за запрос; события не логируются, настраивается через searchCallEstimateCny)","sessionOpen":"Открыть сессию","sessionOpenFailed":"Не удалось открыть сессию (возможно, она удалена или отсутствует в списке)","sessionOpenUnavailable":"Этот хост не поддерживает переход к сессиям","sessionOverflow":"Топ-{limit} из {total} сессий по расходам","sessionStaleBadge":"архив","sessionSubCalls":"вкл. субагентов, вызовов: {calls}","sessionSubCost":"вкл. субагентов {cost}","sessionSubRow":"Субагент","sessionTitle":"Название","sessionUntitled":"Сессия без названия","sessionViewerSearch":"Поиск сессий… (название / проект / id)","sessions":"Сессии","sessionsViewAll":"Показать все сессии ({count})","sessionsViewTop":"Показать топ-{count} сессий по расходам","settingsNavAbout":"О плагине","settingsNavAdvanced":"Дополнительно","settingsNavAlert":"Оповещения","settingsNavBudget":"Бюджет","settingsNavDisplay":"Отображение","settingsNavDisplayPref":"Предпочтения","settingsSearchEmpty":"Настройки по запросу «{query}» не найдены","settingsSearchPlaceholder":"Поиск настроек… (напр. бюджет, пик, цена)","settingsSectionDisplay":"Настройки отображения","shortcutOpenDashboard":"Открыть дашборд расхода и биллинга","siteListDisplay":"Списки релеев","siteListDisplayHint":"Скрывать неопознанные строки-заглушки в списке квот релеев","staleLedgerNotice":"Сессий со старым форматом архива: {count} (логи удалены, стоимость пересчитана по каталогу); атрибуция может быть неточной","staleSnapshotNotice":"Статистика пересчитывается — показаны результаты последнего завершённого расчёта (названия сессий могут отставать)","statsLoadFailed":"Не удалось прочитать данные об использовании; показатели ниже могут быть неполными","streakDays":"Серия","subscriptionAutoDetect":"Авто","subscriptionBilling":"Биллинг","subscriptionExhausted":"Исчерпано","subscriptionFeePerMonth":"{amount}/мес","subscriptionInvalid":"Некорректный ответ","subscriptionMonthly":"За месяц","subscriptionNoApi":"Провайдер не предоставляет API расхода","subscriptionNotConfigured":"Ключ не задан","subscriptionRateLimited":"Лимит запросов","subscriptionRemaining":"осталось {pct}%","subscriptionReset":"Сброс {date}","subscriptionSession":"Текущая","subscriptionTag":"Тариф","subscriptionUnauthorized":"Неверный ключ","subscriptionUnavailable":"Недоступно","subscriptionWeekly":"За неделю","subscriptionsStale":"Не удалось обновить подписки — показаны кэшированные данные","tabAgents":"Агенты","tabOverview":"Обзор","tabPricing":"Тарифы","tabProviders":"Счета","tabQueue":"Очередь","tabSettings":"Настройки","tabToken":"Токены","tabTrends":"Тренды","thInputHit":"Вход (попадание в кэш)","thInputMiss":"Вход (промах кэша)","thModel":"Название модели","tierAlertEnterOff":"Внепиковый тариф (скидка 50%) начнётся через {minutes} мин","tierAlertEnterOffZhipu":"Внепиковые часы Zhipu через {minutes} мин — списание кредитов снизится до 50%","tierAlertEnterPeak":"Пиковый тариф (2×) начнётся через {minutes} мин — несрочные вызовы можно отложить","tierAlertEnterPeakZhipu":"Пиковые часы Zhipu через {minutes} мин — списание кредитов Coding Plan по полной ставке","tierOff":"Вне пика","tierPeak":"Пик","tierToOff":"до внепика","tierToPeak":"до пика","title":"Использование","todayCost":"Сегодня","todayNoConsumption":"Сегодня расхода не было","todayOnly":"Только за сегодня","todayRate":"Тариф сегодня","tokenByModel":"Токены по моделям","tokenCacheWrite":"запись в кэш","tokenDaily":"Токены по дням","tokenExport":"Экспорт токенов","tokenExportCsv":"CSV токенов по дням","tokenHit":"Вход (попадание в кэш)","tokenHitShort":"Кэш","tokenIo":"Вход / выход","tokenMiss":"Вход (промах кэша)","tokenMissShort":"Промах","tokenOutput":"Выход","tokenPeak":"Пиковый день","tokenReasoningShare":"Доля рассуждений","tokenReasoningShort":"рассуждения","tokenShare":"Доля","tokenTotal":"Всего токенов","tokenViewModel":"По моделям","tokenViewStructure":"Структура","tokens":"Токены","toolName":"Инструмент","toolRank":"Вызовы инструментов","trend":"Ежедневные расходы и вызовы","trend30d":"30Д","trend7d":"7Д","trendEmpty":"Данных для графика пока нет","trendMetric":"Метрика тренда","trendMetricCost":"Расходы","trendMetricTokens":"Токены","trendTotal":"Итого","triggerMonth":"Расходы за месяц","triggerMonthTokens":"Токены за месяц","triggerToday":"Расходы за сегодня","triggerTodayTokens":"Токены за сегодня","triggerWeekTokens":"Токены за неделю","ubOff":"Льгота","ubPeak":"Пик","ubStd":"Станд.","uncatalogued":"Нет в каталоге","unknownChannelHint":"Канал не зарегистрирован в конфигурации плагина; сторону оплаты невозможно подтвердить, поэтому расходы не включены в итоги, но статистика использования учитывается.","unknownTag":"Неизвестно","unpricedFix":"Задать цену","unpricedHint":"Модели без тарифа ({count}), их стоимость считается как 0: {models}","unpricedMore":"и ещё {count}","unreadableFormatNotice":"Из них в нечитаемом для хоста формате: {count} (новые форматы восстановятся после обновления хоста; устаревшие v0/v3 требуют разовой миграции)","unreadableNoLedgerNotice":"Из них без архивной истории (совсем не учтены): {count}","unreadableNotice":"Расход в {count} сессиях учтён не полностью (исходные логи не затронуты, данные не потеряны)","usageStatsTool":"Подключать инструмент статистики расхода","usageStatsToolHint":"Позволяет модели запрашивать расход и стоимость в чате; потребляет контекст при каждом запросе, поэтому для разработки лучше держать выключенным","userPriceAdd":"Добавить","userPriceCurrency":"Валюта","userPriceModel":"Модель","userPriceNormal":"Стандартная цена","userPriceOffPeak":"Внепиковая цена","userPriceRemoveSelected":"Удалить выбранные","userPriceSave":"Сохранить","userPriceSelect":"Выбрать эту строку","userPriceSource":"Источник (адрес релея)","userPriceSourceHint":"Пусто = по умолчанию; напр. https://api.relay.com","userPrices":"Свои цены","userPricesHint":"Укажите фактические цены за 1M токенов — основные представления будут пересчитаны. Выберите модель из списка. Оставьте источник пустым для цены по умолчанию или укажите адрес релея. Заполните все три поля внепиковых цен для расчёта пик/вне пика или оставьте пустыми для фиксированного тарифа.","weekCost":"Расходы за неделю","yearCost":"За год"}}
 ```
-
-</details>
-
-**依据 4 · 源码核查**：[lib/client.js:618-655](https://github.com/GooDAnDReaDY/dsh-russian-lang/blob/efc89845f1baafbb95dd54bd2b08840592a35ffa/lib/client.js#L618-L655)
-
-按插件请求、核心加载与全量回退。
-
-<details>
-<summary>查看原文（38行）</summary>
-
-```text
-const loadPluginDictionaries = (names) => {if (disposed || typeof fetch !== 'function') return
-const isSelective = Array.isArray(names) && names.length > 0
-const toLoad = []
-if (isSelective){for (const raw of names){const n = String(raw).trim()
-if (!n || loadedPluginNames.has(n) || inFlightPluginNames.has(n)) continue
-toLoad.push(n)
-inFlightPluginNames.add(n)}
-if (toLoad.length === 0) return}
-const qs = toLoad.length > 0 ? ('?names=' + encodeURIComponent(toLoad.join(','))) :''
-const url = '/api/dsh-russian-lang/dict/plugins' + qs
-const cacheKey = toLoad.length > 0 ? ('plugins_' + toLoad.slice().sort().join('_')) :'plugins_all'
-fetchCachedResource(url,cacheKey,(data) => {if (data && data.plugins){registerDictMap(data.plugins)
-if (toLoad.length > 0){for (const n of toLoad) loadedPluginNames.add(n)} else if (data.plugins){for (const n of Object.keys(data.plugins)) loadedPluginNames.add(n)}}}).catch(() => {}).finally(() => {for (const n of toLoad) inFlightPluginNames.delete(n)})}
-const schedulePluginLoad = (name) => {if (!name) return
-const n = String(name).trim()
-if (!n || loadedPluginNames.has(n) || inFlightPluginNames.has(n) || queuedPluginNames.has(n)) return
-queuedPluginNames.add(n)
-if (pluginBatchTimer) clearTimeout(pluginBatchTimer)
-pluginBatchTimer = setTimeout(() => {pluginBatchTimer = null
-const batch = Array.from(queuedPluginNames)
-queuedPluginNames.clear()
-if (batch.length > 0) loadPluginDictionaries(batch)},50)}
-fetchCachedResource('/api/dsh-russian-lang/dict/core','core',(data) => {if (disposed || !data) return
-if (data.core) registerDictMap(data.core)
-if (disposed) return
-if (data.zhRu && typeof ZH_RU === 'object') {Object.assign(ZH_RU, data.zhRu)
-if (typeof updateZhRu === 'function') updateZhRu(data.zhRu)}
-if (typeof syncZhDom === 'function') syncZhDom()
-if (!disposed){corePreloadTimer = setTimeout(() => {corePreloadTimer = null
-if (!disposed) loadPluginDictionaries([])},100)}}).catch((coreErr) => {if (disposed || typeof fetch !== 'function') return
-fetch('/api/dsh-russian-lang/dict/all',{ headers:{ 'Accept':'application/json' } }).then((res) => {if (disposed) return null
-if (!res.ok) throw new Error(`HTTP ${res.status}: ${res.statusText}`)
-return res.json()}).then((data) => {if (disposed || !data) return
-const allDicts = Object.assign({},data.core || {},data.plugins || {},data)
-if (data.zhRu && typeof ZH_RU === 'object') {Object.assign(ZH_RU, data.zhRu)
-if (typeof updateZhRu === 'function') updateZhRu(data.zhRu)}
-if (!disposed) registerDictMap(allDicts)
-if (typeof syncZhDom === 'function') syncZhDom()}).catch((allErr) => {if (disposed) return
-```
-
-</details>
-
-**依据 5 · 源码核查**：[lib/index.js:256-286](https://github.com/GooDAnDReaDY/dsh-russian-lang/blob/efc89845f1baafbb95dd54bd2b08840592a35ffa/lib/index.js#L256-L286)
-
-Host 实际分片与 ETag 响应。
-
-<details>
-<summary>查看原文（31行）</summary>
-
-```text
-            unregsDict.push(ws.register({
-              kind: 'exact',
-              path: '/api/dsh-russian-lang/dict/core',
-              handler: async (request, response) => {
-                try {
-                  if (request.method !== 'GET' && request.method !== 'HEAD') {
-                    response.writeHead(405, { allow: 'GET, HEAD', 'content-type': 'application/json; charset=utf-8' })
-                    response.end(JSON.stringify({ error: 'Method not allowed' }))
-                    return
-                  }
-                  if (!isTrustedLocalRequest(request, wctx)) {
-                    response.writeHead(403, { 'content-type': 'application/json; charset=utf-8' })
-                    response.end(JSON.stringify({ error: 'Rejected cross-origin or untrusted host request.' }))
-                    return
-                  }
-                  const url = new URL(request.url, 'http://localhost')
-                  const shard = url.searchParams.get('shard')
-                  if (shard === 'base') {
-                    const core = getCoreBaseDictionaries()
-                    const zhRu = getZhRuMap()
-                    sendJsonWithEtag(request, response, { core, zhRu, shard: 'base' })
-                    return
-                  }
-                  if (shard === 'extra') {
-                    const core = getCoreExtraDictionaries()
-                    sendJsonWithEtag(request, response, { core, shard: 'extra' })
-                    return
-                  }
-                  const core = getCoreDictionaries()
-                  const zhRu = getZhRuMap()
-                  sendJsonWithEtag(request, response, { core, zhRu, shards: ['base', 'extra'] })
-```
-
-</details>
-
-**依据 6 · 作者声明**：[CHANGELOG.md:41-46](https://github.com/GooDAnDReaDY/dsh-russian-lang/blob/efc89845f1baafbb95dd54bd2b08840592a35ffa/CHANGELOG.md#L41-L46)
-
-作者对命名空间与覆盖的说明。
-
-```text
-### Полный перенос пространства имён `schedule.catalog` (Issue #38 / Gitea #594)
-- **Устранено выпадение перевода страницы «Задачи автоматизации»**: ядро DSH регистрирует экран как `schedule.catalog` (143 ключа), тогда как ранее часть переводов находилась под старым именем `schedule.manager`.
-- В пространство `schedule.catalog` объединены все 143 ключа расписания и каталога задач.
-- Пространство имён `schedule.manager` (134 ключа) полностью сохранено для обратной совместимости со старыми версиями ядра DSH.
-- Размер шардов ядра остаётся в строгих пределах DSH Store (< 241 KiB из лимита 256 KiB).
-- Общий объём словарей: **15,673 ключа** (100.0% покрытие, 0 непереведённых, 0 черновиков).
-```
-
-**依据 7 · 作者声明**：[CHANGELOG.md:50-63](https://github.com/GooDAnDReaDY/dsh-russian-lang/blob/efc89845f1baafbb95dd54bd2b08840592a35ffa/CHANGELOG.md#L50-L63)
-
-另一条作者口径。
-
-<details>
-<summary>查看原文（14行）</summary>
-
-```text
-### Комплексная локализация экосистемы плагинов и новых релизов (Fixes: #578, #579, #581, #582, #583, #584, #585, #586, #587, #588, #589, #590, #591, #592)
-- **Полная локализация новых версий Mixture-of-Agents (`@goodandready/dsh-moa` v0.2.73-v0.2.86, +144 ключа, всего 386)**:
-  - Пакетно переведены и выверены все ключи UI и параметров моделей для 12 последовательных релизов MoA (Fixes: #578, #582, #583, #584, #585, #586, #587, #588, #589, #590, #591, #592).
-  - Локализованы: адаптивная валидация синтаксиса, настраиваемые пороги схожести, динамическое распределение весов, телеметрия сессий арбитража, детализация расхождений ответов, матрица консенсуса моделей.
-- **Интеграция новых плагинов экосистемы DSH (+1 563 ключа, общее число поддерживаемых плагинов достигло 89)**:
-  - `@ebony-vinyl/dsh-our-free-model` v2.8.0 (+775 ключей, неймспейс `settings.ourFreeModel`): полный перевод параметров бесплатного пула моделей, управление локальным портом OpenAI, мониторинг квот, расписания доступности, расширенная маршрутизация.
-  - `@morehao/dsh-github-trending` v0.9.15 (+570 ключей, неймспейсы `dsh-github-trending` и `@morehao/dsh-github-trending`): дайджест трендов GitHub, фильтрация по языкам, звёздам и периодам, аналитические карточки репозиториев, уведомления и автосводки.
-  - `@nanmicoder/dsh-agent-teams` v0.1.29 (+218 ключей, неймспейсы `agentTeams`, `@nanmicoder/dsh-agent-teams`, `dsh-agent-teams`): полная локализация рабочего пространства команд агентов, визуализация графа зависимостей задач, входящие капитана, статусы исполнителей и сводки активности.
-- **Контроль совместимости и качества**:
-  - Подтверждена стабильность и актуальность `@goodandready/dsh-image-gen` v0.12.26 (Fixes: #579) и устойчивость конфигурации ядра DSH 0.2.2-rc.1 (Fixes: #581).
-  - Соблюдена 100% точность плейсхолдеров (0 bad PH) и отсутствие непроверенного машинного перевода (0 MT).
-- **Метрики и визуальное оформление**:
-  - Общий объём переведённых ключей UI вырос с 13 270 до **15 546** ключей (3 659 ключей ядра + 11 887 ключей плагинов) в 133 пространствах имён при **100.0%** покрытии UI и 0 непереведённых ключей.
-  - Поддерживается **89** плагинов экосистемы DSH.
-```
-
-</details>
 
 #### 缺口
 
-- 发布 tarball 的 inventory 与用户实际安装版本覆盖未核验
-  **影响**：不能承诺全生态或关键任务语义正确
-  **进一步探讨**：先固定包与 Host 版本，再抽查审批、自动任务目录及三个实际安装插件
+- 动态加载插件的实际俄语覆盖未知
+  **影响**：目录有词条仍可能漏掉异步文案、动态错误和新版界面
+  **进一步探讨**：固定同一宿主版本，按设置、导航、错误回执检查动态路径并登记未翻译条目
 
 <a id="research-q02"></a>
 
 <a id="detail-section-12"></a>
 
-### Q02 · 切换语言或卸载时，原生 locale 和 DOM 补译能恢复到哪里？
+### Q02 · 切换与卸载能恢复哪些 locale 状态？
 
 **研究主题**：功能与机制、工程质量与复用、缺陷与关键质疑
 
 #### 完整回答
 
-插件保存正常 locale.register 返回的 disposer，重注册同一命名空间时先调用旧引用，卸载时逐项执行。冲突回退则对共享 locale.register 进行包装，遇到 already has locale 时直接合并共享字典并返回空 disposer。该清理区段没有恢复 wrapper 或逐条回滚合并数据，因此命名空间冲突路径和正常注册的退出边界不同。
-
-DOM 补译直接写 nodeValue 或 title、placeholder、aria-label。它避开多数代码、可编辑、流式、选中文字，并通常避开聊天正文。自定义 exact override 的写入出现在聊天正文判断之前，只要通过首层保护就可能改写已完成的聊天文本；浏览器的属性补译也是另一条路径。切走俄语时取消观察、定时器与事件，没有逐节点恢复原字节。切换后重渲染可覆盖旧节点，但不能假设所有页面都重绘。俄语输入的排版和布局辅助另有设置，验证时须与词典和 DOM 补译区分。
+宿主正常登记走原注册器。遇重复 locale 时，包内适配器可能原位合并字典并发起刷新。新版可返回自己的清理回调，但这里只删除跟踪集合的记录，证据不支持把已合并词条恢复到注册前。浏览器观察者另有生命周期，不能由调用一个回调推断全部文本已还原。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[lib/client.js:537-561](https://github.com/GooDAnDReaDY/dsh-russian-lang/blob/efc89845f1baafbb95dd54bd2b08840592a35ffa/lib/client.js#L537-L561)
+**依据 1 · 源码核查**：[lib/safe-locale-proxy.js:45-76](https://github.com/GooDAnDReaDY/dsh-russian-lang/blob/ed8236e9eb056b6e4e0be1f448a434d87e261bef/lib/safe-locale-proxy.js#L45-L76)
 
-包装共享注册函数，重复注册回退返回空 disposer，正常路径单独清理。
+重复词典合并与本轮清理回调。
 
 <details>
-<summary>查看原文（25行）</summary>
+<summary>查看原文（32行）</summary>
 
 ```text
-const installSafeLocaleRegistration = (ls) => {if (!ls || ls.__safeLocaleInstalled || typeof ls.register !== 'function') return ls
-const orig = ls.register
-ls.register = function (ns,lOrObj,dict){try { return orig.call(ls,ns,lOrObj,dict) } catch (err){if (!String(err?.message || err).includes('already has locale') || !(ls.dicts instanceof Map)) throw err
-const pairs = typeof lOrObj === 'string' ? [[lOrObj,dict]] :Object.entries(lOrObj || {})
-let m = ls.dicts.get(ns) || (ls.dicts.set(ns,new Map()),ls.dicts.get(ns))
-for (const [loc,d] of pairs){const cur = m.get(loc)
-if (cur && typeof cur === 'object' && d && typeof d === 'object') Object.assign(cur,d)
-else m.set(loc,d)}
-if (typeof ls.publish === 'function' && ls.snapshot){ try { ls.publish(ls.snapshot.active,false) } catch { } }
-return () => {}}}
-ls.__safeLocaleInstalled = true
-return ls}
-installSafeLocaleRegistration(ctx.locale)
-const registerOrUpdateNamespace = (ns,dict) => {if (disposed || !ns || typeof dict !== 'object' || !dict) return
-if (!RU[ns]){RU[ns] = Object.assign({},dict)} else if (RU[ns] !== dict){Object.assign(RU[ns],dict)}
-const prevDisposer = ownDisposers.get(ns)
-if (typeof prevDisposer === 'function'){try { prevDisposer() } catch (_err){ void _err }
-ownDisposers.delete(ns)}
-try {const disposer = ctx.locale.register(ns, 'ru', RU[ns])
-if (typeof disposer === 'function'){ownDisposers.set(ns,disposer)}} catch (err){console.warn('[dsh-russian-lang] Failed to register core locale for namespace:',ns,err)}}
-ctx.effect(() => {disposed = false
-for (const ns of Object.keys(RU)){registerOrUpdateNamespace(ns,RU[ns])}
-return () => {disposed = true
-for (const [ns,d] of ownDisposers.entries()){try { d() } catch (_err){ void _err }}
-ownDisposers.clear()}},'dsh-russian-lang: locale-registrations')
+  localeService.register = function safeRegister(ns, langOrLocales, dict) {
+    try {
+      return origRegister.call(localeService, ns, langOrLocales, dict)
+    } catch (err) {
+      const msg = String(err?.message || err)
+      if (msg.includes('already has locale')) {
+        const pairs = typeof langOrLocales === 'string'
+          ? [[langOrLocales, dict]]
+          : Object.entries(langOrLocales || {})
+        const dicts = localeService.dicts
+        if (dicts instanceof Map) {
+          let nsMap = dicts.get(ns)
+          if (!nsMap) {
+            nsMap = new Map()
+            dicts.set(ns, nsMap)
+          }
+          for (const [loc, d] of pairs) {
+            if (nsMap.has(loc)) {
+              const target = nsMap.get(loc)
+              if (target && typeof target === 'object' && d && typeof d === 'object') {
+                Object.assign(target, d)
+              }
+            } else {
+              nsMap.set(loc, d)
+            }
+          }
+          if (typeof localeService.publish === 'function' && localeService.snapshot) {
+            try { localeService.publish(localeService.snapshot.active, false) } catch { /* bestEffort */ }
+          }
+          return () => {
+            externalNamespaces.delete(ns)
+          }
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[lib/client.js:818-848](https://github.com/GooDAnDReaDY/dsh-russian-lang/blob/efc89845f1baafbb95dd54bd2b08840592a35ffa/lib/client.js#L818-L848)
+**依据 2 · 源码核查**：[lib/client.js:438-447](https://github.com/GooDAnDReaDY/dsh-russian-lang/blob/ed8236e9eb056b6e4e0be1f448a434d87e261bef/lib/client.js#L438-L447)
 
-保护顺序、自定义覆盖与原地修改。
-
-<details>
-<summary>查看原文（31行）</summary>
-
-```text
-const isProtectedTextNode = (node) => {const p = node.parentElement
-if (!p) return true
-if (p.closest('[data-no-translate],[data-no-translation],.no-translate')) return true
-if (p.closest('code, pre, script, style, textarea, input, select, kbd, samp, [contenteditable="true"], [data-composer-input], [role="textbox"]')) return true
-if (p.closest('.katex, [data-latex], math')) return true
-if (p.closest('[data-chat-flow-status="running"], [data-turn-running], [data-turn-tail], [data-streaming="true"], .dsw-turn-running, [class*="streaming"], [class*="Streaming"]')) return true
-const sel = typeof window !== 'undefined' && window.getSelection && window.getSelection()
-if (sel && !sel.isCollapsed && sel.rangeCount > 0){try {const range = sel.getRangeAt(0)
-if (range.intersectsNode ? range.intersectsNode(node) :(sel.containsNode && sel.containsNode(node,true))){return true}} catch (e){ void e;}}
-return false}
-const ZH_WALKER = (root) => {try {if (runtime.getLocale && runtime.getLocale().active !== 'ru') return
-const walker = document.createTreeWalker(root,NodeFilter.SHOW_TEXT)
-const hits = []
-const curOverrides = getOverrides()
-for (let node = walker.nextNode();node;node = walker.nextNode()){const val = node.nodeValue
-if (!val) continue
-const trimmed = val.trim()
-if (!trimmed) continue
-if (isProtectedTextNode(node)) continue
-if (curOverrides[trimmed] !== undefined){node.nodeValue = val.replace(trimmed,curOverrides[trimmed])
-continue}
-const p = node.parentElement
-const isProtectedContent = p && p.closest('.chat-message, .markdown-body')
-if (trimmed.length >= 1 && ZH_CJK.test(val)) {if (!isProtectedContent) hits.push(node)} else if (trimmed.length >= 1 && DOM_EN_TEXT[trimmed]) {if (!isProtectedContent) {node.nodeValue = val.replace(trimmed, DOM_EN_TEXT[trimmed])}}}
-for (const node of hits){const next = zhTranslateText(node.nodeValue)
-if (next && next !== node.nodeValue) node.nodeValue = next}
-for (const el of root.querySelectorAll ? root.querySelectorAll('[title],[placeholder],[aria-label]') :[]){if (el.closest && el.closest('[data-no-translate],[data-no-translation],.no-translate')) continue
-for (const attr of ['title','placeholder','aria-label']){const v = el.getAttribute && el.getAttribute(attr)
-if (v){const tr = v.trim()
-if (DOM_EN_TEXT[tr]) {el.setAttribute(attr, v.replace(tr, DOM_EN_TEXT[tr]))} else if (DOM_EN_ATTRS[tr]) {el.setAttribute(attr, v.replace(tr, DOM_EN_ATTRS[tr]))} else if (ZH_CJK.test(v)) {const next = zhTranslateText(v)
-if (next) el.setAttribute(attr,next)}}}}
-```
-
-</details>
-
-**依据 3 · 源码核查**：[lib/client.js:861-885](https://github.com/GooDAnDReaDY/dsh-russian-lang/blob/efc89845f1baafbb95dd54bd2b08840592a35ffa/lib/client.js#L861-L885)
-
-切语言停止观察，未逐节点恢复；随后进入输入排版逻辑。
+DOM 观察者可断开。
 
 <details>
-<summary>查看原文（25行）</summary>
+<summary>查看原文（10行）</summary>
 
 ```text
-let unsubZhObserver = null
-const syncZhDom = () => {try {if (typeof document === 'undefined') return
-const ru = runtime.getLocale().active === 'ru'
-if (!ru){if (unsubZhObserver){ unsubZhObserver();unsubZhObserver = null }
-if (zhDebounceTimer){ clearTimeout(zhDebounceTimer);zhDebounceTimer = null }
-document.removeEventListener('pointerup',onInteraction)
-document.removeEventListener('click',onInteraction)
-return}
-if (!unsubZhObserver){unsubZhObserver = domMultiplexer.subscribe('zh-dom',(nodes) => {for (let i = 0;i < nodes.length;i++){if (nodes[i].nodeType === 1){queueZhWalk()
-return}}},{ skipStreaming:true })
-document.addEventListener('pointerup',onInteraction,{ passive:true })
-document.addEventListener('click',onInteraction,{ passive:true })}
-queueZhWalk()} catch (err){ void err;}}
-const unsubscribeZh = runtime.subscribe(syncZhDom)
-ctx.effect(() => {return () => {unsubscribeZh()
-if (unsubZhObserver){ unsubZhObserver();unsubZhObserver = null }
-if (zhDebounceTimer){ clearTimeout(zhDebounceTimer);zhDebounceTimer = null }
-if (typeof document !== 'undefined'){document.removeEventListener('pointerup',onInteraction)
-document.removeEventListener('click',onInteraction)}}},'dsh-russian-lang: zh-dom')
-syncZhDom()
-const TYPO_YO_PAIRS = [["еще","ещё"],["ее","её"],["черный","чёрный"],["черная","чёрная"],["черные","чёрные"],["зеленый","зелёный"],["желтый","жёлтый"],["легкий","лёгкий"],["тяжелый","тяжёлый"],["надежный","надёжный"],["дешевый","дешёвый"],["идет","идёт"],["дает","даёт"],["ведет","ведёт"],["несет","несёт"],["живет","живёт"],["привел","привёл"],["шел","шёл"],["нее","неё"],["мое","моё"],["серьезно","серьёзно"],["придется","придётся"],["насчет","насчёт"],["твое","твоё"],["свое","своё"],["пойдем","пойдём"],["пришел","пришёл"],["нашел","нашёл"],["идем","идём"],["вперед","вперёд"],["пошел","пошёл"],["ребенка","ребёнка"],["ребенок","ребёнок"],["счет","счёт"],["своем","своём"],["придет","придёт"],["ушел","ушёл"],["ждет","ждёт"],["мертв","мёртв"],["твоем","твоём"],["вернется","вернётся"],["днем","днём"],["найдем","найдём"],["пойдет","пойдёт"],["начнем","начнём"],["вернемся","вернёмся"],["остается","остаётся"],["принес","принёс"],["идешь","идёшь"],["трех","трёх"],["ребенком","ребёнком"],["самолет","самолёт"],["определенно","определённо"],["пойдешь","пойдёшь"],["умрет","умрёт"],["прием","приём"],["прошел","прошёл"],["убьет","убьёт"],["тетя","тётя"],["провел","провёл"],["произойдет","произойдёт"],["семьей","семьёй"],["пойдемте","пойдёмте"],["пройдет","пройдёт"],["возьмем","возьмём"],["вернешься","вернёшься"],["найдешь","найдёшь"],["живешь","живёшь"],["отчет","отчёт"],["займет","займёт"],["ждем","ждём"],["сошел","сошёл"],["вдвоем","вдвоём"],["найдет","найдёт"],["вел","вёл"],["живем","живём"],["зашел","зашёл"],["начнется","начнётся"],["путем","путём"],["подойдет","подойдёт"],["режиссер","режиссёр"],["уйдет","уйдёт"],["придешь","придёшь"],["идемте","идёмте"],["ведешь","ведёшь"],["пес","пёс"],["умрешь","умрёшь"],["ждешь","ждёшь"],["найдете","найдёте"],["найдется","найдётся"],["клево","клёво"],["поймешь","поймёшь"],["разберемся","разберёмся"],["времен","времён"],["введен","введён"],["включен","включён"],["включенных","включённых"],["возьмется","возьмётся"],["завершен","завершён"],["завершенного","завершённого"],["задает","задаёт"],["задается","задаётся"],["заменен","заменён"],["звезд","звёзд"],["звезды","звёзды"],["изменен","изменён"],["истек","истёк"],["незавершенная","незавершённая"],["неподтвержденные","неподтверждённые"],["несохраненные","несохранённые"],["обновлен","обновлён"],["обновленные","обновлённые"],["определен","определён"],["отклонен","отклонён"],["отменен","отменён"],["очередность","очерёдность"],["поврежден","повреждён"],["повторен","повторён"],["подключен","подключён"],["подтвержденные","подтверждённые"],["приемки","приёмки"],["раздает","раздаёт"],["разрешенная","разрешённая"],["разрешенные","разрешённые"],["создаем","создаём"],["сойдется","сойдётся"],["сохранен","сохранён"],["сохраненный","сохранённый"],["счету","счёту"],["тяжелые","тяжёлые"],["темная","тёмная"],["уберет","уберёт"],["удален","удалён"],["учетные","учётные"],["учетных","учётных"],["емкости","ёмкости"],["емкость","ёмкость"]]
-const typoYo = makeTypoYo(TYPO_YO_PAIRS)
-const getTypoConf = () => {try {const t = resolveTypography(scope.getSnapshot().value)
-if (!t.enabled) return null
-return { yo:t.yo }} catch (err){ return null }}
+if (filteredNodes.length > 0){sub.callback(filteredNodes,records)}}else{sub.callback(allNodes,records)}} catch (err){if (typeof console !== 'undefined' && console.warn){console.warn('dsh-russian-lang: DomMutationMultiplexer handler error:',err)}}}}
+flushSync(){if (this.rafId !== null){this._cancel(this.rafId)
+this.rafId = null}
+this._flush()}
+disconnect(){if (this.observer){try {this.observer.disconnect()} catch (err){void err}
+this.observer = null}
+if (this.rafId !== null){this._cancel(this.rafId)
+this.rafId = null}
+this.queuedRecords = []
+this.queuedNodes = []}}
 ```
 
 </details>
 
 #### 缺口
 
-- 真实宿主的重绘和不同插件共用命名空间的退出效果未测试
-  **影响**：俄语残留和覆盖边界需实际验证
-  **进一步探讨**：切回英语比较现有文本、属性和已完成消息，必要时刷新或卸载后再核对
+- 重复注册后旧词条能否还原未测
+  **影响**：已有译文可能在停用和切回语言后仍残留
+  **进一步探讨**：在两个虚构命名空间比较注册前、反复注册、停用与重载后的词条
 
 <a id="research-q03"></a>
 
 <a id="detail-section-13"></a>
 
-### Q03 · 反向代理兼容如何改变翻译和本机副作用的请求边界？
+### Q03 · 代理周边的字典读取与翻译如何控制？
 
-**研究主题**：依赖、兼容与流程、缺陷与关键质疑、功能与机制
+**研究主题**：功能与机制、缺陷与关键质疑、依赖、兼容与流程
 
 #### 完整回答
 
-新版从 webStartup 取 trustedHosts 和 publicUrl 并归一为主机名，允许配置域名上的字典和翻译端点通过同源检查。Host 必须属于本机、允许的局域网或额外主机；明确 cross-site 会拒绝，Origin 缺失或为 null 可放行，已知客户端协议也有例外。翻译 POST 另要自定义请求头。该头和主机检查是请求边界，源码未在这些检查中证明登录用户身份。
-
-启用机器翻译后，Google 按块把文字放在请求查询参数，服务失败或达到预算可能拼回原文并仍随整体 HTTP 200 返回。LibreTranslate 向配置地址发正文，LLM 发给当前宿主模型服务，实际数据去向由部署决定。默认 off 拒绝翻译请求。配置容器的 POST 还要求 socket 对端为回环，反代本地连接也可能满足这一条件，须核对上游鉴权与实际客户端到达性。升级状态 GET 使用新版域名信任路径，安装 POST 另走 isTrustedUpdateRequest 并执行安装后提示重启。不能把读取字典成功当成容器、更新或翻译权限验收。
+固定版在已有本机请求校验上收紧了非回环来源的变更请求，并为翻译调用增加进程内按地址计数的节流。字典读与变更分别走不同判断。反向代理部署需经管理员独立核宿主身份校验、代理连接属性和真实限流边界，不能把插件的请求校验视为认证。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[lib/translator.js:178-246](https://github.com/GooDAnDReaDY/dsh-russian-lang/blob/efc89845f1baafbb95dd54bd2b08840592a35ffa/lib/translator.js#L178-L246)
+**依据 1 · 源码核查**：[lib/translator.js:197-213](https://github.com/GooDAnDReaDY/dsh-russian-lang/blob/ed8236e9eb056b6e4e0be1f448a434d87e261bef/lib/translator.js#L197-L213)
 
-读取额外可信主机、拒绝 cross-site 并列出 Origin 例外。
+先核明示可信的主机范围。
 
 <details>
-<summary>查看原文（69行）</summary>
+<summary>查看原文（17行）</summary>
 
 ```text
-export function trustedHostnames(ctx) {
-  const out = new Set()
-  let startup = null
-  try {
-    startup = typeof ctx?.get === 'function' ? ctx.get('webStartup') : ctx?.webStartup
-  } catch {
-    startup = null
-  }
-  if (!startup || typeof startup !== 'object') return []
-  const declared = Array.isArray(startup.trustedHosts) ? startup.trustedHosts : []
-  for (const entry of declared) {
-    const hostname = normalizeTrustedHostname(entry)
-    if (hostname) out.add(hostname)
-  }
-  const publicHostname = normalizeTrustedHostname(startup.publicUrl)
-  if (publicHostname) out.add(publicHostname)
-  return [...out]
-}
-
 export function isTrustedLocalRequest(request, ctx) {
   const host = header(request, 'host')
   if (typeof host !== 'string' || host === '') return false
@@ -611,711 +406,165 @@ export function isTrustedLocalRequest(request, ctx) {
   if (!isAllowedLocalOrLanHost(hostUrl.hostname, extraHosts)) {
     return false
   }
-
-
-
-  // 3. Защита от межсайтовых запросов (Same-Origin / Cross-Site)
-  const site = header(request, 'sec-fetch-site')
-  const origin = header(request, 'origin')
-
-  if (site === 'cross-site') {
-    return false
-  }
-
-  if (origin === undefined || origin === 'null') {
-    return true
-  }
-
-  try {
-    const url = new URL(origin)
-    if (
-      url.protocol === 'file:' ||
-      url.protocol === 'vscode-file:' ||
-      url.protocol === 'dsh:' ||
-      url.protocol === 'app:'
-    ) {
-      return true
-    }
-    if (url.protocol !== 'http:' && url.protocol !== 'https:') return false
-
-    // Origin hostname также обязан быть в доверенном local/LAN списке
-    if (!isAllowedLocalOrLanHost(url.hostname, extraHosts)) {
-      return false
-    }
-
-    if (url.host === hostUrl.host) return true
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[lib/translator.js:363-368](https://github.com/GooDAnDReaDY/dsh-russian-lang/blob/efc89845f1baafbb95dd54bd2b08840592a35ffa/lib/translator.js#L363-L368)
+**依据 2 · 源码核查**：[lib/translator.js:225-236](https://github.com/GooDAnDReaDY/dsh-russian-lang/blob/ed8236e9eb056b6e4e0be1f448a434d87e261bef/lib/translator.js#L225-L236)
 
-翻译自定义头和主机检查。
-
-```text
-export const TRANSLATOR_HEADER = 'x-dsh-translator'
-
-export function isTrustedTranslatorRequest(request, ctx) {
-  if (header(request, TRANSLATOR_HEADER) !== '1') return false
-  return isTrustedLocalRequest(request, ctx)
-}
-```
-
-**依据 3 · 源码核查**：[lib/translator.js:503-542](https://github.com/GooDAnDReaDY/dsh-russian-lang/blob/efc89845f1baafbb95dd54bd2b08840592a35ffa/lib/translator.js#L503-L542)
-
-Google 分块回退和 LibreTranslate 正文请求。
+按方法和连接来源拒绝缺可信来源的非回环变更请求。
 
 <details>
-<summary>查看原文（40行）</summary>
+<summary>查看原文（12行）</summary>
 
 ```text
-      const transSents = []
-      for (const batch of batches) {
-        if (!batch.trim()) continue
-        if (totalRequests >= MAX_REQUESTS) {
-          transSents.push(batch)
-          continue
-        }
-        totalRequests++
-        const gurl = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=' + encodeURIComponent(targetLang) + '&dt=t&q=' + encodeURIComponent(batch)
-        try {
-          const res = await fetch(gurl, { signal: AbortSignal.timeout(6000) })
-          if (res.ok) {
-            const data = await res.json()
-            if (Array.isArray(data) && Array.isArray(data[0])) {
-              transSents.push(data[0].map((it) => it[0]).join(''))
-              continue
-            }
-          }
-        } catch (_) { /* bestEffort */ void _; }
-        transSents.push(batch)
+  const method = String(request?.method || '').toUpperCase()
+  const isSafeRead = method === 'GET' || method === 'HEAD'
+
+  // #639 / GH-53: Для мутирующих (POST и др.) запросов из LAN Origin обязателен.
+  // Для read-only GET/HEAD браузеры по спецификации Fetch не шлют Origin на same-origin запросах:
+  // проверяем Referer (если присутствует) и допускаем same-origin чтение словарей.
+  const remoteAddr = request?.socket?.remoteAddress
+  if (remoteAddr && !isLoopback(remoteAddr)) {
+    if (origin === undefined || origin === 'null') {
+      if (!isSafeRead) {
+        return false
       }
-      transParas.push(transSents.join(''))
-    }
-    resultParts.push(transParas.join('\n\n'))
-  }
-  return resultParts.join('')
-}
-
-async function translateLibre(text, targetLang = 'ru', localUrl = 'http://127.0.0.1:5000') {
-  const endpoint = localUrl.replace(/\/+$/, '') + '/translate'
-  const res = await fetch(endpoint, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({
-      q: text,
-      source: 'auto',
-      target: targetLang,
-      format: 'text'
-    }),
-    signal: AbortSignal.timeout(15000)
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[lib/translator.js:600-625](https://github.com/GooDAnDReaDY/dsh-russian-lang/blob/efc89845f1baafbb95dd54bd2b08840592a35ffa/lib/translator.js#L600-L625)
+**依据 3 · 源码核查**：[lib/translator.js:405-415](https://github.com/GooDAnDReaDY/dsh-russian-lang/blob/ed8236e9eb056b6e4e0be1f448a434d87e261bef/lib/translator.js#L405-L415)
 
-Docker setup 使用回环 socket 和翻译信任检查。
-
-<details>
-<summary>查看原文（26行）</summary>
-
-```text
-  // 2. Setup endpoint: POST /api/dsh-russian-lang/translator/setup
-  unregs.push(
-    ws.register({
-      kind: 'exact',
-      path: '/api/dsh-russian-lang/translator/setup',
-      handler: async (request, response) => {
-        try {
-          if (request.method !== 'POST') {
-            response.writeHead(405, { 'content-type': 'application/json' })
-            response.end(JSON.stringify({ error: 'Method not allowed' }))
-            return
-          }
-          if (!isTrustedTranslatorRequest(request, wctx) || !isLoopback(request?.socket?.remoteAddress)) {
-            response.writeHead(403, {
-              'content-type': 'application/json; charset=utf-8',
-              'cache-control': 'no-store'
-            })
-            response.end(JSON.stringify({ error: 'Rejected non-local or cross-origin translator setup request.' }))
-            return
-          }
-          const result = await setupLibreTranslateContainer()
-          response.writeHead(200, {
-            'content-type': 'application/json; charset=utf-8',
-            'cache-control': 'no-store'
-          })
-          response.end(JSON.stringify(result))
-```
-
-</details>
-
-**依据 5 · 源码核查**：[lib/translator.js:636-675](https://github.com/GooDAnDReaDY/dsh-russian-lang/blob/efc89845f1baafbb95dd54bd2b08840592a35ffa/lib/translator.js#L636-L675)
-
-翻译 POST 及默认关闭。
+翻译滑动窗口按连接地址计数。
 
 <details>
-<summary>查看原文（40行）</summary>
+<summary>查看原文（11行）</summary>
 
 ```text
-  // 3. Translation gateway: POST /api/dsh-russian-lang/translate
-  unregs.push(
-    ws.register({
-      kind: 'exact',
-      path: '/api/dsh-russian-lang/translate',
-      handler: async (request, response) => {
-        try {
-          if (request.method !== 'POST') {
-            response.writeHead(405, { 'content-type': 'application/json' })
-            response.end(JSON.stringify({ error: 'Method not allowed' }))
-            return
-          }
-          if (!isTrustedTranslatorRequest(request, wctx)) {
-            response.writeHead(403, {
-              'content-type': 'application/json; charset=utf-8',
-              'cache-control': 'no-store'
-            })
-            response.end(JSON.stringify({ error: 'Rejected non-local or cross-origin translation request.' }))
-            return
-          }
+// #639: In-memory sliding-window rate limiting for /translate (60 req/min per IP)
+const translateRateLimit = new Map()
 
-          const body = await readJsonBody(request)
-          const text = body.text
-          const target = body.target || 'ru'
-
-          if (!text || typeof text !== 'string') {
-            response.writeHead(400, { 'content-type': 'application/json; charset=utf-8' })
-            response.end(JSON.stringify({ error: 'Параметр "text" обязателен для перевода.' }))
-            return
-          }
-
-          const settings = resolveTranslatorSettings(settingsSource)
-          const engine = settings.translateEngine || 'off'
-          const localUrl = settings.localApiUrl || 'http://127.0.0.1:5000'
-
-          if (engine === 'off') {
-            response.writeHead(403, { 'content-type': 'application/json; charset=utf-8' })
-            response.end(JSON.stringify({
-              error: 'Машинный перевод отключен в настройках плагина. Включите локальный сервер (LibreTranslate) или Google Translate в настройках dsh-russian-lang.'
-            }))
-```
-
-</details>
-
-**依据 6 · 源码核查**：[lib/translator.js:679-720](https://github.com/GooDAnDReaDY/dsh-russian-lang/blob/efc89845f1baafbb95dd54bd2b08840592a35ffa/lib/translator.js#L679-L720)
-
-三种引擎与统一响应。
-
-<details>
-<summary>查看原文（42行）</summary>
-
-```text
-          let translatedText = ''
-          const currentLlm = (typeof getLlm === 'function' ? getLlm() : null) || wctx?.llm
-          if (engine === 'llm' || (engine === 'auto' && currentLlm)) {
-            if (!currentLlm) {
-              response.writeHead(503, { 'content-type': 'application/json; charset=utf-8' })
-              response.end(JSON.stringify({
-                error: 'Сервис ctx.llm в данный момент недоступен. Проверьте настройку провайдера моделей в DSH.'
-              }))
-              return
-            }
-            try {
-              translatedText = await translateLLM(currentLlm, text, target)
-            } catch (err) {
-              response.writeHead(503, { 'content-type': 'application/json; charset=utf-8' })
-              response.end(JSON.stringify({
-                error: 'Перевод через ctx.llm завершился ошибкой: ' + err.message
-              }))
-              return
-            }
-          } else if (engine === 'local') {
-            try {
-              translatedText = await translateLibre(text, target, localUrl)
-            } catch (err) {
-              response.writeHead(503, { 'content-type': 'application/json; charset=utf-8' })
-              response.end(JSON.stringify({
-                error: 'Локальный переводчик LibreTranslate недоступен (' + err.message + '). Проверьте состояние контейнера в настройках плагина.'
-              }))
-              return
-            }
-          } else if (engine === 'google') {
-            translatedText = await translateGoogle(text, target)
-          } else {
-            response.writeHead(400, { 'content-type': 'application/json; charset=utf-8' })
-            response.end(JSON.stringify({ error: 'Неизвестный движок перевода: ' + engine }))
-            return
-          }
-
-          response.writeHead(200, {
-            'content-type': 'application/json; charset=utf-8',
-            'cache-control': 'no-store'
-          })
-          response.end(JSON.stringify({ translatedText, engine }))
-```
-
-</details>
-
-**依据 7 · 源码核查**：[lib/plugin-updater.js:347-396](https://github.com/GooDAnDReaDY/dsh-russian-lang/blob/efc89845f1baafbb95dd54bd2b08840592a35ffa/lib/plugin-updater.js#L347-L396)
-
-状态与额外更新门槛、安装和重启回执。
-
-<details>
-<summary>查看原文（50行）</summary>
-
-```text
-  return ws.register({
-    kind: 'exact',
-    path: options.endpoint,
-    handler: async (request, response) => {
-      try {
-        if (!isTrustedLocalRequest(request, host)) {
-          response.writeHead(403, { 'content-type': 'application/json; charset=utf-8' })
-          response.end(JSON.stringify({ error: 'Rejected cross-origin or untrusted host request.' }))
-          return
-        }
-        const target = runtime()
-        if (request.method === 'GET' || request.method === 'HEAD') {
-          const payload = await status(options, target)
-          response.writeHead(200, {
-            'content-type': 'application/json; charset=utf-8',
-            'cache-control': 'no-store',
-          })
-          response.end(request.method === 'HEAD' ? undefined : JSON.stringify(payload))
-          return
-        }
-        if (request.method !== 'POST') {
-          response.writeHead(405, { allow: 'GET, HEAD, POST' })
-          response.end()
-          return
-        }
-        if (!isTrustedUpdateRequest(request)) {
-          json(response, 403, { error: 'Rejected non-local or cross-origin update request.' })
-          return
-        }
-        if (installing) {
-          json(response, 409, { error: 'This plugin is already updating.' })
-          return
-        }
-        installing = true
-        try {
-          const before = await status(options, target)
-          if (before.latestVersion === undefined) {
-            json(response, 503, { error: 'The latest version is temporarily unavailable.' })
-            return
-          }
-          if (!before.updateAvailable) {
-            json(response, 200, before)
-            return
-          }
-          await installExact(target, `${options.packageName}@${before.latestVersion}`, options)
-          json(response, 200, {
-            ...before,
-            updatedVersion: before.latestVersion,
-            restartRequired: true,
-          })
+export function checkTranslateRateLimit(ip, maxReqs = 60, windowMs = 60000) {
+  const now = Date.now()
+  let timestamps = translateRateLimit.get(ip) || []
+  timestamps = timestamps.filter((t) => now - t < windowMs)
+  if (timestamps.length >= maxReqs) return false
+  timestamps.push(now)
+  translateRateLimit.set(ip, timestamps)
+  return true
 ```
 
 </details>
 
 #### 缺口
 
-- 生产反代的对端、认证拦截及真实引擎去向未验证
-  **影响**：无法承诺敏感正文不外发或副作用路由隔离
-  **进一步探讨**：仅在隔离网络用无敏感文本检查路由与出站，覆盖允许域名、缺 Origin 和本地代理
+- 实际反向代理的账户鉴权和地址节流未验证
+  **影响**：代理可能合并地址计数，页面能用也不能证明按用户隔离
+  **进一步探讨**：通过管理员配置的正式入口观察合法会话和拒绝回执，记录多用户的限流统计
 
 <a id="research-q04"></a>
 
 <a id="detail-section-14"></a>
 
-### Q04 · 新版依赖、个人词典和斜杠别名能降低哪类排障成本？
+### Q04 · 如何验证翻译有帮助且可退出？
 
-**研究主题**：工程质量与复用、效果与总成本、依赖、兼容与流程
+**研究主题**：采用判断、效果与总成本、新假设与验证
 
 #### 完整回答
 
-0.4.26 固定清单扩展 Cordis peer 到 4.1 系列并声明 Node 22+ 与多段 DSH 预发布范围。作者记录称完成干净 npm ci 和测试，但固定仓库没有跟踪 package-lock.json，清单 scripts.test 仅做两入口语法检查。作者可能使用其他发布或开发环境，本轮没有证据复现其完整依赖和界面测试。升级需要按实际 Host 和包版本重新核对。
-
-用户词典加载会过滤危险属性名和非字符串值，损坏的 JSON 现在发 UserLocaleWarning 并继续处理其他文件。统计函数可注入 inventory、英语目录和包文件路径，避免用重命名原文件来模拟缺失；版本面板仍需要正确的发布材料和 profile 信息。斜杠命令将 commands.view 的查询与真正执行分开，handler 异常不再吞掉并落到其他执行分支。不过更早的 commands.execute 分支仍在异常时尝试另一调用签名，异常若发生于有副作用的执行后，不能静态保证无第二次尝试。对照原生命令和一个无副作用别名更容易查明版本差异。
+先以同一 DSH 版本和临时 Profile 核常用设置、原生语言切换、社区插件提示和斜杠命令。个人词典可以改善不合习惯的词条，别名必须对照原指令。选择是否启用外部翻译，并把额外模型用量与失败次数记入成本。若错译影响关键操作，暂停补译并回到原语言，重载后再确认恢复。
 
 #### 证据与依据
 
-**依据 1 · 作者声明**：[CHANGELOG.md:3-14](https://github.com/GooDAnDReaDY/dsh-russian-lang/blob/efc89845f1baafbb95dd54bd2b08840592a35ffa/CHANGELOG.md#L3-L14)
+**依据 1 · 源码核查**：[package.json:86-102](https://github.com/GooDAnDReaDY/dsh-russian-lang/blob/ed8236e9eb056b6e4e0be1f448a434d87e261bef/package.json#L86-L102)
 
-作者的依赖修复、测试和隔离声明。
-
-<details>
-<summary>查看原文（12行）</summary>
-
-```text
-### Расширение диапазона cordis и изоляция тестов (Fixes: #604, #605, #606)
-- **Расширение диапазона peer cordis под DSH 0.2.2-rc.1 (Fix: #604)**:
-  - В `peerDependencies` диапазон `@deepseek-ai/cordis` расширен до `~4.0.4 || ~4.0.5 || ~4.0.6-alpha.1 || ~4.1.0`.
-  - В `devDependencies` cordis обновлён до `~4.1.0`, устраняя конфликт `ERESOLVE` с `dsh-client-locale@0.2.2-rc.1`.
-- **Восстановление чистого npm ci и актуализация зависимостей (Fix: #605)**:
-  - Пакеты `react` и `react-dom` (`^18.2.0`) явно добавлены в `devDependencies` для тестов рендеринга.
-  - Актуализирован `package-lock.json` со всеми `devDependencies` проекта; `npm ci` и `npm test` успешно проходят с чистого клона.
-  - Добавлены `overrides` для уязвимостей `zod` (>=4.6.6) и `fast-uri` (>=3.1.9); `npm audit --omit=dev` показывает 0 уязвимостей.
-- **Изоляция тестовой среды и устранение сайд-эффектов на диске (Fix: #606)**:
-  - `getPluginsLocalizationOverview` поддерживает опции и переменные окружения для путей (`pluginsEnFile`, `inventoryFile`).
-  - Устранено переименование корневого файла `plugins-en.json` на диске в тесте v0.3.45.
-  - Обеспечена полная параллельная воспроизводимость тестов в конкурентных запусках.
-```
-
-</details>
-
-**依据 2 · 源码核查**：[package.json:82-99](https://github.com/GooDAnDReaDY/dsh-russian-lang/blob/efc89845f1baafbb95dd54bd2b08840592a35ffa/package.json#L82-L99)
-
-固定清单声明的运行范围和测试入口。
+Node、Cordis 与宿主依赖声明，固定 test 仅语法检查。
 
 <details>
-<summary>查看原文（18行）</summary>
+<summary>查看原文（17行）</summary>
 
 ```text
   "engines": {
     "node": ">=22",
-    "dsh": "0.2.0-rc.2 || >=0.2.1-rc.2 <0.2.2-0 || >=0.2.2-0 <0.2.3-0"
+    "dsh": "0.2.0-rc.2 || >=0.2.1-rc.2 <0.2.2-0 || >=0.2.2-0 <0.3.0"
   },
   "scripts": {
     "test": "node --check lib/index.js && node --check lib/client.js"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "~4.0.4 || ~4.0.5 || ~4.0.6-alpha.1 || ~4.1.0",
-    "@deepseek-ai/dsh-client-locale": "0.2.0-rc.2 || >=0.2.1-rc.2 <0.2.2-0 || >=0.2.2-0 <0.2.3-0",
-    "@deepseek-ai/dsh-client-ui-settings": "0.2.0-rc.2 || >=0.2.1-rc.2 <0.2.2-0 || >=0.2.2-0 <0.2.3-0",
-    "@deepseek-ai/dsh-client-ui-slots": "0.2.0-rc.2 || >=0.2.1-rc.2 <0.2.2-0 || >=0.2.2-0 <0.2.3-0",
+    "@deepseek-ai/dsh-client-locale": "0.2.0-rc.2 || >=0.2.1-rc.2 <0.2.2-0 || >=0.2.2-0 <0.3.0",
+    "@deepseek-ai/dsh-client-ui-settings": "0.2.0-rc.2 || >=0.2.1-rc.2 <0.2.2-0 || >=0.2.2-0 <0.3.0",
+    "@deepseek-ai/dsh-client-ui-slots": "0.2.0-rc.2 || >=0.2.1-rc.2 <0.2.2-0 || >=0.2.2-0 <0.3.0",
     "@deepseek-ai/dsh-commands": ">=0.2.1-rc.2 <0.2.2-0 || >=0.2.2-0 <0.3.0",
-    "@deepseek-ai/dsh-home-paths": "0.2.0-rc.2 || >=0.2.1-rc.2 <0.2.2-0 || >=0.2.2-0 <0.2.3-0",
-    "@deepseek-ai/dsh-host-webserver": "0.2.0-rc.2 || >=0.2.1-rc.2 <0.2.2-0 || >=0.2.2-0 <0.2.3-0",
-    "@deepseek-ai/dsh-settings": "0.2.0-rc.2 || >=0.2.1-rc.2 <0.2.2-0 || >=0.2.2-0 <0.2.3-0",
+    "@deepseek-ai/dsh-home-paths": "0.2.0-rc.2 || >=0.2.1-rc.2 <0.2.2-0 || >=0.2.2-0 <0.3.0",
+    "@deepseek-ai/dsh-host-webserver": "0.2.0-rc.2 || >=0.2.1-rc.2 <0.2.2-0 || >=0.2.2-0 <0.3.0",
+    "@deepseek-ai/dsh-settings": "0.2.0-rc.2 || >=0.2.1-rc.2 <0.2.2-0 || >=0.2.2-0 <0.3.0",
     "@deepseek-ai/schemastery": "~3.18.4 || ~3.18.5 || ~3.18.6-alpha.1 || ~3.19.0",
-    "react": "^18.2.0"
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[lib/locales.js:20-46](https://github.com/GooDAnDReaDY/dsh-russian-lang/blob/efc89845f1baafbb95dd54bd2b08840592a35ffa/lib/locales.js#L20-L46)
+**依据 2 · 源码核查**：[lib/index.js:69-86](https://github.com/GooDAnDReaDY/dsh-russian-lang/blob/ed8236e9eb056b6e4e0be1f448a434d87e261bef/lib/index.js#L69-L86)
 
-覆盖文件字段过滤与解析告警。
+个人覆盖、别名和翻译配置。
 
 <details>
-<summary>查看原文（27行）</summary>
+<summary>查看原文（18行）</summary>
 
 ```text
-      if (!file.endsWith(".json")) continue
-      try {
-        const data = JSON.parse(readFileSync(join(userLocalesDir, file), "utf8"))
-        if (!data || typeof data !== "object") continue
-        for (const [ns, entries] of Object.entries(data)) {
-          // #558: Защита от Prototype Pollution
-          if (!ns || ns === "__proto__" || ns === "constructor" || ns === "prototype") continue
-          if (typeof ns !== "string" || !/^[a-zA-Z0-9@_./-]+$/.test(ns)) continue
-          if (!entries || typeof entries !== "object" || Array.isArray(entries)) continue
+export const Config = z.object({
+  enabled: vol(z.boolean().default(true)),
+  overrides: vol(z.dict(z.string()).required(false)),
+  typography: vol(z.object({
+    enabled: z.boolean().required(false),
+    yo: z.boolean().required(false),
+    liveInput: z.boolean().required(false)
+  }).required(false)),
+  agentPrompt: vol(z.boolean().required(false)),
+  agentPromptPreset: vol(z.string().required(false)),
+  slashAliases: vol(z.boolean().required(false)),
+  layoutConversion: vol(z.boolean().required(false)),
+  layoutBadge: vol(z.boolean().required(false)),
+  quickSwitch: vol(z.boolean().required(false)),
+  complementOnly: vol(z.boolean().required(false)),
+  domScanner: vol(z.boolean().required(false)),
+  translateEngine: vol(z.string().required(false)),
+  localApiUrl: vol(z.string().required(false))
+```
 
-          if (!result[ns]) {
-            result[ns] = Object.create(null)
-          }
-          for (const [k, v] of Object.entries(entries)) {
-            if (!k || k === "__proto__" || k === "constructor" || k === "prototype") continue
-            if (typeof v === "string") {
-              result[ns][k] = v
-            }
-          }
-        }
-      } catch (err) {
-        if (typeof process !== "undefined" && typeof process.emitWarning === "function") { process.emitWarning(`[dsh-russian-lang] Не удалось загрузить пользовательский словарь ${file}: ${err?.message || err}`, "UserLocaleWarning") }
+</details>
+
+**依据 3 · 源码核查**：[lib/index.js:180-192](https://github.com/GooDAnDReaDY/dsh-russian-lang/blob/ed8236e9eb056b6e4e0be1f448a434d87e261bef/lib/index.js#L180-L192)
+
+宿主侧注册及清理别名。
+
+<details>
+<summary>查看原文（13行）</summary>
+
+```text
+  // Значения — через readSettings() (volatile-рефы на 0.1.7+, документ
+  // провайдера на легаси). Пересинхронизация: loader/volatile-update
+  // (свой ctx, 0.1.7) и settings/updated (старые ядра).
+  // #548: нативные русские слэш-команды через Cordis-сервис commands (@deepseek-ai/dsh-commands)
+  if (typeof ctx.inject === 'function') {
+    ctx.inject(['commands'], (cmdCtx) => {
+      const dispose = registerSlashAliases(cmdCtx, readSettings)
+      if (typeof cmdCtx?.effect === 'function' && typeof dispose === 'function') {
+        cmdCtx.effect(() => dispose, 'russian-lang: slash commands')
       }
-    }
-  } catch (err) {
-    if (typeof process !== "undefined" && typeof process.emitWarning === "function") { process.emitWarning(`[dsh-russian-lang] Не удалось прочитать каталог пользовательских словарей: ${err?.message || err}`, "UserLocaleWarning") }
-  }
-```
-
-</details>
-
-**依据 4 · 源码核查**：[lib/locales.js:248-283](https://github.com/GooDAnDReaDY/dsh-russian-lang/blob/efc89845f1baafbb95dd54bd2b08840592a35ffa/lib/locales.js#L248-L283)
-
-统计输入可由路径替换。
-
-<details>
-<summary>查看原文（36行）</summary>
-
-```text
-export function getPluginsLocalizationOverview(options = {}) {
-  ensurePluginCache()
-  let inventory = null
-  let pluginsEn = null
-  let pkg = null
-
-  const invFile = options.inventoryFile || process.env.DSH_INVENTORY_FILE || INVENTORY_FILE
-  const enFile = options.pluginsEnFile || process.env.DSH_PLUGINS_EN_FILE || PLUGINS_EN_FILE
-  const enDir = options.pluginsEnDir || process.env.DSH_PLUGINS_EN_DIR || PLUGINS_EN_DIR
-  const pkgFile = options.pkgFile || PKG_FILE
-
-  if (existsSync(invFile)) {
-    try { inventory = JSON.parse(readFileSync(invFile, "utf8")) } catch (_) { /* bestEffort */ void _; }
-  }
-  // #537: Если в inventory есть plugins_coverage, исключаем чтение каталога с 50 JSON-файлами
-  if (!inventory || !inventory.plugins_coverage) {
-    if (existsSync(enFile)) {
-      try { pluginsEn = JSON.parse(readFileSync(enFile, "utf8")) } catch (_) { /* bestEffort */ void _; }
-    } else if (existsSync(enDir)) {
-      pluginsEn = {}
-      try {
-        for (const file of readdirSync(enDir).sort()) {
-          if (!file.endsWith(".json")) continue
-          try {
-            const data = JSON.parse(readFileSync(join(enDir, file), "utf8"))
-            Object.assign(pluginsEn, data)
-          } catch (_) { /* bestEffort */ void _; }
-        }
-      } catch (_) { /* bestEffort */ void _; }
-    }
-  }
-  if (existsSync(pkgFile)) {
-    try { pkg = JSON.parse(readFileSync(pkgFile, "utf8")) } catch (_) { /* bestEffort */ void _; }
-  }
-
-  const getStatus = makePluginLocalizationStatus(_pluginCache, pluginsEn, inventory)
-```
-
-</details>
-
-**依据 5 · 源码核查**：[lib/commands.js:58-102](https://github.com/GooDAnDReaDY/dsh-russian-lang/blob/efc89845f1baafbb95dd54bd2b08840592a35ffa/lib/commands.js#L58-L102)
-
-签名回退及新版 view 查询、执行分离。
-
-<details>
-<summary>查看原文（45行）</summary>
-
-```text
-            // Support both official 4-arg DSH API and 2-arg mock execute(target, invocation)
-            if (commands.execute.length === 2) {
-              execRes = await commands.execute(alias.target, invocation)
-            } else {
-              try {
-                execRes = await commands.execute(agent, line, attachments, signal)
-              } catch (e) {
-                try {
-                  execRes = await commands.execute(alias.target, invocation)
-                } catch (_) {
-                  throw e
-                }
-              }
-            }
-            if (execRes && typeof execRes === 'object') {
-              if (execRes.result && typeof execRes.result === 'object') return execRes.result
-              return execRes
-            }
-            return { kind: 'success', text: String(execRes || '') }
-          }
-
-          // 2. Direct lookup via commands.view(agent)
-          if (typeof commands.view === 'function') {
-            let targetCmd = null
-            try {
-              const view = commands.view(agent)
-              targetCmd = view?.get ? view.get(alias.target) : null
-            } catch {
-              /* ignore view lookup error and try fallbacks */
-            }
-            if (targetCmd?.definition?.handler) {
-              return await targetCmd.definition.handler({
-                agent,
-                rawInput: raw,
-                attachments,
-                signal
-              })
-            }
-          }
-
-          // 3. session.executeCommand
-          const session = invocation?.session || invocation?.agent?.session
-          if (typeof session?.executeCommand === 'function') {
-            return await session.executeCommand(alias.target, raw)
-          }
+    })
+  } else {
+    registerSlashAliases(ctx, readSettings)
 ```
 
 </details>
 
 #### 缺口
 
-- 不同宿主版本中命令失败与重复尝试的实机情况未知
-  **影响**：语言别名不应替代关键命令的权限核查
-  **进一步探讨**：用一次无副作用命令记录两个兼容分支、错误与调用次数
-
-<a id="research-q05"></a>
-
-<a id="detail-section-15"></a>
-
-### Q05 · 怎样验证俄语适配值得保留，同时降低误操作和退出成本？
-
-**研究主题**：采用判断、新假设与验证、效果与总成本
-
-#### 完整回答
-
-俄语为主的用户可在隔离 DSH 配置里先验证包内词条，不启用机器翻译和容器。选择实际使用的设置、只读任务和权限拒绝三个流程，记录每一步显示的原文对应项及是否理解正确。对照原生英语，比较完成次数、严重误解数、恢复至英语所需步骤和耗时。若审批或错误含义不明确、原文不能恢复、内容被误改，就切回英语刷新，必要时禁用插件。机器翻译、Docker 和更新各自有外部调用或安装成本，应在单独条件下评价。
-
-未验证的设计假设是为设置、审批、失败恢复建立按 Host 与插件版本固定的术语验收卡，同时显示源词条和最终文案。对照现有键覆盖与版本面板，记录其新增发现的危险误译数、维护耗时和跨版本失效。若不能多发现影响操作的错误，或升级维护耗时持续超过收益，则收窄到关键审批流程或放弃。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[lib/client.js:818-879](https://github.com/GooDAnDReaDY/dsh-russian-lang/blob/efc89845f1baafbb95dd54bd2b08840592a35ffa/lib/client.js#L818-L879)
-
-给出需对照的保护、替换和回退路径。
-
-<details>
-<summary>查看原文（62行）</summary>
-
-```text
-const isProtectedTextNode = (node) => {const p = node.parentElement
-if (!p) return true
-if (p.closest('[data-no-translate],[data-no-translation],.no-translate')) return true
-if (p.closest('code, pre, script, style, textarea, input, select, kbd, samp, [contenteditable="true"], [data-composer-input], [role="textbox"]')) return true
-if (p.closest('.katex, [data-latex], math')) return true
-if (p.closest('[data-chat-flow-status="running"], [data-turn-running], [data-turn-tail], [data-streaming="true"], .dsw-turn-running, [class*="streaming"], [class*="Streaming"]')) return true
-const sel = typeof window !== 'undefined' && window.getSelection && window.getSelection()
-if (sel && !sel.isCollapsed && sel.rangeCount > 0){try {const range = sel.getRangeAt(0)
-if (range.intersectsNode ? range.intersectsNode(node) :(sel.containsNode && sel.containsNode(node,true))){return true}} catch (e){ void e;}}
-return false}
-const ZH_WALKER = (root) => {try {if (runtime.getLocale && runtime.getLocale().active !== 'ru') return
-const walker = document.createTreeWalker(root,NodeFilter.SHOW_TEXT)
-const hits = []
-const curOverrides = getOverrides()
-for (let node = walker.nextNode();node;node = walker.nextNode()){const val = node.nodeValue
-if (!val) continue
-const trimmed = val.trim()
-if (!trimmed) continue
-if (isProtectedTextNode(node)) continue
-if (curOverrides[trimmed] !== undefined){node.nodeValue = val.replace(trimmed,curOverrides[trimmed])
-continue}
-const p = node.parentElement
-const isProtectedContent = p && p.closest('.chat-message, .markdown-body')
-if (trimmed.length >= 1 && ZH_CJK.test(val)) {if (!isProtectedContent) hits.push(node)} else if (trimmed.length >= 1 && DOM_EN_TEXT[trimmed]) {if (!isProtectedContent) {node.nodeValue = val.replace(trimmed, DOM_EN_TEXT[trimmed])}}}
-for (const node of hits){const next = zhTranslateText(node.nodeValue)
-if (next && next !== node.nodeValue) node.nodeValue = next}
-for (const el of root.querySelectorAll ? root.querySelectorAll('[title],[placeholder],[aria-label]') :[]){if (el.closest && el.closest('[data-no-translate],[data-no-translation],.no-translate')) continue
-for (const attr of ['title','placeholder','aria-label']){const v = el.getAttribute && el.getAttribute(attr)
-if (v){const tr = v.trim()
-if (DOM_EN_TEXT[tr]) {el.setAttribute(attr, v.replace(tr, DOM_EN_TEXT[tr]))} else if (DOM_EN_ATTRS[tr]) {el.setAttribute(attr, v.replace(tr, DOM_EN_ATTRS[tr]))} else if (ZH_CJK.test(v)) {const next = zhTranslateText(v)
-if (next) el.setAttribute(attr,next)}}}}
-if (root.getAttribute){for (const attr of ['title','placeholder','aria-label']){const v = root.getAttribute(attr)
-if (v){const tr = v.trim()
-if (DOM_EN_TEXT[tr]) root.setAttribute(attr, v.replace(tr, DOM_EN_TEXT[tr]))
-else if (DOM_EN_ATTRS[tr]) root.setAttribute(attr,v.replace(tr,DOM_EN_ATTRS[tr]))}}}} catch (err){ void err;}}
-let zhObserver = null
-let zhWalking = false
-const queueZhWalk = () => {if (zhDebounceTimer) return
-zhDebounceTimer = setTimeout(() => {zhDebounceTimer = null
-if (zhWalking) return
-zhWalking = true
-try {ZH_WALKER(document.body)} finally {zhWalking = false}},80)}
-const onInteraction = () => queueZhWalk()
-let unsubZhObserver = null
-const syncZhDom = () => {try {if (typeof document === 'undefined') return
-const ru = runtime.getLocale().active === 'ru'
-if (!ru){if (unsubZhObserver){ unsubZhObserver();unsubZhObserver = null }
-if (zhDebounceTimer){ clearTimeout(zhDebounceTimer);zhDebounceTimer = null }
-document.removeEventListener('pointerup',onInteraction)
-document.removeEventListener('click',onInteraction)
-return}
-if (!unsubZhObserver){unsubZhObserver = domMultiplexer.subscribe('zh-dom',(nodes) => {for (let i = 0;i < nodes.length;i++){if (nodes[i].nodeType === 1){queueZhWalk()
-return}}},{ skipStreaming:true })
-document.addEventListener('pointerup',onInteraction,{ passive:true })
-document.addEventListener('click',onInteraction,{ passive:true })}
-queueZhWalk()} catch (err){ void err;}}
-const unsubscribeZh = runtime.subscribe(syncZhDom)
-ctx.effect(() => {return () => {unsubscribeZh()
-if (unsubZhObserver){ unsubZhObserver();unsubZhObserver = null }
-if (zhDebounceTimer){ clearTimeout(zhDebounceTimer);zhDebounceTimer = null }
-if (typeof document !== 'undefined'){document.removeEventListener('pointerup',onInteraction)
-document.removeEventListener('click',onInteraction)}}},'dsh-russian-lang: zh-dom')
-```
-
-</details>
-
-**依据 2 · 源码核查**：[lib/locales.js:283-321](https://github.com/GooDAnDReaDY/dsh-russian-lang/blob/efc89845f1baafbb95dd54bd2b08840592a35ffa/lib/locales.js#L283-L321)
-
-现有覆盖及安装版本状态作为基线。
-
-<details>
-<summary>查看原文（39行）</summary>
-
-```text
-  const getStatus = makePluginLocalizationStatus(_pluginCache, pluginsEn, inventory)
-  const supportedPlugins = (inventory && inventory.supported_plugins) || {}
-
-  const profileDir = resolveProfileDir()
-  let installedDeps = {}
-  try {
-    const webPkgPath = join(profileDir, "package.json")
-    if (existsSync(webPkgPath)) {
-      const wp = JSON.parse(readFileSync(webPkgPath, "utf8"))
-      installedDeps = wp.dependencies || {}
-    }
-  } catch (_) { /* bestEffort */ void _; }
-
-  const pluginsList = []
-
-  for (const [pkgName, ver] of Object.entries(supportedPlugins)) {
-    const declared = installedDeps[pkgName] || null
-    const installedVer = getInstalledPluginVersion(profileDir, pkgName, declared)
-    const cleanVer = String(ver).replace(/^(\^|~|>=)?(file:[^#]+#?)?/, "").replace(/^.*-(\d+\.\d+\.\d+).tgz$/, "$1")
-
-    if (HEADLESS_PLUGINS.has(pkgName) || (inventory && Array.isArray(inventory.headless_plugins) && inventory.headless_plugins.includes(pkgName))) {
-      pluginsList.push({
-        packageName: pkgName,
-        namespace: null,
-        installedVersion: installedVer,
-        verifiedVersion: cleanVer,
-        status: "headless",
-        count: 0,
-        total: 0,
-        percent: 100,
-        label: "Серверный плагин (без UI)",
-        missingKeys: []
-      })
-      continue
-    }
-
-    const resolvedNs = resolvePluginNamespace(pkgName, _pluginCache)
-    const ns = resolvedNs || _pluginIndex.get(pkgName.replace(/^@[^/]+\//, "").toLowerCase()) || pkgName
-    const stat = getStatus(ns, pkgName, installedVer)
-```
-
-</details>
-
-**依据 3 · 源码核查**：[lib/translator.js:667-680](https://github.com/GooDAnDReaDY/dsh-russian-lang/blob/efc89845f1baafbb95dd54bd2b08840592a35ffa/lib/translator.js#L667-L680)
-
-可将默认关闭的机器翻译排除在初次试验之外。
-
-<details>
-<summary>查看原文（14行）</summary>
-
-```text
-          const settings = resolveTranslatorSettings(settingsSource)
-          const engine = settings.translateEngine || 'off'
-          const localUrl = settings.localApiUrl || 'http://127.0.0.1:5000'
-
-          if (engine === 'off') {
-            response.writeHead(403, { 'content-type': 'application/json; charset=utf-8' })
-            response.end(JSON.stringify({
-              error: 'Машинный перевод отключен в настройках плагина. Включите локальный сервер (LibreTranslate) или Google Translate в настройках dsh-russian-lang.'
-            }))
-            return
-          }
-
-          let translatedText = ''
-          const currentLlm = (typeof getLlm === 'function' ? getLlm() : null) || wctx?.llm
-```
-
-</details>
-
-#### 缺口
-
-- 缺少真实俄语用户术语验收与对照时间
-  **影响**：目前只能支持小范围试用路径
-  **进一步探讨**：用固定任务和真实俄语使用者复核关键提示，再考虑扩展
+- 关键操作误译和退出后的恢复耗时未量化
+  **影响**：返工、模型调用及切换可能抵消阅读收益
+  **进一步探讨**：在临时配置比较常用操作时间和失误数，停用并重载核原界面，按供应商记录核翻译用量
 
 [返回分类](../../views/categories/PERSONAL-PRODUCTIVITY.md) · [返回首页](../../../README.md)

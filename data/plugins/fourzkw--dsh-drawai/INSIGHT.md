@@ -2,17 +2,17 @@
 
 [返回分类](../../views/categories/CONTENT-CREATION.md) · [返回首页](../../../README.md)
 
-源码版本：[128f86e](https://github.com/fourzkw/dsh-drawai/tree/128f86e97b053e3f3784c9acb2735c73a7b65766)
+源码版本：[e672a7a](https://github.com/fourzkw/dsh-drawai/tree/e672a7a780f97861696c1722768d30c09ea6e660)
 
 <!-- BEGIN META -->
-[![GitHub ★ 280](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=280&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/fourzkw/dsh-drawai) [![npm 30d 6,816](https://img.shields.io/static/v1?label=npm+30d&message=6%2C816&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-drawai) [![最新发布 2026-10-26](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-10-26&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-drawai)
+[![GitHub ★ 947](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=947&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/fourzkw/dsh-drawai) [![npm 30d 23,036](https://img.shields.io/static/v1?label=npm+30d&message=23%2C036&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-drawai) [![最新发布 2026-11-24](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-24&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-drawai)
 <!-- END META -->
 
-> **功能**：在 DSH 右侧栏编辑工作区画布，并用语义工具读写原生 .drawai 或兼容 .drawio 的插件。
+> **功能**：在 DSH 工作区共同编辑流程画布，宿主也可直接读写结构和导出检视图。
 
-> **亮点**：[Q01](#research-q01) 与 [Q02](#research-q02) 显示，工作区文件可在 DSH 右侧栏手动调整，模型也能按节点与边的结构读取和更新同一份文档。
+> **亮点**：工作区中的同一图允许人工和模型按结构交替编辑。新版宿主导出可在未打开浏览器时由落盘页生成检视图，见 [Q01](#research-q01)、[Q02](#research-q02)。
 
-> **主要限制**：[Q03](#research-q03) 普通版本检查与撤销保护并不对称。撤销遇到版本变化仍可把旧文本整份写回，只在后台任务节点变化时停下。
+> **主要限制**：普通模型编辑可带版本前提，历史快照撤销可覆盖之后的普通编辑。工作副本仍是安全恢复的前提，见 [Q03](#research-q03)。
 
 **本文目录**
 
@@ -26,11 +26,11 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 可编辑流程图相比手工绘制或静态图片增加什么？](#detail-section-11)
-  - [Q02 · 语义操作怎样转成并写入 DrawAI 文件？](#detail-section-12)
-  - [Q03 · 路径与同时编辑时的保护边界在哪里？](#detail-section-13)
-  - [Q04 · 怎样小范围采用并恢复？](#detail-section-14)
-  - [Q05 · 往返导入与修改能否保留人工编辑？](#detail-section-15)
+  - [Q01 · 维护者如何在原稿与评审图之间少做重复操作？](#detail-section-11)
+  - [Q02 · 模型编辑如何保留可编辑文档？](#detail-section-12)
+  - [Q03 · 普通保存、撤销和迁移何处需要人工保护？](#detail-section-13)
+  - [Q04 · 可选视频会不会在只改图时隐式准备重环境？](#detail-section-14)
+  - [Q05 · 宿主直接导出能否替代打开画布导出？](#detail-section-15)
 
 <a id="detail-section-1"></a>
 
@@ -40,74 +40,77 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：软件维护者在 DSH 讨论发布或故障流程，需要把讨论整理成可复核并能继续人工调整的工作区流程图。
+> **用途**：在 DSH 反复整理发布或故障处置流程，需要把可编辑原稿留在工作区，并交付给评审当前页图像。
 
-在独立 draw.io 编辑器手工绘图并维护文件，或将会话图例作为静态图嵌入文档。
+在独立 draw.io 编辑器中手工改图并导出，独立保存源文件与评审图。
 
 <a id="detail-section-3"></a>
 
 ### 1.2 能力、流程与成本
 
-**能力**
+#### 能力
 
-- **模型工具**：diagram_read 和 diagram_apply
-- **界面**：DSH 右侧栏 .drawai 和 .drawio 画布
-- **Host 路由**：Web 读取、迁移、保存及撤销
+| 能力 | 主要用途 | 使用条件与边界 | 
+ | --- | --- | --- | 
+ | 结构编辑 | 追踪已有节点、标签和边 | 带版本修改指定页 | 
+ | 直接导出 | 输出当前落盘页图像 | 近似渲染，核查工作区范围 | 
+ | 视频 | 预览和渲染工程 | 显式准备环境后才可使用 |
 
 #### 启动与依赖
 
-| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
-| --- | --- | --- | --- |
-| Node 20 及以上和匹配的 DSH Tools、FS、会话、沙箱、Web 服务 | 启动必需 | 注册读写工具与画布后端 | 无法完整加载或操作 |
-| 匹配的 Web 右侧栏和工作区文件接口 | 画布入口必需 | 打开并编辑工作区画布 | 右侧栏不可用或文件不可见 |
-| 可写副本及有明确权限的会话 | 写入时必需 | 保存画布、迁移或恢复 | 写入失败或停留旧格式 |
+| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 | 
+ | --- | --- | --- | --- | 
+ | Node 20+、匹配的 DSH 工具、文件及会话接口 | 基础 | 挂载工具并解析工作区路径 | 入口不能完整使用 | 
+ | Web 侧栏与工作区文件接口 | 人工画布入口 | 打开或人工编辑原稿 | 宿主新导出无需浏览器实例 | 
+ | Remotion 运行时和 FFmpeg | 视频功能 | 预览、渲染与检查 | 环境检查拒绝，需按可选子流程准备 | 
 
 #### 启动步骤
 
-| 步骤 | 执行者与动作 | 成功判据或失败处理 |
-| --- | --- | --- |
-| 准备 | 维护者保留原稿及媒体并打开副本 | 能区分旧文件、迁移文件和活动路径 |
-| 加载 | DSH 挂载插件，维护者打开右侧栏 | 工具可读指定路径及页面 |
-| 执行 | 模型按读回指纹修改一个节点 | 无冲突且只有预期改变 |
-| 验收 | 维护者读回、打开并核对相关页面 | 保留未改内容，异常时回原稿 |
+ | 步骤 | 执行者与动作 | 成功判据或失败处理 | 
+ | --- | --- | --- | 
+ | 准备 | 复制原稿与必要媒体 | 记录活动路径、页和版本 | 
+ | 编辑 | 读回一页并保留版本，只改一个步骤或连线 | 冲突即重读，不覆盖 | 
+ | 交付 | 对照可编辑原稿与宿主导出的副本 | 人工核对指定页，图像失真改从原编辑器导出 | 
+ | 恢复 | 保留冲突后的两个文件，手工恢复特定改动 | 以原稿独立副本为恢复点 |
 
 #### 成本
 
-| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
-| --- | --- | --- | --- |
-| 首次使用 | DSH 环境、工作区副本及媒体空间 | 核对格式、迁移与活动路径 | Host 兼容及迁移人时未知 |
-| 持续使用 | 会话模型请求和文件存储 | 按页复核结构、布局及导出 | 图复杂度与人工返工未量化 |
-| 失败恢复 | 原稿、媒体副本、原编辑器 | 比对冲突，恢复并重新应用必要改动 | 进程外竞争与恢复人时未测 |
+| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 | 
+ | --- | --- | --- | --- | 
+ | 首次 | 现有宿主与文件副本 | 核对版本、格式和工作区 | 不同宿主组合未运行 | 
+ | 持续 | 模型调用与导出文件 | 人工点验关键节点及样式 | 复杂图返工未知 | 
+ | 恢复 | 原图、媒体与独立编辑器 | 冲突时恢复副本 | 后续编辑不可依赖快照撤销 | 
+ | 视频可选 | 运行时和 FFmpeg | 看配额和准备进度 | 工具文本估计首次下载约 370MB，实际依环境 | 
 
 #### 效果
 
-| 效果项 | 当前证据支持 | 尚不能确定 |
-| --- | --- | --- |
-| 可编辑交付 | 有工作区文档和语义读写路径 | 节时、样式渲染和任务质量 |
-| 同步编辑 | 进程内写入协调，带旧版本可被拒绝 | 外部进程并发和普通改动撤销后是否保留 |
-| 旧图迁移 | 有来源身份、内容检查及原 XML 模板 | 复杂多页、媒体和扩展样式往返保真 |
+ | 效果项 | 当前证据支持 | 尚不能确定 | 
+ | --- | --- | --- | 
+ | 画布与模型操作 | 同一文件的语义工具和侧栏 | 跨进程同步风险 | 
+ | 评审产物 | 宿主写入 SVG／PNG并返回图像信息 | 复杂样式是否一致 | 
+ | 视频环境 | 查询与显式准备的分界 | 首次下载、取消清理和渲染耗时 |
 
-> **思考**：[Q03](#research-q03) 普通版本检查与撤销保护并不对称。撤销遇到版本变化仍可把旧文本整份写回，只在后台任务节点变化时停下。
+> **思考**：普通模型编辑可带版本前提，历史快照撤销可覆盖之后的普通编辑。工作副本仍是安全恢复的前提，见 [Q03](#research-q03)。
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q01](#research-q01) 与 [Q02](#research-q02) 显示，工作区文件可在 DSH 右侧栏手动调整，模型也能按节点与边的结构读取和更新同一份文档。
+> **亮点**：工作区中的同一图允许人工和模型按结构交替编辑。新版宿主导出可在未打开浏览器时由落盘页生成检视图，见 [Q01](#research-q01)、[Q02](#research-q02)。
 
-真正的执行入口包住语义 apply 并按文档路径协调。普通写入、旧图迁移、后台任务及快照撤销的条件不同，尤其不能把撤销当成独立备份。
+把编辑、宿主图像生成和视频依赖准备分开。宿主返回导出降级提示，使交付效果可逐项核查。
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-[Q03](#research-q03) 普通版本检查与撤销保护并不对称。撤销遇到版本变化仍可把旧文本整份写回，只在后台任务节点变化时停下。
+普通模型编辑可带版本前提，历史快照撤销可覆盖之后的普通编辑。工作副本仍是安全恢复的前提，见 [Q03](#research-q03)。
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-[Q01](#research-q01) 有独立原稿的维护者可在副本上先改一条流程标签，再从右侧栏核对节点和页面。[Q03](#research-q03) 若发生版本冲突或模型修改后又有人工编辑，停止写入和撤销，留存两个版本并回原编辑器核对。[Q04](#research-q04) 使用旧图时分别检查文档和媒体迁移。
+有原稿副本的流程维护者先在指定页改一处并导出检查图。[Q03](#research-q03) 遇冲突保留两个版本，由维护者核对，不把快照撤销当作恢复。[Q05](#research-q05) 检视图存在视觉差异时改用独立编辑器。
 
 <a id="detail-section-7"></a>
 
@@ -115,18 +118,18 @@
 
 **核查状态**：已检查源码。
 
-固定源码确认画布与语义工具接线、格式迁移及冲突边界。实际渲染、多人编辑和往返保真待验证。
+已确认固定版本工具接线、宿主导出和修订边界。真实宿主、复杂文件导出与视频性能未实测。
 
-- 已检查：作者 README、包清单、源码路径 README.md、package.json、cordis.patch.yml、src/client.js、lib/index.js、lib/canvas-format.js、lib/task-coordinator.js、docs/native-canvas.md 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 cordis.patch.yml、lib/client.js、lib/index.js、package.json 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：根插件的模型读写、工作区画布、兼容格式与恢复链。图像生成、视频、远端素材和所有绘图格式未深入核查。
-- 下一步：仅固定源码。用有独立原稿的两页小图测试旧指纹拒绝、普通人工标签变化后的撤销和一次兼容导出，再比对节点、边、未编辑页与文件哈希。
+- 边界：读根包、实际 lib 入口、Web 客户端接线、迁移及撤销、宿主直接导出和视频环境分流。
+- 下一步：在获授权 DSH 用带文字和连线的副本测试编辑、冲突和近似导出，不把静态材料视为宿主验收。
 
 **分析版本**
 
 - **仓库**：[fourzkw/dsh-drawai](https://github.com/fourzkw/dsh-drawai)
-- **版本号**：0.4.2（[固定提交 128f86e](https://github.com/fourzkw/dsh-drawai/tree/128f86e97b053e3f3784c9acb2735c73a7b65766)）
-- **版本日期**：2026-11-09（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：0.4.9（[固定提交 e672a7a](https://github.com/fourzkw/dsh-drawai/tree/e672a7a780f97861696c1722768d30c09ea6e660)）
+- **版本日期**：2026-11-20（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -134,9 +137,9 @@
 
 <a id="innovation"></a>
 
-[Q05](#research-q05) 对小图做迁移、带指纹写入及外部编辑后的撤销对照，可以区分语义可编辑与往返保真。
+以人工编辑器导出的成品和宿主 SVG／PNG 对照复杂节点、连接线、字体与分页，验证近似导出的可交付范围，见 [Q05](#research-q05)。
 
-仅固定源码。用有独立原稿的两页小图测试旧指纹拒绝、普通人工标签变化后的撤销和一次兼容导出，再比对节点、边、未编辑页与文件哈希。
+在获授权 DSH 用带文字和连线的副本测试编辑、冲突和近似导出，不把静态材料视为宿主验收。
 
 <a id="detail-section-9"></a>
 
@@ -149,9 +152,9 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 558 | 42680 | — | — | 787630 |
-| .js | source | 294 | 134425 | 112827 | 18293 | — |
-| .mjs | source | 125 | 29195 | 25307 | 2508 | — |
+| .md | source | 581 | 44497 | — | — | 832743 |
+| .js | source | 307 | 141869 | 118708 | 19461 | — |
+| .mjs | source | 138 | 32028 | 27631 | 2775 | — |
 | .jsx | source | 6 | 249 | 225 | 15 | — |
 | .tsx | source | 549 | 132882 | 110547 | 21846 | — |
 | .ts | source | 21 | 924 | 741 | 144 | — |
@@ -161,76 +164,40 @@
 
 **活跃度**
 
-Issue 活跃度数据暂未获取（查询日期：2026-11-09），可前往 [GitHub Issues](https://github.com/fourzkw/dsh-drawai/issues) 查看。
+[![近30天新建 27](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=27&color=737b86&logo=github)](https://github.com/fourzkw/dsh-drawai/issues?q=is%3Aissue+created%3A2026-11-02T03%3A14%3A18.784Z..2026-12-02T03%3A14%3A18.784Z) [![近30天关闭 26](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=26&color=737b86&logo=github)](https://github.com/fourzkw/dsh-drawai/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-02T03%3A14%3A18.784Z..2026-12-02T03%3A14%3A18.784Z)
+
+暂未获取：Issue 未关闭。
+
+统计日期：2026-12-02。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：判断使用 DSH 整理软件流程的维护者，能否从语义操作得到可继续编辑的流程图，并识别目标绑定和失败后恢复边界。
+**插件研究总目标**：维护者能否保留流程图的可编辑原稿，同时把检查图交给评审，并在冲突时保护人工改动？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 可编辑流程图相比手工绘制或静态图片增加什么？
+### Q01 · 维护者如何在原稿与评审图之间少做重复操作？
 
 **研究主题**：场景与需求、贡献与相对优势
 
 #### 完整回答
 
-写技术文档的人可以让模型修改工作区流程图并在同一画布上手工继续。作者以从右侧栏建画布、画节点、让模型编辑为主路径。固定 manifest 和浏览器源文件有宿主接线，识别 `.drawai` 与 `.drawio`。相对粘贴静态图或跳到外部编辑器，交付物保留节点、边和页面，可回读和修改。线条审美、导出保真和节时要在任务上另测。
+可以在能留住原稿的维护流程中限定使用。软件维护者通常先从会话产出发布或故障步骤，然后在工作区按页开图。Web 注册右侧栏页签，宿主的读工具返回节点、边及当前焦点信息。先读目标页后改一个节点，保留原文件让维护者接着调整。指定页和修订均需能读回核查，评审用导出另见 Q05。独立 draw.io 仍可完成整项流程，差异来自省去跨编辑器搬运同一个步骤，尚未量化时间。
 
 #### 证据与依据
 
-**依据 1 · 作者声明**：[README.md:49-65](https://github.com/fourzkw/dsh-drawai/blob/128f86e97b053e3f3784c9acb2735c73a7b65766/README.md#L49-L65)
+**依据 1 · 源码核查**：[package.json:72-86](https://github.com/fourzkw/dsh-drawai/blob/e672a7a780f97861696c1722768d30c09ea6e660/package.json#L72-L86)
 
-作者描述手工与模型共编及默认格式
-
-<details>
-<summary>查看原文（17行）</summary>
-
-```text
-1. 打开右侧栏「DrawAI 画布」，选择 **文件 → 新建画布…**，输入名称并创建。也可以通过 **文件 → 打开…** 选择工作区中的 `.drawai` 或 `.drawio`。
-2. 从画布右侧元素条选择形状，在画布上放置；双击节点编辑文字。拖动节点、连接关系，或使用图层和对齐工具整理版面。
-3. 在对话里提出需求，例如：
-
-   > 在当前画布画一个用户登录流程：输入账号密码，验证成功进入首页，失败时提示重试。
-
-4. 模型完成后，可以继续手动调整，或选中节点后说「把这些步骤改成蓝色」；需要时通过画布的编辑菜单撤销 AI 改动。
-
-画布文件保存在当前工作区。新建默认使用 `.drawai`；界面打开旧 `.drawio` 时会迁移到 `.drawai`，并保留原文件。格式、媒体目录和迁移限制见[原生画布与兼容说明](docs/native-canvas.md)。
-
-## 常用工作流
-
-### 画图和改图
-
-画布支持形状、独立文字、表格、SVG 和位图节点，以及直线、折线、曲线、自环和悬空连线。可用多选、图层、顺序、对齐和页面切换整理内容；双击文字或表格编辑。
-
-模型通过 `diagram_read` 读取结构、样式、选区与文件版本，通过 `diagram_apply` 增删或修改节点和边。对于并发编辑，`expectRevision` 可在文件版本不匹配时阻止写入。
-```
-
-</details>
-
-**依据 2 · 源码核查**：[package.json:53-78](https://github.com/fourzkw/dsh-drawai/blob/128f86e97b053e3f3784c9acb2735c73a7b65766/package.json#L53-L78)
-
-包的宿主入口和运行条件
+宿主 peer、bundle 及 Web 注入。
 
 <details>
-<summary>查看原文（26行）</summary>
+<summary>查看原文（15行）</summary>
 
 ```text
-  "engines": {
-    "node": ">=20"
-  },
-  "dependencies": {
-    "@babel/parser": "7.28.5",
-    "@babel/traverse": "7.28.5",
-    "@resvg/resvg-js": "^2.6.2",
-    "parse5": "7.3.0",
-    "postcss": "8.5.32",
-    "npm": "10.9.4"
-  },
   "peerDependencies": {
     "@deepseek-ai/dsh-tools": ">=0.1.0-rc.1 <0.1.0 || >=0.1.5-rc.1 <0.2.0-0 || >=0.2.0-rc.1 <0.3.0-0"
   },
@@ -250,175 +217,150 @@ Issue 活跃度数据暂未获取（查询日期：2026-11-09），可前往 [Gi
 
 </details>
 
-**依据 3 · 源码核查**：[cordis.patch.yml:12-14](https://github.com/fourzkw/dsh-drawai/blob/128f86e97b053e3f3784c9acb2735c73a7b65766/cordis.patch.yml#L12-L14)
+**依据 2 · 源码核查**：[lib/client.js:21082-21101](https://github.com/fourzkw/dsh-drawai/blob/e672a7a780f97861696c1722768d30c09ea6e660/lib/client.js#L21082-L21101)
 
-挂载根插件
-
-```text
-- insert:
-    - id: drawai
-      name: 'dsh-drawai'
-```
-
-**依据 4 · 源码核查**：[src/client.js:14981-15005](https://github.com/fourzkw/dsh-drawai/blob/128f86e97b053e3f3784c9acb2735c73a7b65766/src/client.js#L14981-L15005)
-
-浏览器源代码注册画布标签和文件类型
+客户端侧栏实际注册。
 
 <details>
-<summary>查看原文（25行）</summary>
+<summary>查看原文（20行）</summary>
 
 ```text
-  ctx.effect(() =>
-    ctx.sidebarRightTabs.register({
-      id: ID,
-      kind: KIND,
-      patterns: ['**/*.drawai', '**/*.drawio'],
-      title: (address) => {
-        const name = basename(address)
-        return name.length > 0 && name !== KIND ? name : 'DrawAI 画布'
+        ctx.sidebarRightTabs.register({
+          id: ID,
+          kind: KIND,
+          patterns: ['**/*.drawai', '**/*.drawio'],
+          title: (address) => {
+            const name = basename(address)
+            return name.length > 0 && name !== KIND ? name : 'DrawAI 画布'
+          },
+          guide: [
+            {
+              order: 30,
+              title: () => 'DrawAI 画布',
+              description: () => '打开 .drawai / .drawio 画布；AI 与用户共同编辑，旧画布自动迁移',
+            },
+          ],
+        }),
+      )
+
+      ctx.effect(() => ctx.slots.inject('sidebar.right.pane.tab', () => ctx.slots.register({ name: 'sidebar.right.pane.tab', key: ID }, CanvasBody)))
+      ctx.effect(() => ctx.slots.inject('sidebar.right.pane.tab.title', () => ctx.slots.register({ name: 'sidebar.right.pane.tab.title', key: ID }, CanvasTitle)))
+```
+
+</details>
+
+**依据 3 · 源码核查**：[lib/index.js:3198-3224](https://github.com/fourzkw/dsh-drawai/blob/e672a7a780f97861696c1722768d30c09ea6e660/lib/index.js#L3198-L3224)
+
+读取结构、聚焦路径和分页。
+
+<details>
+<summary>查看原文（27行）</summary>
+
+```text
+  const readTool = defineTool({
+    name: 'diagram_read',
+    description:
+      '读回工作区里的 DrawAI 画布（.drawio，就是 drawio 自己的 mxfile 格式）：节点 id/标签/形状/style 键，边 id/起点/终点/标签/画法/折点。做任何修改前先用它确认当前图。' +
+      '文档存的是 drawio 的 style 键（dashed/dashPattern/edgeStyle/jettySize/libavoidRouting/exitX…/endArrow/strokeColor/shape=…），默认值省略；' +
+      '返回体的 shape/dash/arrow/color/exit/entry/fontColor 是**从 style 串推导出来的便于阅读的名字**，改图请改 style 或对应 op 参数；' +
+      'shape 为 svg 的节点（内容是一段内嵌 SVG 图形）额外带 svg 字段 = 那段标记，' +
+      '而它 style 里的 image= 被省略成 «svg N 字符»（**别把省略后的 style 原样写回**，会被拦下；改内容用 diagram_apply 的 svg 参数）。' +
+      'shape 为 image 的节点是用户粘贴/拖入的位图（png/jpeg/gif/webp），带 image:true，style 里的 image= 省略成 «image N 字符»。' +
+      'notes 是这个文件里画布表示不了、但会原样保留的东西（多页、分组层级、外链图片…）。' +
+      'layers 是图层表（顺序 = 叠放顺序；visible:false 的层在画布上不画，但里面的单元照旧读得到它们带 layer 字段）；加层/移层/改名/显示隐藏用 addLayer、setLayer、setLayerProps。' +
+      '节点带 parent 说明它在某个容器（分组）里 —— 画布按绝对位置显示，所以移动容器不会带走子单元，要整组动就把它们一起写进 ids。' +
+      'selection 是**用户此刻在画布上选中的单元 id**（按文件配对、按存在过滤；没人选就是空数组）—— 用户说"把这几个挪一下/换个颜色"时，"这几个"就是它们，别靠坐标猜。' +
+      '返回的 revision 可以直接当 diagram_apply 的 expectRevision 用（读→改之间被别人动过就会被拦下）。' +
+      '不传 path 时读的是**用户当前打开的那张画布**（返回里的 path 就是它）。' +
+      '多页文件用 page（0 起）指定页；不传 = 用户正在看的那一页（没上报过则 0）。' +
+      '返回里的 pageIndex / pageCount / pageNames 说明当前读到哪一页；page 字段仍是纸张尺寸 {w,h}（有写才有）。',
+    parameters: {
+      path: {
+        type: 'string',
+        description:
+          '工作区相对路径或绝对路径。不传时读取当前会话明确聚焦的画布；没有焦点时请指定 path。',
       },
-      guide: [
-        {
-          order: 30,
-          title: () => 'DrawAI 画布',
-          description: () => '打开 .drawai / .drawio 画布；AI 与用户共同编辑，旧画布自动迁移',
-        },
-      ],
-    }),
-  )
-
-  ctx.effect(() => ctx.slots.inject('sidebar.right.pane.tab', () => ctx.slots.register({ name: 'sidebar.right.pane.tab', key: ID }, CanvasBody)))
-  ctx.effect(() => ctx.slots.inject('sidebar.right.pane.tab.title', () => ctx.slots.register({ name: 'sidebar.right.pane.tab.title', key: ID }, CanvasTitle)))
-}
-
-exports.name = 'drawai'
-exports.inject = ['slots', 'sidebarRightTabs', 'sidebarRight', 'timer', 'remote', 'remote.workspaceFiles']
+      page: {
+        type: 'number',
+        description:
+          '多页文件里要读的页下标（从 0 起）。不传 = 用户画布当前页（聚焦上报）；越界会夹到合法范围。单页文件忽略。',
 ```
 
 </details>
 
 #### 缺口
 
-- 缺用户反复维护同一张图的对照。
-  **影响**：不能估计维持文档更新或人工制图时间。
-  **进一步探讨**：以一张发布流程图比较手工与会话共编的完成、修订和交接成本。
+- 真实宿主没有验收
+  **影响**：安装和浏览器打开体验待证
+  **进一步探讨**：在隔离 profile 核对实际侧栏和活动路径
 
 <a id="research-q02"></a>
 
 <a id="detail-section-12"></a>
 
-### Q02 · 语义操作怎样转成并写入 DrawAI 文件？
+### Q02 · 模型编辑如何保留可编辑文档？
 
 **研究主题**：功能与机制、工程质量与复用
 
 #### 完整回答
 
-Host effect 注册 read 和 apply。读取可按显式目标或会话焦点，回传真实路径、内容指纹、页面、节点、连线和选区。apply 本体要求显式路径和非空操作，装载文件后执行结构化操作，用户钉住的布局有保留机制，写回时按文件格式选择原生 JSON 或兼容 XML。原生编码更新指定页面并序列化整个项目，不能以关于旧 XML 的源码注释推断 JSON 字节保持不变。宿主文件服务实际执行写入，错误带策略上下文返回。
+结构输入支持改已有标签、移动和连线等操作。它明确要求目标路径，按页读现有文档，支持内容指纹前提；有旧基准则停止，进一步回读。布局按模式进行，有明确人为布局时不宜让模型重排。写回在现有文档上更新本次操纵的单元，代码另处更新路由并可能报告缺引擎降级。多页、多层、扩展样式和外部编辑器兼容依实际输入确认。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[lib/index.js:6571-6573](https://github.com/fourzkw/dsh-drawai/blob/128f86e97b053e3f3784c9acb2735c73a7b65766/lib/index.js#L6571-L6573)
+**依据 1 · 源码核查**：[lib/index.js:3804-3836](https://github.com/fourzkw/dsh-drawai/blob/e672a7a780f97861696c1722768d30c09ea6e660/lib/index.js#L3804-L3836)
 
-读工具注册接线
-
-```text
-  })))
-  ctx.effect(() => registerHostTool(readTool))
-  ctx.effect(() => registerHostTool(defineTool({
-```
-
-**依据 2 · 源码核查**：[lib/index.js:7686-7694](https://github.com/fourzkw/dsh-drawai/blob/128f86e97b053e3f3784c9acb2735c73a7b65766/lib/index.js#L7686-L7694)
-
-写工具通过文档协调器注册
-
-```text
-  ctx.effect(() => registerHostTool({ ...applyTool, execute: async (args, exec) => {
-    const sessionId = sessionIdOf(exec)
-    const path = typeof args.path === 'string' && args.path ? args.path : focusedPathFor(sessionId) || DEFAULT_PATH
-    const target = await resolveTarget(path, sessionId)
-    return documents.run(absoluteHint(target, path), async () => {
-      const current = await resolveTarget(path, sessionId)
-      return documents.run(absoluteHint(current, path), () => applyTool.execute(args, exec))
-    })
-  } }))
-```
-
-**依据 3 · 源码核查**：[lib/index.js:3490-3499](https://github.com/fourzkw/dsh-drawai/blob/128f86e97b053e3f3784c9acb2735c73a7b65766/lib/index.js#L3490-L3499)
-
-读取目标来源
+结构操作、地址与导出旧入口说明。
 
 <details>
-<summary>查看原文（10行）</summary>
+<summary>查看原文（33行）</summary>
 
 ```text
-    async execute(args, exec) {
-      // 读写都只接受显式路径或当前会话的焦点；未知目标时不猜 demo。
-      const focus = focusedPathFor(sessionIdOf(exec))
-      const path =
-        typeof args.path === 'string' && args.path.trim().length > 0 ? args.path : focus
-      if (!path) throw new Error('未指定画布路径且当前会话没有聚焦画布，请传入 path 或先打开目标画布')
-      assertCanvasPath(path)
-      const pageArg =
-        Number.isFinite(Number(args.page)) ? Number(args.page) : focusedPageFor(sessionIdOf(exec))
-      const loaded = await loadDoc(path, sessionIdOf(exec), pageArg)
+  const applyTool = defineTool({
+    name: 'diagram_apply',
+    description:
+      '对工作区里的 DrawAI 画布文档施加一组结构化编辑（加节点/连边/改标签/改样式/移动/删除/高亮），然后自动布局并写回文件。布局默认由这里算；ops 里一旦自带几何（addNode 给了 x/y，或有 move）就不再重排，想重排请显式给 layout。' +
+      'ops 的每一项形如 {op:"addNode", label?, as?, shape?, svg?, style?, keys?, data?, w?, h?, x?, y?, fontColor?} / ' +
+      '{op:"addEdge", from?, to?, fromPoint?, toPoint?, as?, label?, points?, style?, dash?, arrow?, color?, exit?, entry?, jettySize?, edgeStyle?, line?, avoid?, fontSize?, fontColor?, keys?} / ' +
+      '{op:"setLabel", id|ids, label} / {op:"setLabelPos", id, x?, y?, dx?, dy?, center?} / {op:"setStyle", id|ids, shape?, svg?, style?, keys?, w?, h?, dash?, arrow?, color?, exit?, entry?, jettySize?, edgeStyle?, line?, avoid?, fontSize?, fontColor?, clearPoints?} / ' +
+      '{op:"setEdge", id, from?, to?, fromPoint?, toPoint?, points?} / {op:"order", id|ids, to:"front"|"back"|"up"|"down"} / ' +
+      '{op:"duplicate", id|ids, dx?, dy?, withEdges?, layer?, as?} / {op:"addLayer", name?, as?} / {op:"setLayer", id|ids, layer} / {op:"setLayerProps", layer, name?, visible?, locked?} / ' +
+      '{op:"export", format?:"svg"|"png", name?} / ' +
+      '{op:"traceImage", image, removeBg, preset?, w?, h?, x?, y?, colors?, colorsDark?, colorsFill?, grid?, gridH?, scale?, epsilon?, minArea?, minRegionArea?, protectLuma?, majorityContrast?, bgColor?, as?, layer?} / ' +
+      '{op:"move", id|ids, dx?, dy?, x?, y?} / {op:"remove", id|ids} / {op:"highlight", ids:[...]}；节点 id 省略时自动分配。' +
+      '**改接一条边**用 setEdge（换 from/to 或某一端改成自由点）—— id、标签、标签位置、折点、端点约束全都留着；' +
+      '不要 remove + addEdge 重画（那会把这些丢掉）。' +
+      '**边上的文字压住线**时用 setLabelPos {id, center:true} 放回弧长中点，或用 {id, dy:12} 把它往上/下挪 12px' +
+      '（x 是沿边比例 -1..1，0 = 中点；diagram_read 回 labelX/labelY 告诉你它现在在哪）。' +
+      '**顺序**用 order（front 到最上面 / back / up / down，与画布右键同一套；它改的是文件里单元的先后）。' +
+      '**再复制一份**用 duplicate（新 id + 整体平移两格，折点/端点约束/标签位置都带过去；默认连"两端都在复制范围内的边"一起复制）。' +
+      '**图层**用 addLayer/setLayer/setLayerProps（加层、把单元移到别的层、改名/显示/隐藏/锁定；隐藏≠删除）。' +
+      '**导出**用 export：format:"svg" 会让画布渲染一张 SVG 落在 .drawio 旁边、format:"png" 是浏览器下载；' +
+      '这一步由画布执行，返回值里的 export.status 是 pending/done/downloaded/failed（pending = 画布还没刷新）。' +
+      '**照着一张位图描矢量图**用 traceImage：{op:"traceImage", image:"ref.png", removeBg:false, x, y} 会真的读像素建成 svg 节点，' +
+      '**不是凭印象重画**。默认 w/h = 原图像素尺寸（1:1）。' +
+      '**removeBg 必填**（无 auto）：true=抠背景（先识纯色底，否则近白泛洪）；false=整图保留。' +
+      '白底/纯色底图标通常 true；风景/照片/场景背景通常 false。' +
+      '**调参**：先选 preset（' + TRACE_PRESET_NAMES.join('|') + '；lineart=插画线稿、photo=照片、simple=省字符、default=默认），' +
+      '再按需覆盖 colors/colorsDark/scale/epsilon/grid/gridH/minArea/minRegionArea/protectLuma/majorityContrast/bgColor 等。' +
+      '合并顺序：默认 ← preset ← 显式字段。' +
+      '返回值里的 **trace[]** 是结构化指标（svgChars/bgRemoved/bgDetect/options/hint 等）；' +
+      '质量不够就根据 hint remove 旧节点再 trace（改 preset 或字段）。' +
+      '字符紧→scale:2/加大epsilon/preset:simple；线糊断→preset:lineart 或提高 protectLuma/colorsDark。' +
+      '**一次改一组**就写 ids:[...]（setStyle/setLabel/move/remove 都收，move 的批量只收 dx/dy 相对位移）—— 用户说"把这几个换成绿色"时不要逐个发 op。' +
+      '**引用刚建的那个**用 as:"名字"：{op:"addNode", label:"开始", as:"start"} 之后同一个 ops 数组里 from/to/id 可以直接写 "start"，不必猜自动分配的 n7。' +
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[lib/index.js:3714-3737](https://github.com/fourzkw/dsh-drawai/blob/128f86e97b053e3f3784c9acb2735c73a7b65766/lib/index.js#L3714-L3737)
+**依据 2 · 源码核查**：[lib/index.js:4066-4088](https://github.com/fourzkw/dsh-drawai/blob/e672a7a780f97861696c1722768d30c09ea6e660/lib/index.js#L4066-L4088)
 
-真实路径、版本、页面、内容和选区
-
-<details>
-<summary>查看原文（24行）</summary>
-
-```text
-      return {
-        path: loaded.absolute,
-        revision: doc.revision,
-        ...(doc.page !== undefined && doc.page !== null ? { page: { w: Number(doc.page.w), h: Number(doc.page.h) } } : {}),
-        pageIndex: loaded.pageIndex,
-        pageCount: loaded.pageCount,
-        pageNames: Array.isArray(loaded.pageNames) ? loaded.pageNames : [],
-        ...(filtered ? { filtered: true, totalNodes: doc.nodes.length, totalEdges: doc.edges.length } : {}),
-        ...(lookState !== undefined ? { look: lookState } : {}),
-        ...(imageValue !== undefined ? { image: imageValue } : {}),
-        notes: loaded.notes,
-        nodes: nodes,
-        edges: edges,
-        ...(exportState !== undefined ? { export: exportState } : {}),
-        highlight: Array.isArray(pendingHighlight) ? pendingHighlight : [],
-        canRevert: revertDepth(snapshotKey(sessionIdOf(exec), loaded.absolute)) > 0,
-        // 还能退回几步（栈深）：模型据此告诉用户"可以连按几次撤销"。
-        revertSteps: revertDepth(snapshotKey(sessionIdOf(exec), loaded.absolute)),
-        // 用户当前的选区（按文件配对、按存在过滤）：用户说"把这几个…"时指的就是它们。
-        // 过滤过也要照旧回 —— "用户选中的那几个"正是最该看的东西。
-        selection: selectionForCanvas(sessionIdOf(exec), loaded.absolute, doc),
-        // 图层表（顺序 = 叠放顺序）：加层/移层/改名看 diagram_apply 的 addLayer/setLayer/setLayerProps。
-        layers: (Array.isArray(doc.layers) ? doc.layers : []).map((l) => ({
-          id: String(l.id),
-```
-
-</details>
-
-**依据 5 · 源码核查**：[lib/index.js:3998-4034](https://github.com/fourzkw/dsh-drawai/blob/128f86e97b053e3f3784c9acb2735c73a7b65766/lib/index.js#L3998-L4034)
-
-写入路径、操作及前置版本检查
+读指定文件、页和版本比较。
 
 <details>
-<summary>查看原文（37行）</summary>
+<summary>查看原文（23行）</summary>
 
 ```text
-    async execute(args, exec) {
-      // 写入必须显式给路径，避免聚焦上报延迟或缺失时误改另一张画布。
-      const path = typeof args.path === 'string' && args.path.trim().length > 0 ? args.path : ''
-      if (!path) throw new Error('未指定画布路径：请先用 diagram_read 确认目标画布，再显式传入 path')
-      // **入参是宿主深冻结的**：dsh-tools 在 execute 之前把整份 arguments 深冻结
-      // （`arguments: deepFreeze(snapshotJsonValue(exec.arguments))`，见 dsh-tools 的 tool 执行器），
-      // 数组和里面的 op 对象都是 non-extensible。所以这里必须**复制成一份可扩展的数组**再用：
-      // traceImage 会往 ops 里插一条合成的 addNode（见下面 applyOps 里的 `ops.splice`），
-      // 就地改冻结数组会抛 `Cannot add property N, object is not extensible`。
-      // op 落盘语义不受影响 —— 复制出来的数组里元素仍是原来那些（本文件只读它们，从不写回）。
       const ops = Array.isArray(args.ops) ? args.ops.slice() : []
       if (ops.length === 0) throw new Error('ops must contain at least one operation')
 
@@ -442,20 +384,16 @@ Host effect 注册 read 和 apply。读取可按显式目标或会话焦点，�
             ' —— 别覆盖别人的改动。重新 diagram_read 一次，拿新的 revision 再改。',
         )
       }
-
-      // 人工摆过的文档（meta.pinned）默认不再自动重排 —— 否则 AI 一改图，
-      // 人手工调好的位置就被 dagre 全冲掉了。想重排必须显式指定 layout。
-      const pinned = doc.meta !== null && typeof doc.meta === 'object' && doc.meta.pinned === true
 ```
 
 </details>
 
-**依据 6 · 源码核查**：[lib/index.js:4179-4216](https://github.com/fourzkw/dsh-drawai/blob/128f86e97b053e3f3784c9acb2735c73a7b65766/lib/index.js#L4179-L4216)
+**依据 3 · 源码核查**：[lib/index.js:4237-4276](https://github.com/fourzkw/dsh-drawai/blob/e672a7a780f97861696c1722768d30c09ea6e660/lib/index.js#L4237-L4276)
 
-布局选择、格式渲染、快照与 Host 文件写入
+布局、路由与写回。
 
 <details>
-<summary>查看原文（38行）</summary>
+<summary>查看原文（40行）</summary>
 
 ```text
       if (mode === 'none') placeMissing(doc)
@@ -496,152 +434,40 @@ Host effect 注册 read 和 apply。读取可按显式目标或会话焦点，�
       } catch (error) {
         const scope = policy === undefined ? 'unresolved policy' : policy.mode + ' @ ' + String(policy.workspaceRoot)
         throw new Error('write "' + loaded.absolute + '" failed: ' + messageOf(error) + ' [sandbox: ' + scope + ']')
-```
-
-</details>
-
-**依据 7 · 源码核查**：[lib/canvas-format.js:44-62](https://github.com/fourzkw/dsh-drawai/blob/128f86e97b053e3f3784c9acb2735c73a7b65766/lib/canvas-format.js#L44-L62)
-
-原生文件指纹和指定页面的 JSON 序列化
-
-<details>
-<summary>查看原文（19行）</summary>
-
-```text
-export function parseCanvas(text, options = {}) {
-  if (!nativeText(text)) return parseMxfile(text, options)
-  const project = decode(text)
-  const index = Math.max(0, Math.min(project.pages.length - 1, Math.floor(Number(options.page) || 0)))
-  const page = project.pages[index]
-  const doc = normalizeDocument(page.doc)
-  doc.revision = contentHash(text)
-  doc.meta = { ...doc.meta, pageIndex: index, pageCount: project.pages.length, pageNames: project.pages.map((item) => item.name) }
-  return { doc, notes: page.notes || [], pageCount: project.pages.length, pageIndex: index,
-    pageNames: project.pages.map((item) => item.name), pageId: page.id, pageIds: project.pages.map((item) => item.id) }
-}
-
-export function applyCanvas(text, doc, options = {}) {
-  if (!nativeText(text)) return applyDocToMxfile(text, doc, options)
-  const project = decode(text)
-  const index = options.page === undefined ? 0 : Number(options.page)
-  if (!Number.isInteger(index) || !project.pages[index]) throw new Error('页面不存在')
-  project.pages[index].doc = stored(normalizeDocument(doc))
-  return { text: encode(project), dropped: [] }
+      }
+      if (revertDepth(snapshotKey(sessionId, loaded.absolute)) > 0) {
 ```
 
 </details>
 
 #### 缺口
 
-- 未验证复杂样式和跨格式文件的可编辑保真。
-  **影响**：读取结构成功不代表原编辑器能显示全部单元。
-  **进一步探讨**：以含两页、定制边和标签的旧文件导入再导出，读回布局与内容。
+- 完整保真和进程外竞争未知
+  **影响**：部分样式或次序可能需要原编辑器修复
+  **进一步探讨**：用非临界样本往返一次，对两份图和原始文件
 
 <a id="research-q03"></a>
 
 <a id="detail-section-13"></a>
 
-### Q03 · 路径与同时编辑时的保护边界在哪里？
+### Q03 · 普通保存、撤销和迁移何处需要人工保护？
 
-**研究主题**：缺陷与关键质疑、工程质量与复用
+**研究主题**：缺陷与关键质疑、采用判断
 
 #### 完整回答
 
-工具相对路径以会话工作区解析，给定绝对路径时实际写权限取决于 Host 文件服务和解析出的策略。不能将 Web 读路由的工作区检查泛化成所有工具路径的同层前置检查。普通 apply 以非空 expectRevision 拒绝已过期内容，省略会跳过。进程内协调器对接入的写操作串行，不能覆盖外部编辑器在检查与写入之间的并发。撤销快照在写之前入栈。撤销若发现版本变化，只在后台任务节点不一致时拒绝，普通人工标签、位置等变化未被这道条件覆盖，随后可能被旧文档整份写回。
+普通模型写入带 expectRevision 时有明确冲突拒绝，参数缺省没有这个保护。普通撤销对快照版本不同时先比较后台任务节点，随后仍可把全部快照文本写回，普通人工改动可能被盖掉。后台任务自己的撤销更窄，只操作其创建的节点且检查后续编辑和连接。迁移检查会话策略、工作区目标及后台任务状态，满足条件才转原生路径。维护者应保留原件和媒体，冲突时保留不同文件并核对，迁移后记录活动路径。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[lib/index.js:3013-3032](https://github.com/fourzkw/dsh-drawai/blob/128f86e97b053e3f3784c9acb2735c73a7b65766/lib/index.js#L3013-L3032)
+**依据 1 · 源码核查**：[lib/index.js:4075-4088](https://github.com/fourzkw/dsh-drawai/blob/e672a7a780f97861696c1722768d30c09ea6e660/lib/index.js#L4075-L4088)
 
-会话策略及工作区的选择
-
-<details>
-<summary>查看原文（20行）</summary>
-
-```text
-  function policyFor(sessionId) {
-    try {
-      const session = sessionOf(sessionId)
-      return session === undefined ? ctx.sandboxPolicy.resolve() : ctx.sandboxPolicy.resolve({ session: session })
-    } catch (error) {
-      return undefined
-    }
-  }
-
-  function workspaceRootOf(sessionId) {
-    try {
-      const policy = policyFor(sessionId)
-      if (policy !== undefined && typeof policy.workspaceRoot === 'string' && policy.workspaceRoot.length > 0) {
-        return policy.workspaceRoot
-      }
-      const session = sessionOf(sessionId)
-      if (session === undefined) return undefined
-      const header = session.header
-      if (header === undefined || header === null) return undefined
-      return typeof header.cwd === 'string' && header.cwd.length > 0 ? header.cwd : undefined
-```
-
-</details>
-
-**依据 2 · 源码核查**：[lib/index.js:3057-3074](https://github.com/fourzkw/dsh-drawai/blob/128f86e97b053e3f3784c9acb2735c73a7b65766/lib/index.js#L3057-L3074)
-
-目标路径及旧路径重定向范围
+冲突检查在 expectRevision 给出时执行。
 
 <details>
-<summary>查看原文（18行）</summary>
+<summary>查看原文（14行）</summary>
 
 ```text
-  async function resolveTarget(path, sessionId) {
-    const root = workspaceRootOf(sessionId)
-    const target = root === undefined ? await ctx.fs.resolve(path) : await ctx.fs.resolve(path, { cwd: root })
-    // A retained legacy path continues to address its migrated document for tools
-    // and queued tasks, including after a host restart. Never adopt an unrelated sibling.
-    if (root !== undefined && typeof ctx.fs.stat === 'function' && /\.drawio$/i.test(String(path))) {
-      const native = await ctx.fs.resolve(nativeCanvasPath(path), { cwd: root })
-      const rootTarget = await ctx.fs.resolve(root)
-      if (ctx.fs.contains(rootTarget, target) && ctx.fs.contains(rootTarget, native) && await ctx.fs.stat(native)) {
-        let project
-        try { project = JSON.parse(await ctx.fs.readText(native)) } catch {}
-        if (project?.format === 'dsh-drawai' && project.migration?.sourcePath === absoluteHint(target, path)) {
-          if (await ctx.fs.stat(target) && contentHash(await ctx.fs.readText(target)) !== project.migration.sourceHash) throw new Error('旧画布已在迁移后更改，请处理两个版本')
-          return native
-        }
-      }
-    }
-    return target
-```
-
-</details>
-
-**依据 3 · 源码核查**：[lib/index.js:5212-5219](https://github.com/fourzkw/dsh-drawai/blob/128f86e97b053e3f3784c9acb2735c73a7b65766/lib/index.js#L5212-L5219)
-
-Web 读路由的显式工作区检查
-
-```text
-        if (!ctx.fs.contains(rootTarget, readTarget)) {
-          sendJson(res, 403, { ok: false, error: 'path escapes the workspace root: ' + absoluteHint(readTarget, rawPath) })
-          return
-        }
-      } catch (error) {
-        sendJson(res, 403, { ok: false, error: 'containment check failed: ' + messageOf(error) })
-        return
-      }
-```
-
-**依据 4 · 源码核查**：[lib/index.js:4011-4030](https://github.com/fourzkw/dsh-drawai/blob/128f86e97b053e3f3784c9acb2735c73a7b65766/lib/index.js#L4011-L4030)
-
-apply 本体的可选内容指纹检查
-
-<details>
-<summary>查看原文（20行）</summary>
-
-```text
-      const sessionId = sessionIdOf(exec)
-      assertCanvasPath(path)
-      const pageArg = Number.isFinite(Number(args.page)) ? Number(args.page) : focusedPageFor(sessionId)
-      const loaded = await loadDoc(path, sessionId, pageArg)
-      const doc = loaded.doc
-
       // 乐观锁：`revision` 是**文件内容指纹**（见 loadDoc），把它传给 expectRevision 就能保证
       // "我读到的那一版"和"我现在要改的那一版"是同一份。
       //
@@ -660,66 +486,70 @@ apply 本体的可选内容指纹检查
 
 </details>
 
-**依据 5 · 源码核查**：[lib/task-coordinator.js:6-24](https://github.com/fourzkw/dsh-drawai/blob/128f86e97b053e3f3784c9acb2735c73a7b65766/lib/task-coordinator.js#L6-L24)
+**依据 2 · 源码核查**：[lib/index.js:5011-5021](https://github.com/fourzkw/dsh-drawai/blob/e672a7a780f97861696c1722768d30c09ea6e660/lib/index.js#L5011-L5021)
 
-同进程内按路径串行
+后台任务撤销限于未修改未连接节点。
 
 <details>
-<summary>查看原文（19行）</summary>
+<summary>查看原文（11行）</summary>
 
 ```text
-export function createDocumentCoordinator() {
-  const tails = new Map(), local = new AsyncLocalStorage()
-  const keyOf = (path) => {
-    let key = resolve(path)
-    try { key = realpathSync(key) } catch {}
-    return process.platform === 'win32' ? key.toLowerCase() : key
-  }
-  return { keyOf, async run(path, action) {
-    const key = keyOf(path)
-    if (local.getStore() === key) return action()
-    const previous = tails.get(key) || Promise.resolve()
-    let release
-    const gate = new Promise((resolve) => { release = resolve })
-    const tail = previous.catch(() => {}).then(() => gate)
-    tails.set(key, tail)
-    await previous.catch(() => {})
-    try { return await local.run(key, action) }
-    finally { release(); if (tails.get(key) === tail) tails.delete(key) }
-  } }
+  async function undoDrawingTask(job) {
+    return documents.run(job.scope.drawioAbs, async () => {
+      const loaded = await loadTaskDocument(job)
+      const node = loaded.doc.nodes.find((item) => item.data?.drawaiTaskId === job.id)
+      if (!node) return
+      if (stableValue(node) !== stableValue(job.createdNode)) throw new Error('生成节点已被修改，请在画布中撤销或删除，避免丢失后续编辑')
+      if (loaded.doc.edges.some((edge) => edge.from === node.id || edge.to === node.id)) throw new Error('生成节点已连接新连线，请在画布中处理')
+      loaded.doc.nodes = loaded.doc.nodes.filter((item) => item.id !== node.id)
+      loaded.doc.drawOrder = (loaded.doc.drawOrder || []).filter((id) => id !== node.id)
+      await writeTaskDocument(job, loaded, null, [node.id])
+    })
 ```
 
 </details>
 
-**依据 6 · 源码核查**：[lib/index.js:4204-4217](https://github.com/fourzkw/dsh-drawai/blob/128f86e97b053e3f3784c9acb2735c73a7b65766/lib/index.js#L4204-L4217)
+**依据 3 · 源码核查**：[lib/index.js:5454-5479](https://github.com/fourzkw/dsh-drawai/blob/e672a7a780f97861696c1722768d30c09ea6e660/lib/index.js#L5454-L5479)
 
-快照先于文件写入
+迁移保护及活动路径变化。
 
 <details>
-<summary>查看原文（14行）</summary>
+<summary>查看原文（26行）</summary>
 
 ```text
-      const policy = policyFor(sessionId)
-      // 落盘前留一份"上一版"：AI 的改动**不在客户端的撤销历史里**（服务端推新版本时
-      // 客户端会清空本地历史，免得一次 Ctrl+Z 把 AI 的改动悄悄顶掉），
-      // 所以这边给一个一层的回退点，界面上对应「编辑 → 撤销 AI 改动」。
-      if (loaded.exists === true && typeof loaded.text === 'string') {
-        pushRevertSnapshot(snapshotKey(sessionId, loaded.absolute), { text: loaded.text, revision: doc.revision })
-      }
-      try {
-        if (policy === undefined) await ctx.fs.writeText(loaded.target, rendered.text)
-        else await ctx.fs.writeText(loaded.target, rendered.text, undefined, undefined, policy)
-      } catch (error) {
-        const scope = policy === undefined ? 'unresolved policy' : policy.mode + ' @ ' + String(policy.workspaceRoot)
-        throw new Error('write "' + loaded.absolute + '" failed: ' + messageOf(error) + ' [sandbox: ' + scope + ']')
-      }
+        let openPath = rawPath
+        let migratedTo
+        if (body.autoMigrate === true && policyFor(sessionId)?.mode !== 'read-only' && /\.drawio$/i.test(rawPath)) {
+          const sourceAbsolute = absoluteHint(readTarget, rawPath)
+          const destination = await resolveTarget(nativeCanvasPath(rawPath), sessionId)
+          const rootTarget = await ctx.fs.resolve(readRoot)
+          if (!ctx.fs.contains(rootTarget, destination)) throw new Error('迁移目标超出工作区')
+          const destinationAbsolute = absoluteHint(destination, nativeCanvasPath(rawPath))
+          const scope = { sessionId, workspaceRoot: readRoot, path: rawPath, drawioAbs: sourceAbsolute }
+          await documents.run(sourceAbsolute, () => documents.run(destinationAbsolute, async () => {
+            if (existsSync(sourceAbsolute)) {
+              if (!drawingTasks.canMigrateCanvas(scope, sourceAbsolute) || !videoExports.canMigrateCanvas(scope)) {
+                return
+              }
+            }
+            await migrateCanvasFile({ fs: ctx.fs, source: readTarget, destination,
+              sourcePath: sourceAbsolute, destinationPath: destinationAbsolute, policy: policyFor(sessionId) })
+            if (existsSync(sourceAbsolute)) {
+              drawingTasks.migrateCanvas(scope, sourceAbsolute, destinationAbsolute)
+              videoExports.migrateCanvas(scope, destinationAbsolute)
+            }
+            openPath = nativeCanvasPath(rawPath)
+            migratedTo = destinationAbsolute
+          }))
+        }
+        const loaded = await loadDoc(openPath, sessionId, body.page)
 ```
 
 </details>
 
-**依据 7 · 源码核查**：[lib/index.js:5425-5453](https://github.com/fourzkw/dsh-drawai/blob/128f86e97b053e3f3784c9acb2735c73a7b65766/lib/index.js#L5425-L5453)
+**依据 4 · 源码核查**：[lib/index.js:5653-5681](https://github.com/fourzkw/dsh-drawai/blob/e672a7a780f97861696c1722768d30c09ea6e660/lib/index.js#L5653-L5681)
 
-撤销的版本变化判断及整份写回
+快照整文本回写。
 
 <details>
 <summary>查看原文（29行）</summary>
@@ -760,27 +590,27 @@ export function createDocumentCoordinator() {
 
 #### 缺口
 
-- 跨进程竞争的具体窗口和不同 Host 策略的行为尚未运行。
-  **影响**：不能保证异步编辑无丢失，撤销后可能失去普通人工改动。
-  **进一步探讨**：在副本用外部编辑器改标签，分别核对带旧版本的 apply 和 UI 撤销结果。
+- 实际人工编辑碰撞窗口未运行
+  **影响**：可能丢普通后续改动
+  **进一步探讨**：用独立工作副本测过期版本及同一页冲突，保留两份文件
 
 <a id="research-q04"></a>
 
 <a id="detail-section-14"></a>
 
-### Q04 · 怎样小范围采用并恢复？
+### Q04 · 可选视频会不会在只改图时隐式准备重环境？
 
-**研究主题**：依赖、兼容与流程、效果与总成本、采用判断
+**研究主题**：依赖、兼容与流程、效果与总成本
 
 #### 完整回答
 
-Node 与相应 DSH 工具、文件、会话、沙箱和 Web 服务构成根接线。建议把验证限定到单一工作区副本。打开旧 `.drawio` 时 Web 可能迁移到同目录 `.drawai`，迁移校验源路径及指纹，源改动或目标冲突时停止。媒体可能先复制，之后才核对和写文档，两者应分别检查。显式记下文件路径、页码和指纹，发现冲突、绘图不可读或人工修改未纳入时暂停，从保留原稿恢复并用原编辑器继续。避免把插件撤销当成独立备份。
+当前根包启动画布仍依赖 Node、宿主接口和必要时的 Web 侧栏。视频相关入口另设环境检查，在所查分支以不允许下载的方式确认 FFmpeg 和运行时；缺件报错指向 motion_setup。status 检查状态，prepare 依序准备运行时及 FFmpeg 并传递中止信号。工具描述的约 260MB 和 110MB 是估计，缓存、实际流量、重试和取消后的残留仍需核对。视频 render 对任务有工程绑定并返回任务状态，样片成品仍可能需要显式应用至节点。只试流程画布就可把视频排除。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[package.json:53-78](https://github.com/fourzkw/dsh-drawai/blob/128f86e97b053e3f3784c9acb2735c73a7b65766/package.json#L53-L78)
+**依据 1 · 源码核查**：[package.json:61-86](https://github.com/fourzkw/dsh-drawai/blob/e672a7a780f97861696c1722768d30c09ea6e660/package.json#L61-L86)
 
-Node 及宿主范围
+基础版本、依赖及客户接线。
 
 <details>
 <summary>查看原文（26行）</summary>
@@ -816,193 +646,260 @@ Node 及宿主范围
 
 </details>
 
-**依据 2 · 源码核查**：[lib/index.js:2457-2459](https://github.com/fourzkw/dsh-drawai/blob/128f86e97b053e3f3784c9acb2735c73a7b65766/lib/index.js#L2457-L2459)
+**依据 2 · 源码核查**：[lib/index.js:7228-7249](https://github.com/fourzkw/dsh-drawai/blob/e672a7a780f97861696c1722768d30c09ea6e660/lib/index.js#L7228-L7249)
 
-Host 注入的服务
-
-```text
-export const name = 'drawai'
-export const inject = ['tools', 'fs', 'sessions', 'sandboxPolicy', 'webServer']
-
-```
-
-**依据 3 · 源码核查**：[lib/index.js:5226-5252](https://github.com/fourzkw/dsh-drawai/blob/128f86e97b053e3f3784c9acb2735c73a7b65766/lib/index.js#L5226-L5252)
-
-Web 打开的迁移触发、阻塞及目标
+视频可用性检查不下载。
 
 <details>
-<summary>查看原文（27行）</summary>
+<summary>查看原文（22行）</summary>
 
 ```text
-        let openPath = rawPath
-        let migratedTo
-        if (body.autoMigrate === true && policyFor(sessionId)?.mode !== 'read-only' && /\.drawio$/i.test(rawPath)) {
-          const sourceAbsolute = absoluteHint(readTarget, rawPath)
-          const destination = await resolveTarget(nativeCanvasPath(rawPath), sessionId)
-          const rootTarget = await ctx.fs.resolve(readRoot)
-          if (!ctx.fs.contains(rootTarget, destination)) throw new Error('迁移目标超出工作区')
-          const destinationAbsolute = absoluteHint(destination, nativeCanvasPath(rawPath))
-          const scope = { sessionId, workspaceRoot: readRoot, path: rawPath, drawioAbs: sourceAbsolute }
-          await documents.run(sourceAbsolute, () => documents.run(destinationAbsolute, async () => {
-            if (existsSync(sourceAbsolute)) {
-              if (!drawingTasks.canMigrateCanvas(scope, sourceAbsolute) || !videoExports.canMigrateCanvas(scope)) {
-                return
-              }
-            }
-            await migrateCanvasFile({ fs: ctx.fs, source: readTarget, destination,
-              sourcePath: sourceAbsolute, destinationPath: destinationAbsolute, policy: policyFor(sessionId) })
-            if (existsSync(sourceAbsolute)) {
-              drawingTasks.migrateCanvas(scope, sourceAbsolute, destinationAbsolute)
-              videoExports.migrateCanvas(scope, destinationAbsolute)
-            }
-            openPath = nativeCanvasPath(rawPath)
-            migratedTo = destinationAbsolute
-          }))
-        }
-        const loaded = await loadDoc(openPath, sessionId, body.page)
-        if (body.autoMigrate && /\.drawio$/i.test(openPath)) loaded.notes.push('本次因只读模式或后台任务继续使用旧格式；任务结束后重新打开可迁移')
+  // 以前第一次 motion_preview 会在拼图时**静默下载** 110MB FFmpeg（motion_render 更早还要装 259MB 运行时），
+  // 而下载发生在一次工具调用的 await 里：没有进度、宿主不能中止、慢网络下能卡几十分钟。
+  // 现在安装归 motion_setup 显式执行，其它工具在环境没就绪时立刻给出可操作提示。
+  async function assertMotionEnvironment(exec, options = {}) {
+    const need = options.need || ['runtime', 'ffmpeg']
+    const problems = []
+    if (need.includes('runtime')) {
+      const runtime = videoRuntimeState()
+      if (!runtime.ready) problems.push('视频运行时未安装（' + runtime.directory + '）')
+    }
+    if (need.includes('ffmpeg')) {
+      try {
+        await ensureFfmpeg({ allowDownload: false, signal: exec?.signal })
+      } catch (error) {
+        exec?.signal?.throwIfAborted()
+        const detail = String(error?.message || '').split('\n')[0].slice(0, 160)
+        problems.push('FFmpeg 不可用' + (detail ? '（' + detail + '）' : ''))
+      }
+    }
+    if (problems.length === 0) return
+    throw new Error('视频环境未就绪：' + problems.join('；')
+      + '。请先调用 motion_setup（action: "prepare"）准备环境（首次约需下载 260MB 视频运行时与 110MB FFmpeg，可随时取消），完成后再重试当前操作。')
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[lib/canvas-format.js:90-104](https://github.com/fourzkw/dsh-drawai/blob/128f86e97b053e3f3784c9acb2735c73a7b65766/lib/canvas-format.js#L90-L104)
+**依据 3 · 源码核查**：[lib/index.js:7253-7300](https://github.com/fourzkw/dsh-drawai/blob/e672a7a780f97861696c1722768d30c09ea6e660/lib/index.js#L7253-L7300)
 
-媒体后续校验与文档提交的先后
+status 和 prepare 分流与下载提示。
+
+<details>
+<summary>查看原文（48行）</summary>
+
+```text
+  ctx.effect(() => registerHostTool(defineTool({
+    name: 'motion_setup',
+    description: '检查或准备视频环境（独立的 Remotion 运行时 + FFmpeg），**不渲染、不改工程**。status 只读：报两件组件是否就绪、装在哪、缺什么；prepare 联网补齐缺失部分（首次约 260MB 运行时 + 110MB FFmpeg），返回每一步进度与最终版本，可随时取消。motion_preview / motion_render / motion_qa / motion_export 在环境未就绪时会直接拒绝并提示先跑这里——不再在工具调用里静默下载大文件（issue #57）。',
+    parameters: { action: { type: 'string', enum: ['status', 'prepare'], required: true } },
+    output: { schema: { type: 'object', additionalProperties: false, properties: { summary: { type: 'string', required: true }, details: { type: 'string', required: true } } },
+      render: (_args, value) => [{ type: 'text', text: value.summary + '\n' + value.details }] },
+    async execute(args, exec) {
+      const action = args.action === 'prepare' ? 'prepare' : 'status'
+      const runtime = videoRuntimeState()
+      if (action === 'status') {
+        let ffmpegError = null
+        try {
+          await ensureFfmpeg({ allowDownload: false, signal: exec.signal })
+        } catch (error) {
+          exec.signal?.throwIfAborted()
+          ffmpegError = String(error?.message || '').split('\n')[0].slice(0, 200)
+        }
+        const state = ffmpegState()
+        const ffmpeg = state.status === 'ready'
+          ? { ready: true, path: state.path, source: state.source, version: state.version }
+          : { ready: false, error: ffmpegError || state.error || '未找到可用的 FFmpeg' }
+        const ready = runtime.ready && ffmpeg.ready
+        return { summary: ready ? '视频环境已就绪' : '视频环境未就绪',
+          details: JSON.stringify({
+            ready,
+            runtime: { ready: runtime.ready, directory: runtime.directory },
+            ffmpeg,
+            cache: { runtime: videoRuntimeDirectory(), ffmpeg: ffmpegCacheDirectory() },
+            next: ready ? undefined : '调用 motion_setup {action:"prepare"} 准备缺失组件；本机已有 FFmpeg 时优先用 DRAWAI_FFMPEG_PATH 指定（需 5.1+），离线安装运行时可用 DRAWAI_RUNTIME_REGISTRY 设置镜像',
+          }) }
+      }
+      const started = Date.now()
+      const steps = []
+      // 进度只留最近 50 条，同时写 stderr：宿主拿不到工具内进度，日志至少能用于事后排查。
+      const onProgress = (event) => {
+        const message = typeof event?.message === 'string' ? event.message : ''
+        if (!message || steps[steps.length - 1] === message) return
+        steps.push(message)
+        if (steps.length > 50) steps.splice(0, steps.length - 50)
+        console.error('[drawai] ' + message)
+      }
+      const directory = await ensureVideoRuntime({ signal: exec.signal, onProgress })
+      const binary = await ensureFfmpeg({ signal: exec.signal, onProgress })
+      const state = ffmpegState()
+      const seconds = Math.round((Date.now() - started) / 1000)
+      return { summary: '视频环境已就绪（用时 ' + seconds + ' 秒）',
+        details: JSON.stringify({ runtime: { ready: true, directory },
+          ffmpeg: { ready: true, path: binary, source: state.source, version: state.version }, steps }) }
+```
+
+</details>
+
+**依据 4 · 源码核查**：[lib/index.js:7381-7395](https://github.com/fourzkw/dsh-drawai/blob/e672a7a780f97861696c1722768d30c09ea6e660/lib/index.js#L7381-L7395)
+
+任务绑定、状态和取消。
 
 <details>
 <summary>查看原文（15行）</summary>
 
 ```text
-/** Runs through the host filesystem service, preserving its workspace/policy checks. */
-export async function migrateCanvasFile({ fs, source, destination, sourcePath, destinationPath, policy }) {
-  const original = await fs.readText(source)
-  if (await fs.stat(destination)) {
-    const existing = await fs.readText(destination)
-    const project = decode(existing)
-    if (project.migration?.sourcePath !== sourcePath || project.migration.sourceHash !== contentHash(original)) throw new Error('迁移目标已存在或旧画布已更改；请先处理两个版本')
-    return { text: existing, reused: true }
-  }
-  const text = migrateMxfile(original, sourcePath)
-  if (destinationPath) copyMigrationMedia(sourcePath, destinationPath, contentHash(original))
-  if (await fs.readText(source) !== original) throw new Error('迁移期间源画布已更改，请重新打开')
-  if (await fs.stat(destination)) throw new Error('迁移目标已存在')
-  await fs.writeText(destination, text, undefined, undefined, policy)
-  return { text, reused: false }
-```
-
-</details>
-
-**依据 5 · 作者声明**：[docs/native-canvas.md:17-28](https://github.com/fourzkw/dsh-drawai/blob/128f86e97b053e3f3784c9acb2735c73a7b65766/docs/native-canvas.md#L17-L28)
-
-作者的迁移和往返边界
-
-<details>
-<summary>查看原文（12行）</summary>
-
-```text
-原 `.drawio` 和原媒体目录保留。完整原 XML 存放在原生文件的 `compat.drawio` 字段中，包括未识别的单元、包装属性和页面设置；这些内容保留不代表渲染器新增了对它们的支持。兼容导出把已编辑的页面应用到原 XML 模板，继续保留未知内容。
-
-再次打开原路径时，根据来源路径与源指纹复用已迁移文档。已有的同名非迁移文档不会被覆盖；源文件迁移后被外部编辑时，报告冲突，由用户处理两个版本。AI 工具遇到已迁移的旧路径时也会解析到新文件。
-
-运行中、排队中或等待交付的绘制任务，以及进行中的视频导出，会推迟迁移，当前仍打开旧画布。任务结束后关闭并重新打开画布即可迁移。已加载的历史绘制/导出记录随后更新到新路径。迁移不在用户正在编辑时通过轮询触发。
-
-媒体先在同目录临时目录完成复制，再重命名发布；拒绝媒体目录中的符号链接和不属于本次迁移的已有目标。复制或提交失败可能留下临时目录或带来源标记的媒体副本，重试不会覆盖原稿。文档与媒体属于两个文件系统对象，本阶段不提供跨进程的多文件原子事务。
-
-## 兼容与验证
-
-- `.drawai` 和 `.drawio` 都可以打开、保存和作为工具操作目标；不填扩展名默认 `.drawai`。
-- “另存为”保留来源文档的多页结构；指定 `.drawio` 可导出已有绘图内容。创作扩展 JSON 字段不属于 drawio 格式，不能通过 drawio 往返保留。
+      let dir = projectDirOf(node, scope)
+      if (args.action === 'status') {
+        const job = motionJobs.get(args.jobId)
+        if (!job || job.dir !== dir) throw new Error('找不到当前工程的任务 ' + args.jobId)
+        const mix = job.mix ? describeMix(job.mix) : (job.mixError ? '响度归一失败：' + job.mixError : '')
+        const next = job.kind === 'pilot' && job.status === 'done'
+          ? '样片文件不会自动显示在画布：在当前画布页创建或复用独立「样片」视频节点，记下其 ID，然后调用 motion_render {action:"apply",nodeId:"样片节点 ID",jobId:"' + job.id + '",source:"pilot"}；核对结果并告知用户。'
+          : undefined
+        return { summary: '渲染任务：' + job.status + (job.message ? ' · ' + job.message : '') + (mix ? ' · ' + mix : '') + (job.browser?.version ? ' · 浏览器 ' + job.browser.version : ''), details: JSON.stringify({ ...job, ...(next ? { next } : {}) }) }
+      }
+      if (args.action === 'cancel') {
+        if (policyFor(scope.sessionId)?.mode === 'read-only') throw new Error('当前会话为只读')
+        const job = motionJobs.get(args.jobId)
+        if (!job || job.dir !== dir) throw new Error('找不到当前工程的任务 ' + args.jobId)
+        motionJobs.cancel(args.jobId); return { summary: '已请求取消', details: JSON.stringify({ jobId: args.jobId }) }
 ```
 
 </details>
 
 #### 缺口
 
-- 缺人工审核、格式迁移与恢复的人时。
-  **影响**：多人编辑和使用复杂媒体时维护成本难以判断。
-  **进一步探讨**：记录首次导入、普通改图以及冲突后恢复到独立原稿所需的时间。
+- 真实耗时与取消清理未知
+  **影响**：选择视频会增加空间和维护
+  **进一步探讨**：在隔离环境只读核查依赖状态，再决定是否准备
 
 <a id="research-q05"></a>
 
 <a id="detail-section-15"></a>
 
-### Q05 · 往返导入与修改能否保留人工编辑？
+### Q05 · 宿主直接导出能否替代打开画布导出？
 
-**研究主题**：新假设与验证
+**研究主题**：采用判断、贡献与相对优势、缺陷与关键质疑、新假设与验证
 
 #### 完整回答
 
-准备两页样图，保留原稿哈希，安排一项 AI 改标签和一项外部人工改位置。先用旧指纹尝试 apply，预期按错误处理；重新读后改标签，再外部改一个普通标签并尝试撤销，观察是否丢失改动。最后导出 `.drawio` 回原工具，比较未触碰页、节点、边和版面。只要预定义的人工修改丢失或未知样式不可接受，便不能支持无监督往返编辑。
+新版 diagram_export 可以读取已落盘的指定页构建 SVG 或栅格化成 PNG，需可写会话。它拦画布后缀，使用宿主文件句柄核对工作区目标，写入文件后返回尺寸、字节、近似样式及部分告警。旧 diagram_apply 的 export 操作仍另有画布回执：执行依赖客户端，pending 不能视作文件存在。新路径适合简明评审图，在字体、复杂节点或外链媒体敏感时应保留原文件并逐处比对。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[lib/index.js:4023-4030](https://github.com/fourzkw/dsh-drawai/blob/128f86e97b053e3f3784c9acb2735c73a7b65766/lib/index.js#L4023-L4030)
+**依据 1 · 源码核查**：[lib/index.js:3820-3824](https://github.com/fourzkw/dsh-drawai/blob/e672a7a780f97861696c1722768d30c09ea6e660/lib/index.js#L3820-L3824)
 
-旧指纹的触发条件
+客户端 export 操作的回执语义。
 
 ```text
-      const expect = typeof args.expectRevision === 'string' && args.expectRevision.length > 0 ? args.expectRevision : undefined
-      if (expect !== undefined && expect !== doc.revision) {
-        throw new Error(
-          'revision conflict：你给的是 ' + expect + '，"' + loaded.absolute + '" 现在是 ' +
-            (loaded.exists === true ? doc.revision : '(文件不存在)') +
-            ' —— 别覆盖别人的改动。重新 diagram_read 一次，拿新的 revision 再改。',
-        )
-      }
+      '**顺序**用 order（front 到最上面 / back / up / down，与画布右键同一套；它改的是文件里单元的先后）。' +
+      '**再复制一份**用 duplicate（新 id + 整体平移两格，折点/端点约束/标签位置都带过去；默认连"两端都在复制范围内的边"一起复制）。' +
+      '**图层**用 addLayer/setLayer/setLayerProps（加层、把单元移到别的层、改名/显示/隐藏/锁定；隐藏≠删除）。' +
+      '**导出**用 export：format:"svg" 会让画布渲染一张 SVG 落在 .drawio 旁边、format:"png" 是浏览器下载；' +
+      '这一步由画布执行，返回值里的 export.status 是 pending/done/downloaded/failed（pending = 画布还没刷新）。' +
 ```
 
-**依据 2 · 源码核查**：[lib/index.js:5432-5445](https://github.com/fourzkw/dsh-drawai/blob/128f86e97b053e3f3784c9acb2735c73a7b65766/lib/index.js#L5432-L5445)
+**依据 2 · 源码核查**：[lib/index.js:4400-4437](https://github.com/fourzkw/dsh-drawai/blob/e672a7a780f97861696c1722768d30c09ea6e660/lib/index.js#L4400-L4437)
 
-撤销可能回写旧快照
+宿主渲染、权限和目标校验。
 
 <details>
-<summary>查看原文（14行）</summary>
+<summary>查看原文（38行）</summary>
 
 ```text
-      if (contentHash(revertCurrent) !== snapshot.revision) {
-        const taskNodes = (text) => {
-          const first = parseMxfile(text), nodes = []
-          for (let page = 0; page < first.pageCount; page++) nodes.push(...parseMxfile(text, { page }).doc.nodes.filter((node) => node.data?.drawaiTaskId))
-          return nodes
-        }
-        if (stableValue(taskNodes(revertCurrent)) !== stableValue(taskNodes(snapshot.text))) {
-          sendJson(res, 409, { ok: false, error: 'AI 改动后已有后台生成或编辑的结果，请先在任务队列中撤销生成，避免整页回退丢失结果' }); return
-        }
+      const sessionId = sessionIdOf(exec)
+      const path =
+        typeof args.path === 'string' && args.path.trim().length > 0 ? args.path : focusedPathFor(sessionId)
+      if (!path) throw new Error('未指定画布路径且当前会话没有聚焦画布，请传入 path 或先打开目标画布')
+      assertCanvasPath(path)
+      // 导出会往工作区写文件：只读会话里不放行（与其它会写盘的工具同一道闸）。
+      if (policyFor(sessionId)?.mode === 'read-only') throw new Error('当前会话为只读，不能导出文件')
+      const pageArg = Number.isFinite(Number(args.page)) ? Number(args.page) : focusedPageFor(sessionId)
+      const loaded = await loadDoc(path, sessionId, pageArg)
+      if (!loaded.exists) throw new Error('画布不存在：' + loaded.absolute)
+      const format = String(args.format || 'svg').toLowerCase() === 'png' ? 'png' : 'svg'
+
+      const built = buildExportSvg(loaded.doc, {
+        theme: args.theme,
+        background: args.background,
+        padding: args.padding,
+      })
+      if (built.stats.nodes === 0 && built.stats.edges === 0) {
+        throw new Error('画布是空的（0 个节点、0 条连线），没有可导出的内容')
       }
-      const policy = policyFor(sessionId)
-      try {
-        if (policy === undefined) await ctx.fs.writeText(revertTarget, snapshot.text)
-        else await ctx.fs.writeText(revertTarget, snapshot.text, undefined, undefined, policy)
+
+      // 输出位置：缺省落在画布旁边、同名换扩展名 —— 用户找得到，也不污染工作区根目录。
+      const dir = dirnamePath(loaded.absolute)
+      const base = basenamePath(loaded.absolute).replace(/\.(drawio|drawai)$/i, '')
+      const outArg = typeof args.out === 'string' && args.out.trim().length > 0 ? args.out.trim() : ''
+      const target =
+        outArg.length === 0 ? joinPath(dir, base + '.' + format) : isAbsolute(outArg) ? outArg : resolvePath(dir, outArg)
+      // 导出写的是成品图：out 指到画布文件上等于把图覆盖掉（svg 覆盖 .drawio 之后画布就打不开了）。
+      if (/\.(drawio|drawai)$/i.test(target)) {
+        throw new Error('导出不能覆盖画布文件：' + target + '；out 请用 .svg / .png 结尾')
+      }
+      // contains()/processPath() 吃的是**目标句柄**，不是路径串：传裸字符串时 processPath
+      // 会退化成字面量 "undefined"，relative() 于是永远判成越界 —— 任何路径都导不出去（issue #40）。
+      // 所以闸门用句柄，下面 relativePath() 要的字符串单独从 rootTarget 取。
+      const rootTarget = await ctx.fs.resolve(workspaceRootOf(sessionId))
+      const root = ctx.fs.processPath(rootTarget)
+      const outTarget = await ctx.fs.resolve(target)
+      if (!ctx.fs.contains(rootTarget, outTarget)) throw new Error('导出路径超出工作区：' + target)
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[lib/canvas-format.js:71-80](https://github.com/fourzkw/dsh-drawai/blob/128f86e97b053e3f3784c9acb2735c73a7b65766/lib/canvas-format.js#L71-L80)
+**依据 3 · 源码核查**：[lib/index.js:4438-4472](https://github.com/fourzkw/dsh-drawai/blob/e672a7a780f97861696c1722768d30c09ea6e660/lib/index.js#L4438-L4472)
 
-兼容导出使用 XML 模板或单页构造
+写盘和近似保真回执。
 
 <details>
-<summary>查看原文（10行）</summary>
+<summary>查看原文（35行）</summary>
 
 ```text
-export function exportCanvasToMxfile(text) {
-  if (!nativeText(text)) return text
-  const project = decode(text)
-  if (!project.compat?.drawio) {
-    if (project.pages.length !== 1) throw new Error('缺少多页 drawio 兼容模板')
-    return buildMxfile(project.pages[0].doc, { name: project.pages[0].name }).text
-  }
-  let xml = project.compat.drawio
-  for (let page = 0; page < project.pages.length; page++) xml = applyDocToMxfile(xml, project.pages[page].doc, { page }).text
-  return xml
+      await mkdir(dirnamePath(target), { recursive: true })
+
+      let width = built.width
+      let height = built.height
+      let bytes = 0
+      if (format === 'svg') {
+        await writeFile(target, built.svg, 'utf8')
+        bytes = Buffer.byteLength(built.svg, 'utf8')
+      } else {
+        const raster = await rasterizeSvgToPng(built.svg, { scale: args.scale })
+        await writeFile(target, raster.png)
+        width = raster.width
+        height = raster.height
+        bytes = raster.png.length
+      }
+
+      const rel = relativePath(root, target)
+      const warnings = built.warnings.slice(0, 20)
+      const warningCount = built.warnings.length
+      return {
+        summary:
+          '已导出 ' + format.toUpperCase() + '：' + rel + '（' + Math.round(width) + '×' + Math.round(height) + '）' +
+          (warningCount > 0
+            ? '，' + warningCount + ' 条降级提示见 details' + (warningCount > warnings.length ? '（只列前 ' + warnings.length + ' 条）' : '')
+            : ''),
+        details: JSON.stringify({
+          path: rel,
+          absolute: target,
+          format: format,
+          width: Math.round(width),
+          height: Math.round(height),
+          bytes: bytes,
+          fidelity: 'approximate',
+          nodes: built.stats.nodes,
+          edges: built.stats.edges,
 ```
 
 </details>
 
 #### 缺口
 
-- 尚无带外部编辑和复杂原格式的对照。
-  **影响**：可编辑性机制存在，往返保持与恢复效果仍无实测。
-  **进一步探讨**：固定两页小图和一个不涉后台任务的人工标签，先比较撤销前后的文件差异。
+- 复杂图像输出未对照
+  **影响**：可能失真且回执不能替代人工查看
+  **进一步探讨**：同页比对标签、连线、字体和自定义节点
 
 [返回分类](../../views/categories/CONTENT-CREATION.md) · [返回首页](../../../README.md)

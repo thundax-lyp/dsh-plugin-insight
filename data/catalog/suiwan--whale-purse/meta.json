@@ -1,0 +1,44 @@
+{
+    "repository": "Suiwan/whale-purse",
+    "repository_id": 1334374335,
+    "captured_at": "2026-12-02T02:09:25.610Z",
+    "window_start": "2026-11-02T02:09:25.610Z",
+    "stars": 30,
+    "pushed_at": "2026-10-08T09:54:49Z",
+    "issues": {
+        "open": 1,
+        "closed": 1,
+        "created_30d": 0,
+        "closed_30d": null,
+        "updated_30d": null
+    },
+    "errors": [
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3ASuiwan%2Fwhale-purse%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-02T02%3A09%3A25.610Z..2026-12-02T02%3A09%3A25.610Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID CF86:5459A:739B53:7A24E0:6B0F7ED7 and timestamp 2026-12-02 02:13:45 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3ASuiwan%2Fwhale-purse%20is%3Aissue%20updated%3A2026-11-02T02%3A09%3A25.610Z..2026-12-02T02%3A09%3A25.610Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID D00C:21E0F3:70B639:77447A:6B0F7EDA and timestamp 2026-12-02 02:13:46 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
+    "archived": false,
+    "npm": {
+        "package_name": "whale-purse",
+        "captured_at": "2026-12-02T02:09:25.610Z",
+        "window_start": "2026-11-02",
+        "window_end": "2026-12-01",
+        "downloads_30d": null,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-02:2026-12-01/whale-purse",
+        "error": "HTTP 404",
+        "publication": {
+            "first_published_at": null,
+            "captured_at": "2026-12-02T02:09:25.610Z",
+            "source_url": "https://registry.npmjs.org/whale-purse",
+            "error": "HTTP 404",
+            "latest_version": null,
+            "latest_published_at": null,
+            "latest_error": "HTTP 404"
+        }
+    }
+}

@@ -1,18 +1,18 @@
-# DSH Codex Effort Slider
+# Codex Effort Slider
 
 [返回分类](../../views/categories/PERSONAL-PRODUCTIVITY.md) · [返回首页](../../../README.md)
 
-源码版本：[fd1b78a](https://github.com/Microqian2th/dsh-codex-effort-slider/tree/fd1b78a73322c9686301e4ba9da0db85d60559ae)
+源码版本：[d74208b](https://github.com/Microqian2th/dsh-codex-effort-slider/tree/d74208b55619c5a34fe31297c276732eef3a47a9)
 
 <!-- BEGIN META -->
-[![GitHub ★ 260](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=260&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Microqian2th/dsh-codex-effort-slider) [![npm 30d 9,207](https://img.shields.io/static/v1?label=npm+30d&message=9%2C207&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-codex-effort-slider) [![最新发布 2026-10-29](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-10-29&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-codex-effort-slider)
+[![GitHub ★ 291](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=291&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Microqian2th/dsh-codex-effort-slider) [![npm 30d 12,238](https://img.shields.io/static/v1?label=npm+30d&message=12%2C238&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-codex-effort-slider) [![最新发布 2026-11-19](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-19&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-codex-effort-slider)
 <!-- END META -->
 
-> **功能**：在 DeepSeek Harness 模型菜单中以 Codex 风格滑条选择推理等级，并提供动画与显示设置。
+> **功能**：在 DSH 输入区增加推理档位滑条，颜色反馈可随拖动改变。
 
-> **亮点**：[Q01](#research-q01) 与 [Q02](#research-q02) 为既有目录等级提供拖动入口，并通过宿主选择 API 发送档位。
+> **亮点**：滑条允许连续拖动到离散等级，拖动反馈与提交可分别观察，见 [Q01](#research-q01)。
 
-> **主要限制**：[Q03](#research-q03) 排队只保存档位 ID，发送才读取当前模型，切模型时可能把旧选择提交给新模型。宿主会如何处理这类请求仍须核查。
+> **主要限制**：队列只存档位 ID。切模型前后的确认与状态不能只看颜色，见 [Q02](#research-q02)、[Q03](#research-q03)。
 
 **本文目录**
 
@@ -26,11 +26,10 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 滑条改变哪项操作？](#detail-section-11)
-  - [Q02 · 拖动如何提交到宿主？](#detail-section-12)
-  - [Q03 · 模型或会话切换时，排队与乐观状态会如何处理？](#detail-section-13)
-  - [Q04 · 怎样判断是否值得保留？](#detail-section-14)
-  - [Q05 · 显示确认状态能否降低误选？](#detail-section-15)
+  - [Q01 · 滑条给常切档使用者增加什么？](#detail-section-11)
+  - [Q02 · 拖动何时写宿主？](#detail-section-12)
+  - [Q03 · 切换模型或会话时怎么确认？](#detail-section-13)
+  - [Q04 · 什么条件下值得留用？](#detail-section-14)
 
 <a id="detail-section-1"></a>
 
@@ -40,9 +39,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：经常比较模型推理档位的 DSH 用户，可用拖动和颜色反馈选择现有等级。
+> **用途**：连续试用同一模型的几个档位。
 
-直接使用官方模型菜单选择推理等级。
+用默认模型菜单直接选择档位。
 
 <a id="detail-section-3"></a>
 
@@ -50,62 +49,61 @@
 
 #### 能力
 
-| 能力 | 主要用途 | 使用条件与边界 |
-| --- | --- | --- |
-| 档位滑条 | 拖动或键盘选择现有推理等级 | 依赖目录与 DOM 结构，回读实际状态 |
-| 显示设置 | 调整动画和刻度外观 | 视觉偏好与性能需自行核对 |
+| 能力 | 主要用途 | 使用条件与边界 | 
+ | --- | --- | --- | 
+ | 滑条 | 选择已有档位 | 不增加模型能力 |
 
 #### 启动与依赖
 
-| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
-| --- | --- | --- | --- |
-| 兼容 DSH web 与模型目录 | 必需 | 读取和选择等级 | 目录缺失时停止使用 |
-| Node ≥22 | 按包声明必需 | 宿主加载 | 先核对运行环境 |
+| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 | 
+ | --- | --- | --- | --- | 
+ | DSH Web 槽和模型目录 | 必需 | 呈现并写档位 | 回官方菜单 | 
+ | Node 22+ | 基础 | 宿主加载 | 版本不兼容 | 
 
 #### 启动步骤
 
-| 步骤 | 执行者与动作 | 成功判据或失败处理 |
-| --- | --- | --- |
-| 准备 | 用户隔离配置并记录官方等级 | 原菜单可用 |
-| 选择 | 用户拖动或键盘切档 | 官方目录回读一致 |
-| 退出 | 用户停用插件恢复原菜单 | 核查最终等级和输入状态 |
+ | 步骤 | 执行者与动作 | 成功判据或失败处理 | 
+ | --- | --- | --- | 
+ | 准备 | 选择可回滚的模型会话 | 记录初始档位 | 
+ | 核对 | 拖动并读回官方菜单 | 最终档位一致 | 
+ | 退出 | 恢复原菜单与初始值 | 不依赖颜色 |
 
 #### 成本
 
-| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
-| --- | --- | --- | --- |
-| 首次 | 客户端资源 | 安装并核对目录 | 耗时未知 |
-| 持续 | 动画与宿主选择请求 | 兼容与误选复核 | 模型费用随实际档位变化 |
-| 失败 | 原菜单仍需保留 | 停用后回读等级 | 在途请求结果待核对 |
+| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 | 
+ | --- | --- | --- | --- | 
+ | 首次 | 测试 profile | 核对加载 | 耗时未知 | 
+ | 持续 | 浏览器动画 | 确认选择和兼容 | 帧耗未测 | 
+ | 退出 | 默认控件 | 复核宿主档位 | 在途写不等同回滚 | 
 
 #### 效果
 
-| 效果项 | 当前证据支持 | 尚不能确定 |
-| --- | --- | --- |
-| 选档入口 | 读取实际目录并提交 | 交互准确性与节时 |
-| 错误反馈 | 显式失败清理乐观状态 | 全部竞态下的最终显示 |
+ | 效果项 | 当前证据支持 | 尚不能确定 | 
+ | --- | --- | --- | 
+ | 档位调整 | 离散等级映射与提交 | 误选率 | 
+ | 提示 | 颜色和乐观回执 | 宿主实际确认 |
 
-> **思考**：[Q03](#research-q03) 排队只保存档位 ID，发送才读取当前模型，切模型时可能把旧选择提交给新模型。宿主会如何处理这类请求仍须核查。
+> **思考**：队列只存档位 ID。切模型前后的确认与状态不能只看颜色，见 [Q02](#research-q02)、[Q03](#research-q03)。
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q01](#research-q01) 与 [Q02](#research-q02) 为既有目录等级提供拖动入口，并通过宿主选择 API 发送档位。
+> **亮点**：滑条允许连续拖动到离散等级，拖动反馈与提交可分别观察，见 [Q01](#research-q01)。
 
-[Q02](#research-q02) 请求合并能减少拖动期间的发送。[Q03](#research-q03) 目录访问器有会话生命周期，但排队值缺少发送目标身份。
+宿主目录是实际模型选项的权威，回滚显示由客户端管理。
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-[Q03](#research-q03) 排队只保存档位 ID，发送才读取当前模型，切模型时可能把旧选择提交给新模型。宿主会如何处理这类请求仍须核查。
+队列只存档位 ID。切模型前后的确认与状态不能只看颜色，见 [Q02](#research-q02)、[Q03](#research-q03)。
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-[Q04](#research-q04) 一次只在同一会话和模型试选，等官方菜单读回后再切换。出现实际等级错配时停用插件并恢复原菜单。
+在独立 profile 拖动一次，复核宿主实际值，失效就恢复官方控件，见 [Q04](#research-q04)。
 
 <a id="detail-section-7"></a>
 
@@ -113,18 +111,18 @@
 
 **核查状态**：已检查源码。
 
-固定源码支持目录读取、选择提交与显式失败恢复。实际交互和竞态表现尚未验证。
+固定源码支持宿主挂载、客户端与目录接线，未执行。
 
-- 已检查：作者 README、包清单、源码路径 lib/client.js、lib/index.js、README.md、package.json 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 lib/client.js、lib/index.js、package.json 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：检查目录、会话插槽、提交队列和错误分支，未运行动画、宿主或目标测试。
-- 下一步：隔离宿主中阻塞 select，随后排队并交错切换模型、会话和卸载，核对实际发送模型、档位以及最终目录和界面。
+- 边界：固定根、Web 挂载、提交和状态边界。
+- 下一步：对照同任务误选、延迟及退场，不运行目标源码。
 
 **分析版本**
 
 - **仓库**：[Microqian2th/dsh-codex-effort-slider](https://github.com/Microqian2th/dsh-codex-effort-slider)
-- **版本号**：1.1.5（[固定提交 fd1b78a](https://github.com/Microqian2th/dsh-codex-effort-slider/tree/fd1b78a73322c9686301e4ba9da0db85d60559ae)）
-- **版本日期**：2026-11-11（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：1.1.9（[固定提交 d74208b](https://github.com/Microqian2th/dsh-codex-effort-slider/tree/d74208b55619c5a34fe31297c276732eef3a47a9)）
+- **版本日期**：2026-11-19（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -132,9 +130,9 @@
 
 <a id="innovation"></a>
 
-[Q05](#research-q05) 可分开展示拖动目标和宿主已确认等级，测试延迟下的误判是否减少。
+在多档支持量的模型上比较鼠标和键盘效率与误选，见 [Q04](#research-q04)。
 
-隔离宿主中阻塞 select，随后排队并交错切换模型、会话和卸载，核对实际发送模型、档位以及最终目录和界面。
+对照同任务误选、延迟及退场，不运行目标源码。
 
 <a id="detail-section-9"></a>
 
@@ -147,239 +145,159 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .js | source | 2 | 2832 | 1937 | 786 | — |
+| .js | source | 2 | 2996 | 2040 | 854 | — |
 | .mjs | source | 1 | 553 | 452 | 73 | — |
-| .md | source | 1 | 333 | — | — | 5378 |
-| .mjs | test | 2 | 2518 | 2024 | 312 | — |
+| .md | source | 1 | 333 | — | — | 5408 |
+| .mjs | test | 2 | 2526 | 2027 | 317 | — |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 3](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=3&color=737b86&logo=github)](https://github.com/Microqian2th/dsh-codex-effort-slider/issues?q=is%3Aissue+is%3Aopen)
+[![Issue 未关闭 5](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=5&color=737b86&logo=github)](https://github.com/Microqian2th/dsh-codex-effort-slider/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 6](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=6&color=737b86&logo=github)](https://github.com/Microqian2th/dsh-codex-effort-slider/issues?q=is%3Aissue+created%3A2026-11-02T04%3A21%3A16.756Z..2026-12-02T04%3A21%3A16.756Z) [![近30天关闭 3](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=3&color=737b86&logo=github)](https://github.com/Microqian2th/dsh-codex-effort-slider/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-02T04%3A21%3A16.756Z..2026-12-02T04%3A21%3A16.756Z)
 
-暂未获取：近30天新建、近30天关闭。
 
-统计日期：2026-11-11。
+
+统计日期：2026-12-02。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：频繁切换推理档位的 DSH 用户能否用滑条可靠选择实际模型目录中的等级？
+**插件研究总目标**：频繁调整推理档位时，如何确认界面预览和宿主设置一致？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 滑条改变哪项操作？
+### Q01 · 滑条给常切档使用者增加什么？
 
 **研究主题**：场景与需求、贡献与相对优势
 
 #### 完整回答
 
-用户已在官方模型菜单里选择当前模型的推理等级时，滑条提供连续拖动到离散档位的入口和颜色反馈。它适合需要试几种等级的交互偏好。模型能力和等级数量来自宿主目录，不能从滑条长度或动画推断模型更聪明、费用更低。原办法是官方菜单直接点击等级，合格结果是宿主实际选中预期档位。
+Web 客户端注册到会话输入槽。使用者可在模型支持的离散等级中拖动，而不用每次点菜单。新版收起态颜色随 shownPct 变化，输入区还可有彩条；这都属于展示，实际档位要以宿主为准。
 
 #### 证据与依据
 
-**依据 1 · 作者声明**：[README.md:5-15](https://github.com/Microqian2th/dsh-codex-effort-slider/blob/fd1b78a73322c9686301e4ba9da0db85d60559ae/README.md#L5-L15)
+**依据 1 · 源码核查**：[lib/client.js:2817-2838](https://github.com/Microqian2th/dsh-codex-effort-slider/blob/d74208b55619c5a34fe31297c276732eef3a47a9/lib/client.js#L2817-L2838)
 
-作者描述拖动、设置与诊断。
+实际插槽。
 
 <details>
-<summary>查看原文（11行）</summary>
+<summary>查看原文（22行）</summary>
 
 ```text
-给 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（DSH）用的 **Codex 风格推理等级滑条**。
-
-**一档一色、越往右越"通电"**：填充从蓝渐变到紫罗兰，高档位亮起紫色星云与星尘粒子，
-连官方那一行的数值文字也跟着变色（`Off` 档保持官方灰）。
-
-## 怎么用
-
-1. **拖**：在模型菜单里那条滑条上按住拖动 —— 跟手连续运动，**拖到哪一档就即时变成哪一档**
-   （滑过档位边界就把官方档位切过去，不用等松手）。
-2. **右键**：在**滑条上点右键**打开设置面板 
-3. 设置**即时生效并记住**；出问题时点一下「复制诊断」把逐帧记录导出。
+    function apply(ctx) {
+      installStyles();
+      try {
+        ctx.slots.inject(SLOT_NAME, function () {
+          return ctx.slots.register(
+            {
+              name: SLOT_NAME,
+              id: ENTRY_ID,
+              order: ENTRY_ORDER,
+              label: function () { return "Reasoning effort"; },
+              // 会话 id 的第二条来路（标准 props 一般已经带了；两条都走 props.sessionId）。
+              inject: function (sessionId) { return { sessionId: sessionId }; },
+            },
+            function SlotComponent(props) {
+              return React.createElement(CodexEffortSlider, Object.assign({}, props, { __ctx: ctx }));
+            },
+          );
+        });
+      } catch (error) {
+        // 注册失败只意味着这块控件不出现，绝不能连累宿主输入区。
+        try { console.error("[codex-effort-slider] 插槽注册失败，控件不会出现：", error); } catch (e) { /* 忽略 */ }
+      }
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[lib/client.js:690-734](https://github.com/Microqian2th/dsh-codex-effort-slider/blob/fd1b78a73322c9686301e4ba9da0db85d60559ae/lib/client.js#L690-L734)
+**依据 2 · 源码核查**：[lib/client.js:2031-2068](https://github.com/Microqian2th/dsh-codex-effort-slider/blob/d74208b55619c5a34fe31297c276732eef3a47a9/lib/client.js#L2031-L2068)
 
-真实档位与生效默认值均来自宿主状态。
+颜色、宿主元素和输入区样式。
 
 <details>
-<summary>查看原文（45行）</summary>
+<summary>查看原文（38行）</summary>
 
 ```text
-    /** 当前模型真实可用的档位列表（官方 id + 官方显示名，按目录顺序）。 */
-    function levelsOf(state) {
-      var model = modelOf(state);
-      var efforts = model && model.reasoning && Array.isArray(model.reasoning.efforts) ? model.reasoning.efforts : [];
-      var out = [];
-      for (var i = 0; i < efforts.length; i += 1) {
-        var effort = efforts[i];
-        if (!effort || typeof effort.id !== "string" || effort.id.length === 0) continue;
-        out.push({
-          id: effort.id,
-          name: typeof effort.name === "string" && effort.name.length > 0 ? effort.name : effort.id,
-        });
-      }
-      return out;
-    }
+      // perf (#24)：把「紫边」和「数值文字变色」两个高频 effect 合并成一个 layout effect ✓
+      //   · useEffect 是**绘制后**执行 → 写 style 会再触发一次回流 ✗
+      //   · layout effect 在绘制前同步执行 ✓；合并也少一半 React 提交开销 ✓
+      //   ⚠️ 用 `useLayoutEffect || useEffect` 兜底 ✓ —— 测试用的极简 React 没有 useLayoutEffect ✗，
+      //      真宿主（React 18/19）一定有 ✓，所以线上只会走 layout effect ✓。
+      var useLayoutEffect = React.useLayoutEffect || React.useEffect;
+      useLayoutEffect(function () {
+        if (host !== null && host.row && host.row.style) {
+          host.row.style.boxShadow = energyOn
+            ? "inset 0 0 0 1px rgba(168,85,247," + (0.16 + 0.34 * energy).toFixed(2) + ")"
+            : "";
+        }
+        // 数值文字（"Max"）颜色跟着位置走：只改颜色，文字内容一个字都不碰 ✓
+        if (host !== null && host.value && host.value.style) {
+          host.value.style.color = valueColorFor(shownPct, shownLevel);
+        }
+        // 记住官方值元素 ✓（拖动中 moveTo 会命令式改它的文字，不写 store ✓）
+        valueElRef.current = host !== null && host.value ? host.value : null;
+      }, [host, energyOn, energy, shownPct, shownLevel]);
 
-    /**
-     * 解析"本次渲染真正可用的档位列表"：
-     *   活列表非空 → 更新缓存并返回它；
-     *   活列表为空 → 若缓存属于同一模型（或身份未知），用缓存兜底；否则返回空。
-     * 纯函数 + 显式传入缓存，便于单测（见 test/client.test.mjs 第 49 节）。
-     */
-    function resolveLevels(liveLevels, liveKey, cache) {
-      if (liveLevels.length > 0) {
-        cache.key = liveKey;
-        cache.levels = liveLevels;
-        return liveLevels;
-      }
-      var sameModel = liveKey === null || cache.key === null || liveKey === cache.key;
-      if (cache.levels.length > 0 && sameModel) return cache.levels;
-      return liveLevels;
-    }
+      // **收起态**那一行的档位文字（模型席按钮上的 "High"，菜单没打开时就看得见）也跟着变色。
+      // 颜色交给桥保管：官方重渲染换了节点时，桥会在重新抓到的那一刻补上，不必等 React。
+      // 注意这里用**已生效**的档位（不是拖动中的草稿）—— 收起态显示的是真实档位。
+      React.useEffect(function () {
+        if (bridgeRef.current === null) return;
+        // 2026-11-17：席上档位的**颜色也跟随拖动** ✓（用户「一起跟吧」）——
+        // 原来按已生效档位（避免颜色跳），现在和文字保持一致 ✓。
+        bridgeRef.current.setSeatColor(valueColorFor(shownPct, shownLevel));
+      }, [levelCount, shownPct, shownLevel]);
 
-    /**
-     * 当前**生效**的档位 id：显式设置优先；没设置过就是模型的默认档
-     * （与官方 `syncInputs()` 的 `effort = intended.reasoningEffort ?? reasoning.defaultEffort` 同款）。
-     */
-    function effectiveEffortId(state) {
-      var current = state && state.current;
-      if (current && typeof current.reasoningEffort === "string" && current.reasoningEffort.length > 0) {
-        return current.reasoningEffort;
-      }
-      var model = modelOf(state);
-      var fallback = model && model.reasoning && model.reasoning.defaultEffort;
-      return typeof fallback === "string" && fallback.length > 0 ? fallback : null;
+      // 对话栏彩条 ✓：开关来自设置（composerBar ✓），颜色跟随当前档位 ✓
+      React.useEffect(function () {
+        if (bridgeRef.current === null) return;
+        var on = readSettings().composerBar !== false;
+        // off 档 valueColorFor 返回 ""（官方语义"灰 = 不写色"）→ 彩环也不显示 ✓
+        // 彩环强度直接来自 energy ✓（不再看档位色 ✓：和滑条那一圈同一套逻辑 ✓）
+        bridgeRef.current.setComposerBar(on ? energyFor(shownPct) : 0);
+      }, [shownPct, settingsTick]);
 ```
 
 </details>
 
 #### 缺口
 
-- 频繁切档的真实操作频率和可用性收益未知。
-  **影响**：不足以说明视觉便利值得持续维护。
-  **进一步探讨**：同一组切档任务比较点击与滑条的误选率和完成时间。
+- 真实识别收益未知
+  **影响**：颜色不能替代确认
+  **进一步探讨**：比较默认控件和滑条
 
 <a id="research-q02"></a>
 
 <a id="detail-section-12"></a>
 
-### Q02 · 拖动如何提交到宿主？
+### Q02 · 拖动何时写宿主？
 
 **研究主题**：功能与机制、工程质量与复用
 
 #### 完整回答
 
-客户端声明 slots、sessions、modelDirectories 和远程会话服务，注册输入栏插槽并传递 sessionId。目录为渲染提供当前模型的档位。requestCommit 只保存档位字符串，在途或节流时保留最新选择。flush 发送前重新读取当时的 provider 和 model，并在该档位已生效时跳过重复请求，然后调用 directory.select。这里没有将排队的档位与原模型绑定，也没有核对它是否属于发送时的模型。
+当前函数从待发槽取等级 ID，重新读当前模型与目录、去重后提交；按在途状态合并剩余操作。显式拒绝或异常清乐观显示并提示。它没有改变宿主模型的等级集合。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[lib/client.js:690-720](https://github.com/Microqian2th/dsh-codex-effort-slider/blob/fd1b78a73322c9686301e4ba9da0db85d60559ae/lib/client.js#L690-L720)
+**依据 1 · 源码核查**：[lib/client.js:2104-2146](https://github.com/Microqian2th/dsh-codex-effort-slider/blob/d74208b55619c5a34fe31297c276732eef3a47a9/lib/client.js#L2104-L2146)
 
-目录列表供渲染使用。
-
-<details>
-<summary>查看原文（31行）</summary>
-
-```text
-    /** 当前模型真实可用的档位列表（官方 id + 官方显示名，按目录顺序）。 */
-    function levelsOf(state) {
-      var model = modelOf(state);
-      var efforts = model && model.reasoning && Array.isArray(model.reasoning.efforts) ? model.reasoning.efforts : [];
-      var out = [];
-      for (var i = 0; i < efforts.length; i += 1) {
-        var effort = efforts[i];
-        if (!effort || typeof effort.id !== "string" || effort.id.length === 0) continue;
-        out.push({
-          id: effort.id,
-          name: typeof effort.name === "string" && effort.name.length > 0 ? effort.name : effort.id,
-        });
-      }
-      return out;
-    }
-
-    /**
-     * 解析"本次渲染真正可用的档位列表"：
-     *   活列表非空 → 更新缓存并返回它；
-     *   活列表为空 → 若缓存属于同一模型（或身份未知），用缓存兜底；否则返回空。
-     * 纯函数 + 显式传入缓存，便于单测（见 test/client.test.mjs 第 49 节）。
-     */
-    function resolveLevels(liveLevels, liveKey, cache) {
-      if (liveLevels.length > 0) {
-        cache.key = liveKey;
-        cache.levels = liveLevels;
-        return liveLevels;
-      }
-      var sameModel = liveKey === null || cache.key === null || liveKey === cache.key;
-      if (cache.levels.length > 0 && sameModel) return cache.levels;
-      return liveLevels;
-```
-
-</details>
-
-**依据 2 · 源码核查**：[lib/client.js:2045-2079](https://github.com/Microqian2th/dsh-codex-effort-slider/blob/fd1b78a73322c9686301e4ba9da0db85d60559ae/lib/client.js#L2045-L2079)
-
-入队仅保存档位字符串，并合并或延后提交。
+实际选择参数及预检。
 
 <details>
-<summary>查看原文（35行）</summary>
+<summary>查看原文（43行）</summary>
 
 ```text
-      /** 请求写回某一档：同档位去重 + 在途合并 + 降频；immediate 用于松手/键盘。 */
-      function requestCommit(levelId, immediate) {
-        if (levelId === null || levelId === undefined) return;
+      function flush() {
         var pending = commitRef.current;
-        var snapshot = currentState();
-        if (effectiveEffortId(snapshot) === levelId && pending.queued === null && !pending.inFlight) return;
-        pending.queued = levelId;
-        tracePush({ k: "req", id: levelId, imm: immediate === true, inFlight: pending.inFlight, queued: pending.queued });
-        if (pending.inFlight) {
-          // ⚠️ 不能直接 return：那次在途的收尾可能**已经**跑完了（微任务早于本次同步调用），
-          //    排队值就会永远躺在 queued 里没人发 —— 实测 eff 长期不更新就是这么来的。
-          //    这里加一个**有界轮询**，直到在途结束并把它发出去。
-          if (pending.safetyTimer === null) {
-            var armSafety = function () {
-              pending.safetyTimer = setTimeout(function () {
-                pending.safetyTimer = null;
-                if (pending.queued === null) return;
-                if (pending.inFlight) { armSafety(); return; }
-                tracePush({ k: "safety-flush", id: pending.queued });
-                flush();
-              }, 50);
-            };
-            armSafety();
-          }
-          return;
-        }
-        if (immediate === true) {
-          flush();
-          return;
-        }
-        if (pending.timer !== null) return;
-        pending.timer = setTimeout(function () {
+        if (pending.timer !== null) {
+          clearTimeout(pending.timer);
           pending.timer = null;
-          flush();
-        }, COMMIT_THROTTLE_MS);
-```
-
-</details>
-
-**依据 3 · 源码核查**：[lib/client.js:1983-2016](https://github.com/Microqian2th/dsh-codex-effort-slider/blob/fd1b78a73322c9686301e4ba9da0db85d60559ae/lib/client.js#L1983-L2016)
-
-发送时读取当前模型并检查相等去重。
-
-<details>
-<summary>查看原文（34行）</summary>
-
-```text
+        }
         var levelId = pending.queued;
         pending.queued = null;
         if (pending.safetyTimer !== null) { clearTimeout(pending.safetyTimer); pending.safetyTimer = null; }
@@ -414,15 +332,37 @@
             model: current.model,
             reasoningEffort: levelId,
           });
+        } catch (error) {
+          result = Promise.reject(error);
+        }
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[lib/client.js:2037-2042](https://github.com/Microqian2th/dsh-codex-effort-slider/blob/fd1b78a73322c9686301e4ba9da0db85d60559ae/lib/client.js#L2037-L2042)
+**依据 2 · 源码核查**：[lib/client.js:2148-2169](https://github.com/Microqian2th/dsh-codex-effort-slider/blob/d74208b55619c5a34fe31297c276732eef3a47a9/lib/client.js#L2148-L2169)
 
-在途结束可触发下一项提交。
+完成与待发。
+
+<details>
+<summary>查看原文（22行）</summary>
 
 ```text
+        Promise.resolve(result).then(
+          function (outcome) {
+            pending.inFlight = false;
+            tracePush({ k: outcome && outcome.ok === false ? "commit-fail" : "commit-ok" });
+            if (outcome && outcome.ok === false) {
+              optimisticIdRef.current = null;
+              setOptimistic(null);
+              setError(errorText(outcome.error));
+            }
+          },
+          function (error) {
+            pending.inFlight = false;
+            optimisticIdRef.current = null;
+            setOptimistic(null);
+            setError(errorText(error));
+          },
         ).then(function () {
           setBusy(false);
           // 在途合并：拖动期间攒下的最新值在这里补发。
@@ -431,149 +371,31 @@
         });
 ```
 
-**依据 5 · 源码核查**：[lib/client.js:2650-2667](https://github.com/Microqian2th/dsh-codex-effort-slider/blob/fd1b78a73322c9686301e4ba9da0db85d60559ae/lib/client.js#L2650-L2667)
-
-宿主服务和会话插槽。
-
-<details>
-<summary>查看原文（18行）</summary>
-
-```text
-    var inject = ["slots", "sessions", "modelDirectories", "remote", "remote.session"];
-
-    function apply(ctx) {
-      installStyles();
-      try {
-        ctx.slots.inject(SLOT_NAME, function () {
-          return ctx.slots.register(
-            {
-              name: SLOT_NAME,
-              id: ENTRY_ID,
-              order: ENTRY_ORDER,
-              label: function () { return "Reasoning effort"; },
-              // 会话 id 的第二条来路（标准 props 一般已经带了；两条都走 props.sessionId）。
-              inject: function (sessionId) { return { sessionId: sessionId }; },
-            },
-            function SlotComponent(props) {
-              return React.createElement(CodexEffortSlider, Object.assign({}, props, { __ctx: ctx }));
-            },
-```
-
 </details>
+
+#### 缺口
+
+- 宿主实际切档未验证
+  **影响**：要读回菜单
+  **进一步探讨**：在同会话测试两个档位
 
 <a id="research-q03"></a>
 
 <a id="detail-section-13"></a>
 
-### Q03 · 模型或会话切换时，排队与乐观状态会如何处理？
+### Q03 · 切换模型或会话时怎么确认？
 
 **研究主题**：缺陷与关键质疑
 
 #### 完整回答
 
-同一会话切模型时，渲染缓存会使用 provider 和 model 判断能否复用，但排队槽仍只保存档位 ID。若 flush 读到另一模型，可能把旧档位提交给新模型，宿主最终接受、拒绝或解释为同名等级的行为尚未验证。会话变化时旧目录访问器会释放，关闭后的快照为空，可使仍捕获旧访问器的回调在发送前退出。排队 ref 的清空却只在组件卸载效应中，插槽创建也没有显式给组件按会话或模型设置 key，因此无法从此处证明切换必定重挂、或共享 ref 中的选择不会被新的访问器处理。已发请求不因卸载而自动撤回。乐观值在显式失败或超时可回滚，仍须读回官方菜单。DOM 语义定位也是独立兼容条件。
+队列仍仅保存档位 ID，提交取当时目录模型。改模型或会话期间不能证明排队选择总绑定旧目标。组件卸载明确清降频和待发，未见撤回已发请求。乐观显示超时可回退并出现提示，宿主最终值仍需核对。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[lib/client.js:1332-1347](https://github.com/Microqian2th/dsh-codex-effort-slider/blob/fd1b78a73322c9686301e4ba9da0db85d60559ae/lib/client.js#L1332-L1347)
+**依据 1 · 源码核查**：[lib/client.js:2070-2098](https://github.com/Microqian2th/dsh-codex-effort-slider/blob/d74208b55619c5a34fe31297c276732eef3a47a9/lib/client.js#L2070-L2098)
 
-关闭后的目录快照为空。
-
-<details>
-<summary>查看原文（16行）</summary>
-
-```text
-      return {
-        getSnapshot: function () {
-          if (closed) return EMPTY_SNAPSHOT;
-          if (directory === null) {
-            resolve();
-            if (directory === null) scheduleRetry();
-          }
-          if (directory !== null) {
-            try {
-              var value = directory.store.getSnapshot();
-              if (value && typeof value === "object") last = value;
-            } catch (error) {
-              /* 保留上一次快照，绝不把渲染打崩 */
-            }
-          }
-          return last;
-```
-
-</details>
-
-**依据 2 · 源码核查**：[lib/client.js:1367-1378](https://github.com/Microqian2th/dsh-codex-effort-slider/blob/fd1b78a73322c9686301e4ba9da0db85d60559ae/lib/client.js#L1367-L1378)
-
-释放访问器及旧订阅。
-
-<details>
-<summary>查看原文（12行）</summary>
-
-```text
-        dispose: function () {
-          closed = true;
-          listeners.clear();
-          if (retryTimer !== null) {
-            try { timers.clear(retryTimer); } catch (error) { /* 忽略 */ }
-            retryTimer = null;
-          }
-          if (unsubscribe !== null) {
-            try { unsubscribe(); } catch (error) { /* 忽略 */ }
-            unsubscribe = null;
-          }
-          directory = null;
-```
-
-</details>
-
-**依据 3 · 源码核查**：[lib/client.js:1770-1801](https://github.com/Microqian2th/dsh-codex-effort-slider/blob/fd1b78a73322c9686301e4ba9da0db85d60559ae/lib/client.js#L1770-L1801)
-
-访问器随会话变化，模型身份用于档位缓存。
-
-<details>
-<summary>查看原文（32行）</summary>
-
-```text
-        function () {
-          if (sessionId === null || !ctx) return null;
-          return createDirectoryAccess(ctx, sessionId, {
-            set: function (fn, delay) { return setTimeout(fn, delay); },
-            clear: function (handle) { clearTimeout(handle); },
-          });
-        },
-        [ctx, sessionId],
-      );
-
-      React.useEffect(function () {
-        return function () {
-          if (access !== null) access.dispose();
-        };
-      }, [access]);
-
-      var subscribe = React.useCallback(
-        function (onChange) { return access === null ? function () {} : access.subscribe(onChange); },
-        [access],
-      );
-      var getSnapshot = React.useCallback(
-        function () { return access === null ? EMPTY_SNAPSHOT : access.getSnapshot(); },
-        [access],
-      );
-      var state = React.useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
-
-      var liveLevels = levelsOf(state);
-      // 模型身份：缓存的有效性判断（provider + model 变了就不复用缓存）。
-      var liveLevelKey = (state && state.current && typeof state.current.provider === "string" && typeof state.current.model === "string")
-        ? state.current.provider + "\u0000" + state.current.model
-        : null;
-      var levels = resolveLevels(liveLevels, liveLevelKey, __levelsCache);
-```
-
-</details>
-
-**依据 4 · 源码核查**：[lib/client.js:1943-1971](https://github.com/Microqian2th/dsh-codex-effort-slider/blob/fd1b78a73322c9686301e4ba9da0db85d60559ae/lib/client.js#L1943-L1971)
-
-乐观状态超时和组件卸载清理。
+超时和卸载。
 
 <details>
 <summary>查看原文（29行）</summary>
@@ -612,9 +434,9 @@
 
 </details>
 
-**依据 5 · 源码核查**：[lib/client.js:1983-2016](https://github.com/Microqian2th/dsh-codex-effort-slider/blob/fd1b78a73322c9686301e4ba9da0db85d60559ae/lib/client.js#L1983-L2016)
+**依据 2 · 源码核查**：[lib/client.js:2110-2143](https://github.com/Microqian2th/dsh-codex-effort-slider/blob/d74208b55619c5a34fe31297c276732eef3a47a9/lib/client.js#L2110-L2143)
 
-发送时的模型与入队档位分开取值。
+未绑定模型身份的档位。
 
 <details>
 <summary>查看原文（34行）</summary>
@@ -658,57 +480,29 @@
 
 </details>
 
-**依据 6 · 源码核查**：[lib/client.js:2045-2053](https://github.com/Microqian2th/dsh-codex-effort-slider/blob/fd1b78a73322c9686301e4ba9da0db85d60559ae/lib/client.js#L2045-L2053)
-
-队列没有模型或会话身份。
-
-```text
-      /** 请求写回某一档：同档位去重 + 在途合并 + 降频；immediate 用于松手/键盘。 */
-      function requestCommit(levelId, immediate) {
-        if (levelId === null || levelId === undefined) return;
-        var pending = commitRef.current;
-        var snapshot = currentState();
-        if (effectiveEffortId(snapshot) === levelId && pending.queued === null && !pending.inFlight) return;
-        pending.queued = levelId;
-        tracePush({ k: "req", id: levelId, imm: immediate === true, inFlight: pending.inFlight, queued: pending.queued });
-        if (pending.inFlight) {
-```
-
-**依据 7 · 源码核查**：[lib/client.js:2663-2667](https://github.com/Microqian2th/dsh-codex-effort-slider/blob/fd1b78a73322c9686301e4ba9da0db85d60559ae/lib/client.js#L2663-L2667)
-
-插槽传入会话，没有显式 key。
-
-```text
-              inject: function (sessionId) { return { sessionId: sessionId }; },
-            },
-            function SlotComponent(props) {
-              return React.createElement(CodexEffortSlider, Object.assign({}, props, { __ctx: ctx }));
-            },
-```
-
 #### 缺口
 
-- 未验证宿主如何处置模型切换后的旧档位或何时重挂插槽。
-  **影响**：不能据界面显示判断最终宿主等级。
-  **进一步探讨**：在隔离宿主中阻塞一次 select，先排队另一档再换模型或会话，记录发送参数、宿主返回和最终状态。
+- 同名等级与宿主接受未运行
+  **影响**：可能误应用或给错觉
+  **进一步探讨**：用隔离会话核对宿主事实
 
 <a id="research-q04"></a>
 
 <a id="detail-section-14"></a>
 
-### Q04 · 怎样判断是否值得保留？
+### Q04 · 什么条件下值得留用？
 
-**研究主题**：依赖、兼容与流程、效果与总成本、采用判断
+**研究主题**：依赖、兼容与流程、效果与总成本、采用判断、新假设与验证
 
 #### 完整回答
 
-可在一次性 DSH profile 中先用已有模型目录的几档测试鼠标拖动与键盘切换，一次只在同一会话、同一模型操作，等官方菜单读回再换模型或会话。需要 web 客户端、模型目录和会话服务，根包 Node 范围为 >=22。使用者承担 DOM 兼容、视觉偏好和诊断复核。若换模型后收到意外选择、等级跳动或实际状态不符，停用插件并恢复官方菜单。模型消耗取决于最终等级，滑条自身没有提供效果或费用计量。
+需有 Web 槽、模型目录和兼容 Node。先用无敏会话对比键盘或拖动与官方菜单，记录错误档位与延迟。若宿主不匹配，移除测试配置只用官方菜单。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[package.json:47-57](https://github.com/Microqian2th/dsh-codex-effort-slider/blob/fd1b78a73322c9686301e4ba9da0db85d60559ae/package.json#L47-L57)
+**依据 1 · 源码核查**：[package.json:47-57](https://github.com/Microqian2th/dsh-codex-effort-slider/blob/d74208b55619c5a34fe31297c276732eef3a47a9/package.json#L47-L57)
 
-Node 和 web 客户端声明。
+声明的依赖及 Web。
 
 <details>
 <summary>查看原文（11行）</summary>
@@ -729,153 +523,77 @@ Node 和 web 客户端声明。
 
 </details>
 
-**依据 2 · 源码核查**：[lib/client.js:2650-2667](https://github.com/Microqian2th/dsh-codex-effort-slider/blob/fd1b78a73322c9686301e4ba9da0db85d60559ae/lib/client.js#L2650-L2667)
+**依据 2 · 源码核查**：[lib/index.js:24-40](https://github.com/Microqian2th/dsh-codex-effort-slider/blob/d74208b55619c5a34fe31297c276732eef3a47a9/lib/index.js#L24-L40)
 
-实际服务依赖。
+静态产物诊断。
 
 <details>
-<summary>查看原文（18行）</summary>
+<summary>查看原文（17行）</summary>
 
 ```text
-    var inject = ["slots", "sessions", "modelDirectories", "remote", "remote.session"];
-
-    function apply(ctx) {
-      installStyles();
-      try {
-        ctx.slots.inject(SLOT_NAME, function () {
-          return ctx.slots.register(
-            {
-              name: SLOT_NAME,
-              id: ENTRY_ID,
-              order: ENTRY_ORDER,
-              label: function () { return "Reasoning effort"; },
-              // 会话 id 的第二条来路（标准 props 一般已经带了；两条都走 props.sessionId）。
-              inject: function (sessionId) { return { sessionId: sessionId }; },
-            },
-            function SlotComponent(props) {
-              return React.createElement(CodexEffortSlider, Object.assign({}, props, { __ctx: ctx }));
-            },
+ * 静态核对客户端产物：只读文件、查关键标志，**不执行**产物。
+ * 任何问题只告警，绝不阻断启动（这份产物坏了，坏的也只是那一块控件）。
+ */
+function auditClientBundle(log) {
+  try {
+    const bundle = readFileSync(fileURLToPath(new URL("./client.js", import.meta.url)), "utf8");
+    const problems = [];
+    if (!bundle.includes(`id: "${PACKAGE_ID}"`) && !bundle.includes(`id:"${PACKAGE_ID}"`)) problems.push("bundle id 不匹配");
+    if (!bundle.includes("__ModuleLoader__.load")) problems.push("不是模块加载器 bundle");
+    if (!bundle.includes("return module.exports")) problems.push("工厂没有交出 exports");
+    if (!bundle.includes("conversation.input.right")) problems.push("没有声明目标插槽");
+    if (!/exports\.apply\s*=/.test(bundle)) problems.push("没有导出 apply");
+    if (problems.length > 0) {
+      log(`客户端产物 lib/client.js 检查未通过（界面可能不会出现滑条）：${problems.join("；")}`);
+      return;
+    }
+    log(`客户端产物 lib/client.js 就绪（${Buffer.byteLength(bundle, "utf8")} 字节，静态检查通过）`);
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[lib/client.js:2021-2042](https://github.com/Microqian2th/dsh-codex-effort-slider/blob/fd1b78a73322c9686301e4ba9da0db85d60559ae/lib/client.js#L2021-L2042)
+**依据 3 · 源码核查**：[lib/client.js:2680-2705](https://github.com/Microqian2th/dsh-codex-effort-slider/blob/d74208b55619c5a34fe31297c276732eef3a47a9/lib/client.js#L2680-L2705)
 
-错误及排队处理。
-
-<details>
-<summary>查看原文（22行）</summary>
-
-```text
-        Promise.resolve(result).then(
-          function (outcome) {
-            pending.inFlight = false;
-            tracePush({ k: outcome && outcome.ok === false ? "commit-fail" : "commit-ok" });
-            if (outcome && outcome.ok === false) {
-              optimisticIdRef.current = null;
-              setOptimistic(null);
-              setError(errorText(outcome.error));
-            }
-          },
-          function (error) {
-            pending.inFlight = false;
-            optimisticIdRef.current = null;
-            setOptimistic(null);
-            setError(errorText(error));
-          },
-        ).then(function () {
-          setBusy(false);
-          // 在途合并：拖动期间攒下的最新值在这里补发。
-          tracePush({ k: "commit-settle", inFlight: pending.inFlight, queued: pending.queued });
-          if (pending.queued !== null) flush();
-        });
-```
-
-</details>
-
-#### 缺口
-
-- 浏览器与宿主版本覆盖、动画负担和键盘可达性未验收。
-  **影响**：持续维护价值未知。
-  **进一步探讨**：用同一模型的固定切档任务记录误选、帧负担和退出状态。
-
-<a id="research-q05"></a>
-
-<a id="detail-section-15"></a>
-
-### Q05 · 显示确认状态能否降低误选？
-
-**研究主题**：新假设与验证
-
-#### 完整回答
-
-假设把用户正在拖动的档位与宿主已确认的等级分别显示，能减少在途延迟时误以为选择已经生效。现有乐观状态和目录有效值提供实现线索。对同一组快速拖动，增加可控 select 延迟并对比单一显示与双状态显示，测停止拖动后的实际匹配率、误操作和额外理解时间。如果用户同样误判或更多迟疑，方案没有可证明的收益。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[lib/client.js:2004-2035](https://github.com/Microqian2th/dsh-codex-effort-slider/blob/fd1b78a73322c9686301e4ba9da0db85d60559ae/lib/client.js#L2004-L2035)
-
-当前有乐观值与提交失败清理。
+节点身份变更刷新缓存。
 
 <details>
-<summary>查看原文（32行）</summary>
+<summary>查看原文（26行）</summary>
 
 ```text
-        pending.inFlight = true;
-        optimisticIdRef.current = levelId;
-        setOptimistic({ id: levelId });
-        setError(null);
-        setBusy(true);
-
-        var result;
-        try {
-          result = directory.select({
-            provider: current.provider,
-            model: current.model,
-            reasoningEffort: levelId,
-          });
-        } catch (error) {
-          result = Promise.reject(error);
+      React.useEffect(function () {
+        var rate = speedFor(shownPct);
+        // 组件里没有 doc 变量 ✓ —— 用轨道节点的 ownerDocument ✓（回退到全局 document ✓）
+        var track = trackRef.current;
+        var dom = (track && track.ownerDocument) || (typeof document !== "undefined" ? document : null);
+        if (!dom) return;
+        var nodes = dom.querySelectorAll(".ces-inline .ces-star");
+        if (!nodes || nodes.length === 0) return;
+        var cache = starRateCacheRef.current;
+        var stale = !cache || cache.length !== nodes.length;
+        if (!stale) {
+          for (var c = 0; c < cache.length; c += 1) {
+            var entry = cache[c];
+            if (!entry || entry.el !== nodes[c]) { stale = true; break; }
+            if (typeof entry.el.isConnected === "boolean" && entry.el.isConnected === false) { stale = true; break; }
+            // 新节点刚挂上时 getAnimations() 可能还是空 ✓ → 下帧自愈重建 ✓（否则永远停在 1× ✓）
+            if (!entry.anims) { stale = true; break; }
+          }
         }
-
-        Promise.resolve(result).then(
-          function (outcome) {
-            pending.inFlight = false;
-            tracePush({ k: outcome && outcome.ok === false ? "commit-fail" : "commit-ok" });
-            if (outcome && outcome.ok === false) {
-              optimisticIdRef.current = null;
-              setOptimistic(null);
-              setError(errorText(outcome.error));
-            }
-          },
-          function (error) {
-            pending.inFlight = false;
-            optimisticIdRef.current = null;
-            setOptimistic(null);
-            setError(errorText(error));
+        if (stale) {
+          cache = [];
+          for (var n = 0; n < nodes.length; n += 1) {
+            var el = nodes[n];
+            var list = el && typeof el.getAnimations === "function" ? el.getAnimations() : [];
+            cache.push({ el: el, anims: list.length > 0 ? list : null });
+          }
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[lib/client.js:727-734](https://github.com/Microqian2th/dsh-codex-effort-slider/blob/fd1b78a73322c9686301e4ba9da0db85d60559ae/lib/client.js#L727-L734)
-
-宿主有效档位可独立读取。
-
-```text
-    function effectiveEffortId(state) {
-      var current = state && state.current;
-      if (current && typeof current.reasoningEffort === "string" && current.reasoningEffort.length > 0) {
-        return current.reasoningEffort;
-      }
-      var model = modelOf(state);
-      var fallback = model && model.reasoning && model.reasoning.defaultEffort;
-      return typeof fallback === "string" && fallback.length > 0 ? fallback : null;
-```
-
 #### 缺口
 
-- 双状态展示未实现和测试。
-  **影响**：是否提升可用性未知。
-  **进一步探讨**：在非生产环境配对测试不同响应延迟。
+- 实际拖动与回滚兼容待测
+  **影响**：有限试用
+  **进一步探讨**：比较真实宿主中精确选择
 
 [返回分类](../../views/categories/PERSONAL-PRODUCTIVITY.md) · [返回首页](../../../README.md)

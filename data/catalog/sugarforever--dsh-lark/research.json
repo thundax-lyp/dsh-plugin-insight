@@ -1,0 +1,458 @@
+{
+    "schema_version": 4,
+    "id": "91b5af22810be1fa45568509d8c46a26",
+    "identity": "github:1335203065:root",
+    "slug": "sugarforever--dsh-lark",
+    "data": {
+        "catalog.plugins": {
+            "id": "github:1335203065:root",
+            "repository_id": 1335203065,
+            "component_id": "root",
+            "repository": "sugarforever/dsh-lark",
+            "path": "",
+            "aliases": [],
+            "name": "DSH 飞书与 Lark 渠道",
+            "entry_type": "plugin",
+            "technical_category": "channels-remote",
+            "business_category": "office-operations",
+            "tags": [],
+            "availability": "unknown",
+            "research_depth": "source",
+            "fingerprints": {
+                "directory": "bf10b3b9196b51f2fb88553e923182e1df5e904a70593b57d1eb624f25e397b7",
+                "code": "155df87e283bfdc90a79fb4ad5debc417cbe9082",
+                "maintenance": "6256e480c1a7faf899eb584dbdda96219e39e3fe45c155e3213d96c1e7f23ecf"
+            },
+            "sources": [
+                {
+                    "id": "2026-12-02-02-github-1335203065-root-directory-0",
+                    "url": "https://github.com/0xsline/awesome-deepseek-harness",
+                    "revision": "e080d529318c1131c7e17e6a85ce7b5e108e8c5d",
+                    "retrieved_at": "2026-12-02T03:53:57.600Z",
+                    "membership": "present"
+                }
+            ],
+            "evidence": [
+                {
+                    "id": "2026-12-02-02-github-1335203065-root-author",
+                    "kind": "author_claim",
+                    "url": "https://github.com/sugarforever/dsh-lark/blob/155df87e283bfdc90a79fb4ad5debc417cbe9082/README.md",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/sugarforever/dsh-lark",
+                            "commit": "155df87e283bfdc90a79fb4ad5debc417cbe9082",
+                            "path": "README.md",
+                            "content_sha256": "1ab7155bd216ca8ed5a4be22ac93880c922333bcce62452926c83136d9ffd327"
+                        }
+                    ],
+                    "revision": "155df87e283bfdc90a79fb4ad5debc417cbe9082",
+                    "captured_at": "2026-12-02T03:53:57.600Z",
+                    "summary": "固定渠道可把飞书会话关联到 DSH Agent，并有运行设置页。",
+                    "artifact": "data/runs/2026-12-02-02/sugarforever--dsh-lark/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "功能摘要根据作者固定版本材料归纳，不是逐字引文或独立效果验证。"
+                    ]
+                },
+                {
+                    "id": "2026-12-02-02-github-1335203065-root-source",
+                    "kind": "source_inspection",
+                    "url": "https://github.com/sugarforever/dsh-lark/blob/155df87e283bfdc90a79fb4ad5debc417cbe9082/package.json",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/sugarforever/dsh-lark",
+                            "commit": "155df87e283bfdc90a79fb4ad5debc417cbe9082",
+                            "path": "package.json",
+                            "content_sha256": "91732904c8a1e58e8487db21ccb00274502757e8aa09dc8fa79d3d99b37bf27d"
+                        },
+                        {
+                            "repository_url": "https://github.com/sugarforever/dsh-lark",
+                            "commit": "155df87e283bfdc90a79fb4ad5debc417cbe9082",
+                            "path": "src/conversation.ts",
+                            "content_sha256": "3b43811328bf6388e1e3cd9457c4a811bc23a8d214b45d76ad9bdfcc379adff0"
+                        },
+                        {
+                            "repository_url": "https://github.com/sugarforever/dsh-lark",
+                            "commit": "155df87e283bfdc90a79fb4ad5debc417cbe9082",
+                            "path": "src/index.ts",
+                            "content_sha256": "23d0394772397c7a943cad57289b6409fd050307ce56d7d6ab6910af2731929e"
+                        },
+                        {
+                            "repository_url": "https://github.com/sugarforever/dsh-lark",
+                            "commit": "155df87e283bfdc90a79fb4ad5debc417cbe9082",
+                            "path": "src/channel.ts",
+                            "content_sha256": "965340307d06e961cbf2464f85dc271a04418ffcd7bf5f16d21e1b8aa33eba39"
+                        },
+                        {
+                            "repository_url": "https://github.com/sugarforever/dsh-lark",
+                            "commit": "155df87e283bfdc90a79fb4ad5debc417cbe9082",
+                            "path": "src/runtime.ts",
+                            "content_sha256": "873b5b3b98302f0ec62110e1db99bf53a6d939aae6850b4b56e114e31afb260f"
+                        },
+                        {
+                            "repository_url": "https://github.com/sugarforever/dsh-lark",
+                            "commit": "155df87e283bfdc90a79fb4ad5debc417cbe9082",
+                            "path": "src/config.ts",
+                            "content_sha256": "4ae18cded50a128a3e9bc059891b1beed6a1b94ec60bdc1601297179a8cc284c"
+                        },
+                        {
+                            "repository_url": "https://github.com/sugarforever/dsh-lark",
+                            "commit": "155df87e283bfdc90a79fb4ad5debc417cbe9082",
+                            "path": "src/harness.ts",
+                            "content_sha256": "44b89615b7f1892ff5c9056dfc00f558431b205c5f07864ea4fbcd35f979f1d7"
+                        }
+                    ],
+                    "revision": "155df87e283bfdc90a79fb4ad5debc417cbe9082",
+                    "captured_at": "2026-12-02T03:53:57.600Z",
+                    "summary": "核查 package.json、src/conversation.ts、src/index.ts、src/channel.ts、src/runtime.ts、src/config.ts、src/harness.ts；应用接线依赖 agents、sessions、持久化、模型、工作区和连接材料。渠道维护去重窗口，运行层可停止旧实例，卸载时释放。凭据、权限和真实平台回执分别检查。",
+                    "artifact": "data/runs/2026-12-02-02/sugarforever--dsh-lark/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "固定根组件及对应 DSH 入口。",
+                        "只执行本工程的统计和结构验证；没有执行目标插件、测试、安装或真实宿主验收。",
+                        "GitHub/npm 活跃度只作采集背景，未核实独立用户采用或同条件收益对照。"
+                    ]
+                }
+            ],
+            "findings": [
+                {
+                    "id": "scenario",
+                    "topic": "positioning",
+                    "basis": "interpretation",
+                    "text": "需要把经授权的飞书对话交给 DSH 助手的维护者",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1335203065-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1335203065:root",
+                            "area": "code",
+                            "fingerprint": "155df87e283bfdc90a79fb4ad5debc417cbe9082"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:53:57.600Z",
+                    "status": "current"
+                },
+                {
+                    "id": "mechanism",
+                    "topic": "mechanism",
+                    "basis": "supported",
+                    "text": "应用接线依赖 agents、sessions、持久化、模型、工作区和连接材料。渠道维护去重窗口，运行层可停止旧实例，卸载时释放。凭据、权限和真实平台回执分别检查。",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1335203065-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1335203065:root",
+                            "area": "code",
+                            "fingerprint": "155df87e283bfdc90a79fb4ad5debc417cbe9082"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:53:57.600Z",
+                    "status": "current"
+                },
+                {
+                    "id": "scope",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "固定根组件及对应 DSH 入口。",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1335203065-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1335203065:root",
+                            "area": "code",
+                            "fingerprint": "155df87e283bfdc90a79fb4ad5debc417cbe9082"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:53:57.600Z",
+                    "status": "current"
+                },
+                {
+                    "id": "distribution",
+                    "topic": "engineering",
+                    "basis": "supported",
+                    "text": "根 npm bundle 通过宿主补丁加载，未检查实际发布物。",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1335203065-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1335203065:root",
+                            "area": "code",
+                            "fingerprint": "155df87e283bfdc90a79fb4ad5debc417cbe9082"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:53:57.600Z",
+                    "status": "current"
+                },
+                {
+                    "id": "dependencies",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "#### 启动与依赖\n\n| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |\n| --- | --- | --- | --- |\n| DSH 宿主与已授权应用 | 必需 | 接入能力 | 回原入口 |",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1335203065-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1335203065:root",
+                            "area": "code",
+                            "fingerprint": "155df87e283bfdc90a79fb4ad5debc417cbe9082"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:53:57.600Z",
+                    "status": "current"
+                },
+                {
+                    "id": "cost",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "#### 成本\n\n| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |\n| --- | --- | --- | --- |\n| 试用 | 宿主已有资源 | 配置、运行和复核 | 未实测 |",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1335203065-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1335203065:root",
+                            "area": "code",
+                            "fingerprint": "155df87e283bfdc90a79fb4ad5debc417cbe9082"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:53:57.600Z",
+                    "status": "current"
+                },
+                {
+                    "id": "adoption",
+                    "topic": "adoption",
+                    "basis": "interpretation",
+                    "text": "若会话误路由、权限或停用状态无法核实，就断开测试渠道。 [Q03](#research-q03)",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1335203065-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1335203065:root",
+                            "area": "code",
+                            "fingerprint": "155df87e283bfdc90a79fb4ad5debc417cbe9082"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:53:57.600Z",
+                    "status": "current"
+                },
+                {
+                    "id": "value",
+                    "topic": "business_value",
+                    "basis": "interpretation",
+                    "text": "#### 效果\n\n| 效果项 | 当前证据支持 | 尚不能确定 |\n| --- | --- | --- |\n| 用途 | 源码有对应链路 | 实际收益未测 |",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1335203065-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1335203065:root",
+                            "area": "code",
+                            "fingerprint": "155df87e283bfdc90a79fb4ad5debc417cbe9082"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:53:57.600Z",
+                    "status": "current"
+                },
+                {
+                    "id": "engineering",
+                    "topic": "engineering",
+                    "basis": "interpretation",
+                    "text": "应用接线依赖 agents、sessions、持久化、模型、工作区和连接材料。渠道维护去重窗口，运行层可停止旧实例，卸载时释放。凭据、权限和真实平台回执分别检查。",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1335203065-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1335203065:root",
+                            "area": "code",
+                            "fingerprint": "155df87e283bfdc90a79fb4ad5debc417cbe9082"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:53:57.600Z",
+                    "status": "current"
+                },
+                {
+                    "id": "contribution",
+                    "topic": "technical_innovation",
+                    "basis": "interpretation",
+                    "text": "固定渠道可把飞书会话关联到 DSH Agent，并有运行设置页。 [Q01](#research-q01)",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1335203065-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1335203065:root",
+                            "area": "code",
+                            "fingerprint": "155df87e283bfdc90a79fb4ad5debc417cbe9082"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:53:57.600Z",
+                    "status": "current"
+                },
+                {
+                    "id": "critical_question",
+                    "topic": "limitations",
+                    "basis": "supported",
+                    "text": "平台重投和重启未回放。[Q02](#research-q02)",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1335203065-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1335203065:root",
+                            "area": "code",
+                            "fingerprint": "155df87e283bfdc90a79fb4ad5debc417cbe9082"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:53:57.600Z",
+                    "status": "current"
+                },
+                {
+                    "id": "innovation_hypothesis",
+                    "topic": "technical_innovation",
+                    "basis": "unverified",
+                    "text": "分别核会话、平台授权和模型供应商记录。[Q03](#research-q03)",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1335203065-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1335203065:root",
+                            "area": "code",
+                            "fingerprint": "155df87e283bfdc90a79fb4ad5debc417cbe9082"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:53:57.600Z",
+                    "status": "current"
+                }
+            ],
+            "last_checked_at": "2026-12-02T03:53:57.600Z",
+            "innovation_scores": {
+                "rubric": "innovation-v1",
+                "revision": "155df87e283bfdc90a79fb4ad5debc417cbe9082",
+                "reviewed_at": "2026-12-02T03:53:57.600Z",
+                "status": "current",
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1335203065:root",
+                        "area": "code",
+                        "fingerprint": "155df87e283bfdc90a79fb4ad5debc417cbe9082"
+                    }
+                ],
+                "technical": {
+                    "criteria": {
+                        "novelty": 9,
+                        "mechanism": 8,
+                        "transferability": 10,
+                        "simplification": 4
+                    },
+                    "rationale": "[Q02](#research-q02) 的 src/index.ts:44–65 显示配置时构造真实渠道和宿主桥，贡献归于宿主对接与进程生命周期。",
+                    "basis": "interpretation",
+                    "score": 31,
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1335203065-root-source"
+                    ]
+                },
+                "business": {
+                    "criteria": {
+                        "workflow": 9,
+                        "delivery": 8,
+                        "reach": 5,
+                        "economics": 4
+                    },
+                    "rationale": "[Q01](#research-q01) 助手可用在经授权的对话并有明确会话标志。[Q03](#research-q03) 可销毁插件运行，平台撤权和历史清理仍独立。",
+                    "basis": "interpretation",
+                    "score": 26,
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1335203065-root-source"
+                    ]
+                }
+            },
+            "recommendation": {
+                "rubric": "adoption-v1",
+                "decision": "observe",
+                "reason": "维护已授权飞书应用并希望把日常对话接入 DSH 的管理员，可先在隔离配置验证私聊、群和话题。相比人工复制消息到 DSH 再转发结果，渠道把输入关联到原聊天或话题的 DSH 会话，并将成功文本回到原消息目标。若名单、群提及、收件目标或停用后的行为不符预期，就断开试用渠道并恢复人工转发。",
+                "criteria": {
+                    "scenario": {
+                        "score": 15,
+                        "rationale": "[Q01](#research-q01) 的 src/channel.ts:24–44 和 src/conversation.ts:12–23 支持管理员在飞书按私聊与群策略接入已有工作，超过 8 分泛聊天集成。实际接入频度和转发摩擦未量化，不到 23。"
+                    },
+                    "advantage": {
+                        "score": 13,
+                        "rationale": "[Q01](#research-q01) 的 src/harness.ts:63–78、src/channel.ts:46–64 将原消息交给匹配的 DSH 会话并回原目标，超过 6 分只配置一个聊天入口。平台实际投递、多人群聊边界与节省人时未证实，不到 19。"
+                    },
+                    "evidence": {
+                        "score": 13,
+                        "rationale": "[Q01](#research-q01) 的 src/conversation.ts:33–51、src/channel.ts:46–64 可核成功、错误回执和再次失败，[Q02](#research-q02) 的 src/runtime.ts:77–91 可核停止，高于 6 分仅发现适配器。没有平台或宿主实测，不到 19。"
+                    },
+                    "cost": {
+                        "score": 10,
+                        "rationale": "[Q03](#research-q03) 的 src/index.ts:91–101 和 src/runtime.ts:77–91 支持撤设置路由和运行，再回人工转发，优于 5 分无明确退出。平台授权、已发消息和留存仍需分别处理，不到 15。"
+                    }
+                },
+                "score": 51,
+                "revision": "155df87e283bfdc90a79fb4ad5debc417cbe9082",
+                "reviewed_at": "2026-12-02T03:53:57.600Z",
+                "status": "current",
+                "evaluator": "ai",
+                "evidence_ids": [
+                    "2026-12-02-02-github-1335203065-root-source"
+                ],
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1335203065:root",
+                        "area": "code",
+                        "fingerprint": "155df87e283bfdc90a79fb4ad5debc417cbe9082"
+                    }
+                ]
+            }
+        },
+        "publication.records": {
+            "id": "github:1335203065:root",
+            "repository": "sugarforever/dsh-lark",
+            "path": "",
+            "revision": "155df87e283bfdc90a79fb4ad5debc417cbe9082",
+            "fingerprints": {
+                "directory": "bf10b3b9196b51f2fb88553e923182e1df5e904a70593b57d1eb624f25e397b7",
+                "code": "155df87e283bfdc90a79fb4ad5debc417cbe9082",
+                "maintenance": "6256e480c1a7faf899eb584dbdda96219e39e3fe45c155e3213d96c1e7f23ecf"
+            },
+            "source_urls": [
+                "https://github.com/0xsline/awesome-deepseek-harness"
+            ],
+            "status": "complete",
+            "checked_at": "2026-12-02T03:06:38Z",
+            "analysis_sha256": "3d6d145f309ef128b70d9150445db5bc6fde44b65548bb33fef3ab10febb86b8"
+        },
+        "publication.metadata": "data/catalog/sugarforever--dsh-lark/meta.json",
+        "publication.summaries": {
+            "text": "固定渠道可把飞书会话关联到 DSH Agent，并有运行设置页。",
+            "revision": "155df87e283bfdc90a79fb4ad5debc417cbe9082",
+            "source_url": "https://github.com/sugarforever/dsh-lark/blob/155df87e283bfdc90a79fb4ad5debc417cbe9082/README.md"
+        },
+        "publication.capabilities": {
+            "revision": "155df87e283bfdc90a79fb4ad5debc417cbe9082",
+            "items": {
+                "界面": "渠道连接设置"
+            },
+            "table": "| 能力 | 主要用途 | 使用条件与边界 |\n| --- | --- | --- |\n| 渠道 | 连接飞书会话和 Agent | 需平台授权和完整宿主服务 |"
+        },
+        "publication.advice": {
+            "revision": "155df87e283bfdc90a79fb4ad5debc417cbe9082",
+            "text": "若会话误路由、权限或停用状态无法核实，就断开测试渠道。 [Q03](#research-q03)"
+        },
+        "registry": "data/plugins/sugarforever--dsh-lark",
+        "reports": "# DSH 飞书与 Lark 渠道\n\n> 固定渠道可把飞书会话关联到 DSH Agent，并有运行设置页。\n\n## 研究范围\n\n- **仓库**：[sugarforever/dsh-lark](https://github.com/sugarforever/dsh-lark)\n- **版本号**：0.2.6（[固定提交 155df87e283bfdc90a79fb4ad5debc417cbe9082](https://github.com/sugarforever/dsh-lark/tree/155df87e283bfdc90a79fb4ad5debc417cbe9082)）\n- **版本日期**：2026-09-08（固定提交日期，北京时间；不是包发布日期）\n\n## 结论状态\n\n固定源码核查。宿主与用户收益未执行。\n\n## 洞察短评\n\n- **用途**：需要把经授权的飞书对话交给 DSH 助手的维护者\n- **亮点**：固定渠道可把飞书会话关联到 DSH Agent，并有运行设置页。 [Q01](#research-q01)\n- **思考**：平台重投和重启未回放。[Q02](#research-q02)\n- **建议**：分别核会话、平台授权和模型供应商记录。[Q03](#research-q03)\n\n采用建议：若会话误路由、权限或停用状态无法核实，就断开测试渠道。 [Q03](#research-q03)\n\n## 核心贡献\n\n固定渠道可把飞书会话关联到 DSH Agent，并有运行设置页。 [Q01](#research-q01)\n\n## 关键质疑\n\n平台重投和重启未回放。[Q02](#research-q02)\n\n<a id=\"innovation\"></a>\n\n## 重点创新推演与最小验证\n\n分别核会话、平台授权和模型供应商记录。[Q03](#research-q03)\n\n先限测试应用和聊天，以普通内容验证消息到达、返回目标与重启恢复。观察断开后是否仍往来，检查平台授权实际撤销及旧宿主会话留存。发现误转发或停止失败就改回人工工作流。\n\n## 场景与替代办法\n\n需要把经授权的飞书对话交给 DSH 助手的维护者\n\n人工把对话转交助手并复制结果。\n\n## 依赖与流程\n\n#### 启动与依赖\n\n| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |\n| --- | --- | --- | --- |\n| DSH 宿主与已授权应用 | 必需 | 接入能力 | 回原入口 |\n\n#### 启动步骤\n\n| 步骤 | 执行者与动作 | 成功判据或失败处理 |\n| --- | --- | --- |\n| 对照 | 验证两个测试对话 | 核实际结果 |\n\n## 成本与效果\n\n#### 成本\n\n| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |\n| --- | --- | --- | --- |\n| 试用 | 宿主已有资源 | 配置、运行和复核 | 未实测 |\n\n#### 效果\n\n| 效果项 | 当前证据支持 | 尚不能确定 |\n| --- | --- | --- |\n| 用途 | 源码有对应链路 | 实际收益未测 |\n\n## 研究问题与完整回答\n\n**插件研究总目标**：核对DSH 飞书与 Lark 渠道的固定入口、可验证工作流及采用成本。\n\n<a id=\"research-q01\"></a>\n\n### Q01 · 飞书私聊和群消息怎样进入 DSH 并回复原目标？\n\n**研究主题**：场景与需求、贡献与相对优势、功能与机制\n\n#### 完整回答\n\nSDK 以配置域启动 WebSocket，向 SDK 传群提及要求及群允许名单，禁用仅凭全员提及触发；私聊另传 open、allowlist 或 disabled 及私聊名单。插件默认要求提及且私聊为 open，实际策略过滤由 SDK 和飞书应用部署决定。进入 message handler 后，桥按平台域与 chatId，以及存在时的 threadId 选用 DSH 会话；同一普通群会话共享该群的会话键，没有按发送者分出 DSH 会话。桥等待 Agent 空闲，将消息正文交给 followup，再等待空闲、刷会话日志，只接受已完成且非空的助手文本。成功时向原 chatId 发送 Markdown，并关联原 messageId；有 threadId 时启用线程回复。处理失败或 Markdown 发送失败时尝试向同一目标发错误文本，错误文本再失败则只记日志。这些接线说明代码意图，实际群策略、线程呈现和投递结果仍待授权环境验证。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[src/config.ts:64-72](https://github.com/sugarforever/dsh-lark/blob/155df87e283bfdc90a79fb4ad5debc417cbe9082/src/config.ts#L64-L72)\n\n私聊 open 和群提及要求的默认设置。\n\n```text\n  return {\n    appId: config.appId ?? '',\n    appSecretRef,\n    domain: config.domain ?? 'feishu',\n    requireMention: config.requireMention ?? true,\n    dmMode: config.dmMode ?? 'open',\n    groupAllowlist: config.groupAllowlist ?? [],\n    dmAllowlist: config.dmAllowlist ?? [],\n    errorMessage,\n```\n\n**依据 2 · 源码核查**：[src/channel.ts:24-44](https://github.com/sugarforever/dsh-lark/blob/155df87e283bfdc90a79fb4ad5debc417cbe9082/src/channel.ts#L24-L44)\n\nSDK WebSocket、群／私聊策略及去重接线。\n\n<details>\n<summary>查看原文（21行）</summary>\n\n```text\n  const channel = factory({\n    appId: config.appId,\n    appSecret: config.appSecret,\n    transport: 'websocket',\n    domain: config.domain === 'lark' ? Domain.Lark : Domain.Feishu,\n    source: 'dsh-lark',\n    loggerLevel: LoggerLevel.info,\n    handshakeTimeoutMs: 15_000,\n    policy: {\n      requireMention: config.requireMention,\n      dmMode: config.dmMode,\n      groupAllowlist: config.groupAllowlist,\n      dmAllowlist: config.dmAllowlist,\n      respondToMentionAll: false,\n    },\n    safety: {\n      chatQueue: { enabled: true },\n      staleMessageWindowMs: 5 * 60_000,\n      dedup: { ttl: 10 * 60_000, maxEntries: 10_000 },\n    },\n  })\n```\n\n</details>\n\n**依据 3 · 源码核查**：[src/conversation.ts:12-23](https://github.com/sugarforever/dsh-lark/blob/155df87e283bfdc90a79fb4ad5debc417cbe9082/src/conversation.ts#L12-L23)\n\n按聊天或话题构造会话键。\n\n<details>\n<summary>查看原文（12行）</summary>\n\n```text\nexport function conversationKey(message: ConversationMessage): string {\n  return message.threadId === undefined\n    ? `chat:${message.chatId}`\n    : `thread:${message.chatId}:${message.threadId}`\n}\n\nexport function toSessionId(domain: DomainName, key: string): SessionId {\n  const digest = createHash('sha256').update(`${domain}\\0${key}`).digest('hex').slice(0, 40)\n  // v2 sessions include the Harness workspace and agent-preset composition.\n  // Keep them separate from sessions created by releases that lacked it.\n  return SessionId(`lark-v2-${digest}`)\n}\n```\n\n</details>\n\n**依据 4 · 源码核查**：[src/harness.ts:63-78](https://github.com/sugarforever/dsh-lark/blob/155df87e283bfdc90a79fb4ad5debc417cbe9082/src/harness.ts#L63-L78)\n\n从平台消息到宿主 followup、持久化和响应。\n\n<details>\n<summary>查看原文（16行）</summary>\n\n```text\n  async reply(message: InboundMessage): Promise<string> {\n    const key = conversationKey(message)\n    const handle = await this.getOrCreate(key)\n    const agent = handle.agent\n    await agent.whenIdle()\n    const firstSeq = agent.session.seq\n    agent.followup(createUserMessage({\n      content: [{ type: 'text', text: message.content }],\n      source: { kind: 'user' },\n    }))\n    await agent.whenIdle()\n    await this.deps.sessions.flush(agent.session)\n    const result = summarizeTurn(eventsFrom(agent.session, firstSeq), firstSeq)\n    if (!result.ok) throw new Error('Harness turn did not produce a successful assistant response')\n    return result.text\n  }\n```\n\n</details>\n\n**依据 5 · 源码核查**：[src/conversation.ts:33-51](https://github.com/sugarforever/dsh-lark/blob/155df87e283bfdc90a79fb4ad5debc417cbe9082/src/conversation.ts#L33-L51)\n\n非空输出和完成状态的判断。\n\n<details>\n<summary>查看原文（19行）</summary>\n\n```text\nexport function summarizeTurn(events: readonly EventLike[], firstSeq: number): TurnSummary {\n  let text = ''\n  let completed = false\n  let failed = false\n  for (const event of events) {\n    if (event.seq < firstSeq) continue\n    if (event.type === 'assistant/message') {\n      const message = event.data.message as { content?: Array<{ type: string; text?: string }> } | undefined\n      const next = message?.content?.filter(block => block.type === 'text').map(block => block.text ?? '').join('') ?? ''\n      if (next !== '') text = next\n    }\n    if (event.type === 'turn/end') {\n      const reason = event.data.reason as { kind?: string } | undefined\n      completed = reason?.kind === 'completed'\n      failed = reason?.kind === 'error' || reason?.kind === 'cancelled'\n    }\n  }\n  return { text, ok: completed && !failed && text !== '' }\n}\n```\n\n</details>\n\n**依据 6 · 源码核查**：[src/channel.ts:46-64](https://github.com/sugarforever/dsh-lark/blob/155df87e283bfdc90a79fb4ad5debc417cbe9082/src/channel.ts#L46-L64)\n\n正常回原聊天及线程，失败尝试同目标错误回执。\n\n<details>\n<summary>查看原文（19行）</summary>\n\n```text\n  const unsubscribers = [\n    channel.on('message', async (message: NormalizedMessage) => {\n      const replyInThread = message.threadId !== undefined\n      try {\n        const text = await bridge.reply(message)\n        await channel.send(message.chatId, { markdown: text }, {\n          replyTo: message.messageId,\n          replyInThread,\n        })\n      } catch (error: unknown) {\n        logError(`dsh-lark: message handling failed: ${error instanceof Error ? error.message : String(error)}`)\n        await channel.send(message.chatId, { text: config.errorMessage }, {\n          replyTo: message.messageId,\n          replyInThread,\n        }).catch((sendError: unknown) => {\n          logError(`dsh-lark: fallback reply failed: ${sendError instanceof Error ? sendError.message : String(sendError)}`)\n        })\n      }\n    }),\n```\n\n</details>\n\n#### 缺口\n\n- 实际平台的群提及、群名单和私聊模式未验证\n  **影响**：SDK 归一化与实际应用权限会决定消息能否进入处理器\n  **进一步探讨**：在授权试验中用模拟 SDK 分支和私聊、群、话题样本记录放行与拒绝，再由部署人员核正式配置\n- 真实线程回复和发送失败结果未验证\n  **影响**：正常发送与错误回执可能分别失败，宿主日志不代表平台已送达\n  **进一步探讨**：用离线 SDK 替身核对原聊天、原消息号及线程选项，分别模拟模型未产出和两次发送失败\n\n<a id=\"research-q02\"></a>\n\n### Q02 · 启动与切换怎样避免积累旧运行？\n\n**研究主题**：功能与机制、依赖、兼容与流程、工程质量与复用、缺陷与关键质疑\n\n#### 完整回答\n\n应用接线依赖 agents、sessions、持久化、模型、工作区和连接材料。渠道维护去重窗口，运行层可停止旧实例，卸载时释放。凭据、权限和真实平台回执分别检查。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[src/index.ts:29-43](https://github.com/sugarforever/dsh-lark/blob/155df87e283bfdc90a79fb4ad5debc417cbe9082/src/index.ts#L29-L43)\n\n宿主依赖与缺失。\n\n<details>\n<summary>查看原文（15行）</summary>\n\n```text\nexport async function apply(ctx: Context, rawConfig: PluginConfig): Promise<void> {\n  const agents = ctx.get('agents')\n  const sessions = ctx.get('sessions')\n  const sessionPersistence = ctx.get('sessionPersistence')\n  const defaultModel = ctx.get('agentDefaultModel')\n  const agentPresets = ctx.get('agentPresets')\n  const workspaceRegistry = ctx.get('workspaceRegistry')\n  const settings = ctx.get('settings')\n  const credentials = ctx.get('credentials')\n  const webServer = ctx.get('webServer')\n  if (agents === undefined || sessions === undefined || sessionPersistence === undefined || defaultModel === undefined || agentPresets === undefined || workspaceRegistry === undefined || settings === undefined || credentials === undefined || webServer === undefined) {\n    throw new Error('dsh-lark requires Harness agent, settings, credentials, workspace, and webServer services')\n  }\n\n  const namespace = LARK_SETTINGS_NAMESPACE as SettingsNamespace\n```\n\n</details>\n\n**依据 2 · 源码核查**：[src/channel.ts:38-46](https://github.com/sugarforever/dsh-lark/blob/155df87e283bfdc90a79fb4ad5debc417cbe9082/src/channel.ts#L38-L46)\n\n事件去重配置。\n\n```text\n    },\n    safety: {\n      chatQueue: { enabled: true },\n      staleMessageWindowMs: 5 * 60_000,\n      dedup: { ttl: 10 * 60_000, maxEntries: 10_000 },\n    },\n  })\n\n  const unsubscribers = [\n```\n\n**依据 3 · 源码核查**：[src/runtime.ts:77-91](https://github.com/sugarforever/dsh-lark/blob/155df87e283bfdc90a79fb4ad5debc417cbe9082/src/runtime.ts#L77-L91)\n\n运行释放。\n\n<details>\n<summary>查看原文（15行）</summary>\n\n```text\n      await this.stopCurrent()\n      this.snapshot = { state: 'stopped' }\n    })\n  }\n\n  private enqueue(operation: () => Promise<void>): Promise<void> {\n    const result = this.operations.then(operation, operation)\n    this.operations = result.catch(() => undefined)\n    return result\n  }\n\n  private async stopCurrent(): Promise<void> {\n    const current = this.current\n    this.current = undefined\n    if (current !== undefined) await current.stop()\n```\n\n</details>\n\n#### 缺口\n\n- 平台重投和重启未回放\n  **影响**：供应商重试可能生成重复消息\n  **进一步探讨**：从两个可信对话记录收到的唯一事件和回应\n\n<a id=\"research-q03\"></a>\n\n### Q03 · 如何试用及撤回平台接入？\n\n**研究主题**：效果与总成本、采用判断、新假设与验证\n\n#### 完整回答\n\n先限测试应用和聊天，以普通内容验证消息到达、返回目标与重启恢复。观察断开后是否仍往来，检查平台授权实际撤销及旧宿主会话留存。发现误转发或停止失败就改回人工工作流。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[src/index.ts:91-101](https://github.com/sugarforever/dsh-lark/blob/155df87e283bfdc90a79fb4ad5debc417cbe9082/src/index.ts#L91-L101)\n\n设置路由和实例销毁。\n\n<details>\n<summary>查看原文（11行）</summary>\n\n```text\n  ctx.effect(() => webServer.register({\n    kind: 'exact',\n    path: STATUS_PATH,\n    handler: (req, res) => handleStatusRequest(req, res, api),\n  }), 'dsh-lark: status route')\n  ctx.effect(() => webServer.register({\n    kind: 'exact',\n    path: APPLY_PATH,\n    handler: (req, res) => handleApplyRequest(req, res, api),\n  }), 'dsh-lark: apply route')\n  ctx.effect(() => () => runtime.dispose(), 'dsh-lark: runtime')\n```\n\n</details>\n\n**依据 2 · 源码核查**：[src/runtime.ts:77-91](https://github.com/sugarforever/dsh-lark/blob/155df87e283bfdc90a79fb4ad5debc417cbe9082/src/runtime.ts#L77-L91)\n\n实际停止路径。\n\n<details>\n<summary>查看原文（15行）</summary>\n\n```text\n      await this.stopCurrent()\n      this.snapshot = { state: 'stopped' }\n    })\n  }\n\n  private enqueue(operation: () => Promise<void>): Promise<void> {\n    const result = this.operations.then(operation, operation)\n    this.operations = result.catch(() => undefined)\n    return result\n  }\n\n  private async stopCurrent(): Promise<void> {\n    const current = this.current\n    this.current = undefined\n    if (current !== undefined) await current.stop()\n```\n\n</details>\n\n#### 缺口\n\n- 平台撤权及账单未知\n  **影响**：停插件与已发消息留存是不同状态\n  **进一步探讨**：分别核会话、平台授权和模型供应商记录\n\n## 工程统计\n\n统计范围：git tracked files at exact commit; component scope only；组件：根；内容摘要：97e2234858412775eeda1eb36e7d74c90a2699d2218bf3c93f6ebb4d3c00c0d8。sloc 0.3.2，TypeScript 5.9.3。\n\n仅统计 Markdown 和指定的 JavaScript／TypeScript 扩展名；Python 等其他语言不纳入，表格不代表全语言代码规模。\n\n| 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |\n|---|---|---:|---:|---:|---:|---:|\n| .md | source | 5 | 708 | — | — | 6716 |\n| .js | source | 1 | 625 | 611 | 63 | — |\n| .ts | source | 13 | 953 | 858 | 21 | — |\n| .tsx | source | 1 | 266 | 240 | 3 | — |\n| .ts | test | 9 | 1028 | 928 | 6 | — |\n\n排除 0 项，解析错误 0 项；默认排除规则是启发式，源文件与打包产物可能重复，不能从行数推算原创量或工时。Markdown 字数与代码行分别计量，未知不填0。\n\n## 能力清单\n\n| 能力 | 主要用途 | 使用条件与边界 |\n| --- | --- | --- |\n| 渠道 | 连接飞书会话和 Agent | 需平台授权和完整宿主服务 |\n\n## 工程亮点\n\n应用接线依赖 agents、sessions、持久化、模型、工作区和连接材料。渠道维护去重窗口，运行层可停止旧实例，卸载时释放。凭据、权限和真实平台回执分别检查。\n\n## 验证与边界\n\n- 已检查：作者 README、包清单、源码路径 package.json、src/conversation.ts、src/index.ts、src/channel.ts、src/runtime.ts、src/config.ts、src/harness.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。\n- 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。\n- 边界：固定根组件及对应 DSH 入口。\n- 下一步：先限测试应用和聊天，以普通内容验证消息到达、返回目标与重启恢复。观察断开后是否仍往来，检查平台授权实际撤销及旧宿主会话留存。发现误转发或停止失败就改回人工工作流。\n"
+    },
+    "artifacts": {
+        "data/runs/2026-12-02-02/sugarforever--dsh-lark/REVIEWED-SOURCE.json": {
+            "content": "{\n  \"repository\": \"sugarforever/dsh-lark\",\n  \"revision\": \"155df87e283bfdc90a79fb4ad5debc417cbe9082\",\n  \"component\": \"\",\n  \"inspected_paths\": [\n    \"README.md\",\n    \"package.json\",\n    \"src/conversation.ts\",\n    \"src/index.ts\",\n    \"src/channel.ts\",\n    \"src/runtime.ts\",\n    \"src/config.ts\",\n    \"src/harness.ts\"\n  ],\n  \"research_questions\": {\n    \"goal\": \"核对DSH 飞书与 Lark 渠道的固定入口、可验证工作流及采用成本。\",\n    \"questions\": [\n      {\n        \"id\": \"Q01\",\n        \"topics\": [\n          \"scenario\",\n          \"contribution\",\n          \"mechanism\"\n        ],\n        \"question\": \"飞书私聊和群消息怎样进入 DSH 并回复原目标？\",\n        \"answer\": \"SDK 以配置域启动 WebSocket，向 SDK 传群提及要求及群允许名单，禁用仅凭全员提及触发；私聊另传 open、allowlist 或 disabled 及私聊名单。插件默认要求提及且私聊为 open，实际策略过滤由 SDK 和飞书应用部署决定。进入 message handler 后，桥按平台域与 chatId，以及存在时的 threadId 选用 DSH 会话；同一普通群会话共享该群的会话键，没有按发送者分出 DSH 会话。桥等待 Agent 空闲，将消息正文交给 followup，再等待空闲、刷会话日志，只接受已完成且非空的助手文本。成功时向原 chatId 发送 Markdown，并关联原 messageId；有 threadId 时启用线程回复。处理失败或 Markdown 发送失败时尝试向同一目标发错误文本，错误文本再失败则只记日志。这些接线说明代码意图，实际群策略、线程呈现和投递结果仍待授权环境验证。\",\n        \"evidence\": [\n          {\n            \"source_path\": \"src/config.ts\",\n            \"line_start\": 64,\n            \"line_end\": 72,\n            \"kind\": \"source_inspection\",\n            \"observation\": \"私聊 open 和群提及要求的默认设置。\"\n          },\n          {\n            \"source_path\": \"src/channel.ts\",\n            \"line_start\": 24,\n            \"line_end\": 44,\n            \"kind\": \"source_inspection\",\n            \"observation\": \"SDK WebSocket、群／私聊策略及去重接线。\"\n          },\n          {\n            \"source_path\": \"src/conversation.ts\",\n            \"line_start\": 12,\n            \"line_end\": 23,\n            \"kind\": \"source_inspection\",\n            \"observation\": \"按聊天或话题构造会话键。\"\n          },\n          {\n            \"source_path\": \"src/harness.ts\",\n            \"line_start\": 63,\n            \"line_end\": 78,\n            \"kind\": \"source_inspection\",\n            \"observation\": \"从平台消息到宿主 followup、持久化和响应。\"\n          },\n          {\n            \"source_path\": \"src/conversation.ts\",\n            \"line_start\": 33,\n            \"line_end\": 51,\n            \"kind\": \"source_inspection\",\n            \"observation\": \"非空输出和完成状态的判断。\"\n          },\n          {\n            \"source_path\": \"src/channel.ts\",\n            \"line_start\": 46,\n            \"line_end\": 64,\n            \"kind\": \"source_inspection\",\n            \"observation\": \"正常回原聊天及线程，失败尝试同目标错误回执。\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"实际平台的群提及、群名单和私聊模式未验证\",\n            \"impact\": \"SDK 归一化与实际应用权限会决定消息能否进入处理器\",\n            \"next_step\": \"在授权试验中用模拟 SDK 分支和私聊、群、话题样本记录放行与拒绝，再由部署人员核正式配置\"\n          },\n          {\n            \"issue\": \"真实线程回复和发送失败结果未验证\",\n            \"impact\": \"正常发送与错误回执可能分别失败，宿主日志不代表平台已送达\",\n            \"next_step\": \"用离线 SDK 替身核对原聊天、原消息号及线程选项，分别模拟模型未产出和两次发送失败\"\n          }\n        ],\n        \"status\": \"partial\"\n      },\n      {\n        \"id\": \"Q02\",\n        \"topics\": [\n          \"mechanism\",\n          \"dependencies\",\n          \"engineering\",\n          \"limitations\"\n        ],\n        \"question\": \"启动与切换怎样避免积累旧运行？\",\n        \"answer\": \"应用接线依赖 agents、sessions、持久化、模型、工作区和连接材料。渠道维护去重窗口，运行层可停止旧实例，卸载时释放。凭据、权限和真实平台回执分别检查。\",\n        \"evidence\": [\n          {\n            \"source_path\": \"src/index.ts\",\n            \"line_start\": 29,\n            \"line_end\": 43,\n            \"observation\": \"宿主依赖与缺失。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"src/channel.ts\",\n            \"line_start\": 38,\n            \"line_end\": 46,\n            \"observation\": \"事件去重配置。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"src/runtime.ts\",\n            \"line_start\": 77,\n            \"line_end\": 91,\n            \"observation\": \"运行释放。\",\n            \"kind\": \"source_inspection\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"平台重投和重启未回放\",\n            \"impact\": \"供应商重试可能生成重复消息\",\n            \"next_step\": \"从两个可信对话记录收到的唯一事件和回应\"\n          }\n        ],\n        \"status\": \"partial\"\n      },\n      {\n        \"id\": \"Q03\",\n        \"topics\": [\n          \"cost\",\n          \"adoption\",\n          \"hypothesis\"\n        ],\n        \"question\": \"如何试用及撤回平台接入？\",\n        \"answer\": \"先限测试应用和聊天，以普通内容验证消息到达、返回目标与重启恢复。观察断开后是否仍往来，检查平台授权实际撤销及旧宿主会话留存。发现误转发或停止失败就改回人工工作流。\",\n        \"evidence\": [\n          {\n            \"source_path\": \"src/index.ts\",\n            \"line_start\": 91,\n            \"line_end\": 101,\n            \"observation\": \"设置路由和实例销毁。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"src/runtime.ts\",\n            \"line_start\": 77,\n            \"line_end\": 91,\n            \"observation\": \"实际停止路径。\",\n            \"kind\": \"source_inspection\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"平台撤权及账单未知\",\n            \"impact\": \"停插件与已发消息留存是不同状态\",\n            \"next_step\": \"分别核会话、平台授权和模型供应商记录\"\n          }\n        ],\n        \"status\": \"partial\"\n      }\n    ]\n  },\n  \"files\": [\n    {\n      \"path\": \"README.md\",\n      \"content\": \"# DeepSeek Harness Lark / 飞书\\n\\n`@sugarforever/dsh-lark` 是一个 DeepSeek Harness Host 插件。安装后，用户可以直接从飞书或 Lark 与 Harness Agent 对话，并继续使用 Harness 中配置的模型、工具、系统提示和会话存储。\\n\\n插件使用飞书官方 `@larksuiteoapi/node-sdk` 的 Channel API，通过 WebSocket 长连接接收消息，不需要公网服务器、域名或 Webhook 回调地址。官方 SDK 负责连接、自动重连、消息去重、过期事件过滤、同一聊天的串行处理、消息格式转换和发送回复；插件负责把飞书会话映射到 Harness Session，再把消息交给 Agent。\\n\\n## 功能\\n\\n- 支持飞书中国版和国际版 Lark。\\n- 使用 WebSocket 长连接接收事件，无需公网回调地址。\\n- 回复会关联原始消息，并保留在原来的话题线程中。\\n- 可以通过白名单限制群聊和单聊用户。\\n- 可以沿用 Harness 默认模型，也可以为飞书渠道指定模型。\\n\\n## 运行要求\\n\\n- Node.js `^22.19.0` 或 `>=24.0.0`。\\n- 已安装或能够通过 `npx` 运行 DeepSeek Harness `0.1.0-rc.6` 或更高的 `0.1.x` 版本。\\n- 一个飞书或 Lark 自建应用。\\n- 应用已经启用机器人能力。\\n- 应用使用长连接接收事件，并订阅 `im.message.receive_v1`。\\n\\n如果尚未运行过 Harness，可以先启动一次 Web Profile：\\n\\n```sh\\nnpx @deepseek-ai/dsh web\\n```\\n\\n首次启动会创建 `web` Profile。默认目录是 `~/.dsh/profiles/web`；如果设置了 `DSH_HOME`，则位于 `$DSH_HOME/profiles/web`。\\n\\n## 创建飞书应用\\n\\n以下名称在飞书中国版和国际版 Lark 控制台中可能略有区别，但配置内容相同。\\n\\n### 创建自建应用\\n\\n1. 打开飞书或 Lark 开发者后台。\\n2. 创建一个企业自建应用。\\n3. 填写应用名称、描述和图标。\\n4. 进入“凭证与基础信息”，记录 App ID 和 App Secret。\\n\\n不要把 App Secret 直接写进仓库中的 YAML 文件。后续通过 Harness Settings 页面保存，或者通过启动环境变量传给插件。\\n\\n### 启用机器人\\n\\n1. 进入“添加应用能力”。\\n2. 添加“机器人”能力。\\n3. 设置机器人名称和头像。\\n\\n### 添加权限\\n\\n默认配置下，应用需要开通以下三个权限：\\n\\n| 权限标识 | 控制台中的权限名称 | 用途 | 是否必需 |\\n| --- | --- | --- | --- |\\n| `im:message.p2p_msg:readonly` | 获取用户发给机器人的单聊消息 | 接收用户与机器人的单聊消息 | 是 |\\n| `im:message.group_at_msg:readonly` | 获取群组中 @机器人的消息 | 接收群聊中明确 @机器人的消息 | 是 |\\n| `im:message:send_as_bot` | 以应用的身份发消息 | 让机器人回复单聊、群聊和话题消息 | 是 |\\n\\n飞书控制台中显示的中文名称可能随平台版本略有调整，应以权限标识为准。添加 `im.message.receive_v1` 事件时，控制台通常也会提示补充前两个接收权限。\\n\\n如果开发者后台支持批量导入权限，可以直接复制下面的配置：\\n\\n```json\\n{\\n  \\\"scopes\\\": {\\n    \\\"tenant\\\": [\\n      \\\"im:message.group_at_msg:readonly\\\",\\n      \\\"im:message.p2p_msg:readonly\\\",\\n      \\\"im:message:send_as_bot\\\"\\n    ],\\n    \\\"user\\\": []\\n  }\\n}\\n```\\n\\n这组配置对应插件的默认行为：接收单聊消息、接收群聊中 @机器人的消息，以及以机器人身份发送回复。导入后仍需在事件订阅中添加 `im.message.receive_v1`，并发布新版本，权限和事件配置才会应用到已安装的机器人。\\n\\n如果需要让机器人处理群聊中没有 @机器人的普通消息，还要额外开通：\\n\\n| 权限标识 | 控制台中的权限名称 | 用途 | 是否必需 |\\n| --- | --- | --- | --- |\\n| `im:message.group_msg` | 获取群组中所有消息 | 配合 `requireMention: false` 接收群内全部消息 | 仅关闭 @限制时需要 |\\n\\n`im:message.group_msg` 的权限范围更大，通常需要企业管理员审批。默认的 `requireMention: true` 不需要申请这个权限。\\n\\n有些企业会直接批准范围更大的 `im:message` 权限，它也可以覆盖消息读取和发送场景，但本插件不要求使用这个宽泛权限。优先申请上表中的最小权限即可。\\n\\n权限变更可能需要企业管理员审批。测试时如果机器人能够加入聊天，但收不到消息或不能回复，先检查权限是否仍处于待审批状态。\\n\\n### 配置长连接事件\\n\\n1. 进入“事件与回调”或“事件订阅”。\\n2. 在事件接收方式中选择“使用长连接接收事件”。\\n3. 不要填写 Webhook 请求地址。\\n4. 添加事件 `im.message.receive_v1`。\\n5. 保存配置。\\n\\n长连接模式由插件主动连接飞书，因此本地电脑、内网服务器和没有公网入口的开发环境都可以运行。\\n\\n### 发布并安装应用\\n\\n1. 创建应用版本。\\n2. 提交审核或发布到测试范围。\\n3. 将应用安装到当前企业或测试企业。\\n4. 在飞书中找到机器人并发起单聊，或者把机器人加入测试群。\\n\\n只修改后台配置但没有发布新版本时，事件和权限通常不会在正式应用中生效。\\n\\n## 安装插件\\n\\n从 npm 安装到 Harness Web Profile：\\n\\n```sh\\nnpx @deepseek-ai/dsh plugin --profile web add @sugarforever/dsh-lark\\n```\\n\\nHarness 的 Agent、Session、Settings 等服务由 Profile Bundle 在运行时提供。\\n插件将这些包声明为 optional peer，以适配 DSH 的 Bundle 加载机制；它不会在\\nProfile 中重复安装另一套 Harness。从 `0.2.3` 起兼容 `0.1.0-rc.7`、\\n`0.1.2-rc.1` 及稳定的 `0.1.x` 版本，并通过 CI 持续验证最新发布的 Harness\\n版本，因此升级到后续 RC 通常不需要重新发布插件。\\n\\n查看已经安装的插件：\\n\\n```sh\\nnpx @deepseek-ai/dsh plugin --profile web list\\n```\\n\\n开发本项目时，也可以安装本地目录：\\n\\n```sh\\ngit clone https://github.com/sugarforever/dsh-lark.git\\ncd dsh-lark\\nnpm install\\nnpm test\\nnpm run typecheck\\nnpm run build\\nnpx @deepseek-ai/dsh plugin --profile web add \\\"$PWD\\\"\\n```\\n\\n插件安装后保持启用，但在 App ID 和 App Secret 尚未配置时不会建立飞书连接。这样安装完成后就能直接配置，而不必编辑 profile patch。\\n\\n## 启动 Harness\\n\\n启动 Web Profile：\\n\\n```sh\\nnpx @deepseek-ai/dsh web\\n```\\n\\n打开 Harness 的 **Settings**，选择 **飞书与 Lark**。这里可以配置 App ID、App Secret、飞书或 Lark 域名、访问策略和 Agent 参数。Provider 和 Model 来自 Harness 当前的模型目录，选择 Provider 后，Model 下拉框只显示该 Provider 的模型；留空时跟随 Harness 默认配置。\\n\\n点击保存后，普通参数写入 `$DSH_HOME/settings.yaml` 的 `lark-channel` section；App Secret 通过 Harness Credentials 保存到 `$DSH_HOME/.credentials.yaml`，不会写入普通 Settings，也不会从 Host 回显到浏览器。\\n\\nSecret 输入框为空不代表凭据丢失。页面会明确显示“Secret 已配置”或“Secret 未配置”：\\n\\n- 已经配置 Secret 时，保持输入框为空并保存其他设置，不会修改或删除现有 Secret。\\n- 在输入框中填写新值并保存，才会替换现有 Secret。\\n- 只有点击“删除已保存的 Secret”，才会删除 Credentials 文件中的值。\\n- 如果 Secret 来自启动环境变量或旧版 patch 中的 `appSecret`，页面会显示只读状态，不能通过 UI 覆盖或删除该来源。\\n\\n配置或凭据变化后，插件会关闭旧 WebSocket 和会话资源，再创建新的 channel，不需要重启 Harness。\\n\\n对于 CI、容器或服务部署，也可以继续使用环境变量。默认 CredentialRef 是 `DSH_LARK_APP_SECRET`，启动环境的同名变量优先于 Credentials 文件：\\n\\n```sh\\nexport DSH_LARK_APP_SECRET=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nnpx @deepseek-ai/dsh web\\n```\\n\\n环境变量来源只读，并且在 Harness 启动时冻结。修改它仍然需要重启进程。App ID 等普通参数可以在 profile patch 中作为 composition base 提供，也可以在配置页面中覆盖：\\n\\n```yaml\\n- id: lark-channel\\n  config:\\n    appId: cli_xxxxxxxxxxxxxxxx\\n    appSecretRef: DSH_LARK_APP_SECRET\\n    domain: feishu\\n```\\n\\n不要再次使用 `insert` 创建同名实例，否则会出现 `duplicate loader entry id: lark-channel`。\\n\\nProfile patch 是基础配置，Settings 页面保存的普通参数是覆盖层。已经通过 UI 保存的 `appId`、`domain` 等值优先于 patch；删除对应的 Settings 覆盖后，才会重新使用 patch 中的值。`appSecretRef` 默认保持为 `DSH_LARK_APP_SECRET`，UI 保存的 Secret 会写到这个引用名对应的 Harness Credential 中。\\n\\n旧版本使用的明文 `appSecret` 仍可作为只读兼容来源，但不建议继续保留。迁移时先在 UI 中保存 Secret 或设置 `DSH_LARK_APP_SECRET`，确认连接成功后，再从 patch 中删除 `appSecret`。\\n\\n连接成功后，终端会出现：\\n\\n```text\\ndsh-lark: WebSocket connected\\n```\\n\\n运行期间如果网络中断，官方 SDK 会尝试重新连接，并输出 `WebSocket reconnecting` 和 `WebSocket reconnected`。\\n\\n## 验证对话\\n\\n### 单聊\\n\\n1. 在飞书中打开机器人。\\n2. 发送一条普通文本消息。\\n3. 等待 Harness 完成当前 Agent turn。\\n4. 机器人会回复这次 turn 最后生成的 assistant 文本。\\n\\n同一个单聊中的后续消息会继续使用同一个 Harness Session，因此能够保留前文。\\nHarness 重启后，插件会恢复对应的持久化 Session；如果该 Session 已经在当前进程中运行，则直接复用现有 Agent，不会重复创建或恢复。\\n\\n### 群聊\\n\\n1. 把机器人加入群聊。\\n2. 使用 `@机器人` 加上问题。\\n3. 机器人会回复触发它的那条消息。\\n\\n默认配置下，没有 @机器人的群消息会被忽略。如果关闭 `requireMention`，还需要确保应用获得接收群内全部消息的权限，并经过企业管理员批准。\\n\\n### 话题群\\n\\n话题中的消息会使用 `chat_id + thread_id` 建立独立 Session。不同话题不会共享对话记录，机器人回复会留在原来的话题中。\\n\\n## 完整配置\\n\\n下面的例子包含目前支持的所有配置项：\\n\\n```yaml\\n- id: lark-channel\\n  disabled: false\\n  config:\\n    appId: cli_xxxxxxxxxxxxxxxx\\n    appSecretRef: DSH_LARK_APP_SECRET\\n    domain: feishu\\n    requireMention: true\\n    dmMode: open\\n    groupAllowlist:\\n      - oc_xxxxxxxxxxxxxxxx\\n    dmAllowlist:\\n      - ou_xxxxxxxxxxxxxxxx\\n    provider: deepseek-official\\n    model: deepseek-v4-flash\\n    workspace: /absolute/path/to/workspace\\n    agentPreset: coding\\n    errorMessage: 抱歉，处理这条消息时遇到了问题，请稍后重试。\\n```\\n\\n| 配置项 | 必填 | 默认值 | 说明 |\\n| --- | --- | --- | --- |\\n| `appId` | 连接时是 | 空字符串 | 飞书或 Lark 应用的 App ID |\\n| `appSecretRef` | 否 | `DSH_LARK_APP_SECRET` | Harness Credentials 中保存 App Secret 的引用名 |\\n| `domain` | 否 | `feishu` | 中国版使用 `feishu`，国际版使用 `lark` |\\n| `requireMention` | 否 | `true` | 群聊是否必须 @机器人 |\\n| `dmMode` | 否 | `open` | 单聊策略：`open`、`allowlist` 或 `disabled` |\\n| `groupAllowlist` | 否 | `[]` | 允许使用机器人的群 `chat_id` 列表；空数组表示不限制 |\\n| `dmAllowlist` | 否 | `[]` | `dmMode: allowlist` 时允许访问的用户 `open_id` 列表 |\\n| `provider` | 否 | Harness 默认值 | 为这个渠道指定模型 Provider |\\n| `model` | 否 | Harness 默认值 | 为这个渠道指定模型 |\\n| `workspace` | 否 | 第一个已注册 Workspace；没有时为 DSH 进程工作目录 | Agent 使用的工作目录；显式路径优先 |\\n| `agentPreset` | 否 | Harness 当前默认 Preset | Agent 使用的 Preset，决定工具、系统提示等组合 |\\n| `errorMessage` | 否 | 内置中文提示 | Agent 执行失败时返回给用户的文本，最长 500 个字符 |\\n\\n`provider` 和 `model` 建议同时设置。如果都不设置，插件会读取 Harness 当前的默认模型配置。\\n\\n### Workspace 和 Agent Preset\\n\\n飞书会话创建 Agent 时会沿用 Harness Web 客户端的两项关键行为：挂载 Agent Preset，并把 Session 关联到 Workspace。Preset 提供该会话的工具、系统提示和其他 Agent 级能力；Workspace 提供 `cwd`，并让会话出现在对应工作区中。\\n\\n- 未配置 `workspace`：使用 Harness Workspace 列表中的第一个工作区。\\n- 已配置 `workspace`：始终使用该路径；如果它已经注册为 Workspace，Session 同时关联到该 Workspace。\\n- Harness 尚无 Workspace：回退到启动 DSH 时的进程工作目录。\\n- 未配置 `agentPreset`：解析 Harness 当前默认 Preset。\\n- 已配置 `agentPreset`：使用指定 Preset；名称不存在时，本次会话创建会失败并向飞书返回安全错误提示。\\n\\n如果希望机器人始终操作固定项目，建议显式配置：\\n\\n```yaml\\nworkspace: /Users/you/github/project\\nagentPreset: coding\\n```\\n\\n升级到包含 Workspace/Preset 关联的版本后，同一飞书聊天会创建新的 v2 Session；旧版本产生的未关联 Session 不会被继续复用。\\n\\n## 访问控制\\n\\n只允许指定群聊使用机器人：\\n\\n```yaml\\nrequireMention: true\\ngroupAllowlist:\\n  - oc_group_one\\n  - oc_group_two\\n```\\n\\n只允许指定用户发起单聊：\\n\\n```yaml\\ndmMode: allowlist\\ndmAllowlist:\\n  - ou_user_one\\n  - ou_user_two\\n```\\n\\n完全关闭单聊：\\n\\n```yaml\\ndmMode: disabled\\n```\\n\\n群聊白名单使用 `chat_id`，单聊白名单使用发送者的 `open_id`。这些标识可以通过飞书 API、事件调试信息或管理员工具取得。生产环境不要开启原始事件日志后长期保留消息内容。\\n\\n## 会话与并发行为\\n\\n- 普通单聊和群聊使用聊天级 Session。\\n- 话题消息使用线程级 Session。\\n- Session 会挂载所选 Agent Preset，并在能匹配注册 Workspace 时关联到该 Workspace。\\n- 飞书 SDK 会对同一聊天中的事件串行处理，避免两个 Agent turn 同时修改同一会话。\\n- 重复事件会在 SDK 的去重窗口内被忽略。\\n- 超过五分钟的延迟事件不会当作新消息处理。\\n- 每次 Agent turn 结束后，插件会要求 Harness 刷新 Session 存储。\\n- 回复只读取当前消息之后产生的 assistant 文本，不会误发上一轮回答。\\n\\n## 安全说明\\n\\n- App Secret 只应存在于 Harness Credentials、启动环境变量或外部 Secret Manager 中。\\n- `$DSH_HOME/.credentials.yaml` 是权限为 `0600` 的明文 YAML，不是加密保险库；同一 OS 用户运行的进程仍可读取。\\n- 插件不会记录 App ID 和 App Secret。\\n- Agent 的异常堆栈不会发送给飞书用户。\\n- 用户只能看到 `errorMessage` 中配置的失败提示。\\n- 会话标识经过 SHA-256 处理，Session ID 不包含原始飞书 `chat_id` 或 `thread_id`。\\n- 一个飞书应用不宜同时运行多个长连接消费者。平台可能在连接之间分发事件，导致单个实例只能收到部分消息。\\n\\n## 常见问题\\n\\n### 启动时提示鉴权失败\\n\\n检查 App ID 和 App Secret 是否来自同一个应用，环境变量是否在启动 DSH 的进程中可见。如果凭据曾经泄露，应先在开发者后台轮换 App Secret。\\n\\n### 终端显示连接成功，但机器人收不到消息\\n\\n依次检查：\\n\\n- 应用是否已经发布并安装到当前企业。\\n- 机器人是否已经加入目标群聊。\\n- 是否订阅了 `im.message.receive_v1`。\\n- 事件接收方式是否为长连接。\\n- 消息权限是否已经通过管理员审批。\\n- 群聊消息是否包含 @机器人。\\n- `groupAllowlist` 是否排除了当前群聊。\\n\\n### 机器人能收到消息，但不能回复\\n\\n检查应用是否拥有发送消息权限，并查看终端中的飞书 API 错误。回复目标被撤回时，官方 SDK 会尝试降级为普通消息；其他权限错误仍需要在应用后台处理。\\n\\n### 单聊被拒绝\\n\\n检查 `dmMode`。当它是 `allowlist` 时，发送者的 `open_id` 必须出现在 `dmAllowlist` 中；当它是 `disabled` 时，所有单聊都会被忽略。\\n\\n### 群聊中不 @机器人也希望触发\\n\\n把 `requireMention` 改成 `false`，并为应用申请接收群内全部消息的权限。这个权限通常需要管理员审批，开启前应同步评估群消息的隐私范围和模型调用成本。\\n\\n### 长连接反复重连\\n\\n检查运行环境能否访问飞书的 HTTPS 和 WebSocket 服务，并检查企业代理、防火墙、TLS 中间人或网络出口限制。不要为同一个应用启动多个插件实例。\\n\\n### 修改配置后没有生效\\n\\n在 Harness **Settings → 飞书与 Lark** 保存后查看其中的 Runtime 状态。Settings 和 Credentials 文件支持热更新，插件会重建 WebSocket。只有修改启动环境变量时才需要重启 Harness。\\n\\n## 升级和卸载\\n\\n升级插件：\\n\\n```sh\\nnpx @deepseek-ai/dsh plugin --profile web update\\n```\\n\\n`update` 会保留 Profile 的 `cordis.patch.yml`、Harness Settings 和 Credentials，因此已有的 App ID、访问策略、Workspace、模型选择和 App Secret 不需要重新填写。升级后重启 `dsh web`，新的 Host 和 Client bundle 才会一起加载。\\n\\n`@sugarforever/dsh-zvec-grep` 是独立插件；需要 Workspace 语义搜索时请单独安装。Lark 插件不会安装或装配它，因此两个插件可以在同一个 Profile 中各自升级。\\n\\n卸载插件：\\n\\n```sh\\nnpx @deepseek-ai/dsh plugin --profile web remove @sugarforever/dsh-lark\\n```\\n\\n卸载后再检查 Web Profile 的 `cordis.patch.yml`，确认没有残留的手工配置实例。环境变量可以随后从服务配置或启动脚本中移除。\\n\\n## 本地开发\\n\\n```sh\\nnpm install\\nnpm test\\nnpm run typecheck\\nnpm run build\\nnpm pack --dry-run\\n```\\n\\n### 用本地构建覆盖已安装版本\\n\\n在仓库中完成构建后执行：\\n\\n```sh\\nnpm install\\nnpm run build\\nnpx @deepseek-ai/dsh plugin --profile web add \\\"$PWD\\\"\\n```\\n\\n这会把 Web Profile 中的 `@sugarforever/dsh-lark` 依赖改为当前本地目录。它只覆盖该 Profile 使用的插件包，不会改写 npm registry 中的生产版本。由于服务端和 Web 客户端 bundle 都在 Harness 启动时加载，安装本地构建后需要重新启动 `dsh web`；之后在 Settings 中修改 Lark 参数仍然可以热生效。\\n\\n恢复 npm 上的生产版本：\\n\\n```sh\\nnpx @deepseek-ai/dsh plugin --profile web remove @sugarforever/dsh-lark\\nnpx @deepseek-ai/dsh plugin --profile web add @sugarforever/dsh-lark\\n```\\n\\n## 版本与发布\\n\\n仓库中的 `.github/workflows/publish.yml` 由已发布的 GitHub Release 触发。工作流会依次完成以下操作：\\n\\n- 检查 Release tag 是否与 `package.json` 版本一致。\\n- 使用 `npm ci` 安装锁定版本的依赖。\\n- 运行测试、类型检查和构建。\\n- 创建 npm tarball，并上传为 GitHub Actions artifact。\\n- 把同一个 tarball 添加到对应的 GitHub Release。\\n- 通过 npm Trusted Publishing 和 GitHub OIDC 发布到 npm。\\n\\n工作流不使用 `NPM_TOKEN`。如果 npm 中已经存在完全相同的版本，工作流会跳过不可重复的 npm 发布，但仍会生成并上传 GitHub artifact 和 Release 附件。\\n\\n### 首次发布\\n\\n如果 `@sugarforever/dsh-lark` 尚未在 npm 中创建，需要先从本地发布第一个版本：\\n\\n```sh\\nnpm login\\nnpm ci\\nnpm test\\nnpm run typecheck\\nnpm run build\\nnpm pack --dry-run\\nnpm publish --access public\\n```\\n\\n首个版本发布后，在 npmjs.com 打开 `@sugarforever/dsh-lark` 的 Settings → Trusted Publisher，选择 GitHub Actions，并填写：\\n\\n- Organization or user：`sugarforever`\\n- Repository：`dsh-lark`\\n- Workflow filename：`publish.yml`\\n- Allowed action：`npm publish`\\n\\n除非 GitHub 工作流也配置了完全相同的 Environment，否则 Trusted Publisher 中不要填写 Environment name。\\n\\n### 发布新版本\\n\\n根据改动范围选择 SemVer 版本类型：\\n\\n```sh\\nnpm version patch\\n# 或 npm version minor\\n# 或 npm version major\\n```\\n\\n`npm version` 会同时更新 `package.json` 和 `package-lock.json`，创建版本提交并生成匹配的 tag。例如版本 `0.1.1` 对应 `v0.1.1`。\\n\\n把提交和 tag 推送到 GitHub：\\n\\n```sh\\ngit push origin main --follow-tags\\n```\\n\\n然后在 GitHub 中为该 tag 创建并发布 Release。发布 Release 后，GitHub Actions 会自动执行 npm 发布流程。如果 tag 去掉 `v` 后与 `package.json` 中的版本不同，工作流会在发布前失败。\\n\\n创建 Release 前，可以在本地运行同样的检查：\\n\\n```sh\\nnpm ci\\nnpm test\\nnpm run typecheck\\nnpm run build\\nnpm pack --dry-run\\n```\\n\\n架构和生命周期说明见 [docs/architecture.md](docs/architecture.md)。\\n\"\n    },\n    {\n      \"path\": \"package.json\",\n      \"content\": \"{\\n  \\\"name\\\": \\\"@sugarforever/dsh-lark\\\",\\n  \\\"version\\\": \\\"0.2.6\\\",\\n  \\\"description\\\": \\\"Feishu/Lark WebSocket channel plugin for DeepSeek Harness\\\",\\n  \\\"repository\\\": {\\n    \\\"type\\\": \\\"git\\\",\\n    \\\"url\\\": \\\"git+https://github.com/sugarforever/dsh-lark.git\\\"\\n  },\\n  \\\"type\\\": \\\"module\\\",\\n  \\\"main\\\": \\\"lib/index.js\\\",\\n  \\\"types\\\": \\\"lib/types/index.d.ts\\\",\\n  \\\"exports\\\": {\\n    \\\".\\\": {\\n      \\\"types\\\": \\\"./lib/types/index.d.ts\\\",\\n      \\\"default\\\": \\\"./lib/index.js\\\"\\n    },\\n    \\\"./client\\\": \\\"./client/client.js\\\",\\n    \\\"./package.json\\\": \\\"./package.json\\\"\\n  },\\n  \\\"dsh\\\": {\\n    \\\"bundle\\\": {\\n      \\\"patch\\\": \\\"./cordis.patch.yml\\\"\\n    },\\n    \\\"client\\\": {\\n      \\\"platform\\\": \\\"web\\\",\\n      \\\"inject\\\": [\\n        \\\"@deepseek-ai/dsh-client-connection\\\",\\n        \\\"@deepseek-ai/dsh-client-runtime\\\",\\n        \\\"@deepseek-ai/dsh-client-locale\\\",\\n        \\\"@deepseek-ai/dsh-client-ui-settings\\\"\\n      ]\\n    }\\n  },\\n  \\\"files\\\": [\\n    \\\"lib/index.js\\\",\\n    \\\"lib/types/**/*.d.ts\\\",\\n    \\\"lib/types/**/*.d.ts.map\\\",\\n    \\\"client/client.js\\\",\\n    \\\"client/client.js.map\\\",\\n    \\\"cordis.patch.yml\\\",\\n    \\\"README.md\\\",\\n    \\\"docs/architecture.md\\\",\\n    \\\"docs/feishu-setup.md\\\",\\n    \\\"CHANGELOG.md\\\",\\n    \\\"LICENSE\\\"\\n  ],\\n  \\\"scripts\\\": {\\n    \\\"build\\\": \\\"tsdown && tsc -p tsconfig.types.json && npm run build:client\\\",\\n    \\\"build:client\\\": \\\"tsdown --config tsdown.client.config.ts\\\",\\n    \\\"typecheck\\\": \\\"tsc --noEmit && tsc -p tsconfig.client.json --noEmit\\\",\\n    \\\"test\\\": \\\"vitest run\\\",\\n    \\\"test:watch\\\": \\\"vitest\\\"\\n  },\\n  \\\"license\\\": \\\"MIT\\\",\\n  \\\"publishConfig\\\": {\\n    \\\"access\\\": \\\"public\\\"\\n  },\\n  \\\"dependencies\\\": {\\n    \\\"@deepseek-ai/schemastery\\\": \\\"^3.18.1\\\",\\n    \\\"@larksuiteoapi/node-sdk\\\": \\\"^1.59.0\\\"\\n  },\\n  \\\"peerDependencies\\\": {\\n    \\\"@deepseek-ai/cordis\\\": \\\"^4.0.1\\\",\\n    \\\"@deepseek-ai/dsh-agent\\\": \\\"^0.1.0-rc.7 || ^0.1.2-rc.1\\\",\\n    \\\"@deepseek-ai/dsh-agent-default-model\\\": \\\"^0.1.0-rc.7 || ^0.1.2-rc.1\\\",\\n    \\\"@deepseek-ai/dsh-agent-presets\\\": \\\"^0.1.0-rc.7 || ^0.1.2-rc.1\\\",\\n    \\\"@deepseek-ai/dsh-credentials\\\": \\\"^0.1.0-rc.7 || ^0.1.2-rc.1\\\",\\n    \\\"@deepseek-ai/dsh-host-webserver\\\": \\\"^0.1.0-rc.7 || ^0.1.2-rc.1\\\",\\n    \\\"@deepseek-ai/dsh-llm\\\": \\\"^0.1.0-rc.7 || ^0.1.2-rc.1\\\",\\n    \\\"@deepseek-ai/dsh-session\\\": \\\"^0.1.0-rc.7 || ^0.1.2-rc.1\\\",\\n    \\\"@deepseek-ai/dsh-session-persistence\\\": \\\"^0.1.0-rc.7 || ^0.1.2-rc.1\\\",\\n    \\\"@deepseek-ai/dsh-settings\\\": \\\"^0.1.0-rc.7 || ^0.1.2-rc.1\\\",\\n    \\\"@deepseek-ai/dsh-workspace\\\": \\\"^0.1.0-rc.7 || ^0.1.2-rc.1\\\"\\n  },\\n  \\\"peerDependenciesMeta\\\": {\\n    \\\"@deepseek-ai/cordis\\\": {\\n      \\\"optional\\\": true\\n    },\\n    \\\"@deepseek-ai/dsh-agent\\\": {\\n      \\\"optional\\\": true\\n    },\\n    \\\"@deepseek-ai/dsh-agent-default-model\\\": {\\n      \\\"optional\\\": true\\n    },\\n    \\\"@deepseek-ai/dsh-agent-presets\\\": {\\n      \\\"optional\\\": true\\n    },\\n    \\\"@deepseek-ai/dsh-credentials\\\": {\\n      \\\"optional\\\": true\\n    },\\n    \\\"@deepseek-ai/dsh-host-webserver\\\": {\\n      \\\"optional\\\": true\\n    },\\n    \\\"@deepseek-ai/dsh-llm\\\": {\\n      \\\"optional\\\": true\\n    },\\n    \\\"@deepseek-ai/dsh-session\\\": {\\n      \\\"optional\\\": true\\n    },\\n    \\\"@deepseek-ai/dsh-session-persistence\\\": {\\n      \\\"optional\\\": true\\n    },\\n    \\\"@deepseek-ai/dsh-settings\\\": {\\n      \\\"optional\\\": true\\n    },\\n    \\\"@deepseek-ai/dsh-workspace\\\": {\\n      \\\"optional\\\": true\\n    }\\n  },\\n  \\\"devDependencies\\\": {\\n    \\\"@deepseek-ai/cordis\\\": \\\"^4.0.1\\\",\\n    \\\"@deepseek-ai/dsh-agent\\\": \\\"^0.1.0-rc.7\\\",\\n    \\\"@deepseek-ai/dsh-agent-default-model\\\": \\\"^0.1.0-rc.7\\\",\\n    \\\"@deepseek-ai/dsh-agent-presets\\\": \\\"^0.1.0-rc.7\\\",\\n    \\\"@deepseek-ai/dsh-client-runtime\\\": \\\"^0.1.0-rc.7\\\",\\n    \\\"@deepseek-ai/dsh-client-ui-primitives\\\": \\\"^0.1.0-rc.7\\\",\\n    \\\"@deepseek-ai/dsh-client-ui-settings\\\": \\\"^0.1.0-rc.7\\\",\\n    \\\"@deepseek-ai/dsh-credentials\\\": \\\"^0.1.0-rc.7\\\",\\n    \\\"@deepseek-ai/dsh-host-webserver\\\": \\\"^0.1.0-rc.7\\\",\\n    \\\"@deepseek-ai/dsh-llm\\\": \\\"^0.1.0-rc.7\\\",\\n    \\\"@deepseek-ai/dsh-scope\\\": \\\"0.1.0-rc.7\\\",\\n    \\\"@deepseek-ai/dsh-session\\\": \\\"^0.1.0-rc.7\\\",\\n    \\\"@deepseek-ai/dsh-session-persistence\\\": \\\"^0.1.0-rc.7\\\",\\n    \\\"@deepseek-ai/dsh-settings\\\": \\\"^0.1.0-rc.7\\\",\\n    \\\"@deepseek-ai/dsh-timeout\\\": \\\"0.1.0-rc.7\\\",\\n    \\\"@deepseek-ai/dsh-workspace\\\": \\\"^0.1.0-rc.7\\\",\\n    \\\"@testing-library/dom\\\": \\\"^10.4.1\\\",\\n    \\\"@testing-library/react\\\": \\\"^16.3.2\\\",\\n    \\\"@types/node\\\": \\\"^22.15.0\\\",\\n    \\\"@types/react\\\": \\\"~18.3.1\\\",\\n    \\\"jsdom\\\": \\\"^26.1.0\\\",\\n    \\\"react\\\": \\\"^18.3.1\\\",\\n    \\\"react-dom\\\": \\\"^18.3.1\\\",\\n    \\\"tsdown\\\": \\\"^0.15.0\\\",\\n    \\\"typescript\\\": \\\"^5.9.3\\\",\\n    \\\"vitest\\\": \\\"^3.2.4\\\"\\n  }\\n}\\n\"\n    },\n    {\n      \"path\": \"src/conversation.ts\",\n      \"content\": \"import { createHash } from 'node:crypto'\\nimport { SessionId } from '@deepseek-ai/dsh-session'\\nimport type { DomainName } from './config.ts'\\n\\nexport interface ConversationMessage {\\n  chatId: string\\n  chatType: 'p2p' | 'group'\\n  threadId?: string\\n  replyToMessageId?: string\\n}\\n\\nexport function conversationKey(message: ConversationMessage): string {\\n  return message.threadId === undefined\\n    ? `chat:${message.chatId}`\\n    : `thread:${message.chatId}:${message.threadId}`\\n}\\n\\nexport function toSessionId(domain: DomainName, key: string): SessionId {\\n  const digest = createHash('sha256').update(`${domain}\\\\0${key}`).digest('hex').slice(0, 40)\\n  // v2 sessions include the Harness workspace and agent-preset composition.\\n  // Keep them separate from sessions created by releases that lacked it.\\n  return SessionId(`lark-v2-${digest}`)\\n}\\n\\ninterface EventLike {\\n  seq: number\\n  type: string\\n  data: Record<string, unknown>\\n}\\n\\nexport interface TurnSummary { text: string; ok: boolean }\\n\\nexport function summarizeTurn(events: readonly EventLike[], firstSeq: number): TurnSummary {\\n  let text = ''\\n  let completed = false\\n  let failed = false\\n  for (const event of events) {\\n    if (event.seq < firstSeq) continue\\n    if (event.type === 'assistant/message') {\\n      const message = event.data.message as { content?: Array<{ type: string; text?: string }> } | undefined\\n      const next = message?.content?.filter(block => block.type === 'text').map(block => block.text ?? '').join('') ?? ''\\n      if (next !== '') text = next\\n    }\\n    if (event.type === 'turn/end') {\\n      const reason = event.data.reason as { kind?: string } | undefined\\n      completed = reason?.kind === 'completed'\\n      failed = reason?.kind === 'error' || reason?.kind === 'cancelled'\\n    }\\n  }\\n  return { text, ok: completed && !failed && text !== '' }\\n}\\n\"\n    },\n    {\n      \"path\": \"src/index.ts\",\n      \"content\": \"import type { Context } from '@deepseek-ai/cordis'\\nimport type {} from '@deepseek-ai/dsh-agent'\\nimport type {} from '@deepseek-ai/dsh-agent-default-model'\\nimport type {} from '@deepseek-ai/dsh-agent-presets'\\nimport { credentialRef } from '@deepseek-ai/dsh-credentials'\\nimport type { SettingsNamespace } from '@deepseek-ai/dsh-settings'\\nimport type {} from '@deepseek-ai/dsh-host-webserver'\\nimport type {} from '@deepseek-ai/dsh-session'\\nimport type {} from '@deepseek-ai/dsh-session-persistence'\\nimport type {} from '@deepseek-ai/dsh-workspace'\\nimport { createLarkChannel } from '@larksuiteoapi/node-sdk'\\nimport { ConfigSchema, LARK_SETTINGS_NAMESPACE, resolveSettingsConfig } from './config.ts'\\nimport type { Config as PluginConfig, SettingsConfig } from './config.ts'\\nimport { HarnessConversationService } from './harness.ts'\\nimport { startChannel } from './channel.ts'\\nimport { LarkRuntime } from './runtime.ts'\\nimport { createSettingsApi } from './settings-api.ts'\\nimport { APPLY_PATH, STATUS_PATH, handleApplyRequest, handleStatusRequest } from './web.ts'\\n\\nexport const name = 'lark-channel'\\nexport const inject = [\\n  'agents', 'sessions', 'sessionPersistence', 'agentDefaultModel', 'agentPresets', 'workspaceRegistry',\\n  'settings', 'credentials', 'webServer',\\n]\\nexport const Config = ConfigSchema\\nexport type { PluginConfig }\\nexport { ConfigSchema } from './config.ts'\\n\\nexport async function apply(ctx: Context, rawConfig: PluginConfig): Promise<void> {\\n  const agents = ctx.get('agents')\\n  const sessions = ctx.get('sessions')\\n  const sessionPersistence = ctx.get('sessionPersistence')\\n  const defaultModel = ctx.get('agentDefaultModel')\\n  const agentPresets = ctx.get('agentPresets')\\n  const workspaceRegistry = ctx.get('workspaceRegistry')\\n  const settings = ctx.get('settings')\\n  const credentials = ctx.get('credentials')\\n  const webServer = ctx.get('webServer')\\n  if (agents === undefined || sessions === undefined || sessionPersistence === undefined || defaultModel === undefined || agentPresets === undefined || workspaceRegistry === undefined || settings === undefined || credentials === undefined || webServer === undefined) {\\n    throw new Error('dsh-lark requires Harness agent, settings, credentials, workspace, and webServer services')\\n  }\\n\\n  const namespace = LARK_SETTINGS_NAMESPACE as SettingsNamespace\\n  const settingsScope = settings.register(\\n    namespace,\\n    ConfigSchema,\\n    { base: rawConfig, applies: 'live' },\\n  )\\n  const currentSettings = (): SettingsConfig => resolveSettingsConfig(settingsScope.get())\\n  let apiUpdateDepth = 0\\n\\n  const runtime = new LarkRuntime({\\n    settings: currentSettings,\\n    resolveSecret: async ref => (await credentials.resolve(credentialRef(ref)))?.value,\\n    start: async config => {\\n      const bridge = new HarnessConversationService({\\n        agents,\\n        sessions,\\n        sessionPersistence,\\n        selection: () => defaultModel.currentSelection(),\\n        agentPresets,\\n        workspaceRegistry,\\n      }, config)\\n      return startChannel(config, bridge, createLarkChannel, ctx.logger, console)\\n    },\\n  })\\n\\n  const api = createSettingsApi({\\n    getSettings: currentSettings,\\n    revision: () => settings.describe({ redactSecrets: true }).find(item => item.ns === namespace)?.revision ?? 0,\\n    beginUpdate: () => { apiUpdateDepth += 1 },\\n    endUpdate: () => { apiUpdateDepth -= 1 },\\n    updateSettings: (patch, unset, expectedRevision) => settings.mutate(namespace, [\\n      ...Object.entries(patch).map(([key, value]) => ({ op: 'set' as const, path: [key], value })),\\n      ...unset.map(key => ({ op: 'unset' as const, path: [key] })),\\n    ], expectedRevision),\\n    credentials: {\\n      set: (ref, value) => credentials.set(credentialRef(ref), value),\\n    },\\n    runtimeStatus: () => runtime.status(),\\n    reconcile: () => runtime.reconcile(),\\n  })\\n\\n  settingsScope.watch(() => apiUpdateDepth > 0 ? undefined : runtime.reconcile())\\n  const onCredentialUpdated = (ref: string) => {\\n    if (apiUpdateDepth === 0 && ref === currentSettings().appSecretRef) void runtime.reconcile()\\n  }\\n  const on = ctx.on.bind(ctx) as (name: string, listener: (ref: string) => void) => unknown\\n  on('credentials/updated', onCredentialUpdated)\\n  on('credentials/reference-updated', onCredentialUpdated)\\n  ctx.effect(() => webServer.register({\\n    kind: 'exact',\\n    path: STATUS_PATH,\\n    handler: (req, res) => handleStatusRequest(req, res, api),\\n  }), 'dsh-lark: status route')\\n  ctx.effect(() => webServer.register({\\n    kind: 'exact',\\n    path: APPLY_PATH,\\n    handler: (req, res) => handleApplyRequest(req, res, api),\\n  }), 'dsh-lark: apply route')\\n  ctx.effect(() => () => runtime.dispose(), 'dsh-lark: runtime')\\n  await runtime.reconcile()\\n}\\n\"\n    },\n    {\n      \"path\": \"src/channel.ts\",\n      \"content\": \"import { Domain, LoggerLevel, createLarkChannel } from '@larksuiteoapi/node-sdk'\\nimport type { LarkChannel, LarkChannelOptions, NormalizedMessage } from '@larksuiteoapi/node-sdk'\\nimport type { RuntimeConfig } from './config.ts'\\nimport type { HarnessConversationService } from './harness.ts'\\n\\nexport type ChannelFactory = (options: LarkChannelOptions) => LarkChannel\\nexport interface PluginLogger {\\n  info(message: string): unknown\\n  warn(message: string): unknown\\n  error(message: string): unknown\\n}\\n\\nexport async function startChannel(\\n  config: Omit<RuntimeConfig, 'appSecretRef'>,\\n  bridge: Pick<HarnessConversationService, 'reply' | 'dispose'>,\\n  factory: ChannelFactory = createLarkChannel,\\n  logger: PluginLogger = console,\\n  terminalLogger?: Pick<PluginLogger, 'error'>,\\n): Promise<() => Promise<void>> {\\n  const logError = (message: string) => {\\n    logger.error(message)\\n    terminalLogger?.error(message)\\n  }\\n  const channel = factory({\\n    appId: config.appId,\\n    appSecret: config.appSecret,\\n    transport: 'websocket',\\n    domain: config.domain === 'lark' ? Domain.Lark : Domain.Feishu,\\n    source: 'dsh-lark',\\n    loggerLevel: LoggerLevel.info,\\n    handshakeTimeoutMs: 15_000,\\n    policy: {\\n      requireMention: config.requireMention,\\n      dmMode: config.dmMode,\\n      groupAllowlist: config.groupAllowlist,\\n      dmAllowlist: config.dmAllowlist,\\n      respondToMentionAll: false,\\n    },\\n    safety: {\\n      chatQueue: { enabled: true },\\n      staleMessageWindowMs: 5 * 60_000,\\n      dedup: { ttl: 10 * 60_000, maxEntries: 10_000 },\\n    },\\n  })\\n\\n  const unsubscribers = [\\n    channel.on('message', async (message: NormalizedMessage) => {\\n      const replyInThread = message.threadId !== undefined\\n      try {\\n        const text = await bridge.reply(message)\\n        await channel.send(message.chatId, { markdown: text }, {\\n          replyTo: message.messageId,\\n          replyInThread,\\n        })\\n      } catch (error: unknown) {\\n        logError(`dsh-lark: message handling failed: ${error instanceof Error ? error.message : String(error)}`)\\n        await channel.send(message.chatId, { text: config.errorMessage }, {\\n          replyTo: message.messageId,\\n          replyInThread,\\n        }).catch((sendError: unknown) => {\\n          logError(`dsh-lark: fallback reply failed: ${sendError instanceof Error ? sendError.message : String(sendError)}`)\\n        })\\n      }\\n    }),\\n    channel.on('reconnecting', () => { logger.warn('dsh-lark: WebSocket reconnecting') }),\\n    channel.on('reconnected', () => { logger.info('dsh-lark: WebSocket reconnected') }),\\n    channel.on('error', (error) => { logError(`dsh-lark: channel error: ${String(error)}`) }),\\n  ]\\n  try {\\n    await channel.connect()\\n  } catch (error) {\\n    const detail = error instanceof Error ? error.message : String(error)\\n    const redacted = config.appSecret === '' ? detail : detail.split(config.appSecret).join('[redacted]')\\n    logError(`dsh-lark: WebSocket connection failed: ${redacted}`)\\n    for (const unsubscribe of unsubscribers) unsubscribe()\\n    await bridge.dispose()\\n    throw error\\n  }\\n  logger.info('dsh-lark: WebSocket connected')\\n\\n  return async () => {\\n    for (const unsubscribe of unsubscribers) unsubscribe()\\n    try {\\n      await channel.disconnect()\\n      logger.info('dsh-lark: WebSocket disconnected')\\n    } finally {\\n      await bridge.dispose()\\n    }\\n  }\\n}\\n\"\n    },\n    {\n      \"path\": \"src/runtime.ts\",\n      \"content\": \"import { resolveRuntimeConfig } from './config.ts'\\nimport type { RuntimeConfig, SettingsConfig } from './config.ts'\\n\\nexport type RuntimeStatus =\\n  | { state: 'unconfigured'; message: string }\\n  | { state: 'connecting' }\\n  | { state: 'connected' }\\n  | { state: 'error'; message: string }\\n  | { state: 'stopped' }\\n\\nexport interface LarkRuntimeDependencies {\\n  settings(): SettingsConfig\\n  resolveSecret(ref: string): Promise<string | undefined>\\n  start(config: RuntimeConfig): Promise<() => Promise<void>>\\n}\\n\\nexport class LarkRuntime {\\n  private current: { fingerprint: string; stop: () => Promise<void> } | undefined\\n  private snapshot: RuntimeStatus = { state: 'unconfigured', message: 'App ID and App Secret are required' }\\n  private operations = Promise.resolve()\\n  private disposed = false\\n\\n  constructor(private readonly deps: LarkRuntimeDependencies) {}\\n\\n  status(): RuntimeStatus {\\n    return { ...this.snapshot }\\n  }\\n\\n  reconcile(): Promise<void> {\\n    return this.enqueue(async () => {\\n      if (this.disposed) return\\n      let secret: string | undefined\\n      let invalidConfig = false\\n      try {\\n        const settings = this.deps.settings()\\n        secret = await this.deps.resolveSecret(settings.appSecretRef) ?? settings.appSecret\\n        let config: RuntimeConfig\\n        try {\\n          config = resolveRuntimeConfig(settings, secret)\\n        } catch (error) {\\n          invalidConfig = true\\n          throw error\\n        }\\n        const fingerprint = JSON.stringify(config)\\n        if (this.current?.fingerprint === fingerprint) return\\n        await this.stopCurrent()\\n        this.snapshot = { state: 'connecting' }\\n        const stop = await this.deps.start(config)\\n        if (this.disposed) {\\n          await stop()\\n          return\\n        }\\n        this.current = { fingerprint, stop }\\n        this.snapshot = { state: 'connected' }\\n      } catch (error) {\\n        let failure = error\\n        if (invalidConfig) {\\n          try {\\n            await this.stopCurrent()\\n          } catch (stopError) {\\n            invalidConfig = false\\n            failure = stopError\\n          }\\n        }\\n        const message = failure instanceof Error ? failure.message : String(failure)\\n        const redacted = secret === undefined || secret === '' ? message : message.split(secret).join('[redacted]')\\n        this.snapshot = invalidConfig\\n          ? { state: 'unconfigured', message: redacted }\\n          : { state: 'error', message: redacted }\\n      }\\n    })\\n  }\\n\\n  dispose(): Promise<void> {\\n    this.disposed = true\\n    return this.enqueue(async () => {\\n      await this.stopCurrent()\\n      this.snapshot = { state: 'stopped' }\\n    })\\n  }\\n\\n  private enqueue(operation: () => Promise<void>): Promise<void> {\\n    const result = this.operations.then(operation, operation)\\n    this.operations = result.catch(() => undefined)\\n    return result\\n  }\\n\\n  private async stopCurrent(): Promise<void> {\\n    const current = this.current\\n    this.current = undefined\\n    if (current !== undefined) await current.stop()\\n  }\\n}\\n\"\n    },\n    {\n      \"path\": \"src/config.ts\",\n      \"content\": \"import z from '@deepseek-ai/schemastery'\\n\\nexport type DomainName = 'feishu' | 'lark'\\nexport type DirectMessageMode = 'open' | 'allowlist' | 'disabled'\\n\\nexport const LARK_APP_SECRET_REF = 'DSH_LARK_APP_SECRET'\\nexport const LARK_SETTINGS_NAMESPACE = 'lark-channel'\\nconst DEFAULT_ERROR_MESSAGE = '抱歉，处理这条消息时遇到了问题，请稍后重试。'\\nconst CREDENTIAL_REF_PATTERN = /^[A-Za-z_][A-Za-z0-9_]*$/u\\n\\nexport interface Config {\\n  appId?: string\\n  /** @deprecated Use appSecretRef with the Harness credentials service. */\\n  appSecret?: string\\n  appSecretRef?: string\\n  domain?: DomainName\\n  requireMention?: boolean\\n  dmMode?: DirectMessageMode\\n  groupAllowlist?: string[]\\n  dmAllowlist?: string[]\\n  provider?: string\\n  model?: string\\n  workspace?: string\\n  agentPreset?: string\\n  errorMessage?: string\\n}\\n\\nexport interface SettingsConfig extends Required<Pick<Config,\\n  'appId' | 'appSecretRef' | 'domain' | 'requireMention' | 'dmMode' | 'groupAllowlist' |\\n  'dmAllowlist' | 'errorMessage'>> {\\n  appSecret?: string\\n  provider?: string\\n  model?: string\\n  workspace?: string\\n  agentPreset?: string\\n}\\n\\nexport interface RuntimeConfig extends Omit<SettingsConfig, 'appSecretRef'> {\\n  appSecret: string\\n  appSecretRef: string\\n}\\n\\nexport const ConfigSchema: z<Config> = z.object({\\n  appId: z.string().default('').description('Feishu/Lark application ID'),\\n  appSecret: z.string().role('secret').description('Legacy literal application secret'),\\n  appSecretRef: z.string().role('credential-ref').default(LARK_APP_SECRET_REF).description('Harness credential reference for the application secret'),\\n  domain: z.union(['feishu', 'lark']).default('feishu'),\\n  requireMention: z.boolean().default(true),\\n  dmMode: z.union(['open', 'allowlist', 'disabled']).default('open'),\\n  groupAllowlist: z.array(z.string()).default([]),\\n  dmAllowlist: z.array(z.string()).default([]),\\n  provider: z.string(),\\n  model: z.string(),\\n  workspace: z.string(),\\n  agentPreset: z.string(),\\n  errorMessage: z.string().default(DEFAULT_ERROR_MESSAGE),\\n})\\n\\nexport function resolveSettingsConfig(config: Config): SettingsConfig {\\n  const appSecretRef = config.appSecretRef ?? LARK_APP_SECRET_REF\\n  if (!CREDENTIAL_REF_PATTERN.test(appSecretRef)) throw new TypeError('appSecretRef must be a POSIX environment variable name')\\n  const errorMessage = config.errorMessage ?? DEFAULT_ERROR_MESSAGE\\n  if (errorMessage.length > 500) throw new TypeError('errorMessage must not exceed 500 characters')\\n  return {\\n    appId: config.appId ?? '',\\n    appSecretRef,\\n    domain: config.domain ?? 'feishu',\\n    requireMention: config.requireMention ?? true,\\n    dmMode: config.dmMode ?? 'open',\\n    groupAllowlist: config.groupAllowlist ?? [],\\n    dmAllowlist: config.dmAllowlist ?? [],\\n    errorMessage,\\n    ...(config.appSecret === undefined ? {} : { appSecret: config.appSecret }),\\n    ...(config.provider === undefined ? {} : { provider: config.provider }),\\n    ...(config.model === undefined ? {} : { model: config.model }),\\n    ...(config.workspace === undefined ? {} : { workspace: config.workspace }),\\n    ...(config.agentPreset === undefined ? {} : { agentPreset: config.agentPreset }),\\n  }\\n}\\n\\nexport function resolveRuntimeConfig(config: SettingsConfig, resolvedSecret?: string): RuntimeConfig {\\n  if (config.appId.trim() === '') throw new TypeError('appId is required')\\n  const appSecret = resolvedSecret?.trim() || config.appSecret?.trim() || ''\\n  if (appSecret === '') throw new TypeError('appSecret is required')\\n  return { ...config, appSecret }\\n}\\n\\n/** @deprecated Use resolveSettingsConfig and resolveRuntimeConfig. */\\nexport function resolveConfig(config: Config): RuntimeConfig {\\n  const settings = resolveSettingsConfig(config)\\n  return resolveRuntimeConfig(settings, settings.appSecret)\\n}\\n\"\n    },\n    {\n      \"path\": \"src/harness.ts\",\n      \"content\": \"import { installModelSelection } from '@deepseek-ai/dsh-agent'\\nimport { createUserMessage } from '@deepseek-ai/dsh-llm'\\nimport { conversationKey, summarizeTurn, toSessionId } from './conversation.ts'\\nimport type { ConversationMessage } from './conversation.ts'\\nimport type { DomainName } from './config.ts'\\n\\ninterface AgentLike {\\n  session: { id: unknown; seq: number } & (\\n    | { snapshotEvents(fromSeq?: number): readonly any[] }\\n    | { events: readonly any[] }\\n  )\\n  whenIdle(): Promise<void>\\n  followup(message: ReturnType<typeof createUserMessage>): void\\n}\\n\\ninterface AgentHandleLike { agent: AgentLike; dispose(): Promise<void> }\\n\\nfunction eventsFrom(session: AgentLike['session'], firstSeq: number): readonly any[] {\\n  return 'snapshotEvents' in session\\n    ? session.snapshotEvents(firstSeq)\\n    : session.events\\n}\\n\\ninterface WorkspaceLike {\\n  path: string\\n  attachSession(sessionId: unknown): Promise<void>\\n}\\n\\nexport interface HarnessDependencies {\\n  agents: {\\n    create: (options: any) => Promise<AgentHandleLike>\\n    resume: (options: any) => Promise<AgentHandleLike>\\n    get: (id: ReturnType<typeof toSessionId>) => AgentLike | undefined\\n  }\\n  sessions: { flush(session: AgentLike['session']): Promise<unknown> }\\n  sessionPersistence: { list(): Promise<Array<{ id: string }>> }\\n  selection(): { provider: string; model: string }\\n  agentPresets: {\\n    resolve(id?: string): Promise<{ id: string }>\\n    mount(agentCtx: Parameters<typeof installModelSelection>[0], id?: string): Promise<unknown>\\n  }\\n  workspaceRegistry: {\\n    list(): WorkspaceLike[]\\n    resolveByPath(path: string): Promise<WorkspaceLike | undefined>\\n  }\\n}\\n\\nexport interface HarnessBridgeConfig {\\n  domain: DomainName\\n  workspace?: string\\n  agentPreset?: string\\n  provider?: string\\n  model?: string\\n}\\n\\nexport interface InboundMessage extends ConversationMessage { content: string }\\n\\nexport class HarnessConversationService {\\n  private readonly handles = new Map<string, Promise<AgentHandleLike>>()\\n\\n  constructor(private readonly deps: HarnessDependencies, private readonly config: HarnessBridgeConfig) {}\\n\\n  async reply(message: InboundMessage): Promise<string> {\\n    const key = conversationKey(message)\\n    const handle = await this.getOrCreate(key)\\n    const agent = handle.agent\\n    await agent.whenIdle()\\n    const firstSeq = agent.session.seq\\n    agent.followup(createUserMessage({\\n      content: [{ type: 'text', text: message.content }],\\n      source: { kind: 'user' },\\n    }))\\n    await agent.whenIdle()\\n    await this.deps.sessions.flush(agent.session)\\n    const result = summarizeTurn(eventsFrom(agent.session, firstSeq), firstSeq)\\n    if (!result.ok) throw new Error('Harness turn did not produce a successful assistant response')\\n    return result.text\\n  }\\n\\n  async dispose(): Promise<void> {\\n    const handles = await Promise.allSettled(this.handles.values())\\n    await Promise.all(handles.flatMap(result => result.status === 'fulfilled' ? [result.value.dispose()] : []))\\n    this.handles.clear()\\n  }\\n\\n  private getOrCreate(key: string): Promise<AgentHandleLike> {\\n    let pending = this.handles.get(key)\\n    if (pending !== undefined) return pending\\n    pending = this.createAgent(key).catch((error: unknown) => {\\n      this.handles.delete(key)\\n      throw error\\n    })\\n    this.handles.set(key, pending)\\n    return pending\\n  }\\n\\n  private async createAgent(key: string): Promise<AgentHandleLike> {\\n    const sessionId = toSessionId(this.config.domain, key)\\n    const liveAgent = this.deps.agents.get(sessionId)\\n    if (liveAgent !== undefined) {\\n      return { agent: liveAgent, dispose: async () => undefined }\\n    }\\n    const fallback = this.deps.selection()\\n    const selection = {\\n      provider: this.config.provider ?? fallback.provider,\\n      model: this.config.model ?? fallback.model,\\n    }\\n    const workspace = this.config.workspace === undefined\\n      ? this.deps.workspaceRegistry.list()[0]\\n      : await this.deps.workspaceRegistry.resolveByPath(this.config.workspace)\\n    const cwd = this.config.workspace ?? workspace?.path ?? process.cwd()\\n    const agentPreset = (await this.deps.agentPresets.resolve(this.config.agentPreset)).id\\n    const setup = async (agentCtx: Parameters<typeof installModelSelection>[0]) => {\\n      installModelSelection(agentCtx, { current: selection, assembled: undefined })\\n      await this.deps.agentPresets.mount(agentCtx, agentPreset)\\n    }\\n    const persisted = (await this.deps.sessionPersistence.list()).some(item => item.id === sessionId)\\n    const handle = persisted\\n      ? await this.deps.agents.resume({ resumeSessionId: sessionId, agentOptions: selection, setup })\\n      : await this.deps.agents.create({\\n        sessionId,\\n        meta: { cwd, agentPreset },\\n        agentOptions: selection,\\n        setup,\\n      })\\n    try {\\n      await workspace?.attachSession(sessionId)\\n    } catch (error: unknown) {\\n      await handle.dispose()\\n      throw error\\n    }\\n    return handle\\n  }\\n}\\n\"\n    }\n  ],\n  \"inventory\": {\n    \"schema_version\": 1,\n    \"revision\": \"155df87e283bfdc90a79fb4ad5debc417cbe9082\",\n    \"component\": \"\",\n    \"coverage\": \"git tracked files at exact commit; component scope only\",\n    \"omitted_non_regular\": [],\n    \"tools\": {\n      \"loc\": {\n        \"name\": \"sloc\",\n        \"version\": \"0.3.2\",\n        \"command\": \"node node_modules/sloc/bin/sloc --format json --details <selected-files-directory>\"\n      },\n      \"parser\": {\n        \"name\": \"typescript\",\n        \"version\": \"5.9.3\"\n      }\n    },\n    \"content_digest\": \"97e2234858412775eeda1eb36e7d74c90a2699d2218bf3c93f6ebb4d3c00c0d8\",\n    \"groups\": [\n      {\n        \"extension\": \".md\",\n        \"role\": \"source\",\n        \"files\": 5,\n        \"lines\": 708,\n        \"words\": 6716\n      },\n      {\n        \"extension\": \".js\",\n        \"role\": \"source\",\n        \"files\": 1,\n        \"lines\": 625,\n        \"code\": 611,\n        \"comments\": 63,\n        \"blank\": 5\n      },\n      {\n        \"extension\": \".ts\",\n        \"role\": \"source\",\n        \"files\": 13,\n        \"lines\": 953,\n        \"code\": 858,\n        \"comments\": 21,\n        \"blank\": 76\n      },\n      {\n        \"extension\": \".tsx\",\n        \"role\": \"source\",\n        \"files\": 1,\n        \"lines\": 266,\n        \"code\": 240,\n        \"comments\": 3,\n        \"blank\": 23\n      },\n      {\n        \"extension\": \".ts\",\n        \"role\": \"test\",\n        \"files\": 9,\n        \"lines\": 1028,\n        \"code\": 928,\n        \"comments\": 6,\n        \"blank\": 99\n      }\n    ],\n    \"excluded\": [],\n    \"skills\": {\n      \"entry_candidates\": [],\n      \"non_example_candidates\": 0,\n      \"status\": \"ownership_and_runtime_registration_require_review\"\n    },\n    \"capabilities\": {\n      \"agents\": [],\n      \"tools\": [],\n      \"commands\": [],\n      \"events\": [\n        {\n          \"path\": \"src/channel.ts\",\n          \"line\": 47,\n          \"api\": \"channel.on\",\n          \"name\": \"message\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"src/channel.ts\",\n          \"line\": 65,\n          \"api\": \"channel.on\",\n          \"name\": \"reconnecting\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"src/channel.ts\",\n          \"line\": 66,\n          \"api\": \"channel.on\",\n          \"name\": \"reconnected\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"src/channel.ts\",\n          \"line\": 67,\n          \"api\": \"channel.on\",\n          \"name\": \"error\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        }\n      ],\n      \"timers\": [],\n      \"ui\": [\n        {\n          \"path\": \"client/client.js\",\n          \"line\": 602,\n          \"api\": \"ctx.slots.register\",\n          \"name\": \"settings.action\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"client/client.js\",\n          \"line\": 607,\n          \"api\": \"ctx.slots.register\",\n          \"name\": \"settings.section\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"src/client/index.ts\",\n          \"line\": 164,\n          \"api\": \"ctx.slots.register\",\n          \"name\": \"settings.action\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"src/client/index.ts\",\n          \"line\": 169,\n          \"api\": \"ctx.slots.register\",\n          \"name\": \"settings.section\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        }\n      ]\n    },\n    \"capability_summary\": {\n      \"agents\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"tools\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"commands\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"events\": {\n        \"literal_names\": [\n          \"error\",\n          \"message\",\n          \"reconnected\",\n          \"reconnecting\"\n        ],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 4,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"timers\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"ui\": {\n        \"literal_names\": [\n          \"settings.action\",\n          \"settings.section\"\n        ],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 2,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      }\n    },\n    \"parse_errors\": [],\n    \"limitations\": [\n      \"LOC uses pinned sloc total; comment and source counts can overlap. Files use visible synthetic staging names because sloc ignores dot-prefixed paths; Markdown is staged as HTML for total lines only, and cjs/mts/cts are staged as js/ts because CLI aliases are ineffective.\",\n      \"Markdown words: one Han character or one contiguous non-Han letter/number word; markup and fenced code included.\",\n      \"Generated/vendor exclusions are heuristics; manually identify copied or bundled third-party code.\",\n      \"Agent counts are preset-definition candidates, not AGENTS.md, prompt roles, spawned instances or runtime availability.\",\n      \"Zero static candidates means not detected, not confirmed absent. YAML/JSON preset composition, aliases, dynamic factories and external providers need manual review.\"\n    ]\n  }\n}\n",
+            "sha256": "22c5e7cdb88cbe0379bf6f0e43a79bda8b9f9ad343a2d2423f71ee9608714dc8"
+        }
+    },
+    "unavailable_artifacts": []
+}

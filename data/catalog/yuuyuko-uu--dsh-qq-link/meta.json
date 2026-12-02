@@ -1,34 +1,34 @@
 {
     "repository": "Yuuyuko-uu/dsh-qq-link",
     "repository_id": 1426614895,
-    "captured_at": "2026-11-13T07:23:12.079Z",
-    "window_start": "2026-10-14T07:23:12.079Z",
-    "stars": 180,
-    "pushed_at": "2026-11-13T05:34:36Z",
+    "captured_at": "2026-12-02T04:21:16.756Z",
+    "window_start": "2026-11-02T04:21:16.756Z",
+    "stars": 193,
+    "pushed_at": "2026-11-27T15:42:42Z",
     "issues": {
-        "open": 0,
-        "closed": 29,
-        "created_30d": 29,
-        "closed_30d": 29,
-        "updated_30d": 29
+        "open": 3,
+        "closed": 30,
+        "created_30d": 11,
+        "closed_30d": 8,
+        "updated_30d": 11
     },
     "errors": [],
     "archived": false,
     "npm": {
         "package_name": "dsh-qq-link",
-        "captured_at": "2026-11-13T01:52:09.761Z",
-        "window_start": "2026-10-14",
-        "window_end": "2026-11-12",
-        "downloads_30d": 6515,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-14:2026-11-12/dsh-qq-link",
+        "captured_at": "2026-11-27T12:32:24.669Z",
+        "window_start": "2026-10-28",
+        "window_end": "2026-11-26",
+        "downloads_30d": 12706,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-28:2026-11-26/dsh-qq-link",
         "error": null,
         "publication": {
             "first_published_at": "2026-10-31T13:29:21.552Z",
-            "captured_at": "2026-11-13T01:52:09.761Z",
+            "captured_at": "2026-11-27T12:32:24.669Z",
             "source_url": "https://registry.npmjs.org/dsh-qq-link",
             "error": null,
-            "latest_version": "1.5.6",
-            "latest_published_at": "2026-11-11T04:16:19.587Z",
+            "latest_version": "1.6.8",
+            "latest_published_at": "2026-11-25T13:41:20.243Z",
             "latest_error": null
         }
     }

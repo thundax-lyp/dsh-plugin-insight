@@ -1,43 +1,39 @@
 {
     "repository": "Yuuyuko-uu/dsh-bili-subagent",
     "repository_id": 1425127697,
-    "captured_at": "2026-11-11T01:54:58.798Z",
-    "window_start": "2026-10-12T01:54:58.798Z",
-    "stars": 108,
-    "pushed_at": "2026-11-07T09:22:35Z",
+    "captured_at": "2026-12-02T04:21:16.756Z",
+    "window_start": "2026-11-02T04:21:16.756Z",
+    "stars": 123,
+    "pushed_at": "2026-12-01T13:59:46Z",
     "issues": {
-        "open": 0,
+        "open": null,
         "closed": 0,
         "created_30d": 0,
-        "closed_30d": null,
-        "updated_30d": null
+        "closed_30d": 0,
+        "updated_30d": 0
     },
     "errors": [
         {
-            "target": "closed_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3AYuuyuko-uu%2Fdsh-bili-subagent%20is%3Aissue%20is%3Aclosed%20closed%3A2026-10-12T01%3A54%3A58.798Z..2026-11-11T01%3A54%3A58.798Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID E9BA:2E5094:14F8FB:16311C:6AF3CC29 and timestamp 2026-11-11 02:00:09 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "updated_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3AYuuyuko-uu%2Fdsh-bili-subagent%20is%3Aissue%20updated%3A2026-10-12T01%3A54%3A58.798Z..2026-11-11T01%3A54%3A58.798Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 90D4:2E0362:112629:1249DA:6AF3CC2A and timestamp 2026-11-11 02:00:11 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+            "target": "open",
+            "message": "GitHub request failed for search/issues?q=repo%3AYuuyuko-uu%2Fdsh-bili-subagent%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID D266:1BB1EA:9267BE:9AE5C9:6B0F9D7B and timestamp 2026-12-02 04:24:28 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
         }
     ],
     "archived": false,
     "npm": {
         "package_name": "dsh-bili-subagent",
-        "captured_at": "2026-11-10T14:57:36.866Z",
-        "window_start": "2026-10-11",
-        "window_end": "2026-11-09",
-        "downloads_30d": 9155,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-11:2026-11-09/dsh-bili-subagent",
+        "captured_at": "2026-12-02T02:45:46.589Z",
+        "window_start": "2026-11-02",
+        "window_end": "2026-12-01",
+        "downloads_30d": 11570,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-02:2026-12-01/dsh-bili-subagent",
         "error": null,
         "publication": {
             "first_published_at": "2026-10-30T05:43:44.655Z",
-            "captured_at": "2026-11-10T14:57:36.866Z",
+            "captured_at": "2026-12-02T02:45:46.589Z",
             "source_url": "https://registry.npmjs.org/dsh-bili-subagent",
             "error": null,
-            "latest_version": "0.9.8",
-            "latest_published_at": "2026-11-03T11:11:10.466Z",
+            "latest_version": "1.0.5",
+            "latest_published_at": "2026-12-01T14:13:18.889Z",
             "latest_error": null
         }
     }

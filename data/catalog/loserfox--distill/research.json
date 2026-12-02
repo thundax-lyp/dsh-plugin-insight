@@ -1,0 +1,442 @@
+{
+    "schema_version": 4,
+    "id": "d7a22e9f21f84f2c35e444f9ad582a9d",
+    "identity": "github:1323384072:root",
+    "slug": "loserfox--distill",
+    "data": {
+        "catalog.plugins": {
+            "id": "github:1323384072:root",
+            "repository_id": 1323384072,
+            "component_id": "root",
+            "repository": "LoserFox/distill",
+            "path": "",
+            "aliases": [],
+            "name": "Distill",
+            "entry_type": "plugin",
+            "technical_category": "agent-workflow",
+            "business_category": "research-knowledge",
+            "tags": [],
+            "availability": "unknown",
+            "research_depth": "source",
+            "fingerprints": {
+                "directory": "0fd4d5c5b4b223c5bdc6e82324d353371914608efc86f513a133ddec90f7ded9",
+                "code": "78a508c8839a0cd4205c95416905d7d5e2e2775e",
+                "maintenance": "6fba7151504192c9cc803d13ebd307d7d3b1fa8802ece8811a348924b949b03a"
+            },
+            "sources": [
+                {
+                    "id": "2026-12-02-02-github-1323384072-root-directory-0",
+                    "url": "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin",
+                    "revision": "8d8c8abdae21e1d80c66cb12006551393ed663fa",
+                    "retrieved_at": "2026-12-02T03:39:39.816Z",
+                    "membership": "present"
+                },
+                {
+                    "id": "2026-12-02-02-github-1323384072-root-directory-1",
+                    "url": "https://github.com/0xsline/awesome-deepseek-harness",
+                    "revision": "e080d529318c1131c7e17e6a85ce7b5e108e8c5d",
+                    "retrieved_at": "2026-12-02T03:39:39.816Z",
+                    "membership": "present"
+                }
+            ],
+            "evidence": [
+                {
+                    "id": "2026-12-02-02-github-1323384072-root-author",
+                    "kind": "author_claim",
+                    "url": "https://github.com/LoserFox/distill/blob/78a508c8839a0cd4205c95416905d7d5e2e2775e/README.md",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/LoserFox/distill",
+                            "commit": "78a508c8839a0cd4205c95416905d7d5e2e2775e",
+                            "path": "README.md",
+                            "content_sha256": "7df0effe03a3aaae5e5305f461b2bc09c0b11a19d63fda071b75611001a0ce2e"
+                        }
+                    ],
+                    "revision": "78a508c8839a0cd4205c95416905d7d5e2e2775e",
+                    "captured_at": "2026-12-02T03:39:39.816Z",
+                    "summary": "依会话事件让评审子代理整理近期用户文字，并把有效提案写成 Skill。",
+                    "artifact": "data/runs/2026-12-02-02/loserfox--distill/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "功能摘要根据作者固定版本材料归纳，不是逐字引文或独立效果验证。"
+                    ]
+                },
+                {
+                    "id": "2026-12-02-02-github-1323384072-root-source",
+                    "kind": "source_inspection",
+                    "url": "https://github.com/LoserFox/distill/blob/78a508c8839a0cd4205c95416905d7d5e2e2775e/cordis.patch.yml",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/LoserFox/distill",
+                            "commit": "78a508c8839a0cd4205c95416905d7d5e2e2775e",
+                            "path": "cordis.patch.yml",
+                            "content_sha256": "c7f88d597e6d628c84130d7169a03584252d648812fff545cd0be6320014d3f9"
+                        },
+                        {
+                            "repository_url": "https://github.com/LoserFox/distill",
+                            "commit": "78a508c8839a0cd4205c95416905d7d5e2e2775e",
+                            "path": "package.json",
+                            "content_sha256": "7233f33135e241b4baf0465fa6c62f9a611f489cb72101901a0f346389a39d42"
+                        },
+                        {
+                            "repository_url": "https://github.com/LoserFox/distill",
+                            "commit": "78a508c8839a0cd4205c95416905d7d5e2e2775e",
+                            "path": "src/index.ts",
+                            "content_sha256": "36b9ea144495f9efd3a0d2cc0bb93ecc77be364cded1cb0c9281f48d5ffddd30"
+                        }
+                    ],
+                    "revision": "78a508c8839a0cd4205c95416905d7d5e2e2775e",
+                    "captured_at": "2026-12-02T03:39:39.816Z",
+                    "summary": "核查 cordis.patch.yml、package.json、src/index.ts；在回合结束时按序号选人类文字，提交至限定工具的子代理，完成后由插件写目标文件。",
+                    "artifact": "data/runs/2026-12-02-02/loserfox--distill/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "固定宿主事件、实际输入与输出、模型依赖和文件检查。",
+                        "只执行本工程的统计和结构验证；没有执行目标插件、测试、安装或真实宿主验收。",
+                        "GitHub/npm 活跃度只作采集背景，未核实独立用户采用或同条件收益对照。"
+                    ]
+                }
+            ],
+            "findings": [
+                {
+                    "id": "scenario",
+                    "topic": "positioning",
+                    "basis": "interpretation",
+                    "text": "团队重复纠正同一类代码交付步骤，希望用经核查的项目 Skill 持久共享。",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1323384072-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1323384072:root",
+                            "area": "code",
+                            "fingerprint": "78a508c8839a0cd4205c95416905d7d5e2e2775e"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:39:39.816Z",
+                    "status": "current"
+                },
+                {
+                    "id": "mechanism",
+                    "topic": "mechanism",
+                    "basis": "supported",
+                    "text": "在回合结束时按序号选人类文字，提交至限定工具的子代理，完成后由插件写目标文件。",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1323384072-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1323384072:root",
+                            "area": "code",
+                            "fingerprint": "78a508c8839a0cd4205c95416905d7d5e2e2775e"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:39:39.816Z",
+                    "status": "current"
+                },
+                {
+                    "id": "scope",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "固定宿主事件、实际输入与输出、模型依赖和文件检查。",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1323384072-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1323384072:root",
+                            "area": "code",
+                            "fingerprint": "78a508c8839a0cd4205c95416905d7d5e2e2775e"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:39:39.816Z",
+                    "status": "current"
+                },
+                {
+                    "id": "distribution",
+                    "topic": "engineering",
+                    "basis": "supported",
+                    "text": "根安装包声明 DSH bundle 并以 lib/index.js 提供宿主代码。",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1323384072-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1323384072:root",
+                            "area": "code",
+                            "fingerprint": "78a508c8839a0cd4205c95416905d7d5e2e2775e"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:39:39.816Z",
+                    "status": "current"
+                },
+                {
+                    "id": "dependencies",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": " | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 | \n | --- | --- | --- | --- | \n | 匹配 DSH 会话与 subagents | 必需 | 监听回合并启动评审 | 无法派发 | \n | 模型及可写 Skill 目录 | 必需 | 生成提案及持久化 | 缺路由或写入失败 | \n | 代码评审与版本控制 | 受控评估 | 人工批准生成文件 | 不得混入团队 Skill | ",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1323384072-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1323384072:root",
+                            "area": "code",
+                            "fingerprint": "78a508c8839a0cd4205c95416905d7d5e2e2775e"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:39:39.816Z",
+                    "status": "current"
+                },
+                {
+                    "id": "cost",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": " | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 | \n | --- | --- | --- | --- | \n | 首次 | 独立宿主及模型路由 | 确认权限和目标目录 | 成本未量化 | \n | 持续 | 额外模型请求 | 审阅每个新提案 | 执行在回合外 | \n | 退出 | 版本历史或独立副本 | 回查落盘及模型记录 | 禁用仍需检查在途任务 | ",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1323384072-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1323384072:root",
+                            "area": "code",
+                            "fingerprint": "78a508c8839a0cd4205c95416905d7d5e2e2775e"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:39:39.816Z",
+                    "status": "current"
+                },
+                {
+                    "id": "adoption",
+                    "topic": "adoption",
+                    "basis": "interpretation",
+                    "text": "当前先观察。[Q04](#research-q04) 需要受控模型路由、可见的背景请求和人工审查原稿能力，否则继续手工维护 Skill。",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1323384072-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1323384072:root",
+                            "area": "code",
+                            "fingerprint": "78a508c8839a0cd4205c95416905d7d5e2e2775e"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:39:39.816Z",
+                    "status": "current"
+                },
+                {
+                    "id": "value",
+                    "topic": "business_value",
+                    "basis": "interpretation",
+                    "text": " | 效果项 | 当前证据支持 | 尚不能确定 | \n | --- | --- | --- | \n | 形成草稿 | 选择用户文字并自动落盘 | 草稿质量与采纳率 | \n | 维持已有文件 | 检查已有路径及标记 | 并发和策略阻断 | \n | 停用 | 关闭挂载和恢复原文件 | 在途动作行为 | ",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1323384072-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1323384072:root",
+                            "area": "code",
+                            "fingerprint": "78a508c8839a0cd4205c95416905d7d5e2e2775e"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:39:39.816Z",
+                    "status": "current"
+                },
+                {
+                    "id": "engineering",
+                    "topic": "engineering",
+                    "basis": "interpretation",
+                    "text": "模型输出结构确认与本地持久化分别发生；提示范围和写入授权须分别检验。",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1323384072-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1323384072:root",
+                            "area": "code",
+                            "fingerprint": "78a508c8839a0cd4205c95416905d7d5e2e2775e"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:39:39.816Z",
+                    "status": "current"
+                },
+                {
+                    "id": "contribution",
+                    "topic": "mechanism",
+                    "basis": "interpretation",
+                    "text": "使后台评审和 Skill 草拟连续完成；人工原流程中的复核点需由使用者补足，见 [Q01](#research-q01)。",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1323384072-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1323384072:root",
+                            "area": "code",
+                            "fingerprint": "78a508c8839a0cd4205c95416905d7d5e2e2775e"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:39:39.816Z",
+                    "status": "current"
+                },
+                {
+                    "id": "critical_question",
+                    "topic": "limitations",
+                    "basis": "design_limit",
+                    "text": "启用时用户文字可送模型，生成提案可自动写。allowUpdate 当前只改变提示候选，已核查写入函数仍需额外看执行策略，见 [Q02](#research-q02)、[Q03](#research-q03)。",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1323384072-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1323384072:root",
+                            "area": "code",
+                            "fingerprint": "78a508c8839a0cd4205c95416905d7d5e2e2775e"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:39:39.816Z",
+                    "status": "current"
+                },
+                {
+                    "id": "innovation_hypothesis",
+                    "topic": "engineering",
+                    "basis": "unverified",
+                    "text": "在同一组通用纠正内容比较自动初稿和人工 Skill，检验维护时长、可复用性与被误收条目，见 [Q04](#research-q04)。",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1323384072-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1323384072:root",
+                            "area": "code",
+                            "fingerprint": "78a508c8839a0cd4205c95416905d7d5e2e2775e"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:39:39.816Z",
+                    "status": "current"
+                }
+            ],
+            "last_checked_at": "2026-12-02T03:39:39.816Z",
+            "innovation_scores": {
+                "rubric": "innovation-v1",
+                "revision": "78a508c8839a0cd4205c95416905d7d5e2e2775e",
+                "reviewed_at": "2026-12-02T03:39:39.816Z",
+                "status": "current",
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1323384072:root",
+                        "area": "code",
+                        "fingerprint": "78a508c8839a0cd4205c95416905d7d5e2e2775e"
+                    }
+                ],
+                "technical": {
+                    "criteria": {
+                        "novelty": 9,
+                        "mechanism": 15,
+                        "transferability": 10,
+                        "simplification": 8
+                    },
+                    "rationale": "作者承认参考 Hermes，区别是 DSH 会话和文件边界的接线，见 [Q01](#research-q01)、[Q03](#research-q03)。",
+                    "basis": "interpretation",
+                    "score": 42,
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1323384072-root-source"
+                    ]
+                },
+                "business": {
+                    "criteria": {
+                        "workflow": 18,
+                        "delivery": 15,
+                        "reach": 5,
+                        "economics": 4
+                    },
+                    "rationale": "把人工从记录首稿改为接受草稿后审核。效果还未验证，见 [Q01](#research-q01)、[Q04](#research-q04)。",
+                    "basis": "interpretation",
+                    "score": 42,
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1323384072-root-source"
+                    ]
+                }
+            },
+            "recommendation": {
+                "rubric": "adoption-v1",
+                "decision": "observe",
+                "reason": "要把重复纠正整理成工作约定的维护者可在独立项目研究 Distill。相比手写初稿，它能从回合积累的用户文字尝试生成完整 Skill，但后台模型请求和写盘都需要审查。模型处理范围或文件回退无法确认时，继续手工维护。",
+                "criteria": {
+                    "scenario": {
+                        "score": 15,
+                        "rationale": "[Q01](#research-q01) 的 src/index.ts:240–272 显示重复纠正到草稿的明确任务，高于 8；团队复用频率未足以支持 23。"
+                    },
+                    "advantage": {
+                        "score": 13,
+                        "rationale": "[Q01](#research-q01) 的 src/index.ts:240–272 和 [Q03](#research-q03) 的 src/index.ts:380–396 支持超过 6 档的草稿生成，是否减少返工未测，低于 19。"
+                    },
+                    "evidence": {
+                        "score": 13,
+                        "rationale": "[Q02](#research-q02) 的 src/index.ts:276–307、327–355 和 [Q03](#research-q03) 的 380–396 覆盖输入、模型和写盘边界，比 6 更直接；未执行，低于 19。"
+                    },
+                    "cost": {
+                        "score": 5,
+                        "rationale": "[Q03](#research-q03) 的 src/index.ts:380–396 说明自动写盘，[Q04](#research-q04) 的 src/index.ts:171–194 可控制新增挂载并保留手工退路，高于 0。模型外发和回合后台写的审核负担使它未到 10。"
+                    }
+                },
+                "score": 46,
+                "revision": "78a508c8839a0cd4205c95416905d7d5e2e2775e",
+                "reviewed_at": "2026-12-02T03:39:39.816Z",
+                "status": "current",
+                "evaluator": "ai",
+                "evidence_ids": [
+                    "2026-12-02-02-github-1323384072-root-source"
+                ],
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1323384072:root",
+                        "area": "code",
+                        "fingerprint": "78a508c8839a0cd4205c95416905d7d5e2e2775e"
+                    }
+                ]
+            }
+        },
+        "publication.records": {
+            "id": "github:1323384072:root",
+            "repository": "LoserFox/distill",
+            "path": "",
+            "revision": "78a508c8839a0cd4205c95416905d7d5e2e2775e",
+            "fingerprints": {
+                "directory": "0fd4d5c5b4b223c5bdc6e82324d353371914608efc86f513a133ddec90f7ded9",
+                "code": "78a508c8839a0cd4205c95416905d7d5e2e2775e",
+                "maintenance": "6fba7151504192c9cc803d13ebd307d7d3b1fa8802ece8811a348924b949b03a"
+            },
+            "source_urls": [
+                "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin",
+                "https://github.com/0xsline/awesome-deepseek-harness"
+            ],
+            "status": "complete",
+            "checked_at": "2026-12-02T03:06:38Z",
+            "analysis_sha256": "142af6111a6cd53251fb9730112387ff1e5a41244db9a55a3eaf6e4d86dd5199"
+        },
+        "publication.metadata": "data/catalog/loserfox--distill/meta.json",
+        "publication.summaries": {
+            "text": "依会话事件让评审子代理整理近期用户文字，并把有效提案写成 Skill。",
+            "revision": "78a508c8839a0cd4205c95416905d7d5e2e2775e",
+            "source_url": "https://github.com/LoserFox/distill/blob/78a508c8839a0cd4205c95416905d7d5e2e2775e/README.md"
+        },
+        "publication.capabilities": {
+            "revision": "78a508c8839a0cd4205c95416905d7d5e2e2775e",
+            "items": {
+                "后台": "按回合选对话、调评审和写项目 Skill。"
+            },
+            "table": " | 能力 | 主要用途 | 使用条件与边界 | \n | --- | --- | --- | \n | 筛选 | 仅取已出现的人类文本 | 按阈值和检查点 | \n | 草拟写入 | 结构化提案经格式校验写盘 | 非人工批准 | "
+        },
+        "publication.advice": {
+            "revision": "78a508c8839a0cd4205c95416905d7d5e2e2775e",
+            "text": "当前先观察。[Q04](#research-q04) 需要受控模型路由、可见的背景请求和人工审查原稿能力，否则继续手工维护 Skill。"
+        },
+        "registry": "data/plugins/loserfox--distill",
+        "reports": "# Distill\n\n> 依会话事件让评审子代理整理近期用户文字，并把有效提案写成 Skill。\n\n## 研究范围\n\n- **仓库**：[LoserFox/distill](https://github.com/LoserFox/distill)\n- **版本号**：0.1.0（[固定提交 78a508c8839a0cd4205c95416905d7d5e2e2775e](https://github.com/LoserFox/distill/tree/78a508c8839a0cd4205c95416905d7d5e2e2775e)）\n- **版本日期**：2026-08-16（固定提交日期，北京时间；不是包发布日期）\n\n## 结论状态\n\n源码确认背景派发与写入分界。未执行宿主，内容质量、安全隔离及真实退出未知。\n\n## 洞察短评\n\n- **用途**：团队重复纠正同一类代码交付步骤，希望用经核查的项目 Skill 持久共享。\n- **亮点**：使后台评审和 Skill 草拟连续完成；人工原流程中的复核点需由使用者补足，见 [Q01](#research-q01)。\n- **思考**：启用时用户文字可送模型，生成提案可自动写。allowUpdate 当前只改变提示候选，已核查写入函数仍需额外看执行策略，见 [Q02](#research-q02)、[Q03](#research-q03)。\n- **建议**：在同一组通用纠正内容比较自动初稿和人工 Skill，检验维护时长、可复用性与被误收条目，见 [Q04](#research-q04)。\n\n采用建议：当前先观察。[Q04](#research-q04) 需要受控模型路由、可见的背景请求和人工审查原稿能力，否则继续手工维护 Skill。\n\n## 核心贡献\n\n使后台评审和 Skill 草拟连续完成；人工原流程中的复核点需由使用者补足，见 [Q01](#research-q01)。\n\n## 关键质疑\n\n启用时用户文字可送模型，生成提案可自动写。allowUpdate 当前只改变提示候选，已核查写入函数仍需额外看执行策略，见 [Q02](#research-q02)、[Q03](#research-q03)。\n\n<a id=\"innovation\"></a>\n\n## 重点创新推演与最小验证\n\n在同一组通用纠正内容比较自动初稿和人工 Skill，检验维护时长、可复用性与被误收条目，见 [Q04](#research-q04)。\n\n在明确授权的隔离宿主用合成内容验证时序、文件审核和停用。\n\n## 场景与替代办法\n\n团队重复纠正同一类代码交付步骤，希望用经核查的项目 Skill 持久共享。\n\n人工看更正记录，经评审后写入项目 Skill。\n\n## 依赖与流程\n\n | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 | \n | --- | --- | --- | --- | \n | 匹配 DSH 会话与 subagents | 必需 | 监听回合并启动评审 | 无法派发 | \n | 模型及可写 Skill 目录 | 必需 | 生成提案及持久化 | 缺路由或写入失败 | \n | 代码评审与版本控制 | 受控评估 | 人工批准生成文件 | 不得混入团队 Skill | \n\n | 步骤 | 执行者与动作 | 成功判据或失败处理 | \n | --- | --- | --- | \n | 准备 | 隔离 profile 和测试项目 | 只放无敏感文字 | \n | 核查 | 对照实际派发事件和源文件 | 知道文字去向和修改范围 | \n | 恢复 | 关插件并恢复测试文件 | 另核已发送内容与待完成任务 | \n\n## 成本与效果\n\n | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 | \n | --- | --- | --- | --- | \n | 首次 | 独立宿主及模型路由 | 确认权限和目标目录 | 成本未量化 | \n | 持续 | 额外模型请求 | 审阅每个新提案 | 执行在回合外 | \n | 退出 | 版本历史或独立副本 | 回查落盘及模型记录 | 禁用仍需检查在途任务 | \n\n | 效果项 | 当前证据支持 | 尚不能确定 | \n | --- | --- | --- | \n | 形成草稿 | 选择用户文字并自动落盘 | 草稿质量与采纳率 | \n | 维持已有文件 | 检查已有路径及标记 | 并发和策略阻断 | \n | 停用 | 关闭挂载和恢复原文件 | 在途动作行为 | \n\n## 研究问题与完整回答\n\n**插件研究总目标**：团队能否从重复工作约定中形成经人复核的 Skill，同时限制后台模型处理和写盘？\n\n<a id=\"research-q01\"></a>\n\n### Q01 · 团队重复纠正怎样转成一个 Skill？\n\n**研究主题**：场景与需求、贡献与相对优势、功能与机制\n\n#### 完整回答\n\n默认开启，回合停止后启动每会话一个等待任务，积累达到最少的人类消息才考虑评审。相对手工编写，它自动把当前窗口交给结构化提案工具，随后写成 Skill。合格条件是项目维护者能在独立文件比对准确性；没有证据显示能判断所有业务约定是否值得持久化。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[src/index.ts:78-89](https://github.com/LoserFox/distill/blob/78a508c8839a0cd4205c95416905d7d5e2e2775e/src/index.ts#L78-L89)\n\n默认开关、门槛与目标。\n\n<details>\n<summary>查看原文（12行）</summary>\n\n```text\nexport const Config: z<Config> = z.object({\n  enabled: z.boolean().default(true),\n  minUserMessages: z.number().step(1).min(1).default(DEFAULT_MIN_USER_MESSAGES),\n  provider: z.string(),\n  model: z.string(),\n  maxTokens: z.number().step(1).min(1).default(DEFAULT_MAX_TOKENS),\n  timeoutMs: z.number().step(1).min(1).max(MAX_TIMER_DELAY_MS).default(DEFAULT_TIMEOUT_MS),\n  targetRoot: z.union([z.const('project'), z.const('user')]).default('project'),\n  agentsHome: z.string(),\n  providerName: z.string().default('spawn'),\n  allowUpdate: z.boolean().default(true),\n})\n```\n\n</details>\n\n**依据 2 · 源码核查**：[src/index.ts:171-191](https://github.com/LoserFox/distill/blob/78a508c8839a0cd4205c95416905d7d5e2e2775e/src/index.ts#L171-L191)\n\n后台事件与同会话待处理。\n\n<details>\n<summary>查看原文（21行）</summary>\n\n```text\nexport function apply(ctx: Context, config: Config = {}): void {\n  const resolved = validateConfig(config)\n  if (!resolved.enabled) return\n  assertObjectJsonSchema(REVIEW_SCHEMA)\n  const pending = new Map<string, Promise<void>>()\n\n  ctx.on('agent/turn-stopping', ({ agent }: { agent: Agent }) => {\n    const session = agent.session\n    if (pending.has(session.id)) return\n    const job = (async () => {\n      try {\n        await reviewOnce(ctx, resolved, agent, session)\n      } catch (error) {\n        ctx.logger.warn(`distill: review failed: ${errorMessage(error)}`)\n      } finally {\n        pending.delete(session.id)\n      }\n    })()\n    pending.set(session.id, job)\n  })\n\n```\n\n</details>\n\n**依据 3 · 源码核查**：[src/index.ts:240-272](https://github.com/LoserFox/distill/blob/78a508c8839a0cd4205c95416905d7d5e2e2775e/src/index.ts#L240-L272)\n\n窗口、派发和本地提案接续。\n\n<details>\n<summary>查看原文（33行）</summary>\n\n```text\nasync function reviewOnce(\n  ctx: Context,\n  config: ResolvedConfig,\n  agent: Agent,\n  session: Session,\n): Promise<void> {\n  const checkpoint = reviewCheckpoints.get(session) ?? session.firstLiveSeq - 1\n  const window = collectWindow(session.events, checkpoint)\n  if (window.messages.length < config.minUserMessages) return\n  const target = resolveTarget(config, agent)\n  if (target === undefined) {\n    ctx.logger.warn('distill: no provider/model available; set both distill config fields or agent options')\n    return\n  }\n  const updatable = config.allowUpdate\n    ? await listOwnedSkillNames(config, session.header.cwd)\n    : []\n  const prompt = buildReviewPrompt(window.messages, updatable)\n  const request: DistillReviewRequestEventData = {\n    messageSeqs: window.messages.map(message => message.seq),\n    route: target,\n    prompt,\n    toolFilter: { allow: [SKILL_TOOL] },\n    maxTokens: config.maxTokens,\n  }\n  reviewCheckpoints.set(session, window.throughSeq)\n  try {\n    ctx.emit('distill/review-request', session, request)\n  } catch (error) {\n    ctx.logger.warn(`distill: review request observer failed: ${errorMessage(error)}`)\n  }\n  const structured = await runReview(ctx, config, agent, prompt, target)\n  await applyProposal(ctx, config, session, structured)\n```\n\n</details>\n\n#### 缺口\n\n- 草稿是否可复用未知\n  **影响**：误写需更正\n  **进一步探讨**：对比无敏感更正的结果\n\n<a id=\"research-q02\"></a>\n\n### Q02 · 评审会有哪些内容送到模型？\n\n**研究主题**：缺陷与关键质疑、工程质量与复用\n\n#### 完整回答\n\n只采人类 user/message 的非空文本，使用配置的 provider/model，缺省继承本会话可用路由。真实请求向子代理提交由文字和可更新文件名构造的提示，所见工具限定为已有 Skill 查看。语义正确和模型服务留存仍无本地保证。检查点在派发前推进，同会话窗口即使后续失败也可能不再自动重试。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[src/index.ts:254-272](https://github.com/LoserFox/distill/blob/78a508c8839a0cd4205c95416905d7d5e2e2775e/src/index.ts#L254-L272)\n\n提示与检查点时序。\n\n<details>\n<summary>查看原文（19行）</summary>\n\n```text\n  const updatable = config.allowUpdate\n    ? await listOwnedSkillNames(config, session.header.cwd)\n    : []\n  const prompt = buildReviewPrompt(window.messages, updatable)\n  const request: DistillReviewRequestEventData = {\n    messageSeqs: window.messages.map(message => message.seq),\n    route: target,\n    prompt,\n    toolFilter: { allow: [SKILL_TOOL] },\n    maxTokens: config.maxTokens,\n  }\n  reviewCheckpoints.set(session, window.throughSeq)\n  try {\n    ctx.emit('distill/review-request', session, request)\n  } catch (error) {\n    ctx.logger.warn(`distill: review request observer failed: ${errorMessage(error)}`)\n  }\n  const structured = await runReview(ctx, config, agent, prompt, target)\n  await applyProposal(ctx, config, session, structured)\n```\n\n</details>\n\n**依据 2 · 源码核查**：[src/index.ts:276-307](https://github.com/LoserFox/distill/blob/78a508c8839a0cd4205c95416905d7d5e2e2775e/src/index.ts#L276-L307)\n\n内容过滤和路由选择。\n\n<details>\n<summary>查看原文（32行）</summary>\n\n```text\nfunction collectWindow(events: readonly SessionEvent[], sinceSeq: number): DistillMessageWindow {\n  const messages: { seq: number; text: string }[] = []\n  let throughSeq = sinceSeq\n  for (const event of events) {\n    if (event.type !== 'user/message' || event.data.source.kind !== 'user') continue\n    if (event.seq <= sinceSeq) continue\n    const text = event.data.content\n      .filter((block): block is Extract<(typeof event.data.content)[number], { type: 'text' }> => block.type === 'text')\n      .map(block => block.text)\n      .join('\\n')\n    if (text.trim().length === 0) continue\n    messages.push({ seq: event.seq, text })\n    throughSeq = event.seq\n  }\n  return { messages, throughSeq }\n}\n\n/** Resolve the explicit route pair or the agent's own route. */\nfunction resolveTarget(\n  config: ResolvedConfig,\n  agent: Agent,\n): DistillTarget | undefined {\n  if (config.provider !== undefined && config.model !== undefined) {\n    return { provider: config.provider, model: config.model }\n  }\n  if (agent.options.provider !== undefined\n    && agent.options.provider.length > 0\n    && agent.options.model !== undefined\n    && agent.options.model.length > 0) {\n    return { provider: agent.options.provider, model: agent.options.model }\n  }\n  return undefined\n```\n\n</details>\n\n**依据 3 · 源码核查**：[src/index.ts:327-355](https://github.com/LoserFox/distill/blob/78a508c8839a0cd4205c95416905d7d5e2e2775e/src/index.ts#L327-L355)\n\n后台请求、截止时间及结构化结果。\n\n<details>\n<summary>查看原文（29行）</summary>\n\n```text\nasync function runReview(\n  ctx: Context,\n  config: ResolvedConfig,\n  agent: Agent,\n  prompt: string,\n  target: DistillTarget,\n): Promise<unknown> {\n  using callDeadline = deadline(undefined, config.timeoutMs, 'DISTILL_TIMEOUT')\n  const content: ContentBlock[] = [{ type: 'text', text: prompt }]\n  const run = await ctx.subagents.start(config.providerName, {\n    label: 'distill-review',\n    prompt: content,\n    parent: agent,\n    signal: callDeadline.signal,\n    agentOptions: { provider: target.provider, model: target.model, maxTokens: config.maxTokens },\n    toolFilter: { allow: [SKILL_TOOL] },\n    outputSchema: REVIEW_SCHEMA,\n  })\n  const result: SubagentResult = await run.result\n  await run.dispose()\n  if (result.stopReason !== 'completed') {\n    ctx.logger.warn(`distill: review subagent ended with ${result.stopReason}`)\n    return undefined\n  }\n  if (result.structured === undefined) {\n    ctx.logger.warn('distill: review subagent finished without a structured proposal')\n    return undefined\n  }\n  return result.structured\n```\n\n</details>\n\n#### 缺口\n\n- 实际模型服务和子代理授权未证\n  **影响**：可能暴露用户原文\n  **进一步探讨**：在无敏感测试会话核查记录的请求与接受的范围\n\n<a id=\"research-q03\"></a>\n\n### Q03 · 本地写入需要谁实际确认？\n\n**研究主题**：缺陷与关键质疑、依赖、兼容与流程\n\n#### 完整回答\n\n格式有效且非 skip 时，插件选本地文件名并检查存在性，新建遇到已有目标跳过，更新要求原文件有标记，其后直接写文件。该函数内没有人工确认。allowUpdate 在准备提示时决定是否给可更新清单，写函数没有对应配置判断，退出策略要核对实际版本。标记、提示和格式限制不能作为内容已经审阅的证明。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[src/index.ts:254-257](https://github.com/LoserFox/distill/blob/78a508c8839a0cd4205c95416905d7d5e2e2775e/src/index.ts#L254-L257)\n\nallowUpdate 控制候选清单。\n\n```text\n  const updatable = config.allowUpdate\n    ? await listOwnedSkillNames(config, session.header.cwd)\n    : []\n  const prompt = buildReviewPrompt(window.messages, updatable)\n```\n\n**依据 2 · 源码核查**：[src/index.ts:366-397](https://github.com/LoserFox/distill/blob/78a508c8839a0cd4205c95416905d7d5e2e2775e/src/index.ts#L366-L397)\n\n写入检查及实际写盘。\n\n<details>\n<summary>查看原文（32行）</summary>\n\n```text\nasync function applyProposal(\n  ctx: Context,\n  config: ResolvedConfig,\n  session: Session,\n  structured: unknown,\n): Promise<void> {\n  if (structured === undefined) return\n  let result: ReflectionResult\n  try {\n    result = parseReflection(structured)\n  } catch (error) {\n    ctx.logger.warn(`distill: invalid review proposal: ${errorMessage(error)}`)\n    return\n  }\n  if (result.kind === 'none') return\n  const filePath = resolveSkillPath(config, session.header.cwd, result.skill.name)\n  const exists = await pathExists(filePath)\n  if (result.action === 'create') {\n    if (exists) {\n      ctx.logger.info(`distill: skill \"${result.skill.name}\" already exists; skipping`)\n      return\n    }\n  } else if (!exists) {\n    ctx.logger.warn(`distill: proposed update for missing skill \"${result.skill.name}\"; skipping`)\n    return\n  } else if (!(await isOwnedSkill(filePath))) {\n    ctx.logger.warn(`distill: proposed update for non-distill-owned skill \"${result.skill.name}\"; skipping`)\n    return\n  }\n  await mkdir(dirname(filePath), { recursive: true })\n  await writeFile(filePath, renderSkillFile(result.skill), { encoding: 'utf8' })\n  ctx.logger.info(`distill: ${result.action === 'create' ? 'created' : 'updated'} skill \"${result.skill.name}\" at ${filePath}`)\n```\n\n</details>\n\n**依据 3 · 源码核查**：[src/index.ts:424-431](https://github.com/LoserFox/distill/blob/78a508c8839a0cd4205c95416905d7d5e2e2775e/src/index.ts#L424-L431)\n\n通过标记判断归属。\n\n```text\nasync function isOwnedSkill(filePath: string): Promise<boolean> {\n  let raw: string\n  try {\n    raw = await readFile(filePath, 'utf8')\n  } catch {\n    return false\n  }\n  return raw.includes(`\\n${DISTILL_MARKER}\\n`)\n```\n\n#### 缺口\n\n- 真实宿主外层审批及多个会话写同一文件未知\n  **影响**：可能需要人工恢复\n  **进一步探讨**：只用隔离目录，记录生成前后差异\n\n<a id=\"research-q04\"></a>\n\n### Q04 · 怎样衡量自动整理能否少做人工？\n\n**研究主题**：效果与总成本、采用判断、新假设与验证\n\n#### 完整回答\n\n保存有版本历史的独立项目，准备重复的合成纠正，比较人工草拟与生成结果的修订量。另记派发次数、模型成本、应跳过情况及文件已写状态。默认开关生效于挂载，session disposed 路径仅从待处理表删除引用，旧任务的取消或回滚需要单独证明；发生未知落盘先按人工文件流程处理。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[package.json:25-34](https://github.com/LoserFox/distill/blob/78a508c8839a0cd4205c95416905d7d5e2e2775e/package.json#L25-L34)\n\n宿主依赖。\n\n<details>\n<summary>查看原文（10行）</summary>\n\n```text\n  \"peerDependencies\": {\n    \"@deepseek-ai/dsh-agent\": \"^0.1.0-rc.6\",\n    \"@deepseek-ai/dsh-llm\": \"^0.0.1-rc.1\",\n    \"@deepseek-ai/dsh-session\": \"^0.0.1-rc.1\",\n    \"@deepseek-ai/dsh-skill\": \"^0.0.1-rc.1\",\n    \"@deepseek-ai/dsh-subagent\": \"^0.0.1-rc.1\",\n    \"@deepseek-ai/dsh-timeout\": \"^0.0.1-rc.1\",\n    \"@deepseek-ai/dsh-tools\": \"^0.0.1-rc.1\",\n    \"@deepseek-ai/cordis\": \"^4.0.1\",\n    \"@deepseek-ai/schemastery\": \"^3.18.1\"\n```\n\n</details>\n\n**依据 2 · 源码核查**：[src/index.ts:171-194](https://github.com/LoserFox/distill/blob/78a508c8839a0cd4205c95416905d7d5e2e2775e/src/index.ts#L171-L194)\n\n挂载开关和 disposed 路径。\n\n<details>\n<summary>查看原文（24行）</summary>\n\n```text\nexport function apply(ctx: Context, config: Config = {}): void {\n  const resolved = validateConfig(config)\n  if (!resolved.enabled) return\n  assertObjectJsonSchema(REVIEW_SCHEMA)\n  const pending = new Map<string, Promise<void>>()\n\n  ctx.on('agent/turn-stopping', ({ agent }: { agent: Agent }) => {\n    const session = agent.session\n    if (pending.has(session.id)) return\n    const job = (async () => {\n      try {\n        await reviewOnce(ctx, resolved, agent, session)\n      } catch (error) {\n        ctx.logger.warn(`distill: review failed: ${errorMessage(error)}`)\n      } finally {\n        pending.delete(session.id)\n      }\n    })()\n    pending.set(session.id, job)\n  })\n\n  ctx.on('session/disposed', (session) => {\n    pending.delete(session.id)\n  })\n```\n\n</details>\n\n**依据 3 · 源码核查**：[src/index.ts:334-349](https://github.com/LoserFox/distill/blob/78a508c8839a0cd4205c95416905d7d5e2e2775e/src/index.ts#L334-L349)\n\n截止及终止分支。\n\n<details>\n<summary>查看原文（16行）</summary>\n\n```text\n  using callDeadline = deadline(undefined, config.timeoutMs, 'DISTILL_TIMEOUT')\n  const content: ContentBlock[] = [{ type: 'text', text: prompt }]\n  const run = await ctx.subagents.start(config.providerName, {\n    label: 'distill-review',\n    prompt: content,\n    parent: agent,\n    signal: callDeadline.signal,\n    agentOptions: { provider: target.provider, model: target.model, maxTokens: config.maxTokens },\n    toolFilter: { allow: [SKILL_TOOL] },\n    outputSchema: REVIEW_SCHEMA,\n  })\n  const result: SubagentResult = await run.result\n  await run.dispose()\n  if (result.stopReason !== 'completed') {\n    ctx.logger.warn(`distill: review subagent ended with ${result.stopReason}`)\n    return undefined\n```\n\n</details>\n\n**依据 4 · 源码核查**：[src/index.ts:380-397](https://github.com/LoserFox/distill/blob/78a508c8839a0cd4205c95416905d7d5e2e2775e/src/index.ts#L380-L397)\n\n文件动作依据。\n\n<details>\n<summary>查看原文（18行）</summary>\n\n```text\n  if (result.kind === 'none') return\n  const filePath = resolveSkillPath(config, session.header.cwd, result.skill.name)\n  const exists = await pathExists(filePath)\n  if (result.action === 'create') {\n    if (exists) {\n      ctx.logger.info(`distill: skill \"${result.skill.name}\" already exists; skipping`)\n      return\n    }\n  } else if (!exists) {\n    ctx.logger.warn(`distill: proposed update for missing skill \"${result.skill.name}\"; skipping`)\n    return\n  } else if (!(await isOwnedSkill(filePath))) {\n    ctx.logger.warn(`distill: proposed update for non-distill-owned skill \"${result.skill.name}\"; skipping`)\n    return\n  }\n  await mkdir(dirname(filePath), { recursive: true })\n  await writeFile(filePath, renderSkillFile(result.skill), { encoding: 'utf8' })\n  ctx.logger.info(`distill: ${result.action === 'create' ? 'created' : 'updated'} skill \"${result.skill.name}\" at ${filePath}`)\n```\n\n</details>\n\n#### 缺口\n\n- 旧任务停用结果与成本未知\n  **影响**：只观察先于广泛安装\n  **进一步探讨**：用无敏点评估对照及验证退出\n\n## 工程统计\n\n统计范围：git tracked files at exact commit; component scope only；组件：根；内容摘要：8d6666334b2e6e671bb44a5475681f5b9f218cc5be4d77be37182fa0972290f1。sloc 0.3.2，TypeScript 5.9.3。\n\n仅统计 Markdown 和指定的 JavaScript／TypeScript 扩展名；Python 等其他语言不纳入，表格不代表全语言代码规模。\n\n| 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |\n|---|---|---:|---:|---:|---:|---:|\n| .js | source | 1 | 564 | 456 | 108 | — |\n| .mjs | source | 1 | 103 | 57 | 38 | — |\n| .md | source | 1 | 62 | — | — | 1488 |\n| .ts | source | 1 | 624 | 457 | 131 | — |\n| .ts | test | 1 | 805 | 718 | 11 | — |\n\n排除 1 项，解析错误 0 项；默认排除规则是启发式，源文件与打包产物可能重复，不能从行数推算原创量或工时。Markdown 字数与代码行分别计量，未知不填0。\n\n## 能力清单\n\n | 能力 | 主要用途 | 使用条件与边界 | \n | --- | --- | --- | \n | 筛选 | 仅取已出现的人类文本 | 按阈值和检查点 | \n | 草拟写入 | 结构化提案经格式校验写盘 | 非人工批准 | \n\n## 工程亮点\n\n模型输出结构确认与本地持久化分别发生；提示范围和写入授权须分别检验。\n\n## 验证与边界\n\n- 已检查：作者 README、包清单、源码路径 cordis.patch.yml、package.json、src/index.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。\n- 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。\n- 边界：固定宿主事件、实际输入与输出、模型依赖和文件检查。\n- 下一步：在明确授权的隔离宿主用合成内容验证时序、文件审核和停用。\n"
+    },
+    "artifacts": {
+        "data/runs/2026-12-02-02/loserfox--distill/REVIEWED-SOURCE.json": {
+            "content": "{\n  \"repository\": \"LoserFox/distill\",\n  \"revision\": \"78a508c8839a0cd4205c95416905d7d5e2e2775e\",\n  \"component\": \"\",\n  \"inspected_paths\": [\n    \"README.md\",\n    \"package.json\",\n    \"cordis.patch.yml\",\n    \"src/index.ts\"\n  ],\n  \"research_questions\": {\n    \"goal\": \"团队能否从重复工作约定中形成经人复核的 Skill，同时限制后台模型处理和写盘？\",\n    \"questions\": [\n      {\n        \"id\": \"Q01\",\n        \"topics\": [\n          \"scenario\",\n          \"contribution\",\n          \"mechanism\"\n        ],\n        \"question\": \"团队重复纠正怎样转成一个 Skill？\",\n        \"answer\": \"默认开启，回合停止后启动每会话一个等待任务，积累达到最少的人类消息才考虑评审。相对手工编写，它自动把当前窗口交给结构化提案工具，随后写成 Skill。合格条件是项目维护者能在独立文件比对准确性；没有证据显示能判断所有业务约定是否值得持久化。\",\n        \"evidence\": [\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"src/index.ts\",\n            \"line_start\": 78,\n            \"line_end\": 89,\n            \"observation\": \"默认开关、门槛与目标。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"src/index.ts\",\n            \"line_start\": 171,\n            \"line_end\": 191,\n            \"observation\": \"后台事件与同会话待处理。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"src/index.ts\",\n            \"line_start\": 240,\n            \"line_end\": 272,\n            \"observation\": \"窗口、派发和本地提案接续。\"\n          }\n        ],\n        \"status\": \"partial\",\n        \"unknowns\": [\n          {\n            \"issue\": \"草稿是否可复用未知\",\n            \"impact\": \"误写需更正\",\n            \"next_step\": \"对比无敏感更正的结果\"\n          }\n        ]\n      },\n      {\n        \"id\": \"Q02\",\n        \"topics\": [\n          \"limitations\",\n          \"engineering\"\n        ],\n        \"question\": \"评审会有哪些内容送到模型？\",\n        \"answer\": \"只采人类 user/message 的非空文本，使用配置的 provider/model，缺省继承本会话可用路由。真实请求向子代理提交由文字和可更新文件名构造的提示，所见工具限定为已有 Skill 查看。语义正确和模型服务留存仍无本地保证。检查点在派发前推进，同会话窗口即使后续失败也可能不再自动重试。\",\n        \"evidence\": [\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"src/index.ts\",\n            \"line_start\": 254,\n            \"line_end\": 272,\n            \"observation\": \"提示与检查点时序。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"src/index.ts\",\n            \"line_start\": 276,\n            \"line_end\": 307,\n            \"observation\": \"内容过滤和路由选择。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"src/index.ts\",\n            \"line_start\": 327,\n            \"line_end\": 355,\n            \"observation\": \"后台请求、截止时间及结构化结果。\"\n          }\n        ],\n        \"status\": \"partial\",\n        \"unknowns\": [\n          {\n            \"issue\": \"实际模型服务和子代理授权未证\",\n            \"impact\": \"可能暴露用户原文\",\n            \"next_step\": \"在无敏感测试会话核查记录的请求与接受的范围\"\n          }\n        ]\n      },\n      {\n        \"id\": \"Q03\",\n        \"topics\": [\n          \"limitations\",\n          \"dependencies\"\n        ],\n        \"question\": \"本地写入需要谁实际确认？\",\n        \"answer\": \"格式有效且非 skip 时，插件选本地文件名并检查存在性，新建遇到已有目标跳过，更新要求原文件有标记，其后直接写文件。该函数内没有人工确认。allowUpdate 在准备提示时决定是否给可更新清单，写函数没有对应配置判断，退出策略要核对实际版本。标记、提示和格式限制不能作为内容已经审阅的证明。\",\n        \"evidence\": [\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"src/index.ts\",\n            \"line_start\": 254,\n            \"line_end\": 257,\n            \"observation\": \"allowUpdate 控制候选清单。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"src/index.ts\",\n            \"line_start\": 366,\n            \"line_end\": 397,\n            \"observation\": \"写入检查及实际写盘。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"src/index.ts\",\n            \"line_start\": 424,\n            \"line_end\": 431,\n            \"observation\": \"通过标记判断归属。\"\n          }\n        ],\n        \"status\": \"partial\",\n        \"unknowns\": [\n          {\n            \"issue\": \"真实宿主外层审批及多个会话写同一文件未知\",\n            \"impact\": \"可能需要人工恢复\",\n            \"next_step\": \"只用隔离目录，记录生成前后差异\"\n          }\n        ]\n      },\n      {\n        \"id\": \"Q04\",\n        \"topics\": [\n          \"cost\",\n          \"adoption\",\n          \"hypothesis\"\n        ],\n        \"question\": \"怎样衡量自动整理能否少做人工？\",\n        \"answer\": \"保存有版本历史的独立项目，准备重复的合成纠正，比较人工草拟与生成结果的修订量。另记派发次数、模型成本、应跳过情况及文件已写状态。默认开关生效于挂载，session disposed 路径仅从待处理表删除引用，旧任务的取消或回滚需要单独证明；发生未知落盘先按人工文件流程处理。\",\n        \"evidence\": [\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"package.json\",\n            \"line_start\": 25,\n            \"line_end\": 34,\n            \"observation\": \"宿主依赖。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"src/index.ts\",\n            \"line_start\": 171,\n            \"line_end\": 194,\n            \"observation\": \"挂载开关和 disposed 路径。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"src/index.ts\",\n            \"line_start\": 334,\n            \"line_end\": 349,\n            \"observation\": \"截止及终止分支。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"src/index.ts\",\n            \"line_start\": 380,\n            \"line_end\": 397,\n            \"observation\": \"文件动作依据。\"\n          }\n        ],\n        \"status\": \"partial\",\n        \"unknowns\": [\n          {\n            \"issue\": \"旧任务停用结果与成本未知\",\n            \"impact\": \"只观察先于广泛安装\",\n            \"next_step\": \"用无敏点评估对照及验证退出\"\n          }\n        ]\n      }\n    ]\n  },\n  \"files\": [\n    {\n      \"path\": \"README.md\",\n      \"content\": \"# distill\\n\\n## 安装（DSH profile bundle）\\n\\n```sh\\n# 从本仓库 checkout 安装到 profile（web / headless 等），bundle 声明自动加入组合层\\ndsh plugin --profile web add <目录|git-url>\\n# 验证\\ndsh --profile web --dump-config | grep distill\\n```\\n\\n- 插入行 id：`distill`（cordis.patch.yml）；不注册任何面向模型的工具或技能——它只挂接 `agent/turn-stopping` 并运行后台反省。\\n- **宿主前提**：dsh 组合必须挂载 `subagent-spawn-in-process`（注册反省子代理使用的 `spawn` 子代理提供方）与 `tool-skill`（子代理可调用的 `skill` 查看器）——两者在 base bundle 中默认存在。\\n- 卸载：`dsh plugin --profile web remove distill`。\\n- 安装后需重启目标 profile 的 DSH 进程（组合层变更不参与 HMR 热更新）。\\n\\n## 概述\\n\\n自动对话反思与技能蒸馏。\\n\\n需要 `ctx.subagents`（`inject: ['subagents']`）以及已注册的子代理提供方——`subagent-spawn-in-process` 插件注册了默认的 `spawn` 提供方——并且部署中包含面向模型的 `skill` 工具（`tool-skill`），反省子代理才能查看技能。反省提示词改编自 Nous Research 的 [hermes-agent](https://github.com/NousResearch/hermes-agent) `_SKILL_REVIEW_PROMPT`（MIT 许可，Copyright (c) 2025 Nous Research），针对本界面做了改写；完整署名见源文件头。\\n\\n## 行为\\n\\n每个回合完成（`agent/turn-stopping` 触发）时，插件会收集自上次蒸馏检查点以来新增的人类 `user/message` 事件；数量达到 `minUserMessages` 后，派发一个后台反省子代理（Hermes Agent 后台反省的形态：受限工具集的全新子代理，在回合之后运行，从不与用户任务争抢）。子代理的提示词携带 Hermes 策展课程、消息窗口帧和可更新技能列表；其工具集白名单只保留 `skill` 查看器，最终答案通过结构化输出契约捕获。派发前会发出非持久化的 Cordis `distill/review-request` 通知，携带精确的路由、提示词、工具白名单和 token 上限；该通知不会写入会话日志。\\n\\n反省子代理提议以下之一：\\n\\n- `{\\\"action\\\": \\\"skip\\\"}` — 无值得保存的内容；本轮结束。\\n- `{\\\"action\\\": \\\"create\\\", \\\"skill\\\": {\\\"name\\\", \\\"description\\\", \\\"whenToUse?\\\", \\\"content\\\"}}` — 一个新技能，写成带 frontmatter 的 `SKILL.md` 包，本地技能提供方会像发现手写技能一样发现它。\\n- `{\\\"action\\\": \\\"update\\\", \\\"skill\\\": {...}}` — 对某个先前蒸馏出的技能的完整替换。\\n\\n每个提议都会经过校验（通过 `isSkillName` 校验 kebab-case 名称，描述和内容非空）。目标文件已存在时 create 被跳过。只有目标文件存在**且**带有插件 `distilled-by: dsh-distill` frontmatter 所有权标记时 update 才会被应用；缺失或非蒸馏所有的目标会跳过并记录警告，因此用户手写、内置和运行时注册的技能永远不会被重写。蒸馏出的文件都带该标记，且只有带标记的技能会出现在子代理的可更新列表中。无论结果如何，检查点都会推进到最后一条已反思消息，因此每轮只覆盖新消息。\\n\\n反思目标优先使用显式配置的 `provider`/`model` 对（两者需同时配置），否则使用已结束 agent 自身的 `agent.options` 路由。两者都不存在时本轮跳过并记录警告。子代理运行在 `providerName` 指定的子代理提供方上；提供方缺失、或运行失败、被取消、无捕获结果时只记录警告，绝不会使循环崩溃。\\n\\n## 配置\\n\\n| 字段 | 默认值 | 含义 |\\n|---|---|---|\\n| `enabled` | `true` | 总开关。 |\\n| `minUserMessages` | `3` | 触发一次反省所需的新增人类用户消息数。 |\\n| `provider` / `model` | 未设置 | 显式辅助路由；必须同时提供。默认使用 agent 自身路由。 |\\n| `maxTokens` | `2048` | 反省子代理输出 token 上限。 |\\n| `timeoutMs` | `30000` | 反省的端到端截止时间。 |\\n| `targetRoot` | `project` | `project` 写入 `<git-root>/.agents/skills`；`user` 写入 `~/.agents/skills`。 |\\n| `providerName` | `spawn` | 反省子代理使用的子代理提供方注册名。 |\\n| `allowUpdate` | `true` | 是否允许反省更新先前蒸馏出的技能；`false` 时只提供 create。 |\\n\\n## 模型体验\\n\\n主对话不注册任何工具或提示，插件从不改变其表面。唯一的模型可见效果是间接的：后台运行一个带 `skill` 工具的反省子代理（它看到与主 agent 相同的目录，可在提议前查看任意技能内容），写入或更新的技能会在后续轮次出现在 `dsh-tool-skill` 目录中。反省派发通过仅运行期的 `distill/review-request` 通知暴露给观察者，不写入会话日志，也不进入对话循环；需要跨进程审计的部署应由监听方自行持久化该通知。\\n\\n## 已知限制与后续工作\\n\\n- **仅整文件更新** — update 会重写整个 `SKILL.md`；不支持局部补丁或支持文件（`references/` / `templates/` / `scripts/`）写入。提示词把支持文件意图并入正文或跳过。\\n- **所有权标记按来源选择** — 本变更之前蒸馏出的技能没有 `distilled-by` 标记，会被当作用户所有（永不更新），除非用户重新创建或手动标记。\\n- **检查点仅限当前进程** — 检查点保存在内存中；恢复或 fork 的会话从 `Session.firstLiveSeq` 开始，只处理本进程新增的消息。上一个进程中尚未达到阈值的消息不会结转。\\n- **既有受损日志需单独修复** — 本版本不再写入 `session/distill-review-request`，但已经含有该未知事件的日志仍需为事件信封补上 `ignorable: true` 或使用宿主提供的修复工具后才能重新加载。\\n- **项目目标需要 git 根** — 没有 `.git` 祖先时，项目目标回退到会话 cwd。\\n- **每个会话一次进行中的反省** — 反省进行期间到达的已结束回合会被跳过；下一次结算会重新评估。\\n- **反省子代理依赖部署的工具** — 子代理的 `skill` 工具和目录来自同一部署中的 `tool-skill`；没有它的部署仍会运行反省，但子代理在提议前无法查看技能。\\n\"\n    },\n    {\n      \"path\": \"package.json\",\n      \"content\": \"{\\n  \\\"name\\\": \\\"@loserfox/distill\\\",\\n  \\\"description\\\": \\\"Automatic conversation reflection and skill distillation for the DeepSeek Harness\\\",\\n  \\\"version\\\": \\\"0.1.0\\\",\\n  \\\"type\\\": \\\"module\\\",\\n  \\\"main\\\": \\\"lib/index.js\\\",\\n  \\\"types\\\": \\\"lib/types/index.d.ts\\\",\\n  \\\"exports\\\": {\\n    \\\".\\\": {\\n      \\\"types\\\": \\\"./lib/types/index.d.ts\\\",\\n      \\\"default\\\": \\\"./lib/index.js\\\"\\n    },\\n    \\\"./package.json\\\": \\\"./package.json\\\"\\n  },\\n  \\\"files\\\": [\\n    \\\"lib\\\",\\n    \\\"cordis.patch.yml\\\"\\n  ],\\n  \\\"license\\\": \\\"BSD-3-Clause\\\",\\n  \\\"dsh\\\": {\\n    \\\"bundle\\\": {\\n      \\\"patch\\\": \\\"./cordis.patch.yml\\\"\\n    }\\n  },\\n  \\\"peerDependencies\\\": {\\n    \\\"@deepseek-ai/dsh-agent\\\": \\\"^0.1.0-rc.6\\\",\\n    \\\"@deepseek-ai/dsh-llm\\\": \\\"^0.0.1-rc.1\\\",\\n    \\\"@deepseek-ai/dsh-session\\\": \\\"^0.0.1-rc.1\\\",\\n    \\\"@deepseek-ai/dsh-skill\\\": \\\"^0.0.1-rc.1\\\",\\n    \\\"@deepseek-ai/dsh-subagent\\\": \\\"^0.0.1-rc.1\\\",\\n    \\\"@deepseek-ai/dsh-timeout\\\": \\\"^0.0.1-rc.1\\\",\\n    \\\"@deepseek-ai/dsh-tools\\\": \\\"^0.0.1-rc.1\\\",\\n    \\\"@deepseek-ai/cordis\\\": \\\"^4.0.1\\\",\\n    \\\"@deepseek-ai/schemastery\\\": \\\"^3.18.1\\\"\\n  },\\n  \\\"devDependencies\\\": {\\n    \\\"typescript\\\": \\\"^5.9.0\\\"\\n  }\\n}\\n\"\n    },\n    {\n      \"path\": \"cordis.patch.yml\",\n      \"content\": \"# distill bundle patch: mounts the distill row into the profile composition.\\n# The row name resolves through the profile directory's node_modules (the\\n# bundle is installed there by `dsh plugin --profile <name> add <dir>`).\\n- insert:\\n    - id: distill\\n      name: '@loserfox/distill'\\n\"\n    },\n    {\n      \"path\": \"src/index.ts\",\n      \"content\": \"/**\\n * Automatic conversation reflection and skill distillation.\\n *\\n * Listens for `agent/turn-stopping` and, after enough new user messages accumulate,\\n * spawns a background review subagent over the recent conversation (Hermes\\n * Agent's background-review shape: a forked agent with a restricted toolset,\\n * running after the turn, never competing with the user's task). When the\\n * review proposes a reusable workflow, the plugin writes it as a local\\n * `SKILL.md` bundle — or rewrites one it previously distilled — that\\n * `dsh-skill-filesystem` discovers like any hand-authored skill, closing the\\n * learning loop without model-facing tools in the main session.\\n *\\n * The review prompt is adapted from Nous Research's `hermes-agent`\\n * `_SKILL_REVIEW_PROMPT` (MIT License, Copyright (c) 2025 Nous Research;\\n * https://github.com/NousResearch/hermes-agent), which owns the curation\\n * philosophy, signals, and anti-patterns below; only the tool references and\\n * output contract were reworked for this surface: the review child may only\\n * view skills (the `skill` tool) and must report its proposal through the\\n * structured-output contract.\\n *\\n * @module distill\\n */\\n\\nimport { accessSync } from 'node:fs'\\nimport { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'\\nimport { dirname, join, resolve } from 'node:path'\\nimport { homedir } from 'node:os'\\nimport { access } from 'node:fs/promises'\\nimport type { Context } from '@deepseek-ai/cordis'\\nimport z from '@deepseek-ai/schemastery'\\nimport type { Agent } from '@deepseek-ai/dsh-agent'\\nimport type { SubagentResult } from '@deepseek-ai/dsh-subagent'\\nimport type { ContentBlock } from '@deepseek-ai/dsh-llm'\\nimport type { Session } from '@deepseek-ai/dsh-session'\\nimport type { SessionEvent } from '@deepseek-ai/dsh-session'\\nimport { isSkillName } from '@deepseek-ai/dsh-skill'\\nimport { assertObjectJsonSchema, type ObjectJsonSchema } from '@deepseek-ai/dsh-tools'\\nimport { deadline, MAX_TIMER_DELAY_MS } from '@deepseek-ai/dsh-timeout'\\n\\nexport const name = 'distill'\\nexport const inject = ['subagents']\\n\\nconst DEFAULT_MIN_USER_MESSAGES = 3\\nconst DEFAULT_MAX_TOKENS = 2048\\nconst DEFAULT_TIMEOUT_MS = 30_000\\n/** The model-facing skill viewer the review child may use (`dsh-tool-skill`). */\\nconst SKILL_TOOL = 'skill'\\n/** Frontmatter marker proving one `SKILL.md` was created by this plugin. */\\nconst DISTILL_MARKER = 'distilled-by: dsh-distill'\\n/** Handoff cursor that survives plugin-fiber reloads without retaining disposed sessions. */\\nconst reviewCheckpoints = new WeakMap<Session, number>()\\n\\n/** Distillation plugin configuration. */\\nexport interface Config {\\n  /** Master switch; defaults to true. */\\n  enabled?: boolean\\n  /** New human user messages required before one reflection runs; defaults to 3. */\\n  minUserMessages?: number\\n  /** Explicit provider route; must be paired with `model`. Defaults to the agent's own route. */\\n  provider?: string\\n  /** Explicit model id; must be paired with `provider`. Defaults to the agent's own route. */\\n  model?: string\\n  /** Reflection output-token cap; defaults to 2048. */\\n  maxTokens?: number\\n  /** Reflection deadline in milliseconds; defaults to 30000. */\\n  timeoutMs?: number\\n  /** Skill target root; defaults to `project` (`.agents/skills` under the git root). */\\n  targetRoot?: 'project' | 'user'\\n  /** User agent root override for the `user` target; defaults to `$DSH_AGENTS_HOME` or the home directory. */\\n  agentsHome?: string\\n  /** Subagent provider registry name used for the review child; defaults to `spawn`. */\\n  providerName?: string\\n  /** Whether the review may update previously distilled skills; defaults to true. */\\n  allowUpdate?: boolean\\n}\\n\\n/** Validate and detach distillation configuration. */\\nexport const Config: z<Config> = z.object({\\n  enabled: z.boolean().default(true),\\n  minUserMessages: z.number().step(1).min(1).default(DEFAULT_MIN_USER_MESSAGES),\\n  provider: z.string(),\\n  model: z.string(),\\n  maxTokens: z.number().step(1).min(1).default(DEFAULT_MAX_TOKENS),\\n  timeoutMs: z.number().step(1).min(1).max(MAX_TIMER_DELAY_MS).default(DEFAULT_TIMEOUT_MS),\\n  targetRoot: z.union([z.const('project'), z.const('user')]).default('project'),\\n  agentsHome: z.string(),\\n  providerName: z.string().default('spawn'),\\n  allowUpdate: z.boolean().default(true),\\n})\\n\\n/** Exact model-visible request emitted before one review dispatch. */\\nexport interface DistillReviewRequestEventData {\\n  /** Exact human `user/message` seqs represented in the review window. */\\n  readonly messageSeqs: number[]\\n  /** Exact review subagent route. */\\n  readonly route: { provider: string; model: string }\\n  /** Exact child prompt (curriculum, updatable list, and framed messages). */\\n  readonly prompt: string\\n  /** Exact child tool whitelist. */\\n  readonly toolFilter: { allow: readonly string[] }\\n  /** Exact child output-token cap. */\\n  readonly maxTokens: number\\n}\\n\\ndeclare module '@deepseek-ai/cordis' {\\n  interface Events {\\n    /** Ephemeral pre-dispatch notification; never written to the session log. */\\n    'distill/review-request'(session: Session, request: DistillReviewRequestEventData): void\\n  }\\n}\\n\\n/** One distilled skill proposal extracted from the reflection output. */\\nexport interface DistilledSkill {\\n  readonly name: string\\n  readonly description: string\\n  readonly whenToUse?: string\\n  readonly content: string\\n}\\n\\n/** Structured review result: a create/update proposal or an explicit skip. */\\nexport type ReflectionResult =\\n  | { kind: 'none' }\\n  | { kind: 'skill'; action: 'create' | 'update'; skill: DistilledSkill }\\n\\n/** Reflection target resolution for one agent. */\\nexport interface DistillTarget {\\n  readonly provider: string\\n  readonly model: string\\n}\\n\\n/** One committed-token window of human user messages. */\\nexport interface DistillMessageWindow {\\n  readonly messages: readonly { seq: number; text: string }[]\\n  readonly throughSeq: number\\n}\\n\\n/**\\n * The structured-output contract the review child must satisfy: one object\\n * with an `action` (`create` / `update` / `skip`) and, for the two writing\\n * actions, a complete skill proposal. The `skill` object is deliberately not\\n * required at schema level so `skip` needs no dummy payload; the plugin\\n * enforces presence for writing actions in {@link parseReflection}.\\n */\\nconst REVIEW_SCHEMA: ObjectJsonSchema = {\\n  type: 'object',\\n  additionalProperties: false,\\n  properties: {\\n    action: { type: 'string', enum: ['create', 'update', 'skip'] },\\n    skill: {\\n      type: 'object',\\n      additionalProperties: false,\\n      properties: {\\n        name: { type: 'string' },\\n        description: { type: 'string' },\\n        whenToUse: { type: 'string' },\\n        content: { type: 'string' },\\n      },\\n      required: ['name', 'description', 'content'],\\n    },\\n  },\\n  required: ['action'],\\n}\\n\\n/**\\n * Register the distillation plugin: review scheduling on `agent/turn-stopping`,\\n * background subagent dispatch, and `SKILL.md` materialization into a local\\n * skill root.\\n * @param ctx - context exposing the subagent and skill services.\\n * @param config - validated plugin configuration.\\n */\\nexport function apply(ctx: Context, config: Config = {}): void {\\n  const resolved = validateConfig(config)\\n  if (!resolved.enabled) return\\n  assertObjectJsonSchema(REVIEW_SCHEMA)\\n  const pending = new Map<string, Promise<void>>()\\n\\n  ctx.on('agent/turn-stopping', ({ agent }: { agent: Agent }) => {\\n    const session = agent.session\\n    if (pending.has(session.id)) return\\n    const job = (async () => {\\n      try {\\n        await reviewOnce(ctx, resolved, agent, session)\\n      } catch (error) {\\n        ctx.logger.warn(`distill: review failed: ${errorMessage(error)}`)\\n      } finally {\\n        pending.delete(session.id)\\n      }\\n    })()\\n    pending.set(session.id, job)\\n  })\\n\\n  ctx.on('session/disposed', (session) => {\\n    pending.delete(session.id)\\n  })\\n}\\n\\n/** Validate and normalize the plugin configuration. */\\nfunction validateConfig(config: Config): ResolvedConfig {\\n  const hasProvider = config.provider !== undefined\\n  const hasModel = config.model !== undefined\\n  if (hasProvider !== hasModel) {\\n    throw new Error('distill: provider and model must be supplied together')\\n  }\\n  return {\\n    enabled: config.enabled ?? true,\\n    minUserMessages: config.minUserMessages ?? DEFAULT_MIN_USER_MESSAGES,\\n    provider: config.provider,\\n    model: config.model,\\n    maxTokens: config.maxTokens ?? DEFAULT_MAX_TOKENS,\\n    timeoutMs: config.timeoutMs ?? DEFAULT_TIMEOUT_MS,\\n    targetRoot: config.targetRoot ?? 'project',\\n    agentsHome: config.agentsHome,\\n    providerName: config.providerName ?? 'spawn',\\n    allowUpdate: config.allowUpdate ?? true,\\n  }\\n}\\n\\n/** Validated distillation configuration with optional route preservation. */\\ninterface ResolvedConfig {\\n  readonly enabled: boolean\\n  readonly minUserMessages: number\\n  readonly provider: string | undefined\\n  readonly model: string | undefined\\n  readonly maxTokens: number\\n  readonly timeoutMs: number\\n  readonly targetRoot: 'project' | 'user'\\n  readonly agentsHome: string | undefined\\n  readonly providerName: string\\n  readonly allowUpdate: boolean\\n}\\n\\n/**\\n * Run one review pass over the messages accumulated since the last recorded\\n * distillation checkpoint, then materialize the proposed skill change.\\n * @param ctx - context exposing the subagent and skill services.\\n * @param config - validated plugin configuration.\\n * @param agent - the settled agent whose session is the distillation source.\\n * @param session - the agent's live session.\\n */\\nasync function reviewOnce(\\n  ctx: Context,\\n  config: ResolvedConfig,\\n  agent: Agent,\\n  session: Session,\\n): Promise<void> {\\n  const checkpoint = reviewCheckpoints.get(session) ?? session.firstLiveSeq - 1\\n  const window = collectWindow(session.events, checkpoint)\\n  if (window.messages.length < config.minUserMessages) return\\n  const target = resolveTarget(config, agent)\\n  if (target === undefined) {\\n    ctx.logger.warn('distill: no provider/model available; set both distill config fields or agent options')\\n    return\\n  }\\n  const updatable = config.allowUpdate\\n    ? await listOwnedSkillNames(config, session.header.cwd)\\n    : []\\n  const prompt = buildReviewPrompt(window.messages, updatable)\\n  const request: DistillReviewRequestEventData = {\\n    messageSeqs: window.messages.map(message => message.seq),\\n    route: target,\\n    prompt,\\n    toolFilter: { allow: [SKILL_TOOL] },\\n    maxTokens: config.maxTokens,\\n  }\\n  reviewCheckpoints.set(session, window.throughSeq)\\n  try {\\n    ctx.emit('distill/review-request', session, request)\\n  } catch (error) {\\n    ctx.logger.warn(`distill: review request observer failed: ${errorMessage(error)}`)\\n  }\\n  const structured = await runReview(ctx, config, agent, prompt, target)\\n  await applyProposal(ctx, config, session, structured)\\n}\\n\\n/** Extract human user-message text after the last distillation checkpoint. */\\nfunction collectWindow(events: readonly SessionEvent[], sinceSeq: number): DistillMessageWindow {\\n  const messages: { seq: number; text: string }[] = []\\n  let throughSeq = sinceSeq\\n  for (const event of events) {\\n    if (event.type !== 'user/message' || event.data.source.kind !== 'user') continue\\n    if (event.seq <= sinceSeq) continue\\n    const text = event.data.content\\n      .filter((block): block is Extract<(typeof event.data.content)[number], { type: 'text' }> => block.type === 'text')\\n      .map(block => block.text)\\n      .join('\\\\n')\\n    if (text.trim().length === 0) continue\\n    messages.push({ seq: event.seq, text })\\n    throughSeq = event.seq\\n  }\\n  return { messages, throughSeq }\\n}\\n\\n/** Resolve the explicit route pair or the agent's own route. */\\nfunction resolveTarget(\\n  config: ResolvedConfig,\\n  agent: Agent,\\n): DistillTarget | undefined {\\n  if (config.provider !== undefined && config.model !== undefined) {\\n    return { provider: config.provider, model: config.model }\\n  }\\n  if (agent.options.provider !== undefined\\n    && agent.options.provider.length > 0\\n    && agent.options.model !== undefined\\n    && agent.options.model.length > 0) {\\n    return { provider: agent.options.provider, model: agent.options.model }\\n  }\\n  return undefined\\n}\\n\\n/**\\n * Spawn the background review subagent and return its structured proposal.\\n *\\n * The child runs as a fresh agent on the configured provider with a tool\\n * whitelist limited to the model-facing `skill` viewer (Hermes' skill_view\\n * analog), the resolved auxiliary route, and the structured-output contract.\\n * The run is detached from the settled turn: the caller owns the result\\n * promise and disposes the run after settlement, so the review never blocks\\n * the loop, and the shared deadline cancels the child on timeout.\\n * @param ctx - context exposing the subagent service.\\n * @param config - validated plugin configuration.\\n * @param agent - the settled parent agent authorizing the delegation.\\n * @param prompt - the exact review prompt delivered as the child's user message.\\n * @param target - the resolved auxiliary route.\\n * @returns the captured structured proposal, or `undefined` when the child\\n *   failed, was cancelled, or finished without a valid capture.\\n */\\nasync function runReview(\\n  ctx: Context,\\n  config: ResolvedConfig,\\n  agent: Agent,\\n  prompt: string,\\n  target: DistillTarget,\\n): Promise<unknown> {\\n  using callDeadline = deadline(undefined, config.timeoutMs, 'DISTILL_TIMEOUT')\\n  const content: ContentBlock[] = [{ type: 'text', text: prompt }]\\n  const run = await ctx.subagents.start(config.providerName, {\\n    label: 'distill-review',\\n    prompt: content,\\n    parent: agent,\\n    signal: callDeadline.signal,\\n    agentOptions: { provider: target.provider, model: target.model, maxTokens: config.maxTokens },\\n    toolFilter: { allow: [SKILL_TOOL] },\\n    outputSchema: REVIEW_SCHEMA,\\n  })\\n  const result: SubagentResult = await run.result\\n  await run.dispose()\\n  if (result.stopReason !== 'completed') {\\n    ctx.logger.warn(`distill: review subagent ended with ${result.stopReason}`)\\n    return undefined\\n  }\\n  if (result.structured === undefined) {\\n    ctx.logger.warn('distill: review subagent finished without a structured proposal')\\n    return undefined\\n  }\\n  return result.structured\\n}\\n\\n/**\\n * Apply one validated proposal: create writes a new bundle, update rewrites an\\n * existing distill-owned bundle; every other combination is skipped.\\n * @param ctx - context exposing the skill service.\\n * @param config - validated plugin configuration.\\n * @param session - the source session (carries the workspace cwd).\\n * @param structured - the raw structured review result.\\n */\\nasync function applyProposal(\\n  ctx: Context,\\n  config: ResolvedConfig,\\n  session: Session,\\n  structured: unknown,\\n): Promise<void> {\\n  if (structured === undefined) return\\n  let result: ReflectionResult\\n  try {\\n    result = parseReflection(structured)\\n  } catch (error) {\\n    ctx.logger.warn(`distill: invalid review proposal: ${errorMessage(error)}`)\\n    return\\n  }\\n  if (result.kind === 'none') return\\n  const filePath = resolveSkillPath(config, session.header.cwd, result.skill.name)\\n  const exists = await pathExists(filePath)\\n  if (result.action === 'create') {\\n    if (exists) {\\n      ctx.logger.info(`distill: skill \\\"${result.skill.name}\\\" already exists; skipping`)\\n      return\\n    }\\n  } else if (!exists) {\\n    ctx.logger.warn(`distill: proposed update for missing skill \\\"${result.skill.name}\\\"; skipping`)\\n    return\\n  } else if (!(await isOwnedSkill(filePath))) {\\n    ctx.logger.warn(`distill: proposed update for non-distill-owned skill \\\"${result.skill.name}\\\"; skipping`)\\n    return\\n  }\\n  await mkdir(dirname(filePath), { recursive: true })\\n  await writeFile(filePath, renderSkillFile(result.skill), { encoding: 'utf8' })\\n  ctx.logger.info(`distill: ${result.action === 'create' ? 'created' : 'updated'} skill \\\"${result.skill.name}\\\" at ${filePath}`)\\n}\\n\\n/** List names of distill-owned skills (files carrying the ownership marker) under the target root. */\\nasync function listOwnedSkillNames(\\n  config: ResolvedConfig,\\n  cwd: string | undefined,\\n): Promise<string[]> {\\n  const root = skillRoot(config, cwd)\\n  let entries\\n  try {\\n    entries = await readdir(root, { withFileTypes: true })\\n  } catch {\\n    // A missing root simply means nothing was distilled yet.\\n    return []\\n  }\\n  const names: string[] = []\\n  for (const entry of entries) {\\n    if (!entry.isDirectory()) continue\\n    const filePath = join(root, entry.name, 'SKILL.md')\\n    if (!(await pathExists(filePath))) continue\\n    if (await isOwnedSkill(filePath)) names.push(entry.name)\\n  }\\n  return names\\n}\\n\\n/** Whether one existing `SKILL.md` carries this plugin's ownership marker. */\\nasync function isOwnedSkill(filePath: string): Promise<boolean> {\\n  let raw: string\\n  try {\\n    raw = await readFile(filePath, 'utf8')\\n  } catch {\\n    return false\\n  }\\n  return raw.includes(`\\\\n${DISTILL_MARKER}\\\\n`)\\n}\\n\\n/**\\n * Build the review prompt: the Hermes curation curriculum plus this surface's\\n * contract, followed by the framed message window.\\n *\\n * The curation text is adapted from Nous Research's hermes-agent\\n * `_SKILL_REVIEW_PROMPT` (MIT License, Copyright (c) 2025 Nous Research).\\n * Hermes tool references (skill_view, skills_list, skill_manage, curator,\\n * hub installs, /skill-name) map onto this surface as follows: the skill\\n * catalog is injected automatically and the child may view any skill with the\\n * `skill` tool; the only writable targets are new skills and the distill-owned\\n * skills named in the updatable list; support files and unlisted skills are\\n * off-limits and map to a skip.\\n * @param messages - the framed review window.\\n * @param updatable - names of distill-owned skills the review may rewrite.\\n * @returns the complete review prompt.\\n */\\nfunction buildReviewPrompt(\\n  messages: readonly { seq: number; text: string }[],\\n  updatable: readonly string[],\\n): string {\\n  return [\\n    'You are the background skill reviewer. Review the conversation window below and propose a skill-library update. Be ACTIVE — most sessions produce at least one skill update, even if small. A pass that does nothing is a missed learning opportunity, not a neutral outcome.',\\n    '',\\n    'Target shape of the library: CLASS-LEVEL skills, each with a rich SKILL.md. Not a long flat list of narrow one-session-one-skill entries. This shapes WHAT you propose, not WHETHER you propose.',\\n    '',\\n    'Signals to look for (any one of these warrants action):',\\n    '  • User corrected your style, tone, format, legibility, or verbosity. Frustration signals like \\\\'stop doing X\\\\', \\\\'this is too verbose\\\\', \\\\'don\\\\'t format like this\\\\', \\\\'why are you explaining\\\\', \\\\'just give me the answer\\\\', \\\\'you always do Y and I hate it\\\\', or an explicit \\\\'remember this\\\\' are FIRST-CLASS skill signals, not just memory signals. Propose updating the relevant skill so the next session starts already knowing.',\\n    '  • User corrected your workflow, approach, or sequence of steps. Encode the correction as a pitfall or explicit step in the skill that governs that class of task.',\\n    '  • Non-trivial technique, fix, workaround, debugging path, or tool-usage pattern emerged that a future session would benefit from. Capture it.',\\n    '  • A skill that got loaded or consulted this session turned out to be wrong, missing a step, or outdated. Patch it NOW.',\\n    '',\\n    'Preference order — prefer the earliest action that fits, but do pick one when a signal above fired:',\\n    '  1. UPDATE A DISTILL-OWNED SKILL. The updatable list below names the only skills you may rewrite (this plugin\\\\'s own previous distillations). Use the `skill` tool to view one\\\\'s current content first; then propose the COMPLETE replacement SKILL.md body in `content` — the whole skill is rewritten, so carry over everything worth keeping.',\\n    '  2. CREATE A NEW CLASS-LEVEL UMBRELLA SKILL when no updatable skill covers the class. The name MUST be at the class level. The name MUST NOT be a specific PR number, error string, feature codename, library-alone name, or \\\\'fix-X / debug-Y / audit-Z-today\\\\' session artifact. If the proposed name only makes sense for today\\\\'s task, it\\\\'s wrong. If the name already appears in the available-skills catalog, prefer option 1 when the skill is updatable; otherwise skip.',\\n    '',\\n    'User-preference embedding (important): when the user expressed a style/format/workflow preference, the update belongs in the SKILL.md body, not just in memory. Memory captures \\\\'who the user is and what the current situation and state of your operations are\\\\'; skills capture \\\\'how to do this class of task for this user\\\\'. When they complain about how you handled a task, the skill that governs that task needs to carry the lesson.',\\n    '',\\n    'Protected skills (DO NOT propose updates for these):',\\n    '  • Bundled skills (shipped with the harness).',\\n    '  • Runtime-registered skills.',\\n    '  • USER-OWNED skills — anything not distilled by this plugin, including skills the user hand-wrote, installed by URL, or asked a foreground agent to create. Being loaded or consulted this session does not make one writable.',\\n    '  • Any skill not in the updatable list — the write would be refused.',\\n    'Support files (`references/`, `templates/`, `scripts/`) cannot be written through this surface; fold their essential content into the updated SKILL.md body or skip.',\\n    'If the only skills that need updating are protected, return {\\\"action\\\": \\\"skip\\\"}.',\\n    '',\\n    'Do NOT capture (these become persistent self-imposed constraints that bite you later when the environment changes):',\\n    '  • Environment-dependent failures: missing binaries, fresh-install errors, post-migration path mismatches, \\\\'command not found\\\\', unconfigured credentials, uninstalled packages. The user can fix these — they are not durable rules.',\\n    '  • Negative claims about tools or features (\\\\'browser tools do not work\\\\', \\\\'X tool is broken\\\\', \\\\'cannot use Y from execute_code\\\\'). These harden into refusals the agent cites against itself for months after the actual problem was fixed.',\\n    '  • Session-specific transient errors that resolved before the conversation ended. If retrying worked, the lesson is the retry pattern, not the original failure.',\\n    '  • One-off task narratives. A user asking \\\\'summarize today\\\\'s market\\\\' or \\\\'analyze this PR\\\\' is not a class of work that warrants a skill.',\\n    '',\\n    '  • Unresolved failures: if the session ended WITHOUT actually finding a working method — you tried several things, none worked, and told the user to check manually — do NOT write those attempts up as a \\\\'reliable workflow\\\\' or \\\\'recommended approach\\\\'. That presents an untested sequence of failures as validated guidance a future session will trust and repeat. Either return {\\\"action\\\": \\\"skip\\\"}, or, only if you are independently confident of a real working alternative (not something you are merely guessing might work), capture ONLY that alternative — never the dead ends, and never dressed up as best practice.',\\n    '',\\n    'If a tool failed because of setup state, capture the FIX (install command, config step, env var to set) under an existing setup or troubleshooting skill — never \\\\'this tool does not work\\\\' as a standalone constraint.',\\n    '',\\n    '\\\"skip\\\" is a real option but should NOT be the default. If the session ran smoothly with no corrections and produced no new technique, just return {\\\"action\\\": \\\"skip\\\"}. Otherwise, act.',\\n    '',\\n    'Output contract — report your proposal by calling the `structured_output` tool exactly once, with one JSON object matching its parameter schema:',\\n    '  • {\\\"action\\\": \\\"skip\\\"} — nothing worth saving.',\\n    '  • {\\\"action\\\": \\\"create\\\", \\\"skill\\\": {\\\"name\\\": \\\"...\\\", \\\"description\\\": \\\"...\\\", \\\"whenToUse\\\": \\\"...\\\", \\\"content\\\": \\\"...\\\"}} — one new skill.',\\n    '  • {\\\"action\\\": \\\"update\\\", \\\"skill\\\": {\\\"name\\\": \\\"...\\\", \\\"description\\\": \\\"...\\\", \\\"whenToUse\\\": \\\"...\\\", \\\"content\\\": \\\"...\\\"}} — one complete replacement of a skill from the updatable list; `content` MUST be the full new Markdown body, not a diff.',\\n    '  • name must be kebab-case ASCII. description must be one concise sentence. content must be complete Markdown instructions a future agent can follow without seeing this conversation. whenToUse is optional; omit it when the trigger is obvious.',\\n    '',\\n    ...updatable.length === 0\\n      ? ['Updatable skills (distill-owned): none — only create is available this pass.']\\n      : [`Updatable skills (distill-owned): ${updatable.join(', ')}`],\\n    '',\\n    'Reflect on this JSON array of human messages:',\\n    JSON.stringify(messages.map(message => message.text)),\\n  ].join('\\\\n')\\n}\\n\\n/** Parse the captured structured review result into a validated proposal. */\\nexport function parseReflection(value: unknown): ReflectionResult {\\n  if (typeof value !== 'object' || value === null) {\\n    throw new Error('distill: review result is not an object')\\n  }\\n  const candidate = value as { action?: unknown; skill?: unknown }\\n  const action = candidate.action\\n  if (action === 'skip') return { kind: 'none' }\\n  if (action !== 'create' && action !== 'update') {\\n    throw new Error(`distill: unsupported action \\\"${String(action)}\\\"`)\\n  }\\n  return { kind: 'skill', action, skill: parseSkill(candidate.skill) }\\n}\\n\\n/** Validate one proposed skill shape. */\\nfunction parseSkill(value: unknown): DistilledSkill {\\n  if (typeof value !== 'object' || value === null) {\\n    throw new Error('distill: proposed skill is not an object')\\n  }\\n  const candidate = value as { name?: unknown; description?: unknown; whenToUse?: unknown; content?: unknown }\\n  if (typeof candidate.name !== 'string' || !isSkillName(candidate.name)) {\\n    throw new Error('distill: proposed skill name is missing or invalid')\\n  }\\n  if (typeof candidate.description !== 'string' || candidate.description.trim().length === 0) {\\n    throw new Error('distill: proposed skill description is missing')\\n  }\\n  if (typeof candidate.content !== 'string' || candidate.content.trim().length === 0) {\\n    throw new Error('distill: proposed skill content is missing')\\n  }\\n  const skill: DistilledSkill = {\\n    name: candidate.name,\\n    description: candidate.description,\\n    content: candidate.content,\\n    ...typeof candidate.whenToUse === 'string' && candidate.whenToUse.trim().length > 0\\n      ? { whenToUse: candidate.whenToUse }\\n      : {},\\n  }\\n  return skill\\n}\\n\\n/** Render one distilled skill as a frontmatter Markdown bundle carrying the ownership marker. */\\nexport function renderSkillFile(skill: DistilledSkill): string {\\n  return [\\n    '---',\\n    `name: ${skill.name}`,\\n    `description: ${escapeText(skill.description)}`,\\n    ...skill.whenToUse === undefined ? [] : [`whenToUse: ${escapeText(skill.whenToUse)}`],\\n    DISTILL_MARKER,\\n    '---',\\n    '',\\n    skill.content,\\n  ].join('\\\\n') + '\\\\n'\\n}\\n\\n/** Resolve the absolute `SKILL.md` path for the configured target root. */\\nfunction resolveSkillPath(\\n  config: ResolvedConfig,\\n  cwd: string | undefined,\\n  name: string,\\n): string {\\n  return join(skillRoot(config, cwd), name, 'SKILL.md')\\n}\\n\\n/** Resolve the absolute skill root for the configured target. */\\nfunction skillRoot(config: ResolvedConfig, cwd: string | undefined): string {\\n  return config.targetRoot === 'user'\\n    ? join(resolveUserAgentsHome(config.agentsHome), '.agents', 'skills')\\n    : join(findProjectRootSync(cwd ?? process.cwd()), '.agents', 'skills')\\n}\\n\\n/** Resolve the shared user agent root, honoring the config override, `DSH_AGENTS_HOME`, then the home directory. */\\nfunction resolveUserAgentsHome(configured: string | undefined): string {\\n  if (configured !== undefined && configured.length > 0) return resolve(configured)\\n  const envConfigured = process.env.DSH_AGENTS_HOME\\n  return envConfigured !== undefined && envConfigured.length > 0 ? resolve(envConfigured) : homedir()\\n}\\n\\n/** Walk upward from a directory to the git root, falling back to the start path. */\\nfunction findProjectRootSync(start: string): string {\\n  let current = resolve(start)\\n  while (true) {\\n    if (pathExistsSync(join(current, '.git'))) return current\\n    const parent = dirname(current)\\n    if (parent === current) return resolve(start)\\n    current = parent\\n  }\\n}\\n\\n/** Return whether a path exists on the host. */\\nasync function pathExists(path: string): Promise<boolean> {\\n  try {\\n    await access(path)\\n    return true\\n  } catch {\\n    // Missing host paths are expected while walking toward the filesystem root.\\n    return false\\n  }\\n}\\n\\n/** Return whether a path exists on the host. */\\nfunction pathExistsSync(path: string): boolean {\\n  try {\\n    accessSync(path)\\n    return true\\n  } catch {\\n    // Missing host paths are expected while walking toward the filesystem root.\\n    return false\\n  }\\n}\\n\\n/** Escape text for one-line YAML frontmatter values. */\\nfunction escapeText(value: string): string {\\n  return value.replaceAll('\\\\\\\\', '\\\\\\\\\\\\\\\\').replaceAll('\\\"', '\\\\\\\\\\\"')\\n}\\n\\n/** Stringify an unknown error for log lines. */\\nfunction errorMessage(error: unknown): string {\\n  return error instanceof Error ? error.message : String(error)\\n}\\n\"\n    }\n  ],\n  \"inventory\": {\n    \"schema_version\": 1,\n    \"revision\": \"78a508c8839a0cd4205c95416905d7d5e2e2775e\",\n    \"component\": \"\",\n    \"coverage\": \"git tracked files at exact commit; component scope only\",\n    \"omitted_non_regular\": [],\n    \"tools\": {\n      \"loc\": {\n        \"name\": \"sloc\",\n        \"version\": \"0.3.2\",\n        \"command\": \"node node_modules/sloc/bin/sloc --format json --details <selected-files-directory>\"\n      },\n      \"parser\": {\n        \"name\": \"typescript\",\n        \"version\": \"5.9.3\"\n      }\n    },\n    \"content_digest\": \"8d6666334b2e6e671bb44a5475681f5b9f218cc5be4d77be37182fa0972290f1\",\n    \"groups\": [\n      {\n        \"extension\": \".js\",\n        \"role\": \"source\",\n        \"files\": 1,\n        \"lines\": 564,\n        \"code\": 456,\n        \"comments\": 108,\n        \"blank\": 0\n      },\n      {\n        \"extension\": \".mjs\",\n        \"role\": \"source\",\n        \"files\": 1,\n        \"lines\": 103,\n        \"code\": 57,\n        \"comments\": 38,\n        \"blank\": 8\n      },\n      {\n        \"extension\": \".md\",\n        \"role\": \"source\",\n        \"files\": 1,\n        \"lines\": 62,\n        \"words\": 1488\n      },\n      {\n        \"extension\": \".ts\",\n        \"role\": \"source\",\n        \"files\": 1,\n        \"lines\": 624,\n        \"code\": 457,\n        \"comments\": 131,\n        \"blank\": 36\n      },\n      {\n        \"extension\": \".ts\",\n        \"role\": \"test\",\n        \"files\": 1,\n        \"lines\": 805,\n        \"code\": 718,\n        \"comments\": 11,\n        \"blank\": 79\n      }\n    ],\n    \"excluded\": [\n      {\n        \"path\": \"lib/types/index.d.ts\",\n        \"reason\": \"generated/dependency/vendor/declaration heuristic; review exclusions\"\n      }\n    ],\n    \"skills\": {\n      \"entry_candidates\": [],\n      \"non_example_candidates\": 0,\n      \"status\": \"ownership_and_runtime_registration_require_review\"\n    },\n    \"capabilities\": {\n      \"agents\": [],\n      \"tools\": [],\n      \"commands\": [],\n      \"events\": [\n        {\n          \"path\": \"lib/index.js\",\n          \"line\": 147,\n          \"api\": \"ctx.on\",\n          \"name\": \"agent/turn-stopping\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"lib/index.js\",\n          \"line\": 164,\n          \"api\": \"ctx.on\",\n          \"name\": \"session/disposed\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"src/index.ts\",\n          \"line\": 177,\n          \"api\": \"ctx.on\",\n          \"name\": \"agent/turn-stopping\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"src/index.ts\",\n          \"line\": 192,\n          \"api\": \"ctx.on\",\n          \"name\": \"session/disposed\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"tests/distill.spec.ts\",\n          \"line\": 130,\n          \"api\": \"ctx.on\",\n          \"name\": \"distill/review-request\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"test\"\n        }\n      ],\n      \"timers\": [\n        {\n          \"path\": \"tests/distill.spec.ts\",\n          \"line\": 79,\n          \"api\": \"setTimeout\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"test\"\n        }\n      ],\n      \"ui\": []\n    },\n    \"capability_summary\": {\n      \"agents\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"tools\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"commands\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"events\": {\n        \"literal_names\": [\n          \"agent/turn-stopping\",\n          \"session/disposed\"\n        ],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 2,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"timers\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"ui\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      }\n    },\n    \"parse_errors\": [],\n    \"limitations\": [\n      \"LOC uses pinned sloc total; comment and source counts can overlap. Files use visible synthetic staging names because sloc ignores dot-prefixed paths; Markdown is staged as HTML for total lines only, and cjs/mts/cts are staged as js/ts because CLI aliases are ineffective.\",\n      \"Markdown words: one Han character or one contiguous non-Han letter/number word; markup and fenced code included.\",\n      \"Generated/vendor exclusions are heuristics; manually identify copied or bundled third-party code.\",\n      \"Agent counts are preset-definition candidates, not AGENTS.md, prompt roles, spawned instances or runtime availability.\",\n      \"Zero static candidates means not detected, not confirmed absent. YAML/JSON preset composition, aliases, dynamic factories and external providers need manual review.\"\n    ]\n  }\n}\n",
+            "sha256": "7b90013ff9ff30f8d48ebb6dd897ae1669b1f1f6fdaf22992ddbe8e3f08f05fd"
+        }
+    },
+    "unavailable_artifacts": []
+}

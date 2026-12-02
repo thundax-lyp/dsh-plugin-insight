@@ -24,18 +24,28 @@
 | [DeepSeek iDesign](#plugin-1335095892-packages-deepseek-idesign) | 在 DSH 对话中提供 iPolloWork Design Studio 可视化设计视图。 | 核对宿主与许可，用测试工作区验证草稿及并发保存；异常回原工具。 |
 | [deepseek-ivideo](#plugin-1335095892-packages-deepseek-ivideo) | 在 DeepSeek Harness 对话中编辑、预览和导出视频。 | [Q04](../../plugins/devin-axis--deepseek-design--packages-deepseek-ivideo/INSIGHT.md#research-q04) 确认 peer 范围后在隔离工作区备份并试一段视频；审查成片再使用，失败时手动核对恢复。 |
 | [DirectorX视频生产插件](#plugin-1335058602-root) | 将DSH Agent接到分镜/生成提案、外部媒体模型、可重渲染时间线及技术质检与画布交付。 | [Q06](../../plugins/laplaceyoung--dsh-directorx/INSIGHT.md#research-q06)观察；可丢弃项目先mock+小额代表provider，人工查账/创作验收，企业无人值守需先补授权恢复实证。 |
-| [DrawAI](#plugin-1371788896-root) | 在 DSH 右侧栏编辑工作区画布，并用语义工具读写原生 .drawai 或兼容 .drawio 的插件。 | [Q01](../../plugins/fourzkw--dsh-drawai/INSIGHT.md#research-q01) 有独立原稿的维护者可在副本上先改一条流程标签，再从右侧栏核对节点和页面。 |
-| [DSH × Blender](#plugin-1368569221-root) | 将 Blender 场景操作、观察、验证与渲染作业接入 DeepSeek Harness。 | [Q03](../../plugins/sixtysevenlf--dsh-blender-plugin/INSIGHT.md#research-q03) 仅在独立场景试一次渲染并验证过门与结果。 |
+| [DrawAI](#plugin-1371788896-root) | 在 DSH 工作区共同编辑流程画布，宿主也可直接读写结构和导出检视图。 | 有原稿副本的流程维护者先在指定页改一处并导出检查图。 |
+| [DSH Blender 作业和验收](#plugin-1368569221-root) | 在 DSH 会话调用 Blender 观察、长作业与验收。 | 反复处理 Blender 场景的 DSH 用户可以先用副本验证短作业。 |
 | [DSH ComfyUI](#plugin-1340918386-root) | 从 DSH 调用本地或远程 ComfyUI，管理工作流参数和生成媒体。 | [Q04](../../plugins/fandc520--dsh-comfyui/INSIGHT.md#research-q04) 先同步试一次并检查真实队列。 |
+| [DSH Diagram](#plugin-1334828681-root) | 在会话内从 Agent 生成结构图、交给人编辑，再读回当前画布。 | [Q03](../../plugins/hanzhangzzz--dsh-diagram/INSIGHT.md#research-q03) 比较导出图在目标编辑器中的复用，然后以原有编辑器继续 |
 | [DSH Image Gen](#plugin-1336998801-root) | 在 DeepSeek Harness 中生成、编辑和保存图像，支持多渠道、批量配图和 Web 工作台。 | [Q04](../../plugins/shanliuling--dsh-image-gen/INSIGHT.md#research-q04) 先做两张脱敏配图，检查真实像素和文件。 |
 | [DSH ImageGen](#plugin-1335287012-root) | 在 DSH 使用多渠道生成和编辑图片，管理画布、历史与画廊。 | [Q04](../../plugins/dickpy--dsh-imagegen/INSIGHT.md#research-q04) 先只配一条测试渠道并保持同步关闭。 |
+| [DSH Infinite Canvas](#plugin-1412882758-root) | 组织短剧的剧本、分镜与生成节点，支持独立预算和供应商定义检查。 | [Q03](../../plugins/ninkch--dsh-infinite_canvas/INSIGHT.md#research-q03) 只观察无实际计费素材。 |
+| [DSH Media Skills](#plugin-1333696087-root) | 给 DeepSeek Harness 增加图像问答和生图技能，并提供可选择供应方的图像面板。 | 用非敏感素材分别核对读图和生图，记录供应方与产物。 |
+| [DSH MuseAI Tavern](#plugin-1333611745-root) | 在 DeepSeek Harness 的会话页管理角色卡和世界设定，并进行伴侣对话与文字冒险。 | 先在可丢弃会话中用非敏感角色卡做一次生成、重启与导出。 |
+| [DSH Novel Forge](#plugin-1366449702-root) | 给 DSH 连载写作提供章节约束、版本和人工逐段合并。 | [Q03](../../plugins/huangziyuan-general--dsh-novel-forge/INSIGHT.md#research-q03) 观察一章已知冲突样稿。 |
 | [DSH OpenMAIC](#plugin-1333147218-root) | 将完整课堂生成与会话内教学卡片接入 DSH | [Q04](../../plugins/thu-maic--dsh-openmaic/INSIGHT.md#research-q04) 先试无敏卡片，再用模拟服务验证课堂提交。 |
 | [DSH OpenPencil](#plugin-1332212466-root) | 把 OpenPencil 的 .op 文档预览、画布检查、编辑与受控草稿生成流程接入 DSH 对话。 | [Q03](../../plugins/zseven-w--dsh-openpencil/INSIGHT.md#research-q03) 用固定版本和独立副本试用，最后亲自看画布、保存稿与需求逐项对应。 |
+| [DSH Portable Tavern](#plugin-1333560682-root) | 同一 Web 入口组合角色卡、世界书和模型聊天。 | 遇模型接入、内容外发或角色卡往返不符合预期，就回原编辑器。 |
 | [DSH Qwen Studio](#plugin-1422133477-root) | 把本地 MLX 或自托管图像服务接入 DSH 对话，记录生成任务并按 ID 取回状态与附件。 | [Q01](../../plugins/kingcharleslzy-ai--dsh-qwen-studio/INSIGHT.md#research-q01) 已有推理设备并能隔离图库的创作者，可先提交一张无敏感输入的配图再按 ID 取回。 |
 | [DSH Raw HTML](#plugin-1341430062-root) | 以宿主前端补丁呈现 HTML 卡片并注入视觉设计规范 | [Q04](../../plugins/plolpl789--dsh-raw-html/INSIGHT.md#research-q04) 静态卡起步，在测试 bundle 验证关闭和恢复。 |
+| [DSH Roleplay](#plugin-1334829805-root) | 为 DSH 提供角色创作、角色会话与图像入口。 | 需要重复维护原创角色的创作者可以观察两类预设。 |
 | [DSH Short Video Studio](#plugin-1345883186-root) | 在 DSH 会话中连接 ComfyUI，生成、整理和后处理短视频素材。 | 先在一次性工作区做一镜，核查文件、规格及后端状态。 |
 | [DSH Tavern](#plugin-1334088310-root) | 为 DeepSeek Harness 提供 SillyTavern 资源、角色周目与对话前端。 | [Q05](../../plugins/player-minepig--dsh-tavern/INSIGHT.md#research-q05) 用可信的无敏感卡在隔离工作区核对成功首轮和权限，遇到悬空周目、未预期调用或重试失配就回原生视图。 |
 | [DSH to Figma](#plugin-1424114133-root) | 将本地Figma companion或官方MCP接入DSH，读取设计上下文并编辑原生画布与资源。 | 可丢弃Figma文件受限试用，先明确后端/file/page与能力，再做少量原生节点并核结构变量/截图。 |
+| [DSH Visual Plugin](#plugin-1333759458-root) | 为 DSH 接入视觉设置和图像视频历史。 | 在 DSH 处理公开视觉素材的制作人员可先试一条。 |
+| [DSH with Pencil](#plugin-1334666637-root) | 在 DSH 会话连接本地 Pencil 工作区画布和模型工具。 | 只在可回退的测试 .pen 文件试少量样式。 |
+| [DSH 图像视频工作室](#plugin-1420747575-root) | 在 DSH 管理图片、画布提案和镜头状态。 | 在 DSH 反复管理素材的设计人员可先用两段公开镜头试用。 |
 | [DSH 红头公文工具](#plugin-1341407028-root) | 把当前 DSH 会话生成 Word 2003 XML 公文草稿。 | [Q03](../../plugins/exelectron--dsh-tool-hongtou/INSIGHT.md#research-q03) 只把生成件当作无章草稿，用虚构或明确授权的资料对照实际打开结果和人工套版。 |
 | [dsh-blend-preview](#plugin-1427791087-root) | 在DSH侧栏预览Blender文件，展示静态三维几何和场景信息。 | 此旧包建议观察；已有环境仅在隔离范围用已知尺寸静态场景对照验证，先确认改名后的入口，纹理动画交由Blender验收。 |
 | [dsh-blender](#plugin-1334049596-root) | 在 DSH 中调用本地 Blender 建模、检查场景、渲染、导出模型并回读验证。 | 建议先观察。 |
@@ -44,13 +54,11 @@
 | [dsh-game-material-master](#plugin-1377645668-root) | 在 DSH 中生成和加工游戏素材，提供地图编辑、检查与导出工作台。 | [Q03](../../plugins/universe-st--dsh-game-material-master/INSIGHT.md#research-q03) 先验证本地地图编辑，再单独评估外部生成和素材传输。 |
 | [dsh-hyperframes](#plugin-1334554606-root) | 在 DeepSeek Harness 中编辑 HTML 视频工程，管理素材并预览、导出 MP4。 | [Q03](../../plugins/stardustlc666--dsh-hyperframes/INSIGHT.md#research-q03) 用公开短片试用。 |
 | [dsh-image2-plugin](#plugin-1422216012-root) | 通过 OpenAI 兼容中继生成或编辑图片，并把结果保存到会话。 | 可用公开图片和硬性单次预算试用；不要上传客户素材，先验证失败重试只计一次、文件落在会话目录且能完整删除。 |
-| [dsh-imagegen-video](#plugin-1420747575-root) | 在 DSH 中提供图片与视频生成、编辑、画布节点和本地片段拼接。 | [Q04](../../plugins/q253595422--dsh-imagegen-video/INSIGHT.md#research-q04) 先保留观察结论，核对异步任务账本和可终止渲染，再考虑付费工作流。 |
 | [dsh-LorebookMD](#plugin-1334395883-root) | 将Tavern角色卡与世界书导入DSH，生成本地设定文档和世界书、创作提示词，并按关键词追加设定条目。 | 先观察。 |
 | [dsh-markdown-live](#plugin-1426477683-root) | 在 DSH 输入框实时着色/成形 Markdown，并让已发送用户文本复用宿主 Markdown 渲染器。 | 经常写 Markdown 且能接受表格/图片限制的 DSH Desktop 用户可在非关键草稿试用；先复制带中英混排、列表、链接和代码围栏的固定样本，校验发送前后字节与撤销。 |
 | [dsh-media-studio](#plugin-1399694663-root) | 在 DSH 会话生成或发送图片与视频，并提供内联预览和后台推送。 | [Q03](../../plugins/1497105876--dsh-media-studio/INSIGHT.md#research-q03) 先用可披露素材和测试模型核对同步，再检查后台是否可追踪。 |
 | [dsh-meme](#plugin-1333232606-root) | 在 DSH 会话中选择或发送表情图，并管理本地图库。 | [Q04](../../plugins/yyh-001--dsh-meme/INSIGHT.md#research-q04) 暂关立即发送，在非敏感会话对比原生上传。 |
 | [dsh-mimotts](#plugin-1397477851-root) | 为 DSH 助手回复合成语音，提供内联播放器、语音历史和工作区 WAV 工具。 | [Q03](../../plugins/1497105876--dsh-mimotts/INSIGHT.md#research-q03) 先用可披露文本，核对音频、索引和失败再扩大使用。 |
-| [dsh-novel-forge 小说锻炉](#plugin-1366449702-root) | 为 DeepSeek Harness 提供中文长篇写作的细纲、设定账本、章节检查与版本管理。 | [Q04](../../plugins/huangziyuan-general--dsh-novel-forge/INSIGHT.md#research-q04) 从隔离项目的一章对照开始，能解释拒绝与版本结果后再考虑扩大。 |
 | [dsh-novel-writer](#plugin-1335850864-root) | 在 DeepSeek Harness 中整理小说设定与章节资料、追加草稿，并用风格量化和跨章检查辅助改稿。 | [Q03](../../plugins/siweina--dsh-novel-writer/INSIGHT.md#research-q03) 在小书稿副本观察资料和草稿，保持正文备份。 |
 | [dsh-oil-creator](#plugin-1339110580-root) | 为 DSH Desktop 提供本地内容工作台，组织选题脚本、录屏工程、字幕封面、视觉审查与发布状态。 | [Q03](../../plugins/oil-oil--dsh-oil-creator/INSIGHT.md#research-q03)复制小库仅核心片库/脚本/自有会话trial，先预览不批量整理。 |
 | [dsh-pet 素材制作工程](#plugin-1333652151-root) | 将自动绿幕或手工抠像片段对齐并编码为桌宠动画，另提供 Safari 兼容素材派生。 | [Q04](../../plugins/pc2005-cloud--dsh-pet/INSIGHT.md#research-q04) 用隔离样片做第一段，保存旧产物并记录工具和人工成本。 |
@@ -77,7 +85,6 @@
 | [Jacky Creator](#plugin-1345649791-root) | 在 DSH 内管理本地内容项目和运营工作台，按需接入字幕、封面与发布能力。 | [Q03](../../plugins/jackywxsz--dsh-creator/INSIGHT.md#research-q03) 无真实素材和外部凭据试跑。 |
 | [lightroom-py](#plugin-1225248471-root) | 通过 Python、MCP 和 DSH 接口控制 Lightroom Classic 图库及编辑。 | [Q03](../../plugins/drshy-org--lightroom-py/INSIGHT.md#research-q03) 在备份图库副本上先核依赖、选区与单项操作；结果或恢复不明确时停止写入。 |
 | [MuseAI](#plugin-1200521020-root) | 本地角色对话、文字冒险与故事世界资料管理应用。 | [Q04](../../plugins/yejiming--museai/INSIGHT.md#research-q04) 仅在可信环境用非敏感资料观察并备份；[Q03](../../plugins/yejiming--museai/INSIGHT.md#research-q03) 的状态暴露未修复核实前不启用 LAN。 |
-| [Next AI Draw.io DSH](#plugin-953521037-packages-dsh-plugin) | 在 DSH 接入 draw.io MCP 工具和可手工编辑、带版本与撤销的侧栏画布。 | 先固定实际运行的 MCP 和预览来源，用隔离 profile 试一张小图。 |
 | [NextTavern](#plugin-1366204745-root) | 为 DSH 提供角色扮演工作区，支持角色卡、世界线、记忆和小说导出。 | [Q04](../../plugins/a86582751--dsh-nexttavern/INSIGHT.md#research-q04) 先独立工作区核对原文出稿，再决定是否启用整理。 |
 | [No AI Style](#plugin-1418493685-root) | 为学术和专业写作提供检查、润色和起草 Skill，以及 DSH 输入栏模式按钮。 | [Q04](../../plugins/01ngvi-qingyi--no-ai-style/INSIGHT.md#research-q04) 先做只审阅并复核原文。 |
 | [Notes](#plugin-1182135360-root) | 提供便签编辑、主题排版与图片、Markdown 和网站导出。 | [Q04](../../plugins/zhaoolee--notes/INSIGHT.md#research-q04) 先以单活动编辑端和非敏感稿件试用，保留源稿并核对导出；多端状态不明时停止云写入并比较副本。 |
@@ -96,7 +103,6 @@
 | [书童 Pagekin](#plugin-1275436512-root) | 本地优先的长篇小说桌面写作工作区，覆盖设定、蓝图、写稿、审稿、修稿和定稿。 | 长篇作者先用非敏感一章及独立备份试用，核候选/合并/定稿待发布/导出完整链。 |
 | [催更姬](#plugin-1389035449-root) | 在 DSH 中编辑小说正文、规划情节并管理人物世界设定，支持按需查阅、版本历史与作品数据管理。 | 已有DSH且愿意维护人物和规划资料的长篇作者，可在新建副本库先试修订一章：核对维护ready、作品ID和revision，用唯一patch保存后回读正文及历史，再检查关联资料。 |
 | [大肥鱼的小说工坊](#plugin-1337043852-root) | 用阶段门禁、设定注入和版本归档管理连载小说 | [Q04](../../plugins/akira399--dsh-novel-writer/INSIGHT.md#research-q04) 先用虚构三章验证门禁、预算与导出。 |
-| [无限画布（Infinite Canvas）](#plugin-1412882758-root) | 在 DSH 中用节点画布组织短剧剧本、分镜、图像与视频生成，并衔接后期交付。 | 保留观察。 |
 | [角色扮演模式](#plugin-1334706134-root) | 为 DeepSeek 调校的角色扮演 Agent 预设，提供分步引导、演出格式和工作目录文件记忆。 | 建议先观察当前声明格式的迁移。 |
 | [论衡长文流水线](#plugin-1336782782-root) | DSH 长文生产技能，以角色分工、证据包和机器检查组织交付。 | [Q03](../../plugins/zuoyunlai--lunheng-article-pipeline-dsh/INSIGHT.md#research-q03) 限定公开主题、独立项目和人工核对，所有服务使用前明确同意；快轨只作为内部稿的辅助，不能按学术投稿承诺采用。 |
 
@@ -296,31 +302,31 @@
 
 ## [DrawAI](../../plugins/fourzkw--dsh-drawai/INSIGHT.md)
 
-[![GitHub ★ 280](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=280&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/fourzkw/dsh-drawai) [![npm 30d 6,816](https://img.shields.io/static/v1?label=npm+30d&message=6%2C816&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-drawai) [![最新发布 2026-10-26](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-10-26&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-drawai)
+[![GitHub ★ 947](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=947&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/fourzkw/dsh-drawai) [![npm 30d 23,036](https://img.shields.io/static/v1?label=npm+30d&message=23%2C036&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-drawai) [![最新发布 2026-11-24](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-24&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-drawai)
 
-> **用途**：软件维护者在 DSH 讨论发布或故障流程，需要把讨论整理成可复核并能继续人工调整的工作区流程图。
+> **用途**：在 DSH 反复整理发布或故障处置流程，需要把可编辑原稿留在工作区，并交付给评审当前页图像。
 
-> **亮点**：[Q01](../../plugins/fourzkw--dsh-drawai/INSIGHT.md#research-q01) 与 [Q02](../../plugins/fourzkw--dsh-drawai/INSIGHT.md#research-q02) 显示，工作区文件可在 DSH 右侧栏手动调整，模型也能按节点与边的结构读取和更新同一份文档。
+> **亮点**：工作区中的同一图允许人工和模型按结构交替编辑。新版宿主导出可在未打开浏览器时由落盘页生成检视图，见 [Q01](../../plugins/fourzkw--dsh-drawai/INSIGHT.md#research-q01)、[Q02](../../plugins/fourzkw--dsh-drawai/INSIGHT.md#research-q02)。
 
-> **思考**：[Q03](../../plugins/fourzkw--dsh-drawai/INSIGHT.md#research-q03) 普通版本检查与撤销保护并不对称。撤销遇到版本变化仍可把旧文本整份写回，只在后台任务节点变化时停下。
+> **思考**：普通模型编辑可带版本前提，历史快照撤销可覆盖之后的普通编辑。工作副本仍是安全恢复的前提，见 [Q03](../../plugins/fourzkw--dsh-drawai/INSIGHT.md#research-q03)。
 
-> **建议**：[Q05](../../plugins/fourzkw--dsh-drawai/INSIGHT.md#research-q05) 对小图做迁移、带指纹写入及外部编辑后的撤销对照，可以区分语义可编辑与往返保真。
+> **建议**：以人工编辑器导出的成品和宿主 SVG／PNG 对照复杂节点、连接线、字体与分页，验证近似导出的可交付范围，见 [Q05](../../plugins/fourzkw--dsh-drawai/INSIGHT.md#research-q05)。
 
 [查看完整分析](../../plugins/fourzkw--dsh-drawai/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1368569221-root"></a>
 
-## [DSH × Blender](../../plugins/sixtysevenlf--dsh-blender-plugin/INSIGHT.md)
+## [DSH Blender 作业和验收](../../plugins/sixtysevenlf--dsh-blender-plugin/INSIGHT.md)
 
-[![GitHub ★ 2,017](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=2%2C017&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/sixtysevenlf/dsh-blender-plugin) [![npm 30d 7,466](https://img.shields.io/static/v1?label=npm+30d&message=7%2C466&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-blender-plugin) [![最新发布 2026-11-05](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-05&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-blender-plugin)
+[![GitHub ★ 2,385](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=2%2C385&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/sixtysevenlf/dsh-blender-plugin) [![npm 30d 16,134](https://img.shields.io/static/v1?label=npm+30d&message=16%2C134&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-blender-plugin) [![最新发布 2026-11-05](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-05&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-blender-plugin)
 
-> **用途**：能独立审查 3D 场景的创作者，在 DSH 中希望跟踪一项 Blender 工作从执行到验收。
+> **用途**：需要反复核场景预览及交付状态的 Blender 用户
 
-> **亮点**：[Q01](../../plugins/sixtysevenlf--dsh-blender-plugin/INSIGHT.md#research-q01) 将宿主工具、长作业和观察路径衔接；[Q03](../../plugins/sixtysevenlf--dsh-blender-plugin/INSIGHT.md#research-q03) 将机器验收的跳过及失败显式区分。Blender 渲染本身来自上游。
+> **亮点**：保留单会话的作业与观察入口，并统一新版作业状态。[Q01](../../plugins/sixtysevenlf--dsh-blender-plugin/INSIGHT.md#research-q01) [Q02](../../plugins/sixtysevenlf--dsh-blender-plugin/INSIGHT.md#research-q02)
 
-> **思考**：[Q02](../../plugins/sixtysevenlf--dsh-blender-plugin/INSIGHT.md#research-q02) 队列取消先改变状态，底层进程未必已停。[Q03](../../plugins/sixtysevenlf--dsh-blender-plugin/INSIGHT.md#research-q03) 不强制过门时，导出回执也不能作为验收记录。
+> **思考**：取消与产物停止、质量门通过是不同的可核状态。[Q02](../../plugins/sixtysevenlf--dsh-blender-plugin/INSIGHT.md#research-q02) [Q03](../../plugins/sixtysevenlf--dsh-blender-plugin/INSIGHT.md#research-q03)
 
-> **建议**：[Q03](../../plugins/sixtysevenlf--dsh-blender-plugin/INSIGHT.md#research-q03) 以进程实际退出和输出静止补足取消后的作业核对，对照当前回执后再判断增量。尚未验证。
+> **建议**：双验收模式可比状态与实际产物的一致性。[Q03](../../plugins/sixtysevenlf--dsh-blender-plugin/INSIGHT.md#research-q03)
 
 [查看完整分析](../../plugins/sixtysevenlf--dsh-blender-plugin/INSIGHT.md) · [返回表格](#category-index)
 
@@ -339,6 +345,22 @@
 > **建议**：[Q05](../../plugins/fandc520--dsh-comfyui/INSIGHT.md#research-q05) 验证预检能否减少失败重试时的重复。
 
 [查看完整分析](../../plugins/fandc520--dsh-comfyui/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1334828681-root"></a>
+
+## [DSH Diagram](../../plugins/hanzhangzzz--dsh-diagram/INSIGHT.md)
+
+[![GitHub ★ 23](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=23&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/hanzhangzzz/dsh-diagram) [![npm 30d 1,927](https://img.shields.io/static/v1?label=npm+30d&message=1%2C927&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-diagram) [![最新发布 2026-09-28](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-09-28&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-diagram)
+
+> **用途**：[Q01](../../plugins/hanzhangzzz--dsh-diagram/INSIGHT.md#research-q01) 反复修订架构和流程图
+
+> **亮点**：[Q01](../../plugins/hanzhangzzz--dsh-diagram/INSIGHT.md#research-q01) 同一张可改图在对话和浏览器画布之间流转
+
+> **思考**：[Q02](../../plugins/hanzhangzzz--dsh-diagram/INSIGHT.md#research-q02) 复杂图可读性及冲突恢复待验
+
+> **建议**：[Q03](../../plugins/hanzhangzzz--dsh-diagram/INSIGHT.md#research-q03) 一轮生成、编辑和读回可减少在外部编辑器重贴内容
+
+[查看完整分析](../../plugins/hanzhangzzz--dsh-diagram/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1336998801-root"></a>
 
@@ -372,6 +394,70 @@
 
 [查看完整分析](../../plugins/dickpy--dsh-imagegen/INSIGHT.md) · [返回表格](#category-index)
 
+<a id="plugin-1412882758-root"></a>
+
+## [DSH Infinite Canvas](../../plugins/ninkch--dsh-infinite_canvas/INSIGHT.md)
+
+[![GitHub ★ 129](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=129&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/NINKCH/dsh-infinite_canvas) [![npm 30d 9,997](https://img.shields.io/static/v1?label=npm+30d&message=9%2C997&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@ninkch/dsh-infinite-canvas) [![最新发布 2026-11-23](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-23&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@ninkch/dsh-infinite-canvas)
+
+> **用途**：[Q01](../../plugins/ninkch--dsh-infinite_canvas/INSIGHT.md#research-q01) 反复管理多场分镜与素材。
+
+> **亮点**：[Q01](../../plugins/ninkch--dsh-infinite_canvas/INSIGHT.md#research-q01) 在同一画布组织素材生成。
+
+> **思考**：[Q02](../../plugins/ninkch--dsh-infinite_canvas/INSIGHT.md#research-q02) 预算指纹与实发段是否一致？
+
+> **建议**：[Q03](../../plugins/ninkch--dsh-infinite_canvas/INSIGHT.md#research-q03) 用同一剩余工作清单可能缩小报价偏差。
+
+[查看完整分析](../../plugins/ninkch--dsh-infinite_canvas/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1333696087-root"></a>
+
+## [DSH Media Skills](../../plugins/mjorgin--dsh-media-skills/INSIGHT.md)
+
+[![GitHub ★ 29](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=29&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/MJorgin/dsh-media-skills) [![npm 30d 6,305](https://img.shields.io/static/v1?label=npm+30d&message=6%2C305&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-media-skills) [![最新发布 2026-11-05](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-05&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-media-skills)
+
+> **用途**：文档或内容制作时，用户希望在 DSH 会话内核对图像并生成可复查草图。
+
+> **亮点**：把读图技能、共享生图实现和工作区产物纳入宿主，支持对提供方选择及结果的回查，见 [Q01](../../plugins/mjorgin--dsh-media-skills/INSIGHT.md#research-q01)、[Q02](../../plugins/mjorgin--dsh-media-skills/INSIGHT.md#research-q02)。
+
+> **思考**：读图会随配置向外部供应方发送材料，凭据会落在两种本地配置文件，见 [Q02](../../plugins/mjorgin--dsh-media-skills/INSIGHT.md#research-q02)、[Q03](../../plugins/mjorgin--dsh-media-skills/INSIGHT.md#research-q03)。
+
+> **建议**：执行前展示供应方和发送范围，核对是否减少误配置及未预期的图片外发，见 [Q04](../../plugins/mjorgin--dsh-media-skills/INSIGHT.md#research-q04)。
+
+[查看完整分析](../../plugins/mjorgin--dsh-media-skills/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1333611745-root"></a>
+
+## [DSH MuseAI Tavern](../../plugins/yejiming--dsh-museai-tavern/INSIGHT.md)
+
+[![GitHub ★ 29](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=29&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/yejiming/dsh-museai-tavern) [![npm 30d 743](https://img.shields.io/static/v1?label=npm+30d&message=743&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@yejiming/dsh-museai-tavern) [![最新发布 2026-09-30](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-09-30&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@yejiming/dsh-museai-tavern)
+
+> **用途**：面向常用 DSH 做角色写作、希望维护可复用世界及角色背景的用户。
+
+> **亮点**：在宿主复用模型和会话槽位组织角色互动，同时处理专用流输出及存储，见 [Q01](../../plugins/yejiming--dsh-museai-tavern/INSIGHT.md#research-q01)、[Q02](../../plugins/yejiming--dsh-museai-tavern/INSIGHT.md#research-q02)。
+
+> **思考**：存储域失败会继续用进程内存。模型选择和浏览器镜像各有数据边界，见 [Q02](../../plugins/yejiming--dsh-museai-tavern/INSIGHT.md#research-q02)、[Q03](../../plugins/yejiming--dsh-museai-tavern/INSIGHT.md#research-q03)。
+
+> **建议**：向用户显示当前持久化可用状态和同步失败，验证能否减少重启后对已保存内容的误判，见 [Q04](../../plugins/yejiming--dsh-museai-tavern/INSIGHT.md#research-q04)。
+
+[查看完整分析](../../plugins/yejiming--dsh-museai-tavern/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1366449702-root"></a>
+
+## [DSH Novel Forge](../../plugins/huangziyuan-general--dsh-novel-forge/INSIGHT.md)
+
+[![GitHub ★ 54](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=54&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/huangziyuan-general/dsh-novel-forge) [![npm 30d 12,193](https://img.shields.io/static/v1?label=npm+30d&message=12%2C193&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-novel-forge) [![最新发布 2026-11-27](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-27&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-novel-forge)
+
+> **用途**：[Q01](../../plugins/huangziyuan-general--dsh-novel-forge/INSIGHT.md#research-q01) 用多版稿件改写一章并复核一致性。
+
+> **亮点**：[Q01](../../plugins/huangziyuan-general--dsh-novel-forge/INSIGHT.md#research-q01) 可回读的写章约束和逐段冲突比较。
+
+> **思考**：[Q02](../../plugins/huangziyuan-general--dsh-novel-forge/INSIGHT.md#research-q02) 正文、索引和持久检查点能否一致恢复？
+
+> **建议**：[Q03](../../plugins/huangziyuan-general--dsh-novel-forge/INSIGHT.md#research-q03) 三路预览可降低拿错底稿的返工。
+
+[查看完整分析](../../plugins/huangziyuan-general--dsh-novel-forge/INSIGHT.md) · [返回表格](#category-index)
+
 <a id="plugin-1333147218-root"></a>
 
 ## [DSH OpenMAIC](../../plugins/thu-maic--dsh-openmaic/INSIGHT.md)
@@ -404,6 +490,22 @@
 
 [查看完整分析](../../plugins/zseven-w--dsh-openpencil/INSIGHT.md) · [返回表格](#category-index)
 
+<a id="plugin-1333560682-root"></a>
+
+## [DSH Portable Tavern](../../plugins/xcnxnxnx--dsh-portable-tavern/INSIGHT.md)
+
+[![GitHub ★ 25](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=25&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/XCNXNXNX/dsh-portable-tavern) [![npm 30d 791](https://img.shields.io/static/v1?label=npm+30d&message=791&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-portable-tavern) [![最新发布 2026-10-03](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-10-03&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-portable-tavern)
+
+> **用途**：在 DSH 中制作虚构角色卡和试聊的创作者
+
+> **亮点**：同一 Web 入口组合角色卡、世界书和模型聊天。 [Q01](../../plugins/xcnxnxnx--dsh-portable-tavern/INSIGHT.md#research-q01)
+
+> **思考**：代理身份边界及失败回执未测。[Q02](../../plugins/xcnxnxnx--dsh-portable-tavern/INSIGHT.md#research-q02)
+
+> **建议**：比较两种工作流的实际模型用量及返工。[Q03](../../plugins/xcnxnxnx--dsh-portable-tavern/INSIGHT.md#research-q03)
+
+[查看完整分析](../../plugins/xcnxnxnx--dsh-portable-tavern/INSIGHT.md) · [返回表格](#category-index)
+
 <a id="plugin-1422133477-root"></a>
 
 ## [DSH Qwen Studio](../../plugins/kingcharleslzy-ai--dsh-qwen-studio/INSIGHT.md)
@@ -435,6 +537,22 @@
 > **建议**：[Q05](../../plugins/plolpl789--dsh-raw-html/INSIGHT.md#research-q05) 可减少外部预览切换。
 
 [查看完整分析](../../plugins/plolpl789--dsh-raw-html/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1334829805-root"></a>
+
+## [DSH Roleplay](../../plugins/chinosk6--dsh-roleplay/INSIGHT.md)
+
+[![GitHub ★ 24](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=24&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/chinosk6/dsh-roleplay) [![npm 30d 2,856](https://img.shields.io/static/v1?label=npm+30d&message=2%2C856&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-roleplay) [![最新发布 2026-11-27](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-27&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-roleplay)
+
+> **用途**：创作者在不同会话中管理角色创作和对话
+
+> **亮点**：bundle 定义角色模式与创作预设，客户端配置会话对话区与设置页，角色会话入口区别于普通工作区。 见 [Q01](../../plugins/chinosk6--dsh-roleplay/INSIGHT.md#research-q01)。
+
+> **思考**：两个会话预设各有局部工具，普通会话额外的图像工具按宿主设置启停。代码检查同名冲突，关闭会释放全局注册。允许附参考图时仍要逐项核对发送范围。 见 [Q02](../../plugins/chinosk6--dsh-roleplay/INSIGHT.md#research-q02)。
+
+> **建议**：检查同角色跨两段对话的延续和退出 见 [Q04](../../plugins/chinosk6--dsh-roleplay/INSIGHT.md#research-q04)。
+
+[查看完整分析](../../plugins/chinosk6--dsh-roleplay/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1345883186-root"></a>
 
@@ -483,6 +601,54 @@
 > **建议**：[Q05](../../plugins/duoasa--dsh-to-figma/INSIGHT.md#research-q05)提出未验证的目标/节点变量变更与视觉结构验收回执，用故障对照测错目标/重复和设计师返工，不把inspect当验收。
 
 [查看完整分析](../../plugins/duoasa--dsh-to-figma/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1333759458-root"></a>
+
+## [DSH Visual Plugin](../../plugins/jyh20030112--dsh-visual-plugin/INSIGHT.md)
+
+[![GitHub ★ 23](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=23&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/jyh20030112/dsh-visual-plugin) [![npm 30d 652](https://img.shields.io/static/v1?label=npm+30d&message=652&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-visual-plugin) [![最新发布 2026-10-07](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-10-07&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-visual-plugin)
+
+> **用途**：希望集中管理模型视觉输出的 DSH 制作人员
+
+> **亮点**：为 DSH 接入视觉设置和图像视频历史。 [Q01](../../plugins/jyh20030112--dsh-visual-plugin/INSIGHT.md#research-q01)
+
+> **思考**：报错后图像和视频可能不同步。[Q02](../../plugins/jyh20030112--dsh-visual-plugin/INSIGHT.md#research-q02)
+
+> **建议**：同一素材对照实际账单与产物。[Q03](../../plugins/jyh20030112--dsh-visual-plugin/INSIGHT.md#research-q03)
+
+[查看完整分析](../../plugins/jyh20030112--dsh-visual-plugin/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1334666637-root"></a>
+
+## [DSH with Pencil](../../plugins/iwaibaoli--dsh-with-pencil/INSIGHT.md)
+
+[![GitHub ★ 24](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=24&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/IWAIBAOLI/dsh-with-pencil) [![npm 30d 940](https://img.shields.io/static/v1?label=npm+30d&message=940&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-with-pencil) [![最新发布 2026-11-04](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-04&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-with-pencil)
+
+> **用途**：维护一个现有 .pen 原型，需要把当前选区和设计修改与设计说明放在同一会话。
+
+> **亮点**：活动画布选区可随同会话传到提示，文件仍可在宿主上核查，见 [Q01](../../plugins/iwaibaoli--dsh-with-pencil/INSIGHT.md#research-q01)。
+
+> **思考**：文件归属与保存冲突有检查，实际账户授权、引擎隔离与截图的模型去向仍须核实，见 [Q02](../../plugins/iwaibaoli--dsh-with-pencil/INSIGHT.md#research-q02)、[Q03](../../plugins/iwaibaoli--dsh-with-pencil/INSIGHT.md#research-q03)。
+
+> **建议**：比较同一原型的选区定位成功率、保存形态和视觉核对工时，见 [Q04](../../plugins/iwaibaoli--dsh-with-pencil/INSIGHT.md#research-q04)。
+
+[查看完整分析](../../plugins/iwaibaoli--dsh-with-pencil/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1420747575-root"></a>
+
+## [DSH 图像视频工作室](../../plugins/q253595422--dsh-imagegen-video/INSIGHT.md)
+
+[![GitHub ★ 126](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=126&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/q253595422/dsh-imagegen-video) [![npm 30d 11,257](https://img.shields.io/static/v1?label=npm+30d&message=11%2C257&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@q253595422/dsh-imagegen-video) [![最新发布 2026-11-26](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-26&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@q253595422/dsh-imagegen-video)
+
+> **用途**：反复通过 DSH 交付视觉素材的制作人员
+
+> **亮点**：在 DSH 管理图片、画布提案和镜头状态。 [Q01](../../plugins/q253595422--dsh-imagegen-video/INSIGHT.md#research-q01)
+
+> **思考**：本地取消仍可能发生远程使用。[Q02](../../plugins/q253595422--dsh-imagegen-video/INSIGHT.md#research-q02)
+
+> **建议**：以相同素材核耗时与费用及恢复。[Q03](../../plugins/q253595422--dsh-imagegen-video/INSIGHT.md#research-q03)
+
+[查看完整分析](../../plugins/q253595422--dsh-imagegen-video/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1341407028-root"></a>
 
@@ -612,22 +778,6 @@
 
 [查看完整分析](../../plugins/544244857--dsh-image2-plugin/INSIGHT.md) · [返回表格](#category-index)
 
-<a id="plugin-1420747575-root"></a>
-
-## [dsh-imagegen-video](../../plugins/q253595422--dsh-imagegen-video/INSIGHT.md)
-
-[![GitHub ★ 90](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=90&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/q253595422/dsh-imagegen-video) [![npm 30d 8,815](https://img.shields.io/static/v1?label=npm+30d&message=8%2C815&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@q253595422/dsh-imagegen-video) [![最新发布 2026-11-09](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-09&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@q253595422/dsh-imagegen-video)
-
-> **用途**：反复在 DSH 创作短片的用户可观察统一规划、提交、恢复和历史路径，成片仍需逐条验收。
-
-> **亮点**：[Q01](../../plugins/q253595422--dsh-imagegen-video/INSIGHT.md#research-q01) 把镜头规划、渠道模型和任务历史接成同一工作流，[Q02](../../plugins/q253595422--dsh-imagegen-video/INSIGHT.md#research-q02) 保存远端 ID 供恢复轮询。
-
-> **思考**：[Q02](../../plugins/q253595422--dsh-imagegen-video/INSIGHT.md#research-q02) 本地取消无法确认远端停止，pending 写入有异步窗口。[Q03](../../plugins/q253595422--dsh-imagegen-video/INSIGHT.md#research-q03) 同步帧函数不能由前置预算检查抢占。
-
-> **建议**：[Q04](../../plugins/q253595422--dsh-imagegen-video/INSIGHT.md#research-q04) 远端操作账本与可终止的独立渲染进程分别接受故障验收，可能减少重复提交和宿主阻塞。
-
-[查看完整分析](../../plugins/q253595422--dsh-imagegen-video/INSIGHT.md) · [返回表格](#category-index)
-
 <a id="plugin-1334395883-root"></a>
 
 ## [dsh-LorebookMD](../../plugins/609476965--dsh-lorebookmd/INSIGHT.md)
@@ -707,22 +857,6 @@
 > **建议**：[Q03](../../plugins/1497105876--dsh-mimotts/INSIGHT.md#research-q03) 让历史更新可串行提交，并区分上游成功和保存失败。
 
 [查看完整分析](../../plugins/1497105876--dsh-mimotts/INSIGHT.md) · [返回表格](#category-index)
-
-<a id="plugin-1366449702-root"></a>
-
-## [dsh-novel-forge 小说锻炉](../../plugins/huangziyuan-general--dsh-novel-forge/INSIGHT.md)
-
-[![GitHub ★ 43](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=43&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/huangziyuan-general/dsh-novel-forge) [![npm 30d 9,896](https://img.shields.io/static/v1?label=npm+30d&message=9%2C896&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-novel-forge) [![最新发布 2026-11-06](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-06&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-novel-forge)
-
-> **用途**：连载作者可用一章样稿验证细纲、角色状态、章节冲突和版本回读。
-
-> **亮点**：[Q01](../../plugins/huangziyuan-general--dsh-novel-forge/INSIGHT.md#research-q01) 把细纲、账本和文本规则放在新版本前判定，拒绝原因可以独立核对。
-
-> **思考**：[Q02](../../plugins/huangziyuan-general--dsh-novel-forge/INSIGHT.md#research-q02) 人工与模型入口规则不同，[Q03](../../plugins/huangziyuan-general--dsh-novel-forge/INSIGHT.md#research-q03) 正文和进度分开落盘，不能用一项成功确认全章。
-
-> **建议**：[Q05](../../plugins/huangziyuan-general--dsh-novel-forge/INSIGHT.md#research-q05) 为每次写章记录可回查提交状态，可能减少部分完成后盲目续跑。
-
-[查看完整分析](../../plugins/huangziyuan-general--dsh-novel-forge/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1335850864-root"></a>
 
@@ -1140,22 +1274,6 @@
 
 [查看完整分析](../../plugins/yejiming--museai/INSIGHT.md) · [返回表格](#category-index)
 
-<a id="plugin-953521037-packages-dsh-plugin"></a>
-
-## [Next AI Draw.io DSH](../../plugins/dayuanjiang--next-ai-draw-io--packages-dsh-plugin/INSIGHT.md)
-
-[![GitHub ★ 36,815](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=36%2C815&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/DayuanJiang/next-ai-draw-io) [![npm 30d 925](https://img.shields.io/static/v1?label=npm+30d&message=925&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@next-ai-drawio/dsh) [![最新发布 2026-11-01](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-01&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@next-ai-drawio/dsh)
-
-> **用途**：在 DSH 讨论架构或流程的开发者，可让模型起草 draw.io 图，在同一画布手动修订并导出。
-
-> **亮点**：把模型工具和可编辑画布接到 DSH 对话，同提交服务检查过期编辑并保留部分冲突版本。相对手工接入，同一侧栏便于继续编辑。见 [Q01](../../plugins/dayuanjiang--next-ai-draw-io--packages-dsh-plugin/INSIGHT.md#research-q01) 与 [Q02](../../plugins/dayuanjiang--next-ai-draw-io--packages-dsh-plugin/INSIGHT.md#research-q02)。
-
-> **思考**：子包固定版本仍会解析 @latest。图已更新、图与历史已落盘、导出含最新手工内容分别有不同结果。见 [Q01](../../plugins/dayuanjiang--next-ai-draw-io--packages-dsh-plugin/INSIGHT.md#research-q01) 与 [Q03](../../plugins/dayuanjiang--next-ai-draw-io--packages-dsh-plugin/INSIGHT.md#research-q03)。
-
-> **建议**：给画布版本、磁盘保存和实际导出各留一条可回读结果，可能减少漏改图被当成合格交付。以故障注入和重开文件验证。见 [Q05](../../plugins/dayuanjiang--next-ai-draw-io--packages-dsh-plugin/INSIGHT.md#research-q05)。
-
-[查看完整分析](../../plugins/dayuanjiang--next-ai-draw-io--packages-dsh-plugin/INSIGHT.md) · [返回表格](#category-index)
-
 <a id="plugin-1366204745-root"></a>
 
 ## [NextTavern](../../plugins/a86582751--dsh-nexttavern/INSIGHT.md)
@@ -1444,22 +1562,6 @@
 
 [查看完整分析](../../plugins/akira399--dsh-novel-writer/INSIGHT.md) · [返回表格](#category-index)
 
-<a id="plugin-1412882758-root"></a>
-
-## [无限画布（Infinite Canvas）](../../plugins/ninkch--dsh-infinite_canvas/INSIGHT.md)
-
-[![GitHub ★ 143](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=143&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/NINKCH/dsh-infinite_canvas) [![npm 30d 11,413](https://img.shields.io/static/v1?label=npm+30d&message=11%2C413&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@ninkch/dsh-infinite-canvas) [![最新发布 2026-11-10](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-10&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@ninkch/dsh-infinite-canvas)
-
-> **用途**：反复制作多个场次、需要复用角色和场景设定的 DSH 用户，可以在画布上同时检查分镜、生成节点及上游关系。
-
-> **亮点**：把项目设定、可见节点和分镜检查接入宿主动作，使拆场、重做一段及人工核查共享同一份可检查的图。当前证据支持工作流结构，成片质量需单独验证。[Q01](../../plugins/ninkch--dsh-infinite_canvas/INSIGHT.md#research-q01)
-
-> **思考**：报价只要见到任意相连视频就把该场计为零新增调用，实际续跑仍可补缺段。批准也不绑定单价，无法用预算指纹证明请求与金额都受控。[Q02](../../plugins/ninkch--dsh-infinite_canvas/INSIGHT.md#research-q02)
-
-> **建议**：将具体剩余段、模型和价格写入审批依据，由生成器执行同一清单，并将超时未知作为待查。用部分完成和上游已受理的故障对照，若报价外或重复请求不降且正常续跑变差，就撤回。[Q04](../../plugins/ninkch--dsh-infinite_canvas/INSIGHT.md#research-q04)
-
-[查看完整分析](../../plugins/ninkch--dsh-infinite_canvas/INSIGHT.md) · [返回表格](#category-index)
-
 <a id="plugin-1334706134-root"></a>
 
 ## [角色扮演模式](../../plugins/oliblue-evan--dsh-roleplay-preset/INSIGHT.md)
@@ -1496,4 +1598,4 @@
 
 ## 更新时间
 
-2026-12-01
+2026-12-02

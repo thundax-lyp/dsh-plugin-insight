@@ -1,0 +1,35 @@
+{
+    "repository": "dickpy/dsh-cloud-sync",
+    "repository_id": 1335173069,
+    "captured_at": "2026-12-02T02:09:25.610Z",
+    "window_start": "2026-11-02T02:09:25.610Z",
+    "stars": 28,
+    "pushed_at": "2026-10-30T15:32:55Z",
+    "issues": {
+        "open": 0,
+        "closed": 6,
+        "created_30d": 0,
+        "closed_30d": 0,
+        "updated_30d": 0
+    },
+    "errors": [],
+    "archived": false,
+    "npm": {
+        "package_name": "@dickpy/dsh-cloud-sync",
+        "captured_at": "2026-12-02T02:09:25.610Z",
+        "window_start": "2026-11-02",
+        "window_end": "2026-12-01",
+        "downloads_30d": 460,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-02:2026-12-01/%40dickpy%2Fdsh-cloud-sync",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-08-16T03:02:11.939Z",
+            "captured_at": "2026-12-02T02:09:25.610Z",
+            "source_url": "https://registry.npmjs.org/%40dickpy%2Fdsh-cloud-sync",
+            "error": null,
+            "latest_version": "0.20.10",
+            "latest_published_at": "2026-10-30T15:36:21.670Z",
+            "latest_error": null
+        }
+    }
+}

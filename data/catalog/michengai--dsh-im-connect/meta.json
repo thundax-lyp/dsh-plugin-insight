@@ -1,38 +1,34 @@
 {
     "repository": "MichengAI/dsh-im-connect",
-    "repository_id": null,
-    "captured_at": "2026-11-18T02:25:42.973Z",
-    "window_start": "2026-10-19T02:25:42.973Z",
-    "stars": null,
-    "pushed_at": null,
+    "repository_id": 1335758624,
+    "captured_at": "2026-12-02T02:09:25.610Z",
+    "window_start": "2026-11-02T02:09:25.610Z",
+    "stars": 151,
+    "pushed_at": "2026-11-29T12:12:06Z",
     "issues": {
-        "open": null,
-        "closed": null,
-        "created_30d": null,
-        "closed_30d": null,
-        "updated_30d": null
+        "open": 3,
+        "closed": 72,
+        "created_30d": 36,
+        "closed_30d": 35,
+        "updated_30d": 39
     },
-    "errors": [
-        {
-            "target": "MichengAI/dsh-im-connect",
-            "message": "GitHub request failed for repositories/1335758624: Get \"https://api.github.com/repositories/1335758624\": net/http: TLS handshake timeout"
-        }
-    ],
+    "errors": [],
+    "archived": false,
     "npm": {
         "package_name": "@michengai/dsh-im-connect",
-        "captured_at": "2026-11-16T19:39:05.779Z",
-        "window_start": "2026-10-17",
-        "window_end": "2026-11-15",
-        "downloads_30d": 69170,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-17:2026-11-15/%40michengai%2Fdsh-im-connect",
+        "captured_at": "2026-12-01T05:50:15.276Z",
+        "window_start": "2026-11-01",
+        "window_end": "2026-11-30",
+        "downloads_30d": 48678,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/%40michengai%2Fdsh-im-connect",
         "error": null,
         "publication": {
             "first_published_at": "2026-08-16T18:57:23.738Z",
-            "captured_at": "2026-11-16T19:39:05.779Z",
+            "captured_at": "2026-12-01T05:50:15.276Z",
             "source_url": "https://registry.npmjs.org/%40michengai%2Fdsh-im-connect",
             "error": null,
-            "latest_version": "1.0.42",
-            "latest_published_at": "2026-11-16T17:03:18.431Z",
+            "latest_version": "1.0.58",
+            "latest_published_at": "2026-11-29T12:18:15.558Z",
             "latest_error": null
         }
     }

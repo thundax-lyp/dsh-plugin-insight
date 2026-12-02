@@ -1,0 +1,52 @@
+{
+    "repository": "omdsh-dev/dsh-llm-fallbacks",
+    "repository_id": 1326942966,
+    "captured_at": "2026-12-02T02:09:25.610Z",
+    "window_start": "2026-11-02T02:09:25.610Z",
+    "stars": 29,
+    "pushed_at": "2026-11-26T10:50:45Z",
+    "issues": {
+        "open": null,
+        "closed": null,
+        "created_30d": null,
+        "closed_30d": null,
+        "updated_30d": 0
+    },
+    "errors": [
+        {
+            "target": "open",
+            "message": "GitHub request failed for search/issues?q=repo%3Aomdsh-dev%2Fdsh-llm-fallbacks%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID D2D2:21E0F3:70BCE6:774BC0:6B0F7EE2 and timestamp 2026-12-02 02:13:55 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed",
+            "message": "GitHub request failed for search/issues?q=repo%3Aomdsh-dev%2Fdsh-llm-fallbacks%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID D390:2B09C8:73D678:7A6E7A:6B0F7EE4 and timestamp 2026-12-02 02:13:56 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "created_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Aomdsh-dev%2Fdsh-llm-fallbacks%20is%3Aissue%20created%3A2026-11-02T02%3A09%3A25.610Z..2026-12-02T02%3A09%3A25.610Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID D3FA:13B959:73C393:7A53ED:6B0F7EE5 and timestamp 2026-12-02 02:13:58 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Aomdsh-dev%2Fdsh-llm-fallbacks%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-02T02%3A09%3A25.610Z..2026-12-02T02%3A09%3A25.610Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID D480:1BB1EA:746677:7AFA77:6B0F7EE7 and timestamp 2026-12-02 02:13:59 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
+    "archived": false,
+    "npm": {
+        "package_name": "dsh-llm-fallbacks",
+        "captured_at": "2026-11-28T17:36:20.592Z",
+        "window_start": "2026-10-29",
+        "window_end": "2026-11-27",
+        "downloads_30d": 11102,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-29:2026-11-27/dsh-llm-fallbacks",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-08-13T16:29:42.722Z",
+            "captured_at": "2026-11-28T17:36:20.592Z",
+            "source_url": "https://registry.npmjs.org/dsh-llm-fallbacks",
+            "error": null,
+            "latest_version": "0.8.11",
+            "latest_published_at": "2026-11-26T10:52:50.706Z",
+            "latest_error": null
+        }
+    }
+}

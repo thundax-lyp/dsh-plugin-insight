@@ -1,18 +1,18 @@
-# DSH × Blender
+# DSH Blender 作业和验收
 
 [返回分类](../../views/categories/CONTENT-CREATION.md) · [返回首页](../../../README.md)
 
-源码版本：[6c56147](https://github.com/sixtysevenlf/dsh-blender-plugin/tree/6c5614712972a5cbca52b13d4df9193d76e76b0d)
+源码版本：[96b2e08](https://github.com/sixtysevenlf/dsh-blender-plugin/tree/96b2e08fec84d142dab816c5665e83de5d7194fa)
 
 <!-- BEGIN META -->
-[![GitHub ★ 2,017](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=2%2C017&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/sixtysevenlf/dsh-blender-plugin) [![npm 30d 7,466](https://img.shields.io/static/v1?label=npm+30d&message=7%2C466&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-blender-plugin) [![最新发布 2026-11-05](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-05&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-blender-plugin)
+[![GitHub ★ 2,385](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=2%2C385&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/sixtysevenlf/dsh-blender-plugin) [![npm 30d 16,134](https://img.shields.io/static/v1?label=npm+30d&message=16%2C134&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-blender-plugin) [![最新发布 2026-11-05](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-05&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-blender-plugin)
 <!-- END META -->
 
-> **功能**：将 Blender 场景操作、观察、验证与渲染作业接入 DeepSeek Harness。
+> **功能**：在 DSH 会话调用 Blender 观察、长作业与验收。
 
-> **亮点**：[Q01](#research-q01) 将宿主工具、长作业和观察路径衔接；[Q03](#research-q03) 将机器验收的跳过及失败显式区分。Blender 渲染本身来自上游。
+> **亮点**：保留单会话的作业与观察入口，并统一新版作业状态。[Q01](#research-q01) [Q02](#research-q02)
 
-> **主要限制**：[Q02](#research-q02) 队列取消先改变状态，底层进程未必已停。[Q03](#research-q03) 不强制过门时，导出回执也不能作为验收记录。
+> **主要限制**：取消与产物停止、质量门通过是不同的可核状态。[Q02](#research-q02) [Q03](#research-q03)
 
 **本文目录**
 
@@ -26,9 +26,9 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · DSH 的六工具接口如何连接 GUI 和长作业？](#detail-section-11)
-  - [Q02 · wait 与 cancel 分别能证明何种状态？](#detail-section-12)
-  - [Q03 · 如何确认场景和输出合格，并避免把降级视作通过？](#detail-section-13)
+  - [Q01 · 六工具怎样接入我的 Blender 作业？](#detail-section-11)
+  - [Q02 · 新版 wait、cancel 与授权的含义是什么？](#detail-section-12)
+  - [Q03 · 哪种试用能识别未过门的产物？](#detail-section-13)
 
 <a id="detail-section-1"></a>
 
@@ -38,9 +38,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：能独立审查 3D 场景的创作者，在 DSH 中希望跟踪一项 Blender 工作从执行到验收。
+> **用途**：需要反复核场景预览及交付状态的 Blender 用户
 
-直接使用 Blender GUI 或后台脚本，手工同步命令、截图、作业和验收记录。
+直接在 Blender 执行并手工记录输出。
 
 <a id="detail-section-3"></a>
 
@@ -50,62 +50,56 @@
 
 | 能力 | 主要用途 | 使用条件与边界 |
 | --- | --- | --- |
-| GUI 操作 | 执行并观察活动场景 | 需要连通 addon |
-| 无头作业 | 提交和收取渲染结果 | 回执按 job ID，取消需验进程 |
-| 验收门 | 检出适用范围内的缺陷 | 按导出模式显式启用 |
+| 作业 | 执行并取得状态 | 需匹配 Gateway 与 Blender |
+| 验收 | 核已检查和降级条件 | 需正确门规则 |
 
 #### 启动与依赖
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
 | --- | --- | --- | --- |
-| 兼容 DSH、Node 和 Gateway | 必需 | 注册、路由及队列 | 检查诊断或回原生 |
-| Blender 与 GUI addon | GUI 需要 | 实时观察和操作 | 无头路径独立核验 |
-| 独立场景与输出副本 | 试用前提 | 限制副作用 | 停止写入 |
+| DSH 与匹配 Blender 环境 | 必需 | 作业和观察 | 回原 Blender |
 
-| 步骤 | 谁操作 | 操作与结果 | 失败处理 |
-| --- | --- | --- | --- |
-| 准备 | 创作者 | 打开副本、核 Blender 版本 | 检查本机 Gateway |
-| 提交 | 创作者 | 保留 job ID，等终态并收取 | 超时查原 ID |
-| 验收 | 创作者 | 人工核文件、帧与门状态 | 回副本，不覆盖原始场景 |
+#### 启动步骤
+
+| 步骤 | 执行者与动作 | 成功判据或失败处理 |
+| --- | --- | --- |
+| 试验 | 公开可丢弃副本 | 返回状态和实际文件一致 |
+| 对照 | 按缺陷样例检查 | 覆盖与收据可核 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
 | --- | --- | --- | --- |
-| 首次 | Blender、addon 与运行时 | 准备并核连接 | 兼容未知 |
-| 持续 | 渲染、存储及模型 | 校验场景与输出 | 单位合格输出成本未知 |
-| 恢复 | 可能持续运行的进程 | 核对作业、文件与状态 | 取消回执不保证退出 |
-| 退出 | 副本与中间产物 | 清理测试输出 | 保持原场景 |
+| 试用 | Blender 及本地输出 | 核依赖、渲染和停止 | 未实测 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
 | --- | --- | --- |
-| 作业 | 提交、查询及收取接线 | 渲染可靠性 |
-| 验收 | 失败和降级的区分 | 场景业务完整性 |
-| 取消 | 队列和句柄处理 | 子进程及文件是否停写 |
+| 作业 | 统一状态可查 | 执行退出未测 |
+| 验收 | 清晰覆盖项和判定 | 质量需现场对照 |
 
-> **思考**：[Q02](#research-q02) 队列取消先改变状态，底层进程未必已停。[Q03](#research-q03) 不强制过门时，导出回执也不能作为验收记录。
+> **思考**：取消与产物停止、质量门通过是不同的可核状态。[Q02](#research-q02) [Q03](#research-q03)
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q01](#research-q01) 将宿主工具、长作业和观察路径衔接；[Q03](#research-q03) 将机器验收的跳过及失败显式区分。Blender 渲染本身来自上游。
+> **亮点**：保留单会话的作业与观察入口，并统一新版作业状态。[Q01](#research-q01) [Q02](#research-q02)
 
-[Q01](#research-q01) 实际工具注册比入口注释可靠；[Q02](#research-q02) 持久队列状态与底层取消应分别验证。
+六工具经宿主装配，统一队列提供长作业状态及授权，场景门提供覆盖与判定。
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-[Q02](#research-q02) 队列取消先改变状态，底层进程未必已停。[Q03](#research-q03) 不强制过门时，导出回执也不能作为验收记录。
+取消与产物停止、质量门通过是不同的可核状态。[Q02](#research-q02) [Q03](#research-q03)
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-[Q03](#research-q03) 仅在独立场景试一次渲染并验证过门与结果。[Q02](#research-q02) 状态未知时先核原 ID 和运行进程。
+反复处理 Blender 场景的 DSH 用户可以先用副本验证短作业。相比在原界面记每一轮运行，工具把作业状态、观察和验收回执留在会话。若输出、状态或门规则无法核对，就回原 Blender 和场景副本。 [Q03](#research-q03)
 
 <a id="detail-section-7"></a>
 
@@ -113,18 +107,18 @@
 
 **核查状态**：已检查源码。
 
-源码确认作业接线、队列取消与验收门边界。真实 Blender 渲染、平台兼容和取消副作用未测。
+固定版本源码核查。现场运行、耗时、服务和成本未验证。
 
-- 已检查：作者 README、包清单、源码路径 README.md、runtime/core/queue/handler.ts、runtime/core/queue/manager.ts、runtime/py/core/gate_impl/plan.py、runtime/py/core/worker.py、runtime/py/export/deliver_impl/export.py、src/plugin.ts、src/tools/index.ts、src/tools/run/execute.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 package.json、cordis.patch.yml、src/plugin.ts、src/tools/index.ts、src/tools/run/execute.ts、runtime/services/jobs/surface.ts、runtime/services/jobs/queue.ts、blender/python/dsh_blender_runtime/core/gate_impl/run.py 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：核查六工具 Host 注册、代表性作业和取消、无头 Eevee 版本选择、过门与导出。未穷尽平台、Gateway 权限、算子及曲面，未运行目标代码。
-- 下一步：在可重复小场景对比 GUI、无头、引擎切换、已知缺陷和取消，单独核实际进程和输出。
+- 边界：仅研究固定组件与已引证的直接依赖。
+- 下一步：保留场景副本和独立输出。用已知缺陷样例比较 DSH 门结果与 Blender 人工检查，逐项核覆盖、跳过、降级和最终判定。门回执只有 pass 时 ok；检查没跑则不归通过。对长任务额外核取消后执行端停止和输出稳定。若出现错状态或证据缺失，就回原 Blender 和场景副本。
 
 **分析版本**
 
 - **仓库**：[sixtysevenlf/dsh-blender-plugin](https://github.com/sixtysevenlf/dsh-blender-plugin)
-- **版本号**：3.1.0-alpha.1（[固定提交 6c56147](https://github.com/sixtysevenlf/dsh-blender-plugin/tree/6c5614712972a5cbca52b13d4df9193d76e76b0d)）
-- **版本日期**：2026-11-11（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：3.1.0-alpha.1（[固定提交 96b2e08](https://github.com/sixtysevenlf/dsh-blender-plugin/tree/96b2e08fec84d142dab816c5665e83de5d7194fa)）
+- **版本日期**：2026-12-02（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -132,9 +126,9 @@
 
 <a id="innovation"></a>
 
-[Q03](#research-q03) 以进程实际退出和输出静止补足取消后的作业核对，对照当前回执后再判断增量。尚未验证。
+双验收模式可比状态与实际产物的一致性。[Q03](#research-q03)
 
-在可重复小场景对比 GUI、无头、引擎切换、已知缺陷和取消，单独核实际进程和输出。
+保留场景副本和独立输出。用已知缺陷样例比较 DSH 门结果与 Blender 人工检查，逐项核覆盖、跳过、降级和最终判定。门回执只有 pass 时 ok；检查没跑则不归通过。对长任务额外核取消后执行端停止和输出稳定。若出现错状态或证据缺失，就回原 Blender 和场景副本。
 
 <a id="detail-section-9"></a>
 
@@ -147,92 +141,78 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 62 | 13865 | — | — | 241039 |
-| .md | example | 2 | 58 | — | — | 739 |
-| .mjs | source | 36 | 8637 | 7421 | 784 | — |
-| .ts | source | 254 | 30971 | 27332 | 2359 | — |
-| .js | source | 1 | 745 | 548 | 163 | — |
-| .md | test | 3 | 529 | — | — | 21052 |
-| .mjs | test | 15 | 4592 | 4079 | 264 | — |
-| .ts | test | 133 | 20442 | 18275 | 610 | — |
+| .md | source | 192 | 30714 | — | — | 560010 |
+| .md | example | 2 | 67 | — | — | 807 |
+| .mjs | source | 60 | 15792 | 13247 | 1845 | — |
+| .ts | source | 310 | 49536 | 43381 | 3705 | — |
+| .js | source | 1 | 3578 | 3254 | 197 | — |
+| .md | test | 3 | 576 | — | — | 22309 |
+| .ts | test | 226 | 37743 | 33932 | 1100 | — |
+| .mjs | test | 16 | 5161 | 4578 | 318 | — |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 6](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=6&color=737b86&logo=github)](https://github.com/sixtysevenlf/dsh-blender-plugin/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 27](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=27&color=737b86&logo=github)](https://github.com/sixtysevenlf/dsh-blender-plugin/issues?q=is%3Aissue+created%3A2026-10-14T07%3A23%3A12.079Z..2026-11-13T07%3A23%3A12.079Z) [![近30天关闭 24](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=24&color=737b86&logo=github)](https://github.com/sixtysevenlf/dsh-blender-plugin/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-10-14T07%3A23%3A12.079Z..2026-11-13T07%3A23%3A12.079Z)
+[![Issue 未关闭 16](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=16&color=737b86&logo=github)](https://github.com/sixtysevenlf/dsh-blender-plugin/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 20](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=20&color=737b86&logo=github)](https://github.com/sixtysevenlf/dsh-blender-plugin/issues?q=is%3Aissue+created%3A2026-11-02T06%3A20%3A43.774Z..2026-12-02T06%3A20%3A43.774Z) [![近30天关闭 7](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=7&color=737b86&logo=github)](https://github.com/sixtysevenlf/dsh-blender-plugin/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-02T06%3A20%3A43.774Z..2026-12-02T06%3A20%3A43.774Z)
 
 
 
-统计日期：2026-11-13。
+统计日期：2026-12-02。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：创作者如何在 DSH 提交、检查和收取 Blender 结果，何时不能将取消或导出回执视为成果状态？
+**插件研究总目标**：在 DSH 会话调用 Blender 观察、长作业与验收。
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · DSH 的六工具接口如何连接 GUI 和长作业？
+### Q01 · 六工具怎样接入我的 Blender 作业？
 
 **研究主题**：场景与需求、功能与机制、贡献与相对优势
 
 #### 完整回答
 
-用户在 DSH 让模型调用 Blender；相对手动在 Blender 执行脚本、截图和记录回执，增量在同一会话里组合执行与可检查结果。Host schema 不可用时走诊断；正常时注册生命周期和工具，实际是六项，旧名只有迁移提示。blender_run 先检查 Gateway，再提交参数，拿到作业回执；现场观察则属于独立的 see 工具。无头 worker 根据 bpy.app.version 选择 Eevee 标识，4.2 到 5.0 前用 NEXT，其余用旧拼法；这只说明选择逻辑，不能说明两版渲染质量相同或所有作业分支均走这一函数。
+在已有 Blender 场景上重复执行检查和预览时，DSH 用户可从同一会话提交长作业、读取状态和观察图像。仍是六个产品面，旧名字提示迁移；Host 检查后将长作业发给 Gateway。新版统一作业队列，对用户最重要的是把提交回执与最终结果分开。图像仍应与场景和独立观察核对。
 
 #### 证据与依据
 
-**依据 1 · 作者声明**：[README.md:5-5](https://github.com/sixtysevenlf/dsh-blender-plugin/blob/6c5614712972a5cbca52b13d4df9193d76e76b0d/README.md#L5-L5)
+**依据 1 · 源码核查**：[src/plugin.ts:167-184](https://github.com/sixtysevenlf/dsh-blender-plugin/blob/96b2e08fec84d142dab816c5665e83de5d7194fa/src/plugin.ts#L167-L184)
 
-作者描述 GUI 与无头用途。
-
-```text
-DSH × Blender connects DeepSeek Harness to Blender so an agent can build, inspect, validate, and export 3D scenes in a real Blender session. The normal workflow is GUI-first: start Blender, connect the addon, and let the agent look, change, and verify. When no GUI is available, background headless jobs (`blender_run(kind="headless")`) still execute scripts and return rendered frames.
-```
-
-**依据 2 · 源码核查**：[src/plugin.ts:54-77](https://github.com/sixtysevenlf/dsh-blender-plugin/blob/6c5614712972a5cbca52b13d4df9193d76e76b0d/src/plugin.ts#L54-L77)
-
-宿主依赖降级及生命周期装配。
+宿主检查并有降级诊断。
 
 <details>
-<summary>查看原文（24行）</summary>
+<summary>查看原文（18行）</summary>
 
 ```text
 export function apply(ctx: HostContext, config: Config): void {
   // v2.2.0：随包 skill 自动注册（可选能力；失败不影响工具面）。
   // 放在 degraded 分支之前 —— 即使 schemastery 解析失败、工具降级，技能内容也仍然可用。
   registerBundledSkill(ctx)
+  // 3.2：即使 schemastery 不可用也要把用户设置交给网关子进程。
+  applyPluginSettings(config)
+  // home 是唯一持久数据根：先在 apply() 里幂等创建。失败时带结构化
+  // home_unwritable（doctor 的 config.home.layout 读同一结果），需要写盘的
+  // 子系统各自跳过，而不是逐个炸。
+  const homeLayout = ensureHostHomeLayout()
+  if (!homeLayout.ok) {
+    console.warn('[dsh-blender] home_unwritable: ' + JSON.stringify(homeLayout.error))
+  }
 
   // v1.0.1（issue #10）：解析失败 ⇒ 降级但不消失（见 registerSchemaDiagnostic）。
   if (!z) {
     registerSchemaDiagnostic(ctx)
     return
-  }
-
-  // 防御性读配置：schema 正常时宿主会补默认值，但降级/宿主差异都不该让这里再抛。
-  const cfgIn = asRecord(config)
-  const port =
-    Number.isFinite(Number(cfgIn.port)) && Number(cfgIn.port) > 0
-      ? Number(cfgIn.port)
-      : resolveHttpPort()
-  const autoStart = cfgIn.autoStart === undefined ? true : !!cfgIn.autoStart
-
-  // 注册顺序必须保持 v2.6.2：TUI → 看护/后端 effects → 15 个工具。
-  // Cordis 逆序释放 effects，先注册 TUI/生命周期、后注册工具，卸载时才会先释放工具再杀后端。
-  registerTuiSurface(ctx, port, cfgIn)
-  registerLifecycle(ctx, port, autoStart)
-  registerToolSurface(ctx, port)
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[src/tools/index.ts:11-23](https://github.com/sixtysevenlf/dsh-blender-plugin/blob/6c5614712972a5cbca52b13d4df9193d76e76b0d/src/tools/index.ts#L11-L23)
+**依据 2 · 源码核查**：[src/tools/index.ts:11-23](https://github.com/sixtysevenlf/dsh-blender-plugin/blob/96b2e08fec84d142dab816c5665e83de5d7194fa/src/tools/index.ts#L11-L23)
 
-实际六工具与迁移提示。
+六工具实际注册与旧名迁移。
 
 <details>
 <summary>查看原文（13行）</summary>
@@ -255,22 +235,22 @@ export function registerTools(ctx: HostContext, port: number): void {
 
 </details>
 
-**依据 4 · 源码核查**：[src/tools/run/execute.ts:149-172](https://github.com/sixtysevenlf/dsh-blender-plugin/blob/6c5614712972a5cbca52b13d4df9193d76e76b0d/src/tools/run/execute.ts#L149-L172)
+**依据 3 · 源码核查**：[src/tools/run/execute.ts:188-212](https://github.com/sixtysevenlf/dsh-blender-plugin/blob/96b2e08fec84d142dab816c5665e83de5d7194fa/src/tools/run/execute.ts#L188-L212)
 
-提交前检查 Gateway、返回 job 回执。
+检查宿主、提交长作业并返回结果。
 
 <details>
-<summary>查看原文（24行）</summary>
+<summary>查看原文（25行）</summary>
 
 ```text
 export async function executeRun(port: number, args: Record<string, unknown>): Promise<unknown> {
   const action = text(args.action).trim() || (present(args.kind) ? 'submit' : 'list')
   if (action === 'help') return { text: runHelp() }
-  if (!ACTIONS.includes(action))
+  if (!TOOL_ACTION_SETS.blender_run.includes(action))
     return toolError(
       'invalid_params',
       '未知 blender_run action：' + action,
-      '可用：' + ACTIONS.join(' | '),
+      '可用：' + TOOL_ACTION_SETS.blender_run.join(' | '),
     )
   if (!(await ensureBackend(port)))
     return toolError(
@@ -287,88 +267,148 @@ export async function executeRun(port: number, args: Record<string, unknown>): P
     const body = await postQueue(port, built, 60000)
     if (body.ok !== true) return failureOf(body, action)
     return { text: formatSubmit(body.job as Record<string, unknown>) }
+  }
 ```
 
 </details>
 
-**依据 5 · 源码核查**：[runtime/py/core/worker.py:88-108](https://github.com/sixtysevenlf/dsh-blender-plugin/blob/6c5614712972a5cbca52b13d4df9193d76e76b0d/runtime/py/core/worker.py#L88-L108)
+**依据 4 · 源码核查**：[runtime/services/jobs/surface.ts:41-56](https://github.com/sixtysevenlf/dsh-blender-plugin/blob/96b2e08fec84d142dab816c5665e83de5d7194fa/runtime/services/jobs/surface.ts#L41-L56)
 
-工作进程按版本切换渲染标识。
+服务端启动回执与状态读取。
 
 <details>
-<summary>查看原文（21行）</summary>
+<summary>查看原文（16行）</summary>
 
 ```text
-        info["fell_back_to_cpu"] = False
-        return info
-    if engine == "cycles":
-        info.update(_gpu_setup(gpu_mode))
-        try:
-            sc.render.engine = "CYCLES"
-            if info.get("configured"):
-                sc.cycles.device = "GPU"
-        except Exception as e:
-            info["engine_set_err"] = str(e)[:80]
-        info["after"] = {"engine": sc.render.engine}
-        return info
-    ee = getattr(sc, "eevee", None)
-    try:
-        sc.render.engine = "BLENDER_EEVEE_NEXT" if (4, 2, 0) <= bpy.app.version < (5, 0, 0) else "BLENDER_EEVEE"
-        if ee is not None:
-            if hasattr(ee, "use_raytracing"):
-                ee.use_raytracing = True
-            if hasattr(ee, "ray_tracing_method"):
-                try:
-                    ee.ray_tracing_method = "SCREEN"
+    const op = String(payload.op || 'list')
+    const echoed = inputOp || op
+    try {
+      if (op === 'start') {
+        const params = { ...payload }
+        delete params.op
+        delete params.inputOp
+        delete params.surface
+        const job = this.queue.submit(caller, params)
+        return { ok: true, op: echoed, job }
+      }
+      if (op === 'status') {
+        const job = this.queue.status(caller, String(payload.id || ''))
+        return job
+          ? { ok: true, op: echoed, job }
+          : { ok: false, op: echoed, code: 'queue_unknown_job' }
 ```
 
 </details>
 
 #### 缺口
 
-- 未运行两版本的无头和 GUI
-  **影响**：无法确认目标场景能渲染并获得文件
-  **进一步探讨**：用小场景在 Blender 4.2 及 5.x 分别提交和收取结果
+- GUI 和无头模式均未运行
+  **影响**：同场景预览的质量不能直接推断
+  **进一步探讨**：以小场景对照原 Blender 界面、作业号和实际输出
 
 <a id="research-q02"></a>
 
 <a id="detail-section-12"></a>
 
-### Q02 · wait 与 cancel 分别能证明何种状态？
+### Q02 · 新版 wait、cancel 与授权的含义是什么？
 
 **研究主题**：工程质量与复用、缺陷与关键质疑、依赖、兼容与流程
 
 #### 完整回答
 
-Gateway 的 JobSurface 按 submit、status、wait、collect、cancel 操作进入队列。wait 到时间返回当前快照和 waitTimedOut，作业并未因此取消。cancel 检查调用者授权，已终结时返回 alreadyFinished，否则先标为 canceled、清除 pid 和句柄，再调用 handle.cancel；异常被吞且没有在这一入口等待进程退出，仍持久化取消并 pump。队列 canceled 与渲染进程不再写文件是两个验收点。collect 有授权，status 和 wait 的本方法没有同样的授权检查；更外层的 Gateway 权限是否隔离状态查询仍待核实。
+此前报告的旧队列授权差别在新版已改变。固定 wait 每次查记录时执行状态授权，独立预算超时只返回 waitTimedOut 和当前快照。cancel 先验证权限，旧账本只读，终结作业回复 alreadyFinished；活动状态交由统一 store 更新并清理本地运行记录。收到 canceled 无法代替确认执行端停止和文件不再变化。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[runtime/core/queue/handler.ts:42-72](https://github.com/sixtysevenlf/dsh-blender-plugin/blob/6c5614712972a5cbca52b13d4df9193d76e76b0d/runtime/core/queue/handler.ts#L42-L72)
+**依据 1 · 源码核查**：[runtime/services/jobs/queue.ts:549-569](https://github.com/sixtysevenlf/dsh-blender-plugin/blob/96b2e08fec84d142dab816c5665e83de5d7194fa/runtime/services/jobs/queue.ts#L549-L569)
 
-各操作到实际队列实现。
+wait 的状态授权和超时。
 
 <details>
-<summary>查看原文（31行）</summary>
+<summary>查看原文（21行）</summary>
 
 ```text
-  async handle(caller: CallerIdentity, payload: QueuePayload): Promise<Record<string, unknown>> {
-    const op = String(payload.op || 'list')
+  async wait(
+    caller: CallerIdentity,
+    id: string,
+    timeoutMs = WAIT_DEFAULT_MS,
+  ): Promise<Record<string, unknown>> {
+    const budget = Math.max(1000, Math.min(WAIT_MAX_MS, Number(timeoutMs) || WAIT_DEFAULT_MS))
+    const t0 = Date.now()
+    for (;;) {
+      const job = this.store.get(id)
+      if (!job)
+        throw new QueueError(
+          queueFailure(
+            'queue_unknown_job',
+            'No job has id ' + id,
+            'Call op=list and use an existing jobId.',
+          ),
+        )
+      this.authorize(caller, job, 'status')
+      if (terminalOf(job.state)) return { job, waitedMs: Date.now() - t0, waitTimedOut: false }
+      if (Date.now() - t0 >= budget) return { job, waitedMs: Date.now() - t0, waitTimedOut: true }
+      await new Promise<void>((resolve) => setTimeout(resolve, 100))
+```
+
+</details>
+
+**依据 2 · 源码核查**：[runtime/services/jobs/queue.ts:595-626](https://github.com/sixtysevenlf/dsh-blender-plugin/blob/96b2e08fec84d142dab816c5665e83de5d7194fa/runtime/services/jobs/queue.ts#L595-L626)
+
+授权、旧账本只读和统一取消。
+
+<details>
+<summary>查看原文（32行）</summary>
+
+```text
+  async cancel(caller: CallerIdentity, id: string): Promise<CancelResult> {
+    const before = this.store.get(id)
+    if (!before)
+      throw new QueueError(
+        queueFailure(
+          'queue_unknown_job',
+          'No job has id ' + id,
+          'Call op=list and use an existing jobId.',
+        ),
+      )
+    this.authorize(caller, before, 'cancel')
+    if (before.readOnly)
+      throw new QueueError(
+        queueFailure(
+          'job_read_only',
+          'Job ' + id + ' came from the legacy ledger and is read-only.',
+          'Use status, collect, or list; legacy rows cannot be canceled.',
+        ),
+      )
+    if (terminalOf(before.state)) return { job: before, canceled: false, alreadyFinished: true }
+    this.canceling.add(id)
     try {
-      if (op === 'submit') {
-        const params = { ...payload }
-        delete params.op
-        const job = this.queue.submit(caller, params)
-        return { ok: true, op, job }
+      const job = await this.store.cancel(id, caller)
+      this.discardRuntime(job)
+      return {
+        job,
+        canceled: job.state === 'canceled',
+        alreadyFinished: false,
       }
-      if (op === 'status') {
-        const job = this.queue.status(String(payload.id || ''))
-        return job ? { ok: true, op, job } : { ok: false, op, code: 'queue_unknown_job' }
-      }
+    } finally {
+      this.canceling.delete(id)
+    }
+```
+
+</details>
+
+**依据 3 · 源码核查**：[runtime/services/jobs/surface.ts:58-79](https://github.com/sixtysevenlf/dsh-blender-plugin/blob/96b2e08fec84d142dab816c5665e83de5d7194fa/runtime/services/jobs/surface.ts#L58-L79)
+
+实际回执转接。
+
+<details>
+<summary>查看原文（22行）</summary>
+
+```text
       if (op === 'wait')
         return {
           ok: true,
-          op,
+          op: echoed,
           ...(await this.queue.wait(
             caller,
             String(payload.id || ''),
@@ -378,288 +418,103 @@ Gateway 的 JobSurface 按 submit、status、wait、collect、cancel 操作进�
       if (op === 'collect')
         return {
           ok: true,
-          op,
+          op: echoed,
           ...this.queue.collect(caller, String(payload.id || ''), Number(payload.tail) || 4000),
         }
-      if (op === 'cancel')
-        return { ok: true, op, ...this.queue.cancel(caller, String(payload.id || '')) }
-```
-
-</details>
-
-**依据 2 · 源码核查**：[runtime/core/queue/manager.ts:166-192](https://github.com/sixtysevenlf/dsh-blender-plugin/blob/6c5614712972a5cbca52b13d4df9193d76e76b0d/runtime/core/queue/manager.ts#L166-L192)
-
-查询快照与等待超时，不尝试停止。
-
-<details>
-<summary>查看原文（27行）</summary>
-
-```text
-  status(id: string): JobRecord | null {
-    const job = this.find(id)
-    return job ? this.snapshot(job) : null
-  }
-
-  async wait(
-    _caller: CallerIdentity,
-    id: string,
-    timeoutMs = WAIT_DEFAULT_MS,
-  ): Promise<Record<string, unknown>> {
-    const budget = Math.max(1000, Math.min(WAIT_MAX_MS, Number(timeoutMs) || WAIT_DEFAULT_MS))
-    const t0 = Date.now()
-    for (;;) {
-      const job = this.find(id)
-      if (!job)
-        throw new QueueError(
-          queueFailure(
-            'queue_unknown_job',
-            'No job has id ' + id,
-            'Call op=list and use an existing jobId.',
-          ),
-        )
-      if (terminalOf(job.state))
-        return { job: this.snapshot(job), waitedMs: Date.now() - t0, waitTimedOut: false }
-      if (Date.now() - t0 >= budget)
-        return { job: this.snapshot(job), waitedMs: Date.now() - t0, waitTimedOut: true }
-      await new Promise<void>((resolve) => setTimeout(resolve, 100))
-```
-
-</details>
-
-**依据 3 · 源码核查**：[runtime/core/queue/manager.ts:196-243](https://github.com/sixtysevenlf/dsh-blender-plugin/blob/6c5614712972a5cbca52b13d4df9193d76e76b0d/runtime/core/queue/manager.ts#L196-L243)
-
-收取和取消授权；先转换状态后尝试取消句柄。
-
-<details>
-<summary>查看原文（48行）</summary>
-
-```text
-  collect(caller: CallerIdentity, id: string, tail = 4000): Record<string, unknown> {
-    const job = this.find(id)
-    if (!job)
-      throw new QueueError(
-        queueFailure(
-          'queue_unknown_job',
-          'No job has id ' + id,
-          'Call op=list and use an existing jobId.',
-        ),
-      )
-    this.authorize(caller, job, 'collect')
-    const snap = this.snapshot(job)
-    return {
-      job: {
-        ...snap,
-        logs: { stdout: tailText(job.logs.stdout, tail), stderr: tailText(job.logs.stderr, tail) },
-      },
-    }
-  }
-
-  cancel(caller: CallerIdentity, id: string): Record<string, unknown> {
-    const job = this.find(id)
-    if (!job)
-      throw new QueueError(
-        queueFailure(
-          'queue_unknown_job',
-          'No job has id ' + id,
-          'Call op=list and use an existing jobId.',
-        ),
-      )
-    this.authorize(caller, job, 'cancel')
-    if (terminalOf(job.state))
-      return { job: this.snapshot(job), canceled: false, alreadyFinished: true }
-    const handle = this.handles.get(job.id)
-    this.transition(job, 'canceled', 'cancel requested by caller')
-    job.finishedAt = this.now()
-    job.pid = null
-    this.handles.delete(job.id)
-    if (handle) {
-      try {
-        handle.cancel()
-      } catch {
-        /* cancellation is idempotent */
-      }
-    }
-    this.persist()
-    this.pump()
-    return { job: this.snapshot(job), canceled: true, alreadyFinished: false }
-```
-
-</details>
-
-**依据 4 · 源码核查**：[src/tools/run/execute.ts:197-223](https://github.com/sixtysevenlf/dsh-blender-plugin/blob/6c5614712972a5cbca52b13d4df9193d76e76b0d/src/tools/run/execute.ts#L197-L223)
-
-工具区分 wait、collect 和 cancel。
-
-<details>
-<summary>查看原文（27行）</summary>
-
-```text
-  if (action === 'status') {
-    const body = await postQueue(port, { op: 'status', id }, 60000)
-    if (body.ok !== true) return failureOf(body, action)
-    return { text: formatJob(body.job as Record<string, unknown>).join(String.fromCharCode(10)) }
-  }
-  if (action === 'wait') {
-    const timeoutMs = Number(args.timeout_ms) || 120000
-    const budget = Math.min(600000, Math.max(1000, timeoutMs)) + 30000
-    const body = await postQueue(port, { op: 'wait', id, timeout_ms: timeoutMs }, budget)
-    if (body.ok !== true) return failureOf(body, action)
-    return {
-      text: formatWait(body.job as Record<string, unknown>, body.waitedMs, body.waitTimedOut),
-    }
-  }
-  if (action === 'collect') {
-    const body = await postQueue(
-      port,
-      { op: 'collect', id, tail: Number(args.tail) || 4000 },
-      60000,
-    )
-    if (body.ok !== true) return failureOf(body, action)
-    return { text: formatCollect(body.job as Record<string, unknown>) }
-  }
-  // cancel
-  const body = await postQueue(port, { op: 'cancel', id }, 60000)
-  if (body.ok !== true) return failureOf(body, action)
-  return { text: formatCancel(body) }
+      if (op === 'cancel') {
+        const result = (await this.queue.cancel(caller, String(payload.id || ''))) as Record<
+          string,
+          unknown
+        >
+        return { ok: true, op: echoed, ...result }
 ```
 
 </details>
 
 #### 缺口
 
-- 未验证各作业种类的进程停止和 Gateway 外层访问
-  **影响**：影响故障后是否能安全重提交或共享同一宿主
-  **进一步探讨**：取消正在写输出的测试作业并独立观察进程、目录和两个会话的读取权限
+- 进程停止及调用端实际隔离未实测
+  **影响**：队列终态仍可能与设备或文件实际状态不同
+  **进一步探讨**：用离线作业替身核无权查询、等待到期和取消后文件稳定性
 
 <a id="research-q03"></a>
 
 <a id="detail-section-13"></a>
 
-### Q03 · 如何确认场景和输出合格，并避免把降级视作通过？
+### Q03 · 哪种试用能识别未过门的产物？
 
 **研究主题**：采用判断、效果与总成本、新假设与验证
 
 #### 完整回答
 
-使用场景副本和独立输出目录，先确认 DSH、Gateway 和 addon 或无头 worker 正常。对一个包含已知几何缺陷的样例，人工核对帧、文件和适用的门规则。gate 聚合任一 fail/error 为 fail，存在 skipped/degraded 或没有 pass 都降级。普通 deliver_export 可以关闭强制过门，流程应明确 require_gate；未过门的产物不能仅凭文件存在算合格。维持直接用 Blender 及副本恢复作为退路。可试对 cancel 后增加进程已退出、文件不再变化的终止核验，比较当前 job 状态与双重收据能否避免错误重提；若当前监控已经等价或新增步骤不降低误判就不引入。
+保留场景副本和独立输出。用已知缺陷样例比较 DSH 门结果与 Blender 人工检查，逐项核覆盖、跳过、降级和最终判定。门回执只有 pass 时 ok；检查没跑则不归通过。对长任务额外核取消后执行端停止和输出稳定。若出现错状态或证据缺失，就回原 Blender 和场景副本。
 
 #### 证据与依据
 
-**依据 1 · 作者声明**：[README.md:21-27](https://github.com/sixtysevenlf/dsh-blender-plugin/blob/6c5614712972a5cbca52b13d4df9193d76e76b0d/README.md#L21-L27)
+**依据 1 · 源码核查**：[blender/python/dsh_blender_runtime/core/gate_impl/run.py:155-177](https://github.com/sixtysevenlf/dsh-blender-plugin/blob/96b2e08fec84d142dab816c5665e83de5d7194fa/blender/python/dsh_blender_runtime/core/gate_impl/run.py#L155-L177)
 
-作者划分现场观察与长任务。
-
-```text
-- **Headless jobs with visual feedback.** If Blender has no GUI, the agent submits a background headless job (`blender_run(kind="headless")`) and collects scripts, logs, and rendered frames from it. Live step-by-step interaction needs a GUI session; the job path exists so long or fresh-scene work still gets done.
-- **Reference-image measurement.** Measure silhouettes, holes, symmetry, readable features, and scale from a reference image before modeling. If no scale is known, the tools return pixel units instead of inventing millimeters.
-- **Parametric surfaces.** Build reproducible surface meshes from sections (loft), a profile swept along a rail, or a four-sided patch; run continuity, curvature, self-intersection, and thickness checks; then export GLB. The same spec yields the same `spec_hash` and vertices instead of hand-sculpted geometry.
-- **Assembly audit and repair.** Validate an assembly manifest, classify clashes, hidden overlaps, contacts, gaps, floating parts, and contained parts, apply safe repairs, gate the result, and export GLB, FBX, or OBJ with a manifest and merge ledger.
-- **Blockout and video-reference packs.** Build low-poly blockouts from declarative parts, render orthographic and perspective reference views, and produce a turntable MP4 for video models such as Seedance.
-- **Visual acceptance and delivery gates.** Compare renders against references from the same camera, report defects with crops and measurements, run defect-injection evaluation, and block delivery when the gate is not pass.
-- **Automation and long jobs.** `blender_run` submits render or headless work and returns a job id immediately; parameter searches and batch validation run inside the GUI session through `blender_op`. Neither occupies the GUI for the whole run.
-```
-
-**依据 2 · 源码核查**：[runtime/py/core/gate_impl/plan.py:285-299](https://github.com/sixtysevenlf/dsh-blender-plugin/blob/6c5614712972a5cbca52b13d4df9193d76e76b0d/runtime/py/core/gate_impl/plan.py#L285-L299)
-
-门状态聚合优先失败，跳过或空包降级。
+独立三态及覆盖。
 
 <details>
-<summary>查看原文（15行）</summary>
+<summary>查看原文（23行）</summary>
 
 ```text
-def _aggregate(states):
-    """整包三态（v3 收紧）：任一 fail/error ⇒ fail；否则任一 **degraded 或 skipped** ⇒ degraded；否则 pass。
-
-    最小修（Lead 决议）：**任一门 skipped 或 degraded 都导致顶层 degraded，fail 优先** ——
-    旧口径 `pass + skipped = pass` 被否决（"没量过干涉"不许拿绿，也不许为"健康默认 preset"降标准）。
-    至少在有一门真 pass 且没有任何 fail/error/degraded/skipped 时才给 pass；
-    一门都没有（空包）也一律 degraded —— "什么都没查"不给通过结论。
-    """
-    if any(s in ("fail", "error") for s in states):
-        return "fail"
-    if any(s in ("degraded", "skipped") for s in states):
-        return "degraded"
-    if not any(s == "pass" for s in states):
-        return "degraded"
-    return "pass"
+    """三态汇总回执（verdict/coverage/skipped_note/overrides）。"""
+    states = [r.get("state") for r in rows]
+    verdict = _aggregate(states)
+    _checked = [r["id"] for r in rows if r.get("state") in ("pass", "fail", "degraded", "error")]
+    _skipped = [r["id"] for r in rows if r.get("state") == "skipped"]
+    payload = {"ok": verdict == "pass", "verdict": verdict, "name": sp["name"], "units": sp["units"],
+               "tolerance_mm": sp["tolerance_mm"], "spec_source": src, "spec_md5": md5,
+               "gates": rows, "ran": len(rows), "total": len(sp["gates"]),
+               "failed": [r["id"] for r in rows if r.get("state") in ("fail", "error")],
+               "degraded": [r["id"] for r in rows if r.get("state") == "degraded"],
+               # v0.9.6+ v3：跳过的门必须看得见，而且**会把顶层压成 degraded**
+               # （skipped ≠ 通过；只有每门都真跑过且都过才 pass）
+               "skipped": _skipped,
+               "coverage": {"gates": len(sp["gates"]), "checked": len(_checked), "skipped": len(_skipped),
+                            "all_gates_ran": not _skipped, "checked_ids": _checked, "skipped_ids": _skipped},
+               "ms": int((time.time() - t0) * 1000),
+               "note": "顶层永远读 verdict（三态）；ok 只在 pass 时为 true —— 任一门 degraded **或 skipped** ⇒"
+                       "顶层 degraded（fail 优先）：跳过 ≠ 通过，也没查过的门不许读成绿；"
+                       "degrade_if 命中同样判 degraded（证据不可信，见 echo）"}
+    if _skipped:
+        payload["skipped_note"] = ("skipped ≠ 通过：这些门没有跑（未配置来源 / 不适用）：%s ——"
+                                   "v3 起 skipped 会把顶层判成 degraded（不是 pass）；"
+                                   "要它们参与判定就补 args 或走 overrides" % _skipped)
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[runtime/py/export/deliver_impl/export.py:35-62](https://github.com/sixtysevenlf/dsh-blender-plugin/blob/6c5614712972a5cbca52b13d4df9193d76e76b0d/runtime/py/export/deliver_impl/export.py#L35-L62)
+**依据 2 · 源码核查**：[runtime/services/jobs/queue.ts:614-626](https://github.com/sixtysevenlf/dsh-blender-plugin/blob/96b2e08fec84d142dab816c5665e83de5d7194fa/runtime/services/jobs/queue.ts#L614-L626)
 
-默认选择和强制门例外的实际分支。
-
-<details>
-<summary>查看原文（28行）</summary>
-
-```text
-def _dv_export_gate(require_gate, force_gate, gate_reason, gate_spec, gate_preset, gate_overrides, warn):
-    """交付强制门（默认 false 兼容旧流程）；返回 (gate_rec, err)。"""
-    # 交付强制门（默认 false 兼容旧流程；model_deliver / gate_deliver 会传 true）。
-    # 下一个 minor 计划默认开启；现在不通过时回执明确写 gate_warning，不静默。
-    if not require_gate:
-        warn.append("gate_warning：require_gate=false —— 本次导出前未强制过门；流程化交付请用 gate_deliver 或 require_gate=true")
-        return None, None
-    K = _dv_kernel()
-    gapi = getattr(K, "dsh_gate_api", None) if K is not None else None
-    if gapi is None:
-        return None, {"ok": False, "blocked": True, "error": "require_gate=true 但 K.dsh_gate_api 不存在",
-                      "hint": "headless 预热：preload=\"gate\"（或先跑 blender_op(op=\"gate_run\")）"}
-    if force_gate and not str(gate_reason or "").strip():
-        return None, {"ok": False, "blocked": True,
-                      "error": "force_gate=true 必须给 gate_reason（写进回执）"}
-    try:
-        gate_rec = gapi("run", {"spec": gate_spec, "preset": gate_preset,
-                                "overrides": gate_overrides})
-        if isinstance(gate_rec, str):
-            gate_rec = json.loads(gate_rec)
-    except Exception as e:
-        return None, {"ok": False, "blocked": True,
-                      "error": "gate_run 失败：%s: %s" % (type(e).__name__, str(e)[:220])}
-    _gv = (gate_rec or {}).get("verdict")
-    if _gv != "pass" and not force_gate:
-        return None, {"ok": False, "blocked": True, "verdict": _gv, "gate": gate_rec,
-                      "error": "安全门未通过（verdict=%s）：拒绝导出" % _gv,
-                      "hint": "看 gate.failed/degraded/skipped；允许降级交付用 gate_deliver(allow_degraded=true)，强导必须 force_gate=true+gate_reason"}
-```
-
-</details>
-
-**依据 4 · 源码核查**：[runtime/core/queue/manager.ts:226-243](https://github.com/sixtysevenlf/dsh-blender-plugin/blob/6c5614712972a5cbca52b13d4df9193d76e76b0d/runtime/core/queue/manager.ts#L226-L243)
-
-可对照当前取消语义。
+终态和本地取消回执。
 
 <details>
-<summary>查看原文（18行）</summary>
+<summary>查看原文（13行）</summary>
 
 ```text
-    this.authorize(caller, job, 'cancel')
-    if (terminalOf(job.state))
-      return { job: this.snapshot(job), canceled: false, alreadyFinished: true }
-    const handle = this.handles.get(job.id)
-    this.transition(job, 'canceled', 'cancel requested by caller')
-    job.finishedAt = this.now()
-    job.pid = null
-    this.handles.delete(job.id)
-    if (handle) {
-      try {
-        handle.cancel()
-      } catch {
-        /* cancellation is idempotent */
+    if (terminalOf(before.state)) return { job: before, canceled: false, alreadyFinished: true }
+    this.canceling.add(id)
+    try {
+      const job = await this.store.cancel(id, caller)
+      this.discardRuntime(job)
+      return {
+        job,
+        canceled: job.state === 'canceled',
+        alreadyFinished: false,
       }
+    } finally {
+      this.canceling.delete(id)
     }
-    this.persist()
-    this.pump()
-    return { job: this.snapshot(job), canceled: true, alreadyFinished: false }
 ```
 
 </details>
 
 #### 缺口
 
-- 合格场景的渲染和人工复核耗时未知
-  **影响**：无法估算单位合格输出成本或节时
-  **进一步探讨**：对相同场景分别记录手工与宿主辅助的提交、复核、重试、退出及资源开销
+- 质量判定、设备成本与返回路径未运行
+  **影响**：门配置及场景类型影响结论
+  **进一步探讨**：用同一已知缺陷小场景比较实际产物、检查覆盖和回退人时
 
 [返回分类](../../views/categories/CONTENT-CREATION.md) · [返回首页](../../../README.md)

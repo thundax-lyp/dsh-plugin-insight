@@ -1,44 +1,57 @@
 {
     "repository": "iflytek/skillhub",
     "repository_id": 1178833585,
-    "captured_at": "2026-11-13T07:23:12.079Z",
-    "window_start": "2026-10-14T07:23:12.079Z",
-    "stars": 5410,
-    "pushed_at": "2026-11-13T07:09:39Z",
+    "captured_at": "2026-12-02T06:20:43.774Z",
+    "window_start": "2026-11-02T06:20:43.774Z",
+    "stars": 5514,
+    "pushed_at": "2026-12-02T06:00:49Z",
     "issues": {
-        "open": 29,
-        "closed": 296,
-        "created_30d": 36,
-        "closed_30d": 33,
-        "updated_30d": 57
+        "open": 33,
+        "closed": 319,
+        "created_30d": null,
+        "closed_30d": null,
+        "updated_30d": null
     },
-    "errors": [],
+    "errors": [
+        {
+            "target": "created_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Aiflytek%2Fskillhub%20is%3Aissue%20created%3A2026-11-02T06%3A20%3A43.774Z..2026-12-02T06%3A20%3A43.774Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID DFEE:136BAA:B1E600:BC2378:6B0FB974 and timestamp 2026-12-02 06:23:48 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Aiflytek%2Fskillhub%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-02T06%3A20%3A43.774Z..2026-12-02T06%3A20%3A43.774Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID E126:72370:AD8E1A:B7D04C:6B0FB975 and timestamp 2026-12-02 06:23:50 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Aiflytek%2Fskillhub%20is%3Aissue%20updated%3A2026-11-02T06%3A20%3A43.774Z..2026-12-02T06%3A20%3A43.774Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID E1D8:28A1DF:B5B75D:BFECB9:6B0FB977 and timestamp 2026-12-02 06:23:51 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
     "archived": false,
     "git_cache": {
-        "captured_at": "2026-11-12T20:34:20.698Z",
+        "captured_at": "2026-12-01T06:25:58.838Z",
         "source_repository": "thundax-lyp/dsh-plugin-meta",
         "path": "data/GIT-META.jsonl",
         "errors_path": "data/GIT-ERRORS.jsonl",
-        "commit_sha": "27249509a856f88da0b5cac5f260309aa1019090",
-        "blob_sha": "2844b9d1153d2ba2d869c918690b459d4e0d60f5",
-        "errors_blob_sha": "3318b08a91343c2fea882039af89fb59c9ccf627",
+        "commit_sha": "55eee059a45e28669256741535962728271301f1",
+        "blob_sha": "6fb2293b0e4c4551c522551ac4e4bb8a5851407f",
+        "errors_blob_sha": "1c468a529a786760980288ae9699c4672e11423a",
         "latest_error": null
     },
     "npm": {
         "package_name": "@astron-team/skillhub-dsh",
-        "captured_at": "2026-11-09T06:42:47.767Z",
-        "window_start": "2026-10-10",
-        "window_end": "2026-11-08",
-        "downloads_30d": 2064,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-10:2026-11-08/%40astron-team%2Fskillhub-dsh",
+        "captured_at": "2026-11-30T00:22:11.941Z",
+        "window_start": "2026-10-31",
+        "window_end": "2026-11-29",
+        "downloads_30d": 3117,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-31:2026-11-29/%40astron-team%2Fskillhub-dsh",
         "error": null,
         "publication": {
             "first_published_at": "2026-10-16T11:58:16.741Z",
-            "captured_at": "2026-11-09T06:42:47.767Z",
+            "captured_at": "2026-11-30T00:22:11.941Z",
             "source_url": "https://registry.npmjs.org/%40astron-team%2Fskillhub-dsh",
             "error": null,
-            "latest_version": "0.6.2",
-            "latest_published_at": "2026-11-04T07:56:22.251Z",
+            "latest_version": "0.7.0",
+            "latest_published_at": "2026-11-25T11:29:57.669Z",
             "latest_error": null
         }
     }

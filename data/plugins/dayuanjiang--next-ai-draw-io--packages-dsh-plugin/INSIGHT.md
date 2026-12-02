@@ -1,18 +1,18 @@
-# Next AI Draw.io DSH
+# Next AI Draw.io for DSH
 
-[返回分类](../../views/categories/CONTENT-CREATION.md) · [返回首页](../../../README.md)
+[返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)
 
-源码版本：[04b1de9](https://github.com/DayuanJiang/next-ai-draw-io/tree/04b1de949f9f2f14971bf2e26f4a7fd8cc392626/packages/dsh-plugin)
+源码版本：[f89e9c6](https://github.com/DayuanJiang/next-ai-draw-io/tree/f89e9c60a9c092281767e7c0db05baec7ac3927c/packages/dsh-plugin)
 
 <!-- BEGIN META -->
-[![GitHub ★ 36,815](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=36%2C815&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/DayuanJiang/next-ai-draw-io) [![npm 30d 925](https://img.shields.io/static/v1?label=npm+30d&message=925&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@next-ai-drawio/dsh) [![最新发布 2026-11-01](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-01&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@next-ai-drawio/dsh)
+[![GitHub ★ 37,267](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=37%2C267&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/DayuanJiang/next-ai-draw-io) [![npm 30d 6,072](https://img.shields.io/static/v1?label=npm+30d&message=6%2C072&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@next-ai-drawio/dsh) [![最新发布 2026-11-28](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-28&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@next-ai-drawio/dsh)
 <!-- END META -->
 
-> **功能**：在 DSH 接入 draw.io MCP 工具和可手工编辑、带版本与撤销的侧栏画布。
+> **功能**：在 DeepSeek Harness 接入 Draw.io MCP，并把本地图形预览同步到会话右侧画布。
 
-> **亮点**：把模型工具和可编辑画布接到 DSH 对话，同提交服务检查过期编辑并保留部分冲突版本。相对手工接入，同一侧栏便于继续编辑。见 [Q01](#research-q01) 与 [Q02](#research-q02)。
+> **亮点**：新增会话内投影和自动揭示，绑定成功的 MCP 回执与当下工作台，见 [Q01](#research-q01)。
 
-> **主要限制**：子包固定版本仍会解析 @latest。图已更新、图与历史已落盘、导出含最新手工内容分别有不同结果。见 [Q01](#research-q01) 与 [Q03](#research-q03)。
+> **主要限制**：嵌入与实时保存均有独立边界，MCP 动态下载和 XML 导出不能从固定子包或预览成功推出，见 [Q02](#research-q02)、[Q03](#research-q03)、[Q04](#research-q04)。
 
 **本文目录**
 
@@ -26,11 +26,10 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 子包如何接入 DSH，哪些能力来自 MCP？](#detail-section-11)
-  - [Q02 · 手工编辑与模型编辑冲突时怎样处理？](#detail-section-12)
-  - [Q03 · 工具成功、自动保存与导出之间有哪些差别？](#detail-section-13)
-  - [Q04 · 预览和反馈的信任边界是什么，怎样试用？](#detail-section-14)
-  - [Q05 · 怎样验证分阶段结果确认能减少错误交付？](#detail-section-15)
+  - [Q01 · 从对话到右侧画布有哪些是新版子包提供的？](#detail-section-11)
+  - [Q02 · 模型与人工编辑的冲突门在当前 MCP 快照如何工作？](#detail-section-12)
+  - [Q03 · 工具、历史自动保存和显式导出各能确认什么？](#detail-section-13)
+  - [Q04 · 远程预览和反馈的边界如何影响试用？](#detail-section-14)
 
 <a id="detail-section-1"></a>
 
@@ -40,9 +39,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：在 DSH 讨论架构或流程的开发者，可让模型起草 draw.io 图，在同一画布手动修订并导出。
+> **用途**：在 DSH 讨论架构和流程、需要人工接手图稿的人。
 
-可以手动配置同一 MCP，再用浏览器打开预览，或完全手工绘图。子包提供宿主接线，编辑和版本机制沿用 MCP 服务。
+手工配置同一 MCP 或独立 draw.io 编辑，需要另外开画布，并可直接核对用户发出的修改。
 
 <a id="detail-section-3"></a>
 
@@ -50,66 +49,65 @@
 
 #### 能力
 
-| 能力 | 主要用途 | 使用条件与边界 |
-| --- | --- | --- |
-| MCP 装配 | 将图编辑工具接入 DSH | 默认版本可变化 |
-| 可编辑预览 | 用户和模型查看并修改同一图 | 检查来源与冲突恢复 |
-| 导出与撤销 | 保存并重开可编辑文件 | 显式导出仍需核对最新改动 |
+| 能力 | 主要用途 | 使用条件与边界 | 
+ | --- | --- | --- | 
+ | 会话内画布 | 将对话的已确认图会话显示在本地 | 宿主侧栏与浏览器需在本机 | 
+ | 图形编辑 | 创建和更改 draw.io 图 | 复用独立 MCP，版本需另核 | 
+ | 结果交付 | 保存或导出后验证 | 不能用预览当落盘回执 |
 
 #### 启动与依赖
 
-| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
-| --- | --- | --- |
-| DSH MCP client 与 Node/npx | 必需 | 启动 stdio 服务 | 查宿主接口与包解析 |
-| 可打开的浏览器预览 | 手工协作和截图需用 | 加载可编辑图 | 回本地编辑器 |
-| 图像输入模型 | 模型看截图时需要 | 视觉检查 | 用户自行检查 |
-| 可写保存和导出目录 | 文件交付需用 | 恢复及独立交付 | 另存并重开核查 |
+| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 | 
+ | --- | --- | --- | --- | 
+ | DSH 会话投影及右侧栏 | 画布需要 | 读宿主事件并打开界面 | 手工查已核实链接 | 
+ | MCP stdio 与 npx | 主操作需要 | 启动实际编辑服务器 | 版本未固定或不可用 | 
+ | 本机浏览器、可写目录 | 交付需要 | 查看并独立导出 | 无法确认画布或文件 | 
 
 #### 启动步骤
 
-| 步骤 | 执行者与动作 | 成功判据或失败处理 |
-| --- | --- | --- |
-| 1 | 用户固定实际服务版本，核对 profile 和预览来源 | 工具与预览可打开 |
-| 2 | 用户与模型交错修改非敏感样本 | 确认画布内容和冲突响应 |
-| 3 | 用户导出并重开文件 | 图义和全部页面一致，异常回本地编辑 |
+ | 步骤 | 执行者与动作 | 成功判据或失败处理 | 
+ | --- | --- | --- | 
+ | 启动 | 使用非敏感小图和本机 | 核对实际 MCP 版本和标签 | 
+ | 修订 | 模型写、用户审阅 | 若冲突，重读再编辑 | 
+ | 交付 | 独立导出并重开 | 检查页面、边和最后修改 |
 
 #### 成本
 
-| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
-| --- | --- | --- | --- |
-| 首次 | 下载和运行资源，费用未知 | 核版本、浏览器和目录 | 环境适配耗时未知 |
-| 持续 | 模型调用、截图和存档，金额未知 | 检查图义、处理冲突 | 每份合格图成本未知 |
-| 退出 | 导出和备份开销未知 | 重开、确认并回本地编辑 | 自动保存与卸载路径需分别核对 |
+| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 | 
+ | --- | --- | --- | --- | 
+ | 首次 | 本机浏览器、MCP、宿主 | 检查版本及来源 | 时间未知 | 
+ | 持续 | 模型回合、XML 历史和文件 | 人工核图 | 单位成本未知 | 
+ | 异常 | 保留预览与本地历史 | 重读当前态并导出 | 写入损失需验证 | 
 
 #### 效果
 
-| 效果项 | 当前证据支持 | 尚不能确定 |
-| --- | --- | --- |
-| 侧栏绘图 | DSH 连接 MCP 并启用浏览器 | 实际分发和宿主表现 |
-| 人机修改 | 过期保护、历史与撤销 | 竞争下合格图比例 |
-| 文件交付 | 能导出当前 XML，并在同步失败时提示 | 重开完整性与节时 |
+ | 效果项 | 当前证据支持 | 尚不能确定 | 
+ | --- | --- | --- | 
+ | 侧栏接入 | 实际投影和揭示 | 跨设备使用 | 
+ | 编辑冲突 | 固定源码 XML 比对 | 同任务误改率 | 
+ | 独立交付 | 文件与历史分别存留 | 磁盘回执和语义都正确 |
 
-> **思考**：子包固定版本仍会解析 @latest。图已更新、图与历史已落盘、导出含最新手工内容分别有不同结果。见 [Q01](#research-q01) 与 [Q03](#research-q03)。
+> **思考**：嵌入与实时保存均有独立边界，MCP 动态下载和 XML 导出不能从固定子包或预览成功推出，见 [Q02](#research-q02)、[Q03](#research-q03)、[Q04](#research-q04)。
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：把模型工具和可编辑画布接到 DSH 对话，同提交服务检查过期编辑并保留部分冲突版本。相对手工接入，同一侧栏便于继续编辑。见 [Q01](#research-q01) 与 [Q02](#research-q02)。
+> **亮点**：新增会话内投影和自动揭示，绑定成功的 MCP 回执与当下工作台，见 [Q01](#research-q01)。
 
-声明式宿主配置与服务逻辑分离。服务用串行写入、状态比较和版本历史处理冲突，磁盘保存另走延迟队列。见 [Q02](#research-q02) 与 [Q03](#research-q03)。
+小型宿主适配层把画布事件与图形处理分开。XML 冲突机制、文件持久化和最终语义由不同证据确认。
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-子包固定版本仍会解析 @latest。图已更新、图与历史已落盘、导出含最新手工内容分别有不同结果。见 [Q01](#research-q01) 与 [Q03](#research-q03)。
+嵌入与实时保存均有独立边界，MCP 动态下载和 XML 导出不能从固定子包或预览成功推出，见 [Q02](#research-q02)、[Q03](#research-q03)、[Q04](#research-q04)。
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-先固定实际运行的 MCP 和预览来源，用隔离 profile 试一张小图。手改后导出并重开，缺最新内容时另存可核对版本后切回本地 draw.io。见 [Q04](#research-q04)。
+在隔离本机会话试一份非敏感图，核对服务版本，再导出重开。来源、冲突或输出对不上时改用普通 draw.io，见 [Q04](#research-q04)。
 
 <a id="detail-section-7"></a>
 
@@ -117,18 +115,18 @@
 
 **核查状态**：已检查源码。
 
-源码支持宿主接线及同提交 MCP 的主要编辑、恢复和导出路径。实际运行版本、宿主兼容与收益待验，分阶段确认尚属假设。
+固定源码支持子包投影、本机画布，以及同提交独立 MCP 的冲突门和存储。未运行版本实际解析、真实宿主或浏览器。
 
-- 已检查：作者 README、包清单、源码路径 packages/dsh-plugin/README.md、packages/dsh-plugin/cordis.patch.yml、packages/dsh-plugin/package.json、packages/mcp-server/package.json、packages/mcp-server/shell/canvas-shell.tsx、packages/mcp-server/shell/feedback.ts、packages/mcp-server/src/http-server.ts、packages/mcp-server/src/index.ts、packages/mcp-server/src/persistence.ts、packages/mcp-server/src/preview/preview.js 及固定范围 inventory；组件：packages/dsh-plugin。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 packages/dsh-plugin/client.js、packages/dsh-plugin/cordis.patch.yml、packages/dsh-plugin/index.js、packages/dsh-plugin/package.json、packages/mcp-server/package.json、packages/mcp-server/shell/feedback.ts、packages/mcp-server/src/http-server.ts、packages/mcp-server/src/index.ts、packages/mcp-server/src/persistence.ts、packages/mcp-server/src/preview/preview.js 及固定范围 inventory；组件：packages/dsh-plugin。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：仅 DSH 子包及同提交 MCP 核心接线、编辑、保存和预览路径。未运行候选包或检查完整 Web 应用。
-- 下一步：用同版本宿主测试图像预览、多页冲突、保存错误、重启及导出重开，并核实际 MCP 和 frame 来源。
+- 边界：接入分析针对固定子包。MCP 机制来自同提交的独立包静态源码，实际 @latest 下载与运行未确认。
+- 下一步：对比一次手工与会话内小图任务，验证同页竞争、超时与导出后重开。
 
 **分析版本**
 
 - **仓库**：[DayuanJiang/next-ai-draw-io](https://github.com/DayuanJiang/next-ai-draw-io)
-- **版本号**：0.1.0（[固定提交 04b1de9](https://github.com/DayuanJiang/next-ai-draw-io/tree/04b1de949f9f2f14971bf2e26f4a7fd8cc392626)）
-- **版本日期**：2026-11-07（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：0.1.1（[固定提交 f89e9c6](https://github.com/DayuanJiang/next-ai-draw-io/tree/f89e9c60a9c092281767e7c0db05baec7ac3927c)）
+- **版本日期**：2026-11-28（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -136,9 +134,9 @@
 
 <a id="innovation"></a>
 
-给画布版本、磁盘保存和实际导出各留一条可回读结果，可能减少漏改图被当成合格交付。以故障注入和重开文件验证。见 [Q05](#research-q05)。
+给画布确认、自动保存和导出分别建立验收回执，与现有手工重开路径比较误交付，见 [Q04](#research-q04)。
 
-用同版本宿主测试图像预览、多页冲突、保存错误、重启及导出重开，并核实际 MCP 和 frame 来源。
+对比一次手工与会话内小图任务，验证同页竞争、超时与导出后重开。
 
 <a id="detail-section-9"></a>
 
@@ -151,84 +149,52 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 1 | 47 | — | — | 392 |
+| .js | source | 2 | 361 | 333 | 15 | — |
+| .md | source | 1 | 49 | — | — | 451 |
+| .mjs | test | 1 | 304 | 295 | 11 | — |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 32](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=32&color=737b86&logo=github)](https://github.com/DayuanJiang/next-ai-draw-io/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 11](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=11&color=737b86&logo=github)](https://github.com/DayuanJiang/next-ai-draw-io/issues?q=is%3Aissue+created%3A2026-10-11T02%3A28%3A35.946Z..2026-11-10T02%3A28%3A35.946Z) [![近30天关闭 6](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=6&color=737b86&logo=github)](https://github.com/DayuanJiang/next-ai-draw-io/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-10-11T02%3A28%3A35.946Z..2026-11-10T02%3A28%3A35.946Z)
+[![Issue 未关闭 14](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=14&color=737b86&logo=github)](https://github.com/DayuanJiang/next-ai-draw-io/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 5](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=5&color=737b86&logo=github)](https://github.com/DayuanJiang/next-ai-draw-io/issues?q=is%3Aissue+created%3A2026-11-02T03%3A14%3A18.784Z..2026-12-02T03%3A14%3A18.784Z)
 
+暂未获取：近30天关闭。
 
-
-统计日期：2026-11-10。
+统计日期：2026-12-02。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：DSH 用户与模型共编 draw.io 图时，如何核实实际运行的 MCP、编辑冲突与交付文件？
+**插件研究总目标**：小型架构图怎么由 DSH 模型与用户共同编辑，并分别确认预览、保存和导出的实际结果？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 子包如何接入 DSH，哪些能力来自 MCP？
+### Q01 · 从对话到右侧画布有哪些是新版子包提供的？
 
-**研究主题**：场景与需求、功能与机制、依赖、兼容与流程、贡献与相对优势
+**研究主题**：场景与需求、贡献与相对优势、功能与机制、依赖、兼容与流程
 
 #### 完整回答
 
-使用 DSH 讨论架构或流程的开发者，可在对话中让模型起草图，再到侧栏人工修订。子包声明 DSH bundle 和 patch，patch 通过宿主 MCP 客户端以 stdio 启动 npx，注册服务器名 drawio，设置工具超时和允许嵌入，并开启 Web 侧栏浏览器。BROWSER=none 让同提交服务在 start_session 生成预览地址时跳过主动打开浏览器，用户仍需实际打开链接。组件本身主要交付配置，不实现画布、历史或导出算法。相对手工配置同一 MCP，这减少宿主接线步骤，图形行为来自复用的服务器。默认参数是 @latest，因此固定子包 0.1.0 不会固定下载的服务。同提交服务源码声明 0.4.13，本报告后续分析针对该快照，真实使用时要先核对解析到的服务器版本和工作环境。截图判断还需浏览器和能接收图像的模型，子包 README 只提供使用说明。
+采用 DSH 讨论架构图、希望人工与模型接力的开发者可从对话创建图形会话再到侧栏编辑。原版主要靠 MCP stdio 与手工打开链接；新版子包增加自己的会话投影，成功 start_session 工具消息会被解析，普通工具结果要求匹配 pending callId，还支持明确 PTC 分派。分叉历史事件不纳入本会话，回合终止使旧画布不再自动揭示。浏览器若本身从非 loopback 打开，不自动嵌另一个本机的预览。画布和写图逻辑仍从 MCP 服务获得，补丁用 @latest，固定 0.1.1 不能固定线上服务。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[packages/dsh-plugin/package.json:2-4](https://github.com/DayuanJiang/next-ai-draw-io/blob/04b1de949f9f2f14971bf2e26f4a7fd8cc392626/packages/dsh-plugin/package.json#L2-L4)
+**依据 1 · 源码核查**：[packages/dsh-plugin/cordis.patch.yml:10-31](https://github.com/DayuanJiang/next-ai-draw-io/blob/f89e9c60a9c092281767e7c0db05baec7ac3927c/packages/dsh-plugin/cordis.patch.yml#L10-L31)
 
-子包身份和声明版本。
-
-```text
-    "name": "@next-ai-drawio/dsh",
-    "version": "0.1.0",
-    "description": "draw.io diagrams in DeepSeek Harness: the AI draws on a live canvas in the sidebar that you can also edit by hand, with versions and undo",
-```
-
-**依据 2 · 源码核查**：[packages/dsh-plugin/package.json:27-41](https://github.com/DayuanJiang/next-ai-draw-io/blob/04b1de949f9f2f14971bf2e26f4a7fd8cc392626/packages/dsh-plugin/package.json#L27-L41)
-
-仅分发配置、资源和说明，并声明 DSH bundle。
+模块、宿主 stdio、@latest 和嵌入设置。
 
 <details>
-<summary>查看原文（15行）</summary>
-
-```text
-    "icon": "./icon.png",
-    "files": [
-        "cordis.patch.yml",
-        "icon.png",
-        "locale",
-        "README.md"
-    ],
-    "publishConfig": {
-        "access": "public"
-    },
-    "dsh": {
-        "bundle": {
-            "patch": "./cordis.patch.yml"
-        }
-    }
-```
-
-</details>
-
-**依据 3 · 源码核查**：[packages/dsh-plugin/cordis.patch.yml:10-28](https://github.com/DayuanJiang/next-ai-draw-io/blob/04b1de949f9f2f14971bf2e26f4a7fd8cc392626/packages/dsh-plugin/cordis.patch.yml#L10-L28)
-
-实际 stdio 依赖、可变版本、超时和侧栏。
-
-<details>
-<summary>查看原文（19行）</summary>
+<summary>查看原文（22行）</summary>
 
 ```text
 - insert:
+    - id: drawio-live-canvas
+      name: '@next-ai-drawio/dsh'
+      config: {}
     - id: mcp-drawio
       name: '@deepseek-ai/dsh-mcp-client'
       config:
@@ -251,146 +217,198 @@
 
 </details>
 
-**依据 4 · 源码核查**：[packages/mcp-server/src/index.ts:477-499](https://github.com/DayuanJiang/next-ai-draw-io/blob/04b1de949f9f2f14971bf2e26f4a7fd8cc392626/packages/mcp-server/src/index.ts#L477-L499)
+**依据 2 · 源码核查**：[packages/dsh-plugin/index.js:63-85](https://github.com/DayuanJiang/next-ai-draw-io/blob/f89e9c60a9c092281767e7c0db05baec7ac3927c/packages/dsh-plugin/index.js#L63-L85)
 
-会话初始化、预览地址和 BROWSER 行为。
+只接受约束格式的本机画布响应。
 
 <details>
 <summary>查看原文（23行）</summary>
 
 ```text
-        currentSession = { id: sessionId, xml: "", lastSeenXml: "" }
+function previewUrl(content) {
+    for (const block of content) {
+        if (block.type !== "text") continue
+        const header = block.text.slice(0, 16_384)
+        const match = activeHeader.exec(header) ?? newHeader.exec(header)
+        if (match) {
+            const [, id, url] = match
+            if (isLocalPreview(url) && localPreview.exec(url)?.[1] === id)
+                return url
+            continue
+        }
+        const resumedId = resumedHeader.exec(header)?.[1]
+        if (!resumedId) continue
+        // Older resume responses list diagram names before the real URL. A
+        // diagram name can contain a fake header, so reject ambiguous responses.
+        // Count over the whole result so a large diagram cannot hide the real URL.
+        const urls = /^Browser URL: /gm
+        if (!urls.test(block.text) || urls.test(block.text)) continue
+        const resumed = resumedDetails.exec(block.text)
+        if (resumed?.[1] !== resumedId) continue
+        const url = resumed[2]
+        if (isLocalPreview(url) && localPreview.exec(url)?.[1] === resumedId)
+            return url
+```
 
-        // Open the browser. BROWSER=none (the convention of CRA and Vite
-        // dev servers) skips it: the e2e tests and headless hosts set it
-        const browserUrl = previewUrl(port, sessionId)
-        if (process.env.BROWSER !== "none") await openBrowser(browserUrl)
+</details>
 
-        // A saved diagram comes back from its file. lastSeenXml stays
-        // empty, so edit_diagram asks for get_diagram first.
-        const restored = sessionState(sessionId)
-        let intro = "Session started successfully!"
-        if (session_id) {
-            // blank: the browser asked first and nothing was saved
-            if (restored && !restored.blank) {
-                intro = `Resumed session ${sessionId}.\n\n${describePages(restored.xml)}\n\nCall get_diagram before edit_diagram.`
-            } else {
-                intro = `No saved diagram for ${sessionId}; starting blank.`
+**依据 3 · 源码核查**：[packages/dsh-plugin/index.js:97-129](https://github.com/DayuanJiang/next-ai-draw-io/blob/f89e9c60a9c092281767e7c0db05baec7ac3927c/packages/dsh-plugin/index.js#L97-L129)
+
+投影消费、分叉过滤和揭示状态。
+
+<details>
+<summary>查看原文（33行）</summary>
+
+```text
+function fold(state, event) {
+    // The inherited transcript of a fork may refer to the original canvas.
+    if (event.seq < state.firstOwnSeq) return state
+    const { data } = event
+    switch (event.type) {
+        case "tool/call":
+            return data.name === startTool
+                ? { ...state, pending: [...state.pending, data.callId] }
+                : state
+        case "tool/result": {
+            const { message } = data
+            if (!state.pending.includes(message.toolCallId)) return state
+            const next = {
+                ...state,
+                pending: state.pending.filter(
+                    (id) => id !== message.toolCallId,
+                ),
             }
+            return message.isError || data.error
+                ? next
+                : acceptPreview(next, event, message.content)
+        }
+        case "tool/ptc-dispatch":
+            return data.name === startTool && !data.isError && !data.error
+                ? acceptPreview(state, event, data.content)
+                : state
+        case "turn/end":
+            if (!state.pending.length && !state.canvas?.reveal) return state
+            return {
+                ...state,
+                pending: [],
+                canvas: state.canvas && { ...state.canvas, reveal: false },
+            }
+```
+
+</details>
+
+**依据 4 · 源码核查**：[packages/dsh-plugin/client.js:67-91](https://github.com/DayuanJiang/next-ai-draw-io/blob/f89e9c60a9c092281767e7c0db05baec7ac3927c/packages/dsh-plugin/client.js#L67-L91)
+
+客户端嵌入受浏览器本机和不同 origin 约束。
+
+<details>
+<summary>查看原文（25行）</summary>
+
+```text
+        function canEmbed(url) {
+            // A loopback URL in a remote browser would reach a different computer.
+            return (
+                loopback.has(window.location.hostname) &&
+                url.origin !== window.location.origin
+            )
         }
 
-        const savePath = autosaver.pathFor(sessionId)
-        const saveNote = savePath
-            ? `\n\nAuto-save: after every change the diagram is saved to ${savePath}. Never edit that file or load a changed copy of it; change the diagram with edit_diagram. To continue this diagram in a later conversation, call start_session with session_id=${sessionId}. list_saved_diagrams lists older diagrams.`
+        function Canvas({ t, useProjection }) {
+            const canvas = useProjection?.(projectionKey)
+            if (!canvas) return h("div", { style: emptyStyle }, t("empty"))
+            const url = new URL(canvas.url)
+            if (!canEmbed(url))
+                return h("div", { style: emptyStyle }, t("localOnly"))
+            return h("iframe", {
+                // Each start_session result has a new seq: load the frame
+                // again. A tab restored while the MCP server was down then
+                // shows the canvas once the agent resumes the session.
+                key: canvas.seq,
+                src: url.href,
+                title: t("title"),
+                sandbox:
+                    "allow-scripts allow-same-origin allow-forms allow-downloads allow-popups allow-popups-to-escape-sandbox",
+                referrerPolicy: "no-referrer",
+                style: { ...panelStyle, display: "block", border: 0 },
 ```
 
 </details>
 
-**依据 5 · 源码核查**：[packages/mcp-server/package.json:1-12](https://github.com/DayuanJiang/next-ai-draw-io/blob/04b1de949f9f2f14971bf2e26f4a7fd8cc392626/packages/mcp-server/package.json#L1-L12)
+**依据 5 · 源码核查**：[packages/dsh-plugin/client.js:107-141](https://github.com/DayuanJiang/next-ai-draw-io/blob/f89e9c60a9c092281767e7c0db05baec7ac3927c/packages/dsh-plugin/client.js#L107-L141)
 
-同提交服务声明版本及编译入口。
-
-<details>
-<summary>查看原文（12行）</summary>
-
-```text
-{
-    "name": "@next-ai-drawio/mcp-server",
-    "version": "0.4.13",
-    "description": "draw.io MCP server for Claude Code, Cursor, Codex and VS Code: the AI draws on a live browser canvas you can also edit by hand, with versions and undo",
-    "mcpName": "io.github.DayuanJiang/next-ai-drawio",
-    "type": "module",
-    "main": "dist/index.js",
-    "bin": {
-        "next-ai-drawio-mcp": "./dist/index.js"
-    },
-    "scripts": {
-        "build": "tsc && tsc -p shell && node scripts/copy-assets.mjs && node scripts/fetch-drawio.mjs && node scripts/build-shell.mjs",
-```
-
-</details>
-
-**依据 6 · 作者声明**：[packages/dsh-plugin/README.md:13-25](https://github.com/DayuanJiang/next-ai-draw-io/blob/04b1de949f9f2f14971bf2e26f4a7fd8cc392626/packages/dsh-plugin/README.md#L13-L25)
-
-作者描述截图、非侧栏和工具使用前提。
+以实际显示会话和 seq 去重揭示。
 
 <details>
-<summary>查看原文（13行）</summary>
+<summary>查看原文（35行）</summary>
 
 ```text
-## Use
+            // Effects run after the sidebar has adopted this session's store.
+            useEffect(() => {
+                if (mounted.getSnapshot() === sessionId)
+                    observeCanvas(sessionId, canvas)
+            }, [sessionId, shownSession, canvas, mounted, observeCanvas])
+            return null
+        }
 
-Ask, for example, "Read this repo and draw its architecture". The agent calls `start_session` and replies with the preview link. Click it: the preview opens in DSH's right sidebar, and the diagram appears as it is drawn. The plugin turns on DSH's sidebar browser, which the web profile leaves off by default.
-
-The agent checks its drawing with `screenshot_diagram`. That works once the preview is open, and only with a model that accepts images; with a text-only model, DSH passes a short note instead of the picture.
-
-The tools are named `mcp__drawio__<tool>`: `start_session`, `create_new_diagram`, `edit_diagram`, `get_diagram`, `screenshot_diagram`, `export_diagram`, `restore_version` and more. See the [MCP server README](https://github.com/DayuanJiang/next-ai-draw-io/tree/main/packages/mcp-server#readme) for the full list and its settings.
-
-Profiles without the sidebar, such as `tui` and `headless`, print `patch: entry "ui-sidebar-browser" not found` at start; it does no harm. There, open the preview link in your browser.
-
-## Settings
-
-The plugin runs `npx -y @next-ai-drawio/mcp-server@latest`. To pass more settings such as `DRAWIO_LANG`, override the `mcp-drawio` row in your profile's `cordis.patch.yml`:
+        function observeInSidebar(sidebar) {
+            const seen = new Map()
+            return (sessionId, canvas) => {
+                if (canvas === undefined || seen.get(sessionId) === canvas?.seq)
+                    return
+                // A completed turn replayed on first visit is available through
+                // the guide without reopening a tab the user previously closed.
+                const firstVisit = !seen.has(sessionId)
+                if (
+                    !canvas ||
+                    (firstVisit && !canvas.reveal) ||
+                    !canEmbed(new URL(canvas.url))
+                ) {
+                    seen.set(sessionId, canvas?.seq ?? null)
+                    return
+                }
+                const findTab = () =>
+                    sidebar.tabsIn(sessionId).find((tab) => tab.kind === kind)
+                const tab = findTab()
+                // A page already open in the replacement pane is revealed in
+                // place. This also preserves an existing floating canvas.
+                sidebar.openTabIn(
+                    sessionId,
+                    kind,
+                    tab ? { replaceTab: tab.id } : undefined,
+                )
+                if (findTab()) seen.set(sessionId, canvas.seq)
 ```
 
 </details>
 
 #### 缺口
 
-- 真实 npm 分发和宿主解析出的服务未验证。
-  **影响**：固定子包结论不能覆盖任意解析结果。
-  **进一步探讨**：在隔离 profile 记录实际 MCP 构建、调用入口和预览，再核对简单图。
+- 生产组合的宿主 API 与下载版本未验证
+  **影响**：失效时仅保留人工打开已核实预览的路径
+  **进一步探讨**：隔离 profile 检查实际被解析的 npm 服务和会话投影
 
 <a id="research-q02"></a>
 
 <a id="detail-section-12"></a>
 
-### Q02 · 手工编辑与模型编辑冲突时怎样处理？
+### Q02 · 模型与人工编辑的冲突门在当前 MCP 快照如何工作？
 
-**研究主题**：功能与机制、缺陷与关键质疑、工程质量与复用
+**研究主题**：功能与机制、工程质量与复用、缺陷与关键质疑
 
 #### 完整回答
 
-服务把写图工具与会话切换串行，避免同一服务内两次写都基于同一状态。模型做局部编辑时先同步浏览器状态，再用上次见到的 XML 比较。如果内容已变或模型尚未读图，就拒绝编辑并返回当前选定页；其他页面也变动时要求重新读取。通过检查后才应用按 ID 的操作，操作错误会整批返回，成功提交将前后状态写入历史。浏览器反向推送时会检查 stateId，过期版本则回复 409。带 XML 的普通手工修改在特定竞争分支可放进历史，过期同步回复不会把旧内容当作最新。这是冲突检测和事后找回，不能保证没有丢失或自动合并人工与模型的意图。恢复旧版会设置当前状态并清空模型已见记录，后续局部编辑仍需先读。成功提示说明服务接受 XML，也可能记录未改变的操作。图的关系、标签和布局仍应由用户看画布核对。
+固定仓库的 MCP 0.4.15 会在局部编辑先请求浏览器同步并比较模型 lastSeenXml，有已变化或尚未读图的判断即拒绝这次写；拒绝返回对应最新页或全图及可算出的改动摘要，并更新模型可用的已见状态。浏览器上报又有版本比较，滞后可返回 409。相比上版，这条冲突结论仍成立，并不是两个编辑真的自动合并。宿主侧栏只负责打开画布，不能解决实际业务语义、布局错误或跨写入端的审阅；实际线上 @latest 仍须验收。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[packages/mcp-server/src/index.ts:238-249](https://github.com/DayuanJiang/next-ai-draw-io/blob/04b1de949f9f2f14971bf2e26f4a7fd8cc392626/packages/mcp-server/src/index.ts#L238-L249)
+**依据 1 · 源码核查**：[packages/mcp-server/src/index.ts:1003-1049](https://github.com/DayuanJiang/next-ai-draw-io/blob/f89e9c60a9c092281767e7c0db05baec7ac3927c/packages/mcp-server/src/index.ts#L1003-L1049)
 
-同一服务的写入与会话切换排队。
-
-<details>
-<summary>查看原文（12行）</summary>
-
-```text
-// The tools that write the diagram, and start_session, run one at a time:
-// two writes at once would both build on the same document, and the second
-// would drop the first one's change. start_session in the queue keeps a
-// session switch from landing in the middle of a write.
-const exclusive = createExclusive()
-
-/**
- * Register a tool. The handler returns its result or throws: an exception
- * comes back as a tool error (the SDK would report it too, without the
- * "Error: " prefix and the log line). With needsSession the handler runs
- * only when a session is active, so it can take activeSession() for
- * granted; write puts it in the queue above.
-```
-
-</details>
-
-**依据 2 · 源码核查**：[packages/mcp-server/src/index.ts:844-895](https://github.com/DayuanJiang/next-ai-draw-io/blob/04b1de949f9f2f14971bf2e26f4a7fd8cc392626/packages/mcp-server/src/index.ts#L844-L895)
-
-基于当前内容和模型已见状态拒绝。
+实际编辑前同步、新旧 XML 门和拒绝内容。
 
 <details>
-<summary>查看原文（52行）</summary>
+<summary>查看原文（47行）</summary>
 
 ```text
-    async ({ operations, page_id, page_name, page_index, screenshot }) => {
-        const session = activeSession()
-
-        // Fetch latest state from browser
         const browserState = syncFromBrowser(session)
         if (browserState?.xml) {
             log.info("Fetched latest diagram state from browser")
@@ -401,6 +419,8 @@ const exclusive = createExclusive()
                 "No diagram to edit. Please create a diagram first with create_new_diagram.",
             )
         }
+        // A rejected edit shows the page with picture references, too
+        rememberImages(session.xml)
 
         const pageSelector: PageSelector = { page_id, page_name, page_index }
 
@@ -415,144 +435,39 @@ const exclusive = createExclusive()
                     ? "edit_diagram rejected: the browser has changes the model has not seen"
                     : "edit_diagram rejected: the model has not seen the diagram yet",
             )
-            // The error carries the current page, so the model has now
-            // seen it and can retry without a get_diagram round-trip,
-            // unless other pages changed too.
+            // The error carries the current XML, so the model has now seen
+            // it and can retry without a get_diagram round-trip: the page
+            // it edits, or every page when the others are not as it saw
+            // them either. With only the one page, a model retries on it
+            // (and is refused again) before it reads the rest
             const liveXml = browserState?.xml || session.xml
-            // What the model saw, before markPageSeen records the live state
             const before = session.lastSeenXml
-            session.lastSeenXml = markPageSeen(
-                session.lastSeenXml,
-                liveXml,
-                pageSelector,
-            )
+            const onePage =
+                markPageSeen(before, liveXml, pageSelector) === liveXml
+            session.lastSeenXml = liveXml
             const reason =
                 gate.reason === "stale"
                     ? "The diagram changed in the browser since you last saw it (e.g. manual user edits). No changes were made."
                     : "You have not seen this diagram yet, so no changes were made."
             // Per-cell summary of the user's changes, when they can be compared
             const summary = describeChanges(before, liveXml)
-            const next =
-                session.lastSeenXml === liveXml
-                    ? "Build your operations on this XML and retry."
-                    : `${OTHER_PAGES_UNSEEN} Call get_diagram without a page selector, then retry.`
+            const current = onePage
+                ? `Current XML of ${describeSelector(pageSelector)}:\n\n${foldCells(targetPageXml(session.xml, pageSelector))}`
+                : `Current XML of the whole document, as its other pages are new to you too:\n\n${foldCells(session.xml)}\n\n${describePages(session.xml)}`
             return fail(
-                `${reason}\n\n${summary ? `${summary}\n\n` : ""}Current XML of ${describeSelector(pageSelector)}:\n\n${foldCells(targetPageXml(session.xml, pageSelector))}\n\n${next}`,
-            )
+                `${reason}\n\n${summary ? `${summary}\n\n` : ""}${current}\n\nBuild your operations on this XML and retry.`,
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[packages/mcp-server/src/index.ts:902-937](https://github.com/DayuanJiang/next-ai-draw-io/blob/04b1de949f9f2f14971bf2e26f4a7fd8cc392626/packages/mcp-server/src/index.ts#L902-L937)
+**依据 2 · 源码核查**：[packages/mcp-server/src/http-server.ts:1042-1058](https://github.com/DayuanJiang/next-ai-draw-io/blob/f89e9c60a9c092281767e7c0db05baec7ac3927c/packages/mcp-server/src/http-server.ts#L1042-L1058)
 
-检查操作并提交历史，区分未改变。
-
-<details>
-<summary>查看原文（36行）</summary>
-
-```text
-        const outcome = editDiagram(
-            session.xml,
-            operations as DiagramOperation[],
-            pageSelector,
-        )
-        if (!outcome.ok) {
-            log.warn(`Edit rejected: ${outcome.errors.join("; ")}`)
-            return fail(
-                outcome.pageError
-                    ? outcome.errors[0]
-                    : `No changes were made because ${outcome.errors.length} operation(s) failed:\n${outcome.errors.map((e) => `- ${e}`).join("\n")}\n\nCurrent XML of ${describeSelector(pageSelector)}:\n\n${foldCells(targetPageXml(session.xml, pageSelector))}\n\nFix the operations against this XML and retry.`,
-            )
-        }
-        if (outcome.fixes.length > 0) {
-            log.info(`new_xml auto-fixed: ${outcome.fixes.join("; ")}`)
-        }
-        const result = outcome.xml
-
-        // The pre-edit state goes to History for undo, only once the edit
-        // applied: a rejected edit returns above without leaving a phantom
-        // history entry.
-        commitDocument(session, result, true, browserState?.svg)
-
-        log.info(`Diagram edited successfully`)
-
-        // The preview's version card counts only real changes: say which
-        // updates changed nothing, so the model can tell the user
-        const { unchanged } = outcome
-        const unchangedNote =
-            unchanged.length > 0
-                ? ` ${unchanged.length} of them changed nothing (id ${unchanged.join(", ")} already matched), so ${outcome.applied - unchanged.length} operation(s) changed the diagram.`
-                : ""
-        const content: CallToolResult["content"] = [
-            {
-                type: "text",
-                text: `Diagram edited successfully!\n\nApplied ${outcome.applied} operation(s) on ${describeSelector(pageSelector)}.${unchangedNote}\n\n${outlineNote()}`,
-```
-
-</details>
-
-**依据 4 · 源码核查**：[packages/mcp-server/src/http-server.ts:940-978](https://github.com/DayuanJiang/next-ai-draw-io/blob/04b1de949f9f2f14971bf2e26f4a7fd8cc392626/packages/mcp-server/src/http-server.ts#L940-L978)
-
-会话状态冲突和恢复分支。
+滞后的同步回报分别处理。
 
 <details>
-<summary>查看原文（39行）</summary>
+<summary>查看原文（17行）</summary>
 
 ```text
-                // A tab of this version names the state its push is based
-                // on. Another state (the server lost the one it knew, or
-                // the tab has not polled yet): refused, and the tab's next
-                // poll decides whose diagram wins.
-                if (current && "stateId" in data) {
-                    if (data.stateId !== current.stateId) {
-                        res.writeHead(409, {
-                            "Content-Type": "application/json",
-                        })
-                        res.end(
-                            JSON.stringify({ error: "Session was recreated" }),
-                        )
-                        return
-                    }
-                    // What a recovering tab showed: kept in history only
-                    if (data.source === "recover") {
-                        const saved =
-                            typeof data.xml === "string" &&
-                            !!data.xml &&
-                            data.xml !== current.xml
-                        if (saved) {
-                            addHistory(
-                                sessionId,
-                                data.xml,
-                                data.svg || "",
-                                "recover",
-                            )
-                            // Saved with the History, as after any change
-                            stateListener?.(sessionId, current.xml)
-                        }
-                        res.writeHead(409, {
-                            "Content-Type": "application/json",
-                        })
-                        res.end(
-                            JSON.stringify({
-                                error: "Diagram changed on the server",
-                                savedToHistory: saved,
-                            }),
-                        )
-```
-
-</details>
-
-**依据 5 · 源码核查**：[packages/mcp-server/src/http-server.ts:983-1014](https://github.com/DayuanJiang/next-ai-draw-io/blob/04b1de949f9f2f14971bf2e26f4a7fd8cc392626/packages/mcp-server/src/http-server.ts#L983-L1014)
-
-过期版本拒绝及手工内容可留历史。
-
-<details>
-<summary>查看原文（32行）</summary>
-
-```text
-                // The browser edited a version older than the latest AI write
-                // (it has not loaded that write yet). Keep the AI write; the
-                // browser loads it on its next poll. A sync reply is also
                 // stale after a newer write of the browser's own (a user
                 // edit saved while the export ran).
                 if (
@@ -568,93 +483,55 @@ const exclusive = createExclusive()
                         if (current) current.syncRequested = undefined
                     } else if (typeof data.xml === "string" && data.xml) {
                         // A user edit lost the race with an AI write. Keep
-                        // it in history so the user can restore it.
-                        addHistory(sessionId, data.xml, data.svg || "", "user")
-                        savedToHistory = true
-                        if (current) stateListener?.(sessionId, current.xml)
-                    }
-                    res.writeHead(409, { "Content-Type": "application/json" })
-                    res.end(
-                        JSON.stringify({
-                            error: "Diagram changed on the server",
-                            savedToHistory,
-                        }),
-                    )
-                    return
-                }
+                        // it in history so the user can restore it, with
+                        // the entry it was made on: the one before the
 ```
 
 </details>
 
-**依据 6 · 源码核查**：[packages/mcp-server/src/index.ts:1902-1928](https://github.com/DayuanJiang/next-ai-draw-io/blob/04b1de949f9f2f14971bf2e26f4a7fd8cc392626/packages/mcp-server/src/index.ts#L1902-L1928)
+**依据 3 · 源码核查**：[packages/mcp-server/package.json:1-8](https://github.com/DayuanJiang/next-ai-draw-io/blob/f89e9c60a9c092281767e7c0db05baec7ac3927c/packages/mcp-server/package.json#L1-L8)
 
-恢复历史并重新要求读图。
-
-<details>
-<summary>查看原文（27行）</summary>
+本次同提交 MCP 版本。
 
 ```text
-    async ({ steps_back: stepsBack = 1 }) => {
-        const session = activeSession()
-
-        // The canvas, with the user's manual edits, is the state store
-        const current = sessionState(session.id)?.xml || session.xml
-        const candidates = otherVersions(session.id, current)
-        if (candidates.length === 0) {
-            return fail("No other version in History.")
-        }
-        if (candidates.length < stepsBack) {
-            return fail(
-                `Only ${candidates.length} other version(s) in History: ${describeVersions(session.id, candidates)}`,
-            )
-        }
-        const entry = candidates[stepsBack - 1]
-
-        // Manual edits since the last entry are not in History yet;
-        // restoreHistoryEntry keeps them (a blank page excepted)
-        const hadManual =
-            contentFingerprint(current) !== contentFingerprint(BLANK_MXFILE) &&
-            !isInHistory(session.id, current)
-
-        restoreHistoryEntry(session.id, entry.id)
-        session.xml = entry.xml
-        // As load_diagram: the model may never have seen this XML, so
-        // the edit gate requires one get_diagram before edits
-        session.lastSeenXml = ""
+{
+    "name": "@next-ai-drawio/mcp-server",
+    "version": "0.4.15",
+    "description": "draw.io MCP server for Claude Code, Cursor, Codex and VS Code: the AI draws on a live browser canvas you can also edit by hand, with versions and undo",
+    "mcpName": "io.github.DayuanJiang/next-ai-drawio",
+    "type": "module",
+    "main": "dist/index.js",
+    "bin": {
 ```
-
-</details>
 
 #### 缺口
 
-- 没有在同版本浏览器中重现竞争、恢复与多页编辑。
-  **影响**：不能保证浏览器使用的路径与源中所有保护吻合。
-  **进一步探讨**：在两方交错修改同一页和不同页，核对 409、历史记录及最终 XML。
+- 真实对话中同时修改同页与多页未验证
+  **影响**：不能保证两方意图和结果正确
+  **进一步探讨**：非敏感多页小图注入竞争，对照拒绝和重读
 
 <a id="research-q03"></a>
 
 <a id="detail-section-13"></a>
 
-### Q03 · 工具成功、自动保存与导出之间有哪些差别？
+### Q03 · 工具、历史自动保存和显式导出各能确认什么？
 
-**研究主题**：功能与机制、缺陷与关键质疑、效果与总成本
+**研究主题**：缺陷与关键质疑、工程质量与复用、效果与总成本
 
 #### 完整回答
 
-写图成功先更新会话状态，状态通知触发自动保存。默认目录在用户主目录下，配置为 off 可以关闭。自动保存按会话重置约一秒的延迟，正常退出钩子会尝试立即刷新。图文件先写临时文件后重命名，历史文件单独写入。失败写日志，不能把即时工具回执当成磁盘图与历史一同提交的凭证。默认保留自建会话文件数量有限，恢复时从该目录分别读取图与历史，重要结果应另存交付文件。导出 drawio 时先尝试请求浏览器同步，如果未接通或等待超时仍可写当前已知 XML，返回警告；导出成功可能缺最近的手工修改。导出指定路径后需要重新打开并检查应有页面和改动。截图用于视觉检查，截图失败可以附加到已成功的编辑结果，不会自动撤回它。
+同提交 MCP 写图后调度自动保存；保留近期会话，图与历史各写文件，历史也用临时文件再换名，异常留日志。显式导出仍另做，先尝试从预览同步再写已知 XML，页面选择可能限制输出范围；若同步没完成，警告不等于磁盘失败，也不能说导出的图已包括最后人工操作。旧版保存、快照和导出分离的采用条件继续有效。重要图需要在独立文件上重开检查页面和边关系。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[packages/mcp-server/src/index.ts:122-140](https://github.com/DayuanJiang/next-ai-draw-io/blob/04b1de949f9f2f14971bf2e26f4a7fd8cc392626/packages/mcp-server/src/index.ts#L122-L140)
+**依据 1 · 源码核查**：[packages/mcp-server/src/index.ts:138-151](https://github.com/DayuanJiang/next-ai-draw-io/blob/f89e9c60a9c092281767e7c0db05baec7ac3927c/packages/mcp-server/src/index.ts#L138-L151)
 
-内存变更触发保存，恢复读取两种文件。
+会话更新触发持久模块。
 
 <details>
-<summary>查看原文（19行）</summary>
+<summary>查看原文（14行）</summary>
 
 ```text
-// Keep each session's latest diagram and its History on disk, so they
-// survive this process
 const autosaver = new Autosaver(defaultDataDir(), undefined, undefined, (id) =>
     getHistory(id),
 )
@@ -669,74 +546,18 @@ onSessionRecreate((sessionId) => {
     // duplicates)
     for (const e of autosaver.loadHistory(sessionId)) {
         addHistory(sessionId, e.xml, "", e.source)
-    }
-    return loaded.ok ? loaded.xml : saved
-})
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[packages/mcp-server/src/persistence.ts:61-66](https://github.com/DayuanJiang/next-ai-draw-io/blob/04b1de949f9f2f14971bf2e26f4a7fd8cc392626/packages/mcp-server/src/persistence.ts#L61-L66)
+**依据 2 · 源码核查**：[packages/mcp-server/src/persistence.ts:230-242](https://github.com/DayuanJiang/next-ai-draw-io/blob/f89e9c60a9c092281767e7c0db05baec7ac3927c/packages/mcp-server/src/persistence.ts#L230-L242)
 
-数据目录和关闭条件。
-
-```text
-/** DRAWIO_DATA_DIR, default ~/.next-ai-drawio; "off" disables saving. */
-export function defaultDataDir(): string | null {
-    const dir = process.env.DRAWIO_DATA_DIR
-    if (dir === "off") return null
-    return dir ? expandHome(dir) : join(homedir(), ".next-ai-drawio")
-}
-```
-
-**依据 3 · 源码核查**：[packages/mcp-server/src/persistence.ts:190-211](https://github.com/DayuanJiang/next-ai-draw-io/blob/04b1de949f9f2f14971bf2e26f4a7fd8cc392626/packages/mcp-server/src/persistence.ts#L190-L211)
-
-延迟、退出刷新及待写队列。
+图文件单独写入和错误日志。
 
 <details>
-<summary>查看原文（22行）</summary>
+<summary>查看原文（13行）</summary>
 
 ```text
-    schedule(sessionId: string, xml: string): void {
-        if (!this.dir) return
-        const previous = this.pending.get(sessionId)
-        if (previous) clearTimeout(previous.timer)
-        const timer = setTimeout(() => this.write(sessionId), this.delayMs)
-        timer.unref()
-        this.pending.set(sessionId, { xml, timer })
-    }
-
-    /** Write every pending save now (on shutdown). */
-    flush(): void {
-        for (const [sessionId, { timer }] of this.pending) {
-            clearTimeout(timer)
-            this.write(sessionId)
-        }
-    }
-
-    private write(sessionId: string): void {
-        const entry = this.pending.get(sessionId)
-        this.pending.delete(sessionId)
-        const path = this.pathFor(sessionId)
-        if (!entry || !this.dir || !path) return
-```
-
-</details>
-
-**依据 4 · 源码核查**：[packages/mcp-server/src/persistence.ts:223-241](https://github.com/DayuanJiang/next-ai-draw-io/blob/04b1de949f9f2f14971bf2e26f4a7fd8cc392626/packages/mcp-server/src/persistence.ts#L223-L241)
-
-主文件替换和日志失败路径。
-
-<details>
-<summary>查看原文（19行）</summary>
-
-```text
-        try {
-            const isNew = !existsSync(path)
-            // A blank page the browser shows before any drawing: nothing to
-            // keep (unless the diagram was cleared before its first save)
-            if (
-                isNew &&
                 isBlank(entry.xml) &&
                 this.history(sessionId).every((e) => isBlank(e.xml))
             )
@@ -754,14 +575,19 @@ export function defaultDataDir(): string | null {
 
 </details>
 
-**依据 5 · 源码核查**：[packages/mcp-server/src/persistence.ts:254-284](https://github.com/DayuanJiang/next-ai-draw-io/blob/04b1de949f9f2f14971bf2e26f4a7fd8cc392626/packages/mcp-server/src/persistence.ts#L254-L284)
+**依据 3 · 源码核查**：[packages/mcp-server/src/persistence.ts:250-285](https://github.com/DayuanJiang/next-ai-draw-io/blob/f89e9c60a9c092281767e7c0db05baec7ac3927c/packages/mcp-server/src/persistence.ts#L250-L285)
 
-历史独立保存及会话保留。
+历史另写且有限保留自己生成的会话。
 
 <details>
-<summary>查看原文（31行）</summary>
+<summary>查看原文（36行）</summary>
 
 ```text
+    // Saved with the diagram, after the same delay, so the History entry
+    // that follows every tool write is included. The thumbnails are left
+    // out (large); the History grid shows the entry's number instead. Who
+    // made an entry goes with it: the shell's cards tell a clear of the
+    // canvas from a restore of one by it.
     private writeHistory(sessionId: string): void {
         const path = this.historyPathFor(sessionId)
         const entries = this.history(sessionId)
@@ -797,52 +623,23 @@ export function defaultDataDir(): string | null {
 
 </details>
 
-**依据 6 · 源码核查**：[packages/mcp-server/src/index.ts:943-960](https://github.com/DayuanJiang/next-ai-draw-io/blob/04b1de949f9f2f14971bf2e26f4a7fd8cc392626/packages/mcp-server/src/index.ts#L943-L960)
+**依据 4 · 源码核查**：[packages/mcp-server/src/index.ts:1601-1636](https://github.com/DayuanJiang/next-ai-draw-io/blob/f89e9c60a9c092281767e7c0db05baec7ac3927c/packages/mcp-server/src/index.ts#L1601-L1636)
 
-截图失败和编辑结果可以并存。
-
-<details>
-<summary>查看原文（18行）</summary>
-
-```text
-        if (screenshot ?? config.autoScreenshot) {
-            const shot = await captureScreenshot(
-                session.id,
-                result,
-                hasPageSelector(pageSelector)
-                    ? pageSelector
-                    : { page_index: 0 },
-                AFTER_WRITE_NEXT,
-            )
-            content.push(
-                ...(shot.ok
-                    ? shot.content
-                    : [
-                          {
-                              type: "text" as const,
-                              text: `Screenshot skipped: ${shot.note}`,
-                          },
-                      ]),
-```
-
-</details>
-
-**依据 7 · 源码核查**：[packages/mcp-server/src/index.ts:1400-1433](https://github.com/DayuanJiang/next-ai-draw-io/blob/04b1de949f9f2f14971bf2e26f4a7fd8cc392626/packages/mcp-server/src/index.ts#L1400-L1433)
-
-同步失败仍继续导出现有 XML。
+显式导出尝试同步，使用已知 XML。
 
 <details>
-<summary>查看原文（34行）</summary>
+<summary>查看原文（36行）</summary>
 
 ```text
+        // images are made by the browser from its canvas)
         let syncNote = ""
         if (detectedFormat === "drawio") {
             restoreSavedSession(session.id)
-            if (!requestSync(session.id)) {
-                syncNote =
-                    "\n\nNote: the preview was not reachable, so the file may not include the user's latest manual edits."
-            } else if (!(await waitForSync(session.id))) {
-                log.warn("export_diagram: sync timeout - state may be stale")
+            if (
+                previewAway(session.id) ||
+                !requestSync(session.id) ||
+                !(await waitForSync(session.id))
+            ) {
                 syncNote =
                     "\n\nNote: the browser did not respond, so the file may not include the user's latest manual edits (is the preview tab open?)."
             }
@@ -869,18 +666,29 @@ export function defaultDataDir(): string | null {
             const absolutePath = resolve(filePath)
 
             let outXml = session.xml
+            let onePageNote = ""
 ```
 
 </details>
 
-**依据 8 · 源码核查**：[packages/mcp-server/src/index.ts:1446-1459](https://github.com/DayuanJiang/next-ai-draw-io/blob/04b1de949f9f2f14971bf2e26f4a7fd8cc392626/packages/mcp-server/src/index.ts#L1446-L1459)
+**依据 5 · 源码核查**：[packages/mcp-server/src/index.ts:1646-1668](https://github.com/DayuanJiang/next-ai-draw-io/blob/f89e9c60a9c092281767e7c0db05baec7ac3927c/packages/mcp-server/src/index.ts#L1646-L1668)
 
-实际写文件与返回警告。
+投影模式与明确输出。
 
 <details>
-<summary>查看原文（14行）</summary>
+<summary>查看原文（23行）</summary>
 
 ```text
+                outXml = projection.xml
+                // Saving back to the file the diagram was opened from, with
+                // the selector of the page just edited, leaves the file
+                // without its other pages
+                const total = pageCount(session.xml)
+                if (total > 1) {
+                    onePageNote = `\n\nNote: this file holds only this page; the diagram has ${total} pages. Export without a page selector to save all of them.`
+                }
+            }
+
             await mkdir(dirname(absolutePath), { recursive: true })
             await writeFile(absolutePath, outXml, "utf-8")
             log.info(`Diagram exported to ${absolutePath}`)
@@ -893,84 +701,111 @@ export function defaultDataDir(): string | null {
                 )
             }
             return ok(
-                `Diagram exported successfully!\n\nFile: ${absolutePath}\nSize: ${outXml.length} characters\n${describePages(outXml)}${syncNote}`,
-            )
-```
-
-</details>
-
-**依据 9 · 源码核查**：[packages/mcp-server/src/index.ts:1950-1967](https://github.com/DayuanJiang/next-ai-draw-io/blob/04b1de949f9f2f14971bf2e26f4a7fd8cc392626/packages/mcp-server/src/index.ts#L1950-L1967)
-
-正常退出触发 flush。
-
-<details>
-<summary>查看原文（18行）</summary>
-
-```text
-// Graceful shutdown handler
-let isShuttingDown = false
-function gracefulShutdown(reason: string) {
-    if (isShuttingDown) return
-    isShuttingDown = true
-    log.info(`Shutting down: ${reason}`)
-    autosaver.flush()
-    shutdown()
-    process.exit(0)
-}
-
-// Handle stdin close (primary method - works on all platforms including Windows)
-process.stdin.on("close", () => gracefulShutdown("stdin closed"))
-process.stdin.on("end", () => gracefulShutdown("stdin ended"))
-
-// Handle signals (may not work reliably on Windows)
-process.on("SIGINT", () => gracefulShutdown("SIGINT"))
-process.on("SIGTERM", () => gracefulShutdown("SIGTERM"))
+                `Diagram exported successfully!\n\nFile: ${absolutePath}${renamedNote(path, absolutePath)}\nSize: ${outXml.length} characters\n${describePages(outXml)}${onePageNote}${syncNote}`,
 ```
 
 </details>
 
 #### 缺口
 
-- 未重现磁盘错误、强杀或导出与手工写入竞争。
-  **影响**：无法用成功文案证明文件完整性。
-  **进一步探讨**：让目标路径不可写，再在有手工变动时断开预览，独立重开导出文件核对。
+- 浏览器断开、强退及目录故障未运行
+  **影响**：无法保证历史与图同时提交
+  **进一步探讨**：检查重开、并发和导出的磁盘结果
 
 <a id="research-q04"></a>
 
 <a id="detail-section-14"></a>
 
-### Q04 · 预览和反馈的信任边界是什么，怎样试用？
+### Q04 · 远程预览和反馈的边界如何影响试用？
 
-**研究主题**：依赖、兼容与流程、采用判断、缺陷与关键质疑
+**研究主题**：依赖、兼容与流程、缺陷与关键质疑、采用判断、效果与总成本、新假设与验证
 
 #### 完整回答
 
-预览服务默认监听 loopback，请求根据 Host 和 Origin 与本地地址或明确配置的预览地址匹配。API 需要进程 token，页面会包含这个 token，所以反向代理公开页面时不能单靠 API token 推导用户身份隔离。编辑器既可从同源包内加载，也可按配置使用外部来源。旧预览实现向编辑器 frame 传入图 XML，这至少表明采用外部编辑器时需要检查实际加载路径及数据边界，不能把 MCP 本地监听等同于图内容只在本机。另一个有界行为是 Shell 的反馈链接：它把 MCP 版本、编辑器地址类型和浏览器 User-Agent 填进新 issue 的 URL，点击后会打开 GitHub。所查构造没有把 XML 或 token 填进链接。适合先在隔离 profile 固定实际服务版本，使用非敏感小图核对页面来源、并发、截图、保存和独立导出。若预览暴露范围或导出内容无法确认，先保存可验证版本，再退回本地 draw.io。
+宿主投影只挑受限本地预览链接，并在本机浏览器打开不同 origin 的 iframe；这不是测试过的远程转发授权。MCP 服务本机监听并检查 Host 与 Origin；外部编辑器仍有接收图数据的可能，不能以 loopback 等同于内容本地化。反馈链接在用户点击时带上 MCP 版本、编辑器地址标识和 User-Agent，本次构造未见附图或 token。试用先在本机用无敏感图核对服务版本、编辑器来源、投影和导出，再停止或恢复手工 draw.io。可加入分阶段画布确认、磁盘保存和最终独立导出回执，与现有路径对照误交付；若没有减少或误读语义增加，不增加流程。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[packages/mcp-server/src/http-server.ts:619-625](https://github.com/DayuanJiang/next-ai-draw-io/blob/04b1de949f9f2f14971bf2e26f4a7fd8cc392626/packages/mcp-server/src/http-server.ts#L619-L625)
+**依据 1 · 源码核查**：[packages/dsh-plugin/client.js:67-91](https://github.com/DayuanJiang/next-ai-draw-io/blob/f89e9c60a9c092281767e7c0db05baec7ac3927c/packages/dsh-plugin/client.js#L67-L91)
 
-HTTP 监听在 loopback。
+本机检查及嵌入边界。
+
+<details>
+<summary>查看原文（25行）</summary>
 
 ```text
-        server.listen(port, "127.0.0.1", () => {
-            serverPort = port
+        function canEmbed(url) {
+            // A loopback URL in a remote browser would reach a different computer.
+            return (
+                loopback.has(window.location.hostname) &&
+                url.origin !== window.location.origin
+            )
+        }
+
+        function Canvas({ t, useProjection }) {
+            const canvas = useProjection?.(projectionKey)
+            if (!canvas) return h("div", { style: emptyStyle }, t("empty"))
+            const url = new URL(canvas.url)
+            if (!canEmbed(url))
+                return h("div", { style: emptyStyle }, t("localOnly"))
+            return h("iframe", {
+                // Each start_session result has a new seq: load the frame
+                // again. A tab restored while the MCP server was down then
+                // shows the canvas once the agent resumes the session.
+                key: canvas.seq,
+                src: url.href,
+                title: t("title"),
+                sandbox:
+                    "allow-scripts allow-same-origin allow-forms allow-downloads allow-popups allow-popups-to-escape-sandbox",
+                referrerPolicy: "no-referrer",
+                style: { ...panelStyle, display: "block", border: 0 },
+```
+
+</details>
+
+**依据 2 · 源码核查**：[packages/mcp-server/src/http-server.ts:650-666](https://github.com/DayuanJiang/next-ai-draw-io/blob/f89e9c60a9c092281767e7c0db05baec7ac3927c/packages/mcp-server/src/http-server.ts#L650-L666)
+
+MCP 默认 loopback 监听。
+
+<details>
+<summary>查看原文（17行）</summary>
+
+```text
+                    ),
+                )
+                return
+            }
+            log.info(`Port ${port} in use, trying ${port + 1}`)
+            startHttpServer(port + 1, firstPort)
+                .then(resolve)
+                .catch(reject)
+        })
+
+        starting.listen(port, "127.0.0.1", () => {
             log.info(`HTTP server running on http://localhost:${port}`)
             if (!EXTERNAL_DRAWIO && drawioDir === null) {
                 log.warn(
                     "No bundled draw.io (dist/drawio missing); the preview loads it from embed.diagrams.net",
                 )
+            }
 ```
 
-**依据 2 · 源码核查**：[packages/mcp-server/src/http-server.ts:692-721](https://github.com/DayuanJiang/next-ai-draw-io/blob/04b1de949f9f2f14971bf2e26f4a7fd8cc392626/packages/mcp-server/src/http-server.ts#L692-L721)
+</details>
 
-Host/Origin 判断及拒绝。
+**依据 3 · 源码核查**：[packages/mcp-server/src/http-server.ts:730-745](https://github.com/DayuanJiang/next-ai-draw-io/blob/f89e9c60a9c092281767e7c0db05baec7ac3927c/packages/mcp-server/src/http-server.ts#L730-L745)
+
+预览服务接受明确 origin 或本机请求。
 
 <details>
-<summary>查看原文（30行）</summary>
+<summary>查看原文（16行）</summary>
 
 ```text
+// Serve only requests addressed to localhost or the explicit preview origin,
+// sent by the preview page
+// itself (Origin is the address it was opened at, the Host) or by a
+// non-browser client (no Origin header). This blocks DNS rebinding, other
+// websites, and pages on other localhost ports, whose plain text POSTs need
+// no CORS preflight.
 function isLocalRequest(req: http.IncomingMessage): boolean {
     const host = req.headers.host ?? ""
     const origin = req.headers.origin
@@ -981,106 +816,42 @@ function isLocalRequest(req: http.IncomingMessage): boolean {
         /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host) &&
         (origin === undefined || origin === `http://${host}`)
     )
-}
-
-function routeRequest(
-    req: http.IncomingMessage,
-    res: http.ServerResponse,
-): void {
-    let url: URL
-    try {
-        url = new URL(req.url || "/", `http://localhost:${serverPort}`)
-    } catch {
-        // e.g. "//" is not a valid URL path
-        res.writeHead(400)
-        res.end("Bad Request")
-        return
-    }
-
-    if (!isLocalRequest(req)) {
-        res.writeHead(403)
-        res.end("Forbidden")
-        return
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[packages/mcp-server/src/http-server.ts:769-776](https://github.com/DayuanJiang/next-ai-draw-io/blob/04b1de949f9f2f14971bf2e26f4a7fd8cc392626/packages/mcp-server/src/http-server.ts#L769-L776)
+**依据 4 · 源码核查**：[packages/mcp-server/src/preview/preview.js:157-170](https://github.com/DayuanJiang/next-ai-draw-io/blob/f89e9c60a9c092281767e7c0db05baec7ac3927c/packages/mcp-server/src/preview/preview.js#L157-L170)
 
-API token 检查。
-
-```text
-    if (
-        url.pathname.startsWith("/api/") &&
-        req.headers["x-drawio-token"] !== API_TOKEN
-    ) {
-        res.writeHead(403)
-        res.end("Forbidden")
-        return
-    }
-```
-
-**依据 4 · 源码核查**：[packages/mcp-server/src/http-server.ts:837-853](https://github.com/DayuanJiang/next-ai-draw-io/blob/04b1de949f9f2f14971bf2e26f4a7fd8cc392626/packages/mcp-server/src/http-server.ts#L837-L853)
-
-页面带 token 并禁止缓存。
+实际画布加载发送 XML。
 
 <details>
-<summary>查看原文（17行）</summary>
+<summary>查看原文（14行）</summary>
 
 ```text
-    const html = render(sessionId)
-    if (html === null) {
-        res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" })
-        res.end(
-            "The canvas shell is not built (dist/shell is missing); run npm run build in packages/mcp-server",
-        )
-        return
-    }
-    ensureSessionStateInitialized(sessionId)
+                pendingSvgExport = null;
+                pushState(xml, svg, pendingSvgBase, 'edit', pendingSvgStateId);
+            }
+        }
+    } catch {}
+});
 
-    // The page holds this process's token: never served from a cache
-    res.writeHead(200, {
-        "Content-Type": "text/html; charset=utf-8",
-        "Cache-Control": "no-store",
-        ...htmlSecurityHeaders(),
-    })
-    res.end(req.method === "HEAD" ? undefined : html)
-```
-
-</details>
-
-**依据 5 · 源码核查**：[packages/mcp-server/src/http-server.ts:1322-1327](https://github.com/DayuanJiang/next-ai-draw-io/blob/04b1de949f9f2f14971bf2e26f4a7fd8cc392626/packages/mcp-server/src/http-server.ts#L1322-L1327)
-
-选择同源或外部编辑器。
-
-```text
-/** Where the iframe loads the editor from (without its query) */
-function drawioEditorUrl(): string {
-    return isSameOriginDrawio()
-        ? "/drawio/index.html"
-        : `${normalizeUrl(DRAWIO_BASE_URL)}/`
-}
-```
-
-**依据 6 · 源码核查**：[packages/mcp-server/src/preview/preview.js:164-169](https://github.com/DayuanJiang/next-ai-draw-io/blob/04b1de949f9f2f14971bf2e26f4a7fd8cc392626/packages/mcp-server/src/preview/preview.js#L164-L169)
-
-旧预览直接传 XML 给编辑器 frame。
-
-```text
 function loadDiagram(xml, capturePreview = false) {
     if (!isReady) { pendingXml = xml; return; }
     lastXml = xml;
     latestXml = xml;
     iframe.contentWindow.postMessage(JSON.stringify({ action: 'load', xml, autosave: 1 }), '*');
     if (capturePreview) {
+        // A server write: currentVersion is its version
 ```
 
-**依据 7 · 源码核查**：[packages/mcp-server/shell/feedback.ts:9-30](https://github.com/DayuanJiang/next-ai-draw-io/blob/04b1de949f9f2f14971bf2e26f4a7fd8cc392626/packages/mcp-server/shell/feedback.ts#L9-L30)
+</details>
 
-反馈链接仅构造选定环境字段。
+**依据 5 · 源码核查**：[packages/mcp-server/shell/feedback.ts:9-29](https://github.com/DayuanJiang/next-ai-draw-io/blob/f89e9c60a9c092281767e7c0db05baec7ac3927c/packages/mcp-server/shell/feedback.ts#L9-L29)
+
+点击前构造反馈来源，不含图或 token。
 
 <details>
-<summary>查看原文（22行）</summary>
+<summary>查看原文（21行）</summary>
 
 ```text
 export function feedbackIssueUrl(
@@ -1104,167 +875,14 @@ export function feedbackIssueUrl(
         `- Browser: ${userAgent}`,
     ].join("\n")
     return `${ISSUES_URL}?${new URLSearchParams({ title: "[MCP] ", body })}`
-}
-```
-
-</details>
-
-**依据 8 · 源码核查**：[packages/mcp-server/shell/canvas-shell.tsx:168-177](https://github.com/DayuanJiang/next-ai-draw-io/blob/04b1de949f9f2f14971bf2e26f4a7fd8cc392626/packages/mcp-server/shell/canvas-shell.tsx#L168-L177)
-
-链接按用户动作打开。
-
-<details>
-<summary>查看原文（10行）</summary>
-
-```text
-                    <a
-                        href={feedbackIssueUrl(config, navigator.userAgent)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={dict.shell.feedback}
-                        title={dict.shell.feedback}
-                        className={iconButton}
-                        data-testid="feedback"
-                    >
-                        <MessageSquareWarning />
 ```
 
 </details>
 
 #### 缺口
 
-- 实际浏览器加载路径、远程反代身份边界和外部编辑器行为未验。
-  **影响**：不能据此批准向共享代理暴露图或处理敏感内容。
-  **进一步探讨**：核对本机监听和非授权访问，记录实际 frame 来源及请求，再使用样本图测试。
+- 目标浏览器兼容与供应方边界未执行
+  **影响**：不能断言远程应用只接触许可用户
+  **进一步探讨**：隔离本机平面图验证来源、视图、关闭和导出重开
 
-<a id="research-q05"></a>
-
-<a id="detail-section-15"></a>
-
-### Q05 · 怎样验证分阶段结果确认能减少错误交付？
-
-**研究主题**：新假设与验证、效果与总成本
-
-#### 完整回答
-
-可以把一次图修改的实际服务版本、画布确认版本、磁盘保存时间及显式导出摘要做成可回读的结果记录。当前编辑成功、延迟自动保存和有警告的导出分属不同路径，额外记录能否帮助用户识别哪一步缺失仍是未验证假设。与现有输出及纯手工 draw.io 各做同一组小图任务，逐项注入浏览器超时、写入失败、强退出和多页改动。以重开后页面和边关系正确的文件为合格任务，比较误交付次数、重新修改的时间、额外模型回合和磁盘开销。若无法减少漏改或结果记录常被误读为图义正确，应保留人工核对和原始文件比对。服务端记录必须只描述自己确认到的状态。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[packages/mcp-server/src/index.ts:920-937](https://github.com/DayuanJiang/next-ai-draw-io/blob/04b1de949f9f2f14971bf2e26f4a7fd8cc392626/packages/mcp-server/src/index.ts#L920-L937)
-
-编辑回执紧跟内存提交。
-
-<details>
-<summary>查看原文（18行）</summary>
-
-```text
-        // The pre-edit state goes to History for undo, only once the edit
-        // applied: a rejected edit returns above without leaving a phantom
-        // history entry.
-        commitDocument(session, result, true, browserState?.svg)
-
-        log.info(`Diagram edited successfully`)
-
-        // The preview's version card counts only real changes: say which
-        // updates changed nothing, so the model can tell the user
-        const { unchanged } = outcome
-        const unchangedNote =
-            unchanged.length > 0
-                ? ` ${unchanged.length} of them changed nothing (id ${unchanged.join(", ")} already matched), so ${outcome.applied - unchanged.length} operation(s) changed the diagram.`
-                : ""
-        const content: CallToolResult["content"] = [
-            {
-                type: "text",
-                text: `Diagram edited successfully!\n\nApplied ${outcome.applied} operation(s) on ${describeSelector(pageSelector)}.${unchangedNote}\n\n${outlineNote()}`,
-```
-
-</details>
-
-**依据 2 · 源码核查**：[packages/mcp-server/src/persistence.ts:223-241](https://github.com/DayuanJiang/next-ai-draw-io/blob/04b1de949f9f2f14971bf2e26f4a7fd8cc392626/packages/mcp-server/src/persistence.ts#L223-L241)
-
-自动保存失败可能只到日志。
-
-<details>
-<summary>查看原文（19行）</summary>
-
-```text
-        try {
-            const isNew = !existsSync(path)
-            // A blank page the browser shows before any drawing: nothing to
-            // keep (unless the diagram was cleared before its first save)
-            if (
-                isNew &&
-                isBlank(entry.xml) &&
-                this.history(sessionId).every((e) => isBlank(e.xml))
-            )
-                return
-            mkdirSync(this.dir, { recursive: true })
-            // Write to a temporary file first so a crash never leaves half a file
-            writeFileSync(`${path}.tmp`, entry.xml, "utf-8")
-            renameSync(`${path}.tmp`, path)
-            this.writeHistory(sessionId)
-            if (isNew) this.removeOldest()
-        } catch (error) {
-            log.warn(`Auto-save failed for ${path}: ${error}`)
-        }
-```
-
-</details>
-
-**依据 3 · 源码核查**：[packages/mcp-server/src/index.ts:1400-1410](https://github.com/DayuanJiang/next-ai-draw-io/blob/04b1de949f9f2f14971bf2e26f4a7fd8cc392626/packages/mcp-server/src/index.ts#L1400-L1410)
-
-导出存在浏览器同步警告。
-
-<details>
-<summary>查看原文（11行）</summary>
-
-```text
-        let syncNote = ""
-        if (detectedFormat === "drawio") {
-            restoreSavedSession(session.id)
-            if (!requestSync(session.id)) {
-                syncNote =
-                    "\n\nNote: the preview was not reachable, so the file may not include the user's latest manual edits."
-            } else if (!(await waitForSync(session.id))) {
-                log.warn("export_diagram: sync timeout - state may be stale")
-                syncNote =
-                    "\n\nNote: the browser did not respond, so the file may not include the user's latest manual edits (is the preview tab open?)."
-            }
-```
-
-</details>
-
-**依据 4 · 源码核查**：[packages/mcp-server/src/index.ts:1446-1459](https://github.com/DayuanJiang/next-ai-draw-io/blob/04b1de949f9f2f14971bf2e26f4a7fd8cc392626/packages/mcp-server/src/index.ts#L1446-L1459)
-
-导出回执可带同步警告。
-
-<details>
-<summary>查看原文（14行）</summary>
-
-```text
-            await mkdir(dirname(absolutePath), { recursive: true })
-            await writeFile(absolutePath, outXml, "utf-8")
-            log.info(`Diagram exported to ${absolutePath}`)
-            // The whole diagram is in this file now: the preview names it
-            if (!hasPageSelector(pageSelector)) {
-                setSessionFile(
-                    session.id,
-                    absolutePath,
-                    changeCount(session.id) !== changesBefore,
-                )
-            }
-            return ok(
-                `Diagram exported successfully!\n\nFile: ${absolutePath}\nSize: ${outXml.length} characters\n${describePages(outXml)}${syncNote}`,
-            )
-```
-
-</details>
-
-#### 缺口
-
-- 没有同任务的错误交付和用时记录。
-  **影响**：无法认定新回执设计或现有功能节省时间。
-  **进一步探讨**：用固定服务和画布版本做配对比较，从导出文件与运行日志取实际值。
-
-[返回分类](../../views/categories/CONTENT-CREATION.md) · [返回首页](../../../README.md)
+[返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)

@@ -1,0 +1,66 @@
+{
+    "repository": "xbzbing/dsh-auth-gateway",
+    "repository_id": 1334521013,
+    "captured_at": "2026-12-02T03:14:18.784Z",
+    "window_start": "2026-11-02T03:14:18.784Z",
+    "stars": 24,
+    "pushed_at": "2026-11-24T16:12:31Z",
+    "issues": {
+        "open": null,
+        "closed": null,
+        "created_30d": null,
+        "closed_30d": null,
+        "updated_30d": null
+    },
+    "errors": [
+        {
+            "target": "open",
+            "message": "GitHub request failed for search/issues?q=repo%3Axbzbing%2Fdsh-auth-gateway%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID C020:155359:8A443F:91E5E6:6B0F8F44 and timestamp 2026-12-02 03:23:48 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed",
+            "message": "GitHub request failed for search/issues?q=repo%3Axbzbing%2Fdsh-auth-gateway%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID C0E6:2ACE09:9F61F4:A70042:6B0F8F45 and timestamp 2026-12-02 03:23:50 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "created_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Axbzbing%2Fdsh-auth-gateway%20is%3Aissue%20created%3A2026-11-02T03%3A14%3A18.784Z..2026-12-02T03%3A14%3A18.784Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID C1AA:7645E:865583:8DF733:6B0F8F47 and timestamp 2026-12-02 03:23:51 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Axbzbing%2Fdsh-auth-gateway%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-02T03%3A14%3A18.784Z..2026-12-02T03%3A14%3A18.784Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID C230:719FA:86EAB5:8E7A46:6B0F8F48 and timestamp 2026-12-02 03:23:52 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Axbzbing%2Fdsh-auth-gateway%20is%3Aissue%20updated%3A2026-11-02T03%3A14%3A18.784Z..2026-12-02T03%3A14%3A18.784Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID C2AC:131A6C:847B69:8C1885:6B0F8F49 and timestamp 2026-12-02 03:23:54 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-01T06:25:58.838Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "ee6017ac42b8e6cf55c8a7e53452c5b0a846f007",
+        "blob_sha": "3a3b4806e59e1b65d2c808e015e68c2bd93f32a6",
+        "errors_blob_sha": "368a43e56e143ad4319977f60d0238a309613cd2",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-auth-gateway",
+        "captured_at": "2026-11-29T17:55:07.315Z",
+        "window_start": "2026-10-30",
+        "window_end": "2026-11-28",
+        "downloads_30d": 2327,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-30:2026-11-28/dsh-auth-gateway",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-08-17T08:27:09.368Z",
+            "captured_at": "2026-11-29T17:55:07.315Z",
+            "source_url": "https://registry.npmjs.org/dsh-auth-gateway",
+            "error": null,
+            "latest_version": "0.9.0",
+            "latest_published_at": "2026-11-24T14:43:25.097Z",
+            "latest_error": null
+        }
+    }
+}

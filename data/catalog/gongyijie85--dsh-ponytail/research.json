@@ -1,0 +1,448 @@
+{
+    "schema_version": 4,
+    "id": "7883e2192530227936937d48e89bd3fa",
+    "identity": "github:1335596504:root",
+    "slug": "gongyijie85--dsh-ponytail",
+    "data": {
+        "catalog.plugins": {
+            "id": "github:1335596504:root",
+            "repository_id": 1335596504,
+            "component_id": "root",
+            "repository": "gongyijie85/dsh-ponytail",
+            "path": "",
+            "aliases": [],
+            "name": "Ponytail DSH 精简审查技能",
+            "entry_type": "plugin",
+            "technical_category": "agent-workflow",
+            "business_category": "software-delivery",
+            "tags": [],
+            "availability": "unknown",
+            "research_depth": "source",
+            "fingerprints": {
+                "directory": "ec9af78143d22e99cea3c654fcb7e2d0b8c2ab666884cfcbae9c8459c7b2330b",
+                "code": "547b0e7a7e43f65388c1f7e6035a007839c5ea6e",
+                "maintenance": "84856f301c3fc4b6244960139397631d2269a6a3d32cc2597286823089c11173"
+            },
+            "sources": [
+                {
+                    "id": "2026-12-02-02-github-1335596504-root-directory-0",
+                    "url": "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin",
+                    "revision": "8d8c8abdae21e1d80c66cb12006551393ed663fa",
+                    "retrieved_at": "2026-12-02T03:38:03.346Z",
+                    "membership": "present"
+                },
+                {
+                    "id": "2026-12-02-02-github-1335596504-root-directory-1",
+                    "url": "https://github.com/0xsline/awesome-deepseek-harness",
+                    "revision": "e080d529318c1131c7e17e6a85ce7b5e108e8c5d",
+                    "retrieved_at": "2026-12-02T03:38:03.346Z",
+                    "membership": "present"
+                }
+            ],
+            "evidence": [
+                {
+                    "id": "2026-12-02-02-github-1335596504-root-author",
+                    "kind": "author_claim",
+                    "url": "https://github.com/gongyijie85/dsh-ponytail/blob/547b0e7a7e43f65388c1f7e6035a007839c5ea6e/README.md",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/gongyijie85/dsh-ponytail",
+                            "commit": "547b0e7a7e43f65388c1f7e6035a007839c5ea6e",
+                            "path": "README.md",
+                            "content_sha256": "959bccba8629d0d30af87ea92f53f250c65086c6a52ec91830e19534ef2621b3"
+                        }
+                    ],
+                    "revision": "547b0e7a7e43f65388c1f7e6035a007839c5ea6e",
+                    "captured_at": "2026-12-02T03:38:03.346Z",
+                    "summary": "在 DSH Profile 装入可按需调用的过度工程审查技能。",
+                    "artifact": "data/runs/2026-12-02-02/gongyijie85--dsh-ponytail/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "功能摘要根据作者固定版本材料归纳，不是逐字引文或独立效果验证。"
+                    ]
+                },
+                {
+                    "id": "2026-12-02-02-github-1335596504-root-source",
+                    "kind": "source_inspection",
+                    "url": "https://github.com/gongyijie85/dsh-ponytail/blob/547b0e7a7e43f65388c1f7e6035a007839c5ea6e/package.json",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/gongyijie85/dsh-ponytail",
+                            "commit": "547b0e7a7e43f65388c1f7e6035a007839c5ea6e",
+                            "path": "package.json",
+                            "content_sha256": "a51d17a10f45351aac171455120fc0e6c421d88bda9bcc8134527a1a497dd733"
+                        },
+                        {
+                            "repository_url": "https://github.com/gongyijie85/dsh-ponytail",
+                            "commit": "547b0e7a7e43f65388c1f7e6035a007839c5ea6e",
+                            "path": "skills/ponytail-review/SKILL.md",
+                            "content_sha256": "40df33b58fc6ef889b93585733feb9566b76e9586efa7f376785c1e995197ac0"
+                        },
+                        {
+                            "repository_url": "https://github.com/gongyijie85/dsh-ponytail",
+                            "commit": "547b0e7a7e43f65388c1f7e6035a007839c5ea6e",
+                            "path": "lib/index.js",
+                            "content_sha256": "af4b72ebde57370b55cb96cd494dffbf17ea8009ad766a8134f98849b77b8d24"
+                        },
+                        {
+                            "repository_url": "https://github.com/gongyijie85/dsh-ponytail",
+                            "commit": "547b0e7a7e43f65388c1f7e6035a007839c5ea6e",
+                            "path": "cordis.patch.yml",
+                            "content_sha256": "55f8beeb58984ca671abd1ffa78f733b40e9f04d6197f54588731fbb275abd08"
+                        }
+                    ],
+                    "revision": "547b0e7a7e43f65388c1f7e6035a007839c5ea6e",
+                    "captured_at": "2026-12-02T03:38:03.346Z",
+                    "summary": "核查 package.json、skills/ponytail-review/SKILL.md、lib/index.js、cordis.patch.yml；宿主补丁安装一个技能提供者，候选和定义来自包内 Markdown。",
+                    "artifact": "data/runs/2026-12-02-02/gongyijie85--dsh-ponytail/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "只核固定代码、补丁和代表性 skill。",
+                        "只执行本工程的统计和结构验证；没有执行目标插件、测试、安装或真实宿主验收。",
+                        "GitHub/npm 活跃度只作采集背景，未核实独立用户采用或同条件收益对照。"
+                    ]
+                }
+            ],
+            "findings": [
+                {
+                    "id": "scenario",
+                    "topic": "positioning",
+                    "basis": "interpretation",
+                    "text": "需要反复审查过度工程的 DSH 维护者可在已有助手中使用专题规则。",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1335596504-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1335596504:root",
+                            "area": "code",
+                            "fingerprint": "547b0e7a7e43f65388c1f7e6035a007839c5ea6e"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:38:03.346Z",
+                    "status": "current"
+                },
+                {
+                    "id": "mechanism",
+                    "topic": "mechanism",
+                    "basis": "supported",
+                    "text": "宿主补丁安装一个技能提供者，候选和定义来自包内 Markdown。",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1335596504-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1335596504:root",
+                            "area": "code",
+                            "fingerprint": "547b0e7a7e43f65388c1f7e6035a007839c5ea6e"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:38:03.346Z",
+                    "status": "current"
+                },
+                {
+                    "id": "scope",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "只核固定代码、补丁和代表性 skill。",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1335596504-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1335596504:root",
+                            "area": "code",
+                            "fingerprint": "547b0e7a7e43f65388c1f7e6035a007839c5ea6e"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:38:03.346Z",
+                    "status": "current"
+                },
+                {
+                    "id": "distribution",
+                    "topic": "engineering",
+                    "basis": "supported",
+                    "text": "根 npm bundle 随仓库分发，未验证发布物。",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1335596504-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1335596504:root",
+                            "area": "code",
+                            "fingerprint": "547b0e7a7e43f65388c1f7e6035a007839c5ea6e"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:38:03.346Z",
+                    "status": "current"
+                },
+                {
+                    "id": "dependencies",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "#### 启动与依赖\n\n| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |\n| --- | --- | --- | --- |\n| DSH 技能注册器 | 必需 | 发现与读取 | 回项目原流程 |\n| 包内技能文件 | 必需 | 读取内容 | 发现可能失败 |",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1335596504-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1335596504:root",
+                            "area": "code",
+                            "fingerprint": "547b0e7a7e43f65388c1f7e6035a007839c5ea6e"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:38:03.346Z",
+                    "status": "current"
+                },
+                {
+                    "id": "cost",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "#### 成本\n\n| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |\n| --- | --- | --- | --- |\n| 试用 | 模型 token | 安装和复核 | 未实测 |\n| 持续 | 原模型调用 | 人工审查 | 收益需对照 |",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1335596504-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1335596504:root",
+                            "area": "code",
+                            "fingerprint": "547b0e7a7e43f65388c1f7e6035a007839c5ea6e"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:38:03.346Z",
+                    "status": "current"
+                },
+                {
+                    "id": "adoption",
+                    "topic": "adoption",
+                    "basis": "interpretation",
+                    "text": "用有意保留一处稳定接口和一处冗余封装的 diff，对照维护者手工审查。分别统计正确发现、误删建议与复验成本。若稳定接口被反复建议删除，就撤试用挂载并恢复原审查清单。[Q03](#research-q03)",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1335596504-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1335596504:root",
+                            "area": "code",
+                            "fingerprint": "547b0e7a7e43f65388c1f7e6035a007839c5ea6e"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:38:03.346Z",
+                    "status": "current"
+                },
+                {
+                    "id": "value",
+                    "topic": "business_value",
+                    "basis": "interpretation",
+                    "text": "#### 效果\n\n| 效果项 | 当前证据支持 | 尚不能确定 |\n| --- | --- | --- |\n| 复用 | 固定包提供专题规则 | 未量化效果 |\n| 撤回 | 独立挂载 | 宿主状态需核查 |",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1335596504-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1335596504:root",
+                            "area": "code",
+                            "fingerprint": "547b0e7a7e43f65388c1f7e6035a007839c5ea6e"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:38:03.346Z",
+                    "status": "current"
+                },
+                {
+                    "id": "engineering",
+                    "topic": "engineering",
+                    "basis": "interpretation",
+                    "text": "启动使用宿主技能注册。发现时实际读完整文件后解析 frontmatter，get 再读胜出的候选。缺文件时跳过，有文件但字段缺失时采用空字符串，未见注册前的集中校验。折叠标量由包内有限解析器处理，模型调用标志默认开放，并保留上游显式禁用的语义。",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1335596504-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1335596504:root",
+                            "area": "code",
+                            "fingerprint": "547b0e7a7e43f65388c1f7e6035a007839c5ea6e"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:38:03.346Z",
+                    "status": "current"
+                },
+                {
+                    "id": "contribution",
+                    "topic": "technical_innovation",
+                    "basis": "interpretation",
+                    "text": "把可复用专题规则接入宿主并可按需查看。[Q01](#research-q01)",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1335596504-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1335596504:root",
+                            "area": "code",
+                            "fingerprint": "547b0e7a7e43f65388c1f7e6035a007839c5ea6e"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:38:03.346Z",
+                    "status": "current"
+                },
+                {
+                    "id": "critical_question",
+                    "topic": "limitations",
+                    "basis": "supported",
+                    "text": "发现成功和模型正确执行规则需要分别核对。[Q02](#research-q02)",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1335596504-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1335596504:root",
+                            "area": "code",
+                            "fingerprint": "547b0e7a7e43f65388c1f7e6035a007839c5ea6e"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:38:03.346Z",
+                    "status": "current"
+                },
+                {
+                    "id": "innovation_hypothesis",
+                    "topic": "technical_innovation",
+                    "basis": "unverified",
+                    "text": "同输入对照，可测实际输出与人工复核时间。[Q03](#research-q03)",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1335596504-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1335596504:root",
+                            "area": "code",
+                            "fingerprint": "547b0e7a7e43f65388c1f7e6035a007839c5ea6e"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:38:03.346Z",
+                    "status": "current"
+                }
+            ],
+            "last_checked_at": "2026-12-02T03:38:03.346Z",
+            "innovation_scores": {
+                "rubric": "innovation-v1",
+                "revision": "547b0e7a7e43f65388c1f7e6035a007839c5ea6e",
+                "reviewed_at": "2026-12-02T03:38:03.346Z",
+                "status": "current",
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1335596504:root",
+                        "area": "code",
+                        "fingerprint": "547b0e7a7e43f65388c1f7e6035a007839c5ea6e"
+                    }
+                ],
+                "technical": {
+                    "criteria": {
+                        "novelty": 9,
+                        "mechanism": 8,
+                        "transferability": 10,
+                        "simplification": 4
+                    },
+                    "rationale": "宿主提供者复用技能解析和装配，核心内容依旧由模型判断。",
+                    "basis": "interpretation",
+                    "score": 31,
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1335596504-root-source"
+                    ]
+                },
+                "business": {
+                    "criteria": {
+                        "workflow": 9,
+                        "delivery": 8,
+                        "reach": 5,
+                        "economics": 4
+                    },
+                    "rationale": "减少重复附带专题说明，实际节省待测。",
+                    "basis": "interpretation",
+                    "score": 26,
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1335596504-root-source"
+                    ]
+                }
+            },
+            "recommendation": {
+                "rubric": "adoption-v1",
+                "decision": "observe",
+                "reason": "需要反复审查过度工程的 DSH 维护者可在单个任务了解该规则是否适用。相比逐次粘贴指南，宿主可直接发现专题技能。若规则与既有规范冲突或复核明显增加，就撤试用挂载并回原流程。",
+                "criteria": {
+                    "scenario": {
+                        "score": 15,
+                        "rationale": "[Q01](#research-q01) 的 skills/ponytail-review/SKILL.md:2–18 面向明确专题任务，高于 8 分抽象文档；重复频次和影响未确认，不到 23。"
+                    },
+                    "advantage": {
+                        "score": 13,
+                        "rationale": "[Q02](#research-q02) 的 lib/index.js:169–192 提供实际宿主发现，超过 6 分静态文档；没有输出优势测量，未到 19。"
+                    },
+                    "evidence": {
+                        "score": 13,
+                        "rationale": "[Q02](#research-q02) 的 lib/index.js:137–165 有发现或校验分支，超过 6 分入口；宿主行为未验证，未到 19。"
+                    },
+                    "cost": {
+                        "score": 10,
+                        "rationale": "[Q03](#research-q03) 的 cordis.patch.yml 有独立挂载，回退比 5 分未知容易；结果需要人工复核，未到 15。"
+                    }
+                },
+                "score": 51,
+                "revision": "547b0e7a7e43f65388c1f7e6035a007839c5ea6e",
+                "reviewed_at": "2026-12-02T03:38:03.346Z",
+                "status": "current",
+                "evaluator": "ai",
+                "evidence_ids": [
+                    "2026-12-02-02-github-1335596504-root-source"
+                ],
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1335596504:root",
+                        "area": "code",
+                        "fingerprint": "547b0e7a7e43f65388c1f7e6035a007839c5ea6e"
+                    }
+                ]
+            }
+        },
+        "publication.records": {
+            "id": "github:1335596504:root",
+            "repository": "gongyijie85/dsh-ponytail",
+            "path": "",
+            "revision": "547b0e7a7e43f65388c1f7e6035a007839c5ea6e",
+            "fingerprints": {
+                "directory": "ec9af78143d22e99cea3c654fcb7e2d0b8c2ab666884cfcbae9c8459c7b2330b",
+                "code": "547b0e7a7e43f65388c1f7e6035a007839c5ea6e",
+                "maintenance": "84856f301c3fc4b6244960139397631d2269a6a3d32cc2597286823089c11173"
+            },
+            "source_urls": [
+                "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin",
+                "https://github.com/0xsline/awesome-deepseek-harness"
+            ],
+            "status": "complete",
+            "checked_at": "2026-12-02T03:06:38Z",
+            "analysis_sha256": "6019407fc75b721f3c7ff55e38d9423df7b387d57e290e89703d5d651b7e2b10"
+        },
+        "publication.metadata": "data/catalog/gongyijie85--dsh-ponytail/meta.json",
+        "publication.summaries": {
+            "text": "在 DSH Profile 装入可按需调用的过度工程审查技能。",
+            "revision": "547b0e7a7e43f65388c1f7e6035a007839c5ea6e",
+            "source_url": "https://github.com/gongyijie85/dsh-ponytail/blob/547b0e7a7e43f65388c1f7e6035a007839c5ea6e/README.md"
+        },
+        "publication.capabilities": {
+            "revision": "547b0e7a7e43f65388c1f7e6035a007839c5ea6e",
+            "items": {
+                "Skill": "过度工程审查建议"
+            },
+            "table": "| 能力 | 主要用途 | 使用条件与边界 |\n| --- | --- | --- |\n| 专题 Skill | 过度工程审查规则 | 需要安装宿主提供者 |\n| 相对资源 | 按技能目录读取参考资料 | 遵循包内目录 |"
+        },
+        "publication.advice": {
+            "revision": "547b0e7a7e43f65388c1f7e6035a007839c5ea6e",
+            "text": "用有意保留一处稳定接口和一处冗余封装的 diff，对照维护者手工审查。分别统计正确发现、误删建议与复验成本。若稳定接口被反复建议删除，就撤试用挂载并恢复原审查清单。[Q03](#research-q03)"
+        },
+        "registry": "data/plugins/gongyijie85--dsh-ponytail",
+        "reports": "# Ponytail DSH 精简审查技能\n\n> 在 DSH Profile 装入可按需调用的过度工程审查技能。\n\n## 研究范围\n\n- **仓库**：[gongyijie85/dsh-ponytail](https://github.com/gongyijie85/dsh-ponytail)\n- **版本号**：0.1.9（[固定提交 547b0e7a7e43f65388c1f7e6035a007839c5ea6e](https://github.com/gongyijie85/dsh-ponytail/tree/547b0e7a7e43f65388c1f7e6035a007839c5ea6e)）\n- **版本日期**：2026-11-18（固定提交日期，北京时间；不是包发布日期）\n\n## 结论状态\n\n确认固定文件和注册调用，未运行宿主。\n\n## 洞察短评\n\n- **用途**：需要反复审查过度工程的 DSH 维护者可在已有助手中使用专题规则。\n- **亮点**：把可复用专题规则接入宿主并可按需查看。[Q01](#research-q01)\n- **思考**：发现成功和模型正确执行规则需要分别核对。[Q02](#research-q02)\n- **建议**：同输入对照，可测实际输出与人工复核时间。[Q03](#research-q03)\n\n采用建议：用有意保留一处稳定接口和一处冗余封装的 diff，对照维护者手工审查。分别统计正确发现、误删建议与复验成本。若稳定接口被反复建议删除，就撤试用挂载并恢复原审查清单。[Q03](#research-q03)\n\n## 核心贡献\n\n把可复用专题规则接入宿主并可按需查看。[Q01](#research-q01)\n\n## 关键质疑\n\n发现成功和模型正确执行规则需要分别核对。[Q02](#research-q02)\n\n<a id=\"innovation\"></a>\n\n## 重点创新推演与最小验证\n\n同输入对照，可测实际输出与人工复核时间。[Q03](#research-q03)\n\n用有意保留一处稳定接口和一处冗余封装的 diff，对照维护者手工审查。分别统计正确发现、误删建议与复验成本。若稳定接口被反复建议删除，就撤试用挂载并恢复原审查清单。\n\n## 场景与替代办法\n\n需要反复审查过度工程的 DSH 维护者可在已有助手中使用专题规则。\n\n在既有评审清单里人工检查冗余。\n\n## 依赖与流程\n\n#### 启动与依赖\n\n| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |\n| --- | --- | --- | --- |\n| DSH 技能注册器 | 必需 | 发现与读取 | 回项目原流程 |\n| 包内技能文件 | 必需 | 读取内容 | 发现可能失败 |\n\n#### 启动步骤\n\n| 步骤 | 执行者与动作 | 成功判据或失败处理 |\n| --- | --- | --- |\n| 挂载 | 在临时 Profile 装组件 | 确认技能可见 |\n| 验证 | 取同一输入与人工基线 | 核对输出及用时 |\n| 退出 | 撤组件挂载 | 原工作流可用 |\n\n## 成本与效果\n\n#### 成本\n\n| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |\n| --- | --- | --- | --- |\n| 试用 | 模型 token | 安装和复核 | 未实测 |\n| 持续 | 原模型调用 | 人工审查 | 收益需对照 |\n\n#### 效果\n\n| 效果项 | 当前证据支持 | 尚不能确定 |\n| --- | --- | --- |\n| 复用 | 固定包提供专题规则 | 未量化效果 |\n| 撤回 | 独立挂载 | 宿主状态需核查 |\n\n## 研究问题与完整回答\n\n**插件研究总目标**：检查Ponytail DSH 精简审查技能的宿主接线与过度工程审查增量。\n\n<a id=\"research-q01\"></a>\n\n### Q01 · 技能给过度工程审查提供哪些可复用输入？\n\n**研究主题**：场景与需求、贡献与相对优势、功能与机制\n\n#### 完整回答\n\n审查技能用路径和行号记录应删除的过度设计，并给出替代，面向需要反复清理冗余依赖或抽象的代码维护者。建议是审查意见，须和兼容性、错误处理及测试一起验收。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[skills/ponytail-review/SKILL.md:2-18](https://github.com/gongyijie85/dsh-ponytail/blob/547b0e7a7e43f65388c1f7e6035a007839c5ea6e/skills/ponytail-review/SKILL.md#L2-L18)\n\n用实际技能内容核对工作针对性。\n\n<details>\n<summary>查看原文（17行）</summary>\n\n```text\nname: ponytail-review\ndescription: >\n  Code review focused exclusively on over-engineering. Finds what to delete:\n  reinvented standard library, unneeded dependencies, speculative abstractions,\n  dead flexibility. One line per finding: location, what to cut, what replaces\n  it. Use when the user says \"review for over-engineering\", \"what can we\n  delete\", \"is this over-engineered\", \"simplify review\", or invokes\n  /ponytail-review. Complements correctness-focused review, this one only\n  hunts complexity.\n---\n\nReview diffs for unnecessary complexity. One line per finding: location, what\nto cut, what replaces it. The diff's best outcome is getting shorter.\n\n## Format\n\n`L<line>: <tag> <what>. <replacement>.`, or `<file>:L<line>: ...` for\n```\n\n</details>\n\n#### 缺口\n\n- 真实质量增益未知\n  **影响**：提示可能与项目规则冲突\n  **进一步探讨**：比较相同输入下的实际决策与复核时间\n\n<a id=\"research-q02\"></a>\n\n### Q02 · 宿主怎样发现、读取和校验技能？\n\n**研究主题**：功能与机制、依赖、兼容与流程、工程质量与复用、缺陷与关键质疑\n\n#### 完整回答\n\n启动租用宿主技能注册。发现时实际读完整文件后解析 frontmatter，get 再读胜出的候选。缺文件时跳过，有文件但字段缺失时采用空字符串，未见注册前的集中校验。折叠标量由包内有限解析器处理，模型调用标志默认开放，并保留上游显式禁用的语义。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[lib/index.js:169-192](https://github.com/gongyijie85/dsh-ponytail/blob/547b0e7a7e43f65388c1f7e6035a007839c5ea6e/lib/index.js#L169-L192)\n\n注册与查询入口。\n\n<details>\n<summary>查看原文（24行）</summary>\n\n```text\nfunction apply(ctx) {\n  const skillsRoot = join(dirname(fileURLToPath(import.meta.url)), '..', 'skills')\n  ctx.skills.registerProvider((control) => ({\n    name,\n    async list(options) {\n      return discoverCandidates(skillsRoot, options.signal)\n    },\n    async get(candidate, options) {\n      const parsed = await parseSkillFile(candidate.path, options.signal)\n      if (parsed === undefined) return undefined\n      return {\n        name: parsed.name,\n        description: parsed.description,\n        ...(parsed.whenToUse !== undefined ? { whenToUse: parsed.whenToUse } : {}),\n        invocation: invocationFrom(parsed.metadata),\n        source: SOURCE,\n        provider: name,\n        resourceBase: { kind: 'directory', path: candidate.locator },\n        path: candidate.path,\n        ...(Object.keys(parsed.metadata).length > 0 ? { metadata: parsed.metadata } : {}),\n        content: parsed.content\n      }\n    }\n  }))\n```\n\n</details>\n\n**依据 2 · 源码核查**：[lib/index.js:137-165](https://github.com/gongyijie85/dsh-ponytail/blob/547b0e7a7e43f65388c1f7e6035a007839c5ea6e/lib/index.js#L137-L165)\n\n发现或校验分支。\n\n<details>\n<summary>查看原文（29行）</summary>\n\n```text\nasync function discoverCandidates(skillsRoot, signal) {\n  let entries\n  try {\n    entries = await readdir(skillsRoot, { withFileTypes: true })\n  } catch {\n    return []\n  }\n  const candidates = []\n  for (const entry of entries) {\n    if (signal?.aborted) break\n    if (!entry.isDirectory()) continue\n    const skillDir = join(skillsRoot, entry.name)\n    const skillFile = join(skillDir, 'SKILL.md')\n    const parsed = await parseSkillFile(skillFile, signal)\n    if (parsed === undefined) continue\n    candidates.push({\n      name: parsed.name,\n      description: parsed.description,\n      ...(parsed.whenToUse !== undefined ? { whenToUse: parsed.whenToUse } : {}),\n      invocation: invocationFrom(parsed.metadata),\n      source: SOURCE,\n      provider: name,\n      rank: PACKAGED_SKILL_RANK,\n      locator: skillDir,\n      path: skillFile,\n      ...(Object.keys(parsed.metadata).length > 0 ? { metadata: parsed.metadata } : {})\n    })\n  }\n  return candidates\n```\n\n</details>\n\n**依据 3 · 源码核查**：[lib/index.js:116-128](https://github.com/gongyijie85/dsh-ponytail/blob/547b0e7a7e43f65388c1f7e6035a007839c5ea6e/lib/index.js#L116-L128)\n\n对宿主输出的资源或调用信息。\n\n<details>\n<summary>查看原文（13行）</summary>\n\n```text\n/**\n * Upstream `disable-model-invocation: true` marks a user-invoked skill\n * (reachable only by the human). Map it onto DSH's invocation flags;\n * anything else stays model- and user-invocable.\n * @param metadata - parsed frontmatter metadata.\n * @returns the DSH invocation record.\n */\nfunction invocationFrom(metadata) {\n  if (metadata['disable-model-invocation'] === 'true') {\n    return { modelInvocable: false, userInvocable: true }\n  }\n  return { modelInvocable: true, userInvocable: true }\n}\n```\n\n</details>\n\n#### 缺口\n\n- 宿主版本和同名覆盖未实测\n  **影响**：实际可见性取决于宿主注册\n  **进一步探讨**：用独立 Profile 查包内名与项目重名时的结果\n\n<a id=\"research-q03\"></a>\n\n### Q03 · 怎样判断是否值得采用与退出？\n\n**研究主题**：效果与总成本、采用判断、新假设与验证\n\n#### 完整回答\n\n用有意保留一处稳定接口和一处冗余封装的 diff，对照维护者手工审查。分别统计正确发现、误删建议与复验成本。若稳定接口被反复建议删除，就撤试用挂载并恢复原审查清单。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[cordis.patch.yml:7-9](https://github.com/gongyijie85/dsh-ponytail/blob/547b0e7a7e43f65388c1f7e6035a007839c5ea6e/cordis.patch.yml#L7-L9)\n\n独立挂载行。\n\n```text\n- insert:\n    - id: dsh-ponytail\n      name: 'dsh-ponytail-skills'\n```\n\n**依据 2 · 源码核查**：[skills/ponytail-review/SKILL.md:7-18](https://github.com/gongyijie85/dsh-ponytail/blob/547b0e7a7e43f65388c1f7e6035a007839c5ea6e/skills/ponytail-review/SKILL.md#L7-L18)\n\n抽取可对照的实际技能规则。\n\n<details>\n<summary>查看原文（12行）</summary>\n\n```text\n  it. Use when the user says \"review for over-engineering\", \"what can we\n  delete\", \"is this over-engineered\", \"simplify review\", or invokes\n  /ponytail-review. Complements correctness-focused review, this one only\n  hunts complexity.\n---\n\nReview diffs for unnecessary complexity. One line per finding: location, what\nto cut, what replaces it. The diff's best outcome is getting shorter.\n\n## Format\n\n`L<line>: <tag> <what>. <replacement>.`, or `<file>:L<line>: ...` for\n```\n\n</details>\n\n#### 缺口\n\n- 同任务质量和用时未量化\n  **影响**：承担人工复核\n  **进一步探讨**：记录各项通过率和后续修改时间\n\n## 工程统计\n\n统计范围：git tracked files at exact commit; component scope only；组件：根；内容摘要：7ff435c23bbf0a756c20efebe924f0f7f8515d8ea99fa7fd4d27ae2db9e6638e。sloc 0.3.2，TypeScript 5.9.3。\n\n仅统计 Markdown 和指定的 JavaScript／TypeScript 扩展名；Python 等其他语言不纳入，表格不代表全语言代码规模。\n\n| 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |\n|---|---|---:|---:|---:|---:|---:|\n| .md | source | 9 | 606 | — | — | 4270 |\n| .js | source | 1 | 196 | 129 | 58 | — |\n| .mjs | source | 1 | 57 | 49 | 2 | — |\n\n排除 0 项，解析错误 0 项；默认排除规则是启发式，源文件与打包产物可能重复，不能从行数推算原创量或工时。Markdown 字数与代码行分别计量，未知不填0。\n\n## 能力清单\n\n| 能力 | 主要用途 | 使用条件与边界 |\n| --- | --- | --- |\n| 专题 Skill | 过度工程审查规则 | 需要安装宿主提供者 |\n| 相对资源 | 按技能目录读取参考资料 | 遵循包内目录 |\n\n## 工程亮点\n\n启动使用宿主技能注册。发现时实际读完整文件后解析 frontmatter，get 再读胜出的候选。缺文件时跳过，有文件但字段缺失时采用空字符串，未见注册前的集中校验。折叠标量由包内有限解析器处理，模型调用标志默认开放，并保留上游显式禁用的语义。\n\n## 验证与边界\n\n- 已检查：作者 README、包清单、源码路径 package.json、skills/ponytail-review/SKILL.md、lib/index.js、cordis.patch.yml 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。\n- 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。\n- 边界：只核固定代码、补丁和代表性 skill。\n- 下一步：用有意保留一处稳定接口和一处冗余封装的 diff，对照维护者手工审查。分别统计正确发现、误删建议与复验成本。若稳定接口被反复建议删除，就撤试用挂载并恢复原审查清单。\n"
+    },
+    "artifacts": {
+        "data/runs/2026-12-02-02/gongyijie85--dsh-ponytail/REVIEWED-SOURCE.json": {
+            "content": "{\n  \"repository\": \"gongyijie85/dsh-ponytail\",\n  \"revision\": \"547b0e7a7e43f65388c1f7e6035a007839c5ea6e\",\n  \"component\": \"\",\n  \"inspected_paths\": [\n    \"README.md\",\n    \"package.json\",\n    \"skills/ponytail-review/SKILL.md\",\n    \"lib/index.js\",\n    \"cordis.patch.yml\"\n  ],\n  \"research_questions\": {\n    \"goal\": \"检查Ponytail DSH 精简审查技能的宿主接线与过度工程审查增量。\",\n    \"questions\": [\n      {\n        \"id\": \"Q01\",\n        \"topics\": [\n          \"scenario\",\n          \"contribution\",\n          \"mechanism\"\n        ],\n        \"question\": \"技能给过度工程审查提供哪些可复用输入？\",\n        \"answer\": \"审查技能用路径和行号记录应删除的过度设计，并给出替代，面向需要反复清理冗余依赖或抽象的代码维护者。建议是审查意见，须和兼容性、错误处理及测试一起验收。\",\n        \"evidence\": [\n          {\n            \"source_path\": \"skills/ponytail-review/SKILL.md\",\n            \"line_start\": 2,\n            \"line_end\": 18,\n            \"observation\": \"用实际技能内容核对工作针对性。\",\n            \"kind\": \"source_inspection\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"真实质量增益未知\",\n            \"impact\": \"提示可能与项目规则冲突\",\n            \"next_step\": \"比较相同输入下的实际决策与复核时间\"\n          }\n        ],\n        \"status\": \"partial\"\n      },\n      {\n        \"id\": \"Q02\",\n        \"topics\": [\n          \"mechanism\",\n          \"dependencies\",\n          \"engineering\",\n          \"limitations\"\n        ],\n        \"question\": \"宿主怎样发现、读取和校验技能？\",\n        \"answer\": \"启动租用宿主技能注册。发现时实际读完整文件后解析 frontmatter，get 再读胜出的候选。缺文件时跳过，有文件但字段缺失时采用空字符串，未见注册前的集中校验。折叠标量由包内有限解析器处理，模型调用标志默认开放，并保留上游显式禁用的语义。\",\n        \"evidence\": [\n          {\n            \"source_path\": \"lib/index.js\",\n            \"line_start\": 169,\n            \"line_end\": 192,\n            \"observation\": \"注册与查询入口。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"lib/index.js\",\n            \"line_start\": 137,\n            \"line_end\": 165,\n            \"observation\": \"发现或校验分支。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"lib/index.js\",\n            \"line_start\": 116,\n            \"line_end\": 128,\n            \"observation\": \"对宿主输出的资源或调用信息。\",\n            \"kind\": \"source_inspection\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"宿主版本和同名覆盖未实测\",\n            \"impact\": \"实际可见性取决于宿主注册\",\n            \"next_step\": \"用独立 Profile 查包内名与项目重名时的结果\"\n          }\n        ],\n        \"status\": \"partial\"\n      },\n      {\n        \"id\": \"Q03\",\n        \"topics\": [\n          \"cost\",\n          \"adoption\",\n          \"hypothesis\"\n        ],\n        \"question\": \"怎样判断是否值得采用与退出？\",\n        \"answer\": \"用有意保留一处稳定接口和一处冗余封装的 diff，对照维护者手工审查。分别统计正确发现、误删建议与复验成本。若稳定接口被反复建议删除，就撤试用挂载并恢复原审查清单。\",\n        \"evidence\": [\n          {\n            \"source_path\": \"cordis.patch.yml\",\n            \"line_start\": 7,\n            \"line_end\": 9,\n            \"observation\": \"独立挂载行。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"skills/ponytail-review/SKILL.md\",\n            \"line_start\": 7,\n            \"line_end\": 18,\n            \"observation\": \"抽取可对照的实际技能规则。\",\n            \"kind\": \"source_inspection\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"同任务质量和用时未量化\",\n            \"impact\": \"承担人工复核\",\n            \"next_step\": \"记录各项通过率和后续修改时间\"\n          }\n        ],\n        \"status\": \"partial\"\n      }\n    ]\n  },\n  \"files\": [\n    {\n      \"path\": \"README.md\",\n      \"content\": \"# dsh-ponytail\\n\\n[![npm version](https://img.shields.io/npm/v/dsh-ponytail-skills)](https://www.npmjs.com/package/dsh-ponytail-skills)\\n[![GitHub release](https://img.shields.io/github/v/release/gongyijie85/dsh-ponytail)](https://github.com/gongyijie85/dsh-ponytail/releases)\\n[![CI](https://github.com/gongyijie85/dsh-ponytail/actions/workflows/ci.yml/badge.svg)](https://github.com/gongyijie85/dsh-ponytail/actions/workflows/ci.yml)\\n[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)\\n[![DSH](https://img.shields.io/badge/DSH-0.1.0--rc.8%2B-4d6bfe)](https://github.com/gongyijie85/dsh-ponytail)\\n[![-最懒资深](https://img.shields.io/badge/-最懒资深-4d6bfe)]() [![-防过度工程](https://img.shields.io/badge/-防过度工程-4d6bfe)]() [![-YAGNI](https://img.shields.io/badge/-YAGNI-4d6bfe)]() [![-最小代码](https://img.shields.io/badge/-最小代码-4d6bfe)]()\\n\\n<div align=\\\"center\\\">\\n\\n[English](README.en.md) | **简体中文**\\n\\n</div>\\n\\n把 [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)(~76k⭐ 的\\n\\\"最懒资深工程师\\\"代码风格)移植到 **DeepSeek Harness (DSH)** 的 Cordis 插件架构。\\n\\n插件向 `ctx.skills` 注册表的 **host 层** 注册技能提供者,6 个技能随包分发\\n(`skills/<name>/SKILL.md`),无需任何用户配置。\\n\\n> **非官方移植**:技能内容改编自 [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)(MIT, © DietrichGebert)。\\n\\n## 快速上手\\n\\n装好后对 agent 说 **\\\"用 ponytail 模式写这段代码\\\"**,或让模型在编码时自动\\n采用:YAGNI → 复用现有代码 → 标准库 → 原生平台能力 → 一行 → 最小代码。\\n支持 `lite` / `full`(默认)/ `ultra` 三档强度,`\\\"stop ponytail\\\"` 退出。\\n\\n## 技能列表\\n\\n| 技能 | 用途 |\\n| --- | --- |\\n| `ponytail` | 核心模式:强制\\\"最懒但能用的方案\\\",YAGNI → stdlib → 原生 → 一行 → 最小代码。支持 lite / full(默认)/ ultra 三档 |\\n| `ponytail-review` | 只针对过度工程的代码评审:每行一个发现(位置、删什么、用什么替代) |\\n| `ponytail-audit` | 全仓库过度工程审计(ponytail-review 的仓库版):排序输出\\\"最大削减优先\\\" |\\n| `ponytail-debt` | 把代码里所有 `ponytail:` 注释收进债务台账,延迟不烂尾 |\\n| `ponytail-gain` | 展示 ponytail 的实测收益记分牌(基准中位数) |\\n| `ponytail-help` | 全部模式/技能/命令的速查卡 |\\n\\n## 安装\\n\\n**支持的 DSH 版本**：`>=0.1.0-rc.6 <0.3.0`（宿主面仅 `ctx.skills.registerProvider`，覆盖 0.1.0-rc.8 起全部 rc/alpha 线；实测基线 0.2.2-rc.3）。\\n\\n```sh\\n# npm(包名 dsh-ponytail 已被同名项目占用,本包发布为 dsh-ponytail-skills)\\ndsh plugin --profile web add dsh-ponytail-skills\\n\\n# GitHub\\ndsh plugin --profile web add github:gongyijie85/dsh-ponytail\\n\\n# 本地开发\\ndsh plugin --profile web add D:\\\\plugins\\\\dsh-ponytail\\n```\\n\\n装完重启 profile(`dsh web`),技能即可用 `skill` 工具加载。\\n\\n## 工作原理\\n\\n- **Bundle 层** —— `cordis.patch.yml` 在 dsh-base 层插入插件行,后续层可按 id 定位。\\n- **提供者** —— `lib/index.js` 调用 `ctx.skills.registerProvider(...)`:扫描\\n  `skills/` 目录,从 YAML frontmatter 解析 `name`/`description` 并返回完整技能\\n  定义,`resourceBase` 指向技能目录。\\n- **零运行时依赖** —— 只使用 Node 内置模块。\\n\\n## 移植说明(对比上游)\\n\\n- **技能文件与上游完全一致(verbatim)**:包括 `description: >` 折叠多行\\n  frontmatter——提供者(`lib/index.js`)原生解析折叠标量(按 YAML 语义以\\n  单空格连接),无需任何改写。\\n- `argument-hint`、`license` 等元数据原样透传。\\n- 调用语义:全部模型/用户可调用(上游未设 `disable-model-invocation`)。\\n\\n## 许可证\\n\\nMIT。技能内容 © DietrichGebert([ponytail](https://github.com/DietrichGebert/ponytail));\\nDSH 移植 © gongyijie85。见 [LICENSE](LICENSE)。\\n\"\n    },\n    {\n      \"path\": \"package.json\",\n      \"content\": \"{\\n  \\\"name\\\": \\\"dsh-ponytail-skills\\\",\\n  \\\"description\\\": \\\"Ponytail, lazy senior dev mode, for DeepSeek Harness: 6 skills (ponytail, ponytail-audit, ponytail-debt, ponytail-gain, ponytail-help, ponytail-review) adapted from DietrichGebert/ponytail (MIT)\\\",\\n  \\\"version\\\": \\\"0.1.9\\\",\\n  \\\"private\\\": false,\\n  \\\"type\\\": \\\"module\\\",\\n  \\\"engines\\\": {\\n    \\\"dsh\\\": \\\">=0.1.0-rc.6 <0.3.0\\\"\\n  },\\n  \\\"main\\\": \\\"lib/index.js\\\",\\n  \\\"exports\\\": {\\n    \\\".\\\": \\\"./lib/index.js\\\",\\n    \\\"./package.json\\\": \\\"./package.json\\\"\\n  },\\n  \\\"files\\\": [\\n    \\\"lib\\\",\\n    \\\"skills\\\",\\n    \\\"dsh.plugin.json\\\",\\n    \\\"cordis.patch.yml\\\",\\n    \\\"README.md\\\",\\n    \\\"README.en.md\\\",\\n    \\\"LICENSE\\\"\\n  ],\\n  \\\"license\\\": \\\"MIT\\\",\\n  \\\"peerDependencies\\\": {\\n    \\\"@deepseek-ai/cordis\\\": \\\"^4.0.1\\\"\\n  },\\n  \\\"repository\\\": {\\n    \\\"type\\\": \\\"git\\\",\\n    \\\"url\\\": \\\"git+https://github.com/gongyijie85/dsh-ponytail.git\\\"\\n  },\\n  \\\"homepage\\\": \\\"https://github.com/gongyijie85/dsh-ponytail\\\",\\n  \\\"bugs\\\": {\\n    \\\"url\\\": \\\"https://github.com/gongyijie85/dsh-ponytail/issues\\\"\\n  },\\n  \\\"scripts\\\": {\\n    \\\"verify\\\": \\\"node scripts/verify-provider.mjs\\\",\\n    \\\"prepublishOnly\\\": \\\"node scripts/verify-provider.mjs\\\"\\n  },\\n  \\\"keywords\\\": [\\n    \\\"dsh\\\",\\n    \\\"dsh-plugin\\\",\\n    \\\"deepseek-harness\\\",\\n    \\\"plugin\\\",\\n    \\\"skills\\\",\\n    \\\"ponytail\\\",\\n    \\\"yagni\\\",\\n    \\\"minimal\\\"\\n  ],\\n  \\\"dsh\\\": {\\n    \\\"bundle\\\": {\\n      \\\"patch\\\": \\\"./cordis.patch.yml\\\"\\n    },\\n    \\\"compatibility\\\": {\\n      \\\"dshReleases\\\": {\\n        \\\"0.0.1-rc.1\\\": \\\"incompatible\\\",\\n        \\\"0.0.1-rc.2\\\": \\\"incompatible\\\",\\n        \\\"0.0.1-rc.5\\\": \\\"incompatible\\\",\\n        \\\"0.1.0-rc.2\\\": \\\"incompatible\\\",\\n        \\\"0.1.0-rc.3\\\": \\\"incompatible\\\",\\n        \\\"0.1.0-rc.6\\\": \\\"compatible\\\",\\n        \\\"0.1.0-rc.7\\\": \\\"compatible\\\",\\n        \\\"0.1.0-rc.8\\\": \\\"compatible\\\",\\n        \\\"0.1.1-rc.1\\\": \\\"compatible\\\",\\n        \\\"0.1.1-rc.2\\\": \\\"compatible\\\",\\n        \\\"0.1.2-alpha.2\\\": \\\"compatible\\\",\\n        \\\"0.1.2-alpha.3\\\": \\\"compatible\\\",\\n        \\\"0.1.2-alpha.4\\\": \\\"compatible\\\",\\n        \\\"0.1.2-alpha.5\\\": \\\"compatible\\\",\\n        \\\"0.1.2-rc.1\\\": \\\"compatible\\\",\\n        \\\"0.1.3-alpha.2\\\": \\\"compatible\\\",\\n        \\\"0.1.5-alpha.1\\\": \\\"compatible\\\",\\n        \\\"0.1.5-alpha.2\\\": \\\"compatible\\\",\\n        \\\"0.1.5-rc.1\\\": \\\"compatible\\\",\\n        \\\"0.1.5-rc.2\\\": \\\"compatible\\\",\\n        \\\"0.2.0-rc.1\\\": \\\"compatible\\\",\\n        \\\"0.2.1-rc.2\\\": \\\"compatible\\\",\\n        \\\"0.2.1-rc.3\\\": \\\"compatible\\\",\\n        \\\"0.2.1-rc.4\\\": \\\"compatible\\\",\\n        \\\"0.2.1-rc.5\\\": \\\"compatible\\\",\\n        \\\"0.2.2-rc.3\\\": \\\"compatible\\\"\\n      }\\n    }\\n  }\\n}\\n\"\n    },\n    {\n      \"path\": \"skills/ponytail-review/SKILL.md\",\n      \"content\": \"---\\nname: ponytail-review\\ndescription: >\\n  Code review focused exclusively on over-engineering. Finds what to delete:\\n  reinvented standard library, unneeded dependencies, speculative abstractions,\\n  dead flexibility. One line per finding: location, what to cut, what replaces\\n  it. Use when the user says \\\"review for over-engineering\\\", \\\"what can we\\n  delete\\\", \\\"is this over-engineered\\\", \\\"simplify review\\\", or invokes\\n  /ponytail-review. Complements correctness-focused review, this one only\\n  hunts complexity.\\n---\\n\\nReview diffs for unnecessary complexity. One line per finding: location, what\\nto cut, what replaces it. The diff's best outcome is getting shorter.\\n\\n## Format\\n\\n`L<line>: <tag> <what>. <replacement>.`, or `<file>:L<line>: ...` for\\nmulti-file diffs.\\n\\nTags:\\n\\n- `delete:` dead code, unused flexibility, speculative feature. Replacement: nothing.\\n- `stdlib:` hand-rolled thing the standard library ships. Name the function.\\n- `native:` dependency or code doing what the platform already does. Name the feature.\\n- `yagni:` abstraction with one implementation, config nobody sets, layer with one caller.\\n- `shrink:` same logic, fewer lines. Show the shorter form.\\n\\n## Examples\\n\\n❌ \\\"This EmailValidator class might be more complex than necessary, have you\\nconsidered whether all these validation rules are needed at this stage?\\\"\\n\\n✅ `L12-38: stdlib: 27-line validator class. \\\"@\\\" in email, 1 line, real validation is the confirmation mail.`\\n\\n✅ `L4: native: moment.js imported for one format call. Intl.DateTimeFormat, 0 deps.`\\n\\n✅ `repo.py:L88: yagni: AbstractRepository with one implementation. Inline it until a second one exists.`\\n\\n✅ `L52-71: delete: retry wrapper around an idempotent local call. Nothing replaces it.`\\n\\n✅ `L30-44: shrink: manual loop builds dict. dict(zip(keys, values)), 1 line.`\\n\\n## Scoring\\n\\nEnd with the only metric that matters: `net: -<N> lines possible.`\\n\\nIf there is nothing to cut, say `Lean already. Ship.` and stop.\\n\\n## Boundaries\\n\\nScope: over-engineering and complexity only. Correctness bugs, security holes,\\nand performance are explicitly out of scope. Route them to a normal review\\npass, not this one. A single smoke test or `assert`-based\\nself-check is the ponytail minimum, not bloat, never flag it for deletion.\\nDoes not apply the fixes, only lists them.\\n\\\"stop ponytail-review\\\" or \\\"normal mode\\\": revert to verbose review style.\\n\"\n    },\n    {\n      \"path\": \"lib/index.js\",\n      \"content\": \"// dsh-ponytail: the lazy senior dev mode (ponytail) skills for the DeepSeek Harness.\\n//\\n// A Cordis plugin that registers one skill provider into the HOST layer of the\\n// `ctx.skills` registry, so every agent preset's scope chain merges these\\n// skills. Skill bodies live in `../skills/<name>/SKILL.md` inside this\\n// package; the provider locates them from `import.meta.url` (an assembly\\n// fact of this package, never user config) and loads bodies on demand.\\n//\\n// The provider protocol mirrors @deepseek-ai/dsh-skill-filesystem:\\n//   - list()  discovers directory-bundle candidates (name/description from\\n//     YAML frontmatter, body left unread until requested)\\n//   - get()   parses the winning candidate's SKILL.md and returns the full\\n//     definition with a directory resource base for relative references\\n//\\n// Upstream adaptation notes (vs https://github.com/DietrichGebert/ponytail):\\n//   - `disable-model-invocation: true` (user-invoked skills such as\\n//     ponytail-help etc.) maps to invocation.modelInvocable: false, so\\n//     DSH keeps the upstream invocation semantics.\\n//   - Skill files ship verbatim, including folded multi-line\\n//     `description: >` frontmatter — parseFrontmatter below handles folded\\n//     scalars natively (joined with single spaces, matching YAML semantics).\\n//\\n// @module dsh-ponytail\\nimport { readdir, readFile } from 'node:fs/promises'\\nimport { fileURLToPath } from 'node:url'\\nimport { dirname, join } from 'node:path'\\n\\nconst name = 'dsh-ponytail'\\nconst inject = ['skills']\\n\\n/** Registry precedence for packaged skill providers: ranks below the local bundled root. */\\nconst PACKAGED_SKILL_RANK = 550\\n\\n/** The source bucket these skills advertise under (prompt-visible metadata). */\\nconst SOURCE = 'custom'\\n\\n/**\\n * Parse the YAML frontmatter block of a SKILL.md into metadata plus body.\\n * Handles the scalar fields DSH skill discovery consumes (name, description,\\n * whenToUse) plus the upstream invocation flag, and supports folded scalar\\n * blocks (`description: >` followed by indented lines, as upstream\\n * DietrichGebert/ponytail uses) — folded lines are joined with single spaces,\\n * matching YAML semantics. Richer metadata passes through verbatim.\\n * @param text - the raw skill file contents.\\n * @returns parsed metadata object and the markdown body after the block, or\\n *   null when the file has no frontmatter block at all.\\n */\\nfunction parseFrontmatter(text) {\\n  if (!text.startsWith('---')) return null\\n  const end = text.indexOf('\\\\n---', 3)\\n  if (end === -1) return null\\n  const block = text.slice(3, end)\\n  const body = text.slice(end + 4).replace(/^\\\\n+/, '')\\n  const metadata = {}\\n  let currentKey = null\\n  let folded = false\\n  for (const rawLine of block.split('\\\\n')) {\\n    const line = rawLine.trimEnd()\\n    if (/^[ \\\\t]/.test(line) && currentKey !== null) {\\n      // Indented continuation of a folded scalar.\\n      const value = line.trim()\\n      if (value) {\\n        metadata[currentKey] = folded\\n          ? `${metadata[currentKey]} ${value}`\\n          : `${metadata[currentKey]}\\\\n${value}`\\n      }\\n      continue\\n    }\\n    const match = /^([A-Za-z][\\\\w-]*):\\\\s*(.*)$/.exec(line)\\n    if (!match) {\\n      currentKey = null\\n      folded = false\\n      continue\\n    }\\n    let value = match[2].trim()\\n    folded = value === '>' || value === '>-' || value === '>+'\\n    if (folded) {\\n      value = ''\\n    } else if (\\n      (value.startsWith('\\\"') && value.endsWith('\\\"')) ||\\n      (value.startsWith(\\\"'\\\") && value.endsWith(\\\"'\\\"))\\n    ) {\\n      value = value.slice(1, -1)\\n    }\\n    metadata[match[1]] = value\\n    currentKey = folded ? match[1] : null\\n  }\\n  return { metadata, body }\\n}\\n\\n/**\\n * Read and parse one skill directory's SKILL.md.\\n * @param skillFile - absolute path to the SKILL.md file.\\n * @param signal - optional cancellation; aborts the read.\\n * @returns the parsed skill record, or undefined when the file vanished.\\n */\\nasync function parseSkillFile(skillFile, signal) {\\n  let text\\n  try {\\n    text = await readFile(skillFile, 'utf8')\\n  } catch {\\n    return undefined\\n  }\\n  if (signal?.aborted) return undefined\\n  const parsed = parseFrontmatter(text)\\n  if (parsed === null) return undefined\\n  return {\\n    name: parsed.metadata.name ?? '',\\n    description: parsed.metadata.description ?? '',\\n    whenToUse: parsed.metadata.whenToUse,\\n    metadata: parsed.metadata,\\n    content: parsed.body\\n  }\\n}\\n\\n/**\\n * Upstream `disable-model-invocation: true` marks a user-invoked skill\\n * (reachable only by the human). Map it onto DSH's invocation flags;\\n * anything else stays model- and user-invocable.\\n * @param metadata - parsed frontmatter metadata.\\n * @returns the DSH invocation record.\\n */\\nfunction invocationFrom(metadata) {\\n  if (metadata['disable-model-invocation'] === 'true') {\\n    return { modelInvocable: false, userInvocable: true }\\n  }\\n  return { modelInvocable: true, userInvocable: true }\\n}\\n\\n/**\\n * Discover packaged skill candidates by scanning the package's `skills/`\\n * directory: one subdirectory per skill, each carrying a SKILL.md.\\n * @param skillsRoot - absolute path to this package's skills directory.\\n * @param signal - optional cancellation.\\n * @returns the candidate list.\\n */\\nasync function discoverCandidates(skillsRoot, signal) {\\n  let entries\\n  try {\\n    entries = await readdir(skillsRoot, { withFileTypes: true })\\n  } catch {\\n    return []\\n  }\\n  const candidates = []\\n  for (const entry of entries) {\\n    if (signal?.aborted) break\\n    if (!entry.isDirectory()) continue\\n    const skillDir = join(skillsRoot, entry.name)\\n    const skillFile = join(skillDir, 'SKILL.md')\\n    const parsed = await parseSkillFile(skillFile, signal)\\n    if (parsed === undefined) continue\\n    candidates.push({\\n      name: parsed.name,\\n      description: parsed.description,\\n      ...(parsed.whenToUse !== undefined ? { whenToUse: parsed.whenToUse } : {}),\\n      invocation: invocationFrom(parsed.metadata),\\n      source: SOURCE,\\n      provider: name,\\n      rank: PACKAGED_SKILL_RANK,\\n      locator: skillDir,\\n      path: skillFile,\\n      ...(Object.keys(parsed.metadata).length > 0 ? { metadata: parsed.metadata } : {})\\n    })\\n  }\\n  return candidates\\n}\\n\\n/** Register the packaged matt-pocock provider on `ctx.skills`. */\\nfunction apply(ctx) {\\n  const skillsRoot = join(dirname(fileURLToPath(import.meta.url)), '..', 'skills')\\n  ctx.skills.registerProvider((control) => ({\\n    name,\\n    async list(options) {\\n      return discoverCandidates(skillsRoot, options.signal)\\n    },\\n    async get(candidate, options) {\\n      const parsed = await parseSkillFile(candidate.path, options.signal)\\n      if (parsed === undefined) return undefined\\n      return {\\n        name: parsed.name,\\n        description: parsed.description,\\n        ...(parsed.whenToUse !== undefined ? { whenToUse: parsed.whenToUse } : {}),\\n        invocation: invocationFrom(parsed.metadata),\\n        source: SOURCE,\\n        provider: name,\\n        resourceBase: { kind: 'directory', path: candidate.locator },\\n        path: candidate.path,\\n        ...(Object.keys(parsed.metadata).length > 0 ? { metadata: parsed.metadata } : {}),\\n        content: parsed.content\\n      }\\n    }\\n  }))\\n}\\n\\nexport { apply, name, inject }\\nexport default { apply, name, inject }\\n\"\n    },\n    {\n      \"path\": \"cordis.patch.yml\",\n      \"content\": \"# dsh-ponytail bundle patch: mount the ponytail skill provider into the host\\n# skill registry (its rows are host-plane, so every agent preset's scope chain\\n# merges the skills it registers).\\n#\\n# This patch is applied over the dsh-base layer; later layers (the profile's\\n# own cordis.patch.yml and --patch overlays) can still address this row by id.\\n- insert:\\n    - id: dsh-ponytail\\n      name: 'dsh-ponytail-skills'\\n\"\n    }\n  ],\n  \"inventory\": {\n    \"schema_version\": 1,\n    \"revision\": \"547b0e7a7e43f65388c1f7e6035a007839c5ea6e\",\n    \"component\": \"\",\n    \"coverage\": \"git tracked files at exact commit; component scope only\",\n    \"omitted_non_regular\": [],\n    \"tools\": {\n      \"loc\": {\n        \"name\": \"sloc\",\n        \"version\": \"0.3.2\",\n        \"command\": \"node node_modules/sloc/bin/sloc --format json --details <selected-files-directory>\"\n      },\n      \"parser\": {\n        \"name\": \"typescript\",\n        \"version\": \"5.9.3\"\n      }\n    },\n    \"content_digest\": \"7ff435c23bbf0a756c20efebe924f0f7f8515d8ea99fa7fd4d27ae2db9e6638e\",\n    \"groups\": [\n      {\n        \"extension\": \".md\",\n        \"role\": \"source\",\n        \"files\": 9,\n        \"lines\": 606,\n        \"words\": 4270\n      },\n      {\n        \"extension\": \".js\",\n        \"role\": \"source\",\n        \"files\": 1,\n        \"lines\": 196,\n        \"code\": 129,\n        \"comments\": 58,\n        \"blank\": 9\n      },\n      {\n        \"extension\": \".mjs\",\n        \"role\": \"source\",\n        \"files\": 1,\n        \"lines\": 57,\n        \"code\": 49,\n        \"comments\": 2,\n        \"blank\": 6\n      }\n    ],\n    \"excluded\": [],\n    \"skills\": {\n      \"entry_candidates\": [\n        {\n          \"path\": \"skills/ponytail-audit/SKILL.md\",\n          \"name\": \"ponytail-audit\",\n          \"description\": \">\",\n          \"role\": \"source\",\n          \"status\": \"entry_candidate\"\n        },\n        {\n          \"path\": \"skills/ponytail-debt/SKILL.md\",\n          \"name\": \"ponytail-debt\",\n          \"description\": \">\",\n          \"role\": \"source\",\n          \"status\": \"entry_candidate\"\n        },\n        {\n          \"path\": \"skills/ponytail-gain/SKILL.md\",\n          \"name\": \"ponytail-gain\",\n          \"description\": \">\",\n          \"role\": \"source\",\n          \"status\": \"entry_candidate\"\n        },\n        {\n          \"path\": \"skills/ponytail-help/SKILL.md\",\n          \"name\": \"ponytail-help\",\n          \"description\": \">\",\n          \"role\": \"source\",\n          \"status\": \"entry_candidate\"\n        },\n        {\n          \"path\": \"skills/ponytail-review/SKILL.md\",\n          \"name\": \"ponytail-review\",\n          \"description\": \">\",\n          \"role\": \"source\",\n          \"status\": \"entry_candidate\"\n        },\n        {\n          \"path\": \"skills/ponytail/SKILL.md\",\n          \"name\": \"ponytail\",\n          \"description\": \">\",\n          \"role\": \"source\",\n          \"status\": \"entry_candidate\"\n        }\n      ],\n      \"non_example_candidates\": 6,\n      \"status\": \"ownership_and_runtime_registration_require_review\"\n    },\n    \"capabilities\": {\n      \"agents\": [],\n      \"tools\": [],\n      \"commands\": [],\n      \"events\": [],\n      \"timers\": [],\n      \"ui\": []\n    },\n    \"capability_summary\": {\n      \"agents\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"tools\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"commands\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"events\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"timers\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"ui\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      }\n    },\n    \"parse_errors\": [],\n    \"limitations\": [\n      \"LOC uses pinned sloc total; comment and source counts can overlap. Files use visible synthetic staging names because sloc ignores dot-prefixed paths; Markdown is staged as HTML for total lines only, and cjs/mts/cts are staged as js/ts because CLI aliases are ineffective.\",\n      \"Markdown words: one Han character or one contiguous non-Han letter/number word; markup and fenced code included.\",\n      \"Generated/vendor exclusions are heuristics; manually identify copied or bundled third-party code.\",\n      \"Agent counts are preset-definition candidates, not AGENTS.md, prompt roles, spawned instances or runtime availability.\",\n      \"Zero static candidates means not detected, not confirmed absent. YAML/JSON preset composition, aliases, dynamic factories and external providers need manual review.\"\n    ]\n  }\n}\n",
+            "sha256": "0076873d83d94d789b3e76adb0ba915ba38565ff3c9e2239d0d466e324366716"
+        }
+    },
+    "unavailable_artifacts": []
+}

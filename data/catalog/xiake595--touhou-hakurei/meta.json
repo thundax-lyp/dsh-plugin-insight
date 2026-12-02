@@ -1,0 +1,27 @@
+{
+    "repository": "xiake595/touhou-hakurei",
+    "repository_id": 1334003518,
+    "captured_at": "2026-12-02T03:14:18.784Z",
+    "window_start": "2026-11-02T03:14:18.784Z",
+    "stars": 24,
+    "pushed_at": "2026-09-13T05:52:54Z",
+    "issues": {
+        "open": 0,
+        "closed": 1,
+        "created_30d": 0,
+        "closed_30d": 0,
+        "updated_30d": 0
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-01T06:25:58.838Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "ee6017ac42b8e6cf55c8a7e53452c5b0a846f007",
+        "blob_sha": "3a3b4806e59e1b65d2c808e015e68c2bd93f32a6",
+        "errors_blob_sha": "368a43e56e143ad4319977f60d0238a309613cd2",
+        "latest_error": null
+    }
+}

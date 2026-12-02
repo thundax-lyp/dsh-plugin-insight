@@ -1,0 +1,45 @@
+{
+    "repository": "RAFOLIE/dsh-desktop-windowos",
+    "repository_id": 1333850130,
+    "captured_at": "2026-12-02T03:14:18.784Z",
+    "window_start": "2026-11-02T03:14:18.784Z",
+    "stars": 24,
+    "pushed_at": "2026-10-15T09:29:54Z",
+    "issues": {
+        "open": 2,
+        "closed": 17,
+        "created_30d": 0,
+        "closed_30d": 0,
+        "updated_30d": 0
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-01T06:25:58.838Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "ee6017ac42b8e6cf55c8a7e53452c5b0a846f007",
+        "blob_sha": "3a3b4806e59e1b65d2c808e015e68c2bd93f32a6",
+        "errors_blob_sha": "368a43e56e143ad4319977f60d0238a309613cd2",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-desktop-plugin",
+        "captured_at": "2026-11-29T17:55:07.315Z",
+        "window_start": "2026-10-30",
+        "window_end": "2026-11-28",
+        "downloads_30d": 1104,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-30:2026-11-28/dsh-desktop-plugin",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-08-14T17:38:10.064Z",
+            "captured_at": "2026-11-29T17:55:07.315Z",
+            "source_url": "https://registry.npmjs.org/dsh-desktop-plugin",
+            "error": null,
+            "latest_version": "1.5.12",
+            "latest_published_at": "2026-09-11T01:24:29.542Z",
+            "latest_error": null
+        }
+    }
+}

@@ -1,0 +1,431 @@
+{
+    "schema_version": 4,
+    "id": "68a4a1c4feb6cf78c9cb7cf75ec35e69",
+    "identity": "github:1344704364:root",
+    "slug": "johnnyting--dsh-official-homepage-theme",
+    "data": {
+        "catalog.plugins": {
+            "id": "github:1344704364:root",
+            "repository_id": 1344704364,
+            "component_id": "root",
+            "repository": "JohnnyTing/dsh-official-homepage-theme",
+            "path": "",
+            "aliases": [],
+            "name": "DSH Official Homepage Theme",
+            "entry_type": "plugin",
+            "technical_category": "interface-input",
+            "business_category": "personal-productivity",
+            "tags": [],
+            "availability": "unknown",
+            "research_depth": "source",
+            "fingerprints": {
+                "directory": "c786b19ed39eaed55b709d7bd3dc1843fca0d878711da33af189d8f3eecc1127",
+                "code": "5c35e0c93511a2e6006772997e2caad190ff51e7",
+                "maintenance": "9de2b5caab82bf941b95556cd67885aca8d0f661d28ad357e47ae25750f2ce63"
+            },
+            "sources": [
+                {
+                    "id": "2026-12-02-03-github-1344704364-root-directory-0",
+                    "url": "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin",
+                    "revision": "8d8c8abdae21e1d80c66cb12006551393ed663fa",
+                    "retrieved_at": "2026-12-02T04:51:27.839Z",
+                    "membership": "present"
+                },
+                {
+                    "id": "2026-12-02-03-github-1344704364-root-directory-1",
+                    "url": "https://github.com/0xsline/awesome-deepseek-harness",
+                    "revision": "e080d529318c1131c7e17e6a85ce7b5e108e8c5d",
+                    "retrieved_at": "2026-12-02T04:51:27.839Z",
+                    "membership": "present"
+                }
+            ],
+            "evidence": [
+                {
+                    "id": "2026-12-02-03-github-1344704364-root-author",
+                    "kind": "author_claim",
+                    "url": "https://github.com/JohnnyTing/dsh-official-homepage-theme/blob/5c35e0c93511a2e6006772997e2caad190ff51e7/README.md",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/JohnnyTing/dsh-official-homepage-theme",
+                            "commit": "5c35e0c93511a2e6006772997e2caad190ff51e7",
+                            "path": "README.md",
+                            "content_sha256": "854412f4a35c8deaecdf11563ef599638c0792b95dc766c0d638ff5970397125"
+                        }
+                    ],
+                    "revision": "5c35e0c93511a2e6006772997e2caad190ff51e7",
+                    "captured_at": "2026-12-02T04:51:27.839Z",
+                    "summary": "为 DSH Web 加载可配置的主题配色、背景和指针效果。",
+                    "artifact": "data/runs/2026-12-02-03/johnnyting--dsh-official-homepage-theme/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "功能摘要根据作者固定版本材料归纳，不是逐字引文或独立效果验证。"
+                    ]
+                },
+                {
+                    "id": "2026-12-02-03-github-1344704364-root-source",
+                    "kind": "source_inspection",
+                    "url": "https://github.com/JohnnyTing/dsh-official-homepage-theme/blob/5c35e0c93511a2e6006772997e2caad190ff51e7/src/client/index.js",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/JohnnyTing/dsh-official-homepage-theme",
+                            "commit": "5c35e0c93511a2e6006772997e2caad190ff51e7",
+                            "path": "src/client/index.js",
+                            "content_sha256": "8f06bfeea523f830407bbc89a12db82aa66c1040b343cf5cda931df2e86997bb"
+                        }
+                    ],
+                    "revision": "5c35e0c93511a2e6006772997e2caad190ff51e7",
+                    "captured_at": "2026-12-02T04:51:27.839Z",
+                    "summary": "核查 src/client/index.js；客户端修改样式并把指针调节接入设置",
+                    "artifact": "data/runs/2026-12-02-03/johnnyting--dsh-official-homepage-theme/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "固定选中根包；限报告列出的能力。",
+                        "只执行本工程的统计和结构验证；没有执行目标插件、测试、安装或真实宿主验收。",
+                        "GitHub/npm 活跃度只作采集背景，未核实独立用户采用或同条件收益对照。"
+                    ]
+                }
+            ],
+            "findings": [
+                {
+                    "id": "scenario",
+                    "topic": "positioning",
+                    "basis": "interpretation",
+                    "text": "偏好主题的用户调整 Web 界面的展示效果",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1344704364-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1344704364:root",
+                            "area": "code",
+                            "fingerprint": "5c35e0c93511a2e6006772997e2caad190ff51e7"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:51:27.839Z",
+                    "status": "current"
+                },
+                {
+                    "id": "mechanism",
+                    "topic": "mechanism",
+                    "basis": "supported",
+                    "text": "客户端修改样式并把指针调节接入设置",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1344704364-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1344704364:root",
+                            "area": "code",
+                            "fingerprint": "5c35e0c93511a2e6006772997e2caad190ff51e7"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:51:27.839Z",
+                    "status": "current"
+                },
+                {
+                    "id": "scope",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "固定选中根包；限报告列出的能力。",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1344704364-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1344704364:root",
+                            "area": "code",
+                            "fingerprint": "5c35e0c93511a2e6006772997e2caad190ff51e7"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:51:27.839Z",
+                    "status": "current"
+                },
+                {
+                    "id": "distribution",
+                    "topic": "engineering",
+                    "basis": "supported",
+                    "text": "固定 bundle 挂入 DSH Web，根 manifest 与实际设置插槽配合。",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1344704364-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1344704364:root",
+                            "area": "code",
+                            "fingerprint": "5c35e0c93511a2e6006772997e2caad190ff51e7"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:51:27.839Z",
+                    "status": "current"
+                },
+                {
+                    "id": "dependencies",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": " | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 | \n | --- | --- | --- | --- | \n | 宿主与相关资源 | 必需 | 兼容 DSH Web、插槽与浏览器图形支持 | 回使用 DSH 自带主题设置 | ",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1344704364-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1344704364:root",
+                            "area": "code",
+                            "fingerprint": "5c35e0c93511a2e6006772997e2caad190ff51e7"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:51:27.839Z",
+                    "status": "current"
+                },
+                {
+                    "id": "cost",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": " | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 | \n | --- | --- | --- | --- | \n | 首次 | 兼容 DSH Web、插槽与浏览器图形支持 | 验收入口 | 实际时间未知 | \n | 持续 | 启动读取 prefers-reduced-motion 来选择对应逻辑。主题切换事件仍重新应用插件的色板和覆盖值。读取浏览器减动态设置不能单独证明所有效果或性能均满足使用需求。 | 观察实际收益 | 耗时待测 | \n | 退出 | 使用 DSH 自带主题设置 | 核对现场状态 | 可独立走人工 | ",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1344704364-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1344704364:root",
+                            "area": "code",
+                            "fingerprint": "5c35e0c93511a2e6006772997e2caad190ff51e7"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:51:27.839Z",
+                    "status": "current"
+                },
+                {
+                    "id": "adoption",
+                    "topic": "adoption",
+                    "basis": "interpretation",
+                    "text": "想调整 DSH Web 外观的用户可观察插件的指针设置。比宿主主题多独立配置指针和动效。若影响无障碍、页面性能或与其他主题冲突，恢复宿主主题。 见 [Q04](#research-q04)。",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1344704364-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1344704364:root",
+                            "area": "code",
+                            "fingerprint": "5c35e0c93511a2e6006772997e2caad190ff51e7"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:51:27.839Z",
+                    "status": "current"
+                },
+                {
+                    "id": "value",
+                    "topic": "business_value",
+                    "basis": "interpretation",
+                    "text": " | 效果项 | 当前证据支持 | 尚不能确定 | \n | --- | --- | --- | \n | 主要任务 | 客户端修改样式并把指针调节接入设置 | 运行性能未测 | ",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1344704364-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1344704364:root",
+                            "area": "code",
+                            "fingerprint": "5c35e0c93511a2e6006772997e2caad190ff51e7"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:51:27.839Z",
+                    "status": "current"
+                },
+                {
+                    "id": "engineering",
+                    "topic": "engineering",
+                    "basis": "interpretation",
+                    "text": "客户端销毁控制器、表单和背景并移除样式，再恢复安装时保存的颜色变量和 palette。其他主题同时写同一变量时的顺序未验。 见 [Q03](#research-q03)。",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1344704364-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1344704364:root",
+                            "area": "code",
+                            "fingerprint": "5c35e0c93511a2e6006772997e2caad190ff51e7"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:51:27.839Z",
+                    "status": "current"
+                },
+                {
+                    "id": "contribution",
+                    "topic": "mechanism",
+                    "basis": "interpretation",
+                    "text": "客户端装载样式及背景，建立指针设置表单并挂入通用设置。它同时覆盖根与 body 色板变量，影响范围包括相关页面样式。 见 [Q01](#research-q01)。",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1344704364-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1344704364:root",
+                            "area": "code",
+                            "fingerprint": "5c35e0c93511a2e6006772997e2caad190ff51e7"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:51:27.839Z",
+                    "status": "current"
+                },
+                {
+                    "id": "critical_question",
+                    "topic": "limitations",
+                    "basis": "design_limit",
+                    "text": "启动读取 prefers-reduced-motion 来选择对应逻辑。主题切换事件仍重新应用插件的色板和覆盖值。读取浏览器减动态设置不能单独证明所有效果或性能均满足使用需求。 见 [Q02](#research-q02)。",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1344704364-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1344704364:root",
+                            "area": "code",
+                            "fingerprint": "5c35e0c93511a2e6006772997e2caad190ff51e7"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:51:27.839Z",
+                    "status": "current"
+                },
+                {
+                    "id": "innovation_hypothesis",
+                    "topic": "engineering",
+                    "basis": "unverified",
+                    "text": "用同一页面逐项对照颜色、动态和停用状态 见 [Q04](#research-q04)。",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1344704364-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1344704364:root",
+                            "area": "code",
+                            "fingerprint": "5c35e0c93511a2e6006772997e2caad190ff51e7"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:51:27.839Z",
+                    "status": "current"
+                }
+            ],
+            "last_checked_at": "2026-12-02T04:51:27.839Z",
+            "innovation_scores": {
+                "rubric": "innovation-v1",
+                "revision": "5c35e0c93511a2e6006772997e2caad190ff51e7",
+                "reviewed_at": "2026-12-02T04:51:27.839Z",
+                "status": "current",
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1344704364:root",
+                        "area": "code",
+                        "fingerprint": "5c35e0c93511a2e6006772997e2caad190ff51e7"
+                    }
+                ],
+                "technical": {
+                    "criteria": {
+                        "novelty": 9,
+                        "mechanism": 0,
+                        "transferability": 5,
+                        "simplification": 4
+                    },
+                    "rationale": "[Q01](#research-q01) src/client/index.js:235–260 将既有类型的色彩、背景与指针动效移植到 DSH 通用设置，novelty 9 认本地适配，高于 0；主题与动效本身是常见能力，低于 18。[Q02](#research-q02) src/client/index.js:80–107、246–253 使用浏览器减动态偏好和事件刷新覆盖，按常规可卸载 Web 主题参照未识别不同机制或突破，mechanism 0。[Q03](#research-q03) src/client/index.js:206–232 的样式保存恢复可复用于同类 DOM 样式插件，transferability 5；设置、插槽、主题事件绑定宿主，未形成可替换适配层，低于 10。src/client/index.js:255–270 集中设置和清理入口，simplification 4；这只是局部便利，未解决共存主题同时写样式，低于 8。",
+                    "basis": "interpretation",
+                    "score": 18,
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1344704364-root-source"
+                    ]
+                },
+                "business": {
+                    "criteria": {
+                        "workflow": 9,
+                        "delivery": 0,
+                        "reach": 0,
+                        "economics": 0
+                    },
+                    "rationale": "[Q01](#research-q01) src/client/index.js:235–260 让用户在已有通用设置里集中调指针，workflow 9；工作过程和责任不变，低于 18。[Q04](#research-q04) 仍验收同一页面的偏好和可用性，src/client/index.js:262–270 的退场未创造不同交付物，delivery 0。[Q02](#research-q02) src/client/index.js:80–107 有常规减动态适配，但未识别新进入场景的用户群，reach 0。动态效果保持同一 Web 应用和设置结构，没有改变成本承担或服务方式，[Q04](#research-q04) 仍需测实际资源及冲突，economics 0。",
+                    "basis": "interpretation",
+                    "score": 9,
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1344704364-root-source"
+                    ]
+                }
+            },
+            "recommendation": {
+                "rubric": "adoption-v1",
+                "decision": "observe",
+                "reason": "想调整 DSH Web 外观的用户可观察插件的指针设置。比宿主主题多独立配置指针和动效。若影响无障碍、页面性能或与其他主题冲突，恢复宿主主题。",
+                "criteria": {
+                    "scenario": {
+                        "score": 15,
+                        "rationale": "[Q01](#research-q01) src/client/index.js:206–225、src/client/index.js:235–260。需求为偏好主题的用户调整 Web 界面的展示效果，支持高于 8；跨场景、真实结果、现场操作和持续成本仍需对应验证，低于 23。"
+                    },
+                    "advantage": {
+                        "score": 13,
+                        "rationale": "[Q02](#research-q02) src/client/index.js:80–107、src/client/index.js:246–253。由客户端修改样式并把指针调节接入设置提供相对于使用 DSH 自带主题设置的增量，支持高于 6；跨场景、真实结果、现场操作和持续成本仍需对应验证，低于 19。"
+                    },
+                    "evidence": {
+                        "score": 13,
+                        "rationale": "[Q03](#research-q03) src/client/index.js:206–232、src/client/index.js:262–270。已查固定源覆盖使用与限制，现场观察缺失，支持高于 6；跨场景、真实结果、现场操作和持续成本仍需对应验证，低于 19。"
+                    },
+                    "cost": {
+                        "score": 5,
+                        "rationale": "[Q04](#research-q04) src/client/index.js:80–107、src/client/index.js:262–270。需兼容 DSH Web、插槽与浏览器图形支持，保留使用 DSH 自带主题设置，支持高于 0；跨场景、真实结果、现场操作和持续成本仍需对应验证，低于 10。"
+                    }
+                },
+                "score": 46,
+                "revision": "5c35e0c93511a2e6006772997e2caad190ff51e7",
+                "reviewed_at": "2026-12-02T04:51:27.839Z",
+                "status": "current",
+                "evaluator": "ai",
+                "evidence_ids": [
+                    "2026-12-02-03-github-1344704364-root-source"
+                ],
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1344704364:root",
+                        "area": "code",
+                        "fingerprint": "5c35e0c93511a2e6006772997e2caad190ff51e7"
+                    }
+                ]
+            }
+        },
+        "publication.records": {
+            "id": "github:1344704364:root",
+            "repository": "JohnnyTing/dsh-official-homepage-theme",
+            "path": "",
+            "revision": "5c35e0c93511a2e6006772997e2caad190ff51e7",
+            "fingerprints": {
+                "directory": "c786b19ed39eaed55b709d7bd3dc1843fca0d878711da33af189d8f3eecc1127",
+                "code": "5c35e0c93511a2e6006772997e2caad190ff51e7",
+                "maintenance": "9de2b5caab82bf941b95556cd67885aca8d0f661d28ad357e47ae25750f2ce63"
+            },
+            "source_urls": [
+                "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin",
+                "https://github.com/0xsline/awesome-deepseek-harness"
+            ],
+            "status": "complete",
+            "checked_at": "2026-12-02T04:13:22Z",
+            "analysis_sha256": "d940be6ee2bee5341d24e34899751cfcbe487105fffc2865b735d08095ffb292"
+        },
+        "publication.metadata": "data/catalog/johnnyting--dsh-official-homepage-theme/meta.json",
+        "publication.summaries": {
+            "text": "为 DSH Web 加载可配置的主题配色、背景和指针效果。",
+            "revision": "5c35e0c93511a2e6006772997e2caad190ff51e7",
+            "source_url": "https://github.com/JohnnyTing/dsh-official-homepage-theme/blob/5c35e0c93511a2e6006772997e2caad190ff51e7/README.md"
+        },
+        "publication.capabilities": {
+            "revision": "5c35e0c93511a2e6006772997e2caad190ff51e7",
+            "items": {
+                "界面": "Web 调色、背景与指针效果。",
+                "事件监听": "主题切换后重设调色。"
+            },
+            "table": " | 能力 | 主要用途 | 使用条件与边界 | \n | --- | --- | --- | \n | 界面 | Web 调色、背景与指针效果。 | 共存未知 | \n | 事件监听 | 主题切换后重设调色。 | 共存未知 | "
+        },
+        "publication.advice": {
+            "revision": "5c35e0c93511a2e6006772997e2caad190ff51e7",
+            "text": "想调整 DSH Web 外观的用户可观察插件的指针设置。比宿主主题多独立配置指针和动效。若影响无障碍、页面性能或与其他主题冲突，恢复宿主主题。 见 [Q04](#research-q04)。"
+        },
+        "registry": "data/plugins/johnnyting--dsh-official-homepage-theme",
+        "reports": "# DSH Official Homepage Theme\n\n> 为 DSH Web 加载可配置的主题配色、背景和指针效果。\n\n## 研究范围\n\n- **仓库**：[JohnnyTing/dsh-official-homepage-theme](https://github.com/JohnnyTing/dsh-official-homepage-theme)\n- **版本号**：1.0.13（[固定提交 5c35e0c93511a2e6006772997e2caad190ff51e7](https://github.com/JohnnyTing/dsh-official-homepage-theme/tree/5c35e0c93511a2e6006772997e2caad190ff51e7)）\n- **版本日期**：2026-11-17（固定提交日期，北京时间；不是包发布日期）\n\n## 结论状态\n\n已核对固定源码中的入口、行为与限制，实际运行待验证。\n\n## 洞察短评\n\n- **用途**：偏好主题的用户调整 Web 界面的展示效果\n- **亮点**：客户端装载样式及背景，建立指针设置表单并挂入通用设置。它同时覆盖根与 body 色板变量，影响范围包括相关页面样式。 见 [Q01](#research-q01)。\n- **思考**：启动读取 prefers-reduced-motion 来选择对应逻辑。主题切换事件仍重新应用插件的色板和覆盖值。读取浏览器减动态设置不能单独证明所有效果或性能均满足使用需求。 见 [Q02](#research-q02)。\n- **建议**：用同一页面逐项对照颜色、动态和停用状态 见 [Q04](#research-q04)。\n\n采用建议：想调整 DSH Web 外观的用户可观察插件的指针设置。比宿主主题多独立配置指针和动效。若影响无障碍、页面性能或与其他主题冲突，恢复宿主主题。 见 [Q04](#research-q04)。\n\n## 核心贡献\n\n客户端装载样式及背景，建立指针设置表单并挂入通用设置。它同时覆盖根与 body 色板变量，影响范围包括相关页面样式。 见 [Q01](#research-q01)。\n\n## 关键质疑\n\n启动读取 prefers-reduced-motion 来选择对应逻辑。主题切换事件仍重新应用插件的色板和覆盖值。读取浏览器减动态设置不能单独证明所有效果或性能均满足使用需求。 见 [Q02](#research-q02)。\n\n<a id=\"innovation\"></a>\n\n## 重点创新推演与最小验证\n\n用同一页面逐项对照颜色、动态和停用状态 见 [Q04](#research-q04)。\n\n用同一页面逐项对照颜色、动态和停用状态\n\n## 场景与替代办法\n\n偏好主题的用户调整 Web 界面的展示效果\n\n使用 DSH 自带主题设置\n\n## 依赖与流程\n\n | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 | \n | --- | --- | --- | --- | \n | 宿主与相关资源 | 必需 | 兼容 DSH Web、插槽与浏览器图形支持 | 回使用 DSH 自带主题设置 | \n\n | 步骤 | 执行者与动作 | 成功判据或失败处理 | \n | --- | --- | --- | \n | 选择任务 | 偏好主题的用户调整 Web 界面的展示效果 | 固定插件载入 | \n | 对照 | 用同一页面逐项对照颜色、动态和停用状态 | 保留人工路径 | \n\n## 成本与效果\n\n | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 | \n | --- | --- | --- | --- | \n | 首次 | 兼容 DSH Web、插槽与浏览器图形支持 | 验收入口 | 实际时间未知 | \n | 持续 | 启动读取 prefers-reduced-motion 来选择对应逻辑。主题切换事件仍重新应用插件的色板和覆盖值。读取浏览器减动态设置不能单独证明所有效果或性能均满足使用需求。 | 观察实际收益 | 耗时待测 | \n | 退出 | 使用 DSH 自带主题设置 | 核对现场状态 | 可独立走人工 | \n\n | 效果项 | 当前证据支持 | 尚不能确定 | \n | --- | --- | --- | \n | 主要任务 | 客户端修改样式并把指针调节接入设置 | 运行性能未测 | \n\n## 研究问题与完整回答\n\n**插件研究总目标**：偏好主题的用户调整 Web 界面的展示效果能否通过固定入口完成该任务？\n\n<a id=\"research-q01\"></a>\n\n### Q01 · 装载后给用户增加什么界面动作？\n\n**研究主题**：场景与需求、贡献与相对优势\n\n#### 完整回答\n\n客户端装载样式及背景，建立指针设置表单并挂入通用设置。它同时覆盖根与 body 色板变量，影响范围包括相关页面样式。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[src/client/index.js:206-225](https://github.com/JohnnyTing/dsh-official-homepage-theme/blob/5c35e0c93511a2e6006772997e2caad190ff51e7/src/client/index.js#L206-L225)\n\n两层样式覆盖。\n\n<details>\n<summary>查看原文（20行）</summary>\n\n```text\nfunction installTokenOverrides() {\n  const targets = [document.documentElement, document.body]\n  const previous = new Map()\n  const applyTokens = () => {\n    for (const target of targets) {\n      for (const [name, value] of Object.entries(OFFICIAL_HARNESS_TOKENS)) {\n        const key = `${target === document.body ? 'body' : 'root'}:${name}`\n        if (!previous.has(key)) {\n          previous.set(key, {\n            target,\n            name,\n            value: target.style.getPropertyValue(name),\n            priority: target.style.getPropertyPriority(name)\n          })\n        }\n        target.style.setProperty(name, value)\n      }\n    }\n  }\n\n```\n\n</details>\n\n**依据 2 · 源码核查**：[src/client/index.js:235-260](https://github.com/JohnnyTing/dsh-official-homepage-theme/blob/5c35e0c93511a2e6006772997e2caad190ff51e7/src/client/index.js#L235-L260)\n\n客户端真实装载与设置。\n\n<details>\n<summary>查看原文（26行）</summary>\n\n```text\nexport function apply(ctx) {\n  if (!isBrowser()) return\n\n  ctx.effect(() => {\n    const style = installStyle()\n    const stopBackground = installBackgroundLayer()\n    const palette = installDarkPaletteLock()\n    const tokens = installTokenOverrides()\n    const form = createHostSettingsForm(ctx, PLUGIN_ID)\n    const pointer = createSettingsController(form)\n    const stopPointerEffects = installPointerEffects(pointer)\n    document.documentElement.setAttribute('data-dsh-harness-official-theme', '')\n    /* The presenter rewrites the body palette attribute on every theme change;\n       re-assert the replica's palette after it settled for this revision. */\n    ctx.on('theme/change', () => {\n      queueMicrotask(() => {\n        palette.applyPalette()\n        tokens.applyTokens()\n      })\n    })\n    ctx.slots.inject('settings.general.item', () => ctx.slots.register({\n      name: 'settings.general.item',\n      id: 'harness-official-pointer-effects',\n      order: 18,\n      inject: () => ({ pointer })\n    }, OfficialPointerRow))\n```\n\n</details>\n\n#### 缺口\n\n- 实际宿主主题兼容未知\n  **影响**：宿主自带主题\n  **进一步探讨**：对照设置所控的效果\n\n<a id=\"research-q02\"></a>\n\n### Q02 · 原主题和减少动态效果设置如何参与？\n\n**研究主题**：功能与机制、缺陷与关键质疑\n\n#### 完整回答\n\n启动读取 prefers-reduced-motion 来选择对应逻辑。主题切换事件仍重新应用插件的色板和覆盖值。读取浏览器减动态设置不能单独证明所有效果或性能均满足使用需求。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[src/client/index.js:80-107](https://github.com/JohnnyTing/dsh-official-homepage-theme/blob/5c35e0c93511a2e6006772997e2caad190ff51e7/src/client/index.js#L80-L107)\n\n效果初始化和减动态设置。\n\n<details>\n<summary>查看原文（28行）</summary>\n\n```text\nfunction installPointerEffects(settings) {\n  const root = document.documentElement\n  const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true\n  const interactionSources = createOfficialInteractionSources(reducedMotion)\n  const field = createOfficialPointerField(reducedMotion, interactionSources)\n  const fish = createOfficialFishSchool(reducedMotion, interactionSources)\n  const grid = createOfficialElasticGrid(reducedMotion, interactionSources)\n\n  const applySettings = () => {\n    const value = settings.get().value\n    root.toggleAttribute('data-dsh-harness-official-pointer-disabled', !value.enabled)\n    root.style.setProperty('--dsh-harness-official-intensity', String(value.intensity))\n    field.setIntensity(value.intensity)\n    field.setEnabled(value.enabled)\n    fish.setEnabled(value.fishEnabled)\n    grid.setEnabled(value.gridEnabled)\n  }\n\n  applySettings()\n  const unsubscribe = settings.subscribe(applySettings)\n  return () => {\n    unsubscribe()\n    field.destroy()\n    grid.destroy()\n    fish.destroy()\n    interactionSources.destroy()\n    root.style.removeProperty('--dsh-harness-official-intensity')\n    root.removeAttribute('data-dsh-harness-official-pointer-disabled')\n```\n\n</details>\n\n**依据 2 · 源码核查**：[src/client/index.js:246-253](https://github.com/JohnnyTing/dsh-official-homepage-theme/blob/5c35e0c93511a2e6006772997e2caad190ff51e7/src/client/index.js#L246-L253)\n\n宿主主题切换事件。\n\n```text\n    document.documentElement.setAttribute('data-dsh-harness-official-theme', '')\n    /* The presenter rewrites the body palette attribute on every theme change;\n       re-assert the replica's palette after it settled for this revision. */\n    ctx.on('theme/change', () => {\n      queueMicrotask(() => {\n        palette.applyPalette()\n        tokens.applyTokens()\n      })\n```\n\n#### 缺口\n\n- 无障碍效果与资源消耗未知\n  **影响**：保留原主题\n  **进一步探讨**：按不同减动态设置检查表现\n\n<a id=\"research-q03\"></a>\n\n### Q03 · 卸载时如何处理已有界面？\n\n**研究主题**：依赖、兼容与流程、工程质量与复用\n\n#### 完整回答\n\n客户端销毁控制器、表单和背景并移除样式，再恢复安装时保存的颜色变量和 palette。其他主题同时写同一变量时的顺序未验。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[src/client/index.js:206-232](https://github.com/JohnnyTing/dsh-official-homepage-theme/blob/5c35e0c93511a2e6006772997e2caad190ff51e7/src/client/index.js#L206-L232)\n\n保存及恢复值。\n\n<details>\n<summary>查看原文（27行）</summary>\n\n```text\nfunction installTokenOverrides() {\n  const targets = [document.documentElement, document.body]\n  const previous = new Map()\n  const applyTokens = () => {\n    for (const target of targets) {\n      for (const [name, value] of Object.entries(OFFICIAL_HARNESS_TOKENS)) {\n        const key = `${target === document.body ? 'body' : 'root'}:${name}`\n        if (!previous.has(key)) {\n          previous.set(key, {\n            target,\n            name,\n            value: target.style.getPropertyValue(name),\n            priority: target.style.getPropertyPriority(name)\n          })\n        }\n        target.style.setProperty(name, value)\n      }\n    }\n  }\n\n  applyTokens()\n  return {\n    applyTokens,\n    restore: () => {\n      for (const value of previous.values()) value.target.style.setProperty(value.name, value.value, value.priority)\n    }\n  }\n```\n\n</details>\n\n**依据 2 · 源码核查**：[src/client/index.js:262-270](https://github.com/JohnnyTing/dsh-official-homepage-theme/blob/5c35e0c93511a2e6006772997e2caad190ff51e7/src/client/index.js#L262-L270)\n\n销毁顺序。\n\n```text\n    return () => {\n      stopPointerEffects()\n      pointer.destroy()\n      form.destroy()\n      stopBackground()\n      style?.remove()\n      tokens.restore()\n      palette.restore()\n      document.documentElement.removeAttribute('data-dsh-harness-official-theme')\n```\n\n#### 缺口\n\n- 共存未知\n  **影响**：回宿主自带主题\n  **进一步探讨**：对照启用和禁用后的实际颜色\n\n<a id=\"research-q04\"></a>\n\n### Q04 · 怎样检查外观收益和退出代价？\n\n**研究主题**：效果与总成本、采用判断、新假设与验证\n\n#### 完整回答\n\n在单独的 Web profile 对照宿主自带主题，记录效果是否和偏好一致、无障碍及滚动、停用后界面颜色是否恢复。看到明显性能影响或主题冲突即回原主题。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[src/client/index.js:80-107](https://github.com/JohnnyTing/dsh-official-homepage-theme/blob/5c35e0c93511a2e6006772997e2caad190ff51e7/src/client/index.js#L80-L107)\n\n动态内容。\n\n<details>\n<summary>查看原文（28行）</summary>\n\n```text\nfunction installPointerEffects(settings) {\n  const root = document.documentElement\n  const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true\n  const interactionSources = createOfficialInteractionSources(reducedMotion)\n  const field = createOfficialPointerField(reducedMotion, interactionSources)\n  const fish = createOfficialFishSchool(reducedMotion, interactionSources)\n  const grid = createOfficialElasticGrid(reducedMotion, interactionSources)\n\n  const applySettings = () => {\n    const value = settings.get().value\n    root.toggleAttribute('data-dsh-harness-official-pointer-disabled', !value.enabled)\n    root.style.setProperty('--dsh-harness-official-intensity', String(value.intensity))\n    field.setIntensity(value.intensity)\n    field.setEnabled(value.enabled)\n    fish.setEnabled(value.fishEnabled)\n    grid.setEnabled(value.gridEnabled)\n  }\n\n  applySettings()\n  const unsubscribe = settings.subscribe(applySettings)\n  return () => {\n    unsubscribe()\n    field.destroy()\n    grid.destroy()\n    fish.destroy()\n    interactionSources.destroy()\n    root.style.removeProperty('--dsh-harness-official-intensity')\n    root.removeAttribute('data-dsh-harness-official-pointer-disabled')\n```\n\n</details>\n\n**依据 2 · 源码核查**：[src/client/index.js:262-270](https://github.com/JohnnyTing/dsh-official-homepage-theme/blob/5c35e0c93511a2e6006772997e2caad190ff51e7/src/client/index.js#L262-L270)\n\n退场动作。\n\n```text\n    return () => {\n      stopPointerEffects()\n      pointer.destroy()\n      form.destroy()\n      stopBackground()\n      style?.remove()\n      tokens.restore()\n      palette.restore()\n      document.documentElement.removeAttribute('data-dsh-harness-official-theme')\n```\n\n#### 缺口\n\n- 运行性能未测\n  **影响**：回宿主主题\n  **进一步探讨**：用同一页面逐项对照颜色、动态和停用状态\n\n## 工程统计\n\n统计范围：git tracked files at exact commit; component scope only；组件：根；内容摘要：0a3b233b7fcaf968fcd52840b30a6573edea07dc79c1a7ff7435297ecb9efa02。sloc 0.3.2，TypeScript 5.9.3。\n\n仅统计 Markdown 和指定的 JavaScript／TypeScript 扩展名；Python 等其他语言不纳入，表格不代表全语言代码规模。\n\n| 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |\n|---|---|---:|---:|---:|---:|---:|\n| .js | source | 15 | 4600 | 4123 | 92 | — |\n| .md | source | 2 | 158 | — | — | 664 |\n| .mjs | source | 2 | 107 | 92 | 0 | — |\n| .mjs | test | 8 | 889 | 789 | 7 | — |\n\n排除 0 项，解析错误 0 项；默认排除规则是启发式，源文件与打包产物可能重复，不能从行数推算原创量或工时。Markdown 字数与代码行分别计量，未知不填0。\n\n## 能力清单\n\n | 能力 | 主要用途 | 使用条件与边界 | \n | --- | --- | --- | \n | 界面 | Web 调色、背景与指针效果。 | 共存未知 | \n | 事件监听 | 主题切换后重设调色。 | 共存未知 | \n\n## 工程亮点\n\n客户端销毁控制器、表单和背景并移除样式，再恢复安装时保存的颜色变量和 palette。其他主题同时写同一变量时的顺序未验。 见 [Q03](#research-q03)。\n\n## 验证与边界\n\n- 已检查：作者 README、包清单、源码路径 src/client/index.js 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。\n- 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。\n- 边界：固定选中根包；限报告列出的能力。\n- 下一步：用同一页面逐项对照颜色、动态和停用状态\n"
+    },
+    "artifacts": {
+        "data/runs/2026-12-02-03/johnnyting--dsh-official-homepage-theme/REVIEWED-SOURCE.json": {
+            "content": "{\n  \"repository\": \"JohnnyTing/dsh-official-homepage-theme\",\n  \"revision\": \"5c35e0c93511a2e6006772997e2caad190ff51e7\",\n  \"component\": \"\",\n  \"inspected_paths\": [\n    \"README.md\",\n    \"package.json\",\n    \"src/client/index.js\"\n  ],\n  \"research_questions\": {\n    \"goal\": \"偏好主题的用户调整 Web 界面的展示效果能否通过固定入口完成该任务？\",\n    \"questions\": [\n      {\n        \"id\": \"Q01\",\n        \"topics\": [\n          \"scenario\",\n          \"contribution\"\n        ],\n        \"question\": \"装载后给用户增加什么界面动作？\",\n        \"answer\": \"客户端装载样式及背景，建立指针设置表单并挂入通用设置。它同时覆盖根与 body 色板变量，影响范围包括相关页面样式。\",\n        \"evidence\": [\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"src/client/index.js\",\n            \"line_start\": 206,\n            \"line_end\": 225,\n            \"observation\": \"两层样式覆盖。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"src/client/index.js\",\n            \"line_start\": 235,\n            \"line_end\": 260,\n            \"observation\": \"客户端真实装载与设置。\"\n          }\n        ],\n        \"status\": \"partial\",\n        \"unknowns\": [\n          {\n            \"issue\": \"实际宿主主题兼容未知\",\n            \"impact\": \"宿主自带主题\",\n            \"next_step\": \"对照设置所控的效果\"\n          }\n        ]\n      },\n      {\n        \"id\": \"Q02\",\n        \"topics\": [\n          \"mechanism\",\n          \"limitations\"\n        ],\n        \"question\": \"原主题和减少动态效果设置如何参与？\",\n        \"answer\": \"启动读取 prefers-reduced-motion 来选择对应逻辑。主题切换事件仍重新应用插件的色板和覆盖值。读取浏览器减动态设置不能单独证明所有效果或性能均满足使用需求。\",\n        \"evidence\": [\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"src/client/index.js\",\n            \"line_start\": 80,\n            \"line_end\": 107,\n            \"observation\": \"效果初始化和减动态设置。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"src/client/index.js\",\n            \"line_start\": 246,\n            \"line_end\": 253,\n            \"observation\": \"宿主主题切换事件。\"\n          }\n        ],\n        \"status\": \"partial\",\n        \"unknowns\": [\n          {\n            \"issue\": \"无障碍效果与资源消耗未知\",\n            \"impact\": \"保留原主题\",\n            \"next_step\": \"按不同减动态设置检查表现\"\n          }\n        ]\n      },\n      {\n        \"id\": \"Q03\",\n        \"topics\": [\n          \"dependencies\",\n          \"engineering\"\n        ],\n        \"question\": \"卸载时如何处理已有界面？\",\n        \"answer\": \"客户端销毁控制器、表单和背景并移除样式，再恢复安装时保存的颜色变量和 palette。其他主题同时写同一变量时的顺序未验。\",\n        \"evidence\": [\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"src/client/index.js\",\n            \"line_start\": 206,\n            \"line_end\": 232,\n            \"observation\": \"保存及恢复值。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"src/client/index.js\",\n            \"line_start\": 262,\n            \"line_end\": 270,\n            \"observation\": \"销毁顺序。\"\n          }\n        ],\n        \"status\": \"partial\",\n        \"unknowns\": [\n          {\n            \"issue\": \"共存未知\",\n            \"impact\": \"回宿主自带主题\",\n            \"next_step\": \"对照启用和禁用后的实际颜色\"\n          }\n        ]\n      },\n      {\n        \"id\": \"Q04\",\n        \"topics\": [\n          \"cost\",\n          \"adoption\",\n          \"hypothesis\"\n        ],\n        \"question\": \"怎样检查外观收益和退出代价？\",\n        \"answer\": \"在单独的 Web profile 对照宿主自带主题，记录效果是否和偏好一致、无障碍及滚动、停用后界面颜色是否恢复。看到明显性能影响或主题冲突即回原主题。\",\n        \"evidence\": [\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"src/client/index.js\",\n            \"line_start\": 80,\n            \"line_end\": 107,\n            \"observation\": \"动态内容。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"src/client/index.js\",\n            \"line_start\": 262,\n            \"line_end\": 270,\n            \"observation\": \"退场动作。\"\n          }\n        ],\n        \"status\": \"partial\",\n        \"unknowns\": [\n          {\n            \"issue\": \"运行性能未测\",\n            \"impact\": \"回宿主主题\",\n            \"next_step\": \"用同一页面逐项对照颜色、动态和停用状态\"\n          }\n        ]\n      }\n    ]\n  },\n  \"files\": [\n    {\n      \"path\": \"README.md\",\n      \"content\": \"# dsh-official-homepage-theme\\n\\n[English](README_EN.md) | 中文\\n\\n`dsh-official-homepage-theme` 是一个面向DSH Web的[DeepSeek Harness官方首页主题](https://www.deepseek.com/harness/en/)插件，在不改变DSH页面结构与交互的前提下，提供流体背景、鼠标弹性网格和双小鱼动态效果。\\n\\n![预览gif](https://raw.githubusercontent.com/JohnnyTing/dsh-official-homepage-theme/main/static/preview.gif)\\n![预览图](https://raw.githubusercontent.com/JohnnyTing/dsh-official-homepage-theme/main/static/preview.png)\\n![设置页](https://raw.githubusercontent.com/JohnnyTing/dsh-official-homepage-theme/main/static/settings.png)\\n\\n\\n## 功能\\n\\n- 深蓝渐变、半透明玻璃表面和主题 token；\\n- 程序化流体背景与鼠标交互效果；\\n- Canvas2D 鼠标弹性网格；\\n- 两条自主游动、会避让鼠标的小鱼；\\n- 效果开关与强度设置；\\n- `prefers-reduced-motion`、粗指针设备和页面可见性适配；\\n- 卸载时清理动画、事件、DOM 与图形资源。\\n\\n## 安装\\n\\n安装并启用：\\n\\n```bash\\ndsh plugin --profile web add dsh-official-homepage-theme\\n```\\n\\n### 从 GitHub 安装\\n\\n直接安装 GitHub 仓库中的最新版本：\\n\\n```bash\\ndsh plugin --profile web add github:JohnnyTing/dsh-official-homepage-theme\\n```\\n\\n本地开发时使用绝对路径：\\n\\n```bash\\ndsh plugin --profile web add /absolute/path/to/dsh-official-homepage-theme\\n```\\n\\n该包携带 DSH bundle 配置，安装时会自动加入 profile 并加载主题；完成后刷新或重启 DSH Web。\\n\\n## 卸载\\n\\n```bash\\ndsh plugin --profile web remove dsh-official-homepage-theme\\n```\\n\\n## 本地开发\\n\\n```bash\\nnpm run check\\n```\\n\\n该命令会先生成 `lib/`，再执行所有测试。也可以分别执行：\\n\\n```bash\\nnpm run build\\nnpm run test\\n```\\n`lib/*` 为生成产物，不要直接编辑。\\n\\n## 更新版本\\n```bash\\nnpm run version:set -- 1.0.3\\n```\\n\\n## 目录\\n\\n```text\\nsrc/       # 插件源码\\nscripts/   # 构建脚本\\nlib/       # 构建产物\\ntests/     # 自动化测试\\n```\\n\"\n    },\n    {\n      \"path\": \"package.json\",\n      \"content\": \"{\\n  \\\"name\\\": \\\"dsh-official-homepage-theme\\\",\\n  \\\"version\\\": \\\"1.0.13\\\",\\n  \\\"type\\\": \\\"module\\\",\\n  \\\"description\\\": \\\"DeepSeek Harness官方首页主题插件，包含流体鼠标效果、弹性网格与动态小鱼。\\\",\\n  \\\"repository\\\": {\\n    \\\"type\\\": \\\"git\\\",\\n    \\\"url\\\": \\\"https://github.com/JohnnyTing/dsh-official-homepage-theme\\\"\\n  },\\n  \\\"homepage\\\": \\\"https://github.com/JohnnyTing/dsh-official-homepage-theme\\\",\\n  \\\"bugs\\\": {\\n    \\\"url\\\": \\\"https://github.com/JohnnyTing/dsh-official-homepage-theme/issues\\\"\\n  },\\n  \\\"keywords\\\": [\\n    \\\"dsh\\\",\\n    \\\"deepseek-harness\\\",\\n    \\\"deepseek\\\",\\n    \\\"dsh-plugin\\\",\\n    \\\"dsh-theme\\\"\\n  ],\\n  \\\"publishConfig\\\": {\\n    \\\"access\\\": \\\"public\\\"\\n  },\\n  \\\"main\\\": \\\"./lib/index.js\\\",\\n  \\\"exports\\\": {\\n    \\\".\\\": \\\"./lib/index.js\\\",\\n    \\\"./client\\\": \\\"./lib/client.js\\\",\\n    \\\"./package.json\\\": \\\"./package.json\\\"\\n  },\\n  \\\"dsh\\\": {\\n    \\\"bundle\\\": {\\n      \\\"patch\\\": \\\"./cordis.patch.yml\\\"\\n    },\\n    \\\"client\\\": {\\n      \\\"inject\\\": [\\n        \\\"@deepseek-ai/dsh-client-ui-slots\\\",\\n        \\\"@deepseek-ai/dsh-client-ui-settings-general\\\",\\n        \\\"@deepseek-ai/dsh-client-ui-settings\\\"\\n      ],\\n      \\\"platform\\\": \\\"web\\\"\\n    }\\n  },\\n  \\\"files\\\": [\\n    \\\"lib\\\",\\n    \\\"src\\\",\\n    \\\"static\\\",\\n    \\\"dsh.plugin.json\\\",\\n    \\\"cordis.patch.yml\\\",\\n    \\\"README.md\\\",\\n    \\\"README_EN.md\\\"\\n  ],\\n  \\\"scripts\\\": {\\n    \\\"build\\\": \\\"node scripts/build.mjs\\\",\\n    \\\"test\\\": \\\"node --test tests/*.test.mjs\\\",\\n    \\\"check\\\": \\\"npm run build && npm run test\\\",\\n    \\\"version:set\\\": \\\"node scripts/set-version.mjs\\\"\\n  },\\n  \\\"dependencies\\\": {\\n    \\\"@deepseek-ai/schemastery\\\": \\\"3.18.4\\\"\\n  },\\n  \\\"license\\\": \\\"MIT\\\"\\n}\\n\"\n    },\n    {\n      \"path\": \"src/client/index.js\",\n      \"content\": \"import { OFFICIAL_HARNESS_THEME_CSS } from './theme.css.js'\\nimport { createOfficialInteractionSources } from './interaction-sources.js'\\nimport { createOfficialPointerField } from './pointer-field.js'\\nimport { createOfficialElasticGrid } from './elastic-grid.js'\\nimport { createOfficialFishSchool } from './fish-school.js'\\nimport { createSettingsController, createHostSettingsForm } from './settings.js'\\n\\nconst PLUGIN_ID = 'dsh-official-homepage-theme'\\nconst STYLE_SELECTOR = 'style[data-plugin-css=\\\"dsh-official-homepage-theme/theme.css\\\"]'\\nconst DARK_PALETTE_ATTRIBUTE = 'data-ds-dark-theme'\\n\\nexport const inject = ['slots']\\n\\nexport const OFFICIAL_HARNESS_TOKENS = Object.freeze({\\n  '--dsw-alias-bg-base': '#071323',\\n  '--dsw-alias-bg-layer-1': '#0a1a30',\\n  '--dsw-alias-bg-layer-2': '#102641',\\n  '--dsw-alias-bg-layer-3': '#183653',\\n  '--dsw-alias-bg-module-platform': '#183653',\\n  '--dsw-alias-bg-overlay': '#0f2744',\\n  '--dsw-alias-bg-mask-1': 'rgba(1, 7, 18, 0.74)',\\n  '--dsw-alias-bg-mask-2': 'rgba(4, 13, 28, 0.54)',\\n  '--dsw-alias-border-l1': 'rgba(210, 229, 255, 0.14)',\\n  '--dsw-alias-border-l2': 'rgba(220, 236, 255, 0.22)',\\n  '--dsw-alias-border-l3': 'rgba(231, 242, 255, 0.32)',\\n  '--dsw-alias-brand-primary': '#f3f8ff',\\n  '--dsw-alias-brand-primary-new-colorprimary-new-color': '#c8dfff',\\n  '--dsw-alias-brand-text': '#f6fbff',\\n  '--dsw-alias-label-primary': '#f5f9ff',\\n  '--dsw-alias-label-primary-inverted': '#102641',\\n  '--dsw-alias-label-secondary': '#c4d3e6',\\n  '--dsw-alias-label-tertiary': '#8fa4bf',\\n  '--dsw-alias-label-caption': '#9eb2cc',\\n  '--dsw-alias-markdown-code-block-banner': '#0a1a30',\\n  '--dsw-alias-state-business-primary': '#79a9ed',\\n  '--dsw-alias-state-business-tertiary': 'rgba(91, 146, 212, 0.24)',\\n  '--dsw-alias-button-primary-fill': '#6c8fb9',\\n  '--dsw-alias-button-primary-hover': '#84a8d3',\\n  '--dsw-alias-button-elevated-fill': '#17314f',\\n  '--dsw-alias-button-floating-fill': '#122942',\\n  '--dsw-alias-button-floating-hover': '#203d61',\\n  '--dsw-alias-interactive-bg-hover': 'rgba(197, 220, 251, 0.12)',\\n  '--dsw-alias-interactive-bg-active': 'rgba(209, 228, 253, 0.18)',\\n  '--dsw-alias-interactive-bg-hover-solid': '#1f4167',\\n  '--dsw-alias-scrollbar-bg-l1': '#244361',\\n  '--dsw-alias-scrollbar-bg-l2': '#345a7d',\\n  '--dsw-alias-scrollbar-hover-l1': '#5b7fa7',\\n  '--dsw-alias-scrollbar-hover-l2': '#779ac1',\\n  '--dsw-alias-tooltip-bg': '#16314f',\\n  '--dsw-alias-toast-bg': '#16314f',\\n  '--dsw-specific-bubble': 'rgba(16, 42, 70, 0.9)',\\n  '--dsw-specific-bubble-highlight': 'rgba(49, 83, 122, 0.92)',\\n  '--dsw-specific-sidebar-fill': '#08182c'\\n})\\n\\nfunction isBrowser() {\\n  return typeof document !== 'undefined' && typeof window !== 'undefined'\\n}\\n\\nfunction installStyle() {\\n  const existing = document.querySelector(STYLE_SELECTOR)\\n  if (existing !== null) return existing\\n\\n  const style = document.createElement('style')\\n  style.dataset.plugin = PLUGIN_ID\\n  style.dataset.pluginCss = `${PLUGIN_ID}/theme.css`\\n  style.textContent = OFFICIAL_HARNESS_THEME_CSS\\n  document.head.appendChild(style)\\n  return style\\n}\\n\\nfunction installBackgroundLayer() {\\n  const layer = document.createElement('div')\\n  layer.className = 'dsh-harness-official-bg'\\n  layer.setAttribute('aria-hidden', 'true')\\n  document.body.appendChild(layer)\\n  return () => { layer.remove() }\\n}\\n\\nfunction installPointerEffects(settings) {\\n  const root = document.documentElement\\n  const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true\\n  const interactionSources = createOfficialInteractionSources(reducedMotion)\\n  const field = createOfficialPointerField(reducedMotion, interactionSources)\\n  const fish = createOfficialFishSchool(reducedMotion, interactionSources)\\n  const grid = createOfficialElasticGrid(reducedMotion, interactionSources)\\n\\n  const applySettings = () => {\\n    const value = settings.get().value\\n    root.toggleAttribute('data-dsh-harness-official-pointer-disabled', !value.enabled)\\n    root.style.setProperty('--dsh-harness-official-intensity', String(value.intensity))\\n    field.setIntensity(value.intensity)\\n    field.setEnabled(value.enabled)\\n    fish.setEnabled(value.fishEnabled)\\n    grid.setEnabled(value.gridEnabled)\\n  }\\n\\n  applySettings()\\n  const unsubscribe = settings.subscribe(applySettings)\\n  return () => {\\n    unsubscribe()\\n    field.destroy()\\n    grid.destroy()\\n    fish.destroy()\\n    interactionSources.destroy()\\n    root.style.removeProperty('--dsh-harness-official-intensity')\\n    root.removeAttribute('data-dsh-harness-official-pointer-disabled')\\n  }\\n}\\n\\nfunction OfficialPointerRow(props) {\\n  const React = require('react')\\n  const state = React.useSyncExternalStore(props.pointer.subscribe, props.pointer.get, props.pointer.get)\\n  const settings = state.value\\n  const message = state.error || (state.saving ? '正在保存…' : state.loading ? '正在读取设置…' : !state.editable ? '插件配置暂不可用，无法保存设置。' : '')\\n  const intensityPercent = Math.round(settings.intensity * 100)\\n  return React.createElement('section', { className: 'dsh-harness-official-settings', 'data-dsh-harness-official-settings': '' },\\n    message ? React.createElement('div', { role: state.error ? 'alert' : 'status', style: { gridColumn: '1 / -1' } }, message) : null,\\n    React.createElement('div', { className: 'dsh-harness-official-copy' },\\n      React.createElement('strong', null, '流体效果'),\\n      React.createElement('span', null, '流体持续缓慢流动，并随鼠标方向、速度和位置产生水波、卷曲、光照与渐进恢复。')\\n    ),\\n    React.createElement('label', { className: 'dsh-harness-official-switch' },\\n      React.createElement('input', {\\n        type: 'checkbox',\\n        disabled: !state.editable,\\n        checked: settings.enabled,\\n        onChange: (event) => { props.pointer.set({ enabled: event.target.checked }) }\\n      }),\\n      React.createElement('span', null, '启用')\\n    ),\\n    React.createElement('label', { className: 'dsh-harness-official-range' },\\n      React.createElement('span', null, `流体交互强度 ${intensityPercent}%`),\\n      React.createElement('input', {\\n        type: 'range',\\n        min: '18',\\n        max: '100',\\n        step: '1',\\n        value: intensityPercent,\\n        disabled: !settings.enabled || !state.editable,\\n        onChange: (event) => { props.pointer.set({ intensity: Number(event.target.value) / 100 }) }\\n      })\\n    ),\\n    React.createElement('div', { className: 'dsh-harness-official-copy' },\\n      React.createElement('strong', null, '弹性网格'),\\n      React.createElement('span', null, '鼠标靠近时推开方形节点并拉伸连线，离开后通过弹簧与阻尼自然回弹。')\\n    ),\\n    React.createElement('label', { className: 'dsh-harness-official-switch' },\\n      React.createElement('input', {\\n        type: 'checkbox',\\n        disabled: !state.editable,\\n        checked: settings.gridEnabled,\\n        onChange: (event) => { props.pointer.set({ gridEnabled: event.target.checked }) }\\n      }),\\n      React.createElement('span', null, '启用')\\n    ),\\n    React.createElement('div', { className: 'dsh-harness-official-copy' },\\n      React.createElement('strong', null, '小鱼游动'),\\n      React.createElement('span', null, '两条发光小鱼会随机游动、触边返回，并像鼠标一样扰动流体与弹性网格。')\\n    ),\\n    React.createElement('label', { className: 'dsh-harness-official-switch' },\\n      React.createElement('input', {\\n        type: 'checkbox',\\n        disabled: !state.editable,\\n        checked: settings.fishEnabled,\\n        onChange: (event) => { props.pointer.set({ fishEnabled: event.target.checked }) }\\n      }),\\n      React.createElement('span', null, '启用')\\n    )\\n  )\\n}\\n\\n/**\\n * Pin the host to its dark palette while the replica is applied.\\n *\\n * The host theme presenter resolves the light/dark palette from the user's\\n * appearance preference and only records it as `body[data-ds-dark-theme]`.\\n * The official homepage replica is always dark but restates a hand-picked\\n * slice of the palette, so a light host appearance leaks the remaining light\\n * tokens into chrome the theme never mentions - `--dsw-specific-selector`\\n * painted the composer's attachment trigger as a white sphere, and\\n * `--dsw-specific-tip` whitened the goal and todo docks. Re-assert the dark\\n * palette for as long as the theme is applied, then hand the host's own\\n * choice back on dispose.\\n */\\nfunction installDarkPaletteLock() {\\n  const body = document.body\\n  const wasDark = body.hasAttribute(DARK_PALETTE_ATTRIBUTE)\\n  const applyPalette = () => {\\n    if (!body.hasAttribute(DARK_PALETTE_ATTRIBUTE)) body.setAttribute(DARK_PALETTE_ATTRIBUTE, '')\\n  }\\n\\n  applyPalette()\\n  const observer = new MutationObserver(applyPalette)\\n  observer.observe(body, { attributes: true, attributeFilter: [DARK_PALETTE_ATTRIBUTE] })\\n\\n  return {\\n    applyPalette,\\n    restore: () => {\\n      observer.disconnect()\\n      if (!wasDark) body.removeAttribute(DARK_PALETTE_ATTRIBUTE)\\n    }\\n  }\\n}\\n\\nfunction installTokenOverrides() {\\n  const targets = [document.documentElement, document.body]\\n  const previous = new Map()\\n  const applyTokens = () => {\\n    for (const target of targets) {\\n      for (const [name, value] of Object.entries(OFFICIAL_HARNESS_TOKENS)) {\\n        const key = `${target === document.body ? 'body' : 'root'}:${name}`\\n        if (!previous.has(key)) {\\n          previous.set(key, {\\n            target,\\n            name,\\n            value: target.style.getPropertyValue(name),\\n            priority: target.style.getPropertyPriority(name)\\n          })\\n        }\\n        target.style.setProperty(name, value)\\n      }\\n    }\\n  }\\n\\n  applyTokens()\\n  return {\\n    applyTokens,\\n    restore: () => {\\n      for (const value of previous.values()) value.target.style.setProperty(value.name, value.value, value.priority)\\n    }\\n  }\\n}\\n\\nexport function apply(ctx) {\\n  if (!isBrowser()) return\\n\\n  ctx.effect(() => {\\n    const style = installStyle()\\n    const stopBackground = installBackgroundLayer()\\n    const palette = installDarkPaletteLock()\\n    const tokens = installTokenOverrides()\\n    const form = createHostSettingsForm(ctx, PLUGIN_ID)\\n    const pointer = createSettingsController(form)\\n    const stopPointerEffects = installPointerEffects(pointer)\\n    document.documentElement.setAttribute('data-dsh-harness-official-theme', '')\\n    /* The presenter rewrites the body palette attribute on every theme change;\\n       re-assert the replica's palette after it settled for this revision. */\\n    ctx.on('theme/change', () => {\\n      queueMicrotask(() => {\\n        palette.applyPalette()\\n        tokens.applyTokens()\\n      })\\n    })\\n    ctx.slots.inject('settings.general.item', () => ctx.slots.register({\\n      name: 'settings.general.item',\\n      id: 'harness-official-pointer-effects',\\n      order: 18,\\n      inject: () => ({ pointer })\\n    }, OfficialPointerRow))\\n\\n    return () => {\\n      stopPointerEffects()\\n      pointer.destroy()\\n      form.destroy()\\n      stopBackground()\\n      style?.remove()\\n      tokens.restore()\\n      palette.restore()\\n      document.documentElement.removeAttribute('data-dsh-harness-official-theme')\\n    }\\n  }, 'harness-official-theme: fluid, elastic grid and autonomous fish')\\n}\\n\"\n    }\n  ],\n  \"inventory\": {\n    \"schema_version\": 1,\n    \"revision\": \"5c35e0c93511a2e6006772997e2caad190ff51e7\",\n    \"component\": \"\",\n    \"coverage\": \"git tracked files at exact commit; component scope only\",\n    \"omitted_non_regular\": [],\n    \"tools\": {\n      \"loc\": {\n        \"name\": \"sloc\",\n        \"version\": \"0.3.2\",\n        \"command\": \"node node_modules/sloc/bin/sloc --format json --details <selected-files-directory>\"\n      },\n      \"parser\": {\n        \"name\": \"typescript\",\n        \"version\": \"5.9.3\"\n      }\n    },\n    \"content_digest\": \"0a3b233b7fcaf968fcd52840b30a6573edea07dc79c1a7ff7435297ecb9efa02\",\n    \"groups\": [\n      {\n        \"extension\": \".js\",\n        \"role\": \"source\",\n        \"files\": 15,\n        \"lines\": 4600,\n        \"code\": 4123,\n        \"comments\": 92,\n        \"blank\": 386\n      },\n      {\n        \"extension\": \".md\",\n        \"role\": \"source\",\n        \"files\": 2,\n        \"lines\": 158,\n        \"words\": 664\n      },\n      {\n        \"extension\": \".mjs\",\n        \"role\": \"source\",\n        \"files\": 2,\n        \"lines\": 107,\n        \"code\": 92,\n        \"comments\": 0,\n        \"blank\": 15\n      },\n      {\n        \"extension\": \".mjs\",\n        \"role\": \"test\",\n        \"files\": 8,\n        \"lines\": 889,\n        \"code\": 789,\n        \"comments\": 7,\n        \"blank\": 93\n      }\n    ],\n    \"excluded\": [],\n    \"skills\": {\n      \"entry_candidates\": [],\n      \"non_example_candidates\": 0,\n      \"status\": \"ownership_and_runtime_registration_require_review\"\n    },\n    \"capabilities\": {\n      \"agents\": [],\n      \"tools\": [],\n      \"commands\": [],\n      \"events\": [\n        {\n          \"path\": \"lib/client.js\",\n          \"line\": 2045,\n          \"api\": \"ctx.on\",\n          \"name\": \"theme/change\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"src/client/index.js\",\n          \"line\": 249,\n          \"api\": \"ctx.on\",\n          \"name\": \"theme/change\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        }\n      ],\n      \"timers\": [\n        {\n          \"path\": \"lib/client.js\",\n          \"line\": 1306,\n          \"api\": \"window.setTimeout\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"lib/client.js\",\n          \"line\": 1620,\n          \"api\": \"window.setTimeout\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"src/client/elastic-grid.js\",\n          \"line\": 230,\n          \"api\": \"window.setTimeout\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"src/client/fish-school.js\",\n          \"line\": 268,\n          \"api\": \"window.setTimeout\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        }\n      ],\n      \"ui\": [\n        {\n          \"path\": \"lib/client.js\",\n          \"line\": 2051,\n          \"api\": \"ctx.slots.register\",\n          \"name\": \"settings.general.item\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"src/client/index.js\",\n          \"line\": 255,\n          \"api\": \"ctx.slots.register\",\n          \"name\": \"settings.general.item\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        }\n      ]\n    },\n    \"capability_summary\": {\n      \"agents\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"tools\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"commands\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"events\": {\n        \"literal_names\": [\n          \"theme/change\"\n        ],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 1,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"timers\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 4,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"ui\": {\n        \"literal_names\": [\n          \"settings.general.item\"\n        ],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 1,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      }\n    },\n    \"parse_errors\": [],\n    \"limitations\": [\n      \"LOC uses pinned sloc total; comment and source counts can overlap. Files use visible synthetic staging names because sloc ignores dot-prefixed paths; Markdown is staged as HTML for total lines only, and cjs/mts/cts are staged as js/ts because CLI aliases are ineffective.\",\n      \"Markdown words: one Han character or one contiguous non-Han letter/number word; markup and fenced code included.\",\n      \"Generated/vendor exclusions are heuristics; manually identify copied or bundled third-party code.\",\n      \"Agent counts are preset-definition candidates, not AGENTS.md, prompt roles, spawned instances or runtime availability.\",\n      \"Zero static candidates means not detected, not confirmed absent. YAML/JSON preset composition, aliases, dynamic factories and external providers need manual review.\"\n    ]\n  }\n}\n",
+            "sha256": "4979c6f3fcb7bfe45d00f4f610bc769d636210c305831bbaa0547de549f96d63"
+        }
+    },
+    "unavailable_artifacts": []
+}

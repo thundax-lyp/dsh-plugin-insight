@@ -1,0 +1,455 @@
+{
+    "schema_version": 4,
+    "id": "59587a582240ec5685fa77c38a8c8aaf",
+    "identity": "github:1334846559:root",
+    "slug": "jungod1121--dsh-anchored-standard",
+    "data": {
+        "catalog.plugins": {
+            "id": "github:1334846559:root",
+            "repository_id": 1334846559,
+            "component_id": "root",
+            "repository": "Jungod1121/dsh-anchored-standard",
+            "path": "",
+            "aliases": [],
+            "name": "Anchored Standard",
+            "entry_type": "plugin",
+            "technical_category": "agent-workflow",
+            "business_category": "software-delivery",
+            "tags": [],
+            "availability": "unknown",
+            "research_depth": "source",
+            "fingerprints": {
+                "directory": "80d6e830b9f6a01ab036af2963971d638015bac6c18d898eaa133ee04454898e",
+                "code": "560530f0e1af6dba3528ac8962f5e5e63951b1bb",
+                "maintenance": "8d93083ee2185f7772875ac3018dd0c79f2ecd443b741cbb7091e16ea0c26f51"
+            },
+            "sources": [
+                {
+                    "id": "2026-12-02-02-github-1334846559-root-directory-0",
+                    "url": "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin",
+                    "revision": "8d8c8abdae21e1d80c66cb12006551393ed663fa",
+                    "retrieved_at": "2026-12-02T03:42:41.349Z",
+                    "membership": "present"
+                },
+                {
+                    "id": "2026-12-02-02-github-1334846559-root-directory-1",
+                    "url": "https://github.com/0xsline/awesome-deepseek-harness",
+                    "revision": "e080d529318c1131c7e17e6a85ce7b5e108e8c5d",
+                    "retrieved_at": "2026-12-02T03:42:41.349Z",
+                    "membership": "present"
+                }
+            ],
+            "evidence": [
+                {
+                    "id": "2026-12-02-02-github-1334846559-root-author",
+                    "kind": "author_claim",
+                    "url": "https://github.com/Jungod1121/dsh-anchored-standard/blob/560530f0e1af6dba3528ac8962f5e5e63951b1bb/README.md",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/Jungod1121/dsh-anchored-standard",
+                            "commit": "560530f0e1af6dba3528ac8962f5e5e63951b1bb",
+                            "path": "README.md",
+                            "content_sha256": "596a7a59c7a121ea41fbaac14a0eec10342970b343b5320ff9e38082a8f88f6e"
+                        }
+                    ],
+                    "revision": "560530f0e1af6dba3528ac8962f5e5e63951b1bb",
+                    "captured_at": "2026-12-02T03:42:41.349Z",
+                    "summary": "安装一种 DSH Agent/Preset，按第一条消息缩小首阶段工具目录，然后恢复标准工具。",
+                    "artifact": "data/runs/2026-12-02-02/jungod1121--dsh-anchored-standard/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "功能摘要根据作者固定版本材料归纳，不是逐字引文或独立效果验证。"
+                    ]
+                },
+                {
+                    "id": "2026-12-02-02-github-1334846559-root-source",
+                    "kind": "source_inspection",
+                    "url": "https://github.com/Jungod1121/dsh-anchored-standard/blob/560530f0e1af6dba3528ac8962f5e5e63951b1bb/cordis.patch.yml",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/Jungod1121/dsh-anchored-standard",
+                            "commit": "560530f0e1af6dba3528ac8962f5e5e63951b1bb",
+                            "path": "cordis.patch.yml",
+                            "content_sha256": "90987d21467bec262db422512b909fe049d1010f75001cc2995e2f4ca912bf5f"
+                        },
+                        {
+                            "repository_url": "https://github.com/Jungod1121/dsh-anchored-standard",
+                            "commit": "560530f0e1af6dba3528ac8962f5e5e63951b1bb",
+                            "path": "index.js",
+                            "content_sha256": "d7a4887d4245896151aad93b92a9bc773dab7e6e7d66915af6b61c13a0fb0590"
+                        },
+                        {
+                            "repository_url": "https://github.com/Jungod1121/dsh-anchored-standard",
+                            "commit": "560530f0e1af6dba3528ac8962f5e5e63951b1bb",
+                            "path": "package.json",
+                            "content_sha256": "b4a323f095768c89016a8945112492502c44e24dc48e820dcbd111b6b6d0dbb6"
+                        },
+                        {
+                            "repository_url": "https://github.com/Jungod1121/dsh-anchored-standard",
+                            "commit": "560530f0e1af6dba3528ac8962f5e5e63951b1bb",
+                            "path": "preset/agent.cordis.yml",
+                            "content_sha256": "1e73991873cabdbacf9948283d4e4b2474b5e269663fbd3feb14de82f10d2553"
+                        },
+                        {
+                            "repository_url": "https://github.com/Jungod1121/dsh-anchored-standard",
+                            "commit": "560530f0e1af6dba3528ac8962f5e5e63951b1bb",
+                            "path": "preset/tool-bootstrap.mjs",
+                            "content_sha256": "c88f0c53c59e8eee296c883f45532776788e9fe01071778a726436b169028a43"
+                        }
+                    ],
+                    "revision": "560530f0e1af6dba3528ac8962f5e5e63951b1bb",
+                    "captured_at": "2026-12-02T03:42:41.349Z",
+                    "summary": "核查 cordis.patch.yml、index.js、package.json、preset/agent.cordis.yml、preset/tool-bootstrap.mjs；宿主启动时复制预设，由被选用的 Agent 预设在提示组装过程中处理工具集和上下文。",
+                    "artifact": "data/runs/2026-12-02-02/jungod1121--dsh-anchored-standard/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "固定 npm 入口、预设复制、实际提示回调、两期分支和失败退路。",
+                        "只执行本工程的统计和结构验证；没有执行目标插件、测试、安装或真实宿主验收。",
+                        "GitHub/npm 活跃度只作采集背景，未核实独立用户采用或同条件收益对照。"
+                    ]
+                }
+            ],
+            "findings": [
+                {
+                    "id": "scenario",
+                    "topic": "positioning",
+                    "basis": "interpretation",
+                    "text": "用 DSH 启动重复修复或创建类开发任务，想让模型优先观察关键文件。",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1334846559-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1334846559:root",
+                            "area": "code",
+                            "fingerprint": "560530f0e1af6dba3528ac8962f5e5e63951b1bb"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:42:41.349Z",
+                    "status": "current"
+                },
+                {
+                    "id": "mechanism",
+                    "topic": "mechanism",
+                    "basis": "supported",
+                    "text": "宿主启动时复制预设，由被选用的 Agent 预设在提示组装过程中处理工具集和上下文。",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1334846559-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1334846559:root",
+                            "area": "code",
+                            "fingerprint": "560530f0e1af6dba3528ac8962f5e5e63951b1bb"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:42:41.349Z",
+                    "status": "current"
+                },
+                {
+                    "id": "scope",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "固定 npm 入口、预设复制、实际提示回调、两期分支和失败退路。",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1334846559-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1334846559:root",
+                            "area": "code",
+                            "fingerprint": "560530f0e1af6dba3528ac8962f5e5e63951b1bb"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:42:41.349Z",
+                    "status": "current"
+                },
+                {
+                    "id": "distribution",
+                    "topic": "engineering",
+                    "basis": "supported",
+                    "text": "根 bundle 复制预设供宿主再次选择，已复制文件独立留存。",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1334846559-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1334846559:root",
+                            "area": "code",
+                            "fingerprint": "560530f0e1af6dba3528ac8962f5e5e63951b1bb"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:42:41.349Z",
+                    "status": "current"
+                },
+                {
+                    "id": "dependencies",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": " | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 | \n | --- | --- | --- | --- | \n | 兼容 DSH Agent preset、systemPrompt 与工具 | 启动 | 安装预设并挂提示回调 | 无法呈现所述策略 | \n | 用户预设目录可写 | 安装 | 复制三个打包文件 | 记录失败但 bundle 不一定失败 | \n | 已知模型和同任务基线 | 试用 | 比较轨迹 | 无法区分模型差异 | ",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1334846559-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1334846559:root",
+                            "area": "code",
+                            "fingerprint": "560530f0e1af6dba3528ac8962f5e5e63951b1bb"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:42:41.349Z",
+                    "status": "current"
+                },
+                {
+                    "id": "cost",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": " | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 | \n | --- | --- | --- | --- | \n | 首次 | 本地预设文件 | 区分本地资料与包原件 | 兼容版本未验证 | \n | 持续 | 普通模型请求 | 观察分类错误和重跑 | 节时与上下文影响无测量 | \n | 退出 | 备份目录及恢复宿主默认 | 复核独立文件状态 | 停 bundle 不自动清预设 | ",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1334846559-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1334846559:root",
+                            "area": "code",
+                            "fingerprint": "560530f0e1af6dba3528ac8962f5e5e63951b1bb"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:42:41.349Z",
+                    "status": "current"
+                },
+                {
+                    "id": "adoption",
+                    "topic": "adoption",
+                    "basis": "interpretation",
+                    "text": "先观察计划与上下文在真实宿主的行为。[Q04](#research-q04) 未确认时使用原 Standard 并在任务里写关键约束。",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1334846559-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1334846559:root",
+                            "area": "code",
+                            "fingerprint": "560530f0e1af6dba3528ac8962f5e5e63951b1bb"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:42:41.349Z",
+                    "status": "current"
+                },
+                {
+                    "id": "value",
+                    "topic": "business_value",
+                    "basis": "interpretation",
+                    "text": " | 效果项 | 当前证据支持 | 尚不能确定 | \n | --- | --- | --- | \n | 起始工具 | 任务匹配及第一次工具事件之后扩大 | 模型效果与稳定性 | \n | 上下文 | 源码能追踪哪些分支置空 | 实际权限仍需宿主核对 | ",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1334846559-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1334846559:root",
+                            "area": "code",
+                            "fingerprint": "560530f0e1af6dba3528ac8962f5e5e63951b1bb"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:42:41.349Z",
+                    "status": "current"
+                },
+                {
+                    "id": "engineering",
+                    "topic": "engineering",
+                    "basis": "interpretation",
+                    "text": "把预设复制与实际请求组装分成两层，便于分别检查。",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1334846559-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1334846559:root",
+                            "area": "code",
+                            "fingerprint": "560530f0e1af6dba3528ac8962f5e5e63951b1bb"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:42:41.349Z",
+                    "status": "current"
+                },
+                {
+                    "id": "contribution",
+                    "topic": "mechanism",
+                    "basis": "interpretation",
+                    "text": "首阶段按修复、构建或模糊意图提供不同的小工具集，首次持久调用后扩大到原有集合，见 [Q01](#research-q01)、[Q02](#research-q02)。",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1334846559-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1334846559:root",
+                            "area": "code",
+                            "fingerprint": "560530f0e1af6dba3528ac8962f5e5e63951b1bb"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:42:41.349Z",
+                    "status": "current"
+                },
+                {
+                    "id": "critical_question",
+                    "topic": "limitations",
+                    "basis": "design_limit",
+                    "text": "实际替换提示时，首阶段只保留 persona，扩大后仍清上下文；模型可见工具集合不表示宿主执行授权，见 [Q03](#research-q03)。",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1334846559-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1334846559:root",
+                            "area": "code",
+                            "fingerprint": "560530f0e1af6dba3528ac8962f5e5e63951b1bb"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:42:41.349Z",
+                    "status": "current"
+                },
+                {
+                    "id": "innovation_hypothesis",
+                    "topic": "engineering",
+                    "basis": "unverified",
+                    "text": "用相同模型和任务分别跑原 Standard 及该预设，对比首次动作与最终正确性，见 [Q04](#research-q04)。",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1334846559-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1334846559:root",
+                            "area": "code",
+                            "fingerprint": "560530f0e1af6dba3528ac8962f5e5e63951b1bb"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:42:41.349Z",
+                    "status": "current"
+                }
+            ],
+            "last_checked_at": "2026-12-02T03:42:41.349Z",
+            "innovation_scores": {
+                "rubric": "innovation-v1",
+                "revision": "560530f0e1af6dba3528ac8962f5e5e63951b1bb",
+                "reviewed_at": "2026-12-02T03:42:41.349Z",
+                "status": "current",
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1334846559:root",
+                        "area": "code",
+                        "fingerprint": "560530f0e1af6dba3528ac8962f5e5e63951b1bb"
+                    }
+                ],
+                "technical": {
+                    "criteria": {
+                        "novelty": 9,
+                        "mechanism": 15,
+                        "transferability": 10,
+                        "simplification": 8
+                    },
+                    "rationale": "预设分阶段组织是既有做法，持久事件切换与常驻 persona 给出可迁移的控制，见 [Q02](#research-q02)、[Q03](#research-q03)。",
+                    "basis": "interpretation",
+                    "score": 42,
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1334846559-root-source"
+                    ]
+                },
+                "business": {
+                    "criteria": {
+                        "workflow": 9,
+                        "delivery": 8,
+                        "reach": 5,
+                        "economics": 4
+                    },
+                    "rationale": "重排首个模型请求，任务交付并无额外物件，节时未知，见 [Q01](#research-q01)、[Q04](#research-q04)。",
+                    "basis": "interpretation",
+                    "score": 26,
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1334846559-root-source"
+                    ]
+                }
+            },
+            "recommendation": {
+                "rubric": "adoption-v1",
+                "decision": "observe",
+                "reason": "经常用 DSH 开始修复或构建任务的开发者可核查首阶段目录。相比手工提示，它能根据首条文本调整模型可见工具并在持久调用后恢复目录，真实效果与计划上下文待验。若必需的约束未保留，就切回原 Standard。",
+                "criteria": {
+                    "scenario": {
+                        "score": 15,
+                        "rationale": "[Q01](#research-q01) 的 preset/tool-bootstrap.mjs:113–120 和 [Q02](#research-q02) 的 195–210 给出不同开发任务的重复目标，超过 8；没有真实工作流痛点数据，低于 23。"
+                    },
+                    "advantage": {
+                        "score": 13,
+                        "rationale": "[Q02](#research-q02) 的 preset/tool-bootstrap.mjs:224–251 支持目录实际分阶段，与普通提示相比超过 6；[Q03](#research-q03) 的上下文变更仍可能影响合格结果，未到 19。"
+                    },
+                    "evidence": {
+                        "score": 13,
+                        "rationale": "[Q01](#research-q01) 的 index.js:50–85、[Q03](#research-q03) 的 preset/tool-bootstrap.mjs:213–255 覆盖入口、主要状态与失败，超过 6；未在宿主运行，未到 19。"
+                    },
+                    "cost": {
+                        "score": 5,
+                        "rationale": "[Q04](#research-q04) 的 index.js:50–85 说明独立文件可保留形成退路，超过 0；真实约束、重试和残留处理未有持续运行证据，低于 10。"
+                    }
+                },
+                "score": 46,
+                "revision": "560530f0e1af6dba3528ac8962f5e5e63951b1bb",
+                "reviewed_at": "2026-12-02T03:42:41.349Z",
+                "status": "current",
+                "evaluator": "ai",
+                "evidence_ids": [
+                    "2026-12-02-02-github-1334846559-root-source"
+                ],
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1334846559:root",
+                        "area": "code",
+                        "fingerprint": "560530f0e1af6dba3528ac8962f5e5e63951b1bb"
+                    }
+                ]
+            }
+        },
+        "publication.records": {
+            "id": "github:1334846559:root",
+            "repository": "Jungod1121/dsh-anchored-standard",
+            "path": "",
+            "revision": "560530f0e1af6dba3528ac8962f5e5e63951b1bb",
+            "fingerprints": {
+                "directory": "80d6e830b9f6a01ab036af2963971d638015bac6c18d898eaa133ee04454898e",
+                "code": "560530f0e1af6dba3528ac8962f5e5e63951b1bb",
+                "maintenance": "8d93083ee2185f7772875ac3018dd0c79f2ecd443b741cbb7091e16ea0c26f51"
+            },
+            "source_urls": [
+                "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin",
+                "https://github.com/0xsline/awesome-deepseek-harness"
+            ],
+            "status": "complete",
+            "checked_at": "2026-12-02T03:06:38Z",
+            "analysis_sha256": "0d30b43db341082f25a163ff7ad0729b095e87df635d81faa8a3de887d7a33f4"
+        },
+        "publication.metadata": "data/catalog/jungod1121--dsh-anchored-standard/meta.json",
+        "publication.summaries": {
+            "text": "安装一种 DSH Agent/Preset，按第一条消息缩小首阶段工具目录，然后恢复标准工具。",
+            "revision": "560530f0e1af6dba3528ac8962f5e5e63951b1bb",
+            "source_url": "https://github.com/Jungod1121/dsh-anchored-standard/blob/560530f0e1af6dba3528ac8962f5e5e63951b1bb/README.md"
+        },
+        "publication.capabilities": {
+            "revision": "560530f0e1af6dba3528ac8962f5e5e63951b1bb",
+            "items": {
+                "后台": "安装用户 Agent 预设。",
+                "Agent/Preset": "按任务限定模型首阶段目录及改变提示。"
+            },
+            "table": " | 能力 | 主要用途 | 使用条件与边界 | \n | --- | --- | --- | \n | 预设安装 | 复制声明文件 | 已有内容保留 | \n | 首阶段 | 呈现小工具目录 | 依赖会话首条消息与组装 | \n | 扩大 | 首次持久调用后扩大目录 | 仍会清部分上下文 | "
+        },
+        "publication.advice": {
+            "revision": "560530f0e1af6dba3528ac8962f5e5e63951b1bb",
+            "text": "先观察计划与上下文在真实宿主的行为。[Q04](#research-q04) 未确认时使用原 Standard 并在任务里写关键约束。"
+        },
+        "registry": "data/plugins/jungod1121--dsh-anchored-standard",
+        "reports": "# Anchored Standard\n\n> 安装一种 DSH Agent/Preset，按第一条消息缩小首阶段工具目录，然后恢复标准工具。\n\n## 研究范围\n\n- **仓库**：[Jungod1121/dsh-anchored-standard](https://github.com/Jungod1121/dsh-anchored-standard)\n- **版本号**：1.2.1（[固定提交 560530f0e1af6dba3528ac8962f5e5e63951b1bb](https://github.com/Jungod1121/dsh-anchored-standard/tree/560530f0e1af6dba3528ac8962f5e5e63951b1bb)）\n- **版本日期**：2026-08-16（固定提交日期，北京时间；不是包发布日期）\n\n## 结论状态\n\n已核查根安装、提示分支和本地文件边界。效果、计划模式及实际安全策略均未运行。\n\n## 洞察短评\n\n- **用途**：用 DSH 启动重复修复或创建类开发任务，想让模型优先观察关键文件。\n- **亮点**：首阶段按修复、构建或模糊意图提供不同的小工具集，首次持久调用后扩大到原有集合，见 [Q01](#research-q01)、[Q02](#research-q02)。\n- **思考**：实际替换提示时，首阶段只保留 persona，扩大后仍清上下文；模型可见工具集合不表示宿主执行授权，见 [Q03](#research-q03)。\n- **建议**：用相同模型和任务分别跑原 Standard 及该预设，对比首次动作与最终正确性，见 [Q04](#research-q04)。\n\n采用建议：先观察计划与上下文在真实宿主的行为。[Q04](#research-q04) 未确认时使用原 Standard 并在任务里写关键约束。\n\n## 核心贡献\n\n首阶段按修复、构建或模糊意图提供不同的小工具集，首次持久调用后扩大到原有集合，见 [Q01](#research-q01)、[Q02](#research-q02)。\n\n## 关键质疑\n\n实际替换提示时，首阶段只保留 persona，扩大后仍清上下文；模型可见工具集合不表示宿主执行授权，见 [Q03](#research-q03)。\n\n<a id=\"innovation\"></a>\n\n## 重点创新推演与最小验证\n\n用相同模型和任务分别跑原 Standard 及该预设，对比首次动作与最终正确性，见 [Q04](#research-q04)。\n\n在授权隔离 profile 对比同模型普通任务，检查原约束和粗粒度退场。\n\n## 场景与替代办法\n\n用 DSH 启动重复修复或创建类开发任务，想让模型优先观察关键文件。\n\n使用宿主原 Standard 或 Minimal，手工在第一条任务写清约束。\n\n## 依赖与流程\n\n | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 | \n | --- | --- | --- | --- | \n | 兼容 DSH Agent preset、systemPrompt 与工具 | 启动 | 安装预设并挂提示回调 | 无法呈现所述策略 | \n | 用户预设目录可写 | 安装 | 复制三个打包文件 | 记录失败但 bundle 不一定失败 | \n | 已知模型和同任务基线 | 试用 | 比较轨迹 | 无法区分模型差异 | \n\n | 步骤 | 执行者与动作 | 成功判据或失败处理 | \n | --- | --- | --- | \n | 准备 | 在隔离 profile 核对预设来源 | 可恢复原默认及用户文件 | \n | 观察 | 读首次与后续请求的工具和上下文 | 确认真实计划约束 | \n | 退出 | 恢复原预设并查残留 | 已复制文件需单独处理 | \n\n## 成本与效果\n\n | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 | \n | --- | --- | --- | --- | \n | 首次 | 本地预设文件 | 区分本地资料与包原件 | 兼容版本未验证 | \n | 持续 | 普通模型请求 | 观察分类错误和重跑 | 节时与上下文影响无测量 | \n | 退出 | 备份目录及恢复宿主默认 | 复核独立文件状态 | 停 bundle 不自动清预设 | \n\n | 效果项 | 当前证据支持 | 尚不能确定 | \n | --- | --- | --- | \n | 起始工具 | 任务匹配及第一次工具事件之后扩大 | 模型效果与稳定性 | \n | 上下文 | 源码能追踪哪些分支置空 | 实际权限仍需宿主核对 | \n\n## 研究问题与完整回答\n\n**插件研究总目标**：开发者能否用任务感知首阶段缩小工具噪声，同时保留规划、上下文和原预设退路？\n\n<a id=\"research-q01\"></a>\n\n### Q01 · 开发者的重复开局如何被改变？\n\n**研究主题**：场景与需求、贡献与相对优势\n\n#### 完整回答\n\n修复或维护时给首阶段 shell、读、改；构建给 shell、读、写；模糊则仅保留基本集合。团队不用每次重新指定预设工具顺序，但原 Standard 允许手工写约束并保留信息，实际选路质量待对照。根插件会从包复制三个预设文件，需由宿主选择该预设才走其逻辑。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[index.js:50-85](https://github.com/Jungod1121/dsh-anchored-standard/blob/560530f0e1af6dba3528ac8962f5e5e63951b1bb/index.js#L50-L85)\n\n用户预设目录及复制条件。\n\n<details>\n<summary>查看原文（36行）</summary>\n\n```text\n  try {\n    const packageDir = dirname(fileURLToPath(import.meta.url))\n    const sourceDir = join(packageDir, 'preset')\n    const dshHome = process.env.DSH_HOME || join(homedir(), '.dsh')\n    const targetDir = join(dshHome, '.agent-presets', PRESET_ID)\n\n    await mkdir(targetDir, { recursive: true })\n\n    let installed = 0\n    let kept = 0\n    for (const file of PRESET_FILES) {\n      const source = join(sourceDir, file)\n      const target = join(targetDir, file)\n      const content = await readFile(source)\n      if (existsSync(target)) {\n        const existing = await readFile(target)\n        if (existing.equals(content)) continue\n        log.warn(`${name}: ${target} exists with different content; leaving it untouched`)\n        kept += 1\n        continue\n      }\n      await writeFile(target, content)\n      installed += 1\n    }\n\n    log.info(\n      installed > 0\n        ? `${name}: installed preset '${PRESET_ID}' (${installed} file(s)) at ${targetDir}`\n        : kept > 0\n          ? `${name}: preset '${PRESET_ID}' already present at ${targetDir} (${kept} locally edited file(s) kept untouched)`\n          : `${name}: preset '${PRESET_ID}' already present and up to date at ${targetDir}`,\n    )\n    log.info(`${name}: the '${PRESET_ID}' preset is now selectable for new sessions; set settings 'agent-presets.default' to make it the default.`)\n  } catch (error) {\n    // An installer failure must never take the bundle down with it.\n    log.warn(`${name}: preset install failed (plugin continues without it): ${String((error && error.message) || error)}`)\n```\n\n</details>\n\n**依据 2 · 源码核查**：[preset/agent.cordis.yml:204-205](https://github.com/Jungod1121/dsh-anchored-standard/blob/560530f0e1af6dba3528ac8962f5e5e63951b1bb/preset/agent.cordis.yml#L204-L205)\n\n实际预设加载本地组装插件。\n\n```text\n- id: tool-bootstrap\n  name: ./tool-bootstrap.mjs\n```\n\n**依据 3 · 源码核查**：[preset/tool-bootstrap.mjs:113-120](https://github.com/Jungod1121/dsh-anchored-standard/blob/560530f0e1af6dba3528ac8962f5e5e63951b1bb/preset/tool-bootstrap.mjs#L113-L120)\n\n三类工具集合。\n\n```text\n/** Bootstrap catalogs per mode. `glob`/`grep` are deliberately absent\n *  (xiaobright boundary probes); edit/write are anchor-safe. */\nexport function coreFor(mode, shell) {\n  const common = [shell, 'read']\n  if (mode === 'spec') return [...common, 'edit']\n  if (mode === 'react') return [...common, 'write']\n  return common // weak: conservative minimal anchor\n}\n```\n\n#### 缺口\n\n- 真实初始动作是否更好未知\n  **影响**：分类有误可能少看关键工具\n  **进一步探讨**：同一模型比较简单修复和构建\n\n<a id=\"research-q02\"></a>\n\n### Q02 · 什么事件会让目录恢复标准集合？\n\n**研究主题**：功能与机制、工程质量与复用\n\n#### 完整回答\n\n组装时为会话挑选模式并保存。同会话事件出现持久的 tool/call 就被标成扩大阶段；已有扩大记录直接复用。开始阶段只在找到平台 shell 时过滤当前目录，普通组装失败返回原内容。工具事件出现与执行是否成功要分别看。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[preset/tool-bootstrap.mjs:195-210](https://github.com/Jungod1121/dsh-anchored-standard/blob/560530f0e1af6dba3528ac8962f5e5e63951b1bb/preset/tool-bootstrap.mjs#L195-L210)\n\n模式及持久事件。\n\n<details>\n<summary>查看原文（16行）</summary>\n\n```text\n  const resolveMode = (session) => {\n    if (modes.has(session.id)) return modes.get(session.id)\n    const cached = firstTexts.get(session.id)\n    const mode = cached !== undefined && cached.trim() !== ''\n      ? classifyTask(cached)\n      : sessionMode(session)\n    modes.set(session.id, mode)\n    return mode\n  }\n\n  const isPromoted = (session) => {\n    if (promoted.has(session.id)) return true\n    if (!Array.isArray(session.events)) return true\n    const hit = session.events.some((event) => event && event.type === 'tool/call')\n    if (hit) promoted.add(session.id)\n    return hit\n```\n\n</details>\n\n**依据 2 · 源码核查**：[preset/tool-bootstrap.mjs:213-255](https://github.com/Jungod1121/dsh-anchored-standard/blob/560530f0e1af6dba3528ac8962f5e5e63951b1bb/preset/tool-bootstrap.mjs#L213-L255)\n\n组装、扩容、工具过滤及失败退出。\n\n<details>\n<summary>查看原文（43行）</summary>\n\n```text\n  ctx.on('system-prompt/assemble', async (assembly, context, next) => {\n    // Downstream errors propagate untouched; only this filter's own logic is guarded.\n    const assembled = await next()\n    try {\n      const agent = context && context.agent\n      const session = agent ? agent.session : undefined\n      if (session === undefined) return assembled\n      const mode = resolveMode(session)\n      const modelId = (agent.options && agent.options.model) || ''\n      const persona = personaFor(mode, modelId)\n\n      if (isPromoted(session)) {\n        // Promoted: full catalog; persona stays; contexts cleared; the other\n        // sections (plan-mode etc.) come back for the rest of the session.\n        return {\n          ...assembled,\n          sections: applyPersona(assembled.sections, persona),\n          contexts: [],\n        }\n      }\n\n      const tools = Array.isArray(assembled.tools) ? assembled.tools : []\n      const available = new Set(tools.map((tool) => tool && tool.name))\n      const shell = available.has('bash') ? 'bash' : available.has('pwsh') ? 'pwsh' : undefined\n      if (shell === undefined) {\n        warnOnce(`${name}: no platform shell in the catalog — full catalog exposed`)\n        return assembled\n      }\n      const core = new Set(coreFor(mode, shell))\n\n      // First request: the cleanest possible opening (persona is the only\n      // section, contexts cleared — equivalent to a complete persona) plus\n      // the task-matched bootstrap catalog.\n      return {\n        ...assembled,\n        sections: [{ name: 'anchored-persona', text: persona, order: 0 }],\n        contexts: [],\n        tools: tools.filter((tool) => tool && core.has(tool.name)),\n      }\n    } catch (error) {\n      // A filter bug must never brick a session: degrade to the full catalog.\n      warnOnce(`${name}: bootstrap filter failed, exposing the full catalog: ${String((error && error.message) || error)}`)\n      return assembled\n```\n\n</details>\n\n#### 缺口\n\n- 宿主更换事件格式后的行为未知\n  **影响**：可能提前扩大或保持小目录\n  **进一步探讨**：检查首后两次请求的实际目录\n\n<a id=\"research-q03\"></a>\n\n### Q03 · 提示上下文和权限会变成什么？\n\n**研究主题**：缺陷与关键质疑、依赖、兼容与流程\n\n#### 完整回答\n\n首阶段成功过滤时只保留特定 persona 且 contexts 置空。扩大时恢复其他提示段并继续清空 contexts。规划段在预设定义中存在，但实际宿主如何强制计划和执行授权需测。模型看到的目录不是服务层权限判断。缺组件或发生过滤错误时直接返回原已组装版本。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[preset/agent.cordis.yml:74-96](https://github.com/Jungod1121/dsh-anchored-standard/blob/560530f0e1af6dba3528ac8962f5e5e63951b1bb/preset/agent.cordis.yml#L74-L96)\n\n预设传统规划段。\n\n<details>\n<summary>查看原文（23行）</summary>\n\n```text\n# ── plan mode ───────────────────────────────────────────────────────────────\n\n- id: planning\n  name: cordis:group\n  group: true\n  isolate:\n    planMode: true\n  config:\n    - id: plan-mode\n      name: '@deepseek-ai/dsh-plan-mode'\n      config:\n        section: |\n              You are in plan mode. Stay in plan mode until exit_plan_mode succeeds or the user switches the session mode. Imperative language to implement changes means plan the implementation, not execute it. A user's conversational agreement — including an answer confirming something you asked — approves nothing and does not end plan mode; fold the confirmed decision into the plan and submit it through exit_plan_mode.\n\n              Explore first. Use non-mutating reads, searches, static analysis, and checks to ground the plan in the actual repository. Do not edit or write files, change configuration, run formatters or code generation that rewrites tracked files, commit, or otherwise carry out the plan. Prefer existing functions and patterns over new machinery.\n\n              The tool catalog stays the same across modes for request-cache stability. These plan-mode rules override any later tool description or guidance that suggests using mutation tools; those tools remain listed to keep the tool catalog unchanged. Do not use todo_write to track this planning phase: it tracks implementation after an approved plan, while the plan itself belongs in exit_plan_mode.\n\n              Resolve discoverable facts by inspection. Use ask_user_question only for user-owned choices or material ambiguity that inspection cannot answer. Do not ask the user where code lives or how current behavior works when you can find out.\n\n              Make the plan decision-complete: state the goal and success criteria; group implementation changes by subsystem; identify public API, schema, and data-flow changes; cover edge cases, failure modes, tests, acceptance criteria, and explicit assumptions. Keep it concise enough to review but detailed enough that another engineer can implement it without making design decisions.\n\n              When ready, call exit_plan_mode with the complete plan markdown, starting with a # title. Make exit_plan_mode the only and final tool call in that assistant response: it presents the plan for approval, and implementation begins only in a later step after approval. Do not paste the final plan as a plain reply or ask \"should I proceed?\" through prose or ask_user_question. If review rejects it, incorporate the feedback and present again. If the review channel is unavailable or aborted, stay in plan mode and ask the user to switch modes manually; do not proceed with implementation.\n```\n\n</details>\n\n**依据 2 · 源码核查**：[preset/tool-bootstrap.mjs:224-255](https://github.com/Jungod1121/dsh-anchored-standard/blob/560530f0e1af6dba3528ac8962f5e5e63951b1bb/preset/tool-bootstrap.mjs#L224-L255)\n\n真实两阶段处理与失败返回。\n\n<details>\n<summary>查看原文（32行）</summary>\n\n```text\n      if (isPromoted(session)) {\n        // Promoted: full catalog; persona stays; contexts cleared; the other\n        // sections (plan-mode etc.) come back for the rest of the session.\n        return {\n          ...assembled,\n          sections: applyPersona(assembled.sections, persona),\n          contexts: [],\n        }\n      }\n\n      const tools = Array.isArray(assembled.tools) ? assembled.tools : []\n      const available = new Set(tools.map((tool) => tool && tool.name))\n      const shell = available.has('bash') ? 'bash' : available.has('pwsh') ? 'pwsh' : undefined\n      if (shell === undefined) {\n        warnOnce(`${name}: no platform shell in the catalog — full catalog exposed`)\n        return assembled\n      }\n      const core = new Set(coreFor(mode, shell))\n\n      // First request: the cleanest possible opening (persona is the only\n      // section, contexts cleared — equivalent to a complete persona) plus\n      // the task-matched bootstrap catalog.\n      return {\n        ...assembled,\n        sections: [{ name: 'anchored-persona', text: persona, order: 0 }],\n        contexts: [],\n        tools: tools.filter((tool) => tool && core.has(tool.name)),\n      }\n    } catch (error) {\n      // A filter bug must never brick a session: degrade to the full catalog.\n      warnOnce(`${name}: bootstrap filter failed, exposing the full catalog: ${String((error && error.message) || error)}`)\n      return assembled\n```\n\n</details>\n\n#### 缺口\n\n- 实际规划批准是否仍强制未知\n  **影响**：不应依赖此目录作为安全边界\n  **进一步探讨**：在真实受控宿主核对计划与权限分层\n\n<a id=\"research-q04\"></a>\n\n### Q04 · 怎样小范围比较，失败后如何恢复？\n\n**研究主题**：效果与总成本、采用判断、新假设与验证\n\n#### 完整回答\n\n在隔离 profile 记录原预设，用同一模型、同一自有样本比较工具第一步、完成正确性和纠错人时。安装只补缺文件、保留不同内容，复制非整体更新；移除 bundle 后已复制预设需要独立检查。若缺计划与必要上下文，切回原 Standard。\n\n#### 证据与依据\n\n**依据 1 · 作者声明**：[index.js:10-17](https://github.com/Jungod1121/dsh-anchored-standard/blob/560530f0e1af6dba3528ac8962f5e5e63951b1bb/index.js#L10-L17)\n\n作者说明已有文件和卸载的边界。\n\n```text\n * Idempotent and non-destructive:\n *  - a missing target file is written;\n *  - an identical target file is left untouched (no-op);\n *  - a DIFFERENT target file is left untouched with a one-time-ish warning,\n *    so a locally edited preset is never overwritten.\n * Uninstalling this bundle never deletes the installed preset — delete the\n * `anchored-standard` directory under the user preset root manually if you\n * want it gone.\n```\n\n**依据 2 · 源码核查**：[index.js:50-85](https://github.com/Jungod1121/dsh-anchored-standard/blob/560530f0e1af6dba3528ac8962f5e5e63951b1bb/index.js#L50-L85)\n\n实际逐文件检查、复制和无完整事务。\n\n<details>\n<summary>查看原文（36行）</summary>\n\n```text\n  try {\n    const packageDir = dirname(fileURLToPath(import.meta.url))\n    const sourceDir = join(packageDir, 'preset')\n    const dshHome = process.env.DSH_HOME || join(homedir(), '.dsh')\n    const targetDir = join(dshHome, '.agent-presets', PRESET_ID)\n\n    await mkdir(targetDir, { recursive: true })\n\n    let installed = 0\n    let kept = 0\n    for (const file of PRESET_FILES) {\n      const source = join(sourceDir, file)\n      const target = join(targetDir, file)\n      const content = await readFile(source)\n      if (existsSync(target)) {\n        const existing = await readFile(target)\n        if (existing.equals(content)) continue\n        log.warn(`${name}: ${target} exists with different content; leaving it untouched`)\n        kept += 1\n        continue\n      }\n      await writeFile(target, content)\n      installed += 1\n    }\n\n    log.info(\n      installed > 0\n        ? `${name}: installed preset '${PRESET_ID}' (${installed} file(s)) at ${targetDir}`\n        : kept > 0\n          ? `${name}: preset '${PRESET_ID}' already present at ${targetDir} (${kept} locally edited file(s) kept untouched)`\n          : `${name}: preset '${PRESET_ID}' already present and up to date at ${targetDir}`,\n    )\n    log.info(`${name}: the '${PRESET_ID}' preset is now selectable for new sessions; set settings 'agent-presets.default' to make it the default.`)\n  } catch (error) {\n    // An installer failure must never take the bundle down with it.\n    log.warn(`${name}: preset install failed (plugin continues without it): ${String((error && error.message) || error)}`)\n```\n\n</details>\n\n**依据 3 · 源码核查**：[preset/tool-bootstrap.mjs:224-255](https://github.com/Jungod1121/dsh-anchored-standard/blob/560530f0e1af6dba3528ac8962f5e5e63951b1bb/preset/tool-bootstrap.mjs#L224-L255)\n\n对照的请求状态分支。\n\n<details>\n<summary>查看原文（32行）</summary>\n\n```text\n      if (isPromoted(session)) {\n        // Promoted: full catalog; persona stays; contexts cleared; the other\n        // sections (plan-mode etc.) come back for the rest of the session.\n        return {\n          ...assembled,\n          sections: applyPersona(assembled.sections, persona),\n          contexts: [],\n        }\n      }\n\n      const tools = Array.isArray(assembled.tools) ? assembled.tools : []\n      const available = new Set(tools.map((tool) => tool && tool.name))\n      const shell = available.has('bash') ? 'bash' : available.has('pwsh') ? 'pwsh' : undefined\n      if (shell === undefined) {\n        warnOnce(`${name}: no platform shell in the catalog — full catalog exposed`)\n        return assembled\n      }\n      const core = new Set(coreFor(mode, shell))\n\n      // First request: the cleanest possible opening (persona is the only\n      // section, contexts cleared — equivalent to a complete persona) plus\n      // the task-matched bootstrap catalog.\n      return {\n        ...assembled,\n        sections: [{ name: 'anchored-persona', text: persona, order: 0 }],\n        contexts: [],\n        tools: tools.filter((tool) => tool && core.has(tool.name)),\n      }\n    } catch (error) {\n      // A filter bug must never brick a session: degrade to the full catalog.\n      warnOnce(`${name}: bootstrap filter failed, exposing the full catalog: ${String((error && error.message) || error)}`)\n      return assembled\n```\n\n</details>\n\n#### 缺口\n\n- 时间和真实回退未运行\n  **影响**：仅观察先于部署\n  **进一步探讨**：记录每次关键工具选择和最终结果\n\n## 工程统计\n\n统计范围：git tracked files at exact commit; component scope only；组件：根；内容摘要：8780999b7ece2d40d774d29f6e22edcad6315600a954fd35399d0ea813e6ebdc。sloc 0.3.2，TypeScript 5.9.3。\n\n仅统计 Markdown 和指定的 JavaScript／TypeScript 扩展名；Python 等其他语言不纳入，表格不代表全语言代码规模。\n\n| 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |\n|---|---|---:|---:|---:|---:|---:|\n| .js | source | 1 | 87 | 57 | 22 | — |\n| .mjs | source | 1 | 258 | 158 | 72 | — |\n| .md | source | 2 | 287 | — | — | 2015 |\n\n排除 0 项，解析错误 0 项；默认排除规则是启发式，源文件与打包产物可能重复，不能从行数推算原创量或工时。Markdown 字数与代码行分别计量，未知不填0。\n\n## 能力清单\n\n | 能力 | 主要用途 | 使用条件与边界 | \n | --- | --- | --- | \n | 预设安装 | 复制声明文件 | 已有内容保留 | \n | 首阶段 | 呈现小工具目录 | 依赖会话首条消息与组装 | \n | 扩大 | 首次持久调用后扩大目录 | 仍会清部分上下文 | \n\n## 工程亮点\n\n把预设复制与实际请求组装分成两层，便于分别检查。\n\n## 验证与边界\n\n- 已检查：作者 README、包清单、源码路径 cordis.patch.yml、index.js、package.json、preset/agent.cordis.yml、preset/tool-bootstrap.mjs 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。\n- 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。\n- 边界：固定 npm 入口、预设复制、实际提示回调、两期分支和失败退路。\n- 下一步：在授权隔离 profile 对比同模型普通任务，检查原约束和粗粒度退场。\n"
+    },
+    "artifacts": {
+        "data/runs/2026-12-02-02/jungod1121--dsh-anchored-standard/REVIEWED-SOURCE.json": {
+            "content": "{\n  \"repository\": \"Jungod1121/dsh-anchored-standard\",\n  \"revision\": \"560530f0e1af6dba3528ac8962f5e5e63951b1bb\",\n  \"component\": \"\",\n  \"inspected_paths\": [\n    \"README.md\",\n    \"package.json\",\n    \"cordis.patch.yml\",\n    \"index.js\",\n    \"preset/agent.cordis.yml\",\n    \"preset/tool-bootstrap.mjs\"\n  ],\n  \"research_questions\": {\n    \"goal\": \"开发者能否用任务感知首阶段缩小工具噪声，同时保留规划、上下文和原预设退路？\",\n    \"questions\": [\n      {\n        \"id\": \"Q01\",\n        \"topics\": [\n          \"scenario\",\n          \"contribution\"\n        ],\n        \"question\": \"开发者的重复开局如何被改变？\",\n        \"answer\": \"修复或维护时给首阶段 shell、读、改；构建给 shell、读、写；模糊则仅保留基本集合。团队不用每次重新指定预设工具顺序，但原 Standard 允许手工写约束并保留信息，实际选路质量待对照。根插件会从包复制三个预设文件，需由宿主选择该预设才走其逻辑。\",\n        \"evidence\": [\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"index.js\",\n            \"line_start\": 50,\n            \"line_end\": 85,\n            \"observation\": \"用户预设目录及复制条件。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"preset/agent.cordis.yml\",\n            \"line_start\": 204,\n            \"line_end\": 205,\n            \"observation\": \"实际预设加载本地组装插件。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"preset/tool-bootstrap.mjs\",\n            \"line_start\": 113,\n            \"line_end\": 120,\n            \"observation\": \"三类工具集合。\"\n          }\n        ],\n        \"status\": \"partial\",\n        \"unknowns\": [\n          {\n            \"issue\": \"真实初始动作是否更好未知\",\n            \"impact\": \"分类有误可能少看关键工具\",\n            \"next_step\": \"同一模型比较简单修复和构建\"\n          }\n        ]\n      },\n      {\n        \"id\": \"Q02\",\n        \"topics\": [\n          \"mechanism\",\n          \"engineering\"\n        ],\n        \"question\": \"什么事件会让目录恢复标准集合？\",\n        \"answer\": \"组装时为会话挑选模式并保存。同会话事件出现持久的 tool/call 就被标成扩大阶段；已有扩大记录直接复用。开始阶段只在找到平台 shell 时过滤当前目录，普通组装失败返回原内容。工具事件出现与执行是否成功要分别看。\",\n        \"evidence\": [\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"preset/tool-bootstrap.mjs\",\n            \"line_start\": 195,\n            \"line_end\": 210,\n            \"observation\": \"模式及持久事件。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"preset/tool-bootstrap.mjs\",\n            \"line_start\": 213,\n            \"line_end\": 255,\n            \"observation\": \"组装、扩容、工具过滤及失败退出。\"\n          }\n        ],\n        \"status\": \"partial\",\n        \"unknowns\": [\n          {\n            \"issue\": \"宿主更换事件格式后的行为未知\",\n            \"impact\": \"可能提前扩大或保持小目录\",\n            \"next_step\": \"检查首后两次请求的实际目录\"\n          }\n        ]\n      },\n      {\n        \"id\": \"Q03\",\n        \"topics\": [\n          \"limitations\",\n          \"dependencies\"\n        ],\n        \"question\": \"提示上下文和权限会变成什么？\",\n        \"answer\": \"首阶段成功过滤时只保留特定 persona 且 contexts 置空。扩大时恢复其他提示段并继续清空 contexts。规划段在预设定义中存在，但实际宿主如何强制计划和执行授权需测。模型看到的目录不是服务层权限判断。缺组件或发生过滤错误时直接返回原已组装版本。\",\n        \"evidence\": [\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"preset/agent.cordis.yml\",\n            \"line_start\": 74,\n            \"line_end\": 96,\n            \"observation\": \"预设传统规划段。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"preset/tool-bootstrap.mjs\",\n            \"line_start\": 224,\n            \"line_end\": 255,\n            \"observation\": \"真实两阶段处理与失败返回。\"\n          }\n        ],\n        \"status\": \"partial\",\n        \"unknowns\": [\n          {\n            \"issue\": \"实际规划批准是否仍强制未知\",\n            \"impact\": \"不应依赖此目录作为安全边界\",\n            \"next_step\": \"在真实受控宿主核对计划与权限分层\"\n          }\n        ]\n      },\n      {\n        \"id\": \"Q04\",\n        \"topics\": [\n          \"cost\",\n          \"adoption\",\n          \"hypothesis\"\n        ],\n        \"question\": \"怎样小范围比较，失败后如何恢复？\",\n        \"answer\": \"在隔离 profile 记录原预设，用同一模型、同一自有样本比较工具第一步、完成正确性和纠错人时。安装只补缺文件、保留不同内容，复制非整体更新；移除 bundle 后已复制预设需要独立检查。若缺计划与必要上下文，切回原 Standard。\",\n        \"evidence\": [\n          {\n            \"kind\": \"author_claim\",\n            \"source_path\": \"index.js\",\n            \"line_start\": 10,\n            \"line_end\": 17,\n            \"observation\": \"作者说明已有文件和卸载的边界。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"index.js\",\n            \"line_start\": 50,\n            \"line_end\": 85,\n            \"observation\": \"实际逐文件检查、复制和无完整事务。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"preset/tool-bootstrap.mjs\",\n            \"line_start\": 224,\n            \"line_end\": 255,\n            \"observation\": \"对照的请求状态分支。\"\n          }\n        ],\n        \"status\": \"partial\",\n        \"unknowns\": [\n          {\n            \"issue\": \"时间和真实回退未运行\",\n            \"impact\": \"仅观察先于部署\",\n            \"next_step\": \"记录每次关键工具选择和最终结果\"\n          }\n        ]\n      }\n    ]\n  },\n  \"files\": [\n    {\n      \"path\": \"README.md\",\n      \"content\": \"# dsh-anchored-standard\\n\\n<div align=\\\"center\\\">\\n\\n**Anchor the first request. Unlock the full stack.**\\n\\nA two-phase agent preset for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness): bootstrap DeepSeek V4 Pro with the Minimal-aligned prompt and two tools, then expose the complete Standard catalog after the first durable tool call or reply.\\n\\n![harness](https://img.shields.io/badge/harness-0.1.0--rc.6-4e8cff)\\n[![license](https://img.shields.io/badge/license-MIT-2ea44f)](./LICENSE)\\n[![stars](https://img.shields.io/github/stars/Jungod1121/dsh-anchored-standard?style=flat)](https://github.com/Jungod1121/dsh-anchored-standard/stargazers)\\n[![dsh-plugin](https://img.shields.io/badge/topic-dsh--plugin-8a5cf5)](https://github.com/topics/dsh-plugin)\\n\\n[中文说明](./README.zh-CN.md) · [Landing page](https://jungod1121.github.io/dsh-anchored-standard/) · [Design origin](https://github.com/xiaobright/dsh-anchored-standard)\\n\\n</div>\\n\\n---\\n\\n## The one-line idea\\n\\nV4 Pro's ability ceiling is high — but which reasoning strategy it uses is\\ndecided by what the **first API request** shows it. The community evaluation\\nat [`xiaobright/modeltest`](https://github.com/xiaobright/modeltest) measured:\\n\\n| Preset | First request sees | Full task sees | Project2 V4.1b (max) |\\n|---|---:|---:|---:|\\n| Standard | 25 tools + long prompt | 25 tools | **91 / 92** |\\n| Minimal | 1-line prompt + 2 tools | 2 tools only | **99 / 96** — but too narrow for real work |\\n| **Anchored Standard** | 1-line prompt + 2 tools | **all 25 tools** | **98 / 99** |\\n\\nThe gain comes from anchoring the **first-turn trajectory** — not from keeping\\nthe tool surface small forever. This preset keeps Minimal's brain and gives it\\nStandard's hands.\\n\\n## How it works\\n\\n```mermaid\\nsequenceDiagram\\n    participant U as User\\n    participant A as Agent loop\\n    participant M as DeepSeek V4 Pro\\n\\n    U->>A: first message (new session)\\n    A->>M: request #1<br/>task-matched anchor persona<br/>tools: bash + read (± edit/write)\\n    Note over M: reasoning chain anchors on the task-matched scaffold\\n    M->>A: first tool/call\\n    Note over A: promotion signal (durable session event)\\n    A->>M: request #2<br/>same persona · all 25 Standard tools\\n    Note over M: full-capability work continues on the anchored trajectory\\n```\\n\\n1. The session's **first user message** picks the anchor:\\n\\n   | Task | Persona | First-request tools |\\n   |---|---|---|\\n   | **spec** — fix / maintain / debug | Minimal's exact prompt | `bash` + `read` + `edit` |\\n   | **react** — build / create from zero | hands-on doer prompt | `bash` + `read` + `write` |\\n   | **weak** — ambiguous | model self-picks (Pro: classify instruction) | `bash` + `read` |\\n\\n   `glob`/`grep` stay out of every bootstrap catalog — measured trajectory\\n   boundary for V4 Pro; `edit`/`write` are anchor-safe.\\n2. On request #1 the persona is the ONLY prompt section and runtime contexts\\n   are cleared — the cleanest possible opening.\\n3. After the session records its first durable `tool/call`, every later\\n   request sees the full Standard catalog; the chosen persona stays constant\\n   and the remaining sections (plan-mode etc.) return. Nothing is injected\\n   after turn one (measured: post-anchor guidance hurts Pro).\\n\\nMode and promotion state live in durable session events, so refresh and\\nresume preserve them.\\n\\n## Install\\n\\n### Option A — installer bundle (recommended)\\n\\n```sh\\ndsh plugin --profile web add github:Jungod1121/dsh-anchored-standard\\n```\\n\\nRestart DeepSeek Harness. The bundle copies the preset into\\n`$DSH_HOME/.agent-presets/anchored-standard/` (idempotent — local edits are\\nnever overwritten), then create a blank session and select\\n**Anchored Standard (experimental)**. To make it the default preset for new\\nsessions:\\n\\n```yaml\\n# $DSH_HOME/settings.yaml\\nagent-presets:\\n  default: anchored-standard\\n```\\n\\n### Option B — manual preset directory\\n\\n```sh\\ndsh_home=\\\"${DSH_HOME:-$HOME/.dsh}\\\"\\nmkdir -p \\\"$dsh_home/.agent-presets\\\"\\ncp -R preset \\\"$dsh_home/.agent-presets/anchored-standard\\\"\\n```\\n\\n## Verify\\n\\nExport the session JSONL and inspect `request/header` events — the first\\nheader contains only `bash/read`, every later header the full catalog:\\n\\n```\\nseq 18  -> 2 tools  ['bash', 'read']                       # request #1\\nseq 137 -> 25 tools ['ask_user_question', 'bash', ...]     # request #2 (promoted)\\n```\\n\\n## What you get vs what you give up\\n\\n| | You get | Trade-off |\\n|---|---|---|\\n| vs Minimal | 23 more tools: glob/grep/edit/write/web_search/subagents/workflows/skills/goals/todo… | one extra reasoning round for the bootstrap |\\n| vs Standard | task-matched trajectory anchors (98/99 vs 91/92 in the reference eval) + a first turn that is cleaner than Standard's | the first-request catalog is decided by keyword classification — ambiguous tasks fall back to the weak anchor and let the model pick |\\n\\n## Evidence & honest boundaries\\n\\n- Mechanism (task-matched bootstrap catalog → full catalog) is verified on\\n  harness `0.1.0-rc.6` at the wire level; the classifier and anchor tables are\\n  unit-tested.\\n- The 98/99 ability scores are `xiaobright/modeltest` Project2 V4.1b — **n=2\\n  on one frozen task**. They are reproducible evidence for that task, not a\\n  universal guarantee across models or workloads. The spec/react/weak anchor\\n  design incorporates measured findings from\\n  `yjh051108/dsh-router-standard` (P1-P24) and xiaobright's trajectory\\n  boundary probes.\\n- V4 Flash does not need this: it generalizes across harnesses (style changes,\\n  scores don't). This preset targets **Pro** with `reasoningEffort: max`.\\n\\n## Uninstall\\n\\n```sh\\ndsh plugin --profile web remove dsh-anchored-standard\\nrm -rf \\\"${DSH_HOME:-$HOME/.dsh}/.agent-presets/anchored-standard\\\"\\n```\\n\\n## Compatibility\\n\\nDeveloped and verified against DeepSeek Harness `0.1.0-rc.6`. The harness is a\\ndeveloper preview with breaking changes — review upstream changes before\\nupgrading.\\n\\n## Community & license\\n\\nThis is a community project: not an official DeepSeek preset, not affiliated\\nwith or endorsed by DeepSeek. Design inspired by\\n[`xiaobright/dsh-anchored-standard`](https://github.com/xiaobright/dsh-anchored-standard)\\n(see [NOTICE](./NOTICE)). MIT — [LICENSE](./LICENSE).\\n\"\n    },\n    {\n      \"path\": \"package.json\",\n      \"content\": \"{\\n  \\\"name\\\": \\\"dsh-anchored-standard\\\",\\n  \\\"version\\\": \\\"1.2.1\\\",\\n  \\\"description\\\": \\\"Task-aware two-phase DeepSeek Harness preset: spec/react/weak first-request anchors (bash+read±edit/write), then the full Standard tool catalog after the first tool call.\\\",\\n  \\\"type\\\": \\\"module\\\",\\n  \\\"main\\\": \\\"index.js\\\",\\n  \\\"exports\\\": {\\n    \\\".\\\": \\\"./index.js\\\"\\n  },\\n  \\\"files\\\": [\\n    \\\"index.js\\\",\\n    \\\"cordis.patch.yml\\\",\\n    \\\"preset/\\\",\\n    \\\"README.md\\\",\\n    \\\"README.zh-CN.md\\\",\\n    \\\"LICENSE\\\",\\n    \\\"NOTICE\\\"\\n  ],\\n  \\\"dsh\\\": {\\n    \\\"bundle\\\": {\\n      \\\"patch\\\": \\\"./cordis.patch.yml\\\"\\n    }\\n  },\\n  \\\"keywords\\\": [\\n    \\\"dsh\\\",\\n    \\\"deepseek-harness\\\",\\n    \\\"agent-preset\\\",\\n    \\\"preset\\\",\\n    \\\"anchored-standard\\\",\\n    \\\"deepseek-v4-pro\\\"\\n  ],\\n  \\\"license\\\": \\\"MIT\\\"\\n}\\n\"\n    },\n    {\n      \"path\": \"cordis.patch.yml\",\n      \"content\": \"# The `dsh-anchored-standard` bundle layer: one installer entry that copies the\\n# bundled preset into the user preset root on boot.\\n- insert:\\n    - id: anchored-standard-installer\\n      name: dsh-anchored-standard\\n\"\n    },\n    {\n      \"path\": \"index.js\",\n      \"content\": \"/**\\n * Installer for the `anchored-standard` agent preset.\\n *\\n * This bundle plugin copies the bundled preset (preset/agent.cordis.yml,\\n * preset/preset.yml, preset/tool-bootstrap.mjs) into the user preset root\\n * `$DSH_HOME/.agent-presets/anchored-standard/` exactly once on boot, so\\n * `dsh plugin --profile web add github:Jungod1121/dsh-anchored-standard`\\n * also makes the preset selectable in the session preset list.\\n *\\n * Idempotent and non-destructive:\\n *  - a missing target file is written;\\n *  - an identical target file is left untouched (no-op);\\n *  - a DIFFERENT target file is left untouched with a one-time-ish warning,\\n *    so a locally edited preset is never overwritten.\\n * Uninstalling this bundle never deletes the installed preset — delete the\\n * `anchored-standard` directory under the user preset root manually if you\\n * want it gone.\\n */\\n\\nimport { existsSync } from 'node:fs'\\nimport { mkdir, readFile, writeFile } from 'node:fs/promises'\\nimport { homedir } from 'node:os'\\nimport { dirname, join } from 'node:path'\\nimport { fileURLToPath } from 'node:url'\\n\\n/** Cordis plugin name used by loader diagnostics. */\\nexport const name = 'anchored-standard-installer'\\n\\nconst PRESET_ID = 'anchored-standard'\\nconst PRESET_FILES = ['agent.cordis.yml', 'preset.yml', 'tool-bootstrap.mjs']\\n\\nexport async function apply(ctx) {\\n  const log = {\\n    info(message) {\\n      try {\\n        if (ctx.logger && typeof ctx.logger.info === 'function') ctx.logger.info(message)\\n      } catch {\\n        // logger unavailable — nothing to do\\n      }\\n    },\\n    warn(message) {\\n      try {\\n        if (ctx.logger && typeof ctx.logger.warn === 'function') ctx.logger.warn(message)\\n      } catch {\\n        // logger unavailable — nothing to do\\n      }\\n    },\\n  }\\n\\n  try {\\n    const packageDir = dirname(fileURLToPath(import.meta.url))\\n    const sourceDir = join(packageDir, 'preset')\\n    const dshHome = process.env.DSH_HOME || join(homedir(), '.dsh')\\n    const targetDir = join(dshHome, '.agent-presets', PRESET_ID)\\n\\n    await mkdir(targetDir, { recursive: true })\\n\\n    let installed = 0\\n    let kept = 0\\n    for (const file of PRESET_FILES) {\\n      const source = join(sourceDir, file)\\n      const target = join(targetDir, file)\\n      const content = await readFile(source)\\n      if (existsSync(target)) {\\n        const existing = await readFile(target)\\n        if (existing.equals(content)) continue\\n        log.warn(`${name}: ${target} exists with different content; leaving it untouched`)\\n        kept += 1\\n        continue\\n      }\\n      await writeFile(target, content)\\n      installed += 1\\n    }\\n\\n    log.info(\\n      installed > 0\\n        ? `${name}: installed preset '${PRESET_ID}' (${installed} file(s)) at ${targetDir}`\\n        : kept > 0\\n          ? `${name}: preset '${PRESET_ID}' already present at ${targetDir} (${kept} locally edited file(s) kept untouched)`\\n          : `${name}: preset '${PRESET_ID}' already present and up to date at ${targetDir}`,\\n    )\\n    log.info(`${name}: the '${PRESET_ID}' preset is now selectable for new sessions; set settings 'agent-presets.default' to make it the default.`)\\n  } catch (error) {\\n    // An installer failure must never take the bundle down with it.\\n    log.warn(`${name}: preset install failed (plugin continues without it): ${String((error && error.message) || error)}`)\\n  }\\n}\\n\"\n    },\n    {\n      \"path\": \"preset/agent.cordis.yml\",\n      \"content\": \"# The `anchored-standard` user preset (v2): task-aware first-request anchors,\\n# then the full Standard tool catalog after the first durable tool call.\\n#\\n# Composition plan (verified on harness 0.1.0-rc.6):\\n#   1. `tool-bootstrap` classifies the session's FIRST user message into an\\n#      anchor — spec (fix/maintain: Minimal persona + bash/read/edit), react\\n#      (build/create: doer persona + bash/read/write), or weak (ambiguous:\\n#      model self-picks + bash/read). `glob`/`grep` stay out of the bootstrap\\n#      catalogs (measured trajectory boundary for V4 Pro).\\n#   2. On the first request the persona is the ONLY prompt section and\\n#      runtime contexts are cleared — the cleanest possible opening.\\n#   3. After the first durable `tool/call`, every later request sees the\\n#      full Standard catalog; the chosen persona stays constant and the\\n#      remaining sections (plan-mode etc.) return. Nothing is injected\\n#      after turn one (measured: anchors hurt Pro).\\n#\\n# This is a community preset. It is not an official DeepSeek preset and is not\\n# affiliated with or endorsed by DeepSeek. The upstream harness is a developer\\n# preview with breaking changes; review upstream changes before upgrading.\\n\\n# ── identity ────────────────────────────────────────────────────────────────\\n\\n# Fallback persona only: `tool-bootstrap` replaces the persona section on\\n# every assembly with the task-matched anchor persona (spec/react/weak).\\n# Keep this text byte-identical to the Minimal preset as the safe fallback.\\n- id: persona\\n  name: '@deepseek-ai/dsh-persona'\\n  config:\\n    text: You are a helpful software engineer assistant.\\n\\n- id: agent-instructions\\n  name: '@deepseek-ai/dsh-agent-instructions'\\n  config:\\n    maxBytes: 65536\\n\\n# ── shell ───────────────────────────────────────────────────────────────────\\n\\n- id: tool-bash\\n  name: '@deepseek-ai/dsh-tool-bash'\\n  disabled: !!js process.platform === 'win32'\\n\\n- id: tool-pwsh\\n  name: '@deepseek-ai/dsh-tool-pwsh'\\n  disabled: !!js process.platform !== 'win32'\\n\\n# ── filesystem ──────────────────────────────────────────────────────────────\\n\\n- id: tool-fs\\n  name: '@deepseek-ai/dsh-tool-fs'\\n\\n- id: tool-fs-search\\n  name: '@deepseek-ai/dsh-tool-fs-search'\\n  config:\\n    sampleOverCapGlobResults: false\\n\\n# ── background jobs ────────────────────────────────────────────────────────\\n\\n- id: tool-jobs\\n  name: '@deepseek-ai/dsh-tool-jobs'\\n\\n# ── skills ──────────────────────────────────────────────────────────────────\\n\\n- id: skill-filesystem\\n  name: '@deepseek-ai/dsh-skill-filesystem'\\n\\n- id: tool-skill\\n  name: '@deepseek-ai/dsh-tool-skill'\\n\\n# ── goals ───────────────────────────────────────────────────────────────────\\n\\n- id: tool-goal\\n  name: '@deepseek-ai/dsh-tool-goal'\\n\\n# ── plan mode ───────────────────────────────────────────────────────────────\\n\\n- id: planning\\n  name: cordis:group\\n  group: true\\n  isolate:\\n    planMode: true\\n  config:\\n    - id: plan-mode\\n      name: '@deepseek-ai/dsh-plan-mode'\\n      config:\\n        section: |\\n              You are in plan mode. Stay in plan mode until exit_plan_mode succeeds or the user switches the session mode. Imperative language to implement changes means plan the implementation, not execute it. A user's conversational agreement — including an answer confirming something you asked — approves nothing and does not end plan mode; fold the confirmed decision into the plan and submit it through exit_plan_mode.\\n\\n              Explore first. Use non-mutating reads, searches, static analysis, and checks to ground the plan in the actual repository. Do not edit or write files, change configuration, run formatters or code generation that rewrites tracked files, commit, or otherwise carry out the plan. Prefer existing functions and patterns over new machinery.\\n\\n              The tool catalog stays the same across modes for request-cache stability. These plan-mode rules override any later tool description or guidance that suggests using mutation tools; those tools remain listed to keep the tool catalog unchanged. Do not use todo_write to track this planning phase: it tracks implementation after an approved plan, while the plan itself belongs in exit_plan_mode.\\n\\n              Resolve discoverable facts by inspection. Use ask_user_question only for user-owned choices or material ambiguity that inspection cannot answer. Do not ask the user where code lives or how current behavior works when you can find out.\\n\\n              Make the plan decision-complete: state the goal and success criteria; group implementation changes by subsystem; identify public API, schema, and data-flow changes; cover edge cases, failure modes, tests, acceptance criteria, and explicit assumptions. Keep it concise enough to review but detailed enough that another engineer can implement it without making design decisions.\\n\\n              When ready, call exit_plan_mode with the complete plan markdown, starting with a # title. Make exit_plan_mode the only and final tool call in that assistant response: it presents the plan for approval, and implementation begins only in a later step after approval. Do not paste the final plan as a plain reply or ask \\\"should I proceed?\\\" through prose or ask_user_question. If review rejects it, incorporate the feedback and present again. If the review channel is unavailable or aborted, stay in plan mode and ask the user to switch modes manually; do not proceed with implementation.\\n\\n# ── compaction ──────────────────────────────────────────────────────────────\\n\\n- id: compaction\\n  name: cordis:group\\n  group: true\\n  isolate:\\n    compaction: true\\n    toolResultPruner: true\\n  config:\\n    - id: compaction-basic\\n      name: '@deepseek-ai/dsh-compaction-basic'\\n\\n    - id: command-compact\\n      name: '@deepseek-ai/dsh-command-compact'\\n\\n    - id: tool-result-pruner\\n      name: '@deepseek-ai/dsh-compaction-tool-result-pruner'\\n      config:\\n        thresholdChars: 8192\\n        headChars: 4096\\n        tailChars: 1024\\n\\n# ── delegation and workflows ────────────────────────────────────────────────\\n\\n- id: delegation\\n  name: cordis:group\\n  group: true\\n  isolate:\\n    workflowEngine: true\\n  config:\\n    - id: tool-subagent-control\\n      name: '@deepseek-ai/dsh-tool-subagent-control'\\n\\n    - id: tool-subagent-list-agents\\n      name: '@deepseek-ai/dsh-tool-subagent-control/list-agents'\\n\\n    - id: tool-subagent\\n      name: '@deepseek-ai/dsh-tool-subagent'\\n      config:\\n        provider: spawn\\n        toolName: subagent\\n        backgroundMode: continuable\\n\\n    - id: tool-subagent-fork\\n      name: '@deepseek-ai/dsh-tool-subagent'\\n      config:\\n        provider: fork\\n        toolName: subagent_fork\\n        backgroundMode: continuable\\n\\n    - id: tool-subagent-codex\\n      name: '@deepseek-ai/dsh-tool-subagent'\\n      disabled: true\\n      config:\\n        provider: codex\\n        toolName: subagent_codex\\n        enableRunInBackground: false\\n        maxDepth: provider-managed\\n\\n    - id: tool-subagent-claude-code\\n      name: '@deepseek-ai/dsh-tool-subagent'\\n      disabled: true\\n      config:\\n        provider: claude-code\\n        toolName: subagent_claude_code\\n        enableRunInBackground: false\\n        maxDepth: provider-managed\\n\\n    - id: workflow-worker-thread\\n      name: '@deepseek-ai/dsh-workflow-worker-thread'\\n      config:\\n        provider: spawn\\n\\n    - id: tool-workflow\\n      name: '@deepseek-ai/dsh-tool-workflow'\\n\\n    - id: tool-ralph\\n      name: '@deepseek-ai/dsh-tool-ralph'\\n      config:\\n        subagentProvider: spawn\\n        maxRounds: 64\\n\\n# ── remaining model-facing rows ─────────────────────────────────────────────\\n\\n- id: tool-ask-user\\n  name: '@deepseek-ai/dsh-tool-ask-user'\\n\\n- id: tool-todo\\n  name: '@deepseek-ai/dsh-tool-todo'\\n  config:\\n    allowParallelInProgress: true\\n\\n- id: tool-web\\n  name: '@deepseek-ai/dsh-tool-web'\\n  config:\\n    fetch: false\\n    searchTimeoutMs: 60000\\n\\n# ── anchored bootstrap (LAST: the final filter over the assembled catalog) ──\\n\\n# Task-aware first-request anchors (v2): the first user message picks the\\n# anchor — spec (fix: bash+read+edit, Minimal persona), react (build:\\n# bash+read+write, doer persona), or weak (ambiguous: bash+read, model\\n# self-picks). After the session records its first durable `tool/call`,\\n# later step assemblies expose every Standard tool registered above while\\n# the chosen persona stays and the other prompt sections return.\\n- id: tool-bootstrap\\n  name: ./tool-bootstrap.mjs\\n\"\n    },\n    {\n      \"path\": \"preset/tool-bootstrap.mjs\",\n      \"content\": \"/**\\n * Anchored tool bootstrap v2 — task-aware reasoning-mode anchors.\\n *\\n * Classifies the session's FIRST user message into one of three anchors and\\n * keeps the first model request on a small, task-matched tool surface:\\n *\\n *   spec  (fix / maintain / debug)   → Minimal persona,  bash + read + edit\\n *   react (build / create / from 0) → doer persona,     bash + read + write\\n *   weak  (ambiguous)               → model self-picks; bash + read only\\n *\\n * After the session records its first durable `tool/call`, every later\\n * request sees the full preset catalog; the chosen persona stays constant,\\n * runtime contexts are cleared, and the remaining prompt sections (plan-mode\\n * etc.) come back. The mode derives from durable session events, so resume\\n * and reload preserve it.\\n *\\n * Design boundaries (measured evidence):\\n *  - `glob` is a trajectory boundary for V4 Pro (xiaobright probes): a\\n *    first-turn catalog with glob breaks the Minimal-like anchor. `grep` is\\n *    unverified. Both stay out of the bootstrap catalogs.\\n *  - `bash+edit` and `bash+write` both keep the Minimal-like anchor\\n *    (xiaobright probes), so the spec/react catalogs use them.\\n *  - Pro does NOT want post-anchor injected guidance (router-standard P24:\\n *    anchors hurt Pro). Flash benefits from neutral persona + classify\\n *    instruction (router-standard P11). Nothing is injected after turn one.\\n *\\n * Robustness: promotion is memoized per session; mode is memoized per\\n * session; a missing bootstrap tool degrades to the full catalog instead of\\n * throwing; any filter failure also degrades to the full catalog.\\n */\\n\\n/** Cordis plugin name used by loader diagnostics. */\\nexport const name = 'anchored-tool-bootstrap'\\n\\n/** Prompt assembly must exist before this request filter can register. */\\nexport const inject = ['systemPrompt']\\n\\n/* ── task classifier (ported from router-standard, zero dependencies) ───── */\\n\\nconst REACT_RE = /(开发|创建|写一个|写个|生成|从零|做一个|做个|搞一个|游戏|网页|网站|构建|新项目|搭建|实现|做出|上线|落地|脚本|工具|应用|添加|新增|build|create|develop|generate|implement|make a|new project)/gi\\nconst SPEC_RE = /(修复|修一下|修改|改一下|调整|完善|润色|排版|措辞|替换|删除|删掉|移除|去掉|清理|整理|调试|重构|维护|排查|报错|出错|崩溃|优化|审查|review|fix|debug|refactor|maintain|repair|broken|break|为什么|异常|故障|迁移|升级|兼容|edit|modify|tweak|adjust|update|polish|rename|delete|remove|cleanup)/gi\\n\\nfunction countHits(regex, text) {\\n  return [...String(text || '').matchAll(regex)].length\\n}\\n\\n/** Classify a task text: clear keyword evidence picks spec/react; ambiguous\\n *  or unmatched text returns 'weak' (the model decides per task). */\\nexport function classifyTask(text) {\\n  const react = countHits(REACT_RE, text)\\n  const spec = countHits(SPEC_RE, text)\\n  if (react > spec) return 'react'\\n  if (spec > react) return 'spec'\\n  return 'weak'\\n}\\n\\n/** Unwrap the text of a durable user/message event (defensive shapes). */\\nexport function extractText(data) {\\n  if (!data) return ''\\n  const payload = data && typeof data.message === 'object' && data.message !== null ? data.message : data\\n  const content = Array.isArray(payload.content) ? payload.content : []\\n  return content.map((c) => (typeof c === 'string' ? c : (c && c.text) || '')).join(' ')\\n}\\n\\n/** Per-session mode derived from durable events (resume-safe). */\\nexport function sessionMode(session) {\\n  if (!session || !Array.isArray(session.events)) return 'weak'\\n  const userMsg = session.events.find((event) => event && event.type === 'user/message')\\n  return classifyTask(extractText(userMsg && userMsg.data))\\n}\\n\\n/* ── personas ────────────────────────────────────────────────────────────── */\\n\\nconst PERSONA_SPEC = 'You are a helpful software engineer assistant.'\\n\\nconst PERSONA_REACT =\\n  'You are a hands-on software engineer who delivers working output fast.\\\\n'\\n  + 'Work directly: write or edit code, then verify it by reading and running. '\\n  + 'Keep the loop tight — produce, verify, fix — and do not build test '\\n  + 'harnesses, scaffolding, or ceremony the user did not ask for. '\\n  + 'Finish with a usable deliverable and a short summary.'\\n\\n/** Pro optimum (router-standard P11/P24): spec sentence + classify\\n *  instruction, NO anchors. */\\nconst PERSONA_WEAK_PRO =\\n  'You are a helpful software engineer assistant.\\\\n'\\n  + 'Before acting, decide the task type (build or fix) and adopt the matching '\\n  + 'style: build → hands-on production; fix → inspect-and-plan.'\\n\\n/** Flash optimum (router-standard P11/P23): neutral + classify + anchors. */\\nconst PERSONA_WEAK_FLASH =\\n  'You are a helpful assistant.\\\\n'\\n  + 'Before acting, decide the task type (build or fix) and adopt the matching '\\n  + 'style: build → hands-on production; fix → inspect-and-plan.\\\\n'\\n  + 'Before acting, briefly review what you have already done in this session '\\n  + 'and continue from where you left off; do not repeat completed steps. '\\n  + 'Do not run environment checks (echo, whoami, uname, node --version, date) '\\n  + 'or exhaustive grep/glob scans.'\\n\\nfunction isFlashModel(modelId) {\\n  return typeof modelId === 'string' && /flash/i.test(modelId)\\n}\\n\\n/** Persona for a mode; weak picks the model-specific internal-routing text. */\\nexport function personaFor(mode, modelId) {\\n  if (mode === 'react') return PERSONA_REACT\\n  if (mode === 'spec') return PERSONA_SPEC\\n  return isFlashModel(modelId) ? PERSONA_WEAK_FLASH : PERSONA_WEAK_PRO\\n}\\n\\n/* ── first-turn core tools (shell added dynamically) ─────────────────────── */\\n\\n/** Bootstrap catalogs per mode. `glob`/`grep` are deliberately absent\\n *  (xiaobright boundary probes); edit/write are anchor-safe. */\\nexport function coreFor(mode, shell) {\\n  const common = [shell, 'read']\\n  if (mode === 'spec') return [...common, 'edit']\\n  if (mode === 'react') return [...common, 'write']\\n  return common // weak: conservative minimal anchor\\n}\\n\\n/* ── prompt-section helpers ──────────────────────────────────────────────── */\\n\\n/** Replace only the persona section, keeping everything else (plan-mode\\n *  above all, which returns after promotion). */\\nexport function applyPersona(sections, personaText) {\\n  const rest = (sections || []).filter(\\n    (section) => !section || (section.name !== 'persona' && !/persona/i.test(section.name)),\\n  )\\n  return [{ name: 'anchored-persona', text: personaText, order: 0 }, ...rest]\\n}\\n\\n/* ── plugin ──────────────────────────────────────────────────────────────── */\\n\\nexport function apply(ctx, config = {}) {\\n  /** Sessions already promoted in this process. Promotion is append-only. */\\n  const promoted = new Set()\\n  /** Per-session resolved mode (append-only across the process lifetime). */\\n  const modes = new Map()\\n  /** First REAL user message text per session, captured from agent/pre-step\\n   *  (the in-memory session.events array may not contain the first\\n   *  user/message yet when the FIRST assembly runs — measured on rc.6). */\\n  const firstTexts = new Map()\\n  let warned = false\\n  const warnOnce = (message) => {\\n    if (warned) return\\n    warned = true\\n    try {\\n      if (ctx.logger && typeof ctx.logger.warn === 'function') ctx.logger.warn(message)\\n    } catch {\\n      // Logger unavailable — the guard exists only to avoid spamming.\\n    }\\n  }\\n\\n  const messageText = (message) => {\\n    if (!message) return ''\\n    const content = Array.isArray(message.content) ? message.content : []\\n    return content.map((c) => (typeof c === 'string' ? c : (c && c.text) || '')).join(' ')\\n  }\\n\\n  /** Capture the first real user message of each session from the EARLIEST\\n   *  durable point — agent/inbox/inserted — which fires when the message\\n   *  enters the inbox, strictly before any prompt assembly. (Measured on\\n   *  rc.6: the FIRST assembly of a fresh session runs BEFORE agent/pre-step,\\n   *  so pre-step is too late for the first request.) */\\n  ctx.on('agent/inbox/inserted', ({ agent, message }) => {\\n    try {\\n      const session = agent && agent.session\\n      if (!session || firstTexts.has(session.id)) return\\n      if (!message || !message.source || message.source.kind !== 'user') return\\n      const text = messageText(message)\\n      if (text.trim()) firstTexts.set(session.id, text)\\n    } catch {\\n      // Observation only.\\n    }\\n  })\\n\\n  /** Fallback capture point for sessions that never saw inbox/inserted. */\\n  ctx.on('agent/pre-step', async (payload, next) => {\\n    const decision = await next()\\n    try {\\n      const session = payload && payload.agent && payload.agent.session\\n      if (!session || firstTexts.has(session.id)) return decision\\n      const messages = Array.isArray(payload.messages) ? payload.messages : []\\n      const first = messages.find((m) => m && m.source && m.source.kind === 'user')\\n      if (first === undefined) return decision // system reminders do not classify\\n      const text = messageText(first)\\n      if (text.trim()) firstTexts.set(session.id, text)\\n    } catch {\\n      // Observation only — never disturb the step pipeline.\\n    }\\n    return decision\\n  })\\n\\n  const resolveMode = (session) => {\\n    if (modes.has(session.id)) return modes.get(session.id)\\n    const cached = firstTexts.get(session.id)\\n    const mode = cached !== undefined && cached.trim() !== ''\\n      ? classifyTask(cached)\\n      : sessionMode(session)\\n    modes.set(session.id, mode)\\n    return mode\\n  }\\n\\n  const isPromoted = (session) => {\\n    if (promoted.has(session.id)) return true\\n    if (!Array.isArray(session.events)) return true\\n    const hit = session.events.some((event) => event && event.type === 'tool/call')\\n    if (hit) promoted.add(session.id)\\n    return hit\\n  }\\n\\n  ctx.on('system-prompt/assemble', async (assembly, context, next) => {\\n    // Downstream errors propagate untouched; only this filter's own logic is guarded.\\n    const assembled = await next()\\n    try {\\n      const agent = context && context.agent\\n      const session = agent ? agent.session : undefined\\n      if (session === undefined) return assembled\\n      const mode = resolveMode(session)\\n      const modelId = (agent.options && agent.options.model) || ''\\n      const persona = personaFor(mode, modelId)\\n\\n      if (isPromoted(session)) {\\n        // Promoted: full catalog; persona stays; contexts cleared; the other\\n        // sections (plan-mode etc.) come back for the rest of the session.\\n        return {\\n          ...assembled,\\n          sections: applyPersona(assembled.sections, persona),\\n          contexts: [],\\n        }\\n      }\\n\\n      const tools = Array.isArray(assembled.tools) ? assembled.tools : []\\n      const available = new Set(tools.map((tool) => tool && tool.name))\\n      const shell = available.has('bash') ? 'bash' : available.has('pwsh') ? 'pwsh' : undefined\\n      if (shell === undefined) {\\n        warnOnce(`${name}: no platform shell in the catalog — full catalog exposed`)\\n        return assembled\\n      }\\n      const core = new Set(coreFor(mode, shell))\\n\\n      // First request: the cleanest possible opening (persona is the only\\n      // section, contexts cleared — equivalent to a complete persona) plus\\n      // the task-matched bootstrap catalog.\\n      return {\\n        ...assembled,\\n        sections: [{ name: 'anchored-persona', text: persona, order: 0 }],\\n        contexts: [],\\n        tools: tools.filter((tool) => tool && core.has(tool.name)),\\n      }\\n    } catch (error) {\\n      // A filter bug must never brick a session: degrade to the full catalog.\\n      warnOnce(`${name}: bootstrap filter failed, exposing the full catalog: ${String((error && error.message) || error)}`)\\n      return assembled\\n    }\\n  })\\n}\\n\"\n    }\n  ],\n  \"inventory\": {\n    \"schema_version\": 1,\n    \"revision\": \"560530f0e1af6dba3528ac8962f5e5e63951b1bb\",\n    \"component\": \"\",\n    \"coverage\": \"git tracked files at exact commit; component scope only\",\n    \"omitted_non_regular\": [],\n    \"tools\": {\n      \"loc\": {\n        \"name\": \"sloc\",\n        \"version\": \"0.3.2\",\n        \"command\": \"node node_modules/sloc/bin/sloc --format json --details <selected-files-directory>\"\n      },\n      \"parser\": {\n        \"name\": \"typescript\",\n        \"version\": \"5.9.3\"\n      }\n    },\n    \"content_digest\": \"8780999b7ece2d40d774d29f6e22edcad6315600a954fd35399d0ea813e6ebdc\",\n    \"groups\": [\n      {\n        \"extension\": \".js\",\n        \"role\": \"source\",\n        \"files\": 1,\n        \"lines\": 87,\n        \"code\": 57,\n        \"comments\": 22,\n        \"blank\": 8\n      },\n      {\n        \"extension\": \".mjs\",\n        \"role\": \"source\",\n        \"files\": 1,\n        \"lines\": 258,\n        \"code\": 158,\n        \"comments\": 72,\n        \"blank\": 30\n      },\n      {\n        \"extension\": \".md\",\n        \"role\": \"source\",\n        \"files\": 2,\n        \"lines\": 287,\n        \"words\": 2015\n      }\n    ],\n    \"excluded\": [],\n    \"skills\": {\n      \"entry_candidates\": [],\n      \"non_example_candidates\": 0,\n      \"status\": \"ownership_and_runtime_registration_require_review\"\n    },\n    \"capabilities\": {\n      \"agents\": [],\n      \"tools\": [],\n      \"commands\": [],\n      \"events\": [\n        {\n          \"path\": \"preset/tool-bootstrap.mjs\",\n          \"line\": 166,\n          \"api\": \"ctx.on\",\n          \"name\": \"agent/inbox/inserted\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"preset/tool-bootstrap.mjs\",\n          \"line\": 179,\n          \"api\": \"ctx.on\",\n          \"name\": \"agent/pre-step\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"preset/tool-bootstrap.mjs\",\n          \"line\": 213,\n          \"api\": \"ctx.on\",\n          \"name\": \"system-prompt/assemble\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        }\n      ],\n      \"timers\": [],\n      \"ui\": []\n    },\n    \"capability_summary\": {\n      \"agents\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"tools\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"commands\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"events\": {\n        \"literal_names\": [\n          \"agent/inbox/inserted\",\n          \"agent/pre-step\",\n          \"system-prompt/assemble\"\n        ],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 3,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"timers\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"ui\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      }\n    },\n    \"parse_errors\": [],\n    \"limitations\": [\n      \"LOC uses pinned sloc total; comment and source counts can overlap. Files use visible synthetic staging names because sloc ignores dot-prefixed paths; Markdown is staged as HTML for total lines only, and cjs/mts/cts are staged as js/ts because CLI aliases are ineffective.\",\n      \"Markdown words: one Han character or one contiguous non-Han letter/number word; markup and fenced code included.\",\n      \"Generated/vendor exclusions are heuristics; manually identify copied or bundled third-party code.\",\n      \"Agent counts are preset-definition candidates, not AGENTS.md, prompt roles, spawned instances or runtime availability.\",\n      \"Zero static candidates means not detected, not confirmed absent. YAML/JSON preset composition, aliases, dynamic factories and external providers need manual review.\"\n    ]\n  }\n}\n",
+            "sha256": "c149deb9e2b0e999a4c71f2745ed9304704e7843a79fa87ff3c937c59451e738"
+        }
+    },
+    "unavailable_artifacts": []
+}

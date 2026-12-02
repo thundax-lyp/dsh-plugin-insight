@@ -1,18 +1,18 @@
 # StudyMate
 
-[返回分类](../../views/categories/RESEARCH-KNOWLEDGE.md) · [返回首页](../../../README.md)
+[返回分类](../../views/categories/PERSONAL-PRODUCTIVITY.md) · [返回首页](../../../README.md)
 
-源码版本：[e268d37](https://github.com/Miaotofu01/Study-Mate/tree/e268d37db2aba0b0c49f040907df3fcf6edf9a74)
+源码版本：[1e4436c](https://github.com/Miaotofu01/Study-Mate/tree/1e4436c769f565297b0214e48d51d6b3b38a979f)
 
 <!-- BEGIN META -->
-[![GitHub ★ 1,435](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=1%2C435&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Miaotofu01/Study-Mate) [![npm 30d 7,970](https://img.shields.io/static/v1?label=npm+30d&message=7%2C970&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@yunmiao/studymate) [![最新发布 2026-11-06](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-06&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@yunmiao/studymate)
+[![GitHub ★ 1,588](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=1%2C588&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Miaotofu01/Study-Mate) [![npm 30d 7,451](https://img.shields.io/static/v1?label=npm+30d&message=7%2C451&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@yunmiao/studymate) [![最新发布 2026-11-25](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-25&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@yunmiao/studymate)
 <!-- END META -->
 
-> **功能**：为自学任务提供学习预设、课件与练习、答疑和独立学习工作区。
+> **功能**：结合课程生成、答疑和 DSH 网页学习笔记，支持保留草稿。
 
-> **亮点**：[Q01](#research-q01) 把学习资料和工具绑定到 DSH 预设，按宿主解析能力适配旧子路径。[Q02](#research-q02) 学习工具对实际写入回调做域校验。
+> **亮点**：[Q01](#research-q01) 在同一学习入口整理资源、笔记及课程
 
-> **主要限制**：[Q02](#research-q02) 域守卫和无 shell 不能隔离不可信程序；[Q03](#research-q03) 课件及实验回执不能代替掌握度。
+> **主要限制**：[Q02](#research-q02) 笔记冲突和课件掌握均需验收，实验另有运行边界
 
 **本文目录**
 
@@ -26,9 +26,9 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 新旧宿主如何加载课程与答疑？](#detail-section-11)
-  - [Q02 · 域 guard 和实验执行分别保护什么？](#detail-section-12)
-  - [Q03 · 课程产物怎样转换成可核的学习结果？](#detail-section-13)
+  - [Q01 · 课程与笔记如何在 DSH 会话连起来？](#detail-section-11)
+  - [Q02 · 笔记保存、学习域和实验执行各自保护什么？](#detail-section-12)
+  - [Q03 · 怎样验收学习而且能带走成果？](#detail-section-13)
 
 <a id="detail-section-1"></a>
 
@@ -38,9 +38,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：数学或计算机自学者需要把课件、练习与答疑持续组织在同一学习计划。
+> **用途**：[Q01](#research-q01) 自学一课并保留笔记和答疑过程
 
-人工在教材、笔记、练习和自由聊天之间维护学习进度。
+手工生成笔记并在独立会话答疑
 
 <a id="detail-section-3"></a>
 
@@ -50,62 +50,58 @@
 
 | 能力 | 主要用途 | 使用条件与边界 |
 | --- | --- | --- |
-| 预设 | 组织学习与答疑 | 依赖匹配宿主 |
-| 学习工具 | 维护课件与练习 | 只在声明域内 |
-| 实验 | 记录受控进程结果 | 需要可信代码与独立权限 |
+| 界面 | 课程笔记和保存状态 | 固定源码，跨宿主可用和学习成效均未知 |
+| 模型工具 | 课程与答疑 | 固定源码，跨宿主可用和学习成效均未知 |
 
 #### 启动与依赖
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
 | --- | --- | --- | --- |
-| 兼容 DSH 与 Node | 宿主需要 | 预设与工具 | 停止原生使用 |
-| 可信学习工作区 | 需要 | 保存课件和进度 | 备份并人工维护 |
-| 已审阅实验及独立隔离 | 实验需要 | 控制进程副作用 | 不执行 |
+| 兼容 DSH Host 与网页 | 是 | 学习预设及宿主持久 | 手工整理课程和笔记 |
+| 受控课程工作区 | 实验时 | 运行自选课程程序 | 只学习与记录，不运行实验 |
 
-| 步骤 | 谁操作 | 操作与结果 | 失败处理 |
-| --- | --- | --- | --- |
-| 准备 | 学习者 | 备份并选一课 | 回教材 |
-| 核查 | 学习者 | 比对预设及课件原文 | 停自动推进 |
-| 验收 | 学习者 | 独立完成新题 | 继续人工计划 |
+#### 启动步骤
+
+| 步骤 | 执行者与动作 | 成功判据或失败处理 |
+| --- | --- | --- |
+| 观察 | 选一节公开课程比较人工整理和笔记整理 | 与旧路径结果一致 |
+| 退出 | 比较同样课程的人工作业与未见题结果 | 原流程可继续 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
 | --- | --- | --- | --- |
-| 首次 | 宿主和存储 | 配置独立目录 | 兼容未知 |
-| 持续 | 模型和可选实验 | 核课件及作答 | 单位合格课时未测 |
-| 恢复 | 工作区副本 | 检查版本和进程 | 不运行未知脚本 |
-| 退出 | 保留学习材料 | 备份后停用 | 回教材 |
+| 试用 | 一课和一次延迟复测 | 环境核对和对照 | 实际投入未测 |
+| 退出 | 导出并核对笔记草稿，回人工计划 | 恢复及核对 | 实际耗时未测 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
 | --- | --- | --- |
-| 课程组织 | 预设、持久文件 | 实际掌握 |
-| 写入范围 | 域和路径模式 | 宿主全面隔离 |
-| 实验 | 命令参数及回执 | 不可信代码安全 |
+| 实际增量 | 在同一学习入口整理资源、笔记及课程 | 任务收益及频率 |
+| 退出 | 源码路径可查 | 实测恢复成本 |
 
-> **思考**：[Q02](#research-q02) 域守卫和无 shell 不能隔离不可信程序；[Q03](#research-q03) 课件及实验回执不能代替掌握度。
+> **思考**：[Q02](#research-q02) 笔记冲突和课件掌握均需验收，实验另有运行边界
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q01](#research-q01) 把学习资料和工具绑定到 DSH 预设，按宿主解析能力适配旧子路径。[Q02](#research-q02) 学习工具对实际写入回调做域校验。
+> **亮点**：[Q01](#research-q01) 在同一学习入口整理资源、笔记及课程
 
-[Q01](#research-q01) 用可解析性适配旧子路径，[Q02](#research-q02) 按域 guard 不等于系统隔离。
+Host 注册学习入口，网页笔记借版本化持久适配保存
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-[Q02](#research-q02) 域守卫和无 shell 不能隔离不可信程序；[Q03](#research-q03) 课件及实验回执不能代替掌握度。
+[Q02](#research-q02) 笔记冲突和课件掌握均需验收，实验另有运行边界
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-[Q03](#research-q03) 限独立工作区试一课，核教材和迁移题，发现错误立即停自动推进。
+[Q03](#research-q03) 比较同样课程的人工作业与未见题结果
 
 <a id="detail-section-7"></a>
 
@@ -113,18 +109,18 @@
 
 **核查状态**：已检查源码。
 
-源码确认预设和域守卫及进程入口，真实两代兼容、实验隔离和学习收益待核。
+固定源码核查，真实宿主及用户任务未验。
 
-- 已检查：作者 README、包清单、源码路径 README.md、bin/dsh-plugin.ts、lib/host/access.ts、lib/lab/runner.ts、preset/learning/agent.cordis.yml 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 bin/dsh-plugin.ts、client/notes/App.jsx、client/notes/host/bridge.jsx、lib/host/access.ts、lib/lab/runner.ts、package.json 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：核预设加载、域读写及实验进程入口；未穷尽阅读端、全部格式器和真实兼容性，未运行目标。
-- 下一步：分别用两代宿主检查学习卡与实际工具，随后只用受控教材和小课做迁移题对照。
+- 边界：固定根插件的正常授权使用。
+- 下一步：仅固定源码静读。
 
 **分析版本**
 
 - **仓库**：[Miaotofu01/Study-Mate](https://github.com/Miaotofu01/Study-Mate)
-- **版本号**：2.0.4（[固定提交 e268d37](https://github.com/Miaotofu01/Study-Mate/tree/e268d37db2aba0b0c49f040907df3fcf6edf9a74)）
-- **版本日期**：2026-11-06（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：2.1.0（[固定提交 1e4436c](https://github.com/Miaotofu01/Study-Mate/tree/1e4436c769f565297b0214e48d51d6b3b38a979f)）
+- **版本日期**：2026-11-30（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -132,9 +128,9 @@
 
 <a id="innovation"></a>
 
-[Q03](#research-q03) 对照现有流程试延迟复测和未见迁移题，判断是否应推进课程。
+[Q03](#research-q03) 同等时长下，原位整理降低切换，有益于未见题成绩
 
-分别用两代宿主检查学习卡与实际工具，随后只用受控教材和小课做迁移题对照。
+仅固定源码静读。
 
 <a id="detail-section-9"></a>
 
@@ -147,176 +143,220 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 69 | 13930 | — | — | 275349 |
-| .mjs | source | 20 | 3606 | 2653 | 738 | — |
-| .ts | source | 79 | 21927 | 15142 | 5094 | — |
-| .js | source | 1 | 5365 | 3649 | 1393 | — |
-| .mjs | test | 95 | 33030 | 25779 | 4790 | — |
-| .js | example | 2 | 529 | 371 | 124 | — |
-| .mjs | example | 13 | 1952 | 1393 | 437 | — |
-| .md | test | 1 | 220 | — | — | 9792 |
+| .md | source | 80 | 17081 | — | — | 344624 |
+| .mjs | source | 24 | 4098 | 2981 | 886 | — |
+| .ts | source | 88 | 26832 | 18560 | 6276 | — |
+| .jsx | source | 20 | 4992 | 4394 | 355 | — |
+| .js | source | 20 | 13705 | 10343 | 2579 | — |
+| .mjs | test | 145 | 57543 | 46529 | 6871 | — |
+| .js | example | 2 | 586 | 414 | 135 | — |
+| .mjs | example | 16 | 2479 | 1816 | 511 | — |
+| .md | test | 1 | 279 | — | — | 13391 |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 28](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=28&color=737b86&logo=github)](https://github.com/Miaotofu01/Study-Mate/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 61](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=61&color=737b86&logo=github)](https://github.com/Miaotofu01/Study-Mate/issues?q=is%3Aissue+created%3A2026-10-14T07%3A23%3A12.079Z..2026-11-13T07%3A23%3A12.079Z) [![近30天关闭 41](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=41&color=737b86&logo=github)](https://github.com/Miaotofu01/Study-Mate/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-10-14T07%3A23%3A12.079Z..2026-11-13T07%3A23%3A12.079Z)
+[![近30天新建 47](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=47&color=737b86&logo=github)](https://github.com/Miaotofu01/Study-Mate/issues?q=is%3Aissue+created%3A2026-11-02T06%3A20%3A43.774Z..2026-12-02T06%3A20%3A43.774Z) [![近30天关闭 61](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=61&color=737b86&logo=github)](https://github.com/Miaotofu01/Study-Mate/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-02T06%3A20%3A43.774Z..2026-12-02T06%3A20%3A43.774Z)
 
+暂未获取：Issue 未关闭。
 
-
-统计日期：2026-11-13。
+统计日期：2026-12-02。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：学习预设如何在两代宿主加载并持久化学习数据，什么结果才能支持继续使用？
+**插件研究总目标**：对照上一成功稿 e268d37db2aba0b0c49f040907df3fcf6edf9a74 及当前 1e4436c769f565297b0214e48d51d6b3b38a979f。旧三题分别覆盖课程/答疑预设、域守卫与运行器、学习者掌握验证。Git 新增网页笔记及其持久客户端，修改 Host 入口和发布清单。Q01 接回原学习流程和新笔记，Q02 查彼此不同边界，Q03 延续未见题复测及退出。
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 新旧宿主如何加载课程与答疑？
+### Q01 · 课程与笔记如何在 DSH 会话连起来？
 
-**研究主题**：场景与需求、功能与机制、贡献与相对优势、依赖、兼容与流程
+**研究主题**：场景与需求、贡献与相对优势、功能与机制
 
 #### 完整回答
 
-自学者可以将生成课件与答疑分到不同预设，课件和进度继续留在配置的学习工作区。Host 从 profile 服务生成并各自注册学习和答疑预设，失败则警告；host 级任务另挂，具体学习工具只在学习预设。固定学习 YAML 保留 list-agents 子路径行，disabled 表达式从当前加载基址解析，失败则停用该行。这样可兼容仍需独立路径的宿主，也避免主包合并工具后因无效子路径让整个预设失败。可解析只是入口前提，不能保证实际工具组合兼容。
+插件继续提供学习与答疑入口，新版增加宿主网页笔记面板。面板可读取笔记库，资源和布局由宿主持久适配接收，写入随版本。相对把课件和会话手工抄进独立笔记，它缩短引用和整理路径；真实复杂会话是否更快仍待比较。
 
 #### 证据与依据
 
-**依据 1 · 作者声明**：[README.md:61-63](https://github.com/Miaotofu01/Study-Mate/blob/e268d37db2aba0b0c49f040907df3fcf6edf9a74/README.md#L61-L63)
+**依据 1 · 源码核查**：[bin/dsh-plugin.ts:1-32](https://github.com/Miaotofu01/Study-Mate/blob/1e4436c769f565297b0214e48d51d6b3b38a979f/bin/dsh-plugin.ts#L1-L32)
 
-作者说明学习模式与学习文件。
-
-```text
-- **第一次学习**：新建会话时选「学习模式」，说一句「我想学 [某个科目]」。学习数据直接写进配置好的学习工作区（暂存模式已删，没有"收尾问落点再搬一次"这一步）。
-- **还没想好学什么**：在学习对话里说「我不知道学什么，帮我选方向」，可选探索后再决定是否开课；已有明确科目或恢复学习直接走原流程。
-- **学习工作区默认在 `~/StudyMate`，所有课件与记忆均存放在工作区**；已有配置会沿用。
-```
-
-**依据 2 · 源码核查**：[bin/dsh-plugin.ts:72-110](https://github.com/Miaotofu01/Study-Mate/blob/e268d37db2aba0b0c49f040907df3fcf6edf9a74/bin/dsh-plugin.ts#L72-L110)
-
-实际预设注册、异常和作用域。
+正式 Host 入口引入学习预设与网页路由
 
 <details>
-<summary>查看原文（39行）</summary>
+<summary>查看原文（32行）</summary>
 
 ```text
-export async function apply(ctx: PluginContext): Promise<void> {
-  const profile = ctx.get?.('profileContext');
-  if (!profile || !ctx.agentPresets?.register) {
-    console.warn('StudyMate：当前 DSH 不支持原生插件接口（需要 0.1.7-alpha.1+）；已跳过原生加载。旧版请使用 npx -y @yunmiao/studymate@latest install。');
-  } else {
-    try {
-      // installPayload 在 bin/studymate.mjs（本次不迁）：TS 从 JS 里推断出「四个必填参数」，
-      // 而 native 启动本来就只传这三个（其余由它自己探测/默认）。断言只影响类型，运行期一字未改。
-      const { registration } = installPayload({
-        native: true, profile: profile.name, dshHome: profile.home,
-      } as Parameters<typeof installPayload>[0]);
-      // `!`：ctx.effect 缺失时的 TypeError 由下面的 catch 兜住（与迁移前同一条路径）
-      await ctx.effect!(() => ctx.agentPresets!.register(registration.config));
-      // 「答疑模式」是第二条预设，自己的 effect、自己的 disposer。`installPayload` 一次产出
-      // 两条（学习 + 答疑），这里各注册各的——缺了它（老包）只少一条预设，学习的照常。
-      if (registration.qaConfig !== undefined) {
-        await ctx.effect!(() => ctx.agentPresets!.register(registration.qaConfig));
-      }
-    } catch (error) {
-      // Startup may report a problem, but must not migrate profile ownership.
-      console.warn(`StudyMate：已跳过原生加载。${error instanceof Error ? error.message : String(error)}`);
-    }
-  }
+// StudyMate 的 DSH 插件入口（Host 半）。
+//
+// 四件事：
+//   1. 注册两条预设：「学习模式」（原有行为，一字不变）与「答疑模式」（#104，阅读端的就地
+//      答疑，只带一个只读的取课件工具）；
+//   2. 挂**宿主层**（#138）：导出的任务类型、任务域那条阅读端路由、实验域的任务类型与台账、
+//      文件监听（`registerStudyMateHost`，见 lib/tools/index.ts）；
+//   3. 给阅读端（Client 半 lib/client.js）供学习工作区数据：
+//      GET  /api/studymate/library   —— 整份快照，走宿主的 /api 认证通道，与其他插件取业务数据同一条路；
+//      GET  /api/studymate/asset     —— 课件配图（二进制）；
+//      GET/POST /api/studymate/reference —— 学生自加的参考资料：读取与写入（ADR-0010）。
+//
+// **原生工具不在这里**（#138）：九个学习工具 + 五个 `studymate_task_*` + 一个 `studymate_lab_run`
+// 由「学习模式」预设那条插件行（`@yunmiao/studymate/learning-preset`）注册进**预设作用域**，
+// 别的预设（含宿主内置的 standard）看不见它们。
+//
+// 三处刻意的写法，别顺手改回去：
+//   · `lib/` 下的模块用**动态 import**，且在注入回调里才加载。这个文件会被
+//     scripts/tests/test_bundle.mjs 单独拷进一个临时目录跑（那里没有 lib/），
+//     顶层静态 import 会让「安装器边界失败」那条用例在解析期就崩掉。
+//   · 路由与工具都不写成顶层 `inject: ['connection'|'tools']`。那样在没装那个服务的组合
+//     （headless / tui，或更老的宿主）里整个插件都不会 apply，连预设都注册不上；
+//     用 ctx.inject 只在服务就绪时挂上，缺了就不挂。ctx.inject 不存在时也不该炸。
+//   · 注册**只**走 lib/tools/index.ts 那两个入口（宿主层 `registerStudyMateHost`、
+//     agent 层 `registerStudyMateTools`）。#69/#70/#73/#74 往那个清单里各加一行，
+//     不在这个文件里写具体工具。
+import z from '@deepseek-ai/schemastery';
 
-  // ── 宿主层（#138）──────────────────────────────────────────────────────
-  // 导出的任务类型、任务域那条阅读端路由与销毁回执、实验域的任务类型与台账收尾、文件监听
-  // ——这些是进程级的东西，注册在**插件所在的 profile 根**上。具体注册什么在
-  // `lib/tools/index.ts` 的 `registerStudyMateHost` 里，这个文件不认识任何工具。
-  //
-  // **原生工具不在这里**：九个学习工具 + 五个 `studymate_task_*` + 一个 `studymate_lab_run`
-  // 由「学习模式」预设那条插件行（`@yunmiao/studymate/learning-preset`）注册进**预设作用域**
-  // ——落在 profile 根会让同一个 profile 里每个预设的会话都看见它们（#87 那条已知偏离）。
-  //
-  // 模块在这里 await 加载（不是丢一个浮动 Promise）：apply 返回时这些已经挂好；这个文件也可能
-  // 被单独拷出去跑（那时 ctx 没有 inject），所以加载放在 inject 判断之后。
-  if (typeof ctx.inject !== 'function') return;
-  try {
-    const { registerStudyMateHost } = await import('../lib/tools/index.ts');
-    registerStudyMateHost(ctx as unknown as Parameters<typeof registerStudyMateHost>[0]);
+import { installPayload } from './studymate.mjs';
+
+/* ── 原生配置（插件页「配置」那一页）────────────────────────────────────
+   `workspace` 走**原生 config**：安装器写进 `studymate-config.yaml` 的那份仍是默认值，
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[preset/learning/agent.cordis.yml:194-214](https://github.com/Miaotofu01/Study-Mate/blob/e268d37db2aba0b0c49f040907df3fcf6edf9a74/preset/learning/agent.cordis.yml#L194-L214)
+**依据 2 · 源码核查**：[client/notes/host/bridge.jsx:346-355](https://github.com/Miaotofu01/Study-Mate/blob/1e4436c769f565297b0214e48d51d6b3b38a979f/client/notes/host/bridge.jsx#L346-L355)
 
-主包和子路径按当前解析能力装配。
+资源和布局写入各带版本
 
 <details>
-<summary>查看原文（21行）</summary>
+<summary>查看原文（10行）</summary>
 
 ```text
-- id: delegation
-  name: cordis:group
-  group: true
-  isolate:
-    workflowEngine: true
-  config:
-    - id: tool-subagent-control
-      name: '@deepseek-ai/dsh-tool-subagent-control'
+    async loadStore(options = {}) { return request(null, options) },
+    async upgradeStore() { return request({ operation: 'upgrade' }) },
+    async saveResource(resource, expectedVersion) {
+      const result = await request({ operation: 'resource', resource, expectedVersion: expectedVersion ?? null })
+      return { resource: result.resource, version: result.version }
+    },
+    async saveLayout(layout, expectedVersion) {
+      const result = await request({ operation: 'layout', layout, expectedVersion: expectedVersion ?? null })
+      return { layout: result.layout, version: result.version }
+    },
+```
 
-    # 0.2.2 把 `list_agents` 并进了主包（上面那行自己注册），`./list-agents` 子路径不再导出；
-    # 0.2.1 及以前反过来只认这条子路径行（#248 直接删掉了它，旧宿主会因此少一个工具）。
-    # 所以**留着行、按能否解析决定停用**：宿主把「有一行起不来」判成整条预设 broken——
-    # 0.2.2 上硬挂这条，学习模式整张卡片都显示加载失败。
-    # 判据与加载器同一套（`createRequire(baseUrl)`），解析不到才停用；0.2.1 上照常启用。
-    - id: tool-subagent-list-agents
-      name: '@deepseek-ai/dsh-tool-subagent-control/list-agents'
-      disabled: !!js >-
-        (() => { try {
-          return !process.getBuiltinModule('node:module')
-            .createRequire(ctx.baseUrl).resolve('@deepseek-ai/dsh-tool-subagent-control/list-agents');
-        } catch { return true; } })()
+</details>
+
+**依据 3 · 源码核查**：[client/notes/App.jsx:750-766](https://github.com/Miaotofu01/Study-Mate/blob/1e4436c769f565297b0214e48d51d6b3b38a979f/client/notes/App.jsx#L750-L766)
+
+持久加载与冲突状态
+
+<details>
+<summary>查看原文（17行）</summary>
+
+```text
+  const openAssociation = () => manageAssociation(current.id);
+  const ctx = { resources, openDocument, editingNode, setEditingNode, editingEdge, setEditingEdge, checkpoint, updateNodeText, commitEdgeLabel, toggleCardCollapsed, navigateCourse: onNavigateCourse, courseLibrary };
+  const documentBody = current?.courseRef ? <CourseReference key={current.id} resource={current} library={courseLibrary} renderCourse={renderCourse} onNavigate={onNavigateCourse} canEdit={notesPersistence.canEdit} onChange={patch => updateResource(current.id, patch)} /> : currentMarkdown ? <NoteEditor key={current.id} resource={current} theme={theme} mode={documentMode} exportTarget={documentActions} onChange={markdown => updateResource(current.id, { markdown })} readOnly={referenceReadOnly || !notesPersistence.canEdit || !active} /> : isUnsupportedNote(current) ? <p className="unsupported-note" role="status">{nt('unsupported_note')}</p> : <div className="document-preview-pane">{current && ['image', 'svg', 'html'].includes(current.type) ? <div className="document-content"><MediaRenderer resource={current} className="media-preview document-media" /></div>
+    : <div className="document-content"><h1>{current?.title}</h1><p>{current?.summary}</p>{current?.type === 'link' && <a href={current.url} target="_blank" rel="noopener noreferrer">{nt('open_web')}</a>}</div>}</div>;
+
+  return <BoardContext.Provider value={ctx}><div ref={root} className={"app-shell v2 v3 v4 v5" + (hostTheme ? " is-hosted" : "")} data-theme={theme} data-resizing={resizing} style={{ '--v2-left-width': leftWidth + 'px', '--v2-right-width': rightWidth + 'px', '--v5-keep-left': leftWidth + 'px', '--v5-keep-right': rightWidth + 'px' }}>
+    {notesPersistence.isNative && notesPersistence.loadState === 'loading' && <div className="persistence-gate" role="status"><p>{nt('loading_data')}</p></div>}
+    {notesPersistence.isNative && notesPersistence.loadState === 'error' && <div className="persistence-gate persistence-gate--error" role="alert"><p>{nt('load_data_error')}</p><p>{notesPersistence.loadError?.message}</p><button className="button ghost" onClick={() => notesPersistence.reloadStore({ confirmDiscard: true })}>{nt('reload')}</button><button className="button ghost" onClick={() => notesPersistence.reloadStore({ confirmDiscard: true, skipCorrupt: true })}>{nt('load_rest')}</button></div>}
+    {notesPersistence.isNative && notesPersistence.loadState === 'upgrade' && <div className="persistence-gate"><NotesStatus state={notesPersistence} dispatch={(name, ...args) => commands[name]?.(...args)} /></div>}
+    {notesPersistence.isNative && notesPersistence.corrupt.length > 0 && <div className="persistence-corrupt-list" role="status">{notesPersistence.corrupt.map(entry => <div className="persistence-corrupt" key={entry.id}>{corruptMessage(entry, courseLibrary, folders, scene)}</div>)}</div>}
+    {notesPersistence.isNative && notesPersistence.conflictKeys.length > 0 && <div className="persistence-conflict" role="alert"><p>{nt('conflict_data')}</p><button className="button ghost" onClick={() => { if (window.confirm(nt('retry_confirm'))) notesPersistence.conflictKeys.forEach(key => notesPersistence.resolveConflict(key, { discard: false })); }}>{nt('keep_retry')}</button></div>}
+    <header className="topbar">
+      <button className="icon-button topbar-panel-toggle topbar-panel-toggle--left" type="button" aria-label={nt(leftOpen ? 'close_files' : 'open_files')} title={nt(leftOpen ? 'close_files' : 'open_files')} aria-expanded={leftOpen} aria-controls="left-panel" onClick={() => setLeftOpen((value) => !value)}>{leftOpen ? <PanelLeftClose size={17} /> : <PanelLeftOpen size={17} />}</button>
+      <div className="view-switch" aria-label={nt('main_view')}><button className={view === 'canvas' ? 'is-active' : ''} aria-pressed={view === 'canvas'} onClick={() => { setView('canvas'); setEditingNode(null); }}><LayoutDashboard size={13} />{nt('canvas')}</button><button className={view === 'document' ? 'is-active' : ''} aria-pressed={view === 'document'} onClick={() => openDocument(current?.id)}><FileText size={13} />{nt('document')}</button></div>
+      <span className="topbar-spacer" />{notesPersistence.isNative && <div className="persistence-actions">
+        {Object.values(notesPersistence.saveStatus).some(state => state.state === SaveState.ERROR) && <button className="button ghost" onClick={notesPersistence.retryAll}>{nt('retry_save')}</button>}
+        {/* 草稿恢复按钮只在真实失败态出现（ERROR/CONFLICT 稳定存在直到解决）；
 ```
 
 </details>
 
 #### 缺口
 
-- 未在两代宿主真实加载预设
-  **影响**：不能确认工具无遗漏或重复
-  **进一步探讨**：用相同工作区核卡片状态及实际工具列表
+- 目标宿主版本中的加载、预设与笔记协作
+  **影响**：决定能否作为日常学习入口
+  **进一步探讨**：选一节公开课程比较人工整理和笔记整理
 
 <a id="research-q02"></a>
 
 <a id="detail-section-12"></a>
 
-### Q02 · 域 guard 和实验执行分别保护什么？
+### Q02 · 笔记保存、学习域和实验执行各自保护什么？
 
-**研究主题**：工程质量与复用、缺陷与关键质疑
+**研究主题**：工程质量与复用、依赖、兼容与流程、缺陷与关键质疑
 
 #### 完整回答
 
-学习工具调用 access.write 时，若域或字段模式不匹配即抛，只有通过才执行写入回调；read 也检查声明域。这能防止正常接线的工具跨域。实验 runner 是另一边界，用配置的 cwd、env 和 argv 直接 spawn，shell:false，可限时、取消并发终止信号；它并未用操作系统机制禁止被运行程序自行读写其他可访问路径。课程和代码可信性仍由学习者核对。
+应用对持久加载失败和冲突给独立状态。学习工具域守卫在回调前检查允许域及字段；这只约束经过该接线的操作。实验由运行器以无 shell 子进程执行，具有时限，程序的系统文件访问仍需要外部环境约束。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[lib/host/access.ts:151-193](https://github.com/Miaotofu01/Study-Mate/blob/e268d37db2aba0b0c49f040907df3fcf6edf9a74/lib/host/access.ts#L151-L193)
+**依据 1 · 源码核查**：[client/notes/host/bridge.jsx:346-355](https://github.com/Miaotofu01/Study-Mate/blob/1e4436c769f565297b0214e48d51d6b3b38a979f/client/notes/host/bridge.jsx#L346-L355)
 
-读和写回调实际按域、模式校验。
+资源和布局写入各带版本
 
 <details>
-<summary>查看原文（43行）</summary>
+<summary>查看原文（10行）</summary>
 
 ```text
-export function createAccess(
-  options: { tool: string; declaration: Declaration },
-  load: DomainLoader,
-): DomainAccess {
-  const { tool, declaration } = options;
-  const reads = declaration.reads ?? [];
-  const writes = declaration.writes ?? {};
-  return {
-    reads,
+    async loadStore(options = {}) { return request(null, options) },
+    async upgradeStore() { return request({ operation: 'upgrade' }) },
+    async saveResource(resource, expectedVersion) {
+      const result = await request({ operation: 'resource', resource, expectedVersion: expectedVersion ?? null })
+      return { resource: result.resource, version: result.version }
+    },
+    async saveLayout(layout, expectedVersion) {
+      const result = await request({ operation: 'layout', layout, expectedVersion: expectedVersion ?? null })
+      return { layout: result.layout, version: result.version }
+    },
+```
+
+</details>
+
+**依据 2 · 源码核查**：[client/notes/App.jsx:750-766](https://github.com/Miaotofu01/Study-Mate/blob/1e4436c769f565297b0214e48d51d6b3b38a979f/client/notes/App.jsx#L750-L766)
+
+持久加载与冲突状态
+
+<details>
+<summary>查看原文（17行）</summary>
+
+```text
+  const openAssociation = () => manageAssociation(current.id);
+  const ctx = { resources, openDocument, editingNode, setEditingNode, editingEdge, setEditingEdge, checkpoint, updateNodeText, commitEdgeLabel, toggleCardCollapsed, navigateCourse: onNavigateCourse, courseLibrary };
+  const documentBody = current?.courseRef ? <CourseReference key={current.id} resource={current} library={courseLibrary} renderCourse={renderCourse} onNavigate={onNavigateCourse} canEdit={notesPersistence.canEdit} onChange={patch => updateResource(current.id, patch)} /> : currentMarkdown ? <NoteEditor key={current.id} resource={current} theme={theme} mode={documentMode} exportTarget={documentActions} onChange={markdown => updateResource(current.id, { markdown })} readOnly={referenceReadOnly || !notesPersistence.canEdit || !active} /> : isUnsupportedNote(current) ? <p className="unsupported-note" role="status">{nt('unsupported_note')}</p> : <div className="document-preview-pane">{current && ['image', 'svg', 'html'].includes(current.type) ? <div className="document-content"><MediaRenderer resource={current} className="media-preview document-media" /></div>
+    : <div className="document-content"><h1>{current?.title}</h1><p>{current?.summary}</p>{current?.type === 'link' && <a href={current.url} target="_blank" rel="noopener noreferrer">{nt('open_web')}</a>}</div>}</div>;
+
+  return <BoardContext.Provider value={ctx}><div ref={root} className={"app-shell v2 v3 v4 v5" + (hostTheme ? " is-hosted" : "")} data-theme={theme} data-resizing={resizing} style={{ '--v2-left-width': leftWidth + 'px', '--v2-right-width': rightWidth + 'px', '--v5-keep-left': leftWidth + 'px', '--v5-keep-right': rightWidth + 'px' }}>
+    {notesPersistence.isNative && notesPersistence.loadState === 'loading' && <div className="persistence-gate" role="status"><p>{nt('loading_data')}</p></div>}
+    {notesPersistence.isNative && notesPersistence.loadState === 'error' && <div className="persistence-gate persistence-gate--error" role="alert"><p>{nt('load_data_error')}</p><p>{notesPersistence.loadError?.message}</p><button className="button ghost" onClick={() => notesPersistence.reloadStore({ confirmDiscard: true })}>{nt('reload')}</button><button className="button ghost" onClick={() => notesPersistence.reloadStore({ confirmDiscard: true, skipCorrupt: true })}>{nt('load_rest')}</button></div>}
+    {notesPersistence.isNative && notesPersistence.loadState === 'upgrade' && <div className="persistence-gate"><NotesStatus state={notesPersistence} dispatch={(name, ...args) => commands[name]?.(...args)} /></div>}
+    {notesPersistence.isNative && notesPersistence.corrupt.length > 0 && <div className="persistence-corrupt-list" role="status">{notesPersistence.corrupt.map(entry => <div className="persistence-corrupt" key={entry.id}>{corruptMessage(entry, courseLibrary, folders, scene)}</div>)}</div>}
+    {notesPersistence.isNative && notesPersistence.conflictKeys.length > 0 && <div className="persistence-conflict" role="alert"><p>{nt('conflict_data')}</p><button className="button ghost" onClick={() => { if (window.confirm(nt('retry_confirm'))) notesPersistence.conflictKeys.forEach(key => notesPersistence.resolveConflict(key, { discard: false })); }}>{nt('keep_retry')}</button></div>}
+    <header className="topbar">
+      <button className="icon-button topbar-panel-toggle topbar-panel-toggle--left" type="button" aria-label={nt(leftOpen ? 'close_files' : 'open_files')} title={nt(leftOpen ? 'close_files' : 'open_files')} aria-expanded={leftOpen} aria-controls="left-panel" onClick={() => setLeftOpen((value) => !value)}>{leftOpen ? <PanelLeftClose size={17} /> : <PanelLeftOpen size={17} />}</button>
+      <div className="view-switch" aria-label={nt('main_view')}><button className={view === 'canvas' ? 'is-active' : ''} aria-pressed={view === 'canvas'} onClick={() => { setView('canvas'); setEditingNode(null); }}><LayoutDashboard size={13} />{nt('canvas')}</button><button className={view === 'document' ? 'is-active' : ''} aria-pressed={view === 'document'} onClick={() => openDocument(current?.id)}><FileText size={13} />{nt('document')}</button></div>
+      <span className="topbar-spacer" />{notesPersistence.isNative && <div className="persistence-actions">
+        {Object.values(notesPersistence.saveStatus).some(state => state.state === SaveState.ERROR) && <button className="button ghost" onClick={notesPersistence.retryAll}>{nt('retry_save')}</button>}
+        {/* 草稿恢复按钮只在真实失败态出现（ERROR/CONFLICT 稳定存在直到解决）；
+```
+
+</details>
+
+**依据 3 · 源码核查**：[lib/host/access.ts:160-194](https://github.com/Miaotofu01/Study-Mate/blob/1e4436c769f565297b0214e48d51d6b3b38a979f/lib/host/access.ts#L160-L194)
+
+读写域与字段边界
+
+<details>
+<summary>查看原文（35行）</summary>
+
+```text
     writes,
     read<T>(domain: Domain, target?: string, options?: unknown): T {
       if (!reads.includes(domain)) {
@@ -351,20 +391,19 @@ export function createAccess(
       }
       return mutate();
     },
+  };
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[lib/lab/runner.ts:223-242](https://github.com/Miaotofu01/Study-Mate/blob/e268d37db2aba0b0c49f040907df3fcf6edf9a74/lib/lab/runner.ts#L223-L242)
+**依据 4 · 源码核查**：[lib/lab/runner.ts:254-270](https://github.com/Miaotofu01/Study-Mate/blob/1e4436c769f565297b0214e48d51d6b3b38a979f/lib/lab/runner.ts#L254-L270)
 
-真实进程、cwd、env 和无 shell。
+直接启动实验子进程
 
 <details>
-<summary>查看原文（20行）</summary>
+<summary>查看原文（17行）</summary>
 
 ```text
-  const err = new BoundedText();
-  const env = buildEnv(options.workspace, sandboxHome);
   let done = false;
 
   try {
@@ -382,28 +421,18 @@ export function createAccess(
       } catch (error) {
         resolve({ code: null, signal: null, error: error instanceof Error ? error.message : String(error) });
         return;
-      }
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[lib/lab/runner.ts:250-271](https://github.com/Miaotofu01/Study-Mate/blob/e268d37db2aba0b0c49f040907df3fcf6edf9a74/lib/lab/runner.ts#L250-L271)
+**依据 5 · 源码核查**：[lib/lab/runner.ts:288-301](https://github.com/Miaotofu01/Study-Mate/blob/1e4436c769f565297b0214e48d51d6b3b38a979f/lib/lab/runner.ts#L288-L301)
 
-超时与取消发送进程终止。
+对子进程超时取消
 
 <details>
-<summary>查看原文（22行）</summary>
+<summary>查看原文（14行）</summary>
 
 ```text
-      const killGroup = (signal: NodeJS.Signals): void => {
-        try {
-          if (process.platform !== 'win32' && typeof child.pid === 'number') process.kill(-child.pid, signal);
-          else child.kill(signal);
-        } catch {
-          // 已经死了（ESRCH）：要的就是它死，这条不算问题
-        }
-      };
-      /** 先 SIGTERM，宽限之后还在就 SIGKILL。 */
       const terminate = (why: '超时' | '取消'): void => {
         if (outcome === '跑完') outcome = why;
         killGroup('SIGTERM');
@@ -417,106 +446,99 @@ export function createAccess(
       const timeoutTimer = setTimeout(() => terminate('超时'), timeoutMs);
       timeoutTimer.unref?.();
       timers.push(timeoutTimer);
+
 ```
 
 </details>
 
 #### 缺口
 
-- 外部隔离策略和不同平台子进程树行为未核查
-  **影响**：不能承诺不可信实验安全
-  **进一步探讨**：仅在另有权限隔离时用无害样本测试路径和停止结果
+- 两个标签页的实际冲突恢复以及实验隔离
+  **影响**：决定能否保存重要笔记与运行课程代码
+  **进一步探讨**：在临时工作区先只验证无执行的笔记流转
 
 <a id="research-q03"></a>
 
 <a id="detail-section-13"></a>
 
-### Q03 · 课程产物怎样转换成可核的学习结果？
+### Q03 · 怎样验收学习而且能带走成果？
 
 **研究主题**：效果与总成本、采用判断、新假设与验证
 
 #### 完整回答
 
-选一课，把同一教材和时段用于 StudyMate 与人工笔记，保留课件、练习记录与对照。合格结果是学习者不看课件独立完成未见题，文件存在、格式通过或实验进程退出都不足以代替。首次核工作区与预设，持续核课件、作答与模型调用，失败恢复依赖副本；未测单位合格课程人时或现金成本。可测试延迟复测和未见迁移题决定是否推进章节，若同等时间下实际掌握不提升或额外负担抵消收益，保留人工计划。
+建议自学时频繁在课程、笔记与答疑间切换的人先观察。相较手工复制，它通过宿主持久适配保存面板中的资源和布局，提供草稿导出。用未见题和延迟复测确认是否真正掌握；若学习效果没有提升、账号环境不合或笔记恢复失败，导出草稿并回到手工学习计划。
 
 #### 证据与依据
 
-**依据 1 · 作者声明**：[README.md:61-63](https://github.com/Miaotofu01/Study-Mate/blob/e268d37db2aba0b0c49f040907df3fcf6edf9a74/README.md#L61-L63)
+**依据 1 · 源码核查**：[client/notes/host/bridge.jsx:346-355](https://github.com/Miaotofu01/Study-Mate/blob/1e4436c769f565297b0214e48d51d6b3b38a979f/client/notes/host/bridge.jsx#L346-L355)
 
-学习工作区是可备份和可比对的交付点。
-
-```text
-- **第一次学习**：新建会话时选「学习模式」，说一句「我想学 [某个科目]」。学习数据直接写进配置好的学习工作区（暂存模式已删，没有"收尾问落点再搬一次"这一步）。
-- **还没想好学什么**：在学习对话里说「我不知道学什么，帮我选方向」，可选探索后再决定是否开课；已有明确科目或恢复学习直接走原流程。
-- **学习工作区默认在 `~/StudyMate`，所有课件与记忆均存放在工作区**；已有配置会沿用。
-```
-
-**依据 2 · 源码核查**：[bin/dsh-plugin.ts:84-103](https://github.com/Miaotofu01/Study-Mate/blob/e268d37db2aba0b0c49f040907df3fcf6edf9a74/bin/dsh-plugin.ts#L84-L103)
-
-学习与答疑、宿主任务分别挂载。
+资源和布局写入各带版本
 
 <details>
-<summary>查看原文（20行）</summary>
+<summary>查看原文（10行）</summary>
 
 ```text
-      await ctx.effect!(() => ctx.agentPresets!.register(registration.config));
-      // 「答疑模式」是第二条预设，自己的 effect、自己的 disposer。`installPayload` 一次产出
-      // 两条（学习 + 答疑），这里各注册各的——缺了它（老包）只少一条预设，学习的照常。
-      if (registration.qaConfig !== undefined) {
-        await ctx.effect!(() => ctx.agentPresets!.register(registration.qaConfig));
-      }
-    } catch (error) {
-      // Startup may report a problem, but must not migrate profile ownership.
-      console.warn(`StudyMate：已跳过原生加载。${error instanceof Error ? error.message : String(error)}`);
-    }
-  }
-
-  // ── 宿主层（#138）──────────────────────────────────────────────────────
-  // 导出的任务类型、任务域那条阅读端路由与销毁回执、实验域的任务类型与台账收尾、文件监听
-  // ——这些是进程级的东西，注册在**插件所在的 profile 根**上。具体注册什么在
-  // `lib/tools/index.ts` 的 `registerStudyMateHost` 里，这个文件不认识任何工具。
-  //
-  // **原生工具不在这里**：九个学习工具 + 五个 `studymate_task_*` + 一个 `studymate_lab_run`
-  // 由「学习模式」预设那条插件行（`@yunmiao/studymate/learning-preset`）注册进**预设作用域**
-  // ——落在 profile 根会让同一个 profile 里每个预设的会话都看见它们（#87 那条已知偏离）。
+    async loadStore(options = {}) { return request(null, options) },
+    async upgradeStore() { return request({ operation: 'upgrade' }) },
+    async saveResource(resource, expectedVersion) {
+      const result = await request({ operation: 'resource', resource, expectedVersion: expectedVersion ?? null })
+      return { resource: result.resource, version: result.version }
+    },
+    async saveLayout(layout, expectedVersion) {
+      const result = await request({ operation: 'layout', layout, expectedVersion: expectedVersion ?? null })
+      return { layout: result.layout, version: result.version }
+    },
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[lib/lab/runner.ts:228-245](https://github.com/Miaotofu01/Study-Mate/blob/e268d37db2aba0b0c49f040907df3fcf6edf9a74/lib/lab/runner.ts#L228-L245)
+**依据 2 · 源码核查**：[client/notes/App.jsx:750-766](https://github.com/Miaotofu01/Study-Mate/blob/1e4436c769f565297b0214e48d51d6b3b38a979f/client/notes/App.jsx#L750-L766)
 
-实验只返回过程事实，无法判断掌握。
+持久加载与冲突状态
 
 <details>
-<summary>查看原文（18行）</summary>
+<summary>查看原文（17行）</summary>
 
 ```text
-    const finished = await new Promise<{ code: number | null; signal: NodeJS.Signals | null; error: string }>((resolve) => {
-      let child;
-      try {
-        child = spawn(options.argv[0] as string, options.argv.slice(1), {
-          cwd: options.cwd,
-          env,
-          shell: false,
-          // POSIX 上自成进程组：杀的时候连孩子一起杀（见文件头第 4 条）
-          detached: process.platform !== 'win32',
-          stdio: ['ignore', 'pipe', 'pipe'],
-        });
-      } catch (error) {
-        resolve({ code: null, signal: null, error: error instanceof Error ? error.message : String(error) });
-        return;
-      }
+  const openAssociation = () => manageAssociation(current.id);
+  const ctx = { resources, openDocument, editingNode, setEditingNode, editingEdge, setEditingEdge, checkpoint, updateNodeText, commitEdgeLabel, toggleCardCollapsed, navigateCourse: onNavigateCourse, courseLibrary };
+  const documentBody = current?.courseRef ? <CourseReference key={current.id} resource={current} library={courseLibrary} renderCourse={renderCourse} onNavigate={onNavigateCourse} canEdit={notesPersistence.canEdit} onChange={patch => updateResource(current.id, patch)} /> : currentMarkdown ? <NoteEditor key={current.id} resource={current} theme={theme} mode={documentMode} exportTarget={documentActions} onChange={markdown => updateResource(current.id, { markdown })} readOnly={referenceReadOnly || !notesPersistence.canEdit || !active} /> : isUnsupportedNote(current) ? <p className="unsupported-note" role="status">{nt('unsupported_note')}</p> : <div className="document-preview-pane">{current && ['image', 'svg', 'html'].includes(current.type) ? <div className="document-content"><MediaRenderer resource={current} className="media-preview document-media" /></div>
+    : <div className="document-content"><h1>{current?.title}</h1><p>{current?.summary}</p>{current?.type === 'link' && <a href={current.url} target="_blank" rel="noopener noreferrer">{nt('open_web')}</a>}</div>}</div>;
 
-      let outcome: '跑完' | '超时' | '取消' = '跑完';
-      const timers: NodeJS.Timeout[] = [];
+  return <BoardContext.Provider value={ctx}><div ref={root} className={"app-shell v2 v3 v4 v5" + (hostTheme ? " is-hosted" : "")} data-theme={theme} data-resizing={resizing} style={{ '--v2-left-width': leftWidth + 'px', '--v2-right-width': rightWidth + 'px', '--v5-keep-left': leftWidth + 'px', '--v5-keep-right': rightWidth + 'px' }}>
+    {notesPersistence.isNative && notesPersistence.loadState === 'loading' && <div className="persistence-gate" role="status"><p>{nt('loading_data')}</p></div>}
+    {notesPersistence.isNative && notesPersistence.loadState === 'error' && <div className="persistence-gate persistence-gate--error" role="alert"><p>{nt('load_data_error')}</p><p>{notesPersistence.loadError?.message}</p><button className="button ghost" onClick={() => notesPersistence.reloadStore({ confirmDiscard: true })}>{nt('reload')}</button><button className="button ghost" onClick={() => notesPersistence.reloadStore({ confirmDiscard: true, skipCorrupt: true })}>{nt('load_rest')}</button></div>}
+    {notesPersistence.isNative && notesPersistence.loadState === 'upgrade' && <div className="persistence-gate"><NotesStatus state={notesPersistence} dispatch={(name, ...args) => commands[name]?.(...args)} /></div>}
+    {notesPersistence.isNative && notesPersistence.corrupt.length > 0 && <div className="persistence-corrupt-list" role="status">{notesPersistence.corrupt.map(entry => <div className="persistence-corrupt" key={entry.id}>{corruptMessage(entry, courseLibrary, folders, scene)}</div>)}</div>}
+    {notesPersistence.isNative && notesPersistence.conflictKeys.length > 0 && <div className="persistence-conflict" role="alert"><p>{nt('conflict_data')}</p><button className="button ghost" onClick={() => { if (window.confirm(nt('retry_confirm'))) notesPersistence.conflictKeys.forEach(key => notesPersistence.resolveConflict(key, { discard: false })); }}>{nt('keep_retry')}</button></div>}
+    <header className="topbar">
+      <button className="icon-button topbar-panel-toggle topbar-panel-toggle--left" type="button" aria-label={nt(leftOpen ? 'close_files' : 'open_files')} title={nt(leftOpen ? 'close_files' : 'open_files')} aria-expanded={leftOpen} aria-controls="left-panel" onClick={() => setLeftOpen((value) => !value)}>{leftOpen ? <PanelLeftClose size={17} /> : <PanelLeftOpen size={17} />}</button>
+      <div className="view-switch" aria-label={nt('main_view')}><button className={view === 'canvas' ? 'is-active' : ''} aria-pressed={view === 'canvas'} onClick={() => { setView('canvas'); setEditingNode(null); }}><LayoutDashboard size={13} />{nt('canvas')}</button><button className={view === 'document' ? 'is-active' : ''} aria-pressed={view === 'document'} onClick={() => openDocument(current?.id)}><FileText size={13} />{nt('document')}</button></div>
+      <span className="topbar-spacer" />{notesPersistence.isNative && <div className="persistence-actions">
+        {Object.values(notesPersistence.saveStatus).some(state => state.state === SaveState.ERROR) && <button className="button ghost" onClick={notesPersistence.retryAll}>{nt('retry_save')}</button>}
+        {/* 草稿恢复按钮只在真实失败态出现（ERROR/CONFLICT 稳定存在直到解决）；
 ```
 
 </details>
+
+**依据 3 · 源码核查**：[client/notes/App.jsx:452-457](https://github.com/Miaotofu01/Study-Mate/blob/1e4436c769f565297b0214e48d51d6b3b38a979f/client/notes/App.jsx#L452-L457)
+
+笔记草稿导出
+
+```text
+    retry: notesPersistence.retryAll,
+    reload: () => notesPersistence.reloadStore({ confirmDiscard: true }),
+    retryConflicts() { if (window.confirm('保留本地最新草稿，并针对刚看到的文件版本重试保存？文件再次变化仍会停止。')) notesPersistence.conflictKeys.forEach(key => notesPersistence.resolveConflict(key, { discard: false })); },
+    export() { const blob = new Blob([JSON.stringify(notesPersistence.exportDrafts(), null, 2)], { type: 'application/json' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'studymate-notes-draft.json'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); },
+  };
+  useEffect(() => {
+```
 
 #### 缺口
 
-- 未做独立作答和延迟迁移对照
-  **影响**：不能推断学习效果
-  **进一步探讨**：同教材、同学习时间，预先列出不重复的迁移题及评分准则
+- 训练保持率、导出可读性与真实节省时间
+  **影响**：决定是否长期采用
+  **进一步探讨**：比较同样课程的人工作业与未见题结果
 
-[返回分类](../../views/categories/RESEARCH-KNOWLEDGE.md) · [返回首页](../../../README.md)
+[返回分类](../../views/categories/PERSONAL-PRODUCTIVITY.md) · [返回首页](../../../README.md)

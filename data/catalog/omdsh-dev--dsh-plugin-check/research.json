@@ -1,0 +1,442 @@
+{
+    "schema_version": 4,
+    "id": "2b469313113d64dc0314d553c6a9c616",
+    "identity": "github:1327920055:root",
+    "slug": "omdsh-dev--dsh-plugin-check",
+    "data": {
+        "catalog.plugins": {
+            "id": "github:1327920055:root",
+            "repository_id": 1327920055,
+            "component_id": "root",
+            "repository": "omdsh-dev/dsh-plugin-check",
+            "path": "",
+            "aliases": [],
+            "name": "DSH 插件健康检查",
+            "entry_type": "plugin",
+            "technical_category": "tools-integration",
+            "business_category": "software-delivery",
+            "tags": [],
+            "availability": "unknown",
+            "research_depth": "source",
+            "fingerprints": {
+                "directory": "66fcb476b553ae348c48d09bfb5159b6a5adb2a2e34d488b3ea7fe9005e42517",
+                "code": "5bf7beb29a78d0211e2b3bdccfd1222e6b2bc1cc",
+                "maintenance": "602b8f83a09ba872882e9c1d6bf4b8f4957a8fc9028f50bedc9dde2119974c80"
+            },
+            "sources": [
+                {
+                    "id": "2026-12-02-02-github-1327920055-root-directory-0",
+                    "url": "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin",
+                    "revision": "8d8c8abdae21e1d80c66cb12006551393ed663fa",
+                    "retrieved_at": "2026-12-02T03:47:47.403Z",
+                    "membership": "present"
+                },
+                {
+                    "id": "2026-12-02-02-github-1327920055-root-directory-1",
+                    "url": "https://github.com/0xsline/awesome-deepseek-harness",
+                    "revision": "e080d529318c1131c7e17e6a85ce7b5e108e8c5d",
+                    "retrieved_at": "2026-12-02T03:47:47.403Z",
+                    "membership": "present"
+                }
+            ],
+            "evidence": [
+                {
+                    "id": "2026-12-02-02-github-1327920055-root-author",
+                    "kind": "author_claim",
+                    "url": "https://github.com/omdsh-dev/dsh-plugin-check/blob/5bf7beb29a78d0211e2b3bdccfd1222e6b2bc1cc/README.md",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/omdsh-dev/dsh-plugin-check",
+                            "commit": "5bf7beb29a78d0211e2b3bdccfd1222e6b2bc1cc",
+                            "path": "README.md",
+                            "content_sha256": "ead1ea56f6bd9ca3331a42ba9626d7ed6f941cf365acbf53627e7c0539f3d833"
+                        }
+                    ],
+                    "revision": "5bf7beb29a78d0211e2b3bdccfd1222e6b2bc1cc",
+                    "captured_at": "2026-12-02T03:47:47.403Z",
+                    "summary": "模型可从宿主调用按形态分类的只读预检。",
+                    "artifact": "data/runs/2026-12-02-02/omdsh-dev--dsh-plugin-check/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "功能摘要根据作者固定版本材料归纳，不是逐字引文或独立效果验证。"
+                    ]
+                },
+                {
+                    "id": "2026-12-02-02-github-1327920055-root-source",
+                    "kind": "source_inspection",
+                    "url": "https://github.com/omdsh-dev/dsh-plugin-check/blob/5bf7beb29a78d0211e2b3bdccfd1222e6b2bc1cc/package.json",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/omdsh-dev/dsh-plugin-check",
+                            "commit": "5bf7beb29a78d0211e2b3bdccfd1222e6b2bc1cc",
+                            "path": "package.json",
+                            "content_sha256": "91c4d8e693340ff32e6234b6a1eee9cf01df358fad0132cd01ae2114f364c2cd"
+                        },
+                        {
+                            "repository_url": "https://github.com/omdsh-dev/dsh-plugin-check",
+                            "commit": "5bf7beb29a78d0211e2b3bdccfd1222e6b2bc1cc",
+                            "path": "src/index.ts",
+                            "content_sha256": "173c662a00c70d247c5a3bb0855789ba49fc2e4f802fe0bfe8455d618147acb9"
+                        },
+                        {
+                            "repository_url": "https://github.com/omdsh-dev/dsh-plugin-check",
+                            "commit": "5bf7beb29a78d0211e2b3bdccfd1222e6b2bc1cc",
+                            "path": "cordis.patch.yml",
+                            "content_sha256": "27151d29c5312aa634461471a607d026bbead8b794dd91ed443f140edc61dbe7"
+                        }
+                    ],
+                    "revision": "5bf7beb29a78d0211e2b3bdccfd1222e6b2bc1cc",
+                    "captured_at": "2026-12-02T03:47:47.403Z",
+                    "summary": "核查 package.json、src/index.ts、cordis.patch.yml；scan 只看目录中符合前缀和项目标志的直接子目录，有限制且跳过识别出的目录链接。单项 skill 只核指定前置字段，工具不执行目标构建。项目即使静态通过，也可能缺运行依赖。",
+                    "artifact": "data/runs/2026-12-02-02/omdsh-dev--dsh-plugin-check/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "固定根组件及对应 DSH 入口。",
+                        "只执行本工程的统计和结构验证；没有执行目标插件、测试、安装或真实宿主验收。",
+                        "GitHub/npm 活跃度只作采集背景，未核实独立用户采用或同条件收益对照。"
+                    ]
+                }
+            ],
+            "findings": [
+                {
+                    "id": "scenario",
+                    "topic": "positioning",
+                    "basis": "interpretation",
+                    "text": "反复审查不同 DSH 插件仓库的维护者",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1327920055-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1327920055:root",
+                            "area": "code",
+                            "fingerprint": "5bf7beb29a78d0211e2b3bdccfd1222e6b2bc1cc"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:47:47.403Z",
+                    "status": "current"
+                },
+                {
+                    "id": "mechanism",
+                    "topic": "mechanism",
+                    "basis": "supported",
+                    "text": "scan 只看目录中符合前缀和项目标志的直接子目录，有限制且跳过识别出的目录链接。单项 skill 只核指定前置字段，工具不执行目标构建。项目即使静态通过，也可能缺运行依赖。",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1327920055-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1327920055:root",
+                            "area": "code",
+                            "fingerprint": "5bf7beb29a78d0211e2b3bdccfd1222e6b2bc1cc"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:47:47.403Z",
+                    "status": "current"
+                },
+                {
+                    "id": "scope",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "固定根组件及对应 DSH 入口。",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1327920055-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1327920055:root",
+                            "area": "code",
+                            "fingerprint": "5bf7beb29a78d0211e2b3bdccfd1222e6b2bc1cc"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:47:47.403Z",
+                    "status": "current"
+                },
+                {
+                    "id": "distribution",
+                    "topic": "engineering",
+                    "basis": "supported",
+                    "text": "根 npm bundle 通过宿主补丁加载，未检查实际发布物。",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1327920055-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1327920055:root",
+                            "area": "code",
+                            "fingerprint": "5bf7beb29a78d0211e2b3bdccfd1222e6b2bc1cc"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:47:47.403Z",
+                    "status": "current"
+                },
+                {
+                    "id": "dependencies",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "#### 启动与依赖\n\n| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |\n| --- | --- | --- | --- |\n| DSH tools | 必需 | 挂载扩展 | 回原发布流程 |",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1327920055-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1327920055:root",
+                            "area": "code",
+                            "fingerprint": "5bf7beb29a78d0211e2b3bdccfd1222e6b2bc1cc"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:47:47.403Z",
+                    "status": "current"
+                },
+                {
+                    "id": "cost",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "#### 成本\n\n| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |\n| --- | --- | --- | --- |\n| 试用 | 现有宿主资源 | 装配、复核与退出 | 未实测 |",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1327920055-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1327920055:root",
+                            "area": "code",
+                            "fingerprint": "5bf7beb29a78d0211e2b3bdccfd1222e6b2bc1cc"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:47:47.403Z",
+                    "status": "current"
+                },
+                {
+                    "id": "adoption",
+                    "topic": "adoption",
+                    "basis": "interpretation",
+                    "text": "若分类误判、未覆盖或真实装配失败，就回正式发布检查。 [Q03](#research-q03)",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1327920055-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1327920055:root",
+                            "area": "code",
+                            "fingerprint": "5bf7beb29a78d0211e2b3bdccfd1222e6b2bc1cc"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:47:47.403Z",
+                    "status": "current"
+                },
+                {
+                    "id": "value",
+                    "topic": "business_value",
+                    "basis": "interpretation",
+                    "text": "#### 效果\n\n| 效果项 | 当前证据支持 | 尚不能确定 |\n| --- | --- | --- |\n| 效果 | 固定接线可核 | 独立成效未测 |",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1327920055-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1327920055:root",
+                            "area": "code",
+                            "fingerprint": "5bf7beb29a78d0211e2b3bdccfd1222e6b2bc1cc"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:47:47.403Z",
+                    "status": "current"
+                },
+                {
+                    "id": "engineering",
+                    "topic": "engineering",
+                    "basis": "interpretation",
+                    "text": "scan 只看目录中符合前缀和项目标志的直接子目录，有限制且跳过识别出的目录链接。单项 skill 只核指定前置字段，工具不执行目标构建。项目即使静态通过，也可能缺运行依赖。",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1327920055-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1327920055:root",
+                            "area": "code",
+                            "fingerprint": "5bf7beb29a78d0211e2b3bdccfd1222e6b2bc1cc"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:47:47.403Z",
+                    "status": "current"
+                },
+                {
+                    "id": "contribution",
+                    "topic": "technical_innovation",
+                    "basis": "interpretation",
+                    "text": "模型可从宿主调用按形态分类的只读预检。 [Q01](#research-q01)",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1327920055-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1327920055:root",
+                            "area": "code",
+                            "fingerprint": "5bf7beb29a78d0211e2b3bdccfd1222e6b2bc1cc"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:47:47.403Z",
+                    "status": "current"
+                },
+                {
+                    "id": "critical_question",
+                    "topic": "limitations",
+                    "basis": "supported",
+                    "text": "实际布局与成功率未验证。[Q02](#research-q02)",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1327920055-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1327920055:root",
+                            "area": "code",
+                            "fingerprint": "5bf7beb29a78d0211e2b3bdccfd1222e6b2bc1cc"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:47:47.403Z",
+                    "status": "current"
+                },
+                {
+                    "id": "innovation_hypothesis",
+                    "topic": "technical_innovation",
+                    "basis": "unverified",
+                    "text": "记录每形态正常与缺字段样本结果。[Q03](#research-q03)",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1327920055-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1327920055:root",
+                            "area": "code",
+                            "fingerprint": "5bf7beb29a78d0211e2b3bdccfd1222e6b2bc1cc"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:47:47.403Z",
+                    "status": "current"
+                }
+            ],
+            "last_checked_at": "2026-12-02T03:47:47.403Z",
+            "innovation_scores": {
+                "rubric": "innovation-v1",
+                "revision": "5bf7beb29a78d0211e2b3bdccfd1222e6b2bc1cc",
+                "reviewed_at": "2026-12-02T03:47:47.403Z",
+                "status": "current",
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1327920055:root",
+                        "area": "code",
+                        "fingerprint": "5bf7beb29a78d0211e2b3bdccfd1222e6b2bc1cc"
+                    }
+                ],
+                "technical": {
+                    "criteria": {
+                        "novelty": 9,
+                        "mechanism": 8,
+                        "transferability": 10,
+                        "simplification": 4
+                    },
+                    "rationale": "通过可定位宿主挂载复用既有能力。",
+                    "basis": "interpretation",
+                    "score": 31,
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1327920055-root-source"
+                    ]
+                },
+                "business": {
+                    "criteria": {
+                        "workflow": 9,
+                        "delivery": 8,
+                        "reach": 5,
+                        "economics": 4
+                    },
+                    "rationale": "固定工作入口可以减少手工步骤，收益待测。",
+                    "basis": "interpretation",
+                    "score": 26,
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1327920055-root-source"
+                    ]
+                }
+            },
+            "recommendation": {
+                "rubric": "adoption-v1",
+                "decision": "trial",
+                "reason": "需要同时维护多种 DSH 项目形态的发布维护者，可先用已知正确和缺项样本预检。相比逐仓人工检查，按形态分流和结构化报告能直接定位漏配，且把未支持项目标出来。若项目被错误归类或真实装配仍失败，回到正式发布检查。",
+                "criteria": {
+                    "scenario": {
+                        "score": 23,
+                        "rationale": "[Q01](#research-q01) 的 src/index.ts:135–171 针对 registry、Skill 与 bundle 的不同发布手续。维护者逐仓切换规则容易漏掉该形态专属检查，超过 15 分偶尔查规范；未掌握仓库数量或实际漏项率，未到 30。"
+                    },
+                    "advantage": {
+                        "score": 13,
+                        "rationale": "[Q02](#research-q02) 的 src/index.ts:185–217、238–246 自动筛目录并返回可读结果，比 6 分静态规则列表多出可运行预检；命名、数量及只读边界会漏项，未到 19。"
+                    },
+                    "evidence": {
+                        "score": 13,
+                        "rationale": "[Q02](#research-q02) 的 src/index.ts:76–103、185–217 展示 Skill 字段和扫描筛选，超过 6 分只见注册；无真实误报及发布验收，不到 19。"
+                    },
+                    "cost": {
+                        "score": 10,
+                        "rationale": "[Q03](#research-q03) 的 src/index.ts:222–246 可用单项检查补批扫，cordis.patch.yml:2–4 可撤独立组件，高于 5 分无明确退路；每次仍需正式装配检查，不到 15。"
+                    }
+                },
+                "score": 59,
+                "revision": "5bf7beb29a78d0211e2b3bdccfd1222e6b2bc1cc",
+                "reviewed_at": "2026-12-02T03:47:47.403Z",
+                "status": "current",
+                "evaluator": "ai",
+                "evidence_ids": [
+                    "2026-12-02-02-github-1327920055-root-source"
+                ],
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1327920055:root",
+                        "area": "code",
+                        "fingerprint": "5bf7beb29a78d0211e2b3bdccfd1222e6b2bc1cc"
+                    }
+                ]
+            }
+        },
+        "publication.records": {
+            "id": "github:1327920055:root",
+            "repository": "omdsh-dev/dsh-plugin-check",
+            "path": "",
+            "revision": "5bf7beb29a78d0211e2b3bdccfd1222e6b2bc1cc",
+            "fingerprints": {
+                "directory": "66fcb476b553ae348c48d09bfb5159b6a5adb2a2e34d488b3ea7fe9005e42517",
+                "code": "5bf7beb29a78d0211e2b3bdccfd1222e6b2bc1cc",
+                "maintenance": "602b8f83a09ba872882e9c1d6bf4b8f4957a8fc9028f50bedc9dde2119974c80"
+            },
+            "source_urls": [
+                "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin",
+                "https://github.com/0xsline/awesome-deepseek-harness"
+            ],
+            "status": "complete",
+            "checked_at": "2026-12-02T03:06:38Z",
+            "analysis_sha256": "b5357d3ce175b8f741450a4bf731eb1934d2a2d50a64246562d3ba7ae40e9dca"
+        },
+        "publication.metadata": "data/catalog/omdsh-dev--dsh-plugin-check/meta.json",
+        "publication.summaries": {
+            "text": "模型可从宿主调用按形态分类的只读预检。",
+            "revision": "5bf7beb29a78d0211e2b3bdccfd1222e6b2bc1cc",
+            "source_url": "https://github.com/omdsh-dev/dsh-plugin-check/blob/5bf7beb29a78d0211e2b3bdccfd1222e6b2bc1cc/README.md"
+        },
+        "publication.capabilities": {
+            "revision": "5bf7beb29a78d0211e2b3bdccfd1222e6b2bc1cc",
+            "items": {
+                "模型工具": "仓库只读检查"
+            },
+            "table": "| 能力 | 主要用途 | 使用条件与边界 |\n| --- | --- | --- |\n| 静态预检 | 定位清单和补丁问题 | 需要有效目标目录 |"
+        },
+        "publication.advice": {
+            "revision": "5bf7beb29a78d0211e2b3bdccfd1222e6b2bc1cc",
+            "text": "若分类误判、未覆盖或真实装配失败，就回正式发布检查。 [Q03](#research-q03)"
+        },
+        "registry": "data/plugins/omdsh-dev--dsh-plugin-check",
+        "reports": "# DSH 插件健康检查\n\n> 模型可从宿主调用按形态分类的只读预检。\n\n## 研究范围\n\n- **仓库**：[omdsh-dev/dsh-plugin-check](https://github.com/omdsh-dev/dsh-plugin-check)\n- **版本号**：0.1.0（[固定提交 5bf7beb29a78d0211e2b3bdccfd1222e6b2bc1cc](https://github.com/omdsh-dev/dsh-plugin-check/tree/5bf7beb29a78d0211e2b3bdccfd1222e6b2bc1cc)）\n- **版本日期**：2026-09-10（固定提交日期，北京时间；不是包发布日期）\n\n## 结论状态\n\n固定源码核查。宿主与用户收益未执行。\n\n## 洞察短评\n\n- **用途**：反复审查不同 DSH 插件仓库的维护者\n- **亮点**：模型可从宿主调用按形态分类的只读预检。 [Q01](#research-q01)\n- **思考**：实际布局与成功率未验证。[Q02](#research-q02)\n- **建议**：记录每形态正常与缺字段样本结果。[Q03](#research-q03)\n\n采用建议：若分类误判、未覆盖或真实装配失败，就回正式发布检查。 [Q03](#research-q03)\n\n## 核心贡献\n\n模型可从宿主调用按形态分类的只读预检。 [Q01](#research-q01)\n\n## 关键质疑\n\n实际布局与成功率未验证。[Q02](#research-q02)\n\n<a id=\"innovation\"></a>\n\n## 重点创新推演与最小验证\n\n记录每形态正常与缺字段样本结果。[Q03](#research-q03)\n\n用小批已知好坏样本，对比人工清单、预检结果和宿主装配回执。检查警告提升错误后的误报，遇到版本协议漂移就撤工具回人工清单。\n\n## 场景与替代办法\n\n反复审查不同 DSH 插件仓库的维护者\n\n逐一人工查公开协议和补丁。\n\n## 依赖与流程\n\n#### 启动与依赖\n\n| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |\n| --- | --- | --- | --- |\n| DSH tools | 必需 | 挂载扩展 | 回原发布流程 |\n\n#### 启动步骤\n\n| 步骤 | 执行者与动作 | 成功判据或失败处理 |\n| --- | --- | --- |\n| 对照 | 选择混合形态本地样本 | 核对之前和之后的实际结果 |\n\n## 成本与效果\n\n#### 成本\n\n| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |\n| --- | --- | --- | --- |\n| 试用 | 现有宿主资源 | 装配、复核与退出 | 未实测 |\n\n#### 效果\n\n| 效果项 | 当前证据支持 | 尚不能确定 |\n| --- | --- | --- |\n| 效果 | 固定接线可核 | 独立成效未测 |\n\n## 研究问题与完整回答\n\n**插件研究总目标**：核对DSH 插件健康检查的固定入口、可验证工作流及采用成本。\n\n<a id=\"research-q01\"></a>\n\n### Q01 · 可以预查哪些仓库？\n\n**研究主题**：场景与需求、贡献与相对优势、功能与机制\n\n#### 完整回答\n\n工具区分 registry、skill、collection、bundle 及 tool bundle。对 bundle 静态检查清单、Patch、构建线索和核心条目，而未知或基础设施类会明确跳过。用于快速发现缺字段等问题，实际可安装性仍需验收。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[src/index.ts:135-171](https://github.com/omdsh-dev/dsh-plugin-check/blob/5bf7beb29a78d0211e2b3bdccfd1222e6b2bc1cc/src/index.ts#L135-L171)\n\n形态路由、具体检查及未覆盖。\n\n<details>\n<summary>查看原文（37行）</summary>\n\n```text\n  switch (kind) {\n    case 'registry': {\n      issues.push(...await checkRegistry(dir))\n      break\n    }\n    case 'skill': {\n      issues.push(...await checkSkill(dir))\n      break\n    }\n    case 'collection': {\n      issues.push(...await checkCollection(dir))\n      issues.push(...await checkProfileInstallDocs(dir, kind))\n      break\n    }\n    case 'tool-bundle':\n    case 'bundle': {\n      const { issues: manifestIssues, pkg } = await checkManifest(dir)\n      issues.push(...manifestIssues)\n      if (pkg !== null) {\n        const patchIssues = await checkPatch(dir, kind, pkg['name'] as string | undefined)\n        issues.push(...patchIssues)\n        issues.push(...await checkBuildPitfalls(dir, kind, pkg))\n        // 生态合规（plan §4.5）：core row id + 安装边界文档\n        issues.push(...await checkCoreRowIdsOf(dir))\n        const docs = await checkProfileInstallDocs(dir, kind)\n        issues.push(...docs)\n        const hasPatchDecl = (pkg['dsh'] as { bundle?: { patch?: unknown } } | undefined)?.bundle?.patch !== undefined\n        if (!isBundleInstallable(hasPatchDecl, docs)) {\n          issues.push({ code: 'manual-install-only', detail: '无法通过标准 Profile Bundle 安装（缺 dsh.bundle.patch 或 README 无 dsh plugin --profile add 示例）——补 patch 并在 README 首位给出标准安装命令' })\n        }\n      }\n      break\n    }\n    case 'unknown':\n    case 'infra': {\n      issues.push({ code: 'unsupported-kind', detail: `仓库形态为 ${kind === 'infra' ? 'infra（多包/基础设施，无 bundle 入口）' : 'unknown（无法识别）'}——已跳过详细检查` })\n      break\n```\n\n</details>\n\n#### 缺口\n\n- 分类准确率未知\n  **影响**：错误分类会改变整套检查范围\n  **进一步探讨**：用已知不同形态的本地样本对照分类\n\n<a id=\"research-q02\"></a>\n\n### Q02 · 批量结果可代表整个目录吗？\n\n**研究主题**：功能与机制、依赖、兼容与流程、工程质量与复用、缺陷与关键质疑\n\n#### 完整回答\n\nscan 只看目录中符合前缀和项目标志的直接子目录，有限制且跳过识别出的目录链接。单项 skill 只核指定前置字段，工具不执行目标构建。项目即使静态通过，也可能缺运行依赖。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[src/index.ts:185-217](https://github.com/omdsh-dev/dsh-plugin-check/blob/5bf7beb29a78d0211e2b3bdccfd1222e6b2bc1cc/src/index.ts#L185-L217)\n\n批量筛选与数量限制。\n\n<details>\n<summary>查看原文（33行）</summary>\n\n```text\nexport async function scanDir(parent: string, strict: boolean): Promise<{ root: string; scanned: number; reports: RepoReport[] }> {\n  const reports: RepoReport[] = []\n  let entries: string[] = []\n  try {\n    entries = await fs.readdir(parent)\n  } catch {\n    throw new Error(`plugin_check: cannot read directory: ${parent}`)\n  }\n  const MAX_REPOS = 50\n  for (const e of entries) {\n    if (reports.length >= MAX_REPOS) break\n    if (!e.startsWith('dsh-')) continue\n    const full = join(parent, e)\n    let st\n    try { st = await fs.lstat(full) } catch { continue }\n    if (!st.isDirectory() || st.isSymbolicLink()) continue\n    // 有 package.json、dsh.plugin.json、SKILL.md、catalog.json，或 skills/*/SKILL.md 才算项目。\n    // skill 仓库（例如 dsh-plugin-dev）通常把 SKILL.md 放在 skills/<name>/ 下。\n    let marker = false\n    for (const m of ['package.json', 'dsh.plugin.json', 'SKILL.md', 'catalog.json']) {\n      try { await fs.access(join(full, m)); marker = true; break } catch { /* 继续 */ }\n    }\n    if (!marker) {\n      try {\n        const skillEntries = await fs.readdir(join(full, 'skills'), { withFileTypes: true })\n        marker = skillEntries.some(entry => entry.isDirectory())\n          && (await Promise.all(skillEntries.filter(entry => entry.isDirectory()).map(async entry => {\n            try { await fs.access(join(full, 'skills', entry.name, 'SKILL.md')); return true } catch { return false }\n          }))).some(Boolean)\n      } catch { /* 无 skills 目录 */ }\n    }\n    if (!marker) continue\n    reports.push(await checkRepo(full, strict))\n```\n\n</details>\n\n**依据 2 · 源码核查**：[src/index.ts:76-103](https://github.com/omdsh-dev/dsh-plugin-check/blob/5bf7beb29a78d0211e2b3bdccfd1222e6b2bc1cc/src/index.ts#L76-L103)\n\nSkill 前置字段。\n\n<details>\n<summary>查看原文（28行）</summary>\n\n```text\n/** skill 形态基本校验：校验根 skill 和全部 skills/<name>/SKILL.md。 */\nasync function checkSkill(dir: string): Promise<CheckIssue[]> {\n  const issues: CheckIssue[] = []\n  const files = await findSkillFiles(dir)\n  if (files.length === 0) {\n    issues.push({ code: 'malformed-skill', detail: 'SKILL.md 缺失（根目录或 skills/<name>/SKILL.md）' })\n    return issues\n  }\n\n  for (const file of files) {\n    const label = file.slice(dir.length + 1).replaceAll('\\\\', '/')\n    let text: string\n    try {\n      text = await fs.readFile(file, 'utf8')\n    } catch {\n      issues.push({ code: 'malformed-skill', detail: `${label} 不可读` })\n      continue\n    }\n    const m = /^---\\r?\\n([\\s\\S]*?)\\r?\\n---/.exec(text)\n    if (!m) {\n      issues.push({ code: 'malformed-skill', detail: `${label} 缺 frontmatter（--- 包裹的 YAML）` })\n      continue\n    }\n    const fm = m[1]!\n    if (!/^name:\\s*\\S+/m.test(fm)) issues.push({ code: 'malformed-skill', detail: `${label} frontmatter 缺 name` })\n    if (!/^description:\\s*\\S+/m.test(fm)) issues.push({ code: 'malformed-skill', detail: `${label} frontmatter 缺 description` })\n  }\n  return issues\n```\n\n</details>\n\n**依据 3 · 源码核查**：[src/index.ts:238-246](https://github.com/omdsh-dev/dsh-plugin-check/blob/5bf7beb29a78d0211e2b3bdccfd1222e6b2bc1cc/src/index.ts#L238-L246)\n\n运行入口与只读范围。\n\n```text\nexport function apply(ctx: Context): void {\n  ctx.tools.register(defineTool({\n    name: 'plugin_check',\n    description:\n      'Diagnose a dsh plugin repository by form (registry / skill / collection / bundle / tool-bundle): ' +\n      'manifest protocol, dsh.plugin.json contract, cordis.patch.yml format, build pitfalls, hub registration. ' +\n      'Actions: check (single repo directory), scan (all dsh-* projects under a parent directory), ' +\n      'schema (check items with per-form applicability). Read-only: never modifies or builds the checked ' +\n      'repository. path defaults to the current working directory; strict=true promotes warnings to errors.',\n```\n\n#### 缺口\n\n- 实际布局与成功率未验证\n  **影响**：可能漏扫合规项目\n  **进一步探讨**：对照全目录清单与正式宿主装配\n\n<a id=\"research-q03\"></a>\n\n### Q03 · 怎样衡量预检节时和退出？\n\n**研究主题**：效果与总成本、采用判断、新假设与验证\n\n#### 完整回答\n\n用小批已知好坏样本，对比人工清单、预检结果和宿主装配回执。检查警告提升错误后的误报，遇到版本协议漂移就撤工具回人工清单。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[src/index.ts:222-246](https://github.com/omdsh-dev/dsh-plugin-check/blob/5bf7beb29a78d0211e2b3bdccfd1222e6b2bc1cc/src/index.ts#L222-L246)\n\n入口支持单项、批量和自描述。\n\n<details>\n<summary>查看原文（25行）</summary>\n\n```text\nfunction runAction(args: PluginCheckArgs): Promise<string> {\n  const strict = args.strict === true\n  const target = typeof args.path === 'string' && args.path !== '' ? args.path : process.cwd()\n\n  switch (args.action) {\n    case 'check':\n      return checkRepo(target, strict).then(r => JSON.stringify(r))\n    case 'scan':\n      return scanDir(target, strict).then(r => JSON.stringify(r))\n    case 'schema':\n      return Promise.resolve(JSON.stringify(CHECK_SCHEMA.map(({ code, severity, description, appliesTo }) => ({ code, severity, description, appliesTo }))))\n    default:\n      return Promise.reject(new Error(`plugin_check: unknown action \"${args.action}\"`))\n  }\n}\n\nexport function apply(ctx: Context): void {\n  ctx.tools.register(defineTool({\n    name: 'plugin_check',\n    description:\n      'Diagnose a dsh plugin repository by form (registry / skill / collection / bundle / tool-bundle): ' +\n      'manifest protocol, dsh.plugin.json contract, cordis.patch.yml format, build pitfalls, hub registration. ' +\n      'Actions: check (single repo directory), scan (all dsh-* projects under a parent directory), ' +\n      'schema (check items with per-form applicability). Read-only: never modifies or builds the checked ' +\n      'repository. path defaults to the current working directory; strict=true promotes warnings to errors.',\n```\n\n</details>\n\n**依据 2 · 源码核查**：[cordis.patch.yml:2-4](https://github.com/omdsh-dev/dsh-plugin-check/blob/5bf7beb29a78d0211e2b3bdccfd1222e6b2bc1cc/cordis.patch.yml#L2-L4)\n\n独立挂载。\n\n```text\n- insert:\n    - id: tool-plugin-check\n      name: '@omdsh-dev/dsh-plugin-check'\n```\n\n#### 缺口\n\n- 误报及节时未测\n  **影响**：错误放行会增加排障\n  **进一步探讨**：记录每形态正常与缺字段样本结果\n\n## 工程统计\n\n统计范围：git tracked files at exact commit; component scope only；组件：根；内容摘要：c4bb65801c367d003b6377a62e60e1e3d9be7d06fcc4ab6fa285fdbe4b26eced。sloc 0.3.2，TypeScript 5.9.3。\n\n仅统计 Markdown 和指定的 JavaScript／TypeScript 扩展名；Python 等其他语言不纳入，表格不代表全语言代码规模。\n\n| 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |\n|---|---|---:|---:|---:|---:|---:|\n| .js | source | 11 | 1514 | 1254 | 280 | — |\n| .md | source | 2 | 275 | — | — | 2340 |\n| .ts | source | 11 | 1625 | 1242 | 262 | — |\n| .ts | test | 9 | 977 | 864 | 16 | — |\n\n排除 11 项，解析错误 0 项；默认排除规则是启发式，源文件与打包产物可能重复，不能从行数推算原创量或工时。Markdown 字数与代码行分别计量，未知不填0。\n\n## 能力清单\n\n| 能力 | 主要用途 | 使用条件与边界 |\n| --- | --- | --- |\n| 静态预检 | 定位清单和补丁问题 | 需要有效目标目录 |\n\n## 工程亮点\n\nscan 只看目录中符合前缀和项目标志的直接子目录，有限制且跳过识别出的目录链接。单项 skill 只核指定前置字段，工具不执行目标构建。项目即使静态通过，也可能缺运行依赖。\n\n## 验证与边界\n\n- 已检查：作者 README、包清单、源码路径 package.json、src/index.ts、cordis.patch.yml 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。\n- 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。\n- 边界：固定根组件及对应 DSH 入口。\n- 下一步：用小批已知好坏样本，对比人工清单、预检结果和宿主装配回执。检查警告提升错误后的误报，遇到版本协议漂移就撤工具回人工清单。\n"
+    },
+    "artifacts": {
+        "data/runs/2026-12-02-02/omdsh-dev--dsh-plugin-check/REVIEWED-SOURCE.json": {
+            "content": "{\n  \"repository\": \"omdsh-dev/dsh-plugin-check\",\n  \"revision\": \"5bf7beb29a78d0211e2b3bdccfd1222e6b2bc1cc\",\n  \"component\": \"\",\n  \"inspected_paths\": [\n    \"README.md\",\n    \"package.json\",\n    \"src/index.ts\",\n    \"cordis.patch.yml\"\n  ],\n  \"research_questions\": {\n    \"goal\": \"核对DSH 插件健康检查的固定入口、可验证工作流及采用成本。\",\n    \"questions\": [\n      {\n        \"id\": \"Q01\",\n        \"topics\": [\n          \"scenario\",\n          \"contribution\",\n          \"mechanism\"\n        ],\n        \"question\": \"可以预查哪些仓库？\",\n        \"answer\": \"工具区分 registry、skill、collection、bundle 及 tool bundle。对 bundle 静态检查清单、Patch、构建线索和核心条目，而未知或基础设施类会明确跳过。用于快速发现缺字段等问题，实际可安装性仍需验收。\",\n        \"evidence\": [\n          {\n            \"source_path\": \"src/index.ts\",\n            \"line_start\": 135,\n            \"line_end\": 171,\n            \"observation\": \"形态路由、具体检查及未覆盖。\",\n            \"kind\": \"source_inspection\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"分类准确率未知\",\n            \"impact\": \"错误分类会改变整套检查范围\",\n            \"next_step\": \"用已知不同形态的本地样本对照分类\"\n          }\n        ],\n        \"status\": \"partial\"\n      },\n      {\n        \"id\": \"Q02\",\n        \"topics\": [\n          \"mechanism\",\n          \"dependencies\",\n          \"engineering\",\n          \"limitations\"\n        ],\n        \"question\": \"批量结果可代表整个目录吗？\",\n        \"answer\": \"scan 只看目录中符合前缀和项目标志的直接子目录，有限制且跳过识别出的目录链接。单项 skill 只核指定前置字段，工具不执行目标构建。项目即使静态通过，也可能缺运行依赖。\",\n        \"evidence\": [\n          {\n            \"source_path\": \"src/index.ts\",\n            \"line_start\": 185,\n            \"line_end\": 217,\n            \"observation\": \"批量筛选与数量限制。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"src/index.ts\",\n            \"line_start\": 76,\n            \"line_end\": 103,\n            \"observation\": \"Skill 前置字段。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"src/index.ts\",\n            \"line_start\": 238,\n            \"line_end\": 246,\n            \"observation\": \"运行入口与只读范围。\",\n            \"kind\": \"source_inspection\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"实际布局与成功率未验证\",\n            \"impact\": \"可能漏扫合规项目\",\n            \"next_step\": \"对照全目录清单与正式宿主装配\"\n          }\n        ],\n        \"status\": \"partial\"\n      },\n      {\n        \"id\": \"Q03\",\n        \"topics\": [\n          \"cost\",\n          \"adoption\",\n          \"hypothesis\"\n        ],\n        \"question\": \"怎样衡量预检节时和退出？\",\n        \"answer\": \"用小批已知好坏样本，对比人工清单、预检结果和宿主装配回执。检查警告提升错误后的误报，遇到版本协议漂移就撤工具回人工清单。\",\n        \"evidence\": [\n          {\n            \"source_path\": \"src/index.ts\",\n            \"line_start\": 222,\n            \"line_end\": 246,\n            \"observation\": \"入口支持单项、批量和自描述。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"cordis.patch.yml\",\n            \"line_start\": 2,\n            \"line_end\": 4,\n            \"observation\": \"独立挂载。\",\n            \"kind\": \"source_inspection\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"误报及节时未测\",\n            \"impact\": \"错误放行会增加排障\",\n            \"next_step\": \"记录每形态正常与缺字段样本结果\"\n          }\n        ],\n        \"status\": \"partial\"\n      }\n    ]\n  },\n  \"files\": [\n    {\n      \"path\": \"README.md\",\n      \"content\": \"# dsh-plugin-check\\n\\n[English](README.en.md)\\n\\nDSH 插件健康检查工具 —— 扫描插件仓库，诊断**清单协议 / patch 格式 / 构建陷阱 / hub 收录状态**，输出合规报告与修复建议。**只读**，不修改、不构建被检查仓库。\\n\\n[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)\\n\\n## 动机\\n\\n组织内插件仓库持续增长，作者踩过的坑（cordis 双副本、tsconfig 三件套、patch name 不一致、产物 `.ts` 残留——运行时必崩）本可以自动化拦截。本工具把全部实测踩坑变成**可自动检查的门禁**：模型或 CI 直接对仓库目录跑一次 `plugin_check`，拿合规报告与修复建议。\\n\\n## 安全模型\\n\\n- **只读**：仅 `readdir/stat/readFile`，绝不修改或构建被检查仓库\\n- **零业务依赖**：仅 node 内置模块（fs/path/child_process）\\n- **hub 检查离线优先**：先读本地 hub catalog（`DSH_HUB_SOURCE` 或 cwd/hub/ 下），再通过 `gh` 读取公开 `omdsh-dev/dsh-hub-workshop/catalog.json`；兼容 `dsh-hub-index/v0.4` 与旧 `repos[].name`；全部失败静默降级 `skipped`（报告如实标注，不算警告）\\n- **不执行 tsc**：构建陷阱全部静态文本扫描（快、无副作用）\\n\\n## 工具声明\\n\\n注册 `plugin_check` 工具（`@omdsh-dev/dsh-plugin-check`，row id `tool-plugin-check`），统一输出 JSON 文本。\\n\\n| 参数 | 类型 | 必填 | 说明 |\\n|---|---|---|---|\\n| `action` | string | ✅ | `check` / `scan` / `schema` |\\n| `path` | string | | 插件仓库目录（check）或父目录（scan）；默认当前工作目录 |\\n| `strict` | boolean | | strict 模式：warning 升级为 error 影响 verdict，默认 false |\\n\\n## Actions\\n\\n| action | 功能 |\\n|---|---|\\n| `check` | 检查单个插件仓库目录 → 合规报告（verdict/errors/warnings/suggestions） |\\n| `scan` | 扫描父目录下所有 `dsh-*` 插件仓库（有 package.json 者）→ 汇总报告 |\\n| `schema` | 输出全部检测项清单与判定标准（按形态适用的检测项矩阵，供模型/人核对） |\\n\\n## 形态识别与检测项（按形态适用，33 项）\\n\\n| 类别 | error | warning |\\n|---|---|---|\\n| 清单协议 | no-manifest / invalid-name-format / missing-main-or-types / no-patch | incomplete-files / missing-peer / no-bundle-decl |\\n| patch 格式 | malformed-patch / patch-name-mismatch / duplicate-row-id | unexpected-fields |\\n| 构建陷阱 | no-source-entry / no-tsconfig / missing-ts-ext-imports / lib-layout-mismatch / stale-ts-imports | missing-rewrite-imports / types-path-mismatch / implicit-node-types / no-build-script |\\n| 生态合规（Profile Bundle） | core-row-id | missing-profile-install-example / manual-install-only / core-modification-required |\\n| hub 收录 | — | not-in-hub（hub-skipped 为 info） |\\n\\n生态合规四项（immediate-adjustments-bundle-profile-plan §4.5）：\\n- `core-row-id`：patch 条目使用官方核心 row（tools/session/llm/web/permission）；\\n- `missing-profile-install-example`：README 缺 `dsh plugin --profile ... add` 示例；\\n- `manual-install-only`：无法通过标准 Profile Bundle 安装（无 patch 或 README 无示例）；\\n- `core-modification-required`：默认安装流程要求修改 DSH 核心（git apply / cp 进 monorepo；明确标注\\\"手动安装与旧版本兼容\\\"的段落不计入）。\\n\\n命名策略：`invalid-name-format` 仅表示 npm 格式错误；合法的个人 scoped/unscoped 名称只产生 `non-org-recommended-name`（warning），不会 fail。推荐范围为 `@deepseek-ai/*`、`@dsh-external/*`、`@omdsh/*` 和 `dsh-*`。\\n\\n`verdict`：0 error → pass；有 error → fail；仅 warning → warn。\\n`kind`：registry / skill / collection / tool-bundle / bundle / infra / unknown——按形态套用不同检查集（X-01 共享矩阵）。\\n`checks`：固定检查项的执行结果（total/passed/failed/warned/skipped），不再是 issue 数。\\n\\n## 示例\\n\\n```\\nplugin_check { action: \\\"check\\\", path: \\\"C:/Users/admin/Desktop/dshext/dsh-tool-csv\\\" }\\n  → {\\\"repo\\\":\\\"dsh-tool-csv\\\",\\\"kind\\\":\\\"tool-bundle\\\",\\\"verdict\\\":\\\"pass\\\",\\\"checks\\\":{\\\"total\\\":24,\\\"passed\\\":24,...}}\\n\\nplugin_check { action: \\\"scan\\\", path: \\\"C:/Users/admin/Desktop/dshext\\\" }\\n  → {\\\"root\\\":\\\"...\\\",\\\"scanned\\\":11,\\\"reports\\\":[...]}   # dsh-my-rsi 等不合规仓库会带 error+suggestions\\n```\\n\\n## DSH 0.1.5-rc.1 兼容（已验证）\\n\\n本插件已迁移到 DSH 0.1.5-rc.1 依赖线，并在 `local harness 0.1.5-rc.1` 的隔离 consumer 中完成全链路验证：\\n\\n- **类型/运行时**：`@deepseek-ai/cordis@^4.0.1` + `@deepseek-ai/dsh-tools@>=0.0.1-rc.1 <0.2.0` + `@deepseek-ai/dsh-invariants@>=0.0.1-rc.1 <0.2.0`（peer）；不再依赖 unscoped `cordis`\\n- **独立构建**：`npm install`（devDependencies 自包含 typescript/vitest/@types/node）→ `npm run typecheck` → `npm test` → `npm run build` → `npm pack`\\n- **消费验证**：tarball 装入 0.1.5-rc.1 consumer → `dsh --profile compat --dump-config` 出现本插件 row → 工具真实注册与执行通过\\n- **启动方式**：`npx -p @deepseek-ai/dsh@next dsh web`（lib 生产模式；勿 `install -g` 全局安装）\\n\\n\\n## 安装\\n\\n### Profile Bundle（推荐）\\n\\n仓库位于 [omdsh-dev/dsh-plugin-check](https://github.com/omdsh-dev/dsh-plugin-check)（public）。将本插件作为独立 bundle 安装到 profile（DSH 0.1.5-rc.1（npm））：\\n\\n```sh\\n# 交互式（web）profile\\ndsh plugin --profile web add github:omdsh-dev/dsh-plugin-check\\n# 一次性任务（headless）profile —— dsh run 默认使用 headless\\ndsh plugin --profile headless add github:omdsh-dev/dsh-plugin-check\\n```\\n\\n包内 `dsh.bundle.patch` 会在安装后自动把插件加入 profile 的 layer stack（row id：`tool-plugin-check`）。插件缺失的 peer 依赖（`cordis`、`@deepseek-ai/dsh-tools`）由 profile 的 healed `profiles/node_modules` 回退安装提供。\\n\\n> ⚠️ web 与 headless 是**不同 profile**：web 安装不会自动覆盖 headless；`dsh run` 默认使用 headless profile。Windows 路径使用正斜杠（`C:/...`）。\\n\\n### npm pack tarball 安装\\n\\n本地构建后用 tarball 路径安装（不依赖 GitHub）：\\n\\n```sh\\n# tarball 方式（web 为例；headless 同）\\nnpm pack\\ndsh plugin --profile web add <npm pack 产物 tarball 路径>\\n```\\n\\n### 验证安装\\n\\n```sh\\ndsh --profile web --dump-config | grep tool-plugin-check\\n```\\n\\n### 运行验证\\n\\n```sh\\ndsh run \\\"使用 plugin_check 工具检查一个插件仓库\\\"\\n```\\n\\n### 手动安装与旧版本兼容\\n\\n旧场景（monorepo 集成、不支持 Profile Bundle 的旧快照或插件开发调试环境——本地 junction/symlink、手动编辑 profile 层）。\\n## 测试\\n\\n```bash\\nnode <monorepo>/node_modules/vitest/vitest.mjs run tests   # 38 用例\\n```\\n\\n- `manifest.spec.ts` / `patch.spec.ts` / `build-check.spec.ts`：每项检测的命中与不误报（fixtures 临时目录生成）\\n- `report.spec.ts`：verdict 判定（含 strict 升级）、suggestions 模板、hub-skipped 不升级\\n- `register.spec.ts`：注册契约（AUDIT-CROSS-02 风格）\\n\\n## 自检基线（2026-08-08 实测）\\n\\n组织内 8 个插件（time/encoding/json/calculator/csv/regex/markdown/session-health）**全部 pass、零 error、零 warning**。检查过程发现并修复了 4 个旧插件的真实合规缺陷（tsconfig 缺三件套——重建会产生坏产物；缺 build/prepack scripts）。\\n\\n## 许可\\n\\nMIT\\n\"\n    },\n    {\n      \"path\": \"package.json\",\n      \"content\": \"{\\n  \\\"name\\\": \\\"@omdsh-dev/dsh-plugin-check\\\",\\n  \\\"description\\\": \\\"DSH plugin health checker: scan plugin repos for manifest protocol / patch format / build pitfalls / hub registration, zero-dependency read-only diagnostics\\\",\\n  \\\"version\\\": \\\"0.1.0\\\",\\n  \\\"private\\\": true,\\n  \\\"type\\\": \\\"module\\\",\\n  \\\"main\\\": \\\"lib/index.js\\\",\\n  \\\"types\\\": \\\"lib/types/index.d.ts\\\",\\n  \\\"license\\\": \\\"MIT\\\",\\n  \\\"engines\\\": {\\n    \\\"node\\\": \\\"^22.19.0 || >=24.0.0\\\"\\n  },\\n  \\\"packageManager\\\": \\\"npm@11.16.0\\\",\\n  \\\"scripts\\\": {\\n    \\\"typecheck\\\": \\\"tsc -p tsconfig.json --noEmit\\\",\\n    \\\"build\\\": \\\"tsc -p tsconfig.json\\\",\\n    \\\"test\\\": \\\"vitest run tests\\\",\\n    \\\"check\\\": \\\"npm run typecheck && npm test && npm run build\\\",\\n    \\\"prepack\\\": \\\"npm run build\\\"\\n  },\\n  \\\"peerDependencies\\\": {\\n    \\\"@deepseek-ai/cordis\\\": \\\"^4.0.1\\\",\\n    \\\"@deepseek-ai/dsh-invariants\\\": \\\">=0.0.1-rc.1 <0.2.0\\\",\\n    \\\"@deepseek-ai/dsh-tools\\\": \\\">=0.0.1-rc.1 <0.2.0\\\"\\n  },\\n  \\\"dsh\\\": {\\n    \\\"bundle\\\": {\\n      \\\"patch\\\": \\\"./cordis.patch.yml\\\"\\n    }\\n  },\\n  \\\"exports\\\": {\\n    \\\".\\\": {\\n      \\\"types\\\": \\\"./lib/types/index.d.ts\\\",\\n      \\\"default\\\": \\\"./lib/index.js\\\"\\n    },\\n    \\\"./cordis.patch.yml\\\": \\\"./cordis.patch.yml\\\",\\n    \\\"./package.json\\\": \\\"./package.json\\\"\\n  },\\n  \\\"files\\\": [\\n    \\\"lib\\\",\\n    \\\"src\\\",\\n    \\\"cordis.patch.yml\\\"\\n  ],\\n  \\\"devDependencies\\\": {\\n    \\\"@deepseek-ai/cordis\\\": \\\"^4.0.1\\\",\\n    \\\"@deepseek-ai/dsh-invariants\\\": \\\"^0.1.1-rc.2\\\",\\n    \\\"@deepseek-ai/dsh-tools\\\": \\\"^0.1.1-rc.2\\\",\\n    \\\"@types/node\\\": \\\"^26.2.0\\\",\\n    \\\"typescript\\\": \\\"^7.0.2\\\",\\n    \\\"vitest\\\": \\\"^4.1.10\\\"\\n  }\\n}\\n\"\n    },\n    {\n      \"path\": \"src/index.ts\",\n      \"content\": \"/**\\n * DSH 插件健康检查插件 v2 —— 审查 PC-02/X-01 修复。\\n *\\n * 按项目形态（registry / skill / collection / bundle / tool-bundle / unknown）\\n * 分流检查规则，不再把 TypeScript 工具 bundle 模板当作唯一合规协议：\\n * - registry → dsh.plugin.json 契约校验；\\n * - skill → SKILL.md frontmatter 基本校验；\\n * - collection → catalog.json 结构校验；\\n * - bundle / tool-bundle → 清单 + patch + 构建陷阱；\\n * - unknown → 明确标注 unsupported，不强行 fail。\\n *\\n * 安全边界：只读；路径 containment（防逃逸/symlink）；资源预算；\\n * hub 检查离线优先、失败静默降级。\\n */\\n\\nimport type { Context } from '@deepseek-ai/cordis'\\nimport { defineTool } from '@deepseek-ai/dsh-tools'\\nimport { promises as fs } from 'node:fs'\\nimport { join } from 'node:path'\\nimport { detectKind, type RepoKind } from './form.ts'\\nimport { checkManifest } from './manifest.ts'\\nimport { checkPatch } from './patch.ts'\\nimport { checkBuildPitfalls } from './build-check.ts'\\nimport { checkRegistry } from './registry.ts'\\nimport { checkHubStatus, resolveRepoIdentity } from './hub.ts'\\nimport { checkProfileInstallDocs, checkCoreRowIds, isBundleInstallable } from './ecosystem.ts'\\nimport { parsePatchSections } from './patch.ts'\\nimport { buildRepoReport, CHECK_SCHEMA, type CheckIssue, type RepoReport } from './report.ts'\\n\\nexport const name = '@omdsh-dev/dsh-plugin-check'\\nexport const inject = ['tools']\\n\\ninterface PluginCheckArgs {\\n  action: string\\n  path?: unknown\\n  strict?: unknown\\n}\\n\\n/** 读取 patch 全部条目 id 做 core row 冲突检查。 */\\nasync function checkCoreRowIdsOf(dir: string): Promise<CheckIssue[]> {\\n  try {\\n    const text = await fs.readFile(join(dir, 'cordis.patch.yml'), 'utf8')\\n    const entries = parsePatchSections(text).flatMap(s => s.entries)\\n    return checkCoreRowIds(entries)\\n  } catch {\\n    return [] // 无 patch 文件：由 no-patch/no-bundle-decl 检查覆盖\\n  }\\n}\\n\\n/**\\n * 找出仓库内的 skill 文档：根 SKILL.md，以及 skills/<name>/SKILL.md 的全部直接子目录。\\n * 不只取第一个 nested skill，避免多 skill 仓库被部分校验；排序保证报告稳定。\\n */\\nasync function findSkillFiles(dir: string): Promise<string[]> {\\n  const files: string[] = []\\n  const root = join(dir, 'SKILL.md')\\n  try {\\n    const st = await fs.lstat(root)\\n    if (st.isFile() && !st.isSymbolicLink()) files.push(root)\\n  } catch { /* 根 skill 可不存在 */ }\\n\\n  try {\\n    const entries = await fs.readdir(join(dir, 'skills'), { withFileTypes: true })\\n    for (const entry of entries.sort((a, b) => a.name.localeCompare(b.name))) {\\n      if (!entry.isDirectory() || entry.isSymbolicLink()) continue\\n      const nested = join(dir, 'skills', entry.name, 'SKILL.md')\\n      try {\\n        const st = await fs.lstat(nested)\\n        if (st.isFile() && !st.isSymbolicLink()) files.push(nested)\\n      } catch { /* missing nested skill is handled by the marker check */ }\\n    }\\n  } catch { /* no skills directory */ }\\n  return files\\n}\\n\\n/** skill 形态基本校验：校验根 skill 和全部 skills/<name>/SKILL.md。 */\\nasync function checkSkill(dir: string): Promise<CheckIssue[]> {\\n  const issues: CheckIssue[] = []\\n  const files = await findSkillFiles(dir)\\n  if (files.length === 0) {\\n    issues.push({ code: 'malformed-skill', detail: 'SKILL.md 缺失（根目录或 skills/<name>/SKILL.md）' })\\n    return issues\\n  }\\n\\n  for (const file of files) {\\n    const label = file.slice(dir.length + 1).replaceAll('\\\\\\\\', '/')\\n    let text: string\\n    try {\\n      text = await fs.readFile(file, 'utf8')\\n    } catch {\\n      issues.push({ code: 'malformed-skill', detail: `${label} 不可读` })\\n      continue\\n    }\\n    const m = /^---\\\\r?\\\\n([\\\\s\\\\S]*?)\\\\r?\\\\n---/.exec(text)\\n    if (!m) {\\n      issues.push({ code: 'malformed-skill', detail: `${label} 缺 frontmatter（--- 包裹的 YAML）` })\\n      continue\\n    }\\n    const fm = m[1]!\\n    if (!/^name:\\\\s*\\\\S+/m.test(fm)) issues.push({ code: 'malformed-skill', detail: `${label} frontmatter 缺 name` })\\n    if (!/^description:\\\\s*\\\\S+/m.test(fm)) issues.push({ code: 'malformed-skill', detail: `${label} frontmatter 缺 description` })\\n  }\\n  return issues\\n}\\n\\n/** collection 形态基本校验：catalog.json 的 collection/plugins 结构。 */\\nasync function checkCollection(dir: string): Promise<CheckIssue[]> {\\n  const issues: CheckIssue[] = []\\n  try {\\n    const parsed = JSON.parse(await fs.readFile(join(dir, 'catalog.json'), 'utf8')) as Record<string, unknown>\\n    if (typeof parsed['collection'] !== 'string') {\\n      issues.push({ code: 'malformed-collection', detail: 'catalog.json 缺 collection 字段' })\\n    }\\n    if (!Array.isArray(parsed['plugins'])) {\\n      issues.push({ code: 'malformed-collection', detail: 'catalog.json 缺 plugins 数组' })\\n    }\\n  } catch {\\n    issues.push({ code: 'malformed-collection', detail: 'catalog.json 缺失或非法 JSON' })\\n  }\\n  return issues\\n}\\n\\nexport type HubStatusChecker = typeof checkHubStatus\\n\\n/** 检查单个仓库（按形态分流）。hub checker 可注入，便于离线测试/批量调用复用 catalog。 */\\nexport async function checkRepo(\\n  dir: string,\\n  strict: boolean,\\n  hubChecker: HubStatusChecker = checkHubStatus,\\n): Promise<RepoReport> {\\n  const kind: RepoKind = await detectKind(dir)\\n  const repo = await resolveRepoIdentity(dir)\\n  const issues: CheckIssue[] = []\\n\\n  switch (kind) {\\n    case 'registry': {\\n      issues.push(...await checkRegistry(dir))\\n      break\\n    }\\n    case 'skill': {\\n      issues.push(...await checkSkill(dir))\\n      break\\n    }\\n    case 'collection': {\\n      issues.push(...await checkCollection(dir))\\n      issues.push(...await checkProfileInstallDocs(dir, kind))\\n      break\\n    }\\n    case 'tool-bundle':\\n    case 'bundle': {\\n      const { issues: manifestIssues, pkg } = await checkManifest(dir)\\n      issues.push(...manifestIssues)\\n      if (pkg !== null) {\\n        const patchIssues = await checkPatch(dir, kind, pkg['name'] as string | undefined)\\n        issues.push(...patchIssues)\\n        issues.push(...await checkBuildPitfalls(dir, kind, pkg))\\n        // 生态合规（plan §4.5）：core row id + 安装边界文档\\n        issues.push(...await checkCoreRowIdsOf(dir))\\n        const docs = await checkProfileInstallDocs(dir, kind)\\n        issues.push(...docs)\\n        const hasPatchDecl = (pkg['dsh'] as { bundle?: { patch?: unknown } } | undefined)?.bundle?.patch !== undefined\\n        if (!isBundleInstallable(hasPatchDecl, docs)) {\\n          issues.push({ code: 'manual-install-only', detail: '无法通过标准 Profile Bundle 安装（缺 dsh.bundle.patch 或 README 无 dsh plugin --profile add 示例）——补 patch 并在 README 首位给出标准安装命令' })\\n        }\\n      }\\n      break\\n    }\\n    case 'unknown':\\n    case 'infra': {\\n      issues.push({ code: 'unsupported-kind', detail: `仓库形态为 ${kind === 'infra' ? 'infra（多包/基础设施，无 bundle 入口）' : 'unknown（无法识别）'}——已跳过详细检查` })\\n      break\\n    }\\n  }\\n\\n  // hub 状态（registry/skill/collection/bundle 都查；unknown/infra 跳过）\\n  if (kind !== 'unknown' && kind !== 'infra') {\\n    const hub = await hubChecker(repo, kind)\\n    issues.push(...hub.issues)\\n  }\\n\\n  return buildRepoReport(repo, dir, kind, issues, strict)\\n}\\n\\n/** 扫描目录下所有 dsh-* 插件仓库并逐个检查（lstat 跳过 symlink，仓库数预算）。 */\\nexport async function scanDir(parent: string, strict: boolean): Promise<{ root: string; scanned: number; reports: RepoReport[] }> {\\n  const reports: RepoReport[] = []\\n  let entries: string[] = []\\n  try {\\n    entries = await fs.readdir(parent)\\n  } catch {\\n    throw new Error(`plugin_check: cannot read directory: ${parent}`)\\n  }\\n  const MAX_REPOS = 50\\n  for (const e of entries) {\\n    if (reports.length >= MAX_REPOS) break\\n    if (!e.startsWith('dsh-')) continue\\n    const full = join(parent, e)\\n    let st\\n    try { st = await fs.lstat(full) } catch { continue }\\n    if (!st.isDirectory() || st.isSymbolicLink()) continue\\n    // 有 package.json、dsh.plugin.json、SKILL.md、catalog.json，或 skills/*/SKILL.md 才算项目。\\n    // skill 仓库（例如 dsh-plugin-dev）通常把 SKILL.md 放在 skills/<name>/ 下。\\n    let marker = false\\n    for (const m of ['package.json', 'dsh.plugin.json', 'SKILL.md', 'catalog.json']) {\\n      try { await fs.access(join(full, m)); marker = true; break } catch { /* 继续 */ }\\n    }\\n    if (!marker) {\\n      try {\\n        const skillEntries = await fs.readdir(join(full, 'skills'), { withFileTypes: true })\\n        marker = skillEntries.some(entry => entry.isDirectory())\\n          && (await Promise.all(skillEntries.filter(entry => entry.isDirectory()).map(async entry => {\\n            try { await fs.access(join(full, 'skills', entry.name, 'SKILL.md')); return true } catch { return false }\\n          }))).some(Boolean)\\n      } catch { /* 无 skills 目录 */ }\\n    }\\n    if (!marker) continue\\n    reports.push(await checkRepo(full, strict))\\n  }\\n  return { root: parent, scanned: reports.length, reports }\\n}\\n\\nfunction runAction(args: PluginCheckArgs): Promise<string> {\\n  const strict = args.strict === true\\n  const target = typeof args.path === 'string' && args.path !== '' ? args.path : process.cwd()\\n\\n  switch (args.action) {\\n    case 'check':\\n      return checkRepo(target, strict).then(r => JSON.stringify(r))\\n    case 'scan':\\n      return scanDir(target, strict).then(r => JSON.stringify(r))\\n    case 'schema':\\n      return Promise.resolve(JSON.stringify(CHECK_SCHEMA.map(({ code, severity, description, appliesTo }) => ({ code, severity, description, appliesTo }))))\\n    default:\\n      return Promise.reject(new Error(`plugin_check: unknown action \\\"${args.action}\\\"`))\\n  }\\n}\\n\\nexport function apply(ctx: Context): void {\\n  ctx.tools.register(defineTool({\\n    name: 'plugin_check',\\n    description:\\n      'Diagnose a dsh plugin repository by form (registry / skill / collection / bundle / tool-bundle): ' +\\n      'manifest protocol, dsh.plugin.json contract, cordis.patch.yml format, build pitfalls, hub registration. ' +\\n      'Actions: check (single repo directory), scan (all dsh-* projects under a parent directory), ' +\\n      'schema (check items with per-form applicability). Read-only: never modifies or builds the checked ' +\\n      'repository. path defaults to the current working directory; strict=true promotes warnings to errors.',\\n    parameters: {\\n      action: {\\n        type: 'string',\\n        required: true,\\n        enum: ['check', 'scan', 'schema'],\\n        description: 'Operation to perform.',\\n      },\\n      path: {\\n        type: 'string',\\n        description: 'Plugin repository directory (check) or parent directory (scan). Default: current working directory.',\\n      },\\n      strict: {\\n        type: 'boolean',\\n        description: 'Strict mode: treat warnings as errors in the verdict. Default false.',\\n      },\\n    },\\n    output: {\\n      schema: { type: 'string' },\\n      render: (_args, value) => [{ type: 'text', text: value }],\\n    },\\n    execute: args => runAction(args as PluginCheckArgs),\\n    timeoutMs: 5000,\\n  }))\\n}\\n\"\n    },\n    {\n      \"path\": \"cordis.patch.yml\",\n      \"content\": \"# dsh bundle patch: inserts this plugin into a profile's layer stack (0806+).\\n- insert:\\n    - id: tool-plugin-check\\n      name: '@omdsh-dev/dsh-plugin-check'\\n\"\n    }\n  ],\n  \"inventory\": {\n    \"schema_version\": 1,\n    \"revision\": \"5bf7beb29a78d0211e2b3bdccfd1222e6b2bc1cc\",\n    \"component\": \"\",\n    \"coverage\": \"git tracked files at exact commit; component scope only\",\n    \"omitted_non_regular\": [],\n    \"tools\": {\n      \"loc\": {\n        \"name\": \"sloc\",\n        \"version\": \"0.3.2\",\n        \"command\": \"node node_modules/sloc/bin/sloc --format json --details <selected-files-directory>\"\n      },\n      \"parser\": {\n        \"name\": \"typescript\",\n        \"version\": \"5.9.3\"\n      }\n    },\n    \"content_digest\": \"c4bb65801c367d003b6377a62e60e1e3d9be7d06fcc4ab6fa285fdbe4b26eced\",\n    \"groups\": [\n      {\n        \"extension\": \".js\",\n        \"role\": \"source\",\n        \"files\": 11,\n        \"lines\": 1514,\n        \"code\": 1254,\n        \"comments\": 280,\n        \"blank\": 0\n      },\n      {\n        \"extension\": \".md\",\n        \"role\": \"source\",\n        \"files\": 2,\n        \"lines\": 275,\n        \"words\": 2340\n      },\n      {\n        \"extension\": \".ts\",\n        \"role\": \"source\",\n        \"files\": 11,\n        \"lines\": 1625,\n        \"code\": 1242,\n        \"comments\": 262,\n        \"blank\": 143\n      },\n      {\n        \"extension\": \".ts\",\n        \"role\": \"test\",\n        \"files\": 9,\n        \"lines\": 977,\n        \"code\": 864,\n        \"comments\": 16,\n        \"blank\": 103\n      }\n    ],\n    \"excluded\": [\n      {\n        \"path\": \"lib/types/build-check.d.ts\",\n        \"reason\": \"generated/dependency/vendor/declaration heuristic; review exclusions\"\n      },\n      {\n        \"path\": \"lib/types/ecosystem.d.ts\",\n        \"reason\": \"generated/dependency/vendor/declaration heuristic; review exclusions\"\n      },\n      {\n        \"path\": \"lib/types/form.d.ts\",\n        \"reason\": \"generated/dependency/vendor/declaration heuristic; review exclusions\"\n      },\n      {\n        \"path\": \"lib/types/hub.d.ts\",\n        \"reason\": \"generated/dependency/vendor/declaration heuristic; review exclusions\"\n      },\n      {\n        \"path\": \"lib/types/index.d.ts\",\n        \"reason\": \"generated/dependency/vendor/declaration heuristic; review exclusions\"\n      },\n      {\n        \"path\": \"lib/types/invariant.d.ts\",\n        \"reason\": \"generated/dependency/vendor/declaration heuristic; review exclusions\"\n      },\n      {\n        \"path\": \"lib/types/manifest.d.ts\",\n        \"reason\": \"generated/dependency/vendor/declaration heuristic; review exclusions\"\n      },\n      {\n        \"path\": \"lib/types/patch.d.ts\",\n        \"reason\": \"generated/dependency/vendor/declaration heuristic; review exclusions\"\n      },\n      {\n        \"path\": \"lib/types/paths.d.ts\",\n        \"reason\": \"generated/dependency/vendor/declaration heuristic; review exclusions\"\n      },\n      {\n        \"path\": \"lib/types/registry.d.ts\",\n        \"reason\": \"generated/dependency/vendor/declaration heuristic; review exclusions\"\n      },\n      {\n        \"path\": \"lib/types/report.d.ts\",\n        \"reason\": \"generated/dependency/vendor/declaration heuristic; review exclusions\"\n      }\n    ],\n    \"skills\": {\n      \"entry_candidates\": [],\n      \"non_example_candidates\": 0,\n      \"status\": \"ownership_and_runtime_registration_require_review\"\n    },\n    \"capabilities\": {\n      \"agents\": [],\n      \"tools\": [\n        {\n          \"path\": \"lib/index.js\",\n          \"line\": 243,\n          \"api\": \"ctx.tools.register\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"lib/index.js\",\n          \"line\": 243,\n          \"api\": \"defineTool\",\n          \"name\": \"plugin_check\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"src/index.ts\",\n          \"line\": 239,\n          \"api\": \"ctx.tools.register\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"src/index.ts\",\n          \"line\": 239,\n          \"api\": \"defineTool\",\n          \"name\": \"plugin_check\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        }\n      ],\n      \"commands\": [],\n      \"events\": [],\n      \"timers\": [],\n      \"ui\": []\n    },\n    \"capability_summary\": {\n      \"agents\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"tools\": {\n        \"literal_names\": [\n          \"plugin_check\"\n        ],\n        \"unresolved_sites\": 2,\n        \"literal_count\": 1,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"commands\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"events\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"timers\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"ui\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      }\n    },\n    \"parse_errors\": [],\n    \"limitations\": [\n      \"LOC uses pinned sloc total; comment and source counts can overlap. Files use visible synthetic staging names because sloc ignores dot-prefixed paths; Markdown is staged as HTML for total lines only, and cjs/mts/cts are staged as js/ts because CLI aliases are ineffective.\",\n      \"Markdown words: one Han character or one contiguous non-Han letter/number word; markup and fenced code included.\",\n      \"Generated/vendor exclusions are heuristics; manually identify copied or bundled third-party code.\",\n      \"Agent counts are preset-definition candidates, not AGENTS.md, prompt roles, spawned instances or runtime availability.\",\n      \"Zero static candidates means not detected, not confirmed absent. YAML/JSON preset composition, aliases, dynamic factories and external providers need manual review.\"\n    ]\n  }\n}\n",
+            "sha256": "81a875caf3071b3823bfb3d51b9f02e2b5838cc350a86e448e3976f3ce7db331"
+        }
+    },
+    "unavailable_artifacts": []
+}

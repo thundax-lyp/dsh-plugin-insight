@@ -1,0 +1,45 @@
+{
+    "repository": "wloops/dsh-git-worktree",
+    "repository_id": 1334876142,
+    "captured_at": "2026-12-02T04:21:16.756Z",
+    "window_start": "2026-11-02T04:21:16.756Z",
+    "stars": 23,
+    "pushed_at": "2026-11-20T11:12:33Z",
+    "issues": {
+        "open": 2,
+        "closed": 13,
+        "created_30d": 2,
+        "closed_30d": 4,
+        "updated_30d": 6
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-01T06:25:58.838Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "55eee059a45e28669256741535962728271301f1",
+        "blob_sha": "6fb2293b0e4c4551c522551ac4e4bb8a5851407f",
+        "errors_blob_sha": "1c468a529a786760980288ae9699c4672e11423a",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-git-worktree",
+        "captured_at": "2026-12-02T02:45:46.589Z",
+        "window_start": "2026-11-02",
+        "window_end": "2026-12-01",
+        "downloads_30d": 3715,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-02:2026-12-01/dsh-git-worktree",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-08-15T08:00:10.148Z",
+            "captured_at": "2026-12-02T02:45:46.589Z",
+            "source_url": "https://registry.npmjs.org/dsh-git-worktree",
+            "error": null,
+            "latest_version": "0.12.6",
+            "latest_published_at": "2026-11-20T11:21:03.466Z",
+            "latest_error": null
+        }
+    }
+}

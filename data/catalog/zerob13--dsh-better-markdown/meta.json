@@ -1,0 +1,45 @@
+{
+    "repository": "zerob13/dsh-better-markdown",
+    "repository_id": 1335678174,
+    "captured_at": "2026-12-02T03:14:18.784Z",
+    "window_start": "2026-11-02T03:14:18.784Z",
+    "stars": 25,
+    "pushed_at": "2026-08-17T01:55:52Z",
+    "issues": {
+        "open": 3,
+        "closed": 0,
+        "created_30d": 0,
+        "closed_30d": 0,
+        "updated_30d": 0
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-01T06:25:58.838Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "ee6017ac42b8e6cf55c8a7e53452c5b0a846f007",
+        "blob_sha": "3a3b4806e59e1b65d2c808e015e68c2bd93f32a6",
+        "errors_blob_sha": "368a43e56e143ad4319977f60d0238a309613cd2",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-better-markdown",
+        "captured_at": "2026-12-02T03:14:18.784Z",
+        "window_start": "2026-11-02",
+        "window_end": "2026-12-01",
+        "downloads_30d": 791,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-02:2026-12-01/dsh-better-markdown",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-08-16T06:47:15.493Z",
+            "captured_at": "2026-12-02T03:14:18.784Z",
+            "source_url": "https://registry.npmjs.org/dsh-better-markdown",
+            "error": null,
+            "latest_version": "0.1.2",
+            "latest_published_at": "2026-08-17T01:56:36.582Z",
+            "latest_error": null
+        }
+    }
+}

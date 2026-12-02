@@ -1,34 +1,34 @@
 {
     "repository": "Yuuyuko-uu/dsh-speak-up",
     "repository_id": 1421952578,
-    "captured_at": "2026-11-11T01:54:58.798Z",
-    "window_start": "2026-10-12T01:54:58.798Z",
-    "stars": 232,
-    "pushed_at": "2026-11-07T09:36:48Z",
+    "captured_at": "2026-12-02T03:14:18.784Z",
+    "window_start": "2026-11-02T03:14:18.784Z",
+    "stars": 241,
+    "pushed_at": "2026-11-23T04:34:18Z",
     "issues": {
         "open": 0,
-        "closed": 7,
-        "created_30d": 7,
-        "closed_30d": 7,
-        "updated_30d": 7
+        "closed": 10,
+        "created_30d": 4,
+        "closed_30d": 4,
+        "updated_30d": 4
     },
     "errors": [],
     "archived": false,
     "npm": {
         "package_name": "dsh-speak-up",
-        "captured_at": "2026-11-10T03:36:50.711Z",
-        "window_start": "2026-10-11",
-        "window_end": "2026-11-09",
-        "downloads_30d": 17987,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-11:2026-11-09/dsh-speak-up",
+        "captured_at": "2026-11-23T12:56:04.313Z",
+        "window_start": "2026-10-24",
+        "window_end": "2026-11-22",
+        "downloads_30d": 29219,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-24:2026-11-22/dsh-speak-up",
         "error": null,
         "publication": {
             "first_published_at": "2026-10-30T05:43:37.860Z",
-            "captured_at": "2026-11-10T03:36:50.711Z",
+            "captured_at": "2026-11-23T12:56:04.313Z",
             "source_url": "https://registry.npmjs.org/dsh-speak-up",
             "error": null,
-            "latest_version": "0.3.1",
-            "latest_published_at": "2026-11-07T09:29:23.770Z",
+            "latest_version": "0.3.4",
+            "latest_published_at": "2026-11-23T05:35:01.025Z",
             "latest_error": null
         }
     }

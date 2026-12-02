@@ -2,17 +2,17 @@
 
 [返回分类](../../views/categories/INFRASTRUCTURE.md) · [返回首页](../../../README.md)
 
-源码版本：[0af7b23](https://github.com/zhu1090093659/dsh-web/tree/0af7b234f79e386634fbbfc7e99fd2ebd3ec0d7b)
+源码版本：[650a47c](https://github.com/zhu1090093659/dsh-web/tree/650a47c33279ffd2aeacca6541ea4bd549ad4e2c)
 
 <!-- BEGIN META -->
-[![GitHub ★ 10,404](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=10%2C404&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/zhu1090093659/dsh-web)
+[![GitHub ★ 10,702](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=10%2C702&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/zhu1090093659/dsh-web)
 <!-- END META -->
 
 > **功能**：通过 Git 根清单为 DeepSeek Harness 装配 Web 界面组件和兼容层。
 
-> **亮点**：[Q01](#research-q01) 和 [Q02](#research-q02) 显示，清单把同一家族的 Loader 行和独立组件放到一个安装入口，并保留配置中的启停条件。
+> **亮点**：[Q01](#research-q01) 体现一个 Git 清单可以审阅兼容层和各业务插件的装配，而子包保有各自浏览器入口。[Q02](#research-q02) 的平台与服务依赖仍可具体检查。
 
-> **主要限制**：[Q02](#research-q02) 显示固定根提交仍留下 npm 解析差异，[Q03](#research-q03) 的壳诊断范围也不能覆盖所有直挂组件。
+> **主要限制**：[Q02](#research-q02) 的固定源码与可变依赖解析会产生不同结果。[Q03](#research-q03) 的兼容壳诊断也不覆盖新版所有直挂项。
 
 **本文目录**
 
@@ -26,11 +26,11 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 挂根包和直接使用聚合包有何实际差别？](#detail-section-11)
-  - [Q02 · 同一固定提交所见组件为何可能装成不同组合？](#detail-section-12)
-  - [Q03 · 退役行和诊断路由怎样处理旧配置与加载失败？](#detail-section-13)
-  - [Q04 · 代表性子包有哪些可观察的新版行为？](#detail-section-14)
-  - [Q05 · 部署和退出的成本、建议及装配预检怎么验证？](#detail-section-15)
+  - [Q01 · 根 Git 和 npm 聚合包各提供什么？](#detail-section-11)
+  - [Q02 · 固定根清单后为什么还要核对解析和启停？](#detail-section-12)
+  - [Q03 · 退役行、直接挂载和兼容壳诊断该怎么看？](#detail-section-13)
+  - [Q04 · 如何带着上一轮三个子包结论验收当前装配？](#detail-section-14)
+  - [Q05 · 小范围装配预检要怎样验证部分挂载和退出？](#detail-section-15)
 
 <a id="detail-section-1"></a>
 
@@ -40,9 +40,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：希望在已有 DSH Web profile 统一安装设置、市场和任务看板的维护者，可以先在隔离 profile 检查根载具。
+> **用途**：[Q01](#research-q01) 的对象是需要同一 DSH Web profile 提供设置、市场和任务看板入口的维护人员。
 
-原办法是直接安装 npm 聚合包或按需添加独立组件。只需要一个功能时可以核对更少的依赖。
+直接安装 npm 聚合包可取得同一类组合；独立装组件的改动范围更小，但多项能力需逐个选包与管理。本对象的增量是可审阅的根装配入口。
 
 <a id="detail-section-3"></a>
 
@@ -51,64 +51,64 @@
 #### 能力
 
 | 能力 | 主要用途 | 使用条件与边界 |
-|---|---|---|
-| 聚合 patch | 挂载家族设置、市场与任务 | 依赖包解析与开关 |
-| 旧壳兼容 | 让常见退役行静默退出 | 适用于经过兼容壳的部署 |
-| 本地诊断 | 查看部分挂载失败 | 路由按 socket 限制回环 |
+| --- | --- | --- |
+| 聚合装配 | 在一个配置选择多组件 | 固定补丁和锁版本分别核对 |
+| 兼容层 | 提供部分插件需要的 DOM 标记 | 依赖 Web 外壳，子包界面独立 |
+| 兼容诊断 | 核对旧壳负责编排的失败 | 依赖本机诊断，不覆盖所有独立组件 |
 
 #### 启动与依赖
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
-|---|---|---|---|
-| DSH 及 npm 聚合依赖 | 常规部署必需 | 补丁装载 | 入口未挂载或组件缺失 |
-| 可解析子包 | 对应组件必需 | 提供真实 Host 与客户端 | 对应能力不可用 |
-| 用户 profile 配置 | 保持实际入口一致 | 开关和环境解析 | 可能冲突或依赖未就绪 |
+| --- | --- | --- | --- |
+| DSH Web 和 Loader | 必需 | 解析根装配及客户端 | 行或客户端不生效 |
+| npm 依赖布局 | 必需 | 解析各真实子包 | 可能部分挂载 |
+| Task Board 及 SSH 服务 | 仅 SSH 提供方 | 登记远端看板扩展 | 扩展等待服务 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
-|---|---|---|
-| 准备 | 维护者选定一个入口和隔离 profile | 对齐宿主与依赖图 |
-| 验收 | 重启后检查设置与看板 | 入口和实际操作出现 |
-| 退出 | 切回原 profile | 核对原功能，再单独处置样例资料 |
+| --- | --- | --- |
+| 准备 | 维护者保留原配置并选单一入口 | 固定根与解析版本 |
+| 加载 | 宿主读取装配与实际组件 | 逐项核对开关和有效行 |
+| 核对 | 用户操作独立设置和看板 | 出现差异则恢复旧 profile |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
-|---|---|---|---|
-| 首次使用 | 包和依赖下载 | 对照 profile 与组件 | 实际安装耗时未知 |
-| 持续使用 | 功能组件按需占用资源 | 排查版本及独立能力 | 日常负担未测 |
-| 失败恢复 | 可能重复下载安装 | 切回原 profile 与核对入口 | 复原时间未知 |
+| --- | --- | --- | --- |
+| 首次 | 包下载和依赖缓存 | 核对审批、包和宿主 | 时间无实测 |
+| 持续 | 组件各自依赖和资源 | 复核版本、开关和退役 | 独立运营成本未知 |
+| 失败恢复 | 额外重装空间不明 | 核对部分挂载并恢复配置 | 持久数据回退时长未知 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
-|---|---|---|
-| 装配 | 家族行与真实组件挂载 | 实际 npm 解析版本 |
-| 兼容 | 识别退役项目和部分错误 | 全部组件故障隔离能力 |
-| 使用 | 有明确代表组件入口 | 实机配置和任务可用性 |
+| --- | --- | --- |
+| 装配 | 兼容层和多条直挂真实包 | 真实 profile 的结果等价 |
+| 维护 | 旧壳对它管理的故障记录降级 | 全部直挂组件的故障覆盖 |
+| 预检 | 可从静态补丁核对版本和开关 | 能否减少运维时间 |
 
-> **思考**：[Q02](#research-q02) 显示固定根提交仍留下 npm 解析差异，[Q03](#research-q03) 的壳诊断范围也不能覆盖所有直挂组件。
+> **思考**：[Q02](#research-q02) 的固定源码与可变依赖解析会产生不同结果。[Q03](#research-q03) 的兼容壳诊断也不覆盖新版所有直挂项。
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q01](#research-q01) 和 [Q02](#research-q02) 显示，清单把同一家族的 Loader 行和独立组件放到一个安装入口，并保留配置中的启停条件。
+> **亮点**：[Q01](#research-q01) 体现一个 Git 清单可以审阅兼容层和各业务插件的装配，而子包保有各自浏览器入口。[Q02](#research-q02) 的平台与服务依赖仍可具体检查。
 
-[Q01](#research-q01) 将生成行、命名和开关同步维护。[Q03](#research-q03) 将退役处理与记录原因分开，直挂组件仍受宿主管理。
+[Q02](#research-q02) 将成组声明与服务接线分开，[Q03](#research-q03) 提供旧壳边界，[Q04](#research-q04) 标明代表子包独立的失败和状态语义。
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-[Q02](#research-q02) 显示固定根提交仍留下 npm 解析差异，[Q03](#research-q03) 的壳诊断范围也不能覆盖所有直挂组件。
+[Q02](#research-q02) 的固定源码与可变依赖解析会产生不同结果。[Q03](#research-q03) 的兼容壳诊断也不覆盖新版所有直挂项。
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-[Q05](#research-q05) 把观察限定在固定入口和隔离 profile。发现重复行或挂载失败时退回原环境。
+在隔离 profile 按 [Q05](#research-q05) 核对两项真实操作及退出。若单独对子包就能完成任务，应从其部署和证据开始。
 
 <a id="detail-section-7"></a>
 
@@ -116,18 +116,18 @@
 
 **核查状态**：已检查源码。
 
-已追踪根装配、部分兼容行为与代表性子包更新。实际安装、子包解析、重启与跨版本运行仍待验证。
+固定源码已确认根装配、子包与旧壳边界；可用性、真实故障和预检收益未验证。
 
-- 已检查：作者 README、包清单、源码路径 package.json、packages/dsh-web-all/aggregate.yml、scripts/aggregate.mjs、packages/dsh-web-all/cordis.patch.yml、README.md、packages/dsh-web-all/package.json、packages/dsh-web-all/src/retired-plugins.generated.ts、packages/dsh-web-all/src/shell.ts、packages/dsh-web-all/src/client/index.ts、packages/dsh-browser-view/src/host/service.ts、packages/dsh-skill-explorer/src/routes.ts、packages/dsh-usage/src/core/adapters.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 README.md、package.json、packages/dsh-browser-view/src/host/service.ts、packages/dsh-skill-explorer/src/routes.ts、packages/dsh-task-board-ssh/src/index.ts、packages/dsh-usage/src/core/adapters.ts、packages/dsh-web-all/aggregate.yml、packages/dsh-web-all/cordis.patch.yml、packages/dsh-web-all/package.json、packages/dsh-web-all/src/client/index.ts、packages/dsh-web-all/src/retired-plugins.generated.ts、packages/dsh-web-all/src/shell.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：根 Git 载具、生成清单、代表子包固定源码及旧壳兼容。资产、全部家族组件和实际部署未逐一审计；未执行宿主或组件。
-- 下一步：用两个隔离 profile 对照根和 npm 后的锁、挂载 ID 与实际窗口。对 [Q05](#research-q05) 的预检假设加入重复行、无组件与旧退役行。
+- 边界：研究根 Git 装配与代表性真实子包入口，未继承这些子包的正式结论或运行热度。
+- 下一步：检查真实解析版本、Loader 行和用户动作后才可判断组合试用。退役、宿主授权及退出在隔离 profile 核对。
 
 **分析版本**
 
 - **仓库**：[zhu1090093659/dsh-web](https://github.com/zhu1090093659/dsh-web)
-- **版本号**：0.4.18（[固定提交 0af7b23](https://github.com/zhu1090093659/dsh-web/tree/0af7b234f79e386634fbbfc7e99fd2ebd3ec0d7b)）
-- **版本日期**：2026-11-14（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：0.4.22（[固定提交 650a47c](https://github.com/zhu1090093659/dsh-web/tree/650a47c33279ffd2aeacca6541ea4bd549ad4e2c)）
+- **版本日期**：2026-12-01（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -135,9 +135,9 @@
 
 <a id="innovation"></a>
 
-[Q05](#research-q05) 提出安装前用实际 profile 检查组件解析、重复行及退役映射，比较能否减少装到一半才出现的错误。
+[Q05](#research-q05) 提出安装前对照目标 profile 的加载行、锁中版本和退役映射；若仍漏半挂载或未减少排障链路则否定效果。
 
-用两个隔离 profile 对照根和 npm 后的锁、挂载 ID 与实际窗口。对 [Q05](#research-q05) 的预检假设加入重复行、无组件与旧退役行。
+检查真实解析版本、Loader 行和用户动作后才可判断组合试用。退役、宿主授权及退出在隔离 profile 核对。
 
 <a id="detail-section-9"></a>
 
@@ -150,54 +150,58 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 1386 | 80446 | — | — | 1861359 |
-| .mjs | source | 73 | 18646 | 12971 | 4505 | — |
-| .tsx | source | 134 | 35647 | 26725 | 7211 | — |
-| .ts | source | 753 | 173860 | 106179 | 56872 | — |
-| .js | source | 32 | 17104 | 13816 | 3208 | — |
-| .ts | test | 474 | 123820 | 89945 | 23689 | — |
-| .tsx | test | 88 | 23451 | 16757 | 4103 | — |
+| .md | source | 1420 | 82168 | — | — | 1904490 |
+| .mjs | source | 74 | 19542 | 13491 | 4845 | — |
+| .tsx | source | 136 | 36629 | 27483 | 7359 | — |
+| .ts | source | 749 | 173149 | 106443 | 55862 | — |
+| .js | source | 36 | 22067 | 18005 | 4028 | — |
+| .ts | test | 466 | 124489 | 89683 | 23622 | — |
+| .tsx | test | 91 | 24202 | 17302 | 4195 | — |
+| .md | example | 1 | 48 | — | — | 297 |
 | .ts | example | 4 | 52 | 22 | 27 | — |
-| .mjs | test | 45 | 11564 | 9022 | 1786 | — |
-| .cjs | source | 2 | 146 | 79 | 87 | — |
+| .mjs | test | 46 | 11826 | 9225 | 1829 | — |
+| .cjs | source | 3 | 436 | 315 | 119 | — |
 
 </details>
 
 **活跃度**
 
-Issue 活跃度数据暂未获取（查询日期：2026-11-14），可前往 [GitHub Issues](https://github.com/zhu1090093659/dsh-web/issues) 查看。
+[![Issue 未关闭 1](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=1&color=737b86&logo=github)](https://github.com/zhu1090093659/dsh-web/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 102](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=102&color=737b86&logo=github)](https://github.com/zhu1090093659/dsh-web/issues?q=is%3Aissue+created%3A2026-11-02T02%3A09%3A25.610Z..2026-12-02T02%3A09%3A25.610Z) [![近30天关闭 101](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=101&color=737b86&logo=github)](https://github.com/zhu1090093659/dsh-web/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-02T02%3A09%3A25.610Z..2026-12-02T02%3A09%3A25.610Z)
+
+
+
+统计日期：2026-12-02。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：在已有 DSH Web profile 中使用聚合配置时，怎样确认预期组件、真实挂载和故障退出条件？
+**插件研究总目标**：已有 DSH Web 的维护者能否用固定根清单获得可核对的一组界面组件，新版本的组合、诊断和退出条件是什么？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 挂根包和直接使用聚合包有何实际差别？
+### Q01 · 根 Git 和 npm 聚合包各提供什么？
 
 **研究主题**：场景与需求、贡献与相对优势、功能与机制
 
 #### 完整回答
 
-已有 DSH Web profile、想在同一实例准备设置、市场与任务看板的人，可以选择根仓库 bundle 入口，相比逐个管理包可复用一致的装配表。根 package private，files 仅包括包清单、聚合补丁和语言资源，运行依赖 npm @linxin666/dsh-web-all。当前生成器将各组件的 patch 行统一为 web-ui 命名空间，检查重复 ID，保留原包名及平台字段。实际补丁中除兼容行之外，市场、管理器、看板都直接挂真实组件名，浏览器入口由实际包映射。根 Git 和直接 npm 安装都以同类聚合表为目标；同一 profile 同时加载两者可能重复 ID。若只用一个功能，单独组件可减少依赖和排障范围。
+旧 root 0.4.18 至当前 0.4.22 的实质是更新组合，根私有字段并不消除显式 DSH 装配。它只提供清单、补丁与语言资源；根补丁把兼容层、设置、市场、看板等行交给 Loader。设置与看板有独立包入口，兼容半侧只适配宿主 DOM，家族插件各自提供浏览器入口。对于需要同一 profile 中多项界面能力的维护者，采用根 bundle 将手工枚举改为一次拿到可审阅的组合；若只用任务看板，单包能缩小差异和故障面。文档声称 Git 和 npm 等效并提醒择一，是否真的等效仍要核对解析版本、实际挂载行和一项操作。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[package.json:1-18](https://github.com/zhu1090093659/dsh-web/blob/0af7b234f79e386634fbbfc7e99fd2ebd3ec0d7b/package.json#L1-L18)
+**依据 1 · 源码核查**：[package.json:2-18](https://github.com/zhu1090093659/dsh-web/blob/650a47c33279ffd2aeacca6541ea4bd549ad4e2c/package.json#L2-L18)
 
-Git 根为私有 bundle 载具，依赖 npm 聚合包。
+根为私有 Git 装配入口，显式声明聚合补丁并依赖发布包。
 
 <details>
-<summary>查看原文（18行）</summary>
+<summary>查看原文（17行）</summary>
 
 ```text
-{
   "name": "dsh-web",
-  "version": "0.4.18",
+  "version": "0.4.22",
   "private": true,
   "description": "DeepSeek Harness Web GUI 插件全家桶。皮肤、宠物与社区插件索引已拆分为独立仓库（dsh-skins / dsh-pet / dsh-community-plugins），本仓通过 npm 包内置它们。",
   "dsh": {
@@ -211,88 +215,18 @@ Git 根为私有 bundle 载具，依赖 npm 聚合包。
     "locale"
   ],
   "dependencies": {
-    "@linxin666/dsh-web-all": "^0.4.18"
+    "@linxin666/dsh-web-all": "^0.4.22"
   },
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[packages/dsh-web-all/aggregate.yml:15-35](https://github.com/zhu1090093659/dsh-web/blob/0af7b234f79e386634fbbfc7e99fd2ebd3ec0d7b/packages/dsh-web-all/aggregate.yml#L15-L35)
+**依据 2 · 源码核查**：[packages/dsh-web-all/cordis.patch.yml:8-31](https://github.com/zhu1090093659/dsh-web/blob/650a47c33279ffd2aeacca6541ea4bd549ad4e2c/packages/dsh-web-all/cordis.patch.yml#L8-L31)
 
-生成器输入含家族顺序和旧 Git 图谱处理。
-
-<details>
-<summary>查看原文（21行）</summary>
-
-```text
-patchFrom:
-  - ../dsh-web-settings
-  - ../dsh-plugin-manager
-  - ../dsh-market
-  - ../dsh-task-board
-  # dsh-task-board-github 必须紧跟看板之后：它是看板的外部提供方扩展
-  # （GitHub Issues 同步），聚合展开的行序就是浏览器半区与宿主半区的装载
-  # 顺序，扩展向看板的提供方席位登记之前看板必须先就位。
-  - ../dsh-task-board-github
-  # dsh-task-board-team 是看板的第二个外部提供方（团队协作 / team-hub），同样
-  # 必须排在 `../dsh-task-board` 之后：它向看板的提供方席位与能力面登记，装载顺序
-  # 反了只是多等一次服务，但两份清单保持「提供方紧跟看板」的同一读法。
-  - ../dsh-task-board-team
-  # dsh-agents 紧跟在看板这一对之后：它也是「定义 + 真实会话执行」的家族面，用户在同
-  # 一处找它们。这只是阅读上的归类，没有装载顺序依赖——它只用官方服务（宿主半区
-  # systemPrompt / typertGateway / webServer，浏览器半区 locale / renderer / sidebar /
-  # slots），自己的侧栏行与主区页面经 slots.inject 声明（行 order 30），不占任何家族
-  # 行的席位，因此前后挪动不会改变谁先就位。
-  - ../dsh-agents
-  # dsh-git-graph 已彻底移除（包目录删除）：Git 变更视图由官方 workspace-changes 插件
-  # 承接，聚合不再挂载它的行、也不再依赖它；子路径导出按 tombstones 段留作退役空壳。
-```
-
-</details>
-
-**依据 3 · 源码核查**：[scripts/aggregate.mjs:808-832](https://github.com/zhu1090093659/dsh-web/blob/0af7b234f79e386634fbbfc7e99fd2ebd3ec0d7b/scripts/aggregate.mjs#L808-L832)
-
-生成行使用真实包名、去重和保留参数。
+兼容垫片挂载发布的聚合包，其他命名空间行挂真实包。
 
 <details>
-<summary>查看原文（25行）</summary>
-
-```text
-      for (const row of insertRows) {
-        const id = familyIdOf(row.id, familyIds)
-        if (seen.has(id)) errors.push(`${rel}: duplicate aggregate row id after namespacing: ${id} (${row.name})`)
-        seen.add(id)
-        lines.push(`    - id: ${id}`)
-        // Every family row mounts its child's REAL package name. That is what
-        // puts the child's browser half on the page: the official client module
-        // scanner only mounts a client face on the loader entry whose name equals
-        // the package, so a subpath-spelled row left the browser half to this
-        // package's own ./client bundle - one copy of every family UI inside a
-        // single 2.9 MB bundle that had to download in full before any family
-        // surface could render (issue #1901, remote/high-RTT forwarders). A real
-        // row also makes the row's own switch honest: the loader's `disabled` now
-        // decides the family, where it used to gate only a shell whose client half
-        // was then re-gated in the browser. The row id stays web-ui-* so profile
-        // overrides written before this change keep applying.
-        lines.push(`      name: '${row.name}'`)
-        pushConfig(lines, row.configLines ?? [], 6)
-        // The child's own row options, verbatim and AFTER the name/config pair:
-        // a host-only child ships a platform guard this way
-        // (`disabled: !!js process.platform !== 'win32'`), and dropping it would
-        // mount that row on a host the package refuses. Emitting last keeps the
-        // "`name:` then `config:`" adjacency every row parser in this repository
-        // (and the settings surface's config-root contract) already relies on.
-        for (const extra of row.extraLines ?? []) lines.push(extra)
-```
-
-</details>
-
-**依据 4 · 源码核查**：[packages/dsh-web-all/cordis.patch.yml:8-45](https://github.com/zhu1090093659/dsh-web/blob/0af7b234f79e386634fbbfc7e99fd2ebd3ec0d7b/packages/dsh-web-all/cordis.patch.yml#L8-L45)
-
-固定版本的实际提供方及禁用原设置插件行。
-
-<details>
-<summary>查看原文（38行）</summary>
+<summary>查看原文（24行）</summary>
 
 ```text
 # from self
@@ -310,10 +244,6 @@ patchFrom:
     - id: web-ui-plugin-manager
       name: '@linxin666/dsh-client-ui-plugin-manager'
 
-# from ../dsh-plugin-manager (patch row ui-settings-plugins)
-- id: ui-settings-plugins
-  disabled: true
-
 # from ../dsh-market
 - insert:
     - id: web-ui-market
@@ -323,41 +253,56 @@ patchFrom:
 - insert:
     - id: web-ui-task-board
       name: '@linxin666/dsh-client-ui-task-board'
-
-# from ../dsh-task-board-github
-- insert:
-    - id: web-ui-task-board-github
-      name: '@linxin666/dsh-client-ui-task-board-github'
-
-# from ../dsh-task-board-team
-- insert:
-    - id: web-ui-task-board-team
-      name: '@linxin666/dsh-client-ui-task-board-team'
 ```
 
 </details>
 
-**依据 5 · 作者声明**：[README.md:223-245](https://github.com/zhu1090093659/dsh-web/blob/0af7b234f79e386634fbbfc7e99fd2ebd3ec0d7b/README.md#L223-L245)
+**依据 3 · 源码核查**：[packages/dsh-web-all/src/client/index.ts:560-585](https://github.com/zhu1090093659/dsh-web/blob/650a47c33279ffd2aeacca6541ea4bd549ad4e2c/packages/dsh-web-all/src/client/index.ts#L560-L585)
 
-作者列明两个安装入口与冲突条件。
+聚合包客户端只装兼容层，不内联各组件。
 
 <details>
-<summary>查看原文（23行）</summary>
+<summary>查看原文（26行）</summary>
+
+```text
+export function apply(ctx: Context): void {
+  // This half is the compat layer only. Every family plugin mounts through its
+  // own loader row and brings its own browser half, so nothing is imported or
+  // mounted here: the bundle used to carry an inlined copy of all 13 family
+  // clients, which made the page download and evaluate 2.9 MB before any
+  // family surface could render (issue #1901).
+  ctx.effect(() => {
+    const responsiveStyle = ensureResponsiveStyle()
+    const bootShield = installBootShield()
+    applyShims()
+    let removeMobileDismiss = (): void => {}
+    let dismissFrame: HTMLElement | null = null
+    let resolvedFrame: HTMLElement | null = null
+    const ensureMobileDismiss = (): void => {
+      // The frame element is stable for the page lifetime; re-query only when
+      // the cached one is gone. A document.querySelector per mutation batch
+      // was paid for every streaming commit even though the answer never
+      // changed.
+      if (resolvedFrame !== null && !resolvedFrame.isConnected) resolvedFrame = null
+      const frame = resolvedFrame ?? document.querySelector<HTMLElement>('[data-dsh-frame]')
+      resolvedFrame = frame
+      if (frame === null) return
+      bootShield.dismiss()
+      if (frame === dismissFrame) return
+      removeMobileDismiss()
+      removeMobileDismiss = installMobileSidebarDismiss(frame)
+```
+
+</details>
+
+**依据 4 · 作者声明**：[README.md:236-245](https://github.com/zhu1090093659/dsh-web/blob/650a47c33279ffd2aeacca6541ea4bd549ad4e2c/README.md#L236-L245)
+
+作者声明 Git 装配方式和重复安装的冲突条件。
+
+<details>
+<summary>查看原文（10行）</summary>
 
 ````text
-### 三步上手（npm 安装，推荐）
-
-- **DSH Web CLI（现有浏览器服务）**：
-  1. 先完成三项构建脚本审批（见“安装排障”），再安装聚合包：`dsh plugin --profile web add @linxin666/dsh-web-all@latest`
-  2. 重启 `dsh web` 服务，侧边栏将自动呈现各插件入口
-  3. 打开“设置 > 插件配置”按需开关插件，或在皮肤面板选用主题
-- **官方桌面客户端（DeepSeek Harness Desktop）**：
-  1. 打开官方桌面客户端，进入“设置 → 插件”页面
-  2. 在插件安装框中输入 `@linxin666/dsh-web-all` 并确认安装
-  3. 重启客户端，即可在侧边栏与“设置”中使用各插件功能
-
-> 若仅需要皮肤功能，可单独安装 `@linxin666/dsh-client-ui-skin-center`。若因包管理器门禁安装到旧版本，请参阅后文“安装排障”。
-
 ### 从 GitHub 仓库直接安装
 
 仓库根目录声明了标准 `dsh.bundle` 装配清单，支持直接通过仓库地址安装，无需手动克隆代码与构建：
@@ -374,64 +319,66 @@ dsh plugin --profile web add github:zhu1090093659/dsh-web
 
 #### 缺口
 
-- 未对照安装两种制品的实际界面集合
-  **影响**：只能说明根包意图和当前源码行
-  **进一步探讨**：在两个隔离 profile 对照解析表、真实包与首个代表性应用入口
+- 同一宿主两种入口未实装对照
+  **影响**：不能由作者陈述断言安装行为一致
+  **进一步探讨**：以同一版本和隔离 profile 分别核对实际组件解析及操作结果
 
 <a id="research-q02"></a>
 
 <a id="detail-section-12"></a>
 
-### Q02 · 同一固定提交所见组件为何可能装成不同组合？
+### Q02 · 固定根清单后为什么还要核对解析和启停？
 
-**研究主题**：功能与机制、依赖、兼容与流程、缺陷与关键质疑
+**研究主题**：依赖、兼容与流程、功能与机制、缺陷与关键质疑
 
 #### 完整回答
 
-根的 ^0.4.18 允许解析同主、次版本的后续补丁，聚合清单还包含 workspace 依赖和多个外部 ^0.4.18 包，固定 Git 只决定根补丁字节及依赖范围。安装结果还取决于锁和发布物转换；当前聚合包声明宿主 >=0.2.2-rc.3，不能以源码依赖替代实际宿主版本和 API。补丁根据平台禁用 Windows Bash，并有 SSH、Skill Explorer 的默认关闭覆盖。README 将 pnpm 隔离链接、构建脚本限制及新安装后重启列为部署条件；未核实当前实际运行。完整对照要同时确认解析后的包版本、profile 中启停和入口是否提供应有功能，看到锁文件或挂载行各自只覆盖一层。
+固定 Git 提交固定根补丁字节，不固定根声明的 ^0.4.22 npm 解析。发布聚合包还包含工作区依赖和多个外部版本范围，固定源码的开发依赖与实际宿主不是一个层次。当前聚合 peer 声明 dsh 至少 0.2.3-alpha.3；作者指出 pnpm 的隔离依赖和构建批准会影响模块挂载。补丁继续按操作系统配置 Win Bash，SSH 及 Skill Explorer 默认关闭。本轮新增 Task Board SSH 提供方行和依赖，接线等待 taskBoard 与 dshSsh 两个服务，因此新增行不保证在默认 profile 自动可用。两个都能解析时由扩展向看板登记提供方，并随 effect 清理。部署必须同时核查依赖、启用设置和后续功能结果。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[package.json:11-18](https://github.com/zhu1090093659/dsh-web/blob/0af7b234f79e386634fbbfc7e99fd2ebd3ec0d7b/package.json#L11-L18)
+**依据 1 · 源码核查**：[package.json:2-18](https://github.com/zhu1090093659/dsh-web/blob/650a47c33279ffd2aeacca6541ea4bd549ad4e2c/package.json#L2-L18)
 
-文件范围及 npm 半开依赖。
+根为私有 Git 装配入口，显式声明聚合补丁并依赖发布包。
+
+<details>
+<summary>查看原文（17行）</summary>
 
 ```text
+  "name": "dsh-web",
+  "version": "0.4.22",
+  "private": true,
+  "description": "DeepSeek Harness Web GUI 插件全家桶。皮肤、宠物与社区插件索引已拆分为独立仓库（dsh-skins / dsh-pet / dsh-community-plugins），本仓通过 npm 包内置它们。",
+  "dsh": {
+    "bundle": {
+      "patch": "./packages/dsh-web-all/cordis.patch.yml"
+    }
+  },
   "files": [
     "package.json",
     "packages/dsh-web-all/cordis.patch.yml",
     "locale"
   ],
   "dependencies": {
-    "@linxin666/dsh-web-all": "^0.4.18"
-  },
-```
-
-**依据 2 · 源码核查**：[packages/dsh-web-all/package.json:119-128](https://github.com/zhu1090093659/dsh-web/blob/0af7b234f79e386634fbbfc7e99fd2ebd3ec0d7b/packages/dsh-web-all/package.json#L119-L128)
-
-聚合宿主最低版本及构建脚本。
-
-<details>
-<summary>查看原文（10行）</summary>
-
-```text
-  "scripts": {
-    "build": "tsdown",
-    "test": "vitest run",
-    "prepare": "tsdown",
-    "typecheck": "tsgo --noEmit",
-    "watch": "tsdown --watch"
-  },
-  "peerDependencies": {
-    "@deepseek-ai/dsh": ">=0.2.2-rc.3"
+    "@linxin666/dsh-web-all": "^0.4.22"
   },
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[packages/dsh-web-all/package.json:162-185](https://github.com/zhu1090093659/dsh-web/blob/0af7b234f79e386634fbbfc7e99fd2ebd3ec0d7b/packages/dsh-web-all/package.json#L162-L185)
+**依据 2 · 源码核查**：[packages/dsh-web-all/package.json:126-128](https://github.com/zhu1090093659/dsh-web/blob/650a47c33279ffd2aeacca6541ea4bd549ad4e2c/packages/dsh-web-all/package.json#L126-L128)
 
-本地工作区与外部 semver 依赖。
+发布聚合包声明宿主下限。
+
+```text
+  "peerDependencies": {
+    "@deepseek-ai/dsh": ">=0.2.3-alpha.3"
+  },
+```
+
+**依据 3 · 源码核查**：[packages/dsh-web-all/package.json:162-185](https://github.com/zhu1090093659/dsh-web/blob/650a47c33279ffd2aeacca6541ea4bd549ad4e2c/packages/dsh-web-all/package.json#L162-L185)
+
+发布子包组合包含工作区依赖与外部版本范围。
 
 <details>
 <summary>查看原文（24行）</summary>
@@ -447,30 +394,43 @@ dsh plugin --profile web add github:zhu1090093659/dsh-web
     "@linxin666/dsh-remote-bridge": "workspace:*",
     "@linxin666/dsh-task-board-remote": "workspace:*",
     "@linxin666/dsh-ssh": "workspace:*",
+    "@linxin666/dsh-client-ui-task-board-ssh": "workspace:*",
     "@linxin666/dsh-liangshen": "workspace:*",
     "@linxin666/dsh-client-ui-skill-explorer": "workspace:*",
     "@linxin666/dsh-usage": "workspace:*",
     "@linxin666/dsh-session-archive": "workspace:*",
-    "@linxin666/dsh-client-ui-message-edit": "workspace:*",
     "@linxin666/dsh-win-bash": "workspace:*",
     "@linxin666/dsh-client-ui-web-ui-settings": "workspace:*",
     "@linxin666/dsh-i18n": "workspace:*",
     "@linxin666/dsh-client-ui-diagrams": "workspace:*",
     "@linxin666/dsh-client-ui-browser-view": "workspace:*",
-    "@linxin666/dsh-client-ui-community-plugins": "^0.4.18",
-    "@linxin666/dsh-client-ui-preset-center": "^0.4.18",
-    "@linxin666/dsh-client-ui-skin-center": "^0.4.18",
-    "@linxin666/dsh-pet": "^0.4.18"
+    "@linxin666/dsh-client-ui-community-plugins": "^0.4.22",
+    "@linxin666/dsh-client-ui-preset-center": "^0.4.22",
+    "@linxin666/dsh-client-ui-skin-center": "^0.4.22",
+    "@linxin666/dsh-pet": "^0.4.22"
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[packages/dsh-web-all/cordis.patch.yml:92-118](https://github.com/zhu1090093659/dsh-web/blob/0af7b234f79e386634fbbfc7e99fd2ebd3ec0d7b/packages/dsh-web-all/cordis.patch.yml#L92-L118)
+**依据 4 · 源码核查**：[packages/dsh-web-all/cordis.patch.yml:58-66](https://github.com/zhu1090093659/dsh-web/blob/650a47c33279ffd2aeacca6541ea4bd549ad4e2c/packages/dsh-web-all/cordis.patch.yml#L58-L66)
 
-平台限制与 opt-in 覆盖。
+实际新增 Task Board SSH 挂载行。
 
-<details>
-<summary>查看原文（27行）</summary>
+```text
+# from ../dsh-ssh
+- insert:
+    - id: web-ui-ssh
+      name: '@linxin666/dsh-ssh'
+
+# from ../dsh-task-board-ssh
+- insert:
+    - id: web-ui-task-board-ssh
+      name: '@linxin666/dsh-client-ui-task-board-ssh'
+```
+
+**依据 5 · 源码核查**：[packages/dsh-web-all/cordis.patch.yml:88-92](https://github.com/zhu1090093659/dsh-web/blob/650a47c33279ffd2aeacca6541ea4bd549ad4e2c/packages/dsh-web-all/cordis.patch.yml#L88-L92)
+
+Win Bash 行由操作系统控制。
 
 ```text
 # from ../dsh-win-bash
@@ -478,22 +438,13 @@ dsh plugin --profile web add github:zhu1090093659/dsh-web
     - id: web-ui-win-bash
       name: '@linxin666/dsh-win-bash'
       disabled: !!js process.platform !== 'win32'
+```
 
-# from ../dsh-i18n
-- insert:
-    - id: web-ui-i18n
-      name: '@linxin666/dsh-i18n'
+**依据 6 · 源码核查**：[packages/dsh-web-all/cordis.patch.yml:109-114](https://github.com/zhu1090093659/dsh-web/blob/650a47c33279ffd2aeacca6541ea4bd549ad4e2c/packages/dsh-web-all/cordis.patch.yml#L109-L114)
 
-# from ../dsh-diagrams
-- insert:
-    - id: web-ui-diagrams
-      name: '@linxin666/dsh-client-ui-diagrams'
+SSH 和 Skill Explorer 默认禁用。
 
-# from ../dsh-browser-view
-- insert:
-    - id: web-ui-browser-view
-      name: '@linxin666/dsh-client-ui-browser-view'
-
+```text
 # inactive by default (opt-in rows): these ship disabled; each is enabled per row in the
 # plugin manager, whose enable writes a user-layer "disabled: false" override that wins.
 - id: web-ui-ssh
@@ -502,18 +453,60 @@ dsh plugin --profile web add github:zhu1090093659/dsh-web
   disabled: true
 ```
 
-</details>
+**依据 7 · 源码核查**：[packages/dsh-task-board-ssh/src/index.ts:170-203](https://github.com/zhu1090093659/dsh-web/blob/650a47c33279ffd2aeacca6541ea4bd549ad4e2c/packages/dsh-task-board-ssh/src/index.ts#L170-L203)
 
-**依据 5 · 作者声明**：[README.md:348-359](https://github.com/zhu1090093659/dsh-web/blob/0af7b234f79e386634fbbfc7e99fd2ebd3ec0d7b/README.md#L348-L359)
-
-作者说明依赖可达及构建权限。
+等到看板和 SSH 服务共同可用后才登记扩展。
 
 <details>
-<summary>查看原文（12行）</summary>
+<summary>查看原文（34行）</summary>
+
+```text
+  const mountProvider = (): void => {
+    if (disposed || injection !== undefined) return
+    injection = ctx.inject(['taskBoard', 'dshSsh'], (scope: Context) => {
+      scope.effect(() => {
+        const board = resolveTaskBoardHostFace(scope)
+        const ssh = resolveDshSshService(scope)
+        if (board === undefined || ssh === undefined) return () => {}
+        // The placement strategies are assembled behind one entry
+        // (`src/host/workspace/index.ts`), which is the only thing this file knows
+        // about them: the engine holds the frozen `SshWorkspaceStrategy` from
+        // `src/core/workspace.ts` and never a strategy implementation.
+        const workspaces: SshWorkspaceStrategyResolver = target => createSshWorkspaceStrategy(target)
+        // A git run whose repository is the local workspace needs that
+        // repository's directory, and the deployment's workspace registry is the
+        // only thing that knows it. The same service the board resolves for its
+        // own runs, read optionally: a deployment without it keeps mounting, and
+        // a run pinned to a local workspace then fails with the strategy's own
+        // "was not resolved".
+        const localRepository = (workspaceId: string): string | undefined =>
+          readWorkspaceDirectory(resolveWorkspaceRegistry(scope), workspaceId)
+        const dispose = board.registerExtension(createSshExtension({
+          ssh,
+          settings,
+          settingsWriter,
+          timers: processTimers,
+          // The applier belongs to the board service, not to the read face this
+          // package restates, so it is resolved off the same service by name.
+          seat: () => resolveBoardActionSeat(scope),
+          workspaces,
+          localRepository,
+          onSettingsHook: hook => { notifySettings = hook },
+        }))
+        return () => { dispose() }
+      }, 'task-board-ssh: provider registration')
+```
+
+</details>
+
+**依据 8 · 作者声明**：[README.md:349-363](https://github.com/zhu1090093659/dsh-web/blob/650a47c33279ffd2aeacca6541ea4bd549ad4e2c/README.md#L349-L363)
+
+作者报告真实部署中的依赖解析与构建审批问题。
+
+<details>
+<summary>查看原文（15行）</summary>
 
 ````text
-
-<br>
 
 > **pnpm 严格依赖隔离导致模块找不到**：pnpm 的 isolated 模式默认仅将聚合包放置在顶层，部分子包可能被嵌套收敛，导致 `dsh web` 启动时报错 `Cannot find package '@linxin666/dsh-...'`。若遇到此情况，可在 profile 目录的 `pnpm-workspace.yaml` 中添加配置 `nodeLinker: hoisted`（或 `public-hoist-pattern: ['@linxin666/*']`）后重新安装。
 
@@ -524,85 +517,98 @@ dsh plugin --profile web add github:zhu1090093659/dsh-web
 >   cloudflared: true
 >   cpu-features: true
 >   ssh2: true
+> ```
+>
+> 必须写成上面的映射形式：列表形式会被 pnpm 改写成 `'0': cloudflared` 之类的占位条目，重跑时还会回退已解析的包（`Packages: -10`）。装失败后补审批重跑会 exit 0，但 `dsh.profile.bundles` 仍无该行：静默半挂载，重跑修不回来，需要先 remove 再 add。已带审批的存量 profile 升级不受影响。
+
+> **pnpm 11 发布时间门禁问题**：在包版本发布后的短时间内，pnpm 11 的默认安全策略（`minimumReleaseAge`）可能会尝试回退拉取旧版本。建议在 profile 目录的 `pnpm-workspace.yaml` 中排除相关命名空间以确保获取最新版本：
 ````
 
 </details>
 
 #### 缺口
 
-- 未获取 npm 包转换和固定宿主运行环境的字节与结果
-  **影响**：不能保证同版图或任何制品可安装
-  **进一步探讨**：比对发布物实际依赖与 profile 锁，再逐条核对代表组件可加载
+- 发布包转换后的锁和实际宿主 API 未验证
+  **影响**：看见新行不能推断任务看板已接好所需服务
+  **进一步探讨**：在隔离 profile 对照两个服务均有和其中一个缺失的扩展注册状态
 
 <a id="research-q03"></a>
 
 <a id="detail-section-13"></a>
 
-### Q03 · 退役行和诊断路由怎样处理旧配置与加载失败？
+### Q03 · 退役行、直接挂载和兼容壳诊断该怎么看？
 
-**研究主题**：功能与机制、工程质量与复用、缺陷与关键质疑
+**研究主题**：工程质量与复用、缺陷与关键质疑
 
 #### 完整回答
 
-旧 profile 若加载保留的 git-graph 子路径且 config.plugin 命中生成的 retired 列表，shell 跳过导入并保持空行。新生成补丁不带活跃图谱行，说明旧能力不再由根载具提供。对通过旧 shell 包裹的其他行，导入失败、入口形状不对和启动失败会记入 degraded，后续延迟启动还可从纤程状态记录。新版生成的其他组件直接挂真实包，不能借旧 shell 代码推断错误全部有隔离和诊断。更新增加 degraded 路由 auth anonymous，内部仍限制直接 socket 为回环，外部直连返回 403，代理转发是否保留边界要看部署。兼容移动侧栏也在发现 data-mobile-nav 时让出事件处理，减少已有移动插件的抽屉冲突。故障报告和这一 DOM 兼容改动均待真实宿主对照。
+旧配置中命中生成退役表的兼容壳行继续空载，Git Graph 保留为这类兼容，清单未将它恢复为日常功能。当前聚合删除 Message Edit 行和此前对官方设置插件行的禁用覆盖；Message Edit 没有旧壳退役占位，不能将 Git Graph 兼容规则推广到它。兼容壳管理的旧行会在导入、入口不对或启动出错时记录降级，直挂真实包的新版行应以 Loader 状态为准。诊断端点仍由直接 socket 地址限定回环，外层匿名声明与网络暴露须分开检查；部署经过代理时需验证实际边界。客户端为各组件提供兼容标记，检测到已有移动导航时仍会让出侧栏处理。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[packages/dsh-web-all/package.json:7-19](https://github.com/zhu1090093659/dsh-web/blob/0af7b234f79e386634fbbfc7e99fd2ebd3ec0d7b/packages/dsh-web-all/package.json#L7-L19)
+**依据 1 · 源码核查**：[packages/dsh-web-all/aggregate.yml:63-71](https://github.com/zhu1090093659/dsh-web/blob/650a47c33279ffd2aeacca6541ea4bd549ad4e2c/packages/dsh-web-all/aggregate.yml#L63-L71)
 
-git-graph 子路径仍可解析。
-
-<details>
-<summary>查看原文（13行）</summary>
+作者生成清单注明已移除 Message Edit 及未保留的壳占位。
 
 ```text
-  "main": "lib/index.js",
-  "exports": {
-    ".": "./lib/index.js",
-    "./client": "./lib/client.js",
-    "./shell": "./lib/shell.js",
-    "./degraded": "./lib/degraded.js",
-    "./locale/en.json": "./locale/en.json",
-    "./locale/zh.json": "./locale/zh.json",
-    "./package.json": "./package.json",
-    "./community-plugins": "./lib/shells/shell.js",
-    "./git-graph": "./lib/shells/shell.js",
-    "./plugin-manager": "./lib/shells/shell.js",
-    "./skill-explorer": "./lib/shells/shell.js",
+  - ../dsh-liangshen
+  - ../dsh-skill-explorer
+  - ../dsh-usage
+  - ../dsh-session-archive
+  # dsh-message-edit 已彻底移除（包目录删除，消息编辑并重发不再提供）：聚合不再挂载它
+  # 的行、也不再依赖它；它没有 tombstones 子路径与 shell-metadata 展示资源，因此不留
+  # 退役空壳，老 profile 里残留的行名在 import 阶段硬报错。
+  # dsh-win-bash 是 host-only 包（无 src/client/）：win_bash 的可用性只跟随平台与随包
+  # 载荷，与是否启用梁神预设无关，注册在 apply 内同步完成。
 ```
 
-</details>
+**依据 2 · 源码核查**：[packages/dsh-web-all/src/retired-plugins.generated.ts:12-19](https://github.com/zhu1090093659/dsh-web/blob/650a47c33279ffd2aeacca6541ea4bd549ad4e2c/packages/dsh-web-all/src/retired-plugins.generated.ts#L12-L19)
 
-**依据 2 · 源码核查**：[packages/dsh-web-all/src/retired-plugins.generated.ts:14-25](https://github.com/zhu1090093659/dsh-web/blob/0af7b234f79e386634fbbfc7e99fd2ebd3ec0d7b/packages/dsh-web-all/src/retired-plugins.generated.ts#L14-L25)
-
-退役子路径与包名的登记。
-
-<details>
-<summary>查看原文（12行）</summary>
+Git Graph 在生成的退役映射中。
 
 ```text
+ */
+
 /** Retired family subpath -> real package name of the plugin that used to mount there. */
 export const RETIRED_FAMILIES: Readonly<Record<string, string>> = {
   'git-graph': '@linxin666/dsh-client-ui-git-graph',
   'remote-web-ui': '@linxin666/dsh-remote-web-ui',
   'update': '@linxin666/dsh-update',
 }
+```
 
-/** Every retired package name, sorted: what the shell skips without importing. Derived from
- *  RETIRED_FAMILIES so the two can never disagree. */
-export const RETIRED_PLUGINS: readonly string[] = Object.freeze(
-  Object.values(RETIRED_FAMILIES).sort(),
-)
+**依据 3 · 源码核查**：[packages/dsh-web-all/cordis.patch.yml:13-26](https://github.com/zhu1090093659/dsh-web/blob/650a47c33279ffd2aeacca6541ea4bd549ad4e2c/packages/dsh-web-all/cordis.patch.yml#L13-L26)
+
+当前设置、管理、市场行不再包含旧安装中的官方设置禁用覆盖。
+
+<details>
+<summary>查看原文（14行）</summary>
+
+```text
+# from ../dsh-web-settings
+- insert:
+    - id: web-ui-settings
+      name: '@linxin666/dsh-client-ui-web-ui-settings'
+
+# from ../dsh-plugin-manager
+- insert:
+    - id: web-ui-plugin-manager
+      name: '@linxin666/dsh-client-ui-plugin-manager'
+
+# from ../dsh-market
+- insert:
+    - id: web-ui-market
+      name: '@linxin666/dsh-client-ui-market'
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[packages/dsh-web-all/src/shell.ts:409-449](https://github.com/zhu1090093659/dsh-web/blob/0af7b234f79e386634fbbfc7e99fd2ebd3ec0d7b/packages/dsh-web-all/src/shell.ts#L409-L449)
+**依据 4 · 源码核查**：[packages/dsh-web-all/src/shell.ts:406-445](https://github.com/zhu1090093659/dsh-web/blob/650a47c33279ffd2aeacca6541ea4bd549ad4e2c/packages/dsh-web-all/src/shell.ts#L406-L445)
 
-已退役静默跳过及旧 shell 的导入/挂载处理。
+壳跳过已知退役项，捕获它实际 import/apply 的错误。
 
 <details>
-<summary>查看原文（41行）</summary>
+<summary>查看原文（40行）</summary>
 
 ```text
     if (RETIRED_PLUGINS.has(spec)) {
@@ -645,47 +651,20 @@ export const RETIRED_PLUGINS: readonly string[] = Object.freeze(
       )
     } catch (error) {
       recordDegraded(spec, 'start', error)
-    }
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[packages/dsh-web-all/src/shell.ts:462-475](https://github.com/zhu1090093659/dsh-web/blob/0af7b234f79e386634fbbfc7e99fd2ebd3ec0d7b/packages/dsh-web-all/src/shell.ts#L462-L475)
+**依据 5 · 源码核查**：[packages/dsh-web-all/src/shell.ts:129-146](https://github.com/zhu1090093659/dsh-web/blob/650a47c33279ffd2aeacca6541ea4bd549ad4e2c/packages/dsh-web-all/src/shell.ts#L129-L146)
 
-延迟失败的纤程检查。
-
-<details>
-<summary>查看原文（14行）</summary>
-
-```text
-  // A settings edit on this entry commits the new config into the reference
-  // and reaches the family plugin through this listener, not through a remount.
-  ctx.on('loader/volatile-update', () => { void schedule() })
-  ctx.on('internal/status', (fiber: unknown) => {
-    const current = mounted
-    if (current?.fiber === undefined || !isNestedFiber(current.fiber, fiber)) return
-    recordDeferredStartFailure(current.spec, current.fiber)
-  })
-  // A plugin that injects services starts LATER than this mount call: cordis
-  // creates its fiber PENDING and runs the body only once every injected
-  // service exists. A failure in that body therefore lands after the promise
-  // above has already resolved, so the fiber's own lifecycle transitions are
-  // watched as well. Transitions are rare and `await()` settles without
-  // throwing for a fiber that is still waiting, so a healthy row costs nothing.
-```
-
-</details>
-
-**依据 5 · 源码核查**：[packages/dsh-web-all/src/shell.ts:131-150](https://github.com/zhu1090093659/dsh-web/blob/0af7b234f79e386634fbbfc7e99fd2ebd3ec0d7b/packages/dsh-web-all/src/shell.ts#L131-L150)
-
-新版授权声明与 socket 回环判断。
+诊断路由外层匿名，仍要求后端 socket 地址为回环。
 
 <details>
-<summary>查看原文（20行）</summary>
+<summary>查看原文（18行）</summary>
 
 ```text
 function makeDegradedRoute(): WebRoute {
-  const route: AuthAwareWebRoute = {
+  return {
     kind: 'exact',
     path: '/api/dsh-web-all/degraded',
     // Self-fenced strictly by loopback socket address (127.0.0.1 / ::1); keep
@@ -702,26 +681,24 @@ function makeDegradedRoute(): WebRoute {
       res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' })
       res.end(JSON.stringify({ ok: true, degraded: listDegraded() }))
     },
-  }
-  return route
 ```
 
 </details>
 
-**依据 6 · 源码核查**：[packages/dsh-web-all/src/client/index.ts:409-422](https://github.com/zhu1090093659/dsh-web/blob/0af7b234f79e386634fbbfc7e99fd2ebd3ec0d7b/packages/dsh-web-all/src/client/index.ts#L409-L422)
+**依据 6 · 源码核查**：[packages/dsh-web-all/src/client/index.ts:435-447](https://github.com/zhu1090093659/dsh-web/blob/650a47c33279ffd2aeacca6541ea4bd549ad4e2c/packages/dsh-web-all/src/client/index.ts#L435-L447)
 
-移动导航已有标记时让出处理。
+移动侧栏已由标记接管时不继续兼容侧栏处理。
 
 <details>
-<summary>查看原文（14行）</summary>
+<summary>查看原文（13行）</summary>
 
 ```text
-function installMobileSidebarDismiss(frame: HTMLElement): () => void {
-  let raf = 0
-  const onClick = (event: Event): void => {
-    const target = event.target
     if (!(target instanceof Element)) return
-    if (typeof window.matchMedia !== 'function' || !window.matchMedia('(max-width: 768px)').matches) return
+    // Mirror the official drawer eligibility (ui-layout AppFrame: viewport < 768
+    // && !windowsTitlebar). The Windows desktop shell keeps the three-column
+    // layout at every width, so the compat drawer must never fold it (#2054).
+    if (document.documentElement.hasAttribute('data-windows-titlebar')) return
+    if (typeof window.matchMedia !== 'function' || !window.matchMedia('(max-width: 767.98px)').matches) return
     const sidebar = frame.querySelector<HTMLElement>('[data-pane="sidebar"]')
     if (sidebar !== null && sidebar.closest('[data-mobile-nav]') !== null) return
     const toggle = frame.querySelector<HTMLElement>('[data-dsh-responsive-part="sidebar-toggle"]')
@@ -729,113 +706,39 @@ function installMobileSidebarDismiss(frame: HTMLElement): () => void {
       event.preventDefault()
       event.stopPropagation()
       toggle?.click()
-      return
-```
-
-</details>
-
-**依据 7 · 源码核查**：[packages/dsh-web-all/cordis.patch.yml:13-35](https://github.com/zhu1090093659/dsh-web/blob/0af7b234f79e386634fbbfc7e99fd2ebd3ec0d7b/packages/dsh-web-all/cordis.patch.yml#L13-L35)
-
-新聚合行直接加载真实组件。
-
-<details>
-<summary>查看原文（23行）</summary>
-
-```text
-# from ../dsh-web-settings
-- insert:
-    - id: web-ui-settings
-      name: '@linxin666/dsh-client-ui-web-ui-settings'
-
-# from ../dsh-plugin-manager
-- insert:
-    - id: web-ui-plugin-manager
-      name: '@linxin666/dsh-client-ui-plugin-manager'
-
-# from ../dsh-plugin-manager (patch row ui-settings-plugins)
-- id: ui-settings-plugins
-  disabled: true
-
-# from ../dsh-market
-- insert:
-    - id: web-ui-market
-      name: '@linxin666/dsh-client-ui-market'
-
-# from ../dsh-task-board
-- insert:
-    - id: web-ui-task-board
-      name: '@linxin666/dsh-client-ui-task-board'
 ```
 
 </details>
 
 #### 缺口
 
-- 未测试旧 profile、缺失直挂包及回环反向代理组合
-  **影响**：无实际整个宿主容错或对外诊断范围承诺
-  **进一步探讨**：在隔离宿主中分别模拟旧退役行、缺少的正常行和代理访问
+- 老 profile 实际保留哪些行及部署代理规则未知
+  **影响**：健康账本不足以确认每项独立插件可用或限制正确
+  **进一步探讨**：对照旧 profile 用料、Loader 行状态和内部连接下的诊断可见范围
 
 <a id="research-q04"></a>
 
 <a id="detail-section-14"></a>
 
-### Q04 · 代表性子包有哪些可观察的新版行为？
+### Q04 · 如何带着上一轮三个子包结论验收当前装配？
 
-**研究主题**：功能与机制、工程质量与复用
+**研究主题**：工程质量与复用、功能与机制
 
 #### 完整回答
 
-代表性子包和根包应分别验收。Browser View 的会话方法遇到底层传输已关闭且服务未 dispose 时尝试重建并再调用一次；如果第一次可能已有页面副作用，回放仍需查状态。Skill Explorer 的启停路径要求重新扫描解析同一技能身份后才修改 frontmatter，成功再试着失效缓存并发出管理器变化；刷新失败被吞，写成功不能证明客户端菜单已更新。用量适配 MiniMax 从 general 记录的 remaining 百分比换算已用百分比，只在周状态开启且字段合法时拼周窗口。字段可读与实时账户额度、计费准确性要靠服务实测。上述是固定子包入口能追到的变化，不能保证 npm 解析必定装到相同子包源码。
+Browser View 仍在底层传输关闭且未处置时尝试重建会话并再调用一次，重试动作与结果必须分开，第一次操作可能已有用户可见效果。Skill Explorer 写入前需重新解析技能身份，文件修改后的缓存和通知尽力刷新，成功回执不等于 UI 已重载。用量模块 MiniMax 周窗口受状态和字段约束，返回百分比是由服务端余量换算，不能把显示当计费金额。这三条是当前源码可核实的子包行为。根补丁能说明它选择了相关包，但依赖范围可变，验收部署时应把子包版本和实际行为分别对应。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[packages/dsh-web-all/cordis.patch.yml:72-80](https://github.com/zhu1090093659/dsh-web/blob/0af7b234f79e386634fbbfc7e99fd2ebd3ec0d7b/packages/dsh-web-all/cordis.patch.yml#L72-L80)
+**依据 1 · 源码核查**：[packages/dsh-browser-view/src/host/service.ts:1099-1115](https://github.com/zhu1090093659/dsh-web/blob/650a47c33279ffd2aeacca6541ea4bd549ad4e2c/packages/dsh-browser-view/src/host/service.ts#L1099-L1115)
 
-技能和用量在聚合中的真实入口。
-
-```text
-# from ../dsh-skill-explorer
-- insert:
-    - id: web-ui-skill-explorer
-      name: '@linxin666/dsh-client-ui-skill-explorer'
-
-# from ../dsh-usage
-- insert:
-    - id: web-ui-usage
-      name: '@linxin666/dsh-usage'
-```
-
-**依据 2 · 源码核查**：[packages/dsh-web-all/cordis.patch.yml:108-118](https://github.com/zhu1090093659/dsh-web/blob/0af7b234f79e386634fbbfc7e99fd2ebd3ec0d7b/packages/dsh-web-all/cordis.patch.yml#L108-L118)
-
-浏览器观察入口及组件默认开关。
+传输已关闭且服务正常时有限恢复并重试。
 
 <details>
-<summary>查看原文（11行）</summary>
+<summary>查看原文（17行）</summary>
 
 ```text
-# from ../dsh-browser-view
-- insert:
-    - id: web-ui-browser-view
-      name: '@linxin666/dsh-client-ui-browser-view'
-
-# inactive by default (opt-in rows): these ship disabled; each is enabled per row in the
-# plugin manager, whose enable writes a user-layer "disabled: false" override that wins.
-- id: web-ui-ssh
-  disabled: true
-- id: web-ui-skill-explorer
-  disabled: true
-```
-
-</details>
-
-**依据 3 · 源码核查**：[packages/dsh-browser-view/src/host/service.ts:1067-1079](https://github.com/zhu1090093659/dsh-web/blob/0af7b234f79e386634fbbfc7e99fd2ebd3ec0d7b/packages/dsh-browser-view/src/host/service.ts#L1067-L1079)
-
-断开后只重试一次的回路。
-
-<details>
-<summary>查看原文（13行）</summary>
-
-```text
+  /**
    * Run one operation against a live session; if a reused transport closes
    * mid-command, recycle the dead session and replay once so transient socket
    * drops self-heal in-flight (#2051).
@@ -849,18 +752,52 @@ function installMobileSidebarDismiss(frame: HTMLElement): () => void {
       await this.requireSession()
       return await operation()
     }
+  }
+
+  /**
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[packages/dsh-skill-explorer/src/routes.ts:355-370](https://github.com/zhu1090093659/dsh-web/blob/0af7b234f79e386634fbbfc7e99fd2ebd3ec0d7b/packages/dsh-skill-explorer/src/routes.ts#L355-L370)
+**依据 2 · 源码核查**：[packages/dsh-skill-explorer/src/routes.ts:233-250](https://github.com/zhu1090093659/dsh-web/blob/650a47c33279ffd2aeacca6541ea4bd549ad4e2c/packages/dsh-skill-explorer/src/routes.ts#L233-L250)
 
-作用身份重核、写入及缓存变化。
+缓存及管理端事件是尽力刷新动作。
 
 <details>
-<summary>查看原文（16行）</summary>
+<summary>查看原文（18行）</summary>
 
 ```text
+    } catch {
+      // Preset-scoped cache discovery stays best-effort.
+    }
+    for (const target of skillTargets) {
+      try {
+        ;(target as { invalidateCache?(): void }).invalidateCache?.()
+      } catch {
+        // Cache invalidation stays best-effort after the skill file mutation succeeded.
+      }
+    }
+    try {
+      ;(ctx as unknown as {
+        emit?(event: string, payload: { reason: 'plugin' }): void
+      }).emit?.('plugin-manager/changed', { reason: 'plugin' })
+    } catch {
+      // Client refresh signals must never turn a committed write into a 500.
+    }
+  }
+```
+
+</details>
+
+**依据 3 · 源码核查**：[packages/dsh-skill-explorer/src/routes.ts:354-374](https://github.com/zhu1090093659/dsh-web/blob/650a47c33279ffd2aeacca6541ea4bd549ad4e2c/packages/dsh-skill-explorer/src/routes.ts#L354-L374)
+
+技能重新解析后写入 frontmatter，返回文件结果。
+
+<details>
+<summary>查看原文（21行）</summary>
+
+```text
+          }
           const payload = body as Record<string, unknown>
           const { name, path, enabled } = payload
           if (typeof name !== 'string' || !isSkillName(name) || typeof path !== 'string' || path.trim() === '' || typeof enabled !== 'boolean') {
@@ -877,45 +814,22 @@ function installMobileSidebarDismiss(frame: HTMLElement): () => void {
           writeJson(res, 200, {
             name,
             enabled: frontmatter.disableModelInvocation !== true,
+            modelInvocable: frontmatter.disableModelInvocation !== true,
+            path: skill.path,
+          })
+        } catch (error) {
 ```
 
 </details>
 
-**依据 5 · 源码核查**：[packages/dsh-skill-explorer/src/routes.ts:236-249](https://github.com/zhu1090093659/dsh-web/blob/0af7b234f79e386634fbbfc7e99fd2ebd3ec0d7b/packages/dsh-skill-explorer/src/routes.ts#L236-L249)
+**依据 4 · 源码核查**：[packages/dsh-usage/src/core/adapters.ts:345-372](https://github.com/zhu1090093659/dsh-web/blob/650a47c33279ffd2aeacca6541ea4bd549ad4e2c/packages/dsh-usage/src/core/adapters.ts#L345-L372)
 
-缓存失效和事件发送按尽力完成。
-
-<details>
-<summary>查看原文（14行）</summary>
-
-```text
-    for (const target of skillTargets) {
-      try {
-        ;(target as { invalidateCache?(): void }).invalidateCache?.()
-      } catch {
-        // Cache invalidation stays best-effort after the skill file mutation succeeded.
-      }
-    }
-    try {
-      ;(ctx as unknown as {
-        emit?(event: string, payload: { reason: 'plugin' }): void
-      }).emit?.('plugin-manager/changed', { reason: 'plugin' })
-    } catch {
-      // Client refresh signals must never turn a committed write into a 500.
-    }
-```
-
-</details>
-
-**依据 6 · 源码核查**：[packages/dsh-usage/src/core/adapters.ts:344-371](https://github.com/zhu1090093659/dsh-web/blob/0af7b234f79e386634fbbfc7e99fd2ebd3ec0d7b/packages/dsh-usage/src/core/adapters.ts#L344-L371)
-
-配额来源与归一化字段。
+状态和有效百分比决定是否返回周额度窗口。
 
 <details>
 <summary>查看原文（28行）</summary>
 
 ```text
-/** MiniMax coding-plan remains: remaining-percent semantics, `general` model entry. */
 function minimaxPlan(host: string, ids: readonly string[]): ProviderAdapter {
   return {
     ids,
@@ -943,43 +857,68 @@ function minimaxPlan(host: string, ids: readonly string[]): ProviderAdapter {
         }
         if (windows.length === 0) return undefined
         return { windows }
+      },
 ```
 
 </details>
 
 #### 缺口
 
-- 未运行以上子包、Chrome 或余额端点
-  **影响**：不能把分支逻辑写成任务成功或外部接口当前可用
-  **进一步探讨**：在隔离宿主验证重复动作、写入后菜单状态，并用无凭据固定配额数据核对归一化
+- npm 解析物与当前根仓子包源码对应关系未知
+  **影响**：根装配的成功不能替代三条行为的实际复核
+  **进一步探讨**：只在隔离部署分别验证同步、恢复和字段边界，再对照解析版本
 
 <a id="research-q05"></a>
 
 <a id="detail-section-15"></a>
 
-### Q05 · 部署和退出的成本、建议及装配预检怎么验证？
+### Q05 · 小范围装配预检要怎样验证部分挂载和退出？
 
 **研究主题**：效果与总成本、采用判断、新假设与验证
 
 #### 完整回答
 
-用新 profile 核对固定入口、目标依赖图及挂载，任选一个设置和一个看板操作观察。首次有下载、重启和解析依赖负担，持续使用涉及组件排障、额外网络能力和配置迁移，失败后需比对旧 profile 与运行状态。若首启出现入口重名、包解析失败或某功能只见配置不见实际窗口，应停用并回到原 profile；旧的用户配置和组件数据要独立确认，不能由关闭聚合推出已复原。建议保留观察，先核对根配置、真实子包和宿主版本。可以试验装配预检，在安装前以指定 profile 解析 patch id、可解析的组件、锁中 npm 版本及退役映射，输出差异后再作进一步操作。用缺依赖、重复行与两版本不同的样例核对能否减少后续排障，不把预检通过当作实机可用。
+已有 DSH Web 维护者先观察：固定入口只用一种，保存原 profile，列出安装后应出现的设置页和看板各一项。首次要核对宿主范围、依赖布局和脚本审批；持续要追踪外部包版本及能力开关；失败时要区分包能解析、Loader 行已挂载和真实用户操作。遇到重复行或半挂载应停用并回原 profile，单独核对组件资料和持久设置。未验证假设是装配前比较渲染补丁、锁内包版本、停用与退役映射，可减少部分挂载的排查。如果预检没能识别缺依赖、老行或无法帮助管理员减少对照动作，就保留原流程。需要安装一个子包时更适合直接验证该子包。
 
 #### 证据与依据
 
-**依据 1 · 作者声明**：[README.md:220-245](https://github.com/zhu1090093659/dsh-web/blob/0af7b234f79e386634fbbfc7e99fd2ebd3ec0d7b/README.md#L220-L245)
+**依据 1 · 源码核查**：[package.json:2-18](https://github.com/zhu1090093659/dsh-web/blob/650a47c33279ffd2aeacca6541ea4bd549ad4e2c/package.json#L2-L18)
 
-作者说明入口、环境及重启。
+根为私有 Git 装配入口，显式声明聚合补丁并依赖发布包。
 
 <details>
-<summary>查看原文（26行）</summary>
+<summary>查看原文（17行）</summary>
+
+```text
+  "name": "dsh-web",
+  "version": "0.4.22",
+  "private": true,
+  "description": "DeepSeek Harness Web GUI 插件全家桶。皮肤、宠物与社区插件索引已拆分为独立仓库（dsh-skins / dsh-pet / dsh-community-plugins），本仓通过 npm 包内置它们。",
+  "dsh": {
+    "bundle": {
+      "patch": "./packages/dsh-web-all/cordis.patch.yml"
+    }
+  },
+  "files": [
+    "package.json",
+    "packages/dsh-web-all/cordis.patch.yml",
+    "locale"
+  ],
+  "dependencies": {
+    "@linxin666/dsh-web-all": "^0.4.22"
+  },
+```
+
+</details>
+
+**依据 2 · 作者声明**：[README.md:225-245](https://github.com/zhu1090093659/dsh-web/blob/650a47c33279ffd2aeacca6541ea4bd549ad4e2c/README.md#L225-L245)
+
+作者明示依赖准备、重启、两种入口及冲突。
+
+<details>
+<summary>查看原文（21行）</summary>
 
 ````text
-- 已安装 DeepSeek Harness 且 `dsh web` 可正常启动。
-- npm 安装方式无需额外环境；若从源码仓库构建，需要 Node.js >= 24.9 与 pnpm 环境。
-
-### 三步上手（npm 安装，推荐）
-
 - **DSH Web CLI（现有浏览器服务）**：
   1. 先完成三项构建脚本审批（见“安装排障”），再安装聚合包：`dsh plugin --profile web add @linxin666/dsh-web-all@latest`
   2. 重启 `dsh web` 服务，侧边栏将自动呈现各插件入口
@@ -1005,17 +944,14 @@ dsh plugin --profile web add github:zhu1090093659/dsh-web
 
 </details>
 
-**依据 2 · 作者声明**：[README.md:348-359](https://github.com/zhu1090093659/dsh-web/blob/0af7b234f79e386634fbbfc7e99fd2ebd3ec0d7b/README.md#L348-L359)
+**依据 3 · 作者声明**：[README.md:350-361](https://github.com/zhu1090093659/dsh-web/blob/650a47c33279ffd2aeacca6541ea4bd549ad4e2c/README.md#L350-L361)
 
-作者记录安装限制和依赖解析条件。
+作者记录了依赖隔离、审批、看似成功但未挂载的安装边界。
 
 <details>
 <summary>查看原文（12行）</summary>
 
 ````text
-
-<br>
-
 > **pnpm 严格依赖隔离导致模块找不到**：pnpm 的 isolated 模式默认仅将聚合包放置在顶层，部分子包可能被嵌套收敛，导致 `dsh web` 启动时报错 `Cannot find package '@linxin666/dsh-...'`。若遇到此情况，可在 profile 目录的 `pnpm-workspace.yaml` 中添加配置 `nodeLinker: hoisted`（或 `public-hoist-pattern: ['@linxin666/*']`）后重新安装。
 
 > **构建脚本被拦截 (ERR_PNPM_IGNORED_BUILDS)**：这三项审批必须在首次 add 之前就位。正确顺序是重置 profile（官方 `--from-default-profile web`）或换新 profile，在 `<profile>/pnpm-workspace.yaml` 里把三项写成映射，再执行 add：
@@ -1025,116 +961,30 @@ dsh plugin --profile web add github:zhu1090093659/dsh-web
 >   cloudflared: true
 >   cpu-features: true
 >   ssh2: true
+> ```
+>
+> 必须写成上面的映射形式：列表形式会被 pnpm 改写成 `'0': cloudflared` 之类的占位条目，重跑时还会回退已解析的包（`Packages: -10`）。装失败后补审批重跑会 exit 0，但 `dsh.profile.bundles` 仍无该行：静默半挂载，重跑修不回来，需要先 remove 再 add。已带审批的存量 profile 升级不受影响。
 ````
 
 </details>
 
-**依据 3 · 源码核查**：[scripts/aggregate.mjs:808-832](https://github.com/zhu1090093659/dsh-web/blob/0af7b234f79e386634fbbfc7e99fd2ebd3ec0d7b/scripts/aggregate.mjs#L808-L832)
+**依据 4 · 源码核查**：[packages/dsh-web-all/cordis.patch.yml:109-114](https://github.com/zhu1090093659/dsh-web/blob/650a47c33279ffd2aeacca6541ea4bd549ad4e2c/packages/dsh-web-all/cordis.patch.yml#L109-L114)
 
-重复 ID 及生成类型是可预检的依据。
-
-<details>
-<summary>查看原文（25行）</summary>
+默认停用是结果预期的一部分。
 
 ```text
-      for (const row of insertRows) {
-        const id = familyIdOf(row.id, familyIds)
-        if (seen.has(id)) errors.push(`${rel}: duplicate aggregate row id after namespacing: ${id} (${row.name})`)
-        seen.add(id)
-        lines.push(`    - id: ${id}`)
-        // Every family row mounts its child's REAL package name. That is what
-        // puts the child's browser half on the page: the official client module
-        // scanner only mounts a client face on the loader entry whose name equals
-        // the package, so a subpath-spelled row left the browser half to this
-        // package's own ./client bundle - one copy of every family UI inside a
-        // single 2.9 MB bundle that had to download in full before any family
-        // surface could render (issue #1901, remote/high-RTT forwarders). A real
-        // row also makes the row's own switch honest: the loader's `disabled` now
-        // decides the family, where it used to gate only a shell whose client half
-        // was then re-gated in the browser. The row id stays web-ui-* so profile
-        // overrides written before this change keep applying.
-        lines.push(`      name: '${row.name}'`)
-        pushConfig(lines, row.configLines ?? [], 6)
-        // The child's own row options, verbatim and AFTER the name/config pair:
-        // a host-only child ships a platform guard this way
-        // (`disabled: !!js process.platform !== 'win32'`), and dropping it would
-        // mount that row on a host the package refuses. Emitting last keeps the
-        // "`name:` then `config:`" adjacency every row parser in this repository
-        // (and the settings surface's config-root contract) already relies on.
-        for (const extra of row.extraLines ?? []) lines.push(extra)
+# inactive by default (opt-in rows): these ship disabled; each is enabled per row in the
+# plugin manager, whose enable writes a user-layer "disabled: false" override that wins.
+- id: web-ui-ssh
+  disabled: true
+- id: web-ui-skill-explorer
+  disabled: true
 ```
-
-</details>
-
-**依据 4 · 源码核查**：[packages/dsh-web-all/src/shell.ts:383-435](https://github.com/zhu1090093659/dsh-web/blob/0af7b234f79e386634fbbfc7e99fd2ebd3ec0d7b/packages/dsh-web-all/src/shell.ts#L383-L435)
-
-旧行覆盖、退役与导入失败会有不同结果。
-
-<details>
-<summary>查看原文（53行）</summary>
-
-```text
-  const sync = async (): Promise<void> => {
-    const raw = liveRowConfig(config)
-    const row = isRowConfig(raw) ? raw : undefined
-    if (row === undefined) {
-      if (raw === undefined) return
-      recordDegraded('(no plugin)', 'shape', new Error(`shell row config is not a mapping (row config: ${describeConfig(raw)}); the entry mounted empty`))
-      return
-    }
-    const spec = row.plugin
-    if (typeof spec !== 'string' || spec === '') {
-      // Two legitimate shapes land here and must mount QUIETLY (no degraded
-      // record, no throw — an async apply's rejection escapes the loader
-      // lifecycle as an unhandled rejection and the host's fail-loud guard
-      // kills the whole process):
-      // - the SELF row (web-ui-compat): no config at all (undefined or {}).
-      //   The compat shim's host half has no host behavior; its browser half
-      //   rides the package's ./client face.
-      // - a USER bare-row override (`- id: <row>` + `config:` in a patch
-      //   layer): patch overrides REPLACE the row config wholesale, so a
-      //   hand-written tuning that drops the `plugin` key leaves this row
-      //   with nothing to mount. Silence is the documented behavior for that
-      //   shape; anything else still lands in the ledger for visibility.
-      if (isOverrideShape(row)) return
-      recordDegraded('(no plugin)', 'shape', new Error(`shell row config is missing the "plugin" package name (row config: ${describeConfig(row)}); the entry mounted empty`))
-      return
-    }
-    if (RETIRED_PLUGINS.has(spec)) {
-      // Stale row from an older profile whose plugin has been retired. Mount empty quietly.
-      return
-    }
-    const family = familyConfigOf(row)
-    if (mounted !== undefined && mounted.spec === spec && sameFamilyConfig(mounted.config, family)) return
-    if (mounted !== undefined) {
-      const previous = mounted
-      mounted = undefined
-      try {
-        await previous.dispose?.()
-      } catch (error) {
-        // A failed unmount must never keep the new config from mounting.
-        console.warn('[dsh-web-all] unmounting the previous family plugin failed:', error)
-      }
-    }
-    let mod: unknown
-    try {
-      mod = await import(/* @vite-ignore */ spec)
-    } catch (error) {
-      recordDegraded(spec, 'import', error)
-      return
-    }
-    const plugin = (mod as { default?: unknown; apply?: unknown })?.default ?? mod
-    if (typeof plugin !== 'function' && !(typeof plugin === 'object' && plugin !== null && typeof (plugin as { apply?: unknown }).apply === 'function')) {
-      recordDegraded(spec, 'shape', new Error(`module has no usable plugin shape (expected a function or { apply })`))
-      return
-```
-
-</details>
 
 #### 缺口
 
-- 没有同时验证 Git 根、npm 和独立子包的复原成本
-  **影响**：仅可提出流程验证，实际导入与退出仍待确认
-  **进一步探讨**：用同样 profile 条件测预检的误放、误报、恢复时间和实际可用行
+- 首次与升级耗时、退出后残留状态和同任务收益未测
+  **影响**：无法证明预检值得上线或组合更省维护
+  **进一步探讨**：使用两个可恢复 profile 比较手工和组合流程的正确挂载、修复及退出时间
 
 [返回分类](../../views/categories/INFRASTRUCTURE.md) · [返回首页](../../../README.md)

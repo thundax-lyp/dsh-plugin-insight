@@ -1,44 +1,55 @@
 {
     "repository": "KannaKuron/dsh-better-workspace",
     "repository_id": 1351219783,
-    "captured_at": "2026-11-13T07:23:12.079Z",
-    "window_start": "2026-10-14T07:23:12.079Z",
-    "stars": 35,
-    "pushed_at": "2026-11-12T09:16:33Z",
+    "captured_at": "2026-12-02T04:21:16.756Z",
+    "window_start": "2026-11-02T04:21:16.756Z",
+    "stars": 48,
+    "pushed_at": "2026-12-01T09:04:24Z",
     "issues": {
-        "open": 0,
-        "closed": 21,
-        "created_30d": 11,
-        "closed_30d": 11,
-        "updated_30d": 12
+        "open": null,
+        "closed": null,
+        "created_30d": null,
+        "closed_30d": null,
+        "updated_30d": null
     },
-    "errors": [],
+    "errors": [
+        {
+            "target": "open",
+            "message": "GitHub request failed for search/issues?q=repo%3AKannaKuron%2Fdsh-better-workspace%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 18F0:2C40FC:9C9175:A516BF:6B0F9DE1 and timestamp 2026-12-02 04:26:10 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed",
+            "message": "GitHub request failed for search/issues?q=repo%3AKannaKuron%2Fdsh-better-workspace%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 19A6:28F3F2:966EAA:9EED03:6B0F9DE2 and timestamp 2026-12-02 04:26:11 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "created_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3AKannaKuron%2Fdsh-better-workspace%20is%3Aissue%20created%3A2026-11-02T04%3A21%3A16.756Z..2026-12-02T04%3A21%3A16.756Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 1A7A:122855:95A2F2:9E1B6E:6B0F9DE4 and timestamp 2026-12-02 04:26:12 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3AKannaKuron%2Fdsh-better-workspace%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-02T04%3A21%3A16.756Z..2026-12-02T04%3A21%3A16.756Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 1B3A:1C2D38:9F44DA:A7CE48:6B0F9DE5 and timestamp 2026-12-02 04:26:15 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3AKannaKuron%2Fdsh-better-workspace%20is%3Aissue%20updated%3A2026-11-02T04%3A21%3A16.756Z..2026-12-02T04%3A21%3A16.756Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 1C96:291D90:9720EE:9FAC77:6B0F9DE8 and timestamp 2026-12-02 04:26:16 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
     "archived": false,
-    "git_cache": {
-        "captured_at": "2026-11-12T11:55:57.992Z",
-        "source_repository": "thundax-lyp/dsh-plugin-meta",
-        "path": "data/GIT-META.jsonl",
-        "errors_path": "data/GIT-ERRORS.jsonl",
-        "commit_sha": "27249509a856f88da0b5cac5f260309aa1019090",
-        "blob_sha": "2844b9d1153d2ba2d869c918690b459d4e0d60f5",
-        "errors_blob_sha": "3318b08a91343c2fea882039af89fb59c9ccf627",
-        "latest_error": null
-    },
     "npm": {
         "package_name": "dsh-better-workspace",
-        "captured_at": "2026-11-12T19:58:57.468Z",
-        "window_start": "2026-10-13",
-        "window_end": "2026-11-11",
-        "downloads_30d": 9698,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-13:2026-11-11/dsh-better-workspace",
+        "captured_at": "2026-11-28T07:55:39.566Z",
+        "window_start": "2026-10-29",
+        "window_end": "2026-11-27",
+        "downloads_30d": 9689,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-29:2026-11-27/dsh-better-workspace",
         "error": null,
         "publication": {
             "first_published_at": "2026-08-30T11:51:23.850Z",
-            "captured_at": "2026-11-12T19:58:57.468Z",
+            "captured_at": "2026-11-28T07:55:39.566Z",
             "source_url": "https://registry.npmjs.org/dsh-better-workspace",
             "error": null,
-            "latest_version": "0.43.0",
-            "latest_published_at": "2026-11-12T09:21:58.683Z",
+            "latest_version": "0.44.1",
+            "latest_published_at": "2026-11-21T05:36:26.730Z",
             "latest_error": null
         }
     }

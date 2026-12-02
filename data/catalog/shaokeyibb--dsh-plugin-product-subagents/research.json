@@ -1,0 +1,446 @@
+{
+    "schema_version": 4,
+    "id": "64f2e1cae990f59f543cf1fbd08f1e77",
+    "identity": "github:1333417632:root",
+    "slug": "shaokeyibb--dsh-plugin-product-subagents",
+    "data": {
+        "catalog.plugins": {
+            "id": "github:1333417632:root",
+            "repository_id": 1333417632,
+            "component_id": "root",
+            "repository": "shaokeyibb/dsh-plugin-product-subagents",
+            "path": "",
+            "aliases": [],
+            "name": "DSH Product Subagents",
+            "entry_type": "plugin",
+            "technical_category": "agent-workflow",
+            "business_category": "software-delivery",
+            "tags": [],
+            "availability": "unknown",
+            "research_depth": "source",
+            "fingerprints": {
+                "directory": "997c51bd2b4258b0420199612718ec75a0ab4c0417c72d1ba7006ba804f33b87",
+                "code": "8bb41f090c4471cc752c65d6aa34a8095aa5a22b",
+                "maintenance": "73c34ea13ebe1fd4cb8d78f81410405aeeccd1d167504de0bb257cfcf28eaddb"
+            },
+            "sources": [
+                {
+                    "id": "2026-12-02-03-github-1333417632-root-directory-0",
+                    "url": "https://github.com/0xsline/awesome-deepseek-harness",
+                    "revision": "e080d529318c1131c7e17e6a85ce7b5e108e8c5d",
+                    "retrieved_at": "2026-12-02T04:46:13.590Z",
+                    "membership": "present"
+                }
+            ],
+            "evidence": [
+                {
+                    "id": "2026-12-02-03-github-1333417632-root-author",
+                    "kind": "author_claim",
+                    "url": "https://github.com/shaokeyibb/dsh-plugin-product-subagents/blob/8bb41f090c4471cc752c65d6aa34a8095aa5a22b/README.md",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/shaokeyibb/dsh-plugin-product-subagents",
+                            "commit": "8bb41f090c4471cc752c65d6aa34a8095aa5a22b",
+                            "path": "README.md",
+                            "content_sha256": "6e4706e036c876d6196d7380fb252e9fc33e0fedc54a1e1c7a0aa7574eaedbcb"
+                        }
+                    ],
+                    "revision": "8bb41f090c4471cc752c65d6aa34a8095aa5a22b",
+                    "captured_at": "2026-12-02T04:46:13.590Z",
+                    "summary": "把已接入的外部产品执行路径挂到 DSH 子代理上。",
+                    "artifact": "data/runs/2026-12-02-03/shaokeyibb--dsh-plugin-product-subagents/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "功能摘要根据作者固定版本材料归纳，不是逐字引文或独立效果验证。"
+                    ]
+                },
+                {
+                    "id": "2026-12-02-03-github-1333417632-root-source",
+                    "kind": "source_inspection",
+                    "url": "https://github.com/shaokeyibb/dsh-plugin-product-subagents/blob/8bb41f090c4471cc752c65d6aa34a8095aa5a22b/package.json",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/shaokeyibb/dsh-plugin-product-subagents",
+                            "commit": "8bb41f090c4471cc752c65d6aa34a8095aa5a22b",
+                            "path": "package.json",
+                            "content_sha256": "63b4a93b22eb5b2ac42ec48b10ef9ec37b0db43b2f2858fd454b4c44d43970ec"
+                        },
+                        {
+                            "repository_url": "https://github.com/shaokeyibb/dsh-plugin-product-subagents",
+                            "commit": "8bb41f090c4471cc752c65d6aa34a8095aa5a22b",
+                            "path": "cordis.patch.yml",
+                            "content_sha256": "effed453a182ebd96bdf801af73df0146a47c715b18f18946043418e61481022"
+                        },
+                        {
+                            "repository_url": "https://github.com/shaokeyibb/dsh-plugin-product-subagents",
+                            "commit": "8bb41f090c4471cc752c65d6aa34a8095aa5a22b",
+                            "path": "lib/index.js",
+                            "content_sha256": "dc4ab7a0f22070073ce43fe0e4f52338a176408fb29fd829475a013aa1197a39"
+                        },
+                        {
+                            "repository_url": "https://github.com/shaokeyibb/dsh-plugin-product-subagents",
+                            "commit": "8bb41f090c4471cc752c65d6aa34a8095aa5a22b",
+                            "path": "lib/tools/product-delegate.js",
+                            "content_sha256": "405040a74f171537b94c21a68282c271ed7ddc2f6be4f7e44ad421fea1ac915b"
+                        },
+                        {
+                            "repository_url": "https://github.com/shaokeyibb/dsh-plugin-product-subagents",
+                            "commit": "8bb41f090c4471cc752c65d6aa34a8095aa5a22b",
+                            "path": "lib/tools/product-submit.js",
+                            "content_sha256": "55f0950c3f64050362d88455e442ce323357d8659cdccd8b4debadfe6930d32a"
+                        }
+                    ],
+                    "revision": "8bb41f090c4471cc752c65d6aa34a8095aa5a22b",
+                    "captured_at": "2026-12-02T04:46:13.590Z",
+                    "summary": "核查 package.json、cordis.patch.yml、lib/index.js、lib/tools/product-delegate.js、lib/tools/product-submit.js；桥创建后再提交，失败则尽力释放远端，回执返回输出和停止原因。子任务完成后可以安排空闲清理，卸载时清定时器并尝试释放所有仍绑定会话。",
+                    "artifact": "data/runs/2026-12-02-03/shaokeyibb--dsh-plugin-product-subagents/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "仅研究固定组件与已引证的直接依赖。",
+                        "只执行本工程的统计和结构验证；没有执行目标插件、测试、安装或真实宿主验收。",
+                        "GitHub/npm 活跃度只作采集背景，未核实独立用户采用或同条件收益对照。"
+                    ]
+                }
+            ],
+            "findings": [
+                {
+                    "id": "scenario",
+                    "topic": "positioning",
+                    "basis": "interpretation",
+                    "text": "希望把明确任务交给已有授权外部代理的 DSH 维护者",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1333417632-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1333417632:root",
+                            "area": "code",
+                            "fingerprint": "8bb41f090c4471cc752c65d6aa34a8095aa5a22b"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:46:13.590Z",
+                    "status": "current"
+                },
+                {
+                    "id": "mechanism",
+                    "topic": "mechanism",
+                    "basis": "supported",
+                    "text": "桥创建后再提交，失败则尽力释放远端，回执返回输出和停止原因。子任务完成后可以安排空闲清理，卸载时清定时器并尝试释放所有仍绑定会话。",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1333417632-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1333417632:root",
+                            "area": "code",
+                            "fingerprint": "8bb41f090c4471cc752c65d6aa34a8095aa5a22b"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:46:13.590Z",
+                    "status": "current"
+                },
+                {
+                    "id": "scope",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "仅研究固定组件与已引证的直接依赖。",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1333417632-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1333417632:root",
+                            "area": "code",
+                            "fingerprint": "8bb41f090c4471cc752c65d6aa34a8095aa5a22b"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:46:13.590Z",
+                    "status": "current"
+                },
+                {
+                    "id": "distribution",
+                    "topic": "engineering",
+                    "basis": "supported",
+                    "text": "根安装包声明 DSH bundle。发布物未独立检查。",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1333417632-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1333417632:root",
+                            "area": "code",
+                            "fingerprint": "8bb41f090c4471cc752c65d6aa34a8095aa5a22b"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:46:13.590Z",
+                    "status": "current"
+                },
+                {
+                    "id": "dependencies",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "#### 启动与依赖\n\n| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |\n| --- | --- | --- | --- |\n| DSH 子代理和已授权外部产品 | 必需 | 加载固定接线 | 回原工作流 |",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1333417632-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1333417632:root",
+                            "area": "code",
+                            "fingerprint": "8bb41f090c4471cc752c65d6aa34a8095aa5a22b"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:46:13.590Z",
+                    "status": "current"
+                },
+                {
+                    "id": "cost",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "#### 成本\n\n| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |\n| --- | --- | --- | --- |\n| 试用 | DSH 子代理和已授权外部产品 | 宿主、操作及恢复复核 | 未实测 |",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1333417632-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1333417632:root",
+                            "area": "code",
+                            "fingerprint": "8bb41f090c4471cc752c65d6aa34a8095aa5a22b"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:46:13.590Z",
+                    "status": "current"
+                },
+                {
+                    "id": "adoption",
+                    "topic": "adoption",
+                    "basis": "interpretation",
+                    "text": "维护已授权外部代理的 DSH 团队可试一个无敏感子任务。相比复制到外部会话，宿主可发任务并收停止理由。若远端范围或终态不能核实，就回原产品手工处理。 [Q03](#research-q03)",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1333417632-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1333417632:root",
+                            "area": "code",
+                            "fingerprint": "8bb41f090c4471cc752c65d6aa34a8095aa5a22b"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:46:13.590Z",
+                    "status": "current"
+                },
+                {
+                    "id": "value",
+                    "topic": "business_value",
+                    "basis": "interpretation",
+                    "text": "#### 效果\n\n| 效果项 | 当前证据支持 | 尚不能确定 |\n| --- | --- | --- |\n| 增量 | 把已接入的外部产品执行路径挂到 DSH 子代理上。 | 实际收益未测 |",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1333417632-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1333417632:root",
+                            "area": "code",
+                            "fingerprint": "8bb41f090c4471cc752c65d6aa34a8095aa5a22b"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:46:13.590Z",
+                    "status": "current"
+                },
+                {
+                    "id": "engineering",
+                    "topic": "engineering",
+                    "basis": "interpretation",
+                    "text": "桥创建后再提交，失败则尽力释放远端，回执返回输出和停止原因。子任务完成后可以安排空闲清理，卸载时清定时器并尝试释放所有仍绑定会话。",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1333417632-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1333417632:root",
+                            "area": "code",
+                            "fingerprint": "8bb41f090c4471cc752c65d6aa34a8095aa5a22b"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:46:13.590Z",
+                    "status": "current"
+                },
+                {
+                    "id": "contribution",
+                    "topic": "technical_innovation",
+                    "basis": "interpretation",
+                    "text": "把已接入的外部产品执行路径挂到 DSH 子代理上。 [Q01](#research-q01)",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1333417632-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1333417632:root",
+                            "area": "code",
+                            "fingerprint": "8bb41f090c4471cc752c65d6aa34a8095aa5a22b"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:46:13.590Z",
+                    "status": "current"
+                },
+                {
+                    "id": "critical_question",
+                    "topic": "limitations",
+                    "basis": "supported",
+                    "text": "尽力清理不能证明外部会话已结束。[Q02](#research-q02)",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1333417632-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1333417632:root",
+                            "area": "code",
+                            "fingerprint": "8bb41f090c4471cc752c65d6aa34a8095aa5a22b"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:46:13.590Z",
+                    "status": "current"
+                },
+                {
+                    "id": "innovation_hypothesis",
+                    "topic": "technical_innovation",
+                    "basis": "unverified",
+                    "text": "比手工提交的人时与最终授权状态。[Q03](#research-q03)",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1333417632-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1333417632:root",
+                            "area": "code",
+                            "fingerprint": "8bb41f090c4471cc752c65d6aa34a8095aa5a22b"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:46:13.590Z",
+                    "status": "current"
+                }
+            ],
+            "last_checked_at": "2026-12-02T04:46:13.590Z",
+            "innovation_scores": {
+                "rubric": "innovation-v1",
+                "revision": "8bb41f090c4471cc752c65d6aa34a8095aa5a22b",
+                "reviewed_at": "2026-12-02T04:46:13.590Z",
+                "status": "current",
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1333417632:root",
+                        "area": "code",
+                        "fingerprint": "8bb41f090c4471cc752c65d6aa34a8095aa5a22b"
+                    }
+                ],
+                "technical": {
+                    "criteria": {
+                        "novelty": 9,
+                        "mechanism": 15,
+                        "transferability": 10,
+                        "simplification": 4
+                    },
+                    "rationale": "把已接入的外部产品执行路径挂到 DSH 子代理上。 [Q01](#research-q01)",
+                    "basis": "interpretation",
+                    "score": 38,
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1333417632-root-source"
+                    ]
+                },
+                "business": {
+                    "criteria": {
+                        "workflow": 18,
+                        "delivery": 8,
+                        "reach": 5,
+                        "economics": 4
+                    },
+                    "rationale": "希望把明确任务交给已有授权外部代理的 DSH 维护者。比手工提交的人时与最终授权状态。[Q03](#research-q03)",
+                    "basis": "interpretation",
+                    "score": 35,
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1333417632-root-source"
+                    ]
+                }
+            },
+            "recommendation": {
+                "rubric": "adoption-v1",
+                "decision": "observe",
+                "reason": "维护已授权外部代理的 DSH 团队可试一个无敏感子任务。相比复制到外部会话，宿主可发任务并收停止理由。若远端范围或终态不能核实，就回原产品手工处理。",
+                "criteria": {
+                    "scenario": {
+                        "score": 15,
+                        "rationale": "[Q01](#research-q01) 的 lib/index.js:103–116 可核对「希望把明确任务交给已有授权外部代理的 DSH 维护者」的任务场景，超过 8 分一般性需求；外部产品发现和授权未运行，不到 23。"
+                    },
+                    "advantage": {
+                        "score": 13,
+                        "rationale": "[Q02](#research-q02) 的 lib/index.js:134–154 已有远端创建、提交和错误清理，超过 6 分静态介绍；释放回执未运行，不到 19。"
+                    },
+                    "evidence": {
+                        "score": 13,
+                        "rationale": "[Q02](#research-q02) 的 lib/index.js:134–154 及 [Q03](#research-q03) 的 lib/index.js:211–220 可核真实边界，超过 6 分入口；无运行证据，不到 19。"
+                    },
+                    "cost": {
+                        "score": 10,
+                        "rationale": "[Q03](#research-q03) 的 lib/index.js:211–220 给出插件卸载时尝试停止远端，超过 5 分退出无证据；停用后可能仍需在供应商处理，不到 15。"
+                    }
+                },
+                "score": 51,
+                "revision": "8bb41f090c4471cc752c65d6aa34a8095aa5a22b",
+                "reviewed_at": "2026-12-02T04:46:13.590Z",
+                "status": "current",
+                "evaluator": "ai",
+                "evidence_ids": [
+                    "2026-12-02-03-github-1333417632-root-source"
+                ],
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1333417632:root",
+                        "area": "code",
+                        "fingerprint": "8bb41f090c4471cc752c65d6aa34a8095aa5a22b"
+                    }
+                ]
+            }
+        },
+        "publication.records": {
+            "id": "github:1333417632:root",
+            "repository": "shaokeyibb/dsh-plugin-product-subagents",
+            "path": "",
+            "revision": "8bb41f090c4471cc752c65d6aa34a8095aa5a22b",
+            "fingerprints": {
+                "directory": "997c51bd2b4258b0420199612718ec75a0ab4c0417c72d1ba7006ba804f33b87",
+                "code": "8bb41f090c4471cc752c65d6aa34a8095aa5a22b",
+                "maintenance": "73c34ea13ebe1fd4cb8d78f81410405aeeccd1d167504de0bb257cfcf28eaddb"
+            },
+            "source_urls": [
+                "https://github.com/0xsline/awesome-deepseek-harness"
+            ],
+            "status": "complete",
+            "checked_at": "2026-12-02T04:13:22Z",
+            "analysis_sha256": "edbc034d7c8ee5437c39d2f918a54002f9fd6892802fd8fffbbc9879c9ba177d"
+        },
+        "publication.metadata": "data/catalog/shaokeyibb--dsh-plugin-product-subagents/meta.json",
+        "publication.summaries": {
+            "text": "把已接入的外部产品执行路径挂到 DSH 子代理上。",
+            "revision": "8bb41f090c4471cc752c65d6aa34a8095aa5a22b",
+            "source_url": "https://github.com/shaokeyibb/dsh-plugin-product-subagents/blob/8bb41f090c4471cc752c65d6aa34a8095aa5a22b/README.md"
+        },
+        "publication.capabilities": {
+            "revision": "8bb41f090c4471cc752c65d6aa34a8095aa5a22b",
+            "items": {
+                "模型工具": "外部产品子任务"
+            },
+            "table": "| 能力 | 主要用途 | 使用条件与边界 |\n| --- | --- | --- |\n| 委派 | 执行明确任务并接返回 | 依赖受信的外部产品 |"
+        },
+        "publication.advice": {
+            "revision": "8bb41f090c4471cc752c65d6aa34a8095aa5a22b",
+            "text": "维护已授权外部代理的 DSH 团队可试一个无敏感子任务。相比复制到外部会话，宿主可发任务并收停止理由。若远端范围或终态不能核实，就回原产品手工处理。 [Q03](#research-q03)"
+        },
+        "registry": "data/plugins/shaokeyibb--dsh-plugin-product-subagents",
+        "reports": "# DSH Product Subagents\n\n> 把已接入的外部产品执行路径挂到 DSH 子代理上。\n\n## 研究范围\n\n- **仓库**：[shaokeyibb/dsh-plugin-product-subagents](https://github.com/shaokeyibb/dsh-plugin-product-subagents)\n- **版本号**：0.4.2（[固定提交 8bb41f090c4471cc752c65d6aa34a8095aa5a22b](https://github.com/shaokeyibb/dsh-plugin-product-subagents/tree/8bb41f090c4471cc752c65d6aa34a8095aa5a22b)）\n- **版本日期**：2026-11-28（固定提交日期，北京时间；不是包发布日期）\n\n## 结论状态\n\n固定版本源码核查。现场运行、耗时、服务和成本未验证。\n\n## 洞察短评\n\n- **用途**：希望把明确任务交给已有授权外部代理的 DSH 维护者\n- **亮点**：把已接入的外部产品执行路径挂到 DSH 子代理上。 [Q01](#research-q01)\n- **思考**：尽力清理不能证明外部会话已结束。[Q02](#research-q02)\n- **建议**：比手工提交的人时与最终授权状态。[Q03](#research-q03)\n\n采用建议：维护已授权外部代理的 DSH 团队可试一个无敏感子任务。相比复制到外部会话，宿主可发任务并收停止理由。若远端范围或终态不能核实，就回原产品手工处理。 [Q03](#research-q03)\n\n## 核心贡献\n\n把已接入的外部产品执行路径挂到 DSH 子代理上。 [Q01](#research-q01)\n\n## 关键质疑\n\n尽力清理不能证明外部会话已结束。[Q02](#research-q02)\n\n<a id=\"innovation\"></a>\n\n## 重点创新推演与最小验证\n\n比手工提交的人时与最终授权状态。[Q03](#research-q03)\n\n用一个局部、无敏感的小任务核输入、结果和结束，不依赖外部远端可撤回其已有动作。若任务范围、产物或停止不清楚，就先停插件并回原产品。\n\n## 场景与替代办法\n\n希望把明确任务交给已有授权外部代理的 DSH 维护者\n\n单独打开外部产品手动复制任务。\n\n## 依赖与流程\n\n#### 启动与依赖\n\n| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |\n| --- | --- | --- | --- |\n| DSH 子代理和已授权外部产品 | 必需 | 加载固定接线 | 回原工作流 |\n\n#### 启动步骤\n\n| 步骤 | 执行者与动作 | 成功判据或失败处理 |\n| --- | --- | --- |\n| 准备 | 隔离输入与宿主配置 | 对照目标与结果 |\n| 退出 | 撤试用配置 | 核回原流程 |\n\n## 成本与效果\n\n#### 成本\n\n| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |\n| --- | --- | --- | --- |\n| 试用 | DSH 子代理和已授权外部产品 | 宿主、操作及恢复复核 | 未实测 |\n\n#### 效果\n\n| 效果项 | 当前证据支持 | 尚不能确定 |\n| --- | --- | --- |\n| 增量 | 把已接入的外部产品执行路径挂到 DSH 子代理上。 | 实际收益未测 |\n\n## 研究问题与完整回答\n\n**插件研究总目标**：把已接入的外部产品执行路径挂到 DSH 子代理上。\n\n<a id=\"research-q01\"></a>\n\n### Q01 · 怎样从宿主交给已接入外部代理？\n\n**研究主题**：场景与需求、贡献与相对优势、功能与机制\n\n#### 完整回答\n\n宿主先探测产品可用性，只为标为 registered 的产品构建桥，随后逐个调用子代理服务的 registerProvider。所选产品不在已挂载集合时，委派入口报不可用。这样用户能在宿主选择已接入的外部产品执行任务；宿主登记与用户授权或真实可调用性仍需核。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[lib/index.js:103-116](https://github.com/shaokeyibb/dsh-plugin-product-subagents/blob/8bb41f090c4471cc752c65d6aa34a8095aa5a22b/lib/index.js#L103-L116)\n\n命名空间和上下文标志\n\n<details>\n<summary>查看原文（14行）</summary>\n\n```text\n  // Registrations are namespaced into ids this plugin owns so they never\n  // collide with the official `@deepseek-ai/dsh-subagent-*` provider ids — a\n  // duplicate name fails `registerProvider`, and that failure takes the whole\n  // profile's plugin tree down at boot, not just this plugin.\n  const namespace = cfg.providerNamespace !== undefined ? cfg.providerNamespace : DEFAULT_PROVIDER_NAMESPACE\n  const runtimeName = (key) => runtimeProviderName(key, namespace)\n\n  // ── providers (only for detected, registered products) ────────────────────\n  for (const [providerName, bridge] of Object.entries(bridges)) {\n    const provider = {\n      name: runtimeName(providerName),\n      inheritsParentContext: false,\n      // The harness rejects a start-time feature unless the provider\n      // advertises it (`assertCapabilities`). Every key of\n```\n\n</details>\n\n**依据 2 · 源码核查**：[lib/index.js:42-50](https://github.com/shaokeyibb/dsh-plugin-product-subagents/blob/8bb41f090c4471cc752c65d6aa34a8095aa5a22b/lib/index.js#L42-L50)\n\n可用产品才创建桥。\n\n```text\nexport function apply(ctx, config = {}) {\n  const cfg = validateConfig(config)\n  const providers = buildProviders(cfg)\n  const availability = detectAvailability(providers)\n  const bridges = Object.fromEntries(\n    Object.entries(providers)\n      .filter(([name]) => availability[name].registered)\n      .map(([name, def]) => [name, createBridgeFor(def)]),\n  )\n```\n\n**依据 3 · 源码核查**：[lib/index.js:173-180](https://github.com/shaokeyibb/dsh-plugin-product-subagents/blob/8bb41f090c4471cc752c65d6aa34a8095aa5a22b/lib/index.js#L173-L180)\n\n真实调用 registerProvider。\n\n```text\n      },\n    }\n    ctx.subagents.registerProvider(provider)\n  }\n\n  // ── shared tool dependencies ────────────────────────────────────────────────\n  const roles = createRoleLibrary(cfg.rolesDir || defaultRolesDir())\n  const availableProviders = Object.keys(bridges)\n```\n\n**依据 4 · 源码核查**：[lib/tools/product-delegate.js:62-68](https://github.com/shaokeyibb/dsh-plugin-product-subagents/blob/8bb41f090c4471cc752c65d6aa34a8095aa5a22b/lib/tools/product-delegate.js#L62-L68)\n\n产品不可用的拒绝分支。\n\n```text\n      if (!role) throw new Error(`product_delegate: unknown role \"${args.role}\" and no general fallback`)\n      const provider = args.provider || role.provider\n      if (!provider) throw new Error(`product_delegate: no provider — pass provider or set it on role \"${role.id}\"`)\n      const detected = availability[provider]\n      if (!detected || !detected.registered) {\n        throw new Error(`product agent \"${provider}\" is not available${detected ? `: ${detected.reason}` : ''}`)\n      }\n```\n\n#### 缺口\n\n- 外部产品发现和授权未运行\n  **影响**：存在产品目录不代表外部权限\n  **进一步探讨**：用单个授权替身核输入和上下文\n\n<a id=\"research-q02\"></a>\n\n### Q02 · 运行失败和续接怎样回收？\n\n**研究主题**：功能与机制、工程质量与复用、依赖、兼容与流程、缺陷与关键质疑\n\n#### 完整回答\n\n快速续接会取消空闲清理并复用已有绑定。绑定失效时尝试按持久化登记或会话标记找到原产品，在对应桥重新连接；没有可用桥就返回恢复失败。再次提交实际调用绑定桥，末尾记住能取得的远端身份。只有重新连接且本次提交结束才能说续接成功，等待与释放是独立状态。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[lib/index.js:134-154](https://github.com/shaokeyibb/dsh-plugin-product-subagents/blob/8bb41f090c4471cc752c65d6aa34a8095aa5a22b/lib/index.js#L134-L154)\n\n远端创建、提交和错误清理\n\n<details>\n<summary>查看原文（21行）</summary>\n\n```text\n      async start(request) {\n        const cwd = parentCwd(request.parent)\n        const task = taskText(request)\n        const remote = await bridge.create(cwd)\n        try {\n          const out = await bridge.submit(remote, task, request.signal, cwd, request.productSettings)\n          const id = `${providerName}-${Date.now().toString(36)}-${++seq}`\n          return {\n            id,\n            localAgent: undefined,\n            result: Promise.resolve({\n              output: [{ type: 'text', text: out.text }],\n              stopReason: out.stopReason,\n            }),\n            async dispose() {\n              await bridge.dispose(remote).catch(() => {})\n            },\n          }\n        } catch (error) {\n          await bridge.dispose(remote).catch(() => {})\n          throw error\n```\n\n</details>\n\n**依据 2 · 源码核查**：[lib/index.js:199-220](https://github.com/shaokeyibb/dsh-plugin-product-subagents/blob/8bb41f090c4471cc752c65d6aa34a8095aa5a22b/lib/index.js#L199-L220)\n\n空闲延迟及卸载\n\n<details>\n<summary>查看原文（22行）</summary>\n\n```text\n  // ── idle disposal: settle → schedule release (reuse cancels it) ────────────\n  // The event is emitted per continuable Activation epoch, i.e. after every\n  // completed turn of a leaf child. Scheduling (not immediate) disposal keeps\n  // fast send_message continuation on the same remote session, while children\n  // that stay idle for `idleTimeoutMs` release their processes/sessions.\n  ctx.on('subagent/end', (info) => {\n    if (info && info.id) {\n      if (bindings.has(info.id)) scheduleDispose(info.id)\n      if (!managedActivations) state.activeChildren = Math.max(0, state.activeChildren - 1)\n    }\n  })\n\n  // ── plugin teardown: dispose every live remote session ─────────────────────\n  ctx.effect(() => {\n    return () => {\n      for (const timer of disposeTimers.values()) clearTimeout(timer)\n      disposeTimers.clear()\n      for (const record of bindings.values()) {\n        record.bridge.dispose(record.remote).catch(() => {})\n      }\n      bindings.clear()\n    }\n```\n\n</details>\n\n**依据 3 · 源码核查**：[lib/tools/product-submit.js:29-50](https://github.com/shaokeyibb/dsh-plugin-product-subagents/blob/8bb41f090c4471cc752c65d6aa34a8095aa5a22b/lib/tools/product-submit.js#L29-L50)\n\n已有绑定和失效后的重连或拒绝。\n\n<details>\n<summary>查看原文（22行）</summary>\n\n```text\n      // This child is being used again — cancel any pending idle disposal so a\n      // fast continuation never pays a reconnect.\n      cancelDispose(childSessionId)\n      let record = bindings.get(childSessionId)\n      if (!record) {\n        // The binding is gone (idle disposal or restart). Recovery order:\n        // 1) the durable registry (reliable — written when the remote id was\n        //    first known), 2) the child's own session log (marker fallback).\n        const cwd = (agent.session.header && agent.session.header.cwd) || process.cwd()\n        const persisted = registry.get(childSessionId)\n        const recovered = persisted?.remoteId && bridges[persisted.product]\n          ? { product: persisted.product, sessionId: persisted.remoteId }\n          : recoverRemoteSessionId(agent.session)\n        const bridge = recovered ? bridges[recovered.product] : undefined\n        if (!bridge) throw new Error('product_submit: no remote product session is bound to this agent (recovery failed)')\n        const remote = await bridge.reconnect(recovered.sessionId, cwd)\n        record = {\n          product: recovered.product, bridge, remote,\n          settings: persisted?.settings ?? (managedActivations ? { permissionMode: 'readonly' } : undefined),\n          allowDelegation: persisted?.allowDelegation,\n        }\n        bindings.set(childSessionId, record)\n```\n\n</details>\n\n**依据 4 · 源码核查**：[lib/tools/product-submit.js:52-64](https://github.com/shaokeyibb/dsh-plugin-product-subagents/blob/8bb41f090c4471cc752c65d6aa34a8095aa5a22b/lib/tools/product-submit.js#L52-L64)\n\n再次提交及记录可用的远端身份。\n\n<details>\n<summary>查看原文（13行）</summary>\n\n```text\n      const cwd = (agent.session.header && agent.session.header.cwd) || process.cwd()\n      try {\n        const out = await record.bridge.submit(record.remote, args.task, exec.signal, cwd, record.settings)\n        const remoteId = record.remote.sessionId || record.remote.threadId\n        const marker = remoteId ? `${MARKER}${record.product}:${remoteId}` : ''\n        const text = marker ? `${out.text}\\n${marker}` : out.text\n        return { text }\n      } finally {\n        // Persist the remote id whenever it becomes known (after a successful\n        // submit, or after the claude bridge recovered it from disk on a\n        // failed/interrupted submit).\n        persistRemote(childSessionId, record, cwd)\n      }\n```\n\n</details>\n\n#### 缺口\n\n- 释放回执未运行\n  **影响**：尽力清理不能证明外部会话已结束\n  **进一步探讨**：观察替身的成功、失败和卸载计数\n\n<a id=\"research-q03\"></a>\n\n### Q03 · 怎样降低外部交接试用成本？\n\n**研究主题**：采用判断、效果与总成本、新假设与验证\n\n#### 完整回答\n\n用一个局部、无敏感的小任务核输入、结果和结束，不依赖外部远端可撤回其已有动作。若任务范围、产物或停止不清楚，就先停插件并回原产品。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[lib/index.js:211-220](https://github.com/shaokeyibb/dsh-plugin-product-subagents/blob/8bb41f090c4471cc752c65d6aa34a8095aa5a22b/lib/index.js#L211-L220)\n\n插件卸载时尝试停止远端\n\n<details>\n<summary>查看原文（10行）</summary>\n\n```text\n  // ── plugin teardown: dispose every live remote session ─────────────────────\n  ctx.effect(() => {\n    return () => {\n      for (const timer of disposeTimers.values()) clearTimeout(timer)\n      disposeTimers.clear()\n      for (const record of bindings.values()) {\n        record.bridge.dispose(record.remote).catch(() => {})\n      }\n      bindings.clear()\n    }\n```\n\n</details>\n\n#### 缺口\n\n- 权限、数据留存与费用未测\n  **影响**：停用后可能仍需在供应商处理\n  **进一步探讨**：比手工提交的人时与最终授权状态\n\n## 工程统计\n\n统计范围：git tracked files at exact commit; component scope only；组件：根；内容摘要：b76c95f6cf51335e85e6d4c9a81327001531f8b242d81dda81c66ff81d7346b1。sloc 0.3.2，TypeScript 5.9.3。\n\n仅统计 Markdown 和指定的 JavaScript／TypeScript 扩展名；Python 等其他语言不纳入，表格不代表全语言代码规模。\n\n| 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |\n|---|---|---:|---:|---:|---:|---:|\n| .md | source | 9 | 687 | — | — | 4908 |\n| .js | source | 22 | 1877 | 1403 | 391 | — |\n| .mjs | source | 2 | 329 | 242 | 62 | — |\n| .js | test | 12 | 605 | 515 | 32 | — |\n\n排除 0 项，解析错误 0 项；默认排除规则是启发式，源文件与打包产物可能重复，不能从行数推算原创量或工时。Markdown 字数与代码行分别计量，未知不填0。\n\n## 能力清单\n\n| 能力 | 主要用途 | 使用条件与边界 |\n| --- | --- | --- |\n| 委派 | 执行明确任务并接返回 | 依赖受信的外部产品 |\n\n## 工程亮点\n\n桥创建后再提交，失败则尽力释放远端，回执返回输出和停止原因。子任务完成后可以安排空闲清理，卸载时清定时器并尝试释放所有仍绑定会话。\n\n## 验证与边界\n\n- 已检查：作者 README、包清单、源码路径 package.json、cordis.patch.yml、lib/index.js、lib/tools/product-delegate.js、lib/tools/product-submit.js 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。\n- 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。\n- 边界：仅研究固定组件与已引证的直接依赖。\n- 下一步：用一个局部、无敏感的小任务核输入、结果和结束，不依赖外部远端可撤回其已有动作。若任务范围、产物或停止不清楚，就先停插件并回原产品。\n"
+    },
+    "artifacts": {
+        "data/runs/2026-12-02-03/shaokeyibb--dsh-plugin-product-subagents/REVIEWED-SOURCE.json": {
+            "content": "{\n  \"repository\": \"shaokeyibb/dsh-plugin-product-subagents\",\n  \"revision\": \"8bb41f090c4471cc752c65d6aa34a8095aa5a22b\",\n  \"component\": \"\",\n  \"inspected_paths\": [\n    \"README.md\",\n    \"package.json\",\n    \"cordis.patch.yml\",\n    \"lib/index.js\",\n    \"lib/tools/product-delegate.js\",\n    \"lib/tools/product-submit.js\"\n  ],\n  \"research_questions\": {\n    \"goal\": \"把已接入的外部产品执行路径挂到 DSH 子代理上。\",\n    \"questions\": [\n      {\n        \"id\": \"Q01\",\n        \"topics\": [\n          \"scenario\",\n          \"contribution\",\n          \"mechanism\"\n        ],\n        \"question\": \"怎样从宿主交给已接入外部代理？\",\n        \"answer\": \"宿主先探测产品可用性，只为标为 registered 的产品构建桥，随后逐个调用子代理服务的 registerProvider。所选产品不在已挂载集合时，委派入口报不可用。这样用户能在宿主选择已接入的外部产品执行任务；宿主登记与用户授权或真实可调用性仍需核。\",\n        \"evidence\": [\n          {\n            \"source_path\": \"lib/index.js\",\n            \"line_start\": 103,\n            \"line_end\": 116,\n            \"observation\": \"命名空间和上下文标志\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"lib/index.js\",\n            \"line_start\": 42,\n            \"line_end\": 50,\n            \"observation\": \"可用产品才创建桥。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"lib/index.js\",\n            \"line_start\": 173,\n            \"line_end\": 180,\n            \"observation\": \"真实调用 registerProvider。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"lib/tools/product-delegate.js\",\n            \"line_start\": 62,\n            \"line_end\": 68,\n            \"observation\": \"产品不可用的拒绝分支。\",\n            \"kind\": \"source_inspection\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"外部产品发现和授权未运行\",\n            \"impact\": \"存在产品目录不代表外部权限\",\n            \"next_step\": \"用单个授权替身核输入和上下文\"\n          }\n        ],\n        \"status\": \"partial\"\n      },\n      {\n        \"id\": \"Q02\",\n        \"topics\": [\n          \"mechanism\",\n          \"engineering\",\n          \"dependencies\",\n          \"limitations\"\n        ],\n        \"question\": \"运行失败和续接怎样回收？\",\n        \"answer\": \"快速续接会取消空闲清理并复用已有绑定。绑定失效时尝试按持久化登记或会话标记找到原产品，在对应桥重新连接；没有可用桥就返回恢复失败。再次提交实际调用绑定桥，末尾记住能取得的远端身份。只有重新连接且本次提交结束才能说续接成功，等待与释放是独立状态。\",\n        \"evidence\": [\n          {\n            \"source_path\": \"lib/index.js\",\n            \"line_start\": 134,\n            \"line_end\": 154,\n            \"observation\": \"远端创建、提交和错误清理\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"lib/index.js\",\n            \"line_start\": 199,\n            \"line_end\": 220,\n            \"observation\": \"空闲延迟及卸载\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"lib/tools/product-submit.js\",\n            \"line_start\": 29,\n            \"line_end\": 50,\n            \"observation\": \"已有绑定和失效后的重连或拒绝。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"lib/tools/product-submit.js\",\n            \"line_start\": 52,\n            \"line_end\": 64,\n            \"observation\": \"再次提交及记录可用的远端身份。\",\n            \"kind\": \"source_inspection\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"释放回执未运行\",\n            \"impact\": \"尽力清理不能证明外部会话已结束\",\n            \"next_step\": \"观察替身的成功、失败和卸载计数\"\n          }\n        ],\n        \"status\": \"partial\"\n      },\n      {\n        \"id\": \"Q03\",\n        \"topics\": [\n          \"adoption\",\n          \"cost\",\n          \"hypothesis\"\n        ],\n        \"question\": \"怎样降低外部交接试用成本？\",\n        \"answer\": \"用一个局部、无敏感的小任务核输入、结果和结束，不依赖外部远端可撤回其已有动作。若任务范围、产物或停止不清楚，就先停插件并回原产品。\",\n        \"evidence\": [\n          {\n            \"source_path\": \"lib/index.js\",\n            \"line_start\": 211,\n            \"line_end\": 220,\n            \"observation\": \"插件卸载时尝试停止远端\",\n            \"kind\": \"source_inspection\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"权限、数据留存与费用未测\",\n            \"impact\": \"停用后可能仍需在供应商处理\",\n            \"next_step\": \"比手工提交的人时与最终授权状态\"\n          }\n        ],\n        \"status\": \"partial\"\n      }\n    ]\n  },\n  \"files\": [\n    {\n      \"path\": \"README.md\",\n      \"content\": \"# dsh-plugin-product-subagents\\n\\n**English** | [简体中文](README.zh.md)\\n\\nA [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) plugin that delegates work to Codex, Claude Code, or a compatible ACP CLI. Run a task once or keep a background subagent for follow-up. Roles supply task instructions and set permission modes for Codex and Claude Code.\\n\\n## Install\\n\\nUse a [compatible DSH version](docs/COMPATIBILITY.md) and have at least one supported CLI on `PATH` with its authentication set up.\\n\\n```bash\\ndsh plugin --profile web add dsh-plugin-product-subagents\\n```\\n\\nReplace `web` with your profile name if needed, then restart DSH.\\n\\n## Quick start\\n\\nIn a DSH session, ask your agent to use Codex and the `code-review` role to review your current diff.\\n\\n- `product_agents` shows available CLIs. `product_roles` lists available roles.\\n- `product_delegate` runs in the background by default and returns a child ID. Use `product_wait` to get the result or `send_message` to follow up. Set `background: false` for a one-shot result.\\n\\n## Docs\\n\\n[Roles, providers, and tools](docs/ARCHITECTURE.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [MIT license](LICENSE)\\n\"\n    },\n    {\n      \"path\": \"package.json\",\n      \"content\": \"{\\n  \\\"name\\\": \\\"dsh-plugin-product-subagents\\\",\\n  \\\"version\\\": \\\"0.4.2\\\",\\n  \\\"description\\\": \\\"Role-based Codex / Claude Code / ACP subagent providers for the DeepSeek Harness: continuable children, durable session recovery, per-role product permissions, delegation with a permission ceiling, and a declarative role library.\\\",\\n  \\\"type\\\": \\\"module\\\",\\n  \\\"main\\\": \\\"lib/index.js\\\",\\n  \\\"files\\\": [\\n    \\\"lib/\\\",\\n    \\\"roles/\\\",\\n    \\\"cordis.patch.yml\\\",\\n    \\\"README.md\\\",\\n    \\\"README.zh.md\\\",\\n    \\\"LICENSE\\\"\\n  ],\\n  \\\"scripts\\\": {\\n    \\\"test\\\": \\\"node --test\\\",\\n    \\\"lint\\\": \\\"node scripts/lint.js\\\"\\n  },\\n  \\\"keywords\\\": [\\n    \\\"deepseek-harness\\\",\\n    \\\"cordis\\\",\\n    \\\"subagent\\\",\\n    \\\"claude-code\\\",\\n    \\\"codex\\\",\\n    \\\"acp\\\",\\n    \\\"agent-client-protocol\\\",\\n    \\\"opencode\\\",\\n    \\\"agent\\\"\\n  ],\\n  \\\"license\\\": \\\"MIT\\\",\\n  \\\"repository\\\": {\\n    \\\"type\\\": \\\"git\\\",\\n    \\\"url\\\": \\\"git+https://github.com/shaokeyibb/dsh-plugin-product-subagents.git\\\"\\n  },\\n  \\\"engines\\\": {\\n    \\\"node\\\": \\\">=18\\\"\\n  },\\n  \\\"dependencies\\\": {\\n    \\\"@agentclientprotocol/sdk\\\": \\\"^0.25.0\\\",\\n    \\\"zod\\\": \\\"^3.23.0\\\"\\n  },\\n  \\\"peerDependencies\\\": {\\n    \\\"@deepseek-ai/dsh-subagent\\\": \\\"^0.0.1-rc.5 || ^0.1.0-rc.2 || ^0.1.1-rc.1 || ^0.1.2-alpha.2 || ^0.1.3-alpha.2 || ^0.1.5-alpha.1 || ^0.2.1-rc.2 || ^0.2.2-rc.5 || ^0.2.3-alpha.2\\\",\\n    \\\"@deepseek-ai/dsh-tools\\\": \\\"^0.0.1-rc.5 || ^0.1.0-rc.2 || ^0.1.1-rc.1 || ^0.1.2-alpha.2 || ^0.1.3-alpha.2 || ^0.1.5-alpha.1 || ^0.2.1-rc.2 || ^0.2.2-rc.5 || ^0.2.3-alpha.2\\\",\\n    \\\"@deepseek-ai/cordis\\\": \\\"^4.0.1-rc.4 || ~4.2.0-alpha.1\\\"\\n  },\\n  \\\"dsh\\\": {\\n    \\\"bundle\\\": {\\n      \\\"patch\\\": \\\"./cordis.patch.yml\\\"\\n    },\\n    \\\"compatibility\\\": {\\n      \\\"node\\\": \\\">=18\\\",\\n      \\\"dsh\\\": \\\"^0.0.1-rc.5 || ^0.1.0-rc.2 || ^0.1.1-rc.1 || ^0.1.2-alpha.2 || ^0.1.3-alpha.2 || ^0.1.5-alpha.1 || ^0.2.1-rc.2 || ^0.2.2-rc.5 || ^0.2.3-alpha.2\\\",\\n      \\\"dshReleases\\\": {\\n        \\\"0.0.1-rc.1\\\": \\\"unknown\\\",\\n        \\\"0.0.1-rc.2\\\": \\\"unknown\\\",\\n        \\\"0.0.1-rc.3\\\": \\\"unknown\\\",\\n        \\\"0.0.1-rc.5\\\": \\\"compatible\\\",\\n        \\\"0.1.0-rc.2\\\": \\\"compatible\\\",\\n        \\\"0.1.0-rc.3\\\": \\\"compatible\\\",\\n        \\\"0.1.0-rc.6\\\": \\\"compatible\\\",\\n        \\\"0.1.0-rc.7\\\": \\\"compatible\\\",\\n        \\\"0.1.0-rc.8\\\": \\\"compatible\\\",\\n        \\\"0.1.1-rc.1\\\": \\\"compatible\\\",\\n        \\\"0.1.1-rc.2\\\": \\\"compatible\\\",\\n        \\\"0.1.2-alpha.2\\\": \\\"compatible\\\",\\n        \\\"0.1.2-alpha.3\\\": \\\"compatible\\\",\\n        \\\"0.1.2-alpha.4\\\": \\\"compatible\\\",\\n        \\\"0.1.2-alpha.5\\\": \\\"compatible\\\",\\n        \\\"0.1.2-rc.1\\\": \\\"compatible\\\",\\n        \\\"0.1.3-alpha.1\\\": \\\"unknown\\\",\\n        \\\"0.1.3-alpha.2\\\": \\\"compatible\\\",\\n        \\\"0.1.5-alpha.1\\\": \\\"compatible\\\",\\n        \\\"0.1.5-alpha.2\\\": \\\"compatible\\\",\\n        \\\"0.1.5-rc.1\\\": \\\"compatible\\\",\\n        \\\"0.2.1-rc.2\\\": \\\"compatible\\\",\\n        \\\"0.2.2-rc.5\\\": \\\"compatible\\\",\\n        \\\"0.2.3-alpha.1\\\": \\\"unknown\\\",\\n        \\\"0.2.3-alpha.2\\\": \\\"compatible\\\"\\n      }\\n    }\\n  }\\n}\\n\"\n    },\n    {\n      \"path\": \"cordis.patch.yml\",\n      \"content\": \"# Bundle patch for dsh-plugin-product-subagents.\\n#\\n# Declared via `\\\"dsh\\\": { \\\"bundle\\\": { \\\"patch\\\": \\\"./cordis.patch.yml\\\" } }` in\\n# package.json so that `dsh plugin --profile <name> add dsh-plugin-product-subagents`\\n# automatically wires this plugin as a profile layer — no manual\\n# cordis.patch.yml editing required.\\n#\\n# Applied as a bundle layer (before the user's own cordis.patch.yml). Users\\n# override config by targeting the `product-subagents` id in their patch layer;\\n# a config override replaces the whole `config` object, so restate any keys you\\n# wish to keep.\\n\\n- insert:\\n    - id: product-subagents\\n      name: 'dsh-plugin-product-subagents'\\n      config:\\n        idleTimeoutMs: 600000\\n\"\n    },\n    {\n      \"path\": \"lib/index.js\",\n      \"content\": \"import { bindings, MARKER, recoverRemoteSessionId } from './bindings.js'\\nimport { detectAvailability } from './availability.js'\\nimport { validateConfig } from './config.js'\\nimport { foldProgress, foldTrace, foldTokenUsage } from './progress.js'\\nimport { buildProviders, createBridgeFor, DEFAULT_PROVIDER_NAMESPACE, runtimeProviderName } from './providers.js'\\nimport { createRegistry } from './registry.js'\\nimport { createRoleLibrary, defaultRolesDir } from './roles.js'\\nimport { parentCwd } from './run.js'\\nimport { registerRelayScope } from './relay.js'\\nimport { registerProductSubmit } from './tools/product-submit.js'\\nimport { registerProductDelegate } from './tools/product-delegate.js'\\nimport { registerProductRoles } from './tools/product-roles.js'\\nimport { registerSubagentProgress } from './tools/subagent-progress.js'\\nimport { registerProductWait } from './tools/product-wait.js'\\nimport { registerProductAgents } from './tools/product-agents.js'\\n\\nexport const name = 'product-subagents'\\nexport const inject = ['subagents', 'tools']\\n\\n/**\\n * Role-based Codex / Claude Code / ACP subagent providers for the DeepSeek\\n * Harness.\\n *\\n * Providers come from a config-driven registry (built-ins plus custom\\n * `config.providers`, see lib/providers.js) and are registered ONLY for\\n * products whose CLI was detected on PATH. Each provider supports both\\n * one-shot `start()` and `prepareContinuable()`. Continuable children are\\n * pinned to one product and one remote session for their lifetime: the\\n * binding is keyed by the child session id, created once, and never switches\\n * products (recovery reads the child's own log and the durable registry, so\\n * even recovery cannot cross products).\\n *\\n * Tools registered (each in lib/tools/):\\n *  - `product_delegate` — role-aware delegation (sync one-shot or async\\n *    continuable), with optional model / reasoning-effort overrides.\\n *  - `product_roles` — the declarative role library.\\n *  - `product_submit` — the per-child bridge tool (children only).\\n *  - `subagent_progress` — latest progress of one product subagent.\\n *  - `product_wait` — attach to a child and block until it settles.\\n *  - `product_agents` — detected availability + live children overview.\\n */\\nexport function apply(ctx, config = {}) {\\n  const cfg = validateConfig(config)\\n  const providers = buildProviders(cfg)\\n  const availability = detectAvailability(providers)\\n  const bridges = Object.fromEntries(\\n    Object.entries(providers)\\n      .filter(([name]) => availability[name].registered)\\n      .map(([name, def]) => [name, createBridgeFor(def)]),\\n  )\\n  // Durable remote-session registry: survives binding disposal and restarts so\\n  // a cold-resumed child reconnects to the same product session.\\n  const registry = createRegistry(cfg.registryPath)\\n  const managedActivations = typeof ctx.subagents.startActivation === 'function'\\n  const pendingRelays = new Map()\\n\\n  /** Persist the child's currently-known remote session id, if any. */\\n  const persistRemote = (childId, record, cwd) => {\\n    const remoteId = record && record.remote && (record.remote.sessionId || record.remote.threadId)\\n    if (!remoteId) return\\n    registry.set(childId, {\\n      ...registry.get(childId), product: record.product, remoteId, cwd, settings: record.settings,\\n    })\\n  }\\n\\n  // Idle disposal: a settled child's remote session (a persistent ACP server\\n  // process, or a resumable claude/codex id) is disposed after it stays\\n  // unreused for `idleTimeoutMs`. 0 disables auto-disposal. Reuse (a\\n  // product_submit call) cancels the pending timer, so fast continuation\\n  // (send_message cold resume) never pays a reconnect; long-idle children\\n  // release their processes instead of leaking until plugin unload.\\n  const idleTimeoutMs = cfg.idleTimeoutMs !== undefined ? Math.max(0, Number(cfg.idleTimeoutMs) || 0) : 600000\\n  const disposeTimers = new Map()\\n  const cancelDispose = (childId) => {\\n    const timer = disposeTimers.get(childId)\\n    if (timer !== undefined) {\\n      clearTimeout(timer)\\n      disposeTimers.delete(childId)\\n    }\\n  }\\n  const scheduleDispose = (childId) => {\\n    cancelDispose(childId)\\n    if (idleTimeoutMs <= 0) return\\n    const timer = setTimeout(() => {\\n      disposeTimers.delete(childId)\\n      const record = bindings.get(childId)\\n      if (record) {\\n        record.bridge.dispose(record.remote).catch(() => {})\\n        bindings.delete(childId)\\n      }\\n    }, idleTimeoutMs)\\n    disposeTimers.set(childId, timer)\\n  }\\n\\n  let seq = 0\\n\\n  const taskText = (request) => {\\n    const prompt = request && request.prompt\\n    if (!Array.isArray(prompt)) return ''\\n    return prompt.filter((b) => b && b.type === 'text').map((b) => b.text).join('\\\\n')\\n  }\\n\\n  // Registrations are namespaced into ids this plugin owns so they never\\n  // collide with the official `@deepseek-ai/dsh-subagent-*` provider ids — a\\n  // duplicate name fails `registerProvider`, and that failure takes the whole\\n  // profile's plugin tree down at boot, not just this plugin.\\n  const namespace = cfg.providerNamespace !== undefined ? cfg.providerNamespace : DEFAULT_PROVIDER_NAMESPACE\\n  const runtimeName = (key) => runtimeProviderName(key, namespace)\\n\\n  // ── providers (only for detected, registered products) ────────────────────\\n  for (const [providerName, bridge] of Object.entries(bridges)) {\\n    const provider = {\\n      name: runtimeName(providerName),\\n      inheritsParentContext: false,\\n      // The harness rejects a start-time feature unless the provider\\n      // advertises it (`assertCapabilities`). Every key of\\n      // `SubagentCapabilities` is stated explicitly rather than left to fall\\n      // through as `undefined`, so a new capability added upstream is a\\n      // deliberate decision here, not an accident of omission.\\n      //   persona/toolFilter — supported by the legacy manager; the managed\\n      //     runtime applies them through the relay's agent/created listener.\\n      //   agentOptions — false: model/reasoningEffort go to the REMOTE product\\n      //     CLI (bridge settings), never to a host Agent this provider owns.\\n      //   outputSchema/depthLimit — false: the remote product returns free\\n      //     text, and delegation depth is capped by the permission ceiling.\\n      capabilities: {\\n        persona: true,\\n        toolFilter: true,\\n        agentPreset: false,\\n        agentOptions: false,\\n        outputSchema: false,\\n        depthLimit: false,\\n      },\\n      async start(request) {\\n        const cwd = parentCwd(request.parent)\\n        const task = taskText(request)\\n        const remote = await bridge.create(cwd)\\n        try {\\n          const out = await bridge.submit(remote, task, request.signal, cwd, request.productSettings)\\n          const id = `${providerName}-${Date.now().toString(36)}-${++seq}`\\n          return {\\n            id,\\n            localAgent: undefined,\\n            result: Promise.resolve({\\n              output: [{ type: 'text', text: out.text }],\\n              stopReason: out.stopReason,\\n            }),\\n            async dispose() {\\n              await bridge.dispose(remote).catch(() => {})\\n            },\\n          }\\n        } catch (error) {\\n          await bridge.dispose(remote).catch(() => {})\\n          throw error\\n        }\\n      },\\n      async prepareContinuable(request) {\\n        const cwd = parentCwd(request.parent)\\n        const remote = await bridge.create(cwd)\\n        const relay = pendingRelays.get(request.sessionId)\\n        const record = { product: providerName, bridge, remote, ...relay }\\n        if (managedActivations) {\\n          record.settings ??= { permissionMode: 'readonly' }\\n          registry.set(request.sessionId, {\\n            product: providerName, cwd, settings: record.settings, allowDelegation: record.allowDelegation === true,\\n          })\\n        }\\n        bindings.set(request.sessionId, record)\\n        // acp learns its session id at creation; claude/codex persist it after\\n        // the first submission via product_submit.\\n        persistRemote(request.sessionId, record, cwd)\\n        return { seed: [] }\\n      },\\n    }\\n    ctx.subagents.registerProvider(provider)\\n  }\\n\\n  // ── shared tool dependencies ────────────────────────────────────────────────\\n  const roles = createRoleLibrary(cfg.rolesDir || defaultRolesDir())\\n  const availableProviders = Object.keys(bridges)\\n  const state = { activeChildren: 0 }\\n  const maxConcurrent = Math.max(1, Number(cfg.maxConcurrentChildren) || 8)\\n  const deps = {\\n    bindings, MARKER, recoverRemoteSessionId,\\n    bridges, availability, providers, roles,\\n    registry, persistRemote, cancelDispose,\\n    foldProgress, foldTrace, foldTokenUsage,\\n    state, maxConcurrent, availableProviders, runtimeName, pendingRelays, managedActivations,\\n  }\\n\\n  if (managedActivations) registerRelayScope(ctx, deps)\\n  registerProductSubmit(ctx, deps)\\n  registerProductDelegate(ctx, deps)\\n  registerProductRoles(ctx, deps)\\n  registerSubagentProgress(ctx, deps)\\n  registerProductWait(ctx, deps)\\n  registerProductAgents(ctx, deps)\\n\\n  // ── idle disposal: settle → schedule release (reuse cancels it) ────────────\\n  // The event is emitted per continuable Activation epoch, i.e. after every\\n  // completed turn of a leaf child. Scheduling (not immediate) disposal keeps\\n  // fast send_message continuation on the same remote session, while children\\n  // that stay idle for `idleTimeoutMs` release their processes/sessions.\\n  ctx.on('subagent/end', (info) => {\\n    if (info && info.id) {\\n      if (bindings.has(info.id)) scheduleDispose(info.id)\\n      if (!managedActivations) state.activeChildren = Math.max(0, state.activeChildren - 1)\\n    }\\n  })\\n\\n  // ── plugin teardown: dispose every live remote session ─────────────────────\\n  ctx.effect(() => {\\n    return () => {\\n      for (const timer of disposeTimers.values()) clearTimeout(timer)\\n      disposeTimers.clear()\\n      for (const record of bindings.values()) {\\n        record.bridge.dispose(record.remote).catch(() => {})\\n      }\\n      bindings.clear()\\n    }\\n  })\\n}\\n\"\n    },\n    {\n      \"path\": \"lib/tools/product-delegate.js\",\n      \"content\": \"import { defineTool } from '@deepseek-ai/dsh-tools'\\nimport { randomUUID } from 'node:crypto'\\nimport { relayToolFilter, relayPersona } from '../relay.js'\\nimport { parentCwd } from '../run.js'\\n\\n/** Permission ordering for the delegation ceiling. */\\nexport const PERM_RANK = { readonly: 0, default: 1, full: 2 }\\n\\n/**\\n * The delegation tool: role-aware sync one-shot or async continuable. The\\n * role decides the REMOTE product's permissions, whether the child may\\n * delegate, and its extra instructions; the relay model stays a read-only\\n * pipe in every case. Delegation enforces a permission ceiling: a product\\n * child may never spawn a descendant with more permission than it has.\\n */\\nexport function registerProductDelegate(ctx, deps) {\\n  const {\\n    bindings, bridges, availability, providers, roles,\\n    state, maxConcurrent, availableProviders, runtimeName, pendingRelays, registry,\\n  } = deps\\n  const roleIds = roles.list().map((r) => r.id)\\n\\n  ctx.tools.register(defineTool({\\n    name: 'product_delegate',\\n    description: 'Delegate task work to a configured product CLI (Claude Code / Codex / any ACP agent) under a declared role. background=true (default) starts a durable continuable child — control it with send_message / list_agents / interrupt_agent / subagent_progress, and it can be resumed with more context after settling. background=false runs one-shot synchronously and returns the final answer now. The chosen product and its remote session are pinned for the child\\\\'s lifetime. The role decides the REMOTE product\\\\'s permissions (readonly/default/full), whether the child may spawn its own subagents, and its extra instructions; the relay model stays a read-only pipe in every case.',\\n    parameters: {\\n      role: {\\n        type: 'string',\\n        enum: roleIds.length ? roleIds : ['general'],\\n        description: 'Role from the declarative role library (product_roles lists them). Defaults to \\\"general\\\" (full product permissions, may delegate).',\\n      },\\n      provider: {\\n        type: 'string',\\n        enum: availableProviders.length ? availableProviders : ['codex', 'claude-code', 'acp'],\\n        description: 'Product CLI to use. Defaults to the role\\\\'s provider; required when the role does not pin one (only detected agents are registered).',\\n      },\\n      task: { type: 'string', required: true, description: 'The task text for the product agent.' },\\n      model: { type: 'string', description: 'Product model override. Omit to inherit the product\\\\'s own default model configuration (claude-code: --model, codex: -c model=). ACP uses the agent\\\\'s own configuration.' },\\n      reasoning_effort: { type: 'string', enum: ['low', 'medium', 'high'], description: 'Product reasoning effort. Omit to inherit the product\\\\'s own default (claude-code: --effort, codex: -c model_reasoning_effort=). ACP uses the agent\\\\'s own configuration.' },\\n      background: { type: 'boolean', default: true, description: 'false = run one-shot synchronously and return the final answer now.' },\\n    },\\n    output: {\\n      schema: {\\n        type: 'object',\\n        additionalProperties: false,\\n        properties: {\\n          childId: { type: 'string', description: 'continuable child session id (background mode).' },\\n          output: { type: 'string', description: 'final answer (one-shot mode).' },\\n          stopReason: { type: 'string', description: 'one-shot stop reason.' },\\n          role: { type: 'string', description: 'resolved role id.' },\\n          permissionMode: { type: 'string', description: 'resolved product permission mode.' },\\n        },\\n      },\\n      render: (_args, value) => {\\n        if (value.childId) return [{ type: 'text', text: `started product subagent ${value.childId} (role ${value.role})` }]\\n        return [{ type: 'text', text: value.output }]\\n      },\\n    },\\n    async execute(args, exec) {\\n      const parent = exec.agent\\n      const role = roles.get(args.role || 'general')\\n      if (!role) throw new Error(`product_delegate: unknown role \\\"${args.role}\\\" and no general fallback`)\\n      const provider = args.provider || role.provider\\n      if (!provider) throw new Error(`product_delegate: no provider — pass provider or set it on role \\\"${role.id}\\\"`)\\n      const detected = availability[provider]\\n      if (!detected || !detected.registered) {\\n        throw new Error(`product agent \\\"${provider}\\\" is not available${detected ? `: ${detected.reason}` : ''}`)\\n      }\\n      const bridge = bridges[provider]\\n      // Delegation permission ceiling: permissions inherit DOWN the\\n      // delegation tree. A product child (a continuable subagent with a live\\n      // binding) may never grant a descendant MORE permission than it has\\n      // itself — otherwise a read-only child could escape its restriction by\\n      // spawning a full-permission grandchild. `readonly < default < full`.\\n      const callerRecord = parent ? bindings.get(parent.session.id) : undefined\\n      const requestedRank = PERM_RANK[role.permissionMode] ?? 1\\n      const callerSettings = callerRecord?.settings ?? registry?.get(parent?.session?.id)?.settings\\n      if (callerRecord || callerSettings) {\\n        const callerMode = callerSettings?.permissionMode\\n        const callerRank = callerMode === undefined ? 1 : (PERM_RANK[callerMode] ?? 1)\\n        if (requestedRank > callerRank) {\\n          throw new Error(\\n            `product_delegate: permission escalation blocked — this subagent's permissionMode is \\\"${callerMode || 'default'}\\\" and cannot spawn a \\\"${role.permissionMode}\\\" descendant. The delegating parent must grant the needed permission in the first place.`,\\n          )\\n        }\\n      }\\n      const settings = { permissionMode: role.permissionMode }\\n      if (args.model) settings.model = args.model\\n      if (args.reasoning_effort) settings.reasoningEffort = args.reasoning_effort\\n      // role instructions are sent to the REMOTE product; the relay pipe\\n      // persona is fixed and never includes write-capable tools.\\n      const task = role.instructions ? `${role.instructions}\\\\n\\\\n${args.task}` : args.task\\n      if (args.background === false) {\\n        const cwd = parentCwd(parent)\\n        const remote = await bridge.create(cwd)\\n        try {\\n          const out = await bridge.submit(remote, task, exec.signal, cwd, settings)\\n          await bridge.dispose(remote).catch(() => {})\\n          return { output: out.text, stopReason: out.stopReason, role: role.id, permissionMode: role.permissionMode }\\n        } catch (error) {\\n          await bridge.dispose(remote).catch(() => {})\\n          throw error\\n        }\\n      }\\n      if (state.activeChildren >= maxConcurrent) {\\n        throw new Error(`product_delegate: concurrency limit reached (${maxConcurrent} active children). Wait for a subagent to settle (subagent_progress / product_wait) or raise maxConcurrentChildren.`)\\n      }\\n      // The relay is ALWAYS a read-only pipe: product_submit only, plus\\n      // product_delegate exactly when the role allows delegation. No\\n      // write-capable tool is ever exposed to the relay model.\\n      const spec = {\\n        provider: runtimeName(provider),\\n        label: `${role.id}: ${args.task.slice(0, 50)}`,\\n        signal: exec.signal,\\n      }\\n      const request = { prompt: [{ type: 'text', text: task }], parent }\\n      if (typeof ctx.subagents.startActivation === 'function') {\\n        const childId = randomUUID()\\n        pendingRelays.set(childId, { settings, allowDelegation: role.allowDelegation })\\n        state.activeChildren += 1\\n        const release = () => { state.activeChildren -= 1 }\\n        try {\\n          const start = await ctx.subagents.startActivation({\\n            ...spec, ...request, childId, delivery: 'parent',\\n          })\\n          start.result.then(release, release)\\n          return { childId: start.childId, role: role.id, permissionMode: role.permissionMode }\\n        } catch (error) {\\n          release()\\n          const record = bindings.get(childId)\\n          bindings.delete(childId)\\n          registry.remove(childId)\\n          if (record) await record.bridge.dispose(record.remote).catch(() => {})\\n          throw error\\n        } finally {\\n          pendingRelays.delete(childId)\\n        }\\n      }\\n      const start = await ctx.subagents.startContinuable({\\n        ...spec,\\n        request: {\\n          ...request,\\n          persona: relayPersona(provider, providers[provider], role.allowDelegation),\\n          toolFilter: relayToolFilter(role.allowDelegation),\\n        },\\n      })\\n      state.activeChildren += 1\\n      const record = bindings.get(start.childId)\\n      if (record) record.settings = settings\\n      return { childId: start.childId, role: role.id, permissionMode: role.permissionMode }\\n    },\\n  }))\\n}\\n\"\n    },\n    {\n      \"path\": \"lib/tools/product-submit.js\",\n      \"content\": \"import { defineTool } from '@deepseek-ai/dsh-tools'\\n\\n/**\\n * The per-child bridge tool: continuable children submit task work to their\\n * bound remote product session. Only children with a binding (created by\\n * product_delegate) can call it; recovery reconnects a lost session from the\\n * durable registry or the child's own log.\\n */\\nexport function registerProductSubmit(ctx, deps) {\\n  const { bindings, MARKER, recoverRemoteSessionId, bridges, registry, persistRemote, cancelDispose, managedActivations } = deps\\n  ctx.tools.register(defineTool({\\n    name: 'product_submit',\\n    description: 'Submit one task to the persistent remote product session bound to this agent (Codex / Claude Code / ACP CLI) and return the product agent\\\\'s answer. The remote session remembers the full conversation, so later submissions continue it. Use this for all task work while you are a product subagent.',\\n    parameters: {\\n      task: { type: 'string', required: true, description: 'The task text to send to the remote product agent.' },\\n    },\\n    output: {\\n      schema: {\\n        type: 'object',\\n        additionalProperties: false,\\n        properties: { text: { type: 'string', required: true } },\\n      },\\n      render: (_args, value) => [{ type: 'text', text: value.text }],\\n    },\\n    async execute(args, exec) {\\n      const agent = exec && exec.agent\\n      if (!agent || !agent.session) throw new Error('product_submit requires a calling agent session')\\n      const childSessionId = agent.session.id\\n      // This child is being used again — cancel any pending idle disposal so a\\n      // fast continuation never pays a reconnect.\\n      cancelDispose(childSessionId)\\n      let record = bindings.get(childSessionId)\\n      if (!record) {\\n        // The binding is gone (idle disposal or restart). Recovery order:\\n        // 1) the durable registry (reliable — written when the remote id was\\n        //    first known), 2) the child's own session log (marker fallback).\\n        const cwd = (agent.session.header && agent.session.header.cwd) || process.cwd()\\n        const persisted = registry.get(childSessionId)\\n        const recovered = persisted?.remoteId && bridges[persisted.product]\\n          ? { product: persisted.product, sessionId: persisted.remoteId }\\n          : recoverRemoteSessionId(agent.session)\\n        const bridge = recovered ? bridges[recovered.product] : undefined\\n        if (!bridge) throw new Error('product_submit: no remote product session is bound to this agent (recovery failed)')\\n        const remote = await bridge.reconnect(recovered.sessionId, cwd)\\n        record = {\\n          product: recovered.product, bridge, remote,\\n          settings: persisted?.settings ?? (managedActivations ? { permissionMode: 'readonly' } : undefined),\\n          allowDelegation: persisted?.allowDelegation,\\n        }\\n        bindings.set(childSessionId, record)\\n      }\\n      const cwd = (agent.session.header && agent.session.header.cwd) || process.cwd()\\n      try {\\n        const out = await record.bridge.submit(record.remote, args.task, exec.signal, cwd, record.settings)\\n        const remoteId = record.remote.sessionId || record.remote.threadId\\n        const marker = remoteId ? `${MARKER}${record.product}:${remoteId}` : ''\\n        const text = marker ? `${out.text}\\\\n${marker}` : out.text\\n        return { text }\\n      } finally {\\n        // Persist the remote id whenever it becomes known (after a successful\\n        // submit, or after the claude bridge recovered it from disk on a\\n        // failed/interrupted submit).\\n        persistRemote(childSessionId, record, cwd)\\n      }\\n    },\\n  }))\\n}\\n\"\n    }\n  ],\n  \"inventory\": {\n    \"schema_version\": 1,\n    \"revision\": \"8bb41f090c4471cc752c65d6aa34a8095aa5a22b\",\n    \"component\": \"\",\n    \"coverage\": \"git tracked files at exact commit; component scope only\",\n    \"omitted_non_regular\": [],\n    \"tools\": {\n      \"loc\": {\n        \"name\": \"sloc\",\n        \"version\": \"0.3.2\",\n        \"command\": \"node node_modules/sloc/bin/sloc --format json --details <selected-files-directory>\"\n      },\n      \"parser\": {\n        \"name\": \"typescript\",\n        \"version\": \"5.9.3\"\n      }\n    },\n    \"content_digest\": \"b76c95f6cf51335e85e6d4c9a81327001531f8b242d81dda81c66ff81d7346b1\",\n    \"groups\": [\n      {\n        \"extension\": \".md\",\n        \"role\": \"source\",\n        \"files\": 9,\n        \"lines\": 687,\n        \"words\": 4908\n      },\n      {\n        \"extension\": \".js\",\n        \"role\": \"source\",\n        \"files\": 22,\n        \"lines\": 1877,\n        \"code\": 1403,\n        \"comments\": 391,\n        \"blank\": 86\n      },\n      {\n        \"extension\": \".mjs\",\n        \"role\": \"source\",\n        \"files\": 2,\n        \"lines\": 329,\n        \"code\": 242,\n        \"comments\": 62,\n        \"blank\": 25\n      },\n      {\n        \"extension\": \".js\",\n        \"role\": \"test\",\n        \"files\": 12,\n        \"lines\": 605,\n        \"code\": 515,\n        \"comments\": 32,\n        \"blank\": 58\n      }\n    ],\n    \"excluded\": [],\n    \"skills\": {\n      \"entry_candidates\": [],\n      \"non_example_candidates\": 0,\n      \"status\": \"ownership_and_runtime_registration_require_review\"\n    },\n    \"capabilities\": {\n      \"agents\": [],\n      \"tools\": [\n        {\n          \"path\": \"lib/tools/product-agents.js\",\n          \"line\": 8,\n          \"api\": \"ctx.tools.register\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"lib/tools/product-agents.js\",\n          \"line\": 8,\n          \"api\": \"defineTool\",\n          \"name\": \"product_agents\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"lib/tools/product-delegate.js\",\n          \"line\": 23,\n          \"api\": \"ctx.tools.register\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"lib/tools/product-delegate.js\",\n          \"line\": 23,\n          \"api\": \"defineTool\",\n          \"name\": \"product_delegate\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"lib/tools/product-roles.js\",\n          \"line\": 6,\n          \"api\": \"ctx.tools.register\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"lib/tools/product-roles.js\",\n          \"line\": 6,\n          \"api\": \"defineTool\",\n          \"name\": \"product_roles\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"lib/tools/product-submit.js\",\n          \"line\": 11,\n          \"api\": \"ctx.tools.register\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"lib/tools/product-submit.js\",\n          \"line\": 11,\n          \"api\": \"defineTool\",\n          \"name\": \"product_submit\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"lib/tools/product-wait.js\",\n          \"line\": 11,\n          \"api\": \"ctx.tools.register\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"lib/tools/product-wait.js\",\n          \"line\": 11,\n          \"api\": \"defineTool\",\n          \"name\": \"product_wait\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"lib/tools/subagent-progress.js\",\n          \"line\": 8,\n          \"api\": \"ctx.tools.register\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"lib/tools/subagent-progress.js\",\n          \"line\": 8,\n          \"api\": \"defineTool\",\n          \"name\": \"subagent_progress\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        }\n      ],\n      \"commands\": [],\n      \"events\": [\n        {\n          \"path\": \"lib/index.js\",\n          \"line\": 204,\n          \"api\": \"ctx.on\",\n          \"name\": \"subagent/end\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"lib/relay.js\",\n          \"line\": 17,\n          \"api\": \"ctx.on\",\n          \"name\": \"agent/created\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"lib/run.js\",\n          \"line\": 60,\n          \"api\": \"child.stdout.on\",\n          \"name\": \"data\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"lib/run.js\",\n          \"line\": 64,\n          \"api\": \"child.stderr.on\",\n          \"name\": \"data\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"lib/run.js\",\n          \"line\": 69,\n          \"api\": \"child.on\",\n          \"name\": \"error\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"lib/run.js\",\n          \"line\": 74,\n          \"api\": \"child.on\",\n          \"name\": \"close\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"lib/tools/product-wait.js\",\n          \"line\": 49,\n          \"api\": \"ctx.on\",\n          \"name\": \"subagent/end\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"scripts/verify-plugin.mjs\",\n          \"line\": 59,\n          \"api\": \"ctx.on\",\n          \"name\": \"agent/created\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        }\n      ],\n      \"timers\": [\n        {\n          \"path\": \"lib/index.js\",\n          \"line\": 84,\n          \"api\": \"setTimeout\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"lib/run.js\",\n          \"line\": 68,\n          \"api\": \"setTimeout\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"lib/tools/product-wait.js\",\n          \"line\": 52,\n          \"api\": \"setTimeout\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"scripts/verify-plugin.mjs\",\n          \"line\": 81,\n          \"api\": \"setTimeout\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"scripts/verify-plugin.mjs\",\n          \"line\": 107,\n          \"api\": \"setTimeout\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        }\n      ],\n      \"ui\": []\n    },\n    \"capability_summary\": {\n      \"agents\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"tools\": {\n        \"literal_names\": [\n          \"product_agents\",\n          \"product_delegate\",\n          \"product_roles\",\n          \"product_submit\",\n          \"product_wait\",\n          \"subagent_progress\"\n        ],\n        \"unresolved_sites\": 6,\n        \"literal_count\": 6,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"commands\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"events\": {\n        \"literal_names\": [\n          \"agent/created\",\n          \"close\",\n          \"data\",\n          \"error\",\n          \"subagent/end\"\n        ],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 5,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"timers\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 5,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"ui\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      }\n    },\n    \"parse_errors\": [],\n    \"limitations\": [\n      \"LOC uses pinned sloc total; comment and source counts can overlap. Files use visible synthetic staging names because sloc ignores dot-prefixed paths; Markdown is staged as HTML for total lines only, and cjs/mts/cts are staged as js/ts because CLI aliases are ineffective.\",\n      \"Markdown words: one Han character or one contiguous non-Han letter/number word; markup and fenced code included.\",\n      \"Generated/vendor exclusions are heuristics; manually identify copied or bundled third-party code.\",\n      \"Agent counts are preset-definition candidates, not AGENTS.md, prompt roles, spawned instances or runtime availability.\",\n      \"Zero static candidates means not detected, not confirmed absent. YAML/JSON preset composition, aliases, dynamic factories and external providers need manual review.\"\n    ]\n  }\n}\n",
+            "sha256": "a8126104e28feced24594a7c919c2c4e2a52d98e1ed9d5ac3c46b008da94f2c9"
+        }
+    },
+    "unavailable_artifacts": []
+}

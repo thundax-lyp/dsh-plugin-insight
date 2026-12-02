@@ -1,44 +1,43 @@
 {
     "repository": "kenz1117/dsh-engram",
     "repository_id": 1353296006,
-    "captured_at": "2026-11-09T02:22:10.023Z",
-    "window_start": "2026-10-10T02:22:10.023Z",
-    "stars": 66,
-    "pushed_at": "2026-11-08T06:13:49Z",
+    "captured_at": "2026-12-02T04:21:16.756Z",
+    "window_start": "2026-11-02T04:21:16.756Z",
+    "stars": 82,
+    "pushed_at": "2026-11-29T06:14:07Z",
     "issues": {
-        "open": 3,
-        "closed": 28,
-        "created_30d": 28,
-        "closed_30d": 25,
-        "updated_30d": 28
+        "open": 2,
+        "closed": 39,
+        "created_30d": 14,
+        "closed_30d": null,
+        "updated_30d": null
     },
-    "errors": [],
+    "errors": [
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Akenz1117%2Fdsh-engram%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-02T04%3A21%3A16.756Z..2026-12-02T04%3A21%3A16.756Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 8FFA:2A872E:2547ED:27B84D:6B0F9CEC and timestamp 2026-12-02 04:22:05 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Akenz1117%2Fdsh-engram%20is%3Aissue%20updated%3A2026-11-02T04%3A21%3A16.756Z..2026-12-02T04%3A21%3A16.756Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 9148:170E34:966F5E:9EF140:6B0F9CEF and timestamp 2026-12-02 04:22:07 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
     "archived": false,
-    "git_cache": {
-        "captured_at": "2026-11-08T19:58:39.041Z",
-        "source_repository": "thundax-lyp/dsh-plugin-meta",
-        "path": "data/GIT-META.jsonl",
-        "errors_path": "data/GIT-ERRORS.jsonl",
-        "commit_sha": "6fd0d9df2a828426895ffb9774abf99ad2c3effb",
-        "blob_sha": "27cf00955ce4c7c71714b0cbd1668160eac23edb",
-        "errors_blob_sha": "bfd2c3654770fb82cfc368ae4580679da42ad66e",
-        "latest_error": null
-    },
     "npm": {
         "package_name": "@kenz1117/dsh-engram",
-        "captured_at": "2026-11-08T00:41:42.970Z",
-        "window_start": "2026-10-09",
-        "window_end": "2026-11-07",
-        "downloads_30d": 13163,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-09:2026-11-07/%40kenz1117%2Fdsh-engram",
+        "captured_at": "2026-12-01T05:50:15.276Z",
+        "window_start": "2026-11-01",
+        "window_end": "2026-11-30",
+        "downloads_30d": 14532,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/%40kenz1117%2Fdsh-engram",
         "error": null,
         "publication": {
             "first_published_at": "2026-09-01T08:00:25.167Z",
-            "captured_at": "2026-11-08T00:41:42.970Z",
+            "captured_at": "2026-12-01T05:50:15.276Z",
             "source_url": "https://registry.npmjs.org/%40kenz1117%2Fdsh-engram",
             "error": null,
-            "latest_version": "0.13.9",
-            "latest_published_at": "2026-11-07T04:51:46.352Z",
+            "latest_version": "0.13.17",
+            "latest_published_at": "2026-11-24T02:57:44.267Z",
             "latest_error": null
         }
     }

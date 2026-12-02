@@ -1,0 +1,446 @@
+{
+    "schema_version": 4,
+    "id": "e544119e74fb9037c74ceaa1f1b620ef",
+    "identity": "github:1335678174:root",
+    "slug": "zerob13--dsh-better-markdown",
+    "data": {
+        "catalog.plugins": {
+            "id": "github:1335678174:root",
+            "repository_id": 1335678174,
+            "component_id": "root",
+            "repository": "zerob13/dsh-better-markdown",
+            "path": "",
+            "aliases": [],
+            "name": "DSH Better Markdown",
+            "entry_type": "plugin",
+            "technical_category": "interface-input",
+            "business_category": "personal-productivity",
+            "tags": [],
+            "availability": "unknown",
+            "research_depth": "source",
+            "fingerprints": {
+                "directory": "bc034ee0b4b1904759c853968dec1a7eca5bb447e14bf58345ab2be3e3d0e463",
+                "code": "2241facb67ad88632e256ca6341b831c56b9dd30",
+                "maintenance": "11ee7b4e84b1fd4d4f256da10f733c332d2edfea5097c2e50ea22001436c702f"
+            },
+            "sources": [
+                {
+                    "id": "2026-12-02-02-github-1335678174-root-directory-0",
+                    "url": "https://github.com/0xsline/awesome-deepseek-harness",
+                    "revision": "e080d529318c1131c7e17e6a85ce7b5e108e8c5d",
+                    "retrieved_at": "2026-12-02T03:38:19.697Z",
+                    "membership": "present"
+                }
+            ],
+            "evidence": [
+                {
+                    "id": "2026-12-02-02-github-1335678174-root-author",
+                    "kind": "author_claim",
+                    "url": "https://github.com/zerob13/dsh-better-markdown/blob/2241facb67ad88632e256ca6341b831c56b9dd30/README.md",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/zerob13/dsh-better-markdown",
+                            "commit": "2241facb67ad88632e256ca6341b831c56b9dd30",
+                            "path": "README.md",
+                            "content_sha256": "c50bd675f692c935670d1d5ced8aecc00238c851ed2eb7502578e0e36efdd18a"
+                        }
+                    ],
+                    "revision": "2241facb67ad88632e256ca6341b831c56b9dd30",
+                    "captured_at": "2026-12-02T03:38:19.697Z",
+                    "summary": "在 DSH Web 中为助手消息替换 Markdown 展示，保留部分宿主链接和文件交互。",
+                    "artifact": "data/runs/2026-12-02-02/zerob13--dsh-better-markdown/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "功能摘要根据作者固定版本材料归纳，不是逐字引文或独立效果验证。"
+                    ]
+                },
+                {
+                    "id": "2026-12-02-02-github-1335678174-root-source",
+                    "kind": "source_inspection",
+                    "url": "https://github.com/zerob13/dsh-better-markdown/blob/2241facb67ad88632e256ca6341b831c56b9dd30/cordis.patch.yml",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/zerob13/dsh-better-markdown",
+                            "commit": "2241facb67ad88632e256ca6341b831c56b9dd30",
+                            "path": "cordis.patch.yml",
+                            "content_sha256": "25a76077aead80983ec355b066d3bd2d5df11bf7335c95e17b3e9067869caa8d"
+                        },
+                        {
+                            "repository_url": "https://github.com/zerob13/dsh-better-markdown",
+                            "commit": "2241facb67ad88632e256ca6341b831c56b9dd30",
+                            "path": "package.json",
+                            "content_sha256": "3c6eb80ec1b4f3f7177bb80259196e1b3a3352dd3333873458e4a64b436e4c34"
+                        },
+                        {
+                            "repository_url": "https://github.com/zerob13/dsh-better-markdown",
+                            "commit": "2241facb67ad88632e256ca6341b831c56b9dd30",
+                            "path": "src/client/index.ts",
+                            "content_sha256": "d662e12bdd5e8d9ca103c3a1fcf5f69cc4c9e16a837270fd0bf131c1c422e1e6"
+                        },
+                        {
+                            "repository_url": "https://github.com/zerob13/dsh-better-markdown",
+                            "commit": "2241facb67ad88632e256ca6341b831c56b9dd30",
+                            "path": "src/client/renderer.tsx",
+                            "content_sha256": "3b4b22d28021ce9f50ffb631b51fbc9a94ffb75a3fa74a5eb7284be68e3797c9"
+                        },
+                        {
+                            "repository_url": "https://github.com/zerob13/dsh-better-markdown",
+                            "commit": "2241facb67ad88632e256ca6341b831c56b9dd30",
+                            "path": "src/index.ts",
+                            "content_sha256": "925ff4c0fdddf15e2ef540944c6ecb4fb6edd99931d4eac59fc59d8dc3602d14"
+                        }
+                    ],
+                    "revision": "2241facb67ad88632e256ca6341b831c56b9dd30",
+                    "captured_at": "2026-12-02T03:38:19.697Z",
+                    "summary": "核查 cordis.patch.yml、package.json、src/client/index.ts、src/client/renderer.tsx、src/index.ts；客户端注册 assistant-step 槽以展示 Markstream，结合宿主状态和四种定制节点。",
+                    "artifact": "data/runs/2026-12-02-02/zerob13--dsh-better-markdown/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "查源码组件和处理状态，未运行各依赖。",
+                        "只执行本工程的统计和结构验证；没有执行目标插件、测试、安装或真实宿主验收。",
+                        "GitHub/npm 活跃度只作采集背景，未核实独立用户采用或同条件收益对照。"
+                    ]
+                }
+            ],
+            "findings": [
+                {
+                    "id": "scenario",
+                    "topic": "positioning",
+                    "basis": "interpretation",
+                    "text": "在 DSH Web 追看生成的 Markdown、代码块和文件位置，再核对最终结果。",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1335678174-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1335678174:root",
+                            "area": "code",
+                            "fingerprint": "2241facb67ad88632e256ca6341b831c56b9dd30"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:38:19.697Z",
+                    "status": "current"
+                },
+                {
+                    "id": "mechanism",
+                    "topic": "mechanism",
+                    "basis": "supported",
+                    "text": "客户端注册 assistant-step 槽以展示 Markstream，结合宿主状态和四种定制节点。",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1335678174-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1335678174:root",
+                            "area": "code",
+                            "fingerprint": "2241facb67ad88632e256ca6341b831c56b9dd30"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:38:19.697Z",
+                    "status": "current"
+                },
+                {
+                    "id": "scope",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "查源码组件和处理状态，未运行各依赖。",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1335678174-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1335678174:root",
+                            "area": "code",
+                            "fingerprint": "2241facb67ad88632e256ca6341b831c56b9dd30"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:38:19.697Z",
+                    "status": "current"
+                },
+                {
+                    "id": "distribution",
+                    "topic": "engineering",
+                    "basis": "supported",
+                    "text": "npm 根包提供宿主入口和 Web 客户端，前者承担挂载而无业务逻辑。",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1335678174-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1335678174:root",
+                            "area": "code",
+                            "fingerprint": "2241facb67ad88632e256ca6341b831c56b9dd30"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:38:19.697Z",
+                    "status": "current"
+                },
+                {
+                    "id": "dependencies",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": " | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 | \n | --- | --- | --- | --- | \n | 兼容 DSH Web、会话槽和附件服务 | 基础 | 替换助手消息及使用宿主元素 | 回原生展示或需调整宿主 | \n | Markstream、Shiki、Mermaid 和 KaTeX | 运行依赖 | 显示 Markdown 与扩展块 | 表现和体积待验 | ",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1335678174-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1335678174:root",
+                            "area": "code",
+                            "fingerprint": "2241facb67ad88632e256ca6341b831c56b9dd30"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:38:19.697Z",
+                    "status": "current"
+                },
+                {
+                    "id": "cost",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": " | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 | \n | --- | --- | --- | --- | \n | 首次 | 相容 Web 和独立试用 profile | 核查是否命中槽 | 实际包加载未知 | \n | 持续 | 额外渲染依赖 | 检查代码、公式、链接 | 加载与性能未测 | \n | 退出 | 恢复宿主默认 | 确认多插件优先级 | 实际卸载未验 | ",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1335678174-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1335678174:root",
+                            "area": "code",
+                            "fingerprint": "2241facb67ad88632e256ca6341b831c56b9dd30"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:38:19.697Z",
+                    "status": "current"
+                },
+                {
+                    "id": "adoption",
+                    "topic": "adoption",
+                    "basis": "interpretation",
+                    "text": "在独立 Web profile 用一段代码与附件样本。[Q04](#research-q04) 若样式回退、链接行为或结束状态不合预期则回默认渲染。",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1335678174-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1335678174:root",
+                            "area": "code",
+                            "fingerprint": "2241facb67ad88632e256ca6341b831c56b9dd30"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:38:19.697Z",
+                    "status": "current"
+                },
+                {
+                    "id": "value",
+                    "topic": "business_value",
+                    "basis": "interpretation",
+                    "text": " | 效果项 | 当前证据支持 | 尚不能确定 | \n | --- | --- | --- | \n | 流式版式 | 通过状态渲染和结束 | 与原生版式的差异 | \n | 文件引用 | 会话最终节点具备引用解析 | 实际触发和冲突 | \n | 输入策略 | 转义 HTML，协议白名单 | 第三方渲染处理及全部交互 | ",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1335678174-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1335678174:root",
+                            "area": "code",
+                            "fingerprint": "2241facb67ad88632e256ca6341b831c56b9dd30"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:38:19.697Z",
+                    "status": "current"
+                },
+                {
+                    "id": "engineering",
+                    "topic": "engineering",
+                    "basis": "interpretation",
+                    "text": "按宿主槽替换特定的助手消息类型，并由宿主提供可打开的文件引用。",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1335678174-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1335678174:root",
+                            "area": "code",
+                            "fingerprint": "2241facb67ad88632e256ca6341b831c56b9dd30"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:38:19.697Z",
+                    "status": "current"
+                },
+                {
+                    "id": "contribution",
+                    "topic": "mechanism",
+                    "basis": "interpretation",
+                    "text": "对同一批助手内容使用流式和最终态渲染，并在合适的最后节点保留宿主文件交互，见 [Q01](#research-q01)、[Q02](#research-q02)。",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1335678174-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1335678174:root",
+                            "area": "code",
+                            "fingerprint": "2241facb67ad88632e256ca6341b831c56b9dd30"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:38:19.697Z",
+                    "status": "current"
+                },
+                {
+                    "id": "critical_question",
+                    "topic": "limitations",
+                    "basis": "design_limit",
+                    "text": "插件使用协议限制并转义 HTML，实际依赖的渲染器和外部图片仍要按真实 Web 环境验收，见 [Q03](#research-q03)。",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1335678174-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1335678174:root",
+                            "area": "code",
+                            "fingerprint": "2241facb67ad88632e256ca6341b831c56b9dd30"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:38:19.697Z",
+                    "status": "current"
+                },
+                {
+                    "id": "innovation_hypothesis",
+                    "topic": "engineering",
+                    "basis": "unverified",
+                    "text": "让同一答案按相同块序流入默认和插件渲染器，比较中间态错跳与最终信息一致性，见 [Q04](#research-q04)。",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1335678174-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1335678174:root",
+                            "area": "code",
+                            "fingerprint": "2241facb67ad88632e256ca6341b831c56b9dd30"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:38:19.697Z",
+                    "status": "current"
+                }
+            ],
+            "last_checked_at": "2026-12-02T03:38:19.697Z",
+            "innovation_scores": {
+                "rubric": "innovation-v1",
+                "revision": "2241facb67ad88632e256ca6341b831c56b9dd30",
+                "reviewed_at": "2026-12-02T03:38:19.697Z",
+                "status": "current",
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1335678174:root",
+                        "area": "code",
+                        "fingerprint": "2241facb67ad88632e256ca6341b831c56b9dd30"
+                    }
+                ],
+                "technical": {
+                    "criteria": {
+                        "novelty": 9,
+                        "mechanism": 15,
+                        "transferability": 10,
+                        "simplification": 8
+                    },
+                    "rationale": "既有 Markstream 的宿主接线；把流状态和文件归属结合有机制贡献，见 [Q02](#research-q02)、[Q03](#research-q03)。",
+                    "basis": "interpretation",
+                    "score": 42,
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1335678174-root-source"
+                    ]
+                },
+                "business": {
+                    "criteria": {
+                        "workflow": 9,
+                        "delivery": 15,
+                        "reach": 5,
+                        "economics": 4
+                    },
+                    "rationale": "改变阅读过程及最终链接行为，任务交付与节省仍未知，见 [Q01](#research-q01)、[Q04](#research-q04)。",
+                    "basis": "interpretation",
+                    "score": 33,
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1335678174-root-source"
+                    ]
+                }
+            },
+            "recommendation": {
+                "rubric": "adoption-v1",
+                "decision": "trial",
+                "reason": "经常从 DSH 助手消息读代码和宿主文件引用的开发者可在隔离 Web profile 试用。比默认助手消息多出 Markstream 流状态与该插件定制节点的组合，可核查最终文件引用和代码输出。若槽冲突、输出缺失或浏览器行为不清楚则恢复默认。",
+                "criteria": {
+                    "scenario": {
+                        "score": 15,
+                        "rationale": "[Q01](#research-q01) 的 src/client/index.ts:24–40 与 [Q02](#research-q02) 的 src/client/renderer.tsx:307–331 给出明确重复任务与合格结果，超过 8；未有反复阅读的真实痛点资料，低于 23。"
+                    },
+                    "advantage": {
+                        "score": 13,
+                        "rationale": "[Q02](#research-q02) 的 src/client/renderer.tsx:149–171、307–331 显示状态接入与宿主归属，超过 6 档的普通包装；缺与原生的关键体验对照，低于 19。"
+                    },
+                    "evidence": {
+                        "score": 13,
+                        "rationale": "[Q01](#research-q01) 的 src/client/index.ts:24–40、[Q03](#research-q03) 的 src/client/renderer.tsx:28–54、149–171 支持入口、状态与边界，超过 6；未运行，低于 19。"
+                    },
+                    "cost": {
+                        "score": 10,
+                        "rationale": "[Q04](#research-q04) 的 package.json:44–55、75–83 指明宿主与渲染依赖，[Q01](#research-q01) 的 src/client/index.ts:25–40 有组件清理和范围限定，超过 5 的退路不清；槽冲突与体积未知，低于 15。"
+                    }
+                },
+                "score": 51,
+                "revision": "2241facb67ad88632e256ca6341b831c56b9dd30",
+                "reviewed_at": "2026-12-02T03:38:19.697Z",
+                "status": "current",
+                "evaluator": "ai",
+                "evidence_ids": [
+                    "2026-12-02-02-github-1335678174-root-source"
+                ],
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1335678174:root",
+                        "area": "code",
+                        "fingerprint": "2241facb67ad88632e256ca6341b831c56b9dd30"
+                    }
+                ]
+            }
+        },
+        "publication.records": {
+            "id": "github:1335678174:root",
+            "repository": "zerob13/dsh-better-markdown",
+            "path": "",
+            "revision": "2241facb67ad88632e256ca6341b831c56b9dd30",
+            "fingerprints": {
+                "directory": "bc034ee0b4b1904759c853968dec1a7eca5bb447e14bf58345ab2be3e3d0e463",
+                "code": "2241facb67ad88632e256ca6341b831c56b9dd30",
+                "maintenance": "11ee7b4e84b1fd4d4f256da10f733c332d2edfea5097c2e50ea22001436c702f"
+            },
+            "source_urls": [
+                "https://github.com/0xsline/awesome-deepseek-harness"
+            ],
+            "status": "complete",
+            "checked_at": "2026-12-02T03:06:38Z",
+            "analysis_sha256": "3e537159f32a9572c11fd5981bffa7059a4da78ad1cac05229d57d7357de8a1d"
+        },
+        "publication.metadata": "data/catalog/zerob13--dsh-better-markdown/meta.json",
+        "publication.summaries": {
+            "text": "在 DSH Web 中为助手消息替换 Markdown 展示，保留部分宿主链接和文件交互。",
+            "revision": "2241facb67ad88632e256ca6341b831c56b9dd30",
+            "source_url": "https://github.com/zerob13/dsh-better-markdown/blob/2241facb67ad88632e256ca6341b831c56b9dd30/README.md"
+        },
+        "publication.capabilities": {
+            "revision": "2241facb67ad88632e256ca6341b831c56b9dd30",
+            "items": {
+                "界面": "助手消息 Markdown 和宿主附件交互。"
+            },
+            "table": " | 能力 | 主要用途 | 使用条件与边界 | \n | --- | --- | --- | \n | 流式 Markdown | 随输出阅读代码和文本 | 只作用助手消息槽 | \n | 链接与文件 | 打开受限制的链接及宿主已识别文件 | 文件交互限制到结束态 | "
+        },
+        "publication.advice": {
+            "revision": "2241facb67ad88632e256ca6341b831c56b9dd30",
+            "text": "在独立 Web profile 用一段代码与附件样本。[Q04](#research-q04) 若样式回退、链接行为或结束状态不合预期则回默认渲染。"
+        },
+        "registry": "data/plugins/zerob13--dsh-better-markdown",
+        "reports": "# DSH Better Markdown\n\n> 在 DSH Web 中为助手消息替换 Markdown 展示，保留部分宿主链接和文件交互。\n\n## 研究范围\n\n- **仓库**：[zerob13/dsh-better-markdown](https://github.com/zerob13/dsh-better-markdown)\n- **版本号**：0.1.2（[固定提交 2241facb67ad88632e256ca6341b831c56b9dd30](https://github.com/zerob13/dsh-better-markdown/tree/2241facb67ad88632e256ca6341b831c56b9dd30)）\n- **版本日期**：2026-08-17（固定提交日期，北京时间；不是包发布日期）\n\n## 结论状态\n\n静态核对 Web 注册、最终态及输入防御，未测宿主加载、实际速度和兼容性。\n\n## 洞察短评\n\n- **用途**：在 DSH Web 追看生成的 Markdown、代码块和文件位置，再核对最终结果。\n- **亮点**：对同一批助手内容使用流式和最终态渲染，并在合适的最后节点保留宿主文件交互，见 [Q01](#research-q01)、[Q02](#research-q02)。\n- **思考**：插件使用协议限制并转义 HTML，实际依赖的渲染器和外部图片仍要按真实 Web 环境验收，见 [Q03](#research-q03)。\n- **建议**：让同一答案按相同块序流入默认和插件渲染器，比较中间态错跳与最终信息一致性，见 [Q04](#research-q04)。\n\n采用建议：在独立 Web profile 用一段代码与附件样本。[Q04](#research-q04) 若样式回退、链接行为或结束状态不合预期则回默认渲染。\n\n## 核心贡献\n\n对同一批助手内容使用流式和最终态渲染，并在合适的最后节点保留宿主文件交互，见 [Q01](#research-q01)、[Q02](#research-q02)。\n\n## 关键质疑\n\n插件使用协议限制并转义 HTML，实际依赖的渲染器和外部图片仍要按真实 Web 环境验收，见 [Q03](#research-q03)。\n\n<a id=\"innovation\"></a>\n\n## 重点创新推演与最小验证\n\n让同一答案按相同块序流入默认和插件渲染器，比较中间态错跳与最终信息一致性，见 [Q04](#research-q04)。\n\n对比一个相同分块的合成答案在默认和替代 Web 渲染器的状态与输出。\n\n## 场景与替代办法\n\n在 DSH Web 追看生成的 Markdown、代码块和文件位置，再核对最终结果。\n\n继续使用 DSH 默认 assistant-step 渲染，等消息结束后阅读。\n\n## 依赖与流程\n\n | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 | \n | --- | --- | --- | --- | \n | 兼容 DSH Web、会话槽和附件服务 | 基础 | 替换助手消息及使用宿主元素 | 回原生展示或需调整宿主 | \n | Markstream、Shiki、Mermaid 和 KaTeX | 运行依赖 | 显示 Markdown 与扩展块 | 表现和体积待验 | \n\n | 步骤 | 执行者与动作 | 成功判据或失败处理 | \n | --- | --- | --- | \n | 准备 | 选含代码和文件引用的非敏感回答 | 可同时保存默认输出作为参照 | \n | 检查 | 观察生成中和结束时 | 最终文本不丢、文件只在适用状态点开 | \n | 恢复 | 禁用测试插件并重新加载 | 回原宿主槽 | \n\n## 成本与效果\n\n | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 | \n | --- | --- | --- | --- | \n | 首次 | 相容 Web 和独立试用 profile | 核查是否命中槽 | 实际包加载未知 | \n | 持续 | 额外渲染依赖 | 检查代码、公式、链接 | 加载与性能未测 | \n | 退出 | 恢复宿主默认 | 确认多插件优先级 | 实际卸载未验 | \n\n | 效果项 | 当前证据支持 | 尚不能确定 | \n | --- | --- | --- | \n | 流式版式 | 通过状态渲染和结束 | 与原生版式的差异 | \n | 文件引用 | 会话最终节点具备引用解析 | 实际触发和冲突 | \n | 输入策略 | 转义 HTML，协议白名单 | 第三方渲染处理及全部交互 | \n\n## 研究问题与完整回答\n\n**插件研究总目标**：经常检查逐步生成的代码说明时，能否在改进显示的同时保留链接与文件交互？\n\n<a id=\"research-q01\"></a>\n\n### Q01 · 哪些助手内容会改显示？\n\n**研究主题**：场景与需求、贡献与相对优势\n\n#### 完整回答\n\n插件只把 BetterAssistantNodeView 投到 conversation.chat.node 的 assistant-step 槽，另外按作用域注册代码块、图片、行内代码和链接节点。它针对读助手输出的任务，用户输入、执行结果与其他槽没有同样登记。源实现提供槽优先级，真实多个客户端同时覆写时应核对。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[src/client/index.ts:24-40](https://github.com/zerob13/dsh-better-markdown/blob/2241facb67ad88632e256ca6341b831c56b9dd30/src/client/index.ts#L24-L40)\n\n注册作用域组件和指定槽。\n\n<details>\n<summary>查看原文（17行）</summary>\n\n```text\nexport function apply(ctx: Context): void {\n  ctx.effect(() => {\n    setCustomComponents(CUSTOM_COMPONENT_SCOPE, {\n      code_block: DshCodeBlockNode,\n      image: DshImageNode,\n      inline_code: DshInlineCodeNode,\n      link: DshLinkNode,\n    })\n    return () => { removeCustomComponents(CUSTOM_COMPONENT_SCOPE) }\n  }, 'dsh-better-markdown: markstream component policy')\n\n  ctx.slots.inject('conversation.chat.node', () => ctx.slots.register({\n    name: 'conversation.chat.node',\n    key: 'assistant-step',\n    priority: -100,\n    locale: 'conversation',\n  }, BetterAssistantNodeView))\n```\n\n</details>\n\n**依据 2 · 源码核查**：[package.json:44-55](https://github.com/zerob13/dsh-better-markdown/blob/2241facb67ad88632e256ca6341b831c56b9dd30/package.json#L44-L55)\n\nWeb 客户端注入。\n\n<details>\n<summary>查看原文（12行）</summary>\n\n```text\n  \"dsh\": {\n    \"bundle\": {\n      \"patch\": \"./cordis.patch.yml\"\n    },\n    \"client\": {\n      \"platform\": \"web\",\n      \"inject\": [\n        \"@deepseek-ai/dsh-client-runtime\",\n        \"@deepseek-ai/dsh-client-ui-conversation\",\n        \"@deepseek-ai/dsh-client-ui-primitives\",\n        \"@deepseek-ai/dsh-client-ui-attachment\"\n      ]\n```\n\n</details>\n\n#### 缺口\n\n- 实际宿主槽优先级未测\n  **影响**：宿主可能仍用原渲染\n  **进一步探讨**：在独立 profile 查看一条固定助手回复\n\n<a id=\"research-q02\"></a>\n\n### Q02 · 生成中与结束的文件交互怎样变化？\n\n**研究主题**：功能与机制、工程质量与复用\n\n#### 完整回答\n\n宿主给出 running 和 interrupted，流中启用代码流，最终态标为 final。流式时不传文件引用服务。仅当 turn 已关闭且最终节点序号匹配关停时的末尾节点，才构建文件引用上下文，因此历史片段和途中代码不会随意承接某文件。图片附件与工具块另由各自的分支处理。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[src/client/renderer.tsx:148-171](https://github.com/zerob13/dsh-better-markdown/blob/2241facb67ad88632e256ca6341b831c56b9dd30/src/client/renderer.tsx#L148-L171)\n\n流中和结束的 Markstream 配置。\n\n<details>\n<summary>查看原文（24行）</summary>\n\n```text\n/** Markstream wrapper configured for untrusted assistant output. */\nexport const MarkstreamMarkdown = memo(function MarkstreamMarkdown({ text, streaming, fileMentions }: {\n  text: string\n  streaming: boolean\n  fileMentions?: MarkdownFileMentions | undefined\n}) {\n  const isDark = useDshIsDark()\n  const codeBlockProps = useMemo(() => ({\n    fileMentions: streaming ? undefined : fileMentions,\n  }), [fileMentions, streaming])\n  return (\n    <div className=\"dsh-better-markdown__markdown\" data-markdown-renderer=\"markstream-react\">\n      <MarkdownRender\n        content={text}\n        final={!streaming}\n        isDark={isDark}\n        customId={CUSTOM_COMPONENT_SCOPE}\n        htmlPolicy=\"escape\"\n        fade={false}\n        smoothStreaming={false}\n        viewportPriority={false}\n        codeBlockStream={streaming}\n        codeBlockProps={codeBlockProps}\n      />\n```\n\n</details>\n\n**依据 2 · 源码核查**：[src/client/renderer.tsx:250-293](https://github.com/zerob13/dsh-better-markdown/blob/2241facb67ad88632e256ca6341b831c56b9dd30/src/client/renderer.tsx#L250-L293)\n\n图像和宿主工具块语义。\n\n<details>\n<summary>查看原文（44行）</summary>\n\n```text\n      case 'reasoning':\n        rendered.push(<ReasoningRow key={index} text={block.text} running={streaming && index === last} t={t} />)\n        break\n      case 'image': {\n        const start = index\n        const group = [block]\n        while (index + 1 < blocks.length) {\n          const next = blocks[index + 1]\n          if (next === undefined || next.kind !== 'image') break\n          group.push(next)\n          index += 1\n        }\n        rendered.push(\n          <ImageGallery\n            key={start}\n            images={group}\n            load={imageLoader}\n            align=\"start\"\n            labels={{\n              image: t('image.label'),\n              open: t('image.openOriginal'),\n              openNamed: label => t('image.openOriginalLabel', { label }),\n              loading: t('image.loading'),\n              loadFailed: t('image.loadFailed'),\n              lightbox: {\n                dialog: t('image.preview'),\n                close: t('image.closePreview'),\n              },\n            }}\n          />,\n        )\n        break\n      }\n      case 'tool-call':\n        break\n      default:\n        rendered.push(\n          <JsonBlock\n            key={index}\n            label={t('message.unknownBlock')}\n            payload={block.block}\n            truncatedLabel={total => t('json.truncated', { total })}\n          />,\n        )\n```\n\n</details>\n\n**依据 3 · 源码核查**：[src/client/renderer.tsx:307-331](https://github.com/zerob13/dsh-better-markdown/blob/2241facb67ad88632e256ca6341b831c56b9dd30/src/client/renderer.tsx#L307-L331)\n\n宿主消息状态和文件引用归属。\n\n<details>\n<summary>查看原文（25行）</summary>\n\n```text\nexport const BetterAssistantNodeView = memo(function BetterAssistantNodeView({\n  node, useTurnData, openFile, loadImage, fileMentions, t,\n}: ChatNodeViewProps<'assistant-step'>) {\n  const data = node.data\n  const turn = node.location.kind === 'turn' || node.location.kind === 'step'\n    ? node.location.turn\n    : undefined\n  const tail = useTurnData('turn-tail')\n  const owner = useMemo<TurnTailOwnerProps | undefined>(() => {\n    if (turn?.status !== 'closed' || data.finalNode === undefined) return undefined\n    if (tail?.closing?.finalNode.seq !== data.finalNode.seq) return undefined\n    return { turn, seq: data.finalNode.seq, openFile }\n  }, [data.finalNode, openFile, tail, turn])\n  const mentions = useMemo(\n    () => owner === undefined ? undefined : fileMentions(owner),\n    [fileMentions, owner],\n  )\n  return (\n    <BetterAssistantMarkdown\n      blocks={data.blocks}\n      streaming={data.status === 'running'}\n      interrupted={data.status === 'interrupted'}\n      loadImage={loadImage}\n      mentions={mentions}\n      t={t}\n```\n\n</details>\n\n#### 缺口\n\n- 流中卡顿、版本与光标选择未测\n  **影响**：仅确认渲染路径\n  **进一步探讨**：比较同一块序的生成、停止和最终显示\n\n<a id=\"research-q03\"></a>\n\n### Q03 · 模型输出怎样受限，哪些行为需实测？\n\n**研究主题**：缺陷与关键质疑、依赖、兼容与流程\n\n#### 完整回答\n\n传给 MarkdownRender 的 HTML 策略为 escape。插件外链按协议限制，图片仅接受 HTTP 和 HTTPS，否则展示替代文字；图片元素要求不发送 referrer，仍可能对外发起请求。链接、图片策略和宿主文件解析是不同入口。第三方渲染依赖处理能力、宿主权限及远程内容效果须独立核查。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[src/client/renderer.tsx:28-54](https://github.com/zerob13/dsh-better-markdown/blob/2241facb67ad88632e256ca6341b831c56b9dd30/src/client/renderer.tsx#L28-L54)\n\n链接和图片处理。\n\n<details>\n<summary>查看原文（27行）</summary>\n\n```text\nfunction safeLink(url: string): string | undefined {\n  try {\n    const protocol = new URL(url).protocol\n    return protocol === 'http:' || protocol === 'https:' || protocol === 'mailto:' ? url : undefined\n  } catch {\n    return undefined\n  }\n}\n\nfunction remoteImage(url: string): string | undefined {\n  const safe = safeLink(url)\n  return safe?.startsWith('http:') || safe?.startsWith('https:') ? safe : undefined\n}\n\n/** Preserve DSH's external-only Markdown image policy. */\nexport function DshImageNode({ node }: NodeComponentProps<ImageNode>) {\n  const src = remoteImage(node.src)\n  if (src === undefined) return <span className=\"dsh-better-markdown__image-alt\">{node.alt}</span>\n  return <img className=\"dsh-better-markdown__image\" src={src} alt={node.alt} title={node.title ?? undefined} referrerPolicy=\"no-referrer\" />\n}\n\n/** Preserve safe external links while leaving relative and unsafe targets inert. */\nexport function DshLinkNode({ node, children }: NodeComponentProps<LinkNode>) {\n  const href = safeLink(node.href)\n  if (href === undefined) return <>{children ?? node.text}</>\n  return <a href={href} target=\"_blank\" rel=\"noopener noreferrer\">{children ?? node.text}</a>\n}\n```\n\n</details>\n\n**依据 2 · 源码核查**：[src/client/renderer.tsx:149-171](https://github.com/zerob13/dsh-better-markdown/blob/2241facb67ad88632e256ca6341b831c56b9dd30/src/client/renderer.tsx#L149-L171)\n\n转义策略和渲染入口。\n\n<details>\n<summary>查看原文（23行）</summary>\n\n```text\nexport const MarkstreamMarkdown = memo(function MarkstreamMarkdown({ text, streaming, fileMentions }: {\n  text: string\n  streaming: boolean\n  fileMentions?: MarkdownFileMentions | undefined\n}) {\n  const isDark = useDshIsDark()\n  const codeBlockProps = useMemo(() => ({\n    fileMentions: streaming ? undefined : fileMentions,\n  }), [fileMentions, streaming])\n  return (\n    <div className=\"dsh-better-markdown__markdown\" data-markdown-renderer=\"markstream-react\">\n      <MarkdownRender\n        content={text}\n        final={!streaming}\n        isDark={isDark}\n        customId={CUSTOM_COMPONENT_SCOPE}\n        htmlPolicy=\"escape\"\n        fade={false}\n        smoothStreaming={false}\n        viewportPriority={false}\n        codeBlockStream={streaming}\n        codeBlockProps={codeBlockProps}\n      />\n```\n\n</details>\n\n**依据 3 · 源码核查**：[package.json:75-83](https://github.com/zerob13/dsh-better-markdown/blob/2241facb67ad88632e256ca6341b831c56b9dd30/package.json#L75-L83)\n\n固定依赖游标。\n\n```text\n  \"license\": \"MIT\",\n  \"dependencies\": {\n    \"@shikijs/langs\": \"4.4.3\",\n    \"@shikijs/themes\": \"4.4.3\",\n    \"katex\": \"^0.18.4\",\n    \"markstream-react\": \"0.0.55\",\n    \"mermaid\": \"11.16.1\",\n    \"shiki\": \"4.4.3\",\n    \"stream-markdown\": \"0.0.16\"\n```\n\n#### 缺口\n\n- 依赖整体安全与网络行为未运行\n  **影响**：不能作为宿主安全保证\n  **进一步探讨**：只用本地合成无害样例核对展示策略\n\n<a id=\"research-q04\"></a>\n\n### Q04 · 怎样验收实际阅读增量和退路？\n\n**研究主题**：效果与总成本、采用判断、新假设与验证\n\n#### 完整回答\n\n用隔离 profile 回放同一无敏感代码、普通图片和文件引用，比较生成中版式跳动、最终信息和宿主点击。渲染依赖进包，源码未提供下载或计算成本实测。若没有明显可读性增益或原功能不兼容，解除测试插件并加载默认槽。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[src/client/index.ts:24-40](https://github.com/zerob13/dsh-better-markdown/blob/2241facb67ad88632e256ca6341b831c56b9dd30/src/client/index.ts#L24-L40)\n\n作用域清理和槽注册。\n\n<details>\n<summary>查看原文（17行）</summary>\n\n```text\nexport function apply(ctx: Context): void {\n  ctx.effect(() => {\n    setCustomComponents(CUSTOM_COMPONENT_SCOPE, {\n      code_block: DshCodeBlockNode,\n      image: DshImageNode,\n      inline_code: DshInlineCodeNode,\n      link: DshLinkNode,\n    })\n    return () => { removeCustomComponents(CUSTOM_COMPONENT_SCOPE) }\n  }, 'dsh-better-markdown: markstream component policy')\n\n  ctx.slots.inject('conversation.chat.node', () => ctx.slots.register({\n    name: 'conversation.chat.node',\n    key: 'assistant-step',\n    priority: -100,\n    locale: 'conversation',\n  }, BetterAssistantNodeView))\n```\n\n</details>\n\n**依据 2 · 源码核查**：[src/client/renderer.tsx:155-171](https://github.com/zerob13/dsh-better-markdown/blob/2241facb67ad88632e256ca6341b831c56b9dd30/src/client/renderer.tsx#L155-L171)\n\n重点比较代码和流状态。\n\n<details>\n<summary>查看原文（17行）</summary>\n\n```text\n  const codeBlockProps = useMemo(() => ({\n    fileMentions: streaming ? undefined : fileMentions,\n  }), [fileMentions, streaming])\n  return (\n    <div className=\"dsh-better-markdown__markdown\" data-markdown-renderer=\"markstream-react\">\n      <MarkdownRender\n        content={text}\n        final={!streaming}\n        isDark={isDark}\n        customId={CUSTOM_COMPONENT_SCOPE}\n        htmlPolicy=\"escape\"\n        fade={false}\n        smoothStreaming={false}\n        viewportPriority={false}\n        codeBlockStream={streaming}\n        codeBlockProps={codeBlockProps}\n      />\n```\n\n</details>\n\n**依据 3 · 源码核查**：[package.json:44-55](https://github.com/zerob13/dsh-better-markdown/blob/2241facb67ad88632e256ca6341b831c56b9dd30/package.json#L44-L55)\n\n宿主依赖。\n\n<details>\n<summary>查看原文（12行）</summary>\n\n```text\n  \"dsh\": {\n    \"bundle\": {\n      \"patch\": \"./cordis.patch.yml\"\n    },\n    \"client\": {\n      \"platform\": \"web\",\n      \"inject\": [\n        \"@deepseek-ai/dsh-client-runtime\",\n        \"@deepseek-ai/dsh-client-ui-conversation\",\n        \"@deepseek-ai/dsh-client-ui-primitives\",\n        \"@deepseek-ai/dsh-client-ui-attachment\"\n      ]\n```\n\n</details>\n\n**依据 4 · 源码核查**：[package.json:75-83](https://github.com/zerob13/dsh-better-markdown/blob/2241facb67ad88632e256ca6341b831c56b9dd30/package.json#L75-L83)\n\n渲染依赖。\n\n```text\n  \"license\": \"MIT\",\n  \"dependencies\": {\n    \"@shikijs/langs\": \"4.4.3\",\n    \"@shikijs/themes\": \"4.4.3\",\n    \"katex\": \"^0.18.4\",\n    \"markstream-react\": \"0.0.55\",\n    \"mermaid\": \"11.16.1\",\n    \"shiki\": \"4.4.3\",\n    \"stream-markdown\": \"0.0.16\"\n```\n\n#### 缺口\n\n- 实际体积及运行成本未知\n  **影响**：试用要有人复核原生功能\n  **进一步探讨**：比较两套显示至最终状态\n\n## 工程统计\n\n统计范围：git tracked files at exact commit; component scope only；组件：根；内容摘要：8faac2e32048fb18df0542ad4735c61d20ed68595062fe9e44c758238d13fc8a。sloc 0.3.2，TypeScript 5.9.3。\n\n仅统计 Markdown 和指定的 JavaScript／TypeScript 扩展名；Python 等其他语言不纳入，表格不代表全语言代码规模。\n\n| 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |\n|---|---|---:|---:|---:|---:|---:|\n| .md | source | 2 | 412 | — | — | 2636 |\n| .ts | source | 5 | 211 | 186 | 11 | — |\n| .tsx | source | 1 | 334 | 301 | 17 | — |\n| .tsx | test | 1 | 132 | 122 | 3 | — |\n\n排除 1 项，解析错误 0 项；默认排除规则是启发式，源文件与打包产物可能重复，不能从行数推算原创量或工时。Markdown 字数与代码行分别计量，未知不填0。\n\n## 能力清单\n\n | 能力 | 主要用途 | 使用条件与边界 | \n | --- | --- | --- | \n | 流式 Markdown | 随输出阅读代码和文本 | 只作用助手消息槽 | \n | 链接与文件 | 打开受限制的链接及宿主已识别文件 | 文件交互限制到结束态 | \n\n## 工程亮点\n\n按宿主槽替换特定的助手消息类型，并由宿主提供可打开的文件引用。\n\n## 验证与边界\n\n- 已检查：作者 README、包清单、源码路径 cordis.patch.yml、package.json、src/client/index.ts、src/client/renderer.tsx、src/index.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。\n- 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。\n- 边界：查源码组件和处理状态，未运行各依赖。\n- 下一步：对比一个相同分块的合成答案在默认和替代 Web 渲染器的状态与输出。\n"
+    },
+    "artifacts": {
+        "data/runs/2026-12-02-02/zerob13--dsh-better-markdown/REVIEWED-SOURCE.json": {
+            "content": "{\n  \"repository\": \"zerob13/dsh-better-markdown\",\n  \"revision\": \"2241facb67ad88632e256ca6341b831c56b9dd30\",\n  \"component\": \"\",\n  \"inspected_paths\": [\n    \"README.md\",\n    \"package.json\",\n    \"cordis.patch.yml\",\n    \"src/client/index.ts\",\n    \"src/client/renderer.tsx\",\n    \"src/index.ts\"\n  ],\n  \"research_questions\": {\n    \"goal\": \"经常检查逐步生成的代码说明时，能否在改进显示的同时保留链接与文件交互？\",\n    \"questions\": [\n      {\n        \"id\": \"Q01\",\n        \"topics\": [\n          \"scenario\",\n          \"contribution\"\n        ],\n        \"question\": \"哪些助手内容会改显示？\",\n        \"answer\": \"插件只把 BetterAssistantNodeView 投到 conversation.chat.node 的 assistant-step 槽，另外按作用域注册代码块、图片、行内代码和链接节点。它针对读助手输出的任务，用户输入、执行结果与其他槽没有同样登记。源实现提供槽优先级，真实多个客户端同时覆写时应核对。\",\n        \"evidence\": [\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"src/client/index.ts\",\n            \"line_start\": 24,\n            \"line_end\": 40,\n            \"observation\": \"注册作用域组件和指定槽。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"package.json\",\n            \"line_start\": 44,\n            \"line_end\": 55,\n            \"observation\": \"Web 客户端注入。\"\n          }\n        ],\n        \"status\": \"partial\",\n        \"unknowns\": [\n          {\n            \"issue\": \"实际宿主槽优先级未测\",\n            \"impact\": \"宿主可能仍用原渲染\",\n            \"next_step\": \"在独立 profile 查看一条固定助手回复\"\n          }\n        ]\n      },\n      {\n        \"id\": \"Q02\",\n        \"topics\": [\n          \"mechanism\",\n          \"engineering\"\n        ],\n        \"question\": \"生成中与结束的文件交互怎样变化？\",\n        \"answer\": \"宿主给出 running 和 interrupted，流中启用代码流，最终态标为 final。流式时不传文件引用服务。仅当 turn 已关闭且最终节点序号匹配关停时的末尾节点，才构建文件引用上下文，因此历史片段和途中代码不会随意承接某文件。图片附件与工具块另由各自的分支处理。\",\n        \"evidence\": [\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"src/client/renderer.tsx\",\n            \"line_start\": 148,\n            \"line_end\": 171,\n            \"observation\": \"流中和结束的 Markstream 配置。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"src/client/renderer.tsx\",\n            \"line_start\": 250,\n            \"line_end\": 293,\n            \"observation\": \"图像和宿主工具块语义。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"src/client/renderer.tsx\",\n            \"line_start\": 307,\n            \"line_end\": 331,\n            \"observation\": \"宿主消息状态和文件引用归属。\"\n          }\n        ],\n        \"status\": \"partial\",\n        \"unknowns\": [\n          {\n            \"issue\": \"流中卡顿、版本与光标选择未测\",\n            \"impact\": \"仅确认渲染路径\",\n            \"next_step\": \"比较同一块序的生成、停止和最终显示\"\n          }\n        ]\n      },\n      {\n        \"id\": \"Q03\",\n        \"topics\": [\n          \"limitations\",\n          \"dependencies\"\n        ],\n        \"question\": \"模型输出怎样受限，哪些行为需实测？\",\n        \"answer\": \"传给 MarkdownRender 的 HTML 策略为 escape。插件外链按协议限制，图片仅接受 HTTP 和 HTTPS，否则展示替代文字；图片元素要求不发送 referrer，仍可能对外发起请求。链接、图片策略和宿主文件解析是不同入口。第三方渲染依赖处理能力、宿主权限及远程内容效果须独立核查。\",\n        \"evidence\": [\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"src/client/renderer.tsx\",\n            \"line_start\": 28,\n            \"line_end\": 54,\n            \"observation\": \"链接和图片处理。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"src/client/renderer.tsx\",\n            \"line_start\": 149,\n            \"line_end\": 171,\n            \"observation\": \"转义策略和渲染入口。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"package.json\",\n            \"line_start\": 75,\n            \"line_end\": 83,\n            \"observation\": \"固定依赖游标。\"\n          }\n        ],\n        \"status\": \"partial\",\n        \"unknowns\": [\n          {\n            \"issue\": \"依赖整体安全与网络行为未运行\",\n            \"impact\": \"不能作为宿主安全保证\",\n            \"next_step\": \"只用本地合成无害样例核对展示策略\"\n          }\n        ]\n      },\n      {\n        \"id\": \"Q04\",\n        \"topics\": [\n          \"cost\",\n          \"adoption\",\n          \"hypothesis\"\n        ],\n        \"question\": \"怎样验收实际阅读增量和退路？\",\n        \"answer\": \"用隔离 profile 回放同一无敏感代码、普通图片和文件引用，比较生成中版式跳动、最终信息和宿主点击。渲染依赖进包，源码未提供下载或计算成本实测。若没有明显可读性增益或原功能不兼容，解除测试插件并加载默认槽。\",\n        \"evidence\": [\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"src/client/index.ts\",\n            \"line_start\": 24,\n            \"line_end\": 40,\n            \"observation\": \"作用域清理和槽注册。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"src/client/renderer.tsx\",\n            \"line_start\": 155,\n            \"line_end\": 171,\n            \"observation\": \"重点比较代码和流状态。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"package.json\",\n            \"line_start\": 44,\n            \"line_end\": 55,\n            \"observation\": \"宿主依赖。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"package.json\",\n            \"line_start\": 75,\n            \"line_end\": 83,\n            \"observation\": \"渲染依赖。\"\n          }\n        ],\n        \"status\": \"partial\",\n        \"unknowns\": [\n          {\n            \"issue\": \"实际体积及运行成本未知\",\n            \"impact\": \"试用要有人复核原生功能\",\n            \"next_step\": \"比较两套显示至最终状态\"\n          }\n        ]\n      }\n    ]\n  },\n  \"files\": [\n    {\n      \"path\": \"README.md\",\n      \"content\": \"<p align=\\\"center\\\">\\n  <img src=\\\"https://raw.githubusercontent.com/zerob13/dsh-better-markdown/master/assets/banner.png\\\" alt=\\\"dsh-better-markdown — fast streaming Markdown for DeepSeek Harness\\\" width=\\\"100%\\\" />\\n</p>\\n\\n<h1 align=\\\"center\\\">dsh-better-markdown</h1>\\n\\n<p align=\\\"center\\\">\\n  用 <a href=\\\"https://www.npmjs.com/package/markstream-react\\\"><code>markstream-react</code></a>\\n  替换 DeepSeek Harness Web 的流式 Markdown 渲染链路。\\n</p>\\n\\n<p align=\\\"center\\\">\\n  <a href=\\\"https://github.com/zerob13/dsh-better-markdown/stargazers\\\"><img alt=\\\"GitHub stars\\\" src=\\\"https://img.shields.io/github/stars/zerob13/dsh-better-markdown?style=flat\\\" /></a>\\n  <a href=\\\"https://www.npmjs.com/package/dsh-better-markdown\\\"><img alt=\\\"npm version\\\" src=\\\"https://img.shields.io/npm/v/dsh-better-markdown?style=flat&color=111111\\\" /></a>\\n  <a href=\\\"https://github.com/zerob13/dsh-better-markdown/actions/workflows/ci.yml\\\"><img alt=\\\"CI\\\" src=\\\"https://github.com/zerob13/dsh-better-markdown/actions/workflows/ci.yml/badge.svg\\\" /></a>\\n  <a href=\\\"https://opensource.org/licenses/MIT\\\"><img alt=\\\"License: MIT\\\" src=\\\"https://img.shields.io/badge/license-MIT-111111.svg\\\" /></a>\\n  <a href=\\\"https://github.com/deepseek-ai/DeepSeek-Harness\\\"><img alt=\\\"DeepSeek Harness\\\" src=\\\"https://img.shields.io/badge/DeepSeek_Harness-Web-111111.svg\\\" /></a>\\n  <a href=\\\"https://www.npmjs.com/package/markstream-react\\\"><img alt=\\\"markstream-react 0.0.55\\\" src=\\\"https://img.shields.io/badge/markstream--react-0.0.55-111111.svg\\\" /></a>\\n  <a href=\\\"https://mermaid.js.org/\\\"><img alt=\\\"Mermaid 11\\\" src=\\\"https://img.shields.io/badge/Mermaid-11-111111.svg\\\" /></a>\\n</p>\\n\\n<p align=\\\"center\\\">\\n  <a href=\\\"https://github.com/zerob13/dsh-better-markdown/blob/master/README.md\\\"><b>中文</b></a> · <a href=\\\"https://github.com/zerob13/dsh-better-markdown/blob/master/README_EN.md\\\">English</a>\\n</p>\\n\\n`dsh-better-markdown` 是一个 DeepSeek Harness Web 客户端插件。安装后，Web 对话中所有带流式状态的 assistant Markdown 都由 `markstream-react` 解析和渲染；同一消息流结束后继续使用同一个 renderer，不会在完成瞬间切回另一套 Markdown 实现。\\n\\n> `markstream-react` 是 [`Simon-He95/markstream-vue`](https://github.com/Simon-He95/markstream-vue) monorepo 提供的 React 版本。本插件在 Harness 中使用的是 React package，不会引入 Vue runtime。\\n\\n## 为什么使用 Markstream React\\n\\n- **面向流式输出**：可持续处理尚未闭合的粗体、代码围栏、列表、表格和数学表达式，适合 LLM token stream。\\n- **减少完成态切换**：流式与 settled assistant message 共用 Markstream renderer，避免完成时替换整棵 Markdown UI。\\n- **更丰富的 Markdown**：支持常用 Markdown、表格、任务列表、引用、链接、图片、KaTeX 数学公式和 Mermaid 图表。\\n- **兼容 Harness 滚动区**：关闭不适用于聊天内部滚动容器的 viewport lazy mounting，避免可见内容停留在骨架占位状态。\\n- **完整 Markstream 代码块**：fenced code 由 Markstream `MarkdownCodeBlockNode` 与 `stream-markdown` 渲染，使用 Shiki 流式高亮，并保留语言标题、复制和展开操作；reasoning、附件、停止状态仍保持 Harness 原行为。\\n- **安全边界明确**：原始 HTML 使用 `htmlPolicy=\\\"escape\\\"`；链接、图片和 settled file mention 继续执行 Harness 的限制策略；Mermaid 使用 strict mode。\\n\\n## 效果截图\\n\\n### Markstream 代码块\\n\\n<img src=\\\"https://raw.githubusercontent.com/zerob13/dsh-better-markdown/master/screenshot/code.png\\\" alt=\\\"DeepSeek Harness code blocks rendered inside dsh-better-markdown\\\" width=\\\"100%\\\" />\\n\\n### 图片、链接与 KaTeX 数学公式\\n\\n<img src=\\\"https://raw.githubusercontent.com/zerob13/dsh-better-markdown/master/screenshot/math.png\\\" alt=\\\"Images, links and KaTeX math rendered by dsh-better-markdown\\\" width=\\\"100%\\\" />\\n\\n### Mermaid 图表\\n\\n<img src=\\\"https://raw.githubusercontent.com/zerob13/dsh-better-markdown/master/screenshot/mermaid.png\\\" alt=\\\"Interactive Mermaid flowchart rendered in DeepSeek Harness\\\" width=\\\"100%\\\" />\\n\\n## 功能范围\\n\\n| 能力 | 行为 |\\n|---|---|\\n| Assistant streaming Markdown | 全部交给 `markstream-react` |\\n| Settled assistant Markdown | 继续使用同一个 Markstream renderer |\\n| Mermaid | 插件内置 `mermaid@11.16.1`，无需额外安装 |\\n| Math | KaTeX inline / display math |\\n| Code fences | 使用 Markstream `MarkdownCodeBlockNode` + `stream-markdown` + Shiki；未知语言回退为可见纯文本 |\\n| Raw HTML | 转义为文本，不注入 DOM |\\n| Links and images | 仅允许安全的外部协议 |\\n| Plan review / trajectory 等静态 surface | 继续使用 Harness 内置 `MarkdownText`；这些 surface 没有统一替换 slot |\\n\\n## 工作原理\\n\\n插件使用 Harness 公开的 client module 与 slot shadowing，不修改 Harness 源码，也不替换全局 React。\\n\\n```text\\nAssistant token stream\\n  -> Harness session projection\\n  -> conversation.chat.node / assistant-step\\n       |- priority -100: BetterAssistantNodeView\\n       |                  -> markstream-react  (active)\\n       |                       `- fenced code -> stream-markdown -> Shiki\\n       `- priority    0: Harness built-in      (fallback)\\n```\\n\\n低优先级 shadow entry 负责正常渲染；如果插件 renderer 抛错或被卸载，Harness 原 renderer 仍在 slot 中并自动接管。\\n\\n## 安装\\n\\n### 从 npm 安装（推荐）\\n\\n前置条件：DeepSeek Harness Web 可以正常启动。\\n\\n```sh\\ndsh plugin --profile web add dsh-better-markdown\\ndsh --profile web --dump-config\\ndsh --profile web\\n```\\n\\n更新插件：\\n\\n```sh\\ndsh plugin --profile web add dsh-better-markdown@latest\\n```\\n\\n### 从源码安装\\n\\n前置条件：DeepSeek Harness Web 可以正常启动，Node.js 20+，pnpm 10+。\\n\\n```sh\\ngit clone https://github.com/zerob13/dsh-better-markdown.git\\ncd dsh-better-markdown\\npnpm install\\npnpm run check\\npnpm run build\\ndsh plugin --profile web add \\\"$(pwd)\\\"\\ndsh --profile web --dump-config\\ndsh --profile web\\n```\\n\\nWindows PowerShell 将 `\\\"$(pwd)\\\"` 替换为 `(Get-Location).Path`。\\n\\n配置输出应包含：\\n\\n```yaml\\n# == dsh-better-markdown\\n- id: better-markdown\\n  name: dsh-better-markdown\\n```\\n\\n打开 Web 后，assistant Markdown 根节点会带有：\\n\\n```html\\n<div data-markdown-renderer=\\\"markstream-react\\\">\\n```\\n\\n### 直接从 Git 安装\\n\\nGit dependency 会执行本仓库的 `prepare` 构建。pnpm 10/11 可能要求在 Web profile 的 `pnpm-workspace.yaml` 中显式允许：\\n\\n```yaml\\nallowBuilds:\\n  dsh-better-markdown: true\\n```\\n\\n然后安装：\\n\\n```sh\\ndsh plugin --profile web add git+https://github.com/zerob13/dsh-better-markdown.git\\ndsh --profile web\\n```\\n\\n建议生产环境固定 commit SHA，而不是长期跟随默认分支。\\n\\n## 移除\\n\\n移除插件：\\n\\n```sh\\ndsh plugin --profile web remove dsh-better-markdown\\n```\\n\\n卸载会释放 slot shadow 和 Markstream component policy，Harness 内置 renderer 随即恢复。\\n\\n## 体积与取舍\\n\\n- `markstream-react`: `0.0.55`\\n- `mermaid`: `11.16.1`\\n- `stream-markdown`: `0.0.16`\\n- `shiki`: `4.4.3`\\n- 当前 browser bundle：约 7.40 MB，gzip 约 1.59 MB\\n- Mermaid 与 Shiki 代码高亮均被打包以保证离线可用；Shiki 使用纯 JavaScript 正则引擎与 34 种常用语言的 fine-grained bundle\\n- Monaco runtime、D2、Infographic 等可选 peer 没有打包；未知代码语言使用 Markstream 的纯文本回退\\n\\n如果不需要 Mermaid，移除其 dependency 可以明显减小 bundle，但 Mermaid fence 将无法生成图形预览。\\n\\n## 开发\\n\\n```sh\\npnpm install\\npnpm run check\\npnpm run build\\npnpm pack --dry-run\\n```\\n\\n维护者发布流程：先让 `package.json` 版本与 `vX.Y.Z` tag 保持一致，再发布对应的 GitHub Release。`publish.yml` 会验证版本、执行测试与构建，并通过 npm trusted publishing 发布公开包；prerelease 不会发布。\\n\\n主要文件：\\n\\n- `src/client/index.ts`：注册 Markstream component policy 和 assistant slot shadow\\n- `src/client/renderer.tsx`：assistant node 与 Markdown renderer\\n- `src/client/shiki.ts`：单文件插件使用的 fine-grained Shiki bundle\\n- `src/client/styles.css`：Harness token 适配\\n- `cordis.patch.yml`：插件 bundle row\\n- `tests/plugin.spec.tsx`：streaming、fallback、安全与 Mermaid 路由测试\\n\\n## 兼容性\\n\\n- DeepSeek Harness `0.1.0-rc.5` 及以上\\n- React 18 及以上\\n- 仅替换 Web conversation 的 `assistant-step`\\n- 旧版 Harness 如果没有 priority-based slot shadowing，会直接加载失败，避免出现双 renderer\\n\\n## 致谢\\n\\n- [DeepSeek Harness](https://github.com/deepseek-ai/DeepSeek-Harness)\\n- [markstream-vue / markstream-react](https://github.com/Simon-He95/markstream-vue)\\n- [Mermaid](https://github.com/mermaid-js/mermaid)\\n\\n## License\\n\\n[MIT](./LICENSE)\\n\"\n    },\n    {\n      \"path\": \"package.json\",\n      \"content\": \"{\\n  \\\"name\\\": \\\"dsh-better-markdown\\\",\\n  \\\"version\\\": \\\"0.1.2\\\",\\n  \\\"description\\\": \\\"DeepSeek Harness Web plugin that renders streamed assistant Markdown with markstream-react.\\\",\\n  \\\"packageManager\\\": \\\"pnpm@10.33.3\\\",\\n  \\\"author\\\": \\\"duskzhen\\\",\\n  \\\"homepage\\\": \\\"https://github.com/zerob13/dsh-better-markdown#readme\\\",\\n  \\\"repository\\\": {\\n    \\\"type\\\": \\\"git\\\",\\n    \\\"url\\\": \\\"git+https://github.com/zerob13/dsh-better-markdown.git\\\"\\n  },\\n  \\\"bugs\\\": {\\n    \\\"url\\\": \\\"https://github.com/zerob13/dsh-better-markdown/issues\\\"\\n  },\\n  \\\"publishConfig\\\": {\\n    \\\"access\\\": \\\"public\\\",\\n    \\\"registry\\\": \\\"https://registry.npmjs.org/\\\"\\n  },\\n  \\\"type\\\": \\\"module\\\",\\n  \\\"main\\\": \\\"./lib/index.js\\\",\\n  \\\"types\\\": \\\"./lib/index.d.ts\\\",\\n  \\\"exports\\\": {\\n    \\\".\\\": {\\n      \\\"types\\\": \\\"./lib/index.d.ts\\\",\\n      \\\"default\\\": \\\"./lib/index.js\\\"\\n    },\\n    \\\"./client\\\": \\\"./lib/client.js\\\",\\n    \\\"./package.json\\\": \\\"./package.json\\\"\\n  },\\n  \\\"files\\\": [\\n    \\\"lib/index.js\\\",\\n    \\\"lib/index.d.ts\\\",\\n    \\\"lib/client.js\\\",\\n    \\\"lib/client.js.map\\\",\\n    \\\"cordis.patch.yml\\\",\\n    \\\"README.md\\\",\\n    \\\"LICENSE\\\"\\n  ],\\n  \\\"scripts\\\": {\\n    \\\"build\\\": \\\"tsdown\\\",\\n    \\\"check\\\": \\\"tsc --noEmit && vitest run\\\",\\n    \\\"prepare\\\": \\\"pnpm run build\\\"\\n  },\\n  \\\"dsh\\\": {\\n    \\\"bundle\\\": {\\n      \\\"patch\\\": \\\"./cordis.patch.yml\\\"\\n    },\\n    \\\"client\\\": {\\n      \\\"platform\\\": \\\"web\\\",\\n      \\\"inject\\\": [\\n        \\\"@deepseek-ai/dsh-client-runtime\\\",\\n        \\\"@deepseek-ai/dsh-client-ui-conversation\\\",\\n        \\\"@deepseek-ai/dsh-client-ui-primitives\\\",\\n        \\\"@deepseek-ai/dsh-client-ui-attachment\\\"\\n      ]\\n    }\\n  },\\n  \\\"keywords\\\": [\\n    \\\"deepseek\\\",\\n    \\\"deepseek-harness\\\",\\n    \\\"dsh\\\",\\n    \\\"dsh-plugin\\\",\\n    \\\"ai-chat\\\",\\n    \\\"llm\\\",\\n    \\\"markdown\\\",\\n    \\\"markstream\\\",\\n    \\\"markstream-react\\\",\\n    \\\"streaming-markdown\\\",\\n    \\\"shiki\\\",\\n    \\\"syntax-highlighting\\\",\\n    \\\"react\\\",\\n    \\\"mermaid\\\",\\n    \\\"katex\\\"\\n  ],\\n  \\\"license\\\": \\\"MIT\\\",\\n  \\\"dependencies\\\": {\\n    \\\"@shikijs/langs\\\": \\\"4.4.3\\\",\\n    \\\"@shikijs/themes\\\": \\\"4.4.3\\\",\\n    \\\"katex\\\": \\\"^0.18.4\\\",\\n    \\\"markstream-react\\\": \\\"0.0.55\\\",\\n    \\\"mermaid\\\": \\\"11.16.1\\\",\\n    \\\"shiki\\\": \\\"4.4.3\\\",\\n    \\\"stream-markdown\\\": \\\"0.0.16\\\"\\n  },\\n  \\\"devDependencies\\\": {\\n    \\\"@deepseek-ai/cordis\\\": \\\"^4.0.1\\\",\\n    \\\"@deepseek-ai/dsh-client-locale\\\": \\\"0.1.0-rc.6\\\",\\n    \\\"@deepseek-ai/dsh-client-runtime\\\": \\\"0.1.0-rc.6\\\",\\n    \\\"@deepseek-ai/dsh-client-ui-attachment\\\": \\\"0.1.0-rc.6\\\",\\n    \\\"@deepseek-ai/dsh-client-ui-conversation\\\": \\\"0.1.0-rc.6\\\",\\n    \\\"@deepseek-ai/dsh-client-ui-primitives\\\": \\\"0.1.0-rc.6\\\",\\n    \\\"@deepseek-ai/dsh-client-ui-slots\\\": \\\"0.1.0-rc.6\\\",\\n    \\\"@testing-library/react\\\": \\\"^16.3.0\\\",\\n    \\\"@types/react\\\": \\\"~18.3.1\\\",\\n    \\\"@types/react-dom\\\": \\\"~18.3.0\\\",\\n    \\\"jsdom\\\": \\\"^26.1.0\\\",\\n    \\\"react\\\": \\\"^18.3.1\\\",\\n    \\\"react-dom\\\": \\\"^18.3.1\\\",\\n    \\\"stream-markdown-parser\\\": \\\"1.1.4\\\",\\n    \\\"tsdown\\\": \\\"^0.22.14\\\",\\n    \\\"typescript\\\": \\\"^5.9.2\\\",\\n    \\\"vitest\\\": \\\"^3.2.4\\\"\\n  },\\n  \\\"peerDependencies\\\": {\\n    \\\"@deepseek-ai/cordis\\\": \\\">=4\\\",\\n    \\\"@deepseek-ai/dsh-client-locale\\\": \\\">=0.1.0-rc.5\\\",\\n    \\\"@deepseek-ai/dsh-client-runtime\\\": \\\">=0.1.0-rc.5\\\",\\n    \\\"@deepseek-ai/dsh-client-ui-attachment\\\": \\\">=0.1.0-rc.5\\\",\\n    \\\"@deepseek-ai/dsh-client-ui-conversation\\\": \\\">=0.1.0-rc.5\\\",\\n    \\\"@deepseek-ai/dsh-client-ui-primitives\\\": \\\">=0.1.0-rc.5\\\",\\n    \\\"@deepseek-ai/dsh-client-ui-slots\\\": \\\">=0.1.0-rc.5\\\",\\n    \\\"react\\\": \\\">=18\\\",\\n    \\\"react-dom\\\": \\\">=18\\\"\\n  }\\n}\\n\"\n    },\n    {\n      \"path\": \"cordis.patch.yml\",\n      \"content\": \"- insert:\\n    - id: better-markdown\\n      name: dsh-better-markdown\\n\"\n    },\n    {\n      \"path\": \"src/client/index.ts\",\n      \"content\": \"/** Browser half: shadow the built-in assistant renderer at a lower slot priority. */\\n\\nimport type { Context } from '@deepseek-ai/cordis'\\nimport { removeCustomComponents, setCustomComponents } from 'markstream-react'\\nimport 'markstream-react/index.css'\\nimport './styles.css'\\nimport {\\n  BetterAssistantNodeView,\\n  DshCodeBlockNode,\\n  DshImageNode,\\n  DshInlineCodeNode,\\n  DshLinkNode,\\n} from './renderer.tsx'\\n\\nconst CUSTOM_COMPONENT_SCOPE = 'dsh-better-markdown'\\n\\n/** Services required in the browser Cordis tree. */\\nexport const inject = ['slots']\\n\\n/**\\n * Replace the `assistant-step` slot cell while preserving the built-in renderer as a fallback.\\n * @param ctx - Browser plugin context.\\n */\\nexport function apply(ctx: Context): void {\\n  ctx.effect(() => {\\n    setCustomComponents(CUSTOM_COMPONENT_SCOPE, {\\n      code_block: DshCodeBlockNode,\\n      image: DshImageNode,\\n      inline_code: DshInlineCodeNode,\\n      link: DshLinkNode,\\n    })\\n    return () => { removeCustomComponents(CUSTOM_COMPONENT_SCOPE) }\\n  }, 'dsh-better-markdown: markstream component policy')\\n\\n  ctx.slots.inject('conversation.chat.node', () => ctx.slots.register({\\n    name: 'conversation.chat.node',\\n    key: 'assistant-step',\\n    priority: -100,\\n    locale: 'conversation',\\n  }, BetterAssistantNodeView))\\n}\\n\"\n    },\n    {\n      \"path\": \"src/client/renderer.tsx\",\n      \"content\": \"import { memo, useEffect, useMemo, useRef, useState } from 'react'\\nimport type { ReactNode } from 'react'\\nimport MarkdownRender, { MarkdownCodeBlockNode } from 'markstream-react'\\nimport type { NodeComponentProps } from 'markstream-react'\\nimport type { CodeBlockNode, ImageNode, InlineCodeNode, LinkNode } from 'stream-markdown-parser'\\nimport { DisclosureRow, IconThinkOutline14, JsonBlock } from '@deepseek-ai/dsh-client-ui-primitives'\\nimport type { MarkdownFileMentions } from '@deepseek-ai/dsh-client-ui-primitives'\\nimport { ImageGallery } from '@deepseek-ai/dsh-client-ui-attachment'\\nimport type { ImageLoader } from '@deepseek-ai/dsh-client-ui-attachment'\\nimport type {\\n  AssistantChatData, ChatNodeViewProps, ChatViewSlotProps, TurnTailOwnerProps,\\n} from '@deepseek-ai/dsh-client-ui-conversation/client'\\nimport type {} from '@deepseek-ai/dsh-client-locale/client'\\nimport { SHIKI_LANGUAGES } from './shiki.ts'\\n\\nconst CUSTOM_COMPONENT_SCOPE = 'dsh-better-markdown'\\n\\nfunction isFileMentions(value: unknown): value is MarkdownFileMentions {\\n  return typeof value === 'object' && value !== null && 'resolve' in value\\n    && typeof value.resolve === 'function'\\n}\\n\\nfunction rendererFileMentions(ctx: NodeComponentProps['ctx']): MarkdownFileMentions | undefined {\\n  const value = ctx?.codeBlockProps?.fileMentions\\n  return isFileMentions(value) ? value : undefined\\n}\\n\\nfunction safeLink(url: string): string | undefined {\\n  try {\\n    const protocol = new URL(url).protocol\\n    return protocol === 'http:' || protocol === 'https:' || protocol === 'mailto:' ? url : undefined\\n  } catch {\\n    return undefined\\n  }\\n}\\n\\nfunction remoteImage(url: string): string | undefined {\\n  const safe = safeLink(url)\\n  return safe?.startsWith('http:') || safe?.startsWith('https:') ? safe : undefined\\n}\\n\\n/** Preserve DSH's external-only Markdown image policy. */\\nexport function DshImageNode({ node }: NodeComponentProps<ImageNode>) {\\n  const src = remoteImage(node.src)\\n  if (src === undefined) return <span className=\\\"dsh-better-markdown__image-alt\\\">{node.alt}</span>\\n  return <img className=\\\"dsh-better-markdown__image\\\" src={src} alt={node.alt} title={node.title ?? undefined} referrerPolicy=\\\"no-referrer\\\" />\\n}\\n\\n/** Preserve safe external links while leaving relative and unsafe targets inert. */\\nexport function DshLinkNode({ node, children }: NodeComponentProps<LinkNode>) {\\n  const href = safeLink(node.href)\\n  if (href === undefined) return <>{children ?? node.text}</>\\n  return <a href={href} target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">{children ?? node.text}</a>\\n}\\n\\n/** Preserve DSH's URL promotion and settled file-mention behavior for inline code. */\\nexport function DshInlineCodeNode({ node, ctx }: NodeComponentProps<InlineCodeNode>) {\\n  const href = safeLink(node.code)\\n  if (href?.startsWith('http:') || href?.startsWith('https:')) {\\n    return <code><a href={href} target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">{node.code}</a></code>\\n  }\\n  const mention = rendererFileMentions(ctx)?.resolve(node.code)\\n  if (mention !== undefined) {\\n    return (\\n      <code>\\n        <button\\n          type=\\\"button\\\"\\n          className=\\\"dsh-better-markdown__file-mention\\\"\\n          title={mention.title}\\n          aria-label={mention.label}\\n          onClick={mention.open}\\n        >\\n          {node.code}\\n        </button>\\n      </code>\\n    )\\n  }\\n  return <code>{node.code}</code>\\n}\\n\\n/** Use Markstream's worker-free Shiki renderer for fenced code blocks. */\\nexport function DshCodeBlockNode({ node, ctx }: NodeComponentProps<CodeBlockNode>) {\\n  return (\\n    <MarkdownCodeBlockNode\\n      node={node}\\n      loading={node.loading}\\n      stream={ctx?.codeBlockStream ?? true}\\n      isDark={ctx?.isDark ?? false}\\n      langs={SHIKI_LANGUAGES}\\n      onCopy={ctx?.events.onCopy}\\n    />\\n  )\\n}\\n\\n/** Luminance threshold (0-255 scale) below which the DSW base background counts as dark. */\\nconst DARK_BG_LUMINANCE = 140\\n\\n/**\\n * Resolve whether the DSH web shell is currently in dark mode.\\n * Primary signal: luminance of the computed `--dsw-alias-bg-base` token — always fresh,\\n * independent of how the theme system applies tokens. Fallbacks are the\\n * `data-ds-dark-theme` attribute on `<body>`, then the OS preference.\\n */\\nfunction detectDshDark(): boolean {\\n  try {\\n    const value = getComputedStyle(document.body).getPropertyValue('--dsw-alias-bg-base').trim()\\n    if (value !== '') {\\n      const match = /(?:rgba?\\\\(\\\\s*)?(\\\\d+)[,\\\\s]+(\\\\d+)[,\\\\s]+(\\\\d+)/.exec(value)\\n      if (match !== null) {\\n        return 0.2126 * Number(match[1]) + 0.7152 * Number(match[2]) + 0.0722 * Number(match[3]) < DARK_BG_LUMINANCE\\n      }\\n    }\\n  } catch { /* document body not available yet */ }\\n  try {\\n    if (document.body.hasAttribute('data-ds-dark-theme')) return true\\n  } catch { /* ignore */ }\\n  try {\\n    return window.matchMedia('(prefers-color-scheme: dark)').matches\\n  } catch {\\n    return false\\n  }\\n}\\n\\n/** Reactive DSH dark-mode state; re-renders when the shell flips theme tokens or attributes. */\\nexport function useDshIsDark(): boolean {\\n  const [dark, setDark] = useState(detectDshDark)\\n  useEffect(() => {\\n    let timer: ReturnType<typeof setTimeout> | undefined\\n    const schedule = () => {\\n      if (timer !== undefined) clearTimeout(timer)\\n      timer = setTimeout(() => setDark(detectDshDark()), 80)\\n    }\\n    try {\\n      const observer = new MutationObserver(schedule)\\n      const options: MutationObserverInit = { attributes: true, attributeFilter: ['data-ds-dark-theme', 'style'] }\\n      observer.observe(document.documentElement, options)\\n      observer.observe(document.body, options)\\n      return () => {\\n        if (timer !== undefined) clearTimeout(timer)\\n        observer.disconnect()\\n      }\\n    } catch { /* MutationObserver unavailable */ }\\n    return undefined\\n  }, [])\\n  return dark\\n}\\n\\n/** Markstream wrapper configured for untrusted assistant output. */\\nexport const MarkstreamMarkdown = memo(function MarkstreamMarkdown({ text, streaming, fileMentions }: {\\n  text: string\\n  streaming: boolean\\n  fileMentions?: MarkdownFileMentions | undefined\\n}) {\\n  const isDark = useDshIsDark()\\n  const codeBlockProps = useMemo(() => ({\\n    fileMentions: streaming ? undefined : fileMentions,\\n  }), [fileMentions, streaming])\\n  return (\\n    <div className=\\\"dsh-better-markdown__markdown\\\" data-markdown-renderer=\\\"markstream-react\\\">\\n      <MarkdownRender\\n        content={text}\\n        final={!streaming}\\n        isDark={isDark}\\n        customId={CUSTOM_COMPONENT_SCOPE}\\n        htmlPolicy=\\\"escape\\\"\\n        fade={false}\\n        smoothStreaming={false}\\n        viewportPriority={false}\\n        codeBlockStream={streaming}\\n        codeBlockProps={codeBlockProps}\\n      />\\n    </div>\\n  )\\n})\\n\\nfunction firstLine(text: string): string {\\n  const newline = text.indexOf('\\\\n')\\n  return newline === -1 ? text : text.slice(0, newline)\\n}\\n\\nfunction latestLine(text: string): string {\\n  const visible = text.trimEnd()\\n  const newline = visible.lastIndexOf('\\\\n')\\n  return newline === -1 ? visible : visible.slice(newline + 1)\\n}\\n\\nfunction ReasoningRow({ text, running, t }: {\\n  text: string\\n  running: boolean\\n  t: ChatViewSlotProps['t']\\n}) {\\n  const [expanded, setExpanded] = useState(false)\\n  const summaryRef = useRef<HTMLSpanElement>(null)\\n  const summary = running ? latestLine(text) : firstLine(text)\\n  useEffect(() => {\\n    const element = summaryRef.current\\n    if (element !== null) element.scrollLeft = running ? element.scrollWidth - element.clientWidth : 0\\n  }, [running, summary])\\n  return (\\n    <div className=\\\"dsh-better-markdown__reasoning\\\" data-state={running ? 'running' : 'ok'}>\\n      {running && <span className=\\\"dsh-better-markdown__visually-hidden\\\">{t('row.running')}</span>}\\n      <DisclosureRow\\n        rowClassName=\\\"dsh-better-markdown__reasoning-row\\\"\\n        leadingClassName=\\\"dsh-better-markdown__reasoning-leading\\\"\\n        titleClassName=\\\"dsh-better-markdown__reasoning-title\\\"\\n        chevronClassName=\\\"dsh-better-markdown__reasoning-chevron\\\"\\n        icon={<IconThinkOutline14 size={14} />}\\n        title=\\\"Think\\\"\\n        open={expanded}\\n        expandable\\n        expandOnRowClick\\n        onToggle={() => { setExpanded(value => !value) }}\\n        collapsedContent={(\\n          <>\\n            <span className=\\\"dsh-better-markdown__reasoning-separator\\\" aria-hidden />\\n            <span ref={summaryRef} className=\\\"dsh-better-markdown__reasoning-summary\\\">{summary}</span>\\n          </>\\n        )}\\n      >\\n        <div className=\\\"dsh-better-markdown__reasoning-body\\\">{text}</div>\\n      </DisclosureRow>\\n    </div>\\n  )\\n}\\n\\ntype AssistantBlock = AssistantChatData['blocks'][number]\\n\\nfunction BetterAssistantMarkdown({ blocks, streaming, interrupted, loadImage, mentions, t }: {\\n  blocks: readonly AssistantBlock[]\\n  streaming: boolean\\n  interrupted?: boolean | undefined\\n  loadImage?: ImageLoader | undefined\\n  mentions?: MarkdownFileMentions | undefined\\n  t: ChatViewSlotProps['t']\\n}) {\\n  const imageLoader = loadImage ?? (() => Promise.reject(new Error(t('image.serviceUnavailable'))))\\n  const last = blocks.length - 1\\n  const hasVisible = streaming || interrupted === true || blocks.some(block => block.kind !== 'tool-call')\\n  if (!hasVisible) return null\\n  const rendered: ReactNode[] = []\\n  for (let index = 0; index < blocks.length; index += 1) {\\n    const block = blocks[index]\\n    if (block === undefined) continue\\n    switch (block.kind) {\\n      case 'text':\\n        rendered.push(\\n          <MarkstreamMarkdown key={index} text={block.text} streaming={streaming} fileMentions={mentions} />,\\n        )\\n        break\\n      case 'reasoning':\\n        rendered.push(<ReasoningRow key={index} text={block.text} running={streaming && index === last} t={t} />)\\n        break\\n      case 'image': {\\n        const start = index\\n        const group = [block]\\n        while (index + 1 < blocks.length) {\\n          const next = blocks[index + 1]\\n          if (next === undefined || next.kind !== 'image') break\\n          group.push(next)\\n          index += 1\\n        }\\n        rendered.push(\\n          <ImageGallery\\n            key={start}\\n            images={group}\\n            load={imageLoader}\\n            align=\\\"start\\\"\\n            labels={{\\n              image: t('image.label'),\\n              open: t('image.openOriginal'),\\n              openNamed: label => t('image.openOriginalLabel', { label }),\\n              loading: t('image.loading'),\\n              loadFailed: t('image.loadFailed'),\\n              lightbox: {\\n                dialog: t('image.preview'),\\n                close: t('image.closePreview'),\\n              },\\n            }}\\n          />,\\n        )\\n        break\\n      }\\n      case 'tool-call':\\n        break\\n      default:\\n        rendered.push(\\n          <JsonBlock\\n            key={index}\\n            label={t('message.unknownBlock')}\\n            payload={block.block}\\n            truncatedLabel={total => t('json.truncated', { total })}\\n          />,\\n        )\\n    }\\n  }\\n  return (\\n    <div className=\\\"dsh-better-markdown__root\\\" data-streaming={streaming || undefined}>\\n      <div className=\\\"dsh-better-markdown__body\\\">\\n        {rendered}\\n        {interrupted && <span className=\\\"dsh-better-markdown__stopped\\\">{t('message.stopped')}</span>}\\n      </div>\\n    </div>\\n  )\\n}\\n\\n/** Streaming, settled, and interrupted assistant states rendered through Markstream. */\\nexport const BetterAssistantNodeView = memo(function BetterAssistantNodeView({\\n  node, useTurnData, openFile, loadImage, fileMentions, t,\\n}: ChatNodeViewProps<'assistant-step'>) {\\n  const data = node.data\\n  const turn = node.location.kind === 'turn' || node.location.kind === 'step'\\n    ? node.location.turn\\n    : undefined\\n  const tail = useTurnData('turn-tail')\\n  const owner = useMemo<TurnTailOwnerProps | undefined>(() => {\\n    if (turn?.status !== 'closed' || data.finalNode === undefined) return undefined\\n    if (tail?.closing?.finalNode.seq !== data.finalNode.seq) return undefined\\n    return { turn, seq: data.finalNode.seq, openFile }\\n  }, [data.finalNode, openFile, tail, turn])\\n  const mentions = useMemo(\\n    () => owner === undefined ? undefined : fileMentions(owner),\\n    [fileMentions, owner],\\n  )\\n  return (\\n    <BetterAssistantMarkdown\\n      blocks={data.blocks}\\n      streaming={data.status === 'running'}\\n      interrupted={data.status === 'interrupted'}\\n      loadImage={loadImage}\\n      mentions={mentions}\\n      t={t}\\n    />\\n  )\\n})\\n\"\n    },\n    {\n      \"path\": \"src/index.ts\",\n      \"content\": \"/** Host half of the browser-only Markdown renderer plugin. */\\n\\n/** Stable Cordis plugin name. */\\nexport const name = 'dsh-better-markdown'\\n\\n/**\\n * Keep the host row active so the client-module registry discovers this package's `dsh.client` entry.\\n */\\nexport function apply(): void {}\\n\"\n    }\n  ],\n  \"inventory\": {\n    \"schema_version\": 1,\n    \"revision\": \"2241facb67ad88632e256ca6341b831c56b9dd30\",\n    \"component\": \"\",\n    \"coverage\": \"git tracked files at exact commit; component scope only\",\n    \"omitted_non_regular\": [],\n    \"tools\": {\n      \"loc\": {\n        \"name\": \"sloc\",\n        \"version\": \"0.3.2\",\n        \"command\": \"node node_modules/sloc/bin/sloc --format json --details <selected-files-directory>\"\n      },\n      \"parser\": {\n        \"name\": \"typescript\",\n        \"version\": \"5.9.3\"\n      }\n    },\n    \"content_digest\": \"8faac2e32048fb18df0542ad4735c61d20ed68595062fe9e44c758238d13fc8a\",\n    \"groups\": [\n      {\n        \"extension\": \".md\",\n        \"role\": \"source\",\n        \"files\": 2,\n        \"lines\": 412,\n        \"words\": 2636\n      },\n      {\n        \"extension\": \".ts\",\n        \"role\": \"source\",\n        \"files\": 5,\n        \"lines\": 211,\n        \"code\": 186,\n        \"comments\": 11,\n        \"blank\": 14\n      },\n      {\n        \"extension\": \".tsx\",\n        \"role\": \"source\",\n        \"files\": 1,\n        \"lines\": 334,\n        \"code\": 301,\n        \"comments\": 17,\n        \"blank\": 19\n      },\n      {\n        \"extension\": \".tsx\",\n        \"role\": \"test\",\n        \"files\": 1,\n        \"lines\": 132,\n        \"code\": 122,\n        \"comments\": 3,\n        \"blank\": 9\n      }\n    ],\n    \"excluded\": [\n      {\n        \"path\": \"src/css.d.ts\",\n        \"reason\": \"generated/dependency/vendor/declaration heuristic; review exclusions\"\n      }\n    ],\n    \"skills\": {\n      \"entry_candidates\": [],\n      \"non_example_candidates\": 0,\n      \"status\": \"ownership_and_runtime_registration_require_review\"\n    },\n    \"capabilities\": {\n      \"agents\": [],\n      \"tools\": [],\n      \"commands\": [],\n      \"events\": [],\n      \"timers\": [\n        {\n          \"path\": \"src/client/renderer.tsx\",\n          \"line\": 131,\n          \"api\": \"setTimeout\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        }\n      ],\n      \"ui\": [\n        {\n          \"path\": \"src/client/index.ts\",\n          \"line\": 35,\n          \"api\": \"ctx.slots.register\",\n          \"name\": \"conversation.chat.node\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        }\n      ]\n    },\n    \"capability_summary\": {\n      \"agents\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"tools\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"commands\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"events\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"timers\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 1,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"ui\": {\n        \"literal_names\": [\n          \"conversation.chat.node\"\n        ],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 1,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      }\n    },\n    \"parse_errors\": [],\n    \"limitations\": [\n      \"LOC uses pinned sloc total; comment and source counts can overlap. Files use visible synthetic staging names because sloc ignores dot-prefixed paths; Markdown is staged as HTML for total lines only, and cjs/mts/cts are staged as js/ts because CLI aliases are ineffective.\",\n      \"Markdown words: one Han character or one contiguous non-Han letter/number word; markup and fenced code included.\",\n      \"Generated/vendor exclusions are heuristics; manually identify copied or bundled third-party code.\",\n      \"Agent counts are preset-definition candidates, not AGENTS.md, prompt roles, spawned instances or runtime availability.\",\n      \"Zero static candidates means not detected, not confirmed absent. YAML/JSON preset composition, aliases, dynamic factories and external providers need manual review.\"\n    ]\n  }\n}\n",
+            "sha256": "4c4313fa9f31481dbdab04e69dc6619f6932a149a21b0d9fdc6b0558dc2b0c32"
+        }
+    },
+    "unavailable_artifacts": []
+}
