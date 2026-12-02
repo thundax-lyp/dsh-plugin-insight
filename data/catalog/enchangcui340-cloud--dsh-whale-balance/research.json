@@ -1,0 +1,435 @@
+{
+    "schema_version": 4,
+    "id": "b9afa0740c4daccb68f816a06f3af8b9",
+    "identity": "github:1336239744:root",
+    "slug": "enchangcui340-cloud--dsh-whale-balance",
+    "data": {
+        "catalog.plugins": {
+            "id": "github:1336239744:root",
+            "repository_id": 1336239744,
+            "component_id": "root",
+            "repository": "enchangcui340-cloud/dsh-whale-balance",
+            "path": "",
+            "aliases": [],
+            "name": "DSH Whale Balance",
+            "entry_type": "plugin",
+            "technical_category": "tools-integration",
+            "business_category": "personal-productivity",
+            "tags": [],
+            "availability": "unknown",
+            "research_depth": "source",
+            "fingerprints": {
+                "directory": "fdf582e61eb627cb0a41c4120fc11b6a7e4e937296ac9553da5c28fe2053b0b4",
+                "code": "f903fb849e2bc2b8ca32578d93798f1b5daaa5b1",
+                "maintenance": "4adaf74e62cc6a5abbb187542e55c26ff73c25d0e3c3241a3e001188a54553fe"
+            },
+            "sources": [
+                {
+                    "id": "2026-12-02-03-github-1336239744-root-directory-0",
+                    "url": "https://github.com/0xsline/awesome-deepseek-harness",
+                    "revision": "e080d529318c1131c7e17e6a85ce7b5e108e8c5d",
+                    "retrieved_at": "2026-12-02T04:45:10.213Z",
+                    "membership": "present"
+                }
+            ],
+            "evidence": [
+                {
+                    "id": "2026-12-02-03-github-1336239744-root-author",
+                    "kind": "author_claim",
+                    "url": "https://github.com/enchangcui340-cloud/dsh-whale-balance/blob/f903fb849e2bc2b8ca32578d93798f1b5daaa5b1/README.md",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/enchangcui340-cloud/dsh-whale-balance",
+                            "commit": "f903fb849e2bc2b8ca32578d93798f1b5daaa5b1",
+                            "path": "README.md",
+                            "content_sha256": "51704f7c3b694c529f0dca2084fa9fb536cd5cd97b07ee854cb428e3f10ea86d"
+                        }
+                    ],
+                    "revision": "f903fb849e2bc2b8ca32578d93798f1b5daaa5b1",
+                    "captured_at": "2026-12-02T04:45:10.213Z",
+                    "summary": "在 DSH 界面查询 Whale 渠道余额及错误状态。",
+                    "artifact": "data/runs/2026-12-02-03/enchangcui340-cloud--dsh-whale-balance/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "功能摘要根据作者固定版本材料归纳，不是逐字引文或独立效果验证。"
+                    ]
+                },
+                {
+                    "id": "2026-12-02-03-github-1336239744-root-source",
+                    "kind": "source_inspection",
+                    "url": "https://github.com/enchangcui340-cloud/dsh-whale-balance/blob/f903fb849e2bc2b8ca32578d93798f1b5daaa5b1/README.md",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/enchangcui340-cloud/dsh-whale-balance",
+                            "commit": "f903fb849e2bc2b8ca32578d93798f1b5daaa5b1",
+                            "path": "README.md",
+                            "content_sha256": "51704f7c3b694c529f0dca2084fa9fb536cd5cd97b07ee854cb428e3f10ea86d"
+                        },
+                        {
+                            "repository_url": "https://github.com/enchangcui340-cloud/dsh-whale-balance",
+                            "commit": "f903fb849e2bc2b8ca32578d93798f1b5daaa5b1",
+                            "path": "lib/client.js",
+                            "content_sha256": "9b302da6fd54e0a96c12ab15e333ee2965164887d6298c31390ddda0762d481e"
+                        },
+                        {
+                            "repository_url": "https://github.com/enchangcui340-cloud/dsh-whale-balance",
+                            "commit": "f903fb849e2bc2b8ca32578d93798f1b5daaa5b1",
+                            "path": "lib/index.js",
+                            "content_sha256": "e385bb17030616996e525b401b32dccb92bb45aaf4cb7d7de398b3397059f3ca"
+                        }
+                    ],
+                    "revision": "f903fb849e2bc2b8ca32578d93798f1b5daaa5b1",
+                    "captured_at": "2026-12-02T04:45:10.213Z",
+                    "summary": "核查 README.md、lib/client.js、lib/index.js；宿主查询使用 CLI，客户端轮询并渲染角标。",
+                    "artifact": "data/runs/2026-12-02-03/enchangcui340-cloud--dsh-whale-balance/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "固定根包，限个人余额显示。",
+                        "只执行本工程的统计和结构验证；没有执行目标插件、测试、安装或真实宿主验收。",
+                        "GitHub/npm 活跃度只作采集背景，未核实独立用户采用或同条件收益对照。"
+                    ]
+                }
+            ],
+            "findings": [
+                {
+                    "id": "scenario",
+                    "topic": "positioning",
+                    "basis": "interpretation",
+                    "text": "使用 Whale 模型的操作者反复检查是否仍有额度。",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1336239744-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1336239744:root",
+                            "area": "code",
+                            "fingerprint": "f903fb849e2bc2b8ca32578d93798f1b5daaa5b1"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:45:10.213Z",
+                    "status": "current"
+                },
+                {
+                    "id": "mechanism",
+                    "topic": "mechanism",
+                    "basis": "supported",
+                    "text": "宿主查询使用 CLI，客户端轮询并渲染角标。",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1336239744-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1336239744:root",
+                            "area": "code",
+                            "fingerprint": "f903fb849e2bc2b8ca32578d93798f1b5daaa5b1"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:45:10.213Z",
+                    "status": "current"
+                },
+                {
+                    "id": "scope",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "固定根包，限个人余额显示。",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1336239744-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1336239744:root",
+                            "area": "code",
+                            "fingerprint": "f903fb849e2bc2b8ca32578d93798f1b5daaa5b1"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:45:10.213Z",
+                    "status": "current"
+                },
+                {
+                    "id": "distribution",
+                    "topic": "engineering",
+                    "basis": "supported",
+                    "text": "README 记录手动挂载默认 profile 的方式。",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1336239744-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1336239744:root",
+                            "area": "code",
+                            "fingerprint": "f903fb849e2bc2b8ca32578d93798f1b5daaa5b1"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:45:10.213Z",
+                    "status": "current"
+                },
+                {
+                    "id": "dependencies",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": " | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 | \n | --- | --- | --- | --- | \n | 兼容 DSH profile | 必需 | 渲染并调用宿主 | 回控制台 | \n | Whale CLI 与账户 | 必需 | 请求余额 | 缺失时呈现错误 | ",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1336239744-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1336239744:root",
+                            "area": "code",
+                            "fingerprint": "f903fb849e2bc2b8ca32578d93798f1b5daaa5b1"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:45:10.213Z",
+                    "status": "current"
+                },
+                {
+                    "id": "cost",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": " | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 | \n | --- | --- | --- | --- | \n | 首次 | 需 CLI、宿主和授权账户 | 现场配置 | 时间未知 | \n | 持续 | 周期查询 | 检查网络与数据暴露 | 调用成本未知 | \n | 退出 | 停用挂载 | 确认界面消失并检查在途 | 回控制台 | ",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1336239744-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1336239744:root",
+                            "area": "code",
+                            "fingerprint": "f903fb849e2bc2b8ca32578d93798f1b5daaa5b1"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:45:10.213Z",
+                    "status": "current"
+                },
+                {
+                    "id": "adoption",
+                    "topic": "adoption",
+                    "basis": "interpretation",
+                    "text": "先观察，控制台为独立对照，见 [Q04](#research-q04)。",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1336239744-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1336239744:root",
+                            "area": "code",
+                            "fingerprint": "f903fb849e2bc2b8ca32578d93798f1b5daaa5b1"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:45:10.213Z",
+                    "status": "current"
+                },
+                {
+                    "id": "value",
+                    "topic": "business_value",
+                    "basis": "interpretation",
+                    "text": " | 效果项 | 当前证据支持 | 尚不能确定 | \n | --- | --- | --- | \n | 角标 | 余额随界面可见 | 结果新鲜度和准确率未知 | ",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1336239744-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1336239744:root",
+                            "area": "code",
+                            "fingerprint": "f903fb849e2bc2b8ca32578d93798f1b5daaa5b1"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:45:10.213Z",
+                    "status": "current"
+                },
+                {
+                    "id": "engineering",
+                    "topic": "engineering",
+                    "basis": "interpretation",
+                    "text": "确认专用账号、宿主访问控制与界面可见范围。",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1336239744-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1336239744:root",
+                            "area": "code",
+                            "fingerprint": "f903fb849e2bc2b8ca32578d93798f1b5daaa5b1"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:45:10.213Z",
+                    "status": "current"
+                },
+                {
+                    "id": "contribution",
+                    "topic": "mechanism",
+                    "basis": "interpretation",
+                    "text": "将一个渠道余额带进工作界面，省掉切换页面，见 [Q01](#research-q01)。",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1336239744-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1336239744:root",
+                            "area": "code",
+                            "fingerprint": "f903fb849e2bc2b8ca32578d93798f1b5daaa5b1"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:45:10.213Z",
+                    "status": "current"
+                },
+                {
+                    "id": "critical_question",
+                    "topic": "limitations",
+                    "basis": "design_limit",
+                    "text": "只展示第一条余额，负载与鉴权继承现场宿主，见 [Q02](#research-q02)、[Q03](#research-q03)。",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1336239744-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1336239744:root",
+                            "area": "code",
+                            "fingerprint": "f903fb849e2bc2b8ca32578d93798f1b5daaa5b1"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:45:10.213Z",
+                    "status": "current"
+                },
+                {
+                    "id": "innovation_hypothesis",
+                    "topic": "engineering",
+                    "basis": "unverified",
+                    "text": "观察与控制台读数的一致性及过期提示，见 [Q04](#research-q04)。",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1336239744-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1336239744:root",
+                            "area": "code",
+                            "fingerprint": "f903fb849e2bc2b8ca32578d93798f1b5daaa5b1"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:45:10.213Z",
+                    "status": "current"
+                }
+            ],
+            "last_checked_at": "2026-12-02T04:45:10.213Z",
+            "innovation_scores": {
+                "rubric": "innovation-v1",
+                "revision": "f903fb849e2bc2b8ca32578d93798f1b5daaa5b1",
+                "reviewed_at": "2026-12-02T04:45:10.213Z",
+                "status": "current",
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1336239744:root",
+                        "area": "code",
+                        "fingerprint": "f903fb849e2bc2b8ca32578d93798f1b5daaa5b1"
+                    }
+                ],
+                "technical": {
+                    "criteria": {
+                        "novelty": 9,
+                        "mechanism": 8,
+                        "transferability": 10,
+                        "simplification": 8
+                    },
+                    "rationale": "使用已有 CLI，主要增量是主机与界面桥接，见 [Q01](#research-q01)、[Q02](#research-q02)。",
+                    "basis": "interpretation",
+                    "score": 35,
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1336239744-root-source"
+                    ]
+                },
+                "business": {
+                    "criteria": {
+                        "workflow": 9,
+                        "delivery": 8,
+                        "reach": 5,
+                        "economics": 8
+                    },
+                    "rationale": "一个渠道和一个读数，降低页面切换，见 [Q04](#research-q04)。",
+                    "basis": "interpretation",
+                    "score": 30,
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1336239744-root-source"
+                    ]
+                }
+            },
+            "recommendation": {
+                "rubric": "adoption-v1",
+                "decision": "observe",
+                "reason": "常用 Whale 的 DSH 用户可观察界面角标是否足够支持日常额度初看。与手工切至控制台相比，加载后会周期更新一个控制台余额摘要。若币种、数据新鲜度或宿主访问控制未验证，沿用授权控制台。",
+                "criteria": {
+                    "scenario": {
+                        "score": 15,
+                        "rationale": "[Q01](#research-q01) lib/client.js:106–128 和 :215–223 给 8 以上的可执行周期任务；实际需求未到 23。"
+                    },
+                    "advantage": {
+                        "score": 13,
+                        "rationale": "[Q02](#research-q02) lib/index.js:94–116 给 6 以上的首条取值与状态；未对照实际账户，低于 19。"
+                    },
+                    "evidence": {
+                        "score": 13,
+                        "rationale": "[Q01](#research-q01) lib/client.js:106–128 和 [Q03](#research-q03) lib/index.js:164–177 覆盖固定两端，超过 6；未部署，低于 19。"
+                    },
+                    "cost": {
+                        "score": 5,
+                        "rationale": "[Q04](#research-q04) README.md:11–32 给手工挂载和人工替代，超过 0；宿主条件未确认，低于 10。"
+                    }
+                },
+                "score": 46,
+                "revision": "f903fb849e2bc2b8ca32578d93798f1b5daaa5b1",
+                "reviewed_at": "2026-12-02T04:45:10.213Z",
+                "status": "current",
+                "evaluator": "ai",
+                "evidence_ids": [
+                    "2026-12-02-03-github-1336239744-root-source"
+                ],
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1336239744:root",
+                        "area": "code",
+                        "fingerprint": "f903fb849e2bc2b8ca32578d93798f1b5daaa5b1"
+                    }
+                ]
+            }
+        },
+        "publication.records": {
+            "id": "github:1336239744:root",
+            "repository": "enchangcui340-cloud/dsh-whale-balance",
+            "path": "",
+            "revision": "f903fb849e2bc2b8ca32578d93798f1b5daaa5b1",
+            "fingerprints": {
+                "directory": "fdf582e61eb627cb0a41c4120fc11b6a7e4e937296ac9553da5c28fe2053b0b4",
+                "code": "f903fb849e2bc2b8ca32578d93798f1b5daaa5b1",
+                "maintenance": "4adaf74e62cc6a5abbb187542e55c26ff73c25d0e3c3241a3e001188a54553fe"
+            },
+            "source_urls": [
+                "https://github.com/0xsline/awesome-deepseek-harness"
+            ],
+            "status": "complete",
+            "checked_at": "2026-12-02T04:13:22Z",
+            "analysis_sha256": "ca9831a496567fe6b07f063743303e65c37aefaab578a48a8211bc6655fa69fd"
+        },
+        "publication.metadata": "data/catalog/enchangcui340-cloud--dsh-whale-balance/meta.json",
+        "publication.summaries": {
+            "text": "在 DSH 界面查询 Whale 渠道余额及错误状态。",
+            "revision": "f903fb849e2bc2b8ca32578d93798f1b5daaa5b1",
+            "source_url": "https://github.com/enchangcui340-cloud/dsh-whale-balance/blob/f903fb849e2bc2b8ca32578d93798f1b5daaa5b1/README.md"
+        },
+        "publication.capabilities": {
+            "revision": "f903fb849e2bc2b8ca32578d93798f1b5daaa5b1",
+            "items": {
+                "界面": "余额角标。",
+                "Host 路由": "返回渠道查询结果。"
+            },
+            "table": " | 能力 | 主要用途 | 使用条件与边界 | \n | --- | --- | --- | \n | 查询 | 向 CLI 取余额 | 只显示首条 | \n | 角标 | 定期显示状态 | 独立管理账号授权 | "
+        },
+        "publication.advice": {
+            "revision": "f903fb849e2bc2b8ca32578d93798f1b5daaa5b1",
+            "text": "先观察，控制台为独立对照，见 [Q04](#research-q04)。"
+        },
+        "registry": "data/plugins/enchangcui340-cloud--dsh-whale-balance",
+        "reports": "# DSH Whale Balance\n\n> 在 DSH 界面查询 Whale 渠道余额及错误状态。\n\n## 研究范围\n\n- **仓库**：[enchangcui340-cloud/dsh-whale-balance](https://github.com/enchangcui340-cloud/dsh-whale-balance)\n- **版本号**：1.0.0（[固定提交 f903fb849e2bc2b8ca32578d93798f1b5daaa5b1](https://github.com/enchangcui340-cloud/dsh-whale-balance/tree/f903fb849e2bc2b8ca32578d93798f1b5daaa5b1)）\n- **版本日期**：2026-08-17（固定提交日期，北京时间；不是包发布日期）\n\n## 结论状态\n\n已核对固定根包、路由、轮询和首条投影。\n\n## 洞察短评\n\n- **用途**：使用 Whale 模型的操作者反复检查是否仍有额度。\n- **亮点**：将一个渠道余额带进工作界面，省掉切换页面，见 [Q01](#research-q01)。\n- **思考**：只展示第一条余额，负载与鉴权继承现场宿主，见 [Q02](#research-q02)、[Q03](#research-q03)。\n- **建议**：观察与控制台读数的一致性及过期提示，见 [Q04](#research-q04)。\n\n采用建议：先观察，控制台为独立对照，见 [Q04](#research-q04)。\n\n## 核心贡献\n\n将一个渠道余额带进工作界面，省掉切换页面，见 [Q01](#research-q01)。\n\n## 关键质疑\n\n只展示第一条余额，负载与鉴权继承现场宿主，见 [Q02](#research-q02)、[Q03](#research-q03)。\n\n<a id=\"innovation\"></a>\n\n## 重点创新推演与最小验证\n\n观察与控制台读数的一致性及过期提示，见 [Q04](#research-q04)。\n\n用获准测试账户对照控制台余额、币种、错误、刷新间隔和退出行为。\n\n## 场景与替代办法\n\n使用 Whale 模型的操作者反复检查是否仍有额度。\n\n手工打开授权平台控制台核对。\n\n## 依赖与流程\n\n | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 | \n | --- | --- | --- | --- | \n | 兼容 DSH profile | 必需 | 渲染并调用宿主 | 回控制台 | \n | Whale CLI 与账户 | 必需 | 请求余额 | 缺失时呈现错误 | \n\n | 步骤 | 执行者与动作 | 成功判据或失败处理 | \n | --- | --- | --- | \n | 准备 | 核对包、兼容性及账户归属 | 限定个人配置 | \n | 对照 | 核对同币种首条余额 | 可解释差异 | \n | 退出 | 移除挂载后核对角标 | 保留控制台路径 | \n\n## 成本与效果\n\n | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 | \n | --- | --- | --- | --- | \n | 首次 | 需 CLI、宿主和授权账户 | 现场配置 | 时间未知 | \n | 持续 | 周期查询 | 检查网络与数据暴露 | 调用成本未知 | \n | 退出 | 停用挂载 | 确认界面消失并检查在途 | 回控制台 | \n\n | 效果项 | 当前证据支持 | 尚不能确定 | \n | --- | --- | --- | \n | 角标 | 余额随界面可见 | 结果新鲜度和准确率未知 | \n\n## 研究问题与完整回答\n\n**插件研究总目标**：单用户能否在工作中看到可核对的 Whale 余额？\n\n<a id=\"research-q01\"></a>\n\n### Q01 · 什么任务走真实界面路径？\n\n**研究主题**：场景与需求、贡献与相对优势\n\n#### 完整回答\n\n固定客户端在加载时发起一次请求，并每 60 秒再请求；组件销毁清理定时器。角标显示在 shell.overlay，重复查询节省切页。清理定时器并不证明已发出的请求已终止。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[lib/client.js:106-128](https://github.com/enchangcui340-cloud/dsh-whale-balance/blob/f903fb849e2bc2b8ca32578d93798f1b5daaa5b1/lib/client.js#L106-L128)\n\n定时、状态及清理。\n\n<details>\n<summary>查看原文（23行）</summary>\n\n```text\n    function WhaleWidget() {\n      const [state, setState] = React.useState({ loading: true, balance: null, currency: \"CNY\", failed: false, imgError: false });\n      const [pos, setPos] = React.useState(null);\n      const [drag, setDrag] = React.useState(null);\n\n      const load = () => {\n        setState((prev) => ({ ...prev, loading: true }));\n        fetch(\"/dsh-whale/balance\")\n          .then((r) => r.json())\n          .then((res) => {\n            if (res !== null && typeof res === \"object\" && res.ok === true) {\n              setState((prev) => ({ loading: false, balance: String(res.balance), currency: res.currency || \"CNY\", failed: false, imgError: prev.imgError }));\n            } else {\n              setState((prev) => ({ ...prev, loading: false, failed: true }));\n            }\n          })\n          .catch(() => setState((prev) => ({ ...prev, loading: false, failed: true })));\n      };\n\n      React.useEffect(() => {\n        load();\n        const id = setInterval(load, 60000);\n        return () => clearInterval(id);\n```\n\n</details>\n\n**依据 2 · 源码核查**：[lib/client.js:215-223](https://github.com/enchangcui340-cloud/dsh-whale-balance/blob/f903fb849e2bc2b8ca32578d93798f1b5daaa5b1/lib/client.js#L215-L223)\n\n界面投影。\n\n```text\n    const inject = [\"slots\"];\n    function apply(ctx) {\n      ctx.slots.inject(\"shell.overlay\", () => ctx.slots.register(\n        { name: \"shell.overlay\", id: \"whale-balance\", order: 100 },\n        () => React.createElement(WhaleWidget),\n      ));\n    }\n    exports.inject = inject;\n    exports.apply = apply;\n```\n\n#### 缺口\n\n- 刷新负载未测\n  **影响**：控制台仍可用\n  **进一步探讨**：核对挂载和退出\n\n<a id=\"research-q02\"></a>\n\n### Q02 · 显示值覆盖哪些账户余额？\n\n**研究主题**：功能与机制、缺陷与关键质疑\n\n#### 完整回答\n\n宿主查询由已有 CLI 完成，代码解析结果只选择第一行余额作为显示值；不存在币种汇总的证据。CLI 找不到或结果异常时进入有区别的错误返回。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[lib/index.js:42-61](https://github.com/enchangcui340-cloud/dsh-whale-balance/blob/f903fb849e2bc2b8ca32578d93798f1b5daaa5b1/lib/index.js#L42-L61)\n\n本地程序和条件检查。\n\n<details>\n<summary>查看原文（20行）</summary>\n\n```text\nasync function fetchBalance(ctx) {\n  const credentials = ctx.get(\"credentials\");\n  if (credentials === undefined) {\n    return { ok: false, error: \"credentials service unavailable\" };\n  }\n  const resolved = await credentials.resolve(\"DEEPSEEK_API_KEY\");\n  if (resolved === undefined || !resolved.value) {\n    return { ok: false, error: \"DEEPSEEK_API_KEY not configured\" };\n  }\n\n  const subprocess = ctx.get(\"subprocess\");\n  if (subprocess === undefined) {\n    return { ok: false, error: \"subprocess service unavailable\" };\n  }\n\n  let curl = \"curl\";\n  try {\n    const found = await subprocess.resolveExecutable(\"curl\");\n    if (typeof found === \"string\" && found.length > 0) curl = found;\n  } catch (e) {\n```\n\n</details>\n\n**依据 2 · 源码核查**：[lib/index.js:94-116](https://github.com/enchangcui340-cloud/dsh-whale-balance/blob/f903fb849e2bc2b8ca32578d93798f1b5daaa5b1/lib/index.js#L94-L116)\n\n首条取值和错误。\n\n<details>\n<summary>查看原文（23行）</summary>\n\n```text\n  const out = handle.collected && handle.collected.stdout ? handle.collected.stdout.readFrom(0).text : \"\";\n  if (outcome.exitCode !== 0) {\n    return { ok: false, error: \"curl exited \" + String(outcome.exitCode), detail: out.slice(0, 300) };\n  }\n  let parsed;\n  try {\n    parsed = JSON.parse(out);\n  } catch (e) {\n    return { ok: false, error: \"unexpected response\", detail: out.slice(0, 300) };\n  }\n  const infos = Array.isArray(parsed.balance_infos) ? parsed.balance_infos : [];\n  const first = infos[0];\n  if (first === undefined || typeof first.total_balance !== \"string\") {\n    const apiError = parsed && parsed.error;\n    const msg = apiError && (apiError.message || apiError.msg);\n    return { ok: false, error: msg ? String(msg) : \"no balance info\" };\n  }\n  return {\n    ok: true,\n    balance: first.total_balance,\n    currency: typeof first.currency === \"string\" && first.currency.length > 0 ? first.currency : \"CNY\",\n    isAvailable: parsed.is_available !== false,\n  };\n```\n\n</details>\n\n#### 缺口\n\n- 真实 CLI 结果未知\n  **影响**：必须核对账户币种\n  **进一步探讨**：对照授权控制台\n\n<a id=\"research-q03\"></a>\n\n### Q03 · 宿主授权和可见范围哪里确定？\n\n**研究主题**：依赖、兼容与流程、工程质量与复用\n\n#### 完整回答\n\n宿主注册余额读路由并向客户端返回结果。此处未证实独立身份校验，DSH 诊断记录及本机访问控制仍需核对。服务需要本机 CLI 以及获得授权的账户配置；报告仅保留机制。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[lib/index.js:42-61](https://github.com/enchangcui340-cloud/dsh-whale-balance/blob/f903fb849e2bc2b8ca32578d93798f1b5daaa5b1/lib/index.js#L42-L61)\n\n程序存在性及配置分支。\n\n<details>\n<summary>查看原文（20行）</summary>\n\n```text\nasync function fetchBalance(ctx) {\n  const credentials = ctx.get(\"credentials\");\n  if (credentials === undefined) {\n    return { ok: false, error: \"credentials service unavailable\" };\n  }\n  const resolved = await credentials.resolve(\"DEEPSEEK_API_KEY\");\n  if (resolved === undefined || !resolved.value) {\n    return { ok: false, error: \"DEEPSEEK_API_KEY not configured\" };\n  }\n\n  const subprocess = ctx.get(\"subprocess\");\n  if (subprocess === undefined) {\n    return { ok: false, error: \"subprocess service unavailable\" };\n  }\n\n  let curl = \"curl\";\n  try {\n    const found = await subprocess.resolveExecutable(\"curl\");\n    if (typeof found === \"string\" && found.length > 0) curl = found;\n  } catch (e) {\n```\n\n</details>\n\n**依据 2 · 源码核查**：[lib/index.js:164-177](https://github.com/enchangcui340-cloud/dsh-whale-balance/blob/f903fb849e2bc2b8ca32578d93798f1b5daaa5b1/lib/index.js#L164-L177)\n\n路由注册及挂载生命周期。\n\n<details>\n<summary>查看原文（14行）</summary>\n\n```text\n  ctx.effect(() => ctx.webServer.register({\n    kind: \"exact\",\n    path: \"/dsh-whale/balance\",\n    handler: async (req, res) => {\n      let result;\n      try {\n        result = await fetchBalance(ctx);\n      } catch (e) {\n        result = { ok: false, error: String(e && e.message ? e.message : e) };\n      }\n      res.writeHead(200, { \"Content-Type\": \"application/json; charset=utf-8\", \"Cache-Control\": \"no-store\" });\n      res.end(JSON.stringify(result));\n    },\n  }), \"whale-balance: balance route\");\n```\n\n</details>\n\n#### 缺口\n\n- 不明宿主策略与记录\n  **影响**：限有权限的个人配置\n  **进一步探讨**：人工比较账户和界面可见范围\n\n<a id=\"research-q04\"></a>\n\n### Q04 · 怎样判断比人工查看多做了有效工作？\n\n**研究主题**：效果与总成本、采用判断、新假设与验证\n\n#### 完整回答\n\n授权账户用角标和控制台同时核对首条余额及同币种，记录错误后是否可人工回退、定时停止后是否残留活动。依赖及重复请求成本未知，观察后再采用。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[README.md:11-32](https://github.com/enchangcui340-cloud/dsh-whale-balance/blob/f903fb849e2bc2b8ca32578d93798f1b5daaa5b1/README.md#L11-L32)\n\n手动挂载依赖。\n\n<details>\n<summary>查看原文（22行）</summary>\n\n````text\n想换成自己的图片？在 profile 的 `cordis.patch.yml` 里加 `imagePath` 配置：\n\n```yaml\n- insert:\n    - id: whale-balance\n      name: 'dsh-whale-balance'\n      config:\n        imagePath: 'C:\\你的图片.png'   # 图片的绝对路径；不填/填错都自动用内置鲸鱼图\n```\n\n## 安装（三步）\n\n1. 把 `dsh-whale-balance` 文件夹放进 `~/.dsh/profiles/web/node_modules/`；\n2. 在 `~/.dsh/profiles/web/package.json` 的 `dependencies` 里加：\n\n   ```json\n   \"dsh-whale-balance\": \"file:./node_modules/dsh-whale-balance\"\n   ```\n\n3. 在 `~/.dsh/profiles/web/cordis.patch.yml` 里加上面的 insert 段——**这步是加载插件，必做**；只有里面的 `imagePath` 一行可选（不填就用内置鲸鱼图）。\n\n重启 `dsh web`，完成。\n````\n\n</details>\n\n**依据 2 · 源码核查**：[lib/client.js:106-128](https://github.com/enchangcui340-cloud/dsh-whale-balance/blob/f903fb849e2bc2b8ca32578d93798f1b5daaa5b1/lib/client.js#L106-L128)\n\n既有周期及清理。\n\n<details>\n<summary>查看原文（23行）</summary>\n\n```text\n    function WhaleWidget() {\n      const [state, setState] = React.useState({ loading: true, balance: null, currency: \"CNY\", failed: false, imgError: false });\n      const [pos, setPos] = React.useState(null);\n      const [drag, setDrag] = React.useState(null);\n\n      const load = () => {\n        setState((prev) => ({ ...prev, loading: true }));\n        fetch(\"/dsh-whale/balance\")\n          .then((r) => r.json())\n          .then((res) => {\n            if (res !== null && typeof res === \"object\" && res.ok === true) {\n              setState((prev) => ({ loading: false, balance: String(res.balance), currency: res.currency || \"CNY\", failed: false, imgError: prev.imgError }));\n            } else {\n              setState((prev) => ({ ...prev, loading: false, failed: true }));\n            }\n          })\n          .catch(() => setState((prev) => ({ ...prev, loading: false, failed: true })));\n      };\n\n      React.useEffect(() => {\n        load();\n        const id = setInterval(load, 60000);\n        return () => clearInterval(id);\n```\n\n</details>\n\n**依据 3 · 源码核查**：[lib/index.js:94-116](https://github.com/enchangcui340-cloud/dsh-whale-balance/blob/f903fb849e2bc2b8ca32578d93798f1b5daaa5b1/lib/index.js#L94-L116)\n\n读数语义。\n\n<details>\n<summary>查看原文（23行）</summary>\n\n```text\n  const out = handle.collected && handle.collected.stdout ? handle.collected.stdout.readFrom(0).text : \"\";\n  if (outcome.exitCode !== 0) {\n    return { ok: false, error: \"curl exited \" + String(outcome.exitCode), detail: out.slice(0, 300) };\n  }\n  let parsed;\n  try {\n    parsed = JSON.parse(out);\n  } catch (e) {\n    return { ok: false, error: \"unexpected response\", detail: out.slice(0, 300) };\n  }\n  const infos = Array.isArray(parsed.balance_infos) ? parsed.balance_infos : [];\n  const first = infos[0];\n  if (first === undefined || typeof first.total_balance !== \"string\") {\n    const apiError = parsed && parsed.error;\n    const msg = apiError && (apiError.message || apiError.msg);\n    return { ok: false, error: msg ? String(msg) : \"no balance info\" };\n  }\n  return {\n    ok: true,\n    balance: first.total_balance,\n    currency: typeof first.currency === \"string\" && first.currency.length > 0 ? first.currency : \"CNY\",\n    isAvailable: parsed.is_available !== false,\n  };\n```\n\n</details>\n\n#### 缺口\n\n- 无真实运行证据\n  **影响**：观察\n  **进一步探讨**：同时核对余额和退出\n\n## 工程统计\n\n统计范围：git tracked files at exact commit; component scope only；组件：根；内容摘要：39fedcaf0ba13c942441b3b15c6b66b921b6c81f2449263201fdb57fb593d149。sloc 0.3.2，TypeScript 5.9.3。\n\n仅统计 Markdown 和指定的 JavaScript／TypeScript 扩展名；Python 等其他语言不纳入，表格不代表全语言代码规模。\n\n| 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |\n|---|---|---:|---:|---:|---:|---:|\n| .js | source | 2 | 406 | 362 | 26 | — |\n| .md | source | 1 | 61 | — | — | 396 |\n| .mjs | source | 1 | 47 | 36 | 7 | — |\n\n排除 0 项，解析错误 0 项；默认排除规则是启发式，源文件与打包产物可能重复，不能从行数推算原创量或工时。Markdown 字数与代码行分别计量，未知不填0。\n\n## 能力清单\n\n | 能力 | 主要用途 | 使用条件与边界 | \n | --- | --- | --- | \n | 查询 | 向 CLI 取余额 | 只显示首条 | \n | 角标 | 定期显示状态 | 独立管理账号授权 | \n\n## 工程亮点\n\n确认专用账号、宿主访问控制与界面可见范围。\n\n## 验证与边界\n\n- 已检查：作者 README、包清单、源码路径 README.md、lib/client.js、lib/index.js 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。\n- 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。\n- 边界：固定根包，限个人余额显示。\n- 下一步：用获准测试账户对照控制台余额、币种、错误、刷新间隔和退出行为。\n"
+    },
+    "artifacts": {
+        "data/runs/2026-12-02-03/enchangcui340-cloud--dsh-whale-balance/REVIEWED-SOURCE.json": {
+            "content": "{\n  \"repository\": \"enchangcui340-cloud/dsh-whale-balance\",\n  \"revision\": \"f903fb849e2bc2b8ca32578d93798f1b5daaa5b1\",\n  \"component\": \"\",\n  \"inspected_paths\": [\n    \"README.md\",\n    \"package.json\",\n    \"lib/client.js\",\n    \"lib/index.js\"\n  ],\n  \"research_questions\": {\n    \"goal\": \"单用户能否在工作中看到可核对的 Whale 余额？\",\n    \"questions\": [\n      {\n        \"id\": \"Q01\",\n        \"topics\": [\n          \"scenario\",\n          \"contribution\"\n        ],\n        \"question\": \"什么任务走真实界面路径？\",\n        \"answer\": \"固定客户端在加载时发起一次请求，并每 60 秒再请求；组件销毁清理定时器。角标显示在 shell.overlay，重复查询节省切页。清理定时器并不证明已发出的请求已终止。\",\n        \"evidence\": [\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"lib/client.js\",\n            \"line_start\": 106,\n            \"line_end\": 128,\n            \"observation\": \"定时、状态及清理。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"lib/client.js\",\n            \"line_start\": 215,\n            \"line_end\": 223,\n            \"observation\": \"界面投影。\"\n          }\n        ],\n        \"status\": \"partial\",\n        \"unknowns\": [\n          {\n            \"issue\": \"刷新负载未测\",\n            \"impact\": \"控制台仍可用\",\n            \"next_step\": \"核对挂载和退出\"\n          }\n        ]\n      },\n      {\n        \"id\": \"Q02\",\n        \"topics\": [\n          \"mechanism\",\n          \"limitations\"\n        ],\n        \"question\": \"显示值覆盖哪些账户余额？\",\n        \"answer\": \"宿主查询由已有 CLI 完成，代码解析结果只选择第一行余额作为显示值；不存在币种汇总的证据。CLI 找不到或结果异常时进入有区别的错误返回。\",\n        \"evidence\": [\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"lib/index.js\",\n            \"line_start\": 42,\n            \"line_end\": 61,\n            \"observation\": \"本地程序和条件检查。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"lib/index.js\",\n            \"line_start\": 94,\n            \"line_end\": 116,\n            \"observation\": \"首条取值和错误。\"\n          }\n        ],\n        \"status\": \"partial\",\n        \"unknowns\": [\n          {\n            \"issue\": \"真实 CLI 结果未知\",\n            \"impact\": \"必须核对账户币种\",\n            \"next_step\": \"对照授权控制台\"\n          }\n        ]\n      },\n      {\n        \"id\": \"Q03\",\n        \"topics\": [\n          \"dependencies\",\n          \"engineering\"\n        ],\n        \"question\": \"宿主授权和可见范围哪里确定？\",\n        \"answer\": \"宿主注册余额读路由并向客户端返回结果。此处未证实独立身份校验，DSH 诊断记录及本机访问控制仍需核对。服务需要本机 CLI 以及获得授权的账户配置；报告仅保留机制。\",\n        \"evidence\": [\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"lib/index.js\",\n            \"line_start\": 42,\n            \"line_end\": 61,\n            \"observation\": \"程序存在性及配置分支。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"lib/index.js\",\n            \"line_start\": 164,\n            \"line_end\": 177,\n            \"observation\": \"路由注册及挂载生命周期。\"\n          }\n        ],\n        \"status\": \"partial\",\n        \"unknowns\": [\n          {\n            \"issue\": \"不明宿主策略与记录\",\n            \"impact\": \"限有权限的个人配置\",\n            \"next_step\": \"人工比较账户和界面可见范围\"\n          }\n        ]\n      },\n      {\n        \"id\": \"Q04\",\n        \"topics\": [\n          \"cost\",\n          \"adoption\",\n          \"hypothesis\"\n        ],\n        \"question\": \"怎样判断比人工查看多做了有效工作？\",\n        \"answer\": \"授权账户用角标和控制台同时核对首条余额及同币种，记录错误后是否可人工回退、定时停止后是否残留活动。依赖及重复请求成本未知，观察后再采用。\",\n        \"evidence\": [\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"README.md\",\n            \"line_start\": 11,\n            \"line_end\": 32,\n            \"observation\": \"手动挂载依赖。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"lib/client.js\",\n            \"line_start\": 106,\n            \"line_end\": 128,\n            \"observation\": \"既有周期及清理。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"lib/index.js\",\n            \"line_start\": 94,\n            \"line_end\": 116,\n            \"observation\": \"读数语义。\"\n          }\n        ],\n        \"status\": \"partial\",\n        \"unknowns\": [\n          {\n            \"issue\": \"无真实运行证据\",\n            \"impact\": \"观察\",\n            \"next_step\": \"同时核对余额和退出\"\n          }\n        ]\n      }\n    ]\n  },\n  \"files\": [\n    {\n      \"path\": \"README.md\",\n      \"content\": \"# dsh-whale-balance\\n\\nDeepSeek Harness 原生插件：页面右下角一只小鲸鱼，气泡里实时显示 DeepSeek 账户余额。装上即用，随 DSH 启动自动加载。\\n\\n## 快速使用\\n\\n1. 按下方「安装」装好后，**重启 `dsh web`**；\\n2. 右下角自动出现小鲸鱼并显示余额——**默认就是内置的鲸鱼图，无需配置图片**；\\n3. 点一下小鲸鱼 = 手动刷新；按住拖动 = 换位置；每 60 秒自动刷新一次。\\n\\n想换成自己的图片？在 profile 的 `cordis.patch.yml` 里加 `imagePath` 配置：\\n\\n```yaml\\n- insert:\\n    - id: whale-balance\\n      name: 'dsh-whale-balance'\\n      config:\\n        imagePath: 'C:\\\\你的图片.png'   # 图片的绝对路径；不填/填错都自动用内置鲸鱼图\\n```\\n\\n## 安装（三步）\\n\\n1. 把 `dsh-whale-balance` 文件夹放进 `~/.dsh/profiles/web/node_modules/`；\\n2. 在 `~/.dsh/profiles/web/package.json` 的 `dependencies` 里加：\\n\\n   ```json\\n   \\\"dsh-whale-balance\\\": \\\"file:./node_modules/dsh-whale-balance\\\"\\n   ```\\n\\n3. 在 `~/.dsh/profiles/web/cordis.patch.yml` 里加上面的 insert 段——**这步是加载插件，必做**；只有里面的 `imagePath` 一行可选（不填就用内置鲸鱼图）。\\n\\n重启 `dsh web`，完成。\\n\\n## 功能\\n\\n- 🐳 余额来自官方 [`GET /user/balance`](https://api-docs.deepseek.com/api/get-user-balance/)，免费、不耗额度\\n- 🖼️ 内置鲸鱼图（`lib/assets/DSniang02.png`），也可用 `imagePath` 指定任意 PNG\\n- 🖱️ 可拖动、点击刷新、每 60 秒自动刷新\\n- 🌗 明暗主题自适应，运行时零 token\\n\\n## 目录结构\\n\\n```\\n.\\n├── package.json        # dsh.client 声明（客户端 bundle 靠它被发现）\\n├── lib\\n│   ├── index.js        # Host 半边：/dsh-whale/whale.png + /dsh-whale/balance\\n│   ├── client.js       # Client 半边：挂件 UI（fetch + setInterval）\\n│   └── assets          # 内置鲸鱼图 DSniang02.png\\n├── README.md\\n└── LICENSE\\n```\\n\\n## 环境要求\\n\\n- `DEEPSEEK_API_KEY`（Settings → Models 页面，或 `~/.dsh/.credentials.yaml`）\\n- `curl`（Windows 10+ / macOS / Linux 均自带）\\n\\n## License\\n\\nMIT\\n\"\n    },\n    {\n      \"path\": \"package.json\",\n      \"content\": \"{\\n  \\\"name\\\": \\\"dsh-whale-balance\\\",\\n  \\\"version\\\": \\\"1.0.0\\\",\\n  \\\"description\\\": \\\"DeepSeek Harness 原生插件：页面右下角的小鲸鱼余额提醒挂件\\\",\\n  \\\"type\\\": \\\"module\\\",\\n  \\\"main\\\": \\\"lib/index.js\\\",\\n  \\\"exports\\\": {\\n    \\\".\\\": {\\n      \\\"default\\\": \\\"./lib/index.js\\\"\\n    },\\n    \\\"./client\\\": {\\n      \\\"default\\\": \\\"./lib/client.js\\\"\\n    },\\n    \\\"./package.json\\\": \\\"./package.json\\\"\\n  },\\n  \\\"dsh\\\": {\\n    \\\"client\\\": {\\n      \\\"platform\\\": \\\"web\\\",\\n      \\\"inject\\\": [\\n        \\\"@deepseek-ai/dsh-client-runtime\\\",\\n        \\\"@deepseek-ai/dsh-client-ui-slots\\\"\\n      ]\\n    }\\n  },\\n  \\\"license\\\": \\\"MIT\\\",\\n  \\\"keywords\\\": [\\n    \\\"deepseek\\\",\\n    \\\"dsh\\\",\\n    \\\"deepseek-harness\\\",\\n    \\\"cordis\\\",\\n    \\\"plugin\\\",\\n    \\\"balance\\\",\\n    \\\"widget\\\",\\n    \\\"whale\\\"\\n  ],\\n  \\\"peerDependencies\\\": {\\n    \\\"@deepseek-ai/cordis\\\": \\\"*\\\",\\n    \\\"@deepseek-ai/dsh-host-webserver\\\": \\\"*\\\",\\n    \\\"@deepseek-ai/dsh-credentials\\\": \\\"*\\\",\\n    \\\"@deepseek-ai/dsh-subprocess\\\": \\\"*\\\",\\n    \\\"@deepseek-ai/dsh-sandbox-policy\\\": \\\"*\\\",\\n    \\\"@deepseek-ai/dsh-fs\\\": \\\"*\\\"\\n  },\\n  \\\"files\\\": [\\n    \\\"lib\\\",\\n    \\\"README.md\\\",\\n    \\\"LICENSE\\\"\\n  ]\\n}\\n\"\n    },\n    {\n      \"path\": \"lib/client.js\",\n      \"content\": \"// Client half of dsh-whale-balance (browser bundle).\\n// Renders the widget into the shell.overlay slot: image + text overlay,\\n// draggable, click-to-refresh, 60s auto-refresh via fetch + setInterval.\\nwindow.__ModuleLoader__.load({\\n  id: \\\"dsh-whale-balance\\\",\\n  factory: (require) => {\\n    var module = { exports: {} };\\n    var exports = module.exports;\\n    Object.defineProperty(exports, Symbol.toStringTag, { value: \\\"Module\\\" });\\n    const React = require(\\\"react\\\");\\n\\n    const CSS = `\\n.hb-widget {\\n  position: fixed;\\n  right: 20px;\\n  bottom: 16px;\\n  z-index: 10000;\\n  pointer-events: auto;\\n  cursor: grab;\\n  touch-action: none;\\n  user-select: none;\\n  -webkit-user-select: none;\\n  --hb-w: 280px;\\n}\\n.hb-widget.hb-dragging { cursor: grabbing; }\\n.hb-widget:focus-visible {\\n  outline: 2px solid var(--dsw-alias-brand-primary, #4d6bfe);\\n  outline-offset: 4px;\\n  border-radius: 12px;\\n}\\n.hb-imgwrap { position: relative; width: var(--hb-w); height: var(--hb-w); }\\n.hb-img {\\n  width: 100%;\\n  height: 100%;\\n  display: block;\\n  pointer-events: none;\\n  filter: drop-shadow(0 6px 18px rgba(20, 24, 60, 0.16));\\n}\\n.hb-text {\\n  position: absolute;\\n  left: 44.35%;\\n  top: calc(23.1% + 10px);\\n  width: 52%;\\n  transform: translate(-50%, -50%);\\n  display: flex;\\n  flex-direction: column;\\n  align-items: center;\\n  gap: calc(var(--hb-w) * 0.018);\\n  text-align: center;\\n  color: #536ba9;\\n  font-family: var(--dsw-font-family, system-ui, -apple-system, 'Segoe UI', sans-serif);\\n}\\n.hb-label {\\n  font-size: calc(var(--hb-w) * 0.0495);\\n  font-weight: 600;\\n  letter-spacing: 0.05em;\\n  white-space: nowrap;\\n  max-width: 100%;\\n  overflow: hidden;\\n  text-overflow: ellipsis;\\n}\\n.hb-value {\\n  font-size: calc(var(--hb-w) * 0.0975);\\n  font-weight: 700;\\n  font-variant-numeric: tabular-nums;\\n  white-space: nowrap;\\n  max-width: 100%;\\n  overflow: hidden;\\n  text-overflow: ellipsis;\\n}\\n.hb-value.hb-error { font-size: calc(var(--hb-w) * 0.045); font-weight: 600; white-space: normal; }\\n.hb-hint {\\n  font-size: calc(var(--hb-w) * 0.036);\\n  opacity: 0.9;\\n  white-space: nowrap;\\n  max-width: 100%;\\n  overflow: hidden;\\n  text-overflow: ellipsis;\\n}\\n.hb-spinner {\\n  display: inline-block;\\n  width: calc(var(--hb-w) * 0.03);\\n  height: calc(var(--hb-w) * 0.03);\\n  margin-right: calc(var(--hb-w) * 0.018);\\n  border: 2px solid #c3cbe8;\\n  border-top-color: #536ba9;\\n  border-radius: 50%;\\n  animation: hb-spin 0.8s linear infinite;\\n  vertical-align: -1px;\\n}\\n@keyframes hb-spin { to { transform: rotate(360deg); } }\\n`;\\n\\n    // Inject the package-owned stylesheet once.\\n    if (typeof document !== \\\"undefined\\\") {\\n      const tagId = \\\"dsh-whale-balance/styles\\\";\\n      if (document.querySelector('style[data-plugin-css=\\\"' + tagId + '\\\"]') === null) {\\n        const tag = document.createElement(\\\"style\\\");\\n        tag.setAttribute(\\\"data-plugin\\\", \\\"dsh-whale-balance\\\");\\n        tag.setAttribute(\\\"data-plugin-css\\\", tagId);\\n        tag.textContent = CSS;\\n        document.head.append(tag);\\n      }\\n    }\\n\\n    function WhaleWidget() {\\n      const [state, setState] = React.useState({ loading: true, balance: null, currency: \\\"CNY\\\", failed: false, imgError: false });\\n      const [pos, setPos] = React.useState(null);\\n      const [drag, setDrag] = React.useState(null);\\n\\n      const load = () => {\\n        setState((prev) => ({ ...prev, loading: true }));\\n        fetch(\\\"/dsh-whale/balance\\\")\\n          .then((r) => r.json())\\n          .then((res) => {\\n            if (res !== null && typeof res === \\\"object\\\" && res.ok === true) {\\n              setState((prev) => ({ loading: false, balance: String(res.balance), currency: res.currency || \\\"CNY\\\", failed: false, imgError: prev.imgError }));\\n            } else {\\n              setState((prev) => ({ ...prev, loading: false, failed: true }));\\n            }\\n          })\\n          .catch(() => setState((prev) => ({ ...prev, loading: false, failed: true })));\\n      };\\n\\n      React.useEffect(() => {\\n        load();\\n        const id = setInterval(load, 60000);\\n        return () => clearInterval(id);\\n      }, []);\\n\\n      const onPointerDown = (e) => {\\n        if (e.pointerType === \\\"mouse\\\" && e.button !== 0) return;\\n        e.preventDefault();\\n        const rect = e.currentTarget.getBoundingClientRect();\\n        const base = pos !== null ? pos : { x: rect.left, y: rect.top };\\n        setPos(base);\\n        setDrag({ pointerId: e.pointerId, startX: e.clientX, startY: e.clientY, baseX: base.x, baseY: base.y, moved: false });\\n        try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {}\\n      };\\n      const onPointerMove = (e) => {\\n        if (drag === null || drag.pointerId !== e.pointerId) return;\\n        const dx = e.clientX - drag.startX;\\n        const dy = e.clientY - drag.startY;\\n        const moved = drag.moved || Math.abs(dx) > 3 || Math.abs(dy) > 3;\\n        if (moved) {\\n          const el = e.currentTarget;\\n          const maxX = Math.max(0, window.innerWidth - el.offsetWidth);\\n          const maxY = Math.max(0, window.innerHeight - el.offsetHeight);\\n          setPos({\\n            x: Math.min(Math.max(0, drag.baseX + dx), maxX),\\n            y: Math.min(Math.max(0, drag.baseY + dy), maxY),\\n          });\\n        }\\n        if (moved !== drag.moved) setDrag({ ...drag, moved });\\n      };\\n      const onPointerUp = (e) => {\\n        if (drag === null || drag.pointerId !== e.pointerId) return;\\n        const wasMove = drag.moved;\\n        setDrag(null);\\n        if (!wasMove) load();\\n      };\\n      const onPointerCancel = () => setDrag(null);\\n      const onKeyDown = (e) => {\\n        if (e.key === \\\"Enter\\\" || e.key === \\\" \\\") { e.preventDefault(); load(); }\\n      };\\n\\n      const showLoading = state.loading && state.balance === null;\\n      const showError = state.failed && state.balance === null;\\n      let valueEl;\\n      if (state.imgError) {\\n        valueEl = React.createElement(\\\"div\\\", { className: \\\"hb-value hb-error\\\" }, \\\"图片加载失败\\\");\\n      } else if (showLoading) {\\n        valueEl = React.createElement(\\\"div\\\", { className: \\\"hb-value\\\" },\\n          React.createElement(\\\"span\\\", { className: \\\"hb-spinner\\\" }), \\\"加载中…\\\");\\n      } else if (showError) {\\n        valueEl = React.createElement(\\\"div\\\", { className: \\\"hb-value hb-error\\\" }, \\\"余额获取失败\\\");\\n      } else {\\n        const symbol = state.currency === \\\"CNY\\\" ? \\\"¥\\\" : (state.currency || \\\"\\\") + \\\" \\\";\\n        const num = Number(state.balance);\\n        const shown = Number.isFinite(num) ? num.toFixed(2) : state.balance;\\n        valueEl = React.createElement(\\\"div\\\", { className: \\\"hb-value\\\" }, symbol + \\\" \\\" + shown);\\n      }\\n      const hintText = state.loading ? \\\"刷新中…\\\" : (state.failed ? \\\"点击重试\\\" : \\\"点击刷新\\\");\\n      const hintEl = state.imgError ? null : React.createElement(\\\"div\\\", { className: \\\"hb-hint\\\" }, hintText);\\n\\n      const style = pos === null ? undefined : { left: pos.x + \\\"px\\\", top: pos.y + \\\"px\\\", right: \\\"auto\\\", bottom: \\\"auto\\\" };\\n      const dragging = drag !== null;\\n\\n      return React.createElement(\\\"div\\\", {\\n        className: \\\"hb-widget\\\" + (dragging ? \\\" hb-dragging\\\" : \\\"\\\"),\\n        style,\\n        role: \\\"button\\\",\\n        tabIndex: 0,\\n        \\\"aria-label\\\": \\\"DeepSeek 余额，点击刷新，按住拖动\\\",\\n        title: \\\"DeepSeek 余额 · 点击刷新 · 按住可拖动\\\",\\n        onPointerDown, onPointerMove, onPointerUp, onPointerCancel, onKeyDown,\\n      },\\n        React.createElement(\\\"div\\\", { className: \\\"hb-imgwrap\\\" },\\n          React.createElement(\\\"img\\\", {\\n            className: \\\"hb-img\\\",\\n            src: \\\"/dsh-whale/whale.png\\\",\\n            draggable: false,\\n            alt: \\\"\\\",\\n            onError: () => setState((prev) => ({ ...prev, imgError: true })),\\n          }),\\n          React.createElement(\\\"div\\\", { className: \\\"hb-text\\\" },\\n            React.createElement(\\\"div\\\", { className: \\\"hb-label\\\" }, \\\"DeepSeek 余额\\\"),\\n            valueEl,\\n            hintEl,\\n          ),\\n        ),\\n      );\\n    }\\n\\n    const inject = [\\\"slots\\\"];\\n    function apply(ctx) {\\n      ctx.slots.inject(\\\"shell.overlay\\\", () => ctx.slots.register(\\n        { name: \\\"shell.overlay\\\", id: \\\"whale-balance\\\", order: 100 },\\n        () => React.createElement(WhaleWidget),\\n      ));\\n    }\\n    exports.inject = inject;\\n    exports.apply = apply;\\n    return module.exports;\\n  },\\n});\\n\"\n    },\n    {\n      \"path\": \"lib/index.js\",\n      \"content\": \"// Host half of dsh-whale-balance (runs in the DSH Node.js process).\\n// Registers two HTTP routes under the webServer service:\\n//   /dsh-whale/whale.png  — the widget image (custom PNG → bundled PNG → default SVG)\\n//   /dsh-whale/balance    — the DeepSeek account balance as JSON\\n// The client half fetches /dsh-whale/balance with browser fetch, so no typed\\n// remote is required.\\nimport { fileURLToPath } from \\\"node:url\\\";\\n\\nconst name = \\\"dsh-whale-balance\\\";\\nconst inject = [\\\"webServer\\\"];\\n\\n// Bundled whale image (lib/assets/DSniang02.png): shown whenever imagePath is\\n// not configured or the configured path is unreadable, so every install shows\\n// the whale PNG with zero configuration.\\nconst BUNDLED_IMAGE_PATH = fileURLToPath(new URL(\\\"./assets/DSniang02.png\\\", import.meta.url));\\nlet bundledImageBytes = null; // null = not loaded yet (re-tried on each request)\\n\\n// Built-in default: a whale holding a white elliptical bubble, drawn so the\\n// bubble center (455,237), major axis 710, minor axis 430 match the client's\\n// text overlay geometry exactly.\\nconst DEFAULT_IMAGE_SVG = `<svg xmlns=\\\"http://www.w3.org/2000/svg\\\" width=\\\"1026\\\" height=\\\"1026\\\" viewBox=\\\"0 0 1026 1026\\\">\\n  <ellipse cx=\\\"455\\\" cy=\\\"237\\\" rx=\\\"355\\\" ry=\\\"215\\\" fill=\\\"#ffffff\\\" stroke=\\\"#dce5ff\\\" stroke-width=\\\"5\\\"/>\\n  <g transform=\\\"translate(41, 440) scale(6.67)\\\">\\n    <path d=\\\"M28 42 Q14 30 6 26 Q14 38 24 44 Q12 46 4 56 Q16 50 28 48 Z\\\" fill=\\\"#4d6bfe\\\"/>\\n    <ellipse cx=\\\"66\\\" cy=\\\"42\\\" rx=\\\"38\\\" ry=\\\"21\\\" fill=\\\"#4d6bfe\\\"/>\\n    <circle cx=\\\"102\\\" cy=\\\"40\\\" r=\\\"15\\\" fill=\\\"#4d6bfe\\\"/>\\n    <path d=\\\"M58 24 Q56 12 68 10 Q70 20 66 26 Z\\\" fill=\\\"#4d6bfe\\\"/>\\n    <ellipse cx=\\\"62\\\" cy=\\\"47\\\" rx=\\\"27\\\" ry=\\\"9\\\" fill=\\\"#e4eaff\\\"/>\\n    <circle cx=\\\"103\\\" cy=\\\"35\\\" r=\\\"3.2\\\" fill=\\\"#101635\\\"/>\\n    <circle cx=\\\"104.3\\\" cy=\\\"33.8\\\" r=\\\"1.1\\\" fill=\\\"#ffffff\\\"/>\\n    <path d=\\\"M106 43 Q112 47 115 42.5\\\" stroke=\\\"#101635\\\" stroke-width=\\\"2\\\" fill=\\\"none\\\" stroke-linecap=\\\"round\\\"/>\\n    <circle cx=\\\"97\\\" cy=\\\"42\\\" r=\\\"3.4\\\" fill=\\\"#c7d2ff\\\" opacity=\\\"0.8\\\"/>\\n    <g stroke=\\\"#9db4ff\\\" stroke-width=\\\"2.6\\\" fill=\\\"none\\\" stroke-linecap=\\\"round\\\">\\n      <path d=\\\"M106 24 Q110 17 114 10\\\"/>\\n      <path d=\\\"M112 24 Q116 18 122 13\\\"/>\\n      <path d=\\\"M100 24 Q102 19 104 13\\\"/>\\n    </g>\\n  </g>\\n</svg>`;\\n\\n// Query DeepSeek account balance via curl (free endpoint, no model tokens).\\nasync function fetchBalance(ctx) {\\n  const credentials = ctx.get(\\\"credentials\\\");\\n  if (credentials === undefined) {\\n    return { ok: false, error: \\\"credentials service unavailable\\\" };\\n  }\\n  const resolved = await credentials.resolve(\\\"DEEPSEEK_API_KEY\\\");\\n  if (resolved === undefined || !resolved.value) {\\n    return { ok: false, error: \\\"DEEPSEEK_API_KEY not configured\\\" };\\n  }\\n\\n  const subprocess = ctx.get(\\\"subprocess\\\");\\n  if (subprocess === undefined) {\\n    return { ok: false, error: \\\"subprocess service unavailable\\\" };\\n  }\\n\\n  let curl = \\\"curl\\\";\\n  try {\\n    const found = await subprocess.resolveExecutable(\\\"curl\\\");\\n    if (typeof found === \\\"string\\\" && found.length > 0) curl = found;\\n  } catch (e) {\\n    /* fall through to \\\"curl\\\" on PATH */\\n  }\\n\\n  const policy = ctx.get(\\\"sandboxPolicy\\\");\\n  const cwd = policy !== undefined && policy.workspaceRoot ? policy.workspaceRoot : \\\"C:\\\\\\\\\\\";\\n\\n  let handle;\\n  try {\\n    handle = subprocess.spawn({\\n      argv: [\\n        curl, \\\"-sS\\\", \\\"-L\\\", \\\"--connect-timeout\\\", \\\"8\\\", \\\"--max-time\\\", \\\"15\\\",\\n        \\\"-H\\\", \\\"Authorization: Bearer \\\" + resolved.value,\\n        \\\"https://api.deepseek.com/user/balance\\\",\\n      ],\\n      cwd,\\n      stdio: {\\n        stdin: \\\"ignore\\\",\\n        stdout: { maxBytes: 65536 },\\n        stderr: { maxBytes: 8192 },\\n      },\\n      graceMs: 5000,\\n    });\\n  } catch (e) {\\n    return { ok: false, error: \\\"spawn failed: \\\" + String(e && e.message ? e.message : e) };\\n  }\\n\\n  let outcome;\\n  try {\\n    outcome = await handle.done;\\n  } catch (e) {\\n    return { ok: false, error: \\\"curl failed: \\\" + String(e && e.message ? e.message : e) };\\n  }\\n  const out = handle.collected && handle.collected.stdout ? handle.collected.stdout.readFrom(0).text : \\\"\\\";\\n  if (outcome.exitCode !== 0) {\\n    return { ok: false, error: \\\"curl exited \\\" + String(outcome.exitCode), detail: out.slice(0, 300) };\\n  }\\n  let parsed;\\n  try {\\n    parsed = JSON.parse(out);\\n  } catch (e) {\\n    return { ok: false, error: \\\"unexpected response\\\", detail: out.slice(0, 300) };\\n  }\\n  const infos = Array.isArray(parsed.balance_infos) ? parsed.balance_infos : [];\\n  const first = infos[0];\\n  if (first === undefined || typeof first.total_balance !== \\\"string\\\") {\\n    const apiError = parsed && parsed.error;\\n    const msg = apiError && (apiError.message || apiError.msg);\\n    return { ok: false, error: msg ? String(msg) : \\\"no balance info\\\" };\\n  }\\n  return {\\n    ok: true,\\n    balance: first.total_balance,\\n    currency: typeof first.currency === \\\"string\\\" && first.currency.length > 0 ? first.currency : \\\"CNY\\\",\\n    isAvailable: parsed.is_available !== false,\\n  };\\n}\\n\\nfunction apply(ctx, config) {\\n  const imagePath = config !== undefined && typeof config.imagePath === \\\"string\\\" ? config.imagePath : \\\"\\\";\\n\\n  // Image route: custom PNG when imagePath is set and readable; otherwise the\\n  // bundled DSniang02.png; the inline SVG only as the final fallback.\\n  ctx.effect(() => ctx.webServer.register({\\n    kind: \\\"exact\\\",\\n    path: \\\"/dsh-whale/whale.png\\\",\\n    handler: async (req, res) => {\\n      const fs = ctx.get(\\\"fs\\\");\\n      let bytes = null;\\n      if (imagePath !== \\\"\\\" && fs !== undefined) {\\n        try {\\n          const target = await fs.resolve(imagePath);\\n          bytes = await fs.readBytes(target, undefined, 8 * 1024 * 1024);\\n        } catch (e) {\\n          bytes = null; /* configured path unreadable → fall through */\\n        }\\n      }\\n      if (bytes === null && fs !== undefined) {\\n        if (bundledImageBytes === null) {\\n          try {\\n            const target = await fs.resolve(BUNDLED_IMAGE_PATH);\\n            bundledImageBytes = await fs.readBytes(target, undefined, 8 * 1024 * 1024);\\n          } catch (e) {\\n            bundledImageBytes = null; /* bundled asset missing → SVG fallback */\\n          }\\n        }\\n        bytes = bundledImageBytes;\\n      }\\n      if (bytes !== null) {\\n        res.writeHead(200, {\\n          \\\"Content-Type\\\": \\\"image/png\\\",\\n          \\\"Content-Length\\\": bytes.length,\\n          \\\"Cache-Control\\\": \\\"public, max-age=60\\\",\\n        });\\n        res.end(bytes);\\n        return;\\n      }\\n      res.writeHead(200, { \\\"Content-Type\\\": \\\"image/svg+xml\\\", \\\"Cache-Control\\\": \\\"public, max-age=60\\\" });\\n      res.end(DEFAULT_IMAGE_SVG);\\n    },\\n  }), \\\"whale-balance: image route\\\");\\n\\n  // Balance route: JSON the client polls.\\n  ctx.effect(() => ctx.webServer.register({\\n    kind: \\\"exact\\\",\\n    path: \\\"/dsh-whale/balance\\\",\\n    handler: async (req, res) => {\\n      let result;\\n      try {\\n        result = await fetchBalance(ctx);\\n      } catch (e) {\\n        result = { ok: false, error: String(e && e.message ? e.message : e) };\\n      }\\n      res.writeHead(200, { \\\"Content-Type\\\": \\\"application/json; charset=utf-8\\\", \\\"Cache-Control\\\": \\\"no-store\\\" });\\n      res.end(JSON.stringify(result));\\n    },\\n  }), \\\"whale-balance: balance route\\\");\\n}\\n\\nexport { name, inject, apply };\\n\"\n    }\n  ],\n  \"inventory\": {\n    \"schema_version\": 1,\n    \"revision\": \"f903fb849e2bc2b8ca32578d93798f1b5daaa5b1\",\n    \"component\": \"\",\n    \"coverage\": \"git tracked files at exact commit; component scope only\",\n    \"omitted_non_regular\": [],\n    \"tools\": {\n      \"loc\": {\n        \"name\": \"sloc\",\n        \"version\": \"0.3.2\",\n        \"command\": \"node node_modules/sloc/bin/sloc --format json --details <selected-files-directory>\"\n      },\n      \"parser\": {\n        \"name\": \"typescript\",\n        \"version\": \"5.9.3\"\n      }\n    },\n    \"content_digest\": \"39fedcaf0ba13c942441b3b15c6b66b921b6c81f2449263201fdb57fb593d149\",\n    \"groups\": [\n      {\n        \"extension\": \".js\",\n        \"role\": \"source\",\n        \"files\": 2,\n        \"lines\": 406,\n        \"code\": 362,\n        \"comments\": 26,\n        \"blank\": 23\n      },\n      {\n        \"extension\": \".md\",\n        \"role\": \"source\",\n        \"files\": 1,\n        \"lines\": 61,\n        \"words\": 396\n      },\n      {\n        \"extension\": \".mjs\",\n        \"role\": \"source\",\n        \"files\": 1,\n        \"lines\": 47,\n        \"code\": 36,\n        \"comments\": 7,\n        \"blank\": 4\n      }\n    ],\n    \"excluded\": [],\n    \"skills\": {\n      \"entry_candidates\": [],\n      \"non_example_candidates\": 0,\n      \"status\": \"ownership_and_runtime_registration_require_review\"\n    },\n    \"capabilities\": {\n      \"agents\": [],\n      \"tools\": [],\n      \"commands\": [],\n      \"events\": [],\n      \"timers\": [\n        {\n          \"path\": \"lib/client.js\",\n          \"line\": 127,\n          \"api\": \"setInterval\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        }\n      ],\n      \"ui\": [\n        {\n          \"path\": \"lib/client.js\",\n          \"line\": 217,\n          \"api\": \"ctx.slots.register\",\n          \"name\": \"shell.overlay\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        }\n      ]\n    },\n    \"capability_summary\": {\n      \"agents\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"tools\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"commands\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"events\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"timers\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 1,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"ui\": {\n        \"literal_names\": [\n          \"shell.overlay\"\n        ],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 1,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      }\n    },\n    \"parse_errors\": [],\n    \"limitations\": [\n      \"LOC uses pinned sloc total; comment and source counts can overlap. Files use visible synthetic staging names because sloc ignores dot-prefixed paths; Markdown is staged as HTML for total lines only, and cjs/mts/cts are staged as js/ts because CLI aliases are ineffective.\",\n      \"Markdown words: one Han character or one contiguous non-Han letter/number word; markup and fenced code included.\",\n      \"Generated/vendor exclusions are heuristics; manually identify copied or bundled third-party code.\",\n      \"Agent counts are preset-definition candidates, not AGENTS.md, prompt roles, spawned instances or runtime availability.\",\n      \"Zero static candidates means not detected, not confirmed absent. YAML/JSON preset composition, aliases, dynamic factories and external providers need manual review.\"\n    ]\n  }\n}\n",
+            "sha256": "e02847fee56b0046fe2485d6480747855bbde21ed95a90e3c4bf7e148ff465be"
+        }
+    },
+    "unavailable_artifacts": []
+}

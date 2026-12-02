@@ -1,0 +1,454 @@
+{
+    "schema_version": 4,
+    "id": "3d56d0874204f2f91ad7fe61f1c3c1d1",
+    "identity": "github:1335670283:root",
+    "slug": "tpmoonchefryan--dsh-joi-channel-theme",
+    "data": {
+        "catalog.plugins": {
+            "id": "github:1335670283:root",
+            "repository_id": 1335670283,
+            "component_id": "root",
+            "repository": "tpmoonchefryan/dsh-joi-channel-theme",
+            "path": "",
+            "aliases": [],
+            "name": "Joi Channel Theme",
+            "entry_type": "plugin",
+            "technical_category": "interface-input",
+            "business_category": "personal-productivity",
+            "tags": [],
+            "availability": "unknown",
+            "research_depth": "source",
+            "fingerprints": {
+                "directory": "2dc239dd1f73e7571b34381b3d03520c3a7894c95d6730850ca464de18f72709",
+                "code": "343fd7c02c37ef9a6c1fc20ddcb417fd35d75611",
+                "maintenance": "0fb68a7b18493babe17eabf172951a45132df63fad3724d2307e8d2cc09b9db9"
+            },
+            "sources": [
+                {
+                    "id": "2026-12-02-03-github-1335670283-root-directory-0",
+                    "url": "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin",
+                    "revision": "8d8c8abdae21e1d80c66cb12006551393ed663fa",
+                    "retrieved_at": "2026-12-02T04:54:04.181Z",
+                    "membership": "present"
+                },
+                {
+                    "id": "2026-12-02-03-github-1335670283-root-directory-1",
+                    "url": "https://github.com/0xsline/awesome-deepseek-harness",
+                    "revision": "e080d529318c1131c7e17e6a85ce7b5e108e8c5d",
+                    "retrieved_at": "2026-12-02T04:54:04.181Z",
+                    "membership": "present"
+                }
+            ],
+            "evidence": [
+                {
+                    "id": "2026-12-02-03-github-1335670283-root-author",
+                    "kind": "author_claim",
+                    "url": "https://github.com/tpmoonchefryan/dsh-joi-channel-theme/blob/343fd7c02c37ef9a6c1fc20ddcb417fd35d75611/README.md",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/tpmoonchefryan/dsh-joi-channel-theme",
+                            "commit": "343fd7c02c37ef9a6c1fc20ddcb417fd35d75611",
+                            "path": "README.md",
+                            "content_sha256": "df2d630f31b3557a853a4ab72258b9a10de0589390987d07ff684a67876986f1"
+                        }
+                    ],
+                    "revision": "343fd7c02c37ef9a6c1fc20ddcb417fd35d75611",
+                    "captured_at": "2026-12-02T04:54:04.181Z",
+                    "summary": "在 DSH 外观设置切换两个主题样式，支持宿主默认样式恢复。",
+                    "artifact": "data/runs/2026-12-02-03/tpmoonchefryan--dsh-joi-channel-theme/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "功能摘要根据作者固定版本材料归纳，不是逐字引文或独立效果验证。"
+                    ]
+                },
+                {
+                    "id": "2026-12-02-03-github-1335670283-root-source",
+                    "kind": "source_inspection",
+                    "url": "https://github.com/tpmoonchefryan/dsh-joi-channel-theme/blob/343fd7c02c37ef9a6c1fc20ddcb417fd35d75611/LICENSE-ASSETS.md",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/tpmoonchefryan/dsh-joi-channel-theme",
+                            "commit": "343fd7c02c37ef9a6c1fc20ddcb417fd35d75611",
+                            "path": "LICENSE-ASSETS.md",
+                            "content_sha256": "d97af34b8808846a85a32213f279b0fdaffe37fea0e8544d79894cb568666156"
+                        },
+                        {
+                            "repository_url": "https://github.com/tpmoonchefryan/dsh-joi-channel-theme",
+                            "commit": "343fd7c02c37ef9a6c1fc20ddcb417fd35d75611",
+                            "path": "cordis.patch.yml",
+                            "content_sha256": "c2d78ae0ab0148e3e9f1a8ada0a1f5a663b251e08b1aa3100172cc5b456ce0cf"
+                        },
+                        {
+                            "repository_url": "https://github.com/tpmoonchefryan/dsh-joi-channel-theme",
+                            "commit": "343fd7c02c37ef9a6c1fc20ddcb417fd35d75611",
+                            "path": "package.json",
+                            "content_sha256": "de76fe2576a602afc63fd09dbad58345a77e90eb97f1a8666abb1dec933d32c1"
+                        },
+                        {
+                            "repository_url": "https://github.com/tpmoonchefryan/dsh-joi-channel-theme",
+                            "commit": "343fd7c02c37ef9a6c1fc20ddcb417fd35d75611",
+                            "path": "src/client/index.tsx",
+                            "content_sha256": "8a883479f5ab07ddb8bb6699d38942f8953e844d19a2da79b2cfe7049281142b"
+                        },
+                        {
+                            "repository_url": "https://github.com/tpmoonchefryan/dsh-joi-channel-theme",
+                            "commit": "343fd7c02c37ef9a6c1fc20ddcb417fd35d75611",
+                            "path": "src/client/suit.ts",
+                            "content_sha256": "93ed36a92606e6085ea35db2989c980bcd1587d9d2e0c8570953c8142823671d"
+                        }
+                    ],
+                    "revision": "343fd7c02c37ef9a6c1fc20ddcb417fd35d75611",
+                    "captured_at": "2026-12-02T04:54:04.181Z",
+                    "summary": "核查 LICENSE-ASSETS.md、cordis.patch.yml、package.json、src/client/index.tsx、src/client/suit.ts；浏览器主题令牌与装饰层独立装配，明暗交宿主。",
+                    "artifact": "data/runs/2026-12-02-03/tpmoonchefryan--dsh-joi-channel-theme/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "固定根插件的正常授权使用。",
+                        "只执行本工程的统计和结构验证；没有执行目标插件、测试、安装或真实宿主验收。",
+                        "GitHub/npm 活跃度只作采集背景，未核实独立用户采用或同条件收益对照。"
+                    ]
+                }
+            ],
+            "findings": [
+                {
+                    "id": "scenario",
+                    "topic": "positioning",
+                    "basis": "interpretation",
+                    "text": "[Q01](#research-q01) 个性化 DSH 私人界面。",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1335670283-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1335670283:root",
+                            "area": "code",
+                            "fingerprint": "343fd7c02c37ef9a6c1fc20ddcb417fd35d75611"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:54:04.181Z",
+                    "status": "current"
+                },
+                {
+                    "id": "mechanism",
+                    "topic": "mechanism",
+                    "basis": "supported",
+                    "text": "浏览器主题令牌与装饰层独立装配，明暗交宿主。",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1335670283-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1335670283:root",
+                            "area": "code",
+                            "fingerprint": "343fd7c02c37ef9a6c1fc20ddcb417fd35d75611"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:54:04.181Z",
+                    "status": "current"
+                },
+                {
+                    "id": "scope",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "固定根插件的正常授权使用。",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1335670283-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1335670283:root",
+                            "area": "code",
+                            "fingerprint": "343fd7c02c37ef9a6c1fc20ddcb417fd35d75611"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:54:04.181Z",
+                    "status": "current"
+                },
+                {
+                    "id": "distribution",
+                    "topic": "engineering",
+                    "basis": "supported",
+                    "text": "固定清单、补丁及宿主入口可回查。",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1335670283-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1335670283:root",
+                            "area": "code",
+                            "fingerprint": "343fd7c02c37ef9a6c1fc20ddcb417fd35d75611"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:54:04.181Z",
+                    "status": "current"
+                },
+                {
+                    "id": "dependencies",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |\n| --- | --- | --- | --- |\n| DSH Web 主题和设置槽 | 是 | 应用主题 | 回原界面 |\n| 素材许可 | 分享时需要 | 核是否可使用或再分发 | 保持原素材边界 |",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1335670283-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1335670283:root",
+                            "area": "code",
+                            "fingerprint": "343fd7c02c37ef9a6c1fc20ddcb417fd35d75611"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:54:04.181Z",
+                    "status": "current"
+                },
+                {
+                    "id": "cost",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |\n| --- | --- | --- | --- |\n| 试用 | 静态主题素材 | 环境核对和对照 | 实际投入未测 |\n| 退出 | 浏览器偏好与视觉状态 | 恢复及核对 | 实际耗时未测 |",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1335670283-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1335670283:root",
+                            "area": "code",
+                            "fingerprint": "343fd7c02c37ef9a6c1fc20ddcb417fd35d75611"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:54:04.181Z",
+                    "status": "current"
+                },
+                {
+                    "id": "adoption",
+                    "topic": "adoption",
+                    "basis": "interpretation",
+                    "text": "[Q03](#research-q03) 验证暗色、窄屏和禁用的同一任务",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1335670283-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1335670283:root",
+                            "area": "code",
+                            "fingerprint": "343fd7c02c37ef9a6c1fc20ddcb417fd35d75611"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:54:04.181Z",
+                    "status": "current"
+                },
+                {
+                    "id": "value",
+                    "topic": "business_value",
+                    "basis": "interpretation",
+                    "text": "| 效果项 | 当前证据支持 | 尚不能确定 |\n| --- | --- | --- |\n| 实际增量 | 在外观行切换专用主题与装饰。 | 任务收益及频率 |\n| 退出 | 源码路径可查 | 实测恢复成本 |",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1335670283-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1335670283:root",
+                            "area": "code",
+                            "fingerprint": "343fd7c02c37ef9a6c1fc20ddcb417fd35d75611"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:54:04.181Z",
+                    "status": "current"
+                },
+                {
+                    "id": "engineering",
+                    "topic": "engineering",
+                    "basis": "interpretation",
+                    "text": "浏览器主题令牌与装饰层独立装配，明暗交宿主。",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1335670283-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1335670283:root",
+                            "area": "code",
+                            "fingerprint": "343fd7c02c37ef9a6c1fc20ddcb417fd35d75611"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:54:04.181Z",
+                    "status": "current"
+                },
+                {
+                    "id": "contribution",
+                    "topic": "mechanism",
+                    "basis": "supported",
+                    "text": "[Q01](#research-q01) 在外观行切换专用主题与装饰。",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1335670283-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1335670283:root",
+                            "area": "code",
+                            "fingerprint": "343fd7c02c37ef9a6c1fc20ddcb417fd35d75611"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:54:04.181Z",
+                    "status": "current"
+                },
+                {
+                    "id": "critical_question",
+                    "topic": "limitations",
+                    "basis": "supported",
+                    "text": "[Q02](#research-q02) 主题恢复和素材使用范围如何界定？",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1335670283-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1335670283:root",
+                            "area": "code",
+                            "fingerprint": "343fd7c02c37ef9a6c1fc20ddcb417fd35d75611"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:54:04.181Z",
+                    "status": "current"
+                },
+                {
+                    "id": "innovation_hypothesis",
+                    "topic": "engineering",
+                    "basis": "unverified",
+                    "text": "[Q03](#research-q03) 主题偏好可改善个人视觉体验。",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1335670283-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1335670283:root",
+                            "area": "code",
+                            "fingerprint": "343fd7c02c37ef9a6c1fc20ddcb417fd35d75611"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:54:04.181Z",
+                    "status": "current"
+                }
+            ],
+            "last_checked_at": "2026-12-02T04:54:04.181Z",
+            "innovation_scores": {
+                "rubric": "innovation-v1",
+                "revision": "343fd7c02c37ef9a6c1fc20ddcb417fd35d75611",
+                "reviewed_at": "2026-12-02T04:54:04.181Z",
+                "status": "current",
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1335670283:root",
+                        "area": "code",
+                        "fingerprint": "343fd7c02c37ef9a6c1fc20ddcb417fd35d75611"
+                    }
+                ],
+                "technical": {
+                    "criteria": {
+                        "novelty": 9,
+                        "mechanism": 8,
+                        "transferability": 5,
+                        "simplification": 4
+                    },
+                    "rationale": "suit.ts:157–173 从宿主设置读取偏好并兼容旧本地状态，378–392 撤销主题令牌层。高于单次改色的最低档，但依赖 DSH 页面装配且尚无跨宿主验证，机制与迁移均取低一档。",
+                    "basis": "interpretation",
+                    "score": 26,
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1335670283-root-source"
+                    ]
+                },
+                "business": {
+                    "criteria": {
+                        "workflow": 0,
+                        "delivery": 8,
+                        "reach": 0,
+                        "economics": 0
+                    },
+                    "rationale": "index.tsx:57–81 支持切装饰并释放资源，只改变浏览外观。未见减少完成用户任务的步骤和耗时，工作流取低档；独特素材的许可边界限制分发推断。",
+                    "basis": "interpretation",
+                    "score": 8,
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1335670283-root-source"
+                    ]
+                }
+            },
+            "recommendation": {
+                "rubric": "adoption-v1",
+                "decision": "observe",
+                "reason": "偏好这一主题的 DSH 用户可用独立配置观察。相较默认主题，外观行切换专用配色和装饰并保留宿主明暗设置。出现遮挡、焦点异常或禁用残留时恢复宿主默认主题。",
+                "criteria": {
+                    "scenario": {
+                        "score": 8,
+                        "rationale": "[Q01](#research-q01) client/index.tsx:111–126 提供明确偏好任务，高于 0；主要视觉选择，低于 15。"
+                    },
+                    "advantage": {
+                        "score": 6,
+                        "rationale": "[Q01](#research-q01) 有原生外观集成，高于 0；无工作流额外收益，低于 13。"
+                    },
+                    "evidence": {
+                        "score": 13,
+                        "rationale": "[Q02](#research-q02) suit.ts:378–392 有可查释放，高于 6；未运行低于 19。"
+                    },
+                    "cost": {
+                        "score": 5,
+                        "rationale": "[Q03](#research-q03) 已有恢复路径，高于 0；主题共存、持久偏好和许可仍需分别核，低于 10。"
+                    }
+                },
+                "score": 32,
+                "revision": "343fd7c02c37ef9a6c1fc20ddcb417fd35d75611",
+                "reviewed_at": "2026-12-02T04:54:04.181Z",
+                "status": "current",
+                "evaluator": "ai",
+                "evidence_ids": [
+                    "2026-12-02-03-github-1335670283-root-source"
+                ],
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1335670283:root",
+                        "area": "code",
+                        "fingerprint": "343fd7c02c37ef9a6c1fc20ddcb417fd35d75611"
+                    }
+                ]
+            }
+        },
+        "publication.records": {
+            "id": "github:1335670283:root",
+            "repository": "tpmoonchefryan/dsh-joi-channel-theme",
+            "path": "",
+            "revision": "343fd7c02c37ef9a6c1fc20ddcb417fd35d75611",
+            "fingerprints": {
+                "directory": "2dc239dd1f73e7571b34381b3d03520c3a7894c95d6730850ca464de18f72709",
+                "code": "343fd7c02c37ef9a6c1fc20ddcb417fd35d75611",
+                "maintenance": "0fb68a7b18493babe17eabf172951a45132df63fad3724d2307e8d2cc09b9db9"
+            },
+            "source_urls": [
+                "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin",
+                "https://github.com/0xsline/awesome-deepseek-harness"
+            ],
+            "status": "complete",
+            "checked_at": "2026-12-02T04:13:22Z",
+            "analysis_sha256": "ee5df3048e05b2f373d55a33b49e4564bea99000074c4c5f806b898a71d049f2"
+        },
+        "publication.metadata": "data/catalog/tpmoonchefryan--dsh-joi-channel-theme/meta.json",
+        "publication.summaries": {
+            "text": "在 DSH 外观设置切换两个主题样式，支持宿主默认样式恢复。",
+            "revision": "343fd7c02c37ef9a6c1fc20ddcb417fd35d75611",
+            "source_url": "https://github.com/tpmoonchefryan/dsh-joi-channel-theme/blob/343fd7c02c37ef9a6c1fc20ddcb417fd35d75611/README.md"
+        },
+        "publication.capabilities": {
+            "revision": "343fd7c02c37ef9a6c1fc20ddcb417fd35d75611",
+            "items": {
+                "界面": "个人主题和设置"
+            },
+            "table": "| 能力 | 主要用途 | 使用条件与边界 |\n| --- | --- | --- |\n| 界面 | 个人主题和设置 | 宿主主题与素材用途 |"
+        },
+        "publication.advice": {
+            "revision": "343fd7c02c37ef9a6c1fc20ddcb417fd35d75611",
+            "text": "[Q03](#research-q03) 验证暗色、窄屏和禁用的同一任务"
+        },
+        "registry": "data/plugins/tpmoonchefryan--dsh-joi-channel-theme",
+        "reports": "# Joi Channel Theme\n\n> 在 DSH 外观设置切换两个主题样式，支持宿主默认样式恢复。\n\n## 研究范围\n\n- **仓库**：[tpmoonchefryan/dsh-joi-channel-theme](https://github.com/tpmoonchefryan/dsh-joi-channel-theme)\n- **版本号**：0.2.1（[固定提交 343fd7c02c37ef9a6c1fc20ddcb417fd35d75611](https://github.com/tpmoonchefryan/dsh-joi-channel-theme/tree/343fd7c02c37ef9a6c1fc20ddcb417fd35d75611)）\n- **版本日期**：2026-11-16（固定提交日期，北京时间；不是包发布日期）\n\n## 结论状态\n\n固定源码核查，真实宿主及用户任务未验。\n\n## 洞察短评\n\n- **用途**：[Q01](#research-q01) 个性化 DSH 私人界面。\n- **亮点**：[Q01](#research-q01) 在外观行切换专用主题与装饰。\n- **思考**：[Q02](#research-q02) 主题恢复和素材使用范围如何界定？\n- **建议**：[Q03](#research-q03) 主题偏好可改善个人视觉体验。\n\n采用建议：[Q03](#research-q03) 验证暗色、窄屏和禁用的同一任务\n\n## 核心贡献\n\n[Q01](#research-q01) 在外观行切换专用主题与装饰。\n\n## 关键质疑\n\n[Q02](#research-q02) 主题恢复和素材使用范围如何界定？\n\n<a id=\"innovation\"></a>\n\n## 重点创新推演与最小验证\n\n[Q03](#research-q03) 主题偏好可改善个人视觉体验。\n\n仅固定源码静读。\n\n## 场景与替代办法\n\n[Q01](#research-q01) 个性化 DSH 私人界面。\n\n宿主默认主题。\n\n## 依赖与流程\n\n| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |\n| --- | --- | --- | --- |\n| DSH Web 主题和设置槽 | 是 | 应用主题 | 回原界面 |\n| 素材许可 | 分享时需要 | 核是否可使用或再分发 | 保持原素材边界 |\n\n| 步骤 | 执行者与动作 | 成功判据或失败处理 |\n| --- | --- | --- |\n| 观察 | 对照同一会话的可读性和焦点 | 与旧路径结果一致 |\n| 退出 | 验证暗色、窄屏和禁用的同一任务 | 原流程可继续 |\n\n## 成本与效果\n\n| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |\n| --- | --- | --- | --- |\n| 试用 | 静态主题素材 | 环境核对和对照 | 实际投入未测 |\n| 退出 | 浏览器偏好与视觉状态 | 恢复及核对 | 实际耗时未测 |\n\n| 效果项 | 当前证据支持 | 尚不能确定 |\n| --- | --- | --- |\n| 实际增量 | 在外观行切换专用主题与装饰。 | 任务收益及频率 |\n| 退出 | 源码路径可查 | 实测恢复成本 |\n\n## 研究问题与完整回答\n\n**插件研究总目标**：初次研究固定 343fd7c02c37ef9a6c1fc20ddcb417fd35d75611，核对任务增量、采用边界和回退。\n\n<a id=\"research-q01\"></a>\n\n### Q01 · 主题对个人界面提供什么？\n\n**研究主题**：场景与需求、贡献与相对优势、功能与机制\n\n#### 完整回答\n\n用户可在 DSH 外观行选择两套服装视觉或恢复默认配色。主题叠层和装饰订阅单独挂载，明暗仍交宿主主题服务。增量是个人视觉偏好和单处选择。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[package.json:42-52](https://github.com/tpmoonchefryan/dsh-joi-channel-theme/blob/343fd7c02c37ef9a6c1fc20ddcb417fd35d75611/package.json#L42-L52)\n\nbundle 和主题、设置、语言服务\n\n<details>\n<summary>查看原文（11行）</summary>\n\n```text\n    \"bundle\": {\n      \"patch\": \"./cordis.patch.yml\"\n    },\n    \"client\": {\n      \"platform\": \"web\",\n      \"inject\": [\n        \"@deepseek-ai/dsh-client-ui-theme\",\n        \"@deepseek-ai/dsh-client-ui-settings\",\n        \"@deepseek-ai/dsh-client-locale\"\n      ]\n    }\n```\n\n</details>\n\n**依据 2 · 源码核查**：[cordis.patch.yml:4-6](https://github.com/tpmoonchefryan/dsh-joi-channel-theme/blob/343fd7c02c37ef9a6c1fc20ddcb417fd35d75611/cordis.patch.yml#L4-L6)\n\n挂载根主题包\n\n```text\n- insert:\n    - id: joi-channel-theme\n      name: dsh-joi-channel-theme\n```\n\n**依据 3 · 源码核查**：[src/client/index.tsx:57-81](https://github.com/tpmoonchefryan/dsh-joi-channel-theme/blob/343fd7c02c37ef9a6c1fc20ddcb417fd35d75611/src/client/index.tsx#L57-L81)\n\n主题叠层与图标恢复\n\n<details>\n<summary>查看原文（25行）</summary>\n\n```text\n  const scope = ctx.configForms.get<JoiSettings>(SETTINGS_NAMESPACE)\n\n  const suits = new SuitRuntime(ctx.theme, scope)\n  suits.start()\n  const surfaces = new Surfaces(suits.skin, () => suits.persistence)\n  surfaces.setSettings(suits.flags)\n\n  ctx.effect(() => suits.subscribe((skin, flags) => {\n    surfaces.setSuit(skin)\n    surfaces.setSettings(flags)\n  }), 'joi-theme: 皮肤与设置 → 装饰层')\n\n  // 🍊 favicon 也归主题：原生态下要把原图标还回去，否则标签页还挂着橘子。\n  ctx.effect(() => {\n    let undo: (() => void) | undefined = suits.isNative ? undefined : installFavicon()\n    const off = suits.subscribe(() => {\n      undo?.()\n      undo = suits.isNative ? undefined : installFavicon()\n    })\n    return () => { off(); undo?.() }\n  }, 'joi-theme: 🍊 favicon')\n  ctx.effect(() => () => { surfaces.dispose() }, 'joi-theme: 装饰层')\n  ctx.effect(() => () => { suits.dispose() }, 'joi-theme: token 覆盖层')\n\n  installSuitRow(ctx, suits)\n```\n\n</details>\n\n**依据 4 · 源码核查**：[src/client/index.tsx:111-126](https://github.com/tpmoonchefryan/dsh-joi-channel-theme/blob/343fd7c02c37ef9a6c1fc20ddcb417fd35d75611/src/client/index.tsx#L111-L126)\n\n外观槽和明暗交宿主\n\n<details>\n<summary>查看原文（16行）</summary>\n\n```text\n      setSuit: (skin: Skin) => { suits.setSuit(skin) },\n      // 明暗转交给 theme 服务。插件不碰 body 属性——那是 presenter 的私产。\n      setTheme: (id: Preference) => { ctx.theme.setTheme(id) },\n      setMinimalMode: (on: boolean) => { suits.setMinimalMode(on) },\n      setAntiOcclusion: (on: boolean) => { suits.setAntiOcclusion(on) },\n    }\n  }\n\n  ctx.slots.inject('settings.general.item', () => ctx.slots.register({\n    name: 'settings.general.item',\n    id: 'appearance',\n    priority: -1,\n    order: 10,\n    store,\n    inject: injected,\n  }, SuitRow))\n```\n\n</details>\n\n#### 缺口\n\n- 无真实视觉或输入对照\n  **影响**：不能推断可读性提升\n  **进一步探讨**：对照同一会话的可读性和焦点\n\n<a id=\"research-q02\"></a>\n\n### Q02 · 偏好、装饰、许可及退出如何处理？\n\n**研究主题**：工程质量与复用、依赖、兼容与流程、缺陷与关键质疑\n\n#### 完整回答\n\n有宿主表单时读取其设置，否则浏览器偏好兜底。退出按作用域释放主题令牌、装饰及图标；持久偏好需另核。原创新素材受非商业同方式共享许可，第三方角色及素材授权不由源码许可证覆盖。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[src/client/index.tsx:57-81](https://github.com/tpmoonchefryan/dsh-joi-channel-theme/blob/343fd7c02c37ef9a6c1fc20ddcb417fd35d75611/src/client/index.tsx#L57-L81)\n\n主题叠层与图标恢复\n\n<details>\n<summary>查看原文（25行）</summary>\n\n```text\n  const scope = ctx.configForms.get<JoiSettings>(SETTINGS_NAMESPACE)\n\n  const suits = new SuitRuntime(ctx.theme, scope)\n  suits.start()\n  const surfaces = new Surfaces(suits.skin, () => suits.persistence)\n  surfaces.setSettings(suits.flags)\n\n  ctx.effect(() => suits.subscribe((skin, flags) => {\n    surfaces.setSuit(skin)\n    surfaces.setSettings(flags)\n  }), 'joi-theme: 皮肤与设置 → 装饰层')\n\n  // 🍊 favicon 也归主题：原生态下要把原图标还回去，否则标签页还挂着橘子。\n  ctx.effect(() => {\n    let undo: (() => void) | undefined = suits.isNative ? undefined : installFavicon()\n    const off = suits.subscribe(() => {\n      undo?.()\n      undo = suits.isNative ? undefined : installFavicon()\n    })\n    return () => { off(); undo?.() }\n  }, 'joi-theme: 🍊 favicon')\n  ctx.effect(() => () => { surfaces.dispose() }, 'joi-theme: 装饰层')\n  ctx.effect(() => () => { suits.dispose() }, 'joi-theme: token 覆盖层')\n\n  installSuitRow(ctx, suits)\n```\n\n</details>\n\n**依据 2 · 源码核查**：[src/client/suit.ts:157-173](https://github.com/tpmoonchefryan/dsh-joi-channel-theme/blob/343fd7c02c37ef9a6c1fc20ddcb417fd35d75611/src/client/suit.ts#L157-L173)\n\n宿主设置优先与旧本地状态\n\n<details>\n<summary>查看原文（17行）</summary>\n\n```text\n   */\n  get persistence(): { channel: string, hostStatus: string, stored: unknown } {\n    const snap = this.scope?.getSnapshot()\n    return {\n      // Host 表单 ready 时以宿主设置文档为主；否则使用 localStorage 兜底。\n      channel: snap?.status === 'ready' && snap.writable ? 'host' : 'local',\n      hostStatus: snap?.status ?? 'unbound',\n      stored: this.read(),\n    }\n  }\n\n  /**\n   * 读回持久偏好：宿主原始用户层优先，其次旧 localStorage 键。\n   * ConfigForm.value 已应用 schema 默认值，不能用它判断用户是否明确选择。\n   * @returns 存着的衣装，没有则 undefined。\n   */\n  private read(): Skin | undefined {\n```\n\n</details>\n\n**依据 3 · 源码核查**：[src/client/suit.ts:378-392](https://github.com/tpmoonchefryan/dsh-joi-channel-theme/blob/343fd7c02c37ef9a6c1fc20ddcb417fd35d75611/src/client/suit.ts#L378-L392)\n\n撤销令牌层\n\n<details>\n<summary>查看原文（15行）</summary>\n\n```text\n  /** 卸载 token 层并清空订阅。disposer 幂等（HMR 下会被重复调用）。 */\n  dispose(): void {\n    this.disposed = true\n    this.stopWatchingScope?.()\n    this.stopWatchingScope = undefined\n    this.detach?.()\n    this.detach = undefined\n    this.listeners.clear()\n  }\n\n  /**\n   * 卸掉旧层再挂新层。原生态只卸不挂。\n   *\n   * 只卸就够了：overrideTokens 的 disposer 精确回收它自己那一层，\n   * 而内置 light/dark 的 tokens 是空对象，层没了就落回 app 原生取值。\n```\n\n</details>\n\n**依据 4 · 源码核查**：[LICENSE-ASSETS.md:5-23](https://github.com/tpmoonchefryan/dsh-joi-channel-theme/blob/343fd7c02c37ef9a6c1fc20ddcb417fd35d75611/LICENSE-ASSETS.md#L5-L23)\n\n原创素材许可及第三方权利边界\n\n<details>\n<summary>查看原文（19行）</summary>\n\n```text\nUnless otherwise noted, the project-authored original visual contributions\nembodied in `stuff/` and `docs/` — the two-suit chibi sprite sheets, the\nportrait and whale-girl compositions, and the preview imagery — are licensed\nunder the [Creative Commons Attribution-NonCommercial-ShareAlike 4.0\nInternational License](https://creativecommons.org/licenses/by-nc-sa/4.0/)\n(`CC BY-NC-SA 4.0`).\n\nWhen sharing or adapting covered contributions, provide reasonable attribution\nto \"Joi channel theme for DeepSeek Harness by tpmoonchefryan,\" link to this\nrepository and the license, and indicate whether changes were made.\nAdaptations must be shared under the same license, and covered contributions\nmay not be used for commercial purposes.\n\nThis license applies only to original contributions that the project author or\ncontributors are legally entitled to license. It does not grant any rights in\nJoi's name, character design, identity or settings; the names, trademarks or\nmaterials of VirtuaReal, Bilibili, DeepSeek or any other third party; or\nsource and reference materials owned by others. See\n[`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md) for details.\n```\n\n</details>\n\n#### 缺口\n\n- 无真实卸载或共有素材权利验证\n  **影响**：不能保证其他环境视觉恢复或允许转用素材\n  **进一步探讨**：测试环境检查卸载，并按原素材授权判断\n\n<a id=\"research-q03\"></a>\n\n### Q03 · 什么人适合观察，如何回默认？\n\n**研究主题**：效果与总成本、采用判断、新假设与验证\n\n#### 完整回答\n\n偏好这一主题的 DSH 用户可用独立配置观察。相较默认主题，外观行切换专用配色和装饰并保留宿主明暗设置。出现遮挡、焦点异常或禁用残留时恢复宿主默认主题。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[src/client/index.tsx:57-81](https://github.com/tpmoonchefryan/dsh-joi-channel-theme/blob/343fd7c02c37ef9a6c1fc20ddcb417fd35d75611/src/client/index.tsx#L57-L81)\n\n主题叠层与图标恢复\n\n<details>\n<summary>查看原文（25行）</summary>\n\n```text\n  const scope = ctx.configForms.get<JoiSettings>(SETTINGS_NAMESPACE)\n\n  const suits = new SuitRuntime(ctx.theme, scope)\n  suits.start()\n  const surfaces = new Surfaces(suits.skin, () => suits.persistence)\n  surfaces.setSettings(suits.flags)\n\n  ctx.effect(() => suits.subscribe((skin, flags) => {\n    surfaces.setSuit(skin)\n    surfaces.setSettings(flags)\n  }), 'joi-theme: 皮肤与设置 → 装饰层')\n\n  // 🍊 favicon 也归主题：原生态下要把原图标还回去，否则标签页还挂着橘子。\n  ctx.effect(() => {\n    let undo: (() => void) | undefined = suits.isNative ? undefined : installFavicon()\n    const off = suits.subscribe(() => {\n      undo?.()\n      undo = suits.isNative ? undefined : installFavicon()\n    })\n    return () => { off(); undo?.() }\n  }, 'joi-theme: 🍊 favicon')\n  ctx.effect(() => () => { surfaces.dispose() }, 'joi-theme: 装饰层')\n  ctx.effect(() => () => { suits.dispose() }, 'joi-theme: token 覆盖层')\n\n  installSuitRow(ctx, suits)\n```\n\n</details>\n\n**依据 2 · 源码核查**：[src/client/index.tsx:111-126](https://github.com/tpmoonchefryan/dsh-joi-channel-theme/blob/343fd7c02c37ef9a6c1fc20ddcb417fd35d75611/src/client/index.tsx#L111-L126)\n\n外观槽和明暗交宿主\n\n<details>\n<summary>查看原文（16行）</summary>\n\n```text\n      setSuit: (skin: Skin) => { suits.setSuit(skin) },\n      // 明暗转交给 theme 服务。插件不碰 body 属性——那是 presenter 的私产。\n      setTheme: (id: Preference) => { ctx.theme.setTheme(id) },\n      setMinimalMode: (on: boolean) => { suits.setMinimalMode(on) },\n      setAntiOcclusion: (on: boolean) => { suits.setAntiOcclusion(on) },\n    }\n  }\n\n  ctx.slots.inject('settings.general.item', () => ctx.slots.register({\n    name: 'settings.general.item',\n    id: 'appearance',\n    priority: -1,\n    order: 10,\n    store,\n    inject: injected,\n  }, SuitRow))\n```\n\n</details>\n\n**依据 3 · 源码核查**：[src/client/suit.ts:157-173](https://github.com/tpmoonchefryan/dsh-joi-channel-theme/blob/343fd7c02c37ef9a6c1fc20ddcb417fd35d75611/src/client/suit.ts#L157-L173)\n\n宿主设置优先与旧本地状态\n\n<details>\n<summary>查看原文（17行）</summary>\n\n```text\n   */\n  get persistence(): { channel: string, hostStatus: string, stored: unknown } {\n    const snap = this.scope?.getSnapshot()\n    return {\n      // Host 表单 ready 时以宿主设置文档为主；否则使用 localStorage 兜底。\n      channel: snap?.status === 'ready' && snap.writable ? 'host' : 'local',\n      hostStatus: snap?.status ?? 'unbound',\n      stored: this.read(),\n    }\n  }\n\n  /**\n   * 读回持久偏好：宿主原始用户层优先，其次旧 localStorage 键。\n   * ConfigForm.value 已应用 schema 默认值，不能用它判断用户是否明确选择。\n   * @returns 存着的衣装，没有则 undefined。\n   */\n  private read(): Skin | undefined {\n```\n\n</details>\n\n**依据 4 · 源码核查**：[src/client/suit.ts:378-392](https://github.com/tpmoonchefryan/dsh-joi-channel-theme/blob/343fd7c02c37ef9a6c1fc20ddcb417fd35d75611/src/client/suit.ts#L378-L392)\n\n撤销令牌层\n\n<details>\n<summary>查看原文（15行）</summary>\n\n```text\n  /** 卸载 token 层并清空订阅。disposer 幂等（HMR 下会被重复调用）。 */\n  dispose(): void {\n    this.disposed = true\n    this.stopWatchingScope?.()\n    this.stopWatchingScope = undefined\n    this.detach?.()\n    this.detach = undefined\n    this.listeners.clear()\n  }\n\n  /**\n   * 卸掉旧层再挂新层。原生态只卸不挂。\n   *\n   * 只卸就够了：overrideTokens 的 disposer 精确回收它自己那一层，\n   * 而内置 light/dark 的 tokens 是空对象，层没了就落回 app 原生取值。\n```\n\n</details>\n\n#### 缺口\n\n- 没有耗时、对比度或长期使用记录\n  **影响**：团队推广价值不明确\n  **进一步探讨**：验证暗色、窄屏和禁用的同一任务\n\n## 工程统计\n\n统计范围：git tracked files at exact commit; component scope only；组件：根；内容摘要：97a220f44fc195f8d97417f79013775c3dbe7c40709e3fa39ed595c24e43d387。sloc 0.3.2，TypeScript 5.9.3。\n\n仅统计 Markdown 和指定的 JavaScript／TypeScript 扩展名；Python 等其他语言不纳入，表格不代表全语言代码规模。\n\n| 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |\n|---|---|---:|---:|---:|---:|---:|\n| .md | source | 8 | 2015 | — | — | 16247 |\n| .mjs | source | 5 | 668 | 448 | 165 | — |\n| .ts | source | 14 | 2990 | 1550 | 1211 | — |\n| .tsx | source | 2 | 436 | 268 | 145 | — |\n| .mjs | test | 3 | 1213 | 1076 | 4 | — |\n\n排除 0 项，解析错误 0 项；默认排除规则是启发式，源文件与打包产物可能重复，不能从行数推算原创量或工时。Markdown 字数与代码行分别计量，未知不填0。\n\n## 能力清单\n\n| 能力 | 主要用途 | 使用条件与边界 |\n| --- | --- | --- |\n| 界面 | 个人主题和设置 | 宿主主题与素材用途 |\n\n## 工程亮点\n\n浏览器主题令牌与装饰层独立装配，明暗交宿主。\n\n## 验证与边界\n\n- 已检查：作者 README、包清单、源码路径 LICENSE-ASSETS.md、cordis.patch.yml、package.json、src/client/index.tsx、src/client/suit.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。\n- 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。\n- 边界：固定根插件的正常授权使用。\n- 下一步：仅固定源码静读。\n"
+    },
+    "artifacts": {
+        "data/runs/2026-12-02-03/tpmoonchefryan--dsh-joi-channel-theme/REVIEWED-SOURCE.json": {
+            "content": "{\n  \"repository\": \"tpmoonchefryan/dsh-joi-channel-theme\",\n  \"revision\": \"343fd7c02c37ef9a6c1fc20ddcb417fd35d75611\",\n  \"component\": \"\",\n  \"inspected_paths\": [\n    \"README.md\",\n    \"package.json\",\n    \"LICENSE-ASSETS.md\",\n    \"cordis.patch.yml\",\n    \"src/client/index.tsx\",\n    \"src/client/suit.ts\"\n  ],\n  \"research_questions\": {\n    \"goal\": \"初次研究固定 343fd7c02c37ef9a6c1fc20ddcb417fd35d75611，核对任务增量、采用边界和回退。\",\n    \"questions\": [\n      {\n        \"id\": \"Q01\",\n        \"topics\": [\n          \"scenario\",\n          \"contribution\",\n          \"mechanism\"\n        ],\n        \"question\": \"主题对个人界面提供什么？\",\n        \"answer\": \"用户可在 DSH 外观行选择两套服装视觉或恢复默认配色。主题叠层和装饰订阅单独挂载，明暗仍交宿主主题服务。增量是个人视觉偏好和单处选择。\",\n        \"evidence\": [\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"package.json\",\n            \"line_start\": 42,\n            \"line_end\": 52,\n            \"observation\": \"bundle 和主题、设置、语言服务\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"cordis.patch.yml\",\n            \"line_start\": 4,\n            \"line_end\": 6,\n            \"observation\": \"挂载根主题包\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"src/client/index.tsx\",\n            \"line_start\": 57,\n            \"line_end\": 81,\n            \"observation\": \"主题叠层与图标恢复\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"src/client/index.tsx\",\n            \"line_start\": 111,\n            \"line_end\": 126,\n            \"observation\": \"外观槽和明暗交宿主\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"无真实视觉或输入对照\",\n            \"impact\": \"不能推断可读性提升\",\n            \"next_step\": \"对照同一会话的可读性和焦点\"\n          }\n        ],\n        \"status\": \"partial\"\n      },\n      {\n        \"id\": \"Q02\",\n        \"topics\": [\n          \"engineering\",\n          \"dependencies\",\n          \"limitations\"\n        ],\n        \"question\": \"偏好、装饰、许可及退出如何处理？\",\n        \"answer\": \"有宿主表单时读取其设置，否则浏览器偏好兜底。退出按作用域释放主题令牌、装饰及图标；持久偏好需另核。原创新素材受非商业同方式共享许可，第三方角色及素材授权不由源码许可证覆盖。\",\n        \"evidence\": [\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"src/client/index.tsx\",\n            \"line_start\": 57,\n            \"line_end\": 81,\n            \"observation\": \"主题叠层与图标恢复\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"src/client/suit.ts\",\n            \"line_start\": 157,\n            \"line_end\": 173,\n            \"observation\": \"宿主设置优先与旧本地状态\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"src/client/suit.ts\",\n            \"line_start\": 378,\n            \"line_end\": 392,\n            \"observation\": \"撤销令牌层\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"LICENSE-ASSETS.md\",\n            \"line_start\": 5,\n            \"line_end\": 23,\n            \"observation\": \"原创素材许可及第三方权利边界\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"无真实卸载或共有素材权利验证\",\n            \"impact\": \"不能保证其他环境视觉恢复或允许转用素材\",\n            \"next_step\": \"测试环境检查卸载，并按原素材授权判断\"\n          }\n        ],\n        \"status\": \"partial\"\n      },\n      {\n        \"id\": \"Q03\",\n        \"topics\": [\n          \"cost\",\n          \"adoption\",\n          \"hypothesis\"\n        ],\n        \"question\": \"什么人适合观察，如何回默认？\",\n        \"answer\": \"偏好这一主题的 DSH 用户可用独立配置观察。相较默认主题，外观行切换专用配色和装饰并保留宿主明暗设置。出现遮挡、焦点异常或禁用残留时恢复宿主默认主题。\",\n        \"evidence\": [\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"src/client/index.tsx\",\n            \"line_start\": 57,\n            \"line_end\": 81,\n            \"observation\": \"主题叠层与图标恢复\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"src/client/index.tsx\",\n            \"line_start\": 111,\n            \"line_end\": 126,\n            \"observation\": \"外观槽和明暗交宿主\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"src/client/suit.ts\",\n            \"line_start\": 157,\n            \"line_end\": 173,\n            \"observation\": \"宿主设置优先与旧本地状态\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"src/client/suit.ts\",\n            \"line_start\": 378,\n            \"line_end\": 392,\n            \"observation\": \"撤销令牌层\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"没有耗时、对比度或长期使用记录\",\n            \"impact\": \"团队推广价值不明确\",\n            \"next_step\": \"验证暗色、窄屏和禁用的同一任务\"\n          }\n        ],\n        \"status\": \"partial\"\n      }\n    ]\n  },\n  \"files\": [\n    {\n      \"path\": \"README.md\",\n      \"content\": \"<p align=\\\"center\\\">\\n  <img src=\\\"./docs/app-logo-flowers.png\\\" width=\\\"380\\\" alt=\\\"轴伊Joi 双衣装主题 · 双人 logo\\\">\\n</p>\\n\\n<h1 align=\\\"center\\\">轴伊Joi 双衣装主题</h1>\\n\\n<p align=\\\"center\\\">\\n  <strong>把 DeepSeek Harness 变成她的房间。</strong><br>\\n  基于 VirtuaReal 虚拟主播轴伊Joi 制作的非官方、非商业 DeepSeek Harness 主题插件。\\n</p>\\n\\n<p align=\\\"center\\\">\\n  <a href=\\\"./README.en.md\\\">English</a> ·\\n  <strong>简体中文</strong> ·\\n  <a href=\\\"./README.ja.md\\\">日本語</a> ·\\n  <a href=\\\"./README.ko.md\\\">한국어</a> ·\\n  <a href=\\\"./README.fr.md\\\">Français</a>\\n</p>\\n\\n<p align=\\\"center\\\">\\n  <img alt=\\\"DeepSeek Harness\\\" src=\\\"https://img.shields.io/badge/DeepSeek-Harness-4D6BFE?style=flat-square&logoColor=white\\\">\\n  <img alt=\\\"Claude Fable 5\\\" src=\\\"https://img.shields.io/badge/Claude-Fable%205-D97757?style=flat-square&logoColor=white\\\">\\n  <a href=\\\"https://space.bilibili.com/61639371\\\"><img alt=\\\"轴伊Joi 的哔哩哔哩个人主页\\\" src=\\\"https://img.shields.io/badge/Bilibili-轴伊Joi-00A1D6?style=flat-square&logo=bilibili&logoColor=white\\\"></a>\\n</p>\\n\\n<p align=\\\"center\\\">\\n  <img alt=\\\"dsh web plugin\\\" src=\\\"https://img.shields.io/badge/dsh%20plugin-web-8B5CF6?style=flat-square\\\">\\n  <img alt=\\\"两套衣装\\\" src=\\\"https://img.shields.io/badge/衣装-Flowers%20%C2%B7%20Library-EE7F2D?style=flat-square\\\">\\n  <a href=\\\"./LICENSE\\\"><img alt=\\\"MIT License\\\" src=\\\"https://img.shields.io/badge/code-MIT-3DA639?style=flat-square\\\"></a>\\n  <a href=\\\"./LICENSE-ASSETS.md\\\"><img alt=\\\"CC BY-NC-SA 4.0\\\" src=\\\"https://img.shields.io/badge/assets-CC%20BY--NC--SA%204.0-EF9421?style=flat-square\\\"></a>\\n</p>\\n\\n<p align=\\\"center\\\">\\n  <a href=\\\"#overview\\\">项目简介</a> ·\\n  <a href=\\\"#gallery\\\">界面预览</a> ·\\n  <a href=\\\"#states\\\">状态演出</a> ·\\n  <a href=\\\"#installation\\\">安装</a> ·\\n  <a href=\\\"#wardrobe\\\">换装与原生</a> ·\\n  <a href=\\\"#design\\\">设计与技术</a> ·\\n  <a href=\\\"#license\\\">许可说明</a>\\n</p>\\n\\n---\\n\\n<a id=\\\"overview\\\"></a>\\n\\n## 项目简介\\n\\n轴伊Joi 是一名活跃于中国视频平台哔哩哔哩的虚拟主播，隶属于虚拟艺人团体 VirtuaReal。\\n\\n喜欢像素风绘画、赛博朋克和电影《银翼杀手》；讨厌运动；特长是「一口能吃一个带橘子」，\\n并认为橘子是最完美的水果——「🍊」由此成为她的事实 emoji 代表（非公式）。\\n\\n这套主题把她的**两套官设服装做成了两间完整的房间**：暖色舞台感的 **Joi·Flowers**，\\n和冷色书房感的 **Joi·Library**。不是同一张皮换个色相——底色、面板、气泡、代码高亮、\\n底纹、角色演出，两套各成体系，**互不混用**。而「换装」这个词本身，正是电影里\\nJoi 的叙事在这个界面上唯一落脚的地方。\\n\\n| 衣装 | 明暗 | 语义色槽 | 角色 | 内联素材 |\\n| :---: | :---: | :---: | :---: | :---: |\\n| `2 套` | `浅 · 深 · 跟随系统` | `7 + 叶` | `轴伊 · 轴芯 · 鲸鱼娘` | `10 件 · 2.4 MB · 零外链` |\\n\\n> [!IMPORTANT]\\n> **非官方粉丝作品。** 本项目与轴伊Joi、VirtuaReal、哔哩哔哩、DeepSeek 及相关权利方\\n> 不存在隶属、授权、合作、赞助或背书关系。角色名称、形象、人物设定及相关品牌权利\\n> 归各自合法权利人所有。\\n\\n<a id=\\\"gallery\\\"></a>\\n\\n## 界面预览\\n\\n新会话页：她站在房间门口，视线落在「探索未至之境」上；鲸鱼娘趴在标题上打盹，\\n爪尖恰好压进汉字 4 个像素——这是「趴在上面」唯一的深度线索。\\n\\n| | Joi·Flowers | Joi·Library |\\n| ---: | :---: | :---: |\\n| **浅色** | <img src=\\\"./docs/new-chat-flowers.png\\\" width=\\\"410\\\" alt=\\\"Joi·Flowers 新会话页 · 浅色\\\"> | <img src=\\\"./docs/new-chat-library.png\\\" width=\\\"410\\\" alt=\\\"Joi·Library 新会话页 · 浅色\\\"> |\\n| **深色** | <img src=\\\"./docs/new-chat-flowers-dark.png\\\" width=\\\"410\\\" alt=\\\"Joi·Flowers 新会话页 · 深色\\\"> | <img src=\\\"./docs/new-chat-library-dark.png\\\" width=\\\"410\\\" alt=\\\"Joi·Library 新会话页 · 深色\\\"> |\\n\\n明暗永远跟着 app 自己的外观设置走；衣装换的是色相，不是明暗。四个象限\\n（两套衣装 × 浅深）每一格都按同一份冻结基线逐值校过。\\n\\n### 品牌双人照\\n\\n侧栏左上角的鲸鱼图标，换成了一张**双人合照**——鲸鱼娘和轴伊挤在同一张\\ndie-cut 贴纸里：引擎和她，一个都不能少。合照随衣装一起换装，白描边直接\\n烘焙进图，浅色底上也立得住；两张图按同一画布对齐，换装时脸的位置纹丝不动。\\n\\n<p align=\\\"center\\\">\\n  <img src=\\\"./docs/app-logo-flowers.png\\\" width=\\\"360\\\" alt=\\\"Flowers 双人 logo\\\">\\n  &nbsp;&nbsp;\\n  <img src=\\\"./docs/app-logo-library.png\\\" width=\\\"360\\\" alt=\\\"Library 双人 logo\\\">\\n</p>\\n\\n<a id=\\\"states\\\"></a>\\n\\n## 状态演出\\n\\n对话页上，输入框两侧坐着两个小家伙：左边是**轴芯**（粉丝形象），右边是**轴伊** Q 版。\\n它们跟着这一轮对话换表情——同一套词表、同一个时刻结算，绝不各说各的：\\n\\n| | Joi·Flowers | Joi·Library |\\n| ---: | :---: | :---: |\\n| **待机** `info` | <img src=\\\"./docs/idle-flowers.png\\\" width=\\\"380\\\" alt=\\\"Flowers 待机\\\"> | <img src=\\\"./docs/idle-library.png\\\" width=\\\"380\\\" alt=\\\"Library 待机\\\"> |\\n| **执行中** `running` | <img src=\\\"./docs/working-flowers.png\\\" width=\\\"380\\\" alt=\\\"Flowers 执行中\\\"> | <img src=\\\"./docs/working-library.png\\\" width=\\\"380\\\" alt=\\\"Library 执行中\\\"> |\\n| **成功** `success` | <img src=\\\"./docs/success-flowers.png\\\" width=\\\"380\\\" alt=\\\"Flowers 成功\\\"> | <img src=\\\"./docs/success-library.png\\\" width=\\\"380\\\" alt=\\\"Library 成功\\\"> |\\n| **失败** `error` | <img src=\\\"./docs/failed-flowers.png\\\" width=\\\"380\\\" alt=\\\"Flowers 失败\\\"> | <img src=\\\"./docs/failed-library.png\\\" width=\\\"380\\\" alt=\\\"Library 失败\\\"> |\\n\\n跑成了，两个人一起眯眼开心；跑砸了，一起垂眼掉一滴泪——难过五秒，然后打起精神\\n回到待机。失败从不被表演成嚎啕：那不是她们的性格。\\n\\n长对话里文字压到角色身上时，重叠的那几行会自动获得一圈底色描边——\\n可读性永远排在可爱前面。\\n\\n<a id=\\\"installation\\\"></a>\\n\\n## 安装\\n\\n### 先确认两件事\\n\\n| 前提 | 为什么 | 检查 |\\n| --- | --- | --- |\\n| **Node.js** `^22.19` 或 `>=24` | DeepSeek Harness 的运行底座 | `node -v` |\\n| **pnpm** | `dsh plugin` 本质是 pnpm 的转发器，缺了会报 `pnpm not found on PATH` | `pnpm -v` |\\n\\n没有 pnpm 就先装一个（任选其一）：\\n\\n```bash\\nnpm install -g pnpm\\n```\\n\\n```bash\\ncorepack enable pnpm\\n```\\n\\n### 情况 A：你平时用 `npx` 跑 harness\\n\\n如果你习惯直接 `npx @deepseek-ai/dsh web`，那么 `dsh` 这个命令**并不在 PATH 上**\\n——单独敲 `dsh plugin ...` 会报 `command not found`。用同样的 `npx` 前缀即可：\\n\\n```bash\\nnpx @deepseek-ai/dsh plugin --profile web add dsh-joi-channel-theme\\n```\\n\\n装完再照常启动：\\n\\n```bash\\nnpx @deepseek-ai/dsh web\\n```\\n\\n> [!IMPORTANT]\\n> **profile 名必须是 `web`。** 只有 `web` 和 `headless` 两个名字带出厂模板；\\n> 换成别的名字只会得到一个没有网页界面的空 profile，页面起不来。\\n\\n### 情况 B：你想少打点字\\n\\n把 harness 装成全局命令，之后 `dsh` 直接可用：\\n\\n```bash\\nnpm install -g @deepseek-ai/dsh\\n```\\n\\n```bash\\ndsh plugin --profile web add dsh-joi-channel-theme && dsh web\\n```\\n\\n### 然后\\n\\n浏览器打开终端里打印的地址（默认 `http://127.0.0.1:3080`），刷新一次，她就在了。\\n\\n**如果 harness 正在运行**，插件不会热加载——插件集变更只在重启时生效。\\n按 `Ctrl+C` 停掉，装好插件，再重新启动。\\n\\n### 卸载\\n\\n```bash\\nnpx @deepseek-ai/dsh plugin --profile web remove dsh-joi-channel-theme\\n```\\n\\n> [!NOTE]\\n> **命令行只用这一次。** 装完之后所有操作都在界面里：换装、以及回到原生外观，\\n> 都在 设置 → 通用设置 的同一栏。DeepSeek Harness 目前没有图形化的插件安装入口，\\n> 所以这一步绕不开。\\n\\n> [!TIP]\\n> 卸载后界面会逐项回到原生——token、图标、字标、代码高亮，零残留，\\n> 这一点经过实机逐项核对。\\n\\n<details>\\n<summary><strong>常见问题</strong></summary>\\n\\n**`dsh: command not found`** — 你没有全局安装 harness。用 `npx @deepseek-ai/dsh plugin ...`\\n（情况 A），或者先 `npm install -g @deepseek-ai/dsh`（情况 B）。\\n\\n**`dsh: pnpm not found on PATH`** — `dsh plugin` 需要 pnpm 来管理 profile 的依赖。\\n先 `npm install -g pnpm` 或 `corepack enable pnpm`。\\n\\n**装完了但界面没变** — 插件集变更只在重启时生效。停掉 harness 再启动，然后硬刷浏览器\\n（`Cmd/Ctrl+Shift+R`）。\\n\\n**国内网络下 `npx` 拉不动** — 本包已发布到官方 npm；若你的默认源是镜像，\\n镜像通常几分钟内同步。急用可临时指定官方源：\\n`npx --registry=https://registry.npmjs.org/ @deepseek-ai/dsh plugin --profile web add dsh-joi-channel-theme`\\n\\n**从本地检出安装（开发用）**\\n\\n```bash\\ndsh plugin --profile web add /path/to/dsh-joi-channel-theme\\n```\\n\\n从 GitHub 直装**不推荐**：pnpm ≥10 会拦下 `prepare` 构建脚本，首次安装必定失败，\\n需要手动把提示的包名写进 profile 的 `pnpm-workspace.yaml` 的 `allowBuilds` 再重跑。\\nnpm 包已带构建产物，不需要任何构建授权。\\n\\n</details>\\n\\n<a id=\\\"wardrobe\\\"></a>\\n\\n## 换装与原生\\n\\n### 0.2.0 外观开关\\n\\n两个开关默认关闭：\\n\\n- **简约模式**：仅在已有对话页隐藏输入框两侧角色，使用 32px 空心轴芯图案，横纵中心间距为 128px。新对话页保留原背景、立绘和鲸鱼娘。\\n- **Q版形象防遮挡**：输入框两侧空间充足时，角色移到框外；简约模式开启时隐藏该设置行并保留原值。\\n\\n外观偏好由宿主保存，刷新后恢复；启动期间的选择会在设置可写后保存。\\n\\n**换装**入口在 设置 → 通用设置 → 换装：三张卡并排，选一张，房间会跟着换。\\n下半部分仍是原生的浅色 / 深色 / 跟随系统三方块——明暗永远归 app 自己管。\\n\\n<p align=\\\"center\\\">\\n  <img src=\\\"./docs/settings-wardrobe.png\\\" width=\\\"405\\\" alt=\\\"换装行 · 浅色 · Joi·Flowers\\\">\\n  &nbsp;\\n  <img src=\\\"./docs/settings-wardrobe-dark.png\\\" width=\\\"405\\\" alt=\\\"换装行 · 深色 · Joi·Library\\\">\\n</p>\\n\\n**「DeepSeek 原生」是第三张卡**，就并排在两套衣装旁边：选它即回到 DeepSeek 原生外观，\\n插件保持安装；再选回任一套衣装即刻恢复。装了插件，不等于必须换肤。\\n\\n它没有做成「插件开关」，因为它本来就不是——关掉不会停用插件，profile 里的 bundle\\n照样装着、照样加载，插件列表里的状态一动不动。它切换的自始至终只是外观。\\n\\n<details>\\n<summary><strong>这间房间里藏了什么（设计彩蛋）</strong></summary>\\n\\n- **会成熟的橘子** — 上下文用量不再是进度环，是一颗从深绿熟到橙红的橘子。\\n  熟过头本身就是警示；叶恒绿、蒂恒褐，因为身份不随状态变。\\n- **鲸蓝恒定** — 模型、用量、子代理的颜色两套衣装完全相同。\\n  人的颜色会换，工具的颜色不换。\\n- **金色配额** — 她的瞳色 `#FFCE65` 在 Flowers 里可以铺满用户气泡，\\n  在 Library 里只准出现在胸针尺度的点缀上。克制也是设计。\\n- **底纹即衣料** — Flowers 的花瓣点阵来自裙面印花，Library 的方格纸来自制图线。\\n- **字标手术** — 侧栏的 deepseek 字标被小心地重排成双行，HARNESS 徽章\\n  精确对齐到「ek」的 e——原生 SVG 一个字节都没改，随时可逆。\\n- **🍊 无处不在** — 标签页图标、一级列表记号，都是那颗最完美的水果。\\n- **子代理小鲸鱼** — 并发的子任务排成一排小鲸鱼：排队闭眼、运行喷水、完成眯眼。\\n\\n</details>\\n\\n<a id=\\\"design\\\"></a>\\n\\n## 设计与技术\\n\\n这套主题先有一份**冻结的设计基线**，后有代码：每个色值、每个锚点、每条精灵格\\n比例都写在一份 `baseline-4q.json` 里，代码在构建期从基线生成常量，禁止手抄。回归脚本按同一份基线断言四个象限（283 项全绿才算过）。\\n\\n| 项目 | 值 |\\n| --- | --- |\\n| 插件 ID | `dsh-joi-channel-theme` |\\n| 形态 | dsh bundle + web 客户端插件（官方安装链路，无需自打包前端） |\\n| 令牌覆盖 | 每套衣装 19 级中性色阶 + 44 条语义映射 + 9 项代码高亮，浅深双值 |\\n| 角色资产 | 轴伊 2×2 ×2 套 · 轴芯 2×2 · 鲸鱼娘趴/站 · 小鲸鱼 1×3 |\\n| 内联素材 | 10 件 WebP data URI，共 2.4 MB，零外链（CSP 友好） |\\n| 兼容 | DeepSeek Harness web `0.1.7-rc.1` 及 `0.2.0-rc.1`（设置段走宿主 `Config` + 客户端 `ctx.configForms`；peer 声明已覆盖 `0.2.0-rc.1` 的启动版本门禁；含 `0.1.1-rc.2` 品牌区四层拆分与 `0.1.2-alpha` 模块表兼容） |\\n| 深入阅读 | [开发与设计文档](./docs/DEVELOPMENT.md) |\\n\\n<details>\\n<summary><strong>查看仓库结构</strong></summary>\\n\\n```text\\ndsh-joi-channel-theme/\\n├── README.md                 # 本文（en/ja/ko/fr 见同级）\\n├── LICENSE                   # 代码：MIT\\n├── LICENSE-ASSETS.md         # 素材：CC BY-NC-SA 4.0\\n├── THIRD_PARTY_NOTICES.md\\n├── cordis.patch.yml          # dsh bundle 配置层\\n├── src/                      # 宿主半边 + 浏览器半边\\n├── scripts/                  # 基线/素材生成 · 精灵对齐 · 四象限回归\\n├── stuff/                    # 原始素材（含未采用版本）\\n└── docs/                     # 截图与开发文档\\n```\\n\\n</details>\\n\\n<a id=\\\"license\\\"></a>\\n\\n## 许可与权利声明\\n\\n本仓库采用分类授权：\\n\\n- 代码、项目原创配置与文档文字采用 [MIT License](./LICENSE)；\\n- `stuff/` 与 `docs/` 中项目作者依法有权许可的原创视觉贡献采用\\n  [CC BY-NC-SA 4.0](./LICENSE-ASSETS.md)，要求署名、非商业性使用及相同方式共享。\\n\\n> [!WARNING]\\n> 两份许可证均只覆盖项目维护者或贡献者依法有权许可的原创部分，不授予轴伊Joi 的\\n> 姓名、角色形象、设定，以及 VirtuaReal、哔哩哔哩、DeepSeek 或其他第三方名称、\\n> 商标、素材和参考资料的任何权利。\\n\\n角色、品牌与资料来源的完整权利边界见 [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md)。\\n\\n---\\n\\n<p align=\\\"center\\\">\\n  <sub>Unofficial fan project · Code MIT · Original assets CC BY-NC-SA 4.0 · 🍊</sub>\\n</p>\\n\"\n    },\n    {\n      \"path\": \"package.json\",\n      \"content\": \"{\\n  \\\"name\\\": \\\"dsh-joi-channel-theme\\\",\\n  \\\"version\\\": \\\"0.2.1\\\",\\n  \\\"description\\\": \\\"轴伊 Joi 双衣装主题（Joi-Flowers / Joi-Library）for DeepSeek Harness — unofficial, non-commercial fan theme plugin（0.2.0：新增仅作用于已有对话页的简约模式、可选 Q 版角色防遮挡，修复偏好恢复与保存；0.1.14：修复 macOS 桌面版底纹多层叠印并移除侧栏竖条）\\\",\\n  \\\"keywords\\\": [\\n    \\\"deepseek-harness\\\",\\n    \\\"dsh\\\",\\n    \\\"dsh-plugin\\\",\\n    \\\"theme\\\",\\n    \\\"vtuber\\\",\\n    \\\"joi\\\",\\n    \\\"virtuareal\\\"\\n  ],\\n  \\\"author\\\": \\\"tpmoonchefryan\\\",\\n  \\\"license\\\": \\\"MIT\\\",\\n  \\\"homepage\\\": \\\"https://github.com/tpmoonchefryan/dsh-joi-channel-theme#readme\\\",\\n  \\\"repository\\\": {\\n    \\\"type\\\": \\\"git\\\",\\n    \\\"url\\\": \\\"git+https://github.com/tpmoonchefryan/dsh-joi-channel-theme.git\\\"\\n  },\\n  \\\"bugs\\\": {\\n    \\\"url\\\": \\\"https://github.com/tpmoonchefryan/dsh-joi-channel-theme/issues\\\"\\n  },\\n  \\\"type\\\": \\\"module\\\",\\n  \\\"main\\\": \\\"lib/index.js\\\",\\n  \\\"exports\\\": {\\n    \\\".\\\": \\\"./lib/index.js\\\",\\n    \\\"./client\\\": \\\"./lib/client.js\\\",\\n    \\\"./package.json\\\": \\\"./package.json\\\"\\n  },\\n  \\\"files\\\": [\\n    \\\"lib/index.js\\\",\\n    \\\"lib/client.js\\\",\\n    \\\"cordis.patch.yml\\\",\\n    \\\"LICENSE-ASSETS.md\\\",\\n    \\\"THIRD_PARTY_NOTICES.md\\\"\\n  ],\\n  \\\"engines\\\": {\\n    \\\"node\\\": \\\">=20\\\"\\n  },\\n  \\\"dsh\\\": {\\n    \\\"bundle\\\": {\\n      \\\"patch\\\": \\\"./cordis.patch.yml\\\"\\n    },\\n    \\\"client\\\": {\\n      \\\"platform\\\": \\\"web\\\",\\n      \\\"inject\\\": [\\n        \\\"@deepseek-ai/dsh-client-ui-theme\\\",\\n        \\\"@deepseek-ai/dsh-client-ui-settings\\\",\\n        \\\"@deepseek-ai/dsh-client-locale\\\"\\n      ]\\n    }\\n  },\\n  \\\"scripts\\\": {\\n    \\\"gen\\\": \\\"node scripts/gen-baseline.mjs && node scripts/gen-assets.mjs\\\",\\n    \\\"build\\\": \\\"npm run gen && tsdown\\\",\\n    \\\"verify\\\": \\\"node scripts/verify-4q.mjs capture/*.json\\\",\\n    \\\"prepublishOnly\\\": \\\"npm run build && npm run verify\\\",\\n    \\\"test:preferences\\\": \\\"tsdown && node --experimental-strip-types --test tests/suit-preferences.test.mjs tests/client-entry-preferences.test.mjs tests/hero-stacking.test.mjs\\\",\\n    \\\"verify:static\\\": \\\"node scripts/verify-4q.mjs\\\"\\n  },\\n  \\\"devDependencies\\\": {\\n    \\\"@deepseek-ai/cordis\\\": \\\"4.0.4\\\",\\n    \\\"@deepseek-ai/dsh-api-remotes\\\": \\\"0.1.7-rc.1\\\",\\n    \\\"@deepseek-ai/dsh-client-store\\\": \\\"0.1.7-rc.1\\\",\\n    \\\"@deepseek-ai/dsh-settings\\\": \\\"0.1.7-rc.1\\\",\\n    \\\"@deepseek-ai/schemastery\\\": \\\"3.18.4\\\",\\n    \\\"@deepseek-ai/dsh-client-locale\\\": \\\"0.1.7-rc.1\\\",\\n    \\\"@deepseek-ai/dsh-client-ui-primitives\\\": \\\"0.1.7-rc.1\\\",\\n    \\\"@deepseek-ai/dsh-client-ui-renderer\\\": \\\"0.1.7-rc.1\\\",\\n    \\\"@deepseek-ai/dsh-client-ui-settings\\\": \\\"0.1.7-rc.1\\\",\\n    \\\"@deepseek-ai/dsh-client-ui-slots\\\": \\\"0.1.7-rc.1\\\",\\n    \\\"@deepseek-ai/dsh-client-ui-theme\\\": \\\"0.1.7-rc.1\\\",\\n    \\\"@types/node\\\": \\\"^24.13.3\\\",\\n    \\\"@types/react\\\": \\\"~18.3.1\\\",\\n    \\\"tsdown\\\": \\\"^0.22.2\\\",\\n    \\\"typescript\\\": \\\"^6.0.3\\\"\\n  },\\n  \\\"peerDependencies\\\": {\\n    \\\"@deepseek-ai/dsh-settings\\\": \\\"^0.1.7-rc.1 || ^0.2.0-rc.1\\\",\\n    \\\"@deepseek-ai/schemastery\\\": \\\"^3.18.1-rc.1\\\",\\n    \\\"react\\\": \\\"^18.2.0\\\"\\n  },\\n  \\\"publishConfig\\\": {\\n    \\\"access\\\": \\\"public\\\"\\n  }\\n}\\n\"\n    },\n    {\n      \"path\": \"LICENSE-ASSETS.md\",\n      \"content\": \"# Asset License\\n\\nCopyright © 2026 tpmoonchefryan\\n\\nUnless otherwise noted, the project-authored original visual contributions\\nembodied in `stuff/` and `docs/` — the two-suit chibi sprite sheets, the\\nportrait and whale-girl compositions, and the preview imagery — are licensed\\nunder the [Creative Commons Attribution-NonCommercial-ShareAlike 4.0\\nInternational License](https://creativecommons.org/licenses/by-nc-sa/4.0/)\\n(`CC BY-NC-SA 4.0`).\\n\\nWhen sharing or adapting covered contributions, provide reasonable attribution\\nto \\\"Joi channel theme for DeepSeek Harness by tpmoonchefryan,\\\" link to this\\nrepository and the license, and indicate whether changes were made.\\nAdaptations must be shared under the same license, and covered contributions\\nmay not be used for commercial purposes.\\n\\nThis license applies only to original contributions that the project author or\\ncontributors are legally entitled to license. It does not grant any rights in\\nJoi's name, character design, identity or settings; the names, trademarks or\\nmaterials of VirtuaReal, Bilibili, DeepSeek or any other third party; or\\nsource and reference materials owned by others. See\\n[`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md) for details.\\n\\nSource code, project-authored configuration, and documentation text are\\nlicensed separately under the [MIT License](./LICENSE), unless a file states\\notherwise.\\n\\n---\\n\\n## 中文说明\\n\\n除另有标注外，`stuff/` 与 `docs/` 中由本项目作者创作、且作者依法有权许可的原创视觉贡献\\n——两套 Q 版精灵表、立绘与鲸鱼娘构图、预览图——采用\\n[知识共享署名—非商业性使用—相同方式共享 4.0 国际许可协议](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans)\\n（`CC BY-NC-SA 4.0`）授权。\\n\\n转载或改编时，应合理署名 \\\"Joi channel theme for DeepSeek Harness by\\ntpmoonchefryan\\\"，提供本仓库及许可证链接并注明是否修改；改编作品须使用相同许可证，\\n且不得将受许可的原创贡献用于商业目的。\\n\\n本许可证不授予轴伊Joi 的姓名、角色形象、身份或设定，以及 VirtuaReal、哔哩哔哩、\\nDeepSeek 或其他第三方名称、商标、素材和参考资料的任何权利。代码、项目原创配置与\\n文档文字另行采用 [MIT License](./LICENSE)。\\n\"\n    },\n    {\n      \"path\": \"cordis.patch.yml\",\n      \"content\": \"# 本包的配置层。宿主半边是空 apply —— 纯 UI 插件的存在意义是让包出现在\\n# Loader 的 entries 里，client-modules 扫描到 dsh.client 声明后才会把浏览器\\n# 半边挂进 __DSH_BOOT__ 并在 /plugins/<id>/client.js 供应。\\n- insert:\\n    - id: joi-channel-theme\\n      name: dsh-joi-channel-theme\\n\"\n    },\n    {\n      \"path\": \"src/client/index.tsx\",\n      \"content\": \"/**\\n * 浏览器半边。轴伊 Joi 双衣装主题。\\n *\\n * 三件事，边界分明：\\n *   ① 颜色 —— 一层 ctx.theme.overrideTokens，明暗双向。官方 API，presenter\\n *      负责落到 body 行内样式，插件 dispose 时它自己收回。\\n *   ② 设置 —— cell shadowing 把内置外观行换成「换装」行。官方替换路径，\\n *      卸载后内置行自动回归。\\n *   ③ 装饰 —— 立绘、鲸鱼娘、两个 Q 版角色、底纹、字标手术。这一层没有官方\\n *      接缝可用，只能认领 DOM；失败姿态一律是 fail-soft（装饰不出现，\\n *      不把原生界面弄坏）。\\n *\\n * 明暗自始至终归 app：body[data-ds-dark-theme] 是 ui-layout presenter 的私产，\\n * 本插件从不写它。\\n */\\nimport type { Context as ClientContext } from '@deepseek-ai/cordis'\\nimport type { BoundActions } from '@deepseek-ai/dsh-client-ui-slots'\\n// 仅类型：把 ctx.theme / ctx.slots / ctx.configForms 的 Context 合并拉进来。\\n// 值导入会内联出重复的运行时实例，跨插件协作只能走 cordis 服务。\\nimport type {} from '@deepseek-ai/dsh-client-ui-renderer/client'\\nimport type {} from '@deepseek-ai/dsh-client-ui-theme/client'\\nimport type {} from '@deepseek-ai/dsh-client-ui-settings/client'\\nimport { SETTINGS_NAMESPACE, type JoiSettings, type Skin } from '../contract.ts'\\nimport { SuitRuntime } from './suit.ts'\\nimport { Surfaces } from './surfaces.ts'\\nimport { SuitRow, type SuitRowInjected } from './SuitRow.tsx'\\nimport { createSuitRowStore, type Preference } from './suit-row-store.ts'\\nimport { installFavicon } from './favicon.ts'\\n\\n/**\\n * 需要的服务。\\n * · theme —— token 覆盖层与明暗偏好。\\n * · slots —— 换装行的注册位。\\n * · configForms —— 衣装偏好的持久化通道（dsh 0.1.7-rc.1 起取代 settingsScope）。\\n */\\nexport const inject = ['theme', 'slots', 'configForms']\\n\\n/** 装饰层暴露给回归脚本的读数入口。 */\\ndeclare global {\\n  interface Window {\\n    /** 四象限回归断言读这里；生产环境留着无害，它只读不写。 */\\n    __joi?: () => unknown\\n  }\\n}\\n\\n/**\\n * 浏览器插件体。\\n * @param ctx - 客户端 cordis 上下文。\\n */\\nexport function apply(ctx: ClientContext): void {\\n  // 自有命名空间。不复用 ui-theme 的：它的偏好白名单只认 light/dark/system，\\n  // 自定义衣装 id 存不进去。服务名与取法在 0.1.7-rc.1 换代：settingsScope.bind\\n  // → configForms.get（entry id 即命名空间），返回对象仍是\\n  // getSnapshot/subscribe/set/unset 那一套，SuitRuntime 无需改动。\\n  // 远端浏览器拿不到与特权设置服务时会给出 unavailable 快照，\\n  // SuitRuntime 退化为进程内偏好——与内置行同款降级。\\n  const scope = ctx.configForms.get<JoiSettings>(SETTINGS_NAMESPACE)\\n\\n  const suits = new SuitRuntime(ctx.theme, scope)\\n  suits.start()\\n  const surfaces = new Surfaces(suits.skin, () => suits.persistence)\\n  surfaces.setSettings(suits.flags)\\n\\n  ctx.effect(() => suits.subscribe((skin, flags) => {\\n    surfaces.setSuit(skin)\\n    surfaces.setSettings(flags)\\n  }), 'joi-theme: 皮肤与设置 → 装饰层')\\n\\n  // 🍊 favicon 也归主题：原生态下要把原图标还回去，否则标签页还挂着橘子。\\n  ctx.effect(() => {\\n    let undo: (() => void) | undefined = suits.isNative ? undefined : installFavicon()\\n    const off = suits.subscribe(() => {\\n      undo?.()\\n      undo = suits.isNative ? undefined : installFavicon()\\n    })\\n    return () => { off(); undo?.() }\\n  }, 'joi-theme: 🍊 favicon')\\n  ctx.effect(() => () => { surfaces.dispose() }, 'joi-theme: 装饰层')\\n  ctx.effect(() => () => { suits.dispose() }, 'joi-theme: token 覆盖层')\\n\\n  installSuitRow(ctx, suits)\\n\\n  // 量测入口。回归脚本用它取几何读数，比截图比对稳定得多。\\n  window.__joi = () => surfaces.metrics()\\n  ctx.effect(() => () => { delete window.__joi }, 'joi-theme: 量测入口')\\n}\\n\\n/**\\n * 用「换装」行遮蔽内置的「外观」行。\\n *\\n * 同 slot、同 id、priority −1：一格里最低 priority 的那条渲染，内置那条\\n * （priority 默认 0）被遮住但仍在册，本插件卸载后它自动回归。\\n * @param ctx - 客户端上下文。\\n * @param suits - 衣装运行时。\\n */\\nfunction installSuitRow(ctx: ClientContext, suits: SuitRuntime): void {\\n  const store = createSuitRowStore()\\n  let bound: BoundActions<typeof store> | undefined\\n\\n  const preference = (): Preference => ctx.theme.getTheme().preference\\n  const sync = (): void => { bound?.sync(suits.skin, preference(), suits.flags) }\\n\\n  ctx.on('theme/change', sync)\\n  ctx.effect(() => suits.subscribe(sync), 'joi-theme: 换装行同步')\\n\\n  const injected = (actions: BoundActions<typeof store>): SuitRowInjected => {\\n    bound = actions\\n    // 从取值器再同步一次：注册到首次渲染之间的事件不会丢。\\n    sync()\\n    return {\\n      setSuit: (skin: Skin) => { suits.setSuit(skin) },\\n      // 明暗转交给 theme 服务。插件不碰 body 属性——那是 presenter 的私产。\\n      setTheme: (id: Preference) => { ctx.theme.setTheme(id) },\\n      setMinimalMode: (on: boolean) => { suits.setMinimalMode(on) },\\n      setAntiOcclusion: (on: boolean) => { suits.setAntiOcclusion(on) },\\n    }\\n  }\\n\\n  ctx.slots.inject('settings.general.item', () => ctx.slots.register({\\n    name: 'settings.general.item',\\n    id: 'appearance',\\n    priority: -1,\\n    order: 10,\\n    store,\\n    inject: injected,\\n  }, SuitRow))\\n}\\n\"\n    },\n    {\n      \"path\": \"src/client/suit.ts\",\n      \"content\": \"/**\\n * 衣装状态：当前是哪一套、怎么换、怎么记住。\\n *\\n * 三条约束决定了这里的形状：\\n *   · 互斥。两套衣装各是一层 overrideTokens，切换必须「先卸后挂」。\\n *     叠加层是按 seq 后来居上逐 token 合并的，两层并存不会得到后一套，\\n *     只会得到「后一套盖住了前一套里同名的部分」——也就是混色。\\n *   · 明暗不归我们。body[data-ds-dark-theme] 是 ui-layout presenter 的私产，\\n *     外部写会被它改回去。衣装只管色相，明暗永远由 app 的外观设置驱动。\\n *   · 偏好要能存。ui-theme 的偏好白名单只认 light/dark/system；衣装值走\\n *     本插件 ConfigForm，并兼容迁移此前存在 localStorage 的选择。\\n */\\nimport type { ConfigForm } from '@deepseek-ai/dsh-client-ui-settings/client'\\nimport {\\n  DEFAULT_SKIN, DEFAULT_SUIT, SUIT_FIELD,\\n  MINIMAL_MODE_FIELD, ANTI_OCCLUSION_FIELD,\\n  DEFAULT_MINIMAL_MODE, DEFAULT_ANTI_OCCLUSION,\\n  isSkin, type JoiSettings, type Skin, type Suit,\\n} from '../contract.ts'\\nimport { tokensFor, type TokenOverrides } from './tokens.ts'\\n\\n/** 挂载/卸载一层 token 覆盖的最小面，便于测试替身。 */\\nexport interface TokenLayerHost {\\n  /**\\n   * 挂一层覆盖。\\n   * @param source - 层标识（同名后挂会替换前一层）。\\n   * @param tokens - 覆盖表。\\n   * @returns 卸载该层的 disposer。\\n   */\\n  overrideTokens(source: string, tokens: TokenOverrides): () => void\\n}\\n\\n/** 覆盖层标识。两套衣装共用同一个 source，保证任意时刻至多一层。 */\\nconst LAYER = 'dsh-joi-channel-theme'\\n\\n/**\\n * 历史 localStorage 键。旧版选择会在 Host 表单 ready 且可写时迁移到 ConfigForm；\\n * 此键仍作为兼容读取和 Host 表单不可用时的本地兜底。\\n */\\nconst LOCAL_KEY = 'dsh-joi-channel-theme.suit'\\n\\n/** 特性开关快照。 */\\nexport interface SuitFlags {\\n  minimalMode: boolean\\n  antiOcclusion: boolean\\n}\\n\\ntype FlagField = keyof SuitFlags\\nconst FLAG_FIELDS = [MINIMAL_MODE_FIELD, ANTI_OCCLUSION_FIELD] as const\\n\\n/** 衣装变化的订阅者。 */\\nexport type SuitListener = (skin: Skin, flags: SuitFlags) => void\\n\\n/**\\n * 衣装运行时：持有当前衣装、唯一的 token 层，以及偏好读写。\\n */\\nexport class SuitRuntime {\\n  private current: Skin = DEFAULT_SKIN\\n  private readonly currentFlags: SuitFlags = {\\n    minimalMode: DEFAULT_MINIMAL_MODE,\\n    antiOcclusion: DEFAULT_ANTI_OCCLUSION,\\n  }\\n  /** 尚未被 Host 确认的选择跨 loading/只读快照保留，与衣装相同。 */\\n  private readonly pendingLocalFlags = new Map<FlagField, boolean>()\\n  private readonly pendingFlagWrites = new Set<FlagField>()\\n  private readonly lastFlagWriteAttempts = new Map<FlagField, { value: boolean, revision: number | undefined }>()\\n  private detach: (() => void) | undefined\\n  private readonly listeners = new Set<SuitListener>()\\n  /** 用户是否已明确选过。未选过就不写盘——首装不该在设置文档里留痕。 */\\n  private chosen = false\\n  /** 本地选择尚未被 Host 接收时，挡住更早的默认值或用户快照。 */\\n  private pendingLocalSuit: Skin | undefined\\n  /** 宿主写入回包前按衣装去重。 */\\n  private readonly pendingHostWrites = new Set<Skin>()\\n  /** 同一 Host revision 对同一衣装只尝试一次；新快照可触发一次有界重试。 */\\n  private lastHostWriteAttempt: { suit: Skin, revision: number | undefined } | undefined\\n  private stopWatchingScope: (() => void) | undefined\\n  private disposed = false\\n  /** 关掉主题前那套衣装。再打开时回到它，而不是粗暴地回到默认。 */\\n  private lastSuit: Suit = DEFAULT_SUIT\\n\\n  private readonly host: TokenLayerHost\\n  private readonly scope: ConfigForm<JoiSettings> | undefined\\n\\n  /**\\n   * @param host - token 覆盖宿主（生产环境是 ctx.theme）。\\n   * @param scope - 本插件自有 ConfigForm；不可用时使用浏览器本地偏好。\\n   */\\n  constructor(host: TokenLayerHost, scope: ConfigForm<JoiSettings> | undefined) {\\n    this.host = host\\n    this.scope = scope\\n  }\\n\\n  /** @returns 当前皮肤（含 native）。 */\\n  get skin(): Skin {\\n    return this.current\\n  }\\n\\n  /**\\n   * @returns 装饰层该用哪套衣装的素材。原生态下没有\\\"当前衣装\\\"可言，\\n   *          返回默认套只是给素材一个基准——原生态下装饰层本就不出图。\\n   */\\n  get suit(): Suit {\\n    return this.current === 'native' ? DEFAULT_SUIT : this.current\\n  }\\n\\n  /** @returns 是否处于原生态（不着色、不装饰）。 */\\n  get isNative(): boolean {\\n    return this.current === 'native'\\n  }\\n\\n  /** @returns 当前各特性开关快照。 */\\n  get flags(): SuitFlags {\\n    return { ...this.currentFlags }\\n  }\\n\\n  /** @returns 是否处于简约模式。 */\\n  get isMinimalMode(): boolean {\\n    return this.currentFlags.minimalMode\\n  }\\n\\n  /** @returns 是否开启 Q 版形象防遮挡。 */\\n  get isAntiOcclusion(): boolean {\\n    return this.currentFlags.antiOcclusion\\n  }\\n\\n  /**\\n   * 设置简约模式开关。\\n   * @param on - 是否开启。\\n   * @param persist - 是否持久化。\\n   */\\n  setMinimalMode(on: boolean, persist = true): void {\\n    this.setFlag(MINIMAL_MODE_FIELD, on, persist)\\n  }\\n\\n  /**\\n   * 设置 Q 版形象防遮挡开关。\\n   * @param on - 是否开启。\\n   * @param persist - 是否持久化。\\n   */\\n  setAntiOcclusion(on: boolean, persist = true): void {\\n    this.setFlag(ANTI_OCCLUSION_FIELD, on, persist)\\n  }\\n\\n  /**\\n   * 总开关。关 = 切到原生；开 = 回到关掉前那套衣装。\\n   * @param on - 是否让主题生效。\\n   */\\n  setEnabled(on: boolean): void {\\n    this.setSuit(on ? this.lastSuit : 'native')\\n  }\\n\\n  /**\\n   * @returns 持久化通道的实况。`unavailable` / `memory` 表示这台机器上\\n   *          衣装偏好只在进程内有效——这是降级而不是故障，但必须能看见，\\n   *          否则「选了却没记住」会被当成随机 bug 反复排查。\\n   */\\n  get persistence(): { channel: string, hostStatus: string, stored: unknown } {\\n    const snap = this.scope?.getSnapshot()\\n    return {\\n      // Host 表单 ready 时以宿主设置文档为主；否则使用 localStorage 兜底。\\n      channel: snap?.status === 'ready' && snap.writable ? 'host' : 'local',\\n      hostStatus: snap?.status ?? 'unbound',\\n      stored: this.read(),\\n    }\\n  }\\n\\n  /**\\n   * 读回持久偏好：宿主原始用户层优先，其次旧 localStorage 键。\\n   * ConfigForm.value 已应用 schema 默认值，不能用它判断用户是否明确选择。\\n   * @returns 存着的衣装，没有则 undefined。\\n   */\\n  private read(): Skin | undefined {\\n    const fromHost = this.explicitHostSuit()\\n    if (fromHost !== undefined) return fromHost\\n    return this.readLegacy()\\n  }\\n\\n  /**\\n   * ConfigForm.value 已应用 schema 默认值，只有原始 user 层的字段存在性\\n   * 能证明是宿主显式选择（即使值恰好等于默认值也一样）。\\n   */\\n  private explicitHostSuit(): Skin | undefined {\\n    const snapshot = this.scope?.getSnapshot()\\n    if (snapshot?.status !== 'ready') return undefined\\n    const user = snapshot.user\\n    if (typeof user !== 'object' || user === null || Array.isArray(user)) return undefined\\n    const suit = Reflect.get(user, SUIT_FIELD)\\n    return isSkin(suit) ? suit : undefined\\n  }\\n\\n  /** @returns 旧版保存在 localStorage 中的合法衣装值。 */\\n  private readLegacy(): Skin | undefined {\\n    try {\\n      const local = globalThis.localStorage?.getItem(LOCAL_KEY)\\n      if (isSkin(local)) return local\\n    } catch {\\n      // 隐私模式 / 禁用存储：读不到就当没存过，不是错误。\\n    }\\n    return undefined\\n  }\\n\\n  /**\\n   * 读回各特性开关配置。\\n   */\\n  private readFlags(): Partial<SuitFlags> {\\n    const snapshot = this.scope?.getSnapshot()\\n    if (snapshot?.status !== 'ready') return {}\\n\\n    const extract = (field: FlagField): boolean | undefined => {\\n      const user = snapshot.user\\n      if (typeof user === 'object' && user !== null && !Array.isArray(user)) {\\n        const explicit: unknown = Reflect.get(user, field)\\n        if (typeof explicit === 'boolean') return explicit\\n      }\\n      const value = snapshot.value?.[field]\\n      return typeof value === 'boolean' ? value : undefined\\n    }\\n\\n    return {\\n      minimalMode: extract(MINIMAL_MODE_FIELD),\\n      antiOcclusion: extract(ANTI_OCCLUSION_FIELD),\\n    }\\n  }\\n\\n  /**\\n   * 读回持久偏好并挂上对应衣装；无宿主/旧值时用默认衣装。\\n   */\\n  start(): void {\\n    this.disposed = false\\n    const stored = this.read()\\n    if (stored !== undefined) {\\n      this.current = stored\\n      this.chosen = true\\n      if (stored !== 'native') this.lastSuit = stored\\n    }\\n    const flags = this.readFlags()\\n    if (flags.minimalMode !== undefined) this.currentFlags.minimalMode = flags.minimalMode\\n    if (flags.antiOcclusion !== undefined) this.currentFlags.antiOcclusion = flags.antiOcclusion\\n\\n    this.mount()\\n    this.stopWatchingScope?.()\\n    this.stopWatchingScope = this.scope?.subscribe(() => this.syncFromHost())\\n    // ConfigForms 可能已在本插件启动前完成首读。\\n    this.syncFromHost()\\n  }\\n\\n  /**\\n   * 合并一次宿主快照，不把 schema 默认值当成用户选择。\\n   * 宿主表单可写时，把旧 localStorage 偏好迁移到新表单。\\n   */\\n  private syncFromHost(): void {\\n    if (this.disposed) return\\n    const snapshot = this.scope?.getSnapshot()\\n    if (snapshot?.status !== 'ready') return\\n\\n    const flags = this.readFlags()\\n    let flagsChanged = false\\n    for (const field of FLAG_FIELDS) {\\n      const pending = this.pendingLocalFlags.get(field)\\n      if (pending !== undefined) {\\n        // 在途写入可能是更早一次点击，必须等它结算后再确认或写最新选择。\\n        if (!this.pendingFlagWrites.has(field) && flags[field] === pending) {\\n          this.pendingLocalFlags.delete(field)\\n        } else {\\n          this.writeFlagHost(field, pending)\\n        }\\n        continue\\n      }\\n      const value = flags[field]\\n      if (value !== undefined && value !== this.currentFlags[field]) {\\n        this.currentFlags[field] = value\\n        flagsChanged = true\\n      }\\n    }\\n    if (flagsChanged) {\\n      this.notify()\\n    }\\n\\n    const explicit = this.explicitHostSuit()\\n    if (this.pendingLocalSuit !== undefined) {\\n      // 只保护还没被 Host 确认的本地操作。确认后，之后的显式 Host 变化可以接管。\\n      if (explicit === this.pendingLocalSuit) {\\n        this.pendingLocalSuit = undefined\\n        return\\n      }\\n      this.writeHost(this.pendingLocalSuit)\\n      return\\n    }\\n\\n    if (explicit !== undefined) {\\n      if (explicit !== this.current) this.setSuit(explicit, false)\\n      return\\n    }\\n\\n    const legacy = this.readLegacy()\\n    if (legacy !== undefined) {\\n      if (legacy !== this.current) this.setSuit(legacy, false)\\n      this.writeHost(legacy)\\n    }\\n  }\\n\\n  /**\\n   * 换一套衣装。相同值的内部回读不重挂或通知；用户明确选择仍会持久化。\\n   * @param suit - 目标衣装。\\n   * @param persist - 是否写回设置文档；来自设置文档的回读要传 false。\\n   */\\n  setSuit(suit: Skin, persist = true): void {\\n    if (persist) {\\n      this.chosen = true\\n      this.pendingLocalSuit = this.explicitHostSuit() === suit ? undefined : suit\\n      this.lastHostWriteAttempt = undefined\\n    }\\n\\n    if (suit === this.current && (this.chosen || !persist)) {\\n      if (persist) this.write(suit)\\n      return\\n    }\\n\\n    if (this.current !== 'native') this.lastSuit = this.current\\n    this.current = suit\\n    // 先卸后挂：同 source 的 overrideTokens 本身就会替换旧层，\\n    // 但显式卸载让「任意时刻至多一层」在代码里看得见，而不是靠实现细节兜着。\\n    this.mount()\\n    if (persist) {\\n      this.write(suit)\\n    }\\n    this.notify()\\n  }\\n\\n  /** 通知全部订阅者最新皮肤与开关状态。 */\\n  private notify(): void {\\n    for (const listener of this.listeners) listener(this.current, this.flags)\\n  }\\n\\n  private setFlag(field: FlagField, value: boolean, persist: boolean): void {\\n    const changed = this.currentFlags[field] !== value\\n    this.currentFlags[field] = value\\n    if (persist) {\\n      this.pendingLocalFlags.set(field, value)\\n      this.lastFlagWriteAttempts.delete(field)\\n    }\\n    if (changed) {\\n      this.notify()\\n    }\\n    if (persist) this.writeFlagHost(field, value)\\n  }\\n\\n  private writeFlagHost(field: FlagField, value: boolean): void {\\n    const snapshot = this.scope?.getSnapshot()\\n    if (this.disposed || !this.scope || snapshot?.status !== 'ready' || !snapshot.writable || this.pendingFlagWrites.has(field)) return\\n    if (this.readFlags()[field] === value) {\\n      this.pendingLocalFlags.delete(field)\\n      return\\n    }\\n    const attempt = this.lastFlagWriteAttempts.get(field)\\n    if (attempt?.value === value && attempt.revision === snapshot.revision) return\\n    this.lastFlagWriteAttempts.set(field, { value, revision: snapshot.revision })\\n    this.pendingFlagWrites.add(field)\\n    void this.scope.set(field, value)\\n      .catch(() => {})\\n      .finally(() => {\\n        this.pendingFlagWrites.delete(field)\\n        this.syncFromHost()\\n      })\\n  }\\n\\n  /**\\n   * 订阅衣装变化。\\n   * @param listener - 变化后调用。\\n   * @returns 取消订阅的 disposer。\\n   */\\n  subscribe(listener: SuitListener): () => void {\\n    this.listeners.add(listener)\\n    return () => { this.listeners.delete(listener) }\\n  }\\n\\n  /** 卸载 token 层并清空订阅。disposer 幂等（HMR 下会被重复调用）。 */\\n  dispose(): void {\\n    this.disposed = true\\n    this.stopWatchingScope?.()\\n    this.stopWatchingScope = undefined\\n    this.detach?.()\\n    this.detach = undefined\\n    this.listeners.clear()\\n  }\\n\\n  /**\\n   * 卸掉旧层再挂新层。原生态只卸不挂。\\n   *\\n   * 只卸就够了：overrideTokens 的 disposer 精确回收它自己那一层，\\n   * 而内置 light/dark 的 tokens 是空对象，层没了就落回 app 原生取值。\\n   */\\n  private mount(): void {\\n    this.detach?.()\\n    this.detach = undefined\\n    if (this.current === 'native') return\\n    this.detach = this.host.overrideTokens(LAYER, tokensFor(this.current))\\n  }\\n\\n  private writeHost(suit: Skin): void {\\n    const snapshot = this.scope?.getSnapshot()\\n    if (!this.scope || snapshot?.status !== 'ready' || !snapshot.writable || this.pendingHostWrites.has(suit)) return\\n    if (this.explicitHostSuit() === suit) return\\n    if (this.lastHostWriteAttempt?.suit === suit && this.lastHostWriteAttempt.revision === snapshot.revision) return\\n    this.lastHostWriteAttempt = { suit, revision: snapshot.revision }\\n    this.pendingHostWrites.add(suit)\\n    void this.scope.set(SUIT_FIELD, suit)\\n      .catch(() => {})\\n      .finally(() => {\\n        this.pendingHostWrites.delete(suit)\\n        this.syncFromHost()\\n      })\\n  }\\n\\n  private write(suit: Skin): void {\\n    this.writeHost(suit)\\n    // 每次明确选择也同步旧键，作为宿主表单不可用时的 origin-local 兜底。\\n    try {\\n      globalThis.localStorage?.setItem(LOCAL_KEY, suit)\\n    } catch {\\n      // 存储可能被禁用；此时由宿主表单或当前进程保留选择。\\n    }\\n  }\\n}\\n\"\n    }\n  ],\n  \"inventory\": {\n    \"schema_version\": 1,\n    \"revision\": \"343fd7c02c37ef9a6c1fc20ddcb417fd35d75611\",\n    \"component\": \"\",\n    \"coverage\": \"git tracked files at exact commit; component scope only\",\n    \"omitted_non_regular\": [],\n    \"tools\": {\n      \"loc\": {\n        \"name\": \"sloc\",\n        \"version\": \"0.3.2\",\n        \"command\": \"node node_modules/sloc/bin/sloc --format json --details <selected-files-directory>\"\n      },\n      \"parser\": {\n        \"name\": \"typescript\",\n        \"version\": \"5.9.3\"\n      }\n    },\n    \"content_digest\": \"97a220f44fc195f8d97417f79013775c3dbe7c40709e3fa39ed595c24e43d387\",\n    \"groups\": [\n      {\n        \"extension\": \".md\",\n        \"role\": \"source\",\n        \"files\": 8,\n        \"lines\": 2015,\n        \"words\": 16247\n      },\n      {\n        \"extension\": \".mjs\",\n        \"role\": \"source\",\n        \"files\": 5,\n        \"lines\": 668,\n        \"code\": 448,\n        \"comments\": 165,\n        \"blank\": 72\n      },\n      {\n        \"extension\": \".ts\",\n        \"role\": \"source\",\n        \"files\": 14,\n        \"lines\": 2990,\n        \"code\": 1550,\n        \"comments\": 1211,\n        \"blank\": 237\n      },\n      {\n        \"extension\": \".tsx\",\n        \"role\": \"source\",\n        \"files\": 2,\n        \"lines\": 436,\n        \"code\": 268,\n        \"comments\": 145,\n        \"blank\": 28\n      },\n      {\n        \"extension\": \".mjs\",\n        \"role\": \"test\",\n        \"files\": 3,\n        \"lines\": 1213,\n        \"code\": 1076,\n        \"comments\": 4,\n        \"blank\": 133\n      }\n    ],\n    \"excluded\": [],\n    \"skills\": {\n      \"entry_candidates\": [],\n      \"non_example_candidates\": 0,\n      \"status\": \"ownership_and_runtime_registration_require_review\"\n    },\n    \"capabilities\": {\n      \"agents\": [],\n      \"tools\": [],\n      \"commands\": [],\n      \"events\": [\n        {\n          \"path\": \"src/client/index.tsx\",\n          \"line\": 103,\n          \"api\": \"ctx.on\",\n          \"name\": \"theme/change\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        }\n      ],\n      \"timers\": [\n        {\n          \"path\": \"src/client/dom.ts\",\n          \"line\": 95,\n          \"api\": \"setTimeout\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        }\n      ],\n      \"ui\": [\n        {\n          \"path\": \"src/client/index.tsx\",\n          \"line\": 119,\n          \"api\": \"ctx.slots.register\",\n          \"name\": \"settings.general.item\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        }\n      ]\n    },\n    \"capability_summary\": {\n      \"agents\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"tools\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"commands\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"events\": {\n        \"literal_names\": [\n          \"theme/change\"\n        ],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 1,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"timers\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 1,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"ui\": {\n        \"literal_names\": [\n          \"settings.general.item\"\n        ],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 1,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      }\n    },\n    \"parse_errors\": [],\n    \"limitations\": [\n      \"LOC uses pinned sloc total; comment and source counts can overlap. Files use visible synthetic staging names because sloc ignores dot-prefixed paths; Markdown is staged as HTML for total lines only, and cjs/mts/cts are staged as js/ts because CLI aliases are ineffective.\",\n      \"Markdown words: one Han character or one contiguous non-Han letter/number word; markup and fenced code included.\",\n      \"Generated/vendor exclusions are heuristics; manually identify copied or bundled third-party code.\",\n      \"Agent counts are preset-definition candidates, not AGENTS.md, prompt roles, spawned instances or runtime availability.\",\n      \"Zero static candidates means not detected, not confirmed absent. YAML/JSON preset composition, aliases, dynamic factories and external providers need manual review.\"\n    ]\n  }\n}\n",
+            "sha256": "382700f48968bab42c170228a815198783f7f619c7e86eebadf2344e37397860"
+        }
+    },
+    "unavailable_artifacts": []
+}

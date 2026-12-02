@@ -1,47 +1,34 @@
 {
     "repository": "Microqian2th/dsh-codex-effort-slider",
     "repository_id": 1404377390,
-    "captured_at": "2026-11-11T01:54:58.798Z",
-    "window_start": "2026-10-12T01:54:58.798Z",
-    "stars": 260,
-    "pushed_at": "2026-11-10T17:35:41Z",
+    "captured_at": "2026-12-02T04:21:16.756Z",
+    "window_start": "2026-11-02T04:21:16.756Z",
+    "stars": 291,
+    "pushed_at": "2026-11-18T19:14:56Z",
     "issues": {
-        "open": 3,
-        "closed": 8,
-        "created_30d": null,
-        "closed_30d": null,
-        "updated_30d": null
+        "open": 5,
+        "closed": 11,
+        "created_30d": 6,
+        "closed_30d": 3,
+        "updated_30d": 6
     },
-    "errors": [
-        {
-            "target": "created_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3AMicroqian2th%2Fdsh-codex-effort-slider%20is%3Aissue%20created%3A2026-10-12T01%3A54%3A58.798Z..2026-11-11T01%3A54%3A58.798Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID E9B4:3D16F1:11ED83:1311A9:6AF3CC26 and timestamp 2026-11-11 02:00:07 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "closed_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3AMicroqian2th%2Fdsh-codex-effort-slider%20is%3Aissue%20is%3Aclosed%20closed%3A2026-10-12T01%3A54%3A58.798Z..2026-11-11T01%3A54%3A58.798Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID E9C0:3D0082:1215C2:1339CB:6AF3CC2A and timestamp 2026-11-11 02:00:12 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "updated_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3AMicroqian2th%2Fdsh-codex-effort-slider%20is%3Aissue%20updated%3A2026-10-12T01%3A54%3A58.798Z..2026-11-11T01%3A54%3A58.798Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 90E0:13B02C:114787:126A88:6AF3CC2F and timestamp 2026-11-11 02:00:16 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        }
-    ],
+    "errors": [],
     "archived": false,
     "npm": {
         "package_name": "dsh-codex-effort-slider",
-        "captured_at": "2026-11-09T19:53:03.038Z",
-        "window_start": "2026-10-10",
-        "window_end": "2026-11-08",
-        "downloads_30d": 9207,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-10:2026-11-08/dsh-codex-effort-slider",
+        "captured_at": "2026-12-02T02:45:46.589Z",
+        "window_start": "2026-11-02",
+        "window_end": "2026-12-01",
+        "downloads_30d": 12238,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-02:2026-12-01/dsh-codex-effort-slider",
         "error": null,
         "publication": {
             "first_published_at": "2026-10-14T17:13:50.451Z",
-            "captured_at": "2026-11-09T19:53:03.038Z",
+            "captured_at": "2026-12-02T02:45:46.589Z",
             "source_url": "https://registry.npmjs.org/dsh-codex-effort-slider",
             "error": null,
-            "latest_version": "1.1.4",
-            "latest_published_at": "2026-10-29T15:30:53.962Z",
+            "latest_version": "1.1.9",
+            "latest_published_at": "2026-11-18T19:09:00.396Z",
             "latest_error": null
         }
     }

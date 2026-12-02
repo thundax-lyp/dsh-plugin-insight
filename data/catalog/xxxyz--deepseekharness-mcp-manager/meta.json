@@ -1,0 +1,45 @@
+{
+    "repository": "xxxyz/DeepSeekHarness-MCP-Manager",
+    "repository_id": 1338080210,
+    "captured_at": "2026-12-02T04:21:16.756Z",
+    "window_start": "2026-11-02T04:21:16.756Z",
+    "stars": 25,
+    "pushed_at": "2026-11-02T02:34:23Z",
+    "issues": {
+        "open": 6,
+        "closed": 2,
+        "created_30d": 1,
+        "closed_30d": 1,
+        "updated_30d": 2
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-02T03:38:21.551Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "55eee059a45e28669256741535962728271301f1",
+        "blob_sha": "6fb2293b0e4c4551c522551ac4e4bb8a5851407f",
+        "errors_blob_sha": "1c468a529a786760980288ae9699c4672e11423a",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "@xxxyz/dsh-mcp-manager",
+        "captured_at": "2026-12-01T05:50:15.276Z",
+        "window_start": "2026-11-01",
+        "window_end": "2026-11-30",
+        "downloads_30d": 2516,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/%40xxxyz%2Fdsh-mcp-manager",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-08-18T08:43:19.810Z",
+            "captured_at": "2026-12-01T05:50:15.276Z",
+            "source_url": "https://registry.npmjs.org/%40xxxyz%2Fdsh-mcp-manager",
+            "error": null,
+            "latest_version": "3.0.1",
+            "latest_published_at": "2026-11-02T02:35:37.134Z",
+            "latest_error": null
+        }
+    }
+}

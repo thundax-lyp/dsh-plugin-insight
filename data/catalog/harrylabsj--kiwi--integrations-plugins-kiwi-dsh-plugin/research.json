@@ -1,0 +1,440 @@
+{
+    "schema_version": 4,
+    "id": "109d499619f8c07013da66aff1efe8d5",
+    "identity": "github:1322298114:integrations-plugins-kiwi-dsh-plugin",
+    "slug": "harrylabsj--kiwi--integrations-plugins-kiwi-dsh-plugin",
+    "data": {
+        "catalog.plugins": {
+            "id": "github:1322298114:integrations-plugins-kiwi-dsh-plugin",
+            "repository_id": 1322298114,
+            "component_id": "integrations-plugins-kiwi-dsh-plugin",
+            "repository": "harrylabsj/kiwi",
+            "path": "integrations/plugins/kiwi-dsh-plugin",
+            "aliases": [],
+            "name": "Kiwi DSH 采购助手",
+            "entry_type": "plugin",
+            "technical_category": "tools-integration",
+            "business_category": "office-operations",
+            "tags": [],
+            "availability": "unknown",
+            "research_depth": "source",
+            "fingerprints": {
+                "directory": "4d62d4404f848105ca20ff8551b27b5b247c5afef2709fb51896c163e2b3202f",
+                "code": "a4590558491817b4874a65e5a834d071714d62c5",
+                "maintenance": "c52d1f520a001433bbd427eebc6b150b6e1e0870f1e1f4500c6de8dafb97f027"
+            },
+            "sources": [
+                {
+                    "id": "2026-12-02-03-github-1322298114-integrations-plugins-kiwi-dsh-plugin-directory-0",
+                    "url": "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin",
+                    "revision": "8d8c8abdae21e1d80c66cb12006551393ed663fa",
+                    "retrieved_at": "2026-12-02T04:38:02.751Z",
+                    "membership": "present"
+                }
+            ],
+            "evidence": [
+                {
+                    "id": "2026-12-02-03-github-1322298114-integrations-plugins-kiwi-dsh-plugin-author",
+                    "kind": "author_claim",
+                    "url": "https://github.com/harrylabsj/kiwi/blob/a4590558491817b4874a65e5a834d071714d62c5/integrations/plugins/kiwi-dsh-plugin/README.md",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/harrylabsj/kiwi",
+                            "commit": "a4590558491817b4874a65e5a834d071714d62c5",
+                            "path": "integrations/plugins/kiwi-dsh-plugin/README.md",
+                            "content_sha256": "92507ef122843e22fc16ebfa34b1d38d66cd088ac18136e9388160ade1a2f24d"
+                        }
+                    ],
+                    "revision": "a4590558491817b4874a65e5a834d071714d62c5",
+                    "captured_at": "2026-12-02T04:38:02.751Z",
+                    "summary": "在 DSH 装采购技能和独立 MCP 服务接线。",
+                    "artifact": "data/runs/2026-12-02-03/harrylabsj--kiwi--integrations-plugins-kiwi-dsh-plugin/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "功能摘要根据作者固定版本材料归纳，不是逐字引文或独立效果验证。"
+                    ]
+                },
+                {
+                    "id": "2026-12-02-03-github-1322298114-integrations-plugins-kiwi-dsh-plugin-source",
+                    "kind": "source_inspection",
+                    "url": "https://github.com/harrylabsj/kiwi/blob/a4590558491817b4874a65e5a834d071714d62c5/integrations/plugins/kiwi-dsh-plugin/package.json",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/harrylabsj/kiwi",
+                            "commit": "a4590558491817b4874a65e5a834d071714d62c5",
+                            "path": "integrations/plugins/kiwi-dsh-plugin/package.json",
+                            "content_sha256": "616feba7050fafd08c987761f1a78c6c7381a475f012d6220518e17c27ae106b"
+                        },
+                        {
+                            "repository_url": "https://github.com/harrylabsj/kiwi",
+                            "commit": "a4590558491817b4874a65e5a834d071714d62c5",
+                            "path": "integrations/plugins/kiwi-dsh-plugin/cordis.patch.yml",
+                            "content_sha256": "27c0d5a81b62709ba9bc74e191165c7a7512a89d464280122d453ab6ac24168b"
+                        },
+                        {
+                            "repository_url": "https://github.com/harrylabsj/kiwi",
+                            "commit": "a4590558491817b4874a65e5a834d071714d62c5",
+                            "path": "integrations/plugins/kiwi-dsh-plugin/lib/index.js",
+                            "content_sha256": "433bbfd2b1ec476a843738bcdaecbd1d9ae36a0e618606ce0618192f575a5f05"
+                        },
+                        {
+                            "repository_url": "https://github.com/harrylabsj/kiwi",
+                            "commit": "a4590558491817b4874a65e5a834d071714d62c5",
+                            "path": "integrations/plugins/kiwi-dsh-plugin/skills/kiwi-buyer/SKILL.md",
+                            "content_sha256": "41cc2005681ed38c4590929b9f383f4896084711b281442d439bc4e10cabe5b8"
+                        }
+                    ],
+                    "revision": "a4590558491817b4874a65e5a834d071714d62c5",
+                    "captured_at": "2026-12-02T04:38:02.751Z",
+                    "summary": "核查 integrations/plugins/kiwi-dsh-plugin/package.json、integrations/plugins/kiwi-dsh-plugin/cordis.patch.yml、integrations/plugins/kiwi-dsh-plugin/lib/index.js、integrations/plugins/kiwi-dsh-plugin/skills/kiwi-buyer/SKILL.md；Patch 将技能及 stdio 客户端作为两行独立安装。运行时通过浮动 npm 版本解析服务，固定插件源码不能证明所取服务版本。MCP 启动容错允许技能存在却没有可调用的服务。采购批准和资金处理须依本组织现行权限。",
+                    "artifact": "data/runs/2026-12-02-03/harrylabsj--kiwi--integrations-plugins-kiwi-dsh-plugin/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "仅研究固定组件与已引证的直接依赖。",
+                        "只执行本工程的统计和结构验证；没有执行目标插件、测试、安装或真实宿主验收。",
+                        "GitHub/npm 活跃度只作采集背景，未核实独立用户采用或同条件收益对照。"
+                    ]
+                }
+            ],
+            "findings": [
+                {
+                    "id": "scenario",
+                    "topic": "positioning",
+                    "basis": "interpretation",
+                    "text": "维护询价与审批流程的采购团队",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1322298114-integrations-plugins-kiwi-dsh-plugin-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1322298114:integrations-plugins-kiwi-dsh-plugin",
+                            "area": "code",
+                            "fingerprint": "a4590558491817b4874a65e5a834d071714d62c5"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:38:02.751Z",
+                    "status": "current"
+                },
+                {
+                    "id": "mechanism",
+                    "topic": "mechanism",
+                    "basis": "supported",
+                    "text": "Patch 将技能及 stdio 客户端作为两行独立安装。运行时通过浮动 npm 版本解析服务，固定插件源码不能证明所取服务版本。MCP 启动容错允许技能存在却没有可调用的服务。采购批准和资金处理须依本组织现行权限。",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1322298114-integrations-plugins-kiwi-dsh-plugin-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1322298114:integrations-plugins-kiwi-dsh-plugin",
+                            "area": "code",
+                            "fingerprint": "a4590558491817b4874a65e5a834d071714d62c5"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:38:02.751Z",
+                    "status": "current"
+                },
+                {
+                    "id": "scope",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "仅研究固定组件与已引证的直接依赖。",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1322298114-integrations-plugins-kiwi-dsh-plugin-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1322298114:integrations-plugins-kiwi-dsh-plugin",
+                            "area": "code",
+                            "fingerprint": "a4590558491817b4874a65e5a834d071714d62c5"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:38:02.751Z",
+                    "status": "current"
+                },
+                {
+                    "id": "distribution",
+                    "topic": "engineering",
+                    "basis": "supported",
+                    "text": "根安装包声明 DSH bundle。发布物未独立检查。",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1322298114-integrations-plugins-kiwi-dsh-plugin-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1322298114:integrations-plugins-kiwi-dsh-plugin",
+                            "area": "code",
+                            "fingerprint": "a4590558491817b4874a65e5a834d071714d62c5"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:38:02.751Z",
+                    "status": "current"
+                },
+                {
+                    "id": "dependencies",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "#### 启动与依赖\n\n| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |\n| --- | --- | --- | --- |\n| DSH、已授权采购系统 | 必需 | 加载固定接线 | 回原工作流 |",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1322298114-integrations-plugins-kiwi-dsh-plugin-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1322298114:integrations-plugins-kiwi-dsh-plugin",
+                            "area": "code",
+                            "fingerprint": "a4590558491817b4874a65e5a834d071714d62c5"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:38:02.751Z",
+                    "status": "current"
+                },
+                {
+                    "id": "cost",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "#### 成本\n\n| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |\n| --- | --- | --- | --- |\n| 试用 | DSH、已授权采购系统 | 宿主、操作及恢复复核 | 未实测 |",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1322298114-integrations-plugins-kiwi-dsh-plugin-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1322298114:integrations-plugins-kiwi-dsh-plugin",
+                            "area": "code",
+                            "fingerprint": "a4590558491817b4874a65e5a834d071714d62c5"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:38:02.751Z",
+                    "status": "current"
+                },
+                {
+                    "id": "adoption",
+                    "topic": "adoption",
+                    "basis": "interpretation",
+                    "text": "管理询价的团队可先用虚构样本核连接。相比人工转抄各家信息，技能与 MCP 可在同一会话呈现候选并保留审批点。若真实授权、来源或后续状态不清，就回现行人工流程。 [Q03](#research-q03)",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1322298114-integrations-plugins-kiwi-dsh-plugin-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1322298114:integrations-plugins-kiwi-dsh-plugin",
+                            "area": "code",
+                            "fingerprint": "a4590558491817b4874a65e5a834d071714d62c5"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:38:02.751Z",
+                    "status": "current"
+                },
+                {
+                    "id": "value",
+                    "topic": "business_value",
+                    "basis": "interpretation",
+                    "text": "#### 效果\n\n| 效果项 | 当前证据支持 | 尚不能确定 |\n| --- | --- | --- |\n| 增量 | 在 DSH 装采购技能和独立 MCP 服务接线。 | 实际收益未测 |",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1322298114-integrations-plugins-kiwi-dsh-plugin-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1322298114:integrations-plugins-kiwi-dsh-plugin",
+                            "area": "code",
+                            "fingerprint": "a4590558491817b4874a65e5a834d071714d62c5"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:38:02.751Z",
+                    "status": "current"
+                },
+                {
+                    "id": "engineering",
+                    "topic": "engineering",
+                    "basis": "interpretation",
+                    "text": "Patch 将技能及 stdio 客户端作为两行独立安装。运行时通过浮动 npm 版本解析服务，固定插件源码不能证明所取服务版本。MCP 启动容错允许技能存在却没有可调用的服务。采购批准和资金处理须依本组织现行权限。",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1322298114-integrations-plugins-kiwi-dsh-plugin-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1322298114:integrations-plugins-kiwi-dsh-plugin",
+                            "area": "code",
+                            "fingerprint": "a4590558491817b4874a65e5a834d071714d62c5"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:38:02.751Z",
+                    "status": "current"
+                },
+                {
+                    "id": "contribution",
+                    "topic": "technical_innovation",
+                    "basis": "interpretation",
+                    "text": "在 DSH 装采购技能和独立 MCP 服务接线。 [Q01](#research-q01)",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1322298114-integrations-plugins-kiwi-dsh-plugin-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1322298114:integrations-plugins-kiwi-dsh-plugin",
+                            "area": "code",
+                            "fingerprint": "a4590558491817b4874a65e5a834d071714d62c5"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:38:02.751Z",
+                    "status": "current"
+                },
+                {
+                    "id": "critical_question",
+                    "topic": "limitations",
+                    "basis": "supported",
+                    "text": "同一插件可得到不同服务行为。[Q02](#research-q02)",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1322298114-integrations-plugins-kiwi-dsh-plugin-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1322298114:integrations-plugins-kiwi-dsh-plugin",
+                            "area": "code",
+                            "fingerprint": "a4590558491817b4874a65e5a834d071714d62c5"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:38:02.751Z",
+                    "status": "current"
+                },
+                {
+                    "id": "innovation_hypothesis",
+                    "topic": "technical_innovation",
+                    "basis": "unverified",
+                    "text": "离线观察未经审批时如何结束，真实审批保持人工。[Q03](#research-q03)",
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1322298114-integrations-plugins-kiwi-dsh-plugin-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1322298114:integrations-plugins-kiwi-dsh-plugin",
+                            "area": "code",
+                            "fingerprint": "a4590558491817b4874a65e5a834d071714d62c5"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T04:38:02.751Z",
+                    "status": "current"
+                }
+            ],
+            "last_checked_at": "2026-12-02T04:38:02.751Z",
+            "innovation_scores": {
+                "rubric": "innovation-v1",
+                "revision": "a4590558491817b4874a65e5a834d071714d62c5",
+                "reviewed_at": "2026-12-02T04:38:02.751Z",
+                "status": "current",
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1322298114:integrations-plugins-kiwi-dsh-plugin",
+                        "area": "code",
+                        "fingerprint": "a4590558491817b4874a65e5a834d071714d62c5"
+                    }
+                ],
+                "technical": {
+                    "criteria": {
+                        "novelty": 9,
+                        "mechanism": 15,
+                        "transferability": 10,
+                        "simplification": 4
+                    },
+                    "rationale": "在 DSH 装采购技能和独立 MCP 服务接线。 [Q01](#research-q01)",
+                    "basis": "interpretation",
+                    "score": 38,
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1322298114-integrations-plugins-kiwi-dsh-plugin-source"
+                    ]
+                },
+                "business": {
+                    "criteria": {
+                        "workflow": 18,
+                        "delivery": 8,
+                        "reach": 5,
+                        "economics": 4
+                    },
+                    "rationale": "维护询价与审批流程的采购团队。离线观察未经审批时如何结束，真实审批保持人工。[Q03](#research-q03)",
+                    "basis": "interpretation",
+                    "score": 35,
+                    "evidence_ids": [
+                        "2026-12-02-03-github-1322298114-integrations-plugins-kiwi-dsh-plugin-source"
+                    ]
+                }
+            },
+            "recommendation": {
+                "rubric": "adoption-v1",
+                "decision": "observe",
+                "reason": "管理询价的团队可先用虚构样本核连接。相比人工转抄各家信息，技能与 MCP 可在同一会话呈现候选并保留审批点。若真实授权、来源或后续状态不清，就回现行人工流程。",
+                "criteria": {
+                    "scenario": {
+                        "score": 15,
+                        "rationale": "[Q01](#research-q01) 的 integrations/plugins/kiwi-dsh-plugin/lib/index.js:32–48 可核对「维护询价与审批流程的采购团队」的任务场景，超过 8 分一般性需求；真实供应商响应和工作节省未验证，不到 23。"
+                    },
+                    "advantage": {
+                        "score": 13,
+                        "rationale": "[Q02](#research-q02) 的 integrations/plugins/kiwi-dsh-plugin/cordis.patch.yml:17–35 已有独立服务、浮动包与启动容错。，超过 6 分静态介绍；服务实际解析、依赖和停用未运行，不到 19。"
+                    },
+                    "evidence": {
+                        "score": 13,
+                        "rationale": "[Q02](#research-q02) 的 integrations/plugins/kiwi-dsh-plugin/cordis.patch.yml:17–35 及 [Q03](#research-q03) 的 integrations/plugins/kiwi-dsh-plugin/skills/kiwi-buyer/SKILL.md:95–100 可核真实边界，超过 6 分入口；无运行证据，不到 19。"
+                    },
+                    "cost": {
+                        "score": 10,
+                        "rationale": "[Q03](#research-q03) 的 integrations/plugins/kiwi-dsh-plugin/skills/kiwi-buyer/SKILL.md:95–100 给出技能写明人工批准与支付边界。，超过 5 分退出无证据；技能提示本身无法证明服务执行约束，不到 15。"
+                    }
+                },
+                "score": 51,
+                "revision": "a4590558491817b4874a65e5a834d071714d62c5",
+                "reviewed_at": "2026-12-02T04:38:02.751Z",
+                "status": "current",
+                "evaluator": "ai",
+                "evidence_ids": [
+                    "2026-12-02-03-github-1322298114-integrations-plugins-kiwi-dsh-plugin-source"
+                ],
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1322298114:integrations-plugins-kiwi-dsh-plugin",
+                        "area": "code",
+                        "fingerprint": "a4590558491817b4874a65e5a834d071714d62c5"
+                    }
+                ]
+            }
+        },
+        "publication.records": {
+            "id": "github:1322298114:integrations-plugins-kiwi-dsh-plugin",
+            "repository": "harrylabsj/kiwi",
+            "path": "integrations/plugins/kiwi-dsh-plugin",
+            "revision": "a4590558491817b4874a65e5a834d071714d62c5",
+            "fingerprints": {
+                "directory": "4d62d4404f848105ca20ff8551b27b5b247c5afef2709fb51896c163e2b3202f",
+                "code": "a4590558491817b4874a65e5a834d071714d62c5",
+                "maintenance": "c52d1f520a001433bbd427eebc6b150b6e1e0870f1e1f4500c6de8dafb97f027"
+            },
+            "source_urls": [
+                "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin"
+            ],
+            "status": "complete",
+            "checked_at": "2026-12-02T04:13:22Z",
+            "analysis_sha256": "d746b541dcf9aca6ab6172a959f655adf3993abc352208e9e20197811626f5b3"
+        },
+        "publication.metadata": "data/catalog/harrylabsj--kiwi--integrations-plugins-kiwi-dsh-plugin/meta.json",
+        "publication.summaries": {
+            "text": "在 DSH 装采购技能和独立 MCP 服务接线。",
+            "revision": "a4590558491817b4874a65e5a834d071714d62c5",
+            "source_url": "https://github.com/harrylabsj/kiwi/blob/a4590558491817b4874a65e5a834d071714d62c5/integrations/plugins/kiwi-dsh-plugin/README.md"
+        },
+        "publication.capabilities": {
+            "revision": "a4590558491817b4874a65e5a834d071714d62c5",
+            "items": {
+                "Skill": "采购和报价流程"
+            },
+            "table": "| 能力 | 主要用途 | 使用条件与边界 |\n| --- | --- | --- |\n| 采购技能 | 提供流程和接线 | 需已授权服务及人工审批 |"
+        },
+        "publication.advice": {
+            "revision": "a4590558491817b4874a65e5a834d071714d62c5",
+            "text": "管理询价的团队可先用虚构样本核连接。相比人工转抄各家信息，技能与 MCP 可在同一会话呈现候选并保留审批点。若真实授权、来源或后续状态不清，就回现行人工流程。 [Q03](#research-q03)"
+        },
+        "registry": "data/plugins/harrylabsj--kiwi--integrations-plugins-kiwi-dsh-plugin",
+        "reports": "# Kiwi DSH 采购助手\n\n> 在 DSH 装采购技能和独立 MCP 服务接线。\n\n## 研究范围\n\n- **仓库**：[harrylabsj/kiwi](https://github.com/harrylabsj/kiwi)\n- **版本号**：0.1.4（[固定提交 a4590558491817b4874a65e5a834d071714d62c5](https://github.com/harrylabsj/kiwi/tree/a4590558491817b4874a65e5a834d071714d62c5)）\n- **版本日期**：2026-12-02（固定提交日期，北京时间；不是包发布日期）\n\n## 结论状态\n\n固定版本源码核查。现场运行、耗时、服务和成本未验证。\n\n## 洞察短评\n\n- **用途**：维护询价与审批流程的采购团队\n- **亮点**：在 DSH 装采购技能和独立 MCP 服务接线。 [Q01](#research-q01)\n- **思考**：同一插件可得到不同服务行为。[Q02](#research-q02)\n- **建议**：离线观察未经审批时如何结束，真实审批保持人工。[Q03](#research-q03)\n\n采用建议：管理询价的团队可先用虚构样本核连接。相比人工转抄各家信息，技能与 MCP 可在同一会话呈现候选并保留审批点。若真实授权、来源或后续状态不清，就回现行人工流程。 [Q03](#research-q03)\n\n## 核心贡献\n\n在 DSH 装采购技能和独立 MCP 服务接线。 [Q01](#research-q01)\n\n## 关键质疑\n\n同一插件可得到不同服务行为。[Q02](#research-q02)\n\n<a id=\"innovation\"></a>\n\n## 重点创新推演与最小验证\n\n离线观察未经审批时如何结束，真实审批保持人工。[Q03](#research-q03)\n\n先用虚构商品需求和离线服务核建议、对照表及交接，保留人工审批。技能明确人工确认，仍要验证外部服务权限。来源、重复商务请求或退出不符时停用连接并回原审批。\n\n## 场景与替代办法\n\n维护询价与审批流程的采购团队\n\n通过既有采购系统查找供应商并人工确认。\n\n## 依赖与流程\n\n#### 启动与依赖\n\n| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |\n| --- | --- | --- | --- |\n| DSH、已授权采购系统 | 必需 | 加载固定接线 | 回原工作流 |\n\n#### 启动步骤\n\n| 步骤 | 执行者与动作 | 成功判据或失败处理 |\n| --- | --- | --- |\n| 准备 | 隔离输入与宿主配置 | 对照目标与结果 |\n| 退出 | 撤试用配置 | 核回原流程 |\n\n## 成本与效果\n\n#### 成本\n\n| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |\n| --- | --- | --- | --- |\n| 试用 | DSH、已授权采购系统 | 宿主、操作及恢复复核 | 未实测 |\n\n#### 效果\n\n| 效果项 | 当前证据支持 | 尚不能确定 |\n| --- | --- | --- |\n| 增量 | 在 DSH 装采购技能和独立 MCP 服务接线。 | 实际收益未测 |\n\n## 研究问题与完整回答\n\n**插件研究总目标**：在 DSH 装采购技能和独立 MCP 服务接线。\n\n<a id=\"research-q01\"></a>\n\n### Q01 · 采购助手给询价工作增加什么？\n\n**研究主题**：场景与需求、贡献与相对优势、功能与机制\n\n#### 完整回答\n\n采购助理可用 DSH 内置技能明确商品要求，并在同一会话调用已接入的采购服务。相对手工执行多步询价，技能可统一约束交期、供应商对照与人工决定；实际覆盖取决于服务和授权。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[integrations/plugins/kiwi-dsh-plugin/lib/index.js:32-48](https://github.com/harrylabsj/kiwi/blob/a4590558491817b4874a65e5a834d071714d62c5/integrations/plugins/kiwi-dsh-plugin/lib/index.js#L32-L48)\n\n实际技能内容与用途。\n\n<details>\n<summary>查看原文（17行）</summary>\n\n```text\n/** 加载 kiwi-buyer skill（fail-closed：缺失抛错，prepack validate 也会拦截）。 */\nfunction loadSkill() {\n  if (!existsSync(SKILL_PATH)) {\n    throw new Error(`kiwi-dsh-plugin: skills/kiwi-buyer/SKILL.md not found (${SKILL_PATH})`)\n  }\n  const raw = readFileSync(SKILL_PATH, 'utf8')\n  return {\n    name: 'kiwi-buyer',\n    description:\n      'Kiwi Sourcing & Negotiation Kit —— 采购/购买/购物一般商品（非餐饮、非外卖、非生鲜）时使用：找商家/供应商、询价、比价、还价、问交期/MOQ。经 mcp__kiwi__* 的 13 个工具完成跨商家发现 → 询价 → 磋商 → 非绑定协议 → handoff（另含关注商家与其公开更新的 4 个工具）。',\n    whenToUse: '用户表达采购意图（买 / 找供应商 / 询价 / 比价 / 还价 / 交期 / MOQ）时',\n    invocation: { modelInvocable: true, userInvocable: true },\n    source: 'bundled',\n    provider: 'kiwi-dsh-plugin',\n    content: stripFrontmatter(raw),\n    path: SKILL_PATH,\n    resourceBase: { kind: 'directory', path: SKILL_DIR },\n```\n\n</details>\n\n**依据 2 · 源码核查**：[integrations/plugins/kiwi-dsh-plugin/lib/index.js:56-78](https://github.com/harrylabsj/kiwi/blob/a4590558491817b4874a65e5a834d071714d62c5/integrations/plugins/kiwi-dsh-plugin/lib/index.js#L56-L78)\n\n宿主提供者接线。\n\n<details>\n<summary>查看原文（23行）</summary>\n\n```text\nexport function apply(ctx) {\n  const skill = loadSkill()\n  return ctx.skills.registerProvider(() => ({\n    name: 'kiwi-dsh-plugin',\n    async list() {\n      return [\n        {\n          name: skill.name,\n          description: skill.description,\n          whenToUse: skill.whenToUse,\n          invocation: skill.invocation,\n          source: skill.source,\n          provider: skill.provider,\n          rank: 1,\n          locator: skill.name,\n          path: skill.path,\n          resourceBase: skill.resourceBase,\n        },\n      ]\n    },\n    async get() {\n      return skill\n    },\n```\n\n</details>\n\n#### 缺口\n\n- 真实供应商响应和工作节省未验证\n  **影响**：技能发现不等于实际询价可达\n  **进一步探讨**：用虚构需求和本地服务替身核返回清单\n\n<a id=\"research-q02\"></a>\n\n### Q02 · 安装包与采购服务的版本是否一致？\n\n**研究主题**：功能与机制、工程质量与复用、缺陷与关键质疑、依赖、兼容与流程\n\n#### 完整回答\n\nPatch 将技能及 stdio 客户端作为两行独立安装。运行时通过浮动 npm 版本解析服务，固定插件源码不能证明所取服务版本。MCP 启动容错允许技能存在却没有可调用的服务。采购批准和资金处理须依本组织现行权限。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[integrations/plugins/kiwi-dsh-plugin/cordis.patch.yml:17-35](https://github.com/harrylabsj/kiwi/blob/a4590558491817b4874a65e5a834d071714d62c5/integrations/plugins/kiwi-dsh-plugin/cordis.patch.yml#L17-L35)\n\n独立服务、浮动包与启动容错。\n\n<details>\n<summary>查看原文（19行）</summary>\n\n```text\n- insert:\n    - id: mcp-kiwi\n      name: '@deepseek-ai/dsh-mcp-client'\n      config:\n        serverName: kiwi\n        transport: stdio\n        command: npx\n        args:\n          - '-y'\n          - '@harrylabsj/kiwi@latest'\n          - 'mcp'\n          - 'serve'\n        cwd: ''\n        toolCallTimeoutMs: 60000\n        failOnStartupError: false\n\n    - id: kiwi-dsh-plugin\n      name: '@harrylabsj/kiwi-dsh-plugin'\n      config: {}\n```\n\n</details>\n\n**依据 2 · 源码核查**：[integrations/plugins/kiwi-dsh-plugin/lib/index.js:33-37](https://github.com/harrylabsj/kiwi/blob/a4590558491817b4874a65e5a834d071714d62c5/integrations/plugins/kiwi-dsh-plugin/lib/index.js#L33-L37)\n\n缺少包内技能立即报错。\n\n```text\nfunction loadSkill() {\n  if (!existsSync(SKILL_PATH)) {\n    throw new Error(`kiwi-dsh-plugin: skills/kiwi-buyer/SKILL.md not found (${SKILL_PATH})`)\n  }\n  const raw = readFileSync(SKILL_PATH, 'utf8')\n```\n\n#### 缺口\n\n- 服务实际解析、依赖和停用未运行\n  **影响**：同一插件可得到不同服务行为\n  **进一步探讨**：记录被解析的包并用替身验证工具缺失回执\n\n<a id=\"research-q03\"></a>\n\n### Q03 · 怎样试用询价又保留人工审批？\n\n**研究主题**：采用判断、效果与总成本、新假设与验证\n\n#### 完整回答\n\n先用虚构商品需求和离线服务核建议、对照表及交接，保留人工审批。技能明确人工确认，仍要验证外部服务权限。来源、重复商务请求或退出不符时停用连接并回原审批。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[integrations/plugins/kiwi-dsh-plugin/skills/kiwi-buyer/SKILL.md:95-100](https://github.com/harrylabsj/kiwi/blob/a4590558491817b4874a65e5a834d071714d62c5/integrations/plugins/kiwi-dsh-plugin/skills/kiwi-buyer/SKILL.md#L95-L100)\n\n技能写明人工批准与支付边界。\n\n```text\n3. 用户确认后 `mcp__kiwi__kiwi_approve(approval_id, note?)`；拒绝则\n   `mcp__kiwi__kiwi_reject(approval_id, reason?)`（deny 优先）。\n4. 携带 `approval_id` 重试 `accept_agreement` / `handoff`。\n\n**不要**绕过 approval；不要未经用户确认自动 `kiwi_approve`；Kiwi 不处理支付\n（payment 恒 NEVER）。\n```\n\n**依据 2 · 源码核查**：[integrations/plugins/kiwi-dsh-plugin/lib/index.js:52-59](https://github.com/harrylabsj/kiwi/blob/a4590558491817b4874a65e5a834d071714d62c5/integrations/plugins/kiwi-dsh-plugin/lib/index.js#L52-L59)\n\n技能卸载关联宿主 disposer。\n\n```text\n/**\n * apply(ctx)：注册 SkillProvider（数据驱动，单一 SKILL.md）。\n * 返回 registerProvider 的 disposer → Cordis 自动在卸载时清理。\n */\nexport function apply(ctx) {\n  const skill = loadSkill()\n  return ctx.skills.registerProvider(() => ({\n    name: 'kiwi-dsh-plugin',\n```\n\n#### 缺口\n\n- 真实商务副作用和退出未测\n  **影响**：技能提示本身无法证明服务执行约束\n  **进一步探讨**：离线观察未经审批时如何结束，真实审批保持人工\n\n## 工程统计\n\n统计范围：git tracked files at exact commit; component scope only；组件：integrations/plugins/kiwi-dsh-plugin；内容摘要：bee496cfff963042b2c6f8880d122c0548dd11aaa6f73eeb2a58effd687a54cc。sloc 0.3.2，TypeScript 5.9.3。\n\n仅统计 Markdown 和指定的 JavaScript／TypeScript 扩展名；Python 等其他语言不纳入，表格不代表全语言代码规模。\n\n| 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |\n|---|---|---:|---:|---:|---:|---:|\n| .js | source | 1 | 80 | 53 | 22 | — |\n| .md | source | 2 | 224 | — | — | 1936 |\n| .mjs | source | 1 | 53 | 37 | 9 | — |\n\n排除 1 项，解析错误 0 项；默认排除规则是启发式，源文件与打包产物可能重复，不能从行数推算原创量或工时。Markdown 字数与代码行分别计量，未知不填0。\n\n## 能力清单\n\n| 能力 | 主要用途 | 使用条件与边界 |\n| --- | --- | --- |\n| 采购技能 | 提供流程和接线 | 需已授权服务及人工审批 |\n\n## 工程亮点\n\nPatch 将技能及 stdio 客户端作为两行独立安装。运行时通过浮动 npm 版本解析服务，固定插件源码不能证明所取服务版本。MCP 启动容错允许技能存在却没有可调用的服务。采购批准和资金处理须依本组织现行权限。\n\n## 验证与边界\n\n- 已检查：作者 README、包清单、源码路径 integrations/plugins/kiwi-dsh-plugin/package.json、integrations/plugins/kiwi-dsh-plugin/cordis.patch.yml、integrations/plugins/kiwi-dsh-plugin/lib/index.js、integrations/plugins/kiwi-dsh-plugin/skills/kiwi-buyer/SKILL.md 及固定范围 inventory；组件：integrations/plugins/kiwi-dsh-plugin。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。\n- 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。\n- 边界：仅研究固定组件与已引证的直接依赖。\n- 下一步：先用虚构商品需求和离线服务核建议、对照表及交接，保留人工审批。技能明确人工确认，仍要验证外部服务权限。来源、重复商务请求或退出不符时停用连接并回原审批。\n"
+    },
+    "artifacts": {
+        "data/runs/2026-12-02-03/harrylabsj--kiwi--integrations-plugins-kiwi-dsh-plugin/REVIEWED-SOURCE.json": {
+            "content": "{\n  \"repository\": \"harrylabsj/kiwi\",\n  \"revision\": \"a4590558491817b4874a65e5a834d071714d62c5\",\n  \"component\": \"integrations/plugins/kiwi-dsh-plugin\",\n  \"inspected_paths\": [\n    \"integrations/plugins/kiwi-dsh-plugin/README.md\",\n    \"integrations/plugins/kiwi-dsh-plugin/package.json\",\n    \"README.md\",\n    \"package.json\",\n    \"integrations/plugins/kiwi-dsh-plugin/cordis.patch.yml\",\n    \"integrations/plugins/kiwi-dsh-plugin/lib/index.js\",\n    \"integrations/plugins/kiwi-dsh-plugin/skills/kiwi-buyer/SKILL.md\"\n  ],\n  \"research_questions\": {\n    \"goal\": \"在 DSH 装采购技能和独立 MCP 服务接线。\",\n    \"questions\": [\n      {\n        \"id\": \"Q01\",\n        \"topics\": [\n          \"scenario\",\n          \"contribution\",\n          \"mechanism\"\n        ],\n        \"question\": \"采购助手给询价工作增加什么？\",\n        \"answer\": \"采购助理可用 DSH 内置技能明确商品要求，并在同一会话调用已接入的采购服务。相对手工执行多步询价，技能可统一约束交期、供应商对照与人工决定；实际覆盖取决于服务和授权。\",\n        \"evidence\": [\n          {\n            \"source_path\": \"integrations/plugins/kiwi-dsh-plugin/lib/index.js\",\n            \"line_start\": 32,\n            \"line_end\": 48,\n            \"observation\": \"实际技能内容与用途。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"integrations/plugins/kiwi-dsh-plugin/lib/index.js\",\n            \"line_start\": 56,\n            \"line_end\": 78,\n            \"observation\": \"宿主提供者接线。\",\n            \"kind\": \"source_inspection\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"真实供应商响应和工作节省未验证\",\n            \"impact\": \"技能发现不等于实际询价可达\",\n            \"next_step\": \"用虚构需求和本地服务替身核返回清单\"\n          }\n        ],\n        \"status\": \"partial\"\n      },\n      {\n        \"id\": \"Q02\",\n        \"topics\": [\n          \"mechanism\",\n          \"engineering\",\n          \"limitations\",\n          \"dependencies\"\n        ],\n        \"question\": \"安装包与采购服务的版本是否一致？\",\n        \"answer\": \"Patch 将技能及 stdio 客户端作为两行独立安装。运行时通过浮动 npm 版本解析服务，固定插件源码不能证明所取服务版本。MCP 启动容错允许技能存在却没有可调用的服务。采购批准和资金处理须依本组织现行权限。\",\n        \"evidence\": [\n          {\n            \"source_path\": \"integrations/plugins/kiwi-dsh-plugin/cordis.patch.yml\",\n            \"line_start\": 17,\n            \"line_end\": 35,\n            \"observation\": \"独立服务、浮动包与启动容错。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"integrations/plugins/kiwi-dsh-plugin/lib/index.js\",\n            \"line_start\": 33,\n            \"line_end\": 37,\n            \"observation\": \"缺少包内技能立即报错。\",\n            \"kind\": \"source_inspection\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"服务实际解析、依赖和停用未运行\",\n            \"impact\": \"同一插件可得到不同服务行为\",\n            \"next_step\": \"记录被解析的包并用替身验证工具缺失回执\"\n          }\n        ],\n        \"status\": \"partial\"\n      },\n      {\n        \"id\": \"Q03\",\n        \"topics\": [\n          \"adoption\",\n          \"cost\",\n          \"hypothesis\"\n        ],\n        \"question\": \"怎样试用询价又保留人工审批？\",\n        \"answer\": \"先用虚构商品需求和离线服务核建议、对照表及交接，保留人工审批。技能明确人工确认，仍要验证外部服务权限。来源、重复商务请求或退出不符时停用连接并回原审批。\",\n        \"evidence\": [\n          {\n            \"source_path\": \"integrations/plugins/kiwi-dsh-plugin/skills/kiwi-buyer/SKILL.md\",\n            \"line_start\": 95,\n            \"line_end\": 100,\n            \"observation\": \"技能写明人工批准与支付边界。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"integrations/plugins/kiwi-dsh-plugin/lib/index.js\",\n            \"line_start\": 52,\n            \"line_end\": 59,\n            \"observation\": \"技能卸载关联宿主 disposer。\",\n            \"kind\": \"source_inspection\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"真实商务副作用和退出未测\",\n            \"impact\": \"技能提示本身无法证明服务执行约束\",\n            \"next_step\": \"离线观察未经审批时如何结束，真实审批保持人工\"\n          }\n        ],\n        \"status\": \"partial\"\n      }\n    ]\n  },\n  \"files\": [\n    {\n      \"path\": \"integrations/plugins/kiwi-dsh-plugin/README.md\",\n      \"content\": \"# @harrylabsj/kiwi-dsh-plugin\\n\\nKiwi Buyer plugin for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)\\n（`dsh`，Everything is a Plugin）。一条命令装好 kiwi 的采购能力：\\n\\n```bash\\ndsh plugin --profile web add @harrylabsj/kiwi-dsh-plugin\\n```\\n\\n装完重启 `dsh web` 并开**新会话**，模型即可看到 13 个 `mcp__kiwi__*` Sourcing Tools\\n和 `kiwi-buyer` skill。\\n\\n## 它装了什么\\n\\n插件包 = **bundle patch + host 插件**：\\n\\n1. **MCP 插件**（`cordis.patch.yml` → `@deepseek-ai/dsh-mcp-client`）：把\\n   `kiwi mcp serve`（kiwi-buyer-mcp）挂成 DSH 的 MCP 插件，工具以\\n   `mcp__kiwi__<name>` 暴露：\\n\\n   | DSH 工具名 | 作用 |\\n   |---|---|\\n   | `mcp__kiwi__kiwi_search` | 发现候选供应商（读） |\\n   | `mcp__kiwi__kiwi_request_quotes` | 发起询价（写，幂等） |\\n   | `mcp__kiwi__kiwi_get_task` | 任务状态/报价/审批/过期（读） |\\n   | `mcp__kiwi__kiwi_negotiate` | CounterOffer / 澄清（写） |\\n   | `mcp__kiwi__kiwi_accept_agreement` | 接受非绑定协议（写，ASK） |\\n   | `mcp__kiwi__kiwi_get_agreement` | 读协议 + digest + 审计（读） |\\n   | `mcp__kiwi__kiwi_handoff` | 生成成交入口（写，ASK） |\\n   | `mcp__kiwi__kiwi_approve` | 批准持久审批（写） |\\n   | `mcp__kiwi__kiwi_reject` | 拒绝持久审批（写） |\\n   | `mcp__kiwi__kiwi_follow_merchant` | 关注商家（pull 式订阅，非推送）（写） |\\n   | `mcp__kiwi__kiwi_unfollow_merchant` | 取消关注商家（幂等）（写） |\\n   | `mcp__kiwi__kiwi_list_follows` | 列出当前关注的商家（读） |\\n   | `mcp__kiwi__kiwi_get_follow_updates` | 查看已关注商家的公开更新（读） |\\n\\n2. **SKILL**（`lib/index.js` → `ctx.skills.registerProvider`）：注册 `kiwi-buyer`\\n   skill，教模型**何时用 kiwi、怎么构造合法 CommerceIntent**（避免\\n   `contract_violation`）、审批流程与错误处理。\\n\\n## 前置与覆盖配置\\n\\n- 运行时经 `npx -y @harrylabsj/kiwi@latest` 启动，**无需**全局安装 kiwi\\n  （`@latest` 强制重解析最新，绕开 npx 对旧版本的缓存）。\\n- 环境变量覆盖（在 dsh 进程环境里设置，父进程 env 透传给 kiwi 子进程）：\\n\\n  | 变量 | 默认 | 作用 |\\n  |---|---|---|\\n  | `KIWI_MCP_DB` | `~/.kiwi/mcp/dsh.sqlite` | kiwi-buyer-mcp 持久 store（task/approval）。**需 kiwi ≥ 0.7.19**（0.7.19 起 `mcp serve` 支持该 env 默认路径）；旧版缺省为 cwd 相对的 `.kiwi/mcp/state.sqlite` |\\n  | `KIWI_PRINCIPAL` | `dsh:<用户名>` | Principal 身份（建议按用户区分） |\\n  | `KIWI_BUYER_AGENT` | `buyer-agent:kiwi-mcp` | 买家 agent 标识 |\\n  | `KIWI_CLIENT_ID` | 无（必须由宿主设置并持久化） | 每个 DSH 客户端实例的稳定身份；缺失时只能使用临时会话，不能恢复旧任务 |\\n\\n- 代理/内网环境（Clash fake-ip 把 merchant 域名解析成 `198.18.0.0/15` 保留网段）\\n  需给 `mcp-kiwi` 行的 args 追加 `--a2a-skip-dns-check true`（见下方）。\\n\\n## 覆盖默认配置\\n\\ndsh 的 profile `cordis.patch.yml` 按 id **整体替换**（非 deep-merge）。要改\\n`mcp-kiwi` 行（如加 `--a2a-skip-dns-check`，代理环境），在\\n`~/.dsh/profiles/web/cordis.patch.yml` 写（静态值，dsh patch 不支持 `!!js` 于\\nargs 数组）：\\n\\n```yaml\\n- override:\\n    - id: mcp-kiwi\\n      config:\\n        serverName: kiwi\\n        transport: stdio\\n        command: npx\\n        args:\\n          - '-y'\\n          - '@harrylabsj/kiwi@latest'\\n          - 'mcp'\\n          - 'serve'\\n          - '--a2a-skip-dns-check'\\n          - 'true'\\n        cwd: ''\\n        toolCallTimeoutMs: 60000\\n        failOnStartupError: false\\n```\\n\\n## 验证\\n\\n```bash\\ndsh plugin --profile web list                      # 应出现 @harrylabsj/kiwi-dsh-plugin\\ndsh --profile web --dump-config | grep -A 20 mcp-kiwi   # mcp-kiwi + kiwi-dsh-plugin 两行\\npgrep -af \\\"mcp serve\\\"                              # kiwi mcp serve 子进程存活\\n```\\n\\n## 角色边界\\n\\nDSH 只当 Host Agent；kiwi 的商务权威在 kiwi 侧（Buyer Core + DelegationPolicy +\\nPersistent Approval + KNP 状态机，`kiwi mcp serve` facade 内置五层授权 deny 优先）。\\n`accept_agreement` / `handoff` 默认 ASK（返回 `approval_required`），payment 恒\\nNEVER。详见 `../../hosts/deepseek-harness/README.md`。\\n\\n## 开发\\n\\n```bash\\nnpm run validate   # prepack 门：manifest 形态 / 文件齐备 / patch 行 / 宿主导出 / 技能正文\\n# 本地安装验证：\\ndsh plugin --profile web add link:$PWD\\n```\\n\"\n    },\n    {\n      \"path\": \"integrations/plugins/kiwi-dsh-plugin/package.json\",\n      \"content\": \"{\\n  \\\"name\\\": \\\"@harrylabsj/kiwi-dsh-plugin\\\",\\n  \\\"version\\\": \\\"0.1.4\\\",\\n  \\\"repository\\\": {\\n    \\\"type\\\": \\\"git\\\",\\n    \\\"url\\\": \\\"git+https://github.com/harrylabsj/kiwi.git\\\"\\n  },\\n  \\\"description\\\": \\\"Kiwi Buyer plugin for DeepSeek Harness — kiwi-buyer-mcp as an MCP plugin + kiwi-buyer skill. Install: dsh plugin --profile web add @harrylabsj/kiwi-dsh-plugin\\\",\\n  \\\"type\\\": \\\"module\\\",\\n  \\\"main\\\": \\\"lib/index.js\\\",\\n  \\\"types\\\": \\\"lib/index.d.ts\\\",\\n  \\\"files\\\": [\\n    \\\"lib/\\\",\\n    \\\"skills/\\\",\\n    \\\"cordis.patch.yml\\\",\\n    \\\"README.md\\\"\\n  ],\\n  \\\"exports\\\": {\\n    \\\".\\\": {\\n      \\\"types\\\": \\\"./lib/index.d.ts\\\",\\n      \\\"default\\\": \\\"./lib/index.js\\\"\\n    },\\n    \\\"./cordis.patch.yml\\\": \\\"./cordis.patch.yml\\\",\\n    \\\"./package.json\\\": \\\"./package.json\\\"\\n  },\\n  \\\"dsh\\\": {\\n    \\\"bundle\\\": {\\n      \\\"patch\\\": \\\"./cordis.patch.yml\\\"\\n    }\\n  },\\n  \\\"peerDependencies\\\": {\\n    \\\"@deepseek-ai/cordis\\\": \\\"^4.0.1\\\",\\n    \\\"@deepseek-ai/dsh-skill\\\": \\\"^0.1.0-rc.7 || >=0.2.1-rc.1 <0.3.0\\\",\\n    \\\"@deepseek-ai/dsh-mcp-client\\\": \\\"^0.1.0-rc.7 || >=0.2.1-rc.1 <0.3.0\\\"\\n  },\\n  \\\"scripts\\\": {\\n    \\\"validate\\\": \\\"node scripts/validate.mjs\\\",\\n    \\\"prepack\\\": \\\"npm run validate\\\"\\n  },\\n  \\\"keywords\\\": [\\n    \\\"dsh\\\",\\n    \\\"dsh-plugin\\\",\\n    \\\"deepseek-harness\\\",\\n    \\\"kiwi\\\",\\n    \\\"commerce\\\",\\n    \\\"sourcing\\\",\\n    \\\"rfq\\\",\\n    \\\"negotiation\\\"\\n  ],\\n  \\\"license\\\": \\\"Apache-2.0\\\",\\n  \\\"author\\\": \\\"harrylabsj\\\"\\n}\\n\"\n    },\n    {\n      \"path\": \"README.md\",\n      \"content\": \"# Kiwi\\n\\n**A2A 电商磋商协议 + 独立运行时（KNP/1.0）**。Buyer 与 Merchant 作为独立 A2A Agent，通过\\n[A2A](https://a2a-protocol.org/) 与 [UCP](https://ucp.dev/) 完成发现 → capability 协商 →\\n磋商 → 非绑定协议。磋商以**非约束性商业协议**终止：不创建订单、不支付、不锁库存。\\n\\n**Kiwi 当前代码版本以 `package.json` 为准**（当前 0.12.28）：当前发布线包含 A2A 双栈、KNP/1.0 磋商、签名身份\\n与安全交接能力。A2A 1.0 线协议互操作以组合 conformance transcript 为准，不用历史审计\\n文档替代运行证据。\\n\\n商家注册、一次连接确认和默认 5 个可配置商品名额（Lite/Plus/Pro/Max/Ultra = 5/20/50/100/500）的现行流程见 [商家接入与商品名额设计 v0.6](docs/merchant-onboarding-listing-capacity-v0.6.md)。\\n十种产品形态的版本来源、制品、平台审批状态和统一 release bundle 见[Portfolio 发布管理](docs/portfolio-release-management.md)与 [`portfolio-products.json`](portfolio-products.json)。\\n\\n## 协议：KNP/1.0\\n\\n- 公开稳定 namespace：`com.harrylabsj.kiwi.shopping.negotiation`\\n- spec：<https://kiwi.harrylabsj.com/a2a/extensions/negotiation/1.0>\\n- schema：<https://kiwi.harrylabsj.com/schemas/negotiation/1.0/schema.json>\\n- 完整规范：[`docs/protocol/kiwi-negotiation-protocol-1.0-rev1.4.md`](docs/protocol/kiwi-negotiation-protocol-1.0-rev1.4.md)\\n- 架构基线：[`docs/kiwi-a2a-architecture-baseline-rev1.3.md`](docs/kiwi-a2a-architecture-baseline-rev1.3.md)\\n\\nKNP/1.0 九类核心对象（Inquiry / RFQ / Offer / CounterOffer / ConditionalOffer / Clarification /\\nAcceptNonbinding / Withdraw/Decline/Cancel / AcceptedNonbindingAgreement）已冻结为 JSON Schema，\\n与领域实现交叉一致性对齐（`contracts/negotiation/1.0/schema.json`）。\\n\\n## 架构\\n\\n```\\nBuyer Agent ──A2A wire──▶ Merchant Agent\\n   │                          │\\n   ├─ Agent Card / UCP Profile │\\n   ├─ capability intersection  │\\n   ├─ Negotiation Envelope     │   （KNP/1.0 对象，JCS 规范化 digest）\\n   ├─ Ledger（append-only）    │\\n   ├─ Idempotency / Recovery   │\\n   ├─ ConditionalOffer 求值    │\\n   └─ 非绑定协议                └─ 交易 handoff（agreement→checkout，operator 授权）\\n```\\n\\n- **谈判领域**：Envelope + 九类对象、条件确定性求值、Ledger（hash 链）、幂等、跨进程恢复、remote/local 对账。\\n- **原生 A2A**：Agent Card、A2A client/server、Channel 抽象（direct / hosted）、Task 生命周期、消息签名。\\n- **UCP 互操作**：profile 模型/resolver、capability intersection、well-known 服务。\\n- **开放网络**：trust records、fan-out 隐私 + 多商家 RFQ、服务端限流。\\n- **交易 handoff**：agreement→checkout 桥、operator 门控授权、只读 order records。\\n\\n## 边界与安全\\n\\n- 磋商只形成**非约束性共识**（§41 #25/#26/#27）：不创建订单、不支付、不锁库存。\\n- Principal Memory 不进入远程上下文；Remote Content 不会直接成为 Principal Memory。\\n- Remote Agent 不能获得任意本地工具能力；所有写入经策略门 + 审批。\\n- 磋商期间不持久化模型 thinking；凭据按 scope 隔离，模型只见工具、永不见 token。\\n\\n### 支付宝人工收款（试点）\\n\\n- 商家在启用 HTTPS 和 A2A 签名认证的 Merchant Cloud 工作台，以直接管理员身份打开「支付宝收款」，预览并启用有权使用的支付宝账号或官方静态 PNG 收款码。默认关闭；不替换已有平台商品入口。\\n- 当已签名买家发起的 CNY 还价进入人工审批，商家可在同一栏确认单价和含适用费用的最终应付总额。买家续用原磋商、接受新报价，再批准交接。\\n- 使用独立签名身份且商家已信任该签名公钥的本机 Kiwi 买家（macOS/Linux），可执行交接结果给出的 `/alipay <handoff_id> <negotiation_id>` 命令，打开一次性的私有收款指引。买家在支付宝中核对收款人和金额后自行付款；商家在支付宝核款。Kiwi 不代付、不创建订单，也不确认到账。\\n- 买家在接受报价前同时校验单价和含费应付总额。只设单价上限时，以单价上限乘数量作总额上限；没有单价上限也没有总预算时，以还价目标和还价目标乘数量兜底。两种预算都设时，含费总额须同时满足两者换算出的上限。签名审批续接不依赖私有显示；商家拒绝或审批过期时，同价续接不会重新排队。如需在审批结束前改价或更换商家，可在原生终端输入 `/abandon-quote <task_id>`，只放弃本机续接，不撤销商家侧的原审批。\\n- 停用或换绑会使旧入口失效，不会把已批准的交接转到新账号；已被买家保存的账号或静态码无法撤回。匿名买家不支持此入口；WorkBuddy / MCP 等通用买家即使已签名，也会在发送 `accept_nonbinding` 前拒绝此类报价。\\n\\n## 快速开始\\n\\n```bash\\nnpm install\\nnpm run build\\nnpm test              # 绝大多数测试离线运行（node:sqlite + 本地临时 HTTP）\\nnpm run verify        # lint + typecheck + build + test + package smoke\\n```\\n\\n`npm test` 的前提（审查 P2，之前未说明）：\\n\\n- 三方开放询价 E2E（`tests/three-party-open-inquiry.e2e.test.ts`）需要\\n  **kiwi-catalog 仓库检出**（默认 `../kiwi-catalog` 或 `KIWI_CATALOG_DIR`）、\\n  `uv` 与 Python 3.13；缺失时该用例会失败并给出结构化诊断，而不是静默跳过。\\n  只跑其余离线测试：`npx vitest run --exclude tests/three-party-open-inquiry.e2e.test.ts`。\\n\\nCLI 概览：\\n\\n```bash\\nkiwi                                     # 一个入口：`kiwi>` 自由对话 + 自动启动 A2A 节点\\nkiwi chat --profile <file>               # 指定 profile 的主对话 + Principal Memory\\nkiwi doctor --profile <file>             # 只读诊断\\nkiwi agent run --profile <file>          # 单 agent 前台磋商\\nkiwi agent serve --profile <merchant> --catalog <url> [--no-chat]\\n                                         # 无头 merchant A2A server（自动注册；缺省也开对话）\\nkiwi tui --profile <file>                # 操作者驾驶舱（supervised/manual/autopilot）\\nkiwi init/up/status/logs/down --dir <d>  # managed-local 产品栈生命周期\\nkiwi demo [a|b]                         # 启动真实 kiwi-catalog + 3 个本地 merchant 的确定性演示\\n```\\n\\n`kiwi demo` 需要可运行的 `kiwi-catalog` checkout（默认查找 `../kiwi-catalog`，也可用\\n`KIWI_CATALOG_DIR` 指定）及其 Python 环境；演示只使用 loopback、临时 SQLite 和\\n非绑定 Handoff，不执行订单、支付或库存写入。\\n\\n`kiwi`（裸）进入后：\\n\\n- **自由聊天**：deepseek 等真实模型（`KIWI_MODEL*` 可配置）\\n- **自动 A2A 节点**：按角色监听（merchant:9000 / buyer:9001，占用自动换；`KIWI_A2A_PORT` 覆盖），`--no-a2a` 关闭\\n- **merchant 角色自动注册**进 kiwi-catalog（buyer 据此发现）\\n- 命令：`/profile <buyer|merchant|file>` 切换角色（A2A 节点同步重建）、`/a2a` 看节点状态、`/discover` 列出 catalog agents、`/negotiate <id>` 与某个 agent 磋商、`/register` 手动注册、`/quit` 退出\\n\\n双实例相互发现：\\n\\n```bash\\n# 终端 A（merchant）\\nkiwi\\nkiwi> /profile merchant.deepseek     # → [a2a] merchant@9000 registered cagt_...\\n\\n# 终端 B（buyer）\\nkiwi\\nkiwi> /profile buyer.deepseek        # → [a2a] buyer@9001\\nkiwi> /discover                      # 看到 merchant\\nkiwi> /negotiate cagt_...            # 磋商 → agreement（无副作用）\\n```\\n\\n> 注册域名默认 `merchant-<agent_id>.local`，可用 `KIWI_CATALOG_DOMAIN` 覆盖；catalog 地址默认 `http://127.0.0.1:8600`（`KIWI_CATALOG_URL` 覆盖）。\\n>\\n> **公网 merchant**：A2A 节点默认监听回环并广告回环地址（仅本机可达）。要让\\n> 外部 buyer 经 DNS + 反向代理（Caddy/Nginx）发现并直连，用\\n> `KIWI_A2A_PUBLIC_URL=https://<domain>`（如 `https://merchant.example.com`）覆盖——\\n> 节点仍绑定 `127.0.0.1:<port>`，但 Agent Card / UCP / catalog 注册都广告该\\n> 公网 HTTPS 地址，注册域名缺省取 `<domain>`（`KIWI_CATALOG_DOMAIN` 仍优先）。\\n>\\n> **⚠️ 公网形态的认证前置条件**：广告地址非 loopback 时，节点\\n> **启动即失败**，除非显式配置入站认证验证器（`startA2aNode({authVerifier})`\\n> 或 `A2AServer` 的等价接线）。原因：缺省 `LoopbackOnlyAuthVerifier` 只信任\\n> socket 来源——反向代理从 `127.0.0.1` 连接节点，外部请求在应用层看起来就是\\n> loopback 并被认证通过，\\\"仅本机可访问\\\"的安全边界在公网形态下失效。\\n>\\n> 公网部署必须二选一：\\n> 1. **HTTP Message Signature 验证器**（推荐）：`HttpMessageSignatureVerifier`\\n>    校验 RFC 9421 签名 + content-digest（带 body 的请求强制绑定请求体），\\n>    对端须持有本节点信任的签名密钥；\\n> 2. **明确、可审计的代理认证契约**：如反代层完成 TLS 客户端证书或等价强认证，\\n>    并把验证结果以节点可审计的方式透传——不得只信任 `remoteAddress`。\\n>\\n> 本地形态（不设 `KIWI_A2A_PUBLIC_URL`）不受影响，维持 loopback 默认值。\\n>\\n> `KIWI_A2A_AUTH` env 提供三种内置模式：`loopback`（**仅限本地开发 /\\n> 代理即边界**——节点只校验 socket 来源，经反代转发的公网流量在应用层\\n> 全部是 loopback 被放行，等价无应用层认证；公网广告地址 + loopback\\n> 启动时会输出醒目 stderr 警告）、`none`（显式可信网络/测试）、\\n> `bearer:<token>`（校验 `Authorization: Bearer <token>`，**公网节点\\n> 推荐**）。\\n\\n### 真实商品闭环（shopping-cli 开放商品层）\\n\\nmerchant 的 A2A 报价**读真实商品源**（缺省 shopping-cli 的 `/products/{sku}` 公开端点），\\nshopping-cli 自身可接本地 ERP / 商品表：\\n\\n```bash\\n# merchant 指向真实 shopping-cli（缺省用 profile.commerce.base_url）\\nKIWI_COMMERCE_URL=http://127.0.0.1:63161 kiwi agent serve --profile merchant.deepseek.yaml --port 9000\\n```\\n\\n`/negotiate` 报告即显示数据库真实价（如 `商家首次报价：99.00 元/件`）；商品源不可用时\\n回退演示价并在回复中注明（`商品源不可用（<sku>），使用演示价`）。\\n\\n裸 `kiwi` 的默认底层大模型**可配置**（不 hardcode，从环境变量读）：\\n\\n| 环境变量 | 默认 | 说明 |\\n|---|---|---|\\n| `KIWI_MODEL_PROVIDER` | `deepseek` | 模型 provider（pi-ai 目录） |\\n| `KIWI_MODEL` | `deepseek-v4-flash` | 模型 id |\\n| `KIWI_MODEL_API_KEY_ENV` | `DEEPSEEK_API_KEY` | 持有 API key 的环境变量名 |\\n| `KIWI_MODEL_BASE_URL` | 缺省 | 可选 OpenAI 兼容端点覆盖 |\\n\\n对话内可用 `/profile <file.yaml>` 切换为任意 buyer/merchant profile（换模型/角色/记忆）。\\n\\n本地双 agent 实测（两个独立进程，经 kiwi-catalog 发现 + A2A 自由对话）：\\n\\n```bash\\nnode scripts/a2a-agent.mjs --role merchant --port 9000   # 独立 merchant A2A server\\nnode scripts/a2a-agent.mjs --role buyer                   # 交互式 buyer（缺省角色）\\n# buyer 命令：inquiry | rfq | counter | accept | clarify | withdraw | decline | quit\\n```\\n\\n> `model.provider: fake` 使用内置确定性模型，无需任何凭据即可本地冒烟 / CI。\\n\\n### 买家商品问答与本机分类模型\\n\\n商家运行时设置 `KIWI_BUYER_PRODUCT_QA=1` 后，买家可在首轮询问或磋商澄清中获得带发布版本证据的商品答案。只读取当前商家、当前 SKU 的已发布白名单字段，不用演示数据填补缺项。\\n\\n如需辅助理解规则未识别的问法，可另设 `KIWI_BUYER_PRODUCT_QA_LOCAL_MODEL_PORT=<端口号>`。Kiwi 只请求 `http://127.0.0.1:<端口号>/v1/chat/completions`，模型 ID 固定为 `deepseek-flash`；独立商家节点和云运行时共用此配置。不设端口即仅用规则，不继承 `KIWI_MODEL_*` 或模型 API 密钥。仅连接自己控制且不会向外部转发或记录真实买家文本的本机服务；输入筛选不等于完整脱敏。Kiwi 不启动这个服务，也不替商家配置第三方模型。\\n\\n本机服务以 HTTP 200 返回 OpenAI 兼容 JSON：`model` 为 `deepseek-flash`，仅含一个 `choice`，`finish_reason` 为 `stop`，其 `message.content` 是形如 `{\\\"rows\\\":[{\\\"index\\\":0,\\\"topics\\\":[\\\"capacity\\\"]}]}` 的 JSON 字符串。模型只分类，不能提供事实、选择 SKU 或发起操作。每轮最多一次调用、等待上限 2.5 秒；服务不可用、超时或返回无效数据时，问答继续按规则处理。删除端口配置并重启即可回到纯规则模式。\\n\\n### Merchant Experience（0.8 升级能力）\\n\\nMerchant profile 可选择开启基于 `commerce-agents` 设计借鉴的运营能力层：经营摘要、A2A\\n磋商摘要、待审批操作、只读 grounding、外部数据 fencing、host presentation event 和\\nMerchant HTTP/SSE adapter。\\n该能力层不改变 KNP/A2A wire，也不绕过现有 `WriteApprovalCandidate`、HardPolicy 和\\n审批流程。\\n\\n这里的 HardPolicy 是 profile 私有阈值、`clampHintsToHardPolicy()` 与写入/磋商 gates\\n的组合设计概念，不是独立导出的类型。\\n\\n```yaml\\nmerchant_experience:\\n  enabled: true\\n  intelligence: true\\n  grounding: true\\n  presentation: true\\n  skills: true\\n  prompt_cache_retention: short\\n```\\n\\n`enabled` 缺省为关闭，以保持旧 profile 的工具面兼容；安全 fencing 是全局行为，会改变\\n外部工具结果的模型可见包装，但不改变工具名称、参数和写入语义。`skills: true` 时会从发布包中的\\n`skills/merchant/` 加载版本化 `SKILL.md`，并挂载 `load_skill`；Skill 只提供流程原则，\\n不能改变权限或审批规则。Host 若要接收结构化展示和 grounding 事件，可通过\\n`buildChatKernel(profile, dataDir, catalog, eventSink)` 注入 `AgentEventSink`；没有 sink\\n时不会挂载 presentation 工具，也不会产生 `text_delta`/`ui_partial` 流事件，但只读 Merchant\\n能力和现有 TUI 行为不受影响。使用 `eventSink` 时，`text_delta`、工具生命周期、\\n`ui_partial` 和审批 `candidate_update` 均来自 AgentHarness 正式事件接口。外部 Host\\n可使用 createMerchantHttpServer() 接入独立 session、SSE 事件流和 candidate 审批。新\\n能力的实现边界和工具清单见 [`docs/merchant-experience.md`](docs/merchant-experience.md)。\\n\\n### 恢复被拒收的商家交易回据\\n\\n在商家实例上，用该实例启动时的 `--data-dir` 检查本地队列：\\n\\n```bash\\nkiwi merchant receipt-outbox status --data-dir \\\"$MERCHANT_DATA_DIR\\\"\\nkiwi merchant receipt-outbox retry '<event-id>' --data-dir \\\"$MERCHANT_DATA_DIR\\\"\\n```\\n\\n`status` 分开显示待投递和阻塞计数，以及最多 100 个阻塞事件 ID；不输出回据正文或拒收错误。先从实例日志确认并修复拒收原因（例如升级到兼容的回据契约），再选中单条 ID 重入队。`retry` 成功只表示回据恢复待投递，由运行中的实例按原签名和幂等规则投递；不表示目录已收录，也不会重新创建订单。如果再次被拒收，该回据会重新进入阻塞状态。\\n\\n## DeepSeek Harness 插件\\n\\nKiwi 买家能力可以以 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（dsh）插件形式挂载：\\n`kiwi-buyer-mcp` 作为 MCP 插件 + `kiwi-buyer` 技能，让 dsh 会话直接搜索商品、发起询价磋商并生成非绑定协议。\\n\\n```bash\\ndsh plugin --profile web add @harrylabsj/kiwi-dsh-plugin\\n```\\n\\n插件说明与配置见 [`integrations/plugins/kiwi-dsh-plugin/README.md`](integrations/plugins/kiwi-dsh-plugin/README.md)。\\n\\n## 测试与质量\\n\\n```bash\\nnpm run lint            # eslint --max-warnings=0\\nnpm run typecheck       # tsc --noEmit（strict）\\nnpm run test            # vitest（全离线）\\nnpm run verify          # 全部 + 生产包冒烟\\n```\\n\\n覆盖：协议对象/schema 与领域交叉一致性、原生 A2A client/server、UCP 发现与 intersection、\\n谈判域（幂等/恢复/条件求值）、interop 端到端（双边 / 跨 channel / fan-out / 恢复 / **网络分区** /\\n未信任内容 / 签名身份）、operator 授权、Principal Memory、安全边界。\\n\\n## 文档\\n\\n- [`docs/kiwi-a2a-architecture-baseline-rev1.3.md`](docs/kiwi-a2a-architecture-baseline-rev1.3.md) — 架构基线（§41 完成定义）\\n- [`docs/merchant-experience.md`](docs/merchant-experience.md) — Merchant Experience、Skills、Grounding、Fencing 与 Host Event\\n- [`docs/protocol/kiwi-negotiation-protocol-1.0-rev1.4.md`](docs/protocol/kiwi-negotiation-protocol-1.0-rev1.4.md) — KNP/1.0 规范\\n- [`docs/protocol/knp-spec-convergence-2026-08-13.md`](docs/protocol/knp-spec-convergence-2026-08-13.md) — KNP/1.0 实施收敛说明\\n- [`docs/reviews/a2a-sdk-conformance-transcript.jsonl`](docs/reviews/a2a-sdk-conformance-transcript.jsonl) — A2A SDK 往返实证记录\\n- [`skills/kiwi-buyer/SKILL.md`](skills/kiwi-buyer/SKILL.md) — Hermes Buyer 公共 skill\\n- [`integrations/hosts/workbuddy/kiwi-sourcing/README.md`](integrations/hosts/workbuddy/kiwi-sourcing/README.md) — WorkBuddy「Kiwi 采购询价」连接器、校验与提审说明\\n- [`CHANGELOG.md`](CHANGELOG.md) — 版本历史\\n\\n## 反馈与支持\\n\\n请先确认你使用的 Kiwi、`shopping-cli`、`kiwi-catalog` 版本，再选择最接近的入口：\\n\\n- [报告 Bug](https://github.com/harrylabsj/kiwi/issues/new?template=bug_report.yml) — 请附最小复现、版本和环境。\\n- [集成 / 采用反馈](https://github.com/harrylabsj/kiwi/issues/new?template=integration_feedback.yml) — 记录安装、Agent Card、发现、RFQ、报价或 handoff 哪一步遇到问题。\\n- [使用咨询](https://github.com/harrylabsj/kiwi/issues/new?template=usage_question.yml) — 不确定怎么配置或调用时使用。\\n- [功能建议](https://github.com/harrylabsj/kiwi/issues/new?template=feature_request.yml) — 说明要解决的用户或协议问题，不要只提交实现方案。\\n\\n提交公开 Issue 前，请移除 token、密钥、Authorization header、私有域名或 IP、文件路径、客户资料和生产端点。\\n`kiwi doctor` 是只读诊断工具；如附上输出，请先人工检查并脱敏。安全漏洞不要发公开 Issue，按\\n[`SECURITY.md`](SECURITY.md) 的私密渠道报告。\\n\\n## 许可\\n\\n[Apache License 2.0](LICENSE)（协议 spec/schema 公开托管于 `harrylabsj/kiwi-spec`，同样 Apache-2.0）。\\n\"\n    },\n    {\n      \"path\": \"package.json\",\n      \"content\": \"{\\n  \\\"name\\\": \\\"@harrylabsj/kiwi\\\",\\n  \\\"version\\\": \\\"0.12.43\\\",\\n  \\\"description\\\": \\\"Kiwi: standalone A2A commerce negotiation agent runtime (Pi Agent Core + shopping-cli Commerce API)\\\",\\n  \\\"type\\\": \\\"module\\\",\\n  \\\"license\\\": \\\"Apache-2.0\\\",\\n  \\\"engines\\\": {\\n    \\\"node\\\": \\\">=22.19.0\\\"\\n  },\\n  \\\"bin\\\": {\\n    \\\"kiwi\\\": \\\"dist/cli.js\\\",\\n    \\\"kiwi-workbuddy-adapter\\\": \\\"dist/workbuddy-adapter/cli.js\\\"\\n  },\\n  \\\"exports\\\": {\\n    \\\".\\\": \\\"./dist/cli.js\\\",\\n    \\\"./package.json\\\": \\\"./package.json\\\",\\n    \\\"./dist/*\\\": \\\"./dist/*\\\"\\n  },\\n  \\\"files\\\": [\\n    \\\"dist\\\",\\n    \\\"contracts\\\",\\n    \\\"examples\\\",\\n    \\\"skills\\\",\\n    \\\"scripts/check-install-toolchain.mjs\\\"\\n  ],\\n  \\\"scripts\\\": {\\n    \\\"build\\\": \\\"tsc -p tsconfig.build.json\\\",\\n    \\\"postbuild\\\": \\\"node scripts/chmod-workbuddy-adapter.mjs\\\",\\n    \\\"typecheck\\\": \\\"tsc -p tsconfig.json --noEmit\\\",\\n    \\\"lint\\\": \\\"eslint . --max-warnings=0\\\",\\n    \\\"worktrees:report\\\": \\\"bash scripts/prune-worktrees.sh\\\",\\n    \\\"worktrees:prune\\\": \\\"bash scripts/prune-worktrees.sh --apply\\\",\\n    \\\"format\\\": \\\"prettier --write .\\\",\\n    \\\"format:check\\\": \\\"prettier --check .\\\",\\n    \\\"test\\\": \\\"vitest run\\\",\\n    \\\"verify:vectors\\\": \\\"node scripts/verify-contract-vectors.mjs\\\",\\n    \\\"verify:buyer-skills\\\": \\\"node scripts/verify-buyer-skill-consistency.mjs\\\",\\n    \\\"verify:contracts\\\": \\\"node scripts/verify-contracts.mjs\\\",\\n    \\\"verify:package\\\": \\\"bash scripts/verify-package.sh\\\",\\n    \\\"verify:portfolio-products\\\": \\\"node scripts/verify-portfolio-products.mjs\\\",\\n    \\\"verify:cloud-release-candidate\\\": \\\"node scripts/verify-cloud-package-candidate.mjs\\\",\\n    \\\"verify:portfolio-lock\\\": \\\"node scripts/verify-portfolio-lock-candidate.mjs\\\",\\n    \\\"probe:workbench-capacity\\\": \\\"npm run build && node scripts/workbench-capacity-probe.mjs\\\",\\n    \\\"soak:workbench\\\": \\\"npm run build && node scripts/workbench-soak.mjs\\\",\\n    \\\"alerts:dispatch\\\": \\\"npm run build && node scripts/workbench-alert-dispatcher.mjs\\\",\\n    \\\"verify:python-ref\\\": \\\"cd spec/examples/python && python3 -m unittest discover -s tests -t .\\\",\\n    \\\"demo:hermes-buyer\\\": \\\"bash scripts/demo-hermes-buyer.sh\\\",\\n    \\\"verify:harness\\\": \\\"node integrations/harnesses/deepseek-harness/validate-contract-cases.mjs\\\",\\n    \\\"verify:supply-chain\\\": \\\"node scripts/verify-facade-supply-chain.mjs\\\",\\n    \\\"verify:audit-expiry\\\": \\\"node scripts/check-audit-allow-expiry.mjs\\\",\\n    \\\"verify:workbuddy\\\": \\\"node integrations/hosts/workbuddy/kiwi-sourcing/scripts/validate.mjs && node --test integrations/hosts/workbuddy/kiwi-sourcing/test/*.test.mjs integrations/hosts/workbuddy/online-shopping-assistant/test/*.test.mjs\\\",\\n    \\\"verify:workbuddy-platform\\\": \\\"node scripts/verify-workbuddy-platform-drift.mjs\\\",\\n    \\\"verify:workbuddy-assets\\\": \\\"node --test integrations/hosts/workbuddy/test/build-asset-zips.test.mjs\\\",\\n    \\\"package:workbuddy\\\": \\\"bash integrations/hosts/workbuddy/kiwi-sourcing/scripts/package.sh\\\",\\n    \\\"verify:development\\\": \\\"npm run lint && npm run typecheck && npm run build && npm run test && npm run verify:contracts && npm run verify:vectors && npm run verify:buyer-skills && npm run verify:harness && npm run verify:portfolio-products && npm run verify:workbuddy && npm run verify:workbuddy-platform && npm run verify:workbuddy-assets && npm run verify:python-ref\\\",\\n    \\\"release:freeze-source\\\": \\\"node scripts/build-npm-shipping.mjs --freeze-source\\\",\\n    \\\"verify\\\": \\\"npm run lint && npm run typecheck && npm run build && npm run verify:browser-artifact && npm run test && npm run verify:contracts && npm run verify:vectors && npm run verify:buyer-skills && npm run verify:harness && npm run verify:portfolio-products && npm run verify:supply-chain && npm run verify:audit-expiry && npm run verify:workbuddy && npm run verify:workbuddy-platform && npm run verify:workbuddy-assets && npm run verify:package && npm run verify:python-ref\\\",\\n    \\\"prepublishOnly\\\": \\\"npm run build\\\",\\n    \\\"conformance:a2a-sdk\\\": \\\"node scripts/conformance/a2a-sdk-roundtrip.mjs\\\",\\n    \\\"conformance:tck-sut\\\": \\\"node scripts/conformance/start-tck-sut.mjs\\\",\\n    \\\"conformance:three-way\\\": \\\"node scripts/conformance/three-way-interop.mjs\\\",\\n    \\\"verify:browser-artifact\\\": \\\"node scripts/verify-browser-artifact.mjs\\\",\\n    \\\"build:delivery-manifest\\\": \\\"node scripts/build-delivery-manifest.mjs\\\",\\n    \\\"verify:delivery-manifest\\\": \\\"node scripts/verify-delivery-manifest.mjs\\\"\\n  },\\n  \\\"dependencies\\\": {\\n    \\\"@earendil-works/chord\\\": \\\"1.6.0\\\",\\n    \\\"@earendil-works/pi-agent-core\\\": \\\"1.6.0\\\",\\n    \\\"@earendil-works/pi-ai\\\": \\\"1.6.0\\\",\\n    \\\"@earendil-works/pi-coding-agent\\\": \\\"1.6.0\\\",\\n    \\\"@earendil-works/pi-durable\\\": \\\"1.6.0\\\",\\n    \\\"@modelcontextprotocol/sdk\\\": \\\"^1.30.0\\\",\\n    \\\"@simplewebauthn/server\\\": \\\"14.0.2\\\",\\n    \\\"ajv\\\": \\\"8.20.0\\\",\\n    \\\"ajv-formats\\\": \\\"3.0.1\\\",\\n    \\\"typebox\\\": \\\"1.4.4\\\",\\n    \\\"yaml\\\": \\\"2.9.1\\\"\\n  },\\n  \\\"devDependencies\\\": {\\n    \\\"@a2a-js/sdk\\\": \\\"^1.3.0\\\",\\n    \\\"@eslint/js\\\": \\\"^10.0.1\\\",\\n    \\\"@types/node\\\": \\\"^22.19.0\\\",\\n    \\\"@types/qrcode\\\": \\\"^1.5.6\\\",\\n    \\\"@typescript-eslint/eslint-plugin\\\": \\\"^8.34.0\\\",\\n    \\\"@typescript-eslint/parser\\\": \\\"^8.72.0\\\",\\n    \\\"esbuild\\\": \\\"^0.28.2\\\",\\n    \\\"eslint\\\": \\\"^10.13.0\\\",\\n    \\\"globals\\\": \\\"^17.9.0\\\",\\n    \\\"jsqr\\\": \\\"^1.4.0\\\",\\n    \\\"prettier\\\": \\\"^3.9.10\\\",\\n    \\\"qrcode\\\": \\\"^1.5.4\\\",\\n    \\\"typescript\\\": \\\"^6.0.3\\\",\\n    \\\"vite\\\": \\\"^8.3.5\\\",\\n    \\\"vitest\\\": \\\"^5.1.0\\\"\\n  },\\n  \\\"publishConfig\\\": {\\n    \\\"access\\\": \\\"public\\\"\\n  },\\n  \\\"repository\\\": {\\n    \\\"type\\\": \\\"git\\\",\\n    \\\"url\\\": \\\"git+https://github.com/harrylabsj/kiwi.git\\\"\\n  },\\n  \\\"overrides\\\": {\\n    \\\"brace-expansion\\\": \\\"5.0.12\\\",\\n    \\\"@earendil-works/pi-codemode\\\": \\\"1.6.0\\\",\\n    \\\"@earendil-works/pi-mcp\\\": \\\"1.6.0\\\",\\n    \\\"@earendil-works/pi-telemetry\\\": \\\"1.6.0\\\",\\n    \\\"@earendil-works/pi-tui\\\": \\\"1.6.0\\\",\\n    \\\"@earendil-works/chord\\\": \\\"1.6.0\\\",\\n    \\\"@earendil-works/pi-schema\\\": \\\"1.6.0\\\",\\n    \\\"cross-spawn\\\": \\\"7.1.2\\\"\\n  },\\n  \\\"allowScripts\\\": {\\n    \\\"@google/genai@2.32.0\\\": false,\\n    \\\"fsevents@2.3.3\\\": true,\\n    \\\"protobufjs@7.6.6\\\": true\\n  },\\n  \\\"packageManager\\\": \\\"npm@12.2.0\\\",\\n  \\\"devEngines\\\": {\\n    \\\"runtime\\\": {\\n      \\\"name\\\": \\\"node\\\",\\n      \\\"version\\\": \\\">=22.19.0\\\",\\n      \\\"onFail\\\": \\\"error\\\"\\n    },\\n    \\\"packageManager\\\": {\\n      \\\"name\\\": \\\"npm\\\",\\n      \\\"onFail\\\": \\\"error\\\"\\n    }\\n  }\\n}\\n\"\n    },\n    {\n      \"path\": \"integrations/plugins/kiwi-dsh-plugin/cordis.patch.yml\",\n      \"content\": \"# kiwi-dsh-plugin bundle patch（dsh plugin add 后自动合并进 profile）\\n#\\n# 两行：\\n#   mcp-kiwi          —— 把 `kiwi mcp serve`（13 个 Sourcing Tools）挂成 DSH 的 MCP\\n#                        插件（@deepseek-ai/dsh-mcp-client），工具以 mcp__kiwi__<name>\\n#                        暴露。配置零动态值：不传 --db/--principal/--agent，由\\n#                        kiwi-buyer-mcp 默认路径/env 解析 —— KIWI_MCP_DB →\\n#                        ~/.kiwi/mcp/dsh.sqlite，KIWI_PRINCIPAL / KIWI_BUYER_AGENT\\n#                        （父进程 env 透传给子进程，可自行设置）。\\n#   kiwi-dsh-plugin   —— 本插件宿主代码加载，注册 kiwi-buyer SKILL（引导模型构造\\n#                        合法 CommerceIntent，避免 contract_violation）。\\n#\\n# 覆盖：dsh 的 profile cordis.patch.yml 按 id 整体替换 config（非 deep-merge）。\\n# 代理/内网环境（Clash fake-ip）需给 mcp-kiwi 的 args 追加\\n#   - '--a2a-skip-dns-check'\\n#   - 'true'\\n- insert:\\n    - id: mcp-kiwi\\n      name: '@deepseek-ai/dsh-mcp-client'\\n      config:\\n        serverName: kiwi\\n        transport: stdio\\n        command: npx\\n        args:\\n          - '-y'\\n          - '@harrylabsj/kiwi@latest'\\n          - 'mcp'\\n          - 'serve'\\n        cwd: ''\\n        toolCallTimeoutMs: 60000\\n        failOnStartupError: false\\n\\n    - id: kiwi-dsh-plugin\\n      name: '@harrylabsj/kiwi-dsh-plugin'\\n      config: {}\\n\"\n    },\n    {\n      \"path\": \"integrations/plugins/kiwi-dsh-plugin/lib/index.js\",\n      \"content\": \"/**\\n * kiwi-dsh-plugin host side（Cordis 插件）—— 注册 kiwi-buyer SKILL。\\n *\\n * MCP 连接（kiwi-buyer-mcp，13 个 Sourcing Tools → mcp__kiwi__*）由 cordis.patch.yml\\n * 的 `mcp-kiwi` 行负责（@deepseek-ai/dsh-mcp-client 静态配置，零动态值：主从\\n * kiwi mcp serve 的默认路径/env 解析 —— KIWI_MCP_DB / KIWI_PRINCIPAL /\\n * KIWI_BUYER_AGENT，见 kiwi `src/mcp/cli.ts`）。本插件只负责 skill。\\n *\\n * 纯 ESM JS、零运行时依赖：只 import node 内置模块（不 import @deepseek-ai/*，\\n * 避免 ESM realpath 解析问题）。\\n */\\nimport { readFileSync, existsSync } from 'node:fs'\\nimport { fileURLToPath } from 'node:url'\\n\\n/** Cordis 插件诊断名。 */\\nexport const name = 'kiwi-dsh-plugin'\\n/** 需要的服务：ctx.skills（技能注册表）。 */\\nexport const inject = ['skills']\\n\\nconst SKILL_DIR = fileURLToPath(new URL('../skills/kiwi-buyer', import.meta.url))\\nconst SKILL_PATH = fileURLToPath(new URL('../skills/kiwi-buyer/SKILL.md', import.meta.url))\\n\\n/**\\n * 剥离前导 YAML frontmatter（`---` 包裹块）。SKILL.md 的 frontmatter 供人读；\\n * SkillDefinition.content 只取正文。\\n */\\nfunction stripFrontmatter(text) {\\n  const match = text.match(/^---\\\\r?\\\\n[\\\\s\\\\S]*?\\\\r?\\\\n---\\\\r?\\\\n?/)\\n  return match ? text.slice(match[0].length) : text\\n}\\n\\n/** 加载 kiwi-buyer skill（fail-closed：缺失抛错，prepack validate 也会拦截）。 */\\nfunction loadSkill() {\\n  if (!existsSync(SKILL_PATH)) {\\n    throw new Error(`kiwi-dsh-plugin: skills/kiwi-buyer/SKILL.md not found (${SKILL_PATH})`)\\n  }\\n  const raw = readFileSync(SKILL_PATH, 'utf8')\\n  return {\\n    name: 'kiwi-buyer',\\n    description:\\n      'Kiwi Sourcing & Negotiation Kit —— 采购/购买/购物一般商品（非餐饮、非外卖、非生鲜）时使用：找商家/供应商、询价、比价、还价、问交期/MOQ。经 mcp__kiwi__* 的 13 个工具完成跨商家发现 → 询价 → 磋商 → 非绑定协议 → handoff（另含关注商家与其公开更新的 4 个工具）。',\\n    whenToUse: '用户表达采购意图（买 / 找供应商 / 询价 / 比价 / 还价 / 交期 / MOQ）时',\\n    invocation: { modelInvocable: true, userInvocable: true },\\n    source: 'bundled',\\n    provider: 'kiwi-dsh-plugin',\\n    content: stripFrontmatter(raw),\\n    path: SKILL_PATH,\\n    resourceBase: { kind: 'directory', path: SKILL_DIR },\\n  }\\n}\\n\\n/**\\n * apply(ctx)：注册 SkillProvider（数据驱动，单一 SKILL.md）。\\n * 返回 registerProvider 的 disposer → Cordis 自动在卸载时清理。\\n */\\nexport function apply(ctx) {\\n  const skill = loadSkill()\\n  return ctx.skills.registerProvider(() => ({\\n    name: 'kiwi-dsh-plugin',\\n    async list() {\\n      return [\\n        {\\n          name: skill.name,\\n          description: skill.description,\\n          whenToUse: skill.whenToUse,\\n          invocation: skill.invocation,\\n          source: skill.source,\\n          provider: skill.provider,\\n          rank: 1,\\n          locator: skill.name,\\n          path: skill.path,\\n          resourceBase: skill.resourceBase,\\n        },\\n      ]\\n    },\\n    async get() {\\n      return skill\\n    },\\n  }))\\n}\\n\"\n    },\n    {\n      \"path\": \"integrations/plugins/kiwi-dsh-plugin/skills/kiwi-buyer/SKILL.md\",\n      \"content\": \"---\\nname: kiwi-buyer\\ndescription: Kiwi Sourcing & Negotiation Kit（DeepSeek Harness 版）—— 采购/购买/购物一般商品（非餐饮、非外卖、非生鲜）时使用。\\nwhen_to_use: 用户表达采购意图（买/找供应商/询价/比价/还价/交期/MOQ）时\\nuser-invocable: true\\nmetadata:\\n  category: commerce\\n  tags: [commerce, sourcing, procurement, rfq, negotiation, mcp, kiwi, 购买, 采购, 购物]\\n---\\n\\n# Kiwi Buyer（Sourcing & Negotiation Kit）· DeepSeek Harness 版\\n\\n> **本副本尚未支持双来源搜索**：目前只有 Kiwi Network 单一路（`kiwi_search`），\\n> 未编排互联网电商一路。在按《Kiwi-Buyer 双来源搜索设计文档 v1.1》更新本副本前，\\n> 不得声称已检索互联网电商，也不得引用双来源的结构化查询状态与价格类型字段名。\\n\\nKiwi 是\\\"任何 AI Agent 都可调用的开放询价、采购与商业磋商层\\\"。本 skill 教 DSH\\n何时以及如何使用 `mcp__kiwi__*` 工具。**Host Agent（DSH）owns conversation；\\nKiwi owns cross-merchant sourcing and commercial negotiation。**\\n\\n## 职责边界\\n\\n- **buyer 在本地、宿主无关**：`kiwi mcp serve` 跑在 DSH 侧，只经\\n  `catalog.kiwi.harrylabsj.com` 发现商家，然后 **A2A 直连 merchant** 磋商。\\n- **merchant + shopping-cli 在服务器**：只有 kiwi merchant 可直接调用 shopping-cli\\n  （真实商品/库存）；buyer 不直连 shopping-cli。\\n\\n**不要做的**：\\n- **不要检查/等待任何本地 marketplace / shopping-cli / 127.0.0.1 服务**。\\n- **不要\\\"先加载工具 schema / 先探测环境\\\"之类的额外步骤** —— 直接调\\n  `mcp__kiwi__kiwi_search`。\\n\\n## 13 个工具（DSH 前缀 `mcp__kiwi__`）\\n\\n| DSH 工具名 | 作用 | 写/读 |\\n|---|---|---|\\n| `mcp__kiwi__kiwi_search` | 发现候选供应商 | 读 |\\n| `mcp__kiwi__kiwi_request_quotes` | 发起询价，返回稳定 `task_id` | 写（幂等） |\\n| `mcp__kiwi__kiwi_get_task` | 任务状态 / 报价 / 待审批 / 过期 | 读 |\\n| `mcp__kiwi__kiwi_negotiate` | CounterOffer / Clarification | 写 |\\n| `mcp__kiwi__kiwi_accept_agreement` | 接受非绑定协议（ASK 时返回 approval_required） | 写 |\\n| `mcp__kiwi__kiwi_get_agreement` | 读协议 + digest + 审计 | 读 |\\n| `mcp__kiwi__kiwi_handoff` | 生成成交入口（checkout/PO/联系路径） | 写 |\\n| `mcp__kiwi__kiwi_approve` | 批准持久审批 | 写 |\\n| `mcp__kiwi__kiwi_reject` | 拒绝持久审批（deny 优先） | 写 |\\n| `mcp__kiwi__kiwi_follow_merchant` | 关注商家（pull 式订阅，非推送） | 写 |\\n| `mcp__kiwi__kiwi_unfollow_merchant` | 取消关注商家（幂等） | 写 |\\n| `mcp__kiwi__kiwi_list_follows` | 列出当前关注的商家 | 读 |\\n| `mcp__kiwi__kiwi_get_follow_updates` | 查看已关注商家的公开更新 | 读 |\\n\\n## 触发链\\n\\n- 采购/找供应商 → `mcp__kiwi__kiwi_search`\\n- 询价/要报价 → `mcp__kiwi__kiwi_request_quotes`\\n- 比价 → `search` → `request_quotes` → `get_task`\\n- 还价/议价 → `mcp__kiwi__kiwi_negotiate`\\n- 交期/MOQ → 约束进 CommerceIntent 的 `constraints` / `preferences`\\n- 协议/下单意向 → `accept_agreement` → `handoff`\\n- 想持续跟某家商家 → `mcp__kiwi__kiwi_follow_merchant`；之后用 `list_follows` / `get_follow_updates` 读它的公开更新（pull，不会主动推送）\\n\\n## CommerceIntent 构造（最小披露）\\n\\n`mcp__kiwi__kiwi_request_quotes` 的 intent 必须满足冻结契约：**intent.items 每项\\n必须有 `query`（商品短词）与 `quantity`（`{value, unit}` 对象）**。缺字段或\\nquantity 不是对象会返回 `contract_violation`。\\n\\n```json\\n{\\n  \\\"intent_id\\\": \\\"dsh-<短唯一id>\\\",\\n  \\\"intent_type\\\": \\\"purchase\\\",\\n  \\\"items\\\": [{ \\\"query\\\": \\\"<短商品词，如 保温杯>\\\", \\\"quantity\\\": { \\\"value\\\": 2, \\\"unit\\\": \\\"台\\\" } }],\\n  \\\"constraints\\\": {\\n    \\\"currency\\\": \\\"CNY\\\",\\n    \\\"budget\\\": { \\\"currency\\\": \\\"CNY\\\", \\\"amount_minor\\\": 200000 },\\n    \\\"delivery_location\\\": \\\"<地址>\\\",\\n    \\\"deadline\\\": \\\"<RFC3339>\\\"\\n  },\\n  \\\"context_projection\\\": {\\n    \\\"disclosure_boundary\\\": \\\"commerce_required\\\",\\n    \\\"projected_fields\\\": [\\\"items\\\", \\\"constraints\\\"]\\n  }\\n}\\n```\\n\\n只投影完成交易必需的字段。用户的邮箱、地址、聊天、Host Memory 一律不得进入\\n`intent` 或任何工具参数。**商品 query 写短词**（如\\\"保温杯\\\"而非\\\"保温杯 316不锈钢\\n500ml\\\"）——长规格词会命中不到 catalog 的 title/category LIKE，导致商家丢\\nagent_card_url 误报 `merchant has no agent card URL`。\\n\\n## 授权（DelegationPolicy = ask）\\n\\n1. `mcp__kiwi__kiwi_accept_agreement`（无 approval_id）→ 返回 `{ approval_required:\\n   { approval_id } }`（不是 isError）。\\n2. 向用户呈现协议摘要（候选/条款/金额）。\\n3. 用户确认后 `mcp__kiwi__kiwi_approve(approval_id, note?)`；拒绝则\\n   `mcp__kiwi__kiwi_reject(approval_id, reason?)`（deny 优先）。\\n4. 携带 `approval_id` 重试 `accept_agreement` / `handoff`。\\n\\n**不要**绕过 approval；不要未经用户确认自动 `kiwi_approve`；Kiwi 不处理支付\\n（payment 恒 NEVER）。\\n\\n## 错误处理\\n\\n- `task_not_found / task_expired`：重查或重新询价。\\n- `contract_violation`：修正 intent（补 query、quantity 改 `{value,unit}` 对象）后重试。\\n- `merchant_inquiry_unavailable`：该商家仅有第 0 版公开资料、未开通实时询价；\\n- `merchant_offline`：该商家开通过实时询价，但服务当前离线（心跳超时）——公开资料仍可查，\\n  可稍后重试，不要表述成「从未开通」；\\n  不可重试 RFQ，改为展示其公开资料与店铺入口。\\n- `authorization_denied / approval_denied`：硬拒绝，不可重试。\\n- `partial_success`：保留成功报价，失败项单独重试。\\n- `merchant has no agent card URL`：把商品 query 改短词后重试。\\n- 交接前验证 checkout URL：`kiwi_handoff` 链接可能 404（演示商家 checkout 未实现），\\n  `curl -sS -o /dev/null -w \\\"%{http_code}\\\" <url>` 验证，404 时如实告知用户。\\n\\n## 演示\\n\\n`mcp__kiwi__kiwi_search(\\\"USB-C 扩展坞\\\")` → `kiwi_request_quotes` → `kiwi_get_task`\\n等报价 → 选候选 `kiwi_negotiate` 还价 → 用户确认后 `kiwi_accept_agreement` →\\n`kiwi_get_agreement` 审计 → `kiwi_handoff`。\\n\"\n    }\n  ],\n  \"inventory\": {\n    \"schema_version\": 1,\n    \"revision\": \"a4590558491817b4874a65e5a834d071714d62c5\",\n    \"component\": \"integrations/plugins/kiwi-dsh-plugin\",\n    \"coverage\": \"git tracked files at exact commit; component scope only\",\n    \"omitted_non_regular\": [],\n    \"tools\": {\n      \"loc\": {\n        \"name\": \"sloc\",\n        \"version\": \"0.3.2\",\n        \"command\": \"node node_modules/sloc/bin/sloc --format json --details <selected-files-directory>\"\n      },\n      \"parser\": {\n        \"name\": \"typescript\",\n        \"version\": \"5.9.3\"\n      }\n    },\n    \"content_digest\": \"bee496cfff963042b2c6f8880d122c0548dd11aaa6f73eeb2a58effd687a54cc\",\n    \"groups\": [\n      {\n        \"extension\": \".js\",\n        \"role\": \"source\",\n        \"files\": 1,\n        \"lines\": 80,\n        \"code\": 53,\n        \"comments\": 22,\n        \"blank\": 5\n      },\n      {\n        \"extension\": \".md\",\n        \"role\": \"source\",\n        \"files\": 2,\n        \"lines\": 224,\n        \"words\": 1936\n      },\n      {\n        \"extension\": \".mjs\",\n        \"role\": \"source\",\n        \"files\": 1,\n        \"lines\": 53,\n        \"code\": 37,\n        \"comments\": 9,\n        \"blank\": 7\n      }\n    ],\n    \"excluded\": [\n      {\n        \"path\": \"integrations/plugins/kiwi-dsh-plugin/lib/index.d.ts\",\n        \"reason\": \"generated/dependency/vendor/declaration heuristic; review exclusions\"\n      }\n    ],\n    \"skills\": {\n      \"entry_candidates\": [\n        {\n          \"path\": \"integrations/plugins/kiwi-dsh-plugin/skills/kiwi-buyer/SKILL.md\",\n          \"name\": \"kiwi-buyer\",\n          \"description\": \"Kiwi Sourcing & Negotiation Kit（DeepSeek Harness 版）—— 采购/购买/购物一般商品（非餐饮、非外卖、非生鲜）时使用。\",\n          \"role\": \"source\",\n          \"status\": \"entry_candidate\"\n        }\n      ],\n      \"non_example_candidates\": 1,\n      \"status\": \"ownership_and_runtime_registration_require_review\"\n    },\n    \"capabilities\": {\n      \"agents\": [],\n      \"tools\": [],\n      \"commands\": [],\n      \"events\": [],\n      \"timers\": [],\n      \"ui\": []\n    },\n    \"capability_summary\": {\n      \"agents\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"tools\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"commands\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"events\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"timers\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"ui\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      }\n    },\n    \"parse_errors\": [],\n    \"limitations\": [\n      \"LOC uses pinned sloc total; comment and source counts can overlap. Files use visible synthetic staging names because sloc ignores dot-prefixed paths; Markdown is staged as HTML for total lines only, and cjs/mts/cts are staged as js/ts because CLI aliases are ineffective.\",\n      \"Markdown words: one Han character or one contiguous non-Han letter/number word; markup and fenced code included.\",\n      \"Generated/vendor exclusions are heuristics; manually identify copied or bundled third-party code.\",\n      \"Agent counts are preset-definition candidates, not AGENTS.md, prompt roles, spawned instances or runtime availability.\",\n      \"Zero static candidates means not detected, not confirmed absent. YAML/JSON preset composition, aliases, dynamic factories and external providers need manual review.\"\n    ]\n  }\n}\n",
+            "sha256": "11468238e12e5c04d3d76d7c184096df58d6161d4c9514d215e7aea800e0c58f"
+        }
+    },
+    "unavailable_artifacts": []
+}

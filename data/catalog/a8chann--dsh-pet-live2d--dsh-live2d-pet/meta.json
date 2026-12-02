@@ -1,10 +1,10 @@
 {
     "repository": "A8Chann/dsh-pet-live2d",
     "repository_id": 1378097401,
-    "captured_at": "2026-11-10T02:28:35.946Z",
-    "window_start": "2026-10-11T02:28:35.946Z",
-    "stars": 74,
-    "pushed_at": "2026-11-09T11:48:40Z",
+    "captured_at": "2026-12-02T04:21:16.756Z",
+    "window_start": "2026-11-02T04:21:16.756Z",
+    "stars": 83,
+    "pushed_at": "2026-11-18T10:14:49Z",
     "issues": {
         "open": null,
         "closed": null,
@@ -15,41 +15,41 @@
     "errors": [
         {
             "target": "open",
-            "message": "GitHub request failed for search/issues?q=repo%3AA8Chann%2Fdsh-pet-live2d%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 82F4:42A62:9D3D11:A973EF:6AF2818B and timestamp 2026-11-10 02:29:31 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+            "message": "GitHub request failed for search/issues?q=repo%3AA8Chann%2Fdsh-pet-live2d%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID CE86:77B71:994858:A1C2FF:6B0F9D72 and timestamp 2026-12-02 04:24:19 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
         },
         {
             "target": "closed",
-            "message": "GitHub request failed for search/issues?q=repo%3AA8Chann%2Fdsh-pet-live2d%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 82FE:2F41E:9D6558:A99BFB:6AF2818B and timestamp 2026-11-10 02:29:33 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+            "message": "GitHub request failed for search/issues?q=repo%3AA8Chann%2Fdsh-pet-live2d%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID CF30:5459A:91E5AB:9A5611:6B0F9D74 and timestamp 2026-12-02 04:24:21 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
         },
         {
             "target": "created_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3AA8Chann%2Fdsh-pet-live2d%20is%3Aissue%20created%3A2026-10-11T02%3A28%3A35.946Z..2026-11-10T02%3A28%3A35.946Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 8306:29E38C:9A8DFF:A6C7DD:6AF2818D and timestamp 2026-11-10 02:29:34 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+            "message": "GitHub request failed for search/issues?q=repo%3AA8Chann%2Fdsh-pet-live2d%20is%3Aissue%20created%3A2026-11-02T04%3A21%3A16.756Z..2026-12-02T04%3A21%3A16.756Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID D042:1244FD:96CC41:9F4009:6B0F9D76 and timestamp 2026-12-02 04:24:22 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
         },
         {
             "target": "closed_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3AA8Chann%2Fdsh-pet-live2d%20is%3Aissue%20is%3Aclosed%20closed%3A2026-10-11T02%3A28%3A35.946Z..2026-11-10T02%3A28%3A35.946Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 830E:1948E:A13881:AD7337:6AF2818E and timestamp 2026-11-10 02:29:34 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+            "message": "GitHub request failed for search/issues?q=repo%3AA8Chann%2Fdsh-pet-live2d%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-02T04%3A21%3A16.756Z..2026-12-02T04%3A21%3A16.756Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID D0D0:6A073:991FA9:A198DF:6B0F9D77 and timestamp 2026-12-02 04:24:24 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
         },
         {
             "target": "updated_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3AA8Chann%2Fdsh-pet-live2d%20is%3Aissue%20updated%3A2026-10-11T02%3A28%3A35.946Z..2026-11-10T02%3A28%3A35.946Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 831A:2A976:98E2D8:A517CF:6AF2818F and timestamp 2026-11-10 02:29:35 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+            "message": "GitHub request failed for search/issues?q=repo%3AA8Chann%2Fdsh-pet-live2d%20is%3Aissue%20updated%3A2026-11-02T04%3A21%3A16.756Z..2026-12-02T04%3A21%3A16.756Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID D130:2E0B2C:9417D4:9C8780:6B0F9D78 and timestamp 2026-12-02 04:24:25 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
         }
     ],
     "archived": false,
     "npm": {
         "package_name": "dsh-pet-live2d",
-        "captured_at": "2026-11-08T17:57:25.757Z",
-        "window_start": "2026-10-09",
-        "window_end": "2026-11-07",
-        "downloads_30d": 14804,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-09:2026-11-07/dsh-pet-live2d",
+        "captured_at": "2026-11-30T13:50:01.118Z",
+        "window_start": "2026-10-31",
+        "window_end": "2026-11-29",
+        "downloads_30d": 11943,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-31:2026-11-29/dsh-pet-live2d",
         "error": null,
         "publication": {
             "first_published_at": "2026-09-21T15:19:30.741Z",
-            "captured_at": "2026-11-08T17:57:25.757Z",
+            "captured_at": "2026-11-30T13:50:01.118Z",
             "source_url": "https://registry.npmjs.org/dsh-pet-live2d",
             "error": null,
-            "latest_version": "3.5.0",
-            "latest_published_at": "2026-11-04T10:37:13.387Z",
+            "latest_version": "3.7.0",
+            "latest_published_at": "2026-11-18T10:35:14.448Z",
             "latest_error": null
         }
     }
