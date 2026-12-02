@@ -1,0 +1,48 @@
+{
+    "repository": "HongMing-Huang/dsh-file-upload",
+    "repository_id": 1334921369,
+    "captured_at": "2026-12-02T02:09:25.610Z",
+    "window_start": "2026-11-02T02:09:25.610Z",
+    "stars": 30,
+    "pushed_at": "2026-10-19T09:31:25Z",
+    "issues": {
+        "open": 6,
+        "closed": 11,
+        "created_30d": null,
+        "closed_30d": null,
+        "updated_30d": null
+    },
+    "errors": [
+        {
+            "target": "created_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3AHongMing-Huang%2Fdsh-file-upload%20is%3Aissue%20created%3A2026-11-02T02%3A09%3A25.610Z..2026-12-02T02%3A09%3A25.610Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID CF06:2B09C8:73C9C9:7A610D:6B0F7ED6 and timestamp 2026-12-02 02:13:42 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3AHongMing-Huang%2Fdsh-file-upload%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-02T02%3A09%3A25.610Z..2026-12-02T02%3A09%3A25.610Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID CF88:2A872E:77F6A:80E70:6B0F7ED7 and timestamp 2026-12-02 02:13:44 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3AHongMing-Huang%2Fdsh-file-upload%20is%3Aissue%20updated%3A2026-11-02T02%3A09%3A25.610Z..2026-12-02T02%3A09%3A25.610Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID CFE6:3DFB09:7495AF:7B2349:6B0F7ED9 and timestamp 2026-12-02 02:13:45 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
+    "archived": false,
+    "npm": {
+        "package_name": "dsh-file-upload",
+        "captured_at": "2026-11-29T17:55:07.315Z",
+        "window_start": "2026-10-30",
+        "window_end": "2026-11-28",
+        "downloads_30d": 4376,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-30:2026-11-28/dsh-file-upload",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-08-15T09:08:31.533Z",
+            "captured_at": "2026-11-29T17:55:07.315Z",
+            "source_url": "https://registry.npmjs.org/dsh-file-upload",
+            "error": null,
+            "latest_version": "0.5.4",
+            "latest_published_at": "2026-10-07T08:41:58.197Z",
+            "latest_error": null
+        }
+    }
+}

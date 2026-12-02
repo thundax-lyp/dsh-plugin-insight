@@ -1,34 +1,39 @@
 {
     "repository": "duhu2000/dsh-mcp-connector",
     "repository_id": 1340838178,
-    "captured_at": "2026-11-13T02:05:03.217Z",
-    "window_start": "2026-10-14T02:05:03.217Z",
-    "stars": 125,
-    "pushed_at": "2026-11-12T11:36:44Z",
+    "captured_at": "2026-12-02T02:09:25.610Z",
+    "window_start": "2026-11-02T02:09:25.610Z",
+    "stars": 153,
+    "pushed_at": "2026-12-01T21:35:21Z",
     "issues": {
-        "open": 21,
-        "closed": 41,
-        "created_30d": 23,
-        "closed_30d": 12,
-        "updated_30d": 35
+        "open": null,
+        "closed": 53,
+        "created_30d": 25,
+        "closed_30d": 15,
+        "updated_30d": 28
     },
-    "errors": [],
+    "errors": [
+        {
+            "target": "open",
+            "message": "GitHub request failed for search/issues?q=repo%3Aduhu2000%2Fdsh-mcp-connector%20is%3Aissue%20is%3Aopen&per_page=1: Get \"https://api.github.com/search/issues?q=repo%3Aduhu2000%2Fdsh-mcp-connector%20is%3Aissue%20is%3Aopen&per_page=1\": EOF"
+        }
+    ],
     "archived": false,
     "npm": {
         "package_name": "dsh-mcp-connector",
-        "captured_at": "2026-11-12T00:47:34.365Z",
-        "window_start": "2026-10-13",
-        "window_end": "2026-11-11",
-        "downloads_30d": 36855,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-13:2026-11-11/dsh-mcp-connector",
+        "captured_at": "2026-11-30T13:50:01.118Z",
+        "window_start": "2026-10-31",
+        "window_end": "2026-11-29",
+        "downloads_30d": 53283,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-31:2026-11-29/dsh-mcp-connector",
         "error": null,
         "publication": {
             "first_published_at": "2026-08-20T15:21:11.830Z",
-            "captured_at": "2026-11-12T00:47:34.365Z",
+            "captured_at": "2026-11-30T13:50:01.118Z",
             "source_url": "https://registry.npmjs.org/dsh-mcp-connector",
             "error": null,
-            "latest_version": "0.2.101",
-            "latest_published_at": "2026-11-11T08:41:57.247Z",
+            "latest_version": "0.2.124",
+            "latest_published_at": "2026-11-29T07:23:32.859Z",
             "latest_error": null
         }
     }

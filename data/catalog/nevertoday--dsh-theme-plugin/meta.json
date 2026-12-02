@@ -1,0 +1,35 @@
+{
+    "repository": "nevertoday/dsh-theme-plugin",
+    "repository_id": 1334171801,
+    "captured_at": "2026-12-02T02:09:25.610Z",
+    "window_start": "2026-11-02T02:09:25.610Z",
+    "stars": 29,
+    "pushed_at": "2026-11-21T12:39:34Z",
+    "issues": {
+        "open": 0,
+        "closed": 1,
+        "created_30d": 0,
+        "closed_30d": 0,
+        "updated_30d": 0
+    },
+    "errors": [],
+    "archived": false,
+    "npm": {
+        "package_name": "dsh-theme-plugin",
+        "captured_at": "2026-12-02T02:09:25.610Z",
+        "window_start": "2026-11-02",
+        "window_end": "2026-12-01",
+        "downloads_30d": 835,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-02:2026-12-01/dsh-theme-plugin",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-08-14T13:38:58.232Z",
+            "captured_at": "2026-12-02T02:09:25.610Z",
+            "source_url": "https://registry.npmjs.org/dsh-theme-plugin",
+            "error": null,
+            "latest_version": "0.3.3",
+            "latest_published_at": "2026-08-15T11:41:11.275Z",
+            "latest_error": null
+        }
+    }
+}

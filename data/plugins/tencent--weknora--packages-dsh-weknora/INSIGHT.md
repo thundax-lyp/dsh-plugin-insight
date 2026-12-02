@@ -2,17 +2,17 @@
 
 [返回分类](../../views/categories/RESEARCH-KNOWLEDGE.md) · [返回首页](../../../README.md)
 
-源码版本：[cbdceba](https://github.com/Tencent/WeKnora/tree/cbdcebabf48c5ee2d6868b370326aa8341703f62/packages/dsh-weknora)
+源码版本：[975b10c](https://github.com/Tencent/WeKnora/tree/975b10c3df8b99c6ec0917fb034e5d4a6dadec71/packages/dsh-weknora)
 
 <!-- BEGIN META -->
-[![GitHub ★ 37,399](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=37%2C399&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Tencent/WeKnora) [![npm 30d 10,049](https://img.shields.io/static/v1?label=npm+30d&message=10%2C049&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@wxg-prc-cpg/dsh-weknora) [![最新发布 2026-08-21](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-08-21&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@wxg-prc-cpg/dsh-weknora)
+[![GitHub ★ 38,602](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=38%2C602&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Tencent/WeKnora) [![npm 30d 10,111](https://img.shields.io/static/v1?label=npm+30d&message=10%2C111&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@wxg-prc-cpg/dsh-weknora) [![最新发布 2026-08-21](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-08-21&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@wxg-prc-cpg/dsh-weknora)
 <!-- END META -->
 
 > **功能**：为 DeepSeek Harness 提供 WeKnora 知识库检索、文档补读和问答工具。
 
-> **亮点**：[Q01](#research-q01) 把段落、文档补读和服务器综合带进处理同一任务的 Agent，[Q02](#research-q02) 用分页和完整流保留判断依据。
+> **亮点**：[Q01](#research-q01) 使已有服务的检索和补证进入一个任务上下文。[Q02](#research-q02) 的流式完成判定和会话标识为下一轮追问提供可核对记录。
 
-> **主要限制**：[Q03](#research-q03) 的默认库可以被调用覆盖，真实边界取决于凭据和服务；[Q04](#research-q04) 的服务器变化也会改变客户端拿到的材料。
+> **主要限制**：[Q03](#research-q03) 的默认库不能当作服务端权限边界，[Q04](#research-q04) 的服务器和索引变化也会改变返回结果。问答的会话写入须纳入退出流程。
 
 **本文目录**
 
@@ -26,11 +26,11 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 已有 WeKnora 的开发者在 DSH 查制度，比网页和裸 API 改变哪一步？](#detail-section-11)
-  - [Q02 · 四个工具怎样从注册走到可复核的搜索、补读和 ask？](#detail-section-12)
-  - [Q03 · 默认知识库和资源 URL 能否充当授权边界？](#detail-section-13)
-  - [Q04 · 连接器树相同，为什么仍需复核服务端检索？](#detail-section-14)
-  - [Q05 · 哪些任务值得先试，怎样区分无资料、限制和截断？](#detail-section-15)
+  - [Q01 · 怎么在同一 DSH 任务找到制度条目并核对原文？](#detail-section-11)
+  - [Q02 · 问答何时创建或续接会话，怎样区分完整和中断结果？](#detail-section-12)
+  - [Q03 · 默认库、API 能力与资源链接分别约束什么？](#detail-section-13)
+  - [Q04 · 同一连接器实现为什么仍可能收到不同的服务端搜索结果？](#detail-section-14)
+  - [Q05 · 什么团队值得限量试用，何时退回手工核对？](#detail-section-15)
 
 <a id="detail-section-1"></a>
 
@@ -40,9 +40,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：已有 WeKnora 部署的开发者可在 DSH 内核对一条制度并补读来源文档。[Q01](#research-q01)
+> **用途**：[Q01](#research-q01) 的对象是已有资料管理员和 WeKnora 服务、需要在一次 DSH 任务里核对制度原文的团队。
 
-网页和直接 REST 能完成相同查询，适配器在 DSH 对话内连接段落与文档 ID。
+网页可逐项检查资料，直接调用 API 可自选参数。集成价值是同一任务里把检索和补读变成带来源线索的工具结果，底层检索质量仍由 WeKnora 部署决定。
 
 <a id="detail-section-3"></a>
 
@@ -52,63 +52,64 @@
 
 | 能力 | 主要用途 | 使用条件与边界 |
 | --- | --- | --- |
-| 检索 | 寻找证据段落和文档 | 范围由服务授权决定 |
-| 补读 | 分页阅读全文 | 字符上限可裁剪 |
-| 问答 | 让 WeKnora 归纳并返回引用 | 要求完整流，可能创建远程会话 |
+| 列知识库 | 确定可见库 | 由服务键和租户决定 |
+| 搜索 | 找段落及相关文档 | 按名增强可能降级 |
+| 补读 | 跨页查看原文 | 关注页码和截断 |
+| 问答 | 按会话获取综合与引用 | 需要聊天权限并写入远端会话 |
 
 #### 启动与依赖
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
 | --- | --- | --- | --- |
-| DSH 工具契约和 Node | 是 | 加载适配器 | 回原工具 |
-| 受限 WeKnora 凭据和服务 | 查询需要 | 获取授权材料 | 核对服务归属及授权 |
-| chat 权限及服务端模型 | 仅问答 | 远端综合 | 直接检索并人工归纳 |
+| DSH 工具服务 | 必需 | 提供工具注册 | 无法注册 |
+| WeKnora API 和权限 | 必需 | 按部署检索 | 请求拒绝或无可用库 |
+| 服务聊天权限 | 仅问答 | 会话和流式综合 | 仅保留检索与补读 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
 | --- | --- | --- |
-| 准备 | 维护者配置隔离用途和测试库 | 已知文档可复查 |
-| 检索 | 开发者在当前会话找段落、补读 | ID、文本、区间都吻合 |
-| 退出 | 移除适配层，查有无远端会话 | 按服务侧策略处理已保存材料 |
+| 准备 | 管理员选合成库和最小权限 | 工具只见预期范围 |
+| 检索 | Agent 找原文并补读 | 核对文档和分页 |
+| 采用判断 | 用户核对引用和异常 | 必要时回退网页 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
 | --- | --- | --- | --- |
-| 首次 | 部署和依赖资源未测 | 核对索引、权限与包 | 基于已有服务器 |
-| 持续 | 检索与模型资源未测 | 复查引用 | 按一条合格答案计 |
-| 恢复 | 重试和补读用量未知 | 复查授权与对照网页 | 留意远端会话 |
+| 首次 | 独立部署和索引资源 | 分配凭据及配置 | 真实用量未知 |
+| 持续 | 检索及可选模型请求 | 维护索引与兼容 | 价格与吞吐未测 |
+| 失败恢复 | 复检可能再请求服务 | 核对分页、授权和会话记录 | 恢复时间未知 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
 | --- | --- | --- |
-| 段落复核 | 返回文档 ID 与片段 | 召回和引文质量 |
-| 分页 | 内容裁剪与页码反馈 | 模型会否补读完整 |
-| 问答 | 无 complete 报错 | 实际任务综合质量 |
+| 引用补读 | 从命中衔接文档分页 | 本文档召回与节时 |
+| 问答 | 显式完成并返回引用记录 | 目标服务中断语义和正确率 |
+| 权限 | 检索和问答分开授权 | 实际部署键和资源可见性 |
 
-> **思考**：[Q03](#research-q03) 的默认库可以被调用覆盖，真实边界取决于凭据和服务；[Q04](#research-q04) 的服务器变化也会改变客户端拿到的材料。
+> **思考**：[Q03](#research-q03) 的默认库不能当作服务端权限边界，[Q04](#research-q04) 的服务器和索引变化也会改变返回结果。问答的会话写入须纳入退出流程。
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q01](#research-q01) 把段落、文档补读和服务器综合带进处理同一任务的 Agent，[Q02](#research-q02) 用分页和完整流保留判断依据。
+> **亮点**：[Q01](#research-q01) 使已有服务的检索和补证进入一个任务上下文。[Q02](#research-q02) 的流式完成判定和会话标识为下一轮追问提供可核对记录。
 
-[Q02](#research-q02) 的分页和 SSE 显式完成条件可复用，同时需验证接口版本及服务端诊断稳定性。
+[Q01](#research-q01) 保留主要检索而隔离增强失败，[Q02](#research-q02) 把流中断明确转成错误。[Q04](#research-q04) 的版本一致性检查属于独立 WeKnora 服务器。
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-[Q03](#research-q03) 的默认库可以被调用覆盖，真实边界取决于凭据和服务；[Q04](#research-q04) 的服务器变化也会改变客户端拿到的材料。
+[Q03](#research-q03) 的默认库不能当作服务端权限边界，[Q04](#research-q04) 的服务器和索引变化也会改变返回结果。问答的会话写入须纳入退出流程。
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-[Q05](#research-q05) 在隔离配置用受限凭据复核一条规则；越界、引用错误或与网页矛盾时停止并回原文。
+先按 [Q05](#research-q05) 做一次原文查证。仍无法给出段落落点时，应退出自动检索并使用现有资料门户。
 
 <a id="detail-section-7"></a>
 
@@ -116,18 +117,18 @@
 
 **核查状态**：已检查源码。
 
-固定源已核查工具接线、服务检索和 SSE 边界。真实授权及版本更新后的检索效果待部署验证。
+已确认同提交子包挂载、结果运行机制与同仓服务变化。远端实际效果未验证，采用假设留待对照。
 
-- 已检查：作者 README、包清单、源码路径 packages/dsh-weknora/src/index.ts、packages/dsh-weknora/src/tools.ts、packages/dsh-weknora/package.json、packages/dsh-weknora/src/client.ts、internal/router/routes_chat.go、internal/handler/session/qa.go、internal/application/service/session_knowledge_qa.go、internal/application/service/chat_pipeline/search.go、internal/application/service/knowledgebase_search.go、internal/application/service/knowledgebase_search_results.go、packages/dsh-weknora/README_CN.md 及固定范围 inventory；组件：packages/dsh-weknora。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 internal/application/service/knowledgebase_search_results.go、internal/router/routes_chat.go、packages/dsh-weknora/README_CN.md、packages/dsh-weknora/cordis.patch.yml、packages/dsh-weknora/package.json、packages/dsh-weknora/src/client.ts、packages/dsh-weknora/src/index.ts、packages/dsh-weknora/src/tools.ts 及固定范围 inventory；组件：packages/dsh-weknora。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：统计仅覆盖 DSH 子包，定向查看与实际请求相连的服务源码。未运行目标、测试、宿主、模型或服务。
-- 下一步：[Q05](#research-q05) 用两库、受限凭据和刻意切断的流对比现有输出与带诊断版本，记录误判及补读次数。
+- 边界：固定子包、构建声明和有限同仓服务器源码。作者所述模拟集成环境没有在本轮执行。
+- 下一步：用专门的合成库验证授权、原文分页、会话写入和中断结果，并核对目标部署版本。
 
 **分析版本**
 
 - **仓库**：[Tencent/WeKnora](https://github.com/Tencent/WeKnora)
-- **版本号**：0.1.0（[固定提交 cbdceba](https://github.com/Tencent/WeKnora/tree/cbdcebabf48c5ee2d6868b370326aa8341703f62)）
-- **版本日期**：2026-11-09（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：0.1.0（[固定提交 975b10c](https://github.com/Tencent/WeKnora/tree/975b10c3df8b99c6ec0917fb034e5d4a6dadec71)）
+- **版本日期**：2026-12-01（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -135,9 +136,9 @@
 
 <a id="innovation"></a>
 
-[Q05](#research-q05) 提议显示可信的检索诊断、有效范围和输出裁剪，让模型决定该补读还是停止。
+[Q05](#research-q05) 提出以分页标记和人工原文复核作为制度类任务的最小验收。用有明确答案的合成制度与网页比较，若遗漏内容或增加操作时间就放弃。
 
-[Q05](#research-q05) 用两库、受限凭据和刻意切断的流对比现有输出与带诊断版本，记录误判及补读次数。
+用专门的合成库验证授权、原文分页、会话写入和中断结果，并核对目标部署版本。
 
 <a id="detail-section-9"></a>
 
@@ -150,7 +151,7 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 2 | 341 | — | — | 3438 |
+| .md | source | 2 | 347 | — | — | 3564 |
 | .ts | source | 6 | 1311 | 1068 | 151 | — |
 | .mjs | test | 8 | 1618 | 1324 | 162 | — |
 
@@ -158,35 +159,35 @@
 
 **活跃度**
 
-[![Issue 未关闭 542](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=542&color=737b86&logo=github)](https://github.com/Tencent/WeKnora/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 356](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=356&color=737b86&logo=github)](https://github.com/Tencent/WeKnora/issues?q=is%3Aissue+created%3A2026-10-15T11%3A35%3A36.890Z..2026-11-14T11%3A35%3A36.890Z) [![近30天关闭 190](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=190&color=737b86&logo=github)](https://github.com/Tencent/WeKnora/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-10-15T11%3A35%3A36.890Z..2026-11-14T11%3A35%3A36.890Z)
+[![Issue 未关闭 576](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=576&color=737b86&logo=github)](https://github.com/Tencent/WeKnora/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 331](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=331&color=737b86&logo=github)](https://github.com/Tencent/WeKnora/issues?q=is%3Aissue+created%3A2026-11-02T02%3A09%3A25.610Z..2026-12-02T02%3A09%3A25.610Z) [![近30天关闭 181](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=181&color=737b86&logo=github)](https://github.com/Tencent/WeKnora/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-02T02%3A09%3A25.610Z..2026-12-02T02%3A09%3A25.610Z)
 
 
 
-统计日期：2026-11-14。
+统计日期：2026-12-02。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：现有 WeKnora 用户如何在 DSH 获得可复核的原文，连接器不变时服务端版本会影响什么？
+**插件研究总目标**：已有 WeKnora 部署的团队怎样在 DSH 核对制度原文，为什么连接器执行文件相同仍需核对服务端结果？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 已有 WeKnora 的开发者在 DSH 查制度，比网页和裸 API 改变哪一步？
+### Q01 · 怎么在同一 DSH 任务找到制度条目并核对原文？
 
-**研究主题**：场景与需求、贡献与相对优势
+**研究主题**：场景与需求、贡献与相对优势、功能与机制
 
 #### 完整回答
 
-维护者在对话中核对一条部署规则时，可以从段落的 knowledge_id 直接补读原文，合格结果要保留正确的库、文档和与代码情境对应的段落。相较打开网页或自行调用 REST，现有任务上下文可直接传给检索工具；索引、排序和综合仍在服务器。单段材料通常可直接复核，有多个文件需要归纳时才考虑让服务再生成答案。已经能在网页完成低频查阅的人增益有限。
+已有内部 WeKnora 的开发者在 DSH 出具制度说明时，需要找到相关原文，能精确定位并补读上下文。包在宿主注册独立的检索和阅读工具，Agent 可在同一任务里搜索段落，利用标题匹配发现候选文档，然后按文档标识补读。段落检索和按名补充并行，按名错误降级为空，所以找不到按名增强不能解释为知识库没有该文档。阅读按分块索引排序，分页状态和截断独立返回，首屏摘要失败仍可保留正文；完整引用需根据这两个标记决定是否继续。相比在网页手工复制或维护裸 API 提示，增量是把证据收集组合成可调用结果，而原文命中质量决定于服务端和库内容。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[packages/dsh-weknora/src/index.ts:22-36](https://github.com/Tencent/WeKnora/blob/cbdcebabf48c5ee2d6868b370326aa8341703f62/packages/dsh-weknora/src/index.ts#L22-L36)
+**依据 1 · 源码核查**：[packages/dsh-weknora/src/index.ts:22-36](https://github.com/Tencent/WeKnora/blob/975b10c3df8b99c6ec0917fb034e5d4a6dadec71/packages/dsh-weknora/src/index.ts#L22-L36)
 
-注册工具和连接对象
+apply 校验配置后将工具逐个注册到宿主。
 
 <details>
 <summary>查看原文（15行）</summary>
@@ -211,150 +212,14 @@ export function apply(ctx: HarnessContext, config: unknown): void {
 
 </details>
 
-**依据 2 · 源码核查**：[packages/dsh-weknora/src/tools.ts:243-250](https://github.com/Tencent/WeKnora/blob/cbdcebabf48c5ee2d6868b370326aa8341703f62/packages/dsh-weknora/src/tools.ts#L243-L250)
+**依据 2 · 源码核查**：[packages/dsh-weknora/src/tools.ts:338-357](https://github.com/Tencent/WeKnora/blob/975b10c3df8b99c6ec0917fb034e5d4a6dadec71/packages/dsh-weknora/src/tools.ts#L338-L357)
 
-原文检索和后续阅读 ID
-
-```text
-  if (config.tools.search) {
-    definitions.push({
-      name: name('search'),
-      description: 'Search WeKnora knowledge bases and return the matching passages verbatim (hybrid vector + keyword '
-        + 'retrieval, no model summarization). Use this to ground an answer in the organization\'s own documents, and '
-        + 'also to locate a document by name — a query that reads like a title additionally returns the documents it '
-        + 'names.' + scopeNote
-        + ` Every hit carries a knowledge_id you can pass to ${name('read_document')} for the full document.`,
-```
-
-**依据 3 · 源码核查**：[packages/dsh-weknora/src/tools.ts:454-462](https://github.com/Tencent/WeKnora/blob/cbdcebabf48c5ee2d6868b370326aa8341703f62/packages/dsh-weknora/src/tools.ts#L454-L462)
-
-区分段落与远端综合
-
-```text
-  if (config.tools.ask) {
-    const pipeline = config.agentId === undefined ? 'RAG' : 'agent'
-    definitions.push({
-      name: name('ask'),
-      description: `Ask WeKnora a question and get its own composed answer with citations (${pipeline} pipeline runs `
-        + 'server-side: query rewriting, retrieval, reranking and summarization). Reserve it for broad or '
-        + 'synthesis questions whose answer spans many documents, where retrieving passages yourself would take '
-        + `several rounds. For anything you can answer from specific passages, prefer ${name('search')}: it is far `
-        + 'faster and leaves you the evidence to reason over rather than another model\'s conclusion.',
-```
-
-#### 缺口
-
-- 同问题切换成本未知
-  **影响**：无法量化交接增益
-  **进一步探讨**：固定原文、主问题和服务，比较网页与 DSH 至合格答案的耗时
-
-<a id="research-q02"></a>
-
-<a id="detail-section-12"></a>
-
-### Q02 · 四个工具怎样从注册走到可复核的搜索、补读和 ask？
-
-**研究主题**：功能与机制、工程质量与复用
-
-#### 完整回答
-
-补丁安装包名，manifest 的 dist/index.js 从 src 构建。apply 解析配置并通过 ctx.tools 注册启用的工具。list 调远端列库；search 并发查段落和题名，题名失败仍传段落，按条数和字符裁剪并提示截断。read_document 依 ID 取块，在首页另取元数据，按 chunk_index 排序并标注更多和截断，元数据失效仍可返回正文。ask 按调用传入或新建一个远端会话，指定 agent_id 选择 agent-chat，否则走 knowledge-chat，显式 web_search 才传 true。流解析汇集引文、文本、工具名和会话 ID。收到 error 或没有 complete 会报错，即使收过文字也不当成功。complete 也可能没有引文或引文被取前 N 条，仍须针对关键主张补查原文。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[packages/dsh-weknora/package.json:30-59](https://github.com/Tencent/WeKnora/blob/cbdcebabf48c5ee2d6868b370326aa8341703f62/packages/dsh-weknora/package.json#L30-L59)
-
-发布物的构建和挂载入口
+段落是主要检索结果，按名匹配可单独失败。
 
 <details>
-<summary>查看原文（30行）</summary>
+<summary>查看原文（20行）</summary>
 
 ```text
-  "type": "module",
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "default": "./dist/index.js"
-    },
-    "./package.json": "./package.json"
-  },
-  "files": [
-    "dist",
-    "cordis.patch.yml",
-    "README.md",
-    "README_CN.md"
-  ],
-  "engines": {
-    "node": ">=20.11"
-  },
-  "scripts": {
-    "build": "tsc -p tsconfig.build.json",
-    "prepare": "npm run build",
-    "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "npm run build && node --test \"test/*.test.mjs\"",
-    "e2e": "node test/e2e/run-in-dsh.mjs"
-  },
-  "dsh": {
-    "bundle": {
-      "patch": "./cordis.patch.yml"
-    }
-```
-
-</details>
-
-**依据 2 · 源码核查**：[packages/dsh-weknora/src/index.ts:14-35](https://github.com/Tencent/WeKnora/blob/cbdcebabf48c5ee2d6868b370326aa8341703f62/packages/dsh-weknora/src/index.ts#L14-L35)
-
-真实注册
-
-<details>
-<summary>查看原文（22行）</summary>
-
-```text
-/** Cordis waits for the tool registry before applying this plugin. */
-export const inject = ['tools'] as const
-
-export type { Config } from './config.ts'
-export { ConfigError, normalizeBaseUrl, resolveConfig } from './config.ts'
-export { WeknoraApiError, WeknoraClient } from './client.ts'
-export { createTools } from './tools.ts'
-
-/**
- * Register the configured tools. Each registration is an effect, so unloading
- * or reconfiguring the plugin withdraws the tools without a restart.
- * @param ctx - the Cordis context, with `ctx.tools` injected.
- * @param config - the plugin's `config` row; validated here so a typo fails the load.
- */
-export function apply(ctx: HarnessContext, config: unknown): void {
-  const resolved = resolveConfig(config as never)
-  const client = new WeknoraClient(resolved)
-  const registered: string[] = []
-  for (const definition of createTools(client, resolved)) {
-    ctx.tools.register(definition)
-    registered.push(definition.name)
-  }
-```
-
-</details>
-
-**依据 3 · 源码核查**：[packages/dsh-weknora/src/tools.ts:329-358](https://github.com/Tencent/WeKnora/blob/cbdcebabf48c5ee2d6868b370326aa8341703f62/packages/dsh-weknora/src/tools.ts#L329-L358)
-
-并发检索及题名降级
-
-<details>
-<summary>查看原文（30行）</summary>
-
-```text
-      async execute(args, exec): Promise<SearchValue> {
-        const toolName = name('search')
-        const query = requiredString(args, 'query', toolName)
-        const knowledgeIds = stringArrayArg(args, 'knowledge_ids')
-        const knowledgeBaseIds = await resolveScope(
-          stringArrayArg(args, 'knowledge_base_ids'),
-          knowledgeIds,
-          exec.signal,
-        )
         // Fail here rather than let WeKnora answer 400: the model can act on a
         // message naming the argument to supply, not on a transport error.
         if (knowledgeBaseIds.length === 0 && knowledgeIds.length === 0) {
@@ -375,35 +240,18 @@ export function apply(ctx: HarnessContext, config: unknown): void {
           count: results.length,
           results,
           documents: projectNamedDocuments(named, results, knowledgeBaseIds, knowledgeIds),
-        }
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[packages/dsh-weknora/src/tools.ts:401-449](https://github.com/Tencent/WeKnora/blob/cbdcebabf48c5ee2d6868b370326aa8341703f62/packages/dsh-weknora/src/tools.ts#L401-L449)
+**依据 3 · 源码核查**：[packages/dsh-weknora/src/tools.ts:417-449](https://github.com/Tencent/WeKnora/blob/975b10c3df8b99c6ec0917fb034e5d4a6dadec71/packages/dsh-weknora/src/tools.ts#L417-L449)
 
-分块及裁剪
+分页和截断分别表示不同的不完整，元数据缺失仍能返回正文。
 
 <details>
-<summary>查看原文（49行）</summary>
+<summary>查看原文（33行）</summary>
 
 ```text
-        render: (_args, value) => {
-          const result = value as DocumentValue
-          const label = result.title === '' ? result.knowledge_id : `${result.title} (${result.knowledge_id})`
-          if (result.returned_chunks === 0) {
-            return text(`Document ${label} has no passage on page ${result.page} `
-              + `(${result.total_chunks} passage(s) in total).`)
-          }
-          // The summary lets the model judge a long document from page 1
-          // instead of paging blindly to find out what it is holding.
-          const summary = result.summary === '' ? '' : `\n\nSummary: ${result.summary}`
-          const more = result.has_more ? `\n\n(more passages available: request page ${result.page + 1})` : ''
-          const cut = result.truncated ? '\n(content truncated)' : ''
-          return text(`Document ${label}, passages ${result.returned_chunks} of ${result.total_chunks} `
-            + `(page ${result.page}):${summary}\n\n${result.content}${cut}${more}`)
-        },
-      },
       async execute(args, exec): Promise<DocumentValue> {
         const toolName = name('read_document')
         const knowledgeId = requiredString(args, 'knowledge_id', toolName)
@@ -441,9 +289,43 @@ export function apply(ctx: HarnessContext, config: unknown): void {
 
 </details>
 
-**依据 5 · 源码核查**：[packages/dsh-weknora/src/tools.ts:518-548](https://github.com/Tencent/WeKnora/blob/cbdcebabf48c5ee2d6868b370326aa8341703f62/packages/dsh-weknora/src/tools.ts#L518-L548)
+#### 缺口
 
-会话和引文限制
+- 缺少同一内部制度的手工与工具对照
+  **影响**：节时和引用正确率无法量化
+  **进一步探讨**：用带答案的两份合成制度比较引用准确与为用户补证的步骤数
+
+<a id="research-q02"></a>
+
+<a id="detail-section-12"></a>
+
+### Q02 · 问答何时创建或续接会话，怎样区分完整和中断结果？
+
+**研究主题**：功能与机制、工程质量与复用
+
+#### 完整回答
+
+提供会话标识时复用，缺少时调用服务端新建。工具按是否选择服务端 Agent 切换问答形态，发送查询并返回引用、会话、流水线和调用痕迹；会话问答是有状态的。更新说明现在明确撤掉笼统的只读说法，对知识内容的无写工具与服务端会话写入作了区分。客户端按 SSE 类型接收内容及引用，等待 complete 事件，缺少终止事件时报错并撤销读取，而不是把已经取得的半截内容当成答案。已有引用上限与正文截断仍会缩短可见材料，完整事件不足以保证结论正确。
+
+#### 证据与依据
+
+**依据 1 · 作者声明**：[packages/dsh-weknora/README_CN.md:97-103](https://github.com/Tencent/WeKnora/blob/975b10c3df8b99c6ec0917fb034e5d4a6dadec71/packages/dsh-weknora/README_CN.md#L97-L103)
+
+作者对知识内容和服务端会话的写入范围分别说明。
+
+```text
+
+## 权限与数据流
+
+插件不提供入库、修改分块或删除知识库内容的工具。列出知识库、检索和读取文档只需要 `retrieve` 权限。
+`weknora_ask` 还需要 `chat` 权限。未提供 `session_id` 时，它会在 WeKnora 服务端创建会话；提供时则继续该会话。
+这次问答会记录在 WeKnora 会话中；插件会流式获取答案，并返回会话 ID 供后续追问。
+
+```
+
+**依据 2 · 源码核查**：[packages/dsh-weknora/src/tools.ts:518-548](https://github.com/Tencent/WeKnora/blob/975b10c3df8b99c6ec0917fb034e5d4a6dadec71/packages/dsh-weknora/src/tools.ts#L518-L548)
+
+没有会话标识才新建；返回形态含引用和会话 ID。
 
 <details>
 <summary>查看原文（31行）</summary>
@@ -484,84 +366,14 @@ export function apply(ctx: HarnessContext, config: unknown): void {
 
 </details>
 
-**依据 6 · 源码核查**：[packages/dsh-weknora/src/client.ts:279-326](https://github.com/Tencent/WeKnora/blob/cbdcebabf48c5ee2d6868b370326aa8341703f62/packages/dsh-weknora/src/client.ts#L279-L326)
+**依据 3 · 源码核查**：[packages/dsh-weknora/src/client.ts:379-397](https://github.com/Tencent/WeKnora/blob/975b10c3df8b99c6ec0917fb034e5d4a6dadec71/packages/dsh-weknora/src/client.ts#L379-L397)
 
-请求路由及处理
-
-<details>
-<summary>查看原文（48行）</summary>
-
-```text
-  async ask(
-    input: {
-      sessionId: string
-      query: string
-      knowledgeBaseIds: string[]
-      agentId: string | undefined
-      webSearch: boolean
-    },
-    signal: AbortSignal,
-  ): Promise<StreamedAnswer> {
-    const route = input.agentId === undefined ? 'knowledge-chat' : 'agent-chat'
-    const path = `/${route}/${encodeURIComponent(input.sessionId)}`
-    const body = {
-      query: input.query,
-      channel: 'api',
-      ...input.knowledgeBaseIds.length > 0 ? { knowledge_base_ids: input.knowledgeBaseIds } : {},
-      ...input.agentId === undefined ? {} : { agent_id: input.agentId, agent_enabled: true },
-      ...input.webSearch ? { web_search_enabled: true } : {},
-    }
-    const open = async (): Promise<Response> => {
-      const combined = deadline(signal, this.config.chatTimeoutMs)
-      try {
-        return await fetch(this.url(path), {
-          method: 'POST',
-          headers: { ...this.headers(), Accept: 'text/event-stream' },
-          body: JSON.stringify(body),
-          signal: combined,
-        })
-      } catch (cause) {
-        throw new WeknoraApiError(`POST ${path} failed: ${describeTransportFailure(cause, signal)}`)
-      }
-    }
-    let response = await open()
-    if (!response.ok) {
-      const text = await response.text()
-      const error = new WeknoraApiError(`POST ${path} failed with HTTP ${response.status}: ${reasonOf(text)}`, response.status)
-      if (!this.isPublicModeForbidden(error)) throw error
-      this.publicModeBlocked = true
-      response = await open()
-    }
-    if (!response.ok) {
-      const text = await response.text()
-      throw new WeknoraApiError(`POST ${path} failed with HTTP ${response.status}: ${reasonOf(text)}`, response.status)
-    }
-    if (response.body === null) {
-      throw new WeknoraApiError(`POST ${path} returned no response body`)
-    }
-    return await assembleStream(response.body, input.sessionId, path, signal)
-```
-
-</details>
-
-**依据 7 · 源码核查**：[packages/dsh-weknora/src/client.ts:369-432](https://github.com/Tencent/WeKnora/blob/cbdcebabf48c5ee2d6868b370326aa8341703f62/packages/dsh-weknora/src/client.ts#L369-L432)
-
-流完整性和错误处理
+流事件区分正文、引用、错误和完成。
 
 <details>
-<summary>查看原文（64行）</summary>
+<summary>查看原文（19行）</summary>
 
 ```text
-  const consumeLine = (line: string): void => {
-    if (!line.startsWith('data:')) return
-    const payload = line.slice(5).trim()
-    if (payload === '' || payload === '[DONE]') return
-    let event: StreamEvent
-    try {
-      event = JSON.parse(payload) as StreamEvent
-    } catch {
-      return
-    }
     if (typeof event.session_id === 'string' && event.session_id !== '') resolvedSessionId = event.session_id
     switch (event.response_type) {
       case 'answer':
@@ -581,11 +393,18 @@ export function apply(ctx: HarnessContext, config: unknown): void {
       case 'complete':
         completed = true
         break
-      default:
-        break
-    }
-  }
+```
 
+</details>
+
+**依据 4 · 源码核查**：[packages/dsh-weknora/src/client.ts:403-432](https://github.com/Tencent/WeKnora/blob/975b10c3df8b99c6ec0917fb034e5d4a6dadec71/packages/dsh-weknora/src/client.ts#L403-L432)
+
+流提前结束会明确失败。
+
+<details>
+<summary>查看原文（30行）</summary>
+
+```text
   try {
     while (!completed) {
       const { done, value } = await reader.read()
@@ -620,38 +439,34 @@ export function apply(ctx: HarnessContext, config: unknown): void {
 
 </details>
 
+#### 缺口
+
+- 真实服务中断后的远端问答记录和重试表现未测
+  **影响**：不能假设客户端失败等于服务端不存在新记录
+  **进一步探讨**：在隔离服务分别检查新建、续接和流中断后的记录状态
+
 <a id="research-q03"></a>
 
 <a id="detail-section-13"></a>
 
-### Q03 · 默认知识库和资源 URL 能否充当授权边界？
+### Q03 · 默认库、API 能力与资源链接分别约束什么？
 
-**研究主题**：依赖、兼容与流程、缺陷与关键质疑
+**研究主题**：缺陷与关键质疑、依赖、兼容与流程
 
 #### 完整回答
 
-库参数可覆盖配置默认值，缺少库和文档 ID 时列出该凭据可见的库，成功结果在注册实例缓存；标题检索的出站请求缺少默认库参数，按文档 ID 的补读也不经默认库过滤。自定义 Agent 在没有明确配置与工具范围时由服务选择范围。权限依赖 WeKnora 侧 key、租户和文档授权，检索与聊天的路由有不同准入。精确到 public 资源模式的 403 会改用 handle 重发，实例随后保留 handle；普通 403 不走该分支。标题或元数据失败以及某些非数组 data 可产生空结果。要排除权限与响应结构问题，先通过受限凭据和服务审计验证实际请求。
+默认库是调用便利：调用方显式传库优先，未指定时依次看默认配置、文档限定及服务可见库。段落和按名查找并行，但后者发送关键字和上限，不发送默认库；工具在得到结果之后才按要求的库或特定文档过滤。按文档 ID 的摘要及分块读取也不应用默认库。自定义 Agent 分支未给出显式或配置范围时省略库参数，让服务端选择。因而配置默认库不能约束这些出站行为，结果过滤也不能替代服务权限。边界应由服务端最小 API 能力和租户权限承担，连接配置中的租户选择也不等于该键具备租户权限。当前服务路由对检索和聊天要求独立能力，适合只做制度核查的部署可先不启用问答。公开资源模式只是请求；服务拒绝特定公开资源模式时客户端改用句柄重试。普通 403 不触发这一退回，它还要求响应理由明确对应公开模式拒绝。用户不得把可读段落、可见库和可分发资源视作同一授权。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[packages/dsh-weknora/src/tools.ts:158-183](https://github.com/Tencent/WeKnora/blob/cbdcebabf48c5ee2d6868b370326aa8341703f62/packages/dsh-weknora/src/tools.ts#L158-L183)
+**依据 1 · 源码核查**：[packages/dsh-weknora/src/tools.ts:168-184](https://github.com/Tencent/WeKnora/blob/975b10c3df8b99c6ec0917fb034e5d4a6dadec71/packages/dsh-weknora/src/tools.ts#L168-L184)
 
-范围顺序和可见库缓存
+作用域选择的优先级和可见库缓存。
 
 <details>
-<summary>查看原文（26行）</summary>
+<summary>查看原文（17行）</summary>
 
 ```text
-  const scopeNote = config.knowledgeBaseIds.length > 0
-    ? ` Searches knowledge base(s) ${config.knowledgeBaseIds.join(', ')} unless you name others.`
-    : ' Searches every knowledge base this credential can see unless you narrow it with knowledge_base_ids.'
-
-  // An unscoped call reaches WeKnora as a refusal on the retrieval route and as
-  // an answer grounded in nothing on the RAG route, so an unconfigured
-  // deployment resolves the full visible set once and reuses it. Making the
-  // model pick a scope first is worse: knowledge bases are often named too
-  // poorly to choose between, and fanning out across them is cheap while they
-  // share a vector store.
   let everyId: Promise<string[]> | undefined
   const allKnowledgeBaseIds = async (signal: AbortSignal): Promise<string[]> => {
     everyId ??= client.listKnowledgeBases(signal).then(
@@ -668,80 +483,90 @@ export function apply(ctx: HarnessContext, config: unknown): void {
     if (config.knowledgeBaseIds.length > 0) return config.knowledgeBaseIds
     if (knowledgeIds.length > 0) return []
     return await allKnowledgeBaseIds(signal)
+  }
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[packages/dsh-weknora/src/tools.ts:329-357](https://github.com/Tencent/WeKnora/blob/cbdcebabf48c5ee2d6868b370326aa8341703f62/packages/dsh-weknora/src/tools.ts#L329-L357)
+**依据 2 · 源码核查**：[packages/dsh-weknora/src/client.ts:222-250](https://github.com/Tencent/WeKnora/blob/975b10c3df8b99c6ec0917fb034e5d4a6dadec71/packages/dsh-weknora/src/client.ts#L222-L250)
 
-题名请求不含库参数且结果再过滤
+同一客户端的标题查找和按文档读取都未发送知识库约束。
 
 <details>
 <summary>查看原文（29行）</summary>
 
 ```text
-      async execute(args, exec): Promise<SearchValue> {
-        const toolName = name('search')
-        const query = requiredString(args, 'query', toolName)
-        const knowledgeIds = stringArrayArg(args, 'knowledge_ids')
-        const knowledgeBaseIds = await resolveScope(
-          stringArrayArg(args, 'knowledge_base_ids'),
-          knowledgeIds,
-          exec.signal,
-        )
-        // Fail here rather than let WeKnora answer 400: the model can act on a
-        // message naming the argument to supply, not on a transport error.
-        if (knowledgeBaseIds.length === 0 && knowledgeIds.length === 0) {
-          throw new Error(`${toolName}: this WeKnora credential can see no knowledge base, so there is `
-            + 'nothing to search. Check the deployment\'s API key scope.')
-        }
-        const limit = boundedIntArg(args, 'max_results', config.maxResults, config.maxResults)
-        const [hits, named] = await Promise.all([
-          client.search({ query, knowledgeBaseIds, knowledgeIds }, exec.signal),
-          // By-name matching is an enrichment, and older WeKnora builds may not
-          // route it. Losing it must not cost the model its passages.
-          client.findDocuments({ keyword: query, limit }, exec.signal).catch(() => []),
-        ])
-        const results = hits.slice(0, limit).map((hit, index) => projectHit(hit, index + 1, config.maxChunkChars))
-        return {
-          query,
-          knowledge_base_ids: knowledgeBaseIds,
-          count: results.length,
-          results,
-          documents: projectNamedDocuments(named, results, knowledgeBaseIds, knowledgeIds),
+  async findDocuments(
+    input: { keyword: string, limit: number },
+    signal: AbortSignal,
+  ): Promise<DocumentRecord[]> {
+    const envelope = await this.fetchJson<DocumentRecord[]>('/knowledge/search', {
+      method: 'GET',
+      query: { keyword: input.keyword, limit: input.limit },
+    }, signal)
+    return Array.isArray(envelope.data) ? envelope.data : []
+  }
+
+  /** A document's metadata, including the generated summary WeKnora stores as `description`. */
+  async getDocument(knowledgeId: string, signal: AbortSignal): Promise<DocumentRecord> {
+    const envelope = await this.fetchJson<DocumentRecord>(
+      `/knowledge/${encodeURIComponent(knowledgeId)}`,
+      { method: 'GET' },
+      signal,
+    )
+    return envelope.data ?? {}
+  }
+
+  /** One page of a document's stored chunks, in storage order. */
+  async listChunks(
+    input: { knowledgeId: string, page: number, pageSize: number },
+    signal: AbortSignal,
+  ): Promise<ChunkPage> {
+    const envelope = await this.fetchJson<ChunkRecord[]>(`/chunks/${encodeURIComponent(input.knowledgeId)}`, {
+      method: 'GET',
+      query: { page: input.page, page_size: input.pageSize },
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[packages/dsh-weknora/src/tools.ts:417-430](https://github.com/Tencent/WeKnora/blob/cbdcebabf48c5ee2d6868b370326aa8341703f62/packages/dsh-weknora/src/tools.ts#L417-L430)
+**依据 3 · 源码核查**：[packages/dsh-weknora/src/tools.ts:126-148](https://github.com/Tencent/WeKnora/blob/975b10c3df8b99c6ec0917fb034e5d4a6dadec71/packages/dsh-weknora/src/tools.ts#L126-L148)
 
-按文档 ID 读块
+按名结果在收到之后按文档或知识库过滤。
 
 <details>
-<summary>查看原文（14行）</summary>
+<summary>查看原文（23行）</summary>
 
 ```text
-      async execute(args, exec): Promise<DocumentValue> {
-        const toolName = name('read_document')
-        const knowledgeId = requiredString(args, 'knowledge_id', toolName)
-        const page = boundedIntArg(args, 'page', 1, 10_000)
-        const pageSize = boundedIntArg(args, 'page_size', 20, 100)
-        const [result, metadata] = await Promise.all([
-          client.listChunks({ knowledgeId, page, pageSize }, exec.signal),
-          // Only page 1 is worth the extra call and the summary's tokens: by
-          // page 2 the model has already seen what this document is. Metadata
-          // is context, not the payload, so a deployment that cannot serve it
-          // must still hand over the text.
-          page === 1
-            ? client.getDocument(knowledgeId, exec.signal).catch(() => ({}) as DocumentRecord)
-            : Promise.resolve({} as DocumentRecord),
+function projectNamedDocuments(
+  named: DocumentRecord[],
+  passages: SearchHit[],
+  knowledgeBaseIds: string[],
+  knowledgeIds: string[],
+): DocumentMatch[] {
+  const already = new Set(passages.map(hit => hit.knowledge_id))
+  const scope = new Set(knowledgeBaseIds)
+  const wanted = new Set(knowledgeIds)
+  const out: DocumentMatch[] = []
+  for (const document of named) {
+    const id = typeof document.id === 'string' ? document.id : ''
+    const kbId = typeof document.knowledge_base_id === 'string' ? document.knowledge_base_id : ''
+    if (id === '' || already.has(id)) continue
+    if (wanted.size > 0 ? !wanted.has(id) : !scope.has(kbId)) continue
+    const title = typeof document.title === 'string' && document.title.trim() !== ''
+      ? document.title.trim()
+      : typeof document.file_name === 'string' ? document.file_name : id
+    out.push({
+      knowledge_id: id,
+      title,
+      knowledge_base_id: kbId,
+      knowledge_base: typeof document.knowledge_base_name === 'string' ? document.knowledge_base_name : kbId,
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[packages/dsh-weknora/src/tools.ts:521-537](https://github.com/Tencent/WeKnora/blob/cbdcebabf48c5ee2d6868b370326aa8341703f62/packages/dsh-weknora/src/tools.ts#L521-L537)
+**依据 4 · 源码核查**：[packages/dsh-weknora/src/tools.ts:521-537](https://github.com/Tencent/WeKnora/blob/975b10c3df8b99c6ec0917fb034e5d4a6dadec71/packages/dsh-weknora/src/tools.ts#L521-L537)
 
-Agent 范围和会话
+Agent 分支的范围由显式范围或配置给出，两者为空时保持空集合。
 
 <details>
 <summary>查看原文（17行）</summary>
@@ -768,19 +593,29 @@ Agent 范围和会话
 
 </details>
 
-**依据 5 · 源码核查**：[packages/dsh-weknora/src/client.ts:122-191](https://github.com/Tencent/WeKnora/blob/cbdcebabf48c5ee2d6868b370326aa8341703f62/packages/dsh-weknora/src/client.ts#L122-L191)
+**依据 5 · 源码核查**：[packages/dsh-weknora/src/client.ts:289-296](https://github.com/Tencent/WeKnora/blob/975b10c3df8b99c6ec0917fb034e5d4a6dadec71/packages/dsh-weknora/src/client.ts#L289-L296)
 
-凭据头和精确 403 回退
-
-<details>
-<summary>查看原文（70行）</summary>
+空集合不发送范围字段，让服务端选择。
 
 ```text
-  private headers(): Record<string, string> {
-    const headers: Record<string, string> = {
-      'Content-Type': 'application/json',
-      'Accept': 'application/json',
-    }
+    const route = input.agentId === undefined ? 'knowledge-chat' : 'agent-chat'
+    const path = `/${route}/${encodeURIComponent(input.sessionId)}`
+    const body = {
+      query: input.query,
+      channel: 'api',
+      ...input.knowledgeBaseIds.length > 0 ? { knowledge_base_ids: input.knowledgeBaseIds } : {},
+      ...input.agentId === undefined ? {} : { agent_id: input.agentId, agent_enabled: true },
+      ...input.webSearch ? { web_search_enabled: true } : {},
+```
+
+**依据 6 · 源码核查**：[packages/dsh-weknora/src/client.ts:127-163](https://github.com/Tencent/WeKnora/blob/975b10c3df8b99c6ec0917fb034e5d4a6dadec71/packages/dsh-weknora/src/client.ts#L127-L163)
+
+设置租户标题和资源模式，按已识别的拒绝原因降级。
+
+<details>
+<summary>查看原文（37行）</summary>
+
+```text
     if (this.config.apiKey !== undefined) headers['X-API-Key'] = this.config.apiKey
     if (this.config.tenantId !== undefined) headers['X-Tenant-ID'] = this.config.tenantId
     return headers
@@ -818,104 +653,20 @@ Agent 范围和会话
       if (!this.isPublicModeForbidden(error)) throw error
       this.publicModeBlocked = true
       return await this.fetchJsonOnce(path, init, signal)
-    }
-  }
-
-  private async fetchJsonOnce<T>(
-    path: string,
-    init: { method: 'GET' | 'POST', body?: unknown, query?: Record<string, string | number | undefined> },
-    signal: AbortSignal,
-  ): Promise<Envelope<T>> {
-    const url = this.url(path, init.query)
-    let response: Response
-    try {
-      response = await fetch(url, {
-        method: init.method,
-        headers: this.headers(),
-        ...init.body === undefined ? {} : { body: JSON.stringify(init.body) },
-        signal: deadline(signal, this.config.requestTimeoutMs),
-      })
-    } catch (cause) {
-      throw new WeknoraApiError(`${init.method} ${path} failed: ${describeTransportFailure(cause, signal)}`)
-    }
-    const text = await response.text()
-    if (!response.ok) {
-      throw new WeknoraApiError(`${init.method} ${path} failed with HTTP ${response.status}: ${reasonOf(text)}`, response.status)
-    }
-    try {
-      return JSON.parse(text) as Envelope<T>
-    } catch {
-      throw new WeknoraApiError(`${init.method} ${path} returned a non-JSON body: ${snippet(text)}`, response.status)
 ```
 
 </details>
 
-**依据 6 · 源码核查**：[packages/dsh-weknora/src/client.ts:195-240](https://github.com/Tencent/WeKnora/blob/cbdcebabf48c5ee2d6868b370326aa8341703f62/packages/dsh-weknora/src/client.ts#L195-L240)
+**依据 7 · 源码核查**：[internal/router/routes_chat.go:145-165](https://github.com/Tencent/WeKnora/blob/975b10c3df8b99c6ec0917fb034e5d4a6dadec71/internal/router/routes_chat.go#L145-L165)
 
-查段落与标题的响应处理
-
-<details>
-<summary>查看原文（46行）</summary>
-
-```text
-  /** List the knowledge bases this credential can retrieve from. */
-  async listKnowledgeBases(signal: AbortSignal): Promise<KnowledgeBaseSummary[]> {
-    const envelope = await this.fetchJson<KnowledgeBaseSummary[]>('/knowledge-bases', { method: 'GET' }, signal)
-    return Array.isArray(envelope.data) ? envelope.data : []
-  }
-
-  /** Hybrid (vector + keyword) retrieval across one or more knowledge bases. */
-  async search(
-    input: { query: string, knowledgeBaseIds: string[], knowledgeIds: string[] },
-    signal: AbortSignal,
-  ): Promise<SearchResult[]> {
-    const envelope = await this.fetchJson<SearchResult[]>('/knowledge-search', {
-      method: 'POST',
-      body: {
-        query: input.query,
-        ...input.knowledgeBaseIds.length > 0 ? { knowledge_base_ids: input.knowledgeBaseIds } : {},
-        ...input.knowledgeIds.length > 0 ? { knowledge_ids: input.knowledgeIds } : {},
-      },
-    }, signal)
-    return Array.isArray(envelope.data) ? envelope.data : []
-  }
-
-  /**
-   * Find documents by title or filename. Unlike `search` this spans every
-   * knowledge base the credential can see and needs no scope, so it is what
-   * answers "where is the document called X".
-   */
-  async findDocuments(
-    input: { keyword: string, limit: number },
-    signal: AbortSignal,
-  ): Promise<DocumentRecord[]> {
-    const envelope = await this.fetchJson<DocumentRecord[]>('/knowledge/search', {
-      method: 'GET',
-      query: { keyword: input.keyword, limit: input.limit },
-    }, signal)
-    return Array.isArray(envelope.data) ? envelope.data : []
-  }
-
-  /** A document's metadata, including the generated summary WeKnora stores as `description`. */
-  async getDocument(knowledgeId: string, signal: AbortSignal): Promise<DocumentRecord> {
-    const envelope = await this.fetchJson<DocumentRecord>(
-      `/knowledge/${encodeURIComponent(knowledgeId)}`,
-      { method: 'GET' },
-      signal,
-    )
-    return envelope.data ?? {}
-```
-
-</details>
-
-**依据 7 · 源码核查**：[internal/router/routes_chat.go:147-165](https://github.com/Tencent/WeKnora/blob/cbdcebabf48c5ee2d6868b370326aa8341703f62/internal/router/routes_chat.go#L147-L165)
-
-服务区分检索和聊天授权
+同仓服务器将知识检索和有状态问答绑定不同的授权能力。
 
 <details>
-<summary>查看原文（19行）</summary>
+<summary>查看原文（21行）</summary>
 
 ```text
+// surfaces; Viewer+ is sufficient because per-session/per-agent
+// authorisation is enforced inside the handlers.
 func RegisterChatRoutes(r *gin.RouterGroup, handler *session.Handler, g *rbacGuards) {
 	// These POST routes append messages and run generation, so a scoped key
 	// needs the explicit chat capability unless it has full tenant access.
@@ -941,222 +692,34 @@ func RegisterChatRoutes(r *gin.RouterGroup, handler *session.Handler, g *rbacGua
 
 #### 缺口
 
-- 现场凭据范围未经实测
-  **影响**：配置默认值不能证明项目授权
-  **进一步探讨**：用两库、受限 Key 和越界 ID 分别测试检索、补读和问答
+- 目标部署的键、共享库和资源策略未知
+  **影响**：不能确认某个实际团队只能访问预期文档
+  **进一步探讨**：以独立合成测试库验证授权范围和不同能力的拒绝结果
 
 <a id="research-q04"></a>
 
 <a id="detail-section-14"></a>
 
-### Q04 · 连接器树相同，为什么仍需复核服务端检索？
+### Q04 · 同一连接器实现为什么仍可能收到不同的服务端搜索结果？
 
-**研究主题**：功能与机制、缺陷与关键质疑
+**研究主题**：工程质量与复用、缺陷与关键质疑
 
 #### 完整回答
 
-最后完成 e3fb2335bf3f8cadd32142380c60b2677a27bf99 和本次 cbdcebabf48c5ee2d6868b370326aa8341703f62 的子树均为 a2b3e5c1e2051e7bef900f2ac1d090298c540abf，仍为 0.1.0。目标服务器是独立部署。当前 POST /knowledge-search 对应 SearchKnowledge，服务触发搜索、重排、合并和 top-K，向量及关键词实现调用 HybridSearch。旧版先截断到候选上限再装配，目前从有限原始候选池批量取知识对象，先排除不存在或解析取消的对象，再选主命中槽位，避免取消对象挤占候选或用于丰富。客户端读 data，未投影服务器返回的 meta，调用方不能区分缺候选和重排无命中。另有 KnowledgeQA 在未配置 rerank 时尝试解析可用的默认模型，实际排序还取决于服务端部署；这一行不能证明 agent-chat 同样生效。父仓文档解析变更可能间接改变重新入库的内容，未逐项核实部署中的解析结果。
+子包执行文件在两个固定 Git 提交之间未变，README 新增问答持久化说明和模拟集成环境。独立运行的服务实现另有变化。旧版先以知识对象状态判断候选并花掉主命中槽位；当前服务先保留有限候选池并批量读取实际分块，再跳过不可搜索和重复分块，已持有预期内容版本时还拒绝重排所用版本不一致的分块。取消解析或不存在的知识对象仍先排除。这些边界有助于防止陈旧命中占据名额，但候选池大小和数据版本仍限制召回，不能推断实际部署的答案更准。客户端仍按 data 取回段落，本轮不把源码根提交变动当作远端服务器升级证据。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[packages/dsh-weknora/src/client.ts:201-215](https://github.com/Tencent/WeKnora/blob/cbdcebabf48c5ee2d6868b370326aa8341703f62/packages/dsh-weknora/src/client.ts#L201-L215)
+**依据 1 · 源码核查**：[internal/application/service/knowledgebase_search_results.go:33-65](https://github.com/Tencent/WeKnora/blob/975b10c3df8b99c6ec0917fb034e5d4a6dadec71/internal/application/service/knowledgebase_search_results.go#L33-L65)
 
-客户端解析段落 data
-
-<details>
-<summary>查看原文（15行）</summary>
-
-```text
-  /** Hybrid (vector + keyword) retrieval across one or more knowledge bases. */
-  async search(
-    input: { query: string, knowledgeBaseIds: string[], knowledgeIds: string[] },
-    signal: AbortSignal,
-  ): Promise<SearchResult[]> {
-    const envelope = await this.fetchJson<SearchResult[]>('/knowledge-search', {
-      method: 'POST',
-      body: {
-        query: input.query,
-        ...input.knowledgeBaseIds.length > 0 ? { knowledge_base_ids: input.knowledgeBaseIds } : {},
-        ...input.knowledgeIds.length > 0 ? { knowledge_ids: input.knowledgeIds } : {},
-      },
-    }, signal)
-    return Array.isArray(envelope.data) ? envelope.data : []
-  }
-```
-
-</details>
-
-**依据 2 · 源码核查**：[internal/router/routes_chat.go:147-165](https://github.com/Tencent/WeKnora/blob/cbdcebabf48c5ee2d6868b370326aa8341703f62/internal/router/routes_chat.go#L147-L165)
-
-路由绑定
+候选池受限，缺失及取消知识对象在分配结果前排除。
 
 <details>
-<summary>查看原文（19行）</summary>
+<summary>查看原文（33行）</summary>
 
 ```text
-func RegisterChatRoutes(r *gin.RouterGroup, handler *session.Handler, g *rbacGuards) {
-	// These POST routes append messages and run generation, so a scoped key
-	// needs the explicit chat capability unless it has full tenant access.
-	knowledgeChat := g.apiKeyGroup(r.Group("/knowledge-chat", g.Viewer()), apiKeyChat(apiKeyFullAccess()))
-	{
-		knowledgeChat.POST("/:session_id", handler.KnowledgeQA)
-	}
+	tenantID := types.MustTenantIDFromContext(ctx)
 
-	// Agent-based chat
-	agentChat := g.apiKeyGroup(r.Group("/agent-chat", g.Viewer()), apiKeyChat(apiKeyFullAccess()))
-	{
-		agentChat.POST("/:session_id", handler.AgentQA)
-	}
-
-	// 新增知识检索接口，不需要session_id
-	knowledgeSearch := g.apiKeyGroup(r.Group("/knowledge-search", g.Viewer()), apiKeyRetrieve(apiKeyFullAccess()))
-	{
-		knowledgeSearch.POST("", handler.SearchKnowledge)
-	}
-```
-
-</details>
-
-**依据 3 · 源码核查**：[internal/handler/session/qa.go:1014-1034](https://github.com/Tencent/WeKnora/blob/cbdcebabf48c5ee2d6868b370326aa8341703f62/internal/handler/session/qa.go#L1014-L1034)
-
-服务查询响应带 meta
-
-<details>
-<summary>查看原文（21行）</summary>
-
-```text
-	// Directly call knowledge retrieval service without LLM summarization
-	retrieval, err := h.sessionService.SearchKnowledge(
-		ctx, knowledgeBaseIDs, request.KnowledgeIDs, tagScopes, request.Query, opts,
-	)
-	if err != nil {
-		// Typed AppErrors (e.g. an unknown rerank model_id) keep their code.
-		if appErr, ok := errors.IsAppError(err); ok {
-			_ = c.Error(appErr)
-			return
-		}
-		logger.ErrorWithFields(ctx, err, nil)
-		c.Error(errors.NewInternalServerError(err.Error()))
-		return
-	}
-
-	logger.Infof(ctx, "Knowledge search completed, found %d results", len(retrieval.Results))
-	c.JSON(http.StatusOK, gin.H{
-		"success": true,
-		"data":    rewriter.CopyReferences(ctx, retrieval.Results),
-		"meta":    retrieval.Meta,
-	})
-```
-
-</details>
-
-**依据 4 · 源码核查**：[internal/application/service/session_knowledge_qa.go:973-992](https://github.com/Tencent/WeKnora/blob/cbdcebabf48c5ee2d6868b370326aa8341703f62/internal/application/service/session_knowledge_qa.go#L973-L992)
-
-搜索事件链
-
-<details>
-<summary>查看原文（20行）</summary>
-
-```text
-// runKnowledgeSearchPipeline runs the retrieval-only pipeline stages and
-// returns the merged results. An empty search or an all-rejecting rerank is
-// an empty result, not an error.
-func (s *sessionService) runKnowledgeSearchPipeline(
-	ctx context.Context,
-	chatManage *types.ChatManage,
-	targetCount int,
-) ([]*types.SearchResult, error) {
-	if targetCount == 0 {
-		logger.Warn(ctx, "No search targets available, returning empty results")
-		return []*types.SearchResult{}, nil
-	}
-
-	// Use specific event list, only including retrieval-related events, not LLM summarization
-	searchEvents := []types.EventType{
-		types.CHUNK_SEARCH, // Vector search
-		types.CHUNK_RERANK, // Rerank search results
-		types.CHUNK_MERGE,  // Merge search results
-		types.FILTER_TOP_K, // Filter top K results
-	}
-```
-
-</details>
-
-**依据 5 · 源码核查**：[internal/application/service/chat_pipeline/search.go:581-605](https://github.com/Tencent/WeKnora/blob/cbdcebabf48c5ee2d6868b370326aa8341703f62/internal/application/service/chat_pipeline/search.go#L581-L605)
-
-对跨库候选调用 HybridSearch
-
-<details>
-<summary>查看原文（25行）</summary>
-
-```text
-			// Combined search: one HybridSearch call spanning all full-KB targets
-			if len(fullKBIDs) > 0 {
-				innerWg.Add(1)
-				go func() {
-					defer innerWg.Done()
-
-					params := types.SearchParams{
-						QueryText:             queryText,
-						QueryEmbedding:        queryEmbedding,
-						KnowledgeBaseIDs:      fullKBIDs,
-						VectorThreshold:       chatManage.VectorThreshold,
-						KeywordThreshold:      chatManage.KeywordThreshold,
-						MatchCount:            chatManage.EmbeddingTopK,
-						SkipContextEnrichment: true,
-						DisableVectorMatch:    disableVector,
-						DisableKeywordsMatch:  chatManage.DisableKeywordsMatch,
-					}
-					res, err := p.knowledgeBaseService.HybridSearch(ctx, fullKBIDs[0], params)
-					if err != nil {
-						pipelineWarn(ctx, "Search", "combined_kb_search_error", map[string]interface{}{
-							"kb_ids": fullKBIDs,
-							"error":  err.Error(),
-						})
-						recordError(err)
-						return
-```
-
-</details>
-
-**依据 6 · 源码核查**：[internal/application/service/knowledgebase_search.go:183-200](https://github.com/Tencent/WeKnora/blob/cbdcebabf48c5ee2d6868b370326aa8341703f62/internal/application/service/knowledgebase_search.go#L183-L200)
-
-把上限交给候选组装
-
-<details>
-<summary>查看原文（18行）</summary>
-
-```text
-func (s *knowledgeBaseService) HybridSearch(ctx context.Context,
-	id string,
-	params types.SearchParams,
-) ([]*types.SearchResult, error) {
-	// Normalize once, before anything reads MatchCount. params is a value
-	// copy, so this stays local to the call.
-	params.MatchCount = normalizedMatchCount(params.MatchCount)
-
-	chunks, err := s.hybridSearchCandidates(ctx, id, params)
-	if err != nil || len(chunks) == 0 {
-		return nil, err
-	}
-
-	recordImageRecallDecision(ctx, "fusion.candidate_selection", "",
-		summarizeImageCandidateCut(chunks, params.MatchCount))
-
-	return s.processSearchResults(ctx, chunks, params.MatchCount, params.SkipContextEnrichment)
-}
-```
-
-</details>
-
-**依据 7 · 源码核查**：[internal/application/service/knowledgebase_search_results.go:25-60](https://github.com/Tencent/WeKnora/blob/cbdcebabf48c5ee2d6868b370326aa8341703f62/internal/application/service/knowledgebase_search_results.go#L25-L60)
-
-先过滤再限量
-
-<details>
-<summary>查看原文（36行）</summary>
-
-```text
 	chunks = chunks[:min(len(chunks), maxRetrievalPoolSize)]
 	knowledgeIDs := make([]string, 0, len(chunks))
 	seenKnowledge := make(map[string]bool, len(chunks))
@@ -1176,124 +739,174 @@ func (s *knowledgeBaseService) HybridSearch(ctx context.Context,
 
 	// Cancellation preserves partial index data for a later retry. Exclude
 	// those hits before they can take a result slot or supply enrichment.
-	selected := make([]*types.IndexWithScore, 0, min(primaryLimit, len(chunks)))
-	selectedKnowledge := make(map[string]*types.Knowledge)
+	candidates := make([]*types.IndexWithScore, 0, len(chunks))
+	chunkIDs := make([]string, 0, len(chunks))
 	for _, chunk := range chunks {
 		knowledge := knowledgeMap[chunk.KnowledgeID]
 		if knowledge == nil || knowledge.ParseStatus == types.ParseStatusCancelled {
 			continue
 		}
-		selected = append(selected, chunk)
-		selectedKnowledge[knowledge.ID] = knowledge
-		if len(selected) == primaryLimit {
-			break
-		}
+		candidates = append(candidates, chunk)
+		chunkIDs = append(chunkIDs, chunk.ChunkID)
 	}
-	if len(selected) == 0 {
+	if len(candidates) == 0 {
 		return nil, nil
-	}
-	index := s.buildChunkIndex(selected)
 ```
 
 </details>
 
-**依据 8 · 源码核查**：[internal/application/service/session_knowledge_qa.go:179-186](https://github.com/Tencent/WeKnora/blob/cbdcebabf48c5ee2d6868b370326aa8341703f62/internal/application/service/session_knowledge_qa.go#L179-L186)
+**依据 2 · 源码核查**：[internal/application/service/knowledgebase_search_results.go:80-109](https://github.com/Tencent/WeKnora/blob/975b10c3df8b99c6ec0917fb034e5d4a6dadec71/internal/application/service/knowledgebase_search_results.go#L80-L109)
 
-RAG 默认重排模型解析
+实际分块可搜索性、去重及预期版本比较排在主槽填满之前。
+
+<details>
+<summary>查看原文（30行）</summary>
 
 ```text
-	applyRequestReasoningEffort(
-		req.ReasoningEffort, &chatManage.SummaryConfig.Thinking, &chatManage.SummaryConfig.ReasoningEffort,
-	)
+	// A stale index hit can refer to a removed, disabled, or unsynchronized
+	// chunk. Hydrate the bounded candidate pool before spending primary slots.
+	candidateMap := make(map[string]*types.Chunk, len(allChunks))
+	for _, chunk := range allChunks {
+		candidateMap[chunk.ID] = chunk
+	}
+	selected := make([]*types.IndexWithScore, 0, min(primaryLimit, len(candidates)))
+	selectedKnowledge := make(map[string]*types.Knowledge)
+	chunkMap := make(map[string]*types.Chunk)
+	allChunks = nil
+	for _, candidate := range candidates {
+		chunk := candidateMap[candidate.ChunkID]
+		if !s.isSearchableChunk(chunk) || chunkMap[candidate.ChunkID] != nil {
+			continue
+		}
+		// A rerank score describes the scored revision. A changed chunk must
+		// neither consume a primary slot nor seed context enrichment.
+		if expected, ok := expectedRevisions[chunk.ID]; ok && expected != chunk.ContentRevision {
+			continue
+		}
+		selected = append(selected, candidate)
+		selectedKnowledge[candidate.KnowledgeID] = knowledgeMap[candidate.KnowledgeID]
+		chunkMap[chunk.ID] = chunk
+		allChunks = append(allChunks, chunk)
+		if len(selected) == primaryLimit {
+			break
+		}
+	}
+	index := s.buildChunkIndex(selected)
 
-	// Fill the rerank model the same way the retrieval API path does when the
-	// overrides left it empty (issue #1800): the rerank stage otherwise skips
-	// with "empty_model_id" and the answer goes out in raw retrieval order.
-	chatManage.RerankModelID = s.resolveKnowledgeQARerankModel(ctx, chatManage.RerankModelID)
 ```
+
+</details>
+
+**依据 3 · 源码核查**：[packages/dsh-weknora/src/client.ts:202-219](https://github.com/Tencent/WeKnora/blob/975b10c3df8b99c6ec0917fb034e5d4a6dadec71/packages/dsh-weknora/src/client.ts#L202-L219)
+
+客户端读取服务响应 data，不投影服务端检索元数据。
+
+<details>
+<summary>查看原文（18行）</summary>
+
+```text
+  async search(
+    input: { query: string, knowledgeBaseIds: string[], knowledgeIds: string[] },
+    signal: AbortSignal,
+  ): Promise<SearchResult[]> {
+    const envelope = await this.fetchJson<SearchResult[]>('/knowledge-search', {
+      method: 'POST',
+      body: {
+        query: input.query,
+        ...input.knowledgeBaseIds.length > 0 ? { knowledge_base_ids: input.knowledgeBaseIds } : {},
+        ...input.knowledgeIds.length > 0 ? { knowledge_ids: input.knowledgeIds } : {},
+      },
+    }, signal)
+    return Array.isArray(envelope.data) ? envelope.data : []
+  }
+
+  /**
+   * Find documents by title or filename. Unlike `search` this spans every
+   * knowledge base the credential can see and needs no scope, so it is what
+```
+
+</details>
 
 #### 缺口
 
-- 部署提交、索引与 rerank 配置未知
-  **影响**：无法推出现场搜索排序改善
-  **进一步探讨**：固定客户端和索引样本，对比新旧服务的过滤、meta 和返回段落
+- 实际部署版本、索引内容和延迟未知
+  **影响**：无法给出召回增益或延迟变化
+  **进一步探讨**：对同数据集的两个隔离服务版本比较检索引用与索引更新后的结果
 
 <a id="research-q05"></a>
 
 <a id="detail-section-15"></a>
 
-### Q05 · 哪些任务值得先试，怎样区分无资料、限制和截断？
+### Q05 · 什么团队值得限量试用，何时退回手工核对？
 
 **研究主题**：效果与总成本、采用判断、新假设与验证
 
 #### 完整回答
 
-已有部署的开发者可用仅 retrieve 的凭据在隔离 profile 查一条已知制度，并按页验证。首次工作是核对宿主、服务、租户和测试文档；持续工作是确认可见范围、复核段落及归纳；出错需回到网页或原文，核对 Key 后移除测试插件。ask 对话可能在服务端保留，移除适配层不会删除远程会话。按一次合格制度答复分别记录现金、机器资源和人工，纳入失败重试。可试验在工具结果中加入服务诊断、有效范围、裁剪信号，让模型决定何时翻页或拒绝无证据归纳。在已知无资料、受限、SSE 断流和文本截断的固定场景比较现有输出和新诊断。若服务无可靠诊断或操作者并未减少错误，就继续用原文对证。
+已有 WeKnora、管理员和专用最小权限键的团队可先让同一 DSH 会话检索并补读一份无敏感信息的制度。启动成本主要是宿主、专用 profile、租户键和已入库资料；持续成本在独立服务、索引维护、宿主或服务升级复核，未取得计算费用与人工时间。错误时先区分可见范围、无命中、分页、字符截断与 SSE 未完成。退出可以停用工具并退回原门户，还需按服务政策处理已产生的问答记录。未验证的方案是将检索分页和人工引用检查配成最小验收规则。若在一组带已知答案的合成制度上，使用工具版本漏掉限制条款或补读比网页更慢，则否定其节省综合成本的假设。
 
 #### 证据与依据
 
-**依据 1 · 作者声明**：[packages/dsh-weknora/README_CN.md:117-130](https://github.com/Tencent/WeKnora/blob/cbdcebabf48c5ee2d6868b370326aa8341703f62/packages/dsh-weknora/README_CN.md#L117-L130)
+**依据 1 · 源码核查**：[packages/dsh-weknora/cordis.patch.yml:4-14](https://github.com/Tencent/WeKnora/blob/975b10c3df8b99c6ec0917fb034e5d4a6dadec71/packages/dsh-weknora/cordis.patch.yml#L4-L14)
 
-服务、范围和超时设置
+Loader 挂载子包并映射服务连接配置。
 
 <details>
-<summary>查看原文（14行）</summary>
+<summary>查看原文（11行）</summary>
 
 ```text
-| 字段 | 默认值 | 说明 |
-|---|---|---|
-| `baseUrl` | `http://localhost:8080/api/v1` | 缺少 `/api/v1` 时自动补全 |
-| `apiKey` | 未设置 | `X-API-Key`；不设表示部署无鉴权 |
-| `tenantId` | 未设置 | `X-Tenant-ID`，平台级 Key 必填 |
-| `knowledgeBaseIds` | `[]` | 调用未指定范围时的默认值；留空表示检索该凭据可见的全部知识库 |
-| `agentId` | 未设置 | 让 `weknora_ask` 走 ReAct 流水线 |
-| `maxResults` | `8` | 同时是 `max_results` 与引用条数的上限 |
-| `maxChunkChars` | `1200` | 单个片段的字符预算 |
-| `requestTimeoutMs` | `30000` | 检索与读文档 |
-| `chatTimeoutMs` | `300000` | `weknora_ask`，要等 WeKnora 自己的模型调用 |
-| `resourceUrls` | `public` | `public` 返回可直接加载的文件直链；`handle` 保留内部 `resource://` 引用。限定知识库的 API Key 会自动回退到 `handle`。可用 `WEKNORA_RESOURCE_URLS` 覆盖。 |
-| `toolPrefix` | `weknora` | 工具名前缀，需匹配 `^[a-z][a-z0-9_]*$` |
-| `tools.*` | 全部 `true` | 少注册几个工具就少占几分 prompt |
+- insert:
+    - id: weknora
+      # Must be the published package name — the loader imports this specifier.
+      # Quoted because YAML reserves a leading '@' in plain scalars.
+      name: "@wxg-prc-cpg/dsh-weknora"
+      config:
+        baseUrl: !!js process.env.WEKNORA_BASE_URL ?? 'http://localhost:8080/api/v1'
+        apiKey: !!js process.env.WEKNORA_API_KEY
+        knowledgeBaseIds: !!js (process.env.WEKNORA_KNOWLEDGE_BASE_IDS ?? '').split(',').filter(Boolean)
+        agentId: !!js process.env.WEKNORA_AGENT_ID
+        resourceUrls: !!js process.env.WEKNORA_RESOURCE_URLS || 'public'
 ```
 
 </details>
 
-**依据 2 · 作者声明**：[packages/dsh-weknora/README_CN.md:156-160](https://github.com/Tencent/WeKnora/blob/cbdcebabf48c5ee2d6868b370326aa8341703f62/packages/dsh-weknora/README_CN.md#L156-L160)
+**依据 2 · 源码核查**：[packages/dsh-weknora/src/tools.ts:432-448](https://github.com/Tencent/WeKnora/blob/975b10c3df8b99c6ec0917fb034e5d4a6dadec71/packages/dsh-weknora/src/tools.ts#L432-L448)
 
-作者兼容范围
-
-```text
-## 兼容性
-
-已针对 dsh `0.1.0-rc.8` 与 WeKnora `0.8.0` 验证。dsh 处于 developer preview 并明确会有破坏性变更；本包因此**没有任何运行
-时依赖**，交给 `ctx.tools.register()` 的只是一个普通对象，不锁定任何 harness 包版本。如果 harness 的工具定义契约发生变化，
-请在本仓库提 issue。
-```
-
-**依据 3 · 源码核查**：[packages/dsh-weknora/src/tools.ts:518-548](https://github.com/Tencent/WeKnora/blob/cbdcebabf48c5ee2d6868b370326aa8341703f62/packages/dsh-weknora/src/tools.ts#L518-L548)
-
-远程会话与引用限制
+补读返回页码和截断，直接支持验收判据。
 
 <details>
-<summary>查看原文（31行）</summary>
+<summary>查看原文（17行）</summary>
 
 ```text
-      async execute(args, exec): Promise<AskValue> {
-        const toolName = name('ask')
-        const query = requiredString(args, 'query', toolName)
-        const requested = stringArrayArg(args, 'knowledge_base_ids')
-        const agentId = optionalStringArg(args, 'agent_id') ?? config.agentId
-        // A custom agent resolves its own scope server-side from its
-        // KBSelectionMode, and ids sent here would override that as an explicit
-        // mention. The RAG pipeline has no such default: it retrieves only what
-        // the request names, and answers from nothing when it names nothing.
-        const knowledgeBaseIds = agentId === undefined
-          ? await resolveScope(requested, [], exec.signal)
-          : requested.length > 0 ? requested : config.knowledgeBaseIds
-        if (agentId === undefined && knowledgeBaseIds.length === 0) {
-          throw new Error(`${toolName}: this WeKnora credential can see no knowledge base, so there is `
-            + 'nothing to answer from. Check the deployment\'s API key scope.')
-        }
+        const ordered = [...result.chunks].sort(orderByChunkIndex)
+        const joined = ordered.map(chunk => typeof chunk.content === 'string' ? chunk.content : '').join('\n\n')
+        const clipped = clip(joined, config.maxChunkChars * Math.max(1, Math.min(ordered.length, 10)))
+        const title = typeof metadata.title === 'string' && metadata.title.trim() !== ''
+          ? metadata.title.trim()
+          : typeof metadata.file_name === 'string' ? metadata.file_name.trim() : ''
+        return {
+          knowledge_id: knowledgeId,
+          title,
+          summary: clip(typeof metadata.description === 'string' ? metadata.description.trim() : '', config.maxChunkChars).text,
+          page: result.page,
+          page_size: result.pageSize,
+          total_chunks: result.total,
+          returned_chunks: ordered.length,
+          has_more: result.page * result.pageSize < result.total,
+          truncated: clipped.truncated,
+          content: clipped.text,
+```
+
+</details>
+
+**依据 3 · 源码核查**：[packages/dsh-weknora/src/tools.ts:534-548](https://github.com/Tencent/WeKnora/blob/975b10c3df8b99c6ec0917fb034e5d4a6dadec71/packages/dsh-weknora/src/tools.ts#L534-L548)
+
+问答影响会话数据及服务代价。
+
+<details>
+<summary>查看原文（15行）</summary>
+
+```text
         const webSearch = argRecord(args)['web_search'] === true
         const sessionId = optionalStringArg(args, 'session_id')
           ?? await client.createSession(`dsh: ${clip(query, 60).text}`, exec.signal)
@@ -1313,39 +926,10 @@ RAG 默认重排模型解析
 
 </details>
 
-**依据 4 · 源码核查**：[packages/dsh-weknora/src/client.ts:424-432](https://github.com/Tencent/WeKnora/blob/cbdcebabf48c5ee2d6868b370326aa8341703f62/packages/dsh-weknora/src/client.ts#L424-L432)
-
-截断不返回成功
-
-```text
-  // WeKnora ends every answer with a `complete` event. Without it the stream was
-  // cut short, and handing the model the partial text would present a truncated
-  // answer as a whole one.
-  if (!completed) {
-    throw new WeknoraApiError(`POST ${path} ended before WeKnora completed the answer; `
-      + `${answer.join('').length} character(s) had streamed`)
-  }
-
-  return { answer: answer.join(''), references, sessionId: resolvedSessionId, toolCalls }
-```
-
-**依据 5 · 源码核查**：[internal/handler/session/qa.go:1029-1034](https://github.com/Tencent/WeKnora/blob/cbdcebabf48c5ee2d6868b370326aa8341703f62/internal/handler/session/qa.go#L1029-L1034)
-
-服务端诊断字段入口
-
-```text
-	logger.Infof(ctx, "Knowledge search completed, found %d results", len(retrieval.Results))
-	c.JSON(http.StatusOK, gin.H{
-		"success": true,
-		"data":    rewriter.CopyReferences(ctx, retrieval.Results),
-		"meta":    retrieval.Meta,
-	})
-```
-
 #### 缺口
 
-- 没有现场成本或增加诊断后的实测
-  **影响**：不能认定能减少补读或改善引用
-  **进一步探讨**：用相同的制度和凭据测试错误率、补读次数和实际资源
+- 宿主兼容、服务开销和管理员恢复工时未知
+  **影响**：只支持有条件的小范围试用
+  **进一步探讨**：记录同一任务从搜索到可核对原文的时间、引用落点以及错误处理
 
 [返回分类](../../views/categories/RESEARCH-KNOWLEDGE.md) · [返回首页](../../../README.md)

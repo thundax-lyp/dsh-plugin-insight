@@ -1,18 +1,18 @@
-# dsh-m 插件市场
+# dsh-m
 
 [返回分类](../../views/categories/INFRASTRUCTURE.md) · [返回首页](../../../README.md)
 
-源码版本：[6cb4d21](https://github.com/iasiv5/dsh-m/tree/6cb4d214dcecc4fffe6ebf6f9afa9cd6038e6d50)
+源码版本：[06cf712](https://github.com/iasiv5/dsh-m/tree/06cf712fbfa1dd2e40d6a7ccc8345e2a5fb51805)
 
 <!-- BEGIN META -->
-[![GitHub ★ 33](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=33&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/iasiv5/dsh-m) [![npm 30d 48,707](https://img.shields.io/static/v1?label=npm+30d&message=48%2C707&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-m) [![最新发布 2026-11-15](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-15&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-m)
+[![GitHub ★ 36](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=36&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/iasiv5/dsh-m) [![npm 30d 45,909](https://img.shields.io/static/v1?label=npm+30d&message=45%2C909&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-m) [![最新发布 2026-11-30](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-30&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-m)
 <!-- END META -->
 
-> **功能**：为 DSH Web 提供社区与精选插件目录、安装管理、Agent 工具和独立 CLI。
+> **功能**：在 DeepSeek Harness 浏览社区和精选插件目录，管理安装和升级，并提供 Agent 工具与独立命令。
 
-> **亮点**：将多来源目录浏览、风险提示与 profile 管理集中到 DSH 面板/工具/CLI；安全审核仍由使用者承担。[Q01](#research-q01) [Q03](#research-q03)
+> **亮点**：将目录、版本解析、变更和反馈放入同一 profile 路径，Web 安装保留精确完整性与构建批准边界，见 [Q01](#research-q01)、[Q02](#research-q02)、[Q03](#research-q03)。
 
-> **主要限制**：目录可信、peer 入参、安装后保护及恢复分别有条件。预检不可用可继续，回滚核对 profile 与依赖收敛，无法据此证明第三方安装脚本的外部状态已撤销。[Q02](#research-q02) [Q04](#research-q04)
+> **主要限制**：构建许可、兼容性不明、装后守卫不可用、第三方副作用各有独立恢复范围，需要在目标环境核对，见 [Q02](#research-q02)、[Q03](#research-q03)、[Q04](#research-q04)。
 
 **本文目录**
 
@@ -26,11 +26,11 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 哪些 DSH 用户会从 dsh-m 得益，它提供的增量和发行边界是什么？](#detail-section-11)
-  - [Q02 · 市场请求、配置与安装操作如何从 DSH Host 到生效 profile？](#detail-section-12)
-  - [Q03 · 采用 dsh-m 的兼容、信任和目录风险由哪些前提约束？](#detail-section-13)
-  - [Q04 · 它如何处理操作失败和运维成本，哪些收益仍无证据？](#detail-section-14)
-  - [Q05 · 什么最小验证能决定是否采用市场插件？](#detail-section-15)
+  - [Q01 · 哪些用户会从同一市场管理目录与 profile 受益？](#detail-section-11)
+  - [Q02 · 宿主信任路径及 Web 安装来源如何从请求传到事务？](#detail-section-12)
+  - [Q03 · 脚本获批、安装终态和装后守卫怎样区分？](#detail-section-13)
+  - [Q04 · 事务失败后能恢复什么，何时还要人工修复？](#detail-section-14)
+  - [Q05 · 什么试用能决定是否引入市场？](#detail-section-15)
 
 <a id="detail-section-1"></a>
 
@@ -40,70 +40,74 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：管理 DSH Web 插件目录与 profile 操作的用户，可由统一面板查询与维护；是否减负须实测。[Q01](#research-q01)
+> **用途**：维护多个插件及来源的用户可以从同一入口查候选和已装版本，并对照实际 profile 状态。
 
-替代方式是官方 CLI 配置 profile、逐项查目录并自行核对插件版本和兼容性。
+直接使用 DSH 插件命令及官方界面，可减少目录和路由层，但需要自己整理来源、命令输出及版本信息。
 
 <a id="detail-section-3"></a>
 
 ### 1.2 能力、流程与成本
 
-**能力**
+#### 能力
 
-| 能力 | 主要用途 | 条件 |
+| 能力 | 主要用途 | 使用条件与边界 |
 | --- | --- | --- |
-| 目录查找 | 筛选候选与查看安装状态 | 目录收录不证明安全 |
-| 精确安装 | 以确定版本和 integrity 维护目标 profile | 需可核查、可自动恢复的原状态 |
-| 回滚回执 | 区分已恢复与需人工修复 | 只证明被校验的文件和依赖收敛范围 |
+| 目录市场 | 查看社区和精选候选 | 目录信息仍需核对来源 |
+| 插件变更 | 安装、更新或卸载 | 依赖 profile 及宿主实际执行能力 |
+| 守卫和恢复 | 复核变更或回收失败 | 不覆盖外部脚本副作用 |
 
-**流程与依赖**
+#### 启动与依赖
 
-| 依赖或条件 | 用途与边界 |
-| --- | --- |
-| 兼容的 DSH Web 与 Node | 挂载宿主工具和市场槽位，实际宿主范围待验 |
-| 可信来源与测试 profile | 查询目录和执行插件变更，确定真实目标再写 |
-| 可恢复式依赖状态 | 不明、别名或链接来源可能拒绝自动安装 |
+| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
+| --- | --- | --- | --- |
+| DSH profile、可用宿主服务 | 是 | 安装目标及权限 | 拒绝或不能挂载界面 |
+| 可信 registry、网络和明确版本 | 安装需要 | 判断身份、下载及核对 | 版本或完整性不可用就停止 |
+| 官方 pluginManager | 某些分支需要 | 桌面委派 | 不可执行时明确拒绝 |
 
-| 阶段 | 操作与核查点 |
-| --- | --- |
-| 选择 | 记录来源、包名及兼容条件，隔离目标 profile |
-| 安装 | 核对计划的版本与锁信息，校验测试包真实可用 |
-| 失败 | 区分回滚通过与需要人工修复，检查 profile 和外部副作用 |
+#### 启动步骤
 
-**效果与成本**
-
-| 阶段 | 资源与人工投入 |
-| --- | --- |
-| 首次 | 审查来源并备份测试 profile，耗时未测 |
-| 持续 | 保留版本和兼容核对，清单、依赖和安装都涉及网络 |
-| 恢复 | 确认 profile 字节及依赖是否收敛，必要时人工修复 |
-
-| 效果 | 固定源码依据 | 未验证 |
+| 步骤 | 执行者与动作 | 成功判据或失败处理 |
 | --- | --- | --- |
-| 发现与管理 | 读取和 mutation 分层，用同一 profile | 目标部署的权限与兼容 |
-| 恢复 | 字节回读及 frozen 校验 | 第三方脚本外部副作用和故障成功率 |
+| 核对 | 用户选择来源和版本 | 用目标 profile 验证身份 |
+| 事务 | 服务商检查、解析并执行 | 记录批准、锁定和提交状态 |
+| 回查 | 检查实际加载及持久文件 | 恢复或人工修复仍需分别核对 |
 
-> **思考**：目录可信、peer 入参、安装后保护及恢复分别有条件。预检不可用可继续，回滚核对 profile 与依赖收敛，无法据此证明第三方安装脚本的外部状态已撤销。[Q02](#research-q02) [Q04](#research-q04)
+#### 成本
+
+| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
+| --- | --- | --- | --- |
+| 首次使用 | 兼容宿主与隔离 profile | 验证目录及目标 | 时间与费用未知 |
+| 持续使用 | 拉取目录与安装包 | 核对批准、版本和重启 | 单位任务成本未知 |
+| 失败恢复 | 快照及 frozen 检查 | 排查询问、残留及状态 | 外部副作用需要单独处理 |
+
+#### 效果
+
+| 效果项 | 当前证据支持 | 尚不能确定 |
+| --- | --- | --- |
+| 市场与操作者入口 | 已接好目录和宿主 | 同任务节时 |
+| 故障恢复 | 字节快照和依赖收敛条件 | 宿主重载或外部影响还原 |
+
+> **思考**：构建许可、兼容性不明、装后守卫不可用、第三方副作用各有独立恢复范围，需要在目标环境核对，见 [Q02](#research-q02)、[Q03](#research-q03)、[Q04](#research-q04)。
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：将多来源目录浏览、风险提示与 profile 管理集中到 DSH 面板/工具/CLI；安全审核仍由使用者承担。[Q01](#research-q01) [Q03](#research-q03)
+> **亮点**：将目录、版本解析、变更和反馈放入同一 profile 路径，Web 安装保留精确完整性与构建批准边界，见 [Q01](#research-q01)、[Q02](#research-q02)、[Q03](#research-q03)。
 
-profile 名和目录在同一调用中绑定，npm 分发身份与安装后锁文件分开核查。回滚还原字节之后要求 frozen 收敛，保留人工修复状态。[Q02](#research-q02) [Q04](#research-q04)
+兼容宿主和真实安装动作分开处理，文件重读与依赖收敛是不同验收点。跨进程写入和安装副作用需要独立证据。
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-目录可信、peer 入参、安装后保护及恢复分别有条件。预检不可用可继续，回滚核对 profile 与依赖收敛，无法据此证明第三方安装脚本的外部状态已撤销。[Q02](#research-q02) [Q04](#research-q04)
+构建许可、兼容性不明、装后守卫不可用、第三方副作用各有独立恢复范围，需要在目标环境核对，见 [Q02](#research-q02)、[Q03](#research-q03)、[Q04](#research-q04)。
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-在可丢弃的 Web profile 只试一个可信小包，记录 origin、精确版本、锁完整性及安装前状态，再验证卸载和失败回执。假如依赖不收敛或写到了预期目录外，停用市场并手工修复测试 profile。[Q04](#research-q04) [Q05](#research-q05)
+先使用临时 Web profile 安装一个已核实的包。若目标路径、持久许可或装后状态不能解释，停下来用官方界面或原生命令处理，见 [Q05](#research-q05)。
 
 <a id="detail-section-7"></a>
 
@@ -111,18 +115,18 @@ profile 名和目录在同一调用中绑定，npm 分发身份与安装后锁�
 
 **核查状态**：已检查源码。
 
-固定源码支持市场查询、profile 管理入口及多种用户界面。目录收录不等于安全审查；没有本轮实际安装、故障注入或用户成本数据。
+源码支持目录及管理入口、认证代际兼容和有条件的事务恢复。真实宿主、同任务成本及并发未验证。
 
-- 已检查：作者 README、包清单、源码路径 README.md、package.json、host.js、src/host.ts、src/tools.ts、src/core/market.ts、src/core/profile-transaction.ts、src/core/doctor.ts、src/core/market-mutation.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 cordis.patch.yml、host.js、package.json、src/core/dsh-cli.ts、src/core/host-api.ts、src/core/market-mutation.ts、src/core/profile-transaction.ts、src/host.ts、src/tools.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：固定根组件源码研究。重点检查 host.js 重导出目标 src/host.ts、清单/操作层与 README；没有运行插件或审核社区全量条目。
-- 下一步：在可丢弃 profile 用可信样例验证版本、完整性、取消和故障回执，检查 profile 外的实际状态。
+- 边界：核查固定根组件、Web 认证、Agent 安装路由、npm 主事务及兼容条件，未运行目标代码。
+- 下一步：隔离测试 profile，比对允许和拒绝构建、取消、恢复与实际宿主版本。
 
 **分析版本**
 
 - **仓库**：[iasiv5/dsh-m](https://github.com/iasiv5/dsh-m)
-- **版本号**：0.12.19（[固定提交 6cb4d21](https://github.com/iasiv5/dsh-m/tree/6cb4d214dcecc4fffe6ebf6f9afa9cd6038e6d50)）
-- **版本日期**：2026-11-15（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：0.12.29（[固定提交 06cf712](https://github.com/iasiv5/dsh-m/tree/06cf712fbfa1dd2e40d6a7ccc8345e2a5fb51805)）
+- **版本日期**：2026-12-01（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -130,9 +134,9 @@ profile 名和目录在同一调用中绑定，npm 分发身份与安装后锁�
 
 <a id="innovation"></a>
 
-假设来源/版本固定与事务操作可减少错误更新；用隔离 profile 发生网络和写入故障时对比手工流程验证。[Q05](#research-q05)
+将锁定目标、构建许可、提交、守卫和实际宿主加载分别展示，并对照当前状态页的错误归因，见 [Q05](#research-q05)。
 
-在可丢弃 profile 用可信样例验证版本、完整性、取消和故障回执，检查 profile 外的实际状态。
+隔离测试 profile，比对允许和拒绝构建、取消、恢复与实际宿主版本。
 
 <a id="detail-section-9"></a>
 
@@ -145,102 +149,52 @@ profile 名和目录在同一调用中绑定，npm 分发身份与安装后锁�
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 126 | 25165 | — | — | 613865 |
-| .mjs | source | 24 | 3244 | 2502 | 600 | — |
-| .js | source | 32 | 4324 | 2888 | 1255 | — |
-| .ts | source | 54 | 19796 | 15241 | 3338 | — |
-| .jsx | source | 12 | 4108 | 3324 | 690 | — |
-| .mjs | test | 126 | 34705 | 30180 | 2294 | — |
-| .mjs | example | 4 | 123 | 80 | 40 | — |
+| .md | source | 139 | 27098 | — | — | 663905 |
+| .mjs | source | 27 | 3611 | 2732 | 716 | — |
+| .js | source | 32 | 4412 | 2945 | 1282 | — |
+| .ts | source | 56 | 20459 | 15722 | 3482 | — |
+| .jsx | source | 12 | 4123 | 3326 | 701 | — |
+| .mjs | test | 138 | 37478 | 32533 | 2451 | — |
+| .mjs | example | 5 | 306 | 207 | 70 | — |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 0](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=0&color=737b86&logo=github)](https://github.com/iasiv5/dsh-m/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 35](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=35&color=737b86&logo=github)](https://github.com/iasiv5/dsh-m/issues?q=is%3Aissue+created%3A2026-10-17T02%3A08%3A04.910Z..2026-11-16T02%3A08%3A04.910Z) [![近30天关闭 35](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=35&color=737b86&logo=github)](https://github.com/iasiv5/dsh-m/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-10-17T02%3A08%3A04.910Z..2026-11-16T02%3A08%3A04.910Z)
+[![Issue 未关闭 1](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=1&color=737b86&logo=github)](https://github.com/iasiv5/dsh-m/issues?q=is%3Aissue+is%3Aopen)
 
+暂未获取：近30天新建、近30天关闭。
 
-
-统计日期：2026-11-16。
+统计日期：2026-12-02。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：团队能否用 dsh-m 在既有 DSH profile 中安全发现和管理插件，并维持清单可信、操作可回退与宿主兼容？
+**插件研究总目标**：什么条件下可用双目录及同一 profile 事务完成一个可查的安装，失败如何退出？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 哪些 DSH 用户会从 dsh-m 得益，它提供的增量和发行边界是什么？
+### Q01 · 哪些用户会从同一市场管理目录与 profile 受益？
 
-**研究主题**：场景与需求、贡献与相对优势
+**研究主题**：场景与需求、贡献与相对优势、功能与机制
 
 #### 完整回答
 
-使用 DSH Web、需要从社区与精选目录发现插件并管理 profile 的用户最直接受益。README 描述同一市场提供搜索、安装状态、更新、卸载、收藏及 Agent 工具；直用 `dsh plugin` 和手工维护 profile 是较小依赖的替代。该插件自身不是市场服务器：作者称无需额外服务或账号，具体目录仍依赖远端/本地清单。独立 `dshm` CLI 只安装为命令行工具，不等于注册 DSH 市场插件。当前 npm 包 main 指向 host.js，而 host.js 转出 `src/host.ts` 构建出的 lib 实现，因此入口论证以实际被重导出的源文件为准。
+维护多个 DSH 插件来源的人可以使用社区和精选目录看候选，并从宿主设置、Agent 工具或独立 CLI 安装和管理插件。安装入口将 profile 名和目录传给事务或官方管理服务，避免把其他 profile 的文件当成本次目标。相比直接调用 DSH CLI，市场多提供目录和状态，但额外来源可能不可达，且 CLI 的存在不证明宿主扩展已启动。Web 工具分支还先通过执行能力门，无法直接执行时可委派 desktop 或拒绝；Agent 入口受会话工具开关。
 
 #### 证据与依据
 
-**依据 1 · 作者声明**：[README.md:10-20](https://github.com/iasiv5/dsh-m/blob/6cb4d214dcecc4fffe6ebf6f9afa9cd6038e6d50/README.md#L10-L20)
+**依据 1 · 源码核查**：[package.json:7-24](https://github.com/iasiv5/dsh-m/blob/06cf712fbfa1dd2e40d6a7ccc8345e2a5fb51805/package.json#L7-L24)
 
-定位插件市场、面板、工具和 CLI 的使用场景及安装边界。
-
-<details>
-<summary>查看原文（11行）</summary>
-
-```text
-dsh-m 把 DeepSeek Harness（DSH）的插件**发现、安装、管理与更新**放进同一个界面。社区目录与人工精选同时可搜；侧栏面板、8 个 Agent 工具和 `dshm` CLI 共用一套市场数据。无需额外的市场服务器或账号，插件操作仍由本机 DSH 宿主管理。
-
-![侧栏插件市场：精选分区、分类与插件卡片](https://raw.githubusercontent.com/iasiv5/dsh-m/main/docs/images/marketplace.webp)
-
-## 30 秒上手
-
-在 DSH 官方「插件管理 → 添加插件」中输入 `dsh-m`，选择可用的安装源并安装。**Web 重启服务并刷新页面；Desktop 退出并重新打开应用**。随后从侧栏底部进入「插件市场」。
-
-![在 DSH 官方插件管理界面安装 dsh-m](https://raw.githubusercontent.com/iasiv5/dsh-m/main/docs/images/official-plugin-install.webp)
-
-无图形界面的 Web 宿主也可执行 `dsh plugin --profile web add dsh-m`（**桌面应用请勿使用**——该命令写死 `web` profile，装进去不会被加载；桌面插件请走上方官方插件管理页）。Node.js 需 ≥ 22.19.0；支持的 DSH 代际见[兼容表](#兼容与常见问题)。`npm install -g dsh-m` **仅安装独立 `dshm` CLI**，不会把市场插件注册到 DSH profile。
-```
-
-</details>
-
-**依据 2 · 作者声明**：[README.md:26-42](https://github.com/iasiv5/dsh-m/blob/6cb4d214dcecc4fffe6ebf6f9afa9cd6038e6d50/README.md#L26-L42)
-
-社区/精选市场、已装管理和社区不等于安全审查。
+根入口、CLI 与打包边界。
 
 <details>
-<summary>查看原文（17行）</summary>
+<summary>查看原文（18行）</summary>
 
 ```text
-- **社区 + 精选**：社区目录默认开启，收录 6,000+ 个条目（随上游目录持续增长，实际以面板计数为准）；精选清单按「装机必备 / 崔添翼精选 / 宝玉专区 / 歸藏专区 / iasi自研 / 腾讯轻量云专区 / 观察区」七桶策展。重名条目以精选为准：跨区搜索只呈现精选版本，社区浏览则会保留这类条目并以「精选」徽章标注。
-- **分区浏览、全局搜索**：分类、排序（社区区可按下载量 / Stars / 收录日期）和分页在各区独立保留；输入中文或英文关键词时，同时搜索社区与精选，并分别展示命中数。收藏保存在浏览器本地（localStorage），不进 profile、不上服务端。
-- **安装前先看详情**：卡片显示来源、安装状态与版本，图标优先取目录或包内声明、缺失时回退 GitHub 头像或首字母占位；详情展示说明、兼容信息和可用的安装入口。「作者自用」「版本无关」等徽章是受众与适配提示，不代表安全或质量背书。npm 包锁定**精确版本并校验 integrity**，GitHub 来源锁定 **commit SHA**；peer 不兼容时先提示风险，未经确认不强行安装。
-
-| 社区分类 | 精选策展 |
-|---|---|
-| ![社区目录与开放分类筛选](https://raw.githubusercontent.com/iasiv5/dsh-m/main/docs/images/community-catalog.webp) | ![精选清单的七桶策展分区](https://raw.githubusercontent.com/iasiv5/dsh-m/main/docs/images/curated-registry.webp) |
-
-![跨区搜索「皮肤」：精选命中置顶，社区命中分组呈现](https://raw.githubusercontent.com/iasiv5/dsh-m/main/docs/images/search-results.webp)
-
-![插件详情：分类、版本、来源、安装命令和安装入口](https://raw.githubusercontent.com/iasiv5/dsh-m/main/docs/images/plugin-detail.webp)
-
-> **社区收录不是安全审查。** 6,000+ 条目录来源广泛，安装前请核对作者、代码与所需能力；能力字段缺失表示「未扫描」，不表示「未发现风险」。
-
-## 已装插件与设置
-
-「**已装**」只反映当前宿主 profile 的实际插件：区分市场/非市场来源，显示运行相位与可用更新，并提供开关、升级、「全部更新」和确认后卸载——批量更新逐项串行执行、遇真实失败即停，dsh-m 自身固定最后升级。相关操作进度与结果会统一记录。开关可能即时生效或需要重启，应以操作结果为准。卸载只移除插件引用，不会默默删除用户数据，疑似残留路径会单独报告。
-```
-
-</details>
-
-**依据 3 · 源码核查**：[package.json:6-14](https://github.com/iasiv5/dsh-m/blob/6cb4d214dcecc4fffe6ebf6f9afa9cd6038e6d50/package.json#L6-L14)
-
-包 main/export 指向 host.js 与 client 入口。
-
-```text
-  "license": "MIT",
   "type": "module",
   "main": "./host.js",
   "bin": {
@@ -249,140 +203,30 @@ dsh-m 把 DeepSeek Harness（DSH）的插件**发现、安装、管理与更新*
   "exports": {
     ".": "./host.js",
     "./client": "./lib/client.js",
-```
-
-**依据 4 · 源码核查**：[host.js:1-1](https://github.com/iasiv5/dsh-m/blob/6cb4d214dcecc4fffe6ebf6f9afa9cd6038e6d50/host.js#L1-L1)
-
-host.js 将 name/inject/Config/apply 重导出自编译 host。
-
-```text
-export { name, inject, Config, apply } from './lib/host.js'
-```
-
-**依据 5 · 源码核查**：[src/host.ts:18-21](https://github.com/iasiv5/dsh-m/blob/6cb4d214dcecc4fffe6ebf6f9afa9cd6038e6d50/src/host.ts#L18-L21)
-
-源码 Host 注册名为 dshm，声明注入 tools。
-
-```text
-export const name = 'dshm'
-
-// dshm_* 八个工具（src/tools.ts）
-export const inject: string[] = ['tools']
-```
-
-#### 缺口
-
-- 没有独立用户流程、安装成功率及事故记录。
-  **影响**：不能断言统一市场降低了维护时间或安装风险。
-  **进一步探讨**：用隔离 profile 完成搜索、兼容检查、安装、升级与卸载，记录人工步骤及失败恢复。
-
-<a id="research-q02"></a>
-
-<a id="detail-section-12"></a>
-
-### Q02 · 市场请求、配置与安装操作如何从 DSH Host 到生效 profile？
-
-**研究主题**：功能与机制、工程质量与复用
-
-#### 完整回答
-
-宿主初始化同一 profile 的 registry controller，工具和 /dshm HTTP 共用它。面板请求经新建的宿主信任检查分发，经批准进入 market-mutation，读目录不会直接进入安装。以 npm 为例，mutation 读取原 profile 状态，若捕获失败、旧来源无法还原或身份歧义便拒绝变更。接着解析具体版本及 dist integrity；缺完整性值时停止。peer 不兼容需要显式覆盖，预检请求失败则当作未知并进入后续事务，所以缺警告不足以确认兼容。安装事务按同一 profile 名与目录执行，写后重新核对锁文件及完整性，必要时恢复丢失的 manifest 顶层键并做 frozen 复验。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[src/host.ts:55-109](https://github.com/iasiv5/dsh-m/blob/6cb4d214dcecc4fffe6ebf6f9afa9cd6038e6d50/src/host.ts#L55-L109)
-
-apply 解析 profile、构造共享 registry controller 并注册 dshm 工具。
-
-<details>
-<summary>查看原文（55行）</summary>
-
-```text
-export function apply(ctx: Context, config: Config): void {
-  // 卸载前的 live-disable 依赖 loader（skillhub 同款）
-  bindLoaderHost(ctx as unknown as LoaderHost)
-
-  // 0.9.0 双 profile（ADR-0005）：宿主当前 profile 单一事实源——apply 期解析一次，
-  // host 生命周期内不可变；GUI/工具/HTTP/缓存分段全部消费同一对象。
-  const profile = resolveActiveProfile(ctx)
-  ctx.logger?.info?.('dsh-m: active profile %s (dir=%s, source=%s)', profile.name, profile.dir, profile.source)
-
-  // registry controller：active config / configured / pending / rejected 分离 + generation fence；
-  // tools 与 Host API 共用同一 active config object（apply 原地更新字段，live 生效）。
-  // unwrapConfig：0.1.7 上 volatile 字段是 cosmokit Volatile 引用，先解包成 plain 值再进 controller。
-  const controller = createRegistryController(unwrapConfig(config), { profile: profile.name })
-  // DSH 0.1.2-rc.1 / 0.1.5-rc.1 / 0.1.7-rc.1 / 0.1.7-rc.2 都经 dsh-cmdline 暴露 appExit；
-  // using it avoids guessing the service unit from release-specific cgroups.
-  const appExit = appExitFromContext(ctx)
-  const restart = (port: number | null = null, channel?: OperationChannel) => scheduleRestart(port, { appExit, channel })
-
-  // 开关委派的官方服务探测（ADR-0001）：运行时按服务存在性探测，不判 DSH 版本号。
-  // 0.9.8 与 dsh-market 同源修正（Windows 实机 2026-10-01）：pluginManager 是惰性服务，
-  // 外层 apply ctx 的一次性 get 在本机探不到；改为双上下文探测（webServer 注入回调的
-  // hostCtx 优先——dshmarket 即此路径，两轮覆盖安装实证）+ inject 惰性拉起兜底。
-  let serviceCtx: unknown = undefined
-  const getService = (): PluginManagerLike | undefined => {
-    for (const c of [serviceCtx, ctx]) {
-      const svc = (c as unknown as { get?: (name: string) => unknown } | null)?.get?.('pluginManager') as
-        | PluginManagerLike
-        | undefined
-      if (svc !== undefined && svc !== null) return svc
-    }
-    return undefined
-  }
-  // 惰性拉起：get 缺席时经 cordis inject 等官方服务实例化（短超时，仍缺席由调用方 fail-closed）
-  const ensureService = (timeoutMs = 5_000): Promise<PluginManagerLike | undefined> =>
-    new Promise((resolve) => {
-      const immediate = getService()
-      if (immediate !== undefined) {
-        resolve(immediate)
-        return
-      }
-      let settled = false
-      const finish = () => {
-        if (settled) return
-        settled = true
-        clearTimeout(timer)
-        resolve(getService())
-      }
-      const timer = setTimeout(finish, timeoutMs)
-      try {
-        ;(ctx as unknown as { inject?: (deps: string[], cb: (c: unknown) => void) => unknown }).inject?.(['pluginManager'], () => finish())
-      } catch {
-        finish()
-      }
-    })
-  registerTools(ctx, controller.config, { restart, getService, ensureService }, profile)
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "host.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale",
+    "registry.json",
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[src/host.ts:139-175](https://github.com/iasiv5/dsh-m/blob/6cb4d214dcecc4fffe6ebf6f9afa9cd6038e6d50/src/host.ts#L139-L175)
+**依据 2 · 源码核查**：[src/host.ts:157-177](https://github.com/iasiv5/dsh-m/blob/06cf712fbfa1dd2e40d6a7ccc8345e2a5fb51805/src/host.ts#L157-L177)
 
-Host 通过受信任请求检查创建并注册 /dshm 路由。
+同一 dispatcher 接上 profile 与 controller。
 
 <details>
-<summary>查看原文（37行）</summary>
+<summary>查看原文（21行）</summary>
 
 ```text
-  // 本地 API：单路由 + method 分发（信任检查与状态映射在 core/host-api.ts）。
-  // 0.9.0（ADR-0005）：入口信任检查全量委派官方 connection.requestRejection——
-  // Desktop 桥剥 Origin 的请求按官方语义（trustedHosts/loopback/cross-site/Origin:null）判定，
-  // 服务缺席或抛错一律 fail-closed 403（warn 一次）。
-  ctx.inject(['webServer'], (c) => {
-    const server = (
-      c as unknown as {
-        webServer: {
-          register: (route: {
-            kind: string
-            path: string
-            handler: (req: IncomingMessage, res: ServerResponse) => void | Promise<void>
-          }) => void
-        }
-      }
-    ).webServer
     serviceCtx = c // 0.9.8：webServer 注入回调的 hostCtx 是 pluginManager 的可见上下文（dsh-market 同款）
-    const rejectRequest = createRequestRejection(ctx)
+    const rejectRequest = createDelegatedTrustCheck(ctx)
     const handleApi = createApiDispatcher({
       controller,
       pkg,
@@ -397,83 +241,158 @@ Host 通过受信任请求检查创建并注册 /dshm 路由。
     server.register({
       kind: 'exact',
       path: '/dshm',
-      handler: (req, res) => {
-        void handleApi(req, res)
+      auth: 'required',
+      handler: (req, res, peer) => {
+        void handleApi(req, res, peer)
       },
     })
-  })
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[src/host.ts:111-137](https://github.com/iasiv5/dsh-m/blob/6cb4d214dcecc4fffe6ebf6f9afa9cd6038e6d50/src/host.ts#L111-L137)
+**依据 3 · 源码核查**：[src/tools.ts:352-381](https://github.com/iasiv5/dsh-m/blob/06cf712fbfa1dd2e40d6a7ccc8345e2a5fb51805/src/tools.ts#L352-L381)
 
-设置服务兼容失败时记录告警并保留配置文件路径。
+实际工具查目标、按 profile 路由并绑定写入对象。
 
 <details>
-<summary>查看原文（27行）</summary>
+<summary>查看原文（30行）</summary>
 
 ```text
-  // 设置页接线（双代兼容，详见 core/settings-compat.ts）：
-  // - ≤0.1.5：settings.register('dshm', …) scope（get/update/watch）；
-  // - 0.1.7-rc.1 / rc.2：Config `.volatile()` 字段自动生成设置页（autoGenerate 默认开，无需 configure），
-  //   读 = loader 解析的 Config 引用，写 = settings.update(ns, patch)，通知 = loader/volatile-update；
-  // - 其他形态：降级 cordis 配置文件通路。任何失败只 warn，不拖垮 webServer / tools。
-  ctx.inject(['settings'], (c) => {
-    const settings = (
-      c as unknown as { settings?: unknown }
-    ).settings
-    try {
-      const outcome = wireRegistrySettings({
-        ctx,
-        settings,
-        schema: Config,
-        parsedConfig: config,
-        packageName: pkg.name,
-        logger: ctx.logger,
-        attachStore: (store: RegistrySettingsStore) => controller.attachStore(store),
-      })
-      if (outcome === 'legacy' || outcome === 'forms') {
-        ctx.logger?.debug?.('dsh-m: settings store attached (%s)', outcome)
+    async execute(args) {
+      const id = String(args.id || '').trim()
+      if (!id) throw new Error('缺少收录 id')
+      const version = typeof args.version === 'string' && args.version.trim() ? args.version.trim() : undefined
+      const force = args.force === true
+      // 0.9.0：desktop → 官方 pluginManager 委派（新包）；未知 profile → 结构化拒绝
+      const desktopInstallArm = async () => {
+        assertWriteAllowed(profile, 'install')
+        // 0.9.8：补传服务解析 deps（此前漏传 → desktop 安装恒 no-manager，实机 2026-10-01）
+        // issue #41：approvedBuilds 条件展开（空数组视为缺省，与 core :515 同构）——不传时 opts 形态零漂移
+        return cloneJson(await m.desktopInstall(id, cfg, { version, forceIncompatible: force, namespace: 'host', profile: profile.name, profileDir: profile.dir, channel: 'host-tool', ...(Array.isArray(args.approvedBuilds) && args.approvedBuilds.length > 0 ? { approvedBuilds: args.approvedBuilds.map(String) } : {}) }, { getService: getService as never, ensureService: ensureService as never }))
       }
-    } catch (err) {
-      ctx.logger?.warn?.('dsh-m: settings 集成失败，registry 地址走 cordis 配置文件')
-      ctx.logger?.warn?.(err)
-    }
-  })
+      if (profile.kind !== 'web') return desktopInstallArm()
+      // ADR-0034（issue #65）：web 执行能力门——spawn 残局委派 desktop ops / 结构化拒绝（进事务前）
+      const route = await routeGate({ getService: getService as never, ensureService: ensureService as never, op: 'install' })
+      if (route.route === 'refuse') throw route.error
+      if (route.route === 'delegate') return desktopInstallArm()
+      try {
+        // ADR-0030：web 分支补 profileDir/profileName（此前缺省落 webProfileDir()——issue #39 写路径错配）
+        // 安全修订 sfind-5dbc…：web 路径同样消费 approvedBuilds 回显（needsBuildApproval 未遂后的重试通道）
+        return cloneJson(await m.installFromRegistry(id, cfg, { version, forceIncompatible: force, namespace: 'host', channel: 'host-tool', ...(Array.isArray(args.approvedBuilds) && args.approvedBuilds.length > 0 ? { approvedBuilds: args.approvedBuilds.map(String) } : {}) }, { profileDir: profile.dir, profileName: profile.name }))
+      } catch (err) {
+        if (err instanceof InstallGuardError) {
+          // 结构化 error result（M2 Task 3 ㉑-㉜）：不渲染「已安装」，无 force 通道；restartSafe 随结果携带
+          return { ok: false, guard: true, message: err.message, ...err.toWire() }
+        }
+        throw err
+      }
+    },
+  }), () => sessionToolsEnabled(cfg))
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[src/core/market.ts:1-11](https://github.com/iasiv5/dsh-m/blob/6cb4d214dcecc4fffe6ebf6f9afa9cd6038e6d50/src/core/market.ts#L1-L11)
+#### 缺口
 
-市场读查询与 mutation 写路径拆分。
+- 不同主机上的切换与目录频率未实测
+  **影响**：未能得出所有 DSH 用户都有价值
+  **进一步探讨**：在目标 Web 与桌面分别核对目录和目标 profile
+
+<a id="research-q02"></a>
+
+<a id="detail-section-12"></a>
+
+### Q02 · 宿主信任路径及 Web 安装来源如何从请求传到事务？
+
+**研究主题**：功能与机制、依赖、兼容与流程、缺陷与关键质疑
+
+#### 完整回答
+
+HTTP 路由以 required 认证注册。可获得旧代际宿主 connection.requestRejection 时原样委派；该方法不存在时，新代际走框架传入的已准入 peer 对象，peer 缺失或委派异常拒绝。Web npm 安装先捕获旧状态和是否可回退，歧义或不可恢复直接拒绝。解析明确版本和 dist integrity，缺失拒绝变更。兼容性预检发现不匹配需显式确认，查询失败为未知仍可进入事务。目录看到条目不能替代来源核验；真实信任边界取决于宿主框架生成 peer 的方式。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[src/host.ts:157-177](https://github.com/iasiv5/dsh-m/blob/06cf712fbfa1dd2e40d6a7ccc8345e2a5fb51805/src/host.ts#L157-L177)
+
+认证路由的 peer 随请求传到 dispatcher。
 
 <details>
-<summary>查看原文（11行）</summary>
+<summary>查看原文（21行）</summary>
 
 ```text
-/**
- * 市场查询层（读侧）：registry × profile × 最新版本 → 市场列表（服务端分页）/ 已装列表。
- * 安装语义见 DESIGN.md §3（npm 精确锁定、GitHub 锁 SHA）。
- * Task 3：服务端 query/category/offset/limit 过滤；只对当前页查 latest（并发 ≤8、
- * TTL cache、共享全局 deadline）；unavailable 返回结构化空页；host/cli namespace 贯穿。
- * 2026-09-05 回滚缺陷加固：B1 成功路径保留 manifest 顶层未知键（如 pnpm.overrides）、
- * 失败路径字节级回滚后 frozen 自愈阶梯（overrides 对齐 → no-frozen 重建，B2）、
- * 新发布后 NO_MATCHING_VERSION 的退避重试 + packument 预热（B3）。
- * 2026-10-24（ADR-0024）：安装/卸载/升级/自升级写侧整段迁出 src/core/market-mutation.ts，
- * 本文件只留读侧查询与探测缓存；mutation 成功后的定向失效经本文件导出的
- * invalidateLatestForEntry（只失效不回写）。
+    serviceCtx = c // 0.9.8：webServer 注入回调的 hostCtx 是 pluginManager 的可见上下文（dsh-market 同款）
+    const rejectRequest = createDelegatedTrustCheck(ctx)
+    const handleApi = createApiDispatcher({
+      controller,
+      pkg,
+      profile,
+      deps: {
+        scheduleRestart: restart,
+        getService,
+        ensureService,
+        rejectRequest,
+      },
+    })
+    server.register({
+      kind: 'exact',
+      path: '/dshm',
+      auth: 'required',
+      handler: (req, res, peer) => {
+        void handleApi(req, res, peer)
+      },
+    })
 ```
 
 </details>
 
-**依据 5 · 源码核查**：[src/core/market-mutation.ts:596-652](https://github.com/iasiv5/dsh-m/blob/6cb4d214dcecc4fffe6ebf6f9afa9cd6038e6d50/src/core/market-mutation.ts#L596-L652)
+**依据 2 · 源码核查**：[src/core/host-api.ts:70-99](https://github.com/iasiv5/dsh-m/blob/06cf712fbfa1dd2e40d6a7ccc8345e2a5fb51805/src/core/host-api.ts#L70-L99)
 
-安装前状态、来源、完整性及 peer 门槛，并绑定目标 profile。
+现行和兼容宿主信任分支。
 
 <details>
-<summary>查看原文（57行）</summary>
+<summary>查看原文（30行）</summary>
+
+```text
+export function createDelegatedTrustCheck(ctx: {
+  get?: (name: string) => unknown
+  logger?: { warn?: (message: unknown, err?: unknown) => void }
+}): RequestTrustCheck {
+  let warned = false
+  const warnOnce = (err: unknown) => {
+    if (warned) return
+    warned = true
+    ctx.logger?.warn?.('dsh-m: 官方 connection.requestRejection 不可用，/dshm 全入口 fail-closed 403（ADR-0005）')
+    if (err) ctx.logger?.warn?.(err)
+  }
+  return (req, peer) => {
+    try {
+      const connection = ctx.get?.('connection') as
+        | { requestRejection?: (r: { headers: IncomingMessage['headers'] }) => 401 | 403 | undefined }
+        | undefined
+      const reject = connection?.requestRejection
+      if (typeof reject === 'function') {
+        return reject.call(connection, { headers: req.headers }) ?? undefined
+      }
+      // 准入 peer 必须是对象（框架只会交付对象形态的已准入 peer）；null/false/0/''/NaN 等假值一律 fail-closed（ADR-0005 0.12.28）
+      if (peer !== null && typeof peer === 'object') return undefined
+      warnOnce(undefined)
+      throw new TrustDelegationUnavailableError()
+    } catch (err) {
+      if (err instanceof TrustDelegationUnavailableError) throw err
+      warnOnce(err)
+      throw new TrustDelegationUnavailableError()
+    }
+  }
+```
+
+</details>
+
+**依据 3 · 源码核查**：[src/core/market-mutation.ts:597-640](https://github.com/iasiv5/dsh-m/blob/06cf712fbfa1dd2e40d6a7ccc8345e2a5fb51805/src/core/market-mutation.ts#L597-L640)
+
+原状态、来源与明确版本完整性检查及 peer 预检。
+
+<details>
+<summary>查看原文（44行）</summary>
 
 ```text
   if (entry.source === 'npm' && entry.npm) {
@@ -520,77 +439,118 @@ Host 通过受信任请求检查创建并注册 /dshm 路由。
       compat = null
     }
     if (compat !== null && opts.forceIncompatible !== true) throw new IncompatibleError(compat)
-    // 生产预热绑定：未注入时 B3 用 makeNpmWarmPackument（保留 timeout/signal、失败吞错）
-    const result = await runProfileTransaction(
-      { kind: 'install-npm', pkg, version, integrity: expectedIntegrity, signal: opts.signal },
-      {
-        ...deps?.transaction,
-        // ADR-0030 / 评审 F1：profileDir 必须与 profileName 一并并入——只并名字会让事务
-        // 快照/回滚落 webProfileDir() 而 dsh 子进程按 --profile 写目标目录（跨目录原子性破碎）。
-        profileDir,
-        profileName,
-        warmPackument: deps?.transaction?.warmPackument ?? makeNpmWarmPackument(timeoutMs),
-      },
-    )
-    if (!result.ok) throw new TransactionError(result)
 ```
 
 </details>
 
-**依据 6 · 源码核查**：[src/core/profile-transaction.ts:770-785](https://github.com/iasiv5/dsh-m/blob/6cb4d214dcecc4fffe6ebf6f9afa9cd6038e6d50/src/core/profile-transaction.ts#L770-L785)
+#### 缺口
 
-读锁文件核对实际 integrity，缺失或不一致回失败。
+- 不同宿主版本准入和缺服务拒绝未执行
+  **影响**：不能从同一配置宣称覆盖桌面和 Web
+  **进一步探讨**：分别在授权宿主检查接受、权限缺失和依赖不受支持的情况
+
+<a id="research-q03"></a>
+
+<a id="detail-section-13"></a>
+
+### Q03 · 脚本获批、安装终态和装后守卫怎样区分？
+
+**研究主题**：功能与机制、工程质量与复用、缺陷与关键质疑、依赖、兼容与流程
+
+#### 完整回答
+
+Web 安装事务接收本次明确版本、integrity 和批准名称；读取 pnpm 暂挂构建名单，只有待决与显式批准的交集写入许可，无交集返回待批准。写入许可和模型工具传参需要宿主层持续约束，确认文本本身不是授权证明。安装的 post-commit 守卫若不可定会保留已提交状态并给出提醒；确认违反时才进入补偿。内置事务先验证写后依赖和锁档，不能把安装成功、装后守卫通过和插件真实加载混为一个结果。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[src/tools.ts:352-379](https://github.com/iasiv5/dsh-m/blob/06cf712fbfa1dd2e40d6a7ccc8345e2a5fb51805/src/tools.ts#L352-L379)
+
+Agent 写入工具实际转发批准的名单。
 
 <details>
-<summary>查看原文（16行）</summary>
+<summary>查看原文（28行）</summary>
 
 ```text
-  let lockText: string
+    async execute(args) {
+      const id = String(args.id || '').trim()
+      if (!id) throw new Error('缺少收录 id')
+      const version = typeof args.version === 'string' && args.version.trim() ? args.version.trim() : undefined
+      const force = args.force === true
+      // 0.9.0：desktop → 官方 pluginManager 委派（新包）；未知 profile → 结构化拒绝
+      const desktopInstallArm = async () => {
+        assertWriteAllowed(profile, 'install')
+        // 0.9.8：补传服务解析 deps（此前漏传 → desktop 安装恒 no-manager，实机 2026-10-01）
+        // issue #41：approvedBuilds 条件展开（空数组视为缺省，与 core :515 同构）——不传时 opts 形态零漂移
+        return cloneJson(await m.desktopInstall(id, cfg, { version, forceIncompatible: force, namespace: 'host', profile: profile.name, profileDir: profile.dir, channel: 'host-tool', ...(Array.isArray(args.approvedBuilds) && args.approvedBuilds.length > 0 ? { approvedBuilds: args.approvedBuilds.map(String) } : {}) }, { getService: getService as never, ensureService: ensureService as never }))
+      }
+      if (profile.kind !== 'web') return desktopInstallArm()
+      // ADR-0034（issue #65）：web 执行能力门——spawn 残局委派 desktop ops / 结构化拒绝（进事务前）
+      const route = await routeGate({ getService: getService as never, ensureService: ensureService as never, op: 'install' })
+      if (route.route === 'refuse') throw route.error
+      if (route.route === 'delegate') return desktopInstallArm()
+      try {
+        // ADR-0030：web 分支补 profileDir/profileName（此前缺省落 webProfileDir()——issue #39 写路径错配）
+        // 安全修订 sfind-5dbc…：web 路径同样消费 approvedBuilds 回显（needsBuildApproval 未遂后的重试通道）
+        return cloneJson(await m.installFromRegistry(id, cfg, { version, forceIncompatible: force, namespace: 'host', channel: 'host-tool', ...(Array.isArray(args.approvedBuilds) && args.approvedBuilds.length > 0 ? { approvedBuilds: args.approvedBuilds.map(String) } : {}) }, { profileDir: profile.dir, profileName: profile.name }))
+      } catch (err) {
+        if (err instanceof InstallGuardError) {
+          // 结构化 error result（M2 Task 3 ㉑-㉜）：不渲染「已安装」，无 force 通道；restartSafe 随结果携带
+          return { ok: false, guard: true, message: err.message, ...err.toWire() }
+        }
+        throw err
+      }
+```
+
+</details>
+
+**依据 2 · 源码核查**：[src/core/dsh-cli.ts:495-515](https://github.com/iasiv5/dsh-m/blob/06cf712fbfa1dd2e40d6a7ccc8345e2a5fb51805/src/core/dsh-cli.ts#L495-L515)
+
+待决与批准取交集、持久写入；构建文件可能与外部操作并发。
+
+<details>
+<summary>查看原文（21行）</summary>
+
+```text
+ * 写入失败 throw（ladder 的 Y2 契约转换为 hard-fail 结果）。
+ * 已知风险（不加锁）：官方 approveBuilds 前提是 caller 持 manifest 锁；dsh-m 只有
+ * 进程内 FIFO，与官方 UI 并发安装时有低概率写竞态，相关整单失败走既有回滚语义。
+ */
+function writePreciseBuilds(profileDirectory: string, approvedBuilds?: readonly string[]): BuildApprovalDecision {
+  const file = join(profileDirectory, 'pnpm-workspace.yaml')
+  let yaml = ''
   try {
-    lockText = await readFile(join(d.profileDir, 'pnpm-lock.yaml'), 'utf8')
+    yaml = readFileSync(file, 'utf8')
   } catch {
-    throw new DomainFailure({ code: 'LOCKFILE_MISSING', note: '安装后未找到 pnpm-lock.yaml，无法核对 integrity' })
+    /* 文件缺失 → pending 名单为空 → 走请示 */
   }
-  let actual: string | null
-  try {
-    actual = readPnpmLockIntegrity(lockText, req.pkg, req.version)
-  } catch (err) {
-    throw new DomainFailure({ code: 'LOCK_INTEGRITY_MISMATCH', note: errText(err) })
+  const pending = readPendingBuilds(yaml)
+  const approved = Array.isArray(approvedBuilds) ? approvedBuilds.filter((n): n is string => typeof n === 'string') : []
+  const toWrite = pending.filter((name) => approved.includes(name))
+  if (toWrite.length > 0) {
+    mkdirSync(profileDirectory, { recursive: true })
+    writeFileSync(file, applyPreciseBuilds(yaml, toWrite))
+    return { approvals: toWrite, needsApproval: false, pendingBuilds: [] }
   }
-  try {
-    assertNpmIntegrity(req.integrity, actual, req.pkg, req.version)
-  } catch (err) {
-    throw new DomainFailure({ code: 'LOCK_INTEGRITY_MISMATCH', note: errText(err) })
+  return { approvals: [], needsApproval: true, pendingBuilds: pending }
 ```
 
 </details>
 
-**依据 7 · 源码核查**：[src/core/profile-transaction.ts:794-849](https://github.com/iasiv5/dsh-m/blob/6cb4d214dcecc4fffe6ebf6f9afa9cd6038e6d50/src/core/profile-transaction.ts#L794-L849)
+**依据 3 · 源码核查**：[src/core/profile-transaction.ts:842-875](https://github.com/iasiv5/dsh-m/blob/06cf712fbfa1dd2e40d6a7ccc8345e2a5fb51805/src/core/profile-transaction.ts#L842-L875)
 
-运行期取消、安装失败和校验错误均进入回滚。
+核查安装后状态、回滚及提交时点。
 
 <details>
-<summary>查看原文（56行）</summary>
+<summary>查看原文（34行）</summary>
 
 ```text
-async function installNpm(
-  req: Extract<TransactionRequest, { kind: 'install-npm' }>,
-  d: ResolvedDeps,
-  snapshots: ProfileFileSnapshot[],
-): Promise<TransactionResult> {
-  const heal: HealAction[] = []
-  const spec = `${req.pkg}@${req.version}`
   try {
     const addOut = await addWithLagRetry(req, spec, d, heal)
     if (req.signal?.aborted) {
       return await rollbackAndConverge(d, req.kind, abortedFailure('安装过程中已取消'), heal, snapshots, req.pkg)
     }
     if (addOut.class !== 'ok') {
-      const failure: TransactionFailure = req.signal?.aborted
-        ? { code: 'ABORTED', note: addOut.output }
-        : addOut.class === 'retryable-lag'
-          ? { code: 'ADD_RETRY_EXHAUSTED', note: addOut.output }
-          : { code: 'ADD_FAILED', note: addOut.output }
+      const failure = addFailureOf(addOut, { withRetryableLag: true, signal: req.signal })
       return await rollbackAndConverge(d, req.kind, failure, heal, snapshots, req.pkg)
     }
 
@@ -618,285 +578,88 @@ async function installNpm(
       spec,
       version: req.version,
       buildApprovals: addOut.buildApprovals ?? [],
-      fallbackAllBuilds: addOut.fallbackAllBuilds === true,
-      ...(await bundleIdentityWarning(d.profileDir, req.pkg)) ? { bundleWarning: 'no-patch-layer' as const } : {},
+```
+
+</details>
+
+**依据 4 · 源码核查**：[src/core/market-mutation.ts:660-697](https://github.com/iasiv5/dsh-m/blob/06cf712fbfa1dd2e40d6a7ccc8345e2a5fb51805/src/core/market-mutation.ts#L660-L697)
+
+装后守卫不可用或违规两条不同结果。
+
+<details>
+<summary>查看原文（38行）</summary>
+
+```text
+    // 装后守卫（session 区间内；fail-open 仅限结论不可定）
+    const guard = await verifyInstalledAdditions({
+      profileDir,
+      addedPkgs: [result.pkg ?? pkg],
+      ...(prior.kind === 'dependency' ? { priorPkgs: [pkg] } : {}),
     })
-  } catch (err) {
-    if (err instanceof DomainFailure) {
-      return await rollbackAndConverge(d, req.kind, err.failure, heal, snapshots, req.pkg)
+    if (guard.unavailable.length > 0) {
+      // 0.9.20 ①：事务已 committed（守卫不可定 fail-open 亦是成功态）→ 定向作废该条目 latest 缓存
+      invalidateLatestForEntry(opts.namespace, entry)
+      return {
+        id: entry.id,
+        pkg: result.pkg ?? pkg,
+        spec: result.spec ?? `${pkg}@${version}`,
+        version: result.version ?? version,
+        buildApprovals: result.buildApprovals ?? [],
+        fallbackAllBuilds: result.fallbackAllBuilds === true,
+        ...(result.bundleWarning ? { bundleWarning: result.bundleWarning } : {}),
+        compat: compat ?? null,
+        needsRestart: true,
+        output: result.output,
+        healActions: result.healActions,
+        guardWarning: `装后守卫不可用（${guard.unavailable.map((u) => u.reason).slice(0, 2).join('；')}），未执行三项检查——如异常请人工核查`,
+      }
     }
-    const failure: TransactionFailure = isAbortish(err, req.signal)
-      ? { code: 'ABORTED', note: errText(err) }
-      : { code: 'INTERNAL_ERROR', note: errText(err) }
-    return await rollbackAndConverge(d, req.kind, failure, heal, snapshots, req.pkg)
+    if (!guard.ok) {
+      await throwCompensated({
+        pkg: result.pkg ?? pkg,
+        guard,
+        deps: deps?.transaction,
+        evidence: {
+          source: 'npm',
+          // manifestSpec = 安装后 manifest deps 值（pnpm add 写入裸 version）；validate 对当前 manifest 实读比对
+          manifestSpec: result.version ?? version,
+          resolvedVersion: result.version ?? version,
+          integrity: expectedIntegrity ?? '',
+        },
+        prior,
+      })
 ```
 
 </details>
 
 #### 缺口
 
-- 没有在目标 DSH 版本中实际追踪 HTTP、工具与宿主服务调用。
-  **影响**：不能证明所声明的 profile 一致性及 fail-closed 行为在真实宿主实现。
-  **进一步探讨**：固定目标 DSH 版本，分别从 GUI、Agent 工具和 CLI 发起只读查询与受控写入，核对 profile、路由和错误结果。
-
-<a id="research-q03"></a>
-
-<a id="detail-section-13"></a>
-
-### Q03 · 采用 dsh-m 的兼容、信任和目录风险由哪些前提约束？
-
-**研究主题**：缺陷与关键质疑、依赖、兼容与流程
-
-#### 完整回答
-
-安装需要兼容的 DSH Web/API、Node ≥22.19、可用的清单来源和宿主 profile。作者特别指出社区收录不是安全审查，条目可缺少能力扫描数据；因此目录曝光不能等同安全背书。包清单锁定依赖范围并声明 peer 接口，README 列出过往宿主代际验证时间，但这些属于作者记录，不能代表所有当前部署。桌面应用的安装路径与 Web CLI 不同；用 web profile 命令不能证明 desktop 插件已加载。若清单不可用，部分搜索/registry 操作显式失败，已装清单仍可本地显示。
-
-#### 证据与依据
-
-**依据 1 · 作者声明**：[README.md:20-22](https://github.com/iasiv5/dsh-m/blob/6cb4d214dcecc4fffe6ebf6f9afa9cd6038e6d50/README.md#L20-L22)
-
-Node 版本、Web/Desktop 安装路径及卸载数据边界。
-
-```text
-无图形界面的 Web 宿主也可执行 `dsh plugin --profile web add dsh-m`（**桌面应用请勿使用**——该命令写死 `web` profile，装进去不会被加载；桌面插件请走上方官方插件管理页）。Node.js 需 ≥ 22.19.0；支持的 DSH 代际见[兼容表](#兼容与常见问题)。`npm install -g dsh-m` **仅安装独立 `dshm` CLI**，不会把市场插件注册到 DSH profile。
-
-> 官方插件管理界面的就地更新能力以宿主版本和界面提示为准；如果明确提示不支持，请按提示卸载旧版后重新安装。卸载不会自动清除插件数据。
-```
-
-**依据 2 · 作者声明**：[README.md:38-50](https://github.com/iasiv5/dsh-m/blob/6cb4d214dcecc4fffe6ebf6f9afa9cd6038e6d50/README.md#L38-L50)
-
-社区目录不等于安全审核，自定义清单具有整体替换及缓存边界。
-
-<details>
-<summary>查看原文（13行）</summary>
-
-```text
-> **社区收录不是安全审查。** 6,000+ 条目录来源广泛，安装前请核对作者、代码与所需能力；能力字段缺失表示「未扫描」，不表示「未发现风险」。
-
-## 已装插件与设置
-
-「**已装**」只反映当前宿主 profile 的实际插件：区分市场/非市场来源，显示运行相位与可用更新，并提供开关、升级、「全部更新」和确认后卸载——批量更新逐项串行执行、遇真实失败即停，dsh-m 自身固定最后升级。相关操作进度与结果会统一记录。开关可能即时生效或需要重启，应以操作结果为准。卸载只移除插件引用，不会默默删除用户数据，疑似残留路径会单独报告。
-
-![已装页：版本、来源、运行状态与开关；截图已隐藏本机 profile 路径](https://raw.githubusercontent.com/iasiv5/dsh-m/main/docs/images/installed.webp)
-
-「**设置**」可查看社区目录的版本、获取线路和缓存状态，开关或锁定社区目录版本；也可下载默认精选清单、填入自定义地址并**校验后整体替换精选区**（社区区不变）。校验失败不改当前生效配置；恢复默认或成功应用均无需重启。
-
-![设置页：社区目录状态与精选清单配置](https://raw.githubusercontent.com/iasiv5/dsh-m/main/docs/images/settings.webp)
-
-自定义地址支持 HTTPS、本机绝对路径或 `file://`（HTTP 仅限 loopback 调试），清单大小 ≤ 2 MiB、条目 ≤ 1,000。自定义源是独立快照，**不会自动同步默认精选**；源失效时保留该源最近的成功缓存，不会暗中切回默认。添加精选条目或了解完整校验规则，请看 [清单文案指南](https://github.com/iasiv5/dsh-m/blob/main/docs/registry-copy-guide.md)与[设计文档](https://github.com/iasiv5/dsh-m/blob/main/docs/DESIGN.md)。
-```
-
-</details>
-
-**依据 3 · 作者声明**：[README.md:109-124](https://github.com/iasiv5/dsh-m/blob/6cb4d214dcecc4fffe6ebf6f9afa9cd6038e6d50/README.md#L109-L124)
-
-兼容表注明不同 DSH 代际的验证时间与范围。
-
-<details>
-<summary>查看原文（16行）</summary>
-
-```text
-## 兼容与常见问题
-
-| DSH Web 代际 | 设置通路 | 核验情况 |
-|---|---|---|
-| `0.1.2-rc.1` | cordis 配置降级 | 契约核对 |
-| `0.1.5-rc.1 / rc.2` | `register()` scope | 已核对；rc.1 另有页面实测 |
-| `0.1.7-rc.1 / rc.2` | `.volatile()` + `settings.update` | 已核对 |
-| `0.2.0-rc.1 / rc.2` | 同 0.1.7 通路 | rc.2 与重启链路实测 |
-| `0.2.1-rc.2` | 同 0.2.0 通路 | 装机/升级与 D3 自升级 dogfood 实测（0.10.x 线） |
-| `0.2.1-rc.3` | 同 0.2.0 通路 | 最后完整实测于 dsh-m 0.10.11（link 装机：测试 1719/1719 零失败 + 七项兼容清单）；后续版本未复测 |
-| `0.2.1-rc.4` | 同 0.2.0 通路 | 0.11.x 线 dogfood 宿主（本机 web 档 dsh-m 0.11.0 常驻运行）；0.11.1 发版（全量测试 1841/1841 + 发版门禁全绿）；官方契约核对取自 rc.3/rc.4 双版（ADR-0027） |
-| `0.2.1-rc.5` | 同 0.2.0 通路 | 契约面等价重发布（宿主 web-app patch 相对 rc.4 零 diff）；rc.4 的核验结论按等价口径承接；0.11.x 线 dogfood 宿主已随宿主升级运行于 rc.5 |
-| `0.2.2-rc.1` | 同 0.2.0 通路 | 新 minor 线首轮（宿主 web-app patch 含 UI bundle 行增删，非等价重发布）；0.12.x 线 dogfood 宿主已随宿主升级运行于 rc.1（2026-11-04 实机验收：市场面板、设置通路与全量客户端产物下发均正常） |
-| `0.2.2-rc.2 / rc.3` | 同 0.2.0 通路 | 0.12.x 线 dogfood 宿主已随宿主升级常驻运行于 rc.3（dsh-m 0.12.17 实机常驻；2026-11-14 发版轮实机核验 + 全量门禁全绿） |
-
-> 表中各代核验对应其时点的 dsh-m 版本：0.10.x 线的完整实测仅覆盖 DSH 0.2.1-rc.2 / rc.3，0.11.x 线覆盖 0.2.1-rc.4（rc.5 为契约面等价重发布，核验结论按等价口径外推），0.12.x 线覆盖 0.2.2-rc.1（2026-11-04 起）与 rc.2/rc.3（随宿主升级，2026-11-14 实机核验）；更老代际未经当前版本复测，不代表当前 dsh-m 可在其上运行。
-```
-
-</details>
-
-**依据 4 · 源码核查**：[package.json:37-39](https://github.com/iasiv5/dsh-m/blob/6cb4d214dcecc4fffe6ebf6f9afa9cd6038e6d50/package.json#L37-L39)
-
-包要求 Node 22.19.0 以上。
-
-```text
-  "engines": {
-    "node": ">=22.19.0"
-  },
-```
-
-**依据 5 · 源码核查**：[package.json:72-77](https://github.com/iasiv5/dsh-m/blob/6cb4d214dcecc4fffe6ebf6f9afa9cd6038e6d50/package.json#L72-L77)
-
-声明 DSH peer 依赖范围。
-
-```text
-  "peerDependencies": {
-    "@deepseek-ai/cordis": "*",
-    "@deepseek-ai/dsh-tools": "^0.1.7-rc.2 || ^0.2.0-rc.1 || >=0.2.0",
-    "@deepseek-ai/schemastery": "*",
-    "react": "^18.2.0 || ^19.0.0"
-  },
-```
-
-#### 缺口
-
-- 本轮未对任意目录条目做审计，也未现场验证所有 DSH 兼容代际。
-  **影响**：对特定插件的权限、安全性和目标宿主支持仍未知。
-  **进一步探讨**：只在隔离 profile 安装已审阅的单一插件，验证 peer 兼容、来源完整性及卸载后的数据保留。
+- 实际宿主对 Agent 传参的审批及独立进程并发仍需核对
+  **影响**：不能用构建许可交集代替实际授权机制或主机验收
+  **进一步探讨**：在临时 profile 审查审批界面和批准列表并核对最终写入
 
 <a id="research-q04"></a>
 
 <a id="detail-section-14"></a>
 
-### Q04 · 它如何处理操作失败和运维成本，哪些收益仍无证据？
+### Q04 · 事务失败后能恢复什么，何时还要人工修复？
 
-**研究主题**：效果与总成本、工程质量与复用
+**研究主题**：工程质量与复用、效果与总成本、缺陷与关键质疑
 
 #### 完整回答
 
-安装已开始后，取消、子进程失败或锁文件不匹配都会进入回滚。实现先按快照还原三个 profile 文件并重新读取比较，再运行 frozen 收敛确认依赖可用；两步均通过才返回 rolled-back。收敛失败时只对原来不存在的目标尝试补移除，并需要再次核对；恢复和收敛仍失败则返回 manual-repair。它没有给出安装脚本曾写到其他路径的撤销保证。首次需要已验证清单、包身份和可恢复的 profile，持续要核对版本、来源和 peer。失败要检查实际 profile 与宿主加载状态并准备人工修复，资源与节时均未量化。
+npm 安装在提交前被取消、命令失败或验证异常时进入回滚。先还原三份快照并重读比对，再 frozen 校验依赖；两步通过才标回滚收敛。只在原来不存在的目标上可尝试补移除，仍要确认已移除并重新收敛；无法完成返回人工修复。该范围不能恢复脚本写到外部的文件或联网副作用，市场自己的进程内调度也不能独占官方界面等其他写入者。首次接好兼容宿主和可信目录、常态复核来源和版本、失败核对状态以及恢复都需人工时间，费用未知。
 
 #### 证据与依据
 
-**依据 1 · 作者声明**：[README.md:26-28](https://github.com/iasiv5/dsh-m/blob/6cb4d214dcecc4fffe6ebf6f9afa9cd6038e6d50/README.md#L26-L28)
+**依据 1 · 源码核查**：[src/core/profile-transaction.ts:545-574](https://github.com/iasiv5/dsh-m/blob/06cf712fbfa1dd2e40d6a7ccc8345e2a5fb51805/src/core/profile-transaction.ts#L545-L574)
 
-安装来源锁定版本或 commit，并在 peer 不兼容时提示。
-
-```text
-- **社区 + 精选**：社区目录默认开启，收录 6,000+ 个条目（随上游目录持续增长，实际以面板计数为准）；精选清单按「装机必备 / 崔添翼精选 / 宝玉专区 / 歸藏专区 / iasi自研 / 腾讯轻量云专区 / 观察区」七桶策展。重名条目以精选为准：跨区搜索只呈现精选版本，社区浏览则会保留这类条目并以「精选」徽章标注。
-- **分区浏览、全局搜索**：分类、排序（社区区可按下载量 / Stars / 收录日期）和分页在各区独立保留；输入中文或英文关键词时，同时搜索社区与精选，并分别展示命中数。收藏保存在浏览器本地（localStorage），不进 profile、不上服务端。
-- **安装前先看详情**：卡片显示来源、安装状态与版本，图标优先取目录或包内声明、缺失时回退 GitHub 头像或首字母占位；详情展示说明、兼容信息和可用的安装入口。「作者自用」「版本无关」等徽章是受众与适配提示，不代表安全或质量背书。npm 包锁定**精确版本并校验 integrity**，GitHub 来源锁定 **commit SHA**；peer 不兼容时先提示风险，未经确认不强行安装。
-```
-
-**依据 2 · 作者声明**：[README.md:40-46](https://github.com/iasiv5/dsh-m/blob/6cb4d214dcecc4fffe6ebf6f9afa9cd6038e6d50/README.md#L40-L46)
-
-批量更新串行、失败停止及配置维护功能。
-
-```text
-## 已装插件与设置
-
-「**已装**」只反映当前宿主 profile 的实际插件：区分市场/非市场来源，显示运行相位与可用更新，并提供开关、升级、「全部更新」和确认后卸载——批量更新逐项串行执行、遇真实失败即停，dsh-m 自身固定最后升级。相关操作进度与结果会统一记录。开关可能即时生效或需要重启，应以操作结果为准。卸载只移除插件引用，不会默默删除用户数据，疑似残留路径会单独报告。
-
-![已装页：版本、来源、运行状态与开关；截图已隐藏本机 profile 路径](https://raw.githubusercontent.com/iasiv5/dsh-m/main/docs/images/installed.webp)
-
-「**设置**」可查看社区目录的版本、获取线路和缓存状态，开关或锁定社区目录版本；也可下载默认精选清单、填入自定义地址并**校验后整体替换精选区**（社区区不变）。校验失败不改当前生效配置；恢复默认或成功应用均无需重启。
-```
-
-**依据 3 · 源码核查**：[src/core/profile-transaction.ts:1-35](https://github.com/iasiv5/dsh-m/blob/6cb4d214dcecc4fffe6ebf6f9afa9cd6038e6d50/src/core/profile-transaction.ts#L1-L35)
-
-存在针对 profile 的事务性写入实现。
+快照重读/frozen 有独立判据。
 
 <details>
-<summary>查看原文（35行）</summary>
+<summary>查看原文（30行）</summary>
 
 ```text
-/**
- * Profile 变更事务（Profile Transaction）——深模块。
- * 设计语义见 docs/DESIGN.md §3.1；执行计划（含四轮评审处置）见
- * docs/plans/2026-09-07-profile-transaction-implementation-plan.md。
- *
- * 模块契约（「类型之外的契约」）：
- * 1. 前置：request 必须已解析到底（版本/SHA/integrity 均已定）；模块内除 `warmPackument` 外零网络。
- * 2. throw 政策与未预期异常（phase-aware）：预期的领域失败一律返回 TransactionResult；仅畸形
- *    request 抛 TypeError（isSafePkgName/isSafePluginTarget 不通过、github repo 非 owner/repo 形状、
- *    SHA 非 40 位十六进制、integrity 空白）——校验先于 runner factory 调用与任何读写，零写入。
- *    未预期异常由顶层 catch 按阶段分流：快照完成前且无写入 → rejected + INTERNAL_ERROR；
- *    快照后或 mutation 已开始 → failure code 保留 INTERNAL_ERROR，照常执行不可取消的统一
- *    回滚/收敛/live 补偿——回滚成功 → rolled-back；失败 → manual-repair。
- * 3. 四态语义与证据来源：`snapshotRestoreVerified` = 还原后重读比对的历史事实（committed 恒
- *    false，未发生还原）；`profileConverged` = committed 门专属 verify 成功 / rolled-back 收敛
- *    阶梯通过；rejected、manual-repair 恒 false。不声称 node_modules 字节级回滚。
- * 4. signal 语义：`req.signal` 贯通 PnpmRunner 四操作、warmPackument 与 B3 退避 sleep
- *    （abort 即醒）；排队期或 mutate 前 abort → rejected + ABORTED；mutate 已开始后 abort →
- *    中止在途调用并执行不可取消的回滚（failure code 保留 ABORTED，终态 rolled-back 或
- *    manual-repair）；回滚/收敛阶段不传外部 signal（不变量优先于取消）。
- * 5. 串行：模块级 FIFO promise 链，进程内互斥；不得在 runner 回调里再调
- *    runProfileTransaction；跨进程并发不在覆盖范围。
- * 6. uninstall 定序固定：validate（严格读取）→ 快照 → live-disable → 摘补丁 → remove →
- *    verify gone；失败回滚时 live 尽力反向。
- * 7. 事务内 verify 相 profile 读取用严格读取器（模块私有）：manifest 读异常 →
- *    PROFILE_MANIFEST_UNREADABLE、JSON 非法 → PROFILE_MANIFEST_INVALID、插件元数据不可读 →
- *    PLUGIN_METADATA_UNREADABLE；宽容读取只属列表页。B1/B2 自愈阶梯内部的 best-effort
- *    读取保持宽容（阶梯失败本身会进失败路径）。
- * 8. github 校验：存在键 k 使 depsNow[k] === spec 且 snapshotDeps[k] !== spec（相对前态
- *    变化，防旧依赖误命中）；无 → GITHUB_SPEC_MISMATCH。
- * 9. 拒绝的假想 seam：FsPort、时钟 port、锁 port、每 doorway 一模块、版本解析 port。
- *    npm-integrity.ts 的可注入 fs 操作是内部 seam（仅供其自测）。
- */
-import { Buffer } from 'node:buffer'
-import { readFile, stat } from 'node:fs/promises'
-```
-
-</details>
-
-**依据 4 · 源码核查**：[src/core/doctor.ts:1-35](https://github.com/iasiv5/dsh-m/blob/6cb4d214dcecc4fffe6ebf6f9afa9cd6038e6d50/src/core/doctor.ts#L1-L35)
-
-存在只读诊断实现。
-
-<details>
-<summary>查看原文（35行）</summary>
-
-```text
-/**
- * 体检（Doctor，ADR-0010）：对单个 profile 的只读健康检查。
- *
- * 纪律（照 dsh-market check.ts 学习所得，详见对比报告 §4）：
- * - 纯文件系统分析：无进程派生、无网络请求、无文件写入/删除——任意时刻可安全调用。
- *   版本解析只用 readLauncherPackageVersion 纯 FS 通路；resolveDshVersion 的
- *   spawn `dsh --version` 回退为 doctor 禁区（CLI 下解析为 null 即降级，绝不 spawn）。
- * - 三级严重度：error（断链或必然阻断启动）/ warning（确认异常但不阻止启动）/
- *   结构化清单（只列不警，零告警渲染）；unknown≠broken——看不见的对象显式标
- *   unknown 并沉默，不推断为损坏。
- * - 每条 error/warning 必须含三要素：发生了什么（title）/ 为什么（detail）/ 现在怎么办（hint）。
- * - 密钥红线：绝不读取或转储 cordis.patch.yml 等含密钥配置文件内容；报告只含
- *   包名、路径、版本号等结构化事实（链接目标目录 package.json 的 version 字段
- *   属包元数据，不在禁令内）。
- * - 修复责任外移：doctor 永不写不删，修复建议以文字形态给出（ADR-0010 决定 5）。
- */
-import { readdir, readFile, lstat, stat, readlink } from 'node:fs/promises'
-import { basename, dirname, join, resolve } from 'node:path'
-import { parseDocument } from 'yaml'
-import { satisfies, validRange } from 'semver'
-import { dshHome } from './env.js'
-import { readProfileDeps, resolvePluginDir, readPkgJson } from './installed.js'
-
-// ---------- 报告类型（Task 1 契约；schema 版本化，后续检查项扩展 finding 枚举不破坏消费方） ----------
-
-export type Severity = 'error' | 'warning'
-
-export interface DoctorFinding {
-  check: 'farm-liveness' | 'residue' | 'account-reality' | 'meta' | 'install-restorability'
-  severity: Severity
-  /** 发生了什么（含包名/路径等结构化事实） */
-  title: string
-  /** 为什么这是问题 */
-  detail: string
-  /** 现在怎么办（只给建议，doctor 不代执行） */
-```
-
-</details>
-
-**依据 5 · 源码核查**：[src/core/profile-transaction.ts:524-585](https://github.com/iasiv5/dsh-m/blob/6cb4d214dcecc4fffe6ebf6f9afa9cd6038e6d50/src/core/profile-transaction.ts#L524-L585)
-
-回滚先恢复并校验字节，之后 frozen；补移除只对原来不存在的依赖再验证。
-
-<details>
-<summary>查看原文（62行）</summary>
-
-```text
-async function rollbackAndConverge(
-  d: ResolvedDeps,
-  kind: TransactionRequest['kind'],
-  failure: TransactionFailure,
-  heal: HealAction[],
-  snapshots: ProfileFileSnapshot[],
-  fallbackRemovePkg?: string,
-): Promise<FailedTransactionResult> {
-  const healSuffixNote = (detail: string): TransactionFailure => ({
-    code: failure.code,
-    note: `${failure.note}；依赖回滚也失败（${detail}）`,
-  })
   // 阶段一：字节还原 + 重读比对验证
   let restoreVerified = false
   let restoreErr: unknown = null
@@ -927,6 +690,18 @@ async function rollbackAndConverge(
       return rolledBack(kind, failure, heal, conv.output)
     }
     // 收敛失败 → originallyAbsent 补移除兜底（移除成功 ≠ 收敛已证，需复验）
+```
+
+</details>
+
+**依据 2 · 源码核查**：[src/core/profile-transaction.ts:575-593](https://github.com/iasiv5/dsh-m/blob/06cf712fbfa1dd2e40d6a7ccc8345e2a5fb51805/src/core/profile-transaction.ts#L575-L593)
+
+补移除只针对原本不存在的对象且需再验证。
+
+<details>
+<summary>查看原文（19行）</summary>
+
+```text
     if (fallbackRemovePkg !== undefined && originallyAbsent(fallbackRemovePkg, snapshots)) {
       let rm: RunnerOutcome
       try {
@@ -946,109 +721,210 @@ async function rollbackAndConverge(
         }
         const reconverge = await frozenConvergeLadder(d, heal)
         if (reconverge.class === 'ok') {
-          heal.push({ code: 'ROLLBACK_CONVERGED_FROZEN', note: '补移除后 frozen 校验一致' })
 ```
 
 </details>
 
+**依据 3 · 源码核查**：[src/core/profile-transaction.ts:842-870](https://github.com/iasiv5/dsh-m/blob/06cf712fbfa1dd2e40d6a7ccc8345e2a5fb51805/src/core/profile-transaction.ts#L842-L870)
+
+取消和安装失败的实际回滚调用。
+
+<details>
+<summary>查看原文（29行）</summary>
+
+```text
+  try {
+    const addOut = await addWithLagRetry(req, spec, d, heal)
+    if (req.signal?.aborted) {
+      return await rollbackAndConverge(d, req.kind, abortedFailure('安装过程中已取消'), heal, snapshots, req.pkg)
+    }
+    if (addOut.class !== 'ok') {
+      const failure = addFailureOf(addOut, { withRetryableLag: true, signal: req.signal })
+      return await rollbackAndConverge(d, req.kind, failure, heal, snapshots, req.pkg)
+    }
+
+    // verify 相（严格读取；首次）
+    await verifyNpmCommitState(req, d, heal, true)
+
+    // B1（成功路径）：安装链丢 manifest 顶层键 → 快照找回 + frozen 复验（复验失败 fail-closed 进回滚）
+    const restoredKeys = await restoreManifestKeys(d.profileDir, snapshots[0])
+    if (restoredKeys) {
+      heal.push({ code: 'B1_MANIFEST_KEYS_RESTORED', note: `安装链丢失了 manifest 顶层键（${restoredKeys.join(', ')}），已从安装前快照找回` })
+      const conv = await frozenConvergeLadder(d, heal)
+      if (conv.class !== 'ok') {
+        heal.push({ code: 'B1_FROZEN_REVERIFY_FAILED', note: `frozen 复验未通过：${conv.output}` })
+        throw new DomainFailure({ code: 'POST_MUTATION_CONVERGENCE_FAILED', note: `B1 找回 manifest 键后 frozen 复验失败：${conv.output}` })
+      }
+      // R3：B1/B2 可能受控改写了 manifest/lockfile——提交前对最终状态重新执行完整验证
+      await verifyNpmCommitState(req, d, heal, false)
+    }
+
+    if (req.signal?.aborted) {
+      return await rollbackAndConverge(d, req.kind, abortedFailure('提交前已取消'), heal, snapshots, req.pkg)
+    }
+```
+
+</details>
+
+**依据 4 · 源码核查**：[src/core/dsh-cli.ts:495-498](https://github.com/iasiv5/dsh-m/blob/06cf712fbfa1dd2e40d6a7ccc8345e2a5fb51805/src/core/dsh-cli.ts#L495-L498)
+
+作者注明许可写入和其他客户端之间的竞态边界。
+
+```text
+ * 写入失败 throw（ladder 的 Y2 契约转换为 hard-fail 结果）。
+ * 已知风险（不加锁）：官方 approveBuilds 前提是 caller 持 manifest 锁；dsh-m 只有
+ * 进程内 FIFO，与官方 UI 并发安装时有低概率写竞态，相关整单失败走既有回滚语义。
+ */
+```
+
 #### 缺口
 
-- 没有安装/升级失败注入、操作耗时和真实维护工时数据。
-  **影响**：不能量化其相对手工 CLI 的总成本或恢复成功率。
-  **进一步探讨**：在临时 profile 对比人工 CLI 与 dsh-m 操作，覆盖 peer 拒绝、网络中断及写入失败并记录耗时和文件差异。
-- 安装脚本与 hook 的外部副作用没有运行记录
-  **影响**：不能以三文件和依赖收敛回执推断全盘恢复
-  **进一步探讨**：仅用可丢弃 profile 与可信样例注入安装失败，另核对 profile 外写入
+- 跨进程写入及真实脚本副作用未测
+  **影响**：无法把 rolled-back 视为全系统恢复
+  **进一步探讨**：用无副作用的测试包在单独 profile 核对取消、文件及实际加载
 
 <a id="research-q05"></a>
 
 <a id="detail-section-15"></a>
 
-### Q05 · 什么最小验证能决定是否采用市场插件？
+### Q05 · 什么试用能决定是否引入市场？
 
-**研究主题**：新假设与验证、采用判断
+**研究主题**：采用判断、效果与总成本、新假设与验证
 
 #### 完整回答
 
-可检验假设：当团队在 DSH profile 中管理多个来源各异的插件时，先呈现版本/来源/peer 风险，再以事务方式执行操作，可能减少错误安装与人工恢复。推导依据是其读写分层、来源锁定提示和 profile 事务设计；当前没有用户结果，假设不能当作已兑现贡献。建议只在临时 Web profile 对一项可信插件试用，核验来源和 peer 后安装，再升级或卸载并确认默认配置无意外变更；任一步目录、权限或恢复结果异常即停止推广。
+有多个来源且常需要复查变更的人，可在临时 Web profile 操作一个已核实包，对照直用 DSH CLI 并记录来源确认、批准名单、待重启提示与重启后版本。遇到目录身份不明、守卫不可用或无法解释的许可写入时，不扩大使用。假设在动作前展示已锁版本和待决许可、在动作后单列写入、守卫及实际加载，可减少把单一成功徽标当验收的错误。若对照中误判未减少且耗时增加，应维持原流程。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/core/market.ts:1-5](https://github.com/iasiv5/dsh-m/blob/6cb4d214dcecc4fffe6ebf6f9afa9cd6038e6d50/src/core/market.ts#L1-L5)
+**依据 1 · 源码核查**：[src/core/market-mutation.ts:616-658](https://github.com/iasiv5/dsh-m/blob/06cf712fbfa1dd2e40d6a7ccc8345e2a5fb51805/src/core/market-mutation.ts#L616-L658)
 
-查询层声明服务端分页、当前页最新版本查询及结构化不可用结果。
-
-```text
-/**
- * 市场查询层（读侧）：registry × profile × 最新版本 → 市场列表（服务端分页）/ 已装列表。
- * 安装语义见 DESIGN.md §3（npm 精确锁定、GitHub 锁 SHA）。
- * Task 3：服务端 query/category/offset/limit 过滤；只对当前页查 latest（并发 ≤8、
- * TTL cache、共享全局 deadline）；unavailable 返回结构化空页；host/cli namespace 贯穿。
-```
-
-**依据 2 · 源码核查**：[src/core/profile-transaction.ts:1-35](https://github.com/iasiv5/dsh-m/blob/6cb4d214dcecc4fffe6ebf6f9afa9cd6038e6d50/src/core/profile-transaction.ts#L1-L35)
-
-事务模块是减少部分写入风险的机制依据。
+锁定版本、提交及待构建确认的可观测步骤。
 
 <details>
-<summary>查看原文（35行）</summary>
+<summary>查看原文（43行）</summary>
 
 ```text
-/**
- * Profile 变更事务（Profile Transaction）——深模块。
- * 设计语义见 docs/DESIGN.md §3.1；执行计划（含四轮评审处置）见
- * docs/plans/2026-09-07-profile-transaction-implementation-plan.md。
- *
- * 模块契约（「类型之外的契约」）：
- * 1. 前置：request 必须已解析到底（版本/SHA/integrity 均已定）；模块内除 `warmPackument` 外零网络。
- * 2. throw 政策与未预期异常（phase-aware）：预期的领域失败一律返回 TransactionResult；仅畸形
- *    request 抛 TypeError（isSafePkgName/isSafePluginTarget 不通过、github repo 非 owner/repo 形状、
- *    SHA 非 40 位十六进制、integrity 空白）——校验先于 runner factory 调用与任何读写，零写入。
- *    未预期异常由顶层 catch 按阶段分流：快照完成前且无写入 → rejected + INTERNAL_ERROR；
- *    快照后或 mutation 已开始 → failure code 保留 INTERNAL_ERROR，照常执行不可取消的统一
- *    回滚/收敛/live 补偿——回滚成功 → rolled-back；失败 → manual-repair。
- * 3. 四态语义与证据来源：`snapshotRestoreVerified` = 还原后重读比对的历史事实（committed 恒
- *    false，未发生还原）；`profileConverged` = committed 门专属 verify 成功 / rolled-back 收敛
- *    阶梯通过；rejected、manual-repair 恒 false。不声称 node_modules 字节级回滚。
- * 4. signal 语义：`req.signal` 贯通 PnpmRunner 四操作、warmPackument 与 B3 退避 sleep
- *    （abort 即醒）；排队期或 mutate 前 abort → rejected + ABORTED；mutate 已开始后 abort →
- *    中止在途调用并执行不可取消的回滚（failure code 保留 ABORTED，终态 rolled-back 或
- *    manual-repair）；回滚/收敛阶段不传外部 signal（不变量优先于取消）。
- * 5. 串行：模块级 FIFO promise 链，进程内互斥；不得在 runner 回调里再调
- *    runProfileTransaction；跨进程并发不在覆盖范围。
- * 6. uninstall 定序固定：validate（严格读取）→ 快照 → live-disable → 摘补丁 → remove →
- *    verify gone；失败回滚时 live 尽力反向。
- * 7. 事务内 verify 相 profile 读取用严格读取器（模块私有）：manifest 读异常 →
- *    PROFILE_MANIFEST_UNREADABLE、JSON 非法 → PROFILE_MANIFEST_INVALID、插件元数据不可读 →
- *    PLUGIN_METADATA_UNREADABLE；宽容读取只属列表页。B1/B2 自愈阶梯内部的 best-effort
- *    读取保持宽容（阶梯失败本身会进失败路径）。
- * 8. github 校验：存在键 k 使 depsNow[k] === spec 且 snapshotDeps[k] !== spec（相对前态
- *    变化，防旧依赖误命中）；无 → GITHUB_SPEC_MISMATCH。
- * 9. 拒绝的假想 seam：FsPort、时钟 port、锁 port、每 doorway 一模块、版本解析 port。
- *    npm-integrity.ts 的可注入 fs 操作是内部 seam（仅供其自测）。
- */
-import { Buffer } from 'node:buffer'
-import { readFile, stat } from 'node:fs/promises'
+    // npm：无论 latest 还是用户指定 exact，都先读取该精确版本的 dist metadata（事务外解析）
+    let version: string
+    let expectedIntegrity: string | undefined
+    if (opts.version) {
+      const meta = await d.npmVersion(pkg, opts.version, timeoutMs, opts.signal)
+      version = meta.version
+      expectedIntegrity = meta.integrity
+    } else {
+      const latest = await d.npmLatest(pkg, timeoutMs, opts.signal)
+      version = latest.version
+      expectedIntegrity = latest.integrity
+    }
+    if (!expectedIntegrity) throw new Error(`npm metadata 缺少 dist integrity：${pkg}@${version}，拒绝安装`)
+    // peer 兼容预检（Task 11，事务外 metadata 阶段；force = 用户已确认风险）。
+    // 预检自身的元数据读取失败（网络错/404）不拦安装——视为未检，安装事务自有失败语义。
+    let compat: CompatIssue | null = null
+    try {
+      compat = await (deps?.precheck ?? precheckNpmCompat)(pkg, version, {
+        timeoutMs,
+        signal: opts.signal,
+      })
+    } catch {
+      compat = null
+    }
+    if (compat !== null && opts.forceIncompatible !== true) throw new IncompatibleError(compat)
+    // 生产预热绑定：未注入时 B3 用 makeNpmWarmPackument（保留 timeout/signal、失败吞错）
+    const result = await runProfileTransaction(
+      { kind: 'install-npm', pkg, version, integrity: expectedIntegrity, signal: opts.signal },
+      {
+        ...deps?.transaction,
+        // ADR-0030 / 评审 F1：profileDir 必须与 profileName 一并并入——只并名字会让事务
+        // 快照/回滚落 webProfileDir() 而 dsh 子进程按 --profile 写目标目录（跨目录原子性破碎）。
+        profileDir,
+        profileName,
+        warmPackument: deps?.transaction?.warmPackument ?? makeNpmWarmPackument(timeoutMs),
+        // 安全修订 sfind-5dbc…：已获用户确认的构建包名回显（ladder 只对回显项写 allowBuilds）
+        ...(opts.approvedBuilds !== undefined ? { approvedBuilds: opts.approvedBuilds } : {}),
+      },
+    )
+    if (!result.ok) {
+      const pending = buildApprovalPendingOf(result, entry.id, pkg, `${pkg}@${version}`)
+      if (pending !== null) return pending
+      throw new TransactionError(result)
 ```
 
 </details>
 
-**依据 3 · 作者声明**：[README.md:38-42](https://github.com/iasiv5/dsh-m/blob/6cb4d214dcecc4fffe6ebf6f9afa9cd6038e6d50/README.md#L38-L42)
+**依据 2 · 源码核查**：[src/core/market-mutation.ts:666-682](https://github.com/iasiv5/dsh-m/blob/06cf712fbfa1dd2e40d6a7ccc8345e2a5fb51805/src/core/market-mutation.ts#L666-L682)
 
-作者要求将社区收录与安全审查区分，并说明卸载语义。
+成功态仍可带守卫不可用提醒。
+
+<details>
+<summary>查看原文（17行）</summary>
 
 ```text
-> **社区收录不是安全审查。** 6,000+ 条目录来源广泛，安装前请核对作者、代码与所需能力；能力字段缺失表示「未扫描」，不表示「未发现风险」。
-
-## 已装插件与设置
-
-「**已装**」只反映当前宿主 profile 的实际插件：区分市场/非市场来源，显示运行相位与可用更新，并提供开关、升级、「全部更新」和确认后卸载——批量更新逐项串行执行、遇真实失败即停，dsh-m 自身固定最后升级。相关操作进度与结果会统一记录。开关可能即时生效或需要重启，应以操作结果为准。卸载只移除插件引用，不会默默删除用户数据，疑似残留路径会单独报告。
+    if (guard.unavailable.length > 0) {
+      // 0.9.20 ①：事务已 committed（守卫不可定 fail-open 亦是成功态）→ 定向作废该条目 latest 缓存
+      invalidateLatestForEntry(opts.namespace, entry)
+      return {
+        id: entry.id,
+        pkg: result.pkg ?? pkg,
+        spec: result.spec ?? `${pkg}@${version}`,
+        version: result.version ?? version,
+        buildApprovals: result.buildApprovals ?? [],
+        fallbackAllBuilds: result.fallbackAllBuilds === true,
+        ...(result.bundleWarning ? { bundleWarning: result.bundleWarning } : {}),
+        compat: compat ?? null,
+        needsRestart: true,
+        output: result.output,
+        healActions: result.healActions,
+        guardWarning: `装后守卫不可用（${guard.unavailable.map((u) => u.reason).slice(0, 2).join('；')}），未执行三项检查——如异常请人工核查`,
+      }
 ```
+
+</details>
+
+**依据 3 · 源码核查**：[src/core/profile-transaction.ts:545-572](https://github.com/iasiv5/dsh-m/blob/06cf712fbfa1dd2e40d6a7ccc8345e2a5fb51805/src/core/profile-transaction.ts#L545-L572)
+
+失败结果需要两类独立检查。
+
+<details>
+<summary>查看原文（28行）</summary>
+
+```text
+  // 阶段一：字节还原 + 重读比对验证
+  let restoreVerified = false
+  let restoreErr: unknown = null
+  let restoreMismatch = false
+  try {
+    await restoreSnapshots(snapshots)
+    await assertRestoredBytes(snapshots)
+    restoreVerified = true
+    heal.push({ code: 'ROLLBACK_BYTES_RESTORED', note: '三文件已按快照逐字节还原并重读复验' })
+  } catch (err) {
+    restoreErr = err
+    restoreMismatch = err instanceof RestoreVerifyMismatch
+    if (restoreMismatch) {
+      heal.push({ code: 'ROLLBACK_VERIFY_FAILED', note: `还原后重读比对不一致：${errText(err)}` })
+    }
+  }
+
+  // 阶段二：frozen 收敛阶梯（仅在字节还原验证通过后才有意义；R2：异常→manual-repair）
+  if (restoreVerified) {
+    let conv: RunnerOutcome
+    try {
+      conv = await frozenConvergeLadder(d, heal)
+    } catch (err) {
+      return manualRepair(kind, healSuffixNote(`回滚收敛异常：${errText(err)}`), heal, errText(err), true)
+    }
+    if (conv.class === 'ok') {
+      heal.push({ code: 'ROLLBACK_CONVERGED_FROZEN', note: '回滚后 frozen 校验一致' })
+      return rolledBack(kind, failure, heal, conv.output)
+```
+
+</details>
 
 #### 缺口
 
-- 无独立采用反馈和真实恢复验证。
-  **影响**：是否适合团队持续采用取决于误操作率、维护负担和兼容覆盖。
-  **进一步探讨**：先做上述单插件沙盒演练，再由管理员复核写入差异及权限需求后决定扩大范围。
+- 真实节时、管理员采用成本、workspace 恢复效果未知
+  **影响**：无法给持续采用或替换判断
+  **进一步探讨**：同目标同版本对照官方操作与市场，记录实装、失败和退出成本
 
 [返回分类](../../views/categories/INFRASTRUCTURE.md) · [返回首页](../../../README.md)

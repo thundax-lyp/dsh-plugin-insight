@@ -1,0 +1,35 @@
+{
+    "repository": "lovezi0/dsh-memory-palace",
+    "repository_id": 1335700197,
+    "captured_at": "2026-12-02T02:09:25.610Z",
+    "window_start": "2026-11-02T02:09:25.610Z",
+    "stars": 32,
+    "pushed_at": "2026-11-17T14:18:38Z",
+    "issues": {
+        "open": 0,
+        "closed": 4,
+        "created_30d": 1,
+        "closed_30d": 1,
+        "updated_30d": 1
+    },
+    "errors": [],
+    "archived": false,
+    "npm": {
+        "package_name": "dsh-memory-palace",
+        "captured_at": "2026-11-30T13:50:01.118Z",
+        "window_start": "2026-10-31",
+        "window_end": "2026-11-29",
+        "downloads_30d": 5378,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-31:2026-11-29/dsh-memory-palace",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-08-20T15:56:10.452Z",
+            "captured_at": "2026-11-30T13:50:01.118Z",
+            "source_url": "https://registry.npmjs.org/dsh-memory-palace",
+            "error": null,
+            "latest_version": "1.8.6",
+            "latest_published_at": "2026-11-17T14:21:49.255Z",
+            "latest_error": null
+        }
+    }
+}

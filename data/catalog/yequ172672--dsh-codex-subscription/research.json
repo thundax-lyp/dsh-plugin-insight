@@ -1,0 +1,458 @@
+{
+    "schema_version": 4,
+    "id": "ff3ade88726277235fafd8bd03164127",
+    "identity": "github:1333729444:root",
+    "slug": "yequ172672--dsh-codex-subscription",
+    "data": {
+        "catalog.plugins": {
+            "id": "github:1333729444:root",
+            "repository_id": 1333729444,
+            "component_id": "root",
+            "repository": "yequ172672/dsh-codex-subscription",
+            "path": "",
+            "aliases": [],
+            "name": "DSH Codex 模型适配器",
+            "entry_type": "plugin",
+            "technical_category": "model-provider",
+            "business_category": "software-delivery",
+            "tags": [],
+            "availability": "unknown",
+            "research_depth": "source",
+            "fingerprints": {
+                "directory": "bb71500629e3a9a3ee4743f09176515c2a8b682cd49e9fdbeea118631142ccac",
+                "code": "606d758ac01abc096d91155b57b6dd9361d9a3f0",
+                "maintenance": "27b98be2a2688e9cce713df5101c4b0a63de4e0e4b653710393efbc96fbda272"
+            },
+            "sources": [
+                {
+                    "id": "2026-12-02-01-github-1333729444-root-directory-0",
+                    "url": "https://github.com/0xsline/awesome-deepseek-harness",
+                    "revision": "e080d529318c1131c7e17e6a85ce7b5e108e8c5d",
+                    "retrieved_at": "2026-12-02T02:33:46.144Z",
+                    "membership": "present"
+                }
+            ],
+            "evidence": [
+                {
+                    "id": "2026-12-02-01-github-1333729444-root-author",
+                    "kind": "author_claim",
+                    "url": "https://github.com/yequ172672/dsh-codex-subscription/blob/606d758ac01abc096d91155b57b6dd9361d9a3f0/README.md",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/yequ172672/dsh-codex-subscription",
+                            "commit": "606d758ac01abc096d91155b57b6dd9361d9a3f0",
+                            "path": "README.md",
+                            "content_sha256": "34aca243662899357dac5bc757a1c469bc988c10c1c6e3594503982d4f35650a"
+                        }
+                    ],
+                    "revision": "606d758ac01abc096d91155b57b6dd9361d9a3f0",
+                    "captured_at": "2026-12-02T02:33:46.144Z",
+                    "summary": "为 DeepSeek Harness 注册 Codex 模型提供者，连接已有模型配置并将流式响应转换为宿主事件。",
+                    "artifact": "data/runs/2026-12-02-01/yequ172672--dsh-codex-subscription/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "功能摘要根据作者固定版本材料归纳，不是逐字引文或独立效果验证。"
+                    ]
+                },
+                {
+                    "id": "2026-12-02-01-github-1333729444-root-source",
+                    "kind": "source_inspection",
+                    "url": "https://github.com/yequ172672/dsh-codex-subscription/blob/606d758ac01abc096d91155b57b6dd9361d9a3f0/README.md",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/yequ172672/dsh-codex-subscription",
+                            "commit": "606d758ac01abc096d91155b57b6dd9361d9a3f0",
+                            "path": "README.md",
+                            "content_sha256": "34aca243662899357dac5bc757a1c469bc988c10c1c6e3594503982d4f35650a"
+                        },
+                        {
+                            "repository_url": "https://github.com/yequ172672/dsh-codex-subscription",
+                            "commit": "606d758ac01abc096d91155b57b6dd9361d9a3f0",
+                            "path": "package.json",
+                            "content_sha256": "2789abb1ea3bf82be46c3ba95b69bea518f552c5940b8f30b8643fd953531073"
+                        },
+                        {
+                            "repository_url": "https://github.com/yequ172672/dsh-codex-subscription",
+                            "commit": "606d758ac01abc096d91155b57b6dd9361d9a3f0",
+                            "path": "cordis.bundle.yml",
+                            "content_sha256": "055b03446d5e704a05908ff25f1a1051e86e91a89303df321863b79b20284325"
+                        },
+                        {
+                            "repository_url": "https://github.com/yequ172672/dsh-codex-subscription",
+                            "commit": "606d758ac01abc096d91155b57b6dd9361d9a3f0",
+                            "path": "lib/index.js",
+                            "content_sha256": "f2ba2c14ab3f83358f5041287750b95b5eab67212cb8bba178ead228b64b55e0"
+                        },
+                        {
+                            "repository_url": "https://github.com/yequ172672/dsh-codex-subscription",
+                            "commit": "606d758ac01abc096d91155b57b6dd9361d9a3f0",
+                            "path": "lib/adapter.js",
+                            "content_sha256": "8a50de6ca9942b271d3f33169d658e85e050559f6f43d628383aefc064e3cebf"
+                        },
+                        {
+                            "repository_url": "https://github.com/yequ172672/dsh-codex-subscription",
+                            "commit": "606d758ac01abc096d91155b57b6dd9361d9a3f0",
+                            "path": "lib/auth.js",
+                            "content_sha256": "b66395d78f1ba12a2066d8afb78f57b55aeb00b1cb5101463c176ca387c0b553"
+                        },
+                        {
+                            "repository_url": "https://github.com/yequ172672/dsh-codex-subscription",
+                            "commit": "606d758ac01abc096d91155b57b6dd9361d9a3f0",
+                            "path": "docs/verification-0.2.1.md",
+                            "content_sha256": "f2a4ca7da7e0236388698c406f8a884ba3d6c4db60e05cc48c1efc6373ea83f8"
+                        }
+                    ],
+                    "revision": "606d758ac01abc096d91155b57b6dd9361d9a3f0",
+                    "captured_at": "2026-12-02T02:33:46.144Z",
+                    "summary": "核查 README.md、package.json、cordis.bundle.yml、lib/index.js、lib/adapter.js、lib/auth.js、docs/verification-0.2.1.md；Cordis 入口注册单一 LLM adapter，读取本地状态并将服务端流翻译成宿主结构。",
+                    "artifact": "data/runs/2026-12-02-01/yequ172672--dsh-codex-subscription/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "仅查固定源和作者验收记录，不读取真实凭据，不执行插件。",
+                        "只执行本工程的统计和结构验证；没有执行目标插件、测试、安装或真实宿主验收。",
+                        "GitHub/npm 活跃度只作采集背景，未核实独立用户采用或同条件收益对照。"
+                    ]
+                }
+            ],
+            "findings": [
+                {
+                    "id": "scenario",
+                    "topic": "positioning",
+                    "basis": "interpretation",
+                    "text": "在 DSH 里安排工程任务并使用已获许可的 Codex 模型的使用者。",
+                    "evidence_ids": [
+                        "2026-12-02-01-github-1333729444-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1333729444:root",
+                            "area": "code",
+                            "fingerprint": "606d758ac01abc096d91155b57b6dd9361d9a3f0"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T02:33:46.144Z",
+                    "status": "current"
+                },
+                {
+                    "id": "mechanism",
+                    "topic": "mechanism",
+                    "basis": "supported",
+                    "text": "Cordis 入口注册单一 LLM adapter，读取本地状态并将服务端流翻译成宿主结构。",
+                    "evidence_ids": [
+                        "2026-12-02-01-github-1333729444-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1333729444:root",
+                            "area": "code",
+                            "fingerprint": "606d758ac01abc096d91155b57b6dd9361d9a3f0"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T02:33:46.144Z",
+                    "status": "current"
+                },
+                {
+                    "id": "scope",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "仅查固定源和作者验收记录，不读取真实凭据，不执行插件。",
+                    "evidence_ids": [
+                        "2026-12-02-01-github-1333729444-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1333729444:root",
+                            "area": "code",
+                            "fingerprint": "606d758ac01abc096d91155b57b6dd9361d9a3f0"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T02:33:46.144Z",
+                    "status": "current"
+                },
+                {
+                    "id": "distribution",
+                    "topic": "engineering",
+                    "basis": "supported",
+                    "text": "本包采用 Cordis 补丁；作者记录此次只发布 GitHub Release，未据此推断 npm latest。",
+                    "evidence_ids": [
+                        "2026-12-02-01-github-1333729444-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1333729444:root",
+                            "area": "code",
+                            "fingerprint": "606d758ac01abc096d91155b57b6dd9361d9a3f0"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T02:33:46.144Z",
+                    "status": "current"
+                },
+                {
+                    "id": "dependencies",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "#### 启动与依赖\n\n| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |\n| --- | --- | --- | --- |\n| 兼容 DSH LLM 服务 | 必需 | 注册提供者 | 宿主可能拒绝加载 |\n| 有明确许可的服务接入 | 远端使用必需 | 模型目录及调用 | 保留服务商原生方式 |",
+                    "evidence_ids": [
+                        "2026-12-02-01-github-1333729444-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1333729444:root",
+                            "area": "code",
+                            "fingerprint": "606d758ac01abc096d91155b57b6dd9361d9a3f0"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T02:33:46.144Z",
+                    "status": "current"
+                },
+                {
+                    "id": "cost",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "#### 成本\n\n| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |\n| --- | --- | --- | --- |\n| 首次 | 模型访问条件因服务而异 | 核对宿主和许可 | 实际价格未知 |\n| 持续 | 远端使用量及本地状态 | 维护兼容和配置 | 频率和费用未测 |\n| 失败恢复 | 保留原客户端 | 切回并检查运行状态 | 真实轮换未验证 |",
+                    "evidence_ids": [
+                        "2026-12-02-01-github-1333729444-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1333729444:root",
+                            "area": "code",
+                            "fingerprint": "606d758ac01abc096d91155b57b6dd9361d9a3f0"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T02:33:46.144Z",
+                    "status": "current"
+                },
+                {
+                    "id": "adoption",
+                    "topic": "adoption",
+                    "basis": "interpretation",
+                    "text": "先用模拟环境校对注册、工具回合和退出。涉及真实模型时以独立核对的许可和账户条件为准。[Q03](#research-q03)",
+                    "evidence_ids": [
+                        "2026-12-02-01-github-1333729444-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1333729444:root",
+                            "area": "code",
+                            "fingerprint": "606d758ac01abc096d91155b57b6dd9361d9a3f0"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T02:33:46.144Z",
+                    "status": "current"
+                },
+                {
+                    "id": "value",
+                    "topic": "business_value",
+                    "basis": "interpretation",
+                    "text": "#### 效果\n\n| 效果项 | 当前证据支持 | 尚不能确定 |\n| --- | --- | --- |\n| 模型统一入口 | 宿主注册和流翻译 | 不同账号的许可及实效 |\n| 错误提示 | 部分错误区分与状态检查 | 隔离环境外的真实结果 |",
+                    "evidence_ids": [
+                        "2026-12-02-01-github-1333729444-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1333729444:root",
+                            "area": "code",
+                            "fingerprint": "606d758ac01abc096d91155b57b6dd9361d9a3f0"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T02:33:46.144Z",
+                    "status": "current"
+                },
+                {
+                    "id": "engineering",
+                    "topic": "engineering",
+                    "basis": "interpretation",
+                    "text": "运行时保留最后有效配置，单进程内合并刷新并观测状态变化。它仍需依赖服务端契约与宿主稳定性。",
+                    "evidence_ids": [
+                        "2026-12-02-01-github-1333729444-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1333729444:root",
+                            "area": "code",
+                            "fingerprint": "606d758ac01abc096d91155b57b6dd9361d9a3f0"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T02:33:46.144Z",
+                    "status": "current"
+                },
+                {
+                    "id": "contribution",
+                    "topic": "technical_innovation",
+                    "basis": "interpretation",
+                    "text": "将模型目录、运行时配置和响应流组织成 DSH 可使用的提供者，复用宿主任务组织。[Q01](#research-q01)",
+                    "evidence_ids": [
+                        "2026-12-02-01-github-1333729444-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1333729444:root",
+                            "area": "code",
+                            "fingerprint": "606d758ac01abc096d91155b57b6dd9361d9a3f0"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T02:33:46.144Z",
+                    "status": "current"
+                },
+                {
+                    "id": "critical_question",
+                    "topic": "limitations",
+                    "basis": "supported",
+                    "text": "共享登录的写回默认开启，跨进程、账户许可及产品兼容要单独核对，模型同名也可能接受不同请求参数。[Q01](#research-q01) [Q02](#research-q02)",
+                    "evidence_ids": [
+                        "2026-12-02-01-github-1333729444-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1333729444:root",
+                            "area": "code",
+                            "fingerprint": "606d758ac01abc096d91155b57b6dd9361d9a3f0"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T02:33:46.144Z",
+                    "status": "current"
+                },
+                {
+                    "id": "innovation_hypothesis",
+                    "topic": "technical_innovation",
+                    "basis": "unverified",
+                    "text": "在启动时仅呈现配置所有权、适配范围和写入策略，评估是否降低账户及路由误用。[Q03](#research-q03)",
+                    "evidence_ids": [
+                        "2026-12-02-01-github-1333729444-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1333729444:root",
+                            "area": "code",
+                            "fingerprint": "606d758ac01abc096d91155b57b6dd9361d9a3f0"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T02:33:46.144Z",
+                    "status": "current"
+                }
+            ],
+            "last_checked_at": "2026-12-02T02:33:46.144Z",
+            "innovation_scores": {
+                "rubric": "innovation-v1",
+                "revision": "606d758ac01abc096d91155b57b6dd9361d9a3f0",
+                "reviewed_at": "2026-12-02T02:33:46.144Z",
+                "status": "current",
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1333729444:root",
+                        "area": "code",
+                        "fingerprint": "606d758ac01abc096d91155b57b6dd9361d9a3f0"
+                    }
+                ],
+                "technical": {
+                    "criteria": {
+                        "novelty": 9,
+                        "mechanism": 15,
+                        "transferability": 5,
+                        "simplification": 8
+                    },
+                    "rationale": "复用既有模型和协议，宿主注册、状态生命周期及流翻译是本适配器局部设计，跨宿主迁移仍需匹配模型接口。",
+                    "basis": "interpretation",
+                    "score": 37,
+                    "evidence_ids": [
+                        "2026-12-02-01-github-1333729444-root-source"
+                    ]
+                },
+                "business": {
+                    "criteria": {
+                        "workflow": 9,
+                        "delivery": 8,
+                        "reach": 5,
+                        "economics": 0
+                    },
+                    "rationale": "统一入口减少切换，任务交付及经济收益仍由原模型和运行环境决定。",
+                    "basis": "interpretation",
+                    "score": 22,
+                    "evidence_ids": [
+                        "2026-12-02-01-github-1333729444-root-source"
+                    ]
+                }
+            },
+            "recommendation": {
+                "rubric": "adoption-v1",
+                "decision": "observe",
+                "reason": "需要了解 DSH 能否使用已获许可的 Codex 模型的用户可先观察固定版本的模拟工作流。它把模型目录和流式响应接入同一个宿主入口。凭据所有权、服务许可或退出条件不明确时继续使用服务商支持的原生方式。",
+                "criteria": {
+                    "scenario": {
+                        "score": 15,
+                        "rationale": "[Q01](#research-q01) 定义了已有许可用户和原生切换的任务，超过 8，实际需求强度仍不到 23。"
+                    },
+                    "advantage": {
+                        "score": 13,
+                        "rationale": "[Q01](#research-q01) 的流式适配超过 6 分的入口整合，[Q03](#research-q03) 的真实兼容未复现，未到 19。"
+                    },
+                    "evidence": {
+                        "score": 13,
+                        "rationale": "[Q01](#research-q01) 和 [Q02](#research-q02) 有运行时源码，超过 6，作者材料不替代独立实验，未到 19。"
+                    },
+                    "cost": {
+                        "score": 5,
+                        "rationale": "[Q02](#research-q02) 可停回原生工具，超过无退路的 0；共享状态及授权不能证明有足够控制，未到 10。"
+                    }
+                },
+                "score": 46,
+                "revision": "606d758ac01abc096d91155b57b6dd9361d9a3f0",
+                "reviewed_at": "2026-12-02T02:33:46.144Z",
+                "status": "current",
+                "evaluator": "ai",
+                "evidence_ids": [
+                    "2026-12-02-01-github-1333729444-root-source"
+                ],
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1333729444:root",
+                        "area": "code",
+                        "fingerprint": "606d758ac01abc096d91155b57b6dd9361d9a3f0"
+                    }
+                ]
+            }
+        },
+        "publication.records": {
+            "id": "github:1333729444:root",
+            "repository": "yequ172672/dsh-codex-subscription",
+            "path": "",
+            "revision": "606d758ac01abc096d91155b57b6dd9361d9a3f0",
+            "fingerprints": {
+                "directory": "bb71500629e3a9a3ee4743f09176515c2a8b682cd49e9fdbeea118631142ccac",
+                "code": "606d758ac01abc096d91155b57b6dd9361d9a3f0",
+                "maintenance": "27b98be2a2688e9cce713df5101c4b0a63de4e0e4b653710393efbc96fbda272"
+            },
+            "source_urls": [
+                "https://github.com/0xsline/awesome-deepseek-harness"
+            ],
+            "status": "complete",
+            "checked_at": "2026-12-02T01:59:05Z",
+            "analysis_sha256": "f2c505b31ae764094ce1caa91348d35d89149b3189a0137d03a6f0ace821cb0c"
+        },
+        "publication.metadata": "data/catalog/yequ172672--dsh-codex-subscription/meta.json",
+        "publication.summaries": {
+            "text": "为 DeepSeek Harness 注册 Codex 模型提供者，连接已有模型配置并将流式响应转换为宿主事件。",
+            "revision": "606d758ac01abc096d91155b57b6dd9361d9a3f0",
+            "source_url": "https://github.com/yequ172672/dsh-codex-subscription/blob/606d758ac01abc096d91155b57b6dd9361d9a3f0/README.md"
+        },
+        "publication.capabilities": {
+            "revision": "606d758ac01abc096d91155b57b6dd9361d9a3f0",
+            "items": {
+                "后台": "注册模型提供者与处理流式响应"
+            },
+            "table": "| 能力 | 主要用途 | 使用条件与边界 |\n| --- | --- | --- |\n| 模型提供者 | 在 DSH 提供模型路由 | 依赖宿主、服务许可和配置 |\n| 响应适配 | 转换服务端文本及工具事件 | 请求语义存在模式差异 |"
+        },
+        "publication.advice": {
+            "revision": "606d758ac01abc096d91155b57b6dd9361d9a3f0",
+            "text": "先用模拟环境校对注册、工具回合和退出。涉及真实模型时以独立核对的许可和账户条件为准。[Q03](#research-q03)"
+        },
+        "registry": "data/plugins/yequ172672--dsh-codex-subscription",
+        "reports": "# DSH Codex 模型适配器\n\n> 为 DeepSeek Harness 注册 Codex 模型提供者，连接已有模型配置并将流式响应转换为宿主事件。\n\n## 研究范围\n\n- **仓库**：[yequ172672/dsh-codex-subscription](https://github.com/yequ172672/dsh-codex-subscription)\n- **版本号**：0.2.1（[固定提交 606d758ac01abc096d91155b57b6dd9361d9a3f0](https://github.com/yequ172672/dsh-codex-subscription/tree/606d758ac01abc096d91155b57b6dd9361d9a3f0)）\n- **版本日期**：2026-11-08（固定提交日期，北京时间；不是包发布日期）\n\n## 结论状态\n\n核查固定源码接线与作者分层验收材料。未独立运行宿主、账号与远端。\n\n## 洞察短评\n\n- **用途**：在 DSH 里安排工程任务并使用已获许可的 Codex 模型的使用者。\n- **亮点**：将模型目录、运行时配置和响应流组织成 DSH 可使用的提供者，复用宿主任务组织。[Q01](#research-q01)\n- **思考**：共享登录的写回默认开启，跨进程、账户许可及产品兼容要单独核对，模型同名也可能接受不同请求参数。[Q01](#research-q01) [Q02](#research-q02)\n- **建议**：在启动时仅呈现配置所有权、适配范围和写入策略，评估是否降低账户及路由误用。[Q03](#research-q03)\n\n采用建议：先用模拟环境校对注册、工具回合和退出。涉及真实模型时以独立核对的许可和账户条件为准。[Q03](#research-q03)\n\n## 核心贡献\n\n将模型目录、运行时配置和响应流组织成 DSH 可使用的提供者，复用宿主任务组织。[Q01](#research-q01)\n\n## 关键质疑\n\n共享登录的写回默认开启，跨进程、账户许可及产品兼容要单独核对，模型同名也可能接受不同请求参数。[Q01](#research-q01) [Q02](#research-q02)\n\n<a id=\"innovation\"></a>\n\n## 重点创新推演与最小验证\n\n在启动时仅呈现配置所有权、适配范围和写入策略，评估是否降低账户及路由误用。[Q03](#research-q03)\n\n在 mock 中复核流中断和登录状态变化，检查退出再判断兼容。\n\n## 场景与替代办法\n\n在 DSH 里安排工程任务并使用已获许可的 Codex 模型的使用者。\n\n分别使用原生客户端、服务商明确支持的模型入口或 DSH 现有 provider。\n\n## 依赖与流程\n\n#### 启动与依赖\n\n| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |\n| --- | --- | --- | --- |\n| 兼容 DSH LLM 服务 | 必需 | 注册提供者 | 宿主可能拒绝加载 |\n| 有明确许可的服务接入 | 远端使用必需 | 模型目录及调用 | 保留服务商原生方式 |\n\n#### 启动步骤\n\n| 步骤 | 执行者与动作 | 成功判据或失败处理 |\n| --- | --- | --- |\n| 隔离 | 维护者先设模拟环境 | 发现并校对 host provider |\n| 运行 | 模拟同一请求和工具结果 | 对照流与失败边界 |\n| 退出 | 检查配置和本地状态 | 移除试用配置并恢复原入口 |\n\n## 成本与效果\n\n#### 成本\n\n| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |\n| --- | --- | --- | --- |\n| 首次 | 模型访问条件因服务而异 | 核对宿主和许可 | 实际价格未知 |\n| 持续 | 远端使用量及本地状态 | 维护兼容和配置 | 频率和费用未测 |\n| 失败恢复 | 保留原客户端 | 切回并检查运行状态 | 真实轮换未验证 |\n\n#### 效果\n\n| 效果项 | 当前证据支持 | 尚不能确定 |\n| --- | --- | --- |\n| 模型统一入口 | 宿主注册和流翻译 | 不同账号的许可及实效 |\n| 错误提示 | 部分错误区分与状态检查 | 隔离环境外的真实结果 |\n\n## 研究问题与完整回答\n\n**插件研究总目标**：DSH 使用者能否让已有授权的模型访问接入宿主 LLM，并控制适配器对本地登录状态与请求语义的影响？\n\n<a id=\"research-q01\"></a>\n\n### Q01 · 原本需要在两个工具之间切换的人获得了什么实际宿主能力？\n\n**研究主题**：场景与需求、功能与机制、贡献与相对优势\n\n#### 完整回答\n\n已获模型访问许可的用户若需要集中使用一个 DSH 界面，可将该包作为一个宿主 LLM 路由。入口注入 llm，创建适配器和凭据对象，注册 provider 和设置表单，通过懒取配置吸收可变字段。适配器把宿主请求送往服务端，将事件流解析并翻译为宿主结果。不同凭据模式的请求语义不完全相同，订阅分支主动清掉一些普通参数；因此迁移到同名模型不能推导输出、行为和调用参数完全等价。相对原生客户端，增量是把模型响应与 DSH 工具语义组织为同一个入口。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[lib/index.js:99-116](https://github.com/yequ172672/dsh-codex-subscription/blob/606d758ac01abc096d91155b57b6dd9361d9a3f0/lib/index.js#L99-L116)\n\n配置更新和错误后保留有效配置。\n\n<details>\n<summary>查看原文（18行）</summary>\n\n```text\nexport function apply(ctx, config) {\n  let lastGood;\n\n  const options = () => {\n    try {\n      const next = resolveOptions(plainConfig(config));\n      lastGood = next;\n      return next;\n    } catch (error) {\n      if (lastGood === undefined) throw error;\n      ctx.logger?.error?.('llm-codex: 配置无效,保留最后一次有效配置');\n      ctx.logger?.error?.(error);\n      return lastGood;\n    }\n  };\n\n  // 先求值一次:配置非法时在装载期立刻失败(loud fail)\n  options();\n```\n\n</details>\n\n**依据 2 · 源码核查**：[lib/index.js:128-148](https://github.com/yequ172672/dsh-codex-subscription/blob/606d758ac01abc096d91155b57b6dd9361d9a3f0/lib/index.js#L128-L148)\n\n注册绑定。\n\n<details>\n<summary>查看原文（21行）</summary>\n\n```text\n  const credentials = new CodexCredentials(() => ({\n    ...options(),\n    fetch: (url, init) => getTransport().then((transport) => transport.fetch(url, init)),\n  }));\n  const adapter = new CodexAdapter({ options, credentials, transport: getTransport });\n\n  // 0.2.0:设置文档的命名空间就是 loader entry id,表单由 Config 投影而来\n  const settingsNs = ctx.fiber?.entry?.options?.id ?? DEFAULT_SETTINGS_NS;\n\n  ctx.llm.registerConfigurableProviders([\n    {\n      provider: PROVIDER,\n      displayName: 'Codex (ChatGPT 订阅)',\n      settingsNs,\n      settingsPath: [],\n    },\n  ]);\n\n  // 路由集合恒定(单 provider),注册一次即可;volatile 配置由每次请求重新\n  // 求值的 options() 吸收,无需在 loader/volatile-update 上重注册。\n  ctx.llm.registerAdapter([PROVIDER], adapter);\n```\n\n</details>\n\n**依据 3 · 源码核查**：[lib/adapter.js:213-225](https://github.com/yequ172672/dsh-codex-subscription/blob/606d758ac01abc096d91155b57b6dd9361d9a3f0/lib/adapter.js#L213-L225)\n\n模式之间存在参数差别。\n\n<details>\n<summary>查看原文（13行）</summary>\n\n```text\n      // 订阅模式一律剥离,改用后端默认;官方 API key 模式不受影响。\n      if (creds.mode === 'chatgpt') {\n        delete body.max_output_tokens;\n        delete body.temperature;\n        delete body.stop;\n      }\n      const payload = JSON.stringify(body);\n      const headers = {\n        authorization: `Bearer ${creds.mode === 'apikey' ? creds.apiKey : creds.accessToken}`,\n        'content-type': 'application/json',\n        accept: 'text/event-stream',\n        ...attributionHeaders(),\n      };\n```\n\n</details>\n\n**依据 4 · 源码核查**：[lib/adapter.js:268-286](https://github.com/yequ172672/dsh-codex-subscription/blob/606d758ac01abc096d91155b57b6dd9361d9a3f0/lib/adapter.js#L268-L286)\n\n失败分类、一次重试与事件流翻译。\n\n<details>\n<summary>查看原文（19行）</summary>\n\n```text\n        const delay = providerRetryAfterMs(response.headers.get('retry-after'));\n        const id = requestId(response.headers);\n\n        if (response.status === 401 && creds.mode === 'chatgpt' && !retried) {\n          retried = true;\n          await this.credentials.refresh(); // current() 复用内存刷新结果并重新检查换号/登出\n          continue;\n        }\n\n        throw new LlmError(message, httpErrorCode(response.status, providerError), {\n          status: response.status,\n          ...(delay === undefined ? {} : { providerRetryAfterMs: delay }),\n          ...(id === undefined ? {} : { requestId: id }),\n        });\n      }\n\n      if (!response.body) throw new LlmError('Codex API 返回了空响应体', 'EMPTY_RESPONSE');\n      yield* translate(parseSse(response.body, onComment));\n      return;\n```\n\n</details>\n\n#### 缺口\n\n- 未复现完整宿主请求、工具和产品访问范围\n  **影响**：不能证明日常账户在当前环境可用\n  **进一步探讨**：先使用模拟适配器对照普通请求和工具回合。\n\n<a id=\"research-q02\"></a>\n\n### Q02 · 共享本地登录状态会带来什么复核和恢复负担？\n\n**研究主题**：工程质量与复用、缺陷与关键质疑、依赖、兼容与流程\n\n#### 完整回答\n\n组件配置默认写回。凭据对象按当前配置读文件，在需要刷新时合并同一进程的并发，并检查刷新期间路径和身份文件是否发生变化。请求未认证且符合条件时最多重试一次；写回失败本轮可能仍使用内存结果，随后重启状态不保证持久。同一用户多进程使用时不要由本进程内的去重推导全局协调；本轮不读取或接触真实账号。管理员须独立核实使用条款、授权和出站代理，系统凭据模式是否兼容要用实际平台辨认。对没有独立授权的环境，保留服务商允许的原生入口。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[lib/index.js:38-49](https://github.com/yequ172672/dsh-codex-subscription/blob/606d758ac01abc096d91155b57b6dd9361d9a3f0/lib/index.js#L38-L49)\n\n可变配置包含默认写回与代理。\n\n<details>\n<summary>查看原文（12行）</summary>\n\n```text\nexport const Config = z.object({\n  clientVersion: z.string().default(DEFAULT_CODEX_CLIENT_VERSION).volatile(),\n  writeBack: z.boolean().default(true).volatile(),\n  streamIdleTimeoutMs: z\n    .number()\n    .min(Number.MIN_VALUE)\n    .max(MAX_TIMER_DELAY_MS)\n    .default(DEFAULT_STREAM_IDLE_TIMEOUT_MS)\n    .volatile(),\n  proxy: z.string().volatile(),\n  authFile: z.string().volatile(),\n  modelsCacheFile: z.string().volatile(),\n```\n\n</details>\n\n**依据 2 · 源码核查**：[lib/auth.js:223-236](https://github.com/yequ172672/dsh-codex-subscription/blob/606d758ac01abc096d91155b57b6dd9361d9a3f0/lib/auth.js#L223-L236)\n\n重新读取和进程内刷新合并。\n\n<details>\n<summary>查看原文（14行）</summary>\n\n```text\n  /** 解析当前凭证;文件不变时复用 writeBack:false 的内存刷新结果。 */\n  async current() {\n    const authFile = defaultAuthFile(this.#options().authFile);\n    const auth = await readAuthFile(authFile);\n    return this.#resolveCurrent(authFile, auth);\n  }\n\n  /** 刷新 ChatGPT 订阅令牌;失败抛 AUTH。并发调用共享同一次刷新。 */\n  refresh() {\n    if (this._refreshing !== undefined) return this._refreshing;\n    this._refreshing = this.#doRefresh().finally(() => {\n      this._refreshing = undefined;\n    });\n    return this._refreshing;\n```\n\n</details>\n\n**依据 3 · 源码核查**：[lib/auth.js:247-266](https://github.com/yequ172672/dsh-codex-subscription/blob/606d758ac01abc096d91155b57b6dd9361d9a3f0/lib/auth.js#L247-L266)\n\n状态漂移判定、原文件更新与降级。\n\n<details>\n<summary>查看原文（20行）</summary>\n\n```text\n    const refreshed = await refreshChatgptTokens(creds.refreshToken, this.fetchImpl);\n    // 网络刷新期间用户可能换号、换路径或登出;不能覆盖或继续使用旧账号。\n    if (defaultAuthFile(this.#options().authFile) !== authFile) {\n      throw new LlmError('Codex 凭证路径在刷新期间发生变化,请重试。', 'AUTH_CHANGED');\n    }\n    const latest = await readAuthFile(authFile);\n    if (authFingerprint(latest) !== authFingerprint(auth)) {\n      throw new LlmError('Codex 凭证在刷新期间发生变化,请重试。', 'AUTH_CHANGED');\n    }\n    if (config.writeBack !== false) {\n      try {\n        await writeBackTokens(authFile, auth, refreshed);\n      } catch (error) {\n        // 写回失败不致命:本次请求继续用内存中的新令牌,下次重启会重新刷新\n        console.error(`[dsh-llm-codex] 写回 ${authFile} 失败:`, error?.message ?? error);\n      }\n    }\n    const next = { ...creds, accessToken: refreshed.accessToken, refreshToken: refreshed.refreshToken };\n    this._refreshed = { authFile, fingerprint: authFingerprint(auth), creds: next };\n    return next;\n```\n\n</details>\n\n**依据 4 · 作者声明**：[docs/verification-0.2.1.md:22-34](https://github.com/yequ172672/dsh-codex-subscription/blob/606d758ac01abc096d91155b57b6dd9361d9a3f0/docs/verification-0.2.1.md#L22-L34)\n\n作者明确真实刷新、完整 UI 和 keyring 证据缺口。\n\n<details>\n<summary>查看原文（13行）</summary>\n\n```text\n## 安全与测试范围\n\n- 在线验收使用已存在的 Codex 文件登录。只发送固定测试输入，不读取私人会话，不打印 token、账号 ID 或凭据内容。\n- 不写入 auth.json，不进行真实令牌刷新，避免轮换用户保存的刷新令牌。真实刷新失败和并发切换行为通过假凭据测试覆盖。\n- 全程启用 TLS 校验；通过实际已配置的系统代理连接。未修改永久代理、TLS 或系统设置。\n- 测试安装位于独立目录，未改动用户日常 DSH profile 或停止已有服务。\n\n## 未覆盖与已知限制\n\n- 完整桌面 UI、TUI、原生子进程功能未验收；部分 host 依赖安装脚本未运行，不将最小集成测试等同完整桌面安装验收。\n- 新宿主可能出现插件旧 Cordis peer 范围警告，实际 Loader 与模型调用测试已通过；未据此宣称所有未来 DSH 版本兼容。\n- 图片和系统 keyring / ephemeral 凭据不支持。\n- GitHub Actions 已配置 Windows/Linux × Node.js 20/22/24 离线矩阵；每次提交的运行状态以 Actions 页面为准，CI 不使用真实账号。\n```\n\n</details>\n\n#### 缺口\n\n- 平台、多进程刷新和实际账户约束未验证\n  **影响**：不应将另一工具的登录可用性转写为该插件支持\n  **进一步探讨**：使用假凭据和模拟服务做并发与换号隔离，再单独由使用者核查明确许可。\n\n<a id=\"research-q03\"></a>\n\n### Q03 · 作者报告能支持哪种采用判断，怎样比较校对和退出成本？\n\n**研究主题**：采用判断、新假设与验证、效果与总成本\n\n#### 完整回答\n\n作者记录区分真实宿主消费模拟 SSE 与已安装 adapter 调远端测试。它给出了小工具回合样例，但也是作者提交的说明；未验证完整桌面、真实轮换和其他账号，不能把这份记录作为独立实测。试用价值需要覆盖启动、流中断后的结果可见性与正常退出。相对仍用原客户端，插件共享登录会新增审计和维护责任。一个尚未验证的设计是启动时仅展示配置所有权、凭据来源类别、适配范围与预计写入策略，不呈现凭据，比较能否减少误用账户和错误期望；若净收益不明确，保留原生入口。\n\n#### 证据与依据\n\n**依据 1 · 作者声明**：[docs/verification-0.2.1.md:11-25](https://github.com/yequ172672/dsh-codex-subscription/blob/606d758ac01abc096d91155b57b6dd9361d9a3f0/docs/verification-0.2.1.md#L11-L25)\n\n作者说明的实际宿主、模拟和远端覆盖。\n\n<details>\n<summary>查看原文（15行）</summary>\n\n```text\n## 已通过\n\n1. `npm test`：60 项离线测试及旧宿主装载契约全部通过。\n2. 对 lib/*.js、test/*.mjs 运行 `node --check`；`git diff --check` 无错误。\n3. 发行 tgz 安装到独立 DSH_HOME / codex-test profile。官方 `dsh plugin add` 成功，bundle 自动加入 profile；`--dump-config` 包含 llm-codex。\n4. 真实 Cordis Loader 按安装后的 profile 解析插件，LlmRuntime 注册 provider / 设置目录成功；prepareCall 正确解析模型上下文和默认参数。\n5. prepared.stream 经真实宿主和已安装 adapter 消费模拟 SSE，正文、usage 和 stop 状态正确。\n6. 真实 ChatGPT 后端模型目录返回 8 个可见模型，包括 GPT-6.1 Terra；GPT-6.1 Sol / Terra 当前目录上下文为 500,000。静态兜底使用该样本，不代表所有账号权益。\n7. GPT-6.1 Sol 最小流式文本测试：返回“你好”，finish 为 stop，usage 正常。\n8. 完整工具回合：模型请求 add_numbers(2, 3)，本地返回 5，回放工具结果后模型回答 5。\n\n## 安全与测试范围\n\n- 在线验收使用已存在的 Codex 文件登录。只发送固定测试输入，不读取私人会话，不打印 token、账号 ID 或凭据内容。\n- 不写入 auth.json，不进行真实令牌刷新，避免轮换用户保存的刷新令牌。真实刷新失败和并发切换行为通过假凭据测试覆盖。\n```\n\n</details>\n\n**依据 2 · 作者声明**：[docs/verification-0.2.1.md:29-35](https://github.com/yequ172672/dsh-codex-subscription/blob/606d758ac01abc096d91155b57b6dd9361d9a3f0/docs/verification-0.2.1.md#L29-L35)\n\n明确当前未覆盖的功能和渠道。\n\n```text\n## 未覆盖与已知限制\n\n- 完整桌面 UI、TUI、原生子进程功能未验收；部分 host 依赖安装脚本未运行，不将最小集成测试等同完整桌面安装验收。\n- 新宿主可能出现插件旧 Cordis peer 范围警告，实际 Loader 与模型调用测试已通过；未据此宣称所有未来 DSH 版本兼容。\n- 图片和系统 keyring / ephemeral 凭据不支持。\n- GitHub Actions 已配置 Windows/Linux × Node.js 20/22/24 离线矩阵；每次提交的运行状态以 Actions 页面为准，CI 不使用真实账号。\n- 本次发行只发布 GitHub Release，不发布 npm。\n```\n\n**依据 3 · 源码核查**：[lib/auth.js:249-265](https://github.com/yequ172672/dsh-codex-subscription/blob/606d758ac01abc096d91155b57b6dd9361d9a3f0/lib/auth.js#L249-L265)\n\n退出和刷新相互影响的源码依据。\n\n<details>\n<summary>查看原文（17行）</summary>\n\n```text\n    if (defaultAuthFile(this.#options().authFile) !== authFile) {\n      throw new LlmError('Codex 凭证路径在刷新期间发生变化,请重试。', 'AUTH_CHANGED');\n    }\n    const latest = await readAuthFile(authFile);\n    if (authFingerprint(latest) !== authFingerprint(auth)) {\n      throw new LlmError('Codex 凭证在刷新期间发生变化,请重试。', 'AUTH_CHANGED');\n    }\n    if (config.writeBack !== false) {\n      try {\n        await writeBackTokens(authFile, auth, refreshed);\n      } catch (error) {\n        // 写回失败不致命:本次请求继续用内存中的新令牌,下次重启会重新刷新\n        console.error(`[dsh-llm-codex] 写回 ${authFile} 失败:`, error?.message ?? error);\n      }\n    }\n    const next = { ...creds, accessToken: refreshed.accessToken, refreshToken: refreshed.refreshToken };\n    this._refreshed = { authFile, fingerprint: authFingerprint(auth), creds: next };\n```\n\n</details>\n\n#### 缺口\n\n- 无独立复现、账号使用成本及真实故障恢复耗时\n  **影响**：采用结论宜保持观察\n  **进一步探讨**：比较 mock 配置错误和换号后的用户诊断时间。\n\n## 工程统计\n\n统计范围：git tracked files at exact commit; component scope only；组件：根；内容摘要：082cb116d2435ad269d6b6fbda5eea23f178fb111cdde96b77ac147e17942ad2。sloc 0.3.2，TypeScript 5.9.3。\n\n仅统计 Markdown 和指定的 JavaScript／TypeScript 扩展名；Python 等其他语言不纳入，表格不代表全语言代码规模。\n\n| 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |\n|---|---|---:|---:|---:|---:|---:|\n| .md | source | 3 | 336 | — | — | 4678 |\n| .js | source | 9 | 1450 | 1107 | 220 | — |\n| .mjs | test | 11 | 1009 | 876 | 54 | — |\n\n排除 0 项，解析错误 0 项；默认排除规则是启发式，源文件与打包产物可能重复，不能从行数推算原创量或工时。Markdown 字数与代码行分别计量，未知不填0。\n\n## 能力清单\n\n| 能力 | 主要用途 | 使用条件与边界 |\n| --- | --- | --- |\n| 模型提供者 | 在 DSH 提供模型路由 | 依赖宿主、服务许可和配置 |\n| 响应适配 | 转换服务端文本及工具事件 | 请求语义存在模式差异 |\n\n## 工程亮点\n\n运行时保留最后有效配置，单进程内合并刷新并观测状态变化。它仍需依赖服务端契约与宿主稳定性。\n\n## 验证与边界\n\n- 已检查：作者 README、包清单、源码路径 README.md、package.json、cordis.bundle.yml、lib/index.js、lib/adapter.js、lib/auth.js、docs/verification-0.2.1.md 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。\n- 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。\n- 边界：仅查固定源和作者验收记录，不读取真实凭据，不执行插件。\n- 下一步：在 mock 中复核流中断和登录状态变化，检查退出再判断兼容。\n"
+    },
+    "artifacts": {
+        "data/runs/2026-12-02-01/yequ172672--dsh-codex-subscription/REVIEWED-SOURCE.json": {
+            "content": "{\n  \"repository\": \"yequ172672/dsh-codex-subscription\",\n  \"revision\": \"606d758ac01abc096d91155b57b6dd9361d9a3f0\",\n  \"component\": \"\",\n  \"inspected_paths\": [\n    \"README.md\",\n    \"package.json\",\n    \"cordis.bundle.yml\",\n    \"lib/index.js\",\n    \"lib/adapter.js\",\n    \"lib/auth.js\",\n    \"docs/verification-0.2.1.md\"\n  ],\n  \"research_questions\": {\n    \"goal\": \"DSH 使用者能否让已有授权的模型访问接入宿主 LLM，并控制适配器对本地登录状态与请求语义的影响？\",\n    \"questions\": [\n      {\n        \"id\": \"Q01\",\n        \"topics\": [\n          \"scenario\",\n          \"mechanism\",\n          \"contribution\"\n        ],\n        \"question\": \"原本需要在两个工具之间切换的人获得了什么实际宿主能力？\",\n        \"answer\": \"已获模型访问许可的用户若需要集中使用一个 DSH 界面，可将该包作为一个宿主 LLM 路由。入口注入 llm，创建适配器和凭据对象，注册 provider 和设置表单，通过懒取配置吸收可变字段。适配器把宿主请求送往服务端，将事件流解析并翻译为宿主结果。不同凭据模式的请求语义不完全相同，订阅分支主动清掉一些普通参数；因此迁移到同名模型不能推导输出、行为和调用参数完全等价。相对原生客户端，增量是把模型响应与 DSH 工具语义组织为同一个入口。\",\n        \"evidence\": [\n          {\n            \"source_path\": \"lib/index.js\",\n            \"line_start\": 99,\n            \"line_end\": 116,\n            \"observation\": \"配置更新和错误后保留有效配置。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"lib/index.js\",\n            \"line_start\": 128,\n            \"line_end\": 148,\n            \"observation\": \"注册绑定。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"lib/adapter.js\",\n            \"line_start\": 213,\n            \"line_end\": 225,\n            \"observation\": \"模式之间存在参数差别。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"lib/adapter.js\",\n            \"line_start\": 268,\n            \"line_end\": 286,\n            \"observation\": \"失败分类、一次重试与事件流翻译。\",\n            \"kind\": \"source_inspection\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"未复现完整宿主请求、工具和产品访问范围\",\n            \"impact\": \"不能证明日常账户在当前环境可用\",\n            \"next_step\": \"先使用模拟适配器对照普通请求和工具回合。\"\n          }\n        ],\n        \"status\": \"partial\"\n      },\n      {\n        \"id\": \"Q02\",\n        \"topics\": [\n          \"engineering\",\n          \"limitations\",\n          \"dependencies\"\n        ],\n        \"question\": \"共享本地登录状态会带来什么复核和恢复负担？\",\n        \"answer\": \"组件配置默认写回。凭据对象按当前配置读文件，在需要刷新时合并同一进程的并发，并检查刷新期间路径和身份文件是否发生变化。请求未认证且符合条件时最多重试一次；写回失败本轮可能仍使用内存结果，随后重启状态不保证持久。同一用户多进程使用时不要由本进程内的去重推导全局协调；本轮不读取或接触真实账号。管理员须独立核实使用条款、授权和出站代理，系统凭据模式是否兼容要用实际平台辨认。对没有独立授权的环境，保留服务商允许的原生入口。\",\n        \"evidence\": [\n          {\n            \"source_path\": \"lib/index.js\",\n            \"line_start\": 38,\n            \"line_end\": 49,\n            \"observation\": \"可变配置包含默认写回与代理。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"lib/auth.js\",\n            \"line_start\": 223,\n            \"line_end\": 236,\n            \"observation\": \"重新读取和进程内刷新合并。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"lib/auth.js\",\n            \"line_start\": 247,\n            \"line_end\": 266,\n            \"observation\": \"状态漂移判定、原文件更新与降级。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"docs/verification-0.2.1.md\",\n            \"line_start\": 22,\n            \"line_end\": 34,\n            \"observation\": \"作者明确真实刷新、完整 UI 和 keyring 证据缺口。\",\n            \"kind\": \"author_claim\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"平台、多进程刷新和实际账户约束未验证\",\n            \"impact\": \"不应将另一工具的登录可用性转写为该插件支持\",\n            \"next_step\": \"使用假凭据和模拟服务做并发与换号隔离，再单独由使用者核查明确许可。\"\n          }\n        ],\n        \"status\": \"partial\"\n      },\n      {\n        \"id\": \"Q03\",\n        \"topics\": [\n          \"adoption\",\n          \"hypothesis\",\n          \"cost\"\n        ],\n        \"question\": \"作者报告能支持哪种采用判断，怎样比较校对和退出成本？\",\n        \"answer\": \"作者记录区分真实宿主消费模拟 SSE 与已安装 adapter 调远端测试。它给出了小工具回合样例，但也是作者提交的说明；未验证完整桌面、真实轮换和其他账号，不能把这份记录作为独立实测。试用价值需要覆盖启动、流中断后的结果可见性与正常退出。相对仍用原客户端，插件共享登录会新增审计和维护责任。一个尚未验证的设计是启动时仅展示配置所有权、凭据来源类别、适配范围与预计写入策略，不呈现凭据，比较能否减少误用账户和错误期望；若净收益不明确，保留原生入口。\",\n        \"evidence\": [\n          {\n            \"source_path\": \"docs/verification-0.2.1.md\",\n            \"line_start\": 11,\n            \"line_end\": 25,\n            \"observation\": \"作者说明的实际宿主、模拟和远端覆盖。\",\n            \"kind\": \"author_claim\"\n          },\n          {\n            \"source_path\": \"docs/verification-0.2.1.md\",\n            \"line_start\": 29,\n            \"line_end\": 35,\n            \"observation\": \"明确当前未覆盖的功能和渠道。\",\n            \"kind\": \"author_claim\"\n          },\n          {\n            \"source_path\": \"lib/auth.js\",\n            \"line_start\": 249,\n            \"line_end\": 265,\n            \"observation\": \"退出和刷新相互影响的源码依据。\",\n            \"kind\": \"source_inspection\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"无独立复现、账号使用成本及真实故障恢复耗时\",\n            \"impact\": \"采用结论宜保持观察\",\n            \"next_step\": \"比较 mock 配置错误和换号后的用户诊断时间。\"\n          }\n        ],\n        \"status\": \"partial\"\n      }\n    ]\n  },\n  \"files\": [\n    {\n      \"path\": \"README.md\",\n      \"content\": \"# dsh-llm-codex\\n\\n> 📦 npm 包:[dsh-llm-codex](https://www.npmjs.com/package/dsh-llm-codex)(当前 GitHub 版本 0.2.1;npm 发布独立管理)\\n> · 📚 GitHub:[yequ172672/dsh-codex-subscription](https://github.com/yequ172672/dsh-codex-subscription)\\n> · 📝 [更新日志](CHANGELOG.md) · [GitHub Releases](https://github.com/yequ172672/dsh-codex-subscription/releases)\\n> · 🏷️ 属于 [dsh-plugin](https://github.com/topics/dsh-plugin) 插件话题\\n\\nDSH(DeepSeek Harness)LLM 适配器插件:**直接复用 Codex CLI 的本地登录凭证**,在 DSH 中\\n使用 ChatGPT 订阅模型(gpt-6.1-sol 等),不需要 API Key。\\n\\n这是一个标准的 **dsh 插件包**:包内 `dsh.bundle.patch` 声明使其成为 profile 层,\\n通过官方 `dsh plugin` 命令安装后**自动激活**,无需手工编辑任何 composition 文件。\\n\\n## 版本兼容性\\n\\n| 插件版本 | DSH 桌面端 | 宿主 dsh-llm | 配置模型 |\\n| --- | --- | --- | --- |\\n| 0.2.x | ≥ 44(0.2.0-rc.2) | 0.2.x | 导出 `Config` + 全字段 `.volatile()`,设置页自动生成 |\\n| 0.1.x | ≤ 43(0.1.0-rc.6) | 0.1.x | `settings.yaml` 的 `llm-codex:` 段 |\\n\\n0.1.x 在 DSH ≥ 44 上会装载失败:宿主已删除 `settings.register`(设置服务重构为\\n表单投影),且 `LlmRuntime` 每次调用都会调用 0.1.x `LlmAdapter` 上不存在的\\n`prepareCall`。请使用 0.2.x。\\n\\n**Codex wire 版本**:服务端按 `version` 头门控模型目录 —— 旧默认 `0.144.1` 只返回\\n旧目录且拒绝 `gpt-6.1-sol`(HTTP 400 \\\"not supported … ChatGPT account\\\");0.2.1 默认已对齐 **`0.167.0`**([官方稳定版,2026-11-06](https://learn.chatgpt.com/docs/changelog))。可用配置 `clientVersion` 覆盖,目录查询与推理请求共用同一版本。\\n\\n**验证结果**:0.2.1 已通过 60 项离线回归、`dsh-llm 0.2.0-rc.2` 契约测试，以及 DSH CLI `0.2.2-rc.1` / Cordis `4.1.0` 的隔离安装、bundle 自动激活、真实 Loader、provider 注册、prepareCall 和流式调用测试。真实 ChatGPT 订阅已验证 GPT-6.1 Sol 文本与完整工具回合。详见 [验收记录](docs/verification-0.2.1.md)。\\n\\n**边界**:宿主流式集成使用模拟 SSE,真实后端测试走已安装 adapter。未验证完整桌面 UI/TUI、原生子进程功能或真实令牌轮换。新版宿主安装可能提示旧依赖的 Cordis peer 版本警告;上述实际装载与调用已通过,不代表所有宿主版本都已验证。\\n\\n## 搭配推荐:dsh-session-import-codex\\n\\n配合 [dsh-session-import-codex](https://github.com/xing01l/session-import-codex) 使用\\n效果更佳:它把 Codex 的历史会话导入 DSH(会话 id 形如 `codex-<thread-id>`),与本插件的\\n\\\"凭证/模型复用\\\"互补 —— 在 DSH 里既能用 Codex 订阅模型对话,又能无缝续聊 Codex 里\\n开过的对话,实现\\\"模型 + 历史\\\"全链路打通。\\n\\n```powershell\\ndsh plugin --profile web add dsh-session-import-codex\\n# 迁移(离线流程:先停止 dsh web 进程 → dry-run → 正式导入 → 重启 dsh)\\npnpm --dir \\\"$env:USERPROFILE\\\\.dsh\\\\profiles\\\\web\\\" exec dsh-import-codex --profile web --dry-run\\npnpm --dir \\\"$env:USERPROFILE\\\\.dsh\\\\profiles\\\\web\\\" exec dsh-import-codex --profile web\\n```\\n\\n> ℹ️ `dsh-session-import-codex@0.1.1` 起已正确声明全部依赖,直接安装即可。\\n\\n## 原理\\n\\nCodex CLI(`codex login`)会把 ChatGPT 订阅的 OAuth 令牌写入 `~/.codex/auth.json`(或\\n`CODEX_HOME`)。本插件只读取文件凭证;新版 Codex 的 keyring/ephemeral 存储不在支持范围内,缺少文件不等于没有登录。请检查已有的文件存储或显式 `authFile`,不要为了插件导出或粘贴令牌。参见 [Codex 认证存储说明](https://learn.chatgpt.com/docs/auth)。本插件与 codex CLI **同源读取该文件**,并参照两个成熟实现\\n(参考实现:你的 [oh-my-pi-cn](https://github.com/yequ172672/oh-my-pi-cn) 与\\n[opencodex](https://www.npmjs.com/package/@bitkyc08/opencodex))的 wire 细节:\\n\\n| 凭证形态 | 端点 | 认证 |\\n| --- | --- | --- |\\n| `tokens`(auth_mode: chatgpt,订阅) | `https://chatgpt.com/backend-api/codex/responses` | `Authorization: Bearer <access_token>` + `chatgpt-account-id` + `OpenAI-Beta: responses=experimental` + `originator: pi` + `version` |\\n| `OPENAI_API_KEY`(auth_mode: apikey) | `https://api.openai.com/v1/responses` | `Authorization: Bearer <api_key>` |\\n\\n- **凭证热跟随**:每次请求都重新读 `auth.json`,CLI 登录/换号/登出,DSH 下一次请求自动生效。\\n- **令牌刷新**:access_token 过期(HTTP 401)时用 `refresh_token` 走\\n  `auth.openai.com/oauth/token` 刷新并自动重试一次;刷新成功后默认**原子写回**\\n  auth.json(`writeBack: false` 可关闭)。不写回或写回失败时使用内存刷新结果重试,后续请求继续复用;文件换号、路径切换或登出会使旧内存结果失效;刷新进行中发生这些变化时终止旧请求,避免覆盖新登录。\\n- **模型目录**:优先实时拉取 `GET {base}/codex/models`,失败时回退\\n  `~/.codex/models_cache.json`,再回退内置静态列表。API key 模式使用 `/v1/models`;目录或兜底条目不保证账号有权使用,仍以实际请求结果为准。\\n- **协议**:OpenAI Responses API(`stream: true` SSE),推理摘要、正文、工具调用分别映射为\\n  DSH 的 reasoning / text / tool-call 块,usage 从 `response.completed` 提取。\\n\\n## 目录结构\\n\\n```\\nlib/\\n  index.js      插件入口(注册 provider \\\"codex\\\" + 目录条目 + volatile Config)\\n  adapter.js    CodexAdapter:fetch + SSE → StreamChunk(含 60s 模型目录缓存)\\n  auth.js       auth.json 读取 / 订阅令牌刷新 / 原子写回\\n  serialize.js  harness 消息 → Responses API 请求体\\n  translate.js  Responses SSE 事件 → StreamChunk\\n  sse.js        SSE 字节流解析(Responses 协议无 [DONE])\\n  models.js     模型目录:实时发现 → models_cache.json → 静态兜底\\n  transport.js  可选 HTTP CONNECT 代理(https-proxy-agent + node-fetch)\\n  constants.js  wire 常量(端点/头/上下文窗口)\\ncordis.bundle.yml   dsh.bundle 声明的 profile 层(插件行;安装后自动挂载)\\ntest/serialize.mjs       请求序列化单元测试\\ntest/apply-contract.mjs  0.2.0 宿主装载契约测试(离线)\\ntest/adapter.mjs         模拟 401 重试、请求头与参数回归\\ntest/auth.mjs            假凭证刷新/写回/换号测试(临时目录)\\ntest/models.mjs          模型目录、API 路径、取消与超时\\ntest/translate.mjs       SSE 正文/推理/工具/终结事件回归\\ntest/live-support.mjs    在线测试公共安全设置与已安装包导入\\ntest/smoke.mjs           端到端冒烟测试(不写入或刷新凭据)\\ntest/roundtrip.mjs       真实工具请求→工具结果→模型接续回复\\ntest/version-probe.mjs   client_version 门控探针 + 最小流式对话\\n```\\n\\n## 安装(dsh 官方插件命令)\\n\\n### 前置条件\\n\\n1. **已安装 dsh 本体**(本插件是 dsh 的 profile 层,必须先有 dsh):\\n   ```powershell\\n   npm install -g @deepseek-ai/dsh\\n   dsh --version   # 确认命令可用\\n   ```\\n   > 若提示 `无法将\\\"dsh\\\"项识别为 cmdlet…` / `dsh: command not found`,\\n   > 说明 dsh 尚未安装或不在 PATH,与插件无关。\\n2. **已安装 pnpm**(`dsh plugin` 会转发给它;缺失时 CLI 会提示)。\\n3. **已登录 Codex CLI**:`codex login`(插件直接复用其凭证,无需 API Key)。\\n4. **能访问 chatgpt.com**(国内网络通常需要代理,见下文\\\"机器相关配置\\\")。\\n\\n### 安装插件\\n\\n**安装本次 GitHub Release 0.2.1**(不依赖 npm 是否已更新):\\n\\n```powershell\\ndsh plugin --profile web add https://github.com/yequ172672/dsh-codex-subscription/releases/download/v0.2.1/dsh-llm-codex-0.2.1.tgz\\n```\\n\\n或从 [发行版页面](https://github.com/yequ172672/dsh-codex-subscription/releases/tag/v0.2.1) 下载 tgz 后,把上面的 URL 换成本地文件路径。安装后重启对应 DSH profile。发行版同时提供 SHA256 校验文件。\\n\\n安装 npm 当前已发布的版本(可能落后于 GitHub Release):\\n\\n```powershell\\ndsh plugin --profile web add dsh-llm-codex\\n```\\n\\n本地开发直接加路径(pnpm 会以 `link:` 链接,改动即时生效):\\n\\n```powershell\\ndsh plugin --profile web add D:\\\\CODE\\\\dsh\\\\dsh-llm-codex\\n```\\n\\n`dsh plugin` 做了什么:在 profile 目录里执行 `pnpm add <spec>`,然后把安装结果与\\n`dsh.profile.bundles` 层栈**自动 reconcile** —— 任何声明了 `dsh.bundle.patch` 的依赖\\n自动成为 profile 层,`update` 时新版本获得 bundle 声明也会自动激活,`remove` 后自动\\n移除。**无需手工编辑 cordis.patch.yml。**\\n\\n> 💡 **版本范围建议**:请用**不带版本号**的方式安装(`add dsh-llm-codex`),pnpm 会保存\\n> `^x.y.z` 范围,之后的 `dsh plugin update` 能自动收取更新。若 profile 里依赖被写成\\n> 精确版本(例如 `\\\"dsh-llm-codex\\\": \\\"0.1.0\\\"`,常见于从本地 `link:` 依赖切换或显式指定\\n> 版本号的情况),`update` 会显示 \\\"Already up to date\\\" 而不会升级;重新执行一次不带\\n> 版本号的 `add` 即可回到范围跟踪。另外,刚发布的新版本可能触发 pnpm 的\\n> `minimumReleaseAge` 供应链策略(写入 pnpm-workspace.yaml 的排除清单或短暂提示),\\n> 属正常现象。\\n\\n验证组合结果(不启动服务):\\n\\n```powershell\\ndsh --profile web --dump-config   # 应看到 \\\"# == dsh-llm-codex\\\" 与 llm-codex 行\\n```\\n\\n重启 dsh 后,Web 模型选择器出现 **Codex (ChatGPT 订阅)** provider,插件清单页\\n(设置 → 插件)也会列出 `llm-codex` 条目。\\n\\n## 机器相关配置(不进包)\\n\\nChatGPT 后端通常需要走本地代理;Node 原生 fetch 不读系统代理。\\n\\n**DSH ≥ 44(插件 0.2.x)**:`settings.yaml` 已退役 —— DSH 启动时会把旧\\n`settings.yaml` 的段一次性迁移到 profile entry 配置,之后配置入口有两个:\\n\\n1. **设置页**(推荐):插件装载后 DSH 会按 `Config` 自动生成本插件的配置表单\\n   (字段全部 volatile,改动**热生效、无需重启**)。\\n2. **profile 组合文件** `~/.dsh/profiles/<name>/cordis.patch.yml`:\\n\\n```yaml\\n- id: llm-codex\\n  name: dsh-llm-codex\\n  config:\\n    proxy: http://127.0.0.1:7890\\n```\\n\\n也可用环境变量 `HTTPS_PROXY`(优先级:显式 `proxy` 配置 > `HTTPS_PROXY` >\\n`HTTP_PROXY`;`NO_PROXY` 命中的主机直连)。其他可选字段:`clientVersion`(默认\\n`0.167.0`)、`writeBack`(默认 `true`)、`streamIdleTimeoutMs`、`authFile`、\\n`modelsCacheFile`、`staticModels`(显式模型目录)。\\n\\n选用 codex 作为默认模型(`cordis.patch.yml`):\\n\\n```yaml\\n- id: agent-default-model\\n  name: \\\"@deepseek-ai/dsh-agent-default-model\\\"\\n  config:\\n    provider: codex\\n    model: gpt-6.1-sol\\n    reasoningEffort: medium\\n```\\n\\n## 发布到 npm(dsh 插件库)\\n\\ndsh 的\\\"插件库\\\"即 npm registry:`dsh.bundle.patch` 声明就是插件身份。\\n\\n```powershell\\nnpm login\\nnpm publish            # 仓库目录内执行\\n# 任何机器上:\\ndsh plugin --profile web add dsh-llm-codex\\ndsh plugin --profile web update          # 升级所有 profile 插件\\ndsh plugin --profile web remove dsh-llm-codex   # 移除\\n```\\n\\n发布前检查:`files` 字段含 `lib` 与 `cordis.bundle.yml`;`dsh.bundle.patch` 指向的\\npatch 文件只含插件行,不含任何机器相关的配置。\\n\\n## 测试\\n\\n```powershell\\nnpm test                              # 全部离线回归 + 0.2.0 装载契约测试\\nnpm run test:smoke                    # 文本对话(默认模型 gpt-6.1-sol)\\nnpm run test:smoke -- gpt-5.5         # 指定模型\\nnpm run test:smoke -- gpt-6.1-sol --tools   # 额外验证工具调用路径\\nnpm run test:roundtrip                # 完整工具调用与历史回放\\nnpm run test:probe                    # client_version 门控探针 + 最小流式对话\\n```\\n\\n冒烟测试输出凭证形态、模型目录(实时拉取)、一次真实流式对话的结果与 usage。\\n在线测试默认只读(`writeBack: false`)且禁止刷新令牌,不会改写 auth.json 或轮换保存的刷新令牌。收到 401 时请通过 Codex 自己重新登录后再测。必须启用 TLS 证书校验。需要走代理时设置 `CODEX_TEST_PROXY` 或 `HTTPS_PROXY`(如 `http://127.0.0.1:7890`)。\\n\\n```powershell\\n$env:NODE_TLS_REJECT_UNAUTHORIZED = \\\"1\\\"\\n$env:CODEX_TEST_PROXY = \\\"http://127.0.0.1:7890\\\" # 仅在需要且该代理实际可用时\\n# 可选:测试已安装的发行包,而不是当前源码\\n$env:CODEX_TEST_PACKAGE_ROOT = \\\"C:\\\\path\\\\to\\\\profile\\\\node_modules\\\\dsh-llm-codex\\\"\\nnpm run test:smoke\\nnpm run test:roundtrip\\n```\\n\\n## 故障排查\\n\\n| 现象 | 处理 |\\n| --- | --- |\\n| `MISSING_CREDENTIAL:无法读取 Codex 凭证文件` | 检查 authFile/CODEX_HOME 与文件存储;keyring/ephemeral 登录不提供该文件 |\\n| `TRANSPORT:Connect Timeout` | 本机直连 ChatGPT 后端被墙;配置 `proxy`(见上文) |\\n| HTTP 401 且刷新失败 | 订阅过期或被风控;运行 `codex login` 重新登录 |\\n| HTTP 429 | 订阅额度/限流,稍后重试 |\\n| `INVALID_REQUEST:System messages are not allowed` | 系统提示已自动改走 `instructions` 字段,不应出现;如出现请升级插件 |\\n| `INVALID_REQUEST:Unsupported parameter` | 订阅后端拒绝 `max_output_tokens`/`temperature`/`stop`,适配器已自动剥离;如仍出现请升级插件 |\\n| `The 'gpt-6.1-sol' model is not supported … ChatGPT account` | `client_version` 太旧被服务端门控;升级插件(默认已 0.167.0)或把 `clientVersion` 配成与本机 codex 一致的版本 |\\n| 模型列表只有旧模型(gpt-5.6 系) | 实时发现被 0.144.1 旧版本头门控;同上调整 `clientVersion` |\\n| 模型列表为空 | 实时发现失败且 models_cache.json 不可读时使用内置静态列表 |\\n\\n## 注意事项\\n\\n- 本插件会读取并(在刷新时)改写 `~/.codex/auth.json`,与 codex CLI 行为一致;如不希望\\n  写回,设置 `writeBack: false`(刷新后的令牌只保留在当前进程中;重启后需要重新取得有效凭证,原刷新令牌可能已轮换)。\\n- 适配器为文本 only:图片内容会以 `UNSUPPORTED_CONTENT` 拒绝。\\n- 订阅额度由 OpenAI 按账号计量,与 codex CLI 共用同一配额。\\n\\n## 0.2.1 兼容性修复\\n\\n- 默认 wire 版本更新为 Codex CLI 0.167.0;空白配置也使用同一默认值。静态目录增加 GPT-6.1 Terra,并将 6.1 系列上下文兜底校正为当天在线目录返回的 500,000 tokens。\\n- 修复关闭凭证写回时的 401 重试及进程内令牌复用。\\n- 恢复只有 done 事件的正文/工具参数,修复工具调用完成状态,处理嵌套失败/截断及 usage。\\n- 修复 API key 模式模型目录地址,为目录请求保留 10 秒超时并传播调用方取消。\\n- staticModels 可配置 defaultEffort/efforts;序列化保留模型支持的 none/minimal,不发送 Responses 不支持的 stop 参数。\\n- 图片仍不受支持,包括工具结果内的图片;现在明确拒绝而不是静默丢弃。\\n\\n官方协议参考:[Responses 流事件](https://developers.openai.com/api/reference/resources/responses/streaming-events)、[推理等级](https://developers.openai.com/api/docs/guides/reasoning)。\\n\"\n    },\n    {\n      \"path\": \"package.json\",\n      \"content\": \"{\\n  \\\"name\\\": \\\"dsh-llm-codex\\\",\\n  \\\"version\\\": \\\"0.2.1\\\",\\n  \\\"description\\\": \\\"DSH LLM 适配器插件:复用 Codex CLI 本地登录凭证(~/.codex/auth.json)在 DSH 中直接使用 ChatGPT 订阅模型\\\",\\n  \\\"type\\\": \\\"module\\\",\\n  \\\"main\\\": \\\"lib/index.js\\\",\\n  \\\"exports\\\": {\\n    \\\".\\\": \\\"./lib/index.js\\\"\\n  },\\n  \\\"files\\\": [\\n    \\\"lib\\\",\\n    \\\"cordis.bundle.yml\\\",\\n    \\\"CHANGELOG.md\\\",\\n    \\\"docs\\\"\\n  ],\\n  \\\"engines\\\": {\\n    \\\"node\\\": \\\">=20\\\"\\n  },\\n  \\\"scripts\\\": {\\n    \\\"test\\\": \\\"node --test test/serialize.mjs test/translate.mjs test/auth.mjs test/adapter.mjs test/models.mjs && node test/apply-contract.mjs\\\",\\n    \\\"test:smoke\\\": \\\"node test/smoke.mjs\\\",\\n    \\\"test:probe\\\": \\\"node test/version-probe.mjs\\\",\\n    \\\"test:roundtrip\\\": \\\"node test/roundtrip.mjs\\\"\\n  },\\n  \\\"keywords\\\": [\\n    \\\"dsh\\\",\\n    \\\"deepseek-harness\\\",\\n    \\\"cordis\\\",\\n    \\\"llm\\\",\\n    \\\"adapter\\\",\\n    \\\"codex\\\",\\n    \\\"chatgpt\\\"\\n  ],\\n  \\\"license\\\": \\\"MIT\\\",\\n  \\\"repository\\\": {\\n    \\\"type\\\": \\\"git\\\",\\n    \\\"url\\\": \\\"git+https://github.com/yequ172672/dsh-codex-subscription.git\\\"\\n  },\\n  \\\"dsh\\\": {\\n    \\\"bundle\\\": {\\n      \\\"patch\\\": \\\"./cordis.bundle.yml\\\"\\n    }\\n  },\\n  \\\"dependencies\\\": {\\n    \\\"@deepseek-ai/dsh-llm\\\": \\\"0.2.0-rc.2\\\",\\n    \\\"@deepseek-ai/dsh-timeout\\\": \\\"0.2.0-rc.2\\\",\\n    \\\"@deepseek-ai/schemastery\\\": \\\"^3.18.4\\\",\\n    \\\"eventsource-parser\\\": \\\"^3.1.1\\\",\\n    \\\"https-proxy-agent\\\": \\\"^7.0.6\\\",\\n    \\\"node-fetch\\\": \\\"^3.3.2\\\"\\n  }\\n}\\n\"\n    },\n    {\n      \"path\": \"cordis.bundle.yml\",\n      \"content\": \"# dsh-llm-codex bundle patch —— 随包分发的 profile 层。\\n#\\n# 由 `dsh plugin --profile <name> add dsh-llm-codex` 自动挂载:\\n# reconcile 发现包声明了 dsh.bundle 后,会自动把本包加入\\n# profile package.json 的 dsh.profile.bundles 层栈,无需手工编辑\\n# cordis.patch.yml。\\n#\\n# 机器相关的配置(如 proxy)请放 profile entry 的 config(或 DSH 设置页),不进本文件。\\n- insert:\\n    - id: llm-codex\\n      name: 'dsh-llm-codex'\\n\"\n    },\n    {\n      \"path\": \"lib/index.js\",\n      \"content\": \"/**\\n * dsh-llm-codex:在 DSH 中注册 `codex` LLM provider,复用 Codex CLI 本地\\n * 登录凭证(~/.codex/auth.json),让 ChatGPT 订阅模型(gpt-6.1-sol 等)直接\\n * 出现在 DSH 的模型选择器里。\\n *\\n * 组成方式(与 @deepseek-ai/dsh-llm-pi-ai / dsh-llm-deepseek 同构):\\n *   - id: llm-codex\\n *     name: dsh-llm-codex\\n *\\n * DSH ≥ 44(宿主 dsh-llm 0.2.x)的配置模型:\\n *   - 本插件导出 `Config`,字段全部 `.volatile()`:Loader 把变更原地提交进\\n *     运行中的引用(`.get()` 实时可见),不重启插件;设置页由 Config 表单\\n *     自动生成(settingsNs = loader entry id)。\\n *   - 可配置字段(设置 → 本插件配置,或 profile cordis.patch.yml 的 entry config):\\n *     clientVersion / writeBack / streamIdleTimeoutMs / proxy / authFile /\\n *     modelsCacheFile / staticModels。\\n */\\n\\nimport z from '@deepseek-ai/schemastery';\\nimport { MAX_TIMER_DELAY_MS } from '@deepseek-ai/dsh-timeout';\\n\\nimport { CodexAdapter } from './adapter.js';\\nimport { CodexCredentials } from './auth.js';\\nimport { DEFAULT_CODEX_CLIENT_VERSION } from './constants.js';\\nimport { createTransport, resolveProxyUrl } from './transport.js';\\n\\nexport const name = 'llm-codex';\\nexport const inject = ['llm'];\\n\\n/** 本插件唯一的 provider 路由。 */\\nexport const PROVIDER = 'codex';\\n\\n/** 目录条目 ns 的兜底值;实际取 loader entry id(cordis.bundle.yml 里为 llm-codex)。 */\\nconst DEFAULT_SETTINGS_NS = 'llm-codex';\\n\\nconst DEFAULT_STREAM_IDLE_TIMEOUT_MS = 300_000;\\n\\nexport const Config = z.object({\\n  clientVersion: z.string().default(DEFAULT_CODEX_CLIENT_VERSION).volatile(),\\n  writeBack: z.boolean().default(true).volatile(),\\n  streamIdleTimeoutMs: z\\n    .number()\\n    .min(Number.MIN_VALUE)\\n    .max(MAX_TIMER_DELAY_MS)\\n    .default(DEFAULT_STREAM_IDLE_TIMEOUT_MS)\\n    .volatile(),\\n  proxy: z.string().volatile(),\\n  authFile: z.string().volatile(),\\n  modelsCacheFile: z.string().volatile(),\\n  staticModels: z\\n    .array(\\n      z.object({\\n        id: z.string().required(),\\n        name: z.string(),\\n        contextWindow: z.number().min(1),\\n        maxTokens: z.number().min(1),\\n        defaultEffort: z.string(),\\n        efforts: z.array(z.string()),\\n      }),\\n    )\\n    .volatile(),\\n});\\n\\n/** 展开配置:volatile 字段读 `.get()`,普通字段原样(兼容编程式构造)。 */\\nfunction plainConfig(config) {\\n  const plain = {};\\n  for (const [key, value] of Object.entries(config ?? {})) {\\n    plain[key] = typeof value?.get === 'function' ? value.get() : value;\\n  }\\n  return plain;\\n}\\n\\n/** 把原始配置解析为安全默认值填充的连接事实。 */\\nfunction resolveOptions(raw) {\\n  const source = raw ?? {};\\n  const clientVersion =\\n    typeof source.clientVersion === 'string' && source.clientVersion.trim().length > 0\\n      ? source.clientVersion.trim()\\n      : DEFAULT_CODEX_CLIENT_VERSION;\\n  const streamIdleTimeoutMs =\\n    Number.isFinite(source.streamIdleTimeoutMs) && source.streamIdleTimeoutMs > 0\\n      ? source.streamIdleTimeoutMs\\n      : DEFAULT_STREAM_IDLE_TIMEOUT_MS;\\n  return {\\n    clientVersion,\\n    writeBack: source.writeBack !== false,\\n    streamIdleTimeoutMs,\\n    proxy: typeof source.proxy === 'string' && source.proxy.trim().length > 0 ? source.proxy.trim() : undefined,\\n    authFile: typeof source.authFile === 'string' && source.authFile.length > 0 ? source.authFile : undefined,\\n    modelsCacheFile:\\n      typeof source.modelsCacheFile === 'string' && source.modelsCacheFile.length > 0\\n        ? source.modelsCacheFile\\n        : undefined,\\n    staticModels:\\n      Array.isArray(source.staticModels) && source.staticModels.length > 0 ? source.staticModels : undefined,\\n  };\\n}\\n\\nexport function apply(ctx, config) {\\n  let lastGood;\\n\\n  const options = () => {\\n    try {\\n      const next = resolveOptions(plainConfig(config));\\n      lastGood = next;\\n      return next;\\n    } catch (error) {\\n      if (lastGood === undefined) throw error;\\n      ctx.logger?.error?.('llm-codex: 配置无效,保留最后一次有效配置');\\n      ctx.logger?.error?.(error);\\n      return lastGood;\\n    }\\n  };\\n\\n  // 先求值一次:配置非法时在装载期立刻失败(loud fail)\\n  options();\\n\\n  // 传输对象按代理地址缓存;代理配置变化时自动重建\\n  let transportCache = { key: undefined, promise: undefined };\\n  const getTransport = () => {\\n    const key = resolveProxyUrl(options()) ?? '';\\n    if (transportCache.promise === undefined || transportCache.key !== key) {\\n      transportCache = { key, promise: createTransport(options()) };\\n    }\\n    return transportCache.promise;\\n  };\\n\\n  const credentials = new CodexCredentials(() => ({\\n    ...options(),\\n    fetch: (url, init) => getTransport().then((transport) => transport.fetch(url, init)),\\n  }));\\n  const adapter = new CodexAdapter({ options, credentials, transport: getTransport });\\n\\n  // 0.2.0:设置文档的命名空间就是 loader entry id,表单由 Config 投影而来\\n  const settingsNs = ctx.fiber?.entry?.options?.id ?? DEFAULT_SETTINGS_NS;\\n\\n  ctx.llm.registerConfigurableProviders([\\n    {\\n      provider: PROVIDER,\\n      displayName: 'Codex (ChatGPT 订阅)',\\n      settingsNs,\\n      settingsPath: [],\\n    },\\n  ]);\\n\\n  // 路由集合恒定(单 provider),注册一次即可;volatile 配置由每次请求重新\\n  // 求值的 options() 吸收,无需在 loader/volatile-update 上重注册。\\n  ctx.llm.registerAdapter([PROVIDER], adapter);\\n}\\n\\nconst plugin = { name, inject, apply, Config };\\nexport default plugin;\\n\"\n    },\n    {\n      \"path\": \"lib/adapter.js\",\n      \"content\": \"/**\\n * CodexAdapter:复用 Codex CLI 本地凭证的 LLM 适配器。\\n *\\n * 传输层与 dsh-llm-deepseek 同构:fetch + SSE → harness StreamChunk;\\n * 凭证按请求解析(auth.json 热跟随),401 时刷新订阅令牌并重试一次。\\n */\\n\\nimport {\\n  LlmAdapter,\\n  LlmError,\\n  ProviderRequestId,\\n  ReasoningEffortId,\\n  attributionHeaders,\\n} from '@deepseek-ai/dsh-llm';\\nimport { idleWatchdog, timeoutOf } from '@deepseek-ai/dsh-timeout';\\n\\nimport { CODEX_HEADERS, CODEX_HEADER_VALUES, resolveClientVersion, DEFAULT_MAX_TOKENS } from './constants.js';\\nimport { buildCatalog, reasoningInfo } from './models.js';\\nimport { serializeRequest } from './serialize.js';\\nimport { parseSse } from './sse.js';\\nimport { createTransport } from './transport.js';\\nimport { translate } from './translate.js';\\n\\nconst STREAM_IDLE_TIMEOUT_CODE = 'LLM_STREAM_IDLE_TIMEOUT';\\nconst DEFAULT_STREAM_IDLE_TIMEOUT_MS = 300_000;\\nconst DEFAULT_REASONING_EFFORTS = ['low', 'medium', 'high', 'xhigh', 'max', 'ultra'];\\n/** 模型目录内存缓存时长:0.2.x 宿主每次模型调用都会经 resolveModel 问一次目录。 */\\nconst CATALOG_TTL_MS = 60_000;\\n\\nfunction providerRetryAfterMs(value) {\\n  if (value === null) return undefined;\\n  if (/^\\\\d+$/.test(value)) {\\n    const delay = Number(value) * 1000;\\n    return Number.isFinite(delay) && delay > 0 ? delay : undefined;\\n  }\\n  const delay = Date.parse(value) - Date.now();\\n  return Number.isFinite(delay) && delay > 0 ? delay : undefined;\\n}\\n\\nfunction requestId(headers) {\\n  const value = headers.get('x-request-id') ?? headers.get('x-req-id');\\n  return value === null || value.length === 0 ? undefined : ProviderRequestId(value);\\n}\\n\\n/** 把 HTTP 状态映射为稳定错误码(与 dsh-llm-deepseek 同 taxonomy)。 */\\nfunction httpErrorCode(status, error) {\\n  if (status === 401 || status === 403) return 'AUTH';\\n  const detail = [error?.code, error?.type, error?.message].filter(Boolean).join(' ');\\n  if (status === 429) return 'RATE_LIMIT';\\n  if (status === 400) return 'INVALID_REQUEST';\\n  if (status >= 500) return 'SERVER';\\n  return `HTTP_${status}`;\\n}\\n\\nexport class CodexAdapter extends LlmAdapter {\\n  /**\\n   * @param options - `() => resolved config`,每次请求重新求值以支持设置热更新。\\n   * @param credentials - CodexCredentials 实例。\\n   * @param transport - `() => Promise<{ fetch, toWebStream }>` 传输对象工厂(代理支持);\\n   *   缺省按 options 自动构造(同样感知 proxy 配置)。\\n   * @param fetchImpl - 可注入的 fetch(测试用),覆盖 transport。\\n   */\\n  constructor({ options, credentials, transport, fetchImpl }) {\\n    super();\\n    this.options = options;\\n    this.credentials = credentials;\\n    this.transport =\\n      typeof transport === 'function' ? transport : async () => createTransport(this.options());\\n    this.fetchImpl = typeof fetchImpl === 'function' ? fetchImpl : undefined;\\n    this.catalogCache = undefined;\\n  }\\n\\n  providerInfo(provider) {\\n    return { id: provider, name: 'Codex (ChatGPT 订阅)' };\\n  }\\n\\n  providerRetryPolicy() {\\n    return undefined; // 使用 harness 的默认重试策略\\n  }\\n\\n  /**\\n   * 组装模型目录,带 60s 内存缓存(按凭证形态/账号/版本/显式目录做键)。\\n   * 0.2.x 宿主在 prepareCall → resolveModel 路径上每次调用都会问目录,\\n   * 无缓存就意味着每轮对话先打一轮 /codex/models。\\n   * @returns `{ config, creds, catalog }`,creds 仍按请求即时读取(热跟随)。\\n   */\\n  async resolveCatalog(signal) {\\n    signal?.throwIfAborted();\\n    const config = this.options();\\n    const creds = await this.credentials.current();\\n    const transport = await this.transport();\\n    const key = JSON.stringify([\\n      creds.mode,\\n      creds.baseURL,\\n      creds.accountId ?? '',\\n      resolveClientVersion(config.clientVersion),\\n      config.modelsCacheFile,\\n      config.proxy,\\n      config.staticModels ?? null,\\n    ]);\\n    const now = Date.now();\\n    const hit = this.catalogCache;\\n    let catalog;\\n    if (hit !== undefined && hit.key === key && hit.expiresAt > now) {\\n      catalog = hit.value;\\n    } else {\\n      catalog = await buildCatalog(creds, config, signal, transport);\\n      this.catalogCache = { key, expiresAt: now + CATALOG_TTL_MS, value: catalog };\\n    }\\n    signal?.throwIfAborted();\\n    return { config, creds, catalog };\\n  }\\n\\n  async listModels(provider) {\\n    const { catalog } = await this.resolveCatalog();\\n    return catalog.map((entry) => ({\\n      provider,\\n      id: entry.id,\\n      name: entry.name,\\n      inputModalities: ['text'],\\n    }));\\n  }\\n\\n  async resolveModel(provider, model, signal) {\\n    const { config, creds, catalog } = await this.resolveCatalog(signal);\\n    const entry = catalog.find((item) => item.id === model);\\n    return {\\n      provider,\\n      id: model,\\n      name: entry?.name ?? model,\\n      inputModalities: ['text'],\\n      context: { contextWindow: entry?.contextWindow ?? 272_000 },\\n      // ChatGPT 订阅后端不支持 max_output_tokens(HTTP 400 \\\"Unsupported parameter\\\"),\\n      // 因此订阅模式不物化输出上限(用后端默认);仅官方 API key 模式物化。\\n      ...(creds.mode === 'apikey'\\n        ? { defaultMaxTokens: entry?.maxTokens ?? config.maxTokens ?? DEFAULT_MAX_TOKENS }\\n        : {}),\\n      reasoning: reasoningInfo(entry ?? {\\n        id: model,\\n        name: model,\\n        contextWindow: 272_000,\\n        maxTokens: DEFAULT_MAX_TOKENS,\\n        defaultEffort: 'medium',\\n        efforts: DEFAULT_REASONING_EFFORTS,\\n      }),\\n    };\\n  }\\n\\n  async *stream(options) {\\n    const config = this.options();\\n    const consumer = new AbortController();\\n    let watchdog;\\n    try {\\n      watchdog = idleWatchdog(\\n        options.signal === undefined ? consumer.signal : AbortSignal.any([options.signal, consumer.signal]),\\n        config.streamIdleTimeoutMs ?? DEFAULT_STREAM_IDLE_TIMEOUT_MS,\\n        STREAM_IDLE_TIMEOUT_CODE,\\n      );\\n    } catch (error) {\\n      consumer.abort();\\n      throw error;\\n    }\\n    const iterator = this.request(options, watchdog.signal, () => watchdog.pulse())[Symbol.asyncIterator]();\\n    let exhausted = false;\\n    try {\\n      while (true) {\\n        const result = await watchdog.next(iterator);\\n        if (result.done) {\\n          exhausted = true;\\n          return;\\n        }\\n        yield result.value;\\n      }\\n    } catch (error) {\\n      if (timeoutOf(watchdog.signal, STREAM_IDLE_TIMEOUT_CODE) !== undefined) {\\n        throw new LlmError(\\n          `Codex stream idle timeout after ${config.streamIdleTimeoutMs ?? DEFAULT_STREAM_IDLE_TIMEOUT_MS}ms`,\\n          'TIMEOUT',\\n          { cause: error },\\n        );\\n      }\\n      if (options.signal?.aborted) {\\n        throw new LlmError('Codex request aborted by caller', 'ABORTED', { cause: error });\\n      }\\n      if (error instanceof LlmError) throw error;\\n      throw new LlmError('Codex API stream failed', 'TRANSPORT', { cause: error });\\n    } finally {\\n      consumer.abort('Codex stream consumer stopped');\\n      if (!exhausted && iterator.return !== undefined) {\\n        try {\\n          await iterator.return();\\n        } catch {\\n          // 传输层清理失败可忽略\\n        }\\n      }\\n      try {\\n        watchdog[Symbol.dispose]?.();\\n      } catch {\\n        // 计时器清理失败可忽略\\n      }\\n    }\\n  }\\n\\n  async *request(options, signal, onComment) {\\n    const config = this.options();\\n    const body = serializeRequest(options);\\n    let retried = false;\\n\\n    while (true) {\\n      const creds = await this.credentials.current();\\n      // ChatGPT 订阅后端是 Responses 协议的受限实现,以下标准字段会被拒绝\\n      // (HTTP 400 \\\"Unsupported parameter: …\\\"):max_output_tokens / temperature / stop。\\n      // 订阅模式一律剥离,改用后端默认;官方 API key 模式不受影响。\\n      if (creds.mode === 'chatgpt') {\\n        delete body.max_output_tokens;\\n        delete body.temperature;\\n        delete body.stop;\\n      }\\n      const payload = JSON.stringify(body);\\n      const headers = {\\n        authorization: `Bearer ${creds.mode === 'apikey' ? creds.apiKey : creds.accessToken}`,\\n        'content-type': 'application/json',\\n        accept: 'text/event-stream',\\n        ...attributionHeaders(),\\n      };\\n\\n      let url;\\n      if (creds.mode === 'apikey') {\\n        url = `${creds.baseURL}/responses`;\\n      } else {\\n        headers[CODEX_HEADERS.BETA] = CODEX_HEADER_VALUES.BETA_RESPONSES;\\n        headers[CODEX_HEADERS.ORIGINATOR] = CODEX_HEADER_VALUES.ORIGINATOR;\\n        headers[CODEX_HEADERS.VERSION] = resolveClientVersion(config.clientVersion);\\n        if (creds.accountId) headers[CODEX_HEADERS.ACCOUNT_ID] = creds.accountId;\\n        if (options.sessionId !== undefined) {\\n          const sid = String(options.sessionId);\\n          headers[CODEX_HEADERS.CONVERSATION_ID] = sid;\\n          headers[CODEX_HEADERS.SESSION_ID] = sid;\\n          headers[CODEX_HEADERS.REQUEST_ID] = sid;\\n        }\\n        url = `${creds.baseURL}/codex/responses`;\\n      }\\n\\n      let response;\\n      try {\\n        const transport = await this.transport();\\n        const doFetch = this.fetchImpl ?? transport.fetch;\\n        response = await doFetch(url, { method: 'POST', headers, body: payload, signal });\\n      } catch (error) {\\n        if (signal.aborted) throw error;\\n        throw new LlmError(`Codex API 请求 ${url} 失败`, 'TRANSPORT', { cause: error });\\n      }\\n\\n      if (!response.ok) {\\n        let message = `Codex API error (HTTP ${response.status})`;\\n        let providerError;\\n        try {\\n          const json = await response.json();\\n          providerError = json?.error ?? json;\\n          if (typeof providerError?.message === 'string' && providerError.message.length > 0) {\\n            message = providerError.message;\\n          } else if (typeof providerError?.detail === 'string' && providerError.detail.length > 0) {\\n            message = providerError.detail;\\n          }\\n        } catch {\\n          // 保留默认消息\\n        }\\n        const delay = providerRetryAfterMs(response.headers.get('retry-after'));\\n        const id = requestId(response.headers);\\n\\n        if (response.status === 401 && creds.mode === 'chatgpt' && !retried) {\\n          retried = true;\\n          await this.credentials.refresh(); // current() 复用内存刷新结果并重新检查换号/登出\\n          continue;\\n        }\\n\\n        throw new LlmError(message, httpErrorCode(response.status, providerError), {\\n          status: response.status,\\n          ...(delay === undefined ? {} : { providerRetryAfterMs: delay }),\\n          ...(id === undefined ? {} : { requestId: id }),\\n        });\\n      }\\n\\n      if (!response.body) throw new LlmError('Codex API 返回了空响应体', 'EMPTY_RESPONSE');\\n      yield* translate(parseSse(response.body, onComment));\\n      return;\\n    }\\n  }\\n}\\n\"\n    },\n    {\n      \"path\": \"lib/auth.js\",\n      \"content\": \"/**\\n * Codex CLI 本地凭证的读取与刷新。\\n *\\n * 凭证来源是 codex CLI 的 `~/.codex/auth.json`(CODEX_HOME 可覆盖),与 CLI\\n * 完全同源,因此「用户已登录的 codex 凭证」天然被复用:CLI 登录/退出/换号,\\n * 本插件下一次请求自动跟随。文件里两种形态:\\n *\\n * - `OPENAI_API_KEY`(auth_mode: apikey)→ 官方 API:`api.openai.com/v1/responses`\\n * - `tokens`(auth_mode: chatgpt)→ ChatGPT 订阅:`chatgpt.com/backend-api/codex/responses`,\\n *   Bearer `tokens.access_token` + `chatgpt-account-id: tokens.account_id`\\n *\\n * 订阅 access_token 过期(HTTP 401)时,用 `tokens.refresh_token` 走\\n * `auth.openai.com/oauth/token` 刷新一次;刷新成功后默认把新令牌原子写回\\n * auth.json(codex CLI 自身也会这么做,保证两边凭证始终一致),`writeBack:\\n * false` 可关闭。\\n */\\n\\nimport { readFile, rename, writeFile } from 'node:fs/promises';\\nimport { createHash } from 'node:crypto';\\nimport os from 'node:os';\\nimport path from 'node:path';\\n\\nimport { LlmError } from '@deepseek-ai/dsh-llm';\\n\\nimport {\\n  CHATGPT_BASE_URL,\\n  CODEX_OAUTH_CLIENT_ID,\\n  CODEX_OAUTH_TOKEN_URL,\\n  OPENAI_API_BASE_URL,\\n} from './constants.js';\\n\\nconst REFRESH_TIMEOUT_MS = 15_000;\\n\\n// 只在原凭证文件未变化时复用刷新结果,CLI 换号/登出后立即失效。\\nfunction authFingerprint(auth) {\\n  return createHash('sha256').update(JSON.stringify(auth)).digest('hex');\\n}\\n\\n/** 解析 Codex 配置目录:显式配置 > CODEX_HOME > ~/.codex。 */\\nexport function codexHomeDir(override) {\\n  if (typeof override === 'string' && override.trim().length > 0) return override;\\n  const env = process.env.CODEX_HOME;\\n  if (typeof env === 'string' && env.trim().length > 0) return env;\\n  return path.join(os.homedir(), '.codex');\\n}\\n\\nexport function defaultAuthFile(override) {\\n  if (typeof override === 'string' && override.trim().length > 0) return override;\\n  return path.join(codexHomeDir(), 'auth.json');\\n}\\n\\nexport function defaultModelsCacheFile(override) {\\n  if (typeof override === 'string' && override.trim().length > 0) return override;\\n  return path.join(codexHomeDir(), 'models_cache.json');\\n}\\n\\n/** 读取 codex CLI 的 auth.json;缺失/损坏时抛 MISSING_CREDENTIAL。 */\\nexport async function readAuthFile(authFile) {\\n  let raw;\\n  try {\\n    raw = await readFile(authFile, 'utf8');\\n  } catch (error) {\\n    throw new LlmError(\\n      `无法读取 Codex 凭证文件 ${authFile}:本插件仅支持文件凭证;Codex 使用 keyring/ephemeral 存储时不会提供可读 auth.json。请检查 authFile/CODEX_HOME 和 Codex 登录存储方式。`,\\n      'MISSING_CREDENTIAL',\\n      { cause: error },\\n    );\\n  }\\n  try {\\n    return JSON.parse(raw);\\n  } catch (error) {\\n    throw new LlmError(`Codex 凭证文件 ${authFile} 不是合法 JSON。`, 'MISSING_CREDENTIAL', { cause: error });\\n  }\\n}\\n\\n/**\\n * 从 auth.json 解析出当前生效的凭证形态。\\n * 优先级与 codex CLI 一致:显式 auth_mode 优先;否则有 OPENAI_API_KEY 走\\n * API key,否则有 tokens 走 ChatGPT 订阅。\\n */\\nexport function resolveCredentials(auth) {\\n  const mode = typeof auth?.auth_mode === 'string' ? auth.auth_mode : undefined;\\n  const apiKey =\\n    typeof auth?.OPENAI_API_KEY === 'string' && auth.OPENAI_API_KEY.trim().length > 0\\n      ? auth.OPENAI_API_KEY.trim()\\n      : undefined;\\n  const tokens = auth?.tokens;\\n  const accessToken =\\n    tokens && typeof tokens.access_token === 'string' && tokens.access_token.length > 0\\n      ? tokens.access_token\\n      : undefined;\\n\\n  if (mode === 'apikey' || (mode === undefined && apiKey && !accessToken)) {\\n    if (!apiKey) throw new LlmError('Codex auth.json 缺少 OPENAI_API_KEY。', 'MISSING_CREDENTIAL');\\n    return { mode: 'apikey', apiKey, baseURL: OPENAI_API_BASE_URL };\\n  }\\n\\n  if (mode === 'chatgpt' || accessToken) {\\n    if (!accessToken) throw new LlmError('Codex auth.json 缺少 tokens.access_token。', 'MISSING_CREDENTIAL');\\n    return {\\n      mode: 'chatgpt',\\n      accessToken,\\n      refreshToken:\\n        tokens && typeof tokens.refresh_token === 'string' && tokens.refresh_token.length > 0\\n          ? tokens.refresh_token\\n          : undefined,\\n      accountId:\\n        tokens && typeof tokens.account_id === 'string' && tokens.account_id.length > 0\\n          ? tokens.account_id\\n          : undefined,\\n      baseURL: CHATGPT_BASE_URL,\\n    };\\n  }\\n\\n  throw new LlmError(\\n    'Codex auth.json 中既没有 OPENAI_API_KEY 也没有 tokens;请先运行 \\\"codex login\\\"。',\\n    'MISSING_CREDENTIAL',\\n  );\\n}\\n\\n/** 通过 auth.openai.com 的 refresh_token grant 刷新 ChatGPT 订阅令牌。 */\\nexport async function refreshChatgptTokens(refreshToken, fetchImpl = fetch) {\\n  let response;\\n  try {\\n    response = await fetchImpl(CODEX_OAUTH_TOKEN_URL, {\\n      method: 'POST',\\n      headers: { 'content-type': 'application/x-www-form-urlencoded' },\\n      body: new URLSearchParams({\\n        grant_type: 'refresh_token',\\n        refresh_token: refreshToken,\\n        client_id: CODEX_OAUTH_CLIENT_ID,\\n      }),\\n      signal: AbortSignal.timeout(REFRESH_TIMEOUT_MS),\\n    });\\n  } catch (error) {\\n    throw new LlmError('Codex 令牌刷新请求失败', 'TRANSPORT', { cause: error });\\n  }\\n  const bodyText = await response.text();\\n  if (!response.ok) {\\n    throw new LlmError(\\n      `Codex 令牌刷新失败(HTTP ${response.status}):${bodyText.slice(0, 200)}`,\\n      'AUTH',\\n      { status: response.status },\\n    );\\n  }\\n  let data;\\n  try {\\n    data = JSON.parse(bodyText);\\n  } catch {\\n    throw new LlmError('Codex 令牌刷新返回了无法解析的响应。', 'AUTH');\\n  }\\n  if (typeof data.access_token !== 'string' || data.access_token.length === 0) {\\n    throw new LlmError('Codex 令牌刷新响应缺少 access_token。', 'AUTH');\\n  }\\n  return {\\n    accessToken: data.access_token,\\n    refreshToken:\\n      typeof data.refresh_token === 'string' && data.refresh_token.length > 0\\n        ? data.refresh_token\\n        : refreshToken,\\n    expiresIn: typeof data.expires_in === 'number' && data.expires_in > 0 ? data.expires_in : undefined,\\n  };\\n}\\n\\n/** 原子写回 auth.json(临时文件 + rename),保留未知字段,只更新 tokens/last_refresh。 */\\nexport async function writeBackTokens(authFile, auth, refreshed) {\\n  const next = { ...auth };\\n  const tokens = { ...(auth.tokens ?? {}) };\\n  tokens.access_token = refreshed.accessToken;\\n  tokens.refresh_token = refreshed.refreshToken;\\n  if (typeof auth.tokens?.id_token === 'string') tokens.id_token = auth.tokens.id_token;\\n  if (typeof auth.tokens?.account_id === 'string') tokens.account_id = auth.tokens.account_id;\\n  next.tokens = tokens;\\n  next.last_refresh = new Date().toISOString();\\n  if (typeof next.auth_mode === 'string' && next.auth_mode !== 'chatgpt') next.auth_mode = 'chatgpt';\\n  const tmp = `${authFile}.tmp-${process.pid}-${Date.now()}`;\\n  await writeFile(tmp, `${JSON.stringify(next, null, 2)}\\\\n`, 'utf8');\\n  await rename(tmp, authFile);\\n}\\n\\n/**\\n * Codex 凭证管理器:每次请求重读 auth.json(与 codex CLI 保持同步);\\n * 401 时用 refresh_token 刷新一次并(默认)写回 auth.json。\\n * 并发刷新通过共享的 in-flight promise 去重。\\n */\\nexport class CodexCredentials {\\n  /**\\n   * @param config - 配置对象,或返回配置对象的 thunk(设置热更新时配置随每次\\n   *   请求重新求值)。字段:`authFile`、`writeBack`(默认 true)、`fetch`。\\n   */\\n  constructor(config) {\\n    this._options = typeof config === 'function' ? config : () => config ?? {};\\n    this._refreshing = undefined;\\n    this._refreshed = undefined;\\n  }\\n\\n  #options() {\\n    return this._options();\\n  }\\n\\n  get fetchImpl() {\\n    const opts = this.#options();\\n    return typeof opts.fetch === 'function' ? opts.fetch : fetch;\\n  }\\n\\n  get authFile() {\\n    return defaultAuthFile(this.#options().authFile);\\n  }\\n\\n  get writeBack() {\\n    return this.#options().writeBack !== false;\\n  }\\n\\n  #resolveCurrent(authFile, auth) {\\n    const cached = this._refreshed;\\n    if (cached?.authFile === authFile && cached.fingerprint === authFingerprint(auth)) {\\n      return cached.creds;\\n    }\\n    this._refreshed = undefined;\\n    return resolveCredentials(auth);\\n  }\\n\\n  /** 解析当前凭证;文件不变时复用 writeBack:false 的内存刷新结果。 */\\n  async current() {\\n    const authFile = defaultAuthFile(this.#options().authFile);\\n    const auth = await readAuthFile(authFile);\\n    return this.#resolveCurrent(authFile, auth);\\n  }\\n\\n  /** 刷新 ChatGPT 订阅令牌;失败抛 AUTH。并发调用共享同一次刷新。 */\\n  refresh() {\\n    if (this._refreshing !== undefined) return this._refreshing;\\n    this._refreshing = this.#doRefresh().finally(() => {\\n      this._refreshing = undefined;\\n    });\\n    return this._refreshing;\\n  }\\n\\n  async #doRefresh() {\\n    const config = this.#options();\\n    const authFile = defaultAuthFile(config.authFile);\\n    const auth = await readAuthFile(authFile);\\n    const creds = this.#resolveCurrent(authFile, auth);\\n    if (creds.mode !== 'chatgpt' || !creds.refreshToken) {\\n      throw new LlmError('当前 Codex 凭证不是 ChatGPT 订阅模式,无法刷新。', 'AUTH');\\n    }\\n    const refreshed = await refreshChatgptTokens(creds.refreshToken, this.fetchImpl);\\n    // 网络刷新期间用户可能换号、换路径或登出;不能覆盖或继续使用旧账号。\\n    if (defaultAuthFile(this.#options().authFile) !== authFile) {\\n      throw new LlmError('Codex 凭证路径在刷新期间发生变化,请重试。', 'AUTH_CHANGED');\\n    }\\n    const latest = await readAuthFile(authFile);\\n    if (authFingerprint(latest) !== authFingerprint(auth)) {\\n      throw new LlmError('Codex 凭证在刷新期间发生变化,请重试。', 'AUTH_CHANGED');\\n    }\\n    if (config.writeBack !== false) {\\n      try {\\n        await writeBackTokens(authFile, auth, refreshed);\\n      } catch (error) {\\n        // 写回失败不致命:本次请求继续用内存中的新令牌,下次重启会重新刷新\\n        console.error(`[dsh-llm-codex] 写回 ${authFile} 失败:`, error?.message ?? error);\\n      }\\n    }\\n    const next = { ...creds, accessToken: refreshed.accessToken, refreshToken: refreshed.refreshToken };\\n    this._refreshed = { authFile, fingerprint: authFingerprint(auth), creds: next };\\n    return next;\\n  }\\n}\\n\"\n    },\n    {\n      \"path\": \"docs/verification-0.2.1.md\",\n      \"content\": \"# 0.2.1 验收记录\\n\\n日期：2026-11-08。平台：Windows x64，Node.js 24.14.1，npm 11.21.1。\\n\\n## 版本依据\\n\\n- Codex CLI 最新稳定版：0.167.0；官方更新日志与 npm latest 标签一致。alpha 标签不作为本次兼容基线。\\n- DSH CLI 当前 latest：0.2.2-rc.1。隔离安装使用 Cordis 4.1.0、pnpm 10.34.9。\\n- 插件仍保留现有 dsh-llm / dsh-timeout 0.2.0-rc.2 依赖，避免未经验证的大范围依赖迁移。\\n\\n## 已通过\\n\\n1. `npm test`：60 项离线测试及旧宿主装载契约全部通过。\\n2. 对 lib/*.js、test/*.mjs 运行 `node --check`；`git diff --check` 无错误。\\n3. 发行 tgz 安装到独立 DSH_HOME / codex-test profile。官方 `dsh plugin add` 成功，bundle 自动加入 profile；`--dump-config` 包含 llm-codex。\\n4. 真实 Cordis Loader 按安装后的 profile 解析插件，LlmRuntime 注册 provider / 设置目录成功；prepareCall 正确解析模型上下文和默认参数。\\n5. prepared.stream 经真实宿主和已安装 adapter 消费模拟 SSE，正文、usage 和 stop 状态正确。\\n6. 真实 ChatGPT 后端模型目录返回 8 个可见模型，包括 GPT-6.1 Terra；GPT-6.1 Sol / Terra 当前目录上下文为 500,000。静态兜底使用该样本，不代表所有账号权益。\\n7. GPT-6.1 Sol 最小流式文本测试：返回“你好”，finish 为 stop，usage 正常。\\n8. 完整工具回合：模型请求 add_numbers(2, 3)，本地返回 5，回放工具结果后模型回答 5。\\n\\n## 安全与测试范围\\n\\n- 在线验收使用已存在的 Codex 文件登录。只发送固定测试输入，不读取私人会话，不打印 token、账号 ID 或凭据内容。\\n- 不写入 auth.json，不进行真实令牌刷新，避免轮换用户保存的刷新令牌。真实刷新失败和并发切换行为通过假凭据测试覆盖。\\n- 全程启用 TLS 校验；通过实际已配置的系统代理连接。未修改永久代理、TLS 或系统设置。\\n- 测试安装位于独立目录，未改动用户日常 DSH profile 或停止已有服务。\\n\\n## 未覆盖与已知限制\\n\\n- 完整桌面 UI、TUI、原生子进程功能未验收；部分 host 依赖安装脚本未运行，不将最小集成测试等同完整桌面安装验收。\\n- 新宿主可能出现插件旧 Cordis peer 范围警告，实际 Loader 与模型调用测试已通过；未据此宣称所有未来 DSH 版本兼容。\\n- 图片和系统 keyring / ephemeral 凭据不支持。\\n- GitHub Actions 已配置 Windows/Linux × Node.js 20/22/24 离线矩阵；每次提交的运行状态以 Actions 页面为准，CI 不使用真实账号。\\n- 本次发行只发布 GitHub Release，不发布 npm。\\n\\n参考：[Codex 更新日志](https://learn.chatgpt.com/docs/changelog)、[Responses 流事件](https://developers.openai.com/api/reference/resources/responses/streaming-events)、[Codex 认证存储](https://learn.chatgpt.com/docs/auth)。\\n\"\n    }\n  ],\n  \"inventory\": {\n    \"schema_version\": 1,\n    \"revision\": \"606d758ac01abc096d91155b57b6dd9361d9a3f0\",\n    \"component\": \"\",\n    \"coverage\": \"git tracked files at exact commit; component scope only\",\n    \"omitted_non_regular\": [],\n    \"tools\": {\n      \"loc\": {\n        \"name\": \"sloc\",\n        \"version\": \"0.3.2\",\n        \"command\": \"node node_modules/sloc/bin/sloc --format json --details <selected-files-directory>\"\n      },\n      \"parser\": {\n        \"name\": \"typescript\",\n        \"version\": \"5.9.3\"\n      }\n    },\n    \"content_digest\": \"082cb116d2435ad269d6b6fbda5eea23f178fb111cdde96b77ac147e17942ad2\",\n    \"groups\": [\n      {\n        \"extension\": \".md\",\n        \"role\": \"source\",\n        \"files\": 3,\n        \"lines\": 336,\n        \"words\": 4678\n      },\n      {\n        \"extension\": \".js\",\n        \"role\": \"source\",\n        \"files\": 9,\n        \"lines\": 1450,\n        \"code\": 1107,\n        \"comments\": 220,\n        \"blank\": 133\n      },\n      {\n        \"extension\": \".mjs\",\n        \"role\": \"test\",\n        \"files\": 11,\n        \"lines\": 1009,\n        \"code\": 876,\n        \"comments\": 54,\n        \"blank\": 90\n      }\n    ],\n    \"excluded\": [],\n    \"skills\": {\n      \"entry_candidates\": [],\n      \"non_example_candidates\": 0,\n      \"status\": \"ownership_and_runtime_registration_require_review\"\n    },\n    \"capabilities\": {\n      \"agents\": [],\n      \"tools\": [],\n      \"commands\": [],\n      \"events\": [],\n      \"timers\": [\n        {\n          \"path\": \"test/auth.mjs\",\n          \"line\": 59,\n          \"api\": \"setTimeout\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"test\"\n        }\n      ],\n      \"ui\": []\n    },\n    \"capability_summary\": {\n      \"agents\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"tools\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"commands\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"events\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"timers\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"ui\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      }\n    },\n    \"parse_errors\": [],\n    \"limitations\": [\n      \"LOC uses pinned sloc total; comment and source counts can overlap. Files use visible synthetic staging names because sloc ignores dot-prefixed paths; Markdown is staged as HTML for total lines only, and cjs/mts/cts are staged as js/ts because CLI aliases are ineffective.\",\n      \"Markdown words: one Han character or one contiguous non-Han letter/number word; markup and fenced code included.\",\n      \"Generated/vendor exclusions are heuristics; manually identify copied or bundled third-party code.\",\n      \"Agent counts are preset-definition candidates, not AGENTS.md, prompt roles, spawned instances or runtime availability.\",\n      \"Zero static candidates means not detected, not confirmed absent. YAML/JSON preset composition, aliases, dynamic factories and external providers need manual review.\"\n    ]\n  }\n}\n",
+            "sha256": "d97b7ae33aafcf278acc9edaaf18491aeb7c7c04be16f3df89f1fe8fbaa06e93"
+        }
+    },
+    "unavailable_artifacts": []
+}

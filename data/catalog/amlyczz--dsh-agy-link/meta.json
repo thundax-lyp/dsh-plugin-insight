@@ -1,34 +1,34 @@
 {
     "repository": "amlyczz/dsh-agy-link",
     "repository_id": 1339101586,
-    "captured_at": "2026-11-13T02:05:03.217Z",
-    "window_start": "2026-10-14T02:05:03.217Z",
-    "stars": 171,
-    "pushed_at": "2026-11-12T10:59:56Z",
+    "captured_at": "2026-12-02T02:09:25.610Z",
+    "window_start": "2026-11-02T02:09:25.610Z",
+    "stars": 269,
+    "pushed_at": "2026-12-01T21:47:47Z",
     "issues": {
         "open": 0,
-        "closed": 58,
-        "created_30d": 25,
-        "closed_30d": 25,
-        "updated_30d": 25
+        "closed": 137,
+        "created_30d": 94,
+        "closed_30d": 94,
+        "updated_30d": 94
     },
     "errors": [],
     "archived": false,
     "npm": {
         "package_name": "dsh-agy-link",
-        "captured_at": "2026-11-11T17:12:43.057Z",
-        "window_start": "2026-10-12",
-        "window_end": "2026-11-10",
-        "downloads_30d": 19331,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-12:2026-11-10/dsh-agy-link",
+        "captured_at": "2026-11-28T23:43:00.699Z",
+        "window_start": "2026-10-29",
+        "window_end": "2026-11-27",
+        "downloads_30d": 44251,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-29:2026-11-27/dsh-agy-link",
         "error": null,
         "publication": {
             "first_published_at": "2026-08-19T04:55:08.400Z",
-            "captured_at": "2026-11-11T17:12:43.057Z",
+            "captured_at": "2026-11-28T23:43:00.699Z",
             "source_url": "https://registry.npmjs.org/dsh-agy-link",
             "error": null,
-            "latest_version": "0.6.18",
-            "latest_published_at": "2026-11-11T02:23:26.132Z",
+            "latest_version": "0.6.116",
+            "latest_published_at": "2026-11-29T00:01:29.969Z",
             "latest_error": null
         }
     }

@@ -1,0 +1,56 @@
+{
+    "repository": "MrWeiCodes/dsh-permgate",
+    "repository_id": 1335100366,
+    "captured_at": "2026-12-02T02:09:25.610Z",
+    "window_start": "2026-11-02T02:09:25.610Z",
+    "stars": 28,
+    "pushed_at": "2026-11-27T09:17:59Z",
+    "issues": {
+        "open": null,
+        "closed": null,
+        "created_30d": null,
+        "closed_30d": null,
+        "updated_30d": null
+    },
+    "errors": [
+        {
+            "target": "open",
+            "message": "GitHub request failed for search/issues?q=repo%3AMrWeiCodes%2Fdsh-permgate%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID EA0A:3D90CC:7A88FE:811F2A:6B0F7F1B and timestamp 2026-12-02 02:14:51 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed",
+            "message": "GitHub request failed for search/issues?q=repo%3AMrWeiCodes%2Fdsh-permgate%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID EA92:1244FD:76D204:7D6251:6B0F7F1C and timestamp 2026-12-02 02:14:52 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "created_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3AMrWeiCodes%2Fdsh-permgate%20is%3Aissue%20created%3A2026-11-02T02%3A09%3A25.610Z..2026-12-02T02%3A09%3A25.610Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID EB2A:2E0B2C:75DCA9:7C6912:6B0F7F1D and timestamp 2026-12-02 02:14:54 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3AMrWeiCodes%2Fdsh-permgate%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-02T02%3A09%3A25.610Z..2026-12-02T02%3A09%3A25.610Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID EBD8:249BFE:736BEF:79F5C5:6B0F7F1F and timestamp 2026-12-02 02:14:55 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3AMrWeiCodes%2Fdsh-permgate%20is%3Aissue%20updated%3A2026-11-02T02%3A09%3A25.610Z..2026-12-02T02%3A09%3A25.610Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID ECAC:1244FD:76D761:7D6818:6B0F7F21 and timestamp 2026-12-02 02:14:59 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
+    "archived": false,
+    "npm": {
+        "package_name": "@mrweicodes/dsh-permgate",
+        "captured_at": "2026-11-28T23:43:00.699Z",
+        "window_start": "2026-10-29",
+        "window_end": "2026-11-27",
+        "downloads_30d": 3166,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-29:2026-11-27/%40mrweicodes%2Fdsh-permgate",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-09-10T12:10:41.658Z",
+            "captured_at": "2026-11-28T23:43:00.699Z",
+            "source_url": "https://registry.npmjs.org/%40mrweicodes%2Fdsh-permgate",
+            "error": null,
+            "latest_version": "2.3.1",
+            "latest_published_at": "2026-11-27T09:24:15.250Z",
+            "latest_error": null
+        }
+    }
+}

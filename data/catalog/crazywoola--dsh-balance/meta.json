@@ -1,0 +1,35 @@
+{
+    "repository": "crazywoola/dsh-balance",
+    "repository_id": 1334193467,
+    "captured_at": "2026-12-02T02:09:25.610Z",
+    "window_start": "2026-11-02T02:09:25.610Z",
+    "stars": 29,
+    "pushed_at": "2026-12-01T10:24:52Z",
+    "issues": {
+        "open": 0,
+        "closed": 1,
+        "created_30d": 1,
+        "closed_30d": 1,
+        "updated_30d": 1
+    },
+    "errors": [],
+    "archived": false,
+    "npm": {
+        "package_name": "@pinkbanana/dsh-balance",
+        "captured_at": "2026-12-02T02:09:25.610Z",
+        "window_start": "2026-11-02",
+        "window_end": "2026-12-01",
+        "downloads_30d": 2731,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-02:2026-12-01/%40pinkbanana%2Fdsh-balance",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-08-14T14:39:20.633Z",
+            "captured_at": "2026-12-02T02:09:25.610Z",
+            "source_url": "https://registry.npmjs.org/%40pinkbanana%2Fdsh-balance",
+            "error": null,
+            "latest_version": "0.16.0",
+            "latest_published_at": "2026-11-30T06:45:11.318Z",
+            "latest_error": null
+        }
+    }
+}
