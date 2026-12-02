@@ -1,0 +1,448 @@
+{
+    "schema_version": 4,
+    "id": "8defcf24a8aec15e1c6918fcb251601d",
+    "identity": "github:1334360795:root",
+    "slug": "zhaiyateng--dsh-design-skills",
+    "data": {
+        "catalog.plugins": {
+            "id": "github:1334360795:root",
+            "repository_id": 1334360795,
+            "component_id": "root",
+            "repository": "zhaiyateng/dsh-design-skills",
+            "path": "",
+            "aliases": [],
+            "name": "DSH 设计风格技能包",
+            "entry_type": "plugin",
+            "technical_category": "agent-workflow",
+            "business_category": "software-delivery",
+            "tags": [],
+            "availability": "unknown",
+            "research_depth": "source",
+            "fingerprints": {
+                "directory": "d8ccc664d3b2cb9d577c3481ba7423d16610245d113cddafba81aa89c77f7729",
+                "code": "741272753c257c9b48fb60b015b4ecdb438d86e3",
+                "maintenance": "caa6c51447ef786126741daba68b1e4c38b606c4a2123b92b68e15a5a88f17ca"
+            },
+            "sources": [
+                {
+                    "id": "2026-12-02-02-github-1334360795-root-directory-0",
+                    "url": "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin",
+                    "revision": "8d8c8abdae21e1d80c66cb12006551393ed663fa",
+                    "retrieved_at": "2026-12-02T03:38:03.526Z",
+                    "membership": "present"
+                },
+                {
+                    "id": "2026-12-02-02-github-1334360795-root-directory-1",
+                    "url": "https://github.com/0xsline/awesome-deepseek-harness",
+                    "revision": "e080d529318c1131c7e17e6a85ce7b5e108e8c5d",
+                    "retrieved_at": "2026-12-02T03:38:03.526Z",
+                    "membership": "present"
+                }
+            ],
+            "evidence": [
+                {
+                    "id": "2026-12-02-02-github-1334360795-root-author",
+                    "kind": "author_claim",
+                    "url": "https://github.com/zhaiyateng/dsh-design-skills/blob/741272753c257c9b48fb60b015b4ecdb438d86e3/README.md",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/zhaiyateng/dsh-design-skills",
+                            "commit": "741272753c257c9b48fb60b015b4ecdb438d86e3",
+                            "path": "README.md",
+                            "content_sha256": "3f896c910ba990af24e06c7d40f2cd29acbe21ee1a6ec9e97cef0e948c8aed11"
+                        }
+                    ],
+                    "revision": "741272753c257c9b48fb60b015b4ecdb438d86e3",
+                    "captured_at": "2026-12-02T03:38:03.526Z",
+                    "summary": "在 DSH Profile 装入可按需调用的页面设计初稿技能。",
+                    "artifact": "data/runs/2026-12-02-02/zhaiyateng--dsh-design-skills/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "功能摘要根据作者固定版本材料归纳，不是逐字引文或独立效果验证。"
+                    ]
+                },
+                {
+                    "id": "2026-12-02-02-github-1334360795-root-source",
+                    "kind": "source_inspection",
+                    "url": "https://github.com/zhaiyateng/dsh-design-skills/blob/741272753c257c9b48fb60b015b4ecdb438d86e3/package.json",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/zhaiyateng/dsh-design-skills",
+                            "commit": "741272753c257c9b48fb60b015b4ecdb438d86e3",
+                            "path": "package.json",
+                            "content_sha256": "a9f06574440467ce93b46cc84c0b729d16bb2b2376ddffcc8c620cf28ef010d4"
+                        },
+                        {
+                            "repository_url": "https://github.com/zhaiyateng/dsh-design-skills",
+                            "commit": "741272753c257c9b48fb60b015b4ecdb438d86e3",
+                            "path": "skills/dark-saas/SKILL.md",
+                            "content_sha256": "136603e9e8d870ecf221222d669d26acedde24568e8fd590afaacf30d2430d79"
+                        },
+                        {
+                            "repository_url": "https://github.com/zhaiyateng/dsh-design-skills",
+                            "commit": "741272753c257c9b48fb60b015b4ecdb438d86e3",
+                            "path": "index.js",
+                            "content_sha256": "0b25c1b0b842f0ea8f4bf5c1478dc7df70befae56e6623754b03d2ab1c79b7a3"
+                        },
+                        {
+                            "repository_url": "https://github.com/zhaiyateng/dsh-design-skills",
+                            "commit": "741272753c257c9b48fb60b015b4ecdb438d86e3",
+                            "path": "cordis.patch.yml",
+                            "content_sha256": "430c122ca1599cde6a01949cf51aee978caa734d5364f768d539e2589951e87e"
+                        }
+                    ],
+                    "revision": "741272753c257c9b48fb60b015b4ecdb438d86e3",
+                    "captured_at": "2026-12-02T03:38:03.526Z",
+                    "summary": "核查 package.json、skills/dark-saas/SKILL.md、index.js、cordis.patch.yml；宿主补丁安装一个技能提供者，候选和定义来自包内 Markdown。",
+                    "artifact": "data/runs/2026-12-02-02/zhaiyateng--dsh-design-skills/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "只核固定代码、补丁和代表性 skill。",
+                        "只执行本工程的统计和结构验证；没有执行目标插件、测试、安装或真实宿主验收。",
+                        "GitHub/npm 活跃度只作采集背景，未核实独立用户采用或同条件收益对照。"
+                    ]
+                }
+            ],
+            "findings": [
+                {
+                    "id": "scenario",
+                    "topic": "positioning",
+                    "basis": "interpretation",
+                    "text": "经常用 DSH 制作页面初稿的前端开发者可在已有助手中使用专题规则。",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1334360795-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1334360795:root",
+                            "area": "code",
+                            "fingerprint": "741272753c257c9b48fb60b015b4ecdb438d86e3"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:38:03.526Z",
+                    "status": "current"
+                },
+                {
+                    "id": "mechanism",
+                    "topic": "mechanism",
+                    "basis": "supported",
+                    "text": "宿主补丁安装一个技能提供者，候选和定义来自包内 Markdown。",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1334360795-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1334360795:root",
+                            "area": "code",
+                            "fingerprint": "741272753c257c9b48fb60b015b4ecdb438d86e3"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:38:03.526Z",
+                    "status": "current"
+                },
+                {
+                    "id": "scope",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "只核固定代码、补丁和代表性 skill。",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1334360795-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1334360795:root",
+                            "area": "code",
+                            "fingerprint": "741272753c257c9b48fb60b015b4ecdb438d86e3"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:38:03.526Z",
+                    "status": "current"
+                },
+                {
+                    "id": "distribution",
+                    "topic": "engineering",
+                    "basis": "supported",
+                    "text": "根 npm bundle 随仓库分发，未验证发布物。",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1334360795-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1334360795:root",
+                            "area": "code",
+                            "fingerprint": "741272753c257c9b48fb60b015b4ecdb438d86e3"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:38:03.526Z",
+                    "status": "current"
+                },
+                {
+                    "id": "dependencies",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "#### 启动与依赖\n\n| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |\n| --- | --- | --- | --- |\n| DSH 技能注册器 | 必需 | 发现与读取 | 回项目原流程 |\n| 包内技能文件 | 必需 | 读取内容 | 发现可能失败 |",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1334360795-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1334360795:root",
+                            "area": "code",
+                            "fingerprint": "741272753c257c9b48fb60b015b4ecdb438d86e3"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:38:03.526Z",
+                    "status": "current"
+                },
+                {
+                    "id": "cost",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "#### 成本\n\n| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |\n| --- | --- | --- | --- |\n| 试用 | 模型 token | 安装和复核 | 未实测 |\n| 持续 | 原模型调用 | 人工审查 | 收益需对照 |",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1334360795-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1334360795:root",
+                            "area": "code",
+                            "fingerprint": "741272753c257c9b48fb60b015b4ecdb438d86e3"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:38:03.526Z",
+                    "status": "current"
+                },
+                {
+                    "id": "adoption",
+                    "topic": "adoption",
+                    "basis": "interpretation",
+                    "text": "以同一设计简报对照项目现有 token 和包内风格，查看布局、键盘焦点、小屏及品牌一致性。登记候选安装、审查和返工时间。出现较大偏差时撤试用 Profile 挂载，回归项目原设计规范。[Q03](#research-q03)",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1334360795-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1334360795:root",
+                            "area": "code",
+                            "fingerprint": "741272753c257c9b48fb60b015b4ecdb438d86e3"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:38:03.526Z",
+                    "status": "current"
+                },
+                {
+                    "id": "value",
+                    "topic": "business_value",
+                    "basis": "interpretation",
+                    "text": "#### 效果\n\n| 效果项 | 当前证据支持 | 尚不能确定 |\n| --- | --- | --- |\n| 复用 | 固定包提供专题规则 | 未量化效果 |\n| 撤回 | 独立挂载 | 宿主状态需核查 |",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1334360795-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1334360795:root",
+                            "area": "code",
+                            "fingerprint": "741272753c257c9b48fb60b015b4ecdb438d86e3"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:38:03.526Z",
+                    "status": "current"
+                },
+                {
+                    "id": "engineering",
+                    "topic": "engineering",
+                    "basis": "interpretation",
+                    "text": "启动会同步检查技能目录，并在 list/get 重新读盘。frontmatter 缺字段、非法名称和重名会抛错；候选向宿主传资源目录和调用策略。风格文本中的 whenToUse 没有被候选投影。",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1334360795-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1334360795:root",
+                            "area": "code",
+                            "fingerprint": "741272753c257c9b48fb60b015b4ecdb438d86e3"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:38:03.526Z",
+                    "status": "current"
+                },
+                {
+                    "id": "contribution",
+                    "topic": "technical_innovation",
+                    "basis": "interpretation",
+                    "text": "把可复用专题规则接入宿主并可按需查看。[Q01](#research-q01)",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1334360795-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1334360795:root",
+                            "area": "code",
+                            "fingerprint": "741272753c257c9b48fb60b015b4ecdb438d86e3"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:38:03.526Z",
+                    "status": "current"
+                },
+                {
+                    "id": "critical_question",
+                    "topic": "limitations",
+                    "basis": "supported",
+                    "text": "发现成功和模型正确执行规则需要分别核对。[Q02](#research-q02)",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1334360795-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1334360795:root",
+                            "area": "code",
+                            "fingerprint": "741272753c257c9b48fb60b015b4ecdb438d86e3"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:38:03.526Z",
+                    "status": "current"
+                },
+                {
+                    "id": "innovation_hypothesis",
+                    "topic": "technical_innovation",
+                    "basis": "unverified",
+                    "text": "同输入对照，可测实际输出与人工复核时间。[Q03](#research-q03)",
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1334360795-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1334360795:root",
+                            "area": "code",
+                            "fingerprint": "741272753c257c9b48fb60b015b4ecdb438d86e3"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T03:38:03.526Z",
+                    "status": "current"
+                }
+            ],
+            "last_checked_at": "2026-12-02T03:38:03.526Z",
+            "innovation_scores": {
+                "rubric": "innovation-v1",
+                "revision": "741272753c257c9b48fb60b015b4ecdb438d86e3",
+                "reviewed_at": "2026-12-02T03:38:03.526Z",
+                "status": "current",
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1334360795:root",
+                        "area": "code",
+                        "fingerprint": "741272753c257c9b48fb60b015b4ecdb438d86e3"
+                    }
+                ],
+                "technical": {
+                    "criteria": {
+                        "novelty": 9,
+                        "mechanism": 8,
+                        "transferability": 10,
+                        "simplification": 4
+                    },
+                    "rationale": "宿主提供者复用技能解析和装配，核心内容依旧由模型判断。",
+                    "basis": "interpretation",
+                    "score": 31,
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1334360795-root-source"
+                    ]
+                },
+                "business": {
+                    "criteria": {
+                        "workflow": 9,
+                        "delivery": 8,
+                        "reach": 5,
+                        "economics": 4
+                    },
+                    "rationale": "减少重复附带专题说明，实际节省待测。",
+                    "basis": "interpretation",
+                    "score": 26,
+                    "evidence_ids": [
+                        "2026-12-02-02-github-1334360795-root-source"
+                    ]
+                }
+            },
+            "recommendation": {
+                "rubric": "adoption-v1",
+                "decision": "observe",
+                "reason": "经常用 DSH 制作页面初稿的前端开发者可在单个任务了解该规则是否适用。相比逐次粘贴指南，宿主可直接发现专题技能。若规则与既有规范冲突或复核明显增加，就撤试用挂载并回原流程。",
+                "criteria": {
+                    "scenario": {
+                        "score": 15,
+                        "rationale": "[Q01](#research-q01) 的 skills/dark-saas/SKILL.md:2–18 面向明确专题任务，高于 8 分抽象文档；重复频次和影响未确认，不到 23。"
+                    },
+                    "advantage": {
+                        "score": 13,
+                        "rationale": "[Q02](#research-q02) 的 index.js:28–47 提供实际宿主发现，超过 6 分静态文档；没有输出优势测量，未到 19。"
+                    },
+                    "evidence": {
+                        "score": 13,
+                        "rationale": "[Q02](#research-q02) 的 index.js:87–126 有发现或校验分支，超过 6 分入口；宿主行为未验证，未到 19。"
+                    },
+                    "cost": {
+                        "score": 10,
+                        "rationale": "[Q03](#research-q03) 的 cordis.patch.yml 有独立挂载，回退比 5 分未知容易；结果需要人工复核，未到 15。"
+                    }
+                },
+                "score": 51,
+                "revision": "741272753c257c9b48fb60b015b4ecdb438d86e3",
+                "reviewed_at": "2026-12-02T03:38:03.526Z",
+                "status": "current",
+                "evaluator": "ai",
+                "evidence_ids": [
+                    "2026-12-02-02-github-1334360795-root-source"
+                ],
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1334360795:root",
+                        "area": "code",
+                        "fingerprint": "741272753c257c9b48fb60b015b4ecdb438d86e3"
+                    }
+                ]
+            }
+        },
+        "publication.records": {
+            "id": "github:1334360795:root",
+            "repository": "zhaiyateng/dsh-design-skills",
+            "path": "",
+            "revision": "741272753c257c9b48fb60b015b4ecdb438d86e3",
+            "fingerprints": {
+                "directory": "d8ccc664d3b2cb9d577c3481ba7423d16610245d113cddafba81aa89c77f7729",
+                "code": "741272753c257c9b48fb60b015b4ecdb438d86e3",
+                "maintenance": "caa6c51447ef786126741daba68b1e4c38b606c4a2123b92b68e15a5a88f17ca"
+            },
+            "source_urls": [
+                "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin",
+                "https://github.com/0xsline/awesome-deepseek-harness"
+            ],
+            "status": "complete",
+            "checked_at": "2026-12-02T03:06:38Z",
+            "analysis_sha256": "47c1690a97f999025f672c08b1b6e95c917f0b4f0709e36ebd92cd24aef48c3d"
+        },
+        "publication.metadata": "data/catalog/zhaiyateng--dsh-design-skills/meta.json",
+        "publication.summaries": {
+            "text": "在 DSH Profile 装入可按需调用的页面设计初稿技能。",
+            "revision": "741272753c257c9b48fb60b015b4ecdb438d86e3",
+            "source_url": "https://github.com/zhaiyateng/dsh-design-skills/blob/741272753c257c9b48fb60b015b4ecdb438d86e3/README.md"
+        },
+        "publication.capabilities": {
+            "revision": "741272753c257c9b48fb60b015b4ecdb438d86e3",
+            "items": {
+                "Skill": "页面设计初稿建议"
+            },
+            "table": "| 能力 | 主要用途 | 使用条件与边界 |\n| --- | --- | --- |\n| 专题 Skill | 页面设计初稿规则 | 需要安装宿主提供者 |\n| 相对资源 | 按技能目录读取参考资料 | 遵循包内目录 |"
+        },
+        "publication.advice": {
+            "revision": "741272753c257c9b48fb60b015b4ecdb438d86e3",
+            "text": "以同一设计简报对照项目现有 token 和包内风格，查看布局、键盘焦点、小屏及品牌一致性。登记候选安装、审查和返工时间。出现较大偏差时撤试用 Profile 挂载，回归项目原设计规范。[Q03](#research-q03)"
+        },
+        "registry": "data/plugins/zhaiyateng--dsh-design-skills",
+        "reports": "# DSH 设计风格技能包\n\n> 在 DSH Profile 装入可按需调用的页面设计初稿技能。\n\n## 研究范围\n\n- **仓库**：[zhaiyateng/dsh-design-skills](https://github.com/zhaiyateng/dsh-design-skills)\n- **版本号**：0.1.0（[固定提交 741272753c257c9b48fb60b015b4ecdb438d86e3](https://github.com/zhaiyateng/dsh-design-skills/tree/741272753c257c9b48fb60b015b4ecdb438d86e3)）\n- **版本日期**：2026-08-15（固定提交日期，北京时间；不是包发布日期）\n\n## 结论状态\n\n确认固定文件和注册调用，未运行宿主。\n\n## 洞察短评\n\n- **用途**：经常用 DSH 制作页面初稿的前端开发者可在已有助手中使用专题规则。\n- **亮点**：把可复用专题规则接入宿主并可按需查看。[Q01](#research-q01)\n- **思考**：发现成功和模型正确执行规则需要分别核对。[Q02](#research-q02)\n- **建议**：同输入对照，可测实际输出与人工复核时间。[Q03](#research-q03)\n\n采用建议：以同一设计简报对照项目现有 token 和包内风格，查看布局、键盘焦点、小屏及品牌一致性。登记候选安装、审查和返工时间。出现较大偏差时撤试用 Profile 挂载，回归项目原设计规范。[Q03](#research-q03)\n\n## 核心贡献\n\n把可复用专题规则接入宿主并可按需查看。[Q01](#research-q01)\n\n## 关键质疑\n\n发现成功和模型正确执行规则需要分别核对。[Q02](#research-q02)\n\n<a id=\"innovation\"></a>\n\n## 重点创新推演与最小验证\n\n同输入对照，可测实际输出与人工复核时间。[Q03](#research-q03)\n\n以同一设计简报对照项目现有 token 和包内风格，查看布局、键盘焦点、小屏及品牌一致性。登记候选安装、审查和返工时间。出现较大偏差时撤试用 Profile 挂载，回归项目原设计规范。\n\n## 场景与替代办法\n\n经常用 DSH 制作页面初稿的前端开发者可在已有助手中使用专题规则。\n\n把设计指南直接写入项目，使用原组件库。\n\n## 依赖与流程\n\n#### 启动与依赖\n\n| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |\n| --- | --- | --- | --- |\n| DSH 技能注册器 | 必需 | 发现与读取 | 回项目原流程 |\n| 包内技能文件 | 必需 | 读取内容 | 发现可能失败 |\n\n#### 启动步骤\n\n| 步骤 | 执行者与动作 | 成功判据或失败处理 |\n| --- | --- | --- |\n| 挂载 | 在临时 Profile 装组件 | 确认技能可见 |\n| 验证 | 取同一输入与人工基线 | 核对输出及用时 |\n| 退出 | 撤组件挂载 | 原工作流可用 |\n\n## 成本与效果\n\n#### 成本\n\n| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |\n| --- | --- | --- | --- |\n| 试用 | 模型 token | 安装和复核 | 未实测 |\n| 持续 | 原模型调用 | 人工审查 | 收益需对照 |\n\n#### 效果\n\n| 效果项 | 当前证据支持 | 尚不能确定 |\n| --- | --- | --- |\n| 复用 | 固定包提供专题规则 | 未量化效果 |\n| 撤回 | 独立挂载 | 宿主状态需核查 |\n\n## 研究问题与完整回答\n\n**插件研究总目标**：检查DSH 设计风格技能包的宿主接线与页面设计初稿增量。\n\n<a id=\"research-q01\"></a>\n\n### Q01 · 技能给页面设计初稿提供哪些可复用输入？\n\n**研究主题**：场景与需求、贡献与相对优势、功能与机制\n\n#### 完整回答\n\n深色 SaaS 技能附颜色、字体与组件层次说明。适合反复试原型或明确风格的前端团队，项目已有组件库时先沿用库的 token，避免不同风格规则冲突。内容给模型可复用起点，页面质量和无障碍需要独立检查。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[skills/dark-saas/SKILL.md:2-18](https://github.com/zhaiyateng/dsh-design-skills/blob/741272753c257c9b48fb60b015b4ecdb438d86e3/skills/dark-saas/SKILL.md#L2-L18)\n\n用实际技能内容核对工作针对性。\n\n<details>\n<summary>查看原文（17行）</summary>\n\n```text\nname: dark-saas\ndescription: 深色 SaaS 产品界面风格（Linear 式）：近黑画布、浅灰文字、单一高饱和强调色、炭黑面板 + hairline 描边、自定义无衬线字体与负字距标题。适合开发者工具、数据看板、AI 产品官网与后台。Use when the user asks for a dark, premium SaaS / developer-tool aesthetic, \"Linear style\", \"Linear-like\", or a dark dashboard/product landing page.\nwhenToUse: 用户想要深色科技感、开发者工具、SaaS 后台、数据密集型产品界面，或明确提到 Linear / 深色 SaaS 风格时\n---\n\n# 深色 SaaS 风格（Dark SaaS / Linear-inspired）\n\n> 风格参考来源见仓库根 `THIRD_PARTY_NOTICES.md`（VoltAgent/awesome-design-md, MIT）。\n> 完整设计 token 见 `references/dark-saas-tokens.md`。\n\n## 设计总原则\n\n1. **近黑画布，不是纯黑**：画布用 `#010102` 这类带一点蓝黑的近黑色，纯黑 `#000000` 会让界面发闷。\n2. **一个强调色**：全站只允许一个高饱和强调色（如 `#5e6ad2` 薰衣草蓝），只出现在品牌标记、焦点环、主要 CTA——**绝不做装饰性点缀**。\n3. **层级靠表面色，不靠边框阴影**：用逐级提亮的炭黑面板（surface-1 → surface-4）区分层级，hairline（`1px` 细线）做分隔，**避免大面积投影**。\n4. **文字是主角**：浅灰文字分级（ink / ink-muted / ink-subtle），正文至少 400 字重、13-14px；标题 500-600 字重 + 负字距。\n5. **排版密度偏技术文档**：紧凑、信息密集，像\"软件工程的说明书\"，而不是营销页的松散留白。\n```\n\n</details>\n\n#### 缺口\n\n- 真实质量增益未知\n  **影响**：提示可能与项目规则冲突\n  **进一步探讨**：比较相同输入下的实际决策与复核时间\n\n<a id=\"research-q02\"></a>\n\n### Q02 · 宿主怎样发现、读取和校验技能？\n\n**研究主题**：功能与机制、依赖、兼容与流程、工程质量与复用、缺陷与关键质疑\n\n#### 完整回答\n\n启动会同步检查技能目录，并在 list/get 重新读盘。frontmatter 缺字段、非法名称和重名会抛错；候选向宿主传资源目录和调用策略。风格文本中的 whenToUse 没有被候选投影。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[index.js:28-47](https://github.com/zhaiyateng/dsh-design-skills/blob/741272753c257c9b48fb60b015b4ecdb438d86e3/index.js#L28-L47)\n\n注册与查询入口。\n\n<details>\n<summary>查看原文（20行）</summary>\n\n```text\nexport function apply(ctx) {\n  // Fail loudly at mount time rather than serving an empty catalog later.\n  if (loadSkillsSync().length === 0) {\n    throw new Error(`dsh-design-skills: no SKILL.md bundles found under ${SKILLS_ROOT}`)\n  }\n  ctx.skills.registerProvider(() => ({\n    name: PROVIDER_NAME,\n    async list(options) {\n      options?.signal?.throwIfAborted()\n      const listed = await loadSkills(options?.signal)\n      options?.signal?.throwIfAborted()\n      return listed.map(toCandidate)\n    },\n    async get(candidate, options) {\n      options?.signal?.throwIfAborted()\n      const listed = await loadSkills(options?.signal)\n      const skill = listed.find(entry => entry.name === candidate.name)\n      return skill === undefined ? undefined : toDefinition(skill)\n    },\n  }))\n```\n\n</details>\n\n**依据 2 · 源码核查**：[index.js:87-126](https://github.com/zhaiyateng/dsh-design-skills/blob/741272753c257c9b48fb60b015b4ecdb438d86e3/index.js#L87-L126)\n\n发现或校验分支。\n\n<details>\n<summary>查看原文（40行）</summary>\n\n```text\nfunction parseSkill(raw, directory, skillFile) {\n  const parsed = parseFrontmatter(raw)\n  if (parsed === undefined) {\n    throw new Error(`dsh-design-skills: ${skillFile} is missing YAML frontmatter`)\n  }\n  const skillName = stringField(parsed.data, 'name')\n  const description = stringField(parsed.data, 'description')\n  if (skillName === undefined || description === undefined) {\n    throw new Error(`dsh-design-skills: ${skillFile} frontmatter requires name and description`)\n  }\n  if (!SKILL_NAME.test(skillName)) {\n    throw new Error(`dsh-design-skills: invalid skill name \"${skillName}\"`)\n  }\n  return {\n    name: skillName,\n    description,\n    // Same frontmatter keys the shipped local provider reads; both default to true.\n    invocation: {\n      modelInvocable: parsed.data['disable-model-invocation'] !== true,\n      userInvocable: parsed.data['user-invocable'] !== false,\n    },\n    provider: PROVIDER_NAME,\n    source: 'bundled',\n    resourceBase: { kind: 'directory', path: directory },\n    rank: BUNDLED_SKILL_RANK,\n    locator: skillFile,\n    path: skillFile,\n    content: parsed.body.trim(),\n  }\n}\n\nfunction sortSkills(skills) {\n  const names = new Set()\n  for (const skill of skills) {\n    if (names.has(skill.name)) {\n      throw new Error(`dsh-design-skills: duplicate skill name \"${skill.name}\"`)\n    }\n    names.add(skill.name)\n  }\n  return [...skills].sort((left, right) => left.name.localeCompare(right.name))\n```\n\n</details>\n\n**依据 3 · 源码核查**：[index.js:129-153](https://github.com/zhaiyateng/dsh-design-skills/blob/741272753c257c9b48fb60b015b4ecdb438d86e3/index.js#L129-L153)\n\n对宿主输出的资源或调用信息。\n\n<details>\n<summary>查看原文（25行）</summary>\n\n```text\nfunction toCandidate(skill) {\n  return {\n    name: skill.name,\n    description: skill.description,\n    invocation: skill.invocation,\n    provider: skill.provider,\n    source: skill.source,\n    resourceBase: skill.resourceBase,\n    rank: skill.rank,\n    locator: skill.locator,\n    path: skill.path,\n  }\n}\n\nfunction toDefinition(skill) {\n  return {\n    name: skill.name,\n    description: skill.description,\n    invocation: skill.invocation,\n    provider: skill.provider,\n    source: skill.source,\n    resourceBase: skill.resourceBase,\n    path: skill.path,\n    content: skill.content,\n  }\n```\n\n</details>\n\n#### 缺口\n\n- 宿主版本和同名覆盖未实测\n  **影响**：实际可见性取决于宿主注册\n  **进一步探讨**：用独立 Profile 查包内名与项目重名时的结果\n\n<a id=\"research-q03\"></a>\n\n### Q03 · 怎样判断是否值得采用与退出？\n\n**研究主题**：效果与总成本、采用判断、新假设与验证\n\n#### 完整回答\n\n以同一设计简报对照项目现有 token 和包内风格，查看布局、键盘焦点、小屏及品牌一致性。登记候选安装、审查和返工时间。出现较大偏差时撤试用 Profile 挂载，回归项目原设计规范。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[cordis.patch.yml:4-6](https://github.com/zhaiyateng/dsh-design-skills/blob/741272753c257c9b48fb60b015b4ecdb438d86e3/cordis.patch.yml#L4-L6)\n\n独立挂载行。\n\n```text\n- insert:\n    - id: dsh-design-skills\n      name: dsh-design-skills\n```\n\n**依据 2 · 源码核查**：[skills/dark-saas/SKILL.md:7-18](https://github.com/zhaiyateng/dsh-design-skills/blob/741272753c257c9b48fb60b015b4ecdb438d86e3/skills/dark-saas/SKILL.md#L7-L18)\n\n抽取可对照的实际技能规则。\n\n<details>\n<summary>查看原文（12行）</summary>\n\n```text\n# 深色 SaaS 风格（Dark SaaS / Linear-inspired）\n\n> 风格参考来源见仓库根 `THIRD_PARTY_NOTICES.md`（VoltAgent/awesome-design-md, MIT）。\n> 完整设计 token 见 `references/dark-saas-tokens.md`。\n\n## 设计总原则\n\n1. **近黑画布，不是纯黑**：画布用 `#010102` 这类带一点蓝黑的近黑色，纯黑 `#000000` 会让界面发闷。\n2. **一个强调色**：全站只允许一个高饱和强调色（如 `#5e6ad2` 薰衣草蓝），只出现在品牌标记、焦点环、主要 CTA——**绝不做装饰性点缀**。\n3. **层级靠表面色，不靠边框阴影**：用逐级提亮的炭黑面板（surface-1 → surface-4）区分层级，hairline（`1px` 细线）做分隔，**避免大面积投影**。\n4. **文字是主角**：浅灰文字分级（ink / ink-muted / ink-subtle），正文至少 400 字重、13-14px；标题 500-600 字重 + 负字距。\n5. **排版密度偏技术文档**：紧凑、信息密集，像\"软件工程的说明书\"，而不是营销页的松散留白。\n```\n\n</details>\n\n#### 缺口\n\n- 同任务质量和用时未量化\n  **影响**：承担人工复核\n  **进一步探讨**：记录各项通过率和后续修改时间\n\n## 工程统计\n\n统计范围：git tracked files at exact commit; component scope only；组件：根；内容摘要：ec008332390ea98ab135fbb9061fdea2f3e6ead0de59589f7212ee42ee91031e。sloc 0.3.2，TypeScript 5.9.3。\n\n仅统计 Markdown 和指定的 JavaScript／TypeScript 扩展名；Python 等其他语言不纳入，表格不代表全语言代码规模。\n\n| 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |\n|---|---|---:|---:|---:|---:|---:|\n| .md | source | 15 | 1202 | — | — | 11890 |\n| .js | source | 1 | 191 | 147 | 31 | — |\n\n排除 0 项，解析错误 0 项；默认排除规则是启发式，源文件与打包产物可能重复，不能从行数推算原创量或工时。Markdown 字数与代码行分别计量，未知不填0。\n\n## 能力清单\n\n| 能力 | 主要用途 | 使用条件与边界 |\n| --- | --- | --- |\n| 专题 Skill | 页面设计初稿规则 | 需要安装宿主提供者 |\n| 相对资源 | 按技能目录读取参考资料 | 遵循包内目录 |\n\n## 工程亮点\n\n启动会同步检查技能目录，并在 list/get 重新读盘。frontmatter 缺字段、非法名称和重名会抛错；候选向宿主传资源目录和调用策略。风格文本中的 whenToUse 没有被候选投影。\n\n## 验证与边界\n\n- 已检查：作者 README、包清单、源码路径 package.json、skills/dark-saas/SKILL.md、index.js、cordis.patch.yml 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。\n- 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。\n- 边界：只核固定代码、补丁和代表性 skill。\n- 下一步：以同一设计简报对照项目现有 token 和包内风格，查看布局、键盘焦点、小屏及品牌一致性。登记候选安装、审查和返工时间。出现较大偏差时撤试用 Profile 挂载，回归项目原设计规范。\n"
+    },
+    "artifacts": {
+        "data/runs/2026-12-02-02/zhaiyateng--dsh-design-skills/REVIEWED-SOURCE.json": {
+            "content": "{\n  \"repository\": \"zhaiyateng/dsh-design-skills\",\n  \"revision\": \"741272753c257c9b48fb60b015b4ecdb438d86e3\",\n  \"component\": \"\",\n  \"inspected_paths\": [\n    \"README.md\",\n    \"package.json\",\n    \"skills/dark-saas/SKILL.md\",\n    \"index.js\",\n    \"cordis.patch.yml\"\n  ],\n  \"research_questions\": {\n    \"goal\": \"检查DSH 设计风格技能包的宿主接线与页面设计初稿增量。\",\n    \"questions\": [\n      {\n        \"id\": \"Q01\",\n        \"topics\": [\n          \"scenario\",\n          \"contribution\",\n          \"mechanism\"\n        ],\n        \"question\": \"技能给页面设计初稿提供哪些可复用输入？\",\n        \"answer\": \"深色 SaaS 技能附颜色、字体与组件层次说明。适合反复试原型或明确风格的前端团队，项目已有组件库时先沿用库的 token，避免不同风格规则冲突。内容给模型可复用起点，页面质量和无障碍需要独立检查。\",\n        \"evidence\": [\n          {\n            \"source_path\": \"skills/dark-saas/SKILL.md\",\n            \"line_start\": 2,\n            \"line_end\": 18,\n            \"observation\": \"用实际技能内容核对工作针对性。\",\n            \"kind\": \"source_inspection\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"真实质量增益未知\",\n            \"impact\": \"提示可能与项目规则冲突\",\n            \"next_step\": \"比较相同输入下的实际决策与复核时间\"\n          }\n        ],\n        \"status\": \"partial\"\n      },\n      {\n        \"id\": \"Q02\",\n        \"topics\": [\n          \"mechanism\",\n          \"dependencies\",\n          \"engineering\",\n          \"limitations\"\n        ],\n        \"question\": \"宿主怎样发现、读取和校验技能？\",\n        \"answer\": \"启动会同步检查技能目录，并在 list/get 重新读盘。frontmatter 缺字段、非法名称和重名会抛错；候选向宿主传资源目录和调用策略。风格文本中的 whenToUse 没有被候选投影。\",\n        \"evidence\": [\n          {\n            \"source_path\": \"index.js\",\n            \"line_start\": 28,\n            \"line_end\": 47,\n            \"observation\": \"注册与查询入口。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"index.js\",\n            \"line_start\": 87,\n            \"line_end\": 126,\n            \"observation\": \"发现或校验分支。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"index.js\",\n            \"line_start\": 129,\n            \"line_end\": 153,\n            \"observation\": \"对宿主输出的资源或调用信息。\",\n            \"kind\": \"source_inspection\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"宿主版本和同名覆盖未实测\",\n            \"impact\": \"实际可见性取决于宿主注册\",\n            \"next_step\": \"用独立 Profile 查包内名与项目重名时的结果\"\n          }\n        ],\n        \"status\": \"partial\"\n      },\n      {\n        \"id\": \"Q03\",\n        \"topics\": [\n          \"cost\",\n          \"adoption\",\n          \"hypothesis\"\n        ],\n        \"question\": \"怎样判断是否值得采用与退出？\",\n        \"answer\": \"以同一设计简报对照项目现有 token 和包内风格，查看布局、键盘焦点、小屏及品牌一致性。登记候选安装、审查和返工时间。出现较大偏差时撤试用 Profile 挂载，回归项目原设计规范。\",\n        \"evidence\": [\n          {\n            \"source_path\": \"cordis.patch.yml\",\n            \"line_start\": 4,\n            \"line_end\": 6,\n            \"observation\": \"独立挂载行。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"skills/dark-saas/SKILL.md\",\n            \"line_start\": 7,\n            \"line_end\": 18,\n            \"observation\": \"抽取可对照的实际技能规则。\",\n            \"kind\": \"source_inspection\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"同任务质量和用时未量化\",\n            \"impact\": \"承担人工复核\",\n            \"next_step\": \"记录各项通过率和后续修改时间\"\n          }\n        ],\n        \"status\": \"partial\"\n      }\n    ]\n  },\n  \"files\": [\n    {\n      \"path\": \"README.md\",\n      \"content\": \"# dsh-design-skills\\n\\n**Design aesthetics skill pack for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (DSH) — keeps your vibe-coded websites away from the \\\"AI look\\\".**\\n\\nDeepSeek Harness 设计美学技能包 —— 让 vibe coding 出来的网站摆脱「AI 味」。\\n\\n> 模型不缺\\\"怎么建站\\\"，缺\\\"怎么建得好看\\\"。本技能包把经过验证的设计风格提炼成\\n> 可执行的规范（token + 组件规则 + 禁用清单 + 验收清单），模型匹配后自动遵循。\\n>\\n> Models don't lack \\\"how to build a site\\\" — they lack \\\"how to make it look good\\\".\\n> This pack distills proven design aesthetics into executable specs (tokens +\\n> component rules + forbidden lists + acceptance checklists).\\n\\n[![MIT License](https://img.shields.io/badge/license-MIT-green)](LICENSE)\\n[![dsh](https://img.shields.io/badge/DeepSeek%20Harness-dsh--plugin-4176E6)](https://github.com/deepseek-ai/deepseek-harness)\\n[![awesome · DSH plugin](https://awesome-dsh-plugin.com/badge.svg)](https://awesome-dsh-plugin.com)\\n[![Live Preview](https://img.shields.io/badge/🔗_Live_Preview-GitHub_Pages-5e6ad2)](https://zhaiyateng.github.io/dsh-design-skills/)\\n\\n> 🖼️ **Try all 10 styles live** → [**zhaiyateng.github.io/dsh-design-skills**](https://zhaiyateng.github.io/dsh-design-skills/)\\n>\\n> 🖼️ **在线体验全部 10 种风格** → [**zhaiyateng.github.io/dsh-design-skills**](https://zhaiyateng.github.io/dsh-design-skills/)\\n\\nEnglish | [中文](README.zh.md)\\n\\n## Preview / 效果预览\\n\\nSame product (a fictional agent-orchestration console, \\\"Relay\\\"), ten aesthetics —\\nthe exact \\\"before / after\\\" of what these skills do to your vibe-coded site:\\n\\n同一产品（虚构的 Agent 编排平台 \\\"Relay\\\"）的十种风格效果——这就是本技能包\\n对 vibe coding 产物的实际影响：\\n\\n| `dark-saas` (dark, Linear-inspired) | `apple-minimal` (minimal white) | `neo-neumorphism` (soft UI) | `brutalism` (hard-edge) | `glassmorphism` (frosted glass) |\\n|---|---|---|---|---|\\n| ![dark-saas landing demo](assets/dark-saas-landing.png) | ![apple-minimal landing demo](assets/apple-minimal-landing.png) | ![neo-neumorphism landing demo](assets/neo-neumorphism-landing.png) | ![brutalism landing demo](assets/brutalism-landing.png) | ![glassmorphism landing demo](assets/glassmorphism-landing.png) |\\n\\n| `japanese-minimal` (zen serif) | `bento-grid` (modular cards) | `cyberpunk` (neon) | `vaporwave` (synthwave) | `art-deco` (gold & emerald) |\\n|---|---|---|---|---|\\n| ![japanese-minimal landing demo](assets/japanese-minimal-landing.png) | ![bento-grid landing demo](assets/bento-grid-landing.png) | ![cyberpunk landing demo](assets/cyberpunk-landing.png) | ![vaporwave landing demo](assets/vaporwave-landing.png) | ![art-deco landing demo](assets/art-deco-landing.png) |\\n\\nDemo source: [`examples/dark-saas-landing.html`](examples/dark-saas-landing.html) · [`examples/apple-minimal-landing.html`](examples/apple-minimal-landing.html) · [`examples/neo-neumorphism-landing.html`](examples/neo-neumorphism-landing.html) · [`examples/brutalism-landing.html`](examples/brutalism-landing.html) · [`examples/glassmorphism-landing.html`](examples/glassmorphism-landing.html) · [`examples/japanese-minimal-landing.html`](examples/japanese-minimal-landing.html) · [`examples/bento-grid-landing.html`](examples/bento-grid-landing.html) · [`examples/cyberpunk-landing.html`](examples/cyberpunk-landing.html) · [`examples/vaporwave-landing.html`](examples/vaporwave-landing.html) · [`examples/art-deco-landing.html`](examples/art-deco-landing.html)\\n\\n## What's inside / 包含的技能\\n\\n| Skill | 风格 / Style | 适用场景 / Use for |\\n|---|---|---|\\n| [`dark-saas`](skills/dark-saas/SKILL.md) | 深色 SaaS（Linear 式）<br/>Dark SaaS, Linear-inspired | 开发者工具、数据看板、AI 产品、SaaS 后台<br/>Dev tools, dashboards, AI products |\\n| [`apple-minimal`](skills/apple-minimal/SKILL.md) | 极简白（Apple 式）<br/>Minimal white, Apple-style | 产品官网、落地页、作品集<br/>Product sites, landing pages, portfolios |\\n| [`neo-neumorphism`](skills/neo-neumorphism/SKILL.md) | 新拟态 / Soft UI<br/>Neumorphism | 个人主页、健康/理财 App、演示 Demo<br/>Personal pages, lifestyle apps, demos |\\n| [`brutalism`](skills/brutalism/SKILL.md) | 粗野主义 / Brutalism<br/>Hard-edge, neo-brutalist | 实验性产品、艺术/独立项目、开发者工具<br/>Experimental products, indie sites, dev tools |\\n| [`glassmorphism`](skills/glassmorphism/SKILL.md) | 毛玻璃 / Glassmorphism<br/>Frosted glass | AI 产品、SaaS 官网、Dashboard、演示 Demo<br/>AI products, SaaS sites, dashboards, demos |\\n| [`japanese-minimal`](skills/japanese-minimal/SKILL.md) | 日式极简 / Japanese Minimal<br/>Zen serif, wabi-sabi | 文化/美学类产品、博客、艺术展、和风品牌<br/>Cultural/aesthetic products, blogs, art sites |\\n| [`bento-grid`](skills/bento-grid/SKILL.md) | 便当盒 / Bento Grid<br/>Modular card grid | 产品官网、功能展示、SaaS 首页、个人主页<br/>Product sites, feature walls, SaaS homepages |\\n| [`cyberpunk`](skills/cyberpunk/SKILL.md) | 赛博朋克 / Cyberpunk<br/>Neon, futuristic glow | 科技产品、AI 工具、游戏、极客向落地页<br/>Tech products, AI tools, games |\\n| [`vaporwave`](skills/vaporwave/SKILL.md) | 蒸汽波 / Vaporwave<br/>Synthwave, retro-futurism | 艺术项目、音乐/文化向站点、实验性落地页<br/>Art projects, music/culture sites |\\n| [`art-deco`](skills/art-deco/SKILL.md) | 装饰艺术 / Art Deco<br/>Gold & emerald, 1920s | 高端品牌、奢华酒店、艺术/时尚类站点<br/>Luxury brands, hotels, art/fashion sites |\\n\\n## Install / 安装\\n\\n```bash\\ndsh plugin --profile web add dsh-design-skills\\n```\\n\\nOr add the repo as a local profile dependency / 或本地安装：把仓库放进\\n`$DSH_HOME/profiles/node_modules/`（符号链接），然后在 profile 的\\n`cordis.patch.yml` 中插入 `dsh-design-skills`。\\n\\n## Usage / 使用\\n\\n在会话中直接说：\\n\\n- 「用深色 SaaS 风给我做一个 AI 产品落地页」→ 自动匹配 `dark-saas`\\n- 「帮我做一个 Linear 风格的数据看板」→ 自动匹配 `dark-saas`\\n- 「做一个苹果官网那种极简的落地页」→ 自动匹配 `apple-minimal`\\n- 「Soft UI 风格的个人主页」→ 自动匹配 `neo-neumorphism`\\n\\n技能通过渐进式披露工作：会话开始时模型只看到技能名与描述，\\n当任务匹配时才加载完整 SKILL.md（token、组件规则、禁用清单）。\\n\\n## How it works / 原理\\n\\n- 每个技能是标准的 `skills/<name>/SKILL.md`（YAML frontmatter：`name` + `description` 必填）。\\n- `index.js` 以 `ctx.skills` provider 形式注册本包全部技能（rank 600，与官方内置同级）。\\n- 声明 `dsh.bundle` manifest，可通过 `dsh plugin add` 一键安装。\\n\\n## Roadmap / 路线图\\n\\n- [x] Ten styles: dark SaaS, minimal white, neumorphism, brutalism, glassmorphism, Japanese minimal, bento grid, cyberpunk, vaporwave, art deco\\n- [x] Full landing-page demo + promo screenshot for every style\\n- [ ] Scenario workflows: landing page / portfolio / docs site / SaaS admin\\n- [ ] Tokens in Tailwind & CSS-variable dual formats\\n\\n## Compliance / 合规说明\\n\\n本仓库的设计规范参考了 MIT 许可的开源项目（[awesome-design-md](https://github.com/VoltAgent/awesome-design-md)、[shadcn/ui](https://github.com/shadcn-ui/ui)）。\\n所有来源、许可证全文与商标声明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。\\n本仓库与所列品牌无任何隶属或背书关系。\\n\\n## License\\n\\n[MIT](LICENSE)\\n\"\n    },\n    {\n      \"path\": \"package.json\",\n      \"content\": \"{\\n  \\\"name\\\": \\\"dsh-design-skills\\\",\\n  \\\"version\\\": \\\"0.1.0\\\",\\n  \\\"description\\\": \\\"Design aesthetics skill pack for DeepSeek Harness (DSH): 6 styles — dark SaaS, minimal white, neumorphism, brutalism, glassmorphism, Japanese minimal — with runnable landing-page demos. Keeps vibe-coded websites away from the AI look. / DeepSeek Harness 设计美学技能包：6 种风格（深色 SaaS、极简白、新拟态、粗野主义、毛玻璃、日式极简），附可运行落地页 demo，让 vibe coding 摆脱 AI 味。\\\",\\n  \\\"type\\\": \\\"module\\\",\\n  \\\"main\\\": \\\"index.js\\\",\\n  \\\"exports\\\": {\\n    \\\".\\\": \\\"./index.js\\\",\\n    \\\"./package.json\\\": \\\"./package.json\\\"\\n  },\\n  \\\"files\\\": [\\n    \\\"index.js\\\",\\n    \\\"cordis.patch.yml\\\",\\n    \\\"skills\\\",\\n    \\\"references\\\",\\n    \\\"examples\\\",\\n    \\\"assets\\\",\\n    \\\"THIRD_PARTY_NOTICES.md\\\"\\n  ],\\n  \\\"license\\\": \\\"MIT\\\",\\n  \\\"homepage\\\": \\\"https://github.com/zhaiyateng/dsh-design-skills\\\",\\n  \\\"repository\\\": {\\n    \\\"type\\\": \\\"git\\\",\\n    \\\"url\\\": \\\"git+https://github.com/zhaiyateng/dsh-design-skills.git\\\"\\n  },\\n  \\\"keywords\\\": [\\n    \\\"dsh-plugin\\\",\\n    \\\"deepseek-harness\\\",\\n    \\\"design-system\\\",\\n    \\\"design-skills\\\",\\n    \\\"vibe-coding\\\",\\n    \\\"web-design\\\",\\n    \\\"ui\\\"\\n  ],\\n  \\\"dsh\\\": {\\n    \\\"bundle\\\": {\\n      \\\"patch\\\": \\\"./cordis.patch.yml\\\"\\n    }\\n  },\\n  \\\"dependencies\\\": {\\n    \\\"yaml\\\": \\\"^2.4.2\\\"\\n  }\\n}\\n\"\n    },\n    {\n      \"path\": \"skills/dark-saas/SKILL.md\",\n      \"content\": \"---\\nname: dark-saas\\ndescription: 深色 SaaS 产品界面风格（Linear 式）：近黑画布、浅灰文字、单一高饱和强调色、炭黑面板 + hairline 描边、自定义无衬线字体与负字距标题。适合开发者工具、数据看板、AI 产品官网与后台。Use when the user asks for a dark, premium SaaS / developer-tool aesthetic, \\\"Linear style\\\", \\\"Linear-like\\\", or a dark dashboard/product landing page.\\nwhenToUse: 用户想要深色科技感、开发者工具、SaaS 后台、数据密集型产品界面，或明确提到 Linear / 深色 SaaS 风格时\\n---\\n\\n# 深色 SaaS 风格（Dark SaaS / Linear-inspired）\\n\\n> 风格参考来源见仓库根 `THIRD_PARTY_NOTICES.md`（VoltAgent/awesome-design-md, MIT）。\\n> 完整设计 token 见 `references/dark-saas-tokens.md`。\\n\\n## 设计总原则\\n\\n1. **近黑画布，不是纯黑**：画布用 `#010102` 这类带一点蓝黑的近黑色，纯黑 `#000000` 会让界面发闷。\\n2. **一个强调色**：全站只允许一个高饱和强调色（如 `#5e6ad2` 薰衣草蓝），只出现在品牌标记、焦点环、主要 CTA——**绝不做装饰性点缀**。\\n3. **层级靠表面色，不靠边框阴影**：用逐级提亮的炭黑面板（surface-1 → surface-4）区分层级，hairline（`1px` 细线）做分隔，**避免大面积投影**。\\n4. **文字是主角**：浅灰文字分级（ink / ink-muted / ink-subtle），正文至少 400 字重、13-14px；标题 500-600 字重 + 负字距。\\n5. **排版密度偏技术文档**：紧凑、信息密集，像\\\"软件工程的说明书\\\"，而不是营销页的松散留白。\\n\\n## 必用 Token（摘录，完整表见 references/dark-saas-tokens.md）\\n\\n```css\\n:root {\\n  --canvas:        #010102;  /* 页面背景 */\\n  --surface-1:     #0f1011;  /* 卡片 */\\n  --surface-2:     #141516;  /* 浮层 / 分组 */\\n  --surface-3:     #18191a;  /* 悬停 */\\n  --surface-4:     #191a1b;  /* 选中 */\\n  --hairline:      #23252a;  /* 1px 分隔线 */\\n  --hairline-strong:#34343a;\\n\\n  --ink:           #f7f8f8;  /* 主文字 */\\n  --ink-muted:     #d0d6e0;  /* 次级 */\\n  --ink-subtle:    #8a8f98;  /* 弱化 / 说明 */\\n  --ink-tertiary:  #62666d;  /* 占位符 */\\n\\n  --primary:       #5e6ad2;  /* 唯一强调色 */\\n  --primary-hover: #828fff;\\n  --on-primary:    #ffffff;\\n\\n  --success:       #27a644;\\n  --danger:        #e5484d;\\n}\\n```\\n\\n## 排版规范\\n\\n- 标题：`font-weight 500-600`，**负字距**（标题越大字距越负：80px 用 -3px，40px 用 -1px，28px 用 -0.6px）。\\n- 正文：`13-14px / 400 / 1.5`，字距 `0` 或微负。\\n- 等宽字体（`mono`，13px）用于代码、数字、API 端点。\\n- 避免系统默认字体堆栈的\\\"AI 感\\\"：优先 `Inter / Manrope`，配合 `-apple-system` 回退。\\n\\n## 组件落地清单\\n\\n| 组件 | 规则 |\\n|---|---|\\n| 卡片 | `background: surface-1` + `border: 1px solid hairline`，圆角 8-12px，**无阴影或极淡阴影** |\\n| 按钮（主） | `background: primary`，hover 用 `primary-hover`，圆角 8px，`font-weight 500` |\\n| 按钮（次） | 透明底 + 1px hairline 描边 + ink 文字，hover 时 surface-2 |\\n| 输入框 | surface-1 底 + hairline 描边，focus 时 `ring: 2px primary/40%` |\\n| 导航 | 顶部 1px hairline 分隔，logo + 产品名在左，功能链接 13px |\\n| 表格/列表 | 行分隔用 hairline，hover 行 surface-2，数字列用 mono |\\n| 徽章/状态 | 语义色（success/danger）做 8% 透明底 + 语义色文字，不用实心色块 |\\n| 图表 | 线条与填充用 surface 系 + primary 强调，网格线 hairline，坐标文字 ink-subtle |\\n\\n## 禁用清单\\n\\n- ❌ 大面积渐变背景（尤其紫色/蓝色渐变，AI 味重灾区）\\n- ❌ 彩虹色、多强调色并存\\n- ❌ 粗投影、玻璃拟态（除非用户明确要求）\\n- ❌ 默认 Tailwind `gray-*` 冷灰代替上述自定义表面色\\n- ❌ 圆角超过 16px 的大圆角卡片\\n\\n## 验收检查（实现完成后逐条核对）\\n\\n- [ ] 页面背景不是纯黑，是近黑 `#010102`\\n- [ ] 全站只出现一个强调色\\n- [ ] 层级靠表面色，卡片无粗阴影\\n- [ ] 标题负字距、500-600 字重\\n- [ ] 分隔全用 1px hairline，不用重边框\\n- [ ] 亮色模式也按此规范对称实现（inverse 组 token）\\n\"\n    },\n    {\n      \"path\": \"index.js\",\n      \"content\": \"/**\\n * DeepSeek Harness (dsh) bundle entry: registers every packaged\\n * `skills/<name>/SKILL.md` bundle in this repository on `ctx.skills`, so the\\n * design-aesthetics skills ship with the profile instead of having to be\\n * copied into a project's `.agents/skills` directory.\\n * @module dsh-design-skills\\n */\\n\\nimport { readdirSync, readFileSync } from 'node:fs'\\nimport { readdir, readFile } from 'node:fs/promises'\\nimport { join } from 'node:path'\\nimport { fileURLToPath } from 'node:url'\\nimport { parse as parseYaml } from 'yaml'\\n\\n/** Same rank as packaged dsh skill providers (`BUNDLED_SKILL_RANK` in `@deepseek-ai/dsh-skill`). */\\nconst BUNDLED_SKILL_RANK = 600\\nconst SKILL_NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/\\nconst PROVIDER_NAME = 'dsh-design-skills'\\nconst SKILLS_ROOT = fileURLToPath(new URL('./skills/', import.meta.url))\\n\\nexport const name = 'dsh-design-skills'\\nexport const inject = ['skills']\\n\\n/**\\n * Register the packaged skill directory as one `ctx.skills` provider.\\n * @param {import('@deepseek-ai/cordis').Context} ctx\\n */\\nexport function apply(ctx) {\\n  // Fail loudly at mount time rather than serving an empty catalog later.\\n  if (loadSkillsSync().length === 0) {\\n    throw new Error(`dsh-design-skills: no SKILL.md bundles found under ${SKILLS_ROOT}`)\\n  }\\n  ctx.skills.registerProvider(() => ({\\n    name: PROVIDER_NAME,\\n    async list(options) {\\n      options?.signal?.throwIfAborted()\\n      const listed = await loadSkills(options?.signal)\\n      options?.signal?.throwIfAborted()\\n      return listed.map(toCandidate)\\n    },\\n    async get(candidate, options) {\\n      options?.signal?.throwIfAborted()\\n      const listed = await loadSkills(options?.signal)\\n      const skill = listed.find(entry => entry.name === candidate.name)\\n      return skill === undefined ? undefined : toDefinition(skill)\\n    },\\n  }))\\n}\\n\\n/**\\n * Read every `skills/<name>/SKILL.md` bundle from disk on each discovery, so\\n * an edited skill body is picked up without restarting the harness.\\n * @param {AbortSignal} [signal]\\n */\\nasync function loadSkills(signal) {\\n  const entries = await readdir(SKILLS_ROOT, { withFileTypes: true })\\n  const skills = []\\n  for (const entry of entries) {\\n    if (!entry.isDirectory() && !entry.isSymbolicLink()) continue\\n    signal?.throwIfAborted()\\n    const directory = join(SKILLS_ROOT, entry.name)\\n    const skillFile = join(directory, 'SKILL.md')\\n    skills.push(parseSkill(await readFile(skillFile, 'utf8'), directory, skillFile))\\n  }\\n  return sortSkills(skills)\\n}\\n\\nfunction loadSkillsSync() {\\n  const entries = readdirSync(SKILLS_ROOT, { withFileTypes: true })\\n  const skills = []\\n  for (const entry of entries) {\\n    if (!entry.isDirectory() && !entry.isSymbolicLink()) continue\\n    const directory = join(SKILLS_ROOT, entry.name)\\n    const skillFile = join(directory, 'SKILL.md')\\n    skills.push(parseSkill(readFileSync(skillFile, 'utf8'), directory, skillFile))\\n  }\\n  return sortSkills(skills)\\n}\\n\\n/**\\n * Parse one SKILL.md into the shape `ctx.skills` candidates and definitions\\n * are projected from.\\n * @param {string} raw - the file contents.\\n * @param {string} directory - the skill bundle directory, used as its resource base.\\n * @param {string} skillFile - the absolute SKILL.md path.\\n */\\nfunction parseSkill(raw, directory, skillFile) {\\n  const parsed = parseFrontmatter(raw)\\n  if (parsed === undefined) {\\n    throw new Error(`dsh-design-skills: ${skillFile} is missing YAML frontmatter`)\\n  }\\n  const skillName = stringField(parsed.data, 'name')\\n  const description = stringField(parsed.data, 'description')\\n  if (skillName === undefined || description === undefined) {\\n    throw new Error(`dsh-design-skills: ${skillFile} frontmatter requires name and description`)\\n  }\\n  if (!SKILL_NAME.test(skillName)) {\\n    throw new Error(`dsh-design-skills: invalid skill name \\\"${skillName}\\\"`)\\n  }\\n  return {\\n    name: skillName,\\n    description,\\n    // Same frontmatter keys the shipped local provider reads; both default to true.\\n    invocation: {\\n      modelInvocable: parsed.data['disable-model-invocation'] !== true,\\n      userInvocable: parsed.data['user-invocable'] !== false,\\n    },\\n    provider: PROVIDER_NAME,\\n    source: 'bundled',\\n    resourceBase: { kind: 'directory', path: directory },\\n    rank: BUNDLED_SKILL_RANK,\\n    locator: skillFile,\\n    path: skillFile,\\n    content: parsed.body.trim(),\\n  }\\n}\\n\\nfunction sortSkills(skills) {\\n  const names = new Set()\\n  for (const skill of skills) {\\n    if (names.has(skill.name)) {\\n      throw new Error(`dsh-design-skills: duplicate skill name \\\"${skill.name}\\\"`)\\n    }\\n    names.add(skill.name)\\n  }\\n  return [...skills].sort((left, right) => left.name.localeCompare(right.name))\\n}\\n\\nfunction toCandidate(skill) {\\n  return {\\n    name: skill.name,\\n    description: skill.description,\\n    invocation: skill.invocation,\\n    provider: skill.provider,\\n    source: skill.source,\\n    resourceBase: skill.resourceBase,\\n    rank: skill.rank,\\n    locator: skill.locator,\\n    path: skill.path,\\n  }\\n}\\n\\nfunction toDefinition(skill) {\\n  return {\\n    name: skill.name,\\n    description: skill.description,\\n    invocation: skill.invocation,\\n    provider: skill.provider,\\n    source: skill.source,\\n    resourceBase: skill.resourceBase,\\n    path: skill.path,\\n    content: skill.content,\\n  }\\n}\\n\\n/**\\n * Split a leading `---` fenced YAML block from the Markdown body.\\n * @param {string} raw\\n * @returns {{ data: Record<string, unknown>, body: string } | undefined}\\n */\\nfunction parseFrontmatter(raw) {\\n  const firstLineEnd = raw.indexOf('\\\\n')\\n  if (firstLineEnd < 0) return undefined\\n  if (raw.slice(0, firstLineEnd).replace(/\\\\r$/, '') !== '---') return undefined\\n  const start = firstLineEnd + 1\\n  const closing = findClosingFrontmatter(raw, start)\\n  if (closing === undefined) return undefined\\n  const parsed = parseYaml(raw.slice(start, closing.start))\\n  if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) return undefined\\n  return { data: parsed, body: raw.slice(closing.bodyStart) }\\n}\\n\\nfunction findClosingFrontmatter(raw, start) {\\n  let lineStart = start\\n  while (lineStart <= raw.length) {\\n    const nextNewline = raw.indexOf('\\\\n', lineStart)\\n    const lineEnd = nextNewline < 0 ? raw.length : nextNewline\\n    if (raw.slice(lineStart, lineEnd).replace(/\\\\r$/, '') === '---') {\\n      return { start: lineStart, bodyStart: nextNewline < 0 ? raw.length : nextNewline + 1 }\\n    }\\n    if (nextNewline < 0) return undefined\\n    lineStart = nextNewline + 1\\n  }\\n}\\n\\nfunction stringField(data, key) {\\n  const value = data[key]\\n  if (typeof value !== 'string') return undefined\\n  const trimmed = value.trim()\\n  return trimmed.length > 0 ? trimmed : undefined\\n}\\n\"\n    },\n    {\n      \"path\": \"cordis.patch.yml\",\n      \"content\": \"# dsh-design-skills bundle: registers every skills/<name>/SKILL.md in this\\n# package on ctx.skills. Applied after @deepseek-ai/dsh-base, which already\\n# mounts the skill registry and the model-facing skill loader.\\n- insert:\\n    - id: dsh-design-skills\\n      name: dsh-design-skills\\n\"\n    }\n  ],\n  \"inventory\": {\n    \"schema_version\": 1,\n    \"revision\": \"741272753c257c9b48fb60b015b4ecdb438d86e3\",\n    \"component\": \"\",\n    \"coverage\": \"git tracked files at exact commit; component scope only\",\n    \"omitted_non_regular\": [],\n    \"tools\": {\n      \"loc\": {\n        \"name\": \"sloc\",\n        \"version\": \"0.3.2\",\n        \"command\": \"node node_modules/sloc/bin/sloc --format json --details <selected-files-directory>\"\n      },\n      \"parser\": {\n        \"name\": \"typescript\",\n        \"version\": \"5.9.3\"\n      }\n    },\n    \"content_digest\": \"ec008332390ea98ab135fbb9061fdea2f3e6ead0de59589f7212ee42ee91031e\",\n    \"groups\": [\n      {\n        \"extension\": \".md\",\n        \"role\": \"source\",\n        \"files\": 15,\n        \"lines\": 1202,\n        \"words\": 11890\n      },\n      {\n        \"extension\": \".js\",\n        \"role\": \"source\",\n        \"files\": 1,\n        \"lines\": 191,\n        \"code\": 147,\n        \"comments\": 31,\n        \"blank\": 13\n      }\n    ],\n    \"excluded\": [],\n    \"skills\": {\n      \"entry_candidates\": [\n        {\n          \"path\": \"skills/apple-minimal/SKILL.md\",\n          \"name\": \"apple-minimal\",\n          \"description\": \"苹果极简白风格：大量留白、大号细字重无衬线标题、黑白高对比 + 极少量点缀色、克制圆角、产品大图 + 单行导航。适合产品官网、落地页、作品集。Use when the user asks for an Apple-style, minimal-white, premium product-marketing aesthetic, or a clean landing page with lots of whitespace.\",\n          \"role\": \"source\",\n          \"status\": \"entry_candidate\"\n        },\n        {\n          \"path\": \"skills/art-deco/SKILL.md\",\n          \"name\": \"art-deco\",\n          \"description\": \"装饰艺术风格（Art Deco）：对称几何、金色线条与边框、奢华深色底（墨绿/深蓝/黑）、衬线+几何字体、放射状装饰。适合高端品牌、奢华酒店、艺术/时尚类站点、精品店。Use when the user asks for art deco, 1920s, Gatsby-era, gold-and-black luxury, geometric ornamental design.\",\n          \"role\": \"source\",\n          \"status\": \"entry_candidate\"\n        },\n        {\n          \"path\": \"skills/bento-grid/SKILL.md\",\n          \"name\": \"bento-grid\",\n          \"description\": \"便当盒网格风格（Bento Grid）：圆角网格卡片布局、大小不一但严格对齐、卡片内图标+标题+描述组合、整体现代克制的 Apple 式审美。适合产品官网、功能展示、SaaS 首页、个人主页。Use when the user asks for a bento grid, bento-style, modular grid card layout, or Apple-style feature grid.\",\n          \"role\": \"source\",\n          \"status\": \"entry_candidate\"\n        },\n        {\n          \"path\": \"skills/brutalism/SKILL.md\",\n          \"name\": \"brutalism\",\n          \"description\": \"粗野主义风格（Brutalism）：粗黑硬边框、直角、高对比黑白 + 少量高饱和原色点缀、硬偏移阴影（无模糊）、粗壮排版与反色区块。适合开发者工具、实验性产品、艺术/独立项目官网。Use when the user asks for a brutalist, raw, high-contrast, hard-edge, neo-brutalist, or intentionally \\\"ugly-chic\\\" web aesthetic.\",\n          \"role\": \"source\",\n          \"status\": \"entry_candidate\"\n        },\n        {\n          \"path\": \"skills/cyberpunk/SKILL.md\",\n          \"name\": \"cyberpunk\",\n          \"description\": \"赛博朋克风格（Cyberpunk）：暗黑底 + 霓虹青/品红/黄等高饱和霓虹描边、发光效果（glow）、故障/扫描线装饰、未来感黑体。适合科技产品、AI 工具、游戏、极客向落地页。Use when the user asks for cyberpunk, neon, synthwave-dark, futuristic glow, or a neon-edged dark tech aesthetic.\",\n          \"role\": \"source\",\n          \"status\": \"entry_candidate\"\n        },\n        {\n          \"path\": \"skills/dark-saas/SKILL.md\",\n          \"name\": \"dark-saas\",\n          \"description\": \"深色 SaaS 产品界面风格（Linear 式）：近黑画布、浅灰文字、单一高饱和强调色、炭黑面板 + hairline 描边、自定义无衬线字体与负字距标题。适合开发者工具、数据看板、AI 产品官网与后台。Use when the user asks for a dark, premium SaaS / developer-tool aesthetic, \\\"Linear style\\\", \\\"Linear-like\\\", or a dark dashboard/product landing page.\",\n          \"role\": \"source\",\n          \"status\": \"entry_candidate\"\n        },\n        {\n          \"path\": \"skills/glassmorphism/SKILL.md\",\n          \"name\": \"glassmorphism\",\n          \"description\": \"毛玻璃风格（Glassmorphism）：彩色渐变背景上叠加半透明磨砂玻璃卡片（backdrop-blur + 白色半透明 + 细亮边框 + 柔和阴影），通透、现代、有层次。适合 AI 产品、SaaS 官网、Dashboard、演示 Demo。Use when the user asks for glassmorphism, glass, frosted-glass, translucent, blurred-glass cards, or a colorful modern gradient aesthetic.\",\n          \"role\": \"source\",\n          \"status\": \"entry_candidate\"\n        },\n        {\n          \"path\": \"skills/japanese-minimal/SKILL.md\",\n          \"name\": \"japanese-minimal\",\n          \"description\": \"日式极简排版风格（Japanese Minimal）：宋体/明朝体衬线、大量留白（「間」ma）、黑白为主 + 少量朱红点缀、细线分隔、克制静谧。适合文化/美学类产品、博客、艺术展、和风品牌、禅意落地页。Use when the user asks for a Japanese minimal, wabi-sabi, zen, editorial-serif, or traditional-Japanese-aesthetic website.\",\n          \"role\": \"source\",\n          \"status\": \"entry_candidate\"\n        },\n        {\n          \"path\": \"skills/neo-neumorphism/SKILL.md\",\n          \"name\": \"neo-neumorphism\",\n          \"description\": \"新拟态风格（Neumorphism）：同色系背景上通过内阴影+外阴影挤出\\\"软浮雕\\\"元素，低对比、柔和、圆润。适合个人主页、健康/理财类 App、演示 Demo。Use when the user asks for neumorphism, soft-ui, soft interface, extruded soft buttons, or a soft rounded pastel aesthetic.\",\n          \"role\": \"source\",\n          \"status\": \"entry_candidate\"\n        },\n        {\n          \"path\": \"skills/vaporwave/SKILL.md\",\n          \"name\": \"vaporwave\",\n          \"description\": \"蒸汽波风格（Vaporwave）：粉紫渐变天空、希腊雕像/罗马柱剪影、网格地平线、复古霓虹、80 年代复古未来感。适合艺术项目、音乐/文化向站点、实验性落地页。Use when the user asks for vaporwave, synthwave, retro-futurism, 80s aesthetic, or a pink-purple retro sun-and-grid look.\",\n          \"role\": \"source\",\n          \"status\": \"entry_candidate\"\n        }\n      ],\n      \"non_example_candidates\": 10,\n      \"status\": \"ownership_and_runtime_registration_require_review\"\n    },\n    \"capabilities\": {\n      \"agents\": [],\n      \"tools\": [],\n      \"commands\": [],\n      \"events\": [],\n      \"timers\": [],\n      \"ui\": []\n    },\n    \"capability_summary\": {\n      \"agents\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"tools\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"commands\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"events\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"timers\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"ui\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      }\n    },\n    \"parse_errors\": [],\n    \"limitations\": [\n      \"LOC uses pinned sloc total; comment and source counts can overlap. Files use visible synthetic staging names because sloc ignores dot-prefixed paths; Markdown is staged as HTML for total lines only, and cjs/mts/cts are staged as js/ts because CLI aliases are ineffective.\",\n      \"Markdown words: one Han character or one contiguous non-Han letter/number word; markup and fenced code included.\",\n      \"Generated/vendor exclusions are heuristics; manually identify copied or bundled third-party code.\",\n      \"Agent counts are preset-definition candidates, not AGENTS.md, prompt roles, spawned instances or runtime availability.\",\n      \"Zero static candidates means not detected, not confirmed absent. YAML/JSON preset composition, aliases, dynamic factories and external providers need manual review.\"\n    ]\n  }\n}\n",
+            "sha256": "d44c9423c8c9a6522ae30063b652800fc3cd7a5e4187d0349a9716439abae93c"
+        }
+    },
+    "unavailable_artifacts": []
+}

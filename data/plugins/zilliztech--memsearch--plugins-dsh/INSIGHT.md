@@ -1,18 +1,18 @@
-# MemSearch for DeepSeek Harness
+# MemSearch DSH 跨会话记忆
 
 [返回分类](../../views/categories/RESEARCH-KNOWLEDGE.md) · [返回首页](../../../README.md)
 
-源码版本：[a81ac68](https://github.com/zilliztech/memsearch/tree/a81ac682b547f86df25cd70a9477ada543de67ae/plugins/dsh)
+源码版本：[b20fc10](https://github.com/zilliztech/memsearch/tree/b20fc107556f7ebe92ab8aa8bc8cad8c45a729bf/plugins/dsh)
 
 <!-- BEGIN META -->
-[![GitHub ★ 2,856](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=2%2C856&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/zilliztech/memsearch) [![npm 30d 11,903](https://img.shields.io/static/v1?label=npm+30d&message=11%2C903&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@zilliz/memsearch-dsh) [![最新发布 2026-11-10](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-10&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@zilliz/memsearch-dsh)
+[![GitHub ★ 2,971](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=2%2C971&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/zilliztech/memsearch) [![npm 30d 39,943](https://img.shields.io/static/v1?label=npm+30d&message=39%2C943&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@zilliz/memsearch-dsh) [![最新发布 2026-11-30](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-30&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@zilliz/memsearch-dsh)
 <!-- END META -->
 
-> **功能**：为 DeepSeek Harness 捕获会话记忆、检索共享 Markdown 日记并在 Web 面板审阅技能候选。
+> **功能**：从 DSH 会话捕获项目记忆，按需读回摘要和原会话，附候选技能审阅。
 
-> **亮点**：[Q01](#research-q01) 用宿主事件维护项目日记，并把召回线索连接到原会话，减少每次从头翻找历史所需的入口切换。
+> **亮点**：保留从摘要返回原对话的路径，增加可调摘要超时和维护锁。[Q01](#research-q01) [Q02](#research-q02)
 
-> **主要限制**：[Q02](#research-q02) 摘要失败占位仍带有去重锚点，普通事件重放无法补摘要。[Q03](#research-q03) 候选安装返回 started 后仍需读回。
+> **主要限制**：已写日记、召回可见与失败可恢复是不同状态。[Q02](#research-q02)
 
 **本文目录**
 
@@ -26,10 +26,10 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 哪些跨会话任务适合接入，检索结果如何回到原会话？](#detail-section-11)
-  - [Q02 · 捕获和索引的失败是否能被重放修复，接入要承担哪些成本？](#detail-section-12)
-  - [Q03 · Web 的审阅和安装响应具体承诺什么？](#detail-section-13)
-  - [Q04 · 何时可试用，怎样验证对失败占位的补修设计？](#detail-section-14)
+  - [Q01 · 跨会话回忆怎样回到当前项目？](#detail-section-11)
+  - [Q02 · 摘要、日记和索引在新版如何失败？](#detail-section-12)
+  - [Q03 · 维护锁和网页响应各证明什么？](#detail-section-13)
+  - [Q04 · 怎样验证失败占位和升级成本？](#detail-section-14)
 
 <a id="detail-section-1"></a>
 
@@ -39,9 +39,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：反复从新 DSH 会话接手同一项目的开发者，可以搜索上次决策并从摘要回查原话。
+> **用途**：在同项目多个会话中反复回顾已记录决策。
 
-开发者可以手工搜索项目文档和原会话。此接入把宿主事件、可搜索日记与原文锚点串在一起，项目目录、索引和原始会话均需保持可用。
+手写项目笔记和人工搜索旧会话。
 
 <a id="detail-section-3"></a>
 
@@ -51,62 +51,61 @@
 
 | 能力 | 主要用途 | 使用条件与边界 |
 | --- | --- | --- |
-| 历史召回 | 查项目日记并回到原会话 | 项目索引和原会话仍可用 |
-| 会话捕获 | 回合结束时生成日记并触发索引 | 摘要失败仍留锚点，重放不改占位 |
-| 候选审阅 | 将待审候选送给活跃代理 | 排队和安装启动分别需要核实实际结果 |
+| 捕获 | 把会话写入项目日记 | 配置可关闭 |
+| 召回 | 搜索与原文回读 | 依赖索引、会话锚点 |
+| 候选审阅 | 在 Web 提交审阅 | 需要宿主连接和活会话 |
 
 #### 启动与依赖
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
 | --- | --- | --- | --- |
-| DSH profile、Node 与 MemSearch CLI | 接入必需 | 注册会话回调、搜索及索引 | 回到原会话与文档 |
-| Python 与适用模型配置 | 摘要或原文解析时需要 | 生成摘要和按锚点读回 | 摘要失败可留占位，原文另查 |
-| 宿主 Web 和连接服务 | 候选面板需要 | 注册、鉴权并调度操作 | 无面板或请求被拒绝 |
+| DSH | 必需 | 加载插件 | 退回原会话 |
+| MemSearch 与索引 | 召回必需 | 索引及查询 | 日记可查但召回失败 |
+| 摘要后端 | 摘要必需 | 概括对话 | 可关闭，保留渲染文本 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
 | --- | --- | --- |
-| 记录 | 使用者在隔离项目完成一条测试决策 | 日记有可定位锚点 |
-| 查找 | 新会话按需搜索并核对原文 | 决策及上下文吻合 |
-| 退出 | 失败占位、错项目或原文不符时回原会话 | 暂停依赖召回结果 |
+| 建档 | 在独立项目写入一条决策 | 可找到日记 |
+| 读回 | 新会话查找同一决策 | 核索引并回原文 |
+| 复核 | 检查失败状态 | 保留人工路径 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
 | --- | --- | --- | --- |
-| 首次 | 工具链和索引后端资源未知 | 配置 profile 与隔离目录 | 宿主组合未验 |
-| 持续 | 摘要模型、嵌入和存储开销未知 | 核对来源和质量 | 无单位回查成本记录 |
-| 失败恢复 | 重试及重建资源未知 | 区分摘要占位、索引延迟与原文缺失 | 普通重放不会改写旧占位 |
+| 启动 | 索引与工具链 | 确定项目目录和权限 | 配置未实测 |
+| 持续 | 模型、索引、文本保留 | 人工核对来源 | 费用按实际记录 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
 | --- | --- | --- |
-| 复用会话历史 | 按项目捕获、搜索和锚点回查 | 真实命中率与节时 |
-| 候选处理 | 审阅排队、安装启动 | 实际落盘和宿主加载结果 |
+| 召回 | 摘要与原文锚点相连 | 真实命中和串项目边界 |
+| 诊断 | 有超时与失败占位 | 自动补修未建立 |
 
-> **思考**：[Q02](#research-q02) 摘要失败占位仍带有去重锚点，普通事件重放无法补摘要。[Q03](#research-q03) 候选安装返回 started 后仍需读回。
+> **思考**：已写日记、召回可见与失败可恢复是不同状态。[Q02](#research-q02)
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q01](#research-q01) 用宿主事件维护项目日记，并把召回线索连接到原会话，减少每次从头翻找历史所需的入口切换。
+> **亮点**：保留从摘要返回原对话的路径，增加可调摘要超时和维护锁。[Q01](#research-q01) [Q02](#research-q02)
 
-进程内串行和锚点去重降低重复捕获，日记与索引之间仍有故障边界。Web 路由按请求使用宿主鉴权，后台安装状态需要另查。
+新超时与维护锁缩小部分故障影响。项目集合、摘要、索引与网页回执各有边界。
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-[Q02](#research-q02) 摘要失败占位仍带有去重锚点，普通事件重放无法补摘要。[Q03](#research-q03) 候选安装返回 started 后仍需读回。
+已写日记、召回可见与失败可恢复是不同状态。[Q02](#research-q02)
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-[Q04](#research-q04) 先只处理无敏感内容的测试决策，逐项核对日记、检索和原会话。找不到原话时回到项目文档。
+用无敏感内容试运行，首次决策仍回原文核查。[Q04](#research-q04)
 
 <a id="detail-section-7"></a>
 
@@ -114,18 +113,18 @@
 
 **核查状态**：已检查源码。
 
-固定提交已核查捕获、召回和候选路由。摘要可靠性、实际查询收益与宿主授权策略尚需验证。
+源码确认执行路径，未运行宿主、CLI、模型或索引后端。
 
-- 已检查：作者 README、包清单、源码路径 plugins/dsh/index.js、plugins/dsh/skills/memory-recall/SKILL.md、plugins/dsh/runtime.js 及固定范围 inventory；组件：plugins/dsh。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 plugins/dsh/index.js、plugins/dsh/scripts/parse-transcript.py、src/memsearch/maintenance.py、plugins/dsh/cordis.patch.yml 及固定范围 inventory；组件：plugins/dsh。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：固定子包的 DSH 生命周期、候选路由和召回文档已查。未执行目标插件、模型、索引、测试或真实宿主，未全面审计 MemSearch 核心。
-- 下一步：隔离项目检查一条确定决策的回查，再分别注入摘要失败、索引失败和安装子进程失败，区分各阶段的真实结果。
+- 边界：仅固定子组件及维护依赖的静态研究。
+- 下一步：两项目不同决策样本，分析摘要失败和索引失败。
 
 **分析版本**
 
 - **仓库**：[zilliztech/memsearch](https://github.com/zilliztech/memsearch)
-- **版本号**：0.1.9（[固定提交 a81ac68](https://github.com/zilliztech/memsearch/tree/a81ac682b547f86df25cd70a9477ada543de67ae)）
-- **版本日期**：2026-11-10（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：0.1.12（[固定提交 b20fc10](https://github.com/zilliztech/memsearch/tree/b20fc107556f7ebe92ab8aa8bc8cad8c45a729bf)）
+- **版本日期**：2026-11-30（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -133,9 +132,9 @@
 
 <a id="innovation"></a>
 
-[Q04](#research-q04) 允许失败占位在锚点和版本匹配时定向补摘要并回读索引，可能修复可追溯但查不到有效内容的记录。
+以同一锚点修复失败占位并回读，比较产生重复及丢失的频次。[Q04](#research-q04)
 
-隔离项目检查一条确定决策的回查，再分别注入摘要失败、索引失败和安装子进程失败，区分各阶段的真实结果。
+两项目不同决策样本，分析摘要失败和索引失败。
 
 <a id="detail-section-9"></a>
 
@@ -148,69 +147,92 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .js | source | 3 | 2295 | 1722 | 457 | — |
-| .md | source | 14 | 1274 | — | — | 7971 |
-| .js | test | 8 | 2212 | 2028 | 88 | — |
+| .js | source | 3 | 2314 | 1733 | 464 | — |
+| .md | source | 17 | 1387 | — | — | 8949 |
+| .js | test | 10 | 2502 | 2299 | 92 | — |
 | .mjs | example | 1 | 38 | 35 | 2 | — |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 41](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=41&color=737b86&logo=github)](https://github.com/zilliztech/memsearch/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 19](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=19&color=737b86&logo=github)](https://github.com/zilliztech/memsearch/issues?q=is%3Aissue+created%3A2026-10-12T01%3A54%3A58.798Z..2026-11-11T01%3A54%3A58.798Z) [![近30天关闭 28](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=28&color=737b86&logo=github)](https://github.com/zilliztech/memsearch/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-10-12T01%3A54%3A58.798Z..2026-11-11T01%3A54%3A58.798Z)
+[![近30天关闭 24](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=24&color=737b86&logo=github)](https://github.com/zilliztech/memsearch/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-02T03%3A14%3A18.784Z..2026-12-02T03%3A14%3A18.784Z)
 
+暂未获取：Issue 未关闭、近30天新建。
 
-
-统计日期：2026-11-11。
+统计日期：2026-12-02。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：跨会话工作的开发者能否从 DSH 找回上次决策并核对原话，捕获失败或候选技能安装时有哪些状态需要另查？
+**插件研究总目标**：复查新旧 DSH 子包的捕获、搜索、审阅与恢复，限定实际采用条件。
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 哪些跨会话任务适合接入，检索结果如何回到原会话？
+### Q01 · 跨会话回忆怎样回到当前项目？
 
 **研究主题**：场景与需求、功能与机制、贡献与相对优势
 
 #### 完整回答
 
-经常从新 DSH 会话接手同一项目的开发者，可以用历史决策查找来检验这个接入。一个合格答案应给出上次的决定、出处及适用条件，开发者能沿日记锚点核对原会话。相比直接搜索项目文档和过去对话，宿主在首个 agent step 且项目有日记时追加提示，让代理按需调用已注册的召回 Skill。Skill 按当前工作目录的 collection 搜索，然后展开相关 Markdown 片段，再用锚点内的数据库路径和 turn 定位原始内容。召回时代理仍需主动执行这些步骤，首步钩子没有直接把查得的历史注入每轮。检索排序和索引由 MemSearch 核心提供，DSH 子包的贡献在会话生命周期与来源回查的接线。只有一条会话或已有可靠决策文档时，建立额外索引未必值得。
+先按会话项目解析范围和集合，首步存在记忆文件时只注入调用提示，模型再主动选择使用 recall 技能。团队反复核对过往决策时值得试用，原日志锚点仍是确认摘要的依据。新版回忆技能及解析脚本有修改，注册、首步提示和检索链保留。
 
 #### 证据与依据
 
-**依据 1 · 作者声明**：[plugins/dsh/README.md:3-12](https://github.com/zilliztech/memsearch/blob/a81ac682b547f86df25cd70a9477ada543de67ae/plugins/dsh/README.md#L3-L12)
+**依据 1 · 源码核查**：[plugins/dsh/index.js:1089-1121](https://github.com/zilliztech/memsearch/blob/b20fc107556f7ebe92ab8aa8bc8cad8c45a729bf/plugins/dsh/index.js#L1089-L1121)
 
-作者定义共享 Markdown、Milvus 和宿主挂接范围。
+技能渲染使用当前项目路径和集合。
 
 <details>
-<summary>查看原文（10行）</summary>
+<summary>查看原文（33行）</summary>
 
-````text
-MemSearch plugin for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (DSH).
-It gives DSH persistent, cross-agent memory on the same `.memsearch/memory/`
-markdown store used by the Claude Code, Codex, OpenClaw, and OpenCode plugins,
-backed by a Milvus hybrid search index.
-
+```text
+function registerMemoryRecallSkill(ctx, opts, memsearchCmd, bootProjectDir) {
+  const skillPath = join(PLUGIN_DIR, 'skills', 'memory-recall', 'SKILL.md')
+  let content
+  try {
+    content = readFileSync(skillPath, 'utf-8')
+  } catch (error) {
+    ctx.logger.warn(`[memsearch] could not read memory-recall skill: ${error.message}`)
+    return
+  }
+  const agentName = opts.agentName
+  const render = (projectDir) => content
+    .replace(/^﻿?---[\s\S]*?---\s*/u, '') // strip optional YAML frontmatter
+    .replace(/^<!--[\s\S]*?-->\s*/u, '') // strip the human-facing metadata comment
+    .replaceAll('{{AGENT_NAME}}', agentName)
+    .replaceAll('{{MEMSEARCH_CMD}}', commandForSkill(memsearchCmd))
+    .replaceAll('{{PYTHON_CMD}}', commandForSkill(detectPythonCmd() || ['python3']))
+    .replaceAll('{{PLUGIN_DIR}}', PLUGIN_DIR)
+    .replaceAll('{{PROJECT_DIR}}', projectDir)
+    .replaceAll('{{COLLECTION}}', deriveCollection(projectDir))
+    .replaceAll('{{MILVUS_FLAG}}', opts.milvusUri ? `--milvus-uri "${opts.milvusUri}" ` : '')
+  const metadata = {
+    name: 'memory-recall',
+    description:
+      'Search memsearch persistent memory for context relevant to the user\'s question. ' +
+      'Use when the question could benefit from past sessions, decisions, or work in this project.',
+    whenToUse:
+      'The user references past work, asks what was done before, or the task could reuse ' +
+      'earlier context. Cheap to check; costs one index search.',
+    source: 'runtime',
+    provider: 'memsearch',
+    invocation: { modelInvocable: true, userInvocable: true },
+  }
+  ctx.skills.registerProvider(() => ({
 ```
-capture  ── session/event turn/end ──> summarize (dsh-headless agent default, or custom-llm) ──> memory/YYYY-MM-DD.md
-hint     ── agent/pre-step step 1  ──> remind the agent to use memory-recall when needed
-recall   ── native memory-recall skill ──> search → expand → transcript
-review   ── web UI dock panel ──> GET/POST /memsearch-dsh/* ──> list candidates / queue review / install
-````
 
 </details>
 
-**依据 2 · 源码核查**：[plugins/dsh/index.js:1259-1284](https://github.com/zilliztech/memsearch/blob/a81ac682b547f86df25cd70a9477ada543de67ae/plugins/dsh/index.js#L1259-L1284)
+**依据 2 · 源码核查**：[plugins/dsh/index.js:1278-1301](https://github.com/zilliztech/memsearch/blob/b20fc107556f7ebe92ab8aa8bc8cad8c45a729bf/plugins/dsh/index.js#L1278-L1301)
 
-注册召回和配置技能，首步满足条件时追加提示。
+首步、项目记忆存在、注入启用时才添加提示。
 
 <details>
-<summary>查看原文（26行）</summary>
+<summary>查看原文（24行）</summary>
 
 ```text
   // --- Recall skill (always available) ---
@@ -237,130 +259,135 @@ review   ── web UI dock panel ──> GET/POST /memsearch-dsh/* ──> list
         ...decision,
         messages: [...decision.messages, memoryMessage],
       }
-    },
-    { prepend: true },
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[plugins/dsh/skills/memory-recall/SKILL.md:18-37](https://github.com/zilliztech/memsearch/blob/a81ac682b547f86df25cd70a9477ada543de67ae/plugins/dsh/skills/memory-recall/SKILL.md#L18-L37)
+**依据 3 · 源码核查**：[plugins/dsh/scripts/parse-transcript.py:207-222](https://github.com/zilliztech/memsearch/blob/b20fc107556f7ebe92ab8aa8bc8cad8c45a729bf/plugins/dsh/scripts/parse-transcript.py#L207-L222)
 
-按项目 collection 搜索及展开。
-
-<details>
-<summary>查看原文（20行）</summary>
-
-````text
-### 1. Search for relevant chunks
-
-Run a semantic search over the project's memsearch collection. The plugin derives the collection from the current working directory when this skill is loaded:
-
-```bash
-{{MEMSEARCH_CMD}} search "{{QUERY}}" --top-k 5 --json-output {{MILVUS_FLAG}}--default-collection "{{COLLECTION}}"
-```
-
-Before each search, check whether `~/.memsearch/config.toml` or the project's
-`.memsearch.toml` exists. If neither exists, add `--provider onnx` to the command.
-Otherwise, leave the provider unset so the existing configuration applies.
-
-Replace `{{QUERY}}` with a concise natural-language summary of what the user needs. The `--json-output` results contain `content`, `source`, `heading`, `score`, and `chunk_hash`.
-
-### 2. Expand promising results
-
-For the most promising results, expand the full markdown section to see surrounding context:
-
-```bash
-{{MEMSEARCH_CMD}} expand <chunk_hash> {{MILVUS_FLAG}}--default-collection "{{COLLECTION}}"
-````
-
-</details>
-
-**依据 4 · 源码核查**：[plugins/dsh/skills/memory-recall/SKILL.md:40-54](https://github.com/zilliztech/memsearch/blob/a81ac682b547f86df25cd70a9477ada543de67ae/plugins/dsh/skills/memory-recall/SKILL.md#L40-L54)
-
-锚点可作为原始对话定位参数。
+可按目标 turn 与邻近范围读回。
 
 <details>
-<summary>查看原文（15行）</summary>
+<summary>查看原文（16行）</summary>
 
-````text
-### 3. Drill into the original conversation (optional)
+```text
 
-When an expanded result contains an anchor comment like
+    if args.turn is not None:
+        index = next((i for i, t in enumerate(turns) if t["turn"] == args.turn), None)
+        if index is None:
+            print(f"Error: turn {args.turn} not found (turns: {[t['turn'] for t in turns]})", file=sys.stderr)
+            return 1
+        lo = max(0, index - args.context)
+        hi = min(len(turns), index + args.context + 1)
+        selected = turns[lo:hi]
+    else:
+        selected = turns[-max(1, args.limit) :]
 
+    header = f"Session {session_id or '(unknown)'}"
+    blocks = [_render_turn(turn) for turn in selected]
+    print(f"# {header}\n")
+    print("\n\n".join(blocks))
 ```
-<!-- session:<id> turn:<N> db:<path> -->
-```
-
-you can render the original conversation around that turn:
-
-```bash
-{{PYTHON_CMD}} "{{PLUGIN_DIR}}/scripts/parse-transcript.py" --db "<path>" --turn <N> --context 3
-```
-
-Pass `--context 0` for just the target turn, or omit `--turn` to see the most recent turns.
-````
 
 </details>
 
 #### 缺口
 
-- 没有同任务的人工查找与代理召回对照。
-  **影响**：无法量化找回正确决策的时间与来源准确率。
-  **进一步探讨**：对同一组已知决策比较两种方式，记录事实、锚点和上下文一致率。
+- 真实多项目隔离与召回准确率未测
+  **影响**：相似项目的决策容易混淆
+  **进一步探讨**：用相互冲突的无敏感项目样本观察结果与锚点
 
 <a id="research-q02"></a>
 
 <a id="detail-section-12"></a>
 
-### Q02 · 捕获和索引的失败是否能被重放修复，接入要承担哪些成本？
+### Q02 · 摘要、日记和索引在新版如何失败？
 
-**研究主题**：依赖、兼容与流程、缺陷与关键质疑、效果与总成本、工程质量与复用
+**研究主题**：功能与机制、缺陷与关键质疑、效果与总成本、依赖、兼容与流程
 
 #### 完整回答
 
-捕获按 session 工作目录排入当前进程的 Promise 链，任务串行处理并在写前查 session/turn 锚点。摘要成功后写正文，空输出或异常时仍写带原会话锚点的不可用说明，再尝试索引。重播同一 turn 已命中锚点时直接返回，单靠重播无法把失败摘要补成成功摘要。索引调用位于写入之后，日记写入和可搜索状态之间存在故障窗口。代价来自 DSH profile 和工具链配置、摘要模型或 ONNX／索引计算、日记存储、查询及原文复核。摘要启用时需核查所用模型和数据处理条件，禁用摘要时会把渲染后的对话直接作为 body 保存。每条可核对回查的开销应计入后台捕获、索引和后续纠错时间，当前无法估算。
+捕获队列在同进程串行，写前按会话与 turn 去重。摘要超时可配置并受正整数范围约束，两个摘要路径都应用同一数值，失败分支会把失败说明连同原会话锚点写盘，之后才启动异步索引。摘要失败后的正常重放因锚点存在而提前返回。禁摘要时写入渲染文本，费用来源由原来的摘要与检索变成原文存储、索引和人工核对。
 
 #### 证据与依据
 
-**依据 1 · 作者声明**：[plugins/dsh/README.md:15-25](https://github.com/zilliztech/memsearch/blob/a81ac682b547f86df25cd70a9477ada543de67ae/plugins/dsh/README.md#L15-L25)
+**依据 1 · 源码核查**：[plugins/dsh/index.js:1220-1229](https://github.com/zilliztech/memsearch/blob/b20fc107556f7ebe92ab8aa8bc8cad8c45a729bf/plugins/dsh/index.js#L1220-L1229)
 
-作者列出 memsearch、DSH profile、Node 与 Python 前提。
+新增合法超时配置检查。
 
 <details>
-<summary>查看原文（11行）</summary>
+<summary>查看原文（10行）</summary>
 
-````text
-## Prerequisites
-
-- Install memsearch:
-
-  ```bash
-  uv tool install "memsearch[onnx]"
-  ```
-
-- A DSH profile (web / headless / tui) you want to attach memory to.
-- Node >= 22.19 (DSH's requirement).
-- Python 3 on the profile's `PATH` (`python3`, `python`, or the Windows `py -3` launcher).
-````
+```text
+    captureEnabled: config.captureEnabled !== false,
+    injectEnabled: config.injectEnabled !== false,
+    summarizeEnabled: config.summarizeEnabled !== false,
+    summarizeMode: config.summarizeMode,
+  }
+  const summarizeTimeoutMs = config.summarizeTimeoutMs
+  // Node timers accept integer milliseconds through the signed 32-bit limit.
+  if (Number.isInteger(summarizeTimeoutMs) && summarizeTimeoutMs > 0 && summarizeTimeoutMs <= 2147483647) {
+    opts.summarizeTimeoutMs = summarizeTimeoutMs
+  }
+```
 
 </details>
 
-**依据 2 · 源码核查**：[plugins/dsh/index.js:1293-1312](https://github.com/zilliztech/memsearch/blob/a81ac682b547f86df25cd70a9477ada543de67ae/plugins/dsh/index.js#L1293-L1312)
+**依据 2 · 源码核查**：[plugins/dsh/index.js:973-982](https://github.com/zilliztech/memsearch/blob/b20fc107556f7ebe92ab8aa8bc8cad8c45a729bf/plugins/dsh/index.js#L973-L982)
 
-串行链、工作目录、既有锚点提前退出及原文 body。
+自定义模型应用超时。
 
 <details>
-<summary>查看原文（20行）</summary>
+<summary>查看原文（10行）</summary>
 
 ```text
-  const captureWarnings = new Set()
-  let captureChain = Promise.resolve()
-  const enqueueCapture = (work) => {
-    captureChain = captureChain
-      .then(work)
-      .catch((error) => ctx.logger.warn(`[memsearch] capture failed: ${error.message}`))
-  }
+  const child = spawnCommand(python, args, {
+    cwd: projectDir,
+    detached: process.platform !== 'win32',
+  })
+  return collectSummarizerChild(child, {
+    input: sanitizeSurrogates(render),
+    timeoutMs: opts.summarizeTimeoutMs ?? SUMMARIZE_TIMEOUT_MS,
+    timeoutMessage: 'summarization timed out',
+    exitMessage: 'summarize.py exited with status',
+  })
+```
 
+</details>
+
+**依据 3 · 源码核查**：[plugins/dsh/index.js:1040-1052](https://github.com/zilliztech/memsearch/blob/b20fc107556f7ebe92ab8aa8bc8cad8c45a729bf/plugins/dsh/index.js#L1040-L1052)
+
+headless 摘要应用同一上限。
+
+<details>
+<summary>查看原文（13行）</summary>
+
+```text
+    const child = spawnCommand(dshCmd, args, {
+      cwd: projectDir,
+      env: { ...process.env, MEMSEARCH_DSH_SUMMARIZE: '1' },
+      detached: process.platform !== 'win32',
+      // collectSummarizerChild writes and closes piped input immediately.
+      stdio: [useStdin ? 'pipe' : 'ignore', 'pipe', 'pipe'],
+    })
+    return collectSummarizerChild(child, {
+      input: useStdin ? task : undefined,
+      timeoutMs: opts.summarizeTimeoutMs ?? SUMMARIZE_TIMEOUT_MS,
+      timeoutMessage: 'dsh headless summarization timed out',
+      exitMessage: 'dsh headless summarize exited with status',
+    })
+```
+
+</details>
+
+**依据 4 · 源码核查**：[plugins/dsh/index.js:1320-1355](https://github.com/zilliztech/memsearch/blob/b20fc107556f7ebe92ab8aa8bc8cad8c45a729bf/plugins/dsh/index.js#L1320-L1355)
+
+以锚点去重并写摘要失败信息。
+
+<details>
+<summary>查看原文（36行）</summary>
+
+```text
   const processTurn = async (session, turnEndEvent) => {
     const projectDir = projectDirFor(session)
     const render = renderTurn(session, turnEndEvent)
@@ -373,18 +400,7 @@ Pass `--context 0` for just the target turn, or omit `--turn` to see the most re
 
     let body = render
     if (opts.summarizeEnabled) {
-```
-
-</details>
-
-**依据 3 · 源码核查**：[plugins/dsh/index.js:1314-1334](https://github.com/zilliztech/memsearch/blob/a81ac682b547f86df25cd70a9477ada543de67ae/plugins/dsh/index.js#L1314-L1334)
-
-空输出和异常以不可用说明降级。
-
-<details>
-<summary>查看原文（21行）</summary>
-
-```text
+      try {
         const summary = await summarizeTurn(ctx, opts, render, projectDir)
         if (summary) {
           body = summary
@@ -406,16 +422,18 @@ Pass `--context 0` for just the target turn, or omit `--turn` to see the most re
           if (warnOnce) captureWarnings.add(warning)
         }
         body = `- Memory summary unavailable: ${reason}; transcript content was omitted. Use the transcript anchor for progressive disclosure.`
+      }
+    }
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[plugins/dsh/index.js:1337-1355](https://github.com/zilliztech/memsearch/blob/a81ac682b547f86df25cd70a9477ada543de67ae/plugins/dsh/index.js#L1337-L1355)
+**依据 5 · 源码核查**：[plugins/dsh/index.js:1356-1371](https://github.com/zilliztech/memsearch/blob/b20fc107556f7ebe92ab8aa8bc8cad8c45a729bf/plugins/dsh/index.js#L1356-L1371)
 
-写日记后触发索引，捕获入口绑定 turn/end。
+写盘后独立启动索引。
 
 <details>
-<summary>查看原文（19行）</summary>
+<summary>查看原文（16行）</summary>
 
 ```text
     writeCapture(memoryDir, body, sessionId, turn, dbPath)
@@ -434,81 +452,61 @@ Pass `--context 0` for just the target turn, or omit `--turn` to see the most re
       try {
         enqueueCapture(() => processTurn(session, event))
       } catch (error) {
-        ctx.logger.warn(`[memsearch] capture listener failed: ${error.message}`)
-      }
-    })
-```
-
-</details>
-
-**依据 5 · 源码核查**：[plugins/dsh/index.js:836-865](https://github.com/zilliztech/memsearch/blob/a81ac682b547f86df25cd70a9477ada543de67ae/plugins/dsh/index.js#L836-L865)
-
-查重依据仅是锚点存在，日记追加包含锚点。
-
-<details>
-<summary>查看原文（30行）</summary>
-
-```text
-/** True when a session/turn anchor already exists in any daily memory file. */
-function captureExists(memoryDir, sessionId, turn) {
-  let files
-  try {
-    files = readdirSync(memoryDir)
-  } catch {
-    return false
-  }
-  const anchor = `<!-- session:${sessionId} turn:${turn} `
-  for (const file of files) {
-    if (!DAILY_FILE_RE.test(file)) continue
-    try {
-      if (readFileSync(join(memoryDir, file), 'utf-8').includes(anchor)) return true
-    } catch { /* skip unreadable file */ }
-  }
-  return false
-}
-
-/** Append a captured turn to the daily memory file (shared 4-platform format). */
-function writeCapture(memoryDir, body, sessionId, turn, dbPath) {
-  mkdirSync(memoryDir, { recursive: true })
-  const today = todayStr()
-  const hhmm = hhmmStr()
-  const file = join(memoryDir, `${today}.md`)
-  if (!existsSync(file)) {
-    writeFileSync(file, `# ${today}\n\n## Session ${hhmm}\n\n`, 'utf-8')
-  }
-  const anchor = `<!-- session:${sessionId} turn:${turn} db:${dbPath} -->\n`
-  const entry = `### ${hhmm}\n${anchor}${body}\n\n`
-  appendFileSync(file, entry, 'utf-8')
 ```
 
 </details>
 
 #### 缺口
 
-- 未测试进程崩溃、两个进程同时捕获或索引失败。
-  **影响**：不能将进程内序列和锚点判断视为跨进程一致性。
-  **进一步探讨**：用两个隔离进程回放同一测试 turn，分别在摘要、追加和索引边界中断并读回。
+- 后台索引完成与摘要失败补修未实测
+  **影响**：日记存在时索引仍可能旧或缺
+  **进一步探讨**：单独观察索引回执和原锚点
 
 <a id="research-q03"></a>
 
 <a id="detail-section-13"></a>
 
-### Q03 · Web 的审阅和安装响应具体承诺什么？
+### Q03 · 维护锁和网页响应各证明什么？
 
-**研究主题**：功能与机制、缺陷与关键质疑、工程质量与复用
+**研究主题**：功能与机制、工程质量与复用、缺陷与关键质疑
 
 #### 完整回答
 
-审阅接口会把描述候选位置和核对步骤的消息追加到活跃代理的下一轮队列，缺少活跃代理时返回 404。安装分支按会话目录解析目标并启动后台 CLI，HTTP 200 中 started 只表示调用路径已启动，子进程失败会进日志，使用者仍需核对目标 SKILL 文件是否写入并被宿主识别。所有这些路由经过宿主 connection.requestRejection，连接服务不可用时返回 503；源代码只能说明委托现有宿主认证的接线，具体用户隔离和 Host／Origin 策略取决于目标宿主配置。对多项目使用者，发起安装前要核实当前会话和目标目录。
+新版维护按项目根、平台与任务尝试取文件锁，已锁时跳过。此锁覆盖维护任务，捕获仍走进程队列和既有锚点。Web 委托宿主连接进行拒绝判定，缺连接返回 503。审阅追加到活代理下一轮，没代理时返回 404。安装响应 started 确认后台启动意图，仍要核对目标技能文件及其宿主可见性。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[plugins/dsh/index.js:516-536](https://github.com/zilliztech/memsearch/blob/a81ac682b547f86df25cd70a9477ada543de67ae/plugins/dsh/index.js#L516-L536)
+**依据 1 · 源码核查**：[src/memsearch/maintenance.py:94-106](https://github.com/zilliztech/memsearch/blob/b20fc107556f7ebe92ab8aa8bc8cad8c45a729bf/src/memsearch/maintenance.py#L94-L106)
 
-每请求委托宿主认证和策略，缺失时返回 503。
+维护前进行到期判断与分任务抢锁。
 
 <details>
-<summary>查看原文（21行）</summary>
+<summary>查看原文（13行）</summary>
+
+```text
+        digest = _input_digest(input_dir)
+        state_key = f"{platform}.{task_name}"
+        task_state = state.get(state_key, {})
+        due, reason = _is_due(task_cfg, task_state, digest, force)
+        if not due:
+            results.append(MaintenanceResult(task=task_name, action="skip", reason=reason, skipped=True))
+            continue
+
+        lock_path = mem_root / f".maintenance-{platform}-{task_name}.lock"
+        with _file_lock(lock_path) as locked:
+            if not locked:
+                results.append(MaintenanceResult(task=task_name, action="locked", skipped=True))
+                continue
+```
+
+</details>
+
+**依据 2 · 源码核查**：[plugins/dsh/index.js:530-543](https://github.com/zilliztech/memsearch/blob/b20fc107556f7ebe92ab8aa8bc8cad8c45a729bf/plugins/dsh/index.js#L530-L543)
+
+委托宿主连接执行鉴权。
+
+<details>
+<summary>查看原文（14行）</summary>
 
 ```text
   const registerAuthenticatedRoute = (route) => webServer.register({
@@ -525,33 +523,18 @@ function writeCapture(memoryDir, body, sessionId, turn, dbPath) {
       } catch {
         rejection = 503
       }
-      if (rejection !== undefined) {
-        return sendJson(res, rejection, {
-          error: rejection === 503 ? 'authentication unavailable' : 'request rejected',
-        })
-      }
-      return route.handler(req, res)
-    },
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[plugins/dsh/index.js:580-604](https://github.com/zilliztech/memsearch/blob/a81ac682b547f86df25cd70a9477ada543de67ae/plugins/dsh/index.js#L580-L604)
+**依据 3 · 源码核查**：[plugins/dsh/index.js:602-636](https://github.com/zilliztech/memsearch/blob/b20fc107556f7ebe92ab8aa8bc8cad8c45a729bf/plugins/dsh/index.js#L602-L636)
 
-审阅请求查活跃代理并将消息放入下一轮。
+审阅排队和后台安装采用不同回执。
 
 <details>
-<summary>查看原文（25行）</summary>
+<summary>查看原文（35行）</summary>
 
 ```text
-    path: '/memsearch-dsh/skill-review',
-    handler: async (req, res) => {
-      if (req.method !== 'POST') return sendJson(res, 405, { error: 'method not allowed' })
-      const body = await readJsonBody(req)
-      const { sessionId, name, action } = body
-      if (!name || (action !== 'review' && action !== 'install')) {
-        return sendJson(res, 400, { error: 'name and action (review|install) are required' })
-      }
       if (action === 'review') {
         // Non-blocking: queue a user message into the live agent's inbox.
         // The agent picks it up on the next turn (never interrupts a running
@@ -569,18 +552,7 @@ function writeCapture(memoryDir, body, sessionId, turn, dbPath) {
         const message = await createMemoryMessage(ctx, text)
         agent.inbox.append('next-turn', message)
         return sendJson(res, 200, { ok: true, action, name, injected: true })
-```
-
-</details>
-
-**依据 3 · 源码核查**：[plugins/dsh/index.js:606-622](https://github.com/zilliztech/memsearch/blob/a81ac682b547f86df25cd70a9477ada543de67ae/plugins/dsh/index.js#L606-L622)
-
-安装异步启动，失败记日志，响应字段为 started。
-
-<details>
-<summary>查看原文（17行）</summary>
-
-```text
+      }
       // install: background `memsearch skills install` to the resolved target.
       // Detached + unref so the install survives the DSH process; the
       // skill-filesystem watcher picks up the new SKILL.md automatically.
@@ -602,62 +574,86 @@ function writeCapture(memoryDir, body, sessionId, turn, dbPath) {
 
 </details>
 
-**依据 4 · 源码核查**：[plugins/dsh/index.js:1387-1407](https://github.com/zilliztech/memsearch/blob/a81ac682b547f86df25cd70a9477ada543de67ae/plugins/dsh/index.js#L1387-L1407)
+**依据 4 · 源码核查**：[plugins/dsh/index.js:1377-1403](https://github.com/zilliztech/memsearch/blob/b20fc107556f7ebe92ab8aa8bc8cad8c45a729bf/plugins/dsh/index.js#L1377-L1403)
 
-等待 Web 服务出现后注册路由。
+定时及会话释放触发维护。
 
 <details>
-<summary>查看原文（21行）</summary>
+<summary>查看原文（27行）</summary>
 
 ```text
-  // --- Skill review panel: browser-facing JSON API (web only) ---
-  // The memsearch plugin mounts in the base bundle layer, before the DSH web
-  // server service exists. Retry until the service appears (web profile) or
-  // give up silently (headless / tui profiles never provide it). The retry
-  // timer is unref'd so it never keeps the process alive, and the routes are
-  // registered exactly once.
-  let skillReviewAttempted = false
-  const tryRegisterSkillReview = () => {
-    if (skillReviewAttempted) return
-    const webServer = typeof ctx.get === 'function' ? ctx.get('webServer') : undefined
-    if (webServer === undefined) return // not available yet; retry later
-    skillReviewAttempted = true
+  // Maintenance (PROJECT.md / USER.md upkeep, memory-to-skill distillation)
+  // runs when a session is disposed (`session/disposed`), mirroring the other
+  // platform plugins' session-end triggers. The runner is a due-state machine,
+  // so this fires at most once per task per `min_interval_hours` and only for
+  // tasks the user enabled in memsearch config. An explicit interval fallback
+  // keeps upkeep going on long-lived web sessions that rarely dispose.
+  const maintenanceTimer = setInterval(() => {
     try {
-      registerSkillReviewRoutes(ctx, webServer, memsearchCmd)
+      const projectDir = bootProjectDir
+      const memoryDir = memoryDirFor(projectDir)
+      if (!existsSync(memoryDir)) return
+      runMaintenance(ctx, projectDir, memsearchDirFor(projectDir))
     } catch (error) {
-      ctx.logger.warn(`[memsearch] skill-review route registration failed: ${error.message}`)
+      ctx.logger.warn(`[memsearch] maintenance timer failed: ${error.message}`)
     }
-  }
-  tryRegisterSkillReview()
-  const skillReviewTimer = setInterval(tryRegisterSkillReview, 1000)
-  skillReviewTimer.unref?.()
+  }, MAINTENANCE_INTERVAL_MS)
+  maintenanceTimer.unref?.()
+
+  ctx.on('session/disposed', (session) => {
+    try {
+      const projectDir = projectDirFor(session)
+      const memoryDir = memoryDirFor(projectDir)
+      if (!existsSync(memoryDir)) return
+      runMaintenance(ctx, projectDir, memsearchDirFor(projectDir))
+    } catch (error) {
+      ctx.logger.warn(`[memsearch] maintenance listener failed: ${error.message}`)
+    }
 ```
 
 </details>
 
 #### 缺口
 
-- 没有同版本 Web 操作及实际跨项目权限记录。
-  **影响**：无法确认部署配置满足多人访问边界，也未证实安装后的宿主加载。
-  **进一步探讨**：在单独 Web profile 先模拟无活跃代理及安装子进程失败，再核对 HTTP、日志与目标路径。
+- 跨进程维护和真实宿主隔离未测试
+  **影响**：锁冲突与账户权限需现场确认
+  **进一步探讨**：记录不同活动会话及并发维护的结果
 
 <a id="research-q04"></a>
 
 <a id="detail-section-14"></a>
 
-### Q04 · 何时可试用，怎样验证对失败占位的补修设计？
+### Q04 · 怎样验证失败占位和升级成本？
 
-**研究主题**：新假设与验证、采用判断
+**研究主题**：采用判断、新假设与验证、效果与总成本
 
 #### 完整回答
 
-适合在隔离项目保存一条无敏感内容的明确决策，等 turn/end 后读日记，在新会话中询问该决策并检查索引结果和原始锚点。如果只召回不可用说明、原话与摘要冲突或源锚点找不到，就回原会话和项目文档，并暂停将召回结果用于决策。现有占位保住了来源线索，却让按锚点去重的普通重播跳过补修。可检验的设计是给失败占位单独记录需补摘要状态，恢复任务按原锚点读取原文，只在版本与占位仍匹配时替换，再回读索引。用同一测试 turn 注入一次摘要失败和一次索引失败，对照现有重播，统计能否恢复原锚点、避免双份日记并找回正确决策。若导致重复、覆盖正常日记或跨项目更新，应保留人工回查。
+选一个非敏感项目决策，查捕获正文、索引命中和原锚点，再用模拟短超时与索引失败观察是否可分别恢复。升级增加超时控制和维护锁，现有相同锚点仍阻止正常重放改写失败占位。待验证设计可以以该锚点关联补修需求，避免覆盖已有正确日记，然后核对索引命中。若对话外发、存放路径或读回与预期不符，就停自动捕获，经原日志复核。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[plugins/dsh/index.js:1301-1309](https://github.com/zilliztech/memsearch/blob/a81ac682b547f86df25cd70a9477ada543de67ae/plugins/dsh/index.js#L1301-L1309)
+**依据 1 · 源码核查**：[plugins/dsh/cordis.patch.yml:19-26](https://github.com/zilliztech/memsearch/blob/b20fc107556f7ebe92ab8aa8bc8cad8c45a729bf/plugins/dsh/cordis.patch.yml#L19-L26)
 
-重放分支先看已存在的锚点。
+捕获、提示、摘要和超时可单独配置。
+
+```text
+        # Optional overrides — see README.md for the full set. Everything else
+        # (summarize provider/model, Milvus, collection, memory dir) comes from
+        # memsearch config / environment, mirroring the other platform plugins.
+        #   captureEnabled (bool, default true)   — capture completed turns
+        #   injectEnabled (bool, default true)    — remind the agent to use memory-recall
+        #   summarizeEnabled (bool, default true) — summarize turns before writing
+        #   summarizeTimeoutMs (integer, default 30000) — per-turn timeout in ms
+        #       1–2147483647; e.g. 120000 for slower models. Invalid values use the default.
+```
+
+**依据 2 · 源码核查**：[plugins/dsh/index.js:1320-1355](https://github.com/zilliztech/memsearch/blob/b20fc107556f7ebe92ab8aa8bc8cad8c45a729bf/plugins/dsh/index.js#L1320-L1355)
+
+失败占位与正常文稿共用锚点去重。
+
+<details>
+<summary>查看原文（36行）</summary>
 
 ```text
   const processTurn = async (session, turnEndEvent) => {
@@ -669,16 +665,10 @@ function writeCapture(memoryDir, body, sessionId, turn, dbPath) {
     const dbPath = sessionLogPath(ctx, session)
     const memoryDir = memoryDirFor(projectDir)
     if (captureExists(memoryDir, sessionId, turn)) return
-```
 
-**依据 2 · 源码核查**：[plugins/dsh/index.js:1314-1344](https://github.com/zilliztech/memsearch/blob/a81ac682b547f86df25cd70a9477ada543de67ae/plugins/dsh/index.js#L1314-L1344)
-
-失败占位和后续索引调用提供补修的候选边界。
-
-<details>
-<summary>查看原文（31行）</summary>
-
-```text
+    let body = render
+    if (opts.summarizeEnabled) {
+      try {
         const summary = await summarizeTurn(ctx, opts, render, projectDir)
         if (summary) {
           body = summary
@@ -702,6 +692,15 @@ function writeCapture(memoryDir, body, sessionId, turn, dbPath) {
         body = `- Memory summary unavailable: ${reason}; transcript content was omitted. Use the transcript anchor for progressive disclosure.`
       }
     }
+```
+
+</details>
+
+**依据 3 · 源码核查**：[plugins/dsh/index.js:1356-1363](https://github.com/zilliztech/memsearch/blob/b20fc107556f7ebe92ab8aa8bc8cad8c45a729bf/plugins/dsh/index.js#L1356-L1363)
+
+日记与索引分阶段。
+
+```text
     writeCapture(memoryDir, body, sessionId, turn, dbPath)
     // Index right after the write so the memory is searchable by the next
     // session (or by this one's later turns) instead of waiting for a future
@@ -712,43 +711,10 @@ function writeCapture(memoryDir, body, sessionId, turn, dbPath) {
     }
 ```
 
-</details>
-
-**依据 3 · 源码核查**：[plugins/dsh/skills/memory-recall/SKILL.md:40-58](https://github.com/zilliztech/memsearch/blob/a81ac682b547f86df25cd70a9477ada543de67ae/plugins/dsh/skills/memory-recall/SKILL.md#L40-L58)
-
-手工回查原话与引用来源已有操作路径。
-
-<details>
-<summary>查看原文（19行）</summary>
-
-````text
-### 3. Drill into the original conversation (optional)
-
-When an expanded result contains an anchor comment like
-
-```
-<!-- session:<id> turn:<N> db:<path> -->
-```
-
-you can render the original conversation around that turn:
-
-```bash
-{{PYTHON_CMD}} "{{PLUGIN_DIR}}/scripts/parse-transcript.py" --db "<path>" --turn <N> --context 3
-```
-
-Pass `--context 0` for just the target turn, or omit `--turn` to see the most recent turns.
-
-### 4. Report a curated summary
-
-Return a concise summary of the relevant context to the user, citing the memory source files where useful. If the search finds nothing relevant, say so plainly in one line and proceed without it. Do not fabricate memories.
-````
-
-</details>
-
 #### 缺口
 
-- 补修设计没有实现或测试。
-  **影响**：对恢复率、重复率和新增后台开销的影响未知。
-  **进一步探讨**：针对失败占位做有无修复任务的隔离重放对照。
+- 独立试验没有完成
+  **影响**：稳定性、模型费用与人工纠错时间未知
+  **进一步探讨**：核账单、记录耗时并比较直接翻原会话
 
 [返回分类](../../views/categories/RESEARCH-KNOWLEDGE.md) · [返回首页](../../../README.md)

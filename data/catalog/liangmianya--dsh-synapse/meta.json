@@ -1,44 +1,34 @@
 {
     "repository": "liangmianya/dsh-synapse",
     "repository_id": 1336228384,
-    "captured_at": "2026-11-01T09:18:30.076Z",
-    "window_start": "2026-10-02T09:18:30.076Z",
-    "stars": 636,
-    "pushed_at": "2026-10-30T03:09:23Z",
+    "captured_at": "2026-12-02T03:14:18.784Z",
+    "window_start": "2026-11-02T03:14:18.784Z",
+    "stars": 964,
+    "pushed_at": "2026-11-29T17:48:09Z",
     "issues": {
-        "open": 23,
-        "closed": 12,
-        "created_30d": 16,
-        "closed_30d": 10,
-        "updated_30d": 21
+        "open": 30,
+        "closed": 15,
+        "created_30d": 10,
+        "closed_30d": 3,
+        "updated_30d": 15
     },
     "errors": [],
     "archived": false,
-    "git_cache": {
-        "captured_at": "2026-11-01T06:52:54.214Z",
-        "source_repository": "thundax-lyp/dsh-plugin-meta",
-        "path": "data/GIT-META.jsonl",
-        "errors_path": "data/GIT-ERRORS.jsonl",
-        "commit_sha": "e516f5be7e2f7ff8db48c971647e2f477431d394",
-        "blob_sha": "90647688e043f3e8cb48336310b10dfa141e2dc1",
-        "errors_blob_sha": "ac6cffe6189fff0ecceed3b66bd3d9efa3b397b7",
-        "latest_error": null
-    },
     "npm": {
         "package_name": "dsh-synapse",
-        "captured_at": "2026-10-31T12:39:32.524Z",
-        "window_start": "2026-10-01",
-        "window_end": "2026-10-30",
-        "downloads_30d": 6154,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-01:2026-10-30/dsh-synapse",
+        "captured_at": "2026-11-29T07:34:47.248Z",
+        "window_start": "2026-10-30",
+        "window_end": "2026-11-28",
+        "downloads_30d": 24679,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-30:2026-11-28/dsh-synapse",
         "error": null,
         "publication": {
             "first_published_at": "2026-08-26T02:44:43.164Z",
-            "captured_at": "2026-10-31T12:39:32.524Z",
+            "captured_at": "2026-11-29T07:34:47.248Z",
             "source_url": "https://registry.npmjs.org/dsh-synapse",
             "error": null,
-            "latest_version": "0.5.6",
-            "latest_published_at": "2026-10-30T03:04:29.963Z",
+            "latest_version": "0.5.11",
+            "latest_published_at": "2026-11-24T09:45:20.589Z",
             "latest_error": null
         }
     }
