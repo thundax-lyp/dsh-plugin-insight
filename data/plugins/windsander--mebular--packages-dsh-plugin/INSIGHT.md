@@ -1,18 +1,18 @@
-# Mebular DSH Plugin
+# Mebular for DSH
 
 [返回分类](../../views/categories/INFRASTRUCTURE.md) · [返回首页](../../../README.md)
 
-源码版本：[898050e](https://github.com/Windsander/Mebular/tree/898050e5774462a41789ece6c14eae3b6a4db3af/packages/dsh-plugin)
+源码版本：[5907bb0](https://github.com/Windsander/Mebular/tree/5907bb0177d7f0d44f7f68104357ffc0a5ee9f3b/packages/dsh-plugin)
 
 <!-- BEGIN META -->
-[![GitHub ★ 108](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=108&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Windsander/Mebular) [![npm 30d 1,921](https://img.shields.io/static/v1?label=npm+30d&message=1%2C921&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@mebular/dsh-plugin) [![最新发布 2026-11-01](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-01&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@mebular/dsh-plugin)
+[![GitHub ★ 381](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=381&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Windsander/Mebular) [![npm 30d 17,597](https://img.shields.io/static/v1?label=npm+30d&message=17%2C597&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@mebular/dsh-plugin) [![最新发布 2026-11-28](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-28&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@mebular/dsh-plugin)
 <!-- END META -->
 
-> **功能**：把 Mebular daemon 的 MCP 与 Console 接入 DSH，并管理连接和受管进程状态。
+> **功能**：把独立 Mebular 接到 DSH 的记忆工具及侧栏，并在可用宿主下执行会话级后台规划。
 
-> **亮点**：[Q01](#research-q01) 将两种入口和 daemon 发现接到宿主。
+> **亮点**：[Q01](#research-q01) 统一发现与侧栏入口，新增受限会话规划。
 
-> **主要限制**：[Q02](#research-q02) 区分共享数据、显式端点和子进程所有权。
+> **主要限制**：[Q02](#research-q02) 管理身份、外部模型与 daemon 数据分别如何受控？
 
 **本文目录**
 
@@ -26,10 +26,10 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 子包怎样把记忆图接入 DSH？](#detail-section-11)
-  - [Q02 · 守护进程和记忆数据的控制边界在哪里？](#detail-section-12)
-  - [Q03 · 何时适合采用？](#detail-section-13)
-  - [Q04 · 如何降低重连到非预期 daemon 的风险？](#detail-section-14)
+  - [Q01 · 子包怎样把记忆工具与 Console 接进 DSH？](#detail-section-11)
+  - [Q02 · 后台规划与运行时管理有哪些边界？](#detail-section-12)
+  - [Q03 · 哪些人值得试，以何结果退出？](#detail-section-13)
+  - [Q04 · 能否区分宿主请求身份与 daemon 身份？](#detail-section-14)
 
 <a id="detail-section-1"></a>
 
@@ -39,9 +39,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：已有 Mebular 节点并希望在 DSH 使用同一记忆库的用户。
+> **用途**：[Q01](#research-q01) 已有 Mebular runtime 的用户反复从会话打开工具和 Console。
 
-手动连接 MCP 和打开独立 Console。
+手工配置 MCP 与单独打开 Console。
 
 <a id="detail-section-3"></a>
 
@@ -50,61 +50,60 @@
 #### 能力
 
 | 能力 | 主要用途 | 使用条件与边界 |
-|---|---|---|
-| MCP | 访问共享记忆与任务 | 需要实际 daemon |
-| 生命周期 | 发现和连接 | 按模式与所有权 |
+| --- | --- | --- |
+| MCP 桥 | 宿主访问 daemon | 连接及服务身份另核 |
+| 后台规划 | 使用会话模型推导会话内计划 | 需维护接口、模型与有效配置 |
 
 #### 启动与依赖
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
-|---|---|---|---|
-| DSH MCP client | 必需 | 挂载 daemon | 使用原 Console |
-| 独立 daemon | 必需 | 提供记忆与任务 | 保持断开 |
+| --- | --- | --- | --- |
+| 相容 MCP 客户端和 daemon | 是 | 记忆工具桥 | 维持已有手工链路 |
+| 宿主 Web 与连接守卫 | 面板需要 | 注册管理入口 | 不装配路由 |
+| 会话模型配置 | 规划需要 | 生成会话计划 | 跳过规划 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
-|---|---|---|
-| 准备 | 隔离节点与 profile | 确定地址 |
-| 验证 | 查询、断连、恢复 | 核对挂载 |
-| 退出 | 停用并查进程 | 区分复用与拥有 |
+| --- | --- | --- |
+| 观察 | 用无敏感数据检查 MCP 和 Console | 分别可用 |
+| 退出 | 拆挂载并检查进程与数据 | 按所有权处置 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
-|---|---|---|---|
-| 首次 | 运行时资源未知 | 准备节点 | 未测 |
-| 持续 | 同步开销未知 | 维护节点 | 按配置 |
-| 退出 | 恢复成本未知 | 清理测试节点 | 读回状态 |
+| --- | --- | --- | --- |
+| 试用 | daemon 与模型费用 | 验证认证和连接 | 实际开销未知 |
+| 维护 | 独立服务及状态 | 审核数据和退出 | 部署方式有影响 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
-|---|---|---|
-| 统一入口 | 有 MCP 与 Console 接线 | 真实可用性 |
-| 释放 | 源码区分所有权 | 并发退出 |
+| --- | --- | --- |
+| 连接 | 统一桥与侧栏 | 真实恢复耗时 |
+| 计划 | 存在额外模型调用 | 规划和记忆质量 |
 
-> **思考**：[Q02](#research-q02) 区分共享数据、显式端点和子进程所有权。
+> **思考**：[Q02](#research-q02) 管理身份、外部模型与 daemon 数据分别如何受控？
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q01](#research-q01) 将两种入口和 daemon 发现接到宿主。
+> **亮点**：[Q01](#research-q01) 统一发现与侧栏入口，新增受限会话规划。
 
-[Q02](#research-q02) 校验目标身份及进程所有权。
+MCP 生命周期、宿主管理守卫与模型请求独立核对。
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-[Q02](#research-q02) 区分共享数据、显式端点和子进程所有权。
+[Q02](#research-q02) 管理身份、外部模型与 daemon 数据分别如何受控？
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-[Q03](#research-q03) 先测试节点只读。
+[Q03](#research-q03) 仅观察已有受控 daemon 的正常授权接入。
 
 <a id="detail-section-7"></a>
 
@@ -112,18 +111,18 @@
 
 **核查状态**：已检查源码。
 
-固定子包静态证据，未执行。
+固定源码核查，重连、隐私及后台调用未验。
 
-- 已检查：作者 README、包清单、源码路径 packages/dsh-plugin/README.md、packages/dsh-plugin/index.js 及固定范围 inventory；组件：packages/dsh-plugin。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 packages/dsh-plugin/client.js、packages/dsh-plugin/cordis.patch.yml、packages/dsh-plugin/index.js、packages/dsh-plugin/memory-runtime.js、packages/dsh-plugin/package.json 及固定范围 inventory；组件：packages/dsh-plugin。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：固定 packages/dsh-plugin，代表性入口与生命周期。
-- 下一步：验证挂载、地址、断连和卸载。
+- 边界：packages/dsh-plugin；独立 daemon 的能力与数据供给没有运行验收。
+- 下一步：仅固定源码。
 
 **分析版本**
 
 - **仓库**：[Windsander/Mebular](https://github.com/Windsander/Mebular)
-- **版本号**：0.3.0（[固定提交 898050e](https://github.com/Windsander/Mebular/tree/898050e5774462a41789ece6c14eae3b6a4db3af)）
-- **版本日期**：2026-11-03（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：0.3.7（[固定提交 5907bb0](https://github.com/Windsander/Mebular/tree/5907bb0177d7f0d44f7f68104357ffc0a5ee9f3b)）
+- **版本日期**：2026-11-30（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -131,9 +130,9 @@
 
 <a id="innovation"></a>
 
-[Q04](#research-q04) 可验证身份可能减少误挂载。
+[Q04](#research-q04) 显式绑定预期 daemon 身份可能减少误连。
 
-验证挂载、地址、断连和卸载。
+仅固定源码。
 
 <a id="detail-section-9"></a>
 
@@ -146,58 +145,222 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .js | source | 3 | 10441 | 8735 | 1204 | — |
-| .md | source | 2 | 244 | — | — | 2994 |
+| .js | source | 3 | 12428 | 10521 | 1349 | — |
+| .md | source | 2 | 375 | — | — | 4332 |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 5](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=5&color=737b86&logo=github)](https://github.com/Windsander/Mebular/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 8](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=8&color=737b86&logo=github)](https://github.com/Windsander/Mebular/issues?q=is%3Aissue+created%3A2026-10-06T04%3A31%3A11.152Z..2026-11-05T04%3A31%3A11.152Z) [![近30天关闭 3](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=3&color=737b86&logo=github)](https://github.com/Windsander/Mebular/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-10-06T04%3A31%3A11.152Z..2026-11-05T04%3A31%3A11.152Z)
+[![Issue 未关闭 9](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=9&color=737b86&logo=github)](https://github.com/Windsander/Mebular/issues?q=is%3Aissue+is%3Aopen)
 
+暂未获取：近30天新建、近30天关闭。
 
-
-统计日期：2026-11-05。
+统计日期：2026-12-02。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：DSH 如何接入 Mebular，生命周期和数据流边界是什么？
+**插件研究总目标**：对照正式旧稿 898050e5774462a41789ece6c14eae3b6a4db3af 与固定 5907bb0177d7f0d44f7f68104357ffc0a5ee9f3b，逐题核对桥、守护进程、后台规划与管理入口。
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 子包怎样把记忆图接入 DSH？
+### Q01 · 子包怎样把记忆工具与 Console 接进 DSH？
 
-**研究主题**：场景与需求、功能与机制、贡献与相对优势
+**研究主题**：场景与需求、贡献与相对优势、功能与机制
 
 #### 完整回答
 
-已有 Mebular runtime 的用户可通过 DSH 访问该 daemon。子包在健康时通过宿主 MCP client 挂载 /mcp，并随健康状态更新桥接；作者还描述侧栏 Console。相较于分别配置 MCP 与 Console，子包统一发现、状态和连接。
+已有 Mebular daemon 的用户可把其 MCP 工具接入 DSH，并在 Web 侧栏打开 daemon 的 Console。MCP 桥、侧栏能力和新加的会话内模型规划分别装配；旧稿所述的记忆图与任务图继续由独立 daemon 提供。新版本 Web 管理入口要有宿主 connection 守卫，健康 daemon 并不自动让管理页面可用。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[packages/dsh-plugin/index.js:4935-4955](https://github.com/Windsander/Mebular/blob/898050e5774462a41789ece6c14eae3b6a4db3af/packages/dsh-plugin/index.js#L4935-L4955)
+**依据 1 · 源码核查**：[packages/dsh-plugin/package.json:11-23](https://github.com/Windsander/Mebular/blob/5907bb0177d7f0d44f7f68104357ffc0a5ee9f3b/packages/dsh-plugin/package.json#L11-L23)
 
-加载宿主 MCP 并组装 URL
+宿主与 Web 客户端实际导出
 
 <details>
-<summary>查看原文（21行）</summary>
+<summary>查看原文（13行）</summary>
 
 ```text
-      ? await opts.importModule(MCP_CLIENT_PACKAGE)
-      : await import('@deepseek-ai/dsh-mcp-client');
-  } catch (error) {
-    // Outside a DSH host the peer is absent (ERR_MODULE_NOT_FOUND). Keep the
-    // return code stable and never echo the resolver message (it contains
-    // absolute paths).
-    const code = error?.code === 'ERR_MODULE_NOT_FOUND' || error?.code === 'MODULE_NOT_FOUND'
-      ? 'peer_missing'
-      : 'peer_import_failed';
-    log('warn', `mcp client mount failed (${code})`);
-    return { ok: false, code };
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*": "./locale/*"
+  },
+  "files": [
+    "index.js",
+    "memory-runtime.js",
+    "client.js",
+    "cordis.patch.yml",
+```
+
+</details>
+
+**依据 2 · 源码核查**：[packages/dsh-plugin/cordis.patch.yml:20-29](https://github.com/Windsander/Mebular/blob/5907bb0177d7f0d44f7f68104357ffc0a5ee9f3b/packages/dsh-plugin/cordis.patch.yml#L20-L29)
+
+挂载子包、注入 llm，默认 attach
+
+<details>
+<summary>查看原文（10行）</summary>
+
+```text
+# An explicit daemonUrl is always attach-only.
+# Set daemonUrl here only to pin one instance explicitly.
+- insert:
+    - id: mebular
+      name: '@mebular/dsh-plugin'
+      # host plan 需要 ctx.llm；Cordis 不会把未声明的服务注入 apply 上下文。
+      inject: [llm]
+      config:
+        lifecycle: attach
+        panel: true
+```
+
+</details>
+
+**依据 3 · 源码核查**：[packages/dsh-plugin/index.js:5692-5725](https://github.com/Windsander/Mebular/blob/5907bb0177d7f0d44f7f68104357ffc0a5ee9f3b/packages/dsh-plugin/index.js#L5692-L5725)
+
+MCP 桥及生命周期启动和清理
+
+<details>
+<summary>查看原文（34行）</summary>
+
+```text
+        const memoryRuntimeDisposal = Promise.resolve()
+          .then(() => memoryRuntime.dispose())
+          .catch((error) => {
+            log('warn', `memory runtime dispose failed (${safeErrorCode(error)})`);
+          });
+        const bridgeDisposal = Promise.resolve()
+          .then(() => bridge.dispose())
+          .catch(() => {});
+        // Cordis/DSH unload awaits this effect disposal: the supervise process
+        // needs its full stop window to release the child daemon it owns.
+        const lifecycleDisposal = Promise.resolve()
+          .then(() => lifecycle.dispose?.())
+          .catch((error) => {
+            log('warn', `lifecycle dispose failed (${safeErrorCode(error)})`);
+          });
+        const installDisposal = Promise.resolve()
+          .then(() => installManager.dispose?.())
+          .catch((error) => {
+            log('warn', `install dispose failed (${safeErrorCode(error)})`);
+          });
+        const upgradeDisposal = Promise.resolve()
+          .then(() => upgradeManager.dispose?.())
+          .catch((error) => {
+            log('warn', `upgrade dispose failed (${safeErrorCode(error)})`);
+          });
+        return Promise.all([bridgeDisposal, memoryRuntimeDisposal, lifecycleDisposal, installDisposal, upgradeDisposal]);
+      },
+      '@mebular/dsh-plugin: daemon lifecycle, agent status, and MCP bridge',
+    );
+  }
+  const lifecycleStart = Promise.resolve().then(() => lifecycle.start?.());
+  lifecycleStart.catch((error) => log('warn', `lifecycle start failed (${safeErrorCode(error)})`));
+  void lifecycleStart;
+  void bridge.start();
+```
+
+</details>
+
+**依据 4 · 源码核查**：[packages/dsh-plugin/index.js:5727-5765](https://github.com/Windsander/Mebular/blob/5907bb0177d7f0d44f7f68104357ffc0a5ee9f3b/packages/dsh-plugin/index.js#L5727-L5765)
+
+注入 Web 与 connection，缺有效 guard 不注册
+
+<details>
+<summary>查看原文（39行）</summary>
+
+```text
+  if (typeof ctx.inject !== 'function') return;
+  ctx.inject(['webServer', 'connection'], (webCtx) => {
+    const webServer = webCtx?.webServer;
+    if (webServer === undefined || webServer === null) return;
+    // DSH's native guard covers the Host/Origin fence and the signed browser
+    // cookie that the same-origin panel already carries. Loopback remains the
+    // first gate inside each handler; this is the second. Without it, refuse to
+    // register the routes rather than serving them without authentication.
+    const guard = createConnectionGuard(webCtx?.connection);
+    if (guard === null) {
+      log('warn', 'connection guard unavailable; refusing to register Mebular web routes');
+      return;
+    }
+    const handler = createEmbedInfoHandler({
+      config: resolved,
+      lifecycle,
+      installManager,
+      upgradeManager,
+      guard,
+    });
+    const installHandler = createRuntimeInstallHandler({
+      config: resolved,
+      manager: installManager,
+      env: opts.env,
+      guard,
+    });
+    const upgradeHandler = createRuntimeUpgradeHandler({
+      config: resolved,
+      manager: upgradeManager,
+      env: opts.env,
+      guard,
+    });
+    if (typeof webServer.register === 'function') {
+      webCtx.effect(
+        () => webServer.register({
+          kind: 'exact',
+          path: EMBED_INFO_PATH,
+          handler,
+        }),
+```
+
+</details>
+
+**依据 5 · 源码核查**：[packages/dsh-plugin/client.js:4-22](https://github.com/Windsander/Mebular/blob/5907bb0177d7f0d44f7f68104357ffc0a5ee9f3b/packages/dsh-plugin/client.js#L4-L22)
+
+侧栏嵌入独立 daemon Console
+
+<details>
+<summary>查看原文（19行）</summary>
+
+```text
+// This is a hand-written DSH client bundle: no JSX, no build step, and exactly
+// one module request (`react`). It contributes a sidebar icon and a root-scoped
+// `main` panel. The panel does not reimplement Console; it embeds the shared
+// Mebular Console served by the daemon at /console/?embed=dsh.
+//
+// Nothing here imports @mebular/*. State comes only from the host plugin's
+// loopback-only GET /mebular/embed-info route.
+
+window.__ModuleLoader__.load({
+  id: '@mebular/dsh-plugin',
+  factory: (require) => {
+    const React = require('react');
+    const h = React.createElement;
+
+    const EMBED_INFO_PATH = '/mebular/embed-info';
+    const RUNTIME_INSTALL_PATH = '/mebular/runtime/install';
+    const RUNTIME_UPGRADE_PATH = '/mebular/runtime/upgrade';
+    const README_URL = 'https://github.com/Windsander/Mebular#readme';
+    const DEFAULT_CONSOLE_URL = 'http://127.0.0.1:7331/console';
+```
+
+</details>
+
+**依据 6 · 源码核查**：[packages/dsh-plugin/index.js:5009-5021](https://github.com/Windsander/Mebular/blob/5907bb0177d7f0d44f7f68104357ffc0a5ee9f3b/packages/dsh-plugin/index.js#L5009-L5021)
+
+以 MCP 地址构建配置
+
+<details>
+<summary>查看原文（13行）</summary>
+
+```text
   }
 
   let fiber;
@@ -208,153 +371,114 @@
       url: joinUrl(daemonUrl, '/mcp'),
       failOnStartupError: true,
     });
-```
-
-</details>
-
-**依据 2 · 源码核查**：[packages/dsh-plugin/index.js:5597-5619](https://github.com/Windsander/Mebular/blob/898050e5774462a41789ece6c14eae3b6a4db3af/packages/dsh-plugin/index.js#L5597-L5619)
-
-健康状态与 MCP 生命周期
-
-<details>
-<summary>查看原文（23行）</summary>
-
-```text
-  // Keep the bridge aligned with the lifecycle: mount only after a health probe
-  // says `up`, dispose the fiber as soon as the daemon leaves `up`, and retry
-  // after recovery. Failure notices are deduplicated inside the supervisor.
-  const bridge = createMcpBridgeSupervisor({
-    lifecycle,
-    daemonUrl: resolved.daemonUrl,
-    intervalMs: opts.bridgeIntervalMs,
-    setIntervalFn: opts.setIntervalFn,
-    clearIntervalFn: opts.clearIntervalFn,
-    log: (level, message) => log(level, message),
-    onSnapshot: (snapshot) => {
-      agentStatus.update(snapshot);
-      memoryRuntime.updateSnapshot(snapshot);
-    },
-    mount: (daemonUrl) => mountMcp(ctx, daemonUrl, {
-      // Success is logged once by mountMcp; failures are logged by the
-      // supervisor only when the stable code changes.
-      log: (level, message) => {
-        if (level === 'info') log(level, message);
-      },
-      ...(typeof opts.importModule === 'function' ? { importModule: opts.importModule } : {}),
-    }),
-  });
-```
-
-</details>
-
-**依据 3 · 作者声明**：[packages/dsh-plugin/README.md:48-70](https://github.com/Windsander/Mebular/blob/898050e5774462a41789ece6c14eae3b6a4db3af/packages/dsh-plugin/README.md#L48-L70)
-
-作者说明 Console 与模式
-
-<details>
-<summary>查看原文（23行）</summary>
-
-```text
-## DSH 接入
-
-<div align="center">
-
-![一张记忆图：两台机器，每台一个 Mebular 节点；机器 A 连接 DSH、Hermes、Codex，机器 B 连接 Pi、OpenCode、Cursor；两个节点直接同步同一张图。](https://raw.githubusercontent.com/Windsander/Mebular/HEAD/assets/dsh-memory-mesh-cn.svg)
-
-![DSH 里得到什么：侧边栏共享 Console、官方 MCP 工具、状态点、attach / managed / auto 生命周期与按需安装更新；panel: false 只保留 MCP。](https://raw.githubusercontent.com/Windsander/Mebular/HEAD/assets/dsh-capabilities-cn.svg)
-
-</div>
-
-## 使用说明
-
-<div align="center">
-
-![三步接入：安装插件、重启 DSH；已有 App/CLI 自动连接，没有 runtime 时面板显式安装共享 runtime。](https://raw.githubusercontent.com/Windsander/Mebular/HEAD/assets/dsh-quickstart-cn.svg)
-
-![DSH 接入：DSH Web 通过 iframe 加载 /console/?embed=dsh，官方 MCP client 连接同一个 daemon 的 /mcp；通过共享 runtime resolve 解析 App/CLI/shared provider 与动态 URL。](https://raw.githubusercontent.com/Windsander/Mebular/HEAD/assets/dsh-connection-cn.svg)
-
-![状态点：绿色已连接，琥珀色启动/安装/更新中，红色未运行，灰色等待首次检查。](https://raw.githubusercontent.com/Windsander/Mebular/HEAD/assets/dsh-status-cn.svg)
-
-</div>
-
-已有 Mebular App 或 CLI 时，插件会自动连接；没有 runtime 时，打开 Mebular 面板按提示安装共享 runtime。只有 CLI 方式需要手动 `mebular serve`。
+  } catch {
+    log('warn', 'mcp client mount failed (mcp_client_mount_failed)');
+    return { ok: false, code: 'mcp_client_mount_failed' };
 ```
 
 </details>
 
 #### 缺口
 
-- 未运行宿主或 daemon
-  **影响**：状态与工具挂载是否同步未知
-  **进一步探讨**：用本地模拟健康端点切换故障与恢复
+- 无目标 DSH 与 daemon 实际联机
+  **影响**：依赖边界内的可用率未知
+  **进一步探讨**：使用自有测试实例分别核对 MCP 发现、Console 与管理可达性
 
 <a id="research-q02"></a>
 
 <a id="detail-section-12"></a>
 
-### Q02 · 守护进程和记忆数据的控制边界在哪里？
+### Q02 · 后台规划与运行时管理有哪些边界？
 
-**研究主题**：缺陷与关键质疑、工程质量与复用
+**研究主题**：功能与机制、工程质量与复用、缺陷与关键质疑
 
 #### 完整回答
 
-复用的 daemon 不由插件停止，已有 supervise handle 也先检查所有权；卸载路径会等待在途启动并再次尝试停止。配置接受显式无 URL 内嵌凭据的 HTTP(S) 地址，MCP 接线本身因此不能保证本地通信。作者列出的同步、删除和派发能力由 daemon 承担，固定 DSH 子包证据不证明服务端身份、权限或远端删除。
+运行时管理路径继续先判本机，再交宿主守卫；缺守卫不注册 Web 路由。进程归属保留旧结论，只停止自身持有的子守护进程。新增会话后台规划在具有维护接口、LLM 及会话模型配置时，把长度受限的转录片段交给该会话模型，生成短期计划；不能只靠 daemon 是否本地推断规划请求也留在主机。模型服务与 daemon 的认证及数据留存都应单独核查。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[packages/dsh-plugin/index.js:496-517](https://github.com/Windsander/Mebular/blob/898050e5774462a41789ece6c14eae3b6a4db3af/packages/dsh-plugin/index.js#L496-L517)
+**依据 1 · 源码核查**：[packages/dsh-plugin/cordis.patch.yml:20-29](https://github.com/Windsander/Mebular/blob/5907bb0177d7f0d44f7f68104357ffc0a5ee9f3b/packages/dsh-plugin/cordis.patch.yml#L20-L29)
 
-显式 daemon 地址与回环默认
+挂载子包、注入 llm，默认 attach
 
 <details>
-<summary>查看原文（22行）</summary>
+<summary>查看原文（10行）</summary>
 
 ```text
-  let explicitDaemonUrl = null;
-  if (config.daemonUrl !== undefined) {
-    const href = httpUrl(config.daemonUrl);
-    if (href === null) {
-      notify('invalid daemonUrl; using the loopback default');
-    } else {
-      const parsed = new URL(href);
-      if (parsed.username !== '' || parsed.password !== '') {
-        notify('credentials in daemonUrl are not allowed; using the loopback default');
-      } else {
-        explicitDaemonUrl = normalizeDaemonUrl(config.daemonUrl, `http://127.0.0.1:${DEFAULT_PORT}`);
-      }
-    }
-  }
-
-  let daemonUrl;
-  if (explicitDaemonUrl !== null) {
-    daemonUrl = explicitDaemonUrl;
-  } else {
-    const port = envPort(env);
-    if (port !== null) {
-      daemonUrl = `http://127.0.0.1:${port}`;
+# An explicit daemonUrl is always attach-only.
+# Set daemonUrl here only to pin one instance explicitly.
+- insert:
+    - id: mebular
+      name: '@mebular/dsh-plugin'
+      # host plan 需要 ctx.llm；Cordis 不会把未声明的服务注入 apply 上下文。
+      inject: [llm]
+      config:
+        lifecycle: attach
+        panel: true
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[packages/dsh-plugin/index.js:4287-4307](https://github.com/Windsander/Mebular/blob/898050e5774462a41789ece6c14eae3b6a4db3af/packages/dsh-plugin/index.js#L4287-L4307)
+**依据 2 · 源码核查**：[packages/dsh-plugin/index.js:5727-5765](https://github.com/Windsander/Mebular/blob/5907bb0177d7f0d44f7f68104357ffc0a5ee9f3b/packages/dsh-plugin/index.js#L5727-L5765)
 
-按所有权停止
+注入 Web 与 connection，缺有效 guard 不注册
 
 <details>
-<summary>查看原文（21行）</summary>
+<summary>查看原文（39行）</summary>
 
 ```text
-  async function stopSupervise() {
-    const handle = superviseHandle;
-    if (handle === null) return { stopped: true, reason: 'not_running' };
-    superviseHandle = null;
-    const owned = superviseOwned;
-    superviseOwned = false;
-    managed = false;
-    if (!owned) return { stopped: true, reason: 'not_owned' };
-    return stopHandle(handle);
-  }
+  if (typeof ctx.inject !== 'function') return;
+  ctx.inject(['webServer', 'connection'], (webCtx) => {
+    const webServer = webCtx?.webServer;
+    if (webServer === undefined || webServer === null) return;
+    // DSH's native guard covers the Host/Origin fence and the signed browser
+    // cookie that the same-origin panel already carries. Loopback remains the
+    // first gate inside each handler; this is the second. Without it, refuse to
+    // register the routes rather than serving them without authentication.
+    const guard = createConnectionGuard(webCtx?.connection);
+    if (guard === null) {
+      log('warn', 'connection guard unavailable; refusing to register Mebular web routes');
+      return;
+    }
+    const handler = createEmbedInfoHandler({
+      config: resolved,
+      lifecycle,
+      installManager,
+      upgradeManager,
+      guard,
+    });
+    const installHandler = createRuntimeInstallHandler({
+      config: resolved,
+      manager: installManager,
+      env: opts.env,
+      guard,
+    });
+    const upgradeHandler = createRuntimeUpgradeHandler({
+      config: resolved,
+      manager: upgradeManager,
+      env: opts.env,
+      guard,
+    });
+    if (typeof webServer.register === 'function') {
+      webCtx.effect(
+        () => webServer.register({
+          kind: 'exact',
+          path: EMBED_INFO_PATH,
+          handler,
+        }),
+```
 
+</details>
+
+**依据 3 · 源码核查**：[packages/dsh-plugin/index.js:4358-4373](https://github.com/Windsander/Mebular/blob/5907bb0177d7f0d44f7f68104357ffc0a5ee9f3b/packages/dsh-plugin/index.js#L4358-L4373)
+
+只停止拥有的子守护进程
+
+<details>
+<summary>查看原文（16行）</summary>
+
+```text
   /**
    * Stop only the supervise process this plugin owns, and only when it owns a
    * child daemon. A reused/service daemon is external and is never signalled by
@@ -365,182 +489,504 @@
       return { stopped: true, stoppedOwned: false, runtimeMode };
     }
     const result = await stopSupervise();
+    return {
+      stopped: result?.stopped === true,
+      stoppedOwned: true,
+      runtimeMode,
+      reason: result?.reason ?? null,
+    };
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[packages/dsh-plugin/index.js:4645-4665](https://github.com/Windsander/Mebular/blob/898050e5774462a41789ece6c14eae3b6a4db3af/packages/dsh-plugin/index.js#L4645-L4665)
+**依据 4 · 源码核查**：[packages/dsh-plugin/memory-runtime.js:3038-3075](https://github.com/Windsander/Mebular/blob/5907bb0177d7f0d44f7f68104357ffc0a5ee9f3b/packages/dsh-plugin/memory-runtime.js#L3038-L3075)
 
-启动并发与释放
+规划依赖、跳过条件与取会话片段
+
+<details>
+<summary>查看原文（38行）</summary>
+
+```text
+  async function runHostPlan(agent, meta) {
+    if (closing || disposed || isMemoryAgent(agent, config)) {
+      stats.hostPlan.skipped += 1;
+      return;
+    }
+    const run = typeof agent?.runMaintenance === 'function' ? agent.runMaintenance : null;
+    if (run === null) {
+      stats.hostPlan.skipped += 1;
+      return;
+    }
+    let llm = null;
+    try {
+      llm = ctx.llm;
+    } catch {
+      llm = null;
+    }
+    if (!llm || typeof llm.prepareCall !== 'function') {
+      stats.hostPlan.skipped += 1;
+      return;
+    }
+    const session = agent?.session;
+    let header = undefined;
+    try {
+      header = typeof session?.requestHeader === 'function' ? session.requestHeader() : undefined;
+    } catch {
+      header = undefined;
+    }
+    const callConfig = isObject(header?.config) ? header.config : null;
+    if (callConfig === null || typeof callConfig.provider !== 'string' || typeof callConfig.model !== 'string') {
+      stats.hostPlan.skipped += 1;
+      return;
+    }
+    const transcript = transcriptFor(session, config.hostPlanMaxTranscriptChars);
+    if (transcript.length === 0) {
+      stats.hostPlan.skipped += 1;
+      return;
+    }
+    const plannerPrompt = `${HOST_PLAN_PROMPT}\n\n<<<TRANSCRIPT\n${transcript}\nTRANSCRIPT>>>`;
+```
+
+</details>
+
+**依据 5 · 源码核查**：[packages/dsh-plugin/memory-runtime.js:3101-3121](https://github.com/Windsander/Mebular/blob/5907bb0177d7f0d44f7f68104357ffc0a5ee9f3b/packages/dsh-plugin/memory-runtime.js#L3101-L3121)
+
+提交有上限的当前会话模型请求
 
 <details>
 <summary>查看原文（21行）</summary>
 
 ```text
-  function dispose() {
-    if (disposal !== null) return disposal;
-    disposed = true;
-    managed = false;
-    phase = 'down';
-    disposal = (async () => {
-      // Signal an already-assigned supervise immediately; waiting for the
-      // start promise first could delay cleanup by the full start timeout.
-      const immediateStop = stopSupervise();
-      // Wait for an in-flight start so a supervise spawned during disposal is
-      // still observed and stopped.
-      if (startPromise !== null) {
-        try {
-          await startPromise;
-        } catch {
-          // A failed start has no owned supervise left; stop below is a no-op.
-        }
-      }
-      await immediateStop;
-      await stopSupervise();
-    })();
+          const prepared = await llm.prepareCall(
+            { ...callConfig, maxTokens: Math.min(256, Number.isFinite(callConfig.maxTokens) ? callConfig.maxTokens : 256) },
+            scope.signal,
+          );
+          if (!prepared || typeof prepared.stream !== 'function') {
+            stats.hostPlan.skipped += 1;
+            return;
+          }
+          const preparedConfig = isObject(prepared.config) ? prepared.config : callConfig;
+          const stream = prepared.stream({
+            provider: preparedConfig.provider,
+            model: preparedConfig.model,
+            ...(preparedConfig.reasoningEffort === undefined ? {} : { reasoningEffort: preparedConfig.reasoningEffort }),
+            ...(preparedConfig.temperature === undefined ? {} : { temperature: preparedConfig.temperature }),
+            maxTokens: Math.min(256, Number.isFinite(preparedConfig.maxTokens) ? preparedConfig.maxTokens : 256),
+            messages: [{
+              role: 'user',
+              content: [{ type: 'text', text: plannerPrompt }],
+            }],
+            signal: scope.signal,
+          });
 ```
 
 </details>
 
-**依据 4 · 作者声明**：[packages/dsh-plugin/README.md:86-97](https://github.com/Windsander/Mebular/blob/898050e5774462a41789ece6c14eae3b6a4db3af/packages/dsh-plugin/README.md#L86-L97)
+**依据 6 · 源码核查**：[packages/dsh-plugin/memory-runtime.js:3148-3173](https://github.com/Windsander/Mebular/blob/5907bb0177d7f0d44f7f68104357ffc0a5ee9f3b/packages/dsh-plugin/memory-runtime.js#L3148-L3173)
 
-作者列出记忆与任务能力
+短期限会话计划与有限容量
 
 <details>
-<summary>查看原文（12行）</summary>
+<summary>查看原文（26行）</summary>
 
 ```text
-## MCP 工具
+          const plan = {
+            schema: 1,
+            planId: `hp_${randomUUID().replace(/-/g, '')}`,
+            host: HOST_APP,
+            hostInstanceId,
+            agentId: config.agentId,
+            threadId: sessionId,
+            scope: 'session',
+            basedOnTurnId: meta.turnId,
+            cueFingerprint: meta.cueFingerprint.slice(0, 32),
+            basisCandidateFingerprint: meta.candidateFingerprint.slice(0, 3),
+            createdAt,
+            expiresAt: createdAt + HOST_PLAN_TTL_MS,
+            action: parsed.action,
+            depth: parsed.depth,
+            confidence: parsed.confidence,
+            reasonCode: parsed.reasonCode,
+            plannerKind: 'host-model',
+            plannerVersion: 'dsh-plugin:0.3.5',
+            policyVersion: 'host-plan:v1',
+          };
+          hostPlans.set(sessionId, plan);
+          while (hostPlans.size > MAX_HOST_PLANS) {
+            hostPlans.delete(hostPlans.keys().next().value);
+          }
+          stats.hostPlan.generated += 1;
+```
 
-DSH 通过官方 MCP client 连接同一个 daemon 的 `/mcp`；工具在 DSH 里显示为 `mcp__mebular__*`。
+</details>
 
-| 能力 | 工具 | MCP 说明 |
-| --- | --- | --- |
-| 记忆写入 | `memory_write` `memory_write_batch` | 写入单条/批量事实、偏好、情节与技能；写入即签名并参与同步 |
-| 记忆召回 | `memory_query` `memory_search` `memory_graph` | 语义/关键词召回、图遍历；可按时间与关系过滤 |
-| 画像与历史 | `memory_profile` `memory_skills` `memory_history` | 读取用户偏好、技能清单与会话情节 |
-| 记忆维护 | `memory_import` `memory_status` `memory_sync` `memory_delete` `memory_archive` | 导入、状态、同步、墓碑删除、归档/解除归档 |
-| 任务派发 | `task_submit` `task_submit_batch` `task_cancel` `task_retry` `task_status` `task_list` `task_history` `task_children` `task_summarize` | 派发、取消、重试与查询任务 DAG |
-| 协作协商 | `task_subscribe` `task_negotiate` `chatter_send` `chatter_inbox` `task_quota` `task_targets` `board_create` | 变更订阅、协商、配额闲聊、目标与任务板 |
+**依据 7 · 源码核查**：[packages/dsh-plugin/index.js:3532-3563](https://github.com/Windsander/Mebular/blob/5907bb0177d7f0d44f7f68104357ffc0a5ee9f3b/packages/dsh-plugin/index.js#L3532-L3563)
+
+宿主 guard 拒绝与异常策略
+
+<details>
+<summary>查看原文（32行）</summary>
+
+```text
+/**
+ * Normalize DSH's native connection service into a route guard.
+ *
+ * `ctx.connection.requestRejection({ headers })` applies the Host/Origin fence
+ * and the signed browser/API credential check before a route dispatches. It
+ * returns 401, 403, or undefined. A broken service fails closed so a malformed
+ * connection object can never open the loopback routes.
+ *
+ * @param {unknown} connection
+ * @returns {((req: import('node:http').IncomingMessage) => 401 | 403 | undefined) | null}
+ */
+function createConnectionGuard(connection) {
+  if (!isObject(connection) || typeof connection.requestRejection !== 'function') return null;
+  return (req) => {
+    try {
+      const rejection = connection.requestRejection({ headers: isObject(req?.headers) ? req.headers : {} });
+      return rejection === 401 || rejection === 403 ? rejection : undefined;
+    } catch {
+      return 403;
+    }
+  };
+}
+
+/**
+ * Apply an optional guard after the loopback gate. Returns true when the
+ * request was already refused, so the handler must not read state or dispatch.
+ *
+ * @param {((req: import('node:http').IncomingMessage) => 401 | 403 | undefined) | null} guard
+ * @param {import('node:http').IncomingMessage} req
+ * @param {import('node:http').ServerResponse} res
+ * @returns {boolean}
+ */
 ```
 
 </details>
 
 #### 缺口
 
-- 未核对真实 daemon 权限或停机竞态
-  **影响**：不能确认数据隔离和进程已停止
-  **进一步探讨**：模拟复用、启动中卸载及错误目标
+- 未核目标模型与 daemon 的留存、同步或删除
+  **影响**：宿主认证不足以说明远端数据处理
+  **进一步探讨**：核对正常授权测试中的模型出站和启用模式
 
 <a id="research-q03"></a>
 
 <a id="detail-section-13"></a>
 
-### Q03 · 何时适合采用？
+### Q03 · 哪些人值得试，以何结果退出？
 
 **研究主题**：依赖、兼容与流程、效果与总成本、采用判断
 
 #### 完整回答
 
-有兼容 DSH Web、MCP client 和独立 Mebular runtime 时，先用测试节点做一次无敏感数据的查询。没有 runtime 的分支提示 download_required；安装和同步成本取决于选择。退出时停用子包并按所有权检查进程及测试节点的数据。
+已有兼容 DSH Web、MCP 客户端和自有 Mebular 的管理员可先用无敏感测试节点观察工具发现和侧栏重连。相比手工接 MCP 和浏览器打开 Console，子包统一会话内入口并管理连接，但后台模型调用和持续数据维护增加审核成本。拒绝异常、意外出站或持久行为不符合环境边界时拆下挂载，核对由插件启动的进程和测试数据；复用的 daemon 按独立服务管理。
 
 #### 证据与依据
 
-**依据 1 · 作者声明**：[packages/dsh-plugin/README.md:58-88](https://github.com/Windsander/Mebular/blob/898050e5774462a41789ece6c14eae3b6a4db3af/packages/dsh-plugin/README.md#L58-L88)
+**依据 1 · 源码核查**：[packages/dsh-plugin/cordis.patch.yml:20-29](https://github.com/Windsander/Mebular/blob/5907bb0177d7f0d44f7f68104357ffc0a5ee9f3b/packages/dsh-plugin/cordis.patch.yml#L20-L29)
 
-已有运行时、显式安装及卸载
+挂载子包、注入 llm，默认 attach
 
 <details>
-<summary>查看原文（31行）</summary>
+<summary>查看原文（10行）</summary>
 
-````text
-## 使用说明
-
-<div align="center">
-
-![三步接入：安装插件、重启 DSH；已有 App/CLI 自动连接，没有 runtime 时面板显式安装共享 runtime。](https://raw.githubusercontent.com/Windsander/Mebular/HEAD/assets/dsh-quickstart-cn.svg)
-
-![DSH 接入：DSH Web 通过 iframe 加载 /console/?embed=dsh，官方 MCP client 连接同一个 daemon 的 /mcp；通过共享 runtime resolve 解析 App/CLI/shared provider 与动态 URL。](https://raw.githubusercontent.com/Windsander/Mebular/HEAD/assets/dsh-connection-cn.svg)
-
-![状态点：绿色已连接，琥珀色启动/安装/更新中，红色未运行，灰色等待首次检查。](https://raw.githubusercontent.com/Windsander/Mebular/HEAD/assets/dsh-status-cn.svg)
-
-</div>
-
-已有 Mebular App 或 CLI 时，插件会自动连接；没有 runtime 时，打开 Mebular 面板按提示安装共享 runtime。只有 CLI 方式需要手动 `mebular serve`。
-
-### 命令行
-
-```bash
-# 安装插件（不会静默启动或下载 Mebular）
-dsh plugin --profile web add @mebular/dsh-plugin@0.3.0
-
-# 开发安装
-dsh plugin --profile web add ./packages/dsh-plugin
-
-# 验证：在 DSH 中调用任意 mcp__mebular__* 工具
-# 卸载
-dsh plugin --profile web remove @mebular/dsh-plugin
+```text
+# An explicit daemonUrl is always attach-only.
+# Set daemonUrl here only to pin one instance explicitly.
+- insert:
+    - id: mebular
+      name: '@mebular/dsh-plugin'
+      # host plan 需要 ctx.llm；Cordis 不会把未声明的服务注入 apply 上下文。
+      inject: [llm]
+      config:
+        lifecycle: attach
+        panel: true
 ```
-
-## MCP 工具
-
-DSH 通过官方 MCP client 连接同一个 daemon 的 `/mcp`；工具在 DSH 里显示为 `mcp__mebular__*`。
-````
 
 </details>
 
-**依据 2 · 源码核查**：[packages/dsh-plugin/index.js:4144-4164](https://github.com/Windsander/Mebular/blob/898050e5774462a41789ece6c14eae3b6a4db3af/packages/dsh-plugin/index.js#L4144-L4164)
+**依据 2 · 源码核查**：[packages/dsh-plugin/index.js:5692-5725](https://github.com/Windsander/Mebular/blob/5907bb0177d7f0d44f7f68104357ffc0a5ee9f3b/packages/dsh-plugin/index.js#L5692-L5725)
 
-缺失运行时分支
+MCP 桥及生命周期启动和清理
+
+<details>
+<summary>查看原文（34行）</summary>
+
+```text
+        const memoryRuntimeDisposal = Promise.resolve()
+          .then(() => memoryRuntime.dispose())
+          .catch((error) => {
+            log('warn', `memory runtime dispose failed (${safeErrorCode(error)})`);
+          });
+        const bridgeDisposal = Promise.resolve()
+          .then(() => bridge.dispose())
+          .catch(() => {});
+        // Cordis/DSH unload awaits this effect disposal: the supervise process
+        // needs its full stop window to release the child daemon it owns.
+        const lifecycleDisposal = Promise.resolve()
+          .then(() => lifecycle.dispose?.())
+          .catch((error) => {
+            log('warn', `lifecycle dispose failed (${safeErrorCode(error)})`);
+          });
+        const installDisposal = Promise.resolve()
+          .then(() => installManager.dispose?.())
+          .catch((error) => {
+            log('warn', `install dispose failed (${safeErrorCode(error)})`);
+          });
+        const upgradeDisposal = Promise.resolve()
+          .then(() => upgradeManager.dispose?.())
+          .catch((error) => {
+            log('warn', `upgrade dispose failed (${safeErrorCode(error)})`);
+          });
+        return Promise.all([bridgeDisposal, memoryRuntimeDisposal, lifecycleDisposal, installDisposal, upgradeDisposal]);
+      },
+      '@mebular/dsh-plugin: daemon lifecycle, agent status, and MCP bridge',
+    );
+  }
+  const lifecycleStart = Promise.resolve().then(() => lifecycle.start?.());
+  lifecycleStart.catch((error) => log('warn', `lifecycle start failed (${safeErrorCode(error)})`));
+  void lifecycleStart;
+  void bridge.start();
+```
+
+</details>
+
+**依据 3 · 源码核查**：[packages/dsh-plugin/index.js:5727-5765](https://github.com/Windsander/Mebular/blob/5907bb0177d7f0d44f7f68104357ffc0a5ee9f3b/packages/dsh-plugin/index.js#L5727-L5765)
+
+注入 Web 与 connection，缺有效 guard 不注册
+
+<details>
+<summary>查看原文（39行）</summary>
+
+```text
+  if (typeof ctx.inject !== 'function') return;
+  ctx.inject(['webServer', 'connection'], (webCtx) => {
+    const webServer = webCtx?.webServer;
+    if (webServer === undefined || webServer === null) return;
+    // DSH's native guard covers the Host/Origin fence and the signed browser
+    // cookie that the same-origin panel already carries. Loopback remains the
+    // first gate inside each handler; this is the second. Without it, refuse to
+    // register the routes rather than serving them without authentication.
+    const guard = createConnectionGuard(webCtx?.connection);
+    if (guard === null) {
+      log('warn', 'connection guard unavailable; refusing to register Mebular web routes');
+      return;
+    }
+    const handler = createEmbedInfoHandler({
+      config: resolved,
+      lifecycle,
+      installManager,
+      upgradeManager,
+      guard,
+    });
+    const installHandler = createRuntimeInstallHandler({
+      config: resolved,
+      manager: installManager,
+      env: opts.env,
+      guard,
+    });
+    const upgradeHandler = createRuntimeUpgradeHandler({
+      config: resolved,
+      manager: upgradeManager,
+      env: opts.env,
+      guard,
+    });
+    if (typeof webServer.register === 'function') {
+      webCtx.effect(
+        () => webServer.register({
+          kind: 'exact',
+          path: EMBED_INFO_PATH,
+          handler,
+        }),
+```
+
+</details>
+
+**依据 4 · 源码核查**：[packages/dsh-plugin/index.js:4358-4373](https://github.com/Windsander/Mebular/blob/5907bb0177d7f0d44f7f68104357ffc0a5ee9f3b/packages/dsh-plugin/index.js#L4358-L4373)
+
+只停止拥有的子守护进程
+
+<details>
+<summary>查看原文（16行）</summary>
+
+```text
+  /**
+   * Stop only the supervise process this plugin owns, and only when it owns a
+   * child daemon. A reused/service daemon is external and is never signalled by
+   * the plugin; the shared `runtime upgrade` path updates/restarts its service.
+   */
+  async function stopOwnedChild() {
+    if (!superviseOwned || superviseHandle === null || runtimeMode !== 'child') {
+      return { stopped: true, stoppedOwned: false, runtimeMode };
+    }
+    const result = await stopSupervise();
+    return {
+      stopped: result?.stopped === true,
+      stoppedOwned: true,
+      runtimeMode,
+      reason: result?.reason ?? null,
+    };
+```
+
+</details>
+
+**依据 5 · 源码核查**：[packages/dsh-plugin/memory-runtime.js:3101-3121](https://github.com/Windsander/Mebular/blob/5907bb0177d7f0d44f7f68104357ffc0a5ee9f3b/packages/dsh-plugin/memory-runtime.js#L3101-L3121)
+
+提交有上限的当前会话模型请求
 
 <details>
 <summary>查看原文（21行）</summary>
 
 ```text
-  function applyFailure(data) {
-    if (!isObject(data)) {
-      phase = 'down';
-      state = 'down';
-      reason = 'runtime_error';
-      sticky = { state, reason };
-      return;
-    }
-    applyResolve(data);
-    const next = failureState(data);
-    if (next.download === true) {
-      markDownloadRequired();
-      log('warn', 'no Mebular runtime provider; download_required (no download, no spawn)');
-      return;
-    }
-    downloadRequired = false;
-    phase = 'down';
-    state = next.state;
-    reason = next.reason;
-    sticky = { state, reason };
-    log('warn', `shared runtime unavailable (${reason ?? 'unknown'})`);
+          const prepared = await llm.prepareCall(
+            { ...callConfig, maxTokens: Math.min(256, Number.isFinite(callConfig.maxTokens) ? callConfig.maxTokens : 256) },
+            scope.signal,
+          );
+          if (!prepared || typeof prepared.stream !== 'function') {
+            stats.hostPlan.skipped += 1;
+            return;
+          }
+          const preparedConfig = isObject(prepared.config) ? prepared.config : callConfig;
+          const stream = prepared.stream({
+            provider: preparedConfig.provider,
+            model: preparedConfig.model,
+            ...(preparedConfig.reasoningEffort === undefined ? {} : { reasoningEffort: preparedConfig.reasoningEffort }),
+            ...(preparedConfig.temperature === undefined ? {} : { temperature: preparedConfig.temperature }),
+            maxTokens: Math.min(256, Number.isFinite(preparedConfig.maxTokens) ? preparedConfig.maxTokens : 256),
+            messages: [{
+              role: 'user',
+              content: [{ type: 'text', text: plannerPrompt }],
+            }],
+            signal: scope.signal,
+          });
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[packages/dsh-plugin/index.js:4935-4955](https://github.com/Windsander/Mebular/blob/898050e5774462a41789ece6c14eae3b6a4db3af/packages/dsh-plugin/index.js#L4935-L4955)
+#### 缺口
 
-MCP peer
+- 无恢复时延、模型费用和真实退出记录
+  **影响**：不能判断长期维护成本
+  **进一步探讨**：隔离配置比对单任务和本地退出状态
+
+<a id="research-q04"></a>
+
+<a id="detail-section-14"></a>
+
+### Q04 · 能否区分宿主请求身份与 daemon 身份？
+
+**研究主题**：新假设与验证、采用判断、缺陷与关键质疑
+
+#### 完整回答
+
+宿主 connection 守卫保护插件管理入口。MCP 地址仍由 daemon 解析与连接逻辑生成，旧稿提出对预期 daemon 身份另做关联的假设继续保留。可在自有测试环境比较固定服务身份检查能否降低错误重连，并同时测授权恢复耗时。没有发现固定子包已用宿主 guard 来证明 daemon 身份。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[packages/dsh-plugin/index.js:5727-5765](https://github.com/Windsander/Mebular/blob/5907bb0177d7f0d44f7f68104357ffc0a5ee9f3b/packages/dsh-plugin/index.js#L5727-L5765)
+
+注入 Web 与 connection，缺有效 guard 不注册
 
 <details>
-<summary>查看原文（21行）</summary>
+<summary>查看原文（39行）</summary>
 
 ```text
-      ? await opts.importModule(MCP_CLIENT_PACKAGE)
-      : await import('@deepseek-ai/dsh-mcp-client');
-  } catch (error) {
-    // Outside a DSH host the peer is absent (ERR_MODULE_NOT_FOUND). Keep the
-    // return code stable and never echo the resolver message (it contains
-    // absolute paths).
-    const code = error?.code === 'ERR_MODULE_NOT_FOUND' || error?.code === 'MODULE_NOT_FOUND'
-      ? 'peer_missing'
-      : 'peer_import_failed';
-    log('warn', `mcp client mount failed (${code})`);
-    return { ok: false, code };
+  if (typeof ctx.inject !== 'function') return;
+  ctx.inject(['webServer', 'connection'], (webCtx) => {
+    const webServer = webCtx?.webServer;
+    if (webServer === undefined || webServer === null) return;
+    // DSH's native guard covers the Host/Origin fence and the signed browser
+    // cookie that the same-origin panel already carries. Loopback remains the
+    // first gate inside each handler; this is the second. Without it, refuse to
+    // register the routes rather than serving them without authentication.
+    const guard = createConnectionGuard(webCtx?.connection);
+    if (guard === null) {
+      log('warn', 'connection guard unavailable; refusing to register Mebular web routes');
+      return;
+    }
+    const handler = createEmbedInfoHandler({
+      config: resolved,
+      lifecycle,
+      installManager,
+      upgradeManager,
+      guard,
+    });
+    const installHandler = createRuntimeInstallHandler({
+      config: resolved,
+      manager: installManager,
+      env: opts.env,
+      guard,
+    });
+    const upgradeHandler = createRuntimeUpgradeHandler({
+      config: resolved,
+      manager: upgradeManager,
+      env: opts.env,
+      guard,
+    });
+    if (typeof webServer.register === 'function') {
+      webCtx.effect(
+        () => webServer.register({
+          kind: 'exact',
+          path: EMBED_INFO_PATH,
+          handler,
+        }),
+```
+
+</details>
+
+**依据 2 · 源码核查**：[packages/dsh-plugin/index.js:3532-3563](https://github.com/Windsander/Mebular/blob/5907bb0177d7f0d44f7f68104357ffc0a5ee9f3b/packages/dsh-plugin/index.js#L3532-L3563)
+
+宿主 guard 拒绝与异常策略
+
+<details>
+<summary>查看原文（32行）</summary>
+
+```text
+/**
+ * Normalize DSH's native connection service into a route guard.
+ *
+ * `ctx.connection.requestRejection({ headers })` applies the Host/Origin fence
+ * and the signed browser/API credential check before a route dispatches. It
+ * returns 401, 403, or undefined. A broken service fails closed so a malformed
+ * connection object can never open the loopback routes.
+ *
+ * @param {unknown} connection
+ * @returns {((req: import('node:http').IncomingMessage) => 401 | 403 | undefined) | null}
+ */
+function createConnectionGuard(connection) {
+  if (!isObject(connection) || typeof connection.requestRejection !== 'function') return null;
+  return (req) => {
+    try {
+      const rejection = connection.requestRejection({ headers: isObject(req?.headers) ? req.headers : {} });
+      return rejection === 401 || rejection === 403 ? rejection : undefined;
+    } catch {
+      return 403;
+    }
+  };
+}
+
+/**
+ * Apply an optional guard after the loopback gate. Returns true when the
+ * request was already refused, so the handler must not read state or dispatch.
+ *
+ * @param {((req: import('node:http').IncomingMessage) => 401 | 403 | undefined) | null} guard
+ * @param {import('node:http').IncomingMessage} req
+ * @param {import('node:http').ServerResponse} res
+ * @returns {boolean}
+ */
+```
+
+</details>
+
+**依据 3 · 源码核查**：[packages/dsh-plugin/index.js:5009-5021](https://github.com/Windsander/Mebular/blob/5907bb0177d7f0d44f7f68104357ffc0a5ee9f3b/packages/dsh-plugin/index.js#L5009-L5021)
+
+以 MCP 地址构建配置
+
+<details>
+<summary>查看原文（13行）</summary>
+
+```text
   }
 
   let fiber;
@@ -551,103 +997,17 @@ MCP peer
       url: joinUrl(daemonUrl, '/mcp'),
       failOnStartupError: true,
     });
+  } catch {
+    log('warn', 'mcp client mount failed (mcp_client_mount_failed)');
+    return { ok: false, code: 'mcp_client_mount_failed' };
 ```
 
 </details>
 
 #### 缺口
 
-- 未运行安装、同步和停用
-  **影响**：实际资源及残留未知
-  **进一步探讨**：先用未连接真实网络的测试节点
-
-<a id="research-q04"></a>
-
-<a id="detail-section-14"></a>
-
-### Q04 · 如何降低重连到非预期 daemon 的风险？
-
-**研究主题**：新假设与验证
-
-#### 完整回答
-
-对照仅观察地址与健康的接线，试验把挂载约束到用户选定的服务身份。让测试端点在相同端口替换或恢复原实例，比较误挂载及恢复时长。若可信恢复受阻且无误连改善则撤回。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[packages/dsh-plugin/index.js:496-517](https://github.com/Windsander/Mebular/blob/898050e5774462a41789ece6c14eae3b6a4db3af/packages/dsh-plugin/index.js#L496-L517)
-
-显式端点配置
-
-<details>
-<summary>查看原文（22行）</summary>
-
-```text
-  let explicitDaemonUrl = null;
-  if (config.daemonUrl !== undefined) {
-    const href = httpUrl(config.daemonUrl);
-    if (href === null) {
-      notify('invalid daemonUrl; using the loopback default');
-    } else {
-      const parsed = new URL(href);
-      if (parsed.username !== '' || parsed.password !== '') {
-        notify('credentials in daemonUrl are not allowed; using the loopback default');
-      } else {
-        explicitDaemonUrl = normalizeDaemonUrl(config.daemonUrl, `http://127.0.0.1:${DEFAULT_PORT}`);
-      }
-    }
-  }
-
-  let daemonUrl;
-  if (explicitDaemonUrl !== null) {
-    daemonUrl = explicitDaemonUrl;
-  } else {
-    const port = envPort(env);
-    if (port !== null) {
-      daemonUrl = `http://127.0.0.1:${port}`;
-```
-
-</details>
-
-**依据 2 · 源码核查**：[packages/dsh-plugin/index.js:5597-5619](https://github.com/Windsander/Mebular/blob/898050e5774462a41789ece6c14eae3b6a4db3af/packages/dsh-plugin/index.js#L5597-L5619)
-
-当前健康驱动接线
-
-<details>
-<summary>查看原文（23行）</summary>
-
-```text
-  // Keep the bridge aligned with the lifecycle: mount only after a health probe
-  // says `up`, dispose the fiber as soon as the daemon leaves `up`, and retry
-  // after recovery. Failure notices are deduplicated inside the supervisor.
-  const bridge = createMcpBridgeSupervisor({
-    lifecycle,
-    daemonUrl: resolved.daemonUrl,
-    intervalMs: opts.bridgeIntervalMs,
-    setIntervalFn: opts.setIntervalFn,
-    clearIntervalFn: opts.clearIntervalFn,
-    log: (level, message) => log(level, message),
-    onSnapshot: (snapshot) => {
-      agentStatus.update(snapshot);
-      memoryRuntime.updateSnapshot(snapshot);
-    },
-    mount: (daemonUrl) => mountMcp(ctx, daemonUrl, {
-      // Success is logged once by mountMcp; failures are logged by the
-      // supervisor only when the stable code changes.
-      log: (level, message) => {
-        if (level === 'info') log(level, message);
-      },
-      ...(typeof opts.importModule === 'function' ? { importModule: opts.importModule } : {}),
-    }),
-  });
-```
-
-</details>
-
-#### 缺口
-
-- daemon 是否暴露可验证身份待核
-  **影响**：可能需要上游协议支持
-  **进一步探讨**：先查身份契约再做假端点替换
+- 无部署服务身份与错误重连实测
+  **影响**：不能外推出站身份绑定
+  **进一步探讨**：独立复核自有 daemon 的配置及授权恢复
 
 [返回分类](../../views/categories/INFRASTRUCTURE.md) · [返回首页](../../../README.md)

@@ -1,10 +1,10 @@
 {
     "repository": "shaobeichen/dsh-pocket",
     "repository_id": 1334962266,
-    "captured_at": "2026-10-27T01:50:27.819Z",
-    "window_start": "2026-09-27T01:50:27.819Z",
-    "stars": 2415,
-    "pushed_at": "2026-10-17T09:48:40Z",
+    "captured_at": "2026-12-02T03:14:18.784Z",
+    "window_start": "2026-11-02T03:14:18.784Z",
+    "stars": 3223,
+    "pushed_at": "2026-11-22T07:45:46Z",
     "issues": {
         "open": null,
         "closed": null,
@@ -15,51 +15,51 @@
     "errors": [
         {
             "target": "open",
-            "message": "GitHub request failed for search/issues?q=repo%3Ashaobeichen%2Fdsh-pocket%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID A514:1FDF35:B36F3F:FF0B3C:6AE0065D and timestamp 2026-10-27 02:03:10 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+            "message": "GitHub request failed for search/issues?q=repo%3Ashaobeichen%2Fdsh-pocket%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 0D82:F8137:8B8800:930E9B:6B0F8E0C and timestamp 2026-12-02 03:18:37 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
         },
         {
             "target": "closed",
-            "message": "GitHub request failed for search/issues?q=repo%3Ashaobeichen%2Fdsh-pocket%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID A528:1FDF35:B372D0:FF0FE7:6AE0065F and timestamp 2026-10-27 02:03:11 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+            "message": "GitHub request failed for search/issues?q=repo%3Ashaobeichen%2Fdsh-pocket%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 0DF4:43BB8:84B76D:8C38AE:6B0F8E0E and timestamp 2026-12-02 03:18:38 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
         },
         {
             "target": "created_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3Ashaobeichen%2Fdsh-pocket%20is%3Aissue%20created%3A2026-09-27T01%3A50%3A27.819Z..2026-10-27T01%3A50%3A27.819Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID A53A:3734B0:B16A97:FD1EFE:6AE00660 and timestamp 2026-10-27 02:03:12 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+            "message": "GitHub request failed for search/issues?q=repo%3Ashaobeichen%2Fdsh-pocket%20is%3Aissue%20created%3A2026-11-02T03%3A14%3A18.784Z..2026-12-02T03%3A14%3A18.784Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 0E8A:122855:85FDF3:8D791A:6B0F8E0F and timestamp 2026-12-02 03:18:40 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
         },
         {
             "target": "closed_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3Ashaobeichen%2Fdsh-pocket%20is%3Aissue%20is%3Aclosed%20closed%3A2026-09-27T01%3A50%3A27.819Z..2026-10-27T01%3A50%3A27.819Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID A552:12BF5C:B41DDE:1001289:6AE00661 and timestamp 2026-10-27 02:03:13 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+            "message": "GitHub request failed for search/issues?q=repo%3Ashaobeichen%2Fdsh-pocket%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-02T03%3A14%3A18.784Z..2026-12-02T03%3A14%3A18.784Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 0F7C:396FBE:8993D4:911D61:6B0F8E11 and timestamp 2026-12-02 03:18:42 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
         },
         {
             "target": "updated_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3Ashaobeichen%2Fdsh-pocket%20is%3Aissue%20updated%3A2026-09-27T01%3A50%3A27.819Z..2026-10-27T01%3A50%3A27.819Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID A556:22D302:B18275:FD7407:6AE00662 and timestamp 2026-10-27 02:03:14 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+            "message": "GitHub request failed for search/issues?q=repo%3Ashaobeichen%2Fdsh-pocket%20is%3Aissue%20updated%3A2026-11-02T03%3A14%3A18.784Z..2026-12-02T03%3A14%3A18.784Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 10C8:2B217D:827F24:8A007B:6B0F8E14 and timestamp 2026-12-02 03:18:45 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
         }
     ],
     "archived": false,
     "git_cache": {
-        "captured_at": "2026-10-26T13:46:09.196Z",
+        "captured_at": "2026-12-01T06:25:58.838Z",
         "source_repository": "thundax-lyp/dsh-plugin-meta",
         "path": "data/GIT-META.jsonl",
         "errors_path": "data/GIT-ERRORS.jsonl",
-        "commit_sha": "11c26935bcac89c97562afae13ed96f7c8ff27f1",
-        "blob_sha": "c381408d3d1e01d7244783610570a1f22e366cda",
-        "errors_blob_sha": "c4ef327e54d6993acb7a516ce0ebc7eff76190fe",
+        "commit_sha": "ee6017ac42b8e6cf55c8a7e53452c5b0a846f007",
+        "blob_sha": "3a3b4806e59e1b65d2c808e015e68c2bd93f32a6",
+        "errors_blob_sha": "368a43e56e143ad4319977f60d0238a309613cd2",
         "latest_error": null
     },
     "npm": {
         "package_name": "dsh-pocket",
-        "captured_at": "2026-10-27T01:50:27.819Z",
-        "window_start": "2026-09-27",
-        "window_end": "2026-10-26",
-        "downloads_30d": 16044,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-09-27:2026-10-26/dsh-pocket",
+        "captured_at": "2026-11-30T13:50:01.118Z",
+        "window_start": "2026-10-31",
+        "window_end": "2026-11-29",
+        "downloads_30d": 26668,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-31:2026-11-29/dsh-pocket",
         "error": null,
         "publication": {
             "first_published_at": "2026-08-15T09:47:40.513Z",
-            "captured_at": "2026-10-26T20:32:35.909Z",
+            "captured_at": "2026-11-30T13:50:01.118Z",
             "source_url": "https://registry.npmjs.org/dsh-pocket",
             "error": null,
-            "latest_version": "2.12.0",
-            "latest_published_at": "2026-10-17T09:49:57.855Z",
+            "latest_version": "2.13.2",
+            "latest_published_at": "2026-11-22T03:32:28.614Z",
             "latest_error": null
         }
     }

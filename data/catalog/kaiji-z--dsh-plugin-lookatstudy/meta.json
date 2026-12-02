@@ -1,0 +1,45 @@
+{
+    "repository": "Kaiji-Z/dsh-plugin-lookatstudy",
+    "repository_id": 1335141851,
+    "captured_at": "2026-12-02T03:14:18.784Z",
+    "window_start": "2026-11-02T03:14:18.784Z",
+    "stars": 25,
+    "pushed_at": "2026-11-26T05:39:51Z",
+    "issues": {
+        "open": 2,
+        "closed": 17,
+        "created_30d": 3,
+        "closed_30d": 2,
+        "updated_30d": 4
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-01T06:25:58.838Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "ee6017ac42b8e6cf55c8a7e53452c5b0a846f007",
+        "blob_sha": "3a3b4806e59e1b65d2c808e015e68c2bd93f32a6",
+        "errors_blob_sha": "368a43e56e143ad4319977f60d0238a309613cd2",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-plugin-lookatstudy",
+        "captured_at": "2026-11-30T13:50:01.118Z",
+        "window_start": "2026-10-31",
+        "window_end": "2026-11-29",
+        "downloads_30d": 5074,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-31:2026-11-29/dsh-plugin-lookatstudy",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-08-15T14:50:13.713Z",
+            "captured_at": "2026-11-30T13:50:01.118Z",
+            "source_url": "https://registry.npmjs.org/dsh-plugin-lookatstudy",
+            "error": null,
+            "latest_version": "0.32.0",
+            "latest_published_at": "2026-11-26T05:42:02.687Z",
+            "latest_error": null
+        }
+    }
+}
