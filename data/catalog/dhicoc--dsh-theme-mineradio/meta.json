@@ -1,0 +1,54 @@
+{
+    "repository": "dhicoc/dsh-theme-mineradio",
+    "repository_id": 1337003902,
+    "captured_at": "2026-12-02T06:20:43.774Z",
+    "window_start": "2026-11-02T06:20:43.774Z",
+    "stars": 22,
+    "pushed_at": "2026-11-14T06:31:19Z",
+    "issues": {
+        "open": null,
+        "closed": 5,
+        "created_30d": 1,
+        "closed_30d": 4,
+        "updated_30d": null
+    },
+    "errors": [
+        {
+            "target": "open",
+            "message": "GitHub request failed for search/issues?q=repo%3Adhicoc%2Fdsh-theme-mineradio%20is%3Aissue%20is%3Aopen&per_page=1: Get \"https://api.github.com/search/issues?q=repo%3Adhicoc%2Fdsh-theme-mineradio%20is%3Aissue%20is%3Aopen&per_page=1\": EOF"
+        },
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Adhicoc%2Fdsh-theme-mineradio%20is%3Aissue%20updated%3A2026-11-02T06%3A20%3A43.774Z..2026-12-02T06%3A20%3A43.774Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 3384:7AF17:AF66A5:B9AB01:6B0FBA2C and timestamp 2026-12-02 06:26:52 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-02T03:38:21.551Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "55eee059a45e28669256741535962728271301f1",
+        "blob_sha": "6fb2293b0e4c4551c522551ac4e4bb8a5851407f",
+        "errors_blob_sha": "1c468a529a786760980288ae9699c4672e11423a",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-theme-mineradio",
+        "captured_at": "2026-11-29T07:34:47.248Z",
+        "window_start": "2026-10-30",
+        "window_end": "2026-11-28",
+        "downloads_30d": 2400,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-30:2026-11-28/dsh-theme-mineradio",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-08-17T05:09:32.002Z",
+            "captured_at": "2026-11-29T07:34:47.248Z",
+            "source_url": "https://registry.npmjs.org/dsh-theme-mineradio",
+            "error": null,
+            "latest_version": "3.0.6",
+            "latest_published_at": "2026-11-14T06:33:03.801Z",
+            "latest_error": null
+        }
+    }
+}

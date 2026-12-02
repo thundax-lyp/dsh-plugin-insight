@@ -1,0 +1,448 @@
+{
+    "schema_version": 4,
+    "id": "787a093b611c328e020dc0596b3ef1bb",
+    "identity": "github:1333732751:root",
+    "slug": "dietcokewithsugar--dsh-user-experience",
+    "data": {
+        "catalog.plugins": {
+            "id": "github:1333732751:root",
+            "repository_id": 1333732751,
+            "component_id": "root",
+            "repository": "DietCokewithSugar/dsh-user-experience",
+            "path": "",
+            "aliases": [],
+            "name": "DSH 用户体验走查",
+            "entry_type": "plugin",
+            "technical_category": "tools-integration",
+            "business_category": "software-delivery",
+            "tags": [],
+            "availability": "unknown",
+            "research_depth": "source",
+            "fingerprints": {
+                "directory": "f87043d585a36277ad955b51438c4f1ac8c62f617fdbe2209b61ee8582e979f2",
+                "code": "bba21e6a634844b448b34aae4e7c8af1d8bbd9d4",
+                "maintenance": "5776538c77894e026ac320db1e628089db4af0bca3313d162b658b0d126b83b1"
+            },
+            "sources": [
+                {
+                    "id": "2026-12-02-04-github-1333732751-root-directory-0",
+                    "url": "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin",
+                    "revision": "8d8c8abdae21e1d80c66cb12006551393ed663fa",
+                    "retrieved_at": "2026-12-02T06:34:35.600Z",
+                    "membership": "present"
+                },
+                {
+                    "id": "2026-12-02-04-github-1333732751-root-directory-1",
+                    "url": "https://github.com/0xsline/awesome-deepseek-harness",
+                    "revision": "e080d529318c1131c7e17e6a85ce7b5e108e8c5d",
+                    "retrieved_at": "2026-12-02T06:34:35.600Z",
+                    "membership": "present"
+                }
+            ],
+            "evidence": [
+                {
+                    "id": "2026-12-02-04-github-1333732751-root-author",
+                    "kind": "author_claim",
+                    "url": "https://github.com/DietCokewithSugar/dsh-user-experience/blob/bba21e6a634844b448b34aae4e7c8af1d8bbd9d4/README.md",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/DietCokewithSugar/dsh-user-experience",
+                            "commit": "bba21e6a634844b448b34aae4e7c8af1d8bbd9d4",
+                            "path": "README.md",
+                            "content_sha256": "6b8e3fa2c203eaec62d91b320acd524ad8286f39086e1741bcbf8d240cd6889e"
+                        }
+                    ],
+                    "revision": "bba21e6a634844b448b34aae4e7c8af1d8bbd9d4",
+                    "captured_at": "2026-12-02T06:34:35.600Z",
+                    "summary": "在改动附近触发体验走查并保留人工复核。",
+                    "artifact": "data/runs/2026-12-02-04/dietcokewithsugar--dsh-user-experience/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "功能摘要根据作者固定版本材料归纳，不是逐字引文或独立效果验证。"
+                    ]
+                },
+                {
+                    "id": "2026-12-02-04-github-1333732751-root-source",
+                    "kind": "source_inspection",
+                    "url": "https://github.com/DietCokewithSugar/dsh-user-experience/blob/bba21e6a634844b448b34aae4e7c8af1d8bbd9d4/package.json",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/DietCokewithSugar/dsh-user-experience",
+                            "commit": "bba21e6a634844b448b34aae4e7c8af1d8bbd9d4",
+                            "path": "package.json",
+                            "content_sha256": "3f39e7a7443e655a062ffeea9e3ab64a4ce7d40ce69ee8875bef44b9292d81f4"
+                        },
+                        {
+                            "repository_url": "https://github.com/DietCokewithSugar/dsh-user-experience",
+                            "commit": "bba21e6a634844b448b34aae4e7c8af1d8bbd9d4",
+                            "path": "cordis.patch.yml",
+                            "content_sha256": "09a58dc12719d2fbae5145ce7e1ad5f280fe3f8d5cfe4837abc5cb7e7bfc34f8"
+                        },
+                        {
+                            "repository_url": "https://github.com/DietCokewithSugar/dsh-user-experience",
+                            "commit": "bba21e6a634844b448b34aae4e7c8af1d8bbd9d4",
+                            "path": "src/index.ts",
+                            "content_sha256": "0bf6620f7544ff189e8238d6c55e56accb70ef3a452e3d67a865c963e66012fb"
+                        },
+                        {
+                            "repository_url": "https://github.com/DietCokewithSugar/dsh-user-experience",
+                            "commit": "bba21e6a634844b448b34aae4e7c8af1d8bbd9d4",
+                            "path": "src/auto-scan.ts",
+                            "content_sha256": "a1bc34b6ea384e8cea94e9b3030d359ae9e8cb7673fec2e3cb1eac02e5cf75b9"
+                        }
+                    ],
+                    "revision": "bba21e6a634844b448b34aae4e7c8af1d8bbd9d4",
+                    "captured_at": "2026-12-02T06:34:35.600Z",
+                    "summary": "核查 package.json、cordis.patch.yml、src/index.ts、src/auto-scan.ts；插件观察编辑类工具的结果收集路径，再在会话收尾应用配置、间隔和文件范围，并调用 steer 送一条提示。发送扫描提示不是运行浏览器、不是确认已修。",
+                    "artifact": "data/runs/2026-12-02-04/dietcokewithsugar--dsh-user-experience/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "仅研究固定组件与已引证的直接依赖。",
+                        "只执行本工程的统计和结构验证；没有执行目标插件、测试、安装或真实宿主验收。",
+                        "GitHub/npm 活跃度只作采集背景，未核实独立用户采用或同条件收益对照。"
+                    ]
+                }
+            ],
+            "findings": [
+                {
+                    "id": "scenario",
+                    "topic": "positioning",
+                    "basis": "interpretation",
+                    "text": "维护前端、需要检查空态错误态的 DSH 开发者",
+                    "evidence_ids": [
+                        "2026-12-02-04-github-1333732751-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1333732751:root",
+                            "area": "code",
+                            "fingerprint": "bba21e6a634844b448b34aae4e7c8af1d8bbd9d4"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T06:34:35.600Z",
+                    "status": "current"
+                },
+                {
+                    "id": "mechanism",
+                    "topic": "mechanism",
+                    "basis": "supported",
+                    "text": "插件观察编辑类工具的结果收集路径，再在会话收尾应用配置、间隔和文件范围，并调用 steer 送一条提示。发送扫描提示不是运行浏览器、不是确认已修。",
+                    "evidence_ids": [
+                        "2026-12-02-04-github-1333732751-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1333732751:root",
+                            "area": "code",
+                            "fingerprint": "bba21e6a634844b448b34aae4e7c8af1d8bbd9d4"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T06:34:35.600Z",
+                    "status": "current"
+                },
+                {
+                    "id": "scope",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "仅研究固定组件与已引证的直接依赖。",
+                    "evidence_ids": [
+                        "2026-12-02-04-github-1333732751-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1333732751:root",
+                            "area": "code",
+                            "fingerprint": "bba21e6a634844b448b34aae4e7c8af1d8bbd9d4"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T06:34:35.600Z",
+                    "status": "current"
+                },
+                {
+                    "id": "distribution",
+                    "topic": "engineering",
+                    "basis": "supported",
+                    "text": "根安装包声明 DSH bundle。发布物未独立检查。",
+                    "evidence_ids": [
+                        "2026-12-02-04-github-1333732751-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1333732751:root",
+                            "area": "code",
+                            "fingerprint": "bba21e6a634844b448b34aae4e7c8af1d8bbd9d4"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T06:34:35.600Z",
+                    "status": "current"
+                },
+                {
+                    "id": "dependencies",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "#### 启动与依赖\n\n| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |\n| --- | --- | --- | --- |\n| DSH 宿主和可读前端项目 | 必需 | 加载固定接线 | 回原工作流 |",
+                    "evidence_ids": [
+                        "2026-12-02-04-github-1333732751-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1333732751:root",
+                            "area": "code",
+                            "fingerprint": "bba21e6a634844b448b34aae4e7c8af1d8bbd9d4"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T06:34:35.600Z",
+                    "status": "current"
+                },
+                {
+                    "id": "cost",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "#### 成本\n\n| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |\n| --- | --- | --- | --- |\n| 试用 | DSH 宿主和可读前端项目 | 宿主、操作及恢复复核 | 未实测 |",
+                    "evidence_ids": [
+                        "2026-12-02-04-github-1333732751-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1333732751:root",
+                            "area": "code",
+                            "fingerprint": "bba21e6a634844b448b34aae4e7c8af1d8bbd9d4"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T06:34:35.600Z",
+                    "status": "current"
+                },
+                {
+                    "id": "adoption",
+                    "topic": "adoption",
+                    "basis": "interpretation",
+                    "text": "维护前端的 DSH 开发者可在小样例试走查。相比手工逐项查看，插件会从编辑结果组织提示并在会话收尾启动。若误报或重复轮次过高，就关闭自动触发并回人工复核。 [Q03](#research-q03)",
+                    "evidence_ids": [
+                        "2026-12-02-04-github-1333732751-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1333732751:root",
+                            "area": "code",
+                            "fingerprint": "bba21e6a634844b448b34aae4e7c8af1d8bbd9d4"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T06:34:35.600Z",
+                    "status": "current"
+                },
+                {
+                    "id": "value",
+                    "topic": "business_value",
+                    "basis": "interpretation",
+                    "text": "#### 效果\n\n| 效果项 | 当前证据支持 | 尚不能确定 |\n| --- | --- | --- |\n| 增量 | 在改动附近触发体验走查并保留人工复核。 | 实际收益未测 |",
+                    "evidence_ids": [
+                        "2026-12-02-04-github-1333732751-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1333732751:root",
+                            "area": "code",
+                            "fingerprint": "bba21e6a634844b448b34aae4e7c8af1d8bbd9d4"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T06:34:35.600Z",
+                    "status": "current"
+                },
+                {
+                    "id": "engineering",
+                    "topic": "engineering",
+                    "basis": "interpretation",
+                    "text": "插件观察编辑类工具的结果收集路径，再在会话收尾应用配置、间隔和文件范围，并调用 steer 送一条提示。发送扫描提示不是运行浏览器、不是确认已修。",
+                    "evidence_ids": [
+                        "2026-12-02-04-github-1333732751-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1333732751:root",
+                            "area": "code",
+                            "fingerprint": "bba21e6a634844b448b34aae4e7c8af1d8bbd9d4"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T06:34:35.600Z",
+                    "status": "current"
+                },
+                {
+                    "id": "contribution",
+                    "topic": "technical_innovation",
+                    "basis": "interpretation",
+                    "text": "在改动附近触发体验走查并保留人工复核。 [Q01](#research-q01)",
+                    "evidence_ids": [
+                        "2026-12-02-04-github-1333732751-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1333732751:root",
+                            "area": "code",
+                            "fingerprint": "bba21e6a634844b448b34aae4e7c8af1d8bbd9d4"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T06:34:35.600Z",
+                    "status": "current"
+                },
+                {
+                    "id": "critical_question",
+                    "topic": "limitations",
+                    "basis": "supported",
+                    "text": "会额外占用模型步骤。[Q02](#research-q02)",
+                    "evidence_ids": [
+                        "2026-12-02-04-github-1333732751-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1333732751:root",
+                            "area": "code",
+                            "fingerprint": "bba21e6a634844b448b34aae4e7c8af1d8bbd9d4"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T06:34:35.600Z",
+                    "status": "current"
+                },
+                {
+                    "id": "innovation_hypothesis",
+                    "topic": "technical_innovation",
+                    "basis": "unverified",
+                    "text": "比较定位明确问题的时长与新增轮次。[Q03](#research-q03)",
+                    "evidence_ids": [
+                        "2026-12-02-04-github-1333732751-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1333732751:root",
+                            "area": "code",
+                            "fingerprint": "bba21e6a634844b448b34aae4e7c8af1d8bbd9d4"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-02T06:34:35.600Z",
+                    "status": "current"
+                }
+            ],
+            "last_checked_at": "2026-12-02T06:34:35.600Z",
+            "innovation_scores": {
+                "rubric": "innovation-v1",
+                "revision": "bba21e6a634844b448b34aae4e7c8af1d8bbd9d4",
+                "reviewed_at": "2026-12-02T06:34:35.600Z",
+                "status": "current",
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1333732751:root",
+                        "area": "code",
+                        "fingerprint": "bba21e6a634844b448b34aae4e7c8af1d8bbd9d4"
+                    }
+                ],
+                "technical": {
+                    "criteria": {
+                        "novelty": 9,
+                        "mechanism": 15,
+                        "transferability": 10,
+                        "simplification": 4
+                    },
+                    "rationale": "在改动附近触发体验走查并保留人工复核。 [Q01](#research-q01)",
+                    "basis": "interpretation",
+                    "score": 38,
+                    "evidence_ids": [
+                        "2026-12-02-04-github-1333732751-root-source"
+                    ]
+                },
+                "business": {
+                    "criteria": {
+                        "workflow": 18,
+                        "delivery": 8,
+                        "reach": 5,
+                        "economics": 4
+                    },
+                    "rationale": "维护前端、需要检查空态错误态的 DSH 开发者。比较定位明确问题的时长与新增轮次。[Q03](#research-q03)",
+                    "basis": "interpretation",
+                    "score": 35,
+                    "evidence_ids": [
+                        "2026-12-02-04-github-1333732751-root-source"
+                    ]
+                }
+            },
+            "recommendation": {
+                "rubric": "adoption-v1",
+                "decision": "observe",
+                "reason": "维护前端的 DSH 开发者可在小样例试走查。相比手工逐项查看，插件会从编辑结果组织提示并在会话收尾启动。若误报或重复轮次过高，就关闭自动触发并回人工复核。",
+                "criteria": {
+                    "scenario": {
+                        "score": 15,
+                        "rationale": "[Q01](#research-q01) 的 src/index.ts:50–67 可核对「维护前端、需要检查空态错误态的 DSH 开发者」的任务场景，超过 8 分一般性需求；用户问题命中率未测，不到 23。"
+                    },
+                    "advantage": {
+                        "score": 13,
+                        "rationale": "[Q02](#research-q02) 的 src/auto-scan.ts:158–178 已有观察工具结果。，超过 6 分静态介绍；普通工作流的自动触发率和噪声未测，不到 19。"
+                    },
+                    "evidence": {
+                        "score": 13,
+                        "rationale": "[Q02](#research-q02) 的 src/auto-scan.ts:158–178 及 [Q03](#research-q03) 的 cordis.patch.yml:16–23 可核真实边界，超过 6 分入口；无运行证据，不到 19。"
+                    },
+                    "cost": {
+                        "score": 10,
+                        "rationale": "[Q03](#research-q03) 的 cordis.patch.yml:16–23 给出单独配置自动走查。，超过 5 分退出无证据；模型给出提示仍需人工验收，不到 15。"
+                    }
+                },
+                "score": 51,
+                "revision": "bba21e6a634844b448b34aae4e7c8af1d8bbd9d4",
+                "reviewed_at": "2026-12-02T06:34:35.600Z",
+                "status": "current",
+                "evaluator": "ai",
+                "evidence_ids": [
+                    "2026-12-02-04-github-1333732751-root-source"
+                ],
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1333732751:root",
+                        "area": "code",
+                        "fingerprint": "bba21e6a634844b448b34aae4e7c8af1d8bbd9d4"
+                    }
+                ]
+            }
+        },
+        "publication.records": {
+            "id": "github:1333732751:root",
+            "repository": "DietCokewithSugar/dsh-user-experience",
+            "path": "",
+            "revision": "bba21e6a634844b448b34aae4e7c8af1d8bbd9d4",
+            "fingerprints": {
+                "directory": "f87043d585a36277ad955b51438c4f1ac8c62f617fdbe2209b61ee8582e979f2",
+                "code": "bba21e6a634844b448b34aae4e7c8af1d8bbd9d4",
+                "maintenance": "5776538c77894e026ac320db1e628089db4af0bca3313d162b658b0d126b83b1"
+            },
+            "source_urls": [
+                "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin",
+                "https://github.com/0xsline/awesome-deepseek-harness"
+            ],
+            "status": "complete",
+            "checked_at": "2026-12-02T06:11:27Z",
+            "analysis_sha256": "6f079910917ded1a394f5ea497743bf2ad385dc0678377b16698c4025acc2c66"
+        },
+        "publication.metadata": "data/catalog/dietcokewithsugar--dsh-user-experience/meta.json",
+        "publication.summaries": {
+            "text": "在改动附近触发体验走查并保留人工复核。",
+            "revision": "bba21e6a634844b448b34aae4e7c8af1d8bbd9d4",
+            "source_url": "https://github.com/DietCokewithSugar/dsh-user-experience/blob/bba21e6a634844b448b34aae4e7c8af1d8bbd9d4/README.md"
+        },
+        "publication.capabilities": {
+            "revision": "bba21e6a634844b448b34aae4e7c8af1d8bbd9d4",
+            "items": {
+                "模型工具": "用户体验检查"
+            },
+            "table": "| 能力 | 主要用途 | 使用条件与边界 |\n| --- | --- | --- |\n| 体验走查 | 主动或自动收集易漏状态 | 需人工核实际用户路径 |"
+        },
+        "publication.advice": {
+            "revision": "bba21e6a634844b448b34aae4e7c8af1d8bbd9d4",
+            "text": "维护前端的 DSH 开发者可在小样例试走查。相比手工逐项查看，插件会从编辑结果组织提示并在会话收尾启动。若误报或重复轮次过高，就关闭自动触发并回人工复核。 [Q03](#research-q03)"
+        },
+        "registry": "data/plugins/dietcokewithsugar--dsh-user-experience",
+        "reports": "# DSH 用户体验走查\n\n> 在改动附近触发体验走查并保留人工复核。\n\n## 研究范围\n\n- **仓库**：[DietCokewithSugar/dsh-user-experience](https://github.com/DietCokewithSugar/dsh-user-experience)\n- **版本号**：0.4.2（[固定提交 bba21e6a634844b448b34aae4e7c8af1d8bbd9d4](https://github.com/DietCokewithSugar/dsh-user-experience/tree/bba21e6a634844b448b34aae4e7c8af1d8bbd9d4)）\n- **版本日期**：2026-08-17（固定提交日期，北京时间；不是包发布日期）\n\n## 结论状态\n\n固定版本源码核查。现场运行、耗时、服务和成本未验证。\n\n## 洞察短评\n\n- **用途**：维护前端、需要检查空态错误态的 DSH 开发者\n- **亮点**：在改动附近触发体验走查并保留人工复核。 [Q01](#research-q01)\n- **思考**：会额外占用模型步骤。[Q02](#research-q02)\n- **建议**：比较定位明确问题的时长与新增轮次。[Q03](#research-q03)\n\n采用建议：维护前端的 DSH 开发者可在小样例试走查。相比手工逐项查看，插件会从编辑结果组织提示并在会话收尾启动。若误报或重复轮次过高，就关闭自动触发并回人工复核。 [Q03](#research-q03)\n\n## 核心贡献\n\n在改动附近触发体验走查并保留人工复核。 [Q01](#research-q01)\n\n## 关键质疑\n\n会额外占用模型步骤。[Q02](#research-q02)\n\n<a id=\"innovation\"></a>\n\n## 重点创新推演与最小验证\n\n比较定位明确问题的时长与新增轮次。[Q03](#research-q03)\n\n用固定简报和同一页面比较人工、命令扫描与自动走查。检查新增问题是否可在页面复现，统计人工确认和额外轮次。若噪声或开销抵消收益，停用自动走查并保留人工清单。\n\n## 场景与替代办法\n\n维护前端、需要检查空态错误态的 DSH 开发者\n\n使用人工 UX 清单并查看实际界面。\n\n## 依赖与流程\n\n#### 启动与依赖\n\n| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |\n| --- | --- | --- | --- |\n| DSH 宿主和可读前端项目 | 必需 | 加载固定接线 | 回原工作流 |\n\n#### 启动步骤\n\n| 步骤 | 执行者与动作 | 成功判据或失败处理 |\n| --- | --- | --- |\n| 准备 | 隔离输入与宿主配置 | 对照目标与结果 |\n| 退出 | 撤试用配置 | 核回原流程 |\n\n## 成本与效果\n\n#### 成本\n\n| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |\n| --- | --- | --- | --- |\n| 试用 | DSH 宿主和可读前端项目 | 宿主、操作及恢复复核 | 未实测 |\n\n#### 效果\n\n| 效果项 | 当前证据支持 | 尚不能确定 |\n| --- | --- | --- |\n| 增量 | 在改动附近触发体验走查并保留人工复核。 | 实际收益未测 |\n\n## 研究问题与完整回答\n\n**插件研究总目标**：在改动附近触发体验走查并保留人工复核。\n\n<a id=\"research-q01\"></a>\n\n### Q01 · 体验走查如何进入现有开发？\n\n**研究主题**：场景与需求、贡献与相对优势、功能与机制\n\n#### 完整回答\n\n宿主注册命令、扫描和报告工具，引导对改过的界面做整组件复核。相对逐项回忆 UX 清单，可在会话关联缺失状态；代码走查结果仍要与实际交互核对。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[src/index.ts:50-67](https://github.com/DietCokewithSugar/dsh-user-experience/blob/bba21e6a634844b448b34aae4e7c8af1d8bbd9d4/src/index.ts#L50-L67)\n\n实际注册体验工具及自动走查。\n\n<details>\n<summary>查看原文（18行）</summary>\n\n```text\nexport function apply(ctx: Context, config: UxConfig): void {\n  ctx.commands.register(createUxCommand(config.outputLanguage))\n\n  // R2：Persona 注入。文本是每次装配时求值的 provider，按 agent 的 cwd\n  // 读取画像文件（mtime 缓存），所以多项目并存时各会话注入各自的画像。\n  ctx.systemPrompt.section({\n    name: 'ux:personas',\n    order: 90,\n    text: (context) => renderPersonaSection(context.agent),\n  })\n\n  ctx.tools.register(uxScanTool(config))\n  ctx.tools.register(uxReportTool(config))\n  ctx.tools.register(uxJudgeTool())\n  ctx.tools.register(uxPersonasWriteTool(config))\n\n  // R7：改动触发的自动走查。这一环是\"流水线\"与\"命令行工具\"的分界线。\n  registerAutoScan(ctx, config)\n```\n\n</details>\n\n#### 缺口\n\n- 用户问题命中率未测\n  **影响**：误把静态提示当真实交互会漏问题\n  **进一步探讨**：用包含明显空态和错误态的样例对照浏览器\n\n<a id=\"research-q02\"></a>\n\n### Q02 · 自动走查由哪个事件触发？\n\n**研究主题**：功能与机制、工程质量与复用、依赖、兼容与流程、缺陷与关键质疑\n\n#### 完整回答\n\n插件观察编辑类工具的结果收集路径，再在会话收尾应用配置、间隔和文件范围，并调用 steer 送一条提示。发送扫描提示不是运行浏览器、不是确认已修。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[src/auto-scan.ts:158-178](https://github.com/DietCokewithSugar/dsh-user-experience/blob/bba21e6a634844b448b34aae4e7c8af1d8bbd9d4/src/auto-scan.ts#L158-L178)\n\n观察工具结果。\n\n<details>\n<summary>查看原文（21行）</summary>\n\n```text\nexport function registerAutoScan(ctx: Context, config: UxConfig): void {\n  const editTools = new Set(config.autoScanEditTools)\n\n  ctx.on('tools/result', (exec, result) => {\n    if (!editTools.has(exec.name)) return\n    if (result.isError) return\n    const agent = exec.agent\n    const cwd = agent?.session.header.cwd\n    if (agent === undefined || cwd === undefined) return\n    const args = exec.arguments\n    if (typeof args !== 'object' || args === null) return\n    const filePath = (args as Record<string, unknown>).file_path\n    if (typeof filePath !== 'string' || filePath.length === 0) return\n    const state = ensure(agent.id)\n    // 走查回合内自己产生的改动不算数（防自激；走查本身也不写文件）。\n    if (state.running) return\n    const relativePath = relativizeChange(filePath, cwd)\n    if (relativePath === undefined || !isReviewableChange(relativePath)) return\n    if (state.files.size >= config.autoScanMaxFiles) return\n    state.files.add(relativePath)\n  })\n```\n\n</details>\n\n**依据 2 · 源码核查**：[src/auto-scan.ts:180-213](https://github.com/DietCokewithSugar/dsh-user-experience/blob/bba21e6a634844b448b34aae4e7c8af1d8bbd9d4/src/auto-scan.ts#L180-L213)\n\n收尾过滤并送扫描提示。\n\n<details>\n<summary>查看原文（34行）</summary>\n\n```text\n  ctx.on('agent/turn-stopping', (payload) => {\n    const agent: Agent = payload.agent\n    const cwd = agent.session.header.cwd\n    if (cwd === undefined) return\n    const state = pending.get(agent.id)\n    if (state === undefined) return\n    // 新回合开始即说明上一轮 R7 走查已经收尾，解除屏蔽。\n    if (state.running && payload.turn !== state.lastTurn) state.running = false\n    if (state.running || state.files.size === 0) return\n\n    const files = [...state.files].sort()\n    state.files.clear()\n\n    if (!autoScanEnabled(cwd, config)) return\n    if (!detectStack(cwd).supported) return\n    const personas = loadPersonaFile(cwd)\n    const personaState: AutoScanPersonaState = personas === undefined ? 'missing' : personas.status\n\n    const signature = files.join('|')\n    if (signature === state.lastSignature) return\n    if (state.lastTurn >= 0 && payload.turn - state.lastTurn < debounceTurns(cwd, config)) return\n\n    // steer 之后走查在**同一回合内**继续跑（这正是 /loop 的形态）：\n    // 屏蔽标志一直挂到下一个回合，避免走查过程中的任何动作再次触发走查。\n    state.running = true\n    state.lastTurn = payload.turn\n    state.lastSignature = signature\n    agent.steer(createUserMessage({\n      content: [{ type: 'text', text: buildAutoScanPrompt(scanUnitsOf(files), files, personaState) }],\n      source: { kind: 'plugin', plugin: 'dsh-user-experience' },\n    }))\n  })\n\n  ctx.on('agent/disposed', (payload) => {\n```\n\n</details>\n\n#### 缺口\n\n- 普通工作流的自动触发率和噪声未测\n  **影响**：会额外占用模型步骤\n  **进一步探讨**：对比一次纯后端改动与缺失错误态的前端改动\n\n<a id=\"research-q03\"></a>\n\n### Q03 · 怎样核真实体验、成本和退出？\n\n**研究主题**：采用判断、效果与总成本、新假设与验证\n\n#### 完整回答\n\n用固定简报和同一页面比较人工、命令扫描与自动走查。检查新增问题是否可在页面复现，统计人工确认和额外轮次。若噪声或开销抵消收益，停用自动走查并保留人工清单。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[cordis.patch.yml:16-23](https://github.com/DietCokewithSugar/dsh-user-experience/blob/bba21e6a634844b448b34aae4e7c8af1d8bbd9d4/cordis.patch.yml#L16-L23)\n\n单独配置自动走查。\n\n```text\n#                          CI / 改动自动触发走 auto，用户主动发起走 review）\n#   autoScan               改动触发的自动走查开关（默认 true）\n#   autoScanEditTools      视为\"文件编辑\"的工具名（默认 ['write', 'edit']）\n#   autoScanMaxFiles       单次自动走查最多纳入的改动文件数（默认 20）\n#   autoScanDebounceTurns  两次自动走查之间的最小回合间隔（默认 1）\n#   outputLanguage         输出语言 auto|zh-CN|en（默认 auto）\n#\n# 用户的个人偏好（`.ux/rules.local.yml` 的 mode / autoScan）优先级高于本层。\n```\n\n**依据 2 · 源码核查**：[src/auto-scan.ts:180-207](https://github.com/DietCokewithSugar/dsh-user-experience/blob/bba21e6a634844b448b34aae4e7c8af1d8bbd9d4/src/auto-scan.ts#L180-L207)\n\n收尾过滤判据。\n\n<details>\n<summary>查看原文（28行）</summary>\n\n```text\n  ctx.on('agent/turn-stopping', (payload) => {\n    const agent: Agent = payload.agent\n    const cwd = agent.session.header.cwd\n    if (cwd === undefined) return\n    const state = pending.get(agent.id)\n    if (state === undefined) return\n    // 新回合开始即说明上一轮 R7 走查已经收尾，解除屏蔽。\n    if (state.running && payload.turn !== state.lastTurn) state.running = false\n    if (state.running || state.files.size === 0) return\n\n    const files = [...state.files].sort()\n    state.files.clear()\n\n    if (!autoScanEnabled(cwd, config)) return\n    if (!detectStack(cwd).supported) return\n    const personas = loadPersonaFile(cwd)\n    const personaState: AutoScanPersonaState = personas === undefined ? 'missing' : personas.status\n\n    const signature = files.join('|')\n    if (signature === state.lastSignature) return\n    if (state.lastTurn >= 0 && payload.turn - state.lastTurn < debounceTurns(cwd, config)) return\n\n    // steer 之后走查在**同一回合内**继续跑（这正是 /loop 的形态）：\n    // 屏蔽标志一直挂到下一个回合，避免走查过程中的任何动作再次触发走查。\n    state.running = true\n    state.lastTurn = payload.turn\n    state.lastSignature = signature\n    agent.steer(createUserMessage({\n```\n\n</details>\n\n#### 缺口\n\n- 真实采用成本未知\n  **影响**：模型给出提示仍需人工验收\n  **进一步探讨**：比较定位明确问题的时长与新增轮次\n\n## 工程统计\n\n统计范围：git tracked files at exact commit; component scope only；组件：根；内容摘要：ac1402f1c78360753db477ed16b861cdef13e07cb0f8472a23c250a27f116bc8。sloc 0.3.2，TypeScript 5.9.3。\n\n仅统计 Markdown 和指定的 JavaScript／TypeScript 扩展名；Python 等其他语言不纳入，表格不代表全语言代码规模。\n\n| 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |\n|---|---|---:|---:|---:|---:|---:|\n| .md | source | 7 | 1627 | — | — | 21304 |\n| .mjs | source | 3 | 243 | 204 | 17 | — |\n| .ts | source | 32 | 8504 | 6778 | 1191 | — |\n\n排除 0 项，解析错误 0 项；默认排除规则是启发式，源文件与打包产物可能重复，不能从行数推算原创量或工时。Markdown 字数与代码行分别计量，未知不填0。\n\n## 能力清单\n\n| 能力 | 主要用途 | 使用条件与边界 |\n| --- | --- | --- |\n| 体验走查 | 主动或自动收集易漏状态 | 需人工核实际用户路径 |\n\n## 工程亮点\n\n插件观察编辑类工具的结果收集路径，再在会话收尾应用配置、间隔和文件范围，并调用 steer 送一条提示。发送扫描提示不是运行浏览器、不是确认已修。\n\n## 验证与边界\n\n- 已检查：作者 README、包清单、源码路径 package.json、cordis.patch.yml、src/index.ts、src/auto-scan.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。\n- 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。\n- 边界：仅研究固定组件与已引证的直接依赖。\n- 下一步：用固定简报和同一页面比较人工、命令扫描与自动走查。检查新增问题是否可在页面复现，统计人工确认和额外轮次。若噪声或开销抵消收益，停用自动走查并保留人工清单。\n"
+    },
+    "artifacts": {
+        "data/runs/2026-12-02-04/dietcokewithsugar--dsh-user-experience/REVIEWED-SOURCE.json": {
+            "content": "{\n  \"repository\": \"DietCokewithSugar/dsh-user-experience\",\n  \"revision\": \"bba21e6a634844b448b34aae4e7c8af1d8bbd9d4\",\n  \"component\": \"\",\n  \"inspected_paths\": [\n    \"README.md\",\n    \"package.json\",\n    \"cordis.patch.yml\",\n    \"src/index.ts\",\n    \"src/auto-scan.ts\"\n  ],\n  \"research_questions\": {\n    \"goal\": \"在改动附近触发体验走查并保留人工复核。\",\n    \"questions\": [\n      {\n        \"id\": \"Q01\",\n        \"topics\": [\n          \"scenario\",\n          \"contribution\",\n          \"mechanism\"\n        ],\n        \"question\": \"体验走查如何进入现有开发？\",\n        \"answer\": \"宿主注册命令、扫描和报告工具，引导对改过的界面做整组件复核。相对逐项回忆 UX 清单，可在会话关联缺失状态；代码走查结果仍要与实际交互核对。\",\n        \"evidence\": [\n          {\n            \"source_path\": \"src/index.ts\",\n            \"line_start\": 50,\n            \"line_end\": 67,\n            \"observation\": \"实际注册体验工具及自动走查。\",\n            \"kind\": \"source_inspection\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"用户问题命中率未测\",\n            \"impact\": \"误把静态提示当真实交互会漏问题\",\n            \"next_step\": \"用包含明显空态和错误态的样例对照浏览器\"\n          }\n        ],\n        \"status\": \"partial\"\n      },\n      {\n        \"id\": \"Q02\",\n        \"topics\": [\n          \"mechanism\",\n          \"engineering\",\n          \"dependencies\",\n          \"limitations\"\n        ],\n        \"question\": \"自动走查由哪个事件触发？\",\n        \"answer\": \"插件观察编辑类工具的结果收集路径，再在会话收尾应用配置、间隔和文件范围，并调用 steer 送一条提示。发送扫描提示不是运行浏览器、不是确认已修。\",\n        \"evidence\": [\n          {\n            \"source_path\": \"src/auto-scan.ts\",\n            \"line_start\": 158,\n            \"line_end\": 178,\n            \"observation\": \"观察工具结果。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"src/auto-scan.ts\",\n            \"line_start\": 180,\n            \"line_end\": 213,\n            \"observation\": \"收尾过滤并送扫描提示。\",\n            \"kind\": \"source_inspection\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"普通工作流的自动触发率和噪声未测\",\n            \"impact\": \"会额外占用模型步骤\",\n            \"next_step\": \"对比一次纯后端改动与缺失错误态的前端改动\"\n          }\n        ],\n        \"status\": \"partial\"\n      },\n      {\n        \"id\": \"Q03\",\n        \"topics\": [\n          \"adoption\",\n          \"cost\",\n          \"hypothesis\"\n        ],\n        \"question\": \"怎样核真实体验、成本和退出？\",\n        \"answer\": \"用固定简报和同一页面比较人工、命令扫描与自动走查。检查新增问题是否可在页面复现，统计人工确认和额外轮次。若噪声或开销抵消收益，停用自动走查并保留人工清单。\",\n        \"evidence\": [\n          {\n            \"source_path\": \"cordis.patch.yml\",\n            \"line_start\": 16,\n            \"line_end\": 23,\n            \"observation\": \"单独配置自动走查。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"src/auto-scan.ts\",\n            \"line_start\": 180,\n            \"line_end\": 207,\n            \"observation\": \"收尾过滤判据。\",\n            \"kind\": \"source_inspection\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"真实采用成本未知\",\n            \"impact\": \"模型给出提示仍需人工验收\",\n            \"next_step\": \"比较定位明确问题的时长与新增轮次\"\n          }\n        ],\n        \"status\": \"partial\"\n      }\n    ]\n  },\n  \"files\": [\n    {\n      \"path\": \"README.md\",\n      \"content\": \"[English](README.md) · [简体中文](README.zh.md)\\n\\n# dsh-user-experience\\n\\n[![awesome · DSH plugin](https://awesome-dsh-plugin.com/badge.svg)](https://awesome-dsh-plugin.com)\\n\\n> A UX walkthrough plugin for DeepSeek Harness (DSH): **AI simulates target users to uncover UX problems during development—before they reach production—and provides concrete optimization suggestions.**\\n>\\n> Scope: React + TypeScript / React + JavaScript / Vue 3, CSS/layout analysis, and optional browser evidence when the current Harness session can open the application.\\n\\n🎉 Listed in [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin).\\n\\nExisting automated checks (axe, Lighthouse) can only verify absolute rules — contrast ratio, missing alt text. But UX issues are inherently **relative**: a confirmation dialog before deleting protects an occasional user but wastes the time of an operator who processes hundreds of records a day. Without knowing *who it's for*, a \\\"UX issue\\\" cannot be defined.\\n\\nThis plugin makes **target user personas** the basis of every finding. If the project has no personas yet, the plugin infers a short draft from the README and routes—there is no setup command. By having AI walk through the product as those users, it surfaces experience problems **during development** and gives concrete, locatable, reviewable optimization suggestions—not post-launch user feedback.\\n\\n**It is a pipeline, not a CLI.** Speak in plain language, or just edit a front-end file. There is no `/ux` command to learn. The report card leads with plain language (which page, what happened, how bad), and folds file paths and rule IDs into a \\\"technical details\\\" block you can copy straight to an AI in one click. Verdicts need no IDs either: click a button, or just say \\\"the second one isn't a problem\\\" or \\\"ignore everything below level three\\\".\\n\\n## Install in Harness\\n\\nIn DeepSeek Harness, enter:\\n\\n> Install the UX plugin in DeepSeek Harness: `dsh plugin --profile web add dsh-user-experience@0.4.2`\\n\\nOr run the command directly:\\n\\n```sh\\ndsh plugin --profile web add dsh-user-experience@0.4.2\\n```\\n\\nName an exact version rather than `@latest`: pnpm 11 holds back releases published in the last 24 hours, so `@latest` can resolve to nothing on a fresh profile. Check the [npm version list](https://www.npmjs.com/package/dsh-user-experience?activeTab=versions) for newer releases.\\n\\nAfter a successful install, refresh the page. A restart is not required — restart or reload the `web` profile only if the market says it could not hot-load the plugin. Before installing, please read the [security note](#installation).\\n\\n### Upgrading from a `github:` install\\n\\n`dsh plugin add github:DietCokewithSugar/dsh-user-experience` **no longer works**. This repository stopped committing `lib/`, so a Git checkout carries no build artifacts, and pnpm blocks the build step by default. The market reports:\\n\\n```\\n安装失败: dsh-user-experience — nothing installable: the plugin(s) need a build step\\n(blocked by default, see allowBuilds) or ship no prebuilt artifacts\\n```\\n\\nand the exported log names the Git spec:\\n\\n```\\n[warn]  install: github:DietCokewithSugar/dsh-user-experience: removed uninstallable pieces\\n        (no dsh manifest or missing build artifacts): dsh-user-experience\\n[error] install: github:DietCokewithSugar/dsh-user-experience: nothing installable survived validation\\n```\\n\\nInstall by package name instead — note there is **no `github:` prefix**:\\n\\n```sh\\ndsh plugin --profile web add dsh-user-experience@0.4.2\\n```\\n\\nIf the market still resolves the Git ref, the profile is reusing its old entry. Clean it out:\\n\\n1. Delete the `\\\"dsh-user-experience\\\": \\\"github:DietCokewithSugar/…\\\"` line from the profile's `package.json`.\\n2. Delete that profile's `node_modules` **and** `pnpm-lock.yaml`. The lockfile pins the old Git resolution, so removing the dependency line alone is not enough.\\n3. Run the install command again.\\n\\nOn Windows, this locates the profile manifest:\\n\\n```powershell\\nGet-ChildItem -Path $env:APPDATA,$env:LOCALAPPDATA,$env:USERPROFILE -Recurse -Filter package.json -Depth 6 -ErrorAction SilentlyContinue | Where-Object { (Get-Content $_.FullName -Raw -ErrorAction SilentlyContinue) -match 'dsh-user-experience' } | Select-Object FullName\\n```\\n\\n## Screenshots\\n\\nThe walkthrough report explains the observed behavior and user impact in plain language:\\n\\n![UX report card shown in Harness after installation](docs/images/ux-report-card.png)\\n\\nSpeak in plain language to start a walkthrough. If personas are missing, the plugin drafts 1–3 users and asks once before continuing:\\n\\n![Start a walkthrough in natural language and confirm target personas](docs/images/ux-natural-language.png)\\n\\nOnce you confirm that a finding is real, the card provides a task Prompt you can copy to another AI. It describes the observed phenomenon rather than prescribing code changes, tells the AI to inspect the complete project context, and explicitly allows copy changes:\\n\\n![Confirmed UX finding with a copy-to-AI Prompt action](docs/images/ux-confirmed-prompt.png)\\n\\nAfter you edit front-end code, the walkthrough runs itself—no persona questions, no interruption. It speaks up only for level-one / level-two issues:\\n\\n![Automatic walkthrough after a code change, without interrupting coding](docs/images/ux-auto-scan.png)\\n\\nMulti-level evidence appears in the technical details so every visual or interaction conclusion can be reviewed:\\n\\n![UX report with rendered and static evidence levels](docs/images/ux-multi-evidence.png)\\n\\nThe report card and confirmation workflow can use the developer’s language (English interface below):\\n\\n![English UX report card with interactive evidence](docs/images/ux-english-report.png)\\n\\n---\\n\\n## Supported inputs and evidence\\n\\n| Supported | Parsing engine |\\n|---|---|\\n| React + TypeScript (.ts / .tsx) | TypeScript compiler API (TSX) |\\n| React + JavaScript (.js / .jsx) | Same engine; .js may contain JSX, always parsed as TSX |\\n| Vue 3 (.vue SFC) | `@vue/compiler-sfc` block splitting + `@vue/compiler-dom` template AST; `<script>` / `<script setup>` blocks reuse the TypeScript engine, with line numbers remapped to the whole .vue file |\\n| CSS / SCSS / Sass / Less / PostCSS | Conservative spacing, compact-layout, and decorative-content candidates; visual conclusions still require a rendered page |\\n| Rendered page (optional) | When browser/screenshot tools and a runnable app are available, the agent inspects relevant routes and viewports |\\n| Persona task simulation (optional) | When the task can be executed in a browser, the agent records the steps and evaluates flow redundancy |\\n\\n**Explicitly unsupported** (reported as-is, no low-quality guesses): Svelte, Vue 2 (SFC syntax is incompatible with @vue/compiler-sfc), mini-programs (.wxml), etc. See the [current implementation specification](dsh-user-experience-v0.3-spec.md) for evidence, product-type, and language behavior.\\n\\n- Every finding is marked **`static`**, **`rendered`**, or **`interactive`**. Browser capability is optional: without it the walkthrough continues with static evidence and never pretends to have seen the page\\n- Layout-density, visual-language, and primary-action findings require rendered evidence; redundant-flow findings require an interactive persona walkthrough\\n- No automatic code changes: the plugin gives optimization suggestions; after you confirm a finding, it generates an observation-led task Prompt for a coding AI\\n- This is still evidence-bounded: CSS can identify inspection leads, but actual whitespace, hierarchy, and visual quality are not asserted without a real rendered route\\n\\n## Features\\n\\n| Capability | Entry point | Description |\\n|---|---|---|\\n| Natural-language walkthrough | just talk | Say “check the checkout flow” or “is this page usable?”. If personas are missing, the model drafts 1–3 from the README, asks “look through these users’ eyes?”, then walks immediately after you confirm |\\n| Persona context injection | automatic | Injects the active personas and walkthrough protocol into every request for the current project (aligned with the AGENTS.md section-provider pattern) |\\n| Source and CSS walkthrough | automatic | After scope is clear, walks each persona independently and merges one report; 27 rules based on Nielsen’s heuristics, with model judgment and AST/CSS verification |\\n| Product-specific focus | automatic | Infers `consumer`, `enterprise`, `ecommerce`, `content`, `finance`, `healthcare`, `developer-tool`, `internal-tool`, or `other` from project docs and the scoped flow, then applies the corresponding UX priorities |\\n| Multi-level evidence | automatic | `static` for source/CSS, `rendered` for real screenshots/DOM/measurements, and `interactive` for a recorded persona task. Missing browser capability degrades gracefully to static |\\n| Output language | automatic / config | Uses an explicit `outputLanguage` override first; in `auto`, follows the current user's language when supplied by the agent, then the project's primary README. Report cards and AI handoff Prompts support Chinese and English |\\n| **Change-triggered walkthrough** | automatic | After you edit a front-end file, the turn wraps up by walking **the whole component / page that file belongs to** — not the changed lines. Never asks about personas or scope. Missing personas are inferred as drafts. Speaks up only for level-one / level-two issues |\\n| Report card | automatic | The first screen is plain language only: `[Level one] Admin page` + one sentence on what happened + what the user runs into. File paths, rule IDs and internal numbering live behind \\\"technical details\\\", which expands to structured YAML you can copy to an AI in one click |\\n| Finding confirmation loop | card buttons / plain speech | Click Confirmed / Not an issue, or just say \\\"the second one isn't a problem\\\", \\\"those are all right\\\", \\\"ignore everything below level three\\\" — **no ID is ever needed**; verdicts go to the session log and fully restore on replay |\\n| AI task Prompt after confirmation | card button | Once a user confirms a finding, copy a ready-to-use Prompt that describes the observed behavior, affected scenario, user impact, and acceptance goal. It does **not** prescribe code changes, warns that the plugin saw only part of the codebase, and allows UI copy edits |\\n| Implicit confirmation | automatic | If a finding disappears in a later walkthrough **and that location was actually re-scanned**, the user fixed it — so the finding was real. Nobody clicks anything, and the signal is harder than a button press |\\n| Report output | automatic | Markdown sorted by severity (**level one–four on screen; P0–P3 demoted to internal identifiers**), common issues (hit by ≥2 personas) first |\\n| Glossary | automatic | R-02 term verdicts persist incrementally to `.ux/glossary.yml`; later rounds only compare deltas |\\n\\n### Three run modes, picked by context\\n\\n| Mode | Behavior | When it applies |\\n|---|---|---|\\n| `auto` | Runs to completion, reports, never interrupts or asks for confirmation | CI / headless; **change-triggered walkthroughs** (the agent started it, so the agent digests it) |\\n| `review` | Reports, then offers one batch confirmation (tick several, submit together) | A user-initiated walkthrough in plain language |\\n| `interactive` | Confirms one finding at a time | Opt in manually when tuning rules |\\n\\nResolution order: `mode` in `.ux/rules.local.yml` → plugin config → context detection.\\n\\n### The five-state finding machine\\n\\n| State | Meaning |\\n|---|---|\\n| `pending` | Not judged yet |\\n| `confirmed_explicit` | The user clicked \\\"Confirmed\\\" |\\n| `confirmed_implicit` | Gone in a later walkthrough, and that location was genuinely re-scanned |\\n| `rejected` | The user clicked \\\"Not an issue\\\" |\\n| `stale` | That location was not scanned this round (or the code was deleted outright) — undecidable |\\n\\nBoth confirmed states count as effective findings in the metrics; `stale` is **excluded from the denominator** — \\\"scanned and found nothing\\\" must be distinguished from \\\"never scanned\\\", or deleting code gets misread as fixing it.\\n\\n### High-frequency review order\\n\\nThe walkthrough checks common issues first: (1) feedback and system status; (2) forms and flow recovery; (3) information architecture, navigation, and primary actions; then (4) cognitive load, consistency, edge states, basic usability, and performance. This order improves review efficiency; the final report is still sorted by actual severity.\\n\\n### The 27 rules\\n\\n| ID | Rule | Verification path |\\n|---|---|---|\\n| R-01 | Error message without actionable guidance | model (AST only extracts error-branch copy) |\\n| R-02 | Inconsistent terminology (conditional: only when the round has no level-one / level-two issues) | model (AST only extracts candidate locations) |\\n| R-03 | Generic wording for irreversible actions | model |\\n| R-04 | Irreversible action without a confirmation step | model+ast |\\n| R-05 | Loading state without empty state | model+ast |\\n| R-06 | Success state without error state | model+ast |\\n| R-07 | Submit button not disabled while submitting | model+ast |\\n| R-08 | No fallback for long/overflow content | model+ast |\\n| R-09 | Dark/light mode adaptation missing | **ast** (fast lane, zero tokens) |\\n| R-10 | Crowded layout or unclear grouping | source/CSS candidate + **rendered evidence required** |\\n| R-11 | Long list without pagination, virtualization, folding, or limits | model+ast; static risk can be reported |\\n| R-12 | Emoji/decorative elements inconsistent with the visual language | source/CSS candidate + **rendered evidence required** |\\n| R-13 | Page purpose or primary action is unclear | source candidate + **rendered evidence required** |\\n| R-14 | Redundant steps in a critical task | **interactive persona walkthrough required** |\\n| R-15 | Navigation categories do not match user tasks | **interactive task-finding walkthrough required** |\\n| R-16 | Navigation is too deep or lacks location context | **interactive navigation evidence required** |\\n| R-17 | Long-running operation has no progress feedback | model+ast; static evidence |\\n| R-18 | Form requests too many or excessive required fields | source candidate + **rendered evidence required** |\\n| R-19 | Form validation feedback arrives too late | **interactive form task required** |\\n| R-20 | Form progress is lost when leaving | **interactive leave-and-return task required** |\\n| R-21 | Flow has no exit, cancel, or undo path | **interactive task required** |\\n| R-22 | Too many choices without defaults or recommendations | source candidate + **rendered evidence required** |\\n| R-23 | Equivalent actions differ across pages | **rendered cross-page evidence required** |\\n| R-24 | Similar components behave inconsistently | **interactive comparison required** |\\n| R-25 | First-use, offline, or permission states are missing | model+ast; static scoped evidence |\\n| R-26 | Contrast, font size, or touch targets reduce usability | **rendered measurements required** |\\n| R-27 | Response time harms a critical task | **interactive timing evidence required** |\\n\\nSeverity is derived from a matrix: `impact` (does it block the persona's critical task; given by the model) × `reach` (share of target users affected; derived from the sum of `share` of hit personas, ≥0.5 is wide) → level one / two / three / four (still P0–P3 internally, never on screen).\\n\\n### Repository file conventions\\n\\n| File | Committed to git | Description |\\n|---|---|---|\\n| `.ux/personas.yml` | ✅ committed | Project-level consensus, team-shared; CI mode depends on it |\\n| `.ux/glossary.yml` | ✅ committed | Glossary and verdicts; high reuse value |\\n| `.ux/rules.local.yml` | ❌ gitignored | Personal walkthrough preferences, not imposed on the team. Supported keys are `mode` and `autoScan`; other keys are tolerated and ignored |\\n| `.ux/history.jsonl` | ❌ gitignored | Fingerprint ledger: fingerprint, first/last seen, terminal state, and each round's scope. This is **long-term metric data**, not verdicts |\\n\\nRecommended addition to the project's `.gitignore`:\\n\\n```gitignore\\n.ux/rules.local.yml\\n.ux/history.jsonl\\n```\\n\\nExample preference file:\\n\\n```yaml\\n# .ux/rules.local.yml\\nmode: review        # Pin the run mode; omit to pick by context\\nautoScan:\\n  enabled: true     # Change-triggered walkthrough switch\\n  debounceTurns: 1  # Minimum turns between two automatic walkthroughs\\n```\\n\\n---\\n\\n## Installation\\n\\n> ⚠️ **Security note (must read)**\\n>\\n> The npm tarball ships prebuilt artifacts. There is **no `prepare` / `preinstall` / `postinstall` script**, so pnpm ≥ 10 will not ask you to allowlist a build. Installation does not compile TypeScript on your machine.\\n>\\n> Activating the plugin still runs its code inside the Harness process. Therefore:\\n> 1. **Only install plugins from sources you trust**;\\n> 2. **Pin an exact version** so later releases cannot silently change what you load:\\n>\\n> ```sh\\n> dsh plugin --profile <your-profile> add dsh-user-experience@0.4.2\\n> ```\\n>\\n> Every published version is built from a tagged commit by the [release workflow](.github/workflows/release.yml); the same tarball is attached to the corresponding [GitHub Release](https://github.com/DietCokewithSugar/dsh-user-experience/releases) if you want to diff it against the source.\\n\\n### Coexisting with other plugins\\n\\nHarness, Cordis, and React are **host-owned peer dependencies**. This package does not install or bundle private copies of `@deepseek-ai/dsh-tools`, `@deepseek-ai/cordis`, other DSH service packages, or React into a profile. All plugins therefore resolve the profile's shared service definitions and Symbol identities.\\n\\n- No `overrides`, `packageExtensions`, or profile dependency rewrites\\n- No Node.js or React version changes\\n- No install-time lifecycle scripts; the published tarball ships prebuilt artifacts and does not run `pnpm/npm install`, `add`, `update`, or `upgrade`\\n- Compatible DSH release candidates are accepted through peer ranges instead of forcing this plugin's development version into the profile\\n- CI installs a packed copy into a temporary profile and verifies that the profile and plugin resolve identical real paths for Harness, Cordis, and React packages\\n\\nThis prevents **this plugin** from creating the duplicate-runtime condition. A different plugin that ships DSH packages as direct dependencies can still introduce its own conflicting copy and should adopt the same peer-dependency contract.\\n\\nAfter a successful install, the plugin row (id `ux-experience`) enters the configuration layer. Refresh the page; restart `dsh` or reload the profile only if the market cannot hot-load it. Available config options (overridden by id in the profile's `cordis.patch.yml` or the `--patch` layer):\\n\\n```yaml\\n- id: ux-experience\\n  config:\\n    maxScanFiles: 300            # Max files collected per scan\\n    maxCandidatesPerRule: 5      # Max candidates per rule per file\\n    maxCandidatesPerFile: 25     # Total candidate cap per file\\n    maxFindings: 30              # Max findings per report\\n    excludePatterns: ['test', 'stories']   # Extra dirs to skip (on top of defaults)\\n    mode: detect                 # detect|auto|review|interactive (default: pick by context)\\n    autoScan: true               # Change-triggered walkthrough (on by default)\\n    autoScanEditTools: ['write', 'edit']   # Tool names counted as \\\"file edits\\\"\\n    autoScanMaxFiles: 20         # Max changed files pulled into one automatic walkthrough\\n    autoScanDebounceTurns: 1     # Minimum turns between two automatic walkthroughs\\n    outputLanguage: auto          # auto|zh-CN|en\\n```\\n\\nA user's `.ux/rules.local.yml` takes precedence over this layer.\\n\\n## Usage\\n\\nJust talk. There is no slash command to learn:\\n\\n```text\\ncheck the checkout flow from selection to payment\\nwe mostly build this for operators\\nthe second one isn't a problem\\n```\\n\\nIf the project has no personas yet, the first walkthrough shows a short card (“look through these users’ eyes?”). After you say “those are fine” or change one line, the walkthrough continues. Later teammates pick up `.ux/personas.yml` from git and never see that step.\\n\\nOnce the report is up, **click the card buttons or keep talking**:\\n\\n```text\\nthe second one isn't a problem\\nthose are all right\\nignore everything below level three\\nthe delete one — I confirm it\\n```\\n\\nAfter confirming a finding, click **Copy task Prompt for AI** on that card and paste it into your coding agent. The Prompt deliberately describes what users experience without guessing at the implementation from partial source context.\\n\\nAfter editing front-end code—including CSS—you need do nothing at all: the static walkthrough runs as the turn wraps up, reports quietly, and speaks up only for level-one / level-two issues. A user-initiated walkthrough can upgrade evidence with browser screenshots and persona task execution when those tools are available.\\n\\n## Development\\n\\n```sh\\npnpm install\\npnpm run build     # tsdown (host half + client bundle) + tsc (type declarations)\\npnpm test          # smoke tests (AST/CSS / evidence levels / localization / persona / modes / ledger / end-to-end)\\npnpm run test:singleton  # pack into a temporary profile and verify shared runtime identities\\n```\\n\\n`lib/` is a build artifact and is not committed — run `pnpm run build` before `pnpm test`. Releases are cut by tagging: bump `version` in `package.json`, then push a `v<version>` tag. The [release workflow](.github/workflows/release.yml) builds, tests, packs, publishes to npm, and attaches the tarball to a GitHub Release; it fails loudly if the tag and `package.json` version disagree, or if `NPM_TOKEN` is missing.\\n\\n- **Compatibility baseline**: local build/tests use `@deepseek-ai/dsh-*@0.1.0-rc.6` and `@deepseek-ai/cordis@4.0.1`; runtime framework packages are peers resolved from the profile (`>=0.1.0-rc.6 <0.2.0` for DSH).\\n- Structure: `src/index.ts` is the Host plugin (hidden card-button channel + prompt injection + four model tools + the change-triggered walkthrough); `src/client/` is the Web client plugin (report card, discovered by the module table via the `dsh.client` declaration); one bundle row (`cordis.patch.yml`) mounts both.\\n- Red line: the agent loop is untouched — all capabilities hang on documented extension points (`ctx.commands` / `ctx.systemPrompt.section()` / `ctx.tools.register()` / `SessionEventMap` / `tools/result` / `agent/turn-stopping`). The automatic walkthrough uses the framework's own `/loop` shape: a listener calls `agent.steer()` at the turn's stop boundary and the machine re-reads its inbox for one more step.\\n\\n## License\\n\\nMIT\\n\"\n    },\n    {\n      \"path\": \"package.json\",\n      \"content\": \"{\\n  \\\"name\\\": \\\"dsh-user-experience\\\",\\n  \\\"version\\\": \\\"0.4.2\\\",\\n  \\\"description\\\": \\\"DeepSeek Harness UX walkthrough plugin: persona-driven source-code UX review for React (TypeScript/JavaScript) and Vue 3 projects, with change-triggered automatic walkthroughs\\\",\\n  \\\"type\\\": \\\"module\\\",\\n  \\\"packageManager\\\": \\\"pnpm@11.7.0\\\",\\n  \\\"main\\\": \\\"lib/index.js\\\",\\n  \\\"types\\\": \\\"lib/types/index.d.ts\\\",\\n  \\\"exports\\\": {\\n    \\\".\\\": {\\n      \\\"types\\\": \\\"./lib/types/index.d.ts\\\",\\n      \\\"default\\\": \\\"./lib/index.js\\\"\\n    },\\n    \\\"./client\\\": {\\n      \\\"types\\\": \\\"./lib/types/client/index.d.ts\\\",\\n      \\\"default\\\": \\\"./lib/client.js\\\"\\n    },\\n    \\\"./package.json\\\": \\\"./package.json\\\"\\n  },\\n  \\\"files\\\": [\\n    \\\"lib/index.js\\\",\\n    \\\"lib/client.js\\\",\\n    \\\"lib/client.js.map\\\",\\n    \\\"lib/types/**/*\\\",\\n    \\\"cordis.patch.yml\\\",\\n    \\\"README.md\\\",\\n    \\\"README.zh.md\\\",\\n    \\\"LICENSE\\\"\\n  ],\\n  \\\"keywords\\\": [\\n    \\\"deepseek-harness\\\",\\n    \\\"dsh-plugin\\\",\\n    \\\"ux\\\",\\n    \\\"code-review\\\",\\n    \\\"persona\\\",\\n    \\\"accessibility\\\"\\n  ],\\n  \\\"publishConfig\\\": {\\n    \\\"access\\\": \\\"public\\\",\\n    \\\"registry\\\": \\\"https://registry.npmjs.org/\\\"\\n  },\\n  \\\"repository\\\": {\\n    \\\"type\\\": \\\"git\\\",\\n    \\\"url\\\": \\\"https://github.com/DietCokewithSugar/dsh-user-experience.git\\\"\\n  },\\n  \\\"bugs\\\": {\\n    \\\"url\\\": \\\"https://github.com/DietCokewithSugar/dsh-user-experience/issues\\\"\\n  },\\n  \\\"homepage\\\": \\\"https://github.com/DietCokewithSugar/dsh-user-experience#readme\\\",\\n  \\\"dsh\\\": {\\n    \\\"bundle\\\": {\\n      \\\"patch\\\": \\\"./cordis.patch.yml\\\"\\n    },\\n    \\\"client\\\": {\\n      \\\"platform\\\": \\\"web\\\",\\n      \\\"inject\\\": [\\n        \\\"@deepseek-ai/dsh-client-runtime\\\",\\n        \\\"@deepseek-ai/dsh-client-ui-conversation\\\",\\n        \\\"@deepseek-ai/dsh-api-remotes\\\"\\n      ]\\n    }\\n  },\\n  \\\"scripts\\\": {\\n    \\\"build\\\": \\\"tsdown --config-loader native && tsc -p tsconfig.json\\\",\\n    \\\"test\\\": \\\"tsx scripts/smoke.ts && tsx scripts/e2e.ts && node scripts/check-package.mjs\\\",\\n    \\\"test:singleton\\\": \\\"node scripts/check-singleton-install.mjs\\\"\\n  },\\n  \\\"dependencies\\\": {\\n    \\\"@deepseek-ai/schemastery\\\": \\\"3.18.1\\\",\\n    \\\"@vue/compiler-dom\\\": \\\"^3.5.41\\\",\\n    \\\"@vue/compiler-sfc\\\": \\\"^3.5.41\\\",\\n    \\\"typescript\\\": \\\"^5.9.0\\\",\\n    \\\"yaml\\\": \\\"^2.6.0\\\"\\n  },\\n  \\\"peerDependencies\\\": {\\n    \\\"@deepseek-ai/cordis\\\": \\\"^4.0.1\\\",\\n    \\\"@deepseek-ai/dsh-agent\\\": \\\">=0.1.0-rc.6 <0.2.0\\\",\\n    \\\"@deepseek-ai/dsh-api-remotes\\\": \\\">=0.1.0-rc.6 <0.2.0\\\",\\n    \\\"@deepseek-ai/dsh-client-runtime\\\": \\\">=0.1.0-rc.6 <0.2.0\\\",\\n    \\\"@deepseek-ai/dsh-client-ui-conversation\\\": \\\">=0.1.0-rc.6 <0.2.0\\\",\\n    \\\"@deepseek-ai/dsh-client-ui-slots\\\": \\\">=0.1.0-rc.6 <0.2.0\\\",\\n    \\\"@deepseek-ai/dsh-commands\\\": \\\">=0.1.0-rc.6 <0.2.0\\\",\\n    \\\"@deepseek-ai/dsh-llm\\\": \\\">=0.1.0-rc.6 <0.2.0\\\",\\n    \\\"@deepseek-ai/dsh-session\\\": \\\">=0.1.0-rc.6 <0.2.0\\\",\\n    \\\"@deepseek-ai/dsh-system-prompt\\\": \\\">=0.1.0-rc.6 <0.2.0\\\",\\n    \\\"@deepseek-ai/dsh-tools\\\": \\\">=0.1.0-rc.6 <0.2.0\\\",\\n    \\\"@deepseek-ai/dsh-typert-protocol\\\": \\\">=0.1.0-rc.6 <0.2.0\\\",\\n    \\\"react\\\": \\\">=18.2.0 <20\\\"\\n  },\\n  \\\"peerDependenciesMeta\\\": {\\n    \\\"@deepseek-ai/dsh-api-remotes\\\": {\\n      \\\"optional\\\": true\\n    },\\n    \\\"@deepseek-ai/dsh-client-runtime\\\": {\\n      \\\"optional\\\": true\\n    },\\n    \\\"@deepseek-ai/dsh-client-ui-conversation\\\": {\\n      \\\"optional\\\": true\\n    },\\n    \\\"@deepseek-ai/dsh-client-ui-slots\\\": {\\n      \\\"optional\\\": true\\n    },\\n    \\\"@deepseek-ai/dsh-typert-protocol\\\": {\\n      \\\"optional\\\": true\\n    }\\n  },\\n  \\\"devDependencies\\\": {\\n    \\\"@deepseek-ai/cordis\\\": \\\"4.0.1\\\",\\n    \\\"@deepseek-ai/dsh-agent\\\": \\\"0.1.0-rc.6\\\",\\n    \\\"@deepseek-ai/dsh-api-remotes\\\": \\\"0.1.0-rc.6\\\",\\n    \\\"@deepseek-ai/dsh-brand\\\": \\\"0.1.0-rc.6\\\",\\n    \\\"@deepseek-ai/dsh-client-runtime\\\": \\\"0.1.0-rc.6\\\",\\n    \\\"@deepseek-ai/dsh-client-ui-conversation\\\": \\\"0.1.0-rc.6\\\",\\n    \\\"@deepseek-ai/dsh-client-ui-slots\\\": \\\"0.1.0-rc.6\\\",\\n    \\\"@deepseek-ai/dsh-commands\\\": \\\"0.1.0-rc.6\\\",\\n    \\\"@deepseek-ai/dsh-invariants\\\": \\\"0.1.0-rc.6\\\",\\n    \\\"@deepseek-ai/dsh-llm\\\": \\\"0.1.0-rc.6\\\",\\n    \\\"@deepseek-ai/dsh-scope\\\": \\\"0.1.0-rc.6\\\",\\n    \\\"@deepseek-ai/dsh-session\\\": \\\"0.1.0-rc.6\\\",\\n    \\\"@deepseek-ai/dsh-system-prompt\\\": \\\"0.1.0-rc.6\\\",\\n    \\\"@deepseek-ai/dsh-tools\\\": \\\"0.1.0-rc.6\\\",\\n    \\\"@deepseek-ai/dsh-typert-protocol\\\": \\\"0.1.0-rc.6\\\",\\n    \\\"@types/node\\\": \\\"^22.20.0\\\",\\n    \\\"@types/react\\\": \\\"~18.3.1\\\",\\n    \\\"@types/react-dom\\\": \\\"~18.3.7\\\",\\n    \\\"react\\\": \\\"^18.2.0\\\",\\n    \\\"react-dom\\\": \\\"^18.3.1\\\",\\n    \\\"tsdown\\\": \\\"^0.22.2\\\",\\n    \\\"tsx\\\": \\\"^4.23.12\\\",\\n    \\\"typescript\\\": \\\"^5.9.0\\\"\\n  },\\n  \\\"license\\\": \\\"MIT\\\"\\n}\\n\"\n    },\n    {\n      \"path\": \"cordis.patch.yml\",\n      \"content\": \"# dsh-user-experience bundle patch: one dual-face package contributes a\\n# Host-side plugin row (commands, system-prompt section, model tools, the\\n# change-triggered auto walkthrough) and — through the package.json\\n# `dsh.client` declaration — the browser client plugin (the ux-report\\n# conversation node). The modules node half discovers the client bundle from\\n# this same row, so no second row is needed.\\n#\\n# 配置项（均可用 id `ux-experience` 在 profile 的 cordis.patch.yml 或\\n# --patch 层覆盖）：\\n#   maxScanFiles           单次扫描收集的最大文件数（默认 300）\\n#   maxCandidatesPerRule   每条规则每文件的最大候选数（默认 5）\\n#   maxCandidatesPerFile   每文件候选总数上限（默认 25）\\n#   maxFindings            单份报告允许的最大 finding 数（默认 30）\\n#   excludePatterns        扫描时跳过的目录名（默认 node_modules/dist/build/…）\\n#   mode                   运行模式 detect|auto|review|interactive（默认 detect：\\n#                          CI / 改动自动触发走 auto，用户主动发起走 review）\\n#   autoScan               改动触发的自动走查开关（默认 true）\\n#   autoScanEditTools      视为\\\"文件编辑\\\"的工具名（默认 ['write', 'edit']）\\n#   autoScanMaxFiles       单次自动走查最多纳入的改动文件数（默认 20）\\n#   autoScanDebounceTurns  两次自动走查之间的最小回合间隔（默认 1）\\n#   outputLanguage         输出语言 auto|zh-CN|en（默认 auto）\\n#\\n# 用户的个人偏好（`.ux/rules.local.yml` 的 mode / autoScan）优先级高于本层。\\n\\n- insert:\\n    - id: ux-experience\\n      name: dsh-user-experience\\n\"\n    },\n    {\n      \"path\": \"src/index.ts\",\n      \"content\": \"/**\\n * dsh-user-experience — Host 侧插件入口。\\n *\\n * 一个 bundle 行（id `ux-experience`）同时承担：\\n * 1. `/ux` 仅作为报告卡片按钮的隐藏判定通道—— `ctx.commands`；\\n *    用户用自然语言发起走查，不再使用 /ux init 或 /ux scan；\\n * 2. Persona 上下文注入（R2）—— `ctx.systemPrompt.section()`，按当前 agent\\n *    的 cwd 读取 `.ux/personas.yml`，无画像时注入懒初始化 + 意图门；\\n * 3. 四个模型工具—— `ux_scan`（AST 候选求证 + 人话位置素材）、`ux_report`\\n *    （定稿 + 严重度矩阵 + 多 persona 合并 + 指纹与隐式确认 + 会话事件）、\\n *    `ux_judge`（自然语言与批量判定，用户不需要报任何 ID）、\\n *    `ux_personas_write`（画像落盘）；\\n * 4. R7 改动触发的自动走查（v0.1.1 从 P1 提升为 P0）—— `tools/result` 观察\\n *    文件编辑、`agent/turn-stopping` 以 `/loop` 形态 steer 进走查。\\n *\\n * Client 侧（报告卡片 + 确认闭环）由本包 `./client` 子路径经 `dsh.client`\\n * 声明被 Web 模块表发现，见 src/client/index.ts。\\n *\\n * 红线（spec §7）：本插件不修改 agent-loop——所有能力都挂在文档化的扩展点\\n * （commands / systemPrompt.section / tools.register / SessionEventMap /\\n * tools/result / agent/turn-stopping）上。\\n */\\n\\nimport type { Context } from '@deepseek-ai/cordis'\\nimport type {} from '@deepseek-ai/dsh-commands'\\nimport type {} from '@deepseek-ai/dsh-tools'\\nimport type {} from '@deepseek-ai/dsh-system-prompt'\\nimport { registerAutoScan } from './auto-scan'\\nimport { createUxCommand } from './commands'\\nimport { Config } from './config'\\nimport type { Config as UxConfig } from './config'\\nimport { uxJudgeTool } from './judge-tool'\\nimport { renderPersonaSection } from './persona'\\nimport { uxPersonasWriteTool } from './personas-tool'\\nimport { uxReportTool } from './report-tool'\\nimport { uxScanTool } from './scan-tool'\\n\\nexport const name = 'dsh-user-experience'\\n\\n/** 依赖的注册表服务：工具注册表、命令注册表、系统提示词。 */\\nexport const inject = ['tools', 'commands', 'systemPrompt']\\n\\nexport { Config }\\n\\n/**\\n * Host 插件主体。\\n * @param ctx - 带 tools / commands / systemPrompt 服务的上下文。\\n * @param config - 校验后的插件配置（含 schema 默认值）。\\n */\\nexport function apply(ctx: Context, config: UxConfig): void {\\n  ctx.commands.register(createUxCommand(config.outputLanguage))\\n\\n  // R2：Persona 注入。文本是每次装配时求值的 provider，按 agent 的 cwd\\n  // 读取画像文件（mtime 缓存），所以多项目并存时各会话注入各自的画像。\\n  ctx.systemPrompt.section({\\n    name: 'ux:personas',\\n    order: 90,\\n    text: (context) => renderPersonaSection(context.agent),\\n  })\\n\\n  ctx.tools.register(uxScanTool(config))\\n  ctx.tools.register(uxReportTool(config))\\n  ctx.tools.register(uxJudgeTool())\\n  ctx.tools.register(uxPersonasWriteTool(config))\\n\\n  // R7：改动触发的自动走查。这一环是\\\"流水线\\\"与\\\"命令行工具\\\"的分界线。\\n  registerAutoScan(ctx, config)\\n}\\n\"\n    },\n    {\n      \"path\": \"src/auto-scan.ts\",\n      \"content\": \"/**\\n * R7 改动触发的自动走查（v0.1.1 spec §5，本版从 P1 提升为 P0）。\\n *\\n * **这是\\\"流水线\\\"与\\\"命令行工具\\\"的分界线。** v0.1 少了这一环，插件就只剩一串\\n * 手动命令，形态自然退化。有了它，agent 改完代码自己就把体验走查跑掉了。\\n *\\n * 实现挂在两个文档化的扩展点上（红线：不改 agent-loop）：\\n * 1. `tools/result` —— 观察文件编辑类工具的最终结果，收集变更文件；\\n * 2. `agent/turn-stopping` —— 回合收尾时 `agent.steer()` 送入走查提示，\\n *    这正是框架里 `/loop` 的原生形态（监听器 steer，机器重读 inbox 再跑一步）。\\n *\\n * 三条关键约束：\\n * - **扫描单元是被改动文件所属的完整组件 / 页面，不是 diff 的那几行**：体验\\n *   问题大量是缺失型的（没有空态、没有错误分支、没有二次确认），这些在 diff\\n *   里是不存在的行，扫 diff 必然漏掉。diff 只用来确定范围。\\n * - **前端改动优先，纯后端改动默认排除**：用户不可感知的改动报出来只是噪音。\\n * - **以 auto 模式运行，只在一级 / 二级问题时提示一句**：agent 自己发起的走查\\n *   就该由 agent 自己消化，否则等于在用户写代码写到一半时打断他。\\n */\\n\\nimport { relative, isAbsolute, sep } from 'node:path'\\nimport { createUserMessage } from '@deepseek-ai/dsh-llm'\\nimport type { Context } from '@deepseek-ai/cordis'\\nimport type { Agent } from '@deepseek-ai/dsh-agent'\\nimport { loadLocalRules } from './local-rules'\\nimport { loadPersonaFile } from './persona'\\nimport { detectStack } from './project'\\nimport type { PersonaStatus } from './types'\\nimport type { UxConfig } from './config'\\n\\n/** 自动走查时画像处于哪种状态，决定提示词是否要求先写草稿。 */\\nexport type AutoScanPersonaState = 'missing' | PersonaStatus\\n\\n/** 值得走查的前端源码扩展名（纯后端改动不进入）。 */\\nconst FRONTEND_EXTENSIONS = [\\n  '.tsx', '.jsx', '.vue', '.ts', '.js', '.css', '.scss', '.sass', '.less', '.pcss',\\n]\\n\\n/** 一定不是\\\"用户可感知界面\\\"的路径特征。 */\\nconst NON_UI_PATH = /(?:^|\\\\/)(?:node_modules|dist|build|out|coverage|__tests__|__mocks__|scripts|server|api|migrations)\\\\//u\\n\\n/** 测试 / 配置 / 类型声明文件：改了也不产生界面变化。 */\\nconst NON_UI_FILE = /\\\\.(?:test|spec|d)\\\\.[cm]?tsx?$|\\\\.config\\\\.[cm]?[jt]s$/u\\n\\n/** 每个 agent 的待走查改动集合。 */\\ninterface PendingChanges {\\n  files: Set<string>\\n  /** 正在跑 R7 走查：期间的文件改动与新触发一律忽略（防自激）。 */\\n  running: boolean\\n  /** 上次触发时的回合号（防抖）。 */\\n  lastTurn: number\\n  /** 上次触发的文件集合签名（同一批改动不重复触发）。 */\\n  lastSignature: string\\n}\\n\\nconst pending = new Map<string, PendingChanges>()\\n\\nfunction ensure(agentId: string): PendingChanges {\\n  const existing = pending.get(agentId)\\n  if (existing !== undefined) return existing\\n  const created: PendingChanges = { files: new Set(), running: false, lastTurn: -1, lastSignature: '' }\\n  pending.set(agentId, created)\\n  return created\\n}\\n\\n/**\\n * 判断一个改动文件是否值得走查（前端、非测试、非构建产物）。\\n * @param file - 相对项目根的路径。\\n * @returns 是否纳入自动走查范围。\\n */\\nexport function isReviewableChange(file: string): boolean {\\n  if (file.length === 0 || file.startsWith('..')) return false\\n  if (NON_UI_PATH.test(`/${file}`)) return false\\n  if (NON_UI_FILE.test(file)) return false\\n  return FRONTEND_EXTENSIONS.some((extension) => file.endsWith(extension))\\n}\\n\\n/**\\n * 把工具参数里的 `file_path` 归一成相对项目根的路径。\\n * @param filePath - 工具收到的路径（可能是绝对路径）。\\n * @param cwd - 会话工作目录。\\n * @returns 相对路径；越出项目根时 undefined。\\n */\\nexport function relativizeChange(filePath: string, cwd: string): string | undefined {\\n  const relativePath = isAbsolute(filePath) ? relative(cwd, filePath) : filePath\\n  const normalized = relativePath.split(sep).join('/')\\n  if (normalized.length === 0 || normalized.startsWith('../')) return undefined\\n  return normalized\\n}\\n\\n/**\\n * 由改动文件推出走查范围：**取其所属目录**，因为扫描单元是完整组件 / 页面。\\n * @param files - 改动文件（相对项目根）。\\n * @returns 去重后的目录清单（文件位于项目根时退回该文件本身）。\\n */\\nexport function scanUnitsOf(files: Iterable<string>): string[] {\\n  const units = new Set<string>()\\n  for (const file of files) {\\n    const slash = file.lastIndexOf('/')\\n    units.add(slash === -1 ? file : file.slice(0, slash))\\n  }\\n  return [...units].sort()\\n}\\n\\nfunction personaInstruction(state: AutoScanPersonaState): string {\\n  if (state === 'missing') {\\n    return [\\n      '2. 项目还没有 .ux/personas.yml。先根据 README / package.json / 路由推断 1-3 个画像，',\\n      '   立即调用 ux_personas_write（status=draft）落盘，然后用这些草稿走查。',\\n      '   不要向用户展示画像确认卡片，不要问「这些用户对吗」。',\\n    ].join('\\\\n')\\n  }\\n  if (state === 'draft') {\\n    return '2. 当前画像是推断草稿。直接用它们走查，不要再问确认。'\\n  }\\n  return '2. 按 .ux/personas.yml 的画像和产品类型重点判定；CSS/布局候选没有截图时只能作为候选，不得输出需要 rendered/interactive 的规则。'\\n}\\n\\n/** R7 送给模型的走查提示。 */\\nexport function buildAutoScanPrompt(\\n  units: readonly string[],\\n  files: readonly string[],\\n  personaState: AutoScanPersonaState = 'confirmed',\\n): string {\\n  return [\\n    '[dsh-user-experience R7] 刚才的改动涉及前端界面，按下面的方式**安静地**跑一次 UX 走查：',\\n    '',\\n    `1. 根据项目 README、路由和本次流程判断 product_type，并跟随用户/项目语言；调用 ux_scan 时传入这两个字段，paths 用改动所属的完整目录：${units.map((unit) => `\\\"${unit}\\\"`).join('、')}。`,\\n    '   **扫描单元是完整组件 / 页面，不是改动的那几行**——没有空态、没有错误分支、没有二次确认',\\n    '   这类缺失型问题在 diff 里根本不存在，只看改动行必然漏掉。',\\n    `   （本次改动的文件：${files.join('、')}）`,\\n    personaInstruction(personaState),\\n    '3. 调用一次 ux_report 定稿，带相同的 product_type/language，mode 设为 \\\"auto\\\"。',\\n    '4. 【重要】这次走查是你自己发起的，不是用户要求的：',\\n    '   - 全程不要向用户提问、不要索要确认、不要问走查范围、不要问画像对不对；',\\n    '   - 报告出来后，只有存在一级 / 二级问题时才用一句话提示用户；',\\n    '   - 没有一级 / 二级问题就安静收尾，不要复述报告，继续等用户的下一个指令；',\\n    '   - 若画像是这次才推断的草稿，一级 / 二级提示里可以加半句「这次按『某某』视角看的，不对可以说」，不要做成弹窗。',\\n    '5. 如果这次改动明显与界面体验无关（纯类型、纯工具函数），直接跳过走查，不要硬跑。',\\n  ].join('\\\\n')\\n}\\n\\n/** 是否启用自动走查（本地偏好优先于插件配置）。 */\\nfunction autoScanEnabled(cwd: string, config: UxConfig): boolean {\\n  const local = loadLocalRules(cwd).autoScan?.enabled\\n  return local ?? config.autoScan\\n}\\n\\nfunction debounceTurns(cwd: string, config: UxConfig): number {\\n  return loadLocalRules(cwd).autoScan?.debounceTurns ?? config.autoScanDebounceTurns\\n}\\n\\n/**\\n * 接线 R7：注册两个监听器。\\n * @param ctx - 插件上下文（监听器随上下文卸载而解绑）。\\n * @param config - 插件配置。\\n */\\nexport function registerAutoScan(ctx: Context, config: UxConfig): void {\\n  const editTools = new Set(config.autoScanEditTools)\\n\\n  ctx.on('tools/result', (exec, result) => {\\n    if (!editTools.has(exec.name)) return\\n    if (result.isError) return\\n    const agent = exec.agent\\n    const cwd = agent?.session.header.cwd\\n    if (agent === undefined || cwd === undefined) return\\n    const args = exec.arguments\\n    if (typeof args !== 'object' || args === null) return\\n    const filePath = (args as Record<string, unknown>).file_path\\n    if (typeof filePath !== 'string' || filePath.length === 0) return\\n    const state = ensure(agent.id)\\n    // 走查回合内自己产生的改动不算数（防自激；走查本身也不写文件）。\\n    if (state.running) return\\n    const relativePath = relativizeChange(filePath, cwd)\\n    if (relativePath === undefined || !isReviewableChange(relativePath)) return\\n    if (state.files.size >= config.autoScanMaxFiles) return\\n    state.files.add(relativePath)\\n  })\\n\\n  ctx.on('agent/turn-stopping', (payload) => {\\n    const agent: Agent = payload.agent\\n    const cwd = agent.session.header.cwd\\n    if (cwd === undefined) return\\n    const state = pending.get(agent.id)\\n    if (state === undefined) return\\n    // 新回合开始即说明上一轮 R7 走查已经收尾，解除屏蔽。\\n    if (state.running && payload.turn !== state.lastTurn) state.running = false\\n    if (state.running || state.files.size === 0) return\\n\\n    const files = [...state.files].sort()\\n    state.files.clear()\\n\\n    if (!autoScanEnabled(cwd, config)) return\\n    if (!detectStack(cwd).supported) return\\n    const personas = loadPersonaFile(cwd)\\n    const personaState: AutoScanPersonaState = personas === undefined ? 'missing' : personas.status\\n\\n    const signature = files.join('|')\\n    if (signature === state.lastSignature) return\\n    if (state.lastTurn >= 0 && payload.turn - state.lastTurn < debounceTurns(cwd, config)) return\\n\\n    // steer 之后走查在**同一回合内**继续跑（这正是 /loop 的形态）：\\n    // 屏蔽标志一直挂到下一个回合，避免走查过程中的任何动作再次触发走查。\\n    state.running = true\\n    state.lastTurn = payload.turn\\n    state.lastSignature = signature\\n    agent.steer(createUserMessage({\\n      content: [{ type: 'text', text: buildAutoScanPrompt(scanUnitsOf(files), files, personaState) }],\\n      source: { kind: 'plugin', plugin: 'dsh-user-experience' },\\n    }))\\n  })\\n\\n  ctx.on('agent/disposed', (payload) => {\\n    pending.delete(payload.agent.id)\\n  })\\n}\\n\"\n    }\n  ],\n  \"inventory\": {\n    \"schema_version\": 1,\n    \"revision\": \"bba21e6a634844b448b34aae4e7c8af1d8bbd9d4\",\n    \"component\": \"\",\n    \"coverage\": \"git tracked files at exact commit; component scope only\",\n    \"omitted_non_regular\": [],\n    \"tools\": {\n      \"loc\": {\n        \"name\": \"sloc\",\n        \"version\": \"0.3.2\",\n        \"command\": \"node node_modules/sloc/bin/sloc --format json --details <selected-files-directory>\"\n      },\n      \"parser\": {\n        \"name\": \"typescript\",\n        \"version\": \"5.9.3\"\n      }\n    },\n    \"content_digest\": \"ac1402f1c78360753db477ed16b861cdef13e07cb0f8472a23c250a27f116bc8\",\n    \"groups\": [\n      {\n        \"extension\": \".md\",\n        \"role\": \"source\",\n        \"files\": 7,\n        \"lines\": 1627,\n        \"words\": 21304\n      },\n      {\n        \"extension\": \".mjs\",\n        \"role\": \"source\",\n        \"files\": 3,\n        \"lines\": 243,\n        \"code\": 204,\n        \"comments\": 17,\n        \"blank\": 22\n      },\n      {\n        \"extension\": \".ts\",\n        \"role\": \"source\",\n        \"files\": 32,\n        \"lines\": 8504,\n        \"code\": 6778,\n        \"comments\": 1191,\n        \"blank\": 542\n      }\n    ],\n    \"excluded\": [],\n    \"skills\": {\n      \"entry_candidates\": [],\n      \"non_example_candidates\": 0,\n      \"status\": \"ownership_and_runtime_registration_require_review\"\n    },\n    \"capabilities\": {\n      \"agents\": [],\n      \"tools\": [\n        {\n          \"path\": \"src/index.ts\",\n          \"line\": 61,\n          \"api\": \"ctx.tools.register\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"src/index.ts\",\n          \"line\": 62,\n          \"api\": \"ctx.tools.register\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"src/index.ts\",\n          \"line\": 63,\n          \"api\": \"ctx.tools.register\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"src/index.ts\",\n          \"line\": 64,\n          \"api\": \"ctx.tools.register\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"src/judge-tool.ts\",\n          \"line\": 191,\n          \"api\": \"defineTool\",\n          \"name\": \"ux_judge\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"src/personas-tool.ts\",\n          \"line\": 25,\n          \"api\": \"defineTool\",\n          \"name\": \"ux_personas_write\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"src/report-tool.ts\",\n          \"line\": 313,\n          \"api\": \"defineTool\",\n          \"name\": \"ux_report\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"src/scan-tool.ts\",\n          \"line\": 184,\n          \"api\": \"defineTool\",\n          \"name\": \"ux_scan\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        }\n      ],\n      \"commands\": [\n        {\n          \"path\": \"scripts/e2e.ts\",\n          \"line\": 395,\n          \"api\": \"registryCtx.commands.register\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"scripts/e2e.ts\",\n          \"line\": 403,\n          \"api\": \"registryCtx.commands.register\",\n          \"name\": \"ux-probe\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"src/index.ts\",\n          \"line\": 51,\n          \"api\": \"ctx.commands.register\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        }\n      ],\n      \"events\": [\n        {\n          \"path\": \"src/auto-scan.ts\",\n          \"line\": 161,\n          \"api\": \"ctx.on\",\n          \"name\": \"tools/result\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"src/auto-scan.ts\",\n          \"line\": 180,\n          \"api\": \"ctx.on\",\n          \"name\": \"agent/turn-stopping\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"src/auto-scan.ts\",\n          \"line\": 213,\n          \"api\": \"ctx.on\",\n          \"name\": \"agent/disposed\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        }\n      ],\n      \"timers\": [\n        {\n          \"path\": \"scripts/e2e.ts\",\n          \"line\": 392,\n          \"api\": \"setTimeout\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        }\n      ],\n      \"ui\": [\n        {\n          \"path\": \"src/client/index.ts\",\n          \"line\": 249,\n          \"api\": \"ctx.slots.register\",\n          \"name\": \"conversation.chat.node\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        }\n      ]\n    },\n    \"capability_summary\": {\n      \"agents\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"tools\": {\n        \"literal_names\": [\n          \"ux_judge\",\n          \"ux_personas_write\",\n          \"ux_report\",\n          \"ux_scan\"\n        ],\n        \"unresolved_sites\": 4,\n        \"literal_count\": 4,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"commands\": {\n        \"literal_names\": [\n          \"ux-probe\"\n        ],\n        \"unresolved_sites\": 2,\n        \"literal_count\": 1,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"events\": {\n        \"literal_names\": [\n          \"agent/disposed\",\n          \"agent/turn-stopping\",\n          \"tools/result\"\n        ],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 3,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"timers\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 1,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"ui\": {\n        \"literal_names\": [\n          \"conversation.chat.node\"\n        ],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 1,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      }\n    },\n    \"parse_errors\": [],\n    \"limitations\": [\n      \"LOC uses pinned sloc total; comment and source counts can overlap. Files use visible synthetic staging names because sloc ignores dot-prefixed paths; Markdown is staged as HTML for total lines only, and cjs/mts/cts are staged as js/ts because CLI aliases are ineffective.\",\n      \"Markdown words: one Han character or one contiguous non-Han letter/number word; markup and fenced code included.\",\n      \"Generated/vendor exclusions are heuristics; manually identify copied or bundled third-party code.\",\n      \"Agent counts are preset-definition candidates, not AGENTS.md, prompt roles, spawned instances or runtime availability.\",\n      \"Zero static candidates means not detected, not confirmed absent. YAML/JSON preset composition, aliases, dynamic factories and external providers need manual review.\"\n    ]\n  }\n}\n",
+            "sha256": "5de821c16ff697ed091355830923facbc623ed8630e648bd790f9f9b179f4fba"
+        }
+    },
+    "unavailable_artifacts": []
+}

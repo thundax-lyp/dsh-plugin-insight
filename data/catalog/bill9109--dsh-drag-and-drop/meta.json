@@ -1,0 +1,62 @@
+{
+    "repository": "bill9109/dsh-drag-and-drop",
+    "repository_id": 1324718909,
+    "captured_at": "2026-12-02T06:20:43.774Z",
+    "window_start": "2026-11-02T06:20:43.774Z",
+    "stars": 21,
+    "pushed_at": "2026-10-17T14:54:49Z",
+    "issues": {
+        "open": 2,
+        "closed": null,
+        "created_30d": null,
+        "closed_30d": null,
+        "updated_30d": null
+    },
+    "errors": [
+        {
+            "target": "closed",
+            "message": "GitHub request failed for search/issues?q=repo%3Abill9109%2Fdsh-drag-and-drop%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 337E:13846E:B9491D:C39697:6B0FBA2C and timestamp 2026-12-02 06:26:52 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "created_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Abill9109%2Fdsh-drag-and-drop%20is%3Aissue%20created%3A2026-11-02T06%3A20%3A43.774Z..2026-12-02T06%3A20%3A43.774Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 3414:1A172F:B53A38:BF8579:6B0FBA2D and timestamp 2026-12-02 06:26:54 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Abill9109%2Fdsh-drag-and-drop%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-02T06%3A20%3A43.774Z..2026-12-02T06%3A20%3A43.774Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 34A2:2AACE0:AE247B:B866B8:6B0FBA2F and timestamp 2026-12-02 06:26:55 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Abill9109%2Fdsh-drag-and-drop%20is%3Aissue%20updated%3A2026-11-02T06%3A20%3A43.774Z..2026-12-02T06%3A20%3A43.774Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 3560:81E36:B4608B:BEA1FA:6B0FBA30 and timestamp 2026-12-02 06:26:57 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-01T06:25:58.838Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "55eee059a45e28669256741535962728271301f1",
+        "blob_sha": "6fb2293b0e4c4551c522551ac4e4bb8a5851407f",
+        "errors_blob_sha": "1c468a529a786760980288ae9699c4672e11423a",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-drag-and-drop",
+        "captured_at": "2026-12-02T06:20:43.774Z",
+        "window_start": "2026-11-02",
+        "window_end": "2026-12-01",
+        "downloads_30d": 558,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-02:2026-12-01/dsh-drag-and-drop",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-08-26T09:31:41.155Z",
+            "captured_at": "2026-12-02T06:20:43.774Z",
+            "source_url": "https://registry.npmjs.org/dsh-drag-and-drop",
+            "error": null,
+            "latest_version": "0.1.6",
+            "latest_published_at": "2026-08-26T09:31:41.348Z",
+            "latest_error": null
+        }
+    }
+}
