@@ -1,4 +1,4 @@
-# DSH Plugin Insight [![已研究 1463](https://img.shields.io/static/v1?label=%E5%B7%B2%E7%A0%94%E7%A9%B6&message=1463&color=766494&style=flat&labelColor=555555&logoColor=white)](data/views/categories/INDEX.md)
+# DSH Plugin Insight [![已研究 1558](https://img.shields.io/static/v1?label=%E5%B7%B2%E7%A0%94%E7%A9%B6&message=1558&color=766494&style=flat&labelColor=555555&logoColor=white)](data/views/categories/INDEX.md)
 
 按 DSH 使用场景查找插件与相关工具，了解用途、使用条件和核查结果。
 
@@ -10,37 +10,37 @@
 
 > 展示最近 15 天有仓库推送或已核实 npm 发版的推荐，详情列出试用或安装条件。
 
-- **[dsh-cost-meter](data/plugins/han-1413141--dsh-cost-meter/INSIGHT.md)** ｜ 在 DeepSeek Harness 查看会话与每日模型费用、历史用量和峰谷计价，并可查询订阅额度或供应商余额。
+- **[WeKnora DSH](data/plugins/tencent--weknora--packages-dsh-weknora/INSIGHT.md)** ｜ 为 DeepSeek Harness 提供 WeKnora 知识库检索、文档补读和问答工具。
 
-    **推荐理由**：需要把 DSH 任务费用归到具体会话的开发者，可以先固定一个模型与价表试少量调用。相较只查供应商汇总，这里能查看任务侧的用量、渠道和本地估价。若出现缺量、重启后数据不一致或结算不符，暂停用它做金额决策并回查供应商账单。
+    **推荐理由**：已有 WeKnora 和专用最小权限凭据的团队可用它在 DSH 核对一份合成制度。比打开网页复制片段多了同一会话内的查找、补读和分页状态。若返回内容无法定位原文或超出预期库范围，便停用工具并退回门户核查。
 
-    **试用条件**：[Q05](data/plugins/han-1413141--dsh-cost-meter/INSIGHT.md#research-q05) 先固定价表和渠道，用少量任务核对本地与支付端。[Q03](data/plugins/han-1413141--dsh-cost-meter/INSIGHT.md#research-q03) 任何旧账修复先看预览并备份；额外授权与代理在需求已确认后另行核对。
+    **试用条件**：先按 [Q05](data/plugins/tencent--weknora--packages-dsh-weknora/INSIGHT.md#research-q05) 做一次原文查证。仍无法给出段落落点时，应退出自动检索并使用现有资料门户。
 
-    [查看完整分析](data/plugins/han-1413141--dsh-cost-meter/INSIGHT.md)
+    [查看完整分析](data/plugins/tencent--weknora--packages-dsh-weknora/INSIGHT.md)
 
-- **[dsh-context](data/plugins/bowenliang123--dsh-context/INSIGHT.md)** ｜ 用于 DeepSeek Harness 的上下文洞察插件，提供跨会话总览、会话组成和时间线、Agent 编队视图以及 /context 命令。
+- **[Hindsight Coding Agents](data/plugins/vectorize-io--hindsight--hindsight-integrations-coding-agents/INSIGHT.md)** ｜ 把 Hindsight 项目记忆接入 DeepSeek Harness，按工作区召回工程决策，并可自动写回会话。
 
-    **推荐理由**：经常排查长工具返回的 DSH 开发者可以用非敏感会话定位一次上下文突增。比逐条翻日志多了组成、近期请求和源事件之间的跳转路径。若图表与源事件无法对齐或权限边界不清，回到原始日志并停用插件。
+    **推荐理由**：已获授权的项目维护者可在隔离工作区试用 Hindsight 帮助 DSH 的交接。与手动检索项目记录相比，它可以在有新用户问题时按工作区提供旧决定线索。若有效 bank、回忆出处或停用后写入状态无法核对，转回 Git 和人工交接。
 
-    **试用条件**：[Q05](data/plugins/bowenliang123--dsh-context/INSIGHT.md#research-q05) 用个人非敏感日志试查一次已知上下文突增，先保持提示词留空。把图表定位与原日志对齐；出现错位、缺失或权限无法说明时回到原日志。
+    **试用条件**：用一个隔离工作区和公开样例对照查出处，确认工作区与存储服务预期一致后再评估持续使用。发现旧写回范围不清时先暂停并采用原有交接资料。[Q05](data/plugins/vectorize-io--hindsight--hindsight-integrations-coding-agents/INSIGHT.md#research-q05)
 
-    [查看完整分析](data/plugins/bowenliang123--dsh-context/INSIGHT.md)
+    [查看完整分析](data/plugins/vectorize-io--hindsight--hindsight-integrations-coding-agents/INSIGHT.md)
 
-- **[DSH Skills Manager](data/plugins/michengai--dsh-skills-manager/INSIGHT.md)** ｜ 在 DeepSeek Harness 设置中查看并管理本机 Agent 技能、配置来源与作用范围，预览仓库技能的安装、更新和回退。
+- **[OpenViking DSH Memory](data/plugins/volcengine--openviking--examples-dsh-memory-plugin/INSIGHT.md)** ｜ 在 DeepSeek Harness 会话中接入 OpenViking 召回、消息捕获、Skill 和 MCP。
 
-    **推荐理由**：要维护多个项目技能的 DSH 开发者可以在一个临时预设更新一份已审阅的技能。相比手工复制，插件会保留来源、差异预览与回退线索，同时可在目标 Agent 查候选。若来源与磁盘或 Agent 读取不一致，就停下批量变更，回到备份和手工管理。
+    **推荐理由**：在独立服务用公开项目例子进行交接的 DSH 维护者，可试用自动召回加按需历史查询。与人工重找笔记相比，它能在恢复和压缩后的会话中提供项目线索。若身份、模型出口或已排队记录无法核对，就暂停并留用项目笔记和手工检索。
 
-    **试用条件**：[Q04](data/plugins/michengai--dsh-skills-manager/INSIGHT.md#research-q04) 先更新临时预设的一份已审阅技能，核对内容和 Agent 可见状态。[Q03](data/plugins/michengai--dsh-skills-manager/INSIGHT.md#research-q03) 出现冲突时保留备份，停止批量写入。
+    **试用条件**：先验证测试服务的唯一标记和实际 provider。复核退出时的历史记录，不在真实项目上首次试验。若读不到出处或难以解释数据去向，回到手工项目笔记。[Q05](data/plugins/volcengine--openviking--examples-dsh-memory-plugin/INSIGHT.md#research-q05)
 
-    [查看完整分析](data/plugins/michengai--dsh-skills-manager/INSIGHT.md)
+    [查看完整分析](data/plugins/volcengine--openviking--examples-dsh-memory-plugin/INSIGHT.md)
 
 ## [最近发布](data/views/columns/LATEST.md)
 
 > 查看最近发布的版本，了解用途和使用条件。
 
-- [dsh-remote](data/plugins/flymysql--dsh-remote/INSIGHT.md) · 在 DeepSeek Harness 中管理 SSH 远程工作区、浏览编辑文件和查看 Git 差异，让 Agent 在绑定的远端目录执行开发任务。 · [![最新发布 2026-11-30](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-30&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-remote)
-- [dsh-novel-writer](data/plugins/siweina--dsh-novel-writer/INSIGHT.md) · 在 DeepSeek Harness 中整理小说设定与章节资料、追加草稿，并用风格量化和跨章检查辅助改稿。 · [![最新发布 2026-11-29](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-29&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-novel-writer)
-- [billion-context](data/plugins/ranxianglei--billion-context/INSIGHT.md) · 为长会话提供分块上下文压缩与按需回读，并在 DSH 中接入压缩代理、工具和状态界面。 · [![最新发布 2026-11-29](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-29&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/billion-context)
+- [DSH B站子代理与通知](data/plugins/yuuyuko-uu--dsh-bili-subagent/INSIGHT.md) · 在 DSH 伙伴会话汇报公开内容和平台通知。 · [![最新发布 2026-12-01](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-01&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-bili-subagent)
+- [DSH World](data/plugins/chenkezhen480--dsh-world/INSIGHT.md) · 为 DSH 陪伴角色提供跨会话记忆、人物设定、定时活动和世界管理面板。 · [![最新发布 2026-12-01](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-01&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-world)
+- [DSH QQBot](data/plugins/zaofan-make--dsh-qqbot/INSIGHT.md) · 将 QQ 机器人消息和交付物接入 DeepSeek Harness 会话，支持模型与会话控制。 · [![最新发布 2026-12-01](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-01&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@zaofan/dsh-qqbot)
 
 ## [下载热门](data/views/columns/HOT.md)
 
@@ -54,13 +54,13 @@
 
 | 分类 | 用途 | 数量 |
 | --- | --- | ---: |
-| [个人效率](data/views/categories/PERSONAL-PRODUCTIVITY.md) | 输入、会话、快捷操作与个人工作体验 | 429 |
+| [个人效率](data/views/categories/PERSONAL-PRODUCTIVITY.md) | 输入、会话、快捷操作与个人工作体验 | 471 |
 | [办公与运营](data/views/categories/OFFICE-OPERATIONS.md) | 工作记录、日程、团队用量与日常运营 | 61 |
-| [研究与知识](data/views/categories/RESEARCH-KNOWLEDGE.md) | 信息检索、网页读取、笔记与长期知识 | 180 |
-| [软件交付](data/views/categories/SOFTWARE-DELIVERY.md) | 代码开发、任务编排、调试与交付流程 | 471 |
-| [内容生产](data/views/categories/CONTENT-CREATION.md) | 写作、语音、图片与视频内容生产 | 87 |
+| [研究与知识](data/views/categories/RESEARCH-KNOWLEDGE.md) | 信息检索、网页读取、笔记与长期知识 | 178 |
+| [软件交付](data/views/categories/SOFTWARE-DELIVERY.md) | 代码开发、任务编排、调试与交付流程 | 505 |
+| [内容生产](data/views/categories/CONTENT-CREATION.md) | 写作、语音、图片与视频内容生产 | 93 |
 | [客户服务](data/views/categories/CUSTOMER-SERVICE.md) | 客户沟通、服务响应与支持流程 | 1 |
-| [基础设施](data/views/categories/INFRASTRUCTURE.md) | 模型接入、认证、运行环境与系统支撑 | 229 |
+| [基础设施](data/views/categories/INFRASTRUCTURE.md) | 模型接入、认证、运行环境与系统支撑 | 244 |
 | [其他](data/views/categories/OTHER.md) | 其他尚未归入上述场景的插件 | 5 |
 
 [浏览全部分类](data/views/categories/INDEX.md)
@@ -76,4 +76,4 @@
 
 ## 更新时间
 
-2026-12-01
+2026-12-02
