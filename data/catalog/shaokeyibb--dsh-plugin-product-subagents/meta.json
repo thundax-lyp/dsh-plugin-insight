@@ -1,0 +1,50 @@
+{
+    "repository": "shaokeyibb/dsh-plugin-product-subagents",
+    "repository_id": 1333417632,
+    "captured_at": "2026-12-02T04:21:16.756Z",
+    "window_start": "2026-11-02T04:21:16.756Z",
+    "stars": 22,
+    "pushed_at": "2026-11-28T14:18:36Z",
+    "issues": {
+        "open": null,
+        "closed": 5,
+        "created_30d": 2,
+        "closed_30d": 2,
+        "updated_30d": 2
+    },
+    "errors": [
+        {
+            "target": "open",
+            "message": "GitHub request failed for search/issues?q=repo%3Ashaokeyibb%2Fdsh-plugin-product-subagents%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 820C:122855:967928:9EFEE9:6B0F9EB5 and timestamp 2026-12-02 04:29:41 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-01T06:25:58.838Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "55eee059a45e28669256741535962728271301f1",
+        "blob_sha": "6fb2293b0e4c4551c522551ac4e4bb8a5851407f",
+        "errors_blob_sha": "1c468a529a786760980288ae9699c4672e11423a",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-plugin-product-subagents",
+        "captured_at": "2026-12-02T04:21:16.756Z",
+        "window_start": "2026-11-02",
+        "window_end": "2026-12-01",
+        "downloads_30d": 931,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-02:2026-12-01/dsh-plugin-product-subagents",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-08-13T18:31:21.883Z",
+            "captured_at": "2026-12-02T04:21:16.756Z",
+            "source_url": "https://registry.npmjs.org/dsh-plugin-product-subagents",
+            "error": null,
+            "latest_version": "0.4.2",
+            "latest_published_at": "2026-11-28T14:12:14.893Z",
+            "latest_error": null
+        }
+    }
+}

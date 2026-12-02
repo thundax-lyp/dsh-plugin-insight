@@ -1,0 +1,66 @@
+{
+    "repository": "MrmoLabs/dsh-mermaid",
+    "repository_id": 1343511865,
+    "captured_at": "2026-12-02T04:21:16.756Z",
+    "window_start": "2026-11-02T04:21:16.756Z",
+    "stars": 23,
+    "pushed_at": "2026-11-21T15:15:19Z",
+    "issues": {
+        "open": null,
+        "closed": null,
+        "created_30d": null,
+        "closed_30d": null,
+        "updated_30d": null
+    },
+    "errors": [
+        {
+            "target": "open",
+            "message": "GitHub request failed for search/issues?q=repo%3AMrmoLabs%2Fdsh-mermaid%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 77DC:2B6E86:97F3C9:A0774C:6B0F9E9C and timestamp 2026-12-02 04:29:17 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed",
+            "message": "GitHub request failed for search/issues?q=repo%3AMrmoLabs%2Fdsh-mermaid%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 789C:131A6C:92CFD2:9B6300:6B0F9E9E and timestamp 2026-12-02 04:29:18 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "created_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3AMrmoLabs%2Fdsh-mermaid%20is%3Aissue%20created%3A2026-11-02T04%3A21%3A16.756Z..2026-12-02T04%3A21%3A16.756Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 7924:29BF92:9359CF:9BE1F7:6B0F9E9F and timestamp 2026-12-02 04:29:19 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3AMrmoLabs%2Fdsh-mermaid%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-02T04%3A21%3A16.756Z..2026-12-02T04%3A21%3A16.756Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 79BC:142993:995E88:A1E53B:6B0F9EA0 and timestamp 2026-12-02 04:29:21 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3AMrmoLabs%2Fdsh-mermaid%20is%3Aissue%20updated%3A2026-11-02T04%3A21%3A16.756Z..2026-12-02T04%3A21%3A16.756Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 7A22:19B06D:983B57:A0D2CE:6B0F9EA2 and timestamp 2026-12-02 04:29:22 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-02T03:38:21.551Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "55eee059a45e28669256741535962728271301f1",
+        "blob_sha": "6fb2293b0e4c4551c522551ac4e4bb8a5851407f",
+        "errors_blob_sha": "1c468a529a786760980288ae9699c4672e11423a",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-mermaid",
+        "captured_at": "2026-11-28T17:36:20.592Z",
+        "window_start": "2026-10-29",
+        "window_end": "2026-11-27",
+        "downloads_30d": 10240,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-29:2026-11-27/dsh-mermaid",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-08-23T08:12:00.251Z",
+            "captured_at": "2026-11-28T17:36:20.592Z",
+            "source_url": "https://registry.npmjs.org/dsh-mermaid",
+            "error": null,
+            "latest_version": "0.5.2",
+            "latest_published_at": "2026-11-21T15:21:06.504Z",
+            "latest_error": null
+        }
+    }
+}

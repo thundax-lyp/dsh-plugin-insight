@@ -1,18 +1,18 @@
-# dsh-novel-forge 小说锻炉
+# DSH Novel Forge
 
 [返回分类](../../views/categories/CONTENT-CREATION.md) · [返回首页](../../../README.md)
 
-源码版本：[ba559f3](https://github.com/huangziyuan-general/dsh-novel-forge/tree/ba559f358fa452df8ffe57dc8a6d42f3bb2045a1)
+源码版本：[d8e75bb](https://github.com/huangziyuan-general/dsh-novel-forge/tree/d8e75bbedd9f64f97dab0c72d43f4b84d75cb4ce)
 
 <!-- BEGIN META -->
-[![GitHub ★ 43](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=43&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/huangziyuan-general/dsh-novel-forge) [![npm 30d 9,896](https://img.shields.io/static/v1?label=npm+30d&message=9%2C896&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-novel-forge) [![最新发布 2026-11-06](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-06&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-novel-forge)
+[![GitHub ★ 54](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=54&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/huangziyuan-general/dsh-novel-forge) [![npm 30d 12,193](https://img.shields.io/static/v1?label=npm+30d&message=12%2C193&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-novel-forge) [![最新发布 2026-11-27](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-27&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-novel-forge)
 <!-- END META -->
 
-> **功能**：为 DeepSeek Harness 提供中文长篇写作的细纲、设定账本、章节检查与版本管理。
+> **功能**：给 DSH 连载写作提供章节约束、版本和人工逐段合并。
 
-> **亮点**：[Q01](#research-q01) 把细纲、账本和文本规则放在新版本前判定，拒绝原因可以独立核对。
+> **亮点**：[Q01](#research-q01) 可回读的写章约束和逐段冲突比较。
 
-> **主要限制**：[Q02](#research-q02) 人工与模型入口规则不同，[Q03](#research-q03) 正文和进度分开落盘，不能用一项成功确认全章。
+> **主要限制**：[Q02](#research-q02) 正文、索引和持久检查点能否一致恢复？
 
 **本文目录**
 
@@ -26,11 +26,9 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 什么约束进入写章代码，较提示词增加什么？](#detail-section-11)
-  - [Q02 · 面板保存和修订提案分别允许什么？](#detail-section-12)
-  - [Q03 · 已写版本和批量检查点如何失败？](#detail-section-13)
-  - [Q04 · 应如何接入并验收一章？](#detail-section-14)
-  - [Q05 · 怎样检验故障后按落盘事实恢复的假设？](#detail-section-15)
+  - [Q01 · 新版给长篇修订者什么分歧处理能力？](#detail-section-11)
+  - [Q02 · 写盘、索引与批次检查点是什么关系？](#detail-section-12)
+  - [Q03 · 何时观察，若结果未知怎样恢复？](#detail-section-13)
 
 <a id="detail-section-1"></a>
 
@@ -40,9 +38,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：连载作者可用一章样稿验证细纲、角色状态、章节冲突和版本回读。
+> **用途**：[Q01](#research-q01) 用多版稿件改写一章并复核一致性。
 
-原流程以提示词、设定表和人工审稿组织长篇。插件将部分约束设为可拒绝条件，仍需人核对叙事与事实。
+手工稿件、版本与设定表。
 
 <a id="detail-section-3"></a>
 
@@ -52,62 +50,58 @@
 
 | 能力 | 主要用途 | 使用条件与边界 |
 | --- | --- | --- |
-| 章级门禁 | 限制明显的设定和内容偏离 | 人工与模型策略不同 |
-| 提案 | 登记待用户处理的修订 | 应用走单独路由 |
-| 批量写作 | 逐章尝试并记录进度 | 正文与检查点分别保存 |
+| 写章 | 建立章节记录 | 需人工编辑核对 |
+| 合并 | 选择分段并确认 | 不同步时回原稿 |
 
 #### 启动与依赖
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
 | --- | --- | --- | --- |
-| 兼容 DSH、Node 和文件服务 | 接入必需 | 工具和版本写入 | 保留现有写作文件 |
-| 项目细纲与角色状态 | 模型写章需要 | 形成可核对门禁 | 先修订设定 |
-| 模型和备份 | 分别按生成及试用需要 | 起草与退出 | 只做人工审核 |
+| DSH 文件、工具和模型 | 是 | 写章及保存 | 使用人工流程 |
+| 独立样稿 | 是 | 隔离对照 | 保持原稿 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
 | --- | --- | --- |
-| 准备 | 作者复制单章和设定 | 原项目保留 |
-| 验证 | 对照正确稿和有冲突稿 | 解释拒绝并能读回版本 |
-| 退出 | 发现不一致时停续跑 | 回原稿和账本 |
+| 试用 | 人工比一章的三路分歧 | 合并不误改其他稿 |
+| 退出 | 检查落盘并恢复已知版本 | 回原设定表 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
 | --- | --- | --- | --- |
-| 首次 | 模型及备份未知 | 创建细纲和事实 | 宿主未验 |
-| 持续 | 模型、磁盘未知 | 审查新稿与设定 | 净成本未测 |
-| 失败恢复 | 重复生成和存储未知 | 核对账本、正文和检查点 | 中断窗口未验 |
+| 试用 | 模型与历史资源 | 复核章节 | 费用未知 |
+| 恢复 | 多文件与检查点 | 对照正文及索引 | 无运行数据 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
 | --- | --- | --- |
-| 章节判定 | 共享门禁及部分放行留痕 | 真实作品误判 |
-| 版本与恢复 | create 和独立进度 | 半完成后的自动恢复 |
+| 合并 | 逐段比较和版本约束 | 编辑效率 |
+| 恢复 | 落盘点可追 | 故障可靠性 |
 
-> **思考**：[Q02](#research-q02) 人工与模型入口规则不同，[Q03](#research-q03) 正文和进度分开落盘，不能用一项成功确认全章。
+> **思考**：[Q02](#research-q02) 正文、索引和持久检查点能否一致恢复？
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q01](#research-q01) 把细纲、账本和文本规则放在新版本前判定，拒绝原因可以独立核对。
+> **亮点**：[Q01](#research-q01) 可回读的写章约束和逐段冲突比较。
 
-同一判定函数承载两种流程策略；版本化写入、账本和检查点仍需跨状态读回。
+共享提交、面板和批处理分别核查。
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-[Q02](#research-q02) 人工与模型入口规则不同，[Q03](#research-q03) 正文和进度分开落盘，不能用一项成功确认全章。
+[Q02](#research-q02) 正文、索引和持久检查点能否一致恢复？
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-[Q04](#research-q04) 从隔离项目的一章对照开始，能解释拒绝与版本结果后再考虑扩大。
+[Q03](#research-q03) 观察一章已知冲突样稿。
 
 <a id="detail-section-7"></a>
 
@@ -115,18 +109,18 @@
 
 **核查状态**：已检查源码。
 
-固定源码已核查写章、面板、提案与批量检查点。未运行作品、宿主或恢复实验。
+固定源码核查，编辑质量及故障恢复未验。
 
-- 已检查：作者 README、包清单、源码路径 lib/tools/writing-tools.js、lib/chapter-commit.js、lib/server-routes/chapters.js、lib/tools/propose-tools.js、lib/server-routes/proposals.js、lib/batch-draft.js、package.json 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 lib/batch-draft.js、lib/chapter-commit.js、lib/index.js、lib/server-routes/proposals.js、package.json、src/client/controllers/proposals.js、src/client/index.js、lib/proposals.js 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：核查代表性章级门禁、面板、提案和批次提交，不涵盖全部写作规则、宿主鉴权与真实作品。
-- 下一步：单章对照有无事实冲突，批量用隔离项目在各写入点中断并核对重复版本。
+- 边界：固定 DSH 根插件。
+- 下一步：仅固定源码静读。
 
 **分析版本**
 
 - **仓库**：[huangziyuan-general/dsh-novel-forge](https://github.com/huangziyuan-general/dsh-novel-forge)
-- **版本号**：1.6.1（[固定提交 ba559f3](https://github.com/huangziyuan-general/dsh-novel-forge/tree/ba559f358fa452df8ffe57dc8a6d42f3bb2045a1)）
-- **版本日期**：2026-11-06（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：1.11.1（[固定提交 d8e75bb](https://github.com/huangziyuan-general/dsh-novel-forge/tree/d8e75bbedd9f64f97dab0c72d43f4b84d75cb4ce)）
+- **版本日期**：2026-11-27（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -134,9 +128,9 @@
 
 <a id="innovation"></a>
 
-[Q05](#research-q05) 为每次写章记录可回查提交状态，可能减少部分完成后盲目续跑。
+[Q03](#research-q03) 三路预览可降低拿错底稿的返工。
 
-单章对照有无事实冲突，批量用隔离项目在各写入点中断并核对重复版本。
+仅固定源码静读。
 
 <a id="detail-section-9"></a>
 
@@ -149,307 +143,285 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 6 | 2473 | — | — | 60095 |
-| .cjs | source | 2 | 110 | 87 | 5 | — |
-| .js | source | 115 | 32780 | 23691 | 7780 | — |
-| .mjs | source | 11 | 2017 | 1623 | 282 | — |
-| .mjs | test | 54 | 19809 | 15794 | 2283 | — |
+| .md | source | 13 | 3174 | — | — | 79755 |
+| .cjs | source | 1 | 112 | 85 | 10 | — |
+| .js | source | 155 | 43490 | 32080 | 9698 | — |
+| .mjs | source | 12 | 2487 | 1989 | 368 | — |
+| .mjs | test | 87 | 26516 | 21354 | 2901 | — |
 
 </details>
 
 **活跃度**
 
-Issue 活跃度数据暂未获取（查询日期：2026-11-11），可前往 [GitHub Issues](https://github.com/huangziyuan-general/dsh-novel-forge/issues) 查看。
+[![Issue 未关闭 0](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=0&color=737b86&logo=github)](https://github.com/huangziyuan-general/dsh-novel-forge/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 3](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=3&color=737b86&logo=github)](https://github.com/huangziyuan-general/dsh-novel-forge/issues?q=is%3Aissue+created%3A2026-11-02T04%3A21%3A16.756Z..2026-12-02T04%3A21%3A16.756Z) [![近30天关闭 3](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=3&color=737b86&logo=github)](https://github.com/huangziyuan-general/dsh-novel-forge/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-02T04%3A21%3A16.756Z..2026-12-02T04%3A21%3A16.756Z)
+
+
+
+统计日期：2026-12-02。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：写长篇连载的人能否用小说锻炉在提交前发现可核对的设定冲突，并在人工改稿和批量恢复时保住版本？
+**插件研究总目标**：正式旧 ba559f358fa452df8ffe57dc8a6d42f3bb2045a1 对照固定 d8e75bbedd9f64f97dab0c72d43f4b84d75cb4ce。映射旧 Q01–Q05 的写章、用户提案、持久及恢复。
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 什么约束进入写章代码，较提示词增加什么？
+### Q01 · 新版给长篇修订者什么分歧处理能力？
 
-**研究主题**：场景与需求、功能与机制、贡献与相对优势
+**研究主题**：场景与需求、贡献与相对优势、功能与机制
 
 #### 完整回答
 
-写多章连载的作者可选一个已定角色状态和本章目标来验证。原流程用设定表、提示词和人工读稿；插件写章工具调用共享提交函数，先跑细纲阶段、文本机审和账本，成功才建立新版本。账本同章冲突直接抛拒绝；部分内容门禁可 force 放行并登记审计和质量债，连续拒绝的写作熔断另判。可以用已知矛盾的试稿比较普通保存和可说明的放行。贡献在于将可表达的约束纳入提交时判定，并保留失败理由；角色动机、节奏与读者效果仍要编辑判断。
+模型写章、账本与面板提案仍分层。新版面板增原稿、提案和当前稿三路逐段比较，操作者可选择再提交；相比手工复制分段，提交带当前版本和哈希，利于检查底稿变化。作者仍要独立判断故事质量，面板 actor 约定不证明宿主用户认证。
 
 #### 证据与依据
 
-**依据 1 · 作者声明**：[README.md:7-25](https://github.com/huangziyuan-general/dsh-novel-forge/blob/ba559f358fa452df8ffe57dc8a6d42f3bb2045a1/README.md#L7-L25)
+**依据 1 · 源码核查**：[lib/index.js:370-384](https://github.com/huangziyuan-general/dsh-novel-forge/blob/d8e75bbedd9f64f97dab0c72d43f4b84d75cb4ce/lib/index.js#L370-L384)
 
-作者界定中文长篇、代码门禁与人工分工。
+实际注册写章、提案工具
 
 <details>
-<summary>查看原文（19行）</summary>
+<summary>查看原文（15行）</summary>
 
 ```text
-DeepSeek Harness（DSH）的中文长篇写作插件。它不是「提示词合集」，而是把**一致性、门禁、审计**做进工具层与数据层：模型负责动笔，插件负责把写坏、写歪、写穿的地方拦在落盘之前。
-
-**适合谁：** 多角色 / 多卷 / 连载几十上百章、会被「设定崩了」「前文失忆」「悬念泄底」「AI 味太重」卡住的长篇作者。
-
-**一句话卖点：** 关键约束全部代码化——同章改值=冲突拒绝、隐藏人物不进上下文、细纲漏写场景=拒稿、旧版永不覆盖、长篇检索零依赖本地跑。
-
-[快速开始](#快速开始约-5-分钟) ｜ [界面一览](#界面一览) ｜ [功能硬约束表](#ai-写作通病与硬约束) ｜ [23 个工具](#23-个工具)
-
-## 为什么不是又一个「提示词合集」
-
-多数写作插件的约束写在系统提示里——模型心情好就守，赶进度就绕。本插件的设计主线只有一条：
-
-> **代码强制 > 提示词自觉。** 凡是「靠模型自觉」的约束都会失效；一致性、门禁、审计必须是工具层/数据层的硬约束。
-
-三条可在仓库里对着源码核的事实：
-
-1. **三条入口共用一份判定链**：面板「💾 保存」、`novel_write_chapter`、REST 写入走同一套门禁代码（机审/账本冲突/内容门禁/细纲契约）——没有旁路；唯一的放行开关显式记审计。
-2. **模型无法自批提案**：修订提案模型只能登记、不能应用——「应用」是面板里用户的主权动作（模型侧没有 apply 工具）；细纲批准记录批准通道，看板统计「工具自批占比」（真机实证某连载本曾 168/168 全自批，正是大纲漂移的第一缺口）。
-3. **审计零 token**：机审、去 AI 味扫描、平台审稿、一致性校验、账本时点推演全部是纯本地计算——逐章审计成本为 0，数字不经过模型之手。
+    ctx.tools.register(defineProjectTool(ctx, config, { engine }));
+    ctx.tools.register(defineOutlineTool(ctx, config));
+    ctx.tools.register(defineCharacterTool(ctx, config));
+    ctx.tools.register(defineWorldbookTool(ctx, config));
+    ctx.tools.register(defineSceneTool(ctx, config));
+    ctx.tools.register(defineBriefingTool(ctx, config));
+    ctx.tools.register(defineWriteChapterTool(ctx, config, { engine }));
+    ctx.tools.register(defineLedgerTool(ctx, config));
+    ctx.tools.register(defineRelationTool(ctx, config));
+    ctx.tools.register(defineArcTool(ctx, config));
+    ctx.tools.register(defineQualityTool(ctx, config));
+    ctx.tools.register(defineNoaiScanTool(ctx, config));
+    ctx.tools.register(defineAuditTool(ctx, config));
+    ctx.tools.register(defineStyleTool(ctx, config));
+    ctx.tools.register(defineProposeTool(ctx, config));
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[lib/tools/writing-tools.js:265-272](https://github.com/huangziyuan-general/dsh-novel-forge/blob/ba559f358fa452df8ffe57dc8a6d42f3bb2045a1/lib/tools/writing-tools.js#L265-L272)
+**依据 2 · 源码核查**：[src/client/index.js:59-69](https://github.com/huangziyuan-general/dsh-novel-forge/blob/d8e75bbedd9f64f97dab0c72d43f4b84d75cb4ce/src/client/index.js#L59-L69)
 
-写章工具交给 commitChapter。
-
-```text
-            const committed = await commitChapter({
-                config: cfg, io, p, book, novel, n,
-                title: args.title, content: args.content, summary: args.summary,
-                castNames: args.cast !== undefined ? parseList(args.cast) : [],
-                updates: parseFactLines(args.facts_updates),
-                evidences: parseFactEvidence(args.facts_evidence),
-                cognitions: parseCognitionLines(args.cognition_updates),
-                force: args.force === true,
-```
-
-**依据 3 · 源码核查**：[lib/chapter-commit.js:170-199](https://github.com/huangziyuan-general/dsh-novel-forge/blob/ba559f358fa452df8ffe57dc8a6d42f3bb2045a1/lib/chapter-commit.js#L170-L199)
-
-阶段门禁及熔断参数。
+工作台注册
 
 <details>
-<summary>查看原文（30行）</summary>
+<summary>查看原文（11行）</summary>
 
 ```text
-    // ① 阶段门禁（代码强制）
-    const gate = stageGate
-        ? gateChapterWrite(novel, n, { force })
-        : { ok: true, forced: force === true, reason: '人工保存：跳过流程门禁（细纲批准），内容级门禁照跑', rules: [] };
-    if (!gate.ok) throw new GateRejectionError(gate.reason);
-
-    // ② 细纲存在性（批准了但文件被删也算异常；人工保存没有细纲这一说）
-    const outline = await io.readText(p.chapterOutline(n));
-    if (outline === null && !gate.forced && stageGate) {
-        throw new GateRejectionError(`第${n}章细纲文件缺失（novel.json 标记已批准但文件不在）——请重新 save_chapter`);
-    }
-
-    // ①.5 熔断（E2）：同一章连续被驳回 ≥3 次，说明问题多半不在文字而在设定——
-    // 此时拒绝再写，逼回去改细纲/场景契约，而不是硬压着改文字。
-    // 熔断独立于 force：force 只 override 内容判定（细纲门禁/内容门禁/细纲禁项），
-    // 不放开熔断——否则「连续驳回→硬压改写」的死循环会在 force 下一模一样重演
-    // （真机完结本实证：force:true 反复绕过熔断，同一章被机审循环驳回多次）。
-    // 解锁通道只有两条，且已在各自工具里调 clearBreaker 清零：
-    //   · novel_outline save_chapter 后 approve（细纲重批）
-    //   · novel_scene save（场景契约更新）
-    // skipBreaker（人工保存通道，rest/chapter_save 面板路径专用）：熔断是给**模型执笔
-    // 流程**的闸——防「无意识循环硬压」，而面板保存是人有意识的编辑行为；其解锁条件
-    // （聊天里 approve 细纲）对人工编辑不可达也无意义（面板本就不要求细纲批准），
-    // force 又顶不开熔断——不豁免的话连点 3 次保存就被锁死且无自救路径。豁免面：
-    // 不推进计数（下方四处 recordRejection：机审 / 账本冲突 / 内容门禁 / 细纲禁项）、不受 tripped 拦截；模型/批量路径默认
-    // false 行为一字不变；审计行照记（write_chapter/rejected by:user，痕迹不丢）。
-    const br = skipBreaker ? { tripped: false, count: 0, reason: '' } : breakerState(novel, n);
-    if (br.tripped) {
-        await audit(io, p, 'write_chapter/breaker_tripped', { chapter: n, count: br.count });
-        throw new GateRejectionError(br.reason);
+	// ① 类型 + ② 内容 seat（forge-tab.js 的 registerForgeTab）
+	// 包装一层：把 sessions 服务的「当前会话」读取器递给面板 —— slot inject 的
+	// 会话标识与真 agent 会话 id 被证实可能不同源（0.13.2），面板发请求前以它对齐。
+	try {
+		registerForgeTab(ctx, (props) => ForgePanel({
+			...props,
+			resolveSessionId: () => currentSessionId(ctx),
+			// 宿主客户端导航面（dsh-client-ui-workspace，宿主 UI 插件同款用法）：
+			// 「创建新会话并交接」成功后直接跳进新会话，不落在「选择工作区」空白页。
+			// 面不存在（旧宿主/服务未装载）时为 null，面板退化为提示手动打开。
+			openSession: (id) => ctx.uiWorkspace?.openSession?.(id),
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[lib/chapter-commit.js:339-352](https://github.com/huangziyuan-general/dsh-novel-forge/blob/ba559f358fa452df8ffe57dc8a6d42f3bb2045a1/lib/chapter-commit.js#L339-L352)
+**依据 3 · 源码核查**：[src/client/controllers/proposals.js:150-181](https://github.com/huangziyuan-general/dsh-novel-forge/blob/d8e75bbedd9f64f97dab0c72d43f4b84d75cb4ce/src/client/controllers/proposals.js#L150-L181)
 
-账本冲突抛拒绝。
+三路逐段选稿并带版本及哈希
 
 <details>
-<summary>查看原文（14行）</summary>
+<summary>查看原文（32行）</summary>
 
 ```text
-    const { facts: nextFacts, added, conflicts } = applyFactUpdates(facts, groundedUpdates, { chapter: n, now });
-    // ⚠️ ⑤ 之后的所有拒绝分支都**不可能**是 nonDraft：nonDraft 的提交在 ④ 就被
-    // auditVerdict 驳回抛出了（chars < min/4 < min ⇒ verdict 必不 ok）。故这里不再有
-    // nonDraft 判据与文案分支——曾经写着的 `!nonDraft` 守卫与 `breakerNote` 都是死代码。
-    if (conflicts.length > 0) {
-        const reason = conflicts.map((c) => c.reason).join('；');
-        if (!skipBreaker) {
-            recordRejection(novel, n, { code: 'ledger-conflict', detail: reason, chars: auditResult.chars });
-            await saveBookMerged(io, p, novel, n, prevRecord, prevCount); // 驳回计数要落盘（0.13.6：账本冲突此前不计入熔断）
+		if (typeof data.baseContent !== 'string' || typeof data.currentContent !== 'string'
+			|| !Number.isInteger(data.latestVersion) || typeof data.currentHash !== 'string') {
+			state.error = '缺少提案基线或当前正文，无法安全三路合并；旧提案可通读全文后丢弃重提'; notify(); return;
+		}
+		const merged = buildThreeWayMerge(data.baseContent, data.content, data.currentContent);
+		state.proposalMerge = {
+			id: proposalId, rows: merged.rows, selections: {}, conflicts: merged.conflicts,
+			currentVersion: data.latestVersion, currentHash: data.currentHash,
+		};
+		notify();
+	};
+
+	const chooseMergeParagraph = (proposalId, rowId, choice) => {
+		const merge = state.proposalMerge;
+		if (!merge || merge.id !== proposalId || !merge.rows.some((row) => row.id === rowId) || !['base', 'proposal', 'current'].includes(choice)) {
+			state.error = '逐段选择参数不完整，未修改合并稿'; notify(); return;
+		}
+		merge.selections = { ...merge.selections, [rowId]: choice }; notify();
+	};
+
+	const applyMergedProposal = async (proposalId) => {
+		const merge = state.proposalMerge;
+		if (!merge || merge.id !== proposalId) { state.error = '合并稿已关闭或属于另一条提案'; notify(); return; }
+		if (state.draftModified && state.chapterNo === Number(state.proposalDetail?.data?.chapter)) {
+			state.error = '当前章有未保存改动——先保存或丢弃，再应用合并稿'; notify(); return;
+		}
+		const content = mergedText(merge.rows, merge.selections);
+		if (content.trim() === '') { state.error = '合并稿为空，未提交'; notify(); return; }
+		await runApply(proposalId, (bookId) => apiFetch(
+			`/projects/${encodeURIComponent(bookId)}/proposals/${encodeURIComponent(proposalId)}/merge`,
+			{ method: 'POST', body: JSON.stringify({ content, currentVersion: merge.currentVersion, currentHash: merge.currentHash }) },
+		), { merged: true });
+```
+
+</details>
+
+**依据 4 · 源码核查**：[lib/server-routes/proposals.js:102-119](https://github.com/huangziyuan-general/dsh-novel-forge/blob/d8e75bbedd9f64f97dab0c72d43f4b84d75cb4ce/lib/server-routes/proposals.js#L102-L119)
+
+面板合并与版本输入校验
+
+<details>
+<summary>查看原文（18行）</summary>
+
+```text
+    // POST /projects/:id/proposals/:pid/merge — 用户在面板逐段选择后应用三路合并稿
+    if (req.method === 'POST' && segments[0] === 'projects' && segments[2] === 'proposals' && segments[4] === 'merge' && segments.length === 5) {
+        const bookId = safeDecode(segments[1]);
+        if (!validBookId(bookId)) { fail(res, 400, 'BAD_BOOK', 'invalid book id'); return true; }
+        let body;
+        try { body = await readJsonBody(req); } catch (error) { failError(res, error); return true; }
+        if (typeof body.content !== 'string' || body.content.trim() === ''
+            || !Number.isInteger(body.currentVersion) || typeof body.currentHash !== 'string') {
+            fail(res, 400, 'INVALID_FIELD', '合并需要非空 content、整数 currentVersion 与 currentHash'); return true;
         }
-        await audit(io, p, 'write_chapter/rejected', {
-            chapter: n, kind: 'ledger-conflict', reason, breaker: novel.gateFailures?.[String(n)] ?? 0, by: committedBy,
-        });
-        throw new GateRejectionError(`账本冲突，未保存：${reason}`);
-```
-
-</details>
-
-**依据 5 · 源码核查**：[lib/chapter-commit.js:410-433](https://github.com/huangziyuan-general/dsh-novel-forge/blob/ba559f358fa452df8ffe57dc8a6d42f3bb2045a1/lib/chapter-commit.js#L410-L433)
-
-内容门禁拒绝及显式放行留痕。
-
-<details>
-<summary>查看原文（24行）</summary>
-
-```text
-    if (!cgate.ok && !force) {
-        const reason = cgate.blocking.map((b) => b.message).join('；');
-        // 守卫同 L217（机审）/L240（账本冲突）：面板路径 skipBreaker=true，
-        // 不推进熔断也不受 tripped 锁死。audit 行照记在守卫外——审计是不可绕过的留痕契约。
-        if (!skipBreaker) {
-            recordRejection(novel, n, { code: cgate.blocking.map((b) => b.code).join(','), detail: reason, chars: auditResult.chars });
-            await saveBookMerged(io, p, novel, n, prevRecord, prevCount);
-        }
-        await audit(io, p, 'write_chapter/rejected', {
-            chapter: n, kind: 'content-gate', reason, breaker: novel.gateFailures?.[String(n)] ?? 0, by: committedBy,
-        });
-        throw new GateRejectionError(
-            `内容门禁未通过，未保存：\n${cgate.blocking.map((b) => `- ${b.message}`).join('\n')}`
-            + '\n（确要强行写入用 force:true，将记入审计）',
-        );
-    }
-    if (!cgate.ok && force) {
-        await audit(io, p, 'write_chapter/content_gate_forced', { chapter: n, blocked: cgate.blocking.map((b) => b.code) });
-        // 硬门禁被 force 放行 = 人为越过了硬约束，**必须记成 hard 级债**：
-        // 它不是瑕疵（minor），攒不得。softWarnings 不动（回执形状一个字不改）——
-        // 质量债走书级账本，本章回执仍旧只报它原来报的东西。
-        debts.push(makeDebt({
-            code: 'content-gate-forced',
-            message: `内容门禁被 force 放行：${cgate.blocking.map((b) => b.message).join('；')}`,
+        const proposalId = safeDecode(segments[3]);
+        try {
+            const found = await locateBook(bookId, { session: requestSession(req, body) });
+            if (!found) { fail(res, 404, 'NOT_FOUND', '书不存在'); return true; }
+            const value = await proposals.applyProposal(found.fsio, bookId, proposalId, api.config, 'user', {
+                mergedContent: body.content, expectedVersion: body.currentVersion, expectedHash: body.currentHash,
+            });
+            writeJson(res, 200, { ok: true, value });
 ```
 
 </details>
 
 #### 缺口
 
-- 没有真实作品的误拦漏拦率。
-  **影响**：不能把规则覆盖推断为完整故事一致性。
-  **进一步探讨**：用同一已知冲突样稿比较原流程与工具判定。
+- 无误合并或编辑节时记录
+  **影响**：不能替代人工定稿
+  **进一步探讨**：同一冲突段比较手工和面板
 
 <a id="research-q02"></a>
 
 <a id="detail-section-12"></a>
 
-### Q02 · 面板保存和修订提案分别允许什么？
+### Q02 · 写盘、索引与批次检查点是什么关系？
 
-**研究主题**：缺陷与关键质疑、功能与机制
+**研究主题**：工程质量与复用、依赖、兼容与流程、缺陷与关键质疑
 
 #### 完整回答
 
-面板人工保存仍调用 runChapterGates，却明确传 stageGate=false 和 skipBreaker=true，因此与模型写章共享判定函数但流程和熔断策略不同。模型提案工具只登记和列出，应用在单独 REST 路由上按用户通道调用。这个分工说明工具动作枚举和面板请求分开，不能仅据应用方写入 user 就证明所有 REST 调用源均由真人授权，也不能将提案通道推广成模型任何改稿都需批准，因为另有写章工具。使用者需分清要直接建立新版本还是仅登记待批准文本。
+新版本先创建正文，再维护连续性等记录；批次另行保存检查点，版本写入有复核。新合并请求传当前版本和哈希约束，仍不能证明正文、账本、索引、检查点成为同一事务。失败时要分别核对落盘事实。 合并服务会重读当前正文。当前版本不等、正文缺失或摘要不等均拒绝写入，路由返回 409 MERGE_CONFLICT，操作者须刷新底稿后重审。普通直接应用对陈旧提案另标 superseded。批量检查点写入则是尽力更新，非版本类写错可直接返回，正文已提交仍可作为成功章继续处理。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[lib/server-routes/chapters.js:205-216](https://github.com/huangziyuan-general/dsh-novel-forge/blob/ba559f358fa452df8ffe57dc8a6d42f3bb2045a1/lib/server-routes/chapters.js#L205-L216)
+**依据 1 · 源码核查**：[src/client/controllers/proposals.js:150-181](https://github.com/huangziyuan-general/dsh-novel-forge/blob/d8e75bbedd9f64f97dab0c72d43f4b84d75cb4ce/src/client/controllers/proposals.js#L150-L181)
 
-面板共享判定但关闭流程门禁与熔断。
+三路逐段选稿并带版本及哈希
 
 <details>
-<summary>查看原文（12行）</summary>
+<summary>查看原文（32行）</summary>
 
 ```text
-            const force = body.force === true;
-            // 判定段（不过就 throw，由下面的 isGateRejection 分 409/500）
-            // 字数口径与工具面同源：本书自定义区间 > 平台 > 插件默认。面板保存和模型写章
-            // 走的是同一个 runChapterGates，配置不同源就会「同样一版字，人存得进、机器拒」。
-            const judged = await runChapterGates({
-                config: store.effectiveCharConfig(config, novel).config,
-                io: fsio, p: store.pathsFor(bookId), book: bookId, novel, n: chapterNo,
-                content, castNames: [], updates: [], force, committedBy: 'user', stageGate: false,
-                // 人工保存不驱动熔断也不受其锁死（skipBreaker）：熔断解锁条件（聊天里
-                // approve 细纲）对人工编辑不可达也无意义；模型/批量路径不带此参，行为不变。
-                skipBreaker: true,
-            });
+		if (typeof data.baseContent !== 'string' || typeof data.currentContent !== 'string'
+			|| !Number.isInteger(data.latestVersion) || typeof data.currentHash !== 'string') {
+			state.error = '缺少提案基线或当前正文，无法安全三路合并；旧提案可通读全文后丢弃重提'; notify(); return;
+		}
+		const merged = buildThreeWayMerge(data.baseContent, data.content, data.currentContent);
+		state.proposalMerge = {
+			id: proposalId, rows: merged.rows, selections: {}, conflicts: merged.conflicts,
+			currentVersion: data.latestVersion, currentHash: data.currentHash,
+		};
+		notify();
+	};
+
+	const chooseMergeParagraph = (proposalId, rowId, choice) => {
+		const merge = state.proposalMerge;
+		if (!merge || merge.id !== proposalId || !merge.rows.some((row) => row.id === rowId) || !['base', 'proposal', 'current'].includes(choice)) {
+			state.error = '逐段选择参数不完整，未修改合并稿'; notify(); return;
+		}
+		merge.selections = { ...merge.selections, [rowId]: choice }; notify();
+	};
+
+	const applyMergedProposal = async (proposalId) => {
+		const merge = state.proposalMerge;
+		if (!merge || merge.id !== proposalId) { state.error = '合并稿已关闭或属于另一条提案'; notify(); return; }
+		if (state.draftModified && state.chapterNo === Number(state.proposalDetail?.data?.chapter)) {
+			state.error = '当前章有未保存改动——先保存或丢弃，再应用合并稿'; notify(); return;
+		}
+		const content = mergedText(merge.rows, merge.selections);
+		if (content.trim() === '') { state.error = '合并稿为空，未提交'; notify(); return; }
+		await runApply(proposalId, (bookId) => apiFetch(
+			`/projects/${encodeURIComponent(bookId)}/proposals/${encodeURIComponent(proposalId)}/merge`,
+			{ method: 'POST', body: JSON.stringify({ content, currentVersion: merge.currentVersion, currentHash: merge.currentHash }) },
+		), { merged: true });
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[lib/tools/propose-tools.js:19-23](https://github.com/huangziyuan-general/dsh-novel-forge/blob/ba559f358fa452df8ffe57dc8a6d42f3bb2045a1/lib/tools/propose-tools.js#L19-L23)
+**依据 2 · 源码核查**：[lib/server-routes/proposals.js:102-119](https://github.com/huangziyuan-general/dsh-novel-forge/blob/d8e75bbedd9f64f97dab0c72d43f4b84d75cb4ce/lib/server-routes/proposals.js#L102-L119)
 
-提案工具只接受 propose 或 list。
-
-```text
-        name: 'novel_propose',
-        description: '修改提案制：propose 对已存章节提交修订稿（生成提案 id，**不改正文**）；list 列出提案（含每条基于哪一版、本章现在到哪一版）。**通道边界**：想自己动手改稿就直接用 novel_write_chapter（同章追加新版本，旧版永不覆盖——机审驳回后的重写也走它）；本工具是「把修订登记下来、等用户批准」的那条路。apply（应用）与 discard（丢弃）是**用户主权动作**，工具面不提供：提完提案请明确告知用户「到锻炉面板点应用」，不要声称提案已生效。同一章已有 pending 提案时不要重复提新的——先在面板应用或丢弃。',
-        parameters: {
-            action: { type: 'string', required: true, enum: ['propose', 'list'], description: 'propose 提交修订提案；list 列出已有提案。apply/discard/prune 由用户在面板操作，工具面不提供。' },
-            book: { type: 'string', required: true, description: '书目名。' },
-```
-
-**依据 3 · 源码核查**：[lib/server-routes/proposals.js:66-79](https://github.com/huangziyuan-general/dsh-novel-forge/blob/ba559f358fa452df8ffe57dc8a6d42f3bb2045a1/lib/server-routes/proposals.js#L66-L79)
-
-应用走单独的项目 REST 路由。
+面板合并与版本输入校验
 
 <details>
-<summary>查看原文（14行）</summary>
+<summary>查看原文（18行）</summary>
 
 ```text
-    // POST /projects/:id/proposals/:pid/apply — 应用提案（生成新版本，旧版保留）
-    if (req.method === 'POST' && segments[0] === 'projects' && segments[2] === 'proposals' && segments[4] === 'apply' && segments.length === 5) {
+    // POST /projects/:id/proposals/:pid/merge — 用户在面板逐段选择后应用三路合并稿
+    if (req.method === 'POST' && segments[0] === 'projects' && segments[2] === 'proposals' && segments[4] === 'merge' && segments.length === 5) {
         const bookId = safeDecode(segments[1]);
         if (!validBookId(bookId)) { fail(res, 400, 'BAD_BOOK', 'invalid book id'); return true; }
+        let body;
+        try { body = await readJsonBody(req); } catch (error) { failError(res, error); return true; }
+        if (typeof body.content !== 'string' || body.content.trim() === ''
+            || !Number.isInteger(body.currentVersion) || typeof body.currentHash !== 'string') {
+            fail(res, 400, 'INVALID_FIELD', '合并需要非空 content、整数 currentVersion 与 currentHash'); return true;
+        }
         const proposalId = safeDecode(segments[3]);
         try {
-            const found = await locateBook(bookId, { session: requestSession(req) });
+            const found = await locateBook(bookId, { session: requestSession(req, body) });
             if (!found) { fail(res, 404, 'NOT_FOUND', '书不存在'); return true; }
-            const value = await proposals.applyProposal(found.fsio, bookId, proposalId, api.config, 'user');
+            const value = await proposals.applyProposal(found.fsio, bookId, proposalId, api.config, 'user', {
+                mergedContent: body.content, expectedVersion: body.currentVersion, expectedHash: body.currentHash,
+            });
             writeJson(res, 200, { ok: true, value });
-        } catch (error) {
-            // 提案不存在 / 状态非 pending / 文件缺失 都是业务性拒绝，不是服务故障。
-            fail(res, 400, 'PROPOSAL_REJECTED', String(error?.message ?? error));
-        }
 ```
 
 </details>
 
-#### 缺口
+**依据 3 · 源码核查**：[lib/chapter-commit.js:795-823](https://github.com/huangziyuan-general/dsh-novel-forge/blob/d8e75bbedd9f64f97dab0c72d43f4b84d75cb4ce/lib/chapter-commit.js#L795-L823)
 
-- 未审计完整 HTTP 鉴权或其他方式访问宿主。
-  **影响**：可确认接口分工，不能证明真人身份和审批不可绕过。
-  **进一步探讨**：核对 Web 认证和会话授权，再分别验证提案、直写和面板保存。
-
-<a id="research-q03"></a>
-
-<a id="detail-section-13"></a>
-
-### Q03 · 已写版本和批量检查点如何失败？
-
-**研究主题**：工程质量与复用、缺陷与关键质疑、效果与总成本
-
-#### 完整回答
-
-提交通过后以 create 写新正文，再写事实和认知账本，最后保存索引。保存后的审计异常只留日志，以免成功稿被重复创建；正文成功但后续索引或账本失败仍存在多文件状态窗口。批量逐章调用相同提交函数，随后追加完成章与写检查点，写失败可忽略。版本守卫会复读和避让其他活动检查点，但并不把批次进度与各章正文变成同一事务。采用成本需分别计模型生成、存储版本、维护细纲和事实、清理半完成记录。没有实际数据能证明稿件更快通过人审。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[lib/chapter-commit.js:744-759](https://github.com/huangziyuan-general/dsh-novel-forge/blob/ba559f358fa452df8ffe57dc8a6d42f3bb2045a1/lib/chapter-commit.js#L744-L759)
-
-先判定再创建版本和写账本。
+先建正文、后续维护连续性记录
 
 <details>
-<summary>查看原文（16行）</summary>
+<summary>查看原文（29行）</summary>
 
 ```text
+        gate, outline, auditResult, verdict, nextFacts, added, cgate, gmetrics,
+        softWarnings, debts, prevRecord, prevCount, facts, foreshadows, cross, pacing, cognitionResult, basis,
     } = await runChapterGates({
         config, io, p, book, novel, n, content, castNames, updates, evidences, cognitions, force, committedBy, basisDigest,
     });
+    // 调用方追加的债并入本章债表（debts 在判定段恒为数组）：同章同表、同一次落盘、
+    // 同一份 worstLevelOf 回执——不另开第二条写 novel.json 的路径（并发风险面不放大）。
+    const allDebts = (Array.isArray(extraDebts) && extraDebts.length > 0)
+        ? [...debts, ...extraDebts.filter((d) => d !== null && typeof d === 'object')]
+        : debts;
 
     // ⑥ 版本化落盘（永不覆盖旧版）——版本号统一走 versioning.nextVersion
     const names = (novel.chapters?.[String(n)]?.files ?? []).map((f) => f.file.split('/').pop() ?? '');
     const version = nextVersion(names, n);
     const rel = p.chapterFile(n, title, version);
     await io.writeText(rel, `${normContent.trimEnd()}\n`, 'create');
+    await tryReanchorChapterAnnotations(io, p, { chapter: n, version, content: normContent });
 
     // ⑦ 索引 + 账本持久化 + 审计
     if (nextFacts.length > 0) await io.writeJson(p.facts, nextFacts);
@@ -457,49 +429,21 @@ DeepSeek Harness（DSH）的中文长篇写作插件。它不是「提示词合�
     // 落盘不会被驳回分支打断。
     if (cognitionResult !== null && cognitionResult.added.length > 0) {
         await io.writeJson(p.cognition, cognitionResult.rows);
-```
-
-</details>
-
-**依据 2 · 源码核查**：[lib/chapter-commit.js:798-818](https://github.com/huangziyuan-general/dsh-novel-forge/blob/ba559f358fa452df8ffe57dc8a6d42f3bb2045a1/lib/chapter-commit.js#L798-L818)
-
-索引保存后审计异常单独降级。
-
-<details>
-<summary>查看原文（21行）</summary>
-
-```text
-    advanceStage(novel, 'writing');
-    recordSuccess(novel, n); // 本章已落盘 → 熔断计数清零
-    await saveBookMerged(io, p, novel, n, prevRecord, prevCount);
-
-    // 去 AI 味只扫一次，审计日志与返回值复用同一结果
-    const noai = scanAiFlavor(normContent, { topK: config.scanTopK });
-    // 跨章判据的结论并进 topIssues（模型读回执时与八维问题一处看，不另开一条通道）。
-    // 分数不动：跨章频次不进八维加权（WEIGHTS 恒为 1 是被测试钉死的红线）。
-    if (cross?.issues?.length > 0) {
-        noai.topIssues = [...noai.topIssues, ...cross.issues.map((x) => `跨章：${x}`)];
     }
-    // ⚠️ 到这里**正文、账本、索引都已成功落盘**：这条审计行写失败（并发 appendLine
-    // 版本冲突等）不能把整章报成失败——那会让调用方（含批量起草）重试出重复版本。
-    // 宁可少一条审计，也不能假阴性。与 rememberSession 同一条静默降级语义。
-    try {
-        await audit(io, p, 'write_chapter/saved', {
-            chapter: n, version, file: rel, chars: auditResult.chars, forced: gate.forced,
-            noaiScore: noai.score, quoteConverted, by: committedBy,
-        });
-    } catch (error) {
-        console.warn(`[novel-forge] 第 ${n} 章已落盘但 saved 审计写入失败（不影响成稿）：${error?.message ?? error}`);
+    // 契约指标一并落盘，便于看趋势：第 10 章 coverage 95% → 第 30 章 60%，说明结构松了
+    const gateRecord = gmetrics.available === true
+        ? {
+            at: new Date().toISOString(),
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[lib/batch-draft.js:230-245](https://github.com/huangziyuan-general/dsh-novel-forge/blob/ba559f358fa452df8ffe57dc8a6d42f3bb2045a1/lib/batch-draft.js#L230-L245)
+**依据 4 · 源码核查**：[lib/batch-draft.js:431-448](https://github.com/huangziyuan-general/dsh-novel-forge/blob/d8e75bbedd9f64f97dab0c72d43f4b84d75cb4ce/lib/batch-draft.js#L431-L448)
 
-检查点版本守卫和失败忽略。
+批次检查点版本写入及失败处理
 
 <details>
-<summary>查看原文（16行）</summary>
+<summary>查看原文（18行）</summary>
 
 ```text
     const CK_RUNNING_WINDOW_MS = 10 * 60_000;
@@ -518,175 +462,206 @@ DeepSeek Harness（DSH）的中文长篇写作插件。它不是「提示词合�
                 // 冲突：读后写前被人抢先——重读盘上现况再判一次
             }
         }
+    };
+    await saveCk();
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[lib/batch-draft.js:305-319](https://github.com/huangziyuan-general/dsh-novel-forge/blob/ba559f358fa452df8ffe57dc8a6d42f3bb2045a1/lib/batch-draft.js#L305-L319)
+**依据 5 · 源码核查**：[lib/proposals.js:368-383](https://github.com/huangziyuan-general/dsh-novel-forge/blob/d8e75bbedd9f64f97dab0c72d43f4b84d75cb4ce/lib/proposals.js#L368-L383)
 
-提交成功后单独更新检查点。
-
-<details>
-<summary>查看原文（15行）</summary>
-
-```text
-            emit({ type: 'commit-start', chapter: n });
-            const committed = await commitChapter({
-                config: bookConfig, io, p, book, novel, n,
-                title, content: d.content, summary,
-                castNames: [], updates: [], force: force === true,
-                committedBy: 'agent',
-                engine,
-            });
-            emit({ type: 'commit-done', chapter: n, version: committed.version });
-            checkpoint.completed.push(n);
-            await saveCk();
-            results.push({
-                chapter: n, ok: true, committed: true, title, chars: committed.chars,
-                version: committed.version, path: committed.path,
-                contentGate: committed.contentGate.ok ? 'pass' : 'forced',
-```
-
-</details>
-
-#### 缺口
-
-- 未在写正文、账本、索引和检查点之间注入故障。
-  **影响**：无法核定恢复时有多少孤立版本和重复工作。
-  **进一步探讨**：用复制项目在不同写入点中断，比较正文、账本及批次状态。
-
-<a id="research-q04"></a>
-
-<a id="detail-section-14"></a>
-
-### Q04 · 应如何接入并验收一章？
-
-**研究主题**：依赖、兼容与流程、采用判断
-
-#### 完整回答
-
-适合先把一章不敏感样稿复制进单独项目，选择明确的事实、细纲及一条预期冲突，再用兼容 DSH 和文件服务查看拒绝与版本记录。文本生成仍需所选模型；已经有定稿和稳定手工审稿流程的人可只评估账本。成功要能找到该章正确旧版、命中原因与手工更正结果，确认变更没有扩到原项目。若正确稿反复被误拦、冲突无法定位或记录和正文不一致，回原文本和人工设定表。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[package.json:27-49](https://github.com/huangziyuan-general/dsh-novel-forge/blob/ba559f358fa452df8ffe57dc8a6d42f3bb2045a1/package.json#L27-L49)
-
-Node、入口、文件和工具依赖声明。
+合并重读正文后拒绝不匹配，普通提案标陈旧
 
 <details>
-<summary>查看原文（23行）</summary>
+<summary>查看原文（16行）</summary>
 
 ```text
-  "engines": {
-    "node": "^22.19.0 || >=24.0.0"
-  },
-  "main": "./lib/index.js",
-  "exports": {
-    ".": "./lib/index.js",
-    "./client": "./lib/client.js",
-    "./package.json": "./package.json"
-  },
-  "files": [
-    "CHANGELOG.md",
-    "COMPATIBILITY.md",
-    "README.md",
-    "README.en.md",
-    "cordis.patch.yml",
-    "lib",
-    "mcp",
-    "skills"
-  ],
-  "peerDependencies": {
-    "@deepseek-ai/dsh-fs": "*",
-    "@deepseek-ai/dsh-tools": "*",
-    "@deepseek-ai/schemastery": "*"
-```
-
-</details>
-
-**依据 2 · 源码核查**：[lib/chapter-commit.js:339-352](https://github.com/huangziyuan-general/dsh-novel-forge/blob/ba559f358fa452df8ffe57dc8a6d42f3bb2045a1/lib/chapter-commit.js#L339-L352)
-
-试稿可以核对具体账本冲突。
-
-<details>
-<summary>查看原文（14行）</summary>
-
-```text
-    const { facts: nextFacts, added, conflicts } = applyFactUpdates(facts, groundedUpdates, { chapter: n, now });
-    // ⚠️ ⑤ 之后的所有拒绝分支都**不可能**是 nonDraft：nonDraft 的提交在 ④ 就被
-    // auditVerdict 驳回抛出了（chars < min/4 < min ⇒ verdict 必不 ok）。故这里不再有
-    // nonDraft 判据与文案分支——曾经写着的 `!nonDraft` 守卫与 `breakerNote` 都是死代码。
-    if (conflicts.length > 0) {
-        const reason = conflicts.map((c) => c.reason).join('；');
-        if (!skipBreaker) {
-            recordRejection(novel, n, { code: 'ledger-conflict', detail: reason, chars: auditResult.chars });
-            await saveBookMerged(io, p, novel, n, prevRecord, prevCount); // 驳回计数要落盘（0.13.6：账本冲突此前不计入熔断）
+        if (merging) {
+            const currentRel = chapterRelPath(rec, book);
+            const current = currentRel === null ? null : await io.readText(currentRel);
+            if (rec.latest !== options.expectedVersion || current === null || sha256(current) !== options.expectedHash) {
+                const error = new Error(`当前正文已变化（界面基于 v${options.expectedVersion}）——请重新打开提案并合并，未写入任何版本`);
+                error.code = 'MERGE_CONFLICT';
+                throw error;
+            }
         }
-        await audit(io, p, 'write_chapter/rejected', {
-            chapter: n, kind: 'ledger-conflict', reason, breaker: novel.gateFailures?.[String(n)] ?? 0, by: committedBy,
-        });
-        throw new GateRejectionError(`账本冲突，未保存：${reason}`);
+        const stale = merging ? null : stalenessOf(entry, proposal, rec);
+        if (stale !== null) {
+            entry.status = 'superseded';
+            entry.supersededAt = new Date().toISOString();
+            novel.updatedAt = entry.supersededAt;
+            return { value: novel, result: { superseded: { ...stale, id: entry.id, chapter: n } } };
+        }
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[lib/chapter-commit.js:748-759](https://github.com/huangziyuan-general/dsh-novel-forge/blob/ba559f358fa452df8ffe57dc8a6d42f3bb2045a1/lib/chapter-commit.js#L748-L759)
+**依据 6 · 源码核查**：[lib/server-routes/proposals.js:116-124](https://github.com/huangziyuan-general/dsh-novel-forge/blob/d8e75bbedd9f64f97dab0c72d43f4b84d75cb4ce/lib/server-routes/proposals.js#L116-L124)
 
-验收正文版本与账本。
-
-<details>
-<summary>查看原文（12行）</summary>
+冲突返回 409
 
 ```text
-    // ⑥ 版本化落盘（永不覆盖旧版）——版本号统一走 versioning.nextVersion
-    const names = (novel.chapters?.[String(n)]?.files ?? []).map((f) => f.file.split('/').pop() ?? '');
-    const version = nextVersion(names, n);
-    const rel = p.chapterFile(n, title, version);
-    await io.writeText(rel, `${normContent.trimEnd()}\n`, 'create');
+            const value = await proposals.applyProposal(found.fsio, bookId, proposalId, api.config, 'user', {
+                mergedContent: body.content, expectedVersion: body.currentVersion, expectedHash: body.currentHash,
+            });
+            writeJson(res, 200, { ok: true, value });
+        } catch (error) {
+            if (error?.code === 'MERGE_CONFLICT') fail(res, 409, 'MERGE_CONFLICT', String(error?.message ?? error));
+            else fail(res, 400, 'PROPOSAL_REJECTED', String(error?.message ?? error));
+        }
+        return true;
+```
 
-    // ⑦ 索引 + 账本持久化 + 审计
-    if (nextFacts.length > 0) await io.writeJson(p.facts, nextFacts);
-    // 认知账本持久化：与事实账本同一档（有新增才写盘）。到这里所有门禁已过，
-    // 落盘不会被驳回分支打断。
-    if (cognitionResult !== null && cognitionResult.added.length > 0) {
-        await io.writeJson(p.cognition, cognitionResult.rows);
+**依据 7 · 源码核查**：[lib/batch-draft.js:690-708](https://github.com/huangziyuan-general/dsh-novel-forge/blob/d8e75bbedd9f64f97dab0c72d43f4b84d75cb4ce/lib/batch-draft.js#L690-L708)
+
+正文成功后检查点和结果仍分开处理
+
+<details>
+<summary>查看原文（19行）</summary>
+
+```text
+            if (rejectError === null) {
+                emit({ type: 'commit-done', chapter: n, version: committed.version });
+                checkpoint.completed.push(n);
+                await d.recoveryRecorder?.committed(committed);
+                upsertChapterRecord(checkpoint, {
+                    chapter: n, status: 'completed', stage: 'commit',
+                    title, chars: committed.chars, version: committed.version,
+                    contentGate: committed.contentGate.ok ? 'pass' : 'forced', noai: committed.noai.score,
+                    ...(repairRoundsUsed > 0 ? { repairRounds: repairRoundsUsed } : {}),
+                    ...persistedMetrics(d),
+                });
+                await saveCk();
+                results.push({
+                    chapter: n, ok: true, committed: true, title, chars: committed.chars,
+                    version: committed.version, path: committed.path,
+                    contentGate: committed.contentGate.ok ? 'pass' : 'forced',
+                    noai: committed.noai.score,
+                    warnings: [...(d.briefWarnings ?? []), ...committed.warnings],
+                });
 ```
 
 </details>
 
 #### 缺口
 
-- 未安装宿主或对照真实写作。
-  **影响**：只支持限定范围的试用设计。
-  **进一步探讨**：做一次正确和一次有意冲突的测试稿，并保留独立备份。
+- 无中断恢复以及并发验收
+  **影响**：无法断言批量失败能透明续跑
+  **进一步探讨**：在隔离样稿核正文、索引及检查点一致性
 
-<a id="research-q05"></a>
+<a id="research-q03"></a>
 
-<a id="detail-section-15"></a>
+<a id="detail-section-13"></a>
 
-### Q05 · 怎样检验故障后按落盘事实恢复的假设？
+### Q03 · 何时观察，若结果未知怎样恢复？
 
-**研究主题**：新假设与验证
+**研究主题**：效果与总成本、采用判断、新假设与验证
 
 #### 完整回答
 
-可能的改进是给每章提交一个可回查的尝试标识，分别确认正文、账本和索引后再决定是否续跑，检查点缺失时保留结果未知。现有 create 和检查点版本守卫提供基础，但两个提交点不同时成功。对同一批三章在正文写后、索引后及检查点写前中断，记录重复版本、无法定位的文件、回读时间。若仍会覆盖不同内容或需要较多人工比对，则保留手动复核和原备份。
+写多章且面对多个版本分歧的作者可先复制一章公开样稿。相较手工合并，面板提交前可在同一视图比较三路。若错选底稿、应有冲突未提示、或正文和索引不同步，则停用并恢复已知稿件，按原工作流继续。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[lib/chapter-commit.js:748-759](https://github.com/huangziyuan-general/dsh-novel-forge/blob/ba559f358fa452df8ffe57dc8a6d42f3bb2045a1/lib/chapter-commit.js#L748-L759)
+**依据 1 · 源码核查**：[src/client/controllers/proposals.js:150-181](https://github.com/huangziyuan-general/dsh-novel-forge/blob/d8e75bbedd9f64f97dab0c72d43f4b84d75cb4ce/src/client/controllers/proposals.js#L150-L181)
 
-正文先于其他文件。
+三路逐段选稿并带版本及哈希
 
 <details>
-<summary>查看原文（12行）</summary>
+<summary>查看原文（32行）</summary>
 
 ```text
+		if (typeof data.baseContent !== 'string' || typeof data.currentContent !== 'string'
+			|| !Number.isInteger(data.latestVersion) || typeof data.currentHash !== 'string') {
+			state.error = '缺少提案基线或当前正文，无法安全三路合并；旧提案可通读全文后丢弃重提'; notify(); return;
+		}
+		const merged = buildThreeWayMerge(data.baseContent, data.content, data.currentContent);
+		state.proposalMerge = {
+			id: proposalId, rows: merged.rows, selections: {}, conflicts: merged.conflicts,
+			currentVersion: data.latestVersion, currentHash: data.currentHash,
+		};
+		notify();
+	};
+
+	const chooseMergeParagraph = (proposalId, rowId, choice) => {
+		const merge = state.proposalMerge;
+		if (!merge || merge.id !== proposalId || !merge.rows.some((row) => row.id === rowId) || !['base', 'proposal', 'current'].includes(choice)) {
+			state.error = '逐段选择参数不完整，未修改合并稿'; notify(); return;
+		}
+		merge.selections = { ...merge.selections, [rowId]: choice }; notify();
+	};
+
+	const applyMergedProposal = async (proposalId) => {
+		const merge = state.proposalMerge;
+		if (!merge || merge.id !== proposalId) { state.error = '合并稿已关闭或属于另一条提案'; notify(); return; }
+		if (state.draftModified && state.chapterNo === Number(state.proposalDetail?.data?.chapter)) {
+			state.error = '当前章有未保存改动——先保存或丢弃，再应用合并稿'; notify(); return;
+		}
+		const content = mergedText(merge.rows, merge.selections);
+		if (content.trim() === '') { state.error = '合并稿为空，未提交'; notify(); return; }
+		await runApply(proposalId, (bookId) => apiFetch(
+			`/projects/${encodeURIComponent(bookId)}/proposals/${encodeURIComponent(proposalId)}/merge`,
+			{ method: 'POST', body: JSON.stringify({ content, currentVersion: merge.currentVersion, currentHash: merge.currentHash }) },
+		), { merged: true });
+```
+
+</details>
+
+**依据 2 · 源码核查**：[lib/server-routes/proposals.js:102-119](https://github.com/huangziyuan-general/dsh-novel-forge/blob/d8e75bbedd9f64f97dab0c72d43f4b84d75cb4ce/lib/server-routes/proposals.js#L102-L119)
+
+面板合并与版本输入校验
+
+<details>
+<summary>查看原文（18行）</summary>
+
+```text
+    // POST /projects/:id/proposals/:pid/merge — 用户在面板逐段选择后应用三路合并稿
+    if (req.method === 'POST' && segments[0] === 'projects' && segments[2] === 'proposals' && segments[4] === 'merge' && segments.length === 5) {
+        const bookId = safeDecode(segments[1]);
+        if (!validBookId(bookId)) { fail(res, 400, 'BAD_BOOK', 'invalid book id'); return true; }
+        let body;
+        try { body = await readJsonBody(req); } catch (error) { failError(res, error); return true; }
+        if (typeof body.content !== 'string' || body.content.trim() === ''
+            || !Number.isInteger(body.currentVersion) || typeof body.currentHash !== 'string') {
+            fail(res, 400, 'INVALID_FIELD', '合并需要非空 content、整数 currentVersion 与 currentHash'); return true;
+        }
+        const proposalId = safeDecode(segments[3]);
+        try {
+            const found = await locateBook(bookId, { session: requestSession(req, body) });
+            if (!found) { fail(res, 404, 'NOT_FOUND', '书不存在'); return true; }
+            const value = await proposals.applyProposal(found.fsio, bookId, proposalId, api.config, 'user', {
+                mergedContent: body.content, expectedVersion: body.currentVersion, expectedHash: body.currentHash,
+            });
+            writeJson(res, 200, { ok: true, value });
+```
+
+</details>
+
+**依据 3 · 源码核查**：[lib/chapter-commit.js:795-823](https://github.com/huangziyuan-general/dsh-novel-forge/blob/d8e75bbedd9f64f97dab0c72d43f4b84d75cb4ce/lib/chapter-commit.js#L795-L823)
+
+先建正文、后续维护连续性记录
+
+<details>
+<summary>查看原文（29行）</summary>
+
+```text
+        gate, outline, auditResult, verdict, nextFacts, added, cgate, gmetrics,
+        softWarnings, debts, prevRecord, prevCount, facts, foreshadows, cross, pacing, cognitionResult, basis,
+    } = await runChapterGates({
+        config, io, p, book, novel, n, content, castNames, updates, evidences, cognitions, force, committedBy, basisDigest,
+    });
+    // 调用方追加的债并入本章债表（debts 在判定段恒为数组）：同章同表、同一次落盘、
+    // 同一份 worstLevelOf 回执——不另开第二条写 novel.json 的路径（并发风险面不放大）。
+    const allDebts = (Array.isArray(extraDebts) && extraDebts.length > 0)
+        ? [...debts, ...extraDebts.filter((d) => d !== null && typeof d === 'object')]
+        : debts;
+
     // ⑥ 版本化落盘（永不覆盖旧版）——版本号统一走 versioning.nextVersion
     const names = (novel.chapters?.[String(n)]?.files ?? []).map((f) => f.file.split('/').pop() ?? '');
     const version = nextVersion(names, n);
     const rel = p.chapterFile(n, title, version);
     await io.writeText(rel, `${normContent.trimEnd()}\n`, 'create');
+    await tryReanchorChapterAnnotations(io, p, { chapter: n, version, content: normContent });
 
     // ⑦ 索引 + 账本持久化 + 审计
     if (nextFacts.length > 0) await io.writeJson(p.facts, nextFacts);
@@ -694,41 +669,49 @@ Node、入口、文件和工具依赖声明。
     // 落盘不会被驳回分支打断。
     if (cognitionResult !== null && cognitionResult.added.length > 0) {
         await io.writeJson(p.cognition, cognitionResult.rows);
+    }
+    // 契约指标一并落盘，便于看趋势：第 10 章 coverage 95% → 第 30 章 60%，说明结构松了
+    const gateRecord = gmetrics.available === true
+        ? {
+            at: new Date().toISOString(),
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[lib/batch-draft.js:305-319](https://github.com/huangziyuan-general/dsh-novel-forge/blob/ba559f358fa452df8ffe57dc8a6d42f3bb2045a1/lib/batch-draft.js#L305-L319)
+**依据 4 · 源码核查**：[lib/batch-draft.js:431-448](https://github.com/huangziyuan-general/dsh-novel-forge/blob/d8e75bbedd9f64f97dab0c72d43f4b84d75cb4ce/lib/batch-draft.js#L431-L448)
 
-提交与检查点之间是故障试验窗口。
+批次检查点版本写入及失败处理
 
 <details>
-<summary>查看原文（15行）</summary>
+<summary>查看原文（18行）</summary>
 
 ```text
-            emit({ type: 'commit-start', chapter: n });
-            const committed = await commitChapter({
-                config: bookConfig, io, p, book, novel, n,
-                title, content: d.content, summary,
-                castNames: [], updates: [], force: force === true,
-                committedBy: 'agent',
-                engine,
-            });
-            emit({ type: 'commit-done', chapter: n, version: committed.version });
-            checkpoint.completed.push(n);
-            await saveCk();
-            results.push({
-                chapter: n, ok: true, committed: true, title, chars: committed.chars,
-                version: committed.version, path: committed.path,
-                contentGate: committed.contentGate.ok ? 'pass' : 'forced',
+    const CK_RUNNING_WINDOW_MS = 10 * 60_000;
+    const saveCk = async () => {
+        for (let attempt = 0; attempt < 2; attempt += 1) {
+            try {
+                const { value: cur, version } = await io.readJsonWithVersion(p.batchCheckpoint);
+                if (cur && cur.status === 'running' && cur.startedAt !== checkpoint.startedAt) {
+                    const age = Date.now() - Date.parse(cur.startedAt);
+                    if (Number.isFinite(age) && age >= -60_000 && age < CK_RUNNING_WINDOW_MS) return;
+                }
+                await io.writeJsonAtVersion(p.batchCheckpoint, checkpoint, version);
+                return;
+            } catch (error) {
+                if (!isVersionConflict(error)) return; /* 检查点失败不阻断 */
+                // 冲突：读后写前被人抢先——重读盘上现况再判一次
+            }
+        }
+    };
+    await saveCk();
 ```
 
 </details>
 
 #### 缺口
 
-- 尝试标识和恢复流程未实现。
-  **影响**：重复版本与恢复时间未量化。
-  **进一步探讨**：对照现有检查点和尝试标识设计做隔离故障测试。
+- 缺真实章级对照与恢复时间
+  **影响**：业务价值未知
+  **进一步探讨**：记录冲突判断、保存状态和撤回时间
 
 [返回分类](../../views/categories/CONTENT-CREATION.md) · [返回首页](../../../README.md)
