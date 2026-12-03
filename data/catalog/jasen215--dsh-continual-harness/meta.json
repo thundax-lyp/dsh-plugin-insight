@@ -1,0 +1,66 @@
+{
+    "repository": "jasen215/dsh-continual-harness",
+    "repository_id": 1337120763,
+    "captured_at": "2026-12-03T03:14:37.728Z",
+    "window_start": "2026-11-03T03:14:37.728Z",
+    "stars": 21,
+    "pushed_at": "2026-10-14T03:03:45Z",
+    "issues": {
+        "open": null,
+        "closed": null,
+        "created_30d": null,
+        "closed_30d": null,
+        "updated_30d": null
+    },
+    "errors": [
+        {
+            "target": "open",
+            "message": "GitHub request failed for search/issues?q=repo%3Ajasen215%2Fdsh-continual-harness%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID D056:1C72F1:13DA68:14FBA3:6B10DF15 and timestamp 2026-12-03 03:16:38 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed",
+            "message": "GitHub request failed for search/issues?q=repo%3Ajasen215%2Fdsh-continual-harness%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID D11A:20AABD:14B4C3:15D67E:6B10DF17 and timestamp 2026-12-03 03:16:39 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "created_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Ajasen215%2Fdsh-continual-harness%20is%3Aissue%20created%3A2026-11-03T03%3A14%3A37.728Z..2026-12-03T03%3A14%3A37.728Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID D1A6:11EFF8:11334A:125196:6B10DF18 and timestamp 2026-12-03 03:16:40 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Ajasen215%2Fdsh-continual-harness%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-03T03%3A14%3A37.728Z..2026-12-03T03%3A14%3A37.728Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID D274:234E5A:140919:152A91:6B10DF19 and timestamp 2026-12-03 03:16:42 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Ajasen215%2Fdsh-continual-harness%20is%3Aissue%20updated%3A2026-11-03T03%3A14%3A37.728Z..2026-12-03T03%3A14%3A37.728Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID D33C:34CEEC:1142EB:125FE1:6B10DF1B and timestamp 2026-12-03 03:16:43 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-02T03:38:21.551Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "c831b539d6fa5eea016f32454337d0e4dd0ee9df",
+        "blob_sha": "d607d966c345e418e46a5625bda37d6614f893c5",
+        "errors_blob_sha": "94c24116e60968628407c7548917c0256dd4932d",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-continual-harness",
+        "captured_at": "2026-12-02T02:45:46.589Z",
+        "window_start": "2026-11-02",
+        "window_end": "2026-12-01",
+        "downloads_30d": 1768,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-02:2026-12-01/dsh-continual-harness",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-08-18T01:20:01.776Z",
+            "captured_at": "2026-12-02T02:45:46.589Z",
+            "source_url": "https://registry.npmjs.org/dsh-continual-harness",
+            "error": null,
+            "latest_version": "0.3.3",
+            "latest_published_at": "2026-10-08T06:23:40.398Z",
+            "latest_error": null
+        }
+    }
+}

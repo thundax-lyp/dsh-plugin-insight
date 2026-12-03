@@ -2,17 +2,17 @@
 
 [返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)
 
-源码版本：[b7d2fa5](https://github.com/PerryLink/dsh-plugin-guide/tree/b7d2fa52d6d6cce7a992fc25ba7086ce31afa69b)
+源码版本：[db20b97](https://github.com/PerryLink/dsh-plugin-guide/tree/db20b9783552cd7a60f741492814b94479bd79de)
 
 <!-- BEGIN META -->
-[![GitHub ★ 64](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=64&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/PerryLink/dsh-plugin-guide) [![npm 30d 8,679](https://img.shields.io/static/v1?label=npm+30d&message=8%2C679&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-plugin-guide) [![最新发布 2026-11-02](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-02&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-plugin-guide)
+[![GitHub ★ 74](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=74&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/PerryLink/dsh-plugin-guide) [![npm 30d 19,549](https://img.shields.io/static/v1?label=npm+30d&message=19%2C549&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-plugin-guide) [![最新发布 2026-11-23](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-23&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-plugin-guide)
 <!-- END META -->
 
-> **功能**：提供 DSH 插件安装启动、用户流程和 Cordis 实践指南，并将检查与搭建任务路由到对应项目。
+> **功能**：为 DSH 插件提供入口、用户流程与 Cordis 实践指南，引导作者找到相应检查与搭建工具。
 
-> **亮点**：它把兼容识别、完整用户旅程和工程实践分成不同证据轨道，减少把静态识别误称运行通过的概念混淆；实际减少误称的效果未测。[Q01](#research-q01)
+> **亮点**：将兼容入口、用户旅程与工程实践分开取证，明确把执行结论交给实际检查器和旅程记录。[Q01](#research-q01)
 
-> **主要限制**：知识包不拥有检查结论，且外部main链接与未锁版本的命令可能漂移，读者须另固定检查器与结果，不能据指南出认证。[Q03](#research-q03)
+> **主要限制**：指南能解释何时需要运行证据，外部命令未固定版本，且新版宿主走廊与文档基线不同。[Q03](#research-q03)
 
 **本文目录**
 
@@ -26,11 +26,11 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 插件作者如何从三层指南决定下一步核查？](#detail-section-11)
-  - [Q02 · 指南如何装入宿主，引用和卸载由谁处理？](#detail-section-12)
-  - [Q03 · 读完指南是否证明插件通过，依赖与失效点是什么？](#detail-section-13)
-  - [Q04 · 采用指南的投入和退出办法是否可控？](#detail-section-14)
-  - [Q05 · 能否从路由边界形成新的验证方向？](#detail-section-15)
+  - [Q01 · 三层分流如何改变作者的发布准备？](#detail-section-11)
+  - [Q02 · 从 profile 装配到按需技能可见以及卸载，实际链路怎样工作？](#detail-section-12)
+  - [Q03 · 新版安全与流程指引扩展后，哪些运行结论仍不能推出？](#detail-section-13)
+  - [Q04 · 什么情况下值得为固定项目启用指南，它的采用和退出负担是什么？](#detail-section-14)
+  - [Q05 · 什么验证能判断版本绑定的检查交接卡是否值得维护？](#detail-section-15)
 
 <a id="detail-section-1"></a>
 
@@ -40,9 +40,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：DSH插件作者可在设计和评审时查找该收集什么证据、该使用哪个检查入口。[Q01](#research-q01)
+> **用途**：适用于反复设计和评审 DSH 插件的维护者，需要为发布准备可复核的分层证据。[Q01](#research-q01)
 
-直接阅读官方开发文档和各检查器说明可完成同一任务；本组件的增量是将不同问题分层和路由，不能替代原始规则。
+一次性查证可直接读固定手册。已有团队发布清单时，采用增量主要是把待核问题和材料指引放入评审上下文。[Q01](#research-q01)
 
 <a id="detail-section-3"></a>
 
@@ -52,63 +52,61 @@
 
 | 能力 | 主要用途 | 使用条件与边界 |
 |---|---|---|
-| 按需指南Skill | 帮助作者定位兼容、旅程与实践问题 | 依赖skills服务；本包不执行检查 |
-| 包内参考文档 | 解释证据和常见误称 | 外部规则链接需另固定版本 |
+| 按需技能 | 在插件评审对话中读取三层证据指南 | 依赖宿主 skills 服务 |
+| 目录型资料引用 | 从技能定位包内详细规则和发行清单 | 依赖发包附带资料与宿主解析 |
 
 #### 启动与依赖
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
 |---|---|---|---|
-| DSH skills服务与effect | 加载必需 | 注册和撤回指南 | 不能注册时直接读文档 |
-| Node >=24.9.0；DSH >=0.2.2-0 <0.3.0 | 包声明 | 运行兼容 | 超范围须重新核查 |
-| dsh-standards等外部项目 | 执行检查时必需 | 取得检查结果 | 仅可阅读指南，不宣称已检查 |
+| 含 skills 服务的 DSH profile | 启用时必需 | 应用 Cordis 补丁和按需加载 | 无法注册技能 |
+| 包内 SKILL.md 与 docs | 必需 | 加载正文和引用 | 正文丢失时读文件失败，文档缺失时引用无法解析 |
+| 固定版本 dsh-standards | 需要判定时 | 执行独立检查并记录结果 | 仅能形成评审待核清单 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
 |---|---|---|
-| 准备 | 作者选定目标插件和固定版本 | 明确要核查哪一层 |
-| 加载 | 宿主注册指南Skill | 正文与相对docs可读，否则直接读文件 |
-| 使用 | 作者按路由另固定工具并收集证据 | 结果附版本、环境与原件 |
-| 退出 | 作者停用Skill，回原始文档 | 不保留无依据的通过说法 |
+| 1 | 维护者在对应 profile 安装固定版本并启用 | 能在技能索引找到该名称时继续 |
+| 2 | 评审者按任务读取分层指南 | 每项结论有可定位原件或明确未运行状态 |
+| 3 | 维护者独立运行必要检查并存档 | 分开保存环境、结果和流程边界 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
 |---|---|---|---|
-| 首次使用 | 安装与模型阅读费用未知 | 阅读分层和核对版本，耗时未知 | 入口不调用外部API |
-| 持续使用 | 上下文与外部检查资源未知 | 收集证据、维护版本对应 | 不自动执行检查 |
-| 失败恢复 | 重新检查资源未知 | 追溯失效链接与误称结论 | 可直接阅读固定原文 |
+| 首次 | 未量化 | 确认宿主版本与包内技能 | 需要 skills 服务 |
+| 持续 | 外部运行成本未知 | 分别记录工具、宿主和证据 | 工具版本更新会带来复核 |
+| 失败恢复 | 未量化 | 核对包内文件或移除 profile 条目 | 宿主运行未验证 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
 |---|---|---|
-| 按需知识入口 | index.js实际注册Skill与资源根 | 宿主实际加载 |
-| 证据分层 | 正文明确静态与运行差别 | 是否降低误称或漏检 |
-| 任务路由 | 给出外部工具入口 | 外部工具当前能力与检查结果 |
+| 组织评审 | 正文明确证据轨道、交接与措辞口径 | 对团队交付速度及误报的作用 |
+| 注入按需资料 | 入口注册正文与目录 | 不同宿主版本对资源解析的表现 |
 
-> **思考**：知识包不拥有检查结论，且外部main链接与未锁版本的命令可能漂移，读者须另固定检查器与结果，不能据指南出认证。[Q03](#research-q03)
+> **思考**：指南能解释何时需要运行证据，外部命令未固定版本，且新版宿主走廊与文档基线不同。[Q03](#research-q03)
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：它把兼容识别、完整用户旅程和工程实践分成不同证据轨道，减少把静态识别误称运行通过的概念混淆；实际减少误称的效果未测。[Q01](#research-q01)
+> **亮点**：将兼容入口、用户旅程与工程实践分开取证，明确把执行结论交给实际检查器和旅程记录。[Q01](#research-q01)
 
-入口仅依赖skills服务并用effect管理注册，知识资源根明确；正则只适合本包简单frontmatter，复用复杂YAML需另设计。[Q02](#research-q02)
+入口和文本分离，doc 可独立演进；目录资源把就近引用留在发包边界里。运行期同步读文件使丢包问题显式抛出，暂无显式错误恢复。简单 frontmatter 解析只识别单行 description，适合该固定正文，不是通用 YAML 解析器。[Q02](#research-q02)
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-知识包不拥有检查结论，且外部main链接与未锁版本的命令可能漂移，读者须另固定检查器与结果，不能据指南出认证。[Q03](#research-q03)
+指南能解释何时需要运行证据，外部命令未固定版本，且新版宿主走廊与文档基线不同。[Q03](#research-q03)
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-先用一个固定版本插件试做证据清单，另保存检查工具版本与原件；出现认证误称或路由漂移时回到固定原文。[Q04](#research-q04)
+先用一个固定版本插件做一次分层自查，另保存检查器版本与输出。已有同等发布流程时可直接查手册。若技能未加载、外部工具身份不清或证据互相矛盾，暂停依赖该结论并核对原件。[Q04](#research-q04)
 
 <a id="detail-section-7"></a>
 
@@ -116,18 +114,18 @@
 
 **核查状态**：已检查源码。
 
-Skill注册和分层指导有固定材料支持，评审质量与外部checker能力未验证，卡片设计为假设。
+固定源码支持技能注册和证据路由。评审质量、外部工具表现及兼容性有条件，交接卡为未验证假设。
 
-- 已检查：作者 README、包清单、源码路径 index.js、SKILL.md、docs/levels.md、docs/entry.md、docs/flow.md、docs/boost.md、package.json、cordis.patch.yml 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 README.md、package.json、cordis.patch.yml、index.js、SKILL.md 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：核查本包入口、patch、Skill和四份指南；未取得外部checker固定源码或运行结果，不继承其能力或认证。
-- 下一步：以同批评审记录比较误称、漏项和人工时间；卡片假设另做升级对照。
+- 边界：固定包源码与作者声明，未独立确认外部工具真实行为或新版宿主的安装可用性。
+- 下一步：固定宿主与 checker 版本，在样例中分别核对加载、证据路由、未运行状态和卸载结果。再以盲评核查交接卡的归因能力。
 
 **分析版本**
 
 - **仓库**：[PerryLink/dsh-plugin-guide](https://github.com/PerryLink/dsh-plugin-guide)
-- **版本号**：0.4.3（[固定提交 b7d2fa5](https://github.com/PerryLink/dsh-plugin-guide/tree/b7d2fa52d6d6cce7a992fc25ba7086ce31afa69b)）
-- **版本日期**：2026-11-05（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：0.5.12（[固定提交 db20b97](https://github.com/PerryLink/dsh-plugin-guide/tree/db20b9783552cd7a60f741492814b94479bd79de)）
+- **版本日期**：2026-12-01（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -135,9 +133,9 @@ Skill注册和分层指导有固定材料支持，评审质量与外部checker�
 
 <a id="innovation"></a>
 
-版本绑定路由卡片可能提高升级后结论变化的可解释性；需比较解释率和维护时间，不成立就保留现有日志。这是未实现假设。[Q05](#research-q05)
+版本绑定的交接卡或可帮助评审者定位结论变化来源，需用同一插件的跨版本盲评检验，尚未实现。[Q05](#research-q05)
 
-以同批评审记录比较误称、漏项和人工时间；卡片假设另做升级对照。
+固定宿主与 checker 版本，在样例中分别核对加载、证据路由、未运行状态和卸载结果。再以盲评核查交接卡的归因能力。
 
 <a id="detail-section-9"></a>
 
@@ -150,48 +148,55 @@ Skill注册和分层指导有固定材料支持，评审质量与外部checker�
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 15 | 1293 | — | — | 16951 |
+| .md | source | 24 | 4969 | — | — | 51440 |
 | .js | source | 1 | 56 | 32 | 20 | — |
-| .mjs | test | 1 | 59 | 53 | 0 | — |
+| .mjs | test | 1 | 109 | 96 | 0 | — |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 1](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=1&color=737b86&logo=github)](https://github.com/PerryLink/dsh-plugin-guide/issues?q=is%3Aissue+is%3Aopen)
+[![Issue 未关闭 0](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=0&color=737b86&logo=github)](https://github.com/PerryLink/dsh-plugin-guide/issues?q=is%3Aissue+is%3Aopen)
 
 暂未获取：近30天新建、近30天关闭。
 
-统计日期：2026-11-05。
+统计日期：2026-12-03。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：三层指南是否能帮助插件作者选择正确证据与检查入口，而不把知识指导当认证？
+**插件研究总目标**：插件作者用这份按需指南准备真实发布证据时，哪些检查能由指南引导，哪些仍依赖外部工具或人工运行？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 插件作者如何从三层指南决定下一步核查？
+### Q01 · 三层分流如何改变作者的发布准备？
 
 **研究主题**：场景与需求、贡献与相对优势
 
 #### 完整回答
 
-它服务于设计或评审DSH插件、容易把包识别和运行可用混淆的作者。合格结果是知道应核查哪类证据并找到对应工具，不是取得认证。相对直接读宿主文档，它把安装启动、用户旅程和Cordis实践分开解释，并给出检查路由；这是知识整理与任务分流的增量。指南明确自己不执行评判，自动检查归dsh-standards、规则正文归dsh-plugin-spec、搭建归dsh-primer；不能将这些外部工具的能力计入本组件。
+作者可把发布自查拆成兼容入口、用户旅程和具体工程实践三个证据产物。ENTRY 先问清识别、安装、启动分别有何记录；FLOW 回到有实际环境的用户旅程；BOOST 逐项解释工程实践，无插件总分。与只由维护者阅读一个通用发布清单相比，按需技能把待核问题和对应工具一起带入评审对话，并要求提供命令、产物、环境与日期。可见增量是交接与措辞约束。如果团队已有一份按同样口径落地的固定清单，启用技能主要减少查找步骤；文档本身不能约束模型按规则生成。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[SKILL.md:16-44](https://github.com/PerryLink/dsh-plugin-guide/blob/b7d2fa52d6d6cce7a992fc25ba7086ce31afa69b/SKILL.md#L16-L44)
+**依据 1 · 源码核查**：[SKILL.md:13-38](https://github.com/PerryLink/dsh-plugin-guide/blob/db20b9783552cd7a60f741492814b94479bd79de/SKILL.md#L13-L38)
 
-三层定义与外部任务路由。
+先读发布清单，三轨对结果适用不同要求。
 
 <details>
-<summary>查看原文（29行）</summary>
+<summary>查看原文（26行）</summary>
 
 ```text
+Read `docs/levels.md` before answering a “which level / is this good?” question.
+Before a plugin is published, walk `docs/release-checklist.md`.
+It defines the three layers and the difference between a check and advice.
+The current host baseline is DSH `0.2.2-rc.3`; the rc.1-line host notes that
+still apply (bundle updates, `Session.append` overloads, window regions) are in
+`docs/rc3-notes.md`.
+
 ## The three layers
 
 1. **ENTRY — can it be recognized, installed, and started?**
@@ -211,7 +216,18 @@ Skill注册和分层指导有固定材料支持，评审质量与外部checker�
    - This is a **practice library**, not a grade. It has evidence cards, not a
      plugin-level pass/fail.
    - Never turn BOOST into a certification or a score.
+```
 
+</details>
+
+**依据 2 · 源码核查**：[SKILL.md:40-55](https://github.com/PerryLink/dsh-plugin-guide/blob/db20b9783552cd7a60f741492814b94479bd79de/SKILL.md#L40-L55)
+
+交接到外部检查工具并规定 PASS 证据。
+
+<details>
+<summary>查看原文（16行）</summary>
+
+```text
 ## Route the work
 
 - **Run a check:** `npx dsh-standards <plugin-dir> --scope entry --entry-claim static`
@@ -221,80 +237,104 @@ Skill注册和分层指导有固定材料支持，评审质量与外部checker�
   `dsh-plugin-dev` command belongs to `dsh-primer`, not to this guide.
 - **Read the rules:** `dsh-plugin-spec`; **read the guide:** this package;
   **run the checks:** `dsh-standards`.
+
+## Evidence rules
+
+- `static` ≠ `runtime`; `recognized` ≠ `pass`; `not-run` ≠ `pass`.
+- A PASS needs a command, artifact, environment, and date.
+- BOOST evidence is per practice, not per plugin.
+- If evidence is missing, write `not-run`, `not-measured`, or `incomplete`.
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[docs/levels.md:14-54](https://github.com/PerryLink/dsh-plugin-guide/blob/b7d2fa52d6d6cce7a992fc25ba7086ce31afa69b/docs/levels.md#L14-L54)
+#### 缺口
 
-区分兼容、旅程与实践证据。
-
-<details>
-<summary>查看原文（41行）</summary>
-
-```text
-## ENTRY
-
-ENTRY is the compatibility floor. It checks the package shape, entry points,
-bundle patch, version/peer range, metadata, labels, and — when a runtime claim is
-made — an actual start.
-
-- `recognized` means the package can be identified. It is **not** a runtime
-  pass.
-- `runtime` requires an actual plugin start or bundle boot (G0–G3).
-- `static` is not a pass. `not-run` is not a pass.
-
-Start here: [ENTRY guide](entry.md) and the canonical
-[31-DSH-ENTRY](https://github.com/PerryLink/dsh-standards/blob/main/31-DSH-ENTRY%E5%85%A5%E9%97%A8%E8%A7%84%E8%8C%83.md).
-
-## FLOW
-
-FLOW is the user journey: install/remove, enable/disable, configuration,
-first success, permissions, upgrade/rollback, observability, and client/server
-modes.
-
-- The current FLOW harness is a draft. Some J1–J8 checks have runtime evidence;
-  others are static preflight or `not-run`.
-- `runtime`, `failed`, and `not-run` are the FLOW statuses. A partial run is
-  `not-run`, never a soft pass.
-
-Start here: [FLOW guide](flow.md) and the canonical
-[32-DSH-FLOW](https://github.com/PerryLink/dsh-standards/blob/main/32-DSH-FLOW%E9%A1%BA%E7%95%85%E8%A7%84%E8%8C%83.md).
-
-## BOOST
-
-BOOST is a practice library for using Cordis well: effects, inject/get,
-volatile configuration, event modes, seams, stable prompt prefixes, bounded
-parallel/jobs, and composition.
-
-- A practice can be evidenced; a plugin does not get a “BOOST level”.
-- The measured examples are fixtures or synthetic captures, not production
-  baselines.
-- It is not a certification, score, or market gate.
-
-Start here: [BOOST guide](boost.md) and the canonical
-[33-DSH-BOOST](https://github.com/PerryLink/dsh-standards/blob/main/33-DSH-BOOST%E5%8A%A0%E9%80%9F%E5%AE%9E%E8%B7%B5.md).
-```
-
-</details>
+- 缺少同一发布任务对照
+  **影响**：未能判断真实降低误报或节省时间的幅度
+  **进一步探讨**：用一批带静态成功、运行未开始和有明确运行记录的样例做盲评。
 
 <a id="research-q02"></a>
 
 <a id="detail-section-12"></a>
 
-### Q02 · 指南如何装入宿主，引用和卸载由谁处理？
+### Q02 · 从 profile 装配到按需技能可见以及卸载，实际链路怎样工作？
 
-**研究主题**：功能与机制、工程质量与复用
+**研究主题**：功能与机制、依赖、兼容与流程、工程质量与复用
 
 #### 完整回答
 
-bundle patch插入dsh-plugin-guide运行时；模块声明必需skills服务，在apply中同步读取本包SKILL.md，剥离简单YAML头，将正文注册为按需Skill。resourceBase指向包目录，允许正文相对引用docs；register返回值由ctx.effect管理，卸载时撤回注册。它不直接导入宿主实现，也没有CLI执行、网络请求或工程改写链路。frontmatter解析只是正则抽取单行description而非完整YAML解析，当前本包简单格式匹配，但复用时不能承诺复杂YAML都成立。
+包清单将入口映射到 index.js，Cordis 补丁插入同名模块。入口通过 skills 注入读取包内 SKILL.md，frontmatter 有一行 description 时提取它，缺失或不完整时按完整正文处理，并由 effect 绑定 ctx.skills.register 返回的 disposer。目录型 resourceBase 给宿主处理包内相对引用。Node 可选 peer 只表示 npm 层无须强制安装，实际生效依赖宿主注入。文件丢失时同步读取会抛出，入口没有捕获或下载回退。卸载清理由宿主执行 effect 的约定决定。发布清单包含正文、文档和补丁，清单没有提供本次安装或回滚结果。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[index.js:12-34](https://github.com/PerryLink/dsh-plugin-guide/blob/b7d2fa52d6d6cce7a992fc25ba7086ce31afa69b/index.js#L12-L34)
+**依据 1 · 源码核查**：[package.json:5-19](https://github.com/PerryLink/dsh-plugin-guide/blob/db20b9783552cd7a60f741492814b94479bd79de/package.json#L5-L19)
 
-服务声明、包根和简化frontmatter解析。
+实际发包声明包含入口、技能正文、文档和补丁。
+
+<details>
+<summary>查看原文（15行）</summary>
+
+```text
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "index.js",
+    "SKILL.md",
+    "docs",
+    "locale/*.json",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md",
+```
+
+</details>
+
+**依据 2 · 源码核查**：[package.json:59-71](https://github.com/PerryLink/dsh-plugin-guide/blob/db20b9783552cd7a60f741492814b94479bd79de/package.json#L59-L71)
+
+可选 peer 与 dsh.bundle 路由。
+
+<details>
+<summary>查看原文（13行）</summary>
+
+```text
+  "peerDependencies": {
+    "@deepseek-ai/dsh": ">=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh": {
+      "optional": true
+    }
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+```
+
+</details>
+
+**依据 3 · 源码核查**：[cordis.patch.yml:5-9](https://github.com/PerryLink/dsh-plugin-guide/blob/db20b9783552cd7a60f741492814b94479bd79de/cordis.patch.yml#L5-L9)
+
+Loader 通过模块名解析入口。
+
+```text
+- insert:
+    # `id`: stable row identifier used by later layers to override this row.
+    - id: dsh-plugin-guide
+      # `name`: the module the loader imports; resolves to this package's entry (package.json#main → index.js).
+      name: dsh-plugin-guide
+```
+
+**依据 4 · 源码核查**：[index.js:12-34](https://github.com/PerryLink/dsh-plugin-guide/blob/db20b9783552cd7a60f741492814b94479bd79de/index.js#L12-L34)
+
+skills 依赖与 frontmatter 回退。
 
 <details>
 <summary>查看原文（23行）</summary>
@@ -327,14 +367,19 @@ export function splitFrontmatter(text) {
 
 </details>
 
-**依据 2 · 源码核查**：[index.js:42-55](https://github.com/PerryLink/dsh-plugin-guide/blob/b7d2fa52d6d6cce7a992fc25ba7086ce31afa69b/index.js#L42-L55)
+**依据 5 · 源码核查**：[index.js:37-56](https://github.com/PerryLink/dsh-plugin-guide/blob/db20b9783552cd7a60f741492814b94479bd79de/index.js#L37-L56)
 
-真实注册、资源根和effect清理。
+同步读取、作用域注册、目录资源和 disposer。
 
 <details>
-<summary>查看原文（14行）</summary>
+<summary>查看原文（20行）</summary>
 
 ```text
+/**
+ * Register the guide skill. Registration is an effect: the disposer returned
+ * by `ctx.skills.register()` removes the contribution on unload.
+ * @param ctx - Cordis context with the injected `skills` service.
+ */
 export function apply(ctx) {
   const skillPath = join(packageRoot, 'SKILL.md')
   const { description, body } = splitFrontmatter(readFileSync(skillPath, 'utf8'))
@@ -349,180 +394,43 @@ export function apply(ctx) {
       resourceBase: { kind: 'directory', path: packageRoot },
     }),
   )
+}
 ```
 
 </details>
-
-**依据 3 · 源码核查**：[cordis.patch.yml:5-9](https://github.com/PerryLink/dsh-plugin-guide/blob/b7d2fa52d6d6cce7a992fc25ba7086ce31afa69b/cordis.patch.yml#L5-L9)
-
-bundle运行时插入。
-
-```text
-- insert:
-    # `id`: stable row identifier used by later layers to override this row.
-    - id: dsh-plugin-guide
-      # `name`: the module the loader imports; resolves to this package's entry (package.json#main → index.js).
-      name: dsh-plugin-guide
-```
 
 <a id="research-q03"></a>
 
 <a id="detail-section-13"></a>
 
-### Q03 · 读完指南是否证明插件通过，依赖与失效点是什么？
+### Q03 · 新版安全与流程指引扩展后，哪些运行结论仍不能推出？
 
-**研究主题**：缺陷与关键质疑、依赖、兼容与流程
-
-#### 完整回答
-
-不证明。ENTRY的recognized只说明包形态能识别；FLOW草案目前有fixture和静态预检混合边界；BOOST是实践卡片而非插件等级。外部规范链接指向main，执行工具由npx独立取得，本固定指南没有锁定其未来版本，因此只能把这些链接当后续路线，不能把外部checker当前行为当已核查事实。宿主需提供skills与effect接口；包声明Node >=24.9.0和DSH >=0.2.2-0 <0.3.0，实际加载兼容仍限源码层。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[docs/entry.md:20-29](https://github.com/PerryLink/dsh-plugin-guide/blob/b7d2fa52d6d6cce7a992fc25ba7086ce31afa69b/docs/entry.md#L20-L29)
-
-识别与运行证据严格区分。
-
-<details>
-<summary>查看原文（10行）</summary>
-
-```text
-## The two claims
-
-| Claim | Meaning | What it needs |
-|---|---|---|
-| `static` / `recognized` | the package shape can be identified | manifest/entry inspection only |
-| `runtime` | it actually starts or boots | plugin L1, or bundle G0–G3 |
-
-`recognized` is not a pass. A bundle is not proven by importing its server
-entry; it needs G0–G3. A client-only package is build-only unless a browser
-probe exists.
-```
-
-</details>
-
-**依据 2 · 源码核查**：[docs/flow.md:35-49](https://github.com/PerryLink/dsh-plugin-guide/blob/b7d2fa52d6d6cce7a992fc25ba7086ce31afa69b/docs/flow.md#L35-L49)
-
-草案覆盖边界和外部入口。
-
-<details>
-<summary>查看原文（15行）</summary>
-
-````text
-## Current limit
-
-The runtime harness is still a draft. J1/J2/J4/J6 have runtime evidence on
-fixtures; J3/J7 have fixture-level runtime; J5/J8 have static preflight; browser
-rendering is not yet covered. The guide must state which journey was actually
-run.
-
-The source harness lives in
-[`40-checker/scripts/journey.mjs`](https://github.com/PerryLink/dsh-standards/blob/main/40-checker/scripts/journey.mjs)
-and
-[`journey-runtime.mjs`](https://github.com/PerryLink/dsh-standards/blob/main/40-checker/scripts/journey-runtime.mjs).
-The three-layer audit reads FLOW evidence through `--flow-evidence`:
-
-```sh
-npx -p dsh-standards dsh-levels ./my-plugin --flow-evidence flow.json --format json
-````
-
-</details>
-
-**依据 3 · 源码核查**：[docs/boost.md:57-74](https://github.com/PerryLink/dsh-plugin-guide/blob/b7d2fa52d6d6cce7a992fc25ba7086ce31afa69b/docs/boost.md#L57-L74)
-
-fixture证据与外部审计命令。
-
-<details>
-<summary>查看原文（18行）</summary>
-
-````text
-## Current limits
-
-- The measured examples are fixture-level, provider-capture, or synthetic timer
-  results. They are not production baselines.
-- LEV-3, LEV-6, and LEV-7 have the strongest current evidence; the others have
-  loader/context-level fixtures.
-- BOOST is not a market gate and must not become a certification.
-
-## Run the audit
-
-```sh
-npx -p dsh-standards dsh-levels ./my-plugin \
-  --boost-evidence boost.json --format json
-```
-
-Without evidence, the result is `not-measured`, not a pass. See
-[`40-checker`](https://github.com/PerryLink/dsh-standards/tree/main/40-checker)
-for the evidence schema and examples.
-````
-
-</details>
-
-**依据 4 · 源码核查**：[package.json:29-32](https://github.com/PerryLink/dsh-plugin-guide/blob/b7d2fa52d6d6cce7a992fc25ba7086ce31afa69b/package.json#L29-L32)
-
-声明运行环境范围。
-
-```text
-  "engines": {
-    "node": ">=24.9.0",
-    "dsh": ">=0.2.2-0 <0.3.0"
-  },
-```
-
-#### 缺口
-
-- 外部检查器和规范未作为本次固定材料取得。
-  **影响**：不能判断外部工具是否执行了指南描述的全部规则。
-  **进一步探讨**：开展检查时另固定dsh-standards版本与原始结果，记录环境和退出码。
-
-<a id="research-q04"></a>
-
-<a id="detail-section-14"></a>
-
-### Q04 · 采用指南的投入和退出办法是否可控？
-
-**研究主题**：效果与总成本、采用判断
+**研究主题**：缺陷与关键质疑
 
 #### 完整回答
 
-首次使用要安装bundle或直接阅读文档，再确认Skill和相对引用可读取。持续使用主要是模型阅读上下文、作者收集证据与运行外部检查的人工成本；本包入口本身不发起外部API或进程，但实际模型花费、检查时间和缺陷减少量未知。相比手工追读多份文档，统一路由可能减少找入口的摩擦，却没有对照测量。可先在一个插件评审中试用，检查是否正确保留not-run和静态边界；如果模型开始把指南当认证、引用已失效或版本条件不符，就停止使用并返回固定宿主文档人工核对。
+安全指引扩大了静态排查清单，指南仍只把问题交给 dsh-standards；SKILL 给出的命令未锁具体外部检查器版本，外部工具升级可能让同一输入产生不同范围或状态。发布包的 dsh.standards 把三层标成 not-run 或 not-measured，证据全为 null。兼容声明纳入 0.2.3 预发布版本走廊，但技能文本的解释仍以 0.2.2-rc.3 为基线，Workshop 清单也只列该基线；范围差异不能解读成新宿主已验证。作者说明 FLOW 部分旅程尚无运行覆盖，故实际发布仍需单独保存对应旅程结果。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[index.js:42-55](https://github.com/PerryLink/dsh-plugin-guide/blob/b7d2fa52d6d6cce7a992fc25ba7086ce31afa69b/index.js#L42-L55)
+**依据 1 · 源码核查**：[SKILL.md:40-68](https://github.com/PerryLink/dsh-plugin-guide/blob/db20b9783552cd7a60f741492814b94479bd79de/SKILL.md#L40-L68)
 
-入口只读取注册知识正文。
-
-<details>
-<summary>查看原文（14行）</summary>
-
-```text
-export function apply(ctx) {
-  const skillPath = join(packageRoot, 'SKILL.md')
-  const { description, body } = splitFrontmatter(readFileSync(skillPath, 'utf8'))
-  ctx.effect(() =>
-    ctx.skills.register({
-      name: 'dsh-plugin-guide',
-      source: 'bundled',
-      description:
-        description
-        ?? 'DSH plugin quality guide: ENTRY, FLOW, and BOOST layers, with check routing and evidence rules.',
-      content: body,
-      resourceBase: { kind: 'directory', path: packageRoot },
-    }),
-  )
-```
-
-</details>
-
-**依据 2 · 源码核查**：[SKILL.md:46-58](https://github.com/PerryLink/dsh-plugin-guide/blob/b7d2fa52d6d6cce7a992fc25ba7086ce31afa69b/SKILL.md#L46-L58)
-
-证据规则与非认证边界。
+外部命令、静态状态以及安全范围声明。
 
 <details>
-<summary>查看原文（13行）</summary>
+<summary>查看原文（29行）</summary>
 
 ```text
+## Route the work
+
+- **Run a check:** `npx dsh-standards <plugin-dir> --scope entry --entry-claim static`
+  for recognition; add a host/runtime when claiming runtime.
+- **Three-layer self-check:** `npx -p dsh-standards dsh-levels <plugin-dir> --format json`.
+- **Build or scaffold a plugin:** use the `dsh-primer` skill/CLI. The old
+  `dsh-plugin-dev` command belongs to `dsh-primer`, not to this guide.
+- **Read the rules:** `dsh-plugin-spec`; **read the guide:** this package;
+  **run the checks:** `dsh-standards`.
+
 ## Evidence rules
 
 - `static` ≠ `runtime`; `recognized` ≠ `pass`; `not-run` ≠ `pass`.
@@ -536,35 +444,266 @@ export function apply(ctx) {
 This project is non-official and has no certification, accreditation, security
 audit, or market gate. It does not score or rank plugins. When in doubt, link to
 the source document and state what was not run.
+
+For plugin security — capabilities, credentials, egress, install scripts, and
+supply chain — read `docs/security.md`. The security scope is static and shipped
+in `dsh-standards` 1.6.0+; `DSC-15`/`DSC-16`/`DSC-17` can block only under
+`--scope security`, `DSC-21` is WARN-only, and runtime security needs a sandbox,
+not a checker.
+```
+
+</details>
+
+**依据 2 · 源码核查**：[SKILL.md:13-18](https://github.com/PerryLink/dsh-plugin-guide/blob/db20b9783552cd7a60f741492814b94479bd79de/SKILL.md#L13-L18)
+
+技能文本保留 rc.3 基线。
+
+```text
+Read `docs/levels.md` before answering a “which level / is this good?” question.
+Before a plugin is published, walk `docs/release-checklist.md`.
+It defines the three layers and the difference between a check and advice.
+The current host baseline is DSH `0.2.2-rc.3`; the rc.1-line host notes that
+still apply (bundle updates, `Session.append` overloads, window regions) are in
+`docs/rc3-notes.md`.
+```
+
+**依据 3 · 源码核查**：[package.json:35-38](https://github.com/PerryLink/dsh-plugin-guide/blob/db20b9783552cd7a60f741492814b94479bd79de/package.json#L35-L38)
+
+engines 声明覆盖部分新预发布版本。
+
+```text
+  "engines": {
+    "node": ">=24.9.0",
+    "dsh": ">=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0"
+  },
+```
+
+**依据 4 · 源码核查**：[package.json:72-85](https://github.com/PerryLink/dsh-plugin-guide/blob/db20b9783552cd7a60f741492814b94479bd79de/package.json#L72-L85)
+
+三层证据均为空。
+
+<details>
+<summary>查看原文（14行）</summary>
+
+```text
+    "standards": {
+      "schema": "dsh-levels/1",
+      "entry": {
+        "status": "not-run",
+        "evidence": null
+      },
+      "flow": {
+        "status": "not-run",
+        "evidence": null
+      },
+      "boost": {
+        "status": "not-measured",
+        "evidence": null
+      }
+```
+
+</details>
+
+**依据 5 · 源码核查**：[package.json:105-124](https://github.com/PerryLink/dsh-plugin-guide/blob/db20b9783552cd7a60f741492814b94479bd79de/package.json#L105-L124)
+
+Workshop 独立兼容列表与空生命周期证据。
+
+<details>
+<summary>查看原文（20行）</summary>
+
+```text
+    "permissions": [
+      "filesystem:read"
+    ],
+    "compatibility": {
+      "dshVersions": [
+        "0.2.2-rc.3"
+      ]
+    },
+    "capability": {
+      "id": "dsh-plugin-guide",
+      "kind": "service",
+      "invocation": "ctx.skills.get('dsh-plugin-guide') resolves a complete SkillDefinition",
+      "expected": "session skill catalog lists dsh-plugin-guide and the loaded body points at docs/levels.md"
+    },
+    "evidence": {
+      "install": null,
+      "failureIsolation": null,
+      "hotReload": null,
+      "remove": null
+    }
+```
+
+</details>
+
+**依据 6 · 作者声明**：[README.md:213-220](https://github.com/PerryLink/dsh-plugin-guide/blob/db20b9783552cd7a60f741492814b94479bd79de/README.md#L213-L220)
+
+作者披露 FLOW 覆盖不足。
+
+```text
+## 已知限制
+
+- **指南不产生判定。** 本包没有 judge 能力：既不能把插件标成 pass，也不能把它标成 fail；判定只来自 `dsh-standards` 实际跑出的结果。
+- **FLOW 运行时仍是草案。** `dsh-flow-collect` 生成 `dsh-flow-evidence/2` 证据，运行时覆盖 J1/J2/J4/J6；J3/J5/J7/J8 仍是 static/blocked（部分只到 fixture 级），浏览器渲染没有探针——所以「只跑了几个 journey」必须写成 `not-run`（见 [docs/flow.md](docs/flow.md)）。
+- **BOOST 的实测样例是 fixture / 合成采集，另有一条真实 provider 复测。** 都不是生产基线；LEV-3、LEV-6、LEV-7 证据最强，其中 LEV-6 于 2026-11-07 在真实 DeepSeek API 上复测前缀缓存（90.7% vs 0%，构造臂、单包/单模型/单宿主），其余只有 loader/context 级 fixture；没有证据就是 `not-measured`（见 [docs/boost.md](docs/boost.md)）。
+- **规则随宿主演进。** 基线是 2026-11-14 的 DSH `0.2.2-rc.3`（npm `next`；`latest` 仍是 `0.2.2-rc.1`）/ Cordis `4.1.0` / Node `>=24.9.0`；历史基线 2026-11-04 为 DSH `0.2.2-alpha.3` / Cordis `4.0.6-alpha.2`，`ctx.menus` 在 `0.2.2-alpha.3` 已移除；`engines.dsh` 自 `0.2.1-alpha.4` 起单独决定版本走廊（见 [docs/levels.md](docs/levels.md)）。
+- **`dsh.standards` 占位不是成绩。** `package.json` 里 entry/flow = `not-run`、boost = `not-measured`、`evidence: null`，它只是占位。
+- **0.3.x 停在旧形态。** 0.3.x 是 deprecated 的旧产品线；构建/脚手架能力现在在 `dsh-primer`，本包不再提供 CLI。
+```
+
+#### 缺口
+
+- 外部 checker 与新版宿主未独立核查
+  **影响**：不能将指南覆盖或安装声明升级为实际运行结果
+  **进一步探讨**：固定检查器与宿主版本，按旅程分别记录输出。
+
+<a id="research-q04"></a>
+
+<a id="detail-section-14"></a>
+
+### Q04 · 什么情况下值得为固定项目启用指南，它的采用和退出负担是什么？
+
+**研究主题**：效果与总成本、采用判断
+
+#### 完整回答
+
+反复在同一宿主做插件发布评审、团队尚未建立证据口径时，可以在单个固定版本试用。合格产物是作者能交付分层清单和外部检查原件。首次搭建需要选 profile 并核对技能是否出现；后续每次应校对宿主兼容走廊与外部工具版本。仅查一次规则时读包内文档即可免去 profile 变更。退出可移除 profile 中的包，宿主自身保存的历史记录独立于注册撤销。没有时间测量、现金开销或作者实际运维量数据。
+
+#### 证据与依据
+
+**依据 1 · 作者声明**：[README.md:60-93](https://github.com/PerryLink/dsh-plugin-guide/blob/db20b9783552cd7a60f741492814b94479bd79de/README.md#L60-L93)
+
+作者说明安装、确认与移除流程。
+
+<details>
+<summary>查看原文（34行）</summary>
+
+````text
+## 三步上手
+
+![dsh-plugin-guide 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-plugin-guide/main/docs/assets/dsh-plugin-guide-demo.gif)
+
+*本仓库真实运行的动图回放（2026-11-21）。*
+
+1. **安装**（三选一）：
+
+   ```sh
+   # git 通道（最新 main）
+   dsh plugin --profile web add github:PerryLink/dsh-plugin-guide
+   # npm 通道（已发布版本）
+   dsh plugin --profile web add dsh-plugin-guide
+   # tarball 通道：本仓库 npm pack 后
+   dsh plugin --profile web add ./dsh-plugin-guide-<version>.tgz
+   ```
+
+   无构建步骤：`index.js` 即发布产物，`SKILL.md` 与 `docs/` 就是技能正文。
+
+2. **让 agent 用一次技能**（技能按需加载，不常驻上下文）：
+
+   ```text
+   > 用 dsh-plugin-guide 审一下 ./my-plugin：先给 ENTRY 结论，再说明哪些层是 not-run。
+   ```
+
+3. **验证已生效**：
+
+   ```sh
+   dsh --profile web --dump-config | grep -A2 'id: dsh-plugin-guide'
+   ```
+
+   会话技能目录里应出现 `dsh-plugin-guide`，且技能正文指向 `docs/levels.md`（`package.json#dshWorkshop.capability.expected` 记录的验收形态）。
+
+**卸载**：`dsh plugin --profile web remove dsh-plugin-guide`（或从 profile patch 删掉该行）。注册是 Cordis effect，卸载即撤销，不留残留。
+````
+
+</details>
+
+**依据 2 · 作者声明**：[README.md:207-220](https://github.com/PerryLink/dsh-plugin-guide/blob/db20b9783552cd7a60f741492814b94479bd79de/README.md#L207-L220)
+
+作者区分插件退出和宿主数据以及限制。
+
+<details>
+<summary>查看原文（14行）</summary>
+
+```text
+## 权限与数据
+
+- **权限**：`package.json#dshWorkshop.permissions` 只声明 `filesystem:read`。插件在 `apply()` 时读取包内 `SKILL.md`，技能正文的相对引用通过目录型 `resourceBase` 解析到包内 `docs/`。
+- **数据**：不写 workspace、不写 profile 之外的位置；不装遥测、分析、广告或托管账号，也不向 PerryLink 发送任何数据（见 [PRIVACY.md](PRIVACY.md)）。宿主自己的会话/日志存储由宿主控制其保留策略。
+- **卸载**：移除包只删代码，不删宿主日志、workspace 文件或你已经产出的文档。
+
+## 已知限制
+
+- **指南不产生判定。** 本包没有 judge 能力：既不能把插件标成 pass，也不能把它标成 fail；判定只来自 `dsh-standards` 实际跑出的结果。
+- **FLOW 运行时仍是草案。** `dsh-flow-collect` 生成 `dsh-flow-evidence/2` 证据，运行时覆盖 J1/J2/J4/J6；J3/J5/J7/J8 仍是 static/blocked（部分只到 fixture 级），浏览器渲染没有探针——所以「只跑了几个 journey」必须写成 `not-run`（见 [docs/flow.md](docs/flow.md)）。
+- **BOOST 的实测样例是 fixture / 合成采集，另有一条真实 provider 复测。** 都不是生产基线；LEV-3、LEV-6、LEV-7 证据最强，其中 LEV-6 于 2026-11-07 在真实 DeepSeek API 上复测前缀缓存（90.7% vs 0%，构造臂、单包/单模型/单宿主），其余只有 loader/context 级 fixture；没有证据就是 `not-measured`（见 [docs/boost.md](docs/boost.md)）。
+- **规则随宿主演进。** 基线是 2026-11-14 的 DSH `0.2.2-rc.3`（npm `next`；`latest` 仍是 `0.2.2-rc.1`）/ Cordis `4.1.0` / Node `>=24.9.0`；历史基线 2026-11-04 为 DSH `0.2.2-alpha.3` / Cordis `4.0.6-alpha.2`，`ctx.menus` 在 `0.2.2-alpha.3` 已移除；`engines.dsh` 自 `0.2.1-alpha.4` 起单独决定版本走廊（见 [docs/levels.md](docs/levels.md)）。
+- **`dsh.standards` 占位不是成绩。** `package.json` 里 entry/flow = `not-run`、boost = `not-measured`、`evidence: null`，它只是占位。
+- **0.3.x 停在旧形态。** 0.3.x 是 deprecated 的旧产品线；构建/脚手架能力现在在 `dsh-primer`，本包不再提供 CLI。
+```
+
+</details>
+
+**依据 3 · 源码核查**：[index.js:37-55](https://github.com/PerryLink/dsh-plugin-guide/blob/db20b9783552cd7a60f741492814b94479bd79de/index.js#L37-L55)
+
+技能条目由 effect 管理，代码范围不删除会话。
+
+<details>
+<summary>查看原文（19行）</summary>
+
+```text
+/**
+ * Register the guide skill. Registration is an effect: the disposer returned
+ * by `ctx.skills.register()` removes the contribution on unload.
+ * @param ctx - Cordis context with the injected `skills` service.
+ */
+export function apply(ctx) {
+  const skillPath = join(packageRoot, 'SKILL.md')
+  const { description, body } = splitFrontmatter(readFileSync(skillPath, 'utf8'))
+  ctx.effect(() =>
+    ctx.skills.register({
+      name: 'dsh-plugin-guide',
+      source: 'bundled',
+      description:
+        description
+        ?? 'DSH plugin quality guide: ENTRY, FLOW, and BOOST layers, with check routing and evidence rules.',
+      content: body,
+      resourceBase: { kind: 'directory', path: packageRoot },
+    }),
+  )
 ```
 
 </details>
 
 #### 缺口
 
-- 没有同类评审任务的耗时、漏检率或上下文开销对照。
-  **影响**：不能证明指南使评审更快或质量更高。
-  **进一步探讨**：同批插件对比人工文档阅读与Skill辅助，统计证据误称、漏项及人工时间。
+- 实际部署和日常维护工时未知
+  **影响**：很难判断低频团队是否需要接入
+  **进一步探讨**：用同一审批任务比较读固定手册和启用技能的耗时及回退操作。
 
 <a id="research-q05"></a>
 
 <a id="detail-section-15"></a>
 
-### Q05 · 能否从路由边界形成新的验证方向？
+### Q05 · 什么验证能判断版本绑定的检查交接卡是否值得维护？
 
 **研究主题**：新假设与验证
 
 #### 完整回答
 
-可提出固定版本路由卡片的未验证假设。Q03发现知识正文固定而外部main链接及npx工具会漂移，若每次评审把指南版本、checker精确版本、规则提交和原始结果绑定成卡片，可能减少跨版本误解。最小验证是在工具升级前后重跑同组插件，比较无法解释的结论变化和维护卡片的时间；若变化已能由现有日志解释，或维护负担超过收益，就不应增加这层结构。它不是本组件已实现的能力，也不能由此推断真实市场需求。
+可验证的设计是为每次评审保存一张版本绑定卡，联合记录指南提交、规则版本、检查器版本、宿主版本和各层证据原件，让复核者能指出差异来自规则、宿主还是执行范围。现有技能描述证据组成，清单里的证据占位和外部无版本命令并未完成这种联结。取同一插件的两套宿主配置并故意改变一个外部规则版本，比较普通说明与交接卡在盲评中的结论变更归因准确度、缺证据误报率和人工维护分钟数。若归因无改善或维护抵消收益，应继续保存原有资料，不加新卡片。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[SKILL.md:38-44](https://github.com/PerryLink/dsh-plugin-guide/blob/b7d2fa52d6d6cce7a992fc25ba7086ce31afa69b/SKILL.md#L38-L44)
+**依据 1 · 源码核查**：[SKILL.md:40-55](https://github.com/PerryLink/dsh-plugin-guide/blob/db20b9783552cd7a60f741492814b94479bd79de/SKILL.md#L40-L55)
 
-外部命令未固定精确版本。
+当前路径给出证据要素但无跨工具共同版本约束。
+
+<details>
+<summary>查看原文（16行）</summary>
 
 ```text
+## Route the work
+
 - **Run a check:** `npx dsh-standards <plugin-dir> --scope entry --entry-claim static`
   for recognition; add a host/runtime when claiming runtime.
 - **Three-layer self-check:** `npx -p dsh-standards dsh-levels <plugin-dir> --format json`.
@@ -572,22 +711,28 @@ the source document and state what was not run.
   `dsh-plugin-dev` command belongs to `dsh-primer`, not to this guide.
 - **Read the rules:** `dsh-plugin-spec`; **read the guide:** this package;
   **run the checks:** `dsh-standards`.
+
+## Evidence rules
+
+- `static` ≠ `runtime`; `recognized` ≠ `pass`; `not-run` ≠ `pass`.
+- A PASS needs a command, artifact, environment, and date.
+- BOOST evidence is per practice, not per plugin.
+- If evidence is missing, write `not-run`, `not-measured`, or `incomplete`.
 ```
 
-**依据 2 · 源码核查**：[docs/entry.md:16-18](https://github.com/PerryLink/dsh-plugin-guide/blob/b7d2fa52d6d6cce7a992fc25ba7086ce31afa69b/docs/entry.md#L16-L18)
+</details>
 
-规则链接指向main。
+**依据 2 · 源码核查**：[package.json:119-124](https://github.com/PerryLink/dsh-plugin-guide/blob/db20b9783552cd7a60f741492814b94479bd79de/package.json#L119-L124)
+
+生命周期证据位为空，未实现交接卡。
 
 ```text
-The exact rule IDs and evidence rules are in
-[`31-DSH-ENTRY`](https://github.com/PerryLink/dsh-standards/blob/main/31-DSH-ENTRY%E5%85%A5%E9%97%A8%E8%A7%84%E8%8C%83.md)
-and [`40-checker`](https://github.com/PerryLink/dsh-standards/tree/main/40-checker).
+    "evidence": {
+      "install": null,
+      "failureIsolation": null,
+      "hotReload": null,
+      "remove": null
+    }
 ```
-
-#### 缺口
-
-- 版本绑定卡片尚未实现、效果未知。
-  **影响**：不计入现有采用优势。
-  **进一步探讨**：用固定样本升级对照检验解释率和维护时间。
 
 [返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)

@@ -1,0 +1,447 @@
+{
+    "schema_version": 4,
+    "id": "64305ff47de69cbe63834231c5487193",
+    "identity": "github:1336020747:root",
+    "slug": "dsh-hub-managers--dsh-hub-plugin",
+    "data": {
+        "catalog.plugins": {
+            "id": "github:1336020747:root",
+            "repository_id": 1336020747,
+            "component_id": "root",
+            "repository": "dsh-hub-managers/dsh-hub-plugin",
+            "path": "",
+            "aliases": [],
+            "name": "DSH Hub",
+            "entry_type": "plugin",
+            "technical_category": "tools-integration",
+            "business_category": "software-delivery",
+            "tags": [],
+            "availability": "unknown",
+            "research_depth": "source",
+            "fingerprints": {
+                "directory": "1d762113874cb0390dd7b1a94fe3f67a4da315928bae01bce819a47429ab9f22",
+                "code": "c45a178ec37c8c44c9faad05289d34c649af12ff",
+                "maintenance": "10d7fb65ce34ce03cf4187d4b7fb6e0614a3eef2de134a7ff26d9593a622bdd2"
+            },
+            "sources": [
+                {
+                    "id": "2026-12-03-01-github-1336020747-root-directory-0",
+                    "url": "https://github.com/0xsline/awesome-deepseek-harness",
+                    "revision": "e080d529318c1131c7e17e6a85ce7b5e108e8c5d",
+                    "retrieved_at": "2026-12-03T03:38:08.709Z",
+                    "membership": "present"
+                }
+            ],
+            "evidence": [
+                {
+                    "id": "2026-12-03-01-github-1336020747-root-author",
+                    "kind": "author_claim",
+                    "url": "https://github.com/dsh-hub-managers/dsh-hub-plugin/blob/c45a178ec37c8c44c9faad05289d34c649af12ff/README.md",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/dsh-hub-managers/dsh-hub-plugin",
+                            "commit": "c45a178ec37c8c44c9faad05289d34c649af12ff",
+                            "path": "README.md",
+                            "content_sha256": "dc0f031db76f1c3e2b01a13e65b6b27f7bbbb600ac437acbdd8c70f8d89d76c4"
+                        }
+                    ],
+                    "revision": "c45a178ec37c8c44c9faad05289d34c649af12ff",
+                    "captured_at": "2026-12-03T03:38:08.709Z",
+                    "summary": "在 DSH Web 设置内查询社区插件目录，并把候选的安装请求发送到当前 DSH 会话。",
+                    "artifact": "data/runs/2026-12-03-01/dsh-hub-managers--dsh-hub-plugin/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "功能摘要根据作者固定版本材料归纳，不是逐字引文或独立效果验证。"
+                    ]
+                },
+                {
+                    "id": "2026-12-03-01-github-1336020747-root-source",
+                    "kind": "source_inspection",
+                    "url": "https://github.com/dsh-hub-managers/dsh-hub-plugin/blob/c45a178ec37c8c44c9faad05289d34c649af12ff/README.md",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/dsh-hub-managers/dsh-hub-plugin",
+                            "commit": "c45a178ec37c8c44c9faad05289d34c649af12ff",
+                            "path": "README.md",
+                            "content_sha256": "dc0f031db76f1c3e2b01a13e65b6b27f7bbbb600ac437acbdd8c70f8d89d76c4"
+                        },
+                        {
+                            "repository_url": "https://github.com/dsh-hub-managers/dsh-hub-plugin",
+                            "commit": "c45a178ec37c8c44c9faad05289d34c649af12ff",
+                            "path": "cordis.patch.yml",
+                            "content_sha256": "683ca0f9d2646bf042e3b9a386d7fa91b08d102018e15a972b90a61c75b1eec2"
+                        },
+                        {
+                            "repository_url": "https://github.com/dsh-hub-managers/dsh-hub-plugin",
+                            "commit": "c45a178ec37c8c44c9faad05289d34c649af12ff",
+                            "path": "lib/client.js",
+                            "content_sha256": "4ae3f19b9e767ee68021bc6fd20a0108b7774085fda7a79a21121e71e806a2ad"
+                        },
+                        {
+                            "repository_url": "https://github.com/dsh-hub-managers/dsh-hub-plugin",
+                            "commit": "c45a178ec37c8c44c9faad05289d34c649af12ff",
+                            "path": "lib/index.js",
+                            "content_sha256": "850fd0bd3121d7b48a17d25d3bcdda048e9785f963d099d5e43136896deabd78"
+                        },
+                        {
+                            "repository_url": "https://github.com/dsh-hub-managers/dsh-hub-plugin",
+                            "commit": "c45a178ec37c8c44c9faad05289d34c649af12ff",
+                            "path": "package.json",
+                            "content_sha256": "3e67c08a6f8c73ecd70185552a1168762a4a5b5d68555923a196187040f3de5d"
+                        }
+                    ],
+                    "revision": "c45a178ec37c8c44c9faad05289d34c649af12ff",
+                    "captured_at": "2026-12-03T03:38:08.709Z",
+                    "summary": "核查 README.md、cordis.patch.yml、lib/client.js、lib/index.js、package.json；客户端公开查询目录，从被选条目构造安装提示，调用当前宿主会话的队列入口。",
+                    "artifact": "data/runs/2026-12-03-01/dsh-hub-managers--dsh-hub-plugin/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "只读固定镜像的包、客户端产物、Host 标记和作者文档；未运行或打包，未拉通私有宿主。",
+                        "只执行本工程的统计和结构验证；没有执行目标插件、测试、安装或真实宿主验收。",
+                        "GitHub/npm 活跃度只作采集背景，未核实独立用户采用或同条件收益对照。"
+                    ]
+                }
+            ],
+            "findings": [
+                {
+                    "id": "scenario",
+                    "topic": "positioning",
+                    "basis": "interpretation",
+                    "text": "正在使用 DSH 任务的用户希望就地检索社区插件并转交同一个执行环境。",
+                    "evidence_ids": [
+                        "2026-12-03-01-github-1336020747-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1336020747:root",
+                            "area": "code",
+                            "fingerprint": "c45a178ec37c8c44c9faad05289d34c649af12ff"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-03T03:38:08.709Z",
+                    "status": "current"
+                },
+                {
+                    "id": "mechanism",
+                    "topic": "mechanism",
+                    "basis": "supported",
+                    "text": "客户端公开查询目录，从被选条目构造安装提示，调用当前宿主会话的队列入口。",
+                    "evidence_ids": [
+                        "2026-12-03-01-github-1336020747-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1336020747:root",
+                            "area": "code",
+                            "fingerprint": "c45a178ec37c8c44c9faad05289d34c649af12ff"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-03T03:38:08.709Z",
+                    "status": "current"
+                },
+                {
+                    "id": "scope",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "只读固定镜像的包、客户端产物、Host 标记和作者文档；未运行或打包，未拉通私有宿主。",
+                    "evidence_ids": [
+                        "2026-12-03-01-github-1336020747-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1336020747:root",
+                            "area": "code",
+                            "fingerprint": "c45a178ec37c8c44c9faad05289d34c649af12ff"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-03T03:38:08.709Z",
+                    "status": "current"
+                },
+                {
+                    "id": "distribution",
+                    "topic": "engineering",
+                    "basis": "supported",
+                    "text": "镜像提交提供包所需产物，上游发布构建关系为作者说明。",
+                    "evidence_ids": [
+                        "2026-12-03-01-github-1336020747-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1336020747:root",
+                            "area": "code",
+                            "fingerprint": "c45a178ec37c8c44c9faad05289d34c649af12ff"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-03T03:38:08.709Z",
+                    "status": "current"
+                },
+                {
+                    "id": "dependencies",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |\n| --- | --- | --- | --- |\n| DSH Web、设置插槽 | 必需 | 加载界面 | 没有市场入口 |\n| 可达目录 API | 浏览必需 | 获取目录摘要和状态 | 显示错误 |\n| 当前宿主会话绑定 | 发请求必需 | 排队安装提示 | 提示无会话或绑定失败 |",
+                    "evidence_ids": [
+                        "2026-12-03-01-github-1336020747-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1336020747:root",
+                            "area": "code",
+                            "fingerprint": "c45a178ec37c8c44c9faad05289d34c649af12ff"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-03T03:38:08.709Z",
+                    "status": "current"
+                },
+                {
+                    "id": "cost",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |\n| --- | --- | --- | --- |\n| 首次 | Web 与目录网络 | 唤出市场和确认宿主 | 镜像发布与兼容未验 |\n| 持续 | 目录网络及原任务调用 | 审核候选后发送 | 无净节时实测 |\n| 失败恢复 | 与任务已执行动作有关 | 查提示、任务及 profile | 市场入口不能代回滚外部安装 |",
+                    "evidence_ids": [
+                        "2026-12-03-01-github-1336020747-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1336020747:root",
+                            "area": "code",
+                            "fingerprint": "c45a178ec37c8c44c9faad05289d34c649af12ff"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-03T03:38:08.709Z",
+                    "status": "current"
+                },
+                {
+                    "id": "adoption",
+                    "topic": "adoption",
+                    "basis": "interpretation",
+                    "text": "[Q04](#research-q04) 先浏览并核当前会话和固定候选；来源不清、界面状态与实际结果不一致时，保留原生检查办法。",
+                    "evidence_ids": [
+                        "2026-12-03-01-github-1336020747-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1336020747:root",
+                            "area": "code",
+                            "fingerprint": "c45a178ec37c8c44c9faad05289d34c649af12ff"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-03T03:38:08.709Z",
+                    "status": "current"
+                },
+                {
+                    "id": "value",
+                    "topic": "business_value",
+                    "basis": "interpretation",
+                    "text": "| 效果项 | 当前证据支持 | 尚不能确定 |\n| --- | --- | --- |\n| 目录查找 | 浏览器调用公开 API 与筛选 | 实时覆盖、标签准确性 |\n| 交给 DSH | 发送到当前任务 | 安全检查及实际载入是否完成 |",
+                    "evidence_ids": [
+                        "2026-12-03-01-github-1336020747-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1336020747:root",
+                            "area": "code",
+                            "fingerprint": "c45a178ec37c8c44c9faad05289d34c649af12ff"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-03T03:38:08.709Z",
+                    "status": "current"
+                },
+                {
+                    "id": "engineering",
+                    "topic": "engineering",
+                    "basis": "interpretation",
+                    "text": "[Q02](#research-q02) 将市场查询和实际安装处理分开，错误提示可指向缺会话与网络。",
+                    "evidence_ids": [
+                        "2026-12-03-01-github-1336020747-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1336020747:root",
+                            "area": "code",
+                            "fingerprint": "c45a178ec37c8c44c9faad05289d34c649af12ff"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-03T03:38:08.709Z",
+                    "status": "current"
+                },
+                {
+                    "id": "contribution",
+                    "topic": "mechanism",
+                    "basis": "supported",
+                    "text": "[Q01](#research-q01) 与 [Q02](#research-q02) 将浏览和宿主请求排队连接在同一个设置页。",
+                    "evidence_ids": [
+                        "2026-12-03-01-github-1336020747-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1336020747:root",
+                            "area": "code",
+                            "fingerprint": "c45a178ec37c8c44c9faad05289d34c649af12ff"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-03T03:38:08.709Z",
+                    "status": "current"
+                },
+                {
+                    "id": "critical_question",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "[Q02](#research-q02) 发送提示只是交接状态，安装计划来源、许可、实际加载和回执继续由独立宿主任务处理。",
+                    "evidence_ids": [
+                        "2026-12-03-01-github-1336020747-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1336020747:root",
+                            "area": "code",
+                            "fingerprint": "c45a178ec37c8c44c9faad05289d34c649af12ff"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-03T03:38:08.709Z",
+                    "status": "current"
+                },
+                {
+                    "id": "innovation_hypothesis",
+                    "topic": "ecosystem_gap",
+                    "basis": "unverified",
+                    "text": "[Q04](#research-q04) 设想在提交前可读目标会话和固定候选，减少误投和状态误读。",
+                    "evidence_ids": [
+                        "2026-12-03-01-github-1336020747-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1336020747:root",
+                            "area": "code",
+                            "fingerprint": "c45a178ec37c8c44c9faad05289d34c649af12ff"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-03T03:38:08.709Z",
+                    "status": "current"
+                }
+            ],
+            "last_checked_at": "2026-12-03T03:38:08.709Z",
+            "innovation_scores": {
+                "rubric": "innovation-v1",
+                "revision": "c45a178ec37c8c44c9faad05289d34c649af12ff",
+                "reviewed_at": "2026-12-03T03:38:08.709Z",
+                "status": "current",
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1336020747:root",
+                        "area": "code",
+                        "fingerprint": "c45a178ec37c8c44c9faad05289d34c649af12ff"
+                    }
+                ],
+                "technical": {
+                    "criteria": {
+                        "novelty": 9,
+                        "mechanism": 8,
+                        "transferability": 5,
+                        "simplification": 4
+                    },
+                    "rationale": "[Q01](#research-q01) 使用已有设置插槽和查询 API，[Q02](#research-q02) 借用宿主队列进行轻量接线，相似市场可复用，未实现可核验安装状态。",
+                    "basis": "interpretation",
+                    "score": 26,
+                    "evidence_ids": [
+                        "2026-12-03-01-github-1336020747-root-source"
+                    ]
+                },
+                "business": {
+                    "criteria": {
+                        "workflow": 9,
+                        "delivery": 8,
+                        "reach": 5,
+                        "economics": 4
+                    },
+                    "rationale": "[Q01](#research-q01) 把目录移到用户所在设置，[Q02](#research-q02) 交付候选安装提示，[Q04](#research-q04) 审核和时间负担仍待验。",
+                    "basis": "interpretation",
+                    "score": 26,
+                    "evidence_ids": [
+                        "2026-12-03-01-github-1336020747-root-source"
+                    ]
+                }
+            },
+            "recommendation": {
+                "rubric": "adoption-v1",
+                "decision": "observe",
+                "reason": "经常查找社区插件、已有审核流程的 DSH 用户，可以先查看市场列出的候选和安装状态。相比独自切换网页，可在设置页发给当前会话以继续审查。若来源、版本、目标会话或权限有疑问，就先停在浏览阶段并手工核对。",
+                "criteria": {
+                    "scenario": {
+                        "score": 15,
+                        "rationale": "[Q01](#research-q01) lib/client.js:438-466 给出可重复目录场景，超过偶发；旧有网站已可查，并无失效率或时间证据，未到 23。"
+                    },
+                    "advantage": {
+                        "score": 6,
+                        "rationale": "[Q02](#research-q02) lib/client.js:626-643 有实际会话交接，比无动作的链接方便；仍只排提示，和手工复制的实质安装结果差额未达到 13。"
+                    },
+                    "evidence": {
+                        "score": 13,
+                        "rationale": "[Q01](#research-q01) lib/client.js:451-467 与 [Q02](#research-q02) 608-643 追到真实接线、错误与到达状态，超过局部说明；无同版本端到端操作验证，未到 19。"
+                    },
+                    "cost": {
+                        "score": 10,
+                        "rationale": "[Q03](#research-q03) lib/client.js:451-467 和 628-636 支持关闭浏览、依宿主恢复的退路；相比完全不知故障如何处理可控，但计划确认和已排事项的人工清理仍不轻，未到 15。"
+                    }
+                },
+                "score": 44,
+                "revision": "c45a178ec37c8c44c9faad05289d34c649af12ff",
+                "reviewed_at": "2026-12-03T03:38:08.709Z",
+                "status": "current",
+                "evaluator": "ai",
+                "evidence_ids": [
+                    "2026-12-03-01-github-1336020747-root-source"
+                ],
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1336020747:root",
+                        "area": "code",
+                        "fingerprint": "c45a178ec37c8c44c9faad05289d34c649af12ff"
+                    }
+                ]
+            }
+        },
+        "publication.records": {
+            "id": "github:1336020747:root",
+            "repository": "dsh-hub-managers/dsh-hub-plugin",
+            "path": "",
+            "revision": "c45a178ec37c8c44c9faad05289d34c649af12ff",
+            "fingerprints": {
+                "directory": "1d762113874cb0390dd7b1a94fe3f67a4da315928bae01bce819a47429ab9f22",
+                "code": "c45a178ec37c8c44c9faad05289d34c649af12ff",
+                "maintenance": "10d7fb65ce34ce03cf4187d4b7fb6e0614a3eef2de134a7ff26d9593a622bdd2"
+            },
+            "source_urls": [
+                "https://github.com/0xsline/awesome-deepseek-harness"
+            ],
+            "status": "complete",
+            "checked_at": "2026-12-03T03:06:43Z",
+            "analysis_sha256": "0d3404774072fb03b8b03aa299f1b92188db37df9d5e3a0acda454c46d44272f"
+        },
+        "publication.metadata": "data/catalog/dsh-hub-managers--dsh-hub-plugin/meta.json",
+        "publication.summaries": {
+            "text": "在 DSH Web 设置内查询社区插件目录，并把候选的安装请求发送到当前 DSH 会话。",
+            "revision": "c45a178ec37c8c44c9faad05289d34c649af12ff",
+            "source_url": "https://github.com/dsh-hub-managers/dsh-hub-plugin/blob/c45a178ec37c8c44c9faad05289d34c649af12ff/README.md"
+        },
+        "publication.capabilities": {
+            "revision": "c45a178ec37c8c44c9faad05289d34c649af12ff",
+            "items": {
+                "界面": "宿主设置市场与公开目录筛选",
+                "后台": "将选中的安装询问作为提示排进当前会话"
+            },
+            "table": "| 能力 | 主要用途 | 使用条件与边界 |\n| --- | --- | --- |\n| 查询市场 | 浏览和筛选目录 | 浏览器网络和外部目录服务可达 |\n| 队列交接 | 将候选发到当前宿主任务 | 需要已打开可绑定任务，不等于安装 |\n| 查看详情 | 打开候选的站点详情 | 验收依赖原始材料和宿主实际状态 |"
+        },
+        "publication.advice": {
+            "revision": "c45a178ec37c8c44c9faad05289d34c649af12ff",
+            "text": "[Q04](#research-q04) 先浏览并核当前会话和固定候选；来源不清、界面状态与实际结果不一致时，保留原生检查办法。"
+        },
+        "registry": "data/plugins/dsh-hub-managers--dsh-hub-plugin",
+        "reports": "# DSH Hub\n\n> 在 DSH Web 设置内查询社区插件目录，并把候选的安装请求发送到当前 DSH 会话。\n\n## 研究范围\n\n- **仓库**：[dsh-hub-managers/dsh-hub-plugin](https://github.com/dsh-hub-managers/dsh-hub-plugin)\n- **版本号**：0.2.1（[固定提交 c45a178ec37c8c44c9faad05289d34c649af12ff](https://github.com/dsh-hub-managers/dsh-hub-plugin/tree/c45a178ec37c8c44c9faad05289d34c649af12ff)）\n- **版本日期**：2026-11-17（固定提交日期，北京时间；不是包发布日期）\n\n## 结论状态\n\n镜像运行入口可定位，发布 provenance、远端在线行为与实际安装未获验证。\n\n## 洞察短评\n\n- **用途**：正在使用 DSH 任务的用户希望就地检索社区插件并转交同一个执行环境。\n- **亮点**：[Q01](#research-q01) 与 [Q02](#research-q02) 将浏览和宿主请求排队连接在同一个设置页。\n- **思考**：[Q02](#research-q02) 发送提示只是交接状态，安装计划来源、许可、实际加载和回执继续由独立宿主任务处理。\n- **建议**：[Q04](#research-q04) 设想在提交前可读目标会话和固定候选，减少误投和状态误读。\n\n采用建议：[Q04](#research-q04) 先浏览并核当前会话和固定候选；来源不清、界面状态与实际结果不一致时，保留原生检查办法。\n\n## 核心贡献\n\n[Q01](#research-q01) 与 [Q02](#research-q02) 将浏览和宿主请求排队连接在同一个设置页。\n\n## 关键质疑\n\n[Q02](#research-q02) 发送提示只是交接状态，安装计划来源、许可、实际加载和回执继续由独立宿主任务处理。\n\n<a id=\"innovation\"></a>\n\n## 重点创新推演与最小验证\n\n[Q04](#research-q04) 设想在提交前可读目标会话和固定候选，减少误投和状态误读。\n\n可用获准的有固定版本小样检查 active 会话、排队、独立审批及实际宿主加载状态。\n\n## 场景与替代办法\n\n正在使用 DSH 任务的用户希望就地检索社区插件并转交同一个执行环境。\n\n网站或 GitHub 查阅后人工发提示也可进入同样的审核与执行流程。\n\n## 依赖与流程\n\n| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |\n| --- | --- | --- | --- |\n| DSH Web、设置插槽 | 必需 | 加载界面 | 没有市场入口 |\n| 可达目录 API | 浏览必需 | 获取目录摘要和状态 | 显示错误 |\n| 当前宿主会话绑定 | 发请求必需 | 排队安装提示 | 提示无会话或绑定失败 |\n\n| 步骤 | 执行者与动作 | 成功判据或失败处理 |\n| --- | --- | --- |\n| 查阅 | 用户在宿主设置筛选插件 | 确认候选身份 |\n| 交接 | 按钮把提示排到当前任务 | 看到 sent 后再查任务 |\n| 复核 | 用户核版本授权与宿主结果 | 实际加载及最小功能通过才可判定 |\n\n## 成本与效果\n\n| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |\n| --- | --- | --- | --- |\n| 首次 | Web 与目录网络 | 唤出市场和确认宿主 | 镜像发布与兼容未验 |\n| 持续 | 目录网络及原任务调用 | 审核候选后发送 | 无净节时实测 |\n| 失败恢复 | 与任务已执行动作有关 | 查提示、任务及 profile | 市场入口不能代回滚外部安装 |\n\n| 效果项 | 当前证据支持 | 尚不能确定 |\n| --- | --- | --- |\n| 目录查找 | 浏览器调用公开 API 与筛选 | 实时覆盖、标签准确性 |\n| 交给 DSH | 发送到当前任务 | 安全检查及实际载入是否完成 |\n\n## 研究问题与完整回答\n\n**插件研究总目标**：身处 DSH 的插件使用者如何浏览目录并交给当前任务，哪些审核、安装及确认仍不由市场完成？\n\n<a id=\"research-q01\"></a>\n\n### Q01 · 目录查询和设置入口如何接进宿主？\n\n**研究主题**：场景与需求、功能与机制、贡献与相对优势\n\n#### 完整回答\n\n它适合已经打开 DSH、希望在同一界面查找候选的用户。镜像包的主入口只是空宿主标记，客户端通过导出的 apply 注册设置区。浏览器按范围、分类和已提交的关键词拼接公开目录 URL，不输入搜索词时请求推荐标记，失败显示网络或 HTTP 错误，组件卸载时请求绑定取消。市场把目录状态带入宿主设置；实际范围和清单验证由外部服务数据确定，在固定客户端中没有重新读取仓库对照包身份或安装证明。相比直接在目录网站或 GitHub 打开候选，增量是宿主内搜索筛选与当前会话交接。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[lib/index.js:1-13](https://github.com/dsh-hub-managers/dsh-hub-plugin/blob/c45a178ec37c8c44c9faad05289d34c649af12ff/lib/index.js#L1-L13)\n\nHost 只是安装标记。\n\n<details>\n<summary>查看原文（13行）</summary>\n\n```text\n//#region src/index.ts\n/** DSH Hub host marker plugin.\n*\n* The native marketplace runs in the browser client. This host half anchors\n* the installable bundle in the Cordis plugin tree so DSH can discover its\n* client contribution.\n*/\n/** Host dependencies required by the marker plugin. */\nconst inject = [];\n/** Mount the marker plugin. */\nfunction apply() {}\n//#endregion\nexport { apply, inject };\n```\n\n</details>\n\n**依据 2 · 源码核查**：[lib/client.js:626-648](https://github.com/dsh-hub-managers/dsh-hub-plugin/blob/c45a178ec37c8c44c9faad05289d34c649af12ff/lib/client.js#L626-L648)\n\nWeb 负责注册设置区。\n\n<details>\n<summary>查看原文（23行）</summary>\n\n```text\n\t\t/** Register the DSH Hub marketplace as its own settings section. */\n\t\tfunction apply(ctx) {\n\t\t\tconst install = async (plugin, locale) => {\n\t\t\t\tconst current = ctx.sessions.list.getSnapshot().current;\n\t\t\t\tif (current === void 0) throw new Error(messages[locale].noTask);\n\t\t\t\tconst binding = ctx.sessions.binding(current);\n\t\t\t\tif (binding === void 0) throw new Error(messages[locale].unavailableTask);\n\t\t\t\tawait binding.session.prompt([{\n\t\t\t\t\ttype: \"text\",\n\t\t\t\t\ttext: createInstallPrompt(plugin, locale)\n\t\t\t\t}], \"queue\");\n\t\t\t};\n\t\t\tctx.slots.inject(\"settings.section\", () => ctx.slots.register({\n\t\t\t\tname: \"settings.section\",\n\t\t\t\tid: \"dsh-hub\",\n\t\t\t\torder: 16,\n\t\t\t\tlabel: \"DSH HUB 市场\"\n\t\t\t}, () => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Marketplace, { install })));\n\t\t}\n\t\t//#endregion\n\t\texports.apply = apply;\n\t\texports.createInstallPrompt = createInstallPrompt;\n\t\texports.inject = inject;\n```\n\n</details>\n\n**依据 3 · 源码核查**：[lib/client.js:438-467](https://github.com/dsh-hub-managers/dsh-hub-plugin/blob/c45a178ec37c8c44c9faad05289d34c649af12ff/lib/client.js#L438-L467)\n\n查询携带范围、关键词及分类，取消和显示失败。\n\n<details>\n<summary>查看原文（30行）</summary>\n\n```text\n\t\t\t\t\tlimit: \"24\",\n\t\t\t\t\tsort: \"trending\",\n\t\t\t\t\tscope\n\t\t\t\t});\n\t\t\t\tif (submittedQuery) params.set(\"q\", submittedQuery);\n\t\t\t\telse params.set(\"recommendation\", \"true\");\n\t\t\t\tif (category !== \"全部\") params.set(\"category\", category);\n\t\t\t\treturn `${HUB_URL}/api/v1/plugins?${params}`;\n\t\t\t}, [\n\t\t\t\tcategory,\n\t\t\t\tscope,\n\t\t\t\tsubmittedQuery\n\t\t\t]);\n\t\t\t(0, react.useEffect)(() => {\n\t\t\t\tconst controller = new AbortController();\n\t\t\t\tsetState({ status: \"loading\" });\n\t\t\t\tfetch(endpoint, { signal: controller.signal }).then(async (response) => {\n\t\t\t\t\tif (!response.ok) throw new Error(`HTTP ${response.status}`);\n\t\t\t\t\treturn response.json();\n\t\t\t\t}).then((page) => setState({\n\t\t\t\t\tstatus: \"ready\",\n\t\t\t\t\tpage\n\t\t\t\t}), (error) => {\n\t\t\t\t\tif (!controller.signal.aborted) setState({\n\t\t\t\t\t\tstatus: \"error\",\n\t\t\t\t\t\tmessage: error instanceof Error ? error.message : String(error)\n\t\t\t\t\t});\n\t\t\t\t});\n\t\t\t\treturn () => controller.abort();\n\t\t\t}, [endpoint]);\n```\n\n</details>\n\n**依据 4 · 作者声明**：[README.md:29-37](https://github.com/dsh-hub-managers/dsh-hub-plugin/blob/c45a178ec37c8c44c9faad05289d34c649af12ff/README.md#L29-L37)\n\n作者定义清单验证范围及市场定位。\n\n```text\n## 它是什么\n\nDSH Hub 是 [dsh-hub.cc](https://dsh-hub.cc) 的原生 DSH 插件。安装后，设置左侧会出现与“插件”并列的 **DSH HUB 市场**，无需离开 DSH 即可搜索、筛选并发起插件安装。\n\n- **原生界面**：复用 DSH 的颜色、间距和交互语言，支持深浅色主题与移动端布局。\n- **清单验证**：默认优先展示根目录 `package.json` 声明了 `dsh.bundle.patch` 的仓库。\n- **完整目录**：可切换查看 `dsh-plugin` Topic 下的全部仓库，并明确标记可安装状态。\n- **先审核再安装**：安装按钮只把请求交给当前 DSH 任务；仓库、Commit、清单、脚本、校验值和权限仍需审核。\n- **中英文界面**：插件内可直接切换中文和 English。\n```\n\n#### 缺口\n\n- 目录服务实际新鲜度和验证规则不能从镜像确定\n  **影响**：安装状态标签可信度须另核\n  **进一步探讨**：对照固定项目和上游安装包的真实清单及提交\n\n<a id=\"research-q02\"></a>\n\n### Q02 · 按钮发送后何时能称插件已经安装？\n\n**研究主题**：功能与机制、缺陷与关键质疑、工程质量与复用\n\n#### 完整回答\n\n当前固定镜像的按钮先检查本条安装状态，在 unsupported 时禁用，其他状态下调用客户端 install。它查当前宿主会话和绑定，找不到任一环节就报错；有绑定时只把以仓库名和站点 URL 生成的一段短安装提示排进会话，成功回调显示 sent。README 描述核对提交、脚本、校验值和权限以及用户确认后安装；固定代码并不自己获取或校验计划内容，也没有回读安装后的宿主清单或等待启动。任务收到提示之后，另需操作者用可信材料检查 Commit、包产物和授权，最终以宿主加载与最小操作回执核实。这个区分防止把送达 UI 当作安装完成。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[lib/client.js:405-407](https://github.com/dsh-hub-managers/dsh-hub-plugin/blob/c45a178ec37c8c44c9faad05289d34c649af12ff/lib/client.js#L405-L407)\n\n静态提示仅含名字及远端安装说明 URL。\n\n```text\n\t\tfunction createInstallPrompt(plugin, locale = \"zh\") {\n\t\t\tif (locale === \"en\") return `Install the DSH plugin ${plugin.fullName} by following ${HUB_URL}/install/${plugin.owner}/${plugin.name}.md?lang=en.`;\n\t\t\treturn `请按照 ${HUB_URL}/install/${plugin.owner}/${plugin.name}.md 安装 DSH 插件 ${plugin.fullName}。`;\n```\n\n**依据 2 · 源码核查**：[lib/client.js:608-617](https://github.com/dsh-hub-managers/dsh-hub-plugin/blob/c45a178ec37c8c44c9faad05289d34c649af12ff/lib/client.js#L608-L617)\n\n按状态允许发出，显示的反馈是 sent。\n\n<details>\n<summary>查看原文（10行）</summary>\n\n```text\n\t\t\t\t\t\t\t\t\t}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(\"button\", {\n\t\t\t\t\t\t\t\t\t\tclassName: \"dsh-hub-install\",\n\t\t\t\t\t\t\t\t\t\ttype: \"button\",\n\t\t\t\t\t\t\t\t\t\tdisabled: sending === plugin.id || plugin.installability === \"unsupported\",\n\t\t\t\t\t\t\t\t\t\tonClick: () => {\n\t\t\t\t\t\t\t\t\t\t\tsetSending(plugin.id);\n\t\t\t\t\t\t\t\t\t\t\tsetFeedback(null);\n\t\t\t\t\t\t\t\t\t\t\tinstall(plugin, locale).then(() => setFeedback(dictionary.sent(plugin.fullName)), (error) => setFeedback(error instanceof Error ? error.message : String(error))).finally(() => setSending(null));\n\t\t\t\t\t\t\t\t\t\t},\n\t\t\t\t\t\t\t\t\t\tchildren: plugin.installability === \"unsupported\" ? dictionary.unsupported : sending === plugin.id ? dictionary.sending : dictionary.install\n```\n\n</details>\n\n**依据 3 · 源码核查**：[lib/client.js:626-643](https://github.com/dsh-hub-managers/dsh-hub-plugin/blob/c45a178ec37c8c44c9faad05289d34c649af12ff/lib/client.js#L626-L643)\n\n实际查当前会话并 queue prompt，不调用宿主安装。\n\n<details>\n<summary>查看原文（18行）</summary>\n\n```text\n\t\t/** Register the DSH Hub marketplace as its own settings section. */\n\t\tfunction apply(ctx) {\n\t\t\tconst install = async (plugin, locale) => {\n\t\t\t\tconst current = ctx.sessions.list.getSnapshot().current;\n\t\t\t\tif (current === void 0) throw new Error(messages[locale].noTask);\n\t\t\t\tconst binding = ctx.sessions.binding(current);\n\t\t\t\tif (binding === void 0) throw new Error(messages[locale].unavailableTask);\n\t\t\t\tawait binding.session.prompt([{\n\t\t\t\t\ttype: \"text\",\n\t\t\t\t\ttext: createInstallPrompt(plugin, locale)\n\t\t\t\t}], \"queue\");\n\t\t\t};\n\t\t\tctx.slots.inject(\"settings.section\", () => ctx.slots.register({\n\t\t\t\tname: \"settings.section\",\n\t\t\t\tid: \"dsh-hub\",\n\t\t\t\torder: 16,\n\t\t\t\tlabel: \"DSH HUB 市场\"\n\t\t\t}, () => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Marketplace, { install })));\n```\n\n</details>\n\n**依据 4 · 作者声明**：[README.md:60-71](https://github.com/dsh-hub-managers/dsh-hub-plugin/blob/c45a178ec37c8c44c9faad05289d34c649af12ff/README.md#L60-L71)\n\n作者描述交给当前任务后的预期步骤。\n\n<details>\n<summary>查看原文（12行）</summary>\n\n````text\n## 安装请求如何流转\n\n```text\n选择插件\n  → DSH Hub 获取该仓库的安装计划\n  → 当前 DSH 任务核对仓库、精确 Commit 和 bundle 清单\n  → 检查生命周期脚本、profile 权限与 pnpm store\n  → 用户确认后由 DSH 执行安装\n  → 最小启动验证并回报结果\n```\n\nDSH Hub 不绕过 DSH 的权限系统，也不会在点击按钮时直接运行第三方代码。客户端只读取公开目录 API，并把安装请求排入当前任务。\n````\n\n</details>\n\n#### 缺口\n\n- 当前会话如何处理远端计划及是否逐项确认未测试\n  **影响**：不能证明移交流程可靠或有固化审批\n  **进一步探讨**：用已信任候选和无操作的查看任务检查排队内容及用户确认方式\n\n<a id=\"research-q03\"></a>\n\n### Q03 · 固定发布镜像能证明哪些构建与兼容？\n\n**研究主题**：依赖、兼容与流程、效果与总成本、缺陷与关键质疑\n\n#### 完整回答\n\n该项目是发布镜像，仓库提供 JS 产物、补丁和包导出。作者称真正构建来自上游 monorepo；未见本轮镜像和上游特定提交的一一绑定记录，当前只把镜像字节当作已检产物，不从上游说明推断可重现构建。客户端依赖 Web runtime 的会话与设置插槽，也依赖目录网络可达；设置区本身成功出现不代表在线目录正常或外部安装规则固定。现金与资源成本依浏览器和宿主环境；人工要审核候选及时效性、确认会话上下文、核对宿主实际安装结果。遇到服务不可达或描述不一致时，可以关闭市场入口并回到原生插件操作，已排进宿主会话的提示和已执行的动作要在会话及 profile 中分别确认。\n\n#### 证据与依据\n\n**依据 1 · 作者声明**：[README.md:82-100](https://github.com/dsh-hub-managers/dsh-hub-plugin/blob/c45a178ec37c8c44c9faad05289d34c649af12ff/README.md#L82-L100)\n\n作者说明镜像与上游发布关系，没有在此段提供 commit 绑定。\n\n<details>\n<summary>查看原文（19行）</summary>\n\n```text\n## 仓库结构\n\n源码与构建都在上游 monorepo；公开镜像仓库只保存构建产物。\n\n| 仓库 | 作用 |\n| --- | --- |\n| [dsh-hub-managers/dsh-hub](https://github.com/dsh-hub-managers/dsh-hub) | 源码、站点、CI 与发布；插件源码位于 `packages/dsh-hub` |\n| [dsh-hub-managers/dsh-hub-plugin](https://github.com/dsh-hub-managers/dsh-hub-plugin) | 发布镜像，只保存构建产物 `lib/`，供 `dsh plugin add github:...` 直接安装 |\n\n镜像仓库的 `lib/` 由上游 CI 覆盖，**请勿在那里修改代码**；如需发布到 npm，也请在上游仓库执行。\n\n| 路径（上游） | 用途 |\n| --- | --- |\n| `packages/dsh-hub/src/client.tsx` | DSH 设置页、目录查询与安装请求交互 |\n| `packages/dsh-hub/src/index.ts` | Host 侧插件入口 |\n| `packages/dsh-hub/cordis.patch.yml` | 安装到 profile 的 DSH bundle patch |\n| `packages/dsh-hub/tests/` | 注册入口与安装 Prompt 测试 |\n\n构建产物 `lib/` 不进入上游版本库，由 CI 构建。\n```\n\n</details>\n\n**依据 2 · 源码核查**：[package.json:7-42](https://github.com/dsh-hub-managers/dsh-hub-plugin/blob/c45a178ec37c8c44c9faad05289d34c649af12ff/package.json#L7-L42)\n\n主入口、客户端和 Web 声明在镜像中。\n\n<details>\n<summary>查看原文（36行）</summary>\n\n```text\n  \"types\": \"lib/index.d.ts\",\n  \"repository\": {\n    \"type\": \"git\",\n    \"url\": \"git+https://github.com/dsh-hub-managers/dsh-hub.git\",\n    \"directory\": \"packages/dsh-hub\"\n  },\n  \"exports\": {\n    \".\": {\n      \"types\": \"./lib/index.d.ts\",\n      \"default\": \"./lib/index.js\"\n    },\n    \"./client\": \"./lib/client.js\",\n    \"./cordis.patch.yml\": \"./cordis.patch.yml\",\n    \"./package.json\": \"./package.json\"\n  },\n  \"publishConfig\": {\n    \"access\": \"public\"\n  },\n  \"files\": [\n    \"lib/index.js\",\n    \"lib/index.d.ts\",\n    \"lib/client.js\",\n    \"lib/client.js.map\",\n    \"cordis.patch.yml\",\n    \"README.md\"\n  ],\n  \"scripts\": {\n    \"build\": \"tsdown && node scripts/write-cordis-patch.mjs\",\n    \"lint\": \"tsc --noEmit\",\n    \"test\": \"vitest run\",\n    \"prepack\": \"pnpm build\"\n  },\n  \"dsh\": {\n    \"bundle\": {\n      \"patch\": \"./cordis.patch.yml\"\n    },\n```\n\n</details>\n\n**依据 3 · 源码核查**：[lib/client.js:451-467](https://github.com/dsh-hub-managers/dsh-hub-plugin/blob/c45a178ec37c8c44c9faad05289d34c649af12ff/lib/client.js#L451-L467)\n\n目录依赖网络，异常呈可读状态。\n\n<details>\n<summary>查看原文（17行）</summary>\n\n```text\n\t\t\t(0, react.useEffect)(() => {\n\t\t\t\tconst controller = new AbortController();\n\t\t\t\tsetState({ status: \"loading\" });\n\t\t\t\tfetch(endpoint, { signal: controller.signal }).then(async (response) => {\n\t\t\t\t\tif (!response.ok) throw new Error(`HTTP ${response.status}`);\n\t\t\t\t\treturn response.json();\n\t\t\t\t}).then((page) => setState({\n\t\t\t\t\tstatus: \"ready\",\n\t\t\t\t\tpage\n\t\t\t\t}), (error) => {\n\t\t\t\t\tif (!controller.signal.aborted) setState({\n\t\t\t\t\t\tstatus: \"error\",\n\t\t\t\t\t\tmessage: error instanceof Error ? error.message : String(error)\n\t\t\t\t\t});\n\t\t\t\t});\n\t\t\t\treturn () => controller.abort();\n\t\t\t}, [endpoint]);\n```\n\n</details>\n\n**依据 4 · 源码核查**：[lib/client.js:628-636](https://github.com/dsh-hub-managers/dsh-hub-plugin/blob/c45a178ec37c8c44c9faad05289d34c649af12ff/lib/client.js#L628-L636)\n\n已经入队的请求属于宿主会话。\n\n```text\n\t\t\tconst install = async (plugin, locale) => {\n\t\t\t\tconst current = ctx.sessions.list.getSnapshot().current;\n\t\t\t\tif (current === void 0) throw new Error(messages[locale].noTask);\n\t\t\t\tconst binding = ctx.sessions.binding(current);\n\t\t\t\tif (binding === void 0) throw new Error(messages[locale].unavailableTask);\n\t\t\t\tawait binding.session.prompt([{\n\t\t\t\t\ttype: \"text\",\n\t\t\t\t\ttext: createInstallPrompt(plugin, locale)\n\t\t\t\t}], \"queue\");\n```\n\n#### 缺口\n\n- 发布产物来源映射、安装后宿主行为及外部服务可得性未核\n  **影响**：无法为非受控环境提供兼容承诺\n  **进一步探讨**：如需要安装，先固定候选身份和产物来源再独立验收\n\n<a id=\"research-q04\"></a>\n\n### Q04 · 市场流程何时值得用，怎样确认交付到哪个会话？\n\n**研究主题**：采用判断、新假设与验证\n\n#### 完整回答\n\n适合常找 DSH 插件且已有基本审核办法的使用者观察目录和状态。先在新会话里核对候选身份、外部安装说明所指提交与目标 profile，再决定是否发送。看到提示送达后，仍需查看实际同意步骤、最终加载结果和如何退出。未知仓库或工作会话已含重要待处理要求时，可暂不排队，保留目录详情链接手工核对。设想加入排队前的只读回执预览，显示目标会话、确定的候选版本及当前只是送达还是有宿主验收。用并行两个会话对照目前发送和显式会话回执的误投次数；若操作惯例已足够明确，则不增加表单负担。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[lib/client.js:608-617](https://github.com/dsh-hub-managers/dsh-hub-plugin/blob/c45a178ec37c8c44c9faad05289d34c649af12ff/lib/client.js#L608-L617)\n\n用户只看到发送成功或失败。\n\n<details>\n<summary>查看原文（10行）</summary>\n\n```text\n\t\t\t\t\t\t\t\t\t}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(\"button\", {\n\t\t\t\t\t\t\t\t\t\tclassName: \"dsh-hub-install\",\n\t\t\t\t\t\t\t\t\t\ttype: \"button\",\n\t\t\t\t\t\t\t\t\t\tdisabled: sending === plugin.id || plugin.installability === \"unsupported\",\n\t\t\t\t\t\t\t\t\t\tonClick: () => {\n\t\t\t\t\t\t\t\t\t\t\tsetSending(plugin.id);\n\t\t\t\t\t\t\t\t\t\t\tsetFeedback(null);\n\t\t\t\t\t\t\t\t\t\t\tinstall(plugin, locale).then(() => setFeedback(dictionary.sent(plugin.fullName)), (error) => setFeedback(error instanceof Error ? error.message : String(error))).finally(() => setSending(null));\n\t\t\t\t\t\t\t\t\t\t},\n\t\t\t\t\t\t\t\t\t\tchildren: plugin.installability === \"unsupported\" ? dictionary.unsupported : sending === plugin.id ? dictionary.sending : dictionary.install\n```\n\n</details>\n\n**依据 2 · 源码核查**：[lib/client.js:628-636](https://github.com/dsh-hub-managers/dsh-hub-plugin/blob/c45a178ec37c8c44c9faad05289d34c649af12ff/lib/client.js#L628-L636)\n\n提交瞬间取当前会话，任务身份由宿主当时状态决定。\n\n```text\n\t\t\tconst install = async (plugin, locale) => {\n\t\t\t\tconst current = ctx.sessions.list.getSnapshot().current;\n\t\t\t\tif (current === void 0) throw new Error(messages[locale].noTask);\n\t\t\t\tconst binding = ctx.sessions.binding(current);\n\t\t\t\tif (binding === void 0) throw new Error(messages[locale].unavailableTask);\n\t\t\t\tawait binding.session.prompt([{\n\t\t\t\t\ttype: \"text\",\n\t\t\t\t\ttext: createInstallPrompt(plugin, locale)\n\t\t\t\t}], \"queue\");\n```\n\n**依据 3 · 作者声明**：[README.md:60-71](https://github.com/dsh-hub-managers/dsh-hub-plugin/blob/c45a178ec37c8c44c9faad05289d34c649af12ff/README.md#L60-L71)\n\n作者给出从交接到加载验证的预期。\n\n<details>\n<summary>查看原文（12行）</summary>\n\n````text\n## 安装请求如何流转\n\n```text\n选择插件\n  → DSH Hub 获取该仓库的安装计划\n  → 当前 DSH 任务核对仓库、精确 Commit 和 bundle 清单\n  → 检查生命周期脚本、profile 权限与 pnpm store\n  → 用户确认后由 DSH 执行安装\n  → 最小启动验证并回报结果\n```\n\nDSH Hub 不绕过 DSH 的权限系统，也不会在点击按钮时直接运行第三方代码。客户端只读取公开目录 API，并把安装请求排入当前任务。\n````\n\n</details>\n\n#### 缺口\n\n- 用户是否常发生误投或把送达理解为安装未知\n  **影响**：功能改进假设未验证\n  **进一步探讨**：分别给两个测试会话排送受控请求，比对误投和完成状态理解\n\n## 工程统计\n\n统计范围：git tracked files at exact commit; component scope only；组件：根；内容摘要：a9a893d5587671c86c536a8d0dcaad4152b0ad4acfe77dc926c7379919297b98。sloc 0.3.2，TypeScript 5.9.3。\n\n仅统计 Markdown 和指定的 JavaScript／TypeScript 扩展名；Python 等其他语言不纳入，表格不代表全语言代码规模。\n\n| 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |\n|---|---|---:|---:|---:|---:|---:|\n| .js | source | 2 | 666 | 649 | 57 | — |\n| .md | source | 1 | 138 | — | — | 1285 |\n\n排除 1 项，解析错误 0 项；默认排除规则是启发式，源文件与打包产物可能重复，不能从行数推算原创量或工时。Markdown 字数与代码行分别计量，未知不填0。\n\n## 能力清单\n\n| 能力 | 主要用途 | 使用条件与边界 |\n| --- | --- | --- |\n| 查询市场 | 浏览和筛选目录 | 浏览器网络和外部目录服务可达 |\n| 队列交接 | 将候选发到当前宿主任务 | 需要已打开可绑定任务，不等于安装 |\n| 查看详情 | 打开候选的站点详情 | 验收依赖原始材料和宿主实际状态 |\n\n## 工程亮点\n\n[Q02](#research-q02) 将市场查询和实际安装处理分开，错误提示可指向缺会话与网络。\n\n## 验证与边界\n\n- 已检查：作者 README、包清单、源码路径 README.md、cordis.patch.yml、lib/client.js、lib/index.js、package.json 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。\n- 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。\n- 边界：只读固定镜像的包、客户端产物、Host 标记和作者文档；未运行或打包，未拉通私有宿主。\n- 下一步：可用获准的有固定版本小样检查 active 会话、排队、独立审批及实际宿主加载状态。\n"
+    },
+    "artifacts": {
+        "data/runs/2026-12-03-01/dsh-hub-managers--dsh-hub-plugin/REVIEWED-SOURCE.json": {
+            "content": "{\n  \"repository\": \"dsh-hub-managers/dsh-hub-plugin\",\n  \"revision\": \"c45a178ec37c8c44c9faad05289d34c649af12ff\",\n  \"component\": \"\",\n  \"inspected_paths\": [\n    \"README.md\",\n    \"package.json\",\n    \"cordis.patch.yml\",\n    \"lib/client.js\",\n    \"lib/index.js\"\n  ],\n  \"research_questions\": {\n    \"goal\": \"身处 DSH 的插件使用者如何浏览目录并交给当前任务，哪些审核、安装及确认仍不由市场完成？\",\n    \"questions\": [\n      {\n        \"id\": \"Q01\",\n        \"topics\": [\n          \"scenario\",\n          \"mechanism\",\n          \"contribution\"\n        ],\n        \"question\": \"目录查询和设置入口如何接进宿主？\",\n        \"answer\": \"它适合已经打开 DSH、希望在同一界面查找候选的用户。镜像包的主入口只是空宿主标记，客户端通过导出的 apply 注册设置区。浏览器按范围、分类和已提交的关键词拼接公开目录 URL，不输入搜索词时请求推荐标记，失败显示网络或 HTTP 错误，组件卸载时请求绑定取消。市场把目录状态带入宿主设置；实际范围和清单验证由外部服务数据确定，在固定客户端中没有重新读取仓库对照包身份或安装证明。相比直接在目录网站或 GitHub 打开候选，增量是宿主内搜索筛选与当前会话交接。\",\n        \"evidence\": [\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"lib/index.js\",\n            \"line_start\": 1,\n            \"line_end\": 13,\n            \"observation\": \"Host 只是安装标记。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"lib/client.js\",\n            \"line_start\": 626,\n            \"line_end\": 648,\n            \"observation\": \"Web 负责注册设置区。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"lib/client.js\",\n            \"line_start\": 438,\n            \"line_end\": 467,\n            \"observation\": \"查询携带范围、关键词及分类，取消和显示失败。\"\n          },\n          {\n            \"kind\": \"author_claim\",\n            \"source_path\": \"README.md\",\n            \"line_start\": 29,\n            \"line_end\": 37,\n            \"observation\": \"作者定义清单验证范围及市场定位。\"\n          }\n        ],\n        \"status\": \"partial\",\n        \"unknowns\": [\n          {\n            \"issue\": \"目录服务实际新鲜度和验证规则不能从镜像确定\",\n            \"impact\": \"安装状态标签可信度须另核\",\n            \"next_step\": \"对照固定项目和上游安装包的真实清单及提交\"\n          }\n        ]\n      },\n      {\n        \"id\": \"Q02\",\n        \"topics\": [\n          \"mechanism\",\n          \"limitations\",\n          \"engineering\"\n        ],\n        \"question\": \"按钮发送后何时能称插件已经安装？\",\n        \"answer\": \"当前固定镜像的按钮先检查本条安装状态，在 unsupported 时禁用，其他状态下调用客户端 install。它查当前宿主会话和绑定，找不到任一环节就报错；有绑定时只把以仓库名和站点 URL 生成的一段短安装提示排进会话，成功回调显示 sent。README 描述核对提交、脚本、校验值和权限以及用户确认后安装；固定代码并不自己获取或校验计划内容，也没有回读安装后的宿主清单或等待启动。任务收到提示之后，另需操作者用可信材料检查 Commit、包产物和授权，最终以宿主加载与最小操作回执核实。这个区分防止把送达 UI 当作安装完成。\",\n        \"evidence\": [\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"lib/client.js\",\n            \"line_start\": 405,\n            \"line_end\": 407,\n            \"observation\": \"静态提示仅含名字及远端安装说明 URL。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"lib/client.js\",\n            \"line_start\": 608,\n            \"line_end\": 617,\n            \"observation\": \"按状态允许发出，显示的反馈是 sent。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"lib/client.js\",\n            \"line_start\": 626,\n            \"line_end\": 643,\n            \"observation\": \"实际查当前会话并 queue prompt，不调用宿主安装。\"\n          },\n          {\n            \"kind\": \"author_claim\",\n            \"source_path\": \"README.md\",\n            \"line_start\": 60,\n            \"line_end\": 71,\n            \"observation\": \"作者描述交给当前任务后的预期步骤。\"\n          }\n        ],\n        \"status\": \"partial\",\n        \"unknowns\": [\n          {\n            \"issue\": \"当前会话如何处理远端计划及是否逐项确认未测试\",\n            \"impact\": \"不能证明移交流程可靠或有固化审批\",\n            \"next_step\": \"用已信任候选和无操作的查看任务检查排队内容及用户确认方式\"\n          }\n        ]\n      },\n      {\n        \"id\": \"Q03\",\n        \"topics\": [\n          \"dependencies\",\n          \"cost\",\n          \"limitations\"\n        ],\n        \"question\": \"固定发布镜像能证明哪些构建与兼容？\",\n        \"answer\": \"该项目是发布镜像，仓库提供 JS 产物、补丁和包导出。作者称真正构建来自上游 monorepo；未见本轮镜像和上游特定提交的一一绑定记录，当前只把镜像字节当作已检产物，不从上游说明推断可重现构建。客户端依赖 Web runtime 的会话与设置插槽，也依赖目录网络可达；设置区本身成功出现不代表在线目录正常或外部安装规则固定。现金与资源成本依浏览器和宿主环境；人工要审核候选及时效性、确认会话上下文、核对宿主实际安装结果。遇到服务不可达或描述不一致时，可以关闭市场入口并回到原生插件操作，已排进宿主会话的提示和已执行的动作要在会话及 profile 中分别确认。\",\n        \"evidence\": [\n          {\n            \"kind\": \"author_claim\",\n            \"source_path\": \"README.md\",\n            \"line_start\": 82,\n            \"line_end\": 100,\n            \"observation\": \"作者说明镜像与上游发布关系，没有在此段提供 commit 绑定。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"package.json\",\n            \"line_start\": 7,\n            \"line_end\": 42,\n            \"observation\": \"主入口、客户端和 Web 声明在镜像中。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"lib/client.js\",\n            \"line_start\": 451,\n            \"line_end\": 467,\n            \"observation\": \"目录依赖网络，异常呈可读状态。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"lib/client.js\",\n            \"line_start\": 628,\n            \"line_end\": 636,\n            \"observation\": \"已经入队的请求属于宿主会话。\"\n          }\n        ],\n        \"status\": \"partial\",\n        \"unknowns\": [\n          {\n            \"issue\": \"发布产物来源映射、安装后宿主行为及外部服务可得性未核\",\n            \"impact\": \"无法为非受控环境提供兼容承诺\",\n            \"next_step\": \"如需要安装，先固定候选身份和产物来源再独立验收\"\n          }\n        ]\n      },\n      {\n        \"id\": \"Q04\",\n        \"topics\": [\n          \"adoption\",\n          \"hypothesis\"\n        ],\n        \"question\": \"市场流程何时值得用，怎样确认交付到哪个会话？\",\n        \"answer\": \"适合常找 DSH 插件且已有基本审核办法的使用者观察目录和状态。先在新会话里核对候选身份、外部安装说明所指提交与目标 profile，再决定是否发送。看到提示送达后，仍需查看实际同意步骤、最终加载结果和如何退出。未知仓库或工作会话已含重要待处理要求时，可暂不排队，保留目录详情链接手工核对。设想加入排队前的只读回执预览，显示目标会话、确定的候选版本及当前只是送达还是有宿主验收。用并行两个会话对照目前发送和显式会话回执的误投次数；若操作惯例已足够明确，则不增加表单负担。\",\n        \"evidence\": [\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"lib/client.js\",\n            \"line_start\": 608,\n            \"line_end\": 617,\n            \"observation\": \"用户只看到发送成功或失败。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"lib/client.js\",\n            \"line_start\": 628,\n            \"line_end\": 636,\n            \"observation\": \"提交瞬间取当前会话，任务身份由宿主当时状态决定。\"\n          },\n          {\n            \"kind\": \"author_claim\",\n            \"source_path\": \"README.md\",\n            \"line_start\": 60,\n            \"line_end\": 71,\n            \"observation\": \"作者给出从交接到加载验证的预期。\"\n          }\n        ],\n        \"status\": \"partial\",\n        \"unknowns\": [\n          {\n            \"issue\": \"用户是否常发生误投或把送达理解为安装未知\",\n            \"impact\": \"功能改进假设未验证\",\n            \"next_step\": \"分别给两个测试会话排送受控请求，比对误投和完成状态理解\"\n          }\n        ]\n      }\n    ]\n  },\n  \"files\": [\n    {\n      \"path\": \"README.md\",\n      \"content\": \"<p align=\\\"center\\\">\\n  <img src=\\\"https://raw.githubusercontent.com/dsh-hub-managers/dsh-hub-plugin/main/.github/assets/dsh-hub.svg\\\" width=\\\"72\\\" height=\\\"72\\\" alt=\\\"DSH Hub\\\" />\\n</p>\\n\\n<h1 align=\\\"center\\\">DSH Hub</h1>\\n\\n<p align=\\\"center\\\">\\n  把社区插件商店装进 DeepSeek Harness。\\n</p>\\n\\n<p align=\\\"center\\\">\\n  <a href=\\\"https://dsh-hub.cc\\\">插件商店</a>\\n  ·\\n  <a href=\\\"https://dsh-hub.cc/install/dsh-hub.md\\\">安装说明</a>\\n  ·\\n  <a href=\\\"#english\\\">English</a>\\n</p>\\n\\n<p align=\\\"center\\\">\\n  <a href=\\\"https://dsh-hub.cc/install/dsh-hub.md\\\"><img src=\\\"https://img.shields.io/badge/version-0.2.0-24292f?style=flat-square\\\" alt=\\\"Version 0.2.0\\\" /></a>\\n  <a href=\\\"https://github.com/topics/dsh-plugin\\\"><img src=\\\"https://img.shields.io/badge/topic-dsh--plugin-0969da?style=flat-square\\\" alt=\\\"dsh-plugin Topic\\\" /></a>\\n  <a href=\\\"https://dsh-hub.cc\\\"><img src=\\\"https://img.shields.io/website?url=https%3A%2F%2Fdsh-hub.cc&style=flat-square&label=dsh-hub.cc\\\" alt=\\\"DSH Hub website\\\" /></a>\\n</p>\\n\\n<p align=\\\"center\\\">\\n  <img src=\\\"https://raw.githubusercontent.com/dsh-hub-managers/dsh-hub-plugin/main/.github/assets/dsh-hub-settings.jpg\\\" width=\\\"960\\\" alt=\\\"DSH Hub 作为独立页面运行在 DeepSeek Harness 设置中\\\" />\\n</p>\\n\\n## 它是什么\\n\\nDSH Hub 是 [dsh-hub.cc](https://dsh-hub.cc) 的原生 DSH 插件。安装后，设置左侧会出现与“插件”并列的 **DSH HUB 市场**，无需离开 DSH 即可搜索、筛选并发起插件安装。\\n\\n- **原生界面**：复用 DSH 的颜色、间距和交互语言，支持深浅色主题与移动端布局。\\n- **清单验证**：默认优先展示根目录 `package.json` 声明了 `dsh.bundle.patch` 的仓库。\\n- **完整目录**：可切换查看 `dsh-plugin` Topic 下的全部仓库，并明确标记可安装状态。\\n- **先审核再安装**：安装按钮只把请求交给当前 DSH 任务；仓库、Commit、清单、脚本、校验值和权限仍需审核。\\n- **中英文界面**：插件内可直接切换中文和 English。\\n\\n## 安装\\n\\n在 DSH 中新建或打开一个任务，把下面这段话完整交给它：\\n\\n```text\\n请严格按照 https://dsh-hub.cc/install/dsh-hub.md 安装 DSH Hub 插件商店。\\n先完成安装包校验和 profile 的 pnpm store 兼容检查，再根据结果只执行普通安装命令，\\n或 install --force 后再 add 的两步修复序列；不要先试错，也不要对 add 使用 --force。\\n不要修改 DeepSeek Harness 源码，也不要在 profile 中直接运行 pnpm install/add。\\n先确认 web profile 目录；若它不在沙箱可写范围，在预检前一次性申请仅覆盖\\ndsh plugin --profile web 及该 profile 的主机权限。\\n```\\n\\n安装并重启 Web profile 后，打开：\\n\\n```text\\n设置 → DSH HUB 市场\\n```\\n\\n安装包版本、SHA-256 和兼容处理步骤始终以[在线安装说明](https://dsh-hub.cc/install/dsh-hub.md)为准。\\n\\n## 安装请求如何流转\\n\\n```text\\n选择插件\\n  → DSH Hub 获取该仓库的安装计划\\n  → 当前 DSH 任务核对仓库、精确 Commit 和 bundle 清单\\n  → 检查生命周期脚本、profile 权限与 pnpm store\\n  → 用户确认后由 DSH 执行安装\\n  → 最小启动验证并回报结果\\n```\\n\\nDSH Hub 不绕过 DSH 的权限系统，也不会在点击按钮时直接运行第三方代码。客户端只读取公开目录 API，并把安装请求排入当前任务。\\n\\n## 目录来源\\n\\n| 视图 | 收录范围 | 展示优先级 |\\n| --- | --- | --- |\\n| DSH 插件 | 已通过 `dsh.bundle.patch` 清单验证的公开仓库 | 默认、高优先级 |\\n| Topic 仓库 | GitHub `dsh-plugin` Topic 下的全部仓库 | 次级视图，保留状态标记 |\\n\\n没有添加 Topic 的插件也可以从 DSH Hub 的[发布页面](https://dsh-hub.cc/publish)直接提交公开 GitHub 仓库。\\n\\n## 仓库结构\\n\\n源码与构建都在上游 monorepo；公开镜像仓库只保存构建产物。\\n\\n| 仓库 | 作用 |\\n| --- | --- |\\n| [dsh-hub-managers/dsh-hub](https://github.com/dsh-hub-managers/dsh-hub) | 源码、站点、CI 与发布；插件源码位于 `packages/dsh-hub` |\\n| [dsh-hub-managers/dsh-hub-plugin](https://github.com/dsh-hub-managers/dsh-hub-plugin) | 发布镜像，只保存构建产物 `lib/`，供 `dsh plugin add github:...` 直接安装 |\\n\\n镜像仓库的 `lib/` 由上游 CI 覆盖，**请勿在那里修改代码**；如需发布到 npm，也请在上游仓库执行。\\n\\n| 路径（上游） | 用途 |\\n| --- | --- |\\n| `packages/dsh-hub/src/client.tsx` | DSH 设置页、目录查询与安装请求交互 |\\n| `packages/dsh-hub/src/index.ts` | Host 侧插件入口 |\\n| `packages/dsh-hub/cordis.patch.yml` | 安装到 profile 的 DSH bundle patch |\\n| `packages/dsh-hub/tests/` | 注册入口与安装 Prompt 测试 |\\n\\n构建产物 `lib/` 不进入上游版本库，由 CI 构建。\\n\\n## 本地开发\\n\\n需要 Node.js 22.19+ 与 pnpm 10，在仓库根目录执行：\\n\\n```bash\\npnpm install\\npnpm lint\\npnpm test\\npnpm build\\npnpm --filter @dsh-hub-managers/dsh-hub pack --pack-destination ./dist\\n```\\n\\n问题和建议可以直接提交到 [Issues](https://github.com/dsh-hub-managers/dsh-hub/issues)。\\n\\n---\\n\\n<h2 id=\\\"english\\\">English</h2>\\n\\nDSH Hub brings the community plugin marketplace at [dsh-hub.cc](https://dsh-hub.cc) into DeepSeek Harness as a native Settings section.\\n\\n- Browse manifest-verified DSH plugins first, with every `dsh-plugin` Topic repository available in a secondary view.\\n- Search, filter, inspect status, and hand installation requests to the active DSH task without leaving DSH.\\n- Keep repository, exact commit, lifecycle-script, permission, checksum, and pnpm-store review in the normal DSH workflow.\\n- Use the interface in Chinese or English.\\n\\nPaste this into an active DSH task to install:\\n\\n```text\\nInstall DSH Hub by following https://dsh-hub.cc/install/dsh-hub.md?lang=en exactly.\\nVerify the package and run the profile pnpm-store compatibility check, then run only the normal install\\ncommand or the two-step install --force followed by add recovery sequence. Do not trial-and-error and\\ndo not pass --force to add. Do not modify DeepSeek Harness source or run pnpm install/add directly in\\nthe profile. Resolve the web profile first; if it is outside the writable sandbox, request one host\\npermission scoped to dsh plugin --profile web and that profile before the preflight.\\n```\\n\\nAfter restarting the Web profile, open **Settings → DSH HUB Market**. See the [live installation guide](https://dsh-hub.cc/install/dsh-hub.md?lang=en) for the current package version and checksum.\\n\"\n    },\n    {\n      \"path\": \"package.json\",\n      \"content\": \"{\\n  \\\"name\\\": \\\"@dsh-hub-managers/dsh-hub\\\",\\n  \\\"version\\\": \\\"0.2.1\\\",\\n  \\\"description\\\": \\\"The native DSH plugin marketplace backed by dsh-hub.cc\\\",\\n  \\\"type\\\": \\\"module\\\",\\n  \\\"main\\\": \\\"lib/index.js\\\",\\n  \\\"types\\\": \\\"lib/index.d.ts\\\",\\n  \\\"repository\\\": {\\n    \\\"type\\\": \\\"git\\\",\\n    \\\"url\\\": \\\"git+https://github.com/dsh-hub-managers/dsh-hub.git\\\",\\n    \\\"directory\\\": \\\"packages/dsh-hub\\\"\\n  },\\n  \\\"exports\\\": {\\n    \\\".\\\": {\\n      \\\"types\\\": \\\"./lib/index.d.ts\\\",\\n      \\\"default\\\": \\\"./lib/index.js\\\"\\n    },\\n    \\\"./client\\\": \\\"./lib/client.js\\\",\\n    \\\"./cordis.patch.yml\\\": \\\"./cordis.patch.yml\\\",\\n    \\\"./package.json\\\": \\\"./package.json\\\"\\n  },\\n  \\\"publishConfig\\\": {\\n    \\\"access\\\": \\\"public\\\"\\n  },\\n  \\\"files\\\": [\\n    \\\"lib/index.js\\\",\\n    \\\"lib/index.d.ts\\\",\\n    \\\"lib/client.js\\\",\\n    \\\"lib/client.js.map\\\",\\n    \\\"cordis.patch.yml\\\",\\n    \\\"README.md\\\"\\n  ],\\n  \\\"scripts\\\": {\\n    \\\"build\\\": \\\"tsdown && node scripts/write-cordis-patch.mjs\\\",\\n    \\\"lint\\\": \\\"tsc --noEmit\\\",\\n    \\\"test\\\": \\\"vitest run\\\",\\n    \\\"prepack\\\": \\\"pnpm build\\\"\\n  },\\n  \\\"dsh\\\": {\\n    \\\"bundle\\\": {\\n      \\\"patch\\\": \\\"./cordis.patch.yml\\\"\\n    },\\n    \\\"client\\\": {\\n      \\\"inject\\\": [\\n        \\\"@deepseek-ai/dsh-client-runtime\\\",\\n        \\\"@deepseek-ai/dsh-client-ui-settings\\\"\\n      ],\\n      \\\"platform\\\": \\\"web\\\"\\n    }\\n  },\\n  \\\"peerDependencies\\\": {\\n    \\\"@deepseek-ai/cordis\\\": \\\">=4\\\",\\n    \\\"@deepseek-ai/dsh-client-runtime\\\": \\\">=0.0.1-rc.1\\\",\\n    \\\"@deepseek-ai/dsh-client-ui-settings\\\": \\\">=0.0.1-rc.1\\\",\\n    \\\"react\\\": \\\">=18\\\"\\n  },\\n  \\\"peerDependenciesMeta\\\": {\\n    \\\"@deepseek-ai/cordis\\\": { \\\"optional\\\": true },\\n    \\\"@deepseek-ai/dsh-client-runtime\\\": { \\\"optional\\\": true },\\n    \\\"@deepseek-ai/dsh-client-ui-settings\\\": { \\\"optional\\\": true },\\n    \\\"react\\\": { \\\"optional\\\": true }\\n  },\\n  \\\"devDependencies\\\": {\\n    \\\"@types/react\\\": \\\"^19.2.14\\\",\\n    \\\"react\\\": \\\"^19.2.8\\\",\\n    \\\"tsdown\\\": \\\"^0.22.14\\\",\\n    \\\"typescript\\\": \\\"^5.9.3\\\",\\n    \\\"unrun\\\": \\\"^0.2.17\\\",\\n    \\\"vitest\\\": \\\"^4.0.18\\\"\\n  }\\n}\\n\"\n    },\n    {\n      \"path\": \"cordis.patch.yml\",\n      \"content\": \"- insert:\\n    - id: dsh-hub\\n      name: \\\"@dsh-hub-managers/dsh-hub\\\"\\n\"\n    },\n    {\n      \"path\": \"lib/client.js\",\n      \"content\": \"window.__ModuleLoader__.load({\\n\\tid: \\\"@dsh-hub-managers/dsh-hub\\\",\\n\\tfactory: (require) => {\\n\\t\\tvar module = { exports: {} };\\n\\t\\tvar exports = module.exports;\\n\\t\\tObject.defineProperty(exports, Symbol.toStringTag, { value: \\\"Module\\\" });\\n\\t\\tlet react = require(\\\"react\\\");\\n\\t\\tlet react_jsx_runtime = require(\\\"react/jsx-runtime\\\");\\n\\t\\t//#region src/client.tsx\\n\\t\\tconst HUB_URL = \\\"https://dsh-hub.cc\\\";\\n\\t\\t/** Services required by the native marketplace tab. */\\n\\t\\tconst inject = [\\\"slots\\\", \\\"sessions\\\"];\\n\\t\\tconst marketplaceStyles = `\\n.dsh-hub-market {\\n  display: flex;\\n  flex-direction: column;\\n  gap: 14px;\\n  width: 100%;\\n  max-width: 760px;\\n  padding-bottom: 24px;\\n  color: var(--dsw-alias-label-primary, #17191c);\\n  font-family: var(--dsw-font-family, inherit);\\n}\\n.dsh-hub-market * { box-sizing: border-box; }\\n.dsh-hub-header {\\n  display: flex;\\n  align-items: flex-start;\\n  justify-content: space-between;\\n  gap: 20px;\\n}\\n.dsh-hub-heading { min-width: 0; }\\n.dsh-hub-brand {\\n  display: flex;\\n  align-items: center;\\n  gap: 7px;\\n  margin-bottom: 5px;\\n  color: var(--dsw-alias-label-tertiary, #7b8088);\\n  font-size: 11px;\\n  font-weight: 600;\\n  letter-spacing: .08em;\\n}\\n.dsh-hub-brand-dot {\\n  width: 7px;\\n  height: 7px;\\n  border-radius: 999px;\\n  background: var(--dsw-alias-state-business-primary, #4d6bfe);\\n}\\n.dsh-hub-title {\\n  margin: 0;\\n  font-size: 20px;\\n  line-height: 28px;\\n  font-weight: 600;\\n  letter-spacing: -.01em;\\n}\\n.dsh-hub-copy {\\n  max-width: 600px;\\n  margin: 5px 0 0;\\n  color: var(--dsw-alias-label-tertiary, #7b8088);\\n  font-size: 13px;\\n  line-height: 20px;\\n}\\n.dsh-hub-locale {\\n  flex: none;\\n  width: 36px;\\n  height: 36px;\\n  border: 1px solid var(--dsw-alias-border-l2, #e2e4e8);\\n  border-radius: 8px;\\n  background: var(--dsw-alias-bg-layer-3, #fff);\\n  color: var(--dsw-alias-label-primary, #17191c);\\n  font: inherit;\\n  font-size: 12px;\\n  font-weight: 600;\\n  cursor: pointer;\\n}\\n.dsh-hub-locale:hover { background: var(--dsw-alias-interactive-bg-hover, #f3f4f6); }\\n.dsh-hub-scope {\\n  display: flex;\\n  align-items: center;\\n  gap: 4px;\\n  width: fit-content;\\n  max-width: 100%;\\n  padding: 3px;\\n  overflow-x: auto;\\n  border-radius: 10px;\\n  background: var(--dsw-alias-bg-layer-1, #f5f6f8);\\n}\\n.dsh-hub-scope-button,\\n.dsh-hub-filter {\\n  flex: none;\\n  border: 0;\\n  background: transparent;\\n  color: var(--dsw-alias-label-tertiary, #7b8088);\\n  font: inherit;\\n  font-size: 12px;\\n  cursor: pointer;\\n  white-space: nowrap;\\n}\\n.dsh-hub-scope-button {\\n  height: 30px;\\n  padding: 0 12px;\\n  border-radius: 8px;\\n}\\n.dsh-hub-scope-button:hover,\\n.dsh-hub-scope-button[data-active='true'] {\\n  color: var(--dsw-alias-label-primary, #17191c);\\n}\\n.dsh-hub-scope-button[data-active='true'] {\\n  background: var(--dsw-alias-bg-layer-3, #fff);\\n  box-shadow: var(--dsw-shadow-lv1, 0 1px 3px rgb(20 24 32 / 10%));\\n}\\n.dsh-hub-search {\\n  display: flex;\\n  align-items: center;\\n  gap: 8px;\\n}\\n.dsh-hub-search-field {\\n  position: relative;\\n  flex: 1;\\n  min-width: 0;\\n  color: var(--dsw-alias-label-tertiary, #7b8088);\\n}\\n.dsh-hub-search-field svg {\\n  position: absolute;\\n  top: 10px;\\n  left: 12px;\\n  width: 16px;\\n  height: 16px;\\n  pointer-events: none;\\n}\\n.dsh-hub-search input {\\n  width: 100%;\\n  height: 36px;\\n  border: 1px solid var(--dsw-alias-border-l2, #e2e4e8);\\n  border-radius: 8px;\\n  padding: 0 12px 0 36px;\\n  outline: none;\\n  background: var(--dsw-alias-bg-layer-1, #f5f6f8);\\n  color: var(--dsw-alias-label-primary, #17191c);\\n  font: inherit;\\n  font-size: 13px;\\n}\\n.dsh-hub-search input::placeholder { color: var(--dsw-alias-label-tertiary, #7b8088); }\\n.dsh-hub-search input:focus-visible {\\n  border-color: var(--dsw-alias-state-business-primary, #4d6bfe);\\n  box-shadow: 0 0 0 2px color-mix(in srgb, var(--dsw-alias-state-business-primary, #4d6bfe) 18%, transparent);\\n}\\n.dsh-hub-search-button,\\n.dsh-hub-install {\\n  border: 1px solid transparent;\\n  border-radius: 8px;\\n  background: var(--dsw-alias-label-primary, #17191c);\\n  color: var(--dsw-alias-bg-layer-3, #fff);\\n  font: inherit;\\n  font-weight: 600;\\n  cursor: pointer;\\n}\\n.dsh-hub-search-button {\\n  flex: none;\\n  height: 36px;\\n  padding: 0 16px;\\n  font-size: 13px;\\n}\\n.dsh-hub-search-button:hover,\\n.dsh-hub-install:hover:not(:disabled) { opacity: .82; }\\n.dsh-hub-filters {\\n  display: flex;\\n  align-items: center;\\n  gap: 5px;\\n  overflow-x: auto;\\n  padding-bottom: 2px;\\n  scrollbar-width: none;\\n}\\n.dsh-hub-filters::-webkit-scrollbar { display: none; }\\n.dsh-hub-filter {\\n  height: 30px;\\n  padding: 0 10px;\\n  border-radius: 8px;\\n}\\n.dsh-hub-filter:hover { background: var(--dsw-alias-interactive-bg-hover, #f3f4f6); }\\n.dsh-hub-filter[data-active='true'] {\\n  background: var(--dsw-specific-sidebar-nav-item-active, #ebeef2);\\n  color: var(--dsw-alias-label-primary, #17191c);\\n  font-weight: 500;\\n}\\n.dsh-hub-results {\\n  display: flex;\\n  align-items: baseline;\\n  justify-content: space-between;\\n  gap: 12px;\\n  padding: 0 2px;\\n}\\n.dsh-hub-results strong { font-size: 13px; line-height: 20px; font-weight: 600; }\\n.dsh-hub-summary {\\n  margin: 0;\\n  color: var(--dsw-alias-label-tertiary, #7b8088);\\n  font-size: 12px;\\n  font-variant-numeric: tabular-nums;\\n}\\n.dsh-hub-grid {\\n  display: grid;\\n  grid-template-columns: repeat(2, minmax(0, 1fr));\\n  align-items: stretch;\\n  gap: 10px;\\n}\\n.dsh-hub-card {\\n  position: relative;\\n  min-width: 0;\\n  min-height: 188px;\\n  display: flex;\\n  flex-direction: column;\\n  overflow: hidden;\\n  border: 1px solid var(--dsw-alias-border-l2, #e2e4e8);\\n  border-radius: 10px;\\n  padding: 14px;\\n  background: var(--dsw-alias-bg-layer-3, #fff);\\n}\\n.dsh-hub-card:hover {\\n  border-color: var(--dsw-alias-border-l1, #cfd2d8);\\n  box-shadow: var(--dsw-shadow-lv1, 0 2px 8px rgb(20 24 32 / 8%));\\n}\\n.dsh-hub-card-top {\\n  display: flex;\\n  align-items: center;\\n  justify-content: space-between;\\n  gap: 10px;\\n}\\n.dsh-hub-owner {\\n  min-width: 0;\\n  overflow: hidden;\\n  margin: 0;\\n  color: var(--dsw-alias-label-tertiary, #7b8088);\\n  font-family: var(--ds-font-family-code, ui-monospace, monospace);\\n  font-size: 11px;\\n  line-height: 18px;\\n  text-overflow: ellipsis;\\n  white-space: nowrap;\\n}\\n.dsh-hub-badge {\\n  flex: none;\\n  min-height: 20px;\\n  display: inline-flex;\\n  align-items: center;\\n  border-radius: 5px;\\n  padding: 1px 6px;\\n  background: var(--dsw-alias-bg-layer-1, #f5f6f8);\\n  color: var(--dsw-alias-label-tertiary, #7b8088);\\n  font-size: 11px;\\n  line-height: 16px;\\n}\\n.dsh-hub-badge[data-verified='true'] {\\n  background: color-mix(in srgb, var(--dsw-alias-state-success-primary, #279c62) 10%, transparent);\\n  color: var(--dsw-alias-state-success-primary, #279c62);\\n}\\n.dsh-hub-name {\\n  margin: 10px 0 5px;\\n  overflow-wrap: anywhere;\\n  font-size: 15px;\\n  line-height: 21px;\\n  font-weight: 600;\\n}\\n.dsh-hub-description {\\n  display: -webkit-box;\\n  overflow: hidden;\\n  margin: 0;\\n  color: var(--dsw-alias-label-tertiary, #7b8088);\\n  font-size: 12px;\\n  line-height: 18px;\\n  -webkit-box-orient: vertical;\\n  -webkit-line-clamp: 3;\\n}\\n.dsh-hub-meta {\\n  display: flex;\\n  justify-content: space-between;\\n  gap: 10px;\\n  margin-top: auto;\\n  padding-top: 13px;\\n  color: var(--dsw-alias-label-tertiary, #7b8088);\\n  font-size: 11px;\\n  line-height: 17px;\\n}\\n.dsh-hub-actions {\\n  display: flex;\\n  align-items: center;\\n  gap: 8px;\\n  margin-top: 10px;\\n  padding-top: 10px;\\n  border-top: 1px solid var(--dsw-alias-border-l2, #e2e4e8);\\n}\\n.dsh-hub-details {\\n  flex: 1;\\n  color: var(--dsw-alias-label-secondary, #4b5058);\\n  font-size: 12px;\\n  font-weight: 500;\\n  text-decoration: none;\\n}\\n.dsh-hub-link-target { position: absolute; inset: 0; }\\n.dsh-hub-install {\\n  position: relative;\\n  z-index: 1;\\n  min-height: 30px;\\n  padding: 0 10px;\\n  font-size: 12px;\\n}\\n.dsh-hub-install:disabled { opacity: .4; cursor: default; }\\n.dsh-hub-status {\\n  margin: 0;\\n  padding: 32px 12px;\\n  color: var(--dsw-alias-label-tertiary, #7b8088);\\n  font-size: 13px;\\n  line-height: 20px;\\n  text-align: center;\\n}\\n.dsh-hub-locale:focus-visible,\\n.dsh-hub-scope-button:focus-visible,\\n.dsh-hub-filter:focus-visible,\\n.dsh-hub-search-button:focus-visible,\\n.dsh-hub-install:focus-visible,\\n.dsh-hub-details:focus-visible {\\n  outline: 2px solid var(--dsw-alias-state-business-primary, #4d6bfe);\\n  outline-offset: 2px;\\n}\\n@media (max-width: 680px) {\\n  .dsh-hub-grid { grid-template-columns: minmax(0, 1fr); }\\n  .dsh-hub-search { align-items: stretch; flex-direction: column; }\\n  .dsh-hub-search-button { width: 100%; }\\n}\\n`;\\n\\t\\tconst categories = [\\n\\t\\t\\t\\\"全部\\\",\\n\\t\\t\\t\\\"通信\\\",\\n\\t\\t\\t\\\"开发工具\\\",\\n\\t\\t\\t\\\"智能体\\\",\\n\\t\\t\\t\\\"搜索与知识\\\",\\n\\t\\t\\t\\\"界面\\\",\\n\\t\\t\\t\\\"记忆\\\",\\n\\t\\t\\t\\\"数据分析\\\",\\n\\t\\t\\t\\\"安全\\\",\\n\\t\\t\\t\\\"其他\\\"\\n\\t\\t];\\n\\t\\tconst englishCategories = {\\n\\t\\t\\t全部: \\\"All\\\",\\n\\t\\t\\t通信: \\\"Communication\\\",\\n\\t\\t\\t开发工具: \\\"Developer tools\\\",\\n\\t\\t\\t智能体: \\\"Agents\\\",\\n\\t\\t\\t搜索与知识: \\\"Search and knowledge\\\",\\n\\t\\t\\t界面: \\\"Interface\\\",\\n\\t\\t\\t记忆: \\\"Memory\\\",\\n\\t\\t\\t数据分析: \\\"Data and analytics\\\",\\n\\t\\t\\t安全: \\\"Security\\\",\\n\\t\\t\\t其他: \\\"Other\\\"\\n\\t\\t};\\n\\t\\tconst messages = {\\n\\t\\t\\tzh: {\\n\\t\\t\\t\\ttitle: \\\"插件市场\\\",\\n\\t\\t\\t\\tcopy: \\\"浏览经过清单验证的社区插件，并把安装请求交给当前 DSH 任务执行。\\\",\\n\\t\\t\\t\\tlanguage: \\\"Switch to English\\\",\\n\\t\\t\\t\\tsearchPlaceholder: \\\"搜索插件、作者或标签\\\",\\n\\t\\t\\t\\tsearch: \\\"搜索\\\",\\n\\t\\t\\t\\tverifiedScope: \\\"DSH 插件\\\",\\n\\t\\t\\t\\tallScope: \\\"Topic 仓库\\\",\\n\\t\\t\\t\\tresults: \\\"推荐插件\\\",\\n\\t\\t\\t\\trepositories: (count) => `${count} 个仓库`,\\n\\t\\t\\t\\tloading: \\\"正在读取 DSH Hub\\\",\\n\\t\\t\\t\\terror: (message) => `连接失败：${message}`,\\n\\t\\t\\t\\tempty: \\\"没有匹配的插件。\\\",\\n\\t\\t\\t\\tnoDescription: \\\"这个仓库还没有填写简介。\\\",\\n\\t\\t\\t\\tdetails: \\\"详情\\\",\\n\\t\\t\\t\\tverified: \\\"已验证\\\",\\n\\t\\t\\t\\tcandidate: \\\"验证中\\\",\\n\\t\\t\\t\\ttopicOnly: \\\"仅 Topic\\\",\\n\\t\\t\\t\\tunsupported: \\\"不可直接安装\\\",\\n\\t\\t\\t\\tsending: \\\"正在发送\\\",\\n\\t\\t\\t\\tinstall: \\\"交给 DSH 安装\\\",\\n\\t\\t\\t\\tsent: (name) => `已把 ${name} 的安装请求发送给当前 DSH 任务。`,\\n\\t\\t\\t\\tnoTask: \\\"请先打开一个 DSH 任务\\\",\\n\\t\\t\\t\\tunavailableTask: \\\"当前 DSH 任务不可用\\\"\\n\\t\\t\\t},\\n\\t\\t\\ten: {\\n\\t\\t\\t\\ttitle: \\\"Plugin Market\\\",\\n\\t\\t\\t\\tcopy: \\\"Browse manifest-verified community plugins and send install requests to your current DSH task.\\\",\\n\\t\\t\\t\\tlanguage: \\\"切换到中文\\\",\\n\\t\\t\\t\\tsearchPlaceholder: \\\"Search plugins, authors, or tags\\\",\\n\\t\\t\\t\\tsearch: \\\"Search\\\",\\n\\t\\t\\t\\tverifiedScope: \\\"DSH plugins\\\",\\n\\t\\t\\t\\tallScope: \\\"Topic repositories\\\",\\n\\t\\t\\t\\tresults: \\\"Recommended plugins\\\",\\n\\t\\t\\t\\trepositories: (count) => `${count} repositories`,\\n\\t\\t\\t\\tloading: \\\"Loading DSH Hub\\\",\\n\\t\\t\\t\\terror: (message) => `Connection failed: ${message}`,\\n\\t\\t\\t\\tempty: \\\"No plugins match your filters.\\\",\\n\\t\\t\\t\\tnoDescription: \\\"This repository has no description yet.\\\",\\n\\t\\t\\t\\tdetails: \\\"Details\\\",\\n\\t\\t\\t\\tverified: \\\"Verified\\\",\\n\\t\\t\\t\\tcandidate: \\\"Checking\\\",\\n\\t\\t\\t\\ttopicOnly: \\\"Topic only\\\",\\n\\t\\t\\t\\tunsupported: \\\"Direct install unavailable\\\",\\n\\t\\t\\t\\tsending: \\\"Sending\\\",\\n\\t\\t\\t\\tinstall: \\\"Install with DSH\\\",\\n\\t\\t\\t\\tsent: (name) => `Sent the install request for ${name} to the current DSH task.`,\\n\\t\\t\\t\\tnoTask: \\\"Open a DSH task before installing\\\",\\n\\t\\t\\t\\tunavailableTask: \\\"The current DSH task is unavailable\\\"\\n\\t\\t\\t}\\n\\t\\t};\\n\\t\\t/** Build the direct install prompt sent to the active DSH task. */\\n\\t\\tfunction createInstallPrompt(plugin, locale = \\\"zh\\\") {\\n\\t\\t\\tif (locale === \\\"en\\\") return `Install the DSH plugin ${plugin.fullName} by following ${HUB_URL}/install/${plugin.owner}/${plugin.name}.md?lang=en.`;\\n\\t\\t\\treturn `请按照 ${HUB_URL}/install/${plugin.owner}/${plugin.name}.md 安装 DSH 插件 ${plugin.fullName}。`;\\n\\t\\t}\\n\\t\\tfunction SearchIcon() {\\n\\t\\t\\treturn /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(\\\"svg\\\", {\\n\\t\\t\\t\\t\\\"aria-hidden\\\": \\\"true\\\",\\n\\t\\t\\t\\tviewBox: \\\"0 0 24 24\\\",\\n\\t\\t\\t\\tfill: \\\"none\\\",\\n\\t\\t\\t\\tstroke: \\\"currentColor\\\",\\n\\t\\t\\t\\tstrokeWidth: \\\"1.8\\\",\\n\\t\\t\\t\\tchildren: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(\\\"circle\\\", {\\n\\t\\t\\t\\t\\tcx: \\\"11\\\",\\n\\t\\t\\t\\t\\tcy: \\\"11\\\",\\n\\t\\t\\t\\t\\tr: \\\"6.5\\\"\\n\\t\\t\\t\\t}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(\\\"path\\\", {\\n\\t\\t\\t\\t\\td: \\\"m16 16 4 4\\\",\\n\\t\\t\\t\\t\\tstrokeLinecap: \\\"round\\\"\\n\\t\\t\\t\\t})]\\n\\t\\t\\t});\\n\\t\\t}\\n\\t\\tfunction Marketplace({ install }) {\\n\\t\\t\\tconst [locale, setLocale] = (0, react.useState)(() => typeof navigator !== \\\"undefined\\\" && !navigator.language.toLocaleLowerCase().startsWith(\\\"zh\\\") ? \\\"en\\\" : \\\"zh\\\");\\n\\t\\t\\tconst dictionary = messages[locale];\\n\\t\\t\\tconst [query, setQuery] = (0, react.useState)(\\\"\\\");\\n\\t\\t\\tconst [submittedQuery, setSubmittedQuery] = (0, react.useState)(\\\"\\\");\\n\\t\\t\\tconst [category, setCategory] = (0, react.useState)(\\\"全部\\\");\\n\\t\\t\\tconst [scope, setScope] = (0, react.useState)(\\\"verified\\\");\\n\\t\\t\\tconst [state, setState] = (0, react.useState)({ status: \\\"loading\\\" });\\n\\t\\t\\tconst [sending, setSending] = (0, react.useState)(null);\\n\\t\\t\\tconst [feedback, setFeedback] = (0, react.useState)(null);\\n\\t\\t\\tconst endpoint = (0, react.useMemo)(() => {\\n\\t\\t\\t\\tconst params = new URLSearchParams({\\n\\t\\t\\t\\t\\tlimit: \\\"24\\\",\\n\\t\\t\\t\\t\\tsort: \\\"trending\\\",\\n\\t\\t\\t\\t\\tscope\\n\\t\\t\\t\\t});\\n\\t\\t\\t\\tif (submittedQuery) params.set(\\\"q\\\", submittedQuery);\\n\\t\\t\\t\\telse params.set(\\\"recommendation\\\", \\\"true\\\");\\n\\t\\t\\t\\tif (category !== \\\"全部\\\") params.set(\\\"category\\\", category);\\n\\t\\t\\t\\treturn `${HUB_URL}/api/v1/plugins?${params}`;\\n\\t\\t\\t}, [\\n\\t\\t\\t\\tcategory,\\n\\t\\t\\t\\tscope,\\n\\t\\t\\t\\tsubmittedQuery\\n\\t\\t\\t]);\\n\\t\\t\\t(0, react.useEffect)(() => {\\n\\t\\t\\t\\tconst controller = new AbortController();\\n\\t\\t\\t\\tsetState({ status: \\\"loading\\\" });\\n\\t\\t\\t\\tfetch(endpoint, { signal: controller.signal }).then(async (response) => {\\n\\t\\t\\t\\t\\tif (!response.ok) throw new Error(`HTTP ${response.status}`);\\n\\t\\t\\t\\t\\treturn response.json();\\n\\t\\t\\t\\t}).then((page) => setState({\\n\\t\\t\\t\\t\\tstatus: \\\"ready\\\",\\n\\t\\t\\t\\t\\tpage\\n\\t\\t\\t\\t}), (error) => {\\n\\t\\t\\t\\t\\tif (!controller.signal.aborted) setState({\\n\\t\\t\\t\\t\\t\\tstatus: \\\"error\\\",\\n\\t\\t\\t\\t\\t\\tmessage: error instanceof Error ? error.message : String(error)\\n\\t\\t\\t\\t\\t});\\n\\t\\t\\t\\t});\\n\\t\\t\\t\\treturn () => controller.abort();\\n\\t\\t\\t}, [endpoint]);\\n\\t\\t\\treturn /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(\\\"div\\\", {\\n\\t\\t\\t\\tclassName: \\\"dsh-hub-market\\\",\\n\\t\\t\\t\\tchildren: [\\n\\t\\t\\t\\t\\t/* @__PURE__ */ (0, react_jsx_runtime.jsx)(\\\"style\\\", { children: marketplaceStyles }),\\n\\t\\t\\t\\t\\t/* @__PURE__ */ (0, react_jsx_runtime.jsxs)(\\\"header\\\", {\\n\\t\\t\\t\\t\\t\\tclassName: \\\"dsh-hub-header\\\",\\n\\t\\t\\t\\t\\t\\tchildren: [/* @__PURE__ */ (0, react_jsx_runtime.jsxs)(\\\"div\\\", {\\n\\t\\t\\t\\t\\t\\t\\tclassName: \\\"dsh-hub-heading\\\",\\n\\t\\t\\t\\t\\t\\t\\tchildren: [\\n\\t\\t\\t\\t\\t\\t\\t\\t/* @__PURE__ */ (0, react_jsx_runtime.jsxs)(\\\"div\\\", {\\n\\t\\t\\t\\t\\t\\t\\t\\t\\tclassName: \\\"dsh-hub-brand\\\",\\n\\t\\t\\t\\t\\t\\t\\t\\t\\tchildren: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(\\\"span\\\", {\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t\\tclassName: \\\"dsh-hub-brand-dot\\\",\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\\"aria-hidden\\\": \\\"true\\\"\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t}), \\\"DSH HUB\\\"]\\n\\t\\t\\t\\t\\t\\t\\t\\t}),\\n\\t\\t\\t\\t\\t\\t\\t\\t/* @__PURE__ */ (0, react_jsx_runtime.jsx)(\\\"h2\\\", {\\n\\t\\t\\t\\t\\t\\t\\t\\t\\tclassName: \\\"dsh-hub-title\\\",\\n\\t\\t\\t\\t\\t\\t\\t\\t\\tchildren: dictionary.title\\n\\t\\t\\t\\t\\t\\t\\t\\t}),\\n\\t\\t\\t\\t\\t\\t\\t\\t/* @__PURE__ */ (0, react_jsx_runtime.jsx)(\\\"p\\\", {\\n\\t\\t\\t\\t\\t\\t\\t\\t\\tclassName: \\\"dsh-hub-copy\\\",\\n\\t\\t\\t\\t\\t\\t\\t\\t\\tchildren: dictionary.copy\\n\\t\\t\\t\\t\\t\\t\\t\\t})\\n\\t\\t\\t\\t\\t\\t\\t]\\n\\t\\t\\t\\t\\t\\t}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(\\\"button\\\", {\\n\\t\\t\\t\\t\\t\\t\\tclassName: \\\"dsh-hub-locale\\\",\\n\\t\\t\\t\\t\\t\\t\\ttype: \\\"button\\\",\\n\\t\\t\\t\\t\\t\\t\\t\\\"aria-label\\\": dictionary.language,\\n\\t\\t\\t\\t\\t\\t\\tonClick: () => setLocale((current) => current === \\\"zh\\\" ? \\\"en\\\" : \\\"zh\\\"),\\n\\t\\t\\t\\t\\t\\t\\tchildren: locale === \\\"zh\\\" ? \\\"EN\\\" : \\\"中\\\"\\n\\t\\t\\t\\t\\t\\t})]\\n\\t\\t\\t\\t\\t}),\\n\\t\\t\\t\\t\\t/* @__PURE__ */ (0, react_jsx_runtime.jsx)(\\\"div\\\", {\\n\\t\\t\\t\\t\\t\\tclassName: \\\"dsh-hub-scope\\\",\\n\\t\\t\\t\\t\\t\\tchildren: [\\\"verified\\\", \\\"all\\\"].map((item) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(\\\"button\\\", {\\n\\t\\t\\t\\t\\t\\t\\ttype: \\\"button\\\",\\n\\t\\t\\t\\t\\t\\t\\tclassName: \\\"dsh-hub-scope-button\\\",\\n\\t\\t\\t\\t\\t\\t\\t\\\"data-active\\\": scope === item,\\n\\t\\t\\t\\t\\t\\t\\t\\\"aria-pressed\\\": scope === item,\\n\\t\\t\\t\\t\\t\\t\\tonClick: () => setScope(item),\\n\\t\\t\\t\\t\\t\\t\\tchildren: item === \\\"verified\\\" ? dictionary.verifiedScope : dictionary.allScope\\n\\t\\t\\t\\t\\t\\t}, item))\\n\\t\\t\\t\\t\\t}),\\n\\t\\t\\t\\t\\t/* @__PURE__ */ (0, react_jsx_runtime.jsxs)(\\\"form\\\", {\\n\\t\\t\\t\\t\\t\\tclassName: \\\"dsh-hub-search\\\",\\n\\t\\t\\t\\t\\t\\tonSubmit: (event) => {\\n\\t\\t\\t\\t\\t\\t\\tevent.preventDefault();\\n\\t\\t\\t\\t\\t\\t\\tsetSubmittedQuery(query.trim());\\n\\t\\t\\t\\t\\t\\t},\\n\\t\\t\\t\\t\\t\\tchildren: [/* @__PURE__ */ (0, react_jsx_runtime.jsxs)(\\\"div\\\", {\\n\\t\\t\\t\\t\\t\\t\\tclassName: \\\"dsh-hub-search-field\\\",\\n\\t\\t\\t\\t\\t\\t\\tchildren: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(SearchIcon, {}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(\\\"input\\\", {\\n\\t\\t\\t\\t\\t\\t\\t\\ttype: \\\"search\\\",\\n\\t\\t\\t\\t\\t\\t\\t\\tvalue: query,\\n\\t\\t\\t\\t\\t\\t\\t\\tplaceholder: dictionary.searchPlaceholder,\\n\\t\\t\\t\\t\\t\\t\\t\\t\\\"aria-label\\\": dictionary.searchPlaceholder,\\n\\t\\t\\t\\t\\t\\t\\t\\tonChange: (event) => setQuery(event.currentTarget.value)\\n\\t\\t\\t\\t\\t\\t\\t})]\\n\\t\\t\\t\\t\\t\\t}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(\\\"button\\\", {\\n\\t\\t\\t\\t\\t\\t\\tclassName: \\\"dsh-hub-search-button\\\",\\n\\t\\t\\t\\t\\t\\t\\ttype: \\\"submit\\\",\\n\\t\\t\\t\\t\\t\\t\\tchildren: dictionary.search\\n\\t\\t\\t\\t\\t\\t})]\\n\\t\\t\\t\\t\\t}),\\n\\t\\t\\t\\t\\t/* @__PURE__ */ (0, react_jsx_runtime.jsx)(\\\"div\\\", {\\n\\t\\t\\t\\t\\t\\tclassName: \\\"dsh-hub-filters\\\",\\n\\t\\t\\t\\t\\t\\tchildren: categories.map((item) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(\\\"button\\\", {\\n\\t\\t\\t\\t\\t\\t\\ttype: \\\"button\\\",\\n\\t\\t\\t\\t\\t\\t\\tclassName: \\\"dsh-hub-filter\\\",\\n\\t\\t\\t\\t\\t\\t\\t\\\"data-active\\\": category === item,\\n\\t\\t\\t\\t\\t\\t\\t\\\"aria-pressed\\\": category === item,\\n\\t\\t\\t\\t\\t\\t\\tonClick: () => setCategory(item),\\n\\t\\t\\t\\t\\t\\t\\tchildren: locale === \\\"en\\\" ? englishCategories[item] : item\\n\\t\\t\\t\\t\\t\\t}, item))\\n\\t\\t\\t\\t\\t}),\\n\\t\\t\\t\\t\\tstate.status === \\\"ready\\\" ? /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(\\\"div\\\", {\\n\\t\\t\\t\\t\\t\\tclassName: \\\"dsh-hub-results\\\",\\n\\t\\t\\t\\t\\t\\tchildren: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(\\\"strong\\\", { children: dictionary.results }), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(\\\"p\\\", {\\n\\t\\t\\t\\t\\t\\t\\tclassName: \\\"dsh-hub-summary\\\",\\n\\t\\t\\t\\t\\t\\t\\tchildren: dictionary.repositories(state.page.total)\\n\\t\\t\\t\\t\\t\\t})]\\n\\t\\t\\t\\t\\t}) : null,\\n\\t\\t\\t\\t\\tfeedback !== null ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(\\\"p\\\", {\\n\\t\\t\\t\\t\\t\\tclassName: \\\"dsh-hub-status\\\",\\n\\t\\t\\t\\t\\t\\trole: \\\"status\\\",\\n\\t\\t\\t\\t\\t\\tchildren: feedback\\n\\t\\t\\t\\t\\t}) : null,\\n\\t\\t\\t\\t\\tstate.status === \\\"loading\\\" ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(\\\"p\\\", {\\n\\t\\t\\t\\t\\t\\tclassName: \\\"dsh-hub-status\\\",\\n\\t\\t\\t\\t\\t\\tchildren: dictionary.loading\\n\\t\\t\\t\\t\\t}) : null,\\n\\t\\t\\t\\t\\tstate.status === \\\"error\\\" ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(\\\"p\\\", {\\n\\t\\t\\t\\t\\t\\tclassName: \\\"dsh-hub-status\\\",\\n\\t\\t\\t\\t\\t\\trole: \\\"alert\\\",\\n\\t\\t\\t\\t\\t\\tchildren: dictionary.error(state.message)\\n\\t\\t\\t\\t\\t}) : null,\\n\\t\\t\\t\\t\\tstate.status === \\\"ready\\\" && state.page.items.length === 0 ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(\\\"p\\\", {\\n\\t\\t\\t\\t\\t\\tclassName: \\\"dsh-hub-status\\\",\\n\\t\\t\\t\\t\\t\\tchildren: dictionary.empty\\n\\t\\t\\t\\t\\t}) : null,\\n\\t\\t\\t\\t\\tstate.status === \\\"ready\\\" ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(\\\"div\\\", {\\n\\t\\t\\t\\t\\t\\tclassName: \\\"dsh-hub-grid\\\",\\n\\t\\t\\t\\t\\t\\tchildren: state.page.items.map((plugin) => /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(\\\"article\\\", {\\n\\t\\t\\t\\t\\t\\t\\tclassName: \\\"dsh-hub-card\\\",\\n\\t\\t\\t\\t\\t\\t\\tchildren: [\\n\\t\\t\\t\\t\\t\\t\\t\\t/* @__PURE__ */ (0, react_jsx_runtime.jsxs)(\\\"div\\\", {\\n\\t\\t\\t\\t\\t\\t\\t\\t\\tclassName: \\\"dsh-hub-card-top\\\",\\n\\t\\t\\t\\t\\t\\t\\t\\t\\tchildren: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(\\\"p\\\", {\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t\\tclassName: \\\"dsh-hub-owner\\\",\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t\\tchildren: plugin.owner\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(\\\"span\\\", {\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t\\tclassName: \\\"dsh-hub-badge\\\",\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\\"data-verified\\\": plugin.installability === \\\"verified\\\",\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t\\tchildren: plugin.installability === \\\"verified\\\" ? dictionary.verified : plugin.installability === \\\"candidate\\\" ? dictionary.candidate : dictionary.topicOnly\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t})]\\n\\t\\t\\t\\t\\t\\t\\t\\t}),\\n\\t\\t\\t\\t\\t\\t\\t\\t/* @__PURE__ */ (0, react_jsx_runtime.jsx)(\\\"h3\\\", {\\n\\t\\t\\t\\t\\t\\t\\t\\t\\tclassName: \\\"dsh-hub-name\\\",\\n\\t\\t\\t\\t\\t\\t\\t\\t\\tchildren: plugin.name\\n\\t\\t\\t\\t\\t\\t\\t\\t}),\\n\\t\\t\\t\\t\\t\\t\\t\\t/* @__PURE__ */ (0, react_jsx_runtime.jsx)(\\\"p\\\", {\\n\\t\\t\\t\\t\\t\\t\\t\\t\\tclassName: \\\"dsh-hub-description\\\",\\n\\t\\t\\t\\t\\t\\t\\t\\t\\tchildren: plugin.description ?? dictionary.noDescription\\n\\t\\t\\t\\t\\t\\t\\t\\t}),\\n\\t\\t\\t\\t\\t\\t\\t\\t/* @__PURE__ */ (0, react_jsx_runtime.jsxs)(\\\"div\\\", {\\n\\t\\t\\t\\t\\t\\t\\t\\t\\tclassName: \\\"dsh-hub-meta\\\",\\n\\t\\t\\t\\t\\t\\t\\t\\t\\tchildren: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(\\\"span\\\", { children: locale === \\\"en\\\" ? englishCategories[plugin.category] ?? plugin.category : plugin.category }), /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(\\\"span\\\", { children: [\\\"★ \\\", plugin.stars] })]\\n\\t\\t\\t\\t\\t\\t\\t\\t}),\\n\\t\\t\\t\\t\\t\\t\\t\\t/* @__PURE__ */ (0, react_jsx_runtime.jsxs)(\\\"div\\\", {\\n\\t\\t\\t\\t\\t\\t\\t\\t\\tclassName: \\\"dsh-hub-actions\\\",\\n\\t\\t\\t\\t\\t\\t\\t\\t\\tchildren: [/* @__PURE__ */ (0, react_jsx_runtime.jsxs)(\\\"a\\\", {\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t\\tclassName: \\\"dsh-hub-details\\\",\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t\\thref: `${HUB_URL}/plugins/${plugin.owner}/${plugin.name}?lang=${locale}`,\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t\\ttarget: \\\"_blank\\\",\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t\\trel: \\\"noreferrer\\\",\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t\\tchildren: [dictionary.details, /* @__PURE__ */ (0, react_jsx_runtime.jsx)(\\\"span\\\", {\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\tclassName: \\\"dsh-hub-link-target\\\",\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\\"aria-hidden\\\": \\\"true\\\"\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t})]\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(\\\"button\\\", {\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t\\tclassName: \\\"dsh-hub-install\\\",\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t\\ttype: \\\"button\\\",\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t\\tdisabled: sending === plugin.id || plugin.installability === \\\"unsupported\\\",\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t\\tonClick: () => {\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\tsetSending(plugin.id);\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\tsetFeedback(null);\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\tinstall(plugin, locale).then(() => setFeedback(dictionary.sent(plugin.fullName)), (error) => setFeedback(error instanceof Error ? error.message : String(error))).finally(() => setSending(null));\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t},\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t\\tchildren: plugin.installability === \\\"unsupported\\\" ? dictionary.unsupported : sending === plugin.id ? dictionary.sending : dictionary.install\\n\\t\\t\\t\\t\\t\\t\\t\\t\\t})]\\n\\t\\t\\t\\t\\t\\t\\t\\t})\\n\\t\\t\\t\\t\\t\\t\\t]\\n\\t\\t\\t\\t\\t\\t}, plugin.id))\\n\\t\\t\\t\\t\\t}) : null\\n\\t\\t\\t\\t]\\n\\t\\t\\t});\\n\\t\\t}\\n\\t\\t/** Register the DSH Hub marketplace as its own settings section. */\\n\\t\\tfunction apply(ctx) {\\n\\t\\t\\tconst install = async (plugin, locale) => {\\n\\t\\t\\t\\tconst current = ctx.sessions.list.getSnapshot().current;\\n\\t\\t\\t\\tif (current === void 0) throw new Error(messages[locale].noTask);\\n\\t\\t\\t\\tconst binding = ctx.sessions.binding(current);\\n\\t\\t\\t\\tif (binding === void 0) throw new Error(messages[locale].unavailableTask);\\n\\t\\t\\t\\tawait binding.session.prompt([{\\n\\t\\t\\t\\t\\ttype: \\\"text\\\",\\n\\t\\t\\t\\t\\ttext: createInstallPrompt(plugin, locale)\\n\\t\\t\\t\\t}], \\\"queue\\\");\\n\\t\\t\\t};\\n\\t\\t\\tctx.slots.inject(\\\"settings.section\\\", () => ctx.slots.register({\\n\\t\\t\\t\\tname: \\\"settings.section\\\",\\n\\t\\t\\t\\tid: \\\"dsh-hub\\\",\\n\\t\\t\\t\\torder: 16,\\n\\t\\t\\t\\tlabel: \\\"DSH HUB 市场\\\"\\n\\t\\t\\t}, () => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Marketplace, { install })));\\n\\t\\t}\\n\\t\\t//#endregion\\n\\t\\texports.apply = apply;\\n\\t\\texports.createInstallPrompt = createInstallPrompt;\\n\\t\\texports.inject = inject;\\n\\t\\treturn module.exports;\\n\\t}\\n});\\n\\n//# sourceMappingURL=client.js.map\"\n    },\n    {\n      \"path\": \"lib/index.js\",\n      \"content\": \"//#region src/index.ts\\n/** DSH Hub host marker plugin.\\n*\\n* The native marketplace runs in the browser client. This host half anchors\\n* the installable bundle in the Cordis plugin tree so DSH can discover its\\n* client contribution.\\n*/\\n/** Host dependencies required by the marker plugin. */\\nconst inject = [];\\n/** Mount the marker plugin. */\\nfunction apply() {}\\n//#endregion\\nexport { apply, inject };\\n\"\n    }\n  ],\n  \"inventory\": {\n    \"schema_version\": 1,\n    \"revision\": \"c45a178ec37c8c44c9faad05289d34c649af12ff\",\n    \"component\": \"\",\n    \"coverage\": \"git tracked files at exact commit; component scope only\",\n    \"omitted_non_regular\": [],\n    \"tools\": {\n      \"loc\": {\n        \"name\": \"sloc\",\n        \"version\": \"0.3.2\",\n        \"command\": \"node node_modules/sloc/bin/sloc --format json --details <selected-files-directory>\"\n      },\n      \"parser\": {\n        \"name\": \"typescript\",\n        \"version\": \"5.9.3\"\n      }\n    },\n    \"content_digest\": \"a9a893d5587671c86c536a8d0dcaad4152b0ad4acfe77dc926c7379919297b98\",\n    \"groups\": [\n      {\n        \"extension\": \".js\",\n        \"role\": \"source\",\n        \"files\": 2,\n        \"lines\": 666,\n        \"code\": 649,\n        \"comments\": 57,\n        \"blank\": 1\n      },\n      {\n        \"extension\": \".md\",\n        \"role\": \"source\",\n        \"files\": 1,\n        \"lines\": 138,\n        \"words\": 1285\n      }\n    ],\n    \"excluded\": [\n      {\n        \"path\": \"lib/index.d.ts\",\n        \"reason\": \"generated/dependency/vendor/declaration heuristic; review exclusions\"\n      }\n    ],\n    \"skills\": {\n      \"entry_candidates\": [],\n      \"non_example_candidates\": 0,\n      \"status\": \"ownership_and_runtime_registration_require_review\"\n    },\n    \"capabilities\": {\n      \"agents\": [],\n      \"tools\": [],\n      \"commands\": [],\n      \"events\": [],\n      \"timers\": [],\n      \"ui\": [\n        {\n          \"path\": \"lib/client.js\",\n          \"line\": 638,\n          \"api\": \"ctx.slots.register\",\n          \"name\": \"settings.section\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        }\n      ]\n    },\n    \"capability_summary\": {\n      \"agents\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"tools\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"commands\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"events\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"timers\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"ui\": {\n        \"literal_names\": [\n          \"settings.section\"\n        ],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 1,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      }\n    },\n    \"parse_errors\": [],\n    \"limitations\": [\n      \"LOC uses pinned sloc total; comment and source counts can overlap. Files use visible synthetic staging names because sloc ignores dot-prefixed paths; Markdown is staged as HTML for total lines only, and cjs/mts/cts are staged as js/ts because CLI aliases are ineffective.\",\n      \"Markdown words: one Han character or one contiguous non-Han letter/number word; markup and fenced code included.\",\n      \"Generated/vendor exclusions are heuristics; manually identify copied or bundled third-party code.\",\n      \"Agent counts are preset-definition candidates, not AGENTS.md, prompt roles, spawned instances or runtime availability.\",\n      \"Zero static candidates means not detected, not confirmed absent. YAML/JSON preset composition, aliases, dynamic factories and external providers need manual review.\"\n    ]\n  }\n}\n",
+            "sha256": "8cccaa3d157717503d806a82fdff555c5e7d1ab7120a41dac638ac29056942f6"
+        }
+    },
+    "unavailable_artifacts": []
+}

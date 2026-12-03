@@ -1,18 +1,18 @@
-# dsh-worktable 内容组件
+# DSH Worktable
 
 [返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)
 
-源码版本：[f98246e](https://github.com/Aisland-SJL/dsh-worktable/tree/f98246ef0cd10173cabfdb4d7070eb245b12b42d/01_content)
+源码版本：[0f8cd2d](https://github.com/Aisland-SJL/dsh-worktable/tree/0f8cd2d5a1a4f67e9607883108e6d881a25367de/01_content)
 
 <!-- BEGIN META -->
-[![GitHub ★ 823](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=823&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Aisland-SJL/dsh-worktable)
+[![GitHub ★ 905](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=905&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Aisland-SJL/dsh-worktable)
 <!-- END META -->
 
-> **功能**：将项目窗格、文件、网页、终端与DSH会话绑定，使用owner准入和目录预览能力，项目不是文件沙箱。
+> **功能**：为 DeepSeek Harness 提供项目侧栏、可停靠的分屏内容窗和集中查看会话运行状态的控制室。
 
-> **亮点**：[Q01](#research-q01)、[Q02](#research-q02) 显式身份降低旧结果串挂；[Q03](#research-q03) owner与opaque目录cap分离私有API/页面资源，不是项目文件隔离。
+> **亮点**：[Q01](#research-q01) 的首次引导和 [Q02](#research-q02) 的归属校验让项目、会话与当前产物引用集中到可停靠窗口。
 
-> **主要限制**：[Q02](#research-q02)、[Q04](#research-q04) 当前绑定不证内容版本，owner写可覆盖共享路径，撤销落盘吞错/旧WS不即时撤权；安全准入不能掩盖状态边界。
+> **主要限制**：[Q02](#research-q02) 能核验产物挂在哪个窗，内容修订仍需核对；[Q03](#research-q03) 终端与文件权限沿用宿主环境，项目切换没有资源隔离。
 
 **本文目录**
 
@@ -26,12 +26,10 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 项目窗格比独立文件/网页/终端窗口增加什么？](#detail-section-11)
-  - [Q02 · 身份版本怎样拒绝旧结果，和内容版本是同一事吗？](#detail-section-12)
-  - [Q03 · owner准入和目录预览如何隔开权限？](#detail-section-13)
-  - [Q04 · 撤销、写入与终端的失败边界是什么？](#detail-section-14)
-  - [Q05 · 什么条件支持两项目小试和完整退出？](#detail-section-15)
-  - [Q06 · 内容generation与可见撤销收据能补什么？](#detail-section-16)
+  - [Q01 · 控制室的首次配置会建立哪些状态，为什么比切换多个原生会话更集中？](#detail-section-11)
+  - [Q02 · 自定义窗与会话、文件夹如何关联，晚到的结果会不会误挂？](#detail-section-12)
+  - [Q03 · 精确宿主版本、预览及终端对权限有哪些依赖？](#detail-section-13)
+  - [Q04 · 何时值得试用，怎样区分归属正确与产物可验收？](#detail-section-14)
 
 <a id="detail-section-1"></a>
 
@@ -41,9 +39,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：个人多项目开发者集中文件/网页/终端/结果，正确归属与可恢复是结果，非窗口数量。
+> **用途**：在个人 DSH 环境并行处理多个项目时，把宿主会话、项目文件和页面预览放在一个工作区里。
 
-独立窗口和原生会话手工对齐；生命周期/权限边界是增量，不改变真实文件共享。
+原生会话结合独立终端、文件管理器和浏览器也可完成任务；插件组织切换，文件和进程权限仍由宿主管理。
 
 <a id="detail-section-3"></a>
 
@@ -52,70 +50,66 @@
 #### 能力
 
 | 能力 | 主要用途 | 使用条件与边界 |
-|---|---|---|
-| 项目绑定 | 防旧结果串挂 | 身份当前非内容不可变 |
-| 私有API | owner文件/终端操作 | 权限不等项目沙箱 |
-| 目录预览 | 相对资源/脚本HTML | opaque、整目录可读/可联网 |
-| 撤销/清理 | 关绑定/网页/PTY | 持久失败吞、现有WS非即时撤权 |
+| --- | --- | --- |
+| 会话与目录追随 | 在项目视图定位对应宿主会话 | 手动指定目录可保留，需核对实际归属 |
+| 控制室 | 集中显示多个项目运行快照 | 结束状态需人工验收 |
+| 产物窗口 | 按 manifest 显示任务文件 | 只校验归属和当前引用 |
+| 终端与文件窗 | 就地操作项目文件 | 依赖宿主和本地授权 |
 
 #### 启动与依赖
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
-|---|---|---|---|
-| 精确支持DSH/Node>=22 | 必需 | slots/会话/准入 | 其他版本不推可用 |
-| connection.admit身份 | 私有API必需 | owner或旧operator | 不可确认503，非降级开放 |
-| ws/node-pty | 终端按需 | Shell | 缺失不注册terminal |
-| 无敏感预览目录 | 预览前提 | 整目录只读cap | 页面仍可联网 |
-| 独立文件/配置备份 | 采用前提 | 共享覆盖/状态恢复 | 绑定非沙箱 |
+| --- | --- | --- | --- |
+| 兼容 DSH 与 Node | 必需 | 宿主 UI 和会话绑定 | 选择包声明的精确版本 |
+| connection 认证 | 文件及终端必需 | 判定私有权限 | 缺服务时拒绝 |
+| node-pty 与 ws | 终端按需 | 宿主终端 | 服务欠依赖时无法提供 |
+| 独立无敏感目录 | 试用前提 | 对照归属和恢复 | 路径混用时先停止文件操作 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
-|---|---|---|
-| 准备 | 精确Windows版/备份/两独立目录 | 核Web/Desktop来源 |
-| 绑定 | 建项目窗格会话，旧/新结果比较 | 身份+实际内容匹配 |
-| 权限 | 私有拒绝/预览专目录/PTY | owner与页面能力分开 |
-| 故障 | 撤销刷新/晚到/现有WS核 | 不仅当前UI显示 |
-| 退出 | 关连接禁插件回独立窗口 | 保文件/项目与浏览器状态另清 |
+| --- | --- | --- |
+| 建项目 | 操作者选择会话和目录 | 绑定与实际目录一致 |
+| 看状态 | 宿主打开控制室和目标窗 | 运行状态与宿主会话一致 |
+| 核产物 | 操作者打开可辨认样例 | 内容、路径和归属都正确 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
-|---|---|---|---|
-| 首次 | 宿主/浏览器/备份 | 布局/目录/会话核验 | 来源/时长未知 |
-| 持续 | PTY/网页/媒体/模型任务 | 核绑定与真实文件 | 状态镜像无模型非任务无费 |
-| 失败恢复 | 重试/存储备份 | 晚到内容/撤销/token/WS | 共享写可覆盖，人工量未知 |
-| 退出 | 数据留存/迁移 | 关资源回原视图 | 保活非即时撤销 |
+| --- | --- | --- | --- |
+| 首次 | 本地宿主、预览和备份 | 独立目录、配置会话 | 耗时未测 |
+| 持续 | 网页、终端、模型资源 | 核对绑定与真正输出 | 模型调用按实际任务 |
+| 失败恢复 | 目录备份和可能重试 | 关终端、撤挂并确认文件 | 授权与重启恢复未测 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
-|---|---|---|
-| 结果归属 | 多身份/version核对 | 路径内容晚到修改正确性 |
-| 权限/预览 | owner默认拒/opaque/token | 即时WS撤权/恶意本机竞态/并发总内存 |
-| 项目组织 | 多窗/会话与状态镜像 | 业务合格率/净节时 |
+| --- | --- | --- |
+| 多项目状态 | 从现有宿主会话快照显示 | 任务是否已达到业务结果 |
+| 窗口自动挂载 | 身份和异步读取序号校验 | 同名内容是否已是正确修订 |
+| 本机文件及终端 | 私有 API 授权和预览范围 | 跨环境即时撤权和并发资源 |
 
-> **思考**：[Q02](#research-q02)、[Q04](#research-q04) 当前绑定不证内容版本，owner写可覆盖共享路径，撤销落盘吞错/旧WS不即时撤权；安全准入不能掩盖状态边界。
+> **思考**：[Q02](#research-q02) 能核验产物挂在哪个窗，内容修订仍需核对；[Q03](#research-q03) 终端与文件权限沿用宿主环境，项目切换没有资源隔离。
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q01](#research-q01)、[Q02](#research-q02) 显式身份降低旧结果串挂；[Q03](#research-q03) owner与opaque目录cap分离私有API/页面资源，不是项目文件隔离。
+> **亮点**：[Q01](#research-q01) 的首次引导和 [Q02](#research-q02) 的归属校验让项目、会话与当前产物引用集中到可停靠窗口。
 
-[Q03](#research-q03) 默认拒/随机目录cap/单handle限量读可迁移；[Q04](#research-q04) 全环境PTY/共享写与撤销吞错仍需承担，内容版本和授权身份不同。
+[Q02](#research-q02) 在异步读取后重新查归属。[Q03](#research-q03) 把私有操作面与临时预览文件的读取范围分开。
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-[Q02](#research-q02)、[Q04](#research-q04) 当前绑定不证内容版本，owner写可覆盖共享路径，撤销落盘吞错/旧WS不即时撤权；安全准入不能掩盖状态边界。
+[Q02](#research-q02) 能核验产物挂在哪个窗，内容修订仍需核对；[Q03](#research-q03) 终端与文件权限沿用宿主环境，项目切换没有资源隔离。
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-[Q05](#research-q05) 精确支持Windows个人环境两独立低风险项目试，先绑定文件再预览终端；错挂/旧结果复活/撤权不符停并回原生会话与独立窗口，保备份。
+[Q04](#research-q04) 先在声明支持的个人宿主用两个小目录试验绑定，再验证文件和页面，权限或归属异常时回原生操作。
 
 <a id="detail-section-7"></a>
 
@@ -123,18 +117,18 @@
 
 **核查状态**：已检查源码。
 
-固定01_content源码/发布lib关键准入预览终端与绑定重核全部findings；未运行目标/宿主/模型或目标测试，作者局部Windows结果不作本轮通过。
+源码支持多项目组织、身份与预览照看，兼容性与实际工作收益仅能在限定环境试验。
 
-- 已检查：作者 README、包清单、源码路径 01_content/README.md、01_content/lib/index.js、01_content/package.json、01_content/src/client/SandboxedFrame.tsx、01_content/src/client/widgetMount.ts、01_content/src/index.ts、01_content/src/previewFiles.ts、01_content/src/requestAuth.ts 及固定范围 inventory；组件：01_content。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 01_content/README.md、01_content/build.mjs、01_content/cordis.patch.yml、01_content/package.json、01_content/src/client/SandboxedFrame.tsx、01_content/src/client/changelog.ts、01_content/src/client/index.tsx、01_content/src/client/split.tsx、01_content/src/client/widgetMount.ts、01_content/src/index.ts、01_content/src/previewFiles.ts、01_content/src/requestAuth.ts、README.md 及固定范围 inventory；组件：01_content。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：仅01_content组件，重点绑定/Host准入PTY写入/预览与发布lib对应段；未全审所有UI/布局/兼容层及根其他资源。
-- 下一步：[Q06](#research-q06) 同目录/晚到/重绑/存储满/revoke失败/现有WS撤权矩阵比错误接受和人工恢复，未执行。
+- 边界：仅 01_content 源码，检查首次设置、会话送入、产物挂载、私有请求与文件预览；运行及平台兼容来自不同证据层。
+- 下一步：用两个独立可丢弃项目通过工作台完成建组、切换、预览和关闭，对照实际文件及终端活动状态。
 
 **分析版本**
 
 - **仓库**：[Aisland-SJL/dsh-worktable](https://github.com/Aisland-SJL/dsh-worktable)
-- **版本号**：0.5.1（[固定提交 f98246e](https://github.com/Aisland-SJL/dsh-worktable/tree/f98246ef0cd10173cabfdb4d7070eb245b12b42d)）
-- **版本日期**：2026-10-31（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：0.6.0（[固定提交 0f8cd2d](https://github.com/Aisland-SJL/dsh-worktable/tree/0f8cd2d5a1a4f67e9607883108e6d881a25367de)）
+- **版本日期**：2026-11-20（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -142,9 +136,9 @@
 
 <a id="innovation"></a>
 
-[Q06](#research-q06) 未验证产物generation/摘要与可见撤销持久收据，对照已有身份/handle复核测晚到错认和恢复负担，不称文件沙箱。
+[Q04](#research-q04) 建议可见的内容摘要与人工验收关联，测试是否比当前绑定检查更能减少错版误认。
 
-[Q06](#research-q06) 同目录/晚到/重绑/存储满/revoke失败/现有WS撤权矩阵比错误接受和人工恢复，未执行。
+用两个独立可丢弃项目通过工作台完成建组、切换、预览和关闭，对照实际文件及终端活动状态。
 
 <a id="detail-section-9"></a>
 
@@ -157,216 +151,424 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .mjs | source | 4 | 586 | 463 | 96 | — |
+| .mjs | source | 4 | 599 | 474 | 97 | — |
 | .mjs | test | 1 | 72 | 45 | 14 | — |
-| .js | source | 2 | 24829 | 23398 | 1955 | — |
-| .md | source | 1 | 123 | — | — | 3865 |
-| .ts | source | 16 | 2715 | 2350 | 226 | — |
-| .tsx | source | 3 | 6548 | 5832 | 503 | — |
+| .js | source | 2 | 25152 | 23713 | 1982 | — |
+| .md | source | 1 | 135 | — | — | 4472 |
+| .ts | source | 16 | 2870 | 2483 | 235 | — |
+| .tsx | source | 3 | 6731 | 5979 | 529 | — |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 9](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=9&color=737b86&logo=github)](https://github.com/Aisland-SJL/dsh-worktable/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 2](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=2&color=737b86&logo=github)](https://github.com/Aisland-SJL/dsh-worktable/issues?q=is%3Aissue+created%3A2026-10-03T05%3A16%3A13.796Z..2026-11-02T05%3A16%3A13.796Z) [![近30天关闭 0](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=0&color=737b86&logo=github)](https://github.com/Aisland-SJL/dsh-worktable/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-10-03T05%3A16%3A13.796Z..2026-11-02T05%3A16%3A13.796Z)
+[![Issue 未关闭 7](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=7&color=737b86&logo=github)](https://github.com/Aisland-SJL/dsh-worktable/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 2](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=2&color=737b86&logo=github)](https://github.com/Aisland-SJL/dsh-worktable/issues?q=is%3Aissue+created%3A2026-11-03T03%3A14%3A37.728Z..2026-12-03T03%3A14%3A37.728Z) [![近30天关闭 4](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=4&color=737b86&logo=github)](https://github.com/Aisland-SJL/dsh-worktable/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-03T03%3A14%3A37.728Z..2026-12-03T03%3A14%3A37.728Z)
 
 
 
-统计日期：2026-11-02。
+统计日期：2026-12-03。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：多项目结果归属和私有API/预览权限如何接线，状态边界支持怎样采用？
+**插件研究总目标**：同时维护多个 DSH 项目时，工作台如何建立正确的会话和目录归属，查看任务状态和预览结果有哪些边界？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 项目窗格比独立文件/网页/终端窗口增加什么？
+### Q01 · 控制室的首次配置会建立哪些状态，为什么比切换多个原生会话更集中？
 
-**研究主题**：场景与需求、贡献与相对优势
+**研究主题**：场景与需求、功能与机制、贡献与相对优势
 
 #### 完整回答
 
-01_content是真DSH插件，给个人多项目开发者把文件、终端、网页、自定义结果与会话集中在项目容器；控制室镜像宿主状态而非额外调用模型。相比独立窗口/手工对齐结果，显式项目/窗格/绑定身份减少旧结果串挂，复用宿主会话和输入而非新Agent执行框架。
-
-正确结果是目标项目收到当前绑定产物、用户看清实际文件归属和权限，不是窗口出现就任务完成。项目目录和绑定不是OS文件隔离，同一真实目录仍可被其他项目/进程写；作者局部Windows结果不作本轮验收。
+适用于同一操作者需要轮询多个有明确归属的项目。首次打开时，有有效绑定就打开控制室；缺绑定或宿主列表显示失效时，打开配置。默认建议采用主目录下的 Worktable 文件夹。选择复用时写入选中的既有会话 ID，并在具备已知会话目录时同步目录及跟随标记。新建则要求绝对路径，经宿主路由先建目录，再尝试创建指定工作区的宿主会话；会话完整配置后写入绑定和目录。不需要发送一条提示来启动会话；如果创建会话失败，之前已建目录可以保留。监控按已有绑定读取已有宿主会话快照，让用户一次查看进展；运行结束只是宿主状态，用户还要打开产物查看是否符合任务要求。单项目时原生会话切换的成本低，工作台的管理负担可能超过收益。
 
 #### 证据与依据
 
-**依据 1 · 作者声明**：[01_content/README.md:3-17](https://github.com/Aisland-SJL/dsh-worktable/blob/f98246ef0cd10173cabfdb4d7070eb245b12b42d/01_content/README.md#L3-L17)
+**依据 1 · 作者声明**：[README.md:23-40](https://github.com/Aisland-SJL/dsh-worktable/blob/0f8cd2d5a1a4f67e9607883108e6d881a25367de/README.md#L23-L40)
 
-作者项目容器与状态/存储定位。
+作者说明工作台流程和运行结束的语义。
 
 <details>
-<summary>查看原文（15行）</summary>
+<summary>查看原文（18行）</summary>
 
 ```text
-> DeepSeek Harness 侧边栏的 agent 级项目容器（应用抽屉）。纯增量插件，不替换、不禁用任何官方插件。
+### 🧩 Sidebar app drawer
 
-## 是什么
+- Collects your self-hosted projects (and resident plugins like dsh-travelatlas) in one place
+- Rename / icon / reorder / hide each project; per-project folder; **project ↔ conversation binding** — opening a project switches the chat pane to its bound conversation
+- Collapse the sidebar and every project becomes a tappable square tile (icon only)
 
-- **侧边栏「工作台」区块**：收纳用户自建项目与入驻插件项目，支持改名/图标/排序/显示隐藏、项目 × 对话绑定、项目文件夹。
-- **分栏工作区引擎（自研）**：声明式布局预设（左栏/顶行/主行 + 右侧对话窗），窗格可拖拽分割、标签页模型；内置 资源管理器 / 终端 / 浏览器 / 动画 / 自定义窗口。
-- **控制室**：默认自带项目（固定首位、不可删除），项目卡片网格镜像可见绑定项目的宿主状态（工作中/待你决定/已完成）；状态订阅不调用模型，计时与预览另有刷新机制。
-- **项目独立挂载**：窗口任务使用项目 ID、窗格 ID 与绑定 ID 对应的专属结果文件；同一文件夹里的新项目仍从空白窗口开始，不自动读取其他项目的旧结果。
-- **平台**：Windows 是本轮验证平台，范围见下方兼容说明；macOS 为实验性支持（核心文件路径代码已做跨平台适配，尚未真机端到端验证）。
+### 🪟 Dockable split workspace
 
-## 技术底座
+- Declarative layout presets (left column / top row / main grid + right chat pane)
+- Draggable dividers, per-pane tabs, per-layout width persistence
+- Built-in panes: **file explorer, terminal, browser, animation site, custom window**
+- Custom window: send a requirement to a new or existing conversation; the agent builds it and the result auto-mounts into the window (locked)
 
-- Cordis 插件协议（客户端 bundle + 服务端路由 /api/worktable/*、终端 WebSocket）。
-- 界面经 slot 座位协议注入侧边栏与 shell.overlay；对话窗复用宿主会话服务（新版 uiWorkspace.openSession，旧版 sessions.open）。
-- 状态监控为宿主会话运行时快照的事件订阅镜像；视图/项目/绑定状态存 localStorage。
+### 🖥️ Control room (built-in default project)
+
+- A pinned, undeletable first project — bind one management conversation on first open
+- A configurable card grid mirrors visible projects: working / needs you / run ended, with available runtime and the latest readable assistant reply. Run ended does not indicate task success.
+- Event-driven host snapshot mirroring; status monitoring does not call a model
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[01_content/package.json:1-20](https://github.com/Aisland-SJL/dsh-worktable/blob/f98246ef0cd10173cabfdb4d7070eb245b12b42d/01_content/package.json#L1-L20)
+**依据 2 · 源码核查**：[01_content/src/client/index.tsx:1675-1708](https://github.com/Aisland-SJL/dsh-worktable/blob/0f8cd2d5a1a4f67e9607883108e6d881a25367de/01_content/src/client/index.tsx#L1675-L1708)
 
-0.5.1组件发布与支持范围。
+区分有效绑定与首次引导，并尝试默认目录。
+
+<details>
+<summary>查看原文（34行）</summary>
+
+```text
+  const consoleReady = (): boolean => {
+    const sid = projectsRef.current.projects.bindings[CONSOLE_ID]
+    if (!sid) return false
+    let snap: any = null
+    try { snap = sessionBridge?.list?.getSnapshot?.() } catch {}
+    if (isStaleBinding(snap, sid)) { setProjectBinding(CONSOLE_ID, null); return false }
+    return true
+  }
+
+  /** 控制室卡片点击：已设置 → 打开控制室；未设置 → 首次引导 */
+  const clickConsoleCard = (anchor: HTMLElement) => {
+    void anchor
+    if (consoleReady()) { openConsole(); return }
+    openConsoleSetup()
+  }
+
+  /** 控制室两个小点：未设置时与卡片同一入口（首次引导），已设置后才是「修改设置」弹窗 */
+  const clickConsoleDots = (anchor: HTMLElement) => {
+    if (consoleReady()) { openBindPick(CONSOLE_ID, anchor); return }
+    openConsoleSetup()
+  }
+
+  /** 打开首次引导弹窗（居中，不依赖锚点） */
+  const openConsoleSetup = () => {
+    setConsoleBind({ x: 0, y: 0 })
+    setConsoleChoice('new')
+    setConsolePick('')
+    setConsoleErr('')
+    setConsoleGroups([])
+    fetchSessionGroups().then((res) => setConsoleGroups(res.groups)).catch(() => setConsoleGroups([]))
+    // 默认文件夹 = 用户主目录/Worktable；拿不到就留空，由占位提示引导用户选择
+    fetch('/api/worktable/home').then((r) => r.ok ? r.json() : null).then((d) => {
+      if (d && typeof d.home === 'string' && d.home) setConsoleFolder((prev) => prev || joinPath(d.home, 'Worktable'))
+    }).catch(() => {})
+```
+
+</details>
+
+**依据 3 · 源码核查**：[01_content/src/client/index.tsx:1711-1759](https://github.com/Aisland-SJL/dsh-worktable/blob/0f8cd2d5a1a4f67e9607883108e6d881a25367de/01_content/src/client/index.tsx#L1711-L1759)
+
+复用和新建顺序及分阶段错误。
+
+<details>
+<summary>查看原文（49行）</summary>
+
+```text
+  /** 首次引导：用已有对话（绑定后直接打开控制室）。项目文件夹跟随该对话所在文件夹。 */
+  const bindConsoleExisting = (sid: string) => {
+    const path = bindInfoOf(consoleGroups, sid).path
+    persistProjects((prev) => ({
+      ...prev,
+      bindings: { ...prev.bindings, [CONSOLE_ID]: sid },
+      ...(path ? { folders: { ...prev.folders, [CONSOLE_ID]: path }, folderFollows: { ...prev.folderFollows, [CONSOLE_ID]: true } } : {}),
+    }))
+    setConsoleBind(null)
+    openConsole(sid)
+  }
+
+  /** 新建专属对话：用户选定的文件夹即分组（新宿主经 createHostSession 注册/复用该目录的工作区，
+   *  旧宿主按 cwd 建会话）。不创建未分组空会话、不替用户改组、不发激活消息。
+   *  每一步失败都给出具体原因，不再只提示「创建失败」。 */
+  const bindConsoleNew = async () => {
+    const b = sessionBridge
+    if (!b || typeof b.sessions?.create !== 'function') { setConsoleErr(t('console.errHost')); return }
+    const folder = consoleFolder.trim()
+    if (!folder) { setConsoleErr(t('console.errFolderEmpty')); return }
+    if (!isAbs(folder)) { setConsoleErr(t('console.errFolderRelative')); return }
+    setConsoleBusy(true); setConsoleErr('')
+    let stage: 'folder' | 'session' = 'folder'
+    try {
+      // 宿主 workspace.create 要求目录已存在：先建（已存在视为成功）
+      const r = await fetch('/api/worktable/mkdir', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ path: folder }) })
+      const d = await r.json().catch(() => ({}))
+      if (!r.ok || !d?.ok) {
+        if (d?.error === 'parent not found') throw new Error(t('console.errParentMissing'))
+        throw new Error(t('console.errFolder', { msg: String(d?.error ?? 'HTTP ' + r.status) }))
+      }
+      stage = 'session'
+      const dir = typeof d.path === 'string' && d.path ? d.path : folder
+      const sessionId = await createHostSession(b.sessions, b.workspaces, { cwd: dir }, 'auto')
+      await ensureSessionPreset(sessionId) // 管理对话同样应用部署默认预设
+      await ensureSessionModel(sessionId) // 管理对话同样修复失效 provider
+      markPluginSessionOpen(sessionId)
+      // 引导一次写齐两项：绑定对话 + 项目文件夹（文件夹跟随该对话），之后「修改设置」弹窗两项都有值
+      persistProjects((prev) => ({
+        ...prev,
+        bindings: { ...prev.bindings, [CONSOLE_ID]: sessionId },
+        folders: { ...prev.folders, [CONSOLE_ID]: dir },
+        folderFollows: { ...prev.folderFollows, [CONSOLE_ID]: true },
+      }))
+      setConsoleBind(null)
+      openConsole(sessionId)
+    } catch (e: any) {
+      const msg = typeof e?.message === 'string' && e.message ? e.message : String(e ?? 'unknown')
+      setConsoleErr(stage === 'folder' ? msg : t('console.errSession', { msg }))
+```
+
+</details>
+
+**依据 4 · 源码核查**：[01_content/src/client/index.tsx:1182-1201](https://github.com/Aisland-SJL/dsh-worktable/blob/0f8cd2d5a1a4f67e9607883108e6d881a25367de/01_content/src/client/index.tsx#L1182-L1201)
+
+监控查看现有绑定，而非激活冷会话。
 
 <details>
 <summary>查看原文（20行）</summary>
 
 ```text
-{
-  "name": "dsh-worktable",
-  "description": "工作台 Worktable：DeepSeek Harness 侧边栏的 agent 级项目容器（应用抽屉）",
-  "version": "0.5.1",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/Aisland-SJL/dsh-worktable.git",
-    "directory": "01_content"
-  },
-  "engines": {
-    "node": ">=22",
-    "dsh": "0.2.0-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.5"
-  },
-  "license": "MIT",
-  "type": "module",
-  "main": "lib/index.js",
-  "exports": {
-    ".": "./lib/index.js",
-    "./client": "./lib/client.js",
-    "./package.json": "./package.json"
+      const e = byId[sid]
+      if (!e) return 'idle'
+      // Read an existing binding only; never activate a cold session to classify status.
+      let face: any
+      try { face = sessionBridge?.sessions?.binding?.(sid)?.session?.getSnapshot?.() } catch {}
+      return consoleStatusOf(e, pendingAckForSession(sid), face)
+    }
+    // 运行时长：任务 startedAt → 新版 chat legacy.turnTimings → 旧会话面；未知不虚构。
+    const runtimeOf = (sid: string | undefined): number | null => {
+      if (!sid) return null
+      return sessionRuntimeMs(snap, sid, sessionBridge?.sessions, sessionConversationSource, now)
+    }
+    const ackMap = loadNotifyAck()
+    const make = (id: string, name: string, icon: string, self: boolean): ConsoleCardData => {
+      const sid = pr.projects.bindings[id]
+      const status = statusOf(sid)
+      // 发光 = 本轮结束/待决且未被确认；结束不承诺任务成功。
+      const glow = !!sid && ((status === 'done' && ackMap[sid] !== 'done') || (status === 'need' && ackMap[sid] !== pendingAckForSession(sid)))
+      return {
+        id, name, icon,
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[01_content/src/client/widgetMount.ts:35-39](https://github.com/Aisland-SJL/dsh-worktable/blob/f98246ef0cd10173cabfdb4d7070eb245b12b42d/01_content/src/client/widgetMount.ts#L35-L39)
+#### 缺口
 
-专属manifest按项目窗格绑定分路。
-
-```text
-export function widgetManifestPath(binding: WidgetBinding): string {
-  // Binding-specific files also keep late writers from overwriting a newer binding's result.
-  return joinPath(binding.folder, joinPath('.dsh-worktable', joinPath(
-    'project-' + encodeURIComponent(binding.projectId),
-    'pane-' + encodeURIComponent(binding.paneId) + '-' + binding.bindingId + '.json',
-```
+- 宿主服务响应失败时的实际残留和可重试性未运行
+  **影响**：影响中止后能否自动恢复
+  **进一步探讨**：使用空目录配置后在测试宿主检查目录和会话创建分别失败的实际状态
 
 <a id="research-q02"></a>
 
 <a id="detail-section-12"></a>
 
-### Q02 · 身份版本怎样拒绝旧结果，和内容版本是同一事吗？
+### Q02 · 自定义窗与会话、文件夹如何关联，晚到的结果会不会误挂？
 
-**研究主题**：功能与机制、工程质量与复用
+**研究主题**：功能与机制、工程质量与复用、缺陷与关键质疑
 
 #### 完整回答
 
-begin按当前项目spec与唯一pane校验，选目标生成新bindingId并带sessionId/folder/window，持久失败回滚内存；manifest路径带project/pane/binding，不让旧manifest直接覆盖新绑定结果。isCurrent再核enabled、bindingId/sessionId/folder/spec，resolve要求version2和project/pane/binding/window及合法kind/path，才能形成目标item。
+自定义窗默认采用新建会话流程，也可主动选择当前或其他项目的会话。发送到已归属其他项目的可用会话时，客户端可确认后发送需求，但在该分支不给当前项目自动绑定，避免把发送动作误作会话所有权迁移。目录为空或设置成跟随时，改绑可更新项目目录；手动布局与目录需要操作者核对，绑定或目录改变会使已有自动结果挂载失效。
 
-这些核对是身份/结果通路版本，不校验文件内容摘要、文件生成时刻或执行generation，返回item还是路径。因此同binding指向文件被晚到写者改写仍可能显示错误内容；不能把当前manifest当产物不可变收据。可借鉴显式身份和创建持久失败回滚，结果内容一致性另需设计。
+挂载函数异步读取 manifest 前后都检查身份和读取序号，再解析窗口对应的结果，对当前开启项目替换目标窗；关闭时保留待用记录，异常时保持原样。这个过程验证归属和最新读取请求，不验证目标 HTML 内容的发布修订或原子切换。两个项目若使用相同物理目录，宿主权限及文件都仍然共享。看见对应项目的窗口变化只说明插件接受了结果引用，真正交付仍要检查文件内容和任务版本。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[01_content/src/client/widgetMount.ts:73-91](https://github.com/Aisland-SJL/dsh-worktable/blob/f98246ef0cd10173cabfdb4d7070eb245b12b42d/01_content/src/client/widgetMount.ts#L73-L91)
+**依据 1 · 源码核查**：[01_content/src/client/split.tsx:2714-2734](https://github.com/Aisland-SJL/dsh-worktable/blob/0f8cd2d5a1a4f67e9607883108e6d881a25367de/01_content/src/client/split.tsx#L2714-L2734)
 
-begin和持久失败回滚。
+新建与复用步骤不同，共享会话场景只发送不自动改绑。
 
 <details>
-<summary>查看原文（19行）</summary>
+<summary>查看原文（21行）</summary>
 
 ```text
-  begin(projectId: string, spec: WidgetSpec, folder: string, sessionId: string, window: string): WidgetBinding[] {
-    if (!this.storage) throw new Error('project storage unavailable')
-    if (!folder || !sessionId || spec.id !== projectId) throw new Error('project folder or session unavailable')
-    const targets = widgetTargets(spec)
-    const selected = targets.find((t) => t.window === window)
-    if (!selected || new Set(targets.map((t) => t.pane.id)).size !== targets.length) throw new Error('project window changed')
-    const before = this.records[projectId]
-    const next: Record<string, WidgetBinding> = Object.create(null)
-    for (const t of targets) {
-      const old = before?.[t.pane.id]
-      // Unassigned windows can participate in one multi-window result. A manually revoked
-      // window stays revoked until explicitly selected for another custom task.
-      next[t.pane.id] = t === selected || !old || old.folder !== folder || (old.enabled && old.window !== t.window)
-        ? { projectId, paneId: t.pane.id, window: t.window, folder, sessionId, bindingId: this.makeId(), enabled: true }
-        : old
-    }
-    this.records[projectId] = next
-    try { this.persist() } catch (error) { if (before) this.records[projectId] = before; else delete this.records[projectId]; throw error }
-    return this.entries(projectId).filter((b) => b.sessionId === sessionId)
+      const proj = projects.find((p) => p.id === projectId)
+      const pname = proj?.name ?? projectId
+      if (mode === 'new') {
+        let group: any = { kind: 'none' }
+        if (groupMode === 'existing' && groupId) group = { kind: 'existing', workspaceId: groupId }
+        else if (groupMode === 'new') {
+          const p = newGroupPath.trim()
+          if (!p) { setFail(T('custom.errFolderEmpty')); return }
+          if (!isAbs(p)) { setFail(T('custom.errFolderRelative')); return }
+          group = { kind: 'new', path: p }
+        }
+        const sid = await custom.submit(projectId, pname, text, group, paneTitle)
+        setBindNote((custom.autoBind?.(sid) ?? 'none') as any)
+      } else {
+        if (!sessionId) return
+        const others = othersOf(sessionId)
+        await custom.sendToSession(sessionId, projectId, pname, text, paneTitle)
+        // 对话已属于其他项目：只发送，不自动绑定，避免两个项目共用一个对话
+        if (others.length > 0 && !mineOf(sessionId)) { setSharedWith(others.join('、')); setBindNote('shared') }
+        else setBindNote((custom.autoBind?.(sessionId) ?? 'none') as any)
+      }
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[01_content/src/client/widgetMount.ts:103-121](https://github.com/Aisland-SJL/dsh-worktable/blob/f98246ef0cd10173cabfdb4d7070eb245b12b42d/01_content/src/client/widgetMount.ts#L103-L121)
+**依据 2 · 源码核查**：[01_content/src/client/index.tsx:1896-1911](https://github.com/Aisland-SJL/dsh-worktable/blob/0f8cd2d5a1a4f67e9607883108e6d881a25367de/01_content/src/client/index.tsx#L1896-L1911)
 
-当前身份与manifest完整判断。
+绑定及目录改动触发既有自动挂载失效。
 
 <details>
-<summary>查看原文（19行）</summary>
+<summary>查看原文（16行）</summary>
 
 ```text
-  isCurrent(binding: WidgetBinding, spec: WidgetSpec | null | undefined, folder: string | undefined): boolean {
-    const current = this.records[binding.projectId]?.[binding.paneId]
-    return !!current?.enabled && current.bindingId === binding.bindingId && current.sessionId === binding.sessionId &&
-      current.folder === folder && binding.folder === folder && spec?.id === binding.projectId &&
-      widgetTargets(spec).filter((t) => t.pane.id === binding.paneId).length === 1
-  }
-  resolve(binding: WidgetBinding, raw: string, spec: WidgetSpec | null | undefined, folder: string | undefined):
-    { target: WidgetTarget; item: { kind: 'html' | 'url' | 'file'; path: string } } | null {
-    if (!this.isCurrent(binding, spec, folder)) return null
+  /** 绑定 / 解绑会话（弹窗保持打开，绑定结果即时显示在「绑定对话」框里）。
+   *  绑定时：项目文件夹为空或「跟随对话」→ 同步为对话所在文件夹；用户手动设过 → 不动，由弹窗提示。
+   *  控制室解绑 = 回到未设置状态：关闭设置弹窗，下次点击走首次引导。 */
+  const setProjectBinding = (id: string, sessionId: string | null) => {
+    if ((projectsRef.current.projects.bindings[id] ?? null) !== sessionId) invalidateWidgetProject(id)
+    const path = sessionId ? bindInfoOf(bindGroups, sessionId).path : ''
+    const cur = projectsRef.current.projects
+    const follow = !!path && (!cur.folders[id] || cur.folderFollows[id] === true)
+    if (follow && cur.folders[id] !== path) invalidateWidgetProject(id)
+    persistProjects((prev) => {
+      const next = { ...prev.bindings }
+      if (sessionId) next[id] = sessionId
+      else delete next[id]
+      if (!follow) return { ...prev, bindings: next }
+      return { ...prev, bindings: next, folders: { ...prev.folders, [id]: path }, folderFollows: { ...prev.folderFollows, [id]: true } }
+    })
+```
+
+</details>
+
+**依据 3 · 源码核查**：[01_content/src/client/index.tsx:1959-1989](https://github.com/Aisland-SJL/dsh-worktable/blob/0f8cd2d5a1a4f67e9607883108e6d881a25367de/01_content/src/client/index.tsx#L1959-L1989)
+
+确认项目归属、读取序号及目标窗口后挂载。
+
+<details>
+<summary>查看原文（31行）</summary>
+
+```text
+  /** 只处理当前有效绑定。await 后与实际替换前重新查归属，窗口编号非法时不退到窗口1。 */
+  const applyWidgetManifest = useCallback(async (binding: WidgetBinding, rawManifest: string | null, force = false): Promise<void> => {
+    let current = widgetProjectOf(binding.projectId)
+    if (!mountedRef.current || !widgetRegistry.isCurrent(binding, current.spec, current.folder)) return
+    const readSeq = (widgetReadSeqRef.current[binding.bindingId] ?? 0) + 1
+    widgetReadSeqRef.current[binding.bindingId] = readSeq
     try {
-      const d = JSON.parse(raw)
-      if (!d || Array.isArray(d) || d.version !== 2 || d.projectId !== binding.projectId ||
-          d.paneId !== binding.paneId || d.bindingId !== binding.bindingId || d.window !== binding.window ||
-          !['html', 'url', 'file'].includes(d.kind) || typeof d.path !== 'string' || !d.path.trim()) return null
-      const target = widgetTargets(spec).find((t) => t.pane.id === binding.paneId)!
-      return { target, item: { kind: d.kind, path: d.path.trim() } }
-    } catch { return null }
-  }
-}
+      let raw = rawManifest
+      if (raw == null) {
+        const r = await fetch('/api/worktable/file?path=' + encodeURIComponent(widgetManifestPath(binding)), { cache: 'no-store' })
+        if (!r.ok) return
+        raw = (await r.text()).trim()
+      }
+      current = widgetProjectOf(binding.projectId)
+      if (!mountedRef.current || !raw || widgetReadSeqRef.current[binding.bindingId] !== readSeq) return
+      const resolved = widgetRegistry.resolve(binding, raw, current.spec, current.folder)
+      if (!resolved || (!force && mountedWidgetRef.current[binding.bindingId] === raw)) return
+      const content = buildMountContent(binding.folder, resolved.item)
+      if (!content) return
+      const open = splitStore.active && splitStore.spec?.id === binding.projectId
+      if (open) {
+        // 新标签 id 使同名 HTML 在下一次完成后重新加载；不会用 raw 指纹挡住追改。
+        splitStore.lockPane(resolved.target.row, resolved.target.index, content)
+        recordMountedWidget(binding.bindingId, raw)
+        delete pendingMountRef.current[binding.bindingId]
+        persistPendingWidgets()
+      } else {
+        pendingMountRef.current[binding.bindingId] = { binding }
+        persistPendingWidgets()
+      }
+    } catch { /* 没有可验证的结果，不挂载旧目录的其他文件。 */ }
 ```
 
 </details>
+
+#### 缺口
+
+- 同名文件跨任务写入时，操作端看到的内容版本未验证
+  **影响**：影响项目归属正确但交付内容不对的风险
+  **进一步探讨**：用不同内容的两份低敏感项目验收切换与手动校对
 
 <a id="research-q03"></a>
 
 <a id="detail-section-13"></a>
 
-### Q03 · owner准入和目录预览如何隔开权限？
+### Q03 · 精确宿主版本、预览及终端对权限有哪些依赖？
 
-**研究主题**：功能与机制、依赖、兼容与流程、缺陷与关键质疑
+**研究主题**：依赖、兼容与流程、工程质量与复用、缺陷与关键质疑
 
 #### 完整回答
 
-直接WebServer route不继承宿主/api认证，包装每私有HTTP请求调用当前connection.admit，owner或旧单operator才放行，服务缺失/异常503，其他403。终端WS建连也先准入。预览mount是owner私有操作，资源凭随机24byte token只读目录capability无需身份；最多128、空闲30分钟、40MiB单文件，真实路径/单句柄前后身份复核和撤销检查防普通替换，非对抗本机ABA竞态的OS jail。
+包声明兼容版本集合是 0.2.0-rc.2、0.2.1-rc.3、0.2.1-rc.5、0.2.2-rc.1、0.2.2-rc.5，Node 至少 22；作者分别列出 Windows Desktop 与隔离 Web 的不同验证深度，不能把这一组版本当作各操作系统等价。补丁挂载包主入口，客户端依赖宿主 slots、primitives 和 locale。文件类私有 API 经宿主 connection.admit 判定。新宿主只允许 owner principal；旧版回退只接受与宿主当前 operator 为同一个对象且没有 principal 的 peer。未登录返回 401，非授权者返回 403，鉴权服务缺失、失败或没有有效响应返回 503。终端 WebSocket 升级也走此鉴权，并依赖 ws/node-pty 和能启动的 shell。实际 PTY 使用宿主完整进程环境（含宿主可访问的环境变量，而非按项目筛选）。授权发生在升级，已建立连接的消息处理未重新读取鉴权；套接字关闭会尝试结束终端，插件卸载另尝试终止所有仍存的客户端和终端。因而更新权限不能直接等同已经建立的终端被立即撤销。
+ 
+文件保存把当前编辑文本发给宿主，宿主按权限直接写实际路径、没有按项目生成副本或做修订冲突检查，共享目录中的其它操作可被后续写入覆盖。另一个撤销边界在自动挂载：撤销记录先更新内存，落盘失败被吞掉，当前页生效但无法保证重载后仍生效。建立新任务绑定的存储失败有回滚，不能外推到撤销路径。
 
-iframe用allow-scripts/forms/downloads但没有same-origin，opaque origin不能直接读宿主页存储；CSP禁object/frame/base，资源CORS*让页面读所挂整目录，而非仅一个HTML。页面仍可联网，选择含秘密的目录会扩大能力暴露；不能称防外发或文件沙箱。single-resource限额也非并发总内存预算。相应准入/sandbox/token路径在发布lib也读到，不仅TS候选。
+预览 HTML 目录走短期只读授权和页面隔离；仅已挂目录范围内的常规文件允许通过单句柄读取，单项有尺寸上限，并在读前后复核身份和授权仍有效。它是受控的本机预览面，不提供操作系统沙箱或并发资源配额。iframe 不共享宿主文档来源，关闭时以 keepalive 请求撤销临时授权，反馈失败被忽略；后端还有空闲失效和插件卸载清空，切项目或发出请求本身不能证明授权马上失效。授权失败、终端欠依赖或必须避免接触共享目录时，不宜启用对应窗格。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[01_content/src/requestAuth.ts:1-19](https://github.com/Aisland-SJL/dsh-worktable/blob/f98246ef0cd10173cabfdb4d7070eb245b12b42d/01_content/src/requestAuth.ts#L1-L19)
+**依据 1 · 作者声明**：[README.md:7-9](https://github.com/Aisland-SJL/dsh-worktable/blob/0f8cd2d5a1a4f67e9607883108e6d881a25367de/README.md#L7-L9)
 
-每次当前身份、默认拒绝。
+作者报告版本边界及端侧验证范围。
+
+```text
+> Version **0.6.0**: a first-run setup for the control room (create a dedicated conversation or use an existing one; defaults to a `Worktable` folder), project folders that follow the bound conversation, custom windows that default to a new conversation and label which project owns each conversation, and redesigned sidebar status dots (blue breathing / green run ended / yellow needs you). Adds exact compatibility with DSH **0.2.2-rc.1 / 0.2.2-rc.5**. Publication status follows [GitHub Releases](https://github.com/Aisland-SJL/dsh-worktable/releases).
+
+> Compatibility is limited to the tested DSH versions **0.2.0-rc.2 / 0.2.1-rc.3 / 0.2.1-rc.5 / 0.2.2-rc.1 / 0.2.2-rc.5** on Windows; coverage varies by environment. 0.2.2-rc.5 was confirmed by the user on the official Windows Desktop for the main screens and interactions; for 0.2.2-rc.1 only the isolated web-profile install, cold start, health route, boot manifest and client factory gate were checked. The Web build and full model-task flows were not re-accepted in this release. DSH 0.1.x is outside this release’s support range. Version 0.6.0 retains the identity checks, page isolation, preview limits and layout fixes introduced in 0.5.0. Embedded storage, login, WebGL textures and automatic annotation text extraction can be affected. See [compatibility and security](docs/compatibility-and-security.md) for evidence and limits.
+```
+
+**依据 2 · 源码核查**：[01_content/package.json:16-49](https://github.com/Aisland-SJL/dsh-worktable/blob/0f8cd2d5a1a4f67e9607883108e6d881a25367de/01_content/package.json#L16-L49)
+
+宿主/Web 客户端发布入口及兼容声明。
 
 <details>
-<summary>查看原文（19行）</summary>
+<summary>查看原文（34行）</summary>
+
+```text
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/client.js",
+    "cordis.patch.yml",
+    "dsh.plugin.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-primitives",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    },
+    "compatibility": {
+      "dsh": "0.2.0-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.5",
+      "dshReleases": {
+        "0.2.0-rc.2": "compatible",
+        "0.2.1-rc.3": "compatible",
+        "0.2.1-rc.5": "compatible",
+        "0.2.2-rc.1": "compatible",
+        "0.2.2-rc.5": "compatible"
+```
+
+</details>
+
+**依据 3 · 源码核查**：[01_content/src/requestAuth.ts:1-22](https://github.com/Aisland-SJL/dsh-worktable/blob/0f8cd2d5a1a4f67e9607883108e6d881a25367de/01_content/src/requestAuth.ts#L1-L22)
+
+私有入口按宿主实际鉴权决策。
+
+<details>
+<summary>查看原文（22行）</summary>
 
 ```text
 /** Use the host's current authentication service for every request, never a cached grant. */
@@ -388,20 +590,21 @@ export async function requestRejection(ctx: any, req: any): Promise<number | und
   // An unavailable or failed security service must not turn into public filesystem access.
   return 503
 }
+
+export function rejectionText(status: number): string {
+  return status === 401 ? 'unauthorized' : status === 403 ? 'forbidden' : 'Host authentication unavailable'
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[01_content/src/index.ts:282-306](https://github.com/Aisland-SJL/dsh-worktable/blob/f98246ef0cd10173cabfdb4d7070eb245b12b42d/01_content/src/index.ts#L282-L306)
+**依据 4 · 源码核查**：[01_content/src/index.ts:284-306](https://github.com/Aisland-SJL/dsh-worktable/blob/0f8cd2d5a1a4f67e9607883108e6d881a25367de/01_content/src/index.ts#L284-L306)
 
-路由包装及owner创建capability。
+私有路由封装和预览授权。
 
 <details>
-<summary>查看原文（25行）</summary>
+<summary>查看原文（23行）</summary>
 
 ```text
-
-  const previews = createPreviewFiles()
   ctx.effect(() => () => previews.clear(), 'dsh-worktable: preview capabilities')
   // Direct WebServer routes do NOT inherit the host's /api authentication route.
   const register = (route: any, publicAsset = false) => ctx.effect(() => webServer.register({
@@ -429,65 +632,12 @@ export async function requestRejection(ctx: any, req: any): Promise<number | und
 
 </details>
 
-**依据 3 · 源码核查**：[01_content/src/previewFiles.ts:5-45](https://github.com/Aisland-SJL/dsh-worktable/blob/f98246ef0cd10173cabfdb4d7070eb245b12b42d/01_content/src/previewFiles.ts#L5-L45)
+**依据 5 · 源码核查**：[01_content/src/previewFiles.ts:46-68](https://github.com/Aisland-SJL/dsh-worktable/blob/0f8cd2d5a1a4f67e9607883108e6d881a25367de/01_content/src/previewFiles.ts#L46-L68)
 
-限额/token/目录边界。
-
-<details>
-<summary>查看原文（41行）</summary>
-
-```text
-export const PREVIEW_PREFIX = '/api/worktable/preview-static'
-export const PREVIEW_SANDBOX = 'allow-scripts allow-forms allow-downloads'
-export const PREVIEW_CSP = `sandbox ${PREVIEW_SANDBOX}; base-uri 'none'; object-src 'none'; frame-src 'none'`
-export const PREVIEW_MAX_BYTES = 40 * 1024 * 1024
-const IDLE_MS = 30 * 60 * 1000
-const MAX_MOUNTS = 128
-
-function inside(root: string, file: string): boolean {
-  const rel = relative(root, file)
-  return rel === '' || (!isAbsolute(rel) && rel !== '..' && !rel.startsWith('..' + sep))
-}
-
-/** Short-lived read-only capabilities. They grant one directory, never host APIs. */
-export function createPreviewFiles(now = () => Date.now()) {
-  const mounts = new Map<string, { root: string; touched: number }>()
-  const prune = () => { for (const [key, item] of mounts) if (now() - item.touched >= IDLE_MS) mounts.delete(key) }
-  return {
-    async mount(root: string) {
-      if (!isAbsolute(root)) throw new Error('Preview root must be absolute')
-      const canonical = await realpath(root)
-      if (!(await stat(canonical)).isDirectory()) throw new Error('Preview root is not a directory')
-      prune()
-      if (mounts.size >= MAX_MOUNTS) throw new Error('Too many open previews; close an unused preview first')
-      const token = randomBytes(24).toString('base64url')
-      mounts.set(token, { root: canonical, touched: now() })
-      return token
-    },
-    revoke(token: string) { mounts.delete(token) },
-    clear() { mounts.clear() },
-    async file(token: string, segments: string[], headOnly = false) {
-      prune()
-      const mount = mounts.get(token)
-      if (!mount) return null
-      // Decode exactly once before this call; forbid separators embedded in a segment.
-      if (segments.some(s => s === '..' || s.includes('/') || s.includes('\\') || s.includes('\0'))) return null
-      let target = resolve(mount.root, ...segments)
-      if (!inside(mount.root, target)) return null
-      let info = await stat(target).catch(() => null)
-      if (info?.isDirectory()) target = resolve(target, 'index.html')
-      const canonical = await realpath(target).catch(() => null)
-      if (!canonical || !inside(mount.root, canonical)) return null
-```
-
-</details>
-
-**依据 4 · 源码核查**：[01_content/src/previewFiles.ts:46-89](https://github.com/Aisland-SJL/dsh-worktable/blob/f98246ef0cd10173cabfdb4d7070eb245b12b42d/01_content/src/previewFiles.ts#L46-L89)
-
-单句柄/身份/撤销/限量读取。
+受控文件检查和读入限制。
 
 <details>
-<summary>查看原文（44行）</summary>
+<summary>查看原文（23行）</summary>
 
 ```text
       // Keep the read bound to one handle. Recheck path/identity around the read
@@ -513,34 +663,209 @@ export function createPreviewFiles(now = () => Date.now()) {
         const tooLarge = () => Object.assign(new Error('file too large'), { status: 413 })
         if (before.size > BigInt(PREVIEW_MAX_BYTES)) throw tooLarge()
         if (!(await stillValid())) return null
-        const chunks: Buffer[] = []
-        let total = 0
-        if (!headOnly) {
-          // A file may grow after stat. Never allocate/read an unbounded body.
-          while (total <= PREVIEW_MAX_BYTES) {
-            const chunk = Buffer.alloc(Math.min(64 * 1024, PREVIEW_MAX_BYTES + 1 - total))
-            const { bytesRead } = await handle.read(chunk, 0, chunk.length, total)
-            if (!bytesRead) break
-            total += bytesRead
-            if (total > PREVIEW_MAX_BYTES) throw tooLarge()
-            chunks.push(chunk.subarray(0, bytesRead))
-          }
-        }
-        if (!(await stillValid()) || (!headOnly && BigInt(total) !== before.size)) return null
-        mount.touched = now()
-        return { path: canonical, size: Number(before.size), data: headOnly ? undefined : Buffer.concat(chunks, total) }
-      } catch (error: any) {
-        if (error?.status === 413) throw error
-        return null
-      } finally {
-        await handle.close()
 ```
 
 </details>
 
-**依据 5 · 源码核查**：[01_content/src/client/SandboxedFrame.tsx:22-56](https://github.com/Aisland-SJL/dsh-worktable/blob/f98246ef0cd10173cabfdb4d7070eb245b12b42d/01_content/src/client/SandboxedFrame.tsx#L22-L56)
+**依据 6 · 源码核查**：[01_content/src/index.ts:208-226](https://github.com/Aisland-SJL/dsh-worktable/blob/0f8cd2d5a1a4f67e9607883108e6d881a25367de/01_content/src/index.ts#L208-L226)
 
-opaque sandbox与生命周期撤销。
+缺依赖则不注册终端；卸载尝试关闭活跃连接和终端。
+
+<details>
+<summary>查看原文（19行）</summary>
+
+```text
+  const ptyMod = loadPkg('node-pty')
+  ctx.logger?.info?.('[dsh-worktable] term deps: ws=' + (wsMod ? 'ok' : 'MISSING') + ' node-pty=' + (ptyMod ? 'ok' : 'MISSING'))
+  if (!wsMod || !ptyMod) {
+    ctx.logger?.warn('[dsh-worktable] 终端路由未注册：ws/node-pty 不可用')
+    return
+  }
+  const WebSocketServer = wsMod.WebSocketServer ?? wsMod.default?.WebSocketServer
+  if (!WebSocketServer) return
+  const pty = ptyMod.default ?? ptyMod
+  const wss = new WebSocketServer({ noServer: true })
+  let disposed = false
+  const terminals = new Set<any>()
+  ctx.effect(() => () => {
+    disposed = true
+    for (const ws of wss.clients ?? []) { try { ws.terminate() } catch {} }
+    for (const term of terminals) { try { term.kill() } catch {} }
+    terminals.clear()
+    try { wss.close() } catch {}
+  }, 'dsh-worktable: terminal sessions')
+```
+
+</details>
+
+**依据 7 · 源码核查**：[01_content/src/index.ts:233-258](https://github.com/Aisland-SJL/dsh-worktable/blob/0f8cd2d5a1a4f67e9607883108e6d881a25367de/01_content/src/index.ts#L233-L258)
+
+入口升级鉴权，终端进程传入完整宿主环境。
+
+<details>
+<summary>查看原文（26行）</summary>
+
+```text
+  ctx.effect(() => webServer.registerUpgrade({
+    path: '/api/worktable/term',
+    handler: async (req: any, socket: any, head: any) => {
+      let rejected = await requestRejection(ctx, req)
+      if (disposed) rejected = 503
+      if (rejected !== undefined) {
+        socket.end(`HTTP/1.1 ${rejected} ${rejectionText(rejected)}\r\nConnection: close\r\nContent-Length: 0\r\n\r\n`)
+        return
+      }
+      wss.handleUpgrade(req, socket, head, (ws: any) => {
+        const u = new URL(req.url ?? '/', 'http://dsh.internal')
+        const cwd = serverCwd(ctx, u.searchParams.get('sessionId') || undefined, u.searchParams.get('cwd') || undefined)
+        const cols = clampDim(Number(u.searchParams.get('cols')), 80)
+        const rows = clampDim(Number(u.searchParams.get('rows')), 24)
+        let term: any = null
+        try {
+          const shell = spawnShell()
+          term = pty.spawn(shell.cmd, shell.args, { name: 'xterm-256color', cols, rows, cwd, env: process.env })
+          terminals.add(term)
+        } catch (err) {
+          try { ws.send('\r\n[worktable] 终端启动失败：' + String(err)) } catch {}
+          try { ws.close() } catch {}
+          return
+        }
+        term.onData((d: string) => { try { ws.send(d) } catch {} })
+        term.onExit(() => { terminals.delete(term); try { ws.close() } catch {} })
+```
+
+</details>
+
+**依据 8 · 源码核查**：[01_content/src/index.ts:259-283](https://github.com/Aisland-SJL/dsh-worktable/blob/0f8cd2d5a1a4f67e9607883108e6d881a25367de/01_content/src/index.ts#L259-L283)
+
+消息处理没有重复鉴权，关闭连接时尝试结束终端。
+
+<details>
+<summary>查看原文（25行）</summary>
+
+```text
+        ws.on('message', (raw: any) => {
+          const text = String(raw)
+          try {
+            const msg = JSON.parse(text)
+            if (msg && msg.type === 'resize' && Number.isFinite(msg.cols) && Number.isFinite(msg.rows)) {
+              term.resize(clampDim(msg.cols, cols), clampDim(msg.rows, rows))
+              return
+            }
+          } catch {}
+          try { term.write(text) } catch {}
+        })
+        ws.on('close', () => { terminals.delete(term); try { term.kill() } catch {} })
+      })
+    },
+  }), 'dsh-worktable: terminal upgrade')
+}
+
+export function apply(ctx: Context) {
+  const webServer = (ctx as any).webServer
+  if (!webServer) {
+    ctx.logger?.warn('[dsh-worktable] ctx.webServer 不可用（headless profile？），跳过服务端路由')
+    return
+  }
+
+  const previews = createPreviewFiles()
+```
+
+</details>
+
+**依据 9 · 源码核查**：[01_content/src/index.ts:505-521](https://github.com/Aisland-SJL/dsh-worktable/blob/0f8cd2d5a1a4f67e9607883108e6d881a25367de/01_content/src/index.ts#L505-L521)
+
+鉴权后的文字保存直接落到实际文件，无项目版本比较。
+
+<details>
+<summary>查看原文（17行）</summary>
+
+```text
+    kind: 'exact',
+    path: '/api/worktable/write',
+    handler: async (req: any, res: any) => {
+      try {
+        if (req.method !== 'POST') { res.writeHead(405); res.end(); return }
+        const body = await readJsonBody(req)
+        const p = typeof body.path === 'string' ? body.path : ''
+        const content = typeof body.content === 'string' ? body.content : ''
+        if (!p) { json(res, 400, { error: 'missing path' }); return }
+        if (content.length > 20 * 1024 * 1024) { json(res, 413, { error: 'content too large' }); return }
+        const abs = pathResolve(p)
+        await import('node:fs/promises').then((m) => m.writeFile(abs, content, 'utf8'))
+        json(res, 200, { ok: true })
+      } catch (err) {
+        json(res, (err as any).status ?? 500, { error: String(err) })
+      }
+    },
+```
+
+</details>
+
+**依据 10 · 源码核查**：[01_content/src/client/split.tsx:2538-2555](https://github.com/Aisland-SJL/dsh-worktable/blob/0f8cd2d5a1a4f67e9607883108e6d881a25367de/01_content/src/client/split.tsx#L2538-L2555)
+
+前端提交真实路径与编辑内容，并提示保存失败。
+
+<details>
+<summary>查看原文（18行）</summary>
+
+```text
+  const enterEdit = () => { setDraft(text ?? ''); setSaveFail(false); setMode('edit') }
+  const save = async () => {
+    setSaving(true)
+    setSaveFail(false)
+    try {
+      const r = await fetch('/api/worktable/write', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ path: props.path, content: draft }),
+      })
+      if (!r.ok) throw new Error('HTTP ' + r.status)
+      setText(draft)
+      setMode('preview')
+    } catch {
+      setSaveFail(true)
+    } finally {
+      setSaving(false)
+    }
+```
+
+</details>
+
+**依据 11 · 源码核查**：[01_content/src/client/widgetMount.ts:89-107](https://github.com/Aisland-SJL/dsh-worktable/blob/0f8cd2d5a1a4f67e9607883108e6d881a25367de/01_content/src/client/widgetMount.ts#L89-L107)
+
+建立绑定和撤销的存储失败处理不同。
+
+<details>
+<summary>查看原文（19行）</summary>
+
+```text
+    this.records[projectId] = next
+    try { this.persist() } catch (error) { if (before) this.records[projectId] = before; else delete this.records[projectId]; throw error }
+    return this.entries(projectId).filter((b) => b.sessionId === sessionId)
+  }
+  revokePane(projectId: string, paneId: string) {
+    const b = this.records[projectId]?.[paneId]
+    if (!b || !b.enabled) return
+    this.records[projectId] = { ...this.records[projectId], [paneId]: { ...b, enabled: false } }
+    try { this.persist() } catch { /* Revocation takes effect in memory even if storage is full. */ }
+  }
+  revokeProject(projectId: string) {
+    if (!this.records[projectId]) return
+    for (const b of this.entries(projectId)) this.revokePane(projectId, b.paneId)
+  }
+  isCurrent(binding: WidgetBinding, spec: WidgetSpec | null | undefined, folder: string | undefined): boolean {
+    const current = this.records[binding.projectId]?.[binding.paneId]
+    return !!current?.enabled && current.bindingId === binding.bindingId && current.sessionId === binding.sessionId &&
+      current.folder === folder && binding.folder === folder && spec?.id === binding.projectId &&
+      widgetTargets(spec).filter((t) => t.pane.id === binding.paneId).length === 1
+```
+
+</details>
+
+**依据 12 · 源码核查**：[01_content/src/client/SandboxedFrame.tsx:22-56](https://github.com/Aisland-SJL/dsh-worktable/blob/0f8cd2d5a1a4f67e9607883108e6d881a25367de/01_content/src/client/SandboxedFrame.tsx#L22-L56)
+
+隔离预览，关闭时以 keepalive 发起尽力撤销。
 
 <details>
 <summary>查看原文（35行）</summary>
@@ -585,456 +910,228 @@ export function SandboxedFrame(props: { url: string; title?: string; reloadKey: 
 
 </details>
 
-**依据 6 · 源码核查**：[01_content/lib/index.js:7-23](https://github.com/Aisland-SJL/dsh-worktable/blob/f98246ef0cd10173cabfdb4d7070eb245b12b42d/01_content/lib/index.js#L7-L23)
+#### 缺口
 
-发布准入相同。
-
-<details>
-<summary>查看原文（17行）</summary>
-
-```text
-import { homedir } from "node:os";
-import { fileURLToPath, pathToFileURL } from "node:url";
-
-// src/requestAuth.ts
-async function requestRejection(ctx, req) {
-  try {
-    const connection = typeof ctx.get === "function" ? ctx.get("connection") : void 0;
-    if (!connection) return 503;
-    if (typeof connection.admit === "function") {
-      const admission = await connection.admit(req);
-      if (!admission || typeof admission !== "object") return 503;
-      if ("rejection" in admission) return admission.rejection === 401 ? 401 : 403;
-      const peer = admission.peer;
-      if (peer?.principal?.kind === "owner") return void 0;
-      if (peer && peer === connection.operator && peer.principal === void 0) return void 0;
-      return 403;
-    }
-```
-
-</details>
-
-**依据 7 · 源码核查**：[01_content/lib/index.js:37-61](https://github.com/Aisland-SJL/dsh-worktable/blob/f98246ef0cd10173cabfdb4d7070eb245b12b42d/01_content/lib/index.js#L37-L61)
-
-发布sandbox/token路径。
-
-<details>
-<summary>查看原文（25行）</summary>
-
-```text
-var PREVIEW_SANDBOX = "allow-scripts allow-forms allow-downloads";
-var PREVIEW_CSP = `sandbox ${PREVIEW_SANDBOX}; base-uri 'none'; object-src 'none'; frame-src 'none'`;
-var PREVIEW_MAX_BYTES = 40 * 1024 * 1024;
-var IDLE_MS = 30 * 60 * 1e3;
-var MAX_MOUNTS = 128;
-function inside(root, file) {
-  const rel = relative(root, file);
-  return rel === "" || !isAbsolute(rel) && rel !== ".." && !rel.startsWith(".." + sep);
-}
-function createPreviewFiles(now = () => Date.now()) {
-  const mounts = /* @__PURE__ */ new Map();
-  const prune = () => {
-    for (const [key, item] of mounts) if (now() - item.touched >= IDLE_MS) mounts.delete(key);
-  };
-  return {
-    async mount(root) {
-      if (!isAbsolute(root)) throw new Error("Preview root must be absolute");
-      const canonical = await realpath(root);
-      if (!(await stat(canonical)).isDirectory()) throw new Error("Preview root is not a directory");
-      prune();
-      if (mounts.size >= MAX_MOUNTS) throw new Error("Too many open previews; close an unused preview first");
-      const token = randomBytes(24).toString("base64url");
-      mounts.set(token, { root: canonical, touched: now() });
-      return token;
-    },
-```
-
-</details>
+- 不同端侧兼容、终端撤权和并发资源无独立运行记录
+  **影响**：不能据源码保证真实宿主隔离和回收
+  **进一步探讨**：用隔离 profile 的 Windows 桌面或声明版本检查卸载和新连接拒绝
 
 <a id="research-q04"></a>
 
 <a id="detail-section-14"></a>
 
-### Q04 · 撤销、写入与终端的失败边界是什么？
+### Q04 · 何时值得试用，怎样区分归属正确与产物可验收？
 
-**研究主题**：缺陷与关键质疑、工程质量与复用
+**研究主题**：效果与总成本、采用判断、新假设与验证
 
 #### 完整回答
 
-revokePane先内存enabled=false，persist失败吞掉；当前页有效不保证重载后旧持久enabled不会复活，与begin失败回滚不同。SandboxedFrame卸载/换url发revoke但fetch失败吞掉，失效仍靠服务端超时/清理；仅切/关项目有保活池，不等网页卸载和即时撤capability。
+两个并行低风险项目最容易发现这个组合的价值。先准备两个隔离目录和会话，检查首次控制室绑定和文件夹跟随，再让每个会话生成可辨认的输出样例。手动查看文件、预览页内容与运行状态。遇到错挂或正在编辑的路径失配，就停止共享目录的操作并退回宿主会话与独立窗口。退出时先关闭相关 HTML 预览标签和每个 PTY，核对真实进程、文件与会话；如果仅切换项目，旧窗可能保活。布局和项目、绑定基于同浏览器来源的 localStorage；媒体原始 Blob 另写 IndexedDB，文件窗写的是真实项目文件。禁用界面不能当作删除持久数据或撤销已经写入文件。需要能回到原配置时，先留存项目文件与必要浏览器数据副本，核对挂载撤销是否落盘。首次需要配置与备份；持续存在网页、终端、模型运行以及人工判断开销，状态镜像自身不触发模型并不意味着工作流全部免费；失败时还需核对现场终端、文件和挂载状态。
 
-owner文件write把任意pathResolve(p)直接writeFile，只有内容长度/方法约束，无项目根校验、expected hash或原子编辑冲突保护，可覆盖共享真实路径；owner权限是授权天花板，不是Agent项目沙箱。终端spawn继承整个process.env和Shell权限，WS建连后消息直接term.write，无每条重验身份；身份撤销不主动断既有连接。插件dispose杀自有PTY/WS是正面退出，不保证其他外部子任务停或文件写可逆。
+可检验的未来方向是在产物挂载时展示写入时的内容摘要与会话归属，将 UI 的“运行结束”与人工验收明确关联。当前 manifest 过滤对归属已经有作用，附加摘要要避免误将随后合法编辑视作失效。可用两个独立任务模拟同名产物先后覆盖，与现有体验对照统计误认结果次数；若用户现有核对已能同等发现，新增交互不值得。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[01_content/src/client/widgetMount.ts:93-108](https://github.com/Aisland-SJL/dsh-worktable/blob/f98246ef0cd10173cabfdb4d7070eb245b12b42d/01_content/src/client/widgetMount.ts#L93-L108)
+**依据 1 · 源码核查**：[01_content/src/client/index.tsx:1959-1989](https://github.com/Aisland-SJL/dsh-worktable/blob/0f8cd2d5a1a4f67e9607883108e6d881a25367de/01_content/src/client/index.tsx#L1959-L1989)
 
-撤销持久失败吞错。
-
-<details>
-<summary>查看原文（16行）</summary>
-
-```text
-  revokePane(projectId: string, paneId: string) {
-    const b = this.records[projectId]?.[paneId]
-    if (!b || !b.enabled) return
-    this.records[projectId] = { ...this.records[projectId], [paneId]: { ...b, enabled: false } }
-    try { this.persist() } catch { /* Revocation takes effect in memory even if storage is full. */ }
-  }
-  revokeProject(projectId: string) {
-    if (!this.records[projectId]) return
-    for (const b of this.entries(projectId)) this.revokePane(projectId, b.paneId)
-  }
-  isCurrent(binding: WidgetBinding, spec: WidgetSpec | null | undefined, folder: string | undefined): boolean {
-    const current = this.records[binding.projectId]?.[binding.paneId]
-    return !!current?.enabled && current.bindingId === binding.bindingId && current.sessionId === binding.sessionId &&
-      current.folder === folder && binding.folder === folder && spec?.id === binding.projectId &&
-      widgetTargets(spec).filter((t) => t.pane.id === binding.paneId).length === 1
-  }
-```
-
-</details>
-
-**依据 2 · 源码核查**：[01_content/src/client/SandboxedFrame.tsx:29-52](https://github.com/Aisland-SJL/dsh-worktable/blob/f98246ef0cd10173cabfdb4d7070eb245b12b42d/01_content/src/client/SandboxedFrame.tsx#L29-L52)
-
-cap revoke best effort。
+归属与读取检查为验证增量提供参照。
 
 <details>
-<summary>查看原文（24行）</summary>
+<summary>查看原文（31行）</summary>
 
 ```text
-    const revoke = (value: string) => { void fetch('/api/worktable/preview', {
-      method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ revoke: value }), keepalive: true,
-    }).catch(() => {}) }
-    setSrc('about:blank')
-    setError('')
-    void (async () => {
-      if (!props.url || props.url === 'about:blank') return
-      const target = previewTarget(props.url, location.href)
-      if ('url' in target) { if (alive) setSrc(target.url!); return }
-      const response = await fetch('/api/worktable/preview', {
-        method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ root: target.root }),
-      })
-      if (!response.ok) throw new Error('Preview HTTP ' + response.status)
-      const grant = await response.json()
-      if (typeof grant.token !== 'string' || !/^[\w-]{32}$/.test(grant.token) || grant.base !== '/api/worktable/preview-static/' + grant.token + '/') throw new Error('Invalid preview grant')
-      token = grant.token
-      if (!alive) { revoke(token!); token = undefined; return }
-      setSrc(hostPreviewUrl(grant.base + target.relative + target.suffix))
-    })().catch(err => {
-      if (token) { revoke(token); token = undefined }
-      if (alive) setError(String(err))
-    })
-    return () => { alive = false; if (token) revoke(token) }
-```
-
-</details>
-
-**依据 3 · 源码核查**：[01_content/src/index.ts:238-270](https://github.com/Aisland-SJL/dsh-worktable/blob/f98246ef0cd10173cabfdb4d7070eb245b12b42d/01_content/src/index.ts#L238-L270)
-
-WS建连校验/全环境PTY/后续消息。
-
-<details>
-<summary>查看原文（33行）</summary>
-
-```text
-      if (rejected !== undefined) {
-        socket.end(`HTTP/1.1 ${rejected} ${rejectionText(rejected)}\r\nConnection: close\r\nContent-Length: 0\r\n\r\n`)
-        return
+  /** 只处理当前有效绑定。await 后与实际替换前重新查归属，窗口编号非法时不退到窗口1。 */
+  const applyWidgetManifest = useCallback(async (binding: WidgetBinding, rawManifest: string | null, force = false): Promise<void> => {
+    let current = widgetProjectOf(binding.projectId)
+    if (!mountedRef.current || !widgetRegistry.isCurrent(binding, current.spec, current.folder)) return
+    const readSeq = (widgetReadSeqRef.current[binding.bindingId] ?? 0) + 1
+    widgetReadSeqRef.current[binding.bindingId] = readSeq
+    try {
+      let raw = rawManifest
+      if (raw == null) {
+        const r = await fetch('/api/worktable/file?path=' + encodeURIComponent(widgetManifestPath(binding)), { cache: 'no-store' })
+        if (!r.ok) return
+        raw = (await r.text()).trim()
       }
-      wss.handleUpgrade(req, socket, head, (ws: any) => {
-        const u = new URL(req.url ?? '/', 'http://dsh.internal')
-        const cwd = serverCwd(ctx, u.searchParams.get('sessionId') || undefined, u.searchParams.get('cwd') || undefined)
-        const cols = clampDim(Number(u.searchParams.get('cols')), 80)
-        const rows = clampDim(Number(u.searchParams.get('rows')), 24)
-        let term: any = null
-        try {
-          const shell = spawnShell()
-          term = pty.spawn(shell.cmd, shell.args, { name: 'xterm-256color', cols, rows, cwd, env: process.env })
-          terminals.add(term)
-        } catch (err) {
-          try { ws.send('\r\n[worktable] 终端启动失败：' + String(err)) } catch {}
-          try { ws.close() } catch {}
-          return
-        }
-        term.onData((d: string) => { try { ws.send(d) } catch {} })
-        term.onExit(() => { terminals.delete(term); try { ws.close() } catch {} })
-        ws.on('message', (raw: any) => {
-          const text = String(raw)
-          try {
-            const msg = JSON.parse(text)
-            if (msg && msg.type === 'resize' && Number.isFinite(msg.cols) && Number.isFinite(msg.rows)) {
-              term.resize(clampDim(msg.cols, cols), clampDim(msg.rows, rows))
-              return
-            }
-          } catch {}
-          try { term.write(text) } catch {}
-        })
-        ws.on('close', () => { terminals.delete(term); try { term.kill() } catch {} })
+      current = widgetProjectOf(binding.projectId)
+      if (!mountedRef.current || !raw || widgetReadSeqRef.current[binding.bindingId] !== readSeq) return
+      const resolved = widgetRegistry.resolve(binding, raw, current.spec, current.folder)
+      if (!resolved || (!force && mountedWidgetRef.current[binding.bindingId] === raw)) return
+      const content = buildMountContent(binding.folder, resolved.item)
+      if (!content) return
+      const open = splitStore.active && splitStore.spec?.id === binding.projectId
+      if (open) {
+        // 新标签 id 使同名 HTML 在下一次完成后重新加载；不会用 raw 指纹挡住追改。
+        splitStore.lockPane(resolved.target.row, resolved.target.index, content)
+        recordMountedWidget(binding.bindingId, raw)
+        delete pendingMountRef.current[binding.bindingId]
+        persistPendingWidgets()
+      } else {
+        pendingMountRef.current[binding.bindingId] = { binding }
+        persistPendingWidgets()
+      }
+    } catch { /* 没有可验证的结果，不挂载旧目录的其他文件。 */ }
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[01_content/src/index.ts:219-226](https://github.com/Aisland-SJL/dsh-worktable/blob/f98246ef0cd10173cabfdb4d7070eb245b12b42d/01_content/src/index.ts#L219-L226)
+**依据 2 · 作者声明**：[README.md:36-53](https://github.com/Aisland-SJL/dsh-worktable/blob/0f8cd2d5a1a4f67e9607883108e6d881a25367de/README.md#L36-L53)
 
-卸载关闭本插件资源。
-
-```text
-  const terminals = new Set<any>()
-  ctx.effect(() => () => {
-    disposed = true
-    for (const ws of wss.clients ?? []) { try { ws.terminate() } catch {} }
-    for (const term of terminals) { try { term.kill() } catch {} }
-    terminals.clear()
-    try { wss.close() } catch {}
-  }, 'dsh-worktable: terminal sessions')
-```
-
-**依据 5 · 源码核查**：[01_content/src/index.ts:493-510](https://github.com/Aisland-SJL/dsh-worktable/blob/f98246ef0cd10173cabfdb4d7070eb245b12b42d/01_content/src/index.ts#L493-L510)
-
-owner写真实路径无内容版本。
+控制室的状态提示和项目本地存储是任务组织线索。
 
 <details>
 <summary>查看原文（18行）</summary>
 
 ```text
-  register({
-    kind: 'exact',
-    path: '/api/worktable/write',
-    handler: async (req: any, res: any) => {
-      try {
-        if (req.method !== 'POST') { res.writeHead(405); res.end(); return }
-        const body = await readJsonBody(req)
-        const p = typeof body.path === 'string' ? body.path : ''
-        const content = typeof body.content === 'string' ? body.content : ''
-        if (!p) { json(res, 400, { error: 'missing path' }); return }
-        if (content.length > 20 * 1024 * 1024) { json(res, 413, { error: 'content too large' }); return }
-        const abs = pathResolve(p)
-        await import('node:fs/promises').then((m) => m.writeFile(abs, content, 'utf8'))
-        json(res, 200, { ok: true })
-      } catch (err) {
-        json(res, (err as any).status ?? 500, { error: String(err) })
-      }
-    },
+### 🖥️ Control room (built-in default project)
+
+- A pinned, undeletable first project — bind one management conversation on first open
+- A configurable card grid mirrors visible projects: working / needs you / run ended, with available runtime and the latest readable assistant reply. Run ended does not indicate task success.
+- Event-driven host snapshot mirroring; status monitoring does not call a model
+- Glassmorphism cards, dark / light / system theme, neon status glows and a rotating comet on busy cards
+
+---
+
+## At a glance
+
+| | |
+|---|------|
+| 🧩 Plugin type | Cordis plugin — host routes + web client, pure additive (no official plugin replaced) |
+| 🪟 Workspace engine | Self-built split engine rendered into the host shell overlay seat |
+| 💬 Chat pane | Reuses the host conversation; navigation uses the host's new or legacy session API |
+| 📡 Status data | Mirror of the host session runtime snapshots (subscription-driven) |
+| 💾 State | Projects/layouts/bindings in localStorage; media in IndexedDB; file panes access configured project directories |
 ```
 
 </details>
 
-**依据 6 · 作者声明**：[01_content/README.md:47-50](https://github.com/Aisland-SJL/dsh-worktable/blob/f98246ef0cd10173cabfdb4d7070eb245b12b42d/01_content/README.md#L47-L50)
+**依据 3 · 源码核查**：[01_content/src/client/split.tsx:2714-2742](https://github.com/Aisland-SJL/dsh-worktable/blob/0f8cd2d5a1a4f67e9607883108e6d881a25367de/01_content/src/client/split.tsx#L2714-L2742)
 
-作者整目录/保活/WS撤销边界。
-
-```text
-- 本地 HTML 通过登录后创建的随机只读地址加载，允许读取该次选择目录内的资源（包括子目录），支持相对 CSS、JS 模块与 fetch；它不是“只能读当前 HTML 文件”。不要给不可信页面挂载含敏感文件的目录；页面仍可主动联网，隔离不等于阻止数据外发。
-- 临时地址不写入项目存档，单资源最多 40 MiB，最多 128 个挂载，连续 30 分钟无读取后失效；失效后点击窗格刷新重新创建。关闭网页标签、刷新替换、组件卸载或插件卸载会撤销；仅关闭/切换项目仍沿用最多 6 个项目的保活池，不立即撤销仍挂载的页面。
-- 预览使用同一文件句柄限量读取，读取前后复核真实路径、文件身份与状态；检测到替换、改写或撤销时不返回内容。此措施不是针对恶意本地写入者精确竞态的操作系统沙箱；40 MiB 是单资源限制，不是所有并发请求的总内存额度。
-- 终端插件卸载时关闭本插件连接及 Shell。鉴权检查发生在每次 HTTP 请求/WS 建连；本轮没有实现宿主身份撤销后即时断开已有 WS 的机制。
-```
-
-<a id="research-q05"></a>
-
-<a id="detail-section-15"></a>
-
-### Q05 · 什么条件支持两项目小试和完整退出？
-
-**研究主题**：效果与总成本、采用判断
-
-#### 完整回答
-
-Windows个人owner在package精确支持的DSH版本（0.2.0-rc.2/0.2.1-rc.3/rc.5）可从两非敏感独立目录项目试，先验会话/绑定/文件，再预览/终端；Web/Desktop安装来源分别核，不能认为latest与固定提交相同。预览用专门无秘密资源目录，不用共享目录测覆盖保障。
-
-首次建项目/布局/会话和目录、备份配置/文件并验owner拒绝路径；持续PTY/网页/媒体与模型任务资源、绑定/文件归属人工核对。失败核晚到内容、撤销存储、失效token和已有WS，时间/现金未知。错挂/旧结果复活/身份撤销不符预期立即停，关连接/禁插件并回原会话和独立窗口；项目/文件和浏览器状态备份另处理，不把卸载当隐私清除。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[01_content/package.json:1-13](https://github.com/Aisland-SJL/dsh-worktable/blob/f98246ef0cd10173cabfdb4d7070eb245b12b42d/01_content/package.json#L1-L13)
-
-固定兼容声明。
-
-<details>
-<summary>查看原文（13行）</summary>
-
-```text
-{
-  "name": "dsh-worktable",
-  "description": "工作台 Worktable：DeepSeek Harness 侧边栏的 agent 级项目容器（应用抽屉）",
-  "version": "0.5.1",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/Aisland-SJL/dsh-worktable.git",
-    "directory": "01_content"
-  },
-  "engines": {
-    "node": ">=22",
-    "dsh": "0.2.0-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.5"
-  },
-```
-
-</details>
-
-**依据 2 · 作者声明**：[01_content/README.md:35-50](https://github.com/Aisland-SJL/dsh-worktable/blob/f98246ef0cd10173cabfdb4d7070eb245b12b42d/01_content/README.md#L35-L50)
-
-作者验证范围和预览/终端边界。
-
-<details>
-<summary>查看原文（16行）</summary>
-
-```text
-
-- HTTP 文件/目录/写入/Git/工作区与终端握手先通过宿主身份验证，仅放行 owner（0.2.0 使用单 operator 身份）；缺少可确认身份的服务时返回 503，不降级开放。health 仍可公开读取状态。以前直接用无登录 curl 调用这些接口的方式将被拒绝；不提供跳过鉴权开关。
-- 候选 dev.1 已在 Windows 隔离数据目录验证 **DSH 0.2.0-rc.2 / 0.2.1-rc.3 网页端**的冷启动、加载、分栏、文件与网页资源；0.2.1 另测创建/写入、控制室绑定和终端，未发送模型请求。用户已在官方 Windows Desktop 0.2.1-rc.3 验证 dev.2 的项目打开、分栏缩放与侧栏设置弹窗正常；前轮新项目也已点测。正式包另做安装与回归检查，这些证据不等于双端全功能验收。
-- 0.5.0 当时的 `engines.dsh` 与兼容矩阵只列上述两个 0.2 版本；0.5.1 的当前范围以上节为准。旧 0.1.x 不在本版支持范围；下方 v0.4.0 的记录是历史范围，不代表 0.5.0 继续支持旧宿主。
-- 折叠侧栏与展开侧栏共用一份弹窗层，使控制室新建项目、绑定、图标与删除弹窗不因侧栏收起而消失，避免重复渲染。
-- 修复分栏 margin 的小数值被浏览器规范化后误判为外部改写，以及会话根更换后观察器仍盯着旧元素的问题。
-
-### 网页隔离的影响与边界
-
-- 浏览器/动画/自定义 HTML 窗格使用无 `allow-same-origin` 的 sandbox；网页不能直接读取 DSH 主页面及其同源存储；私有文件操作和终端接口仍需宿主身份校验。工作台自己的项目、布局和媒体存储不迁移、不删除。
-- **可能受影响**：嵌入页面的 localStorage、IndexedDB、Cookie 登录、依赖同源的请求、弹出新窗口/顶层跳转，以及标注时自动读取 iframe 内文字。项目页内嵌 iframe/object 被限制；依赖这些能力的页面可能需要单独适配。网页窗口级标注仍可使用，但不能承诺保留逐元素文字提取。
-- **已观察到的兼容限制**：Cesium 等库的 WebGL 纹理可能需要显式跨源加载。StarMap 的月球纹理已在独立项目中修复并验证，改动不包含在工作台安装包里；其他旧网页仍需各自检查。不会为恢复旧网页取消安全隔离。
-- 本地 HTML 通过登录后创建的随机只读地址加载，允许读取该次选择目录内的资源（包括子目录），支持相对 CSS、JS 模块与 fetch；它不是“只能读当前 HTML 文件”。不要给不可信页面挂载含敏感文件的目录；页面仍可主动联网，隔离不等于阻止数据外发。
-- 临时地址不写入项目存档，单资源最多 40 MiB，最多 128 个挂载，连续 30 分钟无读取后失效；失效后点击窗格刷新重新创建。关闭网页标签、刷新替换、组件卸载或插件卸载会撤销；仅关闭/切换项目仍沿用最多 6 个项目的保活池，不立即撤销仍挂载的页面。
-- 预览使用同一文件句柄限量读取，读取前后复核真实路径、文件身份与状态；检测到替换、改写或撤销时不返回内容。此措施不是针对恶意本地写入者精确竞态的操作系统沙箱；40 MiB 是单资源限制，不是所有并发请求的总内存额度。
-- 终端插件卸载时关闭本插件连接及 Shell。鉴权检查发生在每次 HTTP 请求/WS 建连；本轮没有实现宿主身份撤销后即时断开已有 WS 的机制。
-```
-
-</details>
-
-**依据 3 · 源码核查**：[01_content/src/index.ts:219-226](https://github.com/Aisland-SJL/dsh-worktable/blob/f98246ef0cd10173cabfdb4d7070eb245b12b42d/01_content/src/index.ts#L219-L226)
-
-退出资源清理。
-
-```text
-  const terminals = new Set<any>()
-  ctx.effect(() => () => {
-    disposed = true
-    for (const ws of wss.clients ?? []) { try { ws.terminate() } catch {} }
-    for (const term of terminals) { try { term.kill() } catch {} }
-    terminals.clear()
-    try { wss.close() } catch {}
-  }, 'dsh-worktable: terminal sessions')
-```
-
-#### 缺口
-
-- 未同版Windows Web/Desktop/模型与绑定全链、存储满/晚到/撤权运行
-  **影响**：不能持续采用或保证多项目无损/权限即时撤销
-  **进一步探讨**：两个独立非敏感项目矩阵，核实际文件/拒绝/终端和退出，记录人工/资源成本。
-
-<a id="research-q06"></a>
-
-<a id="detail-section-16"></a>
-
-### Q06 · 内容generation与可见撤销收据能补什么？
-
-**研究主题**：新假设与验证
-
-#### 完整回答
-
-未验证方向是在当前身份manifest上再绑定产物内容摘要/生成version，并将撤销落盘/失败待处理显示给用户；不是再加projectId/bindingId，也不宣称变成文件沙箱。已有身份校验、begin回滚及preview stillValid是强基线，增量只针对共享真实文件晚到变化与撤销持久漂移。
-
-用同目录双项目、旧writer晚到、重绑/刷新、localStorage满、preview revoke网络失败和身份撤销既有WS对照，测错误接受/误认已撤销及人工恢复。若现有路径足够、摘要也跟旧内容一起被重写或收据状态漂移增负担，则否定。未实际实施/运行，不计已有创新或保证。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[01_content/src/client/widgetMount.ts:93-121](https://github.com/Aisland-SJL/dsh-worktable/blob/f98246ef0cd10173cabfdb4d7070eb245b12b42d/01_content/src/client/widgetMount.ts#L93-L121)
-
-身份已全但撤销/内容缺口。
+用户需要自行选择创建、共享和文件夹，错误由 UI 反馈。
 
 <details>
 <summary>查看原文（29行）</summary>
 
 ```text
-  revokePane(projectId: string, paneId: string) {
-    const b = this.records[projectId]?.[paneId]
-    if (!b || !b.enabled) return
-    this.records[projectId] = { ...this.records[projectId], [paneId]: { ...b, enabled: false } }
-    try { this.persist() } catch { /* Revocation takes effect in memory even if storage is full. */ }
-  }
-  revokeProject(projectId: string) {
-    if (!this.records[projectId]) return
-    for (const b of this.entries(projectId)) this.revokePane(projectId, b.paneId)
-  }
-  isCurrent(binding: WidgetBinding, spec: WidgetSpec | null | undefined, folder: string | undefined): boolean {
-    const current = this.records[binding.projectId]?.[binding.paneId]
-    return !!current?.enabled && current.bindingId === binding.bindingId && current.sessionId === binding.sessionId &&
-      current.folder === folder && binding.folder === folder && spec?.id === binding.projectId &&
-      widgetTargets(spec).filter((t) => t.pane.id === binding.paneId).length === 1
-  }
-  resolve(binding: WidgetBinding, raw: string, spec: WidgetSpec | null | undefined, folder: string | undefined):
-    { target: WidgetTarget; item: { kind: 'html' | 'url' | 'file'; path: string } } | null {
-    if (!this.isCurrent(binding, spec, folder)) return null
-    try {
-      const d = JSON.parse(raw)
-      if (!d || Array.isArray(d) || d.version !== 2 || d.projectId !== binding.projectId ||
-          d.paneId !== binding.paneId || d.bindingId !== binding.bindingId || d.window !== binding.window ||
-          !['html', 'url', 'file'].includes(d.kind) || typeof d.path !== 'string' || !d.path.trim()) return null
-      const target = widgetTargets(spec).find((t) => t.pane.id === binding.paneId)!
-      return { target, item: { kind: d.kind, path: d.path.trim() } }
-    } catch { return null }
-  }
-}
-```
-
-</details>
-
-**依据 2 · 源码核查**：[01_content/src/index.ts:493-510](https://github.com/Aisland-SJL/dsh-worktable/blob/f98246ef0cd10173cabfdb4d7070eb245b12b42d/01_content/src/index.ts#L493-L510)
-
-真实文件写无版本是反证来源。
-
-<details>
-<summary>查看原文（18行）</summary>
-
-```text
-  register({
-    kind: 'exact',
-    path: '/api/worktable/write',
-    handler: async (req: any, res: any) => {
-      try {
-        if (req.method !== 'POST') { res.writeHead(405); res.end(); return }
-        const body = await readJsonBody(req)
-        const p = typeof body.path === 'string' ? body.path : ''
-        const content = typeof body.content === 'string' ? body.content : ''
-        if (!p) { json(res, 400, { error: 'missing path' }); return }
-        if (content.length > 20 * 1024 * 1024) { json(res, 413, { error: 'content too large' }); return }
-        const abs = pathResolve(p)
-        await import('node:fs/promises').then((m) => m.writeFile(abs, content, 'utf8'))
-        json(res, 200, { ok: true })
-      } catch (err) {
-        json(res, (err as any).status ?? 500, { error: String(err) })
-      }
-    },
-```
-
-</details>
-
-**依据 3 · 源码核查**：[01_content/src/previewFiles.ts:57-66](https://github.com/Aisland-SJL/dsh-worktable/blob/f98246ef0cd10173cabfdb4d7070eb245b12b42d/01_content/src/previewFiles.ts#L57-L66)
-
-已有实际身份复核是基线。
-
-<details>
-<summary>查看原文（10行）</summary>
-
-```text
-          && other.ctimeNs === before.ctimeNs
-        const stillValid = async () => {
-          const current = await realpath(canonical)
-          if (current !== canonical || !inside(mount.root, current)) return false
-          const named = await stat(current, { bigint: true })
-          const opened = await handle.stat({ bigint: true })
-          return sameFile(named) && sameFile(opened)
-            && mounts.get(token) === mount && now() - mount.touched < IDLE_MS
+      const proj = projects.find((p) => p.id === projectId)
+      const pname = proj?.name ?? projectId
+      if (mode === 'new') {
+        let group: any = { kind: 'none' }
+        if (groupMode === 'existing' && groupId) group = { kind: 'existing', workspaceId: groupId }
+        else if (groupMode === 'new') {
+          const p = newGroupPath.trim()
+          if (!p) { setFail(T('custom.errFolderEmpty')); return }
+          if (!isAbs(p)) { setFail(T('custom.errFolderRelative')); return }
+          group = { kind: 'new', path: p }
         }
-        const tooLarge = () => Object.assign(new Error('file too large'), { status: 413 })
+        const sid = await custom.submit(projectId, pname, text, group, paneTitle)
+        setBindNote((custom.autoBind?.(sid) ?? 'none') as any)
+      } else {
+        if (!sessionId) return
+        const others = othersOf(sessionId)
+        await custom.sendToSession(sessionId, projectId, pname, text, paneTitle)
+        // 对话已属于其他项目：只发送，不自动绑定，避免两个项目共用一个对话
+        if (others.length > 0 && !mineOf(sessionId)) { setSharedWith(others.join('、')); setBindNote('shared') }
+        else setBindNote((custom.autoBind?.(sessionId) ?? 'none') as any)
+      }
+      setDone(true)
+    } catch (e: any) {
+      const raw = typeof e?.message === 'string' ? e.message : String(e)
+      if (raw === 'wt:folderEmpty') setFail(T('custom.errFolderEmpty'))
+      else if (raw === 'wt:folderRelative') setFail(T('custom.errFolderRelative'))
+      else if (raw === 'wt:parentMissing') setFail(T('custom.errParentMissing'))
+      else if (raw.startsWith('wt:folderCreate:')) setFail(T('custom.errFolderCreate', { msg: raw.slice('wt:folderCreate:'.length) }))
+      else setFail(T('custom.fail') + '：' + raw)
 ```
 
 </details>
+
+**依据 4 · 源码核查**：[01_content/src/client/index.tsx:1390-1406](https://github.com/Aisland-SJL/dsh-worktable/blob/0f8cd2d5a1a4f67e9607883108e6d881a25367de/01_content/src/client/index.tsx#L1390-L1406)
+
+项目、布局保存到当前浏览器存储。
+
+<details>
+<summary>查看原文（17行）</summary>
+
+```text
+  }, [])
+  const floatRef = useRef<FloatRect | null>(null)
+
+  const persistView = (patch: Partial<ViewState>) => {
+    setView((prev) => {
+      const next = { ...prev, ...patch }
+      try { localStorage.setItem(PERSIST_KEY, JSON.stringify({ ...next, sortMigratedV2: true })) } catch {}
+      return next
+    })
+  }
+
+  const persistProjects = (patch: Partial<ProjectsState> | ((prev: ProjectsState) => ProjectsState)) => {
+    setProjects((prev) => {
+      const next = typeof patch === 'function' ? patch(prev) : { ...prev, ...patch }
+      try { localStorage.setItem(PROJECTS_KEY, JSON.stringify(next)) } catch {}
+      return next
+    })
+```
+
+</details>
+
+**依据 5 · 源码核查**：[01_content/src/client/split.tsx:1682-1693](https://github.com/Aisland-SJL/dsh-worktable/blob/0f8cd2d5a1a4f67e9607883108e6d881a25367de/01_content/src/client/split.tsx#L1682-L1693)
+
+照片或视频 Blob 持久保存于独立的 IndexedDB。
+
+<details>
+<summary>查看原文（12行）</summary>
+
+```text
+  /** 新增媒体（照片/视频）：原始 Blob 存 IndexedDB（零压缩），显示用对象 URL；自动设为当前 */
+  const onFilePhoto = async (file: Blob) => {
+    let id = ''
+    let url = ''
+    let kind: 'photo' | 'video' = file.type && file.type.indexOf('video/') === 0 ? 'video' : 'photo'
+    const rec = await (splitEnv?.console?.addPhoto?.(file) ?? Promise.resolve(null)).catch(() => null)
+    if (rec) { id = rec.id; url = rec.url; kind = rec.kind } else {
+      url = URL.createObjectURL(file)
+    }
+    photoUrlRef.current = url
+    setPhotoIdLocal(id)
+    if (id) setPhotoList((prev) => [{ id, kind, url }, ...prev])
+```
+
+</details>
+
+**依据 6 · 源码核查**：[01_content/src/client/split.tsx:2465-2472](https://github.com/Aisland-SJL/dsh-worktable/blob/0f8cd2d5a1a4f67e9607883108e6d881a25367de/01_content/src/client/split.tsx#L2465-L2472)
+
+终端窗卸载关闭插件客户端连接。
+
+```text
+    ro.observe(el)
+    return () => {
+      disposed = true
+      ro.disconnect()
+      try { ws?.close() } catch {}
+      try { term.dispose() } catch {}
+    }
+  }, [])
+```
+
+**依据 7 · 作者声明**：[01_content/src/client/changelog.ts:49-55](https://github.com/Aisland-SJL/dsh-worktable/blob/0f8cd2d5a1a4f67e9607883108e6d881a25367de/01_content/src/client/changelog.ts#L49-L55)
+
+作者说明项目保活与临时授权边界。
+
+```text
+【项目网页隔离】浏览器、动画及自定义 HTML 窗格不再拥有 DSH 主界面的同源权限。本地 HTML 通过临时只读地址加载该目录内的资源；地址不写入项目存档，关闭网页标签、刷新替换或卸载会撤销。切换项目仍保留原有最多 6 个项目保活，不等于立即撤销。网页仍能联网，不应给不可信页面挂载含敏感文件的目录。
+
+【隔离带来的影响】部分网页的浏览器存储、Cookie 登录、嵌套页面、WebGL 贴图及标注自动取字可能受限，旧网页可能需要项目侧适配。工作台不自动改写项目网页，也不通过取消隔离恢复这些能力。窗口级标注仍可用，必要时补截图。工作台自己的项目、布局与媒体不清空、不迁移。
+
+【分栏与侧栏】修复小数尺寸经浏览器规范化后误判、反复重排，以及会话根更换后仍观察旧元素的问题。展开和折叠侧栏共用一份弹窗层，控制室的新建入口及绑定、图标、删除弹窗不再因侧栏收起而缺失，避免重复渲染。
+
+【预览读取】单资源上限 40 MiB，读取期间也执行限制；使用同一文件句柄并复核路径与文件身份，遇到文件替换、变化或挂载撤销则拒绝返回内容。它不是针对恶意本地进程的操作系统级文件沙箱。
+```
 
 #### 缺口
 
-- 未实施generation/撤销收据和故障对照
-  **影响**：不能认定降低错挂或恢复负担
-  **进一步探讨**：隔离矩阵比错误接受/持久复活/总恢复人工，无净改善不扩展。
+- 尚无相同任务使用原生会话与插件的对照
+  **影响**：节时与重要项目的错挂改善幅度未知
+  **进一步探讨**：记录两个无敏感信息的项目从建立、预览、退出到复核的时间和错挂次数
 
 [返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)

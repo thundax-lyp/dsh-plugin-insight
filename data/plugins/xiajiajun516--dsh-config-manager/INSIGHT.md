@@ -2,17 +2,17 @@
 
 [返回分类](../../views/categories/PERSONAL-PRODUCTIVITY.md) · [返回首页](../../../README.md)
 
-源码版本：[d82407d](https://github.com/xiajiajun516/dsh-config-manager/tree/d82407de89e70cff75f1ccc76605ac1c902eddd0)
+源码版本：[cf199c1](https://github.com/xiajiajun516/dsh-config-manager/tree/cf199c1cab729e6df6f05e88e499804a3eda2370)
 
 <!-- BEGIN META -->
-[![GitHub ★ 330](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=330&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/xiajiajun516/dsh-config-manager) [![npm 30d 30,121](https://img.shields.io/static/v1?label=npm+30d&message=30%2C121&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-config-manager) [![最新发布 2026-11-12](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-12&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-config-manager)
+[![GitHub ★ 413](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=413&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/xiajiajun516/dsh-config-manager) [![npm 30d 29,232](https://img.shields.io/static/v1?label=npm+30d&message=29%2C232&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-config-manager) [![最新发布 2026-11-22](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-22&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-config-manager)
 <!-- END META -->
 
-> **功能**：备份、迁移和同步 DSH 配置，并从其他工具导入会话。
+> **功能**：为 DSH 提供配置与会话备份、迁移、回滚及跨设备同步，并支持从其他助手导入会话。
 
-> **亮点**：[Q01](#research-q01) 同时读取加密及旧 Trae 会话，按 ID 去重并返回可区分的诊断。[Q02](#research-q02) 将确认、目标快照和补偿接到迁移流程。
+> **亮点**：将跨机对账、文件和会话迁移纳入同一回读流程，对被扣下的分区可用远端副本保留，并为可用分区记录实际落地。[Q01](#research-q01) [Q03](#research-q03)
 
-> **主要限制**：[Q03](#research-q03) 文件告警不剥值，远端列表失败后仍可能继续上传。[Q01](#research-q01) 临时明文的删除也要核实际结果。
+> **主要限制**：无摘要报告可能同时显示结构未变及内容未知。路径过滤仅能阻止已识别的敏感形态，远端索引失败也不必然阻止后续推送。[Q01](#research-q01) [Q03](#research-q03)
 
 **本文目录**
 
@@ -26,10 +26,10 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 加密 Trae 会话怎样进入迁移候选，失败能否和空库区分？](#detail-section-11)
-  - [Q02 · 导入确认、加密凭据和失败恢复分别保护哪些步骤？](#detail-section-12)
-  - [Q03 · 为何导出告警和远端检查不等于归档可安全共享？](#detail-section-13)
-  - [Q04 · 如何以独立迁移核对完整性和单位成本？](#detail-section-14)
+  - [Q01 · 换机前能用什么核对哪些数据会进入备份，目标又会怎样限制恢复？](#detail-section-11)
+  - [Q02 · 旧助手历史与大备份会留下哪些临时落地，在失败时如何判断？](#detail-section-12)
+  - [Q03 · 部分落地、远端阻塞和附件条件会如何影响同步结果？](#detail-section-13)
+  - [Q04 · 什么验收顺序适合换机，哪些回执值得进一步改进？](#detail-section-14)
 
 <a id="detail-section-1"></a>
 
@@ -39,9 +39,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：切换设备或编码工具的 DSH 用户要迁移必要配置与历史，并能回查实际恢复结果。
+> **用途**：适合更换开发设备、迁移 DSH 或从其它助手导入非敏感历史的用户。合格结果是目标可用并有逐项回读。
 
-人工复制选定配置，分别导出旧助手历史，手工比对并维护备份。
+手工复制明确的配置和项目原件，分别导出历史并用摘要与实际运行状态核对。
 
 <a id="detail-section-3"></a>
 
@@ -51,62 +51,62 @@
 
 | 能力 | 主要用途 | 使用条件与边界 |
 | --- | --- | --- |
-| 配置迁移 | 分析和导入分区 | 确认前建计划，写前建快照 |
-| 外部会话 | 读取 Trae 新旧数据 | 格式、密钥和临时明文需核 |
-| 同步 | 发布或取回快照 | 文件告警不等于脱敏 |
+| 审查与对比 | 看迁移范围及结构和内容变化 | 缺摘要时不能确认内容一致 |
+| 配置和第三方会话迁移 | 按声明和适配器导入 | 需权限与兼容来源，保留独立备份 |
+| 跨设备同步 | 选择分区并回查落地 | 远端不全及附件支持按实际渠道验证 |
 
 #### 启动与依赖
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
 | --- | --- | --- | --- |
-| 兼容 DSH 与目标写权限 | 本地迁移需要 | 分析、快照、导入 | 停止写入 |
-| 可读 SQLite 和有效 Trae 密钥 | 加密导入需要 | 取得会话记录 | 按诊断核源 |
-| 经验证的远端和密码 | 敏感同步条件 | 上传和保护 | 保持离线 |
+| DSH profile 与可写目标服务 | 宿主启动与恢复 | 读、备份并修改目标分区 | 先用只读审查或离线备份 |
+| 可读源、匹配格式及临时空间 | Trae 或大包 | 识别并解析源材料 | 按具体错误拒绝或回退人工 |
+| 可核远端及必要密码 | 联机按需 | 快照跨设备持久化 | 不能确认则保持离线 |
 
-| 步骤 | 谁操作 | 操作与结果 | 失败处理 |
-| --- | --- | --- | --- |
-| 准备 | 用户 | 备份并选非敏感副本 | 先查来源问题码 |
-| 执行 | 用户 | 核计划、范围和确认 | 检查本次快照 |
-| 验收 | 用户 | 对比目标、会话与残留 | 退出并从副本恢复 |
+#### 启动步骤
+
+| 步骤 | 执行者与动作 | 成功判据或失败处理 |
+| --- | --- | --- |
+| 1 | 用户在两端和临时目录准备合成副本 | 记录范围、缺口和摘要 |
+| 2 | 用户阅读导入确认并先验本地 | 分区、附件及实际目标可回读 |
+| 3 | 用户比对失败回滚再考虑同步 | 远端缺口不允许盲推 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
 | --- | --- | --- | --- |
-| 首次 | 本地副本和存储 | 核兼容、密钥和范围 | 格式覆盖未测 |
-| 持续 | 同步与保留空间 | 检查文件内容 | 单位迁移成本未知 |
-| 恢复 | 临时库与快照 | 验证清理、补偿和目标 | 失败回执需对账 |
-| 退出 | 本地和远端副本 | 保留备份并停同步 | 不依赖自动删除 |
+| 首次 | 独立副本、临时盘与本地运行 | 审查路径、敏感字段、声明范围 | 环境占用时长未知 |
+| 持续 | 远端与网络、可选加密 | 回查未落地和字节摘要 | 流量未核 |
+| 失败恢复 | 同时保存比较两端及快照 | 看回执、手动恢复并复测 | 部分写入和取消需实测 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
 | --- | --- | --- |
-| 会话迁移 | 加密库优先与同 ID 去重 | 真实版本兼容 |
-| 本地恢复 | 预检、快照和逆序补偿 | 各分区真实恢复 |
-| 共享控制 | 结构化过滤和远端告警 | 文件无泄漏及并发安全 |
+| 对账 | 区别分类及内容未知 | 两端比较是否覆盖全部数据 |
+| 恢复与同步 | 快照、分区结算及最新可读远端副本 | 实际恢复质量及异常耗时 |
 
-> **思考**：[Q03](#research-q03) 文件告警不剥值，远端列表失败后仍可能继续上传。[Q01](#research-q01) 临时明文的删除也要核实际结果。
+> **思考**：无摘要报告可能同时显示结构未变及内容未知。路径过滤仅能阻止已识别的敏感形态，远端索引失败也不必然阻止后续推送。[Q01](#research-q01) [Q03](#research-q03)
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q01](#research-q01) 同时读取加密及旧 Trae 会话，按 ID 去重并返回可区分的诊断。[Q02](#research-q02) 将确认、目标快照和补偿接到迁移流程。
+> **亮点**：将跨机对账、文件和会话迁移纳入同一回读流程，对被扣下的分区可用远端副本保留，并为可用分区记录实际落地。[Q01](#research-q01) [Q03](#research-q03)
 
-[Q01](#research-q01) 来源诊断避免把不可读误当空，[Q02](#research-q02) 执行和验证分别报告；[Q03](#research-q03) 远端预检与真实上传需分别核查。
+稳定分区身份与路径白名单分开，导入分析不替代写入时重新核对。同步先记应用状态，基线从实际本地导出重新建立。[Q01](#research-q01) [Q03](#research-q03)
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-[Q03](#research-q03) 文件告警不剥值，远端列表失败后仍可能继续上传。[Q01](#research-q01) 临时明文的删除也要核实际结果。
+无摘要报告可能同时显示结构未变及内容未知。路径过滤仅能阻止已识别的敏感形态，远端索引失败也不必然阻止后续推送。[Q01](#research-q01) [Q03](#research-q03)
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-[Q04](#research-q04) 先只做本地隔离迁移，逐条核目标并检查实际归档。[Q03](#research-q03) 远端不可核时保持离线。
+先对照本地少量不含机密的材料和目标快照，再测试附件及失败回滚。远端读取有疑问时保持离线。[Q04](#research-q04)
 
 <a id="detail-section-7"></a>
 
@@ -114,18 +114,18 @@
 
 **核查状态**：已检查源码。
 
-源码确认代表性的 Trae 读取、迁移与同步边界；真实格式兼容、异常补偿、隐私和收益未验。
+当前源码确认分区审核、大条目流式导入及远端状态分支；真实环境迁移和大包资源开销未测。
 
-- 已检查：作者 README、包清单、源码路径 CHANGELOG.md、src/core/analyzer.ts、src/core/exporter.ts、src/core/importer.ts、src/foreign/read-trae.ts、src/foreign/trae-sqlcipher.ts、src/sync/push-precheck.ts、src/sync/sync-engine.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 package.json、cordis.patch.yml、src/cli/index.ts、src/cli/audit-compare.ts、src/adapters/plugin-data.ts、src/foreign/trae-sqlcipher.ts、src/core/analyzer-integrity.ts、src/sync/sync-engine.ts、src/sync/push-precheck.ts、src/index.ts、src/client/index.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：抽读代表性 Trae、分析导入、导出筛查和远端预检；其他适配器及真实故障未验证，未执行插件。
-- 下一步：用同 ID、错密钥和大小超限样本，对照落盘、临时清理、失败回滚与远端未知时实际上传。
+- 边界：固定源码覆盖代表性的 Trae、审查、插件数据、大包读入与同步结算。未核其它所有格式及远端后端的实际行为。
+- 下一步：用同尺寸异内容、假凭据、附件缺失、远端不可读及某分区失败组成对照。[Q04](#research-q04)
 
 **分析版本**
 
 - **仓库**：[xiajiajun516/dsh-config-manager](https://github.com/xiajiajun516/dsh-config-manager)
-- **版本号**：0.8.2（[固定提交 d82407d](https://github.com/xiajiajun516/dsh-config-manager/tree/d82407de89e70cff75f1ccc76605ac1c902eddd0)）
-- **版本日期**：2026-11-13（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：0.13.0（[固定提交 cf199c1](https://github.com/xiajiajun516/dsh-config-manager/tree/cf199c1cab729e6df6f05e88e499804a3eda2370)）
+- **版本日期**：2026-12-03（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -133,9 +133,9 @@
 
 <a id="innovation"></a>
 
-[Q04](#research-q04) 比较分区剥值、仅告警与未检查状态的回执是否减少误共享和恢复漏项。
+并列文件阻止、内容未知、目标已校验及远端沿用证据，可能减少将部分落地当作完成的误判。[Q04](#research-q04)
 
-用同 ID、错密钥和大小超限样本，对照落盘、临时清理、失败回滚与远端未知时实际上传。
+用同尺寸异内容、假凭据、附件缺失、远端不可读及某分区失败组成对照。[Q04](#research-q04)
 
 <a id="detail-section-9"></a>
 
@@ -148,213 +148,223 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 199 | 28476 | — | — | 650771 |
-| .mjs | source | 33 | 2176 | 1821 | 245 | — |
+| .md | source | 221 | 35240 | — | — | 884398 |
+| .mjs | source | 41 | 3624 | 2870 | 539 | — |
 | .js | source | 2 | 16 | 16 | 0 | — |
-| .ts | test | 495 | 135737 | 109522 | 15149 | — |
-| .ts | source | 467 | 153408 | 102013 | 42474 | — |
-| .tsx | source | 82 | 25408 | 19159 | 5738 | — |
+| .mjs | test | 5 | 455 | 400 | 13 | — |
+| .ts | test | 619 | 173174 | 139740 | 19036 | — |
+| .ts | source | 552 | 180822 | 118470 | 51990 | — |
+| .tsx | source | 88 | 27788 | 20944 | 6406 | — |
 | .md | example | 26 | 181 | — | — | 2065 |
-| .md | test | 1 | 312 | — | — | 4651 |
+| .md | test | 1 | 379 | — | — | 6214 |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 2](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=2&color=737b86&logo=github)](https://github.com/xiajiajun516/dsh-config-manager/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 30](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=30&color=737b86&logo=github)](https://github.com/xiajiajun516/dsh-config-manager/issues?q=is%3Aissue+created%3A2026-10-14T07%3A23%3A12.079Z..2026-11-13T07%3A23%3A12.079Z) [![近30天关闭 37](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=37&color=737b86&logo=github)](https://github.com/xiajiajun516/dsh-config-manager/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-10-14T07%3A23%3A12.079Z..2026-11-13T07%3A23%3A12.079Z)
-
-
-
-统计日期：2026-11-13。
+Issue 活跃度数据暂未获取（查询日期：2026-12-03），可前往 [GitHub Issues](https://github.com/xiajiajun516/dsh-config-manager/issues) 查看。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：用户怎样把配置与 Trae 历史迁入 DSH，哪些步骤能验证数据完整、回滚及敏感内容范围？
+**插件研究总目标**：换机或合并两套 DSH 环境时，怎样确定备份和恢复范围并管住部分落地、敏感数据及未知远端？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 加密 Trae 会话怎样进入迁移候选，失败能否和空库区分？
+### Q01 · 换机前能用什么核对哪些数据会进入备份，目标又会怎样限制恢复？
 
-**研究主题**：场景与需求、功能与机制、贡献与相对优势
+**研究主题**：场景与需求、贡献与相对优势、工程质量与复用
 
 #### 完整回答
 
-切换开发工具的用户可把历史一起迁入新环境，而不用手工摘录。读取器先检测 SQLite 能力；加密库通道按大小和密钥判定，必要时解密至临时文件并只读解析。数据库缺失、超限和 schema 错误使用不同结果，调用者将问题映射为 skip 后继续旧库。先读加密记录并记规范化 ID，旧 state.vscdb 同 ID 跳过，因此重复控制依赖 ID 一致，不能保证识别不同 ID 的同一内容。临时明文在 finally 尝试删除，清理失败被吞，不能宣称进程被杀或文件系统失败时无残留。
+需要迁移 DSH 配置、插件数据和会话的人，可以先在两端收集报告再决定选取范围。CLI 把 audit 调用导向审查命令，compare 读之前的两份文件，把路径加入、撤出、分区及分类变化分列，在两侧都有摘要时比内容。若文件仅证实同尺寸，代码会加上 no-hash 未知标记；外层 reasons 为空仍可进入 unchanged，所以必须结合 unknowns 解释，不能将 unchanged 计数当作逐项字节一致。相比手工看目录树，这让同一批文件的覆盖和来源问题可以复盘，仍要检查每端扫描条件。
+
+插件数据适配器在固定声明存在稳定 areaId 时，用它做导出选项身份，否则退回实际根和相对路径。导入分析及目标写入都重新判断挂载目录、排除项、包含前缀、缓存洞、内部保留路径与敏感路径或文件名；没有系统 home 能力会有具体错误。相对逐文件复制，插件可集中呈现范围，并阻止部分明显不应写的东西。过滤规则不是内容脱敏，普通配置中的值仍需要在本地查看归档。
 
 #### 证据与依据
 
-**依据 1 · 作者声明**：[CHANGELOG.md:31-45](https://github.com/xiajiajun516/dsh-config-manager/blob/d82407de89e70cff75f1ccc76605ac1c902eddd0/CHANGELOG.md#L31-L45)
+**依据 1 · 源码核查**：[src/cli/index.ts:985-991](https://github.com/xiajiajun516/dsh-config-manager/blob/cf199c1cab729e6df6f05e88e499804a3eda2370/src/cli/index.ts#L985-L991)
 
-作者声明新版及旧版 Trae 同时可读。
+命令实际路由。
+
+```text
+  // verify / backup 全程只读或只写导出目录：不碰 $DSH_HOME 配置、不需要环境锁
+  if (options.command === 'verify') {
+    return runVerify(options, io, env);
+  }
+  // audit：只读体检 / 报告对比（除 --out），不需要环境锁 —— 与 verify/backup 一样在锁之前分派
+  if (options.command === 'audit') return runAuditCommand(options, io, env);
+  if (options.command === 'backup') {
+```
+
+**依据 2 · 源码核查**：[src/cli/audit-compare.ts:130-169](https://github.com/xiajiajun516/dsh-config-manager/blob/cf199c1cab729e6df6f05e88e499804a3eda2370/src/cli/audit-compare.ts#L130-L169)
+
+分区与内容对账、摘要缺失与结构未变同时出现。
+
+<details>
+<summary>查看原文（40行）</summary>
+
+```text
+    const leftHash = hashOf(leftHashes, relPath);
+    const rightHash = hashOf(rightHashes, relPath);
+    const leftRow = rowOf(leftEntry, leftHash !== undefined);
+    const rightRow = rowOf(rightEntry, rightHash !== undefined);
+
+    const reasons = new Set<CompareChangeReason>();
+    if (leftEntry.bucket !== rightEntry.bucket) reasons.add('bucket');
+    if (leftEntry.sectionId !== rightEntry.sectionId) reasons.add('section');
+    if (leftEntry.skipCode !== rightEntry.skipCode) reasons.add('skip');
+    if (leftEntry.coverage !== rightEntry.coverage) reasons.add('coverage');
+
+    // 内容档：只在「这一行是文件」时才有意义（目录 / 结构行 / 跳过行没有尺寸可比）。
+    // 判据是「有尺寸或有摘要」而不是 bucket —— 未归属分区的真实文件同样要能判内容。
+    const leftSize = leftEntry.sizeBytes;
+    const rightSize = rightEntry.sizeBytes;
+    const isFile = leftSize !== undefined || rightSize !== undefined || leftHash !== undefined || rightHash !== undefined;
+    if (leftHash !== undefined && rightHash !== undefined) {
+      if (leftHash !== rightHash) reasons.add('content');
+    } else if (isFile) {
+      if (leftSize !== undefined && rightSize !== undefined) {
+        // 尺寸不同 = 字节不同（可证）；尺寸相同又没有摘要 = 判不了，进「未知」而不是冒充 changed。
+        if (leftSize !== rightSize) reasons.add('size');
+        else {
+          unknowns.push({
+            relPath,
+            code: 'no-hash',
+            note: '同尺寸但两侧都没有内容摘要（--deep 未开启或未导出侧车），无法判内容',
+          });
+        }
+      } else if (leftSize !== undefined || rightSize !== undefined) {
+        unknowns.push({ relPath, code: 'no-size', note: '至少一侧缺尺寸（结构行或读不出），无法比内容' });
+      }
+    }
+
+    if (reasons.size === 0) {
+      unchanged.push(relPath);
+      continue;
+    }
+    const ordered = REASON_ORDER.filter((reason) => reasons.has(reason));
+    changed.push({ relPath, reasons: ordered, left: leftRow, right: rightRow });
+```
+
+</details>
+
+**依据 3 · 源码核查**：[src/adapters/plugin-data.ts:598-607](https://github.com/xiajiajun516/dsh-config-manager/blob/cf199c1cab729e6df6f05e88e499804a3eda2370/src/adapters/plugin-data.ts#L598-L607)
+
+声明稳定 ID 映射到选择单元。
+
+<details>
+<summary>查看原文（10行）</summary>
+
+```text
+  protected override unitIdOf(relativePath: string): string {
+    const entries = this.scope.getStore()?.entries ?? areasForSection(this.builtin, this.id);
+    const decoded = splitRootRef(relativePath);
+    if (decoded === null) return normalizePath(relativePath);
+    const hit = areaOfPath(entries, decoded.root, decoded.rel);
+    if (hit === null) return relativePath;
+    // 声明方给了稳定 id 就用它（目录改名不换单元身份）；否则回退到根 + 相对路径
+    const id = hit.area.areaId !== undefined ? 'id:' + hit.area.areaId : areaKey(hit.area.root, hit.area.relPath);
+    return id === null ? relativePath : id;
+  }
+```
+
+</details>
+
+**依据 4 · 源码核查**：[src/adapters/plugin-data.ts:734-755](https://github.com/xiajiajun516/dsh-config-manager/blob/cf199c1cab729e6df6f05e88e499804a3eda2370/src/adapters/plugin-data.ts#L734-L755)
+
+分析重查路径、权限与实际收录范围。
+
+<details>
+<summary>查看原文（22行）</summary>
+
+```text
+        const decoded = splitRootRef(ref);
+        if (decoded === null) {
+          out.push(fail(engineMsg('adapter.pluginDataPathNotAllowed', { path: ref })));
+          continue;
+        }
+        const facade = this.facadeOf(target, decoded.root);
+        // 旧宿主没有系统 home 门面：osHome 目标一律拒绝并说明（dshHome 走 ctx.fs，不受影响）
+        if (facade === undefined) {
+          out.push(fail(engineMsg('adapter.pluginDataNoOsHome')));
+          continue;
+        }
+        const area = areaOfPath(entries, decoded.root, decoded.rel);
+        if (
+          area === null
+          || isExcludedRel(area.area, decoded.rel)
+          || !this.includeAllows(area.area, decoded.rel)
+          || isUnderCacheHole(decoded.root, decoded.rel, holes)
+          || this.isSensitiveRef(decoded.rel)
+          || (decoded.root === 'dshHome' && isReservedInternalRel(normalizePath(decoded.rel)))
+        ) {
+          out.push(fail(engineMsg('adapter.pluginDataPathNotAllowed', { path: ref })));
+          continue;
+```
+
+</details>
+
+**依据 5 · 源码核查**：[src/adapters/plugin-data.ts:847-861](https://github.com/xiajiajun516/dsh-config-manager/blob/cf199c1cab729e6df6f05e88e499804a3eda2370/src/adapters/plugin-data.ts#L847-L861)
+
+实际写入重新按分区和敏感条件检查。
 
 <details>
 <summary>查看原文（15行）</summary>
 
 ```text
-## [0.8.2] - 2026-11-12
-
-> **新版 Trae 的会话，现在也能导进来了**：这几个发行版把会话搬进了加密数据库，插件以前只认得旧文件、导出来是空的；现在两种形态都读，同一段对话不算两遍。导入失败时也不再只说一句「导入失败」，而是写清是哪一种原因，并带上问题码。
->
-> **Theme**: sessions from newer Trae builds import again — conversations now come out of the encrypted database as well as the old session files, and a failed import states which kind of problem it hit instead of one generic message.
-
-### 🆕 新增 · Added
-
-- **Trae（含 Trae CN / TRAE SOLO）新版的会话现在也能导入了**：这几个发行版把会话搬进了加密数据库，插件以前只认得旧的会话文件、导出来是空的；现在会连同该库里的会话一起读出来导入，旧的会话文件也照样认，同一段对话不会算两遍。（issue #134）
-  **Sessions from newer Trae builds (Trae CN / TRAE SOLO included) can now be imported**: those builds moved conversations into an encrypted database, which the plugin used to skip entirely and produce an empty result; conversations are now read from it as well, the old session files still work, and the same conversation is not counted twice.
-
-### 🐛 修复 · Fixed
-
-- **导入失败时告诉你是哪种原因，而不是只说一句「导入失败」**：加密库密钥对不上、库超过体积上限、库结构不是预期形态、该来源的对话存储本版还不迁移，现在都在点击导入前或失败当下写清是哪一种（中英都有），错误里还会带上稳定的问题码便于排查。（issue #134）
-  **A failed import now says which kind of problem it is instead of one generic "import failed"**: a key mismatch on the encrypted database, an oversized database, an unexpected database shape, or a source whose conversation storage this version does not migrate yet — each is stated before or at the moment the import fails (in both languages), with the stable problem code shown alongside.
-```
-
-</details>
-
-**依据 2 · 源码核查**：[src/foreign/read-trae.ts:405-443](https://github.com/xiajiajun516/dsh-config-manager/blob/d82407de89e70cff75f1ccc76605ac1c902eddd0/src/foreign/read-trae.ts#L405-L443)
-
-SQLite 依赖、加密库优先和诊断转交。
-
-<details>
-<summary>查看原文（39行）</summary>
-
-```text
-export async function readTrae(
-  opts: RootProbeOptions & { readonly maxFiles?: number; readonly maxEncryptedDbBytes?: number },
-): Promise<SessionReadOutcome<TraeSessionFile>> {
-  const platform = normalizePlatform(opts.platform);
-  const findings: ForeignSkip[] = [];
-  const files: TraeSessionFile[] = [];
-  const seen = new Set<string>();
-  const maxFiles = opts.maxFiles ?? MAX_SESSIONS;
-
-  const capability = await sqliteCapability();
-  if (!capability.available) {
-    return {
-      files: [],
-      readFindings: [{ code: 'source-unreadable', origin: 'trae', detail: 'sqlite-' + String(capability.reason) }],
-      extraCounts: { 'trae.vscdb': 0 },
-    };
-  }
-
-  const extraSkips: ForeignSkip[] = [];
-  let truncated = false;
-
-  // ① 加密库通道（2.3.x）：先读 —— 迁移后的库才是权威，同 id 冲突以它为准
-  const encryptedDbs: string[] = [];
-  for (const userDir of traeUserDataDirs(opts)) {
-    const dbPath = traeDbPathFor(userDir, platform);
-    if (await isFile(dbPath)) encryptedDbs.push(dbPath);
-  }
-  let encryptedSessions = 0;
-  for (const dbPath of encryptedDbs) {
-    const outcome = await readTraeEncryptedDatabase(dbPath, {
-      env: opts.env,
-      platform,
-      ...(opts.maxEncryptedDbBytes !== undefined ? { maxBytes: opts.maxEncryptedDbBytes } : {}),
-      maxSessions: maxFiles,
-    });
-    // 密钥错/超限/截断/表结构不符 ⇒ 稳定码（绝不静默 0 会话）；旧库有货时继续走旧库
-    if (outcome.problem !== undefined) {
-      extraSkips.push(traeDbSkipOf(outcome.problem));
-      continue;
-```
-
-</details>
-
-**依据 3 · 源码核查**：[src/foreign/read-trae.ts:451-480](https://github.com/xiajiajun516/dsh-config-manager/blob/d82407de89e70cff75f1ccc76605ac1c902eddd0/src/foreign/read-trae.ts#L451-L480)
-
-记录规范化 ID，再读旧库。
-
-<details>
-<summary>查看原文（30行）</summary>
-
-```text
-    if (outcome.truncated === true) truncated = true;
-    for (const session of outcome.sessions) {
-      if (files.length >= maxFiles) { truncated = true; break; }
-      const id = isSafeIrId(session.id) ? session.id : safeFragment('trae-db-' + session.id);
-      if (seen.has(id)) continue;
-      const ignored: Record<string, number> = {};
-      const parsed = recordsOf(session.items, ignored);
-      seen.add(id);
-      files.push({
-        id,
-        cwd: session.cwd,
-        createdAt: session.createdAt,
-        title: session.title ?? '',
-        records: parsed.records,
-        raw: parsed.raw,
-        bad: 0,
-        ignored,
-      });
-      encryptedSessions += 1;
+    const entries = await this.allowedEntries(ctx.target);
+    const sources = await this.allSources(ctx.target);
+    const area = areaOfPath(entries, decoded.root, decoded.rel);
+    if (
+      area === null
+      || isExcludedRel(area.area, decoded.rel)
+      || !this.includeAllows(area.area, decoded.rel)
+      || isUnderCacheHole(decoded.root, decoded.rel, cacheHolesOf(sources))
+      // AU-8：与 analyzeImport 同口径的纵深防御 —— dshHome 根的保留内部路径（sessions/ 等）
+      // 由 DSH 自己维护，即便有人手工构造 plan 也不许经本分区写回。
+      || (decoded.root === 'dshHome' && isReservedInternalRel(normalizePath(decoded.rel)))
+      || this.isSensitiveRef(decoded.rel)
+    ) {
+      return { ok: false, message: engineMsg('adapter.pluginDataPathNotAllowed', { path: ref }) };
     }
-  }
-
-  // ② 旧 state.vscdb 通道（保留）：同 id 已被加密库计入的不再重复
-  const dbs: string[] = [];
-  for (const userDir of traeUserDataDirs(opts)) {
-    dbs.push(...await traeVscdbPaths(userDir, platform));
-  }
-  let candidateKeys = 0;
-  for (const dbPath of dbs) {
-    if (files.length >= maxFiles) { truncated = true; break; }
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[src/foreign/read-trae.ts:509-525](https://github.com/xiajiajun516/dsh-config-manager/blob/d82407de89e70cff75f1ccc76605ac1c902eddd0/src/foreign/read-trae.ts#L509-L525)
+#### 缺口
 
-旧库复用 seen。
+- 缺通过不同设备的实际覆盖对照
+  **影响**：无法确认声明范围完整或可迁移
+  **进一步探讨**：选带稳定 ID、路径变化和普通文件内模拟凭据的示例，核双端报告与归档原件
 
-<details>
-<summary>查看原文（17行）</summary>
+<a id="research-q02"></a>
 
-```text
-      for (const raw of traeSessionsOfValue(parsedValue, key, platform, findings)) {
-        if (files.length >= maxFiles) { truncated = true; break; }
-        if (seen.has(raw.id)) continue;
-        seen.add(raw.id);
-        files.push({
-          id: raw.id,
-          cwd: raw.cwd,
-          createdAt: raw.createdAt,
-          title: raw.title,
-          records: raw.records,
-          raw: raw.raw,
-          bad: 0,
-          ignored: raw.ignored,
-        });
-      }
-    }
-    db.close();
-```
+<a id="detail-section-12"></a>
 
-</details>
+### Q02 · 旧助手历史与大备份会留下哪些临时落地，在失败时如何判断？
 
-**依据 5 · 源码核查**：[src/foreign/trae-sqlcipher.ts:514-552](https://github.com/xiajiajun516/dsh-config-manager/blob/d82407de89e70cff75f1ccc76605ac1c902eddd0/src/foreign/trae-sqlcipher.ts#L514-L552)
+**研究主题**：依赖、兼容与流程、功能与机制、效果与总成本
 
-限制、临时明文、只读打开及尽力清理。
+#### 完整回答
+
+旧稿的 Trae 读库风险仍适用。源码先区分明文与需转换的库，只为后者创建临时目录和明文副本，交 SQLite 只读解析，错误返回诊断并关闭 DB，最终删除临时目录但吞掉删除失败。由此可以支持导入端存在尝试清理的路径，不支持“从不留下”或跨版本任意源格式可读。只在隔离本地环境用有权读取的非敏感样本对照来源和导入结果。
+
+面向大配置包，新分析器对划到外置存储的条目按流写临时文件，并记录实际字节数和 SHA-256，内存对象用空 data 和索引代替正文。其他必须驻留的条目仍原地或收集为 Buffer，且不是所有 ZIP 后端都能提供相同的文件落地路径。开销由内存部分转到磁盘，空间不足和本地权限会影响运行；项目发布说明的性能数字属于作者材料，源码不能独立支持峰值和实际清理成功率。保留源备份、解包核摘要、回读真实目标，是替代直接信赖导入成功提示的方法。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[src/foreign/trae-sqlcipher.ts:525-552](https://github.com/xiajiajun516/dsh-config-manager/blob/cf199c1cab729e6df6f05e88e499804a3eda2370/src/foreign/trae-sqlcipher.ts#L525-L552)
+
+必要时建立明文副本，只读打开，关闭并尽力清除。
 
 <details>
-<summary>查看原文（39行）</summary>
+<summary>查看原文（28行）</summary>
 
 ```text
-  const stat = await statOrNull(sourcePath);
-  if (stat === null || !stat.isFile()) {
-    return { sessions: [], problem: { code: 'trae-db-decrypt-failed', detail: 'missing' } };
-  }
-  const maxBytes = options.maxBytes ?? TRAE_DB_MAX_BYTES;
-  if (stat.size > maxBytes) {
-    return { sessions: [], problem: { code: 'trae-db-too-large', detail: 'copy-too-large', count: stat.size } };
-  }
-  const resolution = resolveTraeDbKey(options.env);
-  if ('problem' in resolution) return { sessions: [], problem: resolution.problem };
-
   const plaintextSource = await isPlaintextSqlite(sourcePath);
   const dir = plaintextSource ? null : await fs.mkdtemp(path.join(os.tmpdir(), 'dcm-trae-db-'));
   try {
@@ -387,196 +397,205 @@ export async function readTrae(
 
 </details>
 
-#### 缺口
+**依据 2 · 源码核查**：[src/core/analyzer-integrity.ts:369-390](https://github.com/xiajiajun516/dsh-config-manager/blob/cf199c1cab729e6df6f05e88e499804a3eda2370/src/core/analyzer-integrity.ts#L369-L390)
 
-- 未测真实 Trae 变体、跨版本 ID 和异常时临时明文残留
-  **影响**：不能承诺无遗漏、无重复或无残留
-  **进一步探讨**：用可丢弃副本比对加密及旧库同 ID、错密钥和中途取消
-
-<a id="research-q02"></a>
-
-<a id="detail-section-12"></a>
-
-### Q02 · 导入确认、加密凭据和失败恢复分别保护哪些步骤？
-
-**研究主题**：依赖、兼容与流程、工程质量与复用
-
-#### 完整回答
-
-分析后的导入必须有显式确认，加密备份缺已解密凭据直接拒绝。写入前建立目标快照，存在宿主 snapshotBinding 才将操作信息纳入快照绑定。执行阶段若启用 rollbackOnError，失败时用已执行记录逆序补偿；导入后校验的错误则以告警列出，不把已写入状态改成从未写入。取消、失败与部分保留应按回执对账，不能从存在快照推断所有适配器和外部状态都有原子恢复。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[src/core/analyzer.ts:870-909](https://github.com/xiajiajun516/dsh-config-manager/blob/d82407de89e70cff75f1ccc76605ac1c902eddd0/src/core/analyzer.ts#L870-L909)
-
-确认、解密条件、强制创建快照。
-
-<details>
-<summary>查看原文（40行）</summary>
-
-```text
-    // 10. 用户确认（安全阀：不确认绝不动数据）
-    if (opts.confirm !== true) {
-      throw new ImportNotConfirmedError(this.msg);
-    }
-
-    // 10b. 加密不变量：加密备份必须已成功解密（decryptedCredentials 由宿主用备份密码
-    // 解开 security/secrets.enc 后注入）。未解密（undefined）一律拒绝执行——
-    // 不允许把加密凭据静默降级为「缺凭据照常导入」，否则加密备份与普通备份无区别。
-    if (bundle.manifest.security.encrypted && opts.decryptedCredentials === undefined) {
-      throw new Error(this.msg('import.encryptedPasswordRequired'));
-    }
-
-    const importCtx: ImportContext = {
-      manifest: bundle.manifest,
-      targetPlatform: this.ctx.platform,
-      target: this.ctx,
-      sections: analyzed.sections,
-      pathMappings: plan.pathMappings,
-      resolutions: {},
-      secretInputs: opts.secretInputs ?? {},
-      decryptedCredentials: opts.decryptedCredentials,
-      log: this.ctx.log,
-      msg: this.msg,
-      onLog: opts.onLog,
-    };
-
-    // 11. 快照（强制：导入前必须先备份将被修改的目标）。
-    //     Phase 4：宿主注入 snapshotBinding 时，把 op-bound 元数据写入快照，并立即绑定 journal
-    //     （SNAPSHOT_CREATED），保证「快照 durable+verified 且 journal 已知」先于首个 mutation。
-    const snapshot = await createSnapshot({
-      ctx: this.ctx,
-      plan,
-      sourceZip: zipPath,
-      store: this.snapshotStore,
-      adapters: this.adapters,
-      operationId: opts.snapshotBinding?.operationId,
-      operationType: opts.snapshotBinding?.operationType,
-      environmentFingerprint: opts.snapshotBinding?.environmentFingerprint,
-      ownerInstanceId: opts.snapshotBinding?.ownerInstanceId,
-    });
-```
-
-</details>
-
-**依据 2 · 源码核查**：[src/core/analyzer.ts:1196-1215](https://github.com/xiajiajun516/dsh-config-manager/blob/d82407de89e70cff75f1ccc76605ac1c902eddd0/src/core/analyzer.ts#L1196-L1215)
-
-失败补偿与校验告警分开。
-
-<details>
-<summary>查看原文（20行）</summary>
-
-```text
-    // 失败整体回滚（rollbackOnError）：逆序补偿 + 诚实报告
-    if (opts.rollbackOnError && anyFailed) {
-      return await this.rollbackApplied(snapshot, executed, warnings, plan, opts.snapshotBinding, 'failed')
-    }
-
-    // 13. 校验（执行后：对最终数据再 validate；失败仅告警，不掩盖已完成项）
-    // 保留分支跳过：analyzed.sections 是整个包的数据，而盘上只有一部分，校验结论会系统性偏负
-    // （「该分区数据不完整」类告警）——那属于噪声，不是真问题。改由启动自洽审计报真实风险。
-    for (const adapter of keptPartial ? [] : this.adapters) {
-      const data = analyzed.sections.get(adapter.id);
-      if (data === undefined) continue;
-      try {
-        const v = await adapter.validate(data, this.msg);
-        for (const issue of v.issues) {
-          if (issue.severity === 'error') warnings.push(this.msg('import.postValidationIssue', { adapter: adapter.id, message: issue.message }));
-        }
-      } catch (err) {
-        warnings.push(this.msg('import.postValidationFailed', { adapter: adapter.id, reason: err instanceof Error ? err.message : String(err) }));
-      }
-    }
-```
-
-</details>
-
-**依据 3 · 源码核查**：[src/core/importer.ts:102-115](https://github.com/xiajiajun516/dsh-config-manager/blob/d82407de89e70cff75f1ccc76605ac1c902eddd0/src/core/importer.ts#L102-L115)
-
-入口将默认失败策略及绑定传入 analyzer。
-
-<details>
-<summary>查看原文（14行）</summary>
-
-```text
-  }
-
-  /** 步骤 10-14：确认 → 快照 → 执行 → 校验 → 结果；失败可整体回滚并如实报告 */
-  executeImportPlan(zipPath: string, plan: ImportPlan, opts: ExecuteOptions): Promise<ImportResult> {
-    return this.analyzer.executeImportPlan(zipPath, plan, {
-      confirm: opts.confirm,
-      secretInputs: opts.secretInputs,
-      decryptedCredentials: opts.decryptedCredentials,
-      rollbackOnError: opts.rollbackOnError ?? DEFAULT_ROLLBACK_ON_ERROR,
-      onItem: opts.onItem,
-      onItemStart: opts.onItemStart,
-      onLog: opts.onLog,
-      snapshotBinding: opts.snapshotBinding,
-      cancelSignal: opts.cancelSignal,
-```
-
-</details>
-
-#### 缺口
-
-- 未测试实际宿主、分区和中断点的恢复
-  **影响**：不能当完整环境恢复保证
-  **进一步探讨**：给测试迁移的第二分区制造失败并比对目标文件、快照和回执
-
-<a id="research-q03"></a>
-
-<a id="detail-section-13"></a>
-
-### Q03 · 为何导出告警和远端检查不等于归档可安全共享？
-
-**研究主题**：缺陷与关键质疑、功能与机制
-
-#### 完整回答
-
-结构化分区通过扫描器剥离值。用户文件类分区只扫描和告警，保留原始内容；同步也不走该类内容的结构化剥值，凭据选项要求启用加密。远端预检发现明确的新快照可拒绝冲突，列表异常却记警告后放行，接着仍可能调用传输上传。传输自身还可能拒绝，但不能把预检理解为远端未知即停。对包含文件的迁移应检查实际归档，对远端不明时先停同步。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[src/core/exporter.ts:346-367](https://github.com/xiajiajun516/dsh-config-manager/blob/d82407de89e70cff75f1ccc76605ac1c902eddd0/src/core/exporter.ts#L346-L367)
-
-文件文本告警不改写。
+流读外置文件、索引与摘要写入。
 
 <details>
 <summary>查看原文（22行）</summary>
 
 ```text
-      // 3. Secret 过滤：结构化数据逐一过 scanner（剥离值）；
-      //    文件类分区（skills/agentPresets/agentInstructions/pluginFiles/sessions/self）是用户的真实文件，
-      //    只做**文本级扫描 + 告警**，绝不改写/剥离内容（见 scanFileSectionText）。
-      let sanitized = section.data;
-      if (!isFileSection(adapter.id)) {
-        const scanned = this.scanner.scanAndRedact(section.data);
-        redactedHits.push(...scanned.hits);
-        sanitized = scanned.sanitized;
-      } else {
-        const fileHits = scanFileSectionText(this.scanner, section.data);
-        if (fileHits.length > 0) {
-          // redactedHits 是**报告统计**通道（非告警通道）：仍计入全量命中（含同一文件的多行/多形态命中）。
-          redactedHits.push(...fileHits);
-          // 告警按**文件**去重（G-09/H1）：同一路径只告警一次。
-          // 修复前按 hit 计数，同一行同时命中「字段名」与「值形状」会产出两条同路径告警，
-          // 使少数文件就吃满上限，导致含真实明文凭据的其它文件被静默淹没（实测 redactedHits=8 而 5 条告警全属一个文件）。
-          const hitPaths: string[] = [];
-          const seenPaths = new Set<string>();
-          for (const hit of fileHits) {
-            if (seenPaths.has(hit.path)) continue;
-            seenPaths.add(hit.path);
-            hitPaths.push(hit.path);
+  for (const meta of entries) {
+    const name = meta.name;
+    // 结构文件不参与正向校验（旧 scanArchiveIntegrity 的口径：manifest 与校验表自身不入表）
+    if (name === MANIFEST_FILE || name === CHECKSUMS_FILE) continue;
+    const target = plan.fileTargets.get(name);
+    // 旁路消费者只对文件分区条目开口（与咨询侧原来的扫描面同一份判据）；json / digest-only
+    // 条目不会被喂，所以这里不能放宽成「所有条目」。
+    const tapSink = target !== undefined && input.tap != null ? input.tap.begin(name, meta.uncompressedSize) : null;
+    if (target?.externalPath !== undefined) {
+      const dest = target.externalPath;
+      const written = await readOrRecord(name, () => archive.readEntryToFile(
+        name, dest, STREAM_CHUNK_BYTES, tapSink === null ? undefined : (chunk) => { tapSink.push(chunk); },
+      ));
+      if (written !== undefined) {
+        externalEntries.set(target.rel, { path: dest, size: written.size });
+        externalSectionIds.add(target.section);
+        resident.add(Math.min(written.size, EXTERNAL_ENTRY_THRESHOLD));
+        pushFile(target.section, {
+          relativePath: target.rel, data: new Uint8Array(0), contentHash: written.sha256,
+        });
+        if (verifying) digests.set(name, written.sha256);
+      }
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[src/sync/push-precheck.ts:46-74](https://github.com/xiajiajun516/dsh-config-manager/blob/d82407de89e70cff75f1ccc76605ac1c902eddd0/src/sync/push-precheck.ts#L46-L74)
+**依据 3 · 源码核查**：[src/core/analyzer-integrity.ts:391-409](https://github.com/xiajiajun516/dsh-config-manager/blob/cf199c1cab729e6df6f05e88e499804a3eda2370/src/core/analyzer-integrity.ts#L391-L409)
 
-列表失败告警后继续，明确推进且无法收养时拒绝。
+仍存在内存数据路径。
 
 <details>
-<summary>查看原文（29行）</summary>
+<summary>查看原文（19行）</summary>
+
+```text
+    } else if (plan.buffered.has(name)) {
+      // 小条目走同步 inflate（快 6 倍，见 `SYNC_INFLATE_MAX` 的实测），大条目走流式拼接；
+      // 两条路径产出的 bytes 与 `sha256Hex(bytes)` 完全一致（`analyzer-integrity.test.ts` 有对照）。
+      const sync = meta.uncompressedSize <= syncInflateMax;
+      const bytes = await readOrRecord(name, () => (sync
+        ? Promise.resolve(archive.readEntry(name))
+        : collectEntry(archive, name, meta.uncompressedSize)));
+      if (bytes !== undefined) {
+        const sha = sha256Hex(bytes);
+        if (verifying) digests.set(name, sha);
+        if (plan.jsonTargets.has(name)) captured.set(name, bytes);
+        if (target !== undefined) {
+          resident.add(bytes.length);
+          pushFile(target.section, { relativePath: target.rel, data: bytes, contentHash: sha });
+          tapSink?.push(bytes);
+        }
+      }
+      if (sync) syncBytes += meta.uncompressedSize;
+    } else if (verifying) {
+```
+
+</details>
+
+#### 缺口
+
+- 缺临时盘故障、加密来源与大包极限的运行证据
+  **影响**：无法判断失败后的残留数据和基准时长
+  **进一步探讨**：以非敏感样本对照正确与错误输入、临时盘满、取消和清理失败
+
+<a id="research-q03"></a>
+
+<a id="detail-section-13"></a>
+
+### Q03 · 部分落地、远端阻塞和附件条件会如何影响同步结果？
+
+**研究主题**：功能与机制、缺陷与关键质疑
+
+#### 完整回答
+
+合并先建目标快照，再写明将执行哪些分区，失败会保留可用于下轮判断的盘面信息。选择整体回滚时，执行失败后回滚并报告 rollbackFull，只有被证明完整才清除本轮写入标记；关闭时按实际执行结果结算哪些分区已落地，部分落地及回读不全不前移完整基线。由于干净分区与扣下分区可不同，下一步要分别验收。
+
+推送先判断本机状态能否读取，再尝试取得远端索引。列表失败仍可能仅附警告并继续到下一守卫，历史盲推风险未由新增保留逻辑全面消除。对被扣下或导出失败的分区，若可获得最新远端副本，流程尝试用其填回待上传负载，保留逻辑也可能拒绝上传。强制路径的决策另行指出；销毁或覆盖任何不清楚的最新副本都应留到确定范围后。同步把显式会话范围派生到伴随附件，用实际 adapter 实现，附件与远端传输是否存在要分别查。独立密钥导出仅在加密且有密码时可选，这不令所有其它分区的值都自动剥离。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[src/sync/sync-engine.ts:2002-2028](https://github.com/xiajiajun516/dsh-config-manager/blob/cf199c1cab729e6df6f05e88e499804a3eda2370/src/sync/sync-engine.ts#L2002-L2028)
+
+前置快照及标记、失败与回滚完整度。
+
+<details>
+<summary>查看原文（27行）</summary>
+
+```text
+      // 2) 兜底：先建快照（拿到 restoreId 给 UI 一键回滚用）
+      const snap = await createMergeApplySnapshot({ ctx: this.ctx, plan, zipPath, storeDir: this.rollbackSnapshotsDir, adapters: this.adapters });
+      if (!snap.ok) {
+        const backupErr = snap.error;
+        return withResidue(emptyApplyReport({ ok: false, warnings: [this.msg('sync.preApplySnapshotFailed', { err: backupErr instanceof Error ? backupErr.message : String(backupErr) })] }));
+      }
+      const { store, snapshot } = snap;
+      // ADV-1：先记后写 —— 本轮要写的分区在动第一个字节前落盘（写盘失败即抛：窗口还在）
+      const applyingAdded = await markApplyingSections({ stateDir: this.stateDir, fsx: this.fsx, msg: this.msg }, appliedIds);
+      // 3) 真正执行：rollbackOnError 取单一缺省 → 任一失败整体回滚；自动同步无密码，恒不注入凭据。
+      const result = await this.importer.executeImportPlan(zipPath, plan, {
+        confirm: true,
+        rollbackOnError,
+        secretInputs: undefined,
+        decryptedCredentials: undefined,
+        // 审计 P0-23：把 journal 绑定面透传给引擎（自动同步路径由 autosync-scheduler 提供），
+        // 使 fn 内部的整体回滚能经 recordRollback 上报 → 终态 ROLLED_BACK 而非 COMMITTED。
+        snapshotBinding: opts.snapshotBinding,
+      });
+      if (!result.ok && rollbackOnError) {
+        this.roundExportCache?.clear();
+        // 兜底回滚：把「是否完整」与失败项一并回传（绝不吞掉，也绝不把部分回滚说成整体回滚）
+        const rb = await rollbackForFailure(this.ctx, snapshot, store, this.adapters);
+        // ADV-1：只有回滚被证明完整才摘**本轮新增**的标记；否则留作残留（宁可多扣，不让未知状态上行）
+        if (rb.full) await clearApplyingSections({ stateDir: this.stateDir, fsx: this.fsx, msg: this.msg }, applyingAdded);
+        // 失败路径不再写 review-queue（§7.4）；整体回滚后什么都不算落地，故不转述 result.ineffective（空数组由工厂给）。
+        return withResidue(emptyApplyReport({ ok: false, restoreId: snapshot.id, rolledBack: true, rollbackFull: rb.full, warnings: [...(result.warnings ?? []), ...rb.warnings] }));
+```
+
+</details>
+
+**依据 2 · 源码核查**：[src/sync/sync-engine.ts:2044-2058](https://github.com/xiajiajun516/dsh-config-manager/blob/cf199c1cab729e6df6f05e88e499804a3eda2370/src/sync/sync-engine.ts#L2044-L2058)
+
+按实际本地导出及部分结算决定基线。
+
+<details>
+<summary>查看原文（15行）</summary>
+
+```text
+      // 5) 全成功 → recordBaseline（更新祖先基线）。**基线必须以「实际落地的本地导出」为准（F-2，
+      //    2026-10）**：写回时 adapter 会自增本机侧字段（如 settings.namespaces[*].revision），用 merged
+      //    记录会带成远端值 → 下一轮 merge 判「本地与远端都改了」→ both-modified 冲突且每轮复现。
+      // I 项：已写盘分区必须从本轮导出缓存失效，使后续基线重导出与推送读到最新状态；未写入分区继续复用。
+      this.roundExportCache?.invalidate(pluginStep.removals.length > 0 ? [...appliedIds, 'plugins'] : appliedIds);
+      // issue #155 / ADV-1 + 需求 2：先记未落地**再**摘标记，最后只重导出干净落地的分区；判定/结算/报告字段全在 partial-apply.ts
+      const settled = await settleApplyOutcome({ deps: { stateDir: this.stateDir, fsx: this.fsx, msg: this.msg }, applied: appliedIds, plan, result, ineffective: projection.ineffective, partialEnabled: !rollbackOnError, exportApplied: (ids) => this.exportAppliedSections(ids) });
+      if (settled.landed === null || settled.partial) {
+        // 重新导出失败 = 证明不了「基线 == 本机现状」，或本轮部分落地/不可证 → **不推进基线**，绝不写半个基线
+        return withResidue({
+          ok: !settled.partial,
+          applied: settled.applied,
+          restoreId: snapshot.id,
+          rolledBack: false,
+          review: heldReview,
+```
+
+</details>
+
+**依据 3 · 源码核查**：[src/sync/sync-engine.ts:884-911](https://github.com/xiajiajun516/dsh-config-manager/blob/cf199c1cab729e6df6f05e88e499804a3eda2370/src/sync/sync-engine.ts#L884-L911)
+
+本机和远端读取失败不一样，密钥需要显式加密。
+
+<details>
+<summary>查看原文（28行）</summary>
+
+```text
+    const includeSecrets = opts.includeSecrets ?? false;
+    const encrypt = opts.encrypt ?? false;
+    // 安全不变量：导出密钥必须加密；加密必须给密码（密码绝不落盘）
+    if (includeSecrets && !encrypt) {
+      throw new Error(this.msg('sync.includeSecretsRequiresEncryption'));
+    }
+    if (encrypt && (opts.password === undefined || opts.password === '')) {
+      throw new Error(this.msg('sync.encryptRequiresPassword'));
+    }
+    const loadState = memoAsync(() => loadSyncState(this.stateDir, this.fsx, this.msg));
+    const { targets, held, heldConflicted, heldUnlanded, stateReadFailed } = await this.pushTargets(opts, warnings, loadState, false);
+    if (stateReadFailed) return pushStateReadFailure(this.msg); // ADV-5：结构化失败，零远端写入（与 previewPush 同码同文案）
+    // SYN-02：本轮只列一次远端 index（推进检测 + 继承会话删除墓碑共用；墓碑累积在最新快照里）
+    const remoteIndex = await listRemoteSnapshotIndex(this.transport);
+    const remoteTombstones = remoteIndex.reason === undefined ? remoteTombstonesOf(remoteIndex.metas) : [];
+    const latestMeta = remoteIndex.reason === undefined ? remoteIndex.metas[remoteIndex.metas.length - 1] : undefined;
+    const stateBefore = await loadState();
+    let carryOverFromRemoteId: string | null = null;
+    let precheckConflicted = false;
+    // 远端推进检测（判据与 0.4.1 自愈收养在 push-precheck.ts）：冲突时不抛错/不 upload/不记基线/不改 state；
+    // G 项：显式 skipSections + 待裁决扣下分区 + 该快照已进 pendingMerge.remoteSnapshotId ⇒ 允许局部推送。
+    if (opts.force !== true) {
+      const pre = await resolvePushBase({
+        stateDir: this.stateDir, fsx: this.fsx, localSnapshotsDir: this.localSnapshotsDir,
+        index: remoteIndex, transport: { type: this.transport.type, ref: this.transportRef },
+        msg: this.msg, warnings,
+      });
+      if (pre.ok) adopted = pre.adopted;
+```
+
+</details>
+
+**依据 4 · 源码核查**：[src/sync/push-precheck.ts:46-56](https://github.com/xiajiajun516/dsh-config-manager/blob/cf199c1cab729e6df6f05e88e499804a3eda2370/src/sync/push-precheck.ts#L46-L56)
+
+远端索引缺失的告警分支。
+
+<details>
+<summary>查看原文（11行）</summary>
 
 ```text
 export async function resolvePushBase(opts: PushBaseOptions): Promise<PushBaseOutcome> {
@@ -590,245 +609,177 @@ export async function resolvePushBase(opts: PushBaseOptions): Promise<PushBaseOu
   const metas = opts.index.metas;
   if (metas.length === 0) return { ok: true, base };
   const latest = metas[metas.length - 1]!.id; // list 按 createdAt 升序 → 最新在末
-  if (latest === base) return { ok: true, base };
-  const adopted = await adoptOwnRemoteHead({
-    stateDir: opts.stateDir,
-    fsx: opts.fsx,
-    localSnapshotsDir: opts.localSnapshotsDir,
-    metas,
-    remoteId: latest,
-    base,
-    transport: opts.transport,
-    hostname: opts.hostname ?? os.hostname(),
-    msg: opts.msg,
-    warnings: opts.warnings,
-  });
-  if (adopted === null) {
-    // 无法安全断言「远端没变」时的保守拒绝：不 upload、不记基线、不改 sync-state。
-    return { ok: false, message: opts.msg('sync.pushRemoteAdvanced', { remote: latest, base }) };
-  }
-  return { ok: true, base: adopted, adopted };
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[src/sync/sync-engine.ts:843-887](https://github.com/xiajiajun516/dsh-config-manager/blob/d82407de89e70cff75f1ccc76605ac1c902eddd0/src/sync/sync-engine.ts#L843-L887)
+**依据 5 · 源码核查**：[src/sync/sync-engine.ts:980-1000](https://github.com/xiajiajun516/dsh-config-manager/blob/cf199c1cab729e6df6f05e88e499804a3eda2370/src/sync/sync-engine.ts#L980-L1000)
 
-加密条件、预检返回及分区净化。
+沿用远端副本、冲突阻断与整体加密。
 
 <details>
-<summary>查看原文（45行）</summary>
+<summary>查看原文（21行）</summary>
 
 ```text
-    /** 0.4.1：本次推送前收养的「本机自己推的」远端快照（非空 ⇒ 上次推送被打断过，已在报告里如实回传） */
-    let adopted: string | undefined;
-    const includeSecrets = opts.includeSecrets ?? false;
-    const encrypt = opts.encrypt ?? false;
-    // 安全不变量：导出密钥必须加密；加密必须给密码（密码绝不落盘）
-    if (includeSecrets && !encrypt) {
-      throw new Error(this.msg('sync.includeSecretsRequiresEncryption'));
+    // ADV-15/ADV-16（计划 §11）：held ∪ failed 且远端带着明文副本 ⇒ 沿用远端副本（isolated 之后、加密与 upload 之前；至多 1 次 download，上一轮 merge 的同一份直接复用）。基线不动、不进 pushedSections。
+    const preserve = await preserveRemoteSections({
+      snapshotSections: snapshotPlainSections, candidates: [...heldUnlanded, ...failed], blocked: [...held, ...failed], guarded: [...unlandedGuard.soft, ...(exportGuard?.soft ?? [])], latestMeta,
+      cached: this.lastMergedRemoteSnapshot, narrowed: opts.sections !== undefined, download: (id) => this.transport.download(id), msg: this.msg,
+    });
+    if (preserve.message !== undefined) return { ok: false, snapshotId: '', sections: [], warnings, conflict: true, message: preserve.message };
+    snapshotPlainSections = preserve.sections; warnings.push(...preserve.warnings);
+    // ADV-18/ADV-20（复验纵深项）：载荷里的 sessions 不是本机导出 ⇒ 台账扣下（见下方 ledger）；force 覆盖清单不可见的远端时明说风险
+    const structural = pushStructuralFacts({ snapshotSections: snapshotPlainSections, localSections: pushedLocalSections, force: opts.force === true, latestMeta, msg: this.msg });
+    warnings.push(...structural.warnings);
+
+    // 加密：整个明文 sections 载荷加密为密文（manifest 只存非秘密参数）
+    let sections: SyncSnapshot['sections'] = snapshotPlainSections;
+    const encrypted = encrypt;
+    if (encrypt) {
+      sections = await encryptSectionsPayload(snapshotPlainSections, opts.password!);
     }
-    if (encrypt && (opts.password === undefined || opts.password === '')) {
-      throw new Error(this.msg('sync.encryptRequiresPassword'));
-    }
-    // SYN-02：本轮只列一次远端 index（推进检测 + 继承会话删除墓碑共用；墓碑累积在最新快照里）
-    const remoteIndex = await listRemoteSnapshotIndex(this.transport);
-    const remoteTombstones = remoteIndex.reason === undefined ? remoteTombstonesOf(remoteIndex.metas) : [];
-    // 远端推进检测（判据与 0.4.1 自愈收养全在 push-precheck.ts）；冲突时**不抛错**、
-    // 不 upload、不记基线、不改 sync-state，只把文案回给调用方走 force 出口。
-    if (opts.force !== true) {
-      const pre = await resolvePushBase({
-        stateDir: this.stateDir, fsx: this.fsx, localSnapshotsDir: this.localSnapshotsDir,
-        index: remoteIndex, transport: { type: this.transport.type, ref: this.transportRef },
-        msg: this.msg, warnings,
-      });
-      if (!pre.ok) return { ok: false, snapshotId: '', sections: [], warnings, conflict: true, message: pre.message };
-      adopted = pre.adopted;
-    }
-    const plainSections: Partial<Record<SectionId, SectionData>> = {};
-    const targets = this.pushTargets(opts.sections, warnings);
-    for (const adapter of targets) {
-      let section: ExportSection;
-      try {
-        section = await adapter.export(this.ctx, {
-          includeSecrets,
-          // 可选分区（sessions）：显式勾选清单 > 「最新 N 个」上限（其余分区零变化）
-          ...this.sessionExportOptions(adapter.id, opts.sessions),
-        });
-      } catch (err) {
-        warnings.push(this.msg('sync.sectionFailed', { adapter: adapter.id, reason: err instanceof Error ? err.message : String(err) }));
-        continue;
-      }
-      warnings.push(...section.warnings);
-      // includeSecrets=true：凭据值保留（随后整体加密）；否则过 SecretScanner 剥离（默认安全）
-      const data = isFileSection(adapter.id) || includeSecrets
-        ? section.data
-        : this.scanner.scanAndRedact(section.data).sanitized;
-      plainSections[adapter.id] = data as SectionData;
+    // issue #38：勾选导出密钥 ⇒ .credentials.yaml 加密为独立载荷上行（includeSecrets ⇒ encrypt，恒密文；读不到只告警）
+    const credentials = includeSecrets
+      ? await this.buildCredentialsPayload(opts.password!, warnings)
+      : undefined;
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[src/sync/sync-engine.ts:948-969](https://github.com/xiajiajun516/dsh-config-manager/blob/d82407de89e70cff75f1ccc76605ac1c902eddd0/src/sync/sync-engine.ts#L948-L969)
+**依据 6 · 源码核查**：[src/sync/sync-engine.ts:739-753](https://github.com/xiajiajun516/dsh-config-manager/blob/cf199c1cab729e6df6f05e88e499804a3eda2370/src/sync/sync-engine.ts#L739-L753)
 
-实际上传与后续本地基线。
+伴随分区派生受实际提供 adapter 限制。
 
 <details>
-<summary>查看原文（22行）</summary>
+<summary>查看原文（15行）</summary>
 
 ```text
-    // ① 本地散文件快照副本（审计；复用 t2 layout，不写 ZIP）。
-    //    加密快照不写本地散文件副本（磁盘不落任何密文/明文载荷；远端已存密文）。
-    if (this.localSnapshotsDir !== undefined && !encrypted) {
-      await writeSnapshotToDir(snapshot, joinFs(this.localSnapshotsDir, id), this.fsx);
+  private candidateAdapters(): ConfigAdapter[] {
+    // 键盘入口：D1 —— 「会进载荷的分区」必须经 `withCompanions` 派生（sessions ⇒ attachments），
+    // 否则 hasLocalChanges / pullSectionIds / pull / preview / merge 会各自漏掉伴随分区（六处接入之一）。
+    const base = [...this.portableAdapters(), ...this.optInAdapters()];
+    if (base.length === 0) return base;
+    const byId = new Map(this.adapters.map((a) => [a.id, a] as const));
+    const out: ConfigAdapter[] = [];
+    const seen = new Set<SectionId>();
+    for (const id of withCompanions(base.map((a) => a.id))) {
+      const adapter = byId.get(id);
+      if (adapter === undefined || seen.has(id)) continue;
+      seen.add(id);
+      out.push(adapter);
     }
-    // ② 上传远端（传输通道负责散文件落盘 + 提交推送）
-    await this.transport.upload(snapshot);
-    // ②·1 裁剪远端快照：保留最新 MAX_REMOTE_SNAPSHOTS 个（含刚 push 的）。
-    //      删除失败只告警（进 warnings），不上抛 —— 不阻断 push 主流程。
-    //      放在 upload 之后（保证新快照已推送成功）与 recordBaseline 之前（先管好远端再记基线）。
-    await this.pruneRemoteSnapshots(id, warnings);
-    // ③ 记录祖先基线：写 sync-state（lastSnapshotId + 每分区 hash/updatedAt + lastSyncAt + transport）+ 裁剪。
-    //    基线 hash 用明文（hasLocalChanges 与本地明文可比）；加密快照不写明文祖先副本（密钥不落盘）。
-    await this.recordBaseline(id, plainSections, nowIso, {
-      // issue #107：加密快照也落**密文**祖先副本（密码只在本进程内存里用；磁盘上只有密文）。
-      // 不落任何副本的旧行为会让每轮合并都缺共同祖先 → 三方退化成两方、整分区冲突，
-      // 用户被迫反复人工裁决。明文通道不受影响（缺省走 writeAncestor 的明文散文件布局）。
-      ...(encrypted ? { ancestorPassword: opts.password! } : {}),
-      // 只有本轮真的跟踪了 sessions 才覆盖这两个字段（见 computeSessionBookkeeping）
-      ...(bookkeeping.tracked
-        ? { sessionUnits: bookkeeping.sessionUnits, deletedSessions: bookkeeping.tombstones }
-        : {}),
+    return out;
 ```
 
 </details>
 
 #### 缺口
 
-- 实际归档命中率、各传输冲突行为及并发未测
-  **影响**：无法判断外发范围或保证同步不冲突
-  **进一步探讨**：用假秘密和失败传输检查归档、上传次数及祖先账
+- 未用双机并发、缺附件及失败分区做真实回读
+  **影响**：不能承诺各传输后端和启停方式行为一致
+  **进一步探讨**：模拟其中一分区写入失败和远端索引读取失败，观察上传实际成员及本地基线
 
 <a id="research-q04"></a>
 
 <a id="detail-section-14"></a>
 
-### Q04 · 如何以独立迁移核对完整性和单位成本？
+### Q04 · 什么验收顺序适合换机，哪些回执值得进一步改进？
 
-**研究主题**：效果与总成本、采用判断、新假设与验证
+**研究主题**：采用判断、新假设与验证
 
 #### 完整回答
 
-先用无真实账号的档案，只导一个明确配置分区及少量假会话。将手工复制和插件迁移各走一遍，以分区数据、会话条数和恢复后内容相符为验收；错密钥、同 ID、路径变化和无效备份各留一例。首用需要选来源和备份，持续需审查文件内容和兼容，恢复要比对快照及错误码，现金与人时分别记。可尝试让每个分区显示实际剥值、仅告警和未查范围，并把这些状态联到导入回执。若与现有提示相比不减少误带凭据和漏项，则保留当前方式。
+先选合成的本地环境副本，在两端跑只读对账，逐条区分结构未变和摘要确实一致。导出少量普通配置、特定会话和附件，仍须查看包内正文与关键值，导入后对照有效配置和会话/附件可访问性。回滚以前要保留独立原件，重点验证目标快照与恢复后的实际盘面。确认本地通过后才考虑远端；发现未落地状态没有可信解释、实际附件无法打开，或索引不明时仍触发上传，应停止同步改为离线保留并逐文件恢复。
+
+可以在预览和结果中并列每分区的“按规则阻止文件”“内容尚未检查”“目标已按摘要核对”和“继承远端副本”证据。现有比较与推送分支各记录一部分，下一步可对同一失败场景比较带或不带联合回执时用户是否能发现误迁和错误上传。若没有明显降低误判或审阅成本高于手工核证，放弃这项设计。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/foreign/read-trae.ts:426-455](https://github.com/xiajiajun516/dsh-config-manager/blob/d82407de89e70cff75f1ccc76605ac1c902eddd0/src/foreign/read-trae.ts#L426-L455)
+**依据 1 · 源码核查**：[src/cli/audit-compare.ts:139-169](https://github.com/xiajiajun516/dsh-config-manager/blob/cf199c1cab729e6df6f05e88e499804a3eda2370/src/cli/audit-compare.ts#L139-L169)
 
-源、故障和 ID 对照入口。
+当前比较会出现结构未变与内容未知。
 
 <details>
-<summary>查看原文（30行）</summary>
+<summary>查看原文（31行）</summary>
 
 ```text
-  // ① 加密库通道（2.3.x）：先读 —— 迁移后的库才是权威，同 id 冲突以它为准
-  const encryptedDbs: string[] = [];
-  for (const userDir of traeUserDataDirs(opts)) {
-    const dbPath = traeDbPathFor(userDir, platform);
-    if (await isFile(dbPath)) encryptedDbs.push(dbPath);
-  }
-  let encryptedSessions = 0;
-  for (const dbPath of encryptedDbs) {
-    const outcome = await readTraeEncryptedDatabase(dbPath, {
-      env: opts.env,
-      platform,
-      ...(opts.maxEncryptedDbBytes !== undefined ? { maxBytes: opts.maxEncryptedDbBytes } : {}),
-      maxSessions: maxFiles,
-    });
-    // 密钥错/超限/截断/表结构不符 ⇒ 稳定码（绝不静默 0 会话）；旧库有货时继续走旧库
-    if (outcome.problem !== undefined) {
-      extraSkips.push(traeDbSkipOf(outcome.problem));
+    if (leftEntry.coverage !== rightEntry.coverage) reasons.add('coverage');
+
+    // 内容档：只在「这一行是文件」时才有意义（目录 / 结构行 / 跳过行没有尺寸可比）。
+    // 判据是「有尺寸或有摘要」而不是 bucket —— 未归属分区的真实文件同样要能判内容。
+    const leftSize = leftEntry.sizeBytes;
+    const rightSize = rightEntry.sizeBytes;
+    const isFile = leftSize !== undefined || rightSize !== undefined || leftHash !== undefined || rightHash !== undefined;
+    if (leftHash !== undefined && rightHash !== undefined) {
+      if (leftHash !== rightHash) reasons.add('content');
+    } else if (isFile) {
+      if (leftSize !== undefined && rightSize !== undefined) {
+        // 尺寸不同 = 字节不同（可证）；尺寸相同又没有摘要 = 判不了，进「未知」而不是冒充 changed。
+        if (leftSize !== rightSize) reasons.add('size');
+        else {
+          unknowns.push({
+            relPath,
+            code: 'no-hash',
+            note: '同尺寸但两侧都没有内容摘要（--deep 未开启或未导出侧车），无法判内容',
+          });
+        }
+      } else if (leftSize !== undefined || rightSize !== undefined) {
+        unknowns.push({ relPath, code: 'no-size', note: '至少一侧缺尺寸（结构行或读不出），无法比内容' });
+      }
+    }
+
+    if (reasons.size === 0) {
+      unchanged.push(relPath);
       continue;
     }
-    if (outcome.dropped !== undefined && outcome.dropped > 0) {
-      findings.push({ code: 'source-unreadable', origin: 'trae', detail: 'encrypted-row-json-error', count: outcome.dropped });
-    }
-    if (outcome.skipped !== undefined && outcome.skipped > 0) {
-      findings.push({ code: 'source-unreadable', origin: 'trae', detail: 'encrypted-session-without-id', count: outcome.skipped });
-    }
-    if (outcome.truncated === true) truncated = true;
-    for (const session of outcome.sessions) {
-      if (files.length >= maxFiles) { truncated = true; break; }
-      const id = isSafeIrId(session.id) ? session.id : safeFragment('trae-db-' + session.id);
-      if (seen.has(id)) continue;
+    const ordered = REASON_ORDER.filter((reason) => reasons.has(reason));
+    changed.push({ relPath, reasons: ordered, left: leftRow, right: rightRow });
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[src/core/analyzer.ts:896-909](https://github.com/xiajiajun516/dsh-config-manager/blob/d82407de89e70cff75f1ccc76605ac1c902eddd0/src/core/analyzer.ts#L896-L909)
+**依据 2 · 源码核查**：[src/adapters/plugin-data.ts:580-588](https://github.com/xiajiajun516/dsh-config-manager/blob/cf199c1cab729e6df6f05e88e499804a3eda2370/src/adapters/plugin-data.ts#L580-L588)
 
-备份与恢复验收依据。
-
-<details>
-<summary>查看原文（14行）</summary>
+敏感判据使用名称或路径形态。
 
 ```text
-    // 11. 快照（强制：导入前必须先备份将被修改的目标）。
-    //     Phase 4：宿主注入 snapshotBinding 时，把 op-bound 元数据写入快照，并立即绑定 journal
-    //     （SNAPSHOT_CREATED），保证「快照 durable+verified 且 journal 已知」先于首个 mutation。
-    const snapshot = await createSnapshot({
-      ctx: this.ctx,
-      plan,
-      sourceZip: zipPath,
-      store: this.snapshotStore,
-      adapters: this.adapters,
-      operationId: opts.snapshotBinding?.operationId,
-      operationType: opts.snapshotBinding?.operationType,
-      environmentFingerprint: opts.snapshotBinding?.environmentFingerprint,
-      ownerInstanceId: opts.snapshotBinding?.ownerInstanceId,
+  /**
+   * 敏感文件判据：路径形态（`.credentials.yaml` / `~/.ssh/...`）**或**文件名形态（`id_rsa`、
+   * `secrets.json`、`*.pem`）。两道都必须有 —— 声明 `.dsh` 时靠前者，声明 `.ssh` / 某个包目录时
+   * 靠后者（`<pkg>/id_rsa` 路径形态并不敏感）。
+   */
+  private isSensitiveRef(rel: string): boolean {
+    if (isSensitiveHomeRel(rel) || isSensitiveFileName(rel)) return true;
+    const base = rel.slice(rel.lastIndexOf('/') + 1).toLowerCase();
+    return EXTRA_SENSITIVE_BASENAMES.includes(base);
+```
+
+**依据 3 · 源码核查**：[src/sync/sync-engine.ts:980-989](https://github.com/xiajiajun516/dsh-config-manager/blob/cf199c1cab729e6df6f05e88e499804a3eda2370/src/sync/sync-engine.ts#L980-L989)
+
+上传负载可能包含继承的远端旧副本。
+
+<details>
+<summary>查看原文（10行）</summary>
+
+```text
+    // ADV-15/ADV-16（计划 §11）：held ∪ failed 且远端带着明文副本 ⇒ 沿用远端副本（isolated 之后、加密与 upload 之前；至多 1 次 download，上一轮 merge 的同一份直接复用）。基线不动、不进 pushedSections。
+    const preserve = await preserveRemoteSections({
+      snapshotSections: snapshotPlainSections, candidates: [...heldUnlanded, ...failed], blocked: [...held, ...failed], guarded: [...unlandedGuard.soft, ...(exportGuard?.soft ?? [])], latestMeta,
+      cached: this.lastMergedRemoteSnapshot, narrowed: opts.sections !== undefined, download: (id) => this.transport.download(id), msg: this.msg,
     });
-```
-
-</details>
-
-**依据 3 · 源码核查**：[src/core/exporter.ts:346-367](https://github.com/xiajiajun516/dsh-config-manager/blob/d82407de89e70cff75f1ccc76605ac1c902eddd0/src/core/exporter.ts#L346-L367)
-
-对比现有文件告警。
-
-<details>
-<summary>查看原文（22行）</summary>
-
-```text
-      // 3. Secret 过滤：结构化数据逐一过 scanner（剥离值）；
-      //    文件类分区（skills/agentPresets/agentInstructions/pluginFiles/sessions/self）是用户的真实文件，
-      //    只做**文本级扫描 + 告警**，绝不改写/剥离内容（见 scanFileSectionText）。
-      let sanitized = section.data;
-      if (!isFileSection(adapter.id)) {
-        const scanned = this.scanner.scanAndRedact(section.data);
-        redactedHits.push(...scanned.hits);
-        sanitized = scanned.sanitized;
-      } else {
-        const fileHits = scanFileSectionText(this.scanner, section.data);
-        if (fileHits.length > 0) {
-          // redactedHits 是**报告统计**通道（非告警通道）：仍计入全量命中（含同一文件的多行/多形态命中）。
-          redactedHits.push(...fileHits);
-          // 告警按**文件**去重（G-09/H1）：同一路径只告警一次。
-          // 修复前按 hit 计数，同一行同时命中「字段名」与「值形状」会产出两条同路径告警，
-          // 使少数文件就吃满上限，导致含真实明文凭据的其它文件被静默淹没（实测 redactedHits=8 而 5 条告警全属一个文件）。
-          const hitPaths: string[] = [];
-          const seenPaths = new Set<string>();
-          for (const hit of fileHits) {
-            if (seenPaths.has(hit.path)) continue;
-            seenPaths.add(hit.path);
-            hitPaths.push(hit.path);
+    if (preserve.message !== undefined) return { ok: false, snapshotId: '', sections: [], warnings, conflict: true, message: preserve.message };
+    snapshotPlainSections = preserve.sections; warnings.push(...preserve.warnings);
+    // ADV-18/ADV-20（复验纵深项）：载荷里的 sessions 不是本机导出 ⇒ 台账扣下（见下方 ledger）；force 覆盖清单不可见的远端时明说风险
+    const structural = pushStructuralFacts({ snapshotSections: snapshotPlainSections, localSections: pushedLocalSections, force: opts.force === true, latestMeta, msg: this.msg });
+    warnings.push(...structural.warnings);
 ```
 
 </details>
 
 #### 缺口
 
-- 真实迁机时间、恢复率和人工核对净收益未知
-  **影响**：不能据此推荐持续同步
-  **进一步探讨**：比较一次合格迁移的准备、恢复、模型或服务开销和复核耗时
+- 未做联合回执的人因对照
+  **影响**：不能据此声称降低误共享
+  **进一步探讨**：设计混有假密钥与同尺寸异文件的对照，记录操作结果和错误接受率
 
 [返回分类](../../views/categories/PERSONAL-PRODUCTIVITY.md) · [返回首页](../../../README.md)

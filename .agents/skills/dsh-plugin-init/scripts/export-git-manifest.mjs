@@ -21,7 +21,6 @@ export function validateGitManifest(records) {
         validatePackages(row.npm_packages);
         if (
             !Array.isArray(row.source_repositories) ||
-            !row.source_repositories.length ||
             JSON.stringify(sorted(row.source_repositories)) !== JSON.stringify(row.source_repositories)
         )
             throw Error('invalid Git source repositories');

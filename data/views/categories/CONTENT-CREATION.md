@@ -28,6 +28,7 @@
 | [DSH Blender 作业和验收](#plugin-1368569221-root) | 在 DSH 会话调用 Blender 观察、长作业与验收。 | 反复处理 Blender 场景的 DSH 用户可以先用副本验证短作业。 |
 | [DSH ComfyUI](#plugin-1340918386-root) | 从 DSH 调用本地或远程 ComfyUI，管理工作流参数和生成媒体。 | [Q04](../../plugins/fandc520--dsh-comfyui/INSIGHT.md#research-q04) 先同步试一次并检查真实队列。 |
 | [DSH Diagram](#plugin-1334828681-root) | 在会话内从 Agent 生成结构图、交给人编辑，再读回当前画布。 | [Q03](../../plugins/hanzhangzzz--dsh-diagram/INSIGHT.md#research-q03) 比较导出图在目标编辑器中的复用，然后以原有编辑器继续 |
+| [DSH Galgame 生成器](#plugin-1337152948-root) | 从工作区剧本和立绘、背景、音乐等素材生成可预览和导出的分支视觉小说。 | 确认独立文件真实可打开，再按原创短稿回放每个结局、读档与素材。 |
 | [DSH Image Gen](#plugin-1336998801-root) | 在 DeepSeek Harness 中生成、编辑和保存图像，支持多渠道、批量配图和 Web 工作台。 | [Q04](../../plugins/shanliuling--dsh-image-gen/INSIGHT.md#research-q04) 先做两张脱敏配图，检查真实像素和文件。 |
 | [DSH ImageGen](#plugin-1335287012-root) | 在 DSH 使用多渠道生成和编辑图片，管理画布、历史与画廊。 | [Q04](../../plugins/dickpy--dsh-imagegen/INSIGHT.md#research-q04) 先只配一条测试渠道并保持同步关闭。 |
 | [DSH Infinite Canvas](#plugin-1412882758-root) | 组织短剧的剧本、分镜与生成节点，支持独立预算和供应商定义检查。 | [Q03](../../plugins/ninkch--dsh-infinite_canvas/INSIGHT.md#research-q03) 只观察无实际计费素材。 |
@@ -39,6 +40,7 @@
 | [DSH Portable Tavern](#plugin-1333560682-root) | 同一 Web 入口组合角色卡、世界书和模型聊天。 | 遇模型接入、内容外发或角色卡往返不符合预期，就回原编辑器。 |
 | [DSH Qwen Studio](#plugin-1422133477-root) | 把本地 MLX 或自托管图像服务接入 DSH 对话，记录生成任务并按 ID 取回状态与附件。 | [Q01](../../plugins/kingcharleslzy-ai--dsh-qwen-studio/INSIGHT.md#research-q01) 已有推理设备并能隔离图库的创作者，可先提交一张无敏感输入的配图再按 ID 取回。 |
 | [DSH Raw HTML](#plugin-1341430062-root) | 以宿主前端补丁呈现 HTML 卡片并注入视觉设计规范 | [Q04](../../plugins/plolpl789--dsh-raw-html/INSIGHT.md#research-q04) 静态卡起步，在测试 bundle 验证关闭和恢复。 |
+| [DSH Remotion](#plugin-1334554520-root) | 在 DeepSeek Harness 中使用 Remotion 技能和视频工作台，管理模板工程、分镜和素材，预览并导出 MP4。 | [Q04](../../plugins/stardustlc666--dsh-remotion/INSIGHT.md#research-q04) 用公开素材试做短样，保留生成 MP4 前同修订的工程包，再比较播放结果。 |
 | [DSH Roleplay](#plugin-1334829805-root) | 为 DSH 提供角色创作、角色会话与图像入口。 | 需要重复维护原创角色的创作者可以观察两类预设。 |
 | [DSH Short Video Studio](#plugin-1345883186-root) | 在 DSH 会话中连接 ComfyUI，生成、整理和后处理短视频素材。 | 先在一次性工作区做一镜，核查文件、规格及后端状态。 |
 | [DSH Tavern](#plugin-1334088310-root) | 为 DeepSeek Harness 提供 SillyTavern 资源、角色周目与对话前端。 | [Q05](../../plugins/player-minepig--dsh-tavern/INSIGHT.md#research-q05) 用可信的无敏感卡在隔离工作区核对成功首轮和权限，遇到悬空周目、未预期调用或重试失配就回原生视图。 |
@@ -50,9 +52,10 @@
 | [dsh-blend-preview](#plugin-1427791087-root) | 在DSH侧栏预览Blender文件，展示静态三维几何和场景信息。 | 此旧包建议观察；已有环境仅在隔离范围用已知尺寸静态场景对照验证，先确认改名后的入口，纹理动画交由Blender验收。 |
 | [dsh-blender](#plugin-1334049596-root) | 在 DSH 中调用本地 Blender 建模、检查场景、渲染、导出模型并回读验证。 | 建议先观察。 |
 | [dsh-brewreel](#plugin-1388372309-integrations-deepseek-harness) | 让 DSH 模型生成分镜 JSON，通过模板渲染竖版宣传片并检查交付。 | [Q03](../../plugins/finderchangchang--brewreel--integrations-deepseek-harness/INSIGHT.md#research-q03) 先核对兼容性并用无敏感样本验证。 |
+| [dsh-cosplay](#plugin-1338622432-root) | 在 DeepSeek Harness 中设置和切换角色人格，维护可导入与导出 JSON 的角色卡库。 | 在独立 profile 用自建卡试一次启用、切换与关闭；先导出有价值的卡片。 |
 | [dsh-douyin-publish](#plugin-1422396858-root) | 把本地视频交给抖音或B站投稿页并填字段，默认草稿停手，可选配乐和显式发布分支。 | 先观察，仅受控草稿核有效配置/账号与字段，补授权和受理收据后再评估采用。 |
 | [dsh-game-material-master](#plugin-1377645668-root) | 在 DSH 中生成和加工游戏素材，提供地图编辑、检查与导出工作台。 | [Q03](../../plugins/universe-st--dsh-game-material-master/INSIGHT.md#research-q03) 先验证本地地图编辑，再单独评估外部生成和素材传输。 |
-| [dsh-hyperframes](#plugin-1334554606-root) | 在 DeepSeek Harness 中编辑 HTML 视频工程，管理素材并预览、导出 MP4。 | [Q03](../../plugins/stardustlc666--dsh-hyperframes/INSIGHT.md#research-q03) 用公开短片试用。 |
+| [dsh-hyperframes](#plugin-1334554606-root) | 在 DeepSeek Harness 中用 HTML 视频模板编辑和预演工程，整理素材并导出 MP4。 | 先用公开短片建立工程，导出时核对来源修订、画面、声音和字幕。 |
 | [dsh-image2-plugin](#plugin-1422216012-root) | 通过 OpenAI 兼容中继生成或编辑图片，并把结果保存到会话。 | 可用公开图片和硬性单次预算试用；不要上传客户素材，先验证失败重试只计一次、文件落在会话目录且能完整删除。 |
 | [dsh-LorebookMD](#plugin-1334395883-root) | 将Tavern角色卡与世界书导入DSH，生成本地设定文档和世界书、创作提示词，并按关键词追加设定条目。 | 先观察。 |
 | [dsh-markdown-live](#plugin-1426477683-root) | 在 DSH 输入框实时着色/成形 Markdown，并让已发送用户文本复用宿主 Markdown 渲染器。 | 经常写 Markdown 且能接受表格/图片限制的 DSH Desktop 用户可在非关键草稿试用；先复制带中英混排、列表、链接和代码围栏的固定样本，校验发送前后字节与撤销。 |
@@ -64,9 +67,8 @@
 | [dsh-pet 素材制作工程](#plugin-1333652151-root) | 将自动绿幕或手工抠像片段对齐并编码为桌宠动画，另提供 Safari 兼容素材派生。 | [Q04](../../plugins/pc2005-cloud--dsh-pet/INSIGHT.md#research-q04) 用隔离样片做第一段，保存旧产物并记录工具和人工成本。 |
 | [dsh-plugin-translation](#plugin-1336663562-root) | 为模型翻译提供切段、术语抽取、规则质检、语体指引与工作区翻译/术语记忆。 | 建议单用户明确cwd、有词表备份的辅助试用；不自动放行高风险翻译，高分语义错、覆盖或路径不明时停写库。 |
 | [dsh-postiz](#plugin-1157659618-plugins-dsh-postiz) | 连接 Postiz MCP，辅助 DSH 创建、排期和发布社媒内容。 | [Q04](../../plugins/gitroomhq--postiz-agent--plugins-dsh-postiz/INSIGHT.md#research-q04) 优先隔离账号和草稿，提交前核对目标、内容、时间及授权。 |
-| [dsh-ppt](#plugin-1335302697-root) | 在 DSH 从大纲或结构化资料生成 HTML、可编辑 PPTX 与工程文件，并维护修订和分享。 | [Q04](../../plugins/stardustlc666--dsh-ppt/INSIGHT.md#research-q04) 先从四页合成稿试用，按 [Q02](../../plugins/stardustlc666--dsh-ppt/INSIGHT.md#research-q02) 验证外部编辑后拒绝覆盖，按 [Q03](../../plugins/stardustlc666--dsh-ppt/INSIGHT.md#research-q03) 比对目标软件字体和版式。 |
+| [dsh-ppt](#plugin-1335302697-root) | 在 DSH 中从大纲与本地文档生成可放映 HTML、可编辑 PPTX 和工程，并支持模板母版、数据图表与修订。 | 合成四页分别比较 HTML、PowerPoint 母版视图和备注，用另存替代覆盖，解包核对摘录后再分享。 |
 | [dsh-redstone-music](#plugin-1401037852-root) | 把 MIDI 与 SoundFont 渲染结果编排成 Minecraft 红石音乐数据包。 | 建议试用，但只限本地世界和测试服。 |
-| [dsh-remotion](#plugin-1334554520-root) | 在 DSH 内使用 Remotion 技能与模板管理视频工程、预览并导出 MP4。 | [Q04](../../plugins/stardustlc666--dsh-remotion/INSIGHT.md#research-q04) 在私人隔离 Host 用公开素材测试极短片头，先核对修订与成品。 |
 | [dsh-share](#plugin-1332051085-root) | 在 DSH Web 选择单轮或多轮问答，导出 PNG、Markdown 或 HTML，并支持分页图片打包。 | 先在独立 Web profile 用合成会话验证 Markdown 和 HTML，再试长图分页。 |
 | [dsh-sticker-pack](#plugin-1418769012-root) | 为DSH回复提供远端图册/概率选图、Web链接与微信文件副本；真正显示/发送及总等待需验。 | 观察，先修/验设置/预算/字段与可信图册Web显示，再决定是否值得试用；任何误图、慢回复、误改或停不住下载先查在途后退回简单方式，见[Q06](../../plugins/5v1a-afk--dsh-sticker-pack/INSIGHT.md#research-q06)。 |
 | [dsh-stl-preview](#plugin-1427978231-root) | 在DSH侧栏查看STL网格，并显示尺寸、面积、体积及边拓扑检查。 | 建议观察旧包入口；已有用户只把小型STL当初筛，先确认新包入口与单位，最终打印验证交给切片器。 |
@@ -362,6 +364,22 @@
 
 [查看完整分析](../../plugins/hanzhangzzz--dsh-diagram/INSIGHT.md) · [返回表格](#category-index)
 
+<a id="plugin-1337152948-root"></a>
+
+## [DSH Galgame 生成器](../../plugins/baisama-cloud--dsh-galgame-generator/INSIGHT.md)
+
+[![GitHub ★ 20](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=20&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/baisama-cloud/dsh-galgame-generator)
+
+> **用途**：适合已有原创短剧本、素材和分支意见，需要交付可打开的低保真试玩的 DSH 用户。
+
+> **亮点**：由同一剧本和素材生成主机预览与独立 HTML，把多个条件线和主要视觉状态折进可试玩原型。[Q01](../../plugins/baisama-cloud--dsh-galgame-generator/INSIGHT.md#research-q01)
+
+> **思考**：宿主构建成功时独立文件仍可能写入失败；作品预览、素材与存档要在目标环境单独核对。[Q02](../../plugins/baisama-cloud--dsh-galgame-generator/INSIGHT.md#research-q02)
+
+> **建议**：在结果中分别核对分支、资源和独立文件，可能减少下载后才发现分支或图像不全。[Q03](../../plugins/baisama-cloud--dsh-galgame-generator/INSIGHT.md#research-q03)
+
+[查看完整分析](../../plugins/baisama-cloud--dsh-galgame-generator/INSIGHT.md) · [返回表格](#category-index)
+
 <a id="plugin-1336998801-root"></a>
 
 ## [DSH Image Gen](../../plugins/shanliuling--dsh-image-gen/INSIGHT.md)
@@ -537,6 +555,22 @@
 > **建议**：[Q05](../../plugins/plolpl789--dsh-raw-html/INSIGHT.md#research-q05) 可减少外部预览切换。
 
 [查看完整分析](../../plugins/plolpl789--dsh-raw-html/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1334554520-root"></a>
+
+## [DSH Remotion](../../plugins/stardustlc666--dsh-remotion/INSIGHT.md)
+
+[![GitHub ★ 46](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=46&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/STARDUSTLC666/dsh-remotion) [![npm 30d 21,551](https://img.shields.io/static/v1?label=npm+30d&message=21%2C551&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-remotion) [![最新发布 2026-11-28](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-28&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-remotion)
+
+> **用途**：制作短片的 DSH 用户可在同一个工作台保存模板工程、核对分镜，再交付视频和可编辑工程。
+
+> **亮点**：[Q01](../../plugins/stardustlc666--dsh-remotion/INSIGHT.md#research-q01) 把分镜与正式 Studio 预览放到同一条制作流程中；[Q02](../../plugins/stardustlc666--dsh-remotion/INSIGHT.md#research-q02) 把 MP4 绑定到保存修订和工程目录。
+
+> **思考**：[Q01](../../plugins/stardustlc666--dsh-remotion/INSIGHT.md#research-q01) 的本地监看无法替代正式渲染验收；[Q04](../../plugins/stardustlc666--dsh-remotion/INSIGHT.md#research-q04) 的源码包随当前修订变化，不能默认与某个历史成品配对。
+
+> **建议**：[Q04](../../plugins/stardustlc666--dsh-remotion/INSIGHT.md#research-q04) 提议把 MP4 与同修订源码、素材及环境信息作为一次成对交付，价值尚待对照。
+
+[查看完整分析](../../plugins/stardustlc666--dsh-remotion/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1334829805-root"></a>
 
@@ -714,6 +748,22 @@
 
 [查看完整分析](../../plugins/finderchangchang--brewreel--integrations-deepseek-harness/INSIGHT.md) · [返回表格](#category-index)
 
+<a id="plugin-1338622432-root"></a>
+
+## [dsh-cosplay](../../plugins/zelinw1--dsh-cosplay/INSIGHT.md)
+
+[![GitHub ★ 21](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=21&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/ZelinW1/dsh-cosplay) [![npm 30d 3,711](https://img.shields.io/static/v1?label=npm+30d&message=3%2C711&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-cosplay) [![最新发布 2026-10-06](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-10-06&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-cosplay)
+
+> **用途**：适合反复以相同人物设定进行对话创作的 DSH 用户。正确结果是角色设定可复用且普通会话仍可分离。[Q01](../../plugins/zelinw1--dsh-cosplay/INSIGHT.md#research-q01)
+
+> **亮点**：角色库、导入和宿主级 persona 组装连在一起，让重复对话不必逐次粘贴同一个提示。[Q01](../../plugins/zelinw1--dsh-cosplay/INSIGHT.md#research-q01) [Q03](../../plugins/zelinw1--dsh-cosplay/INSIGHT.md#research-q03)
+
+> **思考**：被选角色影响同一 profile 的对话，自由文本会进入系统提示。生成行为与跨应用完整兼容均未验证。[Q01](../../plugins/zelinw1--dsh-cosplay/INSIGHT.md#research-q01) [Q03](../../plugins/zelinw1--dsh-cosplay/INSIGHT.md#research-q03)
+
+> **建议**：将同一角色库与各会话独立开关配合，可能减少普通任务受影响，仍需对照验证。[Q05](../../plugins/zelinw1--dsh-cosplay/INSIGHT.md#research-q05)
+
+[查看完整分析](../../plugins/zelinw1--dsh-cosplay/INSIGHT.md) · [返回表格](#category-index)
+
 <a id="plugin-1422396858-root"></a>
 
 ## [dsh-douyin-publish](../../plugins/7gzgn--dsh-douyin-publish/INSIGHT.md)
@@ -750,15 +800,15 @@
 
 ## [dsh-hyperframes](../../plugins/stardustlc666--dsh-hyperframes/INSIGHT.md)
 
-[![GitHub ★ 34](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=34&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/STARDUSTLC666/dsh-hyperframes) [![npm 30d 12,879](https://img.shields.io/static/v1?label=npm+30d&message=12%2C879&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-hyperframes) [![最新发布 2026-11-04](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-04&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-hyperframes)
+[![GitHub ★ 40](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=40&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/STARDUSTLC666/dsh-hyperframes) [![npm 30d 19,451](https://img.shields.io/static/v1?label=npm+30d&message=19%2C451&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-hyperframes) [![最新发布 2026-12-01](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-01&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-hyperframes)
 
-> **用途**：反复制作短标题卡或产品介绍的人，可从模板建立保留修订的可编辑工程。
+> **用途**：适合经常制作标题卡、图文轮播或产品短片的作者，目标是交付能播放且来源修订清楚的 MP4，并保留可编辑工程。[Q01](../../plugins/stardustlc666--dsh-hyperframes/INSIGHT.md#research-q01)
 
-> **亮点**：[Q01](../../plugins/stardustlc666--dsh-hyperframes/INSIGHT.md#research-q01) 的工作台将编辑工程、准备环境、任务回执和 MP4 记录集中在 DSH。
+> **亮点**：工作台在本地项目、技能和渲染器之间保存输入修订、预演进度和 MP4 记录，支持对话与界面共同处理短视频。[Q01](../../plugins/stardustlc666--dsh-hyperframes/INSIGHT.md#research-q01)
 
-> **思考**：[Q02](../../plugins/stardustlc666--dsh-hyperframes/INSIGHT.md#research-q02) 的文件检查只到大小和 ftyp，出品仍需播放与修订复核。进程环境限制无法替代系统沙箱。
+> **思考**：出片只检查大小与 MP4 文件头，工程 ZIP 取当前修订，历史成片可能来自别的修订。[Q03](../../plugins/stardustlc666--dsh-hyperframes/INSIGHT.md#research-q03)
 
-> **建议**：[Q03](../../plugins/stardustlc666--dsh-hyperframes/INSIGHT.md#research-q03) 提出下载前显式展示导出修订并增加可选媒体探测，检验能否减少错交旧成片。
+> **建议**：可在已有过期提醒上对照 ZIP 与成片修订，追加可选媒体诊断，用盲评检验是否减少错交。[Q05](../../plugins/stardustlc666--dsh-hyperframes/INSIGHT.md#research-q05)
 
 [查看完整分析](../../plugins/stardustlc666--dsh-hyperframes/INSIGHT.md) · [返回表格](#category-index)
 
@@ -942,15 +992,15 @@
 
 ## [dsh-ppt](../../plugins/stardustlc666--dsh-ppt/INSIGHT.md)
 
-[![GitHub ★ 36](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=36&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/STARDUSTLC666/dsh-ppt) [![npm 30d 29,827](https://img.shields.io/static/v1?label=npm+30d&message=29%2C827&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-ppt) [![最新发布 2026-11-04](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-04&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-ppt)
+[![GitHub ★ 76](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=76&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/STARDUSTLC666/dsh-ppt) [![npm 30d 50,314](https://img.shields.io/static/v1?label=npm+30d&message=50%2C314&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-ppt) [![最新发布 2026-11-27](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-27&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-ppt)
 
-> **用途**：需要在 DSH 会话中把周报、方案或答辩材料交付为可放映网页与可编辑演示。
+> **用途**：适合在 DSH 内持续维护周报、方案或答辩文稿，并交付网页放映与 Office 编辑两种成品的团队。
 
-> **亮点**：[Q01](../../plugins/stardustlc666--dsh-ppt/INSIGHT.md#research-q01) 以工程快照生成浏览器和 Office 两种交付。[Q02](../../plugins/stardustlc666--dsh-ppt/INSIGHT.md#research-q02) 用修订、哈希和另存限制误覆盖。
+> **亮点**：同一工程生成两套交付物，新版可在模板角色可解析时为 PPTX 保留原生母版部件，同时支持分别检查导入素材和输出。[Q01](../../plugins/stardustlc666--dsh-ppt/INSIGHT.md#research-q01) [Q02](../../plugins/stardustlc666--dsh-ppt/INSIGHT.md#research-q02)
 
-> **思考**：[Q02](../../plugins/stardustlc666--dsh-ppt/INSIGHT.md#research-q02) 外部编辑无法合并回 JSON，逐文件提交的失败恢复也有边界。[Q03](../../plugins/stardustlc666--dsh-ppt/INSIGHT.md#research-q03) 实际版式受渲染器和字体影响。[Q04](../../plugins/stardustlc666--dsh-ppt/INSIGHT.md#research-q04) 分享包保留绑定摘录。
+> **思考**：母版会按条件降级，HTML 与 Office 仍需分别验页。工作台修订不能合并外部编辑，分享包也可能含绑定摘录。[Q01](../../plugins/stardustlc666--dsh-ppt/INSIGHT.md#research-q01) [Q03](../../plugins/stardustlc666--dsh-ppt/INSIGHT.md#research-q03)
 
-> **建议**：[Q04](../../plugins/stardustlc666--dsh-ppt/INSIGHT.md#research-q04) 在下载前列出各文件携带的来源摘录并允许选择移除项，检验是否减少误发和返工。
+> **建议**：将模板实际模式、渲染来源与各分享成员的摘录位置一起预览，可能减少错版与误发。[Q04](../../plugins/stardustlc666--dsh-ppt/INSIGHT.md#research-q04)
 
 [查看完整分析](../../plugins/stardustlc666--dsh-ppt/INSIGHT.md) · [返回表格](#category-index)
 
@@ -969,22 +1019,6 @@
 > **建议**：增加听感预算门，计算 onset 偏差、丢弃音符、同 tick 峰值和声部覆盖，超阈值拒绝部署。若指标不能预测盲听缺陷则否定。 参见[Q08](../../plugins/19north--dsh-redstone-music/INSIGHT.md#research-q08)。
 
 [查看完整分析](../../plugins/19north--dsh-redstone-music/INSIGHT.md) · [返回表格](#category-index)
-
-<a id="plugin-1334554520-root"></a>
-
-## [dsh-remotion](../../plugins/stardustlc666--dsh-remotion/INSIGHT.md)
-
-[![GitHub ★ 36](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=36&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/STARDUSTLC666/dsh-remotion) [![npm 30d 14,086](https://img.shields.io/static/v1?label=npm+30d&message=14%2C086&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-remotion) [![最新发布 2026-11-04](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-04&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-remotion)
-
-> **用途**：想用公开素材制作短片的 DSH 用户需要可保存修订、预览和输出。
-
-> **亮点**：[Q01](../../plugins/stardustlc666--dsh-remotion/INSIGHT.md#research-q01) 将短片模板与实际 Remotion 预览、导出串联。[Q02](../../plugins/stardustlc666--dsh-remotion/INSIGHT.md#research-q02) 任务绑定保存修订并隔离生成目录。
-
-> **思考**：[Q03](../../plugins/stardustlc666--dsh-remotion/INSIGHT.md#research-q03) 准备环境涉及下载与本机进程，Range 仍读整份视频。[Q02](../../plugins/stardustlc666--dsh-remotion/INSIGHT.md#research-q02) 取消回执不能直接证明所有子进程及缓存已清理。
-
-> **建议**：[Q04](../../plugins/stardustlc666--dsh-remotion/INSIGHT.md#research-q04) 绑定修订、素材、环境和成品验收记录，测试能否减少错版交付。
-
-[查看完整分析](../../plugins/stardustlc666--dsh-remotion/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1332051085-root"></a>
 
@@ -1598,4 +1632,4 @@
 
 ## 更新时间
 
-2026-12-02
+2026-12-03

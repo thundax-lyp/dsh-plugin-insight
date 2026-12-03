@@ -2,17 +2,17 @@
 
 [返回分类](../../views/categories/RESEARCH-KNOWLEDGE.md) · [返回首页](../../../README.md)
 
-源码版本：[4b88599](https://github.com/Phant0Meow/dsh-meow-memory/tree/4b885996d40fc8f029cf35bae5e8f989b638c290)
+源码版本：[db18b7c](https://github.com/Phant0Meow/dsh-meow-memory/tree/db18b7cbfcf5c11fd6c01bf2fb8d2880e0d5416a)
 
 <!-- BEGIN META -->
-[![GitHub ★ 388](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=388&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Phant0Meow/dsh-meow-memory) [![npm 30d 36,121](https://img.shields.io/static/v1?label=npm+30d&message=36%2C121&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/meow-memory) [![最新发布 2026-11-12](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-12&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/meow-memory)
+[![GitHub ★ 418](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=418&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Phant0Meow/dsh-meow-memory) [![npm 30d 30,881](https://img.shields.io/static/v1?label=npm+30d&message=30%2C881&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/meow-memory) [![最新发布 2026-11-24](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-24&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/meow-memory)
 <!-- END META -->
 
-> **功能**：为 DeepSeek Harness 提供分层、跨会话项目记忆和自动整理。
+> **功能**：为 DeepSeek Harness 提供按工作区保存的分层记忆、会话上下文注入和后台整理。
 
-> **亮点**：[Q01](#research-q01) 将工作区记忆和压缩重注入接回宿主；[Q02](#research-q02) 通过能力探测适配两代整理模型路由。
+> **亮点**：将工作区记忆接进请求与压缩恢复，0.33.4 将有关键词条目的准入从 token 重叠计数改成按命中词项，并增加写入时高频提醒。[Q01](#research-q01) [Q02](#research-q02)
 
-> **主要限制**：[Q02](#research-q02) 整理后恢复依赖进程内状态和宿主选择事件，[Q03](#research-q03) 封存计数不能证明内容正确。
+> **主要限制**：按词面准入可能误伤只有一个双字可信术语的请求。持续上下文失败会计次并封存，选模恢复依赖实际宿主事件和内存状态，须分别核对。[Q01](#research-q01) [Q03](#research-q03)
 
 **本文目录**
 
@@ -26,9 +26,10 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 记忆从哪里进当前会话，哪些状态会跳过？](#detail-section-11)
-  - [Q02 · 整理走哪个模型，何时能恢复主模型？](#detail-section-12)
-  - [Q03 · 怎样判断整理完成、主模型已恢复及净负担？](#detail-section-13)
+  - [Q01 · 新关键词路径如何减少误召，还有哪些相关内容会漏？](#detail-section-11)
+  - [Q02 · 写入高频词提示会怎样改变实际写入和排查成本？](#detail-section-12)
+  - [Q03 · 压缩后的记忆恢复与整理后的选模，依赖哪些宿主能力和状态？](#detail-section-13)
+  - [Q04 · 什么条件下适合试用，如何验证相关性收益而非只观察命中数？](#detail-section-14)
 
 <a id="detail-section-1"></a>
 
@@ -38,9 +39,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：反复在多个会话续接项目的用户，需要自动找回已核实的上下文。
+> **用途**：适合反复在新会话续接工程、希望核对已记录上下文与历史处理经验的 DSH 用户。
 
-人工维护项目笔记，开新会话手工导入，显式选择模型。
+对照工作区可直接阅读的人工交接笔记与手工粘贴，保留能核对原文与修改来源的能力。
 
 <a id="detail-section-3"></a>
 
@@ -50,62 +51,63 @@
 
 | 能力 | 主要用途 | 使用条件与边界 |
 | --- | --- | --- |
-| 记忆注入 | 续接项目上下文 | 信任及读入开关生效 |
-| 整理路由 | 使用指定模型做后台整理 | 依赖宿主能力及可用模型 |
-| 整理记录 | 观察封存条目 | 计数不代表事实正确 |
+| 分层记忆注入 | 在模型请求前补回可信项目资料 | 受信任、开关、项目和关键词范围限制 |
+| 写入和搜索工具 | 管理 SQLite 记忆与回查历史 | 高频提示不会拒绝写入 |
+| 整理与恢复 | 整理历史并提供回执 | 依赖可用模型和宿主接口，回执不保证内容正确 |
 
 #### 启动与依赖
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
 | --- | --- | --- | --- |
-| 兼容 DSH 和 SQLite | 需要 | 事件与记忆持久化 | 停用并手工维护 |
-| 可信工作区 | 注入需要 | 控制来源 | 默认暂停 |
-| 可用 delegate 模型 | 可选 | 后台整理 | 不启用替换 |
+| DSH 工具和事件接口、Node 及可用 SQLite | 核心 | 记忆状态与提示事件 | 回人工笔记 |
+| 信任且可写的工作区 | 按读写操作需要 | 允许访问项目记忆库 | 禁用或未授信时暂停 |
+| 宿主选模能力与可用模型 | 可选整理 | 切换整理模型 | 不试用代理选模 |
 
-| 步骤 | 谁操作 | 操作与结果 | 失败处理 |
-| --- | --- | --- | --- |
-| 准备 | 用户 | 备份并用独立项目 | 不能隔离则停止 |
-| 核查 | 用户 | 比较初轮及压缩后的上下文 | 回人工笔记 |
-| 验收 | 用户 | 核整理后下一轮模型 | 关闭 delegate |
+#### 启动步骤
+
+| 步骤 | 执行者与动作 | 成功判据或失败处理 |
+| --- | --- | --- |
+| 1 | 用户在隔离目录放入可复核样本 | 记忆和备份均可核对 |
+| 2 | 用户经过一轮普通续接和压缩 | 记录实际注入事实和遗漏 |
+| 3 | 用户单独观察一次整理及下轮请求 | 模型和备份证据齐全再持续使用 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
 | --- | --- | --- | --- |
-| 首次 | 本地存储 | 信任和配置 | 宿主未验 |
-| 持续 | 上下文、整理模型及存储 | 核实事实与来源 | 净节时未知 |
-| 恢复 | 备份和可能重试 | 复核模型和漏注入 | 重启未验 |
-| 退出 | 记忆数据仍需核对 | 暂停读入并管理副本 | 删除边界未知 |
+| 首次 | SQLite 和配置文件存储 | 建立可信范围与试验笔记 | 未核宿主安装时长 |
+| 持续 | 请求上下文及可选整理模型 | 审核事实和关键词、维护备份 | token 与延迟均未测 |
+| 恢复 | 数据副本和可能的重试 | 区分封存与有效内容，读回路由 | 重启实测缺失 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
 | --- | --- | --- |
-| 续接 | 注入与压缩恢复链 | 真实事实质量 |
-| 整理 | 日志封存数及分支 | 业务完成情况 |
-| 模型选择 | 新旧两代 API | 真实恢复 |
+| 续接 | 首轮、命中与压缩恢复有独立入口 | 准确率与净节时 |
+| 写入反馈 | 在适用阈值内返回高频词提醒 | 工作量或误写降低 |
+| 整理 | 具备选模与状态回执 | 实际路由恢复及内容质量 |
 
-> **思考**：[Q02](#research-q02) 整理后恢复依赖进程内状态和宿主选择事件，[Q03](#research-q03) 封存计数不能证明内容正确。
+> **思考**：按词面准入可能误伤只有一个双字可信术语的请求。持续上下文失败会计次并封存，选模恢复依赖实际宿主事件和内存状态，须分别核对。[Q01](#research-q01) [Q03](#research-q03)
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q01](#research-q01) 将工作区记忆和压缩重注入接回宿主；[Q02](#research-q02) 通过能力探测适配两代整理模型路由。
+> **亮点**：将工作区记忆接进请求与压缩恢复，0.33.4 将有关键词条目的准入从 token 重叠计数改成按命中词项，并增加写入时高频提醒。[Q01](#research-q01) [Q02](#research-q02)
 
-[Q01](#research-q01) 注入失败放行原消息；[Q02](#research-q02) 同一宿主按能力选择一路，恢复状态仅在内存。
+按新旧数据分门槛，缺关键词时自动抽取且短 ID 多命中停止读写。选模恢复在轮尾及持续失败路径加前置尝试，保留下步退路，fiber 解卷与 dispose 都可注销注册项。[Q01](#research-q01) [Q02](#research-q02) [Q03](#research-q03)
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-[Q02](#research-q02) 整理后恢复依赖进程内状态和宿主选择事件，[Q03](#research-q03) 封存计数不能证明内容正确。
+按词面准入可能误伤只有一个双字可信术语的请求。持续上下文失败会计次并封存，选模恢复依赖实际宿主事件和内存状态，须分别核对。[Q01](#research-q01) [Q03](#research-q03)
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-[Q03](#research-q03) 仅用非敏感项目比较注入和下一普通轮模型，不清楚时停用 delegate 与读入。
+先在非敏感项目核对命中和短 ID 回执，再对照整理收尾、暂时断网及持续上下文失败，核请求路由与数据库。错路由或备份无法回读应停用整理和模型代选。[Q04](#research-q04)
 
 <a id="detail-section-7"></a>
 
@@ -113,18 +115,18 @@
 
 **核查状态**：已检查源码。
 
-源码确认读入门、注入、双路径模型选择和整理记账。真实回切、耗时与记忆准确率未知。
+固定源码支持关键词准入、读写门控、压缩恢复与两代模型路径；无独立效果或宿主运行证据。
 
-- 已检查：作者 README、包清单、源码路径 README.md、src/dream.ts、src/index.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 package.json、cordis.patch.yml、build.mjs、src/index.ts、src/inject.ts、src/bm25.ts、src/tools.ts、src/db.ts、src/dream.ts、src/client.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：抽读宿主读入、外部信任、压缩、delegate 与梦境计数；未审完整数据库、客户端或运行目标。
-- 下一步：两代宿主下分别对照首次、压缩、主动选模和整理中断，核请求路由与数据库回执。
+- 边界：源码核查包含构建映射、查询、写入、注入与恢复。没有实机耗时、用量、数据质量或回切观测。
+- 下一步：以短词碰撞、故意漏召、短 ID 歧义、整理轮收尾和上下文拒绝、用户覆盖选模、热停用再加载组成对照，保存实际请求和数据库结果。[Q04](#research-q04)
 
 **分析版本**
 
 - **仓库**：[Phant0Meow/dsh-meow-memory](https://github.com/Phant0Meow/dsh-meow-memory)
-- **版本号**：0.32.7（[固定提交 4b88599](https://github.com/Phant0Meow/dsh-meow-memory/tree/4b885996d40fc8f029cf35bae5e8f989b638c290)）
-- **版本日期**：2026-11-12（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：0.33.4（[固定提交 db18b7c](https://github.com/Phant0Meow/dsh-meow-memory/tree/db18b7cbfcf5c11fd6c01bf2fb8d2880e0d5416a)）
+- **版本日期**：2026-11-29（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -132,9 +134,9 @@
 
 <a id="innovation"></a>
 
-[Q03](#research-q03) 试验并列显示整理模型与恢复后的实际模型是否减少错认，尚未验证。
+把放行的关键词来源与整理前后的实际模型分别公开给用户，可能减少把某条提示或界面状态当成真实依据的错误。[Q04](#research-q04)
 
-两代宿主下分别对照首次、压缩、主动选模和整理中断，核请求路由与数据库回执。
+以短词碰撞、故意漏召、短 ID 歧义、整理轮收尾和上下文拒绝、用户覆盖选模、热停用再加载组成对照，保存实际请求和数据库结果。[Q04](#research-q04)
 
 <a id="detail-section-9"></a>
 
@@ -148,142 +150,554 @@
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
 | .cjs | source | 1 | 42 | 39 | 3 | — |
-| .mjs | source | 14 | 3510 | 2886 | 463 | — |
-| .md | source | 47 | 3799 | — | — | 64855 |
-| .ts | source | 34 | 12815 | 9069 | 3136 | — |
+| .mjs | source | 14 | 4052 | 3285 | 544 | — |
+| .md | source | 47 | 3941 | — | — | 69139 |
+| .ts | source | 34 | 13491 | 9528 | 3358 | — |
 | .mjs | test | 18 | 4191 | 3605 | 421 | — |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 12](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=12&color=737b86&logo=github)](https://github.com/Phant0Meow/dsh-meow-memory/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 44](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=44&color=737b86&logo=github)](https://github.com/Phant0Meow/dsh-meow-memory/issues?q=is%3Aissue+created%3A2026-10-14T07%3A23%3A12.079Z..2026-11-13T07%3A23%3A12.079Z) [![近30天关闭 41](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=41&color=737b86&logo=github)](https://github.com/Phant0Meow/dsh-meow-memory/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-10-14T07%3A23%3A12.079Z..2026-11-13T07%3A23%3A12.079Z)
+[![Issue 未关闭 20](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=20&color=737b86&logo=github)](https://github.com/Phant0Meow/dsh-meow-memory/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 32](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=32&color=737b86&logo=github)](https://github.com/Phant0Meow/dsh-meow-memory/issues?q=is%3Aissue+created%3A2026-11-03T03%3A14%3A37.728Z..2026-12-03T03%3A14%3A37.728Z) [![近30天关闭 29](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=29&color=737b86&logo=github)](https://github.com/Phant0Meow/dsh-meow-memory/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-03T03%3A14%3A37.728Z..2026-12-03T03%3A14%3A37.728Z)
 
 
 
-统计日期：2026-11-13。
+统计日期：2026-12-03。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：DSH 在读入项目记忆和后台整理时，如何确定实际注入内容、调用模型及恢复结果？
+**插件研究总目标**：工作区注入怎样识别相关记忆，新关键词门槛如何影响采用，整理后的模型和数据恢复怎样核对？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 记忆从哪里进当前会话，哪些状态会跳过？
+### Q01 · 新关键词路径如何减少误召，还有哪些相关内容会漏？
 
-**研究主题**：场景与需求、功能与机制、贡献与相对优势
+**研究主题**：场景与需求、功能与机制、贡献与相对优势、缺陷与关键质疑
 
 #### 完整回答
 
-跨会话重做项目任务时，人工笔记需主动找回。插件在 agent/pre-step 等下游决定后，筛选真实用户消息、跳过子代理，并按工作区、会话和信任判断是否读库。外来未信任库先插提示后跳过读取；关闭当前会话读入同样跳过。压缩待办触发从数据库重建快照，在当前用户消息前插入并清待办。只有插件自己的检索失败被捕获后回到原消息，下游错误照常传播。持续自动复用降低主动检索步骤，记忆来源被信任不说明事实可靠。
+反复从短消息续接同一工程的人，可以让可信工作区的活动记忆先按项目关联，再进入模型请求，少手工贴交接笔记。首轮优先拿长期记忆快照，压缩恢复优先重注入，普通后续轮才按最新真实用户消息跑关键词链。因此一段内容是否出现必须同时看工作区权限、当前项目锚点和当次请求分支。普通命中限定活动的事实、经验、规则和话题，限定全局或覆盖当前项目，排除本会话自产和已注入条目，截取输入前 500 个字符。命中成功后把原始正文作为独立快照插到本轮用户消息之前。
+
+这次修改将有关键词条目从数重叠 token 改成数匹配的关键词项。一个三字中文关键词即使产生两个相邻双字 token，也只增加一次；任意长度至少 3 的匹配 token 可放行标识符；无关键词旧条目仍对正文前 100 字用重叠 token 判定。配置中的停用词会展开成相符的 token。新版可减少单一普通词的片段碰撞，但两个不同关键词如果恰好共享片段仍可能过门，而只凭一个明确双字术语触发的有效关联会被拦；语义同义改写也可能不经过词面门槛。人工项目笔记用户拥有显式选择和原文校对，代价是每次续接多做一步。
 
 #### 证据与依据
 
-**依据 1 · 作者声明**：[README.md:12-21](https://github.com/Phant0Meow/dsh-meow-memory/blob/4b885996d40fc8f029cf35bae5e8f989b638c290/README.md#L12-L21)
+**依据 1 · 源码核查**：[src/inject.ts:564-600](https://github.com/Phant0Meow/dsh-meow-memory/blob/db18b7cbfcf5c11fd6c01bf2fb8d2880e0d5416a/src/inject.ts#L564-L600)
 
-作者描述分层、快照、压缩和信任。
+进入候选范围、旧条目正文回退与原文返回。
 
 <details>
-<summary>查看原文（10行）</summary>
+<summary>查看原文（37行）</summary>
 
 ```text
-- **七层记忆**：`soul`（AI 自身）/ `user`（用户信息与偏好）/ `project`（项目信息，含 `subcategory`）/ `fact`（原子事实）/ `lesson`（教训与纠正）/ `topic`（进行中的话题，带目标句）/ `rules`（设计原则与行为准则）。每层一张 SQLite 表，UUID 带时间前缀，id 顺序即创建顺序。
-- **首轮注入（长期记忆块）**：第一条用户消息前注入 soul / user / 设计原则 / 记忆导引。记忆作为独立 plugin snapshot 消息放在真实 user 消息之前，**不改写用户 prompt**；**首轮不跑关键词命中**（命中从第二轮起）。
-- **每消息关键词命中**：从第二条用户消息起，每条真实用户消息检索 fact/lesson/rules/topic（全局 + 当前 project 锚定），top-2 命中注入。命中基于**条目关键词**而非全文。
-- **当前 project 锚定**：带 project 参数即锚定该会话的当前项目；未锚定时命中只搜全局（用户闲聊不误伤）。
-- **缓存友好设计**：静态 `meow-memory:guide` section 在 system prompt 中注册一次——文本恒定，破坏不了 provider 的 KV 缓存。
-- **压缩后重注入**：会话压缩后，下一轮自动重新注入长期记忆快照 + 本会话查阅过的项目全景 + 本会话写入过的记忆原文，AI 不会因为压缩突然失忆。
-- **七层之上的三件事**：写入自动去重合并、按 `updated_at` 展示记忆时间戳、全局信息用全局标记（区别于留空）。
-- **按窗口 dream**：窗口空闲 ≥3 小时即允许整理，由该窗口自己的主 agent 分三轮处理（原子记忆 / topic / 项目总结），**峰时抑制**（默认北京时间 09:00–12:00、14:00–18:00，API 峰谷电价峰时）不触发。也可敲 `/dream` 立刻手动整理。
-- **反思**：单次任务内连续 ≥7 个工具 step 后，插件询问模型自上次整理以来是否有值得记忆的内容。最后工具是 `memory_*` 视为已主动记忆、不重复反思。
-- **外部记忆库信任门**：工作区自带的 `.dsh-meow` 若非本机创建（如 clone 的外部仓库），默认暂停注入/检索/整理——首轮提示一次，`/meow-trust` 一键信任、即刻生效；本机创建与升级前打开过的工作区自动信任，正常使用零感知。
+function hitQuery(
+  db: MemoryDb,
+  workspace: string,
+  sessionId: string,
+  userText: string,
+  o: InjectOptions,
+  dir: string,
+): Array<{ id: string; level: string; content: string; updated_at: number | null }> {
+  const seenState = readSeenFile(workspace, sessionId, dir)
+  const currentProject = seenState.currentProject
+  const hitRows = [
+    ...db.list('fact', { status: 'active' }),
+    ...db.list('lesson', { status: 'active' }),
+    ...db.list('rules', { status: 'active' }),
+    ...db.list('topic', { status: 'active' }),
+  ].filter((r) =>
+    (isGlobalScope(r.project) || (currentProject !== null && projectCovers(r.project, currentProject)))
+    && r.source_session !== sessionId // 本 session 建立的记忆在上下文里，不命中
+    && !seenState.injected.includes(r.id), // 已注入先排除再截断（#67）：先 hitTopK 后过滤，
+  ) // top-K 被旧命中占满时本轮会颗粒无收，注入数恒低于上限
+  if (hitRows.length === 0) return []
+  const query = userText.slice(0, 500)
+  const docs = toDocs(hitRows).map((d) => ({
+    ...d,
+    // 匹配面 = 条目关键词（LLM 提取或自动 bigram；无关键词的旧条目回退内容前 100 字）。
+    content: d.keywords.length > 0 ? d.keywords.join(' ') : d.content.slice(0, 100),
+  }))
+  // 命中专用打分：交集×覆盖率×艾宾浩斯(updated_at)×importance×title 加成（艾宾浩斯开着）。
+  const hits = keywordHitScore(query, docs, { k: o.hitTopK, stopwords: o.hitStopwords })
+  const byId = new Map(hitRows.map((r) => [r.id, r]))
+  // 展示/注入用原文 content（docs 的 content 只是 keywords 匹配面，不能当正文）。
+  // 已注入的进入本函数前就排掉了（#67），这里不再二次过滤。
+  return hits
+    .map((h) => {
+      const row = byId.get(h.id)
+      return { id: h.id, level: h.level, content: row?.content ?? h.content, project: row?.project ?? null, updated_at: row?.updated_at ?? null }
+    })
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[src/index.ts:1445-1456](https://github.com/Phant0Meow/dsh-meow-memory/blob/4b885996d40fc8f029cf35bae5e8f989b638c290/src/index.ts#L1445-L1456)
+**依据 2 · 源码核查**：[src/bm25.ts:139-147](https://github.com/Phant0Meow/dsh-meow-memory/blob/db18b7cbfcf5c11fd6c01bf2fb8d2880e0d5416a/src/bm25.ts#L139-L147)
 
-真实 pre-step 包装与失败放行。
-
-<details>
-<summary>查看原文（12行）</summary>
+按配置词展开过滤 token。
 
 ```text
-  ctx.on('agent/pre-step', async ({ agent, messages, signal }, next) => {
-    const decision = await next()
-    try {
-      // preStepInject 内部把 decision 当透传黑盒（any）；出口 cast 回宿主形状。
-      return (await preStepInject({ agent, signal }, decision)) as typeof decision
-    } catch (e) {
-      try {
-        ctx.logger.warn(`meow-memory: pre-step 注入失败（fail-open 放行原始消息）: ${e instanceof Error ? e.message : String(e)}`)
-      } catch { /* 日志失败不阻塞 */ }
-      return decision
-    }
-  })
+/** #122 命中链路专用过滤器：长度 <2（#103）∪ 1-2 位纯数字（参数/数量词，不是话题；
+ *  ≥3 位是端口/版本/型号等标识符，保留）∪ 中文功能词 ∪ 配置扩展。
+ *  #126：配置词按「词」写、内部展开成 bigram 集合（「看起来」→ 看起+起来）——用户
+ *  不必知道分词是相邻 bigram；英文/数字词 tokenize 后原样入集，行为不变。 */
+function makeHitKeep(stopwords: ReadonlySet<string>): (ts: string[]) => string[] {
+  const expanded = new Set<string>(stopwords)
+  for (const w of stopwords) for (const t of tokenize(w)) expanded.add(t)
+  return (ts: string[]): string[] =>
+    ts.filter((t) => t.length >= 2 && !/^\d{1,2}$/.test(t) && !ZH_HIT_STOPWORDS.has(t) && !expanded.has(t))
 ```
 
-</details>
+**依据 3 · 源码核查**：[src/bm25.ts:409-443](https://github.com/Phant0Meow/dsh-meow-memory/blob/db18b7cbfcf5c11fd6c01bf2fb8d2880e0d5416a/src/bm25.ts#L409-L443)
 
-**依据 3 · 源码核查**：[src/index.ts:1464-1498](https://github.com/Phant0Meow/dsh-meow-memory/blob/4b885996d40fc8f029cf35bae5e8f989b638c290/src/index.ts#L1464-L1498)
-
-会话来源、信任和读入门。
+新老条目两套门槛和标识符例外。
 
 <details>
 <summary>查看原文（35行）</summary>
 
 ```text
-    // （如 dsh-femo 的角色上下文）。注意不能只看 parentSession——GUI fork/续写的
-    // 主会话也有 parentSession（真机踩坑 2026-08-17：fca10feb 被误判为子代理导致注入全失效）。
-    if (agent.session.header.origin === 'subagent') return decision
-    registerLiveAgent(agent)
-    const sid = sessionIdOfAgent(agent)
-    const ws = workspaceOfAgent(agent)
-
-    // 真实用户消息（跳过插件通知等，source.kind='plugin' 的进不来）。
-    const userMsgs = decision.messages.filter((m: { source?: { kind?: string } }) => m.source?.kind === 'user')
-    if (userMsgs.length === 0) return decision // 工具轮/纯插件消息：不注入
-
-    // 外部记忆库信任门（#64）：.dsh-meow 非本机创建且未信任 → 全部记忆路径暂停
-    //（下方重注入/首轮快照/命中链都不会走到）。首个用户消息前插一次性说明（不
-    // 读库、不算注入），给出 /meow-trust 恢复方式。信任是活检查：/meow-trust 后
-    // 下一轮即恢复正常注入，无需重启。提示记账在全局注册表（工作区文件可预置，
-    // 不能当标记）。
-    if (ws !== null && isUntrustedMemoryWorkspace(ws)) {
-      if (!hasExternalNoticeShown(ws)) {
-        markExternalNoticeShown(ws)
-        try {
-          const notice = resolveSlotText('external-memory-notice')
-          const rewritten = [...decision.messages]
-          rewritten.splice(rewritten.indexOf(userMsgs[0]), 0, createMemoryNoticeMessage(notice))
-          ctx.logger.info('meow-memory: external memory library detected — paused until /meow-trust')
-          return { ...decision, messages: rewritten }
-        } catch {
-          /* 提示失败不阻塞：按无提示停用处理 */
-        }
+  for (let di = 0; di < docs.length; di++) {
+    if (raw[di] <= 0) continue
+    // #122 准入门槛：「宁缺毋滥」——≥2 个多不同 token 命中；唯一 token 命中需是「强信号」：
+    // 该 token 是记忆关键词的完整词项（2 字关键词全词命中，如「旋转」），或 token 本身
+    // ≥3 字符（端口 3081/版本 10.11 拆出的 3 位数字段/英文标识符 ABBrobot——无关键词
+    // 旧条目回退全文匹配时，标识符是唯一的强信号）。跨词假 bigram（格子本身×棋子本体
+    // →「子本」，df=1、idf 极高也拦不住）与 1-2 位数字、功能词的单命中全部拦下；
+    // 多字关键词全匹配自带 ≥2 个 bigram，走 ≥2 overlap 通道。
+    let overlap = 0
+    let anyLong = false
+    for (const t of qTf.keys()) if (tf[di].has(t)) { overlap++; if (t.length >= 3) anyLong = true }
+    const kws = docs[di].keywords ?? []
+    // #126 规则 D（报告人与我们往返敲定的最终式）：门槛按「命中的不同关键词个数」计，
+    // 不再数 token——中文 bigram 让一个三字词自带 2 个 token（看起来→看起+起来），
+    // 数 token 等价于「撞上 1 个三字词」。「任一命中 token ≥3 字符」在中文里只可能由
+    // ASCII/数字触发（CJK token 恒 2 字）——标识符锚（3081/dsh/LoRA）无论命中几个
+    // token 都放行（「唯一」口径会误杀 暂停重启DSH×「重启dsh」这类混合命中，#126 第 2 节）。
+    // 完整命中不单独构成放行通道（报告人确认建议 1 的 fullKwHit>=1 是洞 2 的复刻；
+    // df/idf 分不出通用词与专有词的完整命中——四档阈值全零和，#126 第 4 节负结果）。
+    let pass: boolean
+    if (kws.length > 0) {
+      let kwHit = 0
+      for (const k of kws) {
+        const ts = kwTokensOf(k)
+        if (ts.length === 0) continue
+        if (ts.some((t) => qTf.has(t))) kwHit++
       }
-      return decision
+      pass = kwHit >= 2 || anyLong
+    } else {
+      // 无关键词旧条目（匹配面=正文前 100 字）：#122 原 token 门槛不动（#126 确认
+      // 对它们无增量收益，不值得冒回归风险）。overlap>=2 || anyLong 与原式等价：
+      // overlap===1 时 anyLong ⟺ 原来的 onlyToken.length >= 3。
+      pass = overlap >= 2 || anyLong
     }
-
-    // 记忆门控（issue #38/#28）：本窗口「停止读入」或工作区被配置停用 → 跳过全部
-    // 注入路径（重注入/首轮快照/引导/命中链）。读的入口统一在此封口。
-    if (ws !== null && memoryReadOff(ws, sid)) return decision
+    if (!pass) continue
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[src/index.ts:1500-1518](https://github.com/Phant0Meow/dsh-meow-memory/blob/4b885996d40fc8f029cf35bae5e8f989b638c290/src/index.ts#L1500-L1518)
+**依据 4 · 源码核查**：[src/index.ts:1760-1783](https://github.com/Phant0Meow/dsh-meow-memory/blob/db18b7cbfcf5c11fd6c01bf2fb8d2880e0d5416a/src/index.ts#L1760-L1783)
 
-压缩待办到快照注入。
+普通后续轮把快照接进真实请求消息。
 
 <details>
-<summary>查看原文（19行）</summary>
+<summary>查看原文（24行）</summary>
 
 ```text
+    // 命中链路（从第二条用户消息起）：每条含真实用户消息的请求都跑关键词检索命中
+    // （top-K）。工具轮/子步骤的请求消息不含真实用户消息 → 不触发；
+    // 命中 id 记入已见，不再重复。
+    if (ws) {
+      const lastUser = [...decision.messages].reverse().find((m: { source?: { kind?: string } }) => m.source?.kind === 'user')
+      if (lastUser !== undefined) {
+        const text = lastUser.content
+          .filter((b: { type?: string; text?: string }) => b.type === 'text' && typeof b.text === 'string')
+          .map((b: { text?: string }) => b.text ?? '')
+          .join(' ')
+        const db = getDb(ws, resolved.projectDir)
+        const hit = buildHitInjection(db, ws, sid, text, {
+          hitTopK: resolved.hitTopK,
+          hitStopwords: resolved.hitStopwords,
+          titleMax: resolved.titleMax,
+        }, resolved.projectDir)
+        try {
+          appendFileSync(join(ws, resolved.projectDir, 'dream-debug.log'), `[${new Date().toISOString()}] hit-chain pid=${process.pid} sid=${shortSessionId(sid)} textLen=${text.length} hit=${hit === null ? 'null' : 'yes'}\n`)
+        } catch { /* 日志失败不阻塞 */ }
+        if (hit !== null) {
+          const rewritten = [...decision.messages]
+          rewritten.splice(rewritten.indexOf(lastUser), 0, createMemorySnapshotMessage(hit.text, { kind: 'hit', ids: hit.injectedIds }))
+          return { ...decision, messages: rewritten }
+        }
+```
+
+</details>
+
+#### 缺口
+
+- 没有同项目带相关度标注的对照结果
+  **影响**：目前无法断言误召率降低多少或不会伤害召回
+  **进一步探讨**：固定新旧版本及记忆样本，标注短词、共享片段、标识符及同义改写案例
+
+<a id="research-q02"></a>
+
+<a id="detail-section-12"></a>
+
+### Q02 · 写入高频词提示会怎样改变实际写入和排查成本？
+
+**研究主题**：工程质量与复用、效果与总成本、缺陷与关键质疑
+
+#### 完整回答
+
+写入时从同一工作区数据库统计四层活动条目总数。达到 50 条才作词频提示，达到 3% 的关键词最多选最高 3 个，查询失败继续写入。查询用带引号模式匹配存储关键词 JSON，可以避开常见子字符串差异，但参数作为 SQL LIKE 的匹配模式，不能将所有特殊字符视作字面全词匹配。统计范围覆盖活动数据库四层，普通注入还会按当前项目裁剪，因此提示只能帮助发现可能太泛的词。
+
+该提示先计算、后进入写入，并随写入结果附带；没有替用户拒绝或自动改写关键词。正常写入先找同层活动相似条目，合并更新仅限活动记录，归档项需要显式恢复。它把检查时机提前到写入，有可能减少反复手调停用词的工作，但用户仍须看回执、修正关键词并复测，写入涉及多组计数请求且真实延迟未测。相比手工标签，优势在能及时看到库内频次，代价是需要理解提示与实际注入范围不同。
+
+写入前会先归一关键词。缺省、空字符串或空数组触发根据正文抽取，抽取仍为空才拒绝；传入非空但解析完无关键词维持错误提醒。自动关键词会进入同一词频提醒与持久记录，不能因写入成功断言它比手写更具体。同前缀条目在 memory_read 返回候选级别、完整 ID 和标题而省略正文，不标记为使用过的记忆；相似查询直接拒绝碰撞，写入工具在修改之前拒绝并提示完整 ID。这修复了读首条的歧义，仍需要用户或模型识别目标，且歧义列表会展示标题或错误中的内容片段。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[src/tools.ts:434-467](https://github.com/Phant0Meow/dsh-meow-memory/blob/db18b7cbfcf5c11fd6c01bf2fb8d2880e0d5416a/src/tools.ts#L434-L467)
+
+定位工作区，阈值和异常仍允许进入去重及写入。
+
+<details>
+<summary>查看原文（34行）</summary>
+
+```text
+      if (!workspace) throw new Error('memory_remember: 无法确定工作区（会话无 cwd）——记忆工具需在有工作区 cwd 的会话内调用，外部/无会话调用链不受支持（#94）')
+      const db = getDb(workspace, dir)
+      const source_session = sessionIdOf(exec)
+      // 锚定当前 project：带 project 参数的 memory 调用更新会话状态（命中检索用它）；"全局"与多项目（逗号分隔）不锚定。
+      if (project && !isGlobalProject(project) && !project.includes(',')) setCurrentProject(workspace, source_session ?? 'unknown', project, dir)
+
+      // #126 写入侧：高频词做关键词会让该记忆「任何相关话题都蹭得到」（token 面铺得
+      // 开），读侧门槛拦不住（#126 第 6 节：过滤式之后仍留下的无关注入全是这类）——
+      // 写入时按库内 df 提醒，从源头掐。阈值 3%：报告人实测「测试」6.8%/「交接」5.3%
+      // 均无关、「重启」2.9% 沾边；小库（<50 条）df 噪音大，不提示。fail-open。
+      let dfHint = ''
+      try {
+        const total = db.activeSearchableCount()
+        if (total >= 50) {
+          const hot = keywords
+            .map((k) => ({ k, df: db.keywordDf(k) }))
+            .filter((x) => x.df / total >= 0.03)
+            .sort((a, b) => b.df - a.df)
+          if (hot.length > 0) {
+            dfHint = `⚠️ 关键词「${hot.slice(0, 3).map((x) => `${x.k}（库内 ${Math.round((x.df / total) * 100)}%）`).join('、')}」过于通用，命中注入容易字面撞车，建议改用更具体的词。`
+          }
+        }
+      } catch { /* 提示失败不阻塞写入 */ }
+
+      // 去重：同 level 找相似条目 → 合并更新。只认 active（#99）：archived/stale 是
+      // 被 dream/用户有意降档的条目，新内容合进去会继承隐藏状态、注入检索都不可见
+      // （=新记忆被吞）；想复活归档条目走 memory_update 显式操作。
+      const editCtx = editContextOf(exec, workspace, dir)
+      const existing = db.list(level, { status: 'active' })
+      let merged: MemoryRow | undefined
+      for (const r of existing) {
+        if (similarity(r.content, content) >= DEDUP_THRESHOLD) {
+          merged = r
+          break
+```
+
+</details>
+
+**依据 2 · 源码核查**：[src/db.ts:449-466](https://github.com/Phant0Meow/dsh-meow-memory/blob/db18b7cbfcf5c11fd6c01bf2fb8d2880e0d5416a/src/db.ts#L449-L466)
+
+实际查询分母、范围和 LIKE 匹配。
+
+<details>
+<summary>查看原文（18行）</summary>
+
+```text
+  /** #126 写入侧：命中链路四层（fact/lesson/topic/rules）的活跃条目总数（df 占比分母）。 */
+  activeSearchableCount(): number {
+    let n = 0
+    for (const level of SEARCHABLE_LEVELS) {
+      n += (this.p(`SELECT COUNT(*) AS c FROM ${level} WHERE status = 'active'`).get() as { c: number } | undefined)?.c ?? 0
+    }
+    return n
+  }
+
+  /** #126 写入侧：关键词在活跃库中的文档频次（全词匹配：keywords JSON 里带引号定位，
+   *  防子串误计——「测试」不计入「压力测试」）。 */
+  keywordDf(term: string): number {
+    const like = `%"${term.replace(/"/g, '')}"%`
+    let n = 0
+    for (const level of SEARCHABLE_LEVELS) {
+      n += (this.p(`SELECT COUNT(*) AS c FROM ${level} WHERE status = 'active' AND keywords LIKE ?`).get(like) as { c: number } | undefined)?.c ?? 0
+    }
+    return n
+```
+
+</details>
+
+**依据 3 · 源码核查**：[src/tools.ts:485-519](https://github.com/Phant0Meow/dsh-meow-memory/blob/db18b7cbfcf5c11fd6c01bf2fb8d2880e0d5416a/src/tools.ts#L485-L519)
+
+合并与新建均返回 dfHint 作为回执。
+
+<details>
+<summary>查看原文（35行）</summary>
+
+```text
+        // 读回合并后的实际存储结果（关键词等），让模型知道最终落库形态。
+        const after = db.findById(merged.id)?.row
+        return {
+          ok: true,
+          id: merged.id,
+          level,
+          merged: true,
+          keywords: after?.keywords ?? merged.keywords,
+          ...(dfHint ? { dfHint } : {}),
+          ...(after?.project ? { project: after.project } : {}),
+        }
+      }
+
+      const row = db.insert({
+        level,
+        content,
+        project,
+        subcategory,
+        goal,
+        importance,
+        corrected,
+        keywords,
+        source_session,
+        // editHistory（建议三）：出生事件（拿不到坐标则整列 null）
+        ...(editCtx ? { editHistory_infoFrom: editEventOf(editCtx, 'remember') } : {}),
+      })
+      // 写痕迹（v0.23.0）：新建落库记入 written——压缩重注入第三块回放本会话写过的记忆。
+      markWritten(workspace, source_session ?? 'unknown', [row.id], dir)
+      return {
+        ok: true,
+        id: row.id,
+        level,
+        merged: false,
+        keywords: row.keywords,
+        ...(dfHint ? { dfHint } : {}),
+```
+
+</details>
+
+**依据 4 · 源码核查**：[src/tools.ts:395-419](https://github.com/Phant0Meow/dsh-meow-memory/blob/db18b7cbfcf5c11fd6c01bf2fb8d2880e0d5416a/src/tools.ts#L395-L419)
+
+缺失和格式无效区分，只有缺失触发自动抽取。
+
+<details>
+<summary>查看原文（25行）</summary>
+
+```text
+      const parsed = args as { content?: unknown; level?: unknown; project?: unknown; subcategory?: unknown; goal?: unknown; importance?: unknown; corrected?: unknown; keywords?: unknown }
+      const content = typeof parsed.content === 'string' ? parsed.content.trim() : ''
+      // 四必填：缺失逐个报错并引导重填（用户拍板 2026-08-19）。
+      if (content.length === 0) throw new Error(L('remember.error.content'))
+      const project = typeof parsed.project === 'string' && parsed.project.trim() ? parsed.project.trim() : null
+      if (project === null) throw new Error(L('remember.error.project', { global: globalProjectMarker() }))
+      let keywords = normalizeKeywords(parsed.keywords)
+      if (keywords.length === 0) {
+        // 区分「压根没传」与「传了但解析不出任何关键词」（issue #24）：旧实现两者都
+        // 报「必填」，用户明明带了 8-13 个关键词却被告知没填，排查方向被带偏。
+        // #124：「压根没传」改为自动 bigram 提取兜底（tools.md 描述「不传则自动
+        // bigram 提取」此前与实现不符——实现是抛错；现在让文档成真，消掉这个模型
+        // 最容易写错的必填字段）；兜底也提不出（content 过短/无内容词）才报必填。
+        // 「传了但归一为空」（如 "、"）→ 保留 keywordsEmpty 报错引导（issue #24 语义不动）。
+        const missing = parsed.keywords === undefined || parsed.keywords === null
+          || (typeof parsed.keywords === 'string' && parsed.keywords.trim() === '')
+          || (Array.isArray(parsed.keywords) && parsed.keywords.length === 0)
+        if (missing) {
+          const auto = extractKeywords(content)
+          if (auto.length === 0) throw new Error(L('remember.error.keywords'))
+          keywords = auto
+        } else {
+          throw new Error(L('remember.error.keywordsEmpty', { received: describeArg(parsed.keywords) }))
+        }
+      }
+```
+
+</details>
+
+**依据 5 · 源码核查**：[src/tools.ts:775-785](https://github.com/Phant0Meow/dsh-meow-memory/blob/db18b7cbfcf5c11fd6c01bf2fb8d2880e0d5416a/src/tools.ts#L775-L785)
+
+相似读取的前缀歧义直接报错。
+
+<details>
+<summary>查看原文（11行）</summary>
+
+```text
+      const workspace = workspaceOf(exec)
+      if (!workspace) throw new Error('memory_find_similar: 无法确定工作区（会话无 cwd）——记忆工具需在有工作区 cwd 的会话内调用，外部/无会话调用链不受支持（#94）')
+      const db = getDb(workspace, dir)
+      // #123：读路径歧义守卫（与 memory_update 同语义）——findById 前缀碰撞静默取
+      // 首条（fact 排在 lesson 前，实测读错且不报错）。多命中 → 报错列全部候选完整 id。
+      const matches = db.findByIdAll(id)
+      if (matches.length === 0) throw new Error(`memory_find_similar: 未找到记忆 ${id.slice(0, 12)}`)
+      if (matches.length > 1) {
+        throw new Error(`memory_find_similar: 短 id "${id}" 唯一性不足，命中 ${matches.length} 条（${matches.map((m) => `${m.level}:${m.row.id}`).join('；')}），请改用完整 id`)
+      }
+      const found = matches[0]
+```
+
+</details>
+
+**依据 6 · 源码核查**：[src/tools.ts:895-917](https://github.com/Phant0Meow/dsh-meow-memory/blob/db18b7cbfcf5c11fd6c01bf2fb8d2880e0d5416a/src/tools.ts#L895-L917)
+
+memory_read 多命中不返回正文或标记使用。
+
+<details>
+<summary>查看原文（23行）</summary>
+
+```text
+      const workspace = workspaceOf(exec)
+      if (!workspace) throw new Error('memory_read: 无法确定工作区（会话无 cwd）——记忆工具需在有工作区 cwd 的会话内调用，外部/无会话调用链不受支持（#94）')
+      const db = getDb(workspace, dir)
+      // #123 读路径歧义处理：findById 前缀碰撞静默取首条（fact 排在 lesson 前，实测
+      // 读错且不报错）是 #123 最危险的一点。多命中 → 不猜内容：只回全部候选完整 id
+      //（模型改用完整 id 重读，不必再跑 search）；单命中/完整 id → 原样返回。
+      const matches = db.findByIdAll(id)
+      if (matches.length === 0) return { found: false }
+      if (matches.length > 1) {
+        return {
+          found: true,
+          ambiguous: matches.map((m) => ({ id: m.row.id, level: m.level, title: m.row.title ?? '' })),
+        }
+      }
+      const { row } = matches[0]
+      // 查阅留痕（v0.17.0）：dream 第一轮清单的"查阅过"源（memory_project 全景不标记，第三轮专门复查）。
+      markAccessed(workspace, sessionIdOf(exec) ?? 'unknown', [row.id], dir)
+      return {
+        found: true,
+        id: row.id,
+        level: row.level,
+        title: row.title ?? '',
+        content: row.content,
+```
+
+</details>
+
+**依据 7 · 源码核查**：[src/tools.ts:976-997](https://github.com/Phant0Meow/dsh-meow-memory/blob/db18b7cbfcf5c11fd6c01bf2fb8d2880e0d5416a/src/tools.ts#L976-L997)
+
+更新前拒绝多命中，提示完整 ID。
+
+<details>
+<summary>查看原文（22行）</summary>
+
+```text
+    async execute(args: unknown, exec: ToolRunContext) {
+      refuseOrThrow('write', exec)
+      const parsed = args as { id?: unknown; content?: unknown; status?: unknown; importance?: unknown; goal?: unknown; project?: unknown; keywords?: unknown }
+      const id = typeof parsed.id === 'string' ? parsed.id.trim() : ''
+      if (!id) throw new Error('memory_update: id 不能为空')
+      const workspace = workspaceOf(exec)
+      if (!workspace) throw new Error('memory_update: 无法确定工作区（会话无 cwd）——记忆工具需在有工作区 cwd 的会话内调用，外部/无会话调用链不受支持（#94）')
+      const db = getDb(workspace, dir)
+      const sessionId = sessionIdOf(exec)
+      // 写路径必须歧义拒绝（#62）：findById 取首条 + 拿解析出的全 id 去 update，
+      // 会绕过 db.update 内部的 LIKE 歧义守卫、静默改错条目。多命中 → 报错列候选。
+      const matches = db.findByIdAll(id)
+      if (matches.length > 1) {
+        const list = matches
+          .map((m) => `${m.level}:${m.row.id} ${m.row.title || m.row.content.slice(0, 40)}`)
+          .join('；')
+        throw new Error(`memory_update: 短 id "${id}" 命中 ${matches.length} 条（${list}），请改用完整 id`)
+      }
+      const found = matches[0]
+      if (!found) return { ok: false, id, level: '' }
+      const patch: MemoryPatch = {}
+      if (typeof parsed.content === 'string' && parsed.content.trim()) patch.content = parsed.content.trim()
+```
+
+</details>
+
+#### 缺口
+
+- 没有大项目真实写入请求耗时或提示治理结果
+  **影响**：不能证明提示减少维护工时
+  **进一步探讨**：隔离库分别设置低于与高于 50 条，统计触发前后写入耗时并人工检查建议适用率
+
+<a id="research-q03"></a>
+
+<a id="detail-section-13"></a>
+
+### Q03 · 压缩后的记忆恢复与整理后的选模，依赖哪些宿主能力和状态？
+
+**研究主题**：依赖、兼容与流程、功能与机制、缺陷与关键质疑
+
+#### 完整回答
+
+工作区或会话读入关闭时直接跳过快照、命中和重注入。压缩后的会话若有重注入待办，插件读取数据库和此前查阅的项目，清待办，按结果在最新用户消息之前补回快照；无内容也消耗待办。工具读写各自受工作区停用和外部库信任检查，普通写入关闭在整理轮有豁免，因此隐私验证要同时检查整理参与状态。
+
+整理选模仍有两代路径。新宿主用 model.select 在请求准备前选择，旧宿主靠请求配置返回改写；子代理放行。较 0.32.7，当前在 turn-stopping 就尝试恢复主模型，先登记活代理，再以当前 provider/model 仍等于所覆盖的 delegate 路由为判据，成功恢复后清除记录。当前已偏离 delegate 或 select 抛错时保留配对，由下一普通请求的能力分支兜底并再检查用户显式选择；会话被切到其他模型不覆盖。旧宿主仍靠请求级恢复，缺活代理、进程重启或本地配对不存在时不能据此保证恢复。
+
+若首步返回 context-window/egress 失败，session/event 的 turn/end error 在整理轮或本轮没有消息且有数据库时按结构化错误码或文本归类，尝试通过活代理立刻恢复原模型，再走租约失败计数。turn-stopping 的错误分支也会处理这类失败；租约已释放后另一条路径返回 none，意在对同一失败只计一次。普通传输或网络失败则释放租约等下一轮扫描，未计在这次会封存的持续错误预算中；三次持续失败会封存。另有前置步数保护，整理轮第 31 步向当前请求插入只在该请求生效的收尾提示，第 37 步前拒绝调用宿主 next，释放或封存依失败结算。成功、显式中止与未完成恢复在数据库执行不同的结算，但记录的封存数和可选备份日志不能证明内容准确或已完成持久备份。
+
+新版热停用把工具、路由和命令的注销同时接到 fiber effect 解卷和 dispose 事件，相关注销失败吞掉以便继续处理其它对象。计时器、心跳、整理计数和数据库关闭另在 dispose 回调中，因此只能确认这两条清理路径分别存在，不能将仅 fiber 解卷等同于全部后台状态都停止。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[src/index.ts:1291-1327](https://github.com/Phant0Meow/dsh-meow-memory/blob/db18b7cbfcf5c11fd6c01bf2fb8d2880e0d5416a/src/index.ts#L1291-L1327)
+
+读写、整理豁免与备份只在合适条件下发生。
+
+<details>
+<summary>查看原文（37行）</summary>
+
+```text
+  const toolDisposers: Array<() => void> = []
+  // 记忆门控判定器（issue #38/#28）：工具层经 setMemoryToolGate 读取（活配置闭包）。
+  // 写档的整理轮豁免 = isPluginTurn（dream/reflect 指令轮的标记，本文件事件链维护）。
+  setMemoryToolGate({
+    refuseRead: (ws, sid) => {
+      if (workspaceDisabled(ws)) return '记忆对该工作区已停用（disabledWorkspaces 名单）：memory 工具不可用，请更换工作区或调整配置。'
+      if (isUntrustedMemoryWorkspace(ws)) return '此工作区自带未信任的外部记忆库（.dsh-meow 非本机创建，#64）：memory 工具已暂停。确认这是自己的项目，请让用户执行 /meow-trust 恢复。'
+      if (sid === null || !existsSync(memoryDbPath(ws, resolved.projectDir))) return null
+      return getDb(ws, resolved.projectDir).getMemoryScope(sid).inject ? '此窗口已停止读入记忆（记忆参与开关）：注入与检索均已关闭。' : null
+    },
+    refuseWrite: (ws, sid) => {
+      if (workspaceDisabled(ws)) return '记忆对该工作区已停用（disabledWorkspaces 名单）：写入被拒绝。'
+      if (isUntrustedMemoryWorkspace(ws)) return '此工作区自带未信任的外部记忆库（.dsh-meow 非本机创建，#64）：写入被拒绝。确认这是自己的项目，请让用户执行 /meow-trust 恢复。'
+      if (sid === null || !existsSync(memoryDbPath(ws, resolved.projectDir))) return null
+      if (isPluginTurn.get(sid) === true) return null // 整理轮豁免：整理轮写入跟随整理档（#38 联动）
+      return getDb(ws, resolved.projectDir).getMemoryScope(sid).write ? '此窗口已停止写入记忆（记忆参与开关）。' : null
+    },
+  })
+  registerMemoryTools((t) => {
+    const dispose = ctx.tools.register(t)
+    if (typeof dispose === 'function') toolDisposers.push(dispose)
+  }, resolved.projectDir, { privacy: resolved.privacy.enabled })
+  // 会话列表"已 dream"小月牙信号（用户拍板 2026-08-19）：dream 开始推 dreaming、
+  // 完成推 dreamed、有新活动推 active。
+  const broadcast = new DreamStateBroadcast(ctx.logger)
+  // dream 收尾钩子（#37 增量②）：开启备份时把 memory.db 快照轮转到 .bak（mtime 判
+  // 增量幂等；VACUUM INTO 失败静默——备份是兜底措施，绝不影响主流程）。
+  const signalDreamState = (sessionId: string, state: 'dreaming' | 'dreamed' | 'active'): void => {
+    broadcast.broadcast(sessionId, state)
+    if (state === 'dreamed' && resolved.backup.enabled) {
+      const wsB = windowIndex.get(sessionId)
+      if (wsB !== undefined) {
+        try {
+          if (backupMemoryDb(wsB, resolved.projectDir)) ctx.logger.info(`meow-memory: memory.db 已备份（dream 收尾触发，${shortSessionId(sessionId)}）`)
+        } catch { /* 备份失败不影响主流程 */ }
+      }
+    }
+```
+
+</details>
+
+**依据 2 · 源码核查**：[src/index.ts:1654-1677](https://github.com/Phant0Meow/dsh-meow-memory/blob/db18b7cbfcf5c11fd6c01bf2fb8d2880e0d5416a/src/index.ts#L1654-L1677)
+
+停用门控及压缩后补回的分支。
+
+<details>
+<summary>查看原文（24行）</summary>
+
+```text
+    // 记忆门控（issue #38/#28）：本窗口「停止读入」或工作区被配置停用 → 跳过全部
+    // 注入路径（重注入/首轮快照/引导/命中链）。读的入口统一在此封口。
+    if (ws !== null && memoryReadOff(ws, sid)) return decision
+
     // 压缩重注入（v0.21.0）：compaction/end 成功后置位的待办——下一个含真实用户
     // 消息的请求在消息前注入「长期记忆快照 + 本会话此前查阅过的项目全景」，然后清待办。
     // 本轮不跑命中链路（等同新首轮：快照先行，命中从下一轮起）。待办置位但无可注入
@@ -294,6 +708,7 @@
       const reinj = buildReinjection(db, ws, sid, readProjectQueried(ws, sid, resolved.projectDir), {
         hitTopK: resolved.hitTopK,
         titleMax: resolved.titleMax,
+        profileMax: resolved.profileMax,
       }, resolved.projectDir)
       clearReinjectPending(ws, sid, resolved.projectDir)
       if (reinj !== null) {
@@ -307,62 +722,18 @@
 
 </details>
 
-#### 缺口
+**依据 3 · 源码核查**：[src/index.ts:2008-2055](https://github.com/Phant0Meow/dsh-meow-memory/blob/db18b7cbfcf5c11fd6c01bf2fb8d2880e0d5416a/src/index.ts#L2008-L2055)
 
-- 真实宿主注入内容和记忆准确率未验证
-  **影响**：不能保证使用的是当前事实
-  **进一步探讨**：用隔离项目对照原文、首次注入和压缩后内容
-
-<a id="research-q02"></a>
-
-<a id="detail-section-12"></a>
-
-### Q02 · 整理走哪个模型，何时能恢复主模型？
-
-**研究主题**：缺陷与关键质疑、依赖、兼容与流程、工程质量与复用
-
-#### 完整回答
-
-配置 delegate.model 时，具 agent.model.select 的宿主在 pre-step 选择整理路由，保存主路由并按设置继承、指定或省略 effort；旧宿主改 agent/request 返回，检测到新能力则透传，两路互斥。普通轮恢复只在当前还显示 delegate 路由且没有发现用户主动选择时进行。该判断从事件尾部扫描 model/selection，遇到不同路由的 request/header 停止。记录存在有界内存 Map，重启或超出上限不保留；若宿主的事件语义变化或主动选择与插件调用被同样标记，不能仅看分支存在推断恢复成功。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[src/index.ts:1746-1761](https://github.com/Phant0Meow/dsh-meow-memory/blob/4b885996d40fc8f029cf35bae5e8f989b638c290/src/index.ts#L1746-L1761)
-
-只配置后启用，使用有界会话 Map。
+新版路由、主动选模条件及旧路由互斥。
 
 <details>
-<summary>查看原文（16行）</summary>
+<summary>查看原文（48行）</summary>
 
 ```text
-  if (resolved.delegate.modelSpec !== undefined) {
-    const spec = resolved.delegate.modelSpec
-    const delegateEffort = resolved.delegate.effort
-    // #71：sid → 主模型路由 + 我们写下的 delegate 路由（配对保存，避免把 delegate 当主模型）
-    const delegateRestore = new Map<string, { main: ModelRoute; route: ModelRoute }>()
-    const MAX_DELEGATE_TRACKED = 512
-    const rememberOverride = (sid: string, main: ModelRoute, route: ModelRoute): void => {
-      if (sid === 'unknown' || delegateRestore.has(sid)) return
-      delegateRestore.set(sid, { main, route })
-      // 进程级 Map 兜底上限（Map 保留插入序）：只保最近 MAX_DELEGATE_TRACKED 个会话
-      while (delegateRestore.size > MAX_DELEGATE_TRACKED) {
-        const oldest = delegateRestore.keys().next().value
-        if (oldest === undefined) break
-        delegateRestore.delete(oldest)
-      }
-    }
-```
-
-</details>
-
-**依据 2 · 源码核查**：[src/index.ts:1766-1801](https://github.com/Phant0Meow/dsh-meow-memory/blob/4b885996d40fc8f029cf35bae5e8f989b638c290/src/index.ts#L1766-L1801)
-
-新版 select、effort 和恢复。
-
-<details>
-<summary>查看原文（36行）</summary>
-
-```text
+    // #110（0.2.2+ 契约）：宿主把步骤的 provider/model 在准备阶段定死，agent/request
+    // waterfall 改 route 直接抛错（"use agent.model.select() before step preparation"）。
+    // 新通路：agent/pre-step 里用 agent.model.select() 记录 delegate 选择——payload 带
+    // 当前 modelSelection（记主模型用），equal 选择是宿主侧 no-op，每步重选无害。
     ctx.on('agent/pre-step', async (payload: { agent?: { model?: { select?: unknown }; session?: { header?: SessionHeaderLike } }; modelSelection?: unknown }, next: () => Promise<unknown>) => {
       const agent = payload?.agent
       // 运行时能力检测：宿主没有 agent.model.select（≤0.2.1.x）→ 本 listener 不作为，
@@ -399,18 +770,7 @@
         ...(remembered.main.reasoningEffort === undefined ? {} : { reasoningEffort: remembered.main.reasoningEffort }),
       })
       return next()
-```
-
-</details>
-
-**依据 3 · 源码核查**：[src/index.ts:1803-1843](https://github.com/Phant0Meow/dsh-meow-memory/blob/4b885996d40fc8f029cf35bae5e8f989b638c290/src/index.ts#L1803-L1843)
-
-旧版请求改写和条件恢复。
-
-<details>
-<summary>查看原文（41行）</summary>
-
-```text
+    })
     ctx.on('agent/request', async (payload: { agent?: { model?: { select?: unknown }; session?: { header?: SessionHeaderLike } } }, next: () => Promise<unknown>) => {
       const config = await next() as ModelRoute
       const agent = payload?.agent
@@ -418,21 +778,25 @@
       // 上方 pre-step select 承担，此处只透传（改了会整轮失败）。
       if (agent === undefined || typeof (agent as { model?: { select?: unknown } }).model?.select === 'function') return config
       if (agent.session?.header?.origin === 'subagent') return config
+```
+
+</details>
+
+**依据 4 · 源码核查**：[src/index.ts:2056-2082](https://github.com/Phant0Meow/dsh-meow-memory/blob/db18b7cbfcf5c11fd6c01bf2fb8d2880e0d5416a/src/index.ts#L2056-L2082)
+
+旧宿主请求路由改写和恢复。
+
+<details>
+<summary>查看原文（27行）</summary>
+
+```text
       const sid = sessionIdOfAgent(agent)
       const events = sessionEventsOf(agent.session as never)
       if (isMemoryTaskTurn(events)) {
         // 只在本会话还没记过时记：同一反思轮第 2 步起解析出的是我们写下的 delegate 路由，
-        // 记错会把 delegate 存成主模型（真机日志一次反思有 2 个 header）。无会话 id 不记（防串会话）。
+        // 记错会把 delegate 存成主模型（真机日志一次反思有 2 个 header）。
         const route: ModelRoute = { provider: spec.provider ?? config.provider, model: spec.model ?? config.model }
-        if (sid !== 'unknown' && !delegateRestore.has(sid)) {
-          delegateRestore.set(sid, { main: mainRouteOf(config), route })
-          // 进程级 Map 兜底上限（Map 保留插入序）：只保最近 MAX_DELEGATE_TRACKED 个会话
-          while (delegateRestore.size > MAX_DELEGATE_TRACKED) {
-            const oldest = delegateRestore.keys().next().value
-            if (oldest === undefined) break
-            delegateRestore.delete(oldest)
-          }
-        }
+        rememberOverride(sid, mainRouteOf(config), route)
         ctx.logger.info(`meow-memory: memory task turn → model override ${spec.provider ?? '(inherit)'}/${spec.model ?? ''}${resolved.delegate.effort === undefined ? ' (effort stripped)' : ` (effort ${resolved.delegate.effort})`}`)
         // #98：effort 随覆盖一并处理（ ReasoningEffortId 是模型声明的不透明值，无法
         // 在覆盖点探测目标模型支持什么——默认剥离，显式配置才下发）。
@@ -452,69 +816,19 @@
       ctx.logger.info(`meow-memory: restore main model ${remembered.main.provider}/${remembered.main.model} after memory task turn`)
       const { reasoningEffort: _inherited, ...rest } = config
       return { ...rest, provider: remembered.main.provider, model: remembered.main.model, ...(remembered.main.reasoningEffort === undefined ? {} : { reasoningEffort: remembered.main.reasoningEffort }) }
+    })
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[src/index.ts:572-589](https://github.com/Phant0Meow/dsh-meow-memory/blob/4b885996d40fc8f029cf35bae5e8f989b638c290/src/index.ts#L572-L589)
+**依据 5 · 源码核查**：[src/dream.ts:481-508](https://github.com/Phant0Meow/dsh-meow-memory/blob/db18b7cbfcf5c11fd6c01bf2fb8d2880e0d5416a/src/dream.ts#L481-L508)
 
-事件区分和尾部扫描。
-
-<details>
-<summary>查看原文（18行）</summary>
-
-```text
-function mainRouteOf(config: ModelRoute): ModelRoute {
-  return { provider: config.provider, model: config.model, ...(config.reasoningEffort === undefined ? {} : { reasoningEffort: String(config.reasoningEffort) }) }
-}
-
-// #71：覆盖之后用户是否亲手选过模型？宿主 selectForNextRequest 会 append model/selection。
-// 反向扫描：先撞到 model/selection = 用户选择（含选中 delegate 本身）；先撞到路由不等于
-// delegate 的 request/header = 覆盖之前的历史，结束（覆盖前后的 header 都是 delegate/主模型，
-// 不会误判）。零分配，O(尾部事件)。
-function userSelectedAfterOverride(events: readonly unknown[], route: ModelRoute): boolean {
-  for (let i = events.length - 1; i >= 0; i--) {
-    const e = events[i] as { type?: string; data?: { header?: { config?: ModelRoute } } } | undefined
-    if (e?.type === 'model/selection') return true
-    if (e?.type === 'request/header') {
-      const c = e.data?.header?.config
-      if (c?.provider !== route.provider || c?.model !== route.model) return false
-    }
-  }
-  return false
-```
-
-</details>
-
-#### 缺口
-
-- 新旧宿主 model/selection 实际来源与重启恢复未测
-  **影响**：下一普通轮可能需人工确认 provider/model
-  **进一步探讨**：在两代宿主分别跑整理、主动改模型、中止与重启，记录下一轮有效路由
-
-<a id="research-q03"></a>
-
-<a id="detail-section-13"></a>
-
-### Q03 · 怎样判断整理完成、主模型已恢复及净负担？
-
-**研究主题**：效果与总成本、采用判断、新假设与验证
-
-#### 完整回答
-
-正常梦境收尾先停止心跳，封存条目、标记 finish，再写真实 stamped/groups 计数。已中断分支按重试上限释放或封存；计数是封存量，不能替代事实质量、完整保留或模型费用。隔离项目用几条有原文的笔记复核记忆和实际 provider，再比较人工笔记与自动注入时的模型请求、复核和退出负担。假设同时展示本轮有效模型和下一轮实际恢复可减少误判，基线是当前日志及用户模型控件；若对正确辨认无增益，不增加提示。异常时停用 delegate、暂停读入并回人工笔记。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[src/dream.ts:461-477](https://github.com/Phant0Meow/dsh-meow-memory/blob/4b885996d40fc8f029cf35bae5e8f989b638c290/src/dream.ts#L461-L477)
-
-正常收尾及日志计数边界。
+完成与中止共用封存收尾，回执独立于事实质量。
 
 <details>
-<summary>查看原文（17行）</summary>
+<summary>查看原文（28行）</summary>
 
 ```text
-/** 收尾：封存全部条目（updated_at=T）+ 清租约 + 记 last_dream_time。失败不阻塞（日志兜底）。 */
 function finalizeDream(db: ReturnType<typeof getDb>, sessionId: string, workspace: string, dir: string, T: number, reason: 'done' | 'aborted', groupsCount: number, onDreamState?: DreamStateCallback): void {
   stopDreamHeartbeat(sessionId) // 租约即清，心跳立刻退役（不等下一个 60s tick 自愈）
   try {
@@ -531,18 +845,38 @@ function finalizeDream(db: ReturnType<typeof getDb>, sessionId: string, workspac
   } catch (e) {
     dreamLog(workspace, dir, `dream ${reason} finish error: ${String(e)}`)
   }
+}
+
+/** dream 轮被用户停止（aborted/interrupted）：立即收尾，不再推进下一组。
+ *  与旧 currentDream 不同——这里没有会卡死的内存态，收尾后 DB 租约即清。 */
+export function abortDream(agent: unknown, dir = '.dsh-meow', onDreamState?: DreamStateCallback): void {
+  const sessionId = (agent as { session?: { header?: { id?: string } } })?.session?.header?.id
+  const ws = (agent as { session?: { header?: { cwd?: string } } })?.session?.header?.cwd
+  if (typeof sessionId !== 'string' || typeof ws !== 'string' || ws.length === 0) return
+  const db = getDb(ws, dir)
+  const lease = db.getDreamLease(sessionId)
+  if (lease === null) return // 没有进行中 dream
+  finalizeDream(db, sessionId, ws, dir, lease.T, 'aborted', lease.group_idx + 1, onDreamState)
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[src/dream.ts:631-645](https://github.com/Phant0Meow/dsh-meow-memory/blob/4b885996d40fc8f029cf35bae5e8f989b638c290/src/dream.ts#L631-L645)
+**依据 6 · 源码核查**：[src/dream.ts:642-658](https://github.com/Phant0Meow/dsh-meow-memory/blob/db18b7cbfcf5c11fd6c01bf2fb8d2880e0d5416a/src/dream.ts#L642-L658)
 
-中断重试或封存回执。
+无进展的有限重试及封存分支。
 
 <details>
-<summary>查看原文（15行）</summary>
+<summary>查看原文（17行）</summary>
 
 ```text
+export function recoverInterruptedDream(db: ReturnType<typeof getDb>, sessionId: string, workspace: string, dir = '.dsh-meow'): number {
+  const lease = db.getDreamLease(sessionId)
+  const w = db.getWindow(sessionId)
+  const T = lease ? lease.T : w && w.last_event_time > 0 ? w.last_event_time : Date.now()
+  const progressed = lease !== null && lease.group_idx > 0
+  if (!progressed) {
+    const fails = db.recordDreamFailure(sessionId, T)
+    if (fails < DREAM_MAX_ATTEMPTS) {
       db.releaseDream(sessionId)
       dreamLog(workspace, dir, `dream recovered zero-progress session=${shortSessionId(sessionId)} fails=${fails}/${DREAM_MAX_ATTEMPTS} -> released (retry next sweep)`)
       return 0
@@ -552,19 +886,340 @@ function finalizeDream(db: ReturnType<typeof getDb>, sessionId: string, workspac
   }
   const stamped = db.stampDream(sessionId, T)
   db.finishDream(sessionId, Date.now())
-  db.logDream(
-    `window dream recovered (interrupted): ${shortSessionId(sessionId)} stamped=${stamped} T=${new Date(T).toISOString()}`,
-    { stamped }, // #108：changes 落真实计数，不再硬编码空对象
-  )
-  dreamLog(workspace, dir, `dream recovered session=${shortSessionId(sessionId)} stamped=${stamped}`)
-  return stamped
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[src/index.ts:1790-1801](https://github.com/Phant0Meow/dsh-meow-memory/blob/4b885996d40fc8f029cf35bae5e8f989b638c290/src/index.ts#L1790-L1801)
+**依据 7 · 源码核查**：[src/index.ts:1389-1390](https://github.com/Phant0Meow/dsh-meow-memory/blob/db18b7cbfcf5c11fd6c01bf2fb8d2880e0d5416a/src/index.ts#L1389-L1390)
 
-已有主模型恢复观测点。
+整理预算为 30 步与 6 步宽限。
+
+```text
+  const PLUGIN_TURN_STEP_CAP = 30
+  const PLUGIN_TURN_STEP_CAP_GRACE = 6
+```
+
+**依据 8 · 源码核查**：[src/index.ts:1471-1504](https://github.com/Phant0Meow/dsh-meow-memory/blob/db18b7cbfcf5c11fd6c01bf2fb8d2880e0d5416a/src/index.ts#L1471-L1504)
+
+区分传输重试与上下文持续失败，后者恢复模型并走失败计数。
+
+<details>
+<summary>查看原文（34行）</summary>
+
+```text
+      if (t === 'turn/end' && (event.data as { reason?: { kind?: string; error?: { code?: unknown; message?: unknown } } | undefined })?.reason?.kind === 'error') {
+        const pluginTurn = isPluginTurn.get(sid) === true
+        const nakedTurn = turnHadMessage.get(sid) === false // turn/start 已见、其后零消息
+        if ((pluginTurn || nakedTurn) && typeof cwd === 'string' && existsSync(memoryDbPath(cwd, resolved.projectDir))) {
+          // #106：TRANSPORT（断网/睡眠唤醒补发）是环境性失败，不该烧语义性重试预算
+          //（3 次封存）——释放租约不计数，下个 sweep 自动重试（与 dream 轮
+          // endReason==='error' 分支的 releaseDream 同语义，v0.26.0 断网教训）。
+          // 宿主 dsh-llm-pi-ai 的 classifyPiAiError 把网络类失败统一归码 TRANSPORT；
+          // message 正则兜底老宿主可能不填 code 的形状。
+          const errCode = String((event.data as { reason?: { error?: { code?: unknown } } })?.reason?.error?.code ?? '')
+          const errMsg = String((event.data as { reason?: { error?: { message?: unknown } } })?.reason?.error?.message ?? '')
+          const cwFail = isContextWindowError(errCode, errMsg)
+          if (errCode === 'TRANSPORT' || (!cwFail && /transport|network|connection|ECONN/i.test(errMsg))) {
+            // TRANSPORT/网络类（#106）：瞬态——释放租约不计数，下个 sweep 自动重试
+            try {
+              getDb(cwd, resolved.projectDir).releaseDream(sid)
+              appendFileSync(join(cwd, resolved.projectDir, 'dream-debug.log'), `[${new Date().toISOString()}] dream transport-fail sid=${shortSessionId(sid)} -> released (not counted, #106)\n`)
+            } catch { /* 释放失败不阻塞 */ }
+            broadcast.broadcast(sid, 'active')
+          } else if (cwFail) {
+            // #118：context-window/egress-fuse = 持续性环境失败（重试必然复现）。
+            // #110 曾定「释放不计数」，#118 实测那是无限重试循环 + 会话卡死在 delegate
+            // 模型上——改为计入封存预算（DREAM_MAX_ATTEMPTS 次止损封存），并立即还原
+            // 主模型（不还原则普通轮全部 413，「原地卡死」）。
+            const restored = restoreMainModelFor(sid)
+            const outcome = handleMemoryTurnFailure(getDb(cwd, resolved.projectDir), sid, cwd, resolved.projectDir)
+            try {
+              appendFileSync(join(cwd, resolved.projectDir, 'dream-debug.log'), `[${new Date().toISOString()}] dream context-window-fail sid=${shortSessionId(sid)} restored=${restored} outcome=${outcome} (#118)\n`)
+            } catch { /* 日志失败不阻塞 */ }
+            broadcast.broadcast(sid, 'active')
+          } else {
+            const outcome = handleMemoryTurnFailure(getDb(cwd, resolved.projectDir), sid, cwd, resolved.projectDir)
+            if (outcome !== 'none') broadcast.broadcast(sid, 'active') // 摘掉 dreaming 呼吸灯（重试/封存状态由后续 sweep 表达）
+          }
+```
+
+</details>
+
+**依据 9 · 源码核查**：[src/index.ts:1553-1598](https://github.com/Phant0Meow/dsh-meow-memory/blob/db18b7cbfcf5c11fd6c01bf2fb8d2880e0d5416a/src/index.ts#L1553-L1598)
+
+步数执行限额与前置熔断，提醒只渲染至当前请求。
+
+<details>
+<summary>查看原文（46行）</summary>
+
+```text
+    let capN = 0
+    if (capActive) {
+      // 熔断闩：本组已硬熔断后（宿主理论上会因抛错结束 turn）若 pre-step 再次到达，
+      // 继续拒绝每一步，不给退化循环重启预算的机会（重置只走 marker/turn-start）。
+      if (pluginTurnCapAbort.get(capSid) === true) {
+        throw new Error(`[meow-memory] 整理轮步数硬上限触发（${PLUGIN_TURN_STEP_CAP}+${PLUGIN_TURN_STEP_CAP_GRACE} 步）——提醒收尾后仍持续调用工具，判定模型退化循环，熔断本轮 (#120)`)
+      }
+      capN = (pluginTurnSteps.get(capSid) ?? 0) + 1
+      pluginTurnSteps.set(capSid, capN)
+      if (capN > PLUGIN_TURN_STEP_CAP + PLUGIN_TURN_STEP_CAP_GRACE) {
+        // 硬熔断：第 cap+1 步已 request-scoped 提醒收尾，再超 GRACE 步仍持续调用工具
+        // → 拒绝执行本步（turn error 收尾）。失败计数走 handleMemoryTurnFailure
+        //（3 次止损封存）；抛错后宿主 turn/end error 分支会再调一次，无租约时 'none' 幂等。
+        pluginTurnSteps.delete(capSid)
+        pluginTurnCapAbort.set(capSid, true)
+        let outcome: string = 'none'
+        if (typeof capWs === 'string' && capWs.length > 0) {
+          try { outcome = handleMemoryTurnFailure(getDb(capWs, resolved.projectDir), capSid, capWs, resolved.projectDir) } catch { /* 计数失败不阻塞熔断 */ }
+          try {
+            appendFileSync(join(capWs, resolved.projectDir, 'dream-debug.log'),
+              `[${new Date().toISOString()}] dream step-cap abort sid=${shortSessionId(capSid)} steps=${PLUGIN_TURN_STEP_CAP}+${PLUGIN_TURN_STEP_CAP_GRACE} outcome=${outcome} (#120)\n`)
+          } catch { /* 日志失败不阻塞 */ }
+          broadcast.broadcast(capSid, 'active') // 摘掉 dreaming 呼吸灯（封存/重试状态由后续 sweep 表达）
+        }
+        ctx.logger.warn(`[meow-memory] 整理轮步数硬上限触发（${PLUGIN_TURN_STEP_CAP}+${PLUGIN_TURN_STEP_CAP_GRACE} 步）——提醒收尾后仍持续调用工具，判定模型退化循环，熔断本轮 (#120)`)
+        throw new Error(`[meow-memory] 整理轮步数硬上限触发（${PLUGIN_TURN_STEP_CAP}+${PLUGIN_TURN_STEP_CAP_GRACE} 步）——提醒收尾后仍持续调用工具，判定模型退化循环，熔断本轮 (#120)`)
+      }
+    }
+    const decision = await next()
+    if (capActive && capN === PLUGIN_TURN_STEP_CAP + 1) {
+      // 超限提醒（只在恰好第 cap+1 步注入一次；marker 重置后新组可再次触发）：
+      // request-scoped 注入「立即收尾」指令（不落会话日志、不落库、不动计数）。
+      // 合规模型本步即收尾 → dream 正常推进下一组；退化模型无视提醒 → GRACE 步后硬熔断。
+      try {
+        if (typeof capWs === 'string' && capWs.length > 0) {
+          appendFileSync(join(capWs, resolved.projectDir, 'dream-debug.log'),
+            `[${new Date().toISOString()}] dream step-cap steer sid=${shortSessionId(capSid)} step=${PLUGIN_TURN_STEP_CAP + 1}\n`)
+        }
+      } catch { /* 日志失败不阻塞 */ }
+      if (decision?.kind === 'enter' && Array.isArray(decision.messages)) {
+        const wrapUp = createUserMessage({
+          content: [{ type: 'text', text: `（meow-memory 整理轮已达 ${PLUGIN_TURN_STEP_CAP} 步上限：请立即停止调用工具，直接给出一句简短收尾文本并结束本轮。）` }],
+          source: PLUGIN_SOURCE,
+        })
+        return { ...decision, messages: [...decision.messages, wrapUp] } as typeof decision
+      }
+```
+
+</details>
+
+**依据 10 · 源码核查**：[src/index.ts:1815-1839](https://github.com/Phant0Meow/dsh-meow-memory/blob/db18b7cbfcf5c11fd6c01bf2fb8d2880e0d5416a/src/index.ts#L1815-L1839)
+
+收尾窗口先行恢复及下步兜底。
+
+<details>
+<summary>查看原文（25行）</summary>
+
+```text
+  const turnStoppingCore = (agent: any, turn?: number): void => {
+    const t0 = Date.now()
+    if (agent.session.header.origin === 'subagent') return // 子代理不参与（origin 权威判定）
+    registerLiveAgent(agent)
+    const sidTs = sessionIdOfAgent(agent)
+    // #110 复测问题 3 的根治之一：memory 任务轮**收尾时**就把主模型 select 回去——
+    // 下一轮第 1 步的 current() 读到主模型，恢复不再晚一步（此前恢复只在下一个
+    // 普通请求的 pre-step 里发生）。用户在轮内改选过模型（current ≠ delegate 路由）
+    // 则不动，配对留给 pre-step 路径按 #71 守卫判断放行。
+    if (delegateRestore.has(sidTs) && typeof (agent as { model?: { select?: unknown } }).model?.select === 'function') {
+      try {
+        const remembered = delegateRestore.get(sidTs)!
+        const cur = mainRouteOf((agent as unknown as { model: { current: () => ModelRoute | undefined } }).model.current() ?? {})
+        if (cur.provider === remembered.route.provider && cur.model === remembered.route.model) {
+          ;(agent as unknown as { model: { select: (s: ModelRoute) => void } }).model.select({
+            provider: remembered.main.provider,
+            model: remembered.main.model,
+            ...(remembered.main.reasoningEffort === undefined ? {} : { reasoningEffort: remembered.main.reasoningEffort }),
+          })
+          delegateRestore.delete(sidTs)
+          ctx.logger.info(`meow-memory: restore main model ${remembered.main.provider}/${remembered.main.model} at memory turn end (#110)`)
+        }
+        // cur ≠ delegate 路由 = 用户轮内改选：不还原、配对保留，pre-step 路径按 #71 放行
+      } catch { /* select 不可用：pre-step 路径兜底 */ }
+    }
+```
+
+</details>
+
+**依据 11 · 源码核查**：[src/index.ts:1857-1869](https://github.com/Phant0Meow/dsh-meow-memory/blob/db18b7cbfcf5c11fd6c01bf2fb8d2880e0d5416a/src/index.ts#L1857-L1869)
+
+另一错误事件也识别持续失败，普通分支释放。
+
+<details>
+<summary>查看原文（13行）</summary>
+
+```text
+        // - TRANSPORT/网络类 = 瞬态：释放租约不计数，下个 sweep 自动重试（#106，
+        //   2026-09-05 教训：断网封存会让一次故障永久吞掉窗口的 dream）；
+        // - context-window/egress-fuse 类 = 持续性环境失败：计入封存预算（3 次止损），
+        //   与 session/event error 分支同口径——双路径谁先到谁计数，另一方租约已放
+        //   返回 'none'，恰好计一次。主模型还原在上方 #110 收尾块已完成。
+        const err = lastTurnErrorInfo(sessionEventsOf(agent.session))
+        if (wsTs && sidTs && err !== null && isContextWindowError(err.code, err.message)) {
+          try { handleMemoryTurnFailure(getDb(wsTs, resolved.projectDir), sidTs, wsTs, resolved.projectDir) } catch { /* 兜底 */ }
+          return
+        }
+        try {
+          if (wsTs && sidTs) getDb(wsTs, resolved.projectDir).releaseDream(sidTs)
+        } catch { /* 释放失败不阻塞（租约 30min 过期自愈兜底） */ }
+```
+
+</details>
+
+**依据 12 · 源码核查**：[src/index.ts:1967-1985](https://github.com/Phant0Meow/dsh-meow-memory/blob/db18b7cbfcf5c11fd6c01bf2fb8d2880e0d5416a/src/index.ts#L1967-L1985)
+
+首步失败恢复须有活代理、路由能力及匹配的当前模型。
+
+<details>
+<summary>查看原文（19行）</summary>
+
+```text
+  const restoreMainModelFor = (sid: string): boolean => {
+    const agent = getLiveAgent(sid) as { model?: { current?: () => ModelRoute | undefined; select?: (s: ModelRoute) => void } } | undefined
+    if (agent === undefined || typeof agent.model?.select !== 'function' || typeof agent.model?.current !== 'function') return false
+    try {
+      const remembered = delegateRestore.get(sid)
+      if (remembered === undefined) return false
+      const cur = mainRouteOf((agent.model as { current: () => ModelRoute | undefined }).current() ?? {})
+      if (cur.provider === remembered.route.provider && cur.model === remembered.route.model) {
+        ;(agent.model as { select: (s: ModelRoute) => void }).select({
+          provider: remembered.main.provider,
+          model: remembered.main.model,
+          ...(remembered.main.reasoningEffort === undefined ? {} : { reasoningEffort: remembered.main.reasoningEffort }),
+        })
+        delegateRestore.delete(sid)
+        ctx.logger.info(`meow-memory: restore main model ${remembered.main.provider}/${remembered.main.model} after memory-turn failure (#118)`)
+        return true
+      }
+      return false // cur ≠ delegate 路由 = 用户轮内改选过：不还原（#71 守卫同款）
+    } catch { return false }
+```
+
+</details>
+
+**依据 13 · 源码核查**：[src/dream.ts:676-690](https://github.com/Phant0Meow/dsh-meow-memory/blob/db18b7cbfcf5c11fd6c01bf2fb8d2880e0d5416a/src/dream.ts#L676-L690)
+
+失败按租约结算，未持锁时无操作，超限封存否则释放。
+
+<details>
+<summary>查看原文（15行）</summary>
+
+```text
+export function handleMemoryTurnFailure(db: ReturnType<typeof getDb>, sessionId: string, workspace: string, dir = '.dsh-meow'): 'released' | 'sealed' | 'none' {
+  stopDreamHeartbeat(sessionId) // 无害：无心跳时空操作；有则立刻退役（release 后 touch 必 changes=0）
+  const lease = db.getDreamLease(sessionId)
+  if (lease === null) return 'none'
+  const fails = db.recordDreamFailure(sessionId, lease.T)
+  if (fails >= DREAM_MAX_ATTEMPTS) {
+    const stamped = db.stampDream(sessionId, lease.T)
+    db.finishDream(sessionId, Date.now())
+    dreamLog(workspace, dir, `dream turn-failed cap sid=${shortSessionId(sessionId)} fails=${fails} -> sealed (stamped=${stamped})`)
+    console.warn(`[meow-memory] dream 轮连续失败 ${fails} 次（窗口 ${shortSessionId(sessionId)}），已封存不再自动重试；详见 dream-debug.log`)
+    return 'sealed'
+  }
+  db.releaseDream(sessionId)
+  dreamLog(workspace, dir, `dream turn-failed sid=${shortSessionId(sessionId)} fails=${fails}/${DREAM_MAX_ATTEMPTS} -> released (retry next sweep)`)
+  return 'released'
+```
+
+</details>
+
+**依据 14 · 源码核查**：[src/index.ts:2263-2295](https://github.com/Phant0Meow/dsh-meow-memory/blob/db18b7cbfcf5c11fd6c01bf2fb8d2880e0d5416a/src/index.ts#L2263-L2295)
+
+fiber 和 dispose 公共注销，额外资源关闭在后者。
+
+<details>
+<summary>查看原文（33行）</summary>
+
+```text
+  const drainLifecycleDisposers = (): void => {
+    for (const dispose of toolDisposers) {
+      try {
+        dispose()
+      } catch { /* 注销失败不阻塞 */ }
+    }
+    for (const dispose of routeDisposers) {
+      try {
+        dispose()
+      } catch { /* 注销失败不阻塞 */ }
+    }
+    for (const dispose of commandDisposers) {
+      try {
+        dispose()
+      } catch { /* 注销失败不阻塞 */ }
+    }
+  }
+  ctx.effect(() => drainLifecycleDisposers)
+  ctx.on('dispose', () => {
+    drainLifecycleDisposers()
+    clearTimeout(routeTimer)
+    clearTimeout(commandTimer)
+    stopDream()
+    disposeDreamHeartbeats() // 热重载不残留 dream 租约心跳定时器
+    pluginTurnSteps.clear() // #120：热重载不残留整理轮步数计数/熔断闩（新实例重新计数）
+    pluginTurnCapAbort.clear()
+    broadcast.dispose()
+    try {
+      closeAllDbs()
+    } catch {
+      /* 关库失败不阻塞清理链 */
+    }
+  })
+```
+
+</details>
+
+#### 缺口
+
+- 没有各宿主的真实选模、短窗口首步故障、热停用重挂和一轮内同时收到两事件的证据
+  **影响**：不能确认失败临界点最多计一次、重启后仍使用用户原模型或仅解卷时后台工作已全部退出
+  **进一步探讨**：对照两代选模接口，依次做主动选模、网络短断、上下文拒绝、硬上限与禁用启用，捕捉事件、租约、模型路由及工具/路由注册状态
+
+<a id="research-q04"></a>
+
+<a id="detail-section-14"></a>
+
+### Q04 · 什么条件下适合试用，如何验证相关性收益而非只观察命中数？
+
+**研究主题**：采用判断、新假设与验证
+
+#### 完整回答
+
+先在隔离配置、非敏感工作区复制少量已核实的样本，保留独立 SQLite 副本。让人工看项目交接笔记作为参照，平行记录新旧两版的首轮和后续提示中实际出现的条目、遗漏事实、误注及人工纠正成本。默认先把整理和代理选模留到单独检验。把工作区信任、会话读入、写入、整理分别检查，切换和导入后读回数据库，避免以注入退出按钮推断停机。若误召依旧频繁、丢掉影响任务的记忆，或进程中断后路由无法确认，应停用相关档并改回人工原件。
+
+后续假设是在来源说明中呈现具体放行规则、词项和主题范围，以及整理前后的实际模型，从而让用户能解释误召并确认下一任务路由。现有快照已附带条目 ID，模型恢复分支只在日志且依进程状态；把两种可核对的证据出具给读者可能改善判断。以同一组项目、同一小套测试提问对照看见提示与否是否减少错误信任，若只增加阅读或提升自信而不减错误则应放弃。
+
+把整理模型恢复放到隔离测试后半段：先在短会话观察一次轮尾恢复，再用长度超过代理模型限制的旧会话模拟持续拒绝，和暂时中断的网络行为对照，分别核对马上恢复主模型、重试预算是否前进以及实际下一请求的路由。因故障被封存的记录应抽查内容，不可凭月亮状态跳过。禁用再启用时至少核工具及路由是否重新出现，以及整理是否还在运行。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[src/index.ts:1770-1782](https://github.com/Phant0Meow/dsh-meow-memory/blob/db18b7cbfcf5c11fd6c01bf2fb8d2880e0d5416a/src/index.ts#L1770-L1782)
+
+请求侧已有命中条目 ID。
+
+<details>
+<summary>查看原文（13行）</summary>
+
+```text
+        const db = getDb(ws, resolved.projectDir)
+        const hit = buildHitInjection(db, ws, sid, text, {
+          hitTopK: resolved.hitTopK,
+          hitStopwords: resolved.hitStopwords,
+          titleMax: resolved.titleMax,
+        }, resolved.projectDir)
+        try {
+          appendFileSync(join(ws, resolved.projectDir, 'dream-debug.log'), `[${new Date().toISOString()}] hit-chain pid=${process.pid} sid=${shortSessionId(sid)} textLen=${text.length} hit=${hit === null ? 'null' : 'yes'}\n`)
+        } catch { /* 日志失败不阻塞 */ }
+        if (hit !== null) {
+          const rewritten = [...decision.messages]
+          rewritten.splice(rewritten.indexOf(lastUser), 0, createMemorySnapshotMessage(hit.text, { kind: 'hit', ids: hit.injectedIds }))
+          return { ...decision, messages: rewritten }
+```
+
+</details>
+
+**依据 2 · 源码核查**：[src/index.ts:2036-2047](https://github.com/Phant0Meow/dsh-meow-memory/blob/db18b7cbfcf5c11fd6c01bf2fb8d2880e0d5416a/src/index.ts#L2036-L2047)
+
+恢复的前提与日志证据。
 
 <details>
 <summary>查看原文（12行）</summary>
@@ -586,10 +1241,101 @@ function finalizeDream(db: ReturnType<typeof getDb>, sessionId: string, workspac
 
 </details>
 
+**依据 3 · 源码核查**：[src/index.ts:1293-1307](https://github.com/Phant0Meow/dsh-meow-memory/blob/db18b7cbfcf5c11fd6c01bf2fb8d2880e0d5416a/src/index.ts#L1293-L1307)
+
+验证退出需覆盖工作区状态和不同操作开关。
+
+<details>
+<summary>查看原文（15行）</summary>
+
+```text
+  // 写档的整理轮豁免 = isPluginTurn（dream/reflect 指令轮的标记，本文件事件链维护）。
+  setMemoryToolGate({
+    refuseRead: (ws, sid) => {
+      if (workspaceDisabled(ws)) return '记忆对该工作区已停用（disabledWorkspaces 名单）：memory 工具不可用，请更换工作区或调整配置。'
+      if (isUntrustedMemoryWorkspace(ws)) return '此工作区自带未信任的外部记忆库（.dsh-meow 非本机创建，#64）：memory 工具已暂停。确认这是自己的项目，请让用户执行 /meow-trust 恢复。'
+      if (sid === null || !existsSync(memoryDbPath(ws, resolved.projectDir))) return null
+      return getDb(ws, resolved.projectDir).getMemoryScope(sid).inject ? '此窗口已停止读入记忆（记忆参与开关）：注入与检索均已关闭。' : null
+    },
+    refuseWrite: (ws, sid) => {
+      if (workspaceDisabled(ws)) return '记忆对该工作区已停用（disabledWorkspaces 名单）：写入被拒绝。'
+      if (isUntrustedMemoryWorkspace(ws)) return '此工作区自带未信任的外部记忆库（.dsh-meow 非本机创建，#64）：写入被拒绝。确认这是自己的项目，请让用户执行 /meow-trust 恢复。'
+      if (sid === null || !existsSync(memoryDbPath(ws, resolved.projectDir))) return null
+      if (isPluginTurn.get(sid) === true) return null // 整理轮豁免：整理轮写入跟随整理档（#38 联动）
+      return getDb(ws, resolved.projectDir).getMemoryScope(sid).write ? '此窗口已停止写入记忆（记忆参与开关）。' : null
+    },
+```
+
+</details>
+
+**依据 4 · 源码核查**：[src/index.ts:1480-1503](https://github.com/Phant0Meow/dsh-meow-memory/blob/db18b7cbfcf5c11fd6c01bf2fb8d2880e0d5416a/src/index.ts#L1480-L1503)
+
+两类失败的退出和重试条件不同。
+
+<details>
+<summary>查看原文（24行）</summary>
+
+```text
+          const errCode = String((event.data as { reason?: { error?: { code?: unknown } } })?.reason?.error?.code ?? '')
+          const errMsg = String((event.data as { reason?: { error?: { message?: unknown } } })?.reason?.error?.message ?? '')
+          const cwFail = isContextWindowError(errCode, errMsg)
+          if (errCode === 'TRANSPORT' || (!cwFail && /transport|network|connection|ECONN/i.test(errMsg))) {
+            // TRANSPORT/网络类（#106）：瞬态——释放租约不计数，下个 sweep 自动重试
+            try {
+              getDb(cwd, resolved.projectDir).releaseDream(sid)
+              appendFileSync(join(cwd, resolved.projectDir, 'dream-debug.log'), `[${new Date().toISOString()}] dream transport-fail sid=${shortSessionId(sid)} -> released (not counted, #106)\n`)
+            } catch { /* 释放失败不阻塞 */ }
+            broadcast.broadcast(sid, 'active')
+          } else if (cwFail) {
+            // #118：context-window/egress-fuse = 持续性环境失败（重试必然复现）。
+            // #110 曾定「释放不计数」，#118 实测那是无限重试循环 + 会话卡死在 delegate
+            // 模型上——改为计入封存预算（DREAM_MAX_ATTEMPTS 次止损封存），并立即还原
+            // 主模型（不还原则普通轮全部 413，「原地卡死」）。
+            const restored = restoreMainModelFor(sid)
+            const outcome = handleMemoryTurnFailure(getDb(cwd, resolved.projectDir), sid, cwd, resolved.projectDir)
+            try {
+              appendFileSync(join(cwd, resolved.projectDir, 'dream-debug.log'), `[${new Date().toISOString()}] dream context-window-fail sid=${shortSessionId(sid)} restored=${restored} outcome=${outcome} (#118)\n`)
+            } catch { /* 日志失败不阻塞 */ }
+            broadcast.broadcast(sid, 'active')
+          } else {
+            const outcome = handleMemoryTurnFailure(getDb(cwd, resolved.projectDir), sid, cwd, resolved.projectDir)
+            if (outcome !== 'none') broadcast.broadcast(sid, 'active') // 摘掉 dreaming 呼吸灯（重试/封存状态由后续 sweep 表达）
+```
+
+</details>
+
+**依据 5 · 源码核查**：[src/index.ts:2280-2295](https://github.com/Phant0Meow/dsh-meow-memory/blob/db18b7cbfcf5c11fd6c01bf2fb8d2880e0d5416a/src/index.ts#L2280-L2295)
+
+退出时注册解绑与后台资源清理来自不同钩子。
+
+<details>
+<summary>查看原文（16行）</summary>
+
+```text
+  ctx.effect(() => drainLifecycleDisposers)
+  ctx.on('dispose', () => {
+    drainLifecycleDisposers()
+    clearTimeout(routeTimer)
+    clearTimeout(commandTimer)
+    stopDream()
+    disposeDreamHeartbeats() // 热重载不残留 dream 租约心跳定时器
+    pluginTurnSteps.clear() // #120：热重载不残留整理轮步数计数/熔断闩（新实例重新计数）
+    pluginTurnCapAbort.clear()
+    broadcast.dispose()
+    try {
+      closeAllDbs()
+    } catch {
+      /* 关库失败不阻塞清理链 */
+    }
+  })
+```
+
+</details>
+
 #### 缺口
 
-- 单位合格项目续接的模型调用和人工核对成本未知
-  **影响**：不能将后台整理换成净节时承诺
-  **进一步探讨**：比较同一任务并计反思、梦境和纠错全部开销
+- 尚未验证来源说明的增益
+  **影响**：不可将设计假设计入采用分
+  **进一步探讨**：进行盲标注对照，记录误注识别率与额外审阅时间
 
 [返回分类](../../views/categories/RESEARCH-KNOWLEDGE.md) · [返回首页](../../../README.md)

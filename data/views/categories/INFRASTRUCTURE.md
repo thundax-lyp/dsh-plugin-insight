@@ -27,6 +27,7 @@
 | [Awesome DSH Plugins](#plugin-1333490005-root) | 按人工分类清单生成双语索引和可搜索静态插件目录 | [Q04](../../plugins/kejixiaoliang--awesome-dsh-plugins/INSIGHT.md#research-q04) [Q04](../../plugins/kejixiaoliang--awesome-dsh-plugins/INSIGHT.md#research-q04) 仅发现与跳转，安装目标另固定版本隔离验收。 |
 | [Axern](#plugin-1314587317-root) | 面向 Agent 评估、训练与数据合成的隔离沙箱执行平台 | 限定一次性非敏感评估任务，保存Run/Allocation ID、显式有限argv和输出，测试匿名/跨分配拒绝及取消/失联/重启后释放。 |
 | [billion-context-dsh](#plugin-1333322877-root) | 为 DSH 提供模型驱动的上下文压缩、恢复与压缩提示。 | [Q03](../../plugins/tyan66666--billion-context-dsh/INSIGHT.md#research-q03) 新部署保留宿主原生路径，既有安装先检查历史。 |
+| [Blue 终端组合](#plugin-1338641236-packages-bundle-blue) | 在 DSH 上提供可交互的终端会话、状态面板、覆盖层和插件扩展接口。 | 把归档固定提交用作 Cordis 组合和会话控制接线参照，实际宿主与程序包需另行验收。 |
 | [Browser4](#plugin-124882400-root) | 通过 Rust CLI 和浏览器后端提供网页交互与批量提取。 | [Q04](../../plugins/platonai--browser4/INSIGHT.md#research-q04) 从隔离只读站点开始，写操作状态不明时人工核查。 |
 | [chicheng-gate](#plugin-1334862230-root) | 以密码门禁、反向代理和 frpc 隧道把 DSH 暴露到远端。 | 当前不建议采用；不要在持有代码、凭据或生产访问权的 DSH 上暴露，优先使用 VPN/SSH 并等待独立安全审计。 |
 | [ClawMetry](#plugin-1156882085-root) | 读取多种Agent运行时会话日志，统一展示轨迹、工具调用、token和可用成本数据。 | DSH先观察：核合法reader和无敏感样本、逐事件覆盖及网络/控制/退出。 |
@@ -51,6 +52,7 @@
 | [DSH Balance](#plugin-1334193467-root) | 在 DeepSeek Harness 查询多供应方账户余额和模型，并按会话汇总本地用量及参考费用。 | 先在本机用一个可核对会话比较本地用量明细与供应商后台。 |
 | [DSH Bridge](#plugin-1337930857-root) | 通过局域网、隧道或聊天机器人，在手机上接入并继续本机 DeepSeek Harness 任务。 | 先观察非敏感测试宿主的一条受保护入口。 |
 | [DSH Capability Menu](#plugin-1339185691-root) | 按常驻、按需和禁用管理工具与技能 | [Q04](../../plugins/pkufudawei--dsh-capability-menu/INSIGHT.md#research-q04) 隔离 profile 对照三层策略及权限。 |
+| [DSH ChatGPT Subscription](#plugin-1334025844-root) | 在 DeepSeek Harness 中接入多种模型服务，集中管理账号、模型和配额，并提供进展与工作流扩展。 | [Q04](../../plugins/aa728848--dsh-chatgpt-subscription/INSIGHT.md#research-q04) 只对已获授权的单一路线核对身份、模型和单项退出。 |
 | [DSH Codex Auth](#plugin-1374007757-plugins-dsh-codex-auth-plugin) | 在 DSH 设置管理已授权的 Codex 登录，并同步宿主模型所需授权状态。 | [Q03](../../plugins/fnosp--fnos-dsh--plugins-dsh-codex-auth-plugin/INSIGHT.md#research-q03) 仅观察正常授权流程。 |
 | [DSH Codex Desktop](#plugin-1333748978-root) | 以 Electron 启动本地 DSH，在独立桌面窗口接入工作台和预置插件。 | [Q03](../../plugins/michengai--dsh-codex-desktop/INSIGHT.md#research-q03) 隔离测试首次启动和迁移。 |
 | [DSH Codex 订阅适配器](#plugin-1333528857-root) | 在 DSH 使用已授权的 Codex 模型和配套目录。 | 有正规订阅的 DSH 用户可先用离线目录观察可见模型。 |
@@ -65,12 +67,13 @@
 | [DSH Harbor](#plugin-1343028017-root) | 在 DeepSeek Harness 查看插件能力声明、源码线索、运行时注册信息与冲突，并可执行升级前兼容预检。 | [Q03](../../plugins/zseven-w--dsh-harbor/INSIGHT.md#research-q03) 先用本地报告核一项声明。 |
 | [DSH HoneyBee / DSHB](#plugin-1355618827-packages-dshb) | 在 DSH 中管理 SSH/Docker 节点并路由文件、命令与终端，提供工作区指令和多实例会话同步。 | [Q03](../../plugins/artenx--dsh-honeybee--packages-dshb/INSIGHT.md#research-q03) 保持观察。 |
 | [DSH Interconnect](#plugin-1333084899-root) | 通过持久 WebSocket 连接 DeepSeek Harness 实例，提供配对、会话发现和消息交接。 | [Q04](../../plugins/chinesezjc--dsh-interconnect/INSIGHT.md#research-q04) 用隔离双实例合成消息试用，超时先核对目标，不盲目重发。 |
+| [DSH Kiro](#plugin-1345093340-root) | 把 Kiro 模型供应线路接入 DeepSeek Harness，统一管理账号、模型选项和用量显示。 | [Q04](../../plugins/dat-lequoc--dsh-kiro/INSIGHT.md#research-q04) 先核许可和目录来源，再比较用量；任何账号或资费不清都回原客户端。 |
 | [DSH LLM Fallbacks](#plugin-1326942966-root) | 为 DeepSeek Harness 增加命名模型备用链，按失败码、时段与冷却策略选择备用模型。 | 只在可重放的非敏感只读任务试一条已批准的链。 |
 | [DSH MCP Manager](#plugin-1333306299-root) | 在 DeepSeek Harness 中管理 OAuth 或 stdio MCP 服务、工作区工具范围及按需工具。 | 关注已知两个工作区在 native 显示的工具集能否正确分开，使用无凭据且只读的受控服务。 |
 | [DSH MCP Manager](#plugin-1338080210-root) | 在当前 DSH profile 查看 MCP 服务状态，管理归属当前层的条目。 | 需要排查现有 MCP 条目的维护者可先看合并列表。 |
 | [DSH MemOS Bridge](#plugin-1340387345-root) | 通过 DSH 的 MCP 客户端连已有 MemOS 服务，并提供启动前检查。 | [Q03](../../plugins/swd146296--dsh-memos-bridge/INSIGHT.md#research-q03) 在测试实例分开核对连接退出与数据库中的测试条目 |
-| [DSH Multi Subscription Hub](#plugin-1334025844-root) | 集中订阅线路、账号池和模型运行配置 | [Q04](../../plugins/aa728848--dsh-chatgpt-subscription/INSIGHT.md#research-q04) 只观察已允许线路，隔离账号及原profile快照。 |
 | [DSH Net Proxy](#plugin-1334044795-root) | 在 DSH 内管理受管代理并观察部分宿主、桌面网络状态与流量。 | [Q03](../../plugins/mafeis--dsh-net-proxy/INSIGHT.md#research-q03) 在测试配置用自有站点核对停用后宿主网络状态 |
+| [DSH Observe](#plugin-1336147683-root) | 将 DSH 会话的回合、工具、模型调用和用量导出到 OpenTelemetry 或 Langfuse，并提供脱敏和离线缓冲。 | [Q04](../../plugins/perrylink--dsh-observe/INSIGHT.md#research-q04) 只在有授权和受控接收端的测试先看 PII 空样本。 |
 | [DSH Plugin Hub](#plugin-1340244547-root) | 在 DeepSeek Harness 设置中浏览社区插件，并管理本地安装、更新、卸载和任务日志。 | 先在可丢弃的 Web profile 中动一个已确认的包，保存操作结果并核对加载后的版本。 |
 | [DSH Plugin Radar](#plugin-1323404274-root) | 收集 DSH 插件候选，归并兼容性记录并发布可浏览目录与机器可读数据。 | [Q04](../../plugins/adamplatin123--dsh-plugin-radar/INSIGHT.md#research-q04) 先按固定提交读取少量候选，再回原仓核对版本和权限；数据日期或逐条证据不明时停止自动安装并人工查找。 |
 | [DSH Plugin Shop](#plugin-1345710688-packages-dsh-plugin-shop) | 在 DeepSeek Harness 中浏览插件目录、安装候选并管理已安装插件。 | [Q04](../../plugins/livxue--dsh-plugin-shop--packages-dsh-plugin-shop/INSIGHT.md#research-q04) 先浏览并核对身份，只有来源、版本与可退出条件均可查时才在隔离 profile 验证安装。 |
@@ -97,7 +100,6 @@
 | [DSH 插件工具管理](#plugin-1366979533-root) | 观察并管理当前会话的工具表，区分手动条目、宿主限制及派发守卫。 | 先只观察无敏感测试 profile，状态异常回宿主原有配置和日志，见 [Q05](../../plugins/ouli-1242--dsh-plugin-tool-management/INSIGHT.md#research-q05)。 |
 | [DSH 插件市场](#plugin-1333807290-root) | 在 DeepSeek Harness 中查找插件、比较兼容版本、安装和更新包，并管理配置备份和更新提醒。 | [Q06](../../plugins/dsh-market--dsh-market/INSIGHT.md#research-q06) 建议复制 Web profile，用一个非关键包验证固定来源、可以激活的版本及代表功能。 |
 | [DSH 用量与消耗](#plugin-1334268109-root) | 在 DSH 内记录逐调用 token 与缓存用量、估算费用、查询余额并导出历史。 | 在隔离本机先核一次已知模型请求，出现价格缺项或读档异常时停止把面板作为支出依据。 |
-| [DSH 订阅模型适配插件](#plugin-1333964468-root) | 将多个订阅 provider 的账号与可选候选池接入 DSH。 | [Q04](../../plugins/v1ki--dsh-plugin-subscriptions/INSIGHT.md#research-q04) 先限定候选可接收数据范围，状态不明则停池回直连。 |
 | [DSH 运维工具集](#plugin-1409893258-root) | 为 DeepSeek Harness 提供多种运维工具模式、本机状态诊断，以及可选的只读侧栏。 | [Q04](../../plugins/t-auto--dsh-ops/INSIGHT.md#research-q04) 建议先核对只读状态；真实宿主与权限边界未确认时保持既有 profile。 |
 | [dsh-agy](#plugin-1334109809-root) | 为 DSH 接入 Google Antigravity 模型服务，提供 OAuth、账号池、额度与用量管理及独立 CLI。 | 当前先观察。 |
 | [dsh-anatomy-panel](#plugin-1366089972-workspace-plugins-dsh-anatomy-panel) | 从 Agent-Body 运行时文件实时展示器官体征、心跳和脉冲的宿主网页。 | 限隔离本机开发 Host 观察，不能作为独立健康判据；共享可达环境应先核认证、渲染和来源状态。 |
@@ -106,7 +108,7 @@
 | [dsh-AuthInOne](#plugin-1333722443-root) | 在 DSH 原生模型与用量设置增加账号接入、模型切换和费用分析。 | [Q03](../../plugins/stormycry-cryp--dsh-authinone/INSIGHT.md#research-q03) 先现有 API Provider，再单账号授权验收。 |
 | [dsh-auto-mode](#plugin-1333939283-root) | 在 DSH 的 workspace-write 中为部分工具提供确定性与语义审批策略。 | [Q03](../../plugins/nanmicoder--dsh-auto-mode/INSIGHT.md#research-q03) 新配置使用适合任务的宿主手工模式，旧会话先备份后退出。 |
 | [dsh-balance-plugin（yxxbc）](#plugin-1334675743-root) | 在 DSH 中查询 DeepSeek 多账户余额、显示低余额提醒和本机会话用量，并提供插件管理入口。 | 先观察并核清凭据文件和HTTP管理权限，保持官方页面及原生管理为退路；不要用本地统计作为账单。 |
-| [dsh-builtin-browser](#plugin-1334400504-root) | 在 DSH 中为模型提供浏览器导航、页面操作和可选远程观看。 | [Q03](../../plugins/wqty123--dsh-browser/INSIGHT.md#research-q03) 从无登录页面开始。 |
+| [dsh-builtin-browser](#plugin-1334400504-root) | 在 DSH 对话中提供浏览器导航、页面操作、网页引用、人工接手和可选远程观看。 | 先对照两个隔离会话的公开资料、浏览器归属与引用，验证停用再考虑查看。 |
 | [dsh-cap-profile](#plugin-1349267122-root) | 扫描 DSH 本地会话历史，按模型展示工具调用、错误签名和时间范围对比。 | 先确认面板显示真实数据，再选数份脱敏会话核对调用、模型和错误归属；用它缩小排查范围。 |
 | [dsh-clean-desktop-shell-pro](#plugin-1389469406-root) | 将 DSH web profile 包装为 Electron 桌面壳，并增加后端自动启动、托盘退出选择与运行时准备。 | 隔离桌面 profile 分别验本地/远程、离线下载、托盘退出与升级后再替换原版。 |
 | [dsh-codex](#plugin-1333367960-root) | 通过插件自身 OAuth 凭据把 Codex 模型、搜索和图像能力接入 DSH。 | [Q03](../../plugins/yan-zero--dsh-codex/INSIGHT.md#research-q03) 单模型核心流程完成后再加可选能力。 |
@@ -122,6 +124,7 @@
 | [dsh-llm-workbuddy](#plugin-1333868738-root) | 为 DSH 提供 WorkBuddy API Key、账号登录和会话独立凭据选择。 | [Q03](../../plugins/axiaohungry--dsh-llm-workbuddy/INSIGHT.md#research-q03) 单号验收后测试双号并发。 |
 | [dsh-login](#plugin-1336864972-root) | 为 DeepSeek Harness Web 提供多用户登录、账户管理与按角色控制的界面和会话访问。 | [Q03](../../plugins/islibaodong--dsh-login/INSIGHT.md#research-q03) 仅用私有隔离配置观察并核对常规角色动作。 |
 | [dsh-m](#plugin-1355583974-root) | 在 DeepSeek Harness 浏览社区和精选插件目录，管理安装和升级，并提供 Agent 工具与独立命令。 | 先使用临时 Web profile 安装一个已核实的包。 |
+| [dsh-mask](#plugin-1336541518-root) | 按匹配规则在 DSH 消息和工具回传文本中替换敏感字段，并允许将会话占位符还原到本地文件。 | 先用合成值核对模型、日志和文件；保留受控原始资料，不以映射恢复代替备份。 |
 | [dsh-mcp-connector](#plugin-1340838178-root) | 在 DeepSeek Harness 中管理 MCP 连接、授权和工具发现，支持 OAuth、API Key 与 HTTP／stdio。 | 在隔离配置中核对一个已有权限的只读查询。 |
 | [dsh-mcp-manager](#plugin-1336044501-packages-dsh-mcp-manager) | 在 DSH Web 中管理 MCP 服务目录、配置和生命周期。 | 先在回环的独立 profile 配置一个无需凭据的可信本地示例，核对作用域、连接与一次工具响应。 |
 | [dsh-mcp-panel](#plugin-1333768172-root) | 为官方MCP桥提供配置、诊断、备份写入和宿主管道试调用。 | [Q03](../../plugins/perrylink--dsh-mcp-panel/INSIGHT.md#research-q03) 只读trial和副本写入分开验收。 |
@@ -145,6 +148,7 @@
 | [dsh-plugin-marketplace](#plugin-1334156126-root) | 在 DeepSeek Harness Web 浏览 GitHub 插件候选，并管理 profile 插件安装与更新。 | [Q03](../../plugins/awesomehou--dsh-plugin-marketplace/INSIGHT.md#research-q03) 先隔离观察只读能力，按 [Q02](../../plugins/awesomehou--dsh-plugin-marketplace/INSIGHT.md#research-q02) 回避未核实写路径；需装固定版本时沿用已审查 CLI。 |
 | [dsh-plugin-mobile-gateway](#plugin-1338398749-root) | 为 DSH 提供设备配对、移动会话同步和可选实验传输。 | [Q03](../../plugins/clarklevis1995--dsh-plugin-mobile-gateway/INSIGHT.md#research-q03) 先只在受控 LAN 检查。 |
 | [dsh-plugin-proxy](#plugin-1374274543-root) | 为DSH提供直连、系统及HTTP/SOCKS手工代理设置，切换Undici全局路由并可导出子进程环境。 | 可信单一管理者且允许失败回原出口可试用。 |
+| [dsh-plugin-subscriptions](#plugin-1333964468-root) | 将多个已有订阅账号的模型接入 DSH，提供账号配置、可选模型池与本地用量看板。 | 先用单账号验证非敏感任务、模型和回执。 |
 | [DSH-Portable](#plugin-1333591877-root) | 提供便携DSH桌面运行环境、分离更新及数据维护工具。 | [Q03](../../plugins/wsl043--dsh-portable/INSIGHT.md#research-q03) 稳定线同平台副本演练后再搬日常数据。 |
 | [dsh-proxy](#plugin-1334882617-root) | 为 DSH Web 提供带认证的局域网反向代理入口。 | 限可信隔离网或先在回环做演练，固定入口、设置两项测试凭据，保留上游令牌，用第二设备检查无效凭据拒绝、WebSocket 和实际关停。 |
 | [dsh-purge Community](#plugin-1421822085-root) | 集中管理 DSH 提示词、补丁状态和备份的宿主插件。显式应用可改写宿主审批及文件写入策略。 | [Q01](../../plugins/kingcharleslzy-ai--dsh-purge/INSIGHT.md#research-q01) 适合持有独立宿主副本的维护者先观察状态入口。 |
@@ -496,6 +500,22 @@
 > **建议**：[Q04](../../plugins/tyan66666--billion-context-dsh/INSIGHT.md#research-q04) 在同一任务衡量保真与净 token。
 
 [查看完整分析](../../plugins/tyan66666--billion-context-dsh/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1338641236-packages-bundle-blue"></a>
+
+## [Blue 终端组合](../../plugins/dsh-blue--blue--packages-bundle-blue/INSIGHT.md)
+
+[![GitHub ★ 20](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=20&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/dsh-blue/blue) [![npm 30d 965](https://img.shields.io/static/v1?label=npm+30d&message=965&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@dsh-blue/blue) [![最新发布 2026-08-31](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-08-31&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@dsh-blue/blue)
+
+> **用途**：适合研究可扩展 DSH 终端或复盘如何接回同一原生会话的开发者。
+
+> **亮点**：将终端显示与会话控制组合在普通 Cordis 服务图上，第三方可以复用与正式终端组件相同的面板接口。[Q01](../../plugins/dsh-blue--blue--packages-bundle-blue/INSIGHT.md#research-q01) [Q02](../../plugins/dsh-blue--blue--packages-bundle-blue/INSIGHT.md#research-q02)
+
+> **思考**：终端请求依赖固定宿主和启动器，普通 Cordis 扩展并未增加独立的安全隔离。归档版本的发布和兼容也需重新审查。[Q02](../../plugins/dsh-blue--blue--packages-bundle-blue/INSIGHT.md#research-q02) [Q03](../../plugins/dsh-blue--blue--packages-bundle-blue/INSIGHT.md#research-q03)
+
+> **建议**：为可见构建、注入、会话选择和退出分别出具可运行的兼容结果，可能帮助维护者缩小升级失败范围。[Q03](../../plugins/dsh-blue--blue--packages-bundle-blue/INSIGHT.md#research-q03)
+
+[查看完整分析](../../plugins/dsh-blue--blue--packages-bundle-blue/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-124882400-root"></a>
 
@@ -881,6 +901,22 @@
 
 [查看完整分析](../../plugins/pkufudawei--dsh-capability-menu/INSIGHT.md) · [返回表格](#category-index)
 
+<a id="plugin-1334025844-root"></a>
+
+## [DSH ChatGPT Subscription](../../plugins/aa728848--dsh-chatgpt-subscription/INSIGHT.md)
+
+[![GitHub ★ 109](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=109&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Aa728848/dsh-chatgpt-subscription) [![npm 30d 28,075](https://img.shields.io/static/v1?label=npm+30d&message=28%2C075&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@eddyskywalker/dsh-chatgpt-subscription) [![最新发布 2026-12-03](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-03&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@eddyskywalker/dsh-chatgpt-subscription)
+
+> **用途**：已有多种可合法使用的服务账号的 DSH 操作者，希望在同一处管理模型选择、认证和调用状态。
+
+> **亮点**：[Q01](../../plugins/aa728848--dsh-chatgpt-subscription/INSIGHT.md#research-q01) 通过线路自己的模型目录、端点和设置共享宿主选择入口。[Q02](../../plugins/aa728848--dsh-chatgpt-subscription/INSIGHT.md#research-q02) 将请求错误与账号状态、流并发进行联动。
+
+> **思考**：[Q03](../../plugins/aa728848--dsh-chatgpt-subscription/INSIGHT.md#research-q03) 的平台存储和单账号退出差异加重维护，[Q04](../../plugins/aa728848--dsh-chatgpt-subscription/INSIGHT.md#research-q04) 还需核对装入的运行时扩展和兼容范围。
+
+> **建议**：[Q04](../../plugins/aa728848--dsh-chatgpt-subscription/INSIGHT.md#research-q04) 建议对一条许可线路的配置、费用和退出进行成套对照，再判断独立管理是否降低接入负担。
+
+[查看完整分析](../../plugins/aa728848--dsh-chatgpt-subscription/INSIGHT.md) · [返回表格](#category-index)
+
 <a id="plugin-1374007757-plugins-dsh-codex-auth-plugin"></a>
 
 ## [DSH Codex Auth](../../plugins/fnosp--fnos-dsh--plugins-dsh-codex-auth-plugin/INSIGHT.md)
@@ -1105,6 +1141,22 @@
 
 [查看完整分析](../../plugins/chinesezjc--dsh-interconnect/INSIGHT.md) · [返回表格](#category-index)
 
+<a id="plugin-1345093340-root"></a>
+
+## [DSH Kiro](../../plugins/dat-lequoc--dsh-kiro/INSIGHT.md)
+
+[![GitHub ★ 20](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=20&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/dat-lequoc/dsh-kiro)
+
+> **用途**：已获服务许可、希望在原生 DSH 工作流中管理 Kiro 模型和账号的用户。
+
+> **亮点**：[Q01](../../plugins/dat-lequoc--dsh-kiro/INSIGHT.md#research-q01) 将模型发现和账号配置放进宿主工作流，[Q02](../../plugins/dat-lequoc--dsh-kiro/INSIGHT.md#research-q02) 区分自管和独立凭据范围。
+
+> **思考**：[Q02](../../plugins/dat-lequoc--dsh-kiro/INSIGHT.md#research-q02) 退出插件自管账号仍可能回落到独立缓存，[Q03](../../plugins/dat-lequoc--dsh-kiro/INSIGHT.md#research-q03) 的 Token 显示可能是近似估算。
+
+> **建议**：[Q04](../../plugins/dat-lequoc--dsh-kiro/INSIGHT.md#research-q04) 建议将来源、能力及计量可靠性明确显示，测试是否减少误用和排查。
+
+[查看完整分析](../../plugins/dat-lequoc--dsh-kiro/INSIGHT.md) · [返回表格](#category-index)
+
 <a id="plugin-1326942966-root"></a>
 
 ## [DSH LLM Fallbacks](../../plugins/omdsh-dev--dsh-llm-fallbacks/INSIGHT.md)
@@ -1169,22 +1221,6 @@
 
 [查看完整分析](../../plugins/swd146296--dsh-memos-bridge/INSIGHT.md) · [返回表格](#category-index)
 
-<a id="plugin-1334025844-root"></a>
-
-## [DSH Multi Subscription Hub](../../plugins/aa728848--dsh-chatgpt-subscription/INSIGHT.md)
-
-[![GitHub ★ 83](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=83&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Aa728848/dsh-chatgpt-subscription) [![npm 30d 23,131](https://img.shields.io/static/v1?label=npm+30d&message=23%2C131&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@eddyskywalker/dsh-chatgpt-subscription) [![最新发布 2026-11-04](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-04&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@eddyskywalker/dsh-chatgpt-subscription)
-
-> **用途**：多订阅用户希望统一模型和账号管理。
-
-> **亮点**：[Q01](../../plugins/aa728848--dsh-chatgpt-subscription/INSIGHT.md#research-q01) 集中管理与按调用目录绑定账号请求。
-
-> **思考**：[Q03](../../plugins/aa728848--dsh-chatgpt-subscription/INSIGHT.md#research-q03) 根包面积大，Linux明文与多存储留存需核对，授权依线路。
-
-> **建议**：[Q05](../../plugins/aa728848--dsh-chatgpt-subscription/INSIGHT.md#research-q05) 单线路管理可减少切换摩擦，净收益待测。
-
-[查看完整分析](../../plugins/aa728848--dsh-chatgpt-subscription/INSIGHT.md) · [返回表格](#category-index)
-
 <a id="plugin-1334044795-root"></a>
 
 ## [DSH Net Proxy](../../plugins/mafeis--dsh-net-proxy/INSIGHT.md)
@@ -1200,6 +1236,22 @@
 > **建议**：[Q03](../../plugins/mafeis--dsh-net-proxy/INSIGHT.md#research-q03) 故障诊断时间有可能缩短，前提是范围和权限可以核对
 
 [查看完整分析](../../plugins/mafeis--dsh-net-proxy/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1336147683-root"></a>
+
+## [DSH Observe](../../plugins/perrylink--dsh-observe/INSIGHT.md)
+
+[![GitHub ★ 19](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=19&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/PerryLink/dsh-observe) [![npm 30d 3,654](https://img.shields.io/static/v1?label=npm+30d&message=3%2C654&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-observe) [![最新发布 2026-11-23](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-23&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-observe)
+
+> **用途**：需要在观测平台对 DSH 回合耗时、模型用量和工具错误进行关联定位的开发者。
+
+> **亮点**：[Q01](../../plugins/perrylink--dsh-observe/INSIGHT.md#research-q01) 将宿主事件投影映射到现成观测端点。[Q03](../../plugins/perrylink--dsh-observe/INSIGHT.md#research-q03) 用后台批处理把导出故障与会话落盘解耦。
+
+> **思考**：[Q02](../../plugins/perrylink--dsh-observe/INSIGHT.md#research-q02) 启用默认正文会包含模型上下文，脱敏存在范围；[Q03](../../plugins/perrylink--dsh-observe/INSIGHT.md#research-q03) 停采新记录不清空旧批次。
+
+> **建议**：[Q04](../../plugins/perrylink--dsh-observe/INSIGHT.md#research-q04) 设想提供独立停止采集、停止出流及队列回执，测试能否改善状态判断。
+
+[查看完整分析](../../plugins/perrylink--dsh-observe/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1340244547-root"></a>
 
@@ -1617,22 +1669,6 @@
 
 [查看完整分析](../../plugins/feiyang-dev--dsh-usage-plugin/INSIGHT.md) · [返回表格](#category-index)
 
-<a id="plugin-1333964468-root"></a>
-
-## [DSH 订阅模型适配插件](../../plugins/v1ki--dsh-plugin-subscriptions/INSIGHT.md)
-
-[![GitHub ★ 541](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=541&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/V1ki/dsh-plugin-subscriptions) [![npm 30d 11,004](https://img.shields.io/static/v1?label=npm+30d&message=11%2C004&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-plugin-subscriptions) [![最新发布 2026-10-29](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-10-29&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-plugin-subscriptions)
-
-> **用途**：面向已有适用订阅且希望在 DSH 会话中管理多账号的用户。
-
-> **亮点**：[Q02](../../plugins/v1ki--dsh-plugin-subscriptions/INSIGHT.md#research-q02) 接入多 provider 身份与账号管理，[Q03](../../plugins/v1ki--dsh-plugin-subscriptions/INSIGHT.md#research-q03) 支持有限流式回退；并不创造模型或订阅权益。
-
-> **思考**：[Q03](../../plugins/v1ki--dsh-plugin-subscriptions/INSIGHT.md#research-q03) 首包前回退仍可能让多个账号处理输入，不能保证 exactly-once 或状态隔离。
-
-> **建议**：[Q05](../../plugins/v1ki--dsh-plugin-subscriptions/INSIGHT.md#research-q05) 提议展示潜在接收账号及脱敏尝试状态，须以用户理解和泄漏对照。
-
-[查看完整分析](../../plugins/v1ki--dsh-plugin-subscriptions/INSIGHT.md) · [返回表格](#category-index)
-
 <a id="plugin-1409893258-root"></a>
 
 ## [DSH 运维工具集](../../plugins/t-auto--dsh-ops/INSIGHT.md)
@@ -1765,15 +1801,15 @@
 
 ## [dsh-builtin-browser](../../plugins/wqty123--dsh-browser/INSIGHT.md)
 
-[![GitHub ★ 167](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=167&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/wqty123/dsh-browser) [![npm 30d 30,360](https://img.shields.io/static/v1?label=npm+30d&message=30%2C360&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-builtin-browser) [![最新发布 2026-11-04](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-04&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-builtin-browser)
+[![GitHub ★ 218](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=218&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/wqty123/dsh-browser) [![npm 30d 34,363](https://img.shields.io/static/v1?label=npm+30d&message=34%2C363&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-builtin-browser) [![最新发布 2026-12-01](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-01&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-builtin-browser)
 
-> **用途**：需让 DSH Agent 操作浏览器并由人随时接手的开发者。
+> **用途**：适合在 DSH 中反复访问公开网页并把选区作为可回查依据、遇到不合格操作需要人工接手的用户。
 
-> **亮点**：[Q01](../../plugins/wqty123--dsh-browser/INSIGHT.md#research-q01) 将浏览器动作纳入任务会话与宿主工具。
+> **亮点**：把浏览器接手和引用组织到当前 DSH 会话，记录引用属主和来源，在载体不满足条件时返回解释。[Q01](../../plugins/wqty123--dsh-browser/INSIGHT.md#research-q01)
 
-> **思考**：[Q02](../../plugins/wqty123--dsh-browser/INSIGHT.md#research-q02) 只读画面仍可含敏感数据，需验证身份和会话边界。
+> **思考**：画面虽走认证和逐帧开关仍可能暴露已登录页面。密码库有不同的密钥保护档位，坏补丁规格跳过也不代表特定宿主可用。[Q02](../../plugins/wqty123--dsh-browser/INSIGHT.md#research-q02) [Q03](../../plugins/wqty123--dsh-browser/INSIGHT.md#research-q03)
 
-> **建议**：[Q04](../../plugins/wqty123--dsh-browser/INSIGHT.md#research-q04) 限定共享会话并验证是否减少误开。
+> **建议**：共享前并列会话、当前载体及到期状态，引用处说明源页和保存内容的关系，可能降低误开与误归因。[Q04](../../plugins/wqty123--dsh-browser/INSIGHT.md#research-q04)
 
 [查看完整分析](../../plugins/wqty123--dsh-browser/INSIGHT.md) · [返回表格](#category-index)
 
@@ -2016,6 +2052,22 @@
 > **建议**：将锁定目标、构建许可、提交、守卫和实际宿主加载分别展示，并对照当前状态页的错误归因，见 [Q05](../../plugins/iasiv5--dsh-m/INSIGHT.md#research-q05)。
 
 [查看完整分析](../../plugins/iasiv5--dsh-m/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1336541518-root"></a>
+
+## [dsh-mask](../../plugins/perrylink--dsh-mask/INSIGHT.md)
+
+[![GitHub ★ 21](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=21&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/PerryLink/dsh-mask) [![npm 30d 4,428](https://img.shields.io/static/v1?label=npm+30d&message=4%2C428&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-mask) [![最新发布 2026-11-24](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-24&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-mask)
+
+> **用途**：需要让 DSH 整理含格式化个人字段的低敏文本、且手部预处理反复出现的用户。[Q01](../../plugins/perrylink--dsh-mask/INSIGHT.md#research-q01)
+
+> **亮点**：将规则替换加入宿主的模型消息与工具结果接线，角色分开保留映射和可审计计数。[Q01](../../plugins/perrylink--dsh-mask/INSIGHT.md#research-q01)
+
+> **思考**：恢复冷载与首次重新遮罩不同，旧映射可能被替换；工具开始前和非文本数据不受结果钩子覆盖。[Q01](../../plugins/perrylink--dsh-mask/INSIGHT.md#research-q01) [Q02](../../plugins/perrylink--dsh-mask/INSIGHT.md#research-q02)
+
+> **建议**：可检验在重新遮罩前加载并验证映射代际是否减少旧占位符误还原，尚未实现。[Q05](../../plugins/perrylink--dsh-mask/INSIGHT.md#research-q05)
+
+[查看完整分析](../../plugins/perrylink--dsh-mask/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1340838178-root"></a>
 
@@ -2384,6 +2436,22 @@
 > **建议**：研究先构建再替换、失败关闭、dispatcher所有权和环境逐键恢复，比较误出口和恢复工时。当前未验证。详见[Q05](../../plugins/1624318455--dsh-plugin-proxy/INSIGHT.md#research-q05)。
 
 [查看完整分析](../../plugins/1624318455--dsh-plugin-proxy/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1333964468-root"></a>
+
+## [dsh-plugin-subscriptions](../../plugins/v1ki--dsh-plugin-subscriptions/INSIGHT.md)
+
+[![GitHub ★ 657](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=657&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/V1ki/dsh-plugin-subscriptions) [![npm 30d 20,195](https://img.shields.io/static/v1?label=npm+30d&message=20%2C195&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-plugin-subscriptions) [![最新发布 2026-11-24](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-24&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-plugin-subscriptions)
+
+> **用途**：频繁在多个已有授权订阅间切换的 DSH 用户，可以统一选择账号模型并核查用量来源。[Q01](../../plugins/v1ki--dsh-plugin-subscriptions/INSIGHT.md#research-q01)
+
+> **亮点**：统一账号模型入口，按数据形态给文本和图像设置不同的回退边界，并建立本地用量观察。[Q01](../../plugins/v1ki--dsh-plugin-subscriptions/INSIGHT.md#research-q01) [Q02](../../plugins/v1ki--dsh-plugin-subscriptions/INSIGHT.md#research-q02) [Q03](../../plugins/v1ki--dsh-plugin-subscriptions/INSIGHT.md#research-q03)
+
+> **思考**：首个内容前何时回退不能说明请求未到提供方；用量看板不覆盖宿主之外的账户使用。[Q02](../../plugins/v1ki--dsh-plugin-subscriptions/INSIGHT.md#research-q02) [Q03](../../plugins/v1ki--dsh-plugin-subscriptions/INSIGHT.md#research-q03)
+
+> **建议**：面向用户显示潜在数据接收对象与脱敏重试记录，可能降低误用，需对照用户理解与信息暴露。[Q05](../../plugins/v1ki--dsh-plugin-subscriptions/INSIGHT.md#research-q05)
+
+[查看完整分析](../../plugins/v1ki--dsh-plugin-subscriptions/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1333591877-root"></a>
 
@@ -4165,4 +4233,4 @@
 
 ## 更新时间
 
-2026-12-02
+2026-12-03
