@@ -61,6 +61,7 @@
 | [DSH Knowledge](#plugin-1336616218-root) | 为 DSH 提供本地或远程知识库、按会话范围召回、内容回写与 Web 管理。 | [Q04](../../plugins/lemoncat7--dsh-knowledge/INSIGHT.md#research-q04) 从固定公开资料的独立只读测试开始；来源无法确认时回读项目文档。 |
 | [DSH Local Memory](#plugin-1390103795-root) | 保留Hindsight项目分库，提供跨库查询、项目记忆状态总览与Git历史播种入口。 | 已有稳定daemon且库名唯一的多项目用户可试用，先显式指定少数库并核对事实；强隔离或同名项目应暂缓跨库汇总。 |
 | [DSH Memory](#plugin-1353352537-root) | 为 DSH 提供 Global 与 Workspace Markdown 记忆，以及历史会话整理。 | 先用隔离、无敏感的测试会话；整理后分别核对全局、工作区及回执，异常即停用并回到手工笔记。 |
+| [DSH Memory Eternal](#plugin-1341794356-root) | 将 DSH 会话内容整理为本地 Markdown 知识卡，提供检索、审核和回收管理。 | [Q04](../../plugins/eternalnight996--dsh-memory-eternal/INSIGHT.md#research-q04) 先在隔离库验证新增与追加，若无法核对批准状态或资料缺失，保留独立 Markdown 作为依据。 |
 | [DSH MSDS Chain](#plugin-1216014649-plugins-dsh) | 通过 MCP 桥将托管化学安全查询服务接入 DSH。 | [Q04](../../plugins/littleblakew--msds-chain-mcp--plugins-dsh/INSIGHT.md#research-q04) 仅作为待复核线索；任何化学处置先由合格人员核对最新原始 SDS 和现场条件。 |
 | [DSH Noema](#plugin-1334167430-root) | 将本地 Noema 记忆服务接入 DSH，支持检索与跨工具导入。 | [Q03](../../plugins/zseven-w--dsh-noema/INSIGHT.md#research-q03) 先隔离验证。 |
 | [DSH OpenContext](#plugin-1329484633-plugins-dsh-opencontext) | 将OpenContext记忆工具、自动捕获与有界证据召回接入DSH。 | [Q03](../../plugins/melandlabs--opencontext--plugins-dsh-opencontext/INSIGHT.md#research-q03) 单scope关闭捕获先核工具闭环。 |
@@ -157,7 +158,7 @@
 | [Memory Eternal](#plugin-1351908966-root) | 从 DSH 对话整理本地知识卡，并在后续会话按需召回或注入批准的核心卡。 | 在独立测试库关闭自动采集、自动召回提示和核心卡注入，保持插件总开关开启，再做一次已核查决策的主动召回。 |
 | [memsearch](#plugin-1153190876-root) | 为 Markdown 文件提供语义与关键词混合检索，支持增量索引、实时监视及多种嵌入后端。 | [Q04](../../plugins/zilliztech--memsearch/INSIGHT.md#research-q04) 对资料副本建独立集合，核对固定题集和原文。 |
 | [MemSearch DSH 跨会话记忆](#plugin-1153190876-plugins-dsh) | 从 DSH 会话捕获项目记忆，按需读回摘要和原会话，附候选技能审阅。 | 用无敏感内容试运行，首次决策仍回原文核查。 |
-| [Meow Memory](#plugin-1333986968-root) | 为 DeepSeek Harness 提供分层、跨会话项目记忆和自动整理。 | [Q03](../../plugins/phant0meow--dsh-meow-memory/INSIGHT.md#research-q03) 仅用非敏感项目比较注入和下一普通轮模型，不清楚时停用 delegate 与读入。 |
+| [Meow Memory](#plugin-1333986968-root) | 为 DeepSeek Harness 提供按工作区保存的分层记忆、会话上下文注入和后台整理。 | 先在非敏感项目核对命中和短 ID 回执，再对照整理收尾、暂时断网及持续上下文失败，核请求路由与数据库。 |
 | [Mimir](#plugin-1340749561-root) | 在DSH中组织文献、论文编译、实验和研究记录，提供工具与工作台，编译或任务状态不替代研究结果核验。 | [Q04](../../plugins/1692775560--dsh-mimir-academic-research/INSIGHT.md#research-q04) 现有DSH用户从本地论文副本编译诊断试用，核实际PDF与源修改；远端unknown不自动重提。 |
 | [MindMemOS](#plugin-1278033467-root) | 提供长期记忆服务、检索与写入接口，并通过CLI和Agent插件共享跨会话记忆。 | 有记忆服务运维能力且有跨任务复用需求的团队可用非敏感双用户样本试用；先核对身份、最终写回和错误恢复；若混用范围与纠错无法确认，继续明确的项目笔记或手动记忆。 |
 | [MinerU文档解析桥](#plugin-1328601495-root) | 把本地文档上传到外部MinerU服务，通过DSH模型工具查询异步任务并返回Markdown/结果路径。 | [Q03](../../plugins/huanlinoto--dsh-plugin-mineru/INSIGHT.md#research-q03)观察；可信服务和可丢弃小样前提下人工核验，不敏感批量无人值守。 |
@@ -974,6 +975,22 @@
 > **建议**：在冲突回执中显示两处写入的独立状态与版本，可能减少误判及不必要重试。[Q04](../../plugins/hr98w--dsh-memory/INSIGHT.md#research-q04)
 
 [查看完整分析](../../plugins/hr98w--dsh-memory/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1341794356-root"></a>
+
+## [DSH Memory Eternal](../../plugins/eternalnight996--dsh-memory-eternal/INSIGHT.md)
+
+[![GitHub ★ 20](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=20&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/EternalNight996/dsh-memory-eternal) [![npm 30d 1,459](https://img.shields.io/static/v1?label=npm+30d&message=1%2C459&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-memory-eternal) [![最新发布 2026-08-31](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-08-31&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-memory-eternal)
+
+> **用途**：需要多次查找旧项目决定的个人开发者希望将信息留在可独立编辑的本地库。
+
+> **亮点**：[Q01](../../plugins/eternalnight996--dsh-memory-eternal/INSIGHT.md#research-q01) 将捕获、Markdown 存储与按需召回接入 DSH。[Q02](../../plugins/eternalnight996--dsh-memory-eternal/INSIGHT.md#research-q02) 提供新卡状态和回收流程。
+
+> **思考**：[Q02](../../plugins/eternalnight996--dsh-memory-eternal/INSIGHT.md#research-q02) 直接追加保留旧卡批准状态，故审核不覆盖每次正文修改；同会话后台调度也出现待验证的漏记时序。
+
+> **建议**：[Q04](../../plugins/eternalnight996--dsh-memory-eternal/INSIGHT.md#research-q04) 设想为已批准卡新增独立待审更新，先对照是否降低错误注入而不拖慢项目查阅。
+
+[查看完整分析](../../plugins/eternalnight996--dsh-memory-eternal/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1216014649-plugins-dsh"></a>
 
@@ -2515,15 +2532,15 @@
 
 ## [Meow Memory](../../plugins/phant0meow--dsh-meow-memory/INSIGHT.md)
 
-[![GitHub ★ 388](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=388&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Phant0Meow/dsh-meow-memory) [![npm 30d 36,121](https://img.shields.io/static/v1?label=npm+30d&message=36%2C121&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/meow-memory) [![最新发布 2026-11-12](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-12&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/meow-memory)
+[![GitHub ★ 418](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=418&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Phant0Meow/dsh-meow-memory) [![npm 30d 30,881](https://img.shields.io/static/v1?label=npm+30d&message=30%2C881&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/meow-memory) [![最新发布 2026-11-24](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-24&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/meow-memory)
 
-> **用途**：反复在多个会话续接项目的用户，需要自动找回已核实的上下文。
+> **用途**：适合反复在新会话续接工程、希望核对已记录上下文与历史处理经验的 DSH 用户。
 
-> **亮点**：[Q01](../../plugins/phant0meow--dsh-meow-memory/INSIGHT.md#research-q01) 将工作区记忆和压缩重注入接回宿主；[Q02](../../plugins/phant0meow--dsh-meow-memory/INSIGHT.md#research-q02) 通过能力探测适配两代整理模型路由。
+> **亮点**：将工作区记忆接进请求与压缩恢复，0.33.4 将有关键词条目的准入从 token 重叠计数改成按命中词项，并增加写入时高频提醒。[Q01](../../plugins/phant0meow--dsh-meow-memory/INSIGHT.md#research-q01) [Q02](../../plugins/phant0meow--dsh-meow-memory/INSIGHT.md#research-q02)
 
-> **思考**：[Q02](../../plugins/phant0meow--dsh-meow-memory/INSIGHT.md#research-q02) 整理后恢复依赖进程内状态和宿主选择事件，[Q03](../../plugins/phant0meow--dsh-meow-memory/INSIGHT.md#research-q03) 封存计数不能证明内容正确。
+> **思考**：按词面准入可能误伤只有一个双字可信术语的请求。持续上下文失败会计次并封存，选模恢复依赖实际宿主事件和内存状态，须分别核对。[Q01](../../plugins/phant0meow--dsh-meow-memory/INSIGHT.md#research-q01) [Q03](../../plugins/phant0meow--dsh-meow-memory/INSIGHT.md#research-q03)
 
-> **建议**：[Q03](../../plugins/phant0meow--dsh-meow-memory/INSIGHT.md#research-q03) 试验并列显示整理模型与恢复后的实际模型是否减少错认，尚未验证。
+> **建议**：把放行的关键词来源与整理前后的实际模型分别公开给用户，可能减少把某条提示或界面状态当成真实依据的错误。[Q04](../../plugins/phant0meow--dsh-meow-memory/INSIGHT.md#research-q04)
 
 [查看完整分析](../../plugins/phant0meow--dsh-meow-memory/INSIGHT.md) · [返回表格](#category-index)
 
@@ -3043,4 +3060,4 @@
 
 ## 更新时间
 
-2026-12-02
+2026-12-03

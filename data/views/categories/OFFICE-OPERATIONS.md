@@ -20,7 +20,6 @@
 | [DeepSeek Harness GenUI](#plugin-1334554248-root) | 以可保存任务状态和受控桥接的生成应用承接多轮任务 | [Q04](../../plugins/pengyue-polaron--deepseek-harness-genui/INSIGHT.md#research-q04) 先测无外部权限表单，再测撤权与回退。 |
 | [DeepSeek Harness Intelligent UI](#plugin-1412721907-root) | 在 DSH 会话内生成可交互组件、更新视图和运行隔离小部件。 | 先用固定非敏感小表核对实际筛选和一次补丁，结果不符则恢复原表，见 [Q04](../../plugins/dreamfarer-space--deepseek-harness-intelligent-ui/INSIGHT.md#research-q04)。 |
 | [DSH DingTalk](#plugin-1340650048-root) | 把钉钉消息连接到 DeepSeek Harness，可用聊天机器人接收任务并返回模型答复。 | [Q04](../../plugins/dingtalk-real-ai--dsh-dingtalk/INSIGHT.md#research-q04) 当前观察一个个人测试聊天，权限、工作区和回复均能对照才考虑继续。 |
-| [DSH Email](#plugin-1333512933-root) | 在 DSH 中浏览、搜索邮件并编辑回复草稿，支持确认发送与可选邮件任务。 | 试用只限虚构邮件的草稿预览与禁止外发的替身，关闭定时与邮件任务。 |
 | [DSH Files](#plugin-1333699356-root) | 在 DSH 内查找和引用已上传附件，通过宿主文件系统抽取常见办公文档的文字。 | [Q04](../../plugins/taxueseek--dsh-files/INSIGHT.md#research-q04) 在单用户测试 profile 用公开文字 PDF 验证检索、引用和按页抽取。 |
 | [DSH Generative UI](#plugin-1340581082-root) | 让回复中的 TSX 成为内联交互界面或持续画布 | [Q04](../../plugins/mindlab-research--dsh-generative-ui/INSIGHT.md#research-q04) 以隔离 Web profile 装固定版本，首先试不导入外部依赖的纯 React 计算卡。 |
 | [DSH GenUI](#plugin-1333128726-root) | 在 DeepSeek Harness 对话中把模型生成的规格显示为图表、选择表和交互面板，并可导出部分内容。 | [Q02](../../plugins/omdsh-dev--dsh-genui/INSIGHT.md#research-q02) 仅用无副作用公开内容，并对照会话实际接收；[Q03](../../plugins/omdsh-dev--dsh-genui/INSIGHT.md#research-q03) 导出前核资料。 |
@@ -35,6 +34,7 @@
 | [dsh-automation](#plugin-1333150357-root) | 按日程创建新的 DSH 根 Agent 执行完整任务，保存权限快照与运行历史。 | [Q03](../../plugins/titanwings--dsh-automation/INSIGHT.md#research-q03) 单个只读周期任务先验收。 |
 | [dsh-better-sidebar-plugin-office](#plugin-1331821326-root) | 为 better-sidebar 注册 docx、xlsx 和 pptx 侧栏预览，失败时提供原件下载。 | 先确认better-sidebar=0.6.0，用非敏感代表文件逐格式比对关键内容。 |
 | [dsh-click](#plugin-1336055574-root) | 将 Windows 原生桌面窗口观察和用户批准的输入暴露给 DSH 工具，保留过程结果。 | [Q03](../../plugins/perrylink--dsh-click/INSIGHT.md#research-q03) 只在受控 Windows profile 的测试文本窗口试用，核截图数据范围并保留每次写入审批。 |
+| [dsh-email](#plugin-1333512933-root) | 在 DSH 中管理多个邮箱，浏览和搜索邮件，并准备可核对后发送的回复草稿。 | 使用虚构数据或替身先测阅读与草稿，邮件任务及定时均留关闭。 |
 | [dsh-feishu](#plugin-1333870105-root) | 将 DSH 会话接入飞书聊天，提供流式卡片、提问、审批及文件收发。 | [Q05](../../plugins/pgzxb--dsh-feishu/INSIGHT.md#research-q05) 保持观察，先在独立 profile 以无价值文件核对权限。 |
 | [dsh-feishu](#plugin-1418842530-root) | 以应用或用户身份把飞书主要办公 API 接入 DSH。 | 建议观察。 |
 | [dsh-feishu-bot](#plugin-1346023250-root) | 通过飞书WebSocket操作DSH项目与会话，支持扫码绑定、聊天审批和完成通知。 | 观察，受信owner/允许群与最低权限Profile，审批/广播分别明确，未知投递不重放任务。 |
@@ -66,6 +66,7 @@
 | [Plugin Session Export](#plugin-1333152408-packages-plugins-plugin-session-export) | 把 DSH live 会话投影为可读 Markdown 或自包含 HTML，并可隐藏工具参数结果 | [Q04](../../plugins/whyihaveyou--dsh-suite--packages-plugins-plugin-session-export/INSIGHT.md#research-q04) 建议个人去敏单会话有限试用，写新目录并对JSONL核查；mini必须人工审阅后才分享。 |
 | [Reactive Resume](#plugin-249995750-root) | 独立简历/求职文档应用，以认证MCP/API编辑用户文档、保留版本并生成PDF导出。 | [Q05](../../plugins/reactive-resume--reactive-resume/INSIGHT.md#research-q05)独立账户虚构数据/只读起步，版本+差异核后小写，PDF逐页验；不明退Web和本机已验文档。 |
 | [Recruiting Copilot](#plugin-1294614772-root) | 将招聘 Skill、平台浏览器观察和本地招聘看板接入 DSH。 | [Q03](../../plugins/viy1204--recruiting-copilot/INSIGHT.md#research-q03) 先用独立工作区。 |
+| [Smart Charts](#plugin-1339549394-root) | 在 DeepSeek Harness 中根据 CSV、Excel 或 JSON 生成互动 ECharts 图表。 | 用非敏感样表对照已知总值、绘图结果及逐项警告；有歧义回人工透视。 |
 | [SystemOne 决策插件](#plugin-1369398336-packages-dsh-decision) | 为 DeepSeek Harness 提供 SystemOne 兼容的结构化判断工具，支持分类、条件概率和量表评分。 | [Q04](../../plugins/ecnu--eduwork--packages-dsh-decision/INSIGHT.md#research-q04) 用获准的样例问三个明确问题，再让复核人核对证据和拒选。 |
 | [Tencent Meeting CLI](#plugin-1203725733-root) | 基于 OAuth2 的腾讯会议命令行工具，支持会议、录制、纪要、报告及事件操作。 | [Q04](../../plugins/tencentcloud--tencentmeeting-cli/INSIGHT.md#research-q04) 小范围只读核身份/分页/原文，写和上传须具体授权；状态不明停并回GUI。 |
 | [WeLink DSH 插件](#plugin-1184366339-plugins-dsh-welink) | 在 DSH 中按需查看授权 WeLink 会话的日期，并在获准时读取或搜索有限消息。 | 先用虚构聊天与假后端，区分日期与正文许可；无法验证后端拒绝或结果去向时保留手工复制。 |
@@ -201,22 +202,6 @@
 > **建议**：[Q04](../../plugins/dingtalk-real-ai--dsh-dingtalk/INSIGHT.md#research-q04) 提议补充从已接受事件到实际模型结果和平台回执的状态，以检验不明交付时是否能少重试。
 
 [查看完整分析](../../plugins/dingtalk-real-ai--dsh-dingtalk/INSIGHT.md) · [返回表格](#category-index)
-
-<a id="plugin-1333512933-root"></a>
-
-## [DSH Email](../../plugins/stardustlc666--dsh-email/INSIGHT.md)
-
-[![GitHub ★ 41](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=41&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/STARDUSTLC666/dsh-email) [![npm 30d 11,059](https://img.shields.io/static/v1?label=npm+30d&message=11%2C059&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-email) [![最新发布 2026-11-10](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-10&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-email)
-
-> **用途**：经常处理邮件回复且已使用 DSH 的用户，可在工作台集中准备与核对草稿。
-
-> **亮点**：把邮件检索、草稿、收件人规则与版本核对接到同一工作台，便于发前检查。[Q01](../../plugins/stardustlc666--dsh-email/INSIGHT.md#research-q01) [Q02](../../plugins/stardustlc666--dsh-email/INSIGHT.md#research-q02)
-
-> **思考**：普通草稿与邮件任务自动回复是不同路径，未验证实际收件；未知提交应查邮箱，不能直接重发。[Q02](../../plugins/stardustlc666--dsh-email/INSIGHT.md#research-q02) [Q03](../../plugins/stardustlc666--dsh-email/INSIGHT.md#research-q03)
-
-> **建议**：将外部提交标识和可查回执关联，比较未知时能否防止重复；不可查时维持暂停而不是自动重试。[Q04](../../plugins/stardustlc666--dsh-email/INSIGHT.md#research-q04)
-
-[查看完整分析](../../plugins/stardustlc666--dsh-email/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1333699356-root"></a>
 
@@ -441,6 +426,22 @@
 > **建议**：[Q04](../../plugins/perrylink--dsh-click/INSIGHT.md#research-q04) 对同一可弃文本窗口比较手工和经审批的自动输入，记录确认次数、实际值及失误。
 
 [查看完整分析](../../plugins/perrylink--dsh-click/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1333512933-root"></a>
+
+## [dsh-email](../../plugins/stardustlc666--dsh-email/INSIGHT.md)
+
+[![GitHub ★ 57](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=57&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/STARDUSTLC666/dsh-email) [![npm 30d 20,144](https://img.shields.io/static/v1?label=npm+30d&message=20%2C144&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-email) [![最新发布 2026-11-30](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-30&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-email)
+
+> **用途**：经常处理多个工作邮箱且已用 DSH 起草回复的人员，可以组织可审查的阅读和回信流程。[Q01](../../plugins/stardustlc666--dsh-email/INSIGHT.md#research-q01)
+
+> **亮点**：同一工作台同时处理多账号阅读、草稿与确认，收件人规则和账号变化会使旧预览不能直接提交。[Q01](../../plugins/stardustlc666--dsh-email/INSIGHT.md#research-q01) [Q03](../../plugins/stardustlc666--dsh-email/INSIGHT.md#research-q03)
+
+> **思考**：回执未知时回到原邮箱核对。Sent 副本失败与 SMTP 提交状态彼此独立，避免因缺副本重复发信。[Q03](../../plugins/stardustlc666--dsh-email/INSIGHT.md#research-q03)
+
+> **建议**：把本地尝试与服务方回执关联可帮助处理 uncertain，待用可控替身和同场景核对验证。[Q05](../../plugins/stardustlc666--dsh-email/INSIGHT.md#research-q05)
+
+[查看完整分析](../../plugins/stardustlc666--dsh-email/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1333870105-root"></a>
 
@@ -938,6 +939,22 @@
 
 [查看完整分析](../../plugins/viy1204--recruiting-copilot/INSIGHT.md) · [返回表格](#category-index)
 
+<a id="plugin-1339549394-root"></a>
+
+## [Smart Charts](../../plugins/hherosoul--dsh-smart-charts/INSIGHT.md)
+
+[![GitHub ★ 21](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=21&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/hherosoul/dsh-smart-charts) [![npm 30d 696](https://img.shields.io/static/v1?label=npm+30d&message=696&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-smart-charts) [![最新发布 2026-08-19](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-08-19&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-smart-charts)
+
+> **用途**：适合反复从本地表格制作图表并核对统计口径的 DSH 用户。
+
+> **亮点**：把选择图形前的数据画像和实际出图分开，并使用同一 CLI 保存逐图结果及回执。[Q01](../../plugins/hherosoul--dsh-smart-charts/INSIGHT.md#research-q01)
+
+> **思考**：批量部分成功和视觉成品不足以证明聚合正确，变换执行仍有平台与权限边界。[Q01](../../plugins/hherosoul--dsh-smart-charts/INSIGHT.md#research-q01) [Q02](../../plugins/hherosoul--dsh-smart-charts/INSIGHT.md#research-q02)
+
+> **建议**：在成品回执固化分组、粒度和重复实体提示，可能减少统计口径误解。[Q03](../../plugins/hherosoul--dsh-smart-charts/INSIGHT.md#research-q03)
+
+[查看完整分析](../../plugins/hherosoul--dsh-smart-charts/INSIGHT.md) · [返回表格](#category-index)
+
 <a id="plugin-1369398336-packages-dsh-decision"></a>
 
 ## [SystemOne 决策插件](../../plugins/ecnu--eduwork--packages-dsh-decision/INSIGHT.md)
@@ -1054,4 +1071,4 @@
 
 ## 更新时间
 
-2026-12-02
+2026-12-03
