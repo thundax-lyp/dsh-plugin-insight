@@ -1,0 +1,50 @@
+{
+    "repository": "baihejiangnan/dsh-session-context-menu",
+    "repository_id": 1336016639,
+    "captured_at": "2026-12-03T03:14:37.728Z",
+    "window_start": "2026-11-03T03:14:37.728Z",
+    "stars": 20,
+    "pushed_at": "2026-09-29T05:01:36Z",
+    "issues": {
+        "open": 1,
+        "closed": 4,
+        "created_30d": 0,
+        "closed_30d": 0,
+        "updated_30d": null
+    },
+    "errors": [
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Abaihejiangnan%2Fdsh-session-context-menu%20is%3Aissue%20updated%3A2026-11-03T03%3A14%3A37.728Z..2026-12-03T03%3A14%3A37.728Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID ECBA:359183:14F519:161768:6B10DF49 and timestamp 2026-12-03 03:17:29 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-02T03:38:21.551Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "c831b539d6fa5eea016f32454337d0e4dd0ee9df",
+        "blob_sha": "d607d966c345e418e46a5625bda37d6614f893c5",
+        "errors_blob_sha": "94c24116e60968628407c7548917c0256dd4932d",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "@baihejiangnan/dsh-session-context-menu",
+        "captured_at": "2026-12-03T03:14:37.728Z",
+        "window_start": "2026-11-03",
+        "window_end": "2026-12-02",
+        "downloads_30d": null,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-03:2026-12-02/%40baihejiangnan%2Fdsh-session-context-menu",
+        "error": "HTTP 404",
+        "publication": {
+            "first_published_at": null,
+            "captured_at": "2026-12-03T03:14:37.728Z",
+            "source_url": "https://registry.npmjs.org/%40baihejiangnan%2Fdsh-session-context-menu",
+            "error": "HTTP 404",
+            "latest_version": null,
+            "latest_published_at": null,
+            "latest_error": "HTTP 404"
+        }
+    }
+}

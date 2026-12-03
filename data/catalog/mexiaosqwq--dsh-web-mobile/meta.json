@@ -1,44 +1,53 @@
 {
     "repository": "mexiaosqwq/dsh-web-mobile",
     "repository_id": 1334674836,
-    "captured_at": "2026-11-05T02:01:36.775Z",
-    "window_start": "2026-10-06T02:01:36.775Z",
-    "stars": 179,
-    "pushed_at": "2026-11-04T13:22:30Z",
+    "captured_at": "2026-12-03T03:14:37.728Z",
+    "window_start": "2026-11-03T03:14:37.728Z",
+    "stars": 202,
+    "pushed_at": "2026-11-30T23:09:32Z",
     "issues": {
-        "open": 3,
-        "closed": 104,
-        "created_30d": 47,
-        "closed_30d": 45,
-        "updated_30d": 48
+        "open": 2,
+        "closed": 120,
+        "created_30d": 17,
+        "closed_30d": null,
+        "updated_30d": null
     },
-    "errors": [],
+    "errors": [
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Amexiaosqwq%2Fdsh-web-mobile%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-03T03%3A14%3A37.728Z..2026-12-03T03%3A14%3A37.728Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID C7EA:1EEBD6:152FD3:165209:6B10DF06 and timestamp 2026-12-03 03:16:23 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Amexiaosqwq%2Fdsh-web-mobile%20is%3Aissue%20updated%3A2026-11-03T03%3A14%3A37.728Z..2026-12-03T03%3A14%3A37.728Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID C87E:201F7B:1367EB:1488B0:6B10DF08 and timestamp 2026-12-03 03:16:24 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
     "archived": false,
     "git_cache": {
-        "captured_at": "2026-11-04T14:37:45.327Z",
+        "captured_at": "2026-12-03T03:10:52.934Z",
         "source_repository": "thundax-lyp/dsh-plugin-meta",
         "path": "data/GIT-META.jsonl",
         "errors_path": "data/GIT-ERRORS.jsonl",
-        "commit_sha": "c1fd5e1a41de7c5a8825309d0b924595fb00aa4e",
-        "blob_sha": "f5f69be77bb1f62e652864a5f3f2a5500f3d3a35",
-        "errors_blob_sha": "481d4fdb05de777f9f31ed775501547dafea9d60",
+        "commit_sha": "c831b539d6fa5eea016f32454337d0e4dd0ee9df",
+        "blob_sha": "d607d966c345e418e46a5625bda37d6614f893c5",
+        "errors_blob_sha": "94c24116e60968628407c7548917c0256dd4932d",
         "latest_error": null
     },
     "npm": {
         "package_name": "dsh-web-mobile",
-        "captured_at": "2026-11-03T23:26:58.125Z",
-        "window_start": "2026-10-04",
-        "window_end": "2026-11-02",
-        "downloads_30d": 8079,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-04:2026-11-02/dsh-web-mobile",
+        "captured_at": "2026-11-29T07:34:47.248Z",
+        "window_start": "2026-10-30",
+        "window_end": "2026-11-28",
+        "downloads_30d": 19739,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-30:2026-11-28/dsh-web-mobile",
         "error": null,
         "publication": {
             "first_published_at": "2026-08-30T02:38:06.894Z",
-            "captured_at": "2026-11-03T23:26:58.125Z",
+            "captured_at": "2026-11-29T07:34:47.248Z",
             "source_url": "https://registry.npmjs.org/dsh-web-mobile",
             "error": null,
-            "latest_version": "3.2.1",
-            "latest_published_at": "2026-10-20T13:55:07.370Z",
+            "latest_version": "3.3.6",
+            "latest_published_at": "2026-11-19T14:31:04.983Z",
             "latest_error": null
         }
     }

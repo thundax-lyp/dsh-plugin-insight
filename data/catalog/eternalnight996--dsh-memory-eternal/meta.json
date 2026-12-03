@@ -1,0 +1,66 @@
+{
+    "repository": "EternalNight996/dsh-memory-eternal",
+    "repository_id": 1341794356,
+    "captured_at": "2026-12-03T03:14:37.728Z",
+    "window_start": "2026-11-03T03:14:37.728Z",
+    "stars": 20,
+    "pushed_at": "2026-08-31T03:15:32Z",
+    "issues": {
+        "open": null,
+        "closed": null,
+        "created_30d": null,
+        "closed_30d": null,
+        "updated_30d": null
+    },
+    "errors": [
+        {
+            "target": "open",
+            "message": "GitHub request failed for search/issues?q=repo%3AEternalNight996%2Fdsh-memory-eternal%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID F4A8:3092E8:14907B:15B41A:6B10DF59 and timestamp 2026-12-03 03:17:45 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed",
+            "message": "GitHub request failed for search/issues?q=repo%3AEternalNight996%2Fdsh-memory-eternal%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID F57A:32D27A:1549FA:166E1F:6B10DF5A and timestamp 2026-12-03 03:17:46 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "created_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3AEternalNight996%2Fdsh-memory-eternal%20is%3Aissue%20created%3A2026-11-03T03%3A14%3A37.728Z..2026-12-03T03%3A14%3A37.728Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID F618:33AF5E:13FD44:152041:6B10DF5B and timestamp 2026-12-03 03:17:48 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3AEternalNight996%2Fdsh-memory-eternal%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-03T03%3A14%3A37.728Z..2026-12-03T03%3A14%3A37.728Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID F6A8:1D1C5E:13EF35:151275:6B10DF5D and timestamp 2026-12-03 03:17:49 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3AEternalNight996%2Fdsh-memory-eternal%20is%3Aissue%20updated%3A2026-11-03T03%3A14%3A37.728Z..2026-12-03T03%3A14%3A37.728Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID F72C:3454B4:14912C:15B680:6B10DF5E and timestamp 2026-12-03 03:17:51 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-02T03:38:21.551Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "c831b539d6fa5eea016f32454337d0e4dd0ee9df",
+        "blob_sha": "d607d966c345e418e46a5625bda37d6614f893c5",
+        "errors_blob_sha": "94c24116e60968628407c7548917c0256dd4932d",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-memory-eternal",
+        "captured_at": "2026-11-28T17:36:20.592Z",
+        "window_start": "2026-10-29",
+        "window_end": "2026-11-27",
+        "downloads_30d": 1459,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-29:2026-11-27/dsh-memory-eternal",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-08-21T12:45:20.455Z",
+            "captured_at": "2026-11-28T17:36:20.592Z",
+            "source_url": "https://registry.npmjs.org/dsh-memory-eternal",
+            "error": null,
+            "latest_version": "0.7.0",
+            "latest_published_at": "2026-08-30T17:20:14.202Z",
+            "latest_error": null
+        }
+    }
+}

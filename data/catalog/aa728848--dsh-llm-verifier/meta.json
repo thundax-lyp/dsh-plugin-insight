@@ -1,0 +1,45 @@
+{
+    "repository": "Aa728848/dsh-llm-verifier",
+    "repository_id": 1338402803,
+    "captured_at": "2026-12-03T03:14:37.728Z",
+    "window_start": "2026-11-03T03:14:37.728Z",
+    "stars": 21,
+    "pushed_at": "2026-11-28T13:30:24Z",
+    "issues": {
+        "open": 0,
+        "closed": 3,
+        "created_30d": 0,
+        "closed_30d": 0,
+        "updated_30d": 0
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-02T03:38:21.551Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "c831b539d6fa5eea016f32454337d0e4dd0ee9df",
+        "blob_sha": "d607d966c345e418e46a5625bda37d6614f893c5",
+        "errors_blob_sha": "94c24116e60968628407c7548917c0256dd4932d",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-llm-verifier",
+        "captured_at": "2026-12-03T03:14:37.728Z",
+        "window_start": "2026-11-03",
+        "window_end": "2026-12-02",
+        "downloads_30d": 6304,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-03:2026-12-02/dsh-llm-verifier",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-08-18T12:57:57.813Z",
+            "captured_at": "2026-12-03T03:14:37.728Z",
+            "source_url": "https://registry.npmjs.org/dsh-llm-verifier",
+            "error": null,
+            "latest_version": "0.21.1",
+            "latest_published_at": "2026-11-28T13:33:56.192Z",
+            "latest_error": null
+        }
+    }
+}

@@ -2,17 +2,17 @@
 
 [返回分类](../../views/categories/PERSONAL-PRODUCTIVITY.md) · [返回首页](../../../README.md)
 
-源码版本：[ad8b8e9](https://github.com/mexiaosqwq/dsh-web-mobile/tree/ad8b8e98f827c282c4394537d8b93aaa326031d4)
+源码版本：[80cbc1b](https://github.com/mexiaosqwq/dsh-web-mobile/tree/80cbc1bf062639d338e46f72a97cc0cc33a483f5)
 
 <!-- BEGIN META -->
-[![GitHub ★ 179](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=179&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/mexiaosqwq/dsh-web-mobile) [![npm 30d 8,079](https://img.shields.io/static/v1?label=npm+30d&message=8%2C079&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-web-mobile) [![最新发布 2026-10-20](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-10-20&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-web-mobile)
+[![GitHub ★ 202](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=202&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/mexiaosqwq/dsh-web-mobile) [![npm 30d 19,739](https://img.shields.io/static/v1?label=npm+30d&message=19%2C739&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-web-mobile) [![最新发布 2026-11-19](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-19&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-web-mobile)
 <!-- END META -->
 
-> **功能**：为 DSH Web 提供触屏布局与交互适配，增加会话删除入口和宿主 JSON 压缩。
+> **功能**：为 DeepSeek Harness Web 窄屏提供触屏抽屉、输入布局和文件交互适配，并调整宿主 JSON 响应。
 
-> **亮点**：[Q01](#research-q01) 针对输入、面板与滚动生命周期整理触屏动作。
+> **亮点**：以触屏状态驱动抽屉和输入切换，预热使用宿主现有开关并在用户交互时让出。[Q01](#research-q01)
 
-> **主要限制**：[Q02](#research-q02) 删除作用于持久化会话，上游授权和部分失败决定可用边界。[Q03](#research-q03) 服务端压缩独立于触屏布局。
+> **主要限制**：删除影响持久化会话。压缩在宿主级生效，需分别核查访问、失败恢复和系统开销。[Q03](#research-q03) [Q04](#research-q04)
 
 **本文目录**
 
@@ -26,10 +26,11 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 触屏布局改了什么？](#detail-section-11)
-  - [Q02 · 删除的授权与恢复边界是什么？](#detail-section-12)
-  - [Q03 · 压缩和兼容如何验收？](#detail-section-13)
-  - [Q04 · 怎样减少删除失败后的误操作？](#detail-section-14)
+  - [Q01 · 窄屏抽屉由什么状态驱动，预热如何影响首次打开？](#detail-section-11)
+  - [Q02 · 移动注入对宿主版本、触屏输入和退出有何要求？](#detail-section-12)
+  - [Q03 · 手机删除会话触发的后果如何核对？](#detail-section-13)
+  - [Q04 · 宿主 JSON 压缩和手机体验应如何分别评估？](#detail-section-14)
+  - [Q05 · 何种提示能降低删除部分失败后的误操作？](#detail-section-15)
 
 <a id="detail-section-1"></a>
 
@@ -39,9 +40,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：在手机竖屏使用 DSH 会话、切换面板及输入的用户。
+> **用途**：手机竖屏使用 DSH Web，反复在对话、输入与文件之间切换的用户可在窄屏保留主要阅读区。[Q01](#research-q01)
 
-直接访问宿主 Web 布局，通过浏览器缩放或切换桌面处理窄屏任务。
+使用宿主 Web 和原生侧栏。在仅需阅读时，旋屏或使用宿主已有布局是可行退路。
 
 <a id="detail-section-3"></a>
 
@@ -51,63 +52,63 @@
 
 | 能力 | 主要用途 | 使用条件与边界 |
 |---|---|---|
-| 触屏 UI | 在移动设备中操作会话 | 依赖宿主页面结构 |
-| JSON 压缩 | 减少部分响应字节 | 客户端需声明支持编码 |
-| 删除 | 清理会话及日志 | 需要持久化及明确调用授权 |
+| 触屏抽屉与输入 | 切换阅读、输入和文件 | 取决于手机断点、宿主插槽 |
+| 异步响应压缩 | 响应协商压缩大 JSON | 影响宿主，多数小响应直通 |
+| 会话操作 | 请求删除并提供阶段反馈 | 依赖当前持久化与主机路由 |
 
 #### 启动与依赖
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
-|---|---|---|---|
-| 兼容 DSH Web | 宿主挂载需要 | 客户端与服务端入口 | 保留原 Web |
-| 触屏设备 | 移动场景需要 | 验证窄屏和键盘 | 无法检验体验 |
-| 持久化服务 | 会话删除需要 | 定位和移动日志 | 返回错误 |
+| --- | --- | --- | --- |
+| DSH Web 与客户端槽 | 客户端必需 | 装载触屏入口 | 交互功能不齐 |
+| 触屏环境与手机断点 | 抽屉适配必需 | 选择响应模式 | 预热跳过 |
+| 宿主 webServer/sessionPersistence | 删除必需 | 注册路由和变更会话 | 没有路由或返回服务不可用 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
-|---|---|---|
-| 准备 | 用户选择无重要会话的 profile | 确认入口只对授权客户端开放 |
-| 验证 | 用户在手机切换并输入 | 对照原界面和宿主日志 |
-| 退出 | 用户禁用测试包 | 检查样式及宿主服务恢复 |
+| --- | --- | --- |
+| 1 | 用户在独立 profile 启用后用手机连接 | 会话与输入区可用 |
+| 2 | 查文件、切换抽屉并返回输入 | 状态与焦点符合预期 |
+| 3 | 另核对宿主压缩和删除路径 | 先检查隔离会话，不确定时停止 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
-|---|---|---|---|
-| 首次 | 设备及宿主资源未知 | 准备隔离配置 | 未实测 |
-| 持续 | 压缩 CPU 与流量取舍 | 维护宿主兼容 | 未测净收益 |
-| 失败恢复 | 恢复日志成本未知 | 核对注销与残留 | 按失败阶段处理 |
+| --- | --- | --- | --- |
+| 首次 | 未量化 | 核对宿主、浏览器和输入方式 | 设备组合待验 |
+| 持续 | 响应压缩开销未知 | 更新后复核触控与宿主 | 需确认同屏插件 |
+| 失败恢复 | 未量化 | 撤回适配或核对删除阶段 | 持久操作需备份 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
-|---|---|---|
-| 触屏布局 | 注入及热换清理 | 真实设备表现 |
-| 压缩 | 按 JSON 和编码条件处理 | 端到端延迟 |
-| 删除 | 持久化状态分阶段 | 实际授权隔离 |
+| --- | --- | --- |
+| 窄屏操作 | 局部抽屉状态及触控入口 | 响应速度改善 |
+| 网络传输 | 依条件压缩大 JSON | 真实传输与开销比 |
+| 删除处理 | 多阶段错误信息 | 完整访问和恢复 |
 
-> **思考**：[Q02](#research-q02) 删除作用于持久化会话，上游授权和部分失败决定可用边界。[Q03](#research-q03) 服务端压缩独立于触屏布局。
+> **思考**：删除影响持久化会话。压缩在宿主级生效，需分别核查访问、失败恢复和系统开销。[Q03](#research-q03) [Q04](#research-q04)
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q01](#research-q01) 针对输入、面板与滚动生命周期整理触屏动作。
+> **亮点**：以触屏状态驱动抽屉和输入切换，预热使用宿主现有开关并在用户交互时让出。[Q01](#research-q01)
 
-[Q01](#research-q01) 样式和观察器随效果清理。[Q02](#research-q02) 删除阶段分别报告已发生的副作用。
+移动布局作用域与宿主挂载分别管理。局部标记通过筛选变化减少重复 DOM 操作；提前写头响应退原始路径。
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-[Q02](#research-q02) 删除作用于持久化会话，上游授权和部分失败决定可用边界。[Q03](#research-q03) 服务端压缩独立于触屏布局。
+删除影响持久化会话。压缩在宿主级生效，需分别核查访问、失败恢复和系统开销。[Q03](#research-q03) [Q04](#research-q04)
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-[Q03](#research-q03) 先对照手机输入和切换，按 [Q02](#research-q02) 核对入口保护后再决定是否在可丢弃会话上验证删除。
+先把项目放到独立 profile，只检查抽屉、文件与输入。删除仅用可丢弃的测试会话，失败时对照日志阶段调整。若宿主响应有异常，先停用插件并核对。[Q04](#research-q04)
 
 <a id="detail-section-7"></a>
 
@@ -115,18 +116,18 @@
 
 **核查状态**：已检查源码。
 
-固定源码支持代表性客户端与宿主路径，设备、网络和宿主授权仍待验收。
+源码证明抽屉与宿主接线，未做实机、网络或权限验收。
 
-- 已检查：作者 README、包清单、源码路径 README.md、package.json、src/client/index.tsx、src/compress.ts、src/delete-session.ts、src/index.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 README.md、package.json、cordis.patch.yml、src/client/index.tsx、src/client/effects/drawer-open-marker.ts、src/client/effects/drawer-prewarm.ts、src/delete-session.ts、src/compress.ts、src/index.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：固定版本代表性客户端、响应和删除源码，未运行宿主、设备或网络。
-- 下一步：用隔离 profile 验证手机、平板和鼠标端，核对路由认证、JSON 协商与失败恢复。
+- 边界：核查当前固定浏览器与宿主关键路径，以最后完成研究和当前源码差异判断变化；未运行实际手机或宿主。
+- 下一步：同设备拿同一会话对照原宿主与适配，覆盖抽屉中断、软键盘、文件入口、压缩以及删除恢复。
 
 **分析版本**
 
 - **仓库**：[mexiaosqwq/dsh-web-mobile](https://github.com/mexiaosqwq/dsh-web-mobile)
-- **版本号**：3.2.3（[固定提交 ad8b8e9](https://github.com/mexiaosqwq/dsh-web-mobile/tree/ad8b8e98f827c282c4394537d8b93aaa326031d4)）
-- **版本日期**：2026-11-04（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：3.3.6（[固定提交 80cbc1b](https://github.com/mexiaosqwq/dsh-web-mobile/tree/80cbc1bf062639d338e46f72a97cc0cc33a483f5)）
+- **版本日期**：2026-12-01（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -134,9 +135,9 @@
 
 <a id="innovation"></a>
 
-[Q04](#research-q04) 将后端失败阶段映射到正确的用户恢复动作。
+在删除失败时展示阶段与已改变状态可能避免错误重试，待使用隔离会话对照此假设。[Q05](#research-q05)
 
-用隔离 profile 验证手机、平板和鼠标端，核对路由认证、JSON 协商与失败恢复。
+同设备拿同一会话对照原宿主与适配，覆盖抽屉中断、软键盘、文件入口、压缩以及删除恢复。
 
 <a id="detail-section-9"></a>
 
@@ -149,119 +150,51 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 26 | 4413 | — | — | 123631 |
-| .js | source | 5 | 15829 | 11247 | 4587 | — |
-| .mjs | source | 37 | 9941 | 7509 | 1986 | — |
-| .tsx | source | 4 | 813 | 493 | 252 | — |
-| .ts | source | 69 | 19254 | 10071 | 8361 | — |
-| .ts | test | 69 | 13255 | 9843 | 2386 | — |
+| .md | source | 27 | 4564 | — | — | 129921 |
+| .js | source | 4 | 17411 | 12486 | 4939 | — |
+| .mjs | source | 38 | 10489 | 7984 | 2048 | — |
+| .tsx | source | 4 | 843 | 499 | 270 | — |
+| .ts | source | 79 | 20737 | 11497 | 8307 | — |
+| .ts | test | 81 | 16388 | 12133 | 3003 | — |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 3](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=3&color=737b86&logo=github)](https://github.com/mexiaosqwq/dsh-web-mobile/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 47](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=47&color=737b86&logo=github)](https://github.com/mexiaosqwq/dsh-web-mobile/issues?q=is%3Aissue+created%3A2026-10-06T02%3A01%3A36.775Z..2026-11-05T02%3A01%3A36.775Z) [![近30天关闭 45](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=45&color=737b86&logo=github)](https://github.com/mexiaosqwq/dsh-web-mobile/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-10-06T02%3A01%3A36.775Z..2026-11-05T02%3A01%3A36.775Z)
+[![Issue 未关闭 2](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=2&color=737b86&logo=github)](https://github.com/mexiaosqwq/dsh-web-mobile/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 17](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=17&color=737b86&logo=github)](https://github.com/mexiaosqwq/dsh-web-mobile/issues?q=is%3Aissue+created%3A2026-11-03T03%3A14%3A37.728Z..2026-12-03T03%3A14%3A37.728Z)
 
+暂未获取：近30天关闭。
 
-
-统计日期：2026-11-05。
+统计日期：2026-12-03。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：移动界面改造带来的任务增量和宿主副作用分别是什么？
+**插件研究总目标**：手机端用 DSH 阅读长会话并切换文件时，插件如何改变抽屉与输入体验，是否引入独立宿主操作边界？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 触屏布局改了什么？
+### Q01 · 窄屏抽屉由什么状态驱动，预热如何影响首次打开？
 
-**研究主题**：场景与需求、功能与机制、贡献与相对优势
+**研究主题**：场景与需求、贡献与相对优势、功能与机制
 
 #### 完整回答
 
-用手机竖屏访问 DSH Web 的用户需要在键盘弹出时仍能完成会话切换和发送。作者以底部面板、窄屏输入布局和安全区处理替代桌面布局。客户端实际挂载自己的样式，移除同名旧表，并在卸载前记录滚动位置、重挂后回填。面板退出复用同一动作，结构观察器及任务注册随插件清理。这比调浏览器缩放覆盖更多界面动作，但依赖宿主 DOM 和槽位，没有实际设备数据可支持流畅性或所有桌面无副作用。
+在手机竖屏看输出、切会话或文件时，移动 Web 的收益是能快速切换抽屉而不用侧栏长期占用阅读宽度。浏览器 apply 接入抽屉作用域与手势。新的左抽屉观察器把宿主 frame 的折叠态用局部标记反映到 body，只有当前 frame 折叠属性变化才写，并避免重复设置。预热不是后台另建缓存，等待期间用户任何交互可止，由正常开关短暂打开、等待提交再关闭左侧，右侧监测实际面板标记。非手机、已开面板或有弹窗时跳过，右文件入口不可用也退出。旧源码基础上将复杂选择器判断集中到状态更新，首次挂载工作被提前；未测首屏代价和滑动延迟。
 
 #### 证据与依据
 
-**依据 1 · 作者声明**：[README.md:17-23](https://github.com/mexiaosqwq/dsh-web-mobile/blob/ad8b8e98f827c282c4394537d8b93aaa326031d4/README.md#L17-L23)
+**依据 1 · 源码核查**：[src/client/index.tsx:188-246](https://github.com/mexiaosqwq/dsh-web-mobile/blob/80cbc1bf062639d338e46f72a97cc0cc33a483f5/src/client/index.tsx#L188-L246)
 
-作者说明窄屏目标和桌面定位
-
-```text
-**dsh-web-mobile** 是 DeepSeek Harness Web UI 的移动端适配插件——让 DSH 在手机竖屏下也能好好用：
-
-- **弹窗变浮层**：设置、文件树、预览改成底部 sheet，触屏好点
-- **状态栏避让**：刘海安全区、深/浅主题、双击缩放都处理
-- **输入区不打架**：权限胶囊、模型名、切换菜单在窄屏下不重叠
-- **长会话不卡流量**：宿主返回的大 JSON（会话历史等）自动 gzip/brotli 压缩，手机端加载明显提速
-- **平板也管**：768–1023px 触屏设备限宽居中，≥1024px 触屏大平板的会话行 ⋯ 菜单仍带「删除会话」；桌面端（鼠标指针）任何宽度都是完全 no-op，窄窗口/系统缩放也不会误启移动 UI
-```
-
-**依据 2 · 源码核查**：[src/client/index.tsx:137-169](https://github.com/mexiaosqwq/dsh-web-mobile/blob/ad8b8e98f827c282c4394537d8b93aaa326031d4/src/client/index.tsx#L137-L169)
-
-样式注入及热换清理
+宿主 apply 实际接线到抽屉和手势。
 
 <details>
-<summary>查看原文（33行）</summary>
+<summary>查看原文（59行）</summary>
 
 ```text
-export function apply(ctx: ClientContext): void {
-  ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'dsh-web-mobile: dictionaries')
-
-  ctx.effect(() => {
-    // 先清掉可能残留的同 id 样式表。
-    // 2026-09-23：app 的 P8 自愈会把 client.js 换回上游版、页面里也随之挂着
-    // **上游那份 CSS**；我们重新部署产物后，只 append 不清旧的话，页面里那份旧表
-    // 仍然压在上面（实测：开关/权限图标/头部留白改完"看着没生效"）。
-    // 本插件是原地热重载（不整页刷新），所以这一步必须自己保证"页面里的样式表
-    // 就是当前产物里的这一份"。
-    for (const stale of document.querySelectorAll('style[data-plugin-css="dsh-web-mobile/mobile.css"]')) {
-      stale.remove()
-    }
-    const tag = document.createElement('style')
-    tag.dataset.plugin = 'dsh-web-mobile'
-    tag.dataset.pluginCss = 'dsh-web-mobile/mobile.css'
-    tag.textContent = MOBILE_CSS
-    document.head.appendChild(tag)
-    // Keep this stylesheet last in <head> so its overrides win over the
-    // host UI's own styles (some host rules also use !important).
-    setTimeout(() => {
-      if (tag.isConnected) document.head.appendChild(tag)
-    }, 0)
-    // 热换后的滚动回位（2026-10-07 店主：「聊到一半突然闪到最上面」）。
-    // 宿主热换插件走 client-modules.replace()：tearDown → import → refresh，
-    // 我们这张表在窗口里会**整个消失**，长会话的 content-visibility 估算与布局
-    // 翻转会让 Chromium 把会话滚动区重锚到顶部。卸载前记下位置、重挂后回填。
-    restoreConversationScroll()
-    return () => {
-      rememberConversationScroll()
-      tag.remove()
-    }
-  }, 'dsh-web-mobile: styles')
-```
-
-</details>
-
-**依据 3 · 源码核查**：[src/client/index.tsx:174-197](https://github.com/mexiaosqwq/dsh-web-mobile/blob/ad8b8e98f827c282c4394537d8b93aaa326031d4/src/client/index.tsx#L174-L197)
-
-平板入口和观察器的生命周期
-
-<details>
-<summary>查看原文（24行）</summary>
-
-```text
-  // 宽屏触屏（平板 ≥1024）：只补一颗一键设置齿轮，布局仍交给宿主原生。
-  installTabletQuickSettings(ctx)
-
-
-  // Leaving a sidebar panel. The host's panels replace the main area and ship
-  // no way back, so every exit route (system back, re-tapping the selected
-  // panel row, the FAB) shares this one action.
-  const panelExit = createPanelExit(ctx.layout)
-
   // Shared mobile infrastructure: frame marker ownership and the single
   // full-tree reconciler. Installed inside one effect so a plugin reload in
   // the same JS environment tears the whole reconciler down and rebuilds it.
@@ -277,61 +210,363 @@ export function apply(ctx: ClientContext): void {
       for (const stop of stops) stop()
     }
   }, 'dsh-web-mobile: reconciler infrastructure')
+
+  // Right drawer push: the phone poses used to key on whole-tree relational
+  // selectors over the host's right panel. This mirrors the same signal onto a
+  // frame marker (see effects/right-drawer-marker.ts), so CSS matches a local
+  // attribute instead of walking the conversation tree on every flip.
+  installRightDrawerMarker(ctx)
+
+  // Left drawer open state: mirror the frame's collapsed flag onto a direct
+  // body attribute so the four z-band gates match in constant time instead of
+  // walking the whole conversation tree via `body:has(...)` on every flip
+  // (see effects/drawer-open-marker.ts).
+  installDrawerOpenMarker(ctx)
+
+  // Selection handle drag: while a conversation selection is live the header drops
+  // out of the hit test, so the native extent stays local instead of snapping to the
+  // flow's first item and revealing it (teleporting to the top of the session).
+  installSelectionChromeYield(ctx)
+
+
+
+  // Drawer close interactions: Escape and navigation taps inside the drawer.
+  installOverlayInteractions(ctx)
+
+  // Sidebar panel exit: re-tapping the already-selected panel row returns to
+  // the conversation (the system-back route is a reconciler task; both call the
+  // same action).
+  installPanelRowExit(ctx, panelExit.exit)
+
+  // Session deletion, injected into each session row's ⋯ menu (beside
+  // rename / fork / archive) with a confirm dialog. Mobile-only.
+  installSessionMenuDelete(ctx)
+
+  // Sidebar swipe gestures: edge swipe-in opens the drawer, content swipe-out
+  // closes it (release-classified, zero inline transforms — A 档). Since
+  // 2026-09-13 the layer also owns the right-edge files gesture (leftward
+  // opens the files panel via openFilesPanel, rightward closes whatever is
+  // on top — the panel or the drawer); a leftward stroke never collapses
+  // anything.
+  installSidebarSwipe(ctx, openFilesPanel)
+
+  // Idle prewarm: one invisible open→close per drawer during the first idle
+  // window, so the first REAL open is warm instead of a ~1s main-thread mount.
+  // Same host entry points as a real open (toggleSidebar / openFilesPanel).
+  installDrawerPrewarm(ctx, openFilesPanel)
+```
+
+</details>
+
+**依据 2 · 源码核查**：[src/client/effects/drawer-open-marker.ts:25-59](https://github.com/mexiaosqwq/dsh-web-mobile/blob/80cbc1bf062639d338e46f72a97cc0cc33a483f5/src/client/effects/drawer-open-marker.ts#L25-L59)
+
+局部标记跟随当前 frame 并在卸载恢复。
+
+<details>
+<summary>查看原文（35行）</summary>
+
+```text
+export function installDrawerOpenMarker(ctx: ClientContext): void {
+  installMobileEffect(ctx, 'dsh-web-mobile: drawer open marker', () => {
+    const sync = (): void => {
+      const frame = getFrame()
+      if (frame === null) return
+      const body = document.body
+      if (body === undefined || body === null) return
+      const open = !frame.hasAttribute(COLLAPSED)
+      // Conditional writes: a same-value setAttribute still queues an attribute
+      // record, which would re-enter this observer on every unrelated flip.
+      if (open) {
+        if (!body.hasAttribute(MARKER)) body.setAttribute(MARKER, '')
+      } else if (body.hasAttribute(MARKER)) body.removeAttribute(MARKER)
+    }
+    const observer = new MutationObserver((records) => {
+      for (const record of records) {
+        // Only the current frame's collapsed flip matters. This also handles a
+        // host frame replacement: stale records target the old node, and a
+        // flip on the new node is a record against the re-resolved getFrame().
+        if (record.target === getFrame()) {
+          sync()
+          return
+        }
+      }
+    })
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: [COLLAPSED],
+      subtree: true,
+    })
+    // Re-arm with an already-open drawer must not wait for the next flip.
+    sync()
+    return () => {
+      observer.disconnect()
+      document.body?.removeAttribute(MARKER)
+```
+
+</details>
+
+**依据 3 · 源码核查**：[src/client/effects/drawer-prewarm.ts:109-126](https://github.com/mexiaosqwq/dsh-web-mobile/blob/80cbc1bf062639d338e46f72a97cc0cc33a483f5/src/client/effects/drawer-prewarm.ts#L109-L126)
+
+用户交互退出与左抽屉两帧开关。
+
+<details>
+<summary>查看原文（18行）</summary>
+
+```text
+    for (const type of USER_EVENTS) {
+      const handler = (): void => abandon()
+      window.addEventListener(type, handler, { capture: true, passive: true })
+      disposers.push(() => window.removeEventListener(type, handler, true))
+    }
+
+    /** Left: the same entry point a real open uses, then the same close. Two
+     * frames between them — the host commits the open asynchronously, and closing
+     * in the same task would cancel the very mount being paid for. */
+    const prewarmLeft = (): void => {
+      ctx.layout.toggleSidebar()
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          if (done) return
+          if (leftDrawerOpen()) ctx.layout.toggleSidebar()
+          prewarmRight()
+        })
+      })
+```
+
+</details>
+
+**依据 4 · 源码核查**：[src/client/effects/drawer-prewarm.ts:129-175](https://github.com/mexiaosqwq/dsh-web-mobile/blob/80cbc1bf062639d338e46f72a97cc0cc33a483f5/src/client/effects/drawer-prewarm.ts#L129-L175)
+
+右文件面板等待路由和移动窗口条件，定时触发。
+
+<details>
+<summary>查看原文（47行）</summary>
+
+```text
+    /** Right: the dock is absent until asked for, so wait for its marker instead
+     * of guessing a delay. An entry that never becomes usable (hero / empty
+     * session phases may not render it) means skip — not an error. */
+    const prewarmRight = (): void => {
+      if (done || !filesToggle()) {
+        done = true
+        detach()
+        uncloak()
+        return
+      }
+      const settle = (): void => {
+        mountTimer = undefined
+        if (done) return
+        if (rightDrawerOpen()) filesToggle()
+        done = true
+        detach()
+        uncloak()
+      }
+      const observer = new MutationObserver(() => {
+        if (!rightDrawerOpen()) return
+        observer.disconnect()
+        // Close on the next task: the open commit is what we wanted; closing
+        // before it lands would unmount the tree we just mounted.
+        mountTimer = window.setTimeout(settle, 0)
+      })
+      observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-sidebar-right-open'] })
+      disposers.push(() => observer.disconnect())
+      mountTimer = window.setTimeout(settle, MOUNT_WAIT_MS)
+    }
+
+    const run = (): void => {
+      idleTimer = undefined
+      if (done) return
+      // Re-check the live conditions at the moment of truth, not at arm time: the
+      // user may have opened a panel or a sheet during the idle wait.
+      if (!window.matchMedia(PHONE_DRAWER_QUERY).matches || foreignModalOpen() || leftDrawerOpen() || rightDrawerOpen()) {
+        done = true
+        detach()
+        uncloak()
+        return
+      }
+      document.documentElement.dataset.mobileDrawerPrewarm = ''
+      prewarmLeft()
+    }
+
+    idleTimer = window.setTimeout(run, IDLE_DELAY_MS)
+
 ```
 
 </details>
 
 #### 缺口
 
-- 未运行触屏或桌面测试
-  **影响**：不能判断键盘、滚动和布局实际表现
-  **进一步探讨**：在真实手机和平板对照原界面完成同任务
+- 未测实际首次滑动和低端机热启动
+  **影响**：不能确认减耗或稳定性增量
+  **进一步探讨**：比较同手机同一会话首次和后续打开时间及预热前后的资源曲线。
 
 <a id="research-q02"></a>
 
 <a id="detail-section-12"></a>
 
-### Q02 · 删除的授权与恢复边界是什么？
+### Q02 · 移动注入对宿主版本、触屏输入和退出有何要求？
 
-**研究主题**：缺陷与关键质疑、工程质量与复用
+**研究主题**：工程质量与复用、依赖、兼容与流程
 
 #### 完整回答
 
-宿主挂载会话删除 POST 路由，带 Origin 时比较其 host，缺失或空值可通过该层。客户端确认属于交互控制，不能替代宿主鉴权，仍需检查服务暴露范围与调用权限。删除核心先核对会话路径与活动状态，必要时取消 Agent 并等空闲，旧宿主缺处置接口则返回冲突。注销与磁盘移动是分阶段行为，文件移动失败可能已停止和注销会话，部分改名的残留会报告给调用方。工作区脱离是尽力操作。
+当前版本通过 package manifest 暴露 Web 浏览器入口与宿主服务出口。实际在对话头操作和输入区插槽放开关和文件按钮；这些入口依赖加载器提供的 locale、layout、slots 和 session 等运行时。作者说明宿主旧于 0.2.2-rc.1 应留旧线，判断实际可用应核对运行的宿主、浏览器输入类型与配套 UI 服务。退出时局部标记观察器清理，宿主压缩作用域也单独回收。桌面端的视觉处理是否不变与服务端压缩是否启用是两件事。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/index.ts:87-99](https://github.com/mexiaosqwq/dsh-web-mobile/blob/ad8b8e98f827c282c4394537d8b93aaa326031d4/src/index.ts#L87-L99)
+**依据 1 · 源码核查**：[package.json:24-38](https://github.com/mexiaosqwq/dsh-web-mobile/blob/80cbc1bf062639d338e46f72a97cc0cc33a483f5/package.json#L24-L38)
 
-Origin 守卫的明确边界
+声明宿主和 Web 客户端产物。
 
 <details>
-<summary>查看原文（13行）</summary>
+<summary>查看原文（15行）</summary>
 
 ```text
-/** Same-origin gate: a browser-supplied Origin header must name the same host
- * as the request itself. Missing/empty Origin = non-browser client = allowed.
- * No allowlist: localhost / 127.0.0.1 / LAN entries all work via host
- * equality, so same-origin browser POSTs (which always carry Origin) pass. */
-function sameOrigin(req: IncomingMessage): boolean {
-  const origin = req.headers.origin
-  if (origin === undefined || origin === '') return true
-  try {
-    return new URL(origin).host === req.headers.host
-  } catch {
-    return false
-  }
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+```
+
+</details>
+
+**依据 2 · 源码核查**：[src/client/index.tsx:338-367](https://github.com/mexiaosqwq/dsh-web-mobile/blob/80cbc1bf062639d338e46f72a97cc0cc33a483f5/src/client/index.tsx#L338-L367)
+
+注册对话头与输入区已实际接线。
+
+<details>
+<summary>查看原文（30行）</summary>
+
+```text
+  ctx.slots.inject('conversation.session.header.actions', () => ctx.slots.register({
+    name: 'conversation.session.header.actions',
+    id: 'mobile-nav-toggle',
+    order: 10,
+    locale: NS,
+    inject: () => ({
+      toggleSidebar: () => toggleDrawer(ctx),
+    }),
+  }, MobileNavToggle))
+
+  // Session log download lives in the drawer brand row as an icon (issue #225):
+  // the reconciler task in effects/drawer-session-log.ts injects it there, so
+  // the drawer footer no longer carries a plugin row.
+
+  // Composer file entry (0.1.6 host): the host deleted the paperclip attach
+  // button, leaving the 「文件」row inside the "+" listbox as the only file
+  // entry. Re-add a permanent one in the host's own conversation.input.left
+  // seat (inside the tools lane, beside the plus button). It triggers the
+  // host's hidden input[type=file] — the same fileInputRef.current.click()
+  // the host's own command runs — so intake validation, upload and the
+  // availability policy stay host-owned.
+  ctx.slots.inject('conversation.input.left', () => ctx.slots.register({
+    name: 'conversation.input.left',
+    id: 'mobile-nav-file-upload',
+    order: 10,
+    locale: NS,
+    inject: () => ({}),
+
+  }, ComposerFileButton))
 }
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[src/index.ts:129-160](https://github.com/mexiaosqwq/dsh-web-mobile/blob/ad8b8e98f827c282c4394537d8b93aaa326031d4/src/index.ts#L129-L160)
+**依据 3 · 源码核查**：[src/client/effects/drawer-open-marker.ts:50-59](https://github.com/mexiaosqwq/dsh-web-mobile/blob/80cbc1bf062639d338e46f72a97cc0cc33a483f5/src/client/effects/drawer-open-marker.ts#L50-L59)
 
-宿主入口与请求检查
+停止观察及移除标记。
 
 <details>
-<summary>查看原文（32行）</summary>
+<summary>查看原文（10行）</summary>
+
+```text
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: [COLLAPSED],
+      subtree: true,
+    })
+    // Re-arm with an already-open drawer must not wait for the next flip.
+    sync()
+    return () => {
+      observer.disconnect()
+      document.body?.removeAttribute(MARKER)
+```
+
+</details>
+
+**依据 4 · 作者声明**：[README.md:59-82](https://github.com/mexiaosqwq/dsh-web-mobile/blob/80cbc1bf062639d338e46f72a97cc0cc33a483f5/README.md#L59-L82)
+
+作者说明 Web 版本适用条件与移动输入行为。
+
+<details>
+<summary>查看原文（24行）</summary>
+
+```text
+- 点抽屉外空白关闭时，右侧不再闪一下变亮（#280，方案源头 #278 by @RedContritio）
+- 装了 forge 时，输入框上方的工作树块独占一行，模式选择不再被挤窄
+- 插件管理页页首恢复宿主手机排版，标题与说明不再被压成窄列
+- 插件页显示插件自己的图标、中英文标题与一句话描述
+- 兼容：只改手机与平板（<1024 触屏），桌面不变；宿主低于 0.2.2-rc.1 请留在 v3.2.3
+
+### v3.3.1 (兼容 0.2.2 及以后)
+
+- 抽屉账户菜单、面板返回：各去掉一次白付的 DOM 查询，界面行为不变
+- 流式输出（跑命令/工具）时，移动端适配层按批复用判断，对主线程的占用更低
+- 从左边缘右滑呼出抽屉不再中途弹回
+- 在把插件依赖当启动门槛的宿主里，不再因 `react` 被误报缺失而禁用插件（React 仍由宿主模块加载器提供）
+- 兼容：只改手机与平板（<1024 触屏），桌面不变；宿主低于 0.2.2-rc.1 请留在 v3.2.3
+
+### v3.3.0 (兼容 0.2.2 及以后)
+
+- 适配宿主 0.2.2：修掉整页白屏、顶栏开关被裁、文件键消失、页签叠字、文件面板标签条被顶栏盖住
+- 回车键改为换行，发送改走发送键；外接键盘 Ctrl/⌘+回车仍是发送
+- 只有手指点中输入框才会弹键盘，点别处收回；返回、切页签、开关面板都不再自己弹出来
+- 手机档设置弹层回到官方全屏形态，「打开配置文件」隐藏
+- 插件页顶部空白清掉，标题回到返回键下方，页首随页面一起滚动；插件二级页去掉多余的悬浮返回键
+- 抽屉：账户菜单不再弹跳，账户行与齿轮按下有反馈；开抽屉时先收键盘、遮罩与抽屉同时出现
+- 侧栏在窄屏启动时自动收起，浏览器打开不再被压成一条
+- 兼容：只改手机与平板（<1024 触屏），桌面不变；宿主低于 0.2.2-rc.1 请留在 v3.2.3
+```
+
+</details>
+
+#### 缺口
+
+- 宿主、操作系统和软键盘组合未运行
+  **影响**：触控输入细节不能按源码泛化
+  **进一步探讨**：用相同任务检查键盘收起、焦点及文件入口。
+
+<a id="research-q03"></a>
+
+<a id="detail-section-13"></a>
+
+### Q03 · 手机删除会话触发的后果如何核对？
+
+**研究主题**：缺陷与关键质疑、功能与机制
+
+#### 完整回答
+
+浏览器入口触发宿主 POST；入口核对来源条件和输入，持久化服务缺失返回 503，防护条件自身不能证明宿主上游身份授权。持久操作包括找会话、处理活跃会话状态、搬移日志到本地回收路径、再解除工作区归属。搬移分阶段失败时核心记录是否已经改变，进程状态与磁盘状态可能不同。用户看到失败应核对错误阶段及原会话目录状态，不假定仍可继续对话。回收路径的清理逻辑存在，不能把软删除视为无限保留或已经证实可恢复。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[src/index.ts:129-168](https://github.com/mexiaosqwq/dsh-web-mobile/blob/80cbc1bf062639d338e46f72a97cc0cc33a483f5/src/index.ts#L129-L168)
+
+路由检查与缺服务结果。
+
+<details>
+<summary>查看原文（40行）</summary>
 
 ```text
   ctx.inject(['webServer'], (webCtx) => {
@@ -366,100 +601,130 @@ function sameOrigin(req: IncomingMessage): boolean {
             error: { code: 'invalid-session-id', message: 'sessionId must be a non-empty string' },
           })
           return
+        }
+
+        const persistence = ctx.get('sessionPersistence')
+        if (persistence === undefined) {
+          respond(res, 503, {
+            error: { code: 'persistence-unavailable', message: 'session persistence is not configured' },
+          })
+          return
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[src/delete-session.ts:387-401](https://github.com/mexiaosqwq/dsh-web-mobile/blob/ad8b8e98f827c282c4394537d8b93aaa326031d4/src/delete-session.ts#L387-L401)
+**依据 2 · 源码核查**：[src/delete-session.ts:250-279](https://github.com/mexiaosqwq/dsh-web-mobile/blob/80cbc1bf062639d338e46f72a97cc0cc33a483f5/src/delete-session.ts#L250-L279)
 
-破坏性操作前核对路径
+逐个 payload 重命名，出错时尝试回滚。
 
 <details>
-<summary>查看原文（15行）</summary>
+<summary>查看原文（30行）</summary>
 
 ```text
-  // C10（fail closed）：目标目录解析/合法性校验必须在**任何破坏性操作之前**。
-  // cwd 非法（如空字符串）时直接返回结构化 500，**不停会话、不注销**，状态与回执一致。
-  try {
-    // cwd 缺失（undefined）是合法的宿主形态（解析为 _no-cwd）；只有**非法值**（如空字符串）
-    // 才 fail closed。
-    if (snapshot.cwd !== undefined) projectKey(snapshot.cwd)
+    entries = await readdir(dir, { withFileTypes: true })
   } catch (error) {
-    return {
-      status: 500,
-      ok: false,
-      error: {
-        code: 'delete-failed',
-        message: `cannot resolve the session log directory: ${errorMessage(error)} (the session was not stopped or unregistered)`,
-      },
-    }
-```
-
-</details>
-
-**依据 4 · 源码核查**：[src/delete-session.ts:409-451](https://github.com/mexiaosqwq/dsh-web-mobile/blob/ad8b8e98f827c282c4394537d8b93aaa326031d4/src/delete-session.ts#L409-L451)
-
-活动会话停止、刷新及注销
-
-<details>
-<summary>查看原文（43行）</summary>
-
-```text
-  const live = deps.sessions?.get(sessionId)
-  if (live !== undefined && deps.sessions !== undefined) {
-    const agent = deps.agents?.get(sessionId) as
-      | { cancel?: (cause: { kind: 'disposed' }) => void; whenIdle?: () => Promise<void> }
-      | undefined
-    const handle = agent !== undefined
-      && typeof agent.cancel === 'function'
-      && typeof agent.whenIdle === 'function'
-      ? agent as { cancel(cause: { kind: 'disposed' }): void; whenIdle(): Promise<void> }
-      : undefined
-    if (agent !== undefined && handle === undefined) {
-      return {
-        status: 409,
-        ok: false,
-        error: {
-          code: 'session-busy',
-          message: `session '${sessionId}' is live on a host generation that exposes no agent disposal face; stop it first, then retry`,
-        },
-      }
-    }
+    throw new TrashMoveError('rename-payloads', error)
+  }
+  const renamed: { from: string; to: string }[] = []
+  for (const entry of entries) {
+    if (!entry.isFile() || !PAYLOAD_NAME.test(entry.name)) continue
+    const to = `${entry.name}.trash`
     try {
-      if (handle !== undefined) {
-        handle.cancel({ kind: 'disposed' })
-        await withTimeout(
-          handle.whenIdle(),
-          IDLE_TIMEOUT_MS,
-          `agent for session '${sessionId}' did not converge to idle within ${IDLE_TIMEOUT_MS}ms`,
-        )
-      }
-      await deps.sessions.flush(live)
-      detachLiveAgent(deps.agents, sessionId)
-      detachLiveSession(deps.sessions, sessionId)
+      await trashRename(join(dir, entry.name), join(dir, to))
     } catch (error) {
-      return {
-        status: 409,
-        ok: false,
-        error: {
-          code: 'session-busy',
-          message: `cannot delete session '${sessionId}': it is running and could not be stopped: ` +
-            `${errorMessage(error)}`,
-        },
+      // C10：失败即按**逆序**回滚此前已改名的 payload（最晚改名的先还原），
+      // 然后据实报告：全部还原 ⇒ rolled-back（此时"untouched"才是真话）；
+      // 有还原失败的 ⇒ partial + 精确残留映射（绝不再对外说 untouched）。
+      const residual: { from: string; to: string }[] = []
+      for (const done of [...renamed].reverse()) {
+        try {
+          await trashRename(join(dir, done.to), join(dir, done.from))
+        } catch {
+          residual.unshift(done)
+        }
       }
+      throw new TrashMoveError('rename-payloads', error, {
+        renamed: [...renamed],
+        failedTarget: entry.name,
+        recovery: residual.length === 0 ? 'rolled-back' : 'partial',
+        residual,
+      })
     }
+    renamed.push({ from: entry.name, to })
 ```
 
 </details>
 
-**依据 5 · 源码核查**：[src/delete-session.ts:485-520](https://github.com/mexiaosqwq/dsh-web-mobile/blob/ad8b8e98f827c282c4394537d8b93aaa326031d4/src/delete-session.ts#L485-L520)
+**依据 3 · 源码核查**：[src/delete-session.ts:286-318](https://github.com/mexiaosqwq/dsh-web-mobile/blob/80cbc1bf062639d338e46f72a97cc0cc33a483f5/src/delete-session.ts#L286-L318)
 
-分阶段失败与部分残留
+搬移、清单和清理边界。
 
 <details>
-<summary>查看原文（36行）</summary>
+<summary>查看原文（33行）</summary>
 
 ```text
+    await mkdir(trashRoot, { recursive: true })
+    await rename(dir, trashDir)
+  } catch (error) {
+    // C10：stash 失败时不回滚（既定判据：会话已隐藏），但必须带上**精确已改名清单**
+    // 与恢复状态，供对外文案给出可执行的恢复指引。
+    throw new TrashMoveError('stash', error, {
+      renamed: [...renamed],
+      failedTarget: dir,
+      recovery: renamed.length === 0 ? 'not-needed' : 'partial',
+    })
+  }
+  // 3. Best-effort manifest: the entry is already invisible to the host, so a
+  //    failed manifest only degrades the restore info. Never fails the move.
+  try {
+    const manifest = { id: sessionId, cwd, deletedAt: new Date().toISOString(), files: renamed }
+    await writeFile(join(trashDir, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`)
+  } catch {
+    // restore info degrades to the deterministic from→to rule
+  }
+  // 4. Best-effort purge of stale trash entries (synchronous, no timers).
+  await purgeStaleTrash(trashRoot)
+}
+
+/** Remove trash entries older than TRASH_TTL_MS; every failure is swallowed. */
+async function purgeStaleTrash(trashRoot: string): Promise<void> {
+  try {
+    const cutoff = Date.now() - TRASH_TTL_MS
+    for (const name of await readdir(trashRoot)) {
+      try {
+        const stats = await stat(join(trashRoot, name))
+        if (stats.mtimeMs < cutoff) await rm(join(trashRoot, name), { recursive: true, force: true })
+      } catch {
+        // skip an entry that vanished or cannot be stat-ed
+```
+
+</details>
+
+**依据 4 · 源码核查**：[src/delete-session.ts:459-489](https://github.com/mexiaosqwq/dsh-web-mobile/blob/80cbc1bf062639d338e46f72a97cc0cc33a483f5/src/delete-session.ts#L459-L489)
+
+处理转移失败时记录活跃会话和阶段。
+
+<details>
+<summary>查看原文（31行）</summary>
+
+```text
+    await moveToTrash(resolvedRoot, dir, snapshot.cwd, sessionId, deps.trashRename)
+  } catch (error) {
+    // The trash move failed; report the observable state per stage. A live
+    // session was already stopped, flushed and unregistered above, so settle
+    // the workspace accounting now (best effort — the cleanup-failed response
+    // must not be overridden) and report the distinct outcome instead of
+    // implying the session is still intact.
+    const stage = error instanceof TrashMoveError ? error.stage : 'stash'
+    const trash = error instanceof TrashMoveError
+      ? error
+      : new TrashMoveError(stage, error)
+    if (live !== undefined) {
+      try {
+        await detachFromWorkspaces(deps, sessionId)
+      } catch {
+        // The stale workspace id stays until the host reconciles it.
+      }
       return {
         status: 500,
         ok: false,
@@ -474,45 +739,212 @@ function sameOrigin(req: IncomingMessage): boolean {
           message: stage === 'rename-payloads'
             ? (trash.recovery !== 'partial'
               ? `session '${sessionId}' was stopped and unregistered, but its log directory could not be moved to the trash and remains untouched in place: ${errorMessage(error)} (stage=rename-payloads target=${trash.failedTarget ?? 'unknown'}; renamed=${describeRenamed(trash.renamed)}${trash.recovery === 'rolled-back' ? ' (all previously renamed payloads were rolled back, so the directory is exactly as before)' : ''}); the session will not resume — retry the delete to clean up the leftover files`
-              : `session '${sessionId}' was stopped and unregistered, and its log directory is now PARTIALLY renamed: ${errorMessage(error)} (stage=rename-payloads target=${trash.failedTarget ?? 'unknown'}; renamed=${describeRenamed(trash.renamed)}; residual still staged: ${describeRenamed(trash.residual)}) — the session is hidden from the list; restore the residual names (strip the suffix ".trash") and delete again, or remove the directory manually`)
-            : `session '${sessionId}' was stopped and unregistered, but its log directory could only be partially stashed (directory still in place): ${errorMessage(error)} (stage=stash target=${trash.failedTarget ?? 'unknown'}; renamed=${describeRenamed(trash.renamed)}) — the session will not resume; it is hidden from the list: restore the original file names (strip the suffix ".trash") and delete again to finish the move, or remove the directory manually`,
-        },
-      }
+```
+
+</details>
+
+#### 缺口
+
+- 上游认证与宿主真实删除尚未校验
+  **影响**：不宜在重要会话上直接使用
+  **进一步探讨**：仅用隔离测试会话核对确认、刷新、错误和恢复。
+
+<a id="research-q04"></a>
+
+<a id="detail-section-14"></a>
+
+### Q04 · 宿主 JSON 压缩和手机体验应如何分别评估？
+
+**研究主题**：效果与总成本、采用判断、缺陷与关键质疑
+
+#### 完整回答
+
+宿主 apply 即通过 effect 挂载响应压缩，不受设备状态门槛。实现只考虑 JSON 且未有 Content-Encoding 的数据形态，依据协商选 gzip 或 Brotli。小响应走原始处理，提前发头时不再另写压缩头；大响应缓存后异步压缩，下载可减少字节但服务端承担缓存和压缩开销。未测网络传输与内存占用，首次安装负担还包括版本核对与多插件 UI 兼容。先只在独立 profile 中比较输入、抽屉和不破坏的菜单操作，服务端压缩与删除功能二次评估。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[src/index.ts:119-123](https://github.com/mexiaosqwq/dsh-web-mobile/blob/80cbc1bf062639d338e46f72a97cc0cc33a483f5/src/index.ts#L119-L123)
+
+网络响应改动在宿主 apply。
+
+```text
+export function apply(ctx: HostContext): void {
+  // Transparent gzip/brotli for large JSON responses (long-session history
+  // is megabytes on a phone). Patches http.ServerResponse.prototype; the
+  // disposer restores it on plugin unload/reload.
+  ctx.effect(() => installResponseCompression(), 'dsh-web-mobile: response compression')
+```
+
+**依据 2 · 源码核查**：[src/compress.ts:100-127](https://github.com/mexiaosqwq/dsh-web-mobile/blob/80cbc1bf062639d338e46f72a97cc0cc33a483f5/src/compress.ts#L100-L127)
+
+协商和适用内容类型。
+
+<details>
+<summary>查看原文（28行）</summary>
+
+```text
+export function pickEncoding(res: ServerResponse): 'br' | 'gzip' | null {
+  const accepted = (res.req as IncomingMessage | undefined)?.headers['accept-encoding'] ?? ''
+  const quality = parseAcceptedEncodings(accepted)
+  const wildcard = quality.get('*') ?? 0
+  const br = quality.get('br') ?? wildcard
+  const gzip = quality.get('gzip') ?? wildcard
+  if (br > 0 && br >= gzip) return 'br'
+  return gzip > 0 ? 'gzip' : null
+}
+
+/**
+ * Find a header value regardless of the caller's key casing. The patch sees
+ * the RAW writeHead argument (before Node lowercases), and HTTP header names
+ * are case-insensitive — a caller may pass `Content-Type` or `content-type`.
+ * (Case-insensitivity fix ported from community fork wzxmt-zhc/dsh-web-mobile.)
+ */
+export function headerValue(headers: Record<string, string | number | string[]>, name: string): string | undefined {
+  for (const key of Object.keys(headers)) {
+    if (key.toLowerCase() === name) return String(headers[key])
+  }
+  return undefined
+}
+
+/** Whether a response warrants deferred (potentially compressed) handling. */
+export function isDeferrable(headers: Record<string, string | number | string[]>): boolean {
+  if (headerValue(headers, 'content-encoding') !== undefined) return false
+  const contentType = headerValue(headers, 'content-type') ?? ''
+  return contentType.includes('json')
+```
+
+</details>
+
+**依据 3 · 源码核查**：[src/compress.ts:297-341](https://github.com/mexiaosqwq/dsh-web-mobile/blob/80cbc1bf062639d338e46f72a97cc0cc33a483f5/src/compress.ts#L297-L341)
+
+原响应回退、异步压缩与恢复方法。
+
+<details>
+<summary>查看原文（45行）</summary>
+
+```text
+    // may have sent the headers first: `flushHeaders()`, a `write()` issued
+    // before `writeHead()`, or any other path Node treats as an implicit
+    // header write. Replaying the stored writeHead() then throws
+    // ERR_HTTP_HEADERS_SENT synchronously out of end(), which terminates the
+    // process when the caller has no try/catch. Abandon the deferral instead:
+    // hand the buffered body to the native path verbatim (uncompressed, no
+    // header replay) so the response still completes and no bytes are lost.
+    if (this.headersSent) {
+      const ended = body.byteLength === 0
+        ? origEnd.apply(this, callbacks as never) as ServerResponse
+        : origEnd.apply(this, [body, ...callbacks] as never) as ServerResponse
+      fireWriteCallbacks(pending)
+      return ended
     }
-    return {
-      status: 500,
-      ok: false,
-      error: {
-        code: 'delete-failed',
+
+    // Small or empty JSON: replay the ORIGINAL header write and body verbatim
+    // (no Content-Encoding, original Content-Length intact).
+    if (body.byteLength < MIN_JSON_BYTES) {
+      writeHeadWith(this, origWriteHead, pending, pending.headers)
+      const ended = body.byteLength === 0
+        ? origEnd.apply(this, callbacks as never) as ServerResponse
+        : origEnd.apply(this, [body, ...callbacks] as never) as ServerResponse
+      fireWriteCallbacks(pending)
+      return ended
+    }
+
+    // Large JSON: compress ASYNCHRONOUSLY and finish the reply from the zlib
+    // callback. See the module doc: keeping zlib on the event loop here used to
+    // stall every other in-flight request on a phone-sized host (first-run
+    // notice at 「正在保存…」). end() must therefore return before any byte of
+    // this response is written — headers, body and the buffered write()
+    // callbacks all land in finishDeferred().
+    finishDeferred(this, pending, body, callbacks, origWriteHead, origWrite, origEnd)
+    return this
+  }
+
+  proto.writeHead = patchedWriteHead
+  proto.write = patchedWrite
+  proto.end = patchedEnd
+
+  return () => {
+    if (proto.writeHead === patchedWriteHead) proto.writeHead = origWriteHead
+    if (proto.write === patchedWrite) proto.write = origWrite
+    if (proto.end === patchedEnd) proto.end = origEnd
+  }
+```
+
+</details>
+
+#### 缺口
+
+- 缺少实际网络大小和运行耗时
+  **影响**：无从判断收益与宿主开销平衡
+  **进一步探讨**：按同一长会话比较有无启用的首包、整体耗时、内存和响应正确性。
+
+<a id="research-q05"></a>
+
+<a id="detail-section-15"></a>
+
+### Q05 · 何种提示能降低删除部分失败后的误操作？
+
+**研究主题**：新假设与验证
+
+#### 完整回答
+
+可将当前阶段、会话是否停止、日志是否仍在源位置和处理建议一同展示，防止用户把任何失败都理解成状态完全没变。当前服务端提供部分阶段信息，移动 UI 用户需要快速核对单个动作。用已停活跃会话但搬移失败、搬移成功但归属失败、无改动失败三种测试样例比较误重试和恢复耗时。若用户能用现有错误等量恢复、提示造成误判或增加等待，则不加步骤。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[src/delete-session.ts:459-489](https://github.com/mexiaosqwq/dsh-web-mobile/blob/80cbc1bf062639d338e46f72a97cc0cc33a483f5/src/delete-session.ts#L459-L489)
+
+现有后端区分停会话与搬移失败阶段。
+
+<details>
+<summary>查看原文（31行）</summary>
+
+```text
+    await moveToTrash(resolvedRoot, dir, snapshot.cwd, sessionId, deps.trashRename)
+  } catch (error) {
+    // The trash move failed; report the observable state per stage. A live
+    // session was already stopped, flushed and unregistered above, so settle
+    // the workspace accounting now (best effort — the cleanup-failed response
+    // must not be overridden) and report the distinct outcome instead of
+    // implying the session is still intact.
+    const stage = error instanceof TrashMoveError ? error.stage : 'stash'
+    const trash = error instanceof TrashMoveError
+      ? error
+      : new TrashMoveError(stage, error)
+    if (live !== undefined) {
+      try {
+        await detachFromWorkspaces(deps, sessionId)
+      } catch {
+        // The stale workspace id stays until the host reconciles it.
+      }
+      return {
+        status: 500,
+        ok: false,
+        deletedLiveSession: true,
+        error: {
+          code: 'cleanup-failed',
           stage: trash.stage,
           failedTarget: trash.failedTarget,
           renamed: trash.renamed,
           recovery: trash.recovery,
           residual: trash.residual,
-        message: stage === 'rename-payloads'
-          ? (trash.recovery !== 'partial'
-            ? `failed to move the session log to the trash: ${errorMessage(error)} (the directory is untouched; stage=rename-payloads target=${trash.failedTarget ?? 'unknown'}; renamed=${describeRenamed(trash.renamed)}${trash.recovery === 'rolled-back' ? ' — all previously renamed payloads were rolled back' : ''})`
-            : `failed to move the session log to the trash, and the directory is now PARTIALLY renamed: ${errorMessage(error)} (stage=rename-payloads target=${trash.failedTarget ?? 'unknown'}; renamed=${describeRenamed(trash.renamed)}; residual still staged: ${describeRenamed(trash.residual)})`)
-          : `failed to stash the session log directory: ${errorMessage(error)} (stage=stash target=${trash.failedTarget ?? 'unknown'}; renamed=${describeRenamed(trash.renamed)} — the session is hidden from the list: restore those names (strip the suffix ".trash") to unhide it)`,
-      },
-    }
+          message: stage === 'rename-payloads'
+            ? (trash.recovery !== 'partial'
+              ? `session '${sessionId}' was stopped and unregistered, but its log directory could not be moved to the trash and remains untouched in place: ${errorMessage(error)} (stage=rename-payloads target=${trash.failedTarget ?? 'unknown'}; renamed=${describeRenamed(trash.renamed)}${trash.recovery === 'rolled-back' ? ' (all previously renamed payloads were rolled back, so the directory is exactly as before)' : ''}); the session will not resume — retry the delete to clean up the leftover files`
 ```
 
 </details>
 
-**依据 6 · 源码核查**：[src/delete-session.ts:523-536](https://github.com/mexiaosqwq/dsh-web-mobile/blob/ad8b8e98f827c282c4394537d8b93aaa326031d4/src/delete-session.ts#L523-L536)
+**依据 2 · 源码核查**：[src/delete-session.ts:515-529](https://github.com/mexiaosqwq/dsh-web-mobile/blob/80cbc1bf062639d338e46f72a97cc0cc33a483f5/src/delete-session.ts#L515-L529)
 
-工作区清理尽力进行
+归属清理作为独立后续步骤。
 
 <details>
-<summary>查看原文（14行）</summary>
+<summary>查看原文（15行）</summary>
 
 ```text
-  // Workspace accounting: remove the deleted session from every workspace
-  // account (idempotent; unknown ids resolve without writing). Optional per
-  // workspace: 0.1.1-rc.2 Workspace carries no detachSession, in which case
-  // the stale id stays in that workspace record until the host reconciles it
-  // (accepted phase-1 gap). The session directory is already in the trash, so
+  // account (idempotent; unknown ids resolve without writing). The session
+  // directory is already in the trash, so
   // a failing store must never fail an already-finished deletion — the caller
   // reports success and the host reconciles the stale id (same isolation as
   // the cleanup-failed branch above).
@@ -522,304 +954,12 @@ function sameOrigin(req: IncomingMessage): boolean {
     // Best effort: the deletion itself already succeeded.
   }
   return { status: 200, ok: true, deleted: sessionId }
-```
-
-</details>
-
-#### 缺口
-
-- 未检查目标宿主的上游鉴权或角色隔离
-  **影响**：无法确定哪些客户端能删除会话
-  **进一步探讨**：仅在独立 profile 用可丢弃会话测试认证、失败和恢复
-
-<a id="research-q03"></a>
-
-<a id="detail-section-13"></a>
-
-### Q03 · 压缩和兼容如何验收？
-
-**研究主题**：依赖、兼容与流程、效果与总成本、采用判断
-
-#### 完整回答
-
-包导出宿主和客户端，作者声明 3.2.3 对应 0.2.1 及以后，并说明安卓启动器内置的是独立打包快照。宿主挂载压缩时修改 ServerResponse 原型，所以即使桌面页面未启用触屏布局，宿主服务端仍可能影响符合条件的 JSON。压缩检查内容类型与现有编码，协商合适编码后更新长度。需同时对照 JSON 体积、首响应、CPU、流式会话和插件停用恢复。初次先用不含重要会话且访问受限的环境做移动 UI 观察，删除入口授权不明确即停。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[package.json:22-43](https://github.com/mexiaosqwq/dsh-web-mobile/blob/ad8b8e98f827c282c4394537d8b93aaa326031d4/package.json#L22-L43)
-
-客户端与宿主构建入口
-
-<details>
-<summary>查看原文（22行）</summary>
-
-```text
-  "type": "module",
-  "main": "lib/index.js",
-  "types": "lib/types/index.d.ts",
-  "exports": {
-    ".": {
-      "types": "./lib/types/index.d.ts",
-      "default": "./lib/index.js"
-    },
-    "./client": {
-      "types": "./lib/types/client/index.d.ts",
-      "default": "./lib/client.js"
-    },
-    "./cordis.patch.yml": "./cordis.patch.yml",
-    "./package.json": "./package.json"
-  },
-  "files": [
-    "lib",
-    "src",
-    "assets",
-    "cordis.patch.yml",
-    "README.md",
-    "LICENSE"
-```
-
-</details>
-
-**依据 2 · 作者声明**：[README.md:35-42](https://github.com/mexiaosqwq/dsh-web-mobile/blob/ad8b8e98f827c282c4394537d8b93aaa326031d4/README.md#L35-L42)
-
-作者兼容和尺寸声明
-
-```text
-### v3.2.3 (兼容 0.2.1 及以后)
-
-- 输入框下的统计行：上下文环只留圆环、贴在行尾，环更好点；各组间距统一，「缓存命中」不再被截断
-- 提问卡：问题和选项整张卡一起滚动，长问题不再被单独压缩；去掉问题与选项之间的分隔线
-- 提问卡全屏：键盘收起后卡片回到原来的高度
-- 标题行更贴近状态栏，侧边栏按钮与标题的间距收窄
-- 性能：流式输出时少唤醒一个全页监听，提问卡查找只在输入区进行；发布包从约 980 KB 降到约 700 KB
-- 兼容：只改手机档（<1024 触屏），桌面不变
-```
-
-**依据 3 · 作者声明**：[README.md:166-176](https://github.com/mexiaosqwq/dsh-web-mobile/blob/ad8b8e98f827c282c4394537d8b93aaa326031d4/README.md#L166-L176)
-
-启动器快照及安装方式
-
-<details>
-<summary>查看原文（11行）</summary>
-
-````text
-## 安装
-
-> [DSHA](https://github.com/qiannianhuanxiang/DSHA) 用户无需单独安装：DSHA 内置本插件，但内置的是它打包时的源码快照——本仓库之后的新版本要等上游重新拉取并发布 App 更新才会带上，想立刻用上本版仍按下文单独安装。
-
-从 npm 一行装（仓库自带构建产物，无需构建配置），装完重启 `dsh web`：
-
-```sh
-dsh plugin --profile web add dsh-web-mobile
-```
-
-GitHub 直装：`dsh plugin --profile web add github:mexiaosqwq/dsh-web-mobile`
-````
-
-</details>
-
-**依据 4 · 源码核查**：[src/index.ts:119-132](https://github.com/mexiaosqwq/dsh-web-mobile/blob/ad8b8e98f827c282c4394537d8b93aaa326031d4/src/index.ts#L119-L132)
-
-宿主压缩与删除的挂载
-
-<details>
-<summary>查看原文（14行）</summary>
-
-```text
-export function apply(ctx: HostContext): void {
-  // Transparent gzip/brotli for large JSON responses (long-session history
-  // is megabytes on a phone). Patches http.ServerResponse.prototype; the
-  // disposer restores it on plugin unload/reload.
-  ctx.effect(() => installResponseCompression(), 'dsh-web-mobile: response compression')
-
-  // Session-delete route (port of fork wzxmt-zhc v2.7.0). Registers once the
-  // web route registry exists; the persistence / session / agent / workspace
-  // services are read per request so host shapes without them degrade to a
-  // structured 503 instead of a crash.
-  ctx.inject(['webServer'], (webCtx) => {
-    webCtx.effect(() => webCtx.webServer.register({
-      kind: 'exact',
-      path: '/api/mobile-nav.session.delete',
-```
-
-</details>
-
-**依据 5 · 源码核查**：[src/compress.ts:121-147](https://github.com/mexiaosqwq/dsh-web-mobile/blob/ad8b8e98f827c282c4394537d8b93aaa326031d4/src/compress.ts#L121-L147)
-
-JSON 与编码判据
-
-<details>
-<summary>查看原文（27行）</summary>
-
-```text
 }
 
-/** Whether a response warrants deferred (potentially compressed) handling. */
-export function isDeferrable(headers: Record<string, string | number | string[]>): boolean {
-  if (headerValue(headers, 'content-encoding') !== undefined) return false
-  const contentType = headerValue(headers, 'content-type') ?? ''
-  return contentType.includes('json')
-}
-
-/**
- * Append the Accept-Encoding Vary token without clobbering an existing Vary
- * and without duplicating the token: re-running the patch (or a caller that
- * already varied on it, in any casing) must stay idempotent, and `*` already
- * covers Accept-Encoding.
- */
-export function varyWithAcceptEncoding(headers: Record<string, string | number | string[]>): void {
-  const existingKey = Object.keys(headers).find((key) => key.toLowerCase() === 'vary')
-  if (existingKey === undefined) {
-    headers['vary'] = 'Accept-Encoding'
-    return
-  }
-  const tokens = String(headers[existingKey])
-    .split(',')
-    .map((token) => token.trim())
-    .filter((token) => token !== '')
-  if (tokens.some((token) => token.toLowerCase() === 'accept-encoding' || token === '*')) return
-  headers[existingKey] = [...tokens, 'Accept-Encoding'].join(', ')
+/** C10：对外只暴露这一层 —— 任何未预期异常都收敛为结构化 500，绝不裸抛给调用方。 */
+export async function deleteSession(deps: DeleteSessionDeps, sessionId: string): Promise<DeleteSessionResult> {
 ```
 
 </details>
-
-**依据 6 · 源码核查**：[src/compress.ts:205-215](https://github.com/mexiaosqwq/dsh-web-mobile/blob/ad8b8e98f827c282c4394537d8b93aaa326031d4/src/compress.ts#L205-L215)
-
-编码和响应长度变化
-
-<details>
-<summary>查看原文（11行）</summary>
-
-```text
-        return
-      }
-      const headers = { ...pending.headers }
-      for (const key of Object.keys(headers)) {
-        if (key.toLowerCase() === 'content-length') delete headers[key]
-      }
-      headers['content-encoding'] = pending.encoding
-      headers['content-length'] = compressed.byteLength
-      varyWithAcceptEncoding(headers)
-      writeHeadWith(res, origWriteHead, pending, headers)
-      origWrite.call(res, compressed)
-```
-
-</details>
-
-#### 缺口
-
-- 未测弱网、设备与宿主资源
-  **影响**：不能量化压缩收益或宿主回归
-  **进一步探讨**：在隔离环境切换插件，对照移动操作、大小及流式行为
-
-<a id="research-q04"></a>
-
-<a id="detail-section-14"></a>
-
-### Q04 · 怎样减少删除失败后的误操作？
-
-**研究主题**：新假设与验证
-
-#### 完整回答
-
-后端已有失败阶段、改名残留和已注销信息。可以把这些信息映射到三个互斥的用户状态，即尚未停止、已停止但仍有文件、已完成，只有确认安全的下一步才展示重试动作。用模拟路径校验失败、空闲超时、磁盘改名部分失败对照现有提示，测错误重复删除和找到正确恢复步骤的时间。若误操作不降或真实恢复更慢，撤回。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[src/delete-session.ts:419-449](https://github.com/mexiaosqwq/dsh-web-mobile/blob/ad8b8e98f827c282c4394537d8b93aaa326031d4/src/delete-session.ts#L419-L449)
-
-繁忙与停止失败分支
-
-<details>
-<summary>查看原文（31行）</summary>
-
-```text
-    if (agent !== undefined && handle === undefined) {
-      return {
-        status: 409,
-        ok: false,
-        error: {
-          code: 'session-busy',
-          message: `session '${sessionId}' is live on a host generation that exposes no agent disposal face; stop it first, then retry`,
-        },
-      }
-    }
-    try {
-      if (handle !== undefined) {
-        handle.cancel({ kind: 'disposed' })
-        await withTimeout(
-          handle.whenIdle(),
-          IDLE_TIMEOUT_MS,
-          `agent for session '${sessionId}' did not converge to idle within ${IDLE_TIMEOUT_MS}ms`,
-        )
-      }
-      await deps.sessions.flush(live)
-      detachLiveAgent(deps.agents, sessionId)
-      detachLiveSession(deps.sessions, sessionId)
-    } catch (error) {
-      return {
-        status: 409,
-        ok: false,
-        error: {
-          code: 'session-busy',
-          message: `cannot delete session '${sessionId}': it is running and could not be stopped: ` +
-            `${errorMessage(error)}`,
-        },
-```
-
-</details>
-
-**依据 2 · 源码核查**：[src/delete-session.ts:485-519](https://github.com/mexiaosqwq/dsh-web-mobile/blob/ad8b8e98f827c282c4394537d8b93aaa326031d4/src/delete-session.ts#L485-L519)
-
-失败阶段和残留为提示提供依据
-
-<details>
-<summary>查看原文（35行）</summary>
-
-```text
-      return {
-        status: 500,
-        ok: false,
-        deletedLiveSession: true,
-        error: {
-          code: 'cleanup-failed',
-          stage: trash.stage,
-          failedTarget: trash.failedTarget,
-          renamed: trash.renamed,
-          recovery: trash.recovery,
-          residual: trash.residual,
-          message: stage === 'rename-payloads'
-            ? (trash.recovery !== 'partial'
-              ? `session '${sessionId}' was stopped and unregistered, but its log directory could not be moved to the trash and remains untouched in place: ${errorMessage(error)} (stage=rename-payloads target=${trash.failedTarget ?? 'unknown'}; renamed=${describeRenamed(trash.renamed)}${trash.recovery === 'rolled-back' ? ' (all previously renamed payloads were rolled back, so the directory is exactly as before)' : ''}); the session will not resume — retry the delete to clean up the leftover files`
-              : `session '${sessionId}' was stopped and unregistered, and its log directory is now PARTIALLY renamed: ${errorMessage(error)} (stage=rename-payloads target=${trash.failedTarget ?? 'unknown'}; renamed=${describeRenamed(trash.renamed)}; residual still staged: ${describeRenamed(trash.residual)}) — the session is hidden from the list; restore the residual names (strip the suffix ".trash") and delete again, or remove the directory manually`)
-            : `session '${sessionId}' was stopped and unregistered, but its log directory could only be partially stashed (directory still in place): ${errorMessage(error)} (stage=stash target=${trash.failedTarget ?? 'unknown'}; renamed=${describeRenamed(trash.renamed)}) — the session will not resume; it is hidden from the list: restore the original file names (strip the suffix ".trash") and delete again to finish the move, or remove the directory manually`,
-        },
-      }
-    }
-    return {
-      status: 500,
-      ok: false,
-      error: {
-        code: 'delete-failed',
-          stage: trash.stage,
-          failedTarget: trash.failedTarget,
-          renamed: trash.renamed,
-          recovery: trash.recovery,
-          residual: trash.residual,
-        message: stage === 'rename-payloads'
-          ? (trash.recovery !== 'partial'
-            ? `failed to move the session log to the trash: ${errorMessage(error)} (the directory is untouched; stage=rename-payloads target=${trash.failedTarget ?? 'unknown'}; renamed=${describeRenamed(trash.renamed)}${trash.recovery === 'rolled-back' ? ' — all previously renamed payloads were rolled back' : ''})`
-            : `failed to move the session log to the trash, and the directory is now PARTIALLY renamed: ${errorMessage(error)} (stage=rename-payloads target=${trash.failedTarget ?? 'unknown'}; renamed=${describeRenamed(trash.renamed)}; residual still staged: ${describeRenamed(trash.residual)})`)
-          : `failed to stash the session log directory: ${errorMessage(error)} (stage=stash target=${trash.failedTarget ?? 'unknown'}; renamed=${describeRenamed(trash.renamed)} — the session is hidden from the list: restore those names (strip the suffix ".trash") to unhide it)`,
-      },
-```
-
-</details>
-
-#### 缺口
-
-- 未穷尽现有客户端提示
-  **影响**：可能已经展示部分失败状态
-  **进一步探讨**：先检查界面再用故障矩阵对照
 
 [返回分类](../../views/categories/PERSONAL-PRODUCTIVITY.md) · [返回首页](../../../README.md)

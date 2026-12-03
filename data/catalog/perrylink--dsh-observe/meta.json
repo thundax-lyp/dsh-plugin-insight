@@ -1,0 +1,45 @@
+{
+    "repository": "PerryLink/dsh-observe",
+    "repository_id": 1336147683,
+    "captured_at": "2026-12-03T03:14:37.728Z",
+    "window_start": "2026-11-03T03:14:37.728Z",
+    "stars": 19,
+    "pushed_at": "2026-12-01T12:36:37Z",
+    "issues": {
+        "open": 0,
+        "closed": 1,
+        "created_30d": 0,
+        "closed_30d": 0,
+        "updated_30d": 0
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-02T03:38:21.551Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "c831b539d6fa5eea016f32454337d0e4dd0ee9df",
+        "blob_sha": "d607d966c345e418e46a5625bda37d6614f893c5",
+        "errors_blob_sha": "94c24116e60968628407c7548917c0256dd4932d",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-observe",
+        "captured_at": "2026-11-30T13:50:01.118Z",
+        "window_start": "2026-10-31",
+        "window_end": "2026-11-29",
+        "downloads_30d": 3654,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-31:2026-11-29/dsh-observe",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-08-16T17:17:55.208Z",
+            "captured_at": "2026-11-30T13:50:01.118Z",
+            "source_url": "https://registry.npmjs.org/dsh-observe",
+            "error": null,
+            "latest_version": "0.2.31",
+            "latest_published_at": "2026-11-23T05:15:33.948Z",
+            "latest_error": null
+        }
+    }
+}

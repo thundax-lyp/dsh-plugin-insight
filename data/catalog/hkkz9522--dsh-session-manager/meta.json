@@ -1,44 +1,65 @@
 {
     "repository": "hkkz9522/dsh-session-manager",
     "repository_id": 1335356493,
-    "captured_at": "2026-11-05T04:31:11.152Z",
-    "window_start": "2026-10-06T04:31:11.152Z",
-    "stars": 106,
-    "pushed_at": "2026-10-22T11:23:51Z",
+    "captured_at": "2026-12-03T03:14:37.728Z",
+    "window_start": "2026-11-03T03:14:37.728Z",
+    "stars": 147,
+    "pushed_at": "2026-12-02T08:48:19Z",
     "issues": {
-        "open": 3,
-        "closed": 39,
-        "created_30d": 21,
-        "closed_30d": 19,
-        "updated_30d": 22
+        "open": null,
+        "closed": null,
+        "created_30d": null,
+        "closed_30d": null,
+        "updated_30d": null
     },
-    "errors": [],
+    "errors": [
+        {
+            "target": "open",
+            "message": "GitHub request failed for search/issues?q=repo%3Ahkkz9522%2Fdsh-session-manager%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID CD9E:1F720C:14311F:15515C:6B10DF11 and timestamp 2026-12-03 03:16:33 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed",
+            "message": "GitHub request failed for search/issues?q=repo%3Ahkkz9522%2Fdsh-session-manager%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID CE6E:352F86:130C3F:142C1E:6B10DF12 and timestamp 2026-12-03 03:16:35 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "created_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Ahkkz9522%2Fdsh-session-manager%20is%3Aissue%20created%3A2026-11-03T03%3A14%3A37.728Z..2026-12-03T03%3A14%3A37.728Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID CF22:DA786:112543:1243A7:6B10DF14 and timestamp 2026-12-03 03:16:36 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Ahkkz9522%2Fdsh-session-manager%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-03T03%3A14%3A37.728Z..2026-12-03T03%3A14%3A37.728Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID D01A:2CD16A:13AF52:14CF6C:6B10DF15 and timestamp 2026-12-03 03:16:37 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Ahkkz9522%2Fdsh-session-manager%20is%3Aissue%20updated%3A2026-11-03T03%3A14%3A37.728Z..2026-12-03T03%3A14%3A37.728Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID D0F2:33A897:11654D:1284B1:6B10DF16 and timestamp 2026-12-03 03:16:39 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
     "archived": false,
     "git_cache": {
-        "captured_at": "2026-11-04T14:37:45.327Z",
+        "captured_at": "2026-12-03T03:10:52.934Z",
         "source_repository": "thundax-lyp/dsh-plugin-meta",
         "path": "data/GIT-META.jsonl",
         "errors_path": "data/GIT-ERRORS.jsonl",
-        "commit_sha": "d25aa7b04c78f6097ade59330763d2bd038aceb3",
-        "blob_sha": "f5f69be77bb1f62e652864a5f3f2a5500f3d3a35",
-        "errors_blob_sha": "481d4fdb05de777f9f31ed775501547dafea9d60",
+        "commit_sha": "c831b539d6fa5eea016f32454337d0e4dd0ee9df",
+        "blob_sha": "d607d966c345e418e46a5625bda37d6614f893c5",
+        "errors_blob_sha": "94c24116e60968628407c7548917c0256dd4932d",
         "latest_error": null
     },
     "npm": {
         "package_name": "dsh-session-manager",
-        "captured_at": "2026-11-04T23:43:49.729Z",
-        "window_start": "2026-10-05",
-        "window_end": "2026-11-03",
-        "downloads_30d": 15242,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-05:2026-11-03/dsh-session-manager",
+        "captured_at": "2026-11-29T07:34:47.248Z",
+        "window_start": "2026-10-30",
+        "window_end": "2026-11-28",
+        "downloads_30d": 19540,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-30:2026-11-28/dsh-session-manager",
         "error": null,
         "publication": {
             "first_published_at": "2026-08-16T08:17:02.390Z",
-            "captured_at": "2026-11-04T23:43:49.729Z",
+            "captured_at": "2026-11-29T07:34:47.248Z",
             "source_url": "https://registry.npmjs.org/dsh-session-manager",
             "error": null,
-            "latest_version": "0.7.5",
-            "latest_published_at": "2026-10-22T11:41:51.687Z",
+            "latest_version": "0.7.12",
+            "latest_published_at": "2026-11-26T06:08:09.898Z",
             "latest_error": null
         }
     }
