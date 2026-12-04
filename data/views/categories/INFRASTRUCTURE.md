@@ -45,6 +45,7 @@
 | [distill-kura](#plugin-1342235893-root) | 为 Agent 提供按证据蒸馏的长期记忆、语义召回及按模式分库，含 HTTP、MCP 与 DSH 适配。 | 试用限定为有本地推理/日志运维能力的维护者在独立脱敏副本禁cues，先核召回路径、再人工审一轮草稿。 |
 | [DSH Agent Plugins Market](#plugin-1338615988-root) | 在 DSH 中管理复合插件目录及其会话和宿主运行界面。 | 管理已审核扩展的 DSH 维护者可观察该市场对单项 Skill 的接入。 |
 | [DSH Antigravity](#plugin-1338409555-root) | 为 DSH Web 接入 Google Antigravity 模型适配器，提供 OAuth 登录、模型选择和配额显示。 | 先确认服务与账号授权及凭据隔离，再研究目标宿主下的请求结果。 |
+| [DSH Approve for Me](#plugin-1334373890-root) | 为 DSH 沙箱扩权请求提供规则检查和可选模型复核，无法判断时沿用宿主人工审批。 | 先保留原生人工方式，只通过既有脱敏记录确认实际需求和责任边界。 |
 | [DSH Armory](#plugin-1413052822-root) | 管理 DSH 项目与共享 MCP、技能和工具使用状态。 | [Q03](../../plugins/2026heshao--dsh-armory/INSIGHT.md#research-q03) 单项目、单受控服务观察。 |
 | [DSH Auth Gate](#plugin-1334007069-root) | 为受管 DSH Web 部署挂载认证守卫和会话状态。 | 管理 DSH Web 的部署人员可在隔离服务观察。 |
 | [DSH Auto Approve](#plugin-1334058681-root) | 在宿主审批链内分类部分操作，满足条件时可能代用户一次批准。 | [Q03](../../plugins/jiao-xxx--dsh-auto-approve/INSIGHT.md#research-q03) 核对历史操作结果并确认普通宿主人审仍有效 |
@@ -86,6 +87,7 @@
 | [DSH RotaKit](#plugin-1387227102-root) | 把本机 WorkBuddy/CodeBuddy 账号组成模型池，提供 Chat、Responses、Messages 本地代理与积分状态。 | 建议观察，本人账号与明确上游条件下隔离验证实际客户端闭环和积分成本；不以返回码或余额面板单独判断可用。 |
 | [DSH Save Token](#plugin-1347955066-root) | 在 DSH 中压缩与去重工具文本，保存原文定位，提供展开工具和 token 用量仪表。 | 当前建议观察。 |
 | [DSH Server Deployment](#plugin-1333954044-root) | 为 DeepSeek Harness Web 提供多用户登录门户、独立实例和系统账号，以及工作区文件管理。 | [Q04](../../plugins/ankocd--dsh-server-deployment/INSIGHT.md#research-q04) 先在隔离 VM 检查实际跨租户访问，任何偏差都停止生产部署。 |
+| [DSH Session Cost](#plugin-1335631829-root) | 在 DSH Web 输入框旁显示当前会话的 DeepSeek 用量估价，并列出今日本地累计和账号余额。 | 先用供应商账单与一段已有会话核对。 |
 | [DSH Skill Pack Security](#plugin-1333469830-root) | 在 DSH 提供安全审查技能与安装前风险报告，留待操作者核对来源和授权。 | [Q03](../../plugins/perrylink--dsh-skill-pack-security/INSIGHT.md#research-q03) 限辅助防御性审查。 |
 | [DSH Skills MCP Manager](#plugin-1334231497-root) | 在 DSH Web 设置中管理技能与已授权 MCP 服务，并反映存储和连接状态。 | [Q03](../../plugins/zebbkira--dsh-skills-mcp-manager/INSIGHT.md#research-q03) 可丢弃环境对照。 |
 | [DSH SSH](#plugin-1331636953-packages-dsh-ssh) | 在 DSH Web 管理配置的 SSH 主机，并接入终端、远程命令和文件传输。 | [Q04](../../plugins/zhu1090093659--dsh-web--packages-dsh-ssh/INSIGHT.md#research-q04) 仅用已核对的隔离目标试读，不用实际凭据演示或重跑结果未知的操作。 |
@@ -789,6 +791,22 @@
 
 [查看完整分析](../../plugins/lizhennet--dsh-antigravity/INSIGHT.md) · [返回表格](#category-index)
 
+<a id="plugin-1334373890-root"></a>
+
+## [DSH Approve for Me](../../plugins/timeance--dsh-approve-for-me/INSIGHT.md)
+
+[![GitHub ★ 21](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=21&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/timeance/dsh-approve-for-me) [![npm 30d 1,104](https://img.shields.io/static/v1?label=npm+30d&message=1%2C104&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-approve-for-me) [![最新发布 2026-11-06](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-06&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-approve-for-me)
+
+> **用途**：频繁处理 DSH 沙箱审批的开发者关心重复操作的判断成本，并需要把敏感或外部副作用留给人确认。[Q01](../../plugins/timeance--dsh-approve-for-me/INSIGHT.md#research-q01)
+
+> **亮点**：将一次权限申请与当前工具执行联系，条件不足时继续走原生审批。设置与复核执行分开管理。[Q02](../../plugins/timeance--dsh-approve-for-me/INSIGHT.md#research-q02) [Q03](../../plugins/timeance--dsh-approve-for-me/INSIGHT.md#research-q03)
+
+> **思考**：命令匹配和显式许可均不能覆盖未知副作用。运行中设置、复核模型和旧宿主需要实际证据，不能从源码等级升级为安全验收。[Q02](../../plugins/timeance--dsh-approve-for-me/INSIGHT.md#research-q02) [Q03](../../plugins/timeance--dsh-approve-for-me/INSIGHT.md#research-q03)
+
+> **建议**：待验证的审阅记录可显示适用范围和回落原因，比较能否减少用户误解审批状态及查证时间。[Q04](../../plugins/timeance--dsh-approve-for-me/INSIGHT.md#research-q04)
+
+[查看完整分析](../../plugins/timeance--dsh-approve-for-me/INSIGHT.md) · [返回表格](#category-index)
+
 <a id="plugin-1413052822-root"></a>
 
 ## [DSH Armory](../../plugins/2026heshao--dsh-armory/INSIGHT.md)
@@ -1444,6 +1462,22 @@
 > **建议**：[Q05](../../plugins/ankocd--dsh-server-deployment/INSIGHT.md#research-q05) 在发布前对账配置、监听和实际规则，可测试能否及早发现隔离漂移。
 
 [查看完整分析](../../plugins/ankocd--dsh-server-deployment/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1335631829-root"></a>
+
+## [DSH Session Cost](../../plugins/lzh3070--dsh-session-cost/INSIGHT.md)
+
+[![GitHub ★ 21](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=21&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Lzh3070/dsh-session-cost) [![npm 30d 1,564](https://img.shields.io/static/v1?label=npm+30d&message=1%2C564&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@phynez_1103/dsh-session-cost) [![最新发布 2026-08-20](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-08-20&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@phynez_1103/dsh-session-cost)
+
+> **用途**：在 DSH Web 重复运行 DeepSeek 工程会话的开发者希望就地看一轮调用的大致消耗，再决定是否需要对账。[Q01](../../plugins/lzh3070--dsh-session-cost/INSIGHT.md#research-q01)
+
+> **亮点**：把历史会话用量按事件时间及型号套入分段价格，对当前会话保留缓存命中、未命中输入和输出口径。[Q01](../../plugins/lzh3070--dsh-session-cost/INSIGHT.md#research-q01) [Q02](../../plugins/lzh3070--dsh-session-cost/INSIGHT.md#research-q02)
+
+> **思考**：缺日志和没有支出可能都显示为零，价格表未匹配时会回退通配档；账户余额来自配置账号而非已经核实的当前会话结算归属。[Q02](../../plugins/lzh3070--dsh-session-cost/INSIGHT.md#research-q02) [Q03](../../plugins/lzh3070--dsh-session-cost/INSIGHT.md#research-q03)
+
+> **建议**：可验证的改进是显式展示价格版本、通配命中和跳过的日志数，看看能否减少把缺失或估价误报成账单的情况。[Q04](../../plugins/lzh3070--dsh-session-cost/INSIGHT.md#research-q04)
+
+[查看完整分析](../../plugins/lzh3070--dsh-session-cost/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1333469830-root"></a>
 
@@ -4233,4 +4267,4 @@
 
 ## 更新时间
 
-2026-12-03
+2026-12-04

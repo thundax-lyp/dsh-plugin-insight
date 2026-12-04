@@ -107,6 +107,7 @@
 | [大肥鱼的小说工坊](#plugin-1337043852-root) | 用阶段门禁、设定注入和版本归档管理连载小说 | [Q04](../../plugins/akira399--dsh-novel-writer/INSIGHT.md#research-q04) 先用虚构三章验证门禁、预算与导出。 |
 | [角色扮演模式](#plugin-1334706134-root) | 为 DeepSeek 调校的角色扮演 Agent 预设，提供分步引导、演出格式和工作目录文件记忆。 | 建议先观察当前声明格式的迁移。 |
 | [论衡长文流水线](#plugin-1336782782-root) | DSH 长文生产技能，以角色分工、证据包和机器检查组织交付。 | [Q03](../../plugins/zuoyunlai--lunheng-article-pipeline-dsh/INSIGHT.md#research-q03) 限定公开主题、独立项目和人工核对，所有服务使用前明确同意；快轨只作为内部稿的辅助，不能按学术投稿承诺采用。 |
+| [墨鱼创作工作台](#plugin-1454818961-root) | 在 DSH 侧栏组织公众号选题、稿件、风格、配图及发布记录，同时管理创作技能。 | 计划使用者可先观察固定安装来源。 |
 
 <a id="plugin-1352959121-root"></a>
 
@@ -1628,8 +1629,24 @@
 
 [查看完整分析](../../plugins/zuoyunlai--lunheng-article-pipeline-dsh/INSIGHT.md) · [返回表格](#category-index)
 
+<a id="plugin-1454818961-root"></a>
+
+## [墨鱼创作工作台](../../plugins/wm-1688--dsh-workbench/INSIGHT.md)
+
+[![GitHub ★ 233](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=233&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/wm-1688/dsh-workbench)
+
+> **用途**：频繁从选题观点、参考素材和既有风格起草公众号稿件的运营人员，可在工作台记录任务并将内容交给写作会话。[Q01](../../plugins/wm-1688--dsh-workbench/INSIGHT.md#research-q01)
+
+> **亮点**：选题配置保留到草稿 ID，写作投递及关联资料由这个 ID 串联；重写分支再建稿保护原稿。[Q01](../../plugins/wm-1688--dsh-workbench/INSIGHT.md#research-q01) [Q02](../../plugins/wm-1688--dsh-workbench/INSIGHT.md#research-q02)
+
+> **思考**：草稿保存与写作投递可能分别失败，其余行业渠道也有独立状态。发布管理读本地记录，远端草稿与正式发布需要分别查外部回执；固定包名还与文档安装名不同。[Q02](../../plugins/wm-1688--dsh-workbench/INSIGHT.md#research-q02) [Q03](../../plugins/wm-1688--dsh-workbench/INSIGHT.md#research-q03)
+
+> **建议**：待验证方向是展示写作及绘图在保存、调度、实际完成之间的可核对凭据，减少操作者误以为有成稿或重跑时丢失位置。[Q04](../../plugins/wm-1688--dsh-workbench/INSIGHT.md#research-q04)
+
+[查看完整分析](../../plugins/wm-1688--dsh-workbench/INSIGHT.md) · [返回表格](#category-index)
+
 [全部分类](INDEX.md) · [返回首页](../../../README.md)
 
 ## 更新时间
 
-2026-12-03
+2026-12-04

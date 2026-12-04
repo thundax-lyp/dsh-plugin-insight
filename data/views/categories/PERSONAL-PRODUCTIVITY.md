@@ -157,7 +157,6 @@
 | [DSH TTS Bridge](#plugin-1376666455-root) | 从 DSH 控制浏览器朗读公开回复，更新时区分管理结果与实际加载。 | [Q03](../../plugins/yuuyuko-uu--dsh-tts-bridge/INSIGHT.md#research-q03) 公开内容手动观察。 |
 | [DSH UI Appearance](#plugin-1333793632-root) | 为 DSH Web 提供深浅双模式配色，以及壁纸、视频、透明度与模糊设置。 | 先试本地静态图片，核对菜单、正文和输入区。 |
 | [DSH Unified Context](#plugin-1333983461-root) | 将其他 Agent 环境中的会话和共享资料接入 DSH，提供操作预览。 | 需要迁移获准项目历史的维护者可观察一次小范围导入。 |
-| [DSH Voice Mode](#plugin-1342970553-plugin-dsh-voice-mode) | 为 DeepSeek Harness 提供语音转写、可编辑草稿、按句朗读和打断。 | [Q05](../../plugins/qishuilalala--dsh-voice-mode--plugin-dsh-voice-mode/INSIGHT.md#research-q05) 用无敏感口令验证一次真实草稿和回复。 |
 | [DSH Voice Prompt Enhancer](#plugin-1333612974-root) | 为官方语音输入增加热键与停顿检测，并在发送前改写草稿 | [Q04](../../plugins/fishsb--dsh-voice-prompt-enhancer/INSIGHT.md#research-q04) 固定版本分开验证语音、改写与退出。 |
 | [DSH Voice Scribe](#plugin-1345815125-root) | 通过快捷键或麦克风按钮把录音转写成 DSH 输入框草稿，支持热词和可选润色。 | 隔离 profile 用显式 local 和非敏感短句测试，核对草稿后再提交。 |
 | [DSH Wallpaper Engine](#plugin-1336114531-root) | 在 DeepSeek Harness Web 对话后方显示本地场景、网页、视频或图片壁纸，并提供透明度、模糊、字体和玻璃样式设置。 | [Q04](../../plugins/elysia395--dsh-wallpaper-engine/INSIGHT.md#research-q04) 先在临时配置下试已有可信短素材。 |
@@ -298,6 +297,7 @@
 | [dsh-pet](#plugin-1335248751-packages-dsh-pet) | 在 DeepSeek Harness 网页显示随会话活动变化的宠物，可换宠物、改名、拖动和喂食。 | [Q04](../../plugins/damonkoy--dsh-web-ui--packages-dsh-pet/INSIGHT.md#research-q04) 建议在独立 DSH Web 环境先观察一个测试会话，试隐藏、召唤与停用。 |
 | [dsh-pet](#plugin-1383592161-root) | 在 DeepSeek Harness Web 显示可交互宠物和会话状态气泡，并从气泡跳到对应会话。 | [Q03](../../plugins/zhu1090093659--dsh-pet/INSIGHT.md#research-q03) 在独立 profile 试两条已知会话，检查导航、短状态和请求。 |
 | [dsh-pet-remielle](#plugin-1334868640-root) | 以 DSH 会话事件驱动桌宠气泡和提醒，提供会话跳转、可选桌面窗与余额显示。 | 先在无重要副作用的并发任务上只试网页提示，保留原生列表作为核对入口。 |
+| [dsh-piggy](#plugin-1395556786-root) | 在 DeepSeek Harness 网页内养一只宠物猪，可用面板或命令照顾，并按宿主工作事件改变其游戏状态。 | 先在隔离 DSH 里用单一内嵌模式核对一次活动和存档，保持云关闭。 |
 | [dsh-pinned-sessions](#plugin-1407379611-root) | 在 DSH 侧栏聚合跨工作区的置顶会话，支持组内搜索、会话状态显示与归档。 | [Q04](../../plugins/439436269-ctrl--dsh-pinned-sessions/INSIGHT.md#research-q04) 先用两个工作区里的测试会话检查查找与打开结果，再用可弃用会话核对归档和取消置顶。 |
 | [dsh-plugin-auto-answer](#plugin-1423966960-root) | 无人值守时为 DSH 用户问题设倒计时，超时由 Host 代选推荐项或默认项。 | 隔离低影响任务试用，配置 fallback:none/freeText:block/planReview:ignore，核 timed 工具窗口。 |
 | [dsh-plugin-crypto-ticker](#plugin-1389061748-root) | 在 DSH Web/Desktop 侧栏显示多源加密货币价格、24 小时涨跌与迷你走势。 | 只作为个人参考并核交易所官方报价；不用于下单、风控或自动策略的唯一价格。 |
@@ -383,6 +383,7 @@
 | [dsh-voice](#plugin-1334554745-root) | 在 DSH 网页用麦克风或快捷键语音输入，支持本机 ASR 与浏览器识别并作为正常消息提交。 | 建议非敏感普通对话小范围试用，确认会话、真实引擎和停麦自动提交；误发、回退不透明或截断频繁时停止。 |
 | [dsh-voice-ai-girlfriend](#plugin-1335189481-root) | 全栈工具套件把DSH接到语音识别、回复朗读、数字人和可选QQ双向通信，完整播放与数据流需分层核验。 | [Q04](../../plugins/beiyege-01--dsh-voice-ai-girlfriend/INSIGHT.md#research-q04) 观察并先分层核纯语音、桥权限与完整朗读，不处理重要内容；漏读/异常外发停相关服务回文字，QQ/视频任务单独核状态。 |
 | [dsh-voice-input-web](#plugin-1335558973-root) | 为 DSH Web 输入栏增加浏览器 Web Speech 麦克风转写按钮，把识别最终文本写入草稿。 | 默认保持 autoSend 关闭，先用非敏感语音验证识别和草稿编辑；转写后人工检查再发送。 |
+| [dsh-voice-mode](#plugin-1342970553-plugin-dsh-voice-mode) | 为 DSH 会话提供流式语音输入、可编辑转写、回复朗读和字幕，并支持按住说话及发声打断。 | [Q05](../../plugins/qishuilalala--dsh-voice-mode--plugin-dsh-voice-mode/INSIGHT.md#research-q05) 在独立测试会话启用持续聆听模式并关闭自动发送，口述公开文本，核对草稿后只点击发送按钮；避开强制发送快捷操作。 |
 | [dsh-wallpaper-position](#plugin-1365163748-root) | 为 dream-skin 壁纸提供按图片、URL 或渐变分别记忆的水平和垂直像素位移设置。 | 已有 dream-skin 的用户可在备份 profile 后试用，以换图返回能恢复偏移且其他背景不移动为通过标准；发现误匹配、重载后偏移丢失或界面异常就停止并禁用。 |
 | [dsh-WallpaperAndCost](#plugin-1338425616-root) | 为 DSH 提供壁纸设置、余额与会话费用显示。 | [Q04](../../plugins/appliedyuu--dsh-wallpaperandcost/INSIGHT.md#research-q04) 用授权素材和测试会话核显示，费用与官方账单对照，不一致时停用估算决策。 |
 | [dsh-web-mobile](#plugin-1334674836-root) | 为 DeepSeek Harness Web 窄屏提供触屏抽屉、输入布局和文件交互适配，并调整宿主 JSON 响应。 | 先把项目放到独立 profile，只检查抽屉、文件与输入。 |
@@ -2807,22 +2808,6 @@
 
 [查看完整分析](../../plugins/chang-tong--dsh-unified-context/INSIGHT.md) · [返回表格](#category-index)
 
-<a id="plugin-1342970553-plugin-dsh-voice-mode"></a>
-
-## [DSH Voice Mode](../../plugins/qishuilalala--dsh-voice-mode--plugin-dsh-voice-mode/INSIGHT.md)
-
-[![GitHub ★ 33](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=33&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/qishuilalala/dsh-voice-mode) [![npm 30d 11,672](https://img.shields.io/static/v1?label=npm+30d&message=11%2C672&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-voice-mode) [![最新发布 2026-11-12](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-12&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-voice-mode)
-
-> **用途**：使用 DSH 的用户能在会话中用语音形成可编辑指令，收听按句回复。[Q01](../../plugins/qishuilalala--dsh-voice-mode--plugin-dsh-voice-mode/INSIGHT.md#research-q01)
-
-> **亮点**：[Q02](../../plugins/qishuilalala--dsh-voice-mode--plugin-dsh-voice-mode/INSIGHT.md#research-q02) 支持分段合并及可编辑草稿，[Q03](../../plugins/qishuilalala--dsh-voice-mode--plugin-dsh-voice-mode/INSIGHT.md#research-q03) 将打断落实到客户端、宿主当前回合和朗读队列。
-
-> **思考**：[Q03](../../plugins/qishuilalala--dsh-voice-mode--plugin-dsh-voice-mode/INSIGHT.md#research-q03) 的自动检测依赖回声条件与会话状态，[Q04](../../plugins/qishuilalala--dsh-voice-mode--plugin-dsh-voice-mode/INSIGHT.md#research-q04) 的本地主机 ASR、默认在线合成和主模型具有不同网络边界。
-
-> **建议**：[Q05](../../plugins/qishuilalala--dsh-voice-mode--plugin-dsh-voice-mode/INSIGHT.md#research-q05) 建议试验显示将发送的草稿版本及当前自动发送动作，观察能否降低误发送并保留免手操作。
-
-[查看完整分析](../../plugins/qishuilalala--dsh-voice-mode--plugin-dsh-voice-mode/INSIGHT.md) · [返回表格](#category-index)
-
 <a id="plugin-1333612974-root"></a>
 
 ## [DSH Voice Prompt Enhancer](../../plugins/fishsb--dsh-voice-prompt-enhancer/INSIGHT.md)
@@ -5063,6 +5048,22 @@
 
 [查看完整分析](../../plugins/gin-7--dsh-pet-remielle/INSIGHT.md) · [返回表格](#category-index)
 
+<a id="plugin-1395556786-root"></a>
+
+## [dsh-piggy](../../plugins/clicgger-types--dsh-piggy/INSIGHT.md)
+
+[![GitHub ★ 36](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=36&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/CLICGGER-TYPES/dsh-piggy) [![npm 30d 2,398](https://img.shields.io/static/v1?label=npm+30d&message=2%2C398&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-piggy) [![最新发布 2026-11-09](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-09&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-piggy)
+
+> **用途**：日常使用 DSH Web 的个人可在当前界面内照顾宠物并查看宿主事件带来的游戏变化。见 [Q01](../../plugins/clicgger-types--dsh-piggy/INSIGHT.md#research-q01)。
+
+> **亮点**：把会话事件分类、非模型式养成与本地收据相连，重新送达同一事件时可识别重复。见 [Q02](../../plugins/clicgger-types--dsh-piggy/INSIGHT.md#research-q02)。
+
+> **思考**：宿主暂存事件的队列有限且只存内存，外部投递、内嵌保存和实际可见状态需分别核对。见 [Q03](../../plugins/clicgger-types--dsh-piggy/INSIGHT.md#research-q03)。
+
+> **建议**：由各段可获得的状态拼成无正文的短回执，测试能否降低模式切换后的误判。见 [Q05](../../plugins/clicgger-types--dsh-piggy/INSIGHT.md#research-q05)。
+
+[查看完整分析](../../plugins/clicgger-types--dsh-piggy/INSIGHT.md) · [返回表格](#category-index)
+
 <a id="plugin-1407379611-root"></a>
 
 ## [dsh-pinned-sessions](../../plugins/439436269-ctrl--dsh-pinned-sessions/INSIGHT.md)
@@ -6422,6 +6423,22 @@
 > **建议**：用草稿版本合并而非会话开始快照覆盖，并在自动发送前人工确认/校验，会降低误发；待实测。详见[Q02](../../plugins/0nt-one--dsh-voice-input/INSIGHT.md#research-q02)。
 
 [查看完整分析](../../plugins/0nt-one--dsh-voice-input/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1342970553-plugin-dsh-voice-mode"></a>
+
+## [dsh-voice-mode](../../plugins/qishuilalala--dsh-voice-mode--plugin-dsh-voice-mode/INSIGHT.md)
+
+[![GitHub ★ 39](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=39&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/qishuilalala/dsh-voice-mode) [![npm 30d 13,198](https://img.shields.io/static/v1?label=npm+30d&message=13%2C198&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-voice-mode) [![最新发布 2026-11-26](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-26&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-voice-mode)
+
+> **用途**：经常使用 DSH 口述多轮低风险任务的用户，可以在会话中形成转写草稿并直接听取回复。[Q01](../../plugins/qishuilalala--dsh-voice-mode--plugin-dsh-voice-mode/INSIGHT.md#research-q01)
+
+> **亮点**：[Q01](../../plugins/qishuilalala--dsh-voice-mode--plugin-dsh-voice-mode/INSIGHT.md#research-q01) 和 [Q03](../../plugins/qishuilalala--dsh-voice-mode--plugin-dsh-voice-mode/INSIGHT.md#research-q03) 显示，插件把录音、会话草稿和回复朗读接在同一会话中。短暂停顿可暂存朗读帧，真正打断则作废旧音频并针对当前回合执行停止动作。
+
+> **思考**：[Q02](../../plugins/qishuilalala--dsh-voice-mode--plugin-dsh-voice-mode/INSIGHT.md#research-q02) 显示，忙时文本直发、宿主队列提交和输入框富文本回填分属不同路径。能看到草稿不等于最终发送相同内容，带附件或要求精确一次提交的工作需单独核对会话历史。
+
+> **建议**：[Q05](../../plugins/qishuilalala--dsh-voice-mode--plugin-dsh-voice-mode/INSIGHT.md#research-q05) 提出在自动提交前展示草稿代次、目标会话及动作类型，并以宿主消息回执验证。该假设需用跨会话、引用和纠错延迟条件的实际对照检验。
+
+[查看完整分析](../../plugins/qishuilalala--dsh-voice-mode--plugin-dsh-voice-mode/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1365163748-root"></a>
 
@@ -8075,4 +8092,4 @@
 
 ## 更新时间
 
-2026-12-03
+2026-12-04

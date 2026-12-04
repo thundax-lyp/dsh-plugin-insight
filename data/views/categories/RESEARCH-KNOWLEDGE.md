@@ -13,7 +13,7 @@
 | 插件 | 主要用途 | 关键使用条件 |
 | --- | --- | --- |
 | [@240xu/dsh-session-search](#plugin-1390987906-root) | 对本地 DSH 会话日志建立消息索引，提供跨会话关键词搜索、定位摘录和独立面板。 | 单人非敏感本地范围试用，先验已知词与长消息尾部边界，命中后核原文；完整全文/多租户需求暂缓。 |
-| [@240xu/dsh-websearch](#plugin-1340340493-root) | 为DSH注册unified搜索服务，聚合11后端，支持并发容错、去重、可选重排、多查询及缓存历史。 | 非敏感公开查询小集合试用，先关多查询/深覆盖，严格流程关缓存并清历史，审阅备用实例。 |
+| [@240xu/dsh-websearch](#plugin-1340340493-root) | 为 DeepSeek Harness 提供多后端聚合搜索和独立网页抓取，支持自定义 MCP 搜索及文档抽取来源。 | 在隔离配置里用公开小样先验证两类提供者，仅开启允许的接收方。 |
 | [@hyzyn/dsh-rss](#plugin-1335046216-packages-rss) | 聚合 RSS 与 Atom 订阅生成本地日报，可选 AI 摘要，并向 DSH 会话注入有限条目。 | 先关闭AI与公告，只用少量可信源手动核对日报、latest元数据和原链接。 |
 | [@hyzyn/dsh-search](#plugin-1335046216-packages-search) | 在 DSH Web 界面统一搜索历史会话、Prompt、MCP 工具与设置，并导航到命中对象。 | 可信本机用户先用已知冷热会话、旧Prompt版本和设置卡样本核对查询及导航；空结果回原入口确认。 |
 | [Academic Research Skills for DSH](#plugin-1347412606-root) | 把学术研究、论文写作、审稿和流水线技能及其手动命令接入 DeepSeek Harness。 | 先用不含敏感信息的非商业短稿观察引用核查提示是否可追溯。 |
@@ -86,6 +86,7 @@
 | [dsh_kline](#plugin-1333960520-root) | 在 DSH 会话中查看 K 线、分析历史形态并把绘图应用到当前图。 | [Q04](../../plugins/ftshare-lab--dsh_kline/INSIGHT.md#research-q04) 先用固定历史样本，在隔离 profile 比较独立图表。 |
 | [dsh-anchored-monitor](#plugin-1337467566-root) | 对 DSH reasoning 流做词形波段监控，独立进程可自动中断并重置会话。 | 仅隔离 profile 显式关闭干预，先回放验证代理指标；真实使用前需默认只读、身份鉴权及人审。 |
 | [dsh-antigravity-auth](#plugin-1341349497-root) | 在 DeepSeek Harness 本地管理 Antigravity OAuth 账号，并接入模型、搜索、图片与实验性视频能力。 | [Q04](../../plugins/suntianc--dsh-antigravity-auth/INSIGHT.md#research-q04) 当前先观察接线与本地设置。 |
+| [dsh-artifact](#plugin-1335079681-root) | 在 DSH 对话中渲染交互式 ECharts 图表、Mermaid 图和自定义 HTML 卡片，并可下载部分画布。 | [Q05](../../plugins/sumarilkkxx--dsh-artifact/INSIGHT.md#research-q05) 先用独立 Web profile 和公开表格试做纯声明式图，核对真实画布与输出文件；发现出图错误时回退数据表或图源。 |
 | [dsh-auto-memory](#plugin-1381430202-root) | 用工作区或用户范围的本地 Markdown 给新编码会话提供可追溯的历史提示。 | 有重复工作区任务的维护者先在独立目录、关自动固化，用工作区模式测试一条可核对约定。 |
 | [dsh-better-deepseek](#plugin-1334388245-root) | 为 Better DeepSeek 浏览器扩展提供 DeepSeek Harness 会话控制与事件桥接。 | [Q04](../../plugins/edgetype--dsh-better-deepseek/INSIGHT.md#research-q04) 真实任务保留原生界面，只有隔离验收能证实无交叉事件和控制后再评估。 |
 | [dsh-chinese-traditional-wisdom-skill](#plugin-1335061439-root) | 将玄枢传统文化 Skill、本地 TypeScript 计算和结构化事实核验资源封装进 DSH。 | 先阅读Skill和RULES，把目标限定为文化学习或核验流程研究；优先用不含个人身份的公开fixture查一个已有verifier的工具。 |
@@ -139,6 +140,7 @@
 | [dshfind](#plugin-1333082908-root) | 围绕 DeepSeek Harness 的插件发现、学习和社区网站。 | [Q04](../../plugins/hikariming--dshfind/INSIGHT.md#research-q04) 将目录当候选入口，安装前回固定源码核权限和兼容；来源或安全条件不明就停止。 |
 | [EduWork Literature](#plugin-1369398336-packages-dsh-literature) | 为 DSH 提供 DBLP、arXiv 文献搜索、BibTeX 和可访问全文提取。 | 先用公开论文核对来源和引用；部分失败及取消后回原站和目录确认。 |
 | [Envoy](#plugin-1262941478-integrations-dsh-envoy-dsh) | DSH 子包注册 Envoy Skill、MCP 和链接读取提示，输出可定位资料。 | [Q03](../../plugins/regrevia--envoy--integrations-dsh-envoy-dsh/INSIGHT.md#research-q03) 固定链接同预算人工对照。 |
+| [EvoResearch DSH 插件](#plugin-1334115490-packages-evoresearch-plugin) | 为 DSH 提供科研工作区、实验进程与账本、科研笔记和记忆，并带可单独启用的 Web 扩展。 | 先核对固定 DSH、数据根和当前可见入口，只观察可丢弃的本地样本。 |
 | [FIU Finance MCP for DeepSeek Harness](#plugin-1027441548-plugins-fiu-finance-mcp-dsh) | 通过标准输入输出适配器把 FIU 金融数据服务接入 DSH。 | [Q05](../../plugins/fiu-ai--mcp-server--plugins-fiu-finance-mcp-dsh/INSIGHT.md#research-q05) 先核实账号权限、目录和收费，再对一个已知标的核对时间与业务行；信息无法回查时停用并回到原界面。 |
 | [GEML for DeepSeek Harness](#plugin-1272251780-integrations-dsh-plugin) | 在 DeepSeek Harness 中加入 GEML 文档块 MCP 与文档、调用图技能。 | 先观察已知 CLI 版本和实际 cwd 后的只读定位，同仓规范作对照。 |
 | [GeoChat 画布](#plugin-959005755-plugins-deepseek-harness) | 让 DSH 模型操作会话右侧的 GeoGebra 画布 | [Q04](../../plugins/tiwe0--geochat--plugins-deepseek-harness/INSIGHT.md#research-q04) 使用固定 Web 版本对照双会话与断流。 |
@@ -152,6 +154,7 @@
 | [KRouter](#plugin-1341648244-root) | 让多个编程Agent共享Markdown记忆，通过DSH七个查询工具提供canonical路由、分层全文召回、弱匹配拒答和来源收据。 | 有条件试用lookup-only。 |
 | [Last30Days 中文研究](#plugin-1196982492-root) | 让 DSH 汇总多个平台近期公开讨论及来源状态。 | 需要多平台近期公开资料的研究者可先观察同一话题的汇总。 |
 | [Learn Harness Engineering](#plugin-1195243030-root) | 项目式编码 Agent 工程课程，提供状态、验证、范围与跨会话恢复教材、示例和脚手架 Skill。 | 适合已经遇到跨会话丢状态或提前报完成的开发者，先选一个真实失败，在项目副本上加入最少文件，并用相同任务比较前后。 |
+| [Lumerical FDTD Skills](#plugin-1230459324-root) | 在 DeepSeek Harness 注册 Ansys Lumerical FDTD 技能，覆盖建模、仿真、数据分析和结果验收。 | 先在有基准结果的隔离目录核对一个公开两维样例。 |
 | [Market Research Cockpit](#plugin-1303848201-root) | 聚合行情、板块、新闻及市场研究数据，提供看板和 MCP 工具。 | [Q04](../../plugins/thebiggavin--marketingdashboard/INSIGHT.md#research-q04) 仅作研究线索并核对原始数据、时间与字段；发现数据过期或指标变化时停止使用。 |
 | [MCP-for-Stata](#plugin-956330003-root) | 让宿主Agent调用本地Stata与数据/日志工具，保存来源快照和执行审计；默认保护、真实安装确认与研究结果验收须分别核查。 | 已有合法Stata与方法能力，匿名本地副本、不用unsafe安装；确认guard、目录、资源/timeout实际配置，按已知答案核结果再扩大，见[Q04](../../plugins/sepinetam--mcp-for-stata/INSIGHT.md#research-q04)、[Q05](../../plugins/sepinetam--mcp-for-stata/INSIGHT.md#research-q05)。 |
 | [Memmy Agent](#plugin-1302496224-root) | 提供本地记忆服务、桌面及 CLI，并生成宿主适配以支持跨会话上下文。 | [Q05](../../plugins/memtensor--memmy-agent/INSIGHT.md#research-q05) 在隔离 profile 和非敏感项目先对照手工，检查模型和服务状态。 |
@@ -212,15 +215,15 @@
 
 ## [@240xu/dsh-websearch](../../plugins/240xu--dsh-websearch/INSIGHT.md)
 
-[![GitHub ★ 6](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=6&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/240xu/dsh-websearch) [![npm 30d 4,731](https://img.shields.io/static/v1?label=npm+30d&message=4%2C731&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@240xu/dsh-websearch) [![最新发布 2026-10-21](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-10-21&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@240xu/dsh-websearch)
+[![GitHub ★ 10](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=10&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/240xu/dsh-websearch) [![npm 30d 14,308](https://img.shields.io/static/v1?label=npm+30d&message=14%2C308&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@240xu/dsh-websearch) [![最新发布 2026-12-03](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-03&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@240xu/dsh-websearch)
 
-> **用途**：公开资料检索希望减少后端切换并对单服务失败软降级。详见[Q01](../../plugins/240xu--dsh-websearch/INSIGHT.md#research-q01)。
+> **用途**：使用 DSH 收集公开资料且需要核对原文时，可在一条会话中衔接候选搜索与网页阅读。见 [Q01](../../plugins/240xu--dsh-websearch/INSIGHT.md#research-q01)。
 
-> **亮点**：将多搜索服务、查询/结果策略与故障遥测接入一个宿主provider，减少使用者切换接线。详见[Q01](../../plugins/240xu--dsh-websearch/INSIGHT.md#research-q01)。
+> **亮点**：聚合提供者把多后端返回、部分失败与去重整理接到原生搜索，独立抓取可在不能读取的公开文档上按声明调用外部抽取。见 [Q02](../../plugins/240xu--dsh-websearch/INSIGHT.md#research-q02) 和 [Q04](../../plugins/240xu--dsh-websearch/INSIGHT.md#research-q04)。
 
-> **思考**：缓存不含多项策略及端点，URL全小写去重可能误合并，历史留原始查询；备用实例还接收同一可选密钥。详见[Q04](../../plugins/240xu--dsh-websearch/INSIGHT.md#research-q04)。
+> **思考**：后端选择同时决定数据接收方，历史独立留存查询，外部提取也要先确认授权。缓存命中与提取文本均不能代替核对当前原文。见 [Q03](../../plugins/240xu--dsh-websearch/INSIGHT.md#research-q03) 和 [Q04](../../plugins/240xu--dsh-websearch/INSIGHT.md#research-q04)。
 
-> **建议**：可研究完整策略指纹、合并来源链及总预算约束扇出，用固定反例比较误合并、召回与总成本。当前未验证。详见[Q07](../../plugins/240xu--dsh-websearch/INSIGHT.md#research-q07)。
+> **建议**：比较有无最小来源回执时的接收方识别、引用匹配和核对耗时，判断能否改善交接。该设计尚未验证，见 [Q06](../../plugins/240xu--dsh-websearch/INSIGHT.md#research-q06)。
 
 [查看完整分析](../../plugins/240xu--dsh-websearch/INSIGHT.md) · [返回表格](#category-index)
 
@@ -1376,6 +1379,22 @@
 
 [查看完整分析](../../plugins/suntianc--dsh-antigravity-auth/INSIGHT.md) · [返回表格](#category-index)
 
+<a id="plugin-1335079681-root"></a>
+
+## [dsh-artifact](../../plugins/sumarilkkxx--dsh-artifact/INSIGHT.md)
+
+[![GitHub ★ 21](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=21&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/sumarilkkxx/dsh-artifact) [![npm 30d 579](https://img.shields.io/static/v1?label=npm+30d&message=579&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-artifact) [![最新发布 2026-10-09](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-10-09&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-artifact)
+
+> **用途**：经常在 DSH Web 内讨论公开数据或流程的用户，可在消息旁查看交互图并核对后导出。[Q01](../../plugins/sumarilkkxx--dsh-artifact/INSIGHT.md#research-q01)
+
+> **亮点**：[Q01](../../plugins/sumarilkkxx--dsh-artifact/INSIGHT.md#research-q01) 和 [Q02](../../plugins/sumarilkkxx--dsh-artifact/INSIGHT.md#research-q02) 显示，宿主保留图形数据供同一会话的浏览器卡片重建，把交互画布与可选图像导出放到讨论位置。
+
+> **思考**：[Q03](../../plugins/sumarilkkxx--dsh-artifact/INSIGHT.md#research-q03) 显示，宿主通过参数检查就能回报已画图，真正决定能否看到画布的是浏览器加载与解析。对关键任务要查看实际画布和导出文件。
+
+> **建议**：[Q05](../../plugins/sumarilkkxx--dsh-artifact/INSIGHT.md#research-q05) 提出以工具结果 ID 绑定浏览器实际绘制状态，分开呈现参数接收、图形可见和导出就绪。该改进尚待受控对照。
+
+[查看完整分析](../../plugins/sumarilkkxx--dsh-artifact/INSIGHT.md) · [返回表格](#category-index)
+
 <a id="plugin-1381430202-root"></a>
 
 ## [dsh-auto-memory](../../plugins/asktheway--dsh-auto-memory/INSIGHT.md)
@@ -2224,6 +2243,22 @@
 
 [查看完整分析](../../plugins/regrevia--envoy--integrations-dsh-envoy-dsh/INSIGHT.md) · [返回表格](#category-index)
 
+<a id="plugin-1334115490-packages-evoresearch-plugin"></a>
+
+## [EvoResearch DSH 插件](../../plugins/karbo123--dsh-evoresearch--packages-evoresearch-plugin/INSIGHT.md)
+
+[![GitHub ★ 20](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=20&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Karbo123/DSH-EvoResearch)
+
+> **用途**：在本地项目反复运行可独立检查的小型实验时，研究人员要从某次参数变更追到笔记、运行和结果文件。[Q01](../../plugins/karbo123--dsh-evoresearch--packages-evoresearch-plugin/INSIGHT.md#research-q01)
+
+> **亮点**：在同一实验目录约定下组织引用资料、自由格式笔记和工件，并把宿主进程状态及阶段记录挂在一起方便追溯。[Q01](../../plugins/karbo123--dsh-evoresearch--packages-evoresearch-plugin/INSIGHT.md#research-q01) [Q03](../../plugins/karbo123--dsh-evoresearch--packages-evoresearch-plugin/INSIGHT.md#research-q03)
+
+> **思考**：账本的解释器字段不能固定实际子进程环境，成功进程状态也不校验产物；阶段可以在 Git 留痕失败时完成。每一层都要检查自己的材料。[Q03](../../plugins/karbo123--dsh-evoresearch--packages-evoresearch-plugin/INSIGHT.md#research-q03) [Q04](../../plugins/karbo123--dsh-evoresearch--packages-evoresearch-plugin/INSIGHT.md#research-q04)
+
+> **建议**：可另设一份能回读的产物和环境摘要，与既有进程、阶段与 Git 记录对照，检验能否减少把流程状态误认成结果的情况。[Q05](../../plugins/karbo123--dsh-evoresearch--packages-evoresearch-plugin/INSIGHT.md#research-q05)
+
+[查看完整分析](../../plugins/karbo123--dsh-evoresearch--packages-evoresearch-plugin/INSIGHT.md) · [返回表格](#category-index)
+
 <a id="plugin-1027441548-plugins-fiu-finance-mcp-dsh"></a>
 
 ## [FIU Finance MCP for DeepSeek Harness](../../plugins/fiu-ai--mcp-server--plugins-fiu-finance-mcp-dsh/INSIGHT.md)
@@ -2431,6 +2466,22 @@
 > **建议**：未验证假设是在五部分结构检查外，为每条“完成”规则绑定一个代表性任务及失败注入，从静态约定转为可观察遵循度。固定同模型、仓库和预算，对比未改造、仅模板与任务证据三种环境，测漏跑验证、错误完成、跨会话恢复和人工介入。若结构分提高而任务指标不变，或维护验证任务的成本超过节省，则不继续加机制。[Q05](../../plugins/walkinglabs--learn-harness-engineering/INSIGHT.md#research-q05)
 
 [查看完整分析](../../plugins/walkinglabs--learn-harness-engineering/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1230459324-root"></a>
+
+## [Lumerical FDTD Skills](../../plugins/lex669--lumericalfdtd-skill/INSIGHT.md)
+
+[![GitHub ★ 48](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=48&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Lex669/LumericalFDTD-skill)
+
+> **用途**：有已验证光学仿真环境的工程师，可以沿分阶段技能准备脚本和验收工件。见 [Q01](../../plugins/lex669--lumericalfdtd-skill/INSIGHT.md#research-q01)。
+
+> **亮点**：把既有模型技术分成建模、求解和不依赖求解器的后处理，同时通过宿主注册技能，便于查找和使用。见 [Q01](../../plugins/lex669--lumericalfdtd-skill/INSIGHT.md#research-q01) 与 [Q02](../../plugins/lex669--lumericalfdtd-skill/INSIGHT.md#research-q02)。
+
+> **思考**：独立 Python 样板不写结果数组，正文的重试限制没有程序门禁，真实任务须回读日志、数组和物理判据。见 [Q03](../../plugins/lex669--lumericalfdtd-skill/INSIGHT.md#research-q03)。
+
+> **建议**：为一次运行绑定工程、数组、任务状态和图表目录，可用受控小样检验是否减少错认。见 [Q05](../../plugins/lex669--lumericalfdtd-skill/INSIGHT.md#research-q05)。
+
+[查看完整分析](../../plugins/lex669--lumericalfdtd-skill/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1303848201-root"></a>
 
@@ -3060,4 +3111,4 @@
 
 ## 更新时间
 
-2026-12-03
+2026-12-04
