@@ -1,0 +1,45 @@
+{
+    "repository": "CLICGGER-TYPES/dsh-piggy",
+    "repository_id": 1395556786,
+    "captured_at": "2026-12-04T02:02:20.740Z",
+    "window_start": "2026-11-04T02:02:20.740Z",
+    "stars": 36,
+    "pushed_at": "2026-12-02T11:19:34Z",
+    "issues": {
+        "open": 0,
+        "closed": 9,
+        "created_30d": 5,
+        "closed_30d": 6,
+        "updated_30d": 6
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-03T03:10:43.517Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "17970f3a37c8dcefdd7681f788befc5d592ca084",
+        "blob_sha": "d607d966c345e418e46a5625bda37d6614f893c5",
+        "errors_blob_sha": "94c24116e60968628407c7548917c0256dd4932d",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-piggy",
+        "captured_at": "2026-12-04T02:02:20.740Z",
+        "window_start": "2026-11-04",
+        "window_end": "2026-12-03",
+        "downloads_30d": 2398,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-04:2026-12-03/dsh-piggy",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-10-01T02:45:39.511Z",
+            "captured_at": "2026-12-04T02:02:20.740Z",
+            "source_url": "https://registry.npmjs.org/dsh-piggy",
+            "error": null,
+            "latest_version": "0.37.2",
+            "latest_published_at": "2026-11-09T03:04:42.367Z",
+            "latest_error": null
+        }
+    }
+}

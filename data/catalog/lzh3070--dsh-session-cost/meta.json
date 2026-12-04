@@ -1,0 +1,50 @@
+{
+    "repository": "Lzh3070/dsh-session-cost",
+    "repository_id": 1335631829,
+    "captured_at": "2026-12-04T02:02:20.740Z",
+    "window_start": "2026-11-04T02:02:20.740Z",
+    "stars": 21,
+    "pushed_at": "2026-08-20T03:50:45Z",
+    "issues": {
+        "open": 1,
+        "closed": 0,
+        "created_30d": 0,
+        "closed_30d": 0,
+        "updated_30d": null
+    },
+    "errors": [
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3ALzh3070%2Fdsh-session-cost%20is%3Aissue%20updated%3A2026-11-04T02%3A02%3A20.740Z..2026-12-04T02%3A02%3A20.740Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID C23C:1E7A7F:3568E8:38824E:6B1220AA and timestamp 2026-12-04 02:08:42 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-03T03:10:52.934Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "17970f3a37c8dcefdd7681f788befc5d592ca084",
+        "blob_sha": "d607d966c345e418e46a5625bda37d6614f893c5",
+        "errors_blob_sha": "94c24116e60968628407c7548917c0256dd4932d",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "@phynez_1103/dsh-session-cost",
+        "captured_at": "2026-12-03T02:27:55.558Z",
+        "window_start": "2026-11-03",
+        "window_end": "2026-12-02",
+        "downloads_30d": 1564,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-03:2026-12-02/%40phynez_1103%2Fdsh-session-cost",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-08-20T03:39:30.348Z",
+            "captured_at": "2026-12-03T02:27:55.558Z",
+            "source_url": "https://registry.npmjs.org/%40phynez_1103%2Fdsh-session-cost",
+            "error": null,
+            "latest_version": "0.1.1",
+            "latest_published_at": "2026-08-20T03:50:51.445Z",
+            "latest_error": null
+        }
+    }
+}

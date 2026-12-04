@@ -1,0 +1,66 @@
+{
+    "repository": "LarryE135/dsh-flash-presets",
+    "repository_id": 1381931473,
+    "captured_at": "2026-12-04T02:02:20.740Z",
+    "window_start": "2026-11-04T02:02:20.740Z",
+    "stars": 252,
+    "pushed_at": "2026-12-04T01:36:02Z",
+    "issues": {
+        "open": null,
+        "closed": null,
+        "created_30d": null,
+        "closed_30d": null,
+        "updated_30d": null
+    },
+    "errors": [
+        {
+            "target": "open",
+            "message": "GitHub request failed for search/issues?q=repo%3ALarryE135%2Fdsh-flash-presets%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 7FC8:16D4AA:37F588:3B06E8:6B122043 and timestamp 2026-12-04 02:06:59 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed",
+            "message": "GitHub request failed for search/issues?q=repo%3ALarryE135%2Fdsh-flash-presets%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 80B2:3C6AB1:348606:3796D6:6B122044 and timestamp 2026-12-04 02:07:00 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "created_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3ALarryE135%2Fdsh-flash-presets%20is%3Aissue%20created%3A2026-11-04T02%3A02%3A20.740Z..2026-12-04T02%3A02%3A20.740Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 81BA:3D545F:3471E8:37849C:6B122045 and timestamp 2026-12-04 02:07:02 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3ALarryE135%2Fdsh-flash-presets%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-04T02%3A02%3A20.740Z..2026-12-04T02%3A02%3A20.740Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 82CC:3C6AB1:3489B4:379AAB:6B122047 and timestamp 2026-12-04 02:07:04 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3ALarryE135%2Fdsh-flash-presets%20is%3Aissue%20updated%3A2026-11-04T02%3A02%3A20.740Z..2026-12-04T02%3A02%3A20.740Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 8572:263EA2:329C4E:35B47E:6B12204A and timestamp 2026-12-04 02:07:07 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-03T03:10:43.517Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "17970f3a37c8dcefdd7681f788befc5d592ca084",
+        "blob_sha": "d607d966c345e418e46a5625bda37d6614f893c5",
+        "errors_blob_sha": "94c24116e60968628407c7548917c0256dd4932d",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-flash-presets",
+        "captured_at": "2026-12-04T02:02:20.740Z",
+        "window_start": "2026-11-04",
+        "window_end": "2026-12-03",
+        "downloads_30d": 9315,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-04:2026-12-03/dsh-flash-presets",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-10-21T14:58:32.731Z",
+            "captured_at": "2026-12-04T02:02:20.740Z",
+            "source_url": "https://registry.npmjs.org/dsh-flash-presets",
+            "error": null,
+            "latest_version": "0.3.4",
+            "latest_published_at": "2026-11-27T04:49:03.016Z",
+            "latest_error": null
+        }
+    }
+}

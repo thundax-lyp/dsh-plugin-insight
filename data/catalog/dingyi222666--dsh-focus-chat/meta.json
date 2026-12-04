@@ -1,0 +1,66 @@
+{
+    "repository": "dingyi222666/dsh-focus-chat",
+    "repository_id": 1330188742,
+    "captured_at": "2026-12-04T02:02:20.740Z",
+    "window_start": "2026-11-04T02:02:20.740Z",
+    "stars": 20,
+    "pushed_at": "2026-09-22T12:45:03Z",
+    "issues": {
+        "open": null,
+        "closed": null,
+        "created_30d": null,
+        "closed_30d": null,
+        "updated_30d": null
+    },
+    "errors": [
+        {
+            "target": "open",
+            "message": "GitHub request failed for search/issues?q=repo%3Adingyi222666%2Fdsh-focus-chat%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID C958:18D52F:3331A8:364BD5:6B1220B6 and timestamp 2026-12-04 02:08:54 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed",
+            "message": "GitHub request failed for search/issues?q=repo%3Adingyi222666%2Fdsh-focus-chat%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID CA6C:3C6AB1:34FEB2:3816AE:6B1220B7 and timestamp 2026-12-04 02:08:56 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "created_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Adingyi222666%2Fdsh-focus-chat%20is%3Aissue%20created%3A2026-11-04T02%3A02%3A20.740Z..2026-12-04T02%3A02%3A20.740Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID CB98:16C07B:365FBF:397576:6B1220B9 and timestamp 2026-12-04 02:08:57 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Adingyi222666%2Fdsh-focus-chat%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-04T02%3A02%3A20.740Z..2026-12-04T02%3A02%3A20.740Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID CC6C:177265:32BDF1:35D9C3:6B1220BB and timestamp 2026-12-04 02:08:59 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Adingyi222666%2Fdsh-focus-chat%20is%3Aissue%20updated%3A2026-11-04T02%3A02%3A20.740Z..2026-12-04T02%3A02%3A20.740Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID CD6C:3CC360:31F27D:350EA2:6B1220BC and timestamp 2026-12-04 02:09:01 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
+    "archived": true,
+    "git_cache": {
+        "captured_at": "2026-12-03T03:10:52.934Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "17970f3a37c8dcefdd7681f788befc5d592ca084",
+        "blob_sha": "d607d966c345e418e46a5625bda37d6614f893c5",
+        "errors_blob_sha": "94c24116e60968628407c7548917c0256dd4932d",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "@dingyi222666/dsh-focus-chat",
+        "captured_at": "2026-12-04T02:02:20.740Z",
+        "window_start": "2026-11-04",
+        "window_end": "2026-12-03",
+        "downloads_30d": 283,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-04:2026-12-03/%40dingyi222666%2Fdsh-focus-chat",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-08-13T13:41:37.309Z",
+            "captured_at": "2026-12-04T02:02:20.740Z",
+            "source_url": "https://registry.npmjs.org/%40dingyi222666%2Fdsh-focus-chat",
+            "error": null,
+            "latest_version": "0.7.15",
+            "latest_published_at": "2026-09-11T10:36:37.544Z",
+            "latest_error": null
+        }
+    }
+}
