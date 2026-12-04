@@ -1,0 +1,452 @@
+{
+    "schema_version": 4,
+    "id": "86d3d09cf4603e6cc790fc5246a611ca",
+    "identity": "github:1250332704:root",
+    "slug": "kobenfang--fruitpi",
+    "data": {
+        "catalog.plugins": {
+            "id": "github:1250332704:root",
+            "repository_id": 1250332704,
+            "component_id": "root",
+            "repository": "kobenfang/FruitPi",
+            "path": "",
+            "aliases": [],
+            "name": "Fruit Pi",
+            "entry_type": "plugin",
+            "technical_category": "context-search",
+            "business_category": "office-operations",
+            "tags": [],
+            "availability": "unknown",
+            "research_depth": "source",
+            "fingerprints": {
+                "directory": "aa71e576dcb7c71aef28cd95ae340c21b327ccff930f2eb8561dd0d8438a2453",
+                "code": "631f06e0ff9dadfb8baf7b1b05eef8b6a88ff079",
+                "maintenance": "d16f5f960c3da3dffef5cdb9c805cfd32e831ddc18a37b211a17ebd373aa8e02"
+            },
+            "sources": [
+                {
+                    "id": "2026-12-04-03-github-1250332704-root-directory-0",
+                    "url": "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin",
+                    "revision": "c7dc134badff50782372bcfab426033d029ab49d",
+                    "retrieved_at": "2026-12-04T03:35:36.814Z",
+                    "membership": "present"
+                }
+            ],
+            "evidence": [
+                {
+                    "id": "2026-12-04-03-github-1250332704-root-author",
+                    "kind": "author_claim",
+                    "url": "https://github.com/kobenfang/FruitPi/blob/631f06e0ff9dadfb8baf7b1b05eef8b6a88ff079/README.md",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/kobenfang/FruitPi",
+                            "commit": "631f06e0ff9dadfb8baf7b1b05eef8b6a88ff079",
+                            "path": "README.md",
+                            "content_sha256": "fc88305076667ee3f54896c7f2a4df3a2c44c8c0bed3eb6207663f3d51bedaad"
+                        }
+                    ],
+                    "revision": "631f06e0ff9dadfb8baf7b1b05eef8b6a88ff079",
+                    "captured_at": "2026-12-04T03:35:36.814Z",
+                    "summary": "为 DSH 提供收集水果公开报价的 Skill，带可配置来源、单位与币种换算脚本。",
+                    "artifact": "data/runs/2026-12-04-03/kobenfang--fruitpi/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "功能摘要根据作者固定版本材料归纳，不是逐字引文或独立效果验证。"
+                    ]
+                },
+                {
+                    "id": "2026-12-04-03-github-1250332704-root-source",
+                    "kind": "source_inspection",
+                    "url": "https://github.com/kobenfang/FruitPi/blob/631f06e0ff9dadfb8baf7b1b05eef8b6a88ff079/package.json",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/kobenfang/FruitPi",
+                            "commit": "631f06e0ff9dadfb8baf7b1b05eef8b6a88ff079",
+                            "path": "package.json",
+                            "content_sha256": "2a7ffab884213576b766ab33078caf4554ddaa86f2d2f0aa9715e4616f94fab1"
+                        },
+                        {
+                            "repository_url": "https://github.com/kobenfang/FruitPi",
+                            "commit": "631f06e0ff9dadfb8baf7b1b05eef8b6a88ff079",
+                            "path": "README.md",
+                            "content_sha256": "fc88305076667ee3f54896c7f2a4df3a2c44c8c0bed3eb6207663f3d51bedaad"
+                        },
+                        {
+                            "repository_url": "https://github.com/kobenfang/FruitPi",
+                            "commit": "631f06e0ff9dadfb8baf7b1b05eef8b6a88ff079",
+                            "path": "cordis.patch.yml",
+                            "content_sha256": "619c474b6a55d2ca6087a8bc06bf11430076da405d74655ed0466ea48d1c4021"
+                        },
+                        {
+                            "repository_url": "https://github.com/kobenfang/FruitPi",
+                            "commit": "631f06e0ff9dadfb8baf7b1b05eef8b6a88ff079",
+                            "path": "lib/index.js",
+                            "content_sha256": "f0291c8a17f156dcdc1ed71f90216d709e1727e3d17f4c3f70658b01b4b9d72e"
+                        },
+                        {
+                            "repository_url": "https://github.com/kobenfang/FruitPi",
+                            "commit": "631f06e0ff9dadfb8baf7b1b05eef8b6a88ff079",
+                            "path": "SKILL.md",
+                            "content_sha256": "5d10e2430404603d6fed6dfce055e6af7945dc040f0dc235e5724ec45e4b49d3"
+                        },
+                        {
+                            "repository_url": "https://github.com/kobenfang/FruitPi",
+                            "commit": "631f06e0ff9dadfb8baf7b1b05eef8b6a88ff079",
+                            "path": "fruit-pi.py",
+                            "content_sha256": "0ed34546247bb0e9c97e32346b4f46951c32a0f699524ca234b6811bb0e4bb6a"
+                        }
+                    ],
+                    "revision": "631f06e0ff9dadfb8baf7b1b05eef8b6a88ff079",
+                    "captured_at": "2026-12-04T03:35:36.814Z",
+                    "summary": "核查 package.json、README.md、cordis.patch.yml、lib/index.js、SKILL.md、fruit-pi.py；宿主挂载 Skill，脚本遍历公开页并从文字抽取价格，用配置或外部服务转换。",
+                    "artifact": "data/runs/2026-12-04-03/kobenfang--fruitpi/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "固定源码与技能原文核查，未安装或执行目标代码、服务或真实投递。",
+                        "只执行本工程的统计和结构验证；没有执行目标插件、测试、安装或真实宿主验收。",
+                        "GitHub/npm 活跃度只作采集背景，未核实独立用户采用或同条件收益对照。"
+                    ]
+                }
+            ],
+            "findings": [
+                {
+                    "id": "scenario",
+                    "topic": "positioning",
+                    "basis": "interpretation",
+                    "text": "需要整理少量公开水果挂牌线索的用户，可以把来自多个渠道的数据放到同一清单核对。",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1250332704-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1250332704:root",
+                            "area": "code",
+                            "fingerprint": "631f06e0ff9dadfb8baf7b1b05eef8b6a88ff079"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:35:36.814Z",
+                    "status": "current"
+                },
+                {
+                    "id": "mechanism",
+                    "topic": "mechanism",
+                    "basis": "supported",
+                    "text": "宿主挂载 Skill，脚本遍历公开页并从文字抽取价格，用配置或外部服务转换。",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1250332704-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1250332704:root",
+                            "area": "code",
+                            "fingerprint": "631f06e0ff9dadfb8baf7b1b05eef8b6a88ff079"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:35:36.814Z",
+                    "status": "current"
+                },
+                {
+                    "id": "scope",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "固定源码与技能原文核查，未安装或执行目标代码、服务或真实投递。",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1250332704-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1250332704:root",
+                            "area": "code",
+                            "fingerprint": "631f06e0ff9dadfb8baf7b1b05eef8b6a88ff079"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:35:36.814Z",
+                    "status": "current"
+                },
+                {
+                    "id": "distribution",
+                    "topic": "engineering",
+                    "basis": "supported",
+                    "text": "固定 Git 根包含独立 Cordis 补丁和 Skill Provider，未核查仓库外产物。",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1250332704-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1250332704:root",
+                            "area": "code",
+                            "fingerprint": "631f06e0ff9dadfb8baf7b1b05eef8b6a88ff079"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:35:36.814Z",
+                    "status": "current"
+                },
+                {
+                    "id": "dependencies",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "#### 启动与依赖\n\n| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |\n| --- | --- | --- | --- |\n| DSH Skills 与 Python | 是 | 发现和调用辅助脚本 | 用人工报价表 |\n| 公开网页 | 自动获取时 | 提取候选价格 | 标明未取得 |\n| 汇率数据 | 跨货币比较时 | 换算 | 需核实真实口径 |",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1250332704-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1250332704:root",
+                            "area": "code",
+                            "fingerprint": "631f06e0ff9dadfb8baf7b1b05eef8b6a88ff079"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:35:36.814Z",
+                    "status": "current"
+                },
+                {
+                    "id": "cost",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "#### 成本\n\n| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |\n| --- | --- | --- | --- |\n| 首次 | 脚本和主题列表 | 准备来源 | 未测工时 |\n| 持续 | 网页访问、模型和汇率服务 | 维护来源和人工核价 | 费用未知 |\n| 失败恢复 | 重找公开记录 | 拆分原值与估计 | 退出可回手工表 |",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1250332704-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1250332704:root",
+                            "area": "code",
+                            "fingerprint": "631f06e0ff9dadfb8baf7b1b05eef8b6a88ff079"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:35:36.814Z",
+                    "status": "current"
+                },
+                {
+                    "id": "adoption",
+                    "topic": "adoption",
+                    "basis": "interpretation",
+                    "text": "[Q03](#research-q03) 只观察原始挂牌线索，无法核验单位或币种时使用人工表格。",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1250332704-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1250332704:root",
+                            "area": "code",
+                            "fingerprint": "631f06e0ff9dadfb8baf7b1b05eef8b6a88ff079"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:35:36.814Z",
+                    "status": "current"
+                },
+                {
+                    "id": "value",
+                    "topic": "business_value",
+                    "basis": "interpretation",
+                    "text": "#### 效果\n\n| 效果项 | 当前证据支持 | 尚不能确定 |\n| --- | --- | --- |\n| 候选线索 | 记录源及原始字段 | 挂牌和成交一致性 |\n| 单位归一 | 明确单位可换算 | 未知单位混入风险 |\n| 无报价 | 可给搜索提示 | 来源是否真实可用 |",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1250332704-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1250332704:root",
+                            "area": "code",
+                            "fingerprint": "631f06e0ff9dadfb8baf7b1b05eef8b6a88ff079"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:35:36.814Z",
+                    "status": "current"
+                },
+                {
+                    "id": "engineering",
+                    "topic": "engineering",
+                    "basis": "interpretation",
+                    "text": "宿主挂载 Skill，脚本遍历公开页并从文字抽取价格，用配置或外部服务转换。",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1250332704-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1250332704:root",
+                            "area": "code",
+                            "fingerprint": "631f06e0ff9dadfb8baf7b1b05eef8b6a88ff079"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:35:36.814Z",
+                    "status": "current"
+                },
+                {
+                    "id": "contribution",
+                    "topic": "mechanism",
+                    "basis": "supported",
+                    "text": "[Q01](#research-q01) 和 [Q02](#research-q02) 显示，把候选来源、原始金额与搜索提示放到一个输出。",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1250332704-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1250332704:root",
+                            "area": "code",
+                            "fingerprint": "631f06e0ff9dadfb8baf7b1b05eef8b6a88ff079"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:35:36.814Z",
+                    "status": "current"
+                },
+                {
+                    "id": "critical_question",
+                    "topic": "limitations",
+                    "basis": "confirmed_defect",
+                    "text": "[Q02](#research-q02) 显示，未知单位的值可能仍写为每千克，汇率出处与实际商品也未充分核实。",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1250332704-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1250332704:root",
+                            "area": "code",
+                            "fingerprint": "631f06e0ff9dadfb8baf7b1b05eef8b6a88ff079"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:35:36.814Z",
+                    "status": "current"
+                },
+                {
+                    "id": "innovation_hypothesis",
+                    "topic": "engineering",
+                    "basis": "unverified",
+                    "text": "[Q03](#research-q03) 提出，对品类、计量、日期及汇率出处符合条件后再比较。",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1250332704-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1250332704:root",
+                            "area": "code",
+                            "fingerprint": "631f06e0ff9dadfb8baf7b1b05eef8b6a88ff079"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:35:36.814Z",
+                    "status": "current"
+                }
+            ],
+            "last_checked_at": "2026-12-04T03:35:36.814Z",
+            "innovation_scores": {
+                "rubric": "innovation-v1",
+                "revision": "631f06e0ff9dadfb8baf7b1b05eef8b6a88ff079",
+                "reviewed_at": "2026-12-04T03:35:36.814Z",
+                "status": "current",
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1250332704:root",
+                        "area": "code",
+                        "fingerprint": "631f06e0ff9dadfb8baf7b1b05eef8b6a88ff079"
+                    }
+                ],
+                "technical": {
+                    "criteria": {
+                        "novelty": 9,
+                        "mechanism": 8,
+                        "transferability": 5,
+                        "simplification": 4
+                    },
+                    "basis": "interpretation",
+                    "rationale": "[Q01](#research-q01) 的网页列表抓取与 [Q02](#research-q02) 正则规则较常规，两项小幅；依赖来源页面格式迁移小幅；少一次手工收集但仍需校正，小幅。",
+                    "score": 26,
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1250332704-root-source"
+                    ]
+                },
+                "business": {
+                    "criteria": {
+                        "workflow": 9,
+                        "delivery": 8,
+                        "reach": 5,
+                        "economics": 4
+                    },
+                    "basis": "interpretation",
+                    "rationale": "[Q01](#research-q01) 候选集中与保留源字段构成小幅流程和交付；覆盖限公开网页，经济也受人工纠错条件限制，[Q03](#research-q03) 均小幅。",
+                    "score": 26,
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1250332704-root-source"
+                    ]
+                }
+            },
+            "recommendation": {
+                "rubric": "adoption-v1",
+                "decision": "observe",
+                "reason": "需要收集公开水果挂牌线索的用户，可以观察这个技能如何列出候选来源。相比逐页复制数字，它能先聚集部分报价和缺失提示。若品类、币种或原始单位未能核实，就停止使用换算结果并回到供应商原始报价。",
+                "criteria": {
+                    "scenario": {
+                        "score": 15,
+                        "rationale": "[Q01](#research-q01) 说明具体重复录入任务，超偶发；业务需求未验证，未到 75%。"
+                    },
+                    "advantage": {
+                        "score": 6,
+                        "rationale": "[Q02](#research-q02) 有实际抽取增量；单位和品类缺口影响主要收益，未达半档。"
+                    },
+                    "evidence": {
+                        "score": 13,
+                        "rationale": "[Q01](#research-q01) 与 [Q02](#research-q02) 覆盖源码路径与限制，超只有描述；未运行，不升。"
+                    },
+                    "cost": {
+                        "score": 5,
+                        "rationale": "[Q03](#research-q03) 有手工退路但逐项核价、维护来源和币种须人工，不能到半档。"
+                    }
+                },
+                "score": 39,
+                "revision": "631f06e0ff9dadfb8baf7b1b05eef8b6a88ff079",
+                "reviewed_at": "2026-12-04T03:35:36.814Z",
+                "status": "current",
+                "evaluator": "ai",
+                "evidence_ids": [
+                    "2026-12-04-03-github-1250332704-root-source"
+                ],
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1250332704:root",
+                        "area": "code",
+                        "fingerprint": "631f06e0ff9dadfb8baf7b1b05eef8b6a88ff079"
+                    }
+                ]
+            }
+        },
+        "publication.records": {
+            "id": "github:1250332704:root",
+            "repository": "kobenfang/FruitPi",
+            "path": "",
+            "revision": "631f06e0ff9dadfb8baf7b1b05eef8b6a88ff079",
+            "fingerprints": {
+                "directory": "aa71e576dcb7c71aef28cd95ae340c21b327ccff930f2eb8561dd0d8438a2453",
+                "code": "631f06e0ff9dadfb8baf7b1b05eef8b6a88ff079",
+                "maintenance": "d16f5f960c3da3dffef5cdb9c805cfd32e831ddc18a37b211a17ebd373aa8e02"
+            },
+            "source_urls": [
+                "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin"
+            ],
+            "status": "complete",
+            "checked_at": "2026-12-04T03:11:41Z",
+            "analysis_sha256": "62d95dc05c5ebf4182ca6febd9c921c34b5ef184ae73739d217b66c5f60603af"
+        },
+        "publication.metadata": "data/catalog/kobenfang--fruitpi/meta.json",
+        "publication.summaries": {
+            "text": "为 DSH 提供收集水果公开报价的 Skill，带可配置来源、单位与币种换算脚本。",
+            "revision": "631f06e0ff9dadfb8baf7b1b05eef8b6a88ff079",
+            "source_url": "https://github.com/kobenfang/FruitPi/blob/631f06e0ff9dadfb8baf7b1b05eef8b6a88ff079/README.md"
+        },
+        "publication.capabilities": {
+            "revision": "631f06e0ff9dadfb8baf7b1b05eef8b6a88ff079",
+            "items": {
+                "Skill": "查询水果报价线索与流程说明，带 Python 配套"
+            },
+            "table": "| 能力 | 主要用途 | 使用条件与边界 |\n| --- | --- | --- |\n| 来源清单 | 汇总公开网页候选 | 不保证每页找到正确商品 |\n| 货币和单位换算 | 形成比较候选 | 汇率和原始单位都需核验 |\n| 缺失提示 | 帮助人工补证 | 没有报价时保留未知 |"
+        },
+        "publication.advice": {
+            "revision": "631f06e0ff9dadfb8baf7b1b05eef8b6a88ff079",
+            "text": "[Q03](#research-q03) 只观察原始挂牌线索，无法核验单位或币种时使用人工表格。"
+        },
+        "registry": "data/plugins/kobenfang--fruitpi",
+        "reports": "# Fruit Pi\n\n> 为 DSH 提供收集水果公开报价的 Skill，带可配置来源、单位与币种换算脚本。\n\n## 研究范围\n\n- **仓库**：[kobenfang/FruitPi](https://github.com/kobenfang/FruitPi)\n- **版本号**：1.0.0（[固定提交 631f06e0ff9dadfb8baf7b1b05eef8b6a88ff079](https://github.com/kobenfang/FruitPi/tree/631f06e0ff9dadfb8baf7b1b05eef8b6a88ff079)）\n- **版本日期**：2026-08-29（固定提交日期，北京时间；不是包发布日期）\n\n## 结论状态\n\n已核对宿主技能注册和包内脚本路径。任务实际效果尚未运行验证。\n\n## 洞察短评\n\n- **用途**：需要整理少量公开水果挂牌线索的用户，可以把来自多个渠道的数据放到同一清单核对。\n- **亮点**：[Q01](#research-q01) 和 [Q02](#research-q02) 显示，把候选来源、原始金额与搜索提示放到一个输出。\n- **思考**：[Q02](#research-q02) 显示，未知单位的值可能仍写为每千克，汇率出处与实际商品也未充分核实。\n- **建议**：[Q03](#research-q03) 提出，对品类、计量、日期及汇率出处符合条件后再比较。\n\n采用建议：[Q03](#research-q03) 只观察原始挂牌线索，无法核验单位或币种时使用人工表格。\n\n## 核心贡献\n\n[Q01](#research-q01) 和 [Q02](#research-q02) 显示，把候选来源、原始金额与搜索提示放到一个输出。\n\n## 关键质疑\n\n[Q02](#research-q02) 显示，未知单位的值可能仍写为每千克，汇率出处与实际商品也未充分核实。\n\n<a id=\"innovation\"></a>\n\n## 重点创新推演与最小验证\n\n[Q03](#research-q03) 提出，对品类、计量、日期及汇率出处符合条件后再比较。\n\n将明确规格、未知规格和多商品样例做逐条标注并观察错误。\n\n## 场景与替代办法\n\n需要整理少量公开水果挂牌线索的用户，可以把来自多个渠道的数据放到同一清单核对。\n\n手工从公开报价抄取来源、日期、规格和币种，可避免自动归一掩盖未知。\n\n## 依赖与流程\n\n#### 启动与依赖\n\n| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |\n| --- | --- | --- | --- |\n| DSH Skills 与 Python | 是 | 发现和调用辅助脚本 | 用人工报价表 |\n| 公开网页 | 自动获取时 | 提取候选价格 | 标明未取得 |\n| 汇率数据 | 跨货币比较时 | 换算 | 需核实真实口径 |\n\n#### 启动步骤\n\n| 步骤 | 执行者与动作 | 成功判据或失败处理 |\n| --- | --- | --- |\n| 定范围 | 选择明确市场和品类 | 保留原始材料 |\n| 审核 | 检查原始单位和时点 | 不自动采信未知 |\n| 退出 | 无可验证来源时停用 | 回人工报价 |\n\n## 成本与效果\n\n#### 成本\n\n| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |\n| --- | --- | --- | --- |\n| 首次 | 脚本和主题列表 | 准备来源 | 未测工时 |\n| 持续 | 网页访问、模型和汇率服务 | 维护来源和人工核价 | 费用未知 |\n| 失败恢复 | 重找公开记录 | 拆分原值与估计 | 退出可回手工表 |\n\n#### 效果\n\n| 效果项 | 当前证据支持 | 尚不能确定 |\n| --- | --- | --- |\n| 候选线索 | 记录源及原始字段 | 挂牌和成交一致性 |\n| 单位归一 | 明确单位可换算 | 未知单位混入风险 |\n| 无报价 | 可给搜索提示 | 来源是否真实可用 |\n\n## 研究问题与完整回答\n\n**插件研究总目标**：从公开报价到可核对的采购线索，哪些转换不应被当成确定数据？\n\n<a id=\"research-q01\"></a>\n\n### Q01 · 什么样的价格整理可以使用该技能？\n\n**研究主题**：场景与需求、贡献与相对优势、依赖、兼容与流程\n\n#### 完整回答\n\n关注某几类水果的采购记录维护者可以使用它收集公开挂牌线索，再人工核验品种、日期、市场级别和单位。合格结果要求能回到原报价，未确认项目必须标明未知。手工抄报价和按明示单位换算已足够。这个包把可重复采集流程注册为技能，Python 读取用户配置来源、获取文本、抽取候选并在无匹配时给搜索提示。插件注册本身不运行抓取或定时推送，实际来源能否访问由部署决定。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[lib/index.js:49-85](https://github.com/kobenfang/FruitPi/blob/631f06e0ff9dadfb8baf7b1b05eef8b6a88ff079/lib/index.js#L49-L85)\n\n注册 Skill Provider，读取包内 SKILL.md 并向宿主公开目录和内容。\n\n<details>\n<summary>查看原文（37行）</summary>\n\n```text\nconst provider = {\n  name: PKG.name,\n  list() {\n    if (!fs.existsSync(SKILL_FILE)) return Promise.resolve([]);\n    const raw = fs.readFileSync(SKILL_FILE, 'utf8');\n    const fm = parseFrontmatter(raw);\n    const name = (fm.name || '').trim().replace(/^[\"']|[\"']$/g, '') || 'fruit-pi';\n    const cand = {\n      name,\n      description: (fm.description || '').trim(),\n      invocation: { modelInvocable: true, userInvocable: true },\n      provider: PKG.name,\n      source: 'bundled',\n      resourceBase: { kind: 'directory', path: SKILL_DIR },\n      rank: 0,\n      locator: pathToFileURL(SKILL_FILE),\n      metadata: fm,\n    };\n    return Promise.resolve([cand]);\n  },\n  async get(candidate) {\n    const raw = fs.readFileSync(SKILL_FILE, 'utf8');\n    return {\n      name: candidate.name,\n      description: candidate.description,\n      body: raw,\n      invocation: { modelInvocable: true, userInvocable: true },\n      source: 'bundled',\n      resourceBase: { kind: 'directory', path: SKILL_DIR },\n      metadata: candidate.metadata,\n    };\n  },\n};\n\nexport function apply(ctx) {\n  return ctx.skills.registerProvider(() => provider);\n}\n```\n\n</details>\n\n**依据 2 · 作者声明**：[SKILL.md:100-116](https://github.com/kobenfang/FruitPi/blob/631f06e0ff9dadfb8baf7b1b05eef8b6a88ff079/SKILL.md#L100-L116)\n\n作者描述配置抓取和后续搜索。\n\n<details>\n<summary>查看原文（17行）</summary>\n\n````text\n### 2. 价格收集流程\n\n#### 2a. 脚本自动收集\n```bash\npython3 skills/fruit-pi/fruit-pi.py\n```\n脚本依次尝试每个水果的配置来源URL：\n- 成功提取价格 → 输出结构化价格\n- 失败 → 输出 search_hints（建议在哪个平台搜索）\n\n#### 2b. 手动触发收集\n```bash\npython3 skills/fruit-pi/fruit-pi.py --collect \"金枕头榴莲\"\n```\n\n#### 2c. 搜索补充（脚本无法获取时）\n\n````\n\n</details>\n\n**依据 3 · 源码核查**：[fruit-pi.py:278-310](https://github.com/kobenfang/FruitPi/blob/631f06e0ff9dadfb8baf7b1b05eef8b6a88ff079/fruit-pi.py#L278-L310)\n\n每种水果分别遍历来源并报告无法访问。\n\n<details>\n<summary>查看原文（33行）</summary>\n\n```text\ndef collect_price(fruit_name, fruit_data):\n    \"\"\"\n    Collect price for a specific fruit from its configured sources.\n    Returns dict with price info or error message.\n    \"\"\"\n    sources = fruit_data.get(\"sources\", [])\n    results = {\n        \"name\": fruit_name,\n        \"en_name\": fruit_data.get(\"en_name\", \"\"),\n        \"prices\": [],\n        \"errors\": [],\n        \"sources_used\": [],\n        \"search_hints\": [],\n        \"status\": \"ok\",\n    }\n\n    for src in sources:\n        url = src.get(\"url\", \"\")\n        source_name = src.get(\"name\", \"\")\n        currency = src.get(\"currency\", \"CNY\")\n\n        if not url:\n            results[\"errors\"].append(f\"{source_name}: 未配置URL\")\n            continue\n\n        html = fetch_url(url)\n        if not html:\n            results[\"errors\"].append(f\"{source_name}: 无法访问\")\n            results[\"search_hints\"].append(f\"{fruit_name} {currency.lower()} price 2026\")\n            continue\n\n        # Try to extract price\n        extracted = extract_price_from_text(html, fruit_name)\n```\n\n</details>\n\n#### 缺口\n\n- 无同一市场的挂牌和成交原始对照\n  **影响**：不能将能力写成正式可采购价\n  **进一步探讨**：用固定公开样例核对来源、单位、品类与日期\n\n<a id=\"research-q02\"></a>\n\n### Q02 · 程序把哪些不明确的数字当作统一价格？\n\n**研究主题**：功能与机制、缺陷与关键质疑、工程质量与复用\n\n#### 完整回答\n\n抽取函数接受水果名但在当前正则匹配里不利用它逐项判断对应商品，因此同页其它数字也可能成为候选。能识别斤、磅等明确单位的分支按比例换算，未知单位在基础函数保留；最终记录却统一写 kg，且数值照样进入换算。这使某些无重量证据的价格被显示为每千克。汇率先取缓存，再请求外部服务，失败时用默认表，无默认返回 1；返回只记录 rate 数值，看不到该值是行情、固定估计还是假设。因此报告应把原始值与明确单位、换算出处分开，未核实前不能用于价格比较或采购。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[fruit-pi.py:213-249](https://github.com/kobenfang/FruitPi/blob/631f06e0ff9dadfb8baf7b1b05eef8b6a88ff079/fruit-pi.py#L213-L249)\n\n正则仅按形式取页面数字，水果名未参与匹配。\n\n<details>\n<summary>查看原文（37行）</summary>\n\n```text\ndef extract_price_from_text(text, fruit_name=\"\"):\n    \"\"\"\n    Try to extract price info from text.\n    Returns list of (price, unit, currency) tuples.\n    \"\"\"\n    results = []\n\n    # Common patterns: 价格: 12.5元/kg, ￥15/斤, $5.99/kg, ฿120/kg\n    patterns = [\n        # RMB patterns - 元/公斤, 元/kg etc (already per kg)\n        (r\"(\\d+\\.?\\d*)\\s*元\\s*[/每]?\\s*(公斤|kg|千克)\", \"CNY\", \"kg\"),\n        (r\"[¥￥]\\s*(\\d+\\.?\\d*)\\s*[/每]?\\s*(公斤|kg|千克)\", \"CNY\", \"kg\"),\n        (r\"均价\\s*(\\d+\\.?\\d*)\\s*元\", \"CNY\", \"kg\"),\n        # RMB patterns - 元/斤 (need ×2 to kg)\n        (r\"(\\d+\\.?\\d*)\\s*元\\s*[/每]?\\s*斤\", \"CNY\", \"jin\"),\n        (r\"[¥￥]\\s*(\\d+\\.?\\d*)\\s*[/每]?\\s*斤\", \"CNY\", \"jin\"),\n        # USD patterns - only with explicit $ + unit\n        (r\"\\$\\s*(\\d+\\.?\\d*)\\s*[/每]?\\s*(公斤|kg|千克|kilogram)\", \"USD\", \"kg\"),\n        (r\"\\$\\s*(\\d+\\.?\\d*)\\s*[/每]?\\s*(lb|pound|磅)\", \"USD\", \"lb\"),\n        # THB patterns - only with explicit ฿ + unit\n        (r\"[฿₮]\\s*(\\d+\\.?\\d*)\\s*[/每]?\\s*(公斤|kg|千克)\", \"THB\", \"kg\"),\n        (r\"(\\d+\\.?\\d*)\\s*[฿₮]\\s*[/每]?\\s*(公斤|kg|千克)\", \"THB\", \"kg\"),\n        # Generic CNY price declarations (must be preceded by 价格/售价/批发价/行情/报价)\n        (r\"(?:价格|售价|批发价|行情|报价)[：:]\\s*(\\d+\\.?\\d*)\\s*[¥￥元]\", \"CNY\", \"unit\"),\n    ]\n\n    for pattern, currency, unit in patterns:\n        matches = re.findall(pattern, text, re.IGNORECASE)\n        for m in matches:\n            try:\n                price_val = float(m[0]) if isinstance(m, tuple) else float(m)\n                if price_val > 0.5 and price_val < 2000:  # Reasonable fruit price range\n                    results.append((price_val, unit, currency))\n            except ValueError:\n                continue\n\n    return results\n```\n\n</details>\n\n**依据 2 · 源码核查**：[fruit-pi.py:252-269](https://github.com/kobenfang/FruitPi/blob/631f06e0ff9dadfb8baf7b1b05eef8b6a88ff079/fruit-pi.py#L252-L269)\n\n单位不清楚时保留原值和未知单位。\n\n<details>\n<summary>查看原文（18行）</summary>\n\n```text\ndef normalise_to_kg(price, unit, currency, from_unit=\"unit\"):\n    \"\"\"\n    Normalise price to per-kg.\n    unit: kg, jin, lb, or 'unit' (unknown, keep as-is)\n    \"\"\"\n    if unit == \"kg\" or unit == \"千克\" or unit == \"公斤\":\n        return price, unit, currency, 1.0\n    elif unit == \"jin\" or unit == \"斤\":\n        # 1 斤 = 0.5 kg\n        return price / 0.5, \"kg\", currency, 0.5\n    elif unit == \"lb\" or unit == \"pound\" or unit == \"磅\":\n        # 1 lb = 0.4536 kg\n        return price / 0.4536, \"kg\", currency, 0.4536\n    elif unit == \"unit\":\n        # Unknown unit, keep as-is\n        return price, unit, currency, 1.0\n    else:\n        return price, \"kg\", currency, 1.0\n```\n\n</details>\n\n**依据 3 · 源码核查**：[fruit-pi.py:309-331](https://github.com/kobenfang/FruitPi/blob/631f06e0ff9dadfb8baf7b1b05eef8b6a88ff079/fruit-pi.py#L309-L331)\n\n结果统一标注 kg 并写汇率。\n\n<details>\n<summary>查看原文（23行）</summary>\n\n```text\n        # Try to extract price\n        extracted = extract_price_from_text(html, fruit_name)\n        if extracted:\n            for price_val, unit, found_currency in extracted:\n                # Normalize unit to kg\n                price_per_kg, norm_unit, norm_currency, _ = normalise_to_kg(\n                    price_val, unit, found_currency\n                )\n                # Convert to RMB\n                price_cny, rate = convert_price(price_per_kg, norm_currency, \"CNY\")\n\n                results[\"prices\"].append({\n                    \"source\": source_name,\n                    \"original_price\": price_val,\n                    \"original_currency\": norm_currency,\n                    \"original_unit\": unit,\n                    \"price_per_kg\": round(price_per_kg, 2),\n                    \"currency_per_kg\": norm_currency,\n                    \"price_rmb\": round(price_cny, 2),\n                    \"exchange_rate\": round(rate, 4),\n                    \"unit\": \"kg\",\n                    \"fetched_at\": utcnow().isoformat(),\n                })\n```\n\n</details>\n\n**依据 4 · 源码核查**：[fruit-pi.py:114-151](https://github.com/kobenfang/FruitPi/blob/631f06e0ff9dadfb8baf7b1b05eef8b6a88ff079/fruit-pi.py#L114-L151)\n\n分开实时查询、缓存及回退，记录中未保来源。\n\n<details>\n<summary>查看原文（38行）</summary>\n\n```text\ndef get_exchange_rate(from_currency, to_currency=\"CNY\"):\n    \"\"\"Get exchange rate, uses cache for 1h.\"\"\"\n    if from_currency == to_currency:\n        return 1.0\n    rate = get_cached_rate(from_currency, to_currency)\n    if rate:\n        return rate\n    # Try API\n    try:\n        url = f\"https://api.frankfurter.app/latest?from={from_currency}&to={to_currency}\"\n        req = urllib.request.Request(url, headers={\"User-Agent\": \"FruitPi/1.0\"})\n        with urllib.request.urlopen(req, timeout=5) as resp:\n            data = json.loads(resp.read().decode())\n            rate = data[\"rates\"][to_currency]\n            cache_rate(from_currency, to_currency, rate)\n            return rate\n    except Exception as e:\n        log(f\"Exchange rate API failed for {from_currency}→{to_currency}: {e}\")\n        # Fallback to default\n        rate = get_fallback_rate(from_currency, to_currency)\n        if rate:\n            return rate\n        log(f\"No fallback rate for {from_currency}→{to_currency}, assuming 1.0\")\n        return 1.0\n\n\ndef get_fallback_rate(from_curr, to_curr):\n    \"\"\"Use DEFAULT_EXCHANGE_RATES for fallback.\"\"\"\n    if from_curr in DEFAULT_EXCHANGE_RATES and to_curr in DEFAULT_EXCHANGE_RATES:\n        # from_curr to CNY, then CNY to to_curr... actually we just want from_curr to to_curr\n        # Rate: 1 from_curr = ? to_curr\n        # 1 from_curr = X CNY, 1 to_curr = Y CNY\n        # So: 1 from_curr = X/Y to_curr\n        rate_to_cny_from = DEFAULT_EXCHANGE_RATES.get(from_curr, 1.0)\n        rate_to_cny_to = DEFAULT_EXCHANGE_RATES.get(to_curr, 1.0)\n        if rate_to_cny_to > 0:\n            return round(rate_to_cny_from / rate_to_cny_to, 6)\n    return None\n```\n\n</details>\n\n#### 缺口\n\n- 未核实实时报价、货币和采购规模\n  **影响**：不能生成可直接操作的价格判断\n  **进一步探讨**：用固定包含明确与未知单位和多个商品的公开样本逐条做人审\n\n<a id=\"research-q03\"></a>\n\n### Q03 · 什么是更可验证的试用和改进？\n\n**研究主题**：采用判断、效果与总成本、新假设与验证\n\n#### 完整回答\n\n先在隔离目录用固定公开价格说明或样例观察抽取，逐行复核商品、规格、币种和计量。若只有搜索词、未知单位被强行归一或无法回查报价，停止用作比较，回供应商公开报价和人工几行表格。首次要整理来源和 Python，持续需处理站点变动、汇率及人工核验，恢复要保留原始数据，不确定现金与时间。假设对产品、原始单位、价格时点和换算出处分别建字段，只有确认四元组齐全才允许排序，可以减少假同口径。尚未验证，若与人工录入相比无节约或误匹配未降，应停用自动归一。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[fruit-pi.py:309-348](https://github.com/kobenfang/FruitPi/blob/631f06e0ff9dadfb8baf7b1b05eef8b6a88ff079/fruit-pi.py#L309-L348)\n\n匹配和无结果路径并存，可评估来源和未知字段。\n\n<details>\n<summary>查看原文（40行）</summary>\n\n```text\n        # Try to extract price\n        extracted = extract_price_from_text(html, fruit_name)\n        if extracted:\n            for price_val, unit, found_currency in extracted:\n                # Normalize unit to kg\n                price_per_kg, norm_unit, norm_currency, _ = normalise_to_kg(\n                    price_val, unit, found_currency\n                )\n                # Convert to RMB\n                price_cny, rate = convert_price(price_per_kg, norm_currency, \"CNY\")\n\n                results[\"prices\"].append({\n                    \"source\": source_name,\n                    \"original_price\": price_val,\n                    \"original_currency\": norm_currency,\n                    \"original_unit\": unit,\n                    \"price_per_kg\": round(price_per_kg, 2),\n                    \"currency_per_kg\": norm_currency,\n                    \"price_rmb\": round(price_cny, 2),\n                    \"exchange_rate\": round(rate, 4),\n                    \"unit\": \"kg\",\n                    \"fetched_at\": utcnow().isoformat(),\n                })\n                results[\"sources_used\"].append(source_name)\n        else:\n            # Try alternative source\n            results[\"errors\"].append(f\"{source_name}: 无法从页面提取价格\")\n            results[\"search_hints\"].append(f\"{fruit_name} {currency.lower()} wholesale price 2026 {source_name}\")\n\n    # If no prices found, provide search hint for agent\n    if not results[\"prices\"]:\n        results[\"status\"] = \"no_price\"\n        if not results[\"search_hints\"]:\n            # Season-based search\n            month = utcnow().month\n            results[\"search_hints\"].append(\n                f\"{fruit_name} fruit wholesale price {month} 2026\"\n            )\n\n    return results\n```\n\n</details>\n\n**依据 2 · 源码核查**：[fruit-pi.py:114-137](https://github.com/kobenfang/FruitPi/blob/631f06e0ff9dadfb8baf7b1b05eef8b6a88ff079/fruit-pi.py#L114-L137)\n\n有回退路径，适合对照汇率来源。\n\n<details>\n<summary>查看原文（24行）</summary>\n\n```text\ndef get_exchange_rate(from_currency, to_currency=\"CNY\"):\n    \"\"\"Get exchange rate, uses cache for 1h.\"\"\"\n    if from_currency == to_currency:\n        return 1.0\n    rate = get_cached_rate(from_currency, to_currency)\n    if rate:\n        return rate\n    # Try API\n    try:\n        url = f\"https://api.frankfurter.app/latest?from={from_currency}&to={to_currency}\"\n        req = urllib.request.Request(url, headers={\"User-Agent\": \"FruitPi/1.0\"})\n        with urllib.request.urlopen(req, timeout=5) as resp:\n            data = json.loads(resp.read().decode())\n            rate = data[\"rates\"][to_currency]\n            cache_rate(from_currency, to_currency, rate)\n            return rate\n    except Exception as e:\n        log(f\"Exchange rate API failed for {from_currency}→{to_currency}: {e}\")\n        # Fallback to default\n        rate = get_fallback_rate(from_currency, to_currency)\n        if rate:\n            return rate\n        log(f\"No fallback rate for {from_currency}→{to_currency}, assuming 1.0\")\n        return 1.0\n```\n\n</details>\n\n#### 缺口\n\n- 未实施约束性转换改进\n  **影响**：不能评估实际采购或复核收益\n  **进一步探讨**：构造公开合成的报价标注，比较错误数字和未确认项比例\n\n## 工程统计\n\n统计范围：git tracked files at exact commit; component scope only；组件：根；内容摘要：e04a480dc67c88ee3eeb78f553e1f64a38aa34f3ec035541ac9f33bb61969eb8。sloc 0.3.2，TypeScript 5.9.3。\n\n仅统计 Markdown 和指定的 JavaScript／TypeScript 扩展名；Python 等其他语言不纳入，表格不代表全语言代码规模。\n\n| 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |\n|---|---|---:|---:|---:|---:|---:|\n| .mjs | source | 1 | 18 | 14 | 3 | — |\n| .md | source | 4 | 315 | — | — | 2234 |\n| .js | source | 1 | 85 | 74 | 6 | — |\n\n排除 0 项，解析错误 0 项；默认排除规则是启发式，源文件与打包产物可能重复，不能从行数推算原创量或工时。Markdown 字数与代码行分别计量，未知不填0。\n\n## 能力清单\n\n| 能力 | 主要用途 | 使用条件与边界 |\n| --- | --- | --- |\n| 来源清单 | 汇总公开网页候选 | 不保证每页找到正确商品 |\n| 货币和单位换算 | 形成比较候选 | 汇率和原始单位都需核验 |\n| 缺失提示 | 帮助人工补证 | 没有报价时保留未知 |\n\n## 工程亮点\n\n宿主挂载 Skill，脚本遍历公开页并从文字抽取价格，用配置或外部服务转换。\n\n## 验证与边界\n\n- 已检查：作者 README、包清单、源码路径 package.json、README.md、cordis.patch.yml、lib/index.js、SKILL.md、fruit-pi.py 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。\n- 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。\n- 边界：固定源码与技能原文核查，未安装或执行目标代码、服务或真实投递。\n- 下一步：将明确规格、未知规格和多商品样例做逐条标注并观察错误。\n"
+    },
+    "artifacts": {
+        "data/runs/2026-12-04-03/kobenfang--fruitpi/REVIEWED-SOURCE.json": {
+            "content": "{\n  \"repository\": \"kobenfang/FruitPi\",\n  \"revision\": \"631f06e0ff9dadfb8baf7b1b05eef8b6a88ff079\",\n  \"component\": \"\",\n  \"inspected_paths\": [\n    \"README.md\",\n    \"package.json\",\n    \"cordis.patch.yml\",\n    \"lib/index.js\",\n    \"SKILL.md\",\n    \"fruit-pi.py\"\n  ],\n  \"research_questions\": {\n    \"goal\": \"从公开报价到可核对的采购线索，哪些转换不应被当成确定数据？\",\n    \"questions\": [\n      {\n        \"id\": \"Q01\",\n        \"topics\": [\n          \"scenario\",\n          \"contribution\",\n          \"dependencies\"\n        ],\n        \"question\": \"什么样的价格整理可以使用该技能？\",\n        \"answer\": \"关注某几类水果的采购记录维护者可以使用它收集公开挂牌线索，再人工核验品种、日期、市场级别和单位。合格结果要求能回到原报价，未确认项目必须标明未知。手工抄报价和按明示单位换算已足够。这个包把可重复采集流程注册为技能，Python 读取用户配置来源、获取文本、抽取候选并在无匹配时给搜索提示。插件注册本身不运行抓取或定时推送，实际来源能否访问由部署决定。\",\n        \"evidence\": [\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"lib/index.js\",\n            \"line_start\": 49,\n            \"line_end\": 85,\n            \"observation\": \"注册 Skill Provider，读取包内 SKILL.md 并向宿主公开目录和内容。\"\n          },\n          {\n            \"kind\": \"author_claim\",\n            \"source_path\": \"SKILL.md\",\n            \"line_start\": 100,\n            \"line_end\": 116,\n            \"observation\": \"作者描述配置抓取和后续搜索。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"fruit-pi.py\",\n            \"line_start\": 278,\n            \"line_end\": 310,\n            \"observation\": \"每种水果分别遍历来源并报告无法访问。\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"无同一市场的挂牌和成交原始对照\",\n            \"impact\": \"不能将能力写成正式可采购价\",\n            \"next_step\": \"用固定公开样例核对来源、单位、品类与日期\"\n          }\n        ],\n        \"status\": \"partial\"\n      },\n      {\n        \"id\": \"Q02\",\n        \"topics\": [\n          \"mechanism\",\n          \"limitations\",\n          \"engineering\"\n        ],\n        \"question\": \"程序把哪些不明确的数字当作统一价格？\",\n        \"answer\": \"抽取函数接受水果名但在当前正则匹配里不利用它逐项判断对应商品，因此同页其它数字也可能成为候选。能识别斤、磅等明确单位的分支按比例换算，未知单位在基础函数保留；最终记录却统一写 kg，且数值照样进入换算。这使某些无重量证据的价格被显示为每千克。汇率先取缓存，再请求外部服务，失败时用默认表，无默认返回 1；返回只记录 rate 数值，看不到该值是行情、固定估计还是假设。因此报告应把原始值与明确单位、换算出处分开，未核实前不能用于价格比较或采购。\",\n        \"evidence\": [\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"fruit-pi.py\",\n            \"line_start\": 213,\n            \"line_end\": 249,\n            \"observation\": \"正则仅按形式取页面数字，水果名未参与匹配。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"fruit-pi.py\",\n            \"line_start\": 252,\n            \"line_end\": 269,\n            \"observation\": \"单位不清楚时保留原值和未知单位。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"fruit-pi.py\",\n            \"line_start\": 309,\n            \"line_end\": 331,\n            \"observation\": \"结果统一标注 kg 并写汇率。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"fruit-pi.py\",\n            \"line_start\": 114,\n            \"line_end\": 151,\n            \"observation\": \"分开实时查询、缓存及回退，记录中未保来源。\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"未核实实时报价、货币和采购规模\",\n            \"impact\": \"不能生成可直接操作的价格判断\",\n            \"next_step\": \"用固定包含明确与未知单位和多个商品的公开样本逐条做人审\"\n          }\n        ],\n        \"status\": \"partial\"\n      },\n      {\n        \"id\": \"Q03\",\n        \"topics\": [\n          \"adoption\",\n          \"cost\",\n          \"hypothesis\"\n        ],\n        \"question\": \"什么是更可验证的试用和改进？\",\n        \"answer\": \"先在隔离目录用固定公开价格说明或样例观察抽取，逐行复核商品、规格、币种和计量。若只有搜索词、未知单位被强行归一或无法回查报价，停止用作比较，回供应商公开报价和人工几行表格。首次要整理来源和 Python，持续需处理站点变动、汇率及人工核验，恢复要保留原始数据，不确定现金与时间。假设对产品、原始单位、价格时点和换算出处分别建字段，只有确认四元组齐全才允许排序，可以减少假同口径。尚未验证，若与人工录入相比无节约或误匹配未降，应停用自动归一。\",\n        \"evidence\": [\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"fruit-pi.py\",\n            \"line_start\": 309,\n            \"line_end\": 348,\n            \"observation\": \"匹配和无结果路径并存，可评估来源和未知字段。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"fruit-pi.py\",\n            \"line_start\": 114,\n            \"line_end\": 137,\n            \"observation\": \"有回退路径，适合对照汇率来源。\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"未实施约束性转换改进\",\n            \"impact\": \"不能评估实际采购或复核收益\",\n            \"next_step\": \"构造公开合成的报价标注，比较错误数字和未确认项比例\"\n          }\n        ],\n        \"status\": \"partial\"\n      }\n    ]\n  },\n  \"files\": [\n    {\n      \"path\": \"README.md\",\n      \"content\": \"# 🍍 Fruit Pi · 全球水果价格追踪\\n\\n[![ClawHub](https://img.shields.io/badge/ClawHub-fruit--pi-blue)](https://clawhub.ai/skill/fruit-pi)\\n\\nFruit Pi 是一个全球水果价格采集与查询工具，自动收集榴莲、荔枝、樱桃、山竹等热门水果的每日批发价，支持国内外报价和自动换算（RMB/公斤）。\\n\\n## ✨ 功能特性\\n\\n### 🧾 水果价格池\\n- 动态维护热门水果的价格数据\\n- 每日自动采集批发市场报价\\n- 覆盖国产与进口水果\\n\\n### 🌐 国内外双源报价\\n- 国内批发市场：北京新发地等主要集散地\\n- 国际市场：海外主要产地的出口价格\\n- 自动换算统一为 RMB/公斤\\n\\n### 📊 价格趋势\\n- 查看单个水果的历史价格走势\\n- 同比/环比价格变化\\n- 季节性价格波动分析\\n\\n### 💰 常见水果覆盖\\n榴莲、荔枝、樱桃、山竹、蓝莓、芒果、火龙果、葡萄、草莓、车厘子等热门品种\\n\\n## 🚀 快速开始\\n\\n### 安装\\n```bash\\nclawhub install fruit-pi\\n```\\n\\n### 使用方式\\n直接对话触发：\\n\\n```\\n水果价格         → 查看当前水果价格池\\n榴莲价格         → 查询特定水果价格\\n荔枝行情         → 查看品种行情走势\\n今日果价         → 每日水果价格简报\\n```\\n\\n## 🛠 技术栈\\n- Python 脚本（数据采集 + 价格换算）\\n- 国内外批发市场数据源\\n- 自动汇率换算引擎\\n\\n## 📄 许可\\nMIT License\\n\"\n    },\n    {\n      \"path\": \"package.json\",\n      \"content\": \"{\\n  \\\"name\\\": \\\"@kobenfang/dsh-fruitpi\\\",\\n  \\\"version\\\": \\\"1.0.0\\\",\\n  \\\"description\\\": \\\"Agent Skill for DeepSeek Harness (dsh): fruit-pi.\\\",\\n  \\\"type\\\": \\\"module\\\",\\n  \\\"main\\\": \\\"lib/index.js\\\",\\n  \\\"files\\\": [\\n    \\\"lib\\\",\\n    \\\"SKILL.md\\\",\\n    \\\"scripts\\\",\\n    \\\"references\\\",\\n    \\\"knowledge\\\",\\n    \\\"cordis.patch.yml\\\",\\n    \\\"README.md\\\"\\n  ],\\n  \\\"dsh\\\": {\\n    \\\"bundle\\\": {\\n      \\\"patch\\\": \\\"./cordis.patch.yml\\\"\\n    }\\n  },\\n  \\\"scripts\\\": {\\n    \\\"test\\\": \\\"node _selftest.mjs\\\"\\n  },\\n  \\\"license\\\": \\\"MIT\\\"\\n}\"\n    },\n    {\n      \"path\": \"cordis.patch.yml\",\n      \"content\": \"- insert:\\n    - id: fruitpi\\n      name: \\\"@kobenfang/dsh-fruitpi\\\"\\n\"\n    },\n    {\n      \"path\": \"lib/index.js\",\n      \"content\": \"/**\\n * @kobenfang/dsh-fruitpi — bundled Agent Skill for DeepSeek Harness (dsh).\\n *\\n * Cordis plugin entry: registers a skill provider on ctx.skills exposing the\\n * SKILL.md at the package root, so `dsh plugin add` installs this skill.\\n */\\nimport fs from 'node:fs';\\nimport path from 'node:path';\\nimport { fileURLToPath, pathToFileURL } from 'node:url';\\n\\nconst SKILL_FILE = fileURLToPath(new URL('../SKILL.md', import.meta.url));\\nconst SKILL_DIR = path.dirname(SKILL_FILE);\\nconst PKG = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8'));\\n\\nexport const name = 'fruitpi';\\nexport const inject = ['skills'];\\n\\nexport function parseFrontmatter(text) {\\n  const m = text.match(/^---[\\\\r\\\\n]([\\\\s\\\\S]*?)[\\\\r\\\\n]---[\\\\r\\\\n]?/);\\n  const fm = {};\\n  if (!m) return fm;\\n  const lines = m[1].split(/[\\\\r\\\\n]/);\\n  let key = null, buf = [], block = false;\\n  const flush = () => {\\n    if (key !== null) {\\n      let val = buf.join(block ? '\\\\n' : ' ').trim();\\n      if ((val.startsWith('\\\"') && val.endsWith('\\\"')) || (val.startsWith(\\\"'\\\") && val.endsWith(\\\"'\\\"))) val = val.slice(1, -1);\\n      fm[key] = val;\\n    }\\n    key = null; buf = []; block = false;\\n  };\\n  for (const line of lines) {\\n    const km = line.match(/^([A-Za-z0-9_-]+):\\\\s*(.*)$/);\\n    if (km && !block) {\\n      flush();\\n      key = km[1];\\n      const v = km[2];\\n      if (v === '>' || v === '|' || v === '>-' || v === '|-' || v === '>+' || v === '|+') { block = true; buf = []; }\\n      else buf = [v];\\n    } else if (block) {\\n      if (/^\\\\s+\\\\S/.test(line)) buf.push(line.trim());\\n      else flush();\\n    }\\n  }\\n  flush();\\n  return fm;\\n}\\n\\nconst provider = {\\n  name: PKG.name,\\n  list() {\\n    if (!fs.existsSync(SKILL_FILE)) return Promise.resolve([]);\\n    const raw = fs.readFileSync(SKILL_FILE, 'utf8');\\n    const fm = parseFrontmatter(raw);\\n    const name = (fm.name || '').trim().replace(/^[\\\"']|[\\\"']$/g, '') || 'fruit-pi';\\n    const cand = {\\n      name,\\n      description: (fm.description || '').trim(),\\n      invocation: { modelInvocable: true, userInvocable: true },\\n      provider: PKG.name,\\n      source: 'bundled',\\n      resourceBase: { kind: 'directory', path: SKILL_DIR },\\n      rank: 0,\\n      locator: pathToFileURL(SKILL_FILE),\\n      metadata: fm,\\n    };\\n    return Promise.resolve([cand]);\\n  },\\n  async get(candidate) {\\n    const raw = fs.readFileSync(SKILL_FILE, 'utf8');\\n    return {\\n      name: candidate.name,\\n      description: candidate.description,\\n      body: raw,\\n      invocation: { modelInvocable: true, userInvocable: true },\\n      source: 'bundled',\\n      resourceBase: { kind: 'directory', path: SKILL_DIR },\\n      metadata: candidate.metadata,\\n    };\\n  },\\n};\\n\\nexport function apply(ctx) {\\n  return ctx.skills.registerProvider(() => provider);\\n}\\n\"\n    },\n    {\n      \"path\": \"SKILL.md\",\n      \"content\": \"---\\nname: fruit-pi\\ndescription: 全球水果价格收集与查询。管理水果池，自动采集榴莲/荔枝/樱桃等水果每日批发价，支持国内外报价，RMB/公斤换算。Fruit price tracker for global fruits, wholesale market data, agricultural commodity prices.\\ntags:\\n  - fruit-price\\n  - 水果价格\\n  - 农产品行情\\n  - 批发价\\n  - 榴莲价格\\n  - 全球果价\\n  - 每日报价\\n  - Data & APIs\\ntriggers:\\n  - fruit pi\\n  - Fruit Pi\\n  - 水果派\\n  - 水果价格\\n  - 全球水果价格\\n  - 果价\\n  - 水果池\\n  - 看看水果池\\n---\\n\\n# 🥧 Fruit Pi · 水果派\\n\\n全球水果价格收集助手。管理您的水果池，定时收集价格，按 RMB/公斤 展示。\\n\\n## 📋 功能概览\\n\\nFruit Pi 是一款 **全球水果价格查询与追踪工具**，采集国内外水果批发价格，支持多币种换算。\\n\\n**核心功能：**\\n- **🍉 水果价格查询** — 榴莲、荔枝、樱桃、蓝莓、山竹等热门水果实时价格\\n- **🌐 全球市场覆盖** — 国内批发市场 + 国际主要水果产地报价\\n- **💰 单位换算** — 自动换算 RMB/公斤，支持多种计价单位\\n- **📅 价格走势** — 跟踪水果历史价格，把握采购时机\\n- **🔔 价格提醒** — 设置目标价，价格达标时自动通知\\n\\n## 时区规则\\n\\n读取 `USER.md` 中的 `Timezone:` 字段。若无配置则用 `date +%Z` 回退。\\n\\n## 行为规则\\n\\n**触发即执行**：用户说出任意触发词，按不同规则执行：\\n\\n**区分两种触发模式：**\\n- 🍎 **价格模式**：`水果派 / 水果价格 / 全球水果价格 / 果价 / fruit pi`\\n  → 执行完整收集流程：读池→拉价格→搜补→展示\\n- 📋 **列表模式**：`水果池 / 看看水果池`\\n  → **只列出水果池中的水果，不搜索不收集**\\n\\n**主动感知与初始化**：首次触发或无水果池时，自动创建水果池文件并以默认水果启动跟踪。若水果池为空则主动提示添加水果。\\n\\n## 文件索引\\n\\n### 运行时（`workspace/memory/`）\\n- `fruit-pool.json` - 水果池（用户区，不上传）\\n\\n### 脚本\\n- `skills/fruit-pi/fruit-pi.py` - 核心收集器\\n\\n## 核心流程\\n\\n### 1. 水果池管理\\n\\n水果池文件：`workspace/memory/fruit-pool.json`\\n\\n**水果池结构：**\\n```json\\n{\\n  \\\"fruits\\\": {\\n    \\\"金枕头榴莲\\\": {\\n      \\\"en_name\\\": \\\"Monthong Durian\\\",\\n      \\\"sources\\\": [\\n        {\\\"name\\\": \\\"惠农网\\\", \\\"url\\\": \\\"https://...\\\", \\\"currency\\\": \\\"CNY\\\"},\\n        {\\\"name\\\": \\\"泰国市场\\\", \\\"url\\\": \\\"https://...\\\", \\\"currency\\\": \\\"THB\\\"}\\n      ],\\n      \\\"last_price\\\": {\\\"price_rmb\\\": 89.5, \\\"original_price\\\": 450, \\\"original_currency\\\": \\\"THB\\\"},\\n      \\\"last_updated\\\": \\\"2026-05-11\\\"\\n    }\\n  },\\n  \\\"seasonal_fruits\\\": [\\n    {\\\"name\\\": \\\"荔枝\\\", \\\"season\\\": \\\"5-7月\\\", \\\"en_name\\\": \\\"Lychee\\\"},\\n    {\\\"name\\\": \\\"樱桃\\\", \\\"season\\\": \\\"5-7月\\\", \\\"en_name\\\": \\\"Cherry\\\"}\\n  ],\\n  \\\"metadata\\\": {\\n    \\\"version\\\": 1,\\n    \\\"last_collected\\\": null\\n  }\\n}\\n```\\n\\n**管理操作（通过自然语言）：**\\n- 「把榴莲加入水果池」 → `--add \\\"榴莲\\\" --en \\\"Durian\\\"`\\n- 「给榴莲加个新的价格来源」 → 询问URL后 `--add-source`\\n- 「把荔枝移出水果池」 → `--remove \\\"荔枝\\\"`\\n- 「看看水果池」 → `--list`\\n\\n### 2. 价格收集流程\\n\\n#### 2a. 脚本自动收集\\n```bash\\npython3 skills/fruit-pi/fruit-pi.py\\n```\\n脚本依次尝试每个水果的配置来源URL：\\n- 成功提取价格 → 输出结构化价格\\n- 失败 → 输出 search_hints（建议在哪个平台搜索）\\n\\n#### 2b. 手动触发收集\\n```bash\\npython3 skills/fruit-pi/fruit-pi.py --collect \\\"金枕头榴莲\\\"\\n```\\n\\n#### 2c. 搜索补充（脚本无法获取时）\\n\\n当脚本返回 `status: \\\"no_price\\\"` 或脚本无法运行时，使用 web_search 手动搜索价格。\\n\\n**价格新鲜度规则（按顺序执行）：**\\n1. **先尝试当前配置的平台** —— 用脚本或用 fetch 从当前 sources 拉取价格\\n2. **检查拉取结果的新鲜度**：\\n   - 若成功获取 **48小时以内**的价格 → 直接使用，更新 `last_price` + `last_updated`\\n   - 若获取失败，或获取到的价格标记已 **超过48小时** → 按后面流程搜索新平台\\n3. **搜索新平台**：用 search_hints 或搜索策略搜索 → 成功则更新水果池（含 sources），失败则保持当前状态，不强行填数\\n\\n**搜索策略（按优先级）：**\\n1. 国内水果：`<水果名> 批发价 今日 <年>`\\n2. 泰国水果：`<fruit_en> wholesale price Thailand <month> <year>`\\n3. 进口水果：`<fruit_en> import price China <month> <year>`\\n4. 东南亚水果：`<fruit_en> price <country> market <month> <year>`\\n\\n**推荐平台（按地区）：**\\n\\n| 地区 | 平台 |\\n|------|------|\\n| 中国 | 惠农网(www.cnhnb.com), 一亩田(www.ymt.com), 广州江南市场, 北京新发地 |\\n| 泰国 | Talad Thai, 泰国农业部, Tridge |\\n| 越南 | 越南海关, 边贸市场 |\\n| 全球 | FAO, Trading Economics, Selina Wamucii |\\n\\n#### 2d. 价格提取与归化\\n\\n从搜索结果提取价格后，统一处理：\\n1. **单位归化**：斤→×2=kg, 磅(lb)→×2.2046=kg\\n2. **货币转换**：外币→RMB（使用脚本汇率工具或按市场汇率，在回复中注明汇率来源）\\n3. **保留原始价**：同时显示外币原价 + 换算后 RMB/公斤\\n\\n### 3. 输出格式\\n\\n```\\n🥧 Fruit Pi · 水果派 · <日期>\\n\\n━━━ 🍎 水果池 ━━━\\n\\n<报价来源1>  ← 来源平台\\n  🥇 金枕头榴莲 · ¥89.5/kg\\n     泰国 ฿450/kg（≈¥89.5，汇率฿1=¥0.20）\\n  🥇 山竹 · ¥45.2/kg\\n     ...\\n\\n<报价来源2>  ← 其他来源\\n  🥇 阿克苏苹果 · ¥12.8/kg\\n     ...\\n\\n━━━ 🌟 当季推荐 ━━━\\n\\n🔥 荔枝（5-7月） | 樱桃（5-7月） | 杨梅（5-6月）\\n不在水果池中，可回复\\\"加入荔枝\\\"开始跟踪\\n\\n━━━ 📖 什么是水果池？━━━\\n\\n水果池是你关注的水果清单。把想跟踪价格的水果加入池中，\\n我会每天收集最新价格。\\n\\n用法：\\n  \\\"把榴莲加入水果池\\\" → 开始跟踪\\n  \\\"看看水果池\\\" → 查看当前池中水果\\n  \\\"刷新水果池\\\" → 手动更新一次价格\\n\\n💬 回复\\\"水果派\\\"查看最新价格\\n```\\n\\n### 4. 消息格式要求\\n\\n- 使用 `━━━` 分隔段落\\n- 报价来源用小标题 `← 来源平台`\\n- 每个水果一行：`🥇 名称 · RMB价格/kg` + 外币原价\\n- 价格来源标注清晰\\n- 末尾附水果池用法提示\\n\\n### 5. 用户交互\\n\\n| 用户说 | 动作 |\\n|--------|------|\\n| 「水果派/水果价格/果价」 | 完整收集：拉价格+搜索补采+展示 |\\n| 「水果池/看看水果池」 | **只列出水果清单，不收集价格** |\\n| 「加入<水果名>」 | `--add \\\"<fruit>\\\"` |\\n| 「移除<水果名>」 | `--remove \\\"<fruit>\\\"` |\\n| 「看看水果池」 | `--list` |\\n| 「刷新水果池」 | 执行完整收集流程 |\\n| 「刷新<水果名>」 | `--collect \\\"<fruit>\\\"` |\\n| 「<水果名>什么价」 | 尝试收集该水果价格 |\\n| 「推荐水果」 | 当季推荐 |\\n\\n### 6. 工作流程（用户触发时）\\n\\n**第一步：检查水果池**\\n```bash\\npython3 skills/fruit-pi/fruit-pi.py --status\\n```\\n- 无 `fruit-pool.json` → 自动创建\\n- 池为空 → 提示添加水果\\n\\n**第二步：价格采集**\\n```bash\\npython3 skills/fruit-pi/fruit-pi.py\\n```\\n收集结果分三类：\\n- ✅ 有价格 → 直接使用\\n- ❌ 无价格但有 search_hints → web_search 补采\\n- ❌ 无价格无 hint → 按「搜索策略」手动搜索\\n\\n**第三步：搜索补采（针对获取不到或过期的数据）**\\n对脚本获取失败、或获取到的价格已超48小时的水果，执行 web_search：\\n1. 用 search_hints 或搜索策略生成查询\\n2. 从搜索结果提取价格\\n3. 单位归化 + 货币换算\\n4. 成功 → 更新水果池的 last_price / sources\\n5. 失败 → 保持当前状态，不强行填数\\n\\n**第四步：格式化输出**\\n按「输出格式」组织所有水果价格。\\n\\n### 7. 异常处理\\n\\n- URL失效爬不下 → 搜索新来源，提示用户添加\\n- 汇率API超时 → 使用脚本内建默认汇率，标注为估算\\n- 所有来源都无法获取 → 显示「暂无数据」，给出搜索建议\\n\\n### 8. 输出约束\\n\\n- **严禁输出思考过程、中间步骤、调试信息**\\n- 不要输出脚本运行的JSON原始数据\\n- 只推送最终整理后的内容\\n- 价格统一用 ¥/kg 格式\\n- 外币始终保留原价标注\\n\"\n    },\n    {\n      \"path\": \"fruit-pi.py\",\n      \"content\": \"#!/usr/bin/env python3\\n\\\"\\\"\\\"\\nFruit Pi - Global Fruit Price Collector v1.0.0\\n\\nManages fruit price tracking:\\n  - Maintains a fruit pool with configured price sources\\n  - Collects prices from configured websites\\n  - Converts prices to RMB/kg with foreign currency preserved\\n  - Auto-discovers new sources when existing ones fail\\n  - Recommends seasonal fruits outside the pool\\n\\nUsage:\\n    python3 fruit-pi.py                              # Collect all prices (main mode)\\n    python3 fruit-pi.py --collect <fruit_name>       # Collect price for one fruit\\n    python3 fruit-pi.py --list                       # List fruit pool\\n    python3 fruit-pi.py --add <name> [options]       # Add fruit to pool\\n    python3 fruit-pi.py --remove <name>              # Remove fruit from pool\\n    python3 fruit-pi.py --recommend                  # Show seasonal recommendations\\n    python3 fruit-pi.py --status                     # Check pool health\\n    python3 fruit-pi.py --refresh-sources <name>     # Find new sources for a fruit\\n\\\"\\\"\\\"\\n\\nimport json\\nimport os\\nimport re\\nimport sys\\nimport subprocess\\nimport urllib.request\\nimport urllib.error\\nfrom datetime import datetime, timezone, timedelta\\nfrom pathlib import Path\\n\\n# ─── Paths ────────────────────────────────────────────────────────────\\ndef _ws_fallback():\\n    if os.environ.get('OPENCLAW_GATEWAY_PORT') or os.environ.get('OPENCLAW_SERVICE_KIND'):\\n        return os.path.expanduser('~/.openclaw/workspace')\\n    if os.path.isdir(os.path.expanduser('~/.dsh')):\\n        return os.path.expanduser('~/.dsh/workspace')\\n    return os.path.expanduser('~/.openclaw/workspace')\\nWORKSPACE = os.environ.get('DSH_WORKSPACE') or os.environ.get('OPENCLAW_WORKSPACE') or _ws_fallback()\\nFRUIT_POOL_PATH = os.path.join(WORKSPACE, \\\"memory\\\", \\\"fruit-pool.json\\\")\\nSCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))\\n\\n# Exchange rate cache (1h TTL)\\nEXCHANGE_RATE_CACHE_PATH = os.path.join(SCRIPT_DIR, \\\".rate_cache.json\\\")\\nEXCHANGE_RATE_API = \\\"https://api.frankfurter.app/latest?from=USD\\\"\\nEXCHANGE_RATE_CACHE_TTL = 3600  # 1 hour\\n\\n# ─── Currency Config ──────────────────────────────────────────────────\\nCURRENCY_SYMBOLS = {\\n    \\\"CNY\\\": \\\"¥\\\", \\\"USD\\\": \\\"$\\\", \\\"EUR\\\": \\\"€\\\", \\\"GBP\\\": \\\"£\\\",\\n    \\\"THB\\\": \\\"฿\\\", \\\"JPY\\\": \\\"¥\\\", \\\"KRW\\\": \\\"₩\\\", \\\"HKD\\\": \\\"HK$\\\",\\n    \\\"TWD\\\": \\\"NT$\\\", \\\"SGD\\\": \\\"S$\\\", \\\"MYR\\\": \\\"RM\\\", \\\"VND\\\": \\\"₫\\\",\\n    \\\"INR\\\": \\\"₹\\\", \\\"IDR\\\": \\\"Rp\\\", \\\"PHP\\\": \\\"₱\\\", \\\"AUD\\\": \\\"A$\\\",\\n    \\\"CAD\\\": \\\"C$\\\", \\\"NZD\\\": \\\"NZ$\\\", \\\"BRL\\\": \\\"R$\\\", \\\"CHF\\\": \\\"Fr\\\",\\n}\\n\\nDEFAULT_EXCHANGE_RATES = {\\n    \\\"CNY\\\": 1.0, \\\"USD\\\": 7.24, \\\"EUR\\\": 7.85, \\\"GBP\\\": 9.12,\\n    \\\"THB\\\": 0.20, \\\"JPY\\\": 0.048, \\\"KRW\\\": 0.0053, \\\"HKD\\\": 0.93,\\n    \\\"TWD\\\": 0.23, \\\"SGD\\\": 5.38, \\\"MYR\\\": 1.55, \\\"VND\\\": 0.00029,\\n    \\\"INR\\\": 0.087, \\\"IDR\\\": 0.00045, \\\"PHP\\\": 0.13, \\\"AUD\\\": 4.74,\\n    \\\"CAD\\\": 5.32, \\\"NZD\\\": 4.40, \\\"BRL\\\": 1.32, \\\"CHF\\\": 8.04,\\n}\\n\\n# ─── Helpers ──────────────────────────────────────────────────────────\\n\\ndef log(msg):\\n    print(f\\\"[FruitPi] {msg}\\\", file=sys.stderr)\\n\\n\\ndef utcnow():\\n    return datetime.now(timezone.utc)\\n\\n\\ndef load_fruit_pool():\\n    \\\"\\\"\\\"Load fruit pool, create default if not exists.\\\"\\\"\\\"\\n    os.makedirs(os.path.dirname(FRUIT_POOL_PATH), exist_ok=True)\\n    if not os.path.exists(FRUIT_POOL_PATH):\\n        pool = {\\n            \\\"fruits\\\": {},\\n            \\\"seasonal_fruits\\\": [\\n                {\\\"name\\\": \\\"荔枝\\\", \\\"season\\\": \\\"5-7月\\\", \\\"en_name\\\": \\\"Lychee\\\"},\\n                {\\\"name\\\": \\\"樱桃\\\", \\\"season\\\": \\\"5-7月\\\", \\\"en_name\\\": \\\"Cherry\\\"},\\n                {\\\"name\\\": \\\"杨梅\\\", \\\"season\\\": \\\"5-6月\\\", \\\"en_name\\\": \\\"Waxberry\\\"},\\n                {\\\"name\\\": \\\"榴莲\\\", \\\"season\\\": \\\"5-8月\\\", \\\"en_name\\\": \\\"Durian\\\"},\\n                {\\\"name\\\": \\\"芒果\\\", \\\"season\\\": \\\"4-7月\\\", \\\"en_name\\\": \\\"Mango\\\"},\\n                {\\\"name\\\": \\\"山竹\\\", \\\"season\\\": \\\"5-9月\\\", \\\"en_name\\\": \\\"Mangosteen\\\"},\\n            ],\\n            \\\"metadata\\\": {\\n                \\\"version\\\": 1,\\n                \\\"created\\\": utcnow().isoformat(),\\n                \\\"last_collected\\\": None,\\n            }\\n        }\\n        save_fruit_pool(pool)\\n        log(f\\\"Created default fruit pool at {FRUIT_POOL_PATH}\\\")\\n    else:\\n        with open(FRUIT_POOL_PATH, \\\"r\\\", encoding=\\\"utf-8\\\") as f:\\n            pool = json.load(f)\\n    return pool\\n\\n\\ndef save_fruit_pool(pool):\\n    os.makedirs(os.path.dirname(FRUIT_POOL_PATH), exist_ok=True)\\n    with open(FRUIT_POOL_PATH, \\\"w\\\", encoding=\\\"utf-8\\\") as f:\\n        json.dump(pool, f, ensure_ascii=False, indent=2)\\n\\n\\ndef get_default_pool_path():\\n    return FRUIT_POOL_PATH\\n\\n\\ndef get_exchange_rate(from_currency, to_currency=\\\"CNY\\\"):\\n    \\\"\\\"\\\"Get exchange rate, uses cache for 1h.\\\"\\\"\\\"\\n    if from_currency == to_currency:\\n        return 1.0\\n    rate = get_cached_rate(from_currency, to_currency)\\n    if rate:\\n        return rate\\n    # Try API\\n    try:\\n        url = f\\\"https://api.frankfurter.app/latest?from={from_currency}&to={to_currency}\\\"\\n        req = urllib.request.Request(url, headers={\\\"User-Agent\\\": \\\"FruitPi/1.0\\\"})\\n        with urllib.request.urlopen(req, timeout=5) as resp:\\n            data = json.loads(resp.read().decode())\\n            rate = data[\\\"rates\\\"][to_currency]\\n            cache_rate(from_currency, to_currency, rate)\\n            return rate\\n    except Exception as e:\\n        log(f\\\"Exchange rate API failed for {from_currency}→{to_currency}: {e}\\\")\\n        # Fallback to default\\n        rate = get_fallback_rate(from_currency, to_currency)\\n        if rate:\\n            return rate\\n        log(f\\\"No fallback rate for {from_currency}→{to_currency}, assuming 1.0\\\")\\n        return 1.0\\n\\n\\ndef get_fallback_rate(from_curr, to_curr):\\n    \\\"\\\"\\\"Use DEFAULT_EXCHANGE_RATES for fallback.\\\"\\\"\\\"\\n    if from_curr in DEFAULT_EXCHANGE_RATES and to_curr in DEFAULT_EXCHANGE_RATES:\\n        # from_curr to CNY, then CNY to to_curr... actually we just want from_curr to to_curr\\n        # Rate: 1 from_curr = ? to_curr\\n        # 1 from_curr = X CNY, 1 to_curr = Y CNY\\n        # So: 1 from_curr = X/Y to_curr\\n        rate_to_cny_from = DEFAULT_EXCHANGE_RATES.get(from_curr, 1.0)\\n        rate_to_cny_to = DEFAULT_EXCHANGE_RATES.get(to_curr, 1.0)\\n        if rate_to_cny_to > 0:\\n            return round(rate_to_cny_from / rate_to_cny_to, 6)\\n    return None\\n\\n\\ndef cache_rate(from_curr, to_curr, rate):\\n    \\\"\\\"\\\"Cache exchange rate with timestamp.\\\"\\\"\\\"\\n    cache = {}\\n    if os.path.exists(EXCHANGE_RATE_CACHE_PATH):\\n        try:\\n            with open(EXCHANGE_RATE_CACHE_PATH) as f:\\n                cache = json.load(f)\\n        except:\\n            pass\\n    key = f\\\"{from_curr}→{to_curr}\\\"\\n    cache[key] = {\\\"rate\\\": rate, \\\"ts\\\": utcnow().isoformat()}\\n    with open(EXCHANGE_RATE_CACHE_PATH, \\\"w\\\") as f:\\n        json.dump(cache, f, ensure_ascii=False, indent=2)\\n\\n\\ndef get_cached_rate(from_curr, to_curr):\\n    \\\"\\\"\\\"Get cached rate if not expired.\\\"\\\"\\\"\\n    if not os.path.exists(EXCHANGE_RATE_CACHE_PATH):\\n        return None\\n    try:\\n        with open(EXCHANGE_RATE_CACHE_PATH) as f:\\n            cache = json.load(f)\\n        key = f\\\"{from_curr}→{to_curr}\\\"\\n        entry = cache.get(key)\\n        if entry:\\n            ts = datetime.fromisoformat(entry[\\\"ts\\\"])\\n            if (utcnow() - ts).total_seconds() < EXCHANGE_RATE_CACHE_TTL:\\n                return entry[\\\"rate\\\"]\\n    except:\\n        pass\\n    return None\\n\\n\\ndef convert_price(price, from_currency, to_currency=\\\"CNY\\\"):\\n    \\\"\\\"\\\"Convert price to target currency.\\\"\\\"\\\"\\n    rate = get_exchange_rate(from_currency, to_currency)\\n    return round(price * rate, 2), rate\\n\\n\\ndef fetch_url(url, timeout=10):\\n    \\\"\\\"\\\"Fetch URL content with basic headers.\\\"\\\"\\\"\\n    try:\\n        req = urllib.request.Request(\\n            url,\\n            headers={\\n                \\\"User-Agent\\\": \\\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 \\\"\\n                              \\\"(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36\\\",\\n                \\\"Accept\\\": \\\"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\\\",\\n                \\\"Accept-Language\\\": \\\"zh-CN,zh;q=0.9,en;q=0.8\\\"\\n            }\\n        )\\n        with urllib.request.urlopen(req, timeout=timeout) as resp:\\n            html = resp.read().decode(\\\"utf-8\\\", errors=\\\"replace\\\")\\n            return html\\n    except Exception as e:\\n        log(f\\\"fetch_url failed for {url}: {e}\\\")\\n        return None\\n\\n\\ndef extract_price_from_text(text, fruit_name=\\\"\\\"):\\n    \\\"\\\"\\\"\\n    Try to extract price info from text.\\n    Returns list of (price, unit, currency) tuples.\\n    \\\"\\\"\\\"\\n    results = []\\n\\n    # Common patterns: 价格: 12.5元/kg, ￥15/斤, $5.99/kg, ฿120/kg\\n    patterns = [\\n        # RMB patterns - 元/公斤, 元/kg etc (already per kg)\\n        (r\\\"(\\\\d+\\\\.?\\\\d*)\\\\s*元\\\\s*[/每]?\\\\s*(公斤|kg|千克)\\\", \\\"CNY\\\", \\\"kg\\\"),\\n        (r\\\"[¥￥]\\\\s*(\\\\d+\\\\.?\\\\d*)\\\\s*[/每]?\\\\s*(公斤|kg|千克)\\\", \\\"CNY\\\", \\\"kg\\\"),\\n        (r\\\"均价\\\\s*(\\\\d+\\\\.?\\\\d*)\\\\s*元\\\", \\\"CNY\\\", \\\"kg\\\"),\\n        # RMB patterns - 元/斤 (need ×2 to kg)\\n        (r\\\"(\\\\d+\\\\.?\\\\d*)\\\\s*元\\\\s*[/每]?\\\\s*斤\\\", \\\"CNY\\\", \\\"jin\\\"),\\n        (r\\\"[¥￥]\\\\s*(\\\\d+\\\\.?\\\\d*)\\\\s*[/每]?\\\\s*斤\\\", \\\"CNY\\\", \\\"jin\\\"),\\n        # USD patterns - only with explicit $ + unit\\n        (r\\\"\\\\$\\\\s*(\\\\d+\\\\.?\\\\d*)\\\\s*[/每]?\\\\s*(公斤|kg|千克|kilogram)\\\", \\\"USD\\\", \\\"kg\\\"),\\n        (r\\\"\\\\$\\\\s*(\\\\d+\\\\.?\\\\d*)\\\\s*[/每]?\\\\s*(lb|pound|磅)\\\", \\\"USD\\\", \\\"lb\\\"),\\n        # THB patterns - only with explicit ฿ + unit\\n        (r\\\"[฿₮]\\\\s*(\\\\d+\\\\.?\\\\d*)\\\\s*[/每]?\\\\s*(公斤|kg|千克)\\\", \\\"THB\\\", \\\"kg\\\"),\\n        (r\\\"(\\\\d+\\\\.?\\\\d*)\\\\s*[฿₮]\\\\s*[/每]?\\\\s*(公斤|kg|千克)\\\", \\\"THB\\\", \\\"kg\\\"),\\n        # Generic CNY price declarations (must be preceded by 价格/售价/批发价/行情/报价)\\n        (r\\\"(?:价格|售价|批发价|行情|报价)[：:]\\\\s*(\\\\d+\\\\.?\\\\d*)\\\\s*[¥￥元]\\\", \\\"CNY\\\", \\\"unit\\\"),\\n    ]\\n\\n    for pattern, currency, unit in patterns:\\n        matches = re.findall(pattern, text, re.IGNORECASE)\\n        for m in matches:\\n            try:\\n                price_val = float(m[0]) if isinstance(m, tuple) else float(m)\\n                if price_val > 0.5 and price_val < 2000:  # Reasonable fruit price range\\n                    results.append((price_val, unit, currency))\\n            except ValueError:\\n                continue\\n\\n    return results\\n\\n\\ndef normalise_to_kg(price, unit, currency, from_unit=\\\"unit\\\"):\\n    \\\"\\\"\\\"\\n    Normalise price to per-kg.\\n    unit: kg, jin, lb, or 'unit' (unknown, keep as-is)\\n    \\\"\\\"\\\"\\n    if unit == \\\"kg\\\" or unit == \\\"千克\\\" or unit == \\\"公斤\\\":\\n        return price, unit, currency, 1.0\\n    elif unit == \\\"jin\\\" or unit == \\\"斤\\\":\\n        # 1 斤 = 0.5 kg\\n        return price / 0.5, \\\"kg\\\", currency, 0.5\\n    elif unit == \\\"lb\\\" or unit == \\\"pound\\\" or unit == \\\"磅\\\":\\n        # 1 lb = 0.4536 kg\\n        return price / 0.4536, \\\"kg\\\", currency, 0.4536\\n    elif unit == \\\"unit\\\":\\n        # Unknown unit, keep as-is\\n        return price, unit, currency, 1.0\\n    else:\\n        return price, \\\"kg\\\", currency, 1.0\\n\\n\\ndef currency_symbol(code):\\n    return CURRENCY_SYMBOLS.get(code, code)\\n\\n\\n# ─── Main Functions ──────────────────────────────────────────────────\\n\\ndef collect_price(fruit_name, fruit_data):\\n    \\\"\\\"\\\"\\n    Collect price for a specific fruit from its configured sources.\\n    Returns dict with price info or error message.\\n    \\\"\\\"\\\"\\n    sources = fruit_data.get(\\\"sources\\\", [])\\n    results = {\\n        \\\"name\\\": fruit_name,\\n        \\\"en_name\\\": fruit_data.get(\\\"en_name\\\", \\\"\\\"),\\n        \\\"prices\\\": [],\\n        \\\"errors\\\": [],\\n        \\\"sources_used\\\": [],\\n        \\\"search_hints\\\": [],\\n        \\\"status\\\": \\\"ok\\\",\\n    }\\n\\n    for src in sources:\\n        url = src.get(\\\"url\\\", \\\"\\\")\\n        source_name = src.get(\\\"name\\\", \\\"\\\")\\n        currency = src.get(\\\"currency\\\", \\\"CNY\\\")\\n\\n        if not url:\\n            results[\\\"errors\\\"].append(f\\\"{source_name}: 未配置URL\\\")\\n            continue\\n\\n        html = fetch_url(url)\\n        if not html:\\n            results[\\\"errors\\\"].append(f\\\"{source_name}: 无法访问\\\")\\n            results[\\\"search_hints\\\"].append(f\\\"{fruit_name} {currency.lower()} price 2026\\\")\\n            continue\\n\\n        # Try to extract price\\n        extracted = extract_price_from_text(html, fruit_name)\\n        if extracted:\\n            for price_val, unit, found_currency in extracted:\\n                # Normalize unit to kg\\n                price_per_kg, norm_unit, norm_currency, _ = normalise_to_kg(\\n                    price_val, unit, found_currency\\n                )\\n                # Convert to RMB\\n                price_cny, rate = convert_price(price_per_kg, norm_currency, \\\"CNY\\\")\\n\\n                results[\\\"prices\\\"].append({\\n                    \\\"source\\\": source_name,\\n                    \\\"original_price\\\": price_val,\\n                    \\\"original_currency\\\": norm_currency,\\n                    \\\"original_unit\\\": unit,\\n                    \\\"price_per_kg\\\": round(price_per_kg, 2),\\n                    \\\"currency_per_kg\\\": norm_currency,\\n                    \\\"price_rmb\\\": round(price_cny, 2),\\n                    \\\"exchange_rate\\\": round(rate, 4),\\n                    \\\"unit\\\": \\\"kg\\\",\\n                    \\\"fetched_at\\\": utcnow().isoformat(),\\n                })\\n                results[\\\"sources_used\\\"].append(source_name)\\n        else:\\n            # Try alternative source\\n            results[\\\"errors\\\"].append(f\\\"{source_name}: 无法从页面提取价格\\\")\\n            results[\\\"search_hints\\\"].append(f\\\"{fruit_name} {currency.lower()} wholesale price 2026 {source_name}\\\")\\n\\n    # If no prices found, provide search hint for agent\\n    if not results[\\\"prices\\\"]:\\n        results[\\\"status\\\"] = \\\"no_price\\\"\\n        if not results[\\\"search_hints\\\"]:\\n            # Season-based search\\n            month = utcnow().month\\n            results[\\\"search_hints\\\"].append(\\n                f\\\"{fruit_name} fruit wholesale price {month} 2026\\\"\\n            )\\n\\n    return results\\n\\n\\ndef collect_all_prices(pool):\\n    \\\"\\\"\\\"Collect prices for all fruits in the pool.\\\"\\\"\\\"\\n    fruits = pool.get(\\\"fruits\\\", {})\\n    all_results = {}\\n    all_status = \\\"ok\\\"\\n\\n    for name, data in fruits.items():\\n        result = collect_price(name, data)\\n        all_results[name] = result\\n        if result[\\\"status\\\"] != \\\"ok\\\":\\n            all_status = \\\"partial\\\"\\n\\n    seasonal = pool.get(\\\"seasonal_fruits\\\", [])\\n    # Get current season recommendations\\n    now = utcnow()\\n    current_month = now.month\\n    seasonal_out = []\\n    for sf in seasonal:\\n        if sf[\\\"name\\\"] not in fruits:  # Only if not already tracked\\n            seasonal_out.append(sf)\\n\\n    return {\\n        \\\"collected_fruits\\\": all_results,\\n        \\\"seasonal_fruits\\\": seasonal_out,\\n        \\\"pool_fruit_count\\\": len(fruits),\\n        \\\"collected_at\\\": utcnow().isoformat(),\\n        \\\"pool_path\\\": FRUIT_POOL_PATH,\\n        \\\"status\\\": all_status,\\n    }\\n\\n\\ndef list_fruits(pool):\\n    \\\"\\\"\\\"List all fruits in the pool with their sources.\\\"\\\"\\\"\\n    fruits = pool.get(\\\"fruits\\\", {})\\n    if not fruits:\\n        return {\\\"message\\\": \\\"水果池为空，使用 --add 添加水果\\\", \\\"fruits\\\": {}}\\n    \\n    result = {}\\n    for name, data in fruits.items():\\n        sources = []\\n        for s in data.get(\\\"sources\\\", []):\\n            sources.append({\\n                \\\"name\\\": s.get(\\\"name\\\", \\\"\\\"),\\n                \\\"url\\\": s.get(\\\"url\\\", \\\"\\\"),\\n                \\\"currency\\\": s.get(\\\"currency\\\", \\\"CNY\\\"),\\n            })\\n        result[name] = {\\n            \\\"en_name\\\": data.get(\\\"en_name\\\", \\\"\\\"),\\n            \\\"sources\\\": sources,\\n            \\\"last_price\\\": data.get(\\\"last_price\\\"),\\n            \\\"last_updated\\\": data.get(\\\"last_updated\\\"),\\n        }\\n    return result\\n\\n\\ndef add_fruit(pool, name, en_name=\\\"\\\", sources=None):\\n    \\\"\\\"\\\"Add a fruit to the pool.\\\"\\\"\\\"\\n    name = name.strip()\\n    if not name:\\n        return {\\\"error\\\": \\\"请输入水果名称\\\"}\\n\\n    fruits = pool.setdefault(\\\"fruits\\\", {})\\n    if name in fruits:\\n        return {\\\"error\\\": f\\\"{name} 已在水果池中\\\", \\\"action\\\": \\\"duplicate\\\"}\\n\\n    fruits[name] = {\\n        \\\"en_name\\\": en_name or \\\"\\\",\\n        \\\"sources\\\": sources or [],\\n        \\\"last_price\\\": None,\\n        \\\"last_updated\\\": None,\\n        \\\"added_at\\\": utcnow().isoformat(),\\n    }\\n    save_fruit_pool(pool)\\n    return {\\\"message\\\": f\\\"✅ {name} 已加入水果池\\\", \\\"action\\\": \\\"added\\\"}\\n\\n\\ndef remove_fruit(pool, name):\\n    \\\"\\\"\\\"Remove a fruit from the pool.\\\"\\\"\\\"\\n    fruits = pool.get(\\\"fruits\\\", {})\\n    if name not in fruits:\\n        return {\\\"error\\\": f\\\"{name} 不在水果池中\\\"}\\n    del fruits[name]\\n    save_fruit_pool(pool)\\n    return {\\\"message\\\": f\\\"✅ {name} 已从水果池移除\\\", \\\"action\\\": \\\"removed\\\"}\\n\\n\\ndef add_source(pool, fruit_name, source_name, url, currency=\\\"CNY\\\"):\\n    \\\"\\\"\\\"Add a price source to an existing fruit.\\\"\\\"\\\"\\n    fruits = pool.get(\\\"fruits\\\", {})\\n    if fruit_name not in fruits:\\n        return {\\\"error\\\": f\\\"{fruit_name} 不在水果池中，请先 --add\\\"}\\n    \\n    sources = fruits[fruit_name].setdefault(\\\"sources\\\", [])\\n    for s in sources:\\n        if s.get(\\\"name\\\") == source_name:\\n            s[\\\"url\\\"] = url\\n            s[\\\"currency\\\"] = currency\\n            save_fruit_pool(pool)\\n            return {\\\"message\\\": f\\\"✅ {fruit_name} 的报价来源已更新: {source_name}\\\"}\\n    \\n    sources.append({\\n        \\\"name\\\": source_name,\\n        \\\"url\\\": url,\\n        \\\"currency\\\": currency,\\n    })\\n    save_fruit_pool(pool)\\n    return {\\\"message\\\": f\\\"✅ {fruit_name} 已添加报价来源: {source_name}\\\"}\\n\\n\\ndef get_status(pool):\\n    \\\"\\\"\\\"Check pool health.\\\"\\\"\\\"\\n    fruits = pool.get(\\\"fruits\\\", {})\\n    total = len(fruits)\\n    with_price = sum(1 for f in fruits.values() if f.get(\\\"last_price\\\"))\\n    without_sources = sum(1 for f in fruits.values() if not f.get(\\\"sources\\\"))\\n    \\n    return {\\n        \\\"total_fruits\\\": total,\\n        \\\"with_price_data\\\": with_price,\\n        \\\"without_price_data\\\": total - with_price,\\n        \\\"without_sources\\\": without_sources,\\n        \\\"seasonal_recommendations\\\": len(pool.get(\\\"seasonal_fruits\\\", [])),\\n        \\\"pool_path\\\": FRUIT_POOL_PATH,\\n    }\\n\\n\\ndef get_seasonal_recommendations(pool, max_items=5):\\n    \\\"\\\"\\\"Get seasonal fruit recommendations (not in pool).\\\"\\\"\\\"\\n    tracked = set(pool.get(\\\"fruits\\\", {}).keys())\\n    # Simple season detection by month\\n    now = utcnow()\\n    month = now.month\\n    season_map = {\\n        (5, 6, 7): [\\\"荔枝\\\", \\\"樱桃\\\", \\\"杨梅\\\", \\\"榴莲\\\", \\\"芒果\\\"],\\n        (6, 7, 8): [\\\"榴莲\\\", \\\"山竹\\\", \\\"荔枝\\\", \\\"水蜜桃\\\", \\\"芒果\\\"],\\n        (7, 8, 9): [\\\"葡萄\\\", \\\"水蜜桃\\\", \\\"火龙果\\\", \\\"石榴\\\"],\\n        (9, 10, 11): [\\\"猕猴桃\\\", \\\"石榴\\\", \\\"柿子\\\", \\\"柚子\\\"],\\n        (12, 1, 2): [\\\"草莓\\\", \\\"车厘子\\\", \\\"砂糖橘\\\", \\\"脐橙\\\"],\\n        (3, 4, 5): [\\\"菠萝\\\", \\\"草莓\\\", \\\"芒果\\\", \\\"枇杷\\\"],\\n    }\\n    \\n    all_seasonal = pool.get(\\\"seasonal_fruits\\\", [])\\n    current_season = []\\n    for sf in all_seasonal:\\n        if sf[\\\"name\\\"] not in tracked:\\n            current_season.append(sf)\\n    \\n    # If no season data in pool, use month-based suggestions\\n    if not current_season:\\n        for months, names in season_map.items():\\n            if month in months:\\n                for n in names:\\n                    if n not in tracked and n not in [s[\\\"name\\\"] for s in current_season]:\\n                        current_season.append({\\\"name\\\": n, \\\"en_name\\\": \\\"\\\"})\\n    return current_season[:max_items]\\n\\n\\n# ─── CLI ──────────────────────────────────────────────────────────────\\n\\ndef main():\\n    pool = load_fruit_pool()\\n    \\n    if len(sys.argv) == 1:\\n        # Default: collect all prices\\n        result = collect_all_prices(pool)\\n        # Output JSON for agent to process\\n        print(json.dumps(result, ensure_ascii=False, indent=2))\\n        return\\n\\n    cmd = sys.argv[1]\\n\\n    if cmd == \\\"--list\\\":\\n        result = list_fruits(pool)\\n        print(json.dumps(result, ensure_ascii=False, indent=2))\\n\\n    elif cmd == \\\"--add\\\":\\n        if len(sys.argv) < 3:\\n            print(json.dumps({\\\"error\\\": \\\"用法: --add <水果名> [--en <英文名>]\\\"}, ensure_ascii=False))\\n            return\\n        name = sys.argv[2]\\n        en_name = \\\"\\\"\\n        if \\\"--en\\\" in sys.argv:\\n            idx = sys.argv.index(\\\"--en\\\")\\n            if idx + 1 < len(sys.argv):\\n                en_name = sys.argv[idx + 1]\\n        result = add_fruit(pool, name, en_name)\\n        print(json.dumps(result, ensure_ascii=False, indent=2))\\n\\n    elif cmd == \\\"--add-source\\\":\\n        # --add-source <fruit> <name> <url> [currency]\\n        if len(sys.argv) < 5:\\n            print(json.dumps({\\\"error\\\": \\\"用法: --add-source <水果名> <来源名> <URL> [currency]\\\"}, ensure_ascii=False))\\n            return\\n        fruit_name = sys.argv[2]\\n        source_name = sys.argv[3]\\n        url = sys.argv[4]\\n        currency = sys.argv[5] if len(sys.argv) > 5 else \\\"CNY\\\"\\n        result = add_source(pool, fruit_name, source_name, url, currency)\\n        print(json.dumps(result, ensure_ascii=False, indent=2))\\n\\n    elif cmd == \\\"--remove\\\":\\n        if len(sys.argv) < 3:\\n            print(json.dumps({\\\"error\\\": \\\"用法: --remove <水果名>\\\"}, ensure_ascii=False))\\n            return\\n        result = remove_fruit(pool, sys.argv[2])\\n        print(json.dumps(result, ensure_ascii=False, indent=2))\\n\\n    elif cmd == \\\"--status\\\":\\n        result = get_status(pool)\\n        print(json.dumps(result, ensure_ascii=False, indent=2))\\n\\n    elif cmd == \\\"--recommend\\\":\\n        result = get_seasonal_recommendations(pool)\\n        print(json.dumps(result, ensure_ascii=False, indent=2))\\n\\n    elif cmd == \\\"--collect\\\":\\n        if len(sys.argv) < 3:\\n            print(json.dumps({\\\"error\\\": \\\"用法: --collect <水果名>\\\"}, ensure_ascii=False))\\n            return\\n        name = sys.argv[2]\\n        fruits = pool.get(\\\"fruits\\\", {})\\n        if name not in fruits:\\n            print(json.dumps({\\\"error\\\": f\\\"{name} 不在水果池中\\\"}, ensure_ascii=False))\\n            return\\n        result = collect_price(name, fruits[name])\\n        print(json.dumps(result, ensure_ascii=False, indent=2))\\n\\n    elif cmd == \\\"--pool-path\\\":\\n        print(FRUIT_POOL_PATH)\\n\\n    elif cmd == \\\"--refresh-sources\\\":\\n        if len(sys.argv) < 3:\\n            print(json.dumps({\\\"error\\\": \\\"用法: --refresh-sources <水果名>\\\"}, ensure_ascii=False))\\n            return\\n        name = sys.argv[2]\\n        fruits = pool.get(\\\"fruits\\\", {})\\n        if name not in fruits:\\n            print(json.dumps({\\\"error\\\": f\\\"{name} 不在水果池中\\\"}, ensure_ascii=False))\\n            return\\n        # Output search hints for agent to find new sources\\n        hints = fruits[name].get(\\\"categories\\\", \\\"\\\")\\n        month = utcnow().month\\n        print(json.dumps({\\n            \\\"fruit\\\": name,\\n            \\\"search_hints\\\": [\\n                f\\\"{name} wholesale price 2026\\\",\\n                f\\\"{name} market price per kg {month} 2026\\\",\\n                f\\\"{name} agricultural wholesale market quote\\\",\\n            ],\\n            \\\"message\\\": f\\\"请搜索以上关键词，找到{name}的价格来源后使用 --add-source 添加\\\"\\n        }, ensure_ascii=False, indent=2))\\n\\n    else:\\n        print(json.dumps({\\\"error\\\": f\\\"未知命令: {cmd}\\\"}, ensure_ascii=False, indent=2))\\n\\n\\nif __name__ == \\\"__main__\\\":\\n    main()\\n\"\n    }\n  ],\n  \"inventory\": {\n    \"schema_version\": 1,\n    \"revision\": \"631f06e0ff9dadfb8baf7b1b05eef8b6a88ff079\",\n    \"component\": \"\",\n    \"coverage\": \"git tracked files at exact commit; component scope only\",\n    \"omitted_non_regular\": [],\n    \"tools\": {\n      \"loc\": {\n        \"name\": \"sloc\",\n        \"version\": \"0.3.2\",\n        \"command\": \"node node_modules/sloc/bin/sloc --format json --details <selected-files-directory>\"\n      },\n      \"parser\": {\n        \"name\": \"typescript\",\n        \"version\": \"5.9.3\"\n      }\n    },\n    \"content_digest\": \"e04a480dc67c88ee3eeb78f553e1f64a38aa34f3ec035541ac9f33bb61969eb8\",\n    \"groups\": [\n      {\n        \"extension\": \".mjs\",\n        \"role\": \"source\",\n        \"files\": 1,\n        \"lines\": 18,\n        \"code\": 14,\n        \"comments\": 3,\n        \"blank\": 1\n      },\n      {\n        \"extension\": \".md\",\n        \"role\": \"source\",\n        \"files\": 4,\n        \"lines\": 315,\n        \"words\": 2234\n      },\n      {\n        \"extension\": \".js\",\n        \"role\": \"source\",\n        \"files\": 1,\n        \"lines\": 85,\n        \"code\": 74,\n        \"comments\": 6,\n        \"blank\": 5\n      }\n    ],\n    \"excluded\": [],\n    \"skills\": {\n      \"entry_candidates\": [\n        {\n          \"path\": \"SKILL.md\",\n          \"name\": \"fruit-pi\",\n          \"description\": \"全球水果价格收集与查询。管理水果池，自动采集榴莲/荔枝/樱桃等水果每日批发价，支持国内外报价，RMB/公斤换算。Fruit price tracker for global fruits, wholesale market data, agricultural commodity prices.\",\n          \"role\": \"source\",\n          \"status\": \"entry_candidate\"\n        }\n      ],\n      \"non_example_candidates\": 1,\n      \"status\": \"ownership_and_runtime_registration_require_review\"\n    },\n    \"capabilities\": {\n      \"agents\": [],\n      \"tools\": [],\n      \"commands\": [],\n      \"events\": [],\n      \"timers\": [],\n      \"ui\": []\n    },\n    \"capability_summary\": {\n      \"agents\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"tools\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"commands\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"events\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"timers\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"ui\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      }\n    },\n    \"parse_errors\": [],\n    \"limitations\": [\n      \"LOC uses pinned sloc total; comment and source counts can overlap. Files use visible synthetic staging names because sloc ignores dot-prefixed paths; Markdown is staged as HTML for total lines only, and cjs/mts/cts are staged as js/ts because CLI aliases are ineffective.\",\n      \"Markdown words: one Han character or one contiguous non-Han letter/number word; markup and fenced code included.\",\n      \"Generated/vendor exclusions are heuristics; manually identify copied or bundled third-party code.\",\n      \"Agent counts are preset-definition candidates, not AGENTS.md, prompt roles, spawned instances or runtime availability.\",\n      \"Zero static candidates means not detected, not confirmed absent. YAML/JSON preset composition, aliases, dynamic factories and external providers need manual review.\"\n    ]\n  }\n}\n",
+            "sha256": "f857c40adc953cb6448163581b9a74cd4be645052a4c957c0fb52bcf7b74c09e"
+        }
+    },
+    "unavailable_artifacts": []
+}

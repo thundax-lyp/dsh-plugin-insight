@@ -1,10 +1,10 @@
 {
     "schema_version": 4,
-    "snapshot_digest": "85ff7ebe37bbb4908f39fbd54b6b3cf336c0d80c362f7599a17bb024904217c1",
-    "index_sha256": "1c5e8b67b81126f06b145c27a27505630c3205dff0dc7a1a28da6544647621bc",
+    "snapshot_digest": "465cfe10bd8b98fd85e644a4007401101afc77ba2b9b096eb611429927ded88b",
+    "index_sha256": "104e270aabeb809110cdc0ab05454aaaf848a74afcfc32895871f63644ebfdef",
     "head": {
         "schema_version": 1,
-        "checked_at": "2026-12-04T01:52:17Z",
+        "checked_at": "2026-12-04T03:11:41Z",
         "catalog": {
             "schema_version": 1,
             "plugins": [],
@@ -12,7 +12,7 @@
         },
         "publication": {
             "schema_version": 1,
-            "scope": "本轮所选 40，完成 17，受阻 23；已知同版本受阻跳过 80；频繁更新窗口内跳过 128；黑名单跳过 14；当前发布 1589",
+            "scope": "本轮所选 40，完成 37，受阻 3；已知同版本受阻跳过 88；频繁更新窗口内跳过 130；黑名单跳过 24；当前发布 1608",
             "catalog": "data/catalog/PLUGINS.json",
             "catalog_page": "data/views/categories/INDEX.md",
             "metadata": {},
@@ -20,7 +20,7 @@
             "capabilities": {},
             "advice": {},
             "records": [],
-            "checked_at": "2026-12-04T01:52:17Z"
+            "checked_at": "2026-12-04T03:11:41Z"
         },
         "registry": {},
         "discovery": {
@@ -48,8 +48,8 @@
             "首次迁移只知道当前研究档案，不拥有历史完整来源成员清单；未入档对象的历史变化为 unknown。"
         ],
         "transaction": {
-            "id": "2026-12-04-02",
-            "work_digest": "79adae38935f117d25b129680b9a12c21e273a91013f96ccc10465be4a4c89bb"
+            "id": "2026-12-04-03",
+            "work_digest": "b9a15e154b66aedea9bf22cef4358fae5d4f35483f6d4a13a93a21ceaadae017"
         },
         "research_blocks": {
             "github:1335034901:root": {
@@ -1012,51 +1012,57 @@
             },
             "github:1331636953:packages-dsh-git-graph": {
                 "plugin_id": "github:1331636953:packages-dsh-git-graph",
-                "revision": "1dc8a63b89367f81e9dbc7937640585fe5bf2f31",
+                "revision": "655b60cc57fde13935ef3bcebc1a8910e0b0cc1f",
                 "reason_code": "not_dsh_plugin",
-                "reason": "固定提交已移除独立 Git 图谱子包与聚合挂载。聚合保留旧子路径供历史 profile 解析，对退役包返回空操作。官方 Git 变更与 worktree 插件是不同身份。",
+                "reason": "本轮固定提交仍无独立 Git Graph 子包。聚合仅保留退役兼容路径，并未重新挂载 Git Graph。",
                 "details": {
                     "plugin_id": "github:1331636953:packages-dsh-git-graph",
-                    "revision": "1dc8a63b89367f81e9dbc7937640585fe5bf2f31",
+                    "revision": "655b60cc57fde13935ef3bcebc1a8910e0b0cc1f",
                     "reason_code": "not_dsh_plugin",
-                    "reason": "固定提交已移除独立 Git 图谱子包与聚合挂载。聚合保留旧子路径供历史 profile 解析，对退役包返回空操作。官方 Git 变更与 worktree 插件是不同身份。",
+                    "reason": "本轮固定提交仍无独立 Git Graph 子包。聚合仅保留退役兼容路径，并未重新挂载 Git Graph。",
                     "details": {
                         "admission": {
                             "id": "github:1331636953:packages-dsh-git-graph",
                             "repository": "zhu1090093659/dsh-web",
                             "path": "packages/dsh-git-graph",
-                            "revision": "1dc8a63b89367f81e9dbc7937640585fe5bf2f31",
+                            "revision": "655b60cc57fde13935ef3bcebc1a8910e0b0cc1f",
                             "decision": "not_dsh_plugin",
-                            "reason": "固定提交已移除独立 Git 图谱子包与聚合挂载。聚合保留旧子路径供历史 profile 解析，对退役包返回空操作。官方 Git 变更与 worktree 插件是不同身份。",
+                            "reason": "本轮固定提交仍无独立 Git Graph 子包。聚合仅保留退役兼容路径，并未重新挂载 Git Graph。",
                             "evidence": [
-                                {
-                                    "path": "packages",
-                                    "observation": "对固定提交运行 git ls-tree，旧组件 packages/dsh-git-graph 路径下无受控文件；同一目录仍列出其他实际子组件。仅裁定这个旧路径。"
-                                },
                                 {
                                     "path": "packages/dsh-web-all/aggregate.yml",
                                     "line_start": 237,
                                     "line_end": 241,
-                                    "observation": "Git 图谱 只保留退役兼容子路径；聚合明确取消挂载与依赖。"
+                                    "observation": "固定聚合源码标为已移除，只为历史 profile 保留子路径。"
+                                },
+                                {
+                                    "path": "packages/dsh-web-all/aggregate.yml",
+                                    "line_start": 267,
+                                    "line_end": 272,
+                                    "observation": "退役列表明确列出 Git Graph 的旧真实包名。"
                                 },
                                 {
                                     "path": "packages/dsh-web-all/src/shell.ts",
                                     "line_start": 406,
                                     "line_end": 409,
-                                    "observation": "退役真实包名命中 RETIRED_PLUGINS 后立即返回，兼容壳不会装载原组件。"
+                                    "observation": "退役组件命中列表后空挂载并返回。"
                                 },
                                 {
                                     "path": ".agents/notes/implemented/simplification/2026-11-03-git-graph-package-retired.zh.md",
                                     "line_start": 15,
                                     "line_end": 27,
-                                    "observation": "作者记录整包删除，并将 Git 变更视图和 worktree 会话隔离分别指向官方 workspace-changes 与实验性 client-ui-forge。旧 npm 发布仍在的说法是作者说明，当前判断仅覆盖固定源码。"
+                                    "observation": "固定仓说明删除旧包，工作区变更与 worktree 的其他入口是不同身份。"
+                                },
+                                {
+                                    "path": "packages",
+                                    "observation": "固定 Git 树的 packages/dsh-git-graph 下无受控文件；重新核对生效补丁和退役表均无恢复该路径的证据。"
                                 }
                             ]
                         }
                     }
                 },
-                "blocked_at": "2026-12-04T02:07:06.188Z",
-                "run_id": "2026-12-04-02"
+                "blocked_at": "2026-12-04T03:22:13.130Z",
+                "run_id": "2026-12-04-03"
             },
             "github:1330041615:root": {
                 "plugin_id": "github:1330041615:root",
@@ -4119,101 +4125,57 @@
             },
             "github:1219876705:root": {
                 "plugin_id": "github:1219876705:root",
-                "revision": "ac864f4043d680ee933f056fa8ccc234578380bb",
+                "revision": "5d40d9a6f65d42ae70db9bef0ab130574cd86de3",
                 "reason_code": "not_dsh_plugin",
-                "reason": "固定 root 是 CLI/库包，真实 DSH 插件在 plugin/ 子目录以 dsh-aiignore 独立发布；须纠正组件定位，不能把子包挂载/拦截能力归入 root。",
+                "reason": "当前根身份仍为独立扫描 CLI 和库。真实 DSH 插件 dsh-aiignore 位于 plugin 子目录，应按独立身份定位。",
                 "details": {
+                    "plugin_id": "github:1219876705:root",
+                    "revision": "5d40d9a6f65d42ae70db9bef0ab130574cd86de3",
                     "reason_code": "not_dsh_plugin",
-                    "reason": "固定 root 是 CLI/库包，真实 DSH 插件在 plugin/ 子目录以 dsh-aiignore 独立发布；须纠正组件定位，不能把子包挂载/拦截能力归入 root。",
+                    "reason": "当前根身份仍为独立扫描 CLI 和库。真实 DSH 插件 dsh-aiignore 位于 plugin 子目录，应按独立身份定位。",
                     "details": {
                         "admission": {
                             "id": "github:1219876705:root",
                             "repository": "WJDdidi-1/ai-context-doctor",
                             "path": "",
-                            "revision": "ac864f4043d680ee933f056fa8ccc234578380bb",
+                            "revision": "5d40d9a6f65d42ae70db9bef0ab130574cd86de3",
                             "decision": "not_dsh_plugin",
-                            "reason": "固定 root 是 CLI/库包，真实 DSH 插件在 plugin/ 子目录以 dsh-aiignore 独立发布；须纠正组件定位，不能把子包挂载/拦截能力归入 root。",
+                            "reason": "当前根身份仍为独立扫描 CLI 和库。真实 DSH 插件 dsh-aiignore 位于 plugin 子目录，应按独立身份定位。",
                             "evidence": [
                                 {
                                     "path": "package.json",
                                     "line_start": 1,
-                                    "line_end": 8,
-                                    "observation": "核对组件导出、发布范围与 DSH 清单。",
-                                    "content": "{\n  \"name\": \"ai-context-doctor\",\n  \"version\": \"0.7.12\",\n  \"description\": \"Find the files your AI coding agent should not read before sending it your repo.\",\n  \"license\": \"Apache-2.0\",\n  \"bin\": {\n    \"ai-context-doctor\": \"bin/ai-context-doctor.js\"\n  },"
-                                },
-                                {
-                                    "path": "package.json",
-                                    "line_start": 20,
-                                    "line_end": 28,
-                                    "observation": "核对组件导出、发布范围与 DSH 清单。",
-                                    "content": "  \"files\": [\n    \"bin/\",\n    \"lib/\",\n    \"examples/\",\n    \"README.md\",\n    \"LICENSE\",\n    \"CHANGELOG.md\",\n    \"NOTICE\"\n  ],"
-                                },
-                                {
-                                    "path": "package.json",
-                                    "line_start": 51,
-                                    "line_end": 59,
-                                    "observation": "核对组件导出、发布范围与 DSH 清单。",
-                                    "content": "  \"main\": \"lib/index.js\",\n  \"types\": \"lib/index.d.ts\",\n  \"exports\": {\n    \".\": {\n      \"types\": \"./lib/index.d.ts\",\n      \"default\": \"./lib/index.js\"\n    },\n    \"./package.json\": \"./package.json\"\n  },"
+                                    "line_end": 16,
+                                    "observation": "根清单导出独立 CLI 和软件包脚本。"
                                 },
                                 {
                                     "path": "plugin/package.json",
-                                    "line_start": 1,
+                                    "line_start": 26,
                                     "line_end": 44,
-                                    "observation": "核对组件导出、发布范围与 DSH 清单。",
-                                    "content": "{\n  \"name\": \"dsh-aiignore\",\n  \"version\": \"0.38.2\",\n  \"description\": \"See what a conversation feeds the model, what your rules keep out, and what one click would change.\",\n  \"license\": \"Apache-2.0\",\n  \"type\": \"module\",\n  \"exports\": {\n    \".\": \"./index.js\",\n    \"./client\": \"./client.js\",\n    \"./locale/*.json\": \"./locale/*.json\",\n    \"./icon\": \"./icon.svg\"\n  },\n  \"files\": [\n    \"index.js\",\n    \"report.js\",\n    \"tree.js\",\n    \"client.js\",\n    \"ui/panel.css\",\n    \"cordis.patch.yml\",\n    \"locale/*.json\",\n    \"icon.svg\",\n    \"README.md\",\n    \"CHANGELOG.md\",\n    \"NOTICE\"\n  ],\n  \"dsh\": {\n    \"bundle\": {\n      \"patch\": \"./cordis.patch.yml\"\n    },\n    \"client\": {\n      \"platform\": \"web\",\n      \"immediately\": true,\n      \"inject\": [\n        \"@deepseek-ai/dsh-client-ui-conversation\"\n      ]\n    }\n  },\n  \"dependencies\": {\n    \"ai-context-doctor\": \"^0.7.2\"\n  },\n  \"repository\": {\n    \"type\": \"git\",\n    \"url\": \"git+https://github.com/WJDdidi-1/ai-context-doctor.git\",\n    \"directory\": \"plugin\""
+                                    "observation": "DSH bundle 位于 plugin 子包，子包依赖根工具作为库。"
                                 },
                                 {
                                     "path": "plugin/cordis.patch.yml",
                                     "line_start": 1,
                                     "line_end": 4,
-                                    "observation": "核对实际挂载模块。",
-                                    "content": "- insert:\n    - id: ai-context-doctor\n      name: 'dsh-aiignore'\n      config: {}"
+                                    "observation": "子包名 dsh-aiignore 在 profile 中挂载。"
                                 },
                                 {
                                     "path": "plugin/index.js",
-                                    "line_start": 1142,
-                                    "line_end": 1160,
-                                    "observation": "核对真实入口和宿主能力接线。",
-                                    "content": "export function apply(ctx, config = {}) {\n  const options = { ...DEFAULTS, ...config };\n  const inspected = new Set();\n  // The session started when this bundle was applied, which is the earliest\n  // point an upload could have arrived for it.\n  const startedAt = Date.now();\n  const agents = new Map();\n\n  const guard = (exec) => {\n    try {\n      if (exec === null || typeof exec !== 'object') return undefined;\n\n      const args = exec.arguments !== null && typeof exec.arguments === 'object' ? exec.arguments : {};\n      const filePath = typeof args.file_path === 'string' ? args.file_path : args.path;\n      if (typeof filePath !== 'string' || filePath.length === 0) return undefined;\n\n      const session = exec.agent !== null && exec.agent !== undefined ? exec.agent.session : undefined;\n      const cwd = session !== null && session !== undefined && session.meta !== undefined ? session.meta.cwd : undefined;\n      if (typeof cwd !== 'string' || cwd.length === 0) return undefined;"
+                                    "line_start": 2225,
+                                    "line_end": 2237,
+                                    "observation": "子包代码实际注册宿主报告、规则和对话等路由。"
                                 }
                             ],
-                            "target_executed": false,
-                            "correction": {
+                            "candidate_component": {
                                 "path": "plugin",
-                                "package_name": "dsh-aiignore",
-                                "revision": "ac864f4043d680ee933f056fa8ccc234578380bb",
-                                "evidence": [
-                                    {
-                                        "path": "plugin/package.json",
-                                        "line_start": 1,
-                                        "line_end": 44,
-                                        "observation": "核对组件导出、发布范围与 DSH 清单。",
-                                        "content": "{\n  \"name\": \"dsh-aiignore\",\n  \"version\": \"0.38.2\",\n  \"description\": \"See what a conversation feeds the model, what your rules keep out, and what one click would change.\",\n  \"license\": \"Apache-2.0\",\n  \"type\": \"module\",\n  \"exports\": {\n    \".\": \"./index.js\",\n    \"./client\": \"./client.js\",\n    \"./locale/*.json\": \"./locale/*.json\",\n    \"./icon\": \"./icon.svg\"\n  },\n  \"files\": [\n    \"index.js\",\n    \"report.js\",\n    \"tree.js\",\n    \"client.js\",\n    \"ui/panel.css\",\n    \"cordis.patch.yml\",\n    \"locale/*.json\",\n    \"icon.svg\",\n    \"README.md\",\n    \"CHANGELOG.md\",\n    \"NOTICE\"\n  ],\n  \"dsh\": {\n    \"bundle\": {\n      \"patch\": \"./cordis.patch.yml\"\n    },\n    \"client\": {\n      \"platform\": \"web\",\n      \"immediately\": true,\n      \"inject\": [\n        \"@deepseek-ai/dsh-client-ui-conversation\"\n      ]\n    }\n  },\n  \"dependencies\": {\n    \"ai-context-doctor\": \"^0.7.2\"\n  },\n  \"repository\": {\n    \"type\": \"git\",\n    \"url\": \"git+https://github.com/WJDdidi-1/ai-context-doctor.git\",\n    \"directory\": \"plugin\""
-                                    },
-                                    {
-                                        "path": "plugin/cordis.patch.yml",
-                                        "line_start": 1,
-                                        "line_end": 4,
-                                        "observation": "核对实际挂载模块。",
-                                        "content": "- insert:\n    - id: ai-context-doctor\n      name: 'dsh-aiignore'\n      config: {}"
-                                    },
-                                    {
-                                        "path": "plugin/index.js",
-                                        "line_start": 1142,
-                                        "line_end": 1160,
-                                        "observation": "核对真实入口和宿主能力接线。",
-                                        "content": "export function apply(ctx, config = {}) {\n  const options = { ...DEFAULTS, ...config };\n  const inspected = new Set();\n  // The session started when this bundle was applied, which is the earliest\n  // point an upload could have arrived for it.\n  const startedAt = Date.now();\n  const agents = new Map();\n\n  const guard = (exec) => {\n    try {\n      if (exec === null || typeof exec !== 'object') return undefined;\n\n      const args = exec.arguments !== null && typeof exec.arguments === 'object' ? exec.arguments : {};\n      const filePath = typeof args.file_path === 'string' ? args.file_path : args.path;\n      if (typeof filePath !== 'string' || filePath.length === 0) return undefined;\n\n      const session = exec.agent !== null && exec.agent !== undefined ? exec.agent.session : undefined;\n      const cwd = session !== null && session !== undefined && session.meta !== undefined ? session.meta.cwd : undefined;\n      if (typeof cwd !== 'string' || cwd.length === 0) return undefined;"
-                                    }
-                                ],
-                                "next_step": "由INIT在后续纠正输入中固定plugin子组件身份；本轮不改队列、不扩展候选、不复用root。"
+                                "revision": "5d40d9a6f65d42ae70db9bef0ab130574cd86de3"
                             }
-                        },
-                        "parent_check": "父Agent独立核对固定HEAD、完整Git tree与根清单/README安装指向。根身份不替代真实子包或另一仓库，保留后续纠正线索；本轮不补位。",
-                        "target_executed": false
+                        }
                     }
                 },
-                "blocked_at": "2026-11-23T02:39:09.765Z",
-                "run_id": "research-2026-11-23-01"
+                "blocked_at": "2026-12-04T03:25:01.447Z",
+                "run_id": "2026-12-04-03"
             },
             "github:1203725733:root": {
                 "plugin_id": "github:1203725733:root",
@@ -4553,51 +4515,57 @@
             },
             "github:1331636953:packages-dsh-remote-web-ui": {
                 "plugin_id": "github:1331636953:packages-dsh-remote-web-ui",
-                "revision": "1dc8a63b89367f81e9dbc7937640585fe5bf2f31",
+                "revision": "655b60cc57fde13935ef3bcebc1a8910e0b0cc1f",
                 "reason_code": "not_dsh_plugin",
-                "reason": "固定提交已移除独立 Remote Web UI 子包与聚合挂载。聚合保留旧子路径供历史 profile 解析，对退役包返回空操作。官方浏览器配对和现有远程桥属于不同组件。",
+                "reason": "本轮固定提交仍无独立 Remote Web UI 子包。聚合保留子路径仅为了兼容旧 profile，独立远程桥与任务看板没有恢复旧组件身份。",
                 "details": {
                     "plugin_id": "github:1331636953:packages-dsh-remote-web-ui",
-                    "revision": "1dc8a63b89367f81e9dbc7937640585fe5bf2f31",
+                    "revision": "655b60cc57fde13935ef3bcebc1a8910e0b0cc1f",
                     "reason_code": "not_dsh_plugin",
-                    "reason": "固定提交已移除独立 Remote Web UI 子包与聚合挂载。聚合保留旧子路径供历史 profile 解析，对退役包返回空操作。官方浏览器配对和现有远程桥属于不同组件。",
+                    "reason": "本轮固定提交仍无独立 Remote Web UI 子包。聚合保留子路径仅为了兼容旧 profile，独立远程桥与任务看板没有恢复旧组件身份。",
                     "details": {
                         "admission": {
                             "id": "github:1331636953:packages-dsh-remote-web-ui",
                             "repository": "zhu1090093659/dsh-web",
                             "path": "packages/dsh-remote-web-ui",
-                            "revision": "1dc8a63b89367f81e9dbc7937640585fe5bf2f31",
+                            "revision": "655b60cc57fde13935ef3bcebc1a8910e0b0cc1f",
                             "decision": "not_dsh_plugin",
-                            "reason": "固定提交已移除独立 Remote Web UI 子包与聚合挂载。聚合保留旧子路径供历史 profile 解析，对退役包返回空操作。官方浏览器配对和现有远程桥属于不同组件。",
+                            "reason": "本轮固定提交仍无独立 Remote Web UI 子包。聚合保留子路径仅为了兼容旧 profile，独立远程桥与任务看板没有恢复旧组件身份。",
                             "evidence": [
-                                {
-                                    "path": "packages",
-                                    "observation": "对固定提交运行 git ls-tree，旧组件 packages/dsh-remote-web-ui 路径下无受控文件；同一目录仍列出其他实际子组件。仅裁定这个旧路径。"
-                                },
                                 {
                                     "path": "packages/dsh-web-all/aggregate.yml",
                                     "line_start": 242,
                                     "line_end": 245,
-                                    "observation": "Remote Web UI 只保留退役兼容子路径；聚合明确取消挂载与依赖。"
+                                    "observation": "固定聚合源码继续声明 Remote Web UI 整包移除，仅保留兼容子路径。"
+                                },
+                                {
+                                    "path": "packages/dsh-web-all/aggregate.yml",
+                                    "line_start": 267,
+                                    "line_end": 272,
+                                    "observation": "退役登记仍包含该真实包名。"
                                 },
                                 {
                                     "path": "packages/dsh-web-all/src/shell.ts",
                                     "line_start": 406,
                                     "line_end": 409,
-                                    "observation": "退役真实包名命中 RETIRED_PLUGINS 后立即返回，兼容壳不会装载原组件。"
+                                    "observation": "命中退役登记时直接返回，独立插件不会被引入。"
                                 },
                                 {
                                     "path": "packages/dsh-web-all/cordis.patch.yml",
                                     "line_start": 48,
                                     "line_end": 56,
-                                    "observation": "聚合仍直挂另一个真实包 dsh-remote-bridge 及独立的任务看板远程扩展。它们与旧浏览器 Remote Web UI 有不同包名和组件路径，不能复用本身份。"
+                                    "observation": "独立的远程桥和任务看板扩展另行保有挂载。"
+                                },
+                                {
+                                    "path": "packages",
+                                    "observation": "固定 Git 树的 packages/dsh-remote-web-ui 下无受控文件；仅旧家族名、历史记录及兼容元数据可见。"
                                 }
                             ]
                         }
                     }
                 },
-                "blocked_at": "2026-12-04T02:07:06.190Z",
-                "run_id": "2026-12-04-02"
+                "blocked_at": "2026-12-04T03:22:13.132Z",
+                "run_id": "2026-12-04-03"
             },
             "github:1334105013:root": {
                 "plugin_id": "github:1334105013:root",
@@ -7327,6 +7295,7 @@
             "github:1024118326:packages-dsh-weknora",
             "github:1024118326:root",
             "github:1027441548:plugins-fiu-finance-mcp-dsh",
+            "github:1044010907:plugins-ipollowork-suite",
             "github:1044010907:root",
             "github:1062356571:plugins-mole",
             "github:1064776002:root",
@@ -7340,6 +7309,8 @@
             "github:1089365685:root",
             "github:1092940076:root",
             "github:1100971867:root",
+            "github:1111166239:root",
+            "github:1120837147:hosts-dsh",
             "github:1122873619:root",
             "github:1128123594:examples-dsh-memory-plugin",
             "github:1128123594:root",
@@ -7359,6 +7330,7 @@
             "github:1146519069:root",
             "github:1146738854:packages-dsh",
             "github:1147277275:root",
+            "github:1147866277:extensions-dsh-openbitfun",
             "github:1147866277:root",
             "github:1148224636:root",
             "github:1148960257:root",
@@ -7412,6 +7384,7 @@
             "github:1192608669:root",
             "github:1194748811:root",
             "github:1195243030:root",
+            "github:1195780662:dsh-bohr-cli",
             "github:1195794651:root",
             "github:1195828337:root",
             "github:1195873793:root",
@@ -7425,6 +7398,7 @@
             "github:1198078765:root",
             "github:1200521020:root",
             "github:1201143178:integrations-dsh",
+            "github:1201143178:integrations-dsh-director",
             "github:1202726483:root",
             "github:1203725733:root",
             "github:1203867532:root",
@@ -7445,6 +7419,7 @@
             "github:1215961903:root",
             "github:1216014649:plugins-dsh",
             "github:1216785679:root",
+            "github:1217746023:root",
             "github:1218688296:root",
             "github:1218860433:plugins-dsh-strict-spec",
             "github:1219876705:plugin",
@@ -7473,7 +7448,12 @@
             "github:1231135337:typescript-packages-dsh",
             "github:1232030145:root",
             "github:1232322871:root",
+            "github:1232475572:integrations-dsh-windows",
             "github:1232531989:root",
+            "github:1232876215:desktop-pool-plugin",
+            "github:1232876215:zhizhen-cardgame",
+            "github:1232876215:zhizhen-cut",
+            "github:1232876215:zhizhen-liyin",
             "github:1233571420:root",
             "github:1235225511:root",
             "github:1237259189:root",
@@ -7485,6 +7465,7 @@
             "github:1244140731:dsh-cue-omni-reader",
             "github:1244140731:dsh-cue-omni-reader-guard",
             "github:1245329241:root",
+            "github:1246266982:root",
             "github:1248774202:dsh-flowix-memory",
             "github:1248774202:root",
             "github:124882400:root",
@@ -7493,7 +7474,13 @@
             "github:1249550690:packages-dsh-plugin",
             "github:1249788655:root",
             "github:1250326123:root",
+            "github:1250328893:root",
+            "github:1250331148:root",
+            "github:1250332704:root",
             "github:1251045010:root",
+            "github:1251230907:root",
+            "github:1253348207:root",
+            "github:1255088873:dsh-plugin",
             "github:1255217938:packages-dsh-loopx-plugin",
             "github:1259108597:packages-dsh-plugin-molio",
             "github:1261092598:root",
@@ -10500,7 +10487,26 @@
             "github:1333732687:root",
             "github:1333891395:root",
             "github:1334023333:root",
-            "github:1334115490:packages-evoresearch-plugin"
+            "github:1334115490:packages-evoresearch-plugin",
+            "github:1147866277:extensions-dsh-openbitfun",
+            "github:1044010907:plugins-ipollowork-suite",
+            "github:1232876215:desktop-pool-plugin",
+            "github:1232876215:zhizhen-cardgame",
+            "github:1250328893:root",
+            "github:1250331148:root",
+            "github:1250332704:root",
+            "github:1111166239:root",
+            "github:1217746023:root",
+            "github:1195780662:dsh-bohr-cli",
+            "github:1120837147:hosts-dsh",
+            "github:1232876215:zhizhen-cut",
+            "github:1232876215:zhizhen-liyin",
+            "github:1251230907:root",
+            "github:1253348207:root",
+            "github:1255088873:dsh-plugin",
+            "github:1246266982:root",
+            "github:1201143178:integrations-dsh-director",
+            "github:1232475572:integrations-dsh-windows"
         ],
         "publication.metadata": [
             "github:1339316901:root",
@@ -12091,7 +12097,26 @@
             "github:1333732687:root",
             "github:1333891395:root",
             "github:1334023333:root",
-            "github:1334115490:packages-evoresearch-plugin"
+            "github:1334115490:packages-evoresearch-plugin",
+            "github:1147866277:extensions-dsh-openbitfun",
+            "github:1044010907:plugins-ipollowork-suite",
+            "github:1232876215:desktop-pool-plugin",
+            "github:1232876215:zhizhen-cardgame",
+            "github:1250328893:root",
+            "github:1250331148:root",
+            "github:1250332704:root",
+            "github:1111166239:root",
+            "github:1217746023:root",
+            "github:1195780662:dsh-bohr-cli",
+            "github:1120837147:hosts-dsh",
+            "github:1232876215:zhizhen-cut",
+            "github:1232876215:zhizhen-liyin",
+            "github:1251230907:root",
+            "github:1253348207:root",
+            "github:1255088873:dsh-plugin",
+            "github:1246266982:root",
+            "github:1201143178:integrations-dsh-director",
+            "github:1232475572:integrations-dsh-windows"
         ],
         "publication.summaries": [
             "github:1339316901:root",
@@ -13682,7 +13707,26 @@
             "github:1333732687:root",
             "github:1333891395:root",
             "github:1334023333:root",
-            "github:1334115490:packages-evoresearch-plugin"
+            "github:1334115490:packages-evoresearch-plugin",
+            "github:1147866277:extensions-dsh-openbitfun",
+            "github:1044010907:plugins-ipollowork-suite",
+            "github:1232876215:desktop-pool-plugin",
+            "github:1232876215:zhizhen-cardgame",
+            "github:1250328893:root",
+            "github:1250331148:root",
+            "github:1250332704:root",
+            "github:1111166239:root",
+            "github:1217746023:root",
+            "github:1195780662:dsh-bohr-cli",
+            "github:1120837147:hosts-dsh",
+            "github:1232876215:zhizhen-cut",
+            "github:1232876215:zhizhen-liyin",
+            "github:1251230907:root",
+            "github:1253348207:root",
+            "github:1255088873:dsh-plugin",
+            "github:1246266982:root",
+            "github:1201143178:integrations-dsh-director",
+            "github:1232475572:integrations-dsh-windows"
         ],
         "publication.capabilities": [
             "github:1339316901:root",
@@ -15273,7 +15317,26 @@
             "github:1333732687:root",
             "github:1333891395:root",
             "github:1334023333:root",
-            "github:1334115490:packages-evoresearch-plugin"
+            "github:1334115490:packages-evoresearch-plugin",
+            "github:1147866277:extensions-dsh-openbitfun",
+            "github:1044010907:plugins-ipollowork-suite",
+            "github:1232876215:desktop-pool-plugin",
+            "github:1232876215:zhizhen-cardgame",
+            "github:1250328893:root",
+            "github:1250331148:root",
+            "github:1250332704:root",
+            "github:1111166239:root",
+            "github:1217746023:root",
+            "github:1195780662:dsh-bohr-cli",
+            "github:1120837147:hosts-dsh",
+            "github:1232876215:zhizhen-cut",
+            "github:1232876215:zhizhen-liyin",
+            "github:1251230907:root",
+            "github:1253348207:root",
+            "github:1255088873:dsh-plugin",
+            "github:1246266982:root",
+            "github:1201143178:integrations-dsh-director",
+            "github:1232475572:integrations-dsh-windows"
         ],
         "publication.advice": [
             "github:1339316901:root",
@@ -16864,7 +16927,26 @@
             "github:1333732687:root",
             "github:1333891395:root",
             "github:1334023333:root",
-            "github:1334115490:packages-evoresearch-plugin"
+            "github:1334115490:packages-evoresearch-plugin",
+            "github:1147866277:extensions-dsh-openbitfun",
+            "github:1044010907:plugins-ipollowork-suite",
+            "github:1232876215:desktop-pool-plugin",
+            "github:1232876215:zhizhen-cardgame",
+            "github:1250328893:root",
+            "github:1250331148:root",
+            "github:1250332704:root",
+            "github:1111166239:root",
+            "github:1217746023:root",
+            "github:1195780662:dsh-bohr-cli",
+            "github:1120837147:hosts-dsh",
+            "github:1232876215:zhizhen-cut",
+            "github:1232876215:zhizhen-liyin",
+            "github:1251230907:root",
+            "github:1253348207:root",
+            "github:1255088873:dsh-plugin",
+            "github:1246266982:root",
+            "github:1201143178:integrations-dsh-director",
+            "github:1232475572:integrations-dsh-windows"
         ],
         "registry": [
             "github:1339316901:root",
@@ -18455,7 +18537,26 @@
             "github:1333732687:root",
             "github:1333891395:root",
             "github:1334023333:root",
-            "github:1334115490:packages-evoresearch-plugin"
+            "github:1334115490:packages-evoresearch-plugin",
+            "github:1147866277:extensions-dsh-openbitfun",
+            "github:1044010907:plugins-ipollowork-suite",
+            "github:1232876215:desktop-pool-plugin",
+            "github:1232876215:zhizhen-cardgame",
+            "github:1250328893:root",
+            "github:1250331148:root",
+            "github:1250332704:root",
+            "github:1111166239:root",
+            "github:1217746023:root",
+            "github:1195780662:dsh-bohr-cli",
+            "github:1120837147:hosts-dsh",
+            "github:1232876215:zhizhen-cut",
+            "github:1232876215:zhizhen-liyin",
+            "github:1251230907:root",
+            "github:1253348207:root",
+            "github:1255088873:dsh-plugin",
+            "github:1246266982:root",
+            "github:1201143178:integrations-dsh-director",
+            "github:1232475572:integrations-dsh-windows"
         ],
         "reports": [
             "github:1339316901:root",
@@ -20046,7 +20147,26 @@
             "github:1333732687:root",
             "github:1333891395:root",
             "github:1334023333:root",
-            "github:1334115490:packages-evoresearch-plugin"
+            "github:1334115490:packages-evoresearch-plugin",
+            "github:1147866277:extensions-dsh-openbitfun",
+            "github:1044010907:plugins-ipollowork-suite",
+            "github:1232876215:desktop-pool-plugin",
+            "github:1232876215:zhizhen-cardgame",
+            "github:1250328893:root",
+            "github:1250331148:root",
+            "github:1250332704:root",
+            "github:1111166239:root",
+            "github:1217746023:root",
+            "github:1195780662:dsh-bohr-cli",
+            "github:1120837147:hosts-dsh",
+            "github:1232876215:zhizhen-cut",
+            "github:1232876215:zhizhen-liyin",
+            "github:1251230907:root",
+            "github:1253348207:root",
+            "github:1255088873:dsh-plugin",
+            "github:1246266982:root",
+            "github:1201143178:integrations-dsh-director",
+            "github:1232475572:integrations-dsh-windows"
         ],
         "retained_documents": []
     },
@@ -21639,7 +21759,26 @@
         "github:1333732687:root",
         "github:1333891395:root",
         "github:1334023333:root",
-        "github:1334115490:packages-evoresearch-plugin"
+        "github:1334115490:packages-evoresearch-plugin",
+        "github:1147866277:extensions-dsh-openbitfun",
+        "github:1044010907:plugins-ipollowork-suite",
+        "github:1232876215:desktop-pool-plugin",
+        "github:1232876215:zhizhen-cardgame",
+        "github:1250328893:root",
+        "github:1250331148:root",
+        "github:1250332704:root",
+        "github:1111166239:root",
+        "github:1217746023:root",
+        "github:1195780662:dsh-bohr-cli",
+        "github:1120837147:hosts-dsh",
+        "github:1232876215:zhizhen-cut",
+        "github:1232876215:zhizhen-liyin",
+        "github:1251230907:root",
+        "github:1253348207:root",
+        "github:1255088873:dsh-plugin",
+        "github:1246266982:root",
+        "github:1201143178:integrations-dsh-director",
+        "github:1232475572:integrations-dsh-windows"
     ],
     "artifact_order": [
         "data/runs/2026-11-03-01/kuangre123--iosdev/REVIEWED-SOURCE.json",
@@ -21851,7 +21990,6 @@
         "data/runs/2026-11-05-06/jingxuanc--causal-memory/REVIEWED-SOURCE.json",
         "data/runs/2026-11-05-02/vladimir-human--ru-marketplace-mcp--dsh/REVIEWED-SOURCE.json",
         "data/runs/2026-11-05-02/vladimir-human--ru-marketplace-mcp/REVIEWED-SOURCE.json",
-        "data/runs/2026-11-05-08/huaweicloud--huaweicloud-devkit/REVIEWED-SOURCE.json",
         "data/runs/2026-11-05-09/cofy-x--axern/REVIEWED-SOURCE.json",
         "data/runs/2026-11-05-06/starsstreaming--beauticode--integrations-deepseek-harness/REVIEWED-SOURCE.json",
         "data/runs/2026-11-05-06/starsstreaming--beauticode/REVIEWED-SOURCE.json",
@@ -21900,7 +22038,6 @@
         "data/runs/2026-11-05-08/melandlabs--opencontext/REVIEWED-SOURCE.json",
         "data/runs/2026-11-11-01/mnemosyneos--mnemosyne/REVIEWED-SOURCE.json",
         "data/runs/2026-11-03-01/vlln--whale-girl/REVIEWED-SOURCE.json",
-        "data/runs/2026-11-13-01/diqierjia--stratagate-agentmemory/revision-2/REVIEWED-SOURCE.json",
         "data/runs/2026-11-05-02/omdsh-dev--dsh-annotation/REVIEWED-SOURCE.json",
         "data/runs/2026-11-02-01/evermind-ai--skillcorpus/REVIEWED-SOURCE.json",
         "data/runs/2026-10-29-01/hust-open-atom-club--oh-dsh/REVIEWED-SOURCE.json",
@@ -21931,7 +22068,6 @@
         "data/runs/2026-10-27-03/fsmargoo--dsh-at-file/REVIEWED-SOURCE.json",
         "data/runs/2026-11-04-03/hikariming--dshfind/REVIEWED-SOURCE.json",
         "data/runs/2026-11-11-01/chinesezjc--dsh-interconnect/REVIEWED-SOURCE.json",
-        "data/runs/2026-11-13-02/anionex--dsh-vision-toolkit/REVIEWED-SOURCE.json",
         "data/runs/2026-10-26-03/anionex--dsh-turn-rewind/REVIEWED-SOURCE.json",
         "data/runs/2026-11-01-05/anionex--dsh-computer-use/REVIEWED-SOURCE.json",
         "data/runs/2026-11-11-01/small-tailqwq--dsh-deep-whale/REVIEWED-SOURCE.json",
@@ -21962,7 +22098,6 @@
         "data/runs/2026-11-06-01/openma-ai--deepseek-harness-acp/REVIEWED-SOURCE.json",
         "data/runs/2026-10-27-03/anysearch-team--anysearch-dsh/REVIEWED-SOURCE.json",
         "data/runs/2026-11-05-07/techysy--deepseek-harness-fnos/REVIEWED-SOURCE.json",
-        "data/runs/2026-11-02-01/slow-stack--mneme--dsh-mneme/REVIEWED-SOURCE.json",
         "data/runs/2026-11-02-01/slow-stack--mneme/REVIEWED-SOURCE.json",
         "data/runs/2026-11-03-01/1na-ko--dsh-hdc-bridge/REVIEWED-SOURCE.json",
         "data/runs/2026-11-04-04/electricitysheep--dsh-handbook/REVIEWED-SOURCE.json",
@@ -22026,14 +22161,11 @@
         "data/runs/2026-11-05-06/stormycry-cryp--dsh-authinone/REVIEWED-SOURCE.json",
         "data/runs/2026-11-03-01/shengsheng90--dsh-taskboard/REVIEWED-SOURCE.json",
         "data/runs/2026-11-06-04/biociao--dsh-science/REVIEWED-SOURCE.json",
-        "data/runs/2026-11-05-01/hsiangnianian--dsh-auto-continue/REVIEWED-SOURCE.json",
         "data/runs/2026-11-05-01/xiaoshihou514--dsh-desktop-pet/REVIEWED-SOURCE.json",
         "data/runs/2026-11-05-04/michengai--dsh-codex-desktop/REVIEWED-SOURCE.json",
-        "data/runs/2026-11-05-03/laynechai--superpowers-dsh/REVIEWED-SOURCE.json",
         "data/runs/2026-11-06-02/perrylink--dsh-doublecheck/REVIEWED-SOURCE.json",
         "data/runs/2026-11-01-03/qcytsn--dsh-dafeiyu/REVIEWED-SOURCE.json",
         "data/runs/2026-11-05-07/oil-oil--dsh-vision/REVIEWED-SOURCE.json",
-        "data/runs/2026-11-05-07/perrylink--dsh-mcp-panel/REVIEWED-SOURCE.json",
         "data/runs/2026-11-05-09/peiyuwang54--deepseek-harness-cli/REVIEWED-SOURCE.json",
         "data/runs/2026-11-06-02/zhuiyueya--dsh-im-gateway/REVIEWED-SOURCE.json",
         "data/runs/2026-11-10-01/chenw2759-wq--dsh-ide/REVIEWED-SOURCE.json",
@@ -22050,8 +22182,6 @@
         "data/runs/2026-11-05-07/dclichang2022--dsh-green-meter/ARCHIVE-INSPECTION.json",
         "data/runs/2026-11-05-05/moon09300731--dsh-approval-gate/REVIEWED-SOURCE.json",
         "data/runs/2026-11-06-02/optim-agent--dsh-plans/REVIEWED-SOURCE.json",
-        "data/runs/2026-11-16-01/gezi-wen--sage-mem/REVIEWED-SOURCE.json",
-        "data/runs/2026-11-05-01/aik358--dsh-auto-memory/REVIEWED-SOURCE.json",
         "data/runs/2026-11-06-04/unlinearity--dsh-code-delivery-1/unlinearity--dsh-code/REVIEWED-SOURCE.json",
         "data/runs/2026-11-05-02/nanmicoder--dsh-auto-mode/REVIEWED-SOURCE.json",
         "data/runs/2026-11-11-01/ankocd--dsh-server-deployment/REVIEWED-SOURCE.json",
@@ -22059,7 +22189,6 @@
         "data/runs/2026-11-13-01/ftshare-lab--dsh_kline/REVIEWED-SOURCE.json",
         "data/runs/2026-11-11-01/xiaoyuyu6420--dsh-backup/REVIEWED-SOURCE.json",
         "data/runs/2026-11-02-01/zh667--tokenledger/REVIEWED-SOURCE.json",
-        "data/runs/2026-11-05-05/noob-stupid--dsh-plugin-gating-hub/REVIEWED-SOURCE.json",
         "data/runs/2026-10-22-02/snapshots/akiracod--dsh-drag-and-drop/REVIEWED-SOURCE.json",
         "data/runs/2026-10-22-02/snapshots/1helloman1--dsh-vision-fallback/REVIEWED-SOURCE.json",
         "data/runs/2026-11-05-08/c3ll256--dsh-toy/REVIEWED-SOURCE.json",
@@ -22076,7 +22205,6 @@
         "data/runs/2026-11-10-01/zrui-c--dsh-computer-use/REVIEWED-SOURCE.json",
         "data/runs/2026-11-02-03/hilbert-beinghappy--seektty/REVIEWED-SOURCE.json",
         "data/runs/2026-11-05-09/chaos-03x--dsh-agy/privacy-1/REVIEWED-SOURCE.json",
-        "data/runs/2026-11-01-04/mars-sea--dsh-commandcode-provider/REVIEWED-SOURCE.json",
         "data/runs/2026-10-26-01/angeloszou--dsh-multi-folder/REVIEWED-SOURCE.json",
         "data/runs/2026-10-22-02/snapshots/3403473060--dsh-inline-images/REVIEWED-SOURCE.json",
         "data/runs/2026-11-13-02/awesomehou--dsh-plugin-marketplace/REVIEWED-SOURCE.json",
@@ -22110,7 +22238,6 @@
         "data/runs/2026-11-05-04/ggbond2424648901--deep-whale-day-night-theme/REVIEWED-SOURCE.json",
         "data/runs/2026-11-12-01/qinling-melon-farmers--dsh-memoir/REVIEWED-SOURCE.json",
         "data/runs/2026-11-06-01/chenruot--dsh-sidebar-qa/REVIEWED-SOURCE.json",
-        "data/runs/2026-11-06-03/pan17--dsh-wechat/REVIEWED-SOURCE.json",
         "data/runs/2026-11-11-01/edgetype--dsh-better-deepseek/REVIEWED-SOURCE.json",
         "data/runs/2026-10-22-02/snapshots/609476965--dsh-lorebookmd/REVIEWED-SOURCE.json",
         "data/runs/2026-10-22-01/snapshots/agentconnect--dsh-awiki/REVIEWED-SOURCE.json",
@@ -22143,10 +22270,8 @@
         "data/runs/2026-11-06-03/juanwang-buaa--dsh-full-remote/REVIEWED-SOURCE.json",
         "data/runs/2026-10-27-03/lencx--minke/REVIEWED-SOURCE.json",
         "data/runs/2026-11-01-04/revolutionla--dsh-dream-skin/REVIEWED-SOURCE.json",
-        "data/runs/2026-11-05-01/vncntvx--dsh-zotero/REVIEWED-SOURCE.json",
         "data/runs/2026-10-27-03/fufankeji--deepseek-harness-studio/REVIEWED-SOURCE.json",
         "data/runs/2026-10-29-01/toolclub--dsh-agent-team-gui/REVIEWED-SOURCE.json",
-        "data/runs/2026-10-22-01/snapshots/1624318455--dsh-plugin-tts/REVIEWED-SOURCE.json",
         "data/runs/2026-11-05-04/moresyl--dsh-studio/REVIEWED-SOURCE.json",
         "data/runs/2026-11-06-03/yunxiiqwq--dsh-maid-whale-ui--maid-whale-webui/REVIEWED-SOURCE.json",
         "data/runs/2026-11-06-03/yunxiiqwq--dsh-maid-whale-ui/REVIEWED-SOURCE.json",
@@ -22219,8 +22344,6 @@
         "data/runs/2026-11-06-04/yyxcnasd--amadeus-for-dsh/REVIEWED-SOURCE.json",
         "data/runs/2026-11-04-04/alycestocking--dsh-yukimi-theme/REVIEWED-SOURCE.json",
         "data/runs/2026-10-22-02/snapshots/3361805598-gif--dsh-md-annotator/REVIEWED-SOURCE.json",
-        "data/runs/2026-11-05-02/dickpy--dsh-imagegen/REVIEWED-SOURCE.json",
-        "data/runs/2026-11-10-01/songoao25--dsh-chatgpt-sub/REVIEWED-SOURCE.json",
         "data/runs/2026-11-06-03/len7183--dsh-think-zh/REVIEWED-SOURCE.json",
         "data/runs/2026-10-22-02/snapshots/ai-galaxy-gpu--dsh-sound/REVIEWED-SOURCE.json",
         "data/runs/2026-11-06-02/940842546--dsh-permissions/REVIEWED-SOURCE.json",
@@ -22237,7 +22360,6 @@
         "data/runs/2026-11-13-01/chen731215-dev--dsh-tavern/REVIEWED-SOURCE.json",
         "data/runs/2026-11-10-01/mingzeng21--dsh-obsidian/REVIEWED-SOURCE.json",
         "data/runs/2026-11-10-01/a735624258--dsh-skill-picker/REVIEWED-SOURCE.json",
-        "data/runs/2026-11-05-06/kenz1117--dsh-ui-usage-billing/REVIEWED-SOURCE.json",
         "data/runs/2026-11-05-01/flashingchen--dsh-desktop-hub/REVIEWED-SOURCE.json",
         "data/runs/2026-11-13-02/jing-hy--picturereader/REVIEWED-SOURCE.json",
         "data/runs/2026-10-22-02/snapshots/aikenfra--dsh-alive/REVIEWED-SOURCE.json",
@@ -22343,7 +22465,6 @@
         "data/runs/2026-11-05-06/tasihi89--dsh-talk-map/REVIEWED-SOURCE.json",
         "data/runs/2026-11-05-08/polinnizhong--dsh-omi-voice/REVIEWED-SOURCE.json",
         "data/runs/2026-10-24-02/asianfleet--dsh-message-copy-enhance/REVIEWED-SOURCE.json",
-        "data/runs/2026-11-09-01/webkubor--dsh-bloom-theme/REVIEWED-SOURCE.json",
         "data/runs/2026-11-05-06/xierw--dsh-beauty-skins/REVIEWED-SOURCE.json",
         "data/runs/2026-10-26-03/angelyeye--dsh-cost-tracker/REVIEWED-SOURCE.json",
         "data/runs/2026-11-06-02/zhangfengshun--dsh-remote-ssh/REVIEWED-SOURCE.json",
@@ -23245,6 +23366,43 @@
         "data/runs/2026-12-04-02/perrylink--dsh-background-agents/REVIEWED-SOURCE.json",
         "data/runs/2026-12-04-02/biedongbin--dsh-claude-compat/R2/biedongbin--dsh-claude-compat/REVIEWED-SOURCE.json",
         "data/runs/2026-12-04-02/amplifthq--oh-my-dsh/R2/amplifthq--oh-my-dsh/REVIEWED-SOURCE.json",
-        "data/runs/2026-12-04-02/karbo123--dsh-evoresearch--packages-evoresearch-plugin/REVIEWED-SOURCE.json"
+        "data/runs/2026-12-04-02/karbo123--dsh-evoresearch--packages-evoresearch-plugin/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-04-03/pan17--dsh-wechat/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-04-03/openbitfun--openbitfun--extensions-dsh-openbitfun/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-04-03/perrylink--dsh-mcp-panel/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-04-03/hsiangnianian--dsh-auto-continue/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-04-03/devin-axis--ipollowork--plugins-ipollowork-suite/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-04-03/slow-stack--mneme--dsh-mneme/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-04-03/lizzkkafei--my-projects--desktop-pool-plugin/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-04-03/lizzkkafei--my-projects--zhizhen-cardgame/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-04-03/aik358--dsh-auto-memory/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-04-03/1624318455--dsh-plugin-tts/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-04-03/huaweicloud--huaweicloud-devkit/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-04-03/laynechai--superpowers-dsh/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-04-03/webkubor--dsh-bloom-theme/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-04-03/kobenfang--eyes/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-04-03/kobenfang--listform/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-04-03/kobenfang--fruitpi/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-04-03/gezi-wen--sage-mem/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-04-03/songoao25--dsh-chatgpt-sub/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-04-03/R3-a/lin-liszt--dsh-aemeath-theme/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-04-03/R3-a/sayzwx--dsh-progress-tree/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-04-03/dptech-corp--bohrium-skills--dsh-bohr-cli/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-04-03/leecyno1--deepsee--hosts-dsh/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-04-03/lizzkkafei--my-projects--zhizhen-cut/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-04-03/lizzkkafei--my-projects--zhizhen-liyin/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-04-03/billychen123--qdd/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-04-03/jiale-cheng-ning--mcp-hub/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-04-03/xinchen03--minta--dsh-plugin/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-04-03/kenz1117--dsh-ui-usage-billing/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-04-03/byteuser1977--colamd-themes/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-04-03/anionex--dsh-vision-toolkit/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-04-03/R2-b-resume/noob-stupid--dsh-plugin-gating-hub/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-04-03/R2-b-resume/dickpy--dsh-imagegen/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-04-03/R2-b-resume/mars-sea--dsh-commandcode-provider/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-04-03/R2-b-resume/linxuhao--aitelier--integrations-dsh-director/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-04-03/R2-b-resume/finogeeks--finsafe--integrations-dsh-windows/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-04-03/diqierjia--stratagate-agentmemory/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-04-03/vncntvx--dsh-zotero/REVIEWED-SOURCE.json"
     ]
 }

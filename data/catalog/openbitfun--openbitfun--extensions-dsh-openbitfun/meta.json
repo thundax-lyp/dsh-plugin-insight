@@ -1,0 +1,52 @@
+{
+    "repository": "openBitFun/OpenBitFun",
+    "repository_id": 1147866277,
+    "captured_at": "2026-12-04T03:19:25.364Z",
+    "window_start": "2026-11-04T03:19:25.364Z",
+    "stars": 4686,
+    "pushed_at": "2026-12-04T00:39:14Z",
+    "issues": {
+        "open": null,
+        "closed": null,
+        "created_30d": null,
+        "closed_30d": null,
+        "updated_30d": 110
+    },
+    "errors": [
+        {
+            "target": "open",
+            "message": "GitHub request failed for search/issues?q=repo%3AopenBitFun%2FOpenBitFun%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 1CB4:23EDF2:43A8E9:47D758:6B1231C7 and timestamp 2026-12-04 03:21:43 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed",
+            "message": "GitHub request failed for search/issues?q=repo%3AopenBitFun%2FOpenBitFun%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 1DB0:3D545F:474FAB:4B7ADB:6B1231C8 and timestamp 2026-12-04 03:21:44 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "created_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3AopenBitFun%2FOpenBitFun%20is%3Aissue%20created%3A2026-11-04T03%3A19%3A25.364Z..2026-12-04T03%3A19%3A25.364Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 1E7A:39B05B:3FE837:440A7A:6B1231C9 and timestamp 2026-12-04 03:21:46 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3AopenBitFun%2FOpenBitFun%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-04T03%3A19%3A25.364Z..2026-12-04T03%3A19%3A25.364Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 1F5E:2DC1F1:44F1CD:491FA1:6B1231CB and timestamp 2026-12-04 03:21:47 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
+    "archived": false,
+    "npm": {
+        "package_name": "dsh-openbitfun",
+        "captured_at": "2026-12-04T03:19:25.364Z",
+        "window_start": "2026-11-04",
+        "window_end": "2026-12-03",
+        "downloads_30d": null,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-04:2026-12-03/dsh-openbitfun",
+        "error": "HTTP 404",
+        "publication": {
+            "first_published_at": null,
+            "captured_at": "2026-12-04T03:19:25.364Z",
+            "source_url": "https://registry.npmjs.org/dsh-openbitfun",
+            "error": "HTTP 404",
+            "latest_version": null,
+            "latest_published_at": null,
+            "latest_error": "HTTP 404"
+        }
+    }
+}

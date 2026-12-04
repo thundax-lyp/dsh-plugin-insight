@@ -1,0 +1,35 @@
+{
+    "repository": "jiale-cheng-ning/mcp-hub",
+    "repository_id": 1253348207,
+    "captured_at": "2026-12-04T03:19:25.364Z",
+    "window_start": "2026-11-04T03:19:25.364Z",
+    "stars": 1,
+    "pushed_at": "2026-11-10T10:21:05Z",
+    "issues": {
+        "open": 0,
+        "closed": 0,
+        "created_30d": 0,
+        "closed_30d": 0,
+        "updated_30d": 0
+    },
+    "errors": [],
+    "archived": false,
+    "npm": {
+        "package_name": "@jiale-cheng-ning/dsh-mcp-hub",
+        "captured_at": "2026-12-04T03:19:25.364Z",
+        "window_start": "2026-11-04",
+        "window_end": "2026-12-03",
+        "downloads_30d": null,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-04:2026-12-03/%40jiale-cheng-ning%2Fdsh-mcp-hub",
+        "error": "HTTP 404",
+        "publication": {
+            "first_published_at": null,
+            "captured_at": "2026-12-04T03:19:25.364Z",
+            "source_url": "https://registry.npmjs.org/%40jiale-cheng-ning%2Fdsh-mcp-hub",
+            "error": "HTTP 404",
+            "latest_version": null,
+            "latest_published_at": null,
+            "latest_error": "HTTP 404"
+        }
+    }
+}

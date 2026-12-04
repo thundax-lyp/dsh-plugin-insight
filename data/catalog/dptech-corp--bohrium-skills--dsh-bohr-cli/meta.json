@@ -1,0 +1,35 @@
+{
+    "repository": "dptech-corp/bohrium-skills",
+    "repository_id": 1195780662,
+    "captured_at": "2026-12-04T03:19:25.364Z",
+    "window_start": "2026-11-04T03:19:25.364Z",
+    "stars": 13,
+    "pushed_at": "2026-12-02T05:28:27Z",
+    "issues": {
+        "open": 0,
+        "closed": 0,
+        "created_30d": 0,
+        "closed_30d": 0,
+        "updated_30d": 0
+    },
+    "errors": [],
+    "archived": false,
+    "npm": {
+        "package_name": "@dptech-corp/bohrium-dsh-bohr-cli",
+        "captured_at": "2026-12-04T03:19:25.364Z",
+        "window_start": "2026-11-04",
+        "window_end": "2026-12-03",
+        "downloads_30d": null,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-04:2026-12-03/%40dptech-corp%2Fbohrium-dsh-bohr-cli",
+        "error": "HTTP 404",
+        "publication": {
+            "first_published_at": null,
+            "captured_at": "2026-12-04T03:19:25.364Z",
+            "source_url": "https://registry.npmjs.org/%40dptech-corp%2Fbohrium-dsh-bohr-cli",
+            "error": "HTTP 404",
+            "latest_version": null,
+            "latest_published_at": null,
+            "latest_error": "HTTP 404"
+        }
+    }
+}

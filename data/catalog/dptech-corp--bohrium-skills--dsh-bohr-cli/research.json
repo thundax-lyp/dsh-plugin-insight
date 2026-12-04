@@ -1,0 +1,429 @@
+{
+    "schema_version": 4,
+    "id": "6e02971526b3eedd4b0cee0ab9160a73",
+    "identity": "github:1195780662:dsh-bohr-cli",
+    "slug": "dptech-corp--bohrium-skills--dsh-bohr-cli",
+    "data": {
+        "catalog.plugins": {
+            "id": "github:1195780662:dsh-bohr-cli",
+            "repository_id": 1195780662,
+            "component_id": "dsh-bohr-cli",
+            "repository": "dptech-corp/bohrium-skills",
+            "path": "dsh/bohr-cli",
+            "aliases": [],
+            "name": "Bohrium CLI for DSH",
+            "entry_type": "plugin",
+            "technical_category": "tools-integration",
+            "business_category": "research-knowledge",
+            "tags": [],
+            "availability": "unknown",
+            "research_depth": "source",
+            "fingerprints": {
+                "directory": "5a37b20081588be5cabdf38455ced34a020e5438ded51700f20431879ccbd2aa",
+                "code": "9c055367e908a97e1dc7ed2286faad2fdcacf849",
+                "maintenance": "1c33a468a0a24c31695d36fa17a7645a5144281bbe5eb717275aab460f3c87a8"
+            },
+            "sources": [
+                {
+                    "id": "2026-12-04-03-github-1195780662-dsh-bohr-cli-directory-0",
+                    "url": "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin",
+                    "revision": "c7dc134badff50782372bcfab426033d029ab49d",
+                    "retrieved_at": "2026-12-04T03:32:57.628Z",
+                    "membership": "present"
+                }
+            ],
+            "evidence": [
+                {
+                    "id": "2026-12-04-03-github-1195780662-dsh-bohr-cli-author",
+                    "kind": "author_claim",
+                    "url": "https://github.com/dptech-corp/bohrium-skills/blob/9c055367e908a97e1dc7ed2286faad2fdcacf849/README.md",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/dptech-corp/bohrium-skills",
+                            "commit": "9c055367e908a97e1dc7ed2286faad2fdcacf849",
+                            "path": "README.md",
+                            "content_sha256": "a7d59caffd3accb9343baba65fe42f71bd206f45eb7840913adbc251a899b229"
+                        }
+                    ],
+                    "revision": "9c055367e908a97e1dc7ed2286faad2fdcacf849",
+                    "captured_at": "2026-12-04T03:32:57.628Z",
+                    "summary": "为 DeepSeek Harness 的 profile 提供固定版本的 Bohrium 命令行启动器，并注册读取内置指南的 Skill。",
+                    "artifact": "data/runs/2026-12-04-03/dptech-corp--bohrium-skills--dsh-bohr-cli/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "功能摘要根据作者固定版本材料归纳，不是逐字引文或独立效果验证。"
+                    ]
+                },
+                {
+                    "id": "2026-12-04-03-github-1195780662-dsh-bohr-cli-source",
+                    "kind": "source_inspection",
+                    "url": "https://github.com/dptech-corp/bohrium-skills/blob/9c055367e908a97e1dc7ed2286faad2fdcacf849/dsh/bohr-cli/package.json",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/dptech-corp/bohrium-skills",
+                            "commit": "9c055367e908a97e1dc7ed2286faad2fdcacf849",
+                            "path": "dsh/bohr-cli/package.json",
+                            "content_sha256": "cca47e1a650338188a3642005407ce7dc8190a7e4288bc856b71490b1fcb8dc4"
+                        },
+                        {
+                            "repository_url": "https://github.com/dptech-corp/bohrium-skills",
+                            "commit": "9c055367e908a97e1dc7ed2286faad2fdcacf849",
+                            "path": "dsh/bohr-cli/index.mjs",
+                            "content_sha256": "d4fb955a18386842d2ac0766b9dc031512fd7d99062df1955c89372e781c64e3"
+                        }
+                    ],
+                    "revision": "9c055367e908a97e1dc7ed2286faad2fdcacf849",
+                    "captured_at": "2026-12-04T03:32:57.628Z",
+                    "summary": "核查 dsh/bohr-cli/package.json、dsh/bohr-cli/index.mjs；用平台对应的固定 CLI 依赖配置宿主 shellEnv，并同时注册一个阅读本地 CLI 指引的 Skill。 见 [Q02](#research-q02)。",
+                    "artifact": "data/runs/2026-12-04-03/dptech-corp--bohrium-skills--dsh-bohr-cli/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "只核对固定 DSH 子包及直接调用边界，不把上游业务或目标服务交付作为已验收。",
+                        "只执行本工程的统计和结构验证；没有执行目标插件、测试、安装或真实宿主验收。",
+                        "GitHub/npm 活跃度只作采集背景，未核实独立用户采用或同条件收益对照。"
+                    ]
+                }
+            ],
+            "findings": [
+                {
+                    "id": "scenario",
+                    "topic": "positioning",
+                    "basis": "interpretation",
+                    "text": "已有 Bohrium 工作流的研究人员可在 DSH 里先读该 profile 自己的 CLI 帮助和指引。 见 [Q01](#research-q01)。",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1195780662-dsh-bohr-cli-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1195780662:dsh-bohr-cli",
+                            "area": "code",
+                            "fingerprint": "9c055367e908a97e1dc7ed2286faad2fdcacf849"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:32:57.628Z",
+                    "status": "current"
+                },
+                {
+                    "id": "mechanism",
+                    "topic": "mechanism",
+                    "basis": "supported",
+                    "text": "用平台对应的固定 CLI 依赖配置宿主 shellEnv，并同时注册一个阅读本地 CLI 指引的 Skill。 见 [Q02](#research-q02)。",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1195780662-dsh-bohr-cli-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1195780662:dsh-bohr-cli",
+                            "area": "code",
+                            "fingerprint": "9c055367e908a97e1dc7ed2286faad2fdcacf849"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:32:57.628Z",
+                    "status": "current"
+                },
+                {
+                    "id": "scope",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "只核对固定 DSH 子包及直接调用边界，不把上游业务或目标服务交付作为已验收。",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1195780662-dsh-bohr-cli-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1195780662:dsh-bohr-cli",
+                            "area": "code",
+                            "fingerprint": "9c055367e908a97e1dc7ed2286faad2fdcacf849"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:32:57.628Z",
+                    "status": "current"
+                },
+                {
+                    "id": "distribution",
+                    "topic": "engineering",
+                    "basis": "supported",
+                    "text": "已读取固定提交中的包清单与补丁，未复验发行、安装或运行。",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1195780662-dsh-bohr-cli-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1195780662:dsh-bohr-cli",
+                            "area": "code",
+                            "fingerprint": "9c055367e908a97e1dc7ed2286faad2fdcacf849"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:32:57.628Z",
+                    "status": "current"
+                },
+                {
+                    "id": "dependencies",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "#### 启动与依赖\n\n| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |\n| --- | --- | --- | --- |\n| DSH shellEnv 与 skills 服务 | 是 | 宿主入口和调用链 | 不加载或只保留原始工具 |\n| 对应架构和版本的原生 Bohrium CLI | 按实际任务 | 外部主体接入 | 按失败状态回到原方案 |",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1195780662-dsh-bohr-cli-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1195780662:dsh-bohr-cli",
+                            "area": "code",
+                            "fingerprint": "9c055367e908a97e1dc7ed2286faad2fdcacf849"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:32:57.628Z",
+                    "status": "current"
+                },
+                {
+                    "id": "cost",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "#### 成本\n\n| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |\n| --- | --- | --- | --- |\n| 首次使用 | 宿主与外部工具环境 | 校对边界 | 耗时未测 |\n| 持续使用 | 外部主体的资源或账号 | 检查环境和结果 | 真实费用未测 |\n| 失败恢复 | 已知原环境 | 对照状态并恢复 | 用时未知 |",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1195780662-dsh-bohr-cli-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1195780662:dsh-bohr-cli",
+                            "area": "code",
+                            "fingerprint": "9c055367e908a97e1dc7ed2286faad2fdcacf849"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:32:57.628Z",
+                    "status": "current"
+                },
+                {
+                    "id": "adoption",
+                    "topic": "adoption",
+                    "basis": "interpretation",
+                    "text": "在隔离 profile 只读核对本地版本和内嵌指南，不登录或运行科研任务。无法定位或版本不符时退出并返回已验证的系统 CLI。见 [Q03](#research-q03)。",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1195780662-dsh-bohr-cli-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1195780662:dsh-bohr-cli",
+                            "area": "code",
+                            "fingerprint": "9c055367e908a97e1dc7ed2286faad2fdcacf849"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:32:57.628Z",
+                    "status": "current"
+                },
+                {
+                    "id": "value",
+                    "topic": "business_value",
+                    "basis": "interpretation",
+                    "text": "#### 效果\n\n| 效果项 | 当前证据支持 | 尚不能确定 |\n| --- | --- | --- |\n| 宿主内入口 | 固定源码可追实际接线 | 兼容范围和长期开销 |\n| 外部操作 | 基础调用分支可查 | 实际效果和生产可用性 |",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1195780662-dsh-bohr-cli-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1195780662:dsh-bohr-cli",
+                            "area": "code",
+                            "fingerprint": "9c055367e908a97e1dc7ed2286faad2fdcacf849"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:32:57.628Z",
+                    "status": "current"
+                },
+                {
+                    "id": "engineering",
+                    "topic": "engineering",
+                    "basis": "interpretation",
+                    "text": "适配器与目标工具职责分开，宿主侧路径和失败处理见 [Q02](#research-q02) 与 [Q03](#research-q03)。",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1195780662-dsh-bohr-cli-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1195780662:dsh-bohr-cli",
+                            "area": "code",
+                            "fingerprint": "9c055367e908a97e1dc7ed2286faad2fdcacf849"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:32:57.628Z",
+                    "status": "current"
+                },
+                {
+                    "id": "contribution",
+                    "topic": "mechanism",
+                    "basis": "interpretation",
+                    "text": "用平台对应的固定 CLI 依赖配置宿主 shellEnv，并同时注册一个阅读本地 CLI 指引的 Skill。 见 [Q01](#research-q01) 与 [Q02](#research-q02)。",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1195780662-dsh-bohr-cli-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1195780662:dsh-bohr-cli",
+                            "area": "code",
+                            "fingerprint": "9c055367e908a97e1dc7ed2286faad2fdcacf849"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:32:57.628Z",
+                    "status": "current"
+                },
+                {
+                    "id": "critical_question",
+                    "topic": "limitations",
+                    "basis": "design_limit",
+                    "text": "定位到平台依赖清单不保证实际原生二进制能加载；登录、联网计算、计费和任务终态均仍由 CLI 与平台负责。 见 [Q03](#research-q03)。",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1195780662-dsh-bohr-cli-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1195780662:dsh-bohr-cli",
+                            "area": "code",
+                            "fingerprint": "9c055367e908a97e1dc7ed2286faad2fdcacf849"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:32:57.628Z",
+                    "status": "current"
+                },
+                {
+                    "id": "innovation_hypothesis",
+                    "topic": "technical_innovation",
+                    "basis": "unverified",
+                    "text": "可以把二进制版本和指南实际版本放在同一回执，检验是否减少 profile 漂移。 见 [Q04](#research-q04)。",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1195780662-dsh-bohr-cli-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1195780662:dsh-bohr-cli",
+                            "area": "code",
+                            "fingerprint": "9c055367e908a97e1dc7ed2286faad2fdcacf849"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:32:57.628Z",
+                    "status": "current"
+                }
+            ],
+            "last_checked_at": "2026-12-04T03:32:57.628Z",
+            "innovation_scores": {
+                "rubric": "innovation-v1",
+                "revision": "9c055367e908a97e1dc7ed2286faad2fdcacf849",
+                "reviewed_at": "2026-12-04T03:32:57.628Z",
+                "status": "current",
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1195780662:dsh-bohr-cli",
+                        "area": "code",
+                        "fingerprint": "9c055367e908a97e1dc7ed2286faad2fdcacf849"
+                    }
+                ],
+                "technical": {
+                    "criteria": {
+                        "novelty": 9,
+                        "mechanism": 8,
+                        "transferability": 5,
+                        "simplification": 4
+                    },
+                    "basis": "interpretation",
+                    "rationale": "相对已有外部工具，接入是小幅便利。[Q02](#research-q02) 的局部调用边界有技术约束但仍继承外部主体，机制取小幅。可借鉴适配方式但绑定 DSH 及服务，迁移小幅；简化仅限入口。",
+                    "score": 26,
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1195780662-dsh-bohr-cli-source"
+                    ]
+                },
+                "business": {
+                    "criteria": {
+                        "workflow": 9,
+                        "delivery": 0,
+                        "reach": 5,
+                        "economics": null
+                    },
+                    "basis": "interpretation",
+                    "rationale": "[Q01](#research-q01) 的随包固定 CLI 与 Skill 给现有 DSH 用户提供可定位入口，省去对全局 PATH 版本的依赖；[Q02](#research-q02) 的桥接复用 CLI，交付类型未变，覆盖受支持平台与运行时限制。没有部署或命令准备成本的对照，经济分项留空。",
+                    "score": null,
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1195780662-dsh-bohr-cli-source"
+                    ]
+                }
+            },
+            "recommendation": {
+                "rubric": "adoption-v1",
+                "decision": "trial",
+                "reason": "已有 Bohrium 工作流并使用 DSH 的研究人员，可以在隔离 profile 只检查本地 CLI 版本与内置指南。相比全局安装，这个适配器能让宿主按固定平台依赖定位自己的启动器。若二进制不存在或实际版本与配置预期不符，就停用该适配器并返回已核验的系统 CLI。",
+                "criteria": {
+                    "scenario": {
+                        "score": 15,
+                        "rationale": "[Q01](#research-q01) 的 dsh/bohr-cli/package.json 20–42 行和 index.mjs 16–26 行表明，已使用 Bohrium CLI 且切换 DSH 项目的用户可反复核对宿主要用的平台版本；用已知 CLI 的帮助或版本输出作对照，目标可验，版本差异带来的实际重复摩擦缺少直接材料。"
+                    },
+                    "advantage": {
+                        "score": 13,
+                        "rationale": "[Q01](#research-q01) 的 dsh/bohr-cli/index.mjs 16–26 行和 [Q02](#research-q02) 的 28–63 行显示，固定平台包和随附 Skill 将宿主会话与全局 PATH 上不确定的版本分开，超过只提供命令入口；适配层复用原 CLI，平台和运行时不匹配时这项增量无法兑现。"
+                    },
+                    "evidence": {
+                        "score": 13,
+                        "rationale": "[Q02](#research-q02) 的 dsh/bohr-cli/index.mjs 28–63 行给出平台包定位、shellEnv 注入与缺依赖时的返回路径，结合 [Q03](#research-q03) 可把试用限于无凭据帮助或版本输出；架构和运行时兼容未经验证，没有本地执行依据进入更高档。"
+                    },
+                    "cost": {
+                        "score": 10,
+                        "rationale": "[Q03](#research-q03) 先用无凭据帮助或版本预览，出现包路径或版本偏差可退回已知系统 CLI；[Q02](#research-q02) 的 dsh/bohr-cli/index.mjs 28–63 行仍要求平台包可解析，排障、运行时与后续凭据和配额都需自行处理，退路明确但负担仅部分支持。"
+                    }
+                },
+                "score": 51,
+                "revision": "9c055367e908a97e1dc7ed2286faad2fdcacf849",
+                "reviewed_at": "2026-12-04T03:32:57.628Z",
+                "status": "current",
+                "evaluator": "ai",
+                "evidence_ids": [
+                    "2026-12-04-03-github-1195780662-dsh-bohr-cli-source"
+                ],
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1195780662:dsh-bohr-cli",
+                        "area": "code",
+                        "fingerprint": "9c055367e908a97e1dc7ed2286faad2fdcacf849"
+                    }
+                ]
+            }
+        },
+        "publication.records": {
+            "id": "github:1195780662:dsh-bohr-cli",
+            "repository": "dptech-corp/bohrium-skills",
+            "path": "dsh/bohr-cli",
+            "revision": "9c055367e908a97e1dc7ed2286faad2fdcacf849",
+            "fingerprints": {
+                "directory": "5a37b20081588be5cabdf38455ced34a020e5438ded51700f20431879ccbd2aa",
+                "code": "9c055367e908a97e1dc7ed2286faad2fdcacf849",
+                "maintenance": "1c33a468a0a24c31695d36fa17a7645a5144281bbe5eb717275aab460f3c87a8"
+            },
+            "source_urls": [
+                "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin"
+            ],
+            "status": "complete",
+            "checked_at": "2026-12-04T03:11:41Z",
+            "analysis_sha256": "c50df4ec9cdfe23b318c0ba1ebd70a6e00e071dab31159b95d62f38b1ee08e11"
+        },
+        "publication.metadata": "data/catalog/dptech-corp--bohrium-skills--dsh-bohr-cli/meta.json",
+        "publication.summaries": {
+            "text": "为 DeepSeek Harness 的 profile 提供固定版本的 Bohrium 命令行启动器，并注册读取内置指南的 Skill。",
+            "revision": "9c055367e908a97e1dc7ed2286faad2fdcacf849",
+            "source_url": "https://github.com/dptech-corp/bohrium-skills/blob/9c055367e908a97e1dc7ed2286faad2fdcacf849/README.md"
+        },
+        "publication.capabilities": {
+            "revision": "9c055367e908a97e1dc7ed2286faad2fdcacf849",
+            "items": {
+                "Skill": "指引宿主从 profile 命令行读取内置指南",
+                "后台": "为 DSH shell 提供实际的本机启动器路径"
+            },
+            "table": "| 能力 | 主要用途 | 使用条件与边界 |\n| --- | --- | --- |\n| Skill | 指引宿主从 profile 命令行读取内置指南 | 依赖目标宿主和相应外部环境 |\n| 后台 | 为 DSH shell 提供实际的本机启动器路径 | 依赖目标宿主和相应外部环境 |"
+        },
+        "publication.advice": {
+            "revision": "9c055367e908a97e1dc7ed2286faad2fdcacf849",
+            "text": "在隔离 profile 只读核对本地版本和内嵌指南，不登录或运行科研任务。无法定位或版本不符时退出并返回已验证的系统 CLI。见 [Q03](#research-q03)。"
+        },
+        "registry": "data/plugins/dptech-corp--bohrium-skills--dsh-bohr-cli",
+        "reports": "# Bohrium CLI for DSH\n\n> 为 DeepSeek Harness 的 profile 提供固定版本的 Bohrium 命令行启动器，并注册读取内置指南的 Skill。\n\n## 研究范围\n\n- **仓库**：[dptech-corp/bohrium-skills](https://github.com/dptech-corp/bohrium-skills)\n- **版本号**：0.2.2（[固定提交 9c055367e908a97e1dc7ed2286faad2fdcacf849](https://github.com/dptech-corp/bohrium-skills/tree/9c055367e908a97e1dc7ed2286faad2fdcacf849)）\n- **版本日期**：2026-12-02（固定提交日期，北京时间；不是包发布日期）\n\n## 结论状态\n\n源码支持固定子包的宿主接线与边界，目标运行时及实际效果本轮未验。\n\n## 洞察短评\n\n- **用途**：已有 Bohrium 工作流的研究人员可在 DSH 里先读该 profile 自己的 CLI 帮助和指引。 见 [Q01](#research-q01)。\n- **亮点**：用平台对应的固定 CLI 依赖配置宿主 shellEnv，并同时注册一个阅读本地 CLI 指引的 Skill。 见 [Q01](#research-q01) 与 [Q02](#research-q02)。\n- **思考**：定位到平台依赖清单不保证实际原生二进制能加载；登录、联网计算、计费和任务终态均仍由 CLI 与平台负责。 见 [Q03](#research-q03)。\n- **建议**：可以把二进制版本和指南实际版本放在同一回执，检验是否减少 profile 漂移。 见 [Q04](#research-q04)。\n\n采用建议：在隔离 profile 只读核对本地版本和内嵌指南，不登录或运行科研任务。无法定位或版本不符时退出并返回已验证的系统 CLI。见 [Q03](#research-q03)。\n\n## 核心贡献\n\n用平台对应的固定 CLI 依赖配置宿主 shellEnv，并同时注册一个阅读本地 CLI 指引的 Skill。 见 [Q01](#research-q01) 与 [Q02](#research-q02)。\n\n## 关键质疑\n\n定位到平台依赖清单不保证实际原生二进制能加载；登录、联网计算、计费和任务终态均仍由 CLI 与平台负责。 见 [Q03](#research-q03)。\n\n<a id=\"innovation\"></a>\n\n## 重点创新推演与最小验证\n\n可以把二进制版本和指南实际版本放在同一回执，检验是否减少 profile 漂移。 见 [Q04](#research-q04)。\n\n在隔离宿主对照原入口，执行最小公开样件并核对真实状态，禁止将测试计划作为本轮已执行证据。\n\n## 场景与替代办法\n\n已有 Bohrium 工作流的研究人员可在 DSH 里先读该 profile 自己的 CLI 帮助和指引。 见 [Q01](#research-q01)。\n\n基线是系统单独装 Bohrium CLI 和 Agent 技能，依靠全局 PATH 与同步更新。\n\n## 依赖与流程\n\n#### 启动与依赖\n\n| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |\n| --- | --- | --- | --- |\n| DSH shellEnv 与 skills 服务 | 是 | 宿主入口和调用链 | 不加载或只保留原始工具 |\n| 对应架构和版本的原生 Bohrium CLI | 按实际任务 | 外部主体接入 | 按失败状态回到原方案 |\n\n#### 启动步骤\n\n| 步骤 | 执行者与动作 | 成功判据或失败处理 |\n| --- | --- | --- |\n| 准备 | 隔离 profile 和固定源码 | 核对目标环境与范围 |\n| 小样 | 只试最低权限路径 | 记录外部工具真实结果 |\n| 退出 | 停用桥接并回原工具 | 核对宿主无附带执行 |\n\n## 成本与效果\n\n#### 成本\n\n| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |\n| --- | --- | --- | --- |\n| 首次使用 | 宿主与外部工具环境 | 校对边界 | 耗时未测 |\n| 持续使用 | 外部主体的资源或账号 | 检查环境和结果 | 真实费用未测 |\n| 失败恢复 | 已知原环境 | 对照状态并恢复 | 用时未知 |\n\n#### 效果\n\n| 效果项 | 当前证据支持 | 尚不能确定 |\n| --- | --- | --- |\n| 宿主内入口 | 固定源码可追实际接线 | 兼容范围和长期开销 |\n| 外部操作 | 基础调用分支可查 | 实际效果和生产可用性 |\n\n## 研究问题与完整回答\n\n**插件研究总目标**：这个子包怎样让 DSH 调用 profile 的本地 Bohrium CLI，安装、权限和业务验证各在哪一层？\n\n<a id=\"research-q01\"></a>\n\n### Q01 · 哪些用户需要 profile 自己的 Bohrium CLI？\n\n**研究主题**：场景与需求、贡献与相对优势\n\n#### 完整回答\n\n已有 Bohrium 流程并希望固定本团队 DSH 配置的研究人员，可以从与该配置同版本的命令行指引读取真实支持范围。相对全局 PATH，增量在于依赖解析从插件包起步，因此多个配置更容易知道命令由哪一安装提供。仓库原有业务技能和此包注册的一个指南 Skill 是不同交付；该子包没有收录业务技能包内的每个文件。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[dsh/bohr-cli/package.json:20-42](https://github.com/dptech-corp/bohrium-skills/blob/9c055367e908a97e1dc7ed2286faad2fdcacf849/dsh/bohr-cli/package.json#L20-L42)\n\n仅发入口、补丁与固定版本平台依赖。\n\n<details>\n<summary>查看原文（23行）</summary>\n\n```text\n  \"exports\": {\n    \".\": \"./index.mjs\",\n    \"./package.json\": \"./package.json\"\n  },\n  \"files\": [\n    \"index.mjs\",\n    \"cordis.patch.yml\"\n  ],\n  \"engines\": {\n    \"node\": \">=22\"\n  },\n  \"dsh\": {\n    \"bundle\": {\n      \"patch\": \"./cordis.patch.yml\"\n    }\n  },\n  \"optionalDependencies\": {\n    \"@dptech-corp/bohr-cli-darwin-amd64\": \"2.9.68\",\n    \"@dptech-corp/bohr-cli-darwin-arm64\": \"2.9.68\",\n    \"@dptech-corp/bohr-cli-linux-amd64\": \"2.9.68\",\n    \"@dptech-corp/bohr-cli-linux-arm64\": \"2.9.68\",\n    \"@dptech-corp/bohr-cli-windows-amd64\": \"2.9.68\",\n    \"@dptech-corp/bohr-cli-windows-arm64\": \"2.9.68\"\n```\n\n</details>\n\n**依据 2 · 源码核查**：[dsh/bohr-cli/index.mjs:16-26](https://github.com/dptech-corp/bohrium-skills/blob/9c055367e908a97e1dc7ed2286faad2fdcacf849/dsh/bohr-cli/index.mjs#L16-L26)\n\n注册的指南说明如何借用实际二进制。\n\n<details>\n<summary>查看原文（11行）</summary>\n\n```text\nexport const name = 'bohr-cli';\nexport const inject = ['shellEnv', 'skills'];\n\nconst PLATFORMS = { darwin: 'darwin', linux: 'linux', win32: 'windows' };\nconst ARCHITECTURES = { x64: 'amd64', arm64: 'arm64' };\nconst invoke = '\"$DSH_BOHR_CLI\"';\nconst content = [\n  `The Bohrium CLI installed in this profile is \\`bohr\\`. Run it through the shell tool as \\`${invoke} <command>\\`.`,\n  `Find its embedded guides with \\`${invoke} guide list -o json\\`, read one with \\`${invoke} guide read <name> -o json\\`, and a file it references with \\`${invoke} guide read <name> <relative-path> -o json\\`.`,\n  'This bundle installs the CLI binary and its guides only. Companion programs are optional and stay with the CLI: install one with `bohr extension install <tool>` (macOS Lobster Web: `bohr agents local install`) when a workflow asks for it.',\n].join('\\n\\n');\n```\n\n</details>\n\n#### 缺口\n\n- 没有真实实验室维护工时\n  **影响**：不能判断全局安装和 profile 固定的相对收益\n  **进一步探讨**：用普通无账号任务对照系统与 profile 指引版本\n\n<a id=\"research-q02\"></a>\n\n### Q02 · 二进制如何定位并进入宿主工具？\n\n**研究主题**：功能与机制、工程质量与复用\n\n#### 完整回答\n\n用 process 平台与架构映射包名，从插件本身查目标 npm 清单，再拼出该包 bin 下的系统可执行文件。成功时把路径交给 shellEnv，并注册一个 bundled Skill；该插件没有注册直接执行的模型工具，没有安装后脚本。用户请求仍通过 DSH 原生 shell 和审批。二进制没有随 JS 代码执行或自检，清单成功解析不证明程序本身可运行。找不到匹配架构或依赖时，仅日志告警后不注册，profile 可继续加载。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[dsh/bohr-cli/package.json:20-42](https://github.com/dptech-corp/bohrium-skills/blob/9c055367e908a97e1dc7ed2286faad2fdcacf849/dsh/bohr-cli/package.json#L20-L42)\n\n组件导出、node 约束与六个平台可选依赖。\n\n<details>\n<summary>查看原文（23行）</summary>\n\n```text\n  \"exports\": {\n    \".\": \"./index.mjs\",\n    \"./package.json\": \"./package.json\"\n  },\n  \"files\": [\n    \"index.mjs\",\n    \"cordis.patch.yml\"\n  ],\n  \"engines\": {\n    \"node\": \">=22\"\n  },\n  \"dsh\": {\n    \"bundle\": {\n      \"patch\": \"./cordis.patch.yml\"\n    }\n  },\n  \"optionalDependencies\": {\n    \"@dptech-corp/bohr-cli-darwin-amd64\": \"2.9.68\",\n    \"@dptech-corp/bohr-cli-darwin-arm64\": \"2.9.68\",\n    \"@dptech-corp/bohr-cli-linux-amd64\": \"2.9.68\",\n    \"@dptech-corp/bohr-cli-linux-arm64\": \"2.9.68\",\n    \"@dptech-corp/bohr-cli-windows-amd64\": \"2.9.68\",\n    \"@dptech-corp/bohr-cli-windows-arm64\": \"2.9.68\"\n```\n\n</details>\n\n**依据 2 · 源码核查**：[dsh/bohr-cli/index.mjs:28-48](https://github.com/dptech-corp/bohrium-skills/blob/9c055367e908a97e1dc7ed2286faad2fdcacf849/dsh/bohr-cli/index.mjs#L28-L48)\n\n固定平台映射和不支持时软退出。\n\n<details>\n<summary>查看原文（21行）</summary>\n\n```text\n/** Absolute path of the native launcher installed for this host. */\nfunction launcher() {\n  const platform = PLATFORMS[process.platform];\n  const arch = ARCHITECTURES[process.arch];\n  if (platform === undefined || arch === undefined) {\n    throw new Error(`no Bohrium CLI binary for ${process.platform}-${process.arch}`);\n  }\n  const manifest = createRequire(import.meta.url)\n    .resolve(`@dptech-corp/bohr-cli-${platform}-${arch}/package.json`);\n  return join(dirname(manifest), 'bin', process.platform === 'win32' ? 'bohr.exe' : 'bohr');\n}\n\nexport function apply(ctx) {\n  let cli;\n  try {\n    cli = launcher();\n  } catch (error) {\n    // A host without a matching platform package must not take the whole\n    // profile down with it.\n    ctx.logger?.warn?.(`[bohr-cli] ${String(error)}`);\n    return;\n```\n\n</details>\n\n**依据 3 · 源码核查**：[dsh/bohr-cli/index.mjs:50-63](https://github.com/dptech-corp/bohrium-skills/blob/9c055367e908a97e1dc7ed2286faad2fdcacf849/dsh/bohr-cli/index.mjs#L50-L63)\n\n注入变量和实际注册一个 Skill。\n\n<details>\n<summary>查看原文（14行）</summary>\n\n```text\n  ctx.shellEnv.register({\n    name,\n    variables: {\n      DSH_BOHR_CLI: { description: 'Absolute path of the native bohr binary this bundle installed for the current host.' },\n    },\n    resolve: () => ({ DSH_BOHR_CLI: cli }),\n  });\n  ctx.skills.register({\n    name,\n    description: 'Run the Bohrium CLI installed in this profile; the guides it carries hold the platform workflows.',\n    content,\n    source: 'bundled',\n    provider: name,\n  });\n```\n\n</details>\n\n#### 缺口\n\n- 未下载或运行固定原生依赖\n  **影响**：不能报告六平台均可启动\n  **进一步探讨**：授权后在相同版本目标平台验证启动器本身和一个帮助调用\n\n<a id=\"research-q03\"></a>\n\n### Q03 · 何时试用才不发生真实业务操作？\n\n**研究主题**：缺陷与关键质疑、依赖、兼容与流程、效果与总成本、采用判断\n\n#### 完整回答\n\n在隔离 profile 使用固定平台版本，只验证本地 CLI 帮助或内嵌指引。真账户登录、试算、付费和远端任务不属于这个工作单元。首次需准备相应架构依赖和宿主 shell，持续需配置真实凭证时要另行确认；不匹配依赖会不注册，自身故障尽力保持 profile 可用。若路径或帮助的版本和预期不一致，停止试用并回到已确认的系统 CLI。不以帮助打印成功推导任务提交或计算成功。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[dsh/bohr-cli/index.mjs:1-11](https://github.com/dptech-corp/bohrium-skills/blob/9c055367e908a97e1dc7ed2286faad2fdcacf849/dsh/bohr-cli/index.mjs#L1-L11)\n\n适配器说明执行仍经过宿主 shell。\n\n<details>\n<summary>查看原文（11行）</summary>\n\n```text\n/**\n * Public DSH adapter for the Bohrium CLI, carrying no install scripts.\n *\n * It depends on the six published platform packages — the same binaries the\n * `@dptech-corp/bohr-cli` launcher runs — so a profile install pulls exactly\n * one native `bohr` binary for the current host and nothing that pnpm's build\n * policy has to approve. Guides stay inside the binary and are read through\n * `bohr guide`; no Bohrium documentation is copied here.\n *\n * Registers no tool: every command keeps running through the host's own shell\n * tool and its approval flow.\n```\n\n</details>\n\n**依据 2 · 源码核查**：[dsh/bohr-cli/index.mjs:40-63](https://github.com/dptech-corp/bohrium-skills/blob/9c055367e908a97e1dc7ed2286faad2fdcacf849/dsh/bohr-cli/index.mjs#L40-L63)\n\n缺包故障和实际注册的对照。\n\n<details>\n<summary>查看原文（24行）</summary>\n\n```text\nexport function apply(ctx) {\n  let cli;\n  try {\n    cli = launcher();\n  } catch (error) {\n    // A host without a matching platform package must not take the whole\n    // profile down with it.\n    ctx.logger?.warn?.(`[bohr-cli] ${String(error)}`);\n    return;\n  }\n  ctx.shellEnv.register({\n    name,\n    variables: {\n      DSH_BOHR_CLI: { description: 'Absolute path of the native bohr binary this bundle installed for the current host.' },\n    },\n    resolve: () => ({ DSH_BOHR_CLI: cli }),\n  });\n  ctx.skills.register({\n    name,\n    description: 'Run the Bohrium CLI installed in this profile; the guides it carries hold the platform workflows.',\n    content,\n    source: 'bundled',\n    provider: name,\n  });\n```\n\n</details>\n\n**依据 3 · 源码核查**：[dsh/bohr-cli/package.json:28-42](https://github.com/dptech-corp/bohrium-skills/blob/9c055367e908a97e1dc7ed2286faad2fdcacf849/dsh/bohr-cli/package.json#L28-L42)\n\nNode 限制与准确的二进制声明版本。\n\n<details>\n<summary>查看原文（15行）</summary>\n\n```text\n  \"engines\": {\n    \"node\": \">=22\"\n  },\n  \"dsh\": {\n    \"bundle\": {\n      \"patch\": \"./cordis.patch.yml\"\n    }\n  },\n  \"optionalDependencies\": {\n    \"@dptech-corp/bohr-cli-darwin-amd64\": \"2.9.68\",\n    \"@dptech-corp/bohr-cli-darwin-arm64\": \"2.9.68\",\n    \"@dptech-corp/bohr-cli-linux-amd64\": \"2.9.68\",\n    \"@dptech-corp/bohr-cli-linux-arm64\": \"2.9.68\",\n    \"@dptech-corp/bohr-cli-windows-amd64\": \"2.9.68\",\n    \"@dptech-corp/bohr-cli-windows-arm64\": \"2.9.68\"\n```\n\n</details>\n\n#### 缺口\n\n- 没有真实网络、账号或费用数据\n  **影响**：不能建议持续计算或保证 SLA\n  **进一步探讨**：授权后只读核对内嵌指南及本机版本提示\n\n<a id=\"research-q04\"></a>\n\n### Q04 · 展示二进制及指南版本是否减少环境漂移？\n\n**研究主题**：新假设与验证\n\n#### 完整回答\n\n可在准备检查报告所选平台、安装位置和帮助指南的版本，使用户容易辨别另一个环境是否误用了系统 PATH。对照现有告警与新报告，比较主动模拟两种 CLI 版本的误判和定位时间。无法取得真实版本或把包版本误当二进制版本时，不接受。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[dsh/bohr-cli/package.json:36-42](https://github.com/dptech-corp/bohrium-skills/blob/9c055367e908a97e1dc7ed2286faad2fdcacf849/dsh/bohr-cli/package.json#L36-L42)\n\n声明的 CLI 发布版本是有效期有限的固定依据。\n\n```text\n  \"optionalDependencies\": {\n    \"@dptech-corp/bohr-cli-darwin-amd64\": \"2.9.68\",\n    \"@dptech-corp/bohr-cli-darwin-arm64\": \"2.9.68\",\n    \"@dptech-corp/bohr-cli-linux-amd64\": \"2.9.68\",\n    \"@dptech-corp/bohr-cli-linux-arm64\": \"2.9.68\",\n    \"@dptech-corp/bohr-cli-windows-amd64\": \"2.9.68\",\n    \"@dptech-corp/bohr-cli-windows-arm64\": \"2.9.68\"\n```\n\n**依据 2 · 源码核查**：[dsh/bohr-cli/index.mjs:29-37](https://github.com/dptech-corp/bohrium-skills/blob/9c055367e908a97e1dc7ed2286faad2fdcacf849/dsh/bohr-cli/index.mjs#L29-L37)\n\n实际二进制位置由平台依赖决定。\n\n```text\nfunction launcher() {\n  const platform = PLATFORMS[process.platform];\n  const arch = ARCHITECTURES[process.arch];\n  if (platform === undefined || arch === undefined) {\n    throw new Error(`no Bohrium CLI binary for ${process.platform}-${process.arch}`);\n  }\n  const manifest = createRequire(import.meta.url)\n    .resolve(`@dptech-corp/bohr-cli-${platform}-${arch}/package.json`);\n  return join(dirname(manifest), 'bin', process.platform === 'win32' ? 'bohr.exe' : 'bohr');\n```\n\n#### 缺口\n\n- 统一回执尚未实现或受控验证\n  **影响**：不能代表已实现的插件能力\n  **进一步探讨**：在两种隔离环境比较报告所示与 CLI 所见版本\n\n## 工程统计\n\n统计范围：git tracked files at exact commit; component scope only；组件：dsh/bohr-cli；内容摘要：33110123460ea456a15d3b70ecbb573440f1127e0d22505815f3954d19beaced。sloc 0.3.2，TypeScript 5.9.3。\n\n仅统计 Markdown 和指定的 JavaScript／TypeScript 扩展名；Python 等其他语言不纳入，表格不代表全语言代码规模。\n\n| 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |\n|---|---|---:|---:|---:|---:|---:|\n| .mjs | source | 1 | 64 | 45 | 15 | — |\n\n排除 0 项，解析错误 0 项；默认排除规则是启发式，源文件与打包产物可能重复，不能从行数推算原创量或工时。Markdown 字数与代码行分别计量，未知不填0。\n\n## 能力清单\n\n| 能力 | 主要用途 | 使用条件与边界 |\n| --- | --- | --- |\n| Skill | 指引宿主从 profile 命令行读取内置指南 | 依赖目标宿主和相应外部环境 |\n| 后台 | 为 DSH shell 提供实际的本机启动器路径 | 依赖目标宿主和相应外部环境 |\n\n## 工程亮点\n\n适配器与目标工具职责分开，宿主侧路径和失败处理见 [Q02](#research-q02) 与 [Q03](#research-q03)。\n\n## 验证与边界\n\n- 已检查：作者 README、包清单、源码路径 dsh/bohr-cli/package.json、dsh/bohr-cli/index.mjs 及固定范围 inventory；组件：dsh/bohr-cli。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。\n- 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。\n- 边界：只核对固定 DSH 子包及直接调用边界，不把上游业务或目标服务交付作为已验收。\n- 下一步：在隔离宿主对照原入口，执行最小公开样件并核对真实状态，禁止将测试计划作为本轮已执行证据。\n"
+    },
+    "artifacts": {
+        "data/runs/2026-12-04-03/dptech-corp--bohrium-skills--dsh-bohr-cli/REVIEWED-SOURCE.json": {
+            "content": "{\n  \"repository\": \"dptech-corp/bohrium-skills\",\n  \"revision\": \"9c055367e908a97e1dc7ed2286faad2fdcacf849\",\n  \"component\": \"dsh/bohr-cli\",\n  \"inspected_paths\": [\n    \"dsh/bohr-cli/package.json\",\n    \"README.md\",\n    \"package.json\",\n    \"dsh/bohr-cli/index.mjs\"\n  ],\n  \"research_questions\": {\n    \"goal\": \"这个子包怎样让 DSH 调用 profile 的本地 Bohrium CLI，安装、权限和业务验证各在哪一层？\",\n    \"questions\": [\n      {\n        \"id\": \"Q01\",\n        \"topics\": [\n          \"scenario\",\n          \"contribution\"\n        ],\n        \"question\": \"哪些用户需要 profile 自己的 Bohrium CLI？\",\n        \"answer\": \"已有 Bohrium 流程并希望固定本团队 DSH 配置的研究人员，可以从与该配置同版本的命令行指引读取真实支持范围。相对全局 PATH，增量在于依赖解析从插件包起步，因此多个配置更容易知道命令由哪一安装提供。仓库原有业务技能和此包注册的一个指南 Skill 是不同交付；该子包没有收录业务技能包内的每个文件。\",\n        \"evidence\": [\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"dsh/bohr-cli/package.json\",\n            \"line_start\": 20,\n            \"line_end\": 42,\n            \"observation\": \"仅发入口、补丁与固定版本平台依赖。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"dsh/bohr-cli/index.mjs\",\n            \"line_start\": 16,\n            \"line_end\": 26,\n            \"observation\": \"注册的指南说明如何借用实际二进制。\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"没有真实实验室维护工时\",\n            \"impact\": \"不能判断全局安装和 profile 固定的相对收益\",\n            \"next_step\": \"用普通无账号任务对照系统与 profile 指引版本\"\n          }\n        ],\n        \"status\": \"partial\"\n      },\n      {\n        \"id\": \"Q02\",\n        \"topics\": [\n          \"mechanism\",\n          \"engineering\"\n        ],\n        \"question\": \"二进制如何定位并进入宿主工具？\",\n        \"answer\": \"用 process 平台与架构映射包名，从插件本身查目标 npm 清单，再拼出该包 bin 下的系统可执行文件。成功时把路径交给 shellEnv，并注册一个 bundled Skill；该插件没有注册直接执行的模型工具，没有安装后脚本。用户请求仍通过 DSH 原生 shell 和审批。二进制没有随 JS 代码执行或自检，清单成功解析不证明程序本身可运行。找不到匹配架构或依赖时，仅日志告警后不注册，profile 可继续加载。\",\n        \"evidence\": [\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"dsh/bohr-cli/package.json\",\n            \"line_start\": 20,\n            \"line_end\": 42,\n            \"observation\": \"组件导出、node 约束与六个平台可选依赖。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"dsh/bohr-cli/index.mjs\",\n            \"line_start\": 28,\n            \"line_end\": 48,\n            \"observation\": \"固定平台映射和不支持时软退出。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"dsh/bohr-cli/index.mjs\",\n            \"line_start\": 50,\n            \"line_end\": 63,\n            \"observation\": \"注入变量和实际注册一个 Skill。\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"未下载或运行固定原生依赖\",\n            \"impact\": \"不能报告六平台均可启动\",\n            \"next_step\": \"授权后在相同版本目标平台验证启动器本身和一个帮助调用\"\n          }\n        ],\n        \"status\": \"partial\"\n      },\n      {\n        \"id\": \"Q03\",\n        \"topics\": [\n          \"limitations\",\n          \"dependencies\",\n          \"cost\",\n          \"adoption\"\n        ],\n        \"question\": \"何时试用才不发生真实业务操作？\",\n        \"answer\": \"在隔离 profile 使用固定平台版本，只验证本地 CLI 帮助或内嵌指引。真账户登录、试算、付费和远端任务不属于这个工作单元。首次需准备相应架构依赖和宿主 shell，持续需配置真实凭证时要另行确认；不匹配依赖会不注册，自身故障尽力保持 profile 可用。若路径或帮助的版本和预期不一致，停止试用并回到已确认的系统 CLI。不以帮助打印成功推导任务提交或计算成功。\",\n        \"evidence\": [\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"dsh/bohr-cli/index.mjs\",\n            \"line_start\": 1,\n            \"line_end\": 11,\n            \"observation\": \"适配器说明执行仍经过宿主 shell。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"dsh/bohr-cli/index.mjs\",\n            \"line_start\": 40,\n            \"line_end\": 63,\n            \"observation\": \"缺包故障和实际注册的对照。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"dsh/bohr-cli/package.json\",\n            \"line_start\": 28,\n            \"line_end\": 42,\n            \"observation\": \"Node 限制与准确的二进制声明版本。\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"没有真实网络、账号或费用数据\",\n            \"impact\": \"不能建议持续计算或保证 SLA\",\n            \"next_step\": \"授权后只读核对内嵌指南及本机版本提示\"\n          }\n        ],\n        \"status\": \"partial\"\n      },\n      {\n        \"id\": \"Q04\",\n        \"topics\": [\n          \"hypothesis\"\n        ],\n        \"question\": \"展示二进制及指南版本是否减少环境漂移？\",\n        \"answer\": \"可在准备检查报告所选平台、安装位置和帮助指南的版本，使用户容易辨别另一个环境是否误用了系统 PATH。对照现有告警与新报告，比较主动模拟两种 CLI 版本的误判和定位时间。无法取得真实版本或把包版本误当二进制版本时，不接受。\",\n        \"evidence\": [\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"dsh/bohr-cli/package.json\",\n            \"line_start\": 36,\n            \"line_end\": 42,\n            \"observation\": \"声明的 CLI 发布版本是有效期有限的固定依据。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"dsh/bohr-cli/index.mjs\",\n            \"line_start\": 29,\n            \"line_end\": 37,\n            \"observation\": \"实际二进制位置由平台依赖决定。\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"统一回执尚未实现或受控验证\",\n            \"impact\": \"不能代表已实现的插件能力\",\n            \"next_step\": \"在两种隔离环境比较报告所示与 CLI 所见版本\"\n          }\n        ],\n        \"status\": \"partial\"\n      }\n    ]\n  },\n  \"files\": [\n    {\n      \"path\": \"dsh/bohr-cli/package.json\",\n      \"content\": \"{\\n  \\\"name\\\": \\\"@dptech-corp/bohrium-dsh-bohr-cli\\\",\\n  \\\"version\\\": \\\"0.2.2\\\",\\n  \\\"description\\\": \\\"Bohrium CLI inside DeepSeek Harness: the profile's own bohr launcher and the guides it carries.\\\",\\n  \\\"type\\\": \\\"module\\\",\\n  \\\"license\\\": \\\"MIT\\\",\\n  \\\"author\\\": \\\"DP Technology\\\",\\n  \\\"homepage\\\": \\\"https://github.com/dptech-corp/bohrium-skills\\\",\\n  \\\"repository\\\": {\\n    \\\"type\\\": \\\"git\\\",\\n    \\\"url\\\": \\\"git+https://github.com/dptech-corp/bohrium-skills.git\\\",\\n    \\\"directory\\\": \\\"dsh/bohr-cli\\\"\\n  },\\n  \\\"keywords\\\": [\\n    \\\"bohrium\\\",\\n    \\\"bohr\\\",\\n    \\\"cli\\\",\\n    \\\"dsh\\\"\\n  ],\\n  \\\"exports\\\": {\\n    \\\".\\\": \\\"./index.mjs\\\",\\n    \\\"./package.json\\\": \\\"./package.json\\\"\\n  },\\n  \\\"files\\\": [\\n    \\\"index.mjs\\\",\\n    \\\"cordis.patch.yml\\\"\\n  ],\\n  \\\"engines\\\": {\\n    \\\"node\\\": \\\">=22\\\"\\n  },\\n  \\\"dsh\\\": {\\n    \\\"bundle\\\": {\\n      \\\"patch\\\": \\\"./cordis.patch.yml\\\"\\n    }\\n  },\\n  \\\"optionalDependencies\\\": {\\n    \\\"@dptech-corp/bohr-cli-darwin-amd64\\\": \\\"2.9.68\\\",\\n    \\\"@dptech-corp/bohr-cli-darwin-arm64\\\": \\\"2.9.68\\\",\\n    \\\"@dptech-corp/bohr-cli-linux-amd64\\\": \\\"2.9.68\\\",\\n    \\\"@dptech-corp/bohr-cli-linux-arm64\\\": \\\"2.9.68\\\",\\n    \\\"@dptech-corp/bohr-cli-windows-amd64\\\": \\\"2.9.68\\\",\\n    \\\"@dptech-corp/bohr-cli-windows-arm64\\\": \\\"2.9.68\\\"\\n  },\\n  \\\"devDependencies\\\": {\\n    \\\"yaml\\\": \\\"^2.8.0\\\"\\n  }\\n}\\n\"\n    },\n    {\n      \"path\": \"README.md\",\n      \"content\": \"# Bohrium Skills\\n\\n通过 [Bohrium CLI（`bohr`）](https://www.bohrium.com/bohr-cli/intro) 使用 Bohrium 科研计算平台的 Agent Skills。\\n\\n[English](README_EN.md)\\n\\n本仓库提供 17 组完整的 CLI 原生 Skill 包：主文档包含任务流程、命令示例、计费与恢复规则，配套 `references/` 和已有的 `agents/openai.yaml` 一并分发。来源锁定为正式发布的 `bohr 2.9.68`，见 [来源锁文件](cli-skills.lock.json)。\\n\\n## 1. 安装并登录 Bohrium CLI\\n\\n```bash\\nnpm install -g @dptech-corp/bohr-cli@latest\\nbohr --version\\nbohr auth login\\nbohr doctor\\n```\\n\\n支持 macOS、Linux 和 Windows 的 x64 / arm64。安装 Skill 与安装 `bohr` 是两个步骤；Skill 本身不包含 CLI。本次核验版本为 **2.9.68**，推荐使用最新正式版。\\n\\n登录由 CLI 引导用户完成浏览器授权。服务端或无交互环境先运行 `bohr auth login --help` 查看当前登录方式；按环境既有方式向 CLI 提供凭据，不把密钥写进 Skill、仓库或对话。\\n\\n## 2. 安装 Skill\\n\\n`bohr skills local install` 已包含在 Bohrium CLI 中，无需另装 Skill 安装器。选择下面一种方式：\\n\\n### Gemini CLI 扩展\\n\\n```bash\\ngemini extensions install https://github.com/dptech-corp/bohrium-skills\\n```\\n\\n扩展提供英文版 Skills 和 `bohrium-setup`。使用前仍需单独安装 `bohr` 并登录，见上方步骤。\\n\\n### Claude Code 插件\\n\\n安装英文版 Skills：\\n\\n```text\\n/plugin marketplace add dptech-corp/bohrium-skills\\n/plugin install bohrium-skills@bohrium\\n```\\n\\n### Agent Plugins / Codex marketplace\\n\\n本仓库同时是 [Agent Plugins 1.0](https://agent-plugins.org/) 包（根目录 `plugin.json`，`skills/` 指向英文 Skills）。在 Codex 中可先加 marketplace 再安装：\\n\\n```bash\\ncodex plugin marketplace add dptech-corp/bohrium-skills\\ncodex plugin add bohrium-skills@bohrium\\n```\\n\\n也可 clone 后把 Codex 指到仓库根目录（含 `.agents/plugins/marketplace.json`）。\\n\\n安装后请先跑 **bohrium-setup**（Codex/ChatGPT 的 onboarding skill）：让 agent 安装 `bohr`、完成登录并执行 `bohr doctor`，再使用其他 Bohrium Skill。\\n\\n### DSH 原生插件\\n\\nDSH 用户可以安装一个包含全部 17 个业务 Skill 和 `bohrium-setup` 的原生插件。插件包位于 `skills/`，复用同一份完整内容，不运行旧安装器。作为外部插件分发，不按 DSH 版本限制安装。\\n\\n安装、添加索引源、更新与卸载步骤见 [DSH 接入指南](docs/dsh.md)。插件仍需单独安装并登录 `bohr`；请先运行 `bohrium-setup`。另有只提供 CLI 的独立包 `dsh/bohr-cli`，把 `bohr` 固定在 profile 内，安装命令与升级规则见同一指南。索引需要用户主动添加，公开地址为 https://dptech-corp.github.io/bohrium-skills/index.json 。\\n\\n### Codex、Claude Code 或 DSH\\n\\n获取本仓库，安装需要的 Skill，例如中文版论文检索：\\n\\n```bash\\ngit clone https://github.com/dptech-corp/bohrium-skills.git\\ncd bohrium-skills\\nbohr skills local install ./zh/bohrium-paper-search --target codex --scope user\\n```\\n\\n`--target` 可选 `codex`、`claude` 或 `dsh`；英文版将 `zh/` 改为 `en/`。同一个 Skill 选择一种语言，安装后按回执提示重新加载 Agent。`bohr` 内置的指引可直接通过 `bohr guide` 读取；让外部 Agent 发现本仓库的 Skills，仍需完成上面的安装。\\n\\n安装后直接向 Agent 描述任务，例如：\\n\\n> 帮我检索 2020 年以来锂金属电池 SEI 相关论文，整理标题、年份、DOI 和摘要；付费检索前先告诉我预计费用。\\n\\n包结构、整套安装及旧安装器说明见[详细指南](docs/cli.md)。\\n\\n## Skill 清单\\n\\n公开 Skill 名称保留为 `bohrium-*`；CLI 内嵌指引使用 `bohr-*`，对应关系如下。\\n\\n| Skill | 命令入口 | 内嵌指引 | 用途 |\\n|-------|----------|----------|------|\\n| [bohrium-setup](skills/bohrium-setup/SKILL.md) | `bohr` 安装 / `auth` / `doctor` | — | 安装 CLI、登录、体检，再交给具体 Skill |\\n| [bohrium-job](zh/bohrium-job/SKILL.md) | `bohr job` | `bohr-job` | 计算任务、日志与结果 |\\n| [bohrium-node](zh/bohrium-node/SKILL.md) | `bohr node` | `bohr-node` | 交互式开发节点 |\\n| [bohrium-dataset](zh/bohrium-dataset/SKILL.md) | `bohr dataset` | `bohr-dataset` | 数据集上传、版本查询与续传下载 |\\n| [bohrium-file](zh/bohrium-file/SKILL.md) | `bohr file` | `bohr-file` | personal/share 文件盘 |\\n| [bohrium-database](zh/bohrium-database/SKILL.md) | `bohr database` | `bohr-database` | 科学数据库与表结构 |\\n| [bohrium-image](zh/bohrium-image/SKILL.md) | `bohr image` | `bohr-image` | 容器镜像、构建与快照 |\\n| [bohrium-project](zh/bohrium-project/SKILL.md) | `bohr project` | `bohr-project` | 项目查询、创建、删除及成员查询 |\\n| [bohrium-knowledge-base](zh/bohrium-knowledge-base/SKILL.md) | `bohr kb` | `bohr-knowledge-base` | 知识库、文档上传与库内检索 |\\n| [bohrium-paper-search](zh/bohrium-paper-search/SKILL.md) | `bohr paper` | `bohr-paper-search` | 论文与专利检索 |\\n| [bohrium-pdf-parser](zh/bohrium-pdf-parser/SKILL.md) | `bohr pdf` | `bohr-pdf-parse` | PDF 解析与结果查询 |\\n| [bohrium-scholar-search](zh/bohrium-scholar-search/SKILL.md) | `bohr scholar` | `bohr-scholar-search` | 学者检索与画像 |\\n| [bohrium-sciencepedia](zh/bohrium-sciencepedia/SKILL.md) | `bohr wiki` | `bohr-wiki` | 科学词条、课程与图谱 |\\n| [bohrium-tools](zh/bohrium-tools/SKILL.md) | `bohr wiki tools` | `bohr-tools` | 科学工具检索与详情 |\\n| [bohrium-web-search](zh/bohrium-web-search/SKILL.md) | `bohr search` | `bohr-web-search` | 公开网页搜索 |\\n| [bohrium-sandbox](zh/bohrium-sandbox/SKILL.md) | `bohr sandbox` | `bohr-sandbox` | 云沙箱、执行与文件传输 |\\n| [bohrium-lkm](zh/bohrium-lkm/SKILL.md) | `bohr lkm` | `bohr-lkm` | 知识、论断、推理链与证据 |\\n| [bohrium-mentor](zh/bohrium-mentor/SKILL.md) | `bohr agents mentor` | `bohr-mentor` | 文献支持的科学问答 |\\n\\n## 执行与计费\\n\\n- 业务操作前读取安装包内的任务流程和相关本地参考，再用具体命令的 `--help` 确认参数。\\n- Skill 内的价目和例子属于锁定版本；调用前按指引使用 `bohr billing pricing` 核对当前费用、支付来源和用户授权，不凭缺失的扣费字段推算实际收费。\\n- `--yes` 仅用于已授权的具体操作；命令支持 `--dry-run` 时可先预览。自动化业务调用使用 `-o json`，同时检查退出码、`ok` 和业务状态。\\n- 异步请求已受理不代表操作成功；按指引验证终态和结果。CLI 缺少能力时报告缺口，不自动改为直接调用 API。\\n\\n## 从旧 API 版迁移\\n\\n原有的 17 个 Skill 名称、语言目录和 Claude 安装入口保留，内容已统一改为 CLI 版。旧版附带的 Python API 客户端、示例请求文件和 API 冒烟脚本已移除，`requirements.txt` 也随之退役。使用这些旧脚本的自动化需要改用 CLI，参数以当前帮助为准。\\n\\n通过 GitHub 安装方式更新同名 Skill 后，按上面的安装和登录步骤准备 `bohr`。旧脚本可从 Git 历史追溯；历史 API 验证记录不作为当前 CLI 版的验收结果。[OpenAPI 规范](docs/api/README.md) 继续独立维护，本次不修改其接口定义或发布路径。\\n\\n## 内容来源与验证\\n\\n`cli-skills.lock.json` 记录来源 npm 包、正式版本、gitHead、公开名称与内嵌 guide 映射，以及完整文件清单。每种语言有 64 个文件：17 份主文档、31 份参考文档、16 份源包已有的 Agent 元数据。\\n\\n英文主文档和参考文件取自同版本已发布 CLI。公开适配包括名称、运行依赖、代理占位符及逐项记录在锁文件 `patches` 中的修正与任务流程。参照 LKM，其他 16 个主文档补充按目标选路径、实际 ID 或结果的交接、完成标准和恢复步骤；这些内容按同版本实现核对，保留原生详细参考。已知修正包括 Wenyon 实例挂载、输出格式、Paper 翻页限制、Tools 分类与工具键的区分，以及 Web 上游结果容器。\\n\\n更新时以正式 npm 产物为源导出选定 guide 的完整树，更新锁文件并复核中文正文；按本仓库既有检查与发布流程交付。CI 使用真实发布版逐文件对比英文包、核对完整参考与界面元数据，检查中英文代码示例、本地链接/锚点、关键流程边界，以及安装器在隔离目录中复制全部文件的结果。测试不调用业务 API，不能替代真实 Agent 业务验收。见 [.github/workflows/check.yml](.github/workflows/check.yml)。\\n\\n## 帮助\\n\\n- [Bohrium CLI 产品介绍](https://www.bohrium.com/bohr-cli/intro)\\n- [CLI 安装文档](https://docs.bohrium.com/docs/bohrctl/install/)\\n- [CLI 计费说明](https://docs.bohrium.com/docs/bohrctl/pricing)\\n- [CLI npm 包](https://www.npmjs.com/package/@dptech-corp/bohr-cli)\\n\\n## License\\n\\nMIT\\n\"\n    },\n    {\n      \"path\": \"package.json\",\n      \"content\": \"{\\n  \\\"name\\\": \\\"bohrium-skills-cli\\\",\\n  \\\"version\\\": \\\"0.2.2\\\",\\n  \\\"description\\\": \\\"CLI installer and updater for the bundled Bohrium skills set.\\\",\\n  \\\"license\\\": \\\"MIT\\\",\\n  \\\"bin\\\": {\\n    \\\"bohrium-skills-cli\\\": \\\"bin/bohrium-skills-cli\\\"\\n  },\\n  \\\"files\\\": [\\n    \\\"bin/\\\",\\n    \\\"scripts/postinstall.js\\\",\\n    \\\"README.md\\\",\\n    \\\"README_EN.md\\\"\\n  ],\\n  \\\"scripts\\\": {\\n    \\\"postinstall\\\": \\\"node scripts/postinstall.js\\\",\\n    \\\"postinstall:dry-run\\\": \\\"node scripts/postinstall.js --dry-run\\\"\\n  },\\n  \\\"repository\\\": {\\n    \\\"type\\\": \\\"git\\\",\\n    \\\"url\\\": \\\"git+https://github.com/dptech-corp/bohrium-skills.git\\\"\\n  },\\n  \\\"engines\\\": {\\n    \\\"node\\\": \\\">=18\\\"\\n  }\\n}\\n\"\n    },\n    {\n      \"path\": \"dsh/bohr-cli/index.mjs\",\n      \"content\": \"/**\\n * Public DSH adapter for the Bohrium CLI, carrying no install scripts.\\n *\\n * It depends on the six published platform packages — the same binaries the\\n * `@dptech-corp/bohr-cli` launcher runs — so a profile install pulls exactly\\n * one native `bohr` binary for the current host and nothing that pnpm's build\\n * policy has to approve. Guides stay inside the binary and are read through\\n * `bohr guide`; no Bohrium documentation is copied here.\\n *\\n * Registers no tool: every command keeps running through the host's own shell\\n * tool and its approval flow.\\n */\\nimport { createRequire } from 'node:module';\\nimport { dirname, join } from 'node:path';\\n\\nexport const name = 'bohr-cli';\\nexport const inject = ['shellEnv', 'skills'];\\n\\nconst PLATFORMS = { darwin: 'darwin', linux: 'linux', win32: 'windows' };\\nconst ARCHITECTURES = { x64: 'amd64', arm64: 'arm64' };\\nconst invoke = '\\\"$DSH_BOHR_CLI\\\"';\\nconst content = [\\n  `The Bohrium CLI installed in this profile is \\\\`bohr\\\\`. Run it through the shell tool as \\\\`${invoke} <command>\\\\`.`,\\n  `Find its embedded guides with \\\\`${invoke} guide list -o json\\\\`, read one with \\\\`${invoke} guide read <name> -o json\\\\`, and a file it references with \\\\`${invoke} guide read <name> <relative-path> -o json\\\\`.`,\\n  'This bundle installs the CLI binary and its guides only. Companion programs are optional and stay with the CLI: install one with `bohr extension install <tool>` (macOS Lobster Web: `bohr agents local install`) when a workflow asks for it.',\\n].join('\\\\n\\\\n');\\n\\n/** Absolute path of the native launcher installed for this host. */\\nfunction launcher() {\\n  const platform = PLATFORMS[process.platform];\\n  const arch = ARCHITECTURES[process.arch];\\n  if (platform === undefined || arch === undefined) {\\n    throw new Error(`no Bohrium CLI binary for ${process.platform}-${process.arch}`);\\n  }\\n  const manifest = createRequire(import.meta.url)\\n    .resolve(`@dptech-corp/bohr-cli-${platform}-${arch}/package.json`);\\n  return join(dirname(manifest), 'bin', process.platform === 'win32' ? 'bohr.exe' : 'bohr');\\n}\\n\\nexport function apply(ctx) {\\n  let cli;\\n  try {\\n    cli = launcher();\\n  } catch (error) {\\n    // A host without a matching platform package must not take the whole\\n    // profile down with it.\\n    ctx.logger?.warn?.(`[bohr-cli] ${String(error)}`);\\n    return;\\n  }\\n  ctx.shellEnv.register({\\n    name,\\n    variables: {\\n      DSH_BOHR_CLI: { description: 'Absolute path of the native bohr binary this bundle installed for the current host.' },\\n    },\\n    resolve: () => ({ DSH_BOHR_CLI: cli }),\\n  });\\n  ctx.skills.register({\\n    name,\\n    description: 'Run the Bohrium CLI installed in this profile; the guides it carries hold the platform workflows.',\\n    content,\\n    source: 'bundled',\\n    provider: name,\\n  });\\n}\\n\"\n    }\n  ],\n  \"inventory\": {\n    \"schema_version\": 1,\n    \"revision\": \"9c055367e908a97e1dc7ed2286faad2fdcacf849\",\n    \"component\": \"dsh/bohr-cli\",\n    \"coverage\": \"git tracked files at exact commit; component scope only\",\n    \"omitted_non_regular\": [],\n    \"tools\": {\n      \"loc\": {\n        \"name\": \"sloc\",\n        \"version\": \"0.3.2\",\n        \"command\": \"node node_modules/sloc/bin/sloc --format json --details <selected-files-directory>\"\n      },\n      \"parser\": {\n        \"name\": \"typescript\",\n        \"version\": \"5.9.3\"\n      }\n    },\n    \"content_digest\": \"33110123460ea456a15d3b70ecbb573440f1127e0d22505815f3954d19beaced\",\n    \"groups\": [\n      {\n        \"extension\": \".mjs\",\n        \"role\": \"source\",\n        \"files\": 1,\n        \"lines\": 64,\n        \"code\": 45,\n        \"comments\": 15,\n        \"blank\": 4\n      }\n    ],\n    \"excluded\": [],\n    \"skills\": {\n      \"entry_candidates\": [],\n      \"non_example_candidates\": 0,\n      \"status\": \"ownership_and_runtime_registration_require_review\"\n    },\n    \"capabilities\": {\n      \"agents\": [],\n      \"tools\": [],\n      \"commands\": [],\n      \"events\": [],\n      \"timers\": [],\n      \"ui\": []\n    },\n    \"capability_summary\": {\n      \"agents\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"tools\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"commands\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"events\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"timers\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"ui\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      }\n    },\n    \"parse_errors\": [],\n    \"limitations\": [\n      \"LOC uses pinned sloc total; comment and source counts can overlap. Files use visible synthetic staging names because sloc ignores dot-prefixed paths; Markdown is staged as HTML for total lines only, and cjs/mts/cts are staged as js/ts because CLI aliases are ineffective.\",\n      \"Markdown words: one Han character or one contiguous non-Han letter/number word; markup and fenced code included.\",\n      \"Generated/vendor exclusions are heuristics; manually identify copied or bundled third-party code.\",\n      \"Agent counts are preset-definition candidates, not AGENTS.md, prompt roles, spawned instances or runtime availability.\",\n      \"Zero static candidates means not detected, not confirmed absent. YAML/JSON preset composition, aliases, dynamic factories and external providers need manual review.\"\n    ]\n  }\n}\n",
+            "sha256": "5982d7fb5d027865586af27865c4374812e754c1f7fb822327a367866f484a58"
+        }
+    },
+    "unavailable_artifacts": []
+}

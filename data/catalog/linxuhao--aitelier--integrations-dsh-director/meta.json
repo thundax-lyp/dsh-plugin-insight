@@ -1,0 +1,35 @@
+{
+    "repository": "linxuhao/AItelier",
+    "repository_id": 1201143178,
+    "captured_at": "2026-12-04T03:19:25.364Z",
+    "window_start": "2026-11-04T03:19:25.364Z",
+    "stars": 4,
+    "pushed_at": "2026-12-04T00:33:35Z",
+    "issues": {
+        "open": 0,
+        "closed": 0,
+        "created_30d": 0,
+        "closed_30d": 0,
+        "updated_30d": 0
+    },
+    "errors": [],
+    "archived": false,
+    "npm": {
+        "package_name": "aitelier-dsh-director",
+        "captured_at": "2026-12-03T02:27:55.558Z",
+        "window_start": "2026-11-03",
+        "window_end": "2026-12-02",
+        "downloads_30d": 1615,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-03:2026-12-02/aitelier-dsh-director",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-11-26T09:11:55.498Z",
+            "captured_at": "2026-12-03T02:27:55.558Z",
+            "source_url": "https://registry.npmjs.org/aitelier-dsh-director",
+            "error": null,
+            "latest_version": "0.1.7",
+            "latest_published_at": "2026-11-30T11:23:30.945Z",
+            "latest_error": null
+        }
+    }
+}
