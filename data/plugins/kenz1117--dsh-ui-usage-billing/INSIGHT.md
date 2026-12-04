@@ -2,17 +2,17 @@
 
 [返回分类](../../views/categories/INFRASTRUCTURE.md) · [返回首页](../../../README.md)
 
-源码版本：[7780c54](https://github.com/kenz1117/dsh-ui-usage-billing/tree/7780c5462fb7ce4822cd0bfa6d422f50e0c6215b)
+源码版本：[440edd1](https://github.com/kenz1117/dsh-ui-usage-billing/tree/440edd16acb3c7d62b57f6062c06ac58bd4f1348)
 
 <!-- BEGIN META -->
-[![GitHub ★ 95](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=95&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/kenz1117/dsh-ui-usage-billing) [![npm 30d 14,283](https://img.shields.io/static/v1?label=npm+30d&message=14%2C283&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@kenz1117/dsh-ui-usage-billing) [![最新发布 2026-11-04](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-04&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@kenz1117/dsh-ui-usage-billing)
+[![GitHub ★ 110](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=110&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/kenz1117/dsh-ui-usage-billing) [![npm 30d 15,568](https://img.shields.io/static/v1?label=npm+30d&message=15%2C568&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@kenz1117/dsh-ui-usage-billing) [![最新发布 2026-11-28](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-28&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@kenz1117/dsh-ui-usage-billing)
 <!-- END META -->
 
-> **功能**：在 DSH 聚合模型用量和估算费用，并提供可选任务队列。
+> **功能**：聚合 DSH 会话用量和估算费用，并可按低谷时段提交用户显式入队的任务。
 
-> **亮点**：[Q01](#research-q01) 希望回顾模型使用和费用的用户可从持久会话聚合用量。aggregator 按 assistant source 归属，request header 作回退，并用计价目录估算。HTTP 回应有快照回退，避免长扫描阻塞请求。相比人工看日志和价格，统一口径便于对账。
+> **亮点**：相对单独查日志和价表，插件集中展示模型用量及估算成本。新版队列增加来源会话续跑与新建会话的降级条件。见 [Q01](#research-q01) 与 [Q02](#research-q02)。
 
-> **主要限制**：[Q02](#research-q02) 统计通常只读，但 task-queue POST 能显式入队，校验 workspace 和模型后创建 queued 项并调用 pump。Origin 检查只限回环主机，不限定相同端口，本地进程与回环代理需要另测；peer 和 Host 也受 guard 限制。未知或订阅模型 token 仍计而成本为零，不能解释成实际免费。
+> **主要限制**：估算与实际收款之间存在口径差。队列对到期、租约中断以及已提交任务保持可核对状态；人工重提仍需先确认原会话。见 [Q01](#research-q01) 与 [Q03](#research-q03)。
 
 **本文目录**
 
@@ -26,10 +26,10 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 用量面板怎样得到数据？](#detail-section-11)
-  - [Q02 · 只读默认覆盖哪些功能？](#detail-section-12)
-  - [Q03 · 如何试用和退出？](#detail-section-13)
-  - [Q04 · 怎样减少入队响应丢失后的重复任务？](#detail-section-14)
+  - [Q01 · 模型用量和费率怎样折成费用，何时只能用估算对账？](#detail-section-11)
+  - [Q02 · 低谷任务怎样领取、续跑以及处理中断？](#detail-section-12)
+  - [Q03 · 先只读试用后，哪些成本和退出条件还由用户承担？](#detail-section-13)
+  - [Q04 · 操作号能否让网络中断后的入队结果更容易核对？](#detail-section-14)
 
 <a id="detail-section-1"></a>
 
@@ -39,9 +39,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：需要核对模型使用和规划任务的用户。
+> **用途**：定期按模型和日期对账的人可从日志聚合结果抽查用量，并按来源寻找不一致。见 [Q01](#research-q01)。
 
-手工读日志、查价和发起任务。
+直接读宿主会话日志和供应商实际账单，以独立价表核对估算，按需手工在官方低谷时段发起会话。此前固定版本 7780c5462fb7ce4822cd0bfa6d422f50e0c6215b 已有账单聚合、快照与可选队列。
 
 <a id="detail-section-3"></a>
 
@@ -50,61 +50,62 @@
 #### 能力
 
 | 能力 | 主要用途 | 使用条件与边界 |
-|---|---|---|
-| 统计 | 用量估价 | 需账单对照 |
-| 队列 | 显式任务 | 宿主权限 |
+| --- | --- | --- |
+| 仪表盘 | 聚合用量与费用估算 | 需核对真实账单 |
+| 任务队列 | 用户显式提交后等待调度 | 依赖会话控制和授权，未运行验收 |
+| 模型工具 | 主动查聚合值 | 默认关闭 |
 
 #### 启动与依赖
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
-|---|---|---|---|
-| sessionPersistence | 统计需要 | 提供日志 | 核对快照 |
-| 宿主任务控制 | 队列需要 | 执行任务 | 停用队列 |
+| --- | --- | --- | --- |
+| DSH 会话持久化 | 聚合需要 | 原始用量事件 | 只核对已有快照并确认时间 |
+| 宿主会话控制 | 队列需要 | 任务提交和结果 | 保持队列关闭 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
-|---|---|---|
-| 准备 | 合成日志 | 记录价表 |
-| 验证 | 聚合与惰性队列 | 读回任务 |
-| 退出 | 停队列禁用 | 保留账本 |
+| --- | --- | --- |
+| 准备 | 构建隔离 profile 和合成会话 | 记录已知 token 与模型 |
+| 核对 | 对照同日、同模型数据和费率 | 区分实时结果和缓存结果 |
+| 退出 | 停用和撤销待处理任务 | 已入宿主的任务去原会话核对 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
-|---|---|---|---|
-| 首次 | 资源未知 | 造基准日志 | 未测 |
-| 持续 | 扫描与请求成本未知 | 对账维护 | 按模型 |
-| 退出 | 恢复成本未知 | 查队列账本 | 读回 |
+| --- | --- | --- | --- |
+| 初次 | 宿主运行和本地账本 | 准备合成日志与已知价表 | 时间未测 |
+| 持续 | 来源和定价请求 | 复核动态价格 | 实际费用未知 |
+| 恢复 | 队列及会话记录 | 回读宿主结果 | 无法用停止面板代替结果核对 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
-|---|---|---|
-| 用量 | 实际日志聚合 | 估价误差 |
-| 队列 | 显式校验和调度 | 重试一致性 |
+| --- | --- | --- |
+| 按模型用量 | 可定位累加逻辑 | 真实日志与价格偏差 |
+| 低谷调度 | 有领取和降级代码 | 排队完成率、幂等及费用变化 |
 
-> **思考**：[Q02](#research-q02) 统计通常只读，但 task-queue POST 能显式入队，校验 workspace 和模型后创建 queued 项并调用 pump。Origin 检查只限回环主机，不限定相同端口，本地进程与回环代理需要另测；peer 和 Host 也受 guard 限制。未知或订阅模型 token 仍计而成本为零，不能解释成实际免费。
+> **思考**：估算与实际收款之间存在口径差。队列对到期、租约中断以及已提交任务保持可核对状态；人工重提仍需先确认原会话。见 [Q01](#research-q01) 与 [Q03](#research-q03)。
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q01](#research-q01) 希望回顾模型使用和费用的用户可从持久会话聚合用量。aggregator 按 assistant source 归属，request header 作回退，并用计价目录估算。HTTP 回应有快照回退，避免长扫描阻塞请求。相比人工看日志和价格，统一口径便于对账。
+> **亮点**：相对单独查日志和价表，插件集中展示模型用量及估算成本。新版队列增加来源会话续跑与新建会话的降级条件。见 [Q01](#research-q01) 与 [Q02](#research-q02)。
 
-[Q02](#research-q02) 统计通常只读，但 task-queue POST 能显式入队，校验 workspace 和模型后创建 queued 项并调用 pump。Origin 检查只限回环主机，不限定相同端口，本地进程与回环代理需要另测；peer 和 Host 也受 guard 限制。未知或订阅模型 token 仍计而成本为零，不能解释成实际免费。
+聚合和队列职责分离，可按宿主能力启用队列。快照回落及租约的进一步验证见 [Q01](#research-q01) 与 [Q02](#research-q02)。
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-[Q02](#research-q02) 统计通常只读，但 task-queue POST 能显式入队，校验 workspace 和模型后创建 queued 项并调用 pump。Origin 检查只限回环主机，不限定相同端口，本地进程与回环代理需要另测；peer 和 Host 也受 guard 限制。未知或订阅模型 token 仍计而成本为零，不能解释成实际免费。
+估算与实际收款之间存在口径差。队列对到期、租约中断以及已提交任务保持可核对状态；人工重提仍需先确认原会话。见 [Q01](#research-q01) 与 [Q03](#research-q03)。
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-[Q03](#research-q03) 在隔离 profile 导入合成会话，核对按模型、日与会话统计以及价格来源。先保持任务队列不提交，后以惰性任务验证显式入队。计价与余额需核对外部数据和凭据目的地。退出前停队列并禁用插件，保留所需账本。
+需要定期按日和模型核对 DSH 用量的个人用户，可以在隔离 profile 只查看一组合成会话的估算。相对手工读持久日志和价表，面板集中展示归属、计价和快照回退，但价格缺失或历史快照需要单独确认。若来源或费率与原始记录对不上，就停用面板并回到原会话日志和供应商实际账单；已有队列任务则先独立核对宿主会话结果。 见 [Q03](#research-q03)。
 
 <a id="detail-section-7"></a>
 
@@ -112,18 +113,18 @@
 
 **核查状态**：已检查源码。
 
-固定版本源码及作者说明，未执行目标。
+源码支持用量估算入口和队列的有条件接线。没有运行宿主、模型调用或计费验证。
 
-- 已检查：作者 README、包清单、源码路径 README.md、src/aggregate.ts、src/guard.ts、src/routes/task-queue.ts、src/routes/usage-stats.ts、src/task-queue.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 package.json、src/aggregate.ts、src/index.ts、README.md、src/task-queue.ts、src/routes/task-queue.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：仅固定身份及其直接依赖的代表实现。
-- 下一步：验证价格缺失、跨来源写入和重放。
+- 边界：固定源码抽读对账、隐私和队列接线，未测所有适配器、外部费率或宿主事件。
+- 下一步：隔离环境比较人工已知的合成使用量和面板结果，分别识别带价格、没有价格以及快照陈旧。队列只使用惰性模拟会话核对异常中断和手工重提。
 
 **分析版本**
 
 - **仓库**：[kenz1117/dsh-ui-usage-billing](https://github.com/kenz1117/dsh-ui-usage-billing)
-- **版本号**：1.8.3-alpha.1（[固定提交 7780c54](https://github.com/kenz1117/dsh-ui-usage-billing/tree/7780c5462fb7ce4822cd0bfa6d422f50e0c6215b)）
-- **版本日期**：2026-11-04（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：1.8.14（[固定提交 440edd1](https://github.com/kenz1117/dsh-ui-usage-billing/tree/440edd16acb3c7d62b57f6062c06ac58bd4f1348)）
+- **版本日期**：2026-12-04（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -131,9 +132,9 @@
 
 <a id="innovation"></a>
 
-[Q04](#research-q04) 对照当前生成新 id 的入队路径，试验客户端操作 ID 与服务端去重。模拟提交后断线和重新提交，比较任务及会话数量；若仍重复或阻止合法新任务则调整。
+可为队列提交回执增加独立的用户操作号与宿主回执对照，比较中断后的人工核对正确率。若同一操作仍可形成多个任务，或阻止有意提交两项相同任务，则否证。见 [Q04](#research-q04)。
 
-验证价格缺失、跨来源写入和重放。
+隔离环境比较人工已知的合成使用量和面板结果，分别识别带价格、没有价格以及快照陈旧。队列只使用惰性模拟会话核对异常中断和手工重提。
 
 <a id="detail-section-9"></a>
 
@@ -146,163 +147,447 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 17 | 4251 | — | — | 75813 |
-| .js | source | 3 | 11102 | 9490 | 1741 | — |
-| .ts | source | 75 | 18461 | 12581 | 4933 | — |
-| .mjs | source | 5 | 999 | 733 | 193 | — |
-| .tsx | source | 13 | 8091 | 6863 | 1098 | — |
-| .ts | test | 57 | 10658 | 8318 | 1400 | — |
-| .tsx | test | 33 | 5308 | 4218 | 604 | — |
+| .md | source | 18 | 4914 | — | — | 118436 |
+| .js | source | 3 | 13015 | 11223 | 1968 | — |
+| .ts | source | 91 | 21991 | 15255 | 5652 | — |
+| .mjs | source | 5 | 1216 | 843 | 299 | — |
+| .tsx | source | 16 | 8892 | 7563 | 1184 | — |
+| .ts | test | 70 | 13469 | 10737 | 1666 | — |
+| .tsx | test | 44 | 7446 | 5957 | 853 | — |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 1](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=1&color=737b86&logo=github)](https://github.com/kenz1117/dsh-ui-usage-billing/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 25](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=25&color=737b86&logo=github)](https://github.com/kenz1117/dsh-ui-usage-billing/issues?q=is%3Aissue+created%3A2026-10-06T05%3A08%3A46.024Z..2026-11-05T05%3A08%3A46.024Z) [![近30天关闭 27](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=27&color=737b86&logo=github)](https://github.com/kenz1117/dsh-ui-usage-billing/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-10-06T05%3A08%3A46.024Z..2026-11-05T05%3A08%3A46.024Z)
+[![Issue 未关闭 5](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=5&color=737b86&logo=github)](https://github.com/kenz1117/dsh-ui-usage-billing/issues?q=is%3Aissue+is%3Aopen)
 
+暂未获取：近30天新建、近30天关闭。
 
-
-统计日期：2026-11-05。
+统计日期：2026-12-04。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：会话地图如何组织和传递上下文？
+**插件研究总目标**：新版 Usage Billing 如何用本地用量证据帮助核对估算账单，加入会话续跑后建议停在哪个试用边界？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 用量面板怎样得到数据？
+### Q01 · 模型用量和费率怎样折成费用，何时只能用估算对账？
 
-**研究主题**：场景与需求、功能与机制、贡献与相对优势
+**研究主题**：场景与需求、贡献与相对优势、功能与机制
 
 #### 完整回答
 
-希望回顾模型使用和费用的用户可从持久会话聚合用量。aggregator 按 assistant source 归属，request header 作回退，并用计价目录估算。HTTP 回应有快照回退，避免长扫描阻塞请求。相比人工看日志和价格，统一口径便于对账。
+此前固定版已经按会话事件归属模型并支持价表估算与快照回退。新版本依旧将合成事件的 token 分项先折入用量，再以实际调用时刻和计价条件累加成本；已计价项目、订阅路径、未核实渠道不能直接按展示的单价推断实收。路由接入聚合器、持久快照与最近成功的内存文档，新面板布局也共用这些口径。核对异常账单应先验证数据来源和快照时间，再对真实供应商账单。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/aggregate.ts:1-18](https://github.com/kenz1117/dsh-ui-usage-billing/blob/7780c5462fb7ce4822cd0bfa6d422f50e0c6215b/src/aggregate.ts#L1-L18)
+**依据 1 · 源码核查**：[src/aggregate.ts:327-357](https://github.com/kenz1117/dsh-ui-usage-billing/blob/440edd16acb3c7d62b57f6062c06ac58bd4f1348/src/aggregate.ts#L327-L357)
 
-归属和价格语义
+归集 token 时分别处理确定成本、渠道和价表。
 
 <details>
-<summary>查看原文（18行）</summary>
+<summary>查看原文（31行）</summary>
 
 ```text
-/**
- * Real-usage aggregation: folds every persisted session log into the
- * usage-stats document the dashboard renders.
- *
- * Each LLM call is attributed to the `message.source` carried by its own
- * `assistant/message` event (copied from the request at write time); the
- * sparse `request/header` is only a fallback. Costs are estimated with the
- * shared billing catalog (`pricing.ts`, in CNY), so only models the catalog
- * prices incur a cost — subscription-plan routes and unknown models price
- * zero while their tokens still count. Pure functions only: the persistence
- * handle is injected, so the fold is unit-testable without a host.
- */
-
-import { stat } from 'node:fs/promises'
-import * as sessionTypes from '@deepseek-ai/dsh-session/types'
-import type { SessionEvent, SessionHeader, SessionId, SessionLogOffset as SessionLogOffsetT } from '@deepseek-ai/dsh-session/types'
-import type { TokenUsage } from '@deepseek-ai/dsh-llm'
-import { isPriced, resolveCatalogKey, computeCostAt, modelOf, tierAt } from './client/pricing.ts'
+export function foldUsage(acc: ModelUsage, usage: TokenUsage, key: string, subscription: boolean, timeMs: number, official = false, pricedCost?: number, unverifiedChannel = false): void {
+  const cacheHit = usage.cacheReadTokens ?? 0
+  const cacheWrite = usage.cacheWriteTokens ?? 0
+  const cacheMiss = usage.inputTokens + cacheWrite
+  acc.calls += 1
+  acc.input += usage.inputTokens + cacheHit + cacheWrite
+  acc.output += usage.outputTokens
+  acc.reasoning += usage.reasoningTokens ?? 0
+  acc.cacheHit += cacheHit
+  acc.cacheMiss += cacheMiss
+  // 显式缓存写入是 cacheMiss 的子集，仅部分厂商单独报告；无该维度的调用不写字段。
+  if (cacheWrite > 0) acc.cacheWrite = (acc.cacheWrite ?? 0) + cacheWrite
+  // 官方/三方分桶：官方直连调用数与其费用分别累加；三方=总量-官方。
+  if (official) acc.officialCalls += 1
+  // 订阅套餐不计费；未定价的模型（目录与 models.dev 补充条目都没有）记 0。
+  // 费用按本次调用增量累加（计价是线性的）：同一桶内混入订阅/未知调用时，
+  // 后面免费调用不再把整个桶的 cost 覆盖成 0。时段按本次调用的实际时刻精确判定。
+  if (pricedCost !== undefined) {
+    acc.cost += pricedCost
+    if (official) acc.officialCost += pricedCost
+    return
+  }
+  if (!subscription && !unverifiedChannel && isPriced(key)) {
+    const thisCost = computeCostAt(modelOf(key), {
+      input: cacheHit + cacheMiss,
+      cacheHit,
+      cacheMiss,
+      cacheWrite,
+      output: usage.outputTokens,
+    }, timeMs)
+    acc.cost += thisCost
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[src/routes/usage-stats.ts:1-18](https://github.com/kenz1117/dsh-ui-usage-billing/blob/7780c5462fb7ce4822cd0bfa6d422f50e0c6215b/src/routes/usage-stats.ts#L1-L18)
+**依据 2 · 源码核查**：[src/index.ts:1410-1422](https://github.com/kenz1117/dsh-ui-usage-billing/blob/440edd16acb3c7d62b57f6062c06ac58bd4f1348/src/index.ts#L1410-L1422)
 
-聚合预算与快照
+挂载响应并接入两类快照。
 
 <details>
-<summary>查看原文（18行）</summary>
+<summary>查看原文（13行）</summary>
 
 ```text
-/**
- * 路由：GET /api/billing/usage-stats
- *
- * 实时用量聚合文档（byDay / byModel / bySession / bySite / byTurn / perf 等）。
- * stale-while-revalidate：聚合是全量扫描（重度用户上万条会话的冷启动折叠以
- * 分钟计），HTTP 请求绝不全程等它——只给 RESPONSE_BUDGET_MS 的等待预算，超
- * 预算立即回最近一次快照；后台折叠完成后快照随之刷新（挂在聚合 promise 上，
- * 与响应路径解耦）。宿主是单进程，慢响应期间事件循环被折叠占住，会话/模型
- * 列表 RPC 会一起饿死（用户反馈的启动卡顿）。
- *
- * 路由文件只关心 HTTP 拼装：
- * - decorate（注入 PACKAGE_VERSION / 预算 / 阈值）
- * - 聚合预算（Promise.race + setTimeout.unref）
- * - 响应体缓存（`statsBodyCache`：装饰 + 序列化结果按 doc 引用 + config 字段
- *   缓存，30s 轮询期间复用）
- * - 失败路径（聚合失败 → 读快照候选 → 仍无则 `{ error }`）
- *
- * 聚合器（`aggregator.aggregate()` / `sessionUsageOf()`）+ 快照读写 + 配置在
+  registerUsageStatsRoute(ctx, {
+    trustedHosts,
+    aggregator,
+    config,
+    candidates,
+    persistSnapshot,
+    readSnapshot,
+    packageVersion: PACKAGE_VERSION,
+    responseBudgetMs: RESPONSE_BUDGET_MS,
+    // 超预算时的第一回落：内存里最近一次**已完成**的聚合文档（比落盘快照新——
+    // 落盘受 5 分钟节流约束，内存文档只落后一个聚合周期）。
+    lastDoc: () => aggregator.lastDocOf() as unknown as Record<string, unknown> | undefined,
+  })
 ```
 
 </details>
 
-**依据 3 · 作者声明**：[README.md:160-177](https://github.com/kenz1117/dsh-ui-usage-billing/blob/7780c5462fb7ce4822cd0bfa6d422f50e0c6215b/README.md#L160-L177)
+**依据 3 · 作者声明**：[README.md:60-86](https://github.com/kenz1117/dsh-ui-usage-billing/blob/440edd16acb3c7d62b57f6062c06ac58bd4f1348/README.md#L60-L86)
 
-作者说明数据流
+作者列出新版统一区段、分时和队列。
 
 <details>
-<summary>查看原文（18行）</summary>
+<summary>查看原文（27行）</summary>
 
-````text
-## ⚙️ 工作原理
+```text
+## 📊 仪表盘
 
-插件由服务端与浏览器端两部分组成：
+### 侧栏与即时反馈
 
+- **触发卡**：今日 / 本周 / 本月主数字、近 7 天趋势与当日水位；支持完整卡片、紧凑图标、完全隐藏，悬停可看速览。速览中的按量模型与订阅模型跟随触发卡的统计范围，默认看今天（此前固定看本月）。按量模型按仪表盘显示的费用排名，包含自定义单价；订阅模型按调用数排名。多个通道或部分用量来源不明时，卡片不推测余额。若只能确认一个订阅通道，会显示该通道的额度，并标注仍有用量来源不明。
+- **与其它插件共存**：侧栏底部入口被多个插件同时占用时，触发卡自动收成 36×36 图标钮（不占满整行、不挤走邻居），悬停仍出速览、点击照常打开仪表盘；邻居卸载后自动还原成完整卡片。
+- **费用条与提醒**：常驻本轮 / 会话费用，按当前模型显示峰谷和订阅额度预警；切档与会话完成可发系统通知。
+- **快捷键**：宿主「设置 → 快捷键」可绑定「打开用量计费仪表盘」，默认 `⌘⇧D`（Windows / Linux `Ctrl+Shift+D`），可改绑或清空；侧栏隐藏后也能一键打开面板。
+
+![侧边栏触发卡：今日消耗金额、涨跌徽章与迷你趋势](screenshots/sidebar.png)
+
+### 八个分区，共享统一口径
+
+概览 / 队列 / 账单 / 用量 / 趋势 / 智能体 / 费率 / 设置。Hero 与 KPI 支持今天、近 7 天、本周、本月、累计和自定义日期；趋势、热力图、预算、费率与全文搜索设置都使用同一份真实账本。
+
+![概览：按所选范围显示的 Hero、本年 / 今日 / 本月预计、KPI 与用量热力图](screenshots/overview.png)
+
+<details>
+<summary><strong>队列、智能体与设置细节</strong></summary>
+
+- **队列**：显示峰谷倒计时和待执行 / 执行中 / 需核对 / 已完成任务；JSON 单批最多 50 条，任一无效则整批不写入。文件锁与租约避免同一 `DSH_HOME` 多实例重复提交。开启设置里的「任务在来源会话继续」后，从会话入队的任务到点优先在该会话内续跑（保留上下文与工作区分组），卡片上会**事前**显示「计划在会话 X 继续」并可一键跳转；来源会话已删除 / 正在使用 / 已归档时回退为新建会话，卡片注明原因。新建的会话落在其所属工作区下，不再是侧栏里没有分组的孤立会话。
+- **智能体**：按委派关系还原父对话 → 子智能体树，每行同时给出自身费用与包含全部后代的链合计。
+- **设置**：全文搜索、全局与按模型预算、峰谷提醒、自定义单价、原生设置页和插件信息卡；侧栏隐藏后可从宿主设置恢复。
+
+</details>
+
+### 独立峰谷时段
 ```
-浏览器端                                  服务端（Node）
-  │                                        │
-  ├─ GET /api/billing/usage-stats ────────▶ ├─ sessionPersistence 遍历持久化会话日志
-  │                                        ├─ 按 request/header 归属模型
-  │                                        ├─ token 按缓存命中 / 未命中分桶
-  │                                        └─ 按实时单价表估算费用（人民币）
-  ├─ GET /api/billing/pricing ────────────▶ ├─ models.dev 模型价 + 腾讯财经汇率（逐级降级）
-  ├─ GET /api/billing/balance ────────────▶ ├─ DeepSeek 官方余额 API（凭据 seam 取 key）
-  ├─ llm.models 健康探测 ─────────────────▶ └─ 返回聚合统计 JSON
-  └─ 渲染仪表盘
-```
-
-- **服务端**（`src/index.ts`）：注入 `webServer`、`sessionPersistence` 与 `credentials`，注册用量、定价、余额、订阅、中转站、完成提醒、工具开关及 `GET/POST /api/billing/task-queue` 等回环端点。聚合器按会话缓存折叠结果并持久化独立用量账本。任务队列通过 `ctx.get()` 探测可选的 `sessionController` / `workspaceRegistry`，不把它们列为启动注入依赖；能力缺席时宿主与仪表盘照常工作。
-````
 
 </details>
 
 #### 缺口
 
-- 未与实际账单核对
-  **影响**：归属、漏记和费用误差未知
-  **进一步探讨**：合成多路模型日志对照
+- 没有同版供应商账单样本
+  **影响**：无法确认估价偏差范围
+  **进一步探讨**：用合成日志对照明确费率，再以授权账单核对
 
 <a id="research-q02"></a>
 
 <a id="detail-section-12"></a>
 
-### Q02 · 只读默认覆盖哪些功能？
+### Q02 · 低谷任务怎样领取、续跑以及处理中断？
 
-**研究主题**：缺陷与关键质疑、工程质量与复用
+**研究主题**：工程质量与复用、功能与机制、缺陷与关键质疑
 
 #### 完整回答
 
-统计通常只读，但 task-queue POST 能显式入队，校验 workspace 和模型后创建 queued 项并调用 pump。Origin 检查只限回环主机，不限定相同端口，本地进程与回环代理需要另测；peer 和 Host 也受 guard 限制。未知或订阅模型 token 仍计而成本为零，不能解释成实际免费。
+旧版队列已经有写入与时段调度。本轮源码将同一队列项以拥有者和租约领取，在可能开启的来源会话续跑与创建新会话间选择；续跑沿用现有模型，新建路径重新确认候选并通过宿主选择模型。提交前再次确认处于低谷且租约仍允许请求，随后只接收相应请求回执。停机造成已提交结果不确定时，等待租约超时标成失败待核对，需回原会话核对，不按队列异常判断模型未执行。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/task-queue.ts:175-219](https://github.com/kenz1117/dsh-ui-usage-billing/blob/7780c5462fb7ce4822cd0bfa6d422f50e0c6215b/src/task-queue.ts#L175-L219)
+**依据 1 · 源码核查**：[src/task-queue.ts:349-373](https://github.com/kenz1117/dsh-ui-usage-billing/blob/440edd16acb3c7d62b57f6062c06ac58bd4f1348/src/task-queue.ts#L349-L373)
 
-校验及入队
+领取、恢复和不确定终态。
 
 <details>
-<summary>查看原文（45行）</summary>
+<summary>查看原文（25行）</summary>
 
 ```text
-  async enqueue(input: TaskQueueInput): Promise<void> {
+  private async claimNext(): Promise<StoredTask | undefined> {
+    let claimed: StoredTask | undefined
+    await this.update(tasks => {
+      const task = tasks.find(candidate => candidate.status === 'queued')
+      if (task === undefined) return
+      const next: StoredTask = {
+        ...task, status: 'starting', owner: this.ownerId,
+        leaseUntil: this.now() + LEASE_MS, startedAt: this.now(), error: undefined,
+      }
+      claimed = next
+      tasks[tasks.indexOf(task)] = next
+    })
+    return claimed
+  }
+
+  private async recoverExpired(): Promise<void> {
+    await this.update(tasks => {
+      for (let i = 0; i < tasks.length; i += 1) {
+        const task = tasks[i]!
+        if ((task.status !== 'starting' && task.status !== 'running') || (task.leaseUntil ?? 0) > this.now()) continue
+        tasks[i] = {
+          ...task, status: 'failed', finishedAt: this.now(), owner: undefined, leaseUntil: undefined,
+          error: 'execution result is unconfirmed after the queue owner stopped; review the Session before retrying',
+        }
+      }
+```
+
+</details>
+
+**依据 2 · 源码核查**：[src/task-queue.ts:399-446](https://github.com/kenz1117/dsh-ui-usage-billing/blob/440edd16acb3c7d62b57f6062c06ac58bd4f1348/src/task-queue.ts#L399-L446)
+
+新版续跑、新建降级、提交时再次核对限时、匹配结果。
+
+<details>
+<summary>查看原文（48行）</summary>
+
+```text
+      // issue #118：先问来源会话能不能续跑。不能就降级为新建会话，并把原因写进
+      // 任务（卡片上看得见为什么没有回到原会话）。
+      const reuse = await this.resolveSourceSession(claimed, controller)
+      let sessionId: SessionId
+      if (reuse.ok) {
+        sessionId = reuse.sessionId as SessionId
+      } else {
+        if (reuse.reason !== undefined) {
+          if (!await this.patch(claimed.id, { fallbackReason: reuse.reason })) return
+        }
+        // 任务模型的执行期复检只对「我们自己建会话并选模型」的路径有意义：复用
+        // 路径沿用来源会话当前模型，不由我们决定。
+        // Enqueue-time validation is not enough: a queued route/model can be
+        // removed or reconfigured before the next off-peak window.
+        const { models: availableModels } = await this.modelOptions(controller, true)
+        if (!availableModels.some(model => model.provider === claimed.provider && model.id === claimed.model)) {
+          throw new TaskQueueError('the selected official DeepSeek model is no longer available', 409)
+        }
+        sessionId = (await this.createGroupedSession(controller, claimed.cwd)).sessionId
+      }
+      // create()/selectModel() can outlive our lease. A recovered task belongs
+      // to recovery now; the old owner must not continue on to Prompt.
+      // 复用成功时清掉上一次尝试留下的降级原因。
+      const sessionPatch: { sessionId?: string | undefined; fallbackReason?: string | undefined } = { sessionId }
+      if (reuse.ok) sessionPatch.fallbackReason = undefined
+      if (!await this.patch(claimed.id, sessionPatch)) return
+      if (!reuse.ok) {
+        // 只有新建会话才切模型：复用路径不动来源会话的模型——selectModel 会改用户
+        // 的全局默认模型，还在用户自己的会话日志里留下 model/selection 事件。
+        await controller.selectModel({ sessionId, provider: claimed.provider, model: claimed.model })
+      }
+      if (tierAt(this.now()) !== 'offPeak') {
+        await this.requeue(claimed.id)
+        return
+      }
+      // Fence and renew immediately before admission. After this call begins we
+      // never cancel/replay the turn, even if the lease is subsequently lost.
+      if (!await this.patch(claimed.id, { leaseUntil: this.now() + LEASE_MS })) return
+      const frames = controller.follow({ address: { kind: 'session', sessionId } }, this.taskAbort.signal)
+      const requestId = this.createId() as SessionPromptRequest['requestId']
+      await controller.prompt({
+        requestId, sessionId, mode: 'queue', content: [{ type: 'text', text: claimed.prompt }],
+        // The host requires a signal, but queue shutdown must not cancel an
+        // admitted Prompt. This controller is deliberately never aborted.
+      }, new AbortController().signal)
+      await this.patch(claimed.id, { status: 'running', leaseUntil: this.now() + LEASE_MS })
+      const outcome = await this.watch(frames, String(requestId))
+      if (outcome !== undefined) await this.finish(claimed.id, outcome.status, outcome.error)
+```
+
+</details>
+
+#### 缺口
+
+- 未并发运行两个同配置宿主
+  **影响**：不能承诺恰好一次与无孤儿会话
+  **进一步探讨**：以模拟宿主比较中断前后宿主接纳数和列表状态
+
+<a id="research-q03"></a>
+
+<a id="detail-section-13"></a>
+
+### Q03 · 先只读试用后，哪些成本和退出条件还由用户承担？
+
+**研究主题**：采用判断、依赖、兼容与流程、效果与总成本、缺陷与关键质疑
+
+#### 完整回答
+
+只读对账需要宿主用量事件，算实际支出仍需核对官方账单和费率来源。队列通过可选服务探测，缺宿主控制能力不阻塞价表，写入口另有来源检查。启用任务后出现不确定结果要到宿主回读，停用调度器也不能据此取消已接纳对话。持久日志、队列 Prompt 和余额凭据涉及不同状态和权限，故试用应使用隔离环境和合成数据，把队列保持无任务；退出前手工核对任何历史任务。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[src/index.ts:937-989](https://github.com/kenz1117/dsh-ui-usage-billing/blob/440edd16acb3c7d62b57f6062c06ac58bd4f1348/src/index.ts#L937-L989)
+
+实际能力探测、队列注册和停止。
+
+<details>
+<summary>查看原文（53行）</summary>
+
+```text
+  // 低谷任务队列（issue #106，新宿主能力预览）：sessionController 是可选能力，
+  // 一律 ctx.get 特性探测，不进 inject——老宿主照常启动，面板明确显示不可用。
+  // 文件锁 + owner lease 防止同一 DSH_HOME 的多个实例重复提交同一任务。
+  const taskQueue = new TaskQueueEngine({
+    filePath: config.taskQueuePath ?? join(dshHome, '.dsh-usage-task-queue.json'),
+    getController: () => {
+      try {
+        return ctx.get('sessionController') as TaskQueueControllerFace | undefined
+      } catch {
+        return undefined
+      }
+    },
+    getWorkspaces: () => {
+      try {
+        const registry = ctx.get('workspaceRegistry') as {
+          list?: () => readonly { path: string; title: string }[]
+        } | undefined
+        return (registry?.list?.() ?? [])
+          .filter(workspace => typeof workspace.path === 'string' && workspace.path !== '')
+          .map(workspace => ({ path: workspace.path, title: workspace.title || workspace.path }))
+      } catch {
+        return []
+      }
+    },
+    // issue #118：工作区上下文（可选能力，同为 ctx.get 探测，不进 inject）。它给
+    // 两件事：新建会话时按工作区归组（宿主只认「account slot + canonical cwd
+    // 严格相等」，所以这里也必须严格相等），以及来源会话的归档判定。
+    getWorkspaceContext: () => {
+      try {
+        const registry = ctx.get('workspaceRegistry') as {
+          archivedSessionIds?: readonly string[]
+          list?: () => readonly { id?: unknown; path?: string }[]
+        } | undefined
+        if (registry === undefined) return undefined
+        const byPath = new Map<string, string>()
+        for (const workspace of registry.list?.() ?? []) {
+          if (typeof workspace.path === 'string' && workspace.path !== '' && typeof workspace.id === 'string') {
+            byPath.set(workspace.path, workspace.id)
+          }
+        }
+        const archivedSessionIds = registry.archivedSessionIds ?? []
+        return {
+          archivedSessionIds,
+          workspaceIdOfPath: (path: string) => byPath.get(path),
+        }
+      } catch {
+        return undefined
+      }
+    },
+  })
+  registerTaskQueueRoute(ctx, { trustedHosts, engine: taskQueue })
+  taskQueue.start()
+  ctx.effect(() => () => { taskQueue.stop() }, 'usage-billing: task queue scheduler')
+```
+
+</details>
+
+**依据 2 · 源码核查**：[src/routes/task-queue.ts:23-50](https://github.com/kenz1117/dsh-ui-usage-billing/blob/440edd16acb3c7d62b57f6062c06ac58bd4f1348/src/routes/task-queue.ts#L23-L50)
+
+读写共享接口与来源边界。
+
+<details>
+<summary>查看原文（28行）</summary>
+
+```text
+export function registerTaskQueueRoute(ctx: Context, deps: TaskQueueRouteDeps): void {
+  ctx.effect(() => ctx.webServer.register({
+    kind: 'exact',
+    path: '/api/billing/task-queue',
+    ...ANONYMOUS_ROUTE_AUTH,
+    handler: async (req: IncomingMessage, res: ServerResponse) => {
+      if (!guardLoopback(req, res, deps.trustedHosts)) return
+      if (req.method !== 'GET' && req.method !== 'POST') {
+        send(res, 405, { error: 'method not allowed' })
+        return
+      }
+      if (req.method === 'POST') {
+        if (!isLoopbackOrigin(req.headers.origin, deps.trustedHosts)) {
+          send(res, 403, { error: 'forbidden: loopback only' })
+          return
+        }
+        if (!(req.headers['content-type'] ?? '').toLowerCase().includes('application/json')) {
+          send(res, 415, { error: 'unsupported content-type' })
+          return
+        }
+      }
+      try {
+        if (req.method === 'GET') {
+          const refresh = new URL(req.url ?? '', 'http://127.0.0.1').searchParams.get('refresh') === '1'
+          send(res, 200, await deps.engine.snapshot(refresh))
+          return
+        }
+        const chunks: Buffer[] = []
+```
+
+</details>
+
+**依据 3 · 作者声明**：[README.md:264-277](https://github.com/kenz1117/dsh-ui-usage-billing/blob/440edd16acb3c7d62b57f6062c06ac58bd4f1348/README.md#L264-L277)
+
+作者记录持久位置和 Prompt 数据。
+
+<details>
+<summary>查看原文（14行）</summary>
+
+```text
+## ⚙️ 配置
+
+| 字段                      | 默认                                   | 说明                                                                                                           |
+| ----------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| `statsPath`             | 未设置                                  | 回退统计文件 `.dsh-usage-stats.json` 的绝对路径（`sessionPersistence` 不可用时生效）                                            |
+| `ledgerPath`            | `<harness home>/.dsh-usage-ledger.json` | 独立持久用量账本的绝对路径；只保存折叠后的统计（不保存消息正文或会话标题），永久删除会话不会删除已记录的费用与 token。**默认根跟随宿主 harness home**（`DSH_HOME` 环境变量优先，回退 `~/.dsh`），自定义 `DSH_HOME` 的多套隔离环境互不污染（issue #52）                           |
+| `taskQueuePath`         | `<harness home>/.dsh-usage-task-queue.json` | 低谷任务队列的绝对路径；包含用户显式提交的 Prompt、工作区、模型与执行状态，原子写入且权限为 0600，备份为 `.bak`。多套 `DSH_HOME` 的队列互不共享 |
+| `balanceApiKeyEnv`      | `DEEPSEEK_API_KEY`                   | DeepSeek 余额查询的凭据引用；仅在 llm-pi-ai 未配置 deepseek 的 `apiKeyEnv` 时兜底使用                                             |
+| `subscriptionProviders` | 内置订阅通道清单（含 `tencent-token-plan`） | 订阅制（coding / token 套餐）provider id 列表，照常统计 token、费用记 0；与订阅卡识别口径对齐。**注意是「替换」默认清单，不是追加**——自定义时要把默认项一并写全，否则被移出的订阅通道会被拉回按量计费 |
+| `routeAliases`          | 未设置                                  | 历史路由别名（旧 provider 路由名 → 当前路由名）：改名/删除过的路由，其历史用量原落「未知路由」桶且订阅/官方判定失效；配置后按目标路由归位。例：`{ "deepseek-official": "tencent", "tencent-cloud": "tencent" }` |
+| `modelKeyAliases`       | 未设置                                  | 用户自定义模型别名（真实日志 model id → 计费目录键，值须为 `MODEL_CATALOG` 既有 key）：目录外新模型无需等发版，配一条别名即完成识别与计价。例：`{ "hy4-preview": "hunyuan" }` |
+| `monthlyBudget`         | 未设置                                  | 月度预算默认金额（人民币元）；随 usage-stats 下发，作为仪表盘预算条的初始金额（用户在界面上的设置优先并本地持久化）                                             |
+| `lowBalanceThreshold`   | `50`                                 | 余额不足告警阈值（人民币元）；随 usage-stats 下发，任一厂商余额折算人民币低于此值时每天提醒一次                                                       |
+| `subscriptionPlans`     | 自动识别                                 | 订阅额度适配器白名单（`{ provider, baseUrl?, region? }`）；缺省时自动从 `llm-pi-ai` 设置识别所有订阅类 provider（有额度 API 的查额度，无 API 的仅标识） |
+```
+
+</details>
+
+#### 缺口
+
+- 未运行代理环境及外部端点
+  **影响**：不能把配置约束当部署验收
+  **进一步探讨**：仅以隔离 profile 验证入队关闭、用量读取和退出
+
+<a id="research-q04"></a>
+
+<a id="detail-section-14"></a>
+
+### Q04 · 操作号能否让网络中断后的入队结果更容易核对？
+
+**研究主题**：新假设与验证
+
+#### 完整回答
+
+此前留下的入队幂等假设仍影响恢复。需要比较两次含相同文字但意图不同的操作，与失去回执后对同次操作的重试。可对照客户端操作号、队列项和宿主会话回执分别比较误重提和合法重复提交。若无法区分这两类重复，或结果未降低核对错误，则拒绝采用。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[src/task-queue.ts:219-244](https://github.com/kenz1117/dsh-ui-usage-billing/blob/440edd16acb3c7d62b57f6062c06ac58bd4f1348/src/task-queue.ts#L219-L244)
+
+队列接纳与每项校验是操作号假设的对照路径。
+
+<details>
+<summary>查看原文（26行）</summary>
+
+```text
     await this.enqueueMany([input])
   }
 
@@ -329,226 +614,39 @@ import { isPriced, resolveCatalogKey, computeCostAt, modelOf, tierAt } from './c
         if (typeof provider !== 'string' || typeof model !== 'string') throw new TaskQueueError('model is required')
         if (!models.some(candidate => candidate.provider === provider && candidate.id === model)) {
           throw new TaskQueueError('select an available DeepSeek time-of-day model', 409)
-        }
-        return { prompt, cwd, provider, model }
-      } catch (error) {
-        if (inputs.length > 1 && error instanceof TaskQueueError) {
-          throw new TaskQueueError(`task ${String(index + 1)}: ${error.message}`, error.status)
-        }
-        throw error
-      }
-    })
-    await this.update(tasks => {
-      const active = tasks.filter(task => !isTerminal(task.status)).length
-      if (active + validated.length > MAX_QUEUED) throw new TaskQueueError('too many active queue items', 409)
-      const createdAt = this.now()
-      for (const input of validated) {
-        tasks.push({ id: this.createId(), ...input, status: 'queued', createdAt })
-      }
-    })
-    void this.pump()
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[src/routes/task-queue.ts:23-42](https://github.com/kenz1117/dsh-ui-usage-billing/blob/7780c5462fb7ce4822cd0bfa6d422f50e0c6215b/src/routes/task-queue.ts#L23-L42)
+**依据 2 · 源码核查**：[src/task-queue.ts:434-446](https://github.com/kenz1117/dsh-ui-usage-billing/blob/440edd16acb3c7d62b57f6062c06ac58bd4f1348/src/task-queue.ts#L434-L446)
 
-写路由 guard
-
-<details>
-<summary>查看原文（20行）</summary>
-
-```text
-export function registerTaskQueueRoute(ctx: Context, deps: TaskQueueRouteDeps): void {
-  ctx.effect(() => ctx.webServer.register({
-    kind: 'exact',
-    path: '/api/billing/task-queue',
-    handler: async (req: IncomingMessage, res: ServerResponse) => {
-      if (!guardLoopback(req, res, deps.trustedHosts)) return
-      if (req.method !== 'GET' && req.method !== 'POST') {
-        send(res, 405, { error: 'method not allowed' })
-        return
-      }
-      if (req.method === 'POST') {
-        if (!isLoopbackOrigin(req.headers.origin)) {
-          send(res, 403, { error: 'forbidden: loopback only' })
-          return
-        }
-        if (!(req.headers['content-type'] ?? '').toLowerCase().includes('application/json')) {
-          send(res, 415, { error: 'unsupported content-type' })
-          return
-        }
-      }
-```
-
-</details>
-
-**依据 3 · 源码核查**：[src/guard.ts:71-80](https://github.com/kenz1117/dsh-ui-usage-billing/blob/7780c5462fb7ce4822cd0bfa6d422f50e0c6215b/src/guard.ts#L71-L80)
-
-回环来源允许
+实际宿主请求与其回执形成另一层对照。
 
 <details>
-<summary>查看原文（10行）</summary>
+<summary>查看原文（13行）</summary>
 
 ```text
-/** 校验 Origin 头是否回环（写操作用，防止跨站表单/fetch 改写设置）。Origin 缺失
- *  （curl 或同源 fetch 不带）视为放行，交给下方的 Content-Type 校验兜底；Origin 存在
- *  但主机非回环则拒绝——跨站脚本发起的写请求必带攻击者域名的 Origin。 */
-export function isLoopbackOrigin(origin: string | undefined): boolean {
-  if (origin === undefined || origin === '') return true
-  try {
-    // WHATWG URL 的 hostname 对 IPv6 保留方括号（`[::1]`）：先去括号再比对。
-    const raw = new URL(origin).hostname
-    const host = raw.startsWith('[') && raw.endsWith(']') ? raw.slice(1, -1) : raw
-    return host === 'localhost' || host === '::1' || /^127\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(host)
-```
-
-</details>
-
-**依据 4 · 源码核查**：[src/aggregate.ts:5-11](https://github.com/kenz1117/dsh-ui-usage-billing/blob/7780c5462fb7ce4822cd0bfa6d422f50e0c6215b/src/aggregate.ts#L5-L11)
-
-未知与订阅估价
-
-```text
- * Each LLM call is attributed to the `message.source` carried by its own
- * `assistant/message` event (copied from the request at write time); the
- * sparse `request/header` is only a fallback. Costs are estimated with the
- * shared billing catalog (`pricing.ts`, in CNY), so only models the catalog
- * prices incur a cost — subscription-plan routes and unknown models price
- * zero while their tokens still count. Pure functions only: the persistence
- * handle is injected, so the fold is unit-testable without a host.
-```
-
-#### 缺口
-
-- 任务生命周期、宿主审批和代理身份未知
-  **影响**：不能保证重复请求无重复任务或真实成本完整
-  **进一步探讨**：测试重放、取消和账单缺价
-
-<a id="research-q03"></a>
-
-<a id="detail-section-13"></a>
-
-### Q03 · 如何试用和退出？
-
-**研究主题**：依赖、兼容与流程、效果与总成本、采用判断
-
-#### 完整回答
-
-在隔离 profile 导入合成会话，核对按模型、日与会话统计以及价格来源。先保持任务队列不提交，后以惰性任务验证显式入队。计价与余额需核对外部数据和凭据目的地。退出前停队列并禁用插件，保留所需账本。
-
-#### 证据与依据
-
-**依据 1 · 作者声明**：[README.md:112-118](https://github.com/kenz1117/dsh-ui-usage-billing/blob/7780c5462fb7ce4822cd0bfa6d422f50e0c6215b/README.md#L112-L118)
-
-作者默认和权限说明
-
-```text
-## 🛡️ 健壮性与隐私
-
-- **真实聚合**：增量读取持久会话日志，单会话损坏容错，快照与独立账本可回退；未收录和估算价明确标注。
-- **默认只读**：不注入系统提示、不创建会话、不提交 Prompt；只有用户显式入队才会写入新会话，权限仍由宿主控制。
-- **回环安全**：HTTP 同时校验 peer socket 与 Host，写操作再校验 Origin、Content-Type 和 body 上限；CSV 防公式注入。
-- **体验完整**：中英文与三种币种独立持久化，统一键盘焦点，厂商健康状态同时使用形状、颜色与文字。
-
-```
-
-**依据 2 · 作者声明**：[README.md:160-177](https://github.com/kenz1117/dsh-ui-usage-billing/blob/7780c5462fb7ce4822cd0bfa6d422f50e0c6215b/README.md#L160-L177)
-
-外部价格余额和队列
-
-<details>
-<summary>查看原文（18行）</summary>
-
-````text
-## ⚙️ 工作原理
-
-插件由服务端与浏览器端两部分组成：
-
-```
-浏览器端                                  服务端（Node）
-  │                                        │
-  ├─ GET /api/billing/usage-stats ────────▶ ├─ sessionPersistence 遍历持久化会话日志
-  │                                        ├─ 按 request/header 归属模型
-  │                                        ├─ token 按缓存命中 / 未命中分桶
-  │                                        └─ 按实时单价表估算费用（人民币）
-  ├─ GET /api/billing/pricing ────────────▶ ├─ models.dev 模型价 + 腾讯财经汇率（逐级降级）
-  ├─ GET /api/billing/balance ────────────▶ ├─ DeepSeek 官方余额 API（凭据 seam 取 key）
-  ├─ llm.models 健康探测 ─────────────────▶ └─ 返回聚合统计 JSON
-  └─ 渲染仪表盘
-```
-
-- **服务端**（`src/index.ts`）：注入 `webServer`、`sessionPersistence` 与 `credentials`，注册用量、定价、余额、订阅、中转站、完成提醒、工具开关及 `GET/POST /api/billing/task-queue` 等回环端点。聚合器按会话缓存折叠结果并持久化独立用量账本。任务队列通过 `ctx.get()` 探测可选的 `sessionController` / `workspaceRegistry`，不把它们列为启动注入依赖；能力缺席时宿主与仪表盘照常工作。
-````
-
-</details>
-
-**依据 3 · 源码核查**：[src/routes/task-queue.ts:72-85](https://github.com/kenz1117/dsh-ui-usage-billing/blob/7780c5462fb7ce4822cd0bfa6d422f50e0c6215b/src/routes/task-queue.ts#L72-L85)
-
-入队及清理入口
-
-<details>
-<summary>查看原文（14行）</summary>
-
-```text
-        switch (input.action) {
-          case 'enqueue':
-            await deps.engine.enqueue(input)
-            break
-          case 'enqueueMany':
-            if (!Array.isArray(input.tasks)) throw new TaskQueueError('tasks must be an array')
-            await deps.engine.enqueueMany(input.tasks)
-            break
-          case 'remove':
-            if (typeof input.id !== 'string' || input.id === '') throw new TaskQueueError('queue item id is required')
-            await deps.engine.remove(input.id)
-            break
-          case 'clearFinished':
-            await deps.engine.clearFinished()
+      // Fence and renew immediately before admission. After this call begins we
+      // never cancel/replay the turn, even if the lease is subsequently lost.
+      if (!await this.patch(claimed.id, { leaseUntil: this.now() + LEASE_MS })) return
+      const frames = controller.follow({ address: { kind: 'session', sessionId } }, this.taskAbort.signal)
+      const requestId = this.createId() as SessionPromptRequest['requestId']
+      await controller.prompt({
+        requestId, sessionId, mode: 'queue', content: [{ type: 'text', text: claimed.prompt }],
+        // The host requires a signal, but queue shutdown must not cancel an
+        // admitted Prompt. This controller is deliberately never aborted.
+      }, new AbortController().signal)
+      await this.patch(claimed.id, { status: 'running', leaseUntil: this.now() + LEASE_MS })
+      const outcome = await this.watch(frames, String(requestId))
+      if (outcome !== undefined) await this.finish(claimed.id, outcome.status, outcome.error)
 ```
 
 </details>
 
 #### 缺口
 
-- 外部 API、凭据和退出未实测
-  **影响**：费用与残留未知
-  **进一步探讨**：先离线合成日志再分别启用外部能力
-
-<a id="research-q04"></a>
-
-<a id="detail-section-14"></a>
-
-### Q04 · 怎样减少入队响应丢失后的重复任务？
-
-**研究主题**：新假设与验证
-
-#### 完整回答
-
-对照当前生成新 id 的入队路径，试验客户端操作 ID 与服务端去重。模拟提交后断线和重新提交，比较任务及会话数量；若仍重复或阻止合法新任务则调整。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[src/task-queue.ts:211-219](https://github.com/kenz1117/dsh-ui-usage-billing/blob/7780c5462fb7ce4822cd0bfa6d422f50e0c6215b/src/task-queue.ts#L211-L219)
-
-生成 ID 和调度
-
-```text
-    await this.update(tasks => {
-      const active = tasks.filter(task => !isTerminal(task.status)).length
-      if (active + validated.length > MAX_QUEUED) throw new TaskQueueError('too many active queue items', 409)
-      const createdAt = this.now()
-      for (const input of validated) {
-        tasks.push({ id: this.createId(), ...input, status: 'queued', createdAt })
-      }
-    })
-    void this.pump()
-```
-
-#### 缺口
-
-- 现有队列其他去重契约未知
-  **影响**：可能需要持久索引
-  **进一步探讨**：先核查接口再做响应丢失
+- 操作号假设未执行
+  **影响**：不构成已具备端到端幂等
+  **进一步探讨**：用惰性模拟宿主匹配队列和宿主终态
 
 [返回分类](../../views/categories/INFRASTRUCTURE.md) · [返回首页](../../../README.md)

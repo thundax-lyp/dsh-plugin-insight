@@ -1,18 +1,18 @@
-# DSH WeChat
+# dsh-wechat
 
 [返回分类](../../views/categories/PERSONAL-PRODUCTIVITY.md) · [返回首页](../../../README.md)
 
-源码版本：[d3682b4](https://github.com/pan17/dsh-wechat/tree/d3682b47b5fe003ea2988a5cf25bff9391c55a5c)
+源码版本：[6036787](https://github.com/pan17/dsh-wechat/tree/603678761ab29eb752cc0f395d364dc9f0565657)
 
 <!-- BEGIN META -->
-[![GitHub ★ 50](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=50&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/pan17/dsh-wechat) [![npm 30d 12,761](https://img.shields.io/static/v1?label=npm+30d&message=12%2C761&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-wechat) [![最新发布 2026-11-04](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-04&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-wechat)
+[![GitHub ★ 70](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=70&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/pan17/dsh-wechat) [![npm 30d 17,092](https://img.shields.io/static/v1?label=npm+30d&message=17%2C092&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-wechat) [![最新发布 2026-11-25](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-25&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-wechat)
 <!-- END META -->
 
-> **功能**：微信iLink单用户第二客户端，将消息投递同一DSH Agent并镜像审批、问答及结果文件。
+> **功能**：将个人微信接入同一 DeepSeek Harness 会话，可收发消息、处理审批和问答并接收结果文件。
 
-> **亮点**：[Q01](#research-q01)微信第二客户端；[Q02](#research-q02)会话/消息适配；[Q03](#research-q03)官方审批镜像；[Q04](#research-q04)限流FIFO/私有持久存储。
+> **亮点**：[Q01](#research-q01) 与 [Q02](#research-q02) 表明，插件能在手机和桌面间保留同一个 Agent 会话，并区分绑定不可用时的新建回退。
 
-> **主要限制**：[Q02](#research-q02)首peer信任与游标先保存/内存去重不是事务交付；[Q03](#research-q03)远端数字可批准真动作，stop非回滚；[Q04](#research-q04)硬队列丢旧、API成功非到人、文件根含所有workspace。
+> **主要限制**：[Q02](#research-q02) 与 [Q04](#research-q04) 表明，游标、宿主执行与手机收到是三个阶段；队列在压力或文件不再可访问时会回退或丢弃。
 
 **本文目录**
 
@@ -26,11 +26,10 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 微信第二客户端面向谁，执行能力来自哪里？](#detail-section-11)
-  - [Q02 · 消息怎样进入真实Agent，身份与游标保证到哪？](#detail-section-12)
-  - [Q03 · 远端审批和stop会真正决定宿主吗？](#detail-section-13)
-  - [Q04 · 媒体、发件窗口和持久队列有哪些交付边界？](#detail-section-14)
-  - [Q05 · 什么方向比再加slash命令更可验证？](#detail-section-15)
+  - [Q01 · 微信第二客户端如何接入，设置页能否在子路径下使用？](#detail-section-11)
+  - [Q02 · 绑定、游标和模型路由分别能保证什么？](#detail-section-12)
+  - [Q03 · 同一权限或提问卡由谁结束，远程答复能证明什么？](#detail-section-13)
+  - [Q04 · 返回结果怎样受发送窗口与路径限制，什么时候退回 GUI？](#detail-section-14)
 
 <a id="detail-section-1"></a>
 
@@ -40,84 +39,75 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：dsh-wechat0.16.1是原生DSH双端渠道插件，用iLink bot连接个人微信与同一DSH Agent，面向离桌聊天、收取结果及答复审批/问答的人。支持slash管理工作区/会话/模型/权限、媒体指针和send_wechat推送；不是独立微信客服多租户系统，也不包含新Agent推理执行引擎。成功是正确会话收到意图、动作经过本人授权且结果真实到人，不是扫码成功/服务端send成功。
+> **用途**：需要离桌接续 DSH 的个人，可以从手机接收公开样例的模型回复与宿主状态。
 
-DSH Web/手机浏览器加人工转抄附件，Agent能力来自宿主、消息窗口来自iLink。
+已有远程 Web 入口时可在那里直接检查完整会话，纯通知也可由人工转发完成。
 
 <a id="detail-section-3"></a>
 
 ### 1.2 能力、流程与成本
 
-**能力**
+#### 能力
 
-| 能力 | 用途 | 条件与边界 |
-|---|---|---|
-| 入站 | 微信意图进Host | 单peer/非事务游标 |
-| 决策 | 远端审批/问答 | 本人目标核验/软超时 |
-| 回推 | 结论/文件 | 网关接受非已读 |
-| 队列 | 窗口关闭后补发 | 硬400丢旧/文件可变 |
-| stop | 请求Agent取消 | 不回滚远端副作用 |
-
-**流程与依赖**
+| 能力 | 主要用途 | 使用条件与边界 |
+| --- | --- | --- |
+| 手机接续会话 | 离桌时继续同一 DSH 对话 | 需明确绑定同伴与目标会话 |
+| 卡片镜像 | 显示并答复权限与提问 | 与 GUI 竞速结算，执行结果另核对 |
+| 推送文件 | 向同伴交付允许路径内的文件 | 受发送窗口、缓存和存储限制 |
 
 #### 启动与依赖
 
-| 依赖或条件 | 是否必需 | 用途 | 缺失/边界 |
-|---|---|---|---|
-| DSH >=0.2.1-0 <0.3.0-0/Node>=20 | 必需 | Agent/审批/会话 | 非独立引擎 |
-| 有权微信iLink bot/网络 | 必需 | 收发/媒体 | 平台窗口/账号条件外部 |
-| 白名单/本人peer和低权Host | 采用前提 | 防错人操控 | 空名单首次信任非多人隔离 |
-| 私有存储/人工核验 | 必需 | token/映射/队列 | API接受非到人 |
+| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
+| --- | --- | --- | --- |
+| DSH 与兼容 Web 客户端 | 是 | 会话服务、Agent 及设置 | 先回 GUI 核对 |
+| 微信 iLink 与确认身份 | 是 | 手机收发 | 暂停远端接入 |
+| 同源网关前缀 | 子路径时 | 浏览器设置接口 | 校验当前请求实际返回 |
 
 #### 启动步骤
 
-| 步骤 | 动作 | 判据/失败处理 |
-|---|---|---|
-| 准备 | 隔离Host、明确allowedUsers/权限 | 不先暴露生产凭据 |
-| 配对 | 有权本人扫码并核peer/会话 | 首入站不是独立认证 |
-| 小样 | 文本/小文件→查Web实际消息 | 路径不等模型已读取 |
-| 决策 | 核会话/工具再批准 | 超时/旧卡回Web |
-| 退出 | 查Host动作、停通道清凭据/残留 | stop仅请求取消，卸载可flush输入 |
+| 步骤 | 执行者与动作 | 成功判据或失败处理 |
+| --- | --- | --- |
+| 检查 | 操作者核对绑定与目标会话 | GUI 可找到且未归档 |
+| 试发 | 发送公开样例，不经手机批准真实动作 | Host 与手机均有对应可确认结果 |
+| 退出 | 有归档、错会话或漏件时回 GUI | 查证结果，不重复触发 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
-|---|---|---|---|
-| 首次 | 账号/网络/Host金额未知 | 配对白名单/版本 | 非官方/服务条件须核 |
-| 持续 | token/CDN/磁盘未知 | 核会话/审批/文件 | 合并潜在节省未测 |
-| 故障 | 队列/重复/漏投未知 | 到人确认/补发/查Host | 硬上限会丢旧 |
-| 退出 | token/媒体/队列留存未知 | 清归属/检查取消和已发 | 不回滚已接受操作 |
+| --- | --- | --- | --- |
+| 首次 | 宿主和网关资源 | 身份绑定与配置 | 部署场景复杂度未知 |
+| 持续 | 会话模型与传输资源 | 准确确认卡片及消息 | 请求与人工支出未知 |
+| 失败恢复 | 重新请求可能重复占用资源 | 从 GUI 核对结果 | 无量化样例 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
-|---|---|---|
-| 第二客户端 | 真Agent.followup/steer | 消息崩溃交付/任务质量 |
-| 审批 | Host waterfall outcome | 旧卡/双端/重启 |
-| 回推 | API/预算/FIFO | 到人/硬上限不丢 |
-| 媒体 | 私有落盘/路径与根守卫 | 资源上限/可变附件 |
+| --- | --- | --- |
+| 双端接续 | 映射和回退分支存在 | 实际跨网关成功率 |
+| 主动提醒 | 会话事件和推送状态分离 | 手机上的送达与真实副作用 |
+| 归档恢复 | 识别已归档并提示 | 任一部署的并发状态表现 |
 
-> **思考**：[Q02](#research-q02)首peer信任与游标先保存/内存去重不是事务交付；[Q03](#research-q03)远端数字可批准真动作，stop非回滚；[Q04](#research-q04)硬队列丢旧、API成功非到人、文件根含所有workspace。
+> **思考**：[Q02](#research-q02) 与 [Q04](#research-q04) 表明，游标、宿主执行与手机收到是三个阶段；队列在压力或文件不再可访问时会回退或丢弃。
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q01](#research-q01)微信第二客户端；[Q02](#research-q02)会话/消息适配；[Q03](#research-q03)官方审批镜像；[Q04](#research-q04)限流FIFO/私有持久存储。
+> **亮点**：[Q01](#research-q01) 与 [Q02](#research-q02) 表明，插件能在手机和桌面间保留同一个 Agent 会话，并区分绑定不可用时的新建回退。
 
-[Q02](#research-q02)内存去重与游标持久分离，[Q03](#research-q03)双端race/stop请求，[Q04](#research-q04)发前预算/硬队列和文件根边界值得借鉴；不可混称恰好一次/已读/回滚。
+浏览器接口选择不写宿主全局配置，宿主按实际能力选择模型路径并给会话替换原因。
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-[Q02](#research-q02)首peer信任与游标先保存/内存去重不是事务交付；[Q03](#research-q03)远端数字可批准真动作，stop非回滚；[Q04](#research-q04)硬队列丢旧、API成功非到人、文件根含所有workspace。
+[Q02](#research-q02) 与 [Q04](#research-q04) 表明，游标、宿主执行与手机收到是三个阶段；队列在压力或文件不再可访问时会回退或丢弃。
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-[Q05](#research-q05)观察；个人隔离Host非敏感小样先核白名单/权限、Host接收与到人，关键决策回Web核验。
+[Q04](#research-q04) 用公开文本在同一会话来回核对，界面或消息不一致时退回 GUI，暂缓手机端处理真实权限。
 
 <a id="detail-section-7"></a>
 
@@ -125,18 +115,18 @@ DSH Web/手机浏览器加人工转抄附件，Agent能力来自宿主、消息�
 
 **核查状态**：已检查源码。
 
-静态支持代表真实Host投递/审批/发送和失败边界；未登录发送或全审桥，观察。
+源码支持消息路线、替换会话和审批镜像。宿主、网关与手机实测未进行。
 
-- 已检查：作者 README、包清单、源码路径 README.md、package.json、src/adapter/inbound.ts、src/bridge/bridge.ts、src/dsh/sessions.ts、src/index.ts、src/state.ts、src/weixin/auth.ts、src/weixin/media.ts、src/weixin/monitor.ts、src/weixin/send.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 package.json、README.md、cordis.patch.yml、src/index.ts、src/client.js、src/weixin/monitor.ts、src/bridge/bridge.ts、src/dsh/sessions.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：核package/README、原生start/stop与审批waterfall、monitor轮询游标、bridge代表peer/去重/Host投递/输出/审批/stop/文件/队列、实际AgentSessions与CDN读写/私有state/token；未全审8279行bridge、全部slash/配置路由/媒体分支/测试。
-- 下一步：只读固定源，不扫码/登录/发微信/运行Host或插件测试；iLink限制为作者观察，无独立送达/恢复/成本验证。
+- 边界：只核对固定版本源码和旧档案；未连接微信、未审批或执行目标。
+- 下一步：将模拟消息逐阶段对照宿主入箱、运行、发件与用户侧可见，检查归档、不可读和跨会话情况。
 
 **分析版本**
 
 - **仓库**：[pan17/dsh-wechat](https://github.com/pan17/dsh-wechat)
-- **版本号**：0.16.1（[固定提交 d3682b4](https://github.com/pan17/dsh-wechat/tree/d3682b47b5fe003ea2988a5cf25bff9391c55a5c)）
-- **版本日期**：2026-11-05（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：0.17.1（[固定提交 6036787](https://github.com/pan17/dsh-wechat/tree/603678761ab29eb752cc0f395d364dc9f0565657)）
+- **版本日期**：2026-11-25（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -144,9 +134,9 @@ DSH Web/手机浏览器加人工转抄附件，Agent能力来自宿主、消息�
 
 <a id="innovation"></a>
 
-[Q05](#research-q05)消息到Host/到人分段回执与不可变附件/审批目标核验，故障对照验错卡/补发负担，未实现。
+[Q04](#research-q04) 提议增加宿主到手机的分段回执，验证能否减少重复提交。
 
-只读固定源，不扫码/登录/发微信/运行Host或插件测试；iLink限制为作者观察，无独立送达/恢复/成本验证。
+将模拟消息逐阶段对照宿主入箱、运行、发件与用户侧可见，检查归档、不可读和跨会话情况。
 
 <a id="detail-section-9"></a>
 
@@ -159,223 +149,191 @@ DSH Web/手机浏览器加人工转抄附件，Agent能力来自宿主、消息�
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 5 | 1623 | — | — | 52250 |
+| .md | source | 5 | 1686 | — | — | 54744 |
 | .mjs | source | 3 | 276 | 166 | 76 | — |
-| .ts | source | 32 | 19711 | 12666 | 5877 | — |
-| .js | source | 1 | 1244 | 1029 | 169 | — |
+| .ts | source | 32 | 19921 | 12758 | 5986 | — |
+| .js | source | 1 | 1473 | 1144 | 273 | — |
 | .cjs | source | 1 | 738 | 513 | 180 | — |
-| .ts | test | 65 | 23684 | 19015 | 2531 | — |
+| .ts | test | 67 | 24559 | 19684 | 2672 | — |
 
 </details>
 
 **活跃度**
 
-Issue 活跃度数据暂未获取（查询日期：2026-11-06），可前往 [GitHub Issues](https://github.com/pan17/dsh-wechat/issues) 查看。
+[![Issue 未关闭 4](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=4&color=737b86&logo=github)](https://github.com/pan17/dsh-wechat/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 5](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=5&color=737b86&logo=github)](https://github.com/pan17/dsh-wechat/issues?q=is%3Aissue+created%3A2026-11-04T03%3A19%3A25.364Z..2026-12-04T03%3A19%3A25.364Z) [![近30天关闭 2](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=2&color=737b86&logo=github)](https://github.com/pan17/dsh-wechat/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-04T03%3A19%3A25.364Z..2026-12-04T03%3A19%3A25.364Z)
+
+
+
+统计日期：2026-12-04。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：核微信身份/Host真实执行/审批、游标与队列持久化及到人边界。
+**插件研究总目标**：同一 DSH 会话如何跨微信与 GUI 接续，在哪些边界需要人核实实际结果？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 微信第二客户端面向谁，执行能力来自哪里？
+### Q01 · 微信第二客户端如何接入，设置页能否在子路径下使用？
 
-**研究主题**：场景与需求、贡献与相对优势
+**研究主题**：场景与需求、贡献与相对优势、依赖、兼容与流程
 
 #### 完整回答
 
-dsh-wechat0.16.1是原生DSH双端渠道插件，用iLink bot连接个人微信与同一DSH Agent，面向离桌聊天、收取结果及答复审批/问答的人。支持slash管理工作区/会话/模型/权限、媒体指针和send_wechat推送；不是独立微信客服多租户系统，也不包含新Agent推理执行引擎。成功是正确会话收到意图、动作经过本人授权且结果真实到人，不是扫码成功/服务端send成功。
-
-基线是DSH Web/移动浏览器与人工转抄附件。插件贡献是iLink轮询、宿主followup/steer与官方审批waterfall镜像、会话映射/消息合并/回推限流。Agent工具执行来自宿主，文字/媒体通道和窗口限制来自iLink；项目非DSH/腾讯官方附属。README声称10条连续窗口/24小时窗口和语音气泡不可见，是作者通道观察，未独立验证当前规则。
+已有个人微信和 DSH 的操作者，可以在离桌时从手机接续公开样例会话，之后在 GUI 核对原会话及结果。合格任务要求手机消息进入预期会话、宿主有结果且手机能看到预期内容。原可用 GUI、网页远程访问或人工转发；插件把微信会话映射到现有 Agent 并回收其事件，模型和权限仍属于 DSH。根包的 Cordis 补丁挂载宿主和浏览器设置，浏览器可从插件脚本地址推导同源前缀，显式手动值优先、回落站点根。前缀只反映浏览器的路由，不能修复服务器是否实际挂载或网关转发，路径页显示不代表手机渠道已通。
 
 #### 证据与依据
 
-**依据 1 · 作者声明**：[README.md:7-7](https://github.com/pan17/dsh-wechat/blob/d3682b47b5fe003ea2988a5cf25bff9391c55a5c/README.md#L7-L7)
+**依据 1 · 源码核查**：[cordis.patch.yml:1-6](https://github.com/pan17/dsh-wechat/blob/603678761ab29eb752cc0f395d364dc9f0565657/cordis.patch.yml#L1-L6)
 
-作者微信第二客户端定位。
+组合层挂载根包。
 
 ```text
-把微信变成 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (DSH) 的第二客户端：在微信里和你的 agent 聊天，文字、图片、文件和语音双向传输，用 slash 命令管理会话、工作区、模型、权限等等。
+# dsh bundle layer: mount the dsh-wechat bridge plugin (dsh/index.js via the
+# package root export). The profile's cordis.patch.yml stays the user's own
+# patch layer; this file ships with the package and is applied as a bundle.
+- insert:
+    - id: dsh-wechat
+      name: 'dsh-wechat'
 ```
 
-**依据 2 · 作者声明**：[README.md:53-63](https://github.com/pan17/dsh-wechat/blob/d3682b47b5fe003ea2988a5cf25bff9391c55a5c/README.md#L53-L63)
+**依据 2 · 源码核查**：[src/index.ts:58-89](https://github.com/pan17/dsh-wechat/blob/603678761ab29eb752cc0f395d364dc9f0565657/src/index.ts#L58-L89)
 
-作者通道限制而非运行保证。
+宿主桥接接入 DSH 会话事件。
 
 <details>
-<summary>查看原文（11行）</summary>
+<summary>查看原文（32行）</summary>
 
 ```text
-| `/rq` | 关闭当前会话的待处理卡 |
+export function apply(ctx: unknown, rawConfig: PluginConfig = {}): () => Promise<void> {
+  // Migrate the removed silent/finalOnly keys on a copy so the caller's
+  // composition object is never mutated. A valid workSteps wins.
+  const raw = { ...rawConfig } as Record<string, unknown>;
+  normalizeWorkStepsConfig(raw);
+  const baseConfig: WeChatDSHConfig = {
+    ...defaultConfig(),
+    ...pickDefined(raw as PluginConfig),
+  };
+  const configStore = new ConfigStore(baseConfig.storageDir);
+  const config = configStore.resolve(baseConfig);
+  const context = ctx as {
+    get<T = unknown>(name: string): T | undefined;
+    on(
+      event: string,
+      listener: (...args: unknown[]) => unknown,
+      options?: boolean | { prepend?: boolean; global?: boolean },
+    ): () => void;
+    inject?: (deps: string[], callback: (ctx: unknown) => unknown) => unknown;
+    /**
+     * Cordis lifecycle effect. A disposer returned from the body is run in
+     * reverse order when the owning fiber unloads. Optional in the declared
+     * shape so a host that predates it degrades to the `ctx.inject` fiber
+     * disposer instead of failing to apply.
+     */
+    effect?: (body: () => unknown) => unknown;
+  };
 
-其它 `/xxx` 作为文本转发给 agent。DSH 原生 slash 命令（`/plan`、`/goal`、`/compact` 等）由 bridge 直接交给原生 handler，微信端无需改动即可识别。
+  const bridge = new WeChatDSHBridge(context, config, undefined, configStore);
 
-## 已知限制
-
-下面三条都是微信 iLink 通道本身的限制，插件改不了；设置页底部的「已知限制」里也是这三条。
-
-1. **一个窗口最多连发 10 条**：bot 连续向同一个人发 10 条后，要等你在微信里先发一条才会解锁。超出的部分不会丢，会进 `/next` 缓存队列，发 `/next`（或随便发条消息）就能接着推。
-2. **24 小时互动窗口**：你最后一次在微信发消息后的 24 小时内，bot 才能主动给你发消息；超过 24 小时没互动，得先在微信里发一条，回复才会继续送到。
-3. **发不出原生语音气泡**：bot 发的语音条会被微信客户端整条丢弃——服务端返回成功、审计也记成已发送，手机端却什么都没有（连占位都没有），所以目前音频都当作普通文件发送。另外入站语音不受影响，会被微信自动转成文字，DSH 无需配置语音转文本。
+  // ─── Session event feed: assistant output → WeChat ───
+  context.on("session/event", (session, event) => {
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[package.json:1-24](https://github.com/pan17/dsh-wechat/blob/d3682b47b5fe003ea2988a5cf25bff9391c55a5c/package.json#L1-L24)
+**依据 3 · 源码核查**：[src/client.js:232-280](https://github.com/pan17/dsh-wechat/blob/603678761ab29eb752cc0f395d364dc9f0565657/src/client.js#L232-L280)
 
-原生双端入口/版本。
+设置页按脚本地址、手动前缀和站点根决定同源路径。
 
 <details>
-<summary>查看原文（24行）</summary>
+<summary>查看原文（49行）</summary>
 
 ```text
-{
-  "name": "dsh-wechat",
-  "version": "0.16.1",
-  "description": "Bridge WeChat (iLink bot) to DeepSeek Harness (DSH)",
-  "type": "module",
-  "files": [
-    "dist/",
-    "resources/",
-    "docs/",
-    "cordis.patch.yml",
-    "README.md",
-    "LICENSE",
-    "package.json"
-  ],
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
-    },
-    "./client": "./dist/client.js",
-    "./package.json": "./package.json"
-  },
+		function normalizeApiBase(raw) {
+			let text = String(raw == null ? "" : raw).trim();
+			if (text === "") return "";
+			if (/^[A-Za-z][A-Za-z0-9+.-]*:\/\//.test(text)) {
+				try {
+					text = new URL(text).pathname;
+				} catch (e) {
+					return "";
+				}
+			}
+			text = text.split("?")[0].split("#")[0];
+			text = text.replace(/\/{2,}/g, "/");
+			if (text.charAt(0) !== "/") text = "/" + text;
+			text = text.replace(/\/+$/, "");
+			return text === "" || text === "/" ? "" : text;
+		}
+
+		/**
+		 * The mount prefix a bundle URL is served under: everything before
+		 * `/plugins/`. Both loader URL shapes carry it — the one-resource
+		 * `/plugins/dsh-wechat/client.js?rev=…` and the batch
+		 * `/plugins/??a/client.js&b/client.js&rev=…`.
+		 */
+		function apiBaseFromBundleUrl(url) {
+			const text = String(url == null ? "" : url);
+			if (text === "") return "";
+			let pathname;
+			try {
+				pathname = new URL(text, "http://localhost/").pathname;
+			} catch (e) {
+				pathname = text.split("?")[0].split("#")[0];
+			}
+			const at = pathname.lastIndexOf("/plugins/");
+			if (at < 0) return "";
+			return normalizeApiBase(pathname.slice(0, at));
+		}
+
+		/**
+		 * Decide the prefix once. An explicit manual value wins — it is the only
+		 * thing that can rescue a deployment whose bundle URL is unreadable (a
+		 * gateway that rewrites the script URL to somewhere else) — otherwise
+		 * the bundle URL decides, otherwise the origin root.
+		 */
+		function pickApiBase(stored, bundleUrl) {
+			const manual = normalizeApiBase(stored);
+			if (manual !== "") return { base: manual, source: "manual" };
+			const detected = apiBaseFromBundleUrl(bundleUrl);
+			if (detected !== "") return { base: detected, source: "auto" };
+			return { base: "", source: "root" };
 ```
 
 </details>
-
-**依据 4 · 源码核查**：[package.json:41-47](https://github.com/pan17/dsh-wechat/blob/d3682b47b5fe003ea2988a5cf25bff9391c55a5c/package.json#L41-L47)
-
-Node/DSH版本条件。
-
-```text
-  "engines": {
-    "node": ">=20.0.0",
-    "dsh": ">=0.2.1-0 <0.3.0-0"
-  },
-  "peerDependencies": {
-    "@deepseek-ai/dsh": ">=0.2.1-0 <0.3.0-0"
-  },
-```
-
-**依据 5 · 源码核查**：[package.json:65-65](https://github.com/pan17/dsh-wechat/blob/d3682b47b5fe003ea2988a5cf25bff9391c55a5c/package.json#L65-L65)
-
-MIT许可。
-
-```text
-  "license": "MIT",
-```
 
 #### 缺口
 
-- 真实个人任务需求、微信当前账号条件/规则与净收益未核。
-  **影响**：不能当通用企业客服渠道或稳定送达SLA。
-  **进一步探讨**：用有权账号的隔离Host对照Web，测正确会话/答复/到人和全部成本。
+- 未在该版真实网关和微信侧验证双向消息
+  **影响**：实际行为和使用负担需要限定在本次源码可支持的范围
+  **进一步探讨**：用无敏感模拟数据分别核对设置响应类型、Agent 入箱和回执
 
 <a id="research-q02"></a>
 
 <a id="detail-section-12"></a>
 
-### Q02 · 消息怎样进入真实Agent，身份与游标保证到哪？
+### Q02 · 绑定、游标和模型路由分别能保证什么？
 
-**研究主题**：功能与机制、依赖、兼容与流程
+**研究主题**：功能与机制、缺陷与关键质疑、工程质量与复用
 
 #### 完整回答
 
-原生入口start bridge，并将stop挂自身effect；monitor长轮询getUpdates，检查abort所有权，保存get_updates_buf后逐条调用onMessage；入口onMessage异步handleMessage不作为批次持久确认。这能恢复轮询位置，但游标先保存/处理后异步之间崩溃可能留下交付空隙，不是事务outbox或恰好一次。
-
-handleMessage拒绝非USER/群聊/无userId；非空allowedUsers先过滤，peer存在再拒其它user。白名单空时首入站者成为peer，是单用户信任绑定而非多人隔离；升级可seed旧peer白名单，初装应先明确allowedUsers。seenInbound在await前内存预留、TTL/上限清理，失败释放槽；重启无此去重账本。
-
-forwardToAgent实际ensure/恢复会话、持久绑定、媒体转换后forwardBlocks；损坏会话可新建并告知，不能静默假装旧上下文恢复。busy选queue/steer，AgentSessions创建user消息后真实调用agent.followup或steer；后续宿主assistant/message事件取文本经pushOutput→sendReply。微信身份相当于可操作绑定宿主/切会话的人，仍依赖宿主权限而非独立微信租户权限。
+长轮询返回后先检查仍在当前生命周期，写游标后进入派发。游标与宿主 Agent 的处理不组成一个事务，因此中断区间仍需从会话核对真实落点。预期单人使用的首次同伴识别会自动播种允许列表，操作者应核查确为预期身份。会话恢复先识别归档，允许替换时清除旧绑定；若恢复不可读，或冷恢复挂接后识别到工作目录冲突，也可建立新会话。已在内存的 Agent 走现有会话返回，因此源码不支持所有路径冲突都得到自动修复。实际创建把 cwd 与默认 preset 写入新头，并返回已替换原因。宿主能原生记录模型时补写缺失的选择，较旧只有请求瀑布的形态需从当前投影补路由。被宿主拦下的回合另发提示，避免无回复被误当作仍在运行。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/index.ts:510-530](https://github.com/pan17/dsh-wechat/blob/d3682b47b5fe003ea2988a5cf25bff9391c55a5c/src/index.ts#L510-L530)
+**依据 1 · 源码核查**：[src/weixin/monitor.ts:249-270](https://github.com/pan17/dsh-wechat/blob/603678761ab29eb752cc0f395d364dc9f0565657/src/weixin/monitor.ts#L249-L270)
 
-真实start及effect stop绑定。
-
-<details>
-<summary>查看原文（21行）</summary>
-
-```text
-  // Start the bridge (token resume or QR login), stop on dispose.
-  void bridge.start().catch((err) => {
-    console.error(`[dsh-wechat] bridge start failed: ${String(err)}`);
-  });
-
-  const stopBridge = (): Promise<void> => bridge.stop();
-  // Park the teardown on the plugin's OWN fiber (`ctx.effect`) and only fall
-  // back to the returned function. This host's cordis does not turn a
-  // functional plugin's return value into a disposer, so returning it alone
-  // left `bridge.stop()` uncalled: the iLink long poll, its timers and its
-  // socket survived dispose, the host process could never drain its event
-  // loop, and the desktop shell killed it after the 10 s graceful deadline
-  // (which is what refused every in-app update).
-  //
-  // Both paths are registered on purpose: `stop()` is idempotent, so a host
-  // that honours the return value as well cannot tear down twice.
-  if (typeof context.effect === "function") {
-    context.effect(() => stopBridge);
-  }
-  return stopBridge;
-}
-```
-
-</details>
-
-**依据 2 · 源码核查**：[src/weixin/monitor.ts:203-218](https://github.com/pan17/dsh-wechat/blob/d3682b47b5fe003ea2988a5cf25bff9391c55a5c/src/weixin/monitor.ts#L203-L218)
-
-真实轮询与abort所有权检查。
+游标先落盘，再遍历派发。
 
 <details>
-<summary>查看原文（16行）</summary>
+<summary>查看原文（22行）</summary>
 
 ```text
+      }
 
-  while (!abortSignal?.aborted) {
-    try {
-      const resp: GetUpdatesResp = await getUpdates({
-        baseUrl,
-        token,
-        get_updates_buf: getUpdatesBuf,
-        timeoutMs: nextTimeoutMs,
-        abortSignal,
-      });
-      // An old poll may resolve while stop/reload is cancelling it. Do not
-      // advance the cursor or dispatch its messages after ownership ended.
-      if (abortSignal?.aborted) return;
-
-      if (resp.longpolling_timeout_ms != null && resp.longpolling_timeout_ms > 0) {
-        nextTimeoutMs = resp.longpolling_timeout_ms;
-```
-
-</details>
-
-**依据 3 · 源码核查**：[src/weixin/monitor.ts:251-263](https://github.com/pan17/dsh-wechat/blob/d3682b47b5fe003ea2988a5cf25bff9391c55a5c/src/weixin/monitor.ts#L251-L263)
-
-保存游标先于逐条dispatch。
-
-<details>
-<summary>查看原文（13行）</summary>
-
-```text
       consecutiveFailures = 0;
       resetRecoveryState();
       onSessionRecovered?.();
@@ -389,318 +347,251 @@ forwardToAgent实际ensure/恢复会话、持久绑定、媒体转换后forwardB
         if (abortSignal?.aborted) return;
         onMessage(msg);
       }
+    } catch (err) {
+      if (abortSignal?.aborted) return;
+
+      if (isSessionTimeoutError(err)) {
+        // Parseable JSON `-14` now throws SessionTimeoutError from apiPost
+        // (HTTP 200 + body). The iLink gateway can also return HTTP 200
+        // with a malformed Content-Length so undici throws before we read
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[src/bridge/bridge.ts:1803-1813](https://github.com/pan17/dsh-wechat/blob/d3682b47b5fe003ea2988a5cf25bff9391c55a5c/src/bridge/bridge.ts#L1803-L1813)
+**依据 2 · 源码核查**：[src/bridge/bridge.ts:859-884](https://github.com/pan17/dsh-wechat/blob/603678761ab29eb752cc0f395d364dc9f0565657/src/bridge/bridge.ts#L859-L884)
 
-实际onMessage异步handle，不await批次提交。
+初次绑定允许名单的机制。
 
 <details>
-<summary>查看原文（11行）</summary>
+<summary>查看原文（26行）</summary>
 
 ```text
-      storageDir: this.config.storageDir,
-      abortSignal: abort.signal,
-      log: (msg) => console.log(`[dsh-wechat] ${msg}`),
-      onMessage: (msg) => {
-        if (abort.signal.aborted || this.monitorAbort !== abort || this.interactionStopped) return;
-        this.handleMessage(msg).catch((err) => {
-          console.error(`[dsh-wechat] handleMessage error: ${String(err)}`);
+   * S3 — seed the inbound allowlist from the peer this install already
+   * belongs to.
+   *
+   * `allowedUsers` is empty by default, which means "the first inbound user
+   * becomes the peer". That is right for a fresh install and WRONG for an
+   * install that already has a bound peer: after the upgrade, the first
+   * stranger to message the bot would take it over. So when the list has
+   * never been configured (`config.json` carries no `allowedUsers` key) and
+   * `state.json` already names a peer, the peer is written into the list.
+   *
+   * Deliberately gated on "never configured": an explicitly stored `[]` is a
+   * decision (open to everyone) and is never overwritten. A brand-new install
+   * has no peer at all, so it keeps first-contact-wins and can never lock its
+   * owner out.
+   */
+  private seedAllowlistFromPeer(): void {
+    if (!this.configStore) return;
+    if (this.config.allowedUsers.length > 0) return;
+    if (this.configStore.stored().allowedUsers !== undefined) return;
+    const peer = this.boundPeerFromState();
+    if (!peer) return;
+    this.config.allowedUsers = [peer];
+    this.persistEditable({ allowedUsers: [peer] });
+    this.allowlistSeededPeer = peer;
+    this.log(
+      `seeded allowedUsers with the already bound peer ${maskUserId(peer)}`
+```
+
+</details>
+
+**依据 3 · 源码核查**：[src/dsh/sessions.ts:149-223](https://github.com/pan17/dsh-wechat/blob/603678761ab29eb752cc0f395d364dc9f0565657/src/dsh/sessions.ts#L149-L223)
+
+归档、不可读、冷恢复目录冲突与新建回退。
+
+<details>
+<summary>查看原文（75行）</summary>
+
+```text
+
+    let replacedSessionId: string | undefined;
+    let replacedReason: SessionReplaceReason | undefined;
+
+    // The GUI archive set is invisible to `agents.get()` / `agents.resume()`:
+    // an archived session whose agent is still in memory is reused as if
+    // nothing happened, and after a restart it resumes just as happily. The
+    // user, though, has told DSH "this conversation is over" — and on 0.2.2+
+    // every turn of it is ended as `blocked` before the first step. Retire the
+    // binding instead of feeding a session nothing will ever answer from.
+    if (user.sessionId && this.sessionArchived(user.sessionId)) {
+      if (!options?.replaceOnResumeFailure) return { agent: undefined };
+      console.error(`[dsh-wechat] bound session ${user.sessionId} is archived; minting a replacement`);
+      replacedSessionId = user.sessionId;
+      replacedReason = "archived";
+      user.sessionId = "";
+    }
+
+    if (user.sessionId) {
+      const live = agents.get(user.sessionId);
+      if (live) return { agent: live };
+      let handle: AgentHandle | undefined;
+      try {
+        handle = await agents.resume({
+          resumeSessionId: user.sessionId,
+          setup: agentSetup,
         });
-      },
-      onSessionInvalid: () => this.markTokenInvalid(),
-      onSessionRecovered: () => this.markTokenRecovered(),
-```
-
-</details>
-
-**依据 5 · 源码核查**：[src/bridge/bridge.ts:1956-2021](https://github.com/pan17/dsh-wechat/blob/d3682b47b5fe003ea2988a5cf25bff9391c55a5c/src/bridge/bridge.ts#L1956-L2021)
-
-白名单/单peer、内存去重和首peer绑定。
-
-<details>
-<summary>查看原文（66行）</summary>
-
-```text
-  private async handleMessage(msg: WeixinMessage): Promise<void> {
-    if (this.interactionStopped || msg.message_type !== MessageType.USER || msg.group_id || !msg.from_user_id) return;
-    // Inbound allowlist, BEFORE dedupe, budget reset, session creation and any
-    // command handling: a rejected sender must not consume a dedupe slot, a
-    // session, or an agent turn. An empty list is the historical behaviour
-    // (first inbound user becomes the peer), so this is opt-in only.
-    const allowed = this.config.allowedUsers;
-    if (allowed.length > 0 && !allowed.some((id) => id === msg.from_user_id)) {
-      // Logged, never answered: replying would confirm the bot is live to an
-      // unknown sender and spend a gateway message doing it. Both the log line
-      // and the audit record carry the MASKED id (S4).
-      this.log(`ignore inbound from ${maskUserId(msg.from_user_id)}: not in allowedUsers`);
-      this.audit.record({
-        event: "inbound-rejected",
-        user: maskUserId(msg.from_user_id),
-        reason: "allowedUsers",
-      });
-      return;
-    }
-    if (this.peerUserId && this.peerUserId !== msg.from_user_id) return;
-    const key = this.inboundKey(msg);
-    const now = Date.now();
-    for (const [seenKey, at] of this.seenInbound) {
-      if (now - at < INBOUND_TTL_MS) break;
-      this.seenInbound.delete(seenKey);
-    }
-    if (key) {
-      if (this.seenInbound.has(key)) return;
-      // Reserve synchronously, before the first await, so concurrent replays
-      // cannot execute commands, reset the send budget, or create agents twice.
-      this.seenInbound.set(key, now);
-      if (this.seenInbound.size > INBOUND_MAX_SEEN) {
-        this.seenInbound.delete(this.seenInbound.keys().next().value!);
+      } catch (err) {
+        console.error(`[dsh-wechat] resume session ${user.sessionId} failed: ${String(err)}`);
+        if (!options?.replaceOnResumeFailure) return { agent: undefined };
+        replacedSessionId = user.sessionId;
+        replacedReason = "unreadable";
+        user.sessionId = "";
+      }
+      if (handle) {
+        const attachError = await this.attachToWorkspace(user.cwd, user.sessionId);
+        if (attachError && WORKSPACE_CWD_MISMATCH.test(attachError) && options?.replaceOnResumeFailure) {
+          // The binding and the session disagree about where this conversation
+          // lives (`/workspace switch` before this check existed, or a session
+          // moved in the GUI). The host refused the attach; measured behavior
+          // on 0.2.1 was an agent loop that never consumed the inbox — a
+          // silent black hole. Treat it exactly like an unreadable log.
+          console.error(
+            `[dsh-wechat] bound session ${user.sessionId} does not belong to ${user.cwd}: ${attachError}`,
+          );
+          replacedSessionId = user.sessionId;
+          replacedReason = "cwd-mismatch";
+          user.sessionId = "";
+        } else {
+          return { agent: handle.agent };
+        }
       }
     }
+
     try {
-      await this.processMessage(msg);
-    } catch (err) {
-      if (key && this.seenInbound.get(key) === now) this.seenInbound.delete(key);
-      throw err;
-    }
-  }
-
-  private async processMessage(msg: WeixinMessage): Promise<void> {
-    if (msg.message_type !== MessageType.USER) return;
-    if (msg.group_id) return;
-
-    const userId = msg.from_user_id;
-    if (!userId) return;
-
-    if (this.peerUserId && this.peerUserId !== userId) {
-      this.log(`ignore inbound from ${userId} (single-user peer is ${this.peerUserId})`);
-      return;
-    }
-    if (!this.peerUserId) this.peerUserId = userId;
-    if (typeof msg.context_token === "string" && msg.context_token) {
-      this.wireContextToken = msg.context_token;
-    }
-
-    // Any incoming message from the one peer opens a fresh gateway window.
-    this.wechatMsgCount = 0;
-    this.cacheNoticeSent = false;
-
-    const user = this.ensureBoundUser(userId);
-    this.persistOutboundState(userId);
-    // S3 one-time notice: the allowlist was seeded on upgrade, and the peer
+      // The preset this session will actually run: the deployment default
+      // (settings document first — the same one the GUI edits and /preset
+      // switch writes). Recording it in the header (like the GUI's
+      // composeAgent does) keeps /session list's Preset column populated and
+      // makes a later resume mount the same composition.
+      const rosterDefault = this.ctx.get<{ defaultId?: string }>("agentPresets")?.defaultId;
+      const presetForSession = rosterDefault;
+      const sessionId = mintSessionId();
+      const handle = await agents.create({
+        sessionId,
+        meta: {
+          cwd: user.cwd,
+          ...(presetForSession ? { agentPreset: presetForSession } : {}),
+        },
+        setup: agentSetup,
+      });
+      // Persist the binding so a later restart resumes this session.
+      user.sessionId = sessionId;
+      await this.attachToWorkspace(user.cwd, sessionId);
+      return { agent: handle.agent, replacedSessionId, replacedReason };
 ```
 
 </details>
 
-**依据 6 · 源码核查**：[src/bridge/bridge.ts:2378-2409](https://github.com/pan17/dsh-wechat/blob/d3682b47b5fe003ea2988a5cf25bff9391c55a5c/src/bridge/bridge.ts#L2378-L2409)
+**依据 4 · 源码核查**：[src/dsh/sessions.ts:435-467](https://github.com/pan17/dsh-wechat/blob/603678761ab29eb752cc0f395d364dc9f0565657/src/dsh/sessions.ts#L435-L467)
 
-ensure/恢复/新会话提示与媒体指针转换。
+按模型 accessor 能力选接线。
 
 <details>
-<summary>查看原文（32行）</summary>
+<summary>查看原文（33行）</summary>
 
 ```text
-  private async forwardToAgent(user: UserState, msg: WeixinMessage): Promise<void> {
-    const previousSessionId = user.sessionId;
-    const { agent, replacedSessionId } = await this.agents.ensure(user, { replaceOnResumeFailure: true });
-    if (this.interactionStopped) return;
-    this.persistSessionBinding(user);
-    if (!agent) {
-      const hint = previousSessionId
-        ? `（绑定会话 ${previousSessionId} 无法恢复）`
-        : "";
-      await this.sendReply(user.userId, `⚠️ 无法创建/恢复 DSH 会话${hint}，请检查 DSH 日志。`);
-      return;
-    }
-    if (replacedSessionId) {
-      await this.sendReply(
-        user.userId,
-        `⚠️ 原会话 ${replacedSessionId} 已损坏，无法恢复；已新建会话 ${user.sessionId}。`,
-      );
-    }
+  // Both newer host lines own per-Session model selection, but the route
+  // reaches the request through two different doors, and the bridge must pick
+  // by capability — not by "does sessionController exist":
+  //
+  // - DSH 0.2.2+ (`agent.model` present) records the choice on the Session
+  //   (`model/selection`) and refuses to start a step without one — BEFORE
+  //   any waterfall — then rejects an `agent/request` that disagrees with the
+  //   fixed route. There the bridge may only seed the record and publish
+  //   prompt variables.
+  // - DSH 0.2.1 (sessionController present, no `agent.model`) has no durable
+  //   accessor: a fresh session's route can only come from the `agent/request`
+  //   waterfall (its emptiness check runs AFTER it), so the bridge has to keep
+  //   filling it in. Dropping that listener (dsh-wechat 0.16.1) broke every
+  //   WeChat-created session there with "has no provider/model".
+  //
+  // Both branches read the live `modelSelection` projection rather than a
+  // setup-time snapshot, so a GUI switch reaches WeChat immediately.
+  const controller = ctx.get?.<{ selectModel?: unknown }>("sessionController");
+  const hostOwnsSelection = typeof controller?.selectModel === "function";
+  const modelAccessor = (
+    live as unknown as { model?: { select?: unknown } } | undefined
+  )?.model;
+  const hostRecordsSelection = typeof modelAccessor?.select === "function";
 
-    const blocks = await this.promptBlocksFor(msg);
-    if (this.interactionStopped) return;
-    await this.forwardBlocksToAgent(user, blocks, agent);
-  }
+  // 0.2.2 refuses to start a step for a route-less Agent, before any
+  // waterfall runs; a WeChat-minted session has neither AgentOptions nor a
+  // recorded selection. Record one up front (no-op when the session already
+  // has a route). See `seedModelSelection`.
+  if (hostRecordsSelection) seedModelSelection(ctx, live);
 
-  /**
-   * Convert ONE inbound WeChat message into prompt blocks (text + media).
-   *
-   * Split out of {@link forwardToAgent} so a merged batch can build its blocks
-   * from SEVERAL messages and then hand them to the same delivery path — the
-   * agent ensure, the `/at` mention, the source marker and the busy-enter
-   * choice must exist exactly once.
-   */
+  if (!hostOwnsSelection) {
+    const logged = live?.session?.requestHeader?.()?.config;
+    const defaults = ctx.get?.<{ currentSelection(): ModelSelectionView }>(
 ```
 
 </details>
 
-**依据 7 · 源码核查**：[src/bridge/bridge.ts:2480-2493](https://github.com/pan17/dsh-wechat/blob/d3682b47b5fe003ea2988a5cf25bff9391c55a5c/src/bridge/bridge.ts#L2480-L2493)
+**依据 5 · 源码核查**：[src/bridge/bridge.ts:3226-3245](https://github.com/pan17/dsh-wechat/blob/603678761ab29eb752cc0f395d364dc9f0565657/src/bridge/bridge.ts#L3226-L3245)
 
-busy模式和真正调用agents.followup。
-
-<details>
-<summary>查看原文（14行）</summary>
-
-```text
-    this.markSessionSource(user.sessionId, "wechat");
-    // Busy-time delivery follows the DSH `ui-conversation.busyEnter` setting
-    // (the GUI's 「繁忙时 Enter 键行为」 row): while the agent is running,
-    // `queue` keeps the historical follow-up-turn behavior and `steer`
-    // splices the message into the running turn at its nearest step
-    // boundary. Idle agents always take the ordinary queue path — the same
-    // "idle Enter = Queue" rule the GUI composer applies. A steer whose
-    // window already closed degrades to the next waking queue turn inside
-    // AgentLoop, so neither mode can lose the message.
-    const mode = agent.status === "running" ? this.ops.busyEnter() : "queue";
-    this.agents.followup(agent, blocks, mode, (id) => this.markWechatMessage(id));
-    if (staged) this.dropPendingRefs(user.userId);
-  }
-
-```
-
-</details>
-
-**依据 8 · 源码核查**：[src/dsh/sessions.ts:206-229](https://github.com/pan17/dsh-wechat/blob/d3682b47b5fe003ea2988a5cf25bff9391c55a5c/src/dsh/sessions.ts#L206-L229)
-
-真实agent.steer/followup调用。
+宿主拦截后提示及审计。
 
 <details>
-<summary>查看原文（24行）</summary>
+<summary>查看原文（20行）</summary>
 
 ```text
-  followup(
-    agent: Agent,
-    content: ContentBlock[],
-    mode: BusyEnterBehavior = "queue",
-    onCreated?: (messageId: string) => void,
-  ): string {
-    const message = createUserMessage({
-      content,
-      // kind 'user' — identical to messages sent from the GUI chat box, so
-      // the WeChat user's messages render as ordinary user messages (a
-      // 'plugin' source renders as "context injection" in the GUI).
-      source: { kind: "user" },
+  private async reportBlockedTurn(user: UserState, sessionId: string): Promise<void> {
+    const archived = this.ops.isSessionArchived(sessionId);
+    console.warn(
+      `[dsh-wechat] turn blocked by host: ${sessionId}${archived ? " (archived session)" : ""}`,
+    );
+    this.audit.record({
+      event: "turn-blocked",
+      user: maskUserId(user.userId),
+      session: sessionId,
+      ...(archived ? { archived: true } : {}),
     });
-    // Record the minted id BEFORE followup/steer. Those calls synchronously
-    // emit `agent/inbox/spliced`; the surface-prompt marker must already
-    // know this id or the splice handler treats the WeChat message as GUI.
-    onCreated?.(message.id);
-    if (mode === "steer") {
-      agent.steer(message);
-    } else {
-      agent.followup(message);
-    }
-    return message.id;
-  }
+    const body = archived
+      ? `⚠️ 会话 ${sessionId.slice(0, 12)} 已在 GUI 归档，这一轮被 DSH 拒绝，没有产生回复。\n`
+        + "发 /s new 新建会话（直接发消息也会自动新建），或在 GUI 取消归档后继续。"
+      : "⚠️ 这一轮被 DSH 拦下了（turn/end blocked），没有产生回复。\n"
+        + "发 /s new 新建会话试试，或查看 DSH 日志。";
+    try {
+      await this.sendReply(user.userId, body);
+    } catch (err) {
+      this.log(`blocked-turn notice failed for ${user.userId}: ${String(err)}`);
 ```
 
 </details>
 
-**依据 9 · 源码核查**：[src/bridge/bridge.ts:3095-3126](https://github.com/pan17/dsh-wechat/blob/d3682b47b5fe003ea2988a5cf25bff9391c55a5c/src/bridge/bridge.ts#L3095-L3126)
+#### 缺口
 
-assistant/message真实输出文本处理。
-
-<details>
-<summary>查看原文（32行）</summary>
-
-```text
-      case "assistant/message": {
-        const data = event.data as { turn?: number; step?: number; message?: { content?: OutputContentBlock[] } };
-        const blocks = data?.message?.content ?? [];
-        const activeStream = this.assistantStreams.get(sessionId);
-        const stream = activeStream?.turn === data?.turn && activeStream?.step === data?.step ? activeStream : undefined;
-        const streamKey = JSON.stringify([sessionId, event.seq]);
-        const handledReasoning = this.streamedReasoning.get(streamKey) ?? stream?.handledReasoning;
-        this.streamedReasoning.delete(streamKey);
-        if (this.isConcise()) {
-          const text = blocks.filter((b) => b.type === "text" && typeof b.text === "string")
-            .map((b) => b.text).join("\n");
-          if (text.trim()) this.conciseBuffers.set(sessionId, [text]);
-          break;
-        }
-        // Keep adjacent prose blocks together, flushing the process group BEFORE prose.
-        let prose: string[] = [];
-        const sendProse = () => {
-          if (!prose.length) return;
-          this.flushProcess(sessionId, user.userId);
-          const proseText = prose.join("\n");
-          prose = [];
-          // 极简模式 (per-task) outranks 简洁 (per-turn): hold the exact text
-          // this turn would otherwise push and let the quiescence timer deliver
-          // the conclusion once the whole task — every auto-continued round
-          // included — has stopped. The typing indicator stays on through the
-          // whole turn: agent.status is still "running" while text is produced,
-          // and it is only cancelled on turn/end / agent/error / plugin stop.
-          if (this.holdFinalText(user.userId, sessionId, proseText)) return;
-          this.pushOutput(user.userId, proseText);
-        };
-        for (const [blockIndex, block] of blocks.entries()) {
-          if (block.type === "text" && typeof block.text === "string" && block.text.trim()) {
-```
-
-</details>
-
-**依据 10 · 源码核查**：[src/bridge/bridge.ts:3452-3455](https://github.com/pan17/dsh-wechat/blob/d3682b47b5fe003ea2988a5cf25bff9391c55a5c/src/bridge/bridge.ts#L3452-L3455)
-
-pushOutput转sendReply。
-
-```text
-  private pushOutput(userId: string, text: string, plainText = false): void {
-    void this.sendReply(userId, text, { plainText }).catch((err) => this.log(`output send failed: ${String(err)}`));
-  }
-
-```
+- 无真实跨宿主的停机重放和归档迁移结果
+  **影响**：实际行为和使用负担需要限定在本次源码可支持的范围
+  **进一步探讨**：分别对照冷恢复、仍存活和工作区更名，查看实际消息与宿主运行状态
 
 <a id="research-q03"></a>
 
 <a id="detail-section-13"></a>
 
-### Q03 · 远端审批和stop会真正决定宿主吗？
+### Q03 · 同一权限或提问卡由谁结束，远程答复能证明什么？
 
-**研究主题**：缺陷与关键质疑、工程质量与复用
+**研究主题**：功能与机制、缺陷与关键质疑
 
 #### 完整回答
 
-入口在approval/request prepend waterfall中调用bridge答复；bridge获取sessionId/recipient，创建WeChat卡，并与next() GUI结果Promise.race，先完成者返回Host outcome并移除卡/取消GUI分支。微信选择通过respondApproval同步settled标记再settleWechat，允许一次/拒绝确实决定同一请求，不只是发提示。软超时只移除微信卡并告知可在GUI继续，不是自动拒绝或批准。
-
-微信卡可跨会话通知/编号，旧卡或会话切换必须核目标和工具内容；默认单peer不是按不同操作者分权，远程输入数字可能批准真实Host副作用。settled/卡Map是进程内仲裁，不是跨重启持久授权日志。/stop实际agent.cancel({kind:user})，回“已发送停止指令”，不是已杀远端子进程或恢复文件/网络效果。停止插件还会先flush合并入站再stopInteraction，因此卸载不能理解成丢弃所有尚未投递输入或回滚当前任务。
+宿主权限请求带会话和调用标识进入桥接，有合格同伴才建卡，可能经微信推送，也同时等待 GUI。两个异步结果先结算者决定返回值，随后撤下待处理卡并结束 GUI 卡片信号。代码不再为微信卡设置独立的自动到期，交互与宿主回合是否仍存活关联；卡片显示时间长并不确认宿主状态仍一致。用户问题采用同样思路。微信端的许可可直接成为宿主允许返回值，所以它与仅通知的渠道不同；仍需要从宿主记录确认操作是否执行。停止应理解成请求结束当前回合，已经产生的外部副作用不能靠停用卡片回滚。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/index.ts:225-234](https://github.com/pan17/dsh-wechat/blob/d3682b47b5fe003ea2988a5cf25bff9391c55a5c/src/index.ts#L225-L234)
+**依据 1 · 源码核查**：[src/bridge/bridge.ts:3612-3655](https://github.com/pan17/dsh-wechat/blob/603678761ab29eb752cc0f395d364dc9f0565657/src/bridge/bridge.ts#L3612-L3655)
 
-真实Host审批waterfall接线。
-
-<details>
-<summary>查看原文（10行）</summary>
-
-```text
-  context.on("approval/request", async (req, next) => {
-    const nextFn = next as () => Promise<"allowed-once" | "rejected" | "cancelled" | "unavailable">;
-    try {
-      return await bridge.answerApprovalRequest(req as never, nextFn);
-    } catch (err) {
-      console.error(`[dsh-wechat] approval/request answerer failed: ${String(err)}`);
-      return nextFn();
-    }
-  }, { prepend: true });
-  context.on("user-questions/request", async (req, next) => {
-```
-
-</details>
-
-**依据 2 · 源码核查**：[src/bridge/bridge.ts:3545-3557](https://github.com/pan17/dsh-wechat/blob/d3682b47b5fe003ea2988a5cf25bff9391c55a5c/src/bridge/bridge.ts#L3545-L3557)
-
-session/recipient和退出条件。
+卡片仅在有会话同伴时建立并条件推送。
 
 <details>
-<summary>查看原文（13行）</summary>
+<summary>查看原文（44行）</summary>
 
 ```text
+   * → immediately `next()`. The pushed card never expires by itself, so it
+   * mirrors the GUI card: it is withdrawn only when one side settles or the
+   * turn aborts.
+   */
   async answerApprovalRequest(
     req: ApprovalRequestLike,
     next: () => Promise<ApprovalOutcome>,
@@ -714,18 +605,14 @@ session/recipient和退出条件。
     if (!userId) {
       this.log(`approval/request ignored (no WeChat peer for session ${sessionId})`);
       return next();
-```
+    }
+    const guiAbort = this.forkGuiCardSignal(req);
 
-</details>
-
-**依据 3 · 源码核查**：[src/bridge/bridge.ts:3566-3589](https://github.com/pan17/dsh-wechat/blob/d3682b47b5fe003ea2988a5cf25bff9391c55a5c/src/bridge/bridge.ts#L3566-L3589)
-
-卡创建及软超时仅移除/通知。
-
-<details>
-<summary>查看原文（24行）</summary>
-
-```text
+    const rpcId = `wx-appr-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+    const approvalId =
+      typeof req.callId === "string" && req.callId ? req.callId : rpcId;
+    let settleWechat: ((outcome: "allowed-once" | "rejected") => void) | null = null;
+    const wechat = new Promise<"allowed-once" | "rejected">((resolve) => {
       settleWechat = resolve;
     });
     const card: PendingApproval = {
@@ -738,28 +625,23 @@ session/recipient和退出条件。
       askedAt: Date.now(),
       settled: false,
       settleWechat,
-      timer: setTimeout(() => {
-        if (card.settled) return;
-        this.removeApprovalCard(userId, rpcId);
-        void this.sendReply(
-          userId,
-          `⏰ 权限卡超时未回复（${toolName}），已移除；可在 DSH 界面继续处理。`,
-        ).catch(() => {});
-      }, this.config.cardTimeoutMs),
     };
     const list = this.pendingApprovals.get(userId) ?? [];
     list.push(card);
     this.pendingApprovals.set(userId, list);
+    const userState = this.state.getUser(userId);
+    if (userState?.sessionId === sessionId || this.shouldNotifyCrossSession(userId)) {
+      this.pushCardOnce(userId, rpcId, () => this.sendApprovalCard(userId, card));
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[src/bridge/bridge.ts:3595-3622](https://github.com/pan17/dsh-wechat/blob/d3682b47b5fe003ea2988a5cf25bff9391c55a5c/src/bridge/bridge.ts#L3595-L3622)
+**依据 2 · 源码核查**：[src/bridge/bridge.ts:3658-3689](https://github.com/pan17/dsh-wechat/blob/603678761ab29eb752cc0f395d364dc9f0565657/src/bridge/bridge.ts#L3658-L3689)
 
-GUI/微信race、清卡并返回Host outcome。
+GUI 与微信先决定者返回，问题卡使用同类生命周期。
 
 <details>
-<summary>查看原文（28行）</summary>
+<summary>查看原文（32行）</summary>
 
 ```text
     const gui = Promise.resolve()
@@ -790,211 +672,42 @@ GUI/微信race、清卡并返回Host outcome。
     return winner.outcome;
   }
 
-```
-
-</details>
-
-**依据 5 · 源码核查**：[src/bridge/bridge.ts:4299-4322](https://github.com/pan17/dsh-wechat/blob/d3682b47b5fe003ea2988a5cf25bff9391c55a5c/src/bridge/bridge.ts#L4299-L4322)
-
-settled守卫、审计与settleWechat实际执行。
-
-<details>
-<summary>查看原文（24行）</summary>
-
-```text
-  }
-
-  private async respondApproval(
-    entry: PendingApproval,
-    outcome: "allowed-once" | "rejected",
-  ): Promise<{ accepted: boolean; reason?: string }> {
-    if (entry.settled) return { accepted: false, reason: "not-pending" };
-    entry.settled = true;
-    // S4 audit: one line per decision actually applied (a duplicate attempt
-    // returns early above and is not a decision).
-    this.audit.record({
-      event: "decision",
-      kind: "approval",
-      user: maskUserId(entry.userId),
-      session: maskUserId(entry.sessionId),
-      tool: entry.toolName,
-      decision: outcome,
-    });
-    if (entry.settleWechat) {
-      entry.settleWechat(outcome);
-      return { accepted: true };
-    }
-    // Test-seeded cards have no live waterfall waiter; treating the
-    // WeChat reply as accepted keeps /rp and reply grammar working.
-```
-
-</details>
-
-**依据 6 · 源码核查**：[src/bridge/bridge.ts:4870-4878](https://github.com/pan17/dsh-wechat/blob/d3682b47b5fe003ea2988a5cf25bff9391c55a5c/src/bridge/bridge.ts#L4870-L4878)
-
-真实Agent cancel及仅发送指令回执。
-
-```text
-  private async handleStopCommand(userId: string, user: UserState): Promise<void> {
-    const agent = this.agents.get(user);
-    if (!agent) {
-      await this.sendReply(userId, "⚠️ 当前没有活动的会话。");
-      return;
-    }
-    agent.cancel({ kind: "user" });
-    await this.sendReply(userId, "🛑 已发送停止指令。");
-  }
-```
-
-**依据 7 · 源码核查**：[src/bridge/bridge.ts:1556-1578](https://github.com/pan17/dsh-wechat/blob/d3682b47b5fe003ea2988a5cf25bff9391c55a5c/src/bridge/bridge.ts#L1556-L1578)
-
-卸载先flush合并入站再停互动。
-
-<details>
-<summary>查看原文（23行）</summary>
-
-```text
-    // keep asking the gateway every 1.5 s for up to 5 minutes after dispose,
-    // with a ref'd timer and an open socket each round.
-    this.stopLoginFlow();
-    this.stopIlink("plugin-stop");
-    // The CANCEL above is best-effort and fire-and-forget; give it a short
-    // window to leave, then cut it. Nothing here may outlive dispose: the host
-    // drains its event loop only once no socket or timer is left.
-    await this.settleTypingSends();
-    if (!this.disposeAbort.signal.aborted) this.disposeAbort.abort();
-    probeTeardown(this.config.storageDir, "dispose:ilink-stopped", {
-      monitorTask: this.monitorTask !== null,
-      typingSends: this.typingSends.size,
-    });
-    // Deliver what 打字合并 is holding BEFORE `stopInteraction()`: the merged
-    // batch is forwarded through `forwardToAgent`, which aborts as soon as the
-    // interaction is marked stopped — flushing afterwards would silently
-    // discard the user's own words. Same rule as the 极简模式 flush below: the
-    // peer is not changing, so already-produced input is delivered.
-    await this.flushAllMergedText("dispose");
-    this.stopInteraction();
-    this.processes.clear();
-    this.assistantStreams.clear();
-    this.streamedReasoning.clear();
+  /**
+   * Host `user-questions/request` waterfall answerer. Same race as
+   * approvals: WeChat vs GUI, first settle wins. The card never expires by
+   * itself — as in the GUI it waits until answered, closed, or aborted.
 ```
 
 </details>
 
 #### 缺口
 
-- 双端/重启/延迟审批、取消传播到具体工具未验证。
-  **影响**：不能把发送停止/卡消失当副作用撤销或操作已安全终结。
-  **进一步探讨**：隔离Host测GUI与微信同时答、旧卡、软超时、停止时合并输入与工具取消。
+- 未验证真实并发点按及消息延迟后的交互体验
+  **影响**：实际行为和使用负担需要限定在本次源码可支持的范围
+  **进一步探讨**：使用宿主模拟答复和取消信号核查只会选一个结果，且结果与副作用分开记录
 
 <a id="research-q04"></a>
 
 <a id="detail-section-14"></a>
 
-### Q04 · 媒体、发件窗口和持久队列有哪些交付边界？
+### Q04 · 返回结果怎样受发送窗口与路径限制，什么时候退回 GUI？
 
-**研究主题**：采用判断、效果与总成本
+**研究主题**：效果与总成本、依赖、兼容与流程、采用判断、新假设与验证
 
 #### 完整回答
 
-入站媒体从CDN全量arrayBuffer后解密，当前downloadAndDecrypt没有signal、超时或流式大小预算；保存文件名净化+随机名，私有目录文件策略，给模型的是路径/@引用而非内联内容，不等模型已读成功。用户媒体和宿主输出会经过微信/CDN，应明确第三方数据边界。
-
-send_wechat发文件先stat/大小并canonicalPath判断根；允许根是调用session cwd加所有注册workspace，allowAnyFilePath可绕此限制，不能称严格每会话孤岛。队列保存filePath，之后读取的文件可能变化；实际发送点再stat大小不等不可变快照。
-
-出站串行、发前持久预占窗口预算，文本API有client_id并可网络重试；send成功只证明API返回，不是用户已见。超限/无效token可park到FIFO并/next恢复，但队列有硬400上限丢最旧并日志；其它控制回执可配置不排队而失败丢弃，不能照README说一概不会丢。state用0600临时文件rename保存mapping/正文队列，token同私有写；POSIX模式非Windows权限保证。账号/网络/模型token、存储、人工核授权/补发成本未知，不能填0。
+微信消息窗口与队列决定输出节奏。助手和工具共享预算；窗口已满可能把结果暂存，队列硬上限可丢弃旧件，因此不能用接受、入队或请求成功断言手机收到。文件发送要从宿主许可路径内读取，检查包含已注册工作区的路径集合，文件还可能超限或在稍后发送前消失。首次需验证同伴、Profile、网关和会话目标，持续成本包括回复时间、人工检查及模型服务，费用未知。对低风险公开样例可小范围试用，遇到回合被拒绝、无结果或可疑卡片先停在 GUI 核对，不让移动审批成为唯一确认。一个待验证改进是让同一任务在宿主接收、回合结束、发件及手机可见各阶段分别显示回执，在高负载预案中核对是否减少重复提交。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/weixin/media.ts:42-56](https://github.com/pan17/dsh-wechat/blob/d3682b47b5fe003ea2988a5cf25bff9391c55a5c/src/weixin/media.ts#L42-L56)
+**依据 1 · 源码核查**：[src/bridge/bridge.ts:7639-7653](https://github.com/pan17/dsh-wechat/blob/603678761ab29eb752cc0f395d364dc9f0565657/src/bridge/bridge.ts#L7639-L7653)
 
-真实全量fetch/解密无signal/流式预算。
+输出路径来源包含工作区池和会话目录。
 
 <details>
 <summary>查看原文（15行）</summary>
 
 ```text
-  encryptQueryParam: string,
-  aesKey: Buffer,
-  cdnBaseUrl: string,
-  filekey?: string,
-): Promise<Buffer> {
-  let url = `${cdnBaseUrl}/download?encrypted_query_param=${encodeURIComponent(encryptQueryParam)}`;
-  if (filekey) {
-    url += `&filekey=${encodeURIComponent(filekey)}`;
-  }
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`CDN download failed: HTTP ${res.status}`);
-  const ciphertext = Buffer.from(await res.arrayBuffer());
-  return decryptAesEcb(ciphertext, aesKey);
-}
-
-```
-
-</details>
-
-**依据 2 · 源码核查**：[src/adapter/inbound.ts:44-53](https://github.com/pan17/dsh-wechat/blob/d3682b47b5fe003ea2988a5cf25bff9391c55a5c/src/adapter/inbound.ts#L44-L53)
-
-随机净化名/私有文件保存。
-
-<details>
-<summary>查看原文（10行）</summary>
-
-```text
- * policy as the rest of the storage dir: directory 0o700, file 0o600 (Windows
- * ignores the mode and relies on the inherited ACLs — see secure-fs).
- */
-function saveToTemp(buffer: Buffer, fileName: string, tempDir: string): string {
-  ensurePrivateDir(tempDir);
-  const safeName = `${Date.now()}-${crypto.randomBytes(4).toString("hex")}-${fileName.replace(/[^\w.-]/g, "_")}`;
-  const filePath = path.join(tempDir, safeName);
-  writePrivateFile(filePath, buffer);
-  return filePath;
-}
-```
-
-</details>
-
-**依据 3 · 源码核查**：[src/adapter/inbound.ts:239-249](https://github.com/pan17/dsh-wechat/blob/d3682b47b5fe003ea2988a5cf25bff9391c55a5c/src/adapter/inbound.ts#L239-L249)
-
-真实下载媒体后转文件。
-
-<details>
-<summary>查看原文（11行）</summary>
-
-```text
-  tempDir: string,
-  refStyle: MediaRefStyle,
-): Promise<PromptBlock | null> {
-  if (item.type === MessageItemType.IMAGE && item.image_item?.media) {
-    const media = item.image_item.media;
-    const aesKey = parseAesKey(media);
-    if (!aesKey || !media.encrypt_query_param) return null;
-
-    log("Downloading image from CDN...");
-    const buffer = await downloadAndDecrypt(media.encrypt_query_param, aesKey, cdnBaseUrl);
-    const ext = detectImageExtension(buffer);
-```
-
-</details>
-
-**依据 4 · 源码核查**：[src/bridge/bridge.ts:7573-7638](https://github.com/pan17/dsh-wechat/blob/d3682b47b5fe003ea2988a5cf25bff9391c55a5c/src/bridge/bridge.ts#L7573-L7638)
-
-所有注册workspace根及canonical/大小/allowAnyFilePath守卫。
-
-<details>
-<summary>查看原文（66行）</summary>
-
-```text
-  /**
-   * Roots an outgoing file may live under: the working directory of the
-   * session that is ACTUALLY sending, plus every registered workspace.
-   *
-   * The sender is resolved from the calling agent id — never from the
-   * recipient fallback. Those are different questions: an unbound (GUI)
-   * session still sends to the first known WeChat user, and the file bound
-   * must be the CALLER's, otherwise any session could read any other
-   * session's workspace by relying on the recipient fallback.
-   */
   private async outgoingFileRoots(senderAgentId: string): Promise<string[]> {
     const roots = new Set<string>();
     if (senderAgentId) {
@@ -1010,352 +723,179 @@ function saveToTemp(buffer: Buffer, fileName: string, tempDir: string): string {
       const bound = this.userForAgent(senderAgentId);
       if (bound?.cwd) roots.add(bound.cwd);
     }
-    for (const workspace of this.ops.listWorkspaces()) {
-      if (workspace.path) roots.add(workspace.path);
-    }
-    return [...roots];
+```
+
+</details>
+
+**依据 2 · 源码核查**：[src/bridge/bridge.ts:7823-7859](https://github.com/pan17/dsh-wechat/blob/603678761ab29eb752cc0f395d364dc9f0565657/src/bridge/bridge.ts#L7823-L7859)
+
+助手消息与工具共用窗口，并对成功情形记录计数。
+
+<details>
+<summary>查看原文（37行）</summary>
+
+```text
+  // Assistant replies and send_wechat tool pushes share ONE window budget
+  // and ONE FIFO queue because this bridge intentionally serves one peer.
+
+  /** Deliver one item, serialized with all other outbound sends and flushes. */
+  private deliverOutbound(
+    userId: string,
+    item: CachedMessage,
+    opts?: { parkOnError?: boolean },
+  ): Promise<"sent" | "cached" | "failed"> {
+    const generation = this.outboundGeneration;
+    return this.serializeOutbound(() => generation !== this.outboundGeneration
+      ? Promise.resolve("failed" as const)
+      : this.deliverOutboundLocked(userId, item, opts));
   }
 
   /**
-   * Validate one `send_wechat` file: it must exist, be a regular file, fit in
-   * {@link maxOutgoingFileBytes}, and — unless `allowAnyFilePath` is set —
-   * resolve inside one of {@link outgoingFileRoots}.
-   *
-   * @returns `undefined` when the file may be sent, else the refusal message
-   *   the tool returns verbatim.
+   * One outbound attempt, audited. Split from the body so EVERY caller —
+   * `deliverOutbound`, `sendReply`'s batch and `flushPendingLocked` — records
+   * exactly one line per attempt without sprinkling audit calls over a dozen
+   * early returns. Body contents are never recorded: kind, size and outcome
+   * only.
    */
-  private async guardOutgoingFile(senderAgentId: string, filePath: string): Promise<string | undefined> {
-    let stat: fs.Stats;
-    try {
-      stat = await fs.promises.stat(filePath);
-    } catch {
-      return `file not found: ${filePath}`;
+  private async deliverOutboundLocked(
+    userId: string,
+    item: CachedMessage,
+    opts?: { parkOnError?: boolean },
+  ): Promise<"sent" | "cached" | "failed"> {
+    const outcome = await this.deliverOutboundLockedBody(userId, item, opts);
+    this.audit.record({
+      event: "outbound",
+      user: maskUserId(userId),
+      kind: item.kind,
+      ...(item.kind === "text" ? { chars: item.text.length } : { file: item.fileName }),
+      result: outcome,
+      ...(outcome === "sent" ? { windowCount: this.wechatMsgCount } : {}),
+      ...(outcome === "cached" ? { queueLength: this.outboundCache.length } : {}),
+    });
+```
+
+</details>
+
+**依据 3 · 源码核查**：[src/bridge/bridge.ts:7979-8033](https://github.com/pan17/dsh-wechat/blob/603678761ab29eb752cc0f395d364dc9f0565657/src/bridge/bridge.ts#L7979-L8033)
+
+发送缓存压力和硬上限淘汰行为。
+
+<details>
+<summary>查看原文（55行）</summary>
+
+```text
+   * FORCE-SENT instead of dropped; at the hard ceiling it is dropped with a
+   * loud log, because that ceiling is what actually bounds memory.
+   *
+   * The cap exists to bound memory, but the queue's contents are exactly
+   * what must not vanish: notifications, task conclusions, tool pushes. So
+   * reaching the cap means "try harder", not "discard": one item leaves the
+   * queue by being delivered. The only way it is still lost is if that send
+   * itself fails, and `deliverOutboundLocked` then appends it again (there
+   * is room, one slot was just freed) so nothing is destroyed silently.
+   *
+   * A force-send that keeps failing, however, frees nothing: the queue would
+   * otherwise grow for the whole outage, taking `state.json` with it. The
+   * hard ceiling is where the oldest item is sacrificed instead, so the
+   * "never silently drop" promise degrades to "never *silently* drop" rather
+   * than to an unbounded process.
+   */
+  private async parkOutbound(userId: string, item: CachedMessage): Promise<void> {
+    // `capFlushActive` breaks the reentrancy: a failed force-send parks its
+    // item again, and without the flag that park would ask for another
+    // force-send, which fails again — an unbounded loop that never returns
+    // to the caller waiting on `deliverOutbound`.
+    if (this.outboundCache.length >= MAX_OUTBOUND_QUEUE && !this.capFlushActive) {
+      const oldest = this.outboundCache[0];
+      const label = oldest === undefined
+        ? "(none)"
+        : oldest.kind === "text" ? oldest.text.slice(0, 60) : oldest.fileName;
+      // One line per force-send would flood the log when the queue sits at
+      // the cap for a long time; report first entry and then every 50th.
+      if (this.capFlushes === 0 || this.capFlushes % 50 === 0) {
+        this.log(`outbound cache cap (${MAX_OUTBOUND_QUEUE}) reached; force-sending oldest instead of dropping it: ${label}${this.capFlushes > 0 ? ` (${this.capFlushes} force-sent so far)` : ""}`);
+      }
+      this.capFlushes++;
+      this.capFlushActive = true;
+      try {
+        // MUST be the locked variant: `parkOutbound` only ever runs inside
+        // `deliverOutboundLocked`, which already holds the `serializeOutbound`
+        // slot. Calling the public `flushPending` here would queue this work
+        // behind the operation that is awaiting it — a self-deadlock that
+        // wedges the whole outbound chain (every later send, unrelated ones
+        // included, never settles).
+        await this.flushPendingLocked(userId, { silent: true, force: true });
+      } finally {
+        this.capFlushActive = false;
+      }
     }
-    if (!stat.isFile()) return `not a regular file: ${filePath}`;
-    const max = this.maxOutgoingFileBytes();
-    if (stat.size > max) {
-      return `file too large: ${filePath} is ${stat.size} bytes (limit ${max}; raise maxOutgoingFileBytes in the plugin settings)`;
+    // Hard ceiling: the force-send above could not free a slot (the outage is
+    // still in effect), so drop the oldest — explicitly, not silently.
+    while (this.outboundCache.length >= MAX_OUTBOUND_QUEUE_HARD) {
+      const evicted = this.outboundCache.shift();
+      if (evicted === undefined) break;
+      this.log(`outbound cache hard ceiling (${MAX_OUTBOUND_QUEUE_HARD}) reached; dropping oldest to bound memory: ${evicted.kind === "text" ? evicted.text.slice(0, 60) : evicted.fileName}`);
     }
-    if (this.config.allowAnyFilePath) return undefined;
-    // Canonicalize BOTH sides: a symlink inside the workspace pointing at
-    // /etc/shadow must not pass, and `..` must not escape.
-    const target = await canonicalPath(filePath);
-    const roots = await this.outgoingFileRoots(senderAgentId);
-    for (const root of roots) {
-      const canonicalRoot = await canonicalPath(root);
-      if (isPathInside(canonicalRoot, target)) return undefined;
-    }
-    const where = roots.length > 0 ? roots.join(", ") : "(no session cwd and no registered workspace)";
-    return (
-      `refused: ${filePath} is outside the calling session's workspace. `
-      + `Allowed roots: ${where}. Move the file there, or set allowAnyFilePath=true in the plugin settings to allow any path.`
-    );
+    this.outboundCache.push({ ...item });
+    this.persistOutboundState(userId);
   }
 ```
 
 </details>
 
-**依据 5 · 源码核查**：[src/bridge/bridge.ts:7827-7887](https://github.com/pan17/dsh-wechat/blob/d3682b47b5fe003ea2988a5cf25bff9391c55a5c/src/bridge/bridge.ts#L7827-L7887)
+**依据 4 · 源码核查**：[src/bridge/bridge.ts:8130-8166](https://github.com/pan17/dsh-wechat/blob/603678761ab29eb752cc0f395d364dc9f0565657/src/bridge/bridge.ts#L8130-L8166)
 
-实际读文件、FIFO/预算预占并发送。
+延迟处理时文件或条目还可能丢弃。
 
 <details>
-<summary>查看原文（61行）</summary>
+<summary>查看原文（37行）</summary>
 
 ```text
-    let buffer: Buffer | undefined;
-    if (item.kind === "file") {
-      // Size ceiling at the READ site too, not only at the tool entry: a
-      // cached item outlives restarts (state.json) and a file can grow after
-      // it was queued. `stat` before `readFile` so an oversized file is never
-      // pulled into memory at all.
-      const size = await this.outgoingFileSize(item.filePath);
-      const max = this.maxOutgoingFileBytes();
-      if (size !== undefined && size > max) {
-        this.log(`drop outbound file (${size} bytes > ${max} limit): ${item.fileName}`);
-        return "failed";
-      }
-      try {
-        buffer = await fs.promises.readFile(item.filePath);
+        } else {
+          let buffer: Buffer;
+          const size = await this.outgoingFileSize(msg.filePath);
+          const max = this.maxOutgoingFileBytes();
+          if (size !== undefined && size > max) {
+            this.log(`flush dropping oversized cached file (${size} bytes > ${max} limit): ${msg.fileName}`);
+            dropped++;
+            this.outboundCache.shift();
+            this.persistOutboundState(userId);
+            continue;
+          }
+          try {
+            buffer = await fs.promises.readFile(msg.filePath);
+          } catch (err) {
+            this.log(`flush dropping unreadable cached file ${msg.filePath}: ${String(err)}`);
+            dropped++;
+            this.outboundCache.shift();
+            this.persistOutboundState(userId);
+            continue;
+          }
+          await sendMediaMessage(userId, mediaTypeForFile(msg.fileName), buffer, {
+            baseUrl: token.baseUrl,
+            token: token.token,
+            contextToken: this.wireContextToken ?? undefined,
+            cdnBaseUrl: this.config.cdnBaseUrl,
+            fileName: msg.fileName,
+          });
+        }
+        sentCount++;
+        this.outboundCache.shift();
+        this.persistOutboundState(userId);
       } catch (err) {
-        this.log(`outbound file read failed (${item.filePath}): ${String(err)}`);
-        return "failed";
-      }
-    }
-
-    if (generation !== this.outboundGeneration) return "failed";
-    // Payloads behind a failed / rate-limited item must not overtake it.
-    if (parkOnError && this.outboundCache.length > 0) {
-      await this.parkOutbound(userId, item);
-      return "cached";
-    }
-    const count = this.wechatMsgCount;
-    if (count >= MSG_LIMIT_MAX) {
-      if (!parkOnError) return "failed";
-      await this.parkOutbound(userId, item);
-      // No notice here: an 11th direct send would hit the same closed window.
-      return "cached";
-    }
-
-    // Persist the conservative reservation before crossing the remote-send boundary.
-    this.wechatMsgCount = count + 1;
-    this.persistOutboundState(userId);
-    const contextToken = this.wireContextToken ?? undefined;
-    try {
-      if (item.kind === "text") {
-        const payload = count + 1 > MSG_LIMIT_WARN
-          ? item.text + `\n\n⚠️ 微信限制连续发送消息数量10条（已发 ${count + 1} 条），发送 /next 可继续`
-          : item.text;
-        await sendTextMessage(userId, payload, {
-          baseUrl: token.baseUrl,
-          token: token.token,
-          contextToken,
-        });
-      } else {
-        await sendMediaMessage(userId, mediaTypeForFile(item.fileName), buffer!, {
-          baseUrl: token.baseUrl,
-          token: token.token,
-          contextToken,
-          cdnBaseUrl: this.config.cdnBaseUrl,
-          fileName: item.fileName,
-        });
-      }
-      return "sent";
-    } catch (err) {
-      this.log(`outbound send error (${item.kind}): ${String(err)}`);
-      if (generation !== this.outboundGeneration) return "failed";
-```
-
-</details>
-
-**依据 6 · 源码核查**：[src/bridge/bridge.ts:7898-7918](https://github.com/pan17/dsh-wechat/blob/d3682b47b5fe003ea2988a5cf25bff9391c55a5c/src/bridge/bridge.ts#L7898-L7918)
-
-异常/未排队回执失败或park。
-
-<details>
-<summary>查看原文（21行）</summary>
-
-```text
-      if (isSessionTimeoutError(err)) {
-        this.markTokenInvalid();
-        this.logDropOutbound(item.kind === "text" ? item.text.slice(0, 60) : item.fileName);
-        if (!parkOnError) return "failed";
-        await this.parkOutbound(userId, item);
-        return "cached";
-      }
-      // Logout/re-login may abort an in-flight send. Never carry that text
-      // across identities; every other delivery error is parked.
-      if (!this.token || this.tokenGiveUp) {
-        this.logDropOutbound(item.kind === "text" ? item.text.slice(0, 60) : item.fileName);
-        return "failed";
-      }
-      if (!parkOnError) {
-        this.log(`drop outbound (control reply, not queued): ${item.kind === "text" ? item.text.slice(0, 60) : item.fileName}`);
-        return "failed";
-      }
-      await this.parkOutbound(userId, item);
-      await this.notifyCachePendingLocked(userId);
-      return "cached";
-    }
-```
-
-</details>
-
-**依据 7 · 源码核查**：[src/bridge/bridge.ts:7970-7977](https://github.com/pan17/dsh-wechat/blob/d3682b47b5fe003ea2988a5cf25bff9391c55a5c/src/bridge/bridge.ts#L7970-L7977)
-
-硬上限丢最旧/持久队列。
-
-```text
-    while (this.outboundCache.length >= MAX_OUTBOUND_QUEUE_HARD) {
-      const evicted = this.outboundCache.shift();
-      if (evicted === undefined) break;
-      this.log(`outbound cache hard ceiling (${MAX_OUTBOUND_QUEUE_HARD}) reached; dropping oldest to bound memory: ${evicted.kind === "text" ? evicted.text.slice(0, 60) : evicted.fileName}`);
-    }
-    this.outboundCache.push({ ...item });
-    this.persistOutboundState(userId);
-  }
-```
-
-**依据 8 · 源码核查**：[src/state.ts:157-173](https://github.com/pan17/dsh-wechat/blob/d3682b47b5fe003ea2988a5cf25bff9391c55a5c/src/state.ts#L157-L173)
-
-临时私有写/rename和失败抛出。
-
-<details>
-<summary>查看原文（17行）</summary>
-
-```text
-  private save(): void {
-    ensurePrivateDir(path.dirname(this.filePath));
-    const tempPath = `${this.filePath}.tmp-${process.pid}`;
-    try {
-      // 0o600 on both the temp file and the renamed target: the state file
-      // carries the WeChat↔session mapping and the queued outbound bodies.
-      writePrivateFile(tempPath, JSON.stringify(this.state, null, 2));
-      fs.renameSync(tempPath, this.filePath);
-    } catch (err) {
-      try {
-        if (fs.existsSync(tempPath)) fs.unlinkSync(tempPath);
-      } catch {
-        // best effort cleanup
-      }
-      throw err;
-    }
-  }
-```
-
-</details>
-
-**依据 9 · 源码核查**：[src/weixin/auth.ts:69-77](https://github.com/pan17/dsh-wechat/blob/d3682b47b5fe003ea2988a5cf25bff9391c55a5c/src/weixin/auth.ts#L69-L77)
-
-token私有文件写与Windows模式边界。
-
-```text
-export function saveToken(storageDir: string, data: TokenData): void {
-  const authDir = getAuthDir(storageDir);
-  ensurePrivateDir(authDir);
-  const tokenPath = getTokenPath(storageDir);
-  // 0o600 (dir 0o700): this file IS the bot credential — anyone who can read
-  // it can send messages as the bot. On Windows Node ignores the mode and the
-  // inherited `%USERPROFILE%` ACLs apply (see src/utils/secure-fs.ts).
-  writePrivateFile(tokenPath, JSON.stringify(data, null, 2));
-}
-```
-
-**依据 10 · 源码核查**：[src/weixin/send.ts:30-53](https://github.com/pan17/dsh-wechat/blob/d3682b47b5fe003ea2988a5cf25bff9391c55a5c/src/weixin/send.ts#L30-L53)
-
-clientId/重试及真实sendMessage。
-
-<details>
-<summary>查看原文（24行）</summary>
-
-```text
-export async function sendTextMessage(
-  to: string,
-  text: string,
-  opts: WeixinSendOpts,
-): Promise<string> {
-  const clientId = `wechat-acp-${crypto.randomUUID()}`;
-  await sendMessage({
-    baseUrl: opts.baseUrl,
-    token: opts.token,
-    retries: opts.retries ?? 2,
-    body: {
-      msg: {
-        from_user_id: "",
-        to_user_id: to,
-        client_id: clientId,
-        message_type: MessageType.BOT,
-        message_state: MessageState.FINISH,
-        ...(opts.contextToken ? { context_token: opts.contextToken } : {}),
-        item_list: [{ type: 1, text_item: { text: sanitizeWeChatText(text) } }],
-      },
-    },
-  });
-  return clientId;
-}
+        this.log(`flush send error: ${String(err)}`);
+        if (isInvalidRequestError(err)) {
+          this.log(`flush dropping invalid cached ${msg.kind === "text" ? "text" : msg.fileName}`);
+          dropped++;
+          this.outboundCache.shift();
 ```
 
 </details>
 
 #### 缺口
 
-- 到人送达、窗口规则、队列崩溃重复/丢失、媒体内存和文件变化尚未实测。
-  **影响**：不能给关键审批/大附件/敏感文档稳定性保证。
-  **进一步探讨**：先非敏感小样核到人、队列/预算/重启与文件变化，记录补发/核验成本。
-
-<a id="research-q05"></a>
-
-<a id="detail-section-15"></a>
-
-### Q05 · 什么方向比再加slash命令更可验证？
-
-**研究主题**：新假设与验证、工程质量与复用
-
-#### 完整回答
-
-独立假设：为每条入站意图/出站结果维护可核的消息→会话→Host接受→待发→网关接受→用户确认回执，关键审批再显式展示会话/工具/不可逆后果，且队列存不可变附件摘要和归属，可能降低崩溃漏投、错卡批准与“已发送=已读”误判。这不是当前已实现事务消息账本，不计当前创新。
-
-以Web直接操作为对照，在隔离Host模拟游标保存后崩溃、重复入站、双端审批、24小时关闭窗口/400队列、发前修改附件，记录错会话/重复副作用/漏结果、到人延迟和补发人工/token/费用。若回执不能减少错误和补发成本或人审负担上升则停止。当前观察，个人小样先明确白名单和宿主权限，生产敏感/关键审批退回可信本机Web核验。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[src/weixin/monitor.ts:254-263](https://github.com/pan17/dsh-wechat/blob/d3682b47b5fe003ea2988a5cf25bff9391c55a5c/src/weixin/monitor.ts#L254-L263)
-
-游标先保存后派发的具体缺口。
-
-<details>
-<summary>查看原文（10行）</summary>
-
-```text
-
-      if (resp.get_updates_buf != null && resp.get_updates_buf !== "") {
-        saveSyncBuf(storageDir, resp.get_updates_buf);
-        getUpdatesBuf = resp.get_updates_buf;
-      }
-
-      for (const msg of resp.msgs ?? []) {
-        if (abortSignal?.aborted) return;
-        onMessage(msg);
-      }
-```
-
-</details>
-
-**依据 2 · 源码核查**：[src/bridge/bridge.ts:7864-7887](https://github.com/pan17/dsh-wechat/blob/d3682b47b5fe003ea2988a5cf25bff9391c55a5c/src/bridge/bridge.ts#L7864-L7887)
-
-窗口预算/发送API边界非到人。
-
-<details>
-<summary>查看原文（24行）</summary>
-
-```text
-    const contextToken = this.wireContextToken ?? undefined;
-    try {
-      if (item.kind === "text") {
-        const payload = count + 1 > MSG_LIMIT_WARN
-          ? item.text + `\n\n⚠️ 微信限制连续发送消息数量10条（已发 ${count + 1} 条），发送 /next 可继续`
-          : item.text;
-        await sendTextMessage(userId, payload, {
-          baseUrl: token.baseUrl,
-          token: token.token,
-          contextToken,
-        });
-      } else {
-        await sendMediaMessage(userId, mediaTypeForFile(item.fileName), buffer!, {
-          baseUrl: token.baseUrl,
-          token: token.token,
-          contextToken,
-          cdnBaseUrl: this.config.cdnBaseUrl,
-          fileName: item.fileName,
-        });
-      }
-      return "sent";
-    } catch (err) {
-      this.log(`outbound send error (${item.kind}): ${String(err)}`);
-      if (generation !== this.outboundGeneration) return "failed";
-```
-
-</details>
-
-**依据 3 · 源码核查**：[src/bridge/bridge.ts:7970-7977](https://github.com/pan17/dsh-wechat/blob/d3682b47b5fe003ea2988a5cf25bff9391c55a5c/src/bridge/bridge.ts#L7970-L7977)
-
-硬队列丢旧是具体停止/补发起点。
-
-```text
-    while (this.outboundCache.length >= MAX_OUTBOUND_QUEUE_HARD) {
-      const evicted = this.outboundCache.shift();
-      if (evicted === undefined) break;
-      this.log(`outbound cache hard ceiling (${MAX_OUTBOUND_QUEUE_HARD}) reached; dropping oldest to bound memory: ${evicted.kind === "text" ? evicted.text.slice(0, 60) : evicted.fileName}`);
-    }
-    this.outboundCache.push({ ...item });
-    this.persistOutboundState(userId);
-  }
-```
-
-#### 缺口
-
-- 消息回执/附件快照方向收益未验证。
-  **影响**：不将概念计为当前可靠消息或业务经济创新。
-  **进一步探讨**：做固定故障对照，预先定义错卡/漏投和人工补发阈值。
+- 没有用户端可见确认或单位合格会话成本
+  **影响**：实际行为和使用负担需要限定在本次源码可支持的范围
+  **进一步探讨**：以公开文本和附件分别核对宿主、微信请求与手机界面，观察线程中断及文件不可读
 
 [返回分类](../../views/categories/PERSONAL-PRODUCTIVITY.md) · [返回首页](../../../README.md)

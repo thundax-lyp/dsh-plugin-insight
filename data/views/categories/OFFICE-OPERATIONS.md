@@ -13,7 +13,9 @@
 | 插件 | 主要用途 | 关键使用条件 |
 | --- | --- | --- |
 | [@awiki/dsh-plugin](#plugin-1334428397-root) | 将AWiki身份、私信、群聊与邮件接入DSH，提供Web界面和通信工具。 | 已有AWiki需求者可在关闭入站监听的前提下试用收发工具，先固定身份、审批和失败重放边界。 |
+| [@ipollo/dsh-suite](#plugin-1044010907-plugins-ipollowork-suite) | 为 DeepSeek Harness 提供 iPolloWork 主题、精选插件目录、账户连接和组织功能，并挂载多项项目模块。 | 独立配置内仅查看本地市场和主题，不登录实际组织账号，不安装或升级目录中的插件。 |
 | [@zzerx/dsh-plugin-daily-log](#plugin-1363429979-plugin-daily-log) | 汇总Git和本地Agent活动，按需下钻并由会话模型按模板撰写工作报告。 | 先观察，匿名样本验证日期/partial/写入和启用恢复后再评真实数据范围。 |
+| [AItelier DSH Director](#plugin-1201143178-integrations-dsh-director) | 把 AItelier 的协调会话、工作记录和请求者确认接入 DSH。 | 需要跨会话汇总长期项目待办、并处理人工确认的协调者，可用本地假宿主试查虚构任务及确认拒绝。 |
 | [AX Feishu Bridge](#plugin-1249325080-root) | 把飞书或 Lark 消息和回复卡片桥接到本机 DeepSeek Harness 或 Pi。 | [Q03](../../plugins/ax1202--ax-feishu-bridge/INSIGHT.md#research-q03) 先核隔离 app 的身份和 Host 工具，无法证实时保留 Web 工作流。 |
 | [BrowserSkill](#plugin-1276665883-root) | 把可调用 bsk 的 Agent 接入 Chrome 或 Edge 的任务窗口，支持网页观察、交互和人工协作。 | [Q05](../../plugins/tencent--browserskill/INSIGHT.md#research-q05) 用独立 home 和测试 profile 验证配对后再读取只读页面，给测试页加独有标记以识别错窗。 |
 | [chicheng-stats](#plugin-1335725068-root) | DSH Web 全局用量统计、历史会话回填和可配置侧栏面板，附 DeepSeek 平台余额提示。 | 先禁用平台 token 导入，仅测本地统计并对账；再评估同源 API 和浏览器凭据边界；详见[Q03](../../plugins/534119219--chicheng-stats/INSIGHT.md#research-q03)。 |
@@ -57,11 +59,13 @@
 | [dsh-wsl-mail](#plugin-1381860693-root) | 在 DSH 中查看邮件信封与未读概况，并通过 notmuch 搜索。 | [Q03](../../plugins/173787247--dsh-wsl-mail/INSIGHT.md#research-q03) 只用合成信封验证，明确 notmuch 未读计数和 Himalaya 样本的区别。 |
 | [EduWork DSH Mail](#plugin-1369398336-packages-dsh-mail) | 为 DSH 提供邮件读取、附件保存与受控 SMTP 发送工具。 | [Q04](../../plugins/ecnu--eduwork--packages-dsh-mail/INSIGHT.md#research-q04) 隔离账户先验证权限并由用户核对；外发需明确授权，异常先查询。 |
 | [EduWork OIDC](#plugin-1369398336-packages-dsh-oidc) | 为 DSH 提供机构身份登录与授权模型接入。 | 先用隔离身份测试登录、模型类型及撤销失败，状态不明由管理员核查。 |
+| [Fruit Pi](#plugin-1250332704-root) | 为 DSH 提供收集水果公开报价的 Skill，带可配置来源、单位与币种换算脚本。 | [Q03](../../plugins/kobenfang--fruitpi/INSIGHT.md#research-q03) 只观察原始挂牌线索，无法核验单位或币种时使用人工表格。 |
 | [InvoiceFlowAI DSH 发票插件](#plugin-1170373459-dsh-invoice-downloader) | 在 DSH 边栏收集邮箱发票、识别字段、分类归档并导出 Excel | 仅在 Windows x64 或 macOS Apple Silicon 上，用测试邮箱和有真值的混合批次试用；先验收原件、关键字段和可用导出，再比较人工总时间。 |
 | [InvoiceFlowAI 发票整理工具](#plugin-1170373459-root) | 从邮箱收集电子发票和下载链接，识别分类并生成 Excel 汇总 | 用测试邮箱与混合票据真值批次试用，按原件、关键字段、邮箱范围和可用导出验收；不合格先人工补齐，再决定是否继续。 |
 | [Kiwi DSH 采购助手](#plugin-1322298114-integrations-plugins-kiwi-dsh-plugin) | 在 DSH 装采购技能和独立 MCP 服务接线。 | 管理询价的团队可先用虚构样本核连接。 |
 | [LazyMind](#plugin-823606893-root) | 提供知识、技能和可审核工作流的独立运行环境，并支持连接 DSH。 | 先用测试账号连接隔离 profile，用非敏感素材做一次带人工检查点的短演示稿。 |
 | [LeLogin for DeepSeek Harness](#plugin-1226490932-root) | 在 DSH 注册 LeLogin Skill，指导凭据引用、注入和已认证应用的本地使用。 | 先观察注册和假账号发现；对实际凭据操作保留手工退路，直到验证运行时与审批。 |
+| [ListForm](#plugin-1250331148-root) | 为 DSH 提供台账录入、筛选、汇总和附件登记的 Skill，数据由本地 Python 脚本保存。 | [Q03](../../plugins/kobenfang--listform/INSIGHT.md#research-q03) 只用可丢弃数据，看到报表与原条目不符时回到表格。 |
 | [NocoBase](#plugin-306829688-root) | 用于构建、运行和持续演进业务系统的开源应用平台，提供权限、工作流及 Agent 集成。 | [Q04](../../plugins/nocobase--nocobase/INSIGHT.md#research-q04) 先隔离 runner 和样本仓库，核查实际权限、模型和受控网络。 |
 | [Plugin Session Export](#plugin-1333152408-packages-plugins-plugin-session-export) | 把 DSH live 会话投影为可读 Markdown 或自包含 HTML，并可隐藏工具参数结果 | [Q04](../../plugins/whyihaveyou--dsh-suite--packages-plugins-plugin-session-export/INSIGHT.md#research-q04) 建议个人去敏单会话有限试用，写新目录并对JSONL核查；mini必须人工审阅后才分享。 |
 | [Reactive Resume](#plugin-249995750-root) | 独立简历/求职文档应用，以认证MCP/API编辑用户文档、保留版本并生成PDF导出。 | [Q05](../../plugins/reactive-resume--reactive-resume/INSIGHT.md#research-q05)独立账户虚构数据/只读起步，版本+差异核后小写，PDF逐页验；不明退Web和本机已验文档。 |
@@ -91,6 +95,22 @@
 
 [查看完整分析](../../plugins/agentconnect--dsh-awiki/INSIGHT.md) · [返回表格](#category-index)
 
+<a id="plugin-1044010907-plugins-ipollowork-suite"></a>
+
+## [@ipollo/dsh-suite](../../plugins/devin-axis--ipollowork--plugins-ipollowork-suite/INSIGHT.md)
+
+[![GitHub ★ 7,563](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=7%2C563&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Devin-AXIS/iPolloWork) [![npm 30d 762](https://img.shields.io/static/v1?label=npm+30d&message=762&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@ipollo/dsh-suite) [![最新发布 2026-11-16](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-16&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@ipollo/dsh-suite)
+
+> **用途**：已有匹配 DSH 的成员可在独立 profile 看套件外观和本地精选目录，保留原生执行。见 [Q01](../../plugins/devin-axis--ipollowork--plugins-ipollowork-suite/INSIGHT.md#research-q01)。
+
+> **亮点**：用一个可挂载 bundle 把精选市场、主题和可选账户入口接入 DSH，复用原生库存、凭据与服务。见 [Q01](../../plugins/devin-axis--ipollowork--plugins-ipollowork-suite/INSIGHT.md#research-q01) 和 [Q03](../../plugins/devin-axis--ipollowork--plugins-ipollowork-suite/INSIGHT.md#research-q03)。
+
+> **思考**：本地目录可展示而安装库存尚未准备，账号登录也不代表其模型、组织或云运行可用。见 [Q02](../../plugins/devin-axis--ipollowork--plugins-ipollowork-suite/INSIGHT.md#research-q02) 和 [Q03](../../plugins/devin-axis--ipollowork--plugins-ipollowork-suite/INSIGHT.md#research-q03)。
+
+> **建议**：可比较有无绑定候选版本的回执时用户能否准确辨别缓存、安装与启用。见 [Q05](../../plugins/devin-axis--ipollowork--plugins-ipollowork-suite/INSIGHT.md#research-q05)。
+
+[查看完整分析](../../plugins/devin-axis--ipollowork--plugins-ipollowork-suite/INSIGHT.md) · [返回表格](#category-index)
+
 <a id="plugin-1363429979-plugin-daily-log"></a>
 
 ## [@zzerx/dsh-plugin-daily-log](../../plugins/0x7a7a6572--dsh-forge-studio--plugin-daily-log/INSIGHT.md)
@@ -106,6 +126,22 @@
 > **建议**：活动覆盖收据、事实链接和正文/导出版本确认，能否减少漏项误报及总恢复成本待验证。见[Q06](../../plugins/0x7a7a6572--dsh-forge-studio--plugin-daily-log/INSIGHT.md#research-q06)。
 
 [查看完整分析](../../plugins/0x7a7a6572--dsh-forge-studio--plugin-daily-log/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1201143178-integrations-dsh-director"></a>
+
+## [AItelier DSH Director](../../plugins/linxuhao--aitelier--integrations-dsh-director/INSIGHT.md)
+
+[![GitHub ★ 4](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=4&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/linxuhao/AItelier) [![npm 30d 1,615](https://img.shields.io/static/v1?label=npm+30d&message=1%2C615&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/aitelier-dsh-director) [![最新发布 2026-11-30](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-30&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/aitelier-dsh-director)
+
+> **用途**：维护长期项目而要在对话中汇总工作记录的人，可让协调会话读到待办。见 [Q01](../../plugins/linxuhao--aitelier--integrations-dsh-director/INSIGHT.md#research-q01)。
+
+> **亮点**：受理后由宿主存原动作和参数，确认失败或无请求者时拒绝，执行时读取记录而非重新采用模型生成的参数；后端最终消费仍须验收。见 [Q02](../../plugins/linxuhao--aitelier--integrations-dsh-director/INSIGHT.md#research-q02)。
+
+> **思考**：不能当实际组织审批系统。见 [Q03](../../plugins/linxuhao--aitelier--integrations-dsh-director/INSIGHT.md#research-q03)。
+
+> **建议**：记录错配率和重复确认前后的追问次数。见 [Q04](../../plugins/linxuhao--aitelier--integrations-dsh-director/INSIGHT.md#research-q04)。
+
+[查看完整分析](../../plugins/linxuhao--aitelier--integrations-dsh-director/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1249325080-root"></a>
 
@@ -795,6 +831,22 @@
 
 [查看完整分析](../../plugins/ecnu--eduwork--packages-dsh-oidc/INSIGHT.md) · [返回表格](#category-index)
 
+<a id="plugin-1250332704-root"></a>
+
+## [Fruit Pi](../../plugins/kobenfang--fruitpi/INSIGHT.md)
+
+[![GitHub ★ 1](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=1&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/kobenfang/FruitPi)
+
+> **用途**：需要整理少量公开水果挂牌线索的用户，可以把来自多个渠道的数据放到同一清单核对。
+
+> **亮点**：[Q01](../../plugins/kobenfang--fruitpi/INSIGHT.md#research-q01) 和 [Q02](../../plugins/kobenfang--fruitpi/INSIGHT.md#research-q02) 显示，把候选来源、原始金额与搜索提示放到一个输出。
+
+> **思考**：[Q02](../../plugins/kobenfang--fruitpi/INSIGHT.md#research-q02) 显示，未知单位的值可能仍写为每千克，汇率出处与实际商品也未充分核实。
+
+> **建议**：[Q03](../../plugins/kobenfang--fruitpi/INSIGHT.md#research-q03) 提出，对品类、计量、日期及汇率出处符合条件后再比较。
+
+[查看完整分析](../../plugins/kobenfang--fruitpi/INSIGHT.md) · [返回表格](#category-index)
+
 <a id="plugin-1170373459-dsh-invoice-downloader"></a>
 
 ## [InvoiceFlowAI DSH 发票插件](../../plugins/ethanyoq--invoice-downloader--dsh-invoice-downloader/INSIGHT.md)
@@ -874,6 +926,22 @@
 > **建议**：对比带非敏感目标预览和本地审计的方案，核错号率与泄漏。尚未验证。[Q04](../../plugins/zcmilan--lelogin-skill/INSIGHT.md#research-q04)
 
 [查看完整分析](../../plugins/zcmilan--lelogin-skill/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1250331148-root"></a>
+
+## [ListForm](../../plugins/kobenfang--listform/INSIGHT.md)
+
+[![GitHub ★ 2](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=2&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/kobenfang/ListForm)
+
+> **用途**：需要记录个人示例物品或简单日志的人，可把描述整理到可回查的本地条目。
+
+> **亮点**：[Q01](../../plugins/kobenfang--listform/INSIGHT.md#research-q01) 和 [Q02](../../plugins/kobenfang--listform/INSIGHT.md#research-q02) 显示，模型输入可落到带 ID 的本地索引，并从简单过滤得到汇总。
+
+> **思考**：[Q02](../../plugins/kobenfang--listform/INSIGHT.md#research-q02) 显示，没有整批事务、健全字段验证及完整附件生命周期。
+
+> **建议**：[Q03](../../plugins/kobenfang--listform/INSIGHT.md#research-q03) 提出，给类型写入、数值校验和附件分别保留确认。
+
+[查看完整分析](../../plugins/kobenfang--listform/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-306829688-root"></a>
 

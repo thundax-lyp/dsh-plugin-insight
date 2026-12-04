@@ -1,18 +1,18 @@
-# DSH ImageGen
+# dsh-imagegen
 
 [返回分类](../../views/categories/CONTENT-CREATION.md) · [返回首页](../../../README.md)
 
-源码版本：[075fb6e](https://github.com/dickpy/dsh-imagegen/tree/075fb6eb99e82dc173806354fcecb81decad2019)
+源码版本：[6981d2c](https://github.com/dickpy/dsh-imagegen/tree/6981d2cff7945cd44cbc4abe5442a657b2a179dd)
 
 <!-- BEGIN META -->
-[![GitHub ★ 168](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=168&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/dickpy/dsh-imagegen) [![npm 30d 12,287](https://img.shields.io/static/v1?label=npm+30d&message=12%2C287&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@dickpy/dsh-imagegen) [![最新发布 2026-11-03](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-03&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@dickpy/dsh-imagegen)
+[![GitHub ★ 220](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=220&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/dickpy/dsh-imagegen) [![npm 30d 15,095](https://img.shields.io/static/v1?label=npm+30d&message=15%2C095&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@dickpy/dsh-imagegen) [![最新发布 2026-12-02](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-02&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@dickpy/dsh-imagegen)
 <!-- END META -->
 
-> **功能**：在 DSH 使用多渠道生成和编辑图片，管理画布、历史与画廊。
+> **功能**：把图片生成和素材整理接入 DSH Web 与会话工具。
 
-> **亮点**：[Q01](#research-q01) 把渠道生成和作品记录串起来。
+> **亮点**：读索引失败会保留可人工恢复的副本，接口支持目录列表；业务验收还要检查旧版无目录条目在升级后的显示。见 [Q02](#research-q02)。
 
-> **主要限制**：[Q03](#research-q03) 指定渠道缺失会回退，对象同步是独立出站路径。
+> **主要限制**：不能将删除图库等同远端删除。见 [Q03](#research-q03)。
 
 **本文目录**
 
@@ -26,11 +26,10 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 画布之外有哪些统一工作？](#detail-section-11)
-  - [Q02 · 指定渠道缺失时怎么办？](#detail-section-12)
-  - [Q03 · 生成图或参考图会留在哪？](#detail-section-13)
-  - [Q04 · 如何评估后退出？](#detail-section-14)
-  - [Q05 · 缺渠道时明确拒绝是否更好？](#detail-section-15)
+  - [Q01 · 单人反复试图时 Web 能缩短哪些步骤？](#detail-section-11)
+  - [Q02 · 标签、目录与旧图库状态如何写入？](#detail-section-12)
+  - [Q03 · 能否把生成历史和图库当成同一份可清理数据？](#detail-section-13)
+  - [Q04 · 整理后能减少重复生成吗？](#detail-section-14)
 
 <a id="detail-section-1"></a>
 
@@ -40,9 +39,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：在 DSH 做图的用户可评估一体化生成和历史。
+> **用途**：需要多轮制图并挑图留存的使用者可以在 DSH 内把生成与收藏连起来。见 [Q01](#research-q01)。
 
-独立图像工具与手工归档提供另一条工作流。
+用原图像服务生成并以本地目录手工整理。
 
 <a id="detail-section-3"></a>
 
@@ -52,59 +51,60 @@
 
 | 能力 | 主要用途 | 使用条件与边界 |
 | --- | --- | --- |
-| 渠道生成 | 创建图片 | 依赖网关 |
-| 历史和同步 | 保存产物 | 同步非确认 |
+| 界面 | 生成流程及素材图库 | DSH WebServer、工具与附件服务 |
+| 模型工具 | 把图片任务接入宿主工具 | DSH WebServer、工具与附件服务 |
 
 #### 启动与依赖
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
 | --- | --- | --- | --- |
-| Web profile | 必需 | 使用界面 | 无法挂载 |
-| 模型连接 | 生成必需 | 执行任务 | 不可生成 |
+| DSH WebServer、工具与附件服务 | 是 | 提供固定版本的宿主环境 | 保留原流程 |
+| 无版权负担的虚构图与专用存储 | 实验必需 | 核对端到端验收 | 仅查静态证据 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
 | --- | --- | --- |
-| 配置 | 单渠道合成图 | 确认数据出口 |
-| 核查 | 生成并查历史 | 区分保存和同步 |
-| 退出 | 禁用插件 | 检查已存数据 |
+| 准备 | 核对宿主和隔离域 | 只用获准公开样例 |
+| 核对 | 比较标签替换、目录应用、非法条目 | 用虚构无目录旧索引对照迁移前后条目数 |
+| 退出 | 用原图像服务生成并以本地目录手工整理。 | 撤下测试配置并分别清点历史和图库文件 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
 | --- | --- | --- | --- |
-| 首次 | 模型与存储费未知 | 配置耗时未知 | 渠道需密钥 |
-| 持续 | 模型费用未知 | 审核耗时未知 | 请求可能回退 |
-| 恢复 | 重试开销未知 | 排查耗时未知 | 外部留存另查 |
+| 首次 | DSH WebServer、工具与附件服务 | 确认模型、数据与图库去向 | 工时无测量 |
+| 持续 | 无版权负担的虚构图与专用存储 | 未测插件停用后缓存清理与外部保留 | 费用和失败率未知 |
+| 退出 | 保留原流程 | 撤下测试配置并分别清点历史和图库文件 | 恢复耗时无测量 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
 | --- | --- | --- |
-| 生成和留档 | 可追踪渠道及历史分支 | 质量与耗时 |
+| 界面 | 生成流程及素材图库 | 未测插件停用后缓存清理与外部保留 |
+| 模型工具 | 把图片任务接入宿主工具 | 未测插件停用后缓存清理与外部保留 |
 
-> **思考**：[Q03](#research-q03) 指定渠道缺失会回退，对象同步是独立出站路径。
+> **思考**：不能将删除图库等同远端删除。见 [Q03](#research-q03)。
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q01](#research-q01) 把渠道生成和作品记录串起来。
+> **亮点**：读索引失败会保留可人工恢复的副本，接口支持目录列表；业务验收还要检查旧版无目录条目在升级后的显示。见 [Q02](#research-q02)。
 
-生成结果和历史写入分开报告。
+图库写路径分别管理用户标签和目录动作。不能将删除图库等同远端删除。见 [Q02](#research-q02) 与 [Q03](#research-q03)。
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-[Q03](#research-q03) 指定渠道缺失会回退，对象同步是独立出站路径。
+不能将删除图库等同远端删除。见 [Q03](#research-q03)。
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-[Q04](#research-q04) 先只配一条测试渠道并保持同步关闭。
+经常在 DSH Web 多轮制图并挑选最终素材的创作者，可在独立配置使用虚构图试做标签和目录整理。相对把生成图片另存到文件管理器再手工命名，图库能保存条目并在同一界面查看目录和标签，历史与图库仍各自留存。若旧条目遗漏、图库读回与文件不符或无法确认外部服务接收内容，就停止试验，使用原图像服务和独立文件夹整理。 见 [Q03](#research-q03) 与 [Q04](#research-q04)。
 
 <a id="detail-section-7"></a>
 
@@ -112,18 +112,18 @@
 
 **核查状态**：已检查源码。
 
-静态核查固定提交的渠道选择、生图持久化与对象同步。未执行目标代码或实际宿主验证。
+固定源码支持接线与所列边界。未执行插件、真实宿主、外部账号或设备。
 
-- 已检查：作者 README、包清单、源码路径 README.md、src/generation-runtime.ts、src/engine.ts、src/index.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 package.json、src/index.ts、src/routes.ts、src/gallery-store.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：静态核查固定提交的渠道选择、生图持久化与对象同步。未执行目标代码或实际宿主验证。
-- 下一步：用两路模拟服务复现失配
+- 边界：固定提交及其组件路径。核对注册、主要调用和退路；发布可用性、实际业务效果未验证。
+- 下一步：用相同样图在原目录和图库中查找。
 
 **分析版本**
 
 - **仓库**：[dickpy/dsh-imagegen](https://github.com/dickpy/dsh-imagegen)
-- **版本号**：1.15.4（[固定提交 075fb6e](https://github.com/dickpy/dsh-imagegen/tree/075fb6eb99e82dc173806354fcecb81decad2019)）
-- **版本日期**：2026-11-03（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：1.25.1（[固定提交 6981d2c](https://github.com/dickpy/dsh-imagegen/tree/6981d2cff7945cd44cbc4abe5442a657b2a179dd)）
+- **版本日期**：2026-12-02（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -131,9 +131,9 @@
 
 <a id="innovation"></a>
 
-[Q05](#research-q05) 核查显式渠道缺失提示能否减少错发。
+用相同样图在原目录和图库中查找。见 [Q04](#research-q04)。
 
-用两路模拟服务复现失配
+用相同样图在原目录和图库中查找。
 
 <a id="detail-section-9"></a>
 
@@ -146,432 +146,363 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 36 | 1543 | — | — | 25878 |
-| .mjs | test | 7 | 714 | 585 | 63 | — |
-| .mjs | source | 18 | 8373 | 7464 | 729 | — |
-| .ts | source | 76 | 25812 | 20522 | 3922 | — |
-| .tsx | source | 34 | 16246 | 14509 | 1075 | — |
+| .md | source | 59 | 2551 | — | — | 47238 |
+| .mjs | test | 29 | 2865 | 2506 | 148 | — |
+| .mjs | source | 32 | 10595 | 9464 | 892 | — |
+| .ts | source | 94 | 29554 | 23409 | 4580 | — |
+| .tsx | source | 46 | 19012 | 16908 | 1375 | — |
 
 </details>
 
 **活跃度**
 
-Issue 活跃度数据暂未获取（查询日期：2026-11-05），可前往 [GitHub Issues](https://github.com/dickpy/dsh-imagegen/issues) 查看。
+Issue 活跃度数据暂未获取（查询日期：2026-12-04），可前往 [GitHub Issues](https://github.com/dickpy/dsh-imagegen/issues) 查看。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：渠道选择、生图持久化与对象同步
+**插件研究总目标**：统一生成流程新增素材库组织后，如何核对历史和保存边界？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 画布之外有哪些统一工作？
+### Q01 · 单人反复试图时 Web 能缩短哪些步骤？
 
 **研究主题**：场景与需求、贡献与相对优势
 
 #### 完整回答
 
-创作者可在宿主设置渠道后发起生成。生成运行时把提示词、模型、尺寸和图像写入历史，省去手工整理。历史失败仍返回图与错误，生成成功和归档成功需分开看。
+需要多轮制图并挑图留存的使用者可以在 DSH 内把生成与收藏连起来。旧轮关注统一工作流和缺少的渠道入口；本轮固定 v1.25.1 重点是目录与标签，不能由 Web 接线推断所有渠道支持。
 
 #### 证据与依据
 
-**依据 1 · 作者声明**：[README.md:18-35](https://github.com/dickpy/dsh-imagegen/blob/075fb6eb99e82dc173806354fcecb81decad2019/README.md#L18-L35)
+**依据 1 · 源码核查**：[src/index.ts:1258-1287](https://github.com/dickpy/dsh-imagegen/blob/6981d2cff7945cd44cbc4abe5442a657b2a179dd/src/index.ts#L1258-L1287)
 
-作者描述渠道与历史
+Web 和附件、工具依赖进入插件。
 
 <details>
-<summary>查看原文（18行）</summary>
+<summary>查看原文（30行）</summary>
 
-````text
-## 快速开始
+```text
+        const disposers = routes.map(route => ctx.webServer.register(route))
+        // Background template sync: the upstream sources update on their own
+        // schedule, so pull every one of them shortly after start and then
+        // twice a day while the plugin stays enabled. Best-effort: failures
+        // keep the last good snapshot (bundled or previously refreshed).
+        const TEMPLATE_SYNC_INITIAL_DELAY_MS = 30_000
+        const TEMPLATE_SYNC_INTERVAL_MS = 12 * 60 * 60 * 1000
+        let syncTimer: NodeJS.Timeout | undefined
+        const runSync = (): void => {
+          if (!resolve().enabled) return
+          void syncAllTemplates().catch(() => { /* keep the last good snapshot */ })
+        }
+        const startTimer = setTimeout(runSync, TEMPLATE_SYNC_INITIAL_DELAY_MS)
+        syncTimer = setInterval(runSync, TEMPLATE_SYNC_INTERVAL_MS)
+        syncTimer.unref?.()
+        return () => {
+          clearTimeout(startTimer)
+          clearInterval(syncTimer)
+          for (const dispose of disposers) dispose()
+        }
+      },
+      'dsh-imagegen: routes',
+    )
+  })
 
-需要已安装 [DeepSeek Harness](https://github.com/deepseek-ai/DeepSeek-Harness) 和 Node.js 20+。
-
-```bash
-dsh plugin --profile web add @dickpy/dsh-imagegen
+  ctx.inject(['tools', 'attachments', 'commands'], (tctx) => {
+    tctx.effect(() => {
+      const resolveAgentConfig = () => {
+        const value = resolve()
+        return {
 ```
-
-安装后重启 `dsh web`，侧边栏会出现「生图」入口。到「设置 → 生图配置」添加提供方、填写 API 地址与密钥、检测并选择生图模型，保存后即可开始创作。Windows 若遇 PowerShell 脚本策略限制，请使用 `dsh.cmd`。
-
-<details>
-<summary><b>其他安装方式、升级与回滚</b></summary>
-
-- **让 Agent 安装：**把上面的安装命令发给 DSH、Codex 或其他 coding agent。
-- **指定版本：**使用 `@dickpy/dsh-imagegen@<版本号>`，或从 [GitHub Releases](https://github.com/dickpy/dsh-imagegen/releases) 下载 tgz 后安装。
-- **Web / CLI 升级：**重复执行 `add` 命令；插件也会在面板中提示新版本。更新后重启 `dsh web`。
-- **桌面端升级：**从插件1.8.2起，检测到宿主插件安装接口时，可直接在插件面板点击「在线更新」，由DSH内置插件管理器安装新版，完成后重启DSH。1.8.0/1.8.1的按钮已被旧逻辑禁用，首次需通过宿主支持的方式安装修复包。宿主未提供安装接口时需先升级DSH。详见 [v1.8.2 更新说明](docs/releases/v1.8.2.md)。
-- 渠道配置、历史记录和画廊数据保存在 DSH 宿主侧，正常升级不会清空。
-````
 
 </details>
 
-**依据 2 · 源码核查**：[src/generation-runtime.ts:49-86](https://github.com/dickpy/dsh-imagegen/blob/075fb6eb99e82dc173806354fcecb81decad2019/src/generation-runtime.ts#L49-L86)
+**依据 2 · 源码核查**：[src/routes.ts:1268-1280](https://github.com/dickpy/dsh-imagegen/blob/6981d2cff7945cd44cbc4abe5442a657b2a179dd/src/routes.ts#L1268-L1280)
 
-选择渠道及写历史
+图库加载返回条目与目录。
 
 <details>
-<summary>查看原文（38行）</summary>
+<summary>查看原文（13行）</summary>
 
 ```text
-  async run(request: GenerateRequest, signal?: AbortSignal): Promise<GenerateResult> {
-    const view = this.resolve()
-    const channel = view.channels.find(candidate => candidate.id === request.channelId)
-      ?? view.channels.find(candidate => candidate.id === view.defaultChannelId)
-      ?? view.channels[0]
-    if (channel === undefined) {
-      throw new ImageGenError('尚未配置任何渠道：请先打开「设置 → 生图配置」添加渠道并填写 API 地址与密钥', 'no-channels')
-    }
-    const result = channel.auth === 'subscription' && channel.subscription !== undefined
-      ? { images: await this.generateSubscription(channel.subscription, request, signal) }
-      : await generateImage({ apiUrl: channel.apiUrl, apiKey: channel.apiKey, apiUrlFull: channel.apiUrlFull, protocol: channel.protocol, channelName: channel.name, ...channel.watermark === false ? { watermark: false } : {} } satisfies UpstreamConfig, request, { signal })
-    try {
-      const history = await this.history.append({
-        id: randomUUID(),
-        createdAt: Date.now(),
-        mode: request.mode,
-        model: request.model,
-        prompt: request.prompt,
-        size: request.size,
-        quality: request.quality,
-        detail: request.detail,
-        n: request.n,
-        images: result.images,
-        ...request.refName === undefined ? {} : { refName: request.refName },
-        ...request.channelId === undefined ? {} : { channelId: request.channelId },
-        ...request.channel === undefined ? {} : { channel: request.channel },
-        ...request.comparisonId === undefined ? {} : { comparisonId: request.comparisonId },
-        ...request.comparisonModels === undefined ? {} : { comparisonModels: request.comparisonModels },
-        ...request.workflow === undefined ? {} : { workflow: request.workflow },
-        ...request.projectId === undefined ? {} : { projectId: request.projectId },
-        ...request.projectName === undefined ? {} : { projectName: request.projectName },
-        ...request.slotKey === undefined ? {} : { slotKey: request.slotKey },
-        ...request.slotLabel === undefined ? {} : { slotLabel: request.slotLabel },
-        ...request.canvas === undefined ? {} : { canvas: request.canvas },
-      })
-      return { ...result, history }
-    } catch (error) {
-      return { ...result, historyError: error instanceof Error ? error.message : String(error) }
+    // ----------------------------------------------------- gallery list
+    {
+      kind: 'exact',
+      path: GALLERY_API.list,
+      handler: async (req, res) => {
+        if (!guard(req, res, 'POST')) return
+        try {
+          const contents = gallery.listContents !== undefined
+            ? await gallery.listContents()
+            : { entries: await gallery.list(), folders: [] }
+          writeJson(res, 200, { ok: true, ...contents })
+        } catch (error) {
+          writeJson(res, 200, { ok: false, code: 'gallery-failed', message: messageOf(error) })
 ```
 
 </details>
 
 #### 缺口
 
-- 未实测创作效率
-  **影响**：无法量化节省
-  **进一步探讨**：比较单张有参考图的产物与记录
+- 未测真实内容生产耗时
+  **影响**：无法估计常规收益
+  **进一步探讨**：以 5 张本地样图对照人工整理耗时
 
 <a id="research-q02"></a>
 
 <a id="detail-section-12"></a>
 
-### Q02 · 指定渠道缺失时怎么办？
+### Q02 · 标签、目录与旧图库状态如何写入？
 
 **研究主题**：功能与机制、工程质量与复用
 
 #### 完整回答
 
-按请求 ID、默认渠道、首个渠道选择，全部缺失才报错；因此请求指定一个已删渠道仍可能发给另一渠道。运行时提供并发上限 4；历史写入记录可选请求渠道字段，不能仅用该字段判断实际网关。
+图库写路径分别管理用户标签和目录动作。读索引失败会保留可人工恢复的副本，接口支持目录列表；业务验收还要检查旧版无目录条目在升级后的显示。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/generation-runtime.ts:39-59](https://github.com/dickpy/dsh-imagegen/blob/075fb6eb99e82dc173806354fcecb81decad2019/src/generation-runtime.ts#L39-L59)
+**依据 1 · 源码核查**：[src/gallery-store.ts:155-178](https://github.com/dickpy/dsh-imagegen/blob/6981d2cff7945cd44cbc4abe5442a657b2a179dd/src/gallery-store.ts#L155-L178)
 
-并行队列和回退
+索引损坏隔离和手工恢复说明。
 
 <details>
-<summary>查看原文（21行）</summary>
+<summary>查看原文（24行）</summary>
 
 ```text
-  constructor(
-    private readonly resolve: () => ChannelsView,
-    private readonly history: HistorySink = { append: appendHistory },
-    private readonly subscriptions?: SubscriptionManager,
-  ) {
-    // Every task runs in parallel up to this small host-wide limit; a
-    // four-model comparison fits within it in a single wave.
-    this.queue = new GenerationTaskQueue((request, signal) => this.run(request, signal), 4)
-  }
+let quarantineSignature = ''
 
-  async run(request: GenerateRequest, signal?: AbortSignal): Promise<GenerateResult> {
-    const view = this.resolve()
-    const channel = view.channels.find(candidate => candidate.id === request.channelId)
-      ?? view.channels.find(candidate => candidate.id === view.defaultChannelId)
-      ?? view.channels[0]
-    if (channel === undefined) {
-      throw new ImageGenError('尚未配置任何渠道：请先打开「设置 → 生图配置」添加渠道并填写 API 地址与密钥', 'no-channels')
-    }
-    const result = channel.auth === 'subscription' && channel.subscription !== undefined
-      ? { images: await this.generateSubscription(channel.subscription, request, signal) }
-      : await generateImage({ apiUrl: channel.apiUrl, apiKey: channel.apiKey, apiUrlFull: channel.apiUrlFull, protocol: channel.protocol, channelName: channel.name, ...channel.watermark === false ? { watermark: false } : {} } satisfies UpstreamConfig, request, { signal })
+async function quarantineIndex(): Promise<void> {
+  try {
+    const stat = await fs.stat(indexPath())
+    const signature = `${indexPath()}:${stat.size}:${stat.mtimeMs}`
+    if (signature === quarantineSignature) return
+    const stamp = new Date().toISOString().replace(/[:.]/g, '-')
+    const prefix = 'index.json.bad-'
+    await fs.copyFile(indexPath(), path.join(galleryDir(), `${prefix}${stamp}`))
+    quarantineSignature = signature
+    await trimQuarantine(galleryDir(), prefix, 3)
+  } catch {
+    // Best effort: a failing backup must not block the read path.
+  }
+}
+
+/** Read the index, tolerating a missing/corrupt file. A corrupt file is backed
+ *  up (see quarantineIndex) instead of being silently overwritten by the next
+ *  write, so the previous gallery stays recoverable by hand. A failed read
+ *  (EACCES, EBUSY, ...) is not "empty": reporting it as empty would let the
+ *  next append replace the index without a backup. */
+async function readIndex(): Promise<IndexFile> {
+  let raw: string
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[src/generation-runtime.ts:60-86](https://github.com/dickpy/dsh-imagegen/blob/075fb6eb99e82dc173806354fcecb81decad2019/src/generation-runtime.ts#L60-L86)
+**依据 2 · 源码核查**：[src/gallery-store.ts:410-445](https://github.com/dickpy/dsh-imagegen/blob/6981d2cff7945cd44cbc4abe5442a657b2a179dd/src/gallery-store.ts#L410-L445)
 
-历史字段与失败
+标签与目录写，并校验选择条目。
 
 <details>
-<summary>查看原文（27行）</summary>
+<summary>查看原文（36行）</summary>
 
 ```text
-    try {
-      const history = await this.history.append({
-        id: randomUUID(),
-        createdAt: Date.now(),
-        mode: request.mode,
-        model: request.model,
-        prompt: request.prompt,
-        size: request.size,
-        quality: request.quality,
-        detail: request.detail,
-        n: request.n,
-        images: result.images,
-        ...request.refName === undefined ? {} : { refName: request.refName },
-        ...request.channelId === undefined ? {} : { channelId: request.channelId },
-        ...request.channel === undefined ? {} : { channel: request.channel },
-        ...request.comparisonId === undefined ? {} : { comparisonId: request.comparisonId },
-        ...request.comparisonModels === undefined ? {} : { comparisonModels: request.comparisonModels },
-        ...request.workflow === undefined ? {} : { workflow: request.workflow },
-        ...request.projectId === undefined ? {} : { projectId: request.projectId },
-        ...request.projectName === undefined ? {} : { projectName: request.projectName },
-        ...request.slotKey === undefined ? {} : { slotKey: request.slotKey },
-        ...request.slotLabel === undefined ? {} : { slotLabel: request.slotLabel },
-        ...request.canvas === undefined ? {} : { canvas: request.canvas },
-      })
-      return { ...result, history }
-    } catch (error) {
-      return { ...result, historyError: error instanceof Error ? error.message : String(error) }
+/** Replace the user-managed labels for one gallery entry. */
+export async function updateGalleryTags(id: string, tags: string[]): Promise<HistoryEntry[]> {
+  return mutateGallery(async () => {
+    const index = await readIndex()
+    const target = index.entries.find(entry => entry.id === id)
+    if (target !== undefined) target.tags = normalizedTags(tags)
+    await writeIndex(index)
+    return index.entries.map(toWire)
+  })
+}
+
+/** Keep folder membership and folder definitions in one atomic index write. */
+export async function updateGalleryFolders(request: GalleryFolderAction): Promise<GalleryContents> {
+  return mutateGallery(async () => {
+    const index = await readIndex()
+    switch (request.action) {
+      case 'create':
+        index.folders.push({ id: randomUUID(), name: folderName(index.folders, request.name) })
+        break
+      case 'rename':
+        requireFolder(index.folders, request.folderId).name = folderName(index.folders, request.name, request.folderId)
+        break
+      case 'remove':
+        requireFolder(index.folders, request.folderId)
+        index.folders = index.folders.filter(folder => folder.id !== request.folderId)
+        for (const entry of index.entries) {
+          if (entry.folderId === request.folderId) placeEntry(entry, null)
+        }
+        break
+      case 'move': {
+        if (request.folderId !== null) requireFolder(index.folders, request.folderId)
+        const ids = new Set(request.entryIds)
+        const entries = index.entries.filter(entry => ids.has(entry.id))
+        if (entries.length !== ids.size) throw new GalleryFolderError('gallery-entry-missing', 'A selected gallery image no longer exists')
+        for (const entry of entries) placeEntry(entry, request.folderId)
+        break
 ```
 
 </details>
 
 #### 缺口
 
-- 未测试变更渠道的在途请求
-  **影响**：不能推定账单去向
-  **进一步探讨**：用两路模拟端点核对请求
+- 无独立迁移恢复测试
+  **影响**：无法确认真实图库升级完成率
+  **进一步探讨**：用虚构无目录旧索引对照迁移前后条目数
 
 <a id="research-q03"></a>
 
 <a id="detail-section-13"></a>
 
-### Q03 · 生成图或参考图会留在哪？
+### Q03 · 能否把生成历史和图库当成同一份可清理数据？
 
-**研究主题**：缺陷与关键质疑
+**研究主题**：缺陷与关键质疑、采用判断、依赖、兼容与流程
 
 #### 完整回答
 
-模型调用向配置网关发请求。结果 URL 仅同源且不是预签名时加网关密钥。开启对象存储同步时，本地历史或画廊写入还会尝试上传，失败不会阻止本地保存。保存成功并非上传确认，敏感图应按明确策略配置渠道和同步。
+图库有独立的图像和索引目录。Web 列表具备独立失败输出，应分别核对已生成历史和用户保存的图库。试验只用独立存储、授权服务和无敏感内容的样件。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/generation-runtime.ts:49-59](https://github.com/dickpy/dsh-imagegen/blob/075fb6eb99e82dc173806354fcecb81decad2019/src/generation-runtime.ts#L49-L59)
+**依据 1 · 源码核查**：[src/gallery-store.ts:1-21](https://github.com/dickpy/dsh-imagegen/blob/6981d2cff7945cd44cbc4abe5442a657b2a179dd/src/gallery-store.ts#L1-L21)
 
-生成发到所选渠道
+独立图库目录与索引。
 
 <details>
-<summary>查看原文（11行）</summary>
+<summary>查看原文（21行）</summary>
 
 ```text
-  async run(request: GenerateRequest, signal?: AbortSignal): Promise<GenerateResult> {
-    const view = this.resolve()
-    const channel = view.channels.find(candidate => candidate.id === request.channelId)
-      ?? view.channels.find(candidate => candidate.id === view.defaultChannelId)
-      ?? view.channels[0]
-    if (channel === undefined) {
-      throw new ImageGenError('尚未配置任何渠道：请先打开「设置 → 生图配置」添加渠道并填写 API 地址与密钥', 'no-channels')
-    }
-    const result = channel.auth === 'subscription' && channel.subscription !== undefined
-      ? { images: await this.generateSubscription(channel.subscription, request, signal) }
-      : await generateImage({ apiUrl: channel.apiUrl, apiKey: channel.apiKey, apiUrlFull: channel.apiUrlFull, protocol: channel.protocol, channelName: channel.name, ...channel.watermark === false ? { watermark: false } : {} } satisfies UpstreamConfig, request, { signal })
+/**
+ * Host-persisted gallery (user-curated favorites): mirrors the history store
+ * (image files + an index.json under ~/.dsh/dsh-imagegen/gallery/) but with no
+ * size cap — every entry is an explicit user choice. Appends are deduplicated
+ * by image content so re-adding the same image can organize the existing entry.
+ *
+ * Framework-free (node:fs + node:crypto only) so the route layer can drive it
+ * directly.
+ */
+
+import { promises as fs } from 'node:fs'
+import { pickImageMetadata } from './image-metadata.ts'
+import { createHash, randomUUID } from 'node:crypto'
+import path from 'node:path'
+import { GALLERY_FOLDER_NAME_LIMIT, type GalleryContents, type GalleryFolder, type GalleryFolderAction, type GalleryPlacement, type GenerateMode, type HistoryEntry, type HistoryEntryInput } from './protocol.ts'
+import { notifyImageSaved } from './storage-sync.ts'
+import { imageDataRoot } from './image-storage-path.ts'
+
+function galleryDir(): string { return path.join(imageDataRoot(), 'gallery') }
+function indexPath(): string { return path.join(galleryDir(), 'index.json') }
+function imagesDir(): string { return path.join(galleryDir(), 'images') }
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[src/engine.ts:483-505](https://github.com/dickpy/dsh-imagegen/blob/075fb6eb99e82dc173806354fcecb81decad2019/src/engine.ts#L483-L505)
+**依据 2 · 源码核查**：[src/routes.ts:1268-1280](https://github.com/dickpy/dsh-imagegen/blob/6981d2cff7945cd44cbc4abe5442a657b2a179dd/src/routes.ts#L1268-L1280)
 
-结果图取回凭据条件
-
-<details>
-<summary>查看原文（23行）</summary>
-
-```text
-    let response: Response
-    try {
-      // Forward the key only to the API's own origin, and never to a
-      // presigned object-storage URL (which carries its own credentials).
-      const forwardKey = upstream.apiKey !== ''
-        && !isPresignedUrl(url)
-        && isSameOriginAsApi(url, upstream.apiUrl)
-      response = await fetch(url, {
-        ...forwardKey
-          ? { headers: { authorization: `Bearer ${upstream.apiKey}` } }
-          : {},
-        signal: budget.signal,
-      })
-    } catch (error) {
-      // A gateway that accepts the job but hands back an unreachable result URL
-      // looks like a silent failure unless the URL is on the record.
-      const failure = new ImageGenError(`failed to fetch the generated image url: ${error instanceof Error ? error.message : String(error)}`)
-      recordFailure(resultContext, failure)
-      throw failure
-    }
-    if (!response.ok) {
-      const failure = new ImageGenError(`failed to fetch the generated image url: HTTP ${response.status}`)
-      recordFailure(resultContext, failure, { status: response.status, bodyExcerpt: await readResponseExcerpt(response) })
-```
-
-</details>
-
-**依据 3 · 源码核查**：[src/index.ts:776-789](https://github.com/dickpy/dsh-imagegen/blob/075fb6eb99e82dc173806354fcecb81decad2019/src/index.ts#L776-L789)
-
-可选外部同步
+图库列表及明确失败。
 
 <details>
-<summary>查看原文（14行）</summary>
+<summary>查看原文（13行）</summary>
 
 ```text
-  // Object-storage sync: the image stores announce every file they write; the
-  // handler resolves the live settings and uploads when enabled. Fire and
-  // forget — a sync failure never blocks the save path.
-  setStorageSyncHandler((kind, filePath) => {
-    const storage = resolve().storage
-    if (!storage.enabled || !storage.endpoint.trim() || storage.secretKey.trim() === '') return
-    if (kind === 'gallery' && !storage.syncGallery) return
-    if (kind === 'history' && !storage.syncHistory) return
-    const key = `${storage.prefix}/${kind === 'gallery' ? 'gallery' : 'images'}/${path.basename(filePath)}`
-    const data = readFileSync(filePath)
-    void putObject(storage, key, data, mimeOfPath(filePath)).catch(() => {
-      // Best-effort sync: surfaced through the settings test, never fatal here.
-    })
-  })
+    // ----------------------------------------------------- gallery list
+    {
+      kind: 'exact',
+      path: GALLERY_API.list,
+      handler: async (req, res) => {
+        if (!guard(req, res, 'POST')) return
+        try {
+          const contents = gallery.listContents !== undefined
+            ? await gallery.listContents()
+            : { entries: await gallery.list(), folders: [] }
+          writeJson(res, 200, { ok: true, ...contents })
+        } catch (error) {
+          writeJson(res, 200, { ok: false, code: 'gallery-failed', message: messageOf(error) })
 ```
 
 </details>
 
 #### 缺口
 
-- 未做网络和存储观察
-  **影响**：无法保证供应方留存或同步
-  **进一步探讨**：用合成参考图记录请求和落盘
+- 未测插件停用后缓存清理与外部保留
+  **影响**：不能将删除图库等同远端删除
+  **进一步探讨**：撤下测试配置并分别清点历史和图库文件
 
 <a id="research-q04"></a>
 
 <a id="detail-section-14"></a>
 
-### Q04 · 如何评估后退出？
+### Q04 · 整理后能减少重复生成吗？
 
-**研究主题**：依赖、兼容与流程、效果与总成本、采用判断
+**研究主题**：新假设与验证、效果与总成本
 
 #### 完整回答
 
-使用独立 Web profile、一个测试渠道与合成素材，先关闭对象存储并检查结果和历史。若渠道错配或需保密，停止提交并禁用插件；此前网关和对象存储留存须按各自策略处理。模型费用和配置耗时未知。
+假设目录和标签能提高找回正确版本的成功率。让同一组用户以盲任务找回多个模板和版本，记录时间和误选；没有真实结果前只能认定存在组织入口。
 
 #### 证据与依据
 
-**依据 1 · 作者声明**：[README.md:20-35](https://github.com/dickpy/dsh-imagegen/blob/075fb6eb99e82dc173806354fcecb81decad2019/README.md#L20-L35)
+**依据 1 · 源码核查**：[src/routes.ts:1268-1279](https://github.com/dickpy/dsh-imagegen/blob/6981d2cff7945cd44cbc4abe5442a657b2a179dd/src/routes.ts#L1268-L1279)
 
-环境、设置和数据范围
+界面读到目录与条目。
+
+<details>
+<summary>查看原文（12行）</summary>
+
+```text
+    // ----------------------------------------------------- gallery list
+    {
+      kind: 'exact',
+      path: GALLERY_API.list,
+      handler: async (req, res) => {
+        if (!guard(req, res, 'POST')) return
+        try {
+          const contents = gallery.listContents !== undefined
+            ? await gallery.listContents()
+            : { entries: await gallery.list(), folders: [] }
+          writeJson(res, 200, { ok: true, ...contents })
+        } catch (error) {
+```
+
+</details>
+
+**依据 2 · 源码核查**：[src/gallery-store.ts:410-425](https://github.com/dickpy/dsh-imagegen/blob/6981d2cff7945cd44cbc4abe5442a657b2a179dd/src/gallery-store.ts#L410-L425)
+
+删除或写入逻辑入口可按职责检验。
 
 <details>
 <summary>查看原文（16行）</summary>
 
-````text
-需要已安装 [DeepSeek Harness](https://github.com/deepseek-ai/DeepSeek-Harness) 和 Node.js 20+。
-
-```bash
-dsh plugin --profile web add @dickpy/dsh-imagegen
-```
-
-安装后重启 `dsh web`，侧边栏会出现「生图」入口。到「设置 → 生图配置」添加提供方、填写 API 地址与密钥、检测并选择生图模型，保存后即可开始创作。Windows 若遇 PowerShell 脚本策略限制，请使用 `dsh.cmd`。
-
-<details>
-<summary><b>其他安装方式、升级与回滚</b></summary>
-
-- **让 Agent 安装：**把上面的安装命令发给 DSH、Codex 或其他 coding agent。
-- **指定版本：**使用 `@dickpy/dsh-imagegen@<版本号>`，或从 [GitHub Releases](https://github.com/dickpy/dsh-imagegen/releases) 下载 tgz 后安装。
-- **Web / CLI 升级：**重复执行 `add` 命令；插件也会在面板中提示新版本。更新后重启 `dsh web`。
-- **桌面端升级：**从插件1.8.2起，检测到宿主插件安装接口时，可直接在插件面板点击「在线更新」，由DSH内置插件管理器安装新版，完成后重启DSH。1.8.0/1.8.1的按钮已被旧逻辑禁用，首次需通过宿主支持的方式安装修复包。宿主未提供安装接口时需先升级DSH。详见 [v1.8.2 更新说明](docs/releases/v1.8.2.md)。
-- 渠道配置、历史记录和画廊数据保存在 DSH 宿主侧，正常升级不会清空。
-````
-
-</details>
-
-**依据 2 · 源码核查**：[src/index.ts:779-789](https://github.com/dickpy/dsh-imagegen/blob/075fb6eb99e82dc173806354fcecb81decad2019/src/index.ts#L779-L789)
-
-同步受开关控制
-
-<details>
-<summary>查看原文（11行）</summary>
-
 ```text
-  setStorageSyncHandler((kind, filePath) => {
-    const storage = resolve().storage
-    if (!storage.enabled || !storage.endpoint.trim() || storage.secretKey.trim() === '') return
-    if (kind === 'gallery' && !storage.syncGallery) return
-    if (kind === 'history' && !storage.syncHistory) return
-    const key = `${storage.prefix}/${kind === 'gallery' ? 'gallery' : 'images'}/${path.basename(filePath)}`
-    const data = readFileSync(filePath)
-    void putObject(storage, key, data, mimeOfPath(filePath)).catch(() => {
-      // Best-effort sync: surfaced through the settings test, never fatal here.
-    })
+/** Replace the user-managed labels for one gallery entry. */
+export async function updateGalleryTags(id: string, tags: string[]): Promise<HistoryEntry[]> {
+  return mutateGallery(async () => {
+    const index = await readIndex()
+    const target = index.entries.find(entry => entry.id === id)
+    if (target !== undefined) target.tags = normalizedTags(tags)
+    await writeIndex(index)
+    return index.entries.map(toWire)
   })
+}
+
+/** Keep folder membership and folder definitions in one atomic index write. */
+export async function updateGalleryFolders(request: GalleryFolderAction): Promise<GalleryContents> {
+  return mutateGallery(async () => {
+    const index = await readIndex()
+    switch (request.action) {
 ```
 
 </details>
 
 #### 缺口
 
-- 未跑真实模型
-  **影响**：不能判断质量和成本
-  **进一步探讨**：测试结果保存、缺渠道及关闭
-
-<a id="research-q05"></a>
-
-<a id="detail-section-15"></a>
-
-### Q05 · 缺渠道时明确拒绝是否更好？
-
-**研究主题**：新假设与验证
-
-#### 完整回答
-
-对照当前自动回退与显式要求重新选择，模拟渠道删除和切换。测错路由、用户恢复时间与生成完成率。若阻断大量正常无指定请求而没有减少错发，就否定。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[src/generation-runtime.ts:49-59](https://github.com/dickpy/dsh-imagegen/blob/075fb6eb99e82dc173806354fcecb81decad2019/src/generation-runtime.ts#L49-L59)
-
-当前回退顺序
-
-<details>
-<summary>查看原文（11行）</summary>
-
-```text
-  async run(request: GenerateRequest, signal?: AbortSignal): Promise<GenerateResult> {
-    const view = this.resolve()
-    const channel = view.channels.find(candidate => candidate.id === request.channelId)
-      ?? view.channels.find(candidate => candidate.id === view.defaultChannelId)
-      ?? view.channels[0]
-    if (channel === undefined) {
-      throw new ImageGenError('尚未配置任何渠道：请先打开「设置 → 生图配置」添加渠道并填写 API 地址与密钥', 'no-channels')
-    }
-    const result = channel.auth === 'subscription' && channel.subscription !== undefined
-      ? { images: await this.generateSubscription(channel.subscription, request, signal) }
-      : await generateImage({ apiUrl: channel.apiUrl, apiKey: channel.apiKey, apiUrlFull: channel.apiUrlFull, protocol: channel.protocol, channelName: channel.name, ...channel.watermark === false ? { watermark: false } : {} } satisfies UpstreamConfig, request, { signal })
-```
-
-</details>
-
-#### 缺口
-
-- 无用户或错误率数据
-  **影响**：判断未验证
-  **进一步探讨**：用两路模拟服务复现失配
+- 未做内容回找任务
+  **影响**：无法量化减少重复生成
+  **进一步探讨**：用相同样图在原目录和图库中查找
 
 [返回分类](../../views/categories/CONTENT-CREATION.md) · [返回首页](../../../README.md)

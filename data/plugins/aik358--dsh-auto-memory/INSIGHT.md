@@ -1,18 +1,18 @@
-# dsh-auto-memory
+# DSH Auto Memory
 
-[返回分类](../../views/categories/PERSONAL-PRODUCTIVITY.md) · [返回首页](../../../README.md)
+[返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)
 
-源码版本：[a244cf0](https://github.com/Aik358/dsh-auto-memory/tree/a244cf03f6f409b655d86e02d6c0a7b86d7496f4)
+源码版本：[8c00f4b](https://github.com/Aik358/dsh-auto-memory/tree/8c00f4bc80659bb997ee438147deb1b62bc02e99)
 
 <!-- BEGIN META -->
-[![GitHub ★ 186](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=186&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Aik358/dsh-auto-memory) [![npm 30d 13,497](https://img.shields.io/static/v1?label=npm+30d&message=13%2C497&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@a9i5k4/dsh-auto-memory) [![最新发布 2026-10-23](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-10-23&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@a9i5k4/dsh-auto-memory)
+[![GitHub ★ 216](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=216&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Aik358/dsh-auto-memory) [![npm 30d 19,400](https://img.shields.io/static/v1?label=npm+30d&message=19%2C400&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@a9i5k4/dsh-auto-memory) [![最新发布 2026-11-26](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-26&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@a9i5k4/dsh-auto-memory)
 <!-- END META -->
 
-> **功能**：为 DSH 提供主动记忆召回、整理与跨上下文交接。
+> **功能**：给 DSH 会话提供工作区和用户级记忆、上下文注入、事实保护、检索及后台归并。
 
-> **亮点**：[Q01](#research-q01) 以会话和上下文身份保护投影复用，并在请求前带入资料。
+> **亮点**：把记忆投递绑定到实际请求，并将预装配保留文本和最终准入分开。事实库还保留用户明确来源的覆盖保护。[Q01](#research-q01) [Q03](#research-q03)
 
-> **主要限制**：[Q02](#research-q02) 敏感规则依赖标题和来源定位，无法覆盖无标记机密与其他注入路径。
+> **主要限制**：按敏感标题过滤的规则不覆盖所有私有数据；宿主诊断和其它读取通路仍需分别限定。后台状态也不能从单个 UI 概括。[Q02](#research-q02) [Q03](#research-q03)
 
 **本文目录**
 
@@ -26,10 +26,10 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 何时装配联想内容？](#detail-section-11)
-  - [Q02 · 敏感过滤能排除什么？](#detail-section-12)
-  - [Q03 · 如何试用并控制退出成本？](#detail-section-13)
-  - [Q04 · 如何降低敏感误注入？](#detail-section-14)
+  - [Q01 · 重复跨会话协作时，持久记录怎样进入本次实际模型请求？](#detail-section-11)
+  - [Q02 · 自动过滤是否能把所有敏感内容留在模型之外？](#detail-section-12)
+  - [Q03 · 显式事实保护和后台归并能保证哪些写入行为？](#detail-section-13)
+  - [Q04 · 怎样在不带真实私有材料时检验采用价值和退出？](#detail-section-14)
 
 <a id="detail-section-1"></a>
 
@@ -39,9 +39,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：在 DSH 中持续做长任务并需复用历史背景的用户。
+> **用途**：长期使用 DSH 并维护多个工作区的人，需要在不同会话复用约定、回看来源并限制模型读取范围。[Q01](#research-q01)
 
-手工更新交接文件，或在需要时主动搜索笔记。
+手工将项目规则与 Markdown 笔记放进当前请求，内容和时点由用户控制；插件以动态会话框架和持久记忆降低重复输入。
 
 <a id="detail-section-3"></a>
 
@@ -50,64 +50,65 @@
 #### 能力
 
 | 能力 | 主要用途 | 使用条件与边界 |
-|---|---|---|
-| 自动召回 | 在提示准备时带入可复用资料 | 受投影身份、来源和预算约束 |
-| 敏感过滤 | 阻挡可识别的敏感段 | 依赖标题及命中位置 |
-| 语义检索 | 按内容匹配资料 | 有模型与依赖成本 |
+| --- | --- | --- |
+| 动态记忆投递 | 复用工作区与用户级约定 | 依据真实请求范围，不能担保模型采纳 |
+| 敏感段准入 | 阻止已标记段进入自动上下文 | 非全面脱敏，原文件不变 |
+| 显式事实保护 | 防止推断取代用户事实 | 只对能辨认来源的事实成立 |
+| 后台归并 | 从近期内容形成更新候选 | 可信回执及用户级待确认有要求 |
 
 #### 启动与依赖
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
-|---|---|---|---|
-| 兼容 DSH | 挂载必需 | 读取上下文并注入 | 用手动交接 |
-| 可读本地资料 | 召回必需 | 提供提示来源 | 保留空或常驻提示 |
-| 语义引擎 | 语义召回可选 | 提供向量检索 | 先试词法 |
+| --- | --- | --- | --- |
+| DSH 会话及工具服务 | 是 | 装配上下文和运行能力 | 停止适用 |
+| 可写隔离数据与明确工作区来源 | 对持久成果必需 | 防止规则或事实混入错误资料 | 先保留手工记录 |
+| 子代理、语义组件或解释器 | 依具体功能 | 归并或选择特定检索 | 功能失败、未知或退回已有模式 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
-|---|---|---|
-| 准备 | 用户建立测试 profile 和合成笔记 | 无真实敏感信息 |
-| 核查 | 操作者运行固定会话并观测提示 | 出现跨工作区内容即停 |
-| 退出 | 用户禁用插件并单独核查资料 | 确认残留范围 |
+| --- | --- | --- |
+| 准备 | 选用合成规则与空白工作区 | 不携入用户和项目私有资料 |
+| 核对 | 比较用户消息和工具续接的投递 | 检查准入内容和事实拒绝原因 |
+| 结束 | 停用注入与写入并保留副本 | 确认来源未扩张，回到手工资料 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
-|---|---|---|---|
-| 首次 | 引擎下载与磁盘资源 | 配置作用域 | 未测 |
-| 持续 | 索引与提示 token | 复核注入和保留 | 真实消耗未知 |
-| 失败恢复 | 重新整理费用未知 | 检查资料及配置残留 | 不能由禁用推断清除 |
+| --- | --- | --- | --- |
+| 首次 | 安装和索引开销未测 | 划定资料与权限 | 插件设置范围广 |
+| 持续 | 子代理调用、磁盘增长未知 | 管理目录、历史与事实审核 | 模型调用成本不能从代码估计 |
+| 退出 | 迁移成本未知 | 保留证据，回读停用状态 | 人工 Markdown 可继续使用 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
-|---|---|---|
-| 提示召回 | 复用与预算分层 | 任务质量和效率 |
-| 敏感排除 | 标题与行号规则 | 无标记敏感项 |
-| 部署选择 | 可选引擎 | 本机性能 |
+| --- | --- | --- |
+| 自动会话提示 | 请求级装配和保留规则 | 回答收益与实际用量 |
+| 敏感段过滤 | 按标题和原文位置准入 | 全部资料私密性 |
+| 显式事实 | 推断保护与事务适配 | 真实并发与迁移完整性 |
 
-> **思考**：[Q02](#research-q02) 敏感规则依赖标题和来源定位，无法覆盖无标记机密与其他注入路径。
+> **思考**：按敏感标题过滤的规则不覆盖所有私有数据；宿主诊断和其它读取通路仍需分别限定。后台状态也不能从单个 UI 概括。[Q02](#research-q02) [Q03](#research-q03)
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q01](#research-q01) 以会话和上下文身份保护投影复用，并在请求前带入资料。
+> **亮点**：把记忆投递绑定到实际请求，并将预装配保留文本和最终准入分开。事实库还保留用户明确来源的覆盖保护。[Q01](#research-q01) [Q03](#research-q03)
 
-[Q01](#research-q01) 将投影复用、准入和提示预算分开。
+按事件识别请求，比跨步沿用一次真人输入更贴近交付。持久事实重载校验、既有来源保护和归并结果各使用独立判断。[Q01](#research-q01) [Q03](#research-q03)
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-[Q02](#research-q02) 敏感规则依赖标题和来源定位，无法覆盖无标记机密与其他注入路径。
+按敏感标题过滤的规则不覆盖所有私有数据；宿主诊断和其它读取通路仍需分别限定。后台状态也不能从单个 UI 概括。[Q02](#research-q02) [Q03](#research-q03)
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-[Q03](#research-q03) 从词法引擎和合成语料开始，依照 [Q02](#research-q02) 检查敏感标题及无标题材料。
+先观察合成事实与设备侧的隔离状态，核对被送出的段落和实际接收文本。若来源或日志范围失控，关闭自动注入和写入并回手工记录。[Q04](#research-q04)
 
 <a id="detail-section-7"></a>
 
@@ -115,18 +116,18 @@
 
 **核查状态**：已检查源码。
 
-固定源码支持代表注入、过滤和分发路径。未验证宿主、召回指标或真实数据安全。
+已核查固定 3.4.7 的真实宿主装配、过滤和库写入规则。作者回归未由本轮复跑，未验证真实模型、跨工作区权限和 CUDA。
 
-- 已检查：作者 README、包清单、源码路径 README.md、lib/index.js、lib/injection-policy.js、package.json 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 README.zh-CN.md、lib/injection/request-scope.js、lib/index.js、lib/injection-policy.js、lib/fact-store.js、CHANGELOG.md 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：固定根组件的代表宿主及策略源码，未执行插件、下载或模型。
-- 下一步：在隔离 profile 验证提示内容、工作区隔离、开销与清理。
+- 边界：固定源码更新研究覆盖旧稿注入、敏感过滤和退出；新增核查请求身份与用户事实保护。Python、团队、供应商、历史导入与全部检索路径未做运行验证。
+- 下一步：用合成条目对照真实请求对应帧和本机记录，比较不受准入与可控退出的情况。
 
 **分析版本**
 
 - **仓库**：[Aik358/dsh-auto-memory](https://github.com/Aik358/dsh-auto-memory)
-- **版本号**：3.3.17（[固定提交 a244cf0](https://github.com/Aik358/dsh-auto-memory/tree/a244cf03f6f409b655d86e02d6c0a7b86d7496f4)）
-- **版本日期**：2026-10-31（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：3.4.7（[固定提交 8c00f4b](https://github.com/Aik358/dsh-auto-memory/tree/8c00f4bc80659bb997ee438147deb1b62bc02e99)）
+- **版本日期**：2026-12-04（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -134,9 +135,9 @@
 
 <a id="innovation"></a>
 
-[Q04](#research-q04) 用不含正文的注入预览帮助发现普通章节中的敏感风险。
+可验证的改进是把实际投递文本的内容指纹与被拒绝的来源分开记录，以减少试用时误以为已排除或已送出的情况。[Q04](#research-q04)
 
-在隔离 profile 验证提示内容、工作区隔离、开销与清理。
+用合成条目对照真实请求对应帧和本机记录，比较不受准入与可控退出的情况。
 
 <a id="detail-section-9"></a>
 
@@ -149,191 +150,210 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .js | source | 135 | 78660 | 55301 | 21256 | — |
-| .md | source | 644 | 119440 | — | — | 1854648 |
-| .mjs | source | 21 | 6042 | 4674 | 1215 | — |
-| .mjs | test | 452 | 77148 | 60309 | 12556 | — |
+| .js | source | 232 | 125156 | 88128 | 33335 | — |
+| .md | source | 938 | 184550 | — | — | 2809943 |
+| .mjs | source | 24 | 6868 | 5164 | 1522 | — |
+| .md | example | 3 | 480 | — | — | 4779 |
+| .mjs | test | 689 | 136211 | 108093 | 20618 | — |
 | .md | test | 6 | 37 | — | — | 121 |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 14](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=14&color=737b86&logo=github)](https://github.com/Aik358/dsh-auto-memory/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 261](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=261&color=737b86&logo=github)](https://github.com/Aik358/dsh-auto-memory/issues?q=is%3Aissue+created%3A2026-10-06T02%3A01%3A36.775Z..2026-11-05T02%3A01%3A36.775Z) [![近30天关闭 267](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=267&color=737b86&logo=github)](https://github.com/Aik358/dsh-auto-memory/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-10-06T02%3A01%3A36.775Z..2026-11-05T02%3A01%3A36.775Z)
+[![Issue 未关闭 23](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=23&color=737b86&logo=github)](https://github.com/Aik358/dsh-auto-memory/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 38](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=38&color=737b86&logo=github)](https://github.com/Aik358/dsh-auto-memory/issues?q=is%3Aissue+created%3A2026-11-04T03%3A19%3A25.364Z..2026-12-04T03%3A19%3A25.364Z) [![近30天关闭 51](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=51&color=737b86&logo=github)](https://github.com/Aik358/dsh-auto-memory/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-04T03%3A19%3A25.364Z..2026-12-04T03%3A19%3A25.364Z)
 
 
 
-统计日期：2026-11-05。
+统计日期：2026-12-04。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：自动联想相比显式检索减少哪些操作，又怎样划定提示注入和数据保留边界？
+**插件研究总目标**：记忆如何进入本次模型请求，过滤与事实写入各能保护什么，何时应回到手工记录？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 何时装配联想内容？
+### Q01 · 重复跨会话协作时，持久记录怎样进入本次实际模型请求？
 
-**研究主题**：场景与需求、功能与机制、贡献与相对优势
+**研究主题**：场景与需求、贡献与相对优势、功能与机制
 
 #### 完整回答
 
-需要跨轮处理长任务的 DSH 用户通常自行维护交接或主动搜索旧笔记。此插件会在宿主 pre-step 观察会话身份及消息，在构造提示时根据 sessionId、工作区、上下文版本和内存版本判断是否复用投影，再用字符、token 预算与来源排除配置装配。已有投影无法复用时可只保留常驻目录，并记录降级。价值在把复查资料提前到准备请求，材料未证明用户能以更少 token 完成任务，也未覆盖全部宿主组装顺序。
+目标是反复向 Agent 解释项目约定、又希望约定可复查的开发者。相比每次把 Markdown 人工贴入对话，宿主可从持久层拼接需要的上下文，在当前请求附近区分真人消息、工具续接与预装配。request-scope 借最近 turn/start、step/end 和 step/start 计算真实位置，预装配回退到最近保留的 runtime section，遇压缩或被替换的历史引用则不给旧帧。实际装配依据调用环境和请求阶段，避免把初步拼接当成完整帧已经送达；最终准入的规则审计与实际保留文本关联。这是交付范围改进，不能从事件阶段直接获得模型实际采纳率、缓存命中或结果质量。
 
 #### 证据与依据
 
-**依据 1 · 作者声明**：[README.md:153-167](https://github.com/Aik358/dsh-auto-memory/blob/a244cf03f6f409b655d86e02d6c0a7b86d7496f4/README.md#L153-L167)
+**依据 1 · 作者声明**：[README.zh-CN.md:237-246](https://github.com/Aik358/dsh-auto-memory/blob/8c00f4bc80659bb997ee438147deb1b62bc02e99/README.zh-CN.md#L237-L246)
 
-作者区分主动召回与手动提示
+作者描述静态纪律与动态记忆的持久化愿景。
 
 <details>
-<summary>查看原文（15行）</summary>
+<summary>查看原文（10行）</summary>
 
 ```text
-### The first · She takes notes, and she says welcome back
+- **每次追加检查点后必须重写 `sections`。** 只追加不刷四段，四段会静默烂成陈旧快照——注入的 `next` 会开始指向你早就做完的事。
 
-The earliest version of this plugin learned two small things: after every conversation, it wrote down what was worth keeping, unprompted; and when you returned from time away, or in the morning, afternoon, and late-night hours, it greeted you in a fitting tone. Simple — but these two acts set her character: memory is not a database, a greeting is not a notification chime; it is what a colleague who remembers you says when you walk back in. Everything else grew on that character. We call this plugin "she" throughout — not marketing polish, but because from the very first feature, she was doing the things a person does.
+白板（`handoff/PLAN.md`）是**事件的投影**，不是手写文档：改事件，它自己会重渲染。
 
-### The second · Not "look it up when I remember", but remembering while doing
+静态纪律进 system prompt——字节级稳定，前缀缓存持续命中，从不反复重编码历史；动态记忆走运行时快照，只带最近一天的日志与反思摘要，其余按需经 `memory_read` / `memory_recall` 取回。**凭证/密钥段永远被过滤在提示词之外。**
 
-Humans use memory two ways: deliberately retracing what was done before — and, far more often, having the right memory surface on its own in the middle of doing. The last major release gave her the second kind. We put a Transformers model next to the memory stores so that, mid-conversation, she judges two things: whether anything is worth recalling right now, and which memory it should be — judging from the very material of the dialogue: what you're thinking, what you said, what she answered. The relevant memory thus walks into place, through a fixed boundary into the next turn, before the model even opens its mouth. It never depends on the model "remembering to look" — forget once, and the memory might as well not exist. **She remembers to think for you.**
+**记，不需要你动手。** 每轮对话结束，一个小型子代理静默做一次"要不要记"的判断：值得记的主题分组写进日志（`## 主题（HH:MM）`+要点），长期决策晋升项目笔记，跨项目规则晋升用户级记忆，闲聊跳过。失败不慌——进队列，每 5 分钟重试，一个 15 秒心跳文件证明循环活着。每日写入有预算，超限时 AI 先合并去重再落笔——她记得节制，也记得不丢。
 
-### The third · Like riding a bicycle — no need to think about how
+阶段性再回头一次：`memory_consolidate` 让她通读近期日志，发散提炼值得长期固化的要点升格进项目笔记——自动沉淀管"每轮结束记流水"，这一步管"过一阵子，什么值得留下来"。
 
-Once a person learns to ride, they never replay the tutorial — muscle memory takes over, and the skill transfers to the next road on its own. She grows that kind of memory too: after watching your corrections a few times, or doing the same kind of thing again and again, a workflow crystallizes into a skill; next time something similar shows up, the checklist attaches itself — no one reminding. What was learned deliberately becomes something done casually — her procedural memory, the part you can review, pin, and watch grow in the Memory Hub tab.
-
-### The fourth · Handoff, not compression
-
-When the context fills, she no longer burns the whole book for a one-line summary; she writes a four-part handoff note — state, goals, dead ends and why, progress and next step — closes this window, and opens the next. The full history stays archived and searchable; details can always be looked back up. The newest of the four, and the last piece of a complete memory — see [How she hands off](#how-she-hands-off).
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[lib/index.js:17438-17470](https://github.com/Aik358/dsh-auto-memory/blob/a244cf03f6f409b655d86e02d6c0a7b86d7496f4/lib/index.js#L17438-L17470)
+**依据 2 · 源码核查**：[lib/injection/request-scope.js:14-42](https://github.com/Aik358/dsh-auto-memory/blob/8c00f4bc80659bb997ee438147deb1b62bc02e99/lib/injection/request-scope.js#L14-L42)
 
-宿主 pre-step 的身份与请求判据
+以宿主事件划分请求与用户来源。
 
 <details>
-<summary>查看原文（33行）</summary>
+<summary>查看原文（29行）</summary>
 
 ```text
-  // pre-step 是 waterfall(可 await),在放行每个 step 前条件性刷新:
-  // 首轮(loadedAt=0)必定 await 完 → 模型从第一个 token 起就看到记忆;之后每 15s 跟进轮间新写入。
-  ctx.on('agent/pre-step', async (payload, next) => {
-    try {
-      const agent = payload && payload.agent   // M1: 精确取当前 agent 的 runtime,不猜
-      // ★2026-10-18（注入交付根治 · 请求键）：**在本 step 的 pre-step 记录请求身份**。
-      //   ⚠️ 本段必须在**子代理早退之前**执行：下方套娃防护会 `return next()`，
-      //     若把请求键写入放在其后，子代理永远拿不到键 ⇒ 幂等闸对子代理失效
-      //     （子代理恰恰是「多步长任务」的主要场景，必须覆盖）。
-      //   ⚠️ stateFor 对未登记 runtime 的 agent 亦返回状态对象；写入纯内存、无副作用。
-      //   宿主契约（实测 dsh-agent-loop/lib/index.js:902-1073）：每个 step 会调用
-      //   systemPrompt.context() 的 text() **恰好两次** —— ①preStep 的 assemble(:907) 结果被
-      //   准入逻辑**结构性丢弃**(:1067-1073 只 append refreshContext 那一份)；②step() 的
-      //   refreshContext(:1053) 才是模型真正收到的。两次之间宿主会 append step/start(:970)。
-      //   ⇒ 若用 step/start 事件派生「当前请求」，两次调用必然拿到不同编号(实测差 1)，任何
-      //   「同请求保真」判据都会在**投影帧**失效 ⇒ 完整版被后一帧的精简版覆盖。
-      //   改以 pre-step 的 (turn, step) 作请求身份：它在两次调用之前写入、两次之间不变。
-      try {
-        // ★2026-10-19 修复（P0 · 匿名 runtime 泄漏）：**stateFor 必须受严格身份守卫**。
-        //   缺陷成因（v3.3.6 `e564a9c` 引入，本轮二分实测确认）：本段是在「无 session 身份不登记 runtime」
-        //   的套娃防护**之前**新增的，而 stateFor → runtimeFor(agent) 对匿名 agent 会经
-        //   `runtimeFor(agent || currentRuntime().agent)` 的兜底落到 default runtime 并**登记新条目**，
-        //   于是每来一个无身份 agent 就多一个 runtime。原注释「写入纯内存、无副作用」是**错的**。
-        //   实测症状：smoke-test-context-observer 的 P5e 断言
-        //   `anonymous lifecycle created runtimes (delayed)` 失败（a6061ad 通过 / e564a9c 起失败）。
-        //   修法：与本文件既有纪律同源 —— 身份不可靠时**不碰 state/runtime**，直接跳过本段。
-        const stP = (agent && engine.hasReliableSessionIdentity(agent)) ? engine.stateFor(agent) : null
-        const rawT = payload ? payload.turn : undefined
-        const rawS = payload ? payload.step : undefined
-        // ⚠ Number(null)===0：不能用 Number() 直接判有效，否则 turn/step 缺失会退化成 `0#0`，
-        //   且第一轮与第二轮可能撞键 ⇒ 幂等闸把上一轮的文本当成本轮定稿。
-        const okNum = (v) => v !== undefined && v !== null && v !== '' && Number.isFinite(Number(v))
-        if (stP && okNum(rawT) && okNum(rawS)) {
+export function deliveryRequestScope(events) {
+  let open, newestHuman, openHuman;
+  let key = '';
+  if (Array.isArray(events)) for (let i = events.length - 1; i >= 0; i--) {
+    const e = events[i];
+    if (!e) continue;
+    if (e.type === 'step/end' || e.type === 'turn/start' || e.type === 'turn/end') {
+      const prefix = e.type === 'step/end' ? 'e:' : e.type === 'turn/start' ? 't:' : 'closed:';
+      if (isSequence(e.seq)) key = prefix + e.seq;
+      return { key, position: position(open?.data), phase: open ? 'open' : 'proposal',
+        human: e.type !== 'turn/end' && !!newestHuman, humanSeq: e.type !== 'turn/end' ? newestHuman?.seq ?? null : null };
+    }
+    if (e.type === 'step/start') {
+      if (open) break;
+      open = e;
+      openHuman = newestHuman;
+    } else if (!newestHuman && e.type === 'user/message' && isUserInput(e.data)) {
+      newestHuman = e;
+    }
+  }
+  return { key: open && isSequence(open.seq) ? 's:' + open.seq : '', position: position(open?.data),
+    phase: open ? 'open' : 'unknown', human: !!openHuman, humanSeq: openHuman?.seq ?? null };
+}
+
+export function claimedHuman(scope, claim) {
+  if (scope.phase === 'open' && scope.position && claim?.position === scope.position &&
+      (!claim.key || !scope.key || claim.key === scope.key)) return claim.human === true;
+  return scope.human === true;
+}
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[lib/index.js:8058-8096](https://github.com/Aik358/dsh-auto-memory/blob/a244cf03f6f409b655d86e02d6c0a7b86d7496f4/lib/index.js#L8058-L8096)
+**依据 3 · 源码核查**：[lib/injection/request-scope.js:44-65](https://github.com/Aik358/dsh-auto-memory/blob/8c00f4bc80659bb997ee438147deb1b62bc02e99/lib/injection/request-scope.js#L44-L65)
 
-复用、来源准入、预算与降级
+预装配取仍有效的上下文快照。
 
 <details>
-<summary>查看原文（39行）</summary>
+<summary>查看原文（22行）</summary>
 
 ```text
-      // 可能对已 dispose 的 agent 执行，用 `runtimeFor` 会**复活已销毁的 runtime** ——
-      // 实测病症：smoke-test-context-observer 的 P3f 报 `runtime B survived dispose`。
-      const rtForCv = this.peekRuntime(agent)
-      const reuse = selectReusableTierHitsPre({
-        projection: gh,
-        now: Date.now(),
-        sessionId: agentSessionId,
-        workspaceKey: canonicalize(s.ws),
-        contextVersion: rtForCv ? rtForCv.contextVersion : undefined,
-        miv: this.tierCurrentMivPre(),
-      })
-      // ★#257 SEC-01：**准入** —— 旧实现把 `reuse.hits` 直接交给装配器，Tier-0 常驻目录
-      //   （上面 `sources` 的原文）更是**一路不经 stripSensitiveSections** ⇒ 「## 敏感/凭据/密钥」
-      //   段落的原文被当成无敏感内容拼进最终 prompt（同方法下方的常规正文路径却明确过滤）。
-      //   现在两处一起收口：① 来源正文先剥离敏感段（`preserveLines` 保行号，命中定位不失真）；
-      //   ② 命中逐条过准入（无行号的投影在来源含敏感段时 fail closed，宁缺不漏）。
-      const admitted = filterSensitiveHits(reuse.reuse ? reuse.hits : [], sources)
-      const hits = admitted.kept
-      const question = reuse.reuse ? String(reuse.question || '') : ''
-      // 不复用必须有据可查（I7：降级不静默）——但**只在"本来有投影却不给用"时**才记，
-      // 免得"从未发生投递"这种常态每轮刷一条噪声。原因码与可读文本都进 tier0Meta，供面板/排障。
-      const reuseBlocked = !!gh && !reuse.reuse && reuse.reason !== 'no-projection' ? reuse.reason : null
-      const dg = (this._indexDegradeBySession && agentSessionId
-        ? (this._indexDegradeBySession.get(agentSessionId) || null)
-        : null) || this._lastIndexDegrade || null
-      // 多工作区适配(2026-09-17):优先按**当前会话**取降级记录。旧实现只读全局单槽 + 10 分钟窗
-      // ⇒ B 会话的"未就绪"会把 A 会话污染十分钟(跨会话假降级)。现在各会话只看到自己的记录。
-      const indexNotReady = dg && Date.now() - (Number(dg.at) || 0) < 10 * 60000 ? dg.reason : null
-      const semanticArm = (typeof this._jsSemanticRank === 'function') ? true : 'unavailable'
-      const res = composeTieredInjectionPre({
-        sources: sources.map(source => ({ ...source, text: stripSensitiveSections(source.text, { preserveLines: true }) })),
-        maxTokens, maxTotalChars, hits, question, indexNotReady, semanticArm,
-        // 群反馈第 4 条：用户排除的来源在注入闸门之前挡下（见 injectExcludeSources 注释）。
-        excludeSources: Array.isArray(cfg.injectExcludeSources) ? cfg.injectExcludeSources : [],
-        extraDegradations: [
-          ...(reuseBlocked ? ['命中投影未复用（' + describeReuseReasonPre(reuseBlocked) + '）· 本轮不下探 Tier-1，仅常驻目录'] : []),
-          ...(admitted.dropped.length ? ['敏感来源准入已挡下 ' + admitted.dropped.length + ' 条命中（仅计数，不含正文）'] : []),
-        ],
-      })
+// The first assembly only proposes a request. Returning the last retained text avoids both
+// spending a grant and introducing a main-section change just to open an otherwise empty step.
+export function retainedSection(events, name) {
+  if (!Array.isArray(events)) return '';
+  let replaced;
+  for (let i = events.length - 1; i >= 0; i--) {
+    const e = events[i];
+    if (!e) continue;
+    if (e.type === 'compaction/summary') return '';
+    if (e.surfaceOp?.op === 'replace' && Array.isArray(e.sourceEventSeqs)) {
+      replaced ??= new Set();
+      for (const seq of e.sourceEventSeqs) replaced.add(seq);
+    }
+    const src = e.type === 'user/message' && e.data?.source;
+    if (src?.kind === 'runtime-context' && src.form === 'snapshot') {
+      if (replaced?.has(e.seq)) return '';
+      const text = Array.isArray(src.sections) && src.sections.find(s => s?.name === name)?.text;
+      return typeof text === 'string' ? text : '';
+    }
+  }
+  return '';
+}
+```
+
+</details>
+
+**依据 4 · 源码核查**：[lib/index.js:24393-24424](https://github.com/Aik358/dsh-auto-memory/blob/8c00f4bc80659bb997ee438147deb1b62bc02e99/lib/index.js#L24393-L24424)
+
+宿主装配依据 proposal/toolSet，保留已有上下文并绑定准入审计。
+
+<details>
+<summary>查看原文（32行）</summary>
+
+```text
+          if (context.toolSet === undefined) engine._lastRulesAudit = null
+          return ''
+        }
+        const _deliveryTriggersPre = _savedPolicyPre ? effectiveTriggers(engine.config, _runtimePolicyPre) : null
+        const _useDeliveryUnitsPre = typeof readDeliveryMode === 'function' && readDeliveryMode(engine.config).mode === 'units'
+        const _deliveryTransportPre = _savedPolicyPre && !_useDeliveryUnitsPre ? frameTransport(engine.config, _runtimePolicyPre) : null
+        const _transportKeyPre = _deliveryTransportPre ? JSON.stringify(_deliveryTransportPre) : ''
+        // M0/M1: 绑定到该 agent 的 runtime 再读取(state 是 per-session getter,避免落到 default runtime 读到空)
+        return engine.withAgent(agent, () => {
+          const st = engine.stateFor(agent)
+          const _requestEventsPre = sessionEventsOf(agent.session)
+          const _scopePre = deliveryRequestScope(_requestEventsPre)
+          if (context.toolSet !== undefined || (_scopePre.phase === 'proposal' && !_scopePre.human)) {
+            // A historical compaction is only a baseline; a new one after this proposal will
+            // still advance the sequence seen by the admitted render.
+            if (st._compactSeqSeenPre === undefined) {
+              st._compactSeqSeenPre = Number(scanPressureSignalsPre(_requestEventsPre).compactionSeq) || 0
+            }
+            return retainedSection(_requestEventsPre, 'dsh:auto-memory-pre')
+          }
+          const rememberRulesBudgetPre = (text, audit, reuse = false) => {
+            if (!reuse) {
+              st._admittedRulesBudgetPre = text && audit?.totalChars > 0
+                ? { text, audit: { ...audit, at: Date.now() } } : null
+            }
+            const admitted = st._admittedRulesBudgetPre
+            engine._lastRulesAudit = admitted && admitted.text === text ? admitted.audit : null
+            return text
+          }
+          const rejected = _transportKeyPre && st._deliveryTransportReceiptPre
+          if (rejected && !rejected.ok && !rejected.reminderOnly && rejected.transportKey === _transportKeyPre
+              && rejected.requestKey && rejected.requestKey === String(engine.requestIdPre(agent) || '')) return rememberRulesBudgetPre('')
 ```
 
 </details>
 
 #### 缺口
 
-- 未观察实际发送给模型的上下文和真实任务
-  **影响**：无法确认召回精度、跨工作区隔离及任务收益
-  **进一步探讨**：用独立工作区和虚拟笔记记录提示、重复引用和任务结果
+- 未调用真实模型核验一轮多步的实际上下文
+  **影响**：不能确认减少重复解释或费用
+  **进一步探讨**：只用合成规则对照模型接收事件、准入规则记录与最终结果
 
 <a id="research-q02"></a>
 
 <a id="detail-section-12"></a>
 
-### Q02 · 敏感过滤能排除什么？
+### Q02 · 自动过滤是否能把所有敏感内容留在模型之外？
 
-**研究主题**：缺陷与关键质疑、工程质量与复用
+**研究主题**：功能与机制、缺陷与关键质疑、工程质量与复用
 
 #### 完整回答
 
-过滤依据 Markdown 二级标题是否包含敏感词。识别后会隐藏该段内容，对来源含敏感段的命中要求有效行范围，命中允许时重新从原文安全行构造摘要字段。实际分层调用同时过滤来源正文与命中。但算法不是对任意文本的凭据检测，也不擦除源文件；普通标题下的敏感内容可能仍进入提示。调用路径的过滤无法保证不同检索、外部导入或其他交付路径同样隔离。
+固定过滤以 Markdown 二级标题的敏感关键词识别段落，保留原文件与字节位置；对已有敏感段落的来源，命中条目必须提供安全原文行号，旧派生摘要在可准入时从原文重新拼接。该机制可降低已标记敏感段通过目录或摘要进入自动上下文的机会，无法证明未标记文本、其他来源及显式全文读取都安全。固定产物还含 pre-step 诊断段，条件允许时可尝试将部分消息前缀追加到本机调试文件；源码说明这是一条条件路径，未运行确认写出。授权和保留要求不能只靠标题过滤解决，涉及凭证或未授权文件应保留外部隔离并检查日志和注入实际范围。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[lib/injection-policy.js:1-25](https://github.com/Aik358/dsh-auto-memory/blob/a244cf03f6f409b655d86e02d6c0a7b86d7496f4/lib/injection-policy.js#L1-L25)
+**依据 1 · 源码核查**：[lib/injection-policy.js:1-28](https://github.com/Aik358/dsh-auto-memory/blob/8c00f4bc80659bb997ee438147deb1b62bc02e99/lib/injection-policy.js#L1-L28)
 
-二级标题策略与正文过滤
+过滤只针对自动注入，按标题识别且保留原文件。
 
 <details>
-<summary>查看原文（25行）</summary>
+<summary>查看原文（28行）</summary>
 
 ```text
 // Automatic injection policy only. Source files, anchors, digests and explicit
@@ -361,16 +381,19 @@ export function stripSensitiveSections(text, { preserveLines = false } = {}) {
   const safe = lines.map((line, i) => blocked[i] ? '' : line).join('\n')
   return preserveLines ? safe : safe.replace(/\n{3,}/g, '\n\n').trim()
 }
+
+export function sensitiveRecord(policy, start, end) {
+  return policy.ranges.some(r => start < r.end && end > r.start)
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[lib/injection-policy.js:31-62](https://github.com/Aik358/dsh-auto-memory/blob/a244cf03f6f409b655d86e02d6c0a7b86d7496f4/lib/injection-policy.js#L31-L62)
+**依据 2 · 源码核查**：[lib/injection-policy.js:31-57](https://github.com/Aik358/dsh-auto-memory/blob/8c00f4bc80659bb997ee438147deb1b62bc02e99/lib/injection-policy.js#L31-L57)
 
-来源定位、行范围和摘要重建
+对敏感来源按原文范围准入并重建摘录。
 
 <details>
-<summary>查看原文（32行）</summary>
+<summary>查看原文（27行）</summary>
 
 ```text
 // A summarized hit no longer carries its parent section. Require its original
@@ -400,238 +423,318 @@ export function filterSensitiveHits(hits, sources) {
     // Covers complete self-contained blocks from other sources, too.
     if (allowed) allowed = !['excerptFull', 'excerpt', 'text', 'heading', 'title', 'summary', 'oneLine']
       .some(key => admitted[key] && sensitiveSections(admitted[key]).ranges.length)
-    if (allowed) kept.push(admitted)
-    else dropped.push(h)
-  }
-  return { kept, dropped }
-}
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[lib/index.js:8069-8095](https://github.com/Aik358/dsh-auto-memory/blob/a244cf03f6f409b655d86e02d6c0a7b86d7496f4/lib/index.js#L8069-L8095)
+**依据 3 · 源码核查**：[lib/index.js:24101-24141](https://github.com/Aik358/dsh-auto-memory/blob/8c00f4bc80659bb997ee438147deb1b62bc02e99/lib/index.js#L24101-L24141)
 
-策略确实用于分层注入
+诊断分支提取有限消息内容，并在条件满足时尝试写出。
 
 <details>
-<summary>查看原文（27行）</summary>
+<summary>查看原文（41行）</summary>
 
 ```text
-      // ★#257 SEC-01：**准入** —— 旧实现把 `reuse.hits` 直接交给装配器，Tier-0 常驻目录
-      //   （上面 `sources` 的原文）更是**一路不经 stripSensitiveSections** ⇒ 「## 敏感/凭据/密钥」
-      //   段落的原文被当成无敏感内容拼进最终 prompt（同方法下方的常规正文路径却明确过滤）。
-      //   现在两处一起收口：① 来源正文先剥离敏感段（`preserveLines` 保行号，命中定位不失真）；
-      //   ② 命中逐条过准入（无行号的投影在来源含敏感段时 fail closed，宁缺不漏）。
-      const admitted = filterSensitiveHits(reuse.reuse ? reuse.hits : [], sources)
-      const hits = admitted.kept
-      const question = reuse.reuse ? String(reuse.question || '') : ''
-      // 不复用必须有据可查（I7：降级不静默）——但**只在"本来有投影却不给用"时**才记，
-      // 免得"从未发生投递"这种常态每轮刷一条噪声。原因码与可读文本都进 tier0Meta，供面板/排障。
-      const reuseBlocked = !!gh && !reuse.reuse && reuse.reason !== 'no-projection' ? reuse.reason : null
-      const dg = (this._indexDegradeBySession && agentSessionId
-        ? (this._indexDegradeBySession.get(agentSessionId) || null)
-        : null) || this._lastIndexDegrade || null
-      // 多工作区适配(2026-09-17):优先按**当前会话**取降级记录。旧实现只读全局单槽 + 10 分钟窗
-      // ⇒ B 会话的"未就绪"会把 A 会话污染十分钟(跨会话假降级)。现在各会话只看到自己的记录。
-      const indexNotReady = dg && Date.now() - (Number(dg.at) || 0) < 10 * 60000 ? dg.reason : null
-      const semanticArm = (typeof this._jsSemanticRank === 'function') ? true : 'unavailable'
-      const res = composeTieredInjectionPre({
-        sources: sources.map(source => ({ ...source, text: stripSensitiveSections(source.text, { preserveLines: true }) })),
-        maxTokens, maxTotalChars, hits, question, indexNotReady, semanticArm,
-        // 群反馈第 4 条：用户排除的来源在注入闸门之前挡下（见 injectExcludeSources 注释）。
-        excludeSources: Array.isArray(cfg.injectExcludeSources) ? cfg.injectExcludeSources : [],
-        extraDegradations: [
-          ...(reuseBlocked ? ['命中投影未复用（' + describeReuseReasonPre(reuseBlocked) + '）· 本轮不下探 Tier-1，仅常驻目录'] : []),
-          ...(admitted.dropped.length ? ['敏感来源准入已挡下 ' + admitted.dropped.length + ' 条命中（仅计数，不含正文）'] : []),
-        ],
+  ctx.on('agent/pre-step', async (payload, next) => {
+    // ★★2026-10-28 无条件探针（方案 A 第二次尝试）：必须放在 handler **最外层**。
+    //   上一次失败原因：探针被包在 `if (stP && okNum(turn) && okNum(step))` 里面，
+    //   而 stP 还依赖 hasReliableSessionIdentity(agent) —— 三层条件任一不满足就静默不写盘。
+    //   现在先无条件记录「handler 有没有被调用 / payload 有什么 / messages 几条」。
+    try {
+      if (engine._hubProbe !== false) {
+        const _ms = (payload && Array.isArray(payload.messages)) ? payload.messages : null
+        const _pick = function (m) {
+          const row = { role: (m && m.role) || '', srcType: typeof (m && m.source) }
+          try { const sv = m && m.source; row.src = (sv && typeof sv === 'object') ? Object.assign({}, sv) : String(sv) } catch (_) { row.src = null }
+          try {
+            const c = m && m.content
+            if (typeof c === 'string') row.head = c.slice(0, 130)
+            else if (Array.isArray(c)) row.head = c.map(function (b) { return (b && b.text) || '' }).join('').slice(0, 130)
+            else row.head = ''
+          } catch (_) { row.head = '' }
+          return row
+        }
+        let _acwd = '', _wcwd = '', _eq = null, _hasId = null
+        try { _acwd = String((payload.agent.session.header && payload.agent.session.header.cwd) || '') } catch (_) {}
+        try { _wcwd = String(engine._workbenchCwd() || '') } catch (_) {}
+        try { if (_acwd && _wcwd) _eq = engine._pathKey(_acwd) === engine._pathKey(_wcwd) } catch (_) {}
+        try { _hasId = !!engine.hasReliableSessionIdentity(payload.agent) } catch (_) {}
+        appendFileSync('D:/dsh-auto-memory/artifacts/_hub-prestep-probe.jsonl', JSON.stringify({
+          at: Date.now(),
+          phase: 'entry',
+          payloadKeys: payload ? Object.keys(payload) : null,
+          turn: payload ? payload.turn : null,
+          step: payload ? payload.step : null,
+          hasAgent: !!(payload && payload.agent),
+          msgsIsArray: Array.isArray(payload && payload.messages),
+          msgsLen: _ms ? _ms.length : null,
+          msgs: _ms ? _ms.slice(0, 4).map(_pick) : null,
+          agentCwd: _acwd,
+          workbenchCwd: _wcwd,
+          cwdKeyEqual: _eq,
+          hasSessionIdentity: _hasId,
+        }) + String.fromCharCode(10))
+      }
+    } catch (_) {}
 ```
 
 </details>
 
 #### 缺口
 
-- 未审查所有内存来源和注入分支
-  **影响**：无法保证涉及真实凭据或客户数据时安全
-  **进一步探讨**：用不同标题、来源、未定位旧投影和并行工作区进行虚拟凭据测试
+- 未确认当前宿主所有路径对误分类与诊断文件的运行边界
+  **影响**：无法把固定标题策略当作数据丢失防护
+  **进一步探讨**：用不含真实凭证的对照标记检查过滤、读取与本地记录各自范围
 
 <a id="research-q03"></a>
 
 <a id="detail-section-13"></a>
 
-### Q03 · 如何试用并控制退出成本？
+### Q03 · 显式事实保护和后台归并能保证哪些写入行为？
 
-**研究主题**：依赖、兼容与流程、效果与总成本、采用判断
+**研究主题**：功能与机制、工程质量与复用、依赖、兼容与流程
 
 #### 完整回答
 
-包提供宿主、客户端和组合补丁，并声明 transformers 为可选依赖。作者区分词法、JS 和 Python 语义引擎，语义模式涉及模型下载和额外运行时，文档尺寸属于作者报告。首次适合独立 profile 与纯合成资料，从词法路径核对注入和退出。持续使用需承担整理及注入的模型资源、索引和本地数据维护。移除高级语义引擎保留记忆和配置，禁用插件也应单独检查落盘数据，不能视为清除。
+缓存、日志归纳与事实库不是一个状态。新事实覆盖先读同元组生效记录，若库中有用户明确来源，自动推断的不同值被拒，同值也不会改有效期和来源。文件适配器有单个写操作的事务重读和回滚，纯内存适配器不会走这个文件事务。归并需要宿主子代理服务，读取失败、超时、无可信结果和未知状态有状态值，无可信正文时不写入；允许生成候选后仍须对用户级记忆经过确定性过滤与待确认流程。作者记录了新后台激活归并保护、搜索诊断及 Python 环境切换自检，均是作者范围内结果，本轮未复跑 CUDA 或多宿主授权。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[package.json:4-20](https://github.com/Aik358/dsh-auto-memory/blob/a244cf03f6f409b655d86e02d6c0a7b86d7496f4/package.json#L4-L20)
+**依据 1 · 源码核查**：[lib/fact-store.js:732-755](https://github.com/Aik358/dsh-auto-memory/blob/8c00f4bc80659bb997ee438147deb1b62bc02e99/lib/fact-store.js#L732-L755)
 
-宿主、客户端与分发文件
+按已有用户来源阻止属于推断的覆盖。
 
 <details>
-<summary>查看原文（17行）</summary>
+<summary>查看原文（24行）</summary>
 
 ```text
-  "version": "3.3.17",
-  "type": "module",
-  "main": "lib/index.js",
-  "icon": "./icon.svg",
-  "exports": {
-    ".": "./lib/index.js",
-    "./client": "./lib/client.js",
-    "./package.json": "./package.json",
-    "./locale/*.json": "./locale/*.json"
-  },
-  "files": [
-    "lib",
-    "python",
-    "skins",
-    "icon.svg",
-    "locale",
-    "cordis.patch.yml",
+  function supersede(cand) {
+    if (disposed) return { ok: false, reason: 'disposed', outcome: 'disposed' }
+    const v = validateFactCandidatePre(cand)
+    if (!v.ok) return { ok: false, reason: v.reason, outcome: 'invalid' }
+    // #183：保持事实性拒绝的相同回执和诊断计数。
+    if (!looksFactCandidatePre(v.candidate).ok) return upsert(v.candidate)
+    const c = { ...v.candidate }
+    if (c.epistemicStatus === undefined) c.epistemicStatus = defaultEpistemicStatusPre(c)
+    const now = nowFn()
+    const active = facts.filter((f) => isActiveTuple(f, c.scope, c.subject, c.predicate, now))
+    const existing = active[0]
+    const replacing = existing && isFactConflict(existing, c)
+    // #550：判断依据是已保存的来源。旧快照也可能用 sourceClass/origin 记录用户来源。
+    const hasUserFact = active.some((f) =>
+      f.sourceKind === 'explicit' || f.sourceClass === 'user-memory' || f.origin === 'user')
+    if (hasUserFact && c.sourceKind !== 'explicit') {
+      if (replacing) return { ok: false, outcome: 'supersede-blocked', reason: 'explicit-fact-protected' }
+      // 同值不需要更改用户事实（包括有效期、来源等元数据）。
+      stats.upserts++
+      stats.inferenceBlocked++
+      return { ok: true, outcome: 'inference-blocked', existing: cloneFact(existing) }
+    }
+    // 旧快照可能用不同 ID 保存同一元组；遇到多条生效记录时不猜替换目标。
+    if (replacing && active.length > 1) {
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[package.json:28-41](https://github.com/Aik358/dsh-auto-memory/blob/a244cf03f6f409b655d86e02d6c0a7b86d7496f4/package.json#L28-L41)
+**依据 2 · 源码核查**：[lib/fact-store.js:1186-1224](https://github.com/Aik358/dsh-auto-memory/blob/8c00f4bc80659bb997ee438147deb1b62bc02e99/lib/fact-store.js#L1186-L1224)
 
-组合与宿主客户端注入
+只有文件事务适配器执行快照重读与失败回滚。
 
 <details>
-<summary>查看原文（14行）</summary>
+<summary>查看原文（39行）</summary>
 
 ```text
-  "dsh": {
-    "bundle": {
-      "patch": "./cordis.patch.yml"
-    },
-    "client": {
-      "inject": [
-        "@deepseek-ai/dsh-api-remotes",
-        "@deepseek-ai/dsh-client-runtime",
-        "@deepseek-ai/dsh-client-connection",
-        "@deepseek-ai/dsh-client-ui-slots",
-        "@deepseek-ai/dsh-client-ui-settings",
-        "@deepseek-ai/dsh-client-ui-sidebar"
-      ],
-      "platform": "web"
+   * ★#274：**单个写操作的事务包装**（重读最新 → 决策 → 提交，全在跨进程锁内）。
+   *
+   * 为什么必须在门内**重建内存态**（而不是把盘上的行并进内存）：
+   *   facts 不是可求并集的集合 —— 撤销、取代、冲突、保留上限淘汰都带方向性，
+   *   "取并集"会把已撤销的记录复活、把已解决的冲突带回来。所以这里做的是
+   *   「以盘上最新为准重放本次操作」，而不是「合并两份快照」。
+   *
+   * 失败语义与既有 A-8 契约一致：任何一步失败 ⇒ 还原操作前的内存态、返回 ok:false，
+   *   **盘上保持操作前的字节**（原始文件不被半成品覆盖）。
+   */
+  function mutation(job, fallback = {}) {
+    return (...args) => {
+      if (disposed) return job(...args)
+      if (transactionDepth) return job(...args)                       // 已在门内：单层事务
+      if (typeof io.transaction !== 'function') return job(...args)   // 纯内存适配器：原样
+      try {
+        return io.transaction(fresh => {
+          // 盘上是空/无文件，或**本批尚未落盘、且本进程还没加载过**（fresh.facts 非数组）⇒ 以空库为基准。
+          // 后者只出现在「批内且批开始前文件不存在」这一种情形（批已落盘中时 transaction 会直接
+          // 把本批待写快照交进来）；其余情况一律真实重放，绝不"半个库接着写"。
+          if (fresh === null || !Array.isArray(fresh.facts)) { facts = []; conflicts = []; teamReceipts = Object.create(null) }
+          else {
+            if (fresh.facts.some(f => !validateFactPre(f).ok)) {
+              throw new Error('facts-reload-refused: invalid fact snapshot; original file preserved')
+            }
+            const r = restore(fresh)
+            if (!r || r.ok !== true) throw new Error('facts-reload-refused: ' + ((r && r.reason) || 'restore-failed'))
+          }
+          const before = snapshot({ includeRevoked: true })
+          // ★2026-11-09（1.2 第1步）：conflicts 已不在 snapshot 里，回滚基线必须单独存，
+          //   否则失败操作对冲突集的改动（新增/解决）不会被还原。
+          const beforeConflicts = cloneConflicts()
+          const beforeStats = { ...stats }
+          const beforePrune = lastPrune
+          const restoreAll = () => {
+            restore(before)
+            conflicts = beforeConflicts.map((c) => ({ ...c }))
+            restoreFactStats(beforeStats, beforePrune)
+          }
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[package.json:55-61](https://github.com/Aik358/dsh-auto-memory/blob/a244cf03f6f409b655d86e02d6c0a7b86d7496f4/package.json#L55-L61)
+**依据 3 · 源码核查**：[lib/index.js:19832-19874](https://github.com/Aik358/dsh-auto-memory/blob/8c00f4bc80659bb997ee438147deb1b62bc02e99/lib/index.js#L19832-L19874)
 
-可选推理依赖
-
-```text
-  "peerDependencies": {
-    "@deepseek-ai/cordis": "^4.0.1"
-  },
-  "optionalDependencies": {
-    "@huggingface/transformers": "^3.7.6"
-  },
-  "license": "BSD-3-Clause"
-```
-
-**依据 4 · 作者声明**：[README.md:434-451](https://github.com/Aik358/dsh-auto-memory/blob/a244cf03f6f409b655d86e02d6c0a7b86d7496f4/README.md#L434-L451)
-
-安装与重启条件
+归并服务依赖和未知、失败与准备确认的分类。
 
 <details>
-<summary>查看原文（18行）</summary>
+<summary>查看原文（43行）</summary>
 
-````text
-## Install (one command)
-
-> Prerequisite: install [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) and start `dsh web` at least once.
-
-Run in the **profile directory** (`~/.dsh/profiles/web`):
-
-```bash
-cd ~/.dsh/profiles/web
-pnpm add @a9i5k4/dsh-auto-memory@latest
+```text
+  async consolidateMemory(agent, days = 7, report = () => {}) {
+    const result = (outcome, message) => { report(outcome); return message }
+    if (!this._subagents) return result({ kind: 'blocked' }, 'memory_consolidate: subagents 服务不可用,无法调用 AI 提炼。')
+    const p = await this.resolvePaths(agent)
+    const useConsolidationSources = true
+    const { prompt, message, unreadableChannels = [] } = useConsolidationSources
+      ? await prepareProductionConsolidationPre({
+        paths: p, days, truncateTail,
+        listDailyLogs: this.listDailyLogs.bind(this),
+        listReflections: this.listReflections.bind(this),
+        readMaintenanceLedger: this.config.ledgerDocEnabled === true
+          ? this.readLedgerDocForPre.bind(this) : undefined,
+      })
+      : await this.legacyConsolidationPromptPre(p, days)
+    const incompleteSources = unreadableChannels.length > 0
+    if (!prompt) return result(incompleteSources ? { kind: 'failed', code: 'SOURCE_READ_FAILED', retryable: true } : { kind: 'noop' }, message)
+    const outcome = await this.runSubagentOutcomePre(prompt, 'auto-memory-consolidate-logs', agent)
+    if (outcome.kind === 'uncertain' && outcome.timeoutMs) {
+      return result(outcome, 'memory_consolidate: AI 提炼超时，已等待 ' + Math.round(outcome.timeoutMs / 1000)
+        + ' 秒。子代理结算待核实，本次未写入。可检查「子代理等待上限（秒）」(subagentTimeoutSeconds) 或缩短回看天数。')
+    }
+    if (outcome.kind !== 'ok') {
+      const messages = {
+        empty: '子代理完成但没有正文。调大超时无效，可检查所选模型。', blocked: '子代理未获准启动。',
+        failed: '宿主报告子代理执行失败。', uncertain: '缺少可信的子代理完成回执。',
+      }
+      return result(outcome, 'memory_consolidate: ' + messages[outcome.kind] + ' 本次未写入。')
+    }
+    const text = outcome.text
+    const { projectPts, userPts, reason } = useConsolidationSources
+      ? parseProductionConsolidationResultPre(text)
+      : this.parseLegacyConsolidationPre(text)
+    if (reason === 'none-marker') return result({ kind: incompleteSources ? 'partial' : 'noop' }, useConsolidationSources
+      ? 'memory_consolidate: AI 判断近期工作材料没有值得长期记录的新内容。'
+      : 'memory_consolidate: AI 判断最近日志没有值得长期记录的内容。')
+    if (reason === 'unknown-status') return result({ kind: 'uncertain' }, 'memory_consolidate: AI 返回未知状态，未写入任何内容。')
+    const today = this.memToday()
+    const written = []
+    const skipped = []
+    // ★批次 G（#167·P0）：与 consolidateTurn **同一语义的第二处直写点**，必须一次改全 ——
+    //   否则「[USER] 不直写全局」只在自动沉淀那条路成立，做梦式固化这条路照样穿透。
+    //   此处同样先过确定性过滤，再落**待确认区**，人工确认后才可晋升到用户级 MEMORY.md。
+    //   ⚠️ 必须**先算后清**：若写成「先 length=0 再 filterPointsPre(projectPts)」，过滤函数读到的是空数组。
 ```
-
-Then edit `package.json` in that directory and append to the `dsh.profile.bundles` array:
-
-```json
-"@a9i5k4/dsh-auto-memory"
-```
-
-Restart **dsh web** (the 「Memory」entry appears in the sidebar).
-````
 
 </details>
 
-**依据 5 · 作者声明**：[README.md:456-480](https://github.com/Aik358/dsh-auto-memory/blob/a244cf03f6f409b655d86e02d6c0a7b86d7496f4/README.md#L456-L480)
+**依据 4 · 作者声明**：[CHANGELOG.md:14-25](https://github.com/Aik358/dsh-auto-memory/blob/8c00f4bc80659bb997ee438147deb1b62bc02e99/CHANGELOG.md#L14-L25)
 
-语义引擎成本与卸载后保留数据
+作者说明归并、诊断、Python 测试和仍待验证范围。
 
 <details>
-<summary>查看原文（25行）</summary>
+<summary>查看原文（12行）</summary>
 
-````text
-### Semantic engine (optional but recommended)
+```text
+### Implemented and tested in isolation
 
-The built-in JS semantic tier (e5-small q8, ~130MB) needs the `@huggingface/transformers` inference library, installed automatically as an optional dependency of the main package. If your pnpm security policy blocked its native scripts (you see `ERR_PNPM_IGNORED_BUILDS` / `Ignored build scripts: onnxruntime-node, sharp`), approve and reinstall once:
+- Background consolidation keeps the original activation through a slow response. Cross-process job claims are serialized, completed output is attributed to its original turn, and an uncertain result still prevents duplicate dispatch (#585, #559).
+- Preserve manual team pauses during recovery. Continuation reserves the source session before preparing materials, returns the recorded successor on replay, and uses the source session to scope confirmation and cancellation (#555, #571, #566).
+- Water-level displays use the active route evidence and the measured session values. Pressure detection, background outcome reporting, and damaged or ambiguous old-session lookups retain their safeguards (#588).
+- Settings and diagnostics count admitted rule text. Rows identify user and project sources. Recall supplements eligible coverage gaps with bounded work and preserves a disabled search status (#583, #576, #460, #476).
+- Python setup verifies the selected ONNX Runtime distribution and provider before switching the active environment. A failed or canceled install preserves the previous environment (#563).
+- The earlier fixes for provider selection and disabled-tier snapshot retention are included (#558, #587). The recall diagnostic preserves the observation identifier (#574).
 
-```bash
-# approve the onnxruntime-node / sharp native install scripts, then reinstall transformers
-pnpm approve-builds
-pnpm add @huggingface/transformers
+### Remaining environment verification
+
+- The CUDA success path, supplier-specific overflow replies, and permission inheritance and registration across two real Desktop hosts remain to be verified in those environments. The patch retains existing rule classification and search visibility policies.
 ```
-
-Restart `dsh web` — the welcome tour's semantic-engine step auto-detects readiness (SHA256 verify + inference self-test).
-
-Three retrieval tiers, switchable in Settings → Semantic engine:/n/n- **Lexical (C1, 0GB)** — the always-on floor, BM25 over full text.
-- **Built-in semantic (C2, ~130MB)** — the default, auto-downloaded on first launch. Recall is layered (L0 summaries + rank-space fusion), so long memories no longer get truncated by the model's token limit.
-- **Advanced Python (C3, ~563MB)** — BGE-M3, for power users; install it in the same settings step and it also serves `memory_recall`, not just proactive association.
-
-Retrieval is time-aware too: ask for "last week" or "three days ago" and the matching memories rise to the top. Lexical retrieval (0GB) always works as a fallback; skipping the engine only lowers recall precision.
-
-**Removing the advanced engine**: Settings → Semantic engine has an "Uninstall and reclaim disk" button that deletes the whole `~/.dsh/python-engine/` directory (venv ~280-400MB + model ~539MB, about 850MB total). The same thing by hand:
-
-```bash
-rm -rf ~/.dsh/python-engine    # Windows: rmdir /s /q %USERPROFILE%\.dsh\python-engine
-```
-
-Only that directory is touched — memories and `embedding-config.json` stay where they are.
-````
 
 </details>
 
 #### 缺口
 
-- 未执行安装、下载、清理或模型请求
-  **影响**：不能估计真实资源、提示负担和退出成本
-  **进一步探讨**：在临时 profile 核对模型输入、落盘位置、禁用和数据清理
+- 未验证两进程使用同一 facts 文件以及后台结果丢失
+  **影响**：不能宣称所有写入竞争或维护路径都已安全通过
+  **进一步探讨**：先用可丢弃事实库比较两次确认、推断拒绝和归并超时后的本地数据
 
 <a id="research-q04"></a>
 
 <a id="detail-section-14"></a>
 
-### Q04 · 如何降低敏感误注入？
+### Q04 · 怎样在不带真实私有材料时检验采用价值和退出？
 
-**研究主题**：新假设与验证
+**研究主题**：依赖、兼容与流程、效果与总成本、采用判断、新假设与验证
 
 #### 完整回答
 
-在保留现有标题和行范围过滤的基础上，可给用户一个只展示来源、行号和准入原因的预览，在合成语料中检测到普通章节里的虚拟密钥就提示用户为来源加排除规则。避免把原文复制到审查面板。对照当前过滤与预览，用隐含敏感、已命名敏感及普通笔记比较错误注入、正常召回损失和操作时间。若隐含项错误注入没有下降或正常召回损失明显，撤回。
+先在新工作区写三条虚构规则，分别使用普通段、需排除段和显式事实，固定可读的旧会话与当前用户请求。检查完整帧、工具续接帧、被拒绝的覆盖和值的来源，再与纯 Markdown 手工提示比较人工反复填写、误注入和维护成本。安装与模型调用均须单独满足宿主及配置；语义索引另有可选 Python 环境和资源负担。观察中出现未知文本、旧材料误回放、调试记录范围不明或显式事实改变时，停用记忆注入及自动写入，保留并复查本地材料，回到手工 Markdown。待验证的设计是将拒绝理由与模型实际输入所对应的短内容指纹并行展示，只有当误判与处理时间都改善才建议引入。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[lib/injection-policy.js:8-17](https://github.com/Aik358/dsh-auto-memory/blob/a244cf03f6f409b655d86e02d6c0a7b86d7496f4/lib/injection-policy.js#L8-L17)
+**依据 1 · 源码核查**：[lib/injection/request-scope.js:44-65](https://github.com/Aik358/dsh-auto-memory/blob/8c00f4bc80659bb997ee438147deb1b62bc02e99/lib/injection/request-scope.js#L44-L65)
 
-当前识别依赖标题
+可用保留帧与模型请求范围做对照。
 
 <details>
-<summary>查看原文（10行）</summary>
+<summary>查看原文（22行）</summary>
 
 ```text
+// The first assembly only proposes a request. Returning the last retained text avoids both
+// spending a grant and introducing a main-section change just to open an otherwise empty step.
+export function retainedSection(events, name) {
+  if (!Array.isArray(events)) return '';
+  let replaced;
+  for (let i = events.length - 1; i >= 0; i--) {
+    const e = events[i];
+    if (!e) continue;
+    if (e.type === 'compaction/summary') return '';
+    if (e.surfaceOp?.op === 'replace' && Array.isArray(e.sourceEventSeqs)) {
+      replaced ??= new Set();
+      for (const seq of e.sourceEventSeqs) replaced.add(seq);
+    }
+    const src = e.type === 'user/message' && e.data?.source;
+    if (src?.kind === 'runtime-context' && src.form === 'snapshot') {
+      if (replaced?.has(e.seq)) return '';
+      const text = Array.isArray(src.sections) && src.sections.find(s => s?.name === name)?.text;
+      return typeof text === 'string' ? text : '';
+    }
+  }
+  return '';
+}
+```
+
+</details>
+
+**依据 2 · 源码核查**：[lib/injection-policy.js:1-28](https://github.com/Aik358/dsh-auto-memory/blob/8c00f4bc80659bb997ee438147deb1b62bc02e99/lib/injection-policy.js#L1-L28)
+
+停用前需理解源文件与自动呈现分离。
+
+<details>
+<summary>查看原文（28行）</summary>
+
+```text
+// Automatic injection policy only. Source files, anchors, digests and explicit
+// user-authorized full-file reads remain intact.
+export function sensitiveSections(text) {
+  const lines = String(text || '').split('\n')
+  const blocked = []
+  const ranges = []
+  let skip = false, byte = 0
   for (const line of lines) {
     // A supported UTF-8 BOM belongs to the source bytes, not the first heading.
     // Ignore it only for recognition; keep lines and byte coordinates intact.
@@ -642,30 +745,55 @@ Only that directory is touched — memories and `embedding-config.json` stay whe
     if (skip) ranges.push({ start: byte, end })
     byte = end
   }
+  return { lines, blocked, ranges }
+}
+
+export function stripSensitiveSections(text, { preserveLines = false } = {}) {
+  const { lines, blocked } = sensitiveSections(text)
+  const safe = lines.map((line, i) => blocked[i] ? '' : line).join('\n')
+  return preserveLines ? safe : safe.replace(/\n{3,}/g, '\n\n').trim()
+}
+
+export function sensitiveRecord(policy, start, end) {
+  return policy.ranges.some(r => start < r.end && end > r.start)
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[lib/index.js:8087-8095](https://github.com/Aik358/dsh-auto-memory/blob/a244cf03f6f409b655d86e02d6c0a7b86d7496f4/lib/index.js#L8087-L8095)
+**依据 3 · 源码核查**：[lib/fact-store.js:744-752](https://github.com/Aik358/dsh-auto-memory/blob/8c00f4bc80659bb997ee438147deb1b62bc02e99/lib/fact-store.js#L744-L752)
 
-已有来源排除和命中计数
+显式来源保护提供可复核结果。
 
 ```text
-      const res = composeTieredInjectionPre({
-        sources: sources.map(source => ({ ...source, text: stripSensitiveSections(source.text, { preserveLines: true }) })),
-        maxTokens, maxTotalChars, hits, question, indexNotReady, semanticArm,
-        // 群反馈第 4 条：用户排除的来源在注入闸门之前挡下（见 injectExcludeSources 注释）。
-        excludeSources: Array.isArray(cfg.injectExcludeSources) ? cfg.injectExcludeSources : [],
-        extraDegradations: [
-          ...(reuseBlocked ? ['命中投影未复用（' + describeReuseReasonPre(reuseBlocked) + '）· 本轮不下探 Tier-1，仅常驻目录'] : []),
-          ...(admitted.dropped.length ? ['敏感来源准入已挡下 ' + admitted.dropped.length + ' 条命中（仅计数，不含正文）'] : []),
-        ],
+    // #550：判断依据是已保存的来源。旧快照也可能用 sourceClass/origin 记录用户来源。
+    const hasUserFact = active.some((f) =>
+      f.sourceKind === 'explicit' || f.sourceClass === 'user-memory' || f.origin === 'user')
+    if (hasUserFact && c.sourceKind !== 'explicit') {
+      if (replacing) return { ok: false, outcome: 'supersede-blocked', reason: 'explicit-fact-protected' }
+      // 同值不需要更改用户事实（包括有效期、来源等元数据）。
+      stats.upserts++
+      stats.inferenceBlocked++
+      return { ok: true, outcome: 'inference-blocked', existing: cloneFact(existing) }
+```
+
+**依据 4 · 作者声明**：[CHANGELOG.md:19-25](https://github.com/Aik358/dsh-auto-memory/blob/8c00f4bc80659bb997ee438147deb1b62bc02e99/CHANGELOG.md#L19-L25)
+
+作者说明运行时环境切换与能力验证边界。
+
+```text
+- Settings and diagnostics count admitted rule text. Rows identify user and project sources. Recall supplements eligible coverage gaps with bounded work and preserves a disabled search status (#583, #576, #460, #476).
+- Python setup verifies the selected ONNX Runtime distribution and provider before switching the active environment. A failed or canceled install preserves the previous environment (#563).
+- The earlier fixes for provider selection and disabled-tier snapshot retention are included (#558, #587). The recall diagnostic preserves the observation identifier (#574).
+
+### Remaining environment verification
+
+- The CUDA success path, supplier-specific overflow replies, and permission inheritance and registration across two real Desktop hosts remain to be verified in those environments. The patch retains existing rule classification and search visibility policies.
 ```
 
 #### 缺口
 
-- 未核对所有面板或测试预览
-  **影响**：无法确认预览有增量
-  **进一步探讨**：先走查现有审查面板，再做固定语料实验
+- 没有代用户运行隔离样本或比较真实采用情况
+  **影响**：支持观察及分开核对，不支持给出稳定收益
+  **进一步探讨**：在已有权限范围内先测合成条目，再按用户实际数据约束决定
 
-[返回分类](../../views/categories/PERSONAL-PRODUCTIVITY.md) · [返回首页](../../../README.md)
+[返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)

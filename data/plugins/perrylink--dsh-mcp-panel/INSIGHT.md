@@ -1,18 +1,18 @@
 # dsh-mcp-panel
 
-[返回分类](../../views/categories/INFRASTRUCTURE.md) · [返回首页](../../../README.md)
+[返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)
 
-源码版本：[d99212a](https://github.com/PerryLink/dsh-mcp-panel/tree/d99212ad191da5f8142a9a254e7460e6bdc343b4)
+源码版本：[b4a9f62](https://github.com/PerryLink/dsh-mcp-panel/tree/b4a9f627998f8991c3682cbfd8413d16f0bfe710)
 
 <!-- BEGIN META -->
-[![GitHub ★ 91](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=91&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/PerryLink/dsh-mcp-panel) [![npm 30d 9,163](https://img.shields.io/static/v1?label=npm+30d&message=9%2C163&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-mcp-panel) [![最新发布 2026-11-04](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-04&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-mcp-panel)
+[![GitHub ★ 100](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=100&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/PerryLink/dsh-mcp-panel) [![npm 30d 13,314](https://img.shields.io/static/v1?label=npm+30d&message=13%2C314&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-mcp-panel) [![最新发布 2026-11-24](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-24&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-mcp-panel)
 <!-- END META -->
 
-> **功能**：为官方MCP桥提供配置、诊断、备份写入和宿主管道试调用。
+> **功能**：在 DSH 插件页提供 MCP 服务状态、探测、工具试调用和 Profile 补丁预览与写入。
 
-> **亮点**：[Q01](#research-q01) 把配置与可见试调用集中到控制台。
+> **亮点**：[Q01](#research-q01) 和 [Q03](#research-q03) 说明，控制台将宿主的连接诊断与工具试调用集中展示，并区分两个入口。
 
-> **主要限制**：[Q02](#research-q02) 语义追加实际全文件写，无并发事务；确认路径分条件。
+> **主要限制**：[Q02](#research-q02) 显示，写入验证失败可能已经修改配置；备份留存，不会自动恢复。
 
 **本文目录**
 
@@ -26,9 +26,9 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 控制台如何管理官方MCP桥并试调用？](#detail-section-11)
-  - [Q02 · 所谓追加写入和可恢复有何实际边界？](#detail-section-12)
-  - [Q03 · 怎样从只读排障开始而不放大修改风险？](#detail-section-13)
+  - [Q01 · 新版在宿主哪里出现，能看见哪些状态？](#detail-section-11)
+  - [Q02 · 表单保存如何落盘，验证失败是否恢复？](#detail-section-12)
+  - [Q03 · 试调用和主动探测如何影响采用？](#detail-section-13)
 
 <a id="detail-section-1"></a>
 
@@ -38,9 +38,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：维护MCP配置的DSH用户需要图形化排障。
+> **用途**：有多个 MCP 服务的 DSH 维护者可在插件页查看状态和试调用结果。
 
-手改YAML并在模型会话试工具。
+已有终端诊断、官方状态和手工配置可完成同样运维，使用面板主要减少跨入口查看。
 
 <a id="detail-section-3"></a>
 
@@ -50,63 +50,63 @@
 
 | 能力 | 主要用途 | 使用条件与边界 |
 | --- | --- | --- |
-| 状态与诊断 | 聚合桥状态和配置 | 状态接口不可用时保留未知 |
-| 配置编辑 | 生成操作fragment并备份 | 真实I/O全文件写，并发需核查 |
-| 确认与生效 | running Agent走Host审批，其余confirmed；可选Loader验证 | 验证失败可能已经修改 |
-| 工具试用 | server归属校验后走execute | 超时不证明远端取消 |
-| 配置导出 | 不执行JS表达式的导出接口 | 不可JSON配置需另查 |
+| 连接与工具状态 | 观察 MCP 服务 | 不确认实际工具效果 |
+| Profile 操作 | 预览、确认并保存变更 | 备份保留，加载失败不自动回滚 |
+| 工具试调用 | 验证授权工具的真实返回 | 受官方管线约束，仍会执行所选工具 |
 
 #### 启动与依赖
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
 | --- | --- | --- | --- |
-| 官方MCP桥与兼容Host | 必需 | 状态和工具执行 | 缺接口不能从配置猜在线 |
-| 可写profile与备份目录 | 修改需要 | 生成patch fragment | 无路径/开关关闭拒绝 |
+| DSH 官方 MCP 客户端 | 连接所需 | 正式服务桥接 | 检查原生状态 |
+| 插件管理器和 Remote | Web 展示所需 | 加载页签与数据 | 比对命令和宿主 |
+| 可写 Profile 与操作者确认 | 写入所需 | 保留备份并修改文件 | 保持只读 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
 | --- | --- | --- |
-| 只读 | 核对server及状态 | 发现不等于业务成功 |
-| 试用 | 只读工具经execute审批 | 超时核查远端 |
-| 修改 | 副本审批和verify生效 | 失败先查backup与当前字节 |
+| 核查 | 在隔离 Profile 进入 MCP 页签 | 状态与官方机制作对照 |
+| 观察 | 只读取连接和注册信息 | 两处不一致则查宿主 |
+| 退出 | 停止试调用并保留配置 | 终端可独立读回现有状态 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
 | --- | --- | --- | --- |
-| 首次 | 资源未知 | 匹配官方桥与Loader | 先测试profile |
-| 持续 | 人工成本未知 | 维护server、配置与backups | 外部编辑竞争 |
-| 失败 | 恢复时间未知 | 停写后合并备份和当前修改 | 验证失败可能已写 |
+| 首次 | DSH 与样例 MCP | 兼容性核查 | 未测耗时 |
+| 持续 | 可能另启探测进程 | 比较输出并确认 | 未测资源支出 |
+| 失败恢复 | 备份和模型工具状态 | 检查实际文件和宿主 | 没有并发恢复证据 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
 | --- | --- | --- |
-| 配置 | 源码先备份并生成操作fragment | 并发及崩溃安全 |
-| 试调用 | 源码经宿主execute | 实际服务效果及超时副作用 |
+| 连接排查 | 使用宿主官方状态 | 维护时间 |
+| Profile 改动 | 确认、备份和回读 | 并发写一致性 |
+| 试调用 | 走宿主管线 | 具体工具副作用 |
 
-> **思考**：[Q02](#research-q02) 语义追加实际全文件写，无并发事务；确认路径分条件。
+> **思考**：[Q02](#research-q02) 显示，写入验证失败可能已经修改配置；备份留存，不会自动恢复。
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q01](#research-q01) 把配置与可见试调用集中到控制台。
+> **亮点**：[Q01](#research-q01) 和 [Q03](#research-q03) 说明，控制台将宿主的连接诊断与工具试调用集中展示，并区分两个入口。
 
-[Q02](#research-q02) 语义append非原子文件事务，verify不回滚。
+插件将诊断、探测、写入和宿主试调用作为分别受限的动作，错误信息保留实际发生阶段。
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-[Q02](#research-q02) 语义追加实际全文件写，无并发事务；确认路径分条件。
+[Q02](#research-q02) 显示，写入验证失败可能已经修改配置；备份留存，不会自动恢复。
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-[Q03](#research-q03) 只读trial和副本写入分开验收。
+[Q03](#research-q03) 先在隔离 Profile 观察只读状态，核对工具与官方状态，不从诊断界面直接启动未知进程或写生产配置。
 
 <a id="detail-section-7"></a>
 
@@ -114,18 +114,18 @@
 
 **核查状态**：已检查源码。
 
-静态核对写入与trial主链，外部服务及恢复未跑。
+源码支持新插件页签、状态接线和管理操作；未验证真实连接与配置恢复。
 
-- 已检查：作者 README、包清单、源码路径 README.md、src/service.ts、src/trial.ts、src/write.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 README.md、package.json、cordis.patch.yml、src/index.ts、src/client/index.ts、src/service.ts、src/write.ts、src/probe.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：固定service/write/trial及作者说明，未写profile或执行MCP。
-- 下一步：拒绝、并发编辑、Loader失败、恢复及超时。
+- 边界：只核对固定版本与旧稿，未执行插件、工具、服务或写生产配置。
+- 下一步：使用固定宿主、样例服务和独立 Profile 对照连接、文件回读和真实调用结果。
 
 **分析版本**
 
 - **仓库**：[PerryLink/dsh-mcp-panel](https://github.com/PerryLink/dsh-mcp-panel)
-- **版本号**：0.6.30（[固定提交 d99212a](https://github.com/PerryLink/dsh-mcp-panel/tree/d99212ad191da5f8142a9a254e7460e6bdc343b4)）
-- **版本日期**：2026-11-05（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：0.6.36（[固定提交 b4a9f62](https://github.com/PerryLink/dsh-mcp-panel/tree/b4a9f627998f8991c3682cbfd8413d16f0bfe710)）
+- **版本日期**：2026-12-01（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -133,9 +133,9 @@
 
 <a id="innovation"></a>
 
-[Q03](#research-q03) 对照手改配置的错误和恢复工时。
+[Q03](#research-q03) 提出分开返回连接、可列工具和真实调用结果，评估能否更快定位故障。
 
-拒绝、并发编辑、Loader失败、恢复及超时。
+使用固定宿主、样例服务和独立 Profile 对照连接、文件回读和真实调用结果。
 
 <a id="detail-section-9"></a>
 
@@ -148,9 +148,9 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 18 | 3304 | — | — | 35329 |
-| .mjs | source | 10 | 687 | 453 | 176 | — |
-| .ts | source | 24 | 5765 | 3981 | 1494 | — |
+| .md | source | 19 | 3723 | — | — | 42478 |
+| .mjs | source | 10 | 688 | 453 | 177 | — |
+| .ts | source | 24 | 5766 | 3982 | 1494 | — |
 | .tsx | source | 3 | 946 | 842 | 54 | — |
 | .ts | test | 19 | 2700 | 2214 | 270 | — |
 
@@ -158,145 +158,138 @@
 
 **活跃度**
 
-Issue 活跃度数据暂未获取（查询日期：2026-11-05），可前往 [GitHub Issues](https://github.com/PerryLink/dsh-mcp-panel/issues) 查看。
+[![Issue 未关闭 3](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=3&color=737b86&logo=github)](https://github.com/PerryLink/dsh-mcp-panel/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 3](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=3&color=737b86&logo=github)](https://github.com/PerryLink/dsh-mcp-panel/issues?q=is%3Aissue+created%3A2026-11-04T03%3A19%3A25.364Z..2026-12-04T03%3A19%3A25.364Z) [![近30天关闭 0](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=0&color=737b86&logo=github)](https://github.com/PerryLink/dsh-mcp-panel/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-04T03%3A19%3A25.364Z..2026-12-04T03%3A19%3A25.364Z)
+
+
+
+统计日期：2026-12-04。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：用户能否在DSH内看清MCP状态并可控修改及试调用？
+**插件研究总目标**：MCP 控制台如何区分配置、连接、探测及工具效果，哪些改动能从错误中恢复？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 控制台如何管理官方MCP桥并试调用？
+### Q01 · 新版在宿主哪里出现，能看见哪些状态？
 
-**研究主题**：场景与需求、功能与机制、贡献与相对优势
+**研究主题**：场景与需求、贡献与相对优势、依赖、兼容与流程
 
 #### 完整回答
 
-插件不是另一套MCP客户端，主要读取官方桥状态及配置，提供设置页和命令。callTool解码JSON并验证结构，trial还检查工具在所选server命名空间、已注册；共享resource工具自动加server且拒绝冲突字段。实际调用通过ctx.tools.execute的一条batch，带可选活动Agent和AbortSignal.timeout，结果只返回面板而不进入模型上下文。因而可静态确认工具仍经宿主pre-execute、审批和guard，不是直接调用MCP传输。相对手改YAML或让模型试工具，控制台可让操作者看见请求和结果；但发现工具、桥在线和一次业务成功要分别验收，状态缺失时不能据配置行称连接成功。
+管理 DSH 已有 MCP Server 的维护者，常需从注册表、Profile 和日志判断故障归因。一次合格核对是确认服务配置、实际连接事件和工具可见性，再定位故障。插件在宿主启动时挂面板服务，接收官方的状态事件，并从可选查询服务取当前信息；也在命令服务存在时登记只读入口。浏览器向 Remote 对接状态、预览和测试操作，本版本实际注册到插件管理器的 plugins.tab 槽位。换到新宿主时应看到该页签；旧宿主无法由入口名字自行推断兼容。管理能力仍来自原 MCP 客户端，面板让维护者在一个界面阅读信息，无法把快照当工具正常运行的凭据。
 
 #### 证据与依据
 
-**依据 1 · 作者声明**：[README.md:9-11](https://github.com/PerryLink/dsh-mcp-panel/blob/d99212ad191da5f8142a9a254e7460e6bdc343b4/README.md#L9-L11)
+**依据 1 · 源码核查**：[src/index.ts:86-126](https://github.com/PerryLink/dsh-mcp-panel/blob/b4a9f627998f8991c3682cbfd8413d16f0bfe710/src/index.ts#L86-L126)
 
-桥与控制台分工。
-
-```text
-**The MCP management console for the official DeepSeek Harness MCP client — add, edit, remove, and trial-call MCP servers from a settings page, with honest status, health diagnostics, and safe, reversible profile writes.**
-
-*Official client = bridge, this plugin = console: read status through the `mcp/status` seam, write only append-only, approval-gated profile patches.*
-```
-
-**依据 2 · 源码核查**：[src/service.ts:477-495](https://github.com/PerryLink/dsh-mcp-panel/blob/d99212ad191da5f8142a9a254e7460e6bdc343b4/src/service.ts#L477-L495)
-
-trial入口。
+初始化面板并接收官方 MCP 状态。
 
 <details>
-<summary>查看原文（19行）</summary>
+<summary>查看原文（41行）</summary>
 
 ```text
-  async callTool(requestJson: string, sessionId: string | undefined): Promise<McpTrialResultWire> {
-    if (!this.config.trialEnabled) {
-      throw new Error('dsh-mcp-panel: the tool trial console is disabled (config.trialEnabled: false)')
-    }
-    let request: unknown
-    try {
-      request = JSON.parse(requestJson)
-    } catch {
-      throw new Error('dsh-mcp-panel: requestJson is not valid JSON')
-    }
-    const problem = validateTrialRequest(request)
-    if (problem !== null) throw new Error(`dsh-mcp-panel: ${problem}`)
-    return this.trialCaller.runTrialCall(
-      this.ctx.tools,
-      agentsOf(this.ctx),
-      sessionId,
-      request as McpTrialRequest,
-      { timeoutMs: this.config.trialTimeoutMs, maxResultChars: this.config.trialMaxResultChars },
-    )
+export async function apply(ctx: Context, config: Config): Promise<void> {
+  const resolved = resolveConfig(config)
+
+  // Service Provider — mounts McpPanelService and registers the /mcp command and the probe tool through their registries.
+  // The service has injects, so its fiber activates asynchronously — await it
+  // before reading the instance the command and probe closures capture.
+  const catalog = mergeCatalog(DEFAULT_CATALOG, resolved.catalogEntries)
+  await ctx.plugin(McpPanelService, {
+    probeTimeoutMs: resolved.probeTimeoutMs,
+    maxProbes: resolved.maxProbes,
+    refreshIntervalMs: resolved.refreshIntervalMs,
+    passiveProbeEnabled: resolved.passiveProbeEnabled,
+    passiveProbeIntervalMs: resolved.passiveProbeIntervalMs,
+    trialEnabled: resolved.trialEnabled,
+    trialTimeoutMs: resolved.trialTimeoutMs,
+    trialMaxResultChars: resolved.trialMaxResultChars,
+    writeEnabled: resolved.writeEnabled,
+    writeVerifyEnabled: resolved.writeVerifyEnabled,
+    writeVerifyTimeoutMs: resolved.writeVerifyTimeoutMs,
+    backupCount: resolved.backupCount,
+    catalog,
+  })
+  // A02: mounting the service opens an await window inside `apply`. If this
+  // fiber was disposed while it resolved, stop here — a listener or tool
+  // registration now would either throw INACTIVE_EFFECT or leak into a dead
+  // fiber (a remount runs this whole path again).
+  if (ctx.fiber.uid === null) return
+  const service = ctx.get('mcpPanel') as McpPanelService
+
+  // Consumer — consumes the shipped mcp/status seam (live events + one-shot query seed) and feeds observations to the panel service.
+  // Consume the shipped upstream seam: live events plus a one-shot query
+  // seed from the (optional) status service when it is already mounted.
+  ctx.on(MCP_STATUS_EVENT, (payload) => { service.observe(payload) })
+  const query = ctx.get('mcpStatus') as McpStatusQuery | undefined
+  if (query !== undefined) {
+    for (const status of query.list()) service.observe(status)
+  }
+
+  // The /mcp command: only where a human-command registry is composed.
+  ctx.inject(['commands'], (scope) => {
+    scope.effect(() => scope.commands.register(mcpCommand(service, resolved.outputLanguage)), 'dsh-mcp-panel: /mcp command')
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[src/trial.ts:124-161](https://github.com/PerryLink/dsh-mcp-panel/blob/d99212ad191da5f8142a9a254e7460e6bdc343b4/src/trial.ts#L124-L161)
+**依据 2 · 源码核查**：[src/client/index.ts:109-123](https://github.com/PerryLink/dsh-mcp-panel/blob/b4a9f627998f8991c3682cbfd8413d16f0bfe710/src/client/index.ts#L109-L123)
 
-server/tool校验和官方执行。
+控制台 Remote 通过插件管理器页签出现。
 
 <details>
-<summary>查看原文（38行）</summary>
+<summary>查看原文（15行）</summary>
 
 ```text
-      try {
-        argumentsValue = JSON.parse(request.argsJson)
-      } catch {
-        throw new Error('argsJson is not valid JSON')
-      }
-      if (RESOURCE_TOOL_SET.has(toolName)) {
-        // Shared resource tools take `{ server, … }` outside the mcp__*
-        // namespace; the console injects the requested server and refuses a
-        // conflicting explicit one (fail closed).
-        if (typeof argumentsValue !== 'object' || argumentsValue === null || Array.isArray(argumentsValue)) {
-          throw new Error(`resource tool "${toolName}" expects a JSON object argument (\`{}\` is valid)`)
-        }
-        const explicit = (argumentsValue as Record<string, unknown>)['server']
-        if (explicit !== undefined && explicit !== serverName) {
-          throw new Error(`resource tool "${toolName}" was called with server "${String(explicit)}" but the console targets "${serverName}"`)
-        }
-        argumentsValue = { server: serverName, ...argumentsValue as Record<string, unknown> }
-      } else if (!toolName.startsWith(prefix)) {
-        throw new Error(`tool "${toolName}" does not belong to server "${serverName}" (expected the ${prefix}… namespace)`)
-      }
-      if (tools.get(toolName) === undefined) {
-        throw new Error(`tool "${toolName}" is not registered — the server may be down or its sync failed`)
-      }
-      const agent = sessionId === undefined || sessionId === '' ? undefined : agents?.get(sessionId)
-      // 0.2.2: execute() takes a whole batch; one call per trial.
-      const callId = `${TRIAL_CALL_PREFIX}-${++trialCounter}` as unknown as ToolBatchInput['calls'][number]['id']
-      const started = Date.now()
-      const execution: ToolBatchInput = {
-        calls: [{ type: 'tool-call', id: callId, name: toolName, arguments: JSON.stringify(argumentsValue) }],
-        ...agent === undefined ? {} : { agent: agent as NonNullable<ToolBatchInput['agent']> },
-        signal: AbortSignal.timeout(limits.timeoutMs),
-      }
-      const batch = await tools.execute(execution)
-      const result = batch.results[0]?.result
-      if (result === undefined) throw new Error(`the tool executor settled no result for "${toolName}"`)
-      const durationMs = Date.now() - started
-      const { json, truncated } = projectTrialResult(result, limits.maxResultChars)
-      return { callId: String(callId), isError: result.isError, truncated, durationMs, resultJson: json }
+      unwrap<ProbeStarted>(await scope.remote.mcpPanel.probe(serverName), 'probe')
+    const previewPatch: McpPanelTabInjected['previewPatch'] = async (opJson) =>
+      unwrap<PatchPreview>(await scope.remote.mcpPanel.previewPatch(opJson), 'previewPatch')
+    const writePatch: McpPanelTabInjected['writePatch'] = async (opJson, confirmed) =>
+      unwrap<PatchWriteResult>(await scope.remote.mcpPanel.writePatch(opJson, confirmed, currentSessionId(scope.get('sessions'))), 'writePatch')
+    const callTool: McpPanelTabInjected['callTool'] = async (requestJson) =>
+      unwrap<McpTrialResultWire>(await scope.remote.mcpPanel.callTool(requestJson, currentSessionId(scope.get('sessions'))), 'callTool')
+    slots.inject('plugins.tab', () => slots.register({
+      name: 'plugins.tab',
+      id: 'mcp',
+      order: 30,
+      label: () => t('tab'),
+      locale: NS,
+      inject: (): McpPanelTabInjected => ({ status, probe, previewPatch, writePatch, callTool }),
+    }, McpPanelTab))
 ```
 
 </details>
 
 #### 缺口
 
-- 真实MCP状态接口与业务调用未运行
-  **影响**：不能证明当前外部服务可用
-  **进一步探讨**：隔离只读server核对配置、状态、工具及结果
+- 未做目标版本浏览器挂载、各种连接状态的真实验证
+  **影响**：限定当前材料支持的采用范围
+  **进一步探讨**：用测试 Profile 对照原生 MCP 状态、命令与 Web 页签
 
 <a id="research-q02"></a>
 
 <a id="detail-section-12"></a>
 
-### Q02 · 所谓追加写入和可恢复有何实际边界？
+### Q02 · 表单保存如何落盘，验证失败是否恢复？
 
-**研究主题**：工程质量与复用、缺陷与关键质疑、依赖、兼容与流程
+**研究主题**：功能与机制、缺陷与关键质疑、工程质量与复用
 
 #### 完整回答
 
-writePatch先检查writeEnabled、patchFile和操作解析。若当前有running Agent及approval服务，则仅allowed-once继续，拒绝/取消/无通道均报错；没有这个条件时改为confirmed===true的交互确认。这是可信控制台的确认参数，不是绑定人类消息的令牌，部署授权需另外检查。appendPatchFragment先复制现有文件为时间戳备份，再appendFragment；后者实际read全文件、拼fragment、writeFile全量替换并readback includes，所以“append-only”指YAML操作语义，不是O_APPEND或原子rename。并发外部编辑可丢更新，崩溃可留部分文件，includes也不验证完整base。随后可选verifyWrite等Loader生效才报告成功，失败保留backup，但配置已修改，不能认定没有写。
+用户操作先检查写入开关和已知 Profile 路径，解析候选改动。有运行中 Agent 和可用审批服务时必须得到宿主批准；没有这个组合时依赖操作者在面板确认，不能把二者视作同一种授权。写入层保留备份并将片段加到配置，原文件只有空列表标记时去掉标记以容纳条目。实现读旧文本后重新写入全文件并检查包含新增片段，按内容追加的结果与原子事务不同。若后续加载器验证失败，错误说明片段已写且备份保留，源码路径未自动回滚。当前接线因此适合单维护者操作，不能以同一面板成功提示推断并发写无丢失或所有组件应用成功。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/service.ts:407-446](https://github.com/PerryLink/dsh-mcp-panel/blob/d99212ad191da5f8142a9a254e7460e6bdc343b4/src/service.ts#L407-L446)
+**依据 1 · 源码核查**：[src/service.ts:407-455](https://github.com/PerryLink/dsh-mcp-panel/blob/b4a9f627998f8991c3682cbfd8413d16f0bfe710/src/service.ts#L407-L455)
 
-写开关与两类确认。
+写入开关、权限决策、追加与 loader 验证有独立步骤。
 
 <details>
-<summary>查看原文（40行）</summary>
+<summary>查看原文（49行）</summary>
 
 ```text
   async writePatch(opJson: string, confirmed: boolean, sessionId: string | undefined): Promise<PatchWriteResult> {
@@ -339,55 +332,52 @@ writePatch先检查writeEnabled、patchFile和操作解析。若当前有running
     }
 
     const { backupPath, bytes } = await appendPatchFragment(file, fragment, this.config.backupCount)
+    // Issue #27 hardening: the loader dialect previously skipped the emitted
+    // `- set:` fragments silently. The web profile hot-reloads patch edits, so
+    // verify the loader actually re-applied the operation before reporting
+    // success; a skipped patch (wrong dialect, a row living in a layer this
+    // file cannot target, or a name mismatch) reads as a failure with the
+    // backup kept.
+    if (this.config.writeVerifyEnabled) {
+      await this.verifyWrite(resolution.op)
+    }
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[src/write.ts:37-61](https://github.com/PerryLink/dsh-mcp-panel/blob/d99212ad191da5f8142a9a254e7460e6bdc343b4/src/write.ts#L37-L61)
+**依据 2 · 源码核查**：[src/write.ts:60-97](https://github.com/PerryLink/dsh-mcp-panel/blob/b4a9f627998f8991c3682cbfd8413d16f0bfe710/src/write.ts#L60-L97)
 
-备份先行。
+保留备份接口后的副本拼装、普通写入、包含性回读。
 
 <details>
-<summary>查看原文（25行）</summary>
+<summary>查看原文（38行）</summary>
 
 ```text
-export async function appendPatchFragment(
-  filePath: string,
-  fragment: string,
-  backupCount: number,
-): Promise<{ readonly backupPath: string; readonly bytes: number }> {
-  let existing = true
-  try {
-    await readFile(filePath, 'utf8')
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException | null)?.code !== 'ENOENT') throw error
-    existing = false
-  }
-
-  if (existing) {
-    const backupPath = `${filePath}${BACKUP_SUFFIX}${Date.now()}`
-    await copyFile(filePath, backupPath)
-    const bytes = await appendFragment(filePath, fragment)
-    await pruneBackups(filePath, backupCount)
-    return { backupPath, bytes }
-  }
-
-  await writeFile(filePath, FRESH_FILE_HEADER, 'utf8')
-  const backupPath = `${filePath}${BACKUP_SUFFIX}${Date.now()}`
   const bytes = await appendFragment(filePath, fragment)
   await pruneBackups(filePath, backupCount)
-```
+  return { backupPath, bytes }
+}
 
-</details>
+/**
+ * A patch layer that only contains an empty root list (`[]`) plus comments is
+ * not a valid prefix for an appended operation: `[]` ends the YAML document.
+ * Removing that one sentinel is the only rewrite this module performs; any
+ * real row keeps the append-only guarantee.
+ */
+function stripEmptyRootList(content: string): string {
+  const lines = content.split('\n')
+  let emptyRoot = false
+  for (const line of lines) {
+    const trimmed = line.trim()
+    if (trimmed === '' || trimmed.startsWith('#')) continue
+    if (trimmed === '[]') { emptyRoot = true; continue }
+    return content
+  }
+  if (!emptyRoot) return content
+  return lines.filter(line => line.trim() !== '[]').join('\n')
+}
 
-**依据 3 · 源码核查**：[src/write.ts:85-97](https://github.com/PerryLink/dsh-mcp-panel/blob/d99212ad191da5f8142a9a254e7460e6bdc343b4/src/write.ts#L85-L97)
-
-全文件写与readback。
-
-<details>
-<summary>查看原文（13行）</summary>
-
-```text
+/** Append one fragment with surrounding newlines, normalizing a trailing newline first. */
 async function appendFragment(filePath: string, fragment: string): Promise<number> {
   const content = await readFile(filePath, 'utf8')
   const base = stripEmptyRootList(content)
@@ -405,181 +395,172 @@ async function appendFragment(filePath: string, fragment: string): Promise<numbe
 
 </details>
 
-**依据 4 · 源码核查**：[src/service.ts:453-462](https://github.com/PerryLink/dsh-mcp-panel/blob/d99212ad191da5f8142a9a254e7460e6bdc343b4/src/service.ts#L453-L462)
+**依据 3 · 源码核查**：[src/service.ts:575-585](https://github.com/PerryLink/dsh-mcp-panel/blob/b4a9f627998f8991c3682cbfd8413d16f0bfe710/src/service.ts#L575-L585)
 
-生效验证与返回。
+超时错误明确已经写入且保留备份。
 
 <details>
-<summary>查看原文（10行）</summary>
+<summary>查看原文（11行）</summary>
 
 ```text
-    if (this.config.writeVerifyEnabled) {
-      await this.verifyWrite(resolution.op)
-    }
-    return {
-      file,
-      backupPath,
-      approvalPath,
-      bytes,
-      ops: 1,
-      note: 'The web surface hot-reloads cordis.patch.yml edits; other surfaces restart.',
+  private async verifyWrite(op: ResolvedPatchOp, budgetMs = this.config.writeVerifyTimeoutMs): Promise<void> {
+    const deadline = Date.now() + budgetMs
+    for (;;) {
+      if (this.writeVerified(op)) return
+      if (Date.now() >= deadline) {
+        throw new Error(
+          `dsh-mcp-panel: the fragment was appended (backup kept), but the loader did not apply it within ${budgetMs}ms — `
+          + 'the row may live in a layer a profile patch cannot reach (e.g. inserted by $DSH_HOME/cordis.patch.yml), '
+          + 'or the patch was skipped; inspect with dsh --profile web --dump-config',
+        )
+      }
 ```
 
 </details>
 
 #### 缺口
 
-- 未跑并发编辑、断电与Loader失败
-  **影响**：配置安全和回退成本未知
-  **进一步探讨**：副本中审批拒绝、写后验证失败和外部并发，再比较完整字节
+- 无并发写、进程退出与备份选择的现场验证
+  **影响**：限定当前材料支持的采用范围
+  **进一步探讨**：在仅含公开样例的配置副本核对完整文件、加载结果和恢复；不复用生产配置
 
 <a id="research-q03"></a>
 
 <a id="detail-section-13"></a>
 
-### Q03 · 怎样从只读排障开始而不放大修改风险？
+### Q03 · 试调用和主动探测如何影响采用？
 
-**研究主题**：采用判断、效果与总成本、新假设与验证
+**研究主题**：功能与机制、缺陷与关键质疑、效果与总成本、采用判断、新假设与验证
 
 #### 完整回答
 
-测试profile先只读看配置和状态，选受控只读MCP工具，确认完整工具名、server和JSON参数，经宿主审批后得到可核对结果。超时需要检查服务端是否已执行，不能直接重试有副作用工具。写配置在副本做新增/编辑/停用，要求预览fragment准确、拒绝时文件字节不变；批准后Loader确实生效，验证失败明确已写入并给backup。恢复时先停相关写入，比较当前文件与备份，把外部并发改动人工合并，而非盲复制旧文件。对照手改YAML的配置错误和诊断时间；若不能降低错误或需频繁修并发丢更新，就推翻便利假设并回手工配置。禁用控制台不自动移除它创建的MCP行，退出仍须核对profile。
+诊断、试调用和真正管理配置是不同动作。对已接入 MCP 的试调用，通过官方工具 pipeline 调度，受其权限和审批约束，但选择的工具仍可能产生真实副作用。主动 STDIO 探测会额外启动配置的子进程并等待 initialize，超时或进程提前退出会报告失败，握手不代表工具结果正确。事前要读服务配置、确认工具范围和业务权限；常用只读任务是否值得改变工作方式，需记录人工诊断时间、修复后状态与实际工具结果。本轮能支持的是观察控制台，先在隔离配置和无副作用工具上阅读状态；出现宿主状态不符时回到现有终端诊断。可探索将“已连接”“可列工具”“实际执行已获可核对输出”分开回执，并说明是否启动了第二个进程；如果现有分层诊断已经同样快，新增提示不产生收益。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/service.ts:407-446](https://github.com/PerryLink/dsh-mcp-panel/blob/d99212ad191da5f8142a9a254e7460e6bdc343b4/src/service.ts#L407-L446)
+**依据 1 · 源码核查**：[src/service.ts:466-493](https://github.com/PerryLink/dsh-mcp-panel/blob/b4a9f627998f8991c3682cbfd8413d16f0bfe710/src/service.ts#L466-L493)
 
-拒绝无写的判据。
+官方 pipeline 的入口和启用、验证条件。
 
 <details>
-<summary>查看原文（40行）</summary>
+<summary>查看原文（28行）</summary>
 
 ```text
-  async writePatch(opJson: string, confirmed: boolean, sessionId: string | undefined): Promise<PatchWriteResult> {
-    if (!this.config.writeEnabled) {
-      throw new Error('dsh-mcp-panel: profile writes are disabled (config.writeEnabled: false) — flip the kill switch or edit the file by hand')
+  /**
+   * Run one `mcp__*` tool through the OFFICIAL pipeline
+   * (`ctx.tools.execute`): pre-execute permission policy, approval asks,
+   * guards, the tool body, and post-execute all apply exactly as for model
+   * calls. Exported by `mcpPanel/callTool`; results are panel-only and never
+   * enter model context.
+   *
+   * @param requestJson - JSON of `{ serverName, toolName, argsJson }`.
+   * @param sessionId - optional current session for approval routing.
+   * @returns the capped trial result.
+   */
+  async callTool(requestJson: string, sessionId: string | undefined): Promise<McpTrialResultWire> {
+    if (!this.config.trialEnabled) {
+      throw new Error('dsh-mcp-panel: the tool trial console is disabled (config.trialEnabled: false)')
     }
-    const file = this.patchFile()
-    if (file === null) {
-      throw new Error('dsh-mcp-panel: the profile patch path is unknown (no ctx.baseUrl) — cannot write')
+    let request: unknown
+    try {
+      request = JSON.parse(requestJson)
+    } catch {
+      throw new Error('dsh-mcp-panel: requestJson is not valid JSON')
     }
-    const resolution = this.resolveOp(opJson)
-    if (!resolution.ok) throw this.issueError(resolution)
-    const fragment = renderPatchFragment(resolution.op)
+    const problem = validateTrialRequest(request)
+    if (problem !== null) throw new Error(`dsh-mcp-panel: ${problem}`)
+    return this.trialCaller.runTrialCall(
+      this.ctx.tools,
+      agentsOf(this.ctx),
+      sessionId,
+      request as McpTrialRequest,
+```
 
-    const approval = this.ctx.get('approval') as ApprovalSeamFace | undefined
-    const agents = this.ctx.get('agents') as McpAgentRegistryFace | undefined
-    const agent = sessionId === undefined || sessionId === '' ? undefined : agents?.get(sessionId)
-    let approvalPath: PatchWriteResult['approvalPath'] | null = null
-    if (approval !== undefined && agent !== undefined && isAgentRunning(agent)) {
-      const outcome = await approval.request({
-        agent,
-        toolName: 'mcp-panel/writePatch',
-        reason: `append a dsh-mcp-panel operation (${resolution.op.kind}) to the profile patch layer`,
+</details>
+
+**依据 2 · 源码核查**：[src/probe.ts:183-218](https://github.com/PerryLink/dsh-mcp-panel/blob/b4a9f627998f8991c3682cbfd8413d16f0bfe710/src/probe.ts#L183-L218)
+
+主动监测会启动服务且只走握手阶段。
+
+<details>
+<summary>查看原文（36行）</summary>
+
+```text
+    timer = setTimeout(() => {
+      if (!settled) finish({ status: 'failed', detail: `timeout after ${timeoutMs}ms or cancelled` })
+    }, timeoutMs)
+    try {
+      child = spawn(target.command, [...target.args], {
+        stdio: ['pipe', 'pipe', 'pipe'],
+        env: { ...scrubbedParentEnv(), ...target.env },
+        ...(target.cwd !== undefined && target.cwd !== '' ? { cwd: target.cwd } : {}),
+        windowsHide: true,
       })
-      if (outcome === ALLOWED_ONCE) {
-        approvalPath = 'harness-approval'
-      } else if (outcome === 'rejected') {
-        throw new Error('dsh-mcp-panel: the profile write was rejected')
-      } else if (outcome === 'cancelled') {
-        throw new Error('dsh-mcp-panel: approval for the profile write was cancelled')
-      } else {
-        throw new Error('dsh-mcp-panel: no approval channel is available for the profile write')
-      }
+    } catch (error) {
+      finish({ status: 'failed', detail: sanitizeError(error) })
+      return
     }
-    if (approvalPath === null) {
-      if (confirmed !== true) {
-        throw new Error('dsh-mcp-panel: the profile write needs confirmation — review the fragment and confirm in the console')
+    child.on('error', (error) => finish({ status: 'failed', detail: sanitizeError(error) }))
+    child.on('exit', (code, signalName) => {
+      if (!settled) {
+        finish({ status: 'failed', detail: `process exited before initialize response (code ${code ?? 'null'}${signalName ? `, signal ${signalName}` : ''})` })
       }
-      approvalPath = 'interactive-confirmation'
-    }
-
-    const { backupPath, bytes } = await appendPatchFragment(file, fragment, this.config.backupCount)
+    })
+    child.stdout?.on('data', (chunk: Buffer) => {
+      buffer += chunk.toString('utf8')
+      let index: number
+      while ((index = buffer.indexOf('\n')) !== -1) {
+        const line = buffer.slice(0, index).trim()
+        buffer = buffer.slice(index + 1)
+        if (line === '') continue
+        let message: { id?: unknown; result?: { serverInfo?: { name?: unknown; version?: unknown } } } | undefined
+        try {
+          message = JSON.parse(line) as typeof message
+        } catch {
+          continue
+        }
+        if (message !== null && typeof message === 'object' && message.id === 1 && message.result !== undefined) {
+          const serverInfo = message.result.serverInfo ?? {}
+          const name = typeof serverInfo.name === 'string' && serverInfo.name !== ''
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[src/write.ts:37-61](https://github.com/PerryLink/dsh-mcp-panel/blob/d99212ad191da5f8142a9a254e7460e6bdc343b4/src/write.ts#L37-L61)
+**依据 3 · 源码核查**：[src/index.ts:115-133](https://github.com/PerryLink/dsh-mcp-panel/blob/b4a9f627998f8991c3682cbfd8413d16f0bfe710/src/index.ts#L115-L133)
 
-恢复原件位置。
+状态与主动 Jobs 入口保持独立。
 
 <details>
-<summary>查看原文（25行）</summary>
+<summary>查看原文（19行）</summary>
 
 ```text
-export async function appendPatchFragment(
-  filePath: string,
-  fragment: string,
-  backupCount: number,
-): Promise<{ readonly backupPath: string; readonly bytes: number }> {
-  let existing = true
-  try {
-    await readFile(filePath, 'utf8')
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException | null)?.code !== 'ENOENT') throw error
-    existing = false
+  // Consumer — consumes the shipped mcp/status seam (live events + one-shot query seed) and feeds observations to the panel service.
+  // Consume the shipped upstream seam: live events plus a one-shot query
+  // seed from the (optional) status service when it is already mounted.
+  ctx.on(MCP_STATUS_EVENT, (payload) => { service.observe(payload) })
+  const query = ctx.get('mcpStatus') as McpStatusQuery | undefined
+  if (query !== undefined) {
+    for (const status of query.list()) service.observe(status)
   }
 
-  if (existing) {
-    const backupPath = `${filePath}${BACKUP_SUFFIX}${Date.now()}`
-    await copyFile(filePath, backupPath)
-    const bytes = await appendFragment(filePath, fragment)
-    await pruneBackups(filePath, backupCount)
-    return { backupPath, bytes }
-  }
+  // The /mcp command: only where a human-command registry is composed.
+  ctx.inject(['commands'], (scope) => {
+    scope.effect(() => scope.commands.register(mcpCommand(service, resolved.outputLanguage)), 'dsh-mcp-panel: /mcp command')
+  })
 
-  await writeFile(filePath, FRESH_FILE_HEADER, 'utf8')
-  const backupPath = `${filePath}${BACKUP_SUFFIX}${Date.now()}`
-  const bytes = await appendFragment(filePath, fragment)
-  await pruneBackups(filePath, backupCount)
+  // The jobs controller serves the panel probe action AND the optional tool.
+  ctx.inject(['jobs'], (scope) => {
+    scope.effect(() => scope.jobs.attachController('dsh-mcp-panel'), 'dsh-mcp-panel: jobs controller')
+    if (resolved.probeEnabled) {
+      scope.effect(() => scope.tools.register(mcpProbeTool(service, scope.jobs, resolved.probeTimeoutMs)), 'dsh-mcp-panel: probe tool')
 ```
 
 </details>
-
-**依据 3 · 源码核查**：[src/trial.ts:147-161](https://github.com/PerryLink/dsh-mcp-panel/blob/d99212ad191da5f8142a9a254e7460e6bdc343b4/src/trial.ts#L147-L161)
-
-执行和超时。
-
-<details>
-<summary>查看原文（15行）</summary>
-
-```text
-      const agent = sessionId === undefined || sessionId === '' ? undefined : agents?.get(sessionId)
-      // 0.2.2: execute() takes a whole batch; one call per trial.
-      const callId = `${TRIAL_CALL_PREFIX}-${++trialCounter}` as unknown as ToolBatchInput['calls'][number]['id']
-      const started = Date.now()
-      const execution: ToolBatchInput = {
-        calls: [{ type: 'tool-call', id: callId, name: toolName, arguments: JSON.stringify(argumentsValue) }],
-        ...agent === undefined ? {} : { agent: agent as NonNullable<ToolBatchInput['agent']> },
-        signal: AbortSignal.timeout(limits.timeoutMs),
-      }
-      const batch = await tools.execute(execution)
-      const result = batch.results[0]?.result
-      if (result === undefined) throw new Error(`the tool executor settled no result for "${toolName}"`)
-      const durationMs = Date.now() - started
-      const { json, truncated } = projectTrialResult(result, limits.maxResultChars)
-      return { callId: String(callId), isError: result.isError, truncated, durationMs, resultJson: json }
-```
-
-</details>
-
-**依据 4 · 作者声明**：[README.md:39-44](https://github.com/PerryLink/dsh-mcp-panel/blob/d99212ad191da5f8142a9a254e7460e6bdc343b4/README.md#L39-L44)
-
-安装卸载范围。
-
-```text
-## Install & uninstall
-
-- **git channel** (latest `main`): `dsh plugin --profile web add github:PerryLink/dsh-mcp-panel` — the `prepare` script builds with production dependencies only.
-- **npm channel** (published releases): `dsh plugin --profile web add dsh-mcp-panel`.
-- **tarball channel**: `pnpm pack` in this repo, then `dsh plugin --profile web add ./dsh-mcp-panel-<version>.tgz`.
-- **uninstall**: remove the `mcp-panel` row from `cordis.patch.yml` (the web surface hot-reloads it), delete the package from the profile's `node_modules`, and verify with `dsh web --dump-config` that no `mcp-panel` row remains.
-```
 
 #### 缺口
 
-- 配置恢复和排障节时未实测
-  **影响**：不能保证回退完整或服务副作用可撤回
-  **进一步探讨**：固定profile与只读server做全部失败对照
+- 没有任务对照和配置副本恢复记录
+  **影响**：限定当前材料支持的采用范围
+  **进一步探讨**：只用本地模拟状态或授权测试工具比对握手、工具结果和实际配置差异
 
-[返回分类](../../views/categories/INFRASTRUCTURE.md) · [返回首页](../../../README.md)
+[返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)
