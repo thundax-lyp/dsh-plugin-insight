@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import blacklist from '../assets/research-blacklist.json' with { type: 'json' };
 import { readSnapshotStorage } from '../../_shared/scripts/snapshot-storage.mjs';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -224,10 +225,28 @@ export async function buildResearchInput({
         for (const candidate of source.candidates.values()) addCandidate({ candidates: combined }, candidate);
     const repositories = [...new Set([...combined.values()].map((candidate) => candidate.repository))];
     const metadata = await resolveRepositories(repositories);
+    const corrections = new Map(
+        blacklist.filter(({ component_path }) => component_path).map((entry) => [entry.id, entry])
+    );
+    const candidates = [...combined.values()];
+    const discovered = new Set(
+        candidates.map(({ repository, path }) => `${metadata.get(repository.toLowerCase())?.repository_id}:${path}`)
+    );
+    for (const candidate of combined.values()) {
+        if (candidate.path) continue;
+        const meta = metadata.get(candidate.repository.toLowerCase());
+        const correction = corrections.get(`github:${meta?.repository_id}:root`);
+        if (!correction || correction.revision !== meta.revision) continue;
+        const path = correction.component_path;
+        if (safePath(path) !== path || path.split('/').some((part) => !part || part === '.'))
+            throw Error(`invalid confirmed component path: ${path}`);
+        if (discovered.has(`${meta.repository_id}:${path}`)) continue;
+        candidates.push({ ...candidate, path });
+    }
     const identities = knownComponents(catalog);
     const problems = parsed.flatMap((source) => source.problems);
     const items = new Map();
-    for (const candidate of combined.values()) {
+    for (const candidate of candidates) {
         const meta = metadata.get(candidate.repository.toLowerCase());
         if (!meta) {
             problems.push({
