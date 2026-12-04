@@ -1,10 +1,10 @@
 {
     "repository": "LayneChai/superpowers-dsh",
     "repository_id": 1333750613,
-    "captured_at": "2026-11-05T03:25:48.280Z",
-    "window_start": "2026-10-06T03:25:48.280Z",
-    "stars": 139,
-    "pushed_at": "2026-10-26T13:28:18Z",
+    "captured_at": "2026-12-04T03:19:25.364Z",
+    "window_start": "2026-11-04T03:19:25.364Z",
+    "stars": 178,
+    "pushed_at": "2026-12-01T05:17:49Z",
     "issues": {
         "open": null,
         "closed": null,
@@ -15,51 +15,41 @@
     "errors": [
         {
             "target": "open",
-            "message": "GitHub request failed for search/issues?q=repo%3ALayneChai%2Fsuperpowers-dsh%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 338C:281804:949715:9E7A35:6AEBF7A6 and timestamp 2026-11-05 03:27:34 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+            "message": "GitHub request failed for search/issues?q=repo%3ALayneChai%2Fsuperpowers-dsh%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 16D4:23D2CD:480610:4C2D01:6B1231BC and timestamp 2026-12-04 03:21:32 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
         },
         {
             "target": "closed",
-            "message": "GitHub request failed for search/issues?q=repo%3ALayneChai%2Fsuperpowers-dsh%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 33D4:E43C4:904718:9A2A3F:6AEBF7A7 and timestamp 2026-11-05 03:27:35 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+            "message": "GitHub request failed for search/issues?q=repo%3ALayneChai%2Fsuperpowers-dsh%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 174A:3C32A9:43A4E3:47C9D5:6B1231BD and timestamp 2026-12-04 03:21:34 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
         },
         {
             "target": "created_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3ALayneChai%2Fsuperpowers-dsh%20is%3Aissue%20created%3A2026-10-06T03%3A25%3A48.280Z..2026-11-05T03%3A25%3A48.280Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 3422:3CB2B4:157D8A:1725C2:6AEBF7A7 and timestamp 2026-11-05 03:27:36 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+            "message": "GitHub request failed for search/issues?q=repo%3ALayneChai%2Fsuperpowers-dsh%20is%3Aissue%20created%3A2026-11-04T03%3A19%3A25.364Z..2026-12-04T03%3A19%3A25.364Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 1814:17116A:41CAAC:45EE7B:6B1231BF and timestamp 2026-12-04 03:21:35 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
         },
         {
             "target": "closed_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3ALayneChai%2Fsuperpowers-dsh%20is%3Aissue%20is%3Aclosed%20closed%3A2026-10-06T03%3A25%3A48.280Z..2026-11-05T03%3A25%3A48.280Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 3462:381D95:145DB1:160440:6AEBF7A8 and timestamp 2026-11-05 03:27:37 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+            "message": "GitHub request failed for search/issues?q=repo%3ALayneChai%2Fsuperpowers-dsh%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-04T03%3A19%3A25.364Z..2026-12-04T03%3A19%3A25.364Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 18E0:3CFA2C:4350DB:477BD6:6B1231C0 and timestamp 2026-12-04 03:21:36 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
         },
         {
             "target": "updated_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3ALayneChai%2Fsuperpowers-dsh%20is%3Aissue%20updated%3A2026-10-06T03%3A25%3A48.280Z..2026-11-05T03%3A25%3A48.280Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 349C:3A7040:136E0E:1516AB:6AEBF7A9 and timestamp 2026-11-05 03:27:38 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+            "message": "GitHub request failed for search/issues?q=repo%3ALayneChai%2Fsuperpowers-dsh%20is%3Aissue%20updated%3A2026-11-04T03%3A19%3A25.364Z..2026-12-04T03%3A19%3A25.364Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 19A2:3F95E6:498871:4DEB9A:6B1231C1 and timestamp 2026-12-04 03:21:38 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
         }
     ],
     "archived": false,
-    "git_cache": {
-        "captured_at": "2026-11-04T14:37:45.327Z",
-        "source_repository": "thundax-lyp/dsh-plugin-meta",
-        "path": "data/GIT-META.jsonl",
-        "errors_path": "data/GIT-ERRORS.jsonl",
-        "commit_sha": "d5303ca389f08f4407a543290ddcbded84852400",
-        "blob_sha": "f5f69be77bb1f62e652864a5f3f2a5500f3d3a35",
-        "errors_blob_sha": "481d4fdb05de777f9f31ed775501547dafea9d60",
-        "latest_error": null
-    },
     "npm": {
         "package_name": "superpowers-dsh",
-        "captured_at": "2026-11-01T19:44:02.427Z",
-        "window_start": "2026-10-02",
-        "window_end": "2026-10-31",
-        "downloads_30d": 6155,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-02:2026-10-31/superpowers-dsh",
+        "captured_at": "2026-11-21T11:13:05.395Z",
+        "window_start": "2026-10-22",
+        "window_end": "2026-11-20",
+        "downloads_30d": 12100,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-22:2026-11-20/superpowers-dsh",
         "error": null,
         "publication": {
             "first_published_at": "2026-08-14T03:20:56.089Z",
-            "captured_at": "2026-11-01T19:44:02.427Z",
+            "captured_at": "2026-11-21T11:13:05.395Z",
             "source_url": "https://registry.npmjs.org/superpowers-dsh",
             "error": null,
-            "latest_version": "0.4.0",
-            "latest_published_at": "2026-10-26T13:24:08.358Z",
+            "latest_version": "0.5.0",
+            "latest_published_at": "2026-11-08T05:16:11.571Z",
             "latest_error": null
         }
     }

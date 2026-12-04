@@ -1,0 +1,35 @@
+{
+    "repository": "lizzkkafei/my-projects",
+    "repository_id": 1232876215,
+    "captured_at": "2026-12-04T03:19:25.364Z",
+    "window_start": "2026-11-04T03:19:25.364Z",
+    "stars": 2,
+    "pushed_at": "2026-11-22T03:00:03Z",
+    "issues": {
+        "open": 0,
+        "closed": 0,
+        "created_30d": 0,
+        "closed_30d": 0,
+        "updated_30d": 0
+    },
+    "errors": [],
+    "archived": false,
+    "npm": {
+        "package_name": "zhizhen-liyin",
+        "captured_at": "2026-11-29T07:34:47.248Z",
+        "window_start": "2026-10-30",
+        "window_end": "2026-11-28",
+        "downloads_30d": 443,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-30:2026-11-28/zhizhen-liyin",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-11-21T15:29:26.387Z",
+            "captured_at": "2026-11-29T07:34:47.248Z",
+            "source_url": "https://registry.npmjs.org/zhizhen-liyin",
+            "error": null,
+            "latest_version": "1.0.1",
+            "latest_published_at": "2026-11-21T15:31:38.284Z",
+            "latest_error": null
+        }
+    }
+}

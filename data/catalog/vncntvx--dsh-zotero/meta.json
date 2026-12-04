@@ -1,44 +1,55 @@
 {
     "repository": "Vncntvx/dsh-zotero",
     "repository_id": 1334739972,
-    "captured_at": "2026-11-05T13:09:40.123Z",
-    "window_start": "2026-10-06T13:09:40.123Z",
-    "stars": 64,
-    "pushed_at": "2026-11-05T04:05:25Z",
+    "captured_at": "2026-12-04T03:19:25.364Z",
+    "window_start": "2026-11-04T03:19:25.364Z",
+    "stars": 92,
+    "pushed_at": "2026-12-03T14:30:37Z",
     "issues": {
-        "open": 0,
-        "closed": 12,
-        "created_30d": 6,
-        "closed_30d": 6,
-        "updated_30d": 6
+        "open": null,
+        "closed": null,
+        "created_30d": null,
+        "closed_30d": null,
+        "updated_30d": null
     },
-    "errors": [],
+    "errors": [
+        {
+            "target": "open",
+            "message": "GitHub request failed for search/issues?q=repo%3AVncntvx%2Fdsh-zotero%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 1748:20B3D2:4C6B79:5097B9:6B1231BD and timestamp 2026-12-04 03:21:34 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed",
+            "message": "GitHub request failed for search/issues?q=repo%3AVncntvx%2Fdsh-zotero%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 1802:3AED76:45D595:49FDC2:6B1231BF and timestamp 2026-12-04 03:21:35 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "created_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3AVncntvx%2Fdsh-zotero%20is%3Aissue%20created%3A2026-11-04T03%3A19%3A25.364Z..2026-12-04T03%3A19%3A25.364Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 18D6:23EDF2:43A2F9:47D0F3:6B1231C0 and timestamp 2026-12-04 03:21:37 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3AVncntvx%2Fdsh-zotero%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-04T03%3A19%3A25.364Z..2026-12-04T03%3A19%3A25.364Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 199A:168E56:3FFBE2:44259D:6B1231C1 and timestamp 2026-12-04 03:21:38 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3AVncntvx%2Fdsh-zotero%20is%3Aissue%20updated%3A2026-11-04T03%3A19%3A25.364Z..2026-12-04T03%3A19%3A25.364Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 1A44:23EDF2:43A535:47D34D:6B1231C3 and timestamp 2026-12-04 03:21:39 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
     "archived": false,
-    "git_cache": {
-        "captured_at": "2026-11-04T14:37:45.327Z",
-        "source_repository": "thundax-lyp/dsh-plugin-meta",
-        "path": "data/GIT-META.jsonl",
-        "errors_path": "data/GIT-ERRORS.jsonl",
-        "commit_sha": "43c8d4c7df1141c6397e4298dfdc997b00470be1",
-        "blob_sha": "10c43b58390fd04690d25ab86f64a5e6241c10d6",
-        "errors_blob_sha": "6e41fc7f891b4927f063c047de6c1426b2e27bc4",
-        "latest_error": null
-    },
     "npm": {
         "package_name": "dsh-zotero",
-        "captured_at": "2026-11-05T06:53:59.607Z",
-        "window_start": "2026-10-06",
-        "window_end": "2026-11-04",
-        "downloads_30d": 7835,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-06:2026-11-04/dsh-zotero",
+        "captured_at": "2026-11-21T11:13:05.395Z",
+        "window_start": "2026-10-22",
+        "window_end": "2026-11-20",
+        "downloads_30d": 12116,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-22:2026-11-20/dsh-zotero",
         "error": null,
         "publication": {
             "first_published_at": "2026-08-15T07:00:18.499Z",
-            "captured_at": "2026-11-05T06:53:59.607Z",
+            "captured_at": "2026-11-21T11:13:05.395Z",
             "source_url": "https://registry.npmjs.org/dsh-zotero",
             "error": null,
-            "latest_version": "0.14.1",
-            "latest_published_at": "2026-10-29T04:31:31.315Z",
+            "latest_version": "1.4.0",
+            "latest_published_at": "2026-11-19T11:43:01.110Z",
             "latest_error": null
         }
     }

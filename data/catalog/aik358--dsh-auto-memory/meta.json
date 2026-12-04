@@ -1,44 +1,34 @@
 {
     "repository": "Aik358/dsh-auto-memory",
     "repository_id": 1333928744,
-    "captured_at": "2026-11-05T02:01:36.775Z",
-    "window_start": "2026-10-06T02:01:36.775Z",
-    "stars": 186,
-    "pushed_at": "2026-11-02T15:28:04Z",
+    "captured_at": "2026-12-04T03:19:25.364Z",
+    "window_start": "2026-11-04T03:19:25.364Z",
+    "stars": 216,
+    "pushed_at": "2026-12-03T17:35:58Z",
     "issues": {
-        "open": 14,
-        "closed": 407,
-        "created_30d": 261,
-        "closed_30d": 267,
-        "updated_30d": 283
+        "open": 23,
+        "closed": 436,
+        "created_30d": 38,
+        "closed_30d": 51,
+        "updated_30d": 66
     },
     "errors": [],
     "archived": false,
-    "git_cache": {
-        "captured_at": "2026-11-04T14:37:45.327Z",
-        "source_repository": "thundax-lyp/dsh-plugin-meta",
-        "path": "data/GIT-META.jsonl",
-        "errors_path": "data/GIT-ERRORS.jsonl",
-        "commit_sha": "c1fd5e1a41de7c5a8825309d0b924595fb00aa4e",
-        "blob_sha": "f5f69be77bb1f62e652864a5f3f2a5500f3d3a35",
-        "errors_blob_sha": "481d4fdb05de777f9f31ed775501547dafea9d60",
-        "latest_error": null
-    },
     "npm": {
         "package_name": "@a9i5k4/dsh-auto-memory",
-        "captured_at": "2026-11-04T17:18:27.577Z",
-        "window_start": "2026-10-05",
-        "window_end": "2026-11-03",
-        "downloads_30d": 13497,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-05:2026-11-03/%40a9i5k4%2Fdsh-auto-memory",
+        "captured_at": "2026-12-03T02:27:55.558Z",
+        "window_start": "2026-11-03",
+        "window_end": "2026-12-02",
+        "downloads_30d": 19400,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-03:2026-12-02/%40a9i5k4%2Fdsh-auto-memory",
         "error": null,
         "publication": {
             "first_published_at": "2026-08-14T07:48:25.034Z",
-            "captured_at": "2026-11-04T17:18:27.577Z",
+            "captured_at": "2026-12-03T02:27:55.558Z",
             "source_url": "https://registry.npmjs.org/%40a9i5k4%2Fdsh-auto-memory",
             "error": null,
-            "latest_version": "3.3.17",
-            "latest_published_at": "2026-10-23T01:54:42.016Z",
+            "latest_version": "3.4.6",
+            "latest_published_at": "2026-11-26T07:23:58.414Z",
             "latest_error": null
         }
     }

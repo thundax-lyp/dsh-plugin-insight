@@ -1,0 +1,56 @@
+{
+    "repository": "kobenfang/FruitPi",
+    "repository_id": 1250332704,
+    "captured_at": "2026-12-04T03:19:25.364Z",
+    "window_start": "2026-11-04T03:19:25.364Z",
+    "stars": 1,
+    "pushed_at": "2026-08-29T15:23:07Z",
+    "issues": {
+        "open": null,
+        "closed": null,
+        "created_30d": null,
+        "closed_30d": null,
+        "updated_30d": null
+    },
+    "errors": [
+        {
+            "target": "open",
+            "message": "GitHub request failed for search/issues?q=repo%3Akobenfang%2FFruitPi%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 42A2:1EF4FC:43A26A:47CDC5:6B123202 and timestamp 2026-12-04 03:22:43 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed",
+            "message": "GitHub request failed for search/issues?q=repo%3Akobenfang%2FFruitPi%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 4338:2B8D8F:493D93:4D66BF:6B123203 and timestamp 2026-12-04 03:22:44 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "created_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Akobenfang%2FFruitPi%20is%3Aissue%20created%3A2026-11-04T03%3A19%3A25.364Z..2026-12-04T03%3A19%3A25.364Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 4406:172E35:428FDF:46C007:6B123205 and timestamp 2026-12-04 03:22:45 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Akobenfang%2FFruitPi%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-04T03%3A19%3A25.364Z..2026-12-04T03%3A19%3A25.364Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 44C2:3CFA2C:4394CF:47C438:6B123206 and timestamp 2026-12-04 03:22:47 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Akobenfang%2FFruitPi%20is%3Aissue%20updated%3A2026-11-04T03%3A19%3A25.364Z..2026-12-04T03%3A19%3A25.364Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 45BA:276411:47EB1C:4C205C:6B123208 and timestamp 2026-12-04 03:22:48 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
+    "archived": false,
+    "npm": {
+        "package_name": "@kobenfang/dsh-fruitpi",
+        "captured_at": "2026-12-04T03:19:25.364Z",
+        "window_start": "2026-11-04",
+        "window_end": "2026-12-03",
+        "downloads_30d": null,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-04:2026-12-03/%40kobenfang%2Fdsh-fruitpi",
+        "error": "HTTP 404",
+        "publication": {
+            "first_published_at": null,
+            "captured_at": "2026-12-04T03:19:25.364Z",
+            "source_url": "https://registry.npmjs.org/%40kobenfang%2Fdsh-fruitpi",
+            "error": "HTTP 404",
+            "latest_version": null,
+            "latest_published_at": null,
+            "latest_error": "HTTP 404"
+        }
+    }
+}

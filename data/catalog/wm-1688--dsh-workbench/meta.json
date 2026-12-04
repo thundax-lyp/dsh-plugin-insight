@@ -1,0 +1,32 @@
+{
+    "repository": "wm-1688/dsh-workbench",
+    "repository_id": 1454818961,
+    "captured_at": "2026-12-04T02:02:20.740Z",
+    "window_start": "2026-11-04T02:02:20.740Z",
+    "stars": 233,
+    "pushed_at": "2026-12-03T05:36:46Z",
+    "issues": {
+        "open": null,
+        "closed": 1,
+        "created_30d": 1,
+        "closed_30d": 1,
+        "updated_30d": 1
+    },
+    "errors": [
+        {
+            "target": "open",
+            "message": "GitHub request failed for search/issues?q=repo%3Awm-1688%2Fdsh-workbench%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 8824:23EDF2:31EF2A:35052D:6B12204E and timestamp 2026-12-04 02:07:10 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-03T03:10:43.517Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "17970f3a37c8dcefdd7681f788befc5d592ca084",
+        "blob_sha": "d607d966c345e418e46a5625bda37d6614f893c5",
+        "errors_blob_sha": "94c24116e60968628407c7548917c0256dd4932d",
+        "latest_error": null
+    }
+}

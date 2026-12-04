@@ -6,10 +6,24 @@
         "reason": "仓库根是 WeKnora 知识库服务项目。其 DSH 插件是同提交下独立发布的 packages/dsh-weknora 子包，固定 INPUT 已包含该子组件的独立身份。"
     },
     {
+        "id": "github:1044010907:root",
+        "repository": "Devin-AXIS/iPolloWork",
+        "revision": "707ddcf3cbf84ff1da00148bb2edc4d19ffd37fb",
+        "reason": "固定根包为私有工作台构建工程。仓库存在真实 DSH 插件子组件，如 plugins/ipollowork-suite；根身份只覆盖工作台，不能代替子包。",
+        "component_path": "plugins/ipollowork-suite"
+    },
+    {
         "id": "github:1128123594:root",
         "repository": "volcengine/OpenViking",
         "revision": "585e854831b689f44afa8510bfc671617912838f",
         "reason": "根项目是 OpenViking 上下文数据库。真正的宿主内存插件在 examples/dsh-memory-plugin，固定 INPUT 已含其独立身份，本轮入选的是根记录。"
+    },
+    {
+        "id": "github:1147866277:root",
+        "repository": "openBitFun/OpenBitFun",
+        "revision": "ab64b210da30f8ae1154ab77b0627089583031a6",
+        "reason": "固定根组件是 OpenBitFun 工作区；DSH 工具挂载位于独立子包 extensions/dsh-openbitfun，应按实际子包身份研究。",
+        "component_path": "extensions/dsh-openbitfun"
     },
     {
         "id": "github:1195243030:root",
@@ -42,16 +56,65 @@
         "reason": "根包是私有 OpenDesign 工作区。实际向 DSH 加载并接入 OpenDesign 协议的是独立的 packages/dsh-runtime，固定 INPUT 仅含根组件，须交回 INIT 作路径纠正。"
     },
     {
+        "id": "github:1231135337:root",
+        "repository": "strukto-ai/mirage",
+        "revision": "ace5ff9269e818533476dd1b6ad53f29b8f4e3d9",
+        "reason": "固定组件根目录组织 Mirage 多语言基础设施。DSH profile bundle 单独位于 typescript/packages/dsh，不能以根身份承接。",
+        "component_path": "typescript/packages/dsh"
+    },
+    {
+        "id": "github:1269979871:root",
+        "repository": "volcengine/ark-cli",
+        "revision": "48f8f2ac7286be89b168f04d48e275989b08caa0",
+        "reason": "根仓库是 Ark CLI 与其 Skills 的文档／发行工程，根缺少宿主入口。两个真实 DSH 子组件拥有独立路径和安装身份。",
+        "component_path": "dsh-plugins/ark-plan-api"
+    },
+    {
+        "id": "github:1276665883:root",
+        "repository": "Tencent/BrowserSkill",
+        "revision": "66fd687105149e77b36e4e995af1ad45031ec960",
+        "reason": "固定根目录是私有 pnpm 工作区，统筹二进制、浏览器扩展及子包。README 的 DSH 安装名、Cordis 补丁和宿主接线落在独立发布的子组件，需在后续固定队列用该组件身份研究。",
+        "component_path": "packages/dsh-plugin-browserskill"
+    },
+    {
+        "id": "github:1311108439:root",
+        "repository": "chuspeeism/dashi-taskboard",
+        "revision": "7ac760164be7737669f58017efe4b494f153393c",
+        "reason": "根位置交付独立任务板和 CLI。固定 DSH 扩展通过 integrations/deepseek-harness 子包提供，应继续按子组件身份研究。",
+        "component_path": "integrations/deepseek-harness"
+    },
+    {
         "id": "github:1333321333:root",
         "repository": "anywhere-labs/dsh-desktop",
         "revision": "cad11ae885edb6bc4d3061832afb176a5a6390c9",
         "reason": "入选根是桌面产品工作区。实际插件属于多个分别声明 DSH bundle 的子包，固定 INPUT 仅含根记录，须交回 INIT 核对实际组件和发布变体后纠正。"
     },
     {
+        "id": "github:1333652151:root",
+        "repository": "PC2005-cloud/dsh-pet",
+        "revision": "1596289b9945cf4430c9bede169d8ce1100e7918",
+        "reason": "根是含素材、独立发行与插件源码的工程，根清单及根 DSH 挂载不存在。真实可挂载子包在 dsh-pet/，应登记独立组件并重新核对身份。",
+        "component_path": "dsh-pet"
+    },
+    {
         "id": "github:1333708301:root",
         "repository": "Nexus-Aethra/DSHBox",
         "revision": "a8157770525c80c18141374337869a6ed126f724",
         "reason": "根是 Tauri 桌面外壳和构建入口。实际 DSH 插件在 plugins/dsh-box-sandbox，需用子组件身份。"
+    },
+    {
+        "id": "github:1333718792:root",
+        "repository": "dsh-tauri/deepseek-harness-desktop",
+        "revision": "31c6e11386c7f0437de71082a8f0bdcc1fc36e20",
+        "reason": "固定根目录是构建并发行桌面和移动客户端的私有工作区。内置 DSH 插件分别落在 packages 子组件，根身份需和插件身份区分。",
+        "component_path": "packages/builtin-plugin-tauri"
+    },
+    {
+        "id": "github:1334710111:root",
+        "repository": "wzxaaaa/dsh-w-plugin-ecosystem",
+        "revision": "6eb321a73301dac0a49a062edf2939114bd003d1",
+        "reason": "固定根是多个独立插件及安装包的合集，根无可供 DSH 加载的包清单。以已核查的归档管理子组件为例，清单、补丁、宿主服务和设置客户端各自成包。",
+        "component_path": "dsh-w-archive-manager"
     },
     {
         "id": "github:1335030435:root",
@@ -76,6 +139,13 @@
         "repository": "nocobase/nocobase",
         "revision": "f2abfd0645abaadb5c9171731db54c3b9e941d57",
         "reason": "根是 NocoBase 业务应用工作区。DSH 接线在 NocoBase 的 ACP 桥，作为外部进程启动；固定树内未发现由 DSH 挂载的组件。"
+    },
+    {
+        "id": "github:849121458:root",
+        "repository": "agentscope-ai/ReMe",
+        "revision": "fe9dea4322983761ac89c8a30f22729750984d1b",
+        "reason": "固定根组件为 ReMe Python 记忆工具。DSH 服务端和 Web 接入固定在 integrations/dsh，应沿已经存在的子组件身份研究。",
+        "component_path": "integrations/dsh"
     },
     {
         "id": "github:995029641:root",

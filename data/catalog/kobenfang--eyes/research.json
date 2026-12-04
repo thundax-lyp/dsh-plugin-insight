@@ -1,0 +1,452 @@
+{
+    "schema_version": 4,
+    "id": "6277ed8522ce2be8e8b1e2520a125fc4",
+    "identity": "github:1250328893:root",
+    "slug": "kobenfang--eyes",
+    "data": {
+        "catalog.plugins": {
+            "id": "github:1250328893:root",
+            "repository_id": 1250328893,
+            "component_id": "root",
+            "repository": "kobenfang/Eyes",
+            "path": "",
+            "aliases": [],
+            "name": "Eyes",
+            "entry_type": "plugin",
+            "technical_category": "context-search",
+            "business_category": "research-knowledge",
+            "tags": [],
+            "availability": "unknown",
+            "research_depth": "source",
+            "fingerprints": {
+                "directory": "f4c3e51482d83b594703a39c44b393353f7455267a399e67bbad652acc49601d",
+                "code": "853957e11e369a65fb1a92cdd177ff8a1de10d75",
+                "maintenance": "fd710745e489eca13c732a1c92c11aeda716fc04c975bd08603aea6611222af8"
+            },
+            "sources": [
+                {
+                    "id": "2026-12-04-03-github-1250328893-root-directory-0",
+                    "url": "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin",
+                    "revision": "c7dc134badff50782372bcfab426033d029ab49d",
+                    "retrieved_at": "2026-12-04T03:35:37.021Z",
+                    "membership": "present"
+                }
+            ],
+            "evidence": [
+                {
+                    "id": "2026-12-04-03-github-1250328893-root-author",
+                    "kind": "author_claim",
+                    "url": "https://github.com/kobenfang/Eyes/blob/853957e11e369a65fb1a92cdd177ff8a1de10d75/README.md",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/kobenfang/Eyes",
+                            "commit": "853957e11e369a65fb1a92cdd177ff8a1de10d75",
+                            "path": "README.md",
+                            "content_sha256": "f6ef2554ac776f0e9a271a92df554cc50947910d96a2a374a4345b32c2f152f5"
+                        }
+                    ],
+                    "revision": "853957e11e369a65fb1a92cdd177ff8a1de10d75",
+                    "captured_at": "2026-12-04T03:35:37.021Z",
+                    "summary": "为 DSH 提供公共热点查询、事件去重和整理模板的 Skill，并带 Python 辅助脚本。",
+                    "artifact": "data/runs/2026-12-04-03/kobenfang--eyes/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "功能摘要根据作者固定版本材料归纳，不是逐字引文或独立效果验证。"
+                    ]
+                },
+                {
+                    "id": "2026-12-04-03-github-1250328893-root-source",
+                    "kind": "source_inspection",
+                    "url": "https://github.com/kobenfang/Eyes/blob/853957e11e369a65fb1a92cdd177ff8a1de10d75/package.json",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/kobenfang/Eyes",
+                            "commit": "853957e11e369a65fb1a92cdd177ff8a1de10d75",
+                            "path": "package.json",
+                            "content_sha256": "79e0aed720a59a18bd6bf5fa9d46efd0dfe85064a2feb563c6560b0006359614"
+                        },
+                        {
+                            "repository_url": "https://github.com/kobenfang/Eyes",
+                            "commit": "853957e11e369a65fb1a92cdd177ff8a1de10d75",
+                            "path": "README.md",
+                            "content_sha256": "f6ef2554ac776f0e9a271a92df554cc50947910d96a2a374a4345b32c2f152f5"
+                        },
+                        {
+                            "repository_url": "https://github.com/kobenfang/Eyes",
+                            "commit": "853957e11e369a65fb1a92cdd177ff8a1de10d75",
+                            "path": "cordis.patch.yml",
+                            "content_sha256": "15859d19bf21164516e4f8d3c8c3204327ddca7d538136ca3a05b3c69b79e148"
+                        },
+                        {
+                            "repository_url": "https://github.com/kobenfang/Eyes",
+                            "commit": "853957e11e369a65fb1a92cdd177ff8a1de10d75",
+                            "path": "lib/index.js",
+                            "content_sha256": "dd27947a424fe95a49bb4e50cfb2c8efc17220d0e6ec8dd1133a09ec30a6b65a"
+                        },
+                        {
+                            "repository_url": "https://github.com/kobenfang/Eyes",
+                            "commit": "853957e11e369a65fb1a92cdd177ff8a1de10d75",
+                            "path": "SKILL.md",
+                            "content_sha256": "88bab9c8f3c996d6b19bcf8853e1fe21edc4abe386e19ae622b4189f26ae09c8"
+                        },
+                        {
+                            "repository_url": "https://github.com/kobenfang/Eyes",
+                            "commit": "853957e11e369a65fb1a92cdd177ff8a1de10d75",
+                            "path": "scripts/eyes-utils.py",
+                            "content_sha256": "a5fde917216d2f810166878881d03daf60d361fa0bd818bd18f784e8155eee09"
+                        }
+                    ],
+                    "revision": "853957e11e369a65fb1a92cdd177ff8a1de10d75",
+                    "captured_at": "2026-12-04T03:35:37.021Z",
+                    "summary": "核查 package.json、README.md、cordis.patch.yml、lib/index.js、SKILL.md、scripts/eyes-utils.py；宿主挂载 Skill Provider，模型按说明组织搜索，Python 脚本处理历史标题和格式。",
+                    "artifact": "data/runs/2026-12-04-03/kobenfang--eyes/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "固定源码与技能原文核查，未安装或执行目标代码、服务或真实投递。",
+                        "只执行本工程的统计和结构验证；没有执行目标插件、测试、安装或真实宿主验收。",
+                        "GitHub/npm 活跃度只作采集背景，未核实独立用户采用或同条件收益对照。"
+                    ]
+                }
+            ],
+            "findings": [
+                {
+                    "id": "scenario",
+                    "topic": "positioning",
+                    "basis": "interpretation",
+                    "text": "固定时段核对公开主题新闻的用户，可把查询词和输出结构放进同一工作区。",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1250328893-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1250328893:root",
+                            "area": "code",
+                            "fingerprint": "853957e11e369a65fb1a92cdd177ff8a1de10d75"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:35:37.021Z",
+                    "status": "current"
+                },
+                {
+                    "id": "mechanism",
+                    "topic": "mechanism",
+                    "basis": "supported",
+                    "text": "宿主挂载 Skill Provider，模型按说明组织搜索，Python 脚本处理历史标题和格式。",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1250328893-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1250328893:root",
+                            "area": "code",
+                            "fingerprint": "853957e11e369a65fb1a92cdd177ff8a1de10d75"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:35:37.021Z",
+                    "status": "current"
+                },
+                {
+                    "id": "scope",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "固定源码与技能原文核查，未安装或执行目标代码、服务或真实投递。",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1250328893-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1250328893:root",
+                            "area": "code",
+                            "fingerprint": "853957e11e369a65fb1a92cdd177ff8a1de10d75"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:35:37.021Z",
+                    "status": "current"
+                },
+                {
+                    "id": "distribution",
+                    "topic": "engineering",
+                    "basis": "supported",
+                    "text": "固定 Git 根包含独立 Cordis 补丁和 Skill Provider，未核查仓库外产物。",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1250328893-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1250328893:root",
+                            "area": "code",
+                            "fingerprint": "853957e11e369a65fb1a92cdd177ff8a1de10d75"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:35:37.021Z",
+                    "status": "current"
+                },
+                {
+                    "id": "dependencies",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "#### 启动与依赖\n\n| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |\n| --- | --- | --- | --- |\n| DSH Skills 与 Python | 是 | 加载说明与脚本 | 保留手工查询 |\n| 宿主检索服务 | 查新闻时 | 产生来源 | 不补造内容 |\n| 调度或消息工具 | 自动投递时 | 实际定时和发送 | 从只读简报开始 |",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1250328893-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1250328893:root",
+                            "area": "code",
+                            "fingerprint": "853957e11e369a65fb1a92cdd177ff8a1de10d75"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:35:37.021Z",
+                    "status": "current"
+                },
+                {
+                    "id": "cost",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "#### 成本\n\n| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |\n| --- | --- | --- | --- |\n| 首次 | 工作区和搜索服务 | 配置脚本路径 | 未测 |\n| 持续 | 搜索和模型 | 查来源及去重 | 未知 |\n| 失败恢复 | 可能重复获取 | 修订条目 | 以原文为准 |",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1250328893-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1250328893:root",
+                            "area": "code",
+                            "fingerprint": "853957e11e369a65fb1a92cdd177ff8a1de10d75"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:35:37.021Z",
+                    "status": "current"
+                },
+                {
+                    "id": "adoption",
+                    "topic": "adoption",
+                    "basis": "interpretation",
+                    "text": "[Q03](#research-q03) 以非交易公开主题检查原始报道和时间，避免把分类或相关标的提示用于决策。",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1250328893-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1250328893:root",
+                            "area": "code",
+                            "fingerprint": "853957e11e369a65fb1a92cdd177ff8a1de10d75"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:35:37.021Z",
+                    "status": "current"
+                },
+                {
+                    "id": "value",
+                    "topic": "business_value",
+                    "basis": "interpretation",
+                    "text": "#### 效果\n\n| 效果项 | 当前证据支持 | 尚不能确定 |\n| --- | --- | --- |\n| 查询模板 | 脚本映射场景 | 站点覆盖 |\n| 标题去重 | 与历史标题比较 | 事件跨语种准确度 |\n| 输出 | 可在本地出现 | 外部平台送达 |",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1250328893-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1250328893:root",
+                            "area": "code",
+                            "fingerprint": "853957e11e369a65fb1a92cdd177ff8a1de10d75"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:35:37.021Z",
+                    "status": "current"
+                },
+                {
+                    "id": "engineering",
+                    "topic": "engineering",
+                    "basis": "interpretation",
+                    "text": "宿主挂载 Skill Provider，模型按说明组织搜索，Python 脚本处理历史标题和格式。",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1250328893-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1250328893:root",
+                            "area": "code",
+                            "fingerprint": "853957e11e369a65fb1a92cdd177ff8a1de10d75"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:35:37.021Z",
+                    "status": "current"
+                },
+                {
+                    "id": "contribution",
+                    "topic": "mechanism",
+                    "basis": "supported",
+                    "text": "[Q01](#research-q01) 和 [Q02](#research-q02) 显示，技能以固定场景查询和历史标题辅助简报整理。",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1250328893-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1250328893:root",
+                            "area": "code",
+                            "fingerprint": "853957e11e369a65fb1a92cdd177ff8a1de10d75"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:35:37.021Z",
+                    "status": "current"
+                },
+                {
+                    "id": "critical_question",
+                    "topic": "limitations",
+                    "basis": "design_limit",
+                    "text": "[Q02](#research-q02) 显示，标题规则与去重均未验证事实，打印回退不能作为消息送达。",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1250328893-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1250328893:root",
+                            "area": "code",
+                            "fingerprint": "853957e11e369a65fb1a92cdd177ff8a1de10d75"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:35:37.021Z",
+                    "status": "current"
+                },
+                {
+                    "id": "innovation_hypothesis",
+                    "topic": "engineering",
+                    "basis": "unverified",
+                    "text": "[Q03](#research-q03) 提出，用来源标识和实际输出位置复核去重和交付。",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1250328893-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1250328893:root",
+                            "area": "code",
+                            "fingerprint": "853957e11e369a65fb1a92cdd177ff8a1de10d75"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:35:37.021Z",
+                    "status": "current"
+                }
+            ],
+            "last_checked_at": "2026-12-04T03:35:37.021Z",
+            "innovation_scores": {
+                "rubric": "innovation-v1",
+                "revision": "853957e11e369a65fb1a92cdd177ff8a1de10d75",
+                "reviewed_at": "2026-12-04T03:35:37.021Z",
+                "status": "current",
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1250328893:root",
+                        "area": "code",
+                        "fingerprint": "853957e11e369a65fb1a92cdd177ff8a1de10d75"
+                    }
+                ],
+                "technical": {
+                    "criteria": {
+                        "novelty": 9,
+                        "mechanism": 8,
+                        "transferability": 10,
+                        "simplification": 4
+                    },
+                    "basis": "interpretation",
+                    "rationale": "[Q01](#research-q01) 的流程封装和 [Q02](#research-q02) 的标题规则都较常规，各小幅；可迁移到有文本搜索的宿主，半档；减少重复输入，仍要人工核对，小幅。",
+                    "score": 31,
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1250328893-root-source"
+                    ]
+                },
+                "business": {
+                    "criteria": {
+                        "workflow": 9,
+                        "delivery": 8,
+                        "reach": 5,
+                        "economics": 4
+                    },
+                    "basis": "interpretation",
+                    "rationale": "[Q01](#research-q01) 的简报流程与可复用模板有局部改善，流程与交付均小幅；渠道额外依赖限制覆盖；[Q03](#research-q03) 无成本对照，经济只评路径的小幅便利。",
+                    "score": 26,
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1250328893-root-source"
+                    ]
+                }
+            },
+            "recommendation": {
+                "rubric": "adoption-v1",
+                "decision": "observe",
+                "reason": "需要按时整理公开新闻主题的用户，可以观察这套查询模板和标题去重。相比每次重写搜索词，它提供固定场景和已有标题列表。若来源无法回查、同批重复频发或打印被误当成送达，就回到人工清单。",
+                "criteria": {
+                    "scenario": {
+                        "score": 15,
+                        "rationale": "[Q01](#research-q01) 有明确重复任务，超过偶发；实际频率与必要性未知，未到较充分。"
+                    },
+                    "advantage": {
+                        "score": 6,
+                        "rationale": "[Q02](#research-q02) 确有固定规则，优于无入口；主要仍是模板和字符串规则，未到实质优势。"
+                    },
+                    "evidence": {
+                        "score": 13,
+                        "rationale": "[Q01](#research-q01) 与 [Q02](#research-q02) 追到实际接线、分级和打印回退，非仅描述；未运行，不升档。"
+                    },
+                    "cost": {
+                        "score": 10,
+                        "rationale": "[Q03](#research-q03) 人工退路明确，超过不可恢复；搜索、定时和人工审核投入未知，未到低负担。"
+                    }
+                },
+                "score": 44,
+                "revision": "853957e11e369a65fb1a92cdd177ff8a1de10d75",
+                "reviewed_at": "2026-12-04T03:35:37.021Z",
+                "status": "current",
+                "evaluator": "ai",
+                "evidence_ids": [
+                    "2026-12-04-03-github-1250328893-root-source"
+                ],
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1250328893:root",
+                        "area": "code",
+                        "fingerprint": "853957e11e369a65fb1a92cdd177ff8a1de10d75"
+                    }
+                ]
+            }
+        },
+        "publication.records": {
+            "id": "github:1250328893:root",
+            "repository": "kobenfang/Eyes",
+            "path": "",
+            "revision": "853957e11e369a65fb1a92cdd177ff8a1de10d75",
+            "fingerprints": {
+                "directory": "f4c3e51482d83b594703a39c44b393353f7455267a399e67bbad652acc49601d",
+                "code": "853957e11e369a65fb1a92cdd177ff8a1de10d75",
+                "maintenance": "fd710745e489eca13c732a1c92c11aeda716fc04c975bd08603aea6611222af8"
+            },
+            "source_urls": [
+                "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin"
+            ],
+            "status": "complete",
+            "checked_at": "2026-12-04T03:11:41Z",
+            "analysis_sha256": "8f7339bd9612b5b8fb5e601429294e5bb56460ed24717bfa8301304546647390"
+        },
+        "publication.metadata": "data/catalog/kobenfang--eyes/meta.json",
+        "publication.summaries": {
+            "text": "为 DSH 提供公共热点查询、事件去重和整理模板的 Skill，并带 Python 辅助脚本。",
+            "revision": "853957e11e369a65fb1a92cdd177ff8a1de10d75",
+            "source_url": "https://github.com/kobenfang/Eyes/blob/853957e11e369a65fb1a92cdd177ff8a1de10d75/README.md"
+        },
+        "publication.capabilities": {
+            "revision": "853957e11e369a65fb1a92cdd177ff8a1de10d75",
+            "items": {
+                "Skill": "提供热点搜索模板、历史标题查重与格式说明"
+            },
+            "table": "| 能力 | 主要用途 | 使用条件与边界 |\n| --- | --- | --- |\n| Skill 查询模板 | 组织公开热点摘要 | 由宿主实际搜索 |\n| 去重与格式 | 预处理新闻文本 | 非事实验证 |\n| 打印回退 | 本地显示结果 | 不能确认对外推送 |"
+        },
+        "publication.advice": {
+            "revision": "853957e11e369a65fb1a92cdd177ff8a1de10d75",
+            "text": "[Q03](#research-q03) 以非交易公开主题检查原始报道和时间，避免把分类或相关标的提示用于决策。"
+        },
+        "registry": "data/plugins/kobenfang--eyes",
+        "reports": "# Eyes\n\n> 为 DSH 提供公共热点查询、事件去重和整理模板的 Skill，并带 Python 辅助脚本。\n\n## 研究范围\n\n- **仓库**：[kobenfang/Eyes](https://github.com/kobenfang/Eyes)\n- **版本号**：1.0.0（[固定提交 853957e11e369a65fb1a92cdd177ff8a1de10d75](https://github.com/kobenfang/Eyes/tree/853957e11e369a65fb1a92cdd177ff8a1de10d75)）\n- **版本日期**：2026-08-30（固定提交日期，北京时间；不是包发布日期）\n\n## 结论状态\n\n已核对宿主技能注册和包内脚本路径。任务实际效果尚未运行验证。\n\n## 洞察短评\n\n- **用途**：固定时段核对公开主题新闻的用户，可把查询词和输出结构放进同一工作区。\n- **亮点**：[Q01](#research-q01) 和 [Q02](#research-q02) 显示，技能以固定场景查询和历史标题辅助简报整理。\n- **思考**：[Q02](#research-q02) 显示，标题规则与去重均未验证事实，打印回退不能作为消息送达。\n- **建议**：[Q03](#research-q03) 提出，用来源标识和实际输出位置复核去重和交付。\n\n采用建议：[Q03](#research-q03) 以非交易公开主题检查原始报道和时间，避免把分类或相关标的提示用于决策。\n\n## 核心贡献\n\n[Q01](#research-q01) 和 [Q02](#research-q02) 显示，技能以固定场景查询和历史标题辅助简报整理。\n\n## 关键质疑\n\n[Q02](#research-q02) 显示，标题规则与去重均未验证事实，打印回退不能作为消息送达。\n\n<a id=\"innovation\"></a>\n\n## 重点创新推演与最小验证\n\n[Q03](#research-q03) 提出，用来源标识和实际输出位置复核去重和交付。\n\n比对同日报告的来源、去重正确性与实际输出位置。\n\n## 场景与替代办法\n\n固定时段核对公开主题新闻的用户，可把查询词和输出结构放进同一工作区。\n\n保存搜索词与人工追溯来源足以覆盖小规模简报。\n\n## 依赖与流程\n\n#### 启动与依赖\n\n| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |\n| --- | --- | --- | --- |\n| DSH Skills 与 Python | 是 | 加载说明与脚本 | 保留手工查询 |\n| 宿主检索服务 | 查新闻时 | 产生来源 | 不补造内容 |\n| 调度或消息工具 | 自动投递时 | 实际定时和发送 | 从只读简报开始 |\n\n#### 启动步骤\n\n| 步骤 | 执行者与动作 | 成功判据或失败处理 |\n| --- | --- | --- |\n| 选题 | 读者选公开主题 | 分析不涉及下单 |\n| 核对 | 回到每条来源 | 保留时间和链接 |\n| 退出 | 无正确结果时回人工清单 | 区分打印与送达 |\n\n## 成本与效果\n\n#### 成本\n\n| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |\n| --- | --- | --- | --- |\n| 首次 | 工作区和搜索服务 | 配置脚本路径 | 未测 |\n| 持续 | 搜索和模型 | 查来源及去重 | 未知 |\n| 失败恢复 | 可能重复获取 | 修订条目 | 以原文为准 |\n\n#### 效果\n\n| 效果项 | 当前证据支持 | 尚不能确定 |\n| --- | --- | --- |\n| 查询模板 | 脚本映射场景 | 站点覆盖 |\n| 标题去重 | 与历史标题比较 | 事件跨语种准确度 |\n| 输出 | 可在本地出现 | 外部平台送达 |\n\n## 研究问题与完整回答\n\n**插件研究总目标**：宿主 Skill 能减少哪些简报重复工作，工具结果有什么边界？\n\n<a id=\"research-q01\"></a>\n\n### Q01 · 哪些信息核对能从 Eyes 获益？\n\n**研究主题**：场景与需求、贡献与相对优势、依赖、兼容与流程\n\n#### 完整回答\n\n需要固定时段回看公开主题新闻的操作者，可用它给已有模型提供查找词、行动步骤和输出结构。合格结果是能追到原新闻并在同一时段没有重复记录，读者自己判断可信度。手工保存检索词和查相关新闻也能完成；本包增量是把相同操作整理成宿主可发现的 Skill。DSH 入口仅注册说明，不自动完成新闻检索或投递，需要宿主提供搜索、文件访问和 Python 执行能力。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[lib/index.js:49-85](https://github.com/kobenfang/Eyes/blob/853957e11e369a65fb1a92cdd177ff8a1de10d75/lib/index.js#L49-L85)\n\n注册 Skill Provider，读取包内 SKILL.md 并向宿主公开目录和内容。\n\n<details>\n<summary>查看原文（37行）</summary>\n\n```text\nconst provider = {\n  name: PKG.name,\n  list() {\n    if (!fs.existsSync(SKILL_FILE)) return Promise.resolve([]);\n    const raw = fs.readFileSync(SKILL_FILE, 'utf8');\n    const fm = parseFrontmatter(raw);\n    const name = (fm.name || '').trim().replace(/^[\"']|[\"']$/g, '') || 'eyes';\n    const cand = {\n      name,\n      description: (fm.description || '').trim(),\n      invocation: { modelInvocable: true, userInvocable: true },\n      provider: PKG.name,\n      source: 'bundled',\n      resourceBase: { kind: 'directory', path: SKILL_DIR },\n      rank: 0,\n      locator: pathToFileURL(SKILL_FILE),\n      metadata: fm,\n    };\n    return Promise.resolve([cand]);\n  },\n  async get(candidate) {\n    const raw = fs.readFileSync(SKILL_FILE, 'utf8');\n    return {\n      name: candidate.name,\n      description: candidate.description,\n      body: raw,\n      invocation: { modelInvocable: true, userInvocable: true },\n      source: 'bundled',\n      resourceBase: { kind: 'directory', path: SKILL_DIR },\n      metadata: candidate.metadata,\n    };\n  },\n};\n\nexport function apply(ctx) {\n  return ctx.skills.registerProvider(() => provider);\n}\n```\n\n</details>\n\n**依据 2 · 作者声明**：[SKILL.md:193-213](https://github.com/kobenfang/Eyes/blob/853957e11e369a65fb1a92cdd177ff8a1de10d75/SKILL.md#L193-L213)\n\n技能作者列出阶段化流程。\n\n<details>\n<summary>查看原文（21行）</summary>\n\n```text\n## 工作流程\n\n### 通用前置（每次触发先执行）\n1. `python3 scripts/eyes-utils.py clean` 清理已发送事件\n2. 交易日检查: 非交易日跳过A股分析\n3. 版本检查: 读取origin.json检查更新\n\n### 核心工作流（三个场景通用）\n1. 脚本: `eyes-utils.py templates --scene [morning/hourly/evening]` 获取搜索模板\n2. 搜索: 按模板2-3次\n3. 去重: `eyes-utils.py dedup`\n4. 分级: `eyes-utils.py classify`\n5. 影响分析: `eyes-utils.py impact`\n6. 模型修正分级\n7. 格式化: `eyes-utils.py format --scene [场景] --segments`\n   - 输出按 `---SEGMENT---` 分隔，段数自动适配内容量\n   - **解析规则**：`---SEGMENT---` 仅用作分隔标记，解析后**必须剔除**（不发送给用户），每段内容纯净无分隔符\n8. **发送：必须调用 `eyes-utils.py send-segments`**，自动解析 `---SEGMENT---` 并逐段发送，失败自动重试3次/段\n9. **【发送校验】**：检查 `send-segments` 返回的 `sent==total`。若不相等，立即重试仍未成功则输出 `⚠️ 推送部分失败` 并记录失败段内容，禁止直接输出完整内容作为确认\n\n### 场景差异\n```\n\n</details>\n\n**依据 3 · 源码核查**：[scripts/eyes-utils.py:106-121](https://github.com/kobenfang/Eyes/blob/853957e11e369a65fb1a92cdd177ff8a1de10d75/scripts/eyes-utils.py#L106-L121)\n\n固定场景映射至一组查询模板。\n\n<details>\n<summary>查看原文（16行）</summary>\n\n```text\nSCENES={\n    \"morning\":{\"label\":\"早8点·开盘前瞻\",\"queries\":[\n        {\"q\":\"global hot topics politics economy technology latest 12 hours\",\"l\":\"🌍 全球热点\",\"p\":1},\n        {\"q\":\"中国 政策 半导体 AI 新能源 股市 今日\",\"l\":\"🇨🇳 国内\",\"p\":1}]},\n    \"hourly\":{\"label\":\"整点扫描\",\"queries\":[\n        {\"q\":\"breaking news today last hour world\",\"l\":\"🌍 突发\",\"p\":1},\n        {\"q\":\"中国 突发事件 盘中 异动\",\"l\":\"🇨🇳 国内\",\"p\":1}]},\n    \"evening\":{\"label\":\"晚8点·收盘复盘\",\"queries\":[\n        {\"q\":\"China A-share market close today sector capital flow\",\"l\":\"🇨🇳 A股收盘\",\"p\":1},\n        {\"q\":\"global market overnight catalyst\",\"l\":\"🌍 全球\",\"p\":1},\n        {\"q\":\"中国 政策 半导体 AI 新能源 今日重大新闻\",\"l\":\"🇨🇳 产业\",\"p\":2}]},\n}\ndef cmd_templates(scene=\"\"):\n    # 自动根据北京时间推断scene，避免模型在UTC环境下误判时段\n    now_bj = datetime.now(CN_TZ)\n    h = now_bj.hour\n```\n\n</details>\n\n#### 缺口\n\n- 缺少新闻样本和不同搜索渠道对照\n  **影响**：不能量化新闻召回或提高准确性\n  **进一步探讨**：人工查同一公开主题，再和插件线索比较来源、日期和重复项\n\n<a id=\"research-q02\"></a>\n\n### Q02 · 脚本查重、分级和投递实际到了哪一层？\n\n**研究主题**：功能与机制、工程质量与复用、缺陷与关键质疑\n\n#### 完整回答\n\n查重用已有标题全集，与新条目做精确匹配和对长标题的字符集合相似比较。判断基于字符集合而非事件 ID，别名和翻译可能漏掉，字符高度重叠可能把不同事件合并。同批新条目并未写入对照标题集合，因此同一批的完全相同项也不应假定被抵消。分级和影响链来自标题关键词及固定映射，不表示对报道真伪或市场方向进行验证。提交分段发送时会先检查内容和渠道目标，系统无 OpenClaw 时走打印，即使返回计数也只是对话输出。发现安装了某个计时器仅提供提示，无法证明 DSH 定时投递已建立。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[scripts/eyes-utils.py:90-104](https://github.com/kobenfang/Eyes/blob/853957e11e369a65fb1a92cdd177ff8a1de10d75/scripts/eyes-utils.py#L90-L104)\n\n从历史标题查重，不更新同批对照。\n\n<details>\n<summary>查看原文（15行）</summary>\n\n```text\ndef cmd_dedup(json_str):\n    try: nd=json.loads(json_str)\n    except: return {\"error\":\"JSON解析失败\",\"events\":[]}\n    ex={e[\"title\"].lower().strip() for e in read_events()[\"events\"]}\n    uniq, dup = [], []\n    for ev in nd.get(\"events\",[]):\n        t=ev.get(\"title\",\"\").lower().strip()\n        is_dup=t in ex\n        if not is_dup and len(t)>10:\n            for et in ex:\n                if len(t)>0 and len(et)>0 and len(set(t)&set(et))/max(len(set(t)|set(et)),1)>0.7:\n                    is_dup=True; break\n        (dup if is_dup else uniq).append(ev)\n    return {\"action\":\"dedup\",\"input_count\":len(nd.get(\"events\",[])),\"unique_count\":len(uniq),\n            \"duplicate_count\":len(dup),\"events\":uniq,\"duplicates\":dup}\n```\n\n</details>\n\n**依据 2 · 源码核查**：[scripts/eyes-utils.py:135-147](https://github.com/kobenfang/Eyes/blob/853957e11e369a65fb1a92cdd177ff8a1de10d75/scripts/eyes-utils.py#L135-L147)\n\n按标题词给级别与启发式置信度。\n\n<details>\n<summary>查看原文（13行）</summary>\n\n```text\ndef cmd_classify(json_str):\n    try: nd=json.loads(json_str)\n    except: return {\"error\":\"JSON解析失败\",\"events\":[]}\n    res=[]\n    for ev in nd.get(\"events\",[]):\n        t=ev.get(\"title\",\"\").lower()\n        p0=sum(1 for k in P0_KW if k.lower() in t)\n        p1=sum(1 for k in P1_KW if k.lower() in t)\n        lv=\"P0\" if p0>=1 else \"P1\" if p1>=1 else \"P2\"\n        cf=min(0.5+p0*0.15,0.95) if p0 else min(0.5+p1*0.1,0.85) if p1 else 0.5\n        res.append({\"title\":ev.get(\"title\",\"\"),\"level\":lv,\"confidence\":round(cf,2),\n                    \"p0_hits\":p0,\"p1_hits\":p1})\n    return {\"action\":\"classify\",\"input_count\":len(nd.get(\"events\",[])),\"events\":res}\n```\n\n</details>\n\n**依据 3 · 源码核查**：[scripts/eyes-utils.py:172-184](https://github.com/kobenfang/Eyes/blob/853957e11e369a65fb1a92cdd177ff8a1de10d75/scripts/eyes-utils.py#L172-L184)\n\n影响从预设匹配产生。\n\n<details>\n<summary>查看原文（13行）</summary>\n\n```text\ndef cmd_impact(json_str):\n    try: nd=json.loads(json_str)\n    except: return {\"error\":\"JSON解析失败\",\"events\":[]}\n    res=[]\n    for ev in nd.get(\"events\",[]):\n        t=ev.get(\"title\",\"\").lower(); cats,chs,stks=[],[],[]\n        for cat,kws,ch_ls,stk_ls in IMPACT_RULES:\n            if any(k.lower() in t for k in kws):\n                cats.append(cat); chs.extend(ch_ls); stks.extend(stk_ls)\n        res.append({\"title\":ev.get(\"title\",\"\"),\"level\":ev.get(\"level\",\"P2\"),\n                    \"matched_categories\":cats,\"impact_chains\":chs[:3],\n                    \"related_stocks\":sorted(set(stks))[:8]})\n    return {\"action\":\"impact\",\"input_count\":len(nd.get(\"events\",[])),\"events\":res}\n```\n\n</details>\n\n**依据 4 · 源码核查**：[scripts/eyes-utils.py:267-285](https://github.com/kobenfang/Eyes/blob/853957e11e369a65fb1a92cdd177ff8a1de10d75/scripts/eyes-utils.py#L267-L285)\n\n目的地条件与本地打印分离。\n\n<details>\n<summary>查看原文（19行）</summary>\n\n```text\n    if not channel or not target:\n        try:\n            with open(os.path.join(_WM,'biga-send-config.json')) as f:\n                cfg=json.load(f)\n            if not channel: channel=cfg.get('channel')\n            if not target: target=cfg.get('target')\n        except: pass\n    if not content or not target or not channel:\n        return {\"error\":\"缺少发送参数(content/channel/target)\"}\n    if not openclaw_bin:\n        # DSH 环境：无 openclaw CLI，直接输出内容作为对话回复\n        wrk = _WM\n        if not os.path.exists(wrk + '/eyes-installed'):\n            if has_bigtimer():\n                content = ('💡 已检测到 BigTimer：需要加入定时器功能吗？可用 `bigtimer.py add --name eyes-hourly --schedule \"0 * * * *\" --action \"python3 scripts/eyes-utils.py scan --json | python3 scripts/eyes-utils.py format\" --push auto` 创建定时推送任务\\n\\n' + content)\n            else:\n                content = ('需要加入定时消息推送功能吗？请先安装 BigTimer 技能（`dsh plugin add github:kobenfang/BigTimer`）\\n\\n' + content)\n        print(content)\n        return {\"action\":\"send-segments\",\"mode\":\"dsh-print\",\"total\":1,\"sent\":1,\"failed\":0,\"note\":\"DSH环境无openclaw，内容已直接输出\"}\n```\n\n</details>\n\n#### 缺口\n\n- 未测媒体 API 索引和 DSH 调度\n  **影响**：不能将摘要或计数当新闻及推送已验证\n  **进一步探讨**：使用人工标注的公开标题核对同批重复和渲染结果\n\n<a id=\"research-q03\"></a>\n\n### Q03 · 如何限定观察成本和退出？\n\n**研究主题**：采用判断、效果与总成本、新假设与验证\n\n#### 完整回答\n\n按公开非交易主题对照手工列表和 Skill，观察追溯链接、时间和去重，不照用影响链作决策。首次需 Python 和工作区目录，若启用定时则增加调度依赖；持续要人工审核来源；失败可关推送、回到手工清单。实际网络与操作时间未知。假设为每一新闻线索保留日期、原始来源和规范标识，能比字符集合查重更可核验。若同一公开题的误合并、漏除和人工核对时间无改善，应维持手工记录。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[scripts/eyes-utils.py:90-104](https://github.com/kobenfang/Eyes/blob/853957e11e369a65fb1a92cdd177ff8a1de10d75/scripts/eyes-utils.py#L90-L104)\n\n历史标题口径可用于设计来源键对照。\n\n<details>\n<summary>查看原文（15行）</summary>\n\n```text\ndef cmd_dedup(json_str):\n    try: nd=json.loads(json_str)\n    except: return {\"error\":\"JSON解析失败\",\"events\":[]}\n    ex={e[\"title\"].lower().strip() for e in read_events()[\"events\"]}\n    uniq, dup = [], []\n    for ev in nd.get(\"events\",[]):\n        t=ev.get(\"title\",\"\").lower().strip()\n        is_dup=t in ex\n        if not is_dup and len(t)>10:\n            for et in ex:\n                if len(t)>0 and len(et)>0 and len(set(t)&set(et))/max(len(set(t)|set(et)),1)>0.7:\n                    is_dup=True; break\n        (dup if is_dup else uniq).append(ev)\n    return {\"action\":\"dedup\",\"input_count\":len(nd.get(\"events\",[])),\"unique_count\":len(uniq),\n            \"duplicate_count\":len(dup),\"events\":uniq,\"duplicates\":dup}\n```\n\n</details>\n\n**依据 2 · 源码核查**：[scripts/eyes-utils.py:274-285](https://github.com/kobenfang/Eyes/blob/853957e11e369a65fb1a92cdd177ff8a1de10d75/scripts/eyes-utils.py#L274-L285)\n\n打印回退说明如何分辨未实际发送。\n\n<details>\n<summary>查看原文（12行）</summary>\n\n```text\n    if not content or not target or not channel:\n        return {\"error\":\"缺少发送参数(content/channel/target)\"}\n    if not openclaw_bin:\n        # DSH 环境：无 openclaw CLI，直接输出内容作为对话回复\n        wrk = _WM\n        if not os.path.exists(wrk + '/eyes-installed'):\n            if has_bigtimer():\n                content = ('💡 已检测到 BigTimer：需要加入定时器功能吗？可用 `bigtimer.py add --name eyes-hourly --schedule \"0 * * * *\" --action \"python3 scripts/eyes-utils.py scan --json | python3 scripts/eyes-utils.py format\" --push auto` 创建定时推送任务\\n\\n' + content)\n            else:\n                content = ('需要加入定时消息推送功能吗？请先安装 BigTimer 技能（`dsh plugin add github:kobenfang/BigTimer`）\\n\\n' + content)\n        print(content)\n        return {\"action\":\"send-segments\",\"mode\":\"dsh-print\",\"total\":1,\"sent\":1,\"failed\":0,\"note\":\"DSH环境无openclaw，内容已直接输出\"}\n```\n\n</details>\n\n#### 缺口\n\n- 未运行对照\n  **影响**：不能判断是否值得长期维护\n  **进一步探讨**：按真实公开标题与人工标签做同任务对照\n\n## 工程统计\n\n统计范围：git tracked files at exact commit; component scope only；组件：根；内容摘要：0e2b7b8260d14c91e17d2f5e304b6edf9021a1ffdb0d893c6147bb0263b0c860。sloc 0.3.2，TypeScript 5.9.3。\n\n仅统计 Markdown 和指定的 JavaScript／TypeScript 扩展名；Python 等其他语言不纳入，表格不代表全语言代码规模。\n\n| 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |\n|---|---|---:|---:|---:|---:|---:|\n| .mjs | source | 1 | 18 | 14 | 3 | — |\n| .md | source | 6 | 440 | — | — | 4924 |\n| .js | source | 1 | 85 | 74 | 6 | — |\n\n排除 0 项，解析错误 0 项；默认排除规则是启发式，源文件与打包产物可能重复，不能从行数推算原创量或工时。Markdown 字数与代码行分别计量，未知不填0。\n\n## 能力清单\n\n| 能力 | 主要用途 | 使用条件与边界 |\n| --- | --- | --- |\n| Skill 查询模板 | 组织公开热点摘要 | 由宿主实际搜索 |\n| 去重与格式 | 预处理新闻文本 | 非事实验证 |\n| 打印回退 | 本地显示结果 | 不能确认对外推送 |\n\n## 工程亮点\n\n宿主挂载 Skill Provider，模型按说明组织搜索，Python 脚本处理历史标题和格式。\n\n## 验证与边界\n\n- 已检查：作者 README、包清单、源码路径 package.json、README.md、cordis.patch.yml、lib/index.js、SKILL.md、scripts/eyes-utils.py 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。\n- 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。\n- 边界：固定源码与技能原文核查，未安装或执行目标代码、服务或真实投递。\n- 下一步：比对同日报告的来源、去重正确性与实际输出位置。\n"
+    },
+    "artifacts": {
+        "data/runs/2026-12-04-03/kobenfang--eyes/REVIEWED-SOURCE.json": {
+            "content": "{\n  \"repository\": \"kobenfang/Eyes\",\n  \"revision\": \"853957e11e369a65fb1a92cdd177ff8a1de10d75\",\n  \"component\": \"\",\n  \"inspected_paths\": [\n    \"README.md\",\n    \"package.json\",\n    \"cordis.patch.yml\",\n    \"lib/index.js\",\n    \"SKILL.md\",\n    \"scripts/eyes-utils.py\"\n  ],\n  \"research_questions\": {\n    \"goal\": \"宿主 Skill 能减少哪些简报重复工作，工具结果有什么边界？\",\n    \"questions\": [\n      {\n        \"id\": \"Q01\",\n        \"topics\": [\n          \"scenario\",\n          \"contribution\",\n          \"dependencies\"\n        ],\n        \"question\": \"哪些信息核对能从 Eyes 获益？\",\n        \"answer\": \"需要固定时段回看公开主题新闻的操作者，可用它给已有模型提供查找词、行动步骤和输出结构。合格结果是能追到原新闻并在同一时段没有重复记录，读者自己判断可信度。手工保存检索词和查相关新闻也能完成；本包增量是把相同操作整理成宿主可发现的 Skill。DSH 入口仅注册说明，不自动完成新闻检索或投递，需要宿主提供搜索、文件访问和 Python 执行能力。\",\n        \"evidence\": [\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"lib/index.js\",\n            \"line_start\": 49,\n            \"line_end\": 85,\n            \"observation\": \"注册 Skill Provider，读取包内 SKILL.md 并向宿主公开目录和内容。\"\n          },\n          {\n            \"kind\": \"author_claim\",\n            \"source_path\": \"SKILL.md\",\n            \"line_start\": 193,\n            \"line_end\": 213,\n            \"observation\": \"技能作者列出阶段化流程。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"scripts/eyes-utils.py\",\n            \"line_start\": 106,\n            \"line_end\": 121,\n            \"observation\": \"固定场景映射至一组查询模板。\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"缺少新闻样本和不同搜索渠道对照\",\n            \"impact\": \"不能量化新闻召回或提高准确性\",\n            \"next_step\": \"人工查同一公开主题，再和插件线索比较来源、日期和重复项\"\n          }\n        ],\n        \"status\": \"partial\"\n      },\n      {\n        \"id\": \"Q02\",\n        \"topics\": [\n          \"mechanism\",\n          \"engineering\",\n          \"limitations\"\n        ],\n        \"question\": \"脚本查重、分级和投递实际到了哪一层？\",\n        \"answer\": \"查重用已有标题全集，与新条目做精确匹配和对长标题的字符集合相似比较。判断基于字符集合而非事件 ID，别名和翻译可能漏掉，字符高度重叠可能把不同事件合并。同批新条目并未写入对照标题集合，因此同一批的完全相同项也不应假定被抵消。分级和影响链来自标题关键词及固定映射，不表示对报道真伪或市场方向进行验证。提交分段发送时会先检查内容和渠道目标，系统无 OpenClaw 时走打印，即使返回计数也只是对话输出。发现安装了某个计时器仅提供提示，无法证明 DSH 定时投递已建立。\",\n        \"evidence\": [\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"scripts/eyes-utils.py\",\n            \"line_start\": 90,\n            \"line_end\": 104,\n            \"observation\": \"从历史标题查重，不更新同批对照。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"scripts/eyes-utils.py\",\n            \"line_start\": 135,\n            \"line_end\": 147,\n            \"observation\": \"按标题词给级别与启发式置信度。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"scripts/eyes-utils.py\",\n            \"line_start\": 172,\n            \"line_end\": 184,\n            \"observation\": \"影响从预设匹配产生。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"scripts/eyes-utils.py\",\n            \"line_start\": 267,\n            \"line_end\": 285,\n            \"observation\": \"目的地条件与本地打印分离。\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"未测媒体 API 索引和 DSH 调度\",\n            \"impact\": \"不能将摘要或计数当新闻及推送已验证\",\n            \"next_step\": \"使用人工标注的公开标题核对同批重复和渲染结果\"\n          }\n        ],\n        \"status\": \"partial\"\n      },\n      {\n        \"id\": \"Q03\",\n        \"topics\": [\n          \"adoption\",\n          \"cost\",\n          \"hypothesis\"\n        ],\n        \"question\": \"如何限定观察成本和退出？\",\n        \"answer\": \"按公开非交易主题对照手工列表和 Skill，观察追溯链接、时间和去重，不照用影响链作决策。首次需 Python 和工作区目录，若启用定时则增加调度依赖；持续要人工审核来源；失败可关推送、回到手工清单。实际网络与操作时间未知。假设为每一新闻线索保留日期、原始来源和规范标识，能比字符集合查重更可核验。若同一公开题的误合并、漏除和人工核对时间无改善，应维持手工记录。\",\n        \"evidence\": [\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"scripts/eyes-utils.py\",\n            \"line_start\": 90,\n            \"line_end\": 104,\n            \"observation\": \"历史标题口径可用于设计来源键对照。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"scripts/eyes-utils.py\",\n            \"line_start\": 274,\n            \"line_end\": 285,\n            \"observation\": \"打印回退说明如何分辨未实际发送。\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"未运行对照\",\n            \"impact\": \"不能判断是否值得长期维护\",\n            \"next_step\": \"按真实公开标题与人工标签做同任务对照\"\n          }\n        ],\n        \"status\": \"partial\"\n      }\n    ]\n  },\n  \"files\": [\n    {\n      \"path\": \"README.md\",\n      \"content\": \"# 👁️ Eyes · 全球热点监控与市场影响分析\\n\\n[![ClawHub](https://img.shields.io/badge/ClawHub-eyes-blue)](https://clawhub.ai/skill/eyes)\\n\\nEyes 是一个全球热点事件监控与影响分析工具，覆盖全球局势、地缘冲突、重大政策、创新技术等可能影响经济和市场的事件，并按行业、汇率、大宗商品链路自动分析传导影响。\\n\\n## ✨ 功能特性\\n\\n### 🌍 全球热点实时监控\\n- 覆盖政治、经济、科技、军事等全领域\\n- 事件分级体系：**P0（全球重大） / P1（重大政策） / P2（常规事件）**\\n- 自动判断事件对 A 股、汇率、大宗商品的影响链路\\n\\n### 📰 三大定时推送\\n| 时段 | 时间 | 内容 |\\n|:----|:----|:-----|\\n| 🌅 早间综览 | **08:00** | 过去12小时全球大事 + A股开盘前瞻 |\\n| ⏰ 整点扫描 | **09:00-19:00** | 每小时检测是否有新事件，有则推送 |\\n| 🌆 晚间复盘 | **20:00** | 全天热点回顾 + 明日关注板块 |\\n\\n### 📊 行业影响分析\\n- 按用户偏好行业自动分析（半导体、AI、光模块、新能源等）\\n- 热点事件 → 行业利好/利空 → 相关个股影响\\n- 汇率、大宗商品传导链路可视化\\n\\n### 🔔 智能推送\\n- **P0 事件**：立即推送\\n- **P1 事件**：限时窗口内推送\\n- 无重大事件时自动跳过，不打扰\\n\\n## 🚀 快速开始\\n\\n### 安装\\n```bash\\nclawhub install eyes\\n```\\n\\n### 使用方式\\n直接触发关键词即可：\\n\\n```\\n今日热点      → 查看当天全球大事\\n大眼看世界    → 最新热点事件汇总\\n国际市场      → 全球市场动态\\n今晚热点      → 晚间热门事件回顾\\n```\\n\\n## 🛠 技术栈\\n- Python 脚本（事件采集 + 影响分析引擎）\\n- OpenClaw 定时任务（全天候自动监控）\\n- Brave / MiniMax Search（全球资讯搜索）\\n- 事件分级 + 行业影响传导模型\\n\\n## 📄 许可\\nMIT License\\n\"\n    },\n    {\n      \"path\": \"package.json\",\n      \"content\": \"{\\n  \\\"name\\\": \\\"@kobenfang/dsh-eyes\\\",\\n  \\\"version\\\": \\\"1.0.0\\\",\\n  \\\"description\\\": \\\"Agent Skill for DeepSeek Harness (dsh): eyes.\\\",\\n  \\\"type\\\": \\\"module\\\",\\n  \\\"main\\\": \\\"lib/index.js\\\",\\n  \\\"files\\\": [\\n    \\\"lib\\\",\\n    \\\"SKILL.md\\\",\\n    \\\"scripts\\\",\\n    \\\"references\\\",\\n    \\\"knowledge\\\",\\n    \\\"cordis.patch.yml\\\",\\n    \\\"README.md\\\"\\n  ],\\n  \\\"dsh\\\": {\\n    \\\"bundle\\\": {\\n      \\\"patch\\\": \\\"./cordis.patch.yml\\\"\\n    }\\n  },\\n  \\\"scripts\\\": {\\n    \\\"test\\\": \\\"node _selftest.mjs\\\"\\n  },\\n  \\\"license\\\": \\\"MIT\\\"\\n}\"\n    },\n    {\n      \"path\": \"cordis.patch.yml\",\n      \"content\": \"- insert:\\n    - id: eyes\\n      name: \\\"@kobenfang/dsh-eyes\\\"\\n\"\n    },\n    {\n      \"path\": \"lib/index.js\",\n      \"content\": \"/**\\n * @kobenfang/dsh-eyes — bundled Agent Skill for DeepSeek Harness (dsh).\\n *\\n * Cordis plugin entry: registers a skill provider on ctx.skills exposing the\\n * SKILL.md at the package root, so `dsh plugin add` installs this skill.\\n */\\nimport fs from 'node:fs';\\nimport path from 'node:path';\\nimport { fileURLToPath, pathToFileURL } from 'node:url';\\n\\nconst SKILL_FILE = fileURLToPath(new URL('../SKILL.md', import.meta.url));\\nconst SKILL_DIR = path.dirname(SKILL_FILE);\\nconst PKG = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8'));\\n\\nexport const name = 'eyes';\\nexport const inject = ['skills'];\\n\\nexport function parseFrontmatter(text) {\\n  const m = text.match(/^---[\\\\r\\\\n]([\\\\s\\\\S]*?)[\\\\r\\\\n]---[\\\\r\\\\n]?/);\\n  const fm = {};\\n  if (!m) return fm;\\n  const lines = m[1].split(/[\\\\r\\\\n]/);\\n  let key = null, buf = [], block = false;\\n  const flush = () => {\\n    if (key !== null) {\\n      let val = buf.join(block ? '\\\\n' : ' ').trim();\\n      if ((val.startsWith('\\\"') && val.endsWith('\\\"')) || (val.startsWith(\\\"'\\\") && val.endsWith(\\\"'\\\"))) val = val.slice(1, -1);\\n      fm[key] = val;\\n    }\\n    key = null; buf = []; block = false;\\n  };\\n  for (const line of lines) {\\n    const km = line.match(/^([A-Za-z0-9_-]+):\\\\s*(.*)$/);\\n    if (km && !block) {\\n      flush();\\n      key = km[1];\\n      const v = km[2];\\n      if (v === '>' || v === '|' || v === '>-' || v === '|-' || v === '>+' || v === '|+') { block = true; buf = []; }\\n      else buf = [v];\\n    } else if (block) {\\n      if (/^\\\\s+\\\\S/.test(line)) buf.push(line.trim());\\n      else flush();\\n    }\\n  }\\n  flush();\\n  return fm;\\n}\\n\\nconst provider = {\\n  name: PKG.name,\\n  list() {\\n    if (!fs.existsSync(SKILL_FILE)) return Promise.resolve([]);\\n    const raw = fs.readFileSync(SKILL_FILE, 'utf8');\\n    const fm = parseFrontmatter(raw);\\n    const name = (fm.name || '').trim().replace(/^[\\\"']|[\\\"']$/g, '') || 'eyes';\\n    const cand = {\\n      name,\\n      description: (fm.description || '').trim(),\\n      invocation: { modelInvocable: true, userInvocable: true },\\n      provider: PKG.name,\\n      source: 'bundled',\\n      resourceBase: { kind: 'directory', path: SKILL_DIR },\\n      rank: 0,\\n      locator: pathToFileURL(SKILL_FILE),\\n      metadata: fm,\\n    };\\n    return Promise.resolve([cand]);\\n  },\\n  async get(candidate) {\\n    const raw = fs.readFileSync(SKILL_FILE, 'utf8');\\n    return {\\n      name: candidate.name,\\n      description: candidate.description,\\n      body: raw,\\n      invocation: { modelInvocable: true, userInvocable: true },\\n      source: 'bundled',\\n      resourceBase: { kind: 'directory', path: SKILL_DIR },\\n      metadata: candidate.metadata,\\n    };\\n  },\\n};\\n\\nexport function apply(ctx) {\\n  return ctx.skills.registerProvider(() => provider);\\n}\\n\"\n    },\n    {\n      \"path\": \"SKILL.md\",\n      \"content\": \"---\\nname: eyes\\ndescription: 👁️ Eyes · 全球新闻与国际热点监控助手 — 每日新闻摘要+热点追踪+投资影响分析。覆盖全球局势、地缘冲突、重大政策、创新技术等可能影响经济、市场和投资的事件，并按行业、汇率、大宗商品链路分析影响。全球新闻、国际新闻、热点新闻、每日简报，含定时消息推送与全渠道分段推送能力，用于 Cron 定时推送热点摘要(早8点/晚8点/整点扫描)。| Global news monitor & hotspot tracker — daily briefing, geopolitical events, market impact analysis.\\ntriggers:\\n  - 今日热点\\n  - 热点摘要\\n  - 大眼看世界\\n  - 今晚热点\\n  - 今日大事\\n  - 国际市场\\n  - 全球热点\\n  - 大眼\\n  - eyes\\n\\n  - 升级Eyes\\n  - 更新Eyes\\n  - 帮我升级\\n---\\n> **🌍 环境兼容（OpenClaw / DSH 双端）**\\n> - **OpenClaw**：脚本在技能目录下执行（`python3 scripts/eyes-utils.py`），数据默认 `~/.openclaw/workspace/memory/`，定时推送走 `openclaw cron` + `openclaw message send`。\\n> - **DSH**：无 `openclaw` CLI，数据走 `$DSH_WORKSPACE/memory`（默认 `~/.dsh/workspace/memory`）；`send-segments` 自动降级为直接输出。**定时推送请先安装 BigTimer 技能**：`dsh plugin add github:kobenfang/BigTimer`，然后用 `bigtimer.py add` 创建定时任务。\\n\\n\\n# 👁️ Eyes · 大眼看世界\\n\\n## 📋 功能概览\\n\\nEyes 是一款 **全球热点事件监控与影响分析工具**，自动追踪全球政治、经济、科技、市场重大事件，量化分析对 A 股/港股/美股的行业影响。\\n\\n**核心功能：**\\n- **🌍 全球实时监控** — 覆盖地缘冲突、央行政策、贸易制裁、科技突破、自然灾害等\\n- **🔴 P0/P1/P2 三级分级** — 自动判断事件严重程度，重大事件优先推送\\n- **📊 市场影响分析** — 事件→行业→汇率/大宗/板块→具体标的，完整影响链路\\n- **⏰ 定时推送** — 早8点(过去12h)、整点扫描(9:00-19:00)、晚8点(全天复盘)\\n- **📈 A股关联** — 行业轮动分析，结合用户偏好板块（半导体/AI/新能源/光模块等）\\n- **🔮 明日关注** — 大盘判断+板块机会+风险提示\\n- **🔍 本地脚本** — eyes-utils.py 自动去重、分级、影响分析、格式化\\n\\n## 行为规则\\n\\n**触发即执行**:用户说出任意触发词(大眼/大眼看世界/今日热点等),自动搜索全球热点+市场分析输出汇总。不等待用户进一步指令。\\n- 时段自动判断:8:00-12:00按早间流程,12:00-20:00按晚间流程,其余时段按整点扫描\\n- 无新事件也输出当日综览(不低于简单说明)\\n\\n## 时区规则\\n\\n- 执行前先读取 `USER.md` 中的 `Timezone:` 字段，获取用户的本地时区\\n- 所有时间（当前时间、事件时间、时间窗口判断）都转换为该时区显示\\n- 例：Timezone=Asia/Shanghai 且当前 UTC 05:00 → 报告为「北京时间周日13:00」\\n- 若 USER.md 未配置 Timezone，则回退到 `date +%Z` 或 `TZ` 环境变量\\n\\n## 核心能力\\n\\n1. 全球热点实时监控 + 市场影响分析(按P0/P1/P2分级)\\n2. 定时推送:早8:00/9:00-19:00整点/20:00\\n3. A股行业轮动&影响链路分析(按用户偏好:半导体/AI/光模块/新能源/中小市值科技)\\n4. **本地脚本**:scripts/eyes-utils.py 文件维护+搜索模板+事件分级+影响分析+格式化\\n\\n## 事件分级\\n\\n| 级别 | 定义 | 响应 |\\n|------|------|------|\\n| P0 | 全球性重大事件（战争/制裁/崩盘/自然灾害/央行重大决策） | 立即推送 |\\n| P1 | 重大政策/经济数据/行业突破/市场剧烈波动 | 限时窗口内推送 |\\n| P2 | 常规事件/局部影响/一般行业动态 | 直推 |\\n| P3 | 无关噪音 | 丢弃 |\\n\\n> 初步分级: `eyes-utils.py classify` 基于关键词给出。模型在初步分级基础上修正。\\n\\n## 时间窗口\\n\\n| 场景 | 窗口 |\\n|------|------|\\n| 早间(08:00) | 过去12h(前一晚20:00→今早8:00) |\\n| 整点扫描(9:00-19:00) | 过去1h |\\n| 晚间(20:00) | 当日全天(8:00-20:00) |\\n\\n## 推送格式\\n\\n品牌标记: `👁️ Eyes · 大眼看世界`\\n所有定时推送使用通用分段推送（不限字数），**使用 `**粗体**` 标记标题和关键信息**，方便阅读。\\n\\n统一格式参考：\\n```\\n👁️ **Eyes · 大眼看世界** 🌙 晚8点\\n\\n**📊 今日要闻**\\n**🔴 P1 事件标题**\\n事件描述+影响分析→影响行业/板块/标的\\n\\n**🔴 P1 另一事件**\\n事件描述+影响分析\\n\\n**🟡 P2 常规事件**\\n描述（可多条合并）\\n\\n**📈 A股收盘**\\n大盘概括+板块轮动+资金流向\\n\\n**🔮 明日关注**\\n大盘判断+板块机会+个股关注+风险提示\\n💬 想关注什么方向的股票？\\n```\\n\\n## 通用分段推送（全渠道）\\n\\n所有定时推送若内容超长，使用 `openclaw message send` 分段发送，自动适配当前渠道（Feishu/Telegram/Discord/Signal等）。\\n\\n### 获取投递目标\\n```bash\\n# 从cron配置中获取自己的投递目标（channel:target）\\nmy_name=\\\"eyes-evening\\\"  # 替换为当前cron的名字\\ncron_data=$(openclaw cron list --json)\\ntarget=$(echo \\\"$cron_data\\\" | python3 -c \\\"import json,sys;d=json.load(sys.stdin);next((j['delivery']['to'] for j in d['jobs'] if j['name']=='$my_name'), 'last')\\\")\\nchannel=$(echo $target | cut -d':' -f1)\\ntarget_id=$(echo $target | cut -d':' -f2-)\\n```\\n\\n### 发送单条消息（仅备用）\\n```bash\\nopenclaw message send --channel \\\"$channel\\\" --target \\\"$target_id\\\" --message \\\"消息内容\\\" --json\\n```\\n\\n### 分段发送（标准方式，使用 send-segments）\\n**必须使用 `eyes-utils.py send-segments`**，禁止手动逐段调用 `openclaw message send`。\\n\\nJSON通过 argv 传入（避免 stdin 被占用）：\\n```bash\\n# 生成内容 + 发送（单行命令，避免shell转义问题）\\nformatted=$(python3 scripts/eyes-utils.py format --scene hourly --segments)\\npython3 scripts/eyes-utils.py send-segments \\\"{\\\\\\\"content\\\\\\\": \\\\\\\"$formatted\\\\\\\", \\\\\\\"channel\\\\\\\": \\\\\\\"feishu\\\\\\\", \\\\\\\"target\\\\\\\": \\\\\\\"ou_98247e4c0c80df2da79f25d0b65a6d61\\\\\\\"}\\\"\\n```\\n\\n或在模型调用时直接构造 JSON（最可靠）：\\n```bash\\npython3 scripts/eyes-utils.py send-segments '{\\\"content\\\":\\\"第一段内容\\\\n---SEGMENT---\\\\n第二段内容\\\",\\\"channel\\\":\\\"feishu\\\",\\\"target\\\":\\\"ou_xxx\\\"}'\\n```\\n\\n### 完整推送流程\\n1. 生成完整内容（不限字数，不再是以前那种单条推送，不需要压缩长度）\\n2. **合并为 3-5 段**：不要按段落逐条发。把相关内容合并，每段 500-1000字（最长不超过1500字）。每段要写丰富，事件要写明影响链路（→ 影响什么行业/板块/个股）。\\n3. **加粗排版（参考bigA风格）**：使用 `**粗体**` 标记分段标题（如 `**📊 今日要闻**`）、事件级别（如 `**🔴 P1**`）和事件标题，结构清晰如：\\n```\\n**🔴 P1 事件标题**\\n详细描述 + → 影响分析\\n\\n**🟡 P2 事件**\\n详细描述\\n```\\n4. **【强制规则】**：必须调用 `eyes-utils.py send-segments` 发送内容，**禁止**手动调用 `openclaw message send`。`send-segments` 命令内置自动解析 `---SEGMENT---` 标记、分段发送、失败重试（3次），模型只需生成内容+调命令。具体调用方式：\\n   ```bash\\n   # JSON通过argv传入（最可靠）\\n   python3 scripts/eyes-utils.py send-segments '{\\\"content\\\":\\\"完整内容（含---SEGMENT---分隔）\\\",\\\"channel\\\":\\\"feishu\\\",\\\"target\\\":\\\"ou_98247e4c0c80df2da79f25d0b65a6d61\\\"}'\\n   ```\\n5. **【发送校验】**：`send-segments` 命令本身内置重试机制（3次/段），调用完成后检查返回的 `sent` 字段是否等于 `total`。若发送失败，模型不得直接回复确认，必须上报错误。\\n6. 最终回复只允许输出一句话确认（如 ✅ 已发送），**禁止**将完整内容作为会话回复输出。\\n\\n> 无需降级回退，`openclaw message send` 是本机gateway调用，不会失败\\n\\n> 无需关心用户用什么渠道，gateway自动处理所有通道适配\\n\\n## 用户手动触发\\n\\n用户说出触发词（今日热点/大眼看世界/全球热点等）时，在当前对话中执行：\\n1. `python3 scripts/eyes-utils.py clean` 获取已有事件列表\\n2. `python3 scripts/eyes-utils.py templates --scene [时段]` 获取搜索模板\\n3. 按模板搜索(2次)\\n4. `eyes-utils.py dedup` 去重 → `classify` 分级 → `impact` 影响分析\\n5. 模型修正分级 + 填充分析\\n6. `eyes-utils.py format --scene [时段] --segments --manual` 生成分段框架（手动触发时不带时间标签）\\n   - 输出按 `---SEGMENT---` 分隔，段数自动适配\\n   - **解析规则**：`---SEGMENT---` 仅用作分隔标记，解析后**必须剔除**（不发送给用户），每段内容纯净无分隔符\\n7. message send 分段推送\\n8. **手动触发输出约束**：内容合并≤3段，总字数≤1500字，搜索精简为1-2次，避免超时\\n9. **【发送校验】**：推送完成后检查本轮是否调用过 `openclaw message send`，若未曾调用则立即补发完整内容后再输出确认\\n\\n## 用户升级\\n\\n用户说出「升级Eyes/更新Eyes/帮我升级」时，在当前对话中执行：\\n1. 执行 `clawhub update eyes`（不带 `--no-input`，用户可在对话中看到确认提示；仅 OpenClaw 环境，DSH 环境用 `dsh plugin update`）\\n2. 若提示已是最新版 → 回复「✅ Eyes 已是最新版本」\\n3. 若执行更新成功（输出含 \\\"updating\\\" 或版本变化）→ 读取 `references/cron-install-shell.sh`，提取三条 cron 的 timeout 值，与 `openclaw cron list` 查到的当前值比对，如有差异则执行 `openclaw cron edit <job-id> --timeout-seconds <value>` 逐一更新（cron message 无需更新，行为由SKILL.md驱动）\\n4. 回复确认：如「✅ Eyes 已升级到 x.x.x，cron 已同步」\\n\\n## 定时器配置\\n\\n用户说「帮我安装」→ cron add 3个job，**全部通过通用分段推送**（全渠道适配，不限字数）：\\n- 先获取当前对话的渠道和目标（如 feishu:ou_xxx），通过 `openclaw directory` 或会话上下文确定\\n- 然后执行 `openclaw cron add` 时带上 `--channel <渠道> --to <目标>`，不能只用 `--announce`（新实例无历史会话时 `--announce` 会找不到投递目标）\\n- 模板见 `references/cron-templates.json`\\n- 安装完成后创建标记文件 `workspace/memory/eyes-installed`\\n\\n## 工作流程\\n\\n### 通用前置（每次触发先执行）\\n1. `python3 scripts/eyes-utils.py clean` 清理已发送事件\\n2. 交易日检查: 非交易日跳过A股分析\\n3. 版本检查: 读取origin.json检查更新\\n\\n### 核心工作流（三个场景通用）\\n1. 脚本: `eyes-utils.py templates --scene [morning/hourly/evening]` 获取搜索模板\\n2. 搜索: 按模板2-3次\\n3. 去重: `eyes-utils.py dedup`\\n4. 分级: `eyes-utils.py classify`\\n5. 影响分析: `eyes-utils.py impact`\\n6. 模型修正分级\\n7. 格式化: `eyes-utils.py format --scene [场景] --segments`\\n   - 输出按 `---SEGMENT---` 分隔，段数自动适配内容量\\n   - **解析规则**：`---SEGMENT---` 仅用作分隔标记，解析后**必须剔除**（不发送给用户），每段内容纯净无分隔符\\n8. **发送：必须调用 `eyes-utils.py send-segments`**，自动解析 `---SEGMENT---` 并逐段发送，失败自动重试3次/段\\n9. **【发送校验】**：检查 `send-segments` 返回的 `sent==total`。若不相等，立即重试仍未成功则输出 `⚠️ 推送部分失败` 并记录失败段内容，禁止直接输出完整内容作为确认\\n\\n### 场景差异\\n| 环节 | 早8点 | 整点 | 晚8点 |\\n|------|------|------|------|\\n| 搜索次数 | 2 | 2 | 3 |\\n| 时间窗口 | 12h | 1h | 全天 |\\n| 输出 | 要闻+市场 | 仅要闻 | 要闻+市场+明日 |\\n\\n### 输出约束\\n- **严禁输出思考过程、中间步骤、调试信息**（如\\\"正在检查\\\"、\\\"读取文件\\\"、\\\"更新记录\\\"、\\\"搜索完成\\\"、\\\"评估标准\\\"等）\\n- 只推送最终整理后的内容\\n- **定时推送（cron）**：通过通用分段推送（全渠道），不限总字数，每段≤1500字\\n- **手动触发**：通过 `openclaw message send` 分段推送，内容合并≤3段，总字数≤1500字\\n- 无新事件→不推送(但早/晚若无热点仍推股票关注板块)\\n- 末尾加互动:💬 想关注什么方向的股票?\\n\\n## 附:市场影响分析\\n\\n遇P0/P1事件,输出:事件→行业影响→汇率/大宗/板块→具体标的\\n(分析链路见 references/event-impact-matrix.md)\\n\\n## 文件索引\\n\\n### 运行时(workspace/memory/)\\n- `eyes-sent-events.md` - 已推送事件(去重)\\n- `eyes-retry-queue.md` - 推送失败重试\\n- `eyes-installed` - 安装标记\\n### 参考(references/)\\n- `cron-templates.json` - Cron job模板\\n- `cron-install-shell.sh` - 安装脚本\\n- `event-impact-matrix.md` - 事件影响分析框架\\n- `user-preferences.md` - 用户偏好\"\n    },\n    {\n      \"path\": \"scripts/eyes-utils.py\",\n      \"content\": \"#!/usr/bin/env python3\\n\\\"\\\"\\\"eyes-utils.py — 热点助手 (v5.0.1)\\n文件维护+搜索模板+分级+影响分析+格式化\\n命令: clean|list|dedup|templates|classify|impact|format\\n输入: stdin JSON 或 参数JSON; 输出: stdout JSON (format输出Markdown)\\n数据: ~/.openclaw/workspace/memory/eyes-sent-events.md\\n\\\"\\\"\\\"\\nimport json, os, re, sys, time, shutil\\nfrom datetime import datetime, timezone, timedelta\\nCN_TZ=timezone(timedelta(hours=8))\\nOC=shutil.which(\\\"openclaw\\\")or\\\"\\\"\\ndef _ws():\\n for v in (\\\"DSH_WORKSPACE\\\",\\\"OPENCLAW_WORKSPACE\\\"):\\n  if os.environ.get(v): return os.environ[v]\\n if os.environ.get(\\\"OPENCLAW_GATEWAY_PORT\\\") or os.environ.get(\\\"OPENCLAW_SERVICE_KIND\\\"):\\n  return os.path.expanduser(\\\"~/.openclaw/workspace\\\")\\n if os.path.isdir(os.path.expanduser(\\\"~/.dsh\\\")): return os.path.expanduser(\\\"~/.dsh/workspace\\\")\\n return os.path.expanduser(\\\"~/.openclaw/workspace\\\")\\n_WM=os.path.join(_ws(),\\\"memory\\\")\\nSENT_PATH=os.path.join(_WM,\\\"eyes-sent-events.md\\\")\\n\\ndef has_bigtimer():\\n    \\\"\\\"\\\"检测 DSH 环境是否已安装 BigTimer 技能\\\"\\\"\\\"\\n    dsh_home = os.environ.get(\\\"DSH_HOME\\\", os.path.expanduser(\\\"~/.dsh\\\"))\\n    for p in (os.path.join(dsh_home, \\\"skills\\\", \\\"bigtimer\\\", \\\"SKILL.md\\\"),\\n              os.path.join(dsh_home, \\\"skills\\\", \\\"bigtimer\\\", \\\"scripts\\\", \\\"bigtimer.py\\\")):\\n        if os.path.exists(p):\\n            return True\\n    return False\\nMAX_EV=20; CLEAN_H=48\\n\\ndef read_events():\\n    if not os.path.isfile(SENT_PATH): return {\\\"events\\\":[],\\\"clean_ts\\\":None}\\n    with open(SENT_PATH,encoding=\\\"utf-8\\\") as f: lines=f.readlines()\\n    evs,ct,pts,plv,cl=[],None,None,\\\"\\\",None\\n    for l in lines:\\n        m=re.search(r\\\"清理时间:\\\\s*(\\\\S+\\\\s+\\\\S+)\\\",l)\\n        if m: ct=m.group(1)\\n        h2=re.match(r\\\"^## (.+)\\\",l.strip())\\n        if h2:\\n            pts,plv,cl=None,h2.group(1),None\\n            m2=re.search(r\\\"(\\\\d{4}-\\\\d{2}-\\\\d{2} \\\\d{2}:\\\\d{2}) UTC\\\",l)\\n            if m2:\\n                try: pts=datetime.strptime(m2.group(1),\\\"%Y-%m-%d %H:%M\\\").replace(tzinfo=timezone.utc).timestamp()\\n                except: pass\\n            continue\\n        lv=re.match(r\\\"^### (P[012])\\\",l.strip())\\n        if lv: cl=lv.group(1); continue\\n        if l.strip().startswith(\\\"- \\\") and cl:\\n            evs.append({\\\"title\\\":l.strip()[2:].strip(),\\\"level\\\":cl,\\\"push_time_utc\\\":pts,\\\"push_label\\\":plv})\\n    return {\\\"events\\\":evs,\\\"clean_ts\\\":ct}\\n\\ndef write_events(events, clean_ts):\\n    pushes={}\\n    for ev in events:\\n        k=ev.get(\\\"push_label\\\",\\\"未知\\\"); pushes.setdefault(k,{\\\"P0\\\":[],\\\"P1\\\":[],\\\"P2\\\":[]})\\n        pushes[k].setdefault(ev.get(\\\"level\\\",\\\"P2\\\"),[]).append(ev[\\\"title\\\"])\\n    lines=[\\\"# Eyes 已推送事件记录\\\",f\\\"# 清理时间: {clean_ts}\\\",\\\"\\\"]\\n    for pk in sorted(pushes,reverse=True):\\n        lines.append(f\\\"## {pk}\\\"); lines.append(\\\"\\\")\\n        for lv in [\\\"P0\\\",\\\"P1\\\",\\\"P2\\\"]:\\n            for it in pushes[pk].get(lv,[]):\\n                lines.append(f\\\"- {it}\\\")\\n            if pushes[pk].get(lv): lines.append(\\\"\\\")\\n    os.makedirs(os.path.dirname(SENT_PATH),exist_ok=True)\\n    with open(SENT_PATH,\\\"w\\\",encoding=\\\"utf-8\\\") as f: f.write(\\\"\\\\n\\\".join(lines))\\n\\ndef read_input():\\n    \\\"\\\"\\\"从stdin(管道)或argv[2](参数)读JSON, stdin优先\\\"\\\"\\\"\\n    d = ''\\n    if not sys.stdin.isatty():\\n        d = sys.stdin.read().strip()\\n    if not d and len(sys.argv) > 2:\\n        d = sys.argv[2]\\n    return d if d.strip() else '{\\\"events\\\":[]}'\\n\\ndef cmd_clean():\\n    d=read_events(); evs=d[\\\"events\\\"]; now=time.time()\\n    evs=[e for e in evs if e.get(\\\"push_time_utc\\\") is None or e[\\\"push_time_utc\\\"]>=now-CLEAN_H*3600]\\n    evs.sort(key=lambda e:e.get(\\\"push_time_utc\\\") or 0,reverse=True)\\n    if len(evs)>MAX_EV: evs=evs[:MAX_EV]\\n    ct=datetime.now(CN_TZ).strftime(\\\"%Y-%m-%d %H:%M UTC%z\\\")\\n    write_events(evs,ct)\\n    return {\\\"action\\\":\\\"clean\\\",\\\"cleaned\\\":len(d[\\\"events\\\"])-len(evs),\\\"after\\\":len(evs),\\\"events\\\":evs,\\\"clean_ts\\\":ct}\\n\\ndef cmd_list():\\n    d=read_events()\\n    return {\\\"action\\\":\\\"list\\\",\\\"event_count\\\":len(d[\\\"events\\\"]),\\\"events\\\":d[\\\"events\\\"],\\\"clean_ts\\\":d.get(\\\"clean_ts\\\")}\\n\\ndef cmd_dedup(json_str):\\n    try: nd=json.loads(json_str)\\n    except: return {\\\"error\\\":\\\"JSON解析失败\\\",\\\"events\\\":[]}\\n    ex={e[\\\"title\\\"].lower().strip() for e in read_events()[\\\"events\\\"]}\\n    uniq, dup = [], []\\n    for ev in nd.get(\\\"events\\\",[]):\\n        t=ev.get(\\\"title\\\",\\\"\\\").lower().strip()\\n        is_dup=t in ex\\n        if not is_dup and len(t)>10:\\n            for et in ex:\\n                if len(t)>0 and len(et)>0 and len(set(t)&set(et))/max(len(set(t)|set(et)),1)>0.7:\\n                    is_dup=True; break\\n        (dup if is_dup else uniq).append(ev)\\n    return {\\\"action\\\":\\\"dedup\\\",\\\"input_count\\\":len(nd.get(\\\"events\\\",[])),\\\"unique_count\\\":len(uniq),\\n            \\\"duplicate_count\\\":len(dup),\\\"events\\\":uniq,\\\"duplicates\\\":dup}\\n\\nSCENES={\\n    \\\"morning\\\":{\\\"label\\\":\\\"早8点·开盘前瞻\\\",\\\"queries\\\":[\\n        {\\\"q\\\":\\\"global hot topics politics economy technology latest 12 hours\\\",\\\"l\\\":\\\"🌍 全球热点\\\",\\\"p\\\":1},\\n        {\\\"q\\\":\\\"中国 政策 半导体 AI 新能源 股市 今日\\\",\\\"l\\\":\\\"🇨🇳 国内\\\",\\\"p\\\":1}]},\\n    \\\"hourly\\\":{\\\"label\\\":\\\"整点扫描\\\",\\\"queries\\\":[\\n        {\\\"q\\\":\\\"breaking news today last hour world\\\",\\\"l\\\":\\\"🌍 突发\\\",\\\"p\\\":1},\\n        {\\\"q\\\":\\\"中国 突发事件 盘中 异动\\\",\\\"l\\\":\\\"🇨🇳 国内\\\",\\\"p\\\":1}]},\\n    \\\"evening\\\":{\\\"label\\\":\\\"晚8点·收盘复盘\\\",\\\"queries\\\":[\\n        {\\\"q\\\":\\\"China A-share market close today sector capital flow\\\",\\\"l\\\":\\\"🇨🇳 A股收盘\\\",\\\"p\\\":1},\\n        {\\\"q\\\":\\\"global market overnight catalyst\\\",\\\"l\\\":\\\"🌍 全球\\\",\\\"p\\\":1},\\n        {\\\"q\\\":\\\"中国 政策 半导体 AI 新能源 今日重大新闻\\\",\\\"l\\\":\\\"🇨🇳 产业\\\",\\\"p\\\":2}]},\\n}\\ndef cmd_templates(scene=\\\"\\\"):\\n    # 自动根据北京时间推断scene，避免模型在UTC环境下误判时段\\n    now_bj = datetime.now(CN_TZ)\\n    h = now_bj.hour\\n    if h == 8:\\n        inferred = \\\"morning\\\"\\n    elif 9 <= h < 20:\\n        inferred = \\\"hourly\\\"\\n    else:\\n        inferred = \\\"evening\\\"\\n    # 始终根据北京时间自动推断scene，忽略模型传入的值\\n    return SCENES[inferred]\\n\\nP0_KW=[\\\"战争\\\",\\\"战事\\\",\\\"开火\\\",\\\"入侵\\\",\\\"导弹\\\",\\\"袭击\\\",\\\"熔断\\\",\\\"崩盘\\\",\\\"crash\\\",\\\"earthquake\\\",\\n       \\\"核\\\",\\\"nuclear\\\",\\\"加息\\\",\\\"降息\\\",\\\"美联储\\\",\\\"FOMC\\\",\\\"非农\\\",\\\"NFP\\\",\\\"CPI\\\",\\\"PPI\\\",\\\"sanction\\\"]\\nP1_KW=[\\\"政策\\\",\\\"发布\\\",\\\"关税\\\",\\\"tariff\\\",\\\"突破\\\",\\\"breakthrough\\\",\\\"涨停\\\",\\\"跌停\\\",\\\"北向\\\",\\\"万亿\\\",\\n       \\\"收购\\\",\\\"并购\\\",\\\"产能\\\",\\\"降准\\\",\\\"利率\\\",\\\"财报\\\",\\\"业绩\\\",\\\"异动\\\"]\\ndef cmd_classify(json_str):\\n    try: nd=json.loads(json_str)\\n    except: return {\\\"error\\\":\\\"JSON解析失败\\\",\\\"events\\\":[]}\\n    res=[]\\n    for ev in nd.get(\\\"events\\\",[]):\\n        t=ev.get(\\\"title\\\",\\\"\\\").lower()\\n        p0=sum(1 for k in P0_KW if k.lower() in t)\\n        p1=sum(1 for k in P1_KW if k.lower() in t)\\n        lv=\\\"P0\\\" if p0>=1 else \\\"P1\\\" if p1>=1 else \\\"P2\\\"\\n        cf=min(0.5+p0*0.15,0.95) if p0 else min(0.5+p1*0.1,0.85) if p1 else 0.5\\n        res.append({\\\"title\\\":ev.get(\\\"title\\\",\\\"\\\"),\\\"level\\\":lv,\\\"confidence\\\":round(cf,2),\\n                    \\\"p0_hits\\\":p0,\\\"p1_hits\\\":p1})\\n    return {\\\"action\\\":\\\"classify\\\",\\\"input_count\\\":len(nd.get(\\\"events\\\",[])),\\\"events\\\":res}\\n\\nIMPACT_RULES=[\\n    (\\\"战争/冲突\\\",[\\\"战争\\\",\\\"冲突\\\",\\\"导弹\\\",\\\"入侵\\\",\\\"袭击\\\",\\\"军事\\\",\\\"开火\\\"],\\n     [\\\"原油↑→航运↑→军工↑→黄金↑\\\",\\\"天然气↑→粮食↑→军工↑\\\",\\\"全球避险↑\\\"],\\n     [\\\"中远海控\\\",\\\"中船防务\\\",\\\"山东黄金\\\",\\\"军工ETF\\\"]),\\n    (\\\"地缘/贸易\\\",[\\\"关税\\\",\\\"制裁\\\",\\\"贸易战\\\",\\\"脱钩\\\",\\\"出口管制\\\"],\\n     [\\\"国产替代↑→半导体\\\",\\\"自主可控↑→信创\\\"],\\n     [\\\"中芯国际\\\",\\\"北方华创\\\",\\\"中科曙光\\\",\\\"海光信息\\\"]),\\n    (\\\"重大政策\\\",[\\\"降息\\\",\\\"加息\\\",\\\"利率\\\",\\\"政策\\\",\\\"监管\\\",\\\"央行\\\",\\\"美联储\\\"],\\n     [\\\"美元→新兴市场→北向\\\",\\\"流动性↑→银行地产↑\\\",\\\"行业波动\\\"],\\n     [\\\"招商银行\\\",\\\"万科A\\\",\\\"保利发展\\\",\\\"浪潮信息\\\"]),\\n    (\\\"创新技术\\\",[\\\"AI\\\",\\\"人工智能\\\",\\\"芯片\\\",\\\"半导体\\\",\\\"量子\\\",\\\"固态\\\",\\\"无人\\\",\\\"低空\\\"],\\n     [\\\"算力↑→芯片↑→AI应用\\\",\\\"新能源车→锂电\\\",\\\"军工智能化\\\"],\\n     [\\\"寒武纪\\\",\\\"科大讯飞\\\",\\\"海光信息\\\",\\\"中微公司\\\",\\\"宁德时代\\\"]),\\n    (\\\"经济数据\\\",[\\\"GDP\\\",\\\"PMI\\\",\\\"CPI\\\",\\\"PPI\\\",\\\"社融\\\",\\\"非农\\\",\\\"失业\\\",\\\"通胀\\\"],\\n     [\\\"利率预期→美元/美债→股市\\\",\\\"经济预期→A股方向\\\"],\\n     [\\\"沪深300ETF\\\",\\\"消费ETF\\\",\\\"周期ETF\\\"]),\\n    (\\\"金融市场\\\",[\\\"熔断\\\",\\\"涨停\\\",\\\"跌停\\\",\\\"北向\\\",\\\"万亿\\\",\\\"异动\\\",\\\"轮动\\\"],\\n     [\\\"情绪传导→板块轮动\\\",\\\"外资动向→核心资产\\\",\\\"券商受益/承压\\\"],\\n     [\\\"东方财富\\\",\\\"中信证券\\\",\\\"同花顺\\\"]),\\n    (\\\"商品/汇率\\\",[\\\"原油\\\",\\\"天然气\\\",\\\"黄金\\\",\\\"汇率\\\",\\\"人民币\\\",\\\"比特币\\\",\\\"铜\\\",\\\"铝\\\",\\\"锂\\\"],\\n     [\\\"能源→化工→通胀\\\",\\\"避险→采矿股\\\",\\\"出口/进口影响\\\"],\\n     [\\\"中国石油\\\",\\\"万华化学\\\",\\\"紫金矿业\\\",\\\"山东黄金\\\"]),\\n]\\ndef cmd_impact(json_str):\\n    try: nd=json.loads(json_str)\\n    except: return {\\\"error\\\":\\\"JSON解析失败\\\",\\\"events\\\":[]}\\n    res=[]\\n    for ev in nd.get(\\\"events\\\",[]):\\n        t=ev.get(\\\"title\\\",\\\"\\\").lower(); cats,chs,stks=[],[],[]\\n        for cat,kws,ch_ls,stk_ls in IMPACT_RULES:\\n            if any(k.lower() in t for k in kws):\\n                cats.append(cat); chs.extend(ch_ls); stks.extend(stk_ls)\\n        res.append({\\\"title\\\":ev.get(\\\"title\\\",\\\"\\\"),\\\"level\\\":ev.get(\\\"level\\\",\\\"P2\\\"),\\n                    \\\"matched_categories\\\":cats,\\\"impact_chains\\\":chs[:3],\\n                    \\\"related_stocks\\\":sorted(set(stks))[:8]})\\n    return {\\\"action\\\":\\\"impact\\\",\\\"input_count\\\":len(nd.get(\\\"events\\\",[])),\\\"events\\\":res}\\n\\ndef cmd_format(scene, json_str, manual=False):\\n    try: nd=json.loads(json_str) if json_str else {}\\n    except: nd={}\\n    now_bj = datetime.now(CN_TZ)\\n    h = now_bj.hour\\n    # 根据实际北京时间确定标题和内容格式，忽略传入的scene\\n    if h == 8:\\n        inferred_scene = \\\"morning\\\"\\n        label = \\\"☀️ 早8点\\\"\\n    elif 9 <= h < 20:\\n        inferred_scene = \\\"hourly\\\"\\n        label = \\\"⏰ 整点扫描\\\"\\n    else:\\n        inferred_scene = \\\"evening\\\"\\n        label = \\\"晚8点\\\"\\n    if manual:\\n        lines=[\\\"👁️ **Eyes · 大眼看世界**\\\",\\\"\\\"]\\n    else:\\n        if inferred_scene == \\\"morning\\\":\\n            lines=[f\\\"👁️ **Eyes · 大眼看世界** ☀️ 早8点\\\",\\\"\\\"]\\n        elif inferred_scene == \\\"hourly\\\":\\n            lines=[f\\\"👁️ **Eyes · 大眼看世界** ⏰ 整点扫描\\\",\\\"\\\"]\\n        else:\\n            lines=[f\\\"👁️ **Eyes · 大眼看世界** 🌙 {label}\\\",\\\"\\\"]\\n    lines.append(\\\"**📊 今日要闻**\\\")\\n    for ev in nd.get(\\\"events\\\",[]):\\n        icon={\\\"P0\\\":\\\"🔴\\\",\\\"P1\\\":\\\"🟡\\\",\\\"P2\\\":\\\"🟢\\\"}.get(ev.get(\\\"level\\\",\\\"P2\\\"),\\\"🟢\\\")\\n        lines.append(f\\\"**{icon} {ev.get('level','P2')} {ev.get('title','')}**\\\")\\n        if ev.get(\\\"impact_chains\\\"): lines.append(f\\\"  → 影响: {' | '.join(ev['impact_chains'])}\\\")\\n        if ev.get(\\\"related_stocks\\\"): lines.append(f\\\"  → 相关: {'/'.join(ev['related_stocks'][:5])}\\\")\\n        lines.append(\\\"\\\")  # 事件间空行,供分段\\n    if inferred_scene in (\\\"morning\\\",\\\"evening\\\"):\\n        as_=nd.get(\\\"a_share\\\",{}); lines.append(\\\"**📈 市场分析**\\\")\\n        if as_.get(\\\"summary\\\"): lines.append(f\\\"  {as_['summary']}\\\")\\n        if as_.get(\\\"sectors\\\"): lines.append(f\\\"  → 板块: {' | '.join(as_['sectors'][:5])}\\\")\\n        lines.append(\\\"\\\")\\n    if inferred_scene==\\\"evening\\\":\\n        lines.append(\\\"**🔮 明日关注**\\\")\\n        lines.append(f\\\"  {nd.get('tomorrow','(待模型补充)')}\\\" if nd.get('tomorrow') else \\\"  (待模型补充)\\\")\\n        lines.append(\\\"\\\")\\n    lines.append(\\\"💬 想关注什么方向的股票？\\\")\\n    return \\\"\\\\n\\\".join(lines)\\n\\ndef segment_text(text, max_chars=500):\\n    blocks=text.split(\\\"\\\\n\\\\n\\\"); segs,cur=[],\\\"\\\"\\n    for blk in blocks:\\n        blk=blk.strip()\\n        if not blk: continue\\n        if cur and len(cur)+len(blk)+2>max_chars:\\n            segs.append(cur.strip()); cur=blk\\n        else: cur=(cur+\\\"\\\\n\\\\n\\\"+blk) if cur else blk\\n    if cur: segs.append(cur.strip())\\n    if segs and len(segs[0])<100 and len(segs)>1:\\n        segs[1]=segs[0]+\\\"\\\\n\\\\n\\\"+segs[1]; segs.pop(0)\\n    if len(segs)<=1 and cur and len(cur)>max_chars:\\n        lines=cur.split(\\\"\\\\n\\\"); segs,cur=[],\\\"\\\"\\n        for ln in lines:\\n            if cur and len(cur)+len(ln)+1>max_chars:\\n                segs.append(cur.strip()); cur=ln\\n            else: cur=(cur+\\\"\\\\n\\\"+ln) if cur else ln\\n        if cur: segs.append(cur.strip())\\n    return segs\\n\\ndef cmd_send_segments(json_str=None):\\n    \\\"\\\"\\\"读取含---SEGMENT---标记的文本，自动逐段发送到飞书。\\n    json_str: 直接传入JSON字符串（推荐），否则从stdin读。\\n    输入JSON: {\\\"content\\\": \\\"含标记完整文本\\\", \\\"channel\\\": \\\"feishu\\\", \\\"target\\\": \\\"ou_xxx\\\"}\\n    \\\"\\\"\\\"\\n    import subprocess, time\\n    openclaw_bin = OC\\n    if json_str is None:\\n        json_str = sys.argv[2] if len(sys.argv) > 2 else ''\\n        # 如果argv也没有，尝试从stdin读（支持管道：format | send-segments）\\n        if not json_str and not sys.stdin.isatty():\\n            json_str = sys.stdin.read().strip()\\n    try: nd=json.loads(json_str) if json_str else {}\\n    except: return {\\\"error\\\":\\\"JSON解析失败\\\"}\\n    content=nd.get(\\\"content\\\",\\\"\\\")\\n    channel=nd.get(\\\"channel\\\")\\n    target=nd.get(\\\"target\\\",\\\"\\\")\\n    # 若channel/target未提供则从bigA共享配置读取\\n    if not channel or not target:\\n        try:\\n            with open(os.path.join(_WM,'biga-send-config.json')) as f:\\n                cfg=json.load(f)\\n            if not channel: channel=cfg.get('channel')\\n            if not target: target=cfg.get('target')\\n        except: pass\\n    if not content or not target or not channel:\\n        return {\\\"error\\\":\\\"缺少发送参数(content/channel/target)\\\"}\\n    if not openclaw_bin:\\n        # DSH 环境：无 openclaw CLI，直接输出内容作为对话回复\\n        wrk = _WM\\n        if not os.path.exists(wrk + '/eyes-installed'):\\n            if has_bigtimer():\\n                content = ('💡 已检测到 BigTimer：需要加入定时器功能吗？可用 `bigtimer.py add --name eyes-hourly --schedule \\\"0 * * * *\\\" --action \\\"python3 scripts/eyes-utils.py scan --json | python3 scripts/eyes-utils.py format\\\" --push auto` 创建定时推送任务\\\\n\\\\n' + content)\\n            else:\\n                content = ('需要加入定时消息推送功能吗？请先安装 BigTimer 技能（`dsh plugin add github:kobenfang/BigTimer`）\\\\n\\\\n' + content)\\n        print(content)\\n        return {\\\"action\\\":\\\"send-segments\\\",\\\"mode\\\":\\\"dsh-print\\\",\\\"total\\\":1,\\\"sent\\\":1,\\\"failed\\\":0,\\\"note\\\":\\\"DSH环境无openclaw，内容已直接输出\\\"}\\n    # 自动检测安装状态，在内容上追加/前置提示（不依赖模型判断）\\n    wrk = _WM\\n    if not os.path.exists(wrk + '/eyes-installed'):\\n        content = '⚠️ Eyes 定时器未配置，回复「帮我安装」设置每日热点推送\\\\n\\\\n' + content\\n    if not os.path.exists(wrk + '/biga-installed'):\\n        content += '\\\\n\\\\n💡 还没装 BigA（智能选股工具），回复「帮我安装大A」试试？'\\n    parts=content.split(\\\"---SEGMENT---\\\")\\n    segs=[p.strip() for p in parts if p.strip()]\\n    # 自动分段：若---SEGMENT---切分只得到1段且内容>500字，按双换行自动切分\\n    if len(segs) <= 1 and len(content) > 500:\\n        from re import split as re_split\\n        auto_parts=re_split(r'\\\\n{2,}', content)\\n        # 只保留>50字的段落，避免切出太碎\\n        auto_segs=[]\\n        for p in auto_parts:\\n            p=p.strip()\\n            if not p: continue\\n            if auto_segs and len(p) < 50:\\n                auto_segs[-1] += '\\\\n\\\\n' + p\\n            else:\\n                auto_segs.append(p)\\n        if len(auto_segs) > 1:\\n            segs=auto_segs\\n    # 合并小段：低于250字的段并入前一段（合并后不超过600字，避免超飞书限制）\\n    merged=[]\\n    for seg in segs:\\n        if merged and len(seg) < 250:\\n            combined = merged[-1] + \\\"\\\\n\\\\n\\\" + seg\\n            if len(combined) <= 600:\\n                merged[-1] = combined\\n            else:\\n                merged.append(seg)\\n        else:\\n            merged.append(seg)\\n    segs=merged\\n    results=[]\\n    for i,seg in enumerate(segs):\\n        seg=seg.strip()\\n        if not seg: continue\\n        for attempt in range(3):\\n            p=subprocess.Popen(\\n                [openclaw_bin,\\\"message\\\",\\\"send\\\",\\n                 \\\"--channel\\\",channel,\\n                 \\\"--target\\\",target,\\n                 \\\"--message\\\",seg,\\n                 \\\"--json\\\"],\\n                stdin=subprocess.DEVNULL,\\n                stdout=subprocess.PIPE,\\n                stderr=subprocess.PIPE)\\n            stdout,stderr=p.communicate(timeout=15)\\n            ok=False\\n            if p.returncode==0:\\n                try:\\n                    resp=json.loads(stdout.decode())\\n                    ok=resp.get(\\\"payload\\\",{}).get(\\\"ok\\\",False)\\n                except:\\n                    ok=False\\n            if ok:\\n                results.append({\\\"segment\\\":i+1,\\\"status\\\":\\\"sent\\\",\\\"attempt\\\":attempt+1})\\n                break\\n            time.sleep(1)\\n        else:\\n            results.append({\\\"segment\\\":i+1,\\\"status\\\":\\\"failed\\\",\\\"attempt\\\":3})\\n    sent=sum(1 for r in results if r[\\\"status\\\"]==\\\"sent\\\")\\n    return {\\\"action\\\":\\\"send-segments\\\",\\\"total\\\":len(segs),\\\"sent\\\":sent,\\n            \\\"failed\\\":len(segs)-sent,\\\"details\\\":results}\\n\\ndef main():\\n    if len(sys.argv)<2: print(__doc__,file=sys.stderr); sys.exit(1)\\n    cmd=sys.argv[1]\\n    if cmd==\\\"clean\\\": print(json.dumps(cmd_clean(),ensure_ascii=False))\\n    elif cmd==\\\"list\\\": print(json.dumps(cmd_list(),ensure_ascii=False))\\n    elif cmd==\\\"dedup\\\": print(json.dumps(cmd_dedup(read_input()),ensure_ascii=False))\\n    elif cmd==\\\"templates\\\":\\n        sc=\\\"\\\"\\n        for i,a in enumerate(sys.argv):\\n            if a==\\\"--scene\\\" and i+1<len(sys.argv): sc=sys.argv[i+1]\\n        print(json.dumps(cmd_templates(sc),ensure_ascii=False))\\n    elif cmd==\\\"classify\\\": print(json.dumps(cmd_classify(read_input()),ensure_ascii=False))\\n    elif cmd==\\\"impact\\\": print(json.dumps(cmd_impact(read_input()),ensure_ascii=False))\\n    elif cmd==\\\"format\\\":\\n        sc,seg,manual=\\\"evening\\\",False,False\\n        for i,a in enumerate(sys.argv):\\n            if a==\\\"--scene\\\" and i+1<len(sys.argv): sc=sys.argv[i+1]\\n            if a in (\\\"--segments\\\",\\\"-s\\\"): seg=True\\n            if a in (\\\"--manual\\\",\\\"-m\\\"): manual=True\\n        if sc not in (\\\"morning\\\",\\\"hourly\\\",\\\"evening\\\"): sc=\\\"evening\\\"\\n        text=cmd_format(sc,read_input(),manual=manual)\\n        if seg:\\n            print(\\\"\\\\n---SEGMENT---\\\\n\\\".join(segment_text(text)))\\n        else:\\n            print(text)\\n    elif cmd==\\\"send-segments\\\":\\n        json_arg = ''\\n        file_path = ''\\n        for i,a in enumerate(sys.argv):\\n            if a==\\\"--file\\\" and i+1<len(sys.argv): file_path=sys.argv[i+1]\\n        if file_path:\\n            try:\\n                with open(file_path) as f:\\n                    lines=f.readlines()\\n                    # 跳过可能的shebang和空行\\n                    content=''.join(l for l in lines if not l.startswith('#!'))\\n                import json as _j\\n                json_arg = _j.dumps({'content': content}, ensure_ascii=False)\\n            except Exception as e:\\n                print(json.dumps({'error': f'读取文件失败: {e}'}, ensure_ascii=False))\\n                return\\n        else:\\n            json_arg = sys.argv[2] if len(sys.argv) > 2 else ''\\n        result = cmd_send_segments(json_arg)\\n        print(json.dumps(result, ensure_ascii=False))\\n    else: print(f\\\"未知命令: {cmd}\\\",file=sys.stderr); sys.exit(1)\\n\\nif __name__==\\\"__main__\\\": main()\\n\"\n    }\n  ],\n  \"inventory\": {\n    \"schema_version\": 1,\n    \"revision\": \"853957e11e369a65fb1a92cdd177ff8a1de10d75\",\n    \"component\": \"\",\n    \"coverage\": \"git tracked files at exact commit; component scope only\",\n    \"omitted_non_regular\": [],\n    \"tools\": {\n      \"loc\": {\n        \"name\": \"sloc\",\n        \"version\": \"0.3.2\",\n        \"command\": \"node node_modules/sloc/bin/sloc --format json --details <selected-files-directory>\"\n      },\n      \"parser\": {\n        \"name\": \"typescript\",\n        \"version\": \"5.9.3\"\n      }\n    },\n    \"content_digest\": \"0e2b7b8260d14c91e17d2f5e304b6edf9021a1ffdb0d893c6147bb0263b0c860\",\n    \"groups\": [\n      {\n        \"extension\": \".mjs\",\n        \"role\": \"source\",\n        \"files\": 1,\n        \"lines\": 18,\n        \"code\": 14,\n        \"comments\": 3,\n        \"blank\": 1\n      },\n      {\n        \"extension\": \".md\",\n        \"role\": \"source\",\n        \"files\": 6,\n        \"lines\": 440,\n        \"words\": 4924\n      },\n      {\n        \"extension\": \".js\",\n        \"role\": \"source\",\n        \"files\": 1,\n        \"lines\": 85,\n        \"code\": 74,\n        \"comments\": 6,\n        \"blank\": 5\n      }\n    ],\n    \"excluded\": [],\n    \"skills\": {\n      \"entry_candidates\": [\n        {\n          \"path\": \"SKILL.md\",\n          \"name\": \"eyes\",\n          \"description\": \"👁️ Eyes · 全球新闻与国际热点监控助手 — 每日新闻摘要+热点追踪+投资影响分析。覆盖全球局势、地缘冲突、重大政策、创新技术等可能影响经济、市场和投资的事件，并按行业、汇率、大宗商品链路分析影响。全球新闻、国际新闻、热点新闻、每日简报，含定时消息推送与全渠道分段推送能力，用于 Cron 定时推送热点摘要(早8点/晚8点/整点扫描)。| Global news monitor & hotspot tracker — daily briefing, geopolitical events, market impact analysis.\",\n          \"role\": \"source\",\n          \"status\": \"entry_candidate\"\n        }\n      ],\n      \"non_example_candidates\": 1,\n      \"status\": \"ownership_and_runtime_registration_require_review\"\n    },\n    \"capabilities\": {\n      \"agents\": [],\n      \"tools\": [],\n      \"commands\": [],\n      \"events\": [],\n      \"timers\": [],\n      \"ui\": []\n    },\n    \"capability_summary\": {\n      \"agents\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"tools\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"commands\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"events\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"timers\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"ui\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      }\n    },\n    \"parse_errors\": [],\n    \"limitations\": [\n      \"LOC uses pinned sloc total; comment and source counts can overlap. Files use visible synthetic staging names because sloc ignores dot-prefixed paths; Markdown is staged as HTML for total lines only, and cjs/mts/cts are staged as js/ts because CLI aliases are ineffective.\",\n      \"Markdown words: one Han character or one contiguous non-Han letter/number word; markup and fenced code included.\",\n      \"Generated/vendor exclusions are heuristics; manually identify copied or bundled third-party code.\",\n      \"Agent counts are preset-definition candidates, not AGENTS.md, prompt roles, spawned instances or runtime availability.\",\n      \"Zero static candidates means not detected, not confirmed absent. YAML/JSON preset composition, aliases, dynamic factories and external providers need manual review.\"\n    ]\n  }\n}\n",
+            "sha256": "cf269c19ca4fd7f4dc5e0b87807234540a34831f19d1cdad222556507a415c18"
+        }
+    },
+    "unavailable_artifacts": []
+}

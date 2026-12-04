@@ -1,0 +1,428 @@
+{
+    "schema_version": 4,
+    "id": "249484833690ad7f3300e14e861b6971",
+    "identity": "github:1255088873:dsh-plugin",
+    "slug": "xinchen03--minta--dsh-plugin",
+    "data": {
+        "catalog.plugins": {
+            "id": "github:1255088873:dsh-plugin",
+            "repository_id": 1255088873,
+            "component_id": "dsh-plugin",
+            "repository": "xinchen03/minta",
+            "path": "dsh-plugin",
+            "aliases": [],
+            "name": "Minta DSH 插件",
+            "entry_type": "plugin",
+            "technical_category": "memory-knowledge",
+            "business_category": "research-knowledge",
+            "tags": [],
+            "availability": "unknown",
+            "research_depth": "source",
+            "fingerprints": {
+                "directory": "d0e153ce41be2d15f1fdb4acb368e4898376fce2293c9b3a8409022458dd5a7d",
+                "code": "4255d6eec620361e76a52b5eb24608478a3c6835",
+                "maintenance": "2ef1d0d684389cb3f1b0d5599bea3d55684bcba6447b8b80283b8cb86b8b4da0"
+            },
+            "sources": [
+                {
+                    "id": "2026-12-04-03-github-1255088873-dsh-plugin-directory-0",
+                    "url": "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin",
+                    "revision": "c7dc134badff50782372bcfab426033d029ab49d",
+                    "retrieved_at": "2026-12-04T03:51:54.456Z",
+                    "membership": "present"
+                }
+            ],
+            "evidence": [
+                {
+                    "id": "2026-12-04-03-github-1255088873-dsh-plugin-author",
+                    "kind": "author_claim",
+                    "url": "https://github.com/xinchen03/minta/blob/4255d6eec620361e76a52b5eb24608478a3c6835/dsh-plugin/README.md",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/xinchen03/minta",
+                            "commit": "4255d6eec620361e76a52b5eb24608478a3c6835",
+                            "path": "dsh-plugin/README.md",
+                            "content_sha256": "39784bf6a12c3354c4c74c6bd1879d4c176315a96443e4ab4db38f7e28a99b2f"
+                        }
+                    ],
+                    "revision": "4255d6eec620361e76a52b5eb24608478a3c6835",
+                    "captured_at": "2026-12-04T03:51:54.456Z",
+                    "summary": "用 Cordis Skill 与独立引擎为 DSH 提供跨会话记忆工作流。",
+                    "artifact": "data/runs/2026-12-04-03/xinchen03--minta--dsh-plugin/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "功能摘要根据作者固定版本材料归纳，不是逐字引文或独立效果验证。"
+                    ]
+                },
+                {
+                    "id": "2026-12-04-03-github-1255088873-dsh-plugin-source",
+                    "kind": "source_inspection",
+                    "url": "https://github.com/xinchen03/minta/blob/4255d6eec620361e76a52b5eb24608478a3c6835/dsh-plugin/lib/index.js",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/xinchen03/minta",
+                            "commit": "4255d6eec620361e76a52b5eb24608478a3c6835",
+                            "path": "dsh-plugin/lib/index.js",
+                            "content_sha256": "00d95c1a4fb1f778c6a2653a350db1b5d4166f7d925c1b898b308d0f461c356c"
+                        },
+                        {
+                            "repository_url": "https://github.com/xinchen03/minta",
+                            "commit": "4255d6eec620361e76a52b5eb24608478a3c6835",
+                            "path": "dsh-plugin/README.md",
+                            "content_sha256": "39784bf6a12c3354c4c74c6bd1879d4c176315a96443e4ab4db38f7e28a99b2f"
+                        }
+                    ],
+                    "revision": "4255d6eec620361e76a52b5eb24608478a3c6835",
+                    "captured_at": "2026-12-04T03:51:54.456Z",
+                    "summary": "核查 dsh-plugin/lib/index.js、dsh-plugin/README.md；项目记忆由独立引擎保存，宿主提供按需工具连接、治理 Skill 与启动日志。",
+                    "artifact": "data/runs/2026-12-04-03/xinchen03--minta--dsh-plugin/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "只评估固定源码中的宿主接入与通用工作流，未启动目标组件。",
+                        "只执行本工程的统计和结构验证；没有执行目标插件、测试、安装或真实宿主验收。",
+                        "GitHub/npm 活跃度只作采集背景，未核实独立用户采用或同条件收益对照。"
+                    ]
+                }
+            ],
+            "findings": [
+                {
+                    "id": "scenario",
+                    "topic": "positioning",
+                    "basis": "interpretation",
+                    "text": "跨会话接手项目时，需要找回先前决定并确认更正。",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1255088873-dsh-plugin-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1255088873:dsh-plugin",
+                            "area": "code",
+                            "fingerprint": "4255d6eec620361e76a52b5eb24608478a3c6835"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:51:54.456Z",
+                    "status": "current"
+                },
+                {
+                    "id": "mechanism",
+                    "topic": "mechanism",
+                    "basis": "supported",
+                    "text": "项目记忆由独立引擎保存，宿主提供按需工具连接、治理 Skill 与启动日志。",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1255088873-dsh-plugin-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1255088873:dsh-plugin",
+                            "area": "code",
+                            "fingerprint": "4255d6eec620361e76a52b5eb24608478a3c6835"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:51:54.456Z",
+                    "status": "current"
+                },
+                {
+                    "id": "scope",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "只评估固定源码中的宿主接入与通用工作流，未启动目标组件。",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1255088873-dsh-plugin-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1255088873:dsh-plugin",
+                            "area": "code",
+                            "fingerprint": "4255d6eec620361e76a52b5eb24608478a3c6835"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:51:54.456Z",
+                    "status": "current"
+                },
+                {
+                    "id": "distribution",
+                    "topic": "engineering",
+                    "basis": "supported",
+                    "text": "子包的 Cordis bundle 连接单独部署的 Minta 引擎。",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1255088873-dsh-plugin-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1255088873:dsh-plugin",
+                            "area": "code",
+                            "fingerprint": "4255d6eec620361e76a52b5eb24608478a3c6835"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:51:54.456Z",
+                    "status": "current"
+                },
+                {
+                    "id": "dependencies",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "#### 启动与依赖\n\n| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |\n| --- | --- | --- | --- |\n| DSH Cordis | 是 | 挂载 Host 与 MCP 客户端 | 宿主无注册入口 |\n| Minta 引擎 | 是 | 检索与收件箱 | 工具不可用，启动日志提示 |",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1255088873-dsh-plugin-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1255088873:dsh-plugin",
+                            "area": "code",
+                            "fingerprint": "4255d6eec620361e76a52b5eb24608478a3c6835"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:51:54.456Z",
+                    "status": "current"
+                },
+                {
+                    "id": "cost",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "#### 成本\n\n| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |\n| --- | --- | --- | --- |\n| 运行 | 独立服务与模型资源 | 维护环境与权限 | 累计消耗待测 |\n| 复核 | 存储与日志 | 审阅更正与可见标题 | 确认耗时待测 |",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1255088873-dsh-plugin-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1255088873:dsh-plugin",
+                            "area": "code",
+                            "fingerprint": "4255d6eec620361e76a52b5eb24608478a3c6835"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:51:54.456Z",
+                    "status": "current"
+                },
+                {
+                    "id": "adoption",
+                    "topic": "adoption",
+                    "basis": "interpretation",
+                    "text": "[Q03](#research-q03) 先观察虚构记录的检索、修正及日志范围。",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1255088873-dsh-plugin-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1255088873:dsh-plugin",
+                            "area": "code",
+                            "fingerprint": "4255d6eec620361e76a52b5eb24608478a3c6835"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:51:54.456Z",
+                    "status": "current"
+                },
+                {
+                    "id": "value",
+                    "topic": "business_value",
+                    "basis": "interpretation",
+                    "text": "#### 效果\n\n| 效果项 | 当前证据支持 | 尚不能确定 |\n| --- | --- | --- |\n| 上下文连续性 | Skill 提供显式检索提示 | 真实检索命中率 |\n| 错误更正 | 等待用户确认的流程约定 | 服务各入口的权限执行 |",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1255088873-dsh-plugin-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1255088873:dsh-plugin",
+                            "area": "code",
+                            "fingerprint": "4255d6eec620361e76a52b5eb24608478a3c6835"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:51:54.456Z",
+                    "status": "current"
+                },
+                {
+                    "id": "engineering",
+                    "topic": "engineering",
+                    "basis": "interpretation",
+                    "text": "检索与人工确认相结合，可能减少反复说明，又保留更正来源。",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1255088873-dsh-plugin-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1255088873:dsh-plugin",
+                            "area": "code",
+                            "fingerprint": "4255d6eec620361e76a52b5eb24608478a3c6835"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:51:54.456Z",
+                    "status": "current"
+                },
+                {
+                    "id": "contribution",
+                    "topic": "mechanism",
+                    "basis": "supported",
+                    "text": "[Q01](#research-q01) Cordis Host 注册可由用户或模型调用的记忆治理 Skill，并在会话启动时后台请求引擎状态。仓库文档将 MCP 工具连接单列为另一条 Cordis 配置，记忆服务需单独部署。",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1255088873-dsh-plugin-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1255088873:dsh-plugin",
+                            "area": "code",
+                            "fingerprint": "4255d6eec620361e76a52b5eb24608478a3c6835"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:51:54.456Z",
+                    "status": "current"
+                },
+                {
+                    "id": "critical_question",
+                    "topic": "limitations",
+                    "basis": "design_limit",
+                    "text": "[Q02](#research-q02) 后台请求缺省指向本机，状态调用带 API Key，近期公开记忆标题被写入 Host 日志，源码没有把它放进模型上下文，也没有配置请求超时。检索和生成收件箱条目依靠 Skill 指引与可用的 MCP 工具，主记忆确认是流程约定。",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1255088873-dsh-plugin-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1255088873:dsh-plugin",
+                            "area": "code",
+                            "fingerprint": "4255d6eec620361e76a52b5eb24608478a3c6835"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:51:54.456Z",
+                    "status": "current"
+                },
+                {
+                    "id": "innovation_hypothesis",
+                    "topic": "engineering",
+                    "basis": "unverified",
+                    "text": "[Q03](#research-q03) 检索与人工确认相结合，可能减少反复说明，又保留更正来源。",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1255088873-dsh-plugin-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1255088873:dsh-plugin",
+                            "area": "code",
+                            "fingerprint": "4255d6eec620361e76a52b5eb24608478a3c6835"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:51:54.456Z",
+                    "status": "current"
+                }
+            ],
+            "last_checked_at": "2026-12-04T03:51:54.456Z",
+            "innovation_scores": {
+                "rubric": "innovation-v1",
+                "revision": "4255d6eec620361e76a52b5eb24608478a3c6835",
+                "reviewed_at": "2026-12-04T03:51:54.456Z",
+                "status": "current",
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1255088873:dsh-plugin",
+                        "area": "code",
+                        "fingerprint": "4255d6eec620361e76a52b5eb24608478a3c6835"
+                    }
+                ],
+                "technical": {
+                    "criteria": {
+                        "novelty": 9,
+                        "mechanism": 8,
+                        "transferability": 5,
+                        "simplification": 4
+                    },
+                    "basis": "interpretation",
+                    "rationale": "[Q01](#research-q01) 宿主接通独立记忆引擎；[Q02](#research-q02) 安装主要复用现有工具接口与 Skill，跨宿主迁移和失败处理仅有有限依据。",
+                    "score": 26,
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1255088873-dsh-plugin-source"
+                    ]
+                },
+                "business": {
+                    "criteria": {
+                        "workflow": 18,
+                        "delivery": 8,
+                        "reach": 5,
+                        "economics": null
+                    },
+                    "basis": "interpretation",
+                    "rationale": "[Q03](#research-q03) 有明确的交接和更正流程；额外引擎、凭据和日志维护成本未知，实际检索质量未经验证。",
+                    "score": null,
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1255088873-dsh-plugin-source"
+                    ]
+                }
+            },
+            "recommendation": {
+                "rubric": "adoption-v1",
+                "decision": "observe",
+                "reason": "接手项目且需跨会话找回和更正旧决定的协作者，可用虚构记录观察检索是否返回正确版本。相比手工翻查台账，记忆引擎可在新会话检索候选记录，治理 Skill 为更正提供操作约定。若检索结果与台账不一致、更正责任不清或日志出现本不该记录的标题，就停止试用并恢复以人工项目台账为准。",
+                "criteria": {
+                    "scenario": {
+                        "score": 15,
+                        "rationale": "[Q03](#research-q03) 接手工作的人反复查找、核对和更正旧决定，可对照人工台账确认是否找对记录；需求明确，重复失败的实际后果未测。"
+                    },
+                    "advantage": {
+                        "score": 6,
+                        "rationale": "[Q01](#research-q01) 跨会话连接和工作流可少走人工翻查一步；相对可审计台账，能否可靠找到更正后的记录仍无验证，先取局部入口价值。"
+                    },
+                    "evidence": {
+                        "score": 13,
+                        "rationale": "[Q02](#research-q02) 状态调用、Host 日志及 Skill 对 MCP 工具的依赖解释了桥接边界；[Q03](#research-q03) 的合成记录对照未运行，检索和更正准确性仍空缺。"
+                    },
+                    "cost": {
+                        "score": 5,
+                        "rationale": "[Q02](#research-q02) 独立引擎、凭据和近期标题写入日志各需维护，状态请求缺少超时配置；[Q03](#research-q03) 尚缺退出后记录与日志保留的验证。"
+                    }
+                },
+                "score": 39,
+                "revision": "4255d6eec620361e76a52b5eb24608478a3c6835",
+                "reviewed_at": "2026-12-04T03:51:54.456Z",
+                "status": "current",
+                "evaluator": "ai",
+                "evidence_ids": [
+                    "2026-12-04-03-github-1255088873-dsh-plugin-source"
+                ],
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1255088873:dsh-plugin",
+                        "area": "code",
+                        "fingerprint": "4255d6eec620361e76a52b5eb24608478a3c6835"
+                    }
+                ]
+            }
+        },
+        "publication.records": {
+            "id": "github:1255088873:dsh-plugin",
+            "repository": "xinchen03/minta",
+            "path": "dsh-plugin",
+            "revision": "4255d6eec620361e76a52b5eb24608478a3c6835",
+            "fingerprints": {
+                "directory": "d0e153ce41be2d15f1fdb4acb368e4898376fce2293c9b3a8409022458dd5a7d",
+                "code": "4255d6eec620361e76a52b5eb24608478a3c6835",
+                "maintenance": "2ef1d0d684389cb3f1b0d5599bea3d55684bcba6447b8b80283b8cb86b8b4da0"
+            },
+            "source_urls": [
+                "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin"
+            ],
+            "status": "complete",
+            "checked_at": "2026-12-04T03:11:41Z",
+            "analysis_sha256": "f4492d3e8471aa943e7e0b5d8df6133db42230c204a3d4b654491564b4f261e5"
+        },
+        "publication.metadata": "data/catalog/xinchen03--minta--dsh-plugin/meta.json",
+        "publication.summaries": {
+            "text": "用 Cordis Skill 与独立引擎为 DSH 提供跨会话记忆工作流。",
+            "revision": "4255d6eec620361e76a52b5eb24608478a3c6835",
+            "source_url": "https://github.com/xinchen03/minta/blob/4255d6eec620361e76a52b5eb24608478a3c6835/dsh-plugin/README.md"
+        },
+        "publication.capabilities": {
+            "revision": "4255d6eec620361e76a52b5eb24608478a3c6835",
+            "items": {
+                "Skill": "用 Cordis Skill 与独立引擎为 DSH 提供跨会话记忆工作流。"
+            },
+            "table": "| 能力 | 主要用途 | 使用条件与边界 |\n| --- | --- | --- |\n| 记忆治理 Skill | 提示检索和收件箱流程 | 依赖模型遵循提示 |\n| 启动预热 | 探查服务并写日志 | 未将标题注入模型上下文 |"
+        },
+        "publication.advice": {
+            "revision": "4255d6eec620361e76a52b5eb24608478a3c6835",
+            "text": "[Q03](#research-q03) 先观察虚构记录的检索、修正及日志范围。"
+        },
+        "registry": "data/plugins/xinchen03--minta--dsh-plugin",
+        "reports": "# Minta DSH 插件\n\n> 用 Cordis Skill 与独立引擎为 DSH 提供跨会话记忆工作流。\n\n## 研究范围\n\n- **仓库**：[xinchen03/minta](https://github.com/xinchen03/minta)\n- **版本号**：0.2.2（[固定提交 4255d6eec620361e76a52b5eb24608478a3c6835](https://github.com/xinchen03/minta/tree/4255d6eec620361e76a52b5eb24608478a3c6835)）\n- **版本日期**：2026-10-07（固定提交日期，北京时间；不是包发布日期）\n\n## 结论状态\n\n已核对固定源码。使用效果与兼容性尚需独立验证。\n\n## 洞察短评\n\n- **用途**：跨会话接手项目时，需要找回先前决定并确认更正。\n- **亮点**：[Q01](#research-q01) Cordis Host 注册可由用户或模型调用的记忆治理 Skill，并在会话启动时后台请求引擎状态。仓库文档将 MCP 工具连接单列为另一条 Cordis 配置，记忆服务需单独部署。\n- **思考**：[Q02](#research-q02) 后台请求缺省指向本机，状态调用带 API Key，近期公开记忆标题被写入 Host 日志，源码没有把它放进模型上下文，也没有配置请求超时。检索和生成收件箱条目依靠 Skill 指引与可用的 MCP 工具，主记忆确认是流程约定。\n- **建议**：[Q03](#research-q03) 检索与人工确认相结合，可能减少反复说明，又保留更正来源。\n\n采用建议：[Q03](#research-q03) 先观察虚构记录的检索、修正及日志范围。\n\n## 核心贡献\n\n[Q01](#research-q01) Cordis Host 注册可由用户或模型调用的记忆治理 Skill，并在会话启动时后台请求引擎状态。仓库文档将 MCP 工具连接单列为另一条 Cordis 配置，记忆服务需单独部署。\n\n## 关键质疑\n\n[Q02](#research-q02) 后台请求缺省指向本机，状态调用带 API Key，近期公开记忆标题被写入 Host 日志，源码没有把它放进模型上下文，也没有配置请求超时。检索和生成收件箱条目依靠 Skill 指引与可用的 MCP 工具，主记忆确认是流程约定。\n\n<a id=\"innovation\"></a>\n\n## 重点创新推演与最小验证\n\n[Q03](#research-q03) 检索与人工确认相结合，可能减少反复说明，又保留更正来源。\n\n用两次独立会话的虚构记录对照人工决策台账\n\n## 场景与替代办法\n\n跨会话接手项目时，需要找回先前决定并确认更正。\n\n人工决策台账可以作为可审计的基准。\n\n## 依赖与流程\n\n#### 启动与依赖\n\n| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |\n| --- | --- | --- | --- |\n| DSH Cordis | 是 | 挂载 Host 与 MCP 客户端 | 宿主无注册入口 |\n| Minta 引擎 | 是 | 检索与收件箱 | 工具不可用，启动日志提示 |\n\n#### 启动步骤\n\n| 步骤 | 执行者与动作 | 成功判据或失败处理 |\n| --- | --- | --- |\n| 准备虚构项目 | 维护者建立独立测试记录 | 记录可随时丢弃 |\n| 核对两次会话 | 试用者查询并更正一条决定 | 对照人工台账确认变更 |\n\n## 成本与效果\n\n#### 成本\n\n| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |\n| --- | --- | --- | --- |\n| 运行 | 独立服务与模型资源 | 维护环境与权限 | 累计消耗待测 |\n| 复核 | 存储与日志 | 审阅更正与可见标题 | 确认耗时待测 |\n\n#### 效果\n\n| 效果项 | 当前证据支持 | 尚不能确定 |\n| --- | --- | --- |\n| 上下文连续性 | Skill 提供显式检索提示 | 真实检索命中率 |\n| 错误更正 | 等待用户确认的流程约定 | 服务各入口的权限执行 |\n\n## 研究问题与完整回答\n\n**插件研究总目标**：确认Minta DSH 插件的宿主行为、数据边界及成熟度。\n\n<a id=\"research-q01\"></a>\n\n### Q01 · 宿主和远端服务分别承担什么？\n\n**研究主题**：场景与需求、功能与机制、贡献与相对优势\n\n#### 完整回答\n\nCordis Host 注册可由用户或模型调用的记忆治理 Skill，并在会话启动时后台请求引擎状态。仓库文档将 MCP 工具连接单列为另一条 Cordis 配置，记忆服务需单独部署。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[dsh-plugin/lib/index.js:66-84](https://github.com/xinchen03/minta/blob/4255d6eec620361e76a52b5eb24608478a3c6835/dsh-plugin/lib/index.js#L66-L84)\n\nHost 注册技能与会话事件。\n\n<details>\n<summary>查看原文（19行）</summary>\n\n```text\nexport function apply(ctx) {\n  // Runtime skills: register into the calling context's layer.\n  const skills = ctx.get('skills');\n  if (skills !== undefined && typeof skills.register === 'function') {\n    try {\n      skills.register(SKILL_MEMORY_GOVERNANCE);\n    } catch (error) {\n      ctx.logger?.warn(`minta plugin: skill registration failed: ${String(error)}`);\n    }\n  }\n\n  // Session-start edge: rehydrate memory awareness before the first answer.\n  ctx.on('agent/session-start', ({ agent }) => {\n    ctx.logger?.info(`minta plugin: session-start for agent ${agent?.id ?? agent}`);\n    void prewarm(ctx);\n  });\n}\n\nexport default { name, apply };\n```\n\n</details>\n\n**依据 2 · 作者声明**：[dsh-plugin/README.md:10-20](https://github.com/xinchen03/minta/blob/4255d6eec620361e76a52b5eb24608478a3c6835/dsh-plugin/README.md#L10-L20)\n\n列出官方 MCP 客户端、Host 与独立引擎。\n\n<details>\n<summary>查看原文（11行）</summary>\n\n```text\n\n- `mcp-client-minta` — official `@deepseek-ai/dsh-mcp-client` wired to the local\n  Minta engine's streamable-HTTP endpoint (its 13 Community `minta_*` tools reach the agent).\n- `minta-plugin` — this package as a real Cordis plugin. At mount it registers a\n  runtime skill (`minta-memory-governance`, content derived from the Minta\n  interaction guide) and a `agent/session-start` hook that prewarms engine\n  health + recent memory over the Minta REST API (fail-open: an unreachable\n  engine never breaks a session).\n\nThe memory engine itself is a separately deployed service (see Prerequisites);\nthe plugin is a thin DSH-native surface over it. See `docs/dsh-integration.md`\n```\n\n</details>\n\n<a id=\"research-q02\"></a>\n\n### Q02 · 会话开始是否已经载入记忆及确认写入？\n\n**研究主题**：缺陷与关键质疑、依赖、兼容与流程、工程质量与复用\n\n#### 完整回答\n\n后台请求缺省指向本机，状态调用带 API Key，近期公开记忆标题被写入 Host 日志，源码没有把它放进模型上下文，也没有配置请求超时。检索和生成收件箱条目依靠 Skill 指引与可用的 MCP 工具，主记忆确认是流程约定。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[dsh-plugin/lib/index.js:43-63](https://github.com/xinchen03/minta/blob/4255d6eec620361e76a52b5eb24608478a3c6835/dsh-plugin/lib/index.js#L43-L63)\n\n两次 REST 请求产生日志和异常提示。\n\n<details>\n<summary>查看原文（21行）</summary>\n\n```text\nasync function prewarm(ctx) {\n  // Engine health + recent memory overview. Fail-open: an unreachable engine\n  // must never break a session.\n  try {\n    const statusResponse = await fetch(`${API_BASE}/api/autopilot/status`, {\n      headers: { 'x-api-key': process.env.MINTA_API_KEY ?? '' },\n    });\n    if (!statusResponse.ok) {\n      throw new Error(`engine status HTTP ${statusResponse.status}; set MINTA_API_KEY`);\n    }\n    const status = await statusResponse.json();\n    const freshest = await fetch(`${API_BASE}/api/contextObjects/public?limit=5`).then((r) => r.json());\n    const titles = Array.isArray(freshest)\n      ? freshest.map((o) => o.title ?? o.id ?? '?').join(' | ')\n      : '(no recent public memory)';\n    ctx.logger?.info(\n      `minta plugin: engine ${status.mode} (active=${status.active === true}); recent memory: ${titles}`,\n    );\n  } catch (error) {\n    ctx.logger?.warn(`minta plugin: prewarm skipped (engine unreachable, fail-open): ${error?.message ?? error}`);\n  }\n```\n\n</details>\n\n**依据 2 · 源码核查**：[dsh-plugin/lib/index.js:20-38](https://github.com/xinchen03/minta/blob/4255d6eec620361e76a52b5eb24608478a3c6835/dsh-plugin/lib/index.js#L20-L38)\n\n描述先检索、写收件箱、由用户确认的约定。\n\n<details>\n<summary>查看原文（19行）</summary>\n\n```text\n  content: [\n    '## Minta memory governance',\n    '',\n    'Minta is a lifecycle-aware memory layer. If the mcp__minta__* tools are present, follow these conventions instead of keeping knowledge only in the conversation:',\n    '',\n    '**Before answering about prior work, past decisions, or project history**:',\n    '1. Search first: call `minta_search_context` rather than asking the user to restate.',\n    '2. For a named slot (e.g. a project or active experiment), call `minta_get_pack` to load the whole pack.',\n    '3. If the engine suggests memory exists, call `minta_autopilot_preflight` so the loop read decision is logged.',\n    '',\n    '**After a substantive turn** (a decision, a new fact, a resolved conflict):',\n    '4. Append a short entry with `minta_append_inbox`. Never write into the master memory directly — the user confirms from the inbox.',\n    '5. When the user corrects you (\"不对\", \"应该先…\", \"和上次的不一样\"), treat it as a correction signal: this belongs in the inbox for the counter-example pipeline, and future behavior should change once confirmed.',\n    '',\n    '**Hygiene rules**:',\n    '6. Redundancy (\"这个和上次说的一样\") → suggest a merge via the lifecycle scan rather than storing duplicates.',\n    '7. If the engine is unreachable, say memory is unavailable — never fabricate remembered content.',\n    '8. You propose, the user decides: the inbox is the only write path.',\n  ].join('\\n'),\n```\n\n</details>\n\n**依据 3 · 作者声明**：[dsh-plugin/README.md:117-127](https://github.com/xinchen03/minta/blob/4255d6eec620361e76a52b5eb24608478a3c6835/dsh-plugin/README.md#L117-L127)\n\n区分当前交付和后置自动行为。\n\n<details>\n<summary>查看原文（11行）</summary>\n\n```text\nShipped: MCP wiring, runtime skill registration, session-start prewarm.\n\nNot here yet (and why):\n- **Automatic pre/post-flight per turn** — DeepSeek Harness 0.1.1-rc.2 exposes\n  no per-step or turn-end agent events, so per-message autopilot stays a\n  model-facing tool call (`minta_autopilot_preflight` / `minta_autopilot_postflight`,\n  instructed by the registered skill) rather than a hidden automatic hook.\n- **Prompt injection of the prewarm result** — the profile-level plugin cannot\n  safely shadow the deployment persona (the prompt registry owns that slot);\n  prewarm currently logs engine state, and the agent reads memory on demand\n  through the MCP tools.\n```\n\n</details>\n\n<a id=\"research-q03\"></a>\n\n### Q03 · 怎样判断值得引入额外的记忆服务？\n\n**研究主题**：效果与总成本、采用判断、新假设与验证\n\n#### 完整回答\n\n用虚构项目决策测试跨会话检索与更正，人工检查检索命中和主记录的变更责任。额外成本包括 Minta 服务的运行、日志治理和人工复核。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[dsh-plugin/lib/index.js:25-37](https://github.com/xinchen03/minta/blob/4255d6eec620361e76a52b5eb24608478a3c6835/dsh-plugin/lib/index.js#L25-L37)\n\n提供检索、纠错和人工确认三个可检查环节。\n\n<details>\n<summary>查看原文（13行）</summary>\n\n```text\n    '**Before answering about prior work, past decisions, or project history**:',\n    '1. Search first: call `minta_search_context` rather than asking the user to restate.',\n    '2. For a named slot (e.g. a project or active experiment), call `minta_get_pack` to load the whole pack.',\n    '3. If the engine suggests memory exists, call `minta_autopilot_preflight` so the loop read decision is logged.',\n    '',\n    '**After a substantive turn** (a decision, a new fact, a resolved conflict):',\n    '4. Append a short entry with `minta_append_inbox`. Never write into the master memory directly — the user confirms from the inbox.',\n    '5. When the user corrects you (\"不对\", \"应该先…\", \"和上次的不一样\"), treat it as a correction signal: this belongs in the inbox for the counter-example pipeline, and future behavior should change once confirmed.',\n    '',\n    '**Hygiene rules**:',\n    '6. Redundancy (\"这个和上次说的一样\") → suggest a merge via the lifecycle scan rather than storing duplicates.',\n    '7. If the engine is unreachable, say memory is unavailable — never fabricate remembered content.',\n    '8. You propose, the user decides: the inbox is the only write path.',\n```\n\n</details>\n\n**依据 2 · 源码核查**：[dsh-plugin/lib/index.js:43-63](https://github.com/xinchen03/minta/blob/4255d6eec620361e76a52b5eb24608478a3c6835/dsh-plugin/lib/index.js#L43-L63)\n\n记录引擎健康与近期标题。\n\n<details>\n<summary>查看原文（21行）</summary>\n\n```text\nasync function prewarm(ctx) {\n  // Engine health + recent memory overview. Fail-open: an unreachable engine\n  // must never break a session.\n  try {\n    const statusResponse = await fetch(`${API_BASE}/api/autopilot/status`, {\n      headers: { 'x-api-key': process.env.MINTA_API_KEY ?? '' },\n    });\n    if (!statusResponse.ok) {\n      throw new Error(`engine status HTTP ${statusResponse.status}; set MINTA_API_KEY`);\n    }\n    const status = await statusResponse.json();\n    const freshest = await fetch(`${API_BASE}/api/contextObjects/public?limit=5`).then((r) => r.json());\n    const titles = Array.isArray(freshest)\n      ? freshest.map((o) => o.title ?? o.id ?? '?').join(' | ')\n      : '(no recent public memory)';\n    ctx.logger?.info(\n      `minta plugin: engine ${status.mode} (active=${status.active === true}); recent memory: ${titles}`,\n    );\n  } catch (error) {\n    ctx.logger?.warn(`minta plugin: prewarm skipped (engine unreachable, fail-open): ${error?.message ?? error}`);\n  }\n```\n\n</details>\n\n#### 缺口\n\n- 尚无宿主环境和隔离引擎的独立观察\n  **影响**：跨会话质量、失败耗时和日志内容仍不确定\n  **进一步探讨**：用两次独立会话的虚构记录对照人工决策台账\n\n## 工程统计\n\n统计范围：git tracked files at exact commit; component scope only；组件：dsh-plugin；内容摘要：449abe40fca10aea1ccf8fef95de476294693b4ed9caa811989b3c20bf7815f5。sloc 0.3.2，TypeScript 5.9.3。\n\n仅统计 Markdown 和指定的 JavaScript／TypeScript 扩展名；Python 等其他语言不纳入，表格不代表全语言代码规模。\n\n| 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |\n|---|---|---:|---:|---:|---:|---:|\n| .js | source | 1 | 84 | 62 | 16 | — |\n| .md | source | 1 | 127 | — | — | 776 |\n\n排除 0 项，解析错误 0 项；默认排除规则是启发式，源文件与打包产物可能重复，不能从行数推算原创量或工时。Markdown 字数与代码行分别计量，未知不填0。\n\n## 能力清单\n\n| 能力 | 主要用途 | 使用条件与边界 |\n| --- | --- | --- |\n| 记忆治理 Skill | 提示检索和收件箱流程 | 依赖模型遵循提示 |\n| 启动预热 | 探查服务并写日志 | 未将标题注入模型上下文 |\n\n## 工程亮点\n\n检索与人工确认相结合，可能减少反复说明，又保留更正来源。\n\n## 验证与边界\n\n- 已检查：作者 README、包清单、源码路径 dsh-plugin/lib/index.js、dsh-plugin/README.md 及固定范围 inventory；组件：dsh-plugin。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。\n- 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。\n- 边界：只评估固定源码中的宿主接入与通用工作流，未启动目标组件。\n- 下一步：用两次独立会话的虚构记录对照人工决策台账\n"
+    },
+    "artifacts": {
+        "data/runs/2026-12-04-03/xinchen03--minta--dsh-plugin/REVIEWED-SOURCE.json": {
+            "content": "{\n  \"repository\": \"xinchen03/minta\",\n  \"revision\": \"4255d6eec620361e76a52b5eb24608478a3c6835\",\n  \"component\": \"dsh-plugin\",\n  \"inspected_paths\": [\n    \"dsh-plugin/README.md\",\n    \"dsh-plugin/package.json\",\n    \"README.md\",\n    \"dsh-plugin/lib/index.js\"\n  ],\n  \"research_questions\": {\n    \"goal\": \"确认Minta DSH 插件的宿主行为、数据边界及成熟度。\",\n    \"questions\": [\n      {\n        \"id\": \"Q01\",\n        \"topics\": [\n          \"scenario\",\n          \"mechanism\",\n          \"contribution\"\n        ],\n        \"question\": \"宿主和远端服务分别承担什么？\",\n        \"answer\": \"Cordis Host 注册可由用户或模型调用的记忆治理 Skill，并在会话启动时后台请求引擎状态。仓库文档将 MCP 工具连接单列为另一条 Cordis 配置，记忆服务需单独部署。\",\n        \"evidence\": [\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"dsh-plugin/lib/index.js\",\n            \"line_start\": 66,\n            \"line_end\": 84,\n            \"observation\": \"Host 注册技能与会话事件。\"\n          },\n          {\n            \"kind\": \"author_claim\",\n            \"source_path\": \"dsh-plugin/README.md\",\n            \"line_start\": 10,\n            \"line_end\": 20,\n            \"observation\": \"列出官方 MCP 客户端、Host 与独立引擎。\"\n          }\n        ],\n        \"unknowns\": [],\n        \"status\": \"answered\"\n      },\n      {\n        \"id\": \"Q02\",\n        \"topics\": [\n          \"limitations\",\n          \"dependencies\",\n          \"engineering\"\n        ],\n        \"question\": \"会话开始是否已经载入记忆及确认写入？\",\n        \"answer\": \"后台请求缺省指向本机，状态调用带 API Key，近期公开记忆标题被写入 Host 日志，源码没有把它放进模型上下文，也没有配置请求超时。检索和生成收件箱条目依靠 Skill 指引与可用的 MCP 工具，主记忆确认是流程约定。\",\n        \"evidence\": [\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"dsh-plugin/lib/index.js\",\n            \"line_start\": 43,\n            \"line_end\": 63,\n            \"observation\": \"两次 REST 请求产生日志和异常提示。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"dsh-plugin/lib/index.js\",\n            \"line_start\": 20,\n            \"line_end\": 38,\n            \"observation\": \"描述先检索、写收件箱、由用户确认的约定。\"\n          },\n          {\n            \"kind\": \"author_claim\",\n            \"source_path\": \"dsh-plugin/README.md\",\n            \"line_start\": 117,\n            \"line_end\": 127,\n            \"observation\": \"区分当前交付和后置自动行为。\"\n          }\n        ],\n        \"unknowns\": [],\n        \"status\": \"answered\"\n      },\n      {\n        \"id\": \"Q03\",\n        \"topics\": [\n          \"cost\",\n          \"adoption\",\n          \"hypothesis\"\n        ],\n        \"question\": \"怎样判断值得引入额外的记忆服务？\",\n        \"answer\": \"用虚构项目决策测试跨会话检索与更正，人工检查检索命中和主记录的变更责任。额外成本包括 Minta 服务的运行、日志治理和人工复核。\",\n        \"evidence\": [\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"dsh-plugin/lib/index.js\",\n            \"line_start\": 25,\n            \"line_end\": 37,\n            \"observation\": \"提供检索、纠错和人工确认三个可检查环节。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"dsh-plugin/lib/index.js\",\n            \"line_start\": 43,\n            \"line_end\": 63,\n            \"observation\": \"记录引擎健康与近期标题。\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"尚无宿主环境和隔离引擎的独立观察\",\n            \"impact\": \"跨会话质量、失败耗时和日志内容仍不确定\",\n            \"next_step\": \"用两次独立会话的虚构记录对照人工决策台账\"\n          }\n        ],\n        \"status\": \"partial\"\n      }\n    ]\n  },\n  \"files\": [\n    {\n      \"path\": \"dsh-plugin/README.md\",\n      \"content\": \"# @xxinchen/dsh-plugin\\n\\n> **One command → 13 working memory tools → your agent stops re-explaining the project.**\\n> Memories are governed, not hoarded: stale/conflict/redundancy checks, and\\n> nothing becomes permanent until *you* confirm it in the inbox.\\n\\nMinta — context quality layer for DeepSeek Harness.\\n\\nInstalling this package composes two Cordis rows into a DSH profile:\\n\\n- `mcp-client-minta` — official `@deepseek-ai/dsh-mcp-client` wired to the local\\n  Minta engine's streamable-HTTP endpoint (its 13 Community `minta_*` tools reach the agent).\\n- `minta-plugin` — this package as a real Cordis plugin. At mount it registers a\\n  runtime skill (`minta-memory-governance`, content derived from the Minta\\n  interaction guide) and a `agent/session-start` hook that prewarms engine\\n  health + recent memory over the Minta REST API (fail-open: an unreachable\\n  engine never breaks a session).\\n\\nThe memory engine itself is a separately deployed service (see Prerequisites);\\nthe plugin is a thin DSH-native surface over it. See `docs/dsh-integration.md`\\nfor the verified end-to-end flow.\\n\\n## Prerequisites\\n\\n- DeepSeek Harness (`npx @deepseek-ai/dsh web`)\\n- Minta engine running locally: `python minta_cli.py start` (serves MCP at\\n  127.0.0.1:18721 and API at 8772), or `docker compose up -d`\\n\\n## Install (verified 2026-08-23)\\n\\n```bash\\ndsh plugin --profile web add @xxinchen/dsh-plugin\\n```\\n\\nRestart `dsh web`. The MCP client row is composed automatically — no manual\\nconfig editing. Verify in a new session: \\\"list all tools whose name contains\\nminta\\\" → the 13 `mcp__minta__*` Community tools.\\n\\nNote: the engine must be running before the tools respond; `failOnStartupError:\\nfalse` means a stopped engine does not break DSH sessions.\\n\\n## Using Minta in a session\\n\\n1. **Keep the engine running** — `python minta_cli.py start` (or Docker).\\n2. After `dsh plugin add` + one restart of `dsh web`, start a new session and\\n   ask: *\\\"list all tools whose name contains minta\\\"* — expect the 13\\n   `mcp__minta__*` tools. If they are absent, restart `dsh web` once more.\\n3. **First session**: call `minta_login` (your Minta credentials) so the tools\\n   operate with your identity.\\n4. **Automatically at session start**: the plugin checks engine health and\\n   recent memory (logged; never blocks the session). The skill\\n   `minta-memory-governance` is registered and available to the model.\\n5. **Manual first answer**: say *\\\"用 Minta 先把记忆找出来再回答\\\"* — or just ask\\n   about prior work; the skilled model will `minta_search_context` first.\\n6. **To save something durable**: tell the model to remember it — it will\\n   `minta_append_inbox`, and you confirm or discard in the Minta UI\\n   (`http://127.0.0.1:8772`, inbox review). Your memory is never edited\\n   silently.\\n7. **Engine stopped / unreachable**: sessions keep working; tools and prewarm\\n   just report unavailable (fail-open).\\n\\n## Minta agent preset (per-turn protocol)\\n\\nFor turn-level automation (DSH rc.2 has no per-step/turn-end events, so the\\nprotocol is carried by the preset persona, which the model follows every\\nturn), install the preset shipped in this package:\\n\\n```bash\\nmkdir -p ~/.dsh/.agent-presets\\ncp -r <node_modules>/@xxinchen/dsh-plugin/presets/minta ~/.dsh/.agent-presets/  # or cp -r the repo's dsh-plugin/presets/minta\\n```\\n\\nThen, in DSH, pick **Minta** in the session preset picker — or set it as the\\ndefault by overriding the `agent-presets` row (in `~/.dsh/profiles/web/cordis.patch.yml`):\\n\\n```yaml\\n- id: agent-presets\\n  config:\\n    default: minta\\n```\\n\\nThe preset persona adds the per-turn protocol: `minta_autopilot_preflight`\\nbefore answering about prior work, `minta_autopilot_postflight` after each\\nreply, inbox-only writes, and graceful degradation when the engine is offline.\\n\\n### Migrating from the manual `cordis.patch.yml` block\\n\\nIf you previously set Minta up by appending the `mcp-client-minta` block to\\n`~/.dsh/profiles/web/cordis.patch.yml`, **remove that block before installing\\nthis plugin**. The bundle patch and the manual block insert the same loader\\nentry id `mcp-client-minta`; with both present the profile fails to boot with\\n`duplicate loader entry id: mcp-client-minta`. Check you are clean with:\\n\\n```bash\\ngrep -A6 mcp-client-minta ~/.dsh/profiles/web/cordis.patch.yml   # expect no output\\n```\\n\\n(A patch file containing only `[]` is valid and means \\\"no overrides\\\".)\\n\\n## Manual alternative (no npm install)\\n\\nAppend to `~/.dsh/profiles/web/cordis.patch.yml`:\\n\\n```yaml\\n- insert:\\n    - id: mcp-client-minta\\n      name: '@deepseek-ai/dsh-mcp-client'\\n      config:\\n        transport: streamable-http\\n        serverName: minta\\n        url: http://127.0.0.1:18721/mcp\\n        failOnStartupError: false\\n```\\n\\n## Roadmap and known boundaries\\n\\nShipped: MCP wiring, runtime skill registration, session-start prewarm.\\n\\nNot here yet (and why):\\n- **Automatic pre/post-flight per turn** — DeepSeek Harness 0.1.1-rc.2 exposes\\n  no per-step or turn-end agent events, so per-message autopilot stays a\\n  model-facing tool call (`minta_autopilot_preflight` / `minta_autopilot_postflight`,\\n  instructed by the registered skill) rather than a hidden automatic hook.\\n- **Prompt injection of the prewarm result** — the profile-level plugin cannot\\n  safely shadow the deployment persona (the prompt registry owns that slot);\\n  prewarm currently logs engine state, and the agent reads memory on demand\\n  through the MCP tools.\\n\"\n    },\n    {\n      \"path\": \"dsh-plugin/package.json\",\n      \"content\": \"{\\n  \\\"name\\\": \\\"@xxinchen/dsh-plugin\\\",\\n  \\\"version\\\": \\\"0.2.2\\\",\\n  \\\"description\\\": \\\"Minta for DeepSeek Harness — bundles the MCP wiring, a real Cordis plugin (runtime skill + session-start prewarm), and the minta agent preset (per-turn preflight/postflight protocol) over the Minta memory engine.\\\",\\n  \\\"repository\\\": {\\n    \\\"type\\\": \\\"git\\\",\\n    \\\"url\\\": \\\"git+https://github.com/xinchen03/minta.git\\\"\\n  },\\n  \\\"type\\\": \\\"module\\\",\\n  \\\"main\\\": \\\"lib/index.js\\\",\\n  \\\"exports\\\": {\\n    \\\".\\\": \\\"./lib/index.js\\\",\\n    \\\"./package.json\\\": \\\"./package.json\\\"\\n  },\\n  \\\"files\\\": [\\n    \\\"lib\\\",\\n    \\\"presets\\\",\\n    \\\"cordis.patch.yml\\\",\\n    \\\"README.md\\\"\\n  ],\\n  \\\"peerDependencies\\\": {\\n    \\\"@deepseek-ai/cordis\\\": \\\"^4.0.1\\\"\\n  },\\n  \\\"engines\\\": {\\n    \\\"node\\\": \\\"^22.19.0 || >=24.0.0\\\"\\n  },\\n  \\\"dsh\\\": {\\n    \\\"bundle\\\": {\\n      \\\"patch\\\": \\\"./cordis.patch.yml\\\"\\n    }\\n  },\\n  \\\"license\\\": \\\"Apache-2.0\\\"\\n}\\n\"\n    },\n    {\n      \"path\": \"README.md\",\n      \"content\": \"<p align=\\\"center\\\">\\n  <img src=\\\"assets/logo.png\\\" alt=\\\"Minta\\\" width=\\\"420\\\">\\n</p>\\n\\n<p align=\\\"center\\\">\\n  <b>The context quality layer for AI agents.</b><br>\\n  Your AI remembers. Minta tells you when it remembers <i>wrong</i> — and what it's allowed to claim.\\n</p>\\n\\n<p align=\\\"center\\\">\\n  <b>English</b> · <a href=\\\"README_zh.md\\\">中文</a> · <a href=\\\"README_ja.md\\\">日本語</a>\\n</p>\\n\\n<p align=\\\"center\\\">\\n  <a href=\\\"#license\\\"><img src=\\\"https://img.shields.io/badge/license-Apache--2.0-blue\\\"></a>\\n  <a href=\\\"#quick-start\\\"><img src=\\\"https://img.shields.io/badge/python-3.9%2B-green\\\"></a>\\n  <a href=\\\"#deepseek-harness\\\"><img src=\\\"https://img.shields.io/badge/DeepSeek%20Harness-verified-purple\\\"></a>\\n  <a href=\\\"#benchmarks\\\"><img src=\\\"https://img.shields.io/badge/MCP-13%20core%20tools-orange\\\"></a>\\n</p>\\n\\n<p align=\\\"center\\\">\\n  <a href=\\\"https://watcha.cn/products/minta?utm_source=product-badge&amp;utm_content=invite\\\" target=\\\"_blank\\\" rel=\\\"noopener\\\">\\n    <img src=\\\"https://tos.watcha.cn/public/images/invite-0-white.png\\\" alt=\\\"Minta 观猹徽章\\\" width=\\\"360\\\" style=\\\"display:block;width:360px;max-width:100%;\\\">\\n  </a>\\n  <br>\\n  <sub>Real user reviews on <a href=\\\"https://watcha.cn/products/minta?utm_source=product-badge&amp;utm_content=invite\\\">观猹</a> — what the people who run Minta actually say.</sub>\\n</p>\\n\\n> ⭐ New (2026-08): **open-core v2** — memory engine + research compliance engine + expert domain pack, now with **DeepSeek Harness integration (verified)**.\\n\\n---\\n\\n## Why Minta\\n\\n> **Other memory systems store. Minta verifies what remains true.**\\n\\nMemory has three tenses: it *was* true, it *is* true, and it is *still* true today. Almost every memory system optimizes the first. Minta is built for the second and third.\\n\\n| What others do | What Minta does |\\n|---|---|\\n| \\\"Here are your relevant memories\\\" | \\\"2 of these conflict. 1 is stale. Here's the truth.\\\" |\\n| Store everything forever | Detect what expired, flag it, decide with you |\\n| Treat all memories equally | Type-specific decay: preferences last longer than project state |\\n| Hope the LLM figures it out | Lifecycle scan + health score + **staged gates** (no over-claims) |\\n\\n### The same agent, with or without Minta\\n\\n| | Without Minta | With Minta |\\n|---|---|---|\\n| A fact expires | Keeps using the old truth | Marks it stale, archives it, shows you |\\n| Two memories conflict | Returns both, glues them together | Surfaces the contradiction; you decide |\\n| You correct the agent | Forgets by next session | Inbox → your confirm → becomes a rule |\\n| Context grows | 10,000 memories in one prompt | Token-budgeted context pack |\\n\\n**Contents** · [Why Minta](#why-minta) · [Quick Start](#quick-start) · [Features](#features) · [Open-Core](#open-core-open-code-locked-assets) · [Benchmarks](#benchmarks) · [DeepSeek Harness](#deepseek-harness) · [Roadmap](#roadmap)\\n\\n## Product UI\\n\\nThe full Minta workspace (`Personal Context Layer`, V8.3 engine UI). The layers you see — research cockpit, expert infer, memory health — map to the engine tiers below; the open-core dist ships the memory hub UI, and the rest activate through the same API.\\n\\n| | | |\\n|---|---|---|\\n| <img src=\\\"assets/ui/ui-hero.png\\\" width=\\\"420\\\"> | <img src=\\\"assets/ui/ui-context-draw.png\\\" width=\\\"420\\\"> |\\n| **Context Hub** — \\\"Stop re-onboarding your AI\\\" | **Context Draw** — 3D knowledge graph + card recall |\\n| <img src=\\\"assets/ui/ui-health.png\\\" width=\\\"420\\\"> | <img src=\\\"assets/ui/ui-inbox.png\\\" width=\\\"420\\\"> |\\n| **Context Health** — lifecycle dashboard (decay/conflict at a glance) | **Inbox** — confirm/discard corrections, counter-example review |\\n| <img src=\\\"assets/ui/ui-skills.png\\\" width=\\\"420\\\"> | <img src=\\\"assets/ui/ui-research.png\\\" width=\\\"420\\\"> |\\n| **Skills Library** — 50 registered workflows | **Research Workspace** — projects, evidence, run packages |\\n\\n</p>\\n\\nThree layers, one engine:\\n\\n```\\nL1 Memory governance   →  stale / conflict / redundant / fragile, found not stored\\nL2 Expert knowledge    →  rules promoted from your corrections, domain-typed\\nL3 Claim gates         →  the agent cannot claim a stage it never did (math-model\\n                          / research workflows) — with calibrated confidence\\n```\\n\\n## Quick Start\\n\\n**60 seconds.** Local-first, no cloud, no API subscription for the open core.\\n\\n```bash\\ngit clone https://github.com/xinchen03/minta.git\\ncd minta\\npython -m pip install -r server/requirements.txt\\npython minta_cli.py start          # API :8772 · Autopilot :18730 · MCP :18721\\n```\\n\\nOr Docker: `docker compose up -d`. Then connect your agent:\\n\\n> `docker compose` 固定构建 `Dockerfile.web`（业务服务：8772/18721）；仓库根 `Dockerfile` 默认目标为 AMC 评测容器（见 `README_AMC.md`），两者互不影响。\\n\\n```bash\\n# any MCP-capable editor/agent — Claude Code / Codex / Cursor / dsh\\npython minta_cli.py connect claude\\n# DeepSeek Harness: dsh plugin --profile web add @xxinchen/dsh-plugin  (or connect via MCP → docs/dsh-integration.md)\\n```\\n\\nThe web UI opens at `http://127.0.0.1:8772` — memory health dashboard, 3D knowledge graph, inbox review, expert panels.\\n\\n> On first memory write/search, sentence-transformers loads the default embedding model (`all-MiniLM-L6-v2`, auto-downloaded). Point `MINTA_EMBEDDING_MODEL` at a local model path, or switch `MINTA_EMBEDDING_BACKEND` to an API backend.\\n>\\n> 💡 **China-Mainland speedup**: use a pip mirror (`-i https://pypi.tuna.tsinghua.edu.cn/simple`) and `HF_ENDPOINT=https://hf-mirror.com` for model downloads (or point `MINTA_EMBEDDING_MODEL` at a local model). With Docker, `docker compose up -d` ships all baked dependencies — no per-package downloads.\\n\\n### Configuration & Keys (first run)\\n\\n```bash\\ncp .env.example .env    # then edit secrets\\npython -c \\\"import secrets; print('MINTA_API_KEY=minta_'+secrets.token_hex(32))\\\"  # generate a secure key\\n```\\n\\n**Register the key**: the `minta_` prefix alone is not enough — the API accepts a key only if it exists in the keys table. While the engine runs, create the record in the Web UI (`Settings → API keys`) or call `POST /api/keys` with a user token. Write-path tools (inbox, `write_context`) require a registered key; read tools do not.\\n\\n| Variable | Default | What it does |\\n|---|---|---|\\n| `MINTA_DATABASE_URL` | `sqlite:///./minta.db` | Zero-config SQLite; switch to MySQL in one line |\\n| `MINTA_JWT_SECRET` | *(must set)* | Session signing secret — generate, don't copy |\\n| `MINTA_API_KEY` | auto-generated on first run | Programmatic access + MCP (connect your editor → `python minta_cli.py connect claude`) |\\n\\nFull variable reference, SMTP, CORS, feature flags → [`docs/configuration.md`](docs/configuration.md).\\nAgent integration per editor → [`docs/mcp-integration.md`](docs/mcp-integration.md).\\n\\n## Features\\n\\n| Layer | Feature | What you get |\\n|---|---|---|\\n| Memory | Semantic search — `POST /api/search` (local-vector, per-user isolated, compact → full → pack disclosure) | Auto-indexed on every write; finds *your* memory, not somebody else’s |\\n| Memory | Lifecycle engine (decay/conflict/redundancy/fragmentation) | Quality checks run *on schedule*, not on faith |\\n| Correction loop | Inbox + counter-example capture (hooks: SessionStart → UserPromptSubmit → PostToolUse → Stop) | What you correct becomes a rule — after your confirm |\\n| Expert domains | Multi-domain rules (ankle/knee/c-spine injury, ISO9001, PRISMA…) + CUMCM staged workflow | Domain-typed reasoning with trust metrics |\\n| Research | Manuscript inventory + compliance rule evaluator | \\\"Does this draft meet the venue checklist?\\\" — before submission |\\n| Metacognition | Conformal confidence (calibrated, data-locked) | The agent says what it knows with a coverage guarantee |\\n| Delivery | Dist web UI + MCP (13 core tools; expert/dialogue layer enterprise-side) + DSH plugin verified | Three entry points, one memory |\\n\\n## Open-Core: Open Code, Locked Assets\\n\\n| In this repo (Apache-2.0, free) | Via API key / Enterprise license |\\n|---|---|\\n| Memory engine — full, runnable | Managed engine + monitoring |\\n| Quality-kernel algorithms (conformal, rule promotion, DGM, compiler) | Full precision: auto-calibration, private domains |\\n| Research compliance engine + domain pack (CUMCM stages) | Sports-medicine / clinical packs |\\n| Web dist · MCP · DSH integration · 12 guides | Data flywheel: calibration sets, weights, rule bases |\\n\\nThe hosted tiers above are roadmap features — the open core is always a complete, runnable memory system.\\n\\n> Tool surface note: the open-edition MCP server exposes 13 working Community\\n> tools. Expert/dialogue tools are registered only by deployments that include\\n> their corresponding backends, so Community users never see dead tools.\\n\\n## Benchmarks\\n\\n<img src=\\\"assets/benchmark_comparison.png\\\" alt=\\\"Memory quality comparison — only Minta measures conflict and staleness\\\">\\n\\n| Detection | Metric | Score | Mem0 | Hindsight |\\n|---|---|---|---|---|\\n| Conflict | F₁ | 0.81 (held-out, 5 unseen domains) | N/A | N/A |\\n| Staleness | UFA | 0.86 (12 fact-pair templates) | N/A | N/A |\\n| Redundancy | Compression RR | 0.67 (25 clusters) | N/A | N/A |\\n| Fragmentation | MCR | 0.746 (15 fragment sets) | N/A | N/A |\\n| Retrieval (LoCoMo) | Recall@20 | 97.1% | — | — |\\n\\n## Research first\\n\\nMinta started as the memory layer of a research workflow — literature notes, manuscript checklists, journal compliance, verdict-gated claim tracking. See `runtime/compliance/` and `docs/interaction-guide.md`. Manuscripts describing the framework (memory quality; data governance) are in preparation.\\n\\nCompanion execution skills (Apache-2.0, separate repo): [nature-skills](https://github.com/Yuan1z0825/nature-skills) — reading, figures, citations, polishing.\\n\\n\\n## DeepSeek Harness\\n\\nVerified integration (2026-08): `dsh plugin --profile web add @xxinchen/dsh-plugin` wires Minta into DSH in 2 minutes — the plugin composes the official `dsh-mcp-client` row for the locally-run engine (which provides 13 working Community tools). A manual `cordis.patch.yml` insert is also supported; see `docs/dsh-integration.md`. The plugin also ships the `minta` agent preset (per-turn memory protocol): copy `dsh-plugin/presets/minta` into `~/.dsh/.agent-presets/` and pick it in the session picker.\\n\\n## Building & contributing\\n\\n```bash\\npython -m pytest server/tests/          # server test suite\\npython scripts/check_public_boundary.py # verify the public-source boundary\\n```\\n\\nWe welcome good-first-issue PRs: `entity_linker` English patterns, richer demo scenarios. More in `CONTRIBUTING.md`.\\n\\n## Guides\\n\\n[Interaction Guide](docs/interaction-guide.md) · [Startup Order](docs/startup-chain.md) · [DSH Integration](docs/dsh-integration.md) · [Configuration](docs/configuration.md) · [User Guide](docs/user-guide.md) · [MCP Integration](docs/mcp-integration.md)\\n\\n## Data & Privacy\\n\\n- Local-first: database, vectors and logs stay on your machine. Anonymous telemetry is **off by default**; explicit opt-in sends only install id, version, OS and event name—never memory content.\\n- Data export / delete: `GET /api/user/export-data` · `DELETE /api/user/delete-data` (authenticated).\\n- Secrets: generated on first run into `.minta_api_key` (never committed); privileged APIs are off by default unless explicitly configured.\\n- See `SECURITY.md` for disclosure policy.\\n\\n## Vision: Where This Is Going\\n\\nMemory is the easy part; *truth* is the product. The agent era already has plenty of\\n\\\"remember more\\\" systems. The bottleneck is the opposite — AIs confidently serve stale,\\ncontradicted, or unearned claims. Minta's answer is a **context quality layer**:\\nthe memory knows its own health (`stale / conflict / redundant / fragile`), the expert\\nlayer knows its own limits (calibrated coverage), and the claim gates know what was\\nactually done. The long thesis:\\n\\n- **Personal**: every AI assistant, every session starts from a context hub that\\n  already understands you — stop re-onboarding your AI.\\n- **Team / enterprise**: memory, expertise, and compliance checks shared across a\\n  research group or a clinical unit — with audit trails and governance reports.\\n- **Vertical**: sports-medicine, clinical-triage, and manufacturing expert packs\\n  layered on the same engine, tuned by their users' corrections (data flywheel).\\n\\n## Roadmap\\n\\n- **2026 Q4** — **hosted API** (full precision, monitoring), sports-medicine domain pack, npm plugin v1 release\\n- **2027 Q1** — enterprise private deployment + governance audit reports; SME (structure-mapping) engine public\\n- **2027** — multi-agent shared memory workspaces (team context layers)\\n\\n## Community & Contact\\n\\n- 🐛 **GitHub Issues** — bugs, feature requests (we respond fast)\\n- 💬 **GitHub Discussions** — questions, RFCs, show-your-work\\n- 📧 **Contact**: xxinchen03@gmail.com (direct; research collaboration, consulting)\\n  are the publishable signs of this repo's claims; HackerNews/DSH plugin discussions\\n  welcome at every release.\\n\\n## Star Us\\n\\n🔭 **If Minta saved you an hour, give it a ★.** One click, three seconds —\\nand it tells the next contributor, integrator, and journal reviewer that this\\nexperiment deserves their attention.\\n\\n## References & Lineage\\n\\nWhere the ideas come from (and how Minta differs):\\n\\n| Work | What Minta took | What Minta differs in |\\n|---|---|---|\\n| **Mem0 / MemOS** | Memory store + hybrid retrieval | They store; Minta *verifies* quality (decay, conflict, redundancy, fragmentation) |\\n| **Vovk (2005), conformal prediction** | Distribution-free coverage guarantee | Used as the *metacognitive gate*, not just an estimator |\\n| **JEPA (LeCun)** | Predict in latent space, not raw space | Domain rules > JEPA — predictions only fire when history exists |\\n| **Ebbinghaus-inspired decay** (MemoryBank et al.) | Time-aware forgetting | Type-specific half-lives: preferences > project state |\\n| **Paperclip doc-maintenance** | Audit-driven maintenance | Same discipline, now for AI memory, not files |\\n\\n## License\\n\\nApache-2.0. Upstream bundled resources retain their own licenses — see `skills/` notes if added later.\\n\"\n    },\n    {\n      \"path\": \"dsh-plugin/lib/index.js\",\n      \"content\": \"// @xxinchen/dsh-plugin — Minta context quality layer for DeepSeek Harness.\\n//\\n// Two Cordis rows come from this bundle (see cordis.patch.yml):\\n//   - mcp-client-minta: official @deepseek-ai/dsh-mcp-client → Minta engine MCP\\n//   - minta-plugin:     this entry — runtime skill + session-start prewarm\\n//\\n// The engine is a separately deployed service (python minta_cli.py start).\\n// Loader contract (cordis-plugin-loader unwrapExports): the plugin is the\\n// DEFAULT export object { name, apply }.\\n\\nconst API_BASE = process.env.MINTA_API_URL ?? 'http://127.0.0.1:8772';\\n\\n// Derived from the Minta interaction guide (docs/interaction-guide.md):\\n// hooks (automatic), commands (explicit), natural language (intent routing).\\nconst SKILL_MEMORY_GOVERNANCE = {\\n  name: 'minta-memory-governance',\\n  description: 'Minta memory governance conventions and tool usage: read memory before answering about prior work, capture durable events after substantive turns, route correction signals to the inbox, never write silently.',\\n  whenToUse: 'When the session exposes mcp__minta__* tools and the user works on evolving research or project work.',\\n  invocation: { modelInvocable: true, userInvocable: true },\\n  content: [\\n    '## Minta memory governance',\\n    '',\\n    'Minta is a lifecycle-aware memory layer. If the mcp__minta__* tools are present, follow these conventions instead of keeping knowledge only in the conversation:',\\n    '',\\n    '**Before answering about prior work, past decisions, or project history**:',\\n    '1. Search first: call `minta_search_context` rather than asking the user to restate.',\\n    '2. For a named slot (e.g. a project or active experiment), call `minta_get_pack` to load the whole pack.',\\n    '3. If the engine suggests memory exists, call `minta_autopilot_preflight` so the loop read decision is logged.',\\n    '',\\n    '**After a substantive turn** (a decision, a new fact, a resolved conflict):',\\n    '4. Append a short entry with `minta_append_inbox`. Never write into the master memory directly — the user confirms from the inbox.',\\n    '5. When the user corrects you (\\\"不对\\\", \\\"应该先…\\\", \\\"和上次的不一样\\\"), treat it as a correction signal: this belongs in the inbox for the counter-example pipeline, and future behavior should change once confirmed.',\\n    '',\\n    '**Hygiene rules**:',\\n    '6. Redundancy (\\\"这个和上次说的一样\\\") → suggest a merge via the lifecycle scan rather than storing duplicates.',\\n    '7. If the engine is unreachable, say memory is unavailable — never fabricate remembered content.',\\n    '8. You propose, the user decides: the inbox is the only write path.',\\n  ].join('\\\\n'),\\n};\\n\\nexport const name = 'minta';\\n\\nasync function prewarm(ctx) {\\n  // Engine health + recent memory overview. Fail-open: an unreachable engine\\n  // must never break a session.\\n  try {\\n    const statusResponse = await fetch(`${API_BASE}/api/autopilot/status`, {\\n      headers: { 'x-api-key': process.env.MINTA_API_KEY ?? '' },\\n    });\\n    if (!statusResponse.ok) {\\n      throw new Error(`engine status HTTP ${statusResponse.status}; set MINTA_API_KEY`);\\n    }\\n    const status = await statusResponse.json();\\n    const freshest = await fetch(`${API_BASE}/api/contextObjects/public?limit=5`).then((r) => r.json());\\n    const titles = Array.isArray(freshest)\\n      ? freshest.map((o) => o.title ?? o.id ?? '?').join(' | ')\\n      : '(no recent public memory)';\\n    ctx.logger?.info(\\n      `minta plugin: engine ${status.mode} (active=${status.active === true}); recent memory: ${titles}`,\\n    );\\n  } catch (error) {\\n    ctx.logger?.warn(`minta plugin: prewarm skipped (engine unreachable, fail-open): ${error?.message ?? error}`);\\n  }\\n}\\n\\nexport function apply(ctx) {\\n  // Runtime skills: register into the calling context's layer.\\n  const skills = ctx.get('skills');\\n  if (skills !== undefined && typeof skills.register === 'function') {\\n    try {\\n      skills.register(SKILL_MEMORY_GOVERNANCE);\\n    } catch (error) {\\n      ctx.logger?.warn(`minta plugin: skill registration failed: ${String(error)}`);\\n    }\\n  }\\n\\n  // Session-start edge: rehydrate memory awareness before the first answer.\\n  ctx.on('agent/session-start', ({ agent }) => {\\n    ctx.logger?.info(`minta plugin: session-start for agent ${agent?.id ?? agent}`);\\n    void prewarm(ctx);\\n  });\\n}\\n\\nexport default { name, apply };\\n\"\n    }\n  ],\n  \"inventory\": {\n    \"schema_version\": 1,\n    \"revision\": \"4255d6eec620361e76a52b5eb24608478a3c6835\",\n    \"component\": \"dsh-plugin\",\n    \"coverage\": \"git tracked files at exact commit; component scope only\",\n    \"omitted_non_regular\": [],\n    \"tools\": {\n      \"loc\": {\n        \"name\": \"sloc\",\n        \"version\": \"0.3.2\",\n        \"command\": \"node node_modules/sloc/bin/sloc --format json --details <selected-files-directory>\"\n      },\n      \"parser\": {\n        \"name\": \"typescript\",\n        \"version\": \"5.9.3\"\n      }\n    },\n    \"content_digest\": \"449abe40fca10aea1ccf8fef95de476294693b4ed9caa811989b3c20bf7815f5\",\n    \"groups\": [\n      {\n        \"extension\": \".js\",\n        \"role\": \"source\",\n        \"files\": 1,\n        \"lines\": 84,\n        \"code\": 62,\n        \"comments\": 16,\n        \"blank\": 7\n      },\n      {\n        \"extension\": \".md\",\n        \"role\": \"source\",\n        \"files\": 1,\n        \"lines\": 127,\n        \"words\": 776\n      }\n    ],\n    \"excluded\": [],\n    \"skills\": {\n      \"entry_candidates\": [],\n      \"non_example_candidates\": 0,\n      \"status\": \"ownership_and_runtime_registration_require_review\"\n    },\n    \"capabilities\": {\n      \"agents\": [],\n      \"tools\": [],\n      \"commands\": [],\n      \"events\": [\n        {\n          \"path\": \"dsh-plugin/lib/index.js\",\n          \"line\": 78,\n          \"api\": \"ctx.on\",\n          \"name\": \"agent/session-start\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        }\n      ],\n      \"timers\": [],\n      \"ui\": []\n    },\n    \"capability_summary\": {\n      \"agents\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"tools\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"commands\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"events\": {\n        \"literal_names\": [\n          \"agent/session-start\"\n        ],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 1,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"timers\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"ui\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      }\n    },\n    \"parse_errors\": [],\n    \"limitations\": [\n      \"LOC uses pinned sloc total; comment and source counts can overlap. Files use visible synthetic staging names because sloc ignores dot-prefixed paths; Markdown is staged as HTML for total lines only, and cjs/mts/cts are staged as js/ts because CLI aliases are ineffective.\",\n      \"Markdown words: one Han character or one contiguous non-Han letter/number word; markup and fenced code included.\",\n      \"Generated/vendor exclusions are heuristics; manually identify copied or bundled third-party code.\",\n      \"Agent counts are preset-definition candidates, not AGENTS.md, prompt roles, spawned instances or runtime availability.\",\n      \"Zero static candidates means not detected, not confirmed absent. YAML/JSON preset composition, aliases, dynamic factories and external providers need manual review.\"\n    ]\n  }\n}\n",
+            "sha256": "40cbcdfda80594ff56e4833f0883d34900588f374c6338dacd34b896801986ec"
+        }
+    },
+    "unavailable_artifacts": []
+}

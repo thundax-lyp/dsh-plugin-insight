@@ -1,0 +1,35 @@
+{
+    "repository": "BillyChen123/qdd",
+    "repository_id": 1251230907,
+    "captured_at": "2026-12-04T03:19:25.364Z",
+    "window_start": "2026-11-04T03:19:25.364Z",
+    "stars": 7,
+    "pushed_at": "2026-08-19T04:23:52Z",
+    "issues": {
+        "open": 0,
+        "closed": 0,
+        "created_30d": 0,
+        "closed_30d": 0,
+        "updated_30d": 0
+    },
+    "errors": [],
+    "archived": false,
+    "npm": {
+        "package_name": "qdd",
+        "captured_at": "2026-12-04T03:19:25.364Z",
+        "window_start": "2026-11-04",
+        "window_end": "2026-12-03",
+        "downloads_30d": 107,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-04:2026-12-03/qdd",
+        "error": null,
+        "publication": {
+            "first_published_at": "2018-03-13T17:58:42.124Z",
+            "captured_at": "2026-12-04T03:19:25.364Z",
+            "source_url": "https://registry.npmjs.org/qdd",
+            "error": null,
+            "latest_version": "1.5.0",
+            "latest_published_at": "2018-11-14T08:52:27.023Z",
+            "latest_error": null
+        }
+    }
+}

@@ -1,44 +1,34 @@
 {
     "repository": "slow-stack/mneme",
     "repository_id": 1333254657,
-    "captured_at": "2026-11-02T02:08:50.948Z",
-    "window_start": "2026-10-03T02:08:50.948Z",
-    "stars": 204,
-    "pushed_at": "2026-11-02T02:12:08Z",
+    "captured_at": "2026-12-04T03:19:25.364Z",
+    "window_start": "2026-11-04T03:19:25.364Z",
+    "stars": 268,
+    "pushed_at": "2026-11-30T17:25:44Z",
     "issues": {
-        "open": 16,
-        "closed": 134,
-        "created_30d": 45,
-        "closed_30d": 43,
-        "updated_30d": 59
+        "open": 15,
+        "closed": 215,
+        "created_30d": 77,
+        "closed_30d": 72,
+        "updated_30d": 87
     },
     "errors": [],
     "archived": false,
-    "git_cache": {
-        "captured_at": "2026-11-01T06:52:54.214Z",
-        "source_repository": "thundax-lyp/dsh-plugin-meta",
-        "path": "data/GIT-META.jsonl",
-        "errors_path": "data/GIT-ERRORS.jsonl",
-        "commit_sha": "f5ac3ac680f52f81eb91d09243d8630ceaa6c7f8",
-        "blob_sha": "90647688e043f3e8cb48336310b10dfa141e2dc1",
-        "errors_blob_sha": "ac6cffe6189fff0ecceed3b66bd3d9efa3b397b7",
-        "latest_error": null
-    },
     "npm": {
         "package_name": "@modusensus/dsh-mneme",
-        "captured_at": "2026-11-01T06:14:40.848Z",
-        "window_start": "2026-10-02",
-        "window_end": "2026-10-31",
-        "downloads_30d": 9770,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-02:2026-10-31/%40modusensus%2Fdsh-mneme",
+        "captured_at": "2026-12-03T02:27:55.558Z",
+        "window_start": "2026-11-03",
+        "window_end": "2026-12-02",
+        "downloads_30d": 13709,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-03:2026-12-02/%40modusensus%2Fdsh-mneme",
         "error": null,
         "publication": {
             "first_published_at": "2026-08-13T22:20:20.730Z",
-            "captured_at": "2026-11-01T06:14:40.848Z",
+            "captured_at": "2026-12-03T02:27:55.558Z",
             "source_url": "https://registry.npmjs.org/%40modusensus%2Fdsh-mneme",
             "error": null,
-            "latest_version": "0.9.5",
-            "latest_published_at": "2026-10-29T21:39:45.235Z",
+            "latest_version": "0.18.0",
+            "latest_published_at": "2026-11-30T17:36:14.866Z",
             "latest_error": null
         }
     }

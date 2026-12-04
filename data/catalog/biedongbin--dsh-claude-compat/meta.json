@@ -1,0 +1,66 @@
+{
+    "repository": "biedongbin/dsh-claude-compat",
+    "repository_id": 1333891395,
+    "captured_at": "2026-12-04T02:02:20.740Z",
+    "window_start": "2026-11-04T02:02:20.740Z",
+    "stars": 20,
+    "pushed_at": "2026-12-02T23:55:36Z",
+    "issues": {
+        "open": null,
+        "closed": null,
+        "created_30d": null,
+        "closed_30d": null,
+        "updated_30d": null
+    },
+    "errors": [
+        {
+            "target": "open",
+            "message": "GitHub request failed for search/issues?q=repo%3Abiedongbin%2Fdsh-claude-compat%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID CE44:37F0A0:339E5A:36B3DC:6B1220BE and timestamp 2026-12-04 02:09:02 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed",
+            "message": "GitHub request failed for search/issues?q=repo%3Abiedongbin%2Fdsh-claude-compat%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID CF4A:2436E7:334B2E:3666C3:6B1220BF and timestamp 2026-12-04 02:09:04 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "created_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Abiedongbin%2Fdsh-claude-compat%20is%3Aissue%20created%3A2026-11-04T02%3A02%3A20.740Z..2026-12-04T02%3A02%3A20.740Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID D06A:172E35:3219D8:35356E:6B1220C1 and timestamp 2026-12-04 02:09:05 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Abiedongbin%2Fdsh-claude-compat%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-04T02%3A02%3A20.740Z..2026-12-04T02%3A02%3A20.740Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID D166:3B796B:34EAA6:3806A7:6B1220C2 and timestamp 2026-12-04 02:09:07 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Abiedongbin%2Fdsh-claude-compat%20is%3Aissue%20updated%3A2026-11-04T02%3A02%3A20.740Z..2026-12-04T02%3A02%3A20.740Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID D216:3259A4:312EDC:3446E1:6B1220C3 and timestamp 2026-12-04 02:09:08 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-03T03:10:52.934Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "17970f3a37c8dcefdd7681f788befc5d592ca084",
+        "blob_sha": "d607d966c345e418e46a5625bda37d6614f893c5",
+        "errors_blob_sha": "94c24116e60968628407c7548917c0256dd4932d",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-claude-compat",
+        "captured_at": "2026-12-02T02:45:46.589Z",
+        "window_start": "2026-11-02",
+        "window_end": "2026-12-01",
+        "downloads_30d": 3720,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-02:2026-12-01/dsh-claude-compat",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-08-14T07:56:57.439Z",
+            "captured_at": "2026-12-02T02:45:46.589Z",
+            "source_url": "https://registry.npmjs.org/dsh-claude-compat",
+            "error": null,
+            "latest_version": "2.0.0",
+            "latest_published_at": "2026-11-17T09:21:34.017Z",
+            "latest_error": null
+        }
+    }
+}

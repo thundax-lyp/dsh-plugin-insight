@@ -1,0 +1,44 @@
+{
+    "repository": "finogeeks/finsafe",
+    "repository_id": 1232475572,
+    "captured_at": "2026-12-04T03:19:25.364Z",
+    "window_start": "2026-11-04T03:19:25.364Z",
+    "stars": 15,
+    "pushed_at": "2026-12-04T02:18:39Z",
+    "issues": {
+        "open": 17,
+        "closed": 56,
+        "created_30d": 40,
+        "closed_30d": null,
+        "updated_30d": null
+    },
+    "errors": [
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Afinogeeks%2Ffinsafe%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-04T03%3A19%3A25.364Z..2026-12-04T03%3A19%3A25.364Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 3798:17E3C1:479E8D:4BC5BF:6B1231F2 and timestamp 2026-12-04 03:22:26 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Afinogeeks%2Ffinsafe%20is%3Aissue%20updated%3A2026-11-04T03%3A19%3A25.364Z..2026-12-04T03%3A19%3A25.364Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 38C2:172E35:427FD5:46AEE6:6B1231F3 and timestamp 2026-12-04 03:22:28 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
+    "archived": false,
+    "npm": {
+        "package_name": "@finogeeks2026/finshield-dsh",
+        "captured_at": "2026-12-03T02:27:55.558Z",
+        "window_start": "2026-11-03",
+        "window_end": "2026-12-02",
+        "downloads_30d": 4850,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-03:2026-12-02/%40finogeeks2026%2Ffinshield-dsh",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-11-15T05:36:18.314Z",
+            "captured_at": "2026-12-03T02:27:55.558Z",
+            "source_url": "https://registry.npmjs.org/%40finogeeks2026%2Ffinshield-dsh",
+            "error": null,
+            "latest_version": "0.11.85",
+            "latest_published_at": "2026-12-02T15:08:32.279Z",
+            "latest_error": null
+        }
+    }
+}

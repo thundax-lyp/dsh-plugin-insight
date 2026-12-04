@@ -1,44 +1,47 @@
 {
     "repository": "webkubor/dsh-bloom-theme",
     "repository_id": 1338006486,
-    "captured_at": "2026-11-09T02:22:10.023Z",
-    "window_start": "2026-10-10T02:22:10.023Z",
-    "stars": 126,
-    "pushed_at": "2026-11-09T02:11:39Z",
+    "captured_at": "2026-12-04T03:19:25.364Z",
+    "window_start": "2026-11-04T03:19:25.364Z",
+    "stars": 341,
+    "pushed_at": "2026-12-04T03:17:57Z",
     "issues": {
-        "open": 6,
-        "closed": 19,
-        "created_30d": 19,
-        "closed_30d": 13,
-        "updated_30d": 19
+        "open": 8,
+        "closed": 33,
+        "created_30d": null,
+        "closed_30d": null,
+        "updated_30d": null
     },
-    "errors": [],
+    "errors": [
+        {
+            "target": "created_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Awebkubor%2Fdsh-bloom-theme%20is%3Aissue%20created%3A2026-11-04T03%3A19%3A25.364Z..2026-12-04T03%3A19%3A25.364Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 0DF4:2444E6:4A38FA:4E634D:6B1231AD and timestamp 2026-12-04 03:21:17 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Awebkubor%2Fdsh-bloom-theme%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-04T03%3A19%3A25.364Z..2026-12-04T03%3A19%3A25.364Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 0EAA:23EDF2:4391BC:47BE89:6B1231AE and timestamp 2026-12-04 03:21:18 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Awebkubor%2Fdsh-bloom-theme%20is%3Aissue%20updated%3A2026-11-04T03%3A19%3A25.364Z..2026-12-04T03%3A19%3A25.364Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 0F7C:160FF0:494D28:4D73E7:6B1231B0 and timestamp 2026-12-04 03:21:20 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
     "archived": false,
-    "git_cache": {
-        "captured_at": "2026-11-08T13:53:28.058Z",
-        "source_repository": "thundax-lyp/dsh-plugin-meta",
-        "path": "data/GIT-META.jsonl",
-        "errors_path": "data/GIT-ERRORS.jsonl",
-        "commit_sha": "6fd0d9df2a828426895ffb9774abf99ad2c3effb",
-        "blob_sha": "27cf00955ce4c7c71714b0cbd1668160eac23edb",
-        "errors_blob_sha": "bfd2c3654770fb82cfc368ae4580679da42ad66e",
-        "latest_error": null
-    },
     "npm": {
         "package_name": "dsh-bloom-theme",
-        "captured_at": "2026-11-08T00:41:42.970Z",
-        "window_start": "2026-10-09",
-        "window_end": "2026-11-07",
-        "downloads_30d": 10188,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-09:2026-11-07/dsh-bloom-theme",
+        "captured_at": "2026-12-02T02:45:46.589Z",
+        "window_start": "2026-11-02",
+        "window_end": "2026-12-01",
+        "downloads_30d": 12312,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-02:2026-12-01/dsh-bloom-theme",
         "error": null,
         "publication": {
             "first_published_at": "2026-09-17T11:42:36.121Z",
-            "captured_at": "2026-11-08T00:41:42.970Z",
+            "captured_at": "2026-12-02T02:45:46.589Z",
             "source_url": "https://registry.npmjs.org/dsh-bloom-theme",
             "error": null,
-            "latest_version": "0.27.0",
-            "latest_published_at": "2026-11-07T16:06:19.380Z",
+            "latest_version": "0.30.4",
+            "latest_published_at": "2026-12-01T09:59:14.393Z",
             "latest_error": null
         }
     }

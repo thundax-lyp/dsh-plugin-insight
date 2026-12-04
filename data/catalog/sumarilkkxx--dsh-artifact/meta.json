@@ -1,0 +1,54 @@
+{
+    "repository": "sumarilkkxx/dsh-artifact",
+    "repository_id": 1335079681,
+    "captured_at": "2026-12-04T02:02:20.740Z",
+    "window_start": "2026-11-04T02:02:20.740Z",
+    "stars": 21,
+    "pushed_at": "2026-08-26T04:34:54Z",
+    "issues": {
+        "open": 0,
+        "closed": 0,
+        "created_30d": 0,
+        "closed_30d": null,
+        "updated_30d": null
+    },
+    "errors": [
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Asumarilkkxx%2Fdsh-artifact%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-04T02%3A02%3A20.740Z..2026-12-04T02%3A02%3A20.740Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID C188:2DC1F1:347DFD:379906:6B1220A8 and timestamp 2026-12-04 02:08:41 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Asumarilkkxx%2Fdsh-artifact%20is%3Aissue%20updated%3A2026-11-04T02%3A02%3A20.740Z..2026-12-04T02%3A02%3A20.740Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID C252:17AEB1:32B1D3:35CA89:6B1220AA and timestamp 2026-12-04 02:08:42 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-03T03:10:52.934Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "17970f3a37c8dcefdd7681f788befc5d592ca084",
+        "blob_sha": "d607d966c345e418e46a5625bda37d6614f893c5",
+        "errors_blob_sha": "94c24116e60968628407c7548917c0256dd4932d",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-artifact",
+        "captured_at": "2026-12-04T02:02:20.740Z",
+        "window_start": "2026-11-04",
+        "window_end": "2026-12-03",
+        "downloads_30d": 579,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-04:2026-12-03/dsh-artifact",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-08-16T12:03:05.604Z",
+            "captured_at": "2026-12-04T02:02:20.740Z",
+            "source_url": "https://registry.npmjs.org/dsh-artifact",
+            "error": null,
+            "latest_version": "0.8.1",
+            "latest_published_at": "2026-10-09T12:13:31.670Z",
+            "latest_error": null
+        }
+    }
+}

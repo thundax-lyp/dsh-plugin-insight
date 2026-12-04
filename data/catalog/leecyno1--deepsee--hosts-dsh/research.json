@@ -1,0 +1,441 @@
+{
+    "schema_version": 4,
+    "id": "cf556340b70b49e7f392892d11a372b6",
+    "identity": "github:1120837147:hosts-dsh",
+    "slug": "leecyno1--deepsee--hosts-dsh",
+    "data": {
+        "catalog.plugins": {
+            "id": "github:1120837147:hosts-dsh",
+            "repository_id": 1120837147,
+            "component_id": "hosts-dsh",
+            "repository": "leecyno1/Deepsee",
+            "path": "hosts/dsh",
+            "aliases": [],
+            "name": "深瞳 DSH 入口",
+            "entry_type": "plugin",
+            "technical_category": "interface-input",
+            "business_category": "research-knowledge",
+            "tags": [],
+            "availability": "unknown",
+            "research_depth": "source",
+            "fingerprints": {
+                "directory": "36c428df442889fde39c5d4d3985e884d6185250cee19d953a6a9b6e402a9161",
+                "code": "351ff5908c5665100ba9e94fb997c34daac5d5f0",
+                "maintenance": "348cb3832d3f6f9e5650b70afeb8893196ac2d50099952d716e044710ba8b128"
+            },
+            "sources": [
+                {
+                    "id": "2026-12-04-03-github-1120837147-hosts-dsh-directory-0",
+                    "url": "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin",
+                    "revision": "c7dc134badff50782372bcfab426033d029ab49d",
+                    "retrieved_at": "2026-12-04T03:32:48.665Z",
+                    "membership": "present"
+                }
+            ],
+            "evidence": [
+                {
+                    "id": "2026-12-04-03-github-1120837147-hosts-dsh-author",
+                    "kind": "author_claim",
+                    "url": "https://github.com/leecyno1/Deepsee/blob/351ff5908c5665100ba9e94fb997c34daac5d5f0/hosts/dsh/README.md",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/leecyno1/Deepsee",
+                            "commit": "351ff5908c5665100ba9e94fb997c34daac5d5f0",
+                            "path": "hosts/dsh/README.md",
+                            "content_sha256": "f17eb5db41d0f2cede3407395b777dae921538bc60b77e68d06691b4dbe7f8f7"
+                        }
+                    ],
+                    "revision": "351ff5908c5665100ba9e94fb997c34daac5d5f0",
+                    "captured_at": "2026-12-04T03:32:48.665Z",
+                    "summary": "在 DeepSeek Harness 侧栏检查同机深瞳服务，并从四个入口打开独立工作区。",
+                    "artifact": "data/runs/2026-12-04-03/leecyno1--deepsee--hosts-dsh/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "功能摘要根据作者固定版本材料归纳，不是逐字引文或独立效果验证。"
+                    ]
+                },
+                {
+                    "id": "2026-12-04-03-github-1120837147-hosts-dsh-source",
+                    "kind": "source_inspection",
+                    "url": "https://github.com/leecyno1/Deepsee/blob/351ff5908c5665100ba9e94fb997c34daac5d5f0/hosts/dsh/package.json",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/leecyno1/Deepsee",
+                            "commit": "351ff5908c5665100ba9e94fb997c34daac5d5f0",
+                            "path": "hosts/dsh/package.json",
+                            "content_sha256": "808f808b7f5b142fed4948a1f6c44b0dcef8f3bb74c4f4bf20b458d53dcbcf4f"
+                        },
+                        {
+                            "repository_url": "https://github.com/leecyno1/Deepsee",
+                            "commit": "351ff5908c5665100ba9e94fb997c34daac5d5f0",
+                            "path": "hosts/dsh/README.md",
+                            "content_sha256": "f17eb5db41d0f2cede3407395b777dae921538bc60b77e68d06691b4dbe7f8f7"
+                        },
+                        {
+                            "repository_url": "https://github.com/leecyno1/Deepsee",
+                            "commit": "351ff5908c5665100ba9e94fb997c34daac5d5f0",
+                            "path": "hosts/dsh/src/client.js",
+                            "content_sha256": "26ae3e37cf3ac64525dd11b99c630aae63508b782bc1e914aba234cf8a8c6973"
+                        },
+                        {
+                            "repository_url": "https://github.com/leecyno1/Deepsee",
+                            "commit": "351ff5908c5665100ba9e94fb997c34daac5d5f0",
+                            "path": "hosts/dsh/src/main.js",
+                            "content_sha256": "0bb55234a9c5819724543942fa0b0cd1f326aeb12add9a555baac4b3c995a321"
+                        }
+                    ],
+                    "revision": "351ff5908c5665100ba9e94fb997c34daac5d5f0",
+                    "captured_at": "2026-12-04T03:32:48.665Z",
+                    "summary": "核查 hosts/dsh/package.json、hosts/dsh/README.md、hosts/dsh/src/client.js、hosts/dsh/src/main.js；通过宿主侧受限健康探测和客户端同机链接，提供从 DSH 去独立工作区的入口。 见 [Q02](#research-q02)。",
+                    "artifact": "data/runs/2026-12-04-03/leecyno1--deepsee--hosts-dsh/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "只核对固定 DSH 子包及直接调用边界，不把上游业务或目标服务交付作为已验收。",
+                        "只执行本工程的统计和结构验证；没有执行目标插件、测试、安装或真实宿主验收。",
+                        "GitHub/npm 活跃度只作采集背景，未核实独立用户采用或同条件收益对照。"
+                    ]
+                }
+            ],
+            "findings": [
+                {
+                    "id": "scenario",
+                    "topic": "positioning",
+                    "basis": "interpretation",
+                    "text": "已经运行本机深瞳并在 DSH 查阅公开信息的人，可在侧栏确认服务状态并跳转。 见 [Q01](#research-q01)。",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1120837147-hosts-dsh-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1120837147:hosts-dsh",
+                            "area": "code",
+                            "fingerprint": "351ff5908c5665100ba9e94fb997c34daac5d5f0"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:32:48.665Z",
+                    "status": "current"
+                },
+                {
+                    "id": "mechanism",
+                    "topic": "mechanism",
+                    "basis": "supported",
+                    "text": "通过宿主侧受限健康探测和客户端同机链接，提供从 DSH 去独立工作区的入口。 见 [Q02](#research-q02)。",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1120837147-hosts-dsh-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1120837147:hosts-dsh",
+                            "area": "code",
+                            "fingerprint": "351ff5908c5665100ba9e94fb997c34daac5d5f0"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:32:48.665Z",
+                    "status": "current"
+                },
+                {
+                    "id": "scope",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "只核对固定 DSH 子包及直接调用边界，不把上游业务或目标服务交付作为已验收。",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1120837147-hosts-dsh-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1120837147:hosts-dsh",
+                            "area": "code",
+                            "fingerprint": "351ff5908c5665100ba9e94fb997c34daac5d5f0"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:32:48.665Z",
+                    "status": "current"
+                },
+                {
+                    "id": "distribution",
+                    "topic": "engineering",
+                    "basis": "supported",
+                    "text": "已读取固定提交中的包清单与补丁，未复验发行、安装或运行。",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1120837147-hosts-dsh-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1120837147:hosts-dsh",
+                            "area": "code",
+                            "fingerprint": "351ff5908c5665100ba9e94fb997c34daac5d5f0"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:32:48.665Z",
+                    "status": "current"
+                },
+                {
+                    "id": "dependencies",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "#### 启动与依赖\n\n| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |\n| --- | --- | --- | --- |\n| 匹配版本的 DSH Web | 是 | 宿主入口和调用链 | 不加载或只保留原始工具 |\n| 同机深瞳进程 | 按实际任务 | 外部主体接入 | 按失败状态回到原方案 |",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1120837147-hosts-dsh-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1120837147:hosts-dsh",
+                            "area": "code",
+                            "fingerprint": "351ff5908c5665100ba9e94fb997c34daac5d5f0"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:32:48.665Z",
+                    "status": "current"
+                },
+                {
+                    "id": "cost",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "#### 成本\n\n| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |\n| --- | --- | --- | --- |\n| 首次使用 | 宿主与外部工具环境 | 校对边界 | 耗时未测 |\n| 持续使用 | 外部主体的资源或账号 | 检查环境和结果 | 真实费用未测 |\n| 失败恢复 | 已知原环境 | 对照状态并恢复 | 用时未知 |",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1120837147-hosts-dsh-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1120837147:hosts-dsh",
+                            "area": "code",
+                            "fingerprint": "351ff5908c5665100ba9e94fb997c34daac5d5f0"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:32:48.665Z",
+                    "status": "current"
+                },
+                {
+                    "id": "adoption",
+                    "topic": "adoption",
+                    "basis": "interpretation",
+                    "text": "若宿主和浏览器处于不同机器、入口显示的实例不符或工作区没有打开，就停用入口并直接访问已确认的服务。见 [Q03](#research-q03)。",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1120837147-hosts-dsh-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1120837147:hosts-dsh",
+                            "area": "code",
+                            "fingerprint": "351ff5908c5665100ba9e94fb997c34daac5d5f0"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:32:48.665Z",
+                    "status": "current"
+                },
+                {
+                    "id": "value",
+                    "topic": "business_value",
+                    "basis": "interpretation",
+                    "text": "#### 效果\n\n| 效果项 | 当前证据支持 | 尚不能确定 |\n| --- | --- | --- |\n| 宿主内入口 | 固定源码可追实际接线 | 兼容范围和长期开销 |\n| 外部操作 | 基础调用分支可查 | 实际效果和生产可用性 |",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1120837147-hosts-dsh-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1120837147:hosts-dsh",
+                            "area": "code",
+                            "fingerprint": "351ff5908c5665100ba9e94fb997c34daac5d5f0"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:32:48.665Z",
+                    "status": "current"
+                },
+                {
+                    "id": "engineering",
+                    "topic": "engineering",
+                    "basis": "interpretation",
+                    "text": "适配器与目标工具职责分开，宿主侧路径和失败处理见 [Q02](#research-q02) 与 [Q03](#research-q03)。",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1120837147-hosts-dsh-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1120837147:hosts-dsh",
+                            "area": "code",
+                            "fingerprint": "351ff5908c5665100ba9e94fb997c34daac5d5f0"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:32:48.665Z",
+                    "status": "current"
+                },
+                {
+                    "id": "contribution",
+                    "topic": "mechanism",
+                    "basis": "interpretation",
+                    "text": "通过宿主侧受限健康探测和客户端同机链接，提供从 DSH 去独立工作区的入口。 见 [Q01](#research-q01) 与 [Q02](#research-q02)。",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1120837147-hosts-dsh-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1120837147:hosts-dsh",
+                            "area": "code",
+                            "fingerprint": "351ff5908c5665100ba9e94fb997c34daac5d5f0"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:32:48.665Z",
+                    "status": "current"
+                },
+                {
+                    "id": "critical_question",
+                    "topic": "limitations",
+                    "basis": "design_limit",
+                    "text": "宿主的本机探测与操作者浏览器的本机访问并非在远程部署时指向同一机器，且探测通过不证明任何资讯或账户状态。 见 [Q03](#research-q03)。",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1120837147-hosts-dsh-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1120837147:hosts-dsh",
+                            "area": "code",
+                            "fingerprint": "351ff5908c5665100ba9e94fb997c34daac5d5f0"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:32:48.665Z",
+                    "status": "current"
+                },
+                {
+                    "id": "innovation_hypothesis",
+                    "topic": "technical_innovation",
+                    "basis": "unverified",
+                    "text": "比较能否将探测、当前浏览器可达与业务页加载分开展示，以减少远程误读。 见 [Q04](#research-q04)。",
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1120837147-hosts-dsh-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1120837147:hosts-dsh",
+                            "area": "code",
+                            "fingerprint": "351ff5908c5665100ba9e94fb997c34daac5d5f0"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-04T03:32:48.665Z",
+                    "status": "current"
+                }
+            ],
+            "last_checked_at": "2026-12-04T03:32:48.665Z",
+            "innovation_scores": {
+                "rubric": "innovation-v1",
+                "revision": "351ff5908c5665100ba9e94fb997c34daac5d5f0",
+                "reviewed_at": "2026-12-04T03:32:48.665Z",
+                "status": "current",
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1120837147:hosts-dsh",
+                        "area": "code",
+                        "fingerprint": "351ff5908c5665100ba9e94fb997c34daac5d5f0"
+                    }
+                ],
+                "technical": {
+                    "criteria": {
+                        "novelty": 9,
+                        "mechanism": 8,
+                        "transferability": 5,
+                        "simplification": 4
+                    },
+                    "basis": "interpretation",
+                    "rationale": "相对已有外部工具，接入是小幅便利。[Q02](#research-q02) 的局部调用边界有技术约束但仍继承外部主体，机制取小幅。可借鉴适配方式但绑定 DSH 及服务，迁移小幅；简化仅限入口。",
+                    "score": 26,
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1120837147-hosts-dsh-source"
+                    ]
+                },
+                "business": {
+                    "criteria": {
+                        "workflow": 9,
+                        "delivery": 0,
+                        "reach": 5,
+                        "economics": null
+                    },
+                    "basis": "interpretation",
+                    "rationale": "[Q01](#research-q01) 的同机侧栏给现有 DSH 和深瞳用户增加工作区入口，较书签少一次找入口；[Q02](#research-q02) 仅提供健康状态及链接，交付仍由深瞳完成，触达限于匹配部署。工时、支出和日常维护增量缺少直接依据，经济分项留空。",
+                    "score": null,
+                    "evidence_ids": [
+                        "2026-12-04-03-github-1120837147-hosts-dsh-source"
+                    ]
+                }
+            },
+            "recommendation": {
+                "rubric": "adoption-v1",
+                "decision": "trial",
+                "reason": "已在同一机器运行深瞳和匹配 DSH Web 的用户，可以在隔离会话检查公开工作区入口。相比直接使用书签，插件先显示宿主是否取得预期健康响应，再给出同机工作区链接。若宿主和浏览器处于不同机器、入口显示的实例不符或工作区没有打开，就停用入口并直接访问已确认的服务。",
+                "criteria": {
+                    "scenario": {
+                        "score": 15,
+                        "rationale": "[Q01](#research-q01) 的 README 1–12 行和 src/client.js 39–56 行显示，同机使用深瞳和 DSH Web 的人可反复从会话切到工作区，并用正确实例页面确认成功。相较已有书签，有明确任务及验收结果；实际切换频率和书签带来的误开情形尚未测得，需求强度留在部分成立档。"
+                    },
+                    "advantage": {
+                        "score": 13,
+                        "rationale": "[Q02](#research-q02) 的 src/main.js 4–34 行与 src/client.js 19–36 行支持端口、预期健康响应、超时和旧请求回写处理。相较书签多出宿主侧的实例状态门槛，超过只加入口；回包仅提供端口，浏览器和宿主分机时不能靠该门槛确认浏览器实际打开的实例，增益未到较充分。"
+                    },
+                    "evidence": {
+                        "score": 13,
+                        "rationale": "[Q01](#research-q01) 的 src/client.js 39–56 行、[Q02](#research-q02) 的 src/main.js 4–34 行和 [Q03](#research-q03) 的同机条件覆盖打开入口的主张和超时、重定向、错误实例等边界，支持有条件试用；没有同版本宿主验证链接实际打开，因此保留在源码支持档。"
+                    },
+                    "cost": {
+                        "score": 10,
+                        "rationale": "[Q03](#research-q03) 将试用限制在宿主与浏览器同机，结合 [Q02](#research-q02) 的端口检查可识别部分故障，退出后仍能使用验证过的原书签，恢复路径明确；深瞳服务启动、版本以及浏览器配置仍要用户维护，未经测量不足以认定全程轻负担。"
+                    }
+                },
+                "score": 51,
+                "revision": "351ff5908c5665100ba9e94fb997c34daac5d5f0",
+                "reviewed_at": "2026-12-04T03:32:48.665Z",
+                "status": "current",
+                "evaluator": "ai",
+                "evidence_ids": [
+                    "2026-12-04-03-github-1120837147-hosts-dsh-source"
+                ],
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1120837147:hosts-dsh",
+                        "area": "code",
+                        "fingerprint": "351ff5908c5665100ba9e94fb997c34daac5d5f0"
+                    }
+                ]
+            }
+        },
+        "publication.records": {
+            "id": "github:1120837147:hosts-dsh",
+            "repository": "leecyno1/Deepsee",
+            "path": "hosts/dsh",
+            "revision": "351ff5908c5665100ba9e94fb997c34daac5d5f0",
+            "fingerprints": {
+                "directory": "36c428df442889fde39c5d4d3985e884d6185250cee19d953a6a9b6e402a9161",
+                "code": "351ff5908c5665100ba9e94fb997c34daac5d5f0",
+                "maintenance": "348cb3832d3f6f9e5650b70afeb8893196ac2d50099952d716e044710ba8b128"
+            },
+            "source_urls": [
+                "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin"
+            ],
+            "status": "complete",
+            "checked_at": "2026-12-04T03:11:41Z",
+            "analysis_sha256": "b72adf1f75c3d945a203d7e5878d1ca307a84bc0c235da80ea14f7121fcf8791"
+        },
+        "publication.metadata": "data/catalog/leecyno1--deepsee--hosts-dsh/meta.json",
+        "publication.summaries": {
+            "text": "在 DeepSeek Harness 侧栏检查同机深瞳服务，并从四个入口打开独立工作区。",
+            "revision": "351ff5908c5665100ba9e94fb997c34daac5d5f0",
+            "source_url": "https://github.com/leecyno1/Deepsee/blob/351ff5908c5665100ba9e94fb997c34daac5d5f0/hosts/dsh/README.md"
+        },
+        "publication.capabilities": {
+            "revision": "351ff5908c5665100ba9e94fb997c34daac5d5f0",
+            "items": {
+                "界面": "侧栏深瞳工作区入口",
+                "Host 路由": "只读探测已配置的本机深瞳服务"
+            },
+            "table": "| 能力 | 主要用途 | 使用条件与边界 |\n| --- | --- | --- |\n| 界面 | 侧栏深瞳工作区入口 | 依赖目标宿主和相应外部环境 |\n| Host 路由 | 只读探测已配置的本机深瞳服务 | 依赖目标宿主和相应外部环境 |"
+        },
+        "publication.advice": {
+            "revision": "351ff5908c5665100ba9e94fb997c34daac5d5f0",
+            "text": "若宿主和浏览器处于不同机器、入口显示的实例不符或工作区没有打开，就停用入口并直接访问已确认的服务。见 [Q03](#research-q03)。"
+        },
+        "registry": "data/plugins/leecyno1--deepsee--hosts-dsh",
+        "reports": "# 深瞳 DSH 入口\n\n> 在 DeepSeek Harness 侧栏检查同机深瞳服务，并从四个入口打开独立工作区。\n\n## 研究范围\n\n- **仓库**：[leecyno1/Deepsee](https://github.com/leecyno1/Deepsee)\n- **版本号**：0.1.0-rc.1（[固定提交 351ff5908c5665100ba9e94fb997c34daac5d5f0](https://github.com/leecyno1/Deepsee/tree/351ff5908c5665100ba9e94fb997c34daac5d5f0)）\n- **版本日期**：2026-12-04（固定提交日期，北京时间；不是包发布日期）\n\n## 结论状态\n\n源码支持固定子包的宿主接线与边界，目标运行时及实际效果本轮未验。\n\n## 洞察短评\n\n- **用途**：已经运行本机深瞳并在 DSH 查阅公开信息的人，可在侧栏确认服务状态并跳转。 见 [Q01](#research-q01)。\n- **亮点**：通过宿主侧受限健康探测和客户端同机链接，提供从 DSH 去独立工作区的入口。 见 [Q01](#research-q01) 与 [Q02](#research-q02)。\n- **思考**：宿主的本机探测与操作者浏览器的本机访问并非在远程部署时指向同一机器，且探测通过不证明任何资讯或账户状态。 见 [Q03](#research-q03)。\n- **建议**：比较能否将探测、当前浏览器可达与业务页加载分开展示，以减少远程误读。 见 [Q04](#research-q04)。\n\n采用建议：若宿主和浏览器处于不同机器、入口显示的实例不符或工作区没有打开，就停用入口并直接访问已确认的服务。见 [Q03](#research-q03)。\n\n## 核心贡献\n\n通过宿主侧受限健康探测和客户端同机链接，提供从 DSH 去独立工作区的入口。 见 [Q01](#research-q01) 与 [Q02](#research-q02)。\n\n## 关键质疑\n\n宿主的本机探测与操作者浏览器的本机访问并非在远程部署时指向同一机器，且探测通过不证明任何资讯或账户状态。 见 [Q03](#research-q03)。\n\n<a id=\"innovation\"></a>\n\n## 重点创新推演与最小验证\n\n比较能否将探测、当前浏览器可达与业务页加载分开展示，以减少远程误读。 见 [Q04](#research-q04)。\n\n在隔离宿主对照原入口，执行最小公开样件并核对真实状态，禁止将测试计划作为本轮已执行证据。\n\n## 场景与替代办法\n\n已经运行本机深瞳并在 DSH 查阅公开信息的人，可在侧栏确认服务状态并跳转。 见 [Q01](#research-q01)。\n\n直接访问深瞳的本机网页或书签也能进入各分析入口。\n\n## 依赖与流程\n\n#### 启动与依赖\n\n| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |\n| --- | --- | --- | --- |\n| 匹配版本的 DSH Web | 是 | 宿主入口和调用链 | 不加载或只保留原始工具 |\n| 同机深瞳进程 | 按实际任务 | 外部主体接入 | 按失败状态回到原方案 |\n\n#### 启动步骤\n\n| 步骤 | 执行者与动作 | 成功判据或失败处理 |\n| --- | --- | --- |\n| 准备 | 隔离 profile 和固定源码 | 核对目标环境与范围 |\n| 小样 | 只试最低权限路径 | 记录外部工具真实结果 |\n| 退出 | 停用桥接并回原工具 | 核对宿主无附带执行 |\n\n## 成本与效果\n\n#### 成本\n\n| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |\n| --- | --- | --- | --- |\n| 首次使用 | 宿主与外部工具环境 | 校对边界 | 耗时未测 |\n| 持续使用 | 外部主体的资源或账号 | 检查环境和结果 | 真实费用未测 |\n| 失败恢复 | 已知原环境 | 对照状态并恢复 | 用时未知 |\n\n#### 效果\n\n| 效果项 | 当前证据支持 | 尚不能确定 |\n| --- | --- | --- |\n| 宿主内入口 | 固定源码可追实际接线 | 兼容范围和长期开销 |\n| 外部操作 | 基础调用分支可查 | 实际效果和生产可用性 |\n\n## 研究问题与完整回答\n\n**插件研究总目标**：DSH 客户端怎样判断同机深瞳可打开，什么状态仍需要到独立工作区确认？\n\n<a id=\"research-q01\"></a>\n\n### Q01 · 何时会用会话里的深瞳入口？\n\n**研究主题**：场景与需求、贡献与相对优势\n\n#### 完整回答\n\n服务已在本机运行的 DSH 用户要查看多个公开信息入口时，可以在当前窗口检查本机服务，再切到独立标签页。对比直接书签主要新增集成快捷入口和一次探测。期望结果是打开正确的工作区，实际账号、业务数据和信息质量由外部应用负责。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[hosts/dsh/README.md:1-12](https://github.com/leecyno1/Deepsee/blob/351ff5908c5665100ba9e94fb997c34daac5d5f0/hosts/dsh/README.md#L1-L12)\n\n作者写明同机部署、DSH Web 版本及服务归属。\n\n<details>\n<summary>查看原文（12行）</summary>\n\n```text\n# 深瞳 · DSH Web 插件候选\n\n`newma-deepsee-dsh@0.1.0-rc.1` 面向同一台机器上的 DSH Web `0.2.2-rc.5` 和深瞳独立服务 `0.8.0`。深瞳侧栏提供信息总览、新闻舆情、公众号和自媒体入口。页面在新标签页直接连接深瞳，身份和业务数据由深瞳管理。\n\n## 安装与首开\n\n1. 从 `hosts/dsh` 运行 `npm pack`，生成 `newma-deepsee-dsh-0.1.0-rc.1.tgz`。\n2. 在 DSH Web 打开「插件」→「添加插件」，粘贴归档的本机绝对路径，点击「安装」和「立即启用」。在侧栏打开「深瞳」。\n3. 确认深瞳独立服务正监听 `127.0.0.1:8001`。点击「检查连接」，看到「深瞳服务已响应」后选择工作区。连接检查只读取本机深瞳健康接口，内容及上游状态以工作区为准。\n4. 可在 DSH Web「已安装插件」中打开 `newma-deepsee-dsh`，再卸载。\n\n用隔离实例验收时，可在启动 DSH Web 进程前设置 `NEWMA_DEEPSEE_DSH_PORT` 为隔离实例的监听端口。插件只连接 `127.0.0.1`，且只向 DSH 页面返回用于打开工作区的端口。插件包包含宿主声明和插件源码。深瞳服务、业务库和账号凭据由各自的本地安装管理。\n```\n\n</details>\n\n**依据 2 · 源码核查**：[hosts/dsh/src/client.js:6-12](https://github.com/leecyno1/Deepsee/blob/351ff5908c5665100ba9e94fb997c34daac5d5f0/hosts/dsh/src/client.js#L6-L12)\n\n列出四个真实路径。\n\n```text\n    const panelId = 'newma-deepsee'\n    const views = [\n      ['/embed/dashboard', '信息总览'],\n      ['/embed/news-agg', '新闻舆情'],\n      ['/embed/mp-agg', '公众号'],\n      ['/embed/folo-agg', '自媒体'],\n    ]\n```\n\n**依据 3 · 源码核查**：[hosts/dsh/src/client.js:39-56](https://github.com/leecyno1/Deepsee/blob/351ff5908c5665100ba9e94fb997c34daac5d5f0/hosts/dsh/src/client.js#L39-L56)\n\n打开独立浏览器链接。\n\n<details>\n<summary>查看原文（18行）</summary>\n\n```text\n      const origin = port ? `http://127.0.0.1:${port}` : ''\n      return h('section', {\n        'aria-labelledby': panelId + '-title',\n        style: { padding: '24px', overflow: 'auto', color: 'var(--dsw-alias-label-primary)' },\n      },\n      h('h1', { id: panelId + '-title' }, '深瞳'),\n      h('p', null, '连接本机深瞳服务后，在新标签页打开工作区。'),\n      h('button', { type: 'button', onClick: checkConnection, disabled: status === checking }, '检查连接'),\n      h('p', { role: 'status' }, status),\n      origin && h('nav', { 'aria-label': '深瞳工作区' },\n        h('ul', { style: { display: 'grid', gap: '12px', paddingInline: '24px' } },\n          views.map(([path, label]) => h('li', { key: path },\n            h('a', {\n              href: origin + path,\n              target: '_blank',\n              rel: 'noopener noreferrer',\n              style: { color: 'var(--dsw-alias-label-primary)', textDecoration: 'underline' },\n            }, label))))))\n```\n\n</details>\n\n#### 缺口\n\n- 没有用户点击或间歇可用数据\n  **影响**：无法证明状态检查能普遍省时\n  **进一步探讨**：用同机隔离体验比较书签和 DSH 入口\n\n<a id=\"research-q02\"></a>\n\n### Q02 · 检查请求如何得到端口和标签页？\n\n**研究主题**：功能与机制、工程质量与复用\n\n#### 完整回答\n\n宿主 apply 先校验配置端口，再将健康请求限定到回环。健康调用要求固定请求路径、预期方法和来源标志，超时短，不跟随重定向。响应必须为成功 JSON 且有预期健康字段；返回浏览器仅端口，失败统一 503。浏览端先清掉上一次端口，通过新的成功回执恢复链接。返回的导航终点由客户端生成，设置独立标签页并防止新页取得原标签引用。侧栏和主面板由宿主插槽注册，随卸载移除。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[hosts/dsh/src/main.js:4-34](https://github.com/leecyno1/Deepsee/blob/351ff5908c5665100ba9e94fb997c34daac5d5f0/hosts/dsh/src/main.js#L4-L34)\n\n校验端口、固定目标、核查响应并只回端口。\n\n<details>\n<summary>查看原文（31行）</summary>\n\n```text\nexport function apply(ctx) {\n  const port = Number(process.env.NEWMA_DEEPSEE_DSH_PORT ?? '8001')\n  if (!Number.isInteger(port) || port < 1 || port > 65535) {\n    throw new Error('NEWMA_DEEPSEE_DSH_PORT must be a port between 1 and 65535')\n  }\n  const upstream = `http://127.0.0.1:${port}/api/health`\n\n  async function checkConnection(req, res) {\n    if (req.url !== route) {\n      res.writeHead(404).end()\n      return\n    }\n    if (req.method !== 'POST') {\n      res.writeHead(405, { allow: 'POST' }).end()\n      return\n    }\n    if (req.headers['sec-fetch-site'] !== 'same-origin' || req.headers['x-newma-connection-check'] !== '1') {\n      res.writeHead(403).end()\n      return\n    }\n\n    try {\n      const response = await fetch(upstream, {\n        redirect: 'error',\n        signal: AbortSignal.timeout(2000),\n      })\n      if (response.ok && response.headers.get('content-type')?.startsWith('application/json')) {\n        const health = await response.json()\n        if (health?.status === 'ok' && Object.hasOwn(health, 'chatlog_http_base') && Object.hasOwn(health, 'chatlog_dir')) {\n          res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' })\n            .end(JSON.stringify({ port }))\n```\n\n</details>\n\n**依据 2 · 源码核查**：[hosts/dsh/src/main.js:37-52](https://github.com/leecyno1/Deepsee/blob/351ff5908c5665100ba9e94fb997c34daac5d5f0/hosts/dsh/src/main.js#L37-L52)\n\n失败与真实路由注册。\n\n<details>\n<summary>查看原文（16行）</summary>\n\n```text\n      } else {\n        await response.body?.cancel()\n      }\n    } catch {\n      // An unavailable upstream or invalid health response uses the same browser status.\n    }\n    res.writeHead(503, { 'cache-control': 'no-store' }).end()\n  }\n\n  ctx.inject(['webServer'], child => {\n    child.effect(() => child.webServer.register({\n      kind: 'prefix',\n      path: route,\n      handler: checkConnection,\n    }), 'newma-deepsee connection check')\n  })\n```\n\n</details>\n\n**依据 3 · 源码核查**：[hosts/dsh/src/client.js:19-36](https://github.com/leecyno1/Deepsee/blob/351ff5908c5665100ba9e94fb997c34daac5d5f0/hosts/dsh/src/client.js#L19-L36)\n\n客户端发起探测、清旧状态、区分错误。\n\n<details>\n<summary>查看原文（18行）</summary>\n\n```text\n      async function checkConnection() {\n        setPort(null)\n        setStatus(checking)\n        try {\n          const response = await fetch('/newma-deepsee/health', {\n            method: 'POST',\n            headers: { 'X-Newma-Connection-Check': '1' },\n            cache: 'no-store',\n            signal: AbortSignal.timeout(3000),\n          })\n          if (!response.ok) throw new Error('Service unavailable')\n          const { port } = await response.json()\n          if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Invalid port')\n          setPort(port)\n          setStatus('深瞳服务已响应。')\n        } catch {\n          setStatus('无法连接深瞳。请确认本机服务已启动，再检查连接。')\n        }\n```\n\n</details>\n\n**依据 4 · 源码核查**：[hosts/dsh/src/client.js:63-74](https://github.com/leecyno1/Deepsee/blob/351ff5908c5665100ba9e94fb997c34daac5d5f0/hosts/dsh/src/client.js#L63-L74)\n\n挂载两类宿主插槽并关闭时解除。\n\n<details>\n<summary>查看原文（12行）</summary>\n\n```text\n    function apply(ctx) {\n      const removeSidebar = ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({\n        name: 'sidebar.panellist', id: panelId, order: 18, label: '深瞳',\n      }, SidebarIcon))\n      const removePanel = ctx.slots.inject('main', () => ctx.slots.register({\n        name: 'main', key: panelId,\n      }, WorkspacePanel))\n\n      return () => {\n        if (typeof removePanel === 'function') removePanel()\n        if (typeof removeSidebar === 'function') removeSidebar()\n      }\n```\n\n</details>\n\n#### 缺口\n\n- 未验证这组 client slot 在目标 DSH 环境可注册\n  **影响**：固定接线不代替真实页面查看\n  **进一步探讨**：实际检查两类槽及卸载后残留\n\n<a id=\"research-q03\"></a>\n\n### Q03 · 正常健康检查能否代表浏览页和业务可用？\n\n**研究主题**：缺陷与关键质疑、依赖、兼容与流程、效果与总成本、采用判断\n\n#### 完整回答\n\n探测从 DSH 宿主发出，但标签页使用浏览器所在机器的回环地址；因此只在同一机器的明确范围试用。服务状态页面显示有响应并不证明所有业务路由、权限、内容更新时间已可用。初次需要匹配 Web 宿主和自己的本地深瞳进程，持续要维护本机服务。找不到入口、页面与预期不是同一实例、深瞳服务失败时停用插件，从已确认的原服务进入。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[hosts/dsh/package.json:4-17](https://github.com/leecyno1/Deepsee/blob/351ff5908c5665100ba9e94fb997c34daac5d5f0/hosts/dsh/package.json#L4-L17)\n\n私有本地包和固定 DSH 版本。\n\n<details>\n<summary>查看原文（14行）</summary>\n\n```text\n  \"private\": true,\n  \"description\": \"Open Deepsee from the DeepSeek Harness sidebar.\",\n  \"license\": \"UNLICENSED\",\n  \"keywords\": [\"dsh\", \"dsh-plugin\"],\n  \"type\": \"module\",\n  \"files\": [\"src\", \"cordis.patch.yml\"],\n  \"main\": \"src/main.js\",\n  \"exports\": {\n    \".\": \"./src/main.js\",\n    \"./client\": \"./src/client.js\",\n    \"./package.json\": \"./package.json\"\n  },\n  \"engines\": {\n    \"dsh\": \"0.2.2-rc.5\"\n```\n\n</details>\n\n**依据 2 · 源码核查**：[hosts/dsh/src/main.js:25-43](https://github.com/leecyno1/Deepsee/blob/351ff5908c5665100ba9e94fb997c34daac5d5f0/hosts/dsh/src/main.js#L25-L43)\n\n健康结果只判固定响应，不确认全部工作区。\n\n<details>\n<summary>查看原文（19行）</summary>\n\n```text\n    try {\n      const response = await fetch(upstream, {\n        redirect: 'error',\n        signal: AbortSignal.timeout(2000),\n      })\n      if (response.ok && response.headers.get('content-type')?.startsWith('application/json')) {\n        const health = await response.json()\n        if (health?.status === 'ok' && Object.hasOwn(health, 'chatlog_http_base') && Object.hasOwn(health, 'chatlog_dir')) {\n          res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' })\n            .end(JSON.stringify({ port }))\n          return\n        }\n      } else {\n        await response.body?.cancel()\n      }\n    } catch {\n      // An unavailable upstream or invalid health response uses the same browser status.\n    }\n    res.writeHead(503, { 'cache-control': 'no-store' }).end()\n```\n\n</details>\n\n**依据 3 · 源码核查**：[hosts/dsh/src/client.js:39-56](https://github.com/leecyno1/Deepsee/blob/351ff5908c5665100ba9e94fb997c34daac5d5f0/hosts/dsh/src/client.js#L39-L56)\n\n实际浏览端回环进入。\n\n<details>\n<summary>查看原文（18行）</summary>\n\n```text\n      const origin = port ? `http://127.0.0.1:${port}` : ''\n      return h('section', {\n        'aria-labelledby': panelId + '-title',\n        style: { padding: '24px', overflow: 'auto', color: 'var(--dsw-alias-label-primary)' },\n      },\n      h('h1', { id: panelId + '-title' }, '深瞳'),\n      h('p', null, '连接本机深瞳服务后，在新标签页打开工作区。'),\n      h('button', { type: 'button', onClick: checkConnection, disabled: status === checking }, '检查连接'),\n      h('p', { role: 'status' }, status),\n      origin && h('nav', { 'aria-label': '深瞳工作区' },\n        h('ul', { style: { display: 'grid', gap: '12px', paddingInline: '24px' } },\n          views.map(([path, label]) => h('li', { key: path },\n            h('a', {\n              href: origin + path,\n              target: '_blank',\n              rel: 'noopener noreferrer',\n              style: { color: 'var(--dsw-alias-label-primary)', textDecoration: 'underline' },\n            }, label))))))\n```\n\n</details>\n\n#### 缺口\n\n- 未执行实际宿主、工作区登录或离线故障\n  **影响**：不能推定真实同机业务可用性\n  **进一步探讨**：隔离实例验证健康成功、服务退出与正常卸载三态\n\n<a id=\"research-q04\"></a>\n\n### Q04 · 同时展示浏览端可达回执是否能避免误读？\n\n**研究主题**：新假设与验证\n\n#### 完整回答\n\n可比较现有单一的健康成功与明确分开宿主可达、浏览器可达、业务身份是否就绪的文字状态。主动保持只读，不新增业务代理。若提示过多或无法可靠判断浏览器可达而用户仍同样误读，则移除该提示。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[hosts/dsh/src/main.js:25-35](https://github.com/leecyno1/Deepsee/blob/351ff5908c5665100ba9e94fb997c34daac5d5f0/hosts/dsh/src/main.js#L25-L35)\n\n宿主成功只返回端口。\n\n<details>\n<summary>查看原文（11行）</summary>\n\n```text\n    try {\n      const response = await fetch(upstream, {\n        redirect: 'error',\n        signal: AbortSignal.timeout(2000),\n      })\n      if (response.ok && response.headers.get('content-type')?.startsWith('application/json')) {\n        const health = await response.json()\n        if (health?.status === 'ok' && Object.hasOwn(health, 'chatlog_http_base') && Object.hasOwn(health, 'chatlog_dir')) {\n          res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' })\n            .end(JSON.stringify({ port }))\n          return\n```\n\n</details>\n\n**依据 2 · 源码核查**：[hosts/dsh/src/client.js:48-56](https://github.com/leecyno1/Deepsee/blob/351ff5908c5665100ba9e94fb997c34daac5d5f0/hosts/dsh/src/client.js#L48-L56)\n\n实际打开独立服务在下一阶段。\n\n```text\n      origin && h('nav', { 'aria-label': '深瞳工作区' },\n        h('ul', { style: { display: 'grid', gap: '12px', paddingInline: '24px' } },\n          views.map(([path, label]) => h('li', { key: path },\n            h('a', {\n              href: origin + path,\n              target: '_blank',\n              rel: 'noopener noreferrer',\n              style: { color: 'var(--dsw-alias-label-primary)', textDecoration: 'underline' },\n            }, label))))))\n```\n\n#### 缺口\n\n- 新回执尚未实现\n  **影响**：不计入插件已有贡献\n  **进一步探讨**：对照本地和远程访问模式的正确判读比例\n\n## 工程统计\n\n统计范围：git tracked files at exact commit; component scope only；组件：hosts/dsh；内容摘要：eeb4e5b97645419a9e22512351a6a8cb7156787fc8902276fe54a213bdb95007。sloc 0.3.2，TypeScript 5.9.3。\n\n仅统计 Markdown 和指定的 JavaScript／TypeScript 扩展名；Python 等其他语言不纳入，表格不代表全语言代码规模。\n\n| 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |\n|---|---|---:|---:|---:|---:|---:|\n| .md | source | 1 | 12 | — | — | 324 |\n| .js | source | 2 | 134 | 122 | 3 | — |\n\n排除 0 项，解析错误 0 项；默认排除规则是启发式，源文件与打包产物可能重复，不能从行数推算原创量或工时。Markdown 字数与代码行分别计量，未知不填0。\n\n## 能力清单\n\n| 能力 | 主要用途 | 使用条件与边界 |\n| --- | --- | --- |\n| 界面 | 侧栏深瞳工作区入口 | 依赖目标宿主和相应外部环境 |\n| Host 路由 | 只读探测已配置的本机深瞳服务 | 依赖目标宿主和相应外部环境 |\n\n## 工程亮点\n\n适配器与目标工具职责分开，宿主侧路径和失败处理见 [Q02](#research-q02) 与 [Q03](#research-q03)。\n\n## 验证与边界\n\n- 已检查：作者 README、包清单、源码路径 hosts/dsh/package.json、hosts/dsh/README.md、hosts/dsh/src/client.js、hosts/dsh/src/main.js 及固定范围 inventory；组件：hosts/dsh。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。\n- 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。\n- 边界：只核对固定 DSH 子包及直接调用边界，不把上游业务或目标服务交付作为已验收。\n- 下一步：在隔离宿主对照原入口，执行最小公开样件并核对真实状态，禁止将测试计划作为本轮已执行证据。\n"
+    },
+    "artifacts": {
+        "data/runs/2026-12-04-03/leecyno1--deepsee--hosts-dsh/REVIEWED-SOURCE.json": {
+            "content": "{\n  \"repository\": \"leecyno1/Deepsee\",\n  \"revision\": \"351ff5908c5665100ba9e94fb997c34daac5d5f0\",\n  \"component\": \"hosts/dsh\",\n  \"inspected_paths\": [\n    \"hosts/dsh/README.md\",\n    \"hosts/dsh/package.json\",\n    \"README.md\",\n    \"hosts/dsh/src/client.js\",\n    \"hosts/dsh/src/main.js\"\n  ],\n  \"research_questions\": {\n    \"goal\": \"DSH 客户端怎样判断同机深瞳可打开，什么状态仍需要到独立工作区确认？\",\n    \"questions\": [\n      {\n        \"id\": \"Q01\",\n        \"topics\": [\n          \"scenario\",\n          \"contribution\"\n        ],\n        \"question\": \"何时会用会话里的深瞳入口？\",\n        \"answer\": \"服务已在本机运行的 DSH 用户要查看多个公开信息入口时，可以在当前窗口检查本机服务，再切到独立标签页。对比直接书签主要新增集成快捷入口和一次探测。期望结果是打开正确的工作区，实际账号、业务数据和信息质量由外部应用负责。\",\n        \"evidence\": [\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"hosts/dsh/README.md\",\n            \"line_start\": 1,\n            \"line_end\": 12,\n            \"observation\": \"作者写明同机部署、DSH Web 版本及服务归属。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"hosts/dsh/src/client.js\",\n            \"line_start\": 6,\n            \"line_end\": 12,\n            \"observation\": \"列出四个真实路径。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"hosts/dsh/src/client.js\",\n            \"line_start\": 39,\n            \"line_end\": 56,\n            \"observation\": \"打开独立浏览器链接。\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"没有用户点击或间歇可用数据\",\n            \"impact\": \"无法证明状态检查能普遍省时\",\n            \"next_step\": \"用同机隔离体验比较书签和 DSH 入口\"\n          }\n        ],\n        \"status\": \"partial\"\n      },\n      {\n        \"id\": \"Q02\",\n        \"topics\": [\n          \"mechanism\",\n          \"engineering\"\n        ],\n        \"question\": \"检查请求如何得到端口和标签页？\",\n        \"answer\": \"宿主 apply 先校验配置端口，再将健康请求限定到回环。健康调用要求固定请求路径、预期方法和来源标志，超时短，不跟随重定向。响应必须为成功 JSON 且有预期健康字段；返回浏览器仅端口，失败统一 503。浏览端先清掉上一次端口，通过新的成功回执恢复链接。返回的导航终点由客户端生成，设置独立标签页并防止新页取得原标签引用。侧栏和主面板由宿主插槽注册，随卸载移除。\",\n        \"evidence\": [\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"hosts/dsh/src/main.js\",\n            \"line_start\": 4,\n            \"line_end\": 34,\n            \"observation\": \"校验端口、固定目标、核查响应并只回端口。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"hosts/dsh/src/main.js\",\n            \"line_start\": 37,\n            \"line_end\": 52,\n            \"observation\": \"失败与真实路由注册。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"hosts/dsh/src/client.js\",\n            \"line_start\": 19,\n            \"line_end\": 36,\n            \"observation\": \"客户端发起探测、清旧状态、区分错误。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"hosts/dsh/src/client.js\",\n            \"line_start\": 63,\n            \"line_end\": 74,\n            \"observation\": \"挂载两类宿主插槽并关闭时解除。\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"未验证这组 client slot 在目标 DSH 环境可注册\",\n            \"impact\": \"固定接线不代替真实页面查看\",\n            \"next_step\": \"实际检查两类槽及卸载后残留\"\n          }\n        ],\n        \"status\": \"partial\"\n      },\n      {\n        \"id\": \"Q03\",\n        \"topics\": [\n          \"limitations\",\n          \"dependencies\",\n          \"cost\",\n          \"adoption\"\n        ],\n        \"question\": \"正常健康检查能否代表浏览页和业务可用？\",\n        \"answer\": \"探测从 DSH 宿主发出，但标签页使用浏览器所在机器的回环地址；因此只在同一机器的明确范围试用。服务状态页面显示有响应并不证明所有业务路由、权限、内容更新时间已可用。初次需要匹配 Web 宿主和自己的本地深瞳进程，持续要维护本机服务。找不到入口、页面与预期不是同一实例、深瞳服务失败时停用插件，从已确认的原服务进入。\",\n        \"evidence\": [\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"hosts/dsh/package.json\",\n            \"line_start\": 4,\n            \"line_end\": 17,\n            \"observation\": \"私有本地包和固定 DSH 版本。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"hosts/dsh/src/main.js\",\n            \"line_start\": 25,\n            \"line_end\": 43,\n            \"observation\": \"健康结果只判固定响应，不确认全部工作区。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"hosts/dsh/src/client.js\",\n            \"line_start\": 39,\n            \"line_end\": 56,\n            \"observation\": \"实际浏览端回环进入。\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"未执行实际宿主、工作区登录或离线故障\",\n            \"impact\": \"不能推定真实同机业务可用性\",\n            \"next_step\": \"隔离实例验证健康成功、服务退出与正常卸载三态\"\n          }\n        ],\n        \"status\": \"partial\"\n      },\n      {\n        \"id\": \"Q04\",\n        \"topics\": [\n          \"hypothesis\"\n        ],\n        \"question\": \"同时展示浏览端可达回执是否能避免误读？\",\n        \"answer\": \"可比较现有单一的健康成功与明确分开宿主可达、浏览器可达、业务身份是否就绪的文字状态。主动保持只读，不新增业务代理。若提示过多或无法可靠判断浏览器可达而用户仍同样误读，则移除该提示。\",\n        \"evidence\": [\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"hosts/dsh/src/main.js\",\n            \"line_start\": 25,\n            \"line_end\": 35,\n            \"observation\": \"宿主成功只返回端口。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"hosts/dsh/src/client.js\",\n            \"line_start\": 48,\n            \"line_end\": 56,\n            \"observation\": \"实际打开独立服务在下一阶段。\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"新回执尚未实现\",\n            \"impact\": \"不计入插件已有贡献\",\n            \"next_step\": \"对照本地和远程访问模式的正确判读比例\"\n          }\n        ],\n        \"status\": \"partial\"\n      }\n    ]\n  },\n  \"files\": [\n    {\n      \"path\": \"hosts/dsh/README.md\",\n      \"content\": \"# 深瞳 · DSH Web 插件候选\\n\\n`newma-deepsee-dsh@0.1.0-rc.1` 面向同一台机器上的 DSH Web `0.2.2-rc.5` 和深瞳独立服务 `0.8.0`。深瞳侧栏提供信息总览、新闻舆情、公众号和自媒体入口。页面在新标签页直接连接深瞳，身份和业务数据由深瞳管理。\\n\\n## 安装与首开\\n\\n1. 从 `hosts/dsh` 运行 `npm pack`，生成 `newma-deepsee-dsh-0.1.0-rc.1.tgz`。\\n2. 在 DSH Web 打开「插件」→「添加插件」，粘贴归档的本机绝对路径，点击「安装」和「立即启用」。在侧栏打开「深瞳」。\\n3. 确认深瞳独立服务正监听 `127.0.0.1:8001`。点击「检查连接」，看到「深瞳服务已响应」后选择工作区。连接检查只读取本机深瞳健康接口，内容及上游状态以工作区为准。\\n4. 可在 DSH Web「已安装插件」中打开 `newma-deepsee-dsh`，再卸载。\\n\\n用隔离实例验收时，可在启动 DSH Web 进程前设置 `NEWMA_DEEPSEE_DSH_PORT` 为隔离实例的监听端口。插件只连接 `127.0.0.1`，且只向 DSH 页面返回用于打开工作区的端口。插件包包含宿主声明和插件源码。深瞳服务、业务库和账号凭据由各自的本地安装管理。\\n\"\n    },\n    {\n      \"path\": \"hosts/dsh/package.json\",\n      \"content\": \"{\\n  \\\"name\\\": \\\"newma-deepsee-dsh\\\",\\n  \\\"version\\\": \\\"0.1.0-rc.1\\\",\\n  \\\"private\\\": true,\\n  \\\"description\\\": \\\"Open Deepsee from the DeepSeek Harness sidebar.\\\",\\n  \\\"license\\\": \\\"UNLICENSED\\\",\\n  \\\"keywords\\\": [\\\"dsh\\\", \\\"dsh-plugin\\\"],\\n  \\\"type\\\": \\\"module\\\",\\n  \\\"files\\\": [\\\"src\\\", \\\"cordis.patch.yml\\\"],\\n  \\\"main\\\": \\\"src/main.js\\\",\\n  \\\"exports\\\": {\\n    \\\".\\\": \\\"./src/main.js\\\",\\n    \\\"./client\\\": \\\"./src/client.js\\\",\\n    \\\"./package.json\\\": \\\"./package.json\\\"\\n  },\\n  \\\"engines\\\": {\\n    \\\"dsh\\\": \\\"0.2.2-rc.5\\\"\\n  },\\n  \\\"dsh\\\": {\\n    \\\"bundle\\\": {\\n      \\\"patch\\\": \\\"./cordis.patch.yml\\\"\\n    },\\n    \\\"client\\\": {\\n      \\\"platform\\\": \\\"web\\\",\\n      \\\"inject\\\": [\\n        \\\"@deepseek-ai/dsh-client-ui-sidebar\\\",\\n        \\\"@deepseek-ai/dsh-client-ui-renderer\\\"\\n      ]\\n    }\\n  },\\n  \\\"dependencies\\\": {\\n    \\\"react\\\": \\\"19.3.1\\\"\\n  }\\n}\\n\"\n    },\n    {\n      \"path\": \"README.md\",\n      \"content\": \"<p align=\\\"center\\\">\\n  <img src=\\\"static/assets/deepsee-repo-header.png\\\" alt=\\\"Deepseek 深瞳：Agent 可接入的全领域个人信息流 API 平台\\\" width=\\\"920\\\">\\n</p>\\n\\n<p align=\\\"center\\\">\\n  <img src=\\\"docs/assets/deepsee-logo.png\\\" alt=\\\"Deepsee 深瞳 Logo\\\" width=\\\"180\\\">\\n</p>\\n\\n<h1 align=\\\"center\\\">Deepsee · 深瞳</h1>\\n<p align=\\\"center\\\"><strong>你的信息流，你的记忆，你的 Agent。</strong><br>Local-first intelligence workspace · Visual platform + Data API</p>\\n\\n<p align=\\\"center\\\">\\n  面向 Agent 接入的个人信息流底座，把微信、邮件、会议、新闻、自媒体、公众号与联系人观点统一沉淀为可查询、可推理、可验证的 API 数据层。\\n</p>\\n\\n<p align=\\\"center\\\">\\n  <a href=\\\"#核心定位\\\">核心定位</a> ·\\n  <a href=\\\"#功能模块\\\">功能模块</a> ·\\n  <a href=\\\"#agent-api\\\">Agent API</a> ·\\n  <a href=\\\"#安装\\\">安装</a>\\n</p>\\n\\n<p align=\\\"center\\\">\\n  <img alt=\\\"Python\\\" src=\\\"https://img.shields.io/badge/Python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white\\\">\\n  <img alt=\\\"FastAPI\\\" src=\\\"https://img.shields.io/badge/FastAPI-Agent%20API-009688?style=flat-square&logo=fastapi&logoColor=white\\\">\\n  <img alt=\\\"SQLite\\\" src=\\\"https://img.shields.io/badge/SQLite-Local%20First-003B57?style=flat-square&logo=sqlite&logoColor=white\\\">\\n  <img alt=\\\"Agent Ready\\\" src=\\\"https://img.shields.io/badge/Agent-Ready-0A84FF?style=flat-square\\\">\\n</p>\\n\\n## 核心定位\\n\\nDeepsee / 深瞳不是单一消息工具，而是一套面向个人与团队 Agent 的信息流操作系统：\\n\\n- **统一接入**：汇聚微信、邮件、会议纪要、新闻、自媒体、公众号等高频信息源。\\n- **结构化沉淀**：将分散内容转为消息、联系人、主题、观点、资产、摘要、评分等可复用数据。\\n- **Agent 友好**：通过 API 暴露搜索、摘要、评分、趋势、联系人画像与一页通生成能力。\\n- **推理闭环**：支持 AI 分析、情感洞察、趋势预测、观点验证与联系人价值评分。\\n- **本地优先**：默认 SQLite 本地存储，适合个人私有部署，也可迁移到云服务器。\\n\\n## 功能模块\\n\\n| 模块 | 说明 |\\n|------|------|\\n| 数据看板 | 聚合趋势、关键词、热度、情绪、机会/风险信号与运行状态 |\\n| 微信引擎 | 微信消息接入、清洗去重、黑白名单、摘要与触发规则 |\\n| 邮件引擎 | 多账户同步、邮件摘要、问答/顶踩与回复链路 |\\n| 会议引擎 | 会议原文接入、纪要抽取、主题归档与分析注入 |\\n| 新闻引擎 | 内置新闻采集、热度评分、中文化摘要与趋势排序 |\\n| 自媒体引擎 | 小红书、抖音、微博、B站等轻量采集与关键词热点搜索 |\\n| 公众号引擎 | 公众号文章检索、去重、摘要与主题沉淀 |\\n| 联系人评分 | 基于观点命中、服务价值、风险提示、交流密度的联系人评分卡 |\\n| 消息群发 | 活动编辑、敬语规则、发送管理与多对象群发 |\\n| 微信自动化 | 独立开关、触发范围、人类回复抑制、限流与阶段性聊天记忆 |\\n| 模型及 Agent 配置 | 检测 Codex / Hermes / Qoder / Claude；探测子模型；高级处理、轻量处理两档路由 |\\n| AI 分析 | 一页通、统一提示词、摘要缓存与增量生成 |\\n\\n### 一套任务逻辑，两种 AI 执行方式\\n\\n内置模型 API 与外接 Agent 可以混用。例如高级处理（含一页通）交给 Hermes，轻量处理使用直连模型；也可以两档都用 Agent、分别选择子模型。Qoder 读取 CLI 模型列表，Hermes 读取所配服务的 `/models`，Codex 读取本地配置/缓存，Claude 读取 CLI 模型别名。列表标明来源，不代表账号实时调用权限；均保留自定义模型 ID 和连通测试入口。\\n\\n- **提示词不搬家**：任务提示词与聊天记忆由 Deepsee 组装，经统一入口交给模型或 Agent。\\n- **记忆有边界**：最近 30 / 50 / 100 条，另设时间和 token 上限；默认群聊按发送人隔离，重置不删除原始记录。\\n- **Agent 专注处理**：CLI 使用隔离临时目录，禁用工具和持久会话；不会直接操作微信。自动发送仍由 Deepsee 的回复规则控制。\\n- **采集可扩展**：RSS / Atom、V2EX 可直接读取；更多社交平台可通过 Agent Reach 检测并使用 OpenCLI。平台登录、浏览器扩展和限流仍会影响可用性。\\n\\n安装检测不等于已登录或调用成功。选择 Agent 后，请保存并运行对应任务的连通测试。\\n\\n![模型及 Agent 配置界面](docs/assets/model-agent-two-tiers.jpg)\\n\\n## Agent API\\n\\nDeepsee 适合作为 Agent 的个人信息流工具层。Agent 可以围绕这些能力构建自动化工作流：\\n\\n| 能力 | 示例用途 |\\n|------|----------|\\n| 消息检索 | 查找某联系人、主题、关键词、时间段内的历史信息 |\\n| 摘要提炼 | 对微信、邮件、新闻、公众号、会议原文生成要点与一句话评论 |\\n| 趋势洞察 | 识别高频主题、情绪变化、热点上升、风险信号 |\\n| 联系人画像 | 读取联系人评分卡、观点历史、命中验证和服务价值 |\\n| 一页通生成 | 将多模块内容重组为结构化报告或图文材料 |\\n| 自动触发 | 基于网关规则、黑白名单、时间任务和模型路由执行动作 |\\n\\n常用接口示例：\\n\\n| 端点 | 用途 |\\n|------|------|\\n| `GET /api/v1/messages` | 消息列表、搜索与增量读取 |\\n| `GET /api/v1/contacts` | 联系人备注与标签 |\\n| `GET /api/v1/contacts/{contact_id}/scorecard` | 联系人评分与已保存证据 |\\n| `GET /api/v1/articles?source=media` | 自媒体本地快照；也支持 news / mp |\\n| `GET /api/v1/meetings` | 会议文字及已有转写 |\\n| `GET /api/v1/search` | 跨来源字面搜索 |\\n| `GET /api/v1/capabilities` | 当前项目可用权限 |\\n| `GET /api/v1/openapi.json` | 独立 API 契约 |\\n\\n新项目使用只读 `/api/v1`，在“功能设置 → 开发者中心”创建独立项目密钥。**内网也需要 Bearer 密钥**，避免将聊天数据匿名开放。API 读取已有数据，不会因查询而自动抓取、调用模型或发消息。\\n\\n```bash\\ncurl --fail-with-body --get \\\\\\n  -H \\\"Authorization: Bearer $DEEPSEE_API_KEY\\\" \\\\\\n  --data-urlencode 'q=半导体' \\\\\\n  'http://127.0.0.1:8001/api/v1/messages'\\n```\\n\\n完整权限、分页、附件和接入示例见 [项目数据 API](docs/project-data-api.md)。旧 `/api/agent` 保持兼容，但不建议新项目依赖页面管理接口。\\n\\n## 安装\\n\\n```bash\\ngit clone https://github.com/leecyno1/Deepsee.git\\ncd Deepsee\\ncp .env.example .env\\nbash scripts/manage.sh install\\nbash scripts/manage.sh start\\n```\\n\\n本地访问：\\n\\n```bash\\nuvicorn app.main:app --host 127.0.0.1 --port 8001\\n```\\n\\n打开浏览器访问 `http://127.0.0.1:8001/`。\\n\\n### 两种运行方式\\n\\n| 方式 | 前端入口 | 数据与配置 |\\n| --- | --- | --- |\\n| 独立项目 | 浏览器打开 `/`，包含完整导航和设置 | 使用此实例的本地数据库与配置 |\\n| Newma Desk 模组 | Desk 中打开深瞳，使用 `/embed/{module}` 页面 | 使用 Desk 配置的运行副本；与该副本的独立浏览页共用后端 |\\n\\n例如 `/embed/message-list`、`/embed/wechat-automation`、`/embed/function-settings`。两种前端共用功能代码，不需要维护两套模型配置。若独立启动了另一份服务，则不会自动共享数据；请明确服务地址和运行目录，避免同时占用 8001 端口。\\n\\n### 数据与开源边界\\n\\n数据库、聊天记录、媒体、录音、采集结果与 API Key 不应提交到仓库。对外部署前配置鉴权、HTTPS 与访问限制，禁止公开开发者管理接口。历史版本中出现过敏感文件；未完成历史清理前，应将旧密钥视为已暴露并轮换。不要将已有 Git 历史当作经过脱敏的发布包。\\n\\n### 内置 Chatlog 依赖\\n\\n用于本机微信历史补齐的 Chatlog 源码已收录在 `third_party/chatlog/`，无需再从其他\\nChatlog 仓库下载。首次使用时在本机编译：\\n\\n```bash\\nbash scripts/build_chatlog.sh\\n```\\n\\n也可以让本地依赖安装器完成构建：\\n\\n```bash\\npython scripts/install_wechat_local_deps.py --tool chatlog_alpha\\n```\\n\\n需要 Go 1.24+ 和 CGO 编译环境；生成文件位于 `.local/`，不会提交到 Git。\\nChatlog 的 MIT 许可证和免责声明随源码保留在 `third_party/chatlog/`。\\n\\n## WeChat API 对接\\n\\nDeepsee 可通过 wechatapi.net 的 iPad 协议接入微信，也可在云服务器侧与 Hermes 等服务组合部署。配置要求：\\n\\n1. wechatapi token + app_id（从 [wechatapi 控制台](https://wechatapi.net/) 获取）\\n2. 回调公网 URL（云服务器直接 IP 或域名，无需隧道）\\n3. AI 模型路由配置（用于自动摘要、分析与回复）\\n4. Agent 端配置（见下方 wx-auto 配套包）\\n\\n部署与排障补充：\\n\\n- 参见 [`docs/wechat-gateway-deployment-notes.md`](docs/wechat-gateway-deployment-notes.md) 获取公网回调绑定、登录状态持久化、WeChatAPI 人脸验证和子 session 行为说明。\\n- 直连公网 IP 部署时，Deepsee 需要监听 `0.0.0.0`，否则 wechatapi.net 访问公网 callback 可能报 `push msg err`。\\n- 登录成功后保存 token/app_id/wxid/region_id/device_type 的对应关系，二次登录优先复用 app_id。\\n\\n触发规则（2026-05 更新）：\\n\\n- `at_mention_enabled` 默认开启，群聊中被 @ 时自动触发回复。\\n- 自动回复范围已放宽：除违法内容和系统配置指令外，日常闲聊也可正常互动。\\n- 黑白名单、前缀匹配、正则匹配、随机触发等规则可通过 `POST /api/wechat-gateway/trigger-rules` 配置。\\n\\n### Agent 配套包\\n\\n**https://github.com/leecyno1/wx-auto** 提供 Hermes/Agent 侧的：\\n- 完整 WeChatAPI 协议文档（7 个模块，100+ 端点）\\n- 云服务器一键部署脚本\\n- Hermes Skill 模板\\n- 新环境安装指引\\n\\n文档边界：\\n- 本仓库（Deepsee/0913）内部署/迁移的唯一维护文档：`DEPLOY_FULL.md`\\n- `wx-auto/DEPLOY.md` 是独立的 Agent 侧 / 跨机部署手册，不替代本仓库内部部署文档\\n\\n## 开发\\n\\n```bash\\npython -m pip install -r requirements-dev.txt\\npython -m pytest -q\\nbash scripts/manage.sh dev\\n```\\n\\n## 许可证\\n\\nApache-2.0 — see `LICENSE`.\\n\"\n    },\n    {\n      \"path\": \"hosts/dsh/src/client.js\",\n      \"content\": \"window.__ModuleLoader__.load({\\n  id: 'newma-deepsee-dsh',\\n  factory(require) {\\n    const React = require('react')\\n    const h = React.createElement\\n    const panelId = 'newma-deepsee'\\n    const views = [\\n      ['/embed/dashboard', '信息总览'],\\n      ['/embed/news-agg', '新闻舆情'],\\n      ['/embed/mp-agg', '公众号'],\\n      ['/embed/folo-agg', '自媒体'],\\n    ]\\n    const checking = '正在检查本机服务…'\\n\\n    function WorkspacePanel() {\\n      const [status, setStatus] = React.useState('')\\n      const [port, setPort] = React.useState(null)\\n\\n      async function checkConnection() {\\n        setPort(null)\\n        setStatus(checking)\\n        try {\\n          const response = await fetch('/newma-deepsee/health', {\\n            method: 'POST',\\n            headers: { 'X-Newma-Connection-Check': '1' },\\n            cache: 'no-store',\\n            signal: AbortSignal.timeout(3000),\\n          })\\n          if (!response.ok) throw new Error('Service unavailable')\\n          const { port } = await response.json()\\n          if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Invalid port')\\n          setPort(port)\\n          setStatus('深瞳服务已响应。')\\n        } catch {\\n          setStatus('无法连接深瞳。请确认本机服务已启动，再检查连接。')\\n        }\\n      }\\n\\n      const origin = port ? `http://127.0.0.1:${port}` : ''\\n      return h('section', {\\n        'aria-labelledby': panelId + '-title',\\n        style: { padding: '24px', overflow: 'auto', color: 'var(--dsw-alias-label-primary)' },\\n      },\\n      h('h1', { id: panelId + '-title' }, '深瞳'),\\n      h('p', null, '连接本机深瞳服务后，在新标签页打开工作区。'),\\n      h('button', { type: 'button', onClick: checkConnection, disabled: status === checking }, '检查连接'),\\n      h('p', { role: 'status' }, status),\\n      origin && h('nav', { 'aria-label': '深瞳工作区' },\\n        h('ul', { style: { display: 'grid', gap: '12px', paddingInline: '24px' } },\\n          views.map(([path, label]) => h('li', { key: path },\\n            h('a', {\\n              href: origin + path,\\n              target: '_blank',\\n              rel: 'noopener noreferrer',\\n              style: { color: 'var(--dsw-alias-label-primary)', textDecoration: 'underline' },\\n            }, label))))))\\n    }\\n\\n    function SidebarIcon() {\\n      return h('span', { 'aria-hidden': true, style: { fontSize: '0.9em' } }, '瞳')\\n    }\\n\\n    function apply(ctx) {\\n      const removeSidebar = ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({\\n        name: 'sidebar.panellist', id: panelId, order: 18, label: '深瞳',\\n      }, SidebarIcon))\\n      const removePanel = ctx.slots.inject('main', () => ctx.slots.register({\\n        name: 'main', key: panelId,\\n      }, WorkspacePanel))\\n\\n      return () => {\\n        if (typeof removePanel === 'function') removePanel()\\n        if (typeof removeSidebar === 'function') removeSidebar()\\n      }\\n    }\\n\\n    const inject = ['slots']\\n    apply.inject = inject\\n    return { apply, inject }\\n  },\\n})\\n\"\n    },\n    {\n      \"path\": \"hosts/dsh/src/main.js\",\n      \"content\": \"export const name = 'newma-deepsee'\\nconst route = '/newma-deepsee/health'\\n\\nexport function apply(ctx) {\\n  const port = Number(process.env.NEWMA_DEEPSEE_DSH_PORT ?? '8001')\\n  if (!Number.isInteger(port) || port < 1 || port > 65535) {\\n    throw new Error('NEWMA_DEEPSEE_DSH_PORT must be a port between 1 and 65535')\\n  }\\n  const upstream = `http://127.0.0.1:${port}/api/health`\\n\\n  async function checkConnection(req, res) {\\n    if (req.url !== route) {\\n      res.writeHead(404).end()\\n      return\\n    }\\n    if (req.method !== 'POST') {\\n      res.writeHead(405, { allow: 'POST' }).end()\\n      return\\n    }\\n    if (req.headers['sec-fetch-site'] !== 'same-origin' || req.headers['x-newma-connection-check'] !== '1') {\\n      res.writeHead(403).end()\\n      return\\n    }\\n\\n    try {\\n      const response = await fetch(upstream, {\\n        redirect: 'error',\\n        signal: AbortSignal.timeout(2000),\\n      })\\n      if (response.ok && response.headers.get('content-type')?.startsWith('application/json')) {\\n        const health = await response.json()\\n        if (health?.status === 'ok' && Object.hasOwn(health, 'chatlog_http_base') && Object.hasOwn(health, 'chatlog_dir')) {\\n          res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' })\\n            .end(JSON.stringify({ port }))\\n          return\\n        }\\n      } else {\\n        await response.body?.cancel()\\n      }\\n    } catch {\\n      // An unavailable upstream or invalid health response uses the same browser status.\\n    }\\n    res.writeHead(503, { 'cache-control': 'no-store' }).end()\\n  }\\n\\n  ctx.inject(['webServer'], child => {\\n    child.effect(() => child.webServer.register({\\n      kind: 'prefix',\\n      path: route,\\n      handler: checkConnection,\\n    }), 'newma-deepsee connection check')\\n  })\\n}\\n\"\n    }\n  ],\n  \"inventory\": {\n    \"schema_version\": 1,\n    \"revision\": \"351ff5908c5665100ba9e94fb997c34daac5d5f0\",\n    \"component\": \"hosts/dsh\",\n    \"coverage\": \"git tracked files at exact commit; component scope only\",\n    \"omitted_non_regular\": [],\n    \"tools\": {\n      \"loc\": {\n        \"name\": \"sloc\",\n        \"version\": \"0.3.2\",\n        \"command\": \"node node_modules/sloc/bin/sloc --format json --details <selected-files-directory>\"\n      },\n      \"parser\": {\n        \"name\": \"typescript\",\n        \"version\": \"5.9.3\"\n      }\n    },\n    \"content_digest\": \"eeb4e5b97645419a9e22512351a6a8cb7156787fc8902276fe54a213bdb95007\",\n    \"groups\": [\n      {\n        \"extension\": \".md\",\n        \"role\": \"source\",\n        \"files\": 1,\n        \"lines\": 12,\n        \"words\": 324\n      },\n      {\n        \"extension\": \".js\",\n        \"role\": \"source\",\n        \"files\": 2,\n        \"lines\": 134,\n        \"code\": 122,\n        \"comments\": 3,\n        \"blank\": 11\n      }\n    ],\n    \"excluded\": [],\n    \"skills\": {\n      \"entry_candidates\": [],\n      \"non_example_candidates\": 0,\n      \"status\": \"ownership_and_runtime_registration_require_review\"\n    },\n    \"capabilities\": {\n      \"agents\": [],\n      \"tools\": [],\n      \"commands\": [],\n      \"events\": [],\n      \"timers\": [],\n      \"ui\": [\n        {\n          \"path\": \"hosts/dsh/src/client.js\",\n          \"line\": 64,\n          \"api\": \"ctx.slots.register\",\n          \"name\": \"sidebar.panellist\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"hosts/dsh/src/client.js\",\n          \"line\": 67,\n          \"api\": \"ctx.slots.register\",\n          \"name\": \"main\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        }\n      ]\n    },\n    \"capability_summary\": {\n      \"agents\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"tools\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"commands\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"events\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"timers\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"ui\": {\n        \"literal_names\": [\n          \"main\",\n          \"sidebar.panellist\"\n        ],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 2,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      }\n    },\n    \"parse_errors\": [],\n    \"limitations\": [\n      \"LOC uses pinned sloc total; comment and source counts can overlap. Files use visible synthetic staging names because sloc ignores dot-prefixed paths; Markdown is staged as HTML for total lines only, and cjs/mts/cts are staged as js/ts because CLI aliases are ineffective.\",\n      \"Markdown words: one Han character or one contiguous non-Han letter/number word; markup and fenced code included.\",\n      \"Generated/vendor exclusions are heuristics; manually identify copied or bundled third-party code.\",\n      \"Agent counts are preset-definition candidates, not AGENTS.md, prompt roles, spawned instances or runtime availability.\",\n      \"Zero static candidates means not detected, not confirmed absent. YAML/JSON preset composition, aliases, dynamic factories and external providers need manual review.\"\n    ]\n  }\n}\n",
+            "sha256": "4eeb48259391575d6cdd081c9197a16aab6bc01bac5b6fde320ce95fe2baf618"
+        }
+    },
+    "unavailable_artifacts": []
+}

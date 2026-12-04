@@ -1,44 +1,34 @@
 {
     "repository": "Mars-Sea/dsh-commandcode-provider",
     "repository_id": 1334118559,
-    "captured_at": "2026-11-01T09:18:30.076Z",
-    "window_start": "2026-10-02T09:18:30.076Z",
-    "stars": 447,
-    "pushed_at": "2026-10-31T14:52:26Z",
+    "captured_at": "2026-12-04T03:19:25.364Z",
+    "window_start": "2026-11-04T03:19:25.364Z",
+    "stars": 497,
+    "pushed_at": "2026-12-04T00:30:52Z",
     "issues": {
-        "open": 8,
-        "closed": 74,
-        "created_30d": 24,
-        "closed_30d": 22,
-        "updated_30d": 30
+        "open": 7,
+        "closed": 92,
+        "created_30d": 16,
+        "closed_30d": 18,
+        "updated_30d": 21
     },
     "errors": [],
     "archived": false,
-    "git_cache": {
-        "captured_at": "2026-11-01T06:52:54.214Z",
-        "source_repository": "thundax-lyp/dsh-plugin-meta",
-        "path": "data/GIT-META.jsonl",
-        "errors_path": "data/GIT-ERRORS.jsonl",
-        "commit_sha": "e516f5be7e2f7ff8db48c971647e2f477431d394",
-        "blob_sha": "90647688e043f3e8cb48336310b10dfa141e2dc1",
-        "errors_blob_sha": "ac6cffe6189fff0ecceed3b66bd3d9efa3b397b7",
-        "latest_error": null
-    },
     "npm": {
         "package_name": "@mars-sea/dsh-commandcode-provider",
-        "captured_at": "2026-10-30T01:05:22.633Z",
-        "window_start": "2026-09-30",
-        "window_end": "2026-10-29",
-        "downloads_30d": 13208,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-09-30:2026-10-29/%40mars-sea%2Fdsh-commandcode-provider",
+        "captured_at": "2026-12-01T05:50:15.276Z",
+        "window_start": "2026-11-01",
+        "window_end": "2026-11-30",
+        "downloads_30d": 13863,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/%40mars-sea%2Fdsh-commandcode-provider",
         "error": null,
         "publication": {
             "first_published_at": "2026-08-14T11:48:46.411Z",
-            "captured_at": "2026-10-30T01:05:22.633Z",
+            "captured_at": "2026-12-01T05:50:15.276Z",
             "source_url": "https://registry.npmjs.org/%40mars-sea%2Fdsh-commandcode-provider",
             "error": null,
-            "latest_version": "0.16.0",
-            "latest_published_at": "2026-10-29T16:25:04.460Z",
+            "latest_version": "0.19.3",
+            "latest_published_at": "2026-12-01T02:09:50.383Z",
             "latest_error": null
         }
     }

@@ -2,17 +2,17 @@
 
 [返回分类](../../views/categories/PERSONAL-PRODUCTIVITY.md) · [返回首页](../../../README.md)
 
-源码版本：[5b09401](https://github.com/1624318455/dsh-plugin-tts/tree/5b094011dfba35a1d30d44a18d2b411654e8fff8)
+源码版本：[fc3687f](https://github.com/1624318455/dsh-plugin-tts/tree/fc3687f70304e406e2fc4e7892bf2e56a1a90c89)
 
 <!-- BEGIN META -->
-[![GitHub ★ 34](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=34&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/1624318455/dsh-plugin-tts) [![npm 30d 2,693](https://img.shields.io/static/v1?label=npm+30d&message=2%2C693&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@memef1f1y/dsh-plugin-tts) [![最新发布 2026-10-13](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-10-13&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@memef1f1y/dsh-plugin-tts)
+[![GitHub ★ 66](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=66&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/1624318455/dsh-plugin-tts) [![npm 30d 13,226](https://img.shields.io/static/v1?label=npm+30d&message=13%2C226&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@memef1f1y/dsh-plugin-tts) [![最新发布 2026-11-28](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-28&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@memef1f1y/dsh-plugin-tts)
 <!-- END META -->
 
-> **功能**：为DSH Web消息提供手动与自动朗读，支持Edge、Cloud及多种本地音色和长文本分块播放。
+> **功能**：为 DSH Web 消息和选区提供朗读，支持多个本地与在线引擎、长文分段播放和配置面板。
 
-> **亮点**：把宿主消息生命周期、可取消渐进式长读、多本地/云后端和分层设置组合为同一工作流；贡献在交互与恢复接线，不在语音模型本身。详见[Q02](#research-q02)、[Q03](#research-q03)。
+> **亮点**：[Q01](#research-q01) 和 [Q02](#research-q02) 表明，同一对话可选择文本并持续按段播放，不必复制到另一工具。
 
-> **主要限制**：零配置 Edge 与自动回退会外发文本，本地音色又转移模型、端口和资源维护；端点、Host slot 或服务方言变化都可能破坏核心体验。详见[Q04](#research-q04)、[Q05](#research-q05)。
+> **主要限制**：[Q02](#research-q02) 和 [Q03](#research-q03) 表明，朗读可靠性、文本去向与后端状态必须按实际引擎和输出确认。
 
 **本文目录**
 
@@ -26,15 +26,10 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 语音插件服务谁的什么任务，合格结果是什么？](#detail-section-11)
-  - [Q02 · 从消息到音频播放的主链路怎样实现？](#detail-section-12)
-  - [Q03 · 相对系统朗读或单一 TTS 接口，具体增加了什么？](#detail-section-13)
-  - [Q04 · 什么前提最可能使核心价值不成立？](#detail-section-14)
-  - [Q05 · 启动、持续生效和失败恢复依赖什么？](#detail-section-15)
-  - [Q06 · 一次合格朗读和持续使用的总成本如何判断？](#detail-section-16)
-  - [Q07 · 实现有哪些可复用设计与维护风险？](#detail-section-17)
-  - [Q08 · 由当前贡献和限制可推导什么新方向？](#detail-section-18)
-  - [Q09 · 对什么人值得观察或试用，停止条件是什么？](#detail-section-19)
+  - [Q01 · 连续读 DSH 回复比系统朗读增加什么？](#detail-section-11)
+  - [Q02 · 长文本在宿主和浏览器怎样保持顺序？](#detail-section-12)
+  - [Q03 · 切换后端为何会改变配置、数据和恢复成本？](#detail-section-13)
+  - [Q04 · 如何把试听成功与长期值得使用区分开？](#detail-section-14)
 
 <a id="detail-section-1"></a>
 
@@ -44,9 +39,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：面向需要在 DSH Web 中听取回答、无障碍访问或减少盯屏时间的用户，将消息、选中文本和可选审批事件转为可控音频；合格结果需完整、可停止且失败不阻塞会话。详见[Q01](#research-q01)。
+> **用途**：需要用耳听复核公开 DSH 回复的操作者，可以从同一会话启动朗读。
 
-比较基线为系统/浏览器朗读与复制到单一TTS服务。插件减少消息搬运并增加渐进播放，但引入Host路由和多服务维护；无同条件效果对照。
+系统朗读和单一引擎足以覆盖部分任务，尤其是无意配置额外服务时。
 
 <a id="detail-section-3"></a>
 
@@ -55,71 +50,64 @@
 #### 能力
 
 | 能力 | 主要用途 | 使用条件与边界 |
-|---|---|---|
-| 消息朗读 | 手动、自动或选中内容播放 | DSH web与浏览器音频可用 |
-| 长文本播放 | 渐进分块、暂停、调速和取消 | 听感与段间隙未实测 |
-| 多语音后端 | 在线或本地音色选择 | 各自网络、密钥、服务或模型 |
-| 下载与缓存 | 保存短音频并复用会话缓存 | 长分块读不导出单文件 |
-| 诊断与提醒 | 检查服务并播报审批事件 | 提醒默认关闭，任务完成未覆盖 |
+| --- | --- | --- |
+| 消息朗读 | 在会话内阅读回复 | 浏览器音频可用 |
+| 分段播放 | 续读长回复 | 可能跳过失败段 |
+| 选择引擎 | 接入已配置语音服务 | 确认文本及音频去向 |
 
 #### 启动与依赖
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
-|---|---|---|---|
-| DSH web与Node>=22 | 必需 | Host路由、WebSocket与Client slots | 插件不加载或界面缺失 |
-| 网络与Edge端点 | Edge必需 | 默认在线合成 | 无法朗读，需选择其他提供者 |
-| Cloud密钥 | Cloud才必需 | Google Cloud TTS | 该提供者不可用 |
-| 本地服务/模型/参考音频 | 对应本地音色必需 | RVC、Index-TTS2、CosyVoice | 需回退或停止 |
-| 浏览器音频策略与设备 | 实际播放必需 | 解锁和输出音频 | 合成成功也可能无声 |
+| --- | --- | --- | --- |
+| DSH Web 和适用 Node | 是 | Host 路由和浏览器 slots | 使用系统朗读 |
+| 语音服务 | 是，依所选后端 | 处理会话文本 | 停用或更换 |
+| 本机模型 | 本地后端时 | 本地合成 | 核对是否已准备 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
-|---|---|---|
-| 准备 | 用户选择数据可外发范围和提供者 | 明确本地/外部路由 |
-| 加载 | 在web profile安装并重启 | 消息按钮和设置页可见 |
-| 验证 | 先短文本，再长文本与停止 | 完整播放、无重复漏段 |
-| 扩展 | 按需配置一个本地或Cloud后端 | 诊断成功且边界可接受 |
-| 恢复 | 停止任务、检查错误后显式回退 | 不静默改变数据流向 |
+| --- | --- | --- |
+| 准备 | 操作者选普通合成声和公开样例 | 确认流向 |
+| 试听 | 测试短段与长段 | 核对顺序 |
+| 退出 | 停止播放并返回文本 | 验证无后续音频 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
-|---|---|---|---|
-| 首次使用 | Edge联网；Cloud密钥；本地模型磁盘/CPU/GPU | 安装、选音色、按需启动服务 | 费用、耗时与设备基线未知 |
-| 持续使用 | 合成流量、Cloud调用、本地推理与缓存 | 监听失败、升级端点、核对数据流向 | 无单位合格朗读实测 |
-| 失败恢复 | 重试、回退、临时文件与模型服务重启 | 定位网络/端口/模型/宿主slot | 回退可能改变隐私边界 |
+| --- | --- | --- | --- |
+| 首次 | 本机设备或远端服务 | 了解引擎 | 不量化价格 |
+| 持续 | 请求、模型和音频缓存 | 核对失序 | 实际开销未知 |
+| 失败恢复 | 重新合成或磁盘维护 | 回系统朗读 | 未测时长 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
-|---|---|---|
-| 消息内朗读 | Client有按钮、自动开关和选中文本入口 | 真实宿主可见性与可访问性 |
-| 长文本 | 分块、预热、取消和进度机制存在 | 段间间隙、漏读与首音时间 |
-| 多后端 | Host有Edge/Cloud/三类本地服务路由 | 服务兼容、音质和稳定性 |
-| 故障处理 | 超时、重试、toast与显式回退路径 | 真实网络/模型故障恢复率 |
+| --- | --- | --- |
+| 在会话听取 | 固定客户端有手动入口 | 任务完成改善 |
+| 分段播放 | 宿主按索引交付 | 实际设备连贯性 |
+| 配置后端 | 支持切换和诊断接线 | 外部可靠性 |
 
-> **思考**：零配置 Edge 与自动回退会外发文本，本地音色又转移模型、端口和资源维护；端点、Host slot 或服务方言变化都可能破坏核心体验。详见[Q04](#research-q04)、[Q05](#research-q05)。
+> **思考**：[Q02](#research-q02) 和 [Q03](#research-q03) 表明，朗读可靠性、文本去向与后端状态必须按实际引擎和输出确认。
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：把宿主消息生命周期、可取消渐进式长读、多本地/云后端和分层设置组合为同一工作流；贡献在交互与恢复接线，不在语音模型本身。详见[Q02](#research-q02)、[Q03](#research-q03)。
+> **亮点**：[Q01](#research-q01) 和 [Q02](#research-q02) 表明，同一对话可选择文本并持续按段播放，不必复制到另一工具。
 
-Host/Client职责和显式job取消值得复用，设置敏感项与UI偏好分层也降低浏览器数据丢失影响。风险是两个主文件规模大、多提供者与路由集中、Edge私有协议常量和宿主slot均是维护热点；静态故障分支不等于运行可靠。
+宿主按分段索引交付，浏览器以代次作废过期请求，可分别追踪。
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-零配置 Edge 与自动回退会外发文本，本地音色又转移模型、端口和资源维护；端点、Host slot 或服务方言变化都可能破坏核心体验。详见[Q04](#research-q04)、[Q05](#research-q05)。
+[Q02](#research-q02) 和 [Q03](#research-q03) 表明，朗读可靠性、文本去向与后端状态必须按实际引擎和输出确认。
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-建议先小范围试用。用非敏感短文本核对按钮、停止、自动播放和错误提示，再单独验证长文本；纯本地场景关闭外部回退，逐一加入所需音色。出现未经确认外发、重复漏读、取消不释放或宿主入口失效时停用。详见[Q09](#research-q09)。
+[Q04](#research-q04) 先用普通音色和公开短文本试播放。若顺序不符、不能停播或文本去向不明确，使用系统朗读。
 
 <a id="detail-section-7"></a>
 
@@ -127,18 +115,18 @@ Host/Client职责和显式job取消值得复用，设置敏感项与UI偏好分�
 
 **核查状态**：已检查源码。
 
-固定源码支持 Host/Client 接线、多提供者路由、长文本分块和取消；未运行插件、音频服务或真实宿主，听感、兼容、隐私边界和收益仍为待验证。
+固定源码支持宿主语音路由、分段交付与 Web 界面；无跨设备播放实测。
 
-- 已检查：作者 README、包清单、源码路径 README.md、package.json、lib/index.mjs、lib/client.js 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 README.md、package.json、cordis.patch.yml、lib/client.js、lib/index.mjs、CHANGELOG.md 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：固定源码检查 README、包清单、Host 路由/worker/分块、Client slot/播放路径；未穷尽所有设置字段、第三方服务协议或音频质量，不运行目标。
-- 下一步：最小验证固定宿主、设备和中英长短文本，测首音、完整率、段间隙、取消延迟、资源与人工恢复；制造本地服务故障并核对是否外发。
+- 边界：固定提交源码，未运行真实服务、音色样本或第三方请求。
+- 下一步：分别核对首段、后续段、停止和资源释放。
 
 **分析版本**
 
 - **仓库**：[1624318455/dsh-plugin-tts](https://github.com/1624318455/dsh-plugin-tts)
-- **版本号**：0.6.7（[固定提交 5b09401](https://github.com/1624318455/dsh-plugin-tts/tree/5b094011dfba35a1d30d44a18d2b411654e8fff8)）
-- **版本日期**：2026-10-13（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：0.11.0（[固定提交 fc3687f](https://github.com/1624318455/dsh-plugin-tts/tree/fc3687f70304e406e2fc4e7892bf2e56a1a90c89)）
+- **版本日期**：2026-11-28（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -146,9 +134,9 @@ Host/Client职责和显式job取消值得复用，设置敏感项与UI偏好分�
 
 <a id="innovation"></a>
 
-可探索逐任务“数据流向收据”，按敏感级别确认本地故障后的外部回退，并记录延迟、失败与取消；先做影子记录比较误路由和确认负担。未实现。详见[Q08](#research-q08)。
+[Q04](#research-q04) 提议用音频段终态和客户端代次作为可观察的回执，检验是否可减少空等和重复播放。
 
-最小验证固定宿主、设备和中英长短文本，测首音、完整率、段间隙、取消延迟、资源与人工恢复；制造本地服务故障并核对是否外发。
+分别核对首段、后续段、停止和资源释放。
 
 <a id="detail-section-9"></a>
 
@@ -157,263 +145,469 @@ Host/Client职责和显式job取消值得复用，设置敏感项与UI偏好分�
 <details>
 <summary>工程统计</summary>
 
+仅统计 Markdown 和指定的 JavaScript／TypeScript 扩展名；Python 等其他语言不纳入，表格不代表全语言代码规模。
+
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 18 | 3403 | — | — | 44199 |
-| .js | source | 1 | 7165 | 6548 | 659 | — |
-| .mjs | source | 3 | 3703 | 3154 | 479 | — |
-| .mjs | test | 9 | 2486 | 2043 | 360 | — |
-| .md | test | 1 | 45 | — | — | 626 |
+| .md | source | 24 | 4972 | — | — | 71951 |
+| .js | source | 1 | 13935 | 10481 | 3501 | — |
+| .mjs | source | 3 | 7551 | 6592 | 839 | — |
+| .mjs | test | 24 | 7249 | 5972 | 958 | — |
+| .md | test | 1 | 49 | — | — | 835 |
 
 </details>
 
 **活跃度**
 
-Issue 活跃度数据暂未获取（查询日期：2026-10-22），可前往 [GitHub Issues](https://github.com/1624318455/dsh-plugin-tts/issues) 查看。
+[![Issue 未关闭 3](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=3&color=737b86&logo=github)](https://github.com/1624318455/dsh-plugin-tts/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 6](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=6&color=737b86&logo=github)](https://github.com/1624318455/dsh-plugin-tts/issues?q=is%3Aissue+created%3A2026-11-04T03%3A19%3A25.364Z..2026-12-04T03%3A19%3A25.364Z) [![近30天关闭 6](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=6&color=737b86&logo=github)](https://github.com/1624318455/dsh-plugin-tts/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-04T03%3A19%3A25.364Z..2026-12-04T03%3A19%3A25.364Z)
+
+
+
+统计日期：2026-12-04。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：判断多提供者消息朗读集成的真实增量、数据流向与维护边界，并提出可证伪的安全路由方向。
+**插件研究总目标**：已在 DSH Web 的用户如何核对朗读顺序、后端去向与实际退出？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 语音插件服务谁的什么任务，合格结果是什么？
+### Q01 · 连续读 DSH 回复比系统朗读增加什么？
 
-**研究主题**：场景与需求
+**研究主题**：场景与需求、贡献与相对优势
 
 #### 完整回答
 
-它面向在 DSH Web 中需要听取回答、无障碍访问或减少盯屏时间的用户，把已完成的助手消息、选中文本和可选审批事件转换为可控音频。合格结果不是“接口返回成功”，而是目标文本被正确清洗、以所选音色完整播放，用户能暂停、停止、调速，并且失败不会阻塞会话。原有办法是浏览器或系统朗读、复制到独立 TTS 工具；插件的增量是把消息级操作、自动朗读和多提供者配置嵌入宿主界面。源码级研究不能证明任一语音服务在用户网络、模型与设备上稳定。
+经常以耳听复核 DSH 输出的操作者，可在同一界面对某条回复或选区发起朗读，结束时能停播并返回原对话。系统朗读可覆盖文本，无需新增服务；插件的增量在宿主会话中的设置、消息 UI 和多个合成后端，而不是音质或识别能力。源代码只看该版本的发起与失败分支，合格任务要求一条公开长回复按原序播放并能停下来。选用本地模型的条件随引擎变化，尚不能以 README 音色表推断效果。
 
 #### 证据与依据
 
-**依据 1 · 作者声明**：[README.md:29-58](https://github.com/1624318455/dsh-plugin-tts/blob/5b094011dfba35a1d30d44a18d2b411654e8fff8/README.md#L29-L58)
+**依据 1 · 源码核查**：[lib/client.js:6950-6969](https://github.com/1624318455/dsh-plugin-tts/blob/fc3687f70304e406e2fc4e7892bf2e56a1a90c89/lib/client.js#L6950-L6969)
 
-作者列出消息按钮、自动朗读、多提供者和设置面板。
+对选中文本实际发起手动朗读，某些失败给 Edge 用户退路。
 
 <details>
-<summary>查看原文（30行）</summary>
+<summary>查看原文（20行）</summary>
 
 ```text
-# dsh-plugin-tts — Edge TTS + RVC / Index-TTS2 / CosyVoice / Cloud voices for DeepSeek Harness
-
-A dual-sided (Host + Web UI) DeepSeek Harness plugin that reads assistant replies
-aloud — Microsoft Edge's free online TTS out of the box, **your own RVC voice
-models** for custom voices, **local Index-TTS2 reference-audio voices**,
-**local CosyVoice zero-shot prompt clones** (CosyVoice-2.0-0.5B), or
-**paid Google Cloud TTS voices** (Chinese Standard/Wavenet). Long replies stream
-with **gapless adaptive chunked playback**; voices install **one-click from a
-voice-pack registry**; a **portable RVC runtime** means no RVC WebUI install is needed.
-
-> 📖 **First time? See the [user guide (执行手册)](docs/USER-GUIDE.md)** — every step
-> covers "what / how / how to tell it worked": read-aloud, RVC voices and
-> voice-pack downloads.
-
-## Features
-
-1. **Read-aloud button** on every finalized assistant message (in the
-   copy / feedback / branch action row): click to speak that message (the
-   button shows an animated equalizer), click again to stop.
-2. **Auto-read toggle** in the composer tool row (between the command and the
-   access-mode buttons): when on, every newly completed assistant reply is
-   read aloud automatically (the toggle gets a circular highlight); when off,
-   nothing is auto-read.
-3. **Voice settings panel** under 设置 → 插件 → 语音:
-    - **TTS provider**: Edge TTS (free, no API key) / custom RVC voice /
-      local Index-TTS2 voice / local CosyVoice clone / Google Cloud TTS (paid, API key)
-    - **Voice**: 22 live-verified Edge TTS voices (default 晓萱 zh-CN-XiaoxuanNeural);
-      8 Cloud voices in the cmn-CN group (default cmn-CN-Wavenet-A, free-form id allowed)
-    - **Sound tuning**: rate / pitch / volume (0 = default, shared by Edge & Cloud)
-    - **RVC config**: service URL + model (.pth) / index (.index) picker, base voice,
+              // anchored node, so follow re-finds it by text, not by reference.
+              try {
+                const bt = ((best.innerText || best.textContent) || "").trim().replace(/\s+/g, " ");
+                shared.readingMsgKey = { head: bt.slice(0, 40), len: bt.length };
+              } catch (e) {}
+            }
+          } catch (e) {}
+          speakText(target, "manual", msg => {
+            // In RVC/Index/Cloud mode offer one-click "read with Edge instead" —
+            // always available, independent of the opt-in auto-fallback toggle.
+            const action =
+              shared.provider === "rvc" || shared.provider === "index-tts2" || shared.provider === "cosyvoice" || shared.provider === "breeze-tts2" || shared.provider === "google-cloud-tts" || shared.provider === "gpt-sovits"
+                ? {
+                    label: t("toast.useEdge"),
+                    onClick: () =>
+                      speakText(target, "manual", null, { provider: "edge-tts", sessionId }),
+                  }
+                : null;
+            showToast(t("synthFail") + msg, "error", action);
+          }, { sessionId });
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[lib/client.js:3384-3438](https://github.com/1624318455/dsh-plugin-tts/blob/5b094011dfba35a1d30d44a18d2b411654e8fff8/lib/client.js#L3384-L3438)
+**依据 2 · 源码核查**：[package.json:48-63](https://github.com/1624318455/dsh-plugin-tts/blob/fc3687f70304e406e2fc4e7892bf2e56a1a90c89/package.json#L48-L63)
 
-客户端通过宿主 slots 注入覆盖层和交互入口。
+客户端依赖 DSH Web slots，并声明宿主组合。
 
 <details>
-<summary>查看原文（55行）</summary>
+<summary>查看原文（16行）</summary>
 
 ```text
-      slots.inject("shell.overlay", () =>
-        slots.register(
-          { name: "shell.overlay", key: "tts-audio-host", id: "tts-audio-host", order: 1000 },
-          TtsAudioHost,
-        ),
-      );
-
-      // ---------- toast host (transient notifications in shell.overlay) ----------
-      function TtsToastHost() {
-        useI18n();
-        useSharedForce();
-        const toast = shared.toast;
-        if (!toast) return null;
-        const node = react.createElement(
-          "div",
-          { className: "dsh-tts-toast dsh-tts-toast-" + toast.kind, role: "alert" },
-          react.createElement("span", { className: "dsh-tts-toast-text" }, toast.text),
-          toast.action
-            ? react.createElement(
-                "button",
-                {
-                  type: "button",
-                  className: "dsh-tts-toast-action",
-                  onClick: () => {
-                    const fn = toast.action.onClick;
-                    dismissToast();
-                    if (typeof fn === "function") fn();
-                  },
-                },
-                toast.action.label,
-              )
-            : null,
-          react.createElement(
-            "button",
-            {
-              type: "button",
-              className: "dsh-tts-toast-close",
-              "aria-label": t("toast.dismiss"),
-              onClick: dismissToast,
-            },
-            "✕",
-          ),
-        );
-        return node;
-      }
-      slots.inject("shell.overlay", () =>
-        slots.register(
-          { name: "shell.overlay", key: "tts-toast-host", id: "tts-toast-host", order: 1001 },
-          TtsToastHost,
-        ),
-      );
-
-      // ---------- approval alert poller (invisible, in shell.overlay) ----------
-      // Polls /dsh-tts-api/notify?s=N every few seconds for new approval events
-      // and announces them aloud. The first successful poll only syncs the
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots"
+      ]
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1",
+    "@deepseek-ai/dsh-web": ">=0.1.0-rc.6",
+    "react": "^18.2.0"
+  },
 ```
 
 </details>
+
+#### 缺口
+
+- 无与系统朗读的同任务比较
+  **影响**：不能量化人工操作节约
+  **进一步探讨**：用一条相同长回复和选区分别记录操作、次序与停止
 
 <a id="research-q02"></a>
 
 <a id="detail-section-12"></a>
 
-### Q02 · 从消息到音频播放的主链路怎样实现？
+### Q02 · 长文本在宿主和浏览器怎样保持顺序？
 
-**研究主题**：功能与机制
+**研究主题**：功能与机制、工程质量与复用、缺陷与关键质疑
 
 #### 完整回答
 
-Host 注入 webServer 并注册 speak、音频、分块任务、配置、诊断和本地服务代理路由；客户端从消息动作读取清洗后的文本，经 fetch 请求合成。短文本返回单一音频 URL，长文本按提供者能力切块并由客户端逐块预取、通过 Web Audio 调度衔接；停止或切换会取消活动任务。Edge 路径由 Node 子进程执行内嵌 WebSocket 协议，其他提供者通过本地服务或 Cloud API。静态接线可见，但本轮未启动服务器或播放音频。
+浏览器把文本和选定引擎交给宿主 speak 路由，由宿主分段合成。相邻分段有自己的作业发件索引，只有各段决议时才向客户端交付其位置或失败；浏览器则在异步动作前取得当前播放代次，避免旧链路选中同一播放器。加载首个音频不等于剩余分段成功，失败的段落可能跳过并提示。停止需要验证播放器实际静音、无后续段继续以及后端有时间回收，不能把请求取消推断成任意外部服务必然停止。宿主还订阅审批事件供语音提醒，不参与审批裁决。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[lib/index.mjs:1-25](https://github.com/1624318455/dsh-plugin-tts/blob/5b094011dfba35a1d30d44a18d2b411654e8fff8/lib/index.mjs#L1-L25)
+**依据 1 · 源码核查**：[lib/index.mjs:4603-4617](https://github.com/1624318455/dsh-plugin-tts/blob/fc3687f70304e406e2fc4e7892bf2e56a1a90c89/lib/index.mjs#L4603-L4617)
 
-Host 文件声明主要路由并注入 webServer。
+宿主订阅会话事件并有简化降级。
 
 <details>
-<summary>查看原文（25行）</summary>
+<summary>查看原文（15行）</summary>
 
 ```text
-// @memef1f1y/dsh-plugin-tts — Host half.
-// Registers webServer routes:
-//   POST /dsh-tts-api/speak            { text, voice } -> { url | jobId+chunks } | { error }
-//   GET  /dsh-tts-audio/<id>                              -> audio bytes
-//   GET  /dsh-tts-api/rvc-next?job=<id>                   -> { url, more } | { done }
-//   GET  /dsh-tts-api/rvc-files?baseUrl=&kind=            -> { files }
-//   POST /dsh-tts-api/rvc-compact-index                   -> compact .index
-//   GET  /dsh-tts-api/rvc-packs?registry=<url>            -> { packs } (voice-pack manifest)
-//   GET  /dsh-tts-api/rvc-packs-installed                 -> { installed }
-//   POST /dsh-tts-api/rvc-pack-install {registry, packId} -> download+sha256-verify+install
-// Synthesis runs a zero-dependency Edge TTS worker via `node -e`
-// (Sec-MS-GEC query-param protocol, mirroring node-edge-tts@1.2.10;
-// 2026-10 v1->v2 migration per rany2/edge-tts#490: WSS host is now
-// api.msedgeservices.com with Ocp-Apim-Subscription-Key, legacy token kept).
-import { spawn } from 'node:child_process';
-import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync } from 'node:fs';
-import { createHash } from 'node:crypto';
-import { request as httpRequest } from 'node:http';
-import { request as httpsRequest } from 'node:https';
-import tls from 'node:tls';
-import os from 'node:os';
-import path from 'node:path';
+export function apply(ctx) {
+  const webServer = ctx.get('webServer');
+  if (!webServer) return;
 
-export const name = 'tts';
-export const inject = ['webServer'];
+  // Approval voice alerts: subscribe to the session/event firehose (the
+  // sandbox exposes ctx.on; feature-detect so the smoke fake-ctx still works).
+  if (typeof ctx.on === 'function') {
+    ctx.effect(
+      () =>
+        ctx.on('session/event', (_session, event) => {
+          try {
+            ingestSessionEvent(event);
+          } catch (e) { /* observer failures are logged-and-contained by design */ }
+        }),
+      'dsh-plugin-tts: session events (approval alerts)',
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[lib/index.mjs:2203-2245](https://github.com/1624318455/dsh-plugin-tts/blob/5b094011dfba35a1d30d44a18d2b411654e8fff8/lib/index.mjs#L2203-L2245)
+**依据 2 · 源码核查**：[lib/index.mjs:4733-4773](https://github.com/1624318455/dsh-plugin-tts/blob/fc3687f70304e406e2fc4e7892bf2e56a1a90c89/lib/index.mjs#L4733-L4773)
 
-speak 路由接收并分派合成请求。
-
-<details>
-<summary>查看原文（43行）</summary>
-
-```text
-  const speakDisposer = webServer.register({
-    kind: 'exact',
-    path: '/dsh-tts-api/speak',
-    async handler(req, res) {
-      const t0 = Date.now();
-      let dbg = null; // { provider, voice, textLen } for the error log below
-      try {
-        let body = '';
-        for await (const chunk of req) body += chunk;
-        let parsed = {};
-        try { parsed = JSON.parse(body); } catch (e) { /* fall through */ }
-        const text = String((parsed && parsed.text) || '').trim();
-        if (!text) {
-          writeJson(res, 400, { error: 'empty text' });
-          return;
-        }
-        const voice = String((parsed && parsed.voice) || 'zh-CN-XiaoxuanNeural');
-        const provider = String((parsed && parsed.provider) || 'edge-tts');
-        const custom = (parsed && parsed.custom) || null;
-        const prosody = (parsed && parsed.prosody) || null;
-        dbg = { provider, voice, textLen: text.length };
-        const cfg = provider === 'rvc' ? rvcConfig(custom) : null;
-        const indexCfg = provider === 'index-tts2' ? indexTts2Config(custom, voice) : null;
-        const cosyCfg = provider === 'cosyvoice' ? cosyConfig(custom, voice) : null;
-        {
-          // Model/reference identity for triage (basenames only — never full
-          // paths, never key material).
-          const base = (p) => String(p || '').split(/[\\/]/).pop().slice(0, 80);
-          if (provider === 'rvc' && cfg) {
-            if (cfg.model) dbg.model = base(cfg.model);
-            if (cfg.index) dbg.index = base(cfg.index);
-          } else if ((provider === 'index-tts2' || provider === 'cosyvoice') && custom && custom.voice) {
-            dbg.ref = base(custom.voice);
-          } else if (provider === 'local-piper' && custom && custom.piperModel) {
-            dbg.model = base(custom.piperModel);
-          }
-        }
-        const cloudVoice = provider === 'google-cloud-tts'
-          ? (String((custom && custom.voice) || voice || CLOUD_TTS_DEFAULTS.voice).trim() || CLOUD_TTS_DEFAULTS.voice)
-          : null;
-        const providerKey = provider === 'rvc'
-          ? 'rvc|' + rvcFingerprint(cfg)
-          : provider === 'index-tts2'
-```
-
-</details>
-
-**依据 3 · 源码核查**：[lib/client.js:2270-2310](https://github.com/1624318455/dsh-plugin-tts/blob/5b094011dfba35a1d30d44a18d2b411654e8fff8/lib/client.js#L2270-L2310)
-
-客户端调用 speak 并处理播放请求。
+宿主按作业索引响应与进入下一段。
 
 <details>
 <summary>查看原文（41行）</summary>
 
 ```text
+  // Never synthesizes serveIdx+1 before serveIdx resolves, so the client —
+  // which fills queue[want] in request order — always gets parts in order.
+  async function nextJobChunk(jobId) {
+    const job = jobs.get(jobId);
+    if (!job) return { done: true, gone: true };
+    if (job.done) return { done: true };
+    const idx = job.serveIdx;
+    if (idx >= job.parts.length) {
+      job.finishedAt = job.finishedAt || Date.now();
+      noteJobDone(job, 'drained');
+      return { done: true };
+    }
+    const known = job.urls[idx];
+    if (typeof known === 'string' || known === false) {
+      job.serveIdx++;
+      const more = job.serveIdx < job.parts.length;
+      if (!more) {
+        job.finishedAt = job.finishedAt || Date.now();
+        noteJobDone(job, 'drained');
+      }
+      if (known === false) {
+        return { skipped: idx + 1, error: job.skipErrors ? job.skipErrors[idx] || '' : '', more, index: idx };
+      }
+      return { url: known, more, index: idx };
+    }
+    const r = await synthChunkAt(job, idx);
+    if (!jobs.get(jobId) || job.done) return { done: true };
+    // synthChunkAt stored urls[idx]; serve it now (skip entries included).
+    if (job.serveIdx !== idx) {
+      // A cancel/retry moved the cursor while we awaited; re-enter once.
+      return nextJobChunk(jobId);
+    }
+    job.serveIdx++;
+    const more = job.serveIdx < job.parts.length;
+    if (!more) {
+      job.finishedAt = job.finishedAt || Date.now();
+      noteJobDone(job, 'drained');
+    }
+    if (r && r.url) return { url: r.url, more, index: idx };
+    if (r && r.skipped) return { skipped: idx + 1, error: r.error || '', more, index: idx };
+    return { done: true };
+```
+
+</details>
+
+**依据 3 · 源码核查**：[lib/client.js:3751-3777](https://github.com/1624318455/dsh-plugin-tts/blob/fc3687f70304e406e2fc4e7892bf2e56a1a90c89/lib/client.js#L3751-L3777)
+
+浏览器制订独立代次以确认当前播放。
+
+<details>
+<summary>查看原文（27行）</summary>
+
+```text
+      // schedules the sources back-to-back on the sample clock
+      // (start(prevEnd) — sample-accurate, gapless by construction). The server
+      // already trims per-chunk edge silence; decoding stays 2 buffers ahead so
+      // the chain never falls behind.
+      async function playChunks(jobId, initialUrls, total, token, onError) {
+        // Capture the generation SYNCHRONOUSLY at entry: anything below may
+        // await (ctx.resume), during which stopSpeaking()+speakText can bump
+        // playSeq. Capturing after the await would adopt the NEW utterance's
+        // generation and blind the seq guard below (stale chain overlapping
+        // the fresh one on long chunked reads).
+        const mySeq = shared.playSeq || 0;
+        const stale = () => token !== shared.speakToken || shared.playSeq !== mySeq;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return playChunksAudio(jobId, initialUrls, total, token, onError);
+        if (stale()) return;
+        let ctx = shared.audioCtx;
+        if (!ctx) {
+          try {
+            ctx = shared.audioCtx = new AC();
+          } catch (e) {
+            return playChunksAudio(jobId, initialUrls, total, token, onError);
+          }
+        }
+        if (stale()) return;
+        // Resume unconditionally, not only when state already reads
+        // "suspended": an idle-release suspend() may still be in flight, in
+        // which case state is still "running" and skipping the resume would let
+```
+
+</details>
+
+#### 缺口
+
+- 没有听取样例、暂停与跨会话设备实测
+  **影响**：不能证实所有后端按序和取消
+  **进一步探讨**：用同一公开长文本模拟第二段失败、暂停及切会话
+
+<a id="research-q03"></a>
+
+<a id="detail-section-13"></a>
+
+### Q03 · 切换后端为何会改变配置、数据和恢复成本？
+
+**研究主题**：依赖、兼容与流程、缺陷与关键质疑、效果与总成本
+
+#### 完整回答
+
+当前包集成多类本地或远端后端。面板试播可明确指定所选引擎，fresh 的试听路径用于避免听到旧缓存；个别本机后端的服务目录和权重状态需独立核对。作者变更记录显示增加 Breeze 拓展及可配对语音样例、文字稿库和本机服务启动，但不能据此假设模型已安装、会自动回收或所有样例都可合法使用。面板由扫描候选填入具体引擎的配置，也会改客户端所选 Provider；实际服务可用性应再确认。首次投入包含本地服务、模型、磁盘及音频权限；持续投入含可选外网端点及软件维护，现金与人工时间均未测。涉及公共环境时，只使用普通合成声处理公开文字，且根据实际选择明确文本会不会送到远端，不将本地 UI 误视为离线。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[lib/client.js:3629-3655](https://github.com/1624318455/dsh-plugin-tts/blob/fc3687f70304e406e2fc4e7892bf2e56a1a90c89/lib/client.js#L3629-L3655)
+
+前端有显式 provider、fresh 或共享配置。
+
+<details>
+<summary>查看原文（27行）</summary>
+
+```text
+      async function rpcSpeak(text, voice, provider, opts) {
+        // `provider` defaults to the active provider; an explicit override is
+        // used by the RVC->Edge fallback (auto or one-click) so a failed RVC
+        // read can be re-synthesized with plain Edge TTS without flipping the
+        // persisted provider. `fresh` lets the settings preview bypass the
+        // short-text URL cache so a just-changed setting is actually heard.
+        const useProvider = provider || shared.provider;
+        const payload = { text, voice, provider: useProvider };
+        if (opts && opts.fresh) payload.fresh = true;
+        const pct = v =>
+          v === 0 ? "default" : (v > 0 ? "+" : "") + v + "%";
+        if (useProvider === "rvc") {
+          const r = shared.rvc;
+          const custom = Object.assign({}, r, {
+            baseRate: pct(r.baseRate),
+            basePitch: pct(r.basePitch),
+            baseVolume: pct(r.baseVolume),
+          });
+          payload.custom = custom;
+        } else if (useProvider === "index-tts2") {
+          // Index-TTS2: timbre comes from the reference audio (shared.index.voice);
+          // the `voice` slot is only a fallback when nothing is chosen yet.
+          // cleanText: the global "read raw Markdown symbols" switch wins — the
+          // engine must not strip the symbols the user explicitly asked to hear,
+          // so engine-side cleaning is force-disabled in raw mode.
+          payload.custom = Object.assign({}, shared.index, {
+            voice: shared.index.voice || voice,
+```
+
+</details>
+
+**依据 2 · 源码核查**：[lib/client.js:7307-7350](https://github.com/1624318455/dsh-plugin-tts/blob/fc3687f70304e406e2fc4e7892bf2e56a1a90c89/lib/client.js#L7307-L7350)
+
+扫描发现按引擎改变服务及目录配置。
+
+<details>
+<summary>查看原文（44行）</summary>
+
+```text
+              const url = defaults[cand.provider];
+              if (url) {
+                if (cand.provider === "index-tts2") {
+                  shared.index.baseUrl = url;
+                  pushHostIndex({ baseUrl: url });
+                } else if (cand.provider === "cosyvoice") {
+                  shared.cosy.baseUrl = url;
+                  pushHostCosy({ baseUrl: url });
+                } else if (cand.provider === "gpt-sovits") {
+                  shared.gsv.baseUrl = url;
+                  pushHostGsv({ baseUrl: url });
+                } else if (cand.provider === "breeze-tts-2") {
+                  shared.breeze.baseUrl = url;
+                  pushHostBreeze({ baseUrl: url });
+                }
+                applied = true;
+              }
+            }
+            // Standard layout: a discovered Index/Cosy install implies the
+            // conventional voice folder next to it. Only fills an empty field —
+            // never overrides a directory the user already chose.
+            {
+              const root = cand.paths && (cand.paths.dir || cand.paths.root || "");
+              if (root && (cand.provider === "index-tts2" || cand.provider === "cosyvoice")) {
+                const suffix = cand.provider === "index-tts2" ? "/api/ckyp" : "/prompts";
+                const dir = String(root).replace(/[\\/]+$/, "") + suffix;
+                const key = cand.provider === "index-tts2" ? "index" : "cosy";
+                if (!shared[key].voicesDir) {
+                  shared[key].voicesDir = dir;
+                  if (cand.provider === "index-tts2") pushHostIndex({ voicesDir: dir });
+                  else pushHostCosy({ voicesDir: dir });
+                }
+              }
+              if (root && cand.provider === "gpt-sovits" && !shared.gsv.modelDir) {
+                shared.gsv.modelDir = String(root);
+                pushHostGsv({ modelDir: String(root) });
+              }
+              if (cand.provider === "breeze-tts-2" && cand.meta && cand.meta.modelDir) {
+                shared.breeze.modelDir = String(cand.meta.modelDir);
+                pushHostBreeze({ modelDir: String(cand.meta.modelDir) });
+              }
+            }
+            if (cand.provider === "google-cloud-tts") {
+              if (cand.meta && cand.meta.projectId) {
+```
+
+</details>
+
+**依据 3 · 作者声明**：[CHANGELOG.md:11-16](https://github.com/1624318455/dsh-plugin-tts/blob/fc3687f70304e406e2fc4e7892bf2e56a1a90c89/CHANGELOG.md#L11-L16)
+
+作者对新后端、声音资产及诊断变更的说明。
+
+```text
+- **Breeze 参考音频库**：设置页可选本机参考音频目录（扫描 / 上传 / 切换最近路径），服务地址与目录写入 Host 配置文件，文字稿、声音描述、CFG、种子留在浏览器。
+- **成对音色库（音频 + 文字稿）**：需要同时提供参考音频和文字稿的引擎（Breeze 克隆、CosyVoice 提示克隆）现在把配对直接做进音频下拉（GSV 形态）：每项显示 `缺文本` 或语言，选中即同时填入音频与文字稿，修改文字稿自动写回；文件多时可搜索文件名。条目存 Host 配置 `voicePairs`（绝对路径 + 文字稿），Breeze / CosyVoice 共用。新的 `tests/voice-pairs.mjs` 覆盖保存 / 去重 / 校验 / 删除与跨引擎接线。
+- **诊断与测试**：一键诊断新增 `breeze-server`（`/health` 在线 / 模型加载中）与 `breeze-ref`（参考音频目录）两项；新增 `tests/breeze-contract.mjs`（WAV 头、配置、路由与客户端接线断言）。文档新增 `docs/BREEZE-GUIDE.md`。
+- **文字稿输入框 2–3 行自适应**：原先多行 textarea 被统一输入框的 `height:32px` 压成一行。现在参考音频文字稿（Breeze / CosyVoice）与「声音描述」默认显示两行，输入变长时最多长到三行，之后内部滚动；根据行高、内边距和边框计算，不依赖固定 DOM 高度。
+- **Index-TTS2 高级参数补全**：把一直按默认值发送、但面板看不到的 6 个参数补进「高级参数」：Top-K、启用采样（do_sample）、Beam 数量、长度惩罚、重复惩罚、最大音频 token；重置与「已改动项」计数一并覆盖。
+- **Breeze 本机服务启动 + 模型扫描**：Breeze 复用统一的服务启动面板（命令 / 工作目录 / 端口，默认 7860），新增「模型目录」用于生成启动命令；模型扫描新增 Breeze 代码目录（`breeze_infer/api.py`）与检查点（`config.json` + `audio_tokenizer` + 权重）识别，扫描结果可一键填入模型目录并生成 `<python> -m breeze_infer.api "<模型目录>" --host 127.0.0.1 --port 7860`；端口扫描新增 7860 的 `/health` 探测。
+```
+
+**依据 4 · 作者声明**：[README.md:345-351](https://github.com/1624318455/dsh-plugin-tts/blob/fc3687f70304e406e2fc4e7892bf2e56a1a90c89/README.md#L345-L351)
+
+作者说明硬件与本地或远端处理范围。
+
+```text
+  Index-TTS2 / CosyVoice / GPT-SoVITS run on CPU; Apple Silicon MPS or an NVIDIA
+  GPU (Windows, needs the CUDA torch build) just makes them faster.
+- **Privacy?** RVC / Index-TTS2 / Breeze TTS 2 / CosyVoice / GPT-SoVITS convert
+  locally — audio never leaves the machine. Edge TTS and Cloud TTS send the text
+  to their online endpoints for synthesis.
+- **Intel Macs?** The macOS build is arm64 (M1–M5); Intel would need a separate
+  x86_64 build.
+```
+
+#### 缺口
+
+- 未对服务选项逐一运行、也未测模型费用
+  **影响**：不能保证关闭界面即销毁服务，也不能估算价格
+  **进一步探讨**：仅在授权的普通语音条件下检查服务边界、断网、缓存与资源
+
+<a id="research-q04"></a>
+
+<a id="detail-section-14"></a>
+
+### Q04 · 如何把试听成功与长期值得使用区分开？
+
+**研究主题**：采用判断、新假设与验证、效果与总成本
+
+#### 完整回答
+
+已有 DSH Web profile、频繁用耳听的人可以在独立环境用一个已知声线试听短消息及长消息。比较系统朗读和插件，分别记录首音、顺序、跳过提示、关闭后机器是否仍忙，出现乱序、音量过高或外部路由不符合预期时回到系统朗读。假设每次为音频段保留预期序号、来源后端、终态和本地代次，可让用户确认是在等待、只丢一段还是整条取消。若明确状态不能降低误重放与等待，或引入更多负担，则应保留现有轻量显示。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[lib/index.mjs:4733-4770](https://github.com/1624318455/dsh-plugin-tts/blob/fc3687f70304e406e2fc4e7892bf2e56a1a90c89/lib/index.mjs#L4733-L4770)
+
+发件索引与段落失败可独立观察。
+
+<details>
+<summary>查看原文（38行）</summary>
+
+```text
+  // Never synthesizes serveIdx+1 before serveIdx resolves, so the client —
+  // which fills queue[want] in request order — always gets parts in order.
+  async function nextJobChunk(jobId) {
+    const job = jobs.get(jobId);
+    if (!job) return { done: true, gone: true };
+    if (job.done) return { done: true };
+    const idx = job.serveIdx;
+    if (idx >= job.parts.length) {
+      job.finishedAt = job.finishedAt || Date.now();
+      noteJobDone(job, 'drained');
+      return { done: true };
+    }
+    const known = job.urls[idx];
+    if (typeof known === 'string' || known === false) {
+      job.serveIdx++;
+      const more = job.serveIdx < job.parts.length;
+      if (!more) {
+        job.finishedAt = job.finishedAt || Date.now();
+        noteJobDone(job, 'drained');
+      }
+      if (known === false) {
+        return { skipped: idx + 1, error: job.skipErrors ? job.skipErrors[idx] || '' : '', more, index: idx };
+      }
+      return { url: known, more, index: idx };
+    }
+    const r = await synthChunkAt(job, idx);
+    if (!jobs.get(jobId) || job.done) return { done: true };
+    // synthChunkAt stored urls[idx]; serve it now (skip entries included).
+    if (job.serveIdx !== idx) {
+      // A cancel/retry moved the cursor while we awaited; re-enter once.
+      return nextJobChunk(jobId);
+    }
+    job.serveIdx++;
+    const more = job.serveIdx < job.parts.length;
+    if (!more) {
+      job.finishedAt = job.finishedAt || Date.now();
+      noteJobDone(job, 'drained');
+    }
+```
+
+</details>
+
+**依据 2 · 源码核查**：[lib/client.js:3693-3725](https://github.com/1624318455/dsh-plugin-tts/blob/fc3687f70304e406e2fc4e7892bf2e56a1a90c89/lib/client.js#L3693-L3725)
+
+浏览器对部分远端路径设定等待边界。
+
+<details>
+<summary>查看原文（33行）</summary>
+
+```text
+        // Edge-only backstop: the Host caps an Edge synthesis at 45s, so abort
+        // above that instead of hanging forever on a blackholed endpoint.
+        // Other providers (rvc/index/cosy/cloud) can legitimately take minutes
+        // on first model load — never abort those here.
         const edgeOnly = useProvider === "edge-tts";
         const ctrl = edgeOnly ? new AbortController() : null;
         const timer = edgeOnly
@@ -443,1002 +637,14 @@ speak 路由接收并分派合成请求。
           if (edgeOnly && e && e.name === "AbortError") {
             logSpeak(false, "abort-timeout-55s");
             throw new Error(t("err.synthTimeout"));
-          }
-          logSpeak(false, (e && e.message) || e);
-          throw e;
-        } finally {
-          if (timer) clearTimeout(timer);
-        }
-      }
-
-      async function fetchNextChunk(jobId, token) {
-        const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), 200000);
-        try {
 ```
 
 </details>
 
 #### 缺口
 
-- 未在真实浏览器测量首包、断句和无缝衔接。
-  **影响**：不能确认不同文本和提供者的听感、延迟与中断一致性。
-  **进一步探讨**：用固定长短中英文本分别测首音时间、段间间隙、取消延迟和漏读。
-
-<a id="research-q03"></a>
-
-<a id="detail-section-13"></a>
-
-### Q03 · 相对系统朗读或单一 TTS 接口，具体增加了什么？
-
-**研究主题**：贡献与相对优势
-
-#### 完整回答
-
-研究者识别的贡献是把宿主消息生命周期、可取消的渐进式长文本播放、多个本地/云语音后端和分层设置组合成同一工作流。自适应切块、会话内缓存、消息级播放器与审批提醒解决的是交互接线和恢复问题，不是新的语音模型；Edge 协议和各模型能力归上游。相对复制粘贴到外部工具，集成减少上下文切换并保留消息归属，但也扩大 Host 路由、凭据、本地模型和网络服务的维护面。
-
-#### 证据与依据
-
-**依据 1 · 作者声明**：[README.md:43-106](https://github.com/1624318455/dsh-plugin-tts/blob/5b094011dfba35a1d30d44a18d2b411654e8fff8/README.md#L43-L106)
-
-作者说明长读、下载、选中朗读、审批提醒和多后端。
-
-<details>
-<summary>查看原文（64行）</summary>
-
-```text
-## Features
-
-1. **Read-aloud button** on every finalized assistant message (in the
-   copy / feedback / branch action row): click to speak that message (the
-   button shows an animated equalizer), click again to stop.
-2. **Auto-read toggle** in the composer tool row (between the command and the
-   access-mode buttons): when on, every newly completed assistant reply is
-   read aloud automatically (the toggle gets a circular highlight); when off,
-   nothing is auto-read.
-3. **Voice settings panel** under 设置 → 插件 → 语音:
-    - **TTS provider**: Edge TTS (free, no API key) / custom RVC voice /
-      local Index-TTS2 voice / local CosyVoice clone / Google Cloud TTS (paid, API key)
-    - **Voice**: 22 live-verified Edge TTS voices (default 晓萱 zh-CN-XiaoxuanNeural);
-      8 Cloud voices in the cmn-CN group (default cmn-CN-Wavenet-A, free-form id allowed)
-    - **Sound tuning**: rate / pitch / volume (0 = default, shared by Edge & Cloud)
-    - **RVC config**: service URL + model (.pth) / index (.index) picker, base voice,
-      voice tuning and advanced params — see the [RVC Guide](docs/RVC-GUIDE.md)
-    - **Index-TTS2 config**: service URL (default 7880) + reference-voice
-      picker/refresh/upload + clean-text toggle + emotion control + sampling
-      params — see the [Index-TTS2 Guide](docs/INDEX-TTS2-GUIDE.md)
-    - **CosyVoice config**: service URL (default 7890) + prompt-audio picker/refresh/upload +
-      prompt transcript (required, in order and in full) + speed (0.5–2.0) + seed (0 = random) —
-      see the [CosyVoice Guide](docs/COSYVOICE-GUIDE.md)
-    - **Cloud config**: API Key (Host-file-only, write-only input) + Project ID (optional) +
-      test button + this month's local usage per tier (Standard 4M / Wavenet-Neural2-Chirp3 1M) —
-      see the [Cloud Guide](docs/CLOUD-GUIDE.md)
-   - **Voice packs**: one-click install of voices from a registry
-   - **Preview**: type text and press the play (triangle) button — a spinning
-     loader shows while it is synthesizing/playing (click again to stop),
-     failures show an inline message.
-4. **RVC custom voices**: read with your own trained RVC models, computed
-   locally (index-free mode, advanced params — see the
-   [RVC guide](docs/RVC-GUIDE.md)).
-5. **Gapless long reads**: adaptive chunked progressive playback — probe-calibrated
-   chunk size, play-while-converting, Web Audio sample-accurate joins, no gaps
-   between chunks (see the [design doc](docs/adaptive-chunked-playback.md)).
-6. **Mini player** while reading: pause / resume + playback speed (1x / 1.25x /
-   1.5x) on the message's action row; chunked long reads surface a visible
-   "chunk x/y" counter.
-7. **Themed tooltips & RVC onboarding**: hover tooltips use the app's theme
-   tokens (`--dsw-*`); the RVC panel opens with a first-time 3-step guide
-   (per-OS startup commands + one-click diagnostics).
-8. **Download audio**: a download button on each message saves the synthesized
-    audio — MP3 for Edge/Cloud reads, WAV for local (RVC/Index-TTS2/CosyVoice)
-    reads — reusing the in-session cache so a just-read message downloads
-    instantly. Long chunked reads have no single output file yet and report
-    "not supported" instead of starting a wasteful re-synthesis.
-9. **Read selected text**: selecting text in a message shows a floating
-   "朗读选中" chip — click it to read just that selection.
-10. **Streaming long reads (Edge too)**: long plain-Edge reads also stream
-    progressively (first chunk plays while the rest synthesize), reusing the
-    gapless chunked pipeline — no more waiting for full synthesis.
-11. **Approval voice alerts**: optional voice broadcast of Agent approval events.
-     When enabled, an approval request (`approval/asked`) is announced aloud and
-     **interrupts the current read** (the agent is waiting on the decision); an
-     approval result (`approval/decided`) is announced only when idle. Alerts
-     always use Edge TTS with their own alert voice (independent of the RVC
-     service), are deduplicated by approval id, and off by default. (Scope note:
-     task-completion announcements are deferred to a later phase — the jobs
-     subsystem has no session-event channel this plugin can observe yet.)
-12. **Clean reads, quiet RVC**: message Markdown (code blocks, tables, links,
-    quotes, task lists) is cleaned before reading — no symbol soup; an opt-in
-    "read raw Markdown symbols" toggle keeps verbatim reads for source code.
-    With the Edge provider the RVC panel stays fully hidden behind a single
-```
-
-</details>
-
-**依据 2 · 源码核查**：[lib/index.mjs:1151-1325](https://github.com/1624318455/dsh-plugin-tts/blob/5b094011dfba35a1d30d44a18d2b411654e8fff8/lib/index.mjs#L1151-L1325)
-
-Host 实现分块、校准和提供者差异。
-
-<details>
-<summary>查看原文（175行）</summary>
-
-```text
-// Adaptive chunked progressive playback.
-// Long RVC reads are split into sentence-sized blocks and converted one by one
-// into a queue. A one-shot probe calibrates chunk size + prewarm count from the
-// local machine's convert/play speed ratio (convert_time / audio_seconds).
-// ---------------------------------------------------------------------------
-
-const PROBE_TEXT = '你好，这是语音合成性能检测。';
-
-/** Heuristic speech duration in seconds (zh ~3.6 chars/s, latin ~12 chars/s). */
-function estimateSpeechSeconds(text) {
-  let cjk = 0, latin = 0, other = 0;
-  for (const ch of String(text || '')) {
-    const cp = ch.codePointAt(0);
-    if (cp >= 0x4e00 && cp <= 0x9fff) cjk++;
-    else if (/[A-Za-z0-9]/.test(ch)) latin++;
-    else other++;
-  }
-  return cjk / 3.6 + latin / 12 + other / 4;
-}
-
-function isLatinHeavy(text) {
-  let latin = 0, cjk = 0;
-  for (const ch of String(text || '')) {
-    const cp = ch.codePointAt(0);
-    if (cp >= 0x4e00 && cp <= 0x9fff) cjk++;
-    else if (/[A-Za-z]/.test(ch)) latin++;
-  }
-  return latin > 0 && latin > cjk * 2;
-}
-
-/**
- * Atomic tokens that must never be split: URLs, emails and decimals/versions.
- * They contain '.' which the sentence splitter would otherwise treat as a
- * sentence end (splitting "3.14" into "3"/"14"), and hard cuts could break
- * them mid-token. Each atom is swapped for a placeholder without sentence
- * punctuation before splitting, then restored on the final parts.
- */
-const ATOM_RE = /https?:\/\/[^\s，。！？；,!?;]+|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|\d+(?:\.\d+)+/g;
-
-/**
- * Character spans of each part within the source text: [[start,end), …].
- * Walks the text once, tolerating whitespace differences (trimmed part edges,
- * collapsed newlines, Cloud's synthetic join gaps) — never message content
- * aware beyond ordering. Returns null when the parts cannot be walked in
- * order (then callers fall back to equal division). Pure, unit-tested.
- * Lets the client map "chunk k" to an exact text slice for scroll-follow
- * highlight (docs/scroll-follow-v2.md P1-3) instead of guessing by length.
- */
-function spanParts(text, parts) {
-  const src = String(text || '');
-  const spans = [];
-  let pos = 0;
-  for (const part of parts) {
-    while (pos < src.length && /\s/.test(src[pos])) pos++;
-    const start = pos;
-    let ok = true;
-    for (const ch of String(part)) {
-      if (/\s/.test(ch)) {
-        while (pos < src.length && /\s/.test(src[pos])) pos++;
-      } else {
-        if (src[pos] !== ch) { ok = false; break; }
-        pos++;
-      }
-    }
-    if (!ok) return null;
-    spans.push([start, pos]);
-  }
-  return spans;
-}
-
-/** Split text into chunks of <= maxChars, preferring sentence/segment boundaries. */
-function splitText(text, maxChars) {
-  const atoms = [];
-  const guarded = String(text).replace(ATOM_RE, (tok) => {
-    atoms.push(tok);
-    return '\u0001' + (atoms.length - 1) + '\u0002';
-  });
-  const parts = [];
-  const sentences = [];
-  let m;
-  const sre = /[^。！？；.!?;]+[。！？；.!?;]?/g;
-  while ((m = sre.exec(guarded)) !== null) {
-    const s = m[0].trim();
-    if (s) sentences.push(s);
-  }
-  if (!sentences.length) sentences.push(guarded.trim());
-  const segRe = /[^，、,]+[，、,]?/g;
-  let cur = '';
-  const flush = () => {
-    if (cur.trim()) parts.push(cur.trim());
-    cur = '';
-  };
-  const CUT_MIN = Math.max(4, Math.floor(maxChars * 0.5));
-  // Boundary-aware hard cut: prefer the last whitespace / CJK punctuation in
-  // the window, and never split an atomic placeholder (its tail \u0002 is a
-  // good boundary; if we're inside one, cut before its \u0001 head).
-  function safeEnd(seg, from) {
-    const end = Math.min(seg.length, from + maxChars);
-    for (let p = end; p > from + CUT_MIN; p--) {
-      const ch = seg[p - 1];
-      if (/\s/.test(ch) || '，、。！？；,!?;'.includes(ch) || ch === '\u0002') return p;
-    }
-    for (let p = end - 1; p > from; p--) {
-      if (seg[p] === '\u0002') return p + 1;
-      if (seg[p] === '\u0001') return p;
-    }
-    return end;
-  }
-  for (const s of sentences) {
-    if (cur && cur.length + s.length > maxChars) flush();
-    if (s.length > maxChars) {
-      const segs = [];
-      while ((m = segRe.exec(s)) !== null) {
-        const g = m[0].trim();
-        if (g) segs.push(g);
-      }
-      for (const seg of segs) {
-        if (cur && cur.length + seg.length > maxChars) flush();
-        if (seg.length > maxChars) {
-          for (let i = 0; i < seg.length; ) {
-            flush();
-            const end = safeEnd(seg, i);
-            if (end <= i) break; // defensive: never loop forever on zero progress
-            cur = seg.slice(i, end);
-            flush();
-            i = end;
-          }
-        } else {
-          cur += seg;
-        }
-      }
-    } else {
-      cur += s;
-    }
-  }
-  flush();
-  const restored = parts.map((p) =>
-    p.replace(/\u0001(\d+)\u0002/g, (_, idx) => atoms[Number(idx)] ?? ''),
-  );
-  // Orphan-tail fix: a tiny trailing chunk ("好。"/"OK.") reads like a stutter
-  // on top of the previous chunk; merge it back when it fits.
-  if (restored.length >= 2) {
-    const last = restored[restored.length - 1];
-    const prev = restored[restored.length - 2];
-    if (last.length < 8 && prev.length + last.length <= maxChars) {
-      const gap =
-        /[A-Za-z0-9]$/.test(prev) && /^[A-Za-z0-9]/.test(last) ? ' ' : '';
-      restored[restored.length - 2] = prev + gap + last;
-      restored.pop();
-    }
-  }
-  return restored.filter((p) => p.length > 0);
-}
-
-function chunkTier(ratio) {
-  if (ratio <= 0.4) return { chunkSec: 20, prewarm: 2 };
-  if (ratio <= 0.6) return { chunkSec: 15, prewarm: 2 };
-  if (ratio <= 0.9) return { chunkSec: 10, prewarm: 3 };
-  return { chunkSec: 6, prewarm: 4 };
-}
-
-// Chunk policy per provider (pure, unit-tested):
-// fastFirst (edge/cloud only, ratio ~0.1): TTFB = 1 block — chunk 1 returns
-// immediately, the rest warm in the background at their own indexes (served
-// strictly in order). Local synthesis (rvc/index/cosy, ratio 0.5-1.1) keeps
-// full prewarm so playback never starves.
-function chunkCal(provider) {
-  if (provider === 'index-tts2') return { chunkSec: 15, prewarm: 2, ratio: 0 };
-  if (provider === 'cosyvoice') return { chunkSec: 15, prewarm: 2, ratio: 0 };
-  if (provider === 'google-cloud-tts') return { chunkSec: 120, prewarm: 2, ratio: 0, fastFirst: true };
-  return { chunkSec: 20, prewarm: 2, ratio: 0, fastFirst: true };
-}
-
-const FALLBACK_CAL = { ratio: null, chunkSec: 10, prewarm: 3, probeFailed: true, at: 0 };
-const calibCache = new Map(); // rvcFingerprint -> { ratio, chunkSec, prewarm, at }
-```
-
-</details>
-
-<a id="research-q04"></a>
-
-<a id="detail-section-14"></a>
-
-### Q04 · 什么前提最可能使核心价值不成立？
-
-**研究主题**：缺陷与关键质疑
-
-#### 完整回答
-
-最关键前提是“多后端集成仍能保持可预测、私密且低维护”。Edge 与 Cloud 会把文本发送到外部服务；RVC、Index-TTS2 和 CosyVoice 又要求用户维护本地进程、模型、端口与文件。插件还内嵌随上游变化的 Edge WebSocket 协议常量，端点或客户端版本变化可能使零配置路径失效。README 明示 RVC 自动回退默认关闭，因为回退会把原本本地文本发送到微软；这支持风险已被设计者识别，但不证明所有路由与凭据边界已经过安全审计。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[lib/index.mjs:27-50](https://github.com/1624318455/dsh-plugin-tts/blob/5b094011dfba35a1d30d44a18d2b411654e8fff8/lib/index.mjs#L27-L50)
-
-Edge worker固定协议端点和客户端常量。
-
-<details>
-<summary>查看原文（24行）</summary>
-
-```text
-const WORKER_SRC = `// edge-tts-worker — zero-dependency Edge TTS synthesis (Node >= 22).
-// Transient failures are retried once with backoff; auth/voice errors fail fast.
-const crypto = require('node:crypto');
-const fs = require('node:fs');
-const os = require('node:os');
-const path = require('node:path');
-const TRUSTED_CLIENT_TOKEN = '6A5AA1D4EAFF4E9FB37E23D68491D6F4';
-const CHROMIUM_FULL_VERSION = '143.0.3650.75';
-const WINDOWS_FILE_TIME_EPOCH = 11644473600n;
-const WSS_BASE = 'wss://api.msedgeservices.com/tts/cognitiveservices/websocket/v1';
-const CRLF = String.fromCharCode(13, 10);
-function generateSecMsGecToken() {
-  const ticks = BigInt(Math.floor(Date.now() / 1000) + Number(WINDOWS_FILE_TIME_EPOCH)) * 10000000n;
-  const roundedTicks = ticks - (ticks % 3000000000n);
-  const hash = crypto.createHash('sha256');
-  hash.update(String(roundedTicks) + TRUSTED_CLIENT_TOKEN, 'ascii');
-  return hash.digest('hex').toUpperCase();
-}
-function readStdin() {
-  return new Promise(function (resolve, reject) {
-    let data = '';
-    process.stdin.setEncoding('utf8');
-    process.stdin.on('data', function (c) { data += c; });
-    process.stdin.on('end', function () { resolve(data); });
-```
-
-</details>
-
-**依据 2 · 作者声明**：[README.md:170-203](https://github.com/1624318455/dsh-plugin-tts/blob/5b094011dfba35a1d30d44a18d2b411654e8fff8/README.md#L170-L203)
-
-作者说明外发回退、端点变化和故障行为。
-
-<details>
-<summary>查看原文（34行）</summary>
-
-```text
-## Edge cases handled
-
-- Clicking the read button of the message being auto-read stops it; another
-  message's button switches to manual reading.
-- Disabling auto-read never interrupts a manual read; it stops auto reads.
-- A newly completed message (auto on) interrupts the current read; text-less
-  messages are skipped; session switches only stop auto reads.
-- Stopping / switching messages **eagerly cancels** the active RVC chunked job on
-  the Host, so the local conversion service stops scheduling new chunks and
-  releases GPU/memory promptly (no waiting for the lazy GC).
-- Repeatedly reading the same text + voice **reuses the in-session audio cache**
-  (no re-synthesis); if the cached backing file was cleaned by the OS, it
-  transparently re-synthesizes instead of serving a stale 404 URL.
-- If an Edge voice was removed by the endpoint (`1007 Unsupported voice`), the
-  voice is pruned from the picker and the plugin auto-falls back to the default.
-- Audio is **autoplay-unlocked** on the first user gesture (Web Audio context
-  resumed + silent clip) so reads aren't silently blocked by browser policy.
-- `Esc` / `S` (outside an input) stops the current read-aloud.
-- Synthesis / playback failures **surface a themed toast** (message read-aloud and
-  auto-read no longer fail silently; the preview panel keeps its inline error).
-  In RVC mode the error toast carries a one-click **"read with Edge TTS instead"**
-  action; with the opt-in toggle **"auto-switch to Edge TTS when RVC fails"** in
-  the RVC settings (off by default — RVC is fully local, auto-fallback sends the
-  text to Microsoft's endpoint), a failed RVC read silently retries with the RVC
-  base voice via Edge TTS and shows a warn toast.
-- **Smart chunking** never splits URLs / emails / decimals / versions ("3.14")
-  mid-token — hard cuts slide to word/punctuation boundaries, and a tiny trailing
-  sentence merges into the previous chunk instead of reading like a stutter.
-- **Approval voice alerts** (opt-in): the Host subscribes to the session/event
-  firehose (`approval/asked` / `approval/decided`), dedupes by approval id, and
-  the client polls `/dsh-tts-api/notify?s=N` — the first poll baseline-syncs the
-  cursor so a page refresh never replays stale alerts; announcements are silent
-  on failure (no error toasts while the agent loops).
-
-```
-
-</details>
-
-<a id="research-q05"></a>
-
-<a id="detail-section-15"></a>
-
-### Q05 · 启动、持续生效和失败恢复依赖什么？
-
-**研究主题**：依赖、兼容与流程
-
-#### 完整回答
-
-基础 Edge 路径要求 DSH web、Node 22、可用网络与宿主 slots/webServer；Cloud 另需 API key，三个本地音色路径分别依赖对应服务、模型或参考音频。浏览器自动播放策略、音频设备与宿主消息 DOM/slot 契约影响实际播放。失败时界面可停止、重试或回退 Edge，本地分块任务支持取消；但本地服务安装、模型兼容、端口冲突和外部端点升级仍由用户处理。Host 文件设置与 localStorage 分担敏感服务配置和 UI 偏好，清理或迁移时需同时核对两层。
-
-#### 证据与依据
-
-**依据 1 · 作者声明**：[README.md:109-143](https://github.com/1624318455/dsh-plugin-tts/blob/5b094011dfba35a1d30d44a18d2b411654e8fff8/README.md#L109-L143)
-
-作者列出宿主、Node和本地服务要求。
-
-<details>
-<summary>查看原文（35行）</summary>
-
-````text
-## Requirements
-
-- DeepSeek Harness `web` profile (`dsh web`)
-- Node.js >= 22 (the worker uses the native `WebSocket`)
-- For **local-voice providers only** (nothing to install for Edge/Cloud):
-  - **RVC custom voices**: a local RVC inference environment (an RVC WebUI
-    or the portable runtime) and a running `rvc-server.py` — see the
-    [RVC Guide](docs/RVC-GUIDE.md) → "启动本地 RVC 服务" and the
-    [User Guide](docs/USER-GUIDE.md) §4.2. macOS users start there too.
-  - **Index-TTS2 voices**: the local `index-tts2-nvidia` bundle's API service
-    (`启动api服务.bat`, default port 7880) — see the
-    [Index-TTS2 Guide](docs/INDEX-TTS2-GUIDE.md).
-  - **CosyVoice clones**: the local CosyVoice-2.0-0.5B bundle's `cosy-server.py`
-    (`启动cosy服务.bat`, default port 7890) — see the
-    [CosyVoice Guide](docs/COSYVOICE-GUIDE.md).
-
-## Install
-
-Four equivalent ways (pick any one):
-
-```sh
-# dsh-market UI: search the market for the plugin name and install
-# npm package:
-dsh plugin --profile web add "@memef1f1y/dsh-plugin-tts"
-# GitHub source:
-dsh plugin --profile web add "github:1624318455/dsh-plugin-tts#main"
-# or local development:
-dsh plugin --profile web add "file:/path/to/dsh-plugin-tts/plugin"
-```
-
-Restart `dsh web`; the plugin then loads automatically as a profile bundle.
-Uninstalling any one of the above first is required before installing another:
-they all register the same loader entry id (`tts`), and the installer refuses
-duplicates (it rolls back instead of overwriting).
-
-````
-
-</details>
-
-**依据 2 · 作者声明**：[README.md:204-222](https://github.com/1624318455/dsh-plugin-tts/blob/5b094011dfba35a1d30d44a18d2b411654e8fff8/README.md#L204-L222)
-
-作者说明Host文件与localStorage两层持久化。
-
-<details>
-<summary>查看原文（19行）</summary>
-
-```text
-## Settings persistence
-
-Layered storage:
-
-- **Host file** (`~/.dsh/tts-rvc/settings.json`,
-  `{ version: 1, rvc: …, index: …, cosy: …, cloud: … }`):
-  service-class config — RVC service URL/model/index paths, Index-TTS2 and
-  CosyVoice service URLs, Cloud API key (+ optional project ID). Shared across
-  browsers, survives browser-data clears and incognito. Served/updated through
-  `GET /dsh-tts-api/rvc-config` + `POST /dsh-tts-api/rvc-config-save`
-  (and the matching `index-config`, `cosy-config`, `cloud-config` routes;
-  legacy `localStorage` values migrate up once, then the file wins).
-- **localStorage** (`dsh-tts-settings`): UI prefs only — voice, auto-read
-  toggle, provider, sound tuning, the raw-Markdown toggle, approval-alert and
-  remaining RVC prefs. Never stores the service URL / model / index.
-
-A "Reset to defaults" button in the settings panel restores defaults and clears
-both layers (best-effort on the Host file).
-
-```
-
-</details>
-
-**依据 3 · 源码核查**：[lib/index.mjs:2000-2020](https://github.com/1624318455/dsh-plugin-tts/blob/5b094011dfba35a1d30d44a18d2b411654e8fff8/lib/index.mjs#L2000-L2020)
-
-Host检查webServer并监听审批事件。
-
-<details>
-<summary>查看原文（21行）</summary>
-
-```text
-  const webServer = ctx.get('webServer');
-  if (!webServer) return;
-
-  // Approval voice alerts: subscribe to the session/event firehose (the
-  // sandbox exposes ctx.on; feature-detect so the smoke fake-ctx still works).
-  if (typeof ctx.on === 'function') {
-    ctx.effect(
-      () =>
-        ctx.on('session/event', (_session, event) => {
-          try {
-            ingestSessionEvent(event);
-          } catch (e) { /* observer failures are logged-and-contained by design */ }
-        }),
-      'dsh-plugin-tts: session events (approval alerts)',
-    );
-  }
-
-  const files = new Map();   // id -> absolute mp3 path
-  const cache = new Map();   // voice|text -> url
-  let seq = 0;
-
-```
-
-</details>
-
-<a id="research-q06"></a>
-
-<a id="detail-section-16"></a>
-
-### Q06 · 一次合格朗读和持续使用的总成本如何判断？
-
-**研究主题**：效果与总成本
-
-#### 完整回答
-
-Edge 路径没有插件声明的 API 费用，但需要联网并承担外发数据、端点维护和合成等待；不能把“免费”写成零成本。Cloud 按供应商计费并需管理配额。本地音色避免按次云费用，却把模型包、磁盘、CPU/GPU、服务启动和故障排查转给用户；README 给出便携 RVC 体积区间，但不是本轮测量。合格任务成本应包含成功完整播放的合成调用、失败重试、模型加载、人工确认和下载/缓存清理，本轮没有工作负载与实测数据，不能计算单位成本或 ROI。
-
-#### 证据与依据
-
-**依据 1 · 作者声明**：[README.md:109-123](https://github.com/1624318455/dsh-plugin-tts/blob/5b094011dfba35a1d30d44a18d2b411654e8fff8/README.md#L109-L123)
-
-本地提供者有独立服务依赖。
-
-<details>
-<summary>查看原文（15行）</summary>
-
-```text
-## Requirements
-
-- DeepSeek Harness `web` profile (`dsh web`)
-- Node.js >= 22 (the worker uses the native `WebSocket`)
-- For **local-voice providers only** (nothing to install for Edge/Cloud):
-  - **RVC custom voices**: a local RVC inference environment (an RVC WebUI
-    or the portable runtime) and a running `rvc-server.py` — see the
-    [RVC Guide](docs/RVC-GUIDE.md) → "启动本地 RVC 服务" and the
-    [User Guide](docs/USER-GUIDE.md) §4.2. macOS users start there too.
-  - **Index-TTS2 voices**: the local `index-tts2-nvidia` bundle's API service
-    (`启动api服务.bat`, default port 7880) — see the
-    [Index-TTS2 Guide](docs/INDEX-TTS2-GUIDE.md).
-  - **CosyVoice clones**: the local CosyVoice-2.0-0.5B bundle's `cosy-server.py`
-    (`启动cosy服务.bat`, default port 7890) — see the
-    [CosyVoice Guide](docs/COSYVOICE-GUIDE.md).
-```
-
-</details>
-
-**依据 2 · 作者声明**：[README.md:247-260](https://github.com/1624318455/dsh-plugin-tts/blob/5b094011dfba35a1d30d44a18d2b411654e8fff8/README.md#L247-L260)
-
-作者给出RVC包体积和维护背景。
-
-<details>
-<summary>查看原文（14行）</summary>
-
-```text
-
-> RVC-specific troubleshooting: [RVC Guide → Troubleshooting](docs/RVC-GUIDE.md#troubleshooting).
-
-## FAQ
-
-**Q: Is it big?**
-- Default experience (Edge TTS): the plugin itself is tiny (MB scale) — **no service or model to download**.
-- You only need a local RVC portable package if you want custom voices (RVC). Its size mostly comes from the **bundled offline Python runtime + inference deps + pretrained models**:
-  | Platform | Archive | Extracted |
-  |---|---:|---:|
-  | macOS (Apple Silicon) | ~660 MB | ~1.3 GB |
-  | Windows (CPU-minimal) | ~1–2 GB | ~2–3 GB |
-  | Windows (with NVIDIA GPU) | ~6 GB | ~7 GB |
-- These are self-contained runtimes; the **full RVC WebUI is 7.8 GB** — we don't ship the WebUI / training / realtime parts this plugin doesn't need.
-```
-
-</details>
-
-**依据 3 · 源码核查**：[lib/index.mjs:173-215](https://github.com/1624318455/dsh-plugin-tts/blob/5b094011dfba35a1d30d44a18d2b411654e8fff8/lib/index.mjs#L173-L215)
-
-Edge worker设定重试与超时边界。
-
-<details>
-<summary>查看原文（43行）</summary>
-
-```text
-        reject('timeout after 20000ms without turn.end (endpoint slow or blocked)');
-      }
-    }, 20000);
-  });
-}
-function findVoiceArgs() {
-  const args = process.argv;
-  const out = [];
-  for (let i = 1; i < args.length; i++) {
-    const a = args[i];
-    if (a === '--' || a === '-e') continue;
-    if (a.indexOf('.cjs') >= 0 || a.indexOf('.mjs') >= 0 || a.indexOf('edge-tts-worker') >= 0) continue;
-    out.push(a);
-  }
-  return out;
-}
-async function main() {
-  const args = findVoiceArgs();
-  const voice = args[0] || 'zh-CN-XiaoxuanNeural';
-  const rate = args[1] || 'default';
-  const pitch = args[2] || 'default';
-  const volume = args[3] || 'default';
-  const text = (await readStdin()).trim();
-  if (!text) return fail('empty text');
-  const vparts = String(voice).split('-');
-  const lang = (vparts.length >= 2 ? vparts[0] + '-' + vparts[1] : 'zh-CN');
-  const outPath = path.join(os.tmpdir(), 'dsh-tts-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.mp3');
-  let lastErr = null;
-  for (let attempt = 0; attempt < 2; attempt++) {
-    try {
-      const size = await synthesizeOnce(voice, text, outPath, lang, rate, pitch, volume);
-      console.log('OK ' + outPath);
-      console.log('SIZE ' + size);
-      process.exit(0);
-    } catch (e) {
-      lastErr = e;
-      if (isHardWorkerError(String((e && e.message) || e))) break;
-      if (attempt === 0) console.log('RETRY ' + String((e && e.message) || e).slice(0, 200));
-      if (attempt === 0) await new Promise(function (r) { setTimeout(r, 800); });
-    }
-  }
-  return fail(String(lastErr));
-}
-```
-
-</details>
-
-#### 缺口
-
-- 缺少固定文本集上的调用费用、资源、成功率和人工时间。
-  **影响**：无法比较Edge、Cloud与本地模型的单位合格朗读成本。
-  **进一步探讨**：固定文本长度、语言和设备，记录总尝试、成功播放、首音、资源、费用和人工恢复。
-
-<a id="research-q07"></a>
-
-<a id="detail-section-17"></a>
-
-### Q07 · 实现有哪些可复用设计与维护风险？
-
-**研究主题**：工程质量与复用
-
-#### 完整回答
-
-可借鉴之处是 Host/Client 分层、长任务显式 jobId 与取消、短音频缓存失效后重合成、配置敏感项与 UI 偏好分层、错误提示和降级由用户控制。源码对超时、子进程退出、临时文件、自动播放和过期声音有专门分支。维护风险也明显：Host 和手写 Client 文件规模大，多个提供者、路由和设置都集中在少数文件；Edge 私有协议常量、宿主 slot/DOM 以及本地服务方言都是外部耦合。现有工具和 README 声称验证不等于本轮执行测试。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[lib/index.mjs:160-215](https://github.com/1624318455/dsh-plugin-tts/blob/5b094011dfba35a1d30d44a18d2b411654e8fff8/lib/index.mjs#L160-L215)
-
-Edge子进程有重试、超时和错误分类。
-
-<details>
-<summary>查看原文（56行）</summary>
-
-```text
-    };
-    ws.onopen = function () {
-      const requestId = crypto.randomBytes(16).toString('hex');
-      const speechConfig = { context: { synthesis: { audio: { metadataoptions: { sentenceBoundaryEnabled: 'false', wordBoundaryEnabled: 'true' }, outputFormat: 'audio-24khz-48kbitrate-mono-mp3' } } } };
-      const ssml = '<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts="https://www.w3.org/2001/mstts" xml:lang="' + lang + '">' + '<voice name="' + xmlEscape(voice) + '">' + '<prosody rate="' + xmlEscape(rate) + '" pitch="' + xmlEscape(pitch) + '" volume="' + xmlEscape(volume) + '">' + xmlEscape(text) + '</prosody></voice></speak>';
-      ws.send('Content-Type:application/json; charset=utf-8' + CRLF + 'Path:speech.config' + CRLF + CRLF + JSON.stringify(speechConfig));
-      ws.send('X-RequestId:' + requestId + CRLF + 'Content-Type:application/ssml+xml' + CRLF + 'Path:ssml' + CRLF + CRLF + ssml);
-    };
-    setTimeout(function () {
-      if (!settled) {
-        settled = true;
-        if (errorTimer) { clearTimeout(errorTimer); errorTimer = null; }
-        try { ws.close(); } catch (e) {}
-        reject('timeout after 20000ms without turn.end (endpoint slow or blocked)');
-      }
-    }, 20000);
-  });
-}
-function findVoiceArgs() {
-  const args = process.argv;
-  const out = [];
-  for (let i = 1; i < args.length; i++) {
-    const a = args[i];
-    if (a === '--' || a === '-e') continue;
-    if (a.indexOf('.cjs') >= 0 || a.indexOf('.mjs') >= 0 || a.indexOf('edge-tts-worker') >= 0) continue;
-    out.push(a);
-  }
-  return out;
-}
-async function main() {
-  const args = findVoiceArgs();
-  const voice = args[0] || 'zh-CN-XiaoxuanNeural';
-  const rate = args[1] || 'default';
-  const pitch = args[2] || 'default';
-  const volume = args[3] || 'default';
-  const text = (await readStdin()).trim();
-  if (!text) return fail('empty text');
-  const vparts = String(voice).split('-');
-  const lang = (vparts.length >= 2 ? vparts[0] + '-' + vparts[1] : 'zh-CN');
-  const outPath = path.join(os.tmpdir(), 'dsh-tts-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.mp3');
-  let lastErr = null;
-  for (let attempt = 0; attempt < 2; attempt++) {
-    try {
-      const size = await synthesizeOnce(voice, text, outPath, lang, rate, pitch, volume);
-      console.log('OK ' + outPath);
-      console.log('SIZE ' + size);
-      process.exit(0);
-    } catch (e) {
-      lastErr = e;
-      if (isHardWorkerError(String((e && e.message) || e))) break;
-      if (attempt === 0) console.log('RETRY ' + String((e && e.message) || e).slice(0, 200));
-      if (attempt === 0) await new Promise(function (r) { setTimeout(r, 800); });
-    }
-  }
-  return fail(String(lastErr));
-}
-```
-
-</details>
-
-**依据 2 · 源码核查**：[lib/client.js:1-25](https://github.com/1624318455/dsh-plugin-tts/blob/5b094011dfba35a1d30d44a18d2b411654e8fff8/lib/client.js#L1-L25)
-
-客户端是手写宿主模块加载器并声明slots依赖。
-
-<details>
-<summary>查看原文（25行）</summary>
-
-```text
-// @memef1f1y/dsh-plugin-tts — Client half (browser bundle).
-// Hand-written in the harness module-loader format; `require` answers the
-// platform externals (react), everything else is inlined.
-window.__ModuleLoader__.load({
-  id: "@memef1f1y/dsh-plugin-tts",
-  factory: require => {
-    var module = { exports: {} };
-    var exports = module.exports;
-    Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
-    let react = require("react");
-
-    // Service dependencies (fiber inject waiting): the client runner creates
-    // the entry as ctx.plugin({ inject, apply }), so apply only runs after
-    // `slots` is available. Without this declaration, ctx.get("slots") can be
-    // undefined at apply time and the whole UI silently no-ops (no read-aloud
-    // buttons, no auto-read toggle, no voice settings tab).
-    const inject = ["slots"];
-
-    // Bundle build tag: bump on every client fix so a console line proves
-    // WHICH code is actually running (rules out stale-bundle confusion).
-    const CLIENT_BUILD = "2026-10-11.01-remove-dead-runtime-inject";
-    const apply = ctx => {
-      const slots = ctx.slots ?? (typeof ctx.get === "function" ? ctx.get("slots") : undefined);
-      if (!slots) throw new Error("[dsh-plugin-tts] slots service unavailable");
-      try {
-```
-
-</details>
-
-**依据 3 · 作者声明**：[README.md:157-169](https://github.com/1624318455/dsh-plugin-tts/blob/5b094011dfba35a1d30d44a18d2b411654e8fff8/README.md#L157-L169)
-
-作者概括Host/Client职责。
-
-<details>
-<summary>查看原文（13行）</summary>
-
-```text
-## Architecture
-
-| Layer | Location | Role |
-|---|---|---|
-| Host | `lib/index.mjs` | Registers webServer routes: `/dsh-tts-api/speak` (synthesis / chunk queue, all providers), `/dsh-tts-audio/<id>` (audio bytes), `/dsh-tts-api/rvc-next` (next chunk / job cancel), `/dsh-tts-api/rvc-files` + `/rvc-compact-index` + `/rvc-packs*` (RVC service proxy / packs), `/dsh-tts-api/index-*` and `/dsh-tts-api/cosy-*` (local service proxy + config), `/dsh-tts-api/cloud-*` (Cloud key/usage/test), `/dsh-tts-api/notify` (approval-alert queue), `/dsh-tts-api/diagnose` (one-click diagnostics); runs a zero-dependency Edge worker via `node -e` |
-| Client | `lib/client.js` | Web Audio chunk player (sample-accurate joins, `<audio>` fallback) in `shell.overlay` + the UI entries (read-aloud button / auto-read toggle / settings panel); talks to the Host through `fetch` |
-
-The TTS worker mirrors [node-edge-tts@1.2.10](https://github.com/SchneeHertz/node-edge-tts):
-`Sec-MS-GEC` query params (ticks rounded to the 5-minute boundary),
-`Sec-MS-GEC-Version=1-143.0.3650.75`, `Path:audio` binary framing, `xml:lang`
-derived from the voice locale, one retry on abnormal (1006) closures. Audio is
-`audio-24khz-48kbitrate-mono-mp3`.
-
-```
-
-</details>
-
-<a id="research-q08"></a>
-
-<a id="detail-section-18"></a>
-
-### Q08 · 由当前贡献和限制可推导什么新方向？
-
-**研究主题**：新假设与验证
-
-#### 完整回答
-
-可推导“数据流向收据驱动的语音路由”假设。插件可在每次朗读前显示或记录文本将留在本机、发往 Edge 还是发往 Cloud，本地服务不可用时要求按数据敏感级别确认回退，并把提供者、字符数、首音、取消与失败原因写入本地收据。相对当前全局开关，这可能让隐私和成本成为逐任务可核对条件，而不是设置页知识。最小验证用含敏感标记与普通文本的任务集，制造本地服务故障，比较误外发、恢复时间、用户确认负担和完成率；若提示负担显著且不减少误路由，则假设不成立。该方向未实现。
-
-#### 证据与依据
-
-**依据 1 · 作者声明**：[README.md:188-203](https://github.com/1624318455/dsh-plugin-tts/blob/5b094011dfba35a1d30d44a18d2b411654e8fff8/README.md#L188-L203)
-
-当前回退会改变数据流向且默认关闭。
-
-<details>
-<summary>查看原文（16行）</summary>
-
-```text
-- Synthesis / playback failures **surface a themed toast** (message read-aloud and
-  auto-read no longer fail silently; the preview panel keeps its inline error).
-  In RVC mode the error toast carries a one-click **"read with Edge TTS instead"**
-  action; with the opt-in toggle **"auto-switch to Edge TTS when RVC fails"** in
-  the RVC settings (off by default — RVC is fully local, auto-fallback sends the
-  text to Microsoft's endpoint), a failed RVC read silently retries with the RVC
-  base voice via Edge TTS and shows a warn toast.
-- **Smart chunking** never splits URLs / emails / decimals / versions ("3.14")
-  mid-token — hard cuts slide to word/punctuation boundaries, and a tiny trailing
-  sentence merges into the previous chunk instead of reading like a stutter.
-- **Approval voice alerts** (opt-in): the Host subscribes to the session/event
-  firehose (`approval/asked` / `approval/decided`), dedupes by approval id, and
-  the client polls `/dsh-tts-api/notify?s=N` — the first poll baseline-syncs the
-  cursor so a page refresh never replays stale alerts; announcements are silent
-  on failure (no error toasts while the agent loops).
-
-```
-
-</details>
-
-**依据 2 · 源码核查**：[lib/index.mjs:802-825](https://github.com/1624318455/dsh-plugin-tts/blob/5b094011dfba35a1d30d44a18d2b411654e8fff8/lib/index.mjs#L802-L825)
-
-Host按提供者分派短文本与分块任务。
-
-<details>
-<summary>查看原文（24行）</summary>
-
-```text
-// edge/rvc/index: short text -> single URL, long text -> chunked job whose
-// sink is cloud synthesis per packet. No new playback chain.
-// Key lives in the Host file (~/.dsh/tts-rvc/settings.json, cloud.apiKey) and
-// NEVER touches localStorage; the client only sends provider + voice names.
-// Quota: local per-month char counting by voice tier (standard 4M,
-// wavenet/neural2/chirp3 1M). Official serviceusage/monitoring queries are
-// intentionally NOT enabled by default (needs SA JSON; 99% users won't have
-// it) — the usage endpoint reports local counts only.
-// ---------------------------------------------------------------------------
-
-const CLOUD_TTS_DEFAULTS = {
-  voice: 'cmn-CN-Wavenet-A'
-};
-const CLOUD_QUOTA_LIMITS = {
-  standard: 4000000,
-  wavenet: 1000000,
-  neural2: 1000000,
-  chirp3: 1000000
-};
-// Cloud synchronous synthesize hard limit is 5000 UTF-8 bytes; stay under it
-// with a safety margin. CJK packets are packed to ~1200 chars max
-// (≈3600 bytes), inside the required 800–1200 chars per packet.
-const CLOUD_MAX_BYTES = 4500;
-const CLOUD_PACK_CHARS = 1200;
-```
-
-</details>
-
-#### 缺口
-
-- 数据流向收据尚未实现或实验。
-  **影响**：不能把假设计入插件已有贡献。
-  **进一步探讨**：实现仅记录不拦截的影子收据，再测误路由、恢复和提示负担。
-
-<a id="research-q09"></a>
-
-<a id="detail-section-19"></a>
-
-### Q09 · 对什么人值得观察或试用，停止条件是什么？
-
-**研究主题**：采用判断
-
-#### 完整回答
-
-建议观察后小范围试用，适合明确需要消息朗读、愿意核对文本流向并能维护所选提供者的 DSH Web 用户。先只启用 Edge，使用非敏感短文本验证按钮、停止、自动播放和错误提示；再按需求逐一加入本地音色或 Cloud，不要一次启用全部路径。需要纯本地隐私的人应关闭任何自动 Edge 回退并验证网络边界。成功标准是固定文本完整朗读、可及时取消、无重复/漏段且故障可解释；出现未经确认外发、持续断句/卡死、GPU任务取消不释放或宿主升级后入口失效，应停用并回到系统朗读或单一服务。源码级证据不足以推荐持续安装。
-
-#### 证据与依据
-
-**依据 1 · 作者声明**：[README.md:61-108](https://github.com/1624318455/dsh-plugin-tts/blob/5b094011dfba35a1d30d44a18d2b411654e8fff8/README.md#L61-L108)
-
-作者给出交互能力及可选提供者。
-
-<details>
-<summary>查看原文（48行）</summary>
-
-```text
-      picker/refresh/upload + clean-text toggle + emotion control + sampling
-      params — see the [Index-TTS2 Guide](docs/INDEX-TTS2-GUIDE.md)
-    - **CosyVoice config**: service URL (default 7890) + prompt-audio picker/refresh/upload +
-      prompt transcript (required, in order and in full) + speed (0.5–2.0) + seed (0 = random) —
-      see the [CosyVoice Guide](docs/COSYVOICE-GUIDE.md)
-    - **Cloud config**: API Key (Host-file-only, write-only input) + Project ID (optional) +
-      test button + this month's local usage per tier (Standard 4M / Wavenet-Neural2-Chirp3 1M) —
-      see the [Cloud Guide](docs/CLOUD-GUIDE.md)
-   - **Voice packs**: one-click install of voices from a registry
-   - **Preview**: type text and press the play (triangle) button — a spinning
-     loader shows while it is synthesizing/playing (click again to stop),
-     failures show an inline message.
-4. **RVC custom voices**: read with your own trained RVC models, computed
-   locally (index-free mode, advanced params — see the
-   [RVC guide](docs/RVC-GUIDE.md)).
-5. **Gapless long reads**: adaptive chunked progressive playback — probe-calibrated
-   chunk size, play-while-converting, Web Audio sample-accurate joins, no gaps
-   between chunks (see the [design doc](docs/adaptive-chunked-playback.md)).
-6. **Mini player** while reading: pause / resume + playback speed (1x / 1.25x /
-   1.5x) on the message's action row; chunked long reads surface a visible
-   "chunk x/y" counter.
-7. **Themed tooltips & RVC onboarding**: hover tooltips use the app's theme
-   tokens (`--dsw-*`); the RVC panel opens with a first-time 3-step guide
-   (per-OS startup commands + one-click diagnostics).
-8. **Download audio**: a download button on each message saves the synthesized
-    audio — MP3 for Edge/Cloud reads, WAV for local (RVC/Index-TTS2/CosyVoice)
-    reads — reusing the in-session cache so a just-read message downloads
-    instantly. Long chunked reads have no single output file yet and report
-    "not supported" instead of starting a wasteful re-synthesis.
-9. **Read selected text**: selecting text in a message shows a floating
-   "朗读选中" chip — click it to read just that selection.
-10. **Streaming long reads (Edge too)**: long plain-Edge reads also stream
-    progressively (first chunk plays while the rest synthesize), reusing the
-    gapless chunked pipeline — no more waiting for full synthesis.
-11. **Approval voice alerts**: optional voice broadcast of Agent approval events.
-     When enabled, an approval request (`approval/asked`) is announced aloud and
-     **interrupts the current read** (the agent is waiting on the decision); an
-     approval result (`approval/decided`) is announced only when idle. Alerts
-     always use Edge TTS with their own alert voice (independent of the RVC
-     service), are deduplicated by approval id, and off by default. (Scope note:
-     task-completion announcements are deferred to a later phase — the jobs
-     subsystem has no session-event channel this plugin can observe yet.)
-12. **Clean reads, quiet RVC**: message Markdown (code blocks, tables, links,
-    quotes, task lists) is cleaned before reading — no symbol soup; an opt-in
-    "read raw Markdown symbols" toggle keeps verbatim reads for source code.
-    With the Edge provider the RVC panel stays fully hidden behind a single
-    "need a cloned voice?" entry, so casual reading is zero-config.
-
-```
-
-</details>
-
-**依据 2 · 源码核查**：[lib/client.js:2280-2315](https://github.com/1624318455/dsh-plugin-tts/blob/5b094011dfba35a1d30d44a18d2b411654e8fff8/lib/client.js#L2280-L2315)
-
-客户端发起合成并处理请求失败。
-
-<details>
-<summary>查看原文（36行）</summary>
-
-```text
-          textLen: String(text).length,
-          ms: Date.now() - t0,
-          ok: !!ok,
-          error: String(error || "").slice(0, 200),
-        }, extra || {}));
-        try {
-          const response = await fetch("/dsh-tts-api/speak", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload),
-            ...(edgeOnly ? { signal: ctrl.signal } : {}),
-          });
-          const result = await response.json();
-          logSpeak(!(result && result.error), result && result.error, { cached: !!(result && result.cached) });
-          return result;
-        } catch (e) {
-          if (edgeOnly && e && e.name === "AbortError") {
-            logSpeak(false, "abort-timeout-55s");
-            throw new Error(t("err.synthTimeout"));
-          }
-          logSpeak(false, (e && e.message) || e);
-          throw e;
-        } finally {
-          if (timer) clearTimeout(timer);
-        }
-      }
-
-      async function fetchNextChunk(jobId, token) {
-        const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), 200000);
-        try {
-          const r = await fetch(
-            "/dsh-tts-api/rvc-next?job=" + encodeURIComponent(jobId),
-            { signal: ctrl.signal },
-          );
-          return await r.json().catch(() => ({ done: true }));
-```
-
-</details>
+- 缺少端到端质量和时延对照
+  **影响**：仅能指引受控试用
+  **进一步探讨**：固定设备和公开文本记录有效播放及人工切换次数
 
 [返回分类](../../views/categories/PERSONAL-PRODUCTIVITY.md) · [返回首页](../../../README.md)

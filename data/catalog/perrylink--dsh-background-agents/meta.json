@@ -1,0 +1,66 @@
+{
+    "repository": "PerryLink/dsh-background-agents",
+    "repository_id": 1333732687,
+    "captured_at": "2026-12-04T02:02:20.740Z",
+    "window_start": "2026-11-04T02:02:20.740Z",
+    "stars": 20,
+    "pushed_at": "2026-12-01T13:55:48Z",
+    "issues": {
+        "open": null,
+        "closed": null,
+        "created_30d": null,
+        "closed_30d": null,
+        "updated_30d": null
+    },
+    "errors": [
+        {
+            "target": "open",
+            "message": "GitHub request failed for search/issues?q=repo%3APerryLink%2Fdsh-background-agents%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID CC2A:37F0A0:339AB2:36B007:6B1220BA and timestamp 2026-12-04 02:08:58 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed",
+            "message": "GitHub request failed for search/issues?q=repo%3APerryLink%2Fdsh-background-agents%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID CCD0:18D238:339CFE:36B63F:6B1220BB and timestamp 2026-12-04 02:09:00 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "created_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3APerryLink%2Fdsh-background-agents%20is%3Aissue%20created%3A2026-11-04T02%3A02%3A20.740Z..2026-12-04T02%3A02%3A20.740Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID CDA6:3A3FCA:39D2F0:3CE8F6:6B1220BC and timestamp 2026-12-04 02:09:01 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3APerryLink%2Fdsh-background-agents%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-04T02%3A02%3A20.740Z..2026-12-04T02%3A02%3A20.740Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID CE64:3A632D:33094C:36265B:6B1220BE and timestamp 2026-12-04 02:09:02 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3APerryLink%2Fdsh-background-agents%20is%3Aissue%20updated%3A2026-11-04T02%3A02%3A20.740Z..2026-12-04T02%3A02%3A20.740Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID CF62:3AFE3D:312897:344275:6B1220BF and timestamp 2026-12-04 02:09:04 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
+    "archived": true,
+    "git_cache": {
+        "captured_at": "2026-12-03T03:10:52.934Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "17970f3a37c8dcefdd7681f788befc5d592ca084",
+        "blob_sha": "d607d966c345e418e46a5625bda37d6614f893c5",
+        "errors_blob_sha": "94c24116e60968628407c7548917c0256dd4932d",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-background-agents",
+        "captured_at": "2026-11-27T01:45:49.484Z",
+        "window_start": "2026-10-28",
+        "window_end": "2026-11-26",
+        "downloads_30d": 2240,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-28:2026-11-26/dsh-background-agents",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-08-14T11:24:28.523Z",
+            "captured_at": "2026-11-27T01:45:49.484Z",
+            "source_url": "https://registry.npmjs.org/dsh-background-agents",
+            "error": null,
+            "latest_version": "0.10.3",
+            "latest_published_at": "2026-11-03T06:11:13.856Z",
+            "latest_error": null
+        }
+    }
+}

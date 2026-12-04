@@ -1,34 +1,47 @@
 {
     "repository": "diqierjia/StrataGate-AgentMemory",
     "repository_id": 1329972465,
-    "captured_at": "2026-11-13T02:05:03.217Z",
-    "window_start": "2026-10-14T02:05:03.217Z",
-    "stars": 115,
-    "pushed_at": "2026-11-10T11:09:40Z",
+    "captured_at": "2026-12-04T03:19:25.364Z",
+    "window_start": "2026-11-04T03:19:25.364Z",
+    "stars": 121,
+    "pushed_at": "2026-12-04T03:09:05Z",
     "issues": {
-        "open": 3,
-        "closed": 16,
-        "created_30d": 0,
-        "closed_30d": 1,
-        "updated_30d": 3
+        "open": 1,
+        "closed": 20,
+        "created_30d": null,
+        "closed_30d": null,
+        "updated_30d": null
     },
-    "errors": [],
+    "errors": [
+        {
+            "target": "created_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Adiqierjia%2FStrataGate-AgentMemory%20is%3Aissue%20created%3A2026-11-04T03%3A19%3A25.364Z..2026-12-04T03%3A19%3A25.364Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 0E58:1EF4FC:434A26:477038:6B1231AE and timestamp 2026-12-04 03:21:18 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Adiqierjia%2FStrataGate-AgentMemory%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-04T03%3A19%3A25.364Z..2026-12-04T03%3A19%3A25.364Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 0F1E:16C07B:477BDB:4B9FCE:6B1231AF and timestamp 2026-12-04 03:21:19 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Adiqierjia%2FStrataGate-AgentMemory%20is%3Aissue%20updated%3A2026-11-04T03%3A19%3A25.364Z..2026-12-04T03%3A19%3A25.364Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 0FC2:AB9D5:476C69:4B97E1:6B1231B0 and timestamp 2026-12-04 03:21:21 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
     "archived": false,
     "npm": {
         "package_name": "stratagate-dsh",
-        "captured_at": "2026-11-12T11:22:59.052Z",
-        "window_start": "2026-10-13",
-        "window_end": "2026-11-11",
-        "downloads_30d": 10676,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-13:2026-11-11/stratagate-dsh",
+        "captured_at": "2026-11-21T11:13:05.395Z",
+        "window_start": "2026-10-22",
+        "window_end": "2026-11-20",
+        "downloads_30d": 12390,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-22:2026-11-20/stratagate-dsh",
         "error": null,
         "publication": {
             "first_published_at": "2026-08-16T08:46:18.989Z",
-            "captured_at": "2026-11-12T11:22:59.052Z",
+            "captured_at": "2026-11-21T11:13:05.395Z",
             "source_url": "https://registry.npmjs.org/stratagate-dsh",
             "error": null,
-            "latest_version": "0.3.46",
-            "latest_published_at": "2026-11-10T10:56:32.728Z",
+            "latest_version": "0.3.59",
+            "latest_published_at": "2026-11-21T06:51:26.235Z",
             "latest_error": null
         }
     }

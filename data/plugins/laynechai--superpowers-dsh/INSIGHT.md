@@ -2,17 +2,17 @@
 
 [返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)
 
-源码版本：[cc0c87f](https://github.com/LayneChai/superpowers-dsh/tree/cc0c87f3a7a8627b175465f36a99e971e7eed507)
+源码版本：[5c57d32](https://github.com/LayneChai/superpowers-dsh/tree/5c57d32ef9b15a2d8256a794c273a10d40503a21)
 
 <!-- BEGIN META -->
-[![GitHub ★ 139](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=139&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/LayneChai/superpowers-dsh) [![npm 30d 6,155](https://img.shields.io/static/v1?label=npm+30d&message=6%2C155&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/superpowers-dsh) [![最新发布 2026-10-26](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-10-26&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/superpowers-dsh)
+[![GitHub ★ 178](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=178&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/LayneChai/superpowers-dsh) [![npm 30d 12,100](https://img.shields.io/static/v1?label=npm+30d&message=12%2C100&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/superpowers-dsh) [![最新发布 2026-11-08](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-08&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/superpowers-dsh)
 <!-- END META -->
 
-> **功能**：将上游软件开发方法作为可调用 DSH 技能注册
+> **功能**：为 DeepSeek Harness 提供移植自 Superpowers 的规划、调试、测试驱动和协作技能。
 
-> **亮点**：[Q01](#research-q01) 把上游方法统一接入 DSH 技能目录。
+> **亮点**：把上游技能体系通过宿主 Provider 交付，并适配资源路径及工具词汇。[Q01](#research-q01) [Q02](#research-q02)
 
-> **主要限制**：[Q03](#research-q03) 技能内容为模型指导，执行和同名优先级需实测。
+> **主要限制**：技能是一组模型可读流程。是否遵守、是否有项目路径和审批权限，仍需另行核对。[Q02](#research-q02)
 
 **本文目录**
 
@@ -26,11 +26,9 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 谁需要这组技能？](#detail-section-11)
-  - [Q02 · 插件如何交付技能？](#detail-section-12)
-  - [Q03 · 是否强制执行工程流程？](#detail-section-13)
-  - [Q04 · 如何最小成本采用？](#detail-section-14)
-  - [Q05 · 什么结果支持保留？](#detail-section-15)
+  - [Q01 · 技能集通过宿主能给哪些工程任务增添东西？](#detail-section-11)
+  - [Q02 · 上游 v7.0.2 的修改在哪层，DSH 适配有没有改变授权或工作目录？](#detail-section-12)
+  - [Q03 · 怎样判断技能值得保留，什么情况下应该回退？](#detail-section-13)
 
 <a id="detail-section-1"></a>
 
@@ -40,9 +38,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：开发者希望在 DSH 中复用规划、调试与验证约定。
+> **用途**：反复进行设计、实现和检查的 DSH 开发者希望复用工作方式及验收提醒。[Q01](#research-q01)
 
-逐个复制 SKILL.md 或项目内维护指令。
+仓库规则和手工检查清单已有同样的职责约束。插件为特定技能提供发现和加载路径。
 
 <a id="detail-section-3"></a>
 
@@ -52,60 +50,63 @@
 
 | 能力 | 主要用途 | 使用条件与边界 |
 | --- | --- | --- |
-| 手工安装 | 单独选择流程 | 需维护路径和版本 |
-| Superpowers DSH | 统一发现与调用 | 需管理规则重叠 |
+| 技能 Provider | 发现包内技能 | 需宿主 skills 服务 |
+| 技能资源定位 | 读取正文和引用文件 | 插件目录与项目目录独立 |
+| 流程指导 | 提供工程任务检核与步骤 | 仍需用户实际授权和结果验收 |
 
 #### 启动与依赖
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
 | --- | --- | --- | --- |
-| DSH skills registry | 必需 | 注册与发现技能 | 目标 profile 验证 |
-| 上游技能文本 | 随包 | 工程方法 | 评估与团队规范一致性 |
+| DSH skills 服务和固定 bundle | 是 | 发现技能和读取正文 | 无法交付 |
+| 明确的项目规则 | 对使用判断必需 | 控制实际动作 | 以用户规则为准 |
+| 已获准的外部工具与工作目录 | 某些辅助流程 | 检验方案或运行脚本 | 回手工流程 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
 | --- | --- | --- |
-| 准备 | 隔离 profile 与固定任务 | 保留无插件基准 |
-| 执行 | 分别运行调试 | 观察技能调用 |
-| 复核 | 比较验证与冲突 | 留存工具轨迹 |
+| 选择 | 就实际任务选择一个技能 | 确认源与版本匹配 |
+| 执行 | 独立核对目录和权限 | 有冲突暂停工具，保留已知要求 |
+| 验收 | 比较实际产物和任务条件 | 按已有工程规则交付 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
 | --- | --- | --- | --- |
-| 首次 | 安装渠道成本未知 | 配置及重启耗时未知 | 依宿主变化 |
-| 持续 | 提示开销未知 | 处理规则冲突耗时未知 | 依任务及已装技能变化 |
-| 恢复 | 版本回退成本未知 | 卸载和恢复目录耗时未知 | 取决于 profile |
+| 首次 | 未测 | 理解技能选择与触发 | 可能有同名技能 |
+| 持续 | 上下文或子任务开销未知 | 复核变更和上游版本 | 部分流程需额外授权 |
+| 退出 | 未知 | 回归已有仓库规则 | 只保留实际生成的项目材料 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
 | --- | --- | --- |
-| 目录发现 | 核对列表和正文 | 技能与资源可读取 |
-| 工作流收益 | 对照复现与验证步骤 | 记录越权和回归结果 |
+| 技能加载 | 宿主 Provider 与已声明资源 | 真实模型服从程度 |
+| 工作流迁移 | 工具词汇和资源定位 | 跨宿主实测结果 |
+| 减少返工 | 尚有可比较设计 | 实际时间与质量 |
 
-> **思考**：[Q03](#research-q03) 技能内容为模型指导，执行和同名优先级需实测。
+> **思考**：技能是一组模型可读流程。是否遵守、是否有项目路径和审批权限，仍需另行核对。[Q02](#research-q02)
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q01](#research-q01) 把上游方法统一接入 DSH 技能目录。
+> **亮点**：把上游技能体系通过宿主 Provider 交付，并适配资源路径及工具词汇。[Q01](#research-q01) [Q02](#research-q02)
 
-技能注册、解析和资源定位均可从固定源码追踪。
+Provider 读取、发现和加载的职责明确；新文档可按资源目录定位 helper，但宿主不会由此授予外部操作权限。[Q01](#research-q01)
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-[Q03](#research-q03) 技能内容为模型指导，执行和同名优先级需实测。
+技能是一组模型可读流程。是否遵守、是否有项目路径和审批权限，仍需另行核对。[Q02](#research-q02)
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-[Q04](#research-q04) 先在隔离 profile 选择一个技能，对照团队现有规范。
+先在非生产任务中仅使用匹配的一项技能，按仓库规则复核实际行为。发生权限冲突时回手工流程。[Q03](#research-q03)
 
 <a id="detail-section-7"></a>
 
@@ -113,18 +114,18 @@
 
 **核查状态**：已检查源码。
 
-静态核查固定提交的让同一 profile 的开发会话可选加载统一工作流。未执行目标代码或实际宿主验证。
+有宿主技能接线和上游同步的源码证据。未实际加载、执行 helper 或复做上游比较。
 
-- 已检查：作者 README、包清单、源码路径 README.md、lib/index.js、skills/test-driven-development/SKILL.md 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 lib/index.js、package.json、skills/using-superpowers/SKILL.md、skills/using-superpowers/references/dsh-tools.md、README.md、skills/brainstorming/SKILL.md 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：静态核查固定提交的让同一 profile 的开发会话可选加载统一工作流。未执行目标代码或实际宿主验证。
-- 下一步：至少保留一轮工具轨迹供对照。
+- 边界：核查根 Provider、代表技能与版本迁移。未运行目标插件、辅助命令或宿主测试。
+- 下一步：用单次有明确验收的任务比较用了同一技能前后的返工、提问和实际动作。
 
 **分析版本**
 
 - **仓库**：[LayneChai/superpowers-dsh](https://github.com/LayneChai/superpowers-dsh)
-- **版本号**：0.4.0（[固定提交 cc0c87f](https://github.com/LayneChai/superpowers-dsh/tree/cc0c87f3a7a8627b175465f36a99e971e7eed507)）
-- **版本日期**：2026-10-26（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：0.5.0（[固定提交 5c57d32](https://github.com/LayneChai/superpowers-dsh/tree/5c57d32ef9b15a2d8256a794c273a10d40503a21)）
+- **版本日期**：2026-12-01（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -132,9 +133,9 @@
 
 <a id="innovation"></a>
 
-[Q05](#research-q05) 统一注册可能减少配置成本，并提高缺陷修复中实际执行验证的比例。
+仅在明确存在设计取舍的任务里启用相关技能，比较能否减少返工且不增加多余确认或未经授权的动作。[Q03](#research-q03)
 
-至少保留一轮工具轨迹供对照。
+用单次有明确验收的任务比较用了同一技能前后的返工、提问和实际动作。
 
 <a id="detail-section-9"></a>
 
@@ -148,8 +149,8 @@
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
 | .js | source | 3 | 483 | 355 | 73 | — |
-| .md | source | 67 | 9501 | — | — | 57264 |
-| .mjs | source | 3 | 723 | 536 | 130 | — |
+| .md | source | 62 | 9364 | — | — | 58262 |
+| .mjs | source | 3 | 729 | 536 | 136 | — |
 | .cjs | source | 1 | 723 | 575 | 76 | — |
 | .ts | source | 1 | 158 | 74 | 71 | — |
 
@@ -157,86 +158,60 @@
 
 **活跃度**
 
-Issue 活跃度数据暂未获取（查询日期：2026-11-05），可前往 [GitHub Issues](https://github.com/LayneChai/superpowers-dsh/issues) 查看。
+Issue 活跃度数据暂未获取（查询日期：2026-12-04），可前往 [GitHub Issues](https://github.com/LayneChai/superpowers-dsh/issues) 查看。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：让同一 profile 的开发会话可选加载统一工作流
+**插件研究总目标**：在 DSH 中装配上游开发技能后，实际提供哪些发现、定位和工作流增量？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 谁需要这组技能？
+### Q01 · 技能集通过宿主能给哪些工程任务增添东西？
 
-**研究主题**：场景与需求、贡献与相对优势
+**研究主题**：场景与需求、贡献与相对优势、功能与机制
 
 #### 完整回答
 
-在 DSH 内反复进行规划、调试和验证的开发者。与逐个复制技能相比，一个插件提供上游 Superpowers 的统一安装入口。
+使用 DSH 反复做有设计、调试和验收步骤的开发者，可将各阶段提问与检查说明封装成可复用技能。普通仓库 AGENTS.md 已可下达任务规则，插件的增长是技能发现目录和按选择交付正文。Provider 读取同包技能目录并解析候选元数据，声明可由用户或模型调用；调用时重新读文档并提供资源目录，缺文件会返回空结果。技能的流程提示仍需模型选择、接受和遵循，装上 bundle 不等于检查已按序完成。
 
 #### 证据与依据
 
-**依据 1 · 作者声明**：[README.md:13-23](https://github.com/LayneChai/superpowers-dsh/blob/cc0c87f3a7a8627b175465f36a99e971e7eed507/README.md#L13-L23)
+**依据 1 · 源码核查**：[lib/index.js:62-78](https://github.com/LayneChai/superpowers-dsh/blob/5c57d32ef9b15a2d8256a794c273a10d40503a21/lib/index.js#L62-L78)
 
-作者说明上游移植和 host 层用途
+读取并解析技能 Markdown，读取失败或取消时返回未提供结果。
 
 <details>
-<summary>查看原文（11行）</summary>
+<summary>查看原文（17行）</summary>
 
 ```text
-# superpowers-dsh
-
-为 **DeepSeek Harness (DSH)** 打造的 Superpowers 插件包：把
-[obra/superpowers](https://github.com/obra/superpowers) 的核心技能
-（Claude-Code 技能库：TDD、调试、规划、协作模式）移植到 DSH 的 Cordis
-插件架构上。
-
-插件会向 `ctx.skills` 注册表的 **host 层** 注册一个技能提供者，因此每个
-agent preset 的作用域链都会合并这些技能。技能正文随包分发
-（`skills/<name>/SKILL.md`），通过 `import.meta.url` 定位——这是包的
-组装事实，不需要任何用户配置。
+async function parseSkillFile(skillFile, signal) {
+  let text
+  try {
+    text = await readFile(skillFile, 'utf8')
+  } catch {
+    return undefined
+  }
+  if (signal?.aborted) return undefined
+  const parsed = parseFrontmatter(text)
+  if (parsed === null) return undefined
+  return {
+    name: parsed.metadata.name ?? '',
+    description: parsed.metadata.description ?? '',
+    whenToUse: parsed.metadata.whenToUse,
+    metadata: parsed.metadata,
+    content: parsed.body
+  }
 ```
 
 </details>
 
-**依据 2 · 作者声明**：[README.md:36-40](https://github.com/LayneChai/superpowers-dsh/blob/cc0c87f3a7a8627b175465f36a99e971e7eed507/README.md#L36-L40)
+**依据 2 · 源码核查**：[lib/index.js:88-116](https://github.com/LayneChai/superpowers-dsh/blob/5c57d32ef9b15a2d8256a794c273a10d40503a21/lib/index.js#L88-L116)
 
-作者列出 15 个技能及同步版本
-
-```text
-## 在 DeepSeek Harness 中安装与使用
-
-这是 DeepSeek Harness 的**插件包**。安装后会把下面的 15 个技能注册进
-host 技能注册表，你 profile 里的每个 agent 会话都能在技能目录中看到它们，
-并可用 `skill` 工具加载。技能内容同步自上游 **obra/superpowers v7.0.1**。
-```
-
-#### 缺口
-
-- 技能集合可能覆盖现有团队指令。
-  **影响**：统一发现减少手工维护。
-  **进一步探讨**：只选一个调试任务先验收。
-
-<a id="research-q02"></a>
-
-<a id="detail-section-12"></a>
-
-### Q02 · 插件如何交付技能？
-
-**研究主题**：功能与机制、工程质量与复用
-
-#### 完整回答
-
-provider 枚举每个子目录的 SKILL.md，抽取元数据，注册可由用户或模型调用的候选。取正文时带资源目录。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[lib/index.js:88-116](https://github.com/LayneChai/superpowers-dsh/blob/cc0c87f3a7a8627b175465f36a99e971e7eed507/lib/index.js#L88-L116)
-
-目录发现并构造候选
+扫描目录、解析候选以及宿主可信排序入口。
 
 <details>
 <summary>查看原文（29行）</summary>
@@ -275,9 +250,9 @@ async function discoverCandidates(skillsRoot, signal) {
 
 </details>
 
-**依据 2 · 源码核查**：[lib/index.js:119-143](https://github.com/LayneChai/superpowers-dsh/blob/cc0c87f3a7a8627b175465f36a99e971e7eed507/lib/index.js#L119-L143)
+**依据 3 · 源码核查**：[lib/index.js:119-143](https://github.com/LayneChai/superpowers-dsh/blob/5c57d32ef9b15a2d8256a794c273a10d40503a21/lib/index.js#L119-L143)
 
-注册 provider 并在读取时设置资源根
+Provider list/get 与独立 resourceBase 的具体接线。
 
 <details>
 <summary>查看原文（25行）</summary>
@@ -314,286 +289,240 @@ function apply(ctx) {
 
 #### 缺口
 
-- 缺失或无法解析的技能不会进入候选。
-  **影响**：路径与资源能跟随包分发。
-  **进一步探讨**：检查列表、读取及资源定位。
+- 尚无该固定版本的实际宿主加载和同任务合格率
+  **影响**：不能从发现条目推出采用成果
+  **进一步探讨**：核对发现、实际加载版本和最终任务产物
+
+<a id="research-q02"></a>
+
+<a id="detail-section-12"></a>
+
+### Q02 · 上游 v7.0.2 的修改在哪层，DSH 适配有没有改变授权或工作目录？
+
+**研究主题**：工程质量与复用、依赖、兼容与流程、缺陷与关键质疑
+
+#### 完整回答
+
+固定包清单明确同步 obra/superpowers v7.0.2，新版改动主要是上游流程文本与辅助脚本，不应将作者上游评估归作 DSH 独立收益。技能文本中要求在设计批准后开展后续步骤，也明确用户与仓库规则优先。DSH 适配提供工具名与资源定位，解决技能目录和项目工作目录相异的情况；执行辅助脚本时还需宿主开放命令和正确工作区，不能以提示词写了 Git、计划或子 Agent 就认为已有授权。入口没有另行构造审批外壳，发布包包含的脚本和技能仍须逐任务确认其适用性。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[package.json:47-52](https://github.com/LayneChai/superpowers-dsh/blob/5c57d32ef9b15a2d8256a794c273a10d40503a21/package.json#L47-L52)
+
+Bundle 和上游引用绑定于固定发布数据。
+
+```text
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "superpowersUpstream": "v7.0.2"
+  }
+```
+
+**依据 2 · 源码核查**：[skills/using-superpowers/SKILL.md:48-68](https://github.com/LayneChai/superpowers-dsh/blob/5c57d32ef9b15a2d8256a794c273a10d40503a21/skills/using-superpowers/SKILL.md#L48-L68)
+
+宿主适配及优先级在技能内容中体现。
+
+<details>
+<summary>查看原文（21行）</summary>
+
+```text
+## Platform Adaptation
+
+This package is the DeepSeek Harness port. Its platform reference is
+`references/dsh-tools.md`: the Claude-Code → DSH tool mapping plus the
+DSH-specific mechanisms these skills rely on (`skill`, `subagent` /
+`subagent_fork`, `workflow`, `goal`, and the Windows `pwsh` notes).
+
+## Invoking skills on DSH
+
+Call the `skill` tool with the exact skill name from the catalog before
+acting on a task that names or clearly matches that skill:
+
+- Load applicable skills FIRST, then follow their full instructions.
+- Skills are addressable by bare name: `brainstorming`, `writing-plans`,
+  `systematic-debugging`, `test-driven-development`, `using-git-worktrees`,
+  `subagent-driven-development`, `dispatching-parallel-agents`, and the rest.
+- `using-superpowers` itself is discoverable the same way.
+
+## User Instructions
+
+User instructions (CLAUDE.md, AGENTS.md, GEMINI.md, etc, direct requests) take precedence over skills, which in turn override default behavior. Only skip skill workflows or instructions when your human partner has explicitly told you to.
+```
+
+</details>
+
+**依据 3 · 源码核查**：[skills/using-superpowers/references/dsh-tools.md:62-79](https://github.com/LayneChai/superpowers-dsh/blob/5c57d32ef9b15a2d8256a794c273a10d40503a21/skills/using-superpowers/references/dsh-tools.md#L62-L79)
+
+区分可执行辅助脚本路径与项目工作目录。
+
+<details>
+<summary>查看原文（18行）</summary>
+
+```text
+executable bits, so a bare `scripts/task-brief` fails with `Permission denied`.
+
+**Call them by absolute path, from the repository you are working in.** The
+skill texts say this, and it matters more on DSH than elsewhere: a plugin's
+skills live inside the plugin installation, not in your project. The five
+execution helpers resolve the repository from the *current directory* (via
+`git rev-parse --show-toplevel`, like `git` itself), so:
+
+- Resolve the helper from the skill's own directory (the `resourceBase` the
+  `skill` tool returns) and pass that absolute path to `bash`.
+- Run it with the project as the working directory, or pass `-C DIR`.
+- `cd`-ing into the plugin directory first is the failure mode these helpers now
+  guard against: they would act on the plugin's own files, and outside a
+  repository they stop with exit 2 rather than writing a workspace into a cache
+  directory.
+- A brand-new project with no commits yet needs `git init` plus a first commit
+  before `task-start`/`task-brief` can work.
+
+```
+
+</details>
+
+**依据 4 · 作者声明**：[README.md:263-276](https://github.com/LayneChai/superpowers-dsh/blob/5c57d32ef9b15a2d8256a794c273a10d40503a21/README.md#L263-L276)
+
+作者引用上游提问表现与来源版本，未独立执行。
+
+<details>
+<summary>查看原文（14行）</summary>
+
+```text
+本次同步带来的上游变更（**v7.0.2**，2026-11-03；技能数仍为 15 个，文件 78 → 74）：
+
+- **`brainstorming` 第三次调音——问得更少**（#2644）：现在的规则是「**只有当答案
+  会改变要做什么、而现有信息又答不了时**才提问」；否则直接把它自己的判断作为
+  「可纠正的提议」讲出来。它也不再问你流程问题（怎么写文档、文件放哪、要不要再看
+  点别的、怎么给你看），这些它自己定并告诉你结果。
+- **没说你为什么想要，它就第一个问这个**：开放问法，不给可选项。
+- **有明确取舍时给选项＋推荐**：某个测试场景里 spec 把 Ctrl+K 给了两个功能，
+  v7.0.1 每次都发现了冲突，但 8/8 次只问了句「要哪个？」；v7.0.2 在 8/8 次里都
+  把选项摆出来并推荐一个。
+- **从你的说话方式判断你想不想聊技术选型**；请求本身没有留下开放问题时，它的
+  第一条消息就是一份简短设计供你批准。
+- 上游盲测数据：无意义提问从 v7.0.1 的 41 个降到 23 个；「理由先于方案」在 33/33
+  次对话中成立（改前 28/33）；批准前不动手也做到了（改前有 4 次违规）。
+```
+
+</details>
+
+#### 缺口
+
+- 没有实际测试所有宿主工作目录、权限以及新版 helper
+  **影响**：无法将上游任务结果外推到本包环境
+  **进一步探讨**：只对获准的任务读取实际技能、核对目录与宿主授权再验证
 
 <a id="research-q03"></a>
 
 <a id="detail-section-13"></a>
 
-### Q03 · 是否强制执行工程流程？
+### Q03 · 怎样判断技能值得保留，什么情况下应该回退？
 
-**研究主题**：缺陷与关键质疑
+**研究主题**：采用判断、新假设与验证、效果与总成本
 
 #### 完整回答
 
-TDD 文件要求先看到失败再改代码，这是给 agent 的文本指导。provider 暴露文本，源材料没有证明模型会严格执行。解析器只处理单行键值，扩展元数据也需测试。
+仅有一个小型、允许范围清楚的任务时，可与原有仓库规则对照，用相同验收条件测试问题数量、返工、证据引用和实际权限。发现缺关键需求时技能可能帮到设计，但任务已清楚仍进行流程化澄清会增加沟通。维护中还要注意同名技能选择与版本更新、可选 helper 的兼容和模型上下文成本。若技能提示与真实授权冲突、会读取工作区外内容、或评审无法独立核对，应停止继续装配工程流程，保留原仓规则和人工验收。待验证假设是固定一个需要取舍的变更，小范围选用技能即可减少返工，若复核工时无改善或未授权动作增加则推翻。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[skills/test-driven-development/SKILL.md:6-27](https://github.com/LayneChai/superpowers-dsh/blob/cc0c87f3a7a8627b175465f36a99e971e7eed507/skills/test-driven-development/SKILL.md#L6-L27)
+**依据 1 · 源码核查**：[skills/brainstorming/SKILL.md:270-281](https://github.com/LayneChai/superpowers-dsh/blob/5c57d32ef9b15a2d8256a794c273a10d40503a21/skills/brainstorming/SKILL.md#L270-L281)
 
-测试先行和例外以技能文本表达
+说明该技能的设计批准条件。
 
 <details>
-<summary>查看原文（22行）</summary>
+<summary>查看原文（12行）</summary>
 
 ```text
-# Test-Driven Development (TDD)
+Nothing gets built until your human partner approves the design doc:
+the short one for a small change, the full one for a project.
+Building includes writing product code, scaffolding, installing
+dependencies, creating projects, and invoking an implementation skill.
+Reading and exploring are fine.
 
-## Overview
+Two exceptions. If they opted out of the questions, the skill is done
+and the gate goes with it. A spike they said yes to may be built; it
+stays labeled throwaway, and keeping what it produced is a new request
+that comes back through this gate.
 
-Write the test first. Watch it fail. Write minimal code to pass.
-
-**Core principle:** If you didn't watch the test fail, you don't know if it tests the right thing.
-
-**Violating the letter of the rules is violating the spirit of the rules.**
-
-## When to Use
-
-**Always:**
-- New features
-- Bug fixes
-- Refactoring
-- Behavior changes
-
-**Exceptions (ask your human partner):**
-- Throwaway prototypes
-- Generated code
-- Configuration files
+After the design doc is approved, the next step is the plan: invoke
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[lib/index.js:37-53](https://github.com/LayneChai/superpowers-dsh/blob/cc0c87f3a7a8627b175465f36a99e971e7eed507/lib/index.js#L37-L53)
+**依据 2 · 源码核查**：[skills/using-superpowers/SKILL.md:14-27](https://github.com/LayneChai/superpowers-dsh/blob/5c57d32ef9b15a2d8256a794c273a10d40503a21/skills/using-superpowers/SKILL.md#L14-L27)
 
-元数据用单行正则解析
+建议触发顺序和流程先后。
 
 <details>
-<summary>查看原文（17行）</summary>
+<summary>查看原文（14行）</summary>
 
 ```text
-function parseFrontmatter(text) {
-  if (!text.startsWith('---')) return null
-  const end = text.indexOf('\n---', 3)
-  if (end === -1) return null
-  const block = text.slice(3, end)
-  const body = text.slice(end + 4).replace(/^\n+/, '')
-  const metadata = {}
-  for (const line of block.split('\n')) {
-    const match = /^([A-Za-z][\w-]*):\s*(.*)$/.exec(line.trim())
-    if (!match) continue
-    let value = match[2].trim()
-    if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
-      value = value.slice(1, -1)
-    }
-    metadata[match[1]] = value
+## The Rule
+
+**Invoke relevant or requested skills BEFORE any response or action** — including clarifying questions, exploring the codebase, or checking files. If it turns out wrong for the situation, you don't have to use it.
+
+**Before entering plan mode:** if you haven't already brainstormed, invoke the brainstorming skill first.
+
+Then announce "Using [skill] to [purpose]" and follow the skill exactly. If it has a checklist, create a todo per item.
+
+## Skill Priority
+
+When multiple skills apply, process skills come first — they set the approach, then implementation skills (frontend-design, etc.) carry it out. Brainstorming and systematic-debugging are Superpowers' most common process skills, but the rule holds for any of them.
+
+- "Let's build X" → brainstorming first, then implementation skills.
+- "Fix this bug" → systematic-debugging first, then domain skills.
+```
+
+</details>
+
+**依据 3 · 源码核查**：[lib/index.js:88-115](https://github.com/LayneChai/superpowers-dsh/blob/5c57d32ef9b15a2d8256a794c273a10d40503a21/lib/index.js#L88-L115)
+
+候选来源及 rank 固定，须核对实际选中的版本。
+
+<details>
+<summary>查看原文（28行）</summary>
+
+```text
+async function discoverCandidates(skillsRoot, signal) {
+  let entries
+  try {
+    entries = await readdir(skillsRoot, { withFileTypes: true })
+  } catch {
+    return []
   }
-  return { metadata, body }
-```
-
-</details>
-
-**依据 3 · 源码核查**：[lib/index.js:119-143](https://github.com/LayneChai/superpowers-dsh/blob/cc0c87f3a7a8627b175465f36a99e971e7eed507/lib/index.js#L119-L143)
-
-读取返回内容和调用元数据
-
-<details>
-<summary>查看原文（25行）</summary>
-
-```text
-/** Register the packaged superpowers provider on `ctx.skills`. */
-function apply(ctx) {
-  const skillsRoot = join(dirname(fileURLToPath(import.meta.url)), '..', 'skills')
-  ctx.skills.registerProvider((control) => ({
-    name,
-    async list(options) {
-      return discoverCandidates(skillsRoot, options.signal)
-    },
-    async get(candidate, options) {
-      const parsed = await parseSkillFile(candidate.path, options.signal)
-      if (parsed === undefined) return undefined
-      return {
-        name: parsed.name,
-        description: parsed.description,
-        ...(parsed.whenToUse !== undefined ? { whenToUse: parsed.whenToUse } : {}),
-        invocation: { modelInvocable: true, userInvocable: true },
-        source: SOURCE,
-        provider: name,
-        resourceBase: { kind: 'directory', path: candidate.locator },
-        path: candidate.path,
-        ...(Object.keys(parsed.metadata).length > 0 ? { metadata: parsed.metadata } : {}),
-        content: parsed.content
-      }
-    }
-  }))
+  const candidates = []
+  for (const entry of entries) {
+    if (signal?.aborted) break
+    if (!entry.isDirectory()) continue
+    const skillDir = join(skillsRoot, entry.name)
+    const skillFile = join(skillDir, 'SKILL.md')
+    const parsed = await parseSkillFile(skillFile, signal)
+    if (parsed === undefined) continue
+    candidates.push({
+      name: parsed.name,
+      description: parsed.description,
+      ...(parsed.whenToUse !== undefined ? { whenToUse: parsed.whenToUse } : {}),
+      invocation: { modelInvocable: true, userInvocable: true },
+      source: SOURCE,
+      provider: name,
+      rank: PACKAGED_SKILL_RANK,
+      locator: skillDir,
+      path: skillFile,
+      ...(Object.keys(parsed.metadata).length > 0 ? { metadata: parsed.metadata } : {})
+    })
+  }
 ```
 
 </details>
 
 #### 缺口
 
-- 同名技能与团队规则冲突时需确认宿主行为。
-  **影响**：规范能否执行取决于实际会话。
-  **进一步探讨**：为同名技能和项目禁令设计反例。
-
-<a id="research-q04"></a>
-
-<a id="detail-section-14"></a>
-
-### Q04 · 如何最小成本采用？
-
-**研究主题**：依赖、兼容与流程、效果与总成本、采用判断
-
-#### 完整回答
-
-作者说明需用 DSH 插件命令挂入 profile 并重启，也可用本地 tarball。隔离 profile 先确认技能列表和行为。
-
-#### 证据与依据
-
-**依据 1 · 作者声明**：[README.md:65-99](https://github.com/LayneChai/superpowers-dsh/blob/cc0c87f3a7a8627b175465f36a99e971e7eed507/README.md#L65-L99)
-
-作者区分普通 npm 安装与 DSH profile 安装
-
-<details>
-<summary>查看原文（35行）</summary>
-
-````text
-
-包已发布到 npm，名为 `superpowers-dsh`（国内会自动同步到 npmmirror 镜像）：
-
-```sh
-dsh plugin --profile web add superpowers-dsh
-```
-
-> 必须用 `dsh plugin` 形式——直接 `npm install superpowers-dsh` 只会把包当
-> 普通库装到当前目录，**不会**注册进任何 DeepSeek Harness profile，技能
-> 永远不会被加载。
-
-### 从 GitHub 安装
-
-```sh
-# 任意目录下执行
-dsh plugin --profile web add https://github.com/LayneChai/superpowers-dsh.git
-```
-
-### 从 tarball 或本地文件夹安装
-
-```sh
-# tarball（例如 Release 里的 superpowers-dsh-0.1.0.tgz）
-dsh plugin --profile web add C:\路径\to\superpowers-dsh-0.1.0.tgz
-
-# 或解压后的插件文件夹（pnpm 以链接方式安装，改完重启即生效）
-dsh plugin --profile web add C:\路径\to\superpowers-dsh
-```
-
-### 重启并验证
-
-bundle 层在 profile 启动时挂载，所以需要**重启 profile**（停掉后重新运行
-`dsh web` / `npx @deepseek-ai/dsh web`，再刷新浏览器）。确认层已组合：
-
-```sh
-dsh --profile web --dump-config     # 必须出现 `superpowers-dsh` 行
-````
-
-</details>
-
-#### 缺口
-
-- profile 内多个 agent 可能见到同一组技能。
-  **影响**：试用要看现有规则是否重复。
-  **进一步探讨**：用隔离 profile 并固定包版本。
-
-<a id="research-q05"></a>
-
-<a id="detail-section-15"></a>
-
-### Q05 · 什么结果支持保留？
-
-**研究主题**：新假设与验证
-
-#### 完整回答
-
-用同一个可复现 bug 比较原配置与启用版，记录定位步骤、额外上下文、回归验证与越权行为，关注是否真的执行最小验证。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[skills/test-driven-development/SKILL.md:6-27](https://github.com/LayneChai/superpowers-dsh/blob/cc0c87f3a7a8627b175465f36a99e971e7eed507/skills/test-driven-development/SKILL.md#L6-L27)
-
-技能规定了可观察的测试过程
-
-<details>
-<summary>查看原文（22行）</summary>
-
-```text
-# Test-Driven Development (TDD)
-
-## Overview
-
-Write the test first. Watch it fail. Write minimal code to pass.
-
-**Core principle:** If you didn't watch the test fail, you don't know if it tests the right thing.
-
-**Violating the letter of the rules is violating the spirit of the rules.**
-
-## When to Use
-
-**Always:**
-- New features
-- Bug fixes
-- Refactoring
-- Behavior changes
-
-**Exceptions (ask your human partner):**
-- Throwaway prototypes
-- Generated code
-- Configuration files
-```
-
-</details>
-
-**依据 2 · 源码核查**：[lib/index.js:119-143](https://github.com/LayneChai/superpowers-dsh/blob/cc0c87f3a7a8627b175465f36a99e971e7eed507/lib/index.js#L119-L143)
-
-内容在调用时提供给 agent
-
-<details>
-<summary>查看原文（25行）</summary>
-
-```text
-/** Register the packaged superpowers provider on `ctx.skills`. */
-function apply(ctx) {
-  const skillsRoot = join(dirname(fileURLToPath(import.meta.url)), '..', 'skills')
-  ctx.skills.registerProvider((control) => ({
-    name,
-    async list(options) {
-      return discoverCandidates(skillsRoot, options.signal)
-    },
-    async get(candidate, options) {
-      const parsed = await parseSkillFile(candidate.path, options.signal)
-      if (parsed === undefined) return undefined
-      return {
-        name: parsed.name,
-        description: parsed.description,
-        ...(parsed.whenToUse !== undefined ? { whenToUse: parsed.whenToUse } : {}),
-        invocation: { modelInvocable: true, userInvocable: true },
-        source: SOURCE,
-        provider: name,
-        resourceBase: { kind: 'directory', path: candidate.locator },
-        path: candidate.path,
-        ...(Object.keys(parsed.metadata).length > 0 ? { metadata: parsed.metadata } : {}),
-        content: parsed.content
-      }
-    }
-  }))
-```
-
-</details>
-
-#### 缺口
-
-- 缺少同任务对照。
-  **影响**：可区分技能发现和行为收益。
-  **进一步探讨**：至少保留一轮工具轨迹供对照。
+- 没有固定源与普通规则的同任务时间、权限和结果数据
+  **影响**：节省返工只是尚待对照的假设
+  **进一步探讨**：用现成非生产变更逐条比较批准、实际操作和验收
 
 [返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)
