@@ -1,45 +1,45 @@
 {
     "repository": "kingcharleslzy-ai/dsh-purge",
     "repository_id": 1421822085,
-    "captured_at": "2026-11-09T02:22:10.023Z",
-    "window_start": "2026-10-10T02:22:10.023Z",
-    "stars": 5482,
-    "pushed_at": "2026-11-08T23:41:25Z",
+    "captured_at": "2026-12-07T02:09:08.030Z",
+    "window_start": "2026-11-07T02:09:08.030Z",
+    "stars": 15738,
+    "pushed_at": "2026-11-30T14:20:35Z",
     "issues": {
-        "open": 15,
-        "closed": 69,
-        "created_30d": 84,
-        "closed_30d": 69,
-        "updated_30d": 84
+        "open": 50,
+        "closed": 147,
+        "created_30d": 122,
+        "closed_30d": 88,
+        "updated_30d": 137
     },
     "errors": [],
     "archived": false,
     "git_cache": {
-        "captured_at": "2026-11-09T01:14:05.488Z",
+        "captured_at": "2026-12-06T08:15:44.326Z",
         "source_repository": "thundax-lyp/dsh-plugin-meta",
         "path": "data/GIT-META.jsonl",
         "errors_path": "data/GIT-ERRORS.jsonl",
-        "commit_sha": "6fd0d9df2a828426895ffb9774abf99ad2c3effb",
-        "blob_sha": "27cf00955ce4c7c71714b0cbd1668160eac23edb",
-        "errors_blob_sha": "bfd2c3654770fb82cfc368ae4580679da42ad66e",
+        "commit_sha": "09eda7125f7b12f5c9d070ecce00c5060d2d9026",
+        "blob_sha": "db598ee326cb6d861291f4b77aa70bff261e4c8e",
+        "errors_blob_sha": "69390855a5a29782027f9ed37ecb3caa0bbbceda",
         "latest_error": null
     },
     "npm": {
         "package_name": "dsh-purge-community",
-        "captured_at": "2026-11-09T02:22:10.023Z",
-        "window_start": "2026-10-10",
-        "window_end": "2026-11-08",
+        "captured_at": "2026-12-07T02:09:08.030Z",
+        "window_start": "2026-11-07",
+        "window_end": "2026-12-06",
         "downloads_30d": null,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-10:2026-11-08/dsh-purge-community",
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-07:2026-12-06/dsh-purge-community",
         "error": "HTTP 404",
         "publication": {
-            "first_published_at": null,
-            "captured_at": "2026-11-09T02:22:10.023Z",
+            "first_published_at": "2026-12-06T04:18:42.725Z",
+            "captured_at": "2026-12-07T02:09:08.030Z",
             "source_url": "https://registry.npmjs.org/dsh-purge-community",
-            "error": "HTTP 404",
-            "latest_version": null,
-            "latest_published_at": null,
-            "latest_error": "HTTP 404"
+            "error": null,
+            "latest_version": "0.0.0-stage",
+            "latest_published_at": "2026-12-06T04:18:42.725Z",
+            "latest_error": null
         }
     }
 }

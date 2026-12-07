@@ -1,53 +1,44 @@
 {
     "repository": "elysia395/dsh-wallpaper-engine",
     "repository_id": 1336114531,
-    "captured_at": "2026-12-01T04:48:20.777Z",
-    "window_start": "2026-11-01T04:48:20.777Z",
-    "stars": 8474,
-    "pushed_at": "2026-11-30T23:56:07Z",
+    "captured_at": "2026-12-07T02:09:08.030Z",
+    "window_start": "2026-11-07T02:09:08.030Z",
+    "stars": 9003,
+    "pushed_at": "2026-12-06T15:42:25Z",
     "issues": {
-        "open": 12,
-        "closed": 210,
-        "created_30d": 60,
-        "closed_30d": null,
-        "updated_30d": null
+        "open": 10,
+        "closed": 235,
+        "created_30d": 69,
+        "closed_30d": 86,
+        "updated_30d": 96
     },
-    "errors": [
-        {
-            "target": "closed_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3Aelysia395%2Fdsh-wallpaper-engine%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-01T04%3A48%3A20.777Z..2026-12-01T04%3A48%3A20.777Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 83E4:FF1A9:14DE615:4154BBF:6B0E51D8 and timestamp 2026-12-01 04:49:28 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "updated_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3Aelysia395%2Fdsh-wallpaper-engine%20is%3Aissue%20updated%3A2026-11-01T04%3A48%3A20.777Z..2026-12-01T04%3A48%3A20.777Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 8472:228AF:134C1B5:3C0EBDE:6B0E51D9 and timestamp 2026-12-01 04:49:30 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        }
-    ],
+    "errors": [],
     "archived": false,
     "git_cache": {
-        "captured_at": "2026-11-30T14:30:35.446Z",
+        "captured_at": "2026-12-07T00:54:22.024Z",
         "source_repository": "thundax-lyp/dsh-plugin-meta",
         "path": "data/GIT-META.jsonl",
         "errors_path": "data/GIT-ERRORS.jsonl",
-        "commit_sha": "3d94713b8e41608bd04007420f153f9755f027cb",
-        "blob_sha": "60d1d319d971bb528b329344717a4f6b60fd02bd",
-        "errors_blob_sha": "ffc6aa5e70890d47183518d9bdbc548bad22611f",
+        "commit_sha": "09eda7125f7b12f5c9d070ecce00c5060d2d9026",
+        "blob_sha": "db598ee326cb6d861291f4b77aa70bff261e4c8e",
+        "errors_blob_sha": "69390855a5a29782027f9ed37ecb3caa0bbbceda",
         "latest_error": null
     },
     "npm": {
         "package_name": "dsh-plugin-wallpaper-engine",
-        "captured_at": "2026-11-30T13:50:01.118Z",
-        "window_start": "2026-10-31",
-        "window_end": "2026-11-29",
-        "downloads_30d": 117980,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-31:2026-11-29/dsh-plugin-wallpaper-engine",
+        "captured_at": "2026-12-06T00:10:04.706Z",
+        "window_start": "2026-11-06",
+        "window_end": "2026-12-05",
+        "downloads_30d": 101182,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-06:2026-12-05/dsh-plugin-wallpaper-engine",
         "error": null,
         "publication": {
             "first_published_at": "2026-08-16T17:07:08.062Z",
-            "captured_at": "2026-11-30T13:50:01.118Z",
+            "captured_at": "2026-12-06T00:10:04.706Z",
             "source_url": "https://registry.npmjs.org/dsh-plugin-wallpaper-engine",
             "error": null,
-            "latest_version": "1.4.3",
-            "latest_published_at": "2026-11-18T16:56:30.702Z",
+            "latest_version": "1.5.2",
+            "latest_published_at": "2026-12-04T06:59:24.758Z",
             "latest_error": null
         }
     }

@@ -1,43 +1,34 @@
 {
     "repository": "Nwflower/dsh-claude-style",
     "repository_id": 1377512288,
-    "captured_at": "2026-12-01T06:13:18.235Z",
-    "window_start": "2026-11-01T06:13:18.235Z",
-    "stars": 751,
-    "pushed_at": "2026-12-01T03:46:23Z",
+    "captured_at": "2026-12-07T02:09:08.030Z",
+    "window_start": "2026-11-07T02:09:08.030Z",
+    "stars": 795,
+    "pushed_at": "2026-12-06T11:54:09Z",
     "issues": {
         "open": 0,
-        "closed": 410,
-        "created_30d": null,
-        "closed_30d": null,
-        "updated_30d": 269
+        "closed": 423,
+        "created_30d": 234,
+        "closed_30d": 245,
+        "updated_30d": 245
     },
-    "errors": [
-        {
-            "target": "created_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3ANwflower%2Fdsh-claude-style%20is%3Aissue%20created%3A2026-11-01T06%3A13%3A18.235Z..2026-12-01T06%3A13%3A18.235Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 473E:153982:1A707D9:5249D55:6B0E6657 and timestamp 2026-12-01 06:16:56 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "closed_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3ANwflower%2Fdsh-claude-style%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-01T06%3A13%3A18.235Z..2026-12-01T06%3A13%3A18.235Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 47AA:320421:1941997:4EC7BD2:6B0E665A and timestamp 2026-12-01 06:16:58 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        }
-    ],
+    "errors": [],
     "archived": false,
     "npm": {
         "package_name": "dsh-claude-style",
-        "captured_at": "2026-11-29T17:55:07.315Z",
-        "window_start": "2026-10-30",
-        "window_end": "2026-11-28",
-        "downloads_30d": 56323,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-30:2026-11-28/dsh-claude-style",
+        "captured_at": "2026-12-07T00:18:29.306Z",
+        "window_start": "2026-11-07",
+        "window_end": "2026-12-06",
+        "downloads_30d": 51962,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-07:2026-12-06/dsh-claude-style",
         "error": null,
         "publication": {
             "first_published_at": "2026-09-20T02:31:14.812Z",
-            "captured_at": "2026-11-29T17:55:07.315Z",
+            "captured_at": "2026-12-07T00:18:29.306Z",
             "source_url": "https://registry.npmjs.org/dsh-claude-style",
             "error": null,
-            "latest_version": "0.22.5",
-            "latest_published_at": "2026-11-28T17:12:12.539Z",
+            "latest_version": "0.22.8",
+            "latest_published_at": "2026-12-05T17:43:31.980Z",
             "latest_error": null
         }
     }

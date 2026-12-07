@@ -1,34 +1,44 @@
 {
     "repository": "WNLUO/dsh-mobile-plugin",
     "repository_id": 1414092901,
-    "captured_at": "2026-11-30T07:40:10.738Z",
-    "window_start": "2026-10-31T07:40:10.738Z",
-    "stars": 475,
-    "pushed_at": "2026-11-30T07:35:29Z",
+    "captured_at": "2026-12-07T02:09:08.030Z",
+    "window_start": "2026-11-07T02:09:08.030Z",
+    "stars": 727,
+    "pushed_at": "2026-12-06T16:14:18Z",
     "issues": {
-        "open": 2,
-        "closed": 37,
-        "created_30d": 36,
-        "closed_30d": 36,
-        "updated_30d": 38
+        "open": 5,
+        "closed": 57,
+        "created_30d": 54,
+        "closed_30d": 50,
+        "updated_30d": 55
     },
     "errors": [],
     "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-06T08:15:44.326Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "09eda7125f7b12f5c9d070ecce00c5060d2d9026",
+        "blob_sha": "db598ee326cb6d861291f4b77aa70bff261e4c8e",
+        "errors_blob_sha": "69390855a5a29782027f9ed37ecb3caa0bbbceda",
+        "latest_error": null
+    },
     "npm": {
         "package_name": "dsh-mobile-plugin",
-        "captured_at": "2026-11-28T17:36:20.592Z",
-        "window_start": "2026-10-29",
-        "window_end": "2026-11-27",
-        "downloads_30d": 485479,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-29:2026-11-27/dsh-mobile-plugin",
+        "captured_at": "2026-12-06T00:10:04.706Z",
+        "window_start": "2026-11-06",
+        "window_end": "2026-12-05",
+        "downloads_30d": 11057053,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-06:2026-12-05/dsh-mobile-plugin",
         "error": null,
         "publication": {
             "first_published_at": "2026-10-10T15:08:08.744Z",
-            "captured_at": "2026-11-28T17:36:20.592Z",
+            "captured_at": "2026-12-06T00:10:04.706Z",
             "source_url": "https://registry.npmjs.org/dsh-mobile-plugin",
             "error": null,
-            "latest_version": "0.5.138",
-            "latest_published_at": "2026-11-28T14:03:55.324Z",
+            "latest_version": "0.5.164",
+            "latest_published_at": "2026-12-05T18:14:35.410Z",
             "latest_error": null
         }
     }

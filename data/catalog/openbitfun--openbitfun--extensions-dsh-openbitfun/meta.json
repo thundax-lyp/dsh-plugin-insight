@@ -1,47 +1,40 @@
 {
     "repository": "openBitFun/OpenBitFun",
     "repository_id": 1147866277,
-    "captured_at": "2026-12-04T03:19:25.364Z",
-    "window_start": "2026-11-04T03:19:25.364Z",
-    "stars": 4686,
-    "pushed_at": "2026-12-04T00:39:14Z",
+    "captured_at": "2026-12-07T02:09:08.030Z",
+    "window_start": "2026-11-07T02:09:08.030Z",
+    "stars": 4710,
+    "pushed_at": "2026-12-07T02:11:57Z",
     "issues": {
-        "open": null,
-        "closed": null,
-        "created_30d": null,
-        "closed_30d": null,
-        "updated_30d": 110
+        "open": 113,
+        "closed": 437,
+        "created_30d": 82,
+        "closed_30d": 54,
+        "updated_30d": 105
     },
-    "errors": [
-        {
-            "target": "open",
-            "message": "GitHub request failed for search/issues?q=repo%3AopenBitFun%2FOpenBitFun%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 1CB4:23EDF2:43A8E9:47D758:6B1231C7 and timestamp 2026-12-04 03:21:43 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "closed",
-            "message": "GitHub request failed for search/issues?q=repo%3AopenBitFun%2FOpenBitFun%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 1DB0:3D545F:474FAB:4B7ADB:6B1231C8 and timestamp 2026-12-04 03:21:44 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "created_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3AopenBitFun%2FOpenBitFun%20is%3Aissue%20created%3A2026-11-04T03%3A19%3A25.364Z..2026-12-04T03%3A19%3A25.364Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 1E7A:39B05B:3FE837:440A7A:6B1231C9 and timestamp 2026-12-04 03:21:46 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "closed_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3AopenBitFun%2FOpenBitFun%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-04T03%3A19%3A25.364Z..2026-12-04T03%3A19%3A25.364Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 1F5E:2DC1F1:44F1CD:491FA1:6B1231CB and timestamp 2026-12-04 03:21:47 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        }
-    ],
+    "errors": [],
     "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-06T18:31:28.122Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "09eda7125f7b12f5c9d070ecce00c5060d2d9026",
+        "blob_sha": "db598ee326cb6d861291f4b77aa70bff261e4c8e",
+        "errors_blob_sha": "69390855a5a29782027f9ed37ecb3caa0bbbceda",
+        "latest_error": null
+    },
     "npm": {
         "package_name": "dsh-openbitfun",
-        "captured_at": "2026-12-04T03:19:25.364Z",
-        "window_start": "2026-11-04",
-        "window_end": "2026-12-03",
+        "captured_at": "2026-12-07T02:09:08.030Z",
+        "window_start": "2026-11-07",
+        "window_end": "2026-12-06",
         "downloads_30d": null,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-11-04:2026-12-03/dsh-openbitfun",
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-07:2026-12-06/dsh-openbitfun",
         "error": "HTTP 404",
         "publication": {
             "first_published_at": null,
-            "captured_at": "2026-12-04T03:19:25.364Z",
+            "captured_at": "2026-12-07T02:09:08.030Z",
             "source_url": "https://registry.npmjs.org/dsh-openbitfun",
             "error": "HTTP 404",
             "latest_version": null,

@@ -1,51 +1,44 @@
 {
     "repository": "kenryu42/cc-safety-net",
     "repository_id": 1122873619,
-    "captured_at": "2026-12-01T04:48:20.777Z",
-    "window_start": "2026-11-01T04:48:20.777Z",
-    "stars": 2132,
-    "pushed_at": "2026-11-30T04:06:20Z",
+    "captured_at": "2026-12-07T02:09:08.030Z",
+    "window_start": "2026-11-07T02:09:08.030Z",
+    "stars": 2185,
+    "pushed_at": "2026-12-07T02:02:06Z",
     "issues": {
-        "open": 2,
-        "closed": null,
-        "created_30d": null,
-        "closed_30d": null,
-        "updated_30d": null
+        "open": 9,
+        "closed": 106,
+        "created_30d": 37,
+        "closed_30d": 30,
+        "updated_30d": 38
     },
-    "errors": [
-        {
-            "target": "closed",
-            "message": "GitHub request failed for search/issues?q=repo%3Akenryu42%2Fcc-safety-net%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 839A:3AD0B1:124D40A:39263F2:6B0E51D7 and timestamp 2026-12-01 04:49:27 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "created_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3Akenryu42%2Fcc-safety-net%20is%3Aissue%20created%3A2026-11-01T04%3A48%3A20.777Z..2026-12-01T04%3A48%3A20.777Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 8404:1BB065:128A3CC:39C27D9:6B0E51D8 and timestamp 2026-12-01 04:49:29 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "closed_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3Akenryu42%2Fcc-safety-net%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-01T04%3A48%3A20.777Z..2026-12-01T04%3A48%3A20.777Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 8486:37B741:14D17F7:4123078:6B0E51DA and timestamp 2026-12-01 04:49:30 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "updated_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3Akenryu42%2Fcc-safety-net%20is%3Aissue%20updated%3A2026-11-01T04%3A48%3A20.777Z..2026-12-01T04%3A48%3A20.777Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 84EE:18FFC0:150ED80:425173A:6B0E51DB and timestamp 2026-12-01 04:49:32 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        }
-    ],
+    "errors": [],
     "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-06T18:31:28.122Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "09eda7125f7b12f5c9d070ecce00c5060d2d9026",
+        "blob_sha": "db598ee326cb6d861291f4b77aa70bff261e4c8e",
+        "errors_blob_sha": "69390855a5a29782027f9ed37ecb3caa0bbbceda",
+        "latest_error": null
+    },
     "npm": {
         "package_name": "cc-safety-net",
-        "captured_at": "2026-11-30T00:22:11.941Z",
-        "window_start": "2026-10-31",
-        "window_end": "2026-11-29",
-        "downloads_30d": 194634,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-31:2026-11-29/cc-safety-net",
+        "captured_at": "2026-12-06T17:56:22.880Z",
+        "window_start": "2026-11-06",
+        "window_end": "2026-12-05",
+        "downloads_30d": 205484,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-06:2026-12-05/cc-safety-net",
         "error": null,
         "publication": {
             "first_published_at": "2026-01-03T13:04:57.694Z",
-            "captured_at": "2026-11-30T00:22:11.941Z",
+            "captured_at": "2026-12-06T17:56:22.880Z",
             "source_url": "https://registry.npmjs.org/cc-safety-net",
             "error": null,
-            "latest_version": "2.9.0",
-            "latest_published_at": "2026-11-28T10:49:55.770Z",
+            "latest_version": "2.9.1",
+            "latest_published_at": "2026-12-03T11:05:35.517Z",
             "latest_error": null
         }
     }
