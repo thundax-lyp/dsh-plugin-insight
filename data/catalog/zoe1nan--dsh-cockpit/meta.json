@@ -1,0 +1,54 @@
+{
+    "repository": "zoe1nan/dsh-cockpit",
+    "repository_id": 1424460660,
+    "captured_at": "2026-12-07T06:43:32.995Z",
+    "window_start": "2026-11-07T06:43:32.995Z",
+    "stars": 22,
+    "pushed_at": "2026-10-21T03:01:29Z",
+    "issues": {
+        "open": null,
+        "closed": null,
+        "created_30d": 0,
+        "closed_30d": 0,
+        "updated_30d": 0
+    },
+    "errors": [
+        {
+            "target": "open",
+            "message": "GitHub request failed for search/issues?q=repo%3Azoe1nan%2Fdsh-cockpit%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID C882:2D3DE1:1A8C8A3:4A97767:6B165770 and timestamp 2026-12-07 06:51:29 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed",
+            "message": "GitHub request failed for search/issues?q=repo%3Azoe1nan%2Fdsh-cockpit%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID C8E8:359683:1CD001E:50F05C3:6B165772 and timestamp 2026-12-07 06:51:31 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-06T08:15:44.326Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "e072f63d84f44da6f98e25e9a7c02302c98ef721",
+        "blob_sha": "db598ee326cb6d861291f4b77aa70bff261e4c8e",
+        "errors_blob_sha": "69390855a5a29782027f9ed37ecb3caa0bbbceda",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-cockpit",
+        "captured_at": "2026-12-07T06:43:32.995Z",
+        "window_start": "2026-11-07",
+        "window_end": "2026-12-06",
+        "downloads_30d": 429,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-07:2026-12-06/dsh-cockpit",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-08-15T17:49:37.620Z",
+            "captured_at": "2026-12-07T06:43:32.995Z",
+            "source_url": "https://registry.npmjs.org/dsh-cockpit",
+            "error": null,
+            "latest_version": "0.2.5",
+            "latest_published_at": "2026-08-24T09:23:53.867Z",
+            "latest_error": null
+        }
+    }
+}

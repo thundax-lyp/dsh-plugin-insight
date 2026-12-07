@@ -1,0 +1,50 @@
+{
+    "repository": "peijiping/dsh-plugin-zotero",
+    "repository_id": 1409970706,
+    "captured_at": "2026-12-07T06:43:32.995Z",
+    "window_start": "2026-11-07T06:43:32.995Z",
+    "stars": 25,
+    "pushed_at": "2026-12-05T03:15:52Z",
+    "issues": {
+        "open": 0,
+        "closed": 0,
+        "created_30d": 0,
+        "closed_30d": 0,
+        "updated_30d": null
+    },
+    "errors": [
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Apeijiping%2Fdsh-plugin-zotero%20is%3Aissue%20updated%3A2026-11-07T06%3A43%3A32.995Z..2026-12-07T06%3A43%3A32.995Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID B918:353A57:28BA1A7:7283674:6B165726 and timestamp 2026-12-07 06:50:14 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-06T08:15:44.326Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "e072f63d84f44da6f98e25e9a7c02302c98ef721",
+        "blob_sha": "db598ee326cb6d861291f4b77aa70bff261e4c8e",
+        "errors_blob_sha": "69390855a5a29782027f9ed37ecb3caa0bbbceda",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-plugin-zotero",
+        "captured_at": "2026-12-06T00:10:04.706Z",
+        "window_start": "2026-11-06",
+        "window_end": "2026-12-05",
+        "downloads_30d": 12916,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-06:2026-12-05/dsh-plugin-zotero",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-10-19T07:40:55.893Z",
+            "captured_at": "2026-12-06T00:10:04.706Z",
+            "source_url": "https://registry.npmjs.org/dsh-plugin-zotero",
+            "error": null,
+            "latest_version": "1.8.9",
+            "latest_published_at": "2026-12-05T03:17:03.444Z",
+            "latest_error": null
+        }
+    }
+}

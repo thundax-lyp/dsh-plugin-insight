@@ -1,0 +1,447 @@
+{
+    "schema_version": 4,
+    "id": "c67a15bcb228268dc6b32b5ed681866b",
+    "identity": "github:1334710111:dsh-w-archive-manager",
+    "slug": "wzxaaaa--dsh-w-plugin-ecosystem--dsh-w-archive-manager",
+    "data": {
+        "catalog.plugins": {
+            "id": "github:1334710111:dsh-w-archive-manager",
+            "repository_id": 1334710111,
+            "component_id": "dsh-w-archive-manager",
+            "repository": "wzxaaaa/dsh-w-plugin-ecosystem",
+            "path": "dsh-w-archive-manager",
+            "aliases": [],
+            "name": "DSH W Archive Manager",
+            "entry_type": "plugin",
+            "technical_category": "sessions-messages",
+            "business_category": "office-operations",
+            "tags": [],
+            "availability": "unknown",
+            "research_depth": "source",
+            "fingerprints": {
+                "directory": "b3930054fb656751673001818bee6c8a77f8c34d9ab37dbdea64951e522eb9eb",
+                "code": "6eb321a73301dac0a49a062edf2939114bd003d1",
+                "maintenance": "dcaaf07880c3743102abd505d91bfdb4eefcc07c96850950757f4b20a3b3e7c7"
+            },
+            "sources": [
+                {
+                    "id": "2026-12-07-02-github-1334710111-dsh-w-archive-manager-directory-0",
+                    "url": "https://github.com/0xsline/awesome-deepseek-harness",
+                    "revision": "e080d529318c1131c7e17e6a85ce7b5e108e8c5d",
+                    "retrieved_at": "2026-12-07T06:55:21.208Z",
+                    "membership": "present"
+                }
+            ],
+            "evidence": [
+                {
+                    "id": "2026-12-07-02-github-1334710111-dsh-w-archive-manager-author",
+                    "kind": "author_claim",
+                    "url": "https://github.com/wzxaaaa/dsh-w-plugin-ecosystem/blob/6eb321a73301dac0a49a062edf2939114bd003d1/dsh-w-archive-manager/README.md",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/wzxaaaa/dsh-w-plugin-ecosystem",
+                            "commit": "6eb321a73301dac0a49a062edf2939114bd003d1",
+                            "path": "dsh-w-archive-manager/README.md",
+                            "content_sha256": "275001870861c3bd8fa8ca66f391b281abe5f22bfcb05a4021981e4da168a50e"
+                        }
+                    ],
+                    "revision": "6eb321a73301dac0a49a062edf2939114bd003d1",
+                    "captured_at": "2026-12-07T06:55:21.208Z",
+                    "summary": "管理 DSH 已归档会话，支持恢复、待删除处理及按 30 天保留策略清理。",
+                    "artifact": "data/runs/2026-12-07-02/wzxaaaa--dsh-w-plugin-ecosystem--dsh-w-archive-manager/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "功能摘要根据作者固定版本材料归纳，不是逐字引文或独立效果验证。"
+                    ]
+                },
+                {
+                    "id": "2026-12-07-02-github-1334710111-dsh-w-archive-manager-source",
+                    "kind": "source_inspection",
+                    "url": "https://github.com/wzxaaaa/dsh-w-plugin-ecosystem/blob/6eb321a73301dac0a49a062edf2939114bd003d1/dsh-w-archive-manager/README.md",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/wzxaaaa/dsh-w-plugin-ecosystem",
+                            "commit": "6eb321a73301dac0a49a062edf2939114bd003d1",
+                            "path": "dsh-w-archive-manager/README.md",
+                            "content_sha256": "275001870861c3bd8fa8ca66f391b281abe5f22bfcb05a4021981e4da168a50e"
+                        },
+                        {
+                            "repository_url": "https://github.com/wzxaaaa/dsh-w-plugin-ecosystem",
+                            "commit": "6eb321a73301dac0a49a062edf2939114bd003d1",
+                            "path": "dsh-w-archive-manager/archive-core.js",
+                            "content_sha256": "d8a543731e274589d360c2a09bd3ffb6c5dd2101f9ec537043253754a3220387"
+                        },
+                        {
+                            "repository_url": "https://github.com/wzxaaaa/dsh-w-plugin-ecosystem",
+                            "commit": "6eb321a73301dac0a49a062edf2939114bd003d1",
+                            "path": "dsh-w-archive-manager/cordis.patch.yml",
+                            "content_sha256": "417915e05d94751e62501c870e4a95bf007ef5d7c5c337640c66cd1436743663"
+                        },
+                        {
+                            "repository_url": "https://github.com/wzxaaaa/dsh-w-plugin-ecosystem",
+                            "commit": "6eb321a73301dac0a49a062edf2939114bd003d1",
+                            "path": "dsh-w-archive-manager/index.js",
+                            "content_sha256": "e9da8b089aa3467744b77d16662b2fc1ec7bad391b9c03850b5f6a62cf3291a5"
+                        },
+                        {
+                            "repository_url": "https://github.com/wzxaaaa/dsh-w-plugin-ecosystem",
+                            "commit": "6eb321a73301dac0a49a062edf2939114bd003d1",
+                            "path": "dsh-w-archive-manager/package.json",
+                            "content_sha256": "952abf12d0e909229e97e4e7b22a83c687a328c1b9fb92527950059230b2ff69"
+                        }
+                    ],
+                    "revision": "6eb321a73301dac0a49a062edf2939114bd003d1",
+                    "captured_at": "2026-12-07T06:55:21.208Z",
+                    "summary": "核查 dsh-w-archive-manager/README.md、dsh-w-archive-manager/archive-core.js、dsh-w-archive-manager/cordis.patch.yml、dsh-w-archive-manager/index.js、dsh-w-archive-manager/package.json；以宿主集合和 sidecar 一致性管理恢复、到期和持久化收尾。",
+                    "artifact": "data/runs/2026-12-07-02/wzxaaaa--dsh-w-plugin-ecosystem--dsh-w-archive-manager/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "固定归档管理子包 v0.2.0；只核查本地源码，未连接或删除实际会话。",
+                        "只执行本工程的统计和结构验证；没有执行目标插件、测试、安装或真实宿主验收。",
+                        "GitHub/npm 活跃度只作采集背景，未核实独立用户采用或同条件收益对照。"
+                    ]
+                }
+            ],
+            "findings": [
+                {
+                    "id": "scenario",
+                    "topic": "positioning",
+                    "basis": "interpretation",
+                    "text": "希望检查历史会话仍可恢复的团队。",
+                    "evidence_ids": [
+                        "2026-12-07-02-github-1334710111-dsh-w-archive-manager-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1334710111:dsh-w-archive-manager",
+                            "area": "code",
+                            "fingerprint": "6eb321a73301dac0a49a062edf2939114bd003d1"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-07T06:55:21.208Z",
+                    "status": "current"
+                },
+                {
+                    "id": "mechanism",
+                    "topic": "mechanism",
+                    "basis": "supported",
+                    "text": "以宿主集合和 sidecar 一致性管理恢复、到期和持久化收尾。",
+                    "evidence_ids": [
+                        "2026-12-07-02-github-1334710111-dsh-w-archive-manager-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1334710111:dsh-w-archive-manager",
+                            "area": "code",
+                            "fingerprint": "6eb321a73301dac0a49a062edf2939114bd003d1"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-07T06:55:21.208Z",
+                    "status": "current"
+                },
+                {
+                    "id": "scope",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "固定归档管理子包 v0.2.0；只核查本地源码，未连接或删除实际会话。",
+                    "evidence_ids": [
+                        "2026-12-07-02-github-1334710111-dsh-w-archive-manager-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1334710111:dsh-w-archive-manager",
+                            "area": "code",
+                            "fingerprint": "6eb321a73301dac0a49a062edf2939114bd003d1"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-07T06:55:21.208Z",
+                    "status": "current"
+                },
+                {
+                    "id": "distribution",
+                    "topic": "engineering",
+                    "basis": "supported",
+                    "text": "通过独立 npm 子包向 DSH profile 提供宿主和浏览器接口。",
+                    "evidence_ids": [
+                        "2026-12-07-02-github-1334710111-dsh-w-archive-manager-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1334710111:dsh-w-archive-manager",
+                            "area": "code",
+                            "fingerprint": "6eb321a73301dac0a49a062edf2939114bd003d1"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-07T06:55:21.208Z",
+                    "status": "current"
+                },
+                {
+                    "id": "dependencies",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |\n|---|---|---|---|\n| DSH 宿主与持久化 | 必要 | 归档和日志状态读取 | 维持原归档 |\n| 经核对备份 | 验证永久清理需用 | 能恢复样例 | 不执行清理 |",
+                    "evidence_ids": [
+                        "2026-12-07-02-github-1334710111-dsh-w-archive-manager-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1334710111:dsh-w-archive-manager",
+                            "area": "code",
+                            "fingerprint": "6eb321a73301dac0a49a062edf2939114bd003d1"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-07T06:55:21.208Z",
+                    "status": "current"
+                },
+                {
+                    "id": "cost",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |\n|---|---|---|---|\n| 开始 | 测试宿主和存储 | 备份与恢复验证 | 用时未知 |\n| 维护 | 持久化与归档容量 | 复核到期策略 | 跨版本未知 |",
+                    "evidence_ids": [
+                        "2026-12-07-02-github-1334710111-dsh-w-archive-manager-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1334710111:dsh-w-archive-manager",
+                            "area": "code",
+                            "fingerprint": "6eb321a73301dac0a49a062edf2939114bd003d1"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-07T06:55:21.208Z",
+                    "status": "current"
+                },
+                {
+                    "id": "adoption",
+                    "topic": "adoption",
+                    "basis": "interpretation",
+                    "text": "[Q04](#research-q04) 使用可丢测试档案验收恢复和到期。",
+                    "evidence_ids": [
+                        "2026-12-07-02-github-1334710111-dsh-w-archive-manager-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1334710111:dsh-w-archive-manager",
+                            "area": "code",
+                            "fingerprint": "6eb321a73301dac0a49a062edf2939114bd003d1"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-07T06:55:21.208Z",
+                    "status": "current"
+                },
+                {
+                    "id": "value",
+                    "topic": "business_value",
+                    "basis": "interpretation",
+                    "text": "| 效果项 | 当前证据支持 | 尚不能确定 |\n|---|---|---|\n| 归档恢复 | 独立方法和状态 | 真实界面 |\n| 清理收尾 | 墓碑与存在性核对 | 中断条件下状态 |",
+                    "evidence_ids": [
+                        "2026-12-07-02-github-1334710111-dsh-w-archive-manager-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1334710111:dsh-w-archive-manager",
+                            "area": "code",
+                            "fingerprint": "6eb321a73301dac0a49a062edf2939114bd003d1"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-07T06:55:21.208Z",
+                    "status": "current"
+                },
+                {
+                    "id": "engineering",
+                    "topic": "engineering",
+                    "basis": "interpretation",
+                    "text": "[Q02](#research-q02) 忙状态、日志存在检查与墓碑收尾组成恢复边界。",
+                    "evidence_ids": [
+                        "2026-12-07-02-github-1334710111-dsh-w-archive-manager-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1334710111:dsh-w-archive-manager",
+                            "area": "code",
+                            "fingerprint": "6eb321a73301dac0a49a062edf2939114bd003d1"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-07T06:55:21.208Z",
+                    "status": "current"
+                },
+                {
+                    "id": "contribution",
+                    "topic": "mechanism",
+                    "basis": "supported",
+                    "text": "[Q01](#research-q01) 明确展示恢复与定期收尾状态，并复用原宿主会话标识。",
+                    "evidence_ids": [
+                        "2026-12-07-02-github-1334710111-dsh-w-archive-manager-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1334710111:dsh-w-archive-manager",
+                            "area": "code",
+                            "fingerprint": "6eb321a73301dac0a49a062edf2939114bd003d1"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-07T06:55:21.208Z",
+                    "status": "current"
+                },
+                {
+                    "id": "critical_question",
+                    "topic": "limitations",
+                    "basis": "design_limit",
+                    "text": "[Q02](#research-q02) 待删除与日志已清后收尾不同，缺旧证据的会话无法自动重建。",
+                    "evidence_ids": [
+                        "2026-12-07-02-github-1334710111-dsh-w-archive-manager-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1334710111:dsh-w-archive-manager",
+                            "area": "code",
+                            "fingerprint": "6eb321a73301dac0a49a062edf2939114bd003d1"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-07T06:55:21.208Z",
+                    "status": "current"
+                },
+                {
+                    "id": "innovation_hypothesis",
+                    "topic": "technical_innovation",
+                    "basis": "unverified",
+                    "text": "[Q04](#research-q04) 把对账时间与标记来源显示给管理员，验证可否减少误清误判。",
+                    "evidence_ids": [
+                        "2026-12-07-02-github-1334710111-dsh-w-archive-manager-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1334710111:dsh-w-archive-manager",
+                            "area": "code",
+                            "fingerprint": "6eb321a73301dac0a49a062edf2939114bd003d1"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-07T06:55:21.208Z",
+                    "status": "current"
+                }
+            ],
+            "last_checked_at": "2026-12-07T06:55:21.208Z",
+            "innovation_scores": {
+                "rubric": "innovation-v1",
+                "revision": "6eb321a73301dac0a49a062edf2939114bd003d1",
+                "reviewed_at": "2026-12-07T06:55:21.208Z",
+                "status": "current",
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1334710111:dsh-w-archive-manager",
+                        "area": "code",
+                        "fingerprint": "6eb321a73301dac0a49a062edf2939114bd003d1"
+                    }
+                ],
+                "technical": {
+                    "criteria": {
+                        "novelty": 18,
+                        "mechanism": 15,
+                        "transferability": 10,
+                        "simplification": 8
+                    },
+                    "basis": "interpretation",
+                    "rationale": "归档展示常见，忙检测、迁移和墓碑收尾贡献可复用。",
+                    "score": 51,
+                    "evidence_ids": [
+                        "2026-12-07-02-github-1334710111-dsh-w-archive-manager-source"
+                    ]
+                },
+                "business": {
+                    "criteria": {
+                        "workflow": 18,
+                        "delivery": 15,
+                        "reach": 5,
+                        "economics": 4
+                    },
+                    "basis": "interpretation",
+                    "rationale": "归档价值与流程直接相关，影响、成本和真实部署均未测。",
+                    "score": 42,
+                    "evidence_ids": [
+                        "2026-12-07-02-github-1334710111-dsh-w-archive-manager-source"
+                    ]
+                }
+            },
+            "recommendation": {
+                "rubric": "adoption-v1",
+                "decision": "trial",
+                "reason": "有大量历史会话的维护者可以用可丢弃副本比较。插件把归档恢复和删除处理映射到真实会话及状态，便于核对。若后端兼容、保留时限或备份结果不清楚，就继续用原归档。",
+                "criteria": {
+                    "scenario": {
+                        "score": 23,
+                        "rationale": "[Q01](#research-q01) 相比15分具有恢复成功判据，真实规模不足30分。"
+                    },
+                    "advantage": {
+                        "score": 19,
+                        "rationale": "[Q02](#research-q02) index.js:296–332 有持久化与收尾，超过13分界面改动，未实测不足25分。"
+                    },
+                    "evidence": {
+                        "score": 13,
+                        "rationale": "[Q02](#research-q02) 和 [Q03](#research-q03) 支持关键代码，缺高一级的运行。"
+                    },
+                    "cost": {
+                        "score": 5,
+                        "rationale": "[Q03](#research-q03) 自动到期不可逆，实际环境成本较高；允许在独立档案试验因此非零档。"
+                    }
+                },
+                "score": 60,
+                "revision": "6eb321a73301dac0a49a062edf2939114bd003d1",
+                "reviewed_at": "2026-12-07T06:55:21.208Z",
+                "status": "current",
+                "evaluator": "ai",
+                "evidence_ids": [
+                    "2026-12-07-02-github-1334710111-dsh-w-archive-manager-source"
+                ],
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1334710111:dsh-w-archive-manager",
+                        "area": "code",
+                        "fingerprint": "6eb321a73301dac0a49a062edf2939114bd003d1"
+                    }
+                ]
+            }
+        },
+        "publication.records": {
+            "id": "github:1334710111:dsh-w-archive-manager",
+            "repository": "wzxaaaa/dsh-w-plugin-ecosystem",
+            "path": "dsh-w-archive-manager",
+            "revision": "6eb321a73301dac0a49a062edf2939114bd003d1",
+            "fingerprints": {
+                "directory": "b3930054fb656751673001818bee6c8a77f8c34d9ab37dbdea64951e522eb9eb",
+                "code": "6eb321a73301dac0a49a062edf2939114bd003d1",
+                "maintenance": "dcaaf07880c3743102abd505d91bfdb4eefcc07c96850950757f4b20a3b3e7c7"
+            },
+            "source_urls": [
+                "https://github.com/0xsline/awesome-deepseek-harness"
+            ],
+            "status": "complete",
+            "checked_at": "2026-12-07T06:30:03Z",
+            "analysis_sha256": "7522ca5875b4072d82a21a1d89431424ec245d6fb4696586591bd837bd35c296"
+        },
+        "publication.metadata": "data/catalog/wzxaaaa--dsh-w-plugin-ecosystem--dsh-w-archive-manager/meta.json",
+        "publication.summaries": {
+            "text": "管理 DSH 已归档会话，支持恢复、待删除处理及按 30 天保留策略清理。",
+            "revision": "6eb321a73301dac0a49a062edf2939114bd003d1",
+            "source_url": "https://github.com/wzxaaaa/dsh-w-plugin-ecosystem/blob/6eb321a73301dac0a49a062edf2939114bd003d1/dsh-w-archive-manager/README.md"
+        },
+        "publication.capabilities": {
+            "revision": "6eb321a73301dac0a49a062edf2939114bd003d1",
+            "items": {
+                "界面": "归档设置页",
+                "后台": "恢复、到期与重试收尾"
+            },
+            "table": "| 能力 | 主要用途 | 使用条件与边界 |\n|---|---|---|\n| 恢复 | 重现历史会话入口 | 待删会话会拒绝 |\n| 保留 | 按时清理合成档案 | 重视备份 |"
+        },
+        "publication.advice": {
+            "revision": "6eb321a73301dac0a49a062edf2939114bd003d1",
+            "text": "[Q04](#research-q04) 使用可丢测试档案验收恢复和到期。"
+        },
+        "registry": "data/plugins/wzxaaaa--dsh-w-plugin-ecosystem--dsh-w-archive-manager",
+        "reports": "# DSH W Archive Manager\n\n> 管理 DSH 已归档会话，支持恢复、待删除处理及按 30 天保留策略清理。\n\n## 研究范围\n\n- **仓库**：[wzxaaaa/dsh-w-plugin-ecosystem](https://github.com/wzxaaaa/dsh-w-plugin-ecosystem)\n- **版本号**：0.2.0（[固定提交 6eb321a73301dac0a49a062edf2939114bd003d1](https://github.com/wzxaaaa/dsh-w-plugin-ecosystem/tree/6eb321a73301dac0a49a062edf2939114bd003d1)）\n- **版本日期**：2026-10-30（固定提交日期，北京时间；不是包发布日期）\n\n## 结论状态\n\n源支持队列及墓碑区分，未执行任何删除。\n\n## 洞察短评\n\n- **用途**：希望检查历史会话仍可恢复的团队。\n- **亮点**：[Q01](#research-q01) 明确展示恢复与定期收尾状态，并复用原宿主会话标识。\n- **思考**：[Q02](#research-q02) 待删除与日志已清后收尾不同，缺旧证据的会话无法自动重建。\n- **建议**：[Q04](#research-q04) 把对账时间与标记来源显示给管理员，验证可否减少误清误判。\n\n采用建议：[Q04](#research-q04) 使用可丢测试档案验收恢复和到期。\n\n## 核心贡献\n\n[Q01](#research-q01) 明确展示恢复与定期收尾状态，并复用原宿主会话标识。\n\n## 关键质疑\n\n[Q02](#research-q02) 待删除与日志已清后收尾不同，缺旧证据的会话无法自动重建。\n\n<a id=\"innovation\"></a>\n\n## 重点创新推演与最小验证\n\n[Q04](#research-q04) 把对账时间与标记来源显示给管理员，验证可否减少误清误判。\n\n核对目标存储支持、备份及恢复日志。\n\n## 场景与替代办法\n\n希望检查历史会话仍可恢复的团队。\n\n保留官方归档及本地备份，人工管理会话生命周期。\n\n## 依赖与流程\n\n| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |\n|---|---|---|---|\n| DSH 宿主与持久化 | 必要 | 归档和日志状态读取 | 维持原归档 |\n| 经核对备份 | 验证永久清理需用 | 能恢复样例 | 不执行清理 |\n\n| 步骤 | 执行者与动作 | 成功判据或失败处理 |\n|---|---|---|\n| 恢复 | 核对已有归档项 | 原会话可访问 |\n| 对账 | 使用合成档案查看日志和标记 | 失败保留备份 |\n\n## 成本与效果\n\n| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |\n|---|---|---|---|\n| 开始 | 测试宿主和存储 | 备份与恢复验证 | 用时未知 |\n| 维护 | 持久化与归档容量 | 复核到期策略 | 跨版本未知 |\n\n| 效果项 | 当前证据支持 | 尚不能确定 |\n|---|---|---|\n| 归档恢复 | 独立方法和状态 | 真实界面 |\n| 清理收尾 | 墓碑与存在性核对 | 中断条件下状态 |\n\n## 研究问题与完整回答\n\n**插件研究总目标**：需要恢复已归档会话时，怎样查明它还能恢复、等待永久删除，还是只剩待清理的元数据？\n\n<a id=\"research-q01\"></a>\n\n### Q01 · 归档面板如何提供恢复入口？\n\n**研究主题**：场景与需求、功能与机制、贡献与相对优势\n\n#### 完整回答\n\n插件读取宿主归档 ID，补齐缺时间的 sidecar 条目并生成列表；恢复移除归档标记及该管理条目，已有待删除标志则拒绝恢复。相比手工查找标记，使用者能按实际会话 ID 辨认对象与状态。列表调用会整理状态，因此即使只打开列表也应理解到期逻辑。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[dsh-w-archive-manager/archive-core.js:48-63](https://github.com/wzxaaaa/dsh-w-plugin-ecosystem/blob/6eb321a73301dac0a49a062edf2939114bd003d1/dsh-w-archive-manager/archive-core.js#L48-L63)\n\n到期资格与归档集合同步。\n\n<details>\n<summary>查看原文（16行）</summary>\n\n```text\nexport function isDue(entry, now = Date.now(), retentionMs = RETENTION_MS) {\n  return entry.deleteRequestedAt !== undefined || now - entry.archivedAt >= retentionMs\n}\n\nexport function reconcileEntries(state, archivedIds, now = Date.now()) {\n  const archived = new Set(archivedIds)\n  const entries = {}\n  for (const id of archived) {\n    if (state.tombstones[id] !== undefined) continue\n    entries[id] = state.entries[id] ?? { archivedAt: now }\n  }\n  for (const [id, entry] of Object.entries(state.entries)) {\n    if (entry.deleteRequestedAt === undefined || state.tombstones[id] !== undefined) continue\n    entries[id] = entry\n  }\n  return { ...state, entries }\n```\n\n</details>\n\n**依据 2 · 源码核查**：[dsh-w-archive-manager/index.js:353-373](https://github.com/wzxaaaa/dsh-w-plugin-ecosystem/blob/6eb321a73301dac0a49a062edf2939114bd003d1/dsh-w-archive-manager/index.js#L353-L373)\n\n列出会话及串行恢复。\n\n<details>\n<summary>查看原文（21行）</summary>\n\n```text\n    listArchived() {\n      return this.serialize(async () => {\n        const state = await this.reconcile(await this._statePromise, Date.now())\n        await this.saveState(state)\n        return { retentionDays: RETENTION_DAYS, items: publicItems(state) }\n      })\n    }\n\n    restore(sessionId) {\n      if (typeof sessionId !== 'string' || sessionId.length === 0) return Promise.reject(new Error('sessionId is required'))\n      return this.serialize(async () => {\n        let state = await this.reconcile(await this._statePromise, Date.now())\n        const entry = state.entries[sessionId]\n        if (entry === undefined) throw new Error(`archived session \"${sessionId}\" was not found`)\n        if (entry.deleteRequestedAt !== undefined) throw new Error('this session is already pending permanent deletion')\n        await this.removeArchivedIds([sessionId])\n        const entries = { ...state.entries }\n        delete entries[sessionId]\n        state = { ...state, entries }\n        await this.saveState(state)\n        return { restored: true, sessionId }\n```\n\n</details>\n\n#### 缺口\n\n- 未确认实际界面与工作区排序。\n  **影响**：无法从宿主结果判断 UI 定位。\n  **进一步探讨**：在隔离会话先归档再恢复。\n\n<a id=\"research-q02\"></a>\n\n### Q02 · 待删、中断和升级如何落盘？\n\n**研究主题**：工程质量与复用、缺陷与关键质疑\n\n#### 完整回答\n\n忙会话仍留待处理。执行先查存储，确认日志不再存在后清理派生状态并记录墓碑；重启时读取墓碑、核对真实存储和归档 ID 再收尾。旧状态可依据本地条目补回丢失标记；两侧记录同时丢失时不能据标题补猜。处理超时应看数据位置和标记，而非反复提交删除。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[dsh-w-archive-manager/index.js:296-332](https://github.com/wzxaaaa/dsh-w-plugin-ecosystem/blob/6eb321a73301dac0a49a062edf2939114bd003d1/dsh-w-archive-manager/index.js#L296-L332)\n\n实际删除与收尾重试逻辑。\n\n<details>\n<summary>查看原文（37行）</summary>\n\n```text\n    async purge(state, sessionId, headers, now) {\n      if (this.persistenceBusy(sessionId)) return { state, status: 'scheduled' }\n      const header = await this.storedHeader(sessionId, headers)\n      if (header !== undefined) await this.deletePersistence(header)\n      if (await this.persistenceContains(sessionId)) {\n        throw new Error(`session \"${sessionId}\" still exists after the deletion attempt`)\n      }\n      await this.cleanDerivedState(sessionId)\n      return { state: markPurged(state, sessionId, now), status: 'deleted' }\n    }\n\n    async recoverTombstones(state, headers) {\n      const finalized = []\n      for (const sessionId of Object.keys(state.tombstones)) {\n        if (this.persistenceBusy(sessionId)) continue\n        const header = await this.storedHeader(sessionId, headers)\n        if (header !== undefined) await this.deletePersistence(header)\n        if (await this.persistenceContains(sessionId)) continue\n        await this.cleanDerivedState(sessionId)\n        finalized.push(sessionId)\n      }\n      if (finalized.length > 0) {\n        await this.removeArchivedIds(finalized)\n        state = clearTombstones(state, finalized)\n      }\n      return state\n    }\n\n    async reconcile(state, now) {\n      const headers = await this.listHeaders()\n      let archivedIds = [...this.ctx.workspaceRegistry.archivedSessionIds]\n      const legacyIds = legacyRecoveryIds(state, archivedIds)\n      if (legacyIds.length > 0) archivedIds = await this.addArchivedIds(legacyIds)\n      state = completeLegacyRecovery(state)\n      state = await this.recoverTombstones(state, headers)\n      archivedIds = [...this.ctx.workspaceRegistry.archivedSessionIds]\n      state = reconcileEntries(state, archivedIds, now)\n```\n\n</details>\n\n**依据 2 · 源码核查**：[dsh-w-archive-manager/archive-core.js:66-73](https://github.com/wzxaaaa/dsh-w-plugin-ecosystem/blob/6eb321a73301dac0a49a062edf2939114bd003d1/dsh-w-archive-manager/archive-core.js#L66-L73)\n\n按旧条目恢复缺失的归档 ID。\n\n```text\nexport function legacyRecoveryIds(state, archivedIds) {\n  if (state.legacyRecoveryCompleted) return []\n  const archived = new Set(archivedIds)\n  return Object.keys(state.entries).filter(id => !archived.has(id))\n}\n\nexport function completeLegacyRecovery(state) {\n  return state.legacyRecoveryCompleted ? state : { ...state, legacyRecoveryCompleted: true }\n```\n\n**依据 3 · 作者声明**：[dsh-w-archive-manager/README.md:21-27](https://github.com/wzxaaaa/dsh-w-plugin-ecosystem/blob/6eb321a73301dac0a49a062edf2939114bd003d1/dsh-w-archive-manager/README.md#L21-L27)\n\n维护者说明旧状态信息限制。\n\n```text\n## 数据与兼容性\n\n官方归档集合目前只保存 Session ID，不保存归档时间，也没有公开的恢复或会话删除 API。本插件在当前 profile 目录保存 `.dsh-w-archive-manager.json`，只记录归档时间、待删除请求和安全收尾标记；会话正文仍由 Harness 官方持久化层管理。v2 状态会把删除过程分为“已请求”和“已清理日志、待收尾”两个可重试阶段，进程中断后由下一次启动或定时维护继续执行。\n\n恢复沿用官方归档集合，不改变 Workspace 中原有的 Session 排序。删除前会同时检查旧版 coordinator 与新版 tracker，避免中断 Agent 或与持久化写入链竞争。插件不会因为一次列表缺失就擅自移除官方归档 ID；遇到未知持久化结构或不安全路径会保留队列并报错，等待兼容升级。\n\n如果旧版已经同时清空了官方 `archivedSessionIds` 和插件 sidecar 中的 `entries/tombstones`，本地就不再有足够证据区分“曾经归档失败的对话”和普通对话。v0.2.0 会自动修复仍有任一侧证据的记录，但不会凭标题、日期或文件位置猜测后删除普通对话。\n```\n\n#### 缺口\n\n- 未模拟强退与持久化故障。\n  **影响**：无法承诺中断时已经保存墓碑。\n  **进一步探讨**：备份合成档案并验证中断后对账。\n\n<a id=\"research-q03\"></a>\n\n### Q03 · 存储与保留策略对采用有什么成本？\n\n**研究主题**：依赖、兼容与流程、效果与总成本\n\n#### 完整回答\n\n源码的保留常量是30天，到期进入同一永久删除链。作者说明兼容 JSONL 和部分 SQLite，并严格依赖宿主内部接口；未知结构拒绝删除是目标，实际实现必须按宿主版本验收。首试应只用可丢测试会话，重要档案先建立独立备份。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[dsh-w-archive-manager/archive-core.js:1-3](https://github.com/wzxaaaa/dsh-w-plugin-ecosystem/blob/6eb321a73301dac0a49a062edf2939114bd003d1/dsh-w-archive-manager/archive-core.js#L1-L3)\n\n30天保留常量。\n\n```text\nexport const RETENTION_DAYS = 30\nexport const RETENTION_MS = RETENTION_DAYS * 24 * 60 * 60 * 1000\nexport const STATE_VERSION = 2\n```\n\n**依据 2 · 源码核查**：[dsh-w-archive-manager/index.js:324-341](https://github.com/wzxaaaa/dsh-w-plugin-ecosystem/blob/6eb321a73301dac0a49a062edf2939114bd003d1/dsh-w-archive-manager/index.js#L324-L341)\n\n整理状态时找出到期条目。\n\n<details>\n<summary>查看原文（18行）</summary>\n\n```text\n    async reconcile(state, now) {\n      const headers = await this.listHeaders()\n      let archivedIds = [...this.ctx.workspaceRegistry.archivedSessionIds]\n      const legacyIds = legacyRecoveryIds(state, archivedIds)\n      if (legacyIds.length > 0) archivedIds = await this.addArchivedIds(legacyIds)\n      state = completeLegacyRecovery(state)\n      state = await this.recoverTombstones(state, headers)\n      archivedIds = [...this.ctx.workspaceRegistry.archivedSessionIds]\n      state = reconcileEntries(state, archivedIds, now)\n      const dueIds = Object.entries(state.entries)\n        .filter(([, entry]) => isDue(entry, now))\n        .map(([sessionId]) => sessionId)\n      for (const sessionId of dueIds) state = markDeleteRequested(state, sessionId, now)\n      if (dueIds.length > 0) await this.saveState(state)\n      for (const [sessionId, entry] of Object.entries(state.entries)) {\n        if (!isDue(entry, now)) continue\n        const result = await this.purge(state, sessionId, headers, now)\n        state = result.state\n```\n\n</details>\n\n**依据 3 · 作者声明**：[dsh-w-archive-manager/README.md:15-25](https://github.com/wzxaaaa/dsh-w-plugin-ecosystem/blob/6eb321a73301dac0a49a062edf2939114bd003d1/dsh-w-archive-manager/README.md#L15-L25)\n\n作者说明持久化后端依赖。\n\n<details>\n<summary>查看原文（11行）</summary>\n\n```text\n- 同时兼容旧版 `SessionHeader[]` 和新版 `SessionPersistenceSnapshot[]` 会话列表；\n- 插件升级时自动迁移 v1 状态，重新挂回被旧版兼容故障误清的归档标记，并续跑待删除记录；\n- 新版 JSONL 删除会清理完整的会话目录（包含多代日志和锁文件），不是只删当前代文件；\n- 支持当前默认 JSONL 持久化后端，并对旧版 SQLite 后端保留受保护适配；\n- 源码内部接口发生不兼容变化时拒绝删除并保留数据。\n\n## 数据与兼容性\n\n官方归档集合目前只保存 Session ID，不保存归档时间，也没有公开的恢复或会话删除 API。本插件在当前 profile 目录保存 `.dsh-w-archive-manager.json`，只记录归档时间、待删除请求和安全收尾标记；会话正文仍由 Harness 官方持久化层管理。v2 状态会把删除过程分为“已请求”和“已清理日志、待收尾”两个可重试阶段，进程中断后由下一次启动或定时维护继续执行。\n\n恢复沿用官方归档集合，不改变 Workspace 中原有的 Session 排序。删除前会同时检查旧版 coordinator 与新版 tracker，避免中断 Agent 或与持久化写入链竞争。插件不会因为一次列表缺失就擅自移除官方归档 ID；遇到未知持久化结构或不安全路径会保留队列并报错，等待兼容升级。\n```\n\n</details>\n\n#### 缺口\n\n- 没有跨版本真实对照。\n  **影响**：不能确认每种后端在升级后都安全。\n  **进一步探讨**：只在支持后端核对时限和重启。\n\n<a id=\"research-q04\"></a>\n\n### Q04 · 怎样判断值不值得纳入会话管理？\n\n**研究主题**：采用判断、新假设与验证\n\n#### 完整回答\n\n有归档治理需求的团队可先用三条测试会话分别观察恢复、仍忙的排队、到期后核对。若状态与持久化或备份不一致，保持现有归档并停用自动路径。可验证在列表显示最后一次成功对账和标记来源是否减少误认。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[dsh-w-archive-manager/index.js:307-320](https://github.com/wzxaaaa/dsh-w-plugin-ecosystem/blob/6eb321a73301dac0a49a062edf2939114bd003d1/dsh-w-archive-manager/index.js#L307-L320)\n\n墓碑对账区分待确认状态。\n\n<details>\n<summary>查看原文（14行）</summary>\n\n```text\n    async recoverTombstones(state, headers) {\n      const finalized = []\n      for (const sessionId of Object.keys(state.tombstones)) {\n        if (this.persistenceBusy(sessionId)) continue\n        const header = await this.storedHeader(sessionId, headers)\n        if (header !== undefined) await this.deletePersistence(header)\n        if (await this.persistenceContains(sessionId)) continue\n        await this.cleanDerivedState(sessionId)\n        finalized.push(sessionId)\n      }\n      if (finalized.length > 0) {\n        await this.removeArchivedIds(finalized)\n        state = clearTombstones(state, finalized)\n      }\n```\n\n</details>\n\n**依据 2 · 源码核查**：[dsh-w-archive-manager/index.js:353-373](https://github.com/wzxaaaa/dsh-w-plugin-ecosystem/blob/6eb321a73301dac0a49a062edf2939114bd003d1/dsh-w-archive-manager/index.js#L353-L373)\n\n列表与恢复结果可逐项核验。\n\n<details>\n<summary>查看原文（21行）</summary>\n\n```text\n    listArchived() {\n      return this.serialize(async () => {\n        const state = await this.reconcile(await this._statePromise, Date.now())\n        await this.saveState(state)\n        return { retentionDays: RETENTION_DAYS, items: publicItems(state) }\n      })\n    }\n\n    restore(sessionId) {\n      if (typeof sessionId !== 'string' || sessionId.length === 0) return Promise.reject(new Error('sessionId is required'))\n      return this.serialize(async () => {\n        let state = await this.reconcile(await this._statePromise, Date.now())\n        const entry = state.entries[sessionId]\n        if (entry === undefined) throw new Error(`archived session \"${sessionId}\" was not found`)\n        if (entry.deleteRequestedAt !== undefined) throw new Error('this session is already pending permanent deletion')\n        await this.removeArchivedIds([sessionId])\n        const entries = { ...state.entries }\n        delete entries[sessionId]\n        state = { ...state, entries }\n        await this.saveState(state)\n        return { restored: true, sessionId }\n```\n\n</details>\n\n#### 缺口\n\n- 未测长期持久化和真实事故。\n  **影响**：采用建议只适用隔离验证。\n  **进一步探讨**：记录剩余日志、列表和备份恢复情况。\n\n## 工程统计\n\n统计范围：git tracked files at exact commit; component scope only；组件：dsh-w-archive-manager；内容摘要：55dcabeed8f4d3f575856f86201ae4a5bca0df711c6b4663aebf03a8dfdfacf7。sloc 0.3.2，TypeScript 5.9.3。\n\n仅统计 Markdown 和指定的 JavaScript／TypeScript 扩展名；Python 等其他语言不纳入，表格不代表全语言代码规模。\n\n| 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |\n|---|---|---:|---:|---:|---:|---:|\n| .js | source | 4 | 975 | 907 | 0 | — |\n| .md | source | 1 | 45 | — | — | 744 |\n| .mjs | test | 3 | 134 | 119 | 0 | — |\n\n排除 0 项，解析错误 0 项；默认排除规则是启发式，源文件与打包产物可能重复，不能从行数推算原创量或工时。Markdown 字数与代码行分别计量，未知不填0。\n\n## 能力清单\n\n| 能力 | 主要用途 | 使用条件与边界 |\n|---|---|---|\n| 恢复 | 重现历史会话入口 | 待删会话会拒绝 |\n| 保留 | 按时清理合成档案 | 重视备份 |\n\n## 工程亮点\n\n[Q02](#research-q02) 忙状态、日志存在检查与墓碑收尾组成恢复边界。\n\n## 验证与边界\n\n- 已检查：作者 README、包清单、源码路径 dsh-w-archive-manager/README.md、dsh-w-archive-manager/archive-core.js、dsh-w-archive-manager/cordis.patch.yml、dsh-w-archive-manager/index.js、dsh-w-archive-manager/package.json 及固定范围 inventory；组件：dsh-w-archive-manager。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。\n- 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。\n- 边界：固定归档管理子包 v0.2.0；只核查本地源码，未连接或删除实际会话。\n- 下一步：核对目标存储支持、备份及恢复日志。\n"
+    },
+    "artifacts": {
+        "data/runs/2026-12-07-02/wzxaaaa--dsh-w-plugin-ecosystem--dsh-w-archive-manager/REVIEWED-SOURCE.json": {
+            "content": "{\n  \"repository\": \"wzxaaaa/dsh-w-plugin-ecosystem\",\n  \"revision\": \"6eb321a73301dac0a49a062edf2939114bd003d1\",\n  \"component\": \"dsh-w-archive-manager\",\n  \"inspected_paths\": [\n    \"dsh-w-archive-manager/README.md\",\n    \"dsh-w-archive-manager/package.json\",\n    \"README.md\",\n    \"dsh-w-archive-manager/archive-core.js\",\n    \"dsh-w-archive-manager/cordis.patch.yml\",\n    \"dsh-w-archive-manager/index.js\"\n  ],\n  \"research_questions\": {\n    \"goal\": \"需要恢复已归档会话时，怎样查明它还能恢复、等待永久删除，还是只剩待清理的元数据？\",\n    \"questions\": [\n      {\n        \"id\": \"Q01\",\n        \"topics\": [\n          \"scenario\",\n          \"mechanism\",\n          \"contribution\"\n        ],\n        \"question\": \"归档面板如何提供恢复入口？\",\n        \"answer\": \"插件读取宿主归档 ID，补齐缺时间的 sidecar 条目并生成列表；恢复移除归档标记及该管理条目，已有待删除标志则拒绝恢复。相比手工查找标记，使用者能按实际会话 ID 辨认对象与状态。列表调用会整理状态，因此即使只打开列表也应理解到期逻辑。\",\n        \"evidence\": [\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"dsh-w-archive-manager/archive-core.js\",\n            \"line_start\": 48,\n            \"line_end\": 63,\n            \"observation\": \"到期资格与归档集合同步。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"dsh-w-archive-manager/index.js\",\n            \"line_start\": 353,\n            \"line_end\": 373,\n            \"observation\": \"列出会话及串行恢复。\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"未确认实际界面与工作区排序。\",\n            \"impact\": \"无法从宿主结果判断 UI 定位。\",\n            \"next_step\": \"在隔离会话先归档再恢复。\"\n          }\n        ],\n        \"status\": \"partial\"\n      },\n      {\n        \"id\": \"Q02\",\n        \"topics\": [\n          \"engineering\",\n          \"limitations\"\n        ],\n        \"question\": \"待删、中断和升级如何落盘？\",\n        \"answer\": \"忙会话仍留待处理。执行先查存储，确认日志不再存在后清理派生状态并记录墓碑；重启时读取墓碑、核对真实存储和归档 ID 再收尾。旧状态可依据本地条目补回丢失标记；两侧记录同时丢失时不能据标题补猜。处理超时应看数据位置和标记，而非反复提交删除。\",\n        \"evidence\": [\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"dsh-w-archive-manager/index.js\",\n            \"line_start\": 296,\n            \"line_end\": 332,\n            \"observation\": \"实际删除与收尾重试逻辑。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"dsh-w-archive-manager/archive-core.js\",\n            \"line_start\": 66,\n            \"line_end\": 73,\n            \"observation\": \"按旧条目恢复缺失的归档 ID。\"\n          },\n          {\n            \"kind\": \"author_claim\",\n            \"source_path\": \"dsh-w-archive-manager/README.md\",\n            \"line_start\": 21,\n            \"line_end\": 27,\n            \"observation\": \"维护者说明旧状态信息限制。\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"未模拟强退与持久化故障。\",\n            \"impact\": \"无法承诺中断时已经保存墓碑。\",\n            \"next_step\": \"备份合成档案并验证中断后对账。\"\n          }\n        ],\n        \"status\": \"partial\"\n      },\n      {\n        \"id\": \"Q03\",\n        \"topics\": [\n          \"dependencies\",\n          \"cost\"\n        ],\n        \"question\": \"存储与保留策略对采用有什么成本？\",\n        \"answer\": \"源码的保留常量是30天，到期进入同一永久删除链。作者说明兼容 JSONL 和部分 SQLite，并严格依赖宿主内部接口；未知结构拒绝删除是目标，实际实现必须按宿主版本验收。首试应只用可丢测试会话，重要档案先建立独立备份。\",\n        \"evidence\": [\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"dsh-w-archive-manager/archive-core.js\",\n            \"line_start\": 1,\n            \"line_end\": 3,\n            \"observation\": \"30天保留常量。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"dsh-w-archive-manager/index.js\",\n            \"line_start\": 324,\n            \"line_end\": 341,\n            \"observation\": \"整理状态时找出到期条目。\"\n          },\n          {\n            \"kind\": \"author_claim\",\n            \"source_path\": \"dsh-w-archive-manager/README.md\",\n            \"line_start\": 15,\n            \"line_end\": 25,\n            \"observation\": \"作者说明持久化后端依赖。\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"没有跨版本真实对照。\",\n            \"impact\": \"不能确认每种后端在升级后都安全。\",\n            \"next_step\": \"只在支持后端核对时限和重启。\"\n          }\n        ],\n        \"status\": \"partial\"\n      },\n      {\n        \"id\": \"Q04\",\n        \"topics\": [\n          \"adoption\",\n          \"hypothesis\"\n        ],\n        \"question\": \"怎样判断值不值得纳入会话管理？\",\n        \"answer\": \"有归档治理需求的团队可先用三条测试会话分别观察恢复、仍忙的排队、到期后核对。若状态与持久化或备份不一致，保持现有归档并停用自动路径。可验证在列表显示最后一次成功对账和标记来源是否减少误认。\",\n        \"evidence\": [\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"dsh-w-archive-manager/index.js\",\n            \"line_start\": 307,\n            \"line_end\": 320,\n            \"observation\": \"墓碑对账区分待确认状态。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"dsh-w-archive-manager/index.js\",\n            \"line_start\": 353,\n            \"line_end\": 373,\n            \"observation\": \"列表与恢复结果可逐项核验。\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"未测长期持久化和真实事故。\",\n            \"impact\": \"采用建议只适用隔离验证。\",\n            \"next_step\": \"记录剩余日志、列表和备份恢复情况。\"\n          }\n        ],\n        \"status\": \"partial\"\n      }\n    ]\n  },\n  \"files\": [\n    {\n      \"path\": \"dsh-w-archive-manager/README.md\",\n      \"content\": \"# dsh-w-archive-manager\\n\\nDeepSeek Harness 已归档对话管理插件。插件不修改 Harness 源码，而是在设置左侧新增“已归档”页面，提供恢复、永久删除、一键清理和真实的 30 天自动清理机制。\\n\\n## 功能\\n\\n- 在“设置”左侧底部新增“已归档”；\\n- 显示归档会话的真实标题、最近更新时间和剩余保留天数；\\n- 单条恢复到原 Workspace/未分组位置；\\n- 单条永久删除；\\n- 一键清理全部已归档会话；\\n- 会话归档满 30 天后自动永久删除；\\n- 正在运行或仍挂载的会话不会被强删，而是进入待删除状态，释放后自动完成；\\n- 永久删除会同步清理会话日志、Workspace 记账和会话投影缓存；\\n- 同时兼容旧版 `SessionHeader[]` 和新版 `SessionPersistenceSnapshot[]` 会话列表；\\n- 插件升级时自动迁移 v1 状态，重新挂回被旧版兼容故障误清的归档标记，并续跑待删除记录；\\n- 新版 JSONL 删除会清理完整的会话目录（包含多代日志和锁文件），不是只删当前代文件；\\n- 支持当前默认 JSONL 持久化后端，并对旧版 SQLite 后端保留受保护适配；\\n- 源码内部接口发生不兼容变化时拒绝删除并保留数据。\\n\\n## 数据与兼容性\\n\\n官方归档集合目前只保存 Session ID，不保存归档时间，也没有公开的恢复或会话删除 API。本插件在当前 profile 目录保存 `.dsh-w-archive-manager.json`，只记录归档时间、待删除请求和安全收尾标记；会话正文仍由 Harness 官方持久化层管理。v2 状态会把删除过程分为“已请求”和“已清理日志、待收尾”两个可重试阶段，进程中断后由下一次启动或定时维护继续执行。\\n\\n恢复沿用官方归档集合，不改变 Workspace 中原有的 Session 排序。删除前会同时检查旧版 coordinator 与新版 tracker，避免中断 Agent 或与持久化写入链竞争。插件不会因为一次列表缺失就擅自移除官方归档 ID；遇到未知持久化结构或不安全路径会保留队列并报错，等待兼容升级。\\n\\n如果旧版已经同时清空了官方 `archivedSessionIds` 和插件 sidecar 中的 `entries/tombstones`，本地就不再有足够证据区分“曾经归档失败的对话”和普通对话。v0.2.0 会自动修复仍有任一侧证据的记录，但不会凭标题、日期或文件位置猜测后删除普通对话。\\n\\n## 安装\\n\\n```powershell\\nnpm test\\nnpm pack --ignore-scripts\\nnode \\\"<桌面版安装目录>\\\\DeepSeek-Harness-Desktop\\\\resources\\\\runtime\\\\node_modules\\\\@deepseek-ai\\\\dsh\\\\lib\\\\bin.js\\\" plugin --profile web add ./dsh-w-archive-manager-0.2.0.tgz\\n```\\n\\n覆盖安装后重启 DeepSeek Harness Desktop。\\n\\n## 卸载\\n\\n```powershell\\ndsh plugin --profile web remove dsh-w-archive-manager\\n```\\n\\n卸载不会恢复已经永久删除的会话，也不会自动删除插件的归档时间元数据文件。\\n\"\n    },\n    {\n      \"path\": \"dsh-w-archive-manager/package.json\",\n      \"content\": \"{\\n  \\\"name\\\": \\\"dsh-w-archive-manager\\\",\\n  \\\"version\\\": \\\"0.2.0\\\",\\n  \\\"description\\\": \\\"Archived conversation management for DeepSeek Harness with restore, permanent deletion, bulk cleanup, and 30-day retention.\\\",\\n  \\\"type\\\": \\\"module\\\",\\n  \\\"main\\\": \\\"index.js\\\",\\n  \\\"exports\\\": {\\n    \\\".\\\": \\\"./index.js\\\",\\n    \\\"./client\\\": \\\"./client.js\\\",\\n    \\\"./package.json\\\": \\\"./package.json\\\"\\n  },\\n  \\\"files\\\": [\\n    \\\"index.js\\\",\\n    \\\"client.js\\\",\\n    \\\"archive-core.js\\\",\\n    \\\"storage-safety.js\\\",\\n    \\\"cordis.patch.yml\\\",\\n    \\\"README.md\\\"\\n  ],\\n  \\\"scripts\\\": {\\n    \\\"test\\\": \\\"node --test test/*.test.mjs\\\"\\n  },\\n  \\\"license\\\": \\\"MIT\\\",\\n  \\\"peerDependencies\\\": {\\n    \\\"@deepseek-ai/dsh-typert-protocol\\\": \\\"*\\\"\\n  },\\n  \\\"dsh\\\": {\\n    \\\"bundle\\\": {\\n      \\\"patch\\\": \\\"./cordis.patch.yml\\\"\\n    },\\n    \\\"client\\\": {\\n      \\\"inject\\\": [\\n        \\\"@deepseek-ai/dsh-api-remotes\\\",\\n        \\\"@deepseek-ai/dsh-client-runtime\\\",\\n        \\\"@deepseek-ai/dsh-client-ui-settings\\\",\\n        \\\"@deepseek-ai/dsh-client-ui-primitives\\\",\\n        \\\"@deepseek-ai/dsh-client-locale\\\"\\n      ],\\n      \\\"platform\\\": \\\"web\\\"\\n    }\\n  }\\n}\\n\"\n    },\n    {\n      \"path\": \"README.md\",\n      \"content\": \"# dsh-w-plugin-ecosystem\\n\\n`wzxaaaa` 的 DeepSeek Harness W 系列插件合集。这里集中维护 W 系列可直接安装的插件源码和当前版本 `.tgz` 包。\\n\\n> 这些插件面向 Windows 桌面版 / Web profile。插件拥有本机代码执行权限，请只安装你信任的版本。\\n\\n## 插件列表\\n\\n| 插件 | 当前版本 | 作用 | 安装包 |\\n| --- | ---: | --- | --- |\\n| [`dsh-w-studio`](./dsh-w-studio) | `0.4.6` | 软件公司工作室：配置原生模型员工与可编辑团队模板、共享工作区、甲方会议室（群聊沟通需求，纪要一键建项目）、任务交接、实时进展、员工暂停等你处理后续接、返工、验收与成果导出；当前验证 Web profile | [下载 `.tgz`](./dsh-w-studio/dsh-w-studio-0.4.6.tgz?raw=1) |\\n| [`dsh-w-custom-plugins`](./dsh-w-custom-plugins) | `0.5.1` | 自定义插件管理、启停和拖拽安装；隐藏 preset 内部实现模块；**建议第一个安装** | [下载 `.tgz`](./dsh-w-custom-plugins/dsh-w-custom-plugins-0.5.1.tgz?raw=1) |\\n| [`dsh-w-right-sidebar`](./dsh-w-right-sidebar) | `0.8.3` | W 系列共用的右侧 Sidebar 宿主：工具栏、工具页返回、收缩栏直达工具，并真实挤压中间对话区域, 已完美兼容**dsh-better-sidebar**; **建议第二个安装** | [下载 `.tgz`](./dsh-w-right-sidebar/dsh-w-right-sidebar-0.8.3.tgz?raw=1) |\\n| [`dsh-w-deslop`](./dsh-w-deslop) | `0.1.1` | 小说去 AI 味规则与文本扫描 | [下载 `.tgz`](./dsh-w-deslop/dsh-w-deslop-0.1.1.tgz?raw=1) |\\n| [`dsh-w-noval-write`](./dsh-w-noval-write) | `0.14.3` | 一个工作区多本小说、按对话绑定：卷章场景大纲、保存前大纲字数校验、伏笔和成长账本、版本历史、正文回滚与并发保护、持久 `/write`；兼容官方 Harness | [下载 `.tgz`](./dsh-w-noval-write/dsh-w-noval-write-0.14.3.tgz?raw=1) |\\n| [`dsh-w-whale-tail`](./dsh-w-whale-tail) | `0.5.0` | 右侧 Sidebar 中的鲸鱼娘工具：透明主立绘、眨眼与状态动作、流动液体爱心淫乱值和对话记忆窗口 | [下载 `.tgz`](./dsh-w-whale-tail/dsh-w-whale-tail-0.5.0.tgz?raw=1) |\\n| [`dsh-w-archive-manager`](./dsh-w-archive-manager) | `0.2.0` | 在设置中管理已归档对话，兼容新旧 Harness，并自动续跑历史待删除记录 | [下载 `.tgz`](./dsh-w-archive-manager/dsh-w-archive-manager-0.2.0.tgz?raw=1) |\\n| [`dsh-w-assistant-refresh`](./dsh-w-assistant-refresh) | `0.2.6` | 在同一会话内重生成指定 AI 回复，不创建新对话并隐藏被替换的旧回复 | [下载 `.tgz`](./dsh-w-assistant-refresh/dsh-w-assistant-refresh-0.2.6.tgz?raw=1) |\\n| [`dsh-w-chatflow`](./dsh-w-chatflow) | `0.3.2` | 消除超长流式思维链的重复扫描；屏外延迟渲染改为可选，避免长消息向上滚动回弹；兼容 Harness 0.1.2-alpha.4 | [下载 `.tgz`](./dsh-w-chatflow/dsh-w-chatflow-0.3.2.tgz?raw=1) |\\n| [`dsh-w-camera-watch`](./dsh-w-camera-watch) | `0.2.4` | 摄像头截图作为原生图片工具结果；活动 Goal 中默认使用 Windows 本地语音识别并发送用户讲话 | [下载 `.tgz`](./dsh-w-camera-watch/dsh-w-camera-watch-0.2.4.tgz?raw=1) |\\n| [`dsh-w-computer-use`](./dsh-w-computer-use) | `0.3.2` | Windows 鼠标、键盘、窗口和安全边框控制 | [下载 `.tgz`](./dsh-w-computer-use/dsh-w-computer-use-0.3.2.tgz?raw=1) |\\n| [`dsh-w-easy-upload`](./dsh-w-easy-upload) | `0.2.0` | 保留原图缩略图与原文字，由视觉插件为纯文本主模型提供后台识图结果 | [下载 `.tgz`](./dsh-w-easy-upload/dsh-w-easy-upload-0.2.0.tgz?raw=1) |\\n| [`dsh-w-knowledge-base`](./dsh-w-knowledge-base) | `0.5.2` | 双模式跨会话 Markdown 知识库：assistant 笔记与多个互相隔离的 writing 文风素材库、`kb_*` 工具、千万字符整本投喂，以及响应式侧栏界面 | [下载 `.tgz`](./dsh-w-knowledge-base/dsh-w-knowledge-base-0.5.2.tgz?raw=1) |\\n| [`dsh-w-persona`](./dsh-w-persona) | `0.3.7` | 在设置中编辑 Persona，保存并一键切换完整人设模板，同时配置隐藏的两轮 user/assistant 对话预设；兼容 Harness 0.1.2-alpha.4 | [下载 `.tgz`](./dsh-w-persona/dsh-w-persona-0.3.7.tgz?raw=1) |\\n| [`dsh-w-reasoning-bridge`](./dsh-w-reasoning-bridge) | `0.2.2` | 在官方模型设置中启用中转模型能力，并让对话框直接显示 DSH 原生“推理等级”选择器；中转协议按端点而非模型名称判断 | [下载 `.tgz`](./dsh-w-reasoning-bridge/dsh-w-reasoning-bridge-0.2.2.tgz?raw=1) |\\n| [`dsh-w-vision`](./dsh-w-vision) | `0.3.2` | 统一接管物理屏幕、本地图片/落盘截图及上传图片识别，文本主模型也可用 | [下载 `.tgz`](./dsh-w-vision/dsh-w-vision-0.3.2.tgz?raw=1) |\\n| [`dsh-w-route-primer`](./dsh-w-route-primer) | `0.3.0` | 路由预热、任务分类与模式工具；感谢风神开源 `routing-suite` 和社区开源贡献 | [下载 `.tgz`](./dsh-w-route-primer/dsh-w-route-primer-0.3.0.tgz?raw=1) |\\n| [`dsh-w-teacher-help-me`](./dsh-w-teacher-help-me) | `0.2.0` | 主模型受阻时召唤可只读调查工作区的老师模型，获取诊断和解决思路 | [下载 `.tgz`](./dsh-w-teacher-help-me/dsh-w-teacher-help-me-0.2.0.tgz?raw=1) |\\n| [`dsh-w-wallpaper`](./dsh-w-wallpaper) | `0.2.1` | 图片/视频铺满整个工作区（含左侧 sidebar），支持 0–40px 模糊和视频速度调节 | [下载 `.tgz`](./dsh-w-wallpaper/dsh-w-wallpaper-0.2.1.tgz?raw=1) |\\n\\n## 官方桌面版\\n\\n官方 Harness `0.2.0-rc.2` 的桌面版使用 `desktop` profile，旧 Web 配置中的插件不会自动出现在桌面版。先在官方「添加插件」填入 `dsh-w-custom-plugins-0.5.1.tgz` 的绝对路径，重启后打开 **设置 → 内置插件 → 自定义插件**。其他插件可通过仓库卡片的下载或更新图标安装，也可拖入对应 `.tgz`。\\n\\n本轮适配了 assistant-refresh、camera-watch、deslop、knowledge-base、noval-write、persona、right-sidebar、wallpaper。验证范围和安装包见 [官方版兼容说明](./OFFICIAL_HARNESS_COMPATIBILITY.md)。其他插件需要单独验证。\\n\\n## 推荐安装顺序\\n\\n### 第一步：先安装 `dsh-w-custom-plugins`\\n\\n建议先安装 [`dsh-w-custom-plugins`](https://github.com/wzxaaaa/dsh-w-plugin-ecosystem/blob/main/dsh-w-custom-plugins)。它是本插件生态的图形化管理入口，安装以后，其余 W 系列插件都可以直接把 `.tgz` 安装包拖入页面完成安装。\\n\\n首次安装管理器时还没有拖拽入口，因此需要使用一次 DeepSeek Harness 官方 CLI：\\n\\n```powershell\\nnode \\\"<桌面版安装目录>\\\\DeepSeek-Harness-Desktop\\\\resources\\\\runtime\\\\node_modules\\\\@deepseek-ai\\\\dsh\\\\lib\\\\bin.js\\\" plugin --profile web add .\\\\dsh-w-custom-plugins\\\\dsh-w-custom-plugins-0.5.1.tgz\\n```\\n\\n如果已经配置了全局 `dsh`，也可以使用：\\n\\n```powershell\\ndsh plugin --profile web add .\\\\dsh-w-custom-plugins\\\\dsh-w-custom-plugins-0.5.1.tgz\\n```\\n\\n安装完成后重启桌面版（或重新启动 `dsh web`），进入：\\n\\n> **设置 → 插件 → 自定义插件**\\n\\n### 第二步：先安装视觉依赖，再拖入其他插件\\n\\n下载并依次拖入下面当前版本的 `.tgz` 文件：\\n\\n1. [`dsh-w-right-sidebar-0.8.3.tgz`](./dsh-w-right-sidebar/dsh-w-right-sidebar-0.8.3.tgz?raw=1)\\n2. [`dsh-w-whale-tail-0.5.0.tgz`](./dsh-w-whale-tail/dsh-w-whale-tail-0.5.0.tgz?raw=1)\\n3. [`dsh-w-vision-0.3.2.tgz`](./dsh-w-vision/dsh-w-vision-0.3.2.tgz?raw=1)\\n4. [`dsh-w-easy-upload-0.2.0.tgz`](./dsh-w-easy-upload/dsh-w-easy-upload-0.2.0.tgz?raw=1)\\n5. [`dsh-w-chatflow-0.3.2.tgz`](./dsh-w-chatflow/dsh-w-chatflow-0.3.2.tgz?raw=1)\\n6. [`dsh-w-camera-watch-0.2.4.tgz`](./dsh-w-camera-watch/dsh-w-camera-watch-0.2.4.tgz?raw=1)\\n7. [`dsh-w-computer-use-0.3.2.tgz`](./dsh-w-computer-use/dsh-w-computer-use-0.3.2.tgz?raw=1)\\n8. [`dsh-w-persona-0.3.7.tgz`](./dsh-w-persona/dsh-w-persona-0.3.7.tgz?raw=1)\\n9. [`dsh-w-reasoning-bridge-0.2.2.tgz`](./dsh-w-reasoning-bridge/dsh-w-reasoning-bridge-0.2.2.tgz?raw=1)\\n10. [`dsh-w-route-primer-0.3.0.tgz`](./dsh-w-route-primer/dsh-w-route-primer-0.3.0.tgz?raw=1)\\n11. [`dsh-w-teacher-help-me-0.2.0.tgz`](./dsh-w-teacher-help-me/dsh-w-teacher-help-me-0.2.0.tgz?raw=1)\\n12. [`dsh-w-wallpaper-0.2.1.tgz`](./dsh-w-wallpaper/dsh-w-wallpaper-0.2.1.tgz?raw=1)\\n13. [`dsh-w-archive-manager-0.2.0.tgz`](./dsh-w-archive-manager/dsh-w-archive-manager-0.2.0.tgz?raw=1)\\n14. [`dsh-w-assistant-refresh-0.2.6.tgz`](./dsh-w-assistant-refresh/dsh-w-assistant-refresh-0.2.6.tgz?raw=1)\\n15. [`dsh-w-knowledge-base-0.5.2.tgz`](./dsh-w-knowledge-base/dsh-w-knowledge-base-0.5.2.tgz?raw=1)\\n16. [`dsh-w-noval-write-0.14.2.tgz`](./dsh-w-noval-write/dsh-w-noval-write-0.14.2.tgz?raw=1)\\n\\n拖入后页面会显示上传/安装进度，并调用官方 `dsh plugin add` 完成安装。建议一次只拖入一个文件，等待成功提示后再安装下一个；全部安装完成后再重启一次桌面版或 `dsh web`，确保所有插件都已加载。\\n\\n> [!IMPORTANT]\\n> 请拖入插件目录中的 **`.tgz` 安装包**，不要拖源码文件夹，也不要下载并拖入整个仓库的 GitHub ZIP。整个仓库包含多个插件，会被安装器的“单插件包”安全校验拒绝。\\n\\n> [!NOTE]\\n> `dsh-w-whale-tail` 依赖 `dsh-w-right-sidebar`，必须先安装右侧 Sidebar 宿主，再安装鲸鱼娘功能页。\\n\\n> [!NOTE]\\n> `dsh-w-easy-upload` 依赖 `dsh-w-vision >= 0.2.2`，所以必须先安装并配置视觉插件。`dsh-w-vision 0.3.2` 还会在每个 agent 会话中用 scoped `read_image` 覆盖内置工具，把本地图片和落盘截图统一发送到配置的视觉中转模型，因此主模型不需要声明图片输入能力；同时修复约 4 MB 以上上传图片可能触发的 `Maximum call stack size exceeded`。`0.2.0` 会在聊天记录中保留原图缩略图和用户原文字，同时用只对模型可见的 Surface replacement 把视觉/OCR结果交给当前主模型；因此不是简单隐藏“当前模型不支持图片”的提示，也不会把内部视觉上下文显示成用户气泡。每条图片消息会产生一次视觉模型调用和一次主模型调用。\\n\\n### 不使用管理器时\\n\\n其他插件仍然可以单独通过官方 CLI 安装。例如：\\n\\n```powershell\\ndsh plugin --profile web add .\\\\dsh-w-vision\\\\dsh-w-vision-0.3.2.tgz\\n```\\n\\n每个插件目录的 README 都有自己的功能说明、依赖和卸载命令。\\n\\n## 开发与验证\\n\\n每个插件保留可安装源码；`dsh-w-computer-use` 包含不执行点击的控制器 smoke test，视觉与图片桥接插件也包含单元测试：\\n\\n```powershell\\ncd .\\\\dsh-w-computer-use\\nnode .\\\\test\\\\controller-smoke.mjs\\n\\ncd ..\\\\dsh-w-vision\\nnpm test\\n\\ncd ..\\\\dsh-w-easy-upload\\nnode --test .\\\\test\\\\client.test.mjs .\\\\test\\\\core.test.mjs\\n\\ncd ..\\\\dsh-w-chatflow\\nnpm test\\n\\ncd ..\\\\dsh-w-camera-watch\\nnpm test\\n\\ncd ..\\\\dsh-w-route-primer\\nnpm test\\n\\ncd ..\\\\dsh-w-teacher-help-me\\nnpm test\\n\\ncd ..\\\\dsh-w-wallpaper\\nnpm test\\n\\ncd ..\\\\dsh-w-archive-manager\\nnpm test\\n\\ncd ..\\\\dsh-w-assistant-refresh\\nnpm test\\n\\ncd ..\\\\dsh-w-knowledge-base\\nnpm test\\n\\ncd ..\\\\dsh-w-noval-write\\nnpm test\\n\\ncd ..\\\\dsh-w-reasoning-bridge\\nnpm test\\n```\\n\\n发布前应至少执行：\\n\\n```powershell\\nnode --check .\\\\index.js\\npnpm pack --config.ignore-scripts=true\\n```\\n\\n## 仓库范围\\n\\n本仓库只包含 `dsh-w-*` W 系列插件，不包含第三方插件。\\n\"\n    },\n    {\n      \"path\": \"dsh-w-archive-manager/archive-core.js\",\n      \"content\": \"export const RETENTION_DAYS = 30\\nexport const RETENTION_MS = RETENTION_DAYS * 24 * 60 * 60 * 1000\\nexport const STATE_VERSION = 2\\n\\nfunction finiteTimestamp(value, fallback) {\\n  const number = Number(value)\\n  return Number.isFinite(number) && number >= 0 ? Math.trunc(number) : fallback\\n}\\n\\nfunction normalizeEntry(value, fallback) {\\n  const source = value !== null && typeof value === 'object' && !Array.isArray(value) ? value : {}\\n  const archivedAt = finiteTimestamp(source.archivedAt, fallback)\\n  const deleteRequestedAt = source.deleteRequestedAt === undefined\\n    ? undefined\\n    : finiteTimestamp(source.deleteRequestedAt, fallback)\\n  return { archivedAt, ...deleteRequestedAt === undefined ? {} : { deleteRequestedAt } }\\n}\\n\\nfunction normalizeTombstone(value, fallback) {\\n  const source = value !== null && typeof value === 'object' && !Array.isArray(value) ? value : {}\\n  return { purgedAt: finiteTimestamp(source.purgedAt, fallback) }\\n}\\n\\nexport function normalizeState(value, now = Date.now()) {\\n  const source = value !== null && typeof value === 'object' && !Array.isArray(value) ? value : {}\\n  const entries = {}\\n  const tombstones = {}\\n  if (source.entries !== null && typeof source.entries === 'object' && !Array.isArray(source.entries)) {\\n    for (const [id, entry] of Object.entries(source.entries)) {\\n      if (id.length > 0) entries[id] = normalizeEntry(entry, now)\\n    }\\n  }\\n  if (source.tombstones !== null && typeof source.tombstones === 'object' && !Array.isArray(source.tombstones)) {\\n    for (const [id, tombstone] of Object.entries(source.tombstones)) {\\n      if (id.length > 0) tombstones[id] = normalizeTombstone(tombstone, now)\\n    }\\n  }\\n  return {\\n    version: STATE_VERSION,\\n    entries,\\n    tombstones,\\n    legacyRecoveryCompleted: source.version === STATE_VERSION\\n      ? source.legacyRecoveryCompleted === true\\n      : false,\\n  }\\n}\\n\\nexport function isDue(entry, now = Date.now(), retentionMs = RETENTION_MS) {\\n  return entry.deleteRequestedAt !== undefined || now - entry.archivedAt >= retentionMs\\n}\\n\\nexport function reconcileEntries(state, archivedIds, now = Date.now()) {\\n  const archived = new Set(archivedIds)\\n  const entries = {}\\n  for (const id of archived) {\\n    if (state.tombstones[id] !== undefined) continue\\n    entries[id] = state.entries[id] ?? { archivedAt: now }\\n  }\\n  for (const [id, entry] of Object.entries(state.entries)) {\\n    if (entry.deleteRequestedAt === undefined || state.tombstones[id] !== undefined) continue\\n    entries[id] = entry\\n  }\\n  return { ...state, entries }\\n}\\n\\nexport function legacyRecoveryIds(state, archivedIds) {\\n  if (state.legacyRecoveryCompleted) return []\\n  const archived = new Set(archivedIds)\\n  return Object.keys(state.entries).filter(id => !archived.has(id))\\n}\\n\\nexport function completeLegacyRecovery(state) {\\n  return state.legacyRecoveryCompleted ? state : { ...state, legacyRecoveryCompleted: true }\\n}\\n\\nexport function extractSessionHeader(value) {\\n  if (value === null || typeof value !== 'object' || Array.isArray(value)) {\\n    throw new Error('session persistence returned an invalid list item')\\n  }\\n  const candidate = value.header !== null && typeof value.header === 'object' && !Array.isArray(value.header)\\n    ? value.header\\n    : value\\n  if (typeof candidate.id !== 'string' || candidate.id.length === 0) {\\n    throw new Error('session persistence returned an item without a valid header id')\\n  }\\n  return candidate\\n}\\n\\nexport function indexSessionHeaders(values) {\\n  if (!Array.isArray(values)) throw new Error('session persistence list result must be an array')\\n  const headers = new Map()\\n  for (const value of values) {\\n    const header = extractSessionHeader(value)\\n    if (headers.has(header.id)) throw new Error(`session persistence returned duplicate id \\\"${header.id}\\\"`)\\n    headers.set(header.id, header)\\n  }\\n  return headers\\n}\\n\\nexport function publicItems(state) {\\n  return Object.entries(state.entries)\\n    .filter(([, entry]) => entry.deleteRequestedAt === undefined)\\n    .map(([sessionId, entry]) => ({ sessionId, archivedAt: entry.archivedAt }))\\n}\\n\\nexport function markDeleteRequested(state, sessionId, now = Date.now()) {\\n  const entry = state.entries[sessionId]\\n  if (entry === undefined) return state\\n  return {\\n    ...state,\\n    entries: {\\n      ...state.entries,\\n      [sessionId]: { ...entry, deleteRequestedAt: entry.deleteRequestedAt ?? now },\\n    },\\n  }\\n}\\n\\nexport function markPurged(state, sessionId, now = Date.now()) {\\n  const entries = { ...state.entries }\\n  delete entries[sessionId]\\n  return {\\n    ...state,\\n    entries,\\n    tombstones: { ...state.tombstones, [sessionId]: { purgedAt: now } },\\n  }\\n}\\n\\nexport function clearTombstones(state, sessionIds) {\\n  const tombstones = { ...state.tombstones }\\n  for (const sessionId of sessionIds) delete tombstones[sessionId]\\n  return { ...state, tombstones }\\n}\\n\"\n    },\n    {\n      \"path\": \"dsh-w-archive-manager/cordis.patch.yml\",\n      \"content\": \"# dsh-w-archive-manager bundle layer: Host archive lifecycle service and\\n# browser settings section.\\n- insert:\\n    - id: dsh-w-archive-manager\\n      name: dsh-w-archive-manager\\n\"\n    },\n    {\n      \"path\": \"dsh-w-archive-manager/index.js\",\n      \"content\": \"import { Remote, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'\\nimport { randomUUID } from 'node:crypto'\\nimport { readFile, rename, rm, rmdir, writeFile } from 'node:fs/promises'\\nimport { dirname } from 'node:path'\\nimport { fileURLToPath } from 'node:url'\\nimport {\\n  RETENTION_DAYS, clearTombstones, completeLegacyRecovery, extractSessionHeader,\\n  indexSessionHeaders, isDue, legacyRecoveryIds, markDeleteRequested, markPurged,\\n  normalizeState, publicItems, reconcileEntries,\\n} from './archive-core.js'\\nimport { jsonlSessionDirectory } from './storage-safety.js'\\n\\nvar __runInitializers = function (thisArg, initializers, value) {\\n  var useValue = arguments.length > 2\\n  for (var i = 0; i < initializers.length; i++) {\\n    value = useValue ? initializers[i].call(thisArg, value) : initializers[i].call(thisArg)\\n  }\\n  return useValue ? value : void 0\\n}\\n\\nvar __esDecorate = function (ctor, descriptorIn, decorators, contextIn, initializers, extraInitializers) {\\n  function accept(f) {\\n    if (f !== void 0 && typeof f !== 'function') throw new TypeError('Function expected')\\n    return f\\n  }\\n  var kind = contextIn.kind\\n  var key = kind === 'getter' ? 'get' : kind === 'setter' ? 'set' : 'value'\\n  var target = !descriptorIn && ctor ? contextIn.static ? ctor : ctor.prototype : null\\n  var descriptor = descriptorIn || (target ? Object.getOwnPropertyDescriptor(target, contextIn.name) : {})\\n  var _, done = false\\n  for (var i = decorators.length - 1; i >= 0; i--) {\\n    var context = {}\\n    for (var p in contextIn) context[p] = p === 'access' ? {} : contextIn[p]\\n    for (var p in contextIn.access) context.access[p] = contextIn.access[p]\\n    context.addInitializer = function (f) {\\n      if (done) throw new TypeError('Cannot add initializers after decorators completed')\\n      extraInitializers.push(accept(f || null))\\n    }\\n    var result = decorators[i](kind === 'accessor' ? { get: descriptor.get, set: descriptor.set } : descriptor[key], context)\\n    if (kind === 'accessor') {\\n      if (result === void 0) continue\\n      if (result === null || typeof result !== 'object') throw new TypeError('Object expected')\\n      if (_ = accept(result.get)) descriptor.get = _\\n      if (_ = accept(result.set)) descriptor.set = _\\n      if (_ = accept(result.init)) initializers.unshift(_)\\n    } else if (_ = accept(result)) {\\n      if (kind === 'field') initializers.unshift(_)\\n      else descriptor[key] = _\\n    }\\n  }\\n  if (target) Object.defineProperty(target, contextIn.name, descriptor)\\n  done = true\\n}\\n\\nconst STATE_FILE = '.dsh-w-archive-manager.json'\\nconst MAINTENANCE_INTERVAL_MS = 5 * 60 * 1000\\n\\nfunction sessionIdList(input) {\\n  if (!Array.isArray(input)) throw new Error('sessionIds must be an array')\\n  const seen = new Set()\\n  for (const value of input) {\\n    if (typeof value !== 'string' || value.length === 0) throw new Error('sessionIds must contain non-empty strings')\\n    seen.add(value)\\n  }\\n  return [...seen]\\n}\\n\\nasync function writeJsonAtomic(path, value) {\\n  const temporary = `${path}.${randomUUID()}.tmp`\\n  try {\\n    await writeFile(temporary, `${JSON.stringify(value, null, 2)}\\\\n`, { encoding: 'utf8', mode: 0o600 })\\n    await rename(temporary, path)\\n  } catch (error) {\\n    await rm(temporary, { force: true }).catch(() => {})\\n    throw error\\n  }\\n}\\n\\nfunction requireRegistryInternals(registry) {\\n  const enqueueOperation = registry.enqueueOperation\\n  const requireState = registry.requireState\\n  const setState = registry.setState\\n  if (typeof enqueueOperation !== 'function' || typeof requireState !== 'function' || typeof setState !== 'function') {\\n    throw new Error('Harness workspace archive internals changed; refusing to mutate archive state')\\n  }\\n  return { enqueueOperation, requireState, setState }\\n}\\n\\nlet ArchiveManagerService = (() => {\\n  let _classSuper = TypertRemoteService\\n  let _instanceExtraInitializers = []\\n  let _listArchived_decorators\\n  let _restore_decorators\\n  let _deleteOne_decorators\\n  let _clearAll_decorators\\n  let _finalizeDeleted_decorators\\n  return class ArchiveManagerService extends _classSuper {\\n    static {\\n      const metadata = typeof Symbol === 'function' && Symbol.metadata\\n        ? Object.create(_classSuper[Symbol.metadata] ?? null)\\n        : void 0\\n      _listArchived_decorators = [Remote('listArchived')]\\n      __esDecorate(this, null, _listArchived_decorators, {\\n        kind: 'method', name: 'listArchived', static: false, private: false,\\n        access: { has: obj => 'listArchived' in obj, get: obj => obj.listArchived }, metadata,\\n      }, null, _instanceExtraInitializers)\\n      _restore_decorators = [Remote('restore')]\\n      __esDecorate(this, null, _restore_decorators, {\\n        kind: 'method', name: 'restore', static: false, private: false,\\n        access: { has: obj => 'restore' in obj, get: obj => obj.restore }, metadata,\\n      }, null, _instanceExtraInitializers)\\n      _deleteOne_decorators = [Remote('deleteOne')]\\n      __esDecorate(this, null, _deleteOne_decorators, {\\n        kind: 'method', name: 'deleteOne', static: false, private: false,\\n        access: { has: obj => 'deleteOne' in obj, get: obj => obj.deleteOne }, metadata,\\n      }, null, _instanceExtraInitializers)\\n      _clearAll_decorators = [Remote('clearAll')]\\n      __esDecorate(this, null, _clearAll_decorators, {\\n        kind: 'method', name: 'clearAll', static: false, private: false,\\n        access: { has: obj => 'clearAll' in obj, get: obj => obj.clearAll }, metadata,\\n      }, null, _instanceExtraInitializers)\\n      _finalizeDeleted_decorators = [Remote('finalizeDeleted')]\\n      __esDecorate(this, null, _finalizeDeleted_decorators, {\\n        kind: 'method', name: 'finalizeDeleted', static: false, private: false,\\n        access: { has: obj => 'finalizeDeleted' in obj, get: obj => obj.finalizeDeleted }, metadata,\\n      }, null, _instanceExtraInitializers)\\n      if (metadata) Object.defineProperty(this, Symbol.metadata, { value: metadata })\\n    }\\n\\n    static inject = ['workspaceRegistry', 'sessionPersistence']\\n\\n    constructor(ctx) {\\n      super(ctx, 'archiveManager')\\n      __runInitializers(this, _instanceExtraInitializers)\\n      this._statePromise = this.readState()\\n      this._tail = Promise.resolve()\\n      this.ctx.effect(() => {\\n        let stopped = false\\n        const run = () => {\\n          if (stopped) return\\n          void this.maintenance().catch(error => {\\n            this.ctx.logger.warn(`dsh-w-archive-manager maintenance failed: ${String(error)}`)\\n          })\\n        }\\n        const timer = setInterval(run, MAINTENANCE_INTERVAL_MS)\\n        run()\\n        return () => {\\n          stopped = true\\n          clearInterval(timer)\\n        }\\n      }, 'dsh-w-archive-manager: retention maintenance')\\n    }\\n\\n    statePath() {\\n      return fileURLToPath(new URL(STATE_FILE, this.ctx.baseUrl))\\n    }\\n\\n    async readState() {\\n      try {\\n        return normalizeState(JSON.parse(await readFile(this.statePath(), 'utf8')))\\n      } catch (error) {\\n        if (error && error.code !== 'ENOENT') throw error\\n        return normalizeState({})\\n      }\\n    }\\n\\n    serialize(operation) {\\n      const result = this._tail.then(operation)\\n      this._tail = result.then(() => undefined, () => undefined)\\n      return result\\n    }\\n\\n    async saveState(state) {\\n      await writeJsonAtomic(this.statePath(), state)\\n      this._statePromise = Promise.resolve(state)\\n      return state\\n    }\\n\\n    async setArchivedIds(ids) {\\n      const registry = this.ctx.workspaceRegistry\\n      const methods = requireRegistryInternals(registry)\\n      return methods.enqueueOperation.call(registry, async () => {\\n        const state = methods.requireState.call(registry)\\n        if (!state || !Array.isArray(state.archivedSessionIds)) {\\n          throw new Error('Harness workspace archive state changed; refusing to mutate it')\\n        }\\n        if (ids.length === state.archivedSessionIds.length\\n          && ids.every((id, index) => id === state.archivedSessionIds[index])) return [...ids]\\n        await methods.setState.call(registry, { ...state, archivedSessionIds: [...ids] })\\n        return [...ids]\\n      })\\n    }\\n\\n    async removeArchivedIds(ids) {\\n      const removed = new Set(ids)\\n      const current = [...this.ctx.workspaceRegistry.archivedSessionIds]\\n      return this.setArchivedIds(current.filter(id => !removed.has(id)))\\n    }\\n\\n    async addArchivedIds(ids) {\\n      const current = [...this.ctx.workspaceRegistry.archivedSessionIds]\\n      const seen = new Set(current)\\n      for (const id of ids) {\\n        if (!seen.has(id)) {\\n          current.push(id)\\n          seen.add(id)\\n        }\\n      }\\n      return this.setArchivedIds(current)\\n    }\\n\\n    async listHeaders() {\\n      const headers = indexSessionHeaders(await this.ctx.sessionPersistence.list())\\n      for (const session of this.ctx.get('sessions')?.list() ?? []) {\\n        if (session?.header !== undefined) headers.set(session.id, session.header)\\n      }\\n      return headers\\n    }\\n\\n    async storedHeader(sessionId, headers) {\\n      const indexed = headers.get(sessionId)\\n      if (indexed !== undefined) return indexed\\n      const persistence = this.ctx.sessionPersistence\\n      if (typeof persistence.stat !== 'function') return undefined\\n      const snapshot = await persistence.stat(sessionId)\\n      return snapshot === undefined ? undefined : extractSessionHeader(snapshot)\\n    }\\n\\n    async persistenceContains(sessionId) {\\n      const persistence = this.ctx.sessionPersistence\\n      if (typeof persistence.stat === 'function') return (await persistence.stat(sessionId)) !== undefined\\n      return indexSessionHeaders(await persistence.list()).has(sessionId)\\n    }\\n\\n    persistenceBusy(sessionId) {\\n      if (this.ctx.get('sessions')?.get(sessionId) !== undefined) return true\\n      if (this.ctx.get('agents')?.get(sessionId) !== undefined) return true\\n      const coordinator = this.ctx.sessionPersistence.coordinator\\n      if (coordinator !== undefined && coordinator !== null) {\\n        if (coordinator.states instanceof Map && coordinator.states.has(sessionId)) return true\\n        if (coordinator.retirements instanceof Map && coordinator.retirements.has(sessionId)) return true\\n        if (coordinator.chains instanceof Map && coordinator.chains.has(sessionId)) return true\\n        if (coordinator.preparations && typeof coordinator.preparations.has === 'function'\\n          && coordinator.preparations.has(sessionId)) return true\\n      }\\n      const tracker = this.ctx.sessionPersistence.tracker\\n      if (tracker !== undefined && tracker !== null) {\\n        if (tracker.writers instanceof Map && tracker.writers.has(sessionId)) return true\\n        if (tracker.pending instanceof Map && tracker.pending.has(sessionId)) return true\\n        if (tracker.openHandles instanceof Set\\n          && [...tracker.openHandles].some(handle => handle?.id === sessionId)) return true\\n      }\\n      const migrations = this.ctx.sessionPersistence.migrationPreparations\\n      if (migrations instanceof Map && migrations.has(sessionId)) return true\\n      return false\\n    }\\n\\n    async deletePersistence(header) {\\n      const persistence = this.ctx.sessionPersistence\\n      if (typeof persistence.locate !== 'function') {\\n        throw new Error('this Harness persistence backend does not expose a compatible deletion adapter')\\n      }\\n      const location = persistence.locate(header)\\n      if (location?.kind === 'jsonl') {\\n        const sessionDirectory = jsonlSessionDirectory(persistence, header, location)\\n        await rm(sessionDirectory, { recursive: true, force: true })\\n        await rmdir(dirname(sessionDirectory)).catch((error) => {\\n          if (!error || (error.code !== 'ENOENT' && error.code !== 'ENOTEMPTY')) throw error\\n        })\\n        return\\n      }\\n      if (persistence.name === 'session-persistence-sqlite') {\\n        if (persistence.ready && typeof persistence.ready.then === 'function') await persistence.ready\\n        const db = persistence.db\\n        if (!db || typeof db.prepare !== 'function') {\\n          throw new Error('SQLite persistence internals changed; refusing to delete session data')\\n        }\\n        db.prepare('DELETE FROM sessions WHERE id = ?').run(header.id)\\n        return\\n      }\\n      throw new Error(`unsupported session persistence backend: ${String(persistence.name ?? location?.kind ?? 'unknown')}`)\\n    }\\n\\n    async cleanDerivedState(sessionId) {\\n      for (const workspace of this.ctx.workspaceRegistry.list()) {\\n        if (workspace.sessionIds.includes(sessionId)) await workspace.detachSession(sessionId)\\n      }\\n      const cache = this.ctx.get('sessionProjectionCache')\\n      if (cache?.table && typeof cache.table.delete === 'function') await cache.table.delete(sessionId)\\n      const registry = this.ctx.workspaceRegistry\\n      if (registry.headers instanceof Map) registry.headers.delete(sessionId)\\n      if (registry.sessionPaths instanceof Map) registry.sessionPaths.delete(sessionId)\\n      if (registry.invalidSessionPaths instanceof Map) registry.invalidSessionPaths.delete(sessionId)\\n    }\\n\\n    async purge(state, sessionId, headers, now) {\\n      if (this.persistenceBusy(sessionId)) return { state, status: 'scheduled' }\\n      const header = await this.storedHeader(sessionId, headers)\\n      if (header !== undefined) await this.deletePersistence(header)\\n      if (await this.persistenceContains(sessionId)) {\\n        throw new Error(`session \\\"${sessionId}\\\" still exists after the deletion attempt`)\\n      }\\n      await this.cleanDerivedState(sessionId)\\n      return { state: markPurged(state, sessionId, now), status: 'deleted' }\\n    }\\n\\n    async recoverTombstones(state, headers) {\\n      const finalized = []\\n      for (const sessionId of Object.keys(state.tombstones)) {\\n        if (this.persistenceBusy(sessionId)) continue\\n        const header = await this.storedHeader(sessionId, headers)\\n        if (header !== undefined) await this.deletePersistence(header)\\n        if (await this.persistenceContains(sessionId)) continue\\n        await this.cleanDerivedState(sessionId)\\n        finalized.push(sessionId)\\n      }\\n      if (finalized.length > 0) {\\n        await this.removeArchivedIds(finalized)\\n        state = clearTombstones(state, finalized)\\n      }\\n      return state\\n    }\\n\\n    async reconcile(state, now) {\\n      const headers = await this.listHeaders()\\n      let archivedIds = [...this.ctx.workspaceRegistry.archivedSessionIds]\\n      const legacyIds = legacyRecoveryIds(state, archivedIds)\\n      if (legacyIds.length > 0) archivedIds = await this.addArchivedIds(legacyIds)\\n      state = completeLegacyRecovery(state)\\n      state = await this.recoverTombstones(state, headers)\\n      archivedIds = [...this.ctx.workspaceRegistry.archivedSessionIds]\\n      state = reconcileEntries(state, archivedIds, now)\\n      const dueIds = Object.entries(state.entries)\\n        .filter(([, entry]) => isDue(entry, now))\\n        .map(([sessionId]) => sessionId)\\n      for (const sessionId of dueIds) state = markDeleteRequested(state, sessionId, now)\\n      if (dueIds.length > 0) await this.saveState(state)\\n      for (const [sessionId, entry] of Object.entries(state.entries)) {\\n        if (!isDue(entry, now)) continue\\n        const result = await this.purge(state, sessionId, headers, now)\\n        state = result.state\\n      }\\n      return state\\n    }\\n\\n    maintenance() {\\n      return this.serialize(async () => {\\n        const state = await this.reconcile(await this._statePromise, Date.now())\\n        await this.saveState(state)\\n      })\\n    }\\n\\n    listArchived() {\\n      return this.serialize(async () => {\\n        const state = await this.reconcile(await this._statePromise, Date.now())\\n        await this.saveState(state)\\n        return { retentionDays: RETENTION_DAYS, items: publicItems(state) }\\n      })\\n    }\\n\\n    restore(sessionId) {\\n      if (typeof sessionId !== 'string' || sessionId.length === 0) return Promise.reject(new Error('sessionId is required'))\\n      return this.serialize(async () => {\\n        let state = await this.reconcile(await this._statePromise, Date.now())\\n        const entry = state.entries[sessionId]\\n        if (entry === undefined) throw new Error(`archived session \\\"${sessionId}\\\" was not found`)\\n        if (entry.deleteRequestedAt !== undefined) throw new Error('this session is already pending permanent deletion')\\n        await this.removeArchivedIds([sessionId])\\n        const entries = { ...state.entries }\\n        delete entries[sessionId]\\n        state = { ...state, entries }\\n        await this.saveState(state)\\n        return { restored: true, sessionId }\\n      })\\n    }\\n\\n    deleteOne(sessionId) {\\n      if (typeof sessionId !== 'string' || sessionId.length === 0) return Promise.reject(new Error('sessionId is required'))\\n      return this.serialize(async () => {\\n        const now = Date.now()\\n        let state = await this.reconcile(await this._statePromise, now)\\n        if (state.entries[sessionId] === undefined) throw new Error(`archived session \\\"${sessionId}\\\" was not found`)\\n        state = markDeleteRequested(state, sessionId, now)\\n        await this.saveState(state)\\n        const headers = await this.listHeaders()\\n        const result = await this.purge(state, sessionId, headers, now)\\n        await this.saveState(result.state)\\n        return { sessionId, status: result.status }\\n      })\\n    }\\n\\n    clearAll() {\\n      return this.serialize(async () => {\\n        const now = Date.now()\\n        let state = await this.reconcile(await this._statePromise, now)\\n        const headers = await this.listHeaders()\\n        const results = []\\n        const sessionIds = Object.keys(state.entries)\\n        for (const sessionId of sessionIds) state = markDeleteRequested(state, sessionId, now)\\n        if (sessionIds.length > 0) await this.saveState(state)\\n        for (const sessionId of sessionIds) {\\n          const result = await this.purge(state, sessionId, headers, now)\\n          state = result.state\\n          results.push({ sessionId, status: result.status })\\n        }\\n        await this.saveState(state)\\n        return { results }\\n      })\\n    }\\n\\n    finalizeDeleted(input) {\\n      const sessionIds = sessionIdList(input)\\n      return this.serialize(async () => {\\n        let state = await this._statePromise\\n        const finalizable = sessionIds.filter(id => state.tombstones[id] !== undefined)\\n        if (finalizable.length === 0) return { finalized: [] }\\n        const safe = []\\n        for (const id of finalizable) {\\n          if (!this.persistenceBusy(id) && !await this.persistenceContains(id)) safe.push(id)\\n        }\\n        if (safe.length > 0) {\\n          for (const id of safe) await this.cleanDerivedState(id)\\n          await this.removeArchivedIds(safe)\\n          state = clearTombstones(state, safe)\\n          await this.saveState(state)\\n        }\\n        return { finalized: safe }\\n      })\\n    }\\n  }\\n})()\\n\\nexport { ArchiveManagerService, ArchiveManagerService as default }\\nexport const name = 'dsh-w-archive-manager'\\n\"\n    }\n  ],\n  \"inventory\": {\n    \"schema_version\": 1,\n    \"revision\": \"6eb321a73301dac0a49a062edf2939114bd003d1\",\n    \"component\": \"dsh-w-archive-manager\",\n    \"coverage\": \"git tracked files at exact commit; component scope only\",\n    \"omitted_non_regular\": [],\n    \"tools\": {\n      \"loc\": {\n        \"name\": \"sloc\",\n        \"version\": \"0.3.2\",\n        \"command\": \"node node_modules/sloc/bin/sloc --format json --details <selected-files-directory>\"\n      },\n      \"parser\": {\n        \"name\": \"typescript\",\n        \"version\": \"5.9.3\"\n      }\n    },\n    \"content_digest\": \"55dcabeed8f4d3f575856f86201ae4a5bca0df711c6b4663aebf03a8dfdfacf7\",\n    \"groups\": [\n      {\n        \"extension\": \".js\",\n        \"role\": \"source\",\n        \"files\": 4,\n        \"lines\": 975,\n        \"code\": 907,\n        \"comments\": 0,\n        \"blank\": 68\n      },\n      {\n        \"extension\": \".md\",\n        \"role\": \"source\",\n        \"files\": 1,\n        \"lines\": 45,\n        \"words\": 744\n      },\n      {\n        \"extension\": \".mjs\",\n        \"role\": \"test\",\n        \"files\": 3,\n        \"lines\": 134,\n        \"code\": 119,\n        \"comments\": 0,\n        \"blank\": 15\n      }\n    ],\n    \"excluded\": [],\n    \"skills\": {\n      \"entry_candidates\": [],\n      \"non_example_candidates\": 0,\n      \"status\": \"ownership_and_runtime_registration_require_review\"\n    },\n    \"capabilities\": {\n      \"agents\": [],\n      \"tools\": [],\n      \"commands\": [],\n      \"events\": [],\n      \"timers\": [\n        {\n          \"path\": \"dsh-w-archive-manager/index.js\",\n          \"line\": 145,\n          \"api\": \"setInterval\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        }\n      ],\n      \"ui\": [\n        {\n          \"path\": \"dsh-w-archive-manager/client.js\",\n          \"line\": 337,\n          \"api\": \"ctx.slots.register\",\n          \"name\": \"settings.section\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        }\n      ]\n    },\n    \"capability_summary\": {\n      \"agents\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"tools\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"commands\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"events\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"timers\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 1,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"ui\": {\n        \"literal_names\": [\n          \"settings.section\"\n        ],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 1,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      }\n    },\n    \"parse_errors\": [],\n    \"limitations\": [\n      \"LOC uses pinned sloc total; comment and source counts can overlap. Files use visible synthetic staging names because sloc ignores dot-prefixed paths; Markdown is staged as HTML for total lines only, and cjs/mts/cts are staged as js/ts because CLI aliases are ineffective.\",\n      \"Markdown words: one Han character or one contiguous non-Han letter/number word; markup and fenced code included.\",\n      \"Generated/vendor exclusions are heuristics; manually identify copied or bundled third-party code.\",\n      \"Agent counts are preset-definition candidates, not AGENTS.md, prompt roles, spawned instances or runtime availability.\",\n      \"Zero static candidates means not detected, not confirmed absent. YAML/JSON preset composition, aliases, dynamic factories and external providers need manual review.\"\n    ]\n  }\n}\n",
+            "sha256": "eeab8863e126cc551e657f14587ab22130b26a2a6646601fd8b3257bf7e77932"
+        }
+    },
+    "unavailable_artifacts": []
+}

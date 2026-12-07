@@ -1,0 +1,436 @@
+{
+    "schema_version": 4,
+    "id": "67bed53696785a19a10114ef10c69619",
+    "identity": "github:1423380056:packages-dsh-live2d-mao",
+    "slug": "xkk6663--dsh-live2d-mao--packages-dsh-live2d-mao",
+    "data": {
+        "catalog.plugins": {
+            "id": "github:1423380056:packages-dsh-live2d-mao",
+            "repository_id": 1423380056,
+            "component_id": "packages-dsh-live2d-mao",
+            "repository": "xkk6663/dsh-live2d-mao",
+            "path": "packages/dsh-live2d-mao",
+            "aliases": [],
+            "name": "Live2D Mao",
+            "entry_type": "plugin",
+            "technical_category": "interface-input",
+            "business_category": "personal-productivity",
+            "tags": [],
+            "availability": "unknown",
+            "research_depth": "source",
+            "fingerprints": {
+                "directory": "6dda1dfe9bbe6c1d63f71c68a2b08814b94deb2ecc3c94cbebeabab79a4e4b7e",
+                "code": "21b9db21d0abfc974fe88b155517563d155e9c51",
+                "maintenance": "30d522c09b122f86addd27ef1823c9f43046685f01a631dba02bcb53553eff03"
+            },
+            "sources": [
+                {
+                    "id": "2026-12-07-02-github-1423380056-packages-dsh-live2d-mao-directory-0",
+                    "url": "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin",
+                    "revision": "9dd2d8e54f1f69150042be8d15e1c8b95afabe1b",
+                    "retrieved_at": "2026-12-07T07:01:44.269Z",
+                    "membership": "present"
+                }
+            ],
+            "evidence": [
+                {
+                    "id": "2026-12-07-02-github-1423380056-packages-dsh-live2d-mao-author",
+                    "kind": "author_claim",
+                    "url": "https://github.com/xkk6663/dsh-live2d-mao/blob/21b9db21d0abfc974fe88b155517563d155e9c51/packages/dsh-live2d-mao/README.md",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/xkk6663/dsh-live2d-mao",
+                            "commit": "21b9db21d0abfc974fe88b155517563d155e9c51",
+                            "path": "packages/dsh-live2d-mao/README.md",
+                            "content_sha256": "6a69116f2ae6081b0b93ea940aa16ce7dcbae2fe4527efb638c5185ec44fe661"
+                        }
+                    ],
+                    "revision": "21b9db21d0abfc974fe88b155517563d155e9c51",
+                    "captured_at": "2026-12-07T07:01:44.269Z",
+                    "summary": "DSH Host 订阅、折叠事件并向独立桌宠后端推送状态，部分消息文本可形成条带或气泡。",
+                    "artifact": "data/runs/2026-12-07-02/xkk6663--dsh-live2d-mao--packages-dsh-live2d-mao/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "功能摘要根据作者固定版本材料归纳，不是逐字引文或独立效果验证。"
+                    ]
+                },
+                {
+                    "id": "2026-12-07-02-github-1423380056-packages-dsh-live2d-mao-source",
+                    "kind": "source_inspection",
+                    "url": "https://github.com/xkk6663/dsh-live2d-mao/blob/21b9db21d0abfc974fe88b155517563d155e9c51/packages/dsh-live2d-mao/cordis.patch.yml",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/xkk6663/dsh-live2d-mao",
+                            "commit": "21b9db21d0abfc974fe88b155517563d155e9c51",
+                            "path": "packages/dsh-live2d-mao/cordis.patch.yml",
+                            "content_sha256": "25d26a84f3432ce7c4da8785837291fb94f396cd7f1d3239aad31e18fd3e564b"
+                        },
+                        {
+                            "repository_url": "https://github.com/xkk6663/dsh-live2d-mao",
+                            "commit": "21b9db21d0abfc974fe88b155517563d155e9c51",
+                            "path": "packages/dsh-live2d-mao/lib/index.js",
+                            "content_sha256": "97e488b14dc7f544d3f89e26af929906fffd78be0ff101b8a348fd6a89b1e2e5"
+                        },
+                        {
+                            "repository_url": "https://github.com/xkk6663/dsh-live2d-mao",
+                            "commit": "21b9db21d0abfc974fe88b155517563d155e9c51",
+                            "path": "packages/dsh-live2d-mao/README.md",
+                            "content_sha256": "6a69116f2ae6081b0b93ea940aa16ce7dcbae2fe4527efb638c5185ec44fe661"
+                        }
+                    ],
+                    "revision": "21b9db21d0abfc974fe88b155517563d155e9c51",
+                    "captured_at": "2026-12-07T07:01:44.269Z",
+                    "summary": "核查 packages/dsh-live2d-mao/cordis.patch.yml、packages/dsh-live2d-mao/lib/index.js、packages/dsh-live2d-mao/README.md；DSH Host 订阅、折叠事件并向独立桌宠后端推送状态，部分消息文本可形成条带或气泡。",
+                    "artifact": "data/runs/2026-12-07-02/xkk6663--dsh-live2d-mao--packages-dsh-live2d-mao/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "只读固定源，未运行桌宠、后端或向外推送会话。",
+                        "只执行本工程的统计和结构验证；没有执行目标插件、测试、安装或真实宿主验收。",
+                        "GitHub/npm 活跃度只作采集背景，未核实独立用户采用或同条件收益对照。"
+                    ]
+                }
+            ],
+            "findings": [
+                {
+                    "id": "scenario",
+                    "topic": "positioning",
+                    "basis": "interpretation",
+                    "text": "用户反复在多个桌面应用间切换，想瞥一眼获准临时任务是等待、运行、完成还是异常。",
+                    "evidence_ids": [
+                        "2026-12-07-02-github-1423380056-packages-dsh-live2d-mao-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1423380056:packages-dsh-live2d-mao",
+                            "area": "code",
+                            "fingerprint": "21b9db21d0abfc974fe88b155517563d155e9c51"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-07T07:01:44.269Z",
+                    "status": "current"
+                },
+                {
+                    "id": "mechanism",
+                    "topic": "mechanism",
+                    "basis": "supported",
+                    "text": "DSH Host 订阅、折叠事件并向独立桌宠后端推送状态，部分消息文本可形成条带或气泡。",
+                    "evidence_ids": [
+                        "2026-12-07-02-github-1423380056-packages-dsh-live2d-mao-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1423380056:packages-dsh-live2d-mao",
+                            "area": "code",
+                            "fingerprint": "21b9db21d0abfc974fe88b155517563d155e9c51"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-07T07:01:44.269Z",
+                    "status": "current"
+                },
+                {
+                    "id": "scope",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "只读固定源，未运行桌宠、后端或向外推送会话。",
+                    "evidence_ids": [
+                        "2026-12-07-02-github-1423380056-packages-dsh-live2d-mao-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1423380056:packages-dsh-live2d-mao",
+                            "area": "code",
+                            "fingerprint": "21b9db21d0abfc974fe88b155517563d155e9c51"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-07T07:01:44.269Z",
+                    "status": "current"
+                },
+                {
+                    "id": "distribution",
+                    "topic": "engineering",
+                    "basis": "supported",
+                    "text": "固定包的发布入口及依赖见下方宿主证据。",
+                    "evidence_ids": [
+                        "2026-12-07-02-github-1423380056-packages-dsh-live2d-mao-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1423380056:packages-dsh-live2d-mao",
+                            "area": "code",
+                            "fingerprint": "21b9db21d0abfc974fe88b155517563d155e9c51"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-07T07:01:44.269Z",
+                    "status": "current"
+                },
+                {
+                    "id": "dependencies",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "#### 启动与依赖\n\n| 依赖或条件 | 是否必需 | 用途 | 缺失时 |\n| --- | --- | --- | --- |\n| 目标版本 DSH 与插件入口 | 是 | DSH Host 订阅、折叠事件并向独立桌宠后端推送状态，部分消息文本可形成条带或气泡。 | 用原路径 |\n| 隔离测试资料 | 验证需要 | 约束观察与变更范围 | 保持观察结论为待证 |",
+                    "evidence_ids": [
+                        "2026-12-07-02-github-1423380056-packages-dsh-live2d-mao-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1423380056:packages-dsh-live2d-mao",
+                            "area": "code",
+                            "fingerprint": "21b9db21d0abfc974fe88b155517563d155e9c51"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-07T07:01:44.269Z",
+                    "status": "current"
+                },
+                {
+                    "id": "cost",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "#### 成本\n\n| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |\n| --- | --- | --- | --- |\n| 首次 | 独立桌宠后端 | 确认兼容 | 时间未知 |\n| 持续 | 状态推送、正文可见性 | 维护客户端 | 资源未测 |\n| 恢复 | 原生会话 | 停用连接器 | 恢复耗时未知 |",
+                    "evidence_ids": [
+                        "2026-12-07-02-github-1423380056-packages-dsh-live2d-mao-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1423380056:packages-dsh-live2d-mao",
+                            "area": "code",
+                            "fingerprint": "21b9db21d0abfc974fe88b155517563d155e9c51"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-07T07:01:44.269Z",
+                    "status": "current"
+                },
+                {
+                    "id": "adoption",
+                    "topic": "adoption",
+                    "basis": "interpretation",
+                    "text": "切多个应用的 DSH 用户可试验合成会话状态。相比频繁回看，共享桌宠可让等待态外显。看到过期状态或不宜推送的正文时回原生界面。[Q03](#research-q03)",
+                    "evidence_ids": [
+                        "2026-12-07-02-github-1423380056-packages-dsh-live2d-mao-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1423380056:packages-dsh-live2d-mao",
+                            "area": "code",
+                            "fingerprint": "21b9db21d0abfc974fe88b155517563d155e9c51"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-07T07:01:44.269Z",
+                    "status": "current"
+                },
+                {
+                    "id": "value",
+                    "topic": "business_value",
+                    "basis": "interpretation",
+                    "text": "#### 效果\n\n| 效果项 | 当前证据支持 | 尚不能确定 |\n| --- | --- | --- |\n| 现有能力 | 连接器不持有桌宠窗口，Host 订阅全局事件并维护定时器，配套程序负责呈现。 | 不清楚持续使用是否适合重复任务。 |\n| 假设目标 | 未验证假设：只读临时会话状态可以减少频繁切回次数。 | 未实际测安装负担、资源消耗或状态正确率。 |",
+                    "evidence_ids": [
+                        "2026-12-07-02-github-1423380056-packages-dsh-live2d-mao-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1423380056:packages-dsh-live2d-mao",
+                            "area": "code",
+                            "fingerprint": "21b9db21d0abfc974fe88b155517563d155e9c51"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-07T07:01:44.269Z",
+                    "status": "current"
+                },
+                {
+                    "id": "engineering",
+                    "topic": "engineering",
+                    "basis": "interpretation",
+                    "text": "正文条带。 phase 以外，正文流可以进入条带，纯文本助手答复也可进入气泡。",
+                    "evidence_ids": [
+                        "2026-12-07-02-github-1423380056-packages-dsh-live2d-mao-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1423380056:packages-dsh-live2d-mao",
+                            "area": "code",
+                            "fingerprint": "21b9db21d0abfc974fe88b155517563d155e9c51"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-07T07:01:44.269Z",
+                    "status": "current"
+                },
+                {
+                    "id": "contribution",
+                    "topic": "mechanism",
+                    "basis": "interpretation",
+                    "text": "连接器不持有桌宠窗口，Host 订阅全局事件并维护定时器，配套程序负责呈现。[Q01](#research-q01)",
+                    "evidence_ids": [
+                        "2026-12-07-02-github-1423380056-packages-dsh-live2d-mao-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1423380056:packages-dsh-live2d-mao",
+                            "area": "code",
+                            "fingerprint": "21b9db21d0abfc974fe88b155517563d155e9c51"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-07T07:01:44.269Z",
+                    "status": "current"
+                },
+                {
+                    "id": "critical_question",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "phase 以外，正文流可以进入条带，纯文本助手答复也可进入气泡。[Q02](#research-q02)",
+                    "evidence_ids": [
+                        "2026-12-07-02-github-1423380056-packages-dsh-live2d-mao-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1423380056:packages-dsh-live2d-mao",
+                            "area": "code",
+                            "fingerprint": "21b9db21d0abfc974fe88b155517563d155e9c51"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-07T07:01:44.269Z",
+                    "status": "current"
+                },
+                {
+                    "id": "innovation_hypothesis",
+                    "topic": "technical_innovation",
+                    "basis": "unverified",
+                    "text": "未验证假设：只读临时会话状态可以减少频繁切回次数。[Q03](#research-q03)",
+                    "evidence_ids": [
+                        "2026-12-07-02-github-1423380056-packages-dsh-live2d-mao-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1423380056:packages-dsh-live2d-mao",
+                            "area": "code",
+                            "fingerprint": "21b9db21d0abfc974fe88b155517563d155e9c51"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-07T07:01:44.269Z",
+                    "status": "current"
+                }
+            ],
+            "last_checked_at": "2026-12-07T07:01:44.269Z",
+            "innovation_scores": {
+                "rubric": "innovation-v1",
+                "revision": "21b9db21d0abfc974fe88b155517563d155e9c51",
+                "reviewed_at": "2026-12-07T07:01:44.269Z",
+                "status": "current",
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1423380056:packages-dsh-live2d-mao",
+                        "area": "code",
+                        "fingerprint": "21b9db21d0abfc974fe88b155517563d155e9c51"
+                    }
+                ],
+                "technical": {
+                    "criteria": {
+                        "novelty": 9,
+                        "mechanism": 15,
+                        "transferability": 10,
+                        "simplification": 8
+                    },
+                    "rationale": "新颖性 9：桌面状态显示已有；机制 15：事件折叠与定时；迁移性 10：依赖实际桌宠总线；简化度 8：减少切换的可能，以额外后端换取。[Q01](#research-q01) [Q02](#research-q02)",
+                    "basis": "interpretation",
+                    "score": 42,
+                    "evidence_ids": [
+                        "2026-12-07-02-github-1423380056-packages-dsh-live2d-mao-source"
+                    ]
+                },
+                "business": {
+                    "criteria": {
+                        "workflow": 9,
+                        "delivery": 8,
+                        "reach": 5,
+                        "economics": 4
+                    },
+                    "rationale": "工作流 9：主要是可观察便利；交付 8：只有源码；触达 5：须独立组件；经济 4：时延和资源未测。[Q01](#research-q01) [Q03](#research-q03)",
+                    "basis": "interpretation",
+                    "score": 26,
+                    "evidence_ids": [
+                        "2026-12-07-02-github-1423380056-packages-dsh-live2d-mao-source"
+                    ]
+                }
+            },
+            "recommendation": {
+                "rubric": "adoption-v1",
+                "decision": "trial",
+                "reason": "切多个应用的 DSH 用户可试验合成会话状态。相比频繁回看，共享桌宠可让等待态外显。看到过期状态或不宜推送的正文时回原生界面。",
+                "criteria": {
+                    "scenario": {
+                        "score": 15,
+                        "rationale": "[Q01](#research-q01) 有具体合成多会话目标，高于偶发用途 8；需求必要性是推断，停 15，不到 23。"
+                    },
+                    "advantage": {
+                        "score": 6,
+                        "rationale": "[Q02](#research-q02) 侧重额外可见位置，原 DSH 已可查，取 6；有真实状态推送高于 0，不足 13。"
+                    },
+                    "evidence": {
+                        "score": 13,
+                        "rationale": "[Q02](#research-q02) 固定源码覆盖实际正文与失败诊断，较 6 更齐；未跑，限 13。"
+                    },
+                    "cost": {
+                        "score": 5,
+                        "rationale": "[Q03](#research-q03) 原生可退，但桌宠与服务器安装、正文权限维护无法轻量化，5，未到 10。"
+                    }
+                },
+                "score": 39,
+                "revision": "21b9db21d0abfc974fe88b155517563d155e9c51",
+                "reviewed_at": "2026-12-07T07:01:44.269Z",
+                "status": "current",
+                "evaluator": "ai",
+                "evidence_ids": [
+                    "2026-12-07-02-github-1423380056-packages-dsh-live2d-mao-source"
+                ],
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1423380056:packages-dsh-live2d-mao",
+                        "area": "code",
+                        "fingerprint": "21b9db21d0abfc974fe88b155517563d155e9c51"
+                    }
+                ]
+            }
+        },
+        "publication.records": {
+            "id": "github:1423380056:packages-dsh-live2d-mao",
+            "repository": "xkk6663/dsh-live2d-mao",
+            "path": "packages/dsh-live2d-mao",
+            "revision": "21b9db21d0abfc974fe88b155517563d155e9c51",
+            "fingerprints": {
+                "directory": "6dda1dfe9bbe6c1d63f71c68a2b08814b94deb2ecc3c94cbebeabab79a4e4b7e",
+                "code": "21b9db21d0abfc974fe88b155517563d155e9c51",
+                "maintenance": "30d522c09b122f86addd27ef1823c9f43046685f01a631dba02bcb53553eff03"
+            },
+            "source_urls": [
+                "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin"
+            ],
+            "status": "complete",
+            "checked_at": "2026-12-07T06:30:03Z",
+            "analysis_sha256": "9e22068be14c40fa266c05f162a6caeb0af27c30e10d08815f11cc06dfd3c859"
+        },
+        "publication.metadata": "data/catalog/xkk6663--dsh-live2d-mao--packages-dsh-live2d-mao/meta.json",
+        "publication.summaries": {
+            "text": "DSH Host 订阅、折叠事件并向独立桌宠后端推送状态，部分消息文本可形成条带或气泡。",
+            "revision": "21b9db21d0abfc974fe88b155517563d155e9c51",
+            "source_url": "https://github.com/xkk6663/dsh-live2d-mao/blob/21b9db21d0abfc974fe88b155517563d155e9c51/packages/dsh-live2d-mao/README.md"
+        },
+        "publication.capabilities": {
+            "revision": "21b9db21d0abfc974fe88b155517563d155e9c51",
+            "items": {
+                "事件监听": "会话事件和输出条带",
+                "Host 路由": "连接器只读诊断",
+                "后台": "状态与心跳推送"
+            },
+            "table": "| 能力 | 主要用途 | 使用条件与边界 |\n| --- | --- | --- |\n| 事件监听 | 聚合 DSH 状态 | 依赖可用会话 |\n| 后台 | 推送到独立桌宠 | 仅获准处理状态及文本 |"
+        },
+        "publication.advice": {
+            "revision": "21b9db21d0abfc974fe88b155517563d155e9c51",
+            "text": "切多个应用的 DSH 用户可试验合成会话状态。相比频繁回看，共享桌宠可让等待态外显。看到过期状态或不宜推送的正文时回原生界面。[Q03](#research-q03)"
+        },
+        "registry": "data/plugins/xkk6663--dsh-live2d-mao--packages-dsh-live2d-mao",
+        "reports": "# Live2D Mao\n\n> DSH Host 订阅、折叠事件并向独立桌宠后端推送状态，部分消息文本可形成条带或气泡。\n\n## 研究范围\n\n- **仓库**：[xkk6663/dsh-live2d-mao](https://github.com/xkk6663/dsh-live2d-mao)\n- **版本号**：1.4.0（[固定提交 21b9db21d0abfc974fe88b155517563d155e9c51](https://github.com/xkk6663/dsh-live2d-mao/tree/21b9db21d0abfc974fe88b155517563d155e9c51)）\n- **版本日期**：2026-11-01（固定提交日期，北京时间；不是包发布日期）\n\n## 结论状态\n\n已确认固定源码中的接线、处理条件和范围，实际运行及采用效果未验证。\n\n## 洞察短评\n\n- **用途**：用户反复在多个桌面应用间切换，想瞥一眼获准临时任务是等待、运行、完成还是异常。\n- **亮点**：连接器不持有桌宠窗口，Host 订阅全局事件并维护定时器，配套程序负责呈现。[Q01](#research-q01)\n- **思考**：phase 以外，正文流可以进入条带，纯文本助手答复也可进入气泡。[Q02](#research-q02)\n- **建议**：未验证假设：只读临时会话状态可以减少频繁切回次数。[Q03](#research-q03)\n\n采用建议：切多个应用的 DSH 用户可试验合成会话状态。相比频繁回看，共享桌宠可让等待态外显。看到过期状态或不宜推送的正文时回原生界面。[Q03](#research-q03)\n\n## 核心贡献\n\n连接器不持有桌宠窗口，Host 订阅全局事件并维护定时器，配套程序负责呈现。[Q01](#research-q01)\n\n## 关键质疑\n\nphase 以外，正文流可以进入条带，纯文本助手答复也可进入气泡。[Q02](#research-q02)\n\n<a id=\"innovation\"></a>\n\n## 重点创新推演与最小验证\n\n未验证假设：只读临时会话状态可以减少频繁切回次数。[Q03](#research-q03)\n\n以自有合成后端对比两次状态变化及独立 DSH 显示。\n\n## 场景与替代办法\n\n用户反复在多个桌面应用间切换，想瞥一眼获准临时任务是等待、运行、完成还是异常。\n\n查看 DSH 原生会话或原生状态通知。\n\n## 依赖与流程\n\n#### 启动与依赖\n\n| 依赖或条件 | 是否必需 | 用途 | 缺失时 |\n| --- | --- | --- | --- |\n| 目标版本 DSH 与插件入口 | 是 | DSH Host 订阅、折叠事件并向独立桌宠后端推送状态，部分消息文本可形成条带或气泡。 | 用原路径 |\n| 隔离测试资料 | 验证需要 | 约束观察与变更范围 | 保持观察结论为待证 |\n\n#### 启动步骤\n\n| 步骤 | 执行者与动作 | 成功判据或失败处理 |\n| --- | --- | --- |\n| 确定基准 | 查看 DSH 原生会话或原生状态通知。 | 确认原状态 |\n| 检查代表路径 | 切多个应用的 DSH 用户可试验合成会话状态。 | 作者确立窗体依赖。 |\n| 对照和恢复 | 以自有合成后端对比两次状态变化及独立 DSH 显示。 | 不清楚持续使用是否适合重复任务。 |\n\n## 成本与效果\n\n#### 成本\n\n| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |\n| --- | --- | --- | --- |\n| 首次 | 独立桌宠后端 | 确认兼容 | 时间未知 |\n| 持续 | 状态推送、正文可见性 | 维护客户端 | 资源未测 |\n| 恢复 | 原生会话 | 停用连接器 | 恢复耗时未知 |\n\n#### 效果\n\n| 效果项 | 当前证据支持 | 尚不能确定 |\n| --- | --- | --- |\n| 现有能力 | 连接器不持有桌宠窗口，Host 订阅全局事件并维护定时器，配套程序负责呈现。 | 不清楚持续使用是否适合重复任务。 |\n| 假设目标 | 未验证假设：只读临时会话状态可以减少频繁切回次数。 | 未实际测安装负担、资源消耗或状态正确率。 |\n\n## 研究问题与完整回答\n\n**插件研究总目标**：经常切离 DSH 的桌面用户能否从桌宠读到可靠状态，并清楚哪些正文会离开会话界面？\n\n<a id=\"research-q01\"></a>\n\n### Q01 · 显示的状态来自哪里，和另一个会话怎样区分？\n\n**研究主题**：场景与需求、功能与机制、贡献与相对优势\n\n#### 完整回答\n\n连接器不持有桌宠窗口，Host 订阅全局事件并维护定时器，配套程序负责呈现。对两个合成会话分别置等待、结束，验收应核对桌宠新旧状态、原会话和关闭时不再保留过期气泡。只读状态页可对照推送诊断。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[packages/dsh-live2d-mao/cordis.patch.yml:14-16](https://github.com/xkk6663/dsh-live2d-mao/blob/21b9db21d0abfc974fe88b155517563d155e9c51/packages/dsh-live2d-mao/cordis.patch.yml#L14-L16)\n\n挂载独立桌宠连接器。\n\n```text\n- insert:\n    - id: dsh-live2d-mao\n      name: dsh-live2d-mao\n```\n\n**依据 2 · 源码核查**：[packages/dsh-live2d-mao/lib/index.js:142-154](https://github.com/xkk6663/dsh-live2d-mao/blob/21b9db21d0abfc974fe88b155517563d155e9c51/packages/dsh-live2d-mao/lib/index.js#L142-L154)\n\n订阅宿主事件并启心跳。\n\n<details>\n<summary>查看原文（13行）</summary>\n\n```text\n      // ── 6.2 事件订阅：DSH session 事件 → facts → phase ──\n      // ⚠ 首参是 session、第二个才是 event（源码三处一致，见 docs/M7-协议测绘-源码级.md §1）。\n      // ⚠ `{global:true}`：不加只能拿到本插件作用域内的事件，多 session 收不全（M7 7.4 必须）。\n      const disposers = []\n      safeCall(() => {\n        disposers.push(ctx.on('session/event', (session, event) => {\n          safeCall(() => connector.handleSessionEvent(session, event))\n        }, { global: true }))\n      })\n\n      // ── 6.5 推送：定时器（同 phase 补发 + 心跳）──\n      const stopTimers = connector.startTimers()\n      disposers.push(stopTimers)\n```\n\n</details>\n\n**依据 3 · 源码核查**：[packages/dsh-live2d-mao/lib/index.js:272-281](https://github.com/xkk6663/dsh-live2d-mao/blob/21b9db21d0abfc974fe88b155517563d155e9c51/packages/dsh-live2d-mao/lib/index.js#L272-L281)\n\n实际注册 DSH Web 路由。\n\n<details>\n<summary>查看原文（10行）</summary>\n\n```text\n      /** 统一注册入口：所有路由自动套上信任栅栏（照抄 whale `registerRoute`）。 */\n      function registerRoute(route) {\n        const inner = route && route.handler\n        const wrapped = Object.assign({}, route, {\n          handler: async (req, res) => {\n            if (gate.rejected(req, res)) return\n            return inner(req, res)\n          },\n        })\n        return ctx.webServer.register(wrapped)\n```\n\n</details>\n\n**依据 4 · 源码核查**：[packages/dsh-live2d-mao/lib/index.js:215-224](https://github.com/xkk6663/dsh-live2d-mao/blob/21b9db21d0abfc974fe88b155517563d155e9c51/packages/dsh-live2d-mao/lib/index.js#L215-L224)\n\n轮结束移除气泡。\n\n<details>\n<summary>查看原文（10行）</summary>\n\n```text\n      // turn/end → 移除该 session 的气泡（会话已结束，不再需要占窗位）\n      safeCall(() => {\n        disposers.push(ctx.on('session/event', (session, event) => {\n          safeCall(() => {\n            if (!event || event.type !== 'turn/end') return\n            bubbles.remove(session)\n            const a = bubbles.active()\n            if (a !== lastBubbleActive) {\n              lastBubbleActive = a\n              if (a) {\n```\n\n</details>\n\n**依据 5 · 作者声明**：[packages/dsh-live2d-mao/README.md:3-12](https://github.com/xkk6663/dsh-live2d-mao/blob/21b9db21d0abfc974fe88b155517563d155e9c51/packages/dsh-live2d-mao/README.md#L3-L12)\n\n作者确立窗体依赖。\n\n<details>\n<summary>查看原文（10行）</summary>\n\n```text\nDSH 专用 Live2D 桌宠连接器 —— 把 DeepSeek Harness 的实时工作状态，推给一只住在你桌面上的 Live2D 看板娘。\n\n> ⚠ 本插件是**连接器**：它只负责「把 DSH 在干什么」推给桌宠，**不持有窗口**。\n> 桌宠本体（Live2D 渲染窗口）由配套的桌宠程序提供，二者通过 12 态状态总线对接。\n\n## 它做什么\n\n- 订阅 DSH 会话事件（`session/event`、`agent/assistant-stream`）\n- 折叠成 12 态 phase（规划 / 思考中 / 执行工具 / 回复中 / 聆听中 / 说话中 / 待确认 / 完成 / 出错 / 暂停 / 待机 / 在线）\n- 经 HTTP 推送到桌宠总线（`POST /api/plugin/dsh/ingest`）\n```\n\n</details>\n\n<a id=\"research-q02\"></a>\n\n### Q02 · 是否确实只发 phase？没有后端或目标不明怎么办？\n\n**研究主题**：缺陷与关键质疑、依赖、兼容与流程、工程质量与复用\n\n#### 完整回答\n\nphase 以外，正文流可以进入条带，纯文本助手答复也可进入气泡。宿主 Web 路由检查和内容发往连接器的投递是不同路径；本地后端仍存在正文副本风险。故障后应回 DSH 原生状态，不能把心跳解读为通知到达。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[packages/dsh-live2d-mao/lib/index.js:161-178](https://github.com/xkk6663/dsh-live2d-mao/blob/21b9db21d0abfc974fe88b155517563d155e9c51/packages/dsh-live2d-mao/lib/index.js#L161-L178)\n\n正文条带。\n\n<details>\n<summary>查看原文（18行）</summary>\n\n```text\n      // ── 7.1 逐 token：`agent/assistant-stream` ──\n      // 帧结构见 lib/stream.js 头部注释（含\"不需要 session/follow\"的修正说明）。\n      const assembler = createStreamAssembler()\n      safeCall(() => {\n        disposers.push(ctx.on('agent/assistant-stream', (payload) => {\n          safeCall(() => {\n            const frame = payload && payload.frame ? payload.frame : payload\n            const parsed = parseStreamFrame(frame, { session: sessionIdOf(payload && payload.session) })\n            // parseStreamFrame 已把 reasoning-chunks / tool-call-chunks 挡掉；\n            // 返回 null 即\"本帧不外发\"，直接丢。\n            if (!parsed) return\n            assembler.push(parsed)\n            // 流式正文走**横条**（7.6 ①），不走气泡 —— 与说话气泡互斥\n            strip.pushStream(parsed.final_text, {\n              sessionId: parsed.session, append: true, sticky: true,\n            })\n          })\n        }, { global: true }))\n```\n\n</details>\n\n**依据 2 · 源码核查**：[packages/dsh-live2d-mao/lib/index.js:193-209](https://github.com/xkk6663/dsh-live2d-mao/blob/21b9db21d0abfc974fe88b155517563d155e9c51/packages/dsh-live2d-mao/lib/index.js#L193-L209)\n\n气泡发纯文本。\n\n<details>\n<summary>查看原文（17行）</summary>\n\n```text\n            // 只喂\"纯文本 assistant 消息\"（带 tool-call 块的是工具调用，不冒泡正文）\n            if (!event || event.type !== 'assistant/message') return\n            const data = event.data && typeof event.data === 'object' ? event.data : {}\n            if (!isTextOnlyMessage(data)) return\n            const text = extractText(data).trim()\n            if (!text) return\n            const res = bubbles.push(session, { text, phase: 'streaming' })\n            // 活跃者变化 → 投递新活跃者的最近一句话\n            if (res.accepted && res.active && res.active !== lastBubbleActive) {\n              lastBubbleActive = res.active\n              const activeText = bubbles.textOf(res.active)\n              if (activeText) {\n                // 气泡存活时长交给桌宠主体（pushBubble duration 0 = 主体默认）\n                Promise.resolve()\n                  .then(() => pusher.pushBubble(activeText, 0))\n                  .catch(() => {})\n              }\n```\n\n</details>\n\n**依据 3 · 源码核查**：[packages/dsh-live2d-mao/lib/index.js:309-320](https://github.com/xkk6663/dsh-live2d-mao/blob/21b9db21d0abfc974fe88b155517563d155e9c51/packages/dsh-live2d-mao/lib/index.js#L309-L320)\n\n读取连接器和推送诊断。\n\n<details>\n<summary>查看原文（12行）</summary>\n\n```text\n      // 只读诊断：桌宠连接器当前状态（排障主入口）\n      safeCall(() => registerRoute({\n        method: 'GET',\n        path: '/dsh-live2d-mao/status',\n        handler: async (req, res) => json(res, 200, {\n          ok: true,\n          // plugin = 插件自身身份（dsh-live2d-mao）；bus_agent_id = 它在桌宠总线上代表谁（dsh）\n          plugin: { id: PLUGIN_ID, name: PLUGIN_NAME, accent: AGENT_ACCENT },\n          bus_agent_id: AGENT_ID,\n          connector: connector.snapshot(),\n          push: pusher.diagnostics(),\n          fence: gate.snapshot(),\n```\n\n</details>\n\n#### 缺口\n\n- 未测后端容错、消息可见性和多个会话竞争。\n  **影响**：不能当作仅元数据或审批与任务终态确认。\n  **进一步探讨**：只用自有隔离后端及合成文本观察线路。\n\n<a id=\"research-q03\"></a>\n\n### Q03 · 桌宠比看原会话能减少多少切换？\n\n**研究主题**：效果与总成本、新假设与验证、采用判断\n\n#### 完整回答\n\n未验证假设：只读临时会话状态可以减少频繁切回次数。首次需要独立桌宠和后端，持续核正文推送范围、闲置和计时器，失败回 DSH。分别量准备、每次观察和停用后的退回耗时，均未知。\n\n#### 证据与依据\n\n**依据 1 · 作者声明**：[packages/dsh-live2d-mao/README.md:20-23](https://github.com/xkk6663/dsh-live2d-mao/blob/21b9db21d0abfc974fe88b155517563d155e9c51/packages/dsh-live2d-mao/README.md#L20-L23)\n\n宿主外依赖。\n\n```text\n## 依赖\n\n- 一个在 `http://127.0.0.1:8000` 上运行、带 `/api/plugin/dsh/*` 路由的桌宠后端\n- 桌宠窗口本身（配套程序，不随本插件分发）\n```\n\n**依据 2 · 源码核查**：[packages/dsh-live2d-mao/lib/index.js:249-257](https://github.com/xkk6663/dsh-live2d-mao/blob/21b9db21d0abfc974fe88b155517563d155e9c51/packages/dsh-live2d-mao/lib/index.js#L249-L257)\n\n资源回收。\n\n```text\n      //   `projectionService` 保留：capabilities 路由用它如实报告该能力是否可用；\n      //   `lib/projections.js` 与它的测试也保留（未来接「上下文压力/用量」UI 时直接用）。\n      const projectionService = safeCall(\n        () => ctx.get?.('sessionProjections') || ctx.sessionProjections, null)\n\n      // 热重载/卸载时必须清干净：否则定时器与监听器泄漏到下一次 apply\n      safeCall(() => root.effect(() => () => {\n        for (const d of disposers) safeCall(d)\n      }))\n```\n\n#### 缺口\n\n- 未实际测安装负担、资源消耗或状态正确率。\n  **影响**：不清楚持续使用是否适合重复任务。\n  **进一步探讨**：以自有合成后端对比两次状态变化及独立 DSH 显示。\n\n## 工程统计\n\n统计范围：git tracked files at exact commit; component scope only；组件：packages/dsh-live2d-mao；内容摘要：c7670d65261f9e6b13212b054c990ed0ba30c19475f6eb86a5775b9f0a4f143b。sloc 0.3.2，TypeScript 5.9.3。\n\n仅统计 Markdown 和指定的 JavaScript／TypeScript 扩展名；Python 等其他语言不纳入，表格不代表全语言代码规模。\n\n| 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |\n|---|---|---:|---:|---:|---:|---:|\n| .js | source | 15 | 2967 | 1670 | 1065 | — |\n| .md | source | 2 | 41 | — | — | 512 |\n| .js | test | 11 | 2876 | 2246 | 338 | — |\n\n排除 0 项，解析错误 0 项；默认排除规则是启发式，源文件与打包产物可能重复，不能从行数推算原创量或工时。Markdown 字数与代码行分别计量，未知不填0。\n\n## 能力清单\n\n| 能力 | 主要用途 | 使用条件与边界 |\n| --- | --- | --- |\n| 事件监听 | 聚合 DSH 状态 | 依赖可用会话 |\n| 后台 | 推送到独立桌宠 | 仅获准处理状态及文本 |\n\n## 工程亮点\n\n正文条带。 phase 以外，正文流可以进入条带，纯文本助手答复也可进入气泡。\n\n## 验证与边界\n\n- 已检查：作者 README、包清单、源码路径 packages/dsh-live2d-mao/cordis.patch.yml、packages/dsh-live2d-mao/lib/index.js、packages/dsh-live2d-mao/README.md 及固定范围 inventory；组件：packages/dsh-live2d-mao。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。\n- 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。\n- 边界：只读固定源，未运行桌宠、后端或向外推送会话。\n- 下一步：以自有合成后端对比两次状态变化及独立 DSH 显示。\n"
+    },
+    "artifacts": {
+        "data/runs/2026-12-07-02/xkk6663--dsh-live2d-mao--packages-dsh-live2d-mao/REVIEWED-SOURCE.json": {
+            "content": "{\n  \"repository\": \"xkk6663/dsh-live2d-mao\",\n  \"revision\": \"21b9db21d0abfc974fe88b155517563d155e9c51\",\n  \"component\": \"packages/dsh-live2d-mao\",\n  \"inspected_paths\": [\n    \"packages/dsh-live2d-mao/README.md\",\n    \"packages/dsh-live2d-mao/package.json\",\n    \"README.md\",\n    \"packages/dsh-live2d-mao/cordis.patch.yml\",\n    \"packages/dsh-live2d-mao/lib/index.js\"\n  ],\n  \"research_questions\": {\n    \"goal\": \"经常切离 DSH 的桌面用户能否从桌宠读到可靠状态，并清楚哪些正文会离开会话界面？\",\n    \"questions\": [\n      {\n        \"id\": \"Q01\",\n        \"topics\": [\n          \"scenario\",\n          \"mechanism\",\n          \"contribution\"\n        ],\n        \"question\": \"显示的状态来自哪里，和另一个会话怎样区分？\",\n        \"answer\": \"连接器不持有桌宠窗口，Host 订阅全局事件并维护定时器，配套程序负责呈现。对两个合成会话分别置等待、结束，验收应核对桌宠新旧状态、原会话和关闭时不再保留过期气泡。只读状态页可对照推送诊断。\",\n        \"status\": \"answered\",\n        \"evidence\": [\n          {\n            \"source_path\": \"packages/dsh-live2d-mao/cordis.patch.yml\",\n            \"line_start\": 14,\n            \"line_end\": 16,\n            \"observation\": \"挂载独立桌宠连接器。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"packages/dsh-live2d-mao/lib/index.js\",\n            \"line_start\": 142,\n            \"line_end\": 154,\n            \"observation\": \"订阅宿主事件并启心跳。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"packages/dsh-live2d-mao/lib/index.js\",\n            \"line_start\": 272,\n            \"line_end\": 281,\n            \"observation\": \"实际注册 DSH Web 路由。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"packages/dsh-live2d-mao/lib/index.js\",\n            \"line_start\": 215,\n            \"line_end\": 224,\n            \"observation\": \"轮结束移除气泡。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"packages/dsh-live2d-mao/README.md\",\n            \"line_start\": 3,\n            \"line_end\": 12,\n            \"observation\": \"作者确立窗体依赖。\",\n            \"kind\": \"author_claim\"\n          }\n        ],\n        \"unknowns\": []\n      },\n      {\n        \"id\": \"Q02\",\n        \"topics\": [\n          \"limitations\",\n          \"dependencies\",\n          \"engineering\"\n        ],\n        \"question\": \"是否确实只发 phase？没有后端或目标不明怎么办？\",\n        \"answer\": \"phase 以外，正文流可以进入条带，纯文本助手答复也可进入气泡。宿主 Web 路由检查和内容发往连接器的投递是不同路径；本地后端仍存在正文副本风险。故障后应回 DSH 原生状态，不能把心跳解读为通知到达。\",\n        \"status\": \"partial\",\n        \"evidence\": [\n          {\n            \"source_path\": \"packages/dsh-live2d-mao/lib/index.js\",\n            \"line_start\": 161,\n            \"line_end\": 178,\n            \"observation\": \"正文条带。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"packages/dsh-live2d-mao/lib/index.js\",\n            \"line_start\": 193,\n            \"line_end\": 209,\n            \"observation\": \"气泡发纯文本。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"packages/dsh-live2d-mao/lib/index.js\",\n            \"line_start\": 309,\n            \"line_end\": 320,\n            \"observation\": \"读取连接器和推送诊断。\",\n            \"kind\": \"source_inspection\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"未测后端容错、消息可见性和多个会话竞争。\",\n            \"impact\": \"不能当作仅元数据或审批与任务终态确认。\",\n            \"next_step\": \"只用自有隔离后端及合成文本观察线路。\"\n          }\n        ]\n      },\n      {\n        \"id\": \"Q03\",\n        \"topics\": [\n          \"cost\",\n          \"hypothesis\",\n          \"adoption\"\n        ],\n        \"question\": \"桌宠比看原会话能减少多少切换？\",\n        \"answer\": \"未验证假设：只读临时会话状态可以减少频繁切回次数。首次需要独立桌宠和后端，持续核正文推送范围、闲置和计时器，失败回 DSH。分别量准备、每次观察和停用后的退回耗时，均未知。\",\n        \"status\": \"partial\",\n        \"evidence\": [\n          {\n            \"source_path\": \"packages/dsh-live2d-mao/README.md\",\n            \"line_start\": 20,\n            \"line_end\": 23,\n            \"observation\": \"宿主外依赖。\",\n            \"kind\": \"author_claim\"\n          },\n          {\n            \"source_path\": \"packages/dsh-live2d-mao/lib/index.js\",\n            \"line_start\": 249,\n            \"line_end\": 257,\n            \"observation\": \"资源回收。\",\n            \"kind\": \"source_inspection\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"未实际测安装负担、资源消耗或状态正确率。\",\n            \"impact\": \"不清楚持续使用是否适合重复任务。\",\n            \"next_step\": \"以自有合成后端对比两次状态变化及独立 DSH 显示。\"\n          }\n        ]\n      }\n    ]\n  },\n  \"files\": [\n    {\n      \"path\": \"packages/dsh-live2d-mao/README.md\",\n      \"content\": \"# DSH-Live2D-Mao\\n\\nDSH 专用 Live2D 桌宠连接器 —— 把 DeepSeek Harness 的实时工作状态，推给一只住在你桌面上的 Live2D 看板娘。\\n\\n> ⚠ 本插件是**连接器**：它只负责「把 DSH 在干什么」推给桌宠，**不持有窗口**。\\n> 桌宠本体（Live2D 渲染窗口）由配套的桌宠程序提供，二者通过 12 态状态总线对接。\\n\\n## 它做什么\\n\\n- 订阅 DSH 会话事件（`session/event`、`agent/assistant-stream`）\\n- 折叠成 12 态 phase（规划 / 思考中 / 执行工具 / 回复中 / 聆听中 / 说话中 / 待确认 / 完成 / 出错 / 暂停 / 待机 / 在线）\\n- 经 HTTP 推送到桌宠总线（`POST /api/plugin/dsh/ingest`）\\n\\n## 安装\\n\\n```bash\\ndsh plugin --profile web add dsh-live2d-mao\\n```\\n\\n## 依赖\\n\\n- 一个在 `http://127.0.0.1:8000` 上运行、带 `/api/plugin/dsh/*` 路由的桌宠后端\\n- 桌宠窗口本身（配套程序，不随本插件分发）\\n\\n## 许可\\n\\nMIT。见仓库根 `LICENSE`。\\n\"\n    },\n    {\n      \"path\": \"packages/dsh-live2d-mao/package.json\",\n      \"content\": \"{\\n  \\\"name\\\": \\\"dsh-live2d-mao\\\",\\n  \\\"version\\\": \\\"1.4.0\\\",\\n  \\\"description\\\": \\\"DSH-Live2D-Mao —— DSH 专用 Live2D 桌宠连接器：把 DSH 会话事件推导为 12 态 phase 并推给桌宠总线（只推事件，不持有窗口）\\\",\\n  \\\"keywords\\\": [\\n    \\\"dsh\\\",\\n    \\\"dsh-plugin\\\",\\n    \\\"deepseek-harness\\\",\\n    \\\"dsh-live2d-mao\\\",\\n    \\\"live2d\\\",\\n    \\\"desktop-pet\\\",\\n    \\\"companion\\\"\\n  ],\\n  \\\"type\\\": \\\"module\\\",\\n  \\\"main\\\": \\\"lib/index.js\\\",\\n  \\\"icon\\\": \\\"./icon.png\\\",\\n  \\\"files\\\": [\\n    \\\"lib\\\",\\n    \\\"!lib/push/transports/mock.js\\\",\\n    \\\"cordis.patch.yml\\\",\\n    \\\"README.md\\\",\\n    \\\"PROVENANCE.md\\\",\\n    \\\"icon.png\\\",\\n    \\\"screenshots.json\\\",\\n    \\\"assets\\\"\\n  ],\\n  \\\"dsh\\\": {\\n    \\\"bundle\\\": {\\n      \\\"patch\\\": \\\"./cordis.patch.yml\\\"\\n    }\\n  },\\n  \\\"scripts\\\": {\\n    \\\"test\\\": \\\"node --test \\\\\\\"test/*.test.js\\\\\\\"\\\",\\n    \\\"test:fast\\\": \\\"node --test \\\\\\\"test/!(e2e-*).test.js\\\\\\\"\\\",\\n    \\\"test:e2e\\\": \\\"node --test \\\\\\\"test/e2e-*.test.js\\\\\\\"\\\"\\n  },\\n  \\\"license\\\": \\\"MIT\\\"\\n}\\n\"\n    },\n    {\n      \"path\": \"README.md\",\n      \"content\": \"<div align=\\\"center\\\">\\r\\n\\r\\n<img src=\\\"docs/images/plugin-avatar.png\\\" width=\\\"140\\\" alt=\\\"Mao-pet\\\" />\\r\\n\\r\\n<h1>Mao-pet · DSH 专用 Live2D 桌宠</h1>\\r\\n\\r\\n<p><b>把 DeepSeek Harness 的工作状态，变成一只住在你桌面上的 Live2D 看板娘。</b></p>\\r\\n\\r\\n<p>她不是贴图，是<b>会呼吸、会看你、会跟着 DSH 干活动起来</b>的桌宠。</p>\\r\\n\\r\\n<a href=\\\"https://github.com/xkk6663/dsh-live2d-mao\\\"><img src=\\\"https://img.shields.io/badge/platform-Windows-0078D6\\\" alt=\\\"platform\\\" /></a>\\r\\n<a href=\\\"https://github.com/xkk6663/dsh-live2d-mao\\\"><img src=\\\"https://img.shields.io/badge/agent-DSH%20only-orange\\\" alt=\\\"agent\\\" /></a>\\r\\n<a href=\\\"https://github.com/xkk6663/dsh-live2d-mao\\\"><img src=\\\"https://img.shields.io/badge/Live2D-Cubism%204-ff69b4\\\" alt=\\\"Live2D\\\" /></a>\\r\\n<a href=\\\"https://github.com/xkk6663/dsh-live2d-mao\\\"><img src=\\\"https://img.shields.io/badge/%E5%B7%A5%E4%BD%9C%E7%8A%B6%E6%80%81-12%20%E6%80%81-4F6BED\\\" alt=\\\"phase\\\" /></a>\\r\\n<a href=\\\"https://github.com/xkk6663/dsh-live2d-mao\\\"><img src=\\\"https://img.shields.io/badge/license-MIT-2ca02c\\\" alt=\\\"license\\\" /></a>\\r\\n\\r\\n</div>\\r\\n\\r\\n---\\r\\n\\r\\n![主界面展示](docs/images/hero-dsh-desktop.jpg)\\r\\n\\r\\n> 右下角就是她。你在 DSH 里敲需求，她在旁边 `思考中 → 执行工具 → 完成`，\\r\\n> 头顶徽标实时告诉你「DSH 现在在干嘛」。\\r\\n\\r\\n---\\r\\n\\r\\n## 🎯 为什么选这只\\r\\n\\r\\n市面上的桌宠大多停在「有个立绘在屏幕上飘」。这只的不同在于——**它真的知道 DSH 在干什么**。\\r\\n\\r\\n| | 常见桌宠 | **Mao-pet** |\\r\\n|---|---|---|\\r\\n| 状态粒度 | 「思考 / 工作」两三态 | **12 态**，细到「正在用哪个工具」 |\\r\\n| 状态来源 | 定时器 / 假的循环 | **DSH 真实事件**（会话日志 + 插件事件），跟着轮次走 |\\r\\n| 需要 API Key？ | 有的要填 key 才能用 | **完全不需要**，只读本机日志，不碰云端 |\\r\\n| 回复正文 | 塞进小气泡，几秒就被冲掉 | **独立流式横条**：逐 token、可换行、可滚动看历史 |\\r\\n| 拿到工具信息 | 一般不知道 | 气泡直接说「正在用 `read` 干活…」 |\\r\\n| DSH 专属性 | 跨 Agent 通用，适配浅 | **只为 DSH 做**，12 态、审批态、子会话都是 DSH 原生概念 |\\r\\n\\r\\n**装完不用配任何东西**：DSH 跑起来 → 桌宠就开始跟着动。没有账号、没有 key、没有云端往返。\\r\\n\\r\\n---\\r\\n\\r\\n## ✨ 核心亮点\\r\\n\\r\\n| | 能力 | 说明 |\\r\\n|---|---|---|\\r\\n| 🎭 | **真 · Live2D** | PixiJS + Cubism 4 骨骼动画，不是 GIF/序列帧。待机呼吸、眨眼、视线跟随、动作表情全部实时驱动 |\\r\\n| 🐳 | **8 款内置形象** | DSH 专用（**大肥鱼**、**DeepSeek娘**）+ Live2D 官方免费 6 款，开箱即用；也支持导入自己的模型 |\\r\\n| 🎨 | **自定义动作与表情** | 每个模型可逐槽位绑定动作/表情（思考、观察、聆听、开心、害羞…），DSH 的工作状态会真实驱动它们 |\\r\\n| 👀 | **视线跟随鼠标** | 她的眼睛一直跟着你的光标走，转头、侧目都是真的骨骼动画 |\\r\\n| 📡 | **DSH 工作状态实时显示** | **12 态**语义总线：规划 / 思考中 / 执行工具 / 回复中 / 聆听中 / 说话中 / 待确认 / 完成 / 出错 / 暂停 / 待机 / 在线 |\\r\\n| 💬 | **工具状态气泡** | 「正在用 `read` 干活…」——她亲口告诉你 DSH 正在调什么工具 |\\r\\n| 📜 | **流式横条** | DSH 的回答逐字铺在一条可拖动、可拉伸、可换肤的横条上，**单行滚动 / 多行可翻历史** |\\r\\n| 🖱️ | **拖动交互反馈** | 拖拽带**惯性滑行**、按压有 Q 弹 + 音效，还能锁定位置、Shift 防误拖 |\\r\\n| 🔊 | **7 类事件音效** | 按压 / 松开 / 切换 / 任务结束 / 提问 / 授权 / 异常，内置小黄鸭、Minecraft 经验球等原版音效，可逐事件换片段 |\\r\\n| 🎚️ | **不透明度可调** | 10%~100% 任意调，摸鱼时让她淡一点 |\\r\\n\\r\\n---\\r\\n\\r\\n## 📸 功能展示\\r\\n\\r\\n### 1️⃣ DSH 工作状态实时显示\\r\\n\\r\\n她在 DSH 里干活时，桌宠头顶会实时显示当前阶段——**这是同类桌宠里最细的粒度**（多数只有「思考/工作」两态）。\\r\\n\\r\\n<table>\\r\\n<tr>\\r\\n<td width=\\\"50%\\\"><img src=\\\"docs/images/tool-bubble.jpg\\\" alt=\\\"思考干活中\\\" /></td>\\r\\n<td width=\\\"50%\\\"><img src=\\\"docs/images/phase-complete.jpg\\\" alt=\\\"完成状态\\\" /></td>\\r\\n</tr>\\r\\n<tr>\\r\\n<td align=\\\"center\\\"><b>执行工具中</b><br />徽标「DSH · 思考中」+ 气泡「正在用 <code>read</code> 干活…」</td>\\r\\n<td align=\\\"center\\\"><b>完成</b><br />徽标变绿「DSH · 完成」，一轮干完</td>\\r\\n</tr>\\r\\n</table>\\r\\n\\r\\n**完整 12 态**（徽标颜色可在 DSH 面板逐项自定义）：\\r\\n\\r\\n| 阶段 | 含义 | 桌宠表现 |\\r\\n|---|---|---|\\r\\n| `planning` | 规划 | 思考动画 + 徽标 |\\r\\n| `thinking` | 思考中 | 思考动画 + 徽标 |\\r\\n| `executing_tool` | 执行工具 | 观察动作 + 徽标 |\\r\\n| `streaming` | 回复中 | 回应动画 + 横条逐字输出 |\\r\\n| `waiting_input` | 聆听中 | 聆听动作 + 徽标 |\\r\\n| `voice` | 说话中 | 说话口型（预留态） |\\r\\n| `awaiting_approval` | 待确认 | 回应动作 + 徽标 |\\r\\n| `complete` / `error` / `paused` / `idle` / `heartbeat` | 完成 / 出错 / 暂停 / 待机 / 在线 | 待机动画，无徽标 |\\r\\n\\r\\n### 2️⃣ Live2D 形象与自定义\\r\\n\\r\\n![内置模型](docs/images/models.jpg)\\r\\n\\r\\n- **DSH 专用模型**（金色标识）：大肥鱼、DeepSeek娘 —— 为这个项目定制的形象\\r\\n- **Live2D 官方免费模型**：Hiyori / Haru / Mao / Mark / Rice / Wanko\\r\\n- 点卡片即切换形象，**写穿服务端持久化**（重启、轮询都不会弹回）\\r\\n- 支持**导入自己的 Live2D 模型目录**\\r\\n\\r\\n### 3️⃣ 自定义动作与表情\\r\\n\\r\\n![动作与表情](docs/images/motion-expression.jpg)\\r\\n\\r\\n每个模型可独立配置 **6 类情绪 × 动作/表情**：\\r\\n\\r\\n- **表情槽位**：自然 / 开心 / 认真 / 温柔 / 担心 / 害羞 → 任选模型自带表情\\r\\n- **动作槽位**：思考 / 观察 / 聆听 / 说话 / 触碰 / 待机 → 任选模型自带动作\\r\\n- 绑好后，**DSH 的工作状态会真实驱动它们**：`executing_tool` 播放你配的「观察动作」、`waiting_input` 播放「聆听动作」\\r\\n- 每个槽位带试听按钮，点一下就知道效果\\r\\n\\r\\n### 4️⃣ 拖动交互与反馈\\r\\n\\r\\n| 交互 | 效果 |\\r\\n|---|---|\\r\\n| **拖动** | 跟手移动，松手后按速度**惯性滑行**、阻尼停稳 |\\r\\n| **按压** | 角色 Q 弹一下 + 按压音效（小黄鸭） |\\r\\n| **松开** | 回落音效，构成「咔哒」手感 |\\r\\n| **锁定位置** | 拖不动，但点击互动照常（防误碰） |\\r\\n| **SHIFT 拖动** | 必须按住 Shift 才拖得动（防误拖） |\\r\\n| **不透明度** | 10%~100%，右键菜单实时调 |\\r\\n| **视线跟随** | 眼睛一直跟着鼠标 |\\r\\n\\r\\n> 🥚 **小彩蛋**：点她有概率触发一张隐藏的随机图片（素材库里看不到的那几张）。\\r\\n> 点得越久越容易撞上——具体是什么，自己点出来看吧。\\r\\n\\r\\n### 5️⃣ 流式横条\\r\\n\\r\\nDSH 的回答不走气泡，走一条**独立的横条**：\\r\\n\\r\\n- 逐 token 铺开，**按上游原始节奏**（不是整段弹出）\\r\\n- 文字按宽度**自动换行往下递增**，超出可见行数后**右侧竖条可滚动**看历史，最新始终在最底\\r\\n- 可**左右拉伸**（无限长）、可拖动、可换肤（8 款）、可关闭\\r\\n- 内置代码着色（`` `path/to/file` ``）、Markdown 粗体与标题\\r\\n\\r\\n---\\r\\n\\r\\n## 🚀 快速上手\\r\\n\\r\\n### 环境要求\\r\\n\\r\\n- Windows 10 / 11 x64\\r\\n- **PowerShell 7**（`pwsh`，推荐）—— 系统自带的 5.1 也能跑（脚本已带 UTF-8 BOM，中文不会乱码）\\r\\n- Python 3.10+\\r\\n- Node.js 18+\\r\\n- **DeepSeek Harness（DSH）** —— 桌宠是给它做「脸」的，没有 DSH 就只能看形象\\r\\n\\r\\n### 安装\\r\\n\\r\\n```powershell\\r\\n# 1. 克隆\\r\\ngit clone <本仓库地址> Mao-dsh-pet\\r\\ncd Mao-dsh-pet\\r\\n\\r\\n# 2. 装依赖（Python venv + Node + Electron + 运行时目录权限，交互式）\\r\\npwsh -NoProfile -ExecutionPolicy Bypass -File 安装依赖.ps1\\r\\n```\\r\\n\\r\\n安装脚本的**第 4 步**会做一件跟\\\"能启动\\\"直接相关的事：\\r\\n\\r\\n| 做的事 | 为什么 |\\r\\n|---|---|\\r\\n| 创建 `pet-data\\\\` / `pet-data\\\\pet-instance\\\\` / `pet-data\\\\Live2D桌宠\\\\Chromium\\\\` | Electron 的单实例锁（`SingletonLock`）必须有可写目录，否则 `Error code: 3` 主进程秒退 |\\r\\n| 给这几个目录**关闭继承并重建 ACL**（当前用户/SYSTEM/管理员全控，Everyone 修改） | 让权限**自包含**，不再依赖机器上恰好存在某条历史遗留规则 |\\r\\n| 真写一个探针文件再删掉 | 目录存在 ≠ 能写（受限令牌下 `mkdir` 会 `Error 5`），不验证等于没做 |\\r\\n\\r\\n> 这一步失败也**不会**让桌宠起不来：`main.js` 会按\\r\\n> `项目内 pet-data` → `%LOCALAPPDATA%\\\\Mao-pet` → `%TEMP%\\\\mao-pet-runtime` 自动降级，\\r\\n> 并在全部不可写时弹窗给出修复命令（不再静默秒退）。\\r\\n> 技术细节与排查过程见 **[docs/项目独立性-技术分析.md](docs/项目独立性-技术分析.md)**。\\r\\n\\r\\n### `.env` 是可选的\\r\\n\\r\\n后端会读 `私人AI日记系统\\\\backend\\\\.env`，**没有这个文件也能启动**（全部走默认值）。\\r\\n需要接大模型 / 联网搜索时再复制模板填 key：\\r\\n\\r\\n```powershell\\r\\nCopy-Item 私人AI日记系统\\\\backend\\\\.env.example 私人AI日记系统\\\\backend\\\\.env\\r\\n```\\r\\n\\r\\n\\r\\n### 配置 DSH 接入\\r\\n\\r\\n复制模板、改一下自己的路径即可：\\r\\n\\r\\n```powershell\\r\\nCopy-Item 私人AI日记系统\\\\dsh_config.example.json 私人AI日记系统\\\\dsh_config.json\\r\\n```\\r\\n\\r\\n编辑 `dsh_config.json`：\\r\\n\\r\\n```jsonc\\r\\n{\\r\\n  \\\"enabled\\\": true,\\r\\n  \\\"sessions_root\\\": \\\"C:\\\\\\\\Users\\\\\\\\<你的用户名>\\\\\\\\.dsh\\\\\\\\sessions\\\",\\r\\n  \\\"workspace\\\": \\\"\\\",          // 留空 = 跟随本项目目录\\r\\n  \\\"session_id\\\": \\\"\\\",         // 留空 = 自动选活跃会话\\r\\n  \\\"node_path\\\": \\\"\\\"           // 留空 = 自动探测 node\\r\\n}\\r\\n```\\r\\n\\r\\n> 💡 `dsh_config.json` 含本机路径，**已 gitignore 不入库**。不配这个文件，DSH 会显示「未启用」。\\r\\n\\r\\n### 启动\\r\\n\\r\\n```powershell\\r\\n# 一键启动（后端 + 桌宠）\\r\\npwsh -NoProfile -ExecutionPolicy Bypass -File start_mio.ps1\\r\\n\\r\\n# 或一键重启（改了代码之后用；改了 Electron 外壳要加 -ForcePet）\\r\\npwsh -NoProfile -ExecutionPolicy Bypass -File restart_mio.ps1 -ForcePet\\r\\n```\\r\\n\\r\\n启动后：\\r\\n\\r\\n1. 桌宠出现在桌面（默认右下角）\\r\\n2. **右键桌宠** → 「打开 Mio」→ 进管理窗\\r\\n3. 左侧导航 **「DSH」** → 看实时状态面板\\r\\n4. 去 DSH 里发一条需求 → 桌宠立刻开始「思考中 → 执行工具 → 完成」\\r\\n\\r\\n### 安装插件（可选，推荐）\\r\\n\\r\\n没有插件时，桌宠通过**日志边车**读 DSH 会话日志（有 1~2 秒延迟）；\\r\\n装上插件后，走**实时事件流**（即时、更细的功能状态）。\\r\\n\\r\\n```powershell\\r\\n# 从 npm 装（推荐，一条命令）\\r\\ndsh plugin --profile web add dsh-live2d-mao\\r\\n\\r\\n# 桌面客户端用 desktop profile\\r\\ndsh plugin --profile desktop add dsh-live2d-mao\\r\\n```\\r\\n\\r\\n> 插件跑在 DSH 进程内，推送时**复用 DSH 的身份**——桌宠上只会看到一个 `DSH`，不会多出第二个名字。\\r\\n\\r\\n---\\r\\n\\r\\n## 🖱️ 右键菜单速查\\r\\n\\r\\n| 菜单项 | 作用 |\\r\\n|---|---|\\r\\n| 打开/关闭对话窗口 | 桌宠自己的对话横条（走 `/api/companion/chat`） |\\r\\n| 更换形象 | 打开形象图库，点卡片即切换 |\\r\\n| 调整大小 | 弹滑块面板，实时缩放 |\\r\\n| **调整不透明度** | 弹滑块面板，10%~100% 实时变透明 |\\r\\n| 隐藏/显示说话气泡 | 工具状态气泡的独立开关 |\\r\\n| 隐藏/显示流式提示 | **流式横条**的独立开关 |\\r\\n| 隐藏/显示状态徽标 | 头顶徽标开关 |\\r\\n| 打开 Mio | 打开管理窗 |\\r\\n| 关闭桌宠 | 退出 |\\r\\n\\r\\n> 三条通路（说话气泡 / 流式横条 / 状态徽标）**相互独立**，各自开关互不影响。\\r\\n\\r\\n---\\r\\n\\r\\n## 🎛️ 设置页速查\\r\\n\\r\\n管理窗 → 「设置」：\\r\\n\\r\\n| Tab | 内容 |\\r\\n|---|---|\\r\\n| **资料** | 头像、名称 |\\r\\n| **桌宠** | 大小/缩放/垂直偏移、跟随鼠标、置顶、穿透、气泡开关、**交互打磨**（锁定位置 / SHIFT 拖动 / 拖拽惯性）、模型自动更换 |\\r\\n| **语音** | 语音相关（当前 DSH 无 TTS，为预留） |\\r\\n| **主题** | **横条**（默认宽度 / 显示行数 / 8 款皮肤）+ **气泡与互动**（气泡皮肤 / 点击序列 / 图片素材库 / 7 类音效） |\\r\\n\\r\\n> 音效可在「主题 → 音效事件」里逐行选择：默认音效 / 内置合成音 / 内置片段（小黄鸭、Minecraft 经验球…）/ 自己上传的片段，**选中即可试听**。\\r\\n\\r\\n---\\r\\n\\r\\n## 🏗️ 技术架构（一句话版）\\r\\n\\r\\n```\\r\\nDSH 会话事件 ──┬─→ 日志边车（读会话日志，兜底路径）\\r\\n              └─→ dsh-live2d-mao 插件（DSH 进程内，实时路径）\\r\\n                        ↓\\r\\n              12 态状态总线（FastAPI）\\r\\n                        ↓\\r\\n        WebSocket ─→ Electron 桌宠窗口（Live2D 渲染）\\r\\n```\\r\\n\\r\\n- **桌宠无状态**：它只认总线上的标准 phase，不认识 DSH\\r\\n- **三条独立通路**：`agent_phase`（动画/徽标）/ `agent_stream`（流式横条）/ `agent_bubble`（工具状态气泡）\\r\\n- **插件只推事件**：插件跑在 `ELECTRON_RUN_AS_NODE=1` 子进程里，没有窗口能力，只负责\\\"把 DSH 在干什么\\\"推出去\\r\\n\\r\\n详细设计见 [`SRC-MAP-源码地图.md`](SRC-MAP-源码地图.md) 与 [`AGENTS.md`](AGENTS.md)。\\r\\n\\r\\n---\\r\\n\\r\\n## 🧩 插件分层（谁在哪一层、谁发布到哪）\\r\\n\\r\\n本仓库涉及**四个**容易混淆的层次，各自的归属与发布位如下：\\r\\n\\r\\n| 层 | 是什么 | 代码位置 | 发布位 |\\r\\n|---|---|---|---|\\r\\n| **桌宠主体** | Electron 壳 + Live2D 渲染端 + FastAPI 后端 + 内置插件市场（pet / market 等 builtin） | 本仓库 `澪Agent应用/` + `私人AI日记系统/` | 桌宠安装包（`打包发布.ps1`） |\\r\\n| **dsh 插件** | `dsh-live2d-mao` 连接器（Cordis，只推事件） | 本仓库 `packages/dsh-live2d-mao/` | **npm + dsh-market**（本仓库唯一的 dsh 发布物，含 `lib/` 连接器与市场截图，不含任何业务插件） |\\r\\n| **内置插件** | 随主体预装、走同一份清单加载（`数据/插件市场.json`） | 本仓库 `dist/plugins/*` | 只随桌宠安装包，不进 npm |\\r\\n| **大肥鱼插件** | 云端 AstrBot 多模态对话（界面 + 后端） | **独立仓库 [`mao-plugin-feiyu`](https://github.com/xkk6663/mao-plugin-feiyu)** | Mao 插件市场按需安装（拆分中，过渡期 builtin） |\\r\\n\\r\\n**两条铁律**：① 界面随插件走——插件页的 UI 属于插件，不依赖主体内嵌页面；② 插件之间零依赖——每个插件只声明自己、只调主体公开接口。\\r\\n\\r\\n---\\r\\n\\r\\n## 📚 文档导航\\r\\n\\r\\n| 文档 | 用途 |\\r\\n|---|---|\\r\\n| [`AGENTS.md`](AGENTS.md) | ★ 工程纪律权威：三条架构红线（机器守卫）/ 变更纪律 / D1~D5 裁决 / 提交前门禁 |\\r\\n| [`SRC-MAP-源码地图.md`](SRC-MAP-源码地图.md) | ★ 改哪块看哪份：界面导航 / 后端导航 / 修改守则 |\\r\\n| [`docs/SKILL-发布与版本迭代.md`](docs/SKILL-发布与版本迭代.md) | ★ **发版必读**：门禁检查 / 版本号同步 / npm 发布 / 实机验证 / 市场上架全流程 + 故障速查 |\\r\\n| [`docs/后续开发方向.md`](docs/后续开发方向.md) | 待办清单、明确不做的事、已知技术债 |\\r\\n| [`docs/竞品对标-dsh-pet-indesktop.md`](docs/竞品对标-dsh-pet-indesktop.md) | 与 dsh-pet-indesktop / whale 的能力对比 |\\r\\n| [`docs/DSH专用化阉割记录.md`](docs/DSH专用化阉割记录.md) | 项目演进记录（做了什么、为什么、怎么验） |\\r\\n\\r\\n---\\r\\n\\r\\n## ❓ 常见问题\\r\\n\\r\\n<details>\\r\\n<summary><b>桌宠没出现 / 起来又秒退</b></summary>\\r\\n\\r\\n按这三条依次排查（都是踩过的真实坑）：\\r\\n\\r\\n1. **环境变量 `ELECTRON_RUN_AS_NODE=1`** —— 从某些宿主环境启动会继承它，让 electron 退化成 node 模式。`start_mio.ps1` / `restart_mio.ps1` 已自动清理。\\r\\n2. **`pet-data/pet-instance` 目录不可写** —— Chromium 单实例锁创建失败。脚本已自动回落到 Mao 主仓库的 pet-instance。\\r\\n3. **Electron 工作目录错了** —— 会加载到别的仓库的 `main.js`。脚本已固定指向本仓库。\\r\\n\\r\\n用 `restart_mio.ps1 -ForcePet` 重启最稳。详见 `docs/DSH专用化阉割记录.md` §7.4。\\r\\n</details>\\r\\n\\r\\n<details>\\r\\n<summary><b>DSH 面板显示「未启用」/「离线」</b></summary>\\r\\n\\r\\n- 「未启用」→ 缺 `私人AI日记系统/dsh_config.json`，照上文「配置 DSH 接入」建一个\\r\\n- 「离线」→ DSH 没在跑，或 `sessions_root` 路径不对\\r\\n</details>\\r\\n\\r\\n<details>\\r\\n<summary><b>改了代码不生效</b></summary>\\r\\n\\r\\n- 改 `dist/core-inject` / `kernel` / `plugins` / `live2d-pet`（**手写层**）：直接改 + **升对应 `?v=` 版本号** + 刷新窗口\\r\\n- 改 `澪Agent应用/src`（Vue 源码）：`npm run build:dist` 重建\\r\\n- 改 `live2d-desktop/main.js`（Electron 外壳）：必须 `restart_mio.ps1 -ForcePet` 整个重启\\r\\n- 管理窗里的用户偏好**不存 localStorage**（每次打开会清），一律存后端 settings\\r\\n</details>\\r\\n\\r\\n<details>\\r\\n<summary><b>桌宠挡住了别的窗口怎么办</b></summary>\\r\\n\\r\\n右键 → 「调整不透明度」调低，或「隐藏状态徽标」。鼠标穿透是自动的：**只有落在模型/横条上才可交互，其余区域直接穿透**。\\r\\n</details>\\r\\n\\r\\n---\\r\\n\\r\\n## 📄 许可与致谢\\r\\n\\r\\n**代码**：MIT。\\r\\n\\r\\n### Live2D 模型素材\\r\\n\\r\\n版权归各自作者。本项目内置两个 DSH 专用模型，来源与许可如下：\\r\\n\\r\\n| 模型 | 作者 | 许可与注意事项 |\\r\\n|---|---|---|\\r\\n| **大肥鱼** | B 站 **@Mao绒绒家园**（UID 431301506） | 免费公皮（视频 [BV1yep465EQz](https://www.bilibili.com/video/BV1yep465EQz)），**非官方二创、非商业用途，禁止盗用与出售** |\\r\\n| **DS 鲸鱼娘** | B 站 **@氵六青**（VTube Studio 模型） | **CC BY-NC-SA 4.0**（署名 · **非商业** · 相同方式共享）。角色版权链：**上善无形**（鲸鱼娘角色原作，原创 OC「溟月」）→ **ZipZipPipe**（DeepSeek 女仆二创）→ **氵六青**（本模型）。经作者授权转载开源，但**基础版权未解除**，商业使用需分别取得三人授权 |\\r\\n| Hiyori / Haru / Mao / Mark / Rice / Wanko | Live2D 官方 | 免费示例模型 |\\r\\n\\r\\n### 项目由来与致谢\\r\\n\\r\\n本项目**不是从零写的**。它的来源链是三段：\\r\\n\\r\\n```\\r\\nochiru520/Mio              原始上游：Electron + Vue SPA + FastAPI 桌宠\\r\\n        │  魔改\\r\\n        ▼\\r\\nxkk6663/Mao                跨 Agent 平台桌宠（统一 12 phase 状态总线 + 多适配器）\\r\\n        │  DSH 专用化 + 阉割\\r\\n        ▼\\r\\nxkk6663/dsh-live2d-mao     本项目：只做 DSH 的 Live2D 桌宠\\r\\n```\\r\\n\\r\\n> 🙏 **[ochiru520/Mio](https://github.com/ochiru520/Mio)** —— **原始上游**。整个桌宠本体\\r\\n> （Electron 外壳 + Vue SPA 管理窗 + FastAPI 后端 + Live2D 渲染管线）源自 Mio。\\r\\n> 没有它就没有这一脉。Mio 是通用的跨 Agent 桌宠平台，本项目是在其基础上做的 DSH 特化分支。\\r\\n>\\r\\n> 🙏 **[xkk6663/Mao](https://github.com/xkk6663/Mao)** —— **直接上游**。在 Mio 基础上改造出的\\r\\n> 跨 Agent 平台桌宠版本（统一 12 phase 状态总线、小智/DSH/Octop 多适配器、Agent 管理页与状态徽标）。\\r\\n> 本仓库从 Mao 的 v4.1 基线 fork 出来，阉割掉非 DSH 的插件与能力，专用化为纯 DSH 桌宠。\\r\\n>\\r\\n> 🙏 **@Mao绒绒家园**（B站 UID 431301506）提供「大肥鱼」免费公皮，让这只桌宠有了灵魂。\\r\\n>\\r\\n> 🙏 **@氵六青**（B站）制作「DS 鲸鱼娘」模型并授权开源分发；角色原作 **上善无形**、DeepSeek 女仆二创 **ZipZipPipe**。\\r\\n>\\r\\n> 🙏 [A8Chann/dsh-pet-live2d](https://github.com/A8Chann/dsh-pet-live2d) —— 在「把 Live2D 桌宠接进 DSH」\\r\\n> 这件事上给了我们思路参考，也是 DS 鲸鱼娘模型的分发渠道。本项目与它是**两套独立实现**：\\r\\n> 它是 Web GUI 内嵌，我们是插件只推事件 + 独立 Electron 桌宠窗口。\\r\\n\\r\\n**内置音效片段**：来源见 [`docs/后续开发方向.md`](docs/后续开发方向.md) 技术债一节。\\r\\n\\r\\n---\\r\\n\\r\\n<div align=\\\"center\\\">\\r\\n\\r\\n<b>Mao-pet</b> · 为 DeepSeek Harness 而生的 Live2D 桌宠\\r\\n\\r\\n</div>\\r\\n\"\n    },\n    {\n      \"path\": \"packages/dsh-live2d-mao/cordis.patch.yml\",\n      \"content\": \"# ============================================================================\\n# dsh-live2d-mao —— DSH bundle patch\\n# ============================================================================\\n# 插件的\\\"挂载声明\\\"。DSH 启动时按 bundle 层栈叠加各插件 patch，\\n# 本文件把 dsh-live2d-mao 桌宠连接器插入 Web profile 的配置树。\\n#\\n# 安装方式：\\n#   dsh plugin --profile web add link:<本目录绝对路径>\\n#\\n# ⚠ D5：cordis id 与 npm 包名必须**全小写** `dsh-live2d-mao`（npm 禁大写包名）；\\n#      显示名 `DSH-Live2D-Mao` 只在 package.json description / 前端呈现层表达。\\n# ============================================================================\\n\\n- insert:\\n    - id: dsh-live2d-mao\\n      name: dsh-live2d-mao\\n\"\n    },\n    {\n      \"path\": \"packages/dsh-live2d-mao/lib/index.js\",\n      \"content\": \"/**\\n * DSH-Live2D-Mao —— DSH 专用 Live2D 桌宠连接器（Cordis 插件宿主侧入口）\\n *\\n * 形态（裁决 D4，且经 M5 spike 源码级确证）：**插件只推事件，不持有窗口**。\\n * 插件宿主跑在 `ELECTRON_RUN_AS_NODE=1` 的子进程里，`require('electron')`\\n * 拿到的是 Node 兼容层（无 BrowserWindow），且宿主与 Electron 之间只有\\n * 白名单 IPC —— **没有任何通道能让插件申请开窗**。所以桌宠渲染固定在\\n * 独立 Electron 壳（`start_mio.ps1` 手动启动），插件只负责\\\"把 DSH 在干什么\\\"推出去。\\n *\\n * 三条踩坑结论（whale-widget 教训，必须继承）：\\n *   ① `apply()` **第一件事就注册注入行** —— 宿主只在启动时收集一次，\\n *      晚了整个会话拿不到（这就是 whale #152/#153 那个无法稳定复现的竞态）；\\n *   ② 注入行用 `kind:'script'` **内联**，不要 `script-src` —— 后者失败会\\n *      reject 掉 `__DSH_BOOT_READY__`，**整个应用起不来**（issue #154）；\\n *   ③ 前端文件由宿主**按 mtime 热读取**（改完即生效，无需重启宿主）。\\n */\\n\\nimport { createConnector } from './events.js'\\nimport { PHASES, WORK_PHASES, FACT_PHASES } from './phases.js'\\nimport { isTextOnlyMessage, extractText } from './facts.js'\\nimport { createPusher, AGENT_ID, AGENT_NAME, AGENT_ACCENT, PLUGIN_ID, PLUGIN_NAME } from './push/pusher.js'\\nimport { createHttpTransport } from './push/transports/http.js'\\nimport { createStripRemote } from './push/strip-remote.js'\\nimport { createRejectionGate } from './security/fence.js'\\nimport { createStreamAssembler, parseStreamFrame } from './stream.js'\\nimport { createBubbleStack, isSubSession, sessionIdOf, MAX_SESSION_BUBBLES } from './bubble-stack.js'\\nimport { createStripController, STRIP_STYLE_KEYS } from './strip.js'\\nimport { safeCall } from './util.js'\\n\\n/**\\n * 桌面端结构化注入行的内联脚本文本。\\n *\\n * 为什么是\\\"我们自己建 <script> 并**吞掉** onerror\\\"，而不是让宿主去 load：\\n * 宿主把这张表在**宿主启动时收集一次**后缓存，**没有任何刷新路径**。\\n * 插件在运行期被关掉时表里仍留着这一行，而我们注册的 `/dsh-live2d-mao/*` 路由\\n * 已注销 → 加载 404。内联行 + 吞掉 onerror 让我们**永远不会因为自己的\\n * 前端资源缺失而把宿主拖挂**（whale #154 的原始致命错误就是这条）。\\n *\\n * ────────────────────────────────────────────────────────────────────────\\n * ⚠ 这条注入行的定位（2026-10-16 定稿，避免后人误以为它是功能主路径）\\n * ────────────────────────────────────────────────────────────────────────\\n * 它**不是**横条/气泡的投递通道。DSH GUI 窗口里**没有** `window.__mioPetStrip`\\n * （那是**桌宠窗口**的核心 API），所以在这里注入脚本无论如何也够不到桌宠。\\n * 真正的链路是宿主侧的：::\\n *\\n *   插件(宿主) → POST /api/plugin/dsh/{ingest,strip} → 总线 → WS → 桌宠窗口\\n *\\n * 那这条行还有什么用？**它验证 whale 的两条致命踩坑结论**：\\n *   ① `apply()` 第一件事就注册注入行（晚了宿主就收集不到）；\\n *   ② 注入行必须用 `kind:'script'` **内联**，不能用 `script-src`\\n *      （后者失败会 reject 整个 boot，应用起不来）。\\n * 这两条是「插件形态能不能用」的地基，值得留一条**真实生效**的注入行来守住它。\\n *\\n * 因此 `/dsh-live2d-mao/bridge.js` 现在由本插件**真的提供**（见下方 registerRoute），\\n * 内容是一个极小的探针：挂 `window.__maoPetBridge` 并回传一次握手。\\n * 这样\\\"注入行是否真的进了页面\\\"**可被验证**，而不是靠一个 404 猜。\\n * 它**只做自证**，不参与任何业务投递 —— 桌宠连接完全不依赖它。\\n */\\nconst DESKTOP_BRIDGE_ROW_TEXT =\\n  '(function(){try{var d=document.body||document.head||document.documentElement;if(!d)return;'\\n  + 'var s=document.createElement(\\\"script\\\");s.src=\\\"/dsh-live2d-mao/bridge.js\\\";'\\n  + 's.onerror=function(){};d.appendChild(s)}catch(e){}})()'\\n\\n/** 注入行去重标记。 */\\nconst BRIDGE_SRC_MARK = '/dsh-live2d-mao/bridge.js'\\n\\n/**\\n * `bridge.js` 的响应体：一个**只做自证**的极小探针。\\n *\\n * 不碰 DOM、不碰业务、不依赖任何核心 API —— 只为回答一个问题：\\n * \\\"注入行到底有没有进到 DSH GUI 页面里\\\"。\\n * 排障时在 DSH GUI 的 devtools 里看 `window.__maoPetBridge` 即可。\\n */\\nconst BRIDGE_JS_BODY = `/* dsh-live2d-mao bridge (self-check beacon only) */\\n(function () {\\n  try {\\n    window.__maoPetBridge = {\\n      plugin: 'dsh-live2d-mao',\\n      at: Date.now(),\\n      // 供排障：确认注入行确实进了本窗口\\n      note: 'injection row OK; pet delivery is host-side (HTTP -> bus -> WS)',\\n    }\\n  } catch (e) {}\\n})()\\n`\\n\\nexport default {\\n  name: 'dsh-live2d-mao',\\n\\n  /**\\n   * ⚠ 有意**不用对象级 `inject: [...]`**（whale v758 的教训）：\\n   * 对象级 inject 会把整个 `apply()` 推迟到那些服务就绪之后；而桌面端的注入表是\\n   * **宿主启动时一次性收集**的 —— 订阅一旦晚于那次收集，这一行就永远进不了表，\\n   * 表现为\\\"桌宠前端完全不出现\\\"且无法稳定复现。\\n   *\\n   * 所以：`apply()` 立刻执行，**第一件事就是注册注入行**（它不依赖任何服务），\\n   * 其余逻辑放进 `root.inject([...], cb)` 局部等待 —— 语义等价，但行的注册不再被推迟。\\n   */\\n  apply(root) {\\n    // ────────────────────────────────────────────────────────────────\\n    // ① 第一件事：注册注入行（不依赖任何服务，必须在 apply 同步段内完成）\\n    // ────────────────────────────────────────────────────────────────\\n    const rowDisposers = []\\n    safeCall(() => root.effect(() => () => {\\n      for (const d of rowDisposers) safeCall(d)\\n    }))\\n\\n    safeCall(() => {\\n      rowDisposers.push(root.on('webserver/index-inject', (table) => {\\n        try {\\n          if (!Array.isArray(table)) return\\n          // 去重：旧版本可能推过（script-src 或内联），不要重复插\\n          for (const row of table) {\\n            if (!row) continue\\n            if (row.kind === 'script-src' && row.src === BRIDGE_SRC_MARK) return\\n            if (row.kind === 'script' && typeof row.text === 'string'\\n              && row.text.indexOf(BRIDGE_SRC_MARK) >= 0) return\\n          }\\n          table.push({ kind: 'script', placement: 'body', text: DESKTOP_BRIDGE_ROW_TEXT })\\n        } catch (err) {}\\n      }))\\n    })\\n\\n    // ────────────────────────────────────────────────────────────────\\n    // ② 其余逻辑：等齐服务后再跑（等价于对象级 inject，但不再挡住 ①）\\n    // ────────────────────────────────────────────────────────────────\\n    root.inject(['webServer'], (ctx) => {\\n      const logger = makeLogger()\\n\\n      // ── 推送层：传输无关（HTTP 优先；WS 为可选降级，见 transports/ws.js 注释）──\\n      const transport = createHttpTransport({})\\n      const pusher = createPusher({ transport, logger })\\n      // A2 上下文压力：投影服务用**惰性 getter** 传入——connector 创建时\\n      // sessionProjections 可能还没就绪，每次推送前现取（取不到则不带 ctx_pressure）。\\n      const connector = createConnector({\\n        pusher,\\n        logger,\\n        projectionService: () => safeCall(\\n          () => ctx.get?.('sessionProjections') || ctx.sessionProjections, null),\\n      })\\n\\n      // ── 6.2 事件订阅：DSH session 事件 → facts → phase ──\\n      // ⚠ 首参是 session、第二个才是 event（源码三处一致，见 docs/M7-协议测绘-源码级.md §1）。\\n      // ⚠ `{global:true}`：不加只能拿到本插件作用域内的事件，多 session 收不全（M7 7.4 必须）。\\n      const disposers = []\\n      safeCall(() => {\\n        disposers.push(ctx.on('session/event', (session, event) => {\\n          safeCall(() => connector.handleSessionEvent(session, event))\\n        }, { global: true }))\\n      })\\n\\n      // ── 6.5 推送：定时器（同 phase 补发 + 心跳）──\\n      const stopTimers = connector.startTimers()\\n      disposers.push(stopTimers)\\n\\n      // ══════════════════════════════════════════════════════════════════\\n      // M7 · B 档能力（7.1~7.6）\\n      // 每项都**独立兜底**：任一能力初始化失败都不影响主链路（phase 推送）。\\n      // ══════════════════════════════════════════════════════════════════\\n\\n      // ── 7.1 逐 token：`agent/assistant-stream` ──\\n      // 帧结构见 lib/stream.js 头部注释（含\\\"不需要 session/follow\\\"的修正说明）。\\n      const assembler = createStreamAssembler()\\n      safeCall(() => {\\n        disposers.push(ctx.on('agent/assistant-stream', (payload) => {\\n          safeCall(() => {\\n            const frame = payload && payload.frame ? payload.frame : payload\\n            const parsed = parseStreamFrame(frame, { session: sessionIdOf(payload && payload.session) })\\n            // parseStreamFrame 已把 reasoning-chunks / tool-call-chunks 挡掉；\\n            // 返回 null 即\\\"本帧不外发\\\"，直接丢。\\n            if (!parsed) return\\n            assembler.push(parsed)\\n            // 流式正文走**横条**（7.6 ①），不走气泡 —— 与说话气泡互斥\\n            strip.pushStream(parsed.final_text, {\\n              sessionId: parsed.session, append: true, sticky: true,\\n            })\\n          })\\n        }, { global: true }))\\n      })\\n\\n      // ── 7.4 多 session 气泡栈（上限 12）──\\n      const bubbles = createBubbleStack({ logger, max: MAX_SESSION_BUBBLES })\\n\\n      // ★ 7.4 接线（2026-10-17 闭合回路）：把气泡栈接进事件流。\\n      //   之前 bubbles.push 从没被调用 = 死代码。现在：纯文本 assistant 消息\\n      //   → 按 session 压入气泡栈 → 活跃者（优先级最高/最新）变化时，\\n      //   经 pushBubble 把\\\"最近一句话\\\"投给桌宠说话气泡。\\n      //   这样并发多 session 时只让最该说话的那个冒泡，互不覆盖。\\n      let lastBubbleActive = ''\\n      safeCall(() => {\\n        disposers.push(ctx.on('session/event', (session, event) => {\\n          safeCall(() => {\\n            // 只喂\\\"纯文本 assistant 消息\\\"（带 tool-call 块的是工具调用，不冒泡正文）\\n            if (!event || event.type !== 'assistant/message') return\\n            const data = event.data && typeof event.data === 'object' ? event.data : {}\\n            if (!isTextOnlyMessage(data)) return\\n            const text = extractText(data).trim()\\n            if (!text) return\\n            const res = bubbles.push(session, { text, phase: 'streaming' })\\n            // 活跃者变化 → 投递新活跃者的最近一句话\\n            if (res.accepted && res.active && res.active !== lastBubbleActive) {\\n              lastBubbleActive = res.active\\n              const activeText = bubbles.textOf(res.active)\\n              if (activeText) {\\n                // 气泡存活时长交给桌宠主体（pushBubble duration 0 = 主体默认）\\n                Promise.resolve()\\n                  .then(() => pusher.pushBubble(activeText, 0))\\n                  .catch(() => {})\\n              }\\n            }\\n            // 会话结束（turn/end）时从栈移除，避免过期气泡一直占着\\n          })\\n        }, { global: true }))\\n      })\\n      // turn/end → 移除该 session 的气泡（会话已结束，不再需要占窗位）\\n      safeCall(() => {\\n        disposers.push(ctx.on('session/event', (session, event) => {\\n          safeCall(() => {\\n            if (!event || event.type !== 'turn/end') return\\n            bubbles.remove(session)\\n            const a = bubbles.active()\\n            if (a !== lastBubbleActive) {\\n              lastBubbleActive = a\\n              if (a) {\\n                const t = bubbles.textOf(a)\\n                if (t) Promise.resolve().then(() => pusher.pushBubble(t, 0)).catch(() => {})\\n              }\\n            }\\n          })\\n        }, { global: true }))\\n      })\\n\\n      // ── 7.6 横条编排 ──\\n      // ⚠ 关键：**宿主侧没有 `window.__mioPetStrip`**（那是桌宠窗口的 API）。\\n      //   故必须传 `remote` 代理，否则横条内容永远送不出去、只会降级成气泡，\\n      //   7.6 的\\\"横条\\\"形态等于没落地（这是本仓库补上的最后一公里）。\\n      //   链路：本代理 → POST /api/plugin/dsh/strip → 总线 → WS agent_strip\\n      //         → 桌宠窗口 applyAgentStrip() → window.__mioPetStrip\\n      const stripRemote = createStripRemote({ logger })\\n      const strip = createStripController({\\n        win: (typeof globalThis !== 'undefined' ? globalThis : {}),\\n        remote: stripRemote,\\n        logger,\\n      })\\n\\n      // ── 7.5 projections：直读宿主服务，不用 session/follow ──\\n      // ⚠ 2026-10-17 清理：原有一个 `readProjectionsFor()` 包装（summarizeAll），\\n      //   但**从来没有调用方**（当时没有 UI 消费 projections）—— 死代码已删。\\n      //   `projectionService` 保留：capabilities 路由用它如实报告该能力是否可用；\\n      //   `lib/projections.js` 与它的测试也保留（未来接「上下文压力/用量」UI 时直接用）。\\n      const projectionService = safeCall(\\n        () => ctx.get?.('sessionProjections') || ctx.sessionProjections, null)\\n\\n      // 热重载/卸载时必须清干净：否则定时器与监听器泄漏到下一次 apply\\n      safeCall(() => root.effect(() => () => {\\n        for (const d of disposers) safeCall(d)\\n      }))\\n\\n      // ── 6.4 安全栅栏三层 + 路由注册 ──\\n      const gate = createRejectionGate({\\n        connectionFence: () => {\\n          // 宿主栅栏：较老 dsh 上可能不存在（whale #136）。缺失时回落到 ①+③，\\n          // 且 createRejectionGate 在构造时就会打warn（不是等第一次请求）。\\n          return safeCall(() => {\\n            const conn = (typeof ctx.get === 'function' ? ctx.get('connection') : null) || ctx.connection\\n            return conn && typeof conn.requestRejection === 'function' ? conn : null\\n          }, null)\\n        },\\n        warn: (msg) => safeCall(() => logger.warn(msg)),\\n      })\\n\\n      /** 统一注册入口：所有路由自动套上信任栅栏（照抄 whale `registerRoute`）。 */\\n      function registerRoute(route) {\\n        const inner = route && route.handler\\n        const wrapped = Object.assign({}, route, {\\n          handler: async (req, res) => {\\n            if (gate.rejected(req, res)) return\\n            return inner(req, res)\\n          },\\n        })\\n        return ctx.webServer.register(wrapped)\\n      }\\n\\n      const json = (res, code, body) => {\\n        try {\\n          res.statusCode = code\\n          res.setHeader('content-type', 'application/json; charset=utf-8')\\n          res.setHeader('cache-control', 'no-store')\\n          res.end(JSON.stringify(body))\\n        } catch (err) {}\\n      }\\n\\n      // 注入行加载的前端资源：一个**自证用**的极小探针（不参与业务投递）。\\n      // 提供真实响应而不是让它 404 —— 否则\\\"注入行到底进没进页面\\\"无从验证，\\n      // 而且 404 会在 DSH GUI devtools 里刷红，看着像插件坏了。\\n      safeCall(() => registerRoute({\\n        method: 'GET',\\n        path: '/dsh-live2d-mao/bridge.js',\\n        handler: async (req, res) => {\\n          try {\\n            res.statusCode = 200\\n            res.setHeader('content-type', 'application/javascript; charset=utf-8')\\n            res.setHeader('cache-control', 'no-store')\\n            res.end(BRIDGE_JS_BODY)\\n          } catch (err) {}\\n        },\\n      }))\\n\\n      // 只读诊断：桌宠连接器当前状态（排障主入口）\\n      safeCall(() => registerRoute({\\n        method: 'GET',\\n        path: '/dsh-live2d-mao/status',\\n        handler: async (req, res) => json(res, 200, {\\n          ok: true,\\n          // plugin = 插件自身身份（dsh-live2d-mao）；bus_agent_id = 它在桌宠总线上代表谁（dsh）\\n          plugin: { id: PLUGIN_ID, name: PLUGIN_NAME, accent: AGENT_ACCENT },\\n          bus_agent_id: AGENT_ID,\\n          connector: connector.snapshot(),\\n          push: pusher.diagnostics(),\\n          fence: gate.snapshot(),\\n        }),\\n      }))\\n\\n      // 只读：本插件声明的 12 态词汇\\n      safeCall(() => registerRoute({\\n        method: 'GET',\\n        path: '/dsh-live2d-mao/phases',\\n        handler: async (req, res) => json(res, 200, {\\n          ok: true,\\n          phases: PHASES,\\n          work_phases: WORK_PHASES,\\n          fact_phases: FACT_PHASES,\\n          count: PHASES.length,\\n        }),\\n      }))\\n\\n      safeCall(() => logger.info(\\n        '[dsh-live2d-mao] 连接器已就绪：' + AGENT_NAME + ' (' + AGENT_ID + ') → 桌宠总线'\\n        + ' ｜ 12 态词汇已加载 ｜ 路由 /dsh-live2d-mao/status /dsh-live2d-mao/phases /dsh-live2d-mao/capabilities',\\n      ))\\n\\n      // 只读：M7 B 档能力清单与运行时状态（如实标注可用性，便于排障）\\n      safeCall(() => registerRoute({\\n        method: 'GET',\\n        path: '/dsh-live2d-mao/capabilities',\\n        handler: async (req, res) => json(res, 200, {\\n          ok: true,\\n          agent: { id: AGENT_ID, name: AGENT_NAME, accent: AGENT_ACCENT },\\n          m7: {\\n            '7.1_stream': {\\n              available: true,\\n              event: 'agent/assistant-stream',\\n              note: '进程内实时 dispatch，不需要 session/follow（见 lib/stream.js 注释）',\\n              sessions: assembler.snapshot(),\\n            },\\n            '7.4_bubble_stack': {\\n              available: true,\\n              max: MAX_SESSION_BUBBLES,\\n              stack: bubbles.snapshot(),\\n            },\\n            '7.5_projections': {\\n              available: projectionService !== null,\\n              service: 'sessionProjections',\\n              note: '直读宿主服务；stateOf 对未注册 key 返回 undefined，已兜底',\\n            },\\n            '7.6_strip': {\\n              style_key: STRIP_STYLE_KEYS[0],\\n              style_keys: [...STRIP_STYLE_KEYS],\\n              plugin_side: strip.diagnostics(),\\n              subject_side: '__mioPetStrip',\\n              note: '插件侧编排已就绪；主体侧通道由 Lead 实现（契约见 lib/strip.js 头部）',\\n            },\\n          },\\n        }),\\n      }))\\n    })\\n  },\\n}\\n\\n/**\\n * 日志包装：**绝不因为日志本身把宿主拖挂**（console 在宿主里被重定向过，\\n * 某些环境下写入会抛）。所有输出都走 safeCall。\\n */\\nfunction makeLogger() {\\n  return {\\n    info: (...a) => safeCall(() => console.info(...a)),\\n    warn: (...a) => safeCall(() => console.warn(...a)),\\n    debug: (...a) => safeCall(() => {\\n      if (process.env.MAO_PET_DEBUG) console.debug(...a)\\n    }),\\n  }\\n}\\n\"\n    }\n  ],\n  \"inventory\": {\n    \"schema_version\": 1,\n    \"revision\": \"21b9db21d0abfc974fe88b155517563d155e9c51\",\n    \"component\": \"packages/dsh-live2d-mao\",\n    \"coverage\": \"git tracked files at exact commit; component scope only\",\n    \"omitted_non_regular\": [],\n    \"tools\": {\n      \"loc\": {\n        \"name\": \"sloc\",\n        \"version\": \"0.3.2\",\n        \"command\": \"node node_modules/sloc/bin/sloc --format json --details <selected-files-directory>\"\n      },\n      \"parser\": {\n        \"name\": \"typescript\",\n        \"version\": \"5.9.3\"\n      }\n    },\n    \"content_digest\": \"c7670d65261f9e6b13212b054c990ed0ba30c19475f6eb86a5775b9f0a4f143b\",\n    \"groups\": [\n      {\n        \"extension\": \".js\",\n        \"role\": \"source\",\n        \"files\": 15,\n        \"lines\": 2967,\n        \"code\": 1670,\n        \"comments\": 1065,\n        \"blank\": 258\n      },\n      {\n        \"extension\": \".md\",\n        \"role\": \"source\",\n        \"files\": 2,\n        \"lines\": 41,\n        \"words\": 512\n      },\n      {\n        \"extension\": \".js\",\n        \"role\": \"test\",\n        \"files\": 11,\n        \"lines\": 2876,\n        \"code\": 2246,\n        \"comments\": 338,\n        \"blank\": 336\n      }\n    ],\n    \"excluded\": [],\n    \"skills\": {\n      \"entry_candidates\": [],\n      \"non_example_candidates\": 0,\n      \"status\": \"ownership_and_runtime_registration_require_review\"\n    },\n    \"capabilities\": {\n      \"agents\": [],\n      \"tools\": [],\n      \"commands\": [],\n      \"events\": [\n        {\n          \"path\": \"packages/dsh-live2d-mao/lib/index.js\",\n          \"line\": 109,\n          \"api\": \"root.on\",\n          \"name\": \"webserver/index-inject\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"packages/dsh-live2d-mao/lib/index.js\",\n          \"line\": 147,\n          \"api\": \"ctx.on\",\n          \"name\": \"session/event\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"packages/dsh-live2d-mao/lib/index.js\",\n          \"line\": 165,\n          \"api\": \"ctx.on\",\n          \"name\": \"agent/assistant-stream\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"packages/dsh-live2d-mao/lib/index.js\",\n          \"line\": 191,\n          \"api\": \"ctx.on\",\n          \"name\": \"session/event\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"packages/dsh-live2d-mao/lib/index.js\",\n          \"line\": 217,\n          \"api\": \"ctx.on\",\n          \"name\": \"session/event\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        }\n      ],\n      \"timers\": [\n        {\n          \"path\": \"packages/dsh-live2d-mao/lib/events.js\",\n          \"line\": 212,\n          \"api\": \"setInterval\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"packages/dsh-live2d-mao/lib/events.js\",\n          \"line\": 219,\n          \"api\": \"setInterval\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"packages/dsh-live2d-mao/lib/push/strip-remote.js\",\n          \"line\": 59,\n          \"api\": \"setTimeout\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"packages/dsh-live2d-mao/lib/push/transports/http.js\",\n          \"line\": 89,\n          \"api\": \"setTimeout\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"packages/dsh-live2d-mao/test/strip-remote.test.js\",\n          \"line\": 118,\n          \"api\": \"setTimeout\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"test\"\n        }\n      ],\n      \"ui\": []\n    },\n    \"capability_summary\": {\n      \"agents\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"tools\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"commands\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"events\": {\n        \"literal_names\": [\n          \"agent/assistant-stream\",\n          \"session/event\",\n          \"webserver/index-inject\"\n        ],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 3,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"timers\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 4,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"ui\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      }\n    },\n    \"parse_errors\": [],\n    \"limitations\": [\n      \"LOC uses pinned sloc total; comment and source counts can overlap. Files use visible synthetic staging names because sloc ignores dot-prefixed paths; Markdown is staged as HTML for total lines only, and cjs/mts/cts are staged as js/ts because CLI aliases are ineffective.\",\n      \"Markdown words: one Han character or one contiguous non-Han letter/number word; markup and fenced code included.\",\n      \"Generated/vendor exclusions are heuristics; manually identify copied or bundled third-party code.\",\n      \"Agent counts are preset-definition candidates, not AGENTS.md, prompt roles, spawned instances or runtime availability.\",\n      \"Zero static candidates means not detected, not confirmed absent. YAML/JSON preset composition, aliases, dynamic factories and external providers need manual review.\"\n    ]\n  }\n}\n",
+            "sha256": "9ef42a85edea4241e93290ccd4eaa1402161265190f6598b3e5ad9d0e7507fdb"
+        }
+    },
+    "unavailable_artifacts": []
+}
