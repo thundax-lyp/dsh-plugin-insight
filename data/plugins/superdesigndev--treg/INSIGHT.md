@@ -1,18 +1,18 @@
-# Treg DSH 工具接入
+# Treg DSH
 
-[返回分类](../../views/categories/INFRASTRUCTURE.md) · [返回首页](../../../README.md)
+[返回分类](../../views/categories/RESEARCH-KNOWLEDGE.md) · [返回首页](../../../README.md)
 
-源码版本：[f02d71b](https://github.com/superdesigndev/treg/tree/f02d71bb174b2c6cbb352b4fd0c247860286e055)
+源码版本：[2821a9d](https://github.com/superdesigndev/treg/tree/2821a9dd18e0c4c8f827653db240e8f2d7e3cbe6)
 
 <!-- BEGIN META -->
-[![GitHub ★ 9,992](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=9%2C992&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/superdesigndev/treg)
+[![GitHub ★ 10,430](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=10%2C430&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/superdesigndev/treg)
 <!-- END META -->
 
-> **功能**：在 DSH 注册 Treg 指南与可选 MCP 连接，查询团队工具目录、调用服务并查看调用结果。
+> **功能**：在 DSH 加载工具目录 Skill，并通过 MCP 按需调用托管工具服务。
 
-> **亮点**：把目录和团队调用的操作路径接进 DSH。新版结果读取能把超时后的对账放在第二次调用前。[Q01](#research-q01) [Q03](#research-q03)
+> **亮点**：把目录和既有调用结果回读取到同一宿主操作里，并能标明空结果。[Q01](#research-q01) [Q03](#research-q03)
 
-> **主要限制**：挂载成功、提供者实际执行、费用已记录与回复可读是多种状态。超时后的二次调用需要独立核对。[Q02](#research-q02) [Q03](#research-q03)
+> **主要限制**：默认组合没有最终用户字段；有账单或实际结果才可判断查询状态。[Q02](#research-q02) [Q03](#research-q03)
 
 **本文目录**
 
@@ -26,10 +26,10 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 哪些跨供应商任务适合先用 DSH 组合包，接线在何处？](#detail-section-11)
-  - [Q02 · 经过目录选择后，工具请求和费用受哪一层控制？](#detail-section-12)
-  - [Q03 · 调用超时后，为什么应先读同一调用的结果？](#detail-section-13)
-  - [Q04 · 什么时候值得只读试用，如何比较自动提醒与人工对账？](#detail-section-14)
+  - [Q01 · 什么能力随 DSH 根包开启？](#detail-section-11)
+  - [Q02 · Managed Auth 是连接边界还是工具参数？](#detail-section-12)
+  - [Q03 · 空结果和超时之后怎样确认费用与状态？](#detail-section-13)
+  - [Q04 · 怎样判断值得用于公开信息检索？](#detail-section-14)
 
 <a id="detail-section-1"></a>
 
@@ -39,73 +39,70 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：多供应商和团队接口的维护者需要获授权地找到合适查询，并在断线后核对已有结果。
+> **用途**：做公开数据研究的人希望在对话找工具、读条件和回查一次查询。[Q01](#research-q01)
 
-直接调用一个经过审核的供应商 API，人工维护接入说明和对账。
+直接连已有供应商，在表格或控制台人工对账。[Q04](#research-q04)
 
 <a id="detail-section-3"></a>
 
 ### 1.2 能力、流程与成本
 
-#### 能力
+**能力**
 
-| 能力 | 主要用途 | 使用条件与边界 |
+| 能力 | 用途 | 边界 |
 | --- | --- | --- |
-| 团队目录 | 找到可使用的接口及参数 | 需要明确团队授权 |
-| 主机连接 | 让模型访问托管工具 | 依赖宿主和供应方 |
-| 结果恢复 | 按团队和调用号查询已有结果 | 可能无存档或未知 |
+| Skill | 工具选择 | 本机装配 |
+| MCP | 运行目录工具 | 需要托管授权 |
+| 回查 | 读已有结果和成本提示 | 以实际服务为准 |
 
-#### 启动与依赖
+**流程与依赖**
 
-| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
+| 条件 | 是否必需 | 用途 | 缺失时 |
 | --- | --- | --- | --- |
-| DSH Skill 和 MCP 服务 | 必需 | 加载本地指南和连接 | 只读文档或回直连 |
-| 已授权团队与可信服务 | 工具必需 | 执行和查结果 | 停止调用 |
+| DSH Skills | 是 | 挂载规则 | 不可读取本机 Skill |
+| 官方 MCP 与远端授权 | 请求需要 | 调用目录服务 | 仅有本机说明 |
 
-#### 启动步骤
-
-| 步骤 | 执行者与动作 | 成功判据或失败处理 |
+| 阶段 | 动作 | 成功判据 |
 | --- | --- | --- |
-| 核准 | 管理员先确定账号、工具、预算 | 允许范围明确 |
-| 查询 | 用户核对只读结果 | 能关联业务与费用 |
-| 复核 | 发生超时先查已有结果 | 未知时人工处理 |
+| 查询 | 只选一项公开数据 | 身份、价格和输入可查 |
+| 对账 | 读取已有结果 | 是否命中和费用明确 |
+| 退出 | 回原有提供商 | 不盲目二次调用 |
 
-#### 成本
+**效果与成本**
 
-| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
+| 阶段 | 资源 | 人工 | 限制 |
 | --- | --- | --- | --- |
-| 首次 | 服务和供应商资源 | 核账户及许可 | 金额未测 |
-| 持续 | 实际用量与留存 | 对账和读取结果 | 单耗无对照 |
-| 失败恢复 | 保留原服务路径 | 人工核对终态和退出 | 取消和追回需按服务核证 |
+| 接入 | 账号和网络 | 检查范围 | 耗时未知 |
+| 持续 | 按实际服务结算 | 逐项核对 | 未实测 |
+| 退出 | 保留原查询 | 记录历史 | 数据保留待查 |
 
-#### 效果
-
-| 效果项 | 当前证据支持 | 尚不能确定 |
+| 效果 | 已有证据 | 待验 |
 | --- | --- | --- |
-| 请求恢复 | 有按团队查询与分页 | 存留和托管部署内容 |
-| 统一目录入口 | 可安装独立 Skill 和 MCP 行 | 效率及真实供应量 |
+| 工具发现 | 包可装配 | 真实工具目录 |
+| 空答案 | 返回标记 | 与账单一致 |
+| 恢复 | 读历史 | 实际保存情况 |
 
-> **思考**：挂载成功、提供者实际执行、费用已记录与回复可读是多种状态。超时后的二次调用需要独立核对。[Q02](#research-q02) [Q03](#research-q03)
+> **思考**：默认组合没有最终用户字段；有账单或实际结果才可判断查询状态。[Q02](#research-q02) [Q03](#research-q03)
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：把目录和团队调用的操作路径接进 DSH。新版结果读取能把超时后的对账放在第二次调用前。[Q01](#research-q01) [Q03](#research-q03)
+> **亮点**：把目录和既有调用结果回读取到同一宿主操作里，并能标明空结果。[Q01](#research-q01) [Q03](#research-q03)
 
-插件的两行独立生效。服务端将组织限流、执行和对账分别处理，重放受有效窗口约束。
+将 DSH 装配、连接身份、提供者结果和计量分开。[Q01](#research-q01) [Q02](#research-q02) [Q03](#research-q03)
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-挂载成功、提供者实际执行、费用已记录与回复可读是多种状态。超时后的二次调用需要独立核对。[Q02](#research-q02) [Q03](#research-q03)
+默认组合没有最终用户字段；有账单或实际结果才可判断查询状态。[Q02](#research-q02) [Q03](#research-q03)
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-仅在已授权项目试一次只读调用。发生异常时将已知结果和费用分别核对，按许可和服务回执决定是否继续。[Q04](#research-q04)
+保持原查询路径，先以一项公开查询复核结果和账单。[Q04](#research-q04)
 
 <a id="detail-section-7"></a>
 
@@ -113,18 +110,18 @@
 
 **核查状态**：已检查源码。
 
-固定源码确认 DSH 接线与服务参考实现。真实托管部署、账单和团队边界未执行。
+确认固定 DSH 接线、现有服务源码中的身份与结果语义，未运行或付费。
 
-- 已检查：作者 README、包清单、源码路径 README.md、package.json、dsh/cordis.patch.yml、dsh/index.js、docs/DSH-PLUGIN.md、src/treg/mcp.py、src/treg/routers/call.py、src/treg/application/call/idempotency.py 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 dsh/cordis.patch.yml、dsh/index.js、dsh/skills/treg/SKILL.md、package.json、src/treg/mcp.py 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：静态核查，不调用 SaaS、真实账号或付费接口。
-- 下一步：用模拟服务回收相同调用与中断响应，观察是否提供确定的读回和独立账务。
+- 边界：根 npm bundle 及同交付源码里的 MCP 路径。
+- 下一步：定版源码、旧正式范围及差异已核查，未用真实服务。
 
 **分析版本**
 
 - **仓库**：[superdesigndev/treg](https://github.com/superdesigndev/treg)
-- **版本号**：0.33.0（[固定提交 f02d71b](https://github.com/superdesigndev/treg/tree/f02d71bb174b2c6cbb352b4fd0c247860286e055)）
-- **版本日期**：2026-12-02（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：0.33.0（[固定提交 2821a9d](https://github.com/superdesigndev/treg/tree/2821a9dd18e0c4c8f827653db240e8f2d7e3cbe6)）
+- **版本日期**：2026-12-07（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -132,9 +129,9 @@
 
 <a id="innovation"></a>
 
-将调用号、已知终态和存档可读性一并显示，比较能否减少超时后的错误重试。[Q04](#research-q04)
+待验证对齐结果账单的连接能减少查价和错误复付，出现质量或费用退化即否决。[Q04](#research-q04)
 
-用模拟服务回收相同调用与中断响应，观察是否提供确定的读回和独立账务。
+定版源码、旧正式范围及差异已核查，未用真实服务。
 
 <a id="detail-section-9"></a>
 
@@ -147,53 +144,54 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 179 | 40539 | — | — | 430729 |
-| .js | source | 75 | 8563 | 7187 | 1424 | — |
+| .md | source | 190 | 43075 | — | — | 474487 |
+| .js | source | 76 | 8613 | 7390 | 1251 | — |
 | .mjs | example | 1 | 342 | 289 | 21 | — |
 | .md | example | 9 | 367 | — | — | 2798 |
 | .ts | example | 2 | 344 | 304 | 13 | — |
 | .js | example | 7 | 1072 | 852 | 172 | — |
-| .ts | test | 35 | 2591 | 2306 | 105 | — |
-| .ts | source | 19 | 1233 | 947 | 186 | — |
+| .ts | test | 35 | 2726 | 2430 | 107 | — |
+| .ts | source | 22 | 1791 | 1356 | 270 | — |
 | .mjs | source | 1 | 15 | 13 | 2 | — |
+| .mjs | test | 1 | 258 | 234 | 15 | — |
 | .md | test | 1 | 90 | — | — | 2000 |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 58](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=58&color=737b86&logo=github)](https://github.com/superdesigndev/treg/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 32](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=32&color=737b86&logo=github)](https://github.com/superdesigndev/treg/issues?q=is%3Aissue+created%3A2026-11-02T03%3A14%3A18.784Z..2026-12-02T03%3A14%3A18.784Z) [![近30天关闭 3](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=3&color=737b86&logo=github)](https://github.com/superdesigndev/treg/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-02T03%3A14%3A18.784Z..2026-12-02T03%3A14%3A18.784Z)
+[![Issue 未关闭 65](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=65&color=737b86&logo=github)](https://github.com/superdesigndev/treg/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 30](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=30&color=737b86&logo=github)](https://github.com/superdesigndev/treg/issues?q=is%3Aissue+created%3A2026-11-07T06%3A43%3A32.995Z..2026-12-07T06%3A43%3A32.995Z) [![近30天关闭 4](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=4&color=737b86&logo=github)](https://github.com/superdesigndev/treg/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-07T06%3A43%3A32.995Z..2026-12-07T06%3A43%3A32.995Z)
 
 
 
-统计日期：2026-12-02。
+统计日期：2026-12-07。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：Treg DSH 组合包怎样衔接托管权限、工具调用和超时后的结果对账，如何区分插件与服务行为？
+**插件研究总目标**：对只读目录工具，明确 DSH 组合包的身份作用域、空结果费用和超时核对路径。
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 哪些跨供应商任务适合先用 DSH 组合包，接线在何处？
+### Q01 · 什么能力随 DSH 根包开启？
 
-**研究主题**：场景与需求、功能与机制、贡献与相对优势
+**研究主题**：场景与需求、贡献与相对优势、依赖、兼容与流程
 
 #### 完整回答
 
-需要在同一团队挑选多个已授权的查询接口，并核对参数、价格和结果的维护者，可用包里的技能代替手工分散读文档。根 package.json 的实际 npm 单元是 treg-dsh；技能入口直接注册 provider。另一个由宿主管理的 MCP 客户端行仅在已有团队访问配置时打开，指到托管服务。没有团队授权时仍可阅读技能，但不能由此判断工具可调用。Python 后台是不同运行面，本地启动库或摘录一段提示都不自动建立 DSH 服务连接。显著增量应归属于组合，不把后台供应商能力算成本包实现。
+需从多个合法公开信息源核对公开数据的用户，可以从 DSH 的目录 Skill 找工具、看条件。根 npm 装配本机 Skill provider，托管调用由另一个官方 MCP 客户端条目负责，缺 token 时禁用。Skill 存在只证明规则可读；实际服务的目录、账单、运行仍在远端。相对直接切换多家查询页，本地宿主有更短的入口，但输出按提供者检查。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[package.json:2-15](https://github.com/superdesigndev/treg/blob/f02d71bb174b2c6cbb352b4fd0c247860286e055/package.json#L2-L15)
+**依据 1 · 源码核查**：[package.json:2-16](https://github.com/superdesigndev/treg/blob/2821a9dd18e0c4c8f827653db240e8f2d7e3cbe6/package.json#L2-L16)
 
-根 npm 单元及 DSH 发布路径。
+根分发清单
 
 <details>
-<summary>查看原文（14行）</summary>
+<summary>查看原文（15行）</summary>
 
 ```text
   "name": "treg-dsh",
@@ -210,19 +208,19 @@
     "bundle": {
       "patch": "./dsh/cordis.patch.yml"
     }
+  },
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[dsh/index.js:104-116](https://github.com/superdesigndev/treg/blob/f02d71bb174b2c6cbb352b4fd0c247860286e055/dsh/index.js#L104-L116)
+**依据 2 · 源码核查**：[dsh/index.js:105-116](https://github.com/superdesigndev/treg/blob/2821a9dd18e0c4c8f827653db240e8f2d7e3cbe6/dsh/index.js#L105-L116)
 
-真实 Skill 注册。
+Skill 的宿主登记
 
 <details>
-<summary>查看原文（13行）</summary>
+<summary>查看原文（12行）</summary>
 
 ```text
-/** Cordis plugin name. */
 export const name = 'treg-skill'
 /** The registry this plugin contributes to. */
 export const inject = ['skills']
@@ -239,9 +237,9 @@ export function apply(ctx) {
 
 </details>
 
-**依据 3 · 源码核查**：[dsh/cordis.patch.yml:19-34](https://github.com/superdesigndev/treg/blob/f02d71bb174b2c6cbb352b4fd0c247860286e055/dsh/cordis.patch.yml#L19-L34)
+**依据 3 · 源码核查**：[dsh/cordis.patch.yml:19-34](https://github.com/superdesigndev/treg/blob/2821a9dd18e0c4c8f827653db240e8f2d7e3cbe6/dsh/cordis.patch.yml#L19-L34)
 
-技能行与可选托管 MCP 行。
+有条件的远端连接
 
 <details>
 <summary>查看原文（16行）</summary>
@@ -267,488 +265,319 @@ export function apply(ctx) {
 
 </details>
 
-**依据 4 · 作者声明**：[docs/DSH-PLUGIN.md:14-28](https://github.com/superdesigndev/treg/blob/f02d71bb174b2c6cbb352b4fd0c247860286e055/docs/DSH-PLUGIN.md#L14-L28)
-
-作者说明宿主装载和授权边界。
-
-<details>
-<summary>查看原文（15行）</summary>
-
-```text
-## Why there is no manifest
-
-dsh reads no `plugin.json`. It installs an **npm package whose `package.json` declares
-`dsh.bundle`**, pointing at a `cordis.patch.yml` config layer, and appends that bundle to the
-profile's `dsh.profile.bundles` list. Layers compose in list order, so a user can override any row
-we ship from their own profile patch without touching this package
-([publish.md](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/develop/basic/publish.md)).
-
-`dsh/skills/treg/SKILL.md` is generated by `scripts/build_plugin.py`; never edit it.
-
-## The MCP row is disabled until there is a token
-
-`@deepseek-ai/dsh-mcp-client` builds its Streamable HTTP transport with
-`requestInit.headers` and no `authProvider`, so it runs no OAuth even though its MCP SDK can. So a
-row registered before there is a token would be always-on tools that 401 on every call. A dsh row
-```
-
-</details>
-
 #### 缺口
 
-- 实际托管目录条目、账号授权与宿主能力差异未知
-  **影响**：包挂载不能替代权限测试
-  **进一步探讨**：仅用模拟服务核对有无授权配置时的宿主工具面。
+- 没有 DSH 固定版工具清单录屏或冷加载。
+  **影响**：不能将本机 Skill 存在当成远端可用。
+  **进一步探讨**：先在只读环境核实实际列出的工具。
 
 <a id="research-q02"></a>
 
 <a id="detail-section-12"></a>
 
-### Q02 · 经过目录选择后，工具请求和费用受哪一层控制？
+### Q02 · Managed Auth 是连接边界还是工具参数？
 
-**研究主题**：功能与机制、依赖、兼容与流程、缺陷与关键质疑
+**研究主题**：功能与机制、缺陷与关键质疑、工程质量与复用
 
 #### 完整回答
 
-模型面先把工具标识、表面限制和团队授权交给服务。在固定服务器参考实现，MCP 没有有效请求身份时返回连接提示，也会拒绝不符合工具目录规则的项目。有效请求通过目录或团队调用路由提交到同一服务器流程，归到调用者的组织调度、执行和结果记录。插件不直接控制远端供应方调用、价格、预留资金或后台数据治理。可减少不同连接的工作入口，实际授权、服务路由和商业结果需逐个查证。使用自托管服务时还需明确指向哪个服务以及本地数据、更新与保留责任，包里的默认连接不因此自动改变。
+新文档描述产品可为最终用户取得批准的连接，MCP 服务代码从传输上下文读取最终用户标识并转发到内部 API，模型工具不应自行在参数里选择。默认 DSH 组合的固定补丁只设账号凭据头，因此不能据支持 Managed Auth 宣称默认 DSH 已隔离不同用户。直接使用前应由已获授权的集成方验证实际布置及读写范围；本轮不对真实用户连接做测验。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/treg/mcp.py:1897-1929](https://github.com/superdesigndev/treg/blob/f02d71bb174b2c6cbb352b4fd0c247860286e055/src/treg/mcp.py#L1897-L1929)
+**依据 1 · 源码核查**：[src/treg/mcp.py:1053-1064](https://github.com/superdesigndev/treg/blob/2821a9dd18e0c4c8f827653db240e8f2d7e3cbe6/src/treg/mcp.py#L1053-L1064)
 
-MCP 服务端身份、目录与适用入口。
-
-<details>
-<summary>查看原文（33行）</summary>
-
-```text
-async def _call_impl(endpoint_id: str, params: dict | list | None = None,
-                     method: str | None = None, idempotency_key: str | None = None,
-                     query: dict | None = None, body: dict | list | str | None = None,
-                     headers: dict | None = None, content_type: str | None = None,
-                     form: dict | None = None, uploads: list[dict] | None = None,
-                     authorization_method: str | None = None,
-                     max_cost_usd: float | None = None,
-                     ctx: Context = None, *, catalog_only: bool,
-                     allowed_methods: frozenset[str] | None,
-                     surface: _SurfacePolicy) -> CallOut:
-    token = _bearer(ctx) if ctx else ""
-    if not token:
-        return _need_token()
-    if _leaves_route(endpoint_id):
-        return _UNSAFE_ID_ERROR | {"endpoint_id": endpoint_id}
-
-    # BOTH halves answer here, exactly as `treg call` does: `/call/{rest}` resolves a team's own tool
-    # first and falls back to a catalog id, so an org tool always wins over the catalog. Refusing
-    # anything absent from the catalog would make `my_tools` a list the agent could see and never call.
-    cat = catalog_store.load()
-    ep = cat.by_id.get(endpoint_id)
-    if surface.hides(ep):
-        return {"error": f"{endpoint_id} is not available here: {_DIRECTORY_HIDDEN_NOTE}",
-                "endpoint_id": endpoint_id}
-    # A hub tool (a maker's tool made of tools, `<team-slug>.<name>[@N]`) is neither a catalog id
-    # nor `<tool>/<path>`; the server resolves it last on /call/. Let it through as a POST with
-    # the inputs as the JSON body.
-    from .application import hub as hub_app
-    is_hub = (ep is None and not catalog_only and hub_app.enabled()
-              and hub_app.is_hub_id_shape(endpoint_id))
-    if ep is None and not is_hub and (catalog_only or "/" not in endpoint_id):
-        near = catalog_store.near_ids(endpoint_id, cat)
-        return {"error": f"unknown endpoint {endpoint_id!r}",
-```
-
-</details>
-
-**依据 2 · 源码核查**：[src/treg/mcp.py:2111-2122](https://github.com/superdesigndev/treg/blob/f02d71bb174b2c6cbb352b4fd0c247860286e055/src/treg/mcp.py#L2111-L2122)
-
-代理路由、回执标识与重放状态。
+读取连接头并拒绝部分用户范围工具
 
 <details>
 <summary>查看原文（12行）</summary>
 
 ```text
-        route = "/catalog/call" if catalog_only else "/call"
-        r = await client.request(method, _call_url(route, endpoint_id), **kw)
+def _inbound_end_user(ctx: Context) -> str | None:
+    """The end user the MCP connection names, blank included: the API refuses a blank one."""
+    return next((str(v) for k, v in (ctx.headers or {}).items() if k.lower() == "x-treg-end-user"), None)
 
-    out: dict[str, Any] = {"status": r.status_code, "endpoint_id": endpoint_id, "body": _body(r)}
-    if retry_after := r.headers.get("Retry-After"):
-        out["retry_after"] = retry_after
-    if call_id := r.headers.get("X-Treg-Call-Id"):
-        out["call_id"] = call_id
-    if r.headers.get("X-Treg-Idempotent-Replay") == "true":
-        out["replayed"] = True
-        out["hint"] = ("this is the stored answer from the earlier call with the same "
-                       "idempotency_key — nothing was charged for it")
+
+def _not_for_end_users(ctx: Context) -> dict | None:
+    """The refusal of a tool that shows the team's own account to a session of one end user."""
+    if _inbound_end_user(ctx) is None:
+        return None
+    return {"error": "end_user_unsupported",
+            "detail": "this session acts for one end user, and this tool shows the team's own account"}
+
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[src/treg/routers/call.py:587-610](https://github.com/superdesigndev/treg/blob/f02d71bb174b2c6cbb352b4fd0c247860286e055/src/treg/routers/call.py#L587-L610)
+**依据 2 · 源码核查**：[src/treg/mcp.py:1139-1150](https://github.com/superdesigndev/treg/blob/2821a9dd18e0c4c8f827653db240e8f2d7e3cbe6/src/treg/mcp.py#L1139-L1150)
 
-可信调用者进入组织限流及执行。
+内部 API 转发身份边界
 
 <details>
-<summary>查看原文（24行）</summary>
+<summary>查看原文（12行）</summary>
 
 ```text
-    request.state.call_ref = context.call_ref
-    request.state.call_context = context
-    slot = None
-    upstream = None
-    streaming = False
-    try:
-        # Caller is trusted; every root HTTP/MCP call enters here, routing children do not.
-        snapshot = await org_flow_control.check(caller.org_id, context.call_ref)
-        slot = await org_concurrency.acquire(
-            caller.org_id, limit=snapshot.max_in_flight if snapshot else None,
-            version=snapshot.version if snapshot else 0,
-            rate_limit=snapshot.rate_limit if snapshot else None)
-        upstream = await execute_call(context, request.app.state.http)
-        if slot is not None:
-            upstream.close = org_concurrency.cleanup_once(upstream.close)
-        response = await finish(request, context, upstream, rest)
-        if slot is not None and isinstance(response, StreamingResponse):
-            response = _LeasedStreamingResponse(response, slot, upstream.close)
-            streaming = True  # The ASGI response now owns cleanup and slot release.
-        return response
-    except (org_concurrency.AdmissionRejected, org_flow_control.PauseRejected) as exc:
-        request.state.call_failure = exc
-        raise HTTPException(status_code=exc.status_code, detail=exc.detail,
-                            headers={"Retry-After": str(exc.retry_after_s)}) from exc
+@asynccontextmanager
+async def _api(token: str, *, client_name: str = "mcp", invites: bool = False):
+    """An in-process client bound to treg's own ASGI app, carrying the caller's identity."""
+    from .api import app  # deferred: bootstrap imports THIS module while assembling api:app
+
+    host_name, host_user_agent = _caller_host.get()
+    mcp_caller = _mcp_caller_id(token)
+    host = {k: v for k, v in (("X-Treg-Mcp-Client", host_name),
+                              ("X-Treg-Mcp-User-Agent", host_user_agent),
+                              ("X-Treg-Mcp-Caller", mcp_caller)) if v}
+    if (end_user := _caller_end_user.get()) is not None:
+        host["X-Treg-End-User"] = end_user
 ```
 
 </details>
 
-**依据 4 · 作者声明**：[README.md:342-365](https://github.com/superdesigndev/treg/blob/f02d71bb174b2c6cbb352b4fd0c247860286e055/README.md#L342-L365)
+**依据 3 · 源码核查**：[dsh/cordis.patch.yml:26-34](https://github.com/superdesigndev/treg/blob/2821a9dd18e0c4c8f827653db240e8f2d7e3cbe6/dsh/cordis.patch.yml#L26-L34)
 
-作者区分自托管开发环境。
+默认 DSH 配置所含凭据范围
 
-<details>
-<summary>查看原文（24行）</summary>
-
-````text
-# Part 2 · Self-hosting & development
-
-## Run it locally
-
-One command (needs `tmux` + [`uv`](https://docs.astral.sh/uv/); it syncs the venv itself):
-
-```bash
-scripts/dev-local.sh up        # server on http://localhost:18790, dev-safe settings
+```text
+    - id: treg-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      disabled: !!js (process.env.TREG_TOKEN ?? '') === ''
+      config:
+        serverName: treg
+        transport: streamable-http
+        url: https://treg.to/mcp/
+        headers:
+          Authorization: !!js '`Bearer ${process.env.TREG_TOKEN}`'
 ```
-
-That runs the server in tmux with hot-reload, its own sqlite DB (`treg-dev.db`), and email OTP dev
-mode (sign-in codes shown on the page — no mail sender needed). Day-to-day:
-
-```bash
-scripts/dev-local.sh cli login   # sandboxed CLI: never touches your real ~/.treg/config.json
-scripts/dev-local.sh logs        # server output          · status / restart / down
-scripts/dev-local.sh reset       # wipe the dev DB + CLI sandbox for a fresh start
-```
-
-Or run the server directly, without tmux:
-
-```bash
-bash scripts/build-dashboard.sh # Node 22.12+ and npm; build the Dashboard
-uv sync                        # create the venv from uv.lock (pulls the server deps for dev)
-````
-
-</details>
 
 #### 缺口
 
-- 未检查托管运行版本与列出的授权、价格或日志
-  **影响**：源码中的机制不能视为现网收费依据
-  **进一步探讨**：以固定成本沙盒合同和服务方独立账单分别验证。
+- 定版代码是否与托管部署一致，及集成是否使用受验证的身份边界。
+  **影响**：不得按默认配置支持隔离最终用户。
+  **进一步探讨**：以合成账号和无敏感资料做经授权的独立隔离验收。
 
 <a id="research-q03"></a>
 
 <a id="detail-section-13"></a>
 
-### Q03 · 调用超时后，为什么应先读同一调用的结果？
+### Q03 · 空结果和超时之后怎样确认费用与状态？
 
-**研究主题**：功能与机制、工程质量与复用、缺陷与关键质疑
+**研究主题**：功能与机制、效果与总成本、缺陷与关键质疑
 
 #### 完整回答
 
-与上一成功记录相比，技能明确加入按团队查询近期调用或分页读回复，当前服务器的 call_result 根据已认证组织读记录及保留结果。客户端超时不表示服务端从未执行。相同调用者标签在有效窗口可读取已完成记录，仍执行时报告在途。长期停留的记录会依据后台账务和已知状态区分已扣款但答复缺失或结果未知，归档读取失败也不会自行重发。窗口到期后标签可能回收；因此这种机制只约束有限时段和身份，不保证全局恰好一次。供应方副作用、实际账单与已存回复需要分别核对。新调用应有独立的人为决定。
+空结果由上游返回的标记映射成 result_state，仍应看已结算费用且不能仅据 2xx 判断找到了结果。路由建议是一条可选指引，可能导致另一笔调用。超时后先根据已有调用标识或最近调用查阅结果；服务实现确实读取已有历史和分页结果，读取失败的回执不能证明上游没执行。处理需将空答案、请求失败、回执丢失和费用分别验收。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/treg/mcp.py:2358-2387](https://github.com/superdesigndev/treg/blob/f02d71bb174b2c6cbb352b4fd0c247860286e055/src/treg/mcp.py#L2358-L2387)
+**依据 1 · 源码核查**：[src/treg/mcp.py:2831-2847](https://github.com/superdesigndev/treg/blob/2821a9dd18e0c4c8f827653db240e8f2d7e3cbe6/src/treg/mcp.py#L2831-L2847)
 
-调用对账的团队范围和分页。
+空结果映射、费用提示及路由建议
 
 <details>
-<summary>查看原文（30行）</summary>
+<summary>查看原文（17行）</summary>
 
 ```text
-async def _call_result_impl(call_id: str, limit: int, ctx: Context, *, offset: int = 0,
-                            max_chars: int = MCP_RESULT_PAGE_CHARS) -> CallResultOut:
-    token = _bearer(ctx)
-    if not token:
-        return _need_token()
-    from .api import RESULT_PAGE_MAX_CHARS  # deferred, as in `_api`
+def _call_result_guidance(out: dict[str, Any], r: httpx.Response, ep: dict | None,
+                          surface: _SurfacePolicy) -> None:
+    empty = r.headers.get("X-Treg-Result-State") == "empty"
+    if empty:
+        if surface is _TEAM_SURFACE:
+            out["result_state"] = "empty"
+        if not out.get("hint") and not out.get("replayed"):
+            message = ("The provider accepted the request and found no match."
+                       if r.status_code >= 400 else "The provider returned no match.")
+            if r.status_code >= 400 and (means := ((ep or {}).get("miss") or {}).get("means")):
+                message += f" {means.rstrip('.')}."
+            if "cost_usd" in out:
+                message += " cost_usd shows what was billed."
+            out["hint"] = message
+    if routed := r.headers.get("X-Treg-Routed-Tool"):
+        out["routed_tool"] = routed
+        if empty:
+```
 
-    url = _segment_url("/calls", call_id) if call_id else None
-    if call_id and url is None:
-        return {"error": "call_id must be the call_id a call returned, or a row id from this list"}
-    async with _api(token) as client:
-        org_id, slug, problem = await _resolve_org(client)
-        if problem:
-            return problem
-        headers = {"X-Treg-Org": slug or ""}
+</details>
+
+**依据 2 · 源码核查**：[src/treg/mcp.py:3108-3139](https://github.com/superdesigndev/treg/blob/2821a9dd18e0c4c8f827653db240e8f2d7e3cbe6/src/treg/mcp.py#L3108-L3139)
+
+历史读取与错误分支
+
+<details>
+<summary>查看原文（32行）</summary>
+
+```text
+        url = _segment_url("/calls", call_id) if call_id else None
+        if call_id and url is None:
+            outcome = "invalid_id"
+            return {"error": "call_id must be the call_id a call returned, or a row id from this list"}
+        async with _api(token) as client:
+            _, slug, problem = await _resolve_org(client)
+            if problem:
+                outcome = "org_error"
+                return problem
+            headers = {"X-Treg-Org": slug or ""}
+            if url is not None:
+                r = await client.get(f"{url}/result", headers=headers, params={
+                    "offset": max(0, offset), "limit": max(1, min(max_chars, RESULT_PAGE_MAX_CHARS))})
+            else:
+                r = await client.get("/calls", params={"limit": max(1, min(limit, 50))}, headers=headers)
+        body = _body(r)
+        if r.status_code != 200:
+            if r.status_code == 404:
+                outcome = "not_found"
+            return {"error": "could not read the call" if call_id else "could not list recent calls",
+                    "detail": body}
         if url is not None:
-            r = await client.get(f"{url}/result", headers=headers, params={
-                "offset": max(0, offset), "limit": max(1, min(max_chars, RESULT_PAGE_MAX_CHARS))})
+            page = _result_page(body, call_id)
+            result = {"team": slug, "page": page, "result": _response_first(body)}
         else:
-            r = await client.get("/calls", params={"limit": max(1, min(limit, 50))}, headers=headers)
-    body = _body(r)
-    if r.status_code != 200:
-        return {"error": "could not read the call" if call_id else "could not list recent calls",
-                "detail": body}
-    if url is not None:
-        return {"team": slug, "page": _result_page(body, call_id), "result": _response_first(body)}
-    rows = body if isinstance(body, list) else []
-    return {"team": slug, "calls": [
-        {"call_id": c.get("call_ref"), **{k: c.get(k) for k in _RECENT_CALL_FIELDS if k != "call_ref"}}
-        for c in rows]}
+            rows = body if isinstance(body, list) else []
+            result = {
+                "team": slug,
+                **({"note": END_USER_CALLS_NOTE} if _inbound_end_user(ctx) is not None else {}),
+                "calls": [
+                    {"call_id": c.get("call_ref"), **{k: c.get(k) for k in _RECENT_CALL_FIELDS if k != "call_ref"}}
+                    for c in rows],
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[src/treg/application/call/idempotency.py:228-258](https://github.com/superdesigndev/treg/blob/f02d71bb174b2c6cbb352b4fd0c247860286e055/src/treg/application/call/idempotency.py#L228-L258)
+**依据 3 · 作者声明**：[dsh/skills/treg/SKILL.md:322-331](https://github.com/superdesigndev/treg/blob/2821a9dd18e0c4c8f827653db240e8f2d7e3cbe6/dsh/skills/treg/SKILL.md#L322-L331)
 
-有效窗口、重放与在途。
-
-<details>
-<summary>查看原文（31行）</summary>
-
-```text
-                             surface: str | None = None) -> IdempotentReplay | None:
-    """The stored answer for this caller's label, or None if there is nothing to replay.
-
-    Returns a real response, so the provider is never reached and no money moves. That is the whole
-    point: merely skipping the second CHARGE would still make the second upstream call, which means
-    still paying the provider and simply absorbing the double cost ourselves.
-    """
-    row = (await db.execute(select(IdempotentCall).where(
-        IdempotentCall.membership_id == caller.membership.id,
-        IdempotentCall.key == key))).scalar_one_or_none()
-    if row is None:
-        return None
-    if row.expires_at < datetime.now(timezone.utc).replace(tzinfo=None):
-        # Past its window: the label is free again, and the call proceeds normally.
-        await db.delete(row)
-        await db.commit()
-        return None
-    _check_same_request(row, key, fingerprint, raw_fingerprint, surface)
-    if (row.status != "done" and row.call_ref
-            and row.created_at < _utcnow() - timedelta(seconds=IDEMPOTENCY_STALE_PENDING_S)):
-        resolved = await _resolve_stale_claim(row, caller, db)
-        if resolved is not None:
-            return resolved
-    if row.status != "done" or row.response_status is None:
-        # Still in flight. The first call is talking to the provider right now; telling the caller to
-        # retry is honest and cheap, and it is what stops the second one duplicating the spend.
-        raise _in_progress(key, row.call_ref)
-    # A trimmed row names its archive entry instead of carrying bytes. Not read here: this runs
-    # inside the request's session, and the read can go to object storage.
-    trimmed = row.response_body is None and bool(row.archive_content_hash)
-    return IdempotentReplay(
-```
-
-</details>
-
-**依据 3 · 源码核查**：[src/treg/application/call/idempotency.py:373-410](https://github.com/superdesigndev/treg/blob/f02d71bb174b2c6cbb352b4fd0c247860286e055/src/treg/application/call/idempotency.py#L373-L410)
-
-未知结果和失去回复的分支。
+作者描述部分提供商会为无匹配计费
 
 <details>
-<summary>查看原文（38行）</summary>
+<summary>查看原文（10行）</summary>
 
 ```text
-async def _resolve_stale_claim(row: IdempotentCall, caller: Caller, db: AsyncSession):
-    """Close an abandoned lease with a stored terminal answer; never run the key again.
-
-    An open hold or a pending async task means the owner or its worker is not done: 409 (None
-    here). Otherwise the answer is a stored 410, so every later retry gets the same reply:
-    `idempotency_response_lost` with the charge when the owner's money shows one (the answer was
-    paid for but not kept), else `idempotency_outcome_unknown`. The claim is never handed to a new
-    call: a lease that stopped renewing does not prove its owner stopped, and a second run under
-    the same key is exactly the double charge this table exists to prevent. A new key calls again.
-
-    The write is a compare-and-swap on the lease as read (owner AND `created_at`): a renewal or
-    another retry in between wins, and this one answers 409 on the fresh state.
-    """
-    started = row.expires_at - timedelta(seconds=IDEMPOTENCY_WINDOW_S)
-    lifetime_end = row.created_at + timedelta(seconds=IDEMPOTENCY_LEASE_RENEW_S + 60)
-    money = await _money_of(db, caller.org_id, row.call_ref, started, lifetime_end)
-    if money["in_flight"]:
-        return None
-    label, owner, charged = _idem_display(row.key), row.call_ref, max(0, money["charged"])
-    if charged:
-        detail = {"error": "idempotency_response_lost", "call_id": owner, "charged_micro": charged,
-                  "message": (f"the call with Idempotency-Key {label!r} completed and was charged, but "
-                              f"its response was not retained. GET /calls/{owner}/result may still "
-                              "have it; send a new key to call again.")}
-    else:
-        detail = {"error": "idempotency_outcome_unknown", "call_id": owner,
-                  "message": (f"the call with Idempotency-Key {label!r} stopped before its outcome was "
-                              f"recorded and may have reached the provider. GET /calls/{owner} shows "
-                              "what it cost; send a new key to call again.")}
-    body = json.dumps({"detail": detail}, separators=(",", ":")).encode()
-    won = (await db.execute(update(IdempotentCall).where(
-        IdempotentCall.id == row.id, IdempotentCall.status == "pending",
-        IdempotentCall.call_ref == owner, IdempotentCall.created_at == row.created_at,
-    ).values(status="done", response_status=410, response_body=body,
-             response_media_type="application/json", charged_micro=charged,
-    # A lost swap must not paint the loaded row as done: the caller re-reads it as a 409.
-    ).execution_options(synchronize_session=False))).rowcount == 1
-    await db.commit()
-```
-
-</details>
-
-**依据 4 · 源码核查**：[src/treg/application/call/idempotency.py:478-501](https://github.com/superdesigndev/treg/blob/f02d71bb174b2c6cbb352b4fd0c247860286e055/src/treg/application/call/idempotency.py#L478-L501)
-
-从历史归档读回，失败保留终态。
-
-<details>
-<summary>查看原文（24行）</summary>
-
-```text
-async def resolve_archived_replay(replay: IdempotentReplay, key: str) -> IdempotentReplay:
-    """A trimmed row's answer, read back from the archive (hash-checked there). Call it with NO
-    session held: `archive.answer_bytes` takes its own short session, then reads object storage.
-    When the bytes are gone the answer is the same 410 as an answer never kept; the key is not run
-    again, which would be a second charge. Never raises."""
-    if replay.archive is None:
-        return replay
-    try:
-        body = await archive.answer_bytes(*replay.archive)
-    except Exception:  # a failed read is the 410 below, never a 500
-        logging.getLogger("treg.idempotency").warning(
-            "idempotency %s: archived answer unreadable", _idem_display(key), exc_info=True)
-        body = None
-    if body is not None:
-        return IdempotentReplay(body=body, status_code=replay.status_code, media_type=replay.media_type,
-                                charged_micro=replay.charged_micro, call_ref=replay.call_ref)
-    detail = {"error": "idempotency_response_lost", "call_id": replay.call_ref,
-              "charged_micro": replay.charged_micro,
-              "message": (f"the call with Idempotency-Key {_idem_display(key)!r} completed and was charged, "
-                          f"but its response could not be read back. GET /calls/{replay.call_ref}/result may "
-                          "still have it; send a new key to call again.")}
-    return IdempotentReplay(body=json.dumps({"detail": detail}, separators=(",", ":")).encode(),
-                            status_code=410, media_type="application/json",
-                            charged_micro=replay.charged_micro, call_ref=replay.call_ref)
+  each request on its own and does not add up across calls. Direct calls have no default; on a
+  routed call it also bounds the whole waterfall, $1 by default, and each child receives the
+  unspent remainder.
+- A 4xx or 5xx relayed from the provider costs nothing. A metered answer classified as a valid
+  request with no match carries `X-Treg-Result-State: empty` (`result_state: "empty"` over MCP).
+  Some providers bill a 2xx miss. Read the actual charge and the provider's original body.
+  `X-Treg-Upstream-Failed` (`upstream_failed` over MCP) flags a failure reported within a 2xx.
+- **Repeat questions are cheaper.** An answer may come from treg's archive of the same question
+  (`X-Treg-Cache: hit`): the team's first call on a question costs full price, later hits 10%, and
+  hits on the team's own key nothing. `Cache-Control: no-cache` forces a live call.
 ```
 
 </details>
 
 #### 缺口
 
-- 托管版本、保留期及故障后供应方结果未核
-  **影响**：合格结果无法仅由某一条状态证明
-  **进一步探讨**：在模拟服务尝试完成、仍执行和丢失存档三类正常对账。
+- 托管账户与固定源码费用规则及当前账单未对照。
+  **影响**：不能给出零成本或当前 US 价格承诺。
+  **进一步探讨**：先比较空结果与已有结果回执，再核对真实结算。
 
 <a id="research-q04"></a>
 
 <a id="detail-section-14"></a>
 
-### Q04 · 什么时候值得只读试用，如何比较自动提醒与人工对账？
+### Q04 · 怎样判断值得用于公开信息检索？
 
-**研究主题**：效果与总成本、新假设与验证、采用判断
+**研究主题**：采用判断、新假设与验证、效果与总成本
 
 #### 完整回答
 
-已经获团队授权、反复维护接口的开发者可以从结果可独立复核的一次只读查询入手，先记录调用身份和价目，再对照服务商的实物结果或测试数据。这比马上重试更容易排查重复账务。投入包括配置服务及数据授权、供应商实际费用、维护目录和错账复核。托管或自托管均应核停用后能否撤掉访问、读取遗留结果和管理留存。可比较在断线时向操作者同时显示调用号、已知终态与可用回复的设计，观察误重试是否减少。其效果若不如人工核对，就保持直接调用或原生工具。
+已有明确预算和公开数据查询需求的人，可用一个普通只读场景对照现有工具。记录真正回读的结果及价格，设定停止判据，不依靠自动跨供应商重试完成。假设目录与回执减少查价和人工核对时间，并限制意外复付。若账单无法解释、身份边界无法回读或搜索质量低于直接工具，则保留现在的查找。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/treg/mcp.py:2390-2405](https://github.com/superdesigndev/treg/blob/f02d71bb174b2c6cbb352b4fd0c247860286e055/src/treg/mcp.py#L2390-L2405)
+**依据 1 · 源码核查**：[dsh/cordis.patch.yml:19-34](https://github.com/superdesigndev/treg/blob/2821a9dd18e0c4c8f827653db240e8f2d7e3cbe6/dsh/cordis.patch.yml#L19-L34)
 
-新工具明确表达恢复结果语义。
+可独立使用 Skill 的退路
 
 <details>
 <summary>查看原文（16行）</summary>
 
 ```text
-@mcp.tool(
-    description=(
-        "Recover a call you already made, typically one whose answer never reached you (your client "
-        "timed out or the connection dropped while treg finished it). Without `call_id`: this team's "
-        "latest calls, newest first, each with its call_id, endpoint, status, charge and whether an "
-        "answer is stored (`has_result`). With `call_id`: what that call asked and what came back. "
-        "A long answer comes in pages of `max_chars` characters: `page` says how long it is and "
-        "which `offset` reads the next page. "
-        "Reading costs nothing; check here before calling again, so a finished call is not paid twice."
-    ),
-    annotations=_READS,
-    structured_output=True
-)
-async def call_result(ctx: Context, call_id: str = "", limit: int = 10, offset: int = 0,
-                      max_chars: int = MCP_RESULT_PAGE_CHARS) -> CallResultOut:
-    return await _call_result_impl(call_id, limit, ctx, offset=offset, max_chars=max_chars)
+- insert:
+    - id: treg-skill
+      name: treg-dsh
+
+    # The expression may NOT begin with `!`: YAML reads a second `!` after the
+    # `!!js` tag as another tag property and the whole file fails to parse
+    # ("duplication of a tag property"), taking the profile down with it.
+    - id: treg-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      disabled: !!js (process.env.TREG_TOKEN ?? '') === ''
+      config:
+        serverName: treg
+        transport: streamable-http
+        url: https://treg.to/mcp/
+        headers:
+          Authorization: !!js '`Bearer ${process.env.TREG_TOKEN}`'
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[src/treg/application/call/idempotency.py:373-399](https://github.com/superdesigndev/treg/blob/f02d71bb174b2c6cbb352b4fd0c247860286e055/src/treg/application/call/idempotency.py#L373-L399)
+**依据 2 · 源码核查**：[src/treg/mcp.py:2831-2847](https://github.com/superdesigndev/treg/blob/2821a9dd18e0c4c8f827653db240e8f2d7e3cbe6/src/treg/mcp.py#L2831-L2847)
 
-对账所需不同终态。
+可回读空答案和费用提示
 
 <details>
-<summary>查看原文（27行）</summary>
+<summary>查看原文（17行）</summary>
 
 ```text
-async def _resolve_stale_claim(row: IdempotentCall, caller: Caller, db: AsyncSession):
-    """Close an abandoned lease with a stored terminal answer; never run the key again.
-
-    An open hold or a pending async task means the owner or its worker is not done: 409 (None
-    here). Otherwise the answer is a stored 410, so every later retry gets the same reply:
-    `idempotency_response_lost` with the charge when the owner's money shows one (the answer was
-    paid for but not kept), else `idempotency_outcome_unknown`. The claim is never handed to a new
-    call: a lease that stopped renewing does not prove its owner stopped, and a second run under
-    the same key is exactly the double charge this table exists to prevent. A new key calls again.
-
-    The write is a compare-and-swap on the lease as read (owner AND `created_at`): a renewal or
-    another retry in between wins, and this one answers 409 on the fresh state.
-    """
-    started = row.expires_at - timedelta(seconds=IDEMPOTENCY_WINDOW_S)
-    lifetime_end = row.created_at + timedelta(seconds=IDEMPOTENCY_LEASE_RENEW_S + 60)
-    money = await _money_of(db, caller.org_id, row.call_ref, started, lifetime_end)
-    if money["in_flight"]:
-        return None
-    label, owner, charged = _idem_display(row.key), row.call_ref, max(0, money["charged"])
-    if charged:
-        detail = {"error": "idempotency_response_lost", "call_id": owner, "charged_micro": charged,
-                  "message": (f"the call with Idempotency-Key {label!r} completed and was charged, but "
-                              f"its response was not retained. GET /calls/{owner}/result may still "
-                              "have it; send a new key to call again.")}
-    else:
-        detail = {"error": "idempotency_outcome_unknown", "call_id": owner,
-                  "message": (f"the call with Idempotency-Key {label!r} stopped before its outcome was "
+def _call_result_guidance(out: dict[str, Any], r: httpx.Response, ep: dict | None,
+                          surface: _SurfacePolicy) -> None:
+    empty = r.headers.get("X-Treg-Result-State") == "empty"
+    if empty:
+        if surface is _TEAM_SURFACE:
+            out["result_state"] = "empty"
+        if not out.get("hint") and not out.get("replayed"):
+            message = ("The provider accepted the request and found no match."
+                       if r.status_code >= 400 else "The provider returned no match.")
+            if r.status_code >= 400 and (means := ((ep or {}).get("miss") or {}).get("means")):
+                message += f" {means.rstrip('.')}."
+            if "cost_usd" in out:
+                message += " cost_usd shows what was billed."
+            out["hint"] = message
+    if routed := r.headers.get("X-Treg-Routed-Tool"):
+        out["routed_tool"] = routed
+        if empty:
 ```
 
 </details>
 
-**依据 3 · 作者声明**：[docs/DSH-PLUGIN.md:24-28](https://github.com/superdesigndev/treg/blob/f02d71bb174b2c6cbb352b4fd0c247860286e055/docs/DSH-PLUGIN.md#L24-L28)
+**依据 3 · 源码核查**：[src/treg/mcp.py:3108-3128](https://github.com/superdesigndev/treg/blob/2821a9dd18e0c4c8f827653db240e8f2d7e3cbe6/src/treg/mcp.py#L3108-L3128)
 
-授权与工具挂载分开。
+按已有调用定位及读失败
+
+<details>
+<summary>查看原文（21行）</summary>
 
 ```text
-## The MCP row is disabled until there is a token
-
-`@deepseek-ai/dsh-mcp-client` builds its Streamable HTTP transport with
-`requestInit.headers` and no `authProvider`, so it runs no OAuth even though its MCP SDK can. So a
-row registered before there is a token would be always-on tools that 401 on every call. A dsh row
+        url = _segment_url("/calls", call_id) if call_id else None
+        if call_id and url is None:
+            outcome = "invalid_id"
+            return {"error": "call_id must be the call_id a call returned, or a row id from this list"}
+        async with _api(token) as client:
+            _, slug, problem = await _resolve_org(client)
+            if problem:
+                outcome = "org_error"
+                return problem
+            headers = {"X-Treg-Org": slug or ""}
+            if url is not None:
+                r = await client.get(f"{url}/result", headers=headers, params={
+                    "offset": max(0, offset), "limit": max(1, min(max_chars, RESULT_PAGE_MAX_CHARS))})
+            else:
+                r = await client.get("/calls", params={"limit": max(1, min(limit, 50))}, headers=headers)
+        body = _body(r)
+        if r.status_code != 200:
+            if r.status_code == 404:
+                outcome = "not_found"
+            return {"error": "could not read the call" if call_id else "could not list recent calls",
+                    "detail": body}
 ```
+
+</details>
 
 #### 缺口
 
-- 接口服务业绩、实际成本及试用节时无独立测量
-  **影响**：建议仅限具授权的可复核低影响使用
-  **进一步探讨**：比较同一批模拟错误的重复率和人工核对时间。
+- 实际质量、费用改善和授权开通负担未测。
+  **影响**：当前仅能支持有限试用建议。
+  **进一步探讨**：同一问题在现行工具与固定组合各一次，记录回执差异。
 
-[返回分类](../../views/categories/INFRASTRUCTURE.md) · [返回首页](../../../README.md)
+[返回分类](../../views/categories/RESEARCH-KNOWLEDGE.md) · [返回首页](../../../README.md)

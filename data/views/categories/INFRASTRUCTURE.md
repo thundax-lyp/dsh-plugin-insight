@@ -58,6 +58,7 @@
 | [DSH Codex Desktop](#plugin-1333748978-root) | 以 Electron 启动本地 DSH，在独立桌面窗口接入工作台和预置插件。 | [Q03](../../plugins/michengai--dsh-codex-desktop/INSIGHT.md#research-q03) 隔离测试首次启动和迁移。 |
 | [DSH Codex 订阅适配器](#plugin-1333528857-root) | 在 DSH 使用已授权的 Codex 模型和配套目录。 | 有正规订阅的 DSH 用户可先用离线目录观察可见模型。 |
 | [DSH Connect Qoder](#plugin-1413949479-root) | 在 DSH 按区域接入已授权 Qoder 账号和模型目录，并管理其本地状态。 | [Q03](../../plugins/dingminhua--dsh-connect-qoder/INSIGHT.md#research-q03) 先观察已有授权主路径。 |
+| [DSH Cost Meter](#plugin-1333235870-root) | Host 观察调用和会话用量并记录本地估算，Web 在会话与费用页呈现明细与额度。 | 重复对账的 DSH 开发者可先核合成用量。 |
 | [DSH Crew](#plugin-1336068061-root) | 把DSH Agent作为Claude Code、Codex等编排器可分派的子任务worker并展示进度。 | [Q03](../../plugins/zseven-w--dsh-crew/INSIGHT.md#research-q03)正式写任务observe；仅丢弃目录单进程只读评估，固定强制hub、禁CLI与升级，任何未知状态先人工核查。 |
 | [DSH DeepSeek Web 模型适配](#plugin-1364181676-root) | 将网页模型适配入口挂到 DSH。 | 具备官方认可访问条件的维护者可先在离线替身观察。 |
 | [DSH Desktop](#plugin-1331608070-root) | 独立 Electron 客户端，发现或启动 DSH 并呈现 Web UI。 | [Q03](../../plugins/bruc3van--dsh-desktop/INSIGHT.md#research-q03) 选择固定平台制品，在独立数据环境用合成配置试启动和连接。 |
@@ -96,7 +97,7 @@
 | [DSH UI Usage Billing](#plugin-1335651249-root) | 聚合 DSH 会话用量和估算费用，并可按低谷时段提交用户显式入队的任务。 | 需要定期按日和模型核对 DSH 用量的个人用户，可以在隔离 profile 只查看一组合成会话的估算。 |
 | [DSH Web All](#plugin-1331636953-packages-dsh-web-all) | 为 DSH Web 聚合安装多种功能插件，并提供自己的布局兼容与旧入口兼容层。 | [Q04](../../plugins/zhu1090093659--dsh-web--packages-dsh-web-all/INSIGHT.md#research-q04) 先在独立 profile 选定所需成员，逐项核对运行与退出。 |
 | [DSH Web UI 设置（DamonKoy 分叉）](#plugin-1335248751-packages-dsh-web-ui-settings) | 在 DSH Web 设置页集中展示 Web UI 系列插件的开关与配置表单，并列出社区插件链接。 | [Q04](../../plugins/damonkoy--dsh-web-ui--packages-dsh-web-ui-settings/INSIGHT.md#research-q04) 建议先观察，后续在临时 Web profile 验证一个非敏感开关和实际名单。 |
-| [DSH Web 根聚合载具](#plugin-1331636953-root) | 通过 Git 根清单为 DeepSeek Harness 装配 Web 界面组件和兼容层。 | 在隔离 profile 按 [Q05](../../plugins/zhu1090093659--dsh-web/INSIGHT.md#research-q05) 核对两项真实操作及退出。 |
+| [DSH Web 根聚合载具](#plugin-1331636953-root) | 通过 Git 根清单为 DeepSeek Harness 装配 Web 界面组件和兼容层。 | [Q05](../../plugins/zhu1090093659--dsh-web/INSIGHT.md#research-q05) 从两条用户动作验收，原 profile 保留作退路。 |
 | [DSH Web 登录网关](#plugin-1334521013-root) | 组件为 DSH Web 增加登录和部署端的认证入口。 | 若保护路径或代理边界无法复核，就回已验证的原宿主入口。 |
 | [DSH WebUI Market](#plugin-1333447648-root) | 在 Web 内浏览插件并向 profile 安装或卸载 | [Q04](../../plugins/sanqi-normal--dsh-webui-market-plugin/INSIGHT.md#research-q04) 临时 profile 检查试装、真实写与恢复。 |
 | [DSH XD Pool](#plugin-1356951582-root) | 把已获授权的模型来源与用户组合纳入 DSH，提供本地状态管理和独立备份。 | [Q03](../../plugins/xdtrees--dsh-xdpool/INSIGHT.md#research-q03) 多来源操作者可观察。 |
@@ -126,7 +127,6 @@
 | [dsh-llm-balance](#plugin-1366370702-root) | 在DSH常驻卡片显示DeepSeek/Moonshot余额与Kimi/OpenCode订阅窗口，按源缓存并保留失败旧值。 | 先观察；可信个人单账号route对照，限定sources并明确OAuth写回，默认先禁token持久化。 |
 | [dsh-llm-workbuddy](#plugin-1333868738-root) | 为 DSH 提供 WorkBuddy API Key、账号登录和会话独立凭据选择。 | [Q03](../../plugins/axiaohungry--dsh-llm-workbuddy/INSIGHT.md#research-q03) 单号验收后测试双号并发。 |
 | [dsh-login](#plugin-1336864972-root) | 为 DeepSeek Harness Web 提供多用户登录、账户管理与按角色控制的界面和会话访问。 | [Q03](../../plugins/islibaodong--dsh-login/INSIGHT.md#research-q03) 仅用私有隔离配置观察并核对常规角色动作。 |
-| [dsh-m](#plugin-1355583974-root) | 在 DeepSeek Harness 浏览社区和精选插件目录，管理安装和升级，并提供 Agent 工具与独立命令。 | 先使用临时 Web profile 安装一个已核实的包。 |
 | [dsh-mask](#plugin-1336541518-root) | 按匹配规则在 DSH 消息和工具回传文本中替换敏感字段，并允许将会话占位符还原到本地文件。 | 先用合成值核对模型、日志和文件；保留受控原始资料，不以映射恢复代替备份。 |
 | [dsh-mcp-connector](#plugin-1340838178-root) | 在 DeepSeek Harness 中管理 MCP 连接、授权和工具发现，支持 OAuth、API Key 与 HTTP／stdio。 | 在隔离配置中核对一个已有权限的只读查询。 |
 | [dsh-mcp-manager](#plugin-1336044501-packages-dsh-mcp-manager) | 在 DSH Web 中管理 MCP 服务目录、配置和生命周期。 | 先在回环的独立 profile 配置一个无需凭据的可信本地示例，核对作用域、连接与一次工具响应。 |
@@ -257,7 +257,6 @@
 | [Tingly Box](#plugin-1100971867-root) | 统一模型网关，为客户端与团队提供协议入口、路由和管理能力。 | [Q05](../../plugins/tingly-dev--tingly-box/INSIGHT.md#research-q05) 在隔离本机先测单客户端与失败路径；不满足身份、预算或恢复条件时退回原端点。 |
 | [Token Bank](#plugin-1233571420-root) | 独立运行的 AI 网关客户端，集中配置模型来源、路由与用量，并提供 DSH 配置接入。 | 只用模拟上游和临时配置检验接管、失败与退出，不能确认恢复就保留直连。 |
 | [TokenLedger](#plugin-1333969047-root) | 从 DSH 会话日志聚合 Token 用量，按路由、模型和项目展示，并提供费用估算与可选账户余额查询。 | [Q03](../../plugins/zh667--tokenledger/INSIGHT.md#research-q03) 先用副本日志核usage与归因，读failed/未知/未定价。 |
-| [Treg DSH 工具接入](#plugin-1301657572-root) | 在 DSH 注册 Treg 指南与可选 MCP 连接，查询团队工具目录、调用服务并查看调用结果。 | 仅在已授权项目试一次只读调用。 |
 | [Usage Billing](#plugin-1363429979-plugin-usage-billing) | 从 DSH 会话日志聚合 token 用量，以价格与汇率快照估算费用并显示历史回填、预算和未计价状态。 | 先观察并用合成夹具核规则和锁价，不用于结算/硬预算；对账不一致保留旧账本回provider原始记录，见 [Q03](../../plugins/0x7a7a6572--dsh-forge-studio--plugin-usage-billing/INSIGHT.md#research-q03)。 |
 | [UUMit remote access for DSH](#plugin-1425349796-root) | 在 DSH 进程内连接 UUMit 通道，为网页实例提供配对、远程访问与邀请管理。 | 仅在独立web实例先试私有访问，核对配对、实例、管理隔离及撤销；不满足即停插件并回本机。 |
 | [vlln's DSH plugins](#plugin-1323129961-root) | 供 DSH 发现页消费的插件市场索引，自动探测 npm 版本或 Git 提交并生成版本条目。 | 常查这个集合的用户可先只添加索引并核版本，不自动装目标。 |
@@ -1003,6 +1002,22 @@
 
 [查看完整分析](../../plugins/dingminhua--dsh-connect-qoder/INSIGHT.md) · [返回表格](#category-index)
 
+<a id="plugin-1333235870-root"></a>
+
+## [DSH Cost Meter](../../plugins/han-1413141--dsh-cost-meter/INSIGHT.md)
+
+[![GitHub ★ 800](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=800&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Han-1413141/dsh-cost-meter) [![npm 30d 164,683](https://img.shields.io/static/v1?label=npm+30d&message=164%2C683&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-cost-meter) [![最新发布 2026-12-04](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-04&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-cost-meter)
+
+> **用途**：使用多个模型和订阅渠道的开发者在周度复查时要解释日总账和会话明细的差额。
+
+> **亮点**：对同一会话合成一次普通和一次嵌套的用量，外层负责归账，内层透传并告知已处理。[Q01](../../plugins/han-1413141--dsh-cost-meter/INSIGHT.md#research-q01)
+
+> **思考**：本地补账按日期、模型和原会话日志筛选，已入账数据需吻合日志前缀；独立代理或搜索日志要求先另行同步。[Q02](../../plugins/han-1413141--dsh-cost-meter/INSIGHT.md#research-q02)
+
+> **建议**：未验证假设：保留调用归因和缺失提示可减少解释差额的时间。[Q04](../../plugins/han-1413141--dsh-cost-meter/INSIGHT.md#research-q04)
+
+[查看完整分析](../../plugins/han-1413141--dsh-cost-meter/INSIGHT.md) · [返回表格](#category-index)
+
 <a id="plugin-1336068061-root"></a>
 
 ## [DSH Crew](../../plugins/zseven-w--dsh-crew/INSIGHT.md)
@@ -1615,15 +1630,15 @@
 
 ## [DSH Web 根聚合载具](../../plugins/zhu1090093659--dsh-web/INSIGHT.md)
 
-[![GitHub ★ 10,702](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=10%2C702&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/zhu1090093659/dsh-web)
+[![GitHub ★ 10,748](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=10%2C748&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/zhu1090093659/dsh-web)
 
-> **用途**：[Q01](../../plugins/zhu1090093659--dsh-web/INSIGHT.md#research-q01) 的对象是需要同一 DSH Web profile 提供设置、市场和任务看板入口的维护人员。
+> **用途**：为同一 DSH Web profile 配置常用业务入口的维护人员。
 
-> **亮点**：[Q01](../../plugins/zhu1090093659--dsh-web/INSIGHT.md#research-q01) 体现一个 Git 清单可以审阅兼容层和各业务插件的装配，而子包保有各自浏览器入口。[Q02](../../plugins/zhu1090093659--dsh-web/INSIGHT.md#research-q02) 的平台与服务依赖仍可具体检查。
+> **亮点**：[Q01](../../plugins/zhu1090093659--dsh-web/INSIGHT.md#research-q01) 可从一个 Git 清单审阅兼容层与各业务插件实际挂载。
 
-> **思考**：[Q02](../../plugins/zhu1090093659--dsh-web/INSIGHT.md#research-q02) 的固定源码与可变依赖解析会产生不同结果。[Q03](../../plugins/zhu1090093659--dsh-web/INSIGHT.md#research-q03) 的兼容壳诊断也不覆盖新版所有直挂项。
+> **思考**：[Q02](../../plugins/zhu1090093659--dsh-web/INSIGHT.md#research-q02) 固定清单不锁定真实依赖解析；[Q03](../../plugins/zhu1090093659--dsh-web/INSIGHT.md#research-q03) 壳的状态范围有限。
 
-> **建议**：[Q05](../../plugins/zhu1090093659--dsh-web/INSIGHT.md#research-q05) 提出安装前对照目标 profile 的加载行、锁中版本和退役映射；若仍漏半挂载或未减少排障链路则否定效果。
+> **建议**：[Q05](../../plugins/zhu1090093659--dsh-web/INSIGHT.md#research-q05) 验证并列显示实际加载行、解析版本和业务回执能否减少错误归因。
 
 [查看完整分析](../../plugins/zhu1090093659--dsh-web/INSIGHT.md) · [返回表格](#category-index)
 
@@ -2090,22 +2105,6 @@
 > **建议**：[Q04](../../plugins/islibaodong--dsh-login/INSIGHT.md#research-q04) 将宿主版本、角色和实际允许行为绑定为验收资料，测试升级后配置变更是否导致权限判断变化。
 
 [查看完整分析](../../plugins/islibaodong--dsh-login/INSIGHT.md) · [返回表格](#category-index)
-
-<a id="plugin-1355583974-root"></a>
-
-## [dsh-m](../../plugins/iasiv5--dsh-m/INSIGHT.md)
-
-[![GitHub ★ 36](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=36&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/iasiv5/dsh-m) [![npm 30d 45,909](https://img.shields.io/static/v1?label=npm+30d&message=45%2C909&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-m) [![最新发布 2026-11-30](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-30&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-m)
-
-> **用途**：维护多个插件及来源的用户可以从同一入口查候选和已装版本，并对照实际 profile 状态。
-
-> **亮点**：将目录、版本解析、变更和反馈放入同一 profile 路径，Web 安装保留精确完整性与构建批准边界，见 [Q01](../../plugins/iasiv5--dsh-m/INSIGHT.md#research-q01)、[Q02](../../plugins/iasiv5--dsh-m/INSIGHT.md#research-q02)、[Q03](../../plugins/iasiv5--dsh-m/INSIGHT.md#research-q03)。
-
-> **思考**：构建许可、兼容性不明、装后守卫不可用、第三方副作用各有独立恢复范围，需要在目标环境核对，见 [Q02](../../plugins/iasiv5--dsh-m/INSIGHT.md#research-q02)、[Q03](../../plugins/iasiv5--dsh-m/INSIGHT.md#research-q03)、[Q04](../../plugins/iasiv5--dsh-m/INSIGHT.md#research-q04)。
-
-> **建议**：将锁定目标、构建许可、提交、守卫和实际宿主加载分别展示，并对照当前状态页的错误归因，见 [Q05](../../plugins/iasiv5--dsh-m/INSIGHT.md#research-q05)。
-
-[查看完整分析](../../plugins/iasiv5--dsh-m/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1336541518-root"></a>
 
@@ -4186,22 +4185,6 @@
 > **建议**：[Q04](../../plugins/zh667--tokenledger/INSIGHT.md#research-q04) 用已有day粒度逐段选价，显式分开估算/上游金额/不可解释差额，以固定日志与人工oracle比较误差和资源成本；历史时刻缺失不能补造，尚未实现验证。
 
 [查看完整分析](../../plugins/zh667--tokenledger/INSIGHT.md) · [返回表格](#category-index)
-
-<a id="plugin-1301657572-root"></a>
-
-## [Treg DSH 工具接入](../../plugins/superdesigndev--treg/INSIGHT.md)
-
-[![GitHub ★ 9,992](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=9%2C992&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/superdesigndev/treg)
-
-> **用途**：多供应商和团队接口的维护者需要获授权地找到合适查询，并在断线后核对已有结果。
-
-> **亮点**：把目录和团队调用的操作路径接进 DSH。新版结果读取能把超时后的对账放在第二次调用前。[Q01](../../plugins/superdesigndev--treg/INSIGHT.md#research-q01) [Q03](../../plugins/superdesigndev--treg/INSIGHT.md#research-q03)
-
-> **思考**：挂载成功、提供者实际执行、费用已记录与回复可读是多种状态。超时后的二次调用需要独立核对。[Q02](../../plugins/superdesigndev--treg/INSIGHT.md#research-q02) [Q03](../../plugins/superdesigndev--treg/INSIGHT.md#research-q03)
-
-> **建议**：将调用号、已知终态和存档可读性一并显示，比较能否减少超时后的错误重试。[Q04](../../plugins/superdesigndev--treg/INSIGHT.md#research-q04)
-
-[查看完整分析](../../plugins/superdesigndev--treg/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1363429979-plugin-usage-billing"></a>
 

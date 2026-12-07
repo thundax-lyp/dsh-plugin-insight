@@ -1,18 +1,18 @@
-# DSH Notify Me
+# Notify Me
 
 [返回分类](../../views/categories/PERSONAL-PRODUCTIVITY.md) · [返回首页](../../../README.md)
 
-源码版本：[579ad29](https://github.com/chromoany/dsh-notify-me/tree/579ad29d15106987d41c7523579301398bc74bf7)
+源码版本：[fc4e4e5](https://github.com/chromoany/dsh-notify-me/tree/fc4e4e509e2c361f699f1b60210d79dffff20ded)
 
 <!-- BEGIN META -->
-[![GitHub ★ 172](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=172&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/chromoany/dsh-notify-me) [![npm 30d 33,208](https://img.shields.io/static/v1?label=npm+30d&message=33%2C208&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-notify-me) [![最新发布 2026-11-30](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-30&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-notify-me)
+[![GitHub ★ 179](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=179&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/chromoany/dsh-notify-me) [![npm 30d 35,145](https://img.shields.io/static/v1?label=npm+30d&message=35%2C145&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-notify-me) [![最新发布 2026-12-04](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-04&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-notify-me)
 <!-- END META -->
 
-> **功能**：为 DeepSeek Harness 的审批等待和会话结束提供桌面通知与可选转发。
+> **功能**：插件按实际可见面板决定提醒，经不同承载通道把用户引回原会话，宿主有可配置的兜底。
 
-> **亮点**：[Q01](#research-q01) 在原会话前增加跨页面提示，[Q02](#research-q02) 使离开页面时有可配置的宿主兜底。
+> **亮点**：机制使用布局服务识别眼前的对话，主会话身份保留用来关联事件。[Q01](#research-q01)
 
-> **主要限制**：[Q03](#research-q03) 的原生动作和宿主裁决不同步；[Q02](#research-q02) 的租约也不能证明实际通知到达。
+> **主要限制**：Host 的路由能尝试抬窗，helper 不可用有脚本退路，页面区分系统/浏览器通道。[Q02](#research-q02)
 
 **本文目录**
 
@@ -26,10 +26,9 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 用户离开宿主时，何种提醒比轮流看标签页多做成什么？](#detail-section-11)
-  - [Q02 · 关闭页面后的兜底怎样协调，何时可能没有通知？](#detail-section-12)
-  - [Q03 · 新版的原生通知能否证明动作和审批真正完成？](#detail-section-13)
-  - [Q04 · 小范围试用时，怎样区分触达价值、安装维护和误判？](#detail-section-14)
+  - [Q01 · 主会话仍存在但被主面板盖住时，静音按什么判断？](#detail-section-11)
+  - [Q02 · 通知到达、窗口焦点、审批提交分别可核到什么？](#detail-section-12)
+  - [Q03 · 何时值得用通知辅助代替反复查看原窗口？](#detail-section-13)
 
 <a id="detail-section-1"></a>
 
@@ -39,9 +38,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：[Q01](#research-q01) 的用户在多个对话保留人工审批，需要离开标签页时仍能知道哪个会话待查。
+> **用途**：同时运行多个 DSH 对话的人反复切插件或工具面板，又必须手工处理等待的合成审批。
 
-定时查看各标签页并从同一宿主处理动作，插件增加当时可见的提醒与跳回入口。
+原先停留对话或周期性查看原生侧栏中的待办理解与会话内容。
 
 <a id="detail-section-3"></a>
 
@@ -51,63 +50,61 @@
 
 | 能力 | 主要用途 | 使用条件与边界 |
 | --- | --- | --- |
-| 会话提醒 | 离开页面时发现待办 | 通知触达及宿主状态单独看 |
-| 原生通知 | 返回会话或提交动作 | 平台助手或注册需要成功 |
-| 外发兜底 | 页面无租约时转发 | 只允许受控渠道与已审阅资料 |
+| 界面 | 提示和通道诊断 | 当前 Web 环境 |
+| 事件监听 | 等待与结束 | 宿主或页面事件来源 |
+| Host 路由 | 窗口焦点尝试 | 系统 helper 与授权 |
 
 #### 启动与依赖
 
-| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
+| 依赖或条件 | 是否必需 | 用途 | 缺失时 |
 | --- | --- | --- | --- |
-| DSH Web、宿主事件 | 必需 | 接线提醒与返回会话 | 靠原会话查看 |
-| 通知权限或平台助手 | 按渠道 | 显示通知 | 诊断未就绪或未触达 |
-| 受控网关 | 仅外发 | 离线转发 | 保持本地 |
+| 目标版本 DSH 与插件入口 | 是 | 插件按实际可见面板决定提醒，经不同承载通道把用户引回原会话，宿主有可配置的兜底。 | 用原路径 |
+| 隔离测试资料 | 验证需要 | 约束观察与变更范围 | 保持观察结论为待证 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
 | --- | --- | --- |
-| 准备 | 用户审查通知设置和系统状态 | 先仅本地 |
-| 核对 | 用无害测试审批观察可见提醒 | 回到正确会话检查 |
-| 失败 | 动作不一致时从宿主处理 | 不要重复触发 |
+| 确定基准 | 原先停留对话或周期性查看原生侧栏中的待办理解与会话内容。 | 确认原状态 |
+| 检查代表路径 | 多对话工作者可先用合成待办测试界面通知。 | 作者说明面板遮挡和构造器样例。 |
+| 对照和恢复 | 用同一等待分三种可见状态，人工抄录原会话真值。 | 长时间离开仍不能依赖提醒代替人工检查。 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
 | --- | --- | --- | --- |
-| 首次 | 平台通知资源 | 确认许可和助手 | 工时未知 |
-| 持续 | 可选站外网关 | 维护渠道与会话 | 实测频次缺失 |
-| 失败恢复 | 可能重启或停用提醒 | 回宿主核对审批 | 恢复时间未知 |
+| 首次 | 合成通知与兼容宿主 | 授权并核通道 | 时间未知 |
+| 持续 | 系统静音和 helper 运行 | 人工复核回跳及裁决 | 到达率未知 |
+| 恢复 | 原会话和侧栏 | 手工确认待办 | 等待时间未测 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
 | --- | --- | --- |
-| 本机提醒 | 平台接线和测试分支 | 系统实际触达 |
-| 页面交接 | 有租约与事件去重 | 关闭前后无漏报 |
-| 真实裁决 | 动作会调用宿主 | 已确认并结束 |
+| 现有能力 | 机制使用布局服务识别眼前的对话，主会话身份保留用来关联事件。 | 长时间离开仍不能依赖提醒代替人工检查。 |
+| 假设目标 | 未验证假设：同会话回跳及被遮挡辨识能减少等待时间和误点。 | 缺少跨系统通知到达率、误路由和长期维护工时。 |
 
-> **思考**：[Q03](#research-q03) 的原生动作和宿主裁决不同步；[Q02](#research-q02) 的租约也不能证明实际通知到达。
+> **思考**：Host 的路由能尝试抬窗，helper 不可用有脚本退路，页面区分系统/浏览器通道。[Q02](#research-q02)
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q01](#research-q01) 在原会话前增加跨页面提示，[Q02](#research-q02) 使离开页面时有可配置的宿主兜底。
+> **亮点**：机制使用布局服务识别眼前的对话，主会话身份保留用来关联事件。[Q01](#research-q01)
 
-[Q02](#research-q02) 分开在线状态与消息去重，[Q03](#research-q03) 保留系统和宿主确认不同层。
+无按钮审批正文补提示。 Host 的路由能尝试抬窗，helper 不可用有脚本退路，页面区分系统/浏览器通道。
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-[Q03](#research-q03) 的原生动作和宿主裁决不同步；[Q02](#research-q02) 的租约也不能证明实际通知到达。
+Host 的路由能尝试抬窗，helper 不可用有脚本退路，页面区分系统/浏览器通道。[Q02](#research-q02)
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-[Q04](#research-q04) 使用本地、无害和可退出的测试，确认真实待办后再评估。
+多对话工作者可先用合成待办测试界面通知。对比反复切回原会话，可核它能否把人带回确切位置。没有通知、无动作或裁决不明时应直接回原会话。[Q03](#research-q03)
 
 <a id="detail-section-7"></a>
 
@@ -115,18 +112,18 @@
 
 **核查状态**：已检查源码。
 
-固定源码已核对宿主与 Web 通知，也包含平台及确认边界。真实平台与投递未测。
+已确认固定源码中的接线、处理条件和范围，实际运行及采用效果未验证。
 
-- 已检查：作者 README、包清单、源码路径 lib/client.js、lib/host-fallback.js、lib/index.js、lib/mac-notify.js、lib/page-bridge.js、lib/win-toast.js、package.json 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 cordis.patch.yml、lib/index.js、lib/client.js、CHANGELOG.md、lib/mac-notify.js 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：固定宿主、客户端、Windows 激活注册、macOS 助手与页面租约源码。
-- 下一步：仅用自有隔离 DSH、无害待办和自有通知渠道验证触达、裁决和退出。
+- 边界：固定部署代码与文档，未发真实通知、审批、系统命令或测试。
+- 下一步：用同一等待分三种可见状态，人工抄录原会话真值。
 
 **分析版本**
 
 - **仓库**：[chromoany/dsh-notify-me](https://github.com/chromoany/dsh-notify-me)
-- **版本号**：1.28.7（[固定提交 579ad29](https://github.com/chromoany/dsh-notify-me/tree/579ad29d15106987d41c7523579301398bc74bf7)）
-- **版本日期**：2026-12-01（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：1.28.9（[固定提交 fc4e4e5](https://github.com/chromoany/dsh-notify-me/tree/fc4e4e509e2c361f699f1b60210d79dffff20ded)）
+- **版本日期**：2026-12-06（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -134,9 +131,9 @@
 
 <a id="innovation"></a>
 
-[Q04](#research-q04) 对比明确宿主确认的反馈，若误认未下降或等待更长就回到原流程。
+未验证假设：同会话回跳及被遮挡辨识能减少等待时间和误点。[Q03](#research-q03)
 
-仅用自有隔离 DSH、无害待办和自有通知渠道验证触达、裁决和退出。
+用同一等待分三种可见状态，人工抄录原会话真值。
 
 <a id="detail-section-9"></a>
 
@@ -149,43 +146,58 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 22 | 4806 | — | — | 152423 |
-| .mjs | source | 9 | 3661 | 2846 | 618 | — |
-| .js | source | 7 | 10007 | 6020 | 3833 | — |
-| .cjs | source | 1 | 5649 | 4490 | 877 | — |
+| .md | source | 22 | 4904 | — | — | 159054 |
+| .mjs | source | 9 | 3771 | 2933 | 638 | — |
+| .js | source | 8 | 10412 | 6236 | 4000 | — |
+| .cjs | source | 1 | 5833 | 4643 | 899 | — |
 
 </details>
 
 **活跃度**
 
-Issue 活跃度数据暂未获取（查询日期：2026-12-02），可前往 [GitHub Issues](https://github.com/chromoany/dsh-notify-me/issues) 查看。
+[![Issue 未关闭 2](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=2&color=737b86&logo=github)](https://github.com/chromoany/dsh-notify-me/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 38](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=38&color=737b86&logo=github)](https://github.com/chromoany/dsh-notify-me/issues?q=is%3Aissue+created%3A2026-11-07T06%3A43%3A32.995Z..2026-12-07T06%3A43%3A32.995Z) [![近30天关闭 36](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=36&color=737b86&logo=github)](https://github.com/chromoany/dsh-notify-me/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-07T06%3A43%3A32.995Z..2026-12-07T06%3A43%3A32.995Z)
+
+
+
+统计日期：2026-12-07。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：以正式成功版本 71ffecacbaa49fa03e92463f8eb71b4743336b6c 为基线，复核 1.28.7 的本地与外发提醒能否帮助用户找到待办，同时正确区分试发、触达和裁决？
+**插件研究总目标**：在 DSH 掉到其它面板或离开桌面时，用户如何收到等待处理的通知并回到确切会话？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 用户离开宿主时，何种提醒比轮流看标签页多做成什么？
+### Q01 · 主会话仍存在但被主面板盖住时，静音按什么判断？
 
-**研究主题**：场景与需求、贡献与相对优势、功能与机制
+**研究主题**：场景与需求、功能与机制、贡献与相对优势
 
 #### 完整回答
 
-适用于自有 DSH 有多个对话，用户需要暂离页面但仍会回宿主检查审批或终态。Host 提供原生通道，页面设置显示通知状态；与各标签页定时查看相比，能收到相应会话的提示和返回入口。系统是否展示、通知是否路由到正确会话以及宿主是否已经处理各属于不同结果。若设置面测试成功只说明试发这一层，不能跳过真实任务中的初次验证。
+机制使用布局服务识别眼前的对话，主会话身份保留用来关联事件。用户反复切到插件页时仍能看到等待或结束事件，切回原对话可安静。验收在两会话各放一条合成等待，比较对话可见、被面板覆盖与返回的提示，并确认点击回对会话。旧侧栏信号有自己的状态，不能代替此实测。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[lib/index.js:880-919](https://github.com/chromoany/dsh-notify-me/blob/579ad29d15106987d41c7523579301398bc74bf7/lib/index.js#L880-L919)
+**依据 1 · 源码核查**：[cordis.patch.yml:55-58](https://github.com/chromoany/dsh-notify-me/blob/fc4e4e509e2c361f699f1b60210d79dffff20ded/cordis.patch.yml#L55-L58)
 
-Host 注入 Web 服务、实际登记本机通知和常驻探测。
+挂载包入口。
+
+```text
+- insert:
+    - id: notify-me
+      name: 'dsh-notify-me'
+      config:
+```
+
+**依据 2 · 源码核查**：[lib/index.js:905-919](https://github.com/chromoany/dsh-notify-me/blob/fc4e4e509e2c361f699f1b60210d79dffff20ded/lib/index.js#L905-L919)
+
+Host 注册抬窗与图标路由。
 
 <details>
-<summary>查看原文（40行）</summary>
+<summary>查看原文（15行）</summary>
 
 ```text
   ctx.inject(["webServer"], (webCtx) => {
@@ -203,59 +215,18 @@ Host 注入 Web 服务、实际登记本机通知和常驻探测。
     webCtx.effect(
       () => webCtx.webServer.register({ kind: "exact", path: ICON_ROUTE, handler: createIconHandler() }),
       "dsh-notify-me: toast icon route",
-    );
-
-    // macOS native notifications (on by default on macOS when the helper app
-    // has been built; `macNotify: { enabled: false }` turns it off).
-    mountMacNotify(webCtx, section(config?.macNotify), shared, ctx.logger, {
-      // A completion alert has no caption on hosts that stopped carrying
-      // message nodes in the page snapshot, so the body is filled from the
-      // session log here. `ctx.get` keeps this optional: a host without the
-      // session-query service simply leaves the body empty, exactly as before.
-      readSnippet: (sessionId) => replySnippet(ctx, sessionId),
-    });
-
-    // Windows native approvals: the host posts the toast because Electron's
-    // renderer path drops the action buttons (issue #33). `winToast: { enabled:
-    // false }` turns it off and leaves approval alerts on the page channel.
-    mountWinToast(webCtx, section(config?.winToast), shared, ctx.logger);
-
-    // Registered unconditionally, unlike the optional modules: the page probes
-    // this path whether or not a bridge exists, and createBridgeHandler answers
-    // the no-bridge case with a quiet 204 instead of letting the probe 404 on
-    // every page load and every 60 s tick.
-    webCtx.effect(
-      () => webCtx.webServer.register({ kind: "exact", path: BRIDGE_ROUTE, handler: createBridgeHandler(state, shared) }),
-      "dsh-notify-me: page bridge route",
-    );
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[lib/client.js:6401-6428](https://github.com/chromoany/dsh-notify-me/blob/579ad29d15106987d41c7523579301398bc74bf7/lib/client.js#L6401-L6428)
+**依据 3 · 源码核查**：[lib/client.js:6526-6543](https://github.com/chromoany/dsh-notify-me/blob/fc4e4e509e2c361f699f1b60210d79dffff20ded/lib/client.js#L6526-L6543)
 
-Web 客户端挂设置面和运行支撑。
+Web 设置入口注册。
 
 <details>
-<summary>查看原文（28行）</summary>
+<summary>查看原文（18行）</summary>
 
 ```text
-    function apply(ctx) {
-      rootCtx = ctx;
-      try {
-        if (ctx.locale && typeof ctx.locale.getLocale === "function") localeSvc = ctx.locale;
-      } catch (e) {}
-      // Settings UI — only when the full web profile (react + slots + locale)
-      // is present. The reminder core above never depends on this.
-      try {
-        if (React && React.createElement && ctx.slots && ctx.locale && typeof ctx.locale.register === "function" && typeof ctx.slots.inject === "function") {
-          // The effect returns register()'s own disposer, so a client-plugin
-          // reload (HMR) unregisters the dictionaries before re-registering
-          // them; locale.register throws when a namespace already has a locale.
-          ctx.effect(function () {
-            return ctx.locale.register(NS, { zh: UI_zh, "zh-TW": UI_zhTW, en: UI_en, ru: UI_ru });
-          }, "dsh-notify-me: settings dictionaries");
-          // The settings copy follows the same language id as the
           // notifications ("auto" resolves through currentUILang()), so
           // zh-TW reads from UI_DICTS rather than the host catalog.
           var tBase = ctx.locale.bind(NS);
@@ -268,660 +239,301 @@ Web 客户端挂设置面和运行支撑。
               label: function () { return t("nav"); },
               locale: NS,
               inject: function () { return { t: t }; }
+            }, function (ownerProps) {
+              return React.createElement(NotifySettingsView, { ctx: ctx, t: t });
+            });
+          });
+          // Same page, different layer: give the sidebar row the bell instead of
+          // the gear the shell falls back to for unknown section ids.
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[lib/client.js:1830-1853](https://github.com/chromoany/dsh-notify-me/blob/579ad29d15106987d41c7523579301398bc74bf7/lib/client.js#L1830-L1853)
+**依据 4 · 源码核查**：[lib/client.js:3407-3432](https://github.com/chromoany/dsh-notify-me/blob/fc4e4e509e2c361f699f1b60210d79dffff20ded/lib/client.js#L3407-L3432)
 
-本地收起与宿主 answer 异步结果分离。
+主布局与当前 session 分开。
 
 <details>
-<summary>查看原文（24行）</summary>
+<summary>查看原文（26行）</summary>
 
 ```text
-    function decidePending(key, outcome, fromToast) {
-      var rec = key ? pendingActions[key] : null;
-      if (!rec) return false; // already answered elsewhere, or a stale toast
-      delete pendingActions[key];
-      if (!rec.test) {
-        closeNotificationTag(rec.tag);
-        if (!fromToast && isWindowsDesktopPage()) removeWinToast(rec.tag);
-      }
-      if (rec.test) {
-        // Test toasts settle nothing real; the feedback toast IS the proof that
-        // the button clicked all the way through the worker bridge.
-        deliver("done", texts().doneTitle, outcome === "allowed-once" ? texts().testApproved : texts().testRejected, null, null);
-        notifyEvent("decision", { key: key, outcome: outcome, sessionId: rec.sessionId || null, test: true });
-        return true;
-      }
-      var target = findPendingByKey(key) || rec.interaction;
-      if (!target || target.key !== key || typeof target.answer !== "function") return false;
+    function mainSlotCoversConversation() {
+      return !!activeMainPanelId();
+    }
+    // The session whose conversation the user can actually see: the retained
+    // main session only while the conversation itself is the visible panel.
+    // This is the flag the alert rules want; currentSessionId() stays the raw
+    // host fact (it is also what the sidebar/row mute rules key off).
+    function onScreenSessionId() {
+      return mainSlotCoversConversation() ? null : currentSessionId();
+    }
+    // Display label for a session id we only know from the interaction map:
+    // the list row's title, the localized "current" placeholder for the selected
+    // session, the raw id as a last resort.
+    function labelForSessionId(sid) {
       try {
-        var p = target.answer(outcome);
-        if (p && typeof p.catch === "function") p.catch(function () {});
-      } catch (e) { return false; }
-      unmarkAttention(key);
-      notifyEvent("decision", { key: key, outcome: outcome, sessionId: rec.sessionId || null });
-      return true;
+        var st = listStore && listStore.getSnapshot();
+        if (st) {
+          var sum = st.byId && st.byId[sid];
+          if (sum) return sessionLabelText({ label: sum.displayTitle || sum.title || "" });
+          if (currentSessionId() === sid) return texts().current;
+        }
+      } catch (e) {}
+      return sid;
+    }
+    // Should this session's alerts stay muted as a subagent? Every child session
+    // a subagent run created is listed as a row carrying `origin: 'subagent'`
 ```
 
 </details>
 
-#### 缺口
+**依据 5 · 作者声明**：[CHANGELOG.md:9-22](https://github.com/chromoany/dsh-notify-me/blob/fc4e4e509e2c361f699f1b60210d79dffff20ded/CHANGELOG.md#L9-L22)
 
-- 真实通知到达时延、渠道失败率和用户漏看频率未测
-  **影响**：不能声称工作更快或提醒不会漏
-  **进一步探讨**：在自有测试会话记录事件、可见通知和实际回到对话的时刻
+作者说明面板遮挡和构造器样例。
+
+<details>
+<summary>查看原文（14行）</summary>
+
+```text
+### 修复
+
+- **打开插件 / 技能 / 自动化任务页后，「当前对话不提醒」把整段提醒都吞掉**（[#79](https://github.com/chromoany/dsh-notify-me/issues/79)）：DSH 把主槽位从对话换成插件页、技能页或自动化任务页时，并不会释放对话的 `retainedBy.mainView` 持有量——`navigation.ts` 只在面板回到对话、或另一个会话顶进来时才 `clearMain`——于是宿主和我们自己都还认为那个对话「在屏幕上」。插件现在的「在屏幕上」直接问 layout 服务的 `panelInfo.activePanelId`：主槽位被任何页占着，就当作对话不在眼前，`currentHiddenOnly` 不再静音，`donePolicy: smart` 也照常提醒。对话本身仍是宿主的「主会话」（`currentSessionId()` 不动），子代理静音、对话标题、完成正文的取文都按原来的主会话走；切回对话后同一套规则立刻恢复安静。
+- **那种状态下列表也不会出现绿点**：这是宿主 `ui-session` 自己的判定（`isMain` 同样只看 `retainedBy.mainView`），插件写不了那个状态。现在 `debug().onScreenSession` 与 `debug().mainPanel` 分别给出「用户眼前是哪个对话」与「是谁盖住了它」，报告问题时一眼能看清是哪一层，已在上游单独说明。
+
+### 变更
+
+- **按钮画不出来时，审批正文自己说明白**（[#80](https://github.com/chromoany/dsh-notify-me/issues/80)）：页面的 `new Notification()` 按规范带不了 `actions`，只有 Service Worker 的 `showNotification` 能画按钮；审批走到构造器或普通 worker 通道时，正文末尾补一句「（点开通知回到对话里裁决）」，点开仍是抬窗 + 切会话，等待不会过期。按通知语言给简中 / 繁中 / 英 / 俄四份文案，带按钮的那条通道不加这句。
+- `debug()` 新增 `lastToastChannel`（最近一条通知走的哪条通道：`win-native` / `mac-native` / `sw-actions` / `constructor` / `worker` / `refused`）与 `displayMode`（`standalone` = 安装成应用后打开的窗口 / `browser`），设置页「运行环境与诊断」同步。
+
+### 测试
+
+- `smoke/smoke-test.cjs` 新增 `panelCoversConversation()`：假 layout 服务把主槽位切到插件页后，被盖住的审批与完成都要发提醒（`currentHiddenOnly` 与 `donePolicy: smart` 都开着），切回对话后重新安静；断言 `debug().onScreenSession` / `mainPanel` / `currentSession` 三个口径互不串味。
+- 新增 `approvalBodyWhenButtonsImpossible()`：没有 Service Worker 时审批走构造器，正文带提示、`actions` 未定义、`lastToastChannel.channel === "constructor"`、`displayMode === "browser"`，切英文后提示跟着变；桥接可用时审批走 `showNotification` 带两个按钮、正文不带提示、通道记 `sw-actions`；桥接可用但 worker 拒收时，兜底到构造器的那条正文同样带提示。
+```
+
+</details>
 
 <a id="research-q02"></a>
 
 <a id="detail-section-12"></a>
 
-### Q02 · 关闭页面后的兜底怎样协调，何时可能没有通知？
+### Q02 · 通知到达、窗口焦点、审批提交分别可核到什么？
 
-**研究主题**：功能与机制、依赖、兼容与流程、缺陷与关键质疑
+**研究主题**：缺陷与关键质疑、依赖、兼容与流程、工程质量与复用
 
 #### 完整回答
 
-可选宿主外发按事件类型和用户开关处理，发现页面仍持有租约便不额外推。审批再按 ID 限量去重，正常结束受会话限频，仍活跃的 Goal 中间轮不作为完成提醒。页面租约只代表近期存在，不等于已经送达，因此在切换期仍可能漏发。两个宿主模块均未启用时，常驻探测返回无数据的无功能状态，启用后才检查实际路由授权。转发内容可含会话描述、工具名和截短理由；外发前要审阅数据范围及网关权限。
+Host 的路由能尝试抬窗，helper 不可用有脚本退路，页面区分系统/浏览器通道。无动作按钮时正文提示回对话决定。宿主兜底租约或页面记下通道仅表示尝试走了那条路；必须在原会话确认决定已落地。macOS 迟到 helper 有每次复查，系统静音等行为依旧取决于宿主与系统。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[lib/index.js:880-919](https://github.com/chromoany/dsh-notify-me/blob/579ad29d15106987d41c7523579301398bc74bf7/lib/index.js#L880-L919)
+**依据 1 · 源码核查**：[lib/client.js:2065-2079](https://github.com/chromoany/dsh-notify-me/blob/fc4e4e509e2c361f699f1b60210d79dffff20ded/lib/client.js#L2065-L2079)
 
-Host 注入 Web 服务、实际登记本机通知和常驻探测。
+无按钮审批正文补提示。
 
 <details>
-<summary>查看原文（40行）</summary>
+<summary>查看原文（15行）</summary>
 
 ```text
-  ctx.inject(["webServer"], (webCtx) => {
-    // The listener may be bound to one concrete LAN interface; read it so the
-    // gate can accept the self-addressed request the shell makes in that setup.
-    // The bridge and relay handlers read it from `shared` at request time, so
-    // one read serves every route that was mounted before this callback ran.
-    shared.bindHost = bindHostOf(webCtx.webServer);
-
-    webCtx.effect(
-      () => webCtx.webServer.register({ kind: "exact", path: FOCUS_ROUTE, handler: createHandler(shared) }),
-      "dsh-notify-me: window focus route",
-    );
-
-    webCtx.effect(
-      () => webCtx.webServer.register({ kind: "exact", path: ICON_ROUTE, handler: createIconHandler() }),
-      "dsh-notify-me: toast icon route",
-    );
-
-    // macOS native notifications (on by default on macOS when the helper app
-    // has been built; `macNotify: { enabled: false }` turns it off).
-    mountMacNotify(webCtx, section(config?.macNotify), shared, ctx.logger, {
-      // A completion alert has no caption on hosts that stopped carrying
-      // message nodes in the page snapshot, so the body is filled from the
-      // session log here. `ctx.get` keeps this optional: a host without the
-      // session-query service simply leaves the body empty, exactly as before.
-      readSnippet: (sessionId) => replySnippet(ctx, sessionId),
-    });
-
-    // Windows native approvals: the host posts the toast because Electron's
-    // renderer path drops the action buttons (issue #33). `winToast: { enabled:
-    // false }` turns it off and leaves approval alerts on the page channel.
-    mountWinToast(webCtx, section(config?.winToast), shared, ctx.logger);
-
-    // Registered unconditionally, unlike the optional modules: the page probes
-    // this path whether or not a bridge exists, and createBridgeHandler answers
-    // the no-bridge case with a quiet 204 instead of letting the probe 404 on
-    // every page load and every 60 s tick.
-    webCtx.effect(
-      () => webCtx.webServer.register({ kind: "exact", path: BRIDGE_ROUTE, handler: createBridgeHandler(state, shared) }),
-      "dsh-notify-me: page bridge route",
-    );
+    // debug() so a PWA-only complaint names its own environment (issue #80).
+    function pageDisplayMode() {
+      try {
+        if (typeof matchMedia !== "function") return "browser";
+        return matchMedia("(display-mode: standalone)").matches ? "standalone" : "browser";
+      } catch (e) { return "browser"; }
+    }
+    // The body of an approval toast that reaches a channel without action
+    // buttons. Without it the toast reads as a broken approval — the user sees
+    // a request, no buttons, and no way to act (issue #80).
+    function withNoActionsHint(body) {
+      var hint = texts().noActions;
+      if (!hint) return body || "";
+      if (!body) return hint;
+      // Full-width brackets already carry their own breathing room; an ASCII
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[lib/index.js:770-800](https://github.com/chromoany/dsh-notify-me/blob/579ad29d15106987d41c7523579301398bc74bf7/lib/index.js#L770-L800)
+**依据 2 · 源码核查**：[lib/index.js:576-603](https://github.com/chromoany/dsh-notify-me/blob/fc4e4e509e2c361f699f1b60210d79dffff20ded/lib/index.js#L576-L603)
 
-无桥与启用桥的探测和授权路径不同。
+Windows native helper 与 fallback。
 
 <details>
-<summary>查看原文（31行）</summary>
+<summary>查看原文（28行）</summary>
 
 ```text
- * @param state - normalized config.
- * @param shared - `{ version, bindHost, presence }`.
- * @returns the web-server route handler.
+ * it exists. The script stays as the fallback for a machine where the build is
+ * impossible, and for tests that inject their own stand-in.
+ *
+ * @returns a result carrying `focused` and a short `detail` tag.
  */
-function createBridgeHandler(state, shared) {
-  return function handleBridge(req, res) {
-    const method = req.method ?? "GET";
-    if (method !== "GET" && method !== "HEAD" && method !== "POST") {
-      respond(res, 405, { ok: false, reason: "method-not-allowed" });
-      return;
+async function runFocusScript() {
+  const pid = focusTargetPid();
+  if (scriptOverride() === undefined) {
+    const host = focusHostPath();
+    if (host !== null) {
+      const viaHost = await spawnFocusRunner(host, ["--pid", String(pid)]);
+      if (viaHost.spawnFailed !== true) return viaHost;
     }
-    if (!(state.hostFallback.enabled || state.relay.enabled)) {
-      if (method === "POST") {
-        respond(res, 404, { ok: false, reason: "bridge-disabled" });
-        return;
+  }
+  return spawnFocusRunner(powershellPath(), [
+    "-NoProfile",
+    "-NonInteractive",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-File",
+    focusScriptPath(),
+    "-ProcessId",
+    String(pid),
+  ]);
+}
+
+let pendingRaise = null;
+let lastRaiseAt = 0;
+```
+
+</details>
+
+**依据 3 · 源码核查**：[lib/mac-notify.js:236-255](https://github.com/chromoany/dsh-notify-me/blob/fc4e4e509e2c361f699f1b60210d79dffff20ded/lib/mac-notify.js#L236-L255)
+
+请求时复查 helper。
+
+<details>
+<summary>查看原文（20行）</summary>
+
+```text
+  function helperState() {
+    if (!enabled) return { enabled: false, reason: "disabled" };
+    if (!existsSync(binaryOf(appPath))) {
+      // A bundle that was removed and rebuilt must be registered again.
+      registered = false;
+      if (!missingWarned) {
+        missingWarned = true;
+        logger?.warn?.(`dsh-notify-me: macOS helper not found at ${appPath}, run macos/build.sh`);
       }
-      respondEmpty(res, 204);
-      return;
+      return { enabled: false, reason: "helper-missing" };
     }
-    const guard = guardRequest(req, {
-      bindHost: shared.bindHost,
-      allowedOrigins: shared.allowedOrigins,
-      connection: shared.connection,
-    });
-    if (guard !== null) {
-      respond(res, guard.status, { ok: false, reason: guard.reason });
-      return;
-    }
-    if (method === "GET" || method === "HEAD") {
-      respond(res, 200, bridgeStatus(state, shared));
-      return;
+    missingWarned = false;
+    if (!registered) {
+      registered = true;
+      // The registration itself may fail (hardened runtime, odd install path);
+      // that only costs click-to-relaunch, so it is reported and not thrown.
+      try {
+        execFileFn(LSREGISTER, ["-f", appPath], (error) => {
+          if (error) logger?.warn?.("dsh-notify-me: lsregister failed: " + String(error?.message ?? error));
+        });
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[lib/host-fallback.js:265-311](https://github.com/chromoany/dsh-notify-me/blob/579ad29d15106987d41c7523579301398bc74bf7/lib/host-fallback.js#L265-L311)
+**依据 4 · 作者声明**：[CHANGELOG.md:51-68](https://github.com/chromoany/dsh-notify-me/blob/fc4e4e509e2c361f699f1b60210d79dffff20ded/CHANGELOG.md#L51-L68)
 
-外发类型、页面租约、去重和活动 Goal 判定。
-
-<details>
-<summary>查看原文（47行）</summary>
-
-```text
-    if (type === "approval/asked") {
-      if (!events.has("approval/asked")) return;
-      // The page's master switch or its 「需要你」 switch says this alert goes
-      // nowhere outside the machine. Checked before the dedupe cache for the
-      // same reason as the lease: an alert held back by a switch must not burn
-      // the id, or turning the switch back on would never deliver that ask.
-      if (!presence.externalAllowed("attention")) return;
-      // An open page raised its own approval alert; pushing here would be the
-      // second notification for one event. Checked before the dedupe cache, so
-      // a skipped approval does not burn the id and the host can still report
-      // a later ask for it.
-      if (presence.isAlive()) return;
-      const id = String(event.data?.id ?? "");
-      if (id.length > 0) {
-        if (seenApprovals.has(id)) return;
-        seenApprovals.add(id);
-        if (seenApprovals.size > CACHE_LIMIT) seenApprovals.delete(seenApprovals.values().next().value);
-      }
-      const words = copy();
-      const tool = typeof event.data?.toolName === "string" && event.data.toolName.length > 0 ? event.data.toolName : "tool";
-      const reason = clip(typeof event.data?.reason === "string" ? event.data.reason : "", APPROVAL_REASON_LIMIT);
-      // Exactly what the page's toast says for an approval: the tool, then its
-      // reason, joined by ` · ` inside the body — the tool alone ("pwsh") is
-      // not a sentence anyone can act on.
-      void push({
-        title: `${prefix}${words.separator}${words.approval}`,
-        body: `${describe(session, key)}${words.bodySeparator}${tool}${reason.length > 0 ? `${words.detailJoiner}${reason}` : ""}`,
-        type: "warning",
-      });
-      return;
-    }
-    if (type === "turn/end") {
-      if (!events.has("turn/end")) return;
-      // Same gate as the approval branch, before the throttle so a turn held
-      // back by a switch does not spend this session's window either.
-      if (!presence.externalAllowed("done")) return;
-      // The lease is checked before the throttle so a turn the page delivered
-      // does not consume this session's window: the window exists to keep the
-      // host's own alerts apart, and it is only spent when one is sent.
-      if (presence.isAlive()) return;
-      // A Goal turn is one round of a longer job, not an answer. The round
-      // driver queues the next round as soon as the agent goes idle, and an
-      // intermediate round usually writes no `goal/change` at all (the round
-      // prompt tells the model to leave the goal active), so phase `active`
-      // here means "more work is coming". Only the round that takes the goal
-      // out of `active` (complete / blocked / paused) is news worth waking up
-      // for — and it is exactly the round whose phase is no longer active.
-```
-
-</details>
-
-**依据 4 · 源码核查**：[lib/host-fallback.js:312-330](https://github.com/chromoany/dsh-notify-me/blob/579ad29d15106987d41c7523579301398bc74bf7/lib/host-fallback.js#L312-L330)
-
-只有普通完成按会话限频，保留异常的状态提示。
+作者示例含 helper 缺失、禁用、后恢复。
 
 <details>
-<summary>查看原文（19行）</summary>
+<summary>查看原文（18行）</summary>
 
 ```text
-      if (goalPhase(session, key) === "active") return;
-      const now = Date.now();
-      const reason = turnEndReason(event.data?.reason);
-      // Only a normal finish is throttled. The window exists to keep a burst of
-      // completed turns from becoming a burst of alerts; an abnormal end is
-      // exactly the alert worth interrupting for, and it is rare by nature —
-      // swallowing it because the previous turn finished 15 s ago loses the one
-      // notification the user had to act on.
-      if (reason === "completed" && now - (lastTurnAt.get(key) ?? 0) < throttleMs) return;
-      lastTurnAt.set(key, now);
+## [1.28.7] — 2026-12-01
 
-      const words = copy();
-      // The page's "reply finished" toast is the session label and nothing
-      // else; the only addition here is the parenthetical naming an abnormal
-      // end, which is the one fact the page cannot show once it is closed.
-      const suffix = reason.length > 0 && reason !== "completed" ? words.reason(reason) : "";
-      void push({
-        title: `${prefix}${words.separator}${words.done}`,
-        body: `${describe(session, key)}${suffix}`,
-```
+macOS 桌面端两个「看起来像插件坏了」的坑（[#75](https://github.com/chromoany/dsh-notify-me/issues/75)，报告 [lhy1111](https://github.com/lhy1111)）：助手晚于 DSH 编译时永远认不出来，以及系统在「镜像或共享屏幕」时把通知整体静音、插件侧完全看不见。后者是系统行为，不是插件缺陷，只能写进文档。
 
-</details>
+### 修复
 
-**依据 5 · 源码核查**：[lib/page-bridge.js:700-728](https://github.com/chromoany/dsh-notify-me/blob/579ad29d15106987d41c7523579301398bc74bf7/lib/page-bridge.js#L700-L728)
+- **助手在 DSH 启动之后才编译好，就再也认不出来**（[#75](https://github.com/chromoany/dsh-notify-me/issues/75)）：`lib/mac-notify.js` 把「助手是否可用」算成挂载时的一次性常量（`existsSync(binaryOf(appPath))`），之后 `GET` 恒回 `enabled: false`、`POST` 恒 `501`，助手后来编译好了也不会恢复，只能重启宿主。现在改成惰性复查的 `helperState()`，每次请求都重新看盘；第一次发现助手时还会补一次 `lsregister -f`——宿主直接 spawn 助手、不经 LaunchServices，缺这条注册时 `requestAuthorization` 直接回 `ERROR=not-authorized`，系统连授权窗都不弹。探测结果同时带上 `reason`（`helper-missing` / `disabled`），页面据此区分「没编译」与「主动关掉」。
+- **助手缺席时「试一试」仍报「已发送」**：`canToast()` 在 `macNative.enabled` 为假时会回落到 `Notification.permission`，而 macOS 桌面壳里它恒为 `granted`，于是页面的 `new Notification()` 交出去就没了、设置页却显示发送成功。现在 `runTest()` 遇到 `reason === "helper-missing"` 直接说「没找到 macOS 助手」；点测试前还会重新探测一次，助手在这期间编译好就能立刻用上。
 
-页面续约、显式释放和超时的机制。
+### 变更
 
-<details>
-<summary>查看原文（29行）</summary>
+- 设置页「运行环境与诊断」新增一行「macOS 通知助手」：已就绪时带上助手最近一次的返回（`OK` / `ERROR=…`，此前只藏在 `debug().macNativeLast` 里），未编译、已关闭、探测失败各有对应文案。
 
-```text
-     *   replaces the whole list when present: the page always sends it whole.
-     * @returns the instant the lease now runs to (`0` when disabled).
-     */
-    touch(beat = {}) {
-      lastBeatAt = Date.now();
-      released = beat.alive === false;
-      if (LANGUAGES.includes(beat.language)) language = beat.language;
-      if (Array.isArray(beat.muted)) muted = normalizeMuted(beat.muted);
-      const switches = normalizeExternal(beat.external);
-      if (switches !== null) external = switches;
-      return leaseUntil();
-    },
-    /**
-     * Record that the page is gone. The language survives: the host's next
-     * alerts still have to arrive in the language the user reads.
-     */
-    clear() {
-      released = true;
-      lastBeatAt = 0;
-    },
-    /**
-     * @param now - clock to compare against, injectable for tests.
-     * @returns whether the page is currently believed to be delivering alerts
-     *   itself.
-     */
-    isAlive(now = Date.now()) {
-      if (leaseMs <= 0) return false; // coordination off: the host always pushes
-      if (lastBeatAt === 0 || released) return false;
-      return now - lastBeatAt < leaseMs;
+### 测试
+
+- `smoke/mac-notify-test.mjs`：新增「挂载后才编译」用例——先报 `helper-missing`，写入二进制后下一次 `GET` 转 `enabled: true`，且 `lsregister -f` 恰好补一次、之后不再重复；新增 `macNotify.enabled: false` 用例，`GET` 报 `disabled`、`POST` 501。
+- `smoke/smoke-test.cjs`：新增 `macHelperDiagnostics()`，在 macOS 桌面环境下渲染设置页，断言诊断行写「未编译」、点「试一试」会说没找到助手而不是「已发送」；助手出现后同一个按钮能正常发出，诊断行转为「已就绪」。
+
 ```
 
 </details>
 
 #### 缺口
 
-- 安装环境的真正路由与投递未验证
-  **影响**：无法保证关闭页面前后的每条通知交接
-  **进一步探讨**：使用自建测试载具比较在线、断开和外发禁止三类结果
+- 系统通知到达率、焦点和宿主审批确认未复测。
+  **影响**：不能用 toast 发送或动作点击代替最终状态。
+  **进一步探讨**：在隔离测试 profile 观察单个合成等待及无按钮回原会话。
 
 <a id="research-q03"></a>
 
 <a id="detail-section-13"></a>
 
-### Q03 · 新版的原生通知能否证明动作和审批真正完成？
+### Q03 · 何时值得用通知辅助代替反复查看原窗口？
 
-**研究主题**：工程质量与复用、缺陷与关键质疑
-
-#### 完整回答
-
-macOS 助手不再只在挂载时探测，后续查询可看到新编译的助手，尝试向系统注册并区分缺失、禁用和可用。桌面试发在缺助手时直接给反馈，系统静音或共享屏幕仍可能让通知未见。Windows 现统一使用原生 COM 激活器，升级时尽力移除旧协议注册，实际平台接收仍要核验。客户端仍先移除待办通知再调用宿主 answer，异步错误未反映成有确认的审批结果。测试按钮只结束测试通知，真实审批应回宿主检查。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[lib/mac-notify.js:236-260](https://github.com/chromoany/dsh-notify-me/blob/579ad29d15106987d41c7523579301398bc74bf7/lib/mac-notify.js#L236-L260)
-
-每次调用复查助手，首次发现时尝试注册；失败只告警。
-
-<details>
-<summary>查看原文（25行）</summary>
-
-```text
-  function helperState() {
-    if (!enabled) return { enabled: false, reason: "disabled" };
-    if (!existsSync(binaryOf(appPath))) {
-      // A bundle that was removed and rebuilt must be registered again.
-      registered = false;
-      if (!missingWarned) {
-        missingWarned = true;
-        logger?.warn?.(`dsh-notify-me: macOS helper not found at ${appPath}, run macos/build.sh`);
-      }
-      return { enabled: false, reason: "helper-missing" };
-    }
-    missingWarned = false;
-    if (!registered) {
-      registered = true;
-      // The registration itself may fail (hardened runtime, odd install path);
-      // that only costs click-to-relaunch, so it is reported and not thrown.
-      try {
-        execFileFn(LSREGISTER, ["-f", appPath], (error) => {
-          if (error) logger?.warn?.("dsh-notify-me: lsregister failed: " + String(error?.message ?? error));
-        });
-      } catch (error) {
-        logger?.warn?.("dsh-notify-me: lsregister failed: " + String(error?.message ?? error));
-      }
-    }
-    return { enabled: true, reason: null };
-```
-
-</details>
-
-**依据 2 · 源码核查**：[lib/mac-notify.js:278-289](https://github.com/chromoany/dsh-notify-me/blob/579ad29d15106987d41c7523579301398bc74bf7/lib/mac-notify.js#L278-L289)
-
-助手状态由当前请求复查并返回。
-
-<details>
-<summary>查看原文（12行）</summary>
-
-```text
-    if (method === "GET") {
-      const state = helperState();
-      const body = { ok: true, enabled: state.enabled, click: state.enabled ? takeClick(clickFile) : null };
-      // The page shows this verbatim in its diagnostics, so "no helper built"
-      // reads differently from "disabled on purpose".
-      if (state.reason) body.reason = state.reason;
-      respond(res, 200, body);
-      return;
-    }
-    const state = helperState();
-    if (!state.enabled) {
-      respond(res, 501, { ok: false, reason: state.reason || "unavailable" });
-```
-
-</details>
-
-**依据 3 · 源码核查**：[lib/client.js:5719-5726](https://github.com/chromoany/dsh-notify-me/blob/579ad29d15106987d41c7523579301398bc74bf7/lib/client.js#L5719-L5726)
-
-不把助手缺席的试发显示为发送。
-
-```text
-          // On the macOS desktop the page channel cannot post anything: the
-          // helper is the notification. Without it the toast falls back to
-          // `new Notification()`, which this shell drops on the floor, so
-          // "sent" would be the same lie one layer further out (issue #75).
-          if (isMacPage() && isDesktopShell() && macNative.reason === "helper-missing") {
-            setFeedback(t("testMacNoHelper"));
-            return;
-          }
-```
-
-**依据 4 · 源码核查**：[lib/win-toast.js:220-247](https://github.com/chromoany/dsh-notify-me/blob/579ad29d15106987d41c7523579301398bc74bf7/lib/win-toast.js#L220-L247)
-
-Windows 统一注册原生激活器并尽力清理旧协议入口。
-
-<details>
-<summary>查看原文（28行）</summary>
-
-```text
-    // Up to 1.28.5 the click came back through a `dsh-notify-me://` handler, a
-    // generated VBS script. Here its registration goes away, and the script only
-    // after the key is gone: a leftover key pointing at a deleted file answers
-    // the next click of an old toast with the WSH "script not found" dialog.
-    // Both steps are best effort — a fresh profile has neither.
-    const staleCleared = await new Promise((resolve) => {
-      try {
-        execFileFn("reg", ["delete", "HKCU\\Software\\Classes\\" + PROTOCOL, "/f"], (error) => resolve(!error));
-      } catch (error) {
-        resolve(false);
-      }
-    });
-    if (staleCleared) {
-      try { unlinkSync(legacyHandlerPath); } catch (e) {}
-    }
-    const appKey = "HKCU\\Software\\Classes\\AppUserModelId\\" + aumid;
-    const clsidKey = "HKCU\\Software\\Classes\\CLSID\\" + ACTIVATOR_CLSID;
-    const commands = [
-      // Own AUMID: the name Windows shows on the toast, and the activator it
-      // points at. That activator must be a real COM local server — behind a
-      // stub CLSID an unpackaged app is left hoping the shell dispatches the
-      // XML's protocol activation, which it did on 26200 and not on 19045 or
-      // 22631 (#41, #74).
-      ["add", appKey, "/v", "DisplayName", "/d", AUMID_DISPLAY_NAME, "/f"],
-      ["add", appKey, "/v", "CustomActivator", "/d", ACTIVATOR_CLSID, "/f"],
-    ];
-    // App logo for the toast header. Optional: a stale copy that lost the
-    // asset still posts, it just shows the platform's blank mark.
-```
-
-</details>
-
-**依据 5 · 源码核查**：[lib/client.js:1830-1853](https://github.com/chromoany/dsh-notify-me/blob/579ad29d15106987d41c7523579301398bc74bf7/lib/client.js#L1830-L1853)
-
-本地收起与宿主 answer 异步结果分离。
-
-<details>
-<summary>查看原文（24行）</summary>
-
-```text
-    function decidePending(key, outcome, fromToast) {
-      var rec = key ? pendingActions[key] : null;
-      if (!rec) return false; // already answered elsewhere, or a stale toast
-      delete pendingActions[key];
-      if (!rec.test) {
-        closeNotificationTag(rec.tag);
-        if (!fromToast && isWindowsDesktopPage()) removeWinToast(rec.tag);
-      }
-      if (rec.test) {
-        // Test toasts settle nothing real; the feedback toast IS the proof that
-        // the button clicked all the way through the worker bridge.
-        deliver("done", texts().doneTitle, outcome === "allowed-once" ? texts().testApproved : texts().testRejected, null, null);
-        notifyEvent("decision", { key: key, outcome: outcome, sessionId: rec.sessionId || null, test: true });
-        return true;
-      }
-      var target = findPendingByKey(key) || rec.interaction;
-      if (!target || target.key !== key || typeof target.answer !== "function") return false;
-      try {
-        var p = target.answer(outcome);
-        if (p && typeof p.catch === "function") p.catch(function () {});
-      } catch (e) { return false; }
-      unmarkAttention(key);
-      notifyEvent("decision", { key: key, outcome: outcome, sessionId: rec.sessionId || null });
-      return true;
-```
-
-</details>
-
-#### 缺口
-
-- 真实 macOS、Windows 与宿主审批回执未运行
-  **影响**：界面动作与真实裁决不可当作一个事件
-  **进一步探讨**：在拥有的无害审批中分别查试发、原生按钮、宿主终态
-
-<a id="research-q04"></a>
-
-<a id="detail-section-14"></a>
-
-### Q04 · 小范围试用时，怎样区分触达价值、安装维护和误判？
-
-**研究主题**：效果与总成本、采用判断、新假设与验证
+**研究主题**：效果与总成本、新假设与验证、采用判断
 
 #### 完整回答
 
-有等待审批且需要暂离标签页的开发者可仅试本机提醒，不能只用是否弹窗评估。首次核对宿主版本、浏览器通知许可或系统助手；持续要维护系统权限、升级后原生接线及正确会话识别；外发另带敏感文字、渠道及登录管理。失败先回宿主查看待办而非重复批准。可对比加入宿主确认状态的提醒方案，观察过期交互、正常和网络失败时的误认次数及等待。如果没有降低误判，或正常审批需要更多操作，保留从通知返回宿主的流程。
+未验证假设：同会话回跳及被遮挡辨识能减少等待时间和误点。首次要授权所用通知通道并确认 Host 与浏览器；持续核静音、helper、客户端版本；失败回原会话手工处理，必要时停用通知。用合成对话测首次授权耗时、到达率、错误会话及回退，实际指标未测。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[lib/client.js:1830-1853](https://github.com/chromoany/dsh-notify-me/blob/579ad29d15106987d41c7523579301398bc74bf7/lib/client.js#L1830-L1853)
+**依据 1 · 源码核查**：[lib/client.js:3407-3432](https://github.com/chromoany/dsh-notify-me/blob/fc4e4e509e2c361f699f1b60210d79dffff20ded/lib/client.js#L3407-L3432)
 
-本地收起与宿主 answer 异步结果分离。
+可见状态判据。
 
 <details>
-<summary>查看原文（24行）</summary>
+<summary>查看原文（26行）</summary>
 
 ```text
-    function decidePending(key, outcome, fromToast) {
-      var rec = key ? pendingActions[key] : null;
-      if (!rec) return false; // already answered elsewhere, or a stale toast
-      delete pendingActions[key];
-      if (!rec.test) {
-        closeNotificationTag(rec.tag);
-        if (!fromToast && isWindowsDesktopPage()) removeWinToast(rec.tag);
-      }
-      if (rec.test) {
-        // Test toasts settle nothing real; the feedback toast IS the proof that
-        // the button clicked all the way through the worker bridge.
-        deliver("done", texts().doneTitle, outcome === "allowed-once" ? texts().testApproved : texts().testRejected, null, null);
-        notifyEvent("decision", { key: key, outcome: outcome, sessionId: rec.sessionId || null, test: true });
-        return true;
-      }
-      var target = findPendingByKey(key) || rec.interaction;
-      if (!target || target.key !== key || typeof target.answer !== "function") return false;
+    function mainSlotCoversConversation() {
+      return !!activeMainPanelId();
+    }
+    // The session whose conversation the user can actually see: the retained
+    // main session only while the conversation itself is the visible panel.
+    // This is the flag the alert rules want; currentSessionId() stays the raw
+    // host fact (it is also what the sidebar/row mute rules key off).
+    function onScreenSessionId() {
+      return mainSlotCoversConversation() ? null : currentSessionId();
+    }
+    // Display label for a session id we only know from the interaction map:
+    // the list row's title, the localized "current" placeholder for the selected
+    // session, the raw id as a last resort.
+    function labelForSessionId(sid) {
       try {
-        var p = target.answer(outcome);
-        if (p && typeof p.catch === "function") p.catch(function () {});
-      } catch (e) { return false; }
-      unmarkAttention(key);
-      notifyEvent("decision", { key: key, outcome: outcome, sessionId: rec.sessionId || null });
-      return true;
+        var st = listStore && listStore.getSnapshot();
+        if (st) {
+          var sum = st.byId && st.byId[sid];
+          if (sum) return sessionLabelText({ label: sum.displayTitle || sum.title || "" });
+          if (currentSessionId() === sid) return texts().current;
+        }
+      } catch (e) {}
+      return sid;
+    }
+    // Should this session's alerts stay muted as a subagent? Every child session
+    // a subagent run created is listed as a row carrying `origin: 'subagent'`
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[lib/mac-notify.js:236-260](https://github.com/chromoany/dsh-notify-me/blob/579ad29d15106987d41c7523579301398bc74bf7/lib/mac-notify.js#L236-L260)
+**依据 2 · 作者声明**：[CHANGELOG.md:14-22](https://github.com/chromoany/dsh-notify-me/blob/fc4e4e509e2c361f699f1b60210d79dffff20ded/CHANGELOG.md#L14-L22)
 
-每次调用复查助手，首次发现时尝试注册；失败只告警。
-
-<details>
-<summary>查看原文（25行）</summary>
+作者对无按钮分支的说明。
 
 ```text
-  function helperState() {
-    if (!enabled) return { enabled: false, reason: "disabled" };
-    if (!existsSync(binaryOf(appPath))) {
-      // A bundle that was removed and rebuilt must be registered again.
-      registered = false;
-      if (!missingWarned) {
-        missingWarned = true;
-        logger?.warn?.(`dsh-notify-me: macOS helper not found at ${appPath}, run macos/build.sh`);
-      }
-      return { enabled: false, reason: "helper-missing" };
-    }
-    missingWarned = false;
-    if (!registered) {
-      registered = true;
-      // The registration itself may fail (hardened runtime, odd install path);
-      // that only costs click-to-relaunch, so it is reported and not thrown.
-      try {
-        execFileFn(LSREGISTER, ["-f", appPath], (error) => {
-          if (error) logger?.warn?.("dsh-notify-me: lsregister failed: " + String(error?.message ?? error));
-        });
-      } catch (error) {
-        logger?.warn?.("dsh-notify-me: lsregister failed: " + String(error?.message ?? error));
-      }
-    }
-    return { enabled: true, reason: null };
+### 变更
+
+- **按钮画不出来时，审批正文自己说明白**（[#80](https://github.com/chromoany/dsh-notify-me/issues/80)）：页面的 `new Notification()` 按规范带不了 `actions`，只有 Service Worker 的 `showNotification` 能画按钮；审批走到构造器或普通 worker 通道时，正文末尾补一句「（点开通知回到对话里裁决）」，点开仍是抬窗 + 切会话，等待不会过期。按通知语言给简中 / 繁中 / 英 / 俄四份文案，带按钮的那条通道不加这句。
+- `debug()` 新增 `lastToastChannel`（最近一条通知走的哪条通道：`win-native` / `mac-native` / `sw-actions` / `constructor` / `worker` / `refused`）与 `displayMode`（`standalone` = 安装成应用后打开的窗口 / `browser`），设置页「运行环境与诊断」同步。
+
+### 测试
+
+- `smoke/smoke-test.cjs` 新增 `panelCoversConversation()`：假 layout 服务把主槽位切到插件页后，被盖住的审批与完成都要发提醒（`currentHiddenOnly` 与 `donePolicy: smart` 都开着），切回对话后重新安静；断言 `debug().onScreenSession` / `mainPanel` / `currentSession` 三个口径互不串味。
+- 新增 `approvalBodyWhenButtonsImpossible()`：没有 Service Worker 时审批走构造器，正文带提示、`actions` 未定义、`lastToastChannel.channel === "constructor"`、`displayMode === "browser"`，切英文后提示跟着变；桥接可用时审批走 `showNotification` 带两个按钮、正文不带提示、通道记 `sw-actions`；桥接可用但 worker 拒收时，兜底到构造器的那条正文同样带提示。
 ```
-
-</details>
-
-**依据 3 · 源码核查**：[lib/win-toast.js:220-247](https://github.com/chromoany/dsh-notify-me/blob/579ad29d15106987d41c7523579301398bc74bf7/lib/win-toast.js#L220-L247)
-
-Windows 统一注册原生激活器并尽力清理旧协议入口。
-
-<details>
-<summary>查看原文（28行）</summary>
-
-```text
-    // Up to 1.28.5 the click came back through a `dsh-notify-me://` handler, a
-    // generated VBS script. Here its registration goes away, and the script only
-    // after the key is gone: a leftover key pointing at a deleted file answers
-    // the next click of an old toast with the WSH "script not found" dialog.
-    // Both steps are best effort — a fresh profile has neither.
-    const staleCleared = await new Promise((resolve) => {
-      try {
-        execFileFn("reg", ["delete", "HKCU\\Software\\Classes\\" + PROTOCOL, "/f"], (error) => resolve(!error));
-      } catch (error) {
-        resolve(false);
-      }
-    });
-    if (staleCleared) {
-      try { unlinkSync(legacyHandlerPath); } catch (e) {}
-    }
-    const appKey = "HKCU\\Software\\Classes\\AppUserModelId\\" + aumid;
-    const clsidKey = "HKCU\\Software\\Classes\\CLSID\\" + ACTIVATOR_CLSID;
-    const commands = [
-      // Own AUMID: the name Windows shows on the toast, and the activator it
-      // points at. That activator must be a real COM local server — behind a
-      // stub CLSID an unpackaged app is left hoping the shell dispatches the
-      // XML's protocol activation, which it did on 26200 and not on 19045 or
-      // 22631 (#41, #74).
-      ["add", appKey, "/v", "DisplayName", "/d", AUMID_DISPLAY_NAME, "/f"],
-      ["add", appKey, "/v", "CustomActivator", "/d", ACTIVATOR_CLSID, "/f"],
-    ];
-    // App logo for the toast header. Optional: a stale copy that lost the
-    // asset still posts, it just shows the platform's blank mark.
-```
-
-</details>
-
-**依据 4 · 源码核查**：[lib/host-fallback.js:265-311](https://github.com/chromoany/dsh-notify-me/blob/579ad29d15106987d41c7523579301398bc74bf7/lib/host-fallback.js#L265-L311)
-
-外发类型、页面租约、去重和活动 Goal 判定。
-
-<details>
-<summary>查看原文（47行）</summary>
-
-```text
-    if (type === "approval/asked") {
-      if (!events.has("approval/asked")) return;
-      // The page's master switch or its 「需要你」 switch says this alert goes
-      // nowhere outside the machine. Checked before the dedupe cache for the
-      // same reason as the lease: an alert held back by a switch must not burn
-      // the id, or turning the switch back on would never deliver that ask.
-      if (!presence.externalAllowed("attention")) return;
-      // An open page raised its own approval alert; pushing here would be the
-      // second notification for one event. Checked before the dedupe cache, so
-      // a skipped approval does not burn the id and the host can still report
-      // a later ask for it.
-      if (presence.isAlive()) return;
-      const id = String(event.data?.id ?? "");
-      if (id.length > 0) {
-        if (seenApprovals.has(id)) return;
-        seenApprovals.add(id);
-        if (seenApprovals.size > CACHE_LIMIT) seenApprovals.delete(seenApprovals.values().next().value);
-      }
-      const words = copy();
-      const tool = typeof event.data?.toolName === "string" && event.data.toolName.length > 0 ? event.data.toolName : "tool";
-      const reason = clip(typeof event.data?.reason === "string" ? event.data.reason : "", APPROVAL_REASON_LIMIT);
-      // Exactly what the page's toast says for an approval: the tool, then its
-      // reason, joined by ` · ` inside the body — the tool alone ("pwsh") is
-      // not a sentence anyone can act on.
-      void push({
-        title: `${prefix}${words.separator}${words.approval}`,
-        body: `${describe(session, key)}${words.bodySeparator}${tool}${reason.length > 0 ? `${words.detailJoiner}${reason}` : ""}`,
-        type: "warning",
-      });
-      return;
-    }
-    if (type === "turn/end") {
-      if (!events.has("turn/end")) return;
-      // Same gate as the approval branch, before the throttle so a turn held
-      // back by a switch does not spend this session's window either.
-      if (!presence.externalAllowed("done")) return;
-      // The lease is checked before the throttle so a turn the page delivered
-      // does not consume this session's window: the window exists to keep the
-      // host's own alerts apart, and it is only spent when one is sent.
-      if (presence.isAlive()) return;
-      // A Goal turn is one round of a longer job, not an answer. The round
-      // driver queues the next round as soon as the agent goes idle, and an
-      // intermediate round usually writes no `goal/change` at all (the round
-      // prompt tells the model to leave the goal active), so phase `active`
-      // here means "more work is coming". Only the round that takes the goal
-      // out of `active` (complete / blocked / paused) is news worth waking up
-      // for — and it is exactly the round whose phase is no longer active.
-```
-
-</details>
 
 #### 缺口
 
-- 实际维护人时、平台许可和外发资源成本未知
-  **影响**：本地小试的结果不能外推到团队或远端
-  **进一步探讨**：记录正常、错误会话和过期审批三种反馈与退出所需动作
+- 缺少跨系统通知到达率、误路由和长期维护工时。
+  **影响**：长时间离开仍不能依赖提醒代替人工检查。
+  **进一步探讨**：用同一等待分三种可见状态，人工抄录原会话真值。
 
 [返回分类](../../views/categories/PERSONAL-PRODUCTIVITY.md) · [返回首页](../../../README.md)
