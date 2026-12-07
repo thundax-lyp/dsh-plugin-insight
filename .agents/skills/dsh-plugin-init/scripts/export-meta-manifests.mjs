@@ -51,8 +51,11 @@ export async function syncManifests({
     const previousPackages = parseManifest(remoteNpm.text);
     const previousRepositories = parseGitManifest(remoteGit.text);
     const mergedNpm = mergePackages(previousPackages, npm.packages);
-    const mergedGit = await mergeGitManifest(previousRepositories, candidates, (id) =>
-        request(`/repositories/${id}`, token)
+    const mergedGit = await mergeGitManifest(
+        previousRepositories,
+        candidates,
+        (id) => request(`/repositories/${id}`, token),
+        (alias) => request(`/repos/${alias}`, token)
     );
     const files = [
         { path: MANIFEST_PATH, text: renderManifest(mergedNpm.packages), previous: remoteNpm.text },

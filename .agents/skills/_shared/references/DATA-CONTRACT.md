@@ -271,7 +271,7 @@ Star 绑定稳定仓库 ID；其成功时间不晚于截止且不超过24小时�
 `npm run export:meta-manifests -- --work data/runs/<round>/WORK.json` 预览两份清单，再以 `--apply` 同步并回读；返回 `verified`、`verified_commit_sha` 与 `remaining_changes`，分别表示回读是否通过、所核对的远端提交及各清单剩余差异，预览时后两项为 null。原 `export:package-manifest` 只更新 npm，保留作单清单工具，不能替代 INIT 完成条件。不得依赖相邻 checkout 或直接写入其他工作区。
 
 - `data/NPM-MANIFEST.jsonl` 每行只有 `{ "package": "<npm-name>" }`，按完整包名字节序去重排序。`data/NPM-META.jsonl` 为独立指标缓存。
-- `data/GIT-MANIFEST.jsonl` 每行包含 `repository_id`、`node_id`、`repository`、`npm_packages`、`source_repositories`，按正整数 `repository_id` 数值升序去重。`repository` 保存仓库名称，`node_id` 供批量采集固定对象，`source_repositories` 是小写来源仓库名称数组；同仓库多个组件及改名后的来源归入同一 ID。`npm_packages` 是包名关联数组，空数组只表示无已核实包名。所有数组去重并按字节序排序，同一来源名称不能同时归入不同仓库 ID。 经显式核实同名由新 ID 使用时，可将该来源名称转给新 ID，保留旧仓库记录、node ID 和 npm 关联。旧记录没有可核实的现用来源名称时，允许 `source_repositories` 为空。
+- `data/GIT-MANIFEST.jsonl` 每行包含 `repository_id`、`node_id`、`repository`、`npm_packages`、`source_repositories`，按正整数 `repository_id` 数值升序去重。`repository` 保存仓库名称，`node_id` 供批量采集固定对象，`source_repositories` 是小写来源仓库名称数组；同仓库多个组件及改名后的来源归入同一 ID。`npm_packages` 是包名关联数组，空数组只表示无已核实包名。所有数组去重并按字节序排序，同一来源名称不能同时归入不同仓库 ID。 回写发现同一来源名称的 ID 变化时，按名称向 GitHub 核实当前完整仓库名、数字 ID 和 node ID；三者与固定输入及已核实身份一致时自动迁移别名，保留旧仓库记录、node ID 和 npm 关联。查询失败、重定向至其他名称或固定输入有多重认领时停止回写。旧记录没有可核实的现用来源名称时，允许 `source_repositories` 为空。
 - `data/GIT-META.jsonl` 由目标工程独立采集 Star 等仓库指标。回写只更新两个 MANIFEST，不写 npm／Git 指标、待解析或错误文件，不触发采集工作流。
 
 WORK 通过共享过程读取器和校验器读取；INPUT 的 `plugins` 是该轮来源扫描中通过仓库身份和默认分支核实的完整组件集合，不能用已研究 catalog 数量替代。Git 候选从每个组件的稳定 ID 提取仓库 ID，并与存在的 INPUT metadata.repository_id 交叉核对；不因缺少正式 META 排除仓库。已有远端 ID 复用其 node ID，新 ID 通过 GitHub `/repositories/<id>` 核实数字 ID、node ID 和当前名称后才能写入；身份查询失败即阻止整次同步，不能伪造 node ID 或静默漏项。
