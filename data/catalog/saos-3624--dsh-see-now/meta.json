@@ -1,16 +1,16 @@
 {
     "repository": "SAOS-3624/dsh-see-now",
     "repository_id": 1441851226,
-    "captured_at": "2026-12-02T03:14:18.784Z",
-    "window_start": "2026-11-02T03:14:18.784Z",
-    "stars": 813,
-    "pushed_at": "2026-11-29T11:33:29Z",
+    "captured_at": "2026-12-07T06:43:32.995Z",
+    "window_start": "2026-11-07T06:43:32.995Z",
+    "stars": 841,
+    "pushed_at": "2026-12-06T16:03:24Z",
     "issues": {
-        "open": 2,
-        "closed": 43,
-        "created_30d": 45,
-        "closed_30d": 43,
-        "updated_30d": 45
+        "open": 3,
+        "closed": 44,
+        "created_30d": 22,
+        "closed_30d": 21,
+        "updated_30d": 24
     },
     "errors": [],
     "archived": false,

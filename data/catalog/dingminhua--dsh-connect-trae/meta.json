@@ -1,34 +1,55 @@
 {
     "repository": "dingminhua/dsh-connect-trae",
     "repository_id": 1349635927,
-    "captured_at": "2026-12-02T03:14:18.784Z",
-    "window_start": "2026-11-02T03:14:18.784Z",
-    "stars": 304,
-    "pushed_at": "2026-12-01T16:21:54Z",
+    "captured_at": "2026-12-07T06:43:32.995Z",
+    "window_start": "2026-11-07T06:43:32.995Z",
+    "stars": 317,
+    "pushed_at": "2026-12-04T19:04:26Z",
     "issues": {
-        "open": 2,
-        "closed": 81,
-        "created_30d": 27,
-        "closed_30d": 27,
-        "updated_30d": 29
+        "open": null,
+        "closed": null,
+        "created_30d": null,
+        "closed_30d": null,
+        "updated_30d": null
     },
-    "errors": [],
+    "errors": [
+        {
+            "target": "open",
+            "message": "GitHub request failed for search/issues?q=repo%3Adingminhua%2Fdsh-connect-trae%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 4492:C26AC:1BBDA79:4DE0591:6B16566C and timestamp 2026-12-07 06:47:08 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed",
+            "message": "GitHub request failed for search/issues?q=repo%3Adingminhua%2Fdsh-connect-trae%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 44DC:2F6876:1CD3BED:50DC972:6B16566E and timestamp 2026-12-07 06:47:10 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "created_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Adingminhua%2Fdsh-connect-trae%20is%3Aissue%20created%3A2026-11-07T06%3A43%3A32.995Z..2026-12-07T06%3A43%3A32.995Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 4512:1AEE5E:1D1F02B:51A1AF4:6B16566F and timestamp 2026-12-07 06:47:11 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Adingminhua%2Fdsh-connect-trae%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-07T06%3A43%3A32.995Z..2026-12-07T06%3A43%3A32.995Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 453E:11656B:2946F1A:745790B:6B165670 and timestamp 2026-12-07 06:47:13 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Adingminhua%2Fdsh-connect-trae%20is%3Aissue%20updated%3A2026-11-07T06%3A43%3A32.995Z..2026-12-07T06%3A43%3A32.995Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 45A6:1D188C:1B7EBAC:4D3B428:6B165672 and timestamp 2026-12-07 06:47:14 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
     "archived": false,
     "npm": {
         "package_name": "dsh-connect-trae",
-        "captured_at": "2026-11-29T17:55:07.315Z",
-        "window_start": "2026-10-30",
-        "window_end": "2026-11-28",
-        "downloads_30d": 27135,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-30:2026-11-28/dsh-connect-trae",
+        "captured_at": "2026-12-05T18:04:05.550Z",
+        "window_start": "2026-11-05",
+        "window_end": "2026-12-04",
+        "downloads_30d": 27803,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-05:2026-12-04/dsh-connect-trae",
         "error": null,
         "publication": {
             "first_published_at": "2026-08-29T18:08:49.684Z",
-            "captured_at": "2026-11-29T17:55:07.315Z",
+            "captured_at": "2026-12-05T18:04:05.550Z",
             "source_url": "https://registry.npmjs.org/dsh-connect-trae",
             "error": null,
-            "latest_version": "4.19.4",
-            "latest_published_at": "2026-11-29T08:29:56.328Z",
+            "latest_version": "4.19.10",
+            "latest_published_at": "2026-12-04T19:42:47.294Z",
             "latest_error": null
         }
     }

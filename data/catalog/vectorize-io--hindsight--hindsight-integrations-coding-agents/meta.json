@@ -1,34 +1,44 @@
 {
     "repository": "hindsightai/hindsight",
     "repository_id": 1086419061,
-    "captured_at": "2026-12-02T02:09:25.610Z",
-    "window_start": "2026-11-02T02:09:25.610Z",
-    "stars": 64482,
-    "pushed_at": "2026-12-01T23:01:33Z",
+    "captured_at": "2026-12-07T06:43:32.995Z",
+    "window_start": "2026-11-07T06:43:32.995Z",
+    "stars": 65229,
+    "pushed_at": "2026-12-06T15:32:23Z",
     "issues": {
-        "open": 143,
-        "closed": 2112,
-        "created_30d": 456,
-        "closed_30d": 483,
-        "updated_30d": 628
+        "open": 190,
+        "closed": 2149,
+        "created_30d": 452,
+        "closed_30d": 439,
+        "updated_30d": 627
     },
     "errors": [],
     "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-06T18:31:28.122Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "e072f63d84f44da6f98e25e9a7c02302c98ef721",
+        "blob_sha": "db598ee326cb6d861291f4b77aa70bff261e4c8e",
+        "errors_blob_sha": "69390855a5a29782027f9ed37ecb3caa0bbbceda",
+        "latest_error": null
+    },
     "npm": {
         "package_name": "@vectorize-io/hindsight-coding-agents",
-        "captured_at": "2026-12-01T05:50:15.276Z",
-        "window_start": "2026-11-01",
-        "window_end": "2026-11-30",
-        "downloads_30d": 139367,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/%40vectorize-io%2Fhindsight-coding-agents",
+        "captured_at": "2026-12-05T07:55:05.613Z",
+        "window_start": "2026-11-05",
+        "window_end": "2026-12-04",
+        "downloads_30d": 132441,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-05:2026-12-04/%40vectorize-io%2Fhindsight-coding-agents",
         "error": null,
         "publication": {
             "first_published_at": "2026-08-03T09:24:03.807Z",
-            "captured_at": "2026-12-01T05:50:15.276Z",
+            "captured_at": "2026-12-05T07:55:05.613Z",
             "source_url": "https://registry.npmjs.org/%40vectorize-io%2Fhindsight-coding-agents",
             "error": null,
-            "latest_version": "0.9.0",
-            "latest_published_at": "2026-11-27T17:28:13.091Z",
+            "latest_version": "0.9.1",
+            "latest_published_at": "2026-12-01T09:34:44.904Z",
             "latest_error": null
         }
     }
