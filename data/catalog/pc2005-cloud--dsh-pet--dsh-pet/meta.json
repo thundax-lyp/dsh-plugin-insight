@@ -1,34 +1,44 @@
 {
     "repository": "PC2005-cloud/dsh-pet",
     "repository_id": 1333652151,
-    "captured_at": "2026-12-01T04:48:20.777Z",
-    "window_start": "2026-11-01T04:48:20.777Z",
-    "stars": 6897,
-    "pushed_at": "2026-12-01T04:45:56Z",
+    "captured_at": "2026-12-07T02:09:08.030Z",
+    "window_start": "2026-11-07T02:09:08.030Z",
+    "stars": 7072,
+    "pushed_at": "2026-12-07T01:30:47Z",
     "issues": {
-        "open": 4,
-        "closed": 291,
-        "created_30d": 130,
-        "closed_30d": 128,
-        "updated_30d": 132
+        "open": 2,
+        "closed": 303,
+        "created_30d": 102,
+        "closed_30d": 101,
+        "updated_30d": 103
     },
     "errors": [],
     "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-06T18:31:28.122Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "09eda7125f7b12f5c9d070ecce00c5060d2d9026",
+        "blob_sha": "db598ee326cb6d861291f4b77aa70bff261e4c8e",
+        "errors_blob_sha": "69390855a5a29782027f9ed37ecb3caa0bbbceda",
+        "latest_error": null
+    },
     "npm": {
         "package_name": "dsh-pet",
-        "captured_at": "2026-11-30T13:50:01.118Z",
-        "window_start": "2026-10-31",
-        "window_end": "2026-11-29",
-        "downloads_30d": 390356,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-31:2026-11-29/dsh-pet",
+        "captured_at": "2026-12-04T22:32:53.185Z",
+        "window_start": "2026-11-04",
+        "window_end": "2026-12-03",
+        "downloads_30d": 315701,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-04:2026-12-03/dsh-pet",
         "error": null,
         "publication": {
             "first_published_at": "2026-08-14T08:48:57.448Z",
-            "captured_at": "2026-11-30T13:50:01.118Z",
+            "captured_at": "2026-12-04T22:32:53.185Z",
             "source_url": "https://registry.npmjs.org/dsh-pet",
             "error": null,
-            "latest_version": "0.4.9",
-            "latest_published_at": "2026-11-14T12:31:15.561Z",
+            "latest_version": "0.4.11",
+            "latest_published_at": "2026-12-04T01:48:48.357Z",
             "latest_error": null
         }
     }

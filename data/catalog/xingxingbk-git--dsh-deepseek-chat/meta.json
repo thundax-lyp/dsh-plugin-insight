@@ -1,0 +1,45 @@
+{
+    "repository": "xingxingbk-git/dsh-deepseek-chat",
+    "repository_id": 1411190520,
+    "captured_at": "2026-12-07T02:09:08.030Z",
+    "window_start": "2026-11-07T02:09:08.030Z",
+    "stars": 44,
+    "pushed_at": "2026-11-26T05:23:49Z",
+    "issues": {
+        "open": 0,
+        "closed": 12,
+        "created_30d": 5,
+        "closed_30d": 10,
+        "updated_30d": 10
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-06T08:15:44.326Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "09eda7125f7b12f5c9d070ecce00c5060d2d9026",
+        "blob_sha": "db598ee326cb6d861291f4b77aa70bff261e4c8e",
+        "errors_blob_sha": "69390855a5a29782027f9ed37ecb3caa0bbbceda",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-deepseek-chat",
+        "captured_at": "2026-12-07T00:18:29.306Z",
+        "window_start": "2026-11-07",
+        "window_end": "2026-12-06",
+        "downloads_30d": 8168,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-07:2026-12-06/dsh-deepseek-chat",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-10-11T14:35:43.893Z",
+            "captured_at": "2026-12-07T00:18:29.306Z",
+            "source_url": "https://registry.npmjs.org/dsh-deepseek-chat",
+            "error": null,
+            "latest_version": "0.2.33",
+            "latest_published_at": "2026-11-26T05:22:50.384Z",
+            "latest_error": null
+        }
+    }
+}

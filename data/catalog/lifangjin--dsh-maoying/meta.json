@@ -1,0 +1,50 @@
+{
+    "repository": "lifangjin/dsh-maoying",
+    "repository_id": 1426480332,
+    "captured_at": "2026-12-07T02:09:08.030Z",
+    "window_start": "2026-11-07T02:09:08.030Z",
+    "stars": 33,
+    "pushed_at": "2026-12-01T03:42:11Z",
+    "issues": {
+        "open": 0,
+        "closed": 6,
+        "created_30d": 1,
+        "closed_30d": 1,
+        "updated_30d": null
+    },
+    "errors": [
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Alifangjin%2Fdsh-maoying%20is%3Aissue%20updated%3A2026-11-07T02%3A09%3A08.030Z..2026-12-07T02%3A09%3A08.030Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 87EA:69E62:36BC712:9B9FA9E:6B161876 and timestamp 2026-12-07 02:22:46 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-06T08:15:44.326Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "09eda7125f7b12f5c9d070ecce00c5060d2d9026",
+        "blob_sha": "db598ee326cb6d861291f4b77aa70bff261e4c8e",
+        "errors_blob_sha": "69390855a5a29782027f9ed37ecb3caa0bbbceda",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-maoying",
+        "captured_at": "2026-12-04T22:32:53.185Z",
+        "window_start": "2026-11-04",
+        "window_end": "2026-12-03",
+        "downloads_30d": 4911,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-04:2026-12-03/dsh-maoying",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-10-20T04:22:58.037Z",
+            "captured_at": "2026-12-04T22:32:53.185Z",
+            "source_url": "https://registry.npmjs.org/dsh-maoying",
+            "error": null,
+            "latest_version": "0.1.41",
+            "latest_published_at": "2026-12-01T03:17:20.478Z",
+            "latest_error": null
+        }
+    }
+}

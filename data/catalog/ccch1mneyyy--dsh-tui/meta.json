@@ -1,35 +1,40 @@
 {
     "repository": "ccch1mneyyy/dsh-TUI",
     "repository_id": 1333111893,
-    "captured_at": "2026-12-01T06:13:18.235Z",
-    "window_start": "2026-11-01T06:13:18.235Z",
-    "stars": 8491,
-    "pushed_at": "2026-12-01T06:05:34Z",
+    "captured_at": "2026-12-07T02:09:08.030Z",
+    "window_start": "2026-11-07T02:09:08.030Z",
+    "stars": 8757,
+    "pushed_at": "2026-12-07T01:58:57Z",
     "issues": {
-        "open": 109,
-        "closed": 728,
-        "created_30d": 94,
-        "closed_30d": null,
-        "updated_30d": 144
+        "open": 71,
+        "closed": 779,
+        "created_30d": 76,
+        "closed_30d": 111,
+        "updated_30d": 140
     },
-    "errors": [
-        {
-            "target": "closed_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3Accch1mneyyy%2Fdsh-TUI%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-01T06%3A13%3A18.235Z..2026-12-01T06%3A13%3A18.235Z&per_page=1: Get \"https://api.github.com/search/issues?q=repo%3Accch1mneyyy%2Fdsh-TUI%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-01T06%3A13%3A18.235Z..2026-12-01T06%3A13%3A18.235Z&per_page=1\": EOF"
-        }
-    ],
+    "errors": [],
     "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-06T18:31:28.122Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "09eda7125f7b12f5c9d070ecce00c5060d2d9026",
+        "blob_sha": "db598ee326cb6d861291f4b77aa70bff261e4c8e",
+        "errors_blob_sha": "69390855a5a29782027f9ed37ecb3caa0bbbceda",
+        "latest_error": null
+    },
     "npm": {
         "package_name": "@deepseek-harness-tui/dsh-tui",
-        "captured_at": "2026-11-30T00:22:11.941Z",
-        "window_start": "2026-10-31",
-        "window_end": "2026-11-29",
-        "downloads_30d": 76192,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-31:2026-11-29/%40deepseek-harness-tui%2Fdsh-tui",
+        "captured_at": "2026-12-06T17:56:22.880Z",
+        "window_start": "2026-11-06",
+        "window_end": "2026-12-05",
+        "downloads_30d": 76076,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-06:2026-12-05/%40deepseek-harness-tui%2Fdsh-tui",
         "error": null,
         "publication": {
             "first_published_at": "2026-08-14T21:17:35.460Z",
-            "captured_at": "2026-11-30T00:22:11.941Z",
+            "captured_at": "2026-12-06T17:56:22.880Z",
             "source_url": "https://registry.npmjs.org/%40deepseek-harness-tui%2Fdsh-tui",
             "error": null,
             "latest_version": "0.20.2",

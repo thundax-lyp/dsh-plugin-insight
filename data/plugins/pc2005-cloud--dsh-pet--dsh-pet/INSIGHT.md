@@ -2,17 +2,17 @@
 
 [返回分类](../../views/categories/PERSONAL-PRODUCTIVITY.md) · [返回首页](../../../README.md)
 
-源码版本：[e314a33](https://github.com/PC2005-cloud/dsh-pet/tree/e314a33e09d1ccab5ae9a0186c4919b5e1c686eb/dsh-pet)
+源码版本：[3903361](https://github.com/PC2005-cloud/dsh-pet/tree/390336115622748b64d8058f1f4c6039c2f2ef44/dsh-pet)
 
 <!-- BEGIN META -->
-[![GitHub ★ 6,897](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=6%2C897&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/PC2005-cloud/dsh-pet) [![npm 30d 390,356](https://img.shields.io/static/v1?label=npm+30d&message=390%2C356&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-pet) [![最新发布 2026-11-14](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-14&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-pet)
+[![GitHub ★ 7,072](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=7%2C072&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/PC2005-cloud/dsh-pet) [![npm 30d 315,701](https://img.shields.io/static/v1?label=npm+30d&message=315%2C701&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-pet) [![最新发布 2026-12-04](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-04&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-pet)
 <!-- END META -->
 
-> **功能**：住在 DeepSeek Harness 的桌面宠物，支持动画、多开、桌面显示，并提供任务提醒和聊天。
+> **功能**：在 DeepSeek Harness 内显示桌面宠物，提供动画、任务提醒、余额展示与聊天。
 
-> **亮点**：[Q01](#research-q01) 将会话来源保留到点击回跳，能用通知直接定位待办。[Q02](#research-q02) 把会话导航、桌面请求和失败回退拆开，让会话定位不依赖单一窗口路径。这是一条任务接回的集成，增益仍取决于通知到达和正确归属。
+> **亮点**：通知保存触发事件的会话身份，点击时先导航再请求激活窗口。[Q01](#research-q01) [Q02](#research-q02) 新的共用唤起判据可区分状态码正常与宿主明确没有唤起，且避免浏览器再次打开可能属于别的应用的固定协议。
 
-> **主要限制**：[Q02](#research-q02) 宿主成功应答只反映 opener 启动，实际窗口没有到前台时可能跳过兜底。即使弹窗成功，也须在 [Q01](#research-q01) 的会话核对中确认用户回到了原始审批。
+> **主要限制**：宿主的成功结果只表示 opener 启动，正确会话的窗口仍可能没被提到前台。[Q02](#research-q02) 权限、导航与实际待办状态需要分别核对。[Q01](#research-q01)
 
 **本文目录**
 
@@ -26,11 +26,12 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 用户离开 DSH 窗口后怎样找到待处理的会话？](#detail-section-11)
-  - [Q02 · 桌面唤起的回退能覆盖哪些失败？](#detail-section-12)
-  - [Q03 · 聊天记忆与主工作流有什么资源和数据边界？](#detail-section-13)
-  - [Q04 · 如何安装到正确的宿主与浏览器入口，试用何时退出？](#detail-section-14)
-  - [Q05 · 怎样验证窗口唤起设计能减少漏回审批？](#detail-section-15)
+  - [Q01 · 通知怎样回到正确会话？](#detail-section-11)
+  - [Q02 · 唤起改动能保证什么？](#detail-section-12)
+  - [Q03 · 聊天与记忆的读写边界如何？](#detail-section-13)
+  - [Q04 · 如何确定哪种发行入口适用？](#detail-section-14)
+  - [Q05 · 风级兼容实际影响哪一条链路？](#detail-section-15)
+  - [Q06 · 何时值得试用以及如何证伪？](#detail-section-16)
 
 <a id="detail-section-1"></a>
 
@@ -40,9 +41,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：用户在多会话执行时离开当前窗口，需要收到待审批提醒并定位原会话。合格结果是看到正确通知、切回正确会话并找到真实待办。
+> **用途**：并行运行 DSH 会话的用户离开窗口后，可用宠物提醒定位需要处理的待办。[Q01](#research-q01)
 
-原有办法是直接查看宿主会话和已配置的提醒。这里比较跨窗口定位步骤，宿主既有提醒若已提供可靠的回会话能力，边际收益会收窄。
+手工切回 DSH 并检查各待办面板不需要附加窗口和模型。原生桌面提示也可提示有事件，集成增量需要通过携带会话来源的回跳体现。[Q01](#research-q01) [Q06](#research-q06)
 
 <a id="detail-section-3"></a>
 
@@ -51,65 +52,67 @@
 #### 能力
 
 | 能力 | 主要用途 | 使用条件与边界 |
-|---|---|---|
-| 会话通知 | 识别待处理会话 | 依赖状态轮询、前台策略和通知权限 |
-| 会话跳转与窗口唤起 | 从提醒返回操作 | 依赖工作区能力与系统协议，启动回执不能证明焦点 |
-| 聊天记忆 | 将可选召回用于宠物聊天 | 取决于 provider 配置与留存策略 |
+| --- | --- | --- |
+| 宠物界面 | 显示状态与交互 | 依赖宿主客户端与素材 |
+| 待办提醒和回跳 | 从消息找到原会话 | 需要通知权限及会话导航 |
+| 系统窗口请求 | 让目标宿主回前台 | 成功回执仍需核对前台 |
+| 宠物聊天与记忆 | 保留对话上下文 | 可增加模型和远端服务依赖 |
 
 #### 启动与依赖
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
-|---|---|---|---|
-| DSH 宿主及兼容 peer | 挂载必需 | 驱动双端入口与会话服务 | 无法确认挂载 |
-| 通知权限 | 提醒必需 | 展示系统通知 | 静默跳过 |
-| Electron 与协议处理 | 桌面唤起必需 | 切回应用 | 使用界面或窗口列表手动打开 |
-| 外部 provider | 可选 | 召回和捕获 | 聊天按可用请求继续 |
+| --- | --- | --- | --- |
+| DSH 宿主的会话与路由服务 | 插件联动使用 | 生成通知、导航及状态应答 | 会话联动不成立 |
+| 浏览器通知权限和宿主导航服务 | 会话回跳需要 | 弹出提示及打开原会话 | 通知可能静默或只唤起窗口 |
+| 系统协议处理器或浏览器激活支持 | 桌面回跳依赖 | 让正确宿主窗口前置 | 请求成功也需确认实际前台 |
+| 模型和额外记忆或天气服务 | 相应附加功能需要 | 聊天、环境或记忆 | 审批通知可单独验证 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
-|---|---|---|
-| 准备 | 用户核对版本与权限 | 确认双端加载和通知许可 |
-| 触发 | 用户在非敏感会话触发待审批事件 | 显示可识别的会话通知 |
-| 回查 | 用户点击通知并确认原审批 | 失败时直接打开宿主会话列表 |
+| --- | --- | --- |
+| 接入子包 | 用户用隔离 DSH 检查挂载 | 宿主和客户端均指向同一组件 |
+| 准备两条测试会话 | 用户允许测试通知 | 观察到不同待办来源 |
+| 回到目标会话 | 用户点击专门测试消息 | 显示正确窗口且审批可定位 |
+| 恢复 | 用户关闭提醒并核对辅助窗 | 可以沿原入口处理待办 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
-|---|---|---|---|
-| 首次使用 | 安装包和媒体占用 | 启用通知，核对宿主版本 | 耗时和大小未实测 |
-| 持续使用 | 状态轮询，可选模型和外部记忆调用 | 复核误报与来源 | 单位任务费用未知 |
-| 失败恢复 | 回退协议或额外请求 | 手动定位会话、检查权限 | 平台成功率未知 |
+| --- | --- | --- | --- |
+| 首次使用 | 素材、运行时下载成本未知 | 准备窗口、许可与宿主 | 不同发行入口有差异 |
+| 持续使用 | 动画和可选聊天流量未知 | 处理提醒及复核会话 | 天气及聊天另有服务依赖 |
+| 失败恢复 | 可能重新准备载体 | 核查协议归属与原会话 | 前台确认需要人工验证 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
-|---|---|---|
-| 任务接回 | 通知传递会话 ID 并尝试打开会话 | 到达率及与原生提醒差异 |
-| 桌面聚焦 | 原生 opener 与协议回退 | 实际前台切换成功率 |
-| 记忆 | 召回与本地保存后的异步捕获 | 实际体验、费用及留存 |
+| --- | --- | --- |
+| 提醒溯源 | 帧保存会话 ID | 是否减少错过通知 |
+| 窗口回跳 | 相应平台请求和明确失败应答 | 窗口是否真正获得焦点 |
+| 天气展示 | 支持中文和区间风级 | 实时响应与显示准确度 |
 
-> **思考**：[Q02](#research-q02) 宿主成功应答只反映 opener 启动，实际窗口没有到前台时可能跳过兜底。即使弹窗成功，也须在 [Q01](#research-q01) 的会话核对中确认用户回到了原始审批。
+> **思考**：宿主的成功结果只表示 opener 启动，正确会话的窗口仍可能没被提到前台。[Q02](#research-q02) 权限、导航与实际待办状态需要分别核对。[Q01](#research-q01)
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q01](#research-q01) 将会话来源保留到点击回跳，能用通知直接定位待办。[Q02](#research-q02) 把会话导航、桌面请求和失败回退拆开，让会话定位不依赖单一窗口路径。这是一条任务接回的集成，增益仍取决于通知到达和正确归属。
+> **亮点**：通知保存触发事件的会话身份，点击时先导航再请求激活窗口。[Q01](#research-q01) [Q02](#research-q02) 新的共用唤起判据可区分状态码正常与宿主明确没有唤起，且避免浏览器再次打开可能属于别的应用的固定协议。
 
-通知帧与浏览器策略分离，设置能单独控制前台打扰。源码测试覆盖命令选取、启动失败和非桌面分支，实际聚焦仍需 OS 可见结果。
+通知帧和窗口唤起用不同状态处理，避免导航错误阻断唤起。天气解析统一风级字符处理及裁剪，来源未知仍应留意默认值。[Q02](#research-q02) [Q05](#research-q05)
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-[Q02](#research-q02) 宿主成功应答只反映 opener 启动，实际窗口没有到前台时可能跳过兜底。即使弹窗成功，也须在 [Q01](#research-q01) 的会话核对中确认用户回到了原始审批。
+宿主的成功结果只表示 opener 启动，正确会话的窗口仍可能没被提到前台。[Q02](#research-q02) 权限、导航与实际待办状态需要分别核对。[Q01](#research-q01)
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-[Q04](#research-q04) 建议先在匹配版本的临时 DSH 配置，用两条非敏感会话分别触发审批。观察实际通知、原会话定位和窗口切换，只打开这条路径。若漏报或跳错则回到宿主原生会话视图，独立评估外部记忆留存。
+在测试 profile 中只开启通知并生成两个不同会话的待办。点击后确认前台窗口、会话和待办均匹配。出现错跳或频繁干扰时关闭提醒，回到 DSH 原审批入口。[Q01](#research-q01) [Q02](#research-q02) [Q06](#research-q06)
 
 <a id="detail-section-7"></a>
 
@@ -117,18 +120,18 @@
 
 **核查状态**：已检查源码。
 
-会话通知、回跳分支和可选记忆的边界有固定源码支持。实际窗口切换与上文回报设计尚未验证。
+固定源码支持会话事件与通知导航接线。窗口前置及相对原提醒的采用收益待验证。
 
-- 已检查：作者 README、包清单、源码路径 dsh-pet/src/host/plugin/session-watch.ts、dsh-pet/src/client/pet/multi.ts、dsh-pet/src/client/notify.ts、dsh-pet/src/client/app.ts、dsh-pet/src/host/routes/reveal.ts、dsh-pet/src/host/reveal.ts、dsh-pet/src/host/reveal.test.ts、dsh-pet/src/host/plugin/chat-memory.ts、dsh-pet/src/host/memory/powercontext.ts、dsh-pet/package.json、dsh-pet/cordis.patch.yml、dsh-pet/tsdown.config.mjs、dsh-pet/src/host/index.ts、dsh-pet/src/client/index.ts 及固定范围 inventory；组件：dsh-pet。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 dsh-pet/README.md、dsh-pet/src/host/plugin/session-watch.ts、dsh-pet/src/client/notify.ts、dsh-pet/src/host/routes/reveal.ts、dsh-pet/src/host/reveal.ts、dsh-pet/src/shared/focus.ts、dsh-pet/src/host/index.ts、dsh-pet/src/host/plugin/chat-memory.ts、dsh-pet/src/host/memory/powercontext.ts、dsh-pet/package.json、dsh-pet/cordis.patch.yml、dsh-pet/tsdown.config.mjs、dsh-pet/src/host/environment.ts、dsh-pet/src/host/uapi.ts 及固定范围 inventory；组件：dsh-pet。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：固定子包源码，聚焦双端接线、会话提醒、桌面调用和聊天记忆，不评估所有素材、运行时和独立桌面模式。
-- 下一步：核对构建入口、事件接线、HTTP 结果、浏览器回退及 provider 调用。未执行目标代码或宿主验收。
+- 边界：核查子包挂载、通知、唤起、聊天记忆和天气分支。未在目标宿主打开窗口或测试外部端点。
+- 下一步：同一台测试宿主上对照原提醒与宠物提醒，分别验证提示到达、目标会话、真实前台及停用退出。
 
 **分析版本**
 
 - **仓库**：[PC2005-cloud/dsh-pet](https://github.com/PC2005-cloud/dsh-pet)
-- **版本号**：0.4.9（[固定提交 e314a33](https://github.com/PC2005-cloud/dsh-pet/tree/e314a33e09d1ccab5ae9a0186c4919b5e1c686eb)）
-- **版本日期**：2026-11-30（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：0.4.12（[固定提交 3903361](https://github.com/PC2005-cloud/dsh-pet/tree/390336115622748b64d8058f1f4c6039c2f2ef44)）
+- **版本日期**：2026-12-07（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -136,9 +139,9 @@
 
 <a id="innovation"></a>
 
-[Q05](#research-q05) 可试用宿主聚焦后回报与可见失败阶段，按正确会话到达、人工操作与错误夺焦对照现有路径。如果只增加延迟或抢焦点，则取消该改动。
+待验证的是单独回读启动请求、真实前台和目标会话三个状态能否减少漏回。若 [Q06](#research-q06) 的同任务对照没有提高正确定位，或增加干扰与复核成本，应保留原提醒流程。
 
-核对构建入口、事件接线、HTTP 结果、浏览器回退及 provider 调用。未执行目标代码或宿主验收。
+同一台测试宿主上对照原提醒与宠物提醒，分别验证提示到达、目标会话、真实前台及停用退出。
 
 <a id="detail-section-9"></a>
 
@@ -151,48 +154,48 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .js | source | 34 | 7061 | 5018 | 1872 | — |
+| .js | source | 38 | 8109 | 5760 | 2119 | — |
 | .md | source | 1 | 7 | — | — | 65 |
-| .mjs | source | 15 | 1077 | 728 | 285 | — |
-| .mjs | test | 7 | 1011 | 900 | 67 | — |
+| .mjs | source | 15 | 1107 | 753 | 289 | — |
+| .mjs | test | 10 | 1460 | 1275 | 108 | — |
 | .md | test | 1 | 26 | — | — | 294 |
 | .js | test | 1 | 17 | 16 | 0 | — |
-| .ts | test | 243 | 41417 | 34140 | 3423 | — |
-| .ts | source | 434 | 54559 | 36801 | 14406 | — |
+| .ts | test | 258 | 43128 | 35561 | 3549 | — |
+| .ts | source | 444 | 56249 | 37879 | 14919 | — |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 4](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=4&color=737b86&logo=github)](https://github.com/PC2005-cloud/dsh-pet/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 130](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=130&color=737b86&logo=github)](https://github.com/PC2005-cloud/dsh-pet/issues?q=is%3Aissue+created%3A2026-11-01T04%3A48%3A20.777Z..2026-12-01T04%3A48%3A20.777Z) [![近30天关闭 128](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=128&color=737b86&logo=github)](https://github.com/PC2005-cloud/dsh-pet/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-01T04%3A48%3A20.777Z..2026-12-01T04%3A48%3A20.777Z)
+[![Issue 未关闭 2](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=2&color=737b86&logo=github)](https://github.com/PC2005-cloud/dsh-pet/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 102](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=102&color=737b86&logo=github)](https://github.com/PC2005-cloud/dsh-pet/issues?q=is%3Aissue+created%3A2026-11-07T02%3A09%3A08.030Z..2026-12-07T02%3A09%3A08.030Z) [![近30天关闭 101](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=101&color=737b86&logo=github)](https://github.com/PC2005-cloud/dsh-pet/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-07T02%3A09%3A08.030Z..2026-12-07T02%3A09%3A08.030Z)
 
 
 
-统计日期：2026-12-01。
+统计日期：2026-12-07。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：判断 DSH 用户能否通过桌宠通知识别待处理会话并返回操作，核实桌面唤起和可选聊天记忆的失效条件。
+**插件研究总目标**：并行使用 DSH 的用户能否从宠物通知返回正确的待确认会话，并能选择是否承担聊天、天气和桌面运行的额外依赖？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 用户离开 DSH 窗口后怎样找到待处理的会话？
+### Q01 · 通知怎样回到正确会话？
 
 **研究主题**：场景与需求、功能与机制、贡献与相对优势
 
 #### 完整回答
 
-适用任务是个人用户同时运行多条会话，切去别的应用后仍须识别哪个任务待审批。宿主从会话事件筛掉静音轮次，将审批或交互等事件转成通知帧并附会话 ID。前端从统一状态轮询取得帧，在通知许可和焦点门槛通过时弹窗，优先查会话名。点击尝试用工作区服务跳到原会话。相对用户手动回会话列表，这条路径减少定位步骤的可能性，但要求用户看到通知、跳对会话并找到原始审批；弹窗本身不代替审批。同一轮询窗口内的可靠到达和相对已有提醒的增益需要对照。
+适合多开 DSH 会话，离开当前窗口但还要回来处理确认的用户。服务端在会话事件监听里筛选审批、提问与轮完成等通知，给通知帧留 sessionId；客户端收到帧后依据是否启用、页面是否活跃及浏览器授权决定是否弹出。点击通知先请会话导航服务打开原始会话，然后单独请求激活窗口；会话不存在或服务缺席时仍可能只叫出窗口。合格结果是看到提示、回来定位原待办并核对仍等待处理。相比切回窗口后手工浏览各会话，通知把任务来源带到点击路径，未授权、消息被过滤或导航失效时仍要手工回查。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[dsh-pet/src/host/plugin/session-watch.ts:313-345](https://github.com/PC2005-cloud/dsh-pet/blob/e314a33e09d1ccab5ae9a0186c4919b5e1c686eb/dsh-pet/src/host/plugin/session-watch.ts#L313-L345)
+**依据 1 · 源码核查**：[dsh-pet/src/host/plugin/session-watch.ts:313-345](https://github.com/PC2005-cloud/dsh-pet/blob/390336115622748b64d8058f1f4c6039c2f2ef44/dsh-pet/src/host/plugin/session-watch.ts#L313-L345)
 
-事件筛选、种类与会话标识来自宿主观察器。
+事件筛选及通知关联原始会话
 
 <details>
 <summary>查看原文（33行）</summary>
@@ -235,37 +238,44 @@
 
 </details>
 
-**依据 2 · 源码核查**：[dsh-pet/src/client/pet/multi.ts:247-259](https://github.com/PC2005-cloud/dsh-pet/blob/e314a33e09d1ccab5ae9a0186c4919b5e1c686eb/dsh-pet/src/client/pet/multi.ts#L247-L259)
+**依据 2 · 源码核查**：[dsh-pet/src/client/notify.ts:123-142](https://github.com/PC2005-cloud/dsh-pet/blob/390336115622748b64d8058f1f4c6039c2f2ef44/dsh-pet/src/client/notify.ts#L123-L142)
 
-状态叶子变化触发通知。
+导航和窗口呼叫分别执行
 
 <details>
-<summary>查看原文（13行）</summary>
+<summary>查看原文（20行）</summary>
 
 ```text
-            const hit = readEnv(leaf);
-            if (hit) {
-              setEnv(hit);
-              setEnvTick((t) => t + 1);
-            }
-            return;
-          }
-          case 'notify':
-            // 系统通知：单槽，由 host 决定保留哪一条，内部有开关与权限门。
-            notifyFromFrame(leaf.data);
-            return;
-          case 'menu':
-            // 第三方菜单快照只更新 ref，不触发渲染；同一份交给页面内菜单镜像，供 petApi7340.menuEvents 读取。
+export function jumpToSession(sessionId?: string): void {
+  if (sessionId !== undefined) {
+    // 跳转失败（会话已删 / 旧版没有该服务）绝不能连累「把窗口叫回来」那条腿。
+    try {
+      sessionNavigator?.openSession(sessionId);
+    } catch {
+      /* 不跳会话而已，继续叫窗口。 */
+    }
+  }
+  window.focus();
+  if (!/electron/i.test(navigator.userAgent)) {
+    // 浏览器宿主没有激活窗口的权限（Wayland 不给跨应用激活）：交给跑在桌面会话里的宿主进程，
+    // 它走 X11 EWMH / KDE KWin 把浏览器窗口叫到前台。失败静默——会话已经切好，不连累点击本身。
+    void fetch(ROUTE_PATH + '/focus-browser', { method: 'POST' }).catch(() => {});
+    return;
+  }
+  // 叫窗口走宿主侧 `/reveal`：宿主重新拉起自己，第二实例把 second-instance 交给主实例去
+  // restore + show + focus。页内导航 `dsh://` 不再兜底——协议归属由注册表决定，内嵌 dsh 运行时的
+  // 宿主会被拉起别的应用（点了自己的通知却弹出别人的窗口）。
+  void revealHost(ROUTE_PATH);
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[dsh-pet/src/client/notify.ts:176-205](https://github.com/PC2005-cloud/dsh-pet/blob/e314a33e09d1ccab5ae9a0186c4919b5e1c686eb/dsh-pet/src/client/notify.ts#L176-L205)
+**依据 3 · 源码核查**：[dsh-pet/src/client/notify.ts:153-178](https://github.com/PC2005-cloud/dsh-pet/blob/390336115622748b64d8058f1f4c6039c2f2ef44/dsh-pet/src/client/notify.ts#L153-L178)
 
-焦点、权限和会话名决定展示。
+通知授权和活跃状态门控
 
 <details>
-<summary>查看原文（30行）</summary>
+<summary>查看原文（26行）</summary>
 
 ```text
 /** 发一条系统通知；总开关关闭、环境不支持、未授权或本页正在看时静默跳过。
@@ -294,152 +304,103 @@ function toast(title: string, body?: string, icon?: string, sessionId?: string):
  */
 function toastFrame(frame: NotifyFrame): void {
   const sessionId = typeof frame.sessionId === 'string' ? frame.sessionId : undefined;
-  const t = frameToToast(frame, sessionTitleFrom(sessionNavigator, sessionId));
-  if (!t) return;
-  toast(t.title, t.body, PIC(t.icon), sessionId);
-}
-```
-
-</details>
-
-**依据 4 · 源码核查**：[dsh-pet/src/client/app.ts:100-115](https://github.com/PC2005-cloud/dsh-pet/blob/e314a33e09d1ccab5ae9a0186c4919b5e1c686eb/dsh-pet/src/client/app.ts#L100-L115)
-
-向通知注入宿主工作区跳转。
-
-<details>
-<summary>查看原文（16行）</summary>
-
-```text
-      // 系统通知：host 把通知帧写进 /state 的 sections.notify，统一轮询发现变化后弹 toast。
-      ctx.effect(
-        () =>
-          initNotify({
-            // 惰性取服务：它可能晚于本插件注册；缺失时退化为只把窗口叫回前台。
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any -- DSH 注入服务无静态类型
-            openSession: (sessionId: string) => (ctx as any).get?.('uiWorkspace')?.openSession?.(sessionId),
-            // 通知标题用会话名：会话列表里那一行的 title；空白会话 / 未命名会话取到空串就返回 undefined。
-            sessionTitle: (sessionId: string) => {
-              // eslint-disable-next-line @typescript-eslint/no-explicit-any -- DSH 注入服务无静态类型
-              const row = (ctx as any).get?.('sessions')?.list?.getSnapshot?.()?.byId?.[sessionId];
-              const name = typeof row?.title === 'string' ? row.title.trim() : '';
-              return name || undefined;
-            },
-          }),
-        'dsh-pet: notifications',
 ```
 
 </details>
 
 #### 缺口
 
-- 并发事件下的到达与正确归属未测
-  **影响**：直接影响能否用它作为可靠的审批入口
-  **进一步探讨**：给两个已知会话分别触发审批，与原生界面对照收到和跳对的次数
+- 未见同版本对两个并行待确认会话的独立验收。
+  **影响**：不能确认事件、导航与桌面通知权限在用户环境都成功。
+  **进一步探讨**：在隔离宿主产生两条不同来源的模拟待办，用通知点击分别核对原 session。
 
 <a id="research-q02"></a>
 
 <a id="detail-section-12"></a>
 
-### Q02 · 桌面唤起的回退能覆盖哪些失败？
+### Q02 · 唤起改动能保证什么？
 
-**研究主题**：依赖、兼容与流程、缺陷与关键质疑、工程质量与复用
+**研究主题**：功能与机制、工程质量与复用、缺陷与关键质疑
 
 #### 完整回答
 
-点击先尝试会话导航，再调用窗口焦点，只有 Electron UA 走宿主唤起。宿主选择系统 opener，Windows 使用系统目录下的 explorer.exe，避免依赖 PATH；路由返回成功状态与 revealed 字段，客户端两者均通过才不回退。网络失败、无法解析的应答或 revealed=false 会触发隐藏 iframe 的协议导航。这个设计隔离了导航与唤起失败，也修复单看 HTTP 成功码漏掉回退的问题。剩余缺口在宿主只确认子进程已启动，尚未观察前台窗口或协议处理完成，因而可能把没切到前台判成已唤起。
+桌面调用在宿主读取配置协议名，按平台启动 opener。Windows 按系统目录选 shell 程序，另外规避 Electron 以纯 Node 模式运行的继承变量；macOS 与 Linux 用各自系统入口。协议归属仍由系统环境决定，客户端已移除从页面直接开固定协议的第二条路，以避免正确窗口被另一个接管相同协议的应用替代。Electron 路径从服务端拿到响应体，要求 2xx 和 revealed 才是肯定提示；宿主在子进程发出 spawn 即答成功，不能证明目标应用已前置。普通浏览器另外尝试宿主浏览器激活。相对「所有失败直接兜底」，目前优先避免叫错应用，却会在 opener 未引起真正前置时静默失败。审批入口仍要看正确会话和实际窗口。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[dsh-pet/src/client/notify.ts:122-165](https://github.com/PC2005-cloud/dsh-pet/blob/e314a33e09d1ccab5ae9a0186c4919b5e1c686eb/dsh-pet/src/client/notify.ts#L122-L165)
+**依据 1 · 源码核查**：[dsh-pet/src/host/routes/reveal.ts:23-40](https://github.com/PC2005-cloud/dsh-pet/blob/390336115622748b64d8058f1f4c6039c2f2ef44/dsh-pet/src/host/routes/reveal.ts#L23-L40)
 
-先导航再唤起，显式失败走协议回退。
+从实际配置读协议与请求动作限制
 
 <details>
-<summary>查看原文（44行）</summary>
+<summary>查看原文（18行）</summary>
 
 ```text
-export function jumpToSession(sessionId?: string): void {
-  if (sessionId !== undefined) {
-    // 跳转失败（会话已删 / 旧版没有该服务）绝不能连累「把窗口叫回来」那条腿。
-    try {
-      sessionNavigator?.openSession(sessionId);
-    } catch {
-      /* 不跳会话而已，继续叫窗口。 */
-    }
+function revealSchemeOf(deps: PetRouteDeps): string | undefined {
+  try {
+    const scheme = readAllConfig(deps.configPaths).main?.revealScheme;
+    return typeof scheme === 'string' ? scheme : undefined;
+  } catch {
+    // 配置读取失败＝安装损坏；唤起仍按缺省协议走，不把一次读盘故障变成 POST 失败。
+    return undefined;
   }
-  window.focus();
-  if (!/electron/i.test(navigator.userAgent)) return;
-  // 叫窗口走宿主侧 `/reveal`：宿主用 explorer 转发 dsh://open，前台权限由系统 shell 转交，
-  // 被别的窗口盖住时也带得起来（页内直连 `dsh://` 只有最小化场景有效）。
-  void fetch(ROUTE_PATH + '/reveal', { method: 'POST' })
-    .then(async (response) => {
-      const body: unknown = await response.json().catch(() => undefined);
-      if (!revealSucceeded(response.status, body)) openProtocolFrame();
-    })
-    // 网络层失败或旧版宿主没有这个路由：一样退回页内深链，至少把最小化的窗口叫回来。
-    .catch(() => openProtocolFrame());
 }
 
-/**
- * `/reveal` 的应答是否算「窗口已（被）唤起」。
- *
- * 宿主把「本该做但没做成」也回 200（`revealed:false`，例如 spawn 失败），所以不能只看 `ok`：
- * 只看状态码会把失败当成成功，连页内深链兜底都不走。
- *
- * @param status - HTTP 状态码。
- * @param body - 已解析的 JSON；解析失败时传 `undefined`。
- * @returns 仅当 2xx 且 `revealed === true` 时为 true。
- */
-export function revealSucceeded(status: number, body: unknown): boolean {
-  if (status < 200 || status >= 300) return false;
-  return typeof body === 'object' && body !== null && (body as { revealed?: unknown }).revealed === true;
-}
-
-/** 页内深链兜底：隐藏 iframe 导航 `dsh://open`，由协议拉起宿主第二实例（只对最小化有效）。 */
-function openProtocolFrame(): void {
-  const frame = document.createElement('iframe');
-  frame.style.display = 'none';
-  frame.src = 'dsh://open';
-  document.body.append(frame);
-  setTimeout(() => frame.remove(), 1000);
-```
-
-</details>
-
-**依据 2 · 源码核查**：[dsh-pet/src/host/routes/reveal.ts:18-24](https://github.com/PC2005-cloud/dsh-pet/blob/e314a33e09d1ccab5ae9a0186c4919b5e1c686eb/dsh-pet/src/host/routes/reveal.ts#L18-L24)
-
-方法限制与应用层结果。
-
-```text
+/** 桌面窗口唤起领域：未命中返回 undefined，命中返回应答。 */
 export async function handleRevealRoutes(deps: PetRouteDeps, input: RouteInput): Promise<RouteResult | undefined> {
   if (input.rest === 'reveal') {
     // 只有 POST：GET 会被浏览器预取/缓存，唤起窗口有副作用，必须是显式动作。
     if (input.method !== 'POST') return methodNotAllowed();
-    const outcome = await revealDesktopWindow(deps.log);
+    const outcome = await revealDesktopWindow(revealSchemeOf(deps), deps.log);
     if (outcome.revealed) return okResult({ revealed: true });
     return okResult({ revealed: false, reason: outcome.reason });
 ```
 
-**依据 3 · 源码核查**：[dsh-pet/src/host/reveal.ts:35-41](https://github.com/PC2005-cloud/dsh-pet/blob/e314a33e09d1ccab5ae9a0186c4919b5e1c686eb/dsh-pet/src/host/reveal.ts#L35-L41)
+</details>
 
-按平台选择命令并固定 Windows 路径。
+**依据 2 · 源码核查**：[dsh-pet/src/host/reveal.ts:46-70](https://github.com/PC2005-cloud/dsh-pet/blob/390336115622748b64d8058f1f4c6039c2f2ef44/dsh-pet/src/host/reveal.ts#L46-L70)
+
+按平台构造系统入口并限制继承环境
+
+<details>
+<summary>查看原文（25行）</summary>
 
 ```text
 export function revealCommand(
   platform: NodeJS.Platform,
+  scheme: string,
   systemRoot = process.env.SystemRoot || process.env.WINDIR || 'C:\\Windows',
 ): { command: string; args: string[] } {
-  if (platform === 'win32') return { command: join(systemRoot, 'explorer.exe'), args: [REVEAL_URL] };
-  if (platform === 'darwin') return { command: 'open', args: [REVEAL_URL] };
-  return { command: 'xdg-open', args: [REVEAL_URL] };
+  // win32 分支必须用 win32.join：语义上是 Windows 路径，拼在别的平台上跑测试也不能出现混合分隔符。
+  const url = revealUrl(scheme);
+  if (platform === 'win32') return { command: win32.join(systemRoot, 'explorer.exe'), args: [url] };
+  if (platform === 'darwin') return { command: 'open', args: [url] };
+  return { command: 'xdg-open', args: [url] };
+}
+
+/**
+ * 组装给子进程用的环境：去掉 `ELECTRON_RUN_AS_NODE`。
+ *
+ * 宿主自己就是被这个变量以纯 Node 模式拉起来的；透传下去，协议处理器（DSH 的 exe）会以 node 模式
+ * 跑、开不了窗口，然后立刻退出——协议空转，连日志都没有（与 issue #63 同一个坑）。
+ *
+ * @param base - 起始环境（通常是 `process.env`）。
+ * @returns 副本；`base` 本身不被修改。
+ */
+export function openerEnv(base: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
+  const env: NodeJS.ProcessEnv = { ...base };
+  delete env.ELECTRON_RUN_AS_NODE;
+  return env;
 ```
 
-**依据 4 · 源码核查**：[dsh-pet/src/host/reveal.ts:91-109](https://github.com/PC2005-cloud/dsh-pet/blob/e314a33e09d1ccab5ae9a0186c4919b5e1c686eb/dsh-pet/src/host/reveal.ts#L91-L109)
+</details>
 
-spawn 事件即成功，没有拿到窗口焦点反馈。
+**依据 3 · 源码核查**：[dsh-pet/src/host/reveal.ts:101-118](https://github.com/PC2005-cloud/dsh-pet/blob/390336115622748b64d8058f1f4c6039c2f2ef44/dsh-pet/src/host/reveal.ts#L101-L118)
+
+收到 spawn 即答复，非实际前台回执
 
 <details>
-<summary>查看原文（19行）</summary>
+<summary>查看原文（18行）</summary>
 
 ```text
 export function spawnOpener(spec: { command: string; args: string[] }, logger?: RevealLogger): Promise<RevealOutcome> {
@@ -451,98 +412,181 @@ export function spawnOpener(spec: { command: string; args: string[] }, logger?: 
       resolve({ revealed: false, reason: 'spawn-failed', message: e instanceof Error ? e.message : String(e) });
       return;
     }
-    child.once('error', (e) => {
-      logger?.warn?.(`[dsh-pet] 唤起桌面窗口失败（${spec.command}）：${e.message}`);
-      resolve({ revealed: false, reason: 'spawn-failed', message: e.message });
+    child.once('error', (err) => {
+      logger?.warn?.(`[dsh-pet] 唤起桌面窗口失败（${spec.command}）：${err.message}`);
+      resolve({ revealed: false, reason: 'spawn-failed', message: err.message });
     });
     child.once('spawn', () => {
       // unref 之后父进程不再等它：explorer 会把请求转给 shell 再自己退出，与我们无关。
       child.unref();
       resolve({ revealed: true, command: spec.command });
     });
-  });
 ```
 
 </details>
 
-**依据 5 · 源码核查**：[dsh-pet/src/host/reveal.test.ts:102-112](https://github.com/PC2005-cloud/dsh-pet/blob/e314a33e09d1ccab5ae9a0186c4919b5e1c686eb/dsh-pet/src/host/reveal.test.ts#L102-L112)
+**依据 4 · 源码核查**：[dsh-pet/src/shared/focus.ts:17-46](https://github.com/PC2005-cloud/dsh-pet/blob/390336115622748b64d8058f1f4c6039c2f2ef44/dsh-pet/src/shared/focus.ts#L17-L46)
 
-源码测试将进程启动定义为成功，未执行此测试。
+按 HTTP 与 revealed 双条件解释结果
+
+<details>
+<summary>查看原文（30行）</summary>
+
+```text
+/**
+ * `/reveal` 的应答是否算「窗口已（被）唤起」。
+ *
+ * 宿主把「本该做但没做成」也回 200（`revealed:false`，例如 spawn 失败）：只看状态码会把失败当成功。
+ *
+ * @param status - HTTP 状态码。
+ * @param body - 已解析的 JSON；解析失败时传 `undefined`。
+ * @returns 仅当 2xx 且 `revealed === true` 时为 true。
+ */
+export function revealSucceeded(status: number, body: unknown): boolean {
+  if (status < 200 || status >= 300) return false;
+  return typeof body === 'object' && body !== null && (body as { revealed?: unknown }).revealed === true;
+}
+
+/**
+ * 请宿主把窗口叫回前台。
+ *
+ * 失败不抛：窗口没被点亮不该连累刚刚切好的会话，调用方也不需要为它分支。
+ *
+ * @param routePath - 宿主路由前缀（浏览器侧 `ROUTE_PATH`，桌面 helper 侧为 `BASE`）。
+ * @returns 宿主是否确认已经唤起。
+ */
+export async function revealHost(routePath: string): Promise<boolean> {
+  try {
+    const response = await fetch(routePath + '/reveal', { method: 'POST' });
+    const body: unknown = await response.json().catch(() => undefined);
+    return revealSucceeded(response.status, body);
+  } catch {
+    // 网络层失败（旧版宿主没有该路由）与「没做成」同一处理：调用方不需要区分。
+    return false;
+```
+
+</details>
+
+**依据 5 · 源码核查**：[dsh-pet/src/client/notify.ts:132-142](https://github.com/PC2005-cloud/dsh-pet/blob/390336115622748b64d8058f1f4c6039c2f2ef44/dsh-pet/src/client/notify.ts#L132-L142)
+
+浏览器分流及不再直接使用页内协议兜底
 
 <details>
 <summary>查看原文（11行）</summary>
 
 ```text
-  test('进程起得来就算成功', async () => {
-    const outcome = await spawnOpener({ command: process.execPath, args: ['-e', '0'] });
-    assert.equal(outcome.revealed, true);
-    if (outcome.revealed) assert.equal(outcome.command, process.execPath);
-  });
-
-  test('命令不存在时给出 spawn-failed 而不是抛异常', async () => {
-    const rec = recordingLogger();
-    const outcome = await spawnOpener({ command: 'dsh-pet-no-such-command-xyz', args: [] }, rec.logger);
-    assert.equal(outcome.revealed, false);
-    if (!outcome.revealed) assert.equal(outcome.reason, 'spawn-failed');
+  window.focus();
+  if (!/electron/i.test(navigator.userAgent)) {
+    // 浏览器宿主没有激活窗口的权限（Wayland 不给跨应用激活）：交给跑在桌面会话里的宿主进程，
+    // 它走 X11 EWMH / KDE KWin 把浏览器窗口叫到前台。失败静默——会话已经切好，不连累点击本身。
+    void fetch(ROUTE_PATH + '/focus-browser', { method: 'POST' }).catch(() => {});
+    return;
+  }
+  // 叫窗口走宿主侧 `/reveal`：宿主重新拉起自己，第二实例把 second-instance 交给主实例去
+  // restore + show + focus。页内导航 `dsh://` 不再兜底——协议归属由注册表决定，内嵌 dsh 运行时的
+  // 宿主会被拉起别的应用（点了自己的通知却弹出别人的窗口）。
+  void revealHost(ROUTE_PATH);
 ```
 
 </details>
 
 #### 缺口
 
-- 缺少三平台窗口前台结果
-  **影响**：无法判定新版点击后实际接回成功率
-  **进一步探讨**：按窗口被遮挡、最小化和协议失效三类分别观察实际前台及会话
+- 未执行跨宿主协议绑定和失焦的现场回归。
+  **影响**：客户端仍无法从成功回执判断任务窗口真的在前台。
+  **进一步探讨**：分别记录点击、导航实际会话、opener 回执及窗口前台归属。
 
 <a id="research-q03"></a>
 
 <a id="detail-section-13"></a>
 
-### Q03 · 聊天记忆与主工作流有什么资源和数据边界？
+### Q03 · 聊天与记忆的读写边界如何？
 
-**研究主题**：功能与机制、依赖、兼容与流程、效果与总成本
+**研究主题**：依赖、兼容与流程、效果与总成本
 
 #### 完整回答
 
-可选记忆通过 provider 接口参与对话。召回带等待上限，遇到失败可用原请求继续；生成后先尝试保存本地历史，只有本地保存成功才异步发送用户与回复文本等给 provider。若生成中清空历史，当前轮不保存也不发送，但回复仍返回。日志与本地清除分支能解释本地边界，已经发送的回合没有在这条流程里被撤回。审批提醒试用无须把记忆作为成功条件。启用外部记忆前须查传输、服务端保留和计费；源码无法提供单位任务成本。
+面向宠物的聊天是额外工作流，依赖宿主模型和凭据。聊天记录按条目与宠物身份保存到本地 memory.json，并在有界的最近轮次中组织模型上下文。生成开始记录删除代数，持锁写回时若期间清除了该宠物记录就跳过；这是阻止迟到生成恢复旧本地状态的设计。可配置 provider 的异步捕获另有生命周期；PowerContext 实现有独立配置的远程调用，选择它时应单独验证存储与清理。任务通知验证可以只用宿主事件，聊天成功、是否消耗模型费用以及远端记忆服务是否可用均不应替代待办回跳验收。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[dsh-pet/src/host/plugin/chat-memory.ts:196-232](https://github.com/PC2005-cloud/dsh-pet/blob/e314a33e09d1ccab5ae9a0186c4919b5e1c686eb/dsh-pet/src/host/plugin/chat-memory.ts#L196-L232)
+**依据 1 · 源码核查**：[dsh-pet/src/host/index.ts:47-57](https://github.com/PC2005-cloud/dsh-pet/blob/390336115622748b64d8058f1f4c6039c2f2ef44/dsh-pet/src/host/index.ts#L47-L57)
 
-召回时限与异步捕获封装。
+宿主模型、凭据和命令注入
 
 <details>
-<summary>查看原文（37行）</summary>
+<summary>查看原文（11行）</summary>
 
 ```text
-  const recallChat = async (provider: ChatMemoryProvider, req: RecallRequest): Promise<ChatRequest | undefined> => {
-    const recall = provider.recall;
-    if (!recall) return undefined;
-    // 竞速而不是只传 signal：provider 可以忽略 signal，核心不能因此挂住。
-    const signal = AbortSignal.timeout(provider.timeoutMs ?? DEFAULT_MEMORY_TIMEOUT_MS);
-    const deadline = new Promise<undefined>((resolve) => {
-      signal.addEventListener('abort', () => resolve(undefined), { once: true });
-    });
+export const name = 'pet';
+/** 需要注入的服务：webServer（路由）+ agentDefaultModel（当前服务商）+ credentials（凭证）+ llm（对话模型调用）+ commands（/balance 斜杠命令）+ connection（桌面 Helper「打开 AI 设置」用的已鉴权站点 URL） */
+export const inject = ['webServer', 'agentDefaultModel', 'credentials', 'llm', 'commands', 'connection'];
+
+/** 检索查询的改写提示词：结合最近几轮还原指代，只要一条能拿去检索的查询，不要解释、不要多行。 */
+const REWRITE_QUERY_SYSTEM =
+  '把用户这句话改写成一条用于检索长期记忆的查询：结合最近几轮对话还原「它」「那个」「继续」这类指代，保留检索需要的名词与限定词，去掉寒暄、语气词与称呼，不要解释、不要引号、不要换行。只输出这条查询本身。';
+
+/** 宿主插件主体：注册 `/dsh-pet-7340` 前缀路由与斜杠命令（/balance /pet /chat）；ctx 暂用 any（peer 类型包本地不可解析）。 */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- DSH 注入的 ctx（webServer/locale 等 service 无静态类型）
+export function apply(ctx: any): void {
+```
+
+</details>
+
+**依据 2 · 源码核查**：[dsh-pet/src/host/plugin/chat-memory.ts:118-151](https://github.com/PC2005-cloud/dsh-pet/blob/390336115622748b64d8058f1f4c6039c2f2ef44/dsh-pet/src/host/plugin/chat-memory.ts#L118-L151)
+
+本地记录位置和坏文件处理
+
+<details>
+<summary>查看原文（34行）</summary>
+
+```text
+  const memoryPath = join(userRoot, 'memory.json');
+
+  // 对话写操作串行队列：read-modify-write 排队执行，防两端同时对话时交错写盘
+  let chatQueue: Promise<void> = Promise.resolve();
+
+  /** 每只宠物的删除代数：对话开始时记下，写回前比对，变了说明生成期间历史被删过。 */
+  const deletedEpoch = new Map<string, number>();
+
+  /** 读记忆文件：不存在 → 空；解析失败/根不是对象 → 记日志 + 空记忆（不备份、不改写源文件） */
+  const readMemory = async (): Promise<Record<string, Record<string, { messages: ChatMemoryMessage[] }>>> => {
+    let raw: string;
     try {
-      const result = await Promise.race([Promise.resolve(recall.call(provider, req, signal)), deadline]);
-      if (result === undefined) return undefined;
-      if (!isChatRequest(result)) {
-        log.warn('[dsh-pet] 记忆召回返回非法请求体 id=' + provider.id);
-        return undefined;
-      }
-      return result;
-    } catch (error) {
-      log.warn(
-        '[dsh-pet] 记忆召回失败 id=' + provider.id + '：' + (error instanceof Error ? error.message : String(error)),
+      raw = await readFile(memoryPath, 'utf8');
+    } catch {
+      return {}; // 文件不存在 = 尚无记忆
+    }
+    try {
+      const parsed = JSON.parse(raw) as Record<string, unknown>;
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('not an object');
+      return parsed as Record<string, Record<string, { messages: ChatMemoryMessage[] }>>;
+    } catch (e) {
+      log.error(
+        `dsh-pet: 记忆文件无法解析（对话将从头开始）：${memoryPath}（${e instanceof Error ? e.message : String(e)}）`,
       );
-      return undefined;
+      return {};
     }
   };
 
-  /**
-   * 落盘后接收这一轮问答：核心不等待，失败只记实现 id 与原因。
-   *
+  const writeMemory = async (mem: Record<string, Record<string, { messages: ChatMemoryMessage[] }>>): Promise<void> => {
+    await mkdir(userRoot, { recursive: true });
+    await writeFile(memoryPath, JSON.stringify(mem, null, 2), 'utf8');
+  };
+
+  /** 把一次读写封进串行队列（同进程内防交错），返回 fn 的结果 */
+```
+
+</details>
+
+**依据 3 · 源码核查**：[dsh-pet/src/host/plugin/chat-memory.ts:223-237](https://github.com/PC2005-cloud/dsh-pet/blob/390336115622748b64d8058f1f4c6039c2f2ef44/dsh-pet/src/host/plugin/chat-memory.ts#L223-L237)
+
+提供器捕获走独立异步分支
+
+<details>
+<summary>查看原文（15行）</summary>
+
+```text
    * @param provider - 本轮生效的实现；与召回同一个，避免写到别处。
    * @param turn - 本轮问答与元信息；action/image 只是名字，不含素材本体。
    */
@@ -553,134 +597,175 @@ export function spawnOpener(spec: { command: string; args: string[] }, logger?: 
       .then(() => capture.call(provider, turn))
       .catch((error) => {
         log.warn(
-```
-
-</details>
-
-**依据 2 · 源码核查**：[dsh-pet/src/host/plugin/chat-memory.ts:528-553](https://github.com/PC2005-cloud/dsh-pet/blob/e314a33e09d1ccab5ae9a0186c4919b5e1c686eb/dsh-pet/src/host/plugin/chat-memory.ts#L528-L553)
-
-本地写入作为新捕获门槛，保存失败仍返回回复。
-
-<details>
-<summary>查看原文（26行）</summary>
-
-```text
-    const persisted = await writeTurn({
-      petId,
-      entryKey: found.entry,
-      text,
-      reply: {
-        text: generated.text,
-        ...(generated.image !== undefined ? { image: generated.image } : {}),
-        ...(generated.action !== undefined ? { action: generated.action } : {}),
-      },
-      ...(image === undefined ? {} : { image }),
-      ts: now,
-      epochAtStart,
-    });
-    if (persisted) {
-      // 第三方记忆：落盘后异步接收；不等待、失败只记日志，不能影响这一轮回复。
-      captureTurn(provider, {
-        petId,
-        userText: text,
-        replyText: generated.text,
-        ts: now,
-        ...(generated.action !== undefined ? { action: generated.action } : {}),
-        ...(generated.image !== undefined ? { image: generated.image } : {}),
+          '[dsh-pet] 记忆接收失败 id=' + provider.id + '：' + (error instanceof Error ? error.message : String(error)),
+        );
       });
-    } else {
-      // 用户在生成期间删了历史：本轮不落盘、不通知第三方，回复照常返回。
-      log.info('[dsh-pet] 生成期间历史被删除，跳过写回与接收 pet=' + petId);
+  };
+
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[dsh-pet/src/host/memory/powercontext.ts:152-186](https://github.com/PC2005-cloud/dsh-pet/blob/e314a33e09d1ccab5ae9a0186c4919b5e1c686eb/dsh-pet/src/host/memory/powercontext.ts#L152-L186)
+**依据 4 · 源码核查**：[dsh-pet/src/host/plugin/chat-memory.ts:378-407](https://github.com/PC2005-cloud/dsh-pet/blob/390336115622748b64d8058f1f4c6039c2f2ef44/dsh-pet/src/host/plugin/chat-memory.ts#L378-L407)
 
-PowerContext 将召回与捕获交给外部接口。
+分桶、持锁和删除代数
 
 <details>
-<summary>查看原文（35行）</summary>
+<summary>查看原文（30行）</summary>
 
 ```text
-  const recall = async (req: RecallRequest): Promise<ChatRequest | undefined> => {
-    const scopeId = await ensureScope(req.petId);
-    if (scopeId === undefined) return undefined;
-    const query = await buildQuery(req);
-    if (query === '') return undefined;
-    // 两层并行：总耗时取较慢的那一路，不让一层慢拖成两层的和。
-    const [topics, atoms] = await Promise.all([searchTopics(deps, scopeId, query), search(deps, scopeId, query)]);
-    const evidence = formatEvidence({ topics, atoms });
-    if (evidence === '') {
-      logEmptyRecall(req.petId, topics, atoms);
-      return undefined;
-    }
-    return { ...req.prepared, userText: evidence + '\n\n' + req.prepared.userText };
-  };
+  const writeTurn = (args: {
+    petId: string;
+    entryKey: string;
+    text: string;
+    reply: GeneratedTurn;
+    image?: PetImageRef;
+    ts: number;
+    epochAtStart: number;
+  }): Promise<boolean> =>
+    withMemoryLock(async () => {
+      if ((deletedEpoch.get(args.petId) ?? 0) !== args.epochAtStart) return false;
+      const mem = await readMemory();
+      // 坏结构（数组/标量）按空桶重建；messages 不是数组的条目按新会话处理，避免 push 到坏对象上崩溃
+      const bucket =
+        mem[args.entryKey] && typeof mem[args.entryKey] === 'object' && !Array.isArray(mem[args.entryKey])
+          ? mem[args.entryKey]
+          : (mem[args.entryKey] = {});
+      const existing = bucket[args.petId];
+      if (existing !== undefined && (!existing || !Array.isArray(existing.messages))) {
+        log.error(`[dsh-pet] 记忆结构异常（messages 不是数组）pet=${args.petId}，按新会话处理：${memoryPath}`);
+      }
+      const entry = existing && Array.isArray(existing.messages) ? existing : (bucket[args.petId] = { messages: [] });
+      // 用户上传的图只存不送：记忆要能还原「这一轮带过图」（聊天记录存档），但不把图本体重发给模型；
+      // AI 配的图只回填名称标记（见 chat.ts 的 historyMarkersOf），同样不带图本体。
+      entry.messages.push({
+        role: 'user',
+        content: args.text,
+        ts: args.ts,
+        ...(args.image ? { image: args.image } : {}),
+      });
+```
 
-  const capture = async (turn: CaptureTurn): Promise<void> => {
-    const scopeId = await ensureScope(turn.petId);
-    if (scopeId === undefined) return;
-    // 写的是 CaptureContentSourceRequest（202 受理，抽取在服务端后台跑）。
-    // source_id 只带轮次时间戳：唯一性按 (scope, source_id) 算，而 scope 已是「一只宠物一个」，重试仍得同一个 id。
-    // 注意不能走 /v1/scopes/{id}/sources——那条路收的是 CreateSourceRequest，不认 scope_id 与 source_id。
-    await callApi(deps, {
-      method: 'POST',
-      path: '/v1/sources/content',
-      body: {
-        scope_id: scopeId,
-        source_id: 'dsh-pet:' + turn.ts,
-        content: '用户：' + turn.userText + '\n宠物：' + turn.replyText,
+</details>
+
+**依据 5 · 源码核查**：[dsh-pet/src/host/memory/powercontext.ts:214-246](https://github.com/PC2005-cloud/dsh-pet/blob/390336115622748b64d8058f1f4c6039c2f2ef44/dsh-pet/src/host/memory/powercontext.ts#L214-L246)
+
+可选提供器走额外网络服务
+
+<details>
+<summary>查看原文（33行）</summary>
+
+```text
+  readonly timeoutMs: number;
+}
+
+/**
+ * 发一次 JSON 请求。
+ *
+ * 超时、断网、非 2xx、响应不是 JSON 一律回 `undefined`——调用方只按「这步没成」处理。
+ * 错误只记端点与状态码：地址里可能带内网主机名，令牌更是不该出现在日志里。
+ *
+ * @param deps - 取地址与令牌。
+ * @param call - 方法、路径、请求体与本次超时。
+ * @returns 解析后的 JSON 值，未校验形状（调用方逐字段判）。
+ */
+async function callApi(deps: PowerContextDeps, call: ApiCall): Promise<unknown> {
+  const base = deps.endpoint().trim().replace(/\/+$/, '');
+  if (base === '') return undefined;
+  const token = deps.token().trim();
+  try {
+    const response = await fetch(base + call.path, {
+      method: call.method,
+      headers: {
+        'content-type': 'application/json',
+        ...(token === '' ? {} : { authorization: 'Bearer ' + token }),
       },
-      timeoutMs: CRUD_TIMEOUT_MS,
+      ...(call.body === undefined ? {} : { body: JSON.stringify(call.body) }),
+      signal: AbortSignal.timeout(call.timeoutMs),
     });
-  };
-
-  return {
-    id: POWERCONTEXT_MEMORY_ID,
+    if (!response.ok) {
+      defaultLog(
+        'warn',
+        'dsh-pet: PowerContext ' + call.method + ' ' + call.path.split('?')[0] + ' 返回 HTTP ' + response.status,
+      );
+      return undefined;
 ```
 
 </details>
 
 #### 缺口
 
-- provider 实际留存与计费未知
-  **影响**：无法判断敏感对话能否采用该插件的可选记忆
-  **进一步探讨**：核对供应方保留协议与已发送历史的删除接口，再用非敏感对话观察
+- 没有同一次生成跨本地清除与外部服务清除的实测。
+  **影响**：不能用本地记录消失推断远端同时清理。
+  **进一步探讨**：只用合成消息分别核对本地、模型请求和配置中的远端数据范围。
 
 <a id="research-q04"></a>
 
 <a id="detail-section-14"></a>
 
-### Q04 · 如何安装到正确的宿主与浏览器入口，试用何时退出？
+### Q04 · 如何确定哪种发行入口适用？
 
-**研究主题**：场景与需求、依赖、兼容与流程、采用判断
+**研究主题**：依赖、兼容与流程、工程质量与复用
 
 #### 完整回答
 
-包声明 bundle patch，补丁插入宿主模块，构建配置分别接宿主和客户端源码。宿主注入 Web 服务、会话连接、默认模型、凭据、命令及 LLM。浏览器独立入口注册模块，再从工作区服务取会话导航。包清单的 Node 下限是 22.12.0，多项 DSH peer 固定在 0.2.2-rc.5；其他兼容版本来自声明。读者宜先用相符的临时配置与非敏感会话，只验证通知和回跳。若误归属、常漏提醒或唤不起，被测任务应退回会话列表，卸载前另外核对可选聊天数据留存。
+真正的插件是 dsh-pet 子目录。包提供宿主 lib/index.js、浏览器 lib/client.js 和单独的桌宠命令，补丁插入实际宿主模块。宿主从声明的服务注入并登记会话监听和 HTTP；浏览器入口由宿主模块系统加载。清单列示三种 DSH 版本的作者兼容声明，并另含实际依赖范围，未实测 Desktop、Web 或独立模式的等价能力。应用素材和 Electron helper 也在不同构建路径；本轮能定位可发布范围而未拆实际制品。部署排查先确认究竟运行哪种入口和宿主版本，退出也要分别确认 Web 客户端、辅助窗口与宿主注册是否停止。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[dsh-pet/package.json:103-143](https://github.com/PC2005-cloud/dsh-pet/blob/e314a33e09d1ccab5ae9a0186c4919b5e1c686eb/dsh-pet/package.json#L103-L143)
+**依据 1 · 源码核查**：[dsh-pet/package.json:43-75](https://github.com/PC2005-cloud/dsh-pet/blob/390336115622748b64d8058f1f4c6039c2f2ef44/dsh-pet/package.json#L43-L75)
 
-Node、声明兼容版本、客户端和 peer 约束。
+双端入口、独立命令和制品范围
 
 <details>
-<summary>查看原文（41行）</summary>
+<summary>查看原文（33行）</summary>
 
 ```text
-  "engines": {
-    "node": ">=22.12.0"
+  "type": "module",
+  "main": "lib/index.js",
+  "bin": {
+    "dsh-pet-standalone": "lib/standalone.js"
   },
-  "dependencies": {
-    "@andresaya/edge-tts": "^1.9.1",
-    "@anthropic-ai/sdk": "0.135.0",
-    "@electron-internal/extract-zip": "^1.0.5",
-    "@electron/get": "^5.1.0",
-    "openai": "7.39.0",
-    "zod": "4.6.7"
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./src/*": "./src/*",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
   },
+  "files": [
+    "lib",
+    "src",
+    "assets/webm",
+    "runtime/electron-helper",
+    "assets/fonts",
+    "assets/pic",
+    "assets/memes",
+    "assets/sound",
+    "assets/config.jsonc",
+    "assets/logo.png",
+    "assets/main-character.png",
+    "scripts/ensure-electron.mjs",
+    "cordis.patch.yml"
+  ],
+```
+
+</details>
+
+**依据 2 · 源码核查**：[dsh-pet/package.json:114-138](https://github.com/PC2005-cloud/dsh-pet/blob/390336115622748b64d8058f1f4c6039c2f2ef44/dsh-pet/package.json#L114-L138)
+
+版本声明和客户端宿主依赖
+
+<details>
+<summary>查看原文（25行）</summary>
+
+```text
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
@@ -701,23 +786,18 @@ Node、声明兼容版本、客户端和 peer 约束。
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "~4.1.0",
-    "@deepseek-ai/dsh-agent-default-model": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-client-connection": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-client-ui-primitives": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-commands": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-credentials": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-home-paths": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-host-webserver": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-llm": "0.2.2-rc.5",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0"
+    "@deepseek-ai/dsh-agent-default-model": "^0.2.0-rc.1",
+    "@deepseek-ai/dsh-client-connection": "^0.2.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-primitives": "^0.2.0-rc.1",
+    "@deepseek-ai/dsh-commands": "^0.2.0-rc.1",
+    "@deepseek-ai/dsh-credentials": "^0.2.0-rc.1",
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[dsh-pet/cordis.patch.yml:23-25](https://github.com/PC2005-cloud/dsh-pet/blob/e314a33e09d1ccab5ae9a0186c4919b5e1c686eb/dsh-pet/cordis.patch.yml#L23-L25)
+**依据 3 · 源码核查**：[dsh-pet/cordis.patch.yml:23-25](https://github.com/PC2005-cloud/dsh-pet/blob/390336115622748b64d8058f1f4c6039c2f2ef44/dsh-pet/cordis.patch.yml#L23-L25)
 
-插件模块挂载声明。
+DSH 宿主装配位置
 
 ```text
 - insert:
@@ -725,12 +805,12 @@ Node、声明兼容版本、客户端和 peer 约束。
       name: 'dsh-pet'             # 模块名：解析到 lib/index.js
 ```
 
-**依据 3 · 源码核查**：[dsh-pet/tsdown.config.mjs:39-59](https://github.com/PC2005-cloud/dsh-pet/blob/e314a33e09d1ccab5ae9a0186c4919b5e1c686eb/dsh-pet/tsdown.config.mjs#L39-L59)
+**依据 4 · 源码核查**：[dsh-pet/tsdown.config.mjs:39-62](https://github.com/PC2005-cloud/dsh-pet/blob/390336115622748b64d8058f1f4c6039c2f2ef44/dsh-pet/tsdown.config.mjs#L39-L62)
 
-构建两个入口。
+双端入口的源文件与构建目标
 
 <details>
-<summary>查看原文（21行）</summary>
+<summary>查看原文（24行）</summary>
 
 ```text
     entry: {
@@ -754,87 +834,224 @@ Node、声明兼容版本、客户端和 peer 约束。
     },
     external: [/^@deepseek-ai\//, /^@electron\//, /^node:/],
   },
+  {
+    ...shared,
+    // 独立模式只在 Node ≥ 22.12 上运行（package.json 的 engines 已声明），因此目标可以是 es2022：
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[dsh-pet/src/host/index.ts:40-55](https://github.com/PC2005-cloud/dsh-pet/blob/e314a33e09d1ccab5ae9a0186c4919b5e1c686eb/dsh-pet/src/host/index.ts#L40-L55)
+**依据 5 · 源码核查**：[dsh-pet/src/host/index.ts:225-245](https://github.com/PC2005-cloud/dsh-pet/blob/390336115622748b64d8058f1f4c6039c2f2ef44/dsh-pet/src/host/index.ts#L225-L245)
 
-宿主入口与注入条件。
+宿主实际接线
 
 <details>
-<summary>查看原文（16行）</summary>
+<summary>查看原文（21行）</summary>
 
 ```text
-export const name = 'pet';
-/** 需要注入的服务：webServer（路由）+ agentDefaultModel（当前服务商）+ credentials（凭证）+ llm（对话模型调用）+ commands（/balance 斜杠命令）+ connection（桌面 Helper「打开 AI 设置」用的已鉴权站点 URL） */
-export const inject = ['webServer', 'agentDefaultModel', 'credentials', 'llm', 'commands', 'connection'];
+  registerHttpRoute(ctx, httpRoute.handlePetRoute);
 
-/** 检索查询的改写提示词：结合最近几轮还原指代，只要一条能拿去检索的查询，不要解释、不要多行。 */
-const REWRITE_QUERY_SYSTEM =
-  '把用户这句话改写成一条用于检索长期记忆的查询：结合最近几轮对话还原「它」「那个」「继续」这类指代，保留检索需要的名词与限定词，去掉寒暄、语气词与称呼，不要解释、不要引号、不要换行。只输出这条查询本身。';
+  registerSessionWatch({
+    ctx,
+    isAutomationSilent: () => readAllConfig(configPaths).main?.automationSilent === true,
+    cancelTerminalCleanup,
+    lastTodoText,
+    lastReplyText,
+    notifyActivityTimers,
+    publishWorkStatus,
+    pushNotifyFrame,
+    scheduleCompletionNotify,
+    scheduleTerminalCleanup,
+    terminalTimers,
+    toolsInFlight,
+    turnFlags,
+    workStatus,
+  });
 
-/** 宿主插件主体：注册 `/dsh-pet-7340` 前缀路由与斜杠命令（/balance /pet /chat）；ctx 暂用 any（peer 类型包本地不可解析）。 */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any -- DSH 注入的 ctx（webServer/locale 等 service 无静态类型）
-export function apply(ctx: any): void {
-  const setup = createHostSetup(ctx);
-  const {
-    userRoot,
-    log,
-    configPaths,
+  registerBalanceCommand({ ctx, effectivePetList, refreshBalance, sleep, sleepRefusalText });
+
 ```
 
 </details>
-
-**依据 5 · 源码核查**：[dsh-pet/src/client/index.ts:17-20](https://github.com/PC2005-cloud/dsh-pet/blob/e314a33e09d1ccab5ae9a0186c4919b5e1c686eb/dsh-pet/src/client/index.ts#L17-L20)
-
-浏览器工厂在宿主注册。
-
-```text
-window.__ModuleLoader__.load({
-  id: 'dsh-pet',
-  factory: makeFactory(),
-});
-```
 
 #### 缺口
 
-- 未确认发布包与固定源码同构
-  **影响**：声明适配与实际装载仍不可互换
-  **进一步探讨**：将发布包产物与入口映射独立比对，再由获授权的宿主试用者验证
+- 未核验已发布制品与各运行模式的功能交集。
+  **影响**：不能把 Web 的行为归于所有桌面或独立版本。
+  **进一步探讨**：对具体制品读取包入口，并在目标载体核对通知和窗口实例。
 
 <a id="research-q05"></a>
 
 <a id="detail-section-15"></a>
 
-### Q05 · 怎样验证窗口唤起设计能减少漏回审批？
+### Q05 · 风级兼容实际影响哪一条链路？
 
-**研究主题**：新假设与验证、效果与总成本、采用判断
+**研究主题**：功能与机制、缺陷与关键质疑
 
 #### 完整回答
 
-可探索让目标宿主窗口在接到固定会话导航请求且真实换到前台后回报状态，并向用户显示「会话已切换、仍须手动打开窗口」等具体失败阶段。现有设计以进程启动作为成功，这给出了可以观测的差距。与现有回退路径在同一平台、窗口状态和任务负载下比较正确会话到达率、重复弹窗、错误夺焦与人工操作数。如果确认状态只增加等待或误抢焦点而无回查提升，应保留现有路径并由用户手动切回。需评估宿主增加回报接口的维护与权限成本。
+天气模块优先向 UAPI 获取城市及观测数据，按成功结果缓存并合并在途请求；手工城市优先，失败时按条件转到城市查询或经 IP 定位的备选天气链。新版 wind_power 解析先识别中文风名，再识别区间并取对应两级速度的均值，之后识别数值；范围越界会钳制，空值或无法识别落到 0。输出是基于风级映射的估算，既不是原始观测精确风速，也不能把回退 0 当作无风。该变更只影响天气快照与相关展示或聊天环境，不改变审批消息路由。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[dsh-pet/src/host/reveal.ts:100-107](https://github.com/PC2005-cloud/dsh-pet/blob/e314a33e09d1ccab5ae9a0186c4919b5e1c686eb/dsh-pet/src/host/reveal.ts#L100-L107)
+**依据 1 · 源码核查**：[dsh-pet/src/host/environment.ts:58-90](https://github.com/PC2005-cloud/dsh-pet/blob/390336115622748b64d8058f1f4c6039c2f2ef44/dsh-pet/src/host/environment.ts#L58-L90)
 
-目前没有宿主可见结果确认。
+城市优先与网络回退
+
+<details>
+<summary>查看原文（33行）</summary>
 
 ```text
-    child.once('error', (e) => {
-      logger?.warn?.(`[dsh-pet] 唤起桌面窗口失败（${spec.command}）：${e.message}`);
-      resolve({ revealed: false, reason: 'spawn-failed', message: e.message });
-    });
-    child.once('spawn', () => {
-      // unref 之后父进程不再等它：explorer 会把请求转给 shell 再自己退出，与我们无关。
-      child.unref();
-      resolve({ revealed: true, command: spec.command });
+export async function currentEnvironment(deps: EnvironmentDeps = {}): Promise<EnvironmentFacts> {
+  // 配置的城市优先：用户既然写了，就不该再让 IP 归属地库替他决定
+  const city = (deps.city ?? cityProvider() ?? '').trim();
+  try {
+    // 首选 UAPI：一次请求同时给城市与天气，省掉「IP 定位 + 地名搜索」两次往返；
+    // 它的 IP 定位实测比 ip-api 准（同一个教育网出口，它给南昌、ip-api 给上海）
+    const uapi = await fetchUapiWeather(city === '' ? deps : { ...deps, city });
+    if (uapi !== null) {
+      return {
+        ...(uapi.region === '' ? {} : { region: uapi.region }),
+        city: uapi.city,
+        weather: uapi.weather,
+      };
+    }
+    // 配了城市：UAPI 不可用就直接按城市名查，跳过 IP 定位——用户已经说了在哪，
+    // 再让 IP 库投票只会把它改回省会或邻市
+    if (city !== '') {
+      const weather = await queryWeather(city, deps);
+      return weather === null ? { city } : { city: weather.city, weather };
+    }
+    // 回落：自建链路（IP 定位 → 地名搜索 → 天气）
+    const located = await locateCity(deps);
+    if (located === null) return {};
+    const weather = await queryWeather(located.city, deps);
+    return {
+      ...(located.region === '' ? {} : { region: located.region }),
+      city: located.city,
+      ...(weather === null ? {} : { weather }),
+    };
+  } catch {
+    // 两条链路都自带兜底，走到这里只可能是意料外的事：宁可不写，也别让这一句对话挂掉
+    return {};
+  }
 ```
 
-**依据 2 · 源码核查**：[dsh-pet/src/client/notify.ts:122-141](https://github.com/PC2005-cloud/dsh-pet/blob/e314a33e09d1ccab5ae9a0186c4919b5e1c686eb/dsh-pet/src/client/notify.ts#L122-L141)
+</details>
 
-现有路径将会话导航与窗口唤起拆开。
+**依据 2 · 源码核查**：[dsh-pet/src/host/uapi.ts:140-150](https://github.com/PC2005-cloud/dsh-pet/blob/390336115622748b64d8058f1f4c6039c2f2ef44/dsh-pet/src/host/uapi.ts#L140-L150)
+
+缓存成功结果并复用在途请求
+
+<details>
+<summary>查看原文（11行）</summary>
+
+```text
+export async function fetchUapiWeather(deps: UapiDeps = {}): Promise<UapiEnvironment | null> {
+  const now = deps.now ?? Date.now;
+  if (deps.force !== true && cached !== null && now() - cached.at < CACHE_TTL_MS) return cached.value;
+  if (inFlight !== null) return inFlight;
+  const pending = requestUapi(deps)
+    .then((value) => {
+      if (value !== null) cached = { value, at: now() };
+      return value;
+    })
+    .finally(() => {
+      inFlight = null;
+```
+
+</details>
+
+**依据 3 · 源码核查**：[dsh-pet/src/host/uapi.ts:182-201](https://github.com/PC2005-cloud/dsh-pet/blob/390336115622748b64d8058f1f4c6039c2f2ef44/dsh-pet/src/host/uapi.ts#L182-L201)
+
+天气字段选择与输出来源
+
+<details>
+<summary>查看原文（20行）</summary>
+
+```text
+  const summary = textOf(body.weather);
+  const temperatureC = numOf(body.temperature);
+  const humidityPercent = numOf(body.humidity);
+  if (city === undefined || summary === undefined || temperatureC === undefined || humidityPercent === undefined) {
+    return null;
+  }
+  const apparentC = numOf(body.feels_like) ?? temperatureC;
+  return {
+    region: textOf(body.province) ?? '',
+    city,
+    weather: {
+      city,
+      summary,
+      temperatureC,
+      apparentC,
+      humidityPercent,
+      windKph: windKphOf(textOf(body.wind_power)),
+      code: wmoOf(numOf(body.weather_icon)),
+      observedAt: observedAtOf(body.report_time, nowMs),
+    },
+```
+
+</details>
+
+**依据 4 · 源码核查**：[dsh-pet/src/host/uapi.ts:205-227](https://github.com/PC2005-cloud/dsh-pet/blob/390336115622748b64d8058f1f4c6039c2f2ef44/dsh-pet/src/host/uapi.ts#L205-L227)
+
+中文风名、区间、数字及默认值
+
+<details>
+<summary>查看原文（23行）</summary>
+
+```text
+/**
+ * 风级文本 → 风速（km/h）。
+ *
+ * 上游三种写法：国标风名（「微风」）、数字级（「2级」「Level 1」）、区间（「4-5」）。
+ * @param text - 上游 wind_power；缺失或空白按认不出处理。
+ * @returns 0–118；认不出时为 0（「无风」走 0.5，两者不混）。
+ */
+function windKphOf(text: string | undefined): number {
+  const raw = text?.trim() ?? '';
+  if (raw === '') return 0;
+  const named = WIND_LEVEL_BY_NAME.get(raw);
+  if (named !== undefined) return WIND_KPH_BY_LEVEL[named] ?? 0;
+  const range = /(\d+)\s*[-~～至到]\s*(\d+)/.exec(raw);
+  if (range !== null) {
+    return (kphOfLevel(Number(range[1])) + kphOfLevel(Number(range[2]))) / 2;
+  }
+  const single = /(\d+)/.exec(raw);
+  return single === null ? 0 : kphOfLevel(Number(single[1]));
+}
+
+/** 级数 → 风速；越界按 0–12 夹取。 */
+function kphOfLevel(level: number): number {
+  return WIND_KPH_BY_LEVEL[Math.min(Math.max(level, 0), WIND_KPH_BY_LEVEL.length - 1)] ?? 0;
+```
+
+</details>
+
+#### 缺口
+
+- 未实测上游当前响应分布和最终客户端对未知风速的呈现。
+  **影响**：不能根据解析补丁承诺展示风速都来自有效观测。
+  **进一步探讨**：用固定响应样例验证有效风级、无法解析和上游断开时的用户表示。
+
+<a id="research-q06"></a>
+
+<a id="detail-section-16"></a>
+
+### Q06 · 何时值得试用以及如何证伪？
+
+**研究主题**：新假设与验证、采用判断
+
+#### 完整回答
+
+可在清楚宿主形态且常用并行会话的用户中做小范围试用，先关闭与通知验收无关的聊天及天气。测试一条未通过窗口焦点打开的提醒与两个真实目标会话，分别人工确认提示、定位、窗口实际前置和审批是否可做。带 sessionId 的通知减少人工查找有明确机制；如果频率低，手工返回 DSH 的代价也小。可验证的下一步是给发起唤起、窗口前台确认和会话目标确认三个独立回执，观察是否减少漏回或叫错窗口；如果目标恢复率不提高，或用户收到更多干扰而手工复核仍不减少，应关闭通知并保留原工作流程。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[dsh-pet/src/client/notify.ts:123-142](https://github.com/PC2005-cloud/dsh-pet/blob/390336115622748b64d8058f1f4c6039c2f2ef44/dsh-pet/src/client/notify.ts#L123-L142)
+
+会话导航与窗口激活有独立结果
 
 <details>
 <summary>查看原文（20行）</summary>
@@ -850,24 +1067,82 @@ export function jumpToSession(sessionId?: string): void {
     }
   }
   window.focus();
-  if (!/electron/i.test(navigator.userAgent)) return;
-  // 叫窗口走宿主侧 `/reveal`：宿主用 explorer 转发 dsh://open，前台权限由系统 shell 转交，
-  // 被别的窗口盖住时也带得起来（页内直连 `dsh://` 只有最小化场景有效）。
-  void fetch(ROUTE_PATH + '/reveal', { method: 'POST' })
-    .then(async (response) => {
-      const body: unknown = await response.json().catch(() => undefined);
-      if (!revealSucceeded(response.status, body)) openProtocolFrame();
-    })
-    // 网络层失败或旧版宿主没有这个路由：一样退回页内深链，至少把最小化的窗口叫回来。
-    .catch(() => openProtocolFrame());
+  if (!/electron/i.test(navigator.userAgent)) {
+    // 浏览器宿主没有激活窗口的权限（Wayland 不给跨应用激活）：交给跑在桌面会话里的宿主进程，
+    // 它走 X11 EWMH / KDE KWin 把浏览器窗口叫到前台。失败静默——会话已经切好，不连累点击本身。
+    void fetch(ROUTE_PATH + '/focus-browser', { method: 'POST' }).catch(() => {});
+    return;
+  }
+  // 叫窗口走宿主侧 `/reveal`：宿主重新拉起自己，第二实例把 second-instance 交给主实例去
+  // restore + show + focus。页内导航 `dsh://` 不再兜底——协议归属由注册表决定，内嵌 dsh 运行时的
+  // 宿主会被拉起别的应用（点了自己的通知却弹出别人的窗口）。
+  void revealHost(ROUTE_PATH);
+```
+
+</details>
+
+**依据 2 · 源码核查**：[dsh-pet/src/client/notify.ts:155-169](https://github.com/PC2005-cloud/dsh-pet/blob/390336115622748b64d8058f1f4c6039c2f2ef44/dsh-pet/src/client/notify.ts#L155-L169)
+
+提醒可能受焦点和宿主权限影响
+
+<details>
+<summary>查看原文（15行）</summary>
+
+```text
+function toast(title: string, body?: string, icon?: string, sessionId?: string): void {
+  if (!notifyEnabled) return;
+  // 开关关着时维持「聚焦不打扰」；打开后照常弹，不再看页面是否活跃。
+  if (!shouldRemind(notifyWhenFocused, isPageActive())) return;
+  if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
+  console.log('[dsh-pet] 【弹窗】' + title + (body ? '：' + body : ''));
+  try {
+    const opts: NotificationOptions = {};
+    if (body) opts.body = clip(body);
+    if (icon) opts.icon = icon;
+    // 点击行为与真实事件通知共用 wireNotificationClick；图标加载失败只降级为无图标，不会关闭弹窗。
+    const n = new Notification(title, opts);
+    wireNotificationClick(n, sessionId);
+  } catch {
+    /* 个别桌面壳在构造时抛错：忽略，不打断业务。 */
+```
+
+</details>
+
+**依据 3 · 源码核查**：[dsh-pet/src/host/reveal.ts:101-119](https://github.com/PC2005-cloud/dsh-pet/blob/390336115622748b64d8058f1f4c6039c2f2ef44/dsh-pet/src/host/reveal.ts#L101-L119)
+
+宿主回执的可测边界
+
+<details>
+<summary>查看原文（19行）</summary>
+
+```text
+export function spawnOpener(spec: { command: string; args: string[] }, logger?: RevealLogger): Promise<RevealOutcome> {
+  return new Promise((resolve) => {
+    let child: ReturnType<typeof spawn>;
+    try {
+      child = spawn(spec.command, spec.args, openerSpawnOptions(process.env));
+    } catch (e: unknown) {
+      resolve({ revealed: false, reason: 'spawn-failed', message: e instanceof Error ? e.message : String(e) });
+      return;
+    }
+    child.once('error', (err) => {
+      logger?.warn?.(`[dsh-pet] 唤起桌面窗口失败（${spec.command}）：${err.message}`);
+      resolve({ revealed: false, reason: 'spawn-failed', message: err.message });
+    });
+    child.once('spawn', () => {
+      // unref 之后父进程不再等它：explorer 会把请求转给 shell 再自己退出，与我们无关。
+      child.unref();
+      resolve({ revealed: true, command: spec.command });
+    });
+  });
 ```
 
 </details>
 
 #### 缺口
 
-- 尚无可访问的宿主聚焦回报接口证据
-  **影响**：方案可能需要宿主协作而无法仅改插件
-  **进一步探讨**：先查正式 IPC 或窗口聚焦事件，再编制跨平台对照
+- 没有同条件的人因对照或漏回统计。
+  **影响**：只支持有退出条件的低代价试用。
+  **进一步探讨**：比较原生会话提示和宠物提醒的正确定位、漏回次数、额外注意力和耗时。
 
 [返回分类](../../views/categories/PERSONAL-PRODUCTIVITY.md) · [返回首页](../../../README.md)

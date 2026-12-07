@@ -1,0 +1,66 @@
+{
+    "repository": "walksls/dsh-degeneration-kit",
+    "repository_id": 1419615061,
+    "captured_at": "2026-12-07T02:09:08.030Z",
+    "window_start": "2026-11-07T02:09:08.030Z",
+    "stars": 28,
+    "pushed_at": "2026-11-30T20:10:58Z",
+    "issues": {
+        "open": null,
+        "closed": null,
+        "created_30d": null,
+        "closed_30d": null,
+        "updated_30d": null
+    },
+    "errors": [
+        {
+            "target": "open",
+            "message": "GitHub request failed for search/issues?q=repo%3Awalksls%2Fdsh-degeneration-kit%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID A062:1FFA:2425C1C:66178CD:6B1618F4 and timestamp 2026-12-07 02:24:53 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed",
+            "message": "GitHub request failed for search/issues?q=repo%3Awalksls%2Fdsh-degeneration-kit%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID A0D2:2DFF7:14017B3:3860802:6B1618F6 and timestamp 2026-12-07 02:24:54 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "created_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Awalksls%2Fdsh-degeneration-kit%20is%3Aissue%20created%3A2026-11-07T02%3A09%3A08.030Z..2026-12-07T02%3A09%3A08.030Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID A136:1E79:114E6B8:311BA27:6B1618F7 and timestamp 2026-12-07 02:24:56 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Awalksls%2Fdsh-degeneration-kit%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-07T02%3A09%3A08.030Z..2026-12-07T02%3A09%3A08.030Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID A1B0:386D4B:4050369:B75B350:6B1618F9 and timestamp 2026-12-07 02:24:58 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Awalksls%2Fdsh-degeneration-kit%20is%3Aissue%20updated%3A2026-11-07T02%3A09%3A08.030Z..2026-12-07T02%3A09%3A08.030Z&per_page=1: Get \"https://api.github.com/search/issues?q=repo%3Awalksls%2Fdsh-degeneration-kit%20is%3Aissue%20updated%3A2026-11-07T02%3A09%3A08.030Z..2026-12-07T02%3A09%3A08.030Z&per_page=1\": EOF"
+        }
+    ],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-06T08:15:44.326Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "09eda7125f7b12f5c9d070ecce00c5060d2d9026",
+        "blob_sha": "db598ee326cb6d861291f4b77aa70bff261e4c8e",
+        "errors_blob_sha": "69390855a5a29782027f9ed37ecb3caa0bbbceda",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-thinking-guard",
+        "captured_at": "2026-12-07T02:09:08.030Z",
+        "window_start": "2026-11-07",
+        "window_end": "2026-12-06",
+        "downloads_30d": 5151,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-07:2026-12-06/dsh-thinking-guard",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-11-07T15:47:58.894Z",
+            "captured_at": "2026-12-07T02:09:08.030Z",
+            "source_url": "https://registry.npmjs.org/dsh-thinking-guard",
+            "error": null,
+            "latest_version": "0.4.4",
+            "latest_published_at": "2026-11-26T03:48:02.564Z",
+            "latest_error": null
+        }
+    }
+}

@@ -1,18 +1,18 @@
-# DSH AgentTeams
+# AgentTeams
 
 [返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)
 
-源码版本：[d80316b](https://github.com/NanmiCoder/dsh-agent-teams/tree/d80316b23d37be49a8521108a20855086a128a3d)
+源码版本：[354129c](https://github.com/NanmiCoder/dsh-agent-teams/tree/354129c229e5b0a1690112512e2526a739953d93)
 
 <!-- BEGIN META -->
-[![GitHub ★ 3,157](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=3%2C157&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/NanmiCoder/dsh-agent-teams) [![npm 30d 57,071](https://img.shields.io/static/v1?label=npm+30d&message=57%2C071&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@nanmicoder/dsh-agent-teams) [![最新发布 2026-11-19](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-19&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@nanmicoder/dsh-agent-teams)
+[![GitHub ★ 3,231](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=3%2C231&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/NanmiCoder/dsh-agent-teams) [![npm 30d 58,218](https://img.shields.io/static/v1?label=npm+30d&message=58%2C218&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@nanmicoder/dsh-agent-teams) [![最新发布 2026-12-01](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-01&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@nanmicoder/dsh-agent-teams)
 <!-- END META -->
 
-> **功能**：为 DSH 提供任务依赖、团队成员、邮箱、调度、恢复和交付证据，适合先观察分工及任务状态。
+> **功能**：为 DeepSeek Harness 提供团队成员、任务依赖、消息、改派和 Web 团队监视。
 
-> **亮点**：[Q01](#research-q01) 停放与当前尝试绑定，成员临时处理指导仍保留停放，提醒按尝试身份持久去重。
+> **亮点**：任务停放保持 attempt 归属，有界改派进度只投发给新目标。[Q01](#research-q01) 同时检查独立评审和实际 fallback 模型信息，便于在验收前核对执行来源。[Q03](#research-q03)
 
-> **主要限制**：[Q02](#research-q02) 邮箱留痕与宿主会话接收会分别变化，旧宿主使用兼容读取。验收必须实际核对提醒、重派和是否仍有活跃工作。
+> **主要限制**：持久邮箱和宿主接收都要独立验证，成员的停放与停止不能只凭 Web 显示判断。[Q01](#research-q01) [Q02](#research-q02)
 
 **本文目录**
 
@@ -26,10 +26,11 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 成员补看队长指导后任务会自动重派吗？](#detail-section-11)
-  - [Q02 · 队长提醒与宿主会话读取如何降级？](#detail-section-12)
-  - [Q03 · 只读试用需要什么准备和退出核验？](#detail-section-13)
-  - [Q04 · 并行是否节省两条独立核查的时间？](#detail-section-14)
+  - [Q01 · 指导唤醒与改派如何区分？](#detail-section-11)
+  - [Q02 · 新版宿主及全局查看如何限制访问？](#detail-section-12)
+  - [Q03 · 独立评审和路由状态各能证明什么？](#detail-section-13)
+  - [Q04 · 并行需要哪些准备和退出核验？](#detail-section-14)
+  - [Q05 · 怎样判断并行有用且没有重复执行？](#detail-section-15)
 
 <a id="detail-section-1"></a>
 
@@ -39,68 +40,78 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：维护者想在可丢弃工作区分派两条独立的只读核查，并在成员空闲时判断是否要重派。
+> **用途**：维护者想把两条互不等待的源码核查分给不同成员，又能核对后续工作属于哪一次尝试。[Q01](#research-q01)
 
-单会话串行任务最容易直接核对，两条独立任务的团队方式能显示不同归属，但多一次协调和恢复。
+单会话串行更容易掌握材料及范围。线程能独立工作时，队长可用任务及尝试归属把不同产出收回。[Q01](#research-q01) [Q05](#research-q05)
 
 <a id="detail-section-3"></a>
 
 ### 1.2 能力、流程与成本
 
-**能力**
+#### 能力
 
-| 能力 | 作用 |
-| --- | --- |
-| 任务调度 | 按任务和尝试分派、停放及重派。 |
-| 队长邮箱 | 记录停放提醒及投递状态。 |
-
-**流程与依赖**
-
-| 依赖 | 用途 | 失败时 |
+| 能力 | 主要用途 | 使用条件与边界 |
 | --- | --- | --- |
-| 匹配的 DSH Agent、会话与工具注册表 | 注册和分派 | 退回原生任务 |
-| 可弃 workspace 与只读预设 | 存任务并限制访问 | 终止试用 |
+| 团队分派 | 按成员分配任务和依赖 | 宿主必须提供成员执行能力 |
+| 停放和改派 | 区分原尝试、提醒及新接任者 | 邮箱和实际运行需分别核对 |
+| 团队观察 | 浏览当前和归档团队 | 请求必须通过宿主访问检查 |
+| 独立评审 | 核对不同执行方的结果 | 所有权检查不能证明证据充分 |
 
-| 步骤 | 动作 | 验收 |
+#### 启动与依赖
+
+| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
+| --- | --- | --- | --- |
+| DSH 工具、成员与模型服务 | 需要 | 执行团队和队长流程 | 功能无法挂载 |
+| 可写工作区状态 | 需要 | 保存尝试和邮箱 | 不能可靠核对进度 |
+| Web 宿主认证 | 控制台需要 | 限制跨工作区查看 | 请求拒绝或认证不可用 |
+| 固定预设与任务范围 | 采用前需要 | 区分成员能力和责任 | 难以归因或验收 |
+
+#### 启动步骤
+
+| 步骤 | 执行者与动作 | 成功判据或失败处理 |
 | --- | --- | --- |
-| 准备 | 两条有已知证据的核查 | 范围与合格判据清楚 |
-| 暂停 | 让成员停放并给一条澄清 | 同一 attempt 没重派 |
-| 退出 | 核实际成员与邮箱 | 无活跃工作 |
+| 准备隔离工作区 | 队长固定宿主、预设和任务 | 两项均无并发写入需求 |
+| 分派 | 队长明确成员与验收条件 | 任务和 attempt 可回读 |
+| 审核状态 | 队长比对实际执行及证据 | 指导唤醒不当重派 |
+| 退出 | 在原宿主检查成员 | 旧成员不再运行，保留证据 |
 
-**效果与成本**
+#### 成本
 
-| 阶段 | 资源和人工 | 未知 |
+| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
+| --- | --- | --- | --- |
+| 首次使用 | 宿主与预设开销未知 | 配置隔离及成员能力 | 作者验证的宿主有限 |
+| 持续使用 | 多成员模型用量未知 | 拆题、去重、核对范围 | 并发未必减少总审核 |
+| 失败恢复 | 重派与重做耗费未知 | 查 attempt、核停止和新输出 | 邮箱与实际接收分开 |
+
+#### 效果
+
+| 效果项 | 当前证据支持 | 尚不能确定 |
 | --- | --- | --- |
-| 初用 | 配置只读预设、任务依赖 | 准备时长 |
-| 运行 | 模型、提示及证据复核 | 重复成本 |
-| 退出 | 核对停止和保存轨迹 | 清理时长 |
+| 任务归属 | attempt 与成员绑定 | 真实完整的任务效果 |
+| 交接 | 截断后保留指定目标的上下文 | 交接是否减少重复 |
+| 团队可见性 | 活动及归档轮询分开 | 实际跨工作区读取范围 |
 
-| 效果 | 机制 | 未知 |
-| --- | --- | --- |
-| 独立分工 | 任务身份与依赖 | 吞吐收益 |
-| 恢复追溯 | 邮箱和 attempt | 真实送达率 |
-
-> **思考**：[Q02](#research-q02) 邮箱留痕与宿主会话接收会分别变化，旧宿主使用兼容读取。验收必须实际核对提醒、重派和是否仍有活跃工作。
+> **思考**：持久邮箱和宿主接收都要独立验证，成员的停放与停止不能只凭 Web 显示判断。[Q01](#research-q01) [Q02](#research-q02)
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q01](#research-q01) 停放与当前尝试绑定，成员临时处理指导仍保留停放，提醒按尝试身份持久去重。
+> **亮点**：任务停放保持 attempt 归属，有界改派进度只投发给新目标。[Q01](#research-q01) 同时检查独立评审和实际 fallback 模型信息，便于在验收前核对执行来源。[Q03](#research-q03)
 
-任务按 attempt 标记；当前尝试留有未完任务时保持停放，队长收到持久邮箱提示。兼容层可分批扫描子会话自有事件。
+交接进度与新接任者绑定，发工前再查独立评审条件。Web 鉴权在服务不可用时拒绝，活动和归档状态分开更新。[Q01](#research-q01) [Q02](#research-q02) [Q03](#research-q03)
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-[Q02](#research-q02) 邮箱留痕与宿主会话接收会分别变化，旧宿主使用兼容读取。验收必须实际核对提醒、重派和是否仍有活跃工作。
+持久邮箱和宿主接收都要独立验证，成员的停放与停止不能只凭 Web 显示判断。[Q01](#research-q01) [Q02](#research-q02)
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-[Q03](#research-q03) 仅用临时工作区和无写入的预设核查两条相互独立任务，重点验证暂停、指导、提示与明确重派。退回时先确认每个成员都已停止，再结束团队。
+在可弃工作区只分派独立的只读任务，逐项核对成员、attempt、邮箱与实际产物。停止不明确或独立审核无证据时回宿主查实际执行，必要时恢复串行。[Q01](#research-q01) [Q03](#research-q03) [Q05](#research-q05)
 
 <a id="detail-section-7"></a>
 
@@ -108,18 +119,18 @@
 
 **核查状态**：已检查源码。
 
-固定源码与研究边界已核对。实际宿主运行、收益和目标环境兼容性待验证。
+源码支持任务归属、改派、访问与审核检查。真实宿主运行与两条核查的时间节省尚待验证。
 
-- 已检查：作者 README、包清单、源码路径 cordis.patch.yml、src/index.ts、src/scheduler.ts、src/harness-compat.ts、src/tools.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 README.md、src/scheduler.ts、src/tools.ts、src/web-routes.ts、src/client/team-console-state.ts、src/harness-compat.ts、release-notes/v0.1.32.md、src/quality-gates.ts、src/members.ts、package.json、cordis.patch.yml、src/index.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：静态源码。未测重启、通知恢复和较长会话的表现。
-- 下一步：用已知答案对照并核每次提醒和证据归属。
+- 边界：固定源码核查团队挂载、改派、认证、控制台和评审接线。未执行同版宿主、模型或任务。
+- 下一步：同任务对照串行与并行并测试指导、改派和退出；回读实际会话及每份证据归属。
 
 **分析版本**
 
 - **仓库**：[NanmiCoder/dsh-agent-teams](https://github.com/NanmiCoder/dsh-agent-teams)
-- **版本号**：0.1.31（[固定提交 d80316b](https://github.com/NanmiCoder/dsh-agent-teams/tree/d80316b23d37be49a8521108a20855086a128a3d)）
-- **版本日期**：2026-11-19（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：0.1.32（[固定提交 354129c](https://github.com/NanmiCoder/dsh-agent-teams/tree/354129c229e5b0a1690112512e2526a739953d93)）
+- **版本日期**：2026-12-01（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -127,9 +138,9 @@
 
 <a id="innovation"></a>
 
-[Q04](#research-q04) 以两条已知结果的只读任务比较串行和团队方式的耗时、重复执行及证据归属。
+待验证尝试级停放及带归属的交接能减少并行中的不可见重复。按 [Q05](#research-q05) 比较误派、总等待和队长复核量，无改善时保留串行。
 
-用已知答案对照并核每次提醒和证据归属。
+同任务对照串行与并行并测试指导、改派和退出；回读实际会话及每份证据归属。
 
 <a id="detail-section-9"></a>
 
@@ -142,167 +153,54 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .mjs | source | 74 | 20319 | 17963 | 1109 | — |
-| .md | source | 220 | 30120 | — | — | 469503 |
+| .mjs | source | 76 | 20986 | 18535 | 1170 | — |
+| .md | source | 221 | 30155 | — | — | 470959 |
 | .md | example | 44 | 3998 | — | — | 39474 |
-| .mjs | test | 46 | 7349 | 6416 | 455 | — |
-| .mjs | example | 27 | 2165 | 2032 | 90 | — |
+| .mjs | test | 51 | 8687 | 7600 | 506 | — |
+| .mjs | example | 27 | 2192 | 2059 | 91 | — |
 | .ts | example | 2 | 136 | 100 | 26 | — |
-| .js | source | 40 | 18764 | 16299 | 2488 | — |
-| .ts | source | 32 | 14971 | 11564 | 2627 | — |
-| .tsx | source | 7 | 2671 | 2404 | 141 | — |
+| .js | source | 43 | 20754 | 18046 | 2736 | — |
+| .ts | source | 33 | 16038 | 12363 | 2829 | — |
+| .tsx | source | 9 | 3129 | 2806 | 165 | — |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 48](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=48&color=737b86&logo=github)](https://github.com/NanmiCoder/dsh-agent-teams/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 19](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=19&color=737b86&logo=github)](https://github.com/NanmiCoder/dsh-agent-teams/issues?q=is%3Aissue+created%3A2026-11-01T06%3A13%3A18.235Z..2026-12-01T06%3A13%3A18.235Z) [![近30天关闭 17](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=17&color=737b86&logo=github)](https://github.com/NanmiCoder/dsh-agent-teams/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-01T06%3A13%3A18.235Z..2026-12-01T06%3A13%3A18.235Z)
+[![Issue 未关闭 48](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=48&color=737b86&logo=github)](https://github.com/NanmiCoder/dsh-agent-teams/issues?q=is%3Aissue+is%3Aopen)
 
+暂未获取：近30天新建、近30天关闭。
 
-
-统计日期：2026-12-01。
+统计日期：2026-12-07。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：更新查验团队调度暂停、队长通知和不同宿主的会话读取边界。
+**插件研究总目标**：在可弃工作区，队长能否准确把两条核查交给成员，并在停放、改派和验收后指出谁真正做了哪一次工作？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 成员补看队长指导后任务会自动重派吗？
+### Q01 · 指导唤醒与改派如何区分？
 
-**研究主题**：场景与需求、功能与机制、贡献与相对优势
-
-#### 完整回答
-
-适用情形是两项可互不等待的本地核查，需要明确哪个成员对什么负责。调度器以未完成任务的当前 attempt 查停放记录，成员短时在处理指导而随后空闲时并不等于明确重派，旧尝试仍保持。提醒在空闲路径继续做调度检查后才选定。相对在一个会话串行整理，团队增加成员和尝试维度，但简单任务可以免除协调。试用应同时记录任务、尝试、成员的活跃状态，避免把同一次暂停误当成新执行。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[src/scheduler.ts:365-405](https://github.com/NanmiCoder/dsh-agent-teams/blob/d80316b23d37be49a8521108a20855086a128a3d/src/scheduler.ts#L365-L405)
-
-同一尝试停放判定及恢复。
-
-<details>
-<summary>查看原文（41行）</summary>
-
-```text
-          // capability. Harness may dispose its AgentHandle after settlement,
-          // so registry absence is not evidence that the owner was lost. Keep
-          // the marker sticky across later kicks; only a durable attempt that
-          // this process has not observed is eligible for one cold recovery.
-          const parkedAttemptId = parkedAttempts.get(currentMember.id)
-          const recoverOwned = owned !== undefined
-            && (owned.attemptId === undefined || owned.attemptId !== parkedAttemptId)
-          const task = recoverOwned ? owned : owned === undefined
-            ? nextReadyTask(fresh.tasks, currentMember.name)
-            : undefined
-          if (task === undefined) {
-            if (currentMember.status !== 'idle') {
-              currentMember.status = 'idle'
-              await writeTeam(stateRoot, fresh)
-            }
-            return undefined
-          }
-          const previousAssignee = task.assignee
-          const previousStatus = recoverOwned ? task.status as 'claimed' | 'in_progress' : undefined
-          const previousAttempt = recoverOwned ? task.attempt : undefined
-          const previousAttemptId = recoverOwned ? task.attemptId : undefined
-          const previousResult = recoverOwned ? {
-            output: task.output, verdict: task.verdict, findings: task.findings,
-            changedPaths: task.changedPaths, acceptanceResults: task.acceptanceResults, commandsRun: task.commandsRun,
-          } : undefined
-          const attemptId = beginTaskAttempt(task, currentMember.name)
-          // A verdict must be able to say which revision was on disk when it
-          // started, so a review that runs while someone else edits the tree
-          // cannot later claim to have judged stable bytes (issue #161).
-          if (isVerdictKind(taskKindOf(task))) {
-            const scope = verdictScopePatterns(fresh, task)
-            if (scope.length > 0) task.verdictStartSnapshot = snapshotWorkspacePaths(workspace, scope)
-          }
-          // A recovered generation is parked before delivery. This makes each
-          // (member, attempt) recovery idempotent even if every status poll
-          // sees a disposed handle. Fresh pending work remains unparked so a
-          // genuinely lost first delivery can be recovered once.
-          if (recoverOwned) parkedAttempts.set(currentMember.id, attemptId)
-          else parkedAttempts.delete(currentMember.id)
-          currentMember.status = 'working'
-          await writeTeam(stateRoot, fresh)
-```
-
-</details>
-
-**依据 2 · 源码核查**：[src/scheduler.ts:583-601](https://github.com/NanmiCoder/dsh-agent-teams/blob/d80316b23d37be49a8521108a20855086a128a3d/src/scheduler.ts#L583-L601)
-
-指导期间保留停放，空闲后检查提醒。
-
-<details>
-<summary>查看原文（19行）</summary>
-
-```text
-      const fresh = await readTeam(stateRoot, located.id)
-      const current = fresh?.members.find(candidate => candidate.id === agent.id && candidate.status !== 'removed')
-      if (fresh === undefined || current === undefined) return
-      const next = status === 'running' ? 'working' : 'idle'
-      // Guidance can wake the member without replacing its parked attempt.
-      if (next === 'idle') {
-        const owned = ownedOpenTask(fresh.tasks, current.name)
-        if (owned?.attemptId === undefined) parkedAttempts.delete(agent.id)
-        else parkedAttempts.set(agent.id, owned.attemptId)
-      }
-      if (current.status === next) return
-      current.status = next
-      await writeTeam(stateRoot, fresh)
-    })
-    if (status === 'idle') {
-      await runtime.kickMember(workspace, located.id, member.name)
-      // Wait for the member lane before deciding whether its attempt stayed parked.
-      await notifyParkedAttempt(stateRoot, located.id, agent)
-    }
-```
-
-</details>
-
-#### 缺口
-
-- 未运行真实成员和宿主事件。
-  **影响**：不能证实任意换代都没有重复。
-  **进一步探讨**：以两条只读任务检查同一 attempt 停放及手动重派。
-
-<a id="research-q02"></a>
-
-<a id="detail-section-12"></a>
-
-### Q02 · 队长提醒与宿主会话读取如何降级？
-
-**研究主题**：工程质量与复用、缺陷与关键质疑
+**研究主题**：功能与机制、场景与需求、贡献与相对优势
 
 #### 完整回答
 
-队长提醒保存到持久邮箱，去重键绑定成员、任务和尝试，实际通知在锁外尝试。若找不到接收方，释放投递占用；邮箱记录不证明队长的会话已收到。宿主兼容读取会区分分段事件和旧会话事件，分段方式跳过继承部分，降低把旧父记录当本次发现的风险。验证可使同一尝试经历两次触发，并另外制造一条新尝试，分别查持久记录、队长接收、成员进入运行与最终产出。
+适用于同一团队同时查两个互不依赖的子问题，队长需要后续核验任务尝试与材料归属。成员临时处理指导后变回空闲时，调度给当前未完任务的 attempt 停放；队长提醒按成员、任务和尝试绑定到持久邮箱，宿主通知在锁外尝试，邮箱不能证明对方当前已收到。显式换人时，活动前任的已有进度被截成有界文本，与新接任者和 attempt 一起写入任务记录；原执行进入停止过程，调度生成票据时只有目标成员才可消费该段。与普通消息转发相比，交接与实际改派关系绑定，不能用来证明新旧执行之间没有交错。合格结果是区分旧尝试的状态、原执行是否停妥与新票据的真实进入运行。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/scheduler.ts:494-541](https://github.com/NanmiCoder/dsh-agent-teams/blob/d80316b23d37be49a8521108a20855086a128a3d/src/scheduler.ts#L494-L541)
+**依据 1 · 源码核查**：[src/scheduler.ts:508-536](https://github.com/NanmiCoder/dsh-agent-teams/blob/354129c229e5b0a1690112512e2526a739953d93/src/scheduler.ts#L508-L536)
 
-停放提示身份、持久去重与接收方投递。
+持久邮箱去重，发出与宿主接收分离
 
 <details>
-<summary>查看原文（48行）</summary>
+<summary>查看原文（29行）</summary>
 
 ```text
-  const notifyParkedAttempt = async (stateRoot: string, teamId: string, agent: Agent): Promise<void> => {
-    const prepared = await withTeamLock(teamLockKey(stateRoot, teamId), async () => {
-      const fresh = await readTeam(stateRoot, teamId)
-      const current = fresh?.members.find(candidate => candidate.id === agent.id && candidate.status !== 'removed')
-      if (fresh === undefined || current === undefined || current.status !== 'idle'
-        || fresh.halted === true || fresh.phase === 'staged' || current.stopping === true) return
-      const owned = ownedOpenTask(fresh.tasks, current.name)
-      if (owned?.attemptId === undefined || owned.attemptId !== parkedAttempts.get(agent.id)
-        || owned.reassigning === true) return
       // Mail history, not the process-local park marker, dedupes notices
       // across acknowledgement, re-parking and scheduler replacement.
       const id = `parked-attempt:${JSON.stringify([current.id, owned.id, owned.attemptId])}`
@@ -332,37 +230,243 @@
     })
     // A steer may synchronously start a turn; all host calls stay outside the lock.
     if (prepared !== undefined) {
-      const captain = nearestLiveLead(ctx, prepared)
-      const delivered = captain !== undefined && steerCaptainReport(
-        captain, prepared.memberName, prepared.message.content,
-        mailboxPrompt(teamId, CAPTAIN_KEY, [prepared.message]),
-      )
-      await withTeamLock(teamLockKey(stateRoot, teamId), () => delivered
-        ? markMailboxDelivered(stateRoot, teamId, CAPTAIN_KEY, [prepared.message.id])
-        : releaseMailboxDelivery(stateRoot, teamId, CAPTAIN_KEY, [prepared.message.id]))
-    }
-  }
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[src/harness-compat.ts:308-346](https://github.com/NanmiCoder/dsh-agent-teams/blob/d80316b23d37be49a8521108a20855086a128a3d/src/harness-compat.ts#L308-L346)
+**依据 2 · 源码核查**：[src/scheduler.ts:591-606](https://github.com/NanmiCoder/dsh-agent-teams/blob/354129c229e5b0a1690112512e2526a739953d93/src/scheduler.ts#L591-L606)
 
-旧会话兼容及范围读取。
+指导后空闲仍保留旧尝试停放
 
 <details>
-<summary>查看原文（39行）</summary>
+<summary>查看原文（16行）</summary>
 
 ```text
-function legacyOwnSessionEvents(session: Session): readonly SessionEvent[] {
-  const current = session as unknown as { ownEvents?: () => readonly SessionEvent[] }
-  if (typeof current.ownEvents === 'function') return current.ownEvents.call(session)
-  const legacy = session as unknown as { events?: readonly SessionEvent[]; header: { seedLength?: number } }
-  if (!Array.isArray(legacy.events)) return unsupported('missing ownEvents/legacy session log')
-  return legacy.events.slice(legacy.header.seedLength ?? 0)
+      const next = status === 'running' ? 'working' : 'idle'
+      // Guidance can wake the member without replacing its parked attempt.
+      if (next === 'idle') {
+        const owned = ownedOpenTask(fresh.tasks, current.name)
+        if (owned?.attemptId === undefined) parkedAttempts.delete(agent.id)
+        else parkedAttempts.set(agent.id, owned.attemptId)
+      }
+      if (current.status === next) return
+      current.status = next
+      await writeTeam(stateRoot, fresh)
+    })
+    if (status === 'idle') {
+      await runtime.kickMember(workspace, located.id, member.name)
+      // Wait for the member lane before deciding whether its attempt stayed parked.
+      await notifyParkedAttempt(stateRoot, located.id, agent)
+    }
+```
+
+</details>
+
+**依据 3 · 源码核查**：[src/tools.ts:1725-1743](https://github.com/NanmiCoder/dsh-agent-teams/blob/354129c229e5b0a1690112512e2526a739953d93/src/tools.ts#L1725-L1743)
+
+显式改派时有界进度及旧成员停办标记
+
+<details>
+<summary>查看原文（19行）</summary>
+
+```text
+        const previousAssignee = task.assignee ?? ''
+        const previousMember = (task.status !== 'claimed' && task.status !== 'in_progress')
+          || task.assignee === undefined || task.assignee === CAPTAIN_KEY
+          ? undefined
+          : fresh.members.find(member => member.name === task.assignee && member.status !== 'removed')
+        const progress = previousMember !== undefined && previousMember.name !== target && target !== CAPTAIN_KEY
+          ? task.output?.trim() : undefined
+        invalidateTaskAttempt(task, target, true)
+        if (progress && previousMember !== undefined) {
+          const text = progress.length <= HANDOFF_PROGRESS_LIMIT ? progress
+            : progress.slice(0, HANDOFF_PROGRESS_LIMIT - 1).replace(/[\uD800-\uDBFF]$/u, '') + '…'
+          task.handoffProgress = { from: previousMember.name, attempt: task.attempt ?? 0, to: target, text }
+        }
+        if (previousMember !== undefined) {
+          previousMember.stopping = true
+          task.handoffFromMemberId = previousMember.id
+          await discardMailboxMessages(stateRoot, fresh.id, previousMember.name, (await readUnreadMailbox(stateRoot, fresh.id, previousMember.name)).map(message => message.id))
+        }
+        await writeTeam(stateRoot, fresh)
+```
+
+</details>
+
+**依据 4 · 源码核查**：[src/scheduler.ts:404-422](https://github.com/NanmiCoder/dsh-agent-teams/blob/354129c229e5b0a1690112512e2526a739953d93/src/scheduler.ts#L404-L422)
+
+交接信息只出现在目标接任者票据中
+
+<details>
+<summary>查看原文（19行）</summary>
+
+```text
+          // sees a disposed handle. Fresh pending work remains unparked so a
+          // genuinely lost first delivery can be recovered once.
+          if (recoverOwned) parkedAttempts.set(currentMember.id, attemptId)
+          else parkedAttempts.delete(currentMember.id)
+          currentMember.status = 'working'
+          await writeTeam(stateRoot, fresh)
+          const profileSeedId = taskProfileSeedId(task)
+          const protocol = teamProfileProtocol(fresh)
+          return {
+            taskId: task.id,
+            memberName: currentMember.name,
+            memberId: currentMember.id,
+            attempt: task.attempt ?? 1,
+            attemptId,
+            previousAssignee,
+            ...task.handoffProgress?.to === currentMember.name ? { handoffProgress: task.handoffProgress } : {},
+            recoveredOwned: recoverOwned,
+            ...previousResult === undefined ? {} : { previousResult },
+            ...previousStatus === undefined ? {} : { previousStatus },
+```
+
+</details>
+
+#### 缺口
+
+- 未复现真实宿主中重派、旧执行迟到和重启交错。
+  **影响**：不能承诺绝无同一工作重复。
+  **进一步探讨**：对照仅发指导和显式重派，分别核验邮箱、attempt、前后成员及实际产物。
+
+<a id="research-q02"></a>
+
+<a id="detail-section-12"></a>
+
+### Q02 · 新版宿主及全局查看如何限制访问？
+
+**研究主题**：依赖、兼容与流程、缺陷与关键质疑、工程质量与复用
+
+#### 完整回答
+
+Host Web 入口通过统一认证封装注册。新版优先采用宿主已认证的 peer，拒绝被撤销或明确的非 owner；旧端按连接服务获取请求判定。缺少可用连接服务或调用失败时返回认证不可用，避免在启动窗口直接把视图开放。全局团队 Console 为跨工作区的只读观察面，浏览器用独立 live 与 archive 数据请求，归档失败或视图替换会单独触发重取。以前宿主历史读取分段与旧版兼容路径仍应区分，作者说明新宿主可从 identity-only 描述恢复，这属于需验收的兼容声明。可查看与可控制是两件事，不能用 Console 可见推断某成员已收到邮箱或恢复。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[src/web-routes.ts:110-140](https://github.com/NanmiCoder/dsh-agent-teams/blob/354129c229e5b0a1690112512e2526a739953d93/src/web-routes.ts#L110-L140)
+
+新旧认证入口及缺失时关闭访问
+
+<details>
+<summary>查看原文（31行）</summary>
+
+```text
+function rejectAdmittedPeer(peer: WebAdmittedPeer): 401 | 403 | undefined {
+  if (peer.signal?.aborted === true) return 401
+  if (peer.principal?.kind !== undefined && peer.principal.kind !== 'owner') return 403
+  return undefined
 }
 
-/**
+function resolveRequestRejection(
+  gate: BrowserRequestGate | undefined,
+  req: IncomingMessage,
+  peer: WebAdmittedPeer | undefined,
+): 401 | 403 | 503 | undefined {
+  // Harness 0.2.3+ authenticates auth:'required' routes in WebServer (via Connection's
+  // own fiber) and passes the admitted Peer as the third handler argument (#366).
+  if (peer !== undefined) return rejectAdmittedPeer(peer)
+  // Missing/disposing Connection is an assembly failure, never an
+  // invitation to expose workspace state or accept plan mutations.
+  if (gate === undefined) return 503
+  if (typeof gate.requestRejection === 'function') return gate.requestRejection(req)
+  if (typeof gate.admit === 'function') {
+    try {
+      const admission = gate.admit(req)
+      if ('rejection' in admission) return admission.rejection
+      return rejectAdmittedPeer(admission.peer)
+    } catch {
+      // Calling Connection.admit() from a plugin fiber without injecting
+      // connection.authentication throws a Cordis guard error; fail closed.
+      return 503
+    }
+  }
+  return 503
+}
+```
+
+</details>
+
+**依据 2 · 源码核查**：[src/web-routes.ts:147-166](https://github.com/NanmiCoder/dsh-agent-teams/blob/354129c229e5b0a1690112512e2526a739953d93/src/web-routes.ts#L147-L166)
+
+实际注册执行请求验证
+
+<details>
+<summary>查看原文（20行）</summary>
+
+```text
+export function authenticatedWebRoutes(
+  server: WebRouteHost,
+  connection: () => BrowserRequestGate | undefined,
+): WebRouteHost {
+  return {
+    register(route) {
+      return server.register({
+        ...route,
+        auth: route.auth ?? 'required',
+        async handler(req, res, peer) {
+          const rejection = resolveRequestRejection(connection(), req, peer)
+          if (rejection !== undefined) {
+            res.writeHead(rejection, {
+              'content-type': 'application/json; charset=utf-8',
+              'cache-control': 'no-store',
+            })
+            res.end(JSON.stringify({ error: rejection === 503 ? 'authentication unavailable'
+              : rejection === 401 ? 'unauthorized' : 'forbidden' }))
+            return
+          }
+```
+
+</details>
+
+**依据 3 · 源码核查**：[src/client/team-console-state.ts:423-450](https://github.com/NanmiCoder/dsh-agent-teams/blob/354129c229e5b0a1690112512e2526a739953d93/src/client/team-console-state.ts#L423-L450)
+
+区分活动与归档请求和重取
+
+<details>
+<summary>查看原文（28行）</summary>
+
+```text
+  const tick = async (forceArchive = false): Promise<void> => {
+    if (inFlight || cancelled) return
+    inFlight = true
+    const current = ++generation
+    const request = new AbortController()
+    controller = request
+    const liveTag = stillPublished('live', publishedLive) ? publishedLive?.tag : undefined
+    const archiveReplaced = publishedArchive !== undefined && !stillPublished('archived', publishedArchive)
+    const archiveTag = archiveReplaced ? undefined : publishedArchive?.tag
+    const archiveDueNow = forceArchive
+      || lastArchiveSyncAt === null
+      || archiveReplaced
+      || archiveHadError
+      || now() - lastArchiveSyncAt >= archivePollMs
+    try {
+      const livePromise = fetchRows(CONSOLE_LIVE_URL, liveTag, request.signal)
+      let liveResult: PromiseSettledResult<FetchOutcome>
+      let archiveResult: PromiseSettledResult<FetchOutcome> | undefined
+
+      if (archiveDueNow) {
+        ;[liveResult, archiveResult] = await Promise.allSettled([
+          livePromise,
+          fetchRows(CONSOLE_ARCHIVE_URL, archiveTag, request.signal),
+        ])
+      } else {
+        ;[liveResult] = await Promise.allSettled([livePromise])
+      }
+      if (cancelled || current !== generation) return
+```
+
+</details>
+
+**依据 4 · 源码核查**：[src/harness-compat.ts:424-448](https://github.com/NanmiCoder/dsh-agent-teams/blob/354129c229e5b0a1690112512e2526a739953d93/src/harness-compat.ts#L424-L448)
+
+按宿主能力读取成员自身历史
+
+<details>
+<summary>查看原文（25行）</summary>
+
+```text
  * Search child-owned history in bounded reads on hosts with ranged snapshots.
  * Stop at the first match in the requested direction without copying the full log.
  */
@@ -388,10 +492,135 @@ export function findOwnSessionEvent(
   let cursor: number = order === 'oldest' ? start : end
   while (order === 'oldest' ? cursor < end : cursor > start) {
     const from = order === 'oldest' ? cursor : Math.max(start, cursor - batchSize)
-    const to = order === 'oldest' ? Math.min(end, cursor + batchSize) : cursor
-    const event = search(session.snapshotEvents(from as SessionLogOffset, to as SessionLogOffset))
-    if (event !== undefined) return event
-    cursor = order === 'oldest' ? to : from
+```
+
+</details>
+
+**依据 5 · 作者声明**：[release-notes/v0.1.32.md:3-7](https://github.com/NanmiCoder/dsh-agent-teams/blob/354129c229e5b0a1690112512e2526a739953d93/release-notes/v0.1.32.md#L3-L7)
+
+作者说明宿主代际、冷恢复和 Console 范围
+
+```text
+Harness `0.2.2-rc.5` remains the recommended host, and Harness `0.2.3-alpha.3` is now verified as a preview host across the full Ubuntu and Windows compatibility matrix as well as end-to-end live DeepSeek runs.
+
+- Support Harness `0.2.3-alpha.3` web route authentication (`WebServer` peer admission + fail-closed startup), identity-only `subagent/descriptor` cold resume, and relaxed optional peer ranges (including React 19). [#366](https://github.com/NanmiCoder/dsh-agent-teams/issues/366), [#370](https://github.com/NanmiCoder/dsh-agent-teams/pull/370)
+- Add a cross-workspace global read-only **Team Console** in the sidebar with workspace filtering, decoupled archive polling, accurate archive error reporting, and exact return-to-console navigation. [#363](https://github.com/NanmiCoder/dsh-agent-teams/issues/363), [#368](https://github.com/NanmiCoder/dsh-agent-teams/pull/368), [#373](https://github.com/NanmiCoder/dsh-agent-teams/pull/373), [#374](https://github.com/NanmiCoder/dsh-agent-teams/pull/374)
+- Preserve bounded (2,048-char) worker `handoffProgress` across active member-to-member reassignments, surviving drain retries and delivering only to the intended successor. [#365](https://github.com/NanmiCoder/dsh-agent-teams/issues/365), [#369](https://github.com/NanmiCoder/dsh-agent-teams/pull/369), [#372](https://github.com/NanmiCoder/dsh-agent-teams/pull/372)
+```
+
+#### 缺口
+
+- 没有在当前宿主上验证 Console 实际可见范围与每类拒绝。
+  **影响**：不能泛化为任意部署的工作区隔离。
+  **进一步探讨**：在隔离 Host 确认 owner、已撤销请求、认证未就绪和不同工作区的结果。
+
+<a id="research-q03"></a>
+
+<a id="detail-section-13"></a>
+
+### Q03 · 独立评审和路由状态各能证明什么？
+
+**研究主题**：功能与机制、工程质量与复用
+
+#### 完整回答
+
+实现与复核归属在计划和调度处分别被检查：复核对象与复核者身份进入函数，目标任务与复核者相同会被拒绝。调度还会检查任务类别和依赖，再决定是否可发出。区别于在最后才发现同一人自审，这约束同时覆盖创建与发工路径；独立身份仍不能证明复核质量或真实证据。模型路由汇报应读活动路径，fallback 生效后该工具摘要不会附上失效主路由的推理力度。接续者需要从实际活动输出、证据和事件回读核实运行和审核，不能只看任务卡颜色或模型名。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[src/quality-gates.ts:227-236](https://github.com/NanmiCoder/dsh-agent-teams/blob/354129c229e5b0a1690112512e2526a739953d93/src/quality-gates.ts#L227-L236)
+
+对比实际任务属主与复核人
+
+<details>
+<summary>查看原文（10行）</summary>
+
+```text
+export function reviewAssigneeError(
+  tasks: readonly TeamTask[],
+  reviewedTaskId: string | undefined,
+  assignee: string | undefined,
+): string | undefined {
+  if (!nonemptyString(reviewedTaskId) || !nonemptyString(assignee)) return undefined
+  const reviewed = tasks.find((item) => item.id === reviewedTaskId)
+  if (reviewed?.assignee !== assignee) return undefined
+  return `review assignee "${assignee}" owns reviewed task "${reviewedTaskId}"; assign an independent reviewer`
+}
+```
+
+</details>
+
+**依据 2 · 源码核查**：[src/scheduler.ts:204-215](https://github.com/NanmiCoder/dsh-agent-teams/blob/354129c229e5b0a1690112512e2526a739953d93/src/scheduler.ts#L204-L215)
+
+发工前再检查独立评审
+
+<details>
+<summary>查看原文（12行）</summary>
+
+```text
+function ownedOpenTask(tasks: readonly TeamTask[], memberName: string): TeamTask | undefined {
+  return tasks.find(task => task.assignee === memberName
+    && (task.status === 'claimed' || task.status === 'in_progress'))
+}
+
+function nextReadyTask(tasks: readonly TeamTask[], memberName: string): TeamTask | undefined {
+  const ready = tasks.filter(task => task.status === 'pending'
+    && task.reassigning !== true
+    && unsatisfiedDependencies([...tasks], task.dependencies).length === 0
+    && (task.kind !== 'review' || reviewAssigneeError(tasks, task.reviewedTaskId, memberName) === undefined))
+  return ready.find(task => task.assignee === memberName)
+    ?? ready.find(task => task.assignee === undefined)
+```
+
+</details>
+
+**依据 3 · 源码核查**：[src/tools.ts:1694-1707](https://github.com/NanmiCoder/dsh-agent-teams/blob/354129c229e5b0a1690112512e2526a739953d93/src/tools.ts#L1694-L1707)
+
+改派入口也在写入前校验归属
+
+<details>
+<summary>查看原文（14行）</summary>
+
+```text
+      if (target === '') throw new Error('reassignment assignee must not be empty')
+
+      const revoked = await withTeamLock(teamLockKey(stateRoot, team.id), async () => {
+        const fresh = await requireFreshCaptainTeam(ctx, stateRoot, team.id, captain.id)
+        const task = requireTask(fresh, args.task_id)
+        if (task.status === 'completed') throw new Error(`completed task ${task.id} is immutable and cannot be reassigned`)
+        if (task.kind === 'review') {
+          const independenceError = reviewAssigneeError(fresh.tasks, task.reviewedTaskId, target)
+          if (independenceError !== undefined) throw new Error(independenceError)
+        }
+        if (task.reassigning === true) {
+          const previousMember = fresh.members.find(member => member.id === task.handoffFromMemberId && member.stopping === true)
+          if (task.assignee !== target || previousMember === undefined) throw new Error(`task ${task.id} is already being reassigned`)
+          return { previousAssignee: previousMember.name, previousMember: { ...previousMember }, handoffId: task.handoffId }
+```
+
+</details>
+
+**依据 4 · 源码核查**：[src/members.ts:479-492](https://github.com/NanmiCoder/dsh-agent-teams/blob/354129c229e5b0a1690112512e2526a739953d93/src/members.ts#L479-L492)
+
+活动 fallback 状态不沿用主路线力度
+
+<details>
+<summary>查看原文（14行）</summary>
+
+```text
+function selectionFromMember(member: TeamMember | undefined): MemberLlmSelection | undefined {
+  if (member?.provider === undefined || member.model === undefined) return undefined
+  const provider = (member.activeProvider ?? member.provider).trim()
+  const model = (member.activeModel ?? member.model).trim()
+  if (provider === '' || model === '') return undefined
+  // Effort ids belong to the original model. After a fallback, its own
+  // provider default remains authoritative, including after cold recovery.
+  const reasoningEffort = member.fallbackActive === true ? undefined : member.reasoningEffort?.trim()
+  return {
+    provider,
+    model,
+    ...reasoningEffort === undefined || reasoningEffort === '' ? {} : { reasoningEffort },
+    ...member.fallback === undefined || member.fallbackActive === true ? {} : { fallback: member.fallback },
   }
 ```
 
@@ -399,27 +628,65 @@ export function findOwnSessionEvent(
 
 #### 缺口
 
-- 未测重启、通知恢复和较长会话的表现。
-  **影响**：去重设计不能保证端到端恰好一次投递。
-  **进一步探讨**：分别核队长在线和晚回归时的提醒与邮箱。
+- 独立角色是否能发现实际错误未实证。
+  **影响**：避免同一属主自审仍无法推断验收通过。
+  **进一步探讨**：让非实现成员用同一验收依据独立核对代码或表格，并记录实际反例。
 
-<a id="research-q03"></a>
+<a id="research-q04"></a>
 
-<a id="detail-section-13"></a>
+<a id="detail-section-14"></a>
 
-### Q03 · 只读试用需要什么准备和退出核验？
+### Q04 · 并行需要哪些准备和退出核验？
 
-**研究主题**：依赖、兼容与流程、效果与总成本、采用判断
+**研究主题**：效果与总成本、采用判断
 
 #### 完整回答
 
-首次需要独立且可丢弃的工作区、固定预设与模型，并核宿主权限。启动确认要求非空文本只是工具输入约束，真正能否运行、数据可见及停止行为由宿主能力决定。持续成本包括分工、成员产出核对与队长汇总；故障恢复还要确认在哪次尝试停放及何时真的退出。真实 token、现金和工时未知。仅试无写入任务，若某个成员无法确认停止，则先回宿主查状态而不要结束后立即重派。
+需要可弃工作区、支持成员执行和持久状态的 DSH profile、明确模型和工具约束。包声明支持区间之外，作者发布说明仍推荐 0.2.2-rc.5，对 0.2.3-alpha.3 记录预览验收；本轮没有复跑。启动后插件注册队长和成员工具，状态目录在工作区，首次需配置预设、模型与权限；持续成本来自成员核查、队长去重和整理，故障需要从宿主核对未完成 attempt 与残余进程。建议先观察，限制在读源码或证据对照一类的小任务；不能确认旧成员已停止时不追加派工。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[cordis.patch.yml:10-21](https://github.com/NanmiCoder/dsh-agent-teams/blob/d80316b23d37be49a8521108a20855086a128a3d/cordis.patch.yml#L10-L21)
+**依据 1 · 源码核查**：[package.json:59-84](https://github.com/NanmiCoder/dsh-agent-teams/blob/354129c229e5b0a1690112512e2526a739953d93/package.json#L59-L84)
 
-启用根包及状态位置。
+包声明的运行时范围与 Web 宿主
+
+<details>
+<summary>查看原文（26行）</summary>
+
+```text
+  "engines": {
+    "node": "^22.19.0 || >=24",
+    "dsh": ">=0.1.2-alpha.2"
+  },
+  "publishConfig": {
+    "access": "public",
+    "tag": "latest",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-client-ui-model-selection",
+        "@deepseek-ai/dsh-api-session-controller",
+        "@deepseek-ai/dsh-client-ui-session",
+        "@deepseek-ai/dsh-client-ui-chat"
+      ],
+      "platform": "web"
+    }
+```
+
+</details>
+
+**依据 2 · 源码核查**：[cordis.patch.yml:10-21](https://github.com/NanmiCoder/dsh-agent-teams/blob/354129c229e5b0a1690112512e2526a739953d93/cordis.patch.yml#L10-L21)
+
+工作区状态目录与成员提供器
 
 <details>
 <summary>查看原文（12行）</summary>
@@ -441,117 +708,88 @@ export function findOwnSessionEvent(
 
 </details>
 
-**依据 2 · 源码核查**：[src/tools.ts:1285-1312](https://github.com/NanmiCoder/dsh-agent-teams/blob/d80316b23d37be49a8521108a20855086a128a3d/src/tools.ts#L1285-L1312)
+**依据 3 · 源码核查**：[src/index.ts:201-228](https://github.com/NanmiCoder/dsh-agent-teams/blob/354129c229e5b0a1690112512e2526a739953d93/src/index.ts#L201-L228)
 
-启动门与确认文本。
+真实宿主工具和提示注册
 
 <details>
 <summary>查看原文（28行）</summary>
 
 ```text
-    description: 'Approve and start a staged team plan. Call this only in response to an explicit user approval in a new user turn; never call it during the turn that created or edited the plan. The Web Approve & Run button uses the same runtime directly.',
-    parameters: {
-      confirmation: { type: 'string', required: true, description: 'The user\'s explicit approval statement.' },
-    },
-    output: {
-      schema: {
-        type: 'object',
-        additionalProperties: false,
-        properties: {
-          status: { type: 'string', required: true },
-          team_id: { type: 'string', required: true },
-          members: { type: 'number', required: true },
-          tasks: { type: 'number', required: true },
-        },
-      },
-      render: (_args, value) => [{
-        type: 'text',
-        text: `Team ${value.team_id} approved and running (${value.members} members, ${value.tasks} tasks).`,
-      }],
-    },
-    async execute(args, exec) {
-      if (args.confirmation.trim() === '') throw new Error('explicit user approval text is required')
-      const captain = requireCaptain(exec)
-      const workspace = workspaceOf(captain)
-      const team = await requireCaptainTeam(ctx, workspace, config, captain)
-      const approved = await approveStagedTeam(captain, team.id, exec.signal)
-      return { status: 'running', team_id: approved.teamId, members: approved.members, tasks: approved.tasks }
-    },
+export function apply(ctx: Context, config: Config): void {
+  const resolved: ToolsConfig = {
+    stateDir: config.stateDir ?? '.agent-teams',
+    memberProvider: config.memberProvider ?? 'spawn',
+    memberModel: config.memberModel,
+    memberLlmProvider: config.memberLlmProvider,
+    executionPrompt: config.executionPrompt,
+    fallback: config.fallback,
+    memberMaxDepth: config.memberMaxDepth ?? 0,
+    maxMembers: config.maxMembers ?? 8,
+    profiles: config.profiles ?? {},
+    // Owner configuration is validated once, at mount: an empty or malformed
+    // policy must never reach a member creation path.
+    toolPolicies: parseToolPolicies(config.toolPolicies),
+  }
+
+  // Provider registration is a sibling plugin's effect (`subagent-spawn` /
+  // `subagent-fork` rows), which can land after this mount under the Loader's
+  // concurrent activation — so capability validation happens at the first
+  // member spawn (`spawnMember`), the earliest point the provider list is
+  // settled, rather than here.
+
+  const agentTeamsRuntime = registerAgentTeamsTools(ctx, resolved)
+  installTeamCapabilities(ctx, {
+    stateDir: resolved.stateDir,
+    isPendingMember: agentTeamsRuntime.isPendingMember,
+    order: config.promptSectionOrder,
+    // Keep the bounded profile directory available without extra tool calls.
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[src/tools.ts:557-578](https://github.com/NanmiCoder/dsh-agent-teams/blob/d80316b23d37be49a8521108a20855086a128a3d/src/tools.ts#L557-L578)
+**依据 4 · 作者声明**：[release-notes/v0.1.32.md:3-9](https://github.com/NanmiCoder/dsh-agent-teams/blob/354129c229e5b0a1690112512e2526a739953d93/release-notes/v0.1.32.md#L3-L9)
 
-停止团队的工具入口。
-
-<details>
-<summary>查看原文（22行）</summary>
+作者支持及验证范围
 
 ```text
-export async function haltTeamWork(input: {
-  ctx: Context
-  stateRoot: string
-  teamId: string
-  captain: Agent
-  signal?: AbortSignal
-}): Promise<{ teamName: string; captainSessionId: string; cancelledTasks: number; alreadyHalted: boolean }> {
-  const halted = await withTeamLock(teamLockKey(input.stateRoot, input.teamId), async () => {
-    const fresh = await requireFreshCaptainTeam(input.ctx, input.stateRoot, input.teamId, input.captain.id)
-    if (fresh.halted === true) {
-      return {
-        teamName: fresh.name,
-        captainSessionId: fresh.captainSessionId,
-        cancelledTasks: fresh.tasks.filter((task) => task.status === 'cancelled').length,
-        alreadyHalted: true,
-        members: fresh.members.filter((member) => member.id !== '' && member.status !== 'removed').map((member) => ({ ...member })),
-      }
-    }
-    const now = Date.now()
-    let cancelledTasks = 0
-    for (const task of fresh.tasks) {
-      if (TERMINAL_TASK_STATUSES.includes(task.status)) continue
-```
+Harness `0.2.2-rc.5` remains the recommended host, and Harness `0.2.3-alpha.3` is now verified as a preview host across the full Ubuntu and Windows compatibility matrix as well as end-to-end live DeepSeek runs.
 
-</details>
+- Support Harness `0.2.3-alpha.3` web route authentication (`WebServer` peer admission + fail-closed startup), identity-only `subagent/descriptor` cold resume, and relaxed optional peer ranges (including React 19). [#366](https://github.com/NanmiCoder/dsh-agent-teams/issues/366), [#370](https://github.com/NanmiCoder/dsh-agent-teams/pull/370)
+- Add a cross-workspace global read-only **Team Console** in the sidebar with workspace filtering, decoupled archive polling, accurate archive error reporting, and exact return-to-console navigation. [#363](https://github.com/NanmiCoder/dsh-agent-teams/issues/363), [#368](https://github.com/NanmiCoder/dsh-agent-teams/pull/368), [#373](https://github.com/NanmiCoder/dsh-agent-teams/pull/373), [#374](https://github.com/NanmiCoder/dsh-agent-teams/pull/374)
+- Preserve bounded (2,048-char) worker `handoffProgress` across active member-to-member reassignments, surviving drain retries and delivering only to the intended successor. [#365](https://github.com/NanmiCoder/dsh-agent-teams/issues/365), [#369](https://github.com/NanmiCoder/dsh-agent-teams/pull/369), [#372](https://github.com/NanmiCoder/dsh-agent-teams/pull/372)
+- Report active fallback model routes consistently across `agent_teams_status`, `agent_teams_create`, `agent_teams_edit_plan`, and snapshots while clearing stale primary reasoning effort; clarify delegation depth budgets and scope Host `SubagentDepthError` explanations strictly to active team member lineages. [#319](https://github.com/NanmiCoder/dsh-agent-teams/pull/319), [#351](https://github.com/NanmiCoder/dsh-agent-teams/pull/351), [#372](https://github.com/NanmiCoder/dsh-agent-teams/pull/372), [#374](https://github.com/NanmiCoder/dsh-agent-teams/pull/374)
+- Harden quality gates and lifecycle handling: preserve terminal `failed`/`cancelled` tasks when removing members, restrict `review` targets to `implementation`/`repair`, enforce independent review ownership across creation, scheduling, plan edits, approval, claims, and updates, improve scope collision diagnostics, persist `round`, handle late `agent/error` notes, and verify all 11 event types. [#213](https://github.com/NanmiCoder/dsh-agent-teams/pull/213), [#214](https://github.com/NanmiCoder/dsh-agent-teams/pull/214), [#215](https://github.com/NanmiCoder/dsh-agent-teams/pull/215), [#177](https://github.com/NanmiCoder/dsh-agent-teams/pull/177), [#140](https://github.com/NanmiCoder/dsh-agent-teams/pull/140), [#371](https://github.com/NanmiCoder/dsh-agent-teams/pull/371), [#374](https://github.com/NanmiCoder/dsh-agent-teams/pull/374)
+```
 
 #### 缺口
 
-- 未验证预设可用范围和宿主的停止时间。
-  **影响**：仅建议临时工作区做只读任务。
-  **进一步探讨**：禁写预设下对照投递、停放和终态。
+- 未记录真实并行任务、停机信号和各成员的 token／人工费用。
+  **影响**：不能从发布门禁推算净节省。
+  **进一步探讨**：在同一预设做好工作区和队长审阅记录，关停后核对会话与未决任务。
 
-<a id="research-q04"></a>
+<a id="research-q05"></a>
 
-<a id="detail-section-14"></a>
+<a id="detail-section-15"></a>
 
-### Q04 · 并行是否节省两条独立核查的时间？
+### Q05 · 怎样判断并行有用且没有重复执行？
 
-**研究主题**：新假设与验证
+**研究主题**：新假设与验证、采用判断
 
 #### 完整回答
 
-待验证的假设是尝试级停放和提醒能减少不可见的重复处理。用同两条可核查答案、同模型和材料，对照单会话串行与两成员并行，记录首个可引用证据、总等待、队长整理时间、重复执行和错归属。加入一次指导后恢复与一次真正重派作为负对照。若提醒状态与成员实际执行不同步，或总人工核查不降，保留串行。上下文不支持宣称目前已提效。
+对同样两条可单独验收的核查，比较一个会话串行与队长加两成员并行。记录首条能引用证据的时间、两条都合格的时间、队长复核量、重复执行和错归属。预注册的反例是一条指导唤醒仍必须留在旧 attempt，以及一条跨成员改派必须出现新的目标交接。待验证假设是作用域可回读且保留停放能减少重复工作；若成员实际运行仍难辨、审核不独立或队长整理抵消并行收益，就采用原串行流程。Web Console 的归档刷新和宿主真实输出都要带入确认。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/scheduler.ts:494-522](https://github.com/NanmiCoder/dsh-agent-teams/blob/d80316b23d37be49a8521108a20855086a128a3d/src/scheduler.ts#L494-L522)
+**依据 1 · 源码核查**：[src/scheduler.ts:508-533](https://github.com/NanmiCoder/dsh-agent-teams/blob/354129c229e5b0a1690112512e2526a739953d93/src/scheduler.ts#L508-L533)
 
-提醒关联当前成员、任务和尝试，可作归属判据。
+提醒按尝试的验证依据
 
 <details>
-<summary>查看原文（29行）</summary>
+<summary>查看原文（26行）</summary>
 
 ```text
-  const notifyParkedAttempt = async (stateRoot: string, teamId: string, agent: Agent): Promise<void> => {
-    const prepared = await withTeamLock(teamLockKey(stateRoot, teamId), async () => {
-      const fresh = await readTeam(stateRoot, teamId)
-      const current = fresh?.members.find(candidate => candidate.id === agent.id && candidate.status !== 'removed')
-      if (fresh === undefined || current === undefined || current.status !== 'idle'
-        || fresh.halted === true || fresh.phase === 'staged' || current.stopping === true) return
-      const owned = ownedOpenTask(fresh.tasks, current.name)
-      if (owned?.attemptId === undefined || owned.attemptId !== parkedAttempts.get(agent.id)
-        || owned.reassigning === true) return
       // Mail history, not the process-local park marker, dedupes notices
       // across acknowledgement, re-parking and scheduler replacement.
       const id = `parked-attempt:${JSON.stringify([current.id, owned.id, owned.attemptId])}`
@@ -572,14 +810,91 @@ export async function haltTeamWork(input: {
       appendTeamEvent(ctx, captainSessionOf(ctx, fresh.captainSessionId, agent.session), 'agent-teams/message-sent', {
         teamId: fresh.id,
         messageId: message.id,
+        from: current.name,
+        to: CAPTAIN_KEY,
+        content: message.content,
+        ts: message.ts,
+      })
+      return { captainSessionId: fresh.captainSessionId, members: fresh.members, memberName: current.name, message }
+```
+
+</details>
+
+**依据 2 · 源码核查**：[src/tools.ts:1725-1743](https://github.com/NanmiCoder/dsh-agent-teams/blob/354129c229e5b0a1690112512e2526a739953d93/src/tools.ts#L1725-L1743)
+
+真正改派与旧成员停止标记
+
+<details>
+<summary>查看原文（19行）</summary>
+
+```text
+        const previousAssignee = task.assignee ?? ''
+        const previousMember = (task.status !== 'claimed' && task.status !== 'in_progress')
+          || task.assignee === undefined || task.assignee === CAPTAIN_KEY
+          ? undefined
+          : fresh.members.find(member => member.name === task.assignee && member.status !== 'removed')
+        const progress = previousMember !== undefined && previousMember.name !== target && target !== CAPTAIN_KEY
+          ? task.output?.trim() : undefined
+        invalidateTaskAttempt(task, target, true)
+        if (progress && previousMember !== undefined) {
+          const text = progress.length <= HANDOFF_PROGRESS_LIMIT ? progress
+            : progress.slice(0, HANDOFF_PROGRESS_LIMIT - 1).replace(/[\uD800-\uDBFF]$/u, '') + '…'
+          task.handoffProgress = { from: previousMember.name, attempt: task.attempt ?? 0, to: target, text }
+        }
+        if (previousMember !== undefined) {
+          previousMember.stopping = true
+          task.handoffFromMemberId = previousMember.id
+          await discardMailboxMessages(stateRoot, fresh.id, previousMember.name, (await readUnreadMailbox(stateRoot, fresh.id, previousMember.name)).map(message => message.id))
+        }
+        await writeTeam(stateRoot, fresh)
+```
+
+</details>
+
+**依据 3 · 源码核查**：[src/client/team-console-state.ts:423-450](https://github.com/NanmiCoder/dsh-agent-teams/blob/354129c229e5b0a1690112512e2526a739953d93/src/client/team-console-state.ts#L423-L450)
+
+控制台数据可分开回读
+
+<details>
+<summary>查看原文（28行）</summary>
+
+```text
+  const tick = async (forceArchive = false): Promise<void> => {
+    if (inFlight || cancelled) return
+    inFlight = true
+    const current = ++generation
+    const request = new AbortController()
+    controller = request
+    const liveTag = stillPublished('live', publishedLive) ? publishedLive?.tag : undefined
+    const archiveReplaced = publishedArchive !== undefined && !stillPublished('archived', publishedArchive)
+    const archiveTag = archiveReplaced ? undefined : publishedArchive?.tag
+    const archiveDueNow = forceArchive
+      || lastArchiveSyncAt === null
+      || archiveReplaced
+      || archiveHadError
+      || now() - lastArchiveSyncAt >= archivePollMs
+    try {
+      const livePromise = fetchRows(CONSOLE_LIVE_URL, liveTag, request.signal)
+      let liveResult: PromiseSettledResult<FetchOutcome>
+      let archiveResult: PromiseSettledResult<FetchOutcome> | undefined
+
+      if (archiveDueNow) {
+        ;[liveResult, archiveResult] = await Promise.allSettled([
+          livePromise,
+          fetchRows(CONSOLE_ARCHIVE_URL, archiveTag, request.signal),
+        ])
+      } else {
+        ;[liveResult] = await Promise.allSettled([livePromise])
+      }
+      if (cancelled || current !== generation) return
 ```
 
 </details>
 
 #### 缺口
 
-- 缺实际任务轨迹和成本数据。
-  **影响**：不能推断同时跑成员即可节时。
-  **进一步探讨**：用已知答案对照并核每次提醒和证据归属。
+- 尚无人按同一任务验证上述指标。
+  **影响**：只支持隔离观察，不能据此推荐在互相写同文件的任务并行。
+  **进一步探讨**：以相同模型、输入和质量判据跑两组可弃任务，并记录调度顺序和退出结果。
 
 [返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)

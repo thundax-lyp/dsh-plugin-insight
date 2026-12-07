@@ -1,0 +1,45 @@
+{
+    "repository": "xcw520/dsh-dania-voice",
+    "repository_id": 1424183806,
+    "captured_at": "2026-12-07T02:09:08.030Z",
+    "window_start": "2026-11-07T02:09:08.030Z",
+    "stars": 31,
+    "pushed_at": "2026-11-28T08:36:35Z",
+    "issues": {
+        "open": 0,
+        "closed": 1,
+        "created_30d": 0,
+        "closed_30d": 1,
+        "updated_30d": 1
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-06T08:15:44.326Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "09eda7125f7b12f5c9d070ecce00c5060d2d9026",
+        "blob_sha": "db598ee326cb6d861291f4b77aa70bff261e4c8e",
+        "errors_blob_sha": "69390855a5a29782027f9ed37ecb3caa0bbbceda",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-dania-voice",
+        "captured_at": "2026-12-07T00:18:29.306Z",
+        "window_start": "2026-11-07",
+        "window_end": "2026-12-06",
+        "downloads_30d": 2247,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-07:2026-12-06/dsh-dania-voice",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-10-18T11:34:30.016Z",
+            "captured_at": "2026-12-07T00:18:29.306Z",
+            "source_url": "https://registry.npmjs.org/dsh-dania-voice",
+            "error": null,
+            "latest_version": "1.2.0",
+            "latest_published_at": "2026-11-28T08:55:10.306Z",
+            "latest_error": null
+        }
+    }
+}

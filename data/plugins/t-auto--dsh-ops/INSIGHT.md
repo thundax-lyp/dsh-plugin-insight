@@ -1,18 +1,18 @@
-# DSH 运维工具集
+# dsh-ops
 
 [返回分类](../../views/categories/INFRASTRUCTURE.md) · [返回首页](../../../README.md)
 
-源码版本：[d465b75](https://github.com/T-Auto/dsh-ops/tree/d465b75fc9dbb02934077e4645fdbc3b9fa230f6)
+源码版本：[1caf4df](https://github.com/T-Auto/dsh-ops/tree/1caf4df2ab9d9afb6a67ff69c59770a60665ad21)
 
 <!-- BEGIN META -->
-[![GitHub ★ 6,083](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=6%2C083&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/T-Auto/dsh-ops) [![npm 30d 229,610](https://img.shields.io/static/v1?label=npm+30d&message=229%2C610&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-ops) [![最新发布 2026-11-27](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-27&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-ops)
+[![GitHub ★ 6,153](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=6%2C153&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/T-Auto/dsh-ops) [![npm 30d 207,129](https://img.shields.io/static/v1?label=npm+30d&message=207%2C129&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-ops) [![最新发布 2026-11-27](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-27&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-ops)
 <!-- END META -->
 
-> **功能**：为 DeepSeek Harness 提供多种运维工具模式、本机状态诊断，以及可选的只读侧栏。
+> **功能**：为 DeepSeek Harness 提供本机文件工具、可配置的工具模式和 PTC 预设，并提供作用域诊断与磁盘资源盘点。
 
-> **亮点**：[Q01](#research-q01) 定位可配置宿主装配。[Q02](#research-q02) 确认资源所有权、跳过和非重复累计进入同一只读状态。
+> **亮点**：在各内建模式提供作用域内只读诊断，并将磁盘归属、跳过和父子统计整理为一致的状态输出。[Q01](#research-q01) [Q03](#research-q03)
 
-> **主要限制**：[Q02](#research-q02) 和 [Q03](#research-q03) 的测量有上限，且采集、缓存与只读盘点各有独立边界。实际平台权限无法从配置声明推断。
+> **主要限制**：宿主服务不可用、预算截断和所有者范围都会收窄解释。状态输出足以指导下一步检查，执行和回收还要分别验证。[Q02](#research-q02) [Q03](#research-q03)
 
 **本文目录**
 
@@ -26,10 +26,11 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 这个组合怎样进入宿主，管理员何时需要它？](#detail-section-11)
-  - [Q02 · 只读磁盘状态怎样按所有权列出用量？](#detail-section-12)
-  - [Q03 · 默认与显式启用各带来什么数据和资源负担？](#detail-section-13)
-  - [Q04 · 何时值得观察，怎样验证报告是否有助管理？](#detail-section-14)
+  - [Q01 · 管理员怎样区分已配、可见和能执行？](#detail-section-11)
+  - [Q02 · 新预设注册和宿主根行生命周期如何划分？](#detail-section-12)
+  - [Q03 · 磁盘状态的字节与可回收值如何解读？](#detail-section-13)
+  - [Q04 · 谁适合做只读试用，何时退回宿主？](#detail-section-14)
+  - [Q05 · 按资源归属显示缺口能否降低管理员误报？](#detail-section-15)
 
 <a id="detail-section-1"></a>
 
@@ -39,76 +40,75 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：需要核对 DSH profile 的工具和磁盘资源归属的管理员，可先观察本机只读诊断。
+> **用途**：管理 DSH profile 的人员可先用本机只读状态查看工具可见性和磁盘资源归属。[Q01](#research-q01)
 
-系统文件检查工具和宿主清单已经能观察占用及启用状态。插件增加配置相关分类和局部状态，仍应以管理制度确定启用和留存。
+原生列表和配置能看模块与工具，文件管理器能查逻辑大小。附加价值在同一报告辨认实际作用域、路径归属、缺失与不重复累计。
 
 <a id="detail-section-3"></a>
 
 ### 1.2 能力、流程与成本
 
-**能力**
+#### 能力
 
-| 能力 | 用途 | 条件与边界 |
-|---|---|---|
-| 磁盘状态 | 查看资源归属、部分用量和跳过 | 只读，受扫描上限 |
-| 运维配置 | 明确profile 的启用模式 | 依目标宿主能力 |
-| 可选采集 | 管理会话事件记录 | 须显式允许，保留需另核 |
-
-**流程与依赖**
+| 能力 | 主要用途 | 使用条件与边界 |
+| --- | --- | --- |
+| 工具作用域诊断 | 查看模式、服务与预期工具差异 | 依赖宿主 scope；表面可见不等同实际执行权限 |
+| 磁盘资源盘点 | 识别本机路径归属和父子累计 | 报告可截断或跳过；命令不进行清理 |
+| OPS PTC 预设登记 | 在匹配宿主中提供可选预设 | 缺注册器或片段时不可用；更改默认需独立动作 |
 
 #### 启动与依赖
 
-| 依赖或条件 | 是否必需 | 用途 | 缺失时 |
-|---|---|---|
-| 匹配的 DSH 宿主 | 插件入口必需 | 装运维模式 | 明确低于版本时拒载 |
-| 本地访问许可 | 只读测量必需 | 计量资源 | 跳过并保留不完整 |
-| 宿主可选面板服务 | 对应界面所需 | 提供诊断显示 | 可选行不可用 |
+| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
+| --- | --- | --- | --- |
+| 匹配 DSH 与平台制品 | 宿主必需 | 装配工具和模式 | 校核声明、运行版本和服务状态 |
+| 本地目录读权限 | 盘点必需 | 统计已知范围 | 跳过并区分缺省值 |
+| 宿主预设注册与组件服务 | 相应操作才需 | 登记 OPS 预设 | 只诊断其他入口 |
 
 #### 启动步骤
 
-| 步骤 | 动作 | 验收 |
-|---|---|---|
-| 准备 | 核对独立测试 profile 与组件范围 | 无非预期权限 |
-| 比对 | 用同一测试目录比较只读盘点 | 归属、数量和跳过含义能解释 |
-| 退出 | 不继续启用未知组件 | 回到已核准系统工具 |
+| 步骤 | 执行者与动作 | 成功判据或失败处理 |
+| --- | --- | --- |
+| 准备 | 管理员打开隔离的本机 profile | 核对版本和配置归属 |
+| 核对 | 管理员读工具和临时目录状态 | 明确工具实际存在、路径和覆盖 |
+| 复查 | 管理员对照原生工具列表及文件管理器 | 不完整时保留现有设置 |
 
 #### 成本
 
-| 阶段 | 现金与资源 | 人工与时间 | 未知项 |
-|---|---|---|
-| 首次 | 宿主和制品磁盘开销 | 核对来源与模式 | 安装耗时未知 |
-| 持续 | 本地扫描和结果缓存 | 审阅不完整、保留和工具范围 | 模型和时间收益未测 |
-| 恢复 | 原 profile 与系统工具 | 排查残留状态 | 清理及迁移耗时未核 |
+| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
+| --- | --- | --- | --- |
+| 首次 | 版本和平台制品占用未知 | 核对宿主和来源 | 安装时间未测 |
+| 持续 | 扫描和缓存可能占资源 | 解释预算和不完整样本 | 速度收益未知 |
+| 失败恢复 | 额外维护资源未知 | 核对配置和原预设 | 不对未知归属项清理 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
-|---|---|---|
-| 资源盘点 | 有固定归属、非重复汇总及截断标记 | 各真实主机结果准确度 |
-| 配置理解 | 区分默认与显式开关 | 日常节省工时 |
+| --- | --- | --- |
+| 工具诊断 | 按作用域给出缺失服务和运行条件 | 实际宿主的表现 |
+| 磁盘归属 | 父子统计、跳过与截断明确 | 真实目录覆盖与准确率 |
+| 预设装配 | 单行装配，注册和默认选择可区分 | 平台执行或吞吐收益 |
 
-> **思考**：[Q02](#research-q02) 和 [Q03](#research-q03) 的测量有上限，且采集、缓存与只读盘点各有独立边界。实际平台权限无法从配置声明推断。
+> **思考**：宿主服务不可用、预算截断和所有者范围都会收窄解释。状态输出足以指导下一步检查，执行和回收还要分别验证。[Q02](#research-q02) [Q03](#research-q03)
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q01](#research-q01) 定位可配置宿主装配。[Q02](#research-q02) 确认资源所有权、跳过和非重复累计进入同一只读状态。
+> **亮点**：在各内建模式提供作用域内只读诊断，并将磁盘归属、跳过和父子统计整理为一致的状态输出。[Q01](#research-q01) [Q03](#research-q03)
 
-[Q02](#research-q02) 的嵌套状态体现归属与总量分离，[Q03](#research-q03) 对未读完、不可读和启用采集分别保留证据。
+诊断拥有作用域并按激活清理，磁盘统计复用父桶并保留未覆盖原因，预设加载失败仅对该预设降级。[Q01](#research-q01) [Q02](#research-q02) [Q03](#research-q03)
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-[Q02](#research-q02) 和 [Q03](#research-q03) 的测量有上限，且采集、缓存与只读盘点各有独立边界。实际平台权限无法从配置声明推断。
+宿主服务不可用、预算截断和所有者范围都会收窄解释。状态输出足以指导下一步检查，执行和回收还要分别验证。[Q02](#research-q02) [Q03](#research-q03)
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-[Q04](#research-q04) 建议先核对只读状态；真实宿主与权限边界未确认时保持既有 profile。
+只在你维护的隔离 profile 检查一份工具模式和一个临时目录。结果若不完整，先保留原配置，再用宿主和文件管理器核对；避免依据状态就启动执行或清理。[Q04](#research-q04)
 
 <a id="detail-section-7"></a>
 
@@ -116,18 +116,18 @@
 
 **核查状态**：已检查源码。
 
-源码确认装配、磁盘归属报告和默认范围。实际执行权限、节时、用量及设计假设均未验证。
+固定源码支持宿主、预设、读状态和磁盘统计边界。未验证真实兼容、工具执行、效率和各平台制品。
 
-- 已检查：作者 README、包清单、源码路径 package.json、cordis.patch.yml、src/index.ts、src/cli/disk.ts、src/disk/status.ts、src/disk/measure.ts、src/components/panel/index.ts、README.md 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 src/index.ts、src/integration/diagnostics.ts、src/adapter/dsh/host-floor.ts、src/presets/ops-ptc/register.ts、src/cli/disk.ts、src/disk/measure.ts、src/disk/status.ts、src/components/panel/index.ts、package.json、README.md 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：只做防御性源码核查，覆盖根装配与本机只读诊断。原生命令执行、权限完整性、平台制品及效率未验证。
-- 下一步：在具备权限的合成目录用既有只读工具对照状态、样本和截断，并核对未启用采集时的行为。
+- 边界：核对根装配、作用域诊断、预设生命周期、只读磁盘范围及采集开关。未运行原生 worker、执行工具、访问其他主机或验证平台制品。
+- 下一步：用隔离目录、符号链接与不可读项核对逻辑大小及覆盖误报，再用受控 profile 对照工具状态和原默认回退。[Q04](#research-q04) [Q05](#research-q05)
 
 **分析版本**
 
 - **仓库**：[T-Auto/dsh-ops](https://github.com/T-Auto/dsh-ops)
-- **版本号**：0.5.7（[固定提交 d465b75](https://github.com/T-Auto/dsh-ops/tree/d465b75fc9dbb02934077e4645fdbc3b9fa230f6)）
-- **版本日期**：2026-11-27（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：0.5.7（[固定提交 1caf4df](https://github.com/T-Auto/dsh-ops/tree/1caf4df2ab9d9afb6a67ff69c59770a60665ad21)）
+- **版本日期**：2026-12-03（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -135,9 +135,9 @@
 
 <a id="innovation"></a>
 
-[Q04](#research-q04) 的未验证设想是把范围、跳过原因与字节口径附到每个资源组，有助减少管理员误判。
+试验将截断、父子累计和所有者与每项资源并排显示，检查能否减少重复累计及误判可回收。尚未验证。[Q05](#research-q05)
 
-在具备权限的合成目录用既有只读工具对照状态、样本和截断，并核对未启用采集时的行为。
+用隔离目录、符号链接与不可读项核对逻辑大小及覆盖误报，再用受控 profile 对照工具状态和原默认回退。[Q04](#research-q04) [Q05](#research-q05)
 
 <a id="detail-section-9"></a>
 
@@ -150,12 +150,12 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 149 | 19383 | — | — | 291514 |
+| .md | source | 149 | 19469 | — | — | 294426 |
 | .mjs | source | 73 | 17388 | 12227 | 4283 | — |
 | .mjs | example | 11 | 1815 | 1167 | 544 | — |
-| .ts | source | 261 | 25256 | 18613 | 5643 | — |
-| .tsx | source | 5 | 781 | 634 | 129 | — |
-| .mjs | test | 324 | 52894 | 45424 | 4909 | — |
+| .ts | source | 264 | 25714 | 18925 | 5779 | — |
+| .tsx | source | 5 | 780 | 632 | 130 | — |
+| .mjs | test | 327 | 53597 | 45912 | 5100 | — |
 | .md | example | 1 | 19 | — | — | 100 |
 | .mts | test | 1 | 15 | 11 | 4 | — |
 | .ts | test | 10 | 467 | 362 | 89 | — |
@@ -164,119 +164,180 @@
 
 **活跃度**
 
-[![Issue 未关闭 43](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=43&color=737b86&logo=github)](https://github.com/T-Auto/dsh-ops/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 330](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=330&color=737b86&logo=github)](https://github.com/T-Auto/dsh-ops/issues?q=is%3Aissue+created%3A2026-10-31T07%3A40%3A10.738Z..2026-11-30T07%3A40%3A10.738Z) [![近30天关闭 334](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=334&color=737b86&logo=github)](https://github.com/T-Auto/dsh-ops/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-10-31T07%3A40%3A10.738Z..2026-11-30T07%3A40%3A10.738Z)
+[![Issue 未关闭 52](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=52&color=737b86&logo=github)](https://github.com/T-Auto/dsh-ops/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 167](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=167&color=737b86&logo=github)](https://github.com/T-Auto/dsh-ops/issues?q=is%3Aissue+created%3A2026-11-07T02%3A09%3A08.030Z..2026-12-07T02%3A09%3A08.030Z) [![近30天关闭 174](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=174&color=737b86&logo=github)](https://github.com/T-Auto/dsh-ops/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-07T02%3A09%3A08.030Z..2026-12-07T02%3A09%3A08.030Z)
 
 
 
-统计日期：2026-11-30。
+统计日期：2026-12-07。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：DSH 管理者怎样用源码可查的本地诊断确认工具配置与资源来源，避免把部分统计或默认状态当成权限和性能保证？
+**插件研究总目标**：DSH 管理员怎样分别核对工具作用域、预设装配和磁盘资源归属，识别可用与尚未验证的边界？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 这个组合怎样进入宿主，管理员何时需要它？
+### Q01 · 管理员怎样区分已配、可见和能执行？
 
-**研究主题**：场景与需求、依赖、兼容与流程、功能与机制
+**研究主题**：场景与需求、贡献与相对优势
 
 #### 完整回答
 
-管理员在多个 DSH profile 间切换时，需要核对工具是否按预期装配，以及本地缓存占用由谁管理。根包组合补丁载入同名入口，版本声明含多个系统，但作者区分各平台的宿主本机能力。入口先解析配置和核查宿主版本条件，再按行装配启用的模式、运维诊断和可选组件；客户端另通过发布模块接设置。相较手工查插件清单和磁盘，本研究确认的价值是把装配身份和具体诊断汇到同一插件。真实宿主版本未知时明确保留未知；包内自带平台资源也不等于实际运行。
+面向管理多个 DSH profile 的管理员，代表性任务是理解当前 Agent 为什么没有出现预期工具，并知道下一步是查宿主服务、二进制还是运行模式。人工看 profile 配置能知道意图，但不能反映当前 Agent scope；运行一项工具则可能制造需要清理的结果。包将诊断接到作用域内，列示当前可见工具和缺失宿主服务等原因，根入口向内建模式同样装配诊断。注册及执行均核对当前 Agent 和作用域的归属；若诊断本身不能挂载，应回到宿主日志和配置排查。诊断的合格结果是区分实际可见、预计但缺失和无法得知原因，它不能证明任意执行权限或生产环境实际能运行。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[package.json:15-38](https://github.com/T-Auto/dsh-ops/blob/d465b75fc9dbb02934077e4645fdbc3b9fa230f6/package.json#L15-L38)
+**依据 1 · 源码核查**：[src/index.ts:65-78](https://github.com/T-Auto/dsh-ops/blob/1caf4df2ab9d9afb6a67ff69c59770a60665ad21/src/index.ts#L65-L78)
 
-平台清单、作者能力描述与宿主导出
+内建模式也装配命名诊断。
 
 <details>
-<summary>查看原文（24行）</summary>
+<summary>查看原文（14行）</summary>
 
 ```text
-  "os": [
-    "win32",
-    "linux",
-    "darwin"
-  ],
-  "cpu": [
-    "x64",
-    "arm64"
-  ],
-  "description": "Native file and PTC tools for DSH on Windows x64, Linux x64 and macOS arm64/x64; Windows-only optional Bash payload and host PowerShell integration",
-  "icon": "./docs/assets/icon.png",
-  "keywords": [
-    "dsh",
-    "dsh-plugin",
-    "deepseek-harness",
-    "repository-tools"
-  ],
-  "license": "MIT",
-  "type": "module",
-  "main": "lib/index.js",
-  "exports": {
-    ".": {
-      "default": "./lib/index.js"
-    },
+    for (const mode of MODE_IDS) {
+      const state = config[mode]
+      const effective = resolveModeConfig(effectiveMode(state, config.global, typeof config.other.raw?.pwsh7Link === 'boolean' ? config.other.raw.pwsh7Link : companionVersion({ sweep: false }) !== undefined), mode)
+      await host.plugin({ name: `dsh-ops/consumer-${mode}`, async apply(ctx: Context) {
+        applyResolvedMode(ctx, effective, mode, { enabled: state.enabled,
+          discovery: { ...config.discovery.config, enabled: config.discovery.enabled },
+          dynamic: dynamicForMode(state, config.global) })
+        // Built-in modes answer ops_status too (#753): the named diagnosis used
+        // to exist only behind an external preset row. That covers ops-ptc: the
+        // diagnosis is generic (visible tools, worker resolution, missing host
+        // services) rather than tied to the first-round typed disclosure surface,
+        // so the JSON-directory preset reports the same facts as the other rows.
+        await mountModeDiagnostics(ctx, mode)
+      } })
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[package.json:142-163](https://github.com/T-Auto/dsh-ops/blob/d465b75fc9dbb02934077e4645fdbc3b9fa230f6/package.json#L142-L163)
+**依据 2 · 源码核查**：[src/integration/diagnostics.ts:44-62](https://github.com/T-Auto/dsh-ops/blob/1caf4df2ab9d9afb6a67ff69c59770a60665ad21/src/integration/diagnostics.ts#L44-L62)
 
-客户端和组合绑定
+有宿主服务、worker 和执行形态的分项状态。
 
 <details>
-<summary>查看原文（22行）</summary>
+<summary>查看原文（19行）</summary>
 
 ```text
-    "./client": {
-      "default": "./lib/client.js"
+  if (selected && config?.enabled !== false) {
+    for (const service of ['tools', 'systemPrompt']) if (!ctx.get(service as 'tools')) issue('HOST_SERVICE_UNAVAILABLE', `Required host service ${service} is unavailable; enable it and reload the component.`)
+    const builtins = Boolean(config ? config.files || config.presentation === 'native' && (config.native.allowedTools.length || config.native.alwaysLoaded.length)
+      : mode && enabledModes(ctx).has(mode) && mode !== 'minimal')
+    if (builtins) {
+      try { resolveWorker(config?.core ?? enabledModes(ctx).get(mode!)!) }
+      catch { issue('RUNTIME_UNAVAILABLE', 'Native worker resolution failed. Check binaryPath and the packaged runtime; official alternatives remain available.') }
     }
-  },
-  "bin": {
-    "dsh-ops": "bin/dsh-ops.mjs"
-  },
-  "dsh": {
-    "bundle": {
-      "patch": "./cordis.patch.yml"
-    },
-    "client": {
-      "inject": [
-        "@deepseek-ai/dsh-api-gateway",
-        "@deepseek-ai/dsh-client-ui-renderer",
-        "@deepseek-ai/dsh-client-locale",
-        "@deepseek-ai/dsh-client-ui-plugin-manager",
-        "@deepseek-ai/dsh-client-ui-primitives"
-      ],
-      "platform": "web",
-      "immediately": true
+    if (builtins || config?.shell) for (const service of ['sandboxPolicy', 'subprocess']) if (!ctx.get(service as 'tools')) issue('HOST_SERVICE_UNAVAILABLE', `Execution service ${service} is unavailable; enable it and reload.`)
+    if (config?.shell) {
+      const shell = resolveShells(config.core)
+      if (!shell.bash.available) issue('SHELL_UNAVAILABLE', 'Bash is unavailable. Check bashPath or provision the managed Bash payload.')
+    }
+    if (config) try {
+      const assembly = await inspectPresentation(ctx.get('systemPrompt')!, agent)
+      const ptc = assembly.tools.length === 1 && assembly.tools[0]?.name === 'run_code'
+        && assembly.sections.some(section => section.name === 'tools:ptc-only' && section.text.trim())
+      if (config.presentation === 'ptc' && (!ptc || !ctx.get('ptcRuntime'))) issue('PRESENTATION_MISMATCH', 'PTC requires an available runtime and authoritative run_code-only presentation; a preset name or recommendation is insufficient.')
+      if (config.presentation === 'native' && ptc) issue('PRESENTATION_MISMATCH', 'Native tools are withdrawn in PTC-only presentation. Choose the typed PTC integration or restore Native presentation.')
+```
+
+</details>
+
+**依据 3 · 源码核查**：[src/integration/diagnostics.ts:68-81](https://github.com/T-Auto/dsh-ops/blob/1caf4df2ab9d9afb6a67ff69c59770a60665ad21/src/integration/diagnostics.ts#L68-L81)
+
+区分预期可见与实际列表，缺失不推断为权限拒绝。
+
+<details>
+<summary>查看原文（14行）</summary>
+
+```text
+      // on-demand tier — is never a gap, while a genuinely missing first-round
+      // name still is. Native expectations keep the resolved row contract.
+      const ptc = config.presentation === 'ptc' && config.files
+        ? disclosurePlan(config.ptc, config.residentTools, config.discovery) : undefined
+      const expected = [
+        ...(config.files && config.residentTools && !ptc ? config.residentNames : []),
+        ...(ptc ? [...ptc.firstRound, ...(ptc.loader ? ['load_sdk' as const] : [])] : []),
+        ...(config.shell ? ['bash'] : []),
+        ...(config.presentation === 'native' && config.native.enabled ? ['discover_tools'] : []),
+        ...(config.presentation === 'native' ? config.native.alwaysLoaded : []),
+      ].map(publicToolName)
+      const missing = expected.filter(name => !names.includes(name))
+      if (missing.length) issue('PUBLICATION_UNAVAILABLE', `Configured tools are not visible in this scope: ${missing.join(', ')}. Check component lifecycle and host registration errors; this is not proof of permission denial.`)
     }
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[cordis.patch.yml:9-12](https://github.com/T-Auto/dsh-ops/blob/d465b75fc9dbb02934077e4645fdbc3b9fa230f6/cordis.patch.yml#L9-L12)
+**依据 4 · 源码核查**：[src/integration/diagnostics.ts:98-124](https://github.com/T-Auto/dsh-ops/blob/1caf4df2ab9d9afb6a67ff69c59770a60665ad21/src/integration/diagnostics.ts#L98-L124)
 
-单组合行
-
-```text
-- insert:
-    - id: dsh-ops
-      name: dsh-ops
-      config:
-```
-
-**依据 4 · 源码核查**：[src/index.ts:33-49](https://github.com/T-Auto/dsh-ops/blob/d465b75fc9dbb02934077e4645fdbc3b9fa230f6/src/index.ts#L33-L49)
-
-宿主版本与启用开关
+作用域注册及只读执行的再次核对。
 
 <details>
-<summary>查看原文（17行）</summary>
+<summary>查看原文（27行）</summary>
+
+```text
+export function mountDiagnostics(root: Context, gate: PublicationGate): void {
+  root.inject(['tools'], async ctx => {
+    const entries = new Map<Agent, { fiber: { dispose(): Promise<void> }; dispose?: () => void }>()
+    let stopped = false
+    const ownership = await ownScopes(ctx, 'diagnostics', () => { void reconcile() }, gate.allows)
+    const reconcile = async () => {
+      if (stopped) return
+      for (const [agent, entry] of entries) if (!gate.allows(agent) || !ownership.owns(agent)) {
+        entries.delete(agent); entry.dispose?.(); await entry.fiber.dispose()
+      }
+      for (const agent of ctx.get('agents')?.list?.() ?? []) await attach(agent)
+    }
+    const attach = async (agent: Agent) => {
+      if (stopped || entries.has(agent) || !gate.allows(agent) || !ownership.owns(agent)) return
+      const fiber = agent.ctx.plugin({ inject: ['tools'], apply(scoped) {
+        const dispose = publicationRegistration(scoped, () => scoped.tools.register({ name: publicToolName('status'), description: 'Read current OPS scope publication diagnostics; performs no tool action or activation.',
+          parameters: { type: 'object', properties: {}, additionalProperties: false },
+          output: { schema: { type: 'object' }, render: (_args, value) => [{ type: 'text', text: JSON.stringify(value) }] },
+          execute: async (_args, exec) => {
+            if (stopped || exec.agent !== agent || !entries.has(agent) || !gate.allows(agent) || !ownership.owns(agent)) return { status: 'rejected', error: { code: 'POLICY_DENIED' } }
+            return diagnose(ctx, agent)
+          } }))
+        const entry = entries.get(agent); if (entry) entry.dispose = dispose
+      } })
+      entries.set(agent, { fiber }); await fiber
+    }
+    ctx.on('agent/created', async ({ agent }) => { await attach(agent); return undefined })
+```
+
+</details>
+
+#### 缺口
+
+- 没有真实宿主的工具可见性和实际依赖状态对照。
+  **影响**：不能把诊断结果当作操作授权或运行通过。
+  **进一步探讨**：在自己的隔离 profile 使用只读状态对照宿主工具列表与启用项。
+
+<a id="research-q02"></a>
+
+<a id="detail-section-12"></a>
+
+### Q02 · 新预设注册和宿主根行生命周期如何划分？
+
+**研究主题**：功能与机制、依赖、兼容与流程
+
+#### 完整回答
+
+同一 Cordis 行先解析配置并检查宿主版本，再挂载共享设置、内置模式与按需要启用的模块。版本检查只在版本可识别且低于下限时拒载；未知放行属于容错，不验证整段 semver 兼容范围。预设另由 agentPresets 注入异步加载官方解析器及片段，注册前剔除非该紧凑预设所需条目并要求 PTC executor。缺解析器、片段无定义或出现解析错误，会保留本组件主线而让该预设不可用。注册同一个激活只做一次，若注册返回时作用域已释放则解除注册。主动把该预设设为新会话默认及设置回读属于另一个操作；禁用行时若默认仍指向即将移除的预设才尝试恢复宿主默认。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[src/index.ts:33-64](https://github.com/T-Auto/dsh-ops/blob/1caf4df2ab9d9afb6a67ff69c59770a60665ad21/src/index.ts#L33-L64)
+
+宿主边界与常规装配、独立运行设置。
+
+<details>
+<summary>查看原文（32行）</summary>
 
 ```text
 export async function apply(root: Context, rawConfig: unknown): Promise<void> {
@@ -296,18 +357,11 @@ export async function apply(root: Context, rawConfig: unknown): Promise<void> {
     }
     await host.plugin(module, payload)
   }
-```
-
-</details>
-
-**依据 5 · 源码核查**：[src/index.ts:55-75](https://github.com/T-Auto/dsh-ops/blob/d465b75fc9dbb02934077e4645fdbc3b9fa230f6/src/index.ts#L55-L75)
-
-预设和分模式诊断装配
-
-<details>
-<summary>查看原文（21行）</summary>
-
-```text
+  // The retention sweep is process-wide (it scans the temp directory once per start-up and once
+  // per shutdown), so its validated budget is installed here instead of inside each consumer.
+  const retention = config.resultCache
+  configureResultCacheGc(retention.enabled ? retention.config : undefined)
+  root.effect(() => () => configureResultCacheGc(undefined), 'dsh-ops: result cache retention')
   // The ops-ptc preset is a runtime contribution, not a bundle row: registering it
   // through the host registry means disabling this row can never leave a profile's
   // selected preset dangling. It never blocks the rest of apply.
@@ -318,47 +372,202 @@ export async function apply(root: Context, rawConfig: unknown): Promise<void> {
     // to provide that seam, so the merged row owns it now.
     await host.plugin({ name: 'dsh-ops/runtime-settings',
       apply: (ctx: Context) => mountRuntimeSettings(ctx, { config: () => rawConfig, applyDefaultPreset: () => preset.applyDefault() }) })
-    for (const mode of MODE_IDS) {
-      const state = config[mode]
-      const effective = resolveModeConfig(effectiveMode(state, config.global, typeof config.other.raw?.pwsh7Link === 'boolean' ? config.other.raw.pwsh7Link : companionVersion({ sweep: false }) !== undefined), mode)
-      await host.plugin({ name: `dsh-ops/consumer-${mode}`, async apply(ctx: Context) {
-        applyResolvedMode(ctx, effective, mode, { enabled: state.enabled,
-          discovery: { ...config.discovery.config, enabled: config.discovery.enabled },
-          dynamic: dynamicForMode(state, config.global) })
-        // Built-in modes answer ops_status too (#753): the named diagnosis used
-        // to exist only behind an external preset row.
-        await mountModeDiagnostics(ctx, mode)
-      } })
+```
+
+</details>
+
+**依据 2 · 源码核查**：[src/adapter/dsh/host-floor.ts:89-96](https://github.com/T-Auto/dsh-ops/blob/1caf4df2ab9d9afb6a67ff69c59770a60665ad21/src/adapter/dsh/host-floor.ts#L89-L96)
+
+只比较明确低版本，未知不阻塞。
+
+```text
+export async function assertHostFloor(ctx: Context): Promise<void> {
+  const floor = declaredHostFloor()
+  if (floor === undefined) return
+  const { runtimeVersion: version } = await runtimeVersion(ctx)
+  if (version === 'unknown') return
+  if (versionBelowFloor(version, floor)) {
+    throw new Error(`This dsh-ops build requires DSH ${floor} or newer (package.json engines.dsh); the running host reports ${version}. Upgrade the host runtime instead of reloading this plugin: an older host loads it halfway at best, showing TypeError scope errors backstage and EXECUTOR_UNAVAILABLE in front.`)
+  }
+```
+
+**依据 3 · 源码核查**：[src/presets/ops-ptc/register.ts:441-457](https://github.com/T-Auto/dsh-ops/blob/1caf4df2ab9d9afb6a67ff69c59770a60665ad21/src/presets/ops-ptc/register.ts#L441-L457)
+
+预设文件缺失和解析失败降级。
+
+<details>
+<summary>查看原文（17行）</summary>
+
+```text
+export async function readOpsPtcDefinition(options: RegistrationOptions, root: Context): Promise<PresetDefinition | undefined> {
+  try {
+    const load = options.load ?? await hostLoader(options)
+    if (load === undefined) {
+      warn(options, root, `dsh-ops: cannot resolve ${APP_BOOT} from this plugin or the running host; the ops-ptc preset stays unavailable.`)
+      return undefined
+    }
+    const definition = definitionFromPatches(load(BIN_NAME, options.file ?? FRAGMENT_FILE))
+    if (definition === undefined) {
+      warn(options, root, `dsh-ops: preset fragment ${options.file ?? FRAGMENT_FILE} declares no ops-ptc preset; the preset stays unavailable.`)
+      return undefined
+    }
+    return definition
+  } catch (error) {
+    warn(options, root, `dsh-ops: cannot read the ops-ptc preset fragment: ${errorText(error)}; the preset stays unavailable.`)
+    return undefined
+  }
+```
+
+</details>
+
+**依据 4 · 源码核查**：[src/presets/ops-ptc/register.ts:479-502](https://github.com/T-Auto/dsh-ops/blob/1caf4df2ab9d9afb6a67ff69c59770a60665ad21/src/presets/ops-ptc/register.ts#L479-L502)
+
+注入去重与默认预设租约的生命周期。
+
+<details>
+<summary>查看原文（24行）</summary>
+
+```text
+  root.inject(['agentPresets'], ctx => {
+    const registry = service<PresetRegistry>(ctx, 'agentPresets')
+    if (registry === undefined || typeof registry.register !== 'function') return
+    // One registration per injection: the same activation cannot register twice,
+    // while a remount injects a fresh child and registers again.
+    const activation: object = ctx.fiber ?? ctx
+    if (registered.has(activation)) return
+    registered.add(activation)
+    const slot: Slot = { disposed: false }
+    ctx.effect(() => () => {
+      slot.disposed = true
+      if (live.ctx === ctx) { live.ctx = undefined; live.registry = undefined }
+      releaseRegistration(ctx, slot, options)
+    }, 'dsh-ops: ops-ptc preset')
+    void activate(ctx, registry, slot, options, live, served).catch(error => {
+      warn(options, ctx, `dsh-ops: cannot register the ops-ptc agent preset: ${errorText(error)}; the preset stays unavailable.`)
+    })
+  })
+  // The lease below is the row's own lifetime: the Loader reuses a row's fiber
+  // across a config remount, so a remount never fires it. It fires when the row
+  // is disabled or unloaded — the one moment the profile can be left naming a
+  // preset that no longer exists (#928).
+  root.effect(() => () => { void restoreLeftoverDefault(served, options) }, 'dsh-ops: ops-ptc preset default lease')
+  return { applyDefault: () => applyDefaultPreset(live, options) }
+```
+
+</details>
+
+**依据 5 · 源码核查**：[src/presets/ops-ptc/register.ts:515-529](https://github.com/T-Auto/dsh-ops/blob/1caf4df2ab9d9afb6a67ff69c59770a60665ad21/src/presets/ops-ptc/register.ts#L515-L529)
+
+注册要求执行器，释放时撤销成功登记。
+
+<details>
+<summary>查看原文（15行）</summary>
+
+```text
+  const definition = await readOpsPtcDefinition(options, ctx)
+  if (definition === undefined || slot.disposed) return
+  // The compact OPS PTC preset keeps only agent identity, instructions, time
+  // context and the PTC executor; the JSON directory is the whole tool surface.
+  const keep = new Set(['persona', 'agent-instructions', 'time-context', 'tool-executor-ptc'])
+  const plugins = definition.plugins.filter(plugin => keep.has(plugin.id ?? ''))
+  if (!plugins.some(plugin => plugin.id === 'tool-executor-ptc')) throw new Error('PTC executor is missing')
+  // A failed registration leaves the default preset exactly as it was: this row
+  // never points new sessions at a preset it could not register.
+  const release = await registry.register({ ...definition, plugins })
+  if (slot.disposed) {
+    await release()
+    return
+  }
+  slot.release = release
+```
+
+</details>
+
+**依据 6 · 源码核查**：[src/presets/ops-ptc/register.ts:218-233](https://github.com/T-Auto/dsh-ops/blob/1caf4df2ab9d9afb6a67ff69c59770a60665ad21/src/presets/ops-ptc/register.ts#L218-L233)
+
+显式更新默认与读回结果。
+
+<details>
+<summary>查看原文（16行）</summary>
+
+```text
+async function applyDefaultPreset(live: LiveRegistration, options: RegistrationOptions): Promise<PresetDefaultAction> {
+  const { ctx, registry } = live
+  if (ctx === undefined || registry === undefined) {
+    return { status: 'unavailable',
+      message: 'the OPS (PTC) preset is not registered right now (the dsh-ops row is disabled or still starting), so the default preset was not changed' }
+  }
+  const before = currentDefault(registry)
+  if (before === PRESET_ID) return { status: 'no-update', message: 'new sessions already default to OPS (PTC)', defaultPreset: before }
+  const failure = await writeSelectedDefault(ctx, PRESET_ID)
+  if (failure !== undefined) {
+    warn(options, ctx, `dsh-ops: ${failure}.`)
+    return { status: 'failed', message: failure }
+  }
+  const after = currentDefault(registry)
+  if (after !== PRESET_ID) return { status: 'failed', message: `the host did not keep the new default (it reports ${after ?? 'no default'})` }
+  return { status: 'applied', message: 'new sessions now default to OPS (PTC)', defaultPreset: after }
+```
+
+</details>
+
+**依据 7 · 源码核查**：[src/presets/ops-ptc/register.ts:275-293](https://github.com/T-Auto/dsh-ops/blob/1caf4df2ab9d9afb6a67ff69c59770a60665ad21/src/presets/ops-ptc/register.ts#L275-L293)
+
+退出时仅处理指向自身的默认项。
+
+<details>
+<summary>查看原文（19行）</summary>
+
+```text
+ * remediation instead of guessing.
+ * @param served - the last registration this row served.
+ * @param options - test seams; production passes none.
+ */
+async function restoreLeftoverDefault(served: LiveRegistration, options: RegistrationOptions): Promise<void> {
+  const { ctx, registry } = served
+  if (ctx === undefined || registry === undefined) return
+  if (currentDefault(registry) !== PRESET_ID) return
+  const fallback = hostDefaultOf(registry)
+  if (fallback === undefined) {
+    warn(options, ctx, 'dsh-ops: the profile still names the removed ops-ptc preset as its default; choose another default on the host settings page.')
+    return
+  }
+  const failure = await writeSelectedDefault(ctx, fallback, served.settings)
+  if (failure !== undefined) {
+    warn(options, ctx, `dsh-ops: ${failure}; the profile still names the removed ops-ptc preset, so new sessions may fail to compose until another default is chosen.`)
+    return
+  }
+  warn(options, ctx, `dsh-ops: restored the default agent preset to ${fallback}, because the ops-ptc preset was removed with this row.`)
 ```
 
 </details>
 
 #### 缺口
 
-- 未运行指定宿主、系统制品或设置面
-  **影响**：没有依据说所有平台具有同一能力
-  **进一步探讨**：在受管测试 profile 核对版本、显示模式与所有启用项
+- 未执行目标 profile 装配、旧宿主拒载或设为默认后的退出。
+  **影响**：只能确认预设注册和默认更新各自的源码条件，不能推断实际 PTC 执行。
+  **进一步探讨**：用测试 profile 分别记录注册、禁用以及原默认仍可用的结果。
 
-<a id="research-q02"></a>
+<a id="research-q03"></a>
 
-<a id="detail-section-12"></a>
+<a id="detail-section-13"></a>
 
-### Q02 · 只读磁盘状态怎样按所有权列出用量？
+### Q03 · 磁盘状态的字节与可回收值如何解读？
 
-**研究主题**：功能与机制、贡献与相对优势、工程质量与复用
+**研究主题**：工程质量与复用、缺陷与关键质疑
 
 #### 完整回答
 
-本地磁盘命令仅接受状态动作，经同一配置读取测量结果，然后选择文本或 JSON 呈现。状态模块解析宿主目录、临时目录和工作区，按资源定义测量并输出所有者、类别、跳过、截断、可回收推断及阻断原因。嵌套桶复用父测量，汇总排除它们，避免重复相加。状态模块的保留配置只是已校验的报告契约，汇总与删除动作应区分。对比简单 du，这增加清楚的所有者边界及不完整标记，但分配结果取决于本轮命中的本地分类规则。
+CLI 磁盘状态解析配置后只生成状态报告。遍历明确目标时按 lstat 的文件大小计入字节，跳过符号链接、不可读项及预算不足的范围；这是逻辑字节读数而非实际占用块或整盘总量。资源父分类只扫描一次，子分类从桶读取，累加只取顶层以避免叠加。只有特定受管缓存提供可回收证据，其他资源的本次可回收值不能理解为无占用。根入口内结果缓存保留设置和面板采集另有生命周期；采集关闭提前返回，开启才监听会话事件，不能以只读状态命令推断后两条路径也不会写状态。旧快照的测量代码与本轮相同；新版本的预设注册变化不影响这套计量口径。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/cli/disk.ts:29-55](https://github.com/T-Auto/dsh-ops/blob/d465b75fc9dbb02934077e4645fdbc3b9fa230f6/src/cli/disk.ts#L29-L55)
+**依据 1 · 源码核查**：[src/cli/disk.ts:29-54](https://github.com/T-Auto/dsh-ops/blob/1caf4df2ab9d9afb6a67ff69c59770a60665ad21/src/cli/disk.ts#L29-L54)
 
-仅提供状态报告、结构与失败返回
+该入口不接受其他动作，只读查询与渲染。
 
 <details>
-<summary>查看原文（27行）</summary>
+<summary>查看原文（26行）</summary>
 
 ```text
 export function commandDisk(options: DiskCommandOptions = {}): number {
@@ -387,30 +596,72 @@ export function commandDisk(options: DiskCommandOptions = {}): number {
   } catch (error) {
     console.error('dsh-ops disk: the status report could not be produced: ' + errorMessage(error))
     return 1
-  }
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[src/disk/status.ts:135-174](https://github.com/T-Auto/dsh-ops/blob/d465b75fc9dbb02934077e4645fdbc3b9fa230f6/src/disk/status.ts#L135-L174)
+**依据 2 · 源码核查**：[src/disk/measure.ts:127-168](https://github.com/T-Auto/dsh-ops/blob/1caf4df2ab9d9afb6a67ff69c59770a60665ad21/src/disk/measure.ts#L127-L168)
 
-解析状态范围和资源行
+明确预算、软链、不可读项及逻辑字节口径。
 
 <details>
-<summary>查看原文（40行）</summary>
+<summary>查看原文（42行）</summary>
 
 ```text
-export function diskStatus(options: DiskStatusOptions = {}): DiskStatusReport {
-  const now = options.now ?? Date.now
-  const home = path.resolve(options.home ?? dshHome())
-  const tempRoot = path.resolve(options.tempRoot ?? os.tmpdir())
-  const workspace = path.resolve(options.workspace ?? process.cwd())
-  const config = options.config ?? DEFAULT_DISK_CONFIG
-  const platform = options.platform ?? process.platform
-  const ctx: DiskContext = { home, tempRoot, workspace, platform, config, ...(options.bashFile === undefined ? {} : { bashFile: options.bashFile }) }
-  const measured = new Map<string, Measure>()
-  const targetsByResource = new Map<string, string[]>()
-  const rows: DiskResourceReport[] = []
+      noteSkip(result, { path: directory, reason: 'unreadable', code: errorCode(error) }, skipLimit)
+      return true
+    }
+    for (const entry of entries.sort((left, right) => (left.name < right.name ? -1 : left.name > right.name ? 1 : 0))) {
+      if (visited >= maxEntries) {
+        if (!result.truncated) noteSkip(result, { path: directory, reason: 'entry-budget', code: null }, skipLimit)
+        result.truncated = true
+        return false
+      }
+      visited += 1
+      const child = path.join(directory, entry.name)
+      if (!insideRoot(child, resolved)) {
+        noteSkip(result, { path: child, reason: 'out-of-root', code: null }, skipLimit)
+        continue
+      }
+      let childInfo
+      try {
+        childInfo = fs.lstatSync(child)
+      } catch (error) {
+        noteSkip(result, { path: child, reason: 'unreadable', code: errorCode(error) }, skipLimit)
+        continue
+      }
+      if (childInfo.isSymbolicLink()) {
+        noteSkip(result, { path: child, reason: 'symlink', code: null }, skipLimit)
+        continue
+      }
+      if (childInfo.isFile()) {
+        result.bytes += childInfo.size
+        result.files += 1
+        if (childInfo.mtimeMs < oldest) oldest = childInfo.mtimeMs
+        continue
+      }
+      if (!childInfo.isDirectory()) {
+        noteSkip(result, { path: child, reason: 'unreadable', code: null }, skipLimit)
+        continue
+      }
+      if (childInfo.mtimeMs < oldest) oldest = childInfo.mtimeMs
+      if (depth >= maxDepth) {
+        noteSkip(result, { path: child, reason: 'depth-budget', code: null }, skipLimit)
+        continue
+      }
+      if (!walk(child, depth + 1)) return false
+```
+
+</details>
+
+**依据 3 · 源码核查**：[src/disk/status.ts:146-191](https://github.com/T-Auto/dsh-ops/blob/1caf4df2ab9d9afb6a67ff69c59770a60665ad21/src/disk/status.ts#L146-L191)
+
+子桶、跳过信息、顶层总量和单类回收证据。
+
+<details>
+<summary>查看原文（46行）</summary>
+
+```text
   for (const spec of RESOURCES) {
     if (spec.nested !== undefined) continue
     const targets = spec.resolve(ctx)
@@ -440,18 +691,7 @@ export function diskStatus(options: DiskStatusOptions = {}): DiskStatusReport {
       ageMs: source.ageMs, reclaimableBytes: reclaim.reclaimableBytes, reclaimBlocked: reclaim.blocked,
       truncated: source.truncated, skippedCount: source.skippedCount, skipped: source.skipped,
     })
-```
-
-</details>
-
-**依据 3 · 源码核查**：[src/disk/status.ts:176-199](https://github.com/T-Auto/dsh-ops/blob/d465b75fc9dbb02934077e4645fdbc3b9fa230f6/src/disk/status.ts#L176-L199)
-
-非重复计数及报告边界
-
-<details>
-<summary>查看原文（24行）</summary>
-
-```text
+  }
   const top = rows.filter((row) => RESOURCES.find((spec) => spec.id === row.id)?.nested === undefined)
   const byCategory: Record<string, number> = {}
   for (const category of CATEGORIES) byCategory[category] = 0
@@ -468,147 +708,30 @@ export function diskStatus(options: DiskStatusOptions = {}): DiskStatusReport {
       files: top.reduce((sum, row) => sum + row.files, 0),
       count: top.reduce((sum, row) => sum + row.count, 0),
       reclaimableBytes: top.reduce((sum, row) => sum + row.reclaimableBytes, 0),
-      byCategory,
-    },
-    notes: [
-      'read-only: disk status creates, deletes and renames nothing',
-      'nested rows (R3, R4, R11) are counted inside their parent and excluded from totals',
-      'host-owned R7 is reported only; this plugin never cleans another provider',
-      'retention keys are a validated contract only; this release does not evict anything',
-    ],
 ```
 
 </details>
 
-#### 缺口
+**依据 4 · 源码核查**：[src/index.ts:50-54](https://github.com/T-Auto/dsh-ops/blob/1caf4df2ab9d9afb6a67ff69c59770a60665ad21/src/index.ts#L50-L54)
 
-- 未验证所有操作系统类别映射及实际块占用
-  **影响**：不可把名义字节当完整回收量
-  **进一步探讨**：使用虚构小目录及批准的只读统计工具逐项比对
-
-<a id="research-q03"></a>
-
-<a id="detail-section-13"></a>
-
-### Q03 · 默认与显式启用各带来什么数据和资源负担？
-
-**研究主题**：缺陷与关键质疑、效果与总成本、工程质量与复用
-
-#### 完整回答
-
-磁盘扫描先核目录边界，报告跳过符号链接、不可读条目和访问上限。大目录可能部分计量，文件字号是报告逻辑大小。默认保留结果缓存的两个总预算为零，注释指默认巡检只回收没有数据的旧根；这与只读磁盘扫描互相独立。可选面板默认关闭，只有启用且允许采集，才向会话事件注册收集器，并受每字段字符和会话字节范围约束。开启采集前仍应查信息分级、保留和卸载后的本地文件；停止监听不会自行证明所有既有内容消失。作者的 token 和性能说法取决于具体任务、模型和宿主，未用作采用收益。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[src/disk/measure.ts:93-135](https://github.com/T-Auto/dsh-ops/blob/d465b75fc9dbb02934077e4645fdbc3b9fa230f6/src/disk/measure.ts#L93-L135)
-
-路径限制、跳过与扫描上限
-
-<details>
-<summary>查看原文（43行）</summary>
+结果缓存回收预算是独立于盘点的宿主设置。
 
 ```text
-  const boundary = options.boundary
-  const resolved = path.resolve(root)
-  if (boundary !== undefined && !insideRoot(resolved, boundary)) {
-    noteSkip(result, { path: resolved, reason: 'out-of-root', code: null }, skipLimit)
-    return result
-  }
-  let info
-  try {
-    info = fs.lstatSync(resolved)
-  } catch (error) {
-    const code = errorCode(error)
-    if (code !== 'ENOENT' && code !== 'ENOTDIR') noteSkip(result, { path: resolved, reason: 'unreadable', code }, skipLimit)
-    return result
-  }
-  if (info.isSymbolicLink()) {
-    noteSkip(result, { path: resolved, reason: 'symlink', code: null }, skipLimit)
-    return result
-  }
-  if (!info.isDirectory()) {
-    if (info.isFile()) {
-      result.bytes = info.size
-      result.files = 1
-      result.count = 1
-      result.ageMs = Math.max(0, now() - info.mtimeMs)
-    } else noteSkip(result, { path: resolved, reason: 'unreadable', code: null }, skipLimit)
-    return result
-  }
-  let visited = 0
-  let oldest = info.mtimeMs
-  const walk = (directory: string, depth: number): boolean => {
-    let entries: fs.Dirent[]
-    try {
-      entries = fs.readdirSync(directory, { withFileTypes: true })
-    } catch (error) {
-      noteSkip(result, { path: directory, reason: 'unreadable', code: errorCode(error) }, skipLimit)
-      return true
-    }
-    for (const entry of entries.sort((left, right) => (left.name < right.name ? -1 : left.name > right.name ? 1 : 0))) {
-      if (visited >= maxEntries) {
-        if (!result.truncated) noteSkip(result, { path: directory, reason: 'entry-budget', code: null }, skipLimit)
-        result.truncated = true
-        return false
-      }
+  // The retention sweep is process-wide (it scans the temp directory once per start-up and once
+  // per shutdown), so its validated budget is installed here instead of inside each consumer.
+  const retention = config.resultCache
+  configureResultCacheGc(retention.enabled ? retention.config : undefined)
+  root.effect(() => () => configureResultCacheGc(undefined), 'dsh-ops: result cache retention')
 ```
 
-</details>
+**依据 5 · 源码核查**：[src/components/panel/index.ts:22-36](https://github.com/T-Auto/dsh-ops/blob/1caf4df2ab9d9afb6a67ff69c59770a60665ad21/src/components/panel/index.ts#L22-L36)
 
-**依据 2 · 源码核查**：[cordis.patch.yml:61-83](https://github.com/T-Auto/dsh-ops/blob/d465b75fc9dbb02934077e4645fdbc3b9fa230f6/cordis.patch.yml#L61-L83)
-
-结果缓存、面板、TUI 与磁盘留存默认值
+面板采集仅在启用时订阅并可停止。
 
 <details>
-<summary>查看原文（23行）</summary>
+<summary>查看原文（15行）</summary>
 
 ```text
-        # Result-cache retention. The aggregate budgets stay 0 (report only): the default sweep
-        # only reclaims roots whose cache data is already gone. maxAgeMs is the idle grace that
-        # protects another live host sharing the temp directory.
-        resultCache:
-          enabled: true
-          maxRoots: 0
-          maxTotalBytes: 0
-          maxAgeMs: 3600000
-          sweepEnabled: true
-        panel:
-          enabled: false
-        tui:
-          enabled: false
-        # Read-only disk ownership reporting. The retention block is a validated
-        # contract only: this release evicts nothing.
-        disk:
-          status:
-            includeRepository: false
-            maxEntries: 5000
-          retention:
-            enabled: false
-            maxAgeDays: 0
-            maxBytes: 0
-```
-
-</details>
-
-**依据 3 · 源码核查**：[src/components/panel/index.ts:11-36](https://github.com/T-Auto/dsh-ops/blob/d465b75fc9dbb02934077e4645fdbc3b9fa230f6/src/components/panel/index.ts#L11-L36)
-
-采集许可、范围和注册释放
-
-<details>
-<summary>查看原文（26行）</summary>
-
-```text
-export const Config = settingsConfig(value => resolvePanelConfig(configObject(value)), {
-  capture: editable('boolean', 'Capture when this row is enabled. Legacy false remains off until explicitly changed to true.'),
-  textLimit: editable('number', 'Maximum characters retained per text field (64–100000).'),
-  maxSessionBytes: editable('number', 'Maximum bytes per session document (65536–268435456).'),
-})
-function pluginVersion(): string | undefined {
-  try {
-    const value: unknown = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8'))
-    return value && typeof value === 'object' && 'version' in value && typeof value.version === 'string' ? value.version : undefined
-  } catch { return undefined }
-}
 export function apply(ctx: Context, rawConfig: unknown): void {
   if (retiredLegacyRow(ctx, 'panel')) return
   const config = resolvePanelConfig(configObject(rawConfig))
@@ -628,9 +751,45 @@ export function apply(ctx: Context, rawConfig: unknown): void {
 
 </details>
 
-**依据 4 · 作者声明**：[README.md:23-31](https://github.com/T-Auto/dsh-ops/blob/d465b75fc9dbb02934077e4645fdbc3b9fa230f6/README.md#L23-L31)
+#### 缺口
 
-作者效率主张与模式范围
+- 未实际核对目标平台中的目录归属及不可读样本。
+  **影响**：真实机器上的不完整汇总不能作为清理凭据。
+  **进一步探讨**：用隔离目录中已知文件尺寸、软链和不可读项，与状态输出人工清单对照。
+
+<a id="research-q04"></a>
+
+<a id="detail-section-14"></a>
+
+### Q04 · 谁适合做只读试用，何时退回宿主？
+
+**研究主题**：效果与总成本、采用判断
+
+#### 完整回答
+
+已经在维护 DSH profile 的开发者或管理员，可以用隔离环境核对一份模式配置和一份已知大小的临时目录。先确认实际宿主版本，再看工具作用域诊断与磁盘报告是否能解释权限缺失、资源父子关系及截断。若当前宿主不符合支持线、无法说明目录归属或报告不完整，就保留原 profile 并以原生列表和文件管理器核对。初始成本是环境、包与平台制品核对；持续成本是受限文件扫描、排查日志以及可能的缓存占用；恢复成本取决于是否曾独立启用采集、切换默认或引入额外制品。试用阶段始终保留原预设，不因说明中的 token 收益而启用其他执行能力。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[package.json:272-280](https://github.com/T-Auto/dsh-ops/blob/1caf4df2ab9d9afb6a67ff69c59770a60665ad21/package.json#L272-L280)
+
+包声明的实际 DSH 支持范围。
+
+```text
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "typescript": "6.0.3",
+    "yaml": "^2.9.1"
+  },
+  "engines": {
+    "node": "^22.19 || >=24",
+    "dsh": ">=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.2"
+  }
+```
+
+**依据 2 · 作者声明**：[README.md:23-31](https://github.com/T-Auto/dsh-ops/blob/1caf4df2ab9d9afb6a67ff69c59770a60665ad21/README.md#L23-L31)
+
+作者描述平台工具和效率目标，不能代替同条件运行。
 
 ```text
 以提高token效率为目的，提供新增的ops系列工具并隐藏部分官方工具为方案的插件，低改动面，低侵入性，与其他插件广泛兼容。
@@ -644,34 +803,77 @@ export function apply(ctx: Context, rawConfig: unknown): void {
 - PTC SDK 目录包含 18 个 API：15 个文件/文档工具，加批处理、结果引用和加载器。
 ```
 
+**依据 3 · 作者声明**：[README.md:95-109](https://github.com/T-Auto/dsh-ops/blob/1caf4df2ab9d9afb6a67ff69c59770a60665ad21/README.md#L95-L109)
+
+作者区分 profile 状态、平台制品和可选只读侧栏。
+
+<details>
+<summary>查看原文（15行）</summary>
+
+````text
+npx --yes dsh-ops@latest status --profile desktop
+npx --yes dsh-ops@latest uninstall --profile desktop
+```
+
+把 `desktop` 换成 `web` 或 `tui` 即可。也可在市场卸载，或执行官方 `dsh plugin --profile ... remove dsh-ops`。随包二进制由 profile 的包管理器管理；显式 provision 的副本不会随 npm 卸载，先查看 `dsh-ops bash-runtime status`，再用 `dsh-ops bash-runtime remove --dry-run` 预览、`remove --yes` 确认。不要误删系统 shell、其它 profile 或共享缓存。详见[二进制位置与更新清理](docs/升级与卸载.md#二进制位置与更新清理)。
+
+旧版显式 provision 的 `<DSH_HOME>/dsh-ops/` 文件（provision 的 shell，以及早期版本可 provision 的 FastCtx 运行时）需单独清理：`npx --yes dsh-ops@latest uninstall --yes`。已移除的后台组件留下的 `~/.fastctx/` 状态默认不删；需要时显式加 `--purge-fastctx`。
+
+组件 bundle 只插入一个 `dsh-ops` 行：其中按预设配置常驻、动态加载、Bash、文件替换与宿主 PowerShell 隐藏，并可通过 `presets` 显式接入自定义消费者。内置与外部预设共用装配流程。旧 `mode-*`、`discovery`、`compat`、`panel`、`tui` 及更早的 `shell`、`file`、`ptc`、`hide-official` 行覆盖须迁入单行；兼容开关已移除，改用各项隐藏开关。见[配置参考](docs/配置参考.md)。
+
+原 `dsh-ops/background` 组件（FastCtx 后台任务）已移除。仍保留该行的 profile 照常加载：该行不发布任何工具，只记录一条警告，可直接删除。
+
+## 可选 OPS 只读侧栏
+
+在 dsh-TUI 中启用 `dsh-ops/tui` 行并重启，即可添加 OPS 侧栏；不抢焦点，不执行额外工具调用。没有 `tuiPanels` 的宿主仅让该可选行等待，不影响其它组件。见 [侧栏说明](docs/tui-panel.zh.md)。 聚焦后可用 `f` 筛选、`n`/`p` 本地翻页、`a` 确认跨会话提醒；只浏览有界保留元数据，不拉取结果分页。
+````
+
+</details>
+
+**依据 4 · 源码核查**：[src/disk/status.ts:194-199](https://github.com/T-Auto/dsh-ops/blob/1caf4df2ab9d9afb6a67ff69c59770a60665ad21/src/disk/status.ts#L194-L199)
+
+只读报告和宿主管理资源边界。
+
+```text
+    notes: [
+      'read-only: disk status creates, deletes and renames nothing',
+      'nested rows (R3, R4, R11) are counted inside their parent and excluded from totals',
+      'host-owned R7 is reported only; this plugin never cleans another provider',
+      'retention keys are a validated contract only; this release does not evict anything',
+    ],
+```
+
 #### 缺口
 
-- 制品、实际文本保留范围和各平台扫描成本未复核
-  **影响**：默认关掉面板仍需确认缓存和权限，实际收益未知
-  **进一步探讨**：仅用批准的测试目录验收配置、容量边界和卸载后的已有状态
+- 未运行真实宿主、平台 worker 或包发布物，没有扫描时长和维护收益数据。
+  **影响**：不支持生产安装建议，也不能采信未经复测的模型成本收益。
+  **进一步探讨**：以相同目录与配置分别记录手工核对和诊断所需的时间、遗漏及实际验证结果。
 
-<a id="research-q04"></a>
+<a id="research-q05"></a>
 
-<a id="detail-section-14"></a>
+<a id="detail-section-15"></a>
 
-### Q04 · 何时值得观察，怎样验证报告是否有助管理？
+### Q05 · 按资源归属显示缺口能否降低管理员误报？
 
-**研究主题**：采用判断、新假设与验证
+**研究主题**：新假设与验证
 
 #### 完整回答
 
-经常需核对 DSH 插件工具和缓存归属的管理员可先观察，并把比较限到只读状态。待宿主、来源和预设许可明确后，用可丢弃目录对照报告与既有系统查看器，确认字段能解释资源属于哪个组件。发现测量大量截断或未能解释数据范围就退回现有系统工具，保留现有 profile。待验证的改进是为每个所有者统计附可复查的采集范围、跳过原因和名义字节口径，突出部分结果。按同样的测试目录比较误判可归属的数据、复核耗时和遗漏。若没有减少误判或记录本身过度暴露文件名，停止采用该设计。
+可试验为每个资源组归一显示所有者、逻辑字节口径、预算截断或跳过样本，以及它在父类总量中的计入关系。现有状态已保留分类、跳过和父子累加，假设增量是让同一判断依据在需要作决定的资源旁可读。用安全合成目录比较现有报告和改版，记录内嵌桶重复累计、把截断当完整和误判可回收的次数，并计时。若错误率没有下降或判读变慢并超过节省的复核时间，设计不成立。未实施该界面及对照。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/disk/status.ts:168-199](https://github.com/T-Auto/dsh-ops/blob/d465b75fc9dbb02934077e4645fdbc3b9fa230f6/src/disk/status.ts#L168-L199)
+**依据 1 · 源码核查**：[src/disk/status.ts:165-192](https://github.com/T-Auto/dsh-ops/blob/1caf4df2ab9d9afb6a67ff69c59770a60665ad21/src/disk/status.ts#L165-L192)
 
-可用于对照的类别、跳过及汇总
+报告具备可用于对照的归属和嵌套统计字段。
 
 <details>
-<summary>查看原文（32行）</summary>
+<summary>查看原文（28行）</summary>
 
 ```text
+    const reclaim = spec.nested === undefined && spec.id === 'R8'
+      ? bashIpcReclaim(ctx)
+      : { reclaimableBytes: 0, blocked: spec.blocked ?? null }
     rows.push({
       id: spec.id, name: spec.name, category: spec.category, owner: spec.owner,
       action: spec.action, cleanupEntry: spec.cleanupEntry, description: spec.description,
@@ -697,32 +899,18 @@ export function apply(ctx: Context, rawConfig: unknown): void {
       count: top.reduce((sum, row) => sum + row.count, 0),
       reclaimableBytes: top.reduce((sum, row) => sum + row.reclaimableBytes, 0),
       byCategory,
-    },
-    notes: [
-      'read-only: disk status creates, deletes and renames nothing',
-      'nested rows (R3, R4, R11) are counted inside their parent and excluded from totals',
-      'host-owned R7 is reported only; this plugin never cleans another provider',
-      'retention keys are a validated contract only; this release does not evict anything',
-    ],
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[src/disk/measure.ts:120-135](https://github.com/T-Auto/dsh-ops/blob/d465b75fc9dbb02934077e4645fdbc3b9fa230f6/src/disk/measure.ts#L120-L135)
+**依据 2 · 源码核查**：[src/disk/measure.ts:127-156](https://github.com/T-Auto/dsh-ops/blob/1caf4df2ab9d9afb6a67ff69c59770a60665ad21/src/disk/measure.ts#L127-L156)
 
-截断是明确的试验状态
+已存在可复现的遍历缺口分类。
 
 <details>
-<summary>查看原文（16行）</summary>
+<summary>查看原文（30行）</summary>
 
 ```text
-  let visited = 0
-  let oldest = info.mtimeMs
-  const walk = (directory: string, depth: number): boolean => {
-    let entries: fs.Dirent[]
-    try {
-      entries = fs.readdirSync(directory, { withFileTypes: true })
-    } catch (error) {
       noteSkip(result, { path: directory, reason: 'unreadable', code: errorCode(error) }, skipLimit)
       return true
     }
@@ -732,14 +920,29 @@ export function apply(ctx: Context, rawConfig: unknown): void {
         result.truncated = true
         return false
       }
+      visited += 1
+      const child = path.join(directory, entry.name)
+      if (!insideRoot(child, resolved)) {
+        noteSkip(result, { path: child, reason: 'out-of-root', code: null }, skipLimit)
+        continue
+      }
+      let childInfo
+      try {
+        childInfo = fs.lstatSync(child)
+      } catch (error) {
+        noteSkip(result, { path: child, reason: 'unreadable', code: errorCode(error) }, skipLimit)
+        continue
+      }
+      if (childInfo.isSymbolicLink()) {
+        noteSkip(result, { path: child, reason: 'symlink', code: null }, skipLimit)
+        continue
+      }
+      if (childInfo.isFile()) {
+        result.bytes += childInfo.size
+        result.files += 1
+        if (childInfo.mtimeMs < oldest) oldest = childInfo.mtimeMs
 ```
 
 </details>
-
-#### 缺口
-
-- 缺实际管理员复核对照与工具权限证明
-  **影响**：现有材料支持观察而非扩大启用
-  **进一步探讨**：使用合成的本地占用目录验证读数和权限，维持默认停用采集
 
 [返回分类](../../views/categories/INFRASTRUCTURE.md) · [返回首页](../../../README.md)

@@ -1,39 +1,34 @@
 {
     "repository": "dingminhua/dsh-connect-workbuddy",
     "repository_id": 1349641014,
-    "captured_at": "2026-12-01T04:48:20.777Z",
-    "window_start": "2026-11-01T04:48:20.777Z",
-    "stars": 2164,
-    "pushed_at": "2026-11-30T18:13:34Z",
+    "captured_at": "2026-12-07T02:09:08.030Z",
+    "window_start": "2026-11-07T02:09:08.030Z",
+    "stars": 2322,
+    "pushed_at": "2026-12-06T05:52:25Z",
     "issues": {
-        "open": null,
-        "closed": 272,
-        "created_30d": 124,
-        "closed_30d": 128,
-        "updated_30d": 133
+        "open": 7,
+        "closed": 293,
+        "created_30d": 123,
+        "closed_30d": 123,
+        "updated_30d": 130
     },
-    "errors": [
-        {
-            "target": "open",
-            "message": "GitHub request failed for search/issues?q=repo%3Adingminhua%2Fdsh-connect-workbuddy%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 898A:28AEBB:13692AF:3C62726:6B0E51F0 and timestamp 2026-12-01 04:49:53 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        }
-    ],
+    "errors": [],
     "archived": false,
     "npm": {
         "package_name": "dsh-connect-workbuddy",
-        "captured_at": "2026-11-29T17:55:07.315Z",
-        "window_start": "2026-10-30",
-        "window_end": "2026-11-28",
-        "downloads_30d": 150435,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-30:2026-11-28/dsh-connect-workbuddy",
+        "captured_at": "2026-12-07T00:18:29.306Z",
+        "window_start": "2026-11-07",
+        "window_end": "2026-12-06",
+        "downloads_30d": 149835,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-07:2026-12-06/dsh-connect-workbuddy",
         "error": null,
         "publication": {
             "first_published_at": "2026-08-30T08:16:39.982Z",
-            "captured_at": "2026-11-29T17:55:07.315Z",
+            "captured_at": "2026-12-07T00:18:29.306Z",
             "source_url": "https://registry.npmjs.org/dsh-connect-workbuddy",
             "error": null,
-            "latest_version": "5.34.3",
-            "latest_published_at": "2026-11-28T17:21:00.333Z",
+            "latest_version": "5.38.3",
+            "latest_published_at": "2026-12-06T06:05:15.059Z",
             "latest_error": null
         }
     }

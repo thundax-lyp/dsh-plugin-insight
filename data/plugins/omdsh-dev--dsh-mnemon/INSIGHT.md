@@ -2,17 +2,17 @@
 
 [返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)
 
-源码版本：[4f2739f](https://github.com/omdsh-dev/dsh-mnemon/tree/4f2739ff697bf52466ab52655b7738ab4f085ff3)
+源码版本：[09a0e78](https://github.com/omdsh-dev/dsh-mnemon/tree/09a0e78106160c5b3bb26f2da195622ab8ceb0fb)
 
 <!-- BEGIN META -->
-[![GitHub ★ 1,176](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=1%2C176&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/omdsh-dev/dsh-mnemon) [![npm 30d 163,428](https://img.shields.io/static/v1?label=npm+30d&message=163%2C428&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-mnemon) [![最新发布 2026-11-27](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-27&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-mnemon)
+[![GitHub ★ 1,208](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=1%2C208&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/omdsh-dev/dsh-mnemon) [![npm 30d 153,454](https://img.shields.io/static/v1?label=npm+30d&message=153%2C454&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-mnemon) [![最新发布 2026-12-06](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-06&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-mnemon)
 <!-- END META -->
 
-> **功能**：为 DSH 提供分层记忆、回合视图、受控查询与写入，并为项目保存可复用资料。
+> **功能**：为 DSH 提供分层记忆、回复旁写入回执、回合快照和独立的项目记忆配置。
 
-> **亮点**：[Q01](#research-q01) 把偏好、项目资料与耐久记忆组合进可按回合查询的 View。[Q02](#research-q02) 可按会话选择是否冻结快照，并保留边界变化判定。
+> **亮点**：代码层把有出处的跨会话记忆和保存动作接到 DSH 回合。当前提交补足关闭弹窗后回读仍在运行的写入结果。[Q01](#research-q01) [Q02](#research-q02)
 
-> **主要限制**：[Q03](#research-q03) 默认存储仍可能共享，回合 View 不能代替审查物理与外部范围。[Q02](#research-q02) 冻结配置也可能延迟新事实进入当前前缀。
+> **主要限制**：页面生命周期之外的回执可达性、工作区和远程 Provider 双重作用域均需在独立项目试用中核对。[Q01](#research-q01) [Q03](#research-q03)
 
 **本文目录**
 
@@ -26,11 +26,11 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 怎样把可重用记忆接到 DSH 的一个真实回合？](#detail-section-11)
-  - [Q02 · 会话快照冻结是否等于整个会话都使用同一份记忆？](#detail-section-12)
-  - [Q03 · 工作区路径修复能解决什么，哪些数据仍可能跨工作区？](#detail-section-13)
-  - [Q04 · 重启自动备份与设置迁移会产生哪些额外状态和风险？](#detail-section-14)
-  - [Q05 · 怎样验证这些控制能带来跨会话收益而不过期或串项目？](#detail-section-15)
+  - [Q01 · 关闭“存入记忆”后，任务回执如何回来？](#detail-section-11)
+  - [Q02 · 会话首回合快照影响哪些后续读取？](#detail-section-12)
+  - [Q03 · 两个工作区怎样获得各自的存储根与路由？](#detail-section-13)
+  - [Q04 · 自动备份和当前版本诊断会带来哪些维护条件？](#detail-section-14)
+  - [Q05 · 怎样判断回执与分层记忆比人工项目笔记更适合交接？](#detail-section-15)
 
 <a id="detail-section-1"></a>
 
@@ -40,9 +40,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：反复交接同一 DSH 项目的人需要跨会话找到旧决策和偏好。合格结果是选中正确项目、能追到来源并核对写入状态。
+> **用途**：频繁切换会话并交接同一项目的人可保存有复用价值的回复，在后续对话查回明确来源。[Q01](#research-q01) [Q05](#research-q05)
 
-手工维护项目说明并在新会话按需附加。简单场景的字段少，人工归属核对可能更省；复杂场景有重复重贴和筛选的负担。
+手工维护项目笔记并在新会话按需补入。结构稳定或仅需少量项目数据时，人工路径只需核对文件和提交。[Q05](#research-q05)
 
 <a id="detail-section-3"></a>
 
@@ -51,65 +51,65 @@
 #### 能力
 
 | 能力 | 主要用途 | 使用条件与边界 |
-|---|---|---|
-| 回合路由与动作 | 复用或管理已授权记忆 | 须在有效 View，核对回执完成状态 |
-| 会话快照 | 控制长会话记忆变化 | 边界或检查点变化可触发重算 |
-| 工作区存储 | 分开记录项目资料 | 全局来源仍可能共享 |
-| 自动备份 | 维护已启用的 Git 副本 | 要有可写配置及明确目标和结果 |
+| --- | --- | --- |
+| 回复旁保存 | 管理先前回答中可复用的信息 | 自动需要任务 Agent，组件内可重显回执 |
+| 分层记忆 | 跨会话查找项目事实 | 配置工作区范围、快照策略和 Provider |
+| 自动备份 | 周期推送已启用的仓库 | 需有明确远端和写权限 |
 
 #### 启动与依赖
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
-|---|---|---|---|
-| 匹配的 DSH、Node 和宿主服务 | 必需 | 挂载 Host | 无法确认加载 |
-| 来源与目录配置 | 对应功能必要 | 建立实际 View 与物理边界 | 可能共享或无对应记忆 |
-| 可选 Provider 和远端 Git | 对应服务必需 | 外部召回与备份 | 可关掉并保留本地试用 |
+| --- | --- | --- | --- |
+| 兼容的 DSH 和 Node | 必需 | 装配 Host | 无法加载包 |
+| 任务 Agent | 自动保存需要 | 判断写入目标并返回结果 | 用明确允许的直写位置 |
+| Git 和第三方 Provider | 对应功能需要 | 外部备份和存储 | 可选择本地范围 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
-|---|---|---|
-| 配置 | 用户选独立 profile、目录与来源 | 可分别找到实际存储根 |
-| 比较 | 用户在两个工作区查询虚构决策 | 答案来源与工作区匹配 |
-| 回查 | 用户检查回执与变更后引用 | 串项目或状态不明时回人工 |
+| --- | --- | --- |
+| 选范围 | 用户选择两个独立测试工作区 | 状态可查实际根 |
+| 保存 | 用户在回复旁触发自动或指定写入 | 核对错误、等待或写入状态 |
+| 复读 | 用户新开会话问虚构决定 | 引用正确，可查目标处记录 |
+| 核对 | 用户与人工笔记对照 | 记录时间和项目命中 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
-|---|---|---|---|
-| 首次使用 | 宿主、磁盘和可选服务 | 配置来源，清点目录 | 耗时未知 |
-| 持续使用 | 检索词元、存储与外部请求 | 核对来源、回执及过期事实 | 实际增量未知 |
-| 失败恢复 | 可能需备份仓库与额外核查 | 停写、核对目录和恢复设置 | 未实测恢复时间 |
+| --- | --- | --- | --- |
+| 首次 | Node、DSH、测试空间 | 选择作用域和服务 | 未测配置时长 |
+| 持续 | 任务 Agent 词元、Provider 和磁盘 | 核对回执与引用 | 未测调用成本 |
+| 退出 | 检视备份或本地文件 | 核对误写和恢复 | 实际恢复时长未知 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
-|---|---|---|
-| 跨会话复用 | 回合分层读写 | 同题正确率与人工节省 |
-| 记忆稳定性 | 可选冻结与边界守卫 | 缓存收益及过期代价 |
-| 恢复 | 重启排期与设置迁移入口 | 实际远端和数据治理成效 |
+| --- | --- | --- |
+| 回执自动恢复 | 组件内 refs 保留处理状态 | 重载后查询 |
+| 跨会话读写 | 回合快照、Provider 和工作区路由 | 历史正确性和减少人力 |
+| 恢复 | 自动 Git 调度状态和关闭路径 | 备份恢复时长 |
 
-> **思考**：[Q03](#research-q03) 默认存储仍可能共享，回合 View 不能代替审查物理与外部范围。[Q02](#research-q02) 冻结配置也可能延迟新事实进入当前前缀。
+> **思考**：页面生命周期之外的回执可达性、工作区和远程 Provider 双重作用域均需在独立项目试用中核对。[Q01](#research-q01) [Q03](#research-q03)
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q01](#research-q01) 把偏好、项目资料与耐久记忆组合进可按回合查询的 View。[Q02](#research-q02) 可按会话选择是否冻结快照，并保留边界变化判定。
+> **亮点**：代码层把有出处的跨会话记忆和保存动作接到 DSH 回合。当前提交补足关闭弹窗后回读仍在运行的写入结果。[Q01](#research-q01) [Q02](#research-q02)
 
-将当前回合的代际固定与数据物理范围分开，设置迁移拒绝歧义，备份状态区分提交和推送。没有验收真实启动及退出。
+区分弹窗生命周期、写入完成、快照冻结、工作区图键及远端备份状态。[Q01](#research-q01) [Q02](#research-q02) [Q03](#research-q03) [Q04](#research-q04)
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-[Q03](#research-q03) 默认存储仍可能共享，回合 View 不能代替审查物理与外部范围。[Q02](#research-q02) 冻结配置也可能延迟新事实进入当前前缀。
+页面生命周期之外的回执可达性、工作区和远程 Provider 双重作用域均需在独立项目试用中核对。[Q01](#research-q01) [Q03](#research-q03)
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-[Q05](#research-q05) 仅从两份隔离的工作区与虚构决策开始，暂关外部来源和 Git。复核实际作用目录、读取来源及写入凭据。若结果串项目或找不到原件，停用自动写入并切回人工。
+以独立空间做两条不同虚构决定作为验收，回执与实际目标都需可查。保留人工笔记作为退出方案。[Q01](#research-q01) [Q03](#research-q03) [Q05](#research-q05)
 
 <a id="detail-section-7"></a>
 
@@ -117,18 +117,18 @@
 
 **核查状态**：已检查源码。
 
-固定源码支持回合路由、冻结条件、存储配置和恢复机制。实际宿主数据边界、召回质量和备份效果待验证。
+固定源码核实安装接线、回执修复和作用域分支。未执行 DSH、Provider 或 Git 恢复试验。
 
-- 已检查：作者 README、包清单、源码路径 package.json、cordis.patch.yml、src/host/plugin.ts、src/host/tools.ts、src/core/turns.ts、src/host/config/normalize.ts、src/host/lifecycle.ts、src/host/memory-snapshot.ts、src/host/config/paths.ts、src/sdk/workspace-storage.ts、src/host/source-session.ts、plugins/dsh-mnemon-source-documents/src/source.ts、plugins/dsh-mnemon-source-documents/tests/source.spec.ts、src/host/auto-backup.ts、src/host/config/facade.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 .changeset/save-action-agent-receipt.md、.github/release-notes/v0.5.62.md、cordis.patch.yml、package.json、src/client/MnemonSaveAction.tsx、src/host/auto-backup.ts、src/host/lifecycle.ts、src/host/memory-snapshot.ts、src/host/plugin.ts、src/host/runtime.ts、src/host/storage-scope.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：固定根包及 Starter 所挂载的相关组件，核查实际根 Host、快照、工作区路径与恢复；未独立评估每个 provider。
-- 下一步：检查固定代码及作者测试断言，未安装插件、运行测试或联机备份。
+- 边界：核对 0.5.62 标签版本语义和固定提交里的待发修补，范围为 DSH Host、Web 保存交互和本组件内 Provider 接口。
+- 下一步：固定提交静态源码与已有正式档案对比。未执行插件或目标 DSH，也未对外写入。
 
 **分析版本**
 
 - **仓库**：[omdsh-dev/dsh-mnemon](https://github.com/omdsh-dev/dsh-mnemon)
-- **版本号**：0.5.58（[固定提交 4f2739f](https://github.com/omdsh-dev/dsh-mnemon/tree/4f2739ff697bf52466ab52655b7738ab4f085ff3)）
-- **版本日期**：2026-12-01（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：0.5.62（[固定提交 09a0e78](https://github.com/omdsh-dev/dsh-mnemon/tree/09a0e78106160c5b3bb26f2da195622ab8ceb0fb)）
+- **版本日期**：2026-12-07（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -136,9 +136,9 @@
 
 <a id="innovation"></a>
 
-[Q05](#research-q05) 当用户可见提示包含来源版本和复核时间时，可能减少过期引用，需与手工和不同快照模式同题检验。
+假设可追踪回执配合工作区范围核验能降低跨会话交接的查找时间；对照笔记发生串项目、误报成功或耗时无收益时否决。[Q05](#research-q05)
 
-检查固定代码及作者测试断言，未安装插件、运行测试或联机备份。
+固定提交静态源码与已有正式档案对比。未执行插件或目标 DSH，也未对外写入。
 
 <a id="detail-section-9"></a>
 
@@ -151,12 +151,12 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 151 | 12764 | — | — | 274704 |
+| .md | source | 155 | 12849 | — | — | 278915 |
 | .mjs | source | 22 | 4207 | 3971 | 44 | — |
-| .ts | source | 350 | 56912 | 53026 | 114 | — |
-| .ts | test | 119 | 53938 | 48965 | 1303 | — |
-| .tsx | source | 78 | 16153 | 15120 | 8 | — |
-| .tsx | test | 21 | 16849 | 15154 | 443 | — |
+| .ts | source | 351 | 57617 | 53675 | 114 | — |
+| .ts | test | 121 | 55718 | 50622 | 1306 | — |
+| .tsx | source | 78 | 16168 | 15135 | 8 | — |
+| .tsx | test | 21 | 17035 | 15328 | 440 | — |
 | .mjs | example | 31 | 3482 | 3280 | 72 | — |
 | .cjs | example | 1 | 18 | 17 | 0 | — |
 | .ts | example | 19 | 1898 | 1764 | 50 | — |
@@ -168,68 +168,41 @@
 
 **活跃度**
 
-[![近30天关闭 92](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=92&color=737b86&logo=github)](https://github.com/omdsh-dev/dsh-mnemon/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-01T04%3A48%3A20.777Z..2026-12-01T04%3A48%3A20.777Z)
+[![Issue 未关闭 27](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=27&color=737b86&logo=github)](https://github.com/omdsh-dev/dsh-mnemon/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 83](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=83&color=737b86&logo=github)](https://github.com/omdsh-dev/dsh-mnemon/issues?q=is%3Aissue+created%3A2026-11-07T02%3A09%3A08.030Z..2026-12-07T02%3A09%3A08.030Z) [![近30天关闭 80](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=80&color=737b86&logo=github)](https://github.com/omdsh-dev/dsh-mnemon/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-07T02%3A09%3A08.030Z..2026-12-07T02%3A09%3A08.030Z)
 
-暂未获取：Issue 未关闭、近30天新建。
 
-统计日期：2026-12-01。
+
+统计日期：2026-12-07。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：判断 Starter 如何跨会话重用可核对记忆，以及会话快照、工作区路径和重启恢复怎样影响采用。
+**插件研究总目标**：核对 DSH 会话中的记忆写入能否在关闭弹窗后回读，且确认跨会话读取、工作区范围与备份的约束。
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 怎样把可重用记忆接到 DSH 的一个真实回合？
+### Q01 · 关闭“存入记忆”后，任务回执如何回来？
 
-**研究主题**：场景与需求、功能与机制、贡献与相对优势、依赖、兼容与流程
+**研究主题**：场景与需求、贡献与相对优势、功能与机制
 
 #### 完整回答
 
-同一项目跨会话反复交接时，使用者希望旧决策和偏好能按需引用而不重贴整份说明。根 Starter 加载 Host 和分包来源，Host 注入宿主设置、命令、Agent 和工具服务。工具拒绝本回合未提供的路由 ID，执行管理器在已固定的代际和视图内读取；写路径检查全局启用状态和供给的动作，把 provider 凭据返回给调用者。相比手工附上下文，可以按已授权来源查询并查看结果和写入回执。用户仍要核对原始来源与最终持久化，收到回执本身不能推成写入成功。
+主要场景是项目交接前保存一条值得复用的回复。DSH 装配的 Host 登记工具与设置，Web 在回复旁提供入口。自动选择将内容和消息标识交给 supervise，指定位置走直接写入。当前版本在组件实例内用 inFlightRef 记录在途任务，同时阻止重复提交。任务结束时，打开状态立即显示结果，关闭状态把成功或错误交给 unseenRef，下次打开消费。关闭按钮只收起窗口，Promise 可以继续。若消息组件卸载、页面重载或客户端断线，此组件内回执的持久可达性仍要另外验证。该变化来自当前提交的变更集，不能归为已发出的 0.5.62 npm 修复。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[package.json:118-133](https://github.com/omdsh-dev/dsh-mnemon/blob/4f2739ff697bf52466ab52655b7738ab4f085ff3/package.json#L118-L133)
+**依据 1 · 源码核查**：[cordis.patch.yml:29-44](https://github.com/omdsh-dev/dsh-mnemon/blob/09a0e78106160c5b3bb26f2da195622ab8ceb0fb/cordis.patch.yml#L29-L44)
 
-根包宿主与 Web 声明。
+服务端 bundle 启用记忆
 
 <details>
 <summary>查看原文（16行）</summary>
 
 ```text
-  "dsh": {
-    "bundle": {
-      "patch": "./cordis.patch.yml"
-    },
-    "client": {
-      "inject": [
-        "@deepseek-ai/dsh-client-connection",
-        "@deepseek-ai/dsh-client-ui-conversation",
-        "@deepseek-ai/dsh-client-ui-layout",
-        "@deepseek-ai/dsh-client-ui-sidebar",
-        "@deepseek-ai/dsh-client-ui-renderer",
-        "@deepseek-ai/dsh-client-ui-settings",
-        "@deepseek-ai/dsh-client-ui-session",
-        "@deepseek-ai/dsh-client-locale"
-      ],
-      "platform": "web"
-```
-
-</details>
-
-**依据 2 · 源码核查**：[cordis.patch.yml:30-62](https://github.com/omdsh-dev/dsh-mnemon/blob/4f2739ff697bf52466ab52655b7738ab4f085ff3/cordis.patch.yml#L30-L62)
-
-Starter 的根模块及默认来源。
-
-<details>
-<summary>查看原文（33行）</summary>
-
-```text
+        })()
       config:
         - id: mnemon
           # Core/Host and default settings. Sources own their independent Entries.
@@ -245,200 +218,166 @@ Starter 的根模块及默认来源。
             remoteAccess: read-only
             timeoutMs: 10000
             defaultRecallLimit: 10
-            embedding:
-              enabled: false
-              endpoint: http://localhost:11434
-              model: nomic-embed-text
-            recallQuality:
-              policy: strict-v1
-              lowScoreThreshold: 0.25
-              highScoreThreshold: 0.6
-              candidateMultiplier: 3
-              maxMediumResults: 4
-              maxRankedResults: 4
-              maxUnknownResults: 2
-        - id: mnemon-source-runtime
-          name: dsh-mnemon-source-runtime
-        - id: mnemon-source-documents
-          name: dsh-mnemon-source-documents
-        - id: mnemon-source-memory-spaces
-          name: dsh-mnemon-source-memory-spaces
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[src/host/plugin.ts:164-180](https://github.com/omdsh-dev/dsh-mnemon/blob/4f2739ff697bf52466ab52655b7738ab4f085ff3/src/host/plugin.ts#L164-L180)
+**依据 2 · 源码核查**：[src/client/MnemonSaveAction.tsx:170-208](https://github.com/omdsh-dev/dsh-mnemon/blob/09a0e78106160c5b3bb26f2da195622ab8ceb0fb/src/client/MnemonSaveAction.tsx#L170-L208)
 
-根 Host 工具、生命周期和审批注册。
+关闭及重开保留在途任务和未读结果
 
 <details>
-<summary>查看原文（17行）</summary>
+<summary>查看原文（39行）</summary>
 
 ```text
-  ctx.effect(() => {
-    const stop = lifecycle.start()
-    return async () => {
-      stop()
-      await skills.dispose()
-      await coordinator.dispose()
-      runtime.dispose()
+  const openRef = useRef(open)
+  const prevOpenRef = useRef(open)
+  const requestVersionRef = useRef(0)
+  if (prevOpenRef.current !== open) {
+    prevOpenRef.current = open
+    requestVersionRef.current += 1
+  }
+  openRef.current = open
+  const inFlightRef = useRef<{ content: string; destination: SaveDestination } | undefined>(undefined)
+  const unseenRef = useRef<SaveOutcome | undefined>(undefined)
+
+  const closePanel = (): void => {
+    requestVersionRef.current += 1
+    openRef.current = false
+    onOpenChange(false)
+  }
+
+  useEffect(() => {
+    if (!open) {
+      setWriteEnabled(undefined)
+      setTaskAgent(undefined)
+      setStatus(undefined)
+      setChosen(undefined)
+      setCandidate(undefined)
+      setTruncated(false)
+      setMissing(false)
+      setSubmitting(inFlightRef.current !== undefined)
+      setOutcome(null)
+      setUsage(undefined)
+      return
     }
-  }, 'dsh-mnemon.lifecycle-root()')
-  ctx.effect(() => {
-    const loader = ctx.get('loader') as { await?(): Promise<unknown> } | undefined
-    return registerTools(ctx, runtime, coordinator, extensions, loader?.await?.())
-  }, 'dsh-mnemon: Source tool lifecycle')
-  registerCommands(ctx.commands, runtime, coordinator)
-  ctx.effect(() => registerMemoryWriteApproval(ctx, runtime), 'dsh-mnemon: memory write approval')
-  registerGuidance(ctx, resolved, runtime)
-  ctx.inject(['connection', 'webServer'], (webContext) => {
+    const requestVersion = ++requestVersionRef.current
+    let alive = true
+    setSubmitting(inFlightRef.current !== undefined)
+    const unseen = unseenRef.current
+    unseenRef.current = undefined
+    const restored = unseen ?? inFlightRef.current
+    if (restored !== undefined) setChosen(restored.destination)
+    if (unseen !== undefined) setOutcome(unseen)
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[src/host/tools.ts:137-186](https://github.com/omdsh-dev/dsh-mnemon/blob/4f2739ff697bf52466ab52655b7738ab4f085ff3/src/host/tools.ts#L137-L186)
+**依据 3 · 源码核查**：[src/client/MnemonSaveAction.tsx:255-282](https://github.com/omdsh-dev/dsh-mnemon/blob/09a0e78106160c5b3bb26f2da195622ab8ceb0fb/src/client/MnemonSaveAction.tsx#L255-L282)
 
-读路由和写动作入口。
+自动与直接写入分流，完成时按打开状态送回执
 
 <details>
-<summary>查看原文（50行）</summary>
+<summary>查看原文（28行）</summary>
 
 ```text
-function registerViewTools(ctx: HostContextShape, { runtimeFor, config, composableTurn }: ToolHelpers, coordinator: MnemonSubagentCoordinator): void {
-  ctx.tools.register(definition({
-    name: 'mnemon_view_route',
-    description: 'Execute one exact Route offered in the current MNEMON VIEW ROUTES envelope. Use only ids present in that envelope; the Host binds the request to its hidden ReadGrant, enforces call/result/character budgets, and returns Evidence.',
-    parameters: {
-      type: 'object',
-      properties: {
-        routeId: { type: 'string', description: 'Exact View Route id.' },
-        input: { type: 'object', additionalProperties: true, description: 'Route-specific JSON input described by the offered Route.' },
-      },
-      required: ['routeId', 'input'],
-    },
-    output: { schema: JSON_OBJECT_OUTPUT, render: (_args: unknown, value: unknown) => text(value),
-      presentationMeta: memoryReadPresentation(undefined, 'view-route', 'routeId') },
-    execute: async (args: { routeId: string; input: MemoryJsonValue }, exec: ToolExecution) => {
-      const { manager, turn } = composableTurn(exec)
-      const refusal = unofferedViewId(runtimeFor(exec), turn, 'route', args.routeId, exec.agent)
-      if (refusal !== undefined) throw new Error(refusal)
-      const evidence = await manager.executeRoute(turn.turnId, args.routeId, args.input, exec.signal)
-      return evidence.output ?? evidence
-    },
-    presentCall: (args: { routeId: string }) => ({ card: 'generic', title: 'Query composable memory', kind: 'search', rawInput: args.routeId }),
-    presentResult: () => ({ card: 'generic', title: 'Composable memory evidence ready' }),
-  } as never))
+  const answered = outcome !== null && outcome.error === undefined && outcome.content === content && outcome.destination === destination
+  const placeReady = runtimeTarget === undefined || usage !== undefined
+  const canSubmit = content !== '' && !submitting && writeEnabled === true && selected !== undefined && selected.disabled !== true
+    && placeReady && placeNote?.blocked !== true && !answered
 
-  ctx.tools.register(definition({
-    name: 'mnemon_view_action',
-    description: 'Execute one exact Action offered in the current MNEMON VIEW ROUTES envelope. The Host rechecks write policy and authority at call time and returns a mutation Receipt; an offer is never itself authorization.',
-    parameters: {
-      type: 'object',
-      properties: {
-        offerId: { type: 'string', description: 'Exact View ActionOffer id.' },
-        input: { type: 'object', additionalProperties: true, description: 'Action-specific JSON input described by the offered Action.' },
-      },
-      required: ['offerId', 'input'],
-    },
-    output: { schema: JSON_OBJECT_OUTPUT, render: (_args: unknown, value: unknown) => text(value),
-      presentationMeta: memoryWritePresentation(undefined, 'view-action', 'offerId') },
-    execute: (args: { offerId: string; input: MemoryJsonValue }, exec: ToolExecution) => {
-      if (!config.writeEnabled) throw new Error('dsh-mnemon is configured read-only (writeEnabled: false)')
-      const agent = requireAgent(exec)
-      const graph = runtimeFor(exec)
-      const turn = graph.composableTurns.activeTurn(agent.id)
-      const refusal = turn === undefined ? undefined : unofferedViewId(graph, turn, 'action', args.offerId, exec.agent)
-      if (refusal !== undefined) throw new Error(refusal)
-      const offer = turn?.view.actionOffers.find(candidate => candidate.id === args.offerId)
-      const source = offer === undefined ? undefined : graph.memoryComposition.generation(turn!.view.runtimeGeneration)?.sourceInstances()
-        .find(candidate => candidate.sourceInstanceKey === offer.sourceInstanceKey)
-      const receipt = coordinator.action(agent, args.offerId, args.input, exec.signal)
-      return source?.sourceTypeId === 'documents' ? receipt.then(documentActionReceipt) : receipt
+  const submit = (): void => {
+    if (!canSubmit || inFlightRef.current !== undefined) return
+    const target = destination
+    inFlightRef.current = { content, destination: target }
+    setSubmitting(true)
+    setOutcome(null)
+    const client = new MnemonClient(connection, sessionId)
+    const written: Promise<Omit<SaveOutcome, 'content' | 'destination'>> = target === 'agent'
+      ? client.supervise(content, messageId).then(result => ({ action: result.action, summary: result.summary, unembedded: (result.unembedded ?? []).length > 0 }))
+      : saveDirectly(client, target, selected?.label ?? target, content, t)
+    void written
+      .then(result => ({ content, destination: target, ...result, ...embeddingManagement(settingsScope.getSnapshot()) }),
+        (reason: unknown) => ({ content, destination: target, error: message(reason) }))
+      .then((result: SaveOutcome) => {
+        inFlightRef.current = undefined
+        if (openRef.current) {
+          setOutcome(result)
+          setSubmitting(false)
+        } else {
+          unseenRef.current = result
+        }
+        if (isRuntimePlace(target) && result.error === undefined) setUsage(undefined)
+      })
 ```
 
 </details>
 
-**依据 5 · 源码核查**：[src/core/turns.ts:175-198](https://github.com/omdsh-dev/dsh-mnemon/blob/4f2739ff697bf52466ab52655b7738ab4f085ff3/src/core/turns.ts#L175-L198)
+**依据 4 · 源码核查**：[src/client/MnemonSaveAction.tsx:296-311](https://github.com/omdsh-dev/dsh-mnemon/blob/09a0e78106160c5b3bb26f2da195622ab8ceb0fb/src/client/MnemonSaveAction.tsx#L296-L311)
 
-固定代际租约下执行，完成后释放。
+在途底部关闭操作与重复提交门控
 
 <details>
-<summary>查看原文（24行）</summary>
+<summary>查看原文（16行）</summary>
 
 ```text
-    const view = this.get(viewId)
-    if (view === undefined) throw new Error(`Composable Memory View is not pinned: ${viewId}`)
-    return createMemoryWake(view, bindings)
-  }
-
-  async executeRoute(turnId: string, routeId: string, input: MemoryJsonValue, signal?: AbortSignal): Promise<MemoryEvidence> {
-    const stored = this.requireTurn(turnId)
-    const operation = this.generations.acquire(stored.lease.id)
-    try { return await operation.generation.executeRoute(stored.context.view, routeId, input, signal, DEFAULT_MEMORY_VIEW_BUDGET, stored.context) }
-    finally { operation.release() }
-  }
-
-  async executeAction(
-    turnId: string,
-    offerId: string,
-    input: MemoryJsonValue,
-    authorize: (offer: MemoryActionOffer) => boolean | Promise<boolean>,
-    signal?: AbortSignal,
-  ): Promise<MemoryMutationReceipt> {
-    const stored = this.requireTurn(turnId)
-    const operation = this.generations.acquire(stored.lease.id)
-    try { return await operation.generation.executeAction(stored.context.view, offerId, input, authorize, signal, stored.context) }
-    finally { operation.release() }
-  }
+  return (
+    <Modal
+      open={open}
+      onClose={closePanel}
+      title={t('saveAction.title')}
+      closeLabel={t('saveAction.close')}
+      description={t(direct ? 'saveAction.hintDirect' : 'saveAction.hint')}
+      className={css.modal as string}
+      contentClassName={css.modalContent as string}
+      footer={(
+        <>
+          <Button variant="outline" className={css.modalAction} onClick={closePanel}>
+            {submitting || outcome !== null ? t('saveAction.close') : t('common.cancel')}
+          </Button>
+          <Button variant="primary" className={css.modalAction} disabled={!canSubmit} onClick={submit}>
+            {direct ? (submitting ? t('saveAction.saving') : t('saveAction.save')) : (submitting ? t('saveAction.submitting') : t('saveAction.submit'))}
 ```
 
 </details>
+
+**依据 5 · 源码核查**：[.changeset/save-action-agent-receipt.md:1-7](https://github.com/omdsh-dev/dsh-mnemon/blob/09a0e78106160c5b3bb26f2da195622ab8ceb0fb/.changeset/save-action-agent-receipt.md#L1-L7)
+
+待发布的补丁变更说明
+
+```text
+---
+"dsh-mnemon": patch
+---
+
+Keep the Task Agent receipt or error when the Save to memory dialog is closed and reopened during an Auto save, and keep the footer button enabled as Close while a save is running so it matches the modal close button.
+
+在“存入记忆”对话框执行自动选择（任务 Agent）保存期间关闭并重新打开对话框时，保留任务 Agent 的回执或错误提示，并在保存进行中将底部按钮保持为可用的“关闭”，与弹窗右上角关闭按钮行为一致。
+```
 
 #### 缺口
 
-- 真实宿主召回质量和写入结果未测
-  **影响**：跨会话复用及降低人工核对仍是条件性判断
-  **进一步探讨**：在非敏感回合按来源记录查询命中、拒绝和回执完成状态
+- 页面 reload 后回执是否仍可上查。
+  **影响**：用户可能无法确认刚提交的写入。
+  **进一步探讨**：在同一回复测试关闭再打开，并另测卸载后按消息或任务查回执。
 
 <a id="research-q02"></a>
 
 <a id="detail-section-12"></a>
 
-### Q02 · 会话快照冻结是否等于整个会话都使用同一份记忆？
+### Q02 · 会话首回合快照影响哪些后续读取？
 
-**研究主题**：功能与机制、工程质量与复用、缺陷与关键质疑
+**研究主题**：功能与机制、缺陷与关键质疑、工程质量与复用
 
 #### 完整回答
 
-默认刷新策略仍是 on-change；可选 session-start 将冻结信号传给计划器。能沿用旧快照须同时满足当前文本存在、非显式 checkpoint、边界与分支可见性都相同等条件。显式 checkpoint 或这些条件失效时，逻辑会按兼容性重新判定保留或替换。冻结针对会话投影的快照事件，当前 View 的读取仍绑定回合；它也不能隔离物理数据目录。对稳定偏好可以思考减少前缀反复变更，对经常修订的项目说明则有旧事实继续可见的取舍。
+分层来源通过当前回合视图聚合。生命周期根据配置把 session-start 转换成快照 freeze。冻结分支只在仍有当前内容、已有快照、无 checkpoint 且所有快照的 boundary 和 branchVisibility 一致时沿用。变化后的 checkpoint、换边界及 BM25 召回仍通过各自条件计算。因此一次快照冻结只能说明相同边界下的快照复用，回合检索、其他视图和持久写入还要分别核对。当前源保留这条旧限制。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/host/config/normalize.ts:154-163](https://github.com/omdsh-dev/dsh-mnemon/blob/4f2739ff697bf52466ab52655b7738ab4f085ff3/src/host/config/normalize.ts#L154-L163)
+**依据 1 · 源码核查**：[src/host/lifecycle.ts:547-554](https://github.com/omdsh-dev/dsh-mnemon/blob/09a0e78106160c5b3bb26f2da195622ab8ceb0fb/src/host/lifecycle.ts#L547-L554)
 
-默认 on-change 并只接受两种模式。
-
-<details>
-<summary>查看原文（10行）</summary>
-
-```text
-  const snapshotRefresh = value?.snapshotRefresh ?? 'on-change'
-  if (snapshotRefresh !== 'on-change' && snapshotRefresh !== 'session-start') {
-    throw new Error('dsh-mnemon: Runtime snapshotRefresh must be "on-change" or "session-start"')
-  }
-  return {
-    bm25Recall,
-    indexPush,
-    deferLowPriority,
-    inheritToSubagents,
-    snapshotRefresh,
-```
-
-</details>
-
-**依据 2 · 源码核查**：[src/host/lifecycle.ts:545-552](https://github.com/omdsh-dev/dsh-mnemon/blob/4f2739ff697bf52466ab52655b7738ab4f085ff3/src/host/lifecycle.ts#L545-L552)
-
-将会话策略转为冻结标志。
+根据配置选冻结策略
 
 ```text
   private planSnapshot(options: MemorySnapshotOptions): ReturnType<typeof prepareMemorySnapshot> {
@@ -447,19 +386,18 @@ function registerViewTools(ctx: HostContextShape, { runtimeFor, config, composab
     const wake = this.config.lifecycleEnabled && !this.memoryTurn?.excluded ? this.memoryWake(presentation) : undefined
     const ranges = wake === undefined ? undefined : runtimeSnapshotRanges(wake)
     const refresh = this.config.runtimeMemory.snapshotRefresh
-    return prepareMemorySnapshot(this.agent.session, wake?.text, wake === undefined ? undefined : memorySnapshotState(view, refresh),
-      { ...options, freeze: refresh === 'session-start', ...(ranges === undefined ? {} : { runtimeRanges: ranges }) })
+    return prepareMemorySnapshot(this.agent.session, wake?.text, wake === undefined ? undefined : memorySnapshotState(view, refresh, this.agent),
+      { ...options, readOnlyPtc: readOnlyPtcMemory(this.agent), freeze: refresh === 'session-start', ...(ranges === undefined ? {} : { runtimeRanges: ranges }) })
 ```
 
-**依据 3 · 源码核查**：[src/host/memory-snapshot.ts:149-179](https://github.com/omdsh-dev/dsh-mnemon/blob/4f2739ff697bf52466ab52655b7738ab4f085ff3/src/host/memory-snapshot.ts#L149-L179)
+**依据 2 · 源码核查**：[src/host/memory-snapshot.ts:157-182](https://github.com/omdsh-dev/dsh-mnemon/blob/09a0e78106160c5b3bb26f2da195622ab8ceb0fb/src/host/memory-snapshot.ts#L157-L182)
 
-旧快照的冻结、兼容性、显式检查点与替换。
+冻结、边界、保留预算及 BM25 路径
 
 <details>
-<summary>查看原文（31行）</summary>
+<summary>查看原文（26行）</summary>
 
 ```text
-  })
   const latest = snapshots.at(-1)
   const freeze = options.freeze === true
   const frozen = freeze && options.checkpoint !== true && current !== undefined
@@ -485,252 +423,178 @@ function registerViewTools(ctx: HostContextShape, { runtimeFor, config, composab
     : compatible && withinBudget ? snapshots
     : state === undefined && unchanged ? [latest!] : []
   const recall = prepareBm25Recall(recalls, options.recall?.view, options.recall?.query, options.recall?.checkpoint === true)
-  const stale = [...snapshots.filter(snapshot => !retained.includes(snapshot)).map(snapshot => snapshot.seq), ...unreadableRecalls, ...recall.retire]
-  const message = current === undefined || frozen || (unchanged && retained.includes(latest!))
-    ? undefined : createPluginMessage(current, 'memory-snapshot', {
-        ...(state === undefined ? {} : { snapshot: state }),
-        ...(options.runtimeRanges === undefined ? {} : { runtimeRanges: options.runtimeRanges }),
+  const stale = [...snapshots.filter(snapshot => !retained.includes(snapshot)).map(snapshot => snapshot.seq), ...retiredMessages, ...recall.retire]
 ```
 
 </details>
 
 #### 缺口
 
-- 没有测前缀稳定、缓存命中和引用时效
-  **影响**：不能宣称冻结节约 token 或提高正确率
-  **进一步探讨**：对比两模式在修改记忆及切换分支后的前缀变化与过时引用
+- 对旧事实修改后，各种回合视图的实测刷新时点。
+  **影响**：用户可能看到过期的偏好。
+  **进一步探讨**：写入更正再同会话重试，标注快照和召回各自的可见时点。
 
 <a id="research-q03"></a>
 
 <a id="detail-section-13"></a>
 
-### Q03 · 工作区路径修复能解决什么，哪些数据仍可能跨工作区？
+### Q03 · 两个工作区怎样获得各自的存储根与路由？
 
-**研究主题**：缺陷与关键质疑、依赖、兼容与流程、场景与需求
+**研究主题**：依赖、兼容与流程、工程质量与复用、缺陷与关键质疑
 
 #### 完整回答
 
-无旧自定义目录且未选 scope 时，根仍默认 global。workspace 使用项目内 .mnemon，workspaces 用标准化路径生成独立目录；另有各来源分别配置共享 global 的选项。Documents 检查 workspaceId 是否全为空白，但保留合法路径原字符串，避免把末尾空格的目录归到另一个名字。源码测试对该路径断言创建、搜索、管理回读以及拒绝全空白 scope，测试明确跳过 Windows。回合 scope 通过严格相等约束访问绑定，但逻辑 scope、实际磁盘目录与外部 provider 权限必须分开核对。
+Host 可以从会话得到工作区或使用显式工作区注册记录。工作区类型的存储 scope 会从对应路径选择运行图。workspaces 模式用 canonicalWorkspacePath 作为图缓存键，其他模式使用 resolve。配置选择可能指向同一个当前运行图，外部 Provider 还拥有自己的远端配置及存储，因此工作区图拆分只能作为其中一层。试用时记录每个空间的实际作用域、目录和 Provider，再拿两个不同的虚构事实检查读写。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/host/config/normalize.ts:210-226](https://github.com/omdsh-dev/dsh-mnemon/blob/4f2739ff697bf52466ab52655b7738ab4f085ff3/src/host/config/normalize.ts#L210-L226)
+**依据 1 · 源码核查**：[src/host/runtime.ts:295-318](https://github.com/omdsh-dev/dsh-mnemon/blob/09a0e78106160c5b3bb26f2da195622ab8ceb0fb/src/host/runtime.ts#L295-L318)
 
-默认全局和来源独立 scope。
+显式工作区与会话推导的路由入口
 
 <details>
-<summary>查看原文（17行）</summary>
+<summary>查看原文（24行）</summary>
 
 ```text
-  if (config.memoryView !== undefined) validateMemoryViewPreferences(config.memoryView)
-  const cliPath = optionalText(config.cliPath)
-  const legacyDataDir = optionalText(config.dataDir)
-  const legacyPacks = resolveCustomPacks(config.customPacks, legacyDataDir)
-  const requestedPackId = optionalText(config.customPackId)
-  if (requestedPackId !== undefined && !CUSTOM_PACK_ID.test(requestedPackId)) throw new Error('dsh-mnemon: customPackId is invalid')
-  const store = optionalText(config.store)
-  const storageScope = config.storageScope ?? (legacyDataDir === undefined && legacyPacks.length === 0 ? 'global' : 'custom')
-  if (!['global', 'workspace', 'custom', 'workspaces'].includes(storageScope)) throw new Error('dsh-mnemon: unsupported storageScope')
-  const runtimeUserScope = config.runtimeUserScope ?? 'storage'
-  if (runtimeUserScope !== 'storage' && runtimeUserScope !== 'global') throw new Error(`dsh-mnemon: unsupported Runtime USER.md scope: ${String(runtimeUserScope)}`)
-  const documentsScope = config.documentsScope ?? 'storage'
-  if (documentsScope !== 'storage' && documentsScope !== 'global') throw new Error(`dsh-mnemon: unsupported Documents scope: ${String(documentsScope)}`)
-  const memorySpacesScope = config.memorySpacesScope ?? 'storage'
-  if (memorySpacesScope !== 'storage' && memorySpacesScope !== 'global') throw new Error(`dsh-mnemon: unsupported Memory Spaces scope: ${String(memorySpacesScope)}`)
-  const confirmWrites = config.confirmWrites ?? false
-  if (typeof confirmWrites !== 'boolean') throw new Error('dsh-mnemon: confirmWrites must be a boolean')
+  forWorkspaceId(workspaceId: string): MnemonRuntimeGraph {
+    this.assertOpen()
+    const workspace = this.requireWorkspace(workspaceId)
+    return isWorkspaceStorageScope(this.current.config.storageScope) ? this.forWorkspacePath(workspace.path) : this.current
+  }
+
+  route(request: { workspaceId?: string; sessionId?: string }): {
+    graph: MnemonRuntimeGraph
+    selectedWorkspace?: HostWorkspace
+    effectiveWorkspace?: HostWorkspace
+    selectedRoot: string
+    effectiveRoot: string
+    aligned: boolean
+    liveSession: boolean
+    participation: WorkspaceMemoryParticipation
+  } {
+    this.assertOpen()
+    const effectiveAgent = this.agent(request.sessionId)
+    const effectiveWorkspace = effectiveAgent === undefined
+      ? this.workspaceForSession(request.sessionId)
+      : this.workspaceForPath(effectiveAgent.session.header?.cwd)
+    const selectedWorkspace = request.workspaceId === undefined || request.workspaceId.trim() === ''
+      ? effectiveWorkspace
+      : this.requireWorkspace(request.workspaceId)
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[src/host/config/paths.ts:30-54](https://github.com/omdsh-dev/dsh-mnemon/blob/4f2739ff697bf52466ab52655b7738ab4f085ff3/src/host/config/paths.ts#L30-L54)
+**依据 2 · 源码核查**：[src/host/runtime.ts:339-353](https://github.com/omdsh-dev/dsh-mnemon/blob/09a0e78106160c5b3bb26f2da195622ab8ceb0fb/src/host/runtime.ts#L339-L353)
 
-global、workspace、workspaces 与目录锁绑定。
-
-<details>
-<summary>查看原文（25行）</summary>
-
-```text
-export function resolveGlobalDataDir(env: NodeJS.ProcessEnv = process.env, home = homedir()): string {
-  const configured = env.MNEMON_DATA_DIR?.trim()
-  return resolve(expandUserPath(configured || '~/.mnemon', home))
-}
-
-function expandDirectory(value: string): string {
-  return resolve(expandUserPath(value))
-}
-
-function storageDirectory(config: Pick<ResolvedConfig, 'storageScope' | 'dataDir'>, workspaceRoot?: string): string {
-  const globalRoot = resolveGlobalDataDir()
-  switch (config.storageScope) {
-    case 'global': return globalRoot
-    case 'custom': return expandDirectory(config.dataDir!)
-    case 'workspace': return resolve(workspaceRoot ?? process.cwd(), '.mnemon')
-    case 'workspaces': return join(config.dataDir === undefined ? globalRoot : expandDirectory(config.dataDir), 'workspaces', workspaceStorageId(resolve(workspaceRoot ?? process.cwd())))
-  }
-}
-
-export function createStorageRoot(config: Pick<ResolvedConfig, 'storageScope' | 'dataDir'>, workspaceRoot?: string): StorageRoot {
-  const directory = storageDirectory(config, workspaceRoot)
-  return {
-    effectiveDataDir: () => directory,
-    withExclusive: operation => withMemoryStorageLock(directory, operation),
-  }
-```
-
-</details>
-
-**依据 3 · 源码核查**：[src/sdk/workspace-storage.ts:5-29](https://github.com/omdsh-dev/dsh-mnemon/blob/4f2739ff697bf52466ab52655b7738ab4f085ff3/src/sdk/workspace-storage.ts#L5-L29)
-
-规范化路径保留实际目录路径并哈希。
+工作区图缓存键及准入检查
 
 <details>
-<summary>查看原文（25行）</summary>
+<summary>查看原文（15行）</summary>
 
 ```text
-export function canonicalWorkspacePath(workspacePath: string): string {
-  if (!isAbsolute(workspacePath) || workspacePath.includes('\0')) throw new Error('Workspace path must be absolute')
-  let parent = resolve(workspacePath)
-  const suffix: string[] = []
-  for (;;) {
-    let real: string
-    try { real = realpathSync.native(parent) }
-    catch (error) {
-      if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error
-      const next = dirname(parent)
-      if (next === parent) throw error
-      suffix.unshift(parent.slice(next.length).replace(/^[/\\]+/u, ''))
-      parent = next
-      continue
+  private forWorkspacePath(workspaceRoot: string): MnemonRuntimeGraph {
+    const key = this.current.config.storageScope === 'workspaces' ? canonicalWorkspacePath(resolve(workspaceRoot)) : resolve(workspaceRoot)
+    let graph = this.workspaceGraphs.get(key)
+    if (graph === undefined) {
+      graph = createRuntimeGraph(this.current.config, key, this.extensions, this.current.allowLinkedSkillUpdates)
+      this.applyGitHubAuth(graph)
+      this.applyAutoBackup(graph)
+      this.rediscoverProviders(graph)
+      this.workspaceGraphs.set(key, graph)
     }
-    if (suffix.length > 0 && !statSync(real).isDirectory()) {
-      throw Object.assign(new Error(`ENOTDIR: not a directory, realpath '${parent}'`), { code: 'ENOTDIR', path: parent, syscall: 'realpath' })
-    }
-    return join(real, ...suffix)
+    return graph
   }
-}
 
-export function workspaceStorageId(workspacePath: string): string {
-  return createHash('sha256').update(canonicalWorkspacePath(workspacePath)).digest('hex')
-}
+  private rediscoverProviders(graph: MnemonRuntimeGraph): void {
+    if (this.workspaceParticipation(graph.workspaceRoot).excluded) return
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[src/host/source-session.ts:18-21](https://github.com/omdsh-dev/dsh-mnemon/blob/4f2739ff697bf52466ab52655b7738ab4f085ff3/src/host/source-session.ts#L18-L21)
+**依据 3 · 源码核查**：[src/host/storage-scope.ts:202-224](https://github.com/omdsh-dev/dsh-mnemon/blob/09a0e78106160c5b3bb26f2da195622ab8ceb0fb/src/host/storage-scope.ts#L202-L224)
 
-只接受与固定回合相同的 scope。
-
-```text
-  forTurn(turn: ComposableMemoryTurn): SourceSession {
-    if (turn.scope.agentId !== this.scope.agentId || turn.scope.sessionId !== this.scope.sessionId
-      || turn.scope.storage !== this.scope.storage || turn.scope.workspaceId !== this.scope.workspaceId) throw new Error('Source session scope does not match the pinned turn')
-    return new SourceSession(this.generations, this.turns, this.typeId, this.scope, turn, this.instanceKey, this.generation)
-```
-
-**依据 5 · 源码核查**：[plugins/dsh-mnemon-source-documents/src/source.ts:10-18](https://github.com/omdsh-dev/dsh-mnemon/blob/4f2739ff697bf52466ab52655b7738ab4f085ff3/plugins/dsh-mnemon-source-documents/src/source.ts#L10-L18)
-
-仅用 trim 判空，不更改合法路径。
-
-```text
-function workspace(scope: { workspaceId?: string }): string | undefined {
-  const value = scope.workspaceId
-  return value === undefined || value.trim() === '' ? undefined : value
-}
-
-function grantIds(grant: MemoryReadGrant, includeArchived = false): string[] {
-  const value = record(grant.value, 'Documents ReadGrant')
-  return [...(stringArray(value.documentIds, 'documentIds', 10_000) ?? []),
-    ...(includeArchived ? stringArray(value.archivedDocumentIds, 'archivedDocumentIds', 10_000) ?? [] : [])]
-```
-
-**依据 6 · 源码核查**：[plugins/dsh-mnemon-source-documents/tests/source.spec.ts:93-121](https://github.com/omdsh-dev/dsh-mnemon/blob/4f2739ff697bf52466ab52655b7738ab4f085ff3/plugins/dsh-mnemon-source-documents/tests/source.spec.ts#L93-L121)
-
-非 Windows 的固定源码测试断言。
+实际根和各 scope 可由状态查阅
 
 <details>
-<summary>查看原文（29行）</summary>
+<summary>查看原文（23行）</summary>
 
 ```text
-  it.skipIf(process.platform === 'win32')('serves facts, routes, search, and management when the workspace path ends with whitespace', async () => {
-    const directory = mkdtempSync(join(tmpdir(), 'mnemon-documents-trailing-space-'))
-    const workspace = join(directory, 'ws-trailing ')
-    mkdirSync(workspace)
-    const runner = new MemoryCompositionRunner()
-    try {
-      await runner.mount(strategy, { instanceId: 'strategy' })
-      await runner.mount(plugin, { instanceId: 'work', config: { dataDir: join(directory, 'data') } })
-      const scope = { storage: 'custom' as const, workspaceId: workspace }
-      const first = await runner.beginTurn({ scope })
-      try {
-        expect(first.view.diagnostics ?? []).toEqual([])
-        expect(first.view.routes.map(route => route.sourceRouteId)).toEqual(['search'])
-        const offer = first.view.actionOffers.find(value => value.sourceActionId === 'create')!
-        const receipt = await first.executeAction(offer.id, { title: 'Trailing space doc', content: 'trailing-space sentinel' }, () => true)
-        expect(receipt.status).toBe('succeeded')
-      } finally { first.release() }
-      const next = await runner.beginTurn({ scope })
-      try {
-        const route = next.view.routes.find(value => value.sourceRouteId === 'search')!
-        const evidence = await next.executeRoute(route.id, { query: 'trailing-space' })
-        expect(evidence.items).toHaveLength(1)
-      } finally { next.release() }
-      const managed = await runner.executeManagement({
-        sourceInstanceKey: 'source:work', scope, mode: 'read', operation: 'snapshot', input: null, confirmed: false,
-      })
-      expect(managed.value).toMatchObject({ workspaceRoot: workspace, activeCount: 1 })
-      await expect(runner.executeManagement({
-        sourceInstanceKey: 'source:work', scope: { storage: 'custom', workspaceId: '   ' }, mode: 'read', operation: 'snapshot', input: null, confirmed: false,
+
+  catalog(workspaceRoot?: string): StorageScopeCatalog {
+    const activeRoot = canonical(this.runner.effectiveDataDir())
+    const global = globalRoot()
+    const workspace = workspaceRoot === undefined || workspaceRoot.trim() === '' ? undefined : join(canonical(workspaceRoot), '.mnemon')
+    const configuredDataDir = this.config.dataDir === undefined ? undefined : canonical(this.config.dataDir)
+    const activeKind: StorageScopeKind = this.config.storageScope
+    const custom = configuredDataDir !== undefined && configuredDataDir !== global && configuredDataDir !== workspace ? configuredDataDir : undefined
+    const workspaces = workspace === undefined ? undefined : createStorageRoot({ ...this.config, storageScope: 'workspaces' }, workspaceRoot).effectiveDataDir()
+    const split: SplitRoots = {
+      ...(this.config.runtimeUserScope === 'global' ? { userRoot: global } : {}),
+      ...(this.config.documentsScope === 'global' ? { documentsRoot: global } : {}),
+      ...(this.config.memorySpacesScope === 'global' ? { memorySpacesRoot: global } : {}),
+    }
+    return {
+      activeKind,
+      activeRoot,
+      scopes: [
+        inspect('global', activeKind === 'global' ? activeRoot : global, activeRoot),
+        inspect('workspace', activeKind === 'workspace' ? activeRoot : workspace, activeRoot, activeKind === 'workspace' ? split : undefined),
+        inspect('custom', activeKind === 'custom' ? activeRoot : custom, activeRoot, activeKind === 'custom' ? split : undefined),
+        inspect('workspaces', activeKind === 'workspaces' ? activeRoot : workspaces, activeRoot, activeKind === 'workspaces' ? split : undefined),
+      ].map(scope => ({ ...scope, active: scope.kind === activeKind })),
+```
+
+</details>
+
+**依据 4 · 源码核查**：[cordis.patch.yml:57-70](https://github.com/omdsh-dev/dsh-mnemon/blob/09a0e78106160c5b3bb26f2da195622ab8ceb0fb/cordis.patch.yml#L57-L70)
+
+默认组合含独立来源与可选 Provider 子项
+
+<details>
+<summary>查看原文（14行）</summary>
+
+```text
+        - id: mnemon-source-runtime
+          name: dsh-mnemon-source-runtime
+        - id: mnemon-source-documents
+          name: dsh-mnemon-source-documents
+        - id: mnemon-source-memory-spaces
+          name: dsh-mnemon-source-memory-spaces
+          config:
+            # Every default Provider is an
+            # explicit child. A custom parent composition may choose a subset.
+            providers:
+              - use: dsh-mnemon-provider-mnemon-native
+                instanceId: mnemon-native
+              - use: dsh-mnemon-provider-openviking
+                instanceId: openviking
 ```
 
 </details>
 
 #### 缺口
 
-- 未在两个实际工作区检查磁盘、召回和远端权限
-  **影响**：允许全局来源时存在跨工作区共享的条件
-  **进一步探讨**：用隔离目录和两条不同的虚构事实检查 View、文件位置及召回归属
+- 不同项目是否实际复用了远端集合或显式共享根。
+  **影响**：项目记忆可能跨范围返回。
+  **进一步探讨**：用两份不含真实项目资料的空间做交叉查询。
 
 <a id="research-q04"></a>
 
 <a id="detail-section-14"></a>
 
-### Q04 · 重启自动备份与设置迁移会产生哪些额外状态和风险？
+### Q04 · 自动备份和当前版本诊断会带来哪些维护条件？
 
-**研究主题**：工程质量与复用、效果与总成本、依赖、兼容与流程
+**研究主题**：效果与总成本、依赖、兼容与流程、工程质量与复用
 
 #### 完整回答
 
-自动 Git 备份默认关闭。启用同步和正周期后，调度器读取已保存运行时间，再与本进程尝试时间择较新者排期。若有远端且可写会请求 push，回报区分本地提交标识、推送状态及错误；无仓库或只读时分开处理。配置或退出会取消定时任务和正在等待的操作，取消时外部副作用仍须按真实回执核查。设置恢复在宿主原生导入未结束时等待，读取受限大小的历史备份，拒绝含歧义的 Entry 并按新配置预览后再应用。该改动帮助重启恢复，但会引入数据出口、远端授权和迁移维护，试用宜从禁用同步和无外部来源开始。
+调度器读取同步配置，按已持久化的运行时间和本次进程尝试时间计算下一次，启用且有仓库和写权限才向 Git 发起备份。状态分别记录 commit、pushed 与错误。仍需把备份仓库及实际推送记录与状态对照。0.5.62 发布说明另外记载工作语言即时更新与 Native CLI 异常诊断；Host 的 locale 更新事件重新登记命令，这只解释命令语言变化。Native CLI 诊断以发布记录为线索，未做启动故障验证。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/host/config/normalize.ts:258-268](https://github.com/omdsh-dev/dsh-mnemon/blob/4f2739ff697bf52466ab52655b7738ab4f085ff3/src/host/config/normalize.ts#L258-L268)
+**依据 1 · 源码核查**：[src/host/auto-backup.ts:55-90](https://github.com/omdsh-dev/dsh-mnemon/blob/09a0e78106160c5b3bb26f2da195622ab8ceb0fb/src/host/auto-backup.ts#L55-L90)
 
-默认禁用同步。
-
-<details>
-<summary>查看原文（11行）</summary>
-
-```text
-    lifecycleEnabled: config.lifecycleEnabled ?? true,
-    recallMode: config.recallMode ?? 'guided',
-    writebackMode: config.writebackMode ?? 'guided',
-    idleReviewMs: boundedInteger(config.idleReviewMs, DEFAULT_IDLE_REVIEW_MS, MIN_IDLE_REVIEW_MS, MAX_IDLE_REVIEW_MS, 'idleReviewMs'),
-    idleReview: IdleReviewSchema(config.idleReview ?? {}),
-    conversationInteraction: resolveInteractionConfig(config.conversationInteraction),
-    skills: resolveSkillsConfig(config.skills),
-    persistenceStrategy: resolvePersistenceStrategy(config.persistenceStrategy),
-    taskAgentModel: resolveTaskAgentModel(config.taskAgentModel),
-    subagentProviderNames: resolveSubagentProviderNames(config.subagentProviderNames),
-    syncEnabled: config.syncEnabled ?? false,
-```
-
-</details>
-
-**依据 2 · 源码核查**：[src/host/auto-backup.ts:55-90](https://github.com/omdsh-dev/dsh-mnemon/blob/4f2739ff697bf52466ab52655b7738ab4f085ff3/src/host/auto-backup.ts#L55-L90)
-
-配置、持久基准和重启后排期。
+同步配置及跨重启排期依据
 
 <details>
 <summary>查看原文（36行）</summary>
@@ -776,24 +640,14 @@ function grantIds(grant: MemoryReadGrant, includeArchived = false): string[] {
 
 </details>
 
-**依据 3 · 源码核查**：[src/host/auto-backup.ts:93-137](https://github.com/omdsh-dev/dsh-mnemon/blob/4f2739ff697bf52466ab52655b7738ab4f085ff3/src/host/auto-backup.ts#L93-L137)
+**依据 2 · 源码核查**：[src/host/auto-backup.ts:103-123](https://github.com/omdsh-dev/dsh-mnemon/blob/09a0e78106160c5b3bb26f2da195622ab8ceb0fb/src/host/auto-backup.ts#L103-L123)
 
-取消、备份发起、推送状态和失败处理。
+可写才推送，并分别报告 commit 和 pushed
 
 <details>
-<summary>查看原文（45行）</summary>
+<summary>查看原文（21行）</summary>
 
 ```text
-  private cancel(): void {
-    if (this.timer !== undefined) {
-      clearTimeout(this.timer)
-      this.timer = undefined
-    }
-    this.nextRunAt = undefined
-    this.controller?.abort()
-    this.controller = undefined
-  }
-
   private async run(): Promise<void> {
     if (this.stopped || this.running) return
     const sync = this.runtime.sync
@@ -815,202 +669,171 @@ function grantIds(grant: MemoryReadGrant, includeArchived = false): string[] {
         this.lastPushed = result.pushed
         this.lastError = result.pushed ? undefined : result.committed ? result.reason : undefined
         this.lastFailure = this.lastError === undefined ? undefined : result.failure
-      }
-    } catch (error) {
-      const message = error instanceof Error ? error.message : String(error)
-      const reason = error instanceof Error ? (error as { reason?: unknown }).reason : undefined
-      if (!this.stopped && !controller.signal.aborted && reason !== 'busy' && !message.includes(BUSY_MESSAGE)) {
-        this.lastError = message
-        this.lastFailure = typeof reason === 'string' ? reason as MnemonSyncFailureReason : undefined
-        console.warn('dsh-mnemon: automatic Git backup failed', error)
-      }
-    } finally {
-      this.running = false
-      if (this.controller === controller) this.controller = undefined
-      if (!this.stopped && !controller.signal.aborted) this.lastAttemptAt = this.now().getTime()
-      this.schedule()
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[src/host/config/facade.ts:294-337](https://github.com/omdsh-dev/dsh-mnemon/blob/4f2739ff697bf52466ab52655b7738ab4f085ff3/src/host/config/facade.ts#L294-L337)
+**依据 3 · 源码核查**：[src/host/plugin.ts:180-193](https://github.com/omdsh-dev/dsh-mnemon/blob/09a0e78106160c5b3bb26f2da195622ab8ceb0fb/src/host/plugin.ts#L180-L193)
 
-迁移门槛、保留备份、歧义处理和真实写入。
+配置语言变化时重登记命令
 
 <details>
-<summary>查看原文（44行）</summary>
+<summary>查看原文（14行）</summary>
 
 ```text
-    const entry = this.owner?.entry
-    if (!this.writable || profile?.home === undefined || entry === undefined) return
-    if (this.nativeImportPending) {
-      console.warn('dsh-mnemon: DSH is importing settings.yaml; restart once to recover retained Mnemon UI and plugin preferences')
-      return
-    }
-    if (plainHostConfig(this.owner?.config ?? this.input).legacySettingsImported) return
-    const viewNamespace = [...this.registrations.keys()].find(namespace => namespace.startsWith('mnemon-view'))
-    if (viewNamespace === undefined) return
-    const legacyNamespace = viewNamespace.replace(/^mnemon-view/u, 'mnemon-plugins')
-    const backup = join(profile.home, 'settings.yaml.imported')
-    let text: string
-    try {
-      if ((await stat(backup)).size > 1024 * 1024) throw new Error('Legacy settings backup exceeds the import limit')
-      text = await readFile(backup, 'utf8')
-    } catch (error) {
-      if (typeof error === 'object' && error !== null && 'code' in error && error.code === 'ENOENT') return
-      throw error
-    }
-    const sections: unknown = profileYaml(text)
-    const plan = () => {
-      const configuration = this.editor!.configuration().find(item => item.entry === entry)
-      if (configuration === undefined) throw new Error('Mnemon profile entry is no longer editable')
-      const document: unknown = profileYaml(readFileSync(this.editor!.documentPath, 'utf8'))
-      const entryOverrides = Array.isArray(document) ? document.flatMap(value => {
-        const row = objectRecord(value)
-        if (typeof row.id !== 'string') return []
-        const entries = this.editor!.entries().filter(candidate => candidate.options.id === row.id)
-        if (entries.length > 1) throw new Error('Legacy settings import requires unambiguous profile Entry ids')
-        return [{ id: entries[0]?.id ?? row.id, ...('disabled' in row ? { disabled: row.disabled } : {}), ...('config' in row ? { config: row.config } : {}) }]
-      }) : []
-      return planLegacySettingsImport({ entryId: entry.options.id, viewNamespace, legacyNamespace, sections, currentOverride: configuration.override, entryOverrides, sourceEntryIds })
-    }
-    const preview = plan()
-    if (Object.keys(preview.patch).length === 0) {
-      if (preview.diagnostics.length > 0) console.warn('dsh-mnemon: legacy settings were not imported; retained backup requires review')
-      return
-    }
-    if (this.closed) return
-    await this.editor!.edit(entry, current => {
-      if (this.closed) throw new Error('Mnemon settings are disposed')
-      const next = plan()
-      return { ...current, ...next.patch }
+  ctx.effect(() => {
+    const fallback = Intl.DateTimeFormat().resolvedOptions().locale.toLowerCase()
+    let dispose = registerCommands(ctx.commands, runtime, coordinator, language ?? fallback)
+    const stop = ctx.on('settings/document-updated', (namespace: string) => {
+      if (namespace !== 'locale') return
+      const previous = language ?? fallback
+      language = resolveClientLanguage(ctx.settings)
+      const next = language ?? fallback
+      if (isChinese(previous) === isChinese(next)) return
+      dispose()
+      dispose = registerCommands(ctx.commands, runtime, coordinator, next)
     })
+    return () => { stop(); dispose() }
+  }, 'dsh-mnemon: localized /mnemon command')
+```
+
+</details>
+
+**依据 4 · 作者声明**：[.github/release-notes/v0.5.62.md:3-12](https://github.com/omdsh-dev/dsh-mnemon/blob/09a0e78106160c5b3bb26f2da195622ab8ceb0fb/.github/release-notes/v0.5.62.md#L3-L12)
+
+版本说明中的语言与 Native CLI 诊断
+
+<details>
+<summary>查看原文（10行）</summary>
+
+```text
+### English
+
+- Changing the DSH profile language updates `/mnemon` help and replies immediately. The command uses Chinese for Chinese preferences and English for other languages. In automatic mode it uses the Host locale. New skill suggestions and draft instructions follow an explicit language preference. In automatic mode they follow the conversation or task. Skill names and evaluation tasks retain their original requirements. [#785](https://github.com/omdsh-dev/dsh-mnemon/pull/785)
+- When the Mnemon Native CLI crashes or exits with an error and no output, Memory Spaces checks whether the executable can start. The diagnostic includes its path, the version when available, the Windows crash code or POSIX signal when present, and guidance for selecting or updating the CLI. The Starter pins `dsh-mnemon-source-memory-spaces@0.5.38`. [#784](https://github.com/omdsh-dev/dsh-mnemon/pull/784)
+
+### 简体中文
+
+- 修改 DSH 配置中的语言偏好后，`/mnemon` 的帮助和回复立即切换。中文偏好显示中文，其他语言显示英文，自动模式使用宿主语言。新生成的技能建议与草稿说明采用明确选择的语言，自动模式下沿用对话或任务语言。技能标识和回测任务指定的输出要求保持原样。 [#785](https://github.com/omdsh-dev/dsh-mnemon/pull/785)
+- Mnemon Native CLI 崩溃或异常退出且没有输出时，记忆空间会检查该程序能否启动。报错会列出实际调用的路径、可识别的版本、可用的 Windows 崩溃码或 POSIX 终止信号，并提示如何选择或更新 CLI。Starter 固定使用 `dsh-mnemon-source-memory-spaces@0.5.38`。 [#784](https://github.com/omdsh-dev/dsh-mnemon/pull/784)
+
 ```
 
 </details>
 
 #### 缺口
 
-- 实际远端恢复和迁移回放未完成
-  **影响**：无法评估数据保留、恢复耗时与写入授权是否满足团队要求
-  **进一步探讨**：对仅含合成记录的本地测试仓库复核去向、回执及退出，再联系授权人判断是否启用远端
+- 独立备份仓库的恢复和 CLI 异常诊断结果。
+  **影响**：难以知道跨重启恢复时长与各平台可诊断范围。
+  **进一步探讨**：单独核对备份恢复和目标宿主的 CLI 错误回显。
 
 <a id="research-q05"></a>
 
 <a id="detail-section-15"></a>
 
-### Q05 · 怎样验证这些控制能带来跨会话收益而不过期或串项目？
+### Q05 · 怎样判断回执与分层记忆比人工项目笔记更适合交接？
 
-**研究主题**：新假设与验证、采用判断、效果与总成本
+**研究主题**：采用判断、新假设与验证、效果与总成本
 
 #### 完整回答
 
-给两个隔离工作区放不同的虚构决策和一条会变更的偏好，关外部来源和 Git，将手工项目说明、默认刷新和冻结模式分别做同题比较。记录正确归属、原件定位、状态回执、上下文用量、人工核对时间和 stale 引用。一个待验证假设是把原始版本与复核时间加入用户可见的采用提醒，可在保留插件复用的同时减少旧决策沿用。若出现跨项目引用、错误写入回执，或核对后仍比手工说明慢，则回退人工选材；不据源码估算金额或节省。
+比较人工维护项目笔记与工作区配置隔离后的 Mnemon。在两个项目各放唯一虚构决定，验证人工和插件发起的写入结果，测试关闭再开和会话重启，并在两个项目分别询问当前事实。记录引用准确率、异项目返回、待确认状态和人工核对耗时。假设在能追认写入目的地且两个空间范围清晰时，插件减少重复找资料；出现错误工作区命中、将 pending 误当已写入或人工耗时没有下降时，假设即不成立。现有基础静态足以支持试点，投入还受 Task Agent 调用和 Provider 成本影响。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/host/memory-snapshot.ts:151-177](https://github.com/omdsh-dev/dsh-mnemon/blob/4f2739ff697bf52466ab52655b7738ab4f085ff3/src/host/memory-snapshot.ts#L151-L177)
+**依据 1 · 源码核查**：[src/client/MnemonSaveAction.tsx:92-113](https://github.com/omdsh-dev/dsh-mnemon/blob/09a0e78106160c5b3bb26f2da195622ab8ceb0fb/src/client/MnemonSaveAction.tsx#L92-L113)
 
-快照模式提供可对照机制。
-
-<details>
-<summary>查看原文（27行）</summary>
-
-```text
-  const freeze = options.freeze === true
-  const frozen = freeze && options.checkpoint !== true && current !== undefined
-    && state?.branchVisibility !== undefined && snapshots.length > 0
-    && snapshots.every(snapshot => snapshot.state?.boundary === state.boundary
-      && snapshot.state?.branchVisibility === state.branchVisibility)
-  const appendOnly = options.deferRetirement === true && state?.branchVisibility !== undefined
-    && (options.runtimeRanges?.length ?? 0) > 0 && snapshots.every(snapshot =>
-      snapshot.state?.branchVisibility === state.branchVisibility && (snapshot.runtimeRanges?.length ?? 0) > 0)
-  const compatible = state !== undefined && snapshots.every(snapshot => snapshot.state?.boundary === state.boundary
-    && (!freeze || snapshot.state.branchVisibility === state.branchVisibility)
-    && (appendOnly || retainsSnapshotEntries(snapshot.state.entries, state.entries)))
-  const unchanged = current !== undefined && latest?.text === current
-  const count = snapshots.length + (unchanged ? 0 : 1)
-  const withinBudget = appendOnly || (count <= MAX_SNAPSHOTS && (count <= 1
-    || snapshots.reduce((total, snapshot) => total + Buffer.byteLength(snapshot.text, 'utf8'), 0)
-      + (unchanged || current === undefined ? 0 : Buffer.byteLength(current, 'utf8')) <= MAX_SNAPSHOT_BYTES))
-  const retained = current === undefined ? []
-    : frozen ? snapshots
-    : options.checkpoint === true ? unchanged && state !== undefined && latest?.state?.boundary === state.boundary
-      && (!freeze || latest.state.branchVisibility === state.branchVisibility)
-      && retainsSnapshotEntries(latest.state.entries, state.entries) ? [latest] : []
-    : compatible && withinBudget ? snapshots
-    : state === undefined && unchanged ? [latest!] : []
-  const recall = prepareBm25Recall(recalls, options.recall?.view, options.recall?.query, options.recall?.checkpoint === true)
-  const stale = [...snapshots.filter(snapshot => !retained.includes(snapshot)).map(snapshot => snapshot.seq), ...unreadableRecalls, ...recall.retire]
-  const message = current === undefined || frozen || (unchanged && retained.includes(latest!))
-    ? undefined : createPluginMessage(current, 'memory-snapshot', {
-```
-
-</details>
-
-**依据 2 · 源码核查**：[src/core/turns.ts:180-198](https://github.com/omdsh-dev/dsh-mnemon/blob/4f2739ff697bf52466ab52655b7738ab4f085ff3/src/core/turns.ts#L180-L198)
-
-可核对的读和写结果。
+直接写入区分重复、待确认和最终状态
 
 <details>
-<summary>查看原文（19行）</summary>
+<summary>查看原文（22行）</summary>
 
 ```text
-  async executeRoute(turnId: string, routeId: string, input: MemoryJsonValue, signal?: AbortSignal): Promise<MemoryEvidence> {
-    const stored = this.requireTurn(turnId)
-    const operation = this.generations.acquire(stored.lease.id)
-    try { return await operation.generation.executeRoute(stored.context.view, routeId, input, signal, DEFAULT_MEMORY_VIEW_BUDGET, stored.context) }
-    finally { operation.release() }
+async function saveDirectly(client: MnemonClient, destination: Exclude<SaveDestination, 'agent'>, place: string, content: string, t: Translate): Promise<{ action: string; note: SaveNote; unembedded?: boolean }> {
+  const source = placeSource(await client.sourceManagementCatalog(), isRuntimePlace(destination) ? 'runtime' : 'memory-spaces')
+  if (source === undefined) throw new Error(t('saveAction.unavailable'))
+  if (isRuntimePlace(destination)) {
+    const input = { action: 'add', target: destination === 'runtime:user' ? 'user' : 'memory', content }
+    const written = source.assistance?.includes('mutate') === true
+      ? await client.assistSource(source.sourceInstanceKey, 'mutate', input, source.revision, true)
+      : await client.mutateSourceManagement(source.sourceInstanceKey, 'mutate', input, source.revision, true)
+    const result = written.value as { message?: string; entryCount?: number; maintenance?: unknown }
+    if (result.message?.startsWith('Entry already exists') === true) return { action: 'skipped', note: { key: 'saveAction.saved.duplicate' } }
+    return { action: 'added', note: { key: result.maintenance === undefined ? 'saveAction.saved.runtime' : 'saveAction.saved.runtimeMaintained', params: { count: result.entryCount }, place: RUNTIME_PLACES[destination] } }
   }
-
-  async executeAction(
-    turnId: string,
-    offerId: string,
-    input: MemoryJsonValue,
-    authorize: (offer: MemoryActionOffer) => boolean | Promise<boolean>,
-    signal?: AbortSignal,
-  ): Promise<MemoryMutationReceipt> {
-    const stored = this.requireTurn(turnId)
-    const operation = this.generations.acquire(stored.lease.id)
-    try { return await operation.generation.executeAction(stored.context.view, offerId, input, authorize, signal, stored.context) }
-    finally { operation.release() }
-  }
-```
-
-</details>
-
-**依据 3 · 源码核查**：[src/host/config/paths.ts:39-54](https://github.com/omdsh-dev/dsh-mnemon/blob/4f2739ff697bf52466ab52655b7738ab4f085ff3/src/host/config/paths.ts#L39-L54)
-
-可先选物理工作目录。
-
-<details>
-<summary>查看原文（16行）</summary>
-
-```text
-function storageDirectory(config: Pick<ResolvedConfig, 'storageScope' | 'dataDir'>, workspaceRoot?: string): string {
-  const globalRoot = resolveGlobalDataDir()
-  switch (config.storageScope) {
-    case 'global': return globalRoot
-    case 'custom': return expandDirectory(config.dataDir!)
-    case 'workspace': return resolve(workspaceRoot ?? process.cwd(), '.mnemon')
-    case 'workspaces': return join(config.dataDir === undefined ? globalRoot : expandDirectory(config.dataDir), 'workspaces', workspaceStorageId(resolve(workspaceRoot ?? process.cwd())))
-  }
+  const result = (await client.mutateSourceManagement(source.sourceInstanceKey, 'remember',
+    { content, memoryBodyId: destination.slice('space:'.length), source: 'user' }, source.revision, true)).value as { action?: unknown; embedded?: unknown }
+  const answered = typeof result.action === 'string' ? result.action : 'stored'
+  const action = answered === 'queued' ? 'accepted' : answered
+  const outcome = writeOutcome(action)
+  const key: MnemonKey = outcome === 'skipped' ? 'saveAction.saved.duplicate'
+    : outcome === 'pending' ? 'saveAction.saved.spacePending'
+      : outcome === 'written' || outcome === 'updated' ? 'saveAction.saved.space' : 'saveAction.saved.spaceOther'
+  return { action, note: { key, params: { space: place, action: answered } }, ...(result.embedded === false ? { unembedded: true } : {}) }
 }
+```
 
-export function createStorageRoot(config: Pick<ResolvedConfig, 'storageScope' | 'dataDir'>, workspaceRoot?: string): StorageRoot {
-  const directory = storageDirectory(config, workspaceRoot)
-  return {
-    effectiveDataDir: () => directory,
-    withExclusive: operation => withMemoryStorageLock(directory, operation),
+</details>
+
+**依据 2 · 源码核查**：[src/client/MnemonSaveAction.tsx:273-290](https://github.com/omdsh-dev/dsh-mnemon/blob/09a0e78106160c5b3bb26f2da195622ab8ceb0fb/src/client/MnemonSaveAction.tsx#L273-L290)
+
+下一次打开与视图跳转可用于验收
+
+<details>
+<summary>查看原文（18行）</summary>
+
+```text
+      .then((result: SaveOutcome) => {
+        inFlightRef.current = undefined
+        if (openRef.current) {
+          setOutcome(result)
+          setSubmitting(false)
+        } else {
+          unseenRef.current = result
+        }
+        if (isRuntimePlace(target) && result.error === undefined) setUsage(undefined)
+      })
   }
+
+  const viewMemory = (): void => {
+    const runtime = outcome !== null && isRuntimePlace(outcome.destination)
+    closePanel()
+    dispatchMnemonAnchor({ page: runtime ? 'runtime/entries' : 'memory-spaces/content',
+      ...(runtime ? { seed: outcome.content.replace(/\s+/gu, ' ') } : {}),
+      ...(sessionId === undefined ? {} : { sessionId }) })
+```
+
+</details>
+
+**依据 3 · 源码核查**：[src/host/runtime.ts:339-351](https://github.com/omdsh-dev/dsh-mnemon/blob/09a0e78106160c5b3bb26f2da195622ab8ceb0fb/src/host/runtime.ts#L339-L351)
+
+实际工作区运行图可做范围核对
+
+<details>
+<summary>查看原文（13行）</summary>
+
+```text
+  private forWorkspacePath(workspaceRoot: string): MnemonRuntimeGraph {
+    const key = this.current.config.storageScope === 'workspaces' ? canonicalWorkspacePath(resolve(workspaceRoot)) : resolve(workspaceRoot)
+    let graph = this.workspaceGraphs.get(key)
+    if (graph === undefined) {
+      graph = createRuntimeGraph(this.current.config, key, this.extensions, this.current.allowLinkedSkillUpdates)
+      this.applyGitHubAuth(graph)
+      this.applyAutoBackup(graph)
+      this.rediscoverProviders(graph)
+      this.workspaceGraphs.set(key, graph)
+    }
+    return graph
+  }
+
 ```
 
 </details>
 
 #### 缺口
 
-- 没有同题的人工以及冻结成本数据
-  **影响**：无依据把机制外推到团队普遍节省
-  **进一步探讨**：先以单个项目进行良性对照并记录核对时间及相同任务成功率
+- 跨会话正确率、词元费用和人工节省均未实测。
+  **影响**：无法决定多项目长期推广是否合算。
+  **进一步探讨**：用相同交接题组与可比较的时间记录运行试验。
 
 [返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)

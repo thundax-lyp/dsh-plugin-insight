@@ -1,0 +1,45 @@
+{
+    "repository": "Jestions-dev/Desktop-MCP",
+    "repository_id": 1415350725,
+    "captured_at": "2026-12-07T02:09:08.030Z",
+    "window_start": "2026-11-07T02:09:08.030Z",
+    "stars": 85,
+    "pushed_at": "2026-11-25T04:07:54Z",
+    "issues": {
+        "open": 0,
+        "closed": 0,
+        "created_30d": 0,
+        "closed_30d": 0,
+        "updated_30d": 0
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-06T08:15:44.326Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "09eda7125f7b12f5c9d070ecce00c5060d2d9026",
+        "blob_sha": "db598ee326cb6d861291f4b77aa70bff261e4c8e",
+        "errors_blob_sha": "69390855a5a29782027f9ed37ecb3caa0bbbceda",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-desktop-mcp",
+        "captured_at": "2026-12-05T18:04:05.550Z",
+        "window_start": "2026-11-05",
+        "window_end": "2026-12-04",
+        "downloads_30d": 687,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-05:2026-12-04/dsh-desktop-mcp",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-11-24T06:00:38.090Z",
+            "captured_at": "2026-12-05T18:04:05.550Z",
+            "source_url": "https://registry.npmjs.org/dsh-desktop-mcp",
+            "error": null,
+            "latest_version": "1.2.1",
+            "latest_published_at": "2026-11-25T04:05:58.901Z",
+            "latest_error": null
+        }
+    }
+}

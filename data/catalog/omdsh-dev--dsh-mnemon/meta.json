@@ -1,47 +1,44 @@
 {
     "repository": "omdsh-dev/dsh-mnemon",
     "repository_id": 1329424520,
-    "captured_at": "2026-12-01T04:48:20.777Z",
-    "window_start": "2026-11-01T04:48:20.777Z",
-    "stars": 1176,
-    "pushed_at": "2026-12-01T02:18:23Z",
+    "captured_at": "2026-12-07T02:09:08.030Z",
+    "window_start": "2026-11-07T02:09:08.030Z",
+    "stars": 1208,
+    "pushed_at": "2026-12-07T02:15:00Z",
     "issues": {
-        "open": null,
-        "closed": null,
-        "created_30d": null,
-        "closed_30d": 92,
-        "updated_30d": 110
+        "open": 27,
+        "closed": 266,
+        "created_30d": 83,
+        "closed_30d": 80,
+        "updated_30d": 96
     },
-    "errors": [
-        {
-            "target": "open",
-            "message": "GitHub request failed for search/issues?q=repo%3Aomdsh-dev%2Fdsh-mnemon%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 88F2:2006C3:148A44D:40ECDDE:6B0E51ED and timestamp 2026-12-01 04:49:50 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "closed",
-            "message": "GitHub request failed for search/issues?q=repo%3Aomdsh-dev%2Fdsh-mnemon%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 893E:2006C3:148AEB2:40EED7F:6B0E51EF and timestamp 2026-12-01 04:49:51 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "created_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3Aomdsh-dev%2Fdsh-mnemon%20is%3Aissue%20created%3A2026-11-01T04%3A48%3A20.777Z..2026-12-01T04%3A48%3A20.777Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 8992:3C3139:13AD9BD:3D46D89:6B0E51F0 and timestamp 2026-12-01 04:49:53 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        }
-    ],
+    "errors": [],
     "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-06T18:31:28.122Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "09eda7125f7b12f5c9d070ecce00c5060d2d9026",
+        "blob_sha": "db598ee326cb6d861291f4b77aa70bff261e4c8e",
+        "errors_blob_sha": "69390855a5a29782027f9ed37ecb3caa0bbbceda",
+        "latest_error": null
+    },
     "npm": {
         "package_name": "dsh-mnemon",
-        "captured_at": "2026-11-28T17:36:20.592Z",
-        "window_start": "2026-10-29",
-        "window_end": "2026-11-27",
-        "downloads_30d": 163428,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-29:2026-11-27/dsh-mnemon",
+        "captured_at": "2026-12-06T00:10:04.706Z",
+        "window_start": "2026-11-06",
+        "window_end": "2026-12-05",
+        "downloads_30d": 153454,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-06:2026-12-05/dsh-mnemon",
         "error": null,
         "publication": {
             "first_published_at": "2026-08-13T19:28:45.151Z",
-            "captured_at": "2026-11-28T17:36:20.592Z",
+            "captured_at": "2026-12-06T00:10:04.706Z",
             "source_url": "https://registry.npmjs.org/dsh-mnemon",
             "error": null,
-            "latest_version": "0.5.56",
-            "latest_published_at": "2026-11-26T18:38:26.621Z",
+            "latest_version": "0.5.61",
+            "latest_published_at": "2026-12-05T18:34:13.241Z",
             "latest_error": null
         }
     }

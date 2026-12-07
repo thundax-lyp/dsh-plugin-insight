@@ -1,0 +1,45 @@
+{
+    "repository": "anye-99/dsh-codearts-auth",
+    "repository_id": 1404181894,
+    "captured_at": "2026-12-07T02:09:08.030Z",
+    "window_start": "2026-11-07T02:09:08.030Z",
+    "stars": 27,
+    "pushed_at": "2026-10-13T11:16:29Z",
+    "issues": {
+        "open": 2,
+        "closed": 1,
+        "created_30d": 1,
+        "closed_30d": 0,
+        "updated_30d": 1
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-06T08:15:44.326Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "09eda7125f7b12f5c9d070ecce00c5060d2d9026",
+        "blob_sha": "db598ee326cb6d861291f4b77aa70bff261e4c8e",
+        "errors_blob_sha": "69390855a5a29782027f9ed37ecb3caa0bbbceda",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-codearts-auth",
+        "captured_at": "2026-12-07T02:09:08.030Z",
+        "window_start": "2026-11-07",
+        "window_end": "2026-12-06",
+        "downloads_30d": 2575,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-07:2026-12-06/dsh-codearts-auth",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-09-30T01:43:10.399Z",
+            "captured_at": "2026-12-07T02:09:08.030Z",
+            "source_url": "https://registry.npmjs.org/dsh-codearts-auth",
+            "error": null,
+            "latest_version": "2.21.261109",
+            "latest_published_at": "2026-11-09T06:35:33.036Z",
+            "latest_error": null
+        }
+    }
+}

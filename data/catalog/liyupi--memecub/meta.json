@@ -1,0 +1,45 @@
+{
+    "repository": "liyupi/memecub",
+    "repository_id": 1416728757,
+    "captured_at": "2026-12-07T02:09:08.030Z",
+    "window_start": "2026-11-07T02:09:08.030Z",
+    "stars": 40,
+    "pushed_at": "2026-11-26T14:58:43Z",
+    "issues": {
+        "open": 0,
+        "closed": 0,
+        "created_30d": 0,
+        "closed_30d": 0,
+        "updated_30d": 0
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-06T08:15:44.326Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "09eda7125f7b12f5c9d070ecce00c5060d2d9026",
+        "blob_sha": "db598ee326cb6d861291f4b77aa70bff261e4c8e",
+        "errors_blob_sha": "69390855a5a29782027f9ed37ecb3caa0bbbceda",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-plugin-memecub",
+        "captured_at": "2026-12-04T22:32:53.185Z",
+        "window_start": "2026-11-04",
+        "window_end": "2026-12-03",
+        "downloads_30d": 508,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-04:2026-12-03/dsh-plugin-memecub",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-11-27T01:37:39.817Z",
+            "captured_at": "2026-12-04T22:32:53.185Z",
+            "source_url": "https://registry.npmjs.org/dsh-plugin-memecub",
+            "error": null,
+            "latest_version": "1.0.0",
+            "latest_published_at": "2026-11-27T01:39:46.687Z",
+            "latest_error": null
+        }
+    }
+}

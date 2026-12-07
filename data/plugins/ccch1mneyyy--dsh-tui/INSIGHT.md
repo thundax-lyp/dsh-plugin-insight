@@ -2,17 +2,17 @@
 
 [返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)
 
-源码版本：[bf8a23c](https://github.com/ccch1mneyyy/dsh-TUI/tree/bf8a23c717c7b066190ceb39420cb80614fbc184)
+源码版本：[b4dfb57](https://github.com/ccch1mneyyy/dsh-TUI/tree/b4dfb575f5109eb8238c439ddda44a3c4a25dc92)
 
 <!-- BEGIN META -->
-[![GitHub ★ 8,491](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=8%2C491&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/ccch1mneyyy/dsh-TUI) [![npm 30d 76,192](https://img.shields.io/static/v1?label=npm+30d&message=76%2C192&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@deepseek-harness-tui/dsh-tui) [![最新发布 2026-11-19](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-19&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@deepseek-harness-tui/dsh-tui)
+[![GitHub ★ 8,757](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=8%2C757&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/ccch1mneyyy/dsh-TUI) [![npm 30d 76,076](https://img.shields.io/static/v1?label=npm+30d&message=76%2C076&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@deepseek-harness-tui/dsh-tui) [![最新发布 2026-11-19](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-19&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@deepseek-harness-tui/dsh-tui)
 <!-- END META -->
 
-> **功能**：DeepSeek Harness 的终端客户端，可在终端运行会话并查看工具活动和交付文件。
+> **功能**：DeepSeek Harness 的终端客户端，支持会话、工具活动、交付文件和预设管理。
 
-> **亮点**：[Q01](#research-q01) 复用一个终端屏幕并保持工具解析的交付路径。[Q02](#research-q02) 为入口交接定义进程分支。
+> **亮点**：终端直接使用工具报告的产物路径，并在已有入口上复用屏幕。[Q01](#research-q01) 新版以真实预设列表判定兼容回退，并将通知延后到成功挂载和可见界面之后。[Q03](#research-q03)
 
-> **主要限制**：[Q02](#research-q02) 原地替换不保留旧监督进程。[Q03](#research-q03) 启动器可能写 profile，应先独立配置。
+> **主要限制**：重启的首帧不能说明会话和文件已经恢复。已开展工作的会话也可能只更新未来默认，仍须核对实际加载的预设和工具。[Q02](#research-q02) [Q03](#research-q03)
 
 **本文目录**
 
@@ -26,10 +26,11 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 终端用户如何在一个屏幕核对会话活动和产物？](#detail-section-11)
-  - [Q02 · 不同系统升级或重启时，原会话和进程关系有什么变化？](#detail-section-12)
-  - [Q03 · 首次试用应如何控制环境写入，以及何时退出？](#detail-section-13)
-  - [Q04 · 终端内直接查看结果并恢复会话是否值得扩大使用？](#detail-section-14)
+  - [Q01 · 同一终端怎样呈现会话和实际产物？](#detail-section-11)
+  - [Q02 · 重启是否保留原屏幕与会话？](#detail-section-12)
+  - [Q03 · liangshen 弃用后，当前及后续会话怎样解析？](#detail-section-13)
+  - [Q04 · 首次启动写入与可退出条件是什么？](#detail-section-14)
+  - [Q05 · 是否值得扩大使用，怎样检验恢复与交付？](#detail-section-15)
 
 <a id="detail-section-1"></a>
 
@@ -39,69 +40,78 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：经常从终端运行 DSH，想在同一界面处理结果的用户。
+> **用途**：经常留在终端的开发者可在同一会话核对产物并尝试恢复被中断的工作。[Q01](#research-q01)
 
-可以用常规终端或 Web 查会话和打开产物，TUI 把交付操作纳入同一屏，仍需核文件。
+原入口可从终端或 Web 处理同一任务，再手工打开产物。TUI 将终端内的会话和持久结果路径并列，实际用户时间仍需比较。[Q01](#research-q01)
 
 <a id="detail-section-3"></a>
 
 ### 1.2 能力、流程与成本
 
-**能力**
+#### 能力
 
-| 能力 | 用途 | 边界 |
+| 能力 | 主要用途 | 使用条件与边界 |
 | --- | --- | --- |
-| 终端挂载 | 运行 DSH 会话 | 依宿主与终端 |
-| 交付路径 | 定位结果 | 需核实文件 |
-| 进程交接 | 维持工作会话 | 实际恢复未测 |
+| 终端会话 | 在终端继续 DSH 任务 | 对应正确宿主及工作区 |
+| 查看交付文件 | 直接从工具回执找到结果 | 路径需验证可读和内容 |
+| 重启交接 | 尝试恢复屏幕和实际会话 | 系统与内核影响进程路径 |
+| 预设切换 | 更新会话或未来默认 | 已工作会话可能保持原设定 |
 
-**流程与依赖**
+#### 启动与依赖
 
-| 条件 | 必要性 | 用途 | 失败时 |
+| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
 | --- | --- | --- | --- |
-| 兼容 DSH、Node 与 profile | 需要 | 宿主接线 | 回原入口 |
-| 终端及模型账号 | 任务需要 | 真实交互 | 仅源码观察 |
+| DSH 和 dsh-base 组合 | 宿主模式需要 | 终端事件和服务接线 | 无法启动对应通道 |
+| 终端与支持的运行时 | 需要 | 输入、渲染、进程交接 | 走兼容分支或拒绝启动 |
+| 预设 roster | 相应任务需要 | 加载工具及配置 | 提示缺失或以空预设降级 |
+| 模型凭据和工作区 | 任务需要 | 实际执行与交付 | 验收不能完成 |
 
-| 步骤 | 动作 | 验收 |
+#### 启动步骤
+
+| 步骤 | 执行者与动作 | 成功判据或失败处理 |
 | --- | --- | --- |
-| 准备 | 隔离 home 并固定版本 | 可退回 |
-| 完成 | 用一项已知文件任务 | 路径与内容吻合 |
-| 恢复 | 重启并核会话 | 不一致则还原 |
+| 准备环境 | 开发者用隔离配置准备宿主和终端 | 回读实际运行版本 |
+| 完成任务 | 用户生成并打开一个文件 | 核对路径和内容 |
+| 验证恢复 | 用户从同一会话重启 | 确认目录、预设和实际输出 |
+| 退出 | 回到原会话入口 | 保留已交付文件及原 profile |
 
-**效果与成本**
+#### 成本
 
-| 阶段 | 资源 | 人工 | 未知 |
+| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
 | --- | --- | --- | --- |
-| 首次 | 安装资源 | 核配置 | 耗时 |
-| 持续 | 模型与终端 | 核文件 | 节时 |
-| 恢复 | 备份 | 核会话 | 成功率 |
+| 首次使用 | 宿主及依赖安装成本未知 | 从隔离 home 启动、确认版本 | 可能写 profile |
+| 持续使用 | 模型、终端及存储量未知 | 核实际运行预设 | 尚无任务节省数据 |
+| 失败恢复 | 可能重新建 profile | 找原会话与交付路径 | 不同系统有不同进程分支 |
 
-| 效果 | 证据 | 未知 |
+#### 效果
+
+| 效果项 | 当前证据支持 | 尚不能确定 |
 | --- | --- | --- |
-| 挂屏与交付 | 适配/路径 | 不同终端结果 |
-| 重启 | 分支和交接 | 真实状态恢复 |
+| 交付路径 | 读取完成结果中的绝对路径 | 内容与访问权限 |
+| 进程恢复 | 有原地替换与监督交接分支 | 实际工作会话恢复 |
+| 预设迁移 | 精确命中与受控回退 | 旧预设和新的工具组合是否等价 |
 
-> **思考**：[Q02](#research-q02) 原地替换不保留旧监督进程。[Q03](#research-q03) 启动器可能写 profile，应先独立配置。
+> **思考**：重启的首帧不能说明会话和文件已经恢复。已开展工作的会话也可能只更新未来默认，仍须核对实际加载的预设和工具。[Q02](#research-q02) [Q03](#research-q03)
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q01](#research-q01) 复用一个终端屏幕并保持工具解析的交付路径。[Q02](#research-q02) 为入口交接定义进程分支。
+> **亮点**：终端直接使用工具报告的产物路径，并在已有入口上复用屏幕。[Q01](#research-q01) 新版以真实预设列表判定兼容回退，并将通知延后到成功挂载和可见界面之后。[Q03](#research-q03)
 
-异步等待 loader，并由作用域避免迟到挂载；交接按目标及平台分支。
+当前运行与未来偏好分别更新，避免把已锁会话的提示解释成重新装配。屏幕接管和首帧回执保留独立的重启检查点。[Q02](#research-q02) [Q03](#research-q03)
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-[Q02](#research-q02) 原地替换不保留旧监督进程。[Q03](#research-q03) 启动器可能写 profile，应先独立配置。
+重启的首帧不能说明会话和文件已经恢复。已开展工作的会话也可能只更新未来默认，仍须核对实际加载的预设和工具。[Q02](#research-q02) [Q03](#research-q03)
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-[Q03](#research-q03) 在隔离 home 试交付和恢复，异常时回原入口。
+只在隔离配置中选一条真实终端交付任务，记录终端回跳前后实际预设、工作区及文件。若文件打不开或落到不同会话，切回原入口。[Q02](#research-q02) [Q03](#research-q03) [Q05](#research-q05)
 
 <a id="detail-section-7"></a>
 
@@ -109,18 +119,18 @@
 
 **核查状态**：已检查源码。
 
-源码确认 DSH 接线和候选恢复行为，未执行。
+静态证据确认终端、进程交接和预设迁移机制。业务收益和真实平台恢复等待对照。
 
-- 已检查：作者 README、包清单、源码路径 package.json、src/index.ts、src/dsh-adapter/index.ts、src/dsh-adapter/backend/translate.ts、src/update.ts、cordis.patch.yml、bin/dsh-tui.js、.github/release-notes/v0.20.2.md 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 README.md、package.json、cordis.patch.yml、src/dsh-adapter/index.ts、src/dsh-adapter/backend/translate.ts、src/update.ts、src/preset-deprecation.ts、src/dsh-adapter/preset-resolution.ts、src/dsh-adapter/presets.ts、src/screens/Chat.tsx、src/dsh-adapter/channel/model-actions.ts、bin/dsh-tui.js 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：核代表宿主、启动与 POSIX 交接，不执行。
-- 下一步：以固定可弃资料比较一次交付和恢复。
+- 边界：固定源码检查 DSH 终端接线、结果路径、恢复和预设迁移。未执行真实终端或插件安装。
+- 下一步：对照同一会话的目标文件、工作区、实用预设，记录重启和回退的真实结果。
 
 **分析版本**
 
 - **仓库**：[ccch1mneyyy/dsh-TUI](https://github.com/ccch1mneyyy/dsh-TUI)
-- **版本号**：0.20.2（[固定提交 bf8a23c](https://github.com/ccch1mneyyy/dsh-TUI/tree/bf8a23c717c7b066190ceb39420cb80614fbc184)）
-- **版本日期**：2026-11-26（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：0.20.2（[固定提交 b4dfb57](https://github.com/ccch1mneyyy/dsh-TUI/tree/b4dfb575f5109eb8238c439ddda44a3c4a25dc92)）
+- **版本日期**：2026-12-06（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -128,9 +138,9 @@
 
 <a id="innovation"></a>
 
-[Q04](#research-q04) 比较路径与会话恢复正确性和是否节省总时间。
+待验证将未来默认和当前运行预设并列能减少重启后的误判。按 [Q05](#research-q05) 对照错归属、时间与合格任务，若无改善则保留原入口。
 
-以固定可弃资料比较一次交付和恢复。
+对照同一会话的目标文件、工作区、实用预设，记录重启和回退的真实结果。
 
 <a id="detail-section-9"></a>
 
@@ -143,14 +153,14 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 135 | 33101 | — | — | 498379 |
-| .mjs | source | 230 | 57033 | 44623 | 9610 | — |
-| .js | source | 5 | 2355 | 1749 | 514 | — |
+| .md | source | 136 | 32287 | — | — | 481582 |
+| .mjs | source | 240 | 59233 | 46654 | 9710 | — |
+| .js | source | 5 | 2387 | 1774 | 523 | — |
 | .mjs | test | 6 | 1293 | 1183 | 26 | — |
 | .mjs | example | 3 | 252 | 194 | 46 | — |
 | .cjs | source | 5 | 482 | 329 | 131 | — |
-| .ts | source | 1880 | 257688 | 178462 | 64904 | — |
-| .tsx | source | 471 | 177209 | 138591 | 31639 | — |
+| .ts | source | 1891 | 261583 | 181644 | 65477 | — |
+| .tsx | source | 478 | 180877 | 141824 | 32066 | — |
 | .ts | example | 4 | 753 | 558 | 143 | — |
 | .js | example | 1 | 66 | 21 | 40 | — |
 | .md | example | 1 | 39 | — | — | 383 |
@@ -162,35 +172,82 @@
 
 **活跃度**
 
-[![Issue 未关闭 109](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=109&color=737b86&logo=github)](https://github.com/ccch1mneyyy/dsh-TUI/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 94](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=94&color=737b86&logo=github)](https://github.com/ccch1mneyyy/dsh-TUI/issues?q=is%3Aissue+created%3A2026-11-01T06%3A13%3A18.235Z..2026-12-01T06%3A13%3A18.235Z)
+[![Issue 未关闭 71](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=71&color=737b86&logo=github)](https://github.com/ccch1mneyyy/dsh-TUI/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 76](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=76&color=737b86&logo=github)](https://github.com/ccch1mneyyy/dsh-TUI/issues?q=is%3Aissue+created%3A2026-11-07T02%3A09%3A08.030Z..2026-12-07T02%3A09%3A08.030Z) [![近30天关闭 111](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=111&color=737b86&logo=github)](https://github.com/ccch1mneyyy/dsh-TUI/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-07T02%3A09%3A08.030Z..2026-12-07T02%3A09%3A08.030Z)
 
-暂未获取：近30天关闭。
 
-统计日期：2026-12-01。
+
+统计日期：2026-12-07。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：核查使用终端执行 DSH 工作时，真实宿主挂载、结果呈现、重启恢复与采用条件。
+**插件研究总目标**：以终端为主的 DSH 用户能否在同一终端检查交付文件，并在重启及预设迁移之后确认会话和实际工具组合？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 终端用户如何在一个屏幕核对会话活动和产物？
+### Q01 · 同一终端怎样呈现会话和实际产物？
 
 **研究主题**：场景与需求、功能与机制、贡献与相对优势
 
 #### 完整回答
 
-已有 TUI 入口屏幕时宿主行只附接宿主一侧；没有入口屏幕时等待 loader，再以子作用域运行屏幕，避免双重渲染。新版呈现工具完成时从已解析输出取交付件路径，减少工作目录变化后重新推导。对比逐条看纯文本和手工打开文件，这里把路径和终端会话结果放在同一任务里。路径文本不证明文件内容或当前权限；合格结果是打开文件与会话所报告的工作区、结果相符。
+适合从终端持续做代码与文档任务、希望不离开会话即可交接文件的用户。根包的 DSH 补丁把 TUI 作为 dsh-base 的面层。包入口检查本进程是否已有入口创建好的终端屏幕，有则将宿主会话附接而不重复渲染；否则等待 Loader 后开子作用域。结果适配器解析已完成的 present 结果，只有每行符合既有产物格式才提取列表路径，它依赖工具已按当时工作目录解析结果。交付路径和会话在同一屏能减少手工切窗口，但相对直接看终端文本增加了对呈现协议和宿主接线的要求。路径存在、可读及内容符合任务仍需单独验收。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/dsh-adapter/index.ts:491-521](https://github.com/ccch1mneyyy/dsh-TUI/blob/bf8a23c717c7b066190ceb39420cb80614fbc184/src/dsh-adapter/index.ts#L491-L521)
+**依据 1 · 源码核查**：[package.json:42-52](https://github.com/ccch1mneyyy/dsh-TUI/blob/b4dfb575f5109eb8238c439ddda44a3c4a25dc92/package.json#L42-L52)
 
-入口复用或等待后单开宿主子运行时。
+根模块与独立入口
+
+<details>
+<summary>查看原文（11行）</summary>
+
+```text
+  "bin": {
+    "dsh-tui": "./bin/dsh-tui.js",
+    "dst": "./bin/dsh-tui.js"
+  },
+  "main": "lib/types/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "import": "./lib/types/index.js"
+    },
+```
+
+</details>
+
+**依据 2 · 源码核查**：[cordis.patch.yml:411-422](https://github.com/ccch1mneyyy/dsh-TUI/blob/b4dfb575f5109eb8238c439ddda44a3c4a25dc92/cordis.patch.yml#L411-L422)
+
+宿主中实际挂载终端入口及服务
+
+<details>
+<summary>查看原文（12行）</summary>
+
+```text
+    - id: dsh-tui
+      name: '@deepseek-harness-tui/dsh-tui'
+      # The entry-level dependency augments the plugin's `agents` inject and
+      # prevents startup Session creation from racing WorkspaceRegistry init.
+      inject: [workspaceRegistry, agents, tuiWorkspaces, tuiScenes, tuiPanels, tuiDialogs, tuiStatus, tuiShortcuts, tuiRenderers, tuiThemes]
+      # `tuiWorkspaces`/`tuiScenes` (and the dsh-tui-extensions services,
+      # including `tuiThemes`)
+      # live in the entry-level inject ONLY as an ordering (and reload-rebind)
+      # guarantee alongside their service rows
+      # above — they are deliberately absent from the plugin's code-level
+      # inject (issue #183): the dsh CLI may read this patch from an older
+      # copy of the package than the plugin module it loads, and a hard
+```
+
+</details>
+
+**依据 3 · 源码核查**：[src/dsh-adapter/index.ts:497-527](https://github.com/ccch1mneyyy/dsh-TUI/blob/b4dfb575f5109eb8238c439ddda44a3c4a25dc92/src/dsh-adapter/index.ts#L497-L527)
+
+附接现有窗口或等待加载后启动
 
 <details>
 <summary>查看原文（31行）</summary>
@@ -231,9 +288,512 @@ export async function apply(ctx: Context, config: RuntimeConfig<Config>): Promis
 
 </details>
 
-**依据 2 · 源码核查**：[src/dsh-adapter/backend/translate.ts:237-250](https://github.com/ccch1mneyyy/dsh-TUI/blob/bf8a23c717c7b066190ceb39420cb80614fbc184/src/dsh-adapter/backend/translate.ts#L237-L250)
+**依据 4 · 源码核查**：[src/dsh-adapter/backend/translate.ts:237-254](https://github.com/ccch1mneyyy/dsh-TUI/blob/b4dfb575f5109eb8238c439ddda44a3c4a25dc92/src/dsh-adapter/backend/translate.ts#L237-L254)
 
-从已解析的工具结果提取文件路径。
+从已完成工具结果提取产物路径
+
+<details>
+<summary>查看原文（18行）</summary>
+
+```text
+/**
+ * Absolute paths from a settled `present` result. The tool renders one
+ * `Presented <path>` line per declared file (in call order), with the path it
+ * resolved against the session working directory. The result content is the
+ * durable source; `meta.cwd` is not emitted by the upstream tool.
+ */
+function presentedPathsOf(message: Parameters<typeof toolResultPayload>[0]): readonly string[] | undefined {
+  const lines = toolResultPayload(message).content
+    .map(item => item.type === 'text' ? item.text ?? '' : '')
+    .join('\n')
+    .split('\n')
+    .filter(line => line !== '')
+  if (lines.length === 0 || !lines.every(line => line.startsWith('Presented '))) return undefined
+  return lines.map(line => line.slice('Presented '.length))
+}
+
+/** Create one translator; it serves exactly one session's event stream. */
+export function createDshTranslator(deps: DshTranslatorDeps) {
+```
+
+</details>
+
+#### 缺口
+
+- 未实测多工作区及会话恢复后文件权限和位置。
+  **影响**：渲染路径不等于产物可交付。
+  **进一步探讨**：同一任务通过原入口与 TUI 打开文件并核对实际内容。
+
+<a id="research-q02"></a>
+
+<a id="detail-section-12"></a>
+
+### Q02 · 重启是否保留原屏幕与会话？
+
+**研究主题**：功能与机制、工程质量与复用、缺陷与关键质疑
+
+#### 完整回答
+
+适合平台和运行时支持时，且本次不是切内核，重启优先在验证目标入口后原地替换同一进程，先刷用量并释放输入。Windows、切内核或前置检查不通过走新的进程和终端监督路径；该路径可以区分接管屏幕和首帧刷出。原地替换可减少旧 Node 进程继续占用终端，但也失去旧父进程继续输出失败状态的机会，目标检查之后仍可能变化。已经挂入 Loader 的终端入口有销毁标识，避免卸载后迟到的任务重新挂屏。成功条件应覆盖原会话和工作目录，不能用相同 PID 或首帧作为业务恢复判据。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[src/update.ts:4629-4654](https://github.com/ccch1mneyyy/dsh-TUI/blob/b4dfb575f5109eb8238c439ddda44a3c4a25dc92/src/update.ts#L4629-L4654)
+
+平台、内核和目标检查决定原地替换或回退
+
+<details>
+<summary>查看原文（26行）</summary>
+
+```text
+  }
+  const childEnv = restartChildEnv(process.env, sessionId, kind, options)
+  // Keep the same PID/foreground job instead of retaining another full Node
+  // runtime on each /restart or /update. Kernel switches still need a parent
+  // for their outcome notices and fullscreen ACK pipe. Other runtimes (and
+  // Windows) may not expose execve; an unusable target, an unsupported
+  // implementation or a validation error keeps the console-safe spawn fallback.
+  if (options.backend === undefined && process.platform !== 'win32' && typeof process.execve === 'function') {
+    // Node aborts on a native execve failure, so only a preflighted target may
+    // be attempted; a path that disappears after the check can still abort.
+    if (!restartExecTargetRunnable()) {
+      logRestartEvent(`${tag}: execve target unavailable, falling back to spawn`, { path: process.execPath })
+    } else {
+      const env = Object.fromEntries(Object.entries(childEnv).filter((entry): entry is [string, string] => entry[1] !== undefined))
+      detachHandoffStdin()
+      // execve skips the JS exit hook; persist the usage tail before replacing.
+      flushUsageStats()
+      logRestartEvent(`${tag}: replacing current process`, { pid: process.pid })
+      try {
+        process.execve(process.execPath, [process.execPath, ...argv], env)
+      } catch (error) {
+        // Only argument validation and implementations that throw reach this
+        // catch; the native call aborts in the Node versions we support.
+        logRestartEvent(`${tag}: execve threw, falling back to spawn`, { message: error instanceof Error ? error.message : String(error) })
+      }
+    }
+```
+
+</details>
+
+**依据 2 · 源码核查**：[src/update.ts:4690-4709](https://github.com/ccch1mneyyy/dsh-TUI/blob/b4dfb575f5109eb8238c439ddda44a3c4a25dc92/src/update.ts#L4690-L4709)
+
+监督路径的接管和首帧回执
+
+<details>
+<summary>查看原文（20行）</summary>
+
+```text
+          if (ack === null || ack.attemptId !== attemptId) continue
+          if (ack.kind === 'adopted' && ackAdoptedAt === undefined) {
+            ackAdoptedAt = Date.now()
+            logRestartEvent('handoff/screen-adopted', { attemptId, backend: options.backend })
+          }
+          if (ack.kind === 'ready' && ackReadyAt === undefined) {
+            ackReadyAt = Date.now()
+            // ready means the replacement's first frame was flushed, not just
+            // that it mounted or is still alive.
+            logRestartEvent(handoffEventTag('first-frame'), { attemptId, backend: options.backend, elapsedMs: ackReadyAt - startedAt })
+          }
+        }
+      })
+      ackStream.on('error', () => {
+        // The supervisor outlives the pipe by contract; a broken pipe here
+        // means the replacement never speaks the protocol (e.g. an older
+        // build) — the close handler's no-ready branch still restores the
+        // screen, so the bracket can never be orphaned.
+      })
+      const ackWatch = setTimeout(() => {
+```
+
+</details>
+
+**依据 3 · 源码核查**：[src/dsh-adapter/index.ts:512-527](https://github.com/ccch1mneyyy/dsh-TUI/blob/b4dfb575f5109eb8238c439ddda44a3c4a25dc92/src/dsh-adapter/index.ts#L512-L527)
+
+卸载后避免迟到挂屏
+
+<details>
+<summary>查看原文（16行）</summary>
+
+```text
+  const { apply: tuiApply, handleStartupError } = await import('./plugin.js')
+  let disposed = false
+  ctx.effect(() => () => { disposed = true })
+  // Registry diagnostics can await the whole Loader. Do not make this Host
+  // row await the runtime in return. Let Host providers settle before starting
+  // a Cordis-owned child; the original row still owns volatile Config.
+  const loader = ctx.get('loader') as { await(): Promise<unknown> } | undefined
+  void (loader?.await() ?? ctx.fiber.await()).then(() => {
+    if (disposed) return
+    return ctx.plugin({
+      name: 'dsh-tui-runtime',
+      apply: (runtimeCtx: Context) => tuiApply(runtimeCtx, config, ctx),
+    })
+  }).catch(error => {
+    if (!disposed) handleStartupError(ctx, error)
+  })
+```
+
+</details>
+
+#### 缺口
+
+- 未复现 Windows 与 POSIX 上的各种原生重启分支。
+  **影响**：无法保证实际屏幕和会话总能恢复。
+  **进一步探讨**：在隔离会话记录重启前后会话 ID、工作目录、实际终端首帧和文件可读性。
+
+<a id="research-q03"></a>
+
+<a id="detail-section-13"></a>
+
+### Q03 · liangshen 弃用后，当前及后续会话怎样解析？
+
+**研究主题**：功能与机制、工程质量与复用、缺陷与关键质疑
+
+#### 完整回答
+
+源码为后续版本声明 liangshen 的弃用与 standard 回退，但包清单仍为 0.20.2。读预设先列真实 roster，精确命中继续用原样；只有确认不存在且可替换项存在时才改选。已有预设加载失败不被改写成找不到，终端提示在 mount 成功后入进程级队列并去重，直到聊天可见且没有待显示引导再消费。显式切换已开始工作的会话可能只写未来默认，提示不会声称本会话已应用默认回退；生效分支另追加选择事件并可能出现偏好写入失败。实际差异是让已有会话在资源移除后可恢复，且提醒可解释，尚不能因此认定新预设实际提供相同工具与授权行为。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[package.json:2-4](https://github.com/ccch1mneyyy/dsh-TUI/blob/b4dfb575f5109eb8238c439ddda44a3c4a25dc92/package.json#L2-L4)
+
+当前检出的包清单版本
+
+```text
+  "name": "@deepseek-harness-tui/dsh-tui",
+  "version": "0.20.2",
+  "description": "Interactive terminal interface for DeepSeek Harness agents, sessions and tools.",
+```
+
+**依据 2 · 源码核查**：[src/preset-deprecation.ts:21-38](https://github.com/ccch1mneyyy/dsh-TUI/blob/b4dfb575f5109eb8238c439ddda44a3c4a25dc92/src/preset-deprecation.ts#L21-L38)
+
+回退映射与未来移除目标
+
+<details>
+<summary>查看原文（18行）</summary>
+
+```text
+/**
+ * Read-side fallback for presets that no longer exist. Kept after 0.22: it is
+ * the single source of truth for the migration table.
+ */
+export const PRESET_FALLBACKS: Readonly<Record<string, string>> = {
+  liangshen: 'standard',
+}
+
+/** One deprecated preset's removal metadata. */
+export interface PresetDeprecation {
+  readonly removeIn: string
+  readonly replacement: string
+}
+
+/** 0.21-only deprecation metadata; removed together with the notices in 0.22. */
+export const DEPRECATED_PRESETS: Readonly<Record<string, PresetDeprecation>> = {
+  liangshen: { removeIn: '0.22.0', replacement: 'standard' },
+}
+```
+
+</details>
+
+**依据 3 · 源码核查**：[src/dsh-adapter/preset-resolution.ts:56-83](https://github.com/ccch1mneyyy/dsh-TUI/blob/b4dfb575f5109eb8238c439ddda44a3c4a25dc92/src/dsh-adapter/preset-resolution.ts#L56-L83)
+
+有 roster 才决定，精确命中优先
+
+<details>
+<summary>查看原文（28行）</summary>
+
+```text
+/**
+ * Resolve an exact roster id first, then bridge the official rename in either
+ * direction and the deprecated-preset migration table. A successful list is
+ * required before aliasing so roster I/O or a broken exact preset can never
+ * be mistaken for an unknown id. Exact hits always win: 0.21 keeps running
+ * `liangshen` while the roster still supplies it, and only a roster without
+ * it falls back to `standard` (0.22, or an older/hand-built roster).
+ */
+export async function resolveCompatiblePreset(
+  presets: AgentPresetsLike,
+  requested?: string,
+): Promise<AgentPresetInfo> {
+  const fallback = fallbackPresetId(requested)
+  if (fallback === undefined) return presets.resolve(requested)
+
+  const roster = await presets.list()
+  if (roster.some(preset => preset.id === requested)) return presets.resolve(requested)
+  if (roster.some(preset => preset.id === fallback)) return presets.resolve(fallback)
+  return presets.resolve(requested)
+}
+
+/** The compatible id to try when `requested` itself is missing from the roster. */
+function fallbackPresetId(requested?: string): string | undefined {
+  if (requested === undefined) return undefined
+  if (requested === 'code') return 'ptc'
+  if (requested === 'ptc') return 'code'
+  return Object.hasOwn(PRESET_FALLBACKS, requested) ? PRESET_FALLBACKS[requested] : undefined
+}
+```
+
+</details>
+
+**依据 4 · 源码核查**：[src/dsh-adapter/presets.ts:99-122](https://github.com/ccch1mneyyy/dsh-TUI/blob/b4dfb575f5109eb8238c439ddda44a3c4a25dc92/src/dsh-adapter/presets.ts#L99-L122)
+
+挂载成功后才排弃用提示
+
+<details>
+<summary>查看原文（24行）</summary>
+
+```text
+export async function composePreset(ctx: Context, requested?: string): Promise<PresetComposition> {
+  const presets = rosterOf(ctx)
+  if (presets === undefined) return {}
+  let resolvedId: string
+  try {
+    resolvedId = (await resolveCompatiblePreset(presets, requested)).id
+  } catch (error) {
+    ctx.logger.warn(
+      `dsh-tui: agent preset ${requested === undefined ? '(default)' : `"${requested}"`} unavailable ` +
+        `(${error instanceof Error ? error.message : String(error)}) — composing the session without a preset`,
+    )
+    return {}
+  }
+  const composition: PresetComposition = {
+    agentPreset: resolvedId,
+    setup: async (agentCtx: Context) => {
+      await presets.mount(agentCtx, resolvedId)
+      // 0.21 deprecation: record the hit only once mount actually succeeds.
+      // Queuing before create/resume/mount would leak a stale notice onto a
+      // later unrelated session when a writer lock or broken preset fails.
+      queuePresetDeprecationNotice(requested, resolvedId)
+    },
+  }
+  return composition
+```
+
+</details>
+
+**依据 5 · 源码核查**：[src/screens/Chat.tsx:1999-2020](https://github.com/ccch1mneyyy/dsh-TUI/blob/b4dfb575f5109eb8238c439ddda44a3c4a25dc92/src/screens/Chat.tsx#L1999-L2020)
+
+等待提示表面可见再消费
+
+<details>
+<summary>查看原文（22行）</summary>
+
+```text
+  // Deprecated presets announce themselves once per process. `composePreset`
+  // records the hit once `presets.mount` succeeds (startup, resume, /new,
+  // fork, rewind, /bg and detached background dispatch all funnel through it);
+  // draining here keeps the message out of stderr (invisible once the TUI owns
+  // the screen) and waits until a surface that renders `channel.notifications`
+  // (main chat or Launchpad) is visible, so Onboarding and full-screen views
+  // cannot swallow the one-time notice unseen.
+  const heldBootScreenPending =
+    heldBootScreensRef.current !== undefined
+    && (heldBootScreensRef.current.onboarding || heldBootScreensRef.current.home)
+  const deprecationToastVisible =
+    !onboardingOpen
+    && !heldBootScreenPending
+    && channel.pluginScene === undefined
+    && !(launchpadCoverScreenUp && launchpadGate())
+  React.useEffect(() => {
+    if (!deprecationToastVisible) return
+    for (const hit of takePresetDeprecationNotices()) {
+      const message = presetDeprecationMessage(hit.id, hit.resolved)
+      if (message !== undefined) channel.notify(message, { color: 'warning', timeoutMs: 10000 })
+    }
+  }, [channel, channel.agentPreset, channel.sessionId, agentViewRows.length, deprecationToastVisible])
+```
+
+</details>
+
+**依据 6 · 源码核查**：[src/dsh-adapter/channel/model-actions.ts:371-409](https://github.com/ccch1mneyyy/dsh-TUI/blob/b4dfb575f5109eb8238c439ddda44a3c4a25dc92/src/dsh-adapter/channel/model-actions.ts#L371-L409)
+
+区分修改当前会话、只存未来默认及写入失败
+
+<details>
+<summary>查看原文（39行）</summary>
+
+```text
+    const notifyResult = (
+      primary: string,
+      options: { color?: 'error' | 'warning' | 'success'; timeoutMs?: number },
+      appliedToCurrentRun = true,
+    ): void => {
+      const hit = noticePresetDeprecationNow(presetId, target.id)
+      // On the locked branch only the future default was saved: passing
+      // `hit.resolved` when the roster fell back to `standard` would claim
+      // "this run fell back to standard" while the live session stays locked.
+      const deprecation = presetDeprecationMessage(hit?.id, appliedToCurrentRun ? hit?.resolved : undefined)
+      if (deprecation === undefined) {
+        notify(primary, options)
+        return
+      }
+      notify(`${primary} · ${deprecation}`, {
+        color: options.color === 'error' ? 'error' : 'warning',
+        timeoutMs: Math.max(options.timeoutMs ?? 4000, 10000),
+      })
+    }
+    if (target.id === state.agentPreset) {
+      if (!migratePresetPref(presetId, target.id)) { notifyResult(t('preset-switched-pref-failed', { id: target.id }), { color: 'warning' }); return true }
+      notifyResult(t('preset-already-current', { id: target.id }), { color: 'success' }); return true
+    }
+    if (snapshotLiveSessionEvents(targetSession).some(event => event.type === 'turn/start')) {
+      if (!current()) return false
+      if (!writePresetPref(target.id)) { notify(t('preset-pref-write-failed'), { color: 'error' }); return false }
+      notifyResult(t('preset-locked-saved-default', { current: state.agentPreset ?? 'host', id: target.id }), { color: 'warning', timeoutMs: 8000 }, false); return true
+    }
+    let preset: AgentPresetInfo
+    try { preset = await presets.recompose(targetAgent.ctx, target.id) } catch (error) { if (current()) notify(t('preset-switch-failed', { err: error instanceof Error ? error.message : String(error) }), { color: 'error', timeoutMs: 8000 }); return false }
+    if (!current()) return false
+    ;(targetSession as unknown as { append(type: string, data: unknown): void }).append('agent-preset/selected', { agentPreset: preset.id })
+    if (!current()) return false
+    state.agentPreset = preset.id
+    state.emit()
+    deps.onPresetChanged?.(targetAgent)
+    if (!current()) return false
+    if (!writePresetPref(target.id)) { notifyResult(t('preset-switched-pref-failed', { id: target.id }), { color: 'warning' }); return true }
+    notifyResult(t('preset-switched-saved', { id: target.id }), { color: 'success' }); return true
+```
+
+</details>
+
+#### 缺口
+
+- 未测已保存会话在目标发行包和真实不同预设目录下的工具集。
+  **影响**：弃用提示成功与目标预设已应用之间存在明确差异。
+  **进一步探讨**：分别用含旧预设、缺旧预设和已锁会话验证实际工具列表和用户提示。
+
+<a id="research-q04"></a>
+
+<a id="detail-section-14"></a>
+
+### Q04 · 首次启动写入与可退出条件是什么？
+
+**研究主题**：依赖、兼容与流程、效果与总成本
+
+#### 完整回答
+
+启动器可作为命令直接运行，同时包还必须被目标 DSH 宿主挂载。首次运行先检查 dsh 与 pnpm，再在指定 profile 内准备包，故试用不是一次完整的只读打开。版本不齐可能使补丁与运行态从不同副本进入，某些可选服务采用本地降级，以免宿主等待没有被旧补丁提供的服务。维护者需要保留原配置并记录实际 profile、包及宿主版本。首次还需要依赖和凭据，故障排查回到原入口时需检查会话和本地安装副本，采用成本尚未测。独立后端与默认 DSH 的行为不能从同一包名类推。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[bin/dsh-tui.js:1425-1454](https://github.com/ccch1mneyyy/dsh-TUI/blob/b4dfb575f5109eb8238c439ddda44a3c4a25dc92/bin/dsh-tui.js#L1425-L1454)
+
+首次检查 dsh／pnpm 后会写入目标 profile
+
+<details>
+<summary>查看原文（30行）</summary>
+
+```text
+const bootstrapProfile = () => {
+  const probe = spawnSync(...cmd('dsh', ['--version']), { stdio: 'pipe', ...shellOpt })
+  if (probe.error || probe.status !== 0) {
+    console.error(msg('noDsh'))
+    process.exit(1)
+  }
+  const pnpm = readPnpmStatus()
+  if (!pnpm.supported) {
+    console.error(`[dsh-tui] ${pnpm.detail}`)
+    process.exit(1)
+  }
+  console.log(msg('bootstrapStart'))
+  const runAdd = (extraArgs, capture) => spawnSync(
+    ...cmd('dsh', ['plugin', '--profile', PROFILE, 'add', ...extraArgs, `${PACKAGE}@${installVersion}`]),
+    { stdio: capture ? ['inherit', 'pipe', 'pipe'] : 'inherit', ...shellOpt },
+  )
+  let add = runAdd([], true)
+  if (add.status !== 0) {
+    const captured = `${add.stdout ?? ''}${add.stderr ?? ''}`
+    process.stderr.write(captured)
+    if (captured.includes('ERR_PNPM_ADDING_TO_ROOT')) {
+      console.log(msg('bootstrapRetryW'))
+      add = runAdd(['-w'], false)
+    }
+  } else {
+    process.stdout.write(`${add.stdout ?? ''}${add.stderr ?? ''}`)
+  }
+  if (add.status !== 0) {
+    console.error(msg('installFailed'))
+    process.exit(add.status ?? 1)
+```
+
+</details>
+
+**依据 2 · 源码核查**：[src/dsh-adapter/index.ts:23-33](https://github.com/ccch1mneyyy/dsh-TUI/blob/b4dfb575f5109eb8238c439ddda44a3c4a25dc92/src/dsh-adapter/index.ts#L23-L33)
+
+不同版本副本引起可选服务降级
+
+<details>
+<summary>查看原文（11行）</summary>
+
+```text
+export const name = 'dsh-tui'
+// `tuiWorkspaces` must stay OUT of this code-level inject (issue #183): the
+// dsh CLI resolves the bundle's cordis.patch.yml from the FIRST copy of this
+// package found from its own install anchor (typically the global launcher),
+// while the Loader imports the plugin module from the profile's copy. When
+// the two copies skew, the patch may predate the dsh-tui-workspaces row — a
+// hard inject here then deadlocks the whole tree at boot ("pending (waiting
+// for service: tuiWorkspaces)"). The bundle patch keeps tuiWorkspaces in the
+// row-level inject purely as an ordering guarantee when the row exists; when
+// it does not, plugin.ts/channel.ts fall back to a local workspace runtime.
+export const inject = ['agents']
+```
+
+</details>
+
+**依据 3 · 源码核查**：[src/dsh-adapter/index.ts:39-55](https://github.com/ccch1mneyyy/dsh-TUI/blob/b4dfb575f5109eb8238c439ddda44a3c4a25dc92/src/dsh-adapter/index.ts#L39-L55)
+
+会话附件和不同后端的边界
+
+<details>
+<summary>查看原文（17行）</summary>
+
+```text
+export interface Config {
+  /** Existing session to attach; a fresh session is created when absent. */
+  sessionId?: string
+  /** Agent backend the session runs on: `dsh` (default), the DeepSeek
+   *  Harness agent; `claude`, the experimental Claude Agent backend driving
+   *  the local Claude CLI through the Claude Agent SDK (optional peer
+   *  `@anthropic-ai/claude-agent-sdk`); `codex`, the experimental Codex
+   *  backend driving the user's own `codex` CLI over `codex app-server`.
+   *  `dsh-tui --backend <id>` sets it through `DSH_TUI_BACKEND`.
+   *
+   *  A plain `string` on purpose: this is the **input** surface, so an embedder
+   *  writing `{ backend: 'codex' }` keeps compiling. The schema normalizes syntax;
+   *  the boot checks registry membership after assembling installed bundles.
+   *  The `BackendId` brand stays inside the package, where it guards session
+   *  refs and `~/.dsh-tui/backends/<id>/` paths. Declaring the
+   *  branded `KernelBackendId` here breaks published consumers instead
+   *  (PR #1380 review R1). */
+```
+
+</details>
+
+#### 缺口
+
+- 本地版本偏差导致的启动和恢复成本未量化。
+  **影响**：不能按同一版本号推定所有机器接线一致。
+  **进一步探讨**：用隔离 home 启动、运行、卸载，回读实际两个副本及原 profile。
+
+<a id="research-q05"></a>
+
+<a id="detail-section-15"></a>
+
+### Q05 · 是否值得扩大使用，怎样检验恢复与交付？
+
+**研究主题**：采用判断、新假设与验证
+
+#### 完整回答
+
+可试用，限于经常留在终端做交付或多任务恢复的人。对照原入口和 TUI，在相同代码与预设做一次产物交接、一次工作中退出再恢复。比较打开到同一内容、会话和工作目录保持、所需切换及实际时间。待验证假设是将「下一次默认预设」和「当前运行会话已加载预设」在终端中同时展示，在弃用、回退和重启后能减少错误归因。测试可加入已有会话锁定情形；如果用户仍不能区分或试用增加明显人工处理，就以原入口为主，保留已产文件。工具和首帧可见不代替合格结果验收。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[src/dsh-adapter/backend/translate.ts:237-250](https://github.com/ccch1mneyyy/dsh-TUI/blob/b4dfb575f5109eb8238c439ddda44a3c4a25dc92/src/dsh-adapter/backend/translate.ts#L237-L250)
+
+产物路径来自已完成工具结果
 
 <details>
 <summary>查看原文（14行）</summary>
@@ -257,281 +817,64 @@ function presentedPathsOf(message: Parameters<typeof toolResultPayload>[0]): rea
 
 </details>
 
-#### 缺口
+**依据 2 · 源码核查**：[src/dsh-adapter/channel/model-actions.ts:390-409](https://github.com/ccch1mneyyy/dsh-TUI/blob/b4dfb575f5109eb8238c439ddda44a3c4a25dc92/src/dsh-adapter/channel/model-actions.ts#L390-L409)
 
-- 未查终端渲染和真实产物打开。
-  **影响**：终端、宿主或路径差异需实测。
-  **进一步探讨**：用同一份无敏感内容的文件切换工作区后回读。
-
-<a id="research-q02"></a>
-
-<a id="detail-section-12"></a>
-
-### Q02 · 不同系统升级或重启时，原会话和进程关系有什么变化？
-
-**研究主题**：工程质量与复用、缺陷与关键质疑
-
-#### 完整回答
-
-新版在适用非 Windows 且支持进程替换下先检查目标程序，释放输入交接并刷用量后原地替换。内核切换、其他系统和检查不满足走监督交接路径。即使前置检查完成，启动目标在检查之后仍可能变化，且原地替换不保留旧的父调用者等待打印状态。已附接入口等候 loader 时，卸载标志阻止迟到运行时挂屏。实际恢复需同时验证会话 ID、工作目录、屏幕与退出。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[src/update.ts:4626-4658](https://github.com/ccch1mneyyy/dsh-TUI/blob/bf8a23c717c7b066190ceb39420cb80614fbc184/src/update.ts#L4626-L4658)
-
-进程替换、用量刷盘及监督路径。
+当前状态和未来默认分别更新
 
 <details>
-<summary>查看原文（33行）</summary>
+<summary>查看原文（20行）</summary>
 
 ```text
-  const childEnv = restartChildEnv(process.env, sessionId, kind, options)
-  // Keep the same PID/foreground job instead of retaining another full Node
-  // runtime on each /restart or /update. Kernel switches still need a parent
-  // for their outcome notices and fullscreen ACK pipe. Other runtimes (and
-  // Windows) may not expose execve; an unusable target, an unsupported
-  // implementation or a validation error keeps the console-safe spawn fallback.
-  if (options.backend === undefined && process.platform !== 'win32' && typeof process.execve === 'function') {
-    // Node aborts on a native execve failure, so only a preflighted target may
-    // be attempted; a path that disappears after the check can still abort.
-    if (!restartExecTargetRunnable()) {
-      logRestartEvent(`${tag}: execve target unavailable, falling back to spawn`, { path: process.execPath })
-    } else {
-      const env = Object.fromEntries(Object.entries(childEnv).filter((entry): entry is [string, string] => entry[1] !== undefined))
-      detachHandoffStdin()
-      // execve skips the JS exit hook; persist the usage tail before replacing.
-      flushUsageStats()
-      logRestartEvent(`${tag}: replacing current process`, { pid: process.pid })
-      try {
-        process.execve(process.execPath, [process.execPath, ...argv], env)
-      } catch (error) {
-        // Only argument validation and implementations that throw reach this
-        // catch; the native call aborts in the Node versions we support.
-        logRestartEvent(`${tag}: execve threw, falling back to spawn`, { message: error instanceof Error ? error.message : String(error) })
-      }
+    if (target.id === state.agentPreset) {
+      if (!migratePresetPref(presetId, target.id)) { notifyResult(t('preset-switched-pref-failed', { id: target.id }), { color: 'warning' }); return true }
+      notifyResult(t('preset-already-current', { id: target.id }), { color: 'success' }); return true
     }
-  }
-  return new Promise(resolve => {
-    if (handoff) {
-      // stdio[3] is the ACK pipe; the env tells the replacement its fd and the attempt id.
-      childEnv[HANDOFF_SCREEN_ENV] = 'alt'
-      childEnv[HANDOFF_ACK_FD_ENV] = '3'
-      childEnv[HANDOFF_ATTEMPT_ENV] = attemptId!
-      logRestartEvent('handoff: alt-screen bracket held for the replacement', { attemptId })
-```
-
-</details>
-
-**依据 2 · 源码核查**：[src/dsh-adapter/index.ts:526-546](https://github.com/ccch1mneyyy/dsh-TUI/blob/bf8a23c717c7b066190ceb39420cb80614fbc184/src/dsh-adapter/index.ts#L526-L546)
-
-等待、再附接和已占显示位判断。
-
-<details>
-<summary>查看原文（21行）</summary>
-
-```text
-function attachToEntry(ctx: Context, config: RuntimeConfig<Config>): void {
-  let disposed = false
-  ctx.effect(() => () => { disposed = true })
-  const loader = ctx.get('loader') as { await(): Promise<unknown> } | undefined
-  void (loader?.await() ?? ctx.fiber.await()).then(() => {
-    if (disposed) return
-    // Taken only now: a row that unloads before the Loader settled leaves the
-    // first attach to the next row. A later row takes over only once the
-    // previous one unloaded (#1651).
-    const attach = takeEntryAttach() ?? peekEntrySlot()?.reattachDsh?.()
-    if (attach === undefined) {
-      ctx.logger.warn('dsh-tui: the entry\'s screen already holds a DSH session; this dsh-tui row stays idle')
-      return
+    if (snapshotLiveSessionEvents(targetSession).some(event => event.type === 'turn/start')) {
+      if (!current()) return false
+      if (!writePresetPref(target.id)) { notify(t('preset-pref-write-failed'), { color: 'error' }); return false }
+      notifyResult(t('preset-locked-saved-default', { current: state.agentPreset ?? 'host', id: target.id }), { color: 'warning', timeoutMs: 8000 }, false); return true
     }
-    return ctx.plugin({
-      name: 'dsh-tui-runtime',
-      apply: (runtimeCtx: Context) => attach(runtimeCtx, config, ctx),
-    })
-  }).catch((error: unknown) => {
-    ctx.logger.error(`dsh-tui: the DSH side failed to start under the entry's screen: ${error instanceof Error ? error.message : String(error)}`)
-  })
+    let preset: AgentPresetInfo
+    try { preset = await presets.recompose(targetAgent.ctx, target.id) } catch (error) { if (current()) notify(t('preset-switch-failed', { err: error instanceof Error ? error.message : String(error) }), { color: 'error', timeoutMs: 8000 }); return false }
+    if (!current()) return false
+    ;(targetSession as unknown as { append(type: string, data: unknown): void }).append('agent-preset/selected', { agentPreset: preset.id })
+    if (!current()) return false
+    state.agentPreset = preset.id
+    state.emit()
+    deps.onPresetChanged?.(targetAgent)
+    if (!current()) return false
+    if (!writePresetPref(target.id)) { notifyResult(t('preset-switched-pref-failed', { id: target.id }), { color: 'warning' }); return true }
+    notifyResult(t('preset-switched-saved', { id: target.id }), { color: 'success' }); return true
 ```
 
 </details>
 
-#### 缺口
+**依据 3 · 源码核查**：[src/update.ts:4690-4699](https://github.com/ccch1mneyyy/dsh-TUI/blob/b4dfb575f5109eb8238c439ddda44a3c4a25dc92/src/update.ts#L4690-L4699)
 
-- 未执行重启、内核切换和终端退出。
-  **影响**：不保证所有系统会话恢复。
-  **进一步探讨**：在隔离环境复现同一会话重启和一次启动异常。
-
-<a id="research-q03"></a>
-
-<a id="detail-section-13"></a>
-
-### Q03 · 首次试用应如何控制环境写入，以及何时退出？
-
-**研究主题**：依赖、兼容与流程、效果与总成本、采用判断
-
-#### 完整回答
-
-根包既有宿主 bundle 又有独立启动器。启动器在预设 profile 中解析组件，并对不完整安装设诊断与恢复；它在首次准备及后续更新中可能改变配置和包。采用前应在独立 DSH home 固定版本与终端，并保留原配置。宿主路线的新版范围以包清单和作者发布说明为依据，没有自行跑兼容矩阵。首次需安装和选择凭据，持续需核项目与交付，故障需重新定位原会话。未测时长、模型及磁盘开销。无法回读时返回现有终端或 Web。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[cordis.patch.yml:408-412](https://github.com/ccch1mneyyy/dsh-TUI/blob/bf8a23c717c7b066190ceb39420cb80614fbc184/cordis.patch.yml#L408-L412)
-
-根适配器实际放在 profile 中。
-
-```text
-    - id: dsh-tui
-      name: '@deepseek-harness-tui/dsh-tui'
-      # The entry-level dependency augments the plugin's `agents` inject and
-      # prevents startup Session creation from racing WorkspaceRegistry init.
-      inject: [workspaceRegistry, agents, tuiWorkspaces, tuiScenes, tuiPanels, tuiDialogs, tuiStatus, tuiShortcuts, tuiRenderers, tuiThemes]
-```
-
-**依据 2 · 源码核查**：[bin/dsh-tui.js:386-412](https://github.com/ccch1mneyyy/dsh-TUI/blob/bf8a23c717c7b066190ceb39420cb80614fbc184/bin/dsh-tui.js#L386-L412)
-
-检测不完整的配置，并按文件范围决定恢复行为。
-
-<details>
-<summary>查看原文（27行）</summary>
-
-```text
-      `  dsh 会把该文件组合进 profile（排在 bundle 层之后），而启动器既不解析\n` +
-      `  YAML 也拿不到组合结果——「干净」无法证明。请自行清空该文件（或移走）\n` +
-      `  后重试。`,
-  },
-  safeRescueStray: {
-    en: (path, stray) =>
-      `[dsh-tui] Rescue refused: ${path} holds entries this launcher did not generate\n` +
-      `  (${stray}), so removing the half-installed profile would delete your files.\n` +
-      `  Move them aside yourself, then retry (or delete the whole directory):\n` +
-      `  rm -rf ${path}`,
-    zh: (path, stray) =>
-      `[dsh-tui] 救援被拒绝：${path} 里有不是本启动器生成的条目（${stray}），\n` +
-      `  清理半装状态会连你的文件一起删掉，因此不代劳。请先自行移走，再重试\n` +
-      `  （或整个删除该目录）：\n` +
-      `  rm -rf ${path}`,
-  },
-  safeRescueCleanup: {
-    en: path =>
-      `[dsh-tui] removed the half-installed profile (only dsh/pnpm-generated files were\n` +
-      `  present, checked before removing) so the next attempt starts clean:\n  ${path}`,
-    zh: path =>
-      `[dsh-tui] 已清理半装的 profile（删除前已确认目录里只有 dsh/pnpm 生成的文件），\n` +
-      `  下次尝试将从零开始：\n  ${path}`,
-  },
-  safeRescueRemoveFailed: {
-    en: (path, reason) =>
-      `[dsh-tui] could not remove the half-installed profile:\n  ${path}\n  ${reason}\n` +
-```
-
-</details>
-
-**依据 3 · 作者声明**：[.github/release-notes/v0.20.2.md:6-15](https://github.com/ccch1mneyyy/dsh-TUI/blob/bf8a23c717c7b066190ceb39420cb80614fbc184/.github/release-notes/v0.20.2.md#L6-L15)
-
-作者说明兼容与关键变更。
+首帧回执是可测中间指标
 
 <details>
 <summary>查看原文（10行）</summary>
 
 ```text
-
-- **适配 DSH `0.2.2-rc.5`（含 `0.2.2-rc.4`）** — 主验证线从 `0.2.2-rc.3` 推进到 `0.2.2-rc.5`，peer 范围保留 `0.2.2-rc.4`、`0.2.2-rc.3` 及更早验证线，停在 rc.3/rc.4 的用户也能直接装这版，程序内 `/update` 会把 dsh 引擎对齐到 `0.2.2-rc.5`。rc.4 为 DeepSeek `refusal` 停止原因新增的 `CONTENT_REFUSED` 结束码由 TUI 既有 `reason.kind` 分类自然覆盖；rc.5 起 `dsh-base` 不再固定 `web.searchProvider`，`/settings` → 网页搜索的「搜索」未配置时呈现为「自动」（DeepSeek 模型路由用 Messages 搜索，其他路由与对话外搜索用 Search API），并以 `settings.describe()` 的 `base` 层决定是否提供「自动」，同时按凭据引用去重展开 Messages / Search API 密钥控件。宿主复刻指纹与 rc.3 一致，本版新增 `0.2.2-rc.5` 的 patch surface 键。([#2065](https://github.com/ccch1mneyyy/dsh-TUI/pull/2065) by @Lucas2011wastaken)
-- **`present` 交付文件卡** — `present` 工具不再渲染成原始参数 JSON 与纯文本 `Presented` 行，而是渲染为专用交付卡：折叠态按行显示四格类型徽章（或通过 `/settings` → 外观 → `nerdFontIcons` 开启 Nerd Font 图标）、文件名、文件大小与修改时间；展开（`Ctrl+O` 或点击卡片）后单独分行展示解析后的完整目标路径与模型描述；点击文件行打开既有文件操作菜单，相对路径优先从结果中的 `Presented <绝对路径>` 行解析（以 `meta.cwd` 兜底），工作目录切换后仍能命中同一文件。([#2047](https://github.com/ccch1mneyyy/dsh-TUI/pull/2047) by @Lucas2011wastaken)
-
-## 需要留意的行为变化
-
-- **网页搜索默认改为「自动」** — 在 DSH `0.2.2-rc.5` 上，`/settings` → 网页搜索中的「搜索」未设置时显示「自动」，选中会清除用户层覆盖并交回按路由选择。若下层组合仍固定 `searchProvider`（旧验证线 `dsh-base` 或部署自带的 base 层补丁），界面不提供「自动」且手输 `automatic` 会被拒绝，与官方 Web 菜单一致；用户 profile 补丁只写用户层，仍可选「自动」清掉覆盖。在「自动」模式下，若 Search API（`searchApiKeyEnv`）与 Messages（`apiKeyEnv` / `DEEPSEEK_API_KEY`）引用不同凭据，会分别显示「Messages API 密钥」与「搜索 API 密钥」；共用同一引用时只显示一个输入框。
-- **`present` 交付卡底色与 `nerdFontIcons`** — 除极简界面（`minimalUi`）外，即使 `toolBackground` 设为 `none`，`present` 交付卡也保留自己的底色（无背景时暖橙、`subtle`/`strong` 时深紫罗兰）。`/settings` → 外观新增 `nerdFontIcons`（默认关闭），开启需终端使用 Nerd Font Mono，否则图标会显示为方框。
-- **`/restart` 与 `/update` 原地替换进程** — 在支持 `process.execve` 的非 Windows 运行时上，普通 `/restart` 与 `/update` 会原地替换当前进程（保留 PID 与前台作业，不再保留等待中的父进程，也不再由父进程在启动失败时打印 `TUI did not come up / session preserved`）；Windows、不支持 `execve` 的运行时、目标预检未通过与内核切换仍走子进程监督交接。已委托给 `dsh --profile` 的启动链在普通重启时保持该路径，直到下次冷启动或切换内核。
-- **全屏跨页选区跟随滚动** — 全屏拖选时按住鼠标配合 `PgUp` / `PgDn` 或滚轮跨页扩展选区，起点随文本移动、另一端留在指针处；松手后两端继续随滚动移动，完全离屏后保留已捕获文本且不再高亮边缘无关字符，滚回后恢复位置与列范围。不支持鼠标拖到视口边缘自动滚动；inline 模式仍用终端原生选区。
+          if (ack === null || ack.attemptId !== attemptId) continue
+          if (ack.kind === 'adopted' && ackAdoptedAt === undefined) {
+            ackAdoptedAt = Date.now()
+            logRestartEvent('handoff/screen-adopted', { attemptId, backend: options.backend })
+          }
+          if (ack.kind === 'ready' && ackReadyAt === undefined) {
+            ackReadyAt = Date.now()
+            // ready means the replacement's first frame was flushed, not just
+            // that it mounted or is still alive.
+            logRestartEvent(handoffEventTag('first-frame'), { attemptId, backend: options.backend, elapsedMs: ackReadyAt - startedAt })
 ```
 
 </details>
 
 #### 缺口
 
-- 首次准备的真实权限、缓存与跨平台耗时未知。
-  **影响**：不要直接覆盖正式 profile。
-  **进一步探讨**：先用测试 home 比较首启和重启。
-
-<a id="research-q04"></a>
-
-<a id="detail-section-14"></a>
-
-### Q04 · 终端内直接查看结果并恢复会话是否值得扩大使用？
-
-**研究主题**：新假设与验证
-
-#### 完整回答
-
-在两份相同工作区的可弃会话，用终端客户端与原入口完成同一任务，再模拟退出后恢复。以路径、会话身份、产物内容和准备时间为判据，区分展示便利与实际任务更快。若切换后出现错会话，或准备时间持续抵消少切界面的收益，则只把 TUI 用于单工作区和有准备的任务。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[src/dsh-adapter/backend/translate.ts:243-250](https://github.com/ccch1mneyyy/dsh-TUI/blob/bf8a23c717c7b066190ceb39420cb80614fbc184/src/dsh-adapter/backend/translate.ts#L243-L250)
-
-已解析文件作为交付对照。
-
-```text
-function presentedPathsOf(message: Parameters<typeof toolResultPayload>[0]): readonly string[] | undefined {
-  const lines = toolResultPayload(message).content
-    .map(item => item.type === 'text' ? item.text ?? '' : '')
-    .join('\n')
-    .split('\n')
-    .filter(line => line !== '')
-  if (lines.length === 0 || !lines.every(line => line.startsWith('Presented '))) return undefined
-  return lines.map(line => line.slice('Presented '.length))
-```
-
-**依据 2 · 源码核查**：[src/update.ts:4626-4658](https://github.com/ccch1mneyyy/dsh-TUI/blob/bf8a23c717c7b066190ceb39420cb80614fbc184/src/update.ts#L4626-L4658)
-
-重启分支是恢复对照。
-
-<details>
-<summary>查看原文（33行）</summary>
-
-```text
-  const childEnv = restartChildEnv(process.env, sessionId, kind, options)
-  // Keep the same PID/foreground job instead of retaining another full Node
-  // runtime on each /restart or /update. Kernel switches still need a parent
-  // for their outcome notices and fullscreen ACK pipe. Other runtimes (and
-  // Windows) may not expose execve; an unusable target, an unsupported
-  // implementation or a validation error keeps the console-safe spawn fallback.
-  if (options.backend === undefined && process.platform !== 'win32' && typeof process.execve === 'function') {
-    // Node aborts on a native execve failure, so only a preflighted target may
-    // be attempted; a path that disappears after the check can still abort.
-    if (!restartExecTargetRunnable()) {
-      logRestartEvent(`${tag}: execve target unavailable, falling back to spawn`, { path: process.execPath })
-    } else {
-      const env = Object.fromEntries(Object.entries(childEnv).filter((entry): entry is [string, string] => entry[1] !== undefined))
-      detachHandoffStdin()
-      // execve skips the JS exit hook; persist the usage tail before replacing.
-      flushUsageStats()
-      logRestartEvent(`${tag}: replacing current process`, { pid: process.pid })
-      try {
-        process.execve(process.execPath, [process.execPath, ...argv], env)
-      } catch (error) {
-        // Only argument validation and implementations that throw reach this
-        // catch; the native call aborts in the Node versions we support.
-        logRestartEvent(`${tag}: execve threw, falling back to spawn`, { message: error instanceof Error ? error.message : String(error) })
-      }
-    }
-  }
-  return new Promise(resolve => {
-    if (handoff) {
-      // stdio[3] is the ACK pipe; the env tells the replacement its fd and the attempt id.
-      childEnv[HANDOFF_SCREEN_ENV] = 'alt'
-      childEnv[HANDOFF_ACK_FD_ENV] = '3'
-      childEnv[HANDOFF_ATTEMPT_ENV] = attemptId!
-      logRestartEvent('handoff: alt-screen bracket held for the replacement', { attemptId })
-```
-
-</details>
-
-#### 缺口
-
-- 没有对照数据。
-  **影响**：收益与错误率未知。
-  **进一步探讨**：固定公开任务比较两条入口路径。
+- 缺少目标与基线流程在同一任务的独立比较。
+  **影响**：只能支持带退出条件的低代价试用。
+  **进一步探讨**：记录实际任务合格、切换次数、读取路径和失败后恢复时间。
 
 [返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)

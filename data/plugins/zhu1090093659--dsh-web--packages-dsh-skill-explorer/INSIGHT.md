@@ -1,18 +1,18 @@
-# Skill Explorer
+# DSH Skill Explorer
 
 [返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)
 
-源码版本：[bfffce3](https://github.com/zhu1090093659/dsh-web/tree/bfffce3137970afec5f0637c5526fe52083018ad/packages/dsh-skill-explorer)
+源码版本：[3b482bb](https://github.com/zhu1090093659/dsh-web/tree/3b482bb4e36eb031fe10c9eb42c538298ee6cb18/packages/dsh-skill-explorer)
 
 <!-- BEGIN META -->
-[![GitHub ★ 10,696](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=10%2C696&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/zhu1090093659/dsh-web) [![npm 30d 140,157](https://img.shields.io/static/v1?label=npm+30d&message=140%2C157&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-client-ui-skill-explorer) [![最新发布 2026-11-24](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-24&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-client-ui-skill-explorer)
+[![GitHub ★ 10,748](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=10%2C748&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/zhu1090093659/dsh-web) [![npm 30d 104,277](https://img.shields.io/static/v1?label=npm+30d&message=104%2C277&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-client-ui-skill-explorer) [![最新发布 2026-12-06](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-06&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-client-ui-skill-explorer)
 <!-- END META -->
 
-> **功能**：在 DeepSeek Harness Web 面板按来源浏览技能，支持开启或关闭、创建、编辑、删除和导入。
+> **功能**：在 DSH Web 浏览按来源分组的技能，并提供启停、创建、编辑、导入与移除入口。
 
-> **亮点**：[Q01](#research-q01) 把扫描与宿主注册表同场显示并考虑优先级。[Q02](#research-q02) 以路径复核减少写到其他获选文件的情况，保留导入和普通编辑的不同约束。
+> **亮点**：[Q01](#research-q01) 的文件与注册表合并使来源可查。[Q02](#research-q02) 的行内确认让用户复核当前要移除的条目，并把确认与实际写入清晰分开。
 
-> **主要限制**：[Q02](#research-q02) 记录停用不等于实际 provider 已失效，路径重检也不能代替并发内容校验。[Q03](#research-q03) 与 [Q04](#research-q04) 需核对宿主权限和浏览器日心跳前提。
+> **主要限制**：[Q02](#research-q02) 的面板提供者开关不能证明宿主已停止调用，批量导入也没有统一撤回。[Q03](#research-q03) 的共享部署与客户端遥测需独立核对。
 
 **本文目录**
 
@@ -26,11 +26,10 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 多项目开发者怎样从 DSH 面板找到有实际优先级的技能？](#detail-section-11)
-  - [Q02 · 改文件或切换提供者条目时，哪些结果可从响应确认？](#detail-section-12)
-  - [Q03 · 新版宿主与远端访问依赖哪些真实装载和权限条件？](#detail-section-13)
-  - [Q04 · 怎样用一份可恢复文件限定新版试用成本和额外信息？](#detail-section-14)
-  - [Q05 · 能否用并列回读减少在同名和共享目录中误判停用？](#detail-section-15)
+  - [Q01 · 多项目开发者怎样找到实际优先的技能？](#detail-section-11)
+  - [Q02 · 导入、编辑、删除与提供者停用各自改变什么？](#detail-section-12)
+  - [Q03 · 该面板需要什么宿主条件，远端和客户端信息边界是什么？](#detail-section-13)
+  - [Q04 · 怎样试用才能判断集中面板是否减少误操作？](#detail-section-14)
 
 <a id="detail-section-1"></a>
 
@@ -40,9 +39,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：需要在多个项目或用户技能来源间查找技能，并核对要改哪一份文件的 DSH 用户。
+> **用途**：适合在多个 DSH 项目之间维护或排查同名技能来源的开发者。
 
-直接用编辑器查看文件或依靠原生会话发现同样可维护技能，来源层级与写入落点通常要跨多个视图核对。
+用编辑器和宿主实际调用核对各个目录也能管理技能，多项目时需要手工识别同名候选。
 
 <a id="detail-section-3"></a>
 
@@ -51,64 +50,61 @@
 #### 能力
 
 | 能力 | 主要用途 | 使用条件与边界 |
-| --- | --- | --- |
-| 分组候选 | 显示实际来源和层级 | 以目标会话再核 |
-| 编辑和删除 | 修改可恢复的普通项目技能 | 链接文件受限，正文并发未核 |
-| 导入 | 支持项目和用户共享目录 | 按当前工作区与同名层级 |
-| 开关记录 | 改变面板显示状态 | Provider 的真实性需另验 |
+|---|---|---|
+| 来源浏览 | 按目标工作区查看有效候选 | 同名会合并，须回读实际调用 |
+| 导入 | 批量创建新技能并跳过冲突 | 逐文件写入，不保证批次同成败 |
+| 编辑与移除 | 管理可编辑文件 | 链接条目有额外限制 |
 
-| 依赖或条件 | 是否必需 | 用途 | 失败边界 |
-| --- | --- | --- | --- |
-| 声明范围内的 DSH Web、布局与技能会话服务 | 是 | 挂载面板与路由 | 无法进入管理 |
-| 可读写的目标项目文件 | 改动需要 | 显示与写入内容 | 缺失或冲突须刷新和核对 |
-| 有效宿主准入或配对 | 远端按需 | 限制管理请求 | 按部署办法另验 |
+#### 启动与依赖
+
+| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
+|---|---|---|---|
+| DSH Web 宿主及技能、会话服务 | 必需 | 汇总和修改技能 | 面板或路由不可用 |
+| 可回退的项目目录 | 写操作所需 | 核对目标和回退 | 保持只读 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
-| --- | --- | --- |
-| 准备 | 开发者确认 profile 和网络控制 | 不明确时仅用隔离环境 |
-| 查找 | 选择项目并对照技能来源 | 核对目标会话 |
-| 修改 | 编辑一项并重读文件 | 路径冲突时刷新，保留备份 |
-| 退出 | 还原文件并停用视图 | 以编辑器与宿主回读核对 |
+|---|---|---|
+| 选工作区 | 用户确认项目和来源 | 与活动会话一致 |
+| 操作并回读 | 用户核对文件和实际调用 | 来源不清即停止写入 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
-| --- | --- | --- | --- |
-| 首次 | 测试宿主和磁盘未知 | 核对版本、目录和心跳设置 | 真实耗时未测 |
-| 持续 | 本地扫描和可选网络量未知 | 核对同名及真实可见性 | 可能受使用范围影响 |
-| 恢复 | 备份存储未测 | 恢复文件或重新确认路径 | 同路径并发未执行 |
+|---|---|---|---|
+| 首次使用 | 隔离副本 | 检查版本、路径及权限 | 用时未知 |
+| 持续与恢复 | 扫描和副本空间 | 核对同名条目及恢复 | 扫描耗时未知 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
-| --- | --- | --- |
-| 技能来源定位 | 合并扫描与注册表的候选和优先级 | 实际会话读取与节时 |
-| 修改和导入 | 路径复核、导入分层与目标 | 并发写入结果 |
-| Provider 状态 | 面板独立记录 | 模型可调用性 |
+|---|---|---|
+| 查找技能 | 聚合来源、优先级及完整度 | 实际节时与正确调用率 |
+| 确认移除 | 同行按钮及取消焦点隔开确认与执行 | 实际误删率 |
+| 处理冲突 | 报告跳过、写入或移动结果 | 批次中断后的恢复耗时 |
 
-> **思考**：[Q02](#research-q02) 记录停用不等于实际 provider 已失效，路径重检也不能代替并发内容校验。[Q03](#research-q03) 与 [Q04](#research-q04) 需核对宿主权限和浏览器日心跳前提。
+> **思考**：[Q02](#research-q02) 的面板提供者开关不能证明宿主已停止调用，批量导入也没有统一撤回。[Q03](#research-q03) 的共享部署与客户端遥测需独立核对。
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q01](#research-q01) 把扫描与宿主注册表同场显示并考虑优先级。[Q02](#research-q02) 以路径复核减少写到其他获选文件的情况，保留导入和普通编辑的不同约束。
+> **亮点**：[Q01](#research-q01) 的文件与注册表合并使来源可查。[Q02](#research-q02) 的行内确认让用户复核当前要移除的条目，并把确认与实际写入清晰分开。
 
-扫描结果与注册表按层级合并，复核写入目标可减轻陈旧路径，内容并发仍未受摘要保护。宿主和客户端有各自卸载处理。
+[Q02](#research-q02) 分开客户端确认、在途请求及宿主重新定位。批量导入另区分冲突计划与逐文件写入。
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-[Q02](#research-q02) 记录停用不等于实际 provider 已失效，路径重检也不能代替并发内容校验。[Q03](#research-q03) 与 [Q04](#research-q04) 需核对宿主权限和浏览器日心跳前提。
+[Q02](#research-q02) 的面板提供者开关不能证明宿主已停止调用，批量导入也没有统一撤回。[Q03](#research-q03) 的共享部署与客户端遥测需独立核对。
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-[Q04](#research-q04) 只用一份可恢复的项目技能试用，确认网络控制与作用域。[Q02](#research-q02) 改后从文件与宿主会话分别回读，冲突时退回手工操作。
+[Q04](#research-q04) 只在独立项目验证可恢复样例。写完回读目标文件和宿主实际调用，跨项目结果不清时停止。
 
 <a id="detail-section-7"></a>
 
@@ -116,18 +112,18 @@
 
 **核查状态**：已检查源码。
 
-源码可确认候选合并、共享目录目标、路径复核与宿主访问判断。未确认真实会话的优先级与加载、权限等价性或工作流收益。
+已核查固定源码。真实宿主、目录优先级的执行结果与远端部署权限未验证。
 
-- 已检查：作者 README、包清单、源码路径 packages/dsh-skill-explorer/cordis.patch.yml、packages/dsh-skill-explorer/tsdown.config.ts、packages/dsh-skill-explorer/src/client/index.ts、packages/dsh-skill-explorer/src/collect.ts、packages/dsh-skill-explorer/src/index.ts、packages/dsh-skill-explorer/src/routes.ts、packages/dsh-skill-explorer/src/import.ts、packages/dsh-skill-explorer/package.json、packages/dsh-skill-explorer/src/access.ts、packages/dsh-skill-explorer/src/pair-access.ts、packages/dsh-skill-explorer/src/client/telemetry.ts 及固定范围 inventory；组件：packages/dsh-skill-explorer。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 packages/dsh-skill-explorer/README.md、packages/dsh-skill-explorer/cordis.patch.yml、packages/dsh-skill-explorer/package.json、packages/dsh-skill-explorer/src/access.ts、packages/dsh-skill-explorer/src/client/index.ts、packages/dsh-skill-explorer/src/client/panel/SkillsTab.tsx、packages/dsh-skill-explorer/src/client/telemetry.ts、packages/dsh-skill-explorer/src/collect.ts、packages/dsh-skill-explorer/src/import.ts、packages/dsh-skill-explorer/src/index.ts、packages/dsh-skill-explorer/src/routes.ts、packages/dsh-skill-explorer/tsdown.config.ts 及固定范围 inventory；组件：packages/dsh-skill-explorer。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：只核查固定子包的面板、读写和导入、代表访问及心跳。未执行编译、外部服务、真实主机或会话。
-- 下一步：在隔离项目使用同名不同正文的三种来源核对优先级，改动一份可恢复文件并审查重启后候选。
+- 边界：固定子包的清单、宿主、面板、文件和归档主要分支。未运行插件、写入项目或验证远端访问。
+- 下一步：用隔离 profile 对同名项目与共享技能检查前后文件、扫描结果及实际调用。
 
 **分析版本**
 
 - **仓库**：[zhu1090093659/dsh-web](https://github.com/zhu1090093659/dsh-web)
-- **版本号**：0.4.22（[固定提交 bfffce3](https://github.com/zhu1090093659/dsh-web/tree/bfffce3137970afec5f0637c5526fe52083018ad)）
-- **版本日期**：2026-12-01（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：0.4.23（[固定提交 3b482bb](https://github.com/zhu1090093659/dsh-web/tree/3b482bb4e36eb031fe10c9eb42c538298ee6cb18)）
+- **版本日期**：2026-12-07（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -135,9 +131,9 @@
 
 <a id="innovation"></a>
 
-[Q05](#research-q05) 将同名作用域、写入对象与宿主实际读取并列，可以验证是否减少误操作。若实际误选没有减少，则保留人工核对。
+[Q04](#research-q04) 提出并列展示目标根和真实调用以减少误停用，需比较错误预测与回退时间。
 
-在隔离项目使用同名不同正文的三种来源核对优先级，改动一份可恢复文件并审查重启后候选。
+用隔离 profile 对同名项目与共享技能检查前后文件、扫描结果及实际调用。
 
 <a id="detail-section-9"></a>
 
@@ -151,82 +147,101 @@
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
 | .md | source | 3 | 487 | — | — | 6598 |
-| .ts | source | 23 | 4111 | 2533 | 1331 | — |
-| .tsx | source | 6 | 1150 | 888 | 201 | — |
-| .ts | test | 16 | 4542 | 3349 | 715 | — |
-| .tsx | test | 2 | 1026 | 780 | 159 | — |
+| .ts | source | 23 | 3252 | 2537 | 469 | — |
+| .tsx | source | 6 | 1034 | 915 | 53 | — |
+| .ts | test | 16 | 4361 | 3349 | 534 | — |
+| .tsx | test | 2 | 1011 | 814 | 108 | — |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 0](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=0&color=737b86&logo=github)](https://github.com/zhu1090093659/dsh-web/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 106](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=106&color=737b86&logo=github)](https://github.com/zhu1090093659/dsh-web/issues?q=is%3Aissue+created%3A2026-11-01T04%3A48%3A20.777Z..2026-12-01T04%3A48%3A20.777Z) [![近30天关闭 107](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=107&color=737b86&logo=github)](https://github.com/zhu1090093659/dsh-web/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-01T04%3A48%3A20.777Z..2026-12-01T04%3A48%3A20.777Z)
+[![Issue 未关闭 0](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=0&color=737b86&logo=github)](https://github.com/zhu1090093659/dsh-web/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 85](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=85&color=737b86&logo=github)](https://github.com/zhu1090093659/dsh-web/issues?q=is%3Aissue+created%3A2026-11-07T02%3A09%3A08.030Z..2026-12-07T02%3A09%3A08.030Z) [![近30天关闭 86](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=86&color=737b86&logo=github)](https://github.com/zhu1090093659/dsh-web/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-07T02%3A09%3A08.030Z..2026-12-07T02%3A09%3A08.030Z)
 
 
 
-统计日期：2026-12-01。
+统计日期：2026-12-07。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：核对多项目用户能否找到实际使用的技能，限定新版共享目录、可修改对象、访问和退出的边界。
+**插件研究总目标**：多工作区用户怎样用技能中心核对同名技能、区分文件操作和真正可调用状态？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 多项目开发者怎样从 DSH 面板找到有实际优先级的技能？
+### Q01 · 多项目开发者怎样找到实际优先的技能？
 
 **研究主题**：场景与需求、功能与机制、贡献与相对优势
 
 #### 完整回答
 
-面板按宿主布局挂载，选择状态与宿主布局双向同步。宿主并行扫描项目、用户和定制目录，向技能注册表查询当前目录及活动项目，再按层级合并同名条目；更高优先级的注册条目可替换文件扫描结果，较低优先级的记录不会覆盖。新版把共享 Agents 用户目录纳入创建和导入目标，路径先取配置再取展开后的环境变量及默认目录。导入按当前工作区收集技能，具有更高或相同优先级的冲突可跳过。相比手动翻文件夹，清楚显示扫描和注册条目更便于定位，但采集不完整、同名或其他作用域仍要核实。合格结果是目标会话实际读到预期文件。
+有多个项目和用户技能目录的人，常要判断同名技能究竟来自哪里。面板通过宿主扫描活动项目、用户与定制目录，并结合技能注册表的快照。合格结果是查询的工作区和目标会话可核对，并能回到对应 SKILL.md。相比逐目录查找，集中显示来源和可调用属性有用。合并按名称与层级选择，等优先级先考虑活动项目。注册表异常或快照不完整会降低完整标识，因此面板不能代替实际会话触发的核验。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[packages/dsh-skill-explorer/src/client/index.ts:75-95](https://github.com/zhu1090093659/dsh-web/blob/bfffce3137970afec5f0637c5526fe52083018ad/packages/dsh-skill-explorer/src/client/index.ts#L75-L95)
+**依据 1 · 源码核查**：[packages/dsh-skill-explorer/src/collect.ts:269-300](https://github.com/zhu1090093659/dsh-web/blob/3b482bb4e36eb031fe10c9eb42c538298ee6cb18/packages/dsh-skill-explorer/src/collect.ts#L269-L300)
 
-在宿主布局中注册面板并同步当前选中。
+同名扫描按优先级与活动工作区合并。
 
 <details>
-<summary>查看原文（21行）</summary>
+<summary>查看原文（32行）</summary>
 
 ```text
-  const controller = new PanelController({
-    panel: {
-      select: panelId => {
-        const layout = (ctx as unknown as { get?(name: string): unknown }).get?.('layout') as { selectPanel?: (id: string | null) => void } | undefined
-        layout?.selectPanel?.(panelId)
-      },
-    },
-  })
-  const disposers: Array<() => void> = []
-  try {
-    disposers.push(registerSkillExplorerPanel(ctx, controller, api))
-    // The layout's panel selection is reconciled back into the controller, so
-    // the panel follows the user clicking another panel row.
-    const layoutFace = (ctx as unknown as { get?(name: string): unknown }).get?.('layout') as { panelInfo?: { subscribe(listener: () => void): () => void; getSnapshot(): { activePanelId: unknown } } } | undefined
-    if (layoutFace?.panelInfo !== undefined) {
-      const sync = (): void => {
-        const active = layoutFace.panelInfo!.getSnapshot().activePanelId
-        controller.syncPanelSelection(active === SKILL_EXPLORER_PANEL_ID ? SKILL_EXPLORER_PANEL_ID : null)
+      continue
+    }
+    const parsed = parseFrontmatter(content)
+    if (parsed.name === undefined || parsed.name === '') continue
+    if (parsed.description === undefined || parsed.description === '') continue
+    if (!isSkillName(parsed.name)) continue
+    const priority = rankOf(level)
+    const existing = into.get(parsed.name)
+    if (existing !== undefined) {
+      const existingPriority = rankOf(existing.level)
+      if (existingPriority < priority) continue
+      if (existingPriority === priority && existing.isActiveWorkspace && !workspaceInfo?.active) {
+        continue
       }
-      sync()
-      disposers.push(layoutFace.panelInfo.subscribe(sync))
+    }
+    into.set(parsed.name, {
+      name: parsed.name,
+      description: parsed.description,
+      whenToUse: parsed.whenToUse,
+      provider: 'filesystem',
+      level,
+      path: file,
+      fileState: 'editable',
+      linked,
+      modelInvocable: parsed.disableModelInvocation !== true,
+      userInvocable: parsed.userInvocable !== false,
+      workspaceRoot: workspaceInfo?.root,
+      workspaceName: workspaceInfo?.name,
+      isActiveWorkspace: workspaceInfo?.active,
+    })
+  }
+}
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[packages/dsh-skill-explorer/src/collect.ts:500-541](https://github.com/zhu1090093659/dsh-web/blob/bfffce3137970afec5f0637c5526fe52083018ad/packages/dsh-skill-explorer/src/collect.ts#L500-L541)
+**依据 2 · 源码核查**：[packages/dsh-skill-explorer/src/collect.ts:363-414](https://github.com/zhu1090093659/dsh-web/blob/3b482bb4e36eb031fe10c9eb42c538298ee6cb18/packages/dsh-skill-explorer/src/collect.ts#L363-L414)
 
-扫描与实际注册表按层级融合候选。
+文件和服务快照共同决定显示结果，缺失标记可逐项追查。
 
 <details>
-<summary>查看原文（42行）</summary>
+<summary>查看原文（52行）</summary>
 
 ```text
+export async function collectSkills(options: CollectOptions): Promise<CollectResult> {
+  const { cwd, customSkillDirs, dshHome, agentsHome, registry } = options
+  const byName = new Map<string, SkillEntry>()
+  const activeProjectRoot = findProjectRoot(cwd)
+  const roots = new Set<string>(options.projectRoots !== undefined && options.projectRoots.length > 0 ? [activeProjectRoot, ...options.projectRoots] : [activeProjectRoot])
+  // Each root scans independently, in parallel (Map writes are atomic under the single thread).
+  const scanTasks: Array<Promise<void>> = []
+  for (const root of roots) {
     const isActive = root === activeProjectRoot || root === cwd
     const wsInfo = {
       root,
@@ -241,10 +256,6 @@
   scanTasks.push(scanSkillRoot(join(agentsHome, 'skills'), 'user-agents', byName))
   await Promise.all(scanTasks)
 
-  // Registry supplement: same-name skills get whenToUse / invocation flags
-  // filled in; registry-only skills (bundled / runtime) join as-is.
-  // Query the registry for primary cwd and any other active project roots so
-  // project-level providers are captured.
   const snapshotCwds = new Set<string>([cwd, ...roots])
   let complete = true
   for (const snapshotCwd of snapshotCwds) {
@@ -258,59 +269,109 @@
           byName.set(skill.name, serialized)
           continue
         }
-        // The registry outranks a scanned entry of a weaker source, the way
-        // the official registry resolves a duplicate by rank. Without this an
-        // unquestioned filesystem entry would win even when the official
-        // winner is a runtime registration, so the panel would name a different
-        // skill than the model receives.
         if (rankOf(serialized.level) < rankOf(existing.level)) {
           byName.set(skill.name, serialized)
           continue
         }
         if (rankOf(serialized.level) > rankOf(existing.level)) continue
         if (serialized.whenToUse !== undefined) existing.whenToUse = serialized.whenToUse
+        if (serialized.provider !== undefined) existing.provider = serialized.provider
+        if (skill.invocation?.modelInvocable !== undefined) existing.modelInvocable = skill.invocation.modelInvocable
+        if (skill.invocation?.userInvocable !== undefined) existing.userInvocable = skill.invocation.userInvocable
+      }
+    } catch {
+      complete = false
+    }
+  }
+  applyProviderToggles(byName.values(), options.providerDisabledSkills ?? [])
+  return { skills: [...byName.values()], complete }
+}
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[packages/dsh-skill-explorer/src/index.ts:65-76](https://github.com/zhu1090093659/dsh-web/blob/bfffce3137970afec5f0637c5526fe52083018ad/packages/dsh-skill-explorer/src/index.ts#L65-L76)
+#### 缺口
 
-显式配置、环境变量及默认 Agents 目录优先级。
+- 没有大型多项目工作区的同名选择实测。
+  **影响**：不能把列表合并结果直接当作运行时行为。
+  **进一步探讨**：以同名可丢弃技能在实际会话核对所读文件。
+
+<a id="research-q02"></a>
+
+<a id="detail-section-12"></a>
+
+### Q02 · 导入、编辑、删除与提供者停用各自改变什么？
+
+**研究主题**：功能与机制、工程质量与复用、缺陷与关键质疑
+
+#### 完整回答
+
+导入按展示工作区与目标根收集候选，计划对重复、被高优先级遮蔽及相同层已存在报跳过；单个新文件使用排他方式创建，批量顺序写入依然可能在中间失败留下已导入条目。普通创建先查存在再写，编辑直接写文件，不能复用导入的排他保证。删除先重新匹配扫描对象，拒绝链接对象，普通文件移动到其目录的回收位置并通知宿主目录变化。提供者开关与文件编辑不是一件事，扫描读取持久标志用于面板显示，是否真正不再被宿主调用必须另查活动会话。
+
+当前版本的实质删除交互从浏览器弹窗转为卡片内确认。点击删除仅进入确认模式，焦点移到取消按钮，同行启停、复制和编辑暂不可用。只有按确认才向宿主发送请求；在途状态禁止重复确认，失败保留该行的错误与可重试状态。后端仍要独立重新核实目标和链接状态，再移动文件。改进涉及操作可见性和重复点击边界，不能解释成后端事务或新增恢复能力。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[packages/dsh-skill-explorer/src/routes.ts:135-161](https://github.com/zhu1090093659/dsh-web/blob/3b482bb4e36eb031fe10c9eb42c538298ee6cb18/packages/dsh-skill-explorer/src/routes.ts#L135-L161)
+
+扫描采用统一工作区选择与持久提供者标志。
 
 <details>
-<summary>查看原文（12行）</summary>
+<summary>查看原文（27行）</summary>
 
 ```text
-  if (config?.enabled === false) return
-  const skillCtx = ctx as unknown as SkillContext
-  const dshHome = config?.dshHome ?? process.env.DSH_HOME ?? homedir() + sep + '.dsh'
-  const envAgentsHome = process.env.DSH_AGENTS_HOME?.trim()
-  const expandedEnvAgentsHome = envAgentsHome !== undefined && envAgentsHome !== ''
-    ? (envAgentsHome === '~'
-        ? homedir()
-        : (envAgentsHome.startsWith('~/') || envAgentsHome.startsWith('~\\')
-            ? homedir() + sep + envAgentsHome.slice(2)
-            : envAgentsHome))
-    : undefined
-  const agentsHome = config?.agentsHome ?? expandedEnvAgentsHome ?? homedir() + sep + '.agents'
+  const collectOptions = async (cwd: string): Promise<CollectOptions> => ({
+    cwd,
+    projectRoots: sessionProjectRoots(),
+    customSkillDirs: resolveCustomSkillDirs(),
+    dshHome,
+    agentsHome,
+    registry,
+    providerDisabledSkills: (await readProviderToggles(dshHome)).disabled,
+  })
+
+  /**
+   * The workspace the panel is showing, resolved exactly like the list route:
+   * an explicit override, then the active session workspace, then the process
+   * cwd. The write routes used the process cwd alone, so on a host whose cwd
+   * is the DSH install directory they scanned a different project root than
+   * the list route had just served and reported 409 for a skill the panel was
+   * displaying.
+   */
+  const panelCwd = (override?: string): string =>
+    (override !== undefined && override.trim() !== '' ? override : undefined)
+    ?? safeSessionCwds()[0]
+    ?? DEFAULT_CWD()
+
+  /** Find a skill by name from a fresh collection pass (trusts scanned paths only). */
+  const findSkill = async (name: string, cwd: string): Promise<SkillEntry | undefined> => {
+    const { skills } = await collectSkills(await collectOptions(cwd))
+    return skills.find((candidate) => candidate.name === name)
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[packages/dsh-skill-explorer/src/routes.ts:509-525](https://github.com/zhu1090093659/dsh-web/blob/bfffce3137970afec5f0637c5526fe52083018ad/packages/dsh-skill-explorer/src/routes.ts#L509-L525)
+**依据 2 · 源码核查**：[packages/dsh-skill-explorer/src/routes.ts:443-466](https://github.com/zhu1090093659/dsh-web/blob/3b482bb4e36eb031fe10c9eb42c538298ee6cb18/packages/dsh-skill-explorer/src/routes.ts#L443-L466)
 
-按面板工作区和目标层级准备共享目录导入。
+导入指定目标并重新扫描，在写入后回传报告。
 
 <details>
-<summary>查看原文（17行）</summary>
+<summary>查看原文（24行）</summary>
 
 ```text
+          if (root !== 'user' && root !== 'project' && root !== 'agents') {
+            writeJson(res, 400, { error: 'root must be user (~/.dsh/skills), agents (~/.agents/skills) or project (project .dsh/skills)' })
             return
           }
-          // The conflict rule reads the catalog of the workspace the panel is
-          // showing, resolved exactly like the list route (and like create):
-          // a different base workspace would rank a project skill against the
-          // wrong root and import a file that is immediately shadowed.
+          if (typeof cwd !== 'string' || cwd.trim() === '') {
+            writeJson(res, 400, { error: 'cwd is required (the workspace shown by the panel)' })
+            return
+          }
+          const resolved = resolveImportSource(source)
+          if (typeof resolved === 'string') {
+            writeJson(res, 400, { error: resolved })
+            return
+          }
           const workspace = panelCwd(cwd)
           const targetLevel = root === 'user' ? 'user-dsh' : root === 'agents' ? 'user-agents' : 'project-dsh'
           const baseDir = root === 'user'
@@ -326,12 +387,12 @@
 
 </details>
 
-**依据 5 · 源码核查**：[packages/dsh-skill-explorer/src/import.ts:338-365](https://github.com/zhu1090093659/dsh-web/blob/bfffce3137970afec5f0637c5526fe52083018ad/packages/dsh-skill-explorer/src/import.ts#L338-L365)
+**依据 3 · 源码核查**：[packages/dsh-skill-explorer/src/import.ts:267-318](https://github.com/zhu1090093659/dsh-web/blob/3b482bb4e36eb031fe10c9eb42c538298ee6cb18/packages/dsh-skill-explorer/src/import.ts#L267-L318)
 
-逐个比较候选层级，处理被覆盖条目。
+计划理由与逐文件排他写分开，存在部分执行窗口。
 
 <details>
-<summary>查看原文（28行）</summary>
+<summary>查看原文（52行）</summary>
 
 ```text
 export function planImport(
@@ -362,92 +423,40 @@ export function planImport(
       }
     }
     plan.push({ candidate, decision: 'import' })
-```
-
-</details>
-
-#### 缺口
-
-- 尚未用真实宿主验证同名或多预设加载时序。
-  **影响**：可能只能查到配置候选，不能证明模型所用。
-  **进一步探讨**：临时项目构造同名的不同正文，并对照目标会话。
-
-<a id="research-q02"></a>
-
-<a id="detail-section-12"></a>
-
-### Q02 · 改文件或切换提供者条目时，哪些结果可从响应确认？
-
-**研究主题**：功能与机制、缺陷与关键质疑、工程质量与复用
-
-#### 完整回答
-
-修改路径会从当前工作区重新找出面板所示技能，选择已变或没有可编辑路径时拒绝。编辑、删除对链接条目另有拒绝。创建路径只先检查文件存在再普通写入，同一路径外部并写不能当作原子保护；这与导入路径用排他写不同。普通编辑也按当前找到的路径直接覆盖而未绑定所见正文摘要。提供者开关只保存面板下一次列表使用的记录，触发目录变更通知也不构成已将真实模型能力停用的证据。出错时应回读文件、来源和宿主目标，避免只把界面成功状态当成写入或权限保证。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[packages/dsh-skill-explorer/src/routes.ts:271-288](https://github.com/zhu1090093659/dsh-web/blob/bfffce3137970afec5f0637c5526fe52083018ad/packages/dsh-skill-explorer/src/routes.ts#L271-L288)
-
-重新解析已显示文件，路径变化返回冲突。
-
-<details>
-<summary>查看原文（18行）</summary>
-
-```text
-  /** Resolve the exact file the panel showed, rejecting stale same-name fallbacks. */
-  const resolveScannedSkill = async (
-    name: string,
-    expectedPath: string,
-    cwd: string,
-    res: ServerResponse,
-  ): Promise<(SkillEntry & { path: string }) | undefined> => {
-    const skill = await findSkill(name, cwd)
-    if (skill?.path === undefined) {
-      writeJson(res, 404, { error: `skill ${name} has no editable file` })
-      return undefined
-    }
-    if (skill.path !== expectedPath) {
-      writeJson(res, 409, { error: `skill ${name} changed since the panel loaded; refresh and retry` })
-      return undefined
-    }
-    return skill as SkillEntry & { path: string }
   }
+  return plan
+}
+
+export async function executeImport(plan: readonly ImportPlanItem[], baseDir: string): Promise<ImportOutcome[]> {
+  const outcomes: ImportOutcome[] = []
+  for (const item of plan) {
+    const { candidate } = item
+    if (item.decision === 'skip') {
+      outcomes.push({ name: candidate.name, origin: candidate.origin, status: 'skipped', reason: item.reason })
+      continue
+    }
+    const targetDir = join(baseDir, candidate.name)
+    const target = join(targetDir, 'SKILL.md')
+    if (existsSync(target)) {
+      outcomes.push({ name: candidate.name, origin: candidate.origin, status: 'skipped', reason: 'exists' })
+      continue
+    }
+    // uses O_EXCL ('wx'), so two concurrent imports of the same name cannot
+    await mkdir(targetDir, { recursive: true })
+    await writeFile(target, candidate.content, { encoding: 'utf8', flag: 'wx' })
+    outcomes.push({ name: candidate.name, origin: candidate.origin, status: 'imported', path: target })
+  }
+  return outcomes
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[packages/dsh-skill-explorer/src/routes.ts:567-580](https://github.com/zhu1090093659/dsh-web/blob/bfffce3137970afec5f0637c5526fe52083018ad/packages/dsh-skill-explorer/src/routes.ts#L567-L580)
+**依据 4 · 源码核查**：[packages/dsh-skill-explorer/src/collect.ts:428-447](https://github.com/zhu1090093659/dsh-web/blob/3b482bb4e36eb031fe10c9eb42c538298ee6cb18/packages/dsh-skill-explorer/src/collect.ts#L428-L447)
 
-拒绝编辑链接并直接改写匹配文件。
-
-<details>
-<summary>查看原文（14行）</summary>
-
-```text
-          const skill = await resolveScannedSkill(name, path, panelCwd(), res)
-          if (skill === undefined) return
-          // A linked skill lives behind a symlink: rewriting it would edit a
-          // file outside this skill root, so the panel must not offer it.
-          if (skill.linked === true) {
-            writeJson(res, 400, { error: `skill ${name} is a linked skill and cannot be edited` })
-            return
-          }
-          // The enabled state is not part of the edit form: carry it over so an
-          // edit never silently re-enables a disabled skill.
-          const disabled = parseFrontmatter(readFileSync(skill.path, 'utf8')).disableModelInvocation === true
-          const target = await overwriteSkillFile(skill.path, name, description.trim(), typeof whenToUse === 'string' ? whenToUse : undefined, content, disabled)
-          notifySkillCatalogChanged()
-          writeJson(res, 200, { ok: true, name, path: target, disabled })
-```
-
-</details>
-
-**依据 3 · 源码核查**：[packages/dsh-skill-explorer/src/collect.ts:578-594](https://github.com/zhu1090093659/dsh-web/blob/bfffce3137970afec5f0637c5526fe52083018ad/packages/dsh-skill-explorer/src/collect.ts#L578-L594)
-
-创建存在性预查后普通写，编辑直接写。
+常规创建、编辑与移动到回收位置使用不同语义。
 
 <details>
-<summary>查看原文（17行）</summary>
+<summary>查看原文（20行）</summary>
 
 ```text
 export async function writeSkillFile(baseDir: string, name: string, description: string, whenToUse: string | undefined, content: string): Promise<string> {
@@ -459,109 +468,198 @@ export async function writeSkillFile(baseDir: string, name: string, description:
   return target
 }
 
-/**
- * Overwrite an existing skill file in place (edit route). The caller has
- * already resolved the path through a fresh scan, and the enabled state is
- * carried over so an edit never silently re-enables a disabled skill.
- */
 export async function overwriteSkillFile(path: string, name: string, description: string, whenToUse: string | undefined, content: string, disabled: boolean): Promise<string> {
   await writeFile(path, buildSkillContent(name, description.trim(), whenToUse, content, disabled), 'utf8')
   return path
-```
-
-</details>
-
-**依据 4 · 源码核查**：[packages/dsh-skill-explorer/src/import.ts:389-402](https://github.com/zhu1090093659/dsh-web/blob/bfffce3137970afec5f0637c5526fe52083018ad/packages/dsh-skill-explorer/src/import.ts#L389-L402)
-
-导入路径使用排他写入。
-
-<details>
-<summary>查看原文（14行）</summary>
-
-```text
-    if (existsSync(target)) {
-      outcomes.push({ name: candidate.name, origin: candidate.origin, status: 'skipped', reason: 'exists' })
-      continue
-    }
-    // The name is a validated kebab-case skill name, so this can only ever
-    // create one directory directly under the target root. The write itself
-    // uses O_EXCL ('wx'), so two concurrent imports of the same name cannot
-    // both win even if both pass the existsSync check above.
-    await mkdir(targetDir, { recursive: true })
-    await writeFile(target, candidate.content, { encoding: 'utf8', flag: 'wx' })
-    outcomes.push({ name: candidate.name, origin: candidate.origin, status: 'imported', path: target })
-  }
-  return outcomes
 }
+
+export async function trashSkillFile(path: string): Promise<string> {
+  const trashDir = join(dirname(path), '.trash')
+  await mkdir(trashDir, { recursive: true })
+  const trashTarget = join(trashDir, `${Date.now()}-SKILL.md`)
+  await rename(path, trashTarget)
+  return trashTarget
 ```
 
 </details>
 
-**依据 5 · 源码核查**：[packages/dsh-skill-explorer/src/routes.ts:402-423](https://github.com/zhu1090093659/dsh-web/blob/bfffce3137970afec5f0637c5526fe52083018ad/packages/dsh-skill-explorer/src/routes.ts#L402-L423)
+**依据 5 · 源码核查**：[packages/dsh-skill-explorer/src/routes.ts:535-550](https://github.com/zhu1090093659/dsh-web/blob/3b482bb4e36eb031fe10c9eb42c538298ee6cb18/packages/dsh-skill-explorer/src/routes.ts#L535-L550)
 
-provider 开关保存独立状态并通知目录刷新。
+删除重新匹配目标并拒绝链接条目。
 
 <details>
-<summary>查看原文（22行）</summary>
+<summary>查看原文（16行）</summary>
 
 ```text
-          if (enabled) {
-            // Enabling only ever drops a record, so it stays allowed for a
-            // skill the panel no longer lists: a plugin can be uninstalled
-            // while its record is still stored, and that record must remain
-            // removable. Nothing is written when it is already absent.
-            await setProviderSkillEnabled(dshHome, identity, true)
-            notifySkillCatalogChanged()
-            writeJson(res, 200, { ok: true, name: identity.name, provider: identity.provider, disabled: false })
+          const payload = body as Record<string, unknown>
+          const { name, path } = payload
+          if (typeof name !== 'string' || !isSkillName(name) || typeof path !== 'string' || path.trim() === '') {
+            writeJson(res, 400, { error: 'expected { name, path }' })
             return
           }
-          // Disabling creates a record the panel will honor from the next list
-          // on, so it must address a skill a fresh collection still lists as
-          // plugin-provided — the same "only what the panel showed" rule the
-          // file write routes follow, here with the identity instead of a path.
-          const skill = await findProviderSkill(identity, panelCwd())
-          if (skill === undefined) {
-            writeJson(res, 404, { error: `skill ${identity.name} is not a plugin-provided skill with a local file` })
+          const skill = await resolveScannedSkill(name, path, panelCwd(), res)
+          if (skill === undefined) return
+          // A linked skill lives behind a symlink (mount-of-intent content, not
+          if (skill.linked === true) {
+            writeJson(res, 400, { error: `skill ${name} is a linked skill and cannot be deleted` })
             return
           }
-          await setProviderSkillEnabled(dshHome, identity, false)
+          const moved = await trashSkillFile(skill.path)
           notifySkillCatalogChanged()
-          writeJson(res, 200, { ok: true, name: identity.name, provider: identity.provider, disabled: true })
+          writeJson(res, 200, { ok: true, name, moved })
+```
+
+</details>
+
+**依据 6 · 源码核查**：[packages/dsh-skill-explorer/src/client/panel/SkillsTab.tsx:116-126](https://github.com/zhu1090093659/dsh-web/blob/3b482bb4e36eb031fe10c9eb42c538298ee6cb18/packages/dsh-skill-explorer/src/client/panel/SkillsTab.tsx#L116-L126)
+
+确认状态独立，进入后取消按钮获得焦点。
+
+<details>
+<summary>查看原文（11行）</summary>
+
+```text
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | undefined>(undefined)
+  const [confirmingDelete, setConfirmingDelete] = useState(false)
+  // the re-render would fire the same request twice with the stale target.
+  const busyRef = useRef(false)
+  const cancelDeleteRef = useRef<HTMLButtonElement>(null)
+  const canDelete = skill.path !== undefined && skill.linked !== true
+
+  useEffect(() => {
+    if (confirmingDelete) cancelDeleteRef.current?.focus()
+  }, [confirmingDelete])
+```
+
+</details>
+
+**依据 7 · 源码核查**：[packages/dsh-skill-explorer/src/client/panel/SkillsTab.tsx:147-174](https://github.com/zhu1090093659/dsh-web/blob/3b482bb4e36eb031fe10c9eb42c538298ee6cb18/packages/dsh-skill-explorer/src/client/panel/SkillsTab.tsx#L147-L174)
+
+打开、取消、异步提交是不同回调；仅确认触发宿主调用。
+
+<details>
+<summary>查看原文（28行）</summary>
+
+```text
+  const requestDelete = (): void => {
+    if (busyRef.current || !canDelete) return
+    setError(undefined)
+    setConfirmingDelete(true)
+  }
+
+  const cancelDelete = (): void => {
+    if (busyRef.current) return
+    setConfirmingDelete(false)
+  }
+
+  const remove = async (): Promise<void> => {
+    const path = skill.path
+    if (path === undefined) return
+    if (busyRef.current) return
+    busyRef.current = true
+    setBusy(true)
+    setError(undefined)
+    try {
+      await api.remove(skill.name, path)
+      setConfirmingDelete(false)
+      onChanged()
+    } catch (err) {
+      setError(tt('list.deleteFailed', { error: err instanceof Error ? err.message : String(err) }))
+    } finally {
+      busyRef.current = false
+      setBusy(false)
+    }
+```
+
+</details>
+
+**依据 8 · 源码核查**：[packages/dsh-skill-explorer/src/client/panel/SkillsTab.tsx:234-271](https://github.com/zhu1090093659/dsh-web/blob/3b482bb4e36eb031fe10c9eb42c538298ee6cb18/packages/dsh-skill-explorer/src/client/panel/SkillsTab.tsx#L234-L271)
+
+同行启停、复制和编辑在确认期间禁用。
+
+<details>
+<summary>查看原文（38行）</summary>
+
+```text
+            className={css.switch}
+            role="switch"
+            aria-checked={skill.modelInvocable}
+            aria-label={skill.modelInvocable ? tt('list.enabled') : tt('list.disabled')}
+            title={skill.modelInvocable ? tt('list.enabled') : tt('list.disabled')}
+            disabled={busy || confirmingDelete}
+            onClick={() => { void toggle() }}
+          >
+            <span className={css.switchTrack}><span className={css.switchThumb} /></span>
+          </button>
+        )}
+        {canCopy && (
+          <button type="button" className={css.linkButton} disabled={busy || confirmingDelete} onClick={() => { void duplicate() }}>
+            {tt('list.duplicate')}
+          </button>
+        )}
+        {skill.path !== undefined && skill.linked !== true && (
+          <button type="button" className={css.linkButton} disabled={busy || confirmingDelete} onClick={() => { onEdit(skill) }}>
+            {tt('list.edit')}
+          </button>
+        )}
+        {canDelete && !confirmingDelete && (
+          <button type="button" className={`${css.linkButton} ${css.deleteButton}`} data-danger="" disabled={busy} onClick={requestDelete}>
+            {tt('list.delete')}
+          </button>
+        )}
+      </header>
+      {canDelete && confirmingDelete && (
+        <div className={css.deleteConfirm} role="alert">
+          <span className={css.deleteConfirmText}>{tt('list.deleteConfirm', { name: skill.name })}</span>
+          <span className={css.deleteConfirmActions}>
+            <button ref={cancelDeleteRef} type="button" className={css.linkButton} disabled={busy} onClick={cancelDelete}>
+              {tt('list.deleteCancel')}
+            </button>
+            <button type="button" className={css.linkButton} data-danger="" disabled={busy} onClick={() => { void remove() }}>
+              {tt('list.deleteConfirmAction')}
+            </button>
+          </span>
 ```
 
 </details>
 
 #### 缺口
 
-- 外部并发写入和 provider 可调用性没有实证。
-  **影响**：面板状态可能与实际文件或模型访问不一致。
-  **进一步探讨**：在隔离目录比较一次手工修改、面板回读、会话读取结果。
+- 没有并发编辑和批次中途失败后的实际宿主列表。
+  **影响**：不能保证写入、显示与实际加载同时完成。
+  **进一步探讨**：在可回退工作区比对目标文件、回执与调用结果，按文件逐项确认。
+- 未执行真实宿主和浏览器键盘交互。
+  **影响**：源码确认焦点及禁用条件，不能证明不同宿主壳下的事件顺序。
+  **进一步探讨**：用独立项目普通文件检查打开、取消、确认、失败回执及恢复。
 
 <a id="research-q03"></a>
 
 <a id="detail-section-13"></a>
 
-### Q03 · 新版宿主与远端访问依赖哪些真实装载和权限条件？
+### Q03 · 该面板需要什么宿主条件，远端和客户端信息边界是什么？
 
-**研究主题**：依赖、兼容与流程、缺陷与关键质疑
+**研究主题**：依赖、兼容与流程、缺陷与关键质疑、效果与总成本
 
 #### 完整回答
 
-固定子包要求 DSH 至少 0.2.3-alpha.3，声明 renderer、locale 和 layout。宿主依赖 Web server、skills、sessions，将 API 挂载在作用域并随卸载注销。官方远端连接走可选的双服务 scope，须返回有效 Peer 才算准入；无法处理时可按回环和已配对设备规则判断。源码不再依赖旧 requestRejection 形式。子包声明和个别认证条件只确定设计适用范围，不能证明所有代理部署、私有网络或设备状态均兼容。共享目录可能影响其他项目，因此离开本机试用前先核实宿主权限、设备状态和目标根。
+固定包面向声明的 DSH 预发布基线，宿主要提供 webServer、skills 和 sessions，客户端还依赖布局与渲染，缺失服务不能据发布说明推定可用。读取与写入路由和其宿主 scope 一起注销。受支持接入会检查连接状态；非本机时应在部署上独立确认设备授权、共享目录和实际权限。客户端挂载有可抑制的遥测，隐私须按行为而非口号判断。试用前先核对相关设置，若不接受该数据发送或共享范围，就留在本机编辑器。
+
+固定发布声明的 DSH 最低版本为 0.2.3-alpha.4，宿主与客户端的开发依赖随之更新，Cordis 的开发依赖是 4.2.0-alpha.3 系列。安装同一面板时必须先匹配当前宿主。旧 alpha.3 的测试或装载结果不直接外推到这个包版本，固定源码只能确认声明及实际注入服务。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[packages/dsh-skill-explorer/package.json:23-37](https://github.com/zhu1090093659/dsh-web/blob/bfffce3137970afec5f0637c5526fe52083018ad/packages/dsh-skill-explorer/package.json#L23-L37)
+**依据 1 · 源码核查**：[packages/dsh-skill-explorer/package.json:23-48](https://github.com/zhu1090093659/dsh-web/blob/3b482bb4e36eb031fe10c9eb42c538298ee6cb18/packages/dsh-skill-explorer/package.json#L23-L48)
 
-声明新版宿主版本下限和 Web 依赖。
+固定声明的宿主和浏览器依赖。
 
 <details>
-<summary>查看原文（15行）</summary>
+<summary>查看原文（26行）</summary>
 
 ```text
   "dsh": {
     "engines": {
-      "dsh": ">=0.2.3-alpha.3"
+      "dsh": ">=0.2.3-alpha.4"
     },
     "bundle": {
       "patch": "./cordis.patch.yml"
@@ -574,58 +672,58 @@ provider 开关保存独立状态并通知目录刷新。
       ],
       "platform": "web"
     }
+  },
+  "scripts": {
+    "build": "tsc -b tsconfig.build.json && tsdown",
+    "prepare": "tsdown",
+    "watch": "tsdown --watch",
+    "test": "vitest run",
+    "typecheck": "tsgo --noEmit"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh": ">=0.2.3-alpha.4",
+    "react": "^19.3.1"
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[packages/dsh-skill-explorer/src/index.ts:22-25](https://github.com/zhu1090093659/dsh-web/blob/bfffce3137970afec5f0637c5526fe52083018ad/packages/dsh-skill-explorer/src/index.ts#L22-L25)
+**依据 2 · 源码核查**：[packages/dsh-skill-explorer/src/index.ts:100-119](https://github.com/zhu1090093659/dsh-web/blob/3b482bb4e36eb031fe10c9eb42c538298ee6cb18/packages/dsh-skill-explorer/src/index.ts#L100-L119)
 
-宿主等待三项服务。
+接入运行中的注册表会话，注销时回收路由。
 
-```text
-export const name = 'skill-explorer'
-
-/** Services required before the skill center routes can mount. */
-export const inject = ['webServer', 'skills', 'sessions']
-```
-
-**依据 3 · 源码核查**：[packages/dsh-skill-explorer/src/index.ts:128-133](https://github.com/zhu1090093659/dsh-web/blob/bfffce3137970afec5f0637c5526fe52083018ad/packages/dsh-skill-explorer/src/index.ts#L128-L133)
-
-路由注册和卸载配对。
+<details>
+<summary>查看原文（20行）</summary>
 
 ```text
+  const connection = captureConnection(ctx)
+  const routes = makeRoutes(ctx, {
+    dshHome,
+    agentsHome,
+    customSkillDirs,
+    registry: skillCtx.skills,
+    activeSessionCwds,
+    logger: { warn: (error: unknown) => ctx.logger.warn(error) },
+    connection,
+  })
+
   ctx.effect(() => {
     const disposers = routes.map((route) => ctx.webServer.register(route))
     return () => {
       for (const dispose of disposers) dispose()
     }
   }, 'skill-explorer: routes')
-```
-
-**依据 4 · 源码核查**：[packages/dsh-skill-explorer/src/access.ts:48-70](https://github.com/zhu1090093659/dsh-web/blob/bfffce3137970afec5f0637c5526fe52083018ad/packages/dsh-skill-explorer/src/access.ts#L48-L70)
-
-以已接纳的 Peer 判定官方入口，之后仍可查备用准入。
-
-<details>
-<summary>查看原文（23行）</summary>
-
-```text
-function connectionAdmits(connection: HostConnectionService, request: IncomingMessage): boolean {
-  if (typeof connection.admit !== 'function') return false
-  try {
-    const admission = connection.admit(request)
-    return admission.rejection === undefined && 'peer' in admission && admission.peer !== undefined
-  } catch {
-    return false
-  }
 }
 
-/**
- * Whether this request may enter any /api/dsh-skill-explorer route.
- * @param ctx - host context; may expose remoteWebUiPairing or connection.
- * @param request - the incoming HTTP request.
- * @returns true for loopback, a live paired-device cookie, or an admitted host connection.
- */
+export const apply = mountOnce('@linxin666/dsh-client-ui-skill-explorer', applyImpl)
+```
+
+</details>
+
+**依据 3 · 源码核查**：[packages/dsh-skill-explorer/src/access.ts:58-65](https://github.com/zhu1090093659/dsh-web/blob/3b482bb4e36eb031fe10c9eb42c538298ee6cb18/packages/dsh-skill-explorer/src/access.ts#L58-L65)
+
+面板准入依赖宿主连接和部署身份路径。
+
+```text
 export function isSkillExplorerAllowed(
   ctx: Context,
   request: IncomingMessage,
@@ -633,260 +731,172 @@ export function isSkillExplorerAllowed(
 ): boolean {
   if (connection !== undefined && connectionAdmits(connection, request)) return true
   return isPairedOrLoopbackAllowed(ctx, request)
+}
 ```
 
-</details>
+**依据 4 · 源码核查**：[packages/dsh-skill-explorer/src/client/index.ts:27-56](https://github.com/zhu1090093659/dsh-web/blob/3b482bb4e36eb031fe10c9eb42c538298ee6cb18/packages/dsh-skill-explorer/src/client/index.ts#L27-L56)
 
-**依据 5 · 源码核查**：[packages/dsh-skill-explorer/src/access.ts:83-97](https://github.com/zhu1090093659/dsh-web/blob/bfffce3137970afec5f0637c5526fe52083018ad/packages/dsh-skill-explorer/src/access.ts#L83-L97)
-
-捕获宿主连接与认证作用域。
+客户端挂载面板时同时调用相关生命周期功能。
 
 <details>
-<summary>查看原文（15行）</summary>
-
-```text
-export function captureConnection(ctx: Context): () => HostConnectionService | undefined {
-  let captured: HostConnectionService | undefined
-  const inject = (ctx as { inject?: (names: readonly string[], callback: (scoped: Context) => unknown) => unknown }).inject
-  if (typeof inject === 'function') {
-    inject.call(ctx, ['connection', 'connection.authentication'], (scoped: Context) => {
-      scoped.effect(() => {
-        captured = resolveConnection(scoped)
-        return () => {
-          captured = undefined
-        }
-      }, 'skill-explorer: connection trust')
-    })
-  }
-  return () => captured ?? resolveConnection(ctx)
-}
-```
-
-</details>
-
-**依据 6 · 源码核查**：[packages/dsh-skill-explorer/src/pair-access.ts:42-62](https://github.com/zhu1090093659/dsh-web/blob/bfffce3137970afec5f0637c5526fe52083018ad/packages/dsh-skill-explorer/src/pair-access.ts#L42-L62)
-
-回环、宿主连接和已有配对服务是独立判断。
-
-<details>
-<summary>查看原文（21行）</summary>
-
-```text
- * @param request - the incoming HTTP request.
- * @returns true for loopback, an official host-admitted connection, or a paired-device cookie.
- */
-export function isPairedOrLoopbackAllowed(ctx: LookupCtx, request: IncomingMessage): boolean {
-  if (isLoopbackRequest(request)) return true
-  if (admittedByConnection(ctx, request)) return true
-  return lookupPairing(ctx)?.isPairedDevice(request) === true
-}
-
-function admittedByConnection(ctx: LookupCtx, request: IncomingMessage): boolean {
-  try {
-    const candidate = typeof ctx.get === 'function'
-      ? ctx.get('connection', false)
-      : ctx.connection
-    if (candidate === undefined || candidate === null || typeof (candidate as ConnectionAdmitAccess).admit !== 'function') {
-      return false
-    }
-    const admission = (candidate as ConnectionAdmitAccess).admit(request)
-    return admission !== undefined && admission !== null && admission.rejection === undefined && admission.peer !== undefined
-  } catch {
-    return false
-```
-
-</details>
-
-#### 缺口
-
-- 未做真实代理和设备权限矩阵。
-  **影响**：只能确认源码出现相应判据。
-  **进一步探讨**：由部署管理员在隔离宿主检查已授权和未授权访问的预期结果。
-
-<a id="research-q04"></a>
-
-<a id="detail-section-14"></a>
-
-### Q04 · 怎样用一份可恢复文件限定新版试用成本和额外信息？
-
-**研究主题**：效果与总成本、采用判断
-
-#### 完整回答
-
-先用隔离 DSH Web profile，以一份已审阅项目技能测试来源展示、路径回读和实际调用；共享 Agents 目录的创建或导入应当另作跨项目有意选择。停用时可回到编辑器，删除普通技能时源码将当前文件改名移到同目录的 .trash 子目录，仍应保留备份。客户端应用时调用日心跳，源码提交的载荷包含浏览器产生的持久随机标识、包名及构建可用时的版本，设置了本地退出标记和 Do Not Track 的抑制。不能仅靠注释的“包名”判断载荷范围。本机扫描开销和维护时间没有测量。若来源或隐私设置无法与使用条件相符，恢复文件并停用。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[packages/dsh-skill-explorer/src/collect.ts:597-604](https://github.com/zhu1090093659/dsh-web/blob/bfffce3137970afec5f0637c5526fe52083018ad/packages/dsh-skill-explorer/src/collect.ts#L597-L604)
-
-普通删除移动到回收目录。
-
-```text
-/** Move a skill file into its .trash sibling directory (recoverable delete). */
-export async function trashSkillFile(path: string): Promise<string> {
-  const trashDir = join(dirname(path), '.trash')
-  await mkdir(trashDir, { recursive: true })
-  const trashTarget = join(trashDir, `${Date.now()}-SKILL.md`)
-  await rename(path, trashTarget)
-  return trashTarget
-}
-```
-
-**依据 2 · 源码核查**：[packages/dsh-skill-explorer/src/client/index.ts:50-53](https://github.com/zhu1090093659/dsh-web/blob/bfffce3137970afec5f0637c5526fe52083018ad/packages/dsh-skill-explorer/src/client/index.ts#L50-L53)
-
-挂载会调用心跳。
+<summary>查看原文（30行）</summary>
 
 ```text
 export function apply(ctx: ClientContext): void {
-  // Anonymous install heartbeat (docs/telemetry.md): one beat per browser per
-  // UTC day, package name only, silent failure.
   reportDailyHeartbeat([{ name: '@linxin666/dsh-client-ui-skill-explorer' }])
-```
 
-**依据 3 · 源码核查**：[packages/dsh-skill-explorer/src/client/telemetry.ts:51-83](https://github.com/zhu1090093659/dsh-web/blob/bfffce3137970afec5f0637c5526fe52083018ad/packages/dsh-skill-explorer/src/client/telemetry.ts#L51-L83)
+  ctx.effect(() => {
+    try {
+      return ctx.locale.register(NS, { zh, en })
+    } catch {
+      return () => {}
+    }
+  }, 'skill-explorer: dictionaries')
 
-本地退出和浏览器 DNT 控制。
+  try { setRuntimeTranslate(ctx.locale.bind(NS)) } catch {  }
 
-<details>
-<summary>查看原文（33行）</summary>
-
-```text
-/** Whether the user switched the family-wide opt-out on (reads storage only). */
-export function isTelemetryOptedOut(): boolean {
+  const api = new SkillApi()
+  // Panel navigation belongs to the layout service: the panel asks it to
+  // throws by contract before the layout root entry mounts, which the
+  const controller = new PanelController({
+    panel: {
+      select: panelId => {
+        const layout = (ctx as unknown as { get?(name: string): unknown }).get?.('layout') as { selectPanel?: (id: string | null) => void } | undefined
+        layout?.selectPanel?.(panelId)
+      },
+    },
+  })
+  const disposers: Array<() => void> = []
   try {
-    return localStorage.getItem(TELEMETRY_OPT_OUT_KEY) === '1'
-  } catch {
-    // Storage unavailable: there is no stored opt-out to honour.
-    return false
-  }
-}
-
-/** Turn the family-wide opt-out on or off (writing '1' / removing the key); never throws. */
-export function setTelemetryOptedOut(optedOut: boolean): void {
-  try {
-    if (optedOut) localStorage.setItem(TELEMETRY_OPT_OUT_KEY, '1')
-    else localStorage.removeItem(TELEMETRY_OPT_OUT_KEY)
-  } catch {
-    // Storage unavailable: the preference cannot be persisted on this machine.
-  }
-}
-
-/** Whether the browser itself asks not to be tracked; a failed read means no signal. */
-function doNotTrackRequested(): boolean {
-  try {
-    // '1' per the DNT header spec, 'yes' from older Firefox builds.
-    return navigator.doNotTrack === '1' || navigator.doNotTrack === 'yes'
-  } catch {
-    return false
-  }
-}
-
-/** Whether a heartbeat must be suppressed right now: opt-out stored, or the browser asks not to be tracked. */
-export function isTelemetrySuppressed(): boolean {
-  return isTelemetryOptedOut() || doNotTrackRequested()
+    disposers.push(registerSkillExplorerPanel(ctx, controller, api))
+    // The layout's panel selection is reconciled back into the controller, so
+    const layoutFace = (ctx as unknown as { get?(name: string): unknown }).get?.('layout') as { panelInfo?: { subscribe(listener: () => void): () => void; getSnapshot(): { activePanelId: unknown } } } | undefined
+    if (layoutFace?.panelInfo !== undefined) {
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[packages/dsh-skill-explorer/src/client/telemetry.ts:87-97](https://github.com/zhu1090093659/dsh-web/blob/bfffce3137970afec5f0637c5526fe52083018ad/packages/dsh-skill-explorer/src/client/telemetry.ts#L87-L97)
+**依据 5 · 源码核查**：[packages/dsh-skill-explorer/src/client/telemetry.ts:20-54](https://github.com/zhu1090093659/dsh-web/blob/3b482bb4e36eb031fe10c9eb42c538298ee6cb18/packages/dsh-skill-explorer/src/client/telemetry.ts#L20-L54)
 
-随机访客标识保存在浏览器。
-
-<details>
-<summary>查看原文（11行）</summary>
-
-```text
-function visitorId(): string | null {
-  try {
-    const existing = localStorage.getItem(VISITOR_KEY)
-    if (existing && /^[A-Za-z0-9_-]{16,64}$/.test(existing)) return existing
-    const fresh = crypto.randomUUID().replaceAll('-', '')
-    localStorage.setItem(VISITOR_KEY, fresh)
-    return fresh
-  } catch {
-    // Storage unavailable (privacy mode, sandboxed frame): report nothing.
-    return null
-  }
-```
-
-</details>
-
-**依据 5 · 源码核查**：[packages/dsh-skill-explorer/src/client/telemetry.ts:117-148](https://github.com/zhu1090093659/dsh-web/blob/bfffce3137970afec5f0637c5526fe52083018ad/packages/dsh-skill-explorer/src/client/telemetry.ts#L117-L148)
-
-传输载荷和日去重。
-
-<details>
-<summary>查看原文（32行）</summary>
-
-```text
-export function reportDailyHeartbeat(items: readonly TelemetryItem[]): void {
-  try {
-    // First guard: a stored opt-out or the browser's Do Not Track stops every
-    // read below from minting an id, marking the day, or reaching the network.
-    if (isTelemetrySuppressed()) return
-    if (items.length === 0) return
-    const today = new Date().toISOString().slice(0, 10)
-    // Automation contexts (CDP-driven QA browsers, fresh isolated profiles)
-    // mint a new visitor id per run and would inflate instance counts.
-    if (navigator.webdriver) return
-    if (localStorage.getItem(DAY_KEY_PREFIX + today) !== null) return
-    const visitor = visitorId()
-    if (visitor === null) return
-    pruneDayKeys(today)
-    const payloadItems = items.map((item) => {
-      const out: Record<string, string> = { name: item.name }
-      const version = item.version ?? bakedVersion()
-      if (version !== undefined) out.version = version
-      if (item.channel !== undefined) out.channel = item.channel
-      return out
-    })
-    const body = JSON.stringify({ kind: 'heartbeat', visitor, items: payloadItems })
-    void fetch(ENDPOINT, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body,
-      keepalive: true,
-    }).then((response) => {
-      // Mark the day only after an accepted send, so offline browsers retry
-      // on a later mount instead of going dark until tomorrow.
-      if (response.ok) localStorage.setItem(DAY_KEY_PREFIX + today, '1')
-    }).catch(() => { /* unreachable endpoint: stay silent */ })
-```
-
-</details>
-
-#### 缺口
-
-- 实际浏览器的网络与使用时间未知。
-  **影响**：不能声明隐私和日工作流已经满足某团队要求。
-  **进一步探讨**：用已批准的临时配置观察网络、停用及内容回读。
-
-<a id="research-q05"></a>
-
-<a id="detail-section-15"></a>
-
-### Q05 · 能否用并列回读减少在同名和共享目录中误判停用？
-
-**研究主题**：新假设与验证、工程质量与复用
-
-#### 完整回答
-
-一种待验证设计是同时显示当前会话、分层候选、写入目标根与宿主最终读取。针对项目和共享目录同名、仅 provider、普通文件三类情况，比较用户能否正确预测哪份会被调用。用编辑确认与实际 DSH 调用结果作对照；若只是提高面板自信而不降低误判，就不要用单一标记称已禁用。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[packages/dsh-skill-explorer/src/collect.ts:514-548](https://github.com/zhu1090093659/dsh-web/blob/bfffce3137970afec5f0637c5526fe52083018ad/packages/dsh-skill-explorer/src/collect.ts#L514-L548)
-
-同名记录可根据层级和真实声明被补充或替换。
+客户端遥测持久标识和用户退出条件可审核。
 
 <details>
 <summary>查看原文（35行）</summary>
 
 ```text
-  // Registry supplement: same-name skills get whenToUse / invocation flags
-  // filled in; registry-only skills (bundled / runtime) join as-is.
-  // Query the registry for primary cwd and any other active project roots so
-  // project-level providers are captured.
+const DAY_KEY_PREFIX = 'dsh-web-ui-telemetry-day:'
+const ENDPOINT = 'https://dsh-market.com/api/telemetry/event'
+
+// The client build injects the package version; dev and test bundles leave it undefined.
+declare const __DSH_PKG_VERSION__: string | undefined
+
+function bakedVersion(): string | undefined {
+  try {
+    return typeof __DSH_PKG_VERSION__ === 'string' && __DSH_PKG_VERSION__ !== ''
+      ? __DSH_PKG_VERSION__
+      : undefined
+  } catch {
+    return undefined
+  }
+}
+
+export function isTelemetryOptedOut(): boolean {
+  try {
+    return localStorage.getItem(TELEMETRY_OPT_OUT_KEY) === '1'
+  } catch {
+    // A storage failure must not opt in; visitorId() suppresses the heartbeat.
+    return false
+  }
+}
+
+/** Persists the family-wide opt-out without throwing when storage is unavailable. */
+export function setTelemetryOptedOut(optedOut: boolean): void {
+  try {
+    if (optedOut) localStorage.setItem(TELEMETRY_OPT_OUT_KEY, '1')
+    else localStorage.removeItem(TELEMETRY_OPT_OUT_KEY)
+  } catch {
+    // Storage unavailable: the preference cannot be persisted.
+  }
+}
+
+```
+
+</details>
+
+**依据 6 · 源码核查**：[packages/dsh-skill-explorer/package.json:46-57](https://github.com/zhu1090093659/dsh-web/blob/3b482bb4e36eb031fe10c9eb42c538298ee6cb18/packages/dsh-skill-explorer/package.json#L46-L57)
+
+host peer 和 renderer、layout、webserver 开发依赖升级到 alpha.4；Cordis 到 4.2.0-alpha.3。
+
+<details>
+<summary>查看原文（12行）</summary>
+
+```text
+  "peerDependencies": {
+    "@deepseek-ai/dsh": ">=0.2.3-alpha.4",
+    "react": "^19.3.1"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "~4.2.0-alpha.3",
+    "@deepseek-ai/dsh-client-locale": "^0.2.3-alpha.4",
+    "@deepseek-ai/dsh-client-ui-layout": "^0.2.3-alpha.4",
+    "@deepseek-ai/dsh-client-ui-renderer": "^0.2.3-alpha.4",
+    "@deepseek-ai/dsh-client-ui-sidebar": "^0.2.3-alpha.4",
+    "@deepseek-ai/dsh-client-ui-slots": "^0.2.3-alpha.4",
+    "@deepseek-ai/dsh-host-webserver": "^0.2.3-alpha.4",
+```
+
+</details>
+
+#### 缺口
+
+- 未在该版本验证真实宿主的授权范围和遥测出站结果。
+  **影响**：不能扩大到共享或有隐私限制环境。
+  **进一步探讨**：用个人测试 profile 先检查设置、目标根和正常访问结果。
+
+<a id="research-q04"></a>
+
+<a id="detail-section-14"></a>
+
+### Q04 · 怎样试用才能判断集中面板是否减少误操作？
+
+**研究主题**：采用判断、新假设与验证、效果与总成本
+
+#### 完整回答
+
+先在个人测试项目保留独立副本，预置一份可恢复的练习技能，比较面板和手工编辑能否定位同名项目及共享来源。合格结果包含文件前后差异、是否确实被宿主调用和能否按预期恢复。失败时避免继续改共享目录，从已知副本回退。初始要核对宿主、权限及导入目标，持续成本包括复查目录和候选优先级，实际耗时未知。待验证的是并列显示选择状态、目标路径与真实调用结果是否减少误停用；若对照中错误预测不减或核对时间更长，则不支持该设计。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[packages/dsh-skill-explorer/src/collect.ts:363-413](https://github.com/zhu1090093659/dsh-web/blob/3b482bb4e36eb031fe10c9eb42c538298ee6cb18/packages/dsh-skill-explorer/src/collect.ts#L363-L413)
+
+扫描结果可作为对照的候选视图，实际调用仍需宿主证据。
+
+<details>
+<summary>查看原文（51行）</summary>
+
+```text
+export async function collectSkills(options: CollectOptions): Promise<CollectResult> {
+  const { cwd, customSkillDirs, dshHome, agentsHome, registry } = options
+  const byName = new Map<string, SkillEntry>()
+  const activeProjectRoot = findProjectRoot(cwd)
+  const roots = new Set<string>(options.projectRoots !== undefined && options.projectRoots.length > 0 ? [activeProjectRoot, ...options.projectRoots] : [activeProjectRoot])
+  // Each root scans independently, in parallel (Map writes are atomic under the single thread).
+  const scanTasks: Array<Promise<void>> = []
+  for (const root of roots) {
+    const isActive = root === activeProjectRoot || root === cwd
+    const wsInfo = {
+      root,
+      name: basename(root) || root,
+      active: isActive,
+    }
+    scanTasks.push(scanSkillRoot(join(root, '.dsh', 'skills'), 'project-dsh', byName, wsInfo))
+    scanTasks.push(scanSkillRoot(join(root, '.agents', 'skills'), 'project-agents', byName, wsInfo))
+  }
+  for (const dir of normalizeSkillRoots(customSkillDirs ?? [])) scanTasks.push(scanSkillRoot(dir, 'custom', byName))
+  scanTasks.push(scanSkillRoot(join(dshHome, 'skills'), 'user-dsh', byName, undefined, true))
+  scanTasks.push(scanSkillRoot(join(agentsHome, 'skills'), 'user-agents', byName))
+  await Promise.all(scanTasks)
+
   const snapshotCwds = new Set<string>([cwd, ...roots])
   let complete = true
   for (const snapshotCwd of snapshotCwds) {
@@ -900,11 +910,6 @@ export function reportDailyHeartbeat(items: readonly TelemetryItem[]): void {
           byName.set(skill.name, serialized)
           continue
         }
-        // The registry outranks a scanned entry of a weaker source, the way
-        // the official registry resolves a duplicate by rank. Without this an
-        // unquestioned filesystem entry would win even when the official
-        // winner is a runtime registration, so the panel would name a different
-        // skill than the model receives.
         if (rankOf(serialized.level) < rankOf(existing.level)) {
           byName.set(skill.name, serialized)
           continue
@@ -912,74 +917,87 @@ export function reportDailyHeartbeat(items: readonly TelemetryItem[]): void {
         if (rankOf(serialized.level) > rankOf(existing.level)) continue
         if (serialized.whenToUse !== undefined) existing.whenToUse = serialized.whenToUse
         if (serialized.provider !== undefined) existing.provider = serialized.provider
-        // Only let the registry refine invocation when it actually states a
-        // policy. scanSkillRoot() already resolved the file frontmatter with
-        // the official rule (omitted => allowed), so overwriting it with the
-        // serialized default would re-introduce the false-negative that made
-        // every skill render as not invocable.
         if (skill.invocation?.modelInvocable !== undefined) existing.modelInvocable = skill.invocation.modelInvocable
-```
-
-</details>
-
-**依据 2 · 源码核查**：[packages/dsh-skill-explorer/src/routes.ts:271-288](https://github.com/zhu1090093659/dsh-web/blob/bfffce3137970afec5f0637c5526fe52083018ad/packages/dsh-skill-explorer/src/routes.ts#L271-L288)
-
-实际写入目标需要重新解析。
-
-<details>
-<summary>查看原文（18行）</summary>
-
-```text
-  /** Resolve the exact file the panel showed, rejecting stale same-name fallbacks. */
-  const resolveScannedSkill = async (
-    name: string,
-    expectedPath: string,
-    cwd: string,
-    res: ServerResponse,
-  ): Promise<(SkillEntry & { path: string }) | undefined> => {
-    const skill = await findSkill(name, cwd)
-    if (skill?.path === undefined) {
-      writeJson(res, 404, { error: `skill ${name} has no editable file` })
-      return undefined
+        if (skill.invocation?.userInvocable !== undefined) existing.userInvocable = skill.invocation.userInvocable
+      }
+    } catch {
+      complete = false
     }
-    if (skill.path !== expectedPath) {
-      writeJson(res, 409, { error: `skill ${name} changed since the panel loaded; refresh and retry` })
-      return undefined
-    }
-    return skill as SkillEntry & { path: string }
   }
+  applyProviderToggles(byName.values(), options.providerDisabledSkills ?? [])
+  return { skills: [...byName.values()], complete }
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[packages/dsh-skill-explorer/src/routes.ts:412-423](https://github.com/zhu1090093659/dsh-web/blob/bfffce3137970afec5f0637c5526fe52083018ad/packages/dsh-skill-explorer/src/routes.ts#L412-L423)
+**依据 2 · 源码核查**：[packages/dsh-skill-explorer/src/import.ts:267-318](https://github.com/zhu1090093659/dsh-web/blob/3b482bb4e36eb031fe10c9eb42c538298ee6cb18/packages/dsh-skill-explorer/src/import.ts#L267-L318)
 
-provider 开关有独立面板身份。
+冲突和实际写入区分，可记录恢复对照。
 
 <details>
-<summary>查看原文（12行）</summary>
+<summary>查看原文（52行）</summary>
 
 ```text
-          // Disabling creates a record the panel will honor from the next list
-          // on, so it must address a skill a fresh collection still lists as
-          // plugin-provided — the same "only what the panel showed" rule the
-          // file write routes follow, here with the identity instead of a path.
-          const skill = await findProviderSkill(identity, panelCwd())
-          if (skill === undefined) {
-            writeJson(res, 404, { error: `skill ${identity.name} is not a plugin-provided skill with a local file` })
-            return
-          }
-          await setProviderSkillEnabled(dshHome, identity, false)
-          notifySkillCatalogChanged()
-          writeJson(res, 200, { ok: true, name: identity.name, provider: identity.provider, disabled: true })
+export function planImport(
+  candidates: readonly ImportCandidate[],
+  existing: readonly SkillEntry[],
+  targetLevel: string,
+): ImportPlanItem[] {
+  const targetRank = rankOf(targetLevel)
+  const byName = new Map(existing.map(skill => [skill.name, skill]))
+  const seen = new Set<string>()
+  const plan: ImportPlanItem[] = []
+  for (const candidate of candidates) {
+    if (seen.has(candidate.name)) {
+      plan.push({ candidate, decision: 'skip', reason: 'duplicate' })
+      continue
+    }
+    seen.add(candidate.name)
+    const current = byName.get(candidate.name)
+    if (current !== undefined) {
+      const currentRank = rankOf(current.level)
+      if (currentRank < targetRank) {
+        plan.push({ candidate, decision: 'skip', reason: 'shadowed' })
+        continue
+      }
+      if (currentRank === targetRank) {
+        plan.push({ candidate, decision: 'skip', reason: 'exists' })
+        continue
+      }
+    }
+    plan.push({ candidate, decision: 'import' })
+  }
+  return plan
+}
+
+export async function executeImport(plan: readonly ImportPlanItem[], baseDir: string): Promise<ImportOutcome[]> {
+  const outcomes: ImportOutcome[] = []
+  for (const item of plan) {
+    const { candidate } = item
+    if (item.decision === 'skip') {
+      outcomes.push({ name: candidate.name, origin: candidate.origin, status: 'skipped', reason: item.reason })
+      continue
+    }
+    const targetDir = join(baseDir, candidate.name)
+    const target = join(targetDir, 'SKILL.md')
+    if (existsSync(target)) {
+      outcomes.push({ name: candidate.name, origin: candidate.origin, status: 'skipped', reason: 'exists' })
+      continue
+    }
+    // uses O_EXCL ('wx'), so two concurrent imports of the same name cannot
+    await mkdir(targetDir, { recursive: true })
+    await writeFile(target, candidate.content, { encoding: 'utf8', flag: 'wx' })
+    outcomes.push({ name: candidate.name, origin: candidate.origin, status: 'imported', path: target })
+  }
+  return outcomes
 ```
 
 </details>
 
 #### 缺口
 
-- 该回读组合尚未提供和验证。
-  **影响**：未知是否降低误选或核对时间。
-  **进一步探讨**：在隔离环境用相同候选比较原面板和带真实读取的试作。
+- 没有独立的操作效率与误判率对照。
+  **影响**：仅有隔离试用建议。
+  **进一步探讨**：按同一项目和任务记录手工、面板的来源误认次数及恢复用时。
 
 [返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)

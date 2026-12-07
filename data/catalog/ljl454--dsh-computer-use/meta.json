@@ -1,0 +1,54 @@
+{
+    "repository": "LJL454/dsh-computer-use",
+    "repository_id": 1424175035,
+    "captured_at": "2026-12-07T02:09:08.030Z",
+    "window_start": "2026-11-07T02:09:08.030Z",
+    "stars": 103,
+    "pushed_at": "2026-12-03T15:13:08Z",
+    "issues": {
+        "open": 3,
+        "closed": 0,
+        "created_30d": 3,
+        "closed_30d": null,
+        "updated_30d": null
+    },
+    "errors": [
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3ALJL454%2Fdsh-computer-use%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-07T02%3A09%3A08.030Z..2026-12-07T02%3A09%3A08.030Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 47E8:20BFB4:2EC6E0D:8381337:6B161803 and timestamp 2026-12-07 02:20:51 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3ALJL454%2Fdsh-computer-use%20is%3Aissue%20updated%3A2026-11-07T02%3A09%3A08.030Z..2026-12-07T02%3A09%3A08.030Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 48AA:2B7AE8:2FC539A:860418D:6B161805 and timestamp 2026-12-07 02:20:53 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-06T08:15:44.326Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "09eda7125f7b12f5c9d070ecce00c5060d2d9026",
+        "blob_sha": "db598ee326cb6d861291f4b77aa70bff261e4c8e",
+        "errors_blob_sha": "69390855a5a29782027f9ed37ecb3caa0bbbceda",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-computer-use-ljl454",
+        "captured_at": "2026-12-07T00:18:29.306Z",
+        "window_start": "2026-11-07",
+        "window_end": "2026-12-06",
+        "downloads_30d": 2306,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-07:2026-12-06/dsh-computer-use-ljl454",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-11-09T05:42:18.985Z",
+            "captured_at": "2026-12-07T00:18:29.306Z",
+            "source_url": "https://registry.npmjs.org/dsh-computer-use-ljl454",
+            "error": null,
+            "latest_version": "3.1.1",
+            "latest_published_at": "2026-11-29T05:55:35.862Z",
+            "latest_error": null
+        }
+    }
+}

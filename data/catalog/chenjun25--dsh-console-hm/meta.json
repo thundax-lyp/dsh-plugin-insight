@@ -1,0 +1,54 @@
+{
+    "repository": "ChenJun25/dsh-console-hm",
+    "repository_id": 1424284772,
+    "captured_at": "2026-12-07T02:09:08.030Z",
+    "window_start": "2026-11-07T02:09:08.030Z",
+    "stars": 30,
+    "pushed_at": "2026-12-06T19:38:05Z",
+    "issues": {
+        "open": 6,
+        "closed": null,
+        "created_30d": null,
+        "closed_30d": 4,
+        "updated_30d": 10
+    },
+    "errors": [
+        {
+            "target": "closed",
+            "message": "GitHub request failed for search/issues?q=repo%3AChenJun25%2Fdsh-console-hm%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 980A:C1FEE:2E38F2C:8224D6D:6B1618BC and timestamp 2026-12-07 02:23:57 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "created_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3AChenJun25%2Fdsh-console-hm%20is%3Aissue%20created%3A2026-11-07T02%3A09%3A08.030Z..2026-12-07T02%3A09%3A08.030Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 37D4:177342:139BDAC:371B1FF:6B1618BE and timestamp 2026-12-07 02:23:59 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-06T08:15:44.326Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "09eda7125f7b12f5c9d070ecce00c5060d2d9026",
+        "blob_sha": "db598ee326cb6d861291f4b77aa70bff261e4c8e",
+        "errors_blob_sha": "69390855a5a29782027f9ed37ecb3caa0bbbceda",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-console-hm",
+        "captured_at": "2026-12-07T00:18:29.306Z",
+        "window_start": "2026-11-07",
+        "window_end": "2026-12-06",
+        "downloads_30d": 17015,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-07:2026-12-06/dsh-console-hm",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-11-13T21:25:36.493Z",
+            "captured_at": "2026-12-07T00:18:29.306Z",
+            "source_url": "https://registry.npmjs.org/dsh-console-hm",
+            "error": null,
+            "latest_version": "0.8.2",
+            "latest_published_at": "2026-12-06T19:41:55.254Z",
+            "latest_error": null
+        }
+    }
+}
