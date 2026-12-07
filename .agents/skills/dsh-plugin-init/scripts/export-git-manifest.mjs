@@ -78,9 +78,19 @@ export function buildGitCandidates(work, snapshot) {
     }
     return [...rows.values()].sort((a, b) => a.repository_id - b.repository_id);
 }
-export async function mergeGitManifest(remote, candidates, resolveIdentity) {
+export async function mergeGitManifest(remote, candidates, resolveIdentity, resolveAlias) {
     validateGitManifest(remote);
     const rows = new Map(remote.map((row) => [row.repository_id, structuredClone(row)]));
+    const owners = new Map(remote.flatMap((row) => row.source_repositories.map((alias) => [alias, row.repository_id])));
+    const claims = new Map();
+    for (const candidate of candidates) {
+        for (const alias of candidate.source_repositories) {
+            const claimed = claims.get(alias);
+            if (claimed !== undefined && claimed !== candidate.repository_id)
+                throw Error(`multiple fixed Git identities claim ${alias}`);
+            claims.set(alias, candidate.repository_id);
+        }
+    }
     let added = 0;
     for (const candidate of candidates) {
         let row = rows.get(candidate.repository_id);
@@ -101,6 +111,19 @@ export async function mergeGitManifest(remote, candidates, resolveIdentity) {
                 source_repositories: []
             };
             added += 1;
+        }
+        for (const alias of candidate.source_repositories) {
+            const previousId = owners.get(alias);
+            if (previousId === undefined || previousId === candidate.repository_id) continue;
+            const current = await resolveAlias(alias);
+            if (
+                current.id !== candidate.repository_id ||
+                current.node_id !== row.node_id ||
+                current.full_name?.toLowerCase() !== alias
+            )
+                throw Error(`cannot verify Git alias ${alias}: ${previousId} -> ${candidate.repository_id}`);
+            const previous = rows.get(previousId);
+            previous.source_repositories = previous.source_repositories.filter((name) => name !== alias);
         }
         row.npm_packages = sorted([...row.npm_packages, ...candidate.npm_packages]);
         row.source_repositories = sorted([...row.source_repositories, ...candidate.source_repositories]);
