@@ -1,0 +1,428 @@
+{
+    "schema_version": 4,
+    "id": "968d783356d613603e591c450c1dde16",
+    "identity": "github:1419615061:thinking-guard",
+    "slug": "walksls--dsh-degeneration-kit--thinking-guard",
+    "data": {
+        "catalog.plugins": {
+            "id": "github:1419615061:thinking-guard",
+            "repository_id": 1419615061,
+            "component_id": "thinking-guard",
+            "repository": "walksls/dsh-degeneration-kit",
+            "path": "thinking-guard",
+            "aliases": [],
+            "name": "Thinking Guard",
+            "entry_type": "plugin",
+            "technical_category": "tools-integration",
+            "business_category": "software-delivery",
+            "tags": [],
+            "availability": "unknown",
+            "research_depth": "source",
+            "fingerprints": {
+                "directory": "9c2422568df77ae9584d6216037ae8c10d1feb792612f310d4620ba810f0e1ce",
+                "code": "c27d1254a81058bc2a70ed76bfc501f7bf50f0f4",
+                "maintenance": "4dda8a7da8ae057fc702c3edce2ee7ea4ba62c854a7277410d6cfbac685c2a3d"
+            },
+            "sources": [
+                {
+                    "id": "2026-12-07-01-github-1419615061-thinking-guard-directory-0",
+                    "url": "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin",
+                    "revision": "9dd2d8e54f1f69150042be8d15e1c8b95afabe1b",
+                    "retrieved_at": "2026-12-07T03:04:23.068Z",
+                    "membership": "present"
+                }
+            ],
+            "evidence": [
+                {
+                    "id": "2026-12-07-01-github-1419615061-thinking-guard-author",
+                    "kind": "author_claim",
+                    "url": "https://github.com/walksls/dsh-degeneration-kit/blob/c27d1254a81058bc2a70ed76bfc501f7bf50f0f4/thinking-guard/README.md",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/walksls/dsh-degeneration-kit",
+                            "commit": "c27d1254a81058bc2a70ed76bfc501f7bf50f0f4",
+                            "path": "thinking-guard/README.md",
+                            "content_sha256": "dda1ba0425a5adaa3da5104f48d1da1ec0cefe2c8ab81a08ff8bfb8f12dd6d4d"
+                        }
+                    ],
+                    "revision": "c27d1254a81058bc2a70ed76bfc501f7bf50f0f4",
+                    "captured_at": "2026-12-07T03:04:23.068Z",
+                    "summary": "DSH pre-step 钩子扫会话尾部，对重复片段启发式分级，支持诊断与有限的折叠动作。",
+                    "artifact": "data/runs/2026-12-07-01/walksls--dsh-degeneration-kit--thinking-guard/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "功能摘要根据作者固定版本材料归纳，不是逐字引文或独立效果验证。"
+                    ]
+                },
+                {
+                    "id": "2026-12-07-01-github-1419615061-thinking-guard-source",
+                    "kind": "source_inspection",
+                    "url": "https://github.com/walksls/dsh-degeneration-kit/blob/c27d1254a81058bc2a70ed76bfc501f7bf50f0f4/thinking-guard/cordis.patch.yml",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/walksls/dsh-degeneration-kit",
+                            "commit": "c27d1254a81058bc2a70ed76bfc501f7bf50f0f4",
+                            "path": "thinking-guard/cordis.patch.yml",
+                            "content_sha256": "b78fa7f48f65acced3081e0ecb77d23080eed98bb839adede79980f617d868d3"
+                        },
+                        {
+                            "repository_url": "https://github.com/walksls/dsh-degeneration-kit",
+                            "commit": "c27d1254a81058bc2a70ed76bfc501f7bf50f0f4",
+                            "path": "thinking-guard/lib/thinking-guard.mjs",
+                            "content_sha256": "423671750d5bca793b609b6714b26f4474d4b4ba5f58c0a855b69f0342bf7099"
+                        }
+                    ],
+                    "revision": "c27d1254a81058bc2a70ed76bfc501f7bf50f0f4",
+                    "captured_at": "2026-12-07T03:04:23.068Z",
+                    "summary": "核查 thinking-guard/cordis.patch.yml、thinking-guard/lib/thinking-guard.mjs；DSH pre-step 钩子扫会话尾部，对重复片段启发式分级，支持诊断与有限的折叠动作。",
+                    "artifact": "data/runs/2026-12-07-01/walksls--dsh-degeneration-kit--thinking-guard/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "固定 thinking-guard 子目录，未执行模型与会话，采用仅限干跑样本。",
+                        "只执行本工程的统计和结构验证；没有执行目标插件、测试、安装或真实宿主验收。",
+                        "GitHub/npm 活跃度只作采集背景，未核实独立用户采用或同条件收益对照。"
+                    ]
+                }
+            ],
+            "findings": [
+                {
+                    "id": "scenario",
+                    "topic": "positioning",
+                    "basis": "interpretation",
+                    "text": "重复看护长上下文任务的 DSH 使用者试图发现相似思考片段带来的额外时延。",
+                    "evidence_ids": [
+                        "2026-12-07-01-github-1419615061-thinking-guard-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1419615061:thinking-guard",
+                            "area": "code",
+                            "fingerprint": "c27d1254a81058bc2a70ed76bfc501f7bf50f0f4"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-07T03:04:23.068Z",
+                    "status": "current"
+                },
+                {
+                    "id": "mechanism",
+                    "topic": "mechanism",
+                    "basis": "supported",
+                    "text": "DSH pre-step 钩子扫会话尾部，对重复片段启发式分级，支持诊断与有限的折叠动作。",
+                    "evidence_ids": [
+                        "2026-12-07-01-github-1419615061-thinking-guard-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1419615061:thinking-guard",
+                            "area": "code",
+                            "fingerprint": "c27d1254a81058bc2a70ed76bfc501f7bf50f0f4"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-07T03:04:23.068Z",
+                    "status": "current"
+                },
+                {
+                    "id": "scope",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "固定 thinking-guard 子目录，未执行模型与会话，采用仅限干跑样本。",
+                    "evidence_ids": [
+                        "2026-12-07-01-github-1419615061-thinking-guard-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1419615061:thinking-guard",
+                            "area": "code",
+                            "fingerprint": "c27d1254a81058bc2a70ed76bfc501f7bf50f0f4"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-07T03:04:23.068Z",
+                    "status": "current"
+                },
+                {
+                    "id": "distribution",
+                    "topic": "engineering",
+                    "basis": "supported",
+                    "text": "固定包的发布入口及依赖见下方宿主证据。",
+                    "evidence_ids": [
+                        "2026-12-07-01-github-1419615061-thinking-guard-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1419615061:thinking-guard",
+                            "area": "code",
+                            "fingerprint": "c27d1254a81058bc2a70ed76bfc501f7bf50f0f4"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-07T03:04:23.068Z",
+                    "status": "current"
+                },
+                {
+                    "id": "dependencies",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "#### 启动与依赖\n\n| 依赖或条件 | 是否必需 | 用途 | 缺失时 |\n| --- | --- | --- | --- |\n| 目标版本 DSH 与插件入口 | 是 | DSH pre-step 钩子扫会话尾部，对重复片段启发式分级，支持诊断与有限的折叠动作。 | 用原路径 |\n| 隔离测试资料 | 验证需要 | 约束观察与变更范围 | 保持观察结论为待证 |",
+                    "evidence_ids": [
+                        "2026-12-07-01-github-1419615061-thinking-guard-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1419615061:thinking-guard",
+                            "area": "code",
+                            "fingerprint": "c27d1254a81058bc2a70ed76bfc501f7bf50f0f4"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-07T03:04:23.068Z",
+                    "status": "current"
+                },
+                {
+                    "id": "cost",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "#### 成本\n\n| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |\n| --- | --- | --- | --- |\n| 首次 | 隔离 Host 和三类样本 | 确认诊断日志设置 | 无计时 |\n| 持续 | 日志容量与每步扫描 | 定期核误报 | 成本未测 |\n| 恢复 | 禁用诊断及人工复核 | 处理已有会话 | 耗时未知 |",
+                    "evidence_ids": [
+                        "2026-12-07-01-github-1419615061-thinking-guard-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1419615061:thinking-guard",
+                            "area": "code",
+                            "fingerprint": "c27d1254a81058bc2a70ed76bfc501f7bf50f0f4"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-07T03:04:23.068Z",
+                    "status": "current"
+                },
+                {
+                    "id": "adoption",
+                    "topic": "adoption",
+                    "basis": "interpretation",
+                    "text": "长任务维护者可先用合成样本做干跑。相比人工看重复，它能给出按步诊断。出现误判或无日志时关闭插件并用原界面复核。[Q03](#research-q03)",
+                    "evidence_ids": [
+                        "2026-12-07-01-github-1419615061-thinking-guard-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1419615061:thinking-guard",
+                            "area": "code",
+                            "fingerprint": "c27d1254a81058bc2a70ed76bfc501f7bf50f0f4"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-07T03:04:23.068Z",
+                    "status": "current"
+                },
+                {
+                    "id": "value",
+                    "topic": "business_value",
+                    "basis": "interpretation",
+                    "text": "#### 效果\n\n| 效果项 | 当前证据支持 | 尚不能确定 |\n| --- | --- | --- |\n| 现有能力 | 使用者从人工盯长任务，改为在合成会话用 dryRun 查看明确重复片段和正常列表的差异。 | 无法证明诊断可降低费用，生产写入需要更多依据。 |\n| 假设目标 | 未验证假设：能用少量诊断日志更快发现重复空转。 | 缺误判数、日志增长和每步耗时测量。 |",
+                    "evidence_ids": [
+                        "2026-12-07-01-github-1419615061-thinking-guard-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1419615061:thinking-guard",
+                            "area": "code",
+                            "fingerprint": "c27d1254a81058bc2a70ed76bfc501f7bf50f0f4"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-07T03:04:23.068Z",
+                    "status": "current"
+                },
+                {
+                    "id": "engineering",
+                    "topic": "engineering",
+                    "basis": "interpretation",
+                    "text": "工具调用相关的可选跳过机制。 它有 dryRun、含工具步骤策略、每轮折叠上限和允许继续执行的异常回退。",
+                    "evidence_ids": [
+                        "2026-12-07-01-github-1419615061-thinking-guard-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1419615061:thinking-guard",
+                            "area": "code",
+                            "fingerprint": "c27d1254a81058bc2a70ed76bfc501f7bf50f0f4"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-07T03:04:23.068Z",
+                    "status": "current"
+                },
+                {
+                    "id": "contribution",
+                    "topic": "mechanism",
+                    "basis": "interpretation",
+                    "text": "使用者从人工盯长任务，改为在合成会话用 dryRun 查看明确重复片段和正常列表的差异。[Q01](#research-q01)",
+                    "evidence_ids": [
+                        "2026-12-07-01-github-1419615061-thinking-guard-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1419615061:thinking-guard",
+                            "area": "code",
+                            "fingerprint": "c27d1254a81058bc2a70ed76bfc501f7bf50f0f4"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-07T03:04:23.068Z",
+                    "status": "current"
+                },
+                {
+                    "id": "critical_question",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "它有 dryRun、含工具步骤策略、每轮折叠上限和允许继续执行的异常回退。[Q02](#research-q02)",
+                    "evidence_ids": [
+                        "2026-12-07-01-github-1419615061-thinking-guard-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1419615061:thinking-guard",
+                            "area": "code",
+                            "fingerprint": "c27d1254a81058bc2a70ed76bfc501f7bf50f0f4"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-07T03:04:23.068Z",
+                    "status": "current"
+                },
+                {
+                    "id": "innovation_hypothesis",
+                    "topic": "technical_innovation",
+                    "basis": "unverified",
+                    "text": "未验证假设：能用少量诊断日志更快发现重复空转。[Q03](#research-q03)",
+                    "evidence_ids": [
+                        "2026-12-07-01-github-1419615061-thinking-guard-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1419615061:thinking-guard",
+                            "area": "code",
+                            "fingerprint": "c27d1254a81058bc2a70ed76bfc501f7bf50f0f4"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-07T03:04:23.068Z",
+                    "status": "current"
+                }
+            ],
+            "last_checked_at": "2026-12-07T03:04:23.068Z",
+            "innovation_scores": {
+                "rubric": "innovation-v1",
+                "revision": "c27d1254a81058bc2a70ed76bfc501f7bf50f0f4",
+                "reviewed_at": "2026-12-07T03:04:23.068Z",
+                "status": "current",
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1419615061:thinking-guard",
+                        "area": "code",
+                        "fingerprint": "c27d1254a81058bc2a70ed76bfc501f7bf50f0f4"
+                    }
+                ],
+                "technical": {
+                    "criteria": {
+                        "novelty": 9,
+                        "mechanism": 15,
+                        "transferability": 10,
+                        "simplification": 8
+                    },
+                    "rationale": "新颖性 9：重复启发式已有先例；机制 15：折叠限流、干跑和错误回退；迁移 10：判断可移植，事件接线绑定 DSH；简化 8：减少部分人工巡视，需审查日志和误判。[Q01](#research-q01) [Q02](#research-q02)",
+                    "basis": "interpretation",
+                    "score": 42,
+                    "evidence_ids": [
+                        "2026-12-07-01-github-1419615061-thinking-guard-source"
+                    ]
+                },
+                "business": {
+                    "criteria": {
+                        "workflow": 18,
+                        "delivery": 8,
+                        "reach": 5,
+                        "economics": 4
+                    },
+                    "rationale": "工作流 18：重复诊断和手动回退；交付 8：没有真实宿主任务；触达 5：限兼容 agents；经济 4：误判和模型费用未测。[Q01](#research-q01) [Q03](#research-q03)",
+                    "basis": "interpretation",
+                    "score": 35,
+                    "evidence_ids": [
+                        "2026-12-07-01-github-1419615061-thinking-guard-source"
+                    ]
+                }
+            },
+            "recommendation": {
+                "rubric": "adoption-v1",
+                "decision": "trial",
+                "reason": "长任务维护者可先用合成样本做干跑。相比人工看重复，它能给出按步诊断。出现误判或无日志时关闭插件并用原界面复核。",
+                "criteria": {
+                    "scenario": {
+                        "score": 23,
+                        "rationale": "[Q01](#research-q01) 的 pre-step 569–582 对准重复长任务，较 15 有可验分辨；缺实际频率，不到 30。"
+                    },
+                    "advantage": {
+                        "score": 13,
+                        "rationale": "[Q02](#research-q02) 有干跑、工具步骤条件和折叠上限，优于文本搜索的 6；质量无样本，不达 19。"
+                    },
+                    "evidence": {
+                        "score": 13,
+                        "rationale": "[Q02](#research-q02) 固定实现覆盖诊断失败与限流，强于文档 6；无真实任务，限 13。"
+                    },
+                    "cost": {
+                        "score": 10,
+                        "rationale": "[Q03](#research-q03) 可禁用回人工，强于 5；日志和维护开销未知，未达 15。"
+                    }
+                },
+                "score": 59,
+                "revision": "c27d1254a81058bc2a70ed76bfc501f7bf50f0f4",
+                "reviewed_at": "2026-12-07T03:04:23.068Z",
+                "status": "current",
+                "evaluator": "ai",
+                "evidence_ids": [
+                    "2026-12-07-01-github-1419615061-thinking-guard-source"
+                ],
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1419615061:thinking-guard",
+                        "area": "code",
+                        "fingerprint": "c27d1254a81058bc2a70ed76bfc501f7bf50f0f4"
+                    }
+                ]
+            }
+        },
+        "publication.records": {
+            "id": "github:1419615061:thinking-guard",
+            "repository": "walksls/dsh-degeneration-kit",
+            "path": "thinking-guard",
+            "revision": "c27d1254a81058bc2a70ed76bfc501f7bf50f0f4",
+            "fingerprints": {
+                "directory": "9c2422568df77ae9584d6216037ae8c10d1feb792612f310d4620ba810f0e1ce",
+                "code": "c27d1254a81058bc2a70ed76bfc501f7bf50f0f4",
+                "maintenance": "4dda8a7da8ae057fc702c3edce2ee7ea4ba62c854a7277410d6cfbac685c2a3d"
+            },
+            "source_urls": [
+                "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin"
+            ],
+            "status": "complete",
+            "checked_at": "2026-12-07T01:58:13Z",
+            "analysis_sha256": "57cd866eecd47460bd8233e2807b1ad9c8361222e7f8be570b5d5e6d6319620b"
+        },
+        "publication.metadata": "data/catalog/walksls--dsh-degeneration-kit--thinking-guard/meta.json",
+        "publication.summaries": {
+            "text": "DSH pre-step 钩子扫会话尾部，对重复片段启发式分级，支持诊断与有限的折叠动作。",
+            "revision": "c27d1254a81058bc2a70ed76bfc501f7bf50f0f4",
+            "source_url": "https://github.com/walksls/dsh-degeneration-kit/blob/c27d1254a81058bc2a70ed76bfc501f7bf50f0f4/thinking-guard/README.md"
+        },
+        "publication.capabilities": {
+            "revision": "c27d1254a81058bc2a70ed76bfc501f7bf50f0f4",
+            "items": {
+                "事件监听": "pre-step 检查及诊断"
+            },
+            "table": "| 能力 | 主要用途 | 使用条件与边界 |\n| --- | --- | --- |\n| 事件监听 | 识别可疑重复与干跑 | 依赖 agents、可用会话及受控日志 |"
+        },
+        "publication.advice": {
+            "revision": "c27d1254a81058bc2a70ed76bfc501f7bf50f0f4",
+            "text": "长任务维护者可先用合成样本做干跑。相比人工看重复，它能给出按步诊断。出现误判或无日志时关闭插件并用原界面复核。[Q03](#research-q03)"
+        },
+        "registry": "data/plugins/walksls--dsh-degeneration-kit--thinking-guard",
+        "reports": "# Thinking Guard\n\n> DSH pre-step 钩子扫会话尾部，对重复片段启发式分级，支持诊断与有限的折叠动作。\n\n## 研究范围\n\n- **仓库**：[walksls/dsh-degeneration-kit](https://github.com/walksls/dsh-degeneration-kit)\n- **版本号**：0.1.0（[固定提交 c27d1254a81058bc2a70ed76bfc501f7bf50f0f4](https://github.com/walksls/dsh-degeneration-kit/tree/c27d1254a81058bc2a70ed76bfc501f7bf50f0f4)）\n- **版本日期**：2026-12-01（固定提交日期，北京时间；不是包发布日期）\n\n## 结论状态\n\n已确认固定源码中的接线、处理条件和范围，实际运行及采用效果未验证。\n\n## 洞察短评\n\n- **用途**：重复看护长上下文任务的 DSH 使用者试图发现相似思考片段带来的额外时延。\n- **亮点**：使用者从人工盯长任务，改为在合成会话用 dryRun 查看明确重复片段和正常列表的差异。[Q01](#research-q01)\n- **思考**：它有 dryRun、含工具步骤策略、每轮折叠上限和允许继续执行的异常回退。[Q02](#research-q02)\n- **建议**：未验证假设：能用少量诊断日志更快发现重复空转。[Q03](#research-q03)\n\n采用建议：长任务维护者可先用合成样本做干跑。相比人工看重复，它能给出按步诊断。出现误判或无日志时关闭插件并用原界面复核。[Q03](#research-q03)\n\n## 核心贡献\n\n使用者从人工盯长任务，改为在合成会话用 dryRun 查看明确重复片段和正常列表的差异。[Q01](#research-q01)\n\n## 关键质疑\n\n它有 dryRun、含工具步骤策略、每轮折叠上限和允许继续执行的异常回退。[Q02](#research-q02)\n\n<a id=\"innovation\"></a>\n\n## 重点创新推演与最小验证\n\n未验证假设：能用少量诊断日志更快发现重复空转。[Q03](#research-q03)\n\n用中性样本对照诊断和普通 Host 事件，量化时间与误报。\n\n## 场景与替代办法\n\n重复看护长上下文任务的 DSH 使用者试图发现相似思考片段带来的额外时延。\n\n原先人工暂停并核对公开输出和任务进度，必要时退出并开启新会话。\n\n## 依赖与流程\n\n#### 启动与依赖\n\n| 依赖或条件 | 是否必需 | 用途 | 缺失时 |\n| --- | --- | --- | --- |\n| 目标版本 DSH 与插件入口 | 是 | DSH pre-step 钩子扫会话尾部，对重复片段启发式分级，支持诊断与有限的折叠动作。 | 用原路径 |\n| 隔离测试资料 | 验证需要 | 约束观察与变更范围 | 保持观察结论为待证 |\n\n#### 启动步骤\n\n| 步骤 | 执行者与动作 | 成功判据或失败处理 |\n| --- | --- | --- |\n| 确定基准 | 原先人工暂停并核对公开输出和任务进度，必要时退出并开启新会话。 | 确认原状态 |\n| 检查代表路径 | 长任务维护者可先用合成样本做干跑。 | 干跑分支只诊断并继续扫描。 |\n| 对照和恢复 | 用中性样本对照诊断和普通 Host 事件，量化时间与误报。 | 无法证明诊断可降低费用，生产写入需要更多依据。 |\n\n## 成本与效果\n\n#### 成本\n\n| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |\n| --- | --- | --- | --- |\n| 首次 | 隔离 Host 和三类样本 | 确认诊断日志设置 | 无计时 |\n| 持续 | 日志容量与每步扫描 | 定期核误报 | 成本未测 |\n| 恢复 | 禁用诊断及人工复核 | 处理已有会话 | 耗时未知 |\n\n#### 效果\n\n| 效果项 | 当前证据支持 | 尚不能确定 |\n| --- | --- | --- |\n| 现有能力 | 使用者从人工盯长任务，改为在合成会话用 dryRun 查看明确重复片段和正常列表的差异。 | 无法证明诊断可降低费用，生产写入需要更多依据。 |\n| 假设目标 | 未验证假设：能用少量诊断日志更快发现重复空转。 | 缺误判数、日志增长和每步耗时测量。 |\n\n## 研究问题与完整回答\n\n**插件研究总目标**：长任务出现重复推理时，能否用可控诊断分辨退化和正常文本片段？\n\n<a id=\"research-q01\"></a>\n\n### Q01 · 能否在正常任务之外复核对重复片段的判定？\n\n**研究主题**：场景与需求、贡献与相对优势、功能与机制\n\n#### 完整回答\n\n使用者从人工盯长任务，改为在合成会话用 dryRun 查看明确重复片段和正常列表的差异。钩子在宿主 pre-step 扫尾部，再进入原 handler 链。合格结果是重复样本诊断命中、正常样本无折叠、任务内容保持不变；这组结论尚未实跑。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[thinking-guard/cordis.patch.yml:1-7](https://github.com/walksls/dsh-degeneration-kit/blob/c27d1254a81058bc2a70ed76bfc501f7bf50f0f4/thinking-guard/cordis.patch.yml#L1-L7)\n\n组件插入 DSH 并声明 agents。\n\n```text\n- insert:\n    - id: thinking-guard\n      name: dsh-thinking-guard\n      # 需要 agents 服务就绪（钩子里要读 agent.session）\n      inject: [ agents ]\n      config:\n        enabled: true\n```\n\n**依据 2 · 源码核查**：[thinking-guard/lib/thinking-guard.mjs:560-582](https://github.com/walksls/dsh-degeneration-kit/blob/c27d1254a81058bc2a70ed76bfc501f7bf50f0f4/thinking-guard/lib/thinking-guard.mjs#L560-L582)\n\npre-step 中介捕捉失败并继续 Host 链。\n\n<details>\n<summary>查看原文（23行）</summary>\n\n```text\n  /** session -> { seen:Set<seq>, folds:number, chars:number } */\n  const state = new WeakMap()\n  /** session -> 本\"轮\"已折次数（issue #2(d) 的限流计数） */\n  const turnFoldCount = new WeakMap()\n  /** 本轮已跳过/被限流的统计，供一条汇总 warn 用 */\n  const skipTally = { skipped: 0, throttled: 0, lastDetail: '' }\n\n  // ⚠️ 必须走中间件形状：每条 return 路径都要 next()（漏调会让全机会话哑火）。\n  // ⚠️ 不能挂 `session/event`：Session.append 拒绝在别的 append 正在发布时重入。\n  ctx.on('agent/pre-step', async ({ agent, turn, step, signal }, next) => {\n    try {\n      const session = agent?.session\n      if (session !== undefined && !signal?.aborted && (cfg.includeSubagents || !isSubagent(agent))) {\n        // 热覆盖层每个 pre-step 看一眼 mtime（issue #2(b)：改了配置不用重启）。\n        applyOverride()\n        sweep(ctx, session, cfg, state, skipTally, turnFoldCount)\n      }\n    } catch (error) {\n      dbg(`sweep 失败：${String(error)}`)\n      ctx.logger?.warn?.(`[${name}] 扫描失败（已忽略，不影响本步）：${String(error)}`)\n    }\n    return next()\n  })\n```\n\n</details>\n\n**依据 3 · 源码核查**：[thinking-guard/lib/thinking-guard.mjs:366-379](https://github.com/walksls/dsh-degeneration-kit/blob/c27d1254a81058bc2a70ed76bfc501f7bf50f0f4/thinking-guard/lib/thinking-guard.mjs#L366-L379)\n\n干跑分支只诊断并继续扫描。\n\n<details>\n<summary>查看原文（14行）</summary>\n\n```text\n    if (cfg.dryRun) {\n      s.seen.add(seq)\n      dbg(`DRY-RUN 命中 seq ${seq}：${chars} 字符 span=${plan.span.length} 节点 ${detail}`)\n      continue\n    }\n    // 🆕 issue #2(d)：**折叠通知限流**。\n    //\n    // 用户实测：一秒内注入 53 条，全是 `role: \"user\"` + 同构文本。\n    // 这不是\"多了几条提示\"，而是**往上下文里灌了 53 个复读样本** —— 插件本来是治复读的，\n    // 结果自己造了一座复读训练场（用户质疑的闭环很可能就有这一环）。\n    //\n    // 为什么是\"限流\"而不是\"合并成一条\"：\n    //   合并需要一次 `replace` 覆盖\"上一条说明 + 本条 span\"，而两者之间**夹着正常消息**，\n    //   区间替换会把正常内容一起折掉；拆成两次替换则每条仍各留一条说明，等于没合并。\n```\n\n</details>\n\n<a id=\"research-q02\"></a>\n\n### Q02 · 哪些情况下 guard 不应写入下一步上下文？\n\n**研究主题**：依赖、兼容与流程、缺陷与关键质疑、工程质量与复用\n\n#### 完整回答\n\n它有 dryRun、含工具步骤策略、每轮折叠上限和允许继续执行的异常回退。启发式存在把正常列举误当重复的可能；实际折叠进入会话前后必须驻留在隔离样本，并确保诊断日志只含可保留数据。默认 dryRun 未指定路径会选默认日志。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[thinking-guard/lib/thinking-guard.mjs:343-353](https://github.com/walksls/dsh-degeneration-kit/blob/c27d1254a81058bc2a70ed76bfc501f7bf50f0f4/thinking-guard/lib/thinking-guard.mjs#L343-L353)\n\n工具调用相关的可选跳过机制。\n\n<details>\n<summary>查看原文（11行）</summary>\n\n```text\n    const chars = folding.reduce((sum, hit) => sum + hit.chars, 0)\n    const detail = folding.map((hit) => `#${hit.index}${hit.via === 'rotation' ? '[轮换]' : hit.via === 'run' ? '[连续]' : ''}「${hit.unit.slice(0, 12)}」×${hit.count}/${Math.round(hit.share * 100)}%`).join(' ')\n\n    const step = describeStep(session, message)\n    if (step.calls.length > 0 && !cfg.foldToolSteps) {\n      s.seen.add(seq)\n      const why = `命中但跳过 seq ${seq}（含工具调用，foldToolSteps=false）：${detail}`\n      dbg(why)\n      // 🆕 issue #2(b)：**必须让用户看见**。原来这条只走 dbg()，而 dbg 没配 debugFile 就\n      //    一个字都不写 —— 用户改了配置后既没生效、日志里又毫无痕迹，只能猜。\n      skipTally.skipped += 1\n```\n\n</details>\n\n**依据 2 · 源码核查**：[thinking-guard/lib/thinking-guard.mjs:366-390](https://github.com/walksls/dsh-degeneration-kit/blob/c27d1254a81058bc2a70ed76bfc501f7bf50f0f4/thinking-guard/lib/thinking-guard.mjs#L366-L390)\n\n干跑和本轮折叠限制。\n\n<details>\n<summary>查看原文（25行）</summary>\n\n```text\n    if (cfg.dryRun) {\n      s.seen.add(seq)\n      dbg(`DRY-RUN 命中 seq ${seq}：${chars} 字符 span=${plan.span.length} 节点 ${detail}`)\n      continue\n    }\n    // 🆕 issue #2(d)：**折叠通知限流**。\n    //\n    // 用户实测：一秒内注入 53 条，全是 `role: \"user\"` + 同构文本。\n    // 这不是\"多了几条提示\"，而是**往上下文里灌了 53 个复读样本** —— 插件本来是治复读的，\n    // 结果自己造了一座复读训练场（用户质疑的闭环很可能就有这一环）。\n    //\n    // 为什么是\"限流\"而不是\"合并成一条\"：\n    //   合并需要一次 `replace` 覆盖\"上一条说明 + 本条 span\"，而两者之间**夹着正常消息**，\n    //   区间替换会把正常内容一起折掉；拆成两次替换则每条仍各留一条说明，等于没合并。\n    //   测试过 `sourceEventSeqs` 跨节点组合也不被 `assertSourceEventReferences` 接受。\n    //   ⇒ 采任务单给的另一个选项：**每轮最多折 N 次**（`maxFoldsPerTurn`，默认 3）。\n    //   超出后**保留原文不折**（不是偷偷丢掉）—— 宁可在这一轮里留着，也不灌 50 条同构提示。\n    const folded = turnFoldCount.get(session) ?? 0\n    if (cfg.maxFoldsPerTurn > 0 && folded >= cfg.maxFoldsPerTurn) {\n      s.seen.add(seq)\n      skipTally.throttled = (skipTally.throttled ?? 0) + 1\n      dbg(`命中但本轮已达折叠上限 seq ${seq}（${folded}/${cfg.maxFoldsPerTurn}）：${detail}`)\n      continue\n    }\n    const note = step.calls.length === 0\n```\n\n</details>\n\n**依据 3 · 源码核查**：[thinking-guard/lib/thinking-guard.mjs:462-476](https://github.com/walksls/dsh-degeneration-kit/blob/c27d1254a81058bc2a70ed76bfc501f7bf50f0f4/thinking-guard/lib/thinking-guard.mjs#L462-L476)\n\n未指定 dryRun 日志的路径回退。\n\n<details>\n<summary>查看原文（15行）</summary>\n\n```text\nexport function apply(ctx, config = {}) {\n  // 🆕 issue #1：`dryRun` 与 `debugFile` 解耦。\n  //\n  // 老坑（任务单原话）：`if (DEBUG_FILE === undefined) return` ⇒ 只开 `dryRun` 不配\n  // `debugFile`，诊断**一个字都不写**，用户看到的就是\"开了 dryRun 什么反应都没有\"。\n  // 处置：dryRun 打开而没指定 debugFile 时，**自动落到默认位置**并明说在哪。\n  const DEFAULT_DEBUG_FILE = join(homedir(), '.dsh', 'thinking-guard.log')\n  if (typeof config.debugFile === 'string' && config.debugFile.length > 0) {\n    DEBUG_FILE = config.debugFile\n  } else if (config.dryRun === true) {\n    DEBUG_FILE = DEFAULT_DEBUG_FILE\n    // 用 warn 而不是 info：这是\"你要找的东西在哪\"的信息，不该被日志级别吞掉。\n    ctx.logger?.warn?.(`[thinking-guard] dryRun 已开但没配 debugFile，诊断自动写到 ${DEFAULT_DEBUG_FILE}`)\n  }\n  if (DEBUG_FILE !== undefined) setDebugFile(DEBUG_FILE)\n```\n\n</details>\n\n**依据 4 · 源码核查**：[thinking-guard/lib/thinking-guard.mjs:569-582](https://github.com/walksls/dsh-degeneration-kit/blob/c27d1254a81058bc2a70ed76bfc501f7bf50f0f4/thinking-guard/lib/thinking-guard.mjs#L569-L582)\n\n异常捕获仍交给原流程。\n\n<details>\n<summary>查看原文（14行）</summary>\n\n```text\n  ctx.on('agent/pre-step', async ({ agent, turn, step, signal }, next) => {\n    try {\n      const session = agent?.session\n      if (session !== undefined && !signal?.aborted && (cfg.includeSubagents || !isSubagent(agent))) {\n        // 热覆盖层每个 pre-step 看一眼 mtime（issue #2(b)：改了配置不用重启）。\n        applyOverride()\n        sweep(ctx, session, cfg, state, skipTally, turnFoldCount)\n      }\n    } catch (error) {\n      dbg(`sweep 失败：${String(error)}`)\n      ctx.logger?.warn?.(`[${name}] 扫描失败（已忽略，不影响本步）：${String(error)}`)\n    }\n    return next()\n  })\n```\n\n</details>\n\n#### 缺口\n\n- 正常任务被误判的比例和文本写入影响未实测。\n  **影响**：正式任务可能因错误折叠损失相关推理上下文，诊断也会增本地日志。\n  **进一步探讨**：在隔离 profile 用短重复、正常列表与含工具步骤三组对照。\n\n<a id=\"research-q03\"></a>\n\n### Q03 · 如何判断诊断值得长期启用？\n\n**研究主题**：效果与总成本、采用判断、新假设与验证\n\n#### 完整回答\n\n未验证假设：能用少量诊断日志更快发现重复空转。首次隔离宿主并准备合成样本；持续维护阈值和日志，设备与会话规模增加后单步开销待测；失败先关闭诊断、回人工停看，再考虑启用写入前恢复策略。记录误报、漏报、单步时延，均未执行。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[thinking-guard/lib/thinking-guard.mjs:560-582](https://github.com/walksls/dsh-degeneration-kit/blob/c27d1254a81058bc2a70ed76bfc501f7bf50f0f4/thinking-guard/lib/thinking-guard.mjs#L560-L582)\n\npre-step 中介捕捉失败并继续 Host 链。\n\n<details>\n<summary>查看原文（23行）</summary>\n\n```text\n  /** session -> { seen:Set<seq>, folds:number, chars:number } */\n  const state = new WeakMap()\n  /** session -> 本\"轮\"已折次数（issue #2(d) 的限流计数） */\n  const turnFoldCount = new WeakMap()\n  /** 本轮已跳过/被限流的统计，供一条汇总 warn 用 */\n  const skipTally = { skipped: 0, throttled: 0, lastDetail: '' }\n\n  // ⚠️ 必须走中间件形状：每条 return 路径都要 next()（漏调会让全机会话哑火）。\n  // ⚠️ 不能挂 `session/event`：Session.append 拒绝在别的 append 正在发布时重入。\n  ctx.on('agent/pre-step', async ({ agent, turn, step, signal }, next) => {\n    try {\n      const session = agent?.session\n      if (session !== undefined && !signal?.aborted && (cfg.includeSubagents || !isSubagent(agent))) {\n        // 热覆盖层每个 pre-step 看一眼 mtime（issue #2(b)：改了配置不用重启）。\n        applyOverride()\n        sweep(ctx, session, cfg, state, skipTally, turnFoldCount)\n      }\n    } catch (error) {\n      dbg(`sweep 失败：${String(error)}`)\n      ctx.logger?.warn?.(`[${name}] 扫描失败（已忽略，不影响本步）：${String(error)}`)\n    }\n    return next()\n  })\n```\n\n</details>\n\n**依据 2 · 源码核查**：[thinking-guard/lib/thinking-guard.mjs:366-379](https://github.com/walksls/dsh-degeneration-kit/blob/c27d1254a81058bc2a70ed76bfc501f7bf50f0f4/thinking-guard/lib/thinking-guard.mjs#L366-L379)\n\n干跑分支只诊断并继续扫描。\n\n<details>\n<summary>查看原文（14行）</summary>\n\n```text\n    if (cfg.dryRun) {\n      s.seen.add(seq)\n      dbg(`DRY-RUN 命中 seq ${seq}：${chars} 字符 span=${plan.span.length} 节点 ${detail}`)\n      continue\n    }\n    // 🆕 issue #2(d)：**折叠通知限流**。\n    //\n    // 用户实测：一秒内注入 53 条，全是 `role: \"user\"` + 同构文本。\n    // 这不是\"多了几条提示\"，而是**往上下文里灌了 53 个复读样本** —— 插件本来是治复读的，\n    // 结果自己造了一座复读训练场（用户质疑的闭环很可能就有这一环）。\n    //\n    // 为什么是\"限流\"而不是\"合并成一条\"：\n    //   合并需要一次 `replace` 覆盖\"上一条说明 + 本条 span\"，而两者之间**夹着正常消息**，\n    //   区间替换会把正常内容一起折掉；拆成两次替换则每条仍各留一条说明，等于没合并。\n```\n\n</details>\n\n#### 缺口\n\n- 缺误判数、日志增长和每步耗时测量。\n  **影响**：无法证明诊断可降低费用，生产写入需要更多依据。\n  **进一步探讨**：用中性样本对照诊断和普通 Host 事件，量化时间与误报。\n\n## 工程统计\n\n统计范围：git tracked files at exact commit; component scope only；组件：thinking-guard；内容摘要：651f7efd246ffd7cf6704eca97c883dfdc7d2d3e782f39af5ee97d3b00dcb329。sloc 0.3.2，TypeScript 5.9.3。\n\n仅统计 Markdown 和指定的 JavaScript／TypeScript 扩展名；Python 等其他语言不纳入，表格不代表全语言代码规模。\n\n| 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |\n|---|---|---:|---:|---:|---:|---:|\n| .mjs | source | 3 | 1079 | 578 | 459 | — |\n| .md | source | 2 | 263 | — | — | 3842 |\n\n排除 0 项，解析错误 0 项；默认排除规则是启发式，源文件与打包产物可能重复，不能从行数推算原创量或工时。Markdown 字数与代码行分别计量，未知不填0。\n\n## 能力清单\n\n| 能力 | 主要用途 | 使用条件与边界 |\n| --- | --- | --- |\n| 事件监听 | 识别可疑重复与干跑 | 依赖 agents、可用会话及受控日志 |\n\n## 工程亮点\n\n工具调用相关的可选跳过机制。 它有 dryRun、含工具步骤策略、每轮折叠上限和允许继续执行的异常回退。\n\n## 验证与边界\n\n- 已检查：作者 README、包清单、源码路径 thinking-guard/cordis.patch.yml、thinking-guard/lib/thinking-guard.mjs 及固定范围 inventory；组件：thinking-guard。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。\n- 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。\n- 边界：固定 thinking-guard 子目录，未执行模型与会话，采用仅限干跑样本。\n- 下一步：用中性样本对照诊断和普通 Host 事件，量化时间与误报。\n"
+    },
+    "artifacts": {
+        "data/runs/2026-12-07-01/walksls--dsh-degeneration-kit--thinking-guard/REVIEWED-SOURCE.json": {
+            "content": "{\n  \"repository\": \"walksls/dsh-degeneration-kit\",\n  \"revision\": \"c27d1254a81058bc2a70ed76bfc501f7bf50f0f4\",\n  \"component\": \"thinking-guard\",\n  \"inspected_paths\": [\n    \"thinking-guard/README.md\",\n    \"thinking-guard/package.json\",\n    \"README.md\",\n    \"thinking-guard/cordis.patch.yml\",\n    \"thinking-guard/lib/thinking-guard.mjs\"\n  ],\n  \"research_questions\": {\n    \"goal\": \"长任务出现重复推理时，能否用可控诊断分辨退化和正常文本片段？\",\n    \"questions\": [\n      {\n        \"id\": \"Q01\",\n        \"topics\": [\n          \"scenario\",\n          \"contribution\",\n          \"mechanism\"\n        ],\n        \"question\": \"能否在正常任务之外复核对重复片段的判定？\",\n        \"answer\": \"使用者从人工盯长任务，改为在合成会话用 dryRun 查看明确重复片段和正常列表的差异。钩子在宿主 pre-step 扫尾部，再进入原 handler 链。合格结果是重复样本诊断命中、正常样本无折叠、任务内容保持不变；这组结论尚未实跑。\",\n        \"status\": \"answered\",\n        \"evidence\": [\n          {\n            \"source_path\": \"thinking-guard/cordis.patch.yml\",\n            \"line_start\": 1,\n            \"line_end\": 7,\n            \"observation\": \"组件插入 DSH 并声明 agents。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"thinking-guard/lib/thinking-guard.mjs\",\n            \"line_start\": 560,\n            \"line_end\": 582,\n            \"observation\": \"pre-step 中介捕捉失败并继续 Host 链。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"thinking-guard/lib/thinking-guard.mjs\",\n            \"line_start\": 366,\n            \"line_end\": 379,\n            \"observation\": \"干跑分支只诊断并继续扫描。\",\n            \"kind\": \"source_inspection\"\n          }\n        ],\n        \"unknowns\": []\n      },\n      {\n        \"id\": \"Q02\",\n        \"topics\": [\n          \"dependencies\",\n          \"limitations\",\n          \"engineering\"\n        ],\n        \"question\": \"哪些情况下 guard 不应写入下一步上下文？\",\n        \"answer\": \"它有 dryRun、含工具步骤策略、每轮折叠上限和允许继续执行的异常回退。启发式存在把正常列举误当重复的可能；实际折叠进入会话前后必须驻留在隔离样本，并确保诊断日志只含可保留数据。默认 dryRun 未指定路径会选默认日志。\",\n        \"status\": \"partial\",\n        \"evidence\": [\n          {\n            \"source_path\": \"thinking-guard/lib/thinking-guard.mjs\",\n            \"line_start\": 343,\n            \"line_end\": 353,\n            \"observation\": \"工具调用相关的可选跳过机制。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"thinking-guard/lib/thinking-guard.mjs\",\n            \"line_start\": 366,\n            \"line_end\": 390,\n            \"observation\": \"干跑和本轮折叠限制。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"thinking-guard/lib/thinking-guard.mjs\",\n            \"line_start\": 462,\n            \"line_end\": 476,\n            \"observation\": \"未指定 dryRun 日志的路径回退。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"thinking-guard/lib/thinking-guard.mjs\",\n            \"line_start\": 569,\n            \"line_end\": 582,\n            \"observation\": \"异常捕获仍交给原流程。\",\n            \"kind\": \"source_inspection\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"正常任务被误判的比例和文本写入影响未实测。\",\n            \"impact\": \"正式任务可能因错误折叠损失相关推理上下文，诊断也会增本地日志。\",\n            \"next_step\": \"在隔离 profile 用短重复、正常列表与含工具步骤三组对照。\"\n          }\n        ]\n      },\n      {\n        \"id\": \"Q03\",\n        \"topics\": [\n          \"cost\",\n          \"adoption\",\n          \"hypothesis\"\n        ],\n        \"question\": \"如何判断诊断值得长期启用？\",\n        \"answer\": \"未验证假设：能用少量诊断日志更快发现重复空转。首次隔离宿主并准备合成样本；持续维护阈值和日志，设备与会话规模增加后单步开销待测；失败先关闭诊断、回人工停看，再考虑启用写入前恢复策略。记录误报、漏报、单步时延，均未执行。\",\n        \"status\": \"partial\",\n        \"evidence\": [\n          {\n            \"source_path\": \"thinking-guard/lib/thinking-guard.mjs\",\n            \"line_start\": 560,\n            \"line_end\": 582,\n            \"observation\": \"pre-step 中介捕捉失败并继续 Host 链。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"thinking-guard/lib/thinking-guard.mjs\",\n            \"line_start\": 366,\n            \"line_end\": 379,\n            \"observation\": \"干跑分支只诊断并继续扫描。\",\n            \"kind\": \"source_inspection\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"缺误判数、日志增长和每步耗时测量。\",\n            \"impact\": \"无法证明诊断可降低费用，生产写入需要更多依据。\",\n            \"next_step\": \"用中性样本对照诊断和普通 Host 事件，量化时间与误报。\"\n          }\n        ]\n      }\n    ]\n  },\n  \"files\": [\n    {\n      \"path\": \"thinking-guard/README.md\",\n      \"content\": \"# thinking-guard\\n\\n**[English](README.en.md) | 中文**\\n\\n一个 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 插件：把已经退化成复读的「思考」块，从模型可见的历史里折叠掉。\\n\\n## 它治什么\\n\\nDSH 会把历史里的 `reasoning` 块回传给上游（`@deepseek-ai/dsh-llm-pi-ai` 把 `reasoning` 映射成 `thinking`）。所以模型一旦复读，坏掉的不只是那一步：那条复读块会留在上下文里，之后每一步、每一轮都被重新发一遍。\\n\\n压缩救不了它。默认 `retainRatio` 的「逐字保留尾」正好会把这段复读包含进去，而压缩只在 `agent/pre-step` 触发，管不到一次生成内部。\\n\\n我们抓到的真实请求体里，一条 15,955 字符的复读，下一次请求时以 assistant 消息正文的形态出现（`content` 长度 15,986）。\\n\\n## 它做什么\\n\\n每一步请求之前，扫一遍「还没检查过」的 surface 节点。凡是 assistant 消息里含退化复读的 reasoning 块，就把那个节点（**连同它调起的工具结果**）用一条 `user/message` 等价替换掉，正文换成一段折叠说明。\\n\\n- 日志仍然只追加，原文一个字都没删；\\n- 模型可见的历史里，那一步只剩说明；\\n- 人看的会话记录不受影响（替换副本是 model-only 的，transcript 用的是 append 原点事件）。\\n\\n折叠说明长这样：\\n\\n```\\n⟪thinking-guard⟫ 上一步的思考退化成了复读，已从模型可见历史中折叠。\\n```\\n\\n## 怎么判断「退化」\\n\\n判据只看两件事：重复单元的**长度**和它占整块思考的**比例**。默认值：\\n\\n| 配置 | 默认 | 含义 |\\n|---|---|---|\\n| `minChars` | 400 | 思考块短于这个长度就不看 |\\n| `minRepeats` | 25 | 同一个单元至少重复这么多次 |\\n| `maxUnit` | 30 | 算作「重复单元」的最大字符数 |\\n| `minShare` | 0.20 | 重复部分至少要占整块的 20% |\\n| `tailChars` | 4000 | 只看这块思考的尾部这么长 |\\n| `foldToolSteps` | true | 带工具调用的步骤也折叠（见下） |\\n| `dryRun` | false | 只记日志、不真折叠——**调判据时先开这个** |\\n| `rotationGuard` | true | **v2 判据开关**（短句轮换 / 英文碎片）。`false` = 退回只用原判据 |\\n| `shortShareMin` | 0.35 | v2：极短段（≤3 词）占尾窗段数的比例下限 |\\n| `topUnitShareMin` | 0.50 | v2：最高频 5 个段合计占尾窗段数的比例下限 |\\n| `maxRun` | 45 | **v3 判据**：最长连续相同句达此值即折叠。`0` = 关掉这条判据 |\\n| `maxRunWarn` | true | v3 的二档：达 `maxRunWarn`（默认 10）连只记日志、不折叠 |\\n| `maxFoldsPerTurn` | 3 | 一轮最多折几次。`0` = 不限制（老行为，会灌通知暴雨） |\\n\\n### 三条与「改了不生效」有关的说明（0.2.2）\\n\\n1. **`cordis.patch.yml` 只在启动时读。** 改它必须重启 web，改完不生效不是 bug。\\n2. **想不重启就改**：写 `~/.dsh/thinking-guard.json`，例如\\n   ```json\\n   { \\\"foldToolSteps\\\": false, \\\"maxFoldsPerTurn\\\": 1 }\\n   ```\\n   插件每个 `agent/pre-step` 检查它的 mtime，变了**当场生效**（白名单：`enabled` / `foldToolSteps` /\\n   `dryRun` / `includeSubagents` / `rotationGuard` / `maxRun` / `maxRunWarn` / `maxFoldsPerTurn` 等行为旋钮）。\\n   解析失败会 `warn` 出来并沿用旧值，不会静默。\\n3. **`dryRun` 不再要求配 `debugFile`**：只开 `dryRun` 时诊断自动落到\\n   `~/.dsh/thinking-guard.log`，并用一条 `warn` 告诉你路径。以前两个键是耦合的，\\n   只开 `dryRun` 会一个字都不写——看起来就是\\\"没反应\\\"。\\n\\n\\n## 为什么整段遮蔽，而不是只剪「纯思考步」\\n\\n第一版只处理不含工具调用的步骤（怕单独遮蔽助手消息会让配对的 `tool/result` 悬空）。后来扫了全机 571 个会话、63,735 条 assistant 消息才发现这个限制放弃掉了多数情形：\\n\\n- 命中退化判据的块共 24 个，其中**带工具调用的 17 个（71%）**；\\n- 背景数字：**96.6%** 的 assistant 消息都带 `tool-call`。\\n\\n现在的做法是用一条 `user/message` 替换覆盖**跨类型的连续节点段**（`surfaceOp: { op: 'replace', startSeq, endSeq }`）。配对不完整时**不替换**，等结果落进 surface 之后的下一次 pre-step 再处理。\\n\\n用核心事件类型（`user/message`）而不是自定义类型，是因为只有核心类型才能持久化：自定义事件类型在进程内没法带 `ignorable` 标记，加载器会拒绝。\\n\\n## 安装\\n\\n它是个标准的 cordis 插件（导出 `name` 和 `apply`），不依赖任何宿主服务——只监听 `agent/pre-step`，从 payload 里拿 `agent.session`。两种装法：\\n\\n1. **挂进某个 agent preset**（我们现在是这么用的）：在 preset 的 `agent.cordis.yml` 里加一条，`name` 指向这个文件。\\n2. **挂成宿主级插件**（对所有 preset 生效）：在 profile 的插件树里加一条。\\n\\n> **2026-10-14 补：两种装法都实测过了。** 宿主级挂法在隔离环境里跑通——用的是一个**没有 preset 段**的 headless profile，\\n> 会话正常结束（退出码 0），插件日志里打出 `apply 被调用：enabled=true` 和 `sweep 首次：surface 0 节点`。\\n> 挂宿主层时要在条目里声明 `inject: [agents]`（照我们实验用的写法）。\\n>\\n> **该挂哪一种？我们建议第 2 种（宿主层）。** 理由是 2026-10-14 才想明白的一件事：\\n> 复读退化是**模型自身**在长上下文下的行为，跟哪个 preset 无关；\\n> 而挂在 preset 里，**只有选了那个 preset 的会话**才受保护。我们本机就吃了这个亏 ——\\n> 一个 384 轮、反复压缩的 `standard` 会话**从头到尾没有保护**（日志里 `⟪thinking-guard⟫` 出现 **0 次**）。\\n> ⚠️ 反过来也要知道：**\\\"standard 会话没出过毒化\\\"不能证明它不需要保护** ——\\n> 本机只有 we-need 挂了检测器，standard 会话真毒化了也**不会留下任何记录**（这是选择偏差）。\\n\\n## 调判据\\n\\n先用 `dryRun: true` 跑一天，看日志里命中多少次、命中长什么样，再决定要不要真的折叠。命中记录写在 `ctx.logger`（`info` 级）里，日志里能看到折叠了哪个 seq、多少字符、重复单元是什么。\\n\\n折叠失败不会影响本步：异常被吞掉并记 `warn`，这一轮照常请求。\\n\\n## 已知的边界\\n\\n- 判据看的是**字符层面的重复**，不做语义判断。模型如果换着花样绕圈（每次措辞都不同），它抓不到。\\n- **中英文都能匹配**（实测：中文短句 ×30 与英文短句 ×30 都命中，`share=100%`）。切句用 `/[。！？!?\\\\n]+|\\\\.\\\\s+/`，实义字符含 `A-Za-z0-9` 和汉字。\\n- ⚠️ **英文有两个缺口，用之前先知道**：\\n  1. **`maxUnit: 30` 是按中文定的** —— 中文 30 字差不多一句话，英文 30 字符只有 5 个词左右。\\n     实测：英文 53 字符的重复句 ×30 次 → **未命中**（被 `maxUnit` 跳过）。⇒ 英文环境把它调大（建议从 80 起试）。\\n  2. **「同句式换词」的复读抓不到**：判据要求**完全相同的单元**重复 ≥25 次。\\n     实测 `Let me check / Let me look / Let me verify` 各 10 次 → **未命中**；`Let me examine item N.`（N 递增）→ **未命中**。\\n     而英文复读恰恰常是这种形态（中文复读更多是逐字复制，所以中文侧更灵）。\\n- 🛑 **别拿\\\"高频词\\\"当判据**：我们统计过一个 379 轮的英文会话（9,008 步）——`Hmm` 出现 **39,648 次**、`Let me check` **8,610 次**、`Let me do` **7,604 次**。\\n  那些是**正常思考的常态**，不是复读信号。判据看的是**尾部窗口内的重复密度**（`tailChars: 4000` 内同一单元 ≥25 次、且占窗口句数 ≥20%），不是全局词频。\\n  ⇒ **英文场景请先开 `dryRun: true` 观察**——我们没有英文语料上的校准数据（中文侧的校准是\\\"全机 235 会话召回 7/7、额外触发 11\\\"）。\\n- ⚠️ **英文侧原本是空白 —— 2026-10-14 补上了，下面是过程**\\n  - 原判据只看「**单个**单元占窗口句数的比例」（`minShare: 0.20`）。而英文退化常是**多个短句轮换**：\\n    `Let me write it.` → `Go.` → `Now.` → `OK.` → `Writing.` —— 尾部 4000 字符被切成 300+ 段，每个短词只占 ~15%，\\n    **没有一个够 20%** ⇒ 整块放行。实测 **0/3 召回**；全机 ra≥20 的块里，**英文为主的 8 个全被这道门拦掉**。\\n  - **3 个真样本**（都在**没挂本插件**的会话里 —— 所以日志里一个字记录都没有）：\\n\\n    | 时间 | 会话 | 模式 | 块长 | ra（同一句最高重复） | 原判据 |\\n    |---|---|---|---|---|---|\\n    | 09-16 | `9f419776` seq147 | standard | 18,793 | `Go.`×44 | ❌ |\\n    | 09-20 | `4795bd89` seq677 | cordis | 38,785 | `OK.`×105 | ❌ |\\n    | 09-23 | `a09aa199` seq3006 | standard | 29,371 | `Let me write.`×67 | ❌ |\\n\\n    38,785 那一次里 `Let me write the tool call.` 出现 **180 次**，中间还有它自己写的\\n    `(I apologize for the loop; producing the call.)`。\\n  - ⇒ 现在有第二把尺子 `detect-v2.mjs`（`rotationGuard`，默认开）：同一尾窗内 **极短段（≤3 词）占比 ≥0.35**\\n    且 **最高频 5 段合计 ≥0.50**。实测 **3/3 命中**、**12,203 个正常英文块 0 误伤**\\n    （正常块最坏 0.41，真样本最低 0.53，阈值落在空隙中间）。\\n    它**只在原判据放行之后**才补刀；且**没有塞进急停阀共用的 `detect`**（阀的动作是 `agent.cancel`，比折叠更猛，不该连坐）。\\n  - 🛑 仍然别拿\\\"高频词\\\"当判据：我们统计过一个 379 轮的英文会话（9,008 步）——`Hmm` 出现 **39,648 次**、\\n    `Let me check` **8,610 次**，那些是正常思考的常态。⇒ **英文场景仍建议先开 `dryRun: true` 跑一天**：\\n    v2 的阈值是在**单机 3 个样本 + 12,203 个正常块**上定的，样本量小，别当普适常数。\\n- ⭐ **比英文问题更值得记的一条**：有命中记录的会话里，`3867d102`、`98e0ff60` **从头到尾没有折叠记录** ——\\n  它们跑的是 `standard`，那里压根没挂检测器。上面那条选择偏差，这就是它的实测版本。\\n\\n---\\n\"\n    },\n    {\n      \"path\": \"thinking-guard/package.json\",\n      \"content\": \"{\\n  \\\"name\\\": \\\"dsh-thinking-guard\\\",\\n  \\\"version\\\": \\\"0.1.0\\\",\\n  \\\"description\\\": \\\"Folds degenerate reasoning loops out of the model-visible history (DeepSeek Harness plugin).\\\",\\n  \\\"type\\\": \\\"module\\\",\\n  \\\"main\\\": \\\"lib/thinking-guard.mjs\\\",\\n  \\\"exports\\\": {\\n    \\\".\\\": \\\"./lib/thinking-guard.mjs\\\",\\n    \\\"./escape-valve\\\": \\\"./lib/escape-valve.mjs\\\",\\n    \\\"./package.json\\\": \\\"./package.json\\\"\\n  },\\n  \\\"files\\\": [\\n    \\\"lib\\\",\\n    \\\"cordis.patch.yml\\\",\\n    \\\"README.en.md\\\",\\n    \\\"README.md\\\",\\n    \\\"LICENSE\\\"\\n  ],\\n  \\\"engines\\\": {\\n    \\\"node\\\": \\\">=22.19.0\\\"\\n  },\\n  \\\"keywords\\\": [\\n    \\\"deepseek\\\",\\n    \\\"deepseek-harness\\\",\\n    \\\"dsh\\\",\\n    \\\"dsh-plugin\\\",\\n    \\\"reasoning\\\",\\n    \\\"long-context\\\",\\n    \\\"degeneration\\\"\\n  ],\\n  \\\"license\\\": \\\"MIT\\\",\\n  \\\"dsh\\\": {\\n    \\\"bundle\\\": {\\n      \\\"patch\\\": \\\"./cordis.patch.yml\\\"\\n    }\\n  }\\n}\\n\"\n    },\n    {\n      \"path\": \"README.md\",\n      \"content\": \"# DSH 防退化套件 —— ⚠️ **两个插件，两个都得装才完整**\\n\\n**[English](README.en.md) | 中文**\\n\\n> 上下文越长，模型越容易陷进「我要做 X」的空转（复读），而且**回合看起来还是成功的**，\\n> 不加检测根本发现不了（本机实测：24 个真退化块里 18 个回合正常结束，只在思考里烂）。\\n>\\n> 这个仓库里有**两个**插件，**各治一半**：\\n>\\n> - **少产生** —— `thinking-guard`：把退化的思考块从模型可见的历史里**折叠**掉，不让它每轮重放；\\n> - **清库存** —— `dsh-auto-checkpoint`：到水位**压缩**（把已经累积的污染整体清掉），或**换一个新会话**。\\n>\\n> **缺一个都会漏**（理由见下表后面的三条）。只装一个也比裸奔强，但**要真想彻底解决，两个都要装**。\\n\\n## 复读长什么样：两种形态，判据完全不同\\n\\n「复读」不是一种东西。我们把本机 **493 个会话日志**里全部 `reasoning` 块按同一个口径过了一遍\\n（`ra` = 同一段里同一句的最高重复次数），它们分成两类：\\n\\n| | **A 型 · 同一句死磕** | **B 型 · 短句轮换** |\\n|---|---|---|\\n| 重复次数 | **10³–10⁴** | 20–200 |\\n| 上下文 | 短（29k–42k） | 长，**随长度单调上升** |\\n| 典型样子 | `（读`×3369、`做`×1024、「好」×**10848** | `Let me write it.` → `Go.` → `Now.` → `OK.` |\\n| 读起来像 | **正常思考**：有主语、有下一步动作、句句合规，信息量为 0 | **正常推进** —— 最难认出来的就是它 |\\n| 多不多 | 罕见（中文单元全机 5 例） | 常见 |\\n| 跟模式的关系 | 只在「强制中文思考」的模式里见过（其它 31 个会话：**0 例**） | 无关 |\\n\\n⚠️ **两条容易搞反的**：\\n\\n- **「中文更容易退化」是体感，不是数据。** 成立的是「**最严重的案例全是中文**」（差 1–2 个数量级）；\\n  按数量算，**最常见的是英文碎片型**。体感记住的是最扎眼的那一个，不是最多的那一个。\\n- **中文那 5 例全部出现在同一个模式里**，所以「是中文的锅」还是「那套格式约束的锅」，\\n  我们**分不开** —— 别把相关当因果。\\n\\n**B 型为什么特别难抓**：判据原本要求「**单个**单元占窗口句数 ≥20%」，而轮换让每个短词只占 ~15%，\\n没有一个够门槛 ⇒ 整块放行。实测：英文为主的 8 个块**全被这道门拦掉**。\\n这就是第二把尺子 `rotationGuard` 存在的原因（细节见 [thinking-guard/README.md](thinking-guard/README.md)）。\\n\\n**为什么复读会自己喂自己**：DSH 会把历史里的 `reasoning` 块**原样回传上游**。\\n所以一条复读不只是一步出错 —— 它留在上下文里，之后每一步都再发一遍，\\n模型读到的是「我刚才一直在重复这个」。`thinking-guard` 折叠的就是它。\\n\\n## 为什么是两个、而且两个都需要\\n\\n| 插件 | 干什么 | 时机 |\\n|---|---|---|\\n| **`thinking-guard`** | 把退化的思考块从**模型可见的历史**里折叠掉 | **当场**（下一次 pre-step，趁它还没被反复回传） |\\n| **`dsh-auto-checkpoint`** | 到水位**压缩**（清掉累积污染），或**换一个新会话** | **事后** |\\n\\n三条理由，缺一条都会留下漏洞：\\n\\n1. **折叠管不到一次生成内部。** 一条复读正在生成的时候它拦不住 —— 只能等下一步再剪。那一步的污染已经产生、已经回传过一次。\\n2. **只有压缩能清\\\"库存\\\"。** 多次漏检攒下来的污染块，折叠一块块剪很慢；压缩能一次性把累积的压下去（本机实测：一个会话 12 次压缩，凡有累积污染时压缩后都下降，最强一次 **43 → 0**，此后零复发）。\\n3. **压缩之间还有步子。** 只装压缩的话，两次压缩之间的每一步仍在被污染重放 —— 那正是折叠负责的那一段。\\n\\n⇒ 一句话：**折叠 = 少产生，压缩 = 清库存。两个都在，才是闭环。**\\n\\n> 💡 **两个插件之间有一处联动**（2026-10-15 补）：`thinking-guard` 里的**急停阀**当场掐断复读之后，\\n> `dsh-auto-checkpoint` 会**顺带压一次** —— 不看水位阈值，也不看那会话在面板上选的处理方式。\\n> 阀清的是\\\"正在喷的那一段\\\"，压缩清的是\\\"历史累积\\\"，接得上。\\n> ⚠️ 这一步**要有阀才有**（只装 `dsh-auto-checkpoint` 的话没有）；想关掉只能全局改常量\\n> `AUTO_COMPACT_ON_VALVE_ABORT`（默认 `true`）再重启，详见 [auto-checkpoint/README.md](auto-checkpoint/README.md)。\\n\\n## 实测：一个会话跑满 23 亿 token 也没崩\\n\\n![单会话 token 用量](docs/session-2.3b-tokens.png)\\n\\n这是一个真实会话的用量面板：**383 轮、9,227 步、累计 23.2 亿 token**（缓存命中 99.6%），\\n上下文占用仍然只有 24%。\\n\\n原因不神秘：`dsh-auto-checkpoint` 到水位就压缩或换会话，不让历史无限堆积；\\n`thinking-guard` 把退化的思考块折叠掉，不让它每一轮重放。\\n\\n⚠️ 这张图只说明**会话没崩**，不构成「它比别的方案更快更省」的证明。\\n\\n## 装（3 分钟）\\n\\n→ 看 [`INSTALL.md`](INSTALL.md)（两条命令 + 验证方法 + 常见问题）\\n\\n## 它不解决什么（以及配套推荐）\\n\\n这套件治的是「**别崩**」：模型陷进复读，或者上下文里堆了污染，它当场掐掉、把库存清掉。\\n它**不治「别失忆」**。三件事分开看：\\n\\n| 你怕丢的 | 压缩会不会弄丢 | 归谁管 |\\n|---|---|---|\\n| **人格**（说话风格、它是谁） | **不会**。人格在系统提示词里，而压缩的范围明确排除系统提示词（`dsh-compaction-basic` 文档原话：位于 surface 节点 0 的系统提示词永不会被遮蔽） | preset / 模式配置 |\\n| **任务状态**（做到哪、下一步、改了哪些文件） | **不会**。压缩前会先落档，新会话读那份检查点接着干 | 本套件（`dsh-auto-checkpoint`） |\\n| **会话里谈出来的结论**（「我们说好用 A 不用 B」、踩过的坑、你的偏好） | ⚠️ **会**。压缩之后模型眼里只剩一份摘要，那些共识不在里面 | ⚠️ **本套件不管** |\\n\\n第三行才是缺口。本套件保证「会话不崩、任务能接着干」，**保证不了「它记得我们之前定过什么」**。\\n\\n要补这一块得另找一个**跨会话的长期记忆**插件。我们自己在用的是一个第三方开源项目，列在这儿只是供参考：\\n\\n- **`@aiwayds/dsh-topics-memory`**：<https://github.com/fan56/dsh-topics-memory>（MIT）\\n- **不是我们写的，也不由我们维护**。它的定位和本套件互补，装法看它自己的 README。\\n- 它对「记什么」做了很苛刻的取舍，原话是：一个 topic 只记四件事 —— 从什么问题开始、得出了什么结论、\\n  影响什么、依赖什么；**至于得出结论的过程（讨论、试错、绕过的弯路）一概不记**。\\n- ⚠️ 它的「语义检索」需要一个**本地** embedding 服务（只支持 ollama，默认 `127.0.0.1:11434`）——\\n  远程 embedding 被它明确挡在热路径外。没装 ollama 时它自动退回词法检索，这是**明确降级、不是故障**。\\n\\n⚠️ 别把它当成「保人格」的方案 —— 人格靠的是模式配置（比如把人格写进 preset 的 persona 行），\\n记忆插件负责的是「结论级」的跨会话记忆。两件事，别混。\\n\\n### 另一个常被混淆的痛点：嫌 token 花钱（而不是嫌上下文长）\\n\\n这是**另一回事**：上下文长是「贵在每轮都要重发」，而「要不要为 token 付钱」是**单价**问题。\\n\\n我们自己在用的是 **`dsh-our-free-model`**（<https://github.com/Ebony-Vinyl/dsh-our-free-model>，MIT）——\\n装上不用填 Key，就能用一批前沿模型。\\n\\n🛑 **四条免责，请逐条看完再决定**：\\n\\n- **不是我们写的、也不由我们维护。** 列在这里只因为我们自己天天在用。它是个成熟的公开项目（约 1.9 万 star），\\n  有问题请去它自己的仓库提，别提到我们这儿。\\n- **它治「单价」，完全不治「上下文长度」**：记忆插件的注入照占窗口、照拖慢每一轮。\\n  要省上下文，得调记忆插件自己的注入档位（`topK`、注入预算、用 `pointer` 形态而不是 `digest`）。\\n- **你的请求发往它自己的上游**（目前是 OpenCode 的 Zen 网关，`https://opencode.ai/zen/v1/*`，不经第三方中转）——\\n  **不是本地推理**。对代码或对话内容出机器敏感的话，先想清楚再装。\\n- **免费额度能持续多久，不由我们也不由你决定**：上游改规则、限速、下架模型，随时可能发生。\\n  别把依赖建在它上面。\\n\\n## 两个插件各自\\n\\n| 插件 | 规模 | README |\\n|---|---|---|\\n| `thinking-guard/` | 约 760 行（`lib/` 三个文件，含急停阀），**零宿主服务依赖** | [中文](thinking-guard/README.md)｜[English](thinking-guard/README.en.md) |\\n| `auto-checkpoint/` | 4,292 行，8 个宿主服务 | [中文](auto-checkpoint/README.md)｜[English](auto-checkpoint/README.en.md) |\\n| `auto-checkpoint/` | 4,621 行，8 个宿主服务 | [中文](auto-checkpoint/README.md)｜[English](auto-checkpoint/README.en.md) |\\n\\n## 压缩出岔子时，它会自己救\\n\\n自动压缩不是\\\"压就完事\\\"，失败方式有好几种，每一种的处理都不一样。\\n\\n| 情况 | 以前 | 现在 |\\n|---|---|---|\\n| 上游瞬时断开（`Connection error.`） | 1 秒失败，**之后什么都不发生**，会话卡在阈值上方不压 | 本轮内**退避重试**（多次，间隔递增），不等下一个回合 |\\n| 瞬时失败 | 记一次 strike，抖两下就把好会话降级成\\\"只提醒\\\" | **不记 strike**，也不进入冷却，能马上再试 |\\n| 网络抖动 vs 真的压缩失败 | 混为一谈 | 分开：瞬时错误重试，真失败才计入 |\\n| 派话给另一个会话 | 先猜对方忙不忙，再决定投递方式 —— 实测那个判断会错 | **不猜，一律按「下一步」投递**：忙就插当前回合，闲就立刻开新一轮 |\\n| 落档时间戳看着够新 | 只看\\\"比上次压缩晚\\\"，本周期内早早写过又跑了半天的档会被误判成新鲜 | 锚定到**本次压缩周期的起点**：不够新就催办，催满仍没有才照压（**绝不把压缩卡死**） |\\n| 落档\\\"刚被碰过\\\"其实没写新东西 | 只看修改时间，`cat >>` 追加一行就能骗过去 | **两层判据**：时间层之外再加**内容层** —— 「这一轮定下的结论」那节正文必须与上次判定时不同 |\\n\\n这两条都是真事故：\\n\\n- 落档写于 22:18，03:58 压缩时判定「新鲜」直接压了，中间 **5 小时 40 分**的对话没进任何落档。\\n- 补了时间层之后又栽在 `cat >>` 上：落档 mtime 是 01:04（那次只往末尾追加了一段），\\n  正文实际停在 18:19 —— 01:25 的压缩没被催办、直接放行，\\n  而当轮几件产物的编号在那份落档里 **grep 0 命中**。\\n  ⇒ 只盯「文件被碰过没有」永远不够，得盯**内容里有没有这一轮的东西**。\\n\\n> 补投用户原话时可以用 `raw: true` 让内容原样透传、不加任何前缀 ——\\n> 否则对方会以为这是一条派活回报。\\n\\n## 阈值推荐（`dsh-auto-checkpoint`）\\n\\n| 你的窗口 | 任务边界 | 落档 / 换会话 |\\n|---|---|---|\\n| 256K（DSH 默认） | 150k | 180k |\\n| ≥512K | 250k | 350k |\\n| ≥1M | 350k | 350k–500k |\\n\\n`350k` 是我们自己长期在跑的值，**不是比例** —— 512K 和 1M 用同一组数，窗口再大也别乘上去。\\n\\n⚠️ **这里是一个取舍，按你更怕哪个来挑**：\\n\\n- **怕退化（复读）** → 靠 350k 这边。上下文越长，单轮越贵越慢，模型陷进复读的风险也越高。\\n- **怕压缩太勤** → 可以放到 500k。每次压缩都是一次全上下文请求，还会打散 prompt 缓存，\\n  对高频长任务可能反而更费。**`350k–500k` 是经验值**（我们自己的使用体感），\\n  **不是实测出来的分界线** —— 我们没在 500k 上长期跑过，也没有「压缩频率 vs token 花费」的对照数据。\\n\\n## 怎么调阈值（不用重启）\\n\\n面板有两个入口，**看到哪个用哪个，改的是同一份配置**：\\n\\n- **装了桌宠插件 `dsh-cost-whale`** —— 面板就在桌宠的菜单里，点开就是滑块；\\n- **没装桌宠也没关系** —— 本插件自带一个**右下角浮动面板**，默认收成一个小按钮，点一下展开：\\n  三个滑块、「干完这些就换新会话」勾选框、模式下拉都在里面。\\n\\n浮动面板没自动冒出来的话，在地址后面加 `?acfloat=1` 强制打开，例如 `http://127.0.0.1:3081/?acfloat=1`。\\n（地址里已经带着 `?token=...` 这类参数时**别再加问号**，直接在最末尾加 `#acfloat` 就行。）\\n\\n拖动滑块是**运行时生效**的（面板往运行时接口发一次 POST，内存和磁盘同时更新），**不用重启**；\\n只有改包里 `cordis.patch.yml` 的那些键才需要重启。\\n\\n## 状态\\n\\n- **AS-IS**，MIT。\\n- 验证过的版本：DSH **0.2.1-rc.2**（真跑过整轮）。**0.2.0-rc.2 只核对过源码、没真跑过**——两个版本的 `dsh-llm` 都含同一条 `developer` 过滤逻辑，所以折叠说明一律走 `user/message`，不依赖版本。两个插件都用了 DSH 的内部服务与内部事件，**大版本升级可能一起失效**。\\n- 没在规模化真实环境里验证过；欢迎 fork / PR。\\n\\n### 为什么折叠说明是 `role: \\\"user\\\"`\\n\\n折叠后留下的那条说明走的是 `user/message`，不是 `developer/message`。这是踩过坑之后的选择。\\n\\n`developer/message` 转上游本来是 `role: \\\"system\\\"`，语义更对。但宿主在把消息送上游**之前**会把**不在工具更新名单里的 developer 消息静默丢弃** —— 不报错、不留日志。实测：会话日志里折叠事件完全正确、`deriveMessages()` 也返回 `developer`，可真实 HTTP 请求体里一条都没有——查了三处探针、抓了代理包才定位到这一行。\\n\\n`user/message` 是唯一能真正送达的通道。代价是模型可能把它误当成\\\"用户说的话\\\"，所以文案做了两件事：首句自报身份（`⟪thinking-guard⟫`），以及**一个祈使句都没有**（\\\"请…\\\"\\\"不要…\\\"\\\"直接…\\\"这类句子是\\\"用户下了个命令\\\"的强信号，正是它会让模型开始编造用户说过的话）。\\n\"\n    },\n    {\n      \"path\": \"thinking-guard/cordis.patch.yml\",\n      \"content\": \"- insert:\\n    - id: thinking-guard\\n      name: dsh-thinking-guard\\n      # 需要 agents 服务就绪（钩子里要读 agent.session）\\n      inject: [ agents ]\\n      config:\\n        enabled: true\\n        # 下面是判据阈值，不写就用代码默认值（默认值 = 我们在本机跑的那套）\\n        # minChars: 400\\n        # minRepeats: 25\\n        # minShare: 0.20\\n        # maxUnit: 30\\n        # tailChars: 4000\\n        # v2 判据（短句轮换 / 英文碎片），默认开；关掉它 = 退回只用第一把尺子\\n        # rotationGuard: true\\n        # shortShareMin: 0.35\\n        # topUnitShareMin: 0.50\\n        # 第三把尺子（2026-12-01 新增）：最长连续相同句 —— 专治\\\"分散型\\\"退化\\n        # （A×20 + B×20 + C×20，每个都够不着 minRepeats）。\\n        # 实测依据：正常思考最长 6 连，退化最少 45 连，中间 38 连宽是空的 ⇒ 阈值放空隙里。\\n        # 0 = 关掉这条判据（退回只用前两把尺子）。\\n        # maxRun: 45\\n        # 二档预警：达到这个连续数只记日志不折叠（配合 debugFile 才看得见）。\\n        # maxRunWarn: 10\\n        # 一轮最多折几次（0 = 不限制）。默认 3：防止一秒内注入几十条同构说明，\\n        # 那些说明本身会被模型当成复读样本（用户实测 53 条暴雨）。\\n        # maxFoldsPerTurn: 3\\n        # 先观察不落地（强烈建议第一次这样跑一天）：\\n        # dryRun: true\\n        # 诊断落盘（dryRun 时强烈建议配上，否则\\\"开了没反应\\\"）。\\n        # 注意：这个文件**只在启动时读**；想不重启就改配置，用热覆盖文件：\\n        #   ~/.dsh/thinking-guard.json  例：{\\\"foldToolSteps\\\": false}\\n        # （每个 pre-step 检查 mtime，改了当场生效，无需重启）\\n        # debugFile: ~/.dsh/thinking-guard.log\\n        # foldToolSteps: true\\n\"\n    },\n    {\n      \"path\": \"thinking-guard/lib/thinking-guard.mjs\",\n      \"content\": \"/**\\n * thinking-guard —— 退化思考**不回传**（毒化上下文的止血带）\\n *\\n * 【要解决的问题】\\n * DSH 会把历史里的 `reasoning` 块发回上游（`@deepseek-ai/dsh-llm-pi-ai`\\n * 把 `reasoning` 映射成 `thinking`）。于是一次复读退化不只是\\\"这一步废了\\\"——\\n * 那条 15,955 字符的复读块会**留在上下文里**，之后每一步、每一轮都带着它重放。\\n * 实测（抓到的真实请求体）：这条 reasoning 以 **assistant 消息正文**的\\n * 形态出现在下一次请求里（`content` 长度 = 15,986）。压缩救不了：默认 `retainRatio = .16`\\n * 的\\\"逐字保留尾\\\"正好包含它，而且压缩只在 `agent/pre-step` 触发，管不到一次生成内部。\\n * 学界对这种退化的定名与机制见 topic「Circular Reasoning」：\\n * 维持机制是 **V 型注意力**（模型主要看 attention sink + 最近 token）⇒ 把近处的复读\\n * 从模型可见历史里拿走，正好打在维持机制上。\\n *\\n * 【本插件做什么】\\n * 每一步请求之前扫一遍\\\"还没检查过\\\"的 surface 节点；凡是 assistant 消息里含\\n * **退化复读**的 reasoning 块，就把那个节点（**v2：连同它调起的工具结果**）用一条\\n * `user/message` 等价替换掉（`surfaceOp: {op:'replace'}` + `sourceEventSeqs`），\\n * 正文变成一段折叠说明。⇒ 日志仍是只追加；模型可见历史里那一步只剩说明，\\n * 复读原文一个字都不再回传；**人看的记录不受影响**（`isAppendSurfaceEvent` 的注释明确：\\n * 替换副本是 model-only，人类 transcript 用的是 append 原点事件）。\\n *\\n * 【v2：为什么要\\\"整段遮蔽\\\"（2026-10-08，实测驱动）】\\n * v1 只剪\\\"纯思考步\\\"（消息里含 `tool-call` 就跳过），理由是单独遮蔽助手消息会让配对的\\n * `tool/result` 悬空。装完机之后一次全机扫描：571 个会话 / 63,735 条\\n * assistant 消息）才发现**这个限制放弃了多数情形**：\\n *   · 命中退化判据的块共 **24** 个，其中**带工具调用的 17 个（71%）**——v1 剪不到；\\n *   · 背景数：**96.6%** 的 assistant 消息都带 tool-call。\\n * 而 `dsh-session` 的校验规则（四条，逐条读过源码）允许一条\\n * **`user/message` 替换覆盖跨类型的多节点连续 span**：\\n *   · `replacementRange()`：起止 seq 都必须在当前 surface 里，遮蔽集 = 这一段连续节点；\\n *   · `assertSourceEventReferences()`：`sourceEventSeqs` 必须覆盖每个被遮蔽节点；\\n *   · `assertToolResultRewrite()`：**只有当\\\"新事件本身是 tool/result\\\"时**才限一个节点\\n *     （`tool-result-pruner` 走的就是那条）——我们是 `user/message`，不受这条约束；\\n *   · `assertSystemHeadRewrite()`：只保护 node 0 的 system prompt。\\n * ⇒ **把「那条 assistant 消息」+「它调起的全部 tool/result」整段换一条说明**，\\n *   调用与结果同生共死，悬空问题自然消失。这就是 v2。\\n *\\n * 【v2 的安全边界】\\n *   · 只剪**配对完整**的步：消息里有 N 个 `tool-call` 就必须在 surface 里紧跟 N 个\\n *     `tool/result`；不够（还在飞 / 已残缺）就**这一步不剪、下一步再试**（不记 seen）。\\n *   · 只处理 `surfaceOp === 'append'` 的原点事件（替换副本不再剪）。\\n *   · 摘要里带上\\\"可见文字 + 工具名 + 参数 + 结果首段\\\"，把信息损失压小。\\n *\\n * 【为什么不用 surface replace 直接改 assistant 消息（两条死路，记下来）】\\n *  ① `assistant/message` 做替换在 `dsh-session` 里**根本不可能**：该类型\\\"自带 stream\\\"\\n *     不许带 `sourceEventSeqs`，而替换又要求 `sourceEventSeqs` 覆盖每个被遮蔽节点。\\n *  ② 官方给插件留的正道是**消息投影**（`ctx.sessions.registerMessageProjection`，\\n *     `image/offload` 就是这么做的）—— 但投影必须由一条**插件自有事件**触发，而\\n *     进程内插件**没法持久化自定义事件类型**：`Session.append` 不提供 `ignorable` 标记，\\n *     加载器却拒绝\\\"未知且非 ignorable\\\"的事件（实测：整个会话直接读不出来，\\n *     `contains event type \\\"thinking-guard/redact\\\" ... refusing to interpret the log`）。\\n *     （该标记只对**外部写入者**开放 —— `dsh-session` 的注释原文：\\\"Downstream\\n *     (out-of-repo) plugin events are outside this list by construction\\\"。）\\n *  ⇒ 只剩\\\"用**核心**事件类型做等价替换\\\"这一条路，就是本文件现在的做法。\\n *\\n * 【判据从哪来】\\n * 与急停阀**共用同一份 `detect`**（同目录 `escape-valve.mjs`）：阈值拿 235 个真实会话\\n * 离线校准过（7 个真循环召回 7/7，误伤 11 → 0）。这里再加一道 `minChars`。\\n * 正样本语料：24 个真实样本，2026-10-08 落盘）。\\n *\\n * 【v2 判据（2026-10-14）：为什么要第二把尺子】\\n * 原判据只算\\\"**单个**重复单元占窗口句数的比例\\\"（`minShare: 0.20`）。\\n * 而英文退化常是**多个短句轮换**（`Let me write it.` → `Go.` → `Now.` → `OK.` → `Writing.` …），\\n * 尾部 4000 字符被切成 300+ 段，每个短词只占 ~15%，**没有一个够 20%** ⇒ 整块放行。\\n * 本机三个真样本（2026-09-16 / 09-20 / 09-23；38,785 / 29,371 / 18,793 字符）在原判据上\\n * **0/3 召回**，换 v2 后 **3/3 命中**，且 300 个正常英文块 **0 误伤**（离线回归，跑真函数）。\\n * ⚠️ 这三块都发生在**没挂本插件**的会话里（standard / cordis）—— 所以\\\"日志里没有记录\\\"\\n * 不能推出\\\"没发生过\\\"。判据实现与阈值依据见 `detect-v2.mjs`。\\n *\\n * 配置（**都有代码默认值 —— 不改 preset 的 config 也能拿到 v2 行为**）：\\n *   enabled           默认 true\\n *   minChars          只考虑长度 ≥ 这个值的 reasoning 块，默认 400\\n *   minRepeats/minShare/maxUnit/tailChars   判据阈值（透传 detect，默认 25 / 0.20 / 30 / 4000）\\n *   foldToolSteps     默认 true；false = 退回 v1 行为（带工具调用的步一律不动）\\n *   digestChars       每条工具结果摘要保留多少字符，默认 200\\n *   digestArgs        工具参数摘要保留多少字符，默认 160\\n *   maxDigests        最多列几条工具调用/结果，默认 4\\n *   textChars         该步\\\"可见文字\\\"摘要保留多少字符，默认 200\\n *   includeSubagents  默认 true\\n *   dryRun            默认 false；true = 只诊断不落地\\n *   note              纯思考步的折叠说明（留空用内置文案；工具步另有内置构造器）\\n *   debugFile         诊断日志路径（默认关；headless 下 ctx.logger 看不到）\\n */\\nexport const name = 'thinking-guard'\\n\\n// 与急停阀共用同一套判据；装机后两个文件同在 preset 的 lib/ 下，相对导入成立。\\nimport { detect, runVerdict, setDebugFile } from './escape-valve.mjs'\\n// v2（2026-10-14）：英文碎片轮换的第二把尺子。**只给本插件用**，不塞进共享 detect\\n// （急停阀的动作是 agent.cancel，比折叠更猛，不该被新阈值连坐）。\\nimport { rotationHit } from './detect-v2.mjs'\\nimport fs from 'node:fs'\\nimport { homedir } from 'node:os'\\nimport { join } from 'node:path'\\n\\n/** 只由 config.debugFile 开启的诊断落盘（生产默认关；headless 下 ctx.logger 看不到）。 */\\nlet DEBUG_FILE\\nfunction dbg(message) {\\n  if (DEBUG_FILE === undefined) return\\n  try { fs.appendFileSync(DEBUG_FILE, `${new Date().toISOString()} ${message}\\\\n`) } catch { /* 诊断失败不能影响正事 */ }\\n}\\n/**\\n * 纯函数：找出消息 content 里需要剪掉的退化 reasoning 块。\\n * @param {Array} content - assistant 消息的 content 数组\\n * @param {object} cfg - { minChars, minRepeats, minShare, maxUnit, tailChars }\\n * @returns {Array<{index:number, unit:string, count:number, share:number, chars:number}>}\\n */\\nexport function findDegenerate(content, cfg = {}) {\\n  const minChars = Number.isSafeInteger(cfg.minChars) ? cfg.minChars : 400\\n  const hits = []\\n  if (!Array.isArray(content)) return hits\\n  content.forEach((block, index) => {\\n    if (block === null || typeof block !== 'object') return\\n    if (block.type !== 'reasoning') return\\n    const text = typeof block.text === 'string' ? block.text : ''\\n    if (text.length < minChars) return\\n    // 三把尺子并联（issue #1 加了第三把）：\\n    //   ① 老判据 `detect`：同一句逐字复读（中文为主），阈值严、误报低 —— 先让它判；\\n    //   ② v2 `rotationHit`：短句轮换（英文碎片），只在①放行时补刀；\\n    //   ③ v3 `runVerdict`：**最长连续相同句**。它独立于前两者的\\\"单单元计数\\\"假设，\\n    //      专治分散型退化（A×20+B×20+C×20，每个都不够 minRepeats）。\\n    //      用户实测：正常侧最长 6 连、异常侧最少 45 连，中间 38 连宽的空隙。\\n    let hit = detect(text, cfg)\\n    let via = hit === null ? undefined : 'repeat'\\n    if (hit === null && cfg.rotationGuard !== false) {\\n      hit = rotationHit(text, cfg)\\n      if (hit !== null) via = 'rotation'\\n    }\\n    if (hit === null && cfg.maxRun > 0) {\\n      const verdict = runVerdict(text, cfg)\\n      if (verdict.verdict === 'fold') {\\n        // count/share 用连续长度与原判据同形的字段，下游 detail 字符串不用改。\\n        // ⚠️ share 的算法：用**连续重复句数 / 全文句数**，两把尺子的字段口径一致\\n        //    （老判据的 share 是\\\"命中单元句数 / 总句数\\\"）。\\n        //    句数用与判据同一个切分口径，别再引第二个函数 —— 那正是踩过的坑\\n        //    （曾写 `countSentences(...)` 而它根本不存在，导致整个 sweep 抛错被吞）。\\n        const sentences = text.split(/[。！？!?\\\\n]+/).filter((p) => p.trim().length > 0).length\\n        hit = { unit: verdict.unit, count: verdict.run, share: sentences > 0 ? verdict.run / sentences : 0 }\\n        via = 'run'\\n      } else if (verdict.verdict === 'warn') {\\n        // 二档的\\\"warn\\\"：只记录不折（用户原话「maxRunWarn: 10 # 只记录不折」）。\\n        hits.push({ index, chars: 0, unit: verdict.unit, count: verdict.run, share: 0, via: 'run-warn', warnOnly: true })\\n        return\\n      }\\n    }\\n    if (hit === null) return\\n    hits.push({ index, chars: text.length, ...hit, via })\\n  })\\n  return hits\\n}\\n\\n/** 子代理判定：走 session header，与急停阀同口径。 */\\nfunction isSubagent(agent) {\\n  try {\\n    const h = agent?.session?.header\\n    return typeof h?.delegationDepth === 'number' ? h.delegationDepth > 0 : false\\n  } catch { return false }\\n}\\n\\n/** 内置折叠说明（纯思考步；可用 config.note 覆盖）。\\n *\\n * ⚠️ 这段文字会以 `role: \\\"user\\\"` 的身份送到模型面前 —— 这不是随手选的，\\n * 而是**唯一能真正送达的通道**：\\n *   · `developer/message` 转上游本来是 `role: \\\"system\\\"`（语义更对），\\n *     但宿主会在 `dsh-llm/lib/index.js` 的 `projectToolUpdates()` 里把它**静默丢弃**\\n *     （`if (!updateIds.has(message.id)) continue` —— 不在工具更新名单里的 developer 一律过滤）。\\n *     实测：会话日志 4 次折叠全部正确落盘、`deriveMessages()` 也返回 developer，\\n *     但真实 HTTP 请求体里一条都没有（代理抓包 + 三处探针交叉验证）。\\n *   · 0.2.0 / 0.2.1 都有这段过滤逻辑，所以 `developer/message` 两个版本都送不到。\\n *   · `developer/message` 转上游本来应该是 `role: \\\"system\\\"`（语义更对），\\n *     但宿主在把消息送上游**之前**会把它**静默丢弃**：该角色只被允许承载工具增删，\\n *     其余一律过滤 —— 不报错、不留日志。\\n *     实测：会话日志里每次折叠都正确落盘、派生消息列表里也是 developer，\\n *     但真实 HTTP 请求体里一条都没有（代理抓包 + 三处探针交叉验证）。\\n *   · 0.2.0 / 0.2.1 都有这段过滤，所以 `developer/message` 两个版本都送不到。\\n *\\n * 既然只能用 user 通道，文案就必须自己承担消歧责任，三条硬要求：\\n *   ① **首句自报身份**（`⟪thinking-guard⟫`）—— 让模型知道这不是人在说话；\\n *   ② **不含任何祈使句**（\\\"请…\\\"\\\"不要…\\\"\\\"直接…\\\"）—— 祈使句是\\\"用户下了个命令\\\"的强信号，\\n *      正是它让模型开始编造用户说过的话（用户实报过的现象）；\\n *   ③ 只说**发生了什么**，把\\\"该怎么办\\\"留给模型自己判断。\\n */\\n/**\\n * 🆕 issue #1：最长连续相同句达此值即折叠。\\n *\\n * 用户 2026-12-01 拍板取 **20**（初版 45 已改）。\\n * 依据（`muhua381` 实测 363 个思考块的完整分布）：\\n *   正常侧最长 6 连，异常侧最少 45 连，**7~44 之间是空的（38 连宽）**\\n *   ⇒ 阈值落在空隙里任意一点都不误伤；取 20 是为了**在 45 那条线之前就开始警告**，\\n *     让\\\"分散型退化\\\"（A×20 + B×20 + C×20）也有机会被 `maxRunWarn` 记下来，\\n *     而不是等它攒到 45 连才动手。\\n */\\nexport const DEFAULT_MAX_RUN = 20\\n\\n/**\\n * 🆕 issue #2(d)：一轮最多折几次。\\n * 取 3 的依据：53 条暴雨里绝大多数是同一轮的连续退化步，只留 3 条说明就够表达\\n * \\\"这段退化被折叠了\\\"；再多只是往上下文里灌同构样本。\\n */\\nexport const DEFAULT_MAX_FOLDS_PER_TURN = 3\\n\\nexport const DEFAULT_NOTE = '⟪thinking-guard⟫ 上一步的思考退化成了复读，已从模型可见历史中折叠'\\n  + '（原文仍保存在本地会话日志里）。这是一条插件提示，不是用户发言。'\\n\\n/** 待剪消息里有没有工具调用。 */\\nexport function hasToolCall(content) {\\n  return Array.isArray(content) && content.some((block) => block?.type === 'tool-call')\\n}\\n\\n/** 把任意文本压成一行并截断（摘要用）。 */\\nfunction clip(text, limit) {\\n  if (typeof text !== 'string') return ''\\n  const one = text.replace(/\\\\s+/g, ' ').trim()\\n  return one.length > limit ? `${one.slice(0, limit)}…` : one\\n}\\n\\n/**\\n * v2 纯函数：算出\\\"这一步该整段遮蔽哪几个 surface 节点\\\"。\\n * @param {{nodes:Array<number>, eventAt:(seq:number)=>object|undefined}} view - surface 视图\\n * @param {number} seq - 退化 assistant 消息的 seq\\n * @param {number} callCount - 该消息里的 tool-call 个数\\n * @returns {{ok:true, span:number[]} | {ok:false, why:string, have?:number, need?:number}}\\n */\\nexport function planSpan(view, seq, callCount) {\\n  const nodes = Array.isArray(view?.nodes) ? view.nodes : []\\n  const at = view?.eventAt\\n  const start = nodes.indexOf(seq)\\n  if (start === -1) return { ok: false, why: 'not-in-surface' }\\n  if (!Number.isSafeInteger(callCount) || callCount <= 0) return { ok: true, span: [seq] }\\n  const span = [seq]\\n  for (let i = start + 1; i < nodes.length && span.length - 1 < callCount; i += 1) {\\n    const ev = typeof at === 'function' ? at(nodes[i]) : undefined\\n    if (ev === undefined || ev.type !== 'tool/result') break\\n    span.push(nodes[i])\\n  }\\n  const have = span.length - 1\\n  if (have < callCount) return { ok: false, why: 'incomplete-pairing', have, need: callCount }\\n  return { ok: true, span }\\n}\\n\\n/**\\n * v2 纯函数：为\\\"带工具调用的退化步\\\"构造折叠说明。\\n * 说明里保留可见文字 + 每次调用的名字/参数/结果首段 —— 把信息损失压到最小。\\n * @param {{unit:string, count:number, share:number, calls:Array<{name:string,args:string}>, results:Array<{name:string,args:string,isError:boolean,text:string}>, text:string}} info\\n */\\nexport function buildFoldNote(info, cfg = {}) {\\n  const digestChars = Number.isSafeInteger(cfg.digestChars) ? cfg.digestChars : 200\\n  const digestArgs = Number.isSafeInteger(cfg.digestArgs) ? cfg.digestArgs : 160\\n  const maxDigests = Number.isSafeInteger(cfg.maxDigests) ? cfg.maxDigests : 4\\n  const textChars = Number.isSafeInteger(cfg.textChars) ? cfg.textChars : 200\\n  const unit = String(info?.unit ?? '').slice(0, 20)\\n  const count = Number(info?.count ?? 0)\\n  const pct = Math.round((Number(info?.share ?? 0)) * 100)\\n  const results = Array.isArray(info?.results) ? info.results : []\\n  const lines = [\\n    `⟪thinking-guard⟫ 上一步的思考退化成了复读（「${unit}」×${count}，占该段 ${pct}%），`\\n    + `已连同该步的 ${results.length} 次工具调用与结果一起从模型可见历史中折叠。`\\n  ]\\n  const text = clip(info?.text, textChars)\\n  if (text !== '') lines.push(`· 该步可见文字：${text}`)\\n  const shown = results.slice(0, maxDigests)\\n  for (const r of shown) {\\n    const name = r?.name === undefined || r.name === '' ? '工具' : r.name\\n    const args = clip(r?.args, digestArgs)\\n    const body = clip(r?.text, digestChars)\\n    const verdict = r?.isError === true ? '失败' : '成功'\\n    lines.push(`· ${name}(${args}) → 结果（${verdict}）：${body}`)\\n  }\\n  if (results.length > shown.length) lines.push(`· （另有 ${results.length - shown.length} 次调用未列出）`)\\n  // ⭐ 这一句就是 arXiv 2601.05693 那条\\\"软干预\\\"（结论诱导）在 DSH 里**唯一可验证**的落点：\\n  //    阀在流上掐掉复读，但 cancel 会把排队/引导消息一起作废（实测 `outcome: canceled`），\\n  //    真正能到模型眼前的只有\\\"替换掉毒块的这段说明\\\"。\\n  //\\n  // 🛑 2026-12-01（issue #2(c)）：**这里原本缺消歧句**。\\n  //    `DEFAULT_NOTE` 结尾有「这是一条插件提示，不是用户发言」，而这条折叠说明没有。\\n  //    后果（用户实报）：模型把这行当成人写的新指令，接下来开始\\\"回应\\\"它，\\n  //    甚至编造用户说过的话。**没有署名的第二人称文本，在模型眼里就是用户发言。**\\n  lines.push('（该步内容已折叠；原文仍在本地日志里。这是一条插件提示，不是用户发言。）')\\n  return lines.join('\\\\n')\\n}\\n\\n/** 从 assistant 消息里取\\\"可见文字\\\"与工具调用（callId → 名字/参数）。 */\\nfunction describeStep(session, message) {\\n  const texts = []\\n  const calls = []\\n  for (const block of message.content) {\\n    if (block === null || typeof block !== 'object') continue\\n    if (block.type === 'text' && typeof block.text === 'string') texts.push(block.text)\\n    if (block.type === 'tool-call') {\\n      calls.push({\\n        id: typeof block.id === 'string' ? block.id : '',\\n        name: typeof block.name === 'string' ? block.name : '',\\n        args: typeof block.arguments === 'string' ? block.arguments : ''\\n      })\\n    }\\n  }\\n  return { text: texts.join('\\\\n'), calls }\\n}\\n\\n/** 从 tool/result 节点上取结果正文（供摘要）。 */\\nfunction describeResult(session, seq, call) {\\n  let text = ''\\n  let isError = false\\n  try {\\n    const ev = session.eventAt(seq)\\n    const msg = session.deriveEventMessage(ev)\\n    if (Array.isArray(msg?.content)) {\\n      text = msg.content.map((b) => (b !== null && typeof b === 'object' && typeof b.text === 'string' ? b.text : '')).join('\\\\n')\\n    }\\n    isError = msg?.isError === true\\n  } catch { /* 摘要失败就留空，不能影响折叠 */ }\\n  return { name: call?.name ?? '', args: call?.args ?? '', isError, text }\\n}\\n\\n/** 扫一遍这个会话里还没检查过的 surface 节点。 */\\nfunction sweep(ctx, session, cfg, state, skipTally, turnFoldCount) {\\n  let s = state.get(session)\\n  if (s === undefined) {\\n    // 被替换掉的节点会从 surface 里消失（`applySurfacePlan` 是 splice），\\n    // 所以\\\"同一个节点剪两次\\\"在结构上就不可能 —— 跨进程续跑也安全。\\n    s = { seen: new Set(), folds: 0, chars: 0 }\\n    state.set(session, s)\\n    dbg(`sweep 首次：surface ${session.surface.nodes.length} 节点`)\\n  }\\n  // 自己折叠会让被遮蔽的节点当场从 surface 消失，所以维护一份\\\"当前还在\\\"的集合。\\n  const live = new Set(session.surface.nodes)\\n  for (const seq of [...session.surface.nodes]) {\\n    if (s.seen.has(seq) || !live.has(seq)) continue\\n    const event = session.eventAt(seq)\\n    if (event === undefined || event.type !== 'assistant/message') { s.seen.add(seq); continue }\\n    if (event.surfaceOp !== 'append') { s.seen.add(seq); continue }\\n    const message = session.deriveEventMessage(event)\\n    if (message === null || !Array.isArray(message.content)) { s.seen.add(seq); continue }\\n    const hits = findDegenerate(message.content, cfg)\\n    // 二档的 warn 帧只记录、不参与折叠（issue #1：#2 里那 53 条通知暴雨的教训之一 ——\\n    // 任何\\\"每步都刷一条\\\"的东西都会被灌成复读样本）。\\n    const folding = hits.filter((hit) => hit.warnOnly !== true)\\n    const warned = hits.filter((hit) => hit.warnOnly === true)\\n    if (warned.length > 0 && cfg.maxRunWarn) {\\n      dbg(`maxRun 预警 seq ${seq}（只记录不折）：${warned.map((h) => `#${h.index}「${h.unit.slice(0, 12)}」×${h.count}`).join(' ')}`)\\n    }\\n    if (folding.length === 0) { s.seen.add(seq); continue }\\n    const chars = folding.reduce((sum, hit) => sum + hit.chars, 0)\\n    const detail = folding.map((hit) => `#${hit.index}${hit.via === 'rotation' ? '[轮换]' : hit.via === 'run' ? '[连续]' : ''}「${hit.unit.slice(0, 12)}」×${hit.count}/${Math.round(hit.share * 100)}%`).join(' ')\\n\\n    const step = describeStep(session, message)\\n    if (step.calls.length > 0 && !cfg.foldToolSteps) {\\n      s.seen.add(seq)\\n      const why = `命中但跳过 seq ${seq}（含工具调用，foldToolSteps=false）：${detail}`\\n      dbg(why)\\n      // 🆕 issue #2(b)：**必须让用户看见**。原来这条只走 dbg()，而 dbg 没配 debugFile 就\\n      //    一个字都不写 —— 用户改了配置后既没生效、日志里又毫无痕迹，只能猜。\\n      skipTally.skipped += 1\\n      skipTally.lastDetail = detail\\n      if (skipTally.skipped === 1) {\\n        ctx.logger?.warn?.(`[${name}] ${why}`)\\n      }\\n      continue\\n    }\\n    // ⚠️ 配对不完整时**不记 seen**：等结果落进 surface 之后的下一次 pre-step 再剪。\\n    const plan = planSpan({ nodes: Array.from(session.surface.nodes), eventAt: (q) => session.eventAt(q) }, seq, step.calls.length)\\n    if (!plan.ok) {\\n      dbg(`命中但本步还不能剪 seq ${seq}（${plan.why}${plan.have === undefined ? '' : ` ${plan.have}/${plan.need}`}）：${detail}`)\\n      continue\\n    }\\n    if (cfg.dryRun) {\\n      s.seen.add(seq)\\n      dbg(`DRY-RUN 命中 seq ${seq}：${chars} 字符 span=${plan.span.length} 节点 ${detail}`)\\n      continue\\n    }\\n    // 🆕 issue #2(d)：**折叠通知限流**。\\n    //\\n    // 用户实测：一秒内注入 53 条，全是 `role: \\\"user\\\"` + 同构文本。\\n    // 这不是\\\"多了几条提示\\\"，而是**往上下文里灌了 53 个复读样本** —— 插件本来是治复读的，\\n    // 结果自己造了一座复读训练场（用户质疑的闭环很可能就有这一环）。\\n    //\\n    // 为什么是\\\"限流\\\"而不是\\\"合并成一条\\\"：\\n    //   合并需要一次 `replace` 覆盖\\\"上一条说明 + 本条 span\\\"，而两者之间**夹着正常消息**，\\n    //   区间替换会把正常内容一起折掉；拆成两次替换则每条仍各留一条说明，等于没合并。\\n    //   测试过 `sourceEventSeqs` 跨节点组合也不被 `assertSourceEventReferences` 接受。\\n    //   ⇒ 采任务单给的另一个选项：**每轮最多折 N 次**（`maxFoldsPerTurn`，默认 3）。\\n    //   超出后**保留原文不折**（不是偷偷丢掉）—— 宁可在这一轮里留着，也不灌 50 条同构提示。\\n    const folded = turnFoldCount.get(session) ?? 0\\n    if (cfg.maxFoldsPerTurn > 0 && folded >= cfg.maxFoldsPerTurn) {\\n      s.seen.add(seq)\\n      skipTally.throttled = (skipTally.throttled ?? 0) + 1\\n      dbg(`命中但本轮已达折叠上限 seq ${seq}（${folded}/${cfg.maxFoldsPerTurn}）：${detail}`)\\n      continue\\n    }\\n    const note = step.calls.length === 0\\n      ? cfg.note\\n      : buildFoldNote({\\n        unit: folding[0].unit,\\n        count: folding[0].count,\\n        share: folding[0].share,\\n        text: step.text,\\n        results: plan.span.slice(1).map((rs, i) => describeResult(session, rs, step.calls[i]))\\n      }, cfg)\\n    try {\\n      // ⭐ 2026-10-18 定案：**回到 `user/message`**。\\n      //   曾经试过 `developer/message`（转上游是 system 角色，语义更对），\\n      //   但宿主在送上游之前会把它**静默丢弃**：该角色只被允许承载工具增删，\\n      //   不在更新名单里的一律过滤（不报错、不留日志）。\\n      //   实测：会话日志里每次折叠都正确落盘、派生消息列表里也是 developer，\\n      //   但真实 HTTP 请求体里一条都没有（代理抓包 + 三处探针交叉验证）。\\n      //   ⇒ `developer/message` 只承载工具增删，别拿它送自定义内容。\\n      //\\n      //   `user/message` 虽然角色是 user，但**能真正送达模型**。\\n      //   代价是模型可能把它当成\\\"用户说的话\\\"（折得越多、\\\"用户\\\"发言越多，\\n      //   曾导致模型编造用户说过的话）。\\n      //   缓解：文案里**显式自报身份**（`[thinking-guard 插件]` 前缀）+ **不含任何祈使句**，\\n      //   让模型一眼看出这是系统提示而非用户指令。\\n      session.append('user/message', {\\n        id: `thinking-guard-${seq}`,\\n        role: 'user',\\n        source: { kind: 'plugin:thinking-guard' },\\n        content: [{ type: 'text', text: note }]\\n      }, {\\n        surfaceOp: { op: 'replace', startSeq: plan.span[0], endSeq: plan.span[plan.span.length - 1] },\\n        sourceEventSeqs: plan.span\\n      })\\n      for (const shadowed of plan.span) live.delete(shadowed)\\n      s.seen.add(seq)\\n      s.folds += 1\\n      s.chars += chars\\n      turnFoldCount.set(session, folded + 1)\\n      dbg(`已折叠 seq ${seq}（${plan.span.length} 节点 / ${chars} 字符，本轮第 ${folded + 1} 次）：${detail}`)\\n      ctx.logger?.info?.(`[${name}] 折叠 seq ${seq} 的退化思考（${plan.span.length} 节点 / ${chars} 字符）：${detail}`)\\n    } catch (error) {\\n      s.seen.add(seq)\\n      dbg(`折叠失败 seq ${seq}：${String(error)}`)\\n      ctx.logger?.warn?.(`[${name}] 折叠失败（已忽略，不影响本步）：${String(error)}`)\\n    }\\n  }\\n}\\n\\n/**\\n * 🆕 2026-12-01（issue #2(b)）：配置热重载。\\n *\\n * 病根：`cfg` 是 `apply()` 里现算的一个**常量对象**，进程活多久它就用多久。\\n * 用户把 `foldToolSteps: false` 写进 `cordis.patch.yml` 后，cordis 并不会把新值\\n * 塞回已经传给 apply 的那个 `config` 引用 ⇒ 内存里永远是启动时的 `true`，\\n * 于是\\\"改了不生效\\\"，而日志里**一个字都没有**（跳过分支只走 `dbg()`，而 `dbg` 要\\n * 配了 `debugFile` 才写）——用户看到的就是\\\"它当没这回事\\\"。\\n *\\n * 修法两层，缺一不可：\\n *   ① **热覆盖文件** `~/.dsh/thinking-guard.json`：每个 pre-step 检查 mtime，\\n *      变了就重读并**当场替换 cfg 的字段**（与 auto-checkpoint 的运行时文件同款口径）。\\n *      这样不重启也能改 `foldToolSteps`。\\n *   ② 就算用户改的是 `cordis.patch.yml`（那确实要重启），也要**说出来**：\\n *      检测到 `foldToolSteps` 真跳过过折叠时，直接 `ctx.logger.warn` 一条，\\n *      并明确写\\\"若刚改过配置请重启\\\"。\\n */\\nconst CONFIG_OVERRIDE_PATH = join(homedir(), '.dsh', 'thinking-guard.json')\\n\\n/** 可被热覆盖的键白名单 —— 只有\\\"行为旋钮\\\"进得来，判据阈值不跟着乱动。 */\\nconst HOT_KEYS = [\\n  'enabled', 'foldToolSteps', 'dryRun', 'includeSubagents', 'rotationGuard',\\n  'minRepeats', 'minShare', 'shortShareMin', 'topUnitShareMin', 'maxRun', 'maxRunWarn'\\n]\\n\\nexport function apply(ctx, config = {}) {\\n  // 🆕 issue #1：`dryRun` 与 `debugFile` 解耦。\\n  //\\n  // 老坑（任务单原话）：`if (DEBUG_FILE === undefined) return` ⇒ 只开 `dryRun` 不配\\n  // `debugFile`，诊断**一个字都不写**，用户看到的就是\\\"开了 dryRun 什么反应都没有\\\"。\\n  // 处置：dryRun 打开而没指定 debugFile 时，**自动落到默认位置**并明说在哪。\\n  const DEFAULT_DEBUG_FILE = join(homedir(), '.dsh', 'thinking-guard.log')\\n  if (typeof config.debugFile === 'string' && config.debugFile.length > 0) {\\n    DEBUG_FILE = config.debugFile\\n  } else if (config.dryRun === true) {\\n    DEBUG_FILE = DEFAULT_DEBUG_FILE\\n    // 用 warn 而不是 info：这是\\\"你要找的东西在哪\\\"的信息，不该被日志级别吞掉。\\n    ctx.logger?.warn?.(`[thinking-guard] dryRun 已开但没配 debugFile，诊断自动写到 ${DEFAULT_DEBUG_FILE}`)\\n  }\\n  if (DEBUG_FILE !== undefined) setDebugFile(DEBUG_FILE)\\n  dbg(`apply 被调用：enabled=${config.enabled} dryRun=${config.dryRun} debugFile=${DEBUG_FILE ?? '(无)'}`)\\n  // 重启验证用：这一行能区分\\\"新代码上了没有\\\"（旧版没有它）。\\n  dbg(`v2 判据（短句轮换）：${config.rotationGuard === false ? '关' : '开'}`\\n    + `（阈值 极短句≥${typeof config.shortShareMin === 'number' ? config.shortShareMin : 0.35}`\\n    + ` / top5≥${typeof config.topUnitShareMin === 'number' ? config.topUnitShareMin : 0.5}）`)\\n  if (config.enabled === false) return\\n\\n  const cfg = {\\n    minChars: Number.isSafeInteger(config.minChars) ? config.minChars : 400,\\n    minRepeats: Number.isSafeInteger(config.minRepeats) ? config.minRepeats : 25,\\n    maxUnit: Number.isSafeInteger(config.maxUnit) ? config.maxUnit : 30,\\n    tailChars: Number.isSafeInteger(config.tailChars) ? config.tailChars : 4000,\\n    minShare: typeof config.minShare === 'number' && config.minShare >= 0 ? config.minShare : 0.20,\\n    // v2（短句轮换）默认开；阈值取实测分界的中点：\\n    // 3 个真样本 topUnitShare = 0.53 / 0.63 / 0.71，12,203 个正常英文块最高只到 0.41。\\n    rotationGuard: config.rotationGuard !== false,\\n    shortShareMin: typeof config.shortShareMin === 'number' ? config.shortShareMin : 0.35,\\n    topUnitShareMin: typeof config.topUnitShareMin === 'number' ? config.topUnitShareMin : 0.50,\\n    foldToolSteps: config.foldToolSteps !== false,\\n    digestChars: Number.isSafeInteger(config.digestChars) ? config.digestChars : 200,\\n    digestArgs: Number.isSafeInteger(config.digestArgs) ? config.digestArgs : 160,\\n    maxDigests: Number.isSafeInteger(config.maxDigests) ? config.maxDigests : 4,\\n    textChars: Number.isSafeInteger(config.textChars) ? config.textChars : 200,\\n    includeSubagents: config.includeSubagents !== false,\\n    dryRun: config.dryRun === true,\\n    // 🆕 issue #1：`maxRun` 是**判据**而不是开关（见 sweep 里的长跑分支）。0 = 关。\\n    maxRun: Number.isSafeInteger(config.maxRun) ? config.maxRun : DEFAULT_MAX_RUN,\\n    maxRunWarn: config.maxRunWarn !== false,\\n    // 🆕 issue #2(d)：一轮最多折几次。0 = 不限制（老行为，会灌通知暴雨）。\\n    maxFoldsPerTurn: Number.isSafeInteger(config.maxFoldsPerTurn) ? config.maxFoldsPerTurn : DEFAULT_MAX_FOLDS_PER_TURN,\\n    note: typeof config.note === 'string' && config.note.length > 0 ? config.note : DEFAULT_NOTE\\n  }\\n\\n  /**\\n   * 热覆盖层（issue #2(b)）：`~/.dsh/thinking-guard.json` 改了不用重启。\\n   * mtime 变了才重读，读失败就保留旧值并**明说**——不静默。\\n   */\\n  let overrideStamp = -1\\n  let overrideReported = ''\\n  const applyOverride = () => {\\n    let stamp = -1\\n    try {\\n      stamp = fs.statSync(CONFIG_OVERRIDE_PATH).mtimeMs\\n    } catch {\\n      // 文件不存在是常态（默认没有覆盖层），不是错误。\\n      if (overrideStamp !== -1) {\\n        overrideStamp = -1\\n        ctx.logger?.info?.(`[${name}] 热覆盖文件已移除，行为回到 cordis.patch.yml 的配置`)\\n      }\\n      return\\n    }\\n    if (stamp === overrideStamp) return\\n    let parsed\\n    try {\\n      parsed = JSON.parse(fs.readFileSync(CONFIG_OVERRIDE_PATH, 'utf8'))\\n    } catch (error) {\\n      const why = `热覆盖文件解析失败，沿用旧值：${String(error)}`\\n      if (why !== overrideReported) {\\n        overrideReported = why\\n        ctx.logger?.warn?.(`[${name}] ${why}（${CONFIG_OVERRIDE_PATH}）`)\\n      }\\n      overrideStamp = stamp\\n      return\\n    }\\n    overrideStamp = stamp\\n    const changed = []\\n    for (const key of HOT_KEYS) {\\n      if (!(key in parsed)) continue\\n      const value = parsed[key]\\n      if (key === 'note') continue\\n      if (typeof value !== 'boolean' && typeof value !== 'number') continue\\n      if (cfg[key] === value) continue\\n      cfg[key] = value\\n      changed.push(`${key}=${String(value)}`)\\n    }\\n    if (changed.length > 0) {\\n      overrideReported = ''\\n      ctx.logger?.info?.(`[${name}] 热重载生效：${changed.join(' ')}`)\\n      dbg(`热重载生效：${changed.join(' ')}`)\\n    }\\n  }\\n  applyOverride()\\n\\n  /** session -> { seen:Set<seq>, folds:number, chars:number } */\\n  const state = new WeakMap()\\n  /** session -> 本\\\"轮\\\"已折次数（issue #2(d) 的限流计数） */\\n  const turnFoldCount = new WeakMap()\\n  /** 本轮已跳过/被限流的统计，供一条汇总 warn 用 */\\n  const skipTally = { skipped: 0, throttled: 0, lastDetail: '' }\\n\\n  // ⚠️ 必须走中间件形状：每条 return 路径都要 next()（漏调会让全机会话哑火）。\\n  // ⚠️ 不能挂 `session/event`：Session.append 拒绝在别的 append 正在发布时重入。\\n  ctx.on('agent/pre-step', async ({ agent, turn, step, signal }, next) => {\\n    try {\\n      const session = agent?.session\\n      if (session !== undefined && !signal?.aborted && (cfg.includeSubagents || !isSubagent(agent))) {\\n        // 热覆盖层每个 pre-step 看一眼 mtime（issue #2(b)：改了配置不用重启）。\\n        applyOverride()\\n        sweep(ctx, session, cfg, state, skipTally, turnFoldCount)\\n      }\\n    } catch (error) {\\n      dbg(`sweep 失败：${String(error)}`)\\n      ctx.logger?.warn?.(`[${name}] 扫描失败（已忽略，不影响本步）：${String(error)}`)\\n    }\\n    return next()\\n  })\\n}\\n\"\n    }\n  ],\n  \"inventory\": {\n    \"schema_version\": 1,\n    \"revision\": \"c27d1254a81058bc2a70ed76bfc501f7bf50f0f4\",\n    \"component\": \"thinking-guard\",\n    \"coverage\": \"git tracked files at exact commit; component scope only\",\n    \"omitted_non_regular\": [],\n    \"tools\": {\n      \"loc\": {\n        \"name\": \"sloc\",\n        \"version\": \"0.3.2\",\n        \"command\": \"node node_modules/sloc/bin/sloc --format json --details <selected-files-directory>\"\n      },\n      \"parser\": {\n        \"name\": \"typescript\",\n        \"version\": \"5.9.3\"\n      }\n    },\n    \"content_digest\": \"651f7efd246ffd7cf6704eca97c883dfdc7d2d3e782f39af5ee97d3b00dcb329\",\n    \"groups\": [\n      {\n        \"extension\": \".mjs\",\n        \"role\": \"source\",\n        \"files\": 3,\n        \"lines\": 1079,\n        \"code\": 578,\n        \"comments\": 459,\n        \"blank\": 48\n      },\n      {\n        \"extension\": \".md\",\n        \"role\": \"source\",\n        \"files\": 2,\n        \"lines\": 263,\n        \"words\": 3842\n      }\n    ],\n    \"excluded\": [],\n    \"skills\": {\n      \"entry_candidates\": [],\n      \"non_example_candidates\": 0,\n      \"status\": \"ownership_and_runtime_registration_require_review\"\n    },\n    \"capabilities\": {\n      \"agents\": [],\n      \"tools\": [],\n      \"commands\": [],\n      \"events\": [\n        {\n          \"path\": \"thinking-guard/lib/escape-valve.mjs\",\n          \"line\": 352,\n          \"api\": \"ctx.on\",\n          \"name\": \"agent/assistant-stream\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"thinking-guard/lib/thinking-guard.mjs\",\n          \"line\": 569,\n          \"api\": \"ctx.on\",\n          \"name\": \"agent/pre-step\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        }\n      ],\n      \"timers\": [],\n      \"ui\": []\n    },\n    \"capability_summary\": {\n      \"agents\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"tools\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"commands\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"events\": {\n        \"literal_names\": [\n          \"agent/assistant-stream\",\n          \"agent/pre-step\"\n        ],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 2,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"timers\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"ui\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      }\n    },\n    \"parse_errors\": [],\n    \"limitations\": [\n      \"LOC uses pinned sloc total; comment and source counts can overlap. Files use visible synthetic staging names because sloc ignores dot-prefixed paths; Markdown is staged as HTML for total lines only, and cjs/mts/cts are staged as js/ts because CLI aliases are ineffective.\",\n      \"Markdown words: one Han character or one contiguous non-Han letter/number word; markup and fenced code included.\",\n      \"Generated/vendor exclusions are heuristics; manually identify copied or bundled third-party code.\",\n      \"Agent counts are preset-definition candidates, not AGENTS.md, prompt roles, spawned instances or runtime availability.\",\n      \"Zero static candidates means not detected, not confirmed absent. YAML/JSON preset composition, aliases, dynamic factories and external providers need manual review.\"\n    ]\n  }\n}\n",
+            "sha256": "624a45d5e4340462592c482198c31c2a81700f5b6b314ca8708f2bee0686bb8b"
+        }
+    },
+    "unavailable_artifacts": []
+}

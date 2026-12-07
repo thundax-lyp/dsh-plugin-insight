@@ -1,0 +1,447 @@
+{
+    "schema_version": 4,
+    "id": "33a01dd8532f0845eca546f6bc7578c7",
+    "identity": "github:1416728757:root",
+    "slug": "liyupi--memecub",
+    "data": {
+        "catalog.plugins": {
+            "id": "github:1416728757:root",
+            "repository_id": 1416728757,
+            "component_id": "root",
+            "repository": "liyupi/memecub",
+            "path": "",
+            "aliases": [],
+            "name": "Memecub",
+            "entry_type": "plugin",
+            "technical_category": "tools-integration",
+            "business_category": "content-creation",
+            "tags": [],
+            "availability": "unknown",
+            "research_depth": "source",
+            "fingerprints": {
+                "directory": "b3e73f7ba219635656a9f2e231f456bed8d0d0170daa4bbc16237bc3cd7938c4",
+                "code": "4f9a0d0adf4aa2837c0f55590e49cc2a2f8fd8f0",
+                "maintenance": "92cf2301a75984ae969ce72c3597a1c5984761b262b5860430f1f3a7d187bfc8"
+            },
+            "sources": [
+                {
+                    "id": "2026-12-07-01-github-1416728757-root-directory-0",
+                    "url": "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin",
+                    "revision": "9dd2d8e54f1f69150042be8d15e1c8b95afabe1b",
+                    "retrieved_at": "2026-12-07T02:59:30.091Z",
+                    "membership": "present"
+                }
+            ],
+            "evidence": [
+                {
+                    "id": "2026-12-07-01-github-1416728757-root-author",
+                    "kind": "author_claim",
+                    "url": "https://github.com/liyupi/memecub/blob/4f9a0d0adf4aa2837c0f55590e49cc2a2f8fd8f0/README.md",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/liyupi/memecub",
+                            "commit": "4f9a0d0adf4aa2837c0f55590e49cc2a2f8fd8f0",
+                            "path": "README.md",
+                            "content_sha256": "20738f6f2e1eef6d067551b734186e1d821863a790c63c47b5da21f47a8c0704"
+                        }
+                    ],
+                    "revision": "4f9a0d0adf4aa2837c0f55590e49cc2a2f8fd8f0",
+                    "captured_at": "2026-12-07T02:59:30.091Z",
+                    "summary": "在 DSH 中连接远程表情图库，按情绪找图，在文章中插入带来源与署名信息的 Markdown。",
+                    "artifact": "data/runs/2026-12-07-01/liyupi--memecub/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "功能摘要根据作者固定版本材料归纳，不是逐字引文或独立效果验证。"
+                    ]
+                },
+                {
+                    "id": "2026-12-07-01-github-1416728757-root-source",
+                    "kind": "source_inspection",
+                    "url": "https://github.com/liyupi/memecub/blob/4f9a0d0adf4aa2837c0f55590e49cc2a2f8fd8f0/README.md",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/liyupi/memecub",
+                            "commit": "4f9a0d0adf4aa2837c0f55590e49cc2a2f8fd8f0",
+                            "path": "README.md",
+                            "content_sha256": "20738f6f2e1eef6d067551b734186e1d821863a790c63c47b5da21f47a8c0704"
+                        },
+                        {
+                            "repository_url": "https://github.com/liyupi/memecub",
+                            "commit": "4f9a0d0adf4aa2837c0f55590e49cc2a2f8fd8f0",
+                            "path": "cordis.patch.yml",
+                            "content_sha256": "6087a229de9f9e2ac132433031a8b47854120328abf8344165cbefe1db5ac3b9"
+                        },
+                        {
+                            "repository_url": "https://github.com/liyupi/memecub",
+                            "commit": "4f9a0d0adf4aa2837c0f55590e49cc2a2f8fd8f0",
+                            "path": "dsh/index.js",
+                            "content_sha256": "d234efb405ec6b99baf6e6348681c8133ba85e1f0dc731f3635ecd7c4c03e79e"
+                        },
+                        {
+                            "repository_url": "https://github.com/liyupi/memecub",
+                            "commit": "4f9a0d0adf4aa2837c0f55590e49cc2a2f8fd8f0",
+                            "path": "package.json",
+                            "content_sha256": "4f2c2e8fde34c06c03e41ee78555585d56db401df4baf8100883fa766724c464"
+                        },
+                        {
+                            "repository_url": "https://github.com/liyupi/memecub",
+                            "commit": "4f9a0d0adf4aa2837c0f55590e49cc2a2f8fd8f0",
+                            "path": "skills/memecub/SKILL.md",
+                            "content_sha256": "0d129c96801dc7dec894992b40ca023f17dd9a0fdc0a538c5294659678114b48"
+                        }
+                    ],
+                    "revision": "4f9a0d0adf4aa2837c0f55590e49cc2a2f8fd8f0",
+                    "captured_at": "2026-12-07T02:59:30.091Z",
+                    "summary": "核查 README.md、cordis.patch.yml、dsh/index.js、package.json、skills/memecub/SKILL.md；DSH profile 挂远程 MCP，宿主同步注册自带的配图技能。",
+                    "artifact": "data/runs/2026-12-07-01/liyupi--memecub/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "固定根包的 DSH 技能、远端连接方式和配图约定。未连接远端服务、发送文章或验证图片许可。",
+                        "只执行本工程的统计和结构验证；没有执行目标插件、测试、安装或真实宿主验收。",
+                        "GitHub/npm 活跃度只作采集背景，未核实独立用户采用或同条件收益对照。"
+                    ]
+                }
+            ],
+            "findings": [
+                {
+                    "id": "scenario",
+                    "topic": "positioning",
+                    "basis": "interpretation",
+                    "text": "公开中文稿件的编辑和内容运营。",
+                    "evidence_ids": [
+                        "2026-12-07-01-github-1416728757-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1416728757:root",
+                            "area": "code",
+                            "fingerprint": "4f9a0d0adf4aa2837c0f55590e49cc2a2f8fd8f0"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-07T02:59:30.091Z",
+                    "status": "current"
+                },
+                {
+                    "id": "mechanism",
+                    "topic": "mechanism",
+                    "basis": "supported",
+                    "text": "DSH profile 挂远程 MCP，宿主同步注册自带的配图技能。",
+                    "evidence_ids": [
+                        "2026-12-07-01-github-1416728757-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1416728757:root",
+                            "area": "code",
+                            "fingerprint": "4f9a0d0adf4aa2837c0f55590e49cc2a2f8fd8f0"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-07T02:59:30.091Z",
+                    "status": "current"
+                },
+                {
+                    "id": "scope",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "固定根包的 DSH 技能、远端连接方式和配图约定。未连接远端服务、发送文章或验证图片许可。",
+                    "evidence_ids": [
+                        "2026-12-07-01-github-1416728757-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1416728757:root",
+                            "area": "code",
+                            "fingerprint": "4f9a0d0adf4aa2837c0f55590e49cc2a2f8fd8f0"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-07T02:59:30.091Z",
+                    "status": "current"
+                },
+                {
+                    "id": "distribution",
+                    "topic": "engineering",
+                    "basis": "supported",
+                    "text": "根包声明 dsh 和技能文件，未检查实际发布包。",
+                    "evidence_ids": [
+                        "2026-12-07-01-github-1416728757-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1416728757:root",
+                            "area": "code",
+                            "fingerprint": "4f9a0d0adf4aa2837c0f55590e49cc2a2f8fd8f0"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-07T02:59:30.091Z",
+                    "status": "current"
+                },
+                {
+                    "id": "dependencies",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "#### 启动与依赖\n\n| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |\n|---|---|---|---|\n| DSH skills 与远程网络 | 必要 | 挂载技能和素材服务 | 使用手工图库 |\n| 服务账号 | 部分接口 | 整稿或生成 | 普通搜索或手工 |",
+                    "evidence_ids": [
+                        "2026-12-07-01-github-1416728757-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1416728757:root",
+                            "area": "code",
+                            "fingerprint": "4f9a0d0adf4aa2837c0f55590e49cc2a2f8fd8f0"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-07T02:59:30.091Z",
+                    "status": "current"
+                },
+                {
+                    "id": "cost",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "#### 成本\n\n| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |\n|---|---|---|---|\n| 首次 | 按服务额度 | 校对来源 | 无实测 |\n| 持续 | 搜索与制作计费可能不同 | 重查署名及素材有效性 | 以当前服务为准 |",
+                    "evidence_ids": [
+                        "2026-12-07-01-github-1416728757-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1416728757:root",
+                            "area": "code",
+                            "fingerprint": "4f9a0d0adf4aa2837c0f55590e49cc2a2f8fd8f0"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-07T02:59:30.091Z",
+                    "status": "current"
+                },
+                {
+                    "id": "adoption",
+                    "topic": "adoption",
+                    "basis": "interpretation",
+                    "text": "[Q04](#research-q04) 用公开短稿比较三张配图的匹配、出处、署名和编辑时间。",
+                    "evidence_ids": [
+                        "2026-12-07-01-github-1416728757-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1416728757:root",
+                            "area": "code",
+                            "fingerprint": "4f9a0d0adf4aa2837c0f55590e49cc2a2f8fd8f0"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-07T02:59:30.091Z",
+                    "status": "current"
+                },
+                {
+                    "id": "value",
+                    "topic": "business_value",
+                    "basis": "interpretation",
+                    "text": "#### 效果\n\n| 效果项 | 当前证据支持 | 尚不能确定 |\n|---|---|---|\n| 位置与署名 | 作者提供流程与字段 | 真实贴合与许可 |",
+                    "evidence_ids": [
+                        "2026-12-07-01-github-1416728757-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1416728757:root",
+                            "area": "code",
+                            "fingerprint": "4f9a0d0adf4aa2837c0f55590e49cc2a2f8fd8f0"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-07T02:59:30.091Z",
+                    "status": "current"
+                },
+                {
+                    "id": "engineering",
+                    "topic": "engineering",
+                    "basis": "interpretation",
+                    "text": "[Q02](#research-q02) 短查询与整稿匹配的发送范围需要分开核对。",
+                    "evidence_ids": [
+                        "2026-12-07-01-github-1416728757-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1416728757:root",
+                            "area": "code",
+                            "fingerprint": "4f9a0d0adf4aa2837c0f55590e49cc2a2f8fd8f0"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-07T02:59:30.091Z",
+                    "status": "current"
+                },
+                {
+                    "id": "contribution",
+                    "topic": "mechanism",
+                    "basis": "supported",
+                    "text": "[Q01](#research-q01) 技能把配图位置、情绪关键词和带署名的 Markdown 联在一套编辑流程中。",
+                    "evidence_ids": [
+                        "2026-12-07-01-github-1416728757-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1416728757:root",
+                            "area": "code",
+                            "fingerprint": "4f9a0d0adf4aa2837c0f55590e49cc2a2f8fd8f0"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-07T02:59:30.091Z",
+                    "status": "current"
+                },
+                {
+                    "id": "critical_question",
+                    "topic": "limitations",
+                    "basis": "design_limit",
+                    "text": "[Q02](#research-q02) 远端匹配会接收正文，素材来源和授权仍需核对。",
+                    "evidence_ids": [
+                        "2026-12-07-01-github-1416728757-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1416728757:root",
+                            "area": "code",
+                            "fingerprint": "4f9a0d0adf4aa2837c0f55590e49cc2a2f8fd8f0"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-07T02:59:30.091Z",
+                    "status": "current"
+                },
+                {
+                    "id": "innovation_hypothesis",
+                    "topic": "technical_innovation",
+                    "basis": "unverified",
+                    "text": "[Q04](#research-q04) 验证写回前的逐图来源清单能否减少漏查。",
+                    "evidence_ids": [
+                        "2026-12-07-01-github-1416728757-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1416728757:root",
+                            "area": "code",
+                            "fingerprint": "4f9a0d0adf4aa2837c0f55590e49cc2a2f8fd8f0"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-07T02:59:30.091Z",
+                    "status": "current"
+                }
+            ],
+            "last_checked_at": "2026-12-07T02:59:30.091Z",
+            "innovation_scores": {
+                "rubric": "innovation-v1",
+                "revision": "4f9a0d0adf4aa2837c0f55590e49cc2a2f8fd8f0",
+                "reviewed_at": "2026-12-07T02:59:30.091Z",
+                "status": "current",
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1416728757:root",
+                        "area": "code",
+                        "fingerprint": "4f9a0d0adf4aa2837c0f55590e49cc2a2f8fd8f0"
+                    }
+                ],
+                "technical": {
+                    "criteria": {
+                        "novelty": 9,
+                        "mechanism": 8,
+                        "transferability": 10,
+                        "simplification": 8
+                    },
+                    "basis": "interpretation",
+                    "rationale": "常见的 MCP 和技能接入，工作流可移植，主要价值在降低配图与署名整理成本。",
+                    "score": 35,
+                    "evidence_ids": [
+                        "2026-12-07-01-github-1416728757-root-source"
+                    ]
+                },
+                "business": {
+                    "criteria": {
+                        "workflow": 18,
+                        "delivery": 15,
+                        "reach": 5,
+                        "economics": 4
+                    },
+                    "basis": "interpretation",
+                    "rationale": "已有编辑交付约定，覆盖中文反应和稿件配图，尚无采用和节时实测。",
+                    "score": 42,
+                    "evidence_ids": [
+                        "2026-12-07-01-github-1416728757-root-source"
+                    ]
+                }
+            },
+            "recommendation": {
+                "rubric": "adoption-v1",
+                "decision": "trial",
+                "reason": "经常给中文公开文章配图的编辑可以比较三张图的成稿。短查询和返回的署名字段有利于检查每处素材。来源存疑或传输条件不合适时，改用手工找图。",
+                "criteria": {
+                    "scenario": {
+                        "score": 23,
+                        "rationale": "[Q01](#research-q01) 的 SKILL.md:42–52 有明确重复选图场景，高于50%，未证实际需求规模。"
+                    },
+                    "advantage": {
+                        "score": 13,
+                        "rationale": "[Q01](#research-q01) 与 [Q02](#research-q02) 连接署名和成稿，超过简单搜索，缺真实对照。"
+                    },
+                    "evidence": {
+                        "score": 6,
+                        "rationale": "[Q03](#research-q03) 的 cordis.patch.yml:1–9 证实入口，远端排序及输出依赖作者说明。"
+                    },
+                    "cost": {
+                        "score": 10,
+                        "rationale": "[Q02](#research-q02) 有短查询选择，能低成本退出，但来源核验和用量未测。"
+                    }
+                },
+                "score": 52,
+                "revision": "4f9a0d0adf4aa2837c0f55590e49cc2a2f8fd8f0",
+                "reviewed_at": "2026-12-07T02:59:30.091Z",
+                "status": "current",
+                "evaluator": "ai",
+                "evidence_ids": [
+                    "2026-12-07-01-github-1416728757-root-source"
+                ],
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1416728757:root",
+                        "area": "code",
+                        "fingerprint": "4f9a0d0adf4aa2837c0f55590e49cc2a2f8fd8f0"
+                    }
+                ]
+            }
+        },
+        "publication.records": {
+            "id": "github:1416728757:root",
+            "repository": "liyupi/memecub",
+            "path": "",
+            "revision": "4f9a0d0adf4aa2837c0f55590e49cc2a2f8fd8f0",
+            "fingerprints": {
+                "directory": "b3e73f7ba219635656a9f2e231f456bed8d0d0170daa4bbc16237bc3cd7938c4",
+                "code": "4f9a0d0adf4aa2837c0f55590e49cc2a2f8fd8f0",
+                "maintenance": "92cf2301a75984ae969ce72c3597a1c5984761b262b5860430f1f3a7d187bfc8"
+            },
+            "source_urls": [
+                "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin"
+            ],
+            "status": "complete",
+            "checked_at": "2026-12-07T01:58:13Z",
+            "analysis_sha256": "b8b98e69e79d11aac99c704a944e78747fec3ca143169fbf6955a04d57f63440"
+        },
+        "publication.metadata": "data/catalog/liyupi--memecub/meta.json",
+        "publication.summaries": {
+            "text": "在 DSH 中连接远程表情图库，按情绪找图，在文章中插入带来源与署名信息的 Markdown。",
+            "revision": "4f9a0d0adf4aa2837c0f55590e49cc2a2f8fd8f0",
+            "source_url": "https://github.com/liyupi/memecub/blob/4f9a0d0adf4aa2837c0f55590e49cc2a2f8fd8f0/README.md"
+        },
+        "publication.capabilities": {
+            "revision": "4f9a0d0adf4aa2837c0f55590e49cc2a2f8fd8f0",
+            "items": {
+                "Skill": "按情绪查询和插图",
+                "模型工具": "远端素材候选"
+            },
+            "table": "| 能力 | 主要用途 | 使用条件与边界 |\n|---|---|---|\n| 技能 | 组织找图及写回 | 需编辑审稿 |\n| 远程 MCP | 访问素材 | 取决于远端可用性 |"
+        },
+        "publication.advice": {
+            "revision": "4f9a0d0adf4aa2837c0f55590e49cc2a2f8fd8f0",
+            "text": "[Q04](#research-q04) 用公开短稿比较三张配图的匹配、出处、署名和编辑时间。"
+        },
+        "registry": "data/plugins/liyupi--memecub",
+        "reports": "# Memecub\n\n> 在 DSH 中连接远程表情图库，按情绪找图，在文章中插入带来源与署名信息的 Markdown。\n\n## 研究范围\n\n- **仓库**：[liyupi/memecub](https://github.com/liyupi/memecub)\n- **版本号**：1.0.0（[固定提交 4f9a0d0adf4aa2837c0f55590e49cc2a2f8fd8f0](https://github.com/liyupi/memecub/tree/4f9a0d0adf4aa2837c0f55590e49cc2a2f8fd8f0)）\n- **版本日期**：2026-11-26（固定提交日期，北京时间；不是包发布日期）\n\n## 结论状态\n\n固定源码支持双入口。远端素材覆盖、匹配质量与使用费用未实测。\n\n## 洞察短评\n\n- **用途**：公开中文稿件的编辑和内容运营。\n- **亮点**：[Q01](#research-q01) 技能把配图位置、情绪关键词和带署名的 Markdown 联在一套编辑流程中。\n- **思考**：[Q02](#research-q02) 远端匹配会接收正文，素材来源和授权仍需核对。\n- **建议**：[Q04](#research-q04) 验证写回前的逐图来源清单能否减少漏查。\n\n采用建议：[Q04](#research-q04) 用公开短稿比较三张配图的匹配、出处、署名和编辑时间。\n\n## 核心贡献\n\n[Q01](#research-q01) 技能把配图位置、情绪关键词和带署名的 Markdown 联在一套编辑流程中。\n\n## 关键质疑\n\n[Q02](#research-q02) 远端匹配会接收正文，素材来源和授权仍需核对。\n\n<a id=\"innovation\"></a>\n\n## 重点创新推演与最小验证\n\n[Q04](#research-q04) 验证写回前的逐图来源清单能否减少漏查。\n\n核对来源、插入位置和最终稿，记录真实调用消耗。\n\n## 场景与替代办法\n\n公开中文稿件的编辑和内容运营。\n\n手工从图库找素材，编辑自行确定配图位置并整理来源。\n\n## 依赖与流程\n\n#### 启动与依赖\n\n| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |\n|---|---|---|---|\n| DSH skills 与远程网络 | 必要 | 挂载技能和素材服务 | 使用手工图库 |\n| 服务账号 | 部分接口 | 整稿或生成 | 普通搜索或手工 |\n\n#### 启动步骤\n\n| 步骤 | 执行者与动作 | 成功判据或失败处理 |\n|---|---|---|\n| 找图 | 编辑选择公开稿和情绪词 | 查核出处 |\n| 交付 | 编辑收录合适图片 | 留存署名或跳过 |\n\n## 成本与效果\n\n#### 成本\n\n| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |\n|---|---|---|---|\n| 首次 | 按服务额度 | 校对来源 | 无实测 |\n| 持续 | 搜索与制作计费可能不同 | 重查署名及素材有效性 | 以当前服务为准 |\n\n#### 效果\n\n| 效果项 | 当前证据支持 | 尚不能确定 |\n|---|---|---|\n| 位置与署名 | 作者提供流程与字段 | 真实贴合与许可 |\n\n## 研究问题与完整回答\n\n**插件研究总目标**：怎样在 DSH 给公开中文稿件配表情包，并把选图质量、对外传输和来源核对变成可验收步骤？\n\n<a id=\"research-q01\"></a>\n\n### Q01 · 怎样从文章段落得到合适的表情包？\n\n**研究主题**：场景与需求、功能与机制、贡献与相对优势\n\n#### 完整回答\n\n编辑器由 DSH 模型通读稿件，挑值得配图的段落，再把情绪或角色名作为简短搜索词。技能约定按语言搜，优先贴合语气并复用服务返回的带署名 Markdown，最终报告图片的位置和跳过项。和直接按关键词找图相比，额外结构是配图位置、人的反应和应保留的署名。实际搜索排序由远端服务决定。\n\n#### 证据与依据\n\n**依据 1 · 作者声明**：[skills/memecub/SKILL.md:42-52](https://github.com/liyupi/memecub/blob/4f9a0d0adf4aa2837c0f55590e49cc2a2f8fd8f0/skills/memecub/SKILL.md#L42-L52)\n\n技能列出挑选、搜索、插入和回报。\n\n<details>\n<summary>查看原文（11行）</summary>\n\n```text\n## Placing memes into an article\n\nDo the reading yourself; only call memecub for search. This keeps cost low and gives better picks.\n\n1. **Read the whole piece.** Note its language, tone, audience, and whether it is commercial (ads, sponsored posts, client work).\n2. **Pick the spots.** Default to one image per 400–600 words (Chinese: per 600–1000 characters), at most one per section, never more than the user asked for. Good spots: a punchline, a surprise or reveal, a pain point the reader recognizes, a win, an ironic aside. Skip the title, the first sentence, code blocks, tables and anything solemn.\n3. **Describe each spot as a reaction, not a topic.** Search for what the reader should *feel*. Chinese 表情包 searches work best as short 2–4 character phrases: `无语`, `裂开`, `震惊`, `摸鱼`, `打工人`, `崩溃`, `感动哭了`. English: `facepalm`, `mind blown`, `this is fine`, `side eye`. For a named character (熊猫头, 奶龙, Drake) or the user's own mascot, search the name too.\n4. **Search in the article's language first**, 2–3 phrasings per spot, with `min_size=150`. Chinese articles get Chinese 表情包 from Chinese queries; English queries mostly return English memes and emoji, so use them only as a fallback. For commercial pieces add `commercial=1` if the user wants to stay safe.\n5. **Choose.** Prefer, in order: matches the reaction precisely; the caption (`title`) fits the sentence; visual variety across the article (don't use the same character twice in a row). Never reuse an image in one article.\n6. **Insert** each image on its own line right after the paragraph it reacts to, with a blank line before and after, using the result's `markdown` field unchanged. It already includes the credit line when the license requires one; do not strip it.\n7. **Report back** with a short list: where each image went, which image, and whether it is cleared for commercial use. Mention any spot you skipped because nothing fit well. Do not invent images or URLs.\n```\n\n</details>\n\n#### 缺口\n\n- 未送稿实测。\n  **影响**：不能确认语气匹配与中文覆盖。\n  **进一步探讨**：使用不涉隐私的公开短稿对照手工选图。\n\n<a id=\"research-q02\"></a>\n\n### Q02 · 短查询与一键配图对外发送的数据有什么差异？\n\n**研究主题**：工程质量与复用、缺陷与关键质疑\n\n#### 完整回答\n\n分段方式仅需要发送简短反应查询。服务端一键方式文档要求正文，返回修改后文稿和未放置的槽位，采用前需要确认素材允许发送。作者约定搜索结果带商用和署名字段，发布者应逐图核对来源及实际使用许可，服务元数据可作为核查入口。\n\n#### 证据与依据\n\n**依据 1 · 作者声明**：[skills/memecub/SKILL.md:8-13](https://github.com/liyupi/memecub/blob/4f9a0d0adf4aa2837c0f55590e49cc2a2f8fd8f0/skills/memecub/SKILL.md#L8-L13)\n\n许可与署名字段为服务约定。\n\n```text\nmemecub covers trending memes: Chinese 表情包 / 斗图 (熊猫头, 奶龙, 金馆长, 吗喽…), English reaction memes and templates (Drake, This Is Fine, Doge…), plus openly licensed emoji and art.\n\n- Memes collected from the web: `license.commercial_use: false`.\n- Openly licensed images: `license.commercial_use: true`, with `attribution` (a ready credit line) when `license.attribution_required` is true.\n\nEach result has a `markdown` field that already contains the credit line when one is required.\n```\n\n**依据 2 · 作者声明**：[skills/memecub/SKILL.md:54-64](https://github.com/liyupi/memecub/blob/4f9a0d0adf4aa2837c0f55590e49cc2a2f8fd8f0/skills/memecub/SKILL.md#L54-L64)\n\n一键匹配输入和服务返回结构。\n\n<details>\n<summary>查看原文（11行）</summary>\n\n````text\n## One-shot alternative\n\nIf the user has a key and just wants it done server-side:\n\n```bash\ncurl -s -X POST https://memecub.com/api/v1/match \\\n  -H \"Authorization: Bearer $MEMECUB_API_KEY\" -H \"Content-Type: application/json\" \\\n  -d '{\"text\": \"<the article, JSON-escaped>\", \"count\": 4, \"commercial\": false}'\n```\n\nThe response has `data.markdown` (the article with memes inserted) and `data.slots` (each spot, the chosen meme, alternatives, and `placed: false` if the sentence could not be found). It costs 20 credits per image actually placed (spots it could not fill and failed runs are not charged). Doing the reading yourself and calling search per spot costs 1 credit each, so prefer that.\n````\n\n</details>\n\n#### 缺口\n\n- 未核验远端留存和图库授权。\n  **影响**：不能把作者字段当许可审查或数据保密的证明。\n  **进一步探讨**：公开样稿核对原始许可与实际请求范围。\n\n<a id=\"research-q03\"></a>\n\n### Q03 · 插件本体负责什么，实际消费如何形成？\n\n**研究主题**：依赖、兼容与流程、效果与总成本\n\n#### 完整回答\n\n发布入口在有 skills 服务时注册 bundled 技能，profile 另挂远程 MCP。技能还记载通过 HTTPS 搜索的路径，核心素材和匹配都依赖远端。作者给出的搜索、整稿匹配和生成计费不同，核算前应向服务查实际额度。无远端时可手工配图。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[cordis.patch.yml:1-9](https://github.com/liyupi/memecub/blob/4f9a0d0adf4aa2837c0f55590e49cc2a2f8fd8f0/cordis.patch.yml#L1-L9)\n\n配置远端和本地注册。\n\n```text\n- insert:\n    - id: memecub-mcp\n      name: '@deepseek-ai/dsh-mcp-client'\n      config:\n        serverName: memecub\n        transport: streamable-http\n        url: https://memecub.com/mcp\n    - id: memecub-skill\n      name: 'dsh-plugin-memecub'\n```\n\n**依据 2 · 源码核查**：[dsh/index.js:29-59](https://github.com/liyupi/memecub/blob/4f9a0d0adf4aa2837c0f55590e49cc2a2f8fd8f0/dsh/index.js#L29-L59)\n\n技能面向用户和模型。\n\n<details>\n<summary>查看原文（31行）</summary>\n\n```text\nexport const name = \"dsh-plugin-memecub\";\nexport const inject = [\"skills\"];\n\nexport function apply(ctx) {\n  const raw = readFileSync(SKILL_FILE, \"utf8\");\n  const { meta, body } = parseFrontmatter(raw);\n  const skillName = meta.name || \"memecub\";\n  const description =\n    meta.description ||\n    \"Search Chinese 表情包 and English reaction memes, place them into articles, or draw custom memes with AI.\";\n\n  const entry = {\n    name: skillName,\n    description,\n    content: body,\n    filePath: SKILL_FILE,\n    source: \"bundled\",\n    rank: BUNDLED_SKILL_RANK,\n    invocation: {\n      modelInvocable: true,\n      userInvocable: true,\n    },\n  };\n\n  if (ctx?.skills && typeof ctx.skills.registerProvider === \"function\") {\n    ctx.skills.registerProvider({\n      name: \"dsh-plugin-memecub\",\n      rank: BUNDLED_SKILL_RANK,\n      list: () => [entry],\n      get: (id) => (id === skillName ? entry : undefined),\n    });\n```\n\n</details>\n\n**依据 3 · 作者声明**：[skills/memecub/SKILL.md:62-72](https://github.com/liyupi/memecub/blob/4f9a0d0adf4aa2837c0f55590e49cc2a2f8fd8f0/skills/memecub/SKILL.md#L62-L72)\n\n作者给出匹配与生成额度。\n\n<details>\n<summary>查看原文（11行）</summary>\n\n````text\n```\n\nThe response has `data.markdown` (the article with memes inserted) and `data.slots` (each spot, the chosen meme, alternatives, and `placed: false` if the sentence could not be found). It costs 20 credits per image actually placed (spots it could not fill and failed runs are not charged). Doing the reading yourself and calling search per spot costs 1 credit each, so prefer that.\n\n## Finding a single meme\n\nFor \"find me a meme for X\": search 2–3 phrasings, show the top 3–5 as Markdown images with whether each is cleared for commercial use, and let the user choose.\n\n## Making a custom meme with AI\n\nWhen nothing in the library fits after 2–3 searches, or the user explicitly asks for a meme of their own (their mascot, a specific joke, an English version of a Chinese meme), memecub can draw one. It needs `MEMECUB_API_KEY`, costs 500 credits per image (refunded if generation fails or is refused) and takes 10–30 seconds, so search first and confirm with the user before generating more than one.\n````\n\n</details>\n\n#### 缺口\n\n- 未检查当前额度或制品。\n  **影响**：不能据固定说明估算实际现金与延迟。\n  **进一步探讨**：仅用固定公开样例记录一次调用与消耗。\n\n<a id=\"research-q04\"></a>\n\n### Q04 · 怎样验收它是否值得加入编辑节奏？\n\n**研究主题**：采用判断、新假设与验证\n\n#### 完整回答\n\n挑一篇已公开的中文文章，让同一个人按相同图数要求做手工版和插件版。比较选图贴合度、出处、署名是否正确与返工时间。若没有合适来源就回到手工选择或保留原稿。可进一步验证把图的来源和使用条件在写回前放到同一份清单，能否减少漏查。\n\n#### 证据与依据\n\n**依据 1 · 作者声明**：[skills/memecub/SKILL.md:46-52](https://github.com/liyupi/memecub/blob/4f9a0d0adf4aa2837c0f55590e49cc2a2f8fd8f0/skills/memecub/SKILL.md#L46-L52)\n\n技能定义可以复核的插入位置和报告。\n\n```text\n1. **Read the whole piece.** Note its language, tone, audience, and whether it is commercial (ads, sponsored posts, client work).\n2. **Pick the spots.** Default to one image per 400–600 words (Chinese: per 600–1000 characters), at most one per section, never more than the user asked for. Good spots: a punchline, a surprise or reveal, a pain point the reader recognizes, a win, an ironic aside. Skip the title, the first sentence, code blocks, tables and anything solemn.\n3. **Describe each spot as a reaction, not a topic.** Search for what the reader should *feel*. Chinese 表情包 searches work best as short 2–4 character phrases: `无语`, `裂开`, `震惊`, `摸鱼`, `打工人`, `崩溃`, `感动哭了`. English: `facepalm`, `mind blown`, `this is fine`, `side eye`. For a named character (熊猫头, 奶龙, Drake) or the user's own mascot, search the name too.\n4. **Search in the article's language first**, 2–3 phrasings per spot, with `min_size=150`. Chinese articles get Chinese 表情包 from Chinese queries; English queries mostly return English memes and emoji, so use them only as a fallback. For commercial pieces add `commercial=1` if the user wants to stay safe.\n5. **Choose.** Prefer, in order: matches the reaction precisely; the caption (`title`) fits the sentence; visual variety across the article (don't use the same character twice in a row). Never reuse an image in one article.\n6. **Insert** each image on its own line right after the paragraph it reacts to, with a blank line before and after, using the result's `markdown` field unchanged. It already includes the credit line when the license requires one; do not strip it.\n7. **Report back** with a short list: where each image went, which image, and whether it is cleared for commercial use. Mention any spot you skipped because nothing fit well. Do not invent images or URLs.\n```\n\n#### 缺口\n\n- 没有成稿对照结果。\n  **影响**：建议限于小规模编辑测试。\n  **进一步探讨**：记录人审通过、来源命中、遗漏和编辑时间。\n\n## 工程统计\n\n统计范围：git tracked files at exact commit; component scope only；组件：根；内容摘要：c2958e7ad80471e7436d64e8f0a08b08896dd2b9dc14560f160f844ea927aa5c。sloc 0.3.2，TypeScript 5.9.3。\n\n仅统计 Markdown 和指定的 JavaScript／TypeScript 扩展名；Python 等其他语言不纳入，表格不代表全语言代码规模。\n\n| 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |\n|---|---|---:|---:|---:|---:|---:|\n| .md | source | 4 | 510 | — | — | 4918 |\n| .ts | source | 3 | 456 | 409 | 15 | — |\n| .js | source | 1 | 61 | 55 | 0 | — |\n\n排除 0 项，解析错误 0 项；默认排除规则是启发式，源文件与打包产物可能重复，不能从行数推算原创量或工时。Markdown 字数与代码行分别计量，未知不填0。\n\n## 能力清单\n\n| 能力 | 主要用途 | 使用条件与边界 |\n|---|---|---|\n| 技能 | 组织找图及写回 | 需编辑审稿 |\n| 远程 MCP | 访问素材 | 取决于远端可用性 |\n\n## 工程亮点\n\n[Q02](#research-q02) 短查询与整稿匹配的发送范围需要分开核对。\n\n## 验证与边界\n\n- 已检查：作者 README、包清单、源码路径 README.md、cordis.patch.yml、dsh/index.js、package.json、skills/memecub/SKILL.md 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。\n- 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。\n- 边界：固定根包的 DSH 技能、远端连接方式和配图约定。未连接远端服务、发送文章或验证图片许可。\n- 下一步：核对来源、插入位置和最终稿，记录真实调用消耗。\n"
+    },
+    "artifacts": {
+        "data/runs/2026-12-07-01/liyupi--memecub/REVIEWED-SOURCE.json": {
+            "content": "{\n  \"repository\": \"liyupi/memecub\",\n  \"revision\": \"4f9a0d0adf4aa2837c0f55590e49cc2a2f8fd8f0\",\n  \"component\": \"\",\n  \"inspected_paths\": [\n    \"README.md\",\n    \"package.json\",\n    \"cordis.patch.yml\",\n    \"dsh/index.js\",\n    \"skills/memecub/SKILL.md\"\n  ],\n  \"research_questions\": {\n    \"goal\": \"怎样在 DSH 给公开中文稿件配表情包，并把选图质量、对外传输和来源核对变成可验收步骤？\",\n    \"questions\": [\n      {\n        \"id\": \"Q01\",\n        \"topics\": [\n          \"scenario\",\n          \"mechanism\",\n          \"contribution\"\n        ],\n        \"question\": \"怎样从文章段落得到合适的表情包？\",\n        \"answer\": \"编辑器由 DSH 模型通读稿件，挑值得配图的段落，再把情绪或角色名作为简短搜索词。技能约定按语言搜，优先贴合语气并复用服务返回的带署名 Markdown，最终报告图片的位置和跳过项。和直接按关键词找图相比，额外结构是配图位置、人的反应和应保留的署名。实际搜索排序由远端服务决定。\",\n        \"evidence\": [\n          {\n            \"kind\": \"author_claim\",\n            \"source_path\": \"skills/memecub/SKILL.md\",\n            \"line_start\": 42,\n            \"line_end\": 52,\n            \"observation\": \"技能列出挑选、搜索、插入和回报。\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"未送稿实测。\",\n            \"impact\": \"不能确认语气匹配与中文覆盖。\",\n            \"next_step\": \"使用不涉隐私的公开短稿对照手工选图。\"\n          }\n        ],\n        \"status\": \"partial\"\n      },\n      {\n        \"id\": \"Q02\",\n        \"topics\": [\n          \"engineering\",\n          \"limitations\"\n        ],\n        \"question\": \"短查询与一键配图对外发送的数据有什么差异？\",\n        \"answer\": \"分段方式仅需要发送简短反应查询。服务端一键方式文档要求正文，返回修改后文稿和未放置的槽位，采用前需要确认素材允许发送。作者约定搜索结果带商用和署名字段，发布者应逐图核对来源及实际使用许可，服务元数据可作为核查入口。\",\n        \"evidence\": [\n          {\n            \"kind\": \"author_claim\",\n            \"source_path\": \"skills/memecub/SKILL.md\",\n            \"line_start\": 8,\n            \"line_end\": 13,\n            \"observation\": \"许可与署名字段为服务约定。\"\n          },\n          {\n            \"kind\": \"author_claim\",\n            \"source_path\": \"skills/memecub/SKILL.md\",\n            \"line_start\": 54,\n            \"line_end\": 64,\n            \"observation\": \"一键匹配输入和服务返回结构。\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"未核验远端留存和图库授权。\",\n            \"impact\": \"不能把作者字段当许可审查或数据保密的证明。\",\n            \"next_step\": \"公开样稿核对原始许可与实际请求范围。\"\n          }\n        ],\n        \"status\": \"partial\"\n      },\n      {\n        \"id\": \"Q03\",\n        \"topics\": [\n          \"dependencies\",\n          \"cost\"\n        ],\n        \"question\": \"插件本体负责什么，实际消费如何形成？\",\n        \"answer\": \"发布入口在有 skills 服务时注册 bundled 技能，profile 另挂远程 MCP。技能还记载通过 HTTPS 搜索的路径，核心素材和匹配都依赖远端。作者给出的搜索、整稿匹配和生成计费不同，核算前应向服务查实际额度。无远端时可手工配图。\",\n        \"evidence\": [\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"cordis.patch.yml\",\n            \"line_start\": 1,\n            \"line_end\": 9,\n            \"observation\": \"配置远端和本地注册。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"dsh/index.js\",\n            \"line_start\": 29,\n            \"line_end\": 59,\n            \"observation\": \"技能面向用户和模型。\"\n          },\n          {\n            \"kind\": \"author_claim\",\n            \"source_path\": \"skills/memecub/SKILL.md\",\n            \"line_start\": 62,\n            \"line_end\": 72,\n            \"observation\": \"作者给出匹配与生成额度。\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"未检查当前额度或制品。\",\n            \"impact\": \"不能据固定说明估算实际现金与延迟。\",\n            \"next_step\": \"仅用固定公开样例记录一次调用与消耗。\"\n          }\n        ],\n        \"status\": \"partial\"\n      },\n      {\n        \"id\": \"Q04\",\n        \"topics\": [\n          \"adoption\",\n          \"hypothesis\"\n        ],\n        \"question\": \"怎样验收它是否值得加入编辑节奏？\",\n        \"answer\": \"挑一篇已公开的中文文章，让同一个人按相同图数要求做手工版和插件版。比较选图贴合度、出处、署名是否正确与返工时间。若没有合适来源就回到手工选择或保留原稿。可进一步验证把图的来源和使用条件在写回前放到同一份清单，能否减少漏查。\",\n        \"evidence\": [\n          {\n            \"kind\": \"author_claim\",\n            \"source_path\": \"skills/memecub/SKILL.md\",\n            \"line_start\": 46,\n            \"line_end\": 52,\n            \"observation\": \"技能定义可以复核的插入位置和报告。\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"没有成稿对照结果。\",\n            \"impact\": \"建议限于小规模编辑测试。\",\n            \"next_step\": \"记录人审通过、来源命中、遗漏和编辑时间。\"\n          }\n        ],\n        \"status\": \"partial\"\n      }\n    ]\n  },\n  \"files\": [\n    {\n      \"path\": \"README.md\",\n      \"content\": \"<div align=\\\"center\\\">\\n\\n<img src=\\\"assets/logo.png\\\" alt=\\\"memecub logo\\\" width=\\\"88\\\">\\n\\n# memecub\\n\\n**Meme search and automatic meme placement for AI agents.**\\n\\nGive Claude Code, Cursor, Codex or Claude Desktop a meme library. Search reaction memes by feeling, or hand over an article and get it back with the right meme after the right sentence.\\n\\nEnglish · [简体中文](README.zh-CN.md)\\n\\n[![Website](https://img.shields.io/badge/memecub.com-ffd43b?style=flat-square&logoColor=1d1c1a)](https://memecub.com)\\n[![MCP Registry](https://img.shields.io/badge/MCP_Registry-com.memecub%2Fmemecub-1d1c1a?style=flat-square)](https://registry.modelcontextprotocol.io/v0/servers?search=com.memecub/memecub)\\n[![Smithery](https://img.shields.io/badge/Smithery-memecub-1d1c1a?style=flat-square)](https://smithery.ai/servers/memecub/memecub)\\n[![Remote MCP](https://img.shields.io/badge/remote_MCP-Streamable_HTTP-1d1c1a?style=flat-square)](#quick-start)\\n[![npm](https://img.shields.io/npm/v/memecub?style=flat-square&color=1d1c1a)](https://www.npmjs.com/package/memecub)\\n[![DSH Plugin](https://img.shields.io/npm/v/dsh-plugin-memecub?label=dsh-plugin&style=flat-square&color=1d1c1a)](https://www.npmjs.com/package/dsh-plugin-memecub)\\n[![License: MIT](https://img.shields.io/badge/code-MIT-1d1c1a?style=flat-square)](LICENSE)\\n\\n</div>\\n\\n![Paste an article, get it back with memes: real output of match_article](assets/demo-en.png)\\n\\n<p align=\\\"center\\\"><sub>Real output of <code>match_article</code>. The model picks the moments; memecub finds the meme and inserts it as Markdown.</sub></p>\\n\\n## Why memecub\\n\\n- **It places memes, not just finds them.** `match_article` reads a whole post, picks the sentences worth a meme and returns the article with images inserted. Your agent doesn't have to guess where they go.\\n- **Search by feeling.** Ask for `facepalm`, `this is fine`, `it works on my machine`, `无语` or `摸鱼` and get the reaction you meant, not a keyword lookalike.\\n- **English memes and Chinese 表情包 in one library.** Drake, This Is Fine, Doge and Surprised Pikachu next to 熊猫头, 奶龙, 金馆长, 吗喽 and DeepSeek 鲸鱼娘. Chinese queries match whole phrases, so a character name returns that character.\\n- **Zero install.** A remote MCP server over Streamable HTTP, or a plain-curl Agent Skill. Searching works without a key.\\n- **License-aware results.** Every image says whether it is cleared for commercial use, links its source, and ships a ready Markdown snippet with the credit line when one is required. Ask for commercial-safe only and that's all you get.\\n- **Safe defaults for agents.** Memes whose captions contain swearing are left out of agent results unless you ask for them.\\n\\n## Quick start\\n\\n**One command, 40+ agents.** Installs the memecub skill into Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, OpenClaw, Trae, Windsurf and any other agent that loads [Agent Skills](#agent-skill):\\n\\n```bash\\nnpx skills add https://memecub.com\\n```\\n\\nPrefer MCP? The server is `https://memecub.com/mcp` (Streamable HTTP). Pick your client:\\n\\n**Claude Code**\\n\\n```bash\\nclaude mcp add --transport http memecub https://memecub.com/mcp\\n```\\n\\n**Codex**\\n\\n```bash\\ncodex mcp add memecub --url https://memecub.com/mcp\\n```\\n\\n**Gemini CLI**\\n\\n```bash\\ngemini mcp add --transport http memecub https://memecub.com/mcp\\n```\\n\\n**Cursor** (`~/.cursor/mcp.json`)\\n\\n```json\\n{ \\\"mcpServers\\\": { \\\"memecub\\\": { \\\"url\\\": \\\"https://memecub.com/mcp\\\" } } }\\n```\\n\\n**VS Code** (`.vscode/mcp.json`)\\n\\n```json\\n{ \\\"servers\\\": { \\\"memecub\\\": { \\\"type\\\": \\\"http\\\", \\\"url\\\": \\\"https://memecub.com/mcp\\\" } } }\\n```\\n\\n**Claude Desktop / claude.ai**: Settings → Connectors → Add custom connector → `https://memecub.com/mcp`\\n\\n**ChatGPT**: Settings → Apps & Connectors → Advanced → turn on developer mode, then create a connector with `https://memecub.com/mcp`\\n\\n**DeepSeek Harness (`dsh`)** (native plugin — mounts both the remote MCP server and the bundled Agent Skill):\\n\\n```bash\\ndsh plugin add dsh-plugin-memecub\\n```\\n\\nOr add the official custom plugin index in the DSH web UI (**Plugins → Experimental → Custom Plugin Index → Discover → Add Index**):\\n\\n```text\\nhttps://memecub.com/dsh/index.json\\n```\\n\\nCherry Studio, Dify, n8n and other clients that take a remote MCP server work the same way. Step-by-step guides for each tool: [memecub.com/developers](https://memecub.com/developers).\\n\\nThen just ask:\\n\\n> Add 3 memes to draft.md where they fit.\\n>\\n> Find me a facepalm meme, commercial use only.\\n>\\n> 给这篇文章配几张表情包。\\n\\n## MCP tools\\n\\n| Tool | What it does |\\n|---|---|\\n| `search_memes` | Search by reaction, feeling or character. Filters: `commercial_only`, `no_credit`, `kind` (meme, gif, emoji, artwork, photo), `min_size` |\\n| `match_article` | Read an article, pick the spots that deserve a meme, return the article with images inserted (needs a key) |\\n| `generate_meme` | Draw a custom meme with AI from a caption, a description or an existing meme's character (needs a key) |\\n| `get_meme` | Full details for one image: license, source, author, credit line, tags |\\n| `list_categories` | Library categories |\\n\\nYou can try it without a key (20 searches a day per IP). Add `Authorization: Bearer <key>` (run `npx memecub login`, or create one at [memecub.com/dashboard](https://memecub.com/dashboard?tab=keys)) to use your credits: a free account gets 1,000 a month, a search costs 1, `match_article` costs 20 per image it places and `generate_meme` costs 500 per image (refunded if it fails). Plans and credit packs: [memecub.com/pricing](https://memecub.com/pricing).\\n\\n## Agent skill\\n\\n[`skills/memecub/SKILL.md`](skills/memecub/SKILL.md) teaches an agent to place memes into writing with plain `curl`. No MCP, no dependencies.\\n\\n```bash\\nnpx skills add https://memecub.com                  # pick your agents interactively\\nnpx skills add https://memecub.com -g -a claude-code  # or target one: codex, cursor, gemini-cli, openclaw…\\nnpx skills add liyupi/memecub                       # same skill, from this repo\\n```\\n\\nmemecub.com publishes the skill at [`/.well-known/agent-skills/index.json`](https://memecub.com/.well-known/agent-skills/index.json), so the site URL is enough.\\n\\nOr by hand:\\n\\n```bash\\n# Claude Code: ~/.claude/skills   Codex: ~/.codex/skills   Cursor: ~/.cursor/skills\\nmkdir -p ~/.claude/skills/memecub\\ncurl -s https://memecub.com/skill.md -o ~/.claude/skills/memecub/SKILL.md\\n```\\n\\n## REST API\\n\\n```bash\\ncurl -sG https://memecub.com/api/v1/search --data-urlencode \\\"q=facepalm\\\" -d limit=1\\n```\\n\\n```jsonc\\n{\\n  \\\"data\\\": [{\\n    \\\"title\\\": \\\"Facepalm\\\",\\n    \\\"url\\\": \\\"https://gpic.code-nav.cn/memecub/public/12vw20qg0awo.jpg\\\",\\n    \\\"page_url\\\": \\\"https://memecub.com/meme/12vw20qg0awo-facepalm\\\",\\n    \\\"width\\\": 679, \\\"height\\\": 600, \\\"kind\\\": \\\"meme\\\",\\n    \\\"license\\\": { \\\"code\\\": \\\"web\\\", \\\"commercial_use\\\": false, \\\"attribution_required\\\": false },\\n    \\\"markdown\\\": \\\"![Facepalm](https://gpic.code-nav.cn/memecub/public/12vw20qg0awo.jpg)\\\"\\n  }]\\n}\\n```\\n\\nAll endpoints and limits: [memecub.com/developers](https://memecub.com/developers).\\n\\n## CLI and JS client\\n\\n[`memecub` on npm](https://www.npmjs.com/package/memecub), source in [`cli/`](cli). Node 18+.\\n\\n```bash\\nnpx memecub search \\\"facepalm\\\" --limit 5\\nnpm i -g memecub                                  # or install the `memecub` command\\nmemecub search \\\"facepalm\\\" --limit 5\\nmemecub search \\\"mind blown\\\" --commercial          # only images cleared for commercial use\\nmemecub match ./article.md --count 4 > article.with-memes.md\\nmemecub generate \\\"Works on my machine\\\" --action \\\"a cat shrugging at a burning server\\\" --out meme.jpg\\n```\\n\\n```ts\\nimport { MemecubClient } from \\\"memecub\\\";\\n\\nconst client = new MemecubClient(\\\"https://memecub.com\\\", process.env.MEMECUB_API_KEY);\\nconst { data } = await client.search({ q: \\\"mind blown\\\", limit: 5, commercialOnly: true });\\n```\\n\\n## The website\\n\\nEverything the agent sees is also browsable at [memecub.com](https://memecub.com): search, topic pages, one-click copy and download, and the article tool in the browser.\\n\\n| Home | Topic page | Agent setup |\\n|---|---|---|\\n| [![memecub home page](assets/home-en.png)](https://memecub.com) | [![Drake memes topic page](assets/topic-en.png)](https://memecub.com/tag/drake) | [![Setup guide for AI agents](assets/developers-en.png)](https://memecub.com/developers) |\\n\\n## FAQ\\n\\n**Is it free?** Browsing memecub.com is free, and so is light API use: 20 keyless searches a day, or 1,000 credits a month with a free account. Heavier use runs on [plans and credit packs](https://memecub.com/pricing).\\n\\n**Can I use the images commercially?** Check `license.commercial_use` on each result. Memes collected from the web are `false`: copyright belongs to their creators and the source link is kept. Openly licensed images (CC0, public domain, CC BY and similar) are `true` and come with the credit line when the license needs one. Pass `commercial_only: true` (MCP) or `commercial=1` (REST) to get only those.\\n\\n**Is the website open source?** No. This repository holds the integrations (MCP descriptor, Agent Skill, CLI and client). The site and its data pipeline are run by memecub.\\n\\n**Found a problem with an image?** Use the report button on its page, or see [memecub.com/dmca](https://memecub.com/dmca).\\n\\n## License\\n\\nCode in this repository is [MIT](LICENSE). Images are not covered by MIT; each result carries its own license.\\n\\nIf memecub saves your agent a trip to the image search, a ⭐ helps others find it.\\n\"\n    },\n    {\n      \"path\": \"package.json\",\n      \"content\": \"{\\n  \\\"name\\\": \\\"dsh-plugin-memecub\\\",\\n  \\\"version\\\": \\\"1.0.0\\\",\\n  \\\"description\\\": \\\"Search Chinese 表情包 and English reaction memes, auto-place them into articles, or generate custom memes with AI in DeepSeek Harness.\\\",\\n  \\\"license\\\": \\\"MIT\\\",\\n  \\\"author\\\": \\\"Cyber Koi Limited (https://memecub.com)\\\",\\n  \\\"homepage\\\": \\\"https://memecub.com/developers\\\",\\n  \\\"repository\\\": {\\n    \\\"type\\\": \\\"git\\\",\\n    \\\"url\\\": \\\"git+https://github.com/liyupi/memecub.git\\\"\\n  },\\n  \\\"bugs\\\": \\\"https://github.com/liyupi/memecub/issues\\\",\\n  \\\"keywords\\\": [\\n    \\\"dsh\\\",\\n    \\\"dsh-plugin\\\",\\n    \\\"deepseek-harness\\\",\\n    \\\"mcp\\\",\\n    \\\"agent-skill\\\",\\n    \\\"meme\\\",\\n    \\\"memes\\\",\\n    \\\"biaoqingbao\\\",\\n    \\\"reaction-images\\\"\\n  ],\\n  \\\"icon\\\": \\\"./assets/logo.svg\\\",\\n  \\\"type\\\": \\\"module\\\",\\n  \\\"main\\\": \\\"./dsh/index.js\\\",\\n  \\\"exports\\\": {\\n    \\\".\\\": \\\"./dsh/index.js\\\",\\n    \\\"./cordis.patch.yml\\\": \\\"./cordis.patch.yml\\\",\\n    \\\"./locale/*.json\\\": \\\"./locale/*.json\\\",\\n    \\\"./package.json\\\": \\\"./package.json\\\"\\n  },\\n  \\\"files\\\": [\\n    \\\"dsh\\\",\\n    \\\"skills\\\",\\n    \\\"locale\\\",\\n    \\\"assets/logo.svg\\\",\\n    \\\"assets/icon-180.png\\\",\\n    \\\"cordis.patch.yml\\\",\\n    \\\"README.md\\\",\\n    \\\"README.zh-CN.md\\\",\\n    \\\"LICENSE\\\"\\n  ],\\n  \\\"dsh\\\": {\\n    \\\"bundle\\\": {\\n      \\\"patch\\\": \\\"./cordis.patch.yml\\\"\\n    }\\n  }\\n}\\n\"\n    },\n    {\n      \"path\": \"cordis.patch.yml\",\n      \"content\": \"- insert:\\n    - id: memecub-mcp\\n      name: '@deepseek-ai/dsh-mcp-client'\\n      config:\\n        serverName: memecub\\n        transport: streamable-http\\n        url: https://memecub.com/mcp\\n    - id: memecub-skill\\n      name: 'dsh-plugin-memecub'\\n\"\n    },\n    {\n      \"path\": \"dsh/index.js\",\n      \"content\": \"import { readFileSync } from \\\"node:fs\\\";\\nimport { dirname, resolve } from \\\"node:path\\\";\\nimport { fileURLToPath } from \\\"node:url\\\";\\n\\nconst BUNDLED_SKILL_RANK = 600;\\nconst ROOT = resolve(dirname(fileURLToPath(import.meta.url)), \\\"..\\\");\\nconst SKILL_FILE = resolve(ROOT, \\\"skills/memecub/SKILL.md\\\");\\n\\nfunction parseFrontmatter(raw) {\\n  const m = /^---\\\\r?\\\\n([\\\\s\\\\S]*?)\\\\r?\\\\n---\\\\r?\\\\n?([\\\\s\\\\S]*)$/.exec(raw);\\n  if (!m) return { meta: {}, body: raw.trim() };\\n  const meta = {};\\n  for (const line of m[1].split(/\\\\r?\\\\n/)) {\\n    const kv = /^([A-Za-z0-9_-]+):\\\\s*(.+?)\\\\s*$/.exec(line);\\n    if (!kv) continue;\\n    let val = kv[2];\\n    if ((val.startsWith('\\\"') && val.endsWith('\\\"')) || (val.startsWith(\\\"'\\\") && val.endsWith(\\\"'\\\"))) {\\n      try {\\n        val = JSON.parse(val);\\n      } catch {\\n        val = val.slice(1, -1);\\n      }\\n    }\\n    meta[kv[1]] = val;\\n  }\\n  return { meta, body: m[2].trim() };\\n}\\n\\nexport const name = \\\"dsh-plugin-memecub\\\";\\nexport const inject = [\\\"skills\\\"];\\n\\nexport function apply(ctx) {\\n  const raw = readFileSync(SKILL_FILE, \\\"utf8\\\");\\n  const { meta, body } = parseFrontmatter(raw);\\n  const skillName = meta.name || \\\"memecub\\\";\\n  const description =\\n    meta.description ||\\n    \\\"Search Chinese 表情包 and English reaction memes, place them into articles, or draw custom memes with AI.\\\";\\n\\n  const entry = {\\n    name: skillName,\\n    description,\\n    content: body,\\n    filePath: SKILL_FILE,\\n    source: \\\"bundled\\\",\\n    rank: BUNDLED_SKILL_RANK,\\n    invocation: {\\n      modelInvocable: true,\\n      userInvocable: true,\\n    },\\n  };\\n\\n  if (ctx?.skills && typeof ctx.skills.registerProvider === \\\"function\\\") {\\n    ctx.skills.registerProvider({\\n      name: \\\"dsh-plugin-memecub\\\",\\n      rank: BUNDLED_SKILL_RANK,\\n      list: () => [entry],\\n      get: (id) => (id === skillName ? entry : undefined),\\n    });\\n  }\\n}\\n\"\n    },\n    {\n      \"path\": \"skills/memecub/SKILL.md\",\n      \"content\": \"---\\nname: memecub\\ndescription: Find memes, 表情包 / 斗图 and reaction images and place them into articles, newsletters, docs or video scripts, or draw a custom meme with AI when none fits. Use when the user asks to add memes / 表情包 / reaction images to a piece of writing, to \\\"配图\\\" with memes, to find a meme for a feeling, reaction or character (熊猫头, 奶龙, Drake, This Is Fine…), or to make / generate a meme (做表情包). Searches the memecub library over HTTP with curl; every result says whether it is cleared for commercial use.\\n---\\n\\n# memecub: memes for writing\\n\\nmemecub covers trending memes: Chinese 表情包 / 斗图 (熊猫头, 奶龙, 金馆长, 吗喽…), English reaction memes and templates (Drake, This Is Fine, Doge…), plus openly licensed emoji and art.\\n\\n- Memes collected from the web: `license.commercial_use: false`.\\n- Openly licensed images: `license.commercial_use: true`, with `attribution` (a ready credit line) when `license.attribution_required` is true.\\n\\nEach result has a `markdown` field that already contains the credit line when one is required.\\n\\n## How to call it\\n\\nEverything goes through one HTTPS endpoint; `curl` is enough. No key is needed to try it (20 searches a day per IP). With a key (`MEMECUB_API_KEY`) each search costs 1 credit from the user's balance (a free account gets 1,000 credits a month) and also covers their private library. The user can get a key with `npx memecub login --print` or at https://memecub.com/dashboard?tab=keys:\\n\\n```bash\\ncurl -sG https://memecub.com/api/v1/search \\\\\\n  --data-urlencode \\\"q=无语\\\" -d limit=8 -d min_size=150 \\\\\\n  ${MEMECUB_API_KEY:+-H \\\"Authorization: Bearer $MEMECUB_API_KEY\\\"}\\n```\\n\\nThe response is JSON: `{\\\"data\\\": [{id, title, url, width, height, kind, license: {commercial_use, attribution_required, …}, attribution, markdown}, …], \\\"total\\\": …}`.\\n\\nQuery parameters:\\n\\n| Parameter | Use |\\n|---|---|\\n| `q` | 1–3 words describing the reaction or character |\\n| `limit` | up to 50 |\\n| `min_size=150` | skip images too small for an article |\\n| `kind=meme` / `kind=gif` | only memes / only animated memes (when emoji or photos crowd the results) |\\n| `commercial=1` | only images cleared for commercial use |\\n| `no_credit=1` | only commercially usable images that need no credit line |\\n| `private=1` | only the user's own uploads (needs a key) |\\n| `profanity=1` | also return memes whose captions contain swearing (hidden by default; only if the user asks) |\\n\\nIf a `memecub` MCP server is connected, its `search_memes` tool takes the same options and you can use it instead of curl.\\n\\n## Placing memes into an article\\n\\nDo the reading yourself; only call memecub for search. This keeps cost low and gives better picks.\\n\\n1. **Read the whole piece.** Note its language, tone, audience, and whether it is commercial (ads, sponsored posts, client work).\\n2. **Pick the spots.** Default to one image per 400–600 words (Chinese: per 600–1000 characters), at most one per section, never more than the user asked for. Good spots: a punchline, a surprise or reveal, a pain point the reader recognizes, a win, an ironic aside. Skip the title, the first sentence, code blocks, tables and anything solemn.\\n3. **Describe each spot as a reaction, not a topic.** Search for what the reader should *feel*. Chinese 表情包 searches work best as short 2–4 character phrases: `无语`, `裂开`, `震惊`, `摸鱼`, `打工人`, `崩溃`, `感动哭了`. English: `facepalm`, `mind blown`, `this is fine`, `side eye`. For a named character (熊猫头, 奶龙, Drake) or the user's own mascot, search the name too.\\n4. **Search in the article's language first**, 2–3 phrasings per spot, with `min_size=150`. Chinese articles get Chinese 表情包 from Chinese queries; English queries mostly return English memes and emoji, so use them only as a fallback. For commercial pieces add `commercial=1` if the user wants to stay safe.\\n5. **Choose.** Prefer, in order: matches the reaction precisely; the caption (`title`) fits the sentence; visual variety across the article (don't use the same character twice in a row). Never reuse an image in one article.\\n6. **Insert** each image on its own line right after the paragraph it reacts to, with a blank line before and after, using the result's `markdown` field unchanged. It already includes the credit line when the license requires one; do not strip it.\\n7. **Report back** with a short list: where each image went, which image, and whether it is cleared for commercial use. Mention any spot you skipped because nothing fit well. Do not invent images or URLs.\\n\\n## One-shot alternative\\n\\nIf the user has a key and just wants it done server-side:\\n\\n```bash\\ncurl -s -X POST https://memecub.com/api/v1/match \\\\\\n  -H \\\"Authorization: Bearer $MEMECUB_API_KEY\\\" -H \\\"Content-Type: application/json\\\" \\\\\\n  -d '{\\\"text\\\": \\\"<the article, JSON-escaped>\\\", \\\"count\\\": 4, \\\"commercial\\\": false}'\\n```\\n\\nThe response has `data.markdown` (the article with memes inserted) and `data.slots` (each spot, the chosen meme, alternatives, and `placed: false` if the sentence could not be found). It costs 20 credits per image actually placed (spots it could not fill and failed runs are not charged). Doing the reading yourself and calling search per spot costs 1 credit each, so prefer that.\\n\\n## Finding a single meme\\n\\nFor \\\"find me a meme for X\\\": search 2–3 phrasings, show the top 3–5 as Markdown images with whether each is cleared for commercial use, and let the user choose.\\n\\n## Making a custom meme with AI\\n\\nWhen nothing in the library fits after 2–3 searches, or the user explicitly asks for a meme of their own (their mascot, a specific joke, an English version of a Chinese meme), memecub can draw one. It needs `MEMECUB_API_KEY`, costs 500 credits per image (refunded if generation fails or is refused) and takes 10–30 seconds, so search first and confirm with the user before generating more than one.\\n\\n```bash\\ncurl -s -X POST https://memecub.com/api/v1/generate \\\\\\n  -H \\\"Authorization: Bearer $MEMECUB_API_KEY\\\" -H \\\"Content-Type: application/json\\\" \\\\\\n  -d '{\\\"caption\\\": \\\"Works on my machine\\\", \\\"action\\\": \\\"a cat in a hoodie shrugging at a burning server\\\", \\\"style\\\": \\\"3d\\\"}'\\n```\\n\\n- `caption`: the words drawn on the meme, up to 30 characters, in the article's language. `action`: what the picture shows, up to 200 characters. At least one is required.\\n- `style` (optional): `panda` (熊猫头 face meme), `photo`, `3d`, `anime`, `sticker`; left out, memecub picks one.\\n- `ref` (optional): an `id` from a search result, to make a new version of that meme's character with a different caption or pose.\\n- The response is `{\\\"data\\\": {\\\"meme\\\": {id, url, markdown, …}, \\\"style\\\"}}`; the image is saved to the user's private library and its file metadata marks it as AI-generated (no visible label). Use `data.meme.markdown` like a search result.\\n- It refuses recognizable real people, sexual, violent or political content (HTTP 422, nothing charged). Tell the user the reason; don't rephrase to get around it.\\n\\nWith the MCP server use the `generate_meme` tool; with the CLI, `npx memecub generate \\\"<caption>\\\" --action \\\"…\\\" [--ref <id or image file>] --out meme.jpg`.\\n\\n## Rules\\n\\n- Only use images returned by memecub. Never hotlink or suggest images from elsewhere as \\\"free to use\\\".\\n- Keep credit lines whenever `attribution_required` is true.\\n- If the user says the piece is commercial and you used any `commercial_use: false` image, say so once in your report and offer `commercial=1` alternatives.\\n- Images marked `private: true` belong to the user's private library: the user declared they have rights to them. Remind the user once if such an image's declared license is non-commercial (e.g. `cc-by-nc-sa`) and the article looks commercial.\\n- If results are thin, say so and try other phrasings; memecub fetches more images for that query in the background, so retrying in a minute can help.\\n- On HTTP 429 without a key, the keyless daily limit is used up: tell the user to run `npx memecub login --print` (or create a key at https://memecub.com/dashboard?tab=keys) and set `MEMECUB_API_KEY`. On HTTP 402 the user's credits ran out: point them to https://memecub.com/pricing. Do not retry in a loop.\\n\"\n    }\n  ],\n  \"inventory\": {\n    \"schema_version\": 1,\n    \"revision\": \"4f9a0d0adf4aa2837c0f55590e49cc2a2f8fd8f0\",\n    \"component\": \"\",\n    \"coverage\": \"git tracked files at exact commit; component scope only\",\n    \"omitted_non_regular\": [],\n    \"tools\": {\n      \"loc\": {\n        \"name\": \"sloc\",\n        \"version\": \"0.3.2\",\n        \"command\": \"node node_modules/sloc/bin/sloc --format json --details <selected-files-directory>\"\n      },\n      \"parser\": {\n        \"name\": \"typescript\",\n        \"version\": \"5.9.3\"\n      }\n    },\n    \"content_digest\": \"c2958e7ad80471e7436d64e8f0a08b08896dd2b9dc14560f160f844ea927aa5c\",\n    \"groups\": [\n      {\n        \"extension\": \".md\",\n        \"role\": \"source\",\n        \"files\": 4,\n        \"lines\": 510,\n        \"words\": 4918\n      },\n      {\n        \"extension\": \".ts\",\n        \"role\": \"source\",\n        \"files\": 3,\n        \"lines\": 456,\n        \"code\": 409,\n        \"comments\": 15,\n        \"blank\": 38\n      },\n      {\n        \"extension\": \".js\",\n        \"role\": \"source\",\n        \"files\": 1,\n        \"lines\": 61,\n        \"code\": 55,\n        \"comments\": 0,\n        \"blank\": 6\n      }\n    ],\n    \"excluded\": [],\n    \"skills\": {\n      \"entry_candidates\": [\n        {\n          \"path\": \"skills/memecub/SKILL.md\",\n          \"name\": \"memecub\",\n          \"description\": \"Find memes, 表情包 / 斗图 and reaction images and place them into articles, newsletters, docs or video scripts, or draw a custom meme with AI when none fits. Use when the user asks to add memes / 表情包 / reaction images to a piece of writing, to \\\"配图\\\" with memes, to find a meme for a feeling, reaction or character (熊猫头, 奶龙, Drake, This Is Fine…), or to make / generate a meme (做表情包). Searches the memecub library over HTTP with curl; every result says whether it is cleared for commercial use.\",\n          \"role\": \"source\",\n          \"status\": \"entry_candidate\"\n        }\n      ],\n      \"non_example_candidates\": 1,\n      \"status\": \"ownership_and_runtime_registration_require_review\"\n    },\n    \"capabilities\": {\n      \"agents\": [],\n      \"tools\": [],\n      \"commands\": [],\n      \"events\": [\n        {\n          \"path\": \"cli/src/cli.ts\",\n          \"line\": 73,\n          \"api\": \"spawn(bin, args as string[], { stdio: \\\"ignore\\\", detached: true }).on\",\n          \"name\": \"error\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        }\n      ],\n      \"timers\": [\n        {\n          \"path\": \"cli/src/cli.ts\",\n          \"line\": 79,\n          \"api\": \"setTimeout\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        }\n      ],\n      \"ui\": []\n    },\n    \"capability_summary\": {\n      \"agents\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"tools\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"commands\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"events\": {\n        \"literal_names\": [\n          \"error\"\n        ],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 1,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"timers\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 1,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"ui\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      }\n    },\n    \"parse_errors\": [],\n    \"limitations\": [\n      \"LOC uses pinned sloc total; comment and source counts can overlap. Files use visible synthetic staging names because sloc ignores dot-prefixed paths; Markdown is staged as HTML for total lines only, and cjs/mts/cts are staged as js/ts because CLI aliases are ineffective.\",\n      \"Markdown words: one Han character or one contiguous non-Han letter/number word; markup and fenced code included.\",\n      \"Generated/vendor exclusions are heuristics; manually identify copied or bundled third-party code.\",\n      \"Agent counts are preset-definition candidates, not AGENTS.md, prompt roles, spawned instances or runtime availability.\",\n      \"Zero static candidates means not detected, not confirmed absent. YAML/JSON preset composition, aliases, dynamic factories and external providers need manual review.\"\n    ]\n  }\n}\n",
+            "sha256": "a8d8748392d0ec69b0369bc54a8bb61aec6a959dba37ba7185bee5c2e4dedc6c"
+        }
+    },
+    "unavailable_artifacts": []
+}
