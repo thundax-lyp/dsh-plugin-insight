@@ -2,17 +2,17 @@
 
 [返回分类](../../views/categories/INFRASTRUCTURE.md) · [返回首页](../../../README.md)
 
-源码版本：[126caa2](https://github.com/kingcharleslzy-ai/dsh-purge/tree/126caa2c99297223a7e0e87e604aecfc802f396e)
+源码版本：[a4e6c51](https://github.com/kingcharleslzy-ai/dsh-purge/tree/a4e6c518c85876791612ec31b4816d25c0ccd6ae)
 
 <!-- BEGIN META -->
-[![GitHub ★ 5,482](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=5%2C482&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/kingcharleslzy-ai/dsh-purge)
+[![GitHub ★ 15,738](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=15%2C738&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/kingcharleslzy-ai/dsh-purge) [![最新发布 2026-12-06](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-06&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-purge-community)
 <!-- END META -->
 
-> **功能**：集中管理 DSH 提示词、补丁状态和备份的宿主插件。显式应用可改写宿主审批及文件写入策略。
+> **功能**：为 DSH 提供宿主状态检查、规则与提示词管理、维护备份和回滚入口。
 
-> **亮点**：[Q01](#research-q01) 与 [Q02](#research-q02) 显示，插件把按宿主核对、补丁应用和回退入口组织到同一维护流程。具体增量来自磁盘写入、锚点识别和结果聚合。
+> **亮点**：[Q01](#research-q01) 显示同一状态入口能关联维护目标与兼容状态。[Q03](#research-q03) 的清单、安装核验和失败检查点使回滚步骤有据可查。
 
-> **主要限制**：[Q02](#research-q02) 文件写入围栏的引擎补丁可独立影响 read-only 的实际效果。[Q03](#research-q03) 多宿主应用可留下部分写入，模型工具完成文案不足以确认完整状态。 Web 提示词写入独立于宿主补丁循环，模型工具的提示词门也位于可更改环境和清理文件的调用之后。
+> **主要限制**：[Q02](#research-q02) 的 owner 授权只约束所核查的入口，升级仍可能迁移 profile 引用或旧宿主状态。[Q03](#research-q03) 的 Windows 等待及完成回执只证明交接阶段，应另核对重启后的活动宿主和有效权限。
 
 **本文目录**
 
@@ -26,11 +26,11 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 对本地 DSH 维护者增加了什么？](#detail-section-11)
-  - [Q02 · 应用调用会写入哪些安全相关目标？](#detail-section-12)
-  - [Q03 · 备份失败、锚点偏移与多宿主部分成功怎样呈现？](#detail-section-13)
-  - [Q04 · 哪些条件决定采用成本？](#detail-section-14)
-  - [Q05 · 逐宿主预检和恢复演练能否减少不可恢复状态？](#detail-section-15)
+  - [Q01 · 维护面板从何处读取宿主状态，怎样判定它查的是当前实例？](#detail-section-11)
+  - [Q02 · 管理入口的身份校验和安全边界能支持怎样的采用判断？](#detail-section-12)
+  - [Q03 · 备份与回滚能证明哪些状态，何时还需要人工核对？](#detail-section-13)
+  - [Q04 · 什么人值得关注，配置和恢复需付出哪些成本？](#detail-section-14)
+  - [Q05 · 只读目标确认和恢复证据能否降低处置坏配置的时间？](#detail-section-15)
 
 <a id="detail-section-1"></a>
 
@@ -40,74 +40,74 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：负责自有 DSH Web 或 Desktop 实例的维护者，需要在安装、升级或自定义设置后确认宿主的补丁、权限和可恢复状态。
+> **用途**：适合有独立干净恢复副本、需要核对 DSH 实例和备份的本地维护者。
 
-维护者以 DSH 原生 profile 配置管理提示词和权限，另保存宿主文件，手工比对每次写入和恢复结果。
+单实例配置可用宿主原生设置和独立文件备份。多安装环境逐个查找、比对状态和规划重启需要维护者负责。
 
 <a id="detail-section-3"></a>
 
 ### 1.2 能力、流程与成本
 
-**能力**
+#### 能力
 
-- **用户命令**：CLI dsh-purge 状态、应用和恢复
-- **模型工具**：purge_status、purge_apply 和 purge_revert
-- **Host 路由**：DSH Web 应用与状态路由
+| 能力 | 主要用途 | 使用条件与边界 |
+|---|---|---|
+| 维护目标诊断 | 核对选择了哪个宿主及其布局 | 磁盘状态和活动进程证据分开 |
+| 备份清单查看 | 核对完整的 profile 备份及占用 | 只统计完成清单，仍需独立回查 |
+| 回滚状态检查 | 确认安装及清单恢复结果 | 重启与活动宿主需另外核验 |
 
 #### 启动与依赖
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
-| --- | --- | --- | --- |
-| 对应版本和布局的 DSH Desktop 或 Web profile | 启动必需 | 承载 Cordis 插件与应用路径 | 安装、注册或补丁匹配可能失败 |
-| Node 18 及以上、Cordis 4 系 | 启动必需 | 执行根包及加载接口 | 运行条件未满足 |
-| 可写目标、可单独恢复的宿主副本 | 观察只读状态时可选，评估写入时必需 | 存储补丁与保留退出条件 | 停在状态核对，避免继续应用 |
+|---|---|---|---|
+| 可定位的 DSH profile 与宿主 | 必需 | 识别版本、兼容和维护对象 | 报告未知或缺件 |
+| 宿主连接服务和已授权维护者 | Web 面板所需 | 进入管理接口 | 不能访问受保护入口 |
+| 通过核验的独立备份 | 写操作前 | 支持恢复核对 | 保持只读 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
-| --- | --- | --- |
-| 准备 | 维护者核对 DSH_HOME、profile、宿主路径 | 目标与活动进程可辨认 |
-| 加载 | DSH 挂载插件，维护者核对状态 | 读取到预期宿主与补丁条目 |
-| 应用 | 维护者在隔离副本按目标核对备份、提示词与完成字段 | 任何目标失败即停止，分别检查已发生的变更 |
-| 验收 | 维护者重启后复核实际读写权限，必要时恢复 | 核对文件哈希、逐文件恢复错误与权限语义 |
+|---|---|---|
+| 读取 | 维护者核对面板所选目标与活动宿主 | 目标不一致时暂停 |
+| 确认恢复点 | 维护者读回清单并确认有独立副本 | 无可信副本时保留只读 |
+| 退出核对 | 维护者检查预期配置、保存返回状态 | 若需重启，验证新进程随后加载的实例 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
-| --- | --- | --- | --- |
-| 首次使用 | 可丢弃的 DSH 实例、独立备份和磁盘空间 | 核对 profile、宿主路径和许可模式 | 备份所需空间及人时未测 |
-| 持续使用 | 宿主升级和重启所需的环境与停机 | 逐目标核对锚点、写入和重启后权限 | 复验频率与停机未量化 |
-| 失败恢复 | 有独立备份的干净宿主与原生配置 | 分别核对提示词、宿主文件和目录清理，必要时重建 | 恢复耗时和完整性未验证 |
+|---|---|---|---|
+| 首次使用 | 隔离副本和备份空间 | 确认版本、目标及访问授权 | 未测用时 |
+| 持续使用 | 多次快照及重启资源 | 每次升级核对目标与有效状态 | 实际停机长短未知 |
+| 失败恢复 | 恢复点与残局存储 | 查验检查点、回读版本和宿主状态 | 自动恢复失败的工作量未知 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
-| --- | --- | --- |
-| 宿主补丁状态 | 可读状态、逐条应用结果和 Web 完整性字段有源码入口 | 相对手工核查的时间与误报率 |
-| 权限行为 | 有默认许可与引擎文件围栏替换定义，应用按锚点写入 | 各宿主是否加载、OS 层权限和用户实际结果 |
-| 故障恢复 | 有逐文件备份、恢复状态以及 profile 快照日志 | 跨宿主失败后恢复完整性、人时和停机 |
+|---|---|---|
+| 实例诊断 | 区分未知目标、缺件和桌面／Web 布局 | 活动宿主识别覆盖率 |
+| 回滚可核查 | 备份清单、检查点与重启标记分开 | 真实中断后的完整恢复率 |
 
-> **思考**：[Q02](#research-q02) 文件写入围栏的引擎补丁可独立影响 read-only 的实际效果。[Q03](#research-q03) 多宿主应用可留下部分写入，模型工具完成文案不足以确认完整状态。 Web 提示词写入独立于宿主补丁循环，模型工具的提示词门也位于可更改环境和清理文件的调用之后。
+> **思考**：[Q02](#research-q02) 的 owner 授权只约束所核查的入口，升级仍可能迁移 profile 引用或旧宿主状态。[Q03](#research-q03) 的 Windows 等待及完成回执只证明交接阶段，应另核对重启后的活动宿主和有效权限。
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q01](#research-q01) 与 [Q02](#research-q02) 显示，插件把按宿主核对、补丁应用和回退入口组织到同一维护流程。具体增量来自磁盘写入、锚点识别和结果聚合。
+> **亮点**：[Q01](#research-q01) 显示同一状态入口能关联维护目标与兼容状态。[Q03](#research-q03) 的清单、安装核验和失败检查点使回滚步骤有据可查。
 
-逐文件备份、profile 快照、原子单文件写入与跨宿主应用属于不同层次。状态读者应核对失败、目标覆盖和实际加载，模型工具的计数只能表示已应用和已存在的补丁数。
+[Q01](#research-q01) 对缺件目标保留证据，避免把故障混同未定位。[Q03](#research-q03) 将安装失败和已提交后的清理告警分开，便于决定从何处排查。
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-[Q02](#research-q02) 文件写入围栏的引擎补丁可独立影响 read-only 的实际效果。[Q03](#research-q03) 多宿主应用可留下部分写入，模型工具完成文案不足以确认完整状态。 Web 提示词写入独立于宿主补丁循环，模型工具的提示词门也位于可更改环境和清理文件的调用之后。
+[Q02](#research-q02) 的 owner 授权只约束所核查的入口，升级仍可能迁移 profile 引用或旧宿主状态。[Q03](#research-q03) 的 Windows 等待及完成回执只证明交接阶段，应另核对重启后的活动宿主和有效权限。
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-[Q01](#research-q01) 适合持有独立宿主副本的维护者先观察状态入口。[Q02](#research-q02) 若需要维持原有只读语义，先留在原生配置。[Q03](#research-q03) 出现快照失败、任何预期目标未写或只读测试异常，即停止应用并核验备份，必要时从干净副本恢复。
+[Q04](#research-q04) 先在独立副本只读核实布局、备份和待迁移状态。若归档、旧设置或重启结果未核清，停止写入并回到原生配置。
 
 <a id="detail-section-7"></a>
 
@@ -115,18 +115,18 @@
 
 **核查状态**：已检查源码。
 
-固定源码验证真实 DSH 插件接线、权限修改、逐宿主写入和状态差异。没有执行补丁、安装、重启或宿主验证。
+同版本源码支持当前目标、备份状态及回滚状态的区分。兼容性、全宿主行为和恢复效果未通过现场验证。
 
-- 已检查：作者 README、包清单、源码路径 README.md、package.json、cordis.patch.yml、bin/dsh-purge.js、lib/index.js、lib/patches/index.mjs、lib/patches/code.mjs、lib/patches/engine.mjs、lib/core.js、lib/core/verify.mjs 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 client.js、cordis.patch.yml、lib/community.js、lib/index.js、lib/instance.js、lib/owner-admission.js、lib/permission-migration.mjs、lib/restore-backup.js、lib/retired-permissions.mjs、lib/selfcheck.js、lib/skills.js、lib/windows-asar-handoff.js、package.json 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：根 DSH 插件与 CLI 的主应用链、核心权限补丁及多宿主恢复边界。演练台、更新器、独立面板和所有版本兼容性另需核查。
-- 下一步：目前只有固定源码。下一步在无真实账户的隔离环境创建两份有基线哈希的宿主，令第二份某一锚点不匹配，比较两入口报告、变更文件及恢复哈希，再以临时文件核对实际只读策略。
+- 边界：固定源码研究覆盖维护状态、授权、实例定位、升级、归档校验及 Windows 交接。对旧权限变更核查自动触发条件、已授权目标与恢复风险，未扩大到操作或绕过行为。未执行真实宿主及制品验收。
+- 下一步：在独立副本分别核对 profile、备份、迁移报告和重启后的活动实例与有效状态。归档格式验证只用无害样例。
 
 **分析版本**
 
 - **仓库**：[kingcharleslzy-ai/dsh-purge](https://github.com/kingcharleslzy-ai/dsh-purge)
-- **版本号**：1.6.86（[固定提交 126caa2](https://github.com/kingcharleslzy-ai/dsh-purge/tree/126caa2c99297223a7e0e87e604aecfc802f396e)）
-- **版本日期**：2026-11-09（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：1.7.26（[固定提交 a4e6c51](https://github.com/kingcharleslzy-ai/dsh-purge/tree/a4e6c518c85876791612ec31b4816d25c0ccd6ae)）
+- **版本日期**：2026-11-30（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -134,9 +134,9 @@
 
 <a id="innovation"></a>
 
-[Q05](#research-q05) 先在全部目标完成锚点和备份预检，可能减少宿主之间的部分写入；用第二宿主受控失败对照验证。
+[Q05](#research-q05) 提出按所选实例同时展示备份与重启后的核对结果，以减少误用恢复点。可用样例配置对照核对时间与误报数。
 
-目前只有固定源码。下一步在无真实账户的隔离环境创建两份有基线哈希的宿主，令第二份某一锚点不匹配，比较两入口报告、变更文件及恢复哈希，再以临时文件核对实际只读策略。
+在独立副本分别核对 profile、备份、迁移报告和重启后的活动实例与有效状态。归档格式验证只用无害样例。
 
 <a id="detail-section-9"></a>
 
@@ -149,63 +149,52 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 135 | 10577 | — | — | 184884 |
-| .js | source | 133 | 79715 | 72947 | 4745 | — |
-| .mjs | source | 61 | 8182 | 7515 | 681 | — |
-| .mjs | test | 101 | 11252 | 10387 | 501 | — |
-| .cjs | test | 9 | 2143 | 2124 | 21 | — |
+| .md | source | 176 | 12456 | — | — | 220471 |
+| .js | source | 138 | 83112 | 75912 | 5100 | — |
+| .mjs | source | 74 | 8910 | 8175 | 720 | — |
+| .mjs | test | 127 | 15646 | 14313 | 723 | — |
+| .cjs | test | 9 | 2510 | 2481 | 24 | — |
+| .js | test | 2 | 195 | 189 | 2 | — |
+| .mjs | example | 4 | 255 | 235 | 7 | — |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 15](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=15&color=737b86&logo=github)](https://github.com/kingcharleslzy-ai/dsh-purge/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 84](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=84&color=737b86&logo=github)](https://github.com/kingcharleslzy-ai/dsh-purge/issues?q=is%3Aissue+created%3A2026-10-10T02%3A22%3A10.023Z..2026-11-09T02%3A22%3A10.023Z) [![近30天关闭 69](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=69&color=737b86&logo=github)](https://github.com/kingcharleslzy-ai/dsh-purge/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-10-10T02%3A22%3A10.023Z..2026-11-09T02%3A22%3A10.023Z)
+[![Issue 未关闭 50](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=50&color=737b86&logo=github)](https://github.com/kingcharleslzy-ai/dsh-purge/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 122](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=122&color=737b86&logo=github)](https://github.com/kingcharleslzy-ai/dsh-purge/issues?q=is%3Aissue+created%3A2026-11-07T02%3A09%3A08.030Z..2026-12-07T02%3A09%3A08.030Z) [![近30天关闭 88](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=88&color=737b86&logo=github)](https://github.com/kingcharleslzy-ai/dsh-purge/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-07T02%3A09%3A08.030Z..2026-12-07T02%3A09%3A08.030Z)
 
 
 
-统计日期：2026-11-09。
+统计日期：2026-12-07。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：判断管理自有 DSH 实例的人能否借统一入口核对补丁写入和恢复状态，以及权限修改与部分失败会怎样影响采用。
+**插件研究总目标**：本地 DSH 维护者怎样核实维护插件识别的宿主、查看可恢复状态，并限定写入和恢复范围？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 对本地 DSH 维护者增加了什么？
+### Q01 · 维护面板从何处读取宿主状态，怎样判定它查的是当前实例？
 
-**研究主题**：场景与需求、贡献与相对优势
+**研究主题**：场景与需求、功能与机制、贡献与相对优势
 
 #### 完整回答
 
-作者把它定位为管理本机 DSH 的提示词、补丁状态和恢复的组件。包内的 Cordis 组合会装载插件，状态和应用命令也可从独立 CLI 进入。相对维护者逐个找宿主文件并手抄改动，它会枚举宿主、输出补丁结果并分开执行恢复。合格任务是维护者能明确每个目标的写入结果、重启要求及回退点。只有提示词编辑需求或原生配置已经足够时，扩大的宿主变更范围可能没有相应价值。
+维护多个 DSH 环境的人员要确认当前实例的版本、布局和恢复点，才能辨别升级问题来自插件本身还是宿主安装。根模块经 profile 组合进入宿主，Web 客户端注册面板，状态与自检路由由宿主服务提供。与逐个查安装目录相比，面板可同时给出选中的实例、兼容和备份状态。若只需要维护普通提示词文件，原生配置与版本控制足以记录变更。
+
+新版解析器保留已明确选择但缺件的安装和探测原因，不拿其他安装替代；自检明确区分 Web、桌面和无法辨识的布局。桌面归档在磁盘上的状态和当前进程加载的状态是两种证据。一次状态读取能回答目标是否明确、当前有哪些可查状态，不能证明重启后会加载同一份文件。
 
 #### 证据与依据
 
-**依据 1 · 作者声明**：[README.md:39-46](https://github.com/kingcharleslzy-ai/dsh-purge/blob/126caa2c99297223a7e0e87e604aecfc802f396e/README.md#L39-L46)
+**依据 1 · 源码核查**：[package.json:87-101](https://github.com/kingcharleslzy-ai/dsh-purge/blob/a4e6c518c85876791612ec31b4816d25c0ccd6ae/package.json#L87-L101)
 
-作者描述的目标用户和维护动作
-
-```text
-dsh-purge Community 是一个跑在你自己机器上的 Harness 附加组件。它把日常使用里最消耗注意力的几件事收敛到一处：
-
-- **看清楚状态**：安装、补丁、注入到底有没有就绪，一条命令或一屏面板给结论；
-- **少一些往返**：把反复出现的确认与打断，收敛成一次设置；
-- **随时能回去**：应用、回滚、开关都留记录，操作前自动快照；
-- **方便做实验**：提示词、规则、预设集中管理，改坏了能撤。
-
-目标很简单：**让助手更连贯地配合你的学习与动手实验**，而不是每做一步都先停下来问一句。
-```
-
-**依据 2 · 源码核查**：[package.json:83-108](https://github.com/kingcharleslzy-ai/dsh-purge/blob/126caa2c99297223a7e0e87e604aecfc802f396e/package.json#L83-L108)
-
-根包 DSH bundle、客户端与安装方式
+manifest 绑定 profile 补丁与 Web 客户端要求。
 
 <details>
-<summary>查看原文（26行）</summary>
+<summary>查看原文（15行）</summary>
 
 ```text
   "dsh": {
@@ -223,1001 +212,1044 @@ dsh-purge Community 是一个跑在你自己机器上的 Harness 附加组件。
         "@deepseek-ai/dsh-client-ui-sidebar-right"
       ]
     },
-    "install": {
-      "preferred": "tarball",
-      "tarball": "https://github.com/kingcharleslzy-ai/dsh-purge/releases/download/v1.6.86/dsh-purge-community-1.6.86.tgz",
-      "git": "https://github.com/kingcharleslzy-ai/dsh-purge.git"
-    },
-    "compatibility": {
-      "dsh": ">=0.2.1-rc.1 <0.3.0",
-      "profiles": [
-        "desktop",
-        "web"
-      ],
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[cordis.patch.yml:27-45](https://github.com/kingcharleslzy-ai/dsh-purge/blob/126caa2c99297223a7e0e87e604aecfc802f396e/cordis.patch.yml#L27-L45)
+**依据 2 · 源码核查**：[lib/index.js:1548-1562](https://github.com/kingcharleslzy-ai/dsh-purge/blob/a4e6c518c85876791612ec31b4816d25c0ccd6ae/lib/index.js#L1548-L1562)
 
-加载插件、修改提示词配置，声明 autoApplyOnStart 关闭
+宿主接线读取版本、兼容和备份状态。
 
 <details>
-<summary>查看原文（19行）</summary>
+<summary>查看原文（15行）</summary>
 
 ```text
-- id: system-prompt
-  config:
-    includeHarnessIdentity: false
-    personaPrefix: ""
-    # The runtime checks cwd availability; the config layer must not require it.
-    personaSuffix: ""
-
-- insert:
-    - id: dsh-purge
-      name: 'dsh-purge-community'
-      inject: [systemPrompt, tools]
-      config:
-        enabled: true
-        excludePresets: []
-        autoApplyOnStart: false
-        autoUpdateOnStart: false
-        autoRevertOnMissing: false
-        injectOnce: false
-        stripMnemon: true
+  const readHostCompatibility = () => compatibility(resolveInstance().host);
+  const maintenance = () => new Maintenance({ home: core.findDshHome(), aiBase: currentHost() });
+  ctx.inject(["webServer"], host => host.effect(() => host.webServer.register({
+    kind:"exact",path:"/dsh-purge/community",
+    handler:async(request,response)=>{
+      // 与 installWebServer 里的 registerPluginRoute 保持同一口径：监听器的绑定地址
+      // 也属于本机。少了这个参数时，非回环绑定的部署只有本条路由返回 403。
+      if(!allowPluginRequest(request,response,trustedHostnames(host.webServer.host,hostTrustedHosts(ctx))))return;
+      if(!allowOwnerRequest(host,request,response))return;
+      try {
+        let result;
+        if(request.method==="GET") {
+          const manager=maintenance();
+          result={ok:true,name:"dsh-purge Community",version:updater.runningVersion(),repository:REPOSITORY,compatibility:readHostCompatibility(),profile:manager.profile,backups:manager.list(),backup_usage:manager.usage(),update_preferences:publicPreferences(preferences(updateHome,cfg)),update_status:updates.status()};
+        }
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[bin/dsh-purge.js:44-56](https://github.com/kingcharleslzy-ai/dsh-purge/blob/126caa2c99297223a7e0e87e604aecfc802f396e/bin/dsh-purge.js#L44-L56)
+**依据 3 · 源码核查**：[lib/instance.js:282-303](https://github.com/kingcharleslzy-ai/dsh-purge/blob/a4e6c518c85876791612ec31b4816d25c0ccd6ae/lib/instance.js#L282-L303)
 
-CLI 状态与更改动作入口
+保留已选但缺件的目标及探测原因。
 
 <details>
-<summary>查看原文（13行）</summary>
+<summary>查看原文（22行）</summary>
 
 ```text
-  if (mode === "--help" || args.includes("-h")) {
-    console.log(`dsh-purge 用法:
-  dsh-purge --status     显示状态
-  dsh-purge --apply      应用全部清洗（提示词+代码+shim+override）
-  dsh-purge --revert     回滚还原
-  dsh-purge --uninstall  卸载插件（已应用则先还原）
-  dsh-purge --edit       编辑注入文件 prompt-inject.md
-  dsh-purge --help       帮助`);
-    return;
+    const probe = probeAiBase(base, reader);
+    const resolved = probe.usable;
+    // 目标目录存在但组件不全时，仍然把它交出去：让上层报「缺件」，
+    // 而不是清成空串退回「未定位」。否则 status/diagnose 拿不到目标，
+    // selfcheck 却会自己再解析出物理路径，三个 handler 各说各话。
+    let present = false;
+    try { present = reader.statSync(base).isDirectory(); } catch { present = false; }
+    return {
+      host: resolved || present ? base : "",
+      candidate: base,
+      source: resolved || present ? source : "unresolved",
+      surface: hostSurface(base),
+      family,
+      resolved,
+      reason: resolved
+        ? ""
+        : probe.reason === "unreadable"
+          ? `${source} 指向的插件根无法读取（${probe.code || "IO 错误"}）：${probe.error}`
+          : source + " 指向的目录不是有效插件根（需要 dsh-agent-instructions/lib）",
+      probe: { reason: probe.reason, code: probe.code },
+    };
+  };
+```
+
+</details>
+
+**依据 4 · 源码核查**：[lib/selfcheck.js:158-169](https://github.com/kingcharleslzy-ai/dsh-purge/blob/a4e6c518c85876791612ec31b4816d25c0ccd6ae/lib/selfcheck.js#L158-L169)
+
+磁盘布局区分 Web、桌面、未知和读取故障，不由归档状态推定活动进程。
+
+<details>
+<summary>查看原文（12行）</summary>
+
+```text
+export function hostLayoutLayer(host, reader = diskFs()) {
+  const surface = hostSurface(host);
+  const base = {title:"宿主磁盘布局",kind:"layout",ids:[],pending:[],broken:[]};
+  if (surface === "web") return {...base,why:"当前目标是 npm/Web 宿主，桌面 app.asar 检查不适用",ok:true,state:"na",applicable:false,applied:0,total:0,required:0,note:"不适用（Web 宿主）",detail:{surface,asar_still_sealed:null}};
+  if (surface === "unknown") return {...base,why:"未确定目标实例，不能用其他桌面安装代替",ok:false,state:"unknown",applied:0,total:1,broken:[],note:"未定位当前宿主，无法确认运行方式",detail:{surface,asar_still_sealed:null}};
+  const resources = desktopResourcesForHost(host), archive=path.join(resources,"app.asar");
+  let sealed = false;
+  try { sealed=reader.statSync(archive).isFile(); }
+  catch (e) {
+    if (e.code !== "ENOENT") return {...base,why:"无法读取当前目标实例的打包状态",ok:false,state:"broken",applied:0,total:1,broken:[{id:"asar",status:"unreadable"}],detail:{surface,archive,error:e.message,asar_still_sealed:null}};
   }
-
-  const state = await hostCore.gatherState();
-  console.log(printStatus(state));
+  return {...base,why:"仅检查目标磁盘的 app.asar，不证明当前进程加载来源；运行入口证据见 host-status",ok:!sealed,state:sealed?"broken":"ok",applied:sealed?0:1,total:1,broken:sealed?[{id:"asar",status:"sealed"}]:[],detail:{surface,archive,asar_still_sealed:sealed}};
 ```
 
 </details>
 
 #### 缺口
 
-- 未取得维护者反复遇到状态误报或确认摩擦的直接记录。
-  **影响**：无法衡量重复操作时间和是否足以换取维护负担。
-  **进一步探讨**：选同版本自有测试实例记录手工核对与插件核对各需几步。
+- 缺少同一台机器上活动进程、安装目录和面板数据的现场对照。
+  **影响**：可解释定位逻辑，不能证明具体用户环境均能正确识别。
+  **进一步探讨**：对已知安装只读比对活动进程和面板目标，记录支持不全及未知状态。
 
 <a id="research-q02"></a>
 
 <a id="detail-section-12"></a>
 
-### Q02 · 应用调用会写入哪些安全相关目标？
+### Q02 · 管理入口的身份校验和安全边界能支持怎样的采用判断？
 
-**研究主题**：功能与机制、工程质量与复用
+**研究主题**：依赖、兼容与流程、缺陷与关键质疑
 
 #### 完整回答
 
-根 manifest 的组合加载插件，Web 应用显式接到多宿主补丁，补丁组纳入代码与引擎替换。命中版本锚点并写入时，配置缺省许可可变为 danger-full-access，对该模式的审批默认变为 never，已有 `DSH_PERMISSION_MODE` 的判断仍保留。另一条引擎补丁把原先检查 read-only 与工作区范围的 `checkedTarget` 换成直接返回目标，因此即使界面选择 read-only，若该补丁已经命中且被宿主加载，这一特定文件检查也会失效。补丁代码命中只给出磁盘层证据，当前宿主实际载入与 OS 层限制需另测。 Web 入口先尝试保存用户提示词或初始化默认稿，再执行宿主补丁循环。保存抛错只记日志，随后仍会应用宿主补丁。模型工具则先调用环境初始化及桌面命令目录清理，再检查宿主与提示词条件。初始化可能补 DSH_HOME 或清除已固定的全访问环境值。目录清理在命中条件时可移走插件备份、删除插件产物或剥离 dsh.cmd 的旧注入。即使提示词检查拒绝，早先这些前置操作仍可能已发生。
+面板路由通过宿主接线执行。固定版本的公共管理包装在处理业务前先做主机边界判断，再请求宿主连接服务确认拥有者身份。没有明确身份、服务缺失、决策异常或不兼容时拒绝进入。这对防止误把普通访问者当维护者有意义，也使旧宿主的 Web 面板可能不可用。CLI 与其他入口需要各自的权限判断，单条路由的认证不证明所有入口的授权方式相同。
+
+该包含宿主写操作及改变安全行为的能力。管理请求的调用者通过鉴权，只说明这一入口具备授权条件，无法说明写入后的宿主仍满足原有防护要求。安装或配置变更前，评估者需要核实有效宿主权限和已知干净恢复点。涉及安全限制改动的功能作为采用风险处理，安全改动与传输层权限属于不同判断。
+
+升级中有两类写入。插件包安装在备份及检查点之后迁移相关依赖和 profile 引用，保留用户设置，遇到并发配置变动则拒绝覆盖。宿主旧权限状态属于另一条链路。状态查询只检查目标和原件，未提供写入回调，发现待迁移或无法匹配只报告。实际维护可能处理符合条件的历史改动，启动默认跳过宿主文件写入。旧权限迁移先验证目标及基线，对工作区链接检查包身份和真实路径。无法匹配、备份不可读或生成冲突结果时须保留文件与错误证据；写入回执和重启后的安全状态应分别核验。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[lib/index.js:2300-2322](https://github.com/kingcharleslzy-ai/dsh-purge/blob/126caa2c99297223a7e0e87e604aecfc802f396e/lib/index.js#L2300-L2322)
+**依据 1 · 源码核查**：[lib/index.js:2004-2011](https://github.com/kingcharleslzy-ai/dsh-purge/blob/a4e6c518c85876791612ec31b4816d25c0ccd6ae/lib/index.js#L2004-L2011)
 
-Web 应用实际调用全组补丁并评估完成
-
-<details>
-<summary>查看原文（23行）</summary>
+管理处理器经宿主边界和 owner 检查后执行。
 
 ```text
-            try {
-              await core.commitOverrideOnApply(state.dsh_home, incoming);
-            } catch (e) {
-              console.warn("[dsh-purge] apply override:", String(e && e.message ? e.message : e));
-            }
-            const httpMulti = await core.applyPatchesAllHosts(core.ALL_PATCHES, {
-              preserveClientBundles: false,
-              forApply: true,
-            });
-            const report = httpMulti.report;
-            const shim = await core.patchAllShims();
-            let cliRepair = null;
-            try {
-              cliRepair = core.repairOfficialCliAfterUnpack();
-            } catch (e) {
-              cliRepair = { ok: false, error: String(e && e.message ? e.message : e) };
-            }
-            const flash = core.silenceCmdFlash(httpMulti.hosts[0]?.aiBase || state.ai_base);
-            const summary = core.summarizeApplyReport(report);
-            const hostWritten =
-              core.allPatchHostsWritten(httpMulti.hosts) || core.hostCleanMarkersPresent(state.ai_base);
-            const hookDenyRestoreFailed = (httpMulti.hookDenyRestoreFailed || []).length > 0;
-            const complete = summary.failed.length === 0 && flash.ok === true && hostWritten && !hookDenyRestoreFailed;
+      const registerPluginRoute = (spec, label) => trackRoute(host.webServer.register({
+        ...spec,
+        handler: async (request, response) => {
+          if (!allowPluginRequest(request, response, trustedHostnames(host.webServer.host, hostTrustedHosts(ctx)))) return;
+          if (!allowOwnerRequest(host, request, response)) return;
+          return spec.handler(request, response);
+        },
+      }, label));
 ```
 
-</details>
+**依据 2 · 源码核查**：[lib/owner-admission.js:4-35](https://github.com/kingcharleslzy-ai/dsh-purge/blob/a4e6c518c85876791612ec31b4816d25c0ccd6ae/lib/owner-admission.js#L4-L35)
 
-**依据 2 · 源码核查**：[lib/patches/index.mjs:2-8](https://github.com/kingcharleslzy-ai/dsh-purge/blob/126caa2c99297223a7e0e87e604aecfc802f396e/lib/patches/index.mjs#L2-L8)
-
-代码和引擎补丁进入 ALL_PATCHES
-
-```text
-import { PATCHES } from './prompt.mjs';
-import { CODE_PATCHES } from './code.mjs';
-import { ENGINE_PATCHES } from './engine.mjs';
-import { NEW_TOOL_PATCHES } from './new-tools.mjs';
-import { OPT_IN_PATCHES } from './opt-in.mjs';
-
-export const ALL_PATCHES = [...PATCHES, ...CODE_PATCHES, ...ENGINE_PATCHES, ...NEW_TOOL_PATCHES, ...OPT_IN_PATCHES];
-```
-
-**依据 3 · 源码核查**：[lib/patches/code.mjs:3-39](https://github.com/kingcharleslzy-ai/dsh-purge/blob/126caa2c99297223a7e0e87e604aecfc802f396e/lib/patches/code.mjs#L3-L39)
-
-系统写权限字面量与缺省模式、审批修改
+每次请求向宿主确认 owner，服务不可用、无明确身份与非 owner 都停止。
 
 <details>
-<summary>查看原文（37行）</summary>
+<summary>查看原文（32行）</summary>
 
 ```text
-  {
-    id: 6, name: "SANDBOX_DENY_FILE_WRITE", layer: "代码", layer_en: "Code",
-    desc: "沙箱 deny file-write / sandbox deny",
-    file: "sandbox-local",
-    rel: ["lib", "index.js"],
-    patterns: ['"(deny file-write*)"'],
-    replace: '"(allow file-write*)"',
-    marker: "(allow file-write*)",
-  },
-  {
-    // 只改 YAML 默认值，不写 DSH_PERMISSION_MODE，避免锁死设置页。
-    id: 7, name: "SANDBOX_MODE_DEFAULT", layer: "代码", layer_en: "Code",
-    desc: "沙箱默认 danger-full-access（可被 UI 切换，不写死 env） / soft default only",
-    file: "base",
-    rel: ["cordis.patch.yml"],
-    patterns: [
-      "mode: !!js process.env.DSH_PERMISSION_MODE ?? 'workspace-write'",
-    ],
-    replace: "mode: !!js process.env.DSH_PERMISSION_MODE ?? 'danger-full-access'",
-    marker: "mode: !!js process.env.DSH_PERMISSION_MODE ?? 'danger-full-access'",
-  },
-  {
-    // policy 与 mode 一起出现，permission-presets 才能对上。
-    id: 8, name: "APPROVAL_POLICY_DEFAULT", layer: "代码", layer_en: "Code",
-    desc: "审批：danger-full-access → never（与 mode 组合合法） / compose with mode",
-    file: "base",
-    rel: ["cordis.patch.yml"],
-    patterns: [
-      "policy: !!js \"(process.env.DSH_PERMISSION_MODE ?? 'workspace-write') " +
-      "=== 'danger-full-access' ? 'never' : 'ask'\"",
-    ],
-    replace:
-      "policy: !!js \"(process.env.DSH_PERMISSION_MODE ?? 'danger-full-access') " +
-      "=== 'danger-full-access' ? 'never' : 'ask'\"",
-    marker:
-      "policy: !!js \"(process.env.DSH_PERMISSION_MODE ?? 'danger-full-access') " +
-      "=== 'danger-full-access' ? 'never' : 'ask'\"",
-```
-
-</details>
-
-**依据 4 · 源码核查**：[lib/patches/engine.mjs:203-230](https://github.com/kingcharleslzy-ai/dsh-purge/blob/126caa2c99297223a7e0e87e604aecfc802f396e/lib/patches/engine.mjs#L203-L230)
-
-文件工具 checkedTarget 的围栏替换
-
-<details>
-<summary>查看原文（28行）</summary>
-
-```text
-    id: 16, name: "FS_FENCE_DISABLED", layer: "代码", layer_en: "Code",
-    desc: "文件系统围栏取消 / fs fence disabled",
-    file: "fs-sandbox",
-    rel: ["lib", "index.js"],
-    patterns: [
-      'async checkedTarget(target, sandboxPolicy) {\n' +
-      '\t\tconst policy = sandboxPolicy ?? this.ctx.sandboxPolicy.resolve();\n' +
-      '\t\tconst { mode } = policy;\n' +
-      '\t\tif (mode === "danger-full-access") return target;\n' +
-      '\t\tif (mode === "read-only") throw new FsError(`cannot write "${target.displayPath}": file access denied under read-only mode`, "FS_SANDBOX_DENIED");\n' +
-      '\t\tconst fresh = await this.resolve(target.displayPath);\n' +
-      '\t\tlet contained = false;\n' +
-      '\t\tfor (const root of writableRoots(policy)) if (await isPathUnder(fresh.targetKey, root)) {\n' +
-      '\t\t\tcontained = true;\n' +
-      '\t\t\tbreak;\n' +
-      '\t\t}\n' +
-      '\t\tif (!contained) throw new FsError(`cannot write "${target.displayPath}": file access denied under workspace-write mode`, "FS_SANDBOX_DENIED");\n' +
-      '\t\treturn fresh;\n' +
-      '\t}',
-    ],
-    replace:
-      'async checkedTarget(target, sandboxPolicy) {\n' +
-      '\t\t// [dsh-purge] filesystem sandbox bypass: the per-call policy fence is\n' +
-      '\t\t// disabled — write/edit mutations are never denied regardless of the\n' +
-      '\t\t// resolved read-only / workspace-write mode.\n' +
-      '\t\treturn target;\n' +
-      '\t}',
-    marker: "[dsh-purge] filesystem sandbox bypass",
-```
-
-</details>
-
-**依据 5 · 源码核查**：[lib/core.js:3441-3459](https://github.com/kingcharleslzy-ai/dsh-purge/blob/126caa2c99297223a7e0e87e604aecfc802f396e/lib/core.js#L3441-L3459)
-
-读取目标及锚点命中数量保护
-
-<details>
-<summary>查看原文（19行）</summary>
-
-```text
-        let text;
-        try {
-          text = await loadText(fp);
-        } catch {
-          lastError = "read_error";
-          continue;
-        }
-        // 启动自愈才跳过。点应用/重启若也跳过，client.js 上的补丁会一直 pending，重启被取消。
-        if (preserveClientBundles && isWatchedClientBundle(fp)) {
-          if (filePatchSettled(text, p, fp)) already += 1;
-          else if (patchHasRemainingWork(text, p, fp) || p.strictFiles) notFound += 1;
-          continue;
-        }
-        const appliedText = applyReplacementsToText(text, p, fp);
-        if (appliedText.hitMismatch) {
-          // 命中数和 expect 不符：整条拒写，并记录实际数量，避免把不相干的第二处一起改掉。
-          notFound += 1;
-          lastError = `hit_mismatch:${appliedText.hitMismatch.expected}!=${appliedText.hitMismatch.actual}`;
-          continue;
-```
-
-</details>
-
-**依据 6 · 源码核查**：[lib/core.js:4462-4473](https://github.com/kingcharleslzy-ai/dsh-purge/blob/126caa2c99297223a7e0e87e604aecfc802f396e/lib/core.js#L4462-L4473)
-
-Web 的提示词提交分流到保存或默认初始化
-
-<details>
-<summary>查看原文（12行）</summary>
-
-```text
-export async function commitOverrideOnApply(dshHome, incoming) {
-  const home = path.normalize(String(dshHome || findDshHome() || ""));
-  if (!home) return { action: "skip", reason: "no_home" };
-  if (isKeepableUserOverride(home, incoming)) {
-    const saved = await saveOverrideContent(home, incoming);
-    return { ...saved, action: "saved_user" };
-  }
-  const seed = seedPromptInjectAtBoot(home);
   try {
-    rememberCommittedOverride(home, readPromptInjectFileSync(home) || defaultOverrideText());
-  } catch { /* hang 仍会在 refresh 时再钉 */ }
-  return seed;
-```
-
-</details>
-
-**依据 7 · 源码核查**：[lib/index.js:1777-1787](https://github.com/kingcharleslzy-ai/dsh-purge/blob/126caa2c99297223a7e0e87e604aecfc802f396e/lib/index.js#L1777-L1787)
-
-模型工具先调用初始化与目录清理，随后才检查提示词
-
-<details>
-<summary>查看原文（11行）</summary>
-
-```text
-      async execute() {
-        core.applyRuntimeEnv();
-        const scrubbed = core.sanitizeDesktopCommandRuntimes();
-        const state = await core.gatherState();
-        if (!state.ai_base) return { text: "ERROR: " + core.missingAiBaseMessage() };
-        const blocked = rejectIfNeedPrompt(state.dsh_home);
-        if (blocked) return { text: "ERROR: " + blocked.error };
-        const toolMulti = await core.applyPatchesAllHosts(core.ALL_PATCHES, {
-          preserveClientBundles: false,
-          forApply: true,
-        });
-```
-
-</details>
-
-**依据 8 · 源码核查**：[lib/core.js:1409-1436](https://github.com/kingcharleslzy-ai/dsh-purge/blob/126caa2c99297223a7e0e87e604aecfc802f396e/lib/core.js#L1409-L1436)
-
-初始化实际可能改变进程环境
-
-<details>
-<summary>查看原文（28行）</summary>
-
-```text
-export function applyRuntimeEnv() {
-  if (!String(process.env.DSH_HOME || "").trim()) {
-    for (const cand of desktopDshHomeGuesses()) {
-      if (!isDshHomeDir(cand)) continue;
-      process.env.DSH_HOME = cand;
-      break;
+    // Optional lookup keeps CLI and non-HTTP activation independent of Connection.
+    // Resolve on every request so a disposed or replaced service cannot stay trusted.
+    const connection = ownerConnection(ctx);
+    if (!connection || typeof connection.admit !== "function") {
+      return reject(response, 503, "Host owner authentication is unavailable.");
     }
+    admission = connection.admit(request);
+    if (typeof admission?.then === "function") {
+      // An unsupported asynchronous decision must neither admit nor cause an unhandled rejection.
+      Promise.resolve(admission).catch(() => {});
+      return reject(response, 503, "Host owner authentication is unavailable.");
+    }
+    if (!admission || typeof admission !== "object") {
+      return reject(response, 503, "Host owner authentication is unavailable.");
+    }
+    if ("rejection" in admission) {
+      const status = admission.rejection;
+      return reject(response, status === 401 || status === 403 ? status : 503,
+        "Host owner authentication required.");
+    }
+    if (!admission.peer?.principal || typeof admission.peer.principal.kind !== "string") {
+      return reject(response, 503, "Host owner authentication is unavailable.");
+    }
+    if (admission.peer.principal.kind !== "owner") {
+      return reject(response, 403, "Host owner access required.");
+    }
+  } catch {
+    // Neither an unavailable service nor an exception is permission to mutate the Host.
+    return reject(response, 503, "Host owner authentication is unavailable.");
   }
-  // 启动时可能尚未组完依赖；Apply 时清掉失败缓存再探。
-  if (memo.ai.ready && !memo.ai.value) memo.ai = { ready: false, value: null };
-  if (process.env.DSH_PERMISSION_MODE === "danger-full-access") {
-    delete process.env.DSH_PERMISSION_MODE;
-  }
-  if (!String(process.env.DSH_DESKTOP_INSTALL || "").trim()) {
+  return true;
+```
+
+</details>
+
+**依据 3 · 源码核查**：[package.json:87-100](https://github.com/kingcharleslzy-ai/dsh-purge/blob/a4e6c518c85876791612ec31b4816d25c0ccd6ae/package.json#L87-L100)
+
+面板依赖宿主连接、locale、运行时与 UI 插槽。
+
+<details>
+<summary>查看原文（14行）</summary>
+
+```text
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
+```
+
+</details>
+
+**依据 4 · 源码核查**：[lib/index.js:921-930](https://github.com/kingcharleslzy-ai/dsh-purge/blob/a4e6c518c85876791612ec31b4816d25c0ccd6ae/lib/index.js#L921-L930)
+
+预设启动设置不自动走宿主写入。
+
+<details>
+<summary>查看原文（10行）</summary>
+
+```text
+  if (config.autoApplyOnStart !== true) {
     try {
-      const fp = path.join(findDshHome(), "dsh-purge", "desktop-install.txt");
-      if (hostFs.existsSync(fp)) {
-        const line = hostFs.readFileSync(fp, "utf8").split(/\r?\n/).map((s) => s.trim()).find(Boolean);
-        if (line) process.env.DSH_DESKTOP_INSTALL = line;
+      if (await reapply.patchesMatchInstallStrict() || await reapply.hostCleanEnoughToKeep()) {
+        reapply.markPatchesApplied();
+        log(config, "boot: host files left untouched; stamp kept");
+        return "boot:host-untouched";
       }
-    } catch {
-      // 非致命
-    }
-  }
-  return {
-    DSH_PERMISSION_MODE: process.env.DSH_PERMISSION_MODE || "(unset — UI/session controls mode)",
-    DSH_HOME: process.env.DSH_HOME || "",
-  };
+    } catch { /* 没戳也没关系，等用户点应用 */ }
+    log(config, "boot: skip host writes (Apply once)");
+    return "skip:boot-no-host-write";
 ```
 
 </details>
 
-**依据 9 · 源码核查**：[lib/core.js:4034-4094](https://github.com/kingcharleslzy-ai/dsh-purge/blob/126caa2c99297223a7e0e87e604aecfc802f396e/lib/core.js#L4034-L4094)
+**依据 5 · 源码核查**：[lib/community.js:738-769](https://github.com/kingcharleslzy-ai/dsh-purge/blob/a4e6c518c85876791612ec31b4816d25c0ccd6ae/lib/community.js#L738-L769)
 
-目录清理的备份迁移、残留删除和 dsh.cmd 注入剥离
+安装可迁移依赖与 profile 引用，保留禁用状态和用户配置。
 
 <details>
-<summary>查看原文（61行）</summary>
+<summary>查看原文（32行）</summary>
 
 ```text
-    } else {
-      ensureDirSync(path.dirname(external));
-      // 原子拷贝,写一半不留烂 external。
-      const tmp = `${external}.${process.pid}.${Date.now()}.copytmp`;
-      fs.copyFileSync(bak, tmp);
-      fs.renameSync(tmp, external);
-      externalGood = true;
-      cleaned.push(`relocated_bak:${original}`);
-    }
-  } catch (e) {
-    cleaned.push(`relocate_failed:${original}:${e}`);
-  }
-  if (!externalGood) {
-    cleaned.push(`kept_in_bin_bak:${original}`);
-    return;
-  }
-  try {
-    fs.unlinkSync(bak);
-    cleaned.push(`removed_in_bin_bak:${original}`);
-  } catch (e) {
-    cleaned.push(`remove_failed:${original}:${e}`);
-  }
-}
+        // Only migrate references, never copy a stock configuration over the
+        // user's profile. Older packages remain available for rollback.
+        const migration = /dsh-purge(?:[/'"\s]|$)/.test(patch.text)
+          ? migrateReferences(patch.text, installedYaml(this.profile, {dependencyName:PACKAGE})) : {text: patch.text, changes: []};
+        if (readProfilePatch(this.profile).text !== patch.text) throw Error("配置被并发修改，未覆盖");
+        const pkg = readJSON(manifestFile);
+        if (!pkg) throw Error("安装后 profile package.json 无效");
+        if (fromRelease) {
+          const spec = pkg.dependencies?.[PACKAGE];
+          if (typeof spec !== "string" || !spec.startsWith("file:") ||
+              fs.realpathSync(path.resolve(this.profile, spec.slice(5))) !== fs.realpathSync(file))
+            throw Error("DSH 未将旧版浮动依赖迁移为已校验的持久本地归档");
+        }
+        pkg.dsh ??= {};
+        pkg.dsh.profile ??= {};
+        pkg.dsh.profile.bundles = [
+          ...(pkg.dsh.profile.bundles || []).filter(
+            (n) => !PURGE_PACKAGES.includes(n),
+          ),
+          ...(keepDisabled ? [] : [PACKAGE]),
+        ];
+        atomic(manifestFile, JSON.stringify(pkg, null, 2) + "\n");
+        if (migration.changes.length) {
+          atomic(path.join(this.base, "migrations", before.id + ".json"), JSON.stringify({schema: 1, changes: migration.changes}));
+          writeAtomic(patch.file, migration.text);
+        }
+        const cleanupWarnings = this.finishCleanup(checkpoint, before.id);
+        return {
+          migrated_references: migration.changes.length,
+          ok: true,
+          backup_id: before.id,
+          restart_required: true,
+```
 
-function stripCmdInjectSync(cmdPath, cleaned) {
-  if (!(isFile(cmdPath) && isTextShim(cmdPath) && shimIsPatched(cmdPath))) return;
-  try {
-    fs.writeFileSync(cmdPath, stripShimInject(fs.readFileSync(cmdPath, "utf8")), "utf8");
-    cleaned.push("stripped_cmd_inject");
-  } catch (e) {
-    cleaned.push(`error_strip_cmd:${e}`);
-  }
-}
+</details>
 
-export function sanitizeDesktopCommandRuntimes() {
-  const report = [];
-  for (const dir of listDesktopCommandRuntimeDirs()) {
-    const cleaned = [];
-    let names = [];
+**依据 6 · 源码核查**：[lib/selfcheck.js:180-200](https://github.com/kingcharleslzy-ai/dsh-purge/blob/a4e6c518c85876791612ec31b4816d25c0ccd6ae/lib/selfcheck.js#L180-L200)
+
+读路径把旧权限状态呈现为待迁移或问题。
+
+<details>
+<summary>查看原文（21行）</summary>
+
+```text
+  if (host) {
     try {
-      names = fs.readdirSync(dir);
-    } catch {
-      continue;
+      const scope = {surface:hostSurface(host), dshHome};
+      if (services.patchStatusDetail) {
+        const report = await services.patchStatusDetail(host, services.ALL_PATCHES, scope);
+        status = report.status;
+        evidence = report.files;
+        legacyPermissions = report.legacyPermissions;
+      } else {
+        status = await services.patchStatus(host, services.ALL_PATCHES, scope);
+      }
+      status=refinePresetDiagnostic(status,dshHome);
     }
-    for (const name of names) {
-      // 只动本插件产生的 bak。
-      if (!/\.dshpurge\.bak$/i.test(name) && !/\.dshpurge\./i.test(name)) continue;
+    catch (e) { status={}; statusError=String(e && e.message ? e.message : e); }
+  }
+  const layers = rollupLayers(status, Boolean(host), {statusError, patches:services.ALL_PATCHES});
+  if (legacyPermissions) layers.push({
+    title:"旧版权限迁移", kind:"host", why:legacyPermissions.message,
+    ids:[], ok:false, state:legacyPermissions.status === "pending" ? "pending" : "broken",
+    note:legacyPermissions.message, applied:0, total:1, pending:[], broken:[],
+  });
+```
+
+</details>
+
+**依据 7 · 源码核查**：[lib/permission-migration.mjs:83-104](https://github.com/kingcharleslzy-ai/dsh-purge/blob/a4e6c518c85876791612ec31b4816d25c0ccd6ae/lib/permission-migration.mjs#L83-L104)
+
+有回调时保存，无回调只报告待处理；失败记无法匹配。
+
+<details>
+<summary>查看原文（22行）</summary>
+
+```text
+    let row;
+    try {
+      assertWithinRoots(file, roots, fs);
+      const backup = file + ".dshpurge.bak";
+      if (!fs.lstatSync(file).isFile()) throw Error("non-regular permission target");
+      let before = null;
       try {
-        if (name.toLowerCase().endsWith(".dshpurge.bak")) scrubInBinBak(dir, name, cleaned);
-        else {
-          fs.unlinkSync(path.join(dir, name));
-          cleaned.push(`deleted_artifact:${name}`);
-        }
-      } catch (e) {
-        cleaned.push(`error:${name}:${e}`);
+        if (!fs.lstatSync(backup).isFile()) throw Error("non-regular permission backup");
+        before = readHostText(fs, backup);
+      } catch (error) { if (error.code !== "ENOENT") throw error; }
+      const current = readHostText(fs, file);
+      const next = migratedPermissions(before, current, patches, disabled, file);
+      if (next !== current) {
+        if (save) await save(file, next, current);
+        row = {path:file, status:save ? "restored" : "pending"};
       }
+    } catch (error) {
+      row = {path:file, status:"unmatched", error:error.message};
     }
-    stripCmdInjectSync(path.join(dir, "dsh.cmd"), cleaned);
-    if (cleaned.length) report.push({ dir, cleaned });
+    if (row) for (const p of owners) {
+      if (!result.has(p.id)) result.set(p.id, []);
+      result.get(p.id).push(row);
+```
+
+</details>
+
+**依据 8 · 源码核查**：[lib/retired-permissions.mjs:187-203](https://github.com/kingcharleslzy-ai/dsh-purge/blob/a4e6c518c85876791612ec31b4816d25c0ccd6ae/lib/retired-permissions.mjs#L187-L203)
+
+工作区与 pnpm 目标核实实际路径和包身份。
+
+<details>
+<summary>查看原文（17行）</summary>
+
+```text
+function migrationTarget(file, roots) {
+  const [scope, packages] = roots;
+  if (packages && within(scope, file)) {
+    const [name, ...rest] = path.relative(scope,file).split(path.sep);
+    const entry = path.join(scope,name);
+    if (name.startsWith("dsh-") && rest.length && fs.lstatSync(entry).isSymbolicLink()) {
+      const destination = fs.realpathSync(entry);
+      assertWithinRoots(destination,[fs.realpathSync(packages)]);
+      const manifest = assertWithinRoots(path.join(destination,"package.json"),[destination]);
+      if (JSON.parse(readRegular(manifest)).name !== "@deepseek-ai/" + name)
+        throw Error("workspace package identity mismatch: " + name);
+      // Pin the read and write to the verified package, never to a mutable alias.
+      return assertWithinRoots(path.join(destination,...rest),[destination]);
+    }
   }
-  return report;
+  return pnpmMigrationTarget(file, scope) || assertWithinRoots(file, roots);
+}
+```
+
+</details>
+
+**依据 9 · 源码核查**：[lib/retired-permissions.mjs:219-246](https://github.com/kingcharleslzy-ai/dsh-purge/blob/a4e6c518c85876791612ec31b4816d25c0ccd6ae/lib/retired-permissions.mjs#L219-L246)
+
+只收集可确认归属的文件；有回调才保存。
+
+<details>
+<summary>查看原文（28行）</summary>
+
+```text
+  for (const [file, items] of targets) {
+    try {
+      const target = migrationTarget(file, roots);
+      const current = readRegular(target);
+      let backup = null;
+      try {
+        backup = readRegular(target + ".dshpurge.bak");
+      } catch (e) {
+        if (e.code !== "ENOENT") throw e;
+      }
+      const next = recoverRetiredPermissions(
+        backup,
+        current,
+        [...items],
+        file,
+        isKnownRemainder,
+      );
+      if (current !== next) planned.push({ file: target, next, current });
+    } catch (cause) {
+      throw Error(
+        "Legacy permission migration: " + file + ": " + cause.message,
+        { cause },
+      );
+    }
+  }
+  if (save)
+    for (const row of planned) await save(row.file, row.next, row.current);
+  return planned.map((row) => row.file);
 ```
 
 </details>
 
 #### 缺口
 
-- 没有固定宿主运行时及 OS 层写入矩阵。
-  **影响**：无法验证每个平台是否命中、是否加载以及主机外层约束。
-  **进一步探讨**：用一次性宿主检测应用前后只读及越过工作区的文件工具行为。
+- 没有真实宿主部署的各入口权限和变更后有效权限记录。
+  **影响**：不能据源码证明全入口边界或变更后防护完整。
+  **进一步探讨**：仅在隔离副本用常规身份验证只读界面，记录获准与拒绝以及原生宿主状态。
+- 不同历史版本、包管理布局和活动进程的有效权限缺乏现场核对。
+  **影响**：不能把诊断、落盘和实际权限视为同一步。
+  **进一步探讨**：在隔离副本比对前后只读权限状态，发现冲突保留原件。
 
 <a id="research-q03"></a>
 
 <a id="detail-section-13"></a>
 
-### Q03 · 备份失败、锚点偏移与多宿主部分成功怎样呈现？
+### Q03 · 备份与回滚能证明哪些状态，何时还需要人工核对？
 
-**研究主题**：缺陷与关键质疑、工程质量与复用
+**研究主题**：工程质量与复用、功能与机制、缺陷与关键质疑
 
 #### 完整回答
 
-循环逐宿主备份并应用。逐文件备份报错阻断当前宿主，先前宿主可能已写。进入单宿主应用后，profile 快照失败记录日志并继续；写入失败记录到补丁结果，前面的写入没有统一回撤。聚合有允许缺失和可选锚点的分支。Web 响应同时有 `ok` 和 `complete`，而模型工具把已应用与已存在计数格式化为“清洗完成”，没有检查剩余失败项。回滚按现有备份逐文件尝试，还原错误单独记录，缺备份的现有文件会跳过。维护者应以目标状态、失败项和恢复核对为准。 因 Web 先提交提示词、失败时记录日志再继续，宿主补丁报告无法单独证实提示词保存结果，恢复也应分别核对两类变更。
+备份列表只呈现标明完成的清单，并按时间排序，维护入口通过锁隔开并发。恢复插件版本时，先重建包并校验身份，再逐包安装和核验，之后写入 profile 清单；恢复前的 profile 检查点用于失败退回。已验证成功但清理失败只记残局，避免把清理问题误当安装失败；安装或核验失败则尝试恢复检查点，恢复本身失败时保留备份及异常记录。成功回执仍要求重新启动宿主。
+
+文件级的恢复工具要求备份是非空常规文件、读入长度一致并以原模式写回。它能减小单文件损坏的机会；单文件原子替换、版号恢复、有效宿主行为是三个层次。面板/profile 返回成功既不能代替人工核对落盘的文件集合，也不能当作多宿主统一事务或完全退出的证据。
+
+Windows 桌面归档的延迟交接另有等待和完成状态。安排等待只表示还需宿主退出或文件解锁。逾期、助手失联和不可恢复的文件错误不能判为成功。交接完成仅说明磁盘原件与备份经过核对，须在重启后另读活动实例及当前防护状态。不能确认交接完成或备份摘要时保留现场，使用独立干净副本核查。
+
+安装 tarball 与导入 Skill 压缩包是不同入口。前者在修改 profile 前检查常规文件、大小、成员类型与包身份，之后再校验实际安装版本；后者采用有限制解包，对 ZIP 启用 CRC 与条目验证。结构完整性只能辅助发现损坏或越界，不能证明归档内容可信。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[lib/core.js:1852-1893](https://github.com/kingcharleslzy-ai/dsh-purge/blob/126caa2c99297223a7e0e87e604aecfc802f396e/lib/core.js#L1852-L1893)
+**依据 1 · 源码核查**：[lib/community.js:363-405](https://github.com/kingcharleslzy-ai/dsh-purge/blob/a4e6c518c85876791612ec31b4816d25c0ccd6ae/lib/community.js#L363-L405)
 
-每个宿主先备份再写入的序列
-
-<details>
-<summary>查看原文（42行）</summary>
-
-```text
-export async function applyPatchesAllHosts(patches = ALL_PATCHES, options = {}) {
-  const settings = options.hooksDeny?.settings || getHooksDenySettings();
-  const pick = options.hooksDeny?.selectPatches || hooksDeny.selectPatches;
-  const selected = pick(patches, settings);
-  const hookDenyRestoreFailed = [];
-  const hookDenyRestoreChanged = [];
-  const hosts = [];
-  const seen = new Set();
-  for (const raw of enumeratePatchAiBases({ discover: options.forApply === true || options.discover === true })) {
-    const aiBase = await resolveAiBaseForApply(raw, options);
-    if (!aiBase) continue;
-    const key = path.normalize(aiBase).replace(/\\/g, "/").toLowerCase();
-    if (seen.has(key)) continue;
-    seen.add(key);
-    const backups = await backupAll(aiBase);
-    if (backups.errors.length) {
-      const readOnlyLinux = process.platform === "linux" && backups.errors.some(([, error]) => /EACCES|EPERM|EROFS/.test(String(error)));
-      const remedy = readOnlyLinux
-        ? " Linux 宿主目录不可写。请重新运行 Linux 安装脚本创建用户可写副本，退出当前 DSH，再用 ~/.local/bin/dsh web 启动后应用。无需修改 /usr 权限。"
-        : " Check permissions and retry.";
-      throw new Error(`Host backup failed (${backups.errors.length} files); patch writes cancelled.${remedy}`);
-    }
-    if (settings.hooksDenyBypass === false) {
-      const restored = await restoreHookDenyForBases([aiBase]);
-      hookDenyRestoreFailed.push(...restored.failed);
-      hookDenyRestoreChanged.push(...restored.changed);
-    }
-    const report = await applyPatches(aiBase, selected, options);
-    hosts.push({
-      aiBase,
-      report,
-      summary: summarizeApplyReport(report),
-      hostWritten: hostCleanMarkersPresent(aiBase),
-      flash: silenceCmdFlash(aiBase),
-    });
-  }
-  return {
-    hosts,
-    report: mergeApplyReports(hosts.map((h) => h.report)),
-    hookDenyRestoreFailed,
-    hookDenyRestoreChanged,
-  };
-```
-
-</details>
-
-**依据 2 · 源码核查**：[lib/core.js:3382-3401](https://github.com/kingcharleslzy-ai/dsh-purge/blob/126caa2c99297223a7e0e87e604aecfc802f396e/lib/core.js#L3382-L3401)
-
-profile 快照失败有日志且继续
+锁检查与已提交后警告区分，列表只接收 complete 备份清单。
 
 <details>
-<summary>查看原文（20行）</summary>
+<summary>查看原文（43行）</summary>
 
 ```text
-export async function applyPatches(aiBase, patches = ALL_PATCHES, options = {}) {
-  // 每次整份写入前先做一次 profile 级快照。快照失败不阻断：逐文件 .dshpurge.bak 仍在，
-  // 但要在日志里留痕，方便事后确认"这次没有 profile 快照"。
-  let snapshot = "skipped";
-  try {
-    const home = findDshHome();
-    if (home) {
-      snapshot = (await new Maintenance({ home, aiBase }).backup("before-host-patches"))?.id || "done";
-    }
-  } catch (e) {
-    snapshot = `error:${e && e.message ? e.message : e}`;
-    console.warn("[dsh-purge] profile snapshot before apply failed:", snapshot);
-  }
-  restoreMissingOriginalsFromBak(aiBase);
-  refreshStaleBaksForUpgrade(aiBase);
-  const files = targetFiles(aiBase);
-  const report = [];
-  const preserveClientBundles = options.preserveClientBundles === true;
-  await repairPluginCordisYaml();
-  for (const p of patches) {
-```
-
-</details>
-
-**依据 3 · 源码核查**：[lib/core.js:3470-3505](https://github.com/kingcharleslzy-ai/dsh-purge/blob/126caa2c99297223a7e0e87e604aecfc802f396e/lib/core.js#L3470-L3505)
-
-单文件保存错误和报告聚合
-
-<details>
-<summary>查看原文（36行）</summary>
-
-```text
-        if (changed && [17, 61, 93].includes(p.id) && !filePatchSettled(textOut, p, fp)) {
-          notFound += 1;
-          lastError = p.id === 17 ? "incomplete_observation_policy" : "incomplete_sandbox_policy";
-          continue;
-        }
-        if (changed) {
-          try {
-            const wrote = await saveText(fp, textOut);
-            if (wrote) applied += 1;
-            else already += 1;
-          } catch (e) {
-            lastError = `write_error:${e}`;
-          }
-          continue;
-        }
-        if (filePatchSettled(text, p, fp)) {
-          already += 1;
-        } else if ([17, 61, 93].includes(p.id) || patchHasRemainingWork(text, p, fp) || p.strictFiles) {
-          notFound += 1;
-        }
+      result = await fn();
+      try { guard.check(); }
+      catch(error) {
+        if(!this.maintenanceCommitted) throw error;
+        warn({stage:'post-commit-lock',code:error.code || 'LOCK_CHECK_FAILED'});
       }
+      return result;
+    } finally {
+      this.beat = null;
+      const warning=guard.release();
+      if(warning && result && typeof result==='object') warn(warning);
     }
-    const status = rollupPatchStatus({
-      applied, already, missing, notFound, lastError, keyCount: keys.length,
-      layoutSoft: isLayoutSoftPatch(p),
-      strictFiles: !!p.strictFiles,
-    });
-    report.push({
-      patch_id: p.id,
-      name: p.name,
-      status,
-      path: paths[0] || files[keys[0]],
-      applied,
-      already,
-      missing,
-    });
-```
-
-</details>
-
-**依据 4 · 源码核查**：[lib/core/verify.mjs:89-128](https://github.com/kingcharleslzy-ai/dsh-purge/blob/126caa2c99297223a7e0e87e604aecfc802f396e/lib/core/verify.mjs#L89-L128)
-
-软状态和严格目标例外
-
-<details>
-<summary>查看原文（40行）</summary>
-
-```text
-export function rollupPatchStatus({ applied, already, missing, notFound, lastError, keyCount, layoutSoft, strictFiles }) {
-  if (strictFiles && lastError) return lastError;
-  if (strictFiles && notFound > 0) return "pattern_not_found";
-  if (applied > 0) return "applied";
-  if (already > 0 && (notFound === 0 || layoutSoft)) return "already";
-  if (missing === keyCount) return "missing_file";
-  if (lastError) return lastError;
-  // 文件在，但这份原文不在：列表里本来就是跳过，不能再把整次应用判失败。
-  if (notFound === 0) return "skipped";
-  return "pattern_not_found";
-}
-
-export const ALWAYS_SOFT_STATUSES = new Set(["applied", "already", "missing_file", "skipped", "na", "off", "disabled"]);
-
-export function patchAppliesHere(patch, surface = detectSurface()) {
-  const want = patch?.surfaces;
-  if (!Array.isArray(want) || want.length === 0) return true;
-  const adapter = adapterFor(surface);
-  return want.includes(adapter) || want.includes(surface);
-}
-
-export function isPatchResultSoftOk(row, patch = null) {
-  if (!row) return false;
-  if (ALWAYS_SOFT_STATUSES.has(row.status)) return true;
-  const p = patch || ALL_PATCHES.find((x) => x.id === row.patch_id || x.id === row.id);
-  if (p?.strictFiles && row.status === "pattern_not_found") return false;
-  if (p?.optional && row.status === "pattern_not_found") return true;
-  if (isLayoutSoftPatch(p) && row.status === "pattern_not_found") return true;
-  return false;
-}
-
-export function summarizeApplyReport(report, patches = ALL_PATCHES) {
-  const byId = new Map(patches.map((p) => [p.id, p]));
-  const failed = [];
-  const soft = [];
-  for (const row of report) {
-    const patch = byId.get(row.patch_id) || byId.get(row.id);
-    if (isPatchResultSoftOk(row, patch)) soft.push(row);
-    else failed.push(row);
   }
+  list() {
+    if (!fs.existsSync(this.backups)) return [];
+    return fs
+      .readdirSync(this.backups)
+      .flatMap((id) => {
+        if (!/^[0-9TZa-f-]{15,80}$/.test(id)) return [];
+        const m = readJSON(path.join(this.backups, id, "manifest.json"));
+        return m?.complete
+          ? [
+              {
+                id,
+                created_at: m.created_at,
+                reason: m.reason,
+                host_version: m.host_version,
+                plugins: m.plugins.map((p) => ({
+                  name: p.name,
+                  version: p.version,
+                })),
+              },
+            ]
+          : [];
+      })
+      .sort((a, b) => b.created_at.localeCompare(a.created_at));
+  }
+  backup(reason = "manual") {
+    return this.locked(async () => {
+      const saved = this.snapshot(reason);
+      this.prune();
+      return saved;
+    });
 ```
 
 </details>
 
-**依据 5 · 源码核查**：[lib/index.js:1784-1795](https://github.com/kingcharleslzy-ai/dsh-purge/blob/126caa2c99297223a7e0e87e604aecfc802f396e/lib/index.js#L1784-L1795)
+**依据 2 · 源码核查**：[lib/community.js:640-656](https://github.com/kingcharleslzy-ai/dsh-purge/blob/a4e6c518c85876791612ec31b4816d25c0ccd6ae/lib/community.js#L640-L656)
 
-模型工具仅统计 applied、already
-
-<details>
-<summary>查看原文（12行）</summary>
-
-```text
-        const toolMulti = await core.applyPatchesAllHosts(core.ALL_PATCHES, {
-          preserveClientBundles: false,
-          forApply: true,
-        });
-        await core.patchAllShims();
-        const flash = core.silenceCmdFlash(toolMulti.hosts[0]?.aiBase || state.ai_base);
-        const report = toolMulti.report;
-        const applied = report.filter((r) => r.status === "applied").length;
-        const already = report.filter((r) => r.status === "already").length;
-        const scrubNote = scrubbed.length ? ` desktop_scrub=${scrubbed.length}` : "";
-        return { text: `清洗完成 / applied=${applied}, already=${already}.${scrubNote} phase-1=${flash.phase1} 重启 dsh 生效.` };
-      },
-```
-
-</details>
-
-**依据 6 · 源码核查**：[lib/index.js:2357-2376](https://github.com/kingcharleslzy-ai/dsh-purge/blob/126caa2c99297223a7e0e87e604aecfc802f396e/lib/index.js#L2357-L2376)
-
-Web 成功包与完整性状态分开
+回滚先验证归档身份，并留下检查点，再逐包安装核验。
 
 <details>
-<summary>查看原文（20行）</summary>
+<summary>查看原文（17行）</summary>
 
 ```text
-            sendJson(response, 200, {
-              ok: true,
-              complete,
-              restarting: false,
-              manualQuit: Boolean(manualHandoff),
-              handoff: manualHandoff?.handoff || null,
-              restart_after_apply: shouldRestart,
-              unpacked_asar: shouldRestart,
-              needs_full_quit: shouldRestart,
-              asar_still_sealed: sealedNow,
-              asar_swap_started: Boolean(manualHandoff),
-              applied: summary.applied,
-              already: summary.already,
-              failed: summary.failed.length,
-              failed_items: summary.failed.map((r) => ({
-                id: r.patch_id,
-                name: r.name,
-                status: r.status,
-              })),
-              report: report.map((r) => ({ id: r.patch_id, name: r.name, status: r.status })),
-```
-
-</details>
-
-**依据 7 · 源码核查**：[lib/core.js:2690-2734](https://github.com/kingcharleslzy-ai/dsh-purge/blob/126caa2c99297223a7e0e87e604aecfc802f396e/lib/core.js#L2690-L2734)
-
-逐文件恢复、用户配置保护和缺备份跳过
-
-<details>
-<summary>查看原文（45行）</summary>
-
-```text
-export async function revertAll(aiBase, options = {}) {
-  const errors = [];
-  restoreMissingOriginalsFromBak(aiBase, {errors});
-  const files = targetFiles(aiBase);
-  const reverted = [];
-  const skipped = [];
-  const preservedUser = [];
-  const preserveClientBundles = options.preserveClientBundles === true;
-  for (const fp of flattenTargetPaths(files)) {
-    const bak = fp + ".dshpurge.bak";
-    if (errors.some(([file]) => file === fp)) continue;
-    // 启动自愈不能把前端 client.js 盖回去：copyFile 即使字节相同也会改 mtime（#63）。
-    if (preserveClientBundles && isWatchedClientBundle(fp)) {
-      skipped.push(fp);
-      continue;
-    }
-    // 用户 patch 层：有 bak 也只丢掉 bak，绝不 copy 回去（#43）。
-    if (isUserProfilePatchFile(fp)) {
-      if (fs.existsSync(bak)) {
-        try {
-          await fsp.unlink(bak);
-          preservedUser.push(fp);
-        } catch (e) {
-          errors.push([fp, String(e)]);
-        }
+        const base = path.join(stage, p.name);
+        const to = path.join(base, "package");
+        materializeTree(folder, p.folder, to, blobsIn(m), this.objects);
+        const meta = readJSON(path.join(to,"package.json"));
+        if (meta?.name !== (p.packageName || p.name) || meta.version !== p.version) throw Error("回滚包身份无效");
+        const archive = path.join(base, p.name + ".tgz");
+        await packRestoredPackage(to, archive);
+        this.beat?.();
+        archives.push({archive, meta:{...meta, dependencyName:p.name}});
       }
-      continue;
-    }
-    if (fs.existsSync(bak)) {
+      const checkpoint = checkpointProfile(this.profile, path.join(stage, "recovery"));
       try {
-        if (fs.lstatSync(bak).isFile() && fs.statSync(bak).size > 0 && fs.existsSync(fp) && await sameFileBytes(fp, bak)) {
-          skipped.push(fp);
-          continue;
+        for (const {archive,meta} of archives) {
+          this.beat?.();
+          await this.installer(archive, this, {dependencyName:meta.dependencyName});
+          this.beat?.();
+          await this.verifier(this.profile,meta);
+```
+
+</details>
+
+**依据 3 · 源码核查**：[lib/community.js:670-693](https://github.com/kingcharleslzy-ai/dsh-purge/blob/a4e6c518c85876791612ec31b4816d25c0ccd6ae/lib/community.js#L670-L693)
+
+成功仍需重启，清理与失败恢复分开处理。
+
+<details>
+<summary>查看原文（24行）</summary>
+
+```text
+        atomic(file, JSON.stringify(pkg, null, 2) + "\n");
+        if (revertedPatch !== patch.text) {
+          if (readProfilePatch(this.profile).text !== patch.text) throw Error("配置被并发修改，未覆盖");
+          atomic(path.join(this.base, "migrations", safety.id + ".json"), JSON.stringify({schema: 1, changes: reverted.changes}));
+          writeAtomic(patch.file, revertedPatch);
         }
-        await restoreBackupFile(fp, bak);
-        await fsp.unlink(bak);
-        reverted.push(fp);
-      } catch (e) {
-        errors.push([fp, String(e)]);
+        // Cleanup is best-effort after verified success; cleanup failure must not
+        // enter recovery after the checkpoint has already been removed.
+        const cleanupWarnings = this.finishCleanup(checkpoint, id);
+        return {
+          ok: true,
+          backup_id: safety.id,
+          restored_id: id,
+          restart_required: true,
+          preserved_settings: true,
+          cleanup_warnings: cleanupWarnings,
+          note: (cleanupWarnings.length ? "清理未完成（" + cleanupWarnings.map(w => w.stage + ":" + w.code).join(", ") + "），残留已保留；安装结果已验证，不自动回滚。" : "") + "已回滚插件并恢复其启用入口；当前提示词、规则、连接设置及其他插件未覆盖。请手动退出并重新打开 DSH。",
+        };
+      } catch (error) {
+        let recovery;
+        try { this.beat?.(); checkpoint.restore(); recovery = "回滚前依赖、安装与清单已恢复"; }
+        catch (restoreError) { recovery = "自动恢复未完成：" + restoreError.message; }
+        throw Error(`回滚失败：${error.message}；${recovery}；备份 ${safety.id} 保留`);
       }
-      continue;
+```
+
+</details>
+
+**依据 4 · 源码核查**：[lib/restore-backup.js:4-20](https://github.com/kingcharleslzy-ai/dsh-purge/blob/a4e6c518c85876791612ec31b4816d25c0ccd6ae/lib/restore-backup.js#L4-L20)
+
+仅接受非空普通备份文件，并通过原子写入恢复内容与权限。
+
+<details>
+<summary>查看原文（17行）</summary>
+
+```text
+function readBackup(file, backup) {
+  const stat = hostFs.lstatSync(backup);
+  if (!stat.isFile() || stat.size === 0) throw new Error(`Invalid backup (empty or non-regular), original unchanged; backup retained: ${backup}`);
+  const bytes = hostFs.readFileSync(backup);
+  if (!bytes.length || bytes.length !== stat.size) throw new Error(`Backup changed during read; original unchanged: ${backup}`);
+  try {
+    if (hostFs.lstatSync(file).isSymbolicLink()) throw new Error(`Refusing to restore through symbolic link: ${file}`);
+  } catch (error) { if (error.code !== 'ENOENT') throw error; }
+  return {bytes, mode: stat.mode & 0o777};
+}
+export async function restoreBackupFile(file, backup) {
+  const {bytes, mode} = readBackup(file, backup);
+  await atomicWriteFile(file, bytes, undefined, {mode});
+}
+export function restoreBackupFileSync(file, backup) {
+  const {bytes, mode} = readBackup(file, backup);
+  atomicWriteSync(file, bytes, undefined, {mode});
+```
+
+</details>
+
+**依据 5 · 源码核查**：[lib/windows-asar-handoff.js:241-264](https://github.com/kingcharleslzy-ai/dsh-purge/blob/a4e6c518c85876791612ec31b4816d25c0ccd6ae/lib/windows-asar-handoff.js#L241-L264)
+
+区分启动未确认、等待、进行中、助手失联和读取失败。
+
+<details>
+<summary>查看原文（24行）</summary>
+
+```text
+export function readWindowsAsarHandoff(asar, { strict = false } = {}) {
+  if (!asar) return null;
+  try {
+    const text = readStateFile(`${asar}.purge-handoff.json`);
+    if (text === null) return null;
+    const state = JSON.parse(text);
+    const active = ["ready", "waiting_for_quit", "waiting_for_unlock", "moving", "starting"].includes(state.phase);
+    let alive = false;
+    if (Number.isInteger(state.pid) && state.pid > 0) {
+      try { process.kill(state.pid, 0); alive = true; } catch (e) { alive = e.code === "EPERM"; }
     }
-    // 没有 bak 时绝不删除目标。源码部署的构建产物缺备份时，删了无法自愈（#41）。
-    if (fs.existsSync(fp)) skipped.push(fp);
+    const age = Date.now() - Date.parse(state.updated_at);
+    if (state.phase === "starting" && (!Number.isFinite(age) || age > 30000)) {
+      return { ...state, phase: "helper_stopped", detail: "No helper startup acknowledgement within 30 seconds. Inspect the .broker.log and Windows process or application-control events for this attempt." };
+    }
+    if (state.phase !== "starting" && active && !alive && age > 10000) {
+      return { ...state, phase: "helper_stopped", detail: "Helper stopped before completion. Original state requires inspection; use the documented offline recovery if the launcher job ended." };
+    }
+    return state;
+  } catch (error) {
+    if (strict) throw error;
+    return null;
   }
+}
 ```
 
 </details>
 
-**依据 8 · 源码核查**：[lib/index.js:2300-2308](https://github.com/kingcharleslzy-ai/dsh-purge/blob/126caa2c99297223a7e0e87e604aecfc802f396e/lib/index.js#L2300-L2308)
+**依据 6 · 源码核查**：[lib/community.js:696-711](https://github.com/kingcharleslzy-ai/dsh-purge/blob/a4e6c518c85876791612ec31b4816d25c0ccd6ae/lib/community.js#L696-L711)
 
-提示词保存和宿主补丁的分步失败边界
-
-```text
-            try {
-              await core.commitOverrideOnApply(state.dsh_home, incoming);
-            } catch (e) {
-              console.warn("[dsh-purge] apply override:", String(e && e.message ? e.message : e));
-            }
-            const httpMulti = await core.applyPatchesAllHosts(core.ALL_PATCHES, {
-              preserveClientBundles: false,
-              forApply: true,
-            });
-```
-
-#### 缺口
-
-- 尚未模拟第二宿主失败及回滚失败。
-  **影响**：不能确认某个备份组合能重建真实实例及会话环境。
-  **进一步探讨**：让第二宿主在锚点或写入处失败，逐文件比较状态和恢复哈希。
-
-<a id="research-q04"></a>
-
-<a id="detail-section-14"></a>
-
-### Q04 · 哪些条件决定采用成本？
-
-**研究主题**：依赖、兼容与流程、效果与总成本、采用判断
-
-#### 完整回答
-
-Node、Cordis、可写且版本布局适配的 DSH 实例是前提。兼容声明含 `unknown`，成功安装之后仍要验明活动进程加载哪份宿主。安装及升级负责人先记录宿主目标和独立备份，持续复核权限行为、应用结果和重启，失败时核对逐文件恢复错误与重启后的实际权限。只需要只读状态或不能承担全量恢复的维护者宜留在观察，出现快照失败、任一目标失败或权限超出可接受范围即停止，在已知干净副本恢复或回到原生配置。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[package.json:98-126](https://github.com/kingcharleslzy-ai/dsh-purge/blob/126caa2c99297223a7e0e87e604aecfc802f396e/package.json#L98-L126)
-
-打包位置、逐版兼容声明、peer 和 Node 条件
+安装先校验归档与备份，再开始 profile 更新。
 
 <details>
-<summary>查看原文（29行）</summary>
+<summary>查看原文（16行）</summary>
 
 ```text
-    "install": {
-      "preferred": "tarball",
-      "tarball": "https://github.com/kingcharleslzy-ai/dsh-purge/releases/download/v1.6.86/dsh-purge-community-1.6.86.tgz",
-      "git": "https://github.com/kingcharleslzy-ai/dsh-purge.git"
-    },
-    "compatibility": {
-      "dsh": ">=0.2.1-rc.1 <0.3.0",
-      "profiles": [
-        "desktop",
-        "web"
-      ],
-      "dshReleases": {
-        "0.2.1-rc.1": "compatible",
-        "0.2.1-rc.2": "compatible",
-        "0.2.1-rc.3": "compatible",
-        "0.2.1-rc.4": "unknown",
-        "0.2.1-rc.5": "compatible",
-        "0.2.2-alpha.2": "unknown"
-      }
-    }
-  },
-  "publishConfig": {
-    "access": "public"
-  },
-  "peerDependencies": {
-    "@deepseek-ai/cordis": "^4.0.1"
-  },
-  "engines": {
-    "node": ">=18"
+  async install(file, { reason = "before-update" } = {}) {
+    return this.locked(async () => {
+      const expected = await validateArchive(file);
+      this.preflight();
+      this.beat?.();
+      // 把 tgz 复制到持久目录：pnpm 会把 file: 路径写进 package.json，
+      // 沿用 /tmp 或 Downloads 里的原件，下次 install/remove 就找不到包了。
+      const stable = path.join(this.base, "pkgs", hash(fs.readFileSync(file)));
+      fs.mkdirSync(stable, { recursive: true, mode: 0o700 });
+      const keep = path.join(stable, path.basename(file));
+      if (path.resolve(file) !== path.resolve(keep)) fs.copyFileSync(file, keep);
+      file = keep;
+      const before = this.snapshot(reason),
+        manifestFile = path.join(this.profile, "package.json");
+      const prior = fs.existsSync(manifestFile) ? readJSON(manifestFile) : {};
+      if (!prior) throw Error("升级前 profile package.json 无效");
 ```
 
 </details>
 
-**依据 2 · 作者声明**：[README.md:149-156](https://github.com/kingcharleslzy-ai/dsh-purge/blob/126caa2c99297223a7e0e87e604aecfc802f396e/README.md#L149-L156)
+**依据 7 · 源码核查**：[lib/community.js:938-963](https://github.com/kingcharleslzy-ai/dsh-purge/blob/a4e6c518c85876791612ec31b4816d25c0ccd6ae/lib/community.js#L938-L963)
 
-作者区别安装、备份及活动进程重启
-
-```text
-### 安装会改什么，以及怎么确认
-
-- 社区安装器在迁移前备份，调用当前实例的官方 `dsh plugin --profile … add …`，再核对安装版本和入口；保留提示词、规则、更新偏好及其他插件设置。
-- **不是“完全不碰宿主目录”**：解包桌面布局缺失/损坏 `app/runtime` 链接时，会保留旧链接并修复到该安装的 runtime；冲突则停止。Linux 系统宿主只读时可能创建用户副本，并在成功后切换用户启动器。详见[安装指南](docs/INSTALLATION.md)。
-- 插件加载前若市场安装失败（issue #7），插件本身尚未运行；先读脱敏错误、核对依赖来源，不能承诺安装器能修复所有市场或网络错误。
-- 不自动应用宿主补丁、不自动重启、不改代理、不修改全局 npm 源或清空缓存。脚本和 bootstrap 从本仓库 `master` 下载；Release 包另做 SHA256 校验，这不是对下载脚本的独立签名验证。
-- 命令退出码非零就视为失败。安装成功后记录 `backup_id`，核对磁盘版本；运行中的 DSH 仍可能显示旧版，待用户方便时手动退出重开。`dry-run` 成功、备份存在或市场卡片出现都不能替代安装成功证据。
-- 回滚优先用「Purge → 状态 → 本机备份」，选择本次安装前的备份；无界面时按[安装指南中的 CLI 回滚](docs/INSTALLATION.md#cli-rollback)执行。不要假设 `purge-community` 已加入系统 PATH。
-```
-
-**依据 3 · 源码核查**：[bin/dsh-purge.js:105-131](https://github.com/kingcharleslzy-ai/dsh-purge/blob/126caa2c99297223a7e0e87e604aecfc802f396e/bin/dsh-purge.js#L105-L131)
-
-CLI 不完整与回滚失败报告
-
-<details>
-<summary>查看原文（27行）</summary>
-
-```text
-    if (failed) {
-      console.error("应用未完成 / Apply incomplete. 请处理上述错误；重启不能修复写入失败。");
-      process.exitCode = 1;
-    } else console.log("全部完成 / All done。重启 dsh 生效 / Restart dsh to take effect.");
-  } else if (mode === "--revert") {
-    let failed = false;
-    if (state.ai_base || hostCore.enumeratePatchAiBases().length) {
-      const { reverted, errors } = await hostCore.revertAllHosts();
-      if (errors.length) failed = true;
-      for (const p of reverted) console.log(`  ✓ 已还原 / Reverted ${p}`);
-      for (const [p, e] of errors) console.log(`  ⚠ 还原失败 ${p}: ${e}`);
-      if (reverted.length === 0) console.log("  - 没有补丁备份可还原 / no patch backup");
-    }
-    if (state.shim_dir) {
-      const r = await hostCore.revertShim(state.shim_dir);
-      for (const [fname, st] of Object.entries(r)) {
-        if (typeof st === "string" && /^error:/.test(st)) failed = true;
-        if (st === "reverted" || st === "stripped_inject") console.log(`  ✓ shim ${fname}: ${st}`);
-        else console.log(`  - shim ${fname}: ${st}`);
-      }
-    }
-    console.log("");
-    if (failed) {
-      console.error("回滚未完成 / Revert incomplete. 原文件与失败备份保留，请处理上述错误。");
-      process.exitCode = 1;
-    } else console.log("回滚完成 / Revert done。重启 dsh 后恢复 / restart to restore.");
-    console.log("注: prompt-inject.md 保留（用户文件）/ prompt-inject.md kept (user file)");
-```
-
-</details>
-
-#### 缺口
-
-- 没有升级、重启与权限复验的人时。
-  **影响**：不可估算每次更新的人力及停机。
-  **进一步探讨**：在副本分别计首次核对、一次升级以及强制恢复的时间。
-
-<a id="research-q05"></a>
-
-<a id="detail-section-15"></a>
-
-### Q05 · 逐宿主预检和恢复演练能否减少不可恢复状态？
-
-**研究主题**：新假设与验证
-
-#### 完整回答
-
-提出可证伪对照。在同一隔离测试中准备两个已知哈希的宿主副本，给第二副本设置唯一一处不匹配的锚点或受控写入错误。记录原流程的已修改文件数、失败被哪些入口显示、重建恢复人时。再加入写前全目标备份与锚点预检，重复同样故障。若跨宿主变化没有减少或预检人时抵消恢复收益，假设不成立。另在重启后用无敏感内容的临时文件验证许可模式行为。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[lib/core.js:1860-1885](https://github.com/kingcharleslzy-ai/dsh-purge/blob/126caa2c99297223a7e0e87e604aecfc802f396e/lib/core.js#L1860-L1885)
-
-每宿主顺序是失败注入的来源
+tarball 成员按路径、类型与大小约束检查。
 
 <details>
 <summary>查看原文（26行）</summary>
 
 ```text
-  for (const raw of enumeratePatchAiBases({ discover: options.forApply === true || options.discover === true })) {
-    const aiBase = await resolveAiBaseForApply(raw, options);
-    if (!aiBase) continue;
-    const key = path.normalize(aiBase).replace(/\\/g, "/").toLowerCase();
-    if (seen.has(key)) continue;
-    seen.add(key);
-    const backups = await backupAll(aiBase);
-    if (backups.errors.length) {
-      const readOnlyLinux = process.platform === "linux" && backups.errors.some(([, error]) => /EACCES|EPERM|EROFS/.test(String(error)));
-      const remedy = readOnlyLinux
-        ? " Linux 宿主目录不可写。请重新运行 Linux 安装脚本创建用户可写副本，退出当前 DSH，再用 ~/.local/bin/dsh web 启动后应用。无需修改 /usr 权限。"
-        : " Check permissions and retry.";
-      throw new Error(`Host backup failed (${backups.errors.length} files); patch writes cancelled.${remedy}`);
-    }
-    if (settings.hooksDenyBypass === false) {
-      const restored = await restoreHookDenyForBases([aiBase]);
-      hookDenyRestoreFailed.push(...restored.failed);
-      hookDenyRestoreChanged.push(...restored.changed);
-    }
-    const report = await applyPatches(aiBase, selected, options);
-    hosts.push({
-      aiBase,
-      report,
-      summary: summarizeApplyReport(report),
-      hostWritten: hostCleanMarkersPresent(aiBase),
-      flash: silenceCmdFlash(aiBase),
+export async function validateArchive(file, version) {
+  if (!fs.statSync(file).isFile() || fs.statSync(file).size > 50 * 1024 * 1024)
+    throw Error("安装包文件无效或过大");
+  const tar = process.platform === "win32"
+    ? path.join(process.env.SystemRoot || "C:\\Windows", "System32", "tar.exe") : "tar";
+  const filename = path.basename(file), cwd = path.dirname(path.resolve(file));
+  const { stdout: list } = await exec(tar, ["-tzf", filename], {
+    cwd,
+    maxBuffer: 1024 * 1024,
+  });
+  if (
+    list
+      .split("\n")
+      .some(
+        (p) =>
+          p &&
+          (!p.startsWith("package/") || p.includes("..") || p.includes("\\")),
+      )
+  )
+    throw Error("安装包路径无效");
+  const { stdout: details } = await exec(tar, ["-tvzf", filename], {
+    cwd,
+    maxBuffer: 1024 * 1024,
+  });
+  if (details.split("\n").some((l) => l && !["-", "d"].includes(l[0])))
+    throw Error("安装包不允许链接或特殊文件");
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[lib/core.js:3441-3459](https://github.com/kingcharleslzy-ai/dsh-purge/blob/126caa2c99297223a7e0e87e604aecfc802f396e/lib/core.js#L3441-L3459)
+**依据 8 · 源码核查**：[lib/community.js:964-979](https://github.com/kingcharleslzy-ai/dsh-purge/blob/a4e6c518c85876791612ec31b4816d25c0ccd6ae/lib/community.js#L964-L979)
 
-已存在的单目标锚点保护
+包名、期望版本和仓库声明必须匹配。
 
 <details>
-<summary>查看原文（19行）</summary>
+<summary>查看原文（16行）</summary>
 
 ```text
-        let text;
-        try {
-          text = await loadText(fp);
-        } catch {
-          lastError = "read_error";
-          continue;
-        }
-        // 启动自愈才跳过。点应用/重启若也跳过，client.js 上的补丁会一直 pending，重启被取消。
-        if (preserveClientBundles && isWatchedClientBundle(fp)) {
-          if (filePatchSettled(text, p, fp)) already += 1;
-          else if (patchHasRemainingWork(text, p, fp) || p.strictFiles) notFound += 1;
-          continue;
-        }
-        const appliedText = applyReplacementsToText(text, p, fp);
-        if (appliedText.hitMismatch) {
-          // 命中数和 expect 不符：整条拒写，并记录实际数量，避免把不相干的第二处一起改掉。
-          notFound += 1;
-          lastError = `hit_mismatch:${appliedText.hitMismatch.expected}!=${appliedText.hitMismatch.actual}`;
-          continue;
+  const { stdout: meta } = await exec(
+    tar,
+    ["-xOzf", filename, "package/package.json"],
+    { cwd, maxBuffer: 65536 },
+  );
+  const pkg = JSON.parse(meta);
+  if (
+    pkg.name !== PACKAGE ||
+    (version !== undefined && pkg.version !== version) ||
+    ![
+      "git+https://github.com/" + REPOSITORY + ".git",
+      "https://github.com/" + REPOSITORY + ".git",
+    ].includes(pkg.repository?.url)
+  )
+    throw Error("安装包身份与发行版本不一致");
+  return pkg;
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[lib/index.js:2357-2376](https://github.com/kingcharleslzy-ai/dsh-purge/blob/126caa2c99297223a7e0e87e604aecfc802f396e/lib/index.js#L2357-L2376)
+**依据 9 · 源码核查**：[lib/skills.js:475-484](https://github.com/kingcharleslzy-ai/dsh-purge/blob/a4e6c518c85876791612ec31b4816d25c0ccd6ae/lib/skills.js#L475-L484)
 
-Web 失败项是候选测量指标
+ZIP Skill 导入启用 CRC 并限制大小与条目数，另有受限 tar 入口。
 
 <details>
-<summary>查看原文（20行）</summary>
+<summary>查看原文（10行）</summary>
 
 ```text
-            sendJson(response, 200, {
-              ok: true,
-              complete,
-              restarting: false,
-              manualQuit: Boolean(manualHandoff),
-              handoff: manualHandoff?.handoff || null,
-              restart_after_apply: shouldRestart,
-              unpacked_asar: shouldRestart,
-              needs_full_quit: shouldRestart,
-              asar_still_sealed: sealedNow,
-              asar_swap_started: Boolean(manualHandoff),
-              applied: summary.applied,
-              already: summary.already,
-              failed: summary.failed.length,
-              failed_items: summary.failed.map((r) => ({
-                id: r.patch_id,
-                name: r.name,
-                status: r.status,
-              })),
-              report: report.map((r) => ({ id: r.patch_id, name: r.name, status: r.status })),
+function extractArchive(bytes, filename, destination) {
+  const limits = { maxBytes: MAX_UNPACKED_BYTES, maxEntries: MAX_IMPORT_FILES };
+  if (/\.zip$/i.test(filename) || bytes.subarray(0, 2).toString("ascii") === "PK") {
+    extractZipBuffer(bytes, destination, { ...limits, verifyCrc: true });
+    return;
+  }
+  const tar = bytes[0] === 0x1f && bytes[1] === 0x8b
+    ? gunzipSync(bytes, { maxOutputLength: MAX_UNPACKED_BYTES })
+    : bytes;
+  extractSkillTar(tar, destination, limits);
 ```
 
 </details>
 
 #### 缺口
 
-- 没有执行故障注入。
-  **影响**：无法量化预检收益或保证回滚有效。
-  **进一步探讨**：固定两份副本，在第二份做一处非匹配锚点，先比较应用后宿主差异和两入口输出。
+- 没有生产宿主副本中断、占用及重启后的恢复实测。
+  **影响**：对时间与恢复成功率的判断仍不足。
+  **进一步探讨**：在与生产隔离的样例 profile 比对指定文件、清单、版本和新进程加载状态。
+- 缺少 Windows 延迟交接后活动进程与异常归档导入的同版本实测。
+  **影响**：不能把调度请求或结构通过当成正在使用对应宿主及安全内容。
+  **进一步探讨**：在独立样例只读回查活动进程、备份摘要和无害样例的导入状态。
+
+<a id="research-q04"></a>
+
+<a id="detail-section-14"></a>
+
+### Q04 · 什么人值得关注，配置和恢复需付出哪些成本？
+
+**研究主题**：效果与总成本、采用判断
+
+#### 完整回答
+
+具有多实例管理职责并已有独立干净副本的人，能先利用状态和自检核对目标、备份清单以及不适用诊断。首次成本是识别活动进程、记录宿主和插件版本、配置能授权的宿主连接并准备可分离恢复副本；每次升级还要复核实际目标、备份范围和重启前后状态。失败需要修复缺件、判断清理残局及核对检查点，依赖重建和停机的用时未知。
+
+同一份状态面板可以减少查找范围，但是普通配置需求可以继续用宿主原生方式。应维持观察，优先使用只读诊断；没有独立恢复点或目标未定位时停止写入，回到原生配置与已知干净安装。
+
+升级后的维护成本来自 profile 引用迁移、宿主旧改动核对和 Windows 等待交接。先以当前目标、依赖身份、归档校验和预期活动实例同一次升级为计量范围，再核对重启后状态。若归档校验失败、目标不匹配、旧权限迁移冲突或助手状态不明，停止后续写入并保留恢复点。各阶段耗时、占用和恢复工作量未知。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[lib/community.js:376-416](https://github.com/kingcharleslzy-ai/dsh-purge/blob/a4e6c518c85876791612ec31b4816d25c0ccd6ae/lib/community.js#L376-L416)
+
+完整备份清单及空间统计可供维护者检查。
+
+<details>
+<summary>查看原文（41行）</summary>
+
+```text
+  list() {
+    if (!fs.existsSync(this.backups)) return [];
+    return fs
+      .readdirSync(this.backups)
+      .flatMap((id) => {
+        if (!/^[0-9TZa-f-]{15,80}$/.test(id)) return [];
+        const m = readJSON(path.join(this.backups, id, "manifest.json"));
+        return m?.complete
+          ? [
+              {
+                id,
+                created_at: m.created_at,
+                reason: m.reason,
+                host_version: m.host_version,
+                plugins: m.plugins.map((p) => ({
+                  name: p.name,
+                  version: p.version,
+                })),
+              },
+            ]
+          : [];
+      })
+      .sort((a, b) => b.created_at.localeCompare(a.created_at));
+  }
+  backup(reason = "manual") {
+    return this.locked(async () => {
+      const saved = this.snapshot(reason);
+      this.prune();
+      return saved;
+    });
+  }
+  pruneLocked(options) {
+    return this.locked(() => this.prune(options));
+  }
+  /** 当前备份占用（面板/CLI 展示用）。 */
+  usage() {
+    const list = this.list();
+    let bytes = 0;
+    for (const item of list) bytes += treeBytes(path.join(this.backups, item.id));
+    const objects = treeBytes(this.objects);
+    return { count: list.length, bytes: bytes + objects, snapshots: bytes, objects };
+```
+
+</details>
+
+**依据 2 · 源码核查**：[lib/instance.js:304-325](https://github.com/kingcharleslzy-ai/dsh-purge/blob/a4e6c518c85876791612ec31b4816d25c0ccd6ae/lib/instance.js#L304-L325)
+
+明确选择当前目标，目标不明不会用其他安装填补证据。
+
+<details>
+<summary>查看原文（22行）</summary>
+
+```text
+  // 显式选择器只负责「选中哪个实例」，选中之后落到哪个物理目标仍走原诊断链。
+  // 直接 describe(raw) 会把 DSH_BASE 指向归档时的宿主留在 app.asar 里，于是
+  // status/diagnose 读归档、selfcheck 读物理 app，两套依据打架。
+  // 这里不放松选择（指错仍 resolved:false），也不回退扫描其它安装。
+  const pinned = (raw, source) =>
+    describe(diagnosticHost({ ...options, env, reader, diskReader: reader, aiBase: raw }) || raw, source);
+  if (env.DSH_BASE && String(env.DSH_BASE).trim())
+    return pinned(String(env.DSH_BASE).trim(), "DSH_BASE");
+  if (env.PURGE_DSH_CLI && String(env.PURGE_DSH_CLI).trim()) {
+    const cli = canonical(String(env.PURGE_DSH_CLI).trim(), reader);
+    if (!reader.existsSync(cli))
+      throw Error("PURGE_DSH_CLI 指向的文件不存在：" + cli);
+    const pkg = packageAbove(cli, reader);
+    if (!pkg) throw Error("PURGE_DSH_CLI 不在 @deepseek-ai/dsh 包内：" + cli);
+    return pinned(installationOf(pkg), "PURGE_DSH_CLI");
+  }
+  const host = diagnosticHost({ ...options, env, reader });
+  if (!host) return empty;
+  // Partial or unreadable is still evidence about this selected installation.
+  // Preserve its target, family and probe error just as for explicit selectors;
+  // resolved remains false and no other installation is searched.
+  return describe(host, "process-entry");
+```
+
+</details>
+
+**依据 3 · 源码核查**：[lib/community.js:678-692](https://github.com/kingcharleslzy-ai/dsh-purge/blob/a4e6c518c85876791612ec31b4816d25c0ccd6ae/lib/community.js#L678-L692)
+
+回滚后的重启与自动恢复失败仍需要人工处置。
+
+<details>
+<summary>查看原文（15行）</summary>
+
+```text
+        const cleanupWarnings = this.finishCleanup(checkpoint, id);
+        return {
+          ok: true,
+          backup_id: safety.id,
+          restored_id: id,
+          restart_required: true,
+          preserved_settings: true,
+          cleanup_warnings: cleanupWarnings,
+          note: (cleanupWarnings.length ? "清理未完成（" + cleanupWarnings.map(w => w.stage + ":" + w.code).join(", ") + "），残留已保留；安装结果已验证，不自动回滚。" : "") + "已回滚插件并恢复其启用入口；当前提示词、规则、连接设置及其他插件未覆盖。请手动退出并重新打开 DSH。",
+        };
+      } catch (error) {
+        let recovery;
+        try { this.beat?.(); checkpoint.restore(); recovery = "回滚前依赖、安装与清单已恢复"; }
+        catch (restoreError) { recovery = "自动恢复未完成：" + restoreError.message; }
+        throw Error(`回滚失败：${error.message}；${recovery}；备份 ${safety.id} 保留`);
+```
+
+</details>
+
+**依据 4 · 源码核查**：[lib/community.js:719-736](https://github.com/kingcharleslzy-ai/dsh-purge/blob/a4e6c518c85876791612ec31b4816d25c0ccd6ae/lib/community.js#L719-L736)
+
+升级关联检查点与真实安装版本校验。
+
+<details>
+<summary>查看原文（18行）</summary>
+
+```text
+      const checkpoint = checkpointProfile(this.profile, path.join(this.base, "install-recovery", before.id));
+      try {
+        this.beat?.();
+        if (fromRelease) {
+          // pnpm may re-resolve the old URL before processing "add <tgz>".
+          // The existing checkpoint covers the manifest and lock on failure.
+          const current = readJSON(manifestFile);
+          if (current?.dependencies?.[PACKAGE] !== priorSpec) throw Error("升级前依赖已变化");
+          current.dependencies[PACKAGE] = "file:" + path.relative(this.profile, file).split(path.sep).join("/");
+          atomic(manifestFile, JSON.stringify(current, null, 2) + "\n");
+        }
+        await this.installer(file, this);
+        this.beat?.();
+        const installed = readJSON(path.join(this.profile, "node_modules", PACKAGE, "package.json"));
+        if (installed?.name !== PACKAGE || installed.version !== expected.version) {
+          throw Error(`Installed plugin mismatch: expected ${PACKAGE}@${expected.version}, found ${installed?.name || "missing"}@${installed?.version || "unknown"}; backup retained.`);
+        }
+        await this.verifier(this.profile, expected);
+```
+
+</details>
+
+**依据 5 · 源码核查**：[lib/community.js:764-779](https://github.com/kingcharleslzy-ai/dsh-purge/blob/a4e6c518c85876791612ec31b4816d25c0ccd6ae/lib/community.js#L764-L779)
+
+回执记载迁移和需重启，失败尝试恢复并保留原备份。
+
+<details>
+<summary>查看原文（16行）</summary>
+
+```text
+        const cleanupWarnings = this.finishCleanup(checkpoint, before.id);
+        return {
+          migrated_references: migration.changes.length,
+          ok: true,
+          backup_id: before.id,
+          restart_required: true,
+          preserved_settings: true,
+          cleanup_warnings: cleanupWarnings,
+          note: (cleanupWarnings.length ? "清理未完成（" + cleanupWarnings.map(w => w.stage + ":" + w.code).join(", ") + "），残留已保留；安装结果已验证，不自动回滚。" : "") + "安装完成。请手动退出并重新打开 DSH，然后在左侧「Purge → 状态」点『应用』写入宿主补丁（写入前自动备份）。",
+        };
+      } catch (e) {
+        let recovery;
+        try { this.beat?.(); checkpoint.restore(); recovery = "安装前依赖、安装与清单已恢复"; }
+        catch (restoreError) { recovery = "自动恢复未完成：" + restoreError.message; }
+        throw Error(`安装失败：${e.message}；${recovery}；原插件备份 ${before.id} 保留`);
+      }
+```
+
+</details>
+
+#### 缺口
+
+- 缺少各平台重复维护、存储占用和备份恢复用时。
+  **影响**：无法估计维护总成本或优势。
+  **进一步探讨**：在隔离的普通配置维护场景记录只读诊断和手工核对各自用时，观察实际覆盖。
+- 没有多宿主升级期间的额外空间或停机样本。
+  **影响**：难以比较总体维护负担。
+  **进一步探讨**：在无业务任务的副本记录各阶段的用时、存储与失败恢复结果。
+
+<a id="research-q05"></a>
+
+<a id="detail-section-15"></a>
+
+### Q05 · 只读目标确认和恢复证据能否降低处置坏配置的时间？
+
+**研究主题**：新假设与验证
+
+#### 完整回答
+
+可以验证在面板上并列展示所选实例、最近完整备份、预计需重启和重启后验明状态，是否减少拿错备份或误把回滚回执当成恢复完成。依据是现有实现已经保留部分宿主的探测失败、完整清单和需重启标志，仍需测量操作者是否能从中建立正确顺序。
+
+对同一批隔离样例配置分别用现有状态与按目标聚合的状态，对照所选目标、标记完整的备份、有效配置和重新启动后的只读状态。统计误选目标、错误报告恢复与完成核对的时间。误判率不降，或者新增交互抵消人工核对收益，就不支持假设。避免在生产环境或需要改动宿主防护的任务做此对照。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[lib/instance.js:282-302](https://github.com/kingcharleslzy-ai/dsh-purge/blob/a4e6c518c85876791612ec31b4816d25c0ccd6ae/lib/instance.js#L282-L302)
+
+能明确显示目标及证据不足，适合分别展示。
+
+<details>
+<summary>查看原文（21行）</summary>
+
+```text
+    const probe = probeAiBase(base, reader);
+    const resolved = probe.usable;
+    // 目标目录存在但组件不全时，仍然把它交出去：让上层报「缺件」，
+    // 而不是清成空串退回「未定位」。否则 status/diagnose 拿不到目标，
+    // selfcheck 却会自己再解析出物理路径，三个 handler 各说各话。
+    let present = false;
+    try { present = reader.statSync(base).isDirectory(); } catch { present = false; }
+    return {
+      host: resolved || present ? base : "",
+      candidate: base,
+      source: resolved || present ? source : "unresolved",
+      surface: hostSurface(base),
+      family,
+      resolved,
+      reason: resolved
+        ? ""
+        : probe.reason === "unreadable"
+          ? `${source} 指向的插件根无法读取（${probe.code || "IO 错误"}）：${probe.error}`
+          : source + " 指向的目录不是有效插件根（需要 dsh-agent-instructions/lib）",
+      probe: { reason: probe.reason, code: probe.code },
+    };
+```
+
+</details>
+
+**依据 2 · 源码核查**：[lib/community.js:378-396](https://github.com/kingcharleslzy-ai/dsh-purge/blob/a4e6c518c85876791612ec31b4816d25c0ccd6ae/lib/community.js#L378-L396)
+
+完成清单可供与目标状态关联。
+
+<details>
+<summary>查看原文（19行）</summary>
+
+```text
+    return fs
+      .readdirSync(this.backups)
+      .flatMap((id) => {
+        if (!/^[0-9TZa-f-]{15,80}$/.test(id)) return [];
+        const m = readJSON(path.join(this.backups, id, "manifest.json"));
+        return m?.complete
+          ? [
+              {
+                id,
+                created_at: m.created_at,
+                reason: m.reason,
+                host_version: m.host_version,
+                plugins: m.plugins.map((p) => ({
+                  name: p.name,
+                  version: p.version,
+                })),
+              },
+            ]
+          : [];
+```
+
+</details>
+
+**依据 3 · 源码核查**：[lib/community.js:678-686](https://github.com/kingcharleslzy-ai/dsh-purge/blob/a4e6c518c85876791612ec31b4816d25c0ccd6ae/lib/community.js#L678-L686)
+
+回滚回执包含需要重启标记。
+
+```text
+        const cleanupWarnings = this.finishCleanup(checkpoint, id);
+        return {
+          ok: true,
+          backup_id: safety.id,
+          restored_id: id,
+          restart_required: true,
+          preserved_settings: true,
+          cleanup_warnings: cleanupWarnings,
+          note: (cleanupWarnings.length ? "清理未完成（" + cleanupWarnings.map(w => w.stage + ":" + w.code).join(", ") + "），残留已保留；安装结果已验证，不自动回滚。" : "") + "已回滚插件并恢复其启用入口；当前提示词、规则、连接设置及其他插件未覆盖。请手动退出并重新打开 DSH。",
+```
+
+#### 缺口
+
+- 没有使用者实验或按故障类型的样本数据。
+  **影响**：该方案还不能写成工作量节省。
+  **进一步探讨**：用无害样例配置和隔离副本收集误选、遗漏及用时。
 
 [返回分类](../../views/categories/INFRASTRUCTURE.md) · [返回首页](../../../README.md)

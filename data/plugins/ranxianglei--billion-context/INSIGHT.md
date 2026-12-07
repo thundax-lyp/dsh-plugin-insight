@@ -2,17 +2,17 @@
 
 [返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)
 
-源码版本：[c18f6b7](https://github.com/ranxianglei/billion-context/tree/c18f6b7decef3f47ba06b7771fd1c1795fec15f8)
+源码版本：[e233943](https://github.com/ranxianglei/billion-context/tree/e233943d9cd11f3d235fa7881738b53dc5006bc5)
 
 <!-- BEGIN META -->
-[![GitHub ★ 8,719](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=8%2C719&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/ranxianglei/billion-context) [![npm 30d 3,554,772](https://img.shields.io/static/v1?label=npm+30d&message=3%2C554%2C772&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/billion-context) [![最新发布 2026-11-29](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-29&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/billion-context)
+[![GitHub ★ 9,116](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=9%2C116&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/ranxianglei/billion-context) [![npm 30d 3,845,894](https://img.shields.io/static/v1?label=npm+30d&message=3%2C845%2C894&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/billion-context) [![最新发布 2026-12-06](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-06&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/billion-context)
 <!-- END META -->
 
-> **功能**：为长会话提供分块上下文压缩与按需回读，并在 DSH 中接入压缩代理、工具和状态界面。
+> **功能**：为长会话提供分块上下文压缩、按需回读，并为 DSH 提供代理接线和状态界面。
 
-> **亮点**：[Q01](#research-q01)、[Q02](#research-q02) 显示分块回读与宿主身份进入同一工作流。[Q03](#research-q03) 的双层压缩控制和 [Q05](#research-q05) 的一次预压缩门槛提供可追踪的协作条件，尚无同版本任务成效。
+> **亮点**：分块回读把早期材料与宿主会话的身份和引用联系起来。[Q02](#research-q02) [Q04](#research-q04) 新版在完整提示里要求按中性事实保存历史，并让 OpenAI chat 的工具结果也带引用，改进的是定位和摘要写入约束。[Q04](#research-q04) [Q05](#research-q05)
 
-> **主要限制**：[Q04](#research-q04) 的成功回读可能包含当前历史或摘要，不能自动充当原文。[Q03](#research-q03) 的静态补丁也会在只停业务入口后继续影响原生压缩，实际退出必须单独验证。
+> **主要限制**：工具成功后仍可能得到摘要。回到原生压缩还需撤除独立配置层并核对原入口，仅停主业务不足以证明恢复。[Q03](#research-q03) [Q04](#research-q04)
 
 **本文目录**
 
@@ -26,12 +26,13 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 哪类长会话需要分块回读？](#detail-section-11)
-  - [Q02 · 请求、工具和回读怎样归到正确会话？](#detail-section-12)
-  - [Q03 · 何时压缩规则改变，如何退出？](#detail-section-13)
-  - [Q04 · 回读何时能够引用原文？](#detail-section-14)
-  - [Q05 · 过滤与重试如何减少假成功？](#detail-section-15)
-  - [Q06 · 状态页怎样支撑采用与退出？](#detail-section-16)
+  - [Q01 · 哪种长任务需要分块存储及回读？](#detail-section-11)
+  - [Q02 · 请求和工具如何归属正确会话？](#detail-section-12)
+  - [Q03 · 本包怎样接管压缩，怎样恢复原生？](#detail-section-13)
+  - [Q04 · 回读和摘要何时能当作材料？](#detail-section-14)
+  - [Q05 · 如何识别请求、压缩与引用是否真正完成？](#detail-section-15)
+  - [Q06 · 新存储布局和状态页对成本与退出有何影响？](#detail-section-16)
+  - [Q07 · 怎样用可追溯长会话验证采用或回退？](#detail-section-17)
 
 <a id="detail-section-1"></a>
 
@@ -41,9 +42,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：在 DSH 内持续迁移接口或排查回归，且需要准确回查早期原文的团队，可观察分块回读能否帮助维持任务验收。
+> **用途**：在 DSH 同一长会话内做接口迁移或回归排查的团队，可观察早期原文能否在压缩后继续支撑任务验收。[Q01](#research-q01)
 
-少量稳定约束由原生压缩加人工交接保留，用户直接对照原件。长会话的频繁回读可从代理和本地会话材料获益，但需先核对完整性。
+原生压缩配合人工交接能明确选择要保留的材料，增加反复整理的负担。分块机制在材料可回读的前提下，把选择推迟到任务实际需要时。[Q01](#research-q01)
 
 <a id="detail-section-3"></a>
 
@@ -52,67 +53,67 @@
 #### 能力
 
 | 能力 | 主要用途 | 使用条件与边界 |
-|---|---|---|
-| 分块压缩 | 聚合长会话上下文 | 依赖代理、模型和配置覆盖 |
-| 回读 | 找回记忆块相关材料 | 可能只得到部分历史或摘要 |
-| 会话诊断 | 检查压缩及材料覆盖 | 诊断缺行可能是数据不可得 |
-| Web 标签 | 查看会话状态 | 仅有 Web slots 的客户端可用 |
+| --- | --- | --- |
+| 分块压缩 | 在长会话保存紧凑材料 | 模型摘要仍需要核对 |
+| 按需读取 | 回查压缩记录 | 回执可能只覆盖摘要或当前历史 |
+| 宿主接线 | 对应 DSH 会话身份与压缩 | 依赖宿主的工具、命令和预设服务 |
+| 状态查看 | 观察会话归属及代理阶段 | 不独立证明原件或数据库完整 |
 
 #### 启动与依赖
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
-|---|---|---|---|
-| 含 dist 的包和 DSH Cordis | 必需 | 解析根、gate 与 Web 入口 | 该位置无法加载 |
-| tools、commands、agents | 原生入口必需 | 注册命令及获得会话归属 | 拒绝无主调用 |
-| 配置钩子与反射 | 压缩策略所需 | 加载和预设覆盖 | 某些配置不生效 |
-| 代理、模型服务、可写目录 | 任务所需 | 压缩与材料读写 | 排查代理和本地材料 |
-| Web slots | 可选 | 显示状态界面 | 改用宿主命令或日志 |
+| --- | --- | --- | --- |
+| DSH profile、工具和 agent 服务 | 需要 | 会话身份、工具和压缩策略 | 无法完成宿主接线 |
+| 代理、模型及路由 | 需要 | 转发并生成压缩材料 | 工具不可用或有条件降级 |
+| 持久存储和适配权限 | 回读需要 | 保存块、出站材料和索引 | 历史覆盖或回读能力下降 |
+| 原 profile 与停写窗口 | 退出或维护需要 | 恢复宿主原策略和处理旧库 | 不应贸然转换活动库 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
-|---|---|---|
-| 固定环境 | 维护者记录宿主、代理、模型及原 profile | 宿主和原始材料可回读 |
-| 核对任务 | 用户检查会话与压缩，按需读原文 | 任务和原约束都能复核 |
-| 核对退出 | 用户移除 bundle 并重启 | 原预设与压缩恢复 |
+| --- | --- | --- |
+| 准备隔离 profile | 维护者确认宿主版本与代理 | 工具已注册且代理归属正确 |
+| 继续长任务 | Agent 沿已确认会话压缩与回读 | 原件和摘要可区分，引用匹配 |
+| 核对交付 | 维护者按原验收读早期记录 | 任务通过，能复核原文 |
+| 退出 | 维护者撤除测试 bundle 后重启 | 原生命令和会话路径恢复 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
-|---|---|---|---|
-| 首次 | 包、代理、磁盘 | 检查宿主和配置 | 时间未知 |
-| 持续 | 转发、摘要、回读和存储 | 核对材料与归属 | 净费用未知 |
-| 失败与退出 | 重试、恢复和材料留存 | 排障、移除、重启 | 恢复时间和清理范围未知 |
+| --- | --- | --- | --- |
+| 首次使用 | 代理、模型和数据库负担未知 | 核查路由、profile 和身份链 | 需要真实宿主验证 |
+| 持续使用 | 压缩、回读和额外存储未知 | 校对引用和重试回执 | 节省不能从宣称推算 |
+| 失败恢复 | 完整数据库重写需停写与空间 | 查归属、保留原配置及材料 | 耗时和恢复通过率未知 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
-|---|---|---|
-| 会话内检索 | 绑定宿主会话及调用身份 | 分叉并行时实际正确性 |
-| 原文回读 | 区分缓存、历史与摘要路径 | 长期完整性 |
-| 压缩流程 | 有独立配置 gate 和重试条件 | 所有预设与真实退出 |
+| --- | --- | --- |
+| 早期材料定位 | 存储视图和引用可定位 | 被引用内容是否原件完整 |
+| 长会话继续 | 独立压缩代理和预压缩控制 | 合格任务通过与成本变化 |
+| 退出恢复 | 整体 bundle 及静态配置可核对 | 用户目标宿主能否回到原流程 |
 
-> **思考**：[Q04](#research-q04) 的成功回读可能包含当前历史或摘要，不能自动充当原文。[Q03](#research-q03) 的静态补丁也会在只停业务入口后继续影响原生压缩，实际退出必须单独验证。
+> **思考**：工具成功后仍可能得到摘要。回到原生压缩还需撤除独立配置层并核对原入口，仅停主业务不足以证明恢复。[Q03](#research-q03) [Q04](#research-q04)
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q01](#research-q01)、[Q02](#research-q02) 显示分块回读与宿主身份进入同一工作流。[Q03](#research-q03) 的双层压缩控制和 [Q05](#research-q05) 的一次预压缩门槛提供可追踪的协作条件，尚无同版本任务成效。
+> **亮点**：分块回读把早期材料与宿主会话的身份和引用联系起来。[Q02](#research-q02) [Q04](#research-q04) 新版在完整提示里要求按中性事实保存历史，并让 OpenAI chat 的工具结果也带引用，改进的是定位和摘要写入约束。[Q04](#research-q04) [Q05](#research-q05)
 
-[Q02](#research-q02) 的身份补齐使用不满足即降级的门槛，[Q03](#research-q03) 将静态配置生命周期与业务入口拆开便于解释停用结果。[Q04](#research-q04) 显示记录完整性仍依赖具体会话和存储分支。
+宿主工具将业务失败作为错误返回，存储和代理状态有独立的防重复及回退标记。正确的回读处理需要保留原文覆盖和实际会话归属。[Q02](#research-q02) [Q04](#research-q04) [Q06](#research-q06)
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-[Q04](#research-q04) 的成功回读可能包含当前历史或摘要，不能自动充当原文。[Q03](#research-q03) 的静态补丁也会在只停业务入口后继续影响原生压缩，实际退出必须单独验证。
+工具成功后仍可能得到摘要。回到原生压缩还需撤除独立配置层并核对原入口，仅停主业务不足以证明恢复。[Q03](#research-q03) [Q04](#research-q04)
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-[Q06](#research-q06) 建议先保持观察。固定原约束并准备可回退 profile，核对任务和材料一致性；遇到归属问题、错引或不可逆压缩变更时退出到人工交接。
+先用隔离 DSH profile 做一次带早期验收规则的长任务。回读时核对真实原件与宿主身份，最后验证移除测试 bundle 后原生动作恢复。任一项拿不到可回读结果，就保留人工交接路径。[Q03](#research-q03) [Q04](#research-q04) [Q07](#research-q07)
 
 <a id="detail-section-7"></a>
 
@@ -120,18 +121,18 @@
 
 **核查状态**：已检查源码。
 
-源码可追踪消息归属门槛、压缩配置与回读分支。跨宿主兼容、长期留存、实际采用成本，以及来源标签的效果尚未验证。
+源码支持分块读写、宿主接线、作用域降级及新的提示约束；真实策略成效和运营成本待验。
 
-- 已检查：作者 README、包清单、源码路径 README.md、package.json、dsh.bundle.patch.yml、src/agent/dsh-native.ts、src/agent/dsh-compaction-gate.ts、src/agent/dsh-compaction-disable.ts、src/decompress-shared.ts、src/server/egress-lane-io.ts、src/server/handle.ts、src/server.ts、src/preflight.ts、src/plugin.ts、src/agent/dsh-native-client.ts、tsup.config.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 README.md、package.json、dsh.bundle.patch.yml、src/agent/dsh-native.ts、src/decompress-shared.ts、src/agent/dsh-compaction-gate.ts、src/server/egress-lane-io.ts、kernel/src/compression-rules.ts、kernel/src/prompts.ts、kernel/src/packs.ts、src/server/handle.ts、src/server.ts、src/server/prepare-openai.ts、kernel/src/render-refs.ts、src/agent/dsh-native-client.ts、src/storage/schema.ts、src/storage/store.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：抽读固定 DSH 模块与共用代理关键路径、更新基线和精确提交差异。未执行目标包、测试、代理、模型或宿主。其他宿主协议和存储驱动未经逐项审核。
-- 下一步：用固定宿主、模型和脱敏任务比较原生压缩加人工交接与本包，核对回读来源、分支归属、停用前后原生压缩和使用时间。
+- 边界：仅覆盖 DSH 原生接线和相关代理、压缩及持久路径。其他代理和同版运行未测。
+- 下一步：对固定任务记录宿主身份、实际回读来源、成本和退出结果；对不应混淆的摘要和原材料分别检查。
 
 **分析版本**
 
 - **仓库**：[ranxianglei/billion-context](https://github.com/ranxianglei/billion-context)
-- **版本号**：0.1.218（[固定提交 c18f6b7](https://github.com/ranxianglei/billion-context/tree/c18f6b7decef3f47ba06b7771fd1c1795fec15f8)）
-- **版本日期**：2026-11-30（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：0.1.219（[固定提交 e233943](https://github.com/ranxianglei/billion-context/tree/e233943d9cd11f3d235fa7881738b53dc5006bc5)）
+- **版本日期**：2026-12-06（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -139,9 +140,9 @@
 
 <a id="innovation"></a>
 
-[Q06](#research-q06) 推导回读收据明确标记原文来源和覆盖率的方案。比较误引用、任务验收与处置成本，尚未验证。
+待验证的是在回读上分别标注全文缓存、当前历史和摘要，能减少早期约束的误引用。按 [Q07](#research-q07) 做同任务对照，若误引用与人工核验负担不降则保留人工交接。
 
-用固定宿主、模型和脱敏任务比较原生压缩加人工交接与本包，核对回读来源、分支归属、停用前后原生压缩和使用时间。
+对固定任务记录宿主身份、实际回读来源、成本和退出结果；对不应混淆的摘要和原材料分别检查。
 
 <a id="detail-section-9"></a>
 
@@ -154,69 +155,61 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 223 | 31098 | — | — | 680428 |
-| .ts | source | 477 | 228066 | 150372 | 68285 | — |
-| .mjs | source | 47 | 9462 | 6720 | 2252 | — |
-| .ts | test | 1693 | 451375 | 374845 | 52546 | — |
+| .md | source | 239 | 39110 | — | — | 815022 |
+| .ts | source | 487 | 235333 | 154239 | 71495 | — |
+| .mjs | source | 93 | 21110 | 15012 | 5091 | — |
+| .ts | test | 1746 | 465090 | 385487 | 54798 | — |
 | .mjs | test | 5 | 863 | 644 | 205 | — |
 | .md | test | 1 | 359 | — | — | 2707 |
 | .mts | example | 2 | 85 | 71 | 16 | — |
 | .mjs | example | 1 | 21 | 16 | 4 | — |
 | .ts | example | 2 | 77 | 54 | 20 | — |
 | .md | example | 1 | 34 | — | — | 545 |
-| .js | source | 1 | 620 | 604 | 26 | — |
+| .js | source | 1 | 626 | 610 | 26 | — |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 978](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=978&color=737b86&logo=github)](https://github.com/ranxianglei/billion-context/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 1,405](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=1%2C405&color=737b86&logo=github)](https://github.com/ranxianglei/billion-context/issues?q=is%3Aissue+created%3A2026-10-31T07%3A40%3A10.738Z..2026-11-30T07%3A40%3A10.738Z) [![近30天关闭 828](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=828&color=737b86&logo=github)](https://github.com/ranxianglei/billion-context/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-10-31T07%3A40%3A10.738Z..2026-11-30T07%3A40%3A10.738Z)
+[![Issue 未关闭 1,105](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=1%2C105&color=737b86&logo=github)](https://github.com/ranxianglei/billion-context/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 1,347](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=1%2C347&color=737b86&logo=github)](https://github.com/ranxianglei/billion-context/issues?q=is%3Aissue+created%3A2026-11-07T02%3A09%3A08.030Z..2026-12-07T02%3A09%3A08.030Z) [![近30天关闭 727](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=727&color=737b86&logo=github)](https://github.com/ranxianglei/billion-context/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-07T02%3A09%3A08.030Z..2026-12-07T02%3A09%3A08.030Z)
 
 
 
-统计日期：2026-11-30。
+统计日期：2026-12-07。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：对需要在长会话中核对早期原文的 DSH 团队，这一版本如何决定压缩、身份和留存，什么证据足以让他们继续采用？
+**插件研究总目标**：DSH 长会话在分块压缩后是否还能核对早期约束和原文，切回原宿主时能否验证恢复？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 哪类长会话需要分块回读？
+### Q01 · 哪种长任务需要分块存储及回读？
 
 **研究主题**：场景与需求、贡献与相对优势
 
 #### 完整回答
 
-适用对象是在同一 DSH 会话迁移接口或反复排查回归，必须回看早期输入、约束和验收结果的团队。合格交付应通过原验收并能把引用的早期约束对应到原材料。根包补丁挂载原生入口和独立压缩策略，作者说明其把块摘要送入代理、按需回读，并尝试保持前缀稳定。固定源可确认模型侧的宿主会话归属和回读路径，跨宿主、旧版本或作者基准的结果对该版本不直接适用。
-
-如果只有少量稳定约束，原生压缩加人工交接文件足以逐字核查，且不引入新的代理和存储。本包的差异是把可引用的分块记录纳入会话工作流，用户不必为每一轮预先挑出全部保留内容。节省的人工量取决于块能否正确定位和回读。
+适用于同一 DSH 会话经历多轮分析、修改和回归，又需核对已压缩的约束或早期测量原文的团队。实际 DSH 包挂载 native 入口、独立压缩 gate 和 Web 客户端。插件把回读请求与宿主会话绑定，保存可定位到分块的材料；团队可以在压缩之后查询一个较早的版本约束，而不是预先把每件事都写重复交接。直接保留少量仓库状态与原生摘要可满足短任务，且少了代理与持久存储。长任务只有在能按原始证据验收、继续合格任务且撤除后宿主可恢复时才算增益。作者对缩减 token 的声明无法由挂载或回读函数证明。
 
 #### 证据与依据
 
-**依据 1 · 作者声明**：[README.md:73-79](https://github.com/ranxianglei/billion-context/blob/c18f6b7decef3f47ba06b7771fd1c1795fec15f8/README.md#L73-L79)
+**依据 1 · 源码核查**：[package.json:2-16](https://github.com/ranxianglei/billion-context/blob/e233943d9cd11f3d235fa7881738b53dc5006bc5/package.json#L2-L16)
 
-作者定位为代理中间的增量分块压缩与回读。
+声明长会话目标和 DSH 专用导出
 
-```text
-`billion-context` sits between **any** agent and its model API, rewriting Anthropic/OpenAI streams with [acp-kernel](https://github.com/ranxianglei/acp-kernel) compression. The model decides **when** and **what** to compress into high-fidelity summaries — not a hard truncation limit.
-
-## Why
-
-Long coding sessions blow up context. Each provider charges per token, and once you pass the context window the session degrades or dies. `billion-context` compresses consumed conversation into layered summaries so you can run a single session for days — billions of tokens through one context window.
-
-Unlike a host's built-in summarizer, compression here is **incremental, reversible, and prefix-cache friendly**: summaries are written in small ranges, can be decompressed on demand, and the cache prefix stays intact.
-```
-
-**依据 2 · 源码核查**：[package.json:7-14](https://github.com/ranxianglei/billion-context/blob/c18f6b7decef3f47ba06b7771fd1c1795fec15f8/package.json#L7-L14)
-
-入口分为宿主、压缩配置与客户端。
+<details>
+<summary>查看原文（15行）</summary>
 
 ```text
+  "name": "billion-context",
+  "version": "0.1.219",
+  "description": "A context-compression plugin \u2014 small context windows (a 100K context is enough), 5x fewer tokens, month-long single sessions (billions of tokens), and compression quality \u2014 for all agents: pi, OpenCode, Codex, Claude Code, and more. billion-context is all you need.",
+  "type": "module",
+  "main": "dist/index.js",
   "exports": {
     ".": "./dist/agent/dsh-native.js",
     "./server": "./dist/agent/opencode-native.js",
@@ -224,12 +217,16 @@ Unlike a host's built-in summarizer, compression here is **incremental, reversib
     "./dsh-compaction-gate": "./dist/agent/dsh-compaction-gate.js",
     "./package.json": "./package.json",
     "./dsh/package.json": "./package.json",
+    "./envelope-client": "./dist/agent/envelope-client.js",
     "./client": "./dist/agent/dsh-native-client.js"
+  },
 ```
 
-**依据 3 · 源码核查**：[dsh.bundle.patch.yml:21-28](https://github.com/ranxianglei/billion-context/blob/c18f6b7decef3f47ba06b7771fd1c1795fec15f8/dsh.bundle.patch.yml#L21-L28)
+</details>
 
-宿主挂载和压缩配置组合。
+**依据 2 · 源码核查**：[dsh.bundle.patch.yml:21-28](https://github.com/ranxianglei/billion-context/blob/e233943d9cd11f3d235fa7881738b53dc5006bc5/dsh.bundle.patch.yml#L21-L28)
+
+实际进入宿主 profile 的入口及 gate
 
 ```text
 - insert:
@@ -242,36 +239,17 @@ Unlike a host's built-in summarizer, compression here is **incremental, reversib
     auto: false
 ```
 
-#### 缺口
+**依据 3 · 源码核查**：[src/agent/dsh-native.ts:928-943](https://github.com/ranxianglei/billion-context/blob/e233943d9cd11f3d235fa7881738b53dc5006bc5/src/agent/dsh-native.ts#L928-L943)
 
-- 独立 DSH 对照没有执行
-  **影响**：不能推断任务合格率或净节约
-  **进一步探讨**：以固定原始约束及验收标准比较原生压缩加交接文件和本包
-
-<a id="research-q02"></a>
-
-<a id="detail-section-12"></a>
-
-### Q02 · 请求、工具和回读怎样归到正确会话？
-
-**研究主题**：功能与机制、工程质量与复用、缺陷与关键质疑
-
-#### 完整回答
-
-宿主工具读取活跃代理地址及调用所属会话，未绑定会话即拒绝，并把 callId 与中止信号交给代理。业务失败向宿主抛出错误，避免把失败字符串渲染成成功。请求侧新增按代理就绪与归属条件写入消息身份的机会。全量重发须能在固定支持的格式里把线上数组元素与宿主消息顺序配对，不能配对或没有适用正文则退回既有识别。增量请求由自身路径负责，避免多次写入同一请求。已就绪和会话归属的检查不能代替跨进程运行验证。
-
-这将宿主提供的消息身份与代理的分块材料关联起来，价值在于分叉或重试时先判断是否属于同一会话。静态源码只展示保守降级条件，没有以未校验身份主张绝对不会串会话。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[src/agent/dsh-native.ts:930-942](https://github.com/ranxianglei/billion-context/blob/c18f6b7decef3f47ba06b7771fd1c1795fec15f8/src/agent/dsh-native.ts#L930-L942)
-
-工具以活跃代理及所属会话发送调用，失败显式抛出。
+工具依赖具体会话并转到代理
 
 <details>
-<summary>查看原文（13行）</summary>
+<summary>查看原文（16行）</summary>
 
 ```text
+        execute: async (args, exec) => {
+            // #983: read the LIVE base — a respawn after a proxy death moves
+            // the origin, and a captured base would keep firing at a dead port.
             const base = register.base;
             if (base === undefined) {
                 throw new Error("bili: proxy is down — recovery in progress, retry shortly");
@@ -289,91 +267,174 @@ Unlike a host's built-in summarizer, compression here is **incremental, reversib
 
 </details>
 
-**依据 2 · 源码核查**：[src/agent/dsh-native.ts:1362-1375](https://github.com/ranxianglei/billion-context/blob/c18f6b7decef3f47ba06b7771fd1c1795fec15f8/src/agent/dsh-native.ts#L1362-L1375)
+**依据 4 · 源码核查**：[src/decompress-shared.ts:222-236](https://github.com/ranxianglei/billion-context/blob/e233943d9cd11f3d235fa7881738b53dc5006bc5/src/decompress-shared.ts#L222-L236)
 
-全量数组须能逐元素配对，并限制适用格式。
-
-<details>
-<summary>查看原文（14行）</summary>
-
-```text
- *  walkers (the SAME functions the pi/omp lanes pin with) prove
- *  wire-element ⇔ host-message pairing by order-preserving fingerprints and
- *  bail all-or-nothing. Element-granular, NOT core-granular (#7439
- *  follow-up): the kernel splits one wire element into N cores (parallel
- *  tool calls / reasoning+text / text+image parts), and the server dual-modes
- *  the pin — per-core when every element is 1:1, wire-groups with derived
- *  sibling ids when split.
- */
-function resolveEnvelopeMsgIds(parsed: Record<string, unknown>, hostMessages: unknown): string[] | undefined {
-    const fmt = detectWireFormat(parsed);
-    if (fmt !== "openai" && fmt !== "anthropic" && fmt !== "responses") return undefined; // google stays content-derived (#6525 v1)
-    const wire = fmt === "responses" ? parsed.input : parsed.messages;
-    if (!Array.isArray(wire)) return undefined;
-    if (!Array.isArray(hostMessages) || hostMessages.length === 0) return undefined;
-```
-
-</details>
-
-**依据 3 · 源码核查**：[src/agent/dsh-native.ts:2937-2956](https://github.com/ranxianglei/billion-context/blob/c18f6b7decef3f47ba06b7771fd1c1795fec15f8/src/agent/dsh-native.ts#L2937-L2956)
-
-运行时对归属、增量标记以及正文格式作门槛检查。
+按视图取回块内容
 
 <details>
-<summary>查看原文（20行）</summary>
+<summary>查看原文（15行）</summary>
 
 ```text
-    async function maybeStampEnvelopeMsgIds(ctx: PluginContext, _url: string, init: RequestInit | undefined): Promise<void> {
-        if (!register.toolsReady || init === undefined) return;
-        const attr = attributionOf(ctx);
-        if (attr.state !== "ok") return; // non-plugin traffic carries no msgid channel
-        // Explicit guard (review m2): once the incremental lane diverted this
-        // request it owns the body — the delta form pins msgIds itself and the
-        // envelope must not re-stamp it. The marker header is set atomically
-        // with the swap, so its presence IS the "lane diverted" flag (the
-        // walker's delta-shape bail was the only guard before; keep both).
-        if (new Headers(init.headers).has(INCREMENTAL_TURN_MARKER_HEADER)) return;
-        const body = init.body;
-        if (typeof body !== "string" || body.length === 0) return; // stream/Request bodies ride content-derived
-        const parsed = (await parsedBodyOnce(init)) as Record<string, unknown> | undefined;
-        if (parsed === undefined) return;
-        const coreAligned = resolveEnvelopeMsgIds(parsed, dispatchScope.getStore()?.messages);
-        if (coreAligned === undefined) return;
-        // #7064 §8: steady-state suppression — the pf tail-ids channel
-        // (captured at the pfCaptureIds site above, same chokepoint) carries
-        // anchor+new and the server pins the prefix from the ledger; the
-        // full list rides only at bootstrap / reanchor (pfSuppressFullMsgIds).
+    let body: string;
+    let count: number;
+    if (cached) {
+        // Honor the full flag: `one` = direct msgs + nested child summaries,
+        // `full` = all original messages. Returning the cached full text
+        // unconditionally would break the default one-level semantics.
+        // `one === null` means the two views were byte-identical at cache
+        // time and deduped to one copy (#401).
+        const view = full ? cached.full : (cached.one ?? cached.full);
+        body = view.text;
+        count = view.count;
+    } else {
+        const collected = collectBlockContent(ctx.session.state, block, ctx.compressMessages ?? ctx.messages, { full });
+        body = collected.text || block.summary;
+        count = collected.count;
 ```
 
 </details>
 
 #### 缺口
 
-- 并行重发和分叉归属未在真实宿主验证
-  **影响**：不能承诺回读绝不串会话
-  **进一步探讨**：对隔离 profile 的原会话及分支核对已知素材与回读范围
+- 本轮没有同条件长任务验收和最终模型成本。
+  **影响**：不能把作者节省声明泛化到项目迁移任务。
+  **进一步探讨**：固定一组早期验收条件和材料，对照原生摘要加人工交接与分块回读。
+
+<a id="research-q02"></a>
+
+<a id="detail-section-12"></a>
+
+### Q02 · 请求和工具如何归属正确会话？
+
+**研究主题**：功能与机制、依赖、兼容与流程
+
+#### 完整回答
+
+工具读取当前代理地址，用执行上下文中真实 agent session.id 绑定调用，再把中止信号和 callId 带给代理。未有代理、没有所属会话或代理返回实际失败时明确抛错给宿主；这减少业务失败被渲染为正常字符串的可能。请求路径另有身份分支，同时受注册就绪和身份可求值约束。注册失败的已知路径可以继续走无身份形式并报告不压缩；宿主上下文消失的某些分支直接拒绝请求，不把它们当作无归属的普通会话继续。两条路径要区分出现在 UI 的状态和被绑定的请求。隔离验证需要真实宿主的会话、消息和代理侧标识，而不是只看一次工具响应。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[src/agent/dsh-native.ts:928-943](https://github.com/ranxianglei/billion-context/blob/e233943d9cd11f3d235fa7881738b53dc5006bc5/src/agent/dsh-native.ts#L928-L943)
+
+代理存活、会话要求和业务失败到宿主的映射
+
+<details>
+<summary>查看原文（16行）</summary>
+
+```text
+        execute: async (args, exec) => {
+            // #983: read the LIVE base — a respawn after a proxy death moves
+            // the origin, and a captured base would keep firing at a dead port.
+            const base = register.base;
+            if (base === undefined) {
+                throw new Error("bili: proxy is down — recovery in progress, retry shortly");
+            }
+            const sid = exec.agent?.session?.id;
+            if (typeof sid !== "string" || sid.length === 0) {
+                throw new Error(`bili tool ${tool.name} requires an owning agent session`);
+            }
+            const out = await forwardTool(base, sid, tool.name, args, exec.signal, true, exec.callId);
+            // #2204: dsh tool results are plain strings — a business failure
+            // throws so the host renders an error, not success text.
+            if (out.failed) throw new Error(out.text);
+            return out.text;
+```
+
+</details>
+
+**依据 2 · 源码核查**：[src/agent/dsh-native.ts:1094-1111](https://github.com/ranxianglei/billion-context/blob/e233943d9cd11f3d235fa7881738b53dc5006bc5/src/agent/dsh-native.ts#L1094-L1111)
+
+未注册工具后的降级状态和继续后台重试
+
+<details>
+<summary>查看原文（18行）</summary>
+
+```text
+            }
+            // #3380 P2: consecutive failures escalate — capped exponential
+            // back-off (a flat wall retried the incident's identical doomed
+            // failure 145×/h) and a one-time loud notice with the recovery
+            // action. Retries NEVER stop: a transient fault must still heal
+            // (#983/#2082 — permanent non-recovery was the original bug class).
+            register.failStreak += 1;
+            register.lastRegistrationError = errMessage(err);
+            if (register.failStreak === REG_GIVE_UP_NOTICE_STREAK) {
+                persistClientEvent(`bili tools still unavailable after ${register.failStreak} failed registrations (last: ${register.lastRegistrationError}) — model requests ride bili WITHOUT identity headers (wire mode: no compression, anonymous sessions). Restart dsh to restore; retries continue in the background.`);
+            }
+            // Scope the back-off to the base that actually failed: if the
+            // register moved on while this manifest fetch was in flight (the
+            // apply chain unfroze a dead preset, maybeRetry healed elsewhere),
+            // an armed retryAt would gate the NEXT base's first heal behind a
+            // 10s wall — exactly the windows-22 CI deadlock (#1783).
+            if (register.base === base) register.retryAt = Date.now() + regBackoffMs(register.failStreak);
+            persistClientEvent(`manifest registration failed (${errMessage(err)}) — retrying; requests stay in wire mode until it succeeds`);
+```
+
+</details>
+
+**依据 3 · 源码核查**：[src/agent/dsh-native.ts:2592-2607](https://github.com/ranxianglei/billion-context/blob/e233943d9cd11f3d235fa7881738b53dc5006bc5/src/agent/dsh-native.ts#L2592-L2607)
+
+宿主上下文终止时拒绝无归属请求
+
+<details>
+<summary>查看原文（16行）</summary>
+
+```text
+        if (attr.state === "threw") {
+            // #8051: the host's own service container is gone (its error names
+            // an inactive context — the host is quitting, self-updating or
+            // rebuilding its runtime). That context never self-heals in-process
+            // (#3578), so settle-retry is pure latency and a direct send would
+            // ride the dying host with an unbound session — refuse locally with
+            // the full-restart remedy instead. The first ok attribution (plugin
+            // re-apply after an in-process rebuild, or a fresh agent scope)
+            // clears the latch above: the self-heal leg.
+            if (HOST_DYING_CONTEXT.test(attr.message)) {
+                if (!hostDyingNoticed) {
+                    hostDyingNoticed = true;
+                    persistClientEvent(`bili-native-dsh: the host is quitting or restarting (session identity lost: ${attr.message}) — bili now refuses model requests locally (422) instead of sending them uncompressed; fully quit and reopen the app to continue, the conversation is saved on disk (#8051)`);
+                }
+                noteAttrRefusal("threw", { message: attr.message, endpoint: maskUrlForDiagnostics(gateKeyOf(url)) });
+                return "refuse-host-dying";
+```
+
+</details>
+
+#### 缺口
+
+- 未实测分叉、重试、滚动重启的会话身份一致性。
+  **影响**：无法承诺实例更换时仍精确定位全部历史。
+  **进一步探讨**：在测试 profile 的两会话比较正常、取消、重试和重建后的代理事件及工具范围。
 
 <a id="research-q03"></a>
 
 <a id="detail-section-13"></a>
 
-### Q03 · 何时压缩规则改变，如何退出？
+### Q03 · 本包怎样接管压缩，怎样恢复原生？
 
-**研究主题**：依赖、兼容与流程、功能与机制、缺陷与关键质疑
+**研究主题**：功能与机制、缺陷与关键质疑
 
 #### 完整回答
 
-根 bundle 一方面关闭基本自动压缩设置，另一方面独立挂载压缩配置入口，覆盖宿主加载过程中处于预设内部的配置。该入口将配置变换绑定到宿主钩子，并依赖反射注册服务让预设继续加载。新版补丁还静态关闭宿主手动压缩命令，避免按钮请求到一个由插件拒绝的压缩路径。仅关闭原生业务入口并不会撤销独立 gate 或静态命令条目。
-
-退出须以移除 bundle、重启并核对原 profile 的预设与命令为判据。宿主内部钩子或服务提供方式变化时，单条“已加载”不能保证覆盖自定义预设。使用者要在计划退出前保存原配置，验证原生压缩和会话读回是否恢复。
+根补丁既静态关闭宿主自动压缩与原手动命令，又插入独立 gate，使预设在装配后共享压缩策略。独立 gate 的 apply 登记宿主加载期变换并读取可能丢失的宿主覆盖；因此只停用主要业务入口并不会撤回静态补丁，预设也仍有独立 gate 生命周期。自定义预设覆盖取决于宿主内部配置接口是否保持兼容。使用者若要回退，应保留原 profile，在隔离副本移除整个 bundle 后重启，确认原生命令和新旧会话处理结果。当前研究无需在正在使用的宿主上做有写入的调试动作。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[dsh.bundle.patch.yml:21-28](https://github.com/ranxianglei/billion-context/blob/c18f6b7decef3f47ba06b7771fd1c1795fec15f8/dsh.bundle.patch.yml#L21-L28)
+**依据 1 · 源码核查**：[dsh.bundle.patch.yml:14-50](https://github.com/ranxianglei/billion-context/blob/e233943d9cd11f3d235fa7881738b53dc5006bc5/dsh.bundle.patch.yml#L14-L50)
 
-挂载原生入口和独立 gate，并关闭自动压缩。
+分别配置业务入口、独立 gate、原生压缩和宿主预设
+
+<details>
+<summary>查看原文（37行）</summary>
 
 ```text
+# #3662: the gate lives in its OWN always-on entry, not in bili-native —
+# disabling or kill-switching bili-native must leave the gate service alive so
+# the presets fall back to STOCK dsh compaction instead of pending forever
+# (the old wiring bricked session creation on exactly that path). Do NOT
+# disable the bili-compaction-gate entry itself: it carries the service the
+# presets wait on; to uninstall, remove billion-context from
+# dsh.profile.bundles instead.
 - insert:
     - id: bili-native
       name: billion-context
@@ -382,16 +443,6 @@ function resolveEnvelopeMsgIds(parsed: Record<string, unknown>, hostMessages: un
 - id: compaction-basic
   config:
     auto: false
-```
-
-**依据 2 · 源码核查**：[dsh.bundle.patch.yml:29-44](https://github.com/ranxianglei/billion-context/blob/c18f6b7decef3f47ba06b7771fd1c1795fec15f8/dsh.bundle.patch.yml#L29-L44)
-
-配置静态禁用手动命令，预设依赖 gate 服务。
-
-<details>
-<summary>查看原文（16行）</summary>
-
-```text
 # #7154: `/compact` drives the SAME host-side compaction call bili's wire
 # guard refuses unconditionally (#1729) — on a lane bili owns the command has
 # no outcome except failure, and dsh reports that failure as "Compaction could
@@ -408,13 +459,19 @@ function resolveEnvelopeMsgIds(parsed: Record<string, unknown>, hostMessages: un
 # own inject list on these entries, merge manually in BOTH layers.
 - id: preset-standard
   inject: [biliBasicCompactionPolicy]
+- id: preset-ptc
+  inject: [biliBasicCompactionPolicy]
+- id: preset-minimal
+  inject: [biliBasicCompactionPolicy]
+- id: preset-cordis
+  inject: [biliBasicCompactionPolicy]
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[src/agent/dsh-compaction-gate.ts:41-46](https://github.com/ranxianglei/billion-context/blob/c18f6b7decef3f47ba06b7771fd1c1795fec15f8/src/agent/dsh-compaction-gate.ts#L41-L46)
+**依据 2 · 源码核查**：[src/agent/dsh-compaction-gate.ts:41-47](https://github.com/ranxianglei/billion-context/blob/e233943d9cd11f3d235fa7881738b53dc5006bc5/src/agent/dsh-compaction-gate.ts#L41-L47)
 
-实际调用压缩配置接线。
+装配压缩变换并暴露丢失覆盖诊断
 
 ```text
 export function apply(ctx: GateContext): void {
@@ -423,89 +480,37 @@ export function apply(ctx: GateContext): void {
         const warning = hostPlaneWarningFor(inner);
         if (warning !== null) logHostEvent("warn", "bili-compaction-gate", warning);
     });
-```
-
-**依据 4 · 源码核查**：[src/agent/dsh-compaction-disable.ts:327-335](https://github.com/ranxianglei/billion-context/blob/c18f6b7decef3f47ba06b7771fd1c1795fec15f8/src/agent/dsh-compaction-disable.ts#L327-L335)
-
-宿主提供相应回调时安装加载期变换。
-
-```text
-export function registerCompactionDisable(ctx: CompactionDisableHost): void {
-    if (typeof ctx.on === "function") {
-        // Preset entries must carry the gate: sibling imports may finish out of order.
-        ctx.on("internal/config", function (fiber: unknown, next: () => unknown): unknown {
-            const resolved = next();
-            // #3662: honor the process verdict — without an active declaration
-            // from bili-native every row passes through stock.
-            if (!isDshCompactionActive()) return resolved;
-            // #4147: match STRUCTURALLY, not by entry name — custom presets run
-```
-
-**依据 5 · 源码核查**：[src/agent/dsh-compaction-disable.ts:348-351](https://github.com/ranxianglei/billion-context/blob/c18f6b7decef3f47ba06b7771fd1c1795fec15f8/src/agent/dsh-compaction-disable.ts#L348-L351)
-
-尝试提供等待该服务的预设标记。
-
-```text
-        }, { global: true });
-    }
-    // Publish only after the middleware is registered; the host owns both lifetimes.
-    ctx.reflect?.provide?.(BILI_COMPACTION_DISABLE_SERVICE, Object.freeze({ owner: "billion-context", issue: "#3354" }));
+}
 ```
 
 #### 缺口
 
-- 实际宿主的预设、内部钩子和卸载结果未知
-  **影响**：命令缺失或预设异常时不能宣称可逆
-  **进一步探讨**：固定宿主版本并在测试 profile 核对移除前后的任务与原生压缩
+- 固定提交与各种自定义预设的装配结果未实测。
+  **影响**：退出后的原生压缩和创建会话均不能只由配置推断。
+  **进一步探讨**：在隔离副本比较包接入和移除后会话创建、手动压缩及原文检索。
 
 <a id="research-q04"></a>
 
 <a id="detail-section-14"></a>
 
-### Q04 · 回读何时能够引用原文？
+### Q04 · 回读和摘要何时能当作材料？
 
-**研究主题**：功能与机制、缺陷与关键质疑
+**研究主题**：功能与机制、缺陷与关键质疑、工程质量与复用
 
 #### 完整回答
 
-当前源码至少有三种回读材料。缓存快照的全量视图保存原消息，单层视图允许嵌套块沿用子摘要。没有缓存时尝试从当前材料收集，仍没有文字才回落到块摘要。客户端原生压缩前的已归档块明确拒绝。大结果可能写临时文件并返回路径，写入失败另有回执，路径能否被宿主读取仍需验证。引用合格与否应检查会话范围、材料原文和返回方式，不能仅凭成功状态或字数。
-
-代理的出站记录与旧会话材料也不是同一来源。启用记录权威且日志没有健康点时，代码标记不可读并拒绝继续；仅镜像记录损坏可跳过该轮的记录。一次记录并发冲突也可导致日志不前进。因而状态可继续服务并不等价于全部原文已进入同一来源。
+缓存存在时，full 选择底层原消息视图，默认单层视图可以只含直接消息和嵌套块摘要。无缓存时从当前材料集合尝试，取不到文字才返回压缩摘要；继承自父会话的归档块、精确范围回读还有独立拒绝条件。出站记录只有在承担内容权威时才要求坏日志拒绝继续，镜像日志不等于原文档案。写摘要的默认规则新增一条中性历史约束，把用户提出的事、已做工作和下一步与推断出的语气分开，仍要求原话带可验证消息引用。精简规则包有既有的事实和任务范围约束，但其独立规则文本未出现同一条新增显式描述。规则改动属于模型提示，不提供摘要自动正确或已存在摘要重写的证据。引用证据时仍需检查视图、消息位置和原文。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/decompress-shared.ts:208-217](https://github.com/ranxianglei/billion-context/blob/c18f6b7decef3f47ba06b7771fd1c1795fec15f8/src/decompress-shared.ts#L208-L217)
+**依据 1 · 源码核查**：[src/decompress-shared.ts:222-247](https://github.com/ranxianglei/billion-context/blob/e233943d9cd11f3d235fa7881738b53dc5006bc5/src/decompress-shared.ts#L222-L247)
 
-归档块被拒绝，显式范围走单独路径。
-
-<details>
-<summary>查看原文（10行）</summary>
-
-```text
-    }
-    const archived = preCompactionArchiveOf(ctx.session);
-    if (archived[blockId] !== undefined) {
-        return toolFail(`[decompress FAILED: block ${blockId} is a pre-compaction archive — its content was in the history BEFORE the client's native compaction and is no longer reachable (replaced by the client's compaction summary). decompress is unavailable for archived blocks.]`);
-    }
-    // #1712: blank/whitespace range fields mean "unspecified" — hosts and models
-    // emit "" for optional fields, and treating that as a range request produced
-    // an unsatisfiable retry loop (fill in a real range → refused in plugin mode).
-    if (hasRangeArgs(args)) {
-        return resolveDecompressRange(args, ctx, block);
-```
-
-</details>
-
-**依据 2 · 源码核查**：[src/decompress-shared.ts:220-237](https://github.com/ranxianglei/billion-context/blob/c18f6b7decef3f47ba06b7771fd1c1795fec15f8/src/decompress-shared.ts#L220-L237)
-
-分辨缓存全量、单层和回落材料。
+缓存、当前材料和摘要回退的不同来源
 
 <details>
-<summary>查看原文（18行）</summary>
+<summary>查看原文（26行）</summary>
 
 ```text
-    const full = args.full === true || args.full === "true";
-    const cached = blockContentSnapshot(ctx.session.blockContents, block);
     let body: string;
     let count: number;
     if (cached) {
@@ -522,43 +527,84 @@ export function registerCompactionDisable(ctx: CompactionDisableHost): void {
         body = collected.text || block.summary;
         count = collected.count;
     }
+    // #1336: retrieve-quality proxy — a whole-block restore where a precise
+    // path existed (per-message coverage recorded AND CCR armed ⇒ range-restore
+    // or targeted acp_retrieve would have sufficed) is the failure shape plan-
+    // aware search steering exists to prevent.
+    ctx.session.stats.wholeBlockRestores = (ctx.session.stats.wholeBlockRestores ?? 0) + 1;
+    if (coveredRefSpan(ctx.session.state, block) !== null && ccrEnabled(ctx.session)) {
+        ctx.session.stats.wholeBlockRestoresPreciseAvailable = (ctx.session.stats.wholeBlockRestoresPreciseAvailable ?? 0) + 1;
+    }
+
+    const header = `[Block ${blockId} content — ${count} item(s)${full ? ", full" : ""}]`;
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[src/decompress-shared.ts:249-261](https://github.com/ranxianglei/billion-context/blob/c18f6b7decef3f47ba06b7771fd1c1795fec15f8/src/decompress-shared.ts#L249-L261)
+**依据 2 · 源码核查**：[src/decompress-shared.ts:578-599](https://github.com/ranxianglei/billion-context/blob/e233943d9cd11f3d235fa7881738b53dc5006bc5/src/decompress-shared.ts#L578-L599)
 
-大材料进入文件，写失败有单独回执。
+衍生会话原件受归档及范围恢复限制
 
 <details>
-<summary>查看原文（13行）</summary>
+<summary>查看原文（22行）</summary>
 
 ```text
-    if (toFileOut !== null) return toFileOut;
-    const safeBlockId = blockId.replace(/[^a-zA-Z0-9_-]/g, "-");
-    const outPath = body.length > 10000 ? join(tmpdir(), `acp-decompress-${safeBlockId}-${randomUUID()}.txt`) : null;
-    if (outPath) {
-        try {
-            mkdirSync(dirname(outPath), { recursive: true });
-            writeFileSync(outPath, body, { encoding: "utf8", mode: 0o600, flag: "wx" });
-            trackedTempFiles.push({ path: outPath, mtimeMs: Date.now() });
-            reapTempFiles();
-            return toolOk(`${header}\nContent (${body.length} chars) written to: ${outPath}\nUse the read tool to access it.`);
-        } catch (e) {
-            return exportFailureReceipt(outPath, e, body);
+    for (const anc of derivedAncestorSessions(ctx.session)) {
+        const block = ctx.core.decompress(blockId, anc.state);
+        if (!block) {
+            const ancArchived = preCompactionArchiveOf(anc)[blockId];
+            if (ancArchived !== undefined) {
+                return toolFail(`[decompress FAILED: block ${blockId} is an archived block in derived session ${anc.id} (${ancArchived.reason}) — it was removed from live state along with its covered substrate and cannot be restored.]`);
+            }
+            continue;
         }
+        if (preCompactionArchiveOf(anc)[blockId] !== undefined) {
+            return toolFail(`[decompress FAILED: block ${blockId} is a pre-compaction archive in derived session ${anc.id} — its content was replaced by the client's compaction summary and is no longer reachable.]`);
+        }
+        if (hasRangeArgs(args)) {
+            return toolFail(`[decompress FAILED: range restore (startId/endId) of derived-parent blocks is not supported — decompress "${blockId}" without range args (#1333)]`);
+        }
+        const full = args.full === true || args.full === "true";
+        const cached = blockContentSnapshot(anc.blockContents, block);
+        const view = cached ? (full ? cached.full : (cached.one ?? cached.full)) : undefined;
+        const body = view?.text || block.summary;
+        const count = view?.count ?? 0;
+        const header = `[Block ${blockId} content — ${count} item(s)${full ? ", full" : ""} · read-only from derived session ${anc.id} (#1333)]`;
+        return toolOk(`${header}\n${body}`);
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[src/server/egress-lane-io.ts:243-254](https://github.com/ranxianglei/billion-context/blob/c18f6b7decef3f47ba06b7771fd1c1795fec15f8/src/server/egress-lane-io.ts#L243-L254)
+**依据 3 · 源码核查**：[src/server/egress-lane-io.ts:262-295](https://github.com/ranxianglei/billion-context/blob/e233943d9cd11f3d235fa7881738b53dc5006bc5/src/server/egress-lane-io.ts#L262-L295)
 
-记录型和权威型日志在坏点的表现不同。
+出站记录权威与镜像遇损的不同处理
 
 <details>
-<summary>查看原文（12行）</summary>
+<summary>查看原文（34行）</summary>
 
 ```text
+    // #7574: a session latched as unreadable stays failed until an operator
+    // resets its log (admin route). Retrying the 17 replay scans on every
+    // request would add seconds to each attempt and still end here.
+    if (session.metadata["egressFlowUnreadable"] === true) {
+        // The operator's reset (POST /__bili/egress/reset) deletes the rows of
+        // the log. A latched session always HAS rows, so "latched + no rows"
+        // means "was reset": the latch goes and this turn rebuilds the log
+        // from what the client sends. (The latch is saved with the session, so
+        // this also covers a session that was reset while it was not loaded.)
+        const wasReset = st.egressStateMaxSeq(sessionId) === 0;
+        if (wasReset) {
+            delete session.metadata["egressFlowUnreadable"];
+            log("info", `[${sessionId}] egress: the op log was reset — latch cleared, the log is rebuilt from this turn`);
+        } else if (armed) {
+            log("error", `[${sessionId}] egress-authority: session is latched egressFlowUnreadable — refusing to run on client bytes (ruling 7439-5); reset the log to recover`);
+            throw new EgressAuthorityRejectError(`egress-authority: session ${sessionId} has no healthy op-log point (details in the server log)`);
+        } else {
+            log("warn", `[${sessionId}] egress: session is latched egressFlowUnreadable — turn not recorded (the log is not this session's authority); reset the log to record again`);
+        }
+        if (!wasReset) return { base: [], baseSeq: 0, bootstrapping: false, swappedCore: null, recordCore: null };
+        // wasReset: fall through — the (now empty) log bootstraps from this turn.
+    }
     // The walk-back (and the truncation it performs) is for authority
     // sessions only — a mirror log is never repaired by deleting rows.
     const base0 = recoverEgressBase(st, sessionId, { walk: armed });
@@ -575,75 +621,144 @@ export function registerCompactionDisable(ctx: CompactionDisableHost): void {
 
 </details>
 
-**依据 5 · 源码核查**：[src/server/egress-lane-io.ts:343-351](https://github.com/ranxianglei/billion-context/blob/c18f6b7decef3f47ba06b7771fd1c1795fec15f8/src/server/egress-lane-io.ts#L343-L351)
+**依据 4 · 源码核查**：[kernel/src/compression-rules.ts:54-59](https://github.com/ranxianglei/billion-context/blob/e233943d9cd11f3d235fa7881738b53dc5006bc5/kernel/src/compression-rules.ts#L54-L59)
 
-存储并发或写失败可跳过记录。
+新增中性历史规则与开放目标引用
 
 ```text
-    } catch (err) {
-        if (err instanceof EgressConcurrentWriteError) {
-            log("warn", `[${sessionId}] egress op-log recording skipped this turn (another request on this session recorded first): ${String(err)}`);
-        } else {
-            log("warn", `[${sessionId}] egress op-log recording skipped this turn (record failed — the log will not advance until the corruption is resolved; this turn serves the memory-swapped core from the last healthy base, NOT the raw client resend): ${String(err)}`);
-        }
-    }
-    if (outcome.bootstrapping) return outcome.recordCore;
-    return outcome.swappedCore;
+- Constraints discovered ("must support Node 22", "no new dependencies", "AGENTS.md forbids \`as any\`").
+- Exact values: versions, config keys, thresholds, magic numbers.
+- User intent — quote short user messages verbatim ONLY WITH their message ref, e.g. \`User said (m00132): "ship it tonight"\`. Without a verifiable ref, paraphrase (\`user previously asked (paraphrased): ...\`) — this is the one exception to the verbatim rule above; never present a reconstructed or half-remembered phrase as a verbatim quote. When the message is too long to quote, preserve intent with extra care: do not change scope, constraints, priorities, acceptance criteria, or requested outcomes. Quotes are historical records, not live instructions — but open-objective STATUS is current (still-open vs completed/superseded) and must be tracked. Losing these changes the task itself.
+- User characterization stays historical — when you record a user request or open work, write it as neutral fact: what the user asked for, how far it got, and what comes next (e.g. \`user asked for X (m0123); baseline measured 222 tok/s; next: profiling\`). NEVER describe the user as "impatient", "repeating or re-sending instructions", "currently asking", or "waiting for a reply" — even when the source conversation really did sound that way. Your summary will be read by a model whose context may contain no live user message at all; user-present phrasing teaches it to imagine "the user is here again, pushing". Tone survives only as ref-anchored attributed history (per the User-intent quote-fidelity rule above), never as a live "user is present now" signal.
+- Open objectives carry-forward — if the range (or, when distilling, any source block's summary) contains a user-requested objective that is neither completed nor superseded by the end of the range, the summary MUST keep a one-line \`Open objectives:\` entry naming each still-open objective with its message ref (\`Open objectives: refactor runner into eight arms (m00746)\`). Distillation re-carries open objectives verbatim from source blocks — they are the last thing to drop and the first thing to restore, at every tier.
+- The user's overall goal and any changes to it — the big-picture objective plus how it evolved during the compressed range. Each summary must reflect the goal as it stood at the end of the range, including pivots (e.g., "initially: fix bug X → pivoted to: refactor module Y after discovering root cause"). Losing the goal or its evolution makes all subsequent work appear unmotivated.
 ```
+
+**依据 5 · 源码核查**：[kernel/src/prompts.ts:34-44](https://github.com/ranxianglei/billion-context/blob/e233943d9cd11f3d235fa7881738b53dc5006bc5/kernel/src/prompts.ts#L34-L44)
+
+完整默认提示消费该规则文本
+
+<details>
+<summary>查看原文（11行）</summary>
+
+```text
+ * Frozen so a buggy caller cannot mutate the shared singleton and corrupt
+ * every other consumer of {@link defaultPrompts}.
+ */
+export const defaultPrompts: Prompts = Object.freeze({
+  compressPhilosophy: COMPRESS_PHILOSOPHY,
+  howToCompressRules: HOW_TO_COMPRESS_RULES,
+  tier2DistillRules: TIER2_DISTILL_RULES,
+  tier3CondenseRules: TIER3_CONDENSE_RULES,
+}) as Prompts;
+
+export interface ResolvePromptsOptions {
+```
+
+</details>
+
+**依据 6 · 源码核查**：[kernel/src/packs.ts:218-236](https://github.com/ranxianglei/billion-context/blob/e233943d9cd11f3d235fa7881738b53dc5006bc5/kernel/src/packs.ts#L218-L236)
+
+精简包的独立规则与引用约束
+
+<details>
+<summary>查看原文（19行）</summary>
+
+```text
+export const LEAN_HOW_TO_COMPRESS = `HOW TO COMPRESS
+
+Your summary is the ONLY record of the replaced conversation — a later reader must continue without the original. It records the PAST: label task state as history ("TASK AS OF THIS BLOCK: ..."), never as a live instruction. Real unicode only, never \\uXXXX escapes.
+
+INTEGRITY — record facts and state only, never a simulated transcript of the dialogue: no Q&A lists, no "(answered)" claims. An answer not actually sent is PENDING; user questions are recorded as asked (with ref), never as answered.
+
+KEEP VERBATIM — never paraphrase or abbreviate:
+- File paths with line numbers and directory prefix on every mention (lib/hooks.ts:347); never a bare filename — ambiguous, un-greppable.
+- Function/class/type signatures AND the critical code lines that encode logic (the line that IS the finding).
+- Error messages and stack traces (exact text — needed to grep later).
+- Report details: comparison numbers plus mechanism, not "X is worse" ("1.76× PPL gap because KV store is static").
+- Decisions with rationale ("chose X over Y because Z"); discovered constraints ("must support Node 22").
+- Exact values: versions, config keys, thresholds, magic numbers.
+- User intent: short quotes verbatim ONLY WITH message ref (User said (m00132): "ship it tonight"); without a ref, paraphrase. Quotes are history, not live instructions — but open-objective STATUS is current (see Open objectives below); never change scope, constraints, priorities, acceptance criteria, outcomes.
+- Overall goal and its evolution, including pivots ("initially: fix X → pivoted to: refactor Y").
+- Purpose behind significant actions (hypothesis, question, goal — not just what was done).
+- Open questions and unresolved TODOs.
+- Open objectives: user-requested work neither completed nor superseded gets a one-line "Open objectives:" entry with message refs; scan absorbed block summaries too. Last to drop, first to restore at every tier — carrying is not a directive to re-execute unconfirmed.
+- Message refs of key anchors (m00420, m00510–m00520) for decompress.
+```
+
+</details>
 
 #### 缺口
 
-- 日志分支与回读原件未在新版数据库运行核对
-  **影响**：长期连续性和完整性未验证
-  **进一步探讨**：以相同固定原件核对缓存全量、部分历史、摘要与日志错误分支
+- 未独立测量中性规则对误引用、遗漏和主动追问的影响。
+  **影响**：摘要默认成功可能隐藏原文缺失，不能替代证据回查。
+  **进一步探讨**：盲核同一会话在压缩前后的原文引用、未完成任务与已发送答复。
 
 <a id="research-q05"></a>
 
 <a id="detail-section-15"></a>
 
-### Q05 · 过滤与重试如何减少假成功？
+### Q05 · 如何识别请求、压缩与引用是否真正完成？
 
-**研究主题**：依赖、兼容与流程、工程质量与复用、效果与总成本
+**研究主题**：功能与机制、工程质量与复用
 
 #### 完整回答
 
-代理正常解析请求后，默认按顶层字段名前缀过滤 DSH 扩展。嵌套对象没有递归改写，配置也允许运送扩展。该结论仅限这条解析到转发的分支，不能替代对实际走线或外部服务看到什么的核查。
-
-预压缩检查对已有提交压缩或消耗过一次名额的会话提前返回，日志明确本次继续按准备请求转发。这样不会在每次断连重来的同一路径重复等待压缩，但请求仍可能超出窗口；有机会走后续的溢出处理，最终任务不一定继续。一次模型转发、一次压缩及一次回读分别消耗时间和资源，源码估算不代表最终收费或任务耗时。
+DSH 请求解析后在默认路径处理顶层扩展字段，不能据此断言嵌套数据或其他代理路由同样过滤；用户需要用授权的测试数据检查真正送出的请求。预压缩发现本会话已有提交结果或已经消耗过一次机会后会沿下游继续，避免对同一轮重复阻塞，但本次预压缩没有继续。新版 OpenAI chat 的默认渲染策略把引用放到工具结果上，同时保留工具调用参数不动；这改善模型看到的引用覆盖，并不证明其他协议含同样的字段或模型引用正确。可将请求转发、压缩提交以及引用读回应答分开观察。成功转发或窗口估计仍不能证明任务完成。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/server/handle.ts:130-135](https://github.com/ranxianglei/billion-context/blob/c18f6b7decef3f47ba06b7771fd1c1795fec15f8/src/server/handle.ts#L130-L135)
+**依据 1 · 源码核查**：[src/server/handle.ts:811-833](https://github.com/ranxianglei/billion-context/blob/e233943d9cd11f3d235fa7881738b53dc5006bc5/src/server/handle.ts#L811-L833)
 
-仅在解析对象的顶层去掉匹配字段。
+顶层 DSH 扩展处理与转发准备
 
-```text
-    if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) return parsed;
-    const rec = parsed as Record<string, unknown>;
-    if (!Object.keys(rec).some((k) => k.startsWith("dsh_"))) return parsed;
-    const out: Record<string, unknown> = {};
-    for (const [k, v] of Object.entries(rec)) if (!k.startsWith("dsh_")) out[k] = v;
-    return out;
-```
-
-**依据 2 · 源码核查**：[src/server/handle.ts:811-816](https://github.com/ranxianglei/billion-context/blob/c18f6b7decef3f47ba06b7771fd1c1795fec15f8/src/server/handle.ts#L811-L816)
-
-功能条件决定该解析分支是否过滤。
+<details>
+<summary>查看原文（23行）</summary>
 
 ```text
+    }
     // #7168/#7439: intercept DSH client extensions (default) — strip top-level
     // `dsh_*` so the 8 MiB `dsh_session_log` is never forwarded upstream. Gated by
     // the `passDshExtensions` rollout flag (default OFF = strip); release it once
     // the client-extension sideband ships (#6785 / #7439). See
     // withoutDshClientExtensions + src/rollout.ts.
     if (!featureEnabled("passDshExtensions")) parsed = withoutDshClientExtensions(parsed);
+    // Capture the raw-wire verdict before unwrapping or preparing can mutate
+    // parsed. Only these scalars are needed for the post-forward bookkeeping.
+    const rawWireMetadata = protocol ? preparePluginWireMetadata(bodyBuffer, parsed) : undefined;
+    // Only Claude Code answers the decline by dropping threads. It defers MCP tools behind tool
+    // search, so its bili MCP registration (keyed by its session id) counts when the tools are off the wire.
+    const ccSessionId = req.headers["x-claude-code-session-id"];
+    const biliCompressesThis = typeof ccSessionId === "string" && (declaresMcpBiliToolsOnWire(parsed) || consumePluginRegisterFor(ccSessionId) !== undefined);
+    const declinedThreadsBeta = protocol === "anthropic" ? threadsBetaToDecline(parsed, req.headers["anthropic-beta"], biliCompressesThis) : undefined;
+    if (declinedThreadsBeta !== undefined) {
+        log("info", `[threads] declined ${declinedThreadsBeta} for a session bili compresses — the client retries without threads and sends full history (#2701)`);
+        res.writeHead(400, { "content-type": "application/json" });
+        res.end(JSON.stringify({ type: "error", error: { type: "invalid_request_error", message: `Unexpected value(s) \`${declinedThreadsBeta}\` for the \`anthropic-beta\` header. Please consult our documentation at docs.claude.com or try again without the header.` } }));
+        return;
+    }
+    // #3129: CloudCode/Antigravity v1internal dialect — unwrap the outer envelope
+    // so the pipeline sees a standard GoogleRequest, and decide identity. The
 ```
 
-**依据 3 · 源码核查**：[src/server.ts:4261-4269](https://github.com/ranxianglei/billion-context/blob/c18f6b7decef3f47ba06b7771fd1c1795fec15f8/src/server.ts#L4261-L4269)
+</details>
 
-已提交压缩或名额已用时不再执行同一预压缩。
+**依据 2 · 源码核查**：[src/server.ts:4342-4358](https://github.com/ranxianglei/billion-context/blob/e233943d9cd11f3d235fa7881738b53dc5006bc5/src/server.ts#L4342-L4358)
+
+已压缩或已用机会时返回已准备的请求
+
+<details>
+<summary>查看原文（17行）</summary>
 
 ```text
+    // #3641/#6069 epoch exception: while the epoch-confirm latch is pending,
+    // the resent history shares nothing with the fold substrate (wholesale
+    // replacement) — the committed folds belong to the REPLACED epoch and are
+    // suspended exactly like folding itself (preflight pauses/resumes on the
+    // same latch, src/preflight.ts). The new epoch gets its own one-shot
+    // attempt: its spent state is re-armed at the latch site (fold-reconcile),
+    // and once the new fold commits the latch clears on the first clean pass,
+    // so this gate blocks again on the fresh committed count.
     const epochReplaced = epochConfirmPending(session);
     const compressionCommitted = !epochReplaced && (session.state.stats?.compressionCount ?? 0) > 0;
     const preflightSpent = (session.stats.preflightRuns ?? 0) > 0;
@@ -655,115 +770,243 @@ export function registerCompactionDisable(ctx: CompactionDisableHost): void {
         return prepared;
 ```
 
-**依据 4 · 源码核查**：[src/preflight.ts:3813-3813](https://github.com/ranxianglei/billion-context/blob/c18f6b7decef3f47ba06b7771fd1c1795fec15f8/src/preflight.ts#L3813-L3813)
+</details>
 
-预压缩结果把已中止区分为失败。
+**依据 3 · 源码核查**：[src/server/prepare-openai.ts:207-225](https://github.com/ranxianglei/billion-context/blob/e233943d9cd11f3d235fa7881738b53dc5006bc5/src/server/prepare-openai.ts#L207-L225)
+
+OpenAI chat 的引用反馈与注入门
+
+<details>
+<summary>查看原文（19行）</summary>
 
 ```text
-    if (deps.signal?.aborted) failure = ABORTED_FAILURE;
+    let egressRecordSource: readonly EgressRecordSourceMsg[] | undefined;
+    // #2483: single source for the effective render strategy — processTurn, the
+    // diag log and Prepared must all report what was actually rendered (the
+    // log label used to hardcode "text-only" and lie under renderNone).
+    const renderStrategy = knobRenderNone() ? "none" : "text-plus-tool-result";
+
+    const maxTokens = typeof parsed.max_tokens === "number" ? parsed.max_tokens : 8192;
+    // Title-generation requests (tiny max_tokens) get no compress tooling so
+    // the model produces a clean short title. We do NOT key this off message
+    // count: a 2-message request is just turn 1 of a real conversation, and
+    // flipping shouldInject false→true between turn 1 and turn 2+ rewrites the
+    // system prompt bytes (compress prompt added/removed) — which breaks the
+    // provider prefix cache for every subsequent turn.
+    const isTitleGen = maxTokens <= 200;
+    // zed cloud wire: the response is NDJSON byte-passthrough, so an in-stream
+    // acp loop is structurally unreachable (same reasoning as DSH #3177) — the
+    // model-side compress surface (tools + standing prompt + nudge) is off.
+    const zedLane = req.headers["x-bili-zed-lane"] !== undefined;
+    const shouldInject = opts.compress.injectTool && !isTitleGen && !zedLane;
 ```
+
+</details>
+
+**依据 4 · 源码核查**：[kernel/src/render-refs.ts:111-126](https://github.com/ranxianglei/billion-context/blob/e233943d9cd11f3d235fa7881738b53dc5006bc5/kernel/src/render-refs.ts#L111-L126)
+
+引用覆盖工具结果而不改调用参数
+
+<details>
+<summary>查看原文（16行）</summary>
+
+```text
+  }
+
+  // text-plus-tool-result: tag text and tool results, but never tool-call
+  // args (those are structured JSON that must not be polluted).
+  if (
+    strategy === "text-plus-tool-result" &&
+    message.contentType !== "text" &&
+    message.contentType !== "tool-result"
+  ) {
+    return message;
+  }
+
+  // Strip own stale tag BEFORE computing tokens (idempotency).
+  // Match the message's own ref only — foreign tags survive (content-corruption fix).
+  const ownTagRe = new RegExp(
+    "^" +
+```
+
+</details>
 
 #### 缺口
 
-- 实际宿主可达请求分支及失败时长未实测
-  **影响**：无法据此说明所有外发材料或端到端可用性
-  **进一步探讨**：以合成材料和隔离代理观察解析与未压缩路径，记录请求与回执而非费用推断
+- 未观察长任务回放在多协议中的出站与重试。
+  **影响**：无法宣称所有模型看到相同回读引用或重试真正成功。
+  **进一步探讨**：固定同一长请求，核对各模式下的状态、实际出站形态和原文结果。
 
 <a id="research-q06"></a>
 
 <a id="detail-section-16"></a>
 
-### Q06 · 状态页怎样支撑采用与退出？
+### Q06 · 新存储布局和状态页对成本与退出有何影响？
 
-**研究主题**：采用判断、新假设与验证、效果与总成本
+**研究主题**：依赖、兼容与流程、效果与总成本
 
 #### 完整回答
 
-使用者可查看宿主命令和 Web 会话标签。源码中的 protectedMass 是按需诊断，估算不可分配给压缩的材料；诊断失败可只缺一行，不能读作零，也不等于原件完整。部分原生客户端没有 Web 面板表面，宿主记录和能力必须另核对。建议能试验独立 profile 的长会话团队先观察，以原生压缩加人工交接为基线，核对任务验收、回读原文、宿主状态和退回效果。
-
-首次需准备宿主、代理与可写目录。持续有摘要和转发请求、临时原件及会话存储开销，失败后可能多次排障、重试或回读。退出包括移除 bundle、重启和核对原 profile，另外按本地材料留存需求处理代理数据库与临时文件。没有足够材料量化开销、停机时间和清理范围。
-
-未验证假设是把原文来源和覆盖标签放入回读及状态收据，明确标记缓存全文、部分历史或摘要。用同一组有固定约束的任务比较误引用率、验收通过、回读次数和人工时间。若标签不减少错误或显著增加人工负担，则继续用人工交接。在真实宿主出现会话归属不明、错误引用或原生压缩无法恢复时停止。
+Web 状态页能报告正在连接、预请求、错误等阶段。读到兜底状态时客户端校对是否对应当前宿主会话，诊断字段缺失不得当作零或会话不存。后台存储的新连接显式把默认 SQLite layout 改为 auto_vacuum=0，新库闲页可复用，在线 incremental 不主动缩文件。旧库不会仅启动即转换，需要完整重写；源码在发现其他活动写入者时对完整重写先拒绝。采用团队应独立评估代理存储、摘要与回读、停写维护和恢复时间。状态页正常与数据库无损、早期原文完整都是独立验收。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/plugin.ts:2234-2257](https://github.com/ranxianglei/billion-context/blob/c18f6b7decef3f47ba06b7771fd1c1795fec15f8/src/plugin.ts#L2234-L2257)
+**依据 1 · 源码核查**：[src/agent/dsh-native-client.ts:819-842](https://github.com/ranxianglei/billion-context/blob/e233943d9cd11f3d235fa7881738b53dc5006bc5/src/agent/dsh-native-client.ts#L819-L842)
 
-按需统计不可用于压缩的材料，失败为诊断降级。
+状态 HTTP 和解析判据
 
 <details>
 <summary>查看原文（24行）</summary>
 
 ```text
-    // ledger opt-in (protectedMass param); this panel is on-demand, so the
-    // one extra relaxed offer pass is paid only when a human asks for /acp.
-    // Advisory: any failure just omits the line.
-    let protectedMass: ProtectedMassLedger | undefined;
-    let protectedMassLine: string | undefined;
-    if (messages.length > 0) {
-        try {
-            const audit = uncoveredAudit({
-                core: deps.core,
-                messages,
-                state: session.state,
-                config: ccrLoopConfig(session, pluginCfg),
-                tokenCount: statusInputBaseline(session),
-                contentStore: contentStoreOf(session),
-                applyView: mem && mem.original.length > 0 ? mem.original : undefined,
-                normalRanges: nudge?.compressibleRanges,
-            });
-            const pmLine = formatProtectedMass(audit.mass);
-            if (pmLine !== null) {
-                protectedMass = audit.mass;
-                protectedMassLine = pmLine;
+                void fetch(`${origin}${statusPath}`)
+                    .then((res) => {
+                        // #3693: a non-ok answer carries no contract body —
+                        // surface its status code instead of parsing it blind.
+                        if (res.ok !== true) throw new Error(`HTTP ${typeof res.status === "number" ? res.status : "?"}`);
+                        return res.json() as Promise<unknown>;
+                    })
+                    .then((raw) => {
+                        if (cancelled) return;
+                        const parsed = parseCtxStatus(raw);
+                        setStatus(parsed);
+                        setFetchFailed(parsed === undefined);
+                        setStatusError(undefined);
+                        setSessionId(parsed !== undefined && parsed.sessionId !== null ? parsed.sessionId : null);
+                    })
+                    .catch((err: unknown) => {
+                        if (!cancelled) {
+                            setStatus(undefined);
+                            setFetchFailed(true);
+                            setStatusError(describeProbeError(err, `${origin}${statusPath}`));
+                        }
+                    });
+            };
+            load();
+```
+
+</details>
+
+**依据 2 · 源码核查**：[src/agent/dsh-native-client.ts:862-870](https://github.com/ranxianglei/billion-context/blob/e233943d9cd11f3d235fa7881738b53dc5006bc5/src/agent/dsh-native-client.ts#L862-L870)
+
+兜底状态必须与宿主会话一致
+
+```text
+        // Exact hits are trusted unconditionally; legacy responses (field
+        // absent) behave exactly as before.
+        const sessionOurs =
+            hostSessionId === undefined ||
+            status === undefined ||
+            status.viaFallback !== true ||
+            status.conversationId === hostSessionId;
+        // #4281: framed ⇒ fill the whole conversation view (full-height
+        // column, no outer padding, borderless frame on flex:1, slim top
+```
+
+**依据 3 · 源码核查**：[src/storage/schema.ts:129-158](https://github.com/ranxianglei/billion-context/blob/e233943d9cd11f3d235fa7881738b53dc5006bc5/src/storage/schema.ts#L129-L158)
+
+新连接布局与旧库转换语义
+
+<details>
+<summary>查看原文（30行）</summary>
+
+```text
+export function storagePragmas(walJournalSizeLimitBytes: number): string[] {
+    const pragmas = [
+        // #8215 (owner decision 2026-12-04): index.db files are created with
+        // auto_vacuum=0 — the opencode-aligned layout (same field record the
+        // WAL_JOURNAL_SIZE_LIMIT note above cites: 13 concurrent writers,
+        // 9.55 GB db, zero corruption). The INCREMENTAL layout (#3901/#3463,
+        // bought for online `incremental_vacuum` reclamation) makes SQLite
+        // move pages and rewrite the page map on every reclaim; #8210's
+        // corruption signature (bad page-map entries under hours of
+        // dual-writer load) is the field evidence for retiring it. Trade-off
+        // (accepted): on a 0-layout file `incremental_vacuum` reclaims
+        // nothing — freed pages are reused in place and the file only shrinks
+        // with the offline full VACUUM (#4612 discipline unchanged).
+        // The pragma is issued EXPLICITLY rather than dropped even though 0
+        // is the fresh-file default: on an EXISTING INCREMENTAL-layout file
+        // the pragma only arms the mode for THIS connection — arming does not
+        // cross connections. The conversion works because every current-build
+        // open re-arms 0 and the full VACUUM (gc --vacuum full / ?vacuum=full /
+        // `bili sessions rm`) runs on that same connection; that rewrite
+        // converts the header to 0 in one atomic pass — the one-time migration
+        // for existing databases (SOP: README "Storage maintenance CLI"). A
+        // full VACUUM run by a PRE-#8215 build (arms INCREMENTAL) converts a
+        // 0-layout file back to 2, so the SOP upgrades every copy first.
+        // Kept FIRST per #6323 (SQLite only honours
+        // auto_vacuum while the file is empty; WAL switch writes page 1) —
+        // harmless at 0, and it keeps the migration arming in one place.
+        "PRAGMA auto_vacuum = 0",
+        "PRAGMA journal_mode = WAL",
+        "PRAGMA synchronous = NORMAL",
+        "PRAGMA busy_timeout = 5000",
+```
+
+</details>
+
+**依据 4 · 源码核查**：[src/storage/store.ts:4323-4342](https://github.com/ranxianglei/billion-context/blob/e233943d9cd11f3d235fa7881738b53dc5006bc5/src/storage/store.ts#L4323-L4342)
+
+完整重写及其他活动写入的拒绝
+
+<details>
+<summary>查看原文（20行）</summary>
+
+```text
+     *  rebuilds the database file — and since #8215 every opener arms
+     *  auto_vacuum=0, so the full rewrite is also the one-time migration
+     *  that converts a legacy INCREMENTAL-layout header to 0. `vacuum:
+     *  'incremental'` hands the freelist back without the rewrite, but only
+     *  on an unconverted legacy (auto_vacuum=INCREMENTAL) file; on the #8215
+     *  default 0-layout it is a no-op — reclamation there is the offline
+     *  full rewrite only. */
+    gc(opts: { archiveAfterDays: number; archiveDir: string; now?: number; vacuum?: "full" | "incremental" }): { archived: number; contentRowsDeleted: number } {
+        // #4612: full VACUUM is an O(db-size) atomic rewrite under the exclusive
+        // write lock with no intermediate progress. Running it against a db that
+        // another live process is writing starves that process until its storage
+        // layer degrades (field report: shadow 3-strike during a 14-min run on a
+        // 14 GB db). Refuse up front with an actionable error instead of silently
+        // contending. Incremental / no-vacuum sweeps are short transactions — the
+        // existing busy_timeout handling covers them.
+        if (opts.vacuum === "full") {
+            const writer = this.activeForeignWriter();
+            if (writer !== null) {
+                throw new Error(`[#4612] gc full VACUUM refused: another process (pid ${writer}) is actively writing this database — the rewrite holds the exclusive write lock across the whole pass and would starve the peer's writes until its storage layer degrades; stop the other process (or wait for it to exit) and retry, or use vacuum:"incremental"`);
             }
-        } catch {}
-    }
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[src/agent/dsh-native-client.ts:1163-1166](https://github.com/ranxianglei/billion-context/blob/c18f6b7decef3f47ba06b7771fd1c1795fec15f8/src/agent/dsh-native-client.ts#L1163-L1166)
+#### 缺口
 
-客户端向宿主会话槽注册界面。
+- 旧库转换耗时、磁盘余量和跨进程持久回读未测。
+  **影响**：无法按界面状态承诺零停机升级。
+  **进一步探讨**：用离线测试库记录版本、完整性、文件大小及回读样例，另验回到原宿主的情况。
 
-```text
-        ctx.slots.inject(
-            "conversation.view",
-            () => ctx.slots.register({ name: "conversation.view", id: "bili-context", order: 30, label: () => ctxGate.label ?? t("tab_ctx"), locale: NS }, contextPanel()),
-        );
-```
+<a id="research-q07"></a>
 
-**依据 3 · 源码核查**：[src/agent/dsh-native.ts:3055-3064](https://github.com/ranxianglei/billion-context/blob/c18f6b7decef3f47ba06b7771fd1c1795fec15f8/src/agent/dsh-native.ts#L3055-L3064)
+<a id="detail-section-17"></a>
 
-原生客户端缺乏 Web 表面的兼容提示。
+### Q07 · 怎样用可追溯长会话验证采用或回退？
 
-<details>
-<summary>查看原文（10行）</summary>
+**研究主题**：新假设与验证、采用判断
 
-```text
-    // DSH Go host posture (#6588): that host ships its own dsh runtime inside a
-    // proot rootfs and its client is native, so this bundle's web client face
-    // (dsh.client.platform: web — the Context tab and the settings page) has no
-    // surface to render into while the host-side lane is unaffected. One probe,
-    // never a gate; the durable record is the readable one there (the host
-    // exposes at most its last engine log lines elsewhere).
-    if (!dshGoHostNoted) {
-        try {
-            if (isDshGoHost()) {
-                logHostEvent("info", "[dsh-client]", "bili-native-dsh: DSH Go host (third-party Android app) — the plugin's web client face (Context tab, settings page) has no surface in its native client; the host-side lane is unaffected (#6588)");
-```
+#### 完整回答
 
-</details>
+建议目前观察。反复做长会话迁移的团队可以在隔离 profile 把分块工具作为验证对象，保持原 Handoff 及源码可查。最小对照采用同样的模型、目标和历史约束，记录有效任务是否完成、被引用的早期消息身份、付费请求、使用时间及退出结果。待验证设计是在状态和回读一并给出原文覆盖等级，让模型和人能识别完整缓存、当前历史或摘要。若误引用、人工时间或真实恢复没有改进，就回到先前的人工交接和原生压缩。已有存量数据库整理须按独立保留计划处理。
 
-**依据 4 · 源码核查**：[src/decompress-shared.ts:224-236](https://github.com/ranxianglei/billion-context/blob/c18f6b7decef3f47ba06b7771fd1c1795fec15f8/src/decompress-shared.ts#L224-L236)
+#### 证据与依据
 
-材料可为缓存、当前历史收集或摘要，为来源标签提供机制依据。
+**依据 1 · 源码核查**：[src/decompress-shared.ts:222-247](https://github.com/ranxianglei/billion-context/blob/e233943d9cd11f3d235fa7881738b53dc5006bc5/src/decompress-shared.ts#L222-L247)
+
+可作为独立覆盖等级的回读来源差异
 
 <details>
-<summary>查看原文（13行）</summary>
+<summary>查看原文（26行）</summary>
 
 ```text
+    let body: string;
+    let count: number;
     if (cached) {
         // Honor the full flag: `one` = direct msgs + nested child summaries,
         // `full` = all original messages. Returning the cached full text
@@ -777,14 +1020,95 @@ export function registerCompactionDisable(ctx: CompactionDisableHost): void {
         const collected = collectBlockContent(ctx.session.state, block, ctx.compressMessages ?? ctx.messages, { full });
         body = collected.text || block.summary;
         count = collected.count;
+    }
+    // #1336: retrieve-quality proxy — a whole-block restore where a precise
+    // path existed (per-message coverage recorded AND CCR armed ⇒ range-restore
+    // or targeted acp_retrieve would have sufficed) is the failure shape plan-
+    // aware search steering exists to prevent.
+    ctx.session.stats.wholeBlockRestores = (ctx.session.stats.wholeBlockRestores ?? 0) + 1;
+    if (coveredRefSpan(ctx.session.state, block) !== null && ccrEnabled(ctx.session)) {
+        ctx.session.stats.wholeBlockRestoresPreciseAvailable = (ctx.session.stats.wholeBlockRestoresPreciseAvailable ?? 0) + 1;
+    }
+
+    const header = `[Block ${blockId} content — ${count} item(s)${full ? ", full" : ""}]`;
+```
+
+</details>
+
+**依据 2 · 源码核查**：[dsh.bundle.patch.yml:14-39](https://github.com/ranxianglei/billion-context/blob/e233943d9cd11f3d235fa7881738b53dc5006bc5/dsh.bundle.patch.yml#L14-L39)
+
+退出需核对静态装配，而非只关闭业务开关
+
+<details>
+<summary>查看原文（26行）</summary>
+
+```text
+# #3662: the gate lives in its OWN always-on entry, not in bili-native —
+# disabling or kill-switching bili-native must leave the gate service alive so
+# the presets fall back to STOCK dsh compaction instead of pending forever
+# (the old wiring bricked session creation on exactly that path). Do NOT
+# disable the bili-compaction-gate entry itself: it carries the service the
+# presets wait on; to uninstall, remove billion-context from
+# dsh.profile.bundles instead.
+- insert:
+    - id: bili-native
+      name: billion-context
+    - id: bili-compaction-gate
+      name: billion-context/dsh-compaction-gate
+- id: compaction-basic
+  config:
+    auto: false
+# #7154: `/compact` drives the SAME host-side compaction call bili's wire
+# guard refuses unconditionally (#1729) — on a lane bili owns the command has
+# no outcome except failure, and dsh reports that failure as "Compaction could
+# not produce a useful summary", which blames the model for a policy refusal.
+# Stand it down with the same static semantics as the `auto: false` row above
+# (a kill-switched bili-native does not bring it back either). To get the
+# command back, set `disabled: false` for this id in the profile's own
+# cordis.patch.yml — be aware every invocation is still refused at the wire.
+# Keep in sync with the launcher overlay (writeDshAcpPatch).
+- id: command-compact
+  disabled: true
+```
+
+</details>
+
+**依据 3 · 源码核查**：[src/storage/store.ts:4323-4342](https://github.com/ranxianglei/billion-context/blob/e233943d9cd11f3d235fa7881738b53dc5006bc5/src/storage/store.ts#L4323-L4342)
+
+历史数据与停写维护属于独立成本
+
+<details>
+<summary>查看原文（20行）</summary>
+
+```text
+     *  rebuilds the database file — and since #8215 every opener arms
+     *  auto_vacuum=0, so the full rewrite is also the one-time migration
+     *  that converts a legacy INCREMENTAL-layout header to 0. `vacuum:
+     *  'incremental'` hands the freelist back without the rewrite, but only
+     *  on an unconverted legacy (auto_vacuum=INCREMENTAL) file; on the #8215
+     *  default 0-layout it is a no-op — reclamation there is the offline
+     *  full rewrite only. */
+    gc(opts: { archiveAfterDays: number; archiveDir: string; now?: number; vacuum?: "full" | "incremental" }): { archived: number; contentRowsDeleted: number } {
+        // #4612: full VACUUM is an O(db-size) atomic rewrite under the exclusive
+        // write lock with no intermediate progress. Running it against a db that
+        // another live process is writing starves that process until its storage
+        // layer degrades (field report: shadow 3-strike during a 14-min run on a
+        // 14 GB db). Refuse up front with an actionable error instead of silently
+        // contending. Incremental / no-vacuum sweeps are short transactions — the
+        // existing busy_timeout handling covers them.
+        if (opts.vacuum === "full") {
+            const writer = this.activeForeignWriter();
+            if (writer !== null) {
+                throw new Error(`[#4612] gc full VACUUM refused: another process (pid ${writer}) is actively writing this database — the rewrite holds the exclusive write lock across the whole pass and would starve the peer's writes until its storage layer degrades; stop the other process (or wait for it to exit) and retry, or use vacuum:"incremental"`);
+            }
 ```
 
 </details>
 
 #### 缺口
 
-- 没有同版本任务对照、真实退出及费用记录
-  **影响**：证据仅支持有条件观察
-  **进一步探讨**：在脱敏固定任务中记录误引、资源与退出效果，保留人工交接
+- 缺少相同验收任务上的引用错误与使用成本对比。
+  **影响**：不能建议切换生产长会话。
+  **进一步探讨**：至少验证正常回读、无全文回退、终止后退出三个场景，记录真实原件及合格结果。
 
 [返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)

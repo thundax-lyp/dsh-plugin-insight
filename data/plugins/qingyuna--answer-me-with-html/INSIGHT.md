@@ -1,18 +1,18 @@
 # Answer me with HTML
 
-[返回分类](../../views/categories/CONTENT-CREATION.md) · [返回首页](../../../README.md)
+[返回分类](../../views/categories/RESEARCH-KNOWLEDGE.md) · [返回首页](../../../README.md)
 
-源码版本：[053619b](https://github.com/QingYunA/answer-me-with-html/tree/053619b917c6bf2e17eae5496d05eb08e10fe889)
+源码版本：[dd02b7a](https://github.com/QingYunA/answer-me-with-html/tree/dd02b7a5bdb11f8a4fdcb611b20f81f85fb15697)
 
 <!-- BEGIN META -->
-[![GitHub ★ 6,062](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=6%2C062&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/QingYunA/answer-me-with-html)
+[![GitHub ★ 6,852](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=6%2C852&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/QingYunA/answer-me-with-html)
 <!-- END META -->
 
-> **功能**：将 Agent 的短 Markdown 草稿与图关系渲染为单页 HTML，DSH bundle 安装文件系统 Skill。
+> **功能**：将 Markdown 草稿生成包含图示、分步讲解和图片的单页 HTML，供本地浏览与复核。
 
-> **亮点**：[Q01](#research-q01) 与 [Q02](#research-q02) 把坐标与页面框架交给可复用 CLI，量化收益仍只有作者样本。
+> **亮点**：将图示布局和分步交互交给 CLI，用同一页面组织可选择的方案卡片与可人工转发的复核回执；额外导出与语音各有独立边界。[Q01](#research-q01) [Q02](#research-q02) [Q04](#research-q04)
 
-> **主要限制**：[Q03](#research-q03) 解析与 CSP 各约束局部行为，事实正确性、文件嵌入和交付后的暴露仍需分别验收。
+> **主要限制**：格式检查和脚本策略约束输出，不能确认事实或是否可分享；原稿和本地图可能嵌入 HTML，讨论状态还可能保存到浏览器或服务端，点击复制或打印要核对实际结果。[Q02](#research-q02) [Q03](#research-q03) [Q04](#research-q04)
 
 **本文目录**
 
@@ -26,11 +26,10 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 哪类解释值得做成 HTML，原办法和收益证据是什么？](#detail-section-11)
-  - [Q02 · 从 DSH 加载到解释页面，真实入口与渲染如何接线？](#detail-section-12)
-  - [Q03 · 文风与网页安全检查覆盖什么？](#detail-section-13)
-  - [Q04 · 试用依赖、文件与退出成本怎样核对？](#detail-section-14)
-  - [Q05 · 给关键图关系单独核对是否有收益？](#detail-section-15)
+  - [Q01 · 一页 HTML 能替架构解释者完成哪一步？](#detail-section-11)
+  - [Q02 · 分步说明和大图查看的新版交互有什么约束？](#detail-section-12)
+  - [Q03 · 本地素材和草稿进入 HTML 后，交付边界是什么？](#detail-section-13)
+  - [Q04 · 什么情况下值得试用或退回纯文字？](#detail-section-14)
 
 <a id="detail-section-1"></a>
 
@@ -40,77 +39,77 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：[Q01](#research-q01) 架构与因果解释可按面板阅读，原办法是 Markdown 或直接生成 HTML。
+> **用途**：经常向团队解释调用链或状态流程的开发者可以用本地单页讲解稿展示结构与步骤。[Q01](#research-q01)
 
-[Q01](#research-q01) 比较纯 Markdown 和直接生成 HTML。作者 Claude Code 三话题各三次，DSH 对照应控制模型、预期事实、核验标准，并另计实际账单。
+Markdown 便于直接发给阅读者，手工 HTML 可精调展示。插件把布局和步骤连接交给独立渲染器。
 
 <a id="detail-section-3"></a>
 
 ### 1.2 能力、流程与成本
 
-**能力**
+#### 能力
 
-| 能力 | 用途 | 边界 |
+| 能力 | 主要用途 | 使用条件与边界 |
 | --- | --- | --- |
-| DSH Skill | 提供草稿及调用流程 | 由 bundle 单独挂载 |
-| Markdown 与 flow | 输出解释页和关系图 | 事实与边由草稿作者提供 |
-| 检查与替换 | 定位错误和更新文件 | 警告级别与写入范围不同 |
+| 结构化解释页 | 把草稿变为本地图文页面 | 需要 Node 与可用目录 |
+| 分步导览与图像查看 | 按节点阅读说明和原图 | 依赖浏览器及相应脚本 |
+| 讨论回执 | 收集方案、评论和批注，供手动转交 | 浏览器或服务稿与实际复制分开 |
+| 另存 PDF 和 PNG | 提供浏览器菜单或独立 CLI 输出 | 分别验证环境和成品 |
 
 #### 启动与依赖
 
-| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
+| 依赖或条件 | 是否必需 | 用途 | 缺失时 |
 | --- | --- | --- | --- |
-| Node 20+ | 是 | 执行包内 CLI | 先核对 Node 运行时 |
-| DSH profile 与文件系统 provider | 仅 DSH 路径 | 注册并读取已装 Skill | 该 profile 无此入口，CLI 可独立使用 |
-| 输出目录写权限 | 是 | 保存 HTML 与可修订草稿 | 默认目录可尝试私有临时目录，或明确指定获准位置 |
-| 可用的浏览器 | 读者验收需要 | 确认页面、图和链接 | 交付文字或另行查看 |
+| Node 20+ | 是 | 执行 CLI | 退回文字 |
+| DSH 文件技能 provider | 宿主路径才需 | 读取技能与规则 | CLI 仍独立 |
+| 授权输出目录与浏览器 | 生成和验收必需 | 读写并核对页面 | 改用文字 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
 | --- | --- | --- |
-| 准备 | 操作者核对 Node 和 profile | DSH 可找到专用 Skill |
-| 生成 | Agent 写面板草稿并调用 render | 解析或组件错误按行修改 |
-| 验收 | 读者打开 HTML 并对照关系与文件范围 | 检查输出位置和内容，失败时保留旧页或恢复文字 |
+| 准备 | 开发者写无敏感 Markdown 草稿 | 关系与现象可核 |
+| 渲染 | CLI 检查并创建本地解释页 | 保留草稿和旧页 |
+| 验收 | 读者打开并复核方向、链接及素材 | 不清晰时回文字 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
 | --- | --- | --- | --- |
-| 首次使用 | Node 与 DSH profile 环境，实际支出未知 | 检查安装、权限及首次浏览器打开 | 有 Node 20+ 约束，宿主兼容未实测 |
-| 持续使用 | 每题模型输入与输出 token、本地文件占用，DSH 账单未知 | 写草稿、核对图与内容，计合格交付分钟 | 作者仅报告 Claude Code 小样本 |
-| 失败恢复 | 重渲染及重复保留文件，增量未知 | 定位警告、检查实际路径、确认旧页及复核 | 默认目录可退到临时位置，外部输出就地写入 |
-| 退出 | 已生成页面和草稿的留存空间未知 | 移除一直生成页面规则，盘点和处理产物 | 页面内带源稿，dry-run 可预览清理范围 |
+| 首次 | 运行环境资源未测 | 核版本和输出目录 | 安装未执行 |
+| 持续 | 模型、浏览器、页面与回复状态占用未知 | 核对原稿、图片及讨论内容 | 收益未测 |
+| 导出与语音 | 浏览器光栅化、写盘及语音服务用量未知 | 复核每件文件和作用域 | 可能逐项部分完成 |
+| 失败恢复 | 重渲染或保留文件占用未知 | 查旧页、复制原稿或退纯字幕 | 仅整理获准产物 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
 | --- | --- | --- |
-| 生产解释页 | 源码把布局与页面框架交给 CLI | 同条件的首次合格与交付时间 |
-| 输出 token 与等待 | 作者 Claude Code 三话题各三次对照 | DSH 端总 token、真实账单与重试负担 |
-| 读者复核 | 按面板和关系图组织材料 | 错误边发现率、定位时长及可分享性 |
+| 排版 | 自动布局、图片和分步引导 | 读者错误率 |
+| 反馈 | 选项、评论和批注合成可复制回执 | 宿主浏览与持久化 |
+| 另存 | 页面打印与 CLI 产物顺序分开 | 目标环境可用性 |
 
-> **思考**：[Q03](#research-q03) 解析与 CSP 各约束局部行为，事实正确性、文件嵌入和交付后的暴露仍需分别验收。
+> **思考**：格式检查和脚本策略约束输出，不能确认事实或是否可分享；原稿和本地图可能嵌入 HTML，讨论状态还可能保存到浏览器或服务端，点击复制或打印要核对实际结果。[Q02](#research-q02) [Q03](#research-q03) [Q04](#research-q04)
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q01](#research-q01) 与 [Q02](#research-q02) 把坐标与页面框架交给可复用 CLI，量化收益仍只有作者样本。
+> **亮点**：将图示布局和分步交互交给 CLI，用同一页面组织可选择的方案卡片与可人工转发的复核回执；额外导出与语音各有独立边界。[Q01](#research-q01) [Q02](#research-q02) [Q04](#research-q04)
 
-[Q02](#research-q02) 先校验后写入。[Q03](#research-q03) 区分正文过滤、显式围栏和 CSP。[Q04](#research-q04) 新页写入成功后才处理旧页。
+渲染先于替换，样式与固定哈希脚本随内容装配。讨论回执按状态和页面版本保存及读取，剪贴板、导出与语音各有独立失败路径。[Q01](#research-q01) [Q02](#research-q02) [Q03](#research-q03) [Q04](#research-q04)
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-[Q03](#research-q03) 解析与 CSP 各约束局部行为，事实正确性、文件嵌入和交付后的暴露仍需分别验收。
+格式检查和脚本策略约束输出，不能确认事实或是否可分享；原稿和本地图可能嵌入 HTML，讨论状态还可能保存到浏览器或服务端，点击复制或打印要核对实际结果。[Q02](#research-q02) [Q03](#research-q03) [Q04](#research-q04)
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-[Q04](#research-q04) 先用非敏感项目对比原流程，按合格交付计事实差错、用时、输入及输出 token。若中断，核对旧页及临时输出，恢复文字并盘点现有页面和草稿。
+先从无敏感短流程试一页，核对实际 HTML 的源稿、图文和目标阅读端。任何复制失败应复核手工文本，另存失败保留原 HTML 或用文字继续；确需语音且配置不可核对时用纯字幕。[Q03](#research-q03) [Q04](#research-q04)
 
 <a id="detail-section-7"></a>
 
@@ -118,18 +117,18 @@
 
 **核查状态**：已检查源码。
 
-DSH bundle、页面生成、错误拒绝与网页约束有固定源码依据。作者对照、宿主兼容、语义正确性与增量实验未复现。
+固定源码支持组件挂载、渲染与说明交互。宿主预览、导出和任务收益未实际验证。
 
-- 已检查：作者 README、包清单、源码路径 README.md、skills/answer-me-with-html/SKILL.md、package.json、index.js、cordis.patch.yml、src/cli.js、src/render.js、src/components/flow.js、src/markdown.js、src/csp.js、src/code.js、src/images.js、src/update.js 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 cordis.patch.yml、skills/answer-me-with-html/SKILL.md、src/cli.js、src/steps.js、changelog/0.6.4.md、src/runtime/image-lightbox.js、src/render.js、src/components/ask.js、src/runtime/reply.js、src/components/state.js、src/components/api.js、src/components/class.js、package.json、src/images.js、src/csp.js、src/page.js、src/serve.js、src/runtime/export-menu.js、src/export.js、src/video/tts.js 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：研究根组件的 DSH 注册、解释草稿、渲染和输出。未审全部组件、服务器、导出及视频功能，未执行目标、安装包或打开页面。
-- 下一步：用相同模型和问题比较 Markdown、直接 HTML、现有 DSL 与 [Q05](#research-q05) 假设，统计首次合格、关系定位和总成本。
+- 边界：检查固定根包与代表性 steps、图像、ask 卡片、复制和状态回执、输出菜单及 CLI 导出、语音选择与提交数据路径。state、api、class 仅核对单独的解析或渲染入口，不将所有组合宣称已复核。没有运行生成器、浏览器、DSH 预览、导出或配音。
+- 下一步：用同一非敏感样稿核对无／有代码步骤、交互卡片、重载回执及剪贴板退路，再独立核 PDF、PNG 与字幕输出。实际读取目标和总时间均需对照纯文本。[Q04](#research-q04)
 
 **分析版本**
 
 - **仓库**：[QingYunA/answer-me-with-html](https://github.com/QingYunA/answer-me-with-html)
-- **版本号**：0.5.11（[固定提交 053619b](https://github.com/QingYunA/answer-me-with-html/tree/053619b917c6bf2e17eae5496d05eb08e10fe889)）
-- **版本日期**：2026-11-05（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：0.6.4（[固定提交 dd02b7a](https://github.com/QingYunA/answer-me-with-html/tree/dd02b7a5bdb11f8a4fdcb611b20f81f85fb15697)）
+- **版本日期**：2026-12-04（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -137,9 +136,9 @@ DSH bundle、页面生成、错误拒绝与网页约束有固定源码依据。�
 
 <a id="innovation"></a>
 
-[Q05](#research-q05) 在重要边旁显示证据位置和人工核对状态，可能降低方向误写及审阅定位时间。以当前分离的图和代码块作对照。
+在关键节点旁标明依据和人工核对状态，可能帮助读者发现箭头与内容不一致。待通过错误边对照验证。[Q04](#research-q04)
 
-用相同模型和问题比较 Markdown、直接 HTML、现有 DSL 与 [Q05](#research-q05) 假设，统计首次合格、关系定位和总成本。
+用同一非敏感样稿核对无／有代码步骤、交互卡片、重载回执及剪贴板退路，再独立核 PDF、PNG 与字幕输出。实际读取目标和总时间均需对照纯文本。[Q04](#research-q04)
 
 <a id="detail-section-9"></a>
 
@@ -152,115 +151,529 @@ DSH bundle、页面生成、错误拒绝与网页约束有固定源码依据。�
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 79 | 4022 | — | — | 60682 |
-| .mjs | source | 15 | 15424 | 14654 | 586 | — |
-| .js | source | 124 | 17290 | 14343 | 1899 | — |
-| .md | example | 6 | 341 | — | — | 2286 |
-| .js | test | 88 | 20599 | 17913 | 960 | — |
+| .md | source | 91 | 5061 | — | — | 76129 |
+| .mjs | source | 15 | 17379 | 16528 | 639 | — |
+| .js | source | 136 | 19773 | 16347 | 2269 | — |
+| .md | example | 9 | 565 | — | — | 3601 |
+| .js | test | 108 | 25921 | 22564 | 1230 | — |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 7](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=7&color=737b86&logo=github)](https://github.com/QingYunA/answer-me-with-html/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 76](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=76&color=737b86&logo=github)](https://github.com/QingYunA/answer-me-with-html/issues?q=is%3Aissue+created%3A2026-10-10T02%3A22%3A10.023Z..2026-11-09T02%3A22%3A10.023Z) [![近30天关闭 74](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=74&color=737b86&logo=github)](https://github.com/QingYunA/answer-me-with-html/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-10-10T02%3A22%3A10.023Z..2026-11-09T02%3A22%3A10.023Z)
+[![Issue 未关闭 8](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=8&color=737b86&logo=github)](https://github.com/QingYunA/answer-me-with-html/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 29](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=29&color=737b86&logo=github)](https://github.com/QingYunA/answer-me-with-html/issues?q=is%3Aissue+created%3A2026-11-07T02%3A09%3A08.030Z..2026-12-07T02%3A09%3A08.030Z) [![近30天关闭 27](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=27&color=737b86&logo=github)](https://github.com/QingYunA/answer-me-with-html/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-07T02%3A09%3A08.030Z..2026-12-07T02%3A09%3A08.030Z)
 
 
 
-统计日期：2026-11-09。
+统计日期：2026-12-07。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：让 Agent 用短草稿交付一页解释时，CLI 自动布局、检查和内容边界分别可验证到哪里？
+**插件研究总目标**：技术说明者如何交付一页可复核的解释页，并控制图、草稿和阅读边界？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 哪类解释值得做成 HTML，原办法和收益证据是什么？
+### Q01 · 一页 HTML 能替架构解释者完成哪一步？
 
-**研究主题**：场景与需求、贡献与相对优势
+**研究主题**：场景与需求、贡献与相对优势、功能与机制
 
 #### 完整回答
 
-交接复杂方案、比较分支或解释因果链时，读者可按面板和箭头逐项核对。直接写 Markdown 便于随处阅读，直接写 HTML 排版自由但模型还要输出页面代码。本工具移出页面框架和布局，模型仍写草稿、节点和边。作者在 Claude Code 用 Claude Sonnet 5.5 比较三话题各三次，文中报告 4,893 对 612 个生成 token，用时对照为 31 对 12 秒的中位数，账单下降约 15% 也是作者样本口径。报告未据此核定合格率。
+反复向团队讲解一条调用链的开发者，可以把标题、节点和关系写在可修订的 Markdown 草稿，让 CLI 生成布局和样式。纯 Markdown 更方便直接发给终端用户，手工 HTML 更灵活；本包的增量是让模型提供内容与结构，布局由可复用程序处理。DSH 组合补丁独立挂载文件技能 provider，定位已安装包的技能目录，入口为空不影响此路径。技能区分用户交付和内部研究报告，CLI 在草稿渲染错误时先返回，成功写入才处理旧页面。合格交付需要看得懂的流程、可打开的页面及复核过的节点说明。
 
 #### 证据与依据
 
-**依据 1 · 作者声明**：[README.md:47-63](https://github.com/QingYunA/answer-me-with-html/blob/053619b917c6bf2e17eae5496d05eb08e10fe889/README.md#L47-L63)
+**依据 1 · 源码核查**：[cordis.patch.yml:13-19](https://github.com/QingYunA/answer-me-with-html/blob/dd02b7a5bdb11f8a4fdcb611b20f81f85fb15697/cordis.patch.yml#L13-L19)
 
-手写 HTML 对照及作者 token、时间统计。
-
-<details>
-<summary>查看原文（17行）</summary>
+真正注册宿主技能目录。
 
 ```text
-## Why not just ask for HTML?
+- insert:
+    - id: answer-me-with-html-skill
+      name: '@deepseek-ai/dsh-skill-filesystem'
+      config:
+        providerName: answer-me-with-html
+        includeDefaultRoots: false
+        bundledSkillDir: !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('answer-me-with-html/package.json')), 'skills')
+```
 
-You can. Models write decent HTML now. But most of what they write is not content. We counted the tokens in 9 pages the model wrote by hand, 4,893 tokens on average:
+**依据 2 · 源码核查**：[skills/answer-me-with-html/SKILL.md:18-22](https://github.com/QingYunA/answer-me-with-html/blob/dd02b7a5bdb11f8a4fdcb611b20f81f85fb15697/skills/answer-me-with-html/SKILL.md#L18-L22)
 
-| Part of the page | Share | With this skill |
-| :--- | ---: | :--- |
-| SVG diagrams: coordinates and paths | 47% | The CLI writes it |
-| CSS | 15% | The CLI writes it |
-| HTML tags | 17% | The CLI writes it |
-| Text | 21% | The model writes it, as Markdown |
+草稿与生成器分工。
 
-With this skill the model writes only a Markdown draft. For the same questions that was 612 tokens on average, **about 1/8 of the hand-written HTML**. Less to write means less to wait for (3 topics × 3 runs, medians, Claude Sonnet 5.5, a plain Claude Code setup):
+```text
+# Answer me with HTML: answer a complex question with one HTML page
 
-| | Ask for HTML directly | Answer me with HTML | |
-| :--- | ---: | ---: | :--- |
-| Tokens the model writes | 4,893 | **612** | **8× fewer** |
-| Time | 31 s | **12 s** | **2.6× faster** |
+You write only the **content draft** (extended Markdown). The `am` CLI does all layout, colours, dark mode and diagram coordinates. **Do not hand-write HTML / CSS / SVG.**
+
+Reply to the user, and write the draft, in the user's language.
+```
+
+**依据 3 · 源码核查**：[skills/answer-me-with-html/SKILL.md:30-47](https://github.com/QingYunA/answer-me-with-html/blob/dd02b7a5bdb11f8a4fdcb611b20f81f85fb15697/skills/answer-me-with-html/SKILL.md#L30-L47)
+
+任务划分与内部交付边界。
+
+<details>
+<summary>查看原文（18行）</summary>
+
+```text
+## 1. Decide: produce a page or not
+
+Produce a page if any of these is true:
+- There are ≥3 interrelated concepts, and the reader needs to see how they relate.
+- There is a flow, protocol, call chain or state transition (especially with branches or several actors).
+- There is a comparison across ≥3 dimensions, a trade-off between options, or a "can / cannot" list.
+- There is a hierarchy or an evolution over time.
+
+Otherwise answer in plain text. When unsure: the more the question "needs a picture to understand", the more it calls for a page.
+
+When the user asks you to explain a repository, draw its architecture or show how its code is organized: read `${CLAUDE_SKILL_DIR}/references/codebase.md` and follow it before you write the draft.
+
+Automatic pages are for replies to the user. An internal report returned to another agent is not one:
+
+- If a parent agent or a coordinator delegated research, implementation, a review or a progress report, return the text or structure it asked for, with the findings and the evidence. Render no page.
+- The parent consolidates the reports. Its reply to the user follows the normal rules of this section.
+- If the delegated task explicitly asks for a page, render it, and return the page path together with the verification details the parent asked for. A video needs an explicit video request; delegation alone never authorizes one.
+- Judge this by who receives the reply and what was asked for, not by the host or agent name.
 ```
 
 </details>
 
-**依据 2 · 作者声明**：[README.md:69-71](https://github.com/QingYunA/answer-me-with-html/blob/053619b917c6bf2e17eae5496d05eb08e10fe889/README.md#L69-L71)
+**依据 4 · 源码核查**：[src/cli.js:356-375](https://github.com/QingYunA/answer-me-with-html/blob/dd02b7a5bdb11f8a4fdcb611b20f81f85fb15697/src/cli.js#L356-L375)
 
-区分作者账单估计和输出 token。
+先渲染，再写出和处理旧页面。
 
-```text
-<p align="center"><sub>The same question, the same model, answered both ways. Both pages are usable.</sub></p>
-
-The token counts are saved in [bench/corpus/tokens.json](bench/corpus/tokens.json), so `node bench/corpus.mjs` gives the same numbers every time. The pages themselves are a [download](https://github.com/QingYunA/answer-me-with-html/releases/download/v0.4.14/bench-corpus-2026-10-07.zip). The bill drops less than the writing, about 15% here, because every turn also reads the system prompt, your question and the conversation, with or without the skill. See [where the cost goes](bench/README.md#where-the-cost-goes).
-```
-
-**依据 3 · 作者声明**：[skills/answer-me-with-html/SKILL.md:73-76](https://github.com/QingYunA/answer-me-with-html/blob/053619b917c6bf2e17eae5496d05eb08e10fe889/skills/answer-me-with-html/SKILL.md#L73-L76)
-
-作者描述按问题组织面板的正常步骤。
+<details>
+<summary>查看原文（20行）</summary>
 
 ```text
-1. First list 3–8 panels in your head. Each panel answers one sub-question only.
-   The draft language follows the language of the user's question: an English question gets an English draft, a Chinese question a Chinese draft, a Japanese question a Japanese draft. The page button labels, `<html lang>` and the STE check rules switch automatically by the draft language (a draft containing kana counts as Japanese); STE applies the English or Chinese rules to each sentence by its language (Japanese sentences get only the sentence-length and paragraph-length checks, with the same character limits as Chinese; any other language gets only those two checks, counted in words). To set the language yourself, write `lang:` in the frontmatter: `en`, `zh` (Simplified Chinese), `zh-Hant` or `zh-TW` (Traditional Chinese), `ja`, or any other language tag such as `fr` or `ko`. Detection reads Chinese (Simplified, or Traditional when the text has characters written in only one form), Japanese, Korean, and Cyrillic, Arabic, Hebrew, Thai and Greek text, and reads all Latin-script text as English. Declare the language when the user writes a Latin-script language other than English, when a Chinese text is too short or too plain to show Traditional characters, or when an exact tag matters (Arabic script also writes Persian, Cyrillic also Ukrainian). A language without its own labels still gets the right `<html lang>`, with English page labels.
-2. Choose components by the shape of the information (see section 4).
-3. Render in one go with a heredoc:
+  const { theme, mode, style } = config.values;
+  await loadMath(src);
+  let result;
+  try {
+    result = renderDoc(src, { theme: opts.theme, template: opts.template, style: opts.style, mode: opts.mode }, { theme, mode, style }, { themes: ctx.themes, baseDir, codeDir: ctx.io.cwd ?? process.cwd(), update: updateFor(config, ctx), closeAfter: config.values.close_after_reply, colophon: config.values.colophon, scale: config.values.scale });
+  } catch (e) {
+    return reportDraftError(e, src, from, ctx);
+  }
+  const file = outputPath('pages', nameSource(result.meta), opts, ctx, pages);
+  if (!file) return 2;
+  const written = emit(result, file, ctx, { fallback: opts.out ? undefined : 'pages', pages, modeFrom: replaced });
+  if (!written) return 1;
+  if (opts.out && !extname(file)) print('! -o names a file without an extension; use .html for an HTML page');
+  // Delete the earlier attempt only now: a render that fails above keeps it.
+  if (replaced && replaced !== resolve(written)) removeEarlier(replaced, ctx);
+  keepDraft(result, src, from, ctx);
+  // A page with STE, code, ref or math warnings is likely to be rendered again, so it opens only when --open asks for it.
+  const held = !opts.open && hasRetryWarnings(result) && shouldOpen(opts, ctx.env, config.values);
+  if (held) print(`  Not opened because of the warnings; to render again, add --replace ${written}`);
+  return finish(written, held ? { ...opts, 'no-open': true } : opts, config, ctx);
 ```
+
+</details>
 
 #### 缺口
 
-- 作者小样本未复测，缺独立质量标注和 DSH 对照。
-  **影响**：不能从生成 token 或作者时间推出相同质量下的收益。
-  **进一步探讨**：控制同一模型、问题和核验规则，分别记录合格交付时间、首次合格数、输入与输出 token、实际账单和核对人时。
+- 没有同一问题在 Markdown 与解释页中的合格结果对照。
+  **影响**：图形可能更便于浏览，但耗时与事实错误率未知。
+  **进一步探讨**：用同一服务调用链测两种交付下的复核正确率和耗时。
 
 <a id="research-q02"></a>
 
 <a id="detail-section-12"></a>
 
-### Q02 · 从 DSH 加载到解释页面，真实入口与渲染如何接线？
+### Q02 · 分步说明和大图查看的新版交互有什么约束？
 
-**研究主题**：功能与机制、工程质量与复用
+**研究主题**：工程质量与复用、功能与机制
 
 #### 完整回答
 
-根 manifest 声明 bundle。补丁插入专用文件系统 Skill provider，从宿主 profile 解析包路径，includeDefaultRoots 只约束该 provider。根 index 为空导出。Skill 文档调用内置 am 脚本，另有 npm bin。CLI 先调用 renderDoc，后计算输出路径并写入。解析与组件错误在构造页面前抛出。flow 解析作者关系，传给 Dagre 计算坐标。
+有图无代码时，steps 解释档把每行首个冒号前的文本作项目名，后面作为说明，不要求代码行号；配代码档保持行引用和配对。交付时图和说明可以一起浏览，无脚本时作者说明仍由编号支持阅读。当前固定提交新增图像查看器，目标从相应正文图片过滤掉有链接祖先的元素，保持链接导航；其他图可用点击、Enter 或空格打开，ESC 关闭并把焦点送回原图。渲染器仅在需要时附加对应运行脚本并以同一页面策略固定脚本哈希。节点命中和图片能放大仅改善阅读操作，因果方向和素材正确仍需审稿。
+
+这版的 ask 将问题与带可选预览的卡片绑定，每个选项最多带一个预览，草稿中用建议标签标记；建议与读者实际选中或触碰状态单独写入回执。回复框把选择、面板评论和块备注合成为 Markdown，并提供原文预览与复制。使用者仍需检查实际文本后主动交给 Agent，勾选或打开告知框都不会自动发出反馈。复制失败时保留可手动复制的文本并显示失败，不能把点击视为回复已送达。另有 state、api 和 class 三个独立 DSL 组件分别表达状态、端点和类关系；本轮定位解析和渲染入口，未逐一核对布局、语法错误、导出和视觉结果，评分依据集中在分步、图像和讨论交接。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[package.json:22-29](https://github.com/QingYunA/answer-me-with-html/blob/053619b917c6bf2e17eae5496d05eb08e10fe889/package.json#L22-L29)
+**依据 1 · 源码核查**：[src/steps.js:39-59](https://github.com/QingYunA/answer-me-with-html/blob/dd02b7a5bdb11f8a4fdcb611b20f81f85fb15697/src/steps.js#L39-L59)
 
-DSH bundle 和 Node 引擎约束。
+无代码解释档与普通解析分流。
+
+<details>
+<summary>查看原文（21行）</summary>
+
+```text
+// Explain mode (no code block): "Place order: The customer pays." → { item, head, note, line }. There are no line numbers, so the item is
+// everything before the first colon, and it may end in a number ("Step 2").
+function parseExplained(text, line) {
+  noImage(text, line);
+  const colon = text.indexOf(':');
+  if (colon < 0) throw new ComponentError(`steps: write each step as ${EXPLAIN_FORM}, for example "Start: Begin here."`, line);
+  const item = text.slice(0, colon).trim();
+  if (!item) throw new ComponentError(`steps: write the item before its explanation; ${EXPLAIN_FORM}`, line);
+  return { item, head: item, note: text.slice(colon + 1).trim(), line };
+}
+
+// mode: 'code' (a step names lines of the code block) or 'explain' (a step is an item and its explanation).
+export function parseSteps(text, mode = 'code') {
+  const parse = mode === 'explain' ? parseExplained : parseStep;
+  const steps = contentLines(text).map((l) => parse(l.text, l.line));
+  if (!steps.length) throw new ComponentError(`steps: write at least one step, as ${mode === 'explain' ? EXPLAIN_FORM : FORM}`, 1);
+  return steps;
+}
+
+// An item is matched by its text. Backticks and runs of spaces do not count, so `parse()` in a tree label is found by parse().
+export const normalize = (text) => String(text).replace(/`/g, '').replace(/\s+/g, ' ').trim();
+```
+
+</details>
+
+**依据 2 · 源码核查**：[src/steps.js:126-134](https://github.com/QingYunA/answer-me-with-html/blob/dd02b7a5bdb11f8a4fdcb611b20f81f85fb15697/src/steps.js#L126-L134)
+
+生成解释或代码档的布局与说明。
+
+```text
+// The pair (or the code alone, for a walkthrough) with its list. The labels the runtime needs for its bar come along as data-.
+// mode 'explain': the pair already holds the list, and the hint is the one for a list instead of code.
+export function stepsBlock(pair, steps, ui, mode = 'code') {
+  const t = labels(ui);
+  const m = steps.length;
+  const explain = mode === 'explain';
+  const hint = explain ? t.hintExplain ?? en.ui.steps.hintExplain : t.hint;
+  const after = explain ? '' : stepsList(steps, ui);
+  return `<div class="am-steps"${explain ? ' data-mode="explain"' : ''} data-steps="${m}" data-count="${esc(t.count)}" data-idle="${esc(fill(t.idle, { m }))}" data-prev="${esc(t.prev)}" data-next="${esc(t.next)}" data-hint="${esc(hint)}" data-bar="${esc(t.bar)}"><div class="am-steps-pair">${pair}</div>${after}</div>`;
+```
+
+**依据 3 · 作者声明**：[changelog/0.6.4.md:47-49](https://github.com/QingYunA/answer-me-with-html/blob/dd02b7a5bdb11f8a4fdcb611b20f81f85fb15697/changelog/0.6.4.md#L47-L49)
+
+作者说明无脚本与编号行为。
+
+```text
+- **在页面上**：图和带编号的讲解列表按你书写的先后并排；窄屏时上下堆叠，图在上。点击图中的项目或某条讲解（或在两者上按 Enter、空格），项目、它的连线和那条讲解一起高亮。“上一步”“下一步”和方向键切换，当前讲解会滚进视野；Esc 取消。
+- **打印、PNG、PDF 和没有脚本时**：每一步的编号标在它的图项目上，旁边是带编号的讲解列表。
+- **写法**：每行写 `<项目>: <讲解>`，不带行号。`am render` 会报告不在图里的项目；如果这一步看起来是带着行号写的，也会提示。有代码的面板和 0.6.3 一样。
+```
+
+**依据 4 · 源码核查**：[src/runtime/image-lightbox.js:1-6](https://github.com/QingYunA/answer-me-with-html/blob/dd02b7a5bdb11f8a4fdcb611b20f81f85fb15697/src/runtime/image-lightbox.js#L1-L6)
+
+排除带链接图片。
+
+```text
+// Pages with an image only: src/render.js adds this script after the page script.
+// A Markdown image fits its panel; click it, or press Enter / Space, to inspect the full image.
+(() => {
+  // A linked image keeps its link; the viewer is for images that stand on their own.
+  const images = [...document.querySelectorAll('.am-md img, .am-intro img, .am-panel-body img[src]')].filter((image) => !image.closest('a[href]'));
+  if (!images.length || !document.body) return;
+```
+
+**依据 5 · 源码核查**：[src/runtime/image-lightbox.js:28-60](https://github.com/QingYunA/answer-me-with-html/blob/dd02b7a5bdb11f8a4fdcb611b20f81f85fb15697/src/runtime/image-lightbox.js#L28-L60)
+
+焦点、打开及键触发机制。
+
+<details>
+<summary>查看原文（33行）</summary>
+
+```text
+  const hide = () => {
+    if (lightbox.hidden) return;
+    lightbox.hidden = true;
+    document.body.classList.remove('am-image-lightbox-open');
+    active?.focus();
+    active = null;
+  };
+  const show = (image) => {
+    active = image;
+    large.src = image.currentSrc || image.src;
+    large.alt = image.alt || '';
+    lightbox.setAttribute('aria-label', image.alt || openLabel);
+    lightbox.hidden = false;
+    document.body.classList.add('am-image-lightbox-open');
+    close.focus();
+  };
+
+  for (const image of images) {
+    image.loading ||= 'lazy';
+    image.decoding ||= 'async';
+    image.tabIndex = 0;
+    image.setAttribute('role', 'button');
+    image.setAttribute('aria-label', image.alt ? `${image.alt}${labelSeparator}${openLabel}` : openLabel);
+    image.addEventListener('click', (event) => {
+      // An image in an ask card preview opens the viewer, not the answer.
+      event.preventDefault();
+      event.stopPropagation();
+      show(image);
+    });
+    image.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      show(image);
+```
+
+</details>
+
+**依据 6 · 源码核查**：[src/render.js:359-374](https://github.com/QingYunA/answer-me-with-html/blob/dd02b7a5bdb11f8a4fdcb611b20f81f85fb15697/src/render.js#L359-L374)
+
+条件运行脚本与 CSP 同源生成。
+
+<details>
+<summary>查看原文（16行）</summary>
+
+```text
+  const root = { lang: language.htmlLang, dir: language.dir, theme: meta.theme, mode: meta.mode, style: meta.style, scale };
+  // The one inline script, as the browser reads it: the policy pins a hash of exactly this text.
+  const interactiveTable = body.includes('<table data-am-table=');
+  const hasImages = hasImageTag(body);
+  const imageAttrs = hasImages ? ` data-am-image-open="${esc(ui.image.open)}" data-am-image-close="${esc(ui.image.close)}" data-am-image-sep="${esc(ui.colon)}"` : '';
+  const script = `\n${RUNTIME_JS}${interactiveTable ? TABLE_JS : ''}${hasDelta(body) ? DELTA_JS : ''}${hasSteps(body) ? STEPS_JS : ''}${hasImages ? IMAGE_LIGHTBOX_JS : ''}${update ? UPDATE_JS : ''}${closeAfter ? CLOSE_AFTER_JS : ''}`;
+  return `<!doctype html>
+${rootTag(root)}
+<head>
+<meta charset="utf-8">
+${cspMeta([script], { live: true })}
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Answer me with HTML ${VERSION}">
+<title>${esc(meta.title || 'Answer me with HTML')}</title>
+<style>
+${pageCss(embedded, { diff: body.includes('class="am-codeblock am-codeblock--diff"'), delta: hasDelta(body), rtl: language.dir === 'rtl', math: hasMath(body), chart: hasChart(body), steps: hasSteps(body), image: hasImages, table: interactiveTable, update: Boolean(update), closeAfter, scale })}
+```
+
+</details>
+
+**依据 7 · 源码核查**：[src/components/ask.js:130-160](https://github.com/QingYunA/answer-me-with-html/blob/dd02b7a5bdb11f8a4fdcb611b20f81f85fb15697/src/components/ask.js#L130-L160)
+
+每项的预览、建议标记与卡片选择接线。
+
+<details>
+<summary>查看原文（31行）</summary>
+
+```text
+   * Render the ask fieldset. A preview is passed to the caller's nested block renderer,
+   * so it can use any component, html or svg.
+   */
+  render(text, { args, uid, ui = {}, line = 0, render }) {
+    const multi = /(^|\s)multi(\s|$)/.test(args);
+    const cards = /(^|\s)cards(\s|$)/.test(args);
+    const { question, options } = readAsk(text);
+    if (options.length < 2 || options.length > 6) throw new ComponentError(`ask: write 2 to 6 options, not ${options.length}`, question.line);
+    const suggested = options.filter((o) => o.suggested).length;
+    if (!multi && suggested !== 1) {
+      throw new ComponentError(`ask: mark exactly one option with * as your suggestion (found ${suggested}); add multi to let the reader pick several`, question.line);
+    }
+    const seen = new Set();
+    for (const o of options) {
+      if (seen.has(o.label)) throw new ComponentError(`ask: two options are both "${o.label}"`, o.line);
+      seen.add(o.label);
+    }
+    const id = uid();
+    const type = multi ? 'checkbox' : 'radio';
+    const items = options.map((o) => {
+      let preview = '';
+      if (o.preview) {
+        if (!render) throw new ComponentError('ask: a preview needs a page, not a video', o.preview.line);
+        const at = line + o.preview.line;
+        const block = { type: 'fence', lang: o.preview.lang, args: o.preview.args, text: o.preview.text, line: at };
+        preview = `<div class="am-ask-preview">${render([block])}</div>`;
+      }
+      const body = `<span class="am-ask-body"><span class="am-ask-label">${mdInline(o.label)}</span>${o.suggested ? ` <span class="am-ask-tag">${esc(ui.reply?.suggested ?? 'suggested')}</span>` : ''}${o.note ? `<small class="am-ask-note">${mdInline(o.note)}</small>` : ''}</span>`;
+      return `<div class="am-ask-card"><label class="am-ask-opt"><input type="${type}" name="${id}" value="${esc(o.label)}"${o.suggested ? ' data-suggested' : ''}>${body}</label>${preview}</div>`;
+    });
+    return `<fieldset class="am-ask${cards ? ' am-ask--cards' : ''}" data-ask="${id}"${multi ? ' data-multi' : ''}><legend class="am-ask-q">${mdInline(question.text)}</legend><div class="am-ask-opts">${items.join('')}</div></fieldset>`;
+```
+
+</details>
+
+**依据 8 · 源码核查**：[src/runtime/reply.js:172-185](https://github.com/QingYunA/answer-me-with-html/blob/dd02b7a5bdb11f8a4fdcb611b20f81f85fb15697/src/runtime/reply.js#L172-L185)
+
+选择、建议、触碰、评论和备注进入回执组合。
+
+<details>
+<summary>查看原文（14行）</summary>
+
+```text
+  const compose = () => {
+    const decisions = asks.map((ask) => ({
+      panel: panelOf(ask).id,
+      question: textOf(ask.querySelector('legend')) ?? '',
+      picked: picked(ask),
+      suggested: inputsOf(ask).filter((i) => i.hasAttribute('data-suggested')).map((i) => i.value),
+      touched: touched.has(ask),
+    }));
+    const comments = [...boxes].map(([id, box]) => ({ panel: id, title: panelOf(box).title, text: box.value }));
+    const remarks = window.__amRemarkData?.() ?? [];
+    const empty = !decisions.length && !comments.some((c) => c.text.trim()) && !remarks.length;
+    const title = textOf(document.querySelector('.am-head h1')) ?? document.title;
+    return empty ? '' : replyText({ title, decisions, comments, remarks, ui, rtl: document.documentElement.dir === 'rtl' });
+  };
+```
+
+</details>
+
+**依据 9 · 源码核查**：[src/runtime/reply.js:187-221](https://github.com/QingYunA/answer-me-with-html/blob/dd02b7a5bdb11f8a4fdcb611b20f81f85fb15697/src/runtime/reply.js#L187-L221)
+
+剪贴板成功后才产生已复制信号，失败有手工退路。
+
+<details>
+<summary>查看原文（35行）</summary>
+
+```text
+  // The text goes through the clipboard API; a page the browser treats as insecure (file://) falls back to selecting a temporary
+  // textarea, because the sheet's own textarea can sit inside a closed fold, where it cannot be selected.
+  // That fallback reports whether it worked. When it does not, the text stays selected (so Cmd/Ctrl+C still copies it) and the
+  // button says what to do instead of showing the "Copied ✓" label the reader cannot trust.
+  const copyText = async (str, btn) => {
+    stuck?.remove();
+    stuck = null;
+    try {
+      await navigator.clipboard.writeText(str);
+      // The close_after_reply script (close-after-reply.js) closes the tab once the reply is on the clipboard.
+      document.dispatchEvent(new Event('am-reply-copied'));
+    } catch {
+      const tmp = Object.assign(document.createElement('textarea'), { value: str });
+      tmp.style.cssText = 'position:fixed;top:-100px;opacity:0';
+      // Inside the sheet while it is open: while a modal dialog is open the rest of the document cannot take focus, so a textarea
+      // in the body can be selected but not focused, and the keyboard shortcut the reader is told to press would copy nothing.
+      // The bottom bar copies while the sheet is closed, and a closed dialog is not rendered, so there the textarea goes in the body.
+      (sheet.open ? sheet : document.body).append(tmp);
+      tmp.select();
+      let copied = false;
+      try {
+        copied = document.execCommand('copy');
+      } catch {
+        copied = false;
+      }
+      if (!copied) {
+        stuck = tmp;
+        btn.textContent = ui.copyFailed;
+        setTimeout(() => { btn.textContent = ui.copy; }, 3000);
+        return;
+      }
+      tmp.remove();
+    }
+    btn.textContent = ui.done;
+    setTimeout(() => { btn.textContent = ui.copy; }, 1400);
+```
+
+</details>
+
+**依据 10 · 源码核查**：[src/components/state.js:49-58](https://github.com/QingYunA/answer-me-with-html/blob/dd02b7a5bdb11f8a4fdcb611b20f81f85fb15697/src/components/state.js#L49-L58)
+
+独立状态图入口进入解析。
+
+<details>
+<summary>查看原文（10行）</summary>
+
+```text
+  render(text, { args, uid, ui, video, link, dir: pageDir = 'ltr' }) {
+    const model = parseState(text);
+    const dir = (args.match(/\b(TB|LR|BT|RL)\b/i)?.[1] ?? 'TB').toUpperCase();
+    const html = `<figure class="am-diagram am-state">${layout(model, DIRS.has(dir) ? dir : 'TB', uid(), ui, pageDir, video, link)}</figure>`;
+    return withDelta(html, [...model.nodes.values(), ...model.edges].map((x) => x.state ?? null), { ui, video });
+  },
+};
+
+export function parseState(text) {
+  const nodes = new Map();
+```
+
+</details>
+
+**依据 11 · 源码核查**：[src/components/api.js:88-110](https://github.com/QingYunA/answer-me-with-html/blob/dd02b7a5bdb11f8a4fdcb611b20f81f85fb15697/src/components/api.js#L88-L110)
+
+端点组件交付自己的渲染结果。
+
+<details>
+<summary>查看原文（23行）</summary>
+
+````text
+- To show exact old and new types, names or requirements, write the old field/section/endpoint with - and its replacement with +. A lone ~ has no old value to reconstruct.
+- One Before / Changes / After switch applies to every endpoint in the block. Before hides added items; After hides removed items; unchanged items stay in both views. Counts include inherited markers.
+- This displays a contract; it does not send requests or import OpenAPI / protobuf files.`,
+  example: '```api\nRPC users.UserService/GetUser\nrequest GetUserRequest\n  id string required\nresponse OK User\n  id string required\n  email string optional\nresponse NOT_FOUND\n```',
+  // render emits semantic tables, escaping every author-supplied contract value and translating the surrounding labels.
+  render(text, { ui, video } = {}) {
+    const { endpoints } = parseApi(text);
+    const words = ui?.api ?? FALLBACK.ui.api;
+    // A field shows in Before unless it is added, and in After unless it is removed; Changes shows every field.
+    const VISIBLE = { before: (state) => state !== 'added', after: (state) => state !== 'removed' };
+    // hideIn lists the views (before, after) where an element is hidden although its own marker would leave it visible.
+    const hideIn = (needed) => {
+      const views = Object.keys(VISIBLE).filter((view) => !needed(VISIBLE[view]));
+      return views.length ? ` data-api-hide="${views.join(' ')}"` : '';
+    };
+    // A column is drawn when any field needs it, and hidden in a view where no field visible in that view needs it.
+    const column = (fields, key) => hideIn((visible) => fields.some((field) => visible(field.state) && field[key]));
+    // lead: the views in which a later contract is the first one shown, so it drops the separator above it.
+    const leadIn = (index) => {
+      if (!index) return '';
+      const views = Object.keys(VISIBLE).filter((view) => VISIBLE[view](endpoints[index].state) && !endpoints.slice(0, index).some((item) => VISIBLE[view](item.state)));
+      return views.length ? ` data-api-lead="${views.join(' ')}"` : '';
+    };
+````
+
+</details>
+
+**依据 12 · 源码核查**：[src/components/class.js:74-95](https://github.com/QingYunA/answer-me-with-html/blob/dd02b7a5bdb11f8a4fdcb611b20f81f85fb15697/src/components/class.js#L74-L95)
+
+类图模块将自己的输入解析用于绘制。
+
+<details>
+<summary>查看原文（22行）</summary>
+
+```text
+  render(text, { args = '', uid, ui, dir = 'ltr' }) {
+    const { classes, relations } = parseClass(text);
+    const id = uid();
+    const g = new dagre.graphlib.Graph({ multigraph: true });
+    g.setGraph({ rankdir: args.match(/\b(TB|LR|BT|RL)\b/i)?.[1].toUpperCase() ?? 'TB', nodesep: 44, ranksep: 64, marginx: 18, marginy: 18 });
+    g.setDefaultEdgeLabel(() => ({}));
+    const keys = new Map([...classes.keys()].map((name, i) => [name, `n${i}`]));
+    for (const c of classes.values()) {
+      const stereotype = c.kind === 'class' ? [] : [c.kind];
+      const attributes = c.members.filter((m) => !METHOD.test(m));
+      const methods = c.members.filter((m) => METHOD.test(m));
+      const groups = [[...stereotype, c.name], attributes, methods].filter((rows) => rows.length);
+      const widths = groups.flatMap((rows, i) => rows.map((row, n) => measure(row, i || (stereotype.length && !n) ? DRAWING.field : DRAWING.node, { bold: c.hi })));
+      g.setNode(keys.get(c.name), { ...c, groups, width: Math.ceil(Math.max(100, ...widths.map((w) => w + 2 * PAD))), height: groups.reduce((n, rows) => n + rows.length * ROW + PAD, 0) });
+    }
+    relations.forEach((rel, i) => {
+      g.setEdge(keys.get(rel.from), keys.get(rel.to), {
+        ...rel, width: rel.label ? measure(rel.label, DRAWING.edge) + 12 : 0, height: rel.label ? 20 : 0, labelpos: 'c',
+      }, `e${i}`);
+    });
+    dagre.layout(g, { customOrder: orderRanks });
+    if (dir === 'rtl') mirrorLayout(g);
+```
+
+</details>
+
+#### 缺口
+
+- 没有执行目标浏览器、DSH 预览或无脚本环境中的分步、卡片与剪贴板测试。
+  **影响**：无法确认选项互动、图像大图及复制状态能在各预览器保留。
+  **进一步探讨**：分别核对同一合成文稿中的带链接图、选项卡、摘录和可手工复制的退路。
+
+<a id="research-q03"></a>
+
+<a id="detail-section-13"></a>
+
+### Q03 · 本地素材和草稿进入 HTML 后，交付边界是什么？
+
+**研究主题**：依赖、兼容与流程、缺陷与关键质疑
+
+#### 完整回答
+
+Node 和获准写目录是生成前提，DSH profile 及 filesystem provider 用于宿主技能入口，读者验收还需要可用浏览器。图片可能转换为 data URI，检查真实文件路径、允许扩展、文件大小和头部；这些是准入约束，不能替用户判断图像内容是否包含敏感或不应分享的材料。生成页面内的 CSP 限制任意脚本与外部引用，页面仍保存可编辑源草稿，离线运行不意味着发送页面可以只分享视觉内容。交付前应把 HTML 和内嵌原稿都当作输出审阅；预览器过滤或脚本策略也可能改变交互性。
+
+讨论稿的数据位置取决于页面如何打开。直接文件页尝试用当前路径对应的浏览器存储保存选项与评论，浏览器禁用存储时只能留在当前页面。由 am serve 提供的页面还会把回复与备注补丁写到服务端自己的状态路由，按页面令牌、版本和大小处理；旧版本的稿不会自动贴到重渲染后不同版本的页面。客户端保存请求失败被吞下，因此导出或关闭前先确认本次内容能回读，或显式复制给自己。不要把可访问的页面链接、浏览器存储、主机保存记录和用户发给 Agent 的文本理解成同一处数据。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[package.json:24-31](https://github.com/QingYunA/answer-me-with-html/blob/dd02b7a5bdb11f8a4fdcb611b20f81f85fb15697/package.json#L24-L31)
+
+声明 DSH 补丁和 Node 20 以上。
 
 ```text
   "dsh": {
@@ -273,316 +686,14 @@ DSH bundle 和 Node 引擎约束。
   },
 ```
 
-**依据 2 · 源码核查**：[index.js:1-4](https://github.com/QingYunA/answer-me-with-html/blob/053619b917c6bf2e17eae5496d05eb08e10fe889/index.js#L1-L4)
+**依据 2 · 源码核查**：[src/images.js:73-99](https://github.com/QingYunA/answer-me-with-html/blob/dd02b7a5bdb11f8a4fdcb611b20f81f85fb15697/src/images.js#L73-L99)
 
-根入口是空导出。
-
-```text
-// Package entry for installers that require one: dsh-plugin-hub 1.6.6 and older block a git install
-// whose package.json entry (index.js by default) is missing. DSH itself loads this package only through
-// dsh.bundle.patch (cordis.patch.yml), and the CLI is bin/am.js. Importing this module does nothing.
-export {};
-```
-
-**依据 3 · 源码核查**：[cordis.patch.yml:13-19](https://github.com/QingYunA/answer-me-with-html/blob/053619b917c6bf2e17eae5496d05eb08e10fe889/cordis.patch.yml#L13-L19)
-
-插入 provider，profile 解析安装包。
-
-```text
-- insert:
-    - id: answer-me-with-html-skill
-      name: '@deepseek-ai/dsh-skill-filesystem'
-      config:
-        providerName: answer-me-with-html
-        includeDefaultRoots: false
-        bundledSkillDir: !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('answer-me-with-html/package.json')), 'skills')
-```
-
-**依据 4 · 作者声明**：[skills/answer-me-with-html/SKILL.md:59-65](https://github.com/QingYunA/answer-me-with-html/blob/053619b917c6bf2e17eae5496d05eb08e10fe889/skills/answer-me-with-html/SKILL.md#L59-L65)
-
-Skill 的单文件 CLI 调用入口。
-
-````text
-## 2. Workflow (one Bash call)
-
-The CLI is bundled in this skill's directory: `scripts/am.mjs`, a single file with no dependencies to install; it needs only Node.js 20+. If `node` is not found or is older than v20, tell the user, show them the exact command to install the Node.js LTS (macOS `brew install node`, Windows `winget install OpenJS.NodeJS.LTS`, otherwise nvm, which adds lines to the shell profile), and run it only after they agree, then check `node --version` again. If they say no or it still fails, stop and tell them. Below, `am` always means:
-
-```bash
-node "${CLAUDE_SKILL_DIR}/scripts/am.mjs"
-```
-````
-
-**依据 5 · 源码核查**：[src/cli.js:343-355](https://github.com/QingYunA/answer-me-with-html/blob/053619b917c6bf2e17eae5496d05eb08e10fe889/src/cli.js#L343-L355)
-
-CLI 先渲染再写文件。
+图片真实路径、大小及格式约束。
 
 <details>
-<summary>查看原文（13行）</summary>
+<summary>查看原文（27行）</summary>
 
 ```text
-  const config = loadConfig(ctx);
-  const { theme, mode, style } = config.values;
-  await loadMath(src);
-  let result;
-  try {
-    result = renderDoc(src, { theme: opts.theme, template: opts.template, style: opts.style, mode: opts.mode }, { theme, mode, style }, { themes: ctx.themes, baseDir, codeDir: ctx.io.cwd ?? process.cwd(), update: updateFor(config, ctx), closeAfter: config.values.close_after_reply, colophon: config.values.colophon, scale: config.values.scale });
-  } catch (e) {
-    return reportDraftError(e, src, from, ctx);
-  }
-  const file = outputPath('pages', nameSource(result.meta), opts, ctx);
-  if (!file) return 2;
-  const written = emit(result, file, ctx, { fallback: opts.out ? undefined : 'pages' });
-  if (!written) return 1;
-```
-
-</details>
-
-**依据 6 · 源码核查**：[src/render.js:66-81](https://github.com/QingYunA/answer-me-with-html/blob/053619b917c6bf2e17eae5496d05eb08e10fe889/src/render.js#L66-L81)
-
-渲染汇总错误后构造页面。
-
-<details>
-<summary>查看原文（16行）</summary>
-
-```text
-  const stats = { panels: doc.panels.length, components: {}, code: [], codeWarnings: [], componentWarnings: [], htmlWarnings: [], mathWarnings: [] };
-  const ui = language.ui;
-  const ctx = { seq: 0, stats, errors, ui, dir: language.dir, scale, images: { baseDir, known: knownImages }, code: { baseDir: codeDir, known: knownCode } };
-  // A panel-only component in the intro is an error of its own, and the block renders nothing.
-  const loose = doc.intro.filter((b) => b.type === 'fence' && COMPONENTS.get(b.lang)?.panelOnly);
-  for (const b of loose) {
-    errors.push(new RenderError(`${b.lang} belongs in a panel: put it under the ## heading of the panel the answer changes`, { line: b.line, component: b.lang, example: COMPONENTS.get(b.lang).example }));
-  }
-  const introHtml = renderBlocks(doc.intro.filter((b) => !loose.includes(b)), ctx);
-  const panels = doc.panels.map((p) => ({ ...p, html: renderBlocks(p.blocks, ctx) }));
-  raiseAll(errors);
-  const page = TEMPLATES[doc.meta.template]({ meta: doc.meta, introHtml, panels, ui, language });
-  // A right-to-left page isolates each run of text with no right-to-left letter as left to right (src/bidi.js).
-  const body = language.dir === 'rtl' ? isolateLtrRuns(page) : page;
-  const html = shell({ meta: doc.meta, language, body, source, embedded: themes.embedFor(doc.meta.theme, 'page'), update, closeAfter, colophon, scale });
-  return { html, warnings, stats, meta: doc.meta, language };
-```
-
-</details>
-
-**依据 7 · 源码核查**：[src/components/flow.js:79-85](https://github.com/QingYunA/answer-me-with-html/blob/053619b917c6bf2e17eae5496d05eb08e10fe889/src/components/flow.js#L79-L85)
-
-将关系交给 flow 渲染。
-
-````text
-  example: '```flow LR\n(User) -> Gateway: HTTPS\nGateway -> Auth & *Service\nService -> [(Database)]\ngroup Backend: Auth, Service\n```',
-  render(text, { args, uid, ui, warn, video, dir: pageDir = 'ltr' }) {
-    const model = parseFlow(text);
-    model.warnings.forEach((w) => warn?.(w));
-    const flowDir = (args.match(/\b(TB|LR|BT|RL)\b/i)?.[1] ?? 'TB').toUpperCase();
-    const html = `<figure class="am-diagram am-flow">${layout(model, DIRS.has(flowDir) ? flowDir : 'TB', uid(), ui, pageDir, video ? undefined : warn)}</figure>`;
-    return withDelta(html, [...model.nodes.values(), ...model.edges, ...model.groups].map((x) => x.state ?? null), { ui, video });
-````
-
-**依据 8 · 源码核查**：[src/components/flow.js:327-334](https://github.com/QingYunA/answer-me-with-html/blob/053619b917c6bf2e17eae5496d05eb08e10fe889/src/components/flow.js#L327-L334)
-
-把模型的边写入 Dagre 图并调用布局。
-
-```text
-  const labels = edges.map((e) => (e.label ? edgeText(e.label) : null));
-  edges.forEach((e, i) => {
-    const size = labels[i];
-    // Dagre reserves 2px more than the drawn label box, as it always did.
-    const label = size ? { label: e.label, width: size.width + 2, height: size.height, labelpos: 'c' } : {};
-    g.setEdge(key.get(e.from), key.get(e.to), label, `e${i}`);
-  });
-  dagre.layout(g, { customOrder: orderRanks });
-```
-
-<a id="research-q03"></a>
-
-<a id="detail-section-13"></a>
-
-### Q03 · 文风与网页安全检查覆盖什么？
-
-**研究主题**：缺陷与关键质疑、工程质量与复用
-
-#### 完整回答
-
-STE 可关闭，strict 会因 STE 警告拒绝渲染。Markdown 正文接 HTML token 过滤，显式 HTML 或 SVG 围栏则先原样返回并记录脚本提示，之后仍走通用图片嵌入。页面 shell 插入 CSP，允许指定脚本哈希，图片用 data URI，同源连接用于重载路径。HTML 或图形提示与 STE 的阻断规则分开。引用源代码会限制工作目录并筛查敏感模式，图片实现明确可读目录外路径，再以类型、大小与敏感目录规则约束。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[src/render.js:59-64](https://github.com/QingYunA/answer-me-with-html/blob/053619b917c6bf2e17eae5496d05eb08e10fe889/src/render.js#L59-L64)
-
-strict 拒绝 STE 警告。
-
-```text
-  const language = resolveLanguage({ declared: doc.meta.lang, previous: previousLanguage, text: source });
-  const warnings = doc.meta.style === 'off' ? [] : lintDoc(doc, language);
-  if (doc.meta.style === 'strict' && warnings.length) {
-    raiseAll(errors); // the draft errors come first: they have to be fixed anyway
-    throw new LintError(warnings);
-  }
-```
-
-**依据 2 · 源码核查**：[src/markdown.js:77-78](https://github.com/QingYunA/answer-me-with-html/blob/053619b917c6bf2e17eae5496d05eb08e10fe889/src/markdown.js#L77-L78)
-
-Markdown 配置过滤 hook。
-
-```text
-marked.use({ hooks: { processAllTokens: (tokens) => filterBlocks(tableOptions(tokens), { lex: (source) => tableOptions(marked.lexer(source)), note }) } });
-inline.use({ hooks: { processAllTokens: (tokens) => filterInline(tokens, note) } });
-```
-
-**依据 3 · 源码核查**：[src/render.js:104-110](https://github.com/QingYunA/answer-me-with-html/blob/053619b917c6bf2e17eae5496d05eb08e10fe889/src/render.js#L104-L110)
-
-围栏结果继续经过图片嵌入。
-
-```text
-function renderBlock(b, ctx) {
-  const { result, notes } = collectHtmlNotes(() => (b.type === 'md' ? `<div class="am-md">${md(b.text, { ui: ctx.ui, interactive: !ctx.video })}</div>` : renderFence(b, ctx)), { math: !ctx.video });
-  noteHtml(b, notes.filter((n) => !n.math), ctx);
-  noteMath(b, notes.filter((n) => n.math), ctx);
-  const out = embedImages(b, result, ctx);
-  noteRemoteImages(b, out, ctx);
-  return out;
-```
-
-**依据 4 · 源码核查**：[src/render.js:171-182](https://github.com/QingYunA/answer-me-with-html/blob/053619b917c6bf2e17eae5496d05eb08e10fe889/src/render.js#L171-L182)
-
-显式围栏返回原文并记录脚本提示。
-
-<details>
-<summary>查看原文（12行）</summary>
-
-```text
-function renderFence(block, ctx) {
-  const { lang, args, text, line } = block;
-  if (RAW_LANGS.has(lang)) {
-    if (lang === 'html' || lang === 'svg') {
-      // Comments and <textarea> are skipped; so is <style> in html, whose content is raw text (in svg its children are parsed).
-      const style = lang === 'html' ? '|<style\\b[^>]*>[\\s\\S]*?(?:<\\/style\\s*>|$)' : '';
-      for (const match of text.matchAll(new RegExp(`<!--[\\s\\S]*?(?:-->|$)|<textarea\\b[^>]*>[\\s\\S]*?(?:<\\/textarea\\s*>|$)${style}|<script\\b`, 'gi'))) {
-        if (match[0].toLowerCase() !== '<script') continue;
-        ctx.stats.htmlWarnings?.push({ line: line + 1 + text.slice(0, match.index).split('\n').length - 1, message: 'this script will not run: the page allows only am\'s own scripts' });
-      }
-    }
-    return text;
-```
-
-</details>
-
-**依据 5 · 源码核查**：[src/render.js:323-333](https://github.com/QingYunA/answer-me-with-html/blob/053619b917c6bf2e17eae5496d05eb08e10fe889/src/render.js#L323-L333)
-
-页面 shell 真实嵌入 CSP。
-
-<details>
-<summary>查看原文（11行）</summary>
-
-```text
-  // The one inline script, as the browser reads it: the policy pins a hash of exactly this text.
-  const interactiveTable = body.includes('<table data-am-table=');
-  const script = `\n${RUNTIME_JS}${interactiveTable ? TABLE_JS : ''}${hasDelta(body) ? DELTA_JS : ''}${update ? UPDATE_JS : ''}${closeAfter ? CLOSE_AFTER_JS : ''}`;
-  return `<!doctype html>
-${rootTag(root)}
-<head>
-<meta charset="utf-8">
-${cspMeta([script], { live: true })}
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generator" content="Answer me with HTML ${VERSION}">
-<title>${esc(meta.title || 'Answer me with HTML')}</title>
-```
-
-</details>
-
-**依据 6 · 源码核查**：[src/csp.js:21-35](https://github.com/QingYunA/answer-me-with-html/blob/053619b917c6bf2e17eae5496d05eb08e10fe889/src/csp.js#L21-L35)
-
-规定脚本哈希、图片和资源策略。
-
-<details>
-<summary>查看原文（15行）</summary>
-
-```text
-// `scripts`: the exact text of each executable inline <script> in the page. connect-src 'self' is for the live-reload EventSource.
-export function cspMeta(scripts, { live = false } = {}) {
-  const hashes = [...scripts, ...(live ? [LIVE_SCRIPT_BODY] : [])].map(scriptHash);
-  const policy = [
-    "default-src 'none'",
-    `script-src ${hashes.join(' ')}`,
-    "style-src 'unsafe-inline'",
-    'img-src data:',
-    'font-src data:',
-    'media-src data:',
-    "connect-src 'self'",
-    "form-action 'none'",
-    "base-uri 'none'",
-  ].join('; ');
-  return `<meta http-equiv="Content-Security-Policy" content="${policy}">`;
-```
-
-</details>
-
-**依据 7 · 源码核查**：[src/cli.js:908-914](https://github.com/QingYunA/answer-me-with-html/blob/053619b917c6bf2e17eae5496d05eb08e10fe889/src/cli.js#L908-L914)
-
-HTML 警告另有报告。
-
-```text
-// Raw HTML the render changed (a placeholder shown as text, a tag or attribute removed). Not STE warnings: they never fail style: strict.
-function printHtmlWarnings(notes = [], print) {
-  const lines = [...new Set([...notes].sort((a, b) => a.line - b.line).map((w) => `L${w.line} [html] ${w.message}`))];
-  if (!lines.length) return;
-  print(`  html ${count(lines.length, 'warning')} (the page differs from the draft here; fix the draft if that is not what you meant):`);
-  lines.slice(0, MAX_LISTED_WARNINGS).forEach((l) => print(`  ${l}`));
-  if (lines.length > MAX_LISTED_WARNINGS) print(`  … ${lines.length - MAX_LISTED_WARNINGS} more`);
-```
-
-**依据 8 · 源码核查**：[src/code.js:89-103](https://github.com/QingYunA/answer-me-with-html/blob/053619b917c6bf2e17eae5496d05eb08e10fe889/src/code.js#L89-L103)
-
-代码文件边界和真实路径检查。
-
-<details>
-<summary>查看原文（15行）</summary>
-
-```text
-// The lines the block quotes, from the file. null when the file does not exist or is outside baseDir.
-// A link is followed first, so the checks run on the file that is read and not on the name the draft gives it.
-function readSlice(ref, range, baseDir) {
-  const written = localPath(ref, baseDir);
-  if (!written) return null;
-  assertNotSecret(ref, relative(baseDir, written), false);
-  let path;
-  try {
-    path = realpathSync(written);
-    const root = realpathSync(baseDir);
-    if (!localPath(path, root)) throw new CodeError(`Code file "${ref}" is a link to a file outside the current folder ${baseDir}; only files inside it are quoted`);
-    assertNotSecret(ref, relative(root, path), true);
-  } catch (err) {
-    if (err instanceof CodeError) throw err;
-    return null;
-```
-
-</details>
-
-**依据 9 · 源码核查**：[src/code.js:114-117](https://github.com/QingYunA/answer-me-with-html/blob/053619b917c6bf2e17eae5496d05eb08e10fe889/src/code.js#L114-L117)
-
-代码文件做内容模式检查。
-
-```text
-  if (size > MAX_FILE_BYTES) throw new CodeError(`"${ref}" is ${(size / 1048576).toFixed(1)} MB; code files up to ${MAX_FILE_BYTES / 1048576} MB are read`);
-  const buf = readFileSync(path);
-  if (buf.includes(0)) throw new CodeError(`"${ref}" is a binary file, not code`);
-  if (SECRET_TEXT.test(buf.toString('utf8'))) throw new CodeError(`"${ref}" looks like it holds a key or a token somewhere in the file; no part of it is embedded. Write a sketch instead`);
-```
-
-**依据 10 · 源码核查**：[src/images.js:68-96](https://github.com/QingYunA/answer-me-with-html/blob/053619b917c6bf2e17eae5496d05eb08e10fe889/src/images.js#L68-L96)
-
-允许根外图片并验证文件类型、尺寸等。
-
-<details>
-<summary>查看原文（29行）</summary>
-
-```text
-// True when a folder on the path holds keys or logins (.ssh, .aws, ...); nothing inside it is embedded.
-const inSecretDir = (path) => path.split(sep).some((part) => SECRET_DIR.has(part));
-
-// The data URI of the file, or null when the file does not exist.
-// Absolute paths outside the project are fine (screenshots live anywhere); what is checked is the real file behind the path.
 function readImage(ref, baseDir) {
   const path = localPath(ref, baseDir);
   const ext = extname(path).toLowerCase();
@@ -607,87 +718,246 @@ function readImage(ref, baseDir) {
   const buf = readFileSync(real);
   if (!MAGIC[type](buf)) throw new ImageError(`"${ref}" is named ${ext} but its content is not ${type === 'image/svg+xml' ? 'SVG' : type.slice(6).toUpperCase()} data; it is not embedded`, ref);
   if (type === 'image/svg+xml' && SECRET_TEXT.test(buf.toString('utf8'))) {
+    throw new ImageError(`"${ref}" looks like it holds a key or a token; it is not embedded`, ref);
+  }
+  return `data:${type};base64,${buf.toString('base64')}`;
+```
+
+</details>
+
+**依据 3 · 源码核查**：[src/csp.js:21-35](https://github.com/QingYunA/answer-me-with-html/blob/dd02b7a5bdb11f8a4fdcb611b20f81f85fb15697/src/csp.js#L21-L35)
+
+脚本哈希和外部资源限制。
+
+<details>
+<summary>查看原文（15行）</summary>
+
+```text
+// `scripts`: the exact text of each executable inline <script> in the page. connect-src 'self' is for the live-reload EventSource.
+export function cspMeta(scripts, { live = false } = {}) {
+  const hashes = [...scripts, ...(live ? [LIVE_SCRIPT_BODY] : [])].map(scriptHash);
+  const policy = [
+    "default-src 'none'",
+    `script-src ${hashes.join(' ')}`,
+    "style-src 'unsafe-inline'",
+    'img-src data:',
+    'font-src data:',
+    'media-src data:',
+    "connect-src 'self'",
+    "form-action 'none'",
+    "base-uri 'none'",
+  ].join('; ');
+  return `<meta http-equiv="Content-Security-Policy" content="${policy}">`;
+```
+
+</details>
+
+**依据 4 · 源码核查**：[src/page.js:28-35](https://github.com/QingYunA/answer-me-with-html/blob/dd02b7a5bdb11f8a4fdcb611b20f81f85fb15697/src/page.js#L28-L35)
+
+页面内携带可回读源稿。
+
+```text
+}
+
+// Must be the page's last textarea, right after the optional audioTag.
+export function sourceTag(source) {
+  return `${SOURCE_OPEN} hidden readonly aria-hidden="true">${esc(source)}</textarea>`;
+}
+
+// Read the envelope back: { source, video, template, theme, mode, style, scale, lang, voice, voiced }. source is null when there is no source draft.
+```
+
+**依据 5 · 源码核查**：[src/runtime/reply.js:10-42](https://github.com/QingYunA/answer-me-with-html/blob/dd02b7a5bdb11f8a4fdcb611b20f81f85fb15697/src/runtime/reply.js#L10-L42)
+
+服务页面可延迟写状态，提交失败不等同显示失败。
+
+<details>
+<summary>查看原文（33行）</summary>
+
+```text
+  const ui = JSON.parse(replyBtn.dataset.ui);
+  const storeKey = `am-reply:${location.pathname}`;
+  // A page served by `am serve` runs without localStorage and the phone may discard its tab, so it keeps the answers on the
+  // server: data-am-save names the write route and data-am-state carries what the server already holds for this page version.
+  const serve = (() => {
+    const { amSave: save, amState: state } = document.body?.dataset ?? {};
+    if (!save) return null;
+    try {
+      return { save, restored: state ? JSON.parse(state) : null };
+    } catch {
+      return { save, restored: null };
+    }
+  })();
+  let saveTimer = null;
+  let pendingPatch = null;
+  const sendSave = (patch) => {
+    fetch(serve.save, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify(patch), keepalive: true })
+      .catch(() => {}); // a page that cannot reach the server keeps its state until it closes, as before
+  };
+  // Typing must not put one request per keystroke on the server; localStorage is written at once, the network follows.
+  const saveSoon = (patch) => {
+    clearTimeout(saveTimer);
+    pendingPatch = patch;
+    saveTimer = setTimeout(() => {
+      pendingPatch = null;
+      sendSave(patch);
+    }, 400);
+  };
+  // A hidden or closing page sends the change it still holds, before the timer can run.
+  const flushSave = () => {
+    if (!pendingPatch) return;
+    clearTimeout(saveTimer);
+    sendSave(pendingPatch);
+```
+
+</details>
+
+**依据 6 · 源码核查**：[src/runtime/reply.js:66-83](https://github.com/QingYunA/answer-me-with-html/blob/dd02b7a5bdb11f8a4fdcb611b20f81f85fb15697/src/runtime/reply.js#L66-L83)
+
+文件页以浏览器存储保留答案与评论。
+
+<details>
+<summary>查看原文（18行）</summary>
+
+```text
+  const load = () => {
+    if (serve?.restored?.reply) return serve.restored.reply;
+    try {
+      return JSON.parse(localStorage.getItem(storeKey)) || {};
+    } catch {
+      return {};
+    }
+  };
+  const save = () => {
+    const state = {
+      asks: Object.fromEntries(asks.map((a) => [keyOf(a), { picked: picked(a), touched: touched.has(a) }])),
+      comments: Object.fromEntries([...boxes].map(([id, box]) => [id, box.value]).filter(([, text]) => text.trim())),
+    };
+    try {
+      localStorage.setItem(storeKey, JSON.stringify(state));
+    } catch {
+      // Storage may be off (private window, file:// policy); answers then last until the page closes.
+    }
+```
+
+</details>
+
+**依据 7 · 源码核查**：[src/serve.js:339-366](https://github.com/QingYunA/answer-me-with-html/blob/dd02b7a5bdb11f8a4fdcb611b20f81f85fb15697/src/serve.js#L339-L366)
+
+重载版本限制与受控写入路由。
+
+<details>
+<summary>查看原文（28行）</summary>
+
+```text
+// The state to hand a page: only the parts it may restore, and only while the page file is the one the state was saved for.
+function restorable(record, version) {
+  if (!record || version === null || record.version !== version) return null;
+  const state = Object.fromEntries(STATE_KEYS.filter((k) => record[k] !== undefined).map((k) => [k, record[k]]));
+  return Object.keys(state).length ? state : null;
+}
+
+// PUT /r/<token>/<file>: the page's own capabilitiy saves its state. OPTIONS answers the preflight a JSON content type triggers.
+async function saveState(req, res, home, secret, file, token, version) {
+  const allow = 'PUT, OPTIONS';
+  const cors = {
+    'Access-Control-Allow-Origin': 'null',
+    'Access-Control-Allow-Methods': allow,
+    'Access-Control-Allow-Headers': 'content-type',
+    'Access-Control-Max-Age': '600',
+  };
+  if (req.method === 'OPTIONS') {
+    res.writeHead(204, { ...HEADERS, ...cors, Allow: allow });
+    return res.end();
+  }
+  if (req.method !== 'PUT') {
+    res.setHeader('Allow', allow);
+    return reply(req, res, 405, 'text/plain; charset=utf-8', 'Method not allowed\n');
+  }
+  // Same request shape as openEvents: a sandboxed page's own fetch arrives with an opaque origin and an empty destination.
+  const { origin, 'sec-fetch-dest': dest } = req.headers;
+  if ((origin !== undefined && origin !== 'null') || (dest !== undefined && dest !== 'empty')) return notFound(req, res);
+  if (!tokenMatches(secret, 'pages', file, token) || version === null) return notFound(req, res);
+```
+
+</details>
+
+**依据 8 · 源码核查**：[src/serve.js:390-406](https://github.com/QingYunA/answer-me-with-html/blob/dd02b7a5bdb11f8a4fdcb611b20f81f85fb15697/src/serve.js#L390-L406)
+
+版本匹配时合并回复和备注，限制大小并在实际保存后应答。
+
+<details>
+<summary>查看原文（17行）</summary>
+
+```text
+  const part = Object.fromEntries(STATE_KEYS.filter((k) => patch[k] !== undefined).map((k) => [k, patch[k]]));
+  if (!Object.keys(part).length) return reply(req, res, 400, 'text/plain; charset=utf-8', 'Nothing to save\n');
+  // A record from another version of the page is dropped rather than merged: its answers name panels that may be gone.
+  const previous = readState(home, token);
+  const base = previous && previous.version === version ? previous : {};
+  // The cap covers the record that is stored, not each patch: reply and remark merge into one.
+  const next = { ...base, ...part, version, file };
+  if (Buffer.byteLength(`${JSON.stringify(next)}\n`) > MAX_STATE_BYTES) {
+    return reply(req, res, 413, 'text/plain; charset=utf-8', 'State too large\n');
+  }
+  try {
+    writeState(home, token, next);
+  } catch {
+    return reply(req, res, 500, 'text/plain; charset=utf-8', 'Cannot save the state\n');
+  }
+  res.writeHead(204, { ...HEADERS, ...cors });
+  return res.end();
 ```
 
 </details>
 
 #### 缺口
 
-- 排版正确、CSP 限制及可解析箭头均无法核对事实。浏览器执行行为、输出被复制或分享后的内容保密性和不可信文稿的覆盖均未实测。
-  **影响**：语义与数据暴露无法据静态检查推断。
-  **进一步探讨**：用可解析错误边、远程资源和样本路径做对照。
+- 未验证目标部署中的草稿保存权限、版本重载及状态回读。
+  **影响**：无法确认讨论状态实际已落盘或适合共享页面链接。
+  **进一步探讨**：用非敏感的两版草稿分别核对文件页和授权服务页的保存、重载及手动复制。
 
 <a id="research-q04"></a>
 
 <a id="detail-section-14"></a>
 
-### Q04 · 试用依赖、文件与退出成本怎样核对？
+### Q04 · 什么情况下值得试用或退回纯文字？
 
-**研究主题**：依赖、兼容与流程、效果与总成本、采用判断
+**研究主题**：效果与总成本、采用判断、新假设与验证
 
 #### 完整回答
 
-源码要求 Node 20+，Skill 说明内含独立脚本。首次试用记录安装与权限核对人时、Node 及 profile 变更。持续记录每题输入与输出 token、渲染和人工核对分钟、页面及草稿占用字节，工具保留可修订草稿。render 失败发生在写入前，旧页仍可用。默认目录权限失败可退到经检查的私有临时目录，目录可能被系统清理；旧页清理权限不足会提示留下，外部 -o 是就地写入，覆盖前需另存。退出可先移除一直生成页面的规则并恢复文字交付，清理前可用 dry-run 盘点受影响页面、视频和草稿；页面内仍带草稿，须按分享和留存要求处理。后台版本查询可关闭，更新另行发起。
+适合经常给团队讲清流程的开发者先用一段不含项目机密的交付样稿，检查流程方向、图文链接和能否在目标阅读端打开。首次需要核对 Node 与宿主技能、处理草稿；持续需要消耗模型输入和渲染资源，实际 token 与人工审阅省时未知；修改失败时保留旧页面并检查临时输出。如果页面无法打开、关键内容没有清楚保留或嵌入素材不适合共享，应改用文字并保留草稿。可进一步试验给每个关键流程节点并排展示证据位置与人工复核标记；用两份带一个错误边的合成讲解比较当前页面与改版的错误发现率，若定位耗时并未下降就不加入该标记。设想尚未验证。
+
+新版可以从页面菜单复制图片、下载 PNG 或打开浏览器打印。复制与下载走同一光栅化流程，但剪贴板被拒绝时只报告失败，不代替用户下载；打印动作也没有确认实际写成 PDF。CLI 的导出另需 Node 22 提供 WebSocket 及可用的 Chromium 系浏览器，并检查输出与 HTML、切片名称碰撞。PDF 和 PNG 是独立阶段，前者可能成功而后者失败，应分别核对实际产物。语音属于明确的另一份视频交付。CLI 可选择配置的语音服务、本地兼容接口、命令行合成或预置音频映射，并在可写时保存朗读缓存。经过外部配置的语音端点会收到朗读文本，因此非敏感样稿也应先确认端点归属；合成失败可使用仅字幕，而解释页根本不需要启用语音。源 HTML 可作为导出失败时的保留交付，配合纯文字退路。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[package.json:22-29](https://github.com/QingYunA/answer-me-with-html/blob/053619b917c6bf2e17eae5496d05eb08e10fe889/package.json#L22-L29)
+**依据 1 · 源码核查**：[src/cli.js:356-375](https://github.com/QingYunA/answer-me-with-html/blob/dd02b7a5bdb11f8a4fdcb611b20f81f85fb15697/src/cli.js#L356-L375)
 
-manifest 声明 Node 版本和 bundle。
-
-```text
-  "dsh": {
-    "bundle": {
-      "patch": "./cordis.patch.yml"
-    }
-  },
-  "engines": {
-    "node": ">=20"
-  },
-```
-
-**依据 2 · 作者声明**：[skills/answer-me-with-html/SKILL.md:59-71](https://github.com/QingYunA/answer-me-with-html/blob/053619b917c6bf2e17eae5496d05eb08e10fe889/skills/answer-me-with-html/SKILL.md#L59-L71)
-
-独立脚本、输出目录和 fallback 的作者说明。
+明确失败、中止与替换顺序。
 
 <details>
-<summary>查看原文（13行）</summary>
-
-````text
-## 2. Workflow (one Bash call)
-
-The CLI is bundled in this skill's directory: `scripts/am.mjs`, a single file with no dependencies to install; it needs only Node.js 20+. If `node` is not found or is older than v20, tell the user, show them the exact command to install the Node.js LTS (macOS `brew install node`, Windows `winget install OpenJS.NodeJS.LTS`, otherwise nvm, which adds lines to the shell profile), and run it only after they agree, then check `node --version` again. If they say no or it still fails, stop and tell them. Below, `am` always means:
-
-```bash
-node "${CLAUDE_SKILL_DIR}/scripts/am.mjs"
-```
-
-In Claude Code, `${CLAUDE_SKILL_DIR}` is replaced with this skill's directory before you read this file, so that command and every path in this file already carry it; run them as written.
-
-On every other host the token is left as it stands or comes out empty. There, before your first command of the turn, write the absolute path of the directory that holds this `SKILL.md` in place of `${CLAUDE_SKILL_DIR}` in every command you run and in every path you read, in this file and in the files under `references/`, and check the path once with `test -f "<that directory>/scripts/am.mjs"`. Do not put the path in a shell variable and use it in a later call: the Bash tool keeps no variable from one call to the next and a file-read tool never expands one, so a `SKILL_DIR` set in one call is empty in the next and the command becomes `/scripts/am.mjs`. The directory is the one holding `SKILL.md` and `scripts/`: `~/.agents/skills/answer-me-with-html` after `npx skills add`, `~/.claude/skills/answer-me-with-html` for a Claude Code skill install, `skills/answer-me-with-html` in the plugin checkout for a plugin install, and the path printed on the host's "Base directory for this skill" line (DeepSeek Harness). If `test -f` fails, that path is not this skill's directory: find the right one before you run anything. If the user installed the `am` command globally, you can also use `am` directly.
-
-Keep the default output; it needs no flag. If the session cannot write to `~/.answer-me-with-html/pages` (a sandbox that allows writes only in the workspace), the CLI saves the page in a private folder in the system temporary folder and says so on a `!` line; the system may clear that folder. Add `-o "<absolute-workspace-path>/.tmp/answers/topic.html"` to `render -` before the heredoc only when the user wants the page in the workspace or the render fails with `Cannot write the page`. `-o` names an HTML file, not a folder; the CLI creates missing parent directories. Use `AM_HOME` only when the whole data directory must move.
-````
-
-</details>
-
-**依据 3 · 源码核查**：[src/cli.js:352-363](https://github.com/QingYunA/answer-me-with-html/blob/053619b917c6bf2e17eae5496d05eb08e10fe889/src/cli.js#L352-L363)
-
-新页写入成功才处理旧路径，按警告决定自动打开。
-
-<details>
-<summary>查看原文（12行）</summary>
+<summary>查看原文（20行）</summary>
 
 ```text
-  const file = outputPath('pages', nameSource(result.meta), opts, ctx);
+  const { theme, mode, style } = config.values;
+  await loadMath(src);
+  let result;
+  try {
+    result = renderDoc(src, { theme: opts.theme, template: opts.template, style: opts.style, mode: opts.mode }, { theme, mode, style }, { themes: ctx.themes, baseDir, codeDir: ctx.io.cwd ?? process.cwd(), update: updateFor(config, ctx), closeAfter: config.values.close_after_reply, colophon: config.values.colophon, scale: config.values.scale });
+  } catch (e) {
+    return reportDraftError(e, src, from, ctx);
+  }
+  const file = outputPath('pages', nameSource(result.meta), opts, ctx, pages);
   if (!file) return 2;
-  const written = emit(result, file, ctx, { fallback: opts.out ? undefined : 'pages' });
+  const written = emit(result, file, ctx, { fallback: opts.out ? undefined : 'pages', pages, modeFrom: replaced });
   if (!written) return 1;
   if (opts.out && !extname(file)) print('! -o names a file without an extension; use .html for an HTML page');
   // Delete the earlier attempt only now: a render that fails above keeps it.
   if (replaced && replaced !== resolve(written)) removeEarlier(replaced, ctx);
   keepDraft(result, src, from, ctx);
-  // A page with STE, code or math warnings is likely to be rendered again, so it opens only when --open asks for it.
+  // A page with STE, code, ref or math warnings is likely to be rendered again, so it opens only when --open asks for it.
   const held = !opts.open && hasRetryWarnings(result) && shouldOpen(opts, ctx.env, config.values);
   if (held) print(`  Not opened because of the warnings; to render again, add --replace ${written}`);
   return finish(written, held ? { ...opts, 'no-open': true } : opts, config, ctx);
@@ -695,331 +965,303 @@ Keep the default output; it needs no flag. If the session cannot write to `~/.an
 
 </details>
 
-**依据 4 · 源码核查**：[src/cli.js:811-825](https://github.com/QingYunA/answer-me-with-html/blob/053619b917c6bf2e17eae5496d05eb08e10fe889/src/cli.js#L811-L825)
+**依据 2 · 源码核查**：[src/render.js:53-69](https://github.com/QingYunA/answer-me-with-html/blob/dd02b7a5bdb11f8a4fdcb611b20f81f85fb15697/src/render.js#L53-L69)
 
-pages 下临时写入再改名，其他路径就地写。
-
-<details>
-<summary>查看原文（15行）</summary>
-
-```text
-// Write a page. A page inside the data directory makes it private first; a page saved elsewhere (-o) leaves its folder alone.
-// A page in pages/ is written to a temp file and renamed over the old one, so am serve (src/serve.js) never reloads a half-written
-// page. Elsewhere it is written in place: a rename would replace a symlink with a plain file and drop the file's mode and hard links.
-function writePage(file, html, env) {
-  const home = resolve(amHome(env));
-  const path = resolve(file);
-  if (path.startsWith(home + sep)) ensureHome(home);
-  mkdirSync(dirname(file), { recursive: true });
-  if (!path.startsWith(join(home, 'pages') + sep)) return writeFileSync(file, html);
-  const tmp = join(dirname(file), `.${basename(file)}.${process.pid}.tmp`);
-  try {
-    writeFileSync(tmp, html);
-    renameOver(tmp, file);
-  } finally {
-    rmSync(tmp, { force: true });
-```
-
-</details>
-
-**依据 5 · 作者声明**：[README.md:190-192](https://github.com/QingYunA/answer-me-with-html/blob/053619b917c6bf2e17eae5496d05eb08e10fe889/README.md#L190-L192)
-
-作者说明更新和清理边界。
-
-```text
-## Updating and cleaning up
-
-Updates are manual. When used, the CLI checks GitHub for a new version in the background at most once a day. If one is available, it prompts the agent at most once every three days; nothing about you is sent. To update, tell your agent "update answer-me-with-html". Pages pile up in `~/.answer-me-with-html/`. Say "clean up the pages", and the agent asks before it deletes anything. Other install methods and every option: [reference](docs/reference.md#updating-and-cleaning-up).
-```
-
-**依据 6 · 源码核查**：[src/update.js:78-79](https://github.com/QingYunA/answer-me-with-html/blob/053619b917c6bf2e17eae5496d05eb08e10fe889/src/update.js#L78-L79)
-
-版本检查配置及环境开关。
-
-```text
-// update_check off, CI and AM_NO_UPDATE_CHECK each turn off both the background check and the update notice.
-export const updateEnabled = (env, config) => !(config.update_check === false || env.CI || env.AM_NO_UPDATE_CHECK);
-```
-
-**依据 7 · 源码核查**：[src/update.js:96-108](https://github.com/QingYunA/answer-me-with-html/blob/053619b917c6bf2e17eae5496d05eb08e10fe889/src/update.js#L96-L108)
-
-版本检查频率和进程异常分支。
+解析质量检查不覆盖事实判断。
 
 <details>
-<summary>查看原文（13行）</summary>
+<summary>查看原文（17行）</summary>
 
 ```text
-export function shouldCheckUpdate(state, env, config, now = Date.now()) {
-  if (!updateEnabled(env, config)) return false;
-  return !state.lastUpdateCheck || now - state.lastUpdateCheck >= UPDATE.checkEveryDays * DAY;
-}
+  const { doc: parsed, errors } = parseDocLoose(source, { defaults, choices });
+  const meta = applyOverrides(parsed.meta, overrides, { ...CHOICES, ...choices });
+  if (meta.template === 'video') throw new ParseError('template: video is a video draft; render it with am video', 0);
+  const problem = themes.problem(meta.theme, 'page');
+  if (problem) throw new ParseError(problem, 0);
+  // theme: auto becomes a real theme here, so the page, the summary and later patches name the theme that was used.
+  const doc = { ...parsed, meta: meta.theme === AUTO ? { ...meta, theme: pickTheme({ scope: 'page', template: meta.template, visuals: hasVisuals(parsed) }) } : meta };
 
-export function spawnUpdateCheck(home, scriptPath) {
-  writeState(home, { lastUpdateCheck: Date.now() });
-  try {
-    spawn(process.execPath, [scriptPath, '__update-check'], { detached: true, stdio: 'ignore', env: { ...process.env, AM_HOME: home } })
-      .on('error', () => {})
-      .unref();
-  } catch {
-    // A failed background check does not affect normal use.
-```
-
-</details>
-
-**依据 8 · 源码核查**：[src/update.js:114-131](https://github.com/QingYunA/answer-me-with-html/blob/053619b917c6bf2e17eae5496d05eb08e10fe889/src/update.js#L114-L131)
-
-实际 fetch、超时与失败。
-
-<details>
-<summary>查看原文（18行）</summary>
-
-```text
-export async function runUpdateCheck(home, fetchImpl = fetch) {
-  try {
-    const { version } = await fetchJson(fetchImpl, UPDATE.url);
-    if (!parseVersion(version)) return null;
-    const latest = version.trim();
-    // The highlights are optional: a missing or malformed file leaves the version check as it was.
-    const highlights = parseHighlights(await fetchJson(fetchImpl, UPDATE.highlightsUrl).catch(() => null), latest);
-    writeState(home, { latestVersion: latest, latestHighlights: highlights, lastUpdateCheck: Date.now() });
-    return latest;
-  } catch {
-    return null;
+  const language = resolveLanguage({ declared: doc.meta.lang, previous: previousLanguage, text: source });
+  const warnings = doc.meta.style === 'off' ? [] : lintDoc(doc, language);
+  if (doc.meta.style === 'strict' && warnings.length) {
+    raiseAll(errors); // the draft errors come first: they have to be fixed anyway
+    throw new LintError(warnings);
   }
-}
 
-async function fetchJson(fetchImpl, url) {
-  const res = await fetchImpl(url, { signal: AbortSignal.timeout(UPDATE.timeoutMs) });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return res.json();
+  // path:line spans in prose are checked against the folder code blocks read from, when the caller names one (am render, am patch).
+  const refWarnings = codeDir ? checkRefs([...doc.intro, ...doc.panels.flatMap((p) => p.blocks)], { baseDir: codeDir }) : [];
 ```
 
 </details>
 
-**依据 9 · 源码核查**：[src/cli.js:422-435](https://github.com/QingYunA/answer-me-with-html/blob/053619b917c6bf2e17eae5496d05eb08e10fe889/src/cli.js#L422-L435)
+**依据 3 · 源码核查**：[src/steps.js:39-59](https://github.com/QingYunA/answer-me-with-html/blob/dd02b7a5bdb11f8a4fdcb611b20f81f85fb15697/src/steps.js#L39-L59)
 
-警告时留存 stdin 草稿，修正后删除临时草稿，页面仍带源稿。
+已有步骤可作为对照单元。
 
 <details>
-<summary>查看原文（14行）</summary>
+<summary>查看原文（21行）</summary>
 
 ```text
-// After a render that wrote a page: a stdin draft with warnings is saved for the fix-and-render-again round; a draft file in drafts/
-// that renders clean is deleted (the page keeps the source in #am-source).
-function keepDraft(result, src, from, ctx) {
-  const warned = hasWarnings(result);
-  if (from?.stdin && warned) {
-    const saved = saveDraft(src, ctx);
-    if (saved) ctx.print(`  draft: ${saved}`);
-  } else if (from?.file && !warned && isKeptDraft(from.file, ctx)) {
+// Explain mode (no code block): "Place order: The customer pays." → { item, head, note, line }. There are no line numbers, so the item is
+// everything before the first colon, and it may end in a number ("Step 2").
+function parseExplained(text, line) {
+  noImage(text, line);
+  const colon = text.indexOf(':');
+  if (colon < 0) throw new ComponentError(`steps: write each step as ${EXPLAIN_FORM}, for example "Start: Begin here."`, line);
+  const item = text.slice(0, colon).trim();
+  if (!item) throw new ComponentError(`steps: write the item before its explanation; ${EXPLAIN_FORM}`, line);
+  return { item, head: item, note: text.slice(colon + 1).trim(), line };
+}
+
+// mode: 'code' (a step names lines of the code block) or 'explain' (a step is an item and its explanation).
+export function parseSteps(text, mode = 'code') {
+  const parse = mode === 'explain' ? parseExplained : parseStep;
+  const steps = contentLines(text).map((l) => parse(l.text, l.line));
+  if (!steps.length) throw new ComponentError(`steps: write at least one step, as ${mode === 'explain' ? EXPLAIN_FORM : FORM}`, 1);
+  return steps;
+}
+
+// An item is matched by its text. Backticks and runs of spaces do not count, so `parse()` in a tree label is found by parse().
+export const normalize = (text) => String(text).replace(/`/g, '').replace(/\s+/g, ' ').trim();
+```
+
+</details>
+
+**依据 4 · 源码核查**：[src/runtime/export-menu.js:261-284](https://github.com/QingYunA/answer-me-with-html/blob/dd02b7a5bdb11f8a4fdcb611b20f81f85fb15697/src/runtime/export-menu.js#L261-L284)
+
+图片复制、下载和错误通知各自处理。
+
+<details>
+<summary>查看原文（24行）</summary>
+
+```text
+  // Start rasterizing, then hand the pending blob to ClipboardItem and write within the same click task so the browser keeps the
+  // user's activation. Awaiting the raster first would spend it, and the write would be rejected. The write can be refused at once
+  // while the page is still being drawn; wait for both to settle, so a retry cannot start a second rasterization beside the first.
+  const copy = async () => {
+    const blobPromise = rasterize();
+    const written = (async () => {
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': blobPromise })]);
+    })();
+    const [write] = await Promise.allSettled([written, blobPromise]);
+    if (write.status === 'rejected') throw write.reason;
+  };
+  const save = async () => { download(await rasterize()); };
+
+  async function run(work, done) {
+    busy = true;
+    sync();
+    say(text.working, false);
     try {
-      rmSync(from.file, { force: true });
+      await work();
+      say(done, true);
     } catch (e) {
-      ctx.fail(`! Kept the draft ${from.file} (${e.code ?? e.message})`);
+      console.error('[am] export failed', e);
+      say(text.failed, true);
+    } finally {
+```
+
+</details>
+
+**依据 5 · 源码核查**：[src/runtime/export-menu.js:357-364](https://github.com/QingYunA/answer-me-with-html/blob/dd02b7a5bdb11f8a4fdcb611b20f81f85fb15697/src/runtime/export-menu.js#L357-L364)
+
+PDF 菜单启动打印而非确认生成文件。
+
+```text
+  menu.addEventListener('click', (e) => {
+    const el = e.target.closest('[data-export]');
+    if (!el || el.getAttribute('aria-disabled') === 'true') return;
+    close();
+    if (el === pdfItem) window.print();
+    else if (el === copyItem) run(copy, text.copied);
+    else run(save, text.saved);
+  });
+```
+
+**依据 6 · 源码核查**：[src/export.js:59-80](https://github.com/QingYunA/answer-me-with-html/blob/dd02b7a5bdb11f8a4fdcb611b20f81f85fb15697/src/export.js#L59-L80)
+
+CLI 的运行依赖和输出碰撞检查。
+
+<details>
+<summary>查看原文（22行）</summary>
+
+```text
+export async function exportPage(file, { pdf, png, env = process.env, onFile = () => {}, onWarn = () => {} } = {}) {
+  if (typeof WebSocket === 'undefined') throw new ExportError('Export needs Node.js 22 or later (built-in WebSocket)');
+  // The page holds the source draft in #am-source, so writing the PDF over it would lose the draft.
+  if (pdf && existsSync(pdf) && sameFile(pdf, file)) {
+    throw new ExportError(`The PDF ${pdf} is the input page: choose another file name`);
+  }
+  // A PDF named like a PNG slice in the --png folder would be overwritten by that slice, or removed afterwards as a
+  // stale slice. Compare the directories by path and by identity: a symlink to the folder is the same folder.
+  if (pdf && png && sameDirectory(dirname(pdf), png) && isSliceOf(basename(pdf), sliceName(file))) {
+    throw new ExportError(`The PDF ${pdf} has the name of a PNG slice in ${png}: choose another file name`);
+  }
+  // A dangling symlink has no target to compare, so check the name it points at: writing would create that slice file.
+  if (pdf && png && lstatSync(pdf, { throwIfNoEntry: false })?.isSymbolicLink()) {
+    const target = resolve(dirname(pdf), readlinkSync(pdf));
+    if (sameDirectory(dirname(target), png) && isSliceOf(basename(target), sliceName(file))) {
+      throw new ExportError(`The PDF ${pdf} has the name of a PNG slice in ${png}: choose another file name`);
     }
   }
+  // Check existing links before writing PDF bytes through them into a PNG slice.
+  if (pdf && png && existsSync(pdf)) checkPdfCollision(file, pdf, png);
+  const chrome = findChrome(env);
+  if (!chrome) throw new ExportError('No Chrome / Chromium / Edge found. Set the browser path with the AM_CHROME environment variable');
 ```
 
 </details>
 
-**依据 10 · 源码核查**：[src/cli.js:844-870](https://github.com/QingYunA/answer-me-with-html/blob/053619b917c6bf2e17eae5496d05eb08e10fe889/src/cli.js#L844-L870)
+**依据 7 · 源码核查**：[src/export.js:92-118](https://github.com/QingYunA/answer-me-with-html/blob/dd02b7a5bdb11f8a4fdcb611b20f81f85fb15697/src/export.js#L92-L118)
 
-默认目录权限退让和旧页删除失败的提示。
+PDF 和切片依次产出并在退出关闭页面。
 
 <details>
 <summary>查看原文（27行）</summary>
 
 ```text
+  const page = await openPage(pathToFileURL(file).href, {
+    env,
+    chromePath: chrome,
+    width: VIEWPORT,
+    height: 900,
+    deviceScaleFactor: DEVICE_SCALE,
+    media: 'screen',
+  });
+  const written = [];
   try {
-    writePage(file, html, env);
-    return { file };
-  } catch (e) {
-    if (!isDenied(e)) throw e;
-    if (!(fallback && inHome)) return refuse(file, e), null;
-    const spare = join(tempHome(), fallback, basename(file));
-    try {
-      checkedTempHome({ create: true });
-      writePage(spare, html, env);
-      return { file: spare, notice: `  ! ${home} is not writable (${e.code}): saved in the temporary folder, which the system may clear` };
-    } catch (t) {
-      if (t instanceof UnsafeTempHome) fail(`✗ Cannot write the page: ${home} is not writable (${e.code}) and ${t.dir} is not a private folder of this user. Give -o a file in a folder this session can write to`);
-      else if (isDenied(t)) refuse(spare, t);
-      else throw t;
-      return null;
+    if (pdf) {
+      const writtenPdf = await writePdf(page, pdf);
+      // Once the PDF exists, identity catches links and case aliases on macOS / Windows, including parents that
+      // were missing during preflight. Check before any PNG can overwrite the PDF or cleanup can unlink its target.
+      if (png) checkPdfCollision(file, pdf, png);
+      written.push(writtenPdf);
+      onFile(writtenPdf);
     }
+    if (png) {
+      const writtenPngs = await writePngSlices(page, file, png, onWarn, inputStat);
+      written.push(...writtenPngs);
+      writtenPngs.forEach(onFile);
+    }
+  } finally {
+    await page.close();
   }
-}
-
-// The earlier page of --replace goes away once the new one is written. A folder that cannot be changed keeps it, with one line.
-function removeEarlier(file, { fail }) {
-  try {
-    rmSync(file, { force: true });
-  } catch (e) {
-    if (!isDenied(e)) throw e;
-    fail(`! Kept the earlier page ${file} (permission denied, ${e.code})`);
+  return written;
 ```
 
 </details>
 
-**依据 11 · 源码核查**：[src/cli.js:957-975](https://github.com/QingYunA/answer-me-with-html/blob/053619b917c6bf2e17eae5496d05eb08e10fe889/src/cli.js#L957-L975)
+**依据 8 · 源码核查**：[src/video/tts.js:32-49](https://github.com/QingYunA/answer-me-with-html/blob/dd02b7a5bdb11f8a4fdcb611b20f81f85fb15697/src/video/tts.js#L32-L49)
 
-清理支持 dry-run，报告占用和删除范围。
+语音供应商选择区分显式、本机与自动。
 
 <details>
-<summary>查看原文（19行）</summary>
+<summary>查看原文（18行）</summary>
 
 ```text
-function cmdClean(opts, { print, fail, env }) {
-  if (opts.days !== undefined && !/^\d+$/.test(opts.days.trim())) {
-    fail('✗ --days needs a non-negative integer');
-    return 2;
+// Pick the voice-over actually used. Returns { name, synth(text) → Int16Array } or null (captions only).
+export function pickProvider(choice, env, { platform = process.platform, which = hasCommand, timeoutMs = LOCAL_TIMEOUT_MS } = {}) {
+  const eleven = () => elevenLabs(env);
+  const system = () => systemVoice(platform, which);
+  if (choice === 'off') return null;
+  if (choice === 'elevenlabs') {
+    if (!env.ELEVENLABS_API_KEY) throw new TtsError('voice=elevenlabs needs the ELEVENLABS_API_KEY environment variable');
+    return eleven();
   }
-  const days = opts.days === undefined ? CLEAN.days : Number(opts.days);
-  const home = amHome(env);
-  const before = usage(home);
-  // The temporary folder holds pages written while the data directory was not writable. Only a folder that exists and is private.
-  const temp = existingTempHome();
-  const tempBefore = temp && usage(temp);
-  const dry = Boolean(opts['dry-run']);
-  const r = clean(home, { days, all: Boolean(opts.all), dryRun: dry, temp });
-  const scope = opts.all ? 'all pages, videos and drafts' : `pages, videos and drafts older than ${count(days, 'day')}`;
-  print(`Data directory: ${home} (${mb(before.total)} in total: ${count(before.pages.count, 'page')}, ${count(before.videos.count, 'video')}, ${mb(before.cache.bytes)} voice-over cache)`);
-  if (temp) print(`Temporary folder: ${temp} (${mb(tempBefore.total)} in total: ${count(tempBefore.pages.count, 'page')}, ${count(tempBefore.videos.count, 'video')})`);
-  print(dry
-    ? `Would delete ${count(r.files, 'file')}, freeing ${mb(r.bytes)} (${scope} + voice-over cache). Run without --dry-run to delete.`
-    : `✓ Deleted ${count(r.files, 'file')}, freeing ${mb(r.bytes)} (${scope} + voice-over cache). Settings were kept.`);
+  if (choice === 'local') return localSpeech(env);
+  if (choice === 'cmd') return commandVoice(env, { which, timeoutMs });
+  if (choice === 'system') {
+    const p = system();
+    if (!p) throw new TtsError('No system TTS found: macOS has say built in; on Linux install espeak-ng');
+    return p;
+  }
+  if (env.ELEVENLABS_API_KEY) return eleven();
+  return system();
 ```
 
 </details>
 
-**依据 12 · 源码核查**：[src/render.js:347-349](https://github.com/QingYunA/answer-me-with-html/blob/053619b917c6bf2e17eae5496d05eb08e10fe889/src/render.js#L347-L349)
+**依据 9 · 源码核查**：[src/video/tts.js:106-116](https://github.com/QingYunA/answer-me-with-html/blob/dd02b7a5bdb11f8a4fdcb611b20f81f85fb15697/src/video/tts.js#L106-L116)
 
-页面写入源草稿。
-
-```text
-${notice.popover}${colophon ? withColophon(body, language) : body}
-${lightboxShell(ui, body.includes('class="am-diagram'))}${sourceTag(source)}
-<script>${script}</script>
-```
-
-**依据 13 · 作者声明**：[README.md:182-192](https://github.com/QingYunA/answer-me-with-html/blob/053619b917c6bf2e17eae5496d05eb08e10fe889/README.md#L182-L192)
-
-一直生成页面的规则可移除，清理与更新由用户发起。
+语音接口会接收朗读文本。
 
 <details>
 <summary>查看原文（11行）</summary>
 
 ```text
-With always-on mode, **every conclusion comes with a page**: whenever the agent gives a conclusion, summary, plan or comparison, even a short one, it adds a small page with 2 to 4 panels and puts the path at the end of the reply. These pages never pop open, so they don't interrupt you. Casual chat and replies with no conclusion stay as they are. Claude Code makes no pages in plan mode.
-
-It is off by default. We recommend it: you stop asking for pages, and short answers read as well as long ones. Pages pile up in `~/.answer-me-with-html/`; clear them with `am clean`. To turn it on, paste this to your agent so it writes the rule into its rules file, such as `~/.claude/CLAUDE.md` or `AGENTS.md`:
-
-> Turn on always-on mode for Answer me with HTML: add a global rule — "[answer-me-with-html always-on] Whenever a reply gives a conclusion, summary, plan, comparison, review or explanation, even a short one, also make a page with the answer-me-with-html skill (2 to 4 panels for routine answers), render it with --no-open before you write the reply, and end the reply with the page link in the format SKILL.md specifies for your host. Skip casual chat, one- or two-sentence replies with no conclusion, pure command output, and requests for plain text. An internal report to another agent is not a user reply: return the findings and evidence the parent asked for, and make no page unless the task explicitly asks for one."
-
-To turn it off, delete that rule. Want fewer pages instead? See [less proactive](docs/reference.md#less-proactive).
-
-## Updating and cleaning up
-
-Updates are manual. When used, the CLI checks GitHub for a new version in the background at most once a day. If one is available, it prompts the agent at most once every three days; nothing about you is sent. To update, tell your agent "update answer-me-with-html". Pages pile up in `~/.answer-me-with-html/`. Say "clean up the pages", and the agent asks before it deletes anything. Other install methods and every option: [reference](docs/reference.md#updating-and-cleaning-up).
+  const headers = { 'content-type': 'application/json', ...(env.AM_TTS_API_KEY ? { authorization: `Bearer ${env.AM_TTS_API_KEY}` } : {}) };
+  const request = async (text) => {
+    const signal = AbortSignal.timeout(LOCAL_TIMEOUT_MS);
+    const why = (e) => (signal.aborted ? `not finished within ${LOCAL_TIMEOUT_MS / 1000} seconds` : e.message);
+    let res;
+    try {
+      res = await fetch(url, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ ...body, input: text }),
+        signal,
 ```
 
 </details>
 
-#### 缺口
+**依据 10 · 源码核查**：[src/cli.js:695-703](https://github.com/QingYunA/answer-me-with-html/blob/dd02b7a5bdb11f8a4fdcb611b20f81f85fb15697/src/cli.js#L695-L703)
 
-- 本轮无 DSH 实际加载、文件写入、浏览器与恢复试用，缺各阶段人时、空间、账单及失败频率。
-  **影响**：无法量化日常和退出负担，临时路径与留下的旧页可能造成阅读版本混淆。
-  **进一步探讨**：用同题保存渲染前后的文件清单及字节，记录首次设置、日常核对和人为制造一次写入或清理失败的恢复时间，再按实际留存需要盘点退出。
-
-<a id="research-q05"></a>
-
-<a id="detail-section-15"></a>
-
-### Q05 · 给关键图关系单独核对是否有收益？
-
-**研究主题**：新假设与验证
-
-#### 完整回答
-
-已有 flow 的图数据含起点、终点和标签，代码围栏可读取指定文件和行，二者可分别显示。可试验在高风险箭头旁增加可展开的证据定位和人工核对状态，并区分未核对和核对失败。用同一批解释页分别计数错误方向、无来源箭头和定位所需时间，兼计草稿增长。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[src/components/flow.js:79-85](https://github.com/QingYunA/answer-me-with-html/blob/053619b917c6bf2e17eae5496d05eb08e10fe889/src/components/flow.js#L79-L85)
-
-实际组件解析与绘制顺序。
-
-````text
-  example: '```flow LR\n(User) -> Gateway: HTTPS\nGateway -> Auth & *Service\nService -> [(Database)]\ngroup Backend: Auth, Service\n```',
-  render(text, { args, uid, ui, warn, video, dir: pageDir = 'ltr' }) {
-    const model = parseFlow(text);
-    model.warnings.forEach((w) => warn?.(w));
-    const flowDir = (args.match(/\b(TB|LR|BT|RL)\b/i)?.[1] ?? 'TB').toUpperCase();
-    const html = `<figure class="am-diagram am-flow">${layout(model, DIRS.has(flowDir) ? flowDir : 'TB', uid(), ui, pageDir, video ? undefined : warn)}</figure>`;
-    return withDelta(html, [...model.nodes.values(), ...model.edges, ...model.groups].map((x) => x.state ?? null), { ui, video });
-````
-
-**依据 2 · 源码核查**：[src/components/flow.js:327-334](https://github.com/QingYunA/answer-me-with-html/blob/053619b917c6bf2e17eae5496d05eb08e10fe889/src/components/flow.js#L327-L334)
-
-边数据传给布局，不核验边事实。
+合成失败能走纯字幕退路。
 
 ```text
-  const labels = edges.map((e) => (e.label ? edgeText(e.label) : null));
-  edges.forEach((e, i) => {
-    const size = labels[i];
-    // Dagre reserves 2px more than the drawn label box, as it always did.
-    const label = size ? { label: e.label, width: size.width + 2, height: size.height, labelpos: 'c' } : {};
-    g.setEdge(key.get(e.from), key.get(e.to), label, `e${i}`);
-  });
-  dagre.layout(g, { customOrder: orderRanks });
+  let file = opts.out ? outputPath('videos', '', opts, ctx) : null;
+  if (opts.out && !file) return 2;
+  let result;
+  try {
+    result = await buildVideo(src, voice, opts, config, ctx);
+  } catch (e) {
+    if (!(e instanceof TtsError)) return reportDraftError(e, src, from, ctx);
+    fail(`✗ Voice-over failed: ${e.message}. ${opts['audio-map'] === undefined ? 'Add --voice off' : 'Remove --audio-map and add --voice off'} for captions only`);
+    return 1;
 ```
 
-**依据 3 · 源码核查**：[src/code.js:64-71](https://github.com/QingYunA/answer-me-with-html/blob/053619b917c6bf2e17eae5496d05eb08e10fe889/src/code.js#L64-L71)
+**依据 11 · 源码核查**：[src/cli.js:736-761](https://github.com/QingYunA/answer-me-with-html/blob/dd02b7a5bdb11f8a4fdcb611b20f81f85fb15697/src/cli.js#L736-L761)
 
-接受代码文件与行范围参数。
-
-```text
-export function parseCodeArgs(args, diff = false) {
-  const attrs = parseAttrs(args);
-  const keys = diff ? DIFF_KEYS : KEYS;
-  for (const [key, value] of Object.entries(attrs)) {
-    if (value !== true && !keys.has(key)) throw new CodeError(`unknown code block setting "${key}"; use ${[...keys].join(', ')}`, 0, diff ? DIFF_EXAMPLE : CODE_EXAMPLE);
-  }
-  const text = (key) => (typeof attrs[key] === 'string' || typeof attrs[key] === 'number' ? String(attrs[key]) : undefined);
-  return { src: text('src'), lines: text('lines'), hl: text('hl'), title: text('title'), start: text('start'), file: text('file') };
-```
-
-**依据 4 · 源码核查**：[src/code.js:89-103](https://github.com/QingYunA/answer-me-with-html/blob/053619b917c6bf2e17eae5496d05eb08e10fe889/src/code.js#L89-L103)
-
-文件约束与真实路径检查。
+预设音频、可选服务和语音缓存。
 
 <details>
-<summary>查看原文（15行）</summary>
+<summary>查看原文（26行）</summary>
 
 ```text
-// The lines the block quotes, from the file. null when the file does not exist or is outside baseDir.
-// A link is followed first, so the checks run on the file that is read and not on the name the draft gives it.
-function readSlice(ref, range, baseDir) {
-  const written = localPath(ref, baseDir);
-  if (!written) return null;
-  assertNotSecret(ref, relative(baseDir, written), false);
-  let path;
+async function buildVideo(src, voice, opts, config, { fail, env, io, themes }) {
+  const provider = opts['audio-map'] !== undefined
+    ? audioMapProvider(resolve(io.cwd ?? process.cwd(), opts['audio-map']))
+    : io.ttsProvider !== undefined ? io.ttsProvider : pickProvider(voice, env);
+  const result = await renderVideo(src, {
+    provider,
+    cacheDir: provider ? narrationCache(amHome(env)) : undefined,
+    defaults: { style: config.values.style, theme: config.values.theme, mode: config.values.mode },
+    overrides: { style: opts.style, theme: opts.theme, mode: opts.mode },
+    previousLanguage: opts.previousLanguage,
+    onProgress: (msg) => fail(`  ${msg}`),
+    themes,
+  });
+  return { ...result, voiceName: voiceSummary(provider, result.captionsOnly) };
+}
+
+// The narration cache lives in the data directory. A data directory the session may not write to gives no cache: the video is
+// still made, and a render after it synthesizes every line again.
+function narrationCache(home) {
   try {
-    path = realpathSync(written);
-    const root = realpathSync(baseDir);
-    if (!localPath(path, root)) throw new CodeError(`Code file "${ref}" is a link to a file outside the current folder ${baseDir}; only files inside it are quoted`);
-    assertNotSecret(ref, relative(root, path), true);
-  } catch (err) {
-    if (err instanceof CodeError) throw err;
-    return null;
+    ensureHome(home);
+  } catch (e) {
+    if (!isDenied(e)) throw e;
+    return undefined;
+  }
+  return join(home, 'cache', 'tts');
 ```
 
 </details>
 
 #### 缺口
 
-- 这是增量假设。如果审阅者在现有图和代码块之间同样快地发现错误，或维护引用耗时抵消收益，收据不应推广。
-  **影响**：审核增量收益未知。
-  **进一步探讨**：盲测发现错误边的时间和引用开销。
+- 未执行同版本导出、配音或真实阅读流程，不掌握处理时长和模型账单。
+  **影响**：浏览预览、打印通知或复制提示均不足以确认最终 PDF、PNG、音频和实际交付成本。
+  **进一步探讨**：用非敏感本地文稿单独核对输出文件、字幕退路、读者复核和总耗时。
 
-[返回分类](../../views/categories/CONTENT-CREATION.md) · [返回首页](../../../README.md)
+[返回分类](../../views/categories/RESEARCH-KNOWLEDGE.md) · [返回首页](../../../README.md)
