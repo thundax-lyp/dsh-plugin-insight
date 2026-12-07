@@ -1,34 +1,44 @@
 {
     "repository": "flymysql/dsh-remote",
     "repository_id": 1333787962,
-    "captured_at": "2026-12-01T04:48:20.777Z",
-    "window_start": "2026-11-01T04:48:20.777Z",
-    "stars": 377,
-    "pushed_at": "2026-11-30T18:10:43Z",
+    "captured_at": "2026-12-07T06:43:32.995Z",
+    "window_start": "2026-11-07T06:43:32.995Z",
+    "stars": 401,
+    "pushed_at": "2026-12-06T05:45:20Z",
     "issues": {
-        "open": 1,
-        "closed": 164,
-        "created_30d": 113,
-        "closed_30d": 112,
-        "updated_30d": 114
+        "open": 4,
+        "closed": 173,
+        "created_30d": 120,
+        "closed_30d": 118,
+        "updated_30d": 123
     },
     "errors": [],
     "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-06T18:31:28.122Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "e072f63d84f44da6f98e25e9a7c02302c98ef721",
+        "blob_sha": "db598ee326cb6d861291f4b77aa70bff261e4c8e",
+        "errors_blob_sha": "69390855a5a29782027f9ed37ecb3caa0bbbceda",
+        "latest_error": null
+    },
     "npm": {
         "package_name": "dsh-remote",
-        "captured_at": "2026-11-30T13:50:01.118Z",
-        "window_start": "2026-10-31",
-        "window_end": "2026-11-29",
-        "downloads_30d": 399784,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-31:2026-11-29/dsh-remote",
+        "captured_at": "2026-12-06T07:40:49.246Z",
+        "window_start": "2026-11-06",
+        "window_end": "2026-12-05",
+        "downloads_30d": 513718,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-06:2026-12-05/dsh-remote",
         "error": null,
         "publication": {
             "first_published_at": "2026-08-14T04:29:35.533Z",
-            "captured_at": "2026-11-30T13:50:01.118Z",
+            "captured_at": "2026-12-06T07:40:49.246Z",
             "source_url": "https://registry.npmjs.org/dsh-remote",
             "error": null,
-            "latest_version": "1.6.4",
-            "latest_published_at": "2026-11-30T04:58:34.681Z",
+            "latest_version": "1.6.7",
+            "latest_published_at": "2026-12-03T17:03:21.536Z",
             "latest_error": null
         }
     }

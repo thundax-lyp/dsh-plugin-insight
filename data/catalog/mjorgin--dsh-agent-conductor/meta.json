@@ -1,0 +1,62 @@
+{
+    "repository": "MJorgin/dsh-agent-conductor",
+    "repository_id": 1335177841,
+    "captured_at": "2026-12-07T06:43:32.995Z",
+    "window_start": "2026-11-07T06:43:32.995Z",
+    "stars": 20,
+    "pushed_at": "2026-12-04T08:44:16Z",
+    "issues": {
+        "open": 0,
+        "closed": null,
+        "created_30d": null,
+        "closed_30d": null,
+        "updated_30d": null
+    },
+    "errors": [
+        {
+            "target": "closed",
+            "message": "GitHub request failed for search/issues?q=repo%3AMJorgin%2Fdsh-agent-conductor%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID D17C:11656B:29AD4C0:75786A9:6B16579B and timestamp 2026-12-07 06:52:12 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "created_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3AMJorgin%2Fdsh-agent-conductor%20is%3Aissue%20created%3A2026-11-07T06%3A43%3A32.995Z..2026-12-07T06%3A43%3A32.995Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID D1D0:3BDC8E:1B050EC:4BD6A90:6B16579E and timestamp 2026-12-07 06:52:14 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3AMJorgin%2Fdsh-agent-conductor%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-07T06%3A43%3A32.995Z..2026-12-07T06%3A43%3A32.995Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID D214:2C11A7:1B83DC2:4D47C4C:6B16579F and timestamp 2026-12-07 06:52:16 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3AMJorgin%2Fdsh-agent-conductor%20is%3Aissue%20updated%3A2026-11-07T06%3A43%3A32.995Z..2026-12-07T06%3A43%3A32.995Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID D264:2C11A7:1B84849:4D49A49:6B1657A2 and timestamp 2026-12-07 06:52:18 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-06T18:31:28.122Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "e072f63d84f44da6f98e25e9a7c02302c98ef721",
+        "blob_sha": "db598ee326cb6d861291f4b77aa70bff261e4c8e",
+        "errors_blob_sha": "69390855a5a29782027f9ed37ecb3caa0bbbceda",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-agent-conductor",
+        "captured_at": "2026-12-07T00:18:29.306Z",
+        "window_start": "2026-11-07",
+        "window_end": "2026-12-06",
+        "downloads_30d": 1922,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-07:2026-12-06/dsh-agent-conductor",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-10-30T05:47:34.866Z",
+            "captured_at": "2026-12-07T00:18:29.306Z",
+            "source_url": "https://registry.npmjs.org/dsh-agent-conductor",
+            "error": null,
+            "latest_version": "0.4.1",
+            "latest_published_at": "2026-11-17T03:18:38.226Z",
+            "latest_error": null
+        }
+    }
+}

@@ -1,0 +1,66 @@
+{
+    "repository": "panqing0313/dsh-plugin-weixin",
+    "repository_id": 1418389321,
+    "captured_at": "2026-12-07T06:43:32.995Z",
+    "window_start": "2026-11-07T06:43:32.995Z",
+    "stars": 25,
+    "pushed_at": "2026-11-29T07:16:26Z",
+    "issues": {
+        "open": null,
+        "closed": null,
+        "created_30d": null,
+        "closed_30d": null,
+        "updated_30d": null
+    },
+    "errors": [
+        {
+            "target": "open",
+            "message": "GitHub request failed for search/issues?q=repo%3Apanqing0313%2Fdsh-plugin-weixin%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID C3B2:3DAB88:280C01B:71B96F9:6B16572D and timestamp 2026-12-07 06:50:21 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed",
+            "message": "GitHub request failed for search/issues?q=repo%3Apanqing0313%2Fdsh-plugin-weixin%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID C3D6:54852:463E072:C71B367:6B16572F and timestamp 2026-12-07 06:50:24 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "created_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Apanqing0313%2Fdsh-plugin-weixin%20is%3Aissue%20created%3A2026-11-07T06%3A43%3A32.995Z..2026-12-07T06%3A43%3A32.995Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID C432:25EB5E:4CF3AB2:D9A7F43:6B165730 and timestamp 2026-12-07 06:50:25 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Apanqing0313%2Fdsh-plugin-weixin%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-07T06%3A43%3A32.995Z..2026-12-07T06%3A43%3A32.995Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID C490:386D4B:52E4DEA:EBDFD20:6B165732 and timestamp 2026-12-07 06:50:27 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Apanqing0313%2Fdsh-plugin-weixin%20is%3Aissue%20updated%3A2026-11-07T06%3A43%3A32.995Z..2026-12-07T06%3A43%3A32.995Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID C4EE:2D0D0D:26C7F1C:6D616A7:6B165734 and timestamp 2026-12-07 06:50:29 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-06T08:15:44.326Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "e072f63d84f44da6f98e25e9a7c02302c98ef721",
+        "blob_sha": "db598ee326cb6d861291f4b77aa70bff261e4c8e",
+        "errors_blob_sha": "69390855a5a29782027f9ed37ecb3caa0bbbceda",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-plugin-weixin",
+        "captured_at": "2026-12-06T00:10:04.706Z",
+        "window_start": "2026-11-06",
+        "window_end": "2026-12-05",
+        "downloads_30d": 9314,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-06:2026-12-05/dsh-plugin-weixin",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-10-15T04:57:05.118Z",
+            "captured_at": "2026-12-06T00:10:04.706Z",
+            "source_url": "https://registry.npmjs.org/dsh-plugin-weixin",
+            "error": null,
+            "latest_version": "1.5.15",
+            "latest_published_at": "2026-11-29T07:20:34.902Z",
+            "latest_error": null
+        }
+    }
+}

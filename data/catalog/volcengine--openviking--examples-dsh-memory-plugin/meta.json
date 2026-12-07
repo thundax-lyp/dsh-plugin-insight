@@ -1,34 +1,44 @@
 {
     "repository": "volcengine/OpenViking",
     "repository_id": 1128123594,
-    "captured_at": "2026-12-02T02:09:25.610Z",
-    "window_start": "2026-11-02T02:09:25.610Z",
-    "stars": 43106,
-    "pushed_at": "2026-12-01T16:43:54Z",
+    "captured_at": "2026-12-07T06:43:32.995Z",
+    "window_start": "2026-11-07T06:43:32.995Z",
+    "stars": 43268,
+    "pushed_at": "2026-12-07T06:51:09Z",
     "issues": {
-        "open": 559,
-        "closed": 1476,
-        "created_30d": 447,
-        "closed_30d": 292,
-        "updated_30d": 528
+        "open": 570,
+        "closed": 1512,
+        "created_30d": 419,
+        "closed_30d": 284,
+        "updated_30d": 525
     },
     "errors": [],
     "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-06T18:31:28.122Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "e072f63d84f44da6f98e25e9a7c02302c98ef721",
+        "blob_sha": "db598ee326cb6d861291f4b77aa70bff261e4c8e",
+        "errors_blob_sha": "69390855a5a29782027f9ed37ecb3caa0bbbceda",
+        "latest_error": null
+    },
     "npm": {
         "package_name": "@openviking/dsh-memory-plugin",
-        "captured_at": "2026-12-01T05:50:15.276Z",
-        "window_start": "2026-11-01",
-        "window_end": "2026-11-30",
-        "downloads_30d": 44108,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/%40openviking%2Fdsh-memory-plugin",
+        "captured_at": "2026-12-06T17:56:22.880Z",
+        "window_start": "2026-11-06",
+        "window_end": "2026-12-05",
+        "downloads_30d": 41848,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-06:2026-12-05/%40openviking%2Fdsh-memory-plugin",
         "error": null,
         "publication": {
             "first_published_at": "2026-08-20T10:36:19.044Z",
-            "captured_at": "2026-12-01T05:50:15.276Z",
+            "captured_at": "2026-12-06T17:56:22.880Z",
             "source_url": "https://registry.npmjs.org/%40openviking%2Fdsh-memory-plugin",
             "error": null,
-            "latest_version": "0.5.44",
-            "latest_published_at": "2026-11-26T11:07:53.072Z",
+            "latest_version": "1.0.1",
+            "latest_published_at": "2026-12-03T07:34:49.947Z",
             "latest_error": null
         }
     }

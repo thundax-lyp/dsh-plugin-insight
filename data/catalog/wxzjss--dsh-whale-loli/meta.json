@@ -1,0 +1,54 @@
+{
+    "repository": "wxzjss/dsh-whale-loli",
+    "repository_id": 1422219599,
+    "captured_at": "2026-12-07T06:43:32.995Z",
+    "window_start": "2026-11-07T06:43:32.995Z",
+    "stars": 22,
+    "pushed_at": "2026-10-25T06:12:02Z",
+    "issues": {
+        "open": 0,
+        "closed": 0,
+        "created_30d": 0,
+        "closed_30d": null,
+        "updated_30d": null
+    },
+    "errors": [
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Awxzjss%2Fdsh-whale-loli%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-07T06%3A43%3A32.995Z..2026-12-07T06%3A43%3A32.995Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID D170:3FAB26:425DAF:BA35A5:6B165764 and timestamp 2026-12-07 06:51:17 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Awxzjss%2Fdsh-whale-loli%20is%3Aissue%20updated%3A2026-11-07T06%3A43%3A32.995Z..2026-12-07T06%3A43%3A32.995Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID D23A:28FA70:4135A1:B70795:6B165767 and timestamp 2026-12-07 06:51:19 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-06T08:15:44.326Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "e072f63d84f44da6f98e25e9a7c02302c98ef721",
+        "blob_sha": "db598ee326cb6d861291f4b77aa70bff261e4c8e",
+        "errors_blob_sha": "69390855a5a29782027f9ed37ecb3caa0bbbceda",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-whale-loli",
+        "captured_at": "2026-11-29T07:34:47.248Z",
+        "window_start": "2026-10-30",
+        "window_end": "2026-11-28",
+        "downloads_30d": 4495,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-30:2026-11-28/dsh-whale-loli",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-10-16T14:17:54.805Z",
+            "captured_at": "2026-11-29T07:34:47.248Z",
+            "source_url": "https://registry.npmjs.org/dsh-whale-loli",
+            "error": null,
+            "latest_version": "0.9.18",
+            "latest_published_at": "2026-10-25T06:13:38.822Z",
+            "latest_error": null
+        }
+    }
+}

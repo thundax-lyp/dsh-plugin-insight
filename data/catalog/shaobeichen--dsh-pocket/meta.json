@@ -1,61 +1,40 @@
 {
     "repository": "shaobeichen/dsh-pocket",
     "repository_id": 1334962266,
-    "captured_at": "2026-12-02T03:14:18.784Z",
-    "window_start": "2026-11-02T03:14:18.784Z",
-    "stars": 3223,
-    "pushed_at": "2026-11-22T07:45:46Z",
+    "captured_at": "2026-12-07T06:43:32.995Z",
+    "window_start": "2026-11-07T06:43:32.995Z",
+    "stars": 3260,
+    "pushed_at": "2026-12-06T15:15:38Z",
     "issues": {
-        "open": null,
-        "closed": null,
-        "created_30d": null,
-        "closed_30d": null,
-        "updated_30d": null
+        "open": 0,
+        "closed": 182,
+        "created_30d": 33,
+        "closed_30d": 52,
+        "updated_30d": 52
     },
-    "errors": [
-        {
-            "target": "open",
-            "message": "GitHub request failed for search/issues?q=repo%3Ashaobeichen%2Fdsh-pocket%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 0D82:F8137:8B8800:930E9B:6B0F8E0C and timestamp 2026-12-02 03:18:37 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "closed",
-            "message": "GitHub request failed for search/issues?q=repo%3Ashaobeichen%2Fdsh-pocket%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 0DF4:43BB8:84B76D:8C38AE:6B0F8E0E and timestamp 2026-12-02 03:18:38 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "created_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3Ashaobeichen%2Fdsh-pocket%20is%3Aissue%20created%3A2026-11-02T03%3A14%3A18.784Z..2026-12-02T03%3A14%3A18.784Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 0E8A:122855:85FDF3:8D791A:6B0F8E0F and timestamp 2026-12-02 03:18:40 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "closed_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3Ashaobeichen%2Fdsh-pocket%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-02T03%3A14%3A18.784Z..2026-12-02T03%3A14%3A18.784Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 0F7C:396FBE:8993D4:911D61:6B0F8E11 and timestamp 2026-12-02 03:18:42 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "updated_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3Ashaobeichen%2Fdsh-pocket%20is%3Aissue%20updated%3A2026-11-02T03%3A14%3A18.784Z..2026-12-02T03%3A14%3A18.784Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 10C8:2B217D:827F24:8A007B:6B0F8E14 and timestamp 2026-12-02 03:18:45 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        }
-    ],
+    "errors": [],
     "archived": false,
     "git_cache": {
-        "captured_at": "2026-12-01T06:25:58.838Z",
+        "captured_at": "2026-12-06T18:31:28.122Z",
         "source_repository": "thundax-lyp/dsh-plugin-meta",
         "path": "data/GIT-META.jsonl",
         "errors_path": "data/GIT-ERRORS.jsonl",
-        "commit_sha": "ee6017ac42b8e6cf55c8a7e53452c5b0a846f007",
-        "blob_sha": "3a3b4806e59e1b65d2c808e015e68c2bd93f32a6",
-        "errors_blob_sha": "368a43e56e143ad4319977f60d0238a309613cd2",
+        "commit_sha": "e072f63d84f44da6f98e25e9a7c02302c98ef721",
+        "blob_sha": "db598ee326cb6d861291f4b77aa70bff261e4c8e",
+        "errors_blob_sha": "69390855a5a29782027f9ed37ecb3caa0bbbceda",
         "latest_error": null
     },
     "npm": {
         "package_name": "dsh-pocket",
-        "captured_at": "2026-11-30T13:50:01.118Z",
-        "window_start": "2026-10-31",
-        "window_end": "2026-11-29",
-        "downloads_30d": 26668,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-31:2026-11-29/dsh-pocket",
+        "captured_at": "2026-12-06T00:10:04.706Z",
+        "window_start": "2026-11-06",
+        "window_end": "2026-12-05",
+        "downloads_30d": 24677,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-06:2026-12-05/dsh-pocket",
         "error": null,
         "publication": {
             "first_published_at": "2026-08-15T09:47:40.513Z",
-            "captured_at": "2026-11-30T13:50:01.118Z",
+            "captured_at": "2026-12-06T00:10:04.706Z",
             "source_url": "https://registry.npmjs.org/dsh-pocket",
             "error": null,
             "latest_version": "2.13.2",

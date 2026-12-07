@@ -15,6 +15,7 @@
 | [@a9i5k4/dsh-ark9canvas](#plugin-1352959121-root) | 提供Harness生图与改图工作台、Agent生图工具、人工审批、多渠道和生成记录。 | 建议观察，先在低余额独立渠道评估审批对象、长提示词、渠道切换和超时查询。 |
 | [Adult Tension](#plugin-1339714338-root) | 面向成年人的中文互动叙事 Skill，用本地 Python 运行时管理剧情状态、时间、边界与存档。 | 只用中性合成内容和隔离项目验证存档恢复。 |
 | [AI Novel Writer for DeepSeek Harness](#plugin-1275436512-plugins-dsh-ai-novel-writer) | 在DSH Web管理本地小说项目，通过V1单资产审批或V2人审提案协作写作。 | 新用户观察冻结版本，先核兼容/备份恢复；已有用户在独立副本核read-propose-human apply-read，逐item核状态，不以Git替代DB备份。 |
+| [AIGC Canvas](#plugin-1332164591-root) | DSH Host 通过模型工具得到媒体文件，再把文件和参考节点编排为独立会话的画布。 | 有重复素材小样的人员可先用内置替身核一张图。 |
 | [AiToEarn](#plugin-937970237-skills-dsh-plugin-aitoearn) | 在 DeepSeek Harness 中连接 AiToEarn，协助制作图文和短视频素材，并对接多平台发布及渠道任务查询。 | 先在你已使用的 DSH profile 核对所选站点，运行只读渠道查询，并用一件无敏感样稿检查最终地址。 |
 | [Atlas Cloud Skills](#plugin-1175716983-root) | 提供 Atlas Cloud 多媒体生成指南、视频提示技能和示例工作流。 | [Q04](../../plugins/atlascloudai--atlas-cloud-skills/INSIGHT.md#research-q04) 建议先核素材许可、服务政策和预算，使用非敏感小样；任务状态未知时保留 ID 回查，不盲目新提交。 |
 | [Awesome GPT-Image2](#plugin-1220744720-root) | 收录 GPT-Image2 画廊案例和工业提示词模板，并提供辅助选择模板与风格的 Skill。 | [Q04](../../plugins/freestylefly--awesome-gpt-image-2/INSIGHT.md#research-q04) 先用一份商品海报简报对比两种写法，再按文案、比例、构图和返工次数决定是否继续参考。 |
@@ -24,10 +25,11 @@
 | [DeepSeek iDesign](#plugin-1335095892-packages-deepseek-idesign) | 在 DSH 对话中提供 iPolloWork Design Studio 可视化设计视图。 | 核对宿主与许可，用测试工作区验证草稿及并发保存；异常回原工具。 |
 | [deepseek-ivideo](#plugin-1335095892-packages-deepseek-ivideo) | 在 DeepSeek Harness 对话中编辑、预览和导出视频。 | [Q04](../../plugins/devin-axis--deepseek-design--packages-deepseek-ivideo/INSIGHT.md#research-q04) 确认 peer 范围后在隔离工作区备份并试一段视频；审查成片再使用，失败时手动核对恢复。 |
 | [DirectorX视频生产插件](#plugin-1335058602-root) | 将DSH Agent接到分镜/生成提案、外部媒体模型、可重渲染时间线及技术质检与画布交付。 | [Q06](../../plugins/laplaceyoung--dsh-directorx/INSIGHT.md#research-q06)观察；可丢弃项目先mock+小额代表provider，人工查账/创作验收，企业无人值守需先补授权恢复实证。 |
-| [DrawAI](#plugin-1371788896-root) | 在 DSH 工作区共同编辑流程画布，宿主也可直接读写结构和导出检视图。 | 有原稿副本的流程维护者先在指定页改一处并导出检查图。 |
+| [DrawAI](#plugin-1371788896-root) | DSH 画布和剪辑工具共享文档关联的时间线，Web 与 Host 可导入、编辑和生成产物。 | 重复做流程演示的研发可用自制样图验证短片路径。 |
 | [DSH Blender 作业和验收](#plugin-1368569221-root) | 在 DSH 会话调用 Blender 观察、长作业与验收。 | 反复处理 Blender 场景的 DSH 用户可以先用副本验证短作业。 |
 | [DSH ComfyUI](#plugin-1340918386-root) | 从 DSH 调用本地或远程 ComfyUI，管理工作流参数和生成媒体。 | [Q04](../../plugins/fandc520--dsh-comfyui/INSIGHT.md#research-q04) 先同步试一次并检查真实队列。 |
 | [DSH Diagram](#plugin-1334828681-root) | 在会话内从 Agent 生成结构图、交给人编辑，再读回当前画布。 | [Q03](../../plugins/hanzhangzzz--dsh-diagram/INSIGHT.md#research-q03) 比较导出图在目标编辑器中的复用，然后以原有编辑器继续 |
+| [DSH FFmpeg](#plugin-1334517459-root) | DSH Host 把 FFprobe、裁切等子进程封装为结构化工具，核对入参、结果与实际产物。 | 反复剪短片的工程人员可试验合成素材。 |
 | [DSH Galgame 生成器](#plugin-1337152948-root) | 从工作区剧本和立绘、背景、音乐等素材生成可预览和导出的分支视觉小说。 | 确认独立文件真实可打开，再按原创短稿回放每个结局、读档与素材。 |
 | [DSH Infinite Canvas](#plugin-1412882758-root) | 组织短剧的剧本、分镜与生成节点，支持独立预算和供应商定义检查。 | [Q03](../../plugins/ninkch--dsh-infinite_canvas/INSIGHT.md#research-q03) 只观察无实际计费素材。 |
 | [DSH Media Skills](#plugin-1333696087-root) | 给 DeepSeek Harness 增加图像问答和生图技能，并提供可选择供应方的图像面板。 | 用非敏感素材分别核对读图和生图，记录供应方与产物。 |
@@ -161,6 +163,22 @@
 > **建议**：[Q05](../../plugins/ethanyoq--ai-novel-writer--plugins-dsh-ai-novel-writer/INSIGHT.md#research-q05)提出未验证的基线差异/叙事约束冲突预览加应用后回读；同章对照错误接受、返工与人审成本，不改善就放弃，不能借用桌面审稿或算当前贡献。
 
 [查看完整分析](../../plugins/ethanyoq--ai-novel-writer--plugins-dsh-ai-novel-writer/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1332164591-root"></a>
+
+## [AIGC Canvas](../../plugins/huanlinoto--dsh-plugin-aigc-canvas/INSIGHT.md)
+
+[![GitHub ★ 19](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=19&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/HuanLinOTO/dsh-plugin-aigc-canvas) [![npm 30d 954](https://img.shields.io/static/v1?label=npm+30d&message=954&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@huanlin/dsh-plugin-aigc-canvas) [![最新发布 2026-10-18](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-10-18&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@huanlin/dsh-plugin-aigc-canvas)
+
+> **用途**：反复使用素材进行设计小样的人员，需要隔离临时文件、提示和多个版本以便交接。
+
+> **亮点**：当前源码的代表路径先返回供应方响应并保存在会话，再由独立的放置工具读文件、定位现有参考并保存节点，边另外登记。[Q01](../../plugins/huanlinoto--dsh-plugin-aigc-canvas/INSIGHT.md#research-q01)
+
+> **思考**：README 后段称仅 stub，但当前实现另有对已配置供应方的真实调用。[Q02](../../plugins/huanlinoto--dsh-plugin-aigc-canvas/INSIGHT.md#research-q02)
+
+> **建议**：未验证假设：相邻图示和引用可减少版本寻回。[Q03](../../plugins/huanlinoto--dsh-plugin-aigc-canvas/INSIGHT.md#research-q03)
+
+[查看完整分析](../../plugins/huanlinoto--dsh-plugin-aigc-canvas/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-937970237-skills-dsh-plugin-aitoearn"></a>
 
@@ -310,15 +328,15 @@
 
 ## [DrawAI](../../plugins/fourzkw--dsh-drawai/INSIGHT.md)
 
-[![GitHub ★ 947](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=947&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/fourzkw/dsh-drawai) [![npm 30d 23,036](https://img.shields.io/static/v1?label=npm+30d&message=23%2C036&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-drawai) [![最新发布 2026-11-24](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-24&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-drawai)
+[![GitHub ★ 1,005](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=1%2C005&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/fourzkw/dsh-drawai) [![npm 30d 24,975](https://img.shields.io/static/v1?label=npm+30d&message=24%2C975&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-drawai) [![最新发布 2026-12-05](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-05&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-drawai)
 
-> **用途**：在 DSH 反复整理发布或故障处置流程，需要把可编辑原稿留在工作区，并交付给评审当前页图像。
+> **用途**：研发人员反复更新流程图和录屏说明，需要可编辑的原稿及可以复核的短片。
 
-> **亮点**：工作区中的同一图允许人工和模型按结构交替编辑。新版宿主导出可在未打开浏览器时由落盘页生成检视图，见 [Q01](../../plugins/fourzkw--dsh-drawai/INSIGHT.md#research-q01)、[Q02](../../plugins/fourzkw--dsh-drawai/INSIGHT.md#research-q02)。
+> **亮点**：使用者原先在画布和剪辑软件各存一份素材。[Q01](../../plugins/fourzkw--dsh-drawai/INSIGHT.md#research-q01)
 
-> **思考**：普通模型编辑可带版本前提，历史快照撤销可覆盖之后的普通编辑。工作副本仍是安全恢复的前提，见 [Q03](../../plugins/fourzkw--dsh-drawai/INSIGHT.md#research-q03)。
+> **思考**：工具执行先判会话只读和编辑 baseRevision，提交后另外写事务历史；记录历史出错可留下已保存时间线，只提示该次不能跨会话撤销。[Q02](../../plugins/fourzkw--dsh-drawai/INSIGHT.md#research-q02)
 
-> **建议**：以人工编辑器导出的成品和宿主 SVG／PNG 对照复杂节点、连接线、字体与分页，验证近似导出的可交付范围，见 [Q05](../../plugins/fourzkw--dsh-drawai/INSIGHT.md#research-q05)。
+> **建议**：未验证假设：复用一份画布原稿能减少维护演示素材的来回更新。[Q04](../../plugins/fourzkw--dsh-drawai/INSIGHT.md#research-q04)
 
 [查看完整分析](../../plugins/fourzkw--dsh-drawai/INSIGHT.md) · [返回表格](#category-index)
 
@@ -369,6 +387,22 @@
 > **建议**：[Q03](../../plugins/hanzhangzzz--dsh-diagram/INSIGHT.md#research-q03) 一轮生成、编辑和读回可减少在外部编辑器重贴内容
 
 [查看完整分析](../../plugins/hanzhangzzz--dsh-diagram/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1334517459-root"></a>
+
+## [DSH FFmpeg](../../plugins/stardustlc666--dsh-ffmpeg/INSIGHT.md)
+
+[![GitHub ★ 20](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=20&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/STARDUSTLC666/dsh-ffmpeg) [![npm 30d 18,436](https://img.shields.io/static/v1?label=npm+30d&message=18%2C436&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-ffmpeg) [![最新发布 2026-12-04](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-04&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-ffmpeg)
+
+> **用途**：重复剪辑软件验收短片的开发人员要保持原件并得到具有所需时段的输出。
+
+> **亮点**：用户从手工探测和输时间改用工具。[Q01](../../plugins/stardustlc666--dsh-ffmpeg/INSIGHT.md#research-q01)
+
+> **思考**：输出路径总在写前检查源和目标，默认找新文件名；这只解决同名等明确情况，仍要选择临时目录管理并发。[Q02](../../plugins/stardustlc666--dsh-ffmpeg/INSIGHT.md#research-q02)
+
+> **建议**：未验证假设：常规短片裁切可自动给出更多输出核对线索。[Q03](../../plugins/stardustlc666--dsh-ffmpeg/INSIGHT.md#research-q03)
+
+[查看完整分析](../../plugins/stardustlc666--dsh-ffmpeg/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1337152948-root"></a>
 

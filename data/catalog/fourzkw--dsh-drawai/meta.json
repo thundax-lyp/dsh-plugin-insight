@@ -1,10 +1,10 @@
 {
     "repository": "fourzkw/dsh-drawai",
     "repository_id": 1371788896,
-    "captured_at": "2026-12-02T03:14:18.784Z",
-    "window_start": "2026-11-02T03:14:18.784Z",
-    "stars": 947,
-    "pushed_at": "2026-12-01T16:58:37Z",
+    "captured_at": "2026-12-07T06:43:32.995Z",
+    "window_start": "2026-11-07T06:43:32.995Z",
+    "stars": 1005,
+    "pushed_at": "2026-12-05T18:04:14Z",
     "issues": {
         "open": null,
         "closed": null,
@@ -15,29 +15,29 @@
     "errors": [
         {
             "target": "open",
-            "message": "GitHub request failed for search/issues?q=repo%3Afourzkw%2Fdsh-drawai%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID EFF0:1370AD:870337:8E7F78:6B0F8DD8 and timestamp 2026-12-02 03:17:45 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+            "message": "GitHub request failed for search/issues?q=repo%3Afourzkw%2Fdsh-drawai%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID A688:2D3DE1:1A4F5D8:49EAA7A:6B1656B6 and timestamp 2026-12-07 06:48:23 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
         },
         {
             "target": "closed",
-            "message": "GitHub request failed for search/issues?q=repo%3Afourzkw%2Fdsh-drawai%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID F094:1BB1EA:8303F3:8A869C:6B0F8DDA and timestamp 2026-12-02 03:17:46 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+            "message": "GitHub request failed for search/issues?q=repo%3Afourzkw%2Fdsh-drawai%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID A6C8:1D188C:1B9535C:4D7B0D4:6B1656B8 and timestamp 2026-12-07 06:48:25 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
         }
     ],
     "archived": false,
     "npm": {
         "package_name": "dsh-drawai",
-        "captured_at": "2026-11-29T17:55:07.315Z",
-        "window_start": "2026-10-30",
-        "window_end": "2026-11-28",
-        "downloads_30d": 23036,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-30:2026-11-28/dsh-drawai",
+        "captured_at": "2026-12-07T00:18:29.306Z",
+        "window_start": "2026-11-07",
+        "window_end": "2026-12-06",
+        "downloads_30d": 24975,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-07:2026-12-06/dsh-drawai",
         "error": null,
         "publication": {
             "first_published_at": "2026-09-16T15:23:19.983Z",
-            "captured_at": "2026-11-29T17:55:07.315Z",
+            "captured_at": "2026-12-07T00:18:29.306Z",
             "source_url": "https://registry.npmjs.org/dsh-drawai",
             "error": null,
-            "latest_version": "0.4.10",
-            "latest_published_at": "2026-11-23T16:49:33.540Z",
+            "latest_version": "0.5.0",
+            "latest_published_at": "2026-12-05T15:41:44.463Z",
             "latest_error": null
         }
     }

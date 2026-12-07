@@ -2,17 +2,17 @@
 
 [返回分类](../../views/categories/PERSONAL-PRODUCTIVITY.md) · [返回首页](../../../README.md)
 
-源码版本：[3786184](https://github.com/tw93/Mole/tree/37861845c9c04a6176716003c86408e98cbbd66e/plugins/mole)
+源码版本：[b11de67](https://github.com/tw93/Mole/tree/b11de67aaaf75d7cedea399087e692409512348f/plugins/mole)
 
 <!-- BEGIN META -->
-[![GitHub ★ 76,828](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=76%2C828&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/tw93/Mole) [![npm 30d 9,139](https://img.shields.io/static/v1?label=npm+30d&message=9%2C139&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-mole) [![最新发布 2026-11-28](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-28&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-mole)
+[![GitHub ★ 77,372](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=77%2C372&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/tw93/Mole) [![npm 30d 9,139](https://img.shields.io/static/v1?label=npm+30d&message=9%2C139&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-mole) [![最新发布 2026-11-28](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-28&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-mole)
 <!-- END META -->
 
-> **功能**：在 DSH 中用 Mole CLI 指导磁盘占用查询、清理预览、应用卸载和系统状态检查。
+> **功能**：Cordis 挂载 skills provider，将本地 Mole CLI 的平台化维护手册交给 DSH 会话；执行能力仍在本机 CLI。
 
-> **亮点**：把系统识别、检查结果说明和需要用户亲自操作的节点写成一套可被 DSH 加载的流程，清理能力仍来自独立 CLI。[Q01](#research-q01) [Q02](#research-q02)
+> **亮点**：技能为本机重复磁盘告警提供可调用手册，先识别 CLI 平台和版本，再把占用、状态和历史组织成解释。[Q01](#research-q01)
 
-> **主要限制**：新版 macOS 默认方案会选中应用标识下的数据，Windows 的非交互清单也不能说明卸载器后果。真实权限和最终范围需要独立核对。[Q02](#research-q02) [Q03](#research-q03)
+> **主要限制**：DSH Host 只注册维护指导，授权仍由使用者和执行环境落实。预览可能因沙箱写入失败，成功时也只表示候选；实际扫描范围与 Windows 厂商卸载器后果仍需核对。[Q02](#research-q02)
 
 **本文目录**
 
@@ -26,10 +26,9 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 磁盘占用询问如何实际进入 Mole Skill，Linux 机器怎么办？](#detail-section-11)
-  - [Q02 · 新版在 macOS 与 Windows 上怎样改变助手看到的信息与自动化范围？](#detail-section-12)
-  - [Q03 · 预览和对话确认能否约束真实桌面清理？](#detail-section-13)
-  - [Q04 · 哪些人值得试只读诊断，怎样检查建议有没有帮助？](#detail-section-14)
+  - [Q01 · DSH 入口给用户的重复任务增加什么，实际承担什么？](#detail-section-11)
+  - [Q02 · 预览、沙箱和卸载器的哪些限制会影响采用？](#detail-section-12)
+  - [Q03 · 何时比系统存储及 CLI 输出手审更值得使用？](#detail-section-13)
 
 <a id="detail-section-1"></a>
 
@@ -39,9 +38,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：在本机 macOS 或 Windows 上频繁检查磁盘告警的人，可以请 DSH 汇总 Mole CLI 的诊断和预览结果。
+> **用途**：管理一台 macOS 或 Windows 工作机的人，在升级或空间告警时反复判断哪些缓存值得处理。
 
-直接使用系统存储界面、Mole CLI 帮助或共享运维手册，是更简单的对照。
+原先打开系统存储界面或直接读 Mole 诊断和预览，自行辨认缓存、个人文件和重下载代价。
 
 <a id="detail-section-3"></a>
 
@@ -51,61 +50,59 @@
 
 | 能力 | 主要用途 | 使用条件与边界 |
 | --- | --- | --- |
-| 磁盘诊断 | 解释磁盘、历史和状态结果 | 需要本机 CLI 和正确版本 |
-| 处置预览 | 整理计划与用户决定 | 最终动作和权限由本机/用户控制 |
+| Skill | 解释诊断和预览 | 本机 CLI，正式删除单独确认 |
 
 #### 启动与依赖
 
-| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
+| 依赖或条件 | 是否必需 | 用途 | 缺失时 |
 | --- | --- | --- | --- |
-| DSH skills 服务 | 必需 | 加载本地 Skill | 不会注册入口 |
-| 本机 Mole CLI 和 macOS/Windows shell | 执行必需 | 读取当前机器状态 | 只能阅读或解释既有结果 |
-| 版本和权限匹配 | 具体操作必需 | 决定预览及交互范围 | 停止并独立核对 |
+| 目标版本 DSH 与插件入口 | 是 | Cordis 挂载 skills provider，将本地 Mole CLI 的平台化维护手册交给 DSH 会话；执行能力仍在本机 CLI。 | 用原路径 |
+| 隔离测试资料 | 验证需要 | 约束观察与变更范围 | 保持观察结论为待证 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
 | --- | --- | --- |
-| 识别 | 用户核对本机与 CLI 版本 | 只沿对应平台指导 |
-| 读取 | 助手解释占用和健康信息 | 报告数据来源与局限 |
-| 交接 | 用户核对预览和权限限制 | 不清楚时停止在报告 |
+| 确定基准 | 原先打开系统存储界面或直接读 Mole 诊断和预览，自行辨认缓存、个人文件和重下载代价。 | 确认原状态 |
+| 检查代表路径 | 反复处理磁盘告警的人可先取合成只读回执检查解释。 | 正文收敛结论、避免重复求和及区分缺失。 |
+| 对照和恢复 | 就四个合成回执与原生说明独立评估大小、失败标记及解释时间。 | 不能将本版篇幅缩短等同于更轻维护或更安全清理。 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
 | --- | --- | --- | --- |
-| 首次 | 本机安装环境和存储 | 核版本和执行位置 | 金额与耗时未测 |
-| 持续 | 预览或诊断使用本机资源 | 解释输出及复核重要数据 | 频率未测 |
-| 失败恢复 | 可能需要独立副本 | 人工核对可回收状态 | 取决于实际操作 |
+| 首次 | 本地 CLI 与安全样本 | 核对版本 | 准备时间未知 |
+| 持续 | 双平台规则与版本兼容 | 复核候选和未知项 | 工时未测 |
+| 恢复 | 回系统存储或原始输出 | 解释预览失败 | 恢复耗时未测 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
 | --- | --- | --- |
-| 诊断交接 | 提供分平台动作建议和用户选择 | 模型采纳率与实际节时 |
-| 处置预览 | 指导描述版本和负责人边界 | 实机候选、数据恢复和退出结果 |
+| 现有能力 | 技能为本机重复磁盘告警提供可调用手册，先识别 CLI 平台和版本，再把占用、状态和历史组织成解释。 | 不能将本版篇幅缩短等同于更轻维护或更安全清理。 |
+| 假设目标 | 未验证假设：用短版平台手册整理预览和未知项，可减少重复确认时间。 | 缺少使用频率、同一告警的处理耗时及误判率。 |
 
-> **思考**：新版 macOS 默认方案会选中应用标识下的数据，Windows 的非交互清单也不能说明卸载器后果。真实权限和最终范围需要独立核对。[Q02](#research-q02) [Q03](#research-q03)
+> **思考**：DSH Host 只注册维护指导，授权仍由使用者和执行环境落实。预览可能因沙箱写入失败，成功时也只表示候选；实际扫描范围与 Windows 厂商卸载器后果仍需核对。[Q02](#research-q02)
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：把系统识别、检查结果说明和需要用户亲自操作的节点写成一套可被 DSH 加载的流程，清理能力仍来自独立 CLI。[Q01](#research-q01) [Q02](#research-q02)
+> **亮点**：技能为本机重复磁盘告警提供可调用手册，先识别 CLI 平台和版本，再把占用、状态和历史组织成解释。[Q01](#research-q01)
 
-加载器将描述和正文分别提供给宿主，并归一化 Windows 换行。共享资源和主程序解耦，外部工具行为仍随平台和版本变化。
+Skill 的权限提示、系统识别和终端交接能为解释流程划界。Host provider 不介入命令执行，本地预览与实际清除之间没有由此子包强制执行的授权事务。[Q02](#research-q02)
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-新版 macOS 默认方案会选中应用标识下的数据，Windows 的非交互清单也不能说明卸载器后果。真实权限和最终范围需要独立核对。[Q02](#research-q02) [Q03](#research-q03)
+DSH Host 只注册维护指导，授权仍由使用者和执行环境落实。预览可能因沙箱写入失败，成功时也只表示候选；实际扫描范围与 Windows 厂商卸载器后果仍需核对。[Q02](#research-q02)
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-从只读磁盘告警解释开始，看到授权不足或版本不符时停下。将系统工具或本人阅读原生输出保留为可行退路。[Q04](#research-q04)
+先用合成回执核对尺寸、许可提示和预览失败。真实处理交给用户及现有权限流程，缺少可靠预览则回系统存储界面。[Q03](#research-q03)
 
 <a id="detail-section-7"></a>
 
@@ -113,18 +110,18 @@
 
 **核查状态**：已检查源码。
 
-固定源码支持宿主注册和平台指导。外部 CLI 输出、临时权限环境及清理效果待验证。
+已确认固定源码中的接线、处理条件和范围，实际运行及采用效果未验证。
 
-- 已检查：作者 README、包清单、源码路径 plugins/mole/package.json、plugins/mole/cordis.patch.yml、plugins/mole/index.js、plugins/mole/skills/mole/SKILL.md、plugins/mole/skills/mole/references/macos.md、plugins/mole/skills/mole/references/windows.md 及固定范围 inventory；组件：plugins/mole。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 plugins/mole/cordis.patch.yml、plugins/mole/index.js、plugins/mole/skills/mole/SKILL.md、plugins/mole/skills/mole/references/macos.md、plugins/mole/skills/mole/references/windows.md 及固定范围 inventory；组件：plugins/mole。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：仅核查插件子包与已固定指导文件，未验证 CLI 发行版、实际文件、宿主加载与清理。
-- 下一步：采用可丢弃卷，对照只读结果完整度、版本判定、用户交接和失败后状态。
+- 边界：固定子包及平台手册，未运行 Mole、DSH、系统命令或真实删除。
+- 下一步：就四个合成回执与原生说明独立评估大小、失败标记及解释时间。
 
 **分析版本**
 
 - **仓库**：[tw93/Mole](https://github.com/tw93/Mole)
-- **版本号**：0.1.7（[固定提交 3786184](https://github.com/tw93/Mole/tree/37861845c9c04a6176716003c86408e98cbbd66e)）
-- **版本日期**：2026-12-02（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：0.1.10（[固定提交 b11de67](https://github.com/tw93/Mole/tree/b11de67aaaf75d7cedea399087e692409512348f)）
+- **版本日期**：2026-12-07（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -132,9 +129,9 @@
 
 <a id="innovation"></a>
 
-可以比较带时限、执行前自动复核目标的候选清单与现有人工预览，观察是否减少越范围误判。[Q04](#research-q04)
+未验证假设：按同一平台的指导分别显示预览来源、未知项与预计处理方式，可减少重复确认及误读；对照只用合成回执。[Q03](#research-q03)
 
-采用可丢弃卷，对照只读结果完整度、版本判定、用户交接和失败后状态。
+就四个合成回执与原生说明独立评估大小、失败标记及解释时间。
 
 <a id="detail-section-9"></a>
 
@@ -148,60 +145,60 @@
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
 | .js | source | 1 | 74 | 58 | 9 | — |
-| .md | source | 5 | 517 | — | — | 5208 |
+| .md | source | 5 | 254 | — | — | 3624 |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 2](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=2&color=737b86&logo=github)](https://github.com/tw93/Mole/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 122](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=122&color=737b86&logo=github)](https://github.com/tw93/Mole/issues?q=is%3Aissue+created%3A2026-11-02T02%3A09%3A25.610Z..2026-12-02T02%3A09%3A25.610Z) [![近30天关闭 121](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=121&color=737b86&logo=github)](https://github.com/tw93/Mole/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-02T02%3A09%3A25.610Z..2026-12-02T02%3A09%3A25.610Z)
+[![Issue 未关闭 1](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=1&color=737b86&logo=github)](https://github.com/tw93/Mole/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 125](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=125&color=737b86&logo=github)](https://github.com/tw93/Mole/issues?q=is%3Aissue+created%3A2026-11-07T06%3A43%3A32.995Z..2026-12-07T06%3A43%3A32.995Z) [![近30天关闭 129](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=129&color=737b86&logo=github)](https://github.com/tw93/Mole/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-07T06%3A43%3A32.995Z..2026-12-07T06%3A43%3A32.995Z)
 
 
 
-统计日期：2026-12-02。
+统计日期：2026-12-07。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：Mole 子包怎样给 DSH 提供跨平台磁盘诊断和处置建议，哪些更新改变了预览范围与用户判断？
+**插件研究总目标**：反复收到磁盘告警的人能否在 DSH 获得可核对的清理建议，并区分当前机器候选和删除结果？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 磁盘占用询问如何实际进入 Mole Skill，Linux 机器怎么办？
+### Q01 · DSH 入口给用户的重复任务增加什么，实际承担什么？
 
 **研究主题**：场景与需求、功能与机制、贡献与相对优势
 
 #### 完整回答
 
-适用场景是在本机调查反复出现的磁盘告警，需要把占用、预计处理和使用者决定区分开。该组件把本地 SKILL.md 的描述和触发词交给 DSH 的 provider 目录，通过 list 与 get 提供资源和正文，用户或模型均可调用。同名个人 Skill 可优先。挂载并没有在宿主中登记磁盘清理工具，实际诊断和处置仍依赖本机 CLI 和相应平台。应用层相对手工查命令帮助的增量，是统一了系统识别、结果解释和交接。新版明确 Linux 分支另有项目资料，当前 Skill 只教 macOS/Windows，由安装版本的帮助覆盖旧文档。
+技能为本机重复磁盘告警提供可调用手册，先识别 CLI 平台和版本，再把占用、状态和历史组织成解释。发布包确实注册 provider，并由本地资源读取正文。这个入口不替代 CLI，不构成宿主权限产品。与系统存储或直接预览对照后，合格结果是能指出一项实际候选的大小与限制，区别未知或失败结果，并在未明确同意时停在报告。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[plugins/mole/index.js:10-16](https://github.com/tw93/Mole/blob/37861845c9c04a6176716003c86408e98cbbd66e/plugins/mole/index.js#L10-L16)
+**依据 1 · 源码核查**：[plugins/mole/cordis.patch.yml:1-3](https://github.com/tw93/Mole/blob/b11de67aaaf75d7cedea399087e692409512348f/plugins/mole/cordis.patch.yml#L1-L3)
 
-本地资源路径、可调用范围和优先级。
+插入 dsh-mole。
 
 ```text
-const SKILL_DIR = fileURLToPath(new URL('./skills/mole/', import.meta.url))
-const SKILL_FILE = new URL('./skills/mole/SKILL.md', import.meta.url)
-const PROVIDER = 'dsh-mole'
-// BUNDLED_SKILL_RANK in @deepseek-ai/dsh-skill: a user's own `mole` skill wins.
-const RANK = 600
-const INVOCATION = { modelInvocable: true, userInvocable: true }
-const RESOURCE_BASE = { kind: 'directory', path: SKILL_DIR }
+- insert:
+    - id: mole
+      name: dsh-mole
 ```
 
-**依据 2 · 源码核查**：[plugins/mole/index.js:40-74](https://github.com/tw93/Mole/blob/37861845c9c04a6176716003c86408e98cbbd66e/plugins/mole/index.js#L40-L74)
+**依据 2 · 源码核查**：[plugins/mole/index.js:36-66](https://github.com/tw93/Mole/blob/b11de67aaaf75d7cedea399087e692409512348f/plugins/mole/index.js#L36-L66)
 
-清单和正文方法及 DSH 注册。
+bundle provider 实际读技能，声明双入口。
 
 <details>
-<summary>查看原文（35行）</summary>
+<summary>查看原文（31行）</summary>
 
 ```text
+async function loadSkill() {
+  return parseSkill(await readFile(SKILL_FILE, 'utf8'))
+}
+
 const provider = {
   name: PROVIDER,
   async list() {
@@ -229,149 +226,13 @@ const provider = {
       content,
     }
   },
-}
-
-export const name = 'dsh-mole'
-export const inject = ['skills']
-
-export function apply(ctx) {
-  ctx.skills.registerProvider(() => provider)
-}
 ```
 
 </details>
 
-**依据 3 · 作者声明**：[plugins/mole/skills/mole/SKILL.md:27-44](https://github.com/tw93/Mole/blob/37861845c9c04a6176716003c86408e98cbbd66e/plugins/mole/skills/mole/SKILL.md#L27-L44)
+**依据 3 · 源码核查**：[plugins/mole/index.js:69-74](https://github.com/tw93/Mole/blob/b11de67aaaf75d7cedea399087e692409512348f/plugins/mole/index.js#L69-L74)
 
-作者区分两平台和不覆盖 Linux。
-
-<details>
-<summary>查看原文（18行）</summary>
-
-```text
-## 1. Identify the edition
-
-Run `mo --version`. The second line names the system (`macOS: …` or
-`Windows: …`). Then read exactly one reference and use only its commands:
-
-- macOS: [references/macos.md](references/macos.md)
-- Windows: [references/windows.md](references/windows.md)
-
-Mole CLI (Linux) on the `linux` branch is not covered by this skill yet; on Linux, point the user to https://github.com/tw93/Mole/tree/linux#readme instead of using macOS commands.
-
-The two editions differ in flags, JSON fields and what goes to the Trash or
-Recycle Bin, so never carry a command across. If the installed version is older
-than the one the reference names, or a flag is rejected, run
-`mo <command> --help` and trust it over this skill.
-
-If `mo` is not found, tell the system from the shell (`uname` prints `Darwin`;
-in PowerShell, `$env:OS` is `Windows_NT`), say so and offer the install command
-from that system's reference. Install only after the user agrees.
-```
-
-</details>
-
-#### 缺口
-
-- 未测真实 DSH 和同名 Skill 解析
-  **影响**：用户意图是否命中该 provider 未验证
-  **进一步探讨**：在临时配置中检查同名个人 Skill 与本包的实际显示和调用。
-
-<a id="research-q02"></a>
-
-<a id="detail-section-12"></a>
-
-### Q02 · 新版在 macOS 与 Windows 上怎样改变助手看到的信息与自动化范围？
-
-**研究主题**：功能与机制、依赖、兼容与流程、缺陷与关键质疑
-
-#### 完整回答
-
-macOS 指导按 1.73.0 撰写。应用标识下的数据在默认方案中进入选中项，按名字发现的其他个人数据默认保留；两组需要分别给用户看，不能沿用以前的默认不选个人数据。Windows 指导按 1.46.0 撰写，从 1.44.0 起无控制台可预览项目产物或读取卸载清单并退出，而旧版可能等交互。卸载清单只列应用与已注册卸载程序，不能由此承诺厂商会留下哪些数据或驱动。即使能无控制台预览，实际交互选择和卸载仍由使用者操作。
-
-#### 证据与依据
-
-**依据 1 · 作者声明**：[plugins/mole/skills/mole/references/macos.md:41-47](https://github.com/tw93/Mole/blob/37861845c9c04a6176716003c86408e98cbbd66e/plugins/mole/skills/mole/references/macos.md#L41-L47)
-
-macOS 默认应用标识数据选择与显式保留。
-
-```text
-
-`mo uninstall` takes the `uninstall_name` from `--list`, several at once
-(`mo uninstall slack zoom`). By default data stored under the app's own
-identifier (its container, settings, web storage) starts selected and other
-personal data is kept; `--with-data` starts with all of it selected and
-`--keep-data` with none. `--permanent` skips the Trash; never suggest it unless
-the user asks to bypass the Trash.
-```
-
-**依据 2 · 作者声明**：[plugins/mole/skills/mole/references/macos.md:63-70](https://github.com/tw93/Mole/blob/37861845c9c04a6176716003c86408e98cbbd66e/plugins/mole/skills/mole/references/macos.md#L63-L70)
-
-预览单列去除和保留的个人数据。
-
-```text
-
-For `mo uninstall`, "remove it completely" is a question about personal data:
-by default the app's own identifier data goes with it and data found by name
-is kept, `--with-data` starts with everything selected and `--keep-data` with
-nothing. Show the user the "Personal data to remove" and "Personal data kept"
-lists from the dry run and let them choose. The plan marks apps that are running; ask the user to quit them
-first.
-
-```
-
-**依据 3 · 作者声明**：[plugins/mole/skills/mole/references/windows.md:34-50](https://github.com/tw93/Mole/blob/37861845c9c04a6176716003c86408e98cbbd66e/plugins/mole/skills/mole/references/windows.md#L34-L50)
-
-新旧 Windows 无控制台预览和厂商卸载边界。
-
-<details>
-<summary>查看原文（17行）</summary>
-
-```text
-| `mo optimize --dry-run` | Preview of maintenance tasks | Agent |
-| `mo optimize` | **Starts immediately, no confirmation.** It ends with a y/N question about System File Checker, which takes minutes | Agent after consent; SFC is the user's call in their own console |
-| `mo purge --dry-run` | 1.44.0 and newer. Preview of project artifacts; without a console it previews every project and exits 0 (on 1.43.0 and older it opens a selection list that needs a console) | Agent |
-| `mo purge` | Selection list and a y/N confirmation | User |
-| `mo installer --dry-run` | 1.45.0 and newer. Preview of `.msi` installers in Downloads that are at least 14 days old; without a console it previews them all, with one it opens a selection list | Agent |
-| `mo installer` | 1.45.0 and newer. Selection list and a y/N confirmation; chosen files go to the Recycle Bin | User |
-| `mo uninstall --dry-run` | 1.44.0 and newer. Without a console prints the installed-app inventory and exits 0; with one opens the selection list and names each app's uninstaller (on 1.43.0 and older it needs a console) | Agent |
-| `mo uninstall` | Selection list, then each app's own uninstaller | User |
-| `mo clean --whitelist` | Opens the whitelist in Notepad and waits | User, or edit the file (below) |
-| `mo purge --paths` | Interactive editor | User |
-
-`mo uninstall` takes no app name. After `--list`, tell the user which entry to
-pick by its `name`; the selection list supports type-to-search. Ask them to run
-`mo uninstall --dry-run` first, which names the uninstaller each app would use.
-The vendor's uninstaller decides what it removes inside its own folder, such as
-a game library or local saves; warn the user when the app keeps data there. There is no
-`--yes` on any Windows command, and no slim command.
-```
-
-</details>
-
-#### 缺口
-
-- 未核对外部 CLI 在各发行版及分支的输出
-  **影响**：作者指导与实际安装版可能有出入
-  **进一步探讨**：在可丢弃环境仅预览并核对精确安装版本，保持测试文件独立。
-
-<a id="research-q03"></a>
-
-<a id="detail-section-13"></a>
-
-### Q03 · 预览和对话确认能否约束真实桌面清理？
-
-**研究主题**：效果与总成本、工程质量与复用、缺陷与关键质疑
-
-#### 完整回答
-
-不能从 provider 接线推出强制授权。接线只发正文，实际 shell 权限由 DSH、外部调用工具和操作系统配置决定。Skill 要求读取、预览并确认，明确后续清理重新扫描，以及沙箱中权限不足会让结果失真。新旧目录、预览日志以及终端选择可能另需人工核对。两平台指南都区分部分操作永久移除与可回收；Windows 厂商卸载程序的后果另行决定，不能把程序退出或预览成功当作恢复依据。留独立备份和人工核对的时间没有测量，误删后是否可恢复取决于具体操作。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[plugins/mole/index.js:69-74](https://github.com/tw93/Mole/blob/37861845c9c04a6176716003c86408e98cbbd66e/plugins/mole/index.js#L69-L74)
-
-挂载仅注册 provider。
+skills 服务实接。
 
 ```text
 export const name = 'dsh-mole'
@@ -382,203 +243,171 @@ export function apply(ctx) {
 }
 ```
 
-**依据 2 · 作者声明**：[plugins/mole/skills/mole/SKILL.md:48-68](https://github.com/tw93/Mole/blob/37861845c9c04a6176716003c86408e98cbbd66e/plugins/mole/skills/mole/SKILL.md#L48-L68)
+**依据 4 · 源码核查**：[plugins/mole/skills/mole/SKILL.md:20-43](https://github.com/tw93/Mole/blob/b11de67aaaf75d7cedea399087e692409512348f/plugins/mole/skills/mole/SKILL.md#L20-L43)
 
-作者要求预览后确认，指出执行重新扫描与终端交接。
-
-<details>
-<summary>查看原文（21行）</summary>
-
-```text
-1. **Read before you change.** Answer with the read-only commands first:
-   `analyze --json`, `status --json`, `history --json`, `uninstall --list`, and
-   every `--dry-run`. They are safe to run without asking.
-2. **Preview before every removal.** Run the command with `--dry-run`, read
-   the result, and summarize it for the user: total size, the largest groups,
-   and for each group whether it is gone for good, goes to the Trash or Recycle
-   Bin, or needs a download to rebuild. A preview is a snapshot; the real run
-   rescans, so do not promise an exact number.
-3. **Get consent before you type a removing command.** Without a terminal,
-   `mo clean` and `mo optimize` do not ask for confirmation: they start as soon
-   as they are invoked. The consent therefore has to come first, in this
-   conversation, after the user has seen the preview. "Why is my disk full" is
-   a question, not consent; "go ahead and clean those" after the preview is.
-   Consent covers what the preview showed. `mo clean` and `mo optimize` have no
-   selection list, so if the user wants only part of it, protect the rest first;
-   commands with a list go to the user.
-4. **Some steps belong to the user's terminal.** App uninstall, interactive
-   selection lists, whitelist editors, and anything that needs an administrator
-   password or an elevated shell cannot be completed from an agent. Give the
-   user the exact command to run in their own terminal and stop. Never run
-   `sudo`, ask for a password, or try to elevate.
-```
-
-</details>
-
-**依据 3 · 作者声明**：[plugins/mole/skills/mole/SKILL.md:83-106](https://github.com/tw93/Mole/blob/37861845c9c04a6176716003c86408e98cbbd66e/plugins/mole/skills/mole/SKILL.md#L83-L106)
-
-沙箱和无输出时的处理规则。
+平台、版本和读写责任。
 
 <details>
 <summary>查看原文（24行）</summary>
 
 ```text
-## 3. If your shell is sandboxed
+Mole (`mo`) is a maintenance CLI with two editions: **Mole CLI (macOS)** and **Mole CLI (Windows)**. It deletes real files on the user's machine. Inspect first, show what would change, and let the user decide. Nothing is removed without the user seeing and approving the preview.
 
-Many agent hosts deny writes outside the workspace. Mole writes under the home
-folder, and removing a file counts as a write, so a sandbox changes what its
-output means. The signs are `Operation not permitted` or `No such file or
-directory` on `clean-list.txt` or `operations.log`, `audit log unavailable`,
-`Unable to create a safe cleanup preview file`, and `top_processes: null` with
-`fork/exec /bin/ps: operation not permitted`. On Windows they are `Access to the
-path ... is denied` on `.config`, `clean-list.txt` or `app_scan_cache`, and a
-bare `Access is denied` in the language of the system. There `mo analyze --json`
-and `mo status --json` still work; `mo clean --dry-run`, `mo optimize --dry-run`
-and `mo uninstall --list` do not.
+## 1. Identify the edition
 
-- A failed preview is the sandbox, not an empty result and not a Mole bug. Say
-  so.
-- `mo --version` failing on `.config` on Windows means Mole has never run for
-  this user. Running `mo --version` once in their own terminal creates the
-  folder, and the read-only commands then work here.
-- **Never run a removing command inside the sandbox.** `mo clean` can print
-  `Cleanup complete` and exit 0 with nothing removed, because a denied delete
-  reads as nothing to clean.
-- Ask for wider access through the host's approval flow, for the exact command
-  and with the reason, only if the host offers one. Otherwise give the user the
-  command for their own terminal and stop. Rule 3 still applies either way.
+Run `mo --version`. The second line names the OS (`macOS: …` or `Windows: …`). Read only that reference and use only its commands:
+
+- macOS: [references/macos.md](references/macos.md)
+- Windows: [references/windows.md](references/windows.md)
+
+Mole CLI (Linux) on the `linux` branch is not covered here yet; on Linux, point the user to https://github.com/tw93/Mole/tree/linux#readme instead of running macOS commands.
+
+Flags, JSON fields and Trash/Recycle Bin behavior differ between editions; never carry a command across. If the installed version is older than the reference or rejects a flag, run `mo <command> --help` and trust it over this skill.
+
+If `mo` is missing, detect the OS (`uname` -> `Darwin`; PowerShell `$env:OS` -> `Windows_NT`) and offer that reference's install command. Install only after the user agrees.
+
+## 2. Rules
+
+1. **Read before changing.** Start with read-only commands (`analyze --json`, `status --json`, `history --json`, `uninstall --list`, and `--dry-run`); they are safe to run without asking.
+2. **Preview before every removal.** Run `--dry-run` and summarize total size, largest groups, and whether each group is deleted permanently, moved to Trash/Recycle Bin, or needs a redownload. Previews are snapshots; real runs rescan, so never promise an exact total.
+3. **Get explicit consent after the preview.** Without a terminal, `mo clean` and `mo optimize` run immediately with no prompt. Ask in conversation after showing the preview ("why is my disk full" is not consent). Consent covers only what was previewed; to skip part of `clean` or `optimize`, whitelist it first.
+4. **Hand terminal-only steps to the user.** Interactive selection lists, app uninstall, whitelist editors, and anything needing sudo or elevation cannot run from an agent. Give the exact command for the user's terminal and stop. Never run `sudo`, ask for passwords, or elevate.
+5. **Stay on documented surfaces.** Never parse full-screen TUI frames, invent unlisted flags (`--yes`, `--force`), or fall back to `rm`, `find -delete`, or `Remove-Item` for skipped or protected paths. A skip is Mole's answer.
+6. **Leave Mole itself alone.** Never run `mo update`, `mo remove`, nightly installs, or config edits unless explicitly asked.
+7. **Stay out of personal files.** Answer from Mole's output and logs only. Do not list or `find`/`mdfind` personal folders, repeat file names from documents/photos unless asked, or rerun `mo` with a different `HOME`.
 ```
 
 </details>
 
-**依据 4 · 作者声明**：[plugins/mole/skills/mole/references/windows.md:59-66](https://github.com/tw93/Mole/blob/37861845c9c04a6176716003c86408e98cbbd66e/plugins/mole/skills/mole/references/windows.md#L59-L66)
+**依据 5 · 源码核查**：[plugins/mole/skills/mole/SKILL.md:68-85](https://github.com/tw93/Mole/blob/b11de67aaaf75d7cedea399087e692409512348f/plugins/mole/skills/mole/SKILL.md#L68-L85)
 
-永久移除、外部卸载器和可回收操作的差别。
+正文收敛结论、避免重复求和及区分缺失。
+
+<details>
+<summary>查看原文（18行）</summary>
 
 ```text
+## 5. Where your judgment helps
 
-- `mo clean`, `mo purge` and `mo optimize` delete permanently. `mo clean` does
-  not empty the Recycle Bin.
-- `mo uninstall` runs the app's registered uninstaller, which behaves as that
-  vendor wrote it. Afterwards Mole moves a verified leftover install folder to
-  the Recycle Bin, never deleting it permanently.
-- Files deleted inside the interactive `mo analyze` go to the Recycle Bin.
-- `mo installer` moves the `.msi` files the user picks to the Recycle Bin.
+Mole decides what is safe; you help decide what is worth removing today. Your judgment only ever narrows: rank, explain, warn and advise keeping, never widen scope beyond Mole's preview.
+
+- **Start from the goal.** If `status` shows plenty of free space, say cleanup is unnecessary. Given a target ("30 GB for an OS update"), suggest the smallest set of steps that reaches it.
+- **Rank by regret, not size.** Offline-rebuildable logs/caches first; redownloadable package/container/model caches second; anything the user might miss last.
+- **Separate reading from measurement.** You may identify what tool owns a folder, but label it as your inference, say "unknown" instead of guessing, and rely on `--dry-run` (not Mole's source) for coverage.
+- **Check previews against context.** Flag items the user likely cares about (active projects, running tools, costly downloads, Trash contents) and offer the whitelist first.
+- **Never sum overlapping `analyze` sizes.** Entries nest and include non-cleanable data; only a preview total answers how much can be freed.
+- **Diagnose slowness carefully.** Compare 2-3 samples before blaming an app, consider indexing/backups/thermal throttling, and call causes likely unless sustained.
+- **Point to native tools for uncovered data.** For Xcode archives, container images or photo libraries, name that app's own setting or command rather than `rm`.
+
+## 6. Reporting
+
+- Lead with the conclusion, then concise recommendations and reasons; keep Mole measurements distinct from your inferences.
+- Quote Mole's own sizes, counts, and `partial`/`unavailable` markers (never substitute `du` or `Get-ChildItem`); a partial scan is a lower bound.
+- After a real run, check the summary and `mo history --json --limit 1`, report removed/failed/skipped items, and never retry deliberate skips.
+
 ```
 
-#### 缺口
+</details>
 
-- 本机权限、目标漂移与失败恢复无实测
-  **影响**：不能据对话文本判断变更受控
-  **进一步探讨**：比较隔离环境中的只读权限、拒绝访问和同一预览后目标变化。
+<a id="research-q02"></a>
 
-<a id="research-q04"></a>
+<a id="detail-section-12"></a>
 
-<a id="detail-section-14"></a>
+### Q02 · 预览、沙箱和卸载器的哪些限制会影响采用？
 
-### Q04 · 哪些人值得试只读诊断，怎样检查建议有没有帮助？
-
-**研究主题**：采用判断、新假设与验证、效果与总成本
+**研究主题**：缺陷与关键质疑、依赖、兼容与流程、工程质量与复用
 
 #### 完整回答
 
-有本机 Mole CLI、经常解释磁盘告警的 DSH 用户可以先进行只读诊断。合格结果是定位主要占用、正确报告平台和版本并识别哪些动作需本人在控制台进行。与直接查看 Mole 输出相比，价值在于将清单和决策整理成清楚说明；若只有一次简单查询，系统磁盘设置或直接执行原生只读命令的维护量可能更小。尚未验证的设计是生成具有时限的候选清单，仅在执行前重新核查实际目标仍在受审范围内才允许继续，帮助把会话中的同意绑定到可核结果。对照人工流程，以模拟器复现候选新增、删除和路径变化，观察越范围误判及让正常操作等待的成本。若需要更宽权限才能给出可靠诊断，停在现状说明。
+宿主只注册 Skill 指导，明确同意和终端交接由实际使用者与执行环境落实。预览可能因写本机配置目录失败；这时应报告无法形成候选，还要识别 Windows 安装清单等动作会写本地缓存。macOS 指南要求同时查卸载预览拟删和保留的个人数据，Windows 清单无法规定第三方卸载器的数据后果。预览是当时的候选，实际操作会重新扫描；它既不能证明操作完成，也不能保证最终范围可恢复。CLI 行为版本区分来自固定作者手册，本轮未运行。
 
 #### 证据与依据
 
-**依据 1 · 作者声明**：[plugins/mole/skills/mole/SKILL.md:48-63](https://github.com/tw93/Mole/blob/37861845c9c04a6176716003c86408e98cbbd66e/plugins/mole/skills/mole/SKILL.md#L48-L63)
+**依据 1 · 源码核查**：[plugins/mole/skills/mole/SKILL.md:35-52](https://github.com/tw93/Mole/blob/b11de67aaaf75d7cedea399087e692409512348f/plugins/mole/skills/mole/SKILL.md#L35-L52)
 
-重扫与确认边界给出未验证设计的理由。
+许可、沙箱和失败状态。
 
 <details>
-<summary>查看原文（16行）</summary>
+<summary>查看原文（18行）</summary>
 
 ```text
-1. **Read before you change.** Answer with the read-only commands first:
-   `analyze --json`, `status --json`, `history --json`, `uninstall --list`, and
-   every `--dry-run`. They are safe to run without asking.
-2. **Preview before every removal.** Run the command with `--dry-run`, read
-   the result, and summarize it for the user: total size, the largest groups,
-   and for each group whether it is gone for good, goes to the Trash or Recycle
-   Bin, or needs a download to rebuild. A preview is a snapshot; the real run
-   rescans, so do not promise an exact number.
-3. **Get consent before you type a removing command.** Without a terminal,
-   `mo clean` and `mo optimize` do not ask for confirmation: they start as soon
-   as they are invoked. The consent therefore has to come first, in this
-   conversation, after the user has seen the preview. "Why is my disk full" is
-   a question, not consent; "go ahead and clean those" after the preview is.
-   Consent covers what the preview showed. `mo clean` and `mo optimize` have no
-   selection list, so if the user wants only part of it, protect the rest first;
-   commands with a list go to the user.
+## 2. Rules
+
+1. **Read before changing.** Start with read-only commands (`analyze --json`, `status --json`, `history --json`, `uninstall --list`, and `--dry-run`); they are safe to run without asking.
+2. **Preview before every removal.** Run `--dry-run` and summarize total size, largest groups, and whether each group is deleted permanently, moved to Trash/Recycle Bin, or needs a redownload. Previews are snapshots; real runs rescan, so never promise an exact total.
+3. **Get explicit consent after the preview.** Without a terminal, `mo clean` and `mo optimize` run immediately with no prompt. Ask in conversation after showing the preview ("why is my disk full" is not consent). Consent covers only what was previewed; to skip part of `clean` or `optimize`, whitelist it first.
+4. **Hand terminal-only steps to the user.** Interactive selection lists, app uninstall, whitelist editors, and anything needing sudo or elevation cannot run from an agent. Give the exact command for the user's terminal and stop. Never run `sudo`, ask for passwords, or elevate.
+5. **Stay on documented surfaces.** Never parse full-screen TUI frames, invent unlisted flags (`--yes`, `--force`), or fall back to `rm`, `find -delete`, or `Remove-Item` for skipped or protected paths. A skip is Mole's answer.
+6. **Leave Mole itself alone.** Never run `mo update`, `mo remove`, nightly installs, or config edits unless explicitly asked.
+7. **Stay out of personal files.** Answer from Mole's output and logs only. Do not list or `find`/`mdfind` personal folders, repeat file names from documents/photos unless asked, or rerun `mo` with a different `HOME`.
+
+## 3. If your shell is sandboxed
+
+Agent sandboxes often block writes outside the workspace. Because Mole writes under the home directory and deletes files, sandbox denials look like: `Operation not permitted` / `No such file or directory` on `clean-list.txt` or `operations.log`, `audit log unavailable`, `Unable to create a safe cleanup preview file`, `top_processes: null` (`fork/exec /bin/ps: operation not permitted`), or on Windows `Access to the path ... is denied` on `.config`, `clean-list.txt` or `app_scan_cache`.
+
+- **What still works:** `mo analyze --json`, `mo status --json`, `mo history --json`, and on macOS `mo uninstall --list`. Without `top_processes`, say the CPU owner is unknown and hand the user `mo status`.
+- **What fails:** `mo clean --dry-run`, `mo optimize --dry-run`, and on Windows `mo uninstall --list` (writes `app_scan_cache`). Treat a failed preview as a sandbox block, never as an empty result or Mole bug.
+- **Windows first run:** `mo --version` failing on `.config` means Mole has never initialized for this user; ask them to run `mo --version` once in their terminal.
+- **Never run a removing command in a sandbox.** A denied delete can report `Cleanup complete` with exit 0 and nothing removed. Either request host approval for the exact command with the reason, or hand the command to the user's terminal. Rule 3 still applies.
 ```
 
 </details>
 
-**依据 2 · 作者声明**：[plugins/mole/skills/mole/SKILL.md:113-128](https://github.com/tw93/Mole/blob/37861845c9c04a6176716003c86408e98cbbd66e/plugins/mole/skills/mole/SKILL.md#L113-L128)
+**依据 2 · 作者声明**：[plugins/mole/skills/mole/references/macos.md:34-46](https://github.com/tw93/Mole/blob/b11de67aaaf75d7cedea399087e692409512348f/plugins/mole/skills/mole/references/macos.md#L34-L46)
 
-任务到只读诊断、人工操作和用户文件范围的分流。
+个人数据选取和 Trash 边界。
 
 <details>
-<summary>查看原文（16行）</summary>
+<summary>查看原文（13行）</summary>
 
 ```text
-| The user asks | Read first | Then |
-|---|---|---|
-| "What is using my disk?" | `mo analyze --json`, then `mo analyze --json <path>` on the largest entries | Map each large entry to the command below that handles it; say plainly when none does (documents, media, VMs) |
-| "Free up space" | `mo clean --dry-run` and its path list | After consent, `mo clean` |
-| "Remove this app" | `mo uninstall --list` | Per reference; the final uninstall runs in the user's terminal |
-| "Clean old projects" | `mo purge --dry-run` | Per reference |
-| "My computer is slow" | `mo status --json`, plus a short `--watch` sample if one snapshot is not enough | Name the process or resource; offer `mo optimize --dry-run` only when maintenance fits the finding |
-| "Did Mole delete my file?" | `mo history --json --limit 200` | Match the path and anything under it, then offer to protect it. If the oldest entry returned is newer than the date in question, read the log file named in `logs`. No match means Mole has no record of it, not that Mole did not touch it. Stop there: do not search other logs, the Trash or the user's folders |
-| "Keep this folder" | The whitelist section of the reference | Never a hand-made exclusion |
+| `mo clean --external <volume>` | Removes `.DS_Store`, `._*`, `.TemporaryItems` on a mounted external volume (never its Trash); preview with `--dry-run` | Agent after consent |
 
-When explaining a disk analysis, map what you found: cache directories
-(`cleanable: true`), logs and leftovers of deleted apps go to `clean`; build
-output and dependency folders inside projects go to `purge`; installed apps go
-to `uninstall`. Documents, photos, media libraries, virtual machines and device
-backups are the user's data: report their size and location and let the user
-decide, since no Mole command removes them.
+- **Uninstall arguments:** pass `uninstall_name` from `--list`, one or more (`mo uninstall slack zoom`). Never suggest `--permanent` unless the user asks to bypass the Trash.
+- **Admin access:** never run `sudo`. When a preview shows system items needing sudo, let the user choose before running: either they run `mo clean` / `mo optimize` in their terminal (covers both levels in one pass) or you run user-level only. Do not run both.
+- **Purge:** takes no path argument (`mo purge --help` shows scanned roots; `mo purge --paths` edits them). `--yes` skips artifacts with file activity in the last 7 days, unverified activity, or cloud-synced roots. For selective cleanup, hand the user `mo purge`.
+- **Uninstall personal data:** data under the app's own identifier starts selected and name-matched data stays kept (1.75.0 and older keep all personal data). `--with-data` selects all (except held-back browser/VM/game/App Group stores); `--keep-data` selects none. Show both "Personal data to remove" and "Personal data kept" lists from the dry run, and ask the user to quit running apps first.
+
+## What can be undone
+
+- `mo clean`, `mo purge`, `mo installer` and `mo optimize` delete permanently.
+- `mo uninstall` moves apps and leftovers to the Trash unless `--permanent` is passed. `mo slim` moves the original app to the Trash after verifying code signing and Gatekeeper; an app update restores the Intel slice.
+- `mo purge` removes offline-rebuildable build output (`target/`, `build/`, `dist/`, `.next/`) and redownloadable dependency directories (`node_modules/`, `Pods/`, `venv/`, `vendor/`). Say which kind each candidate is. Authored content is protected; unverified probes keep the target.
+- `mo clean` empties `~/.Trash` unless protected in `mo clean --whitelist`. Mention this in every clean preview.
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[plugins/mole/index.js:40-74](https://github.com/tw93/Mole/blob/37861845c9c04a6176716003c86408e98cbbd66e/plugins/mole/index.js#L40-L74)
+**依据 3 · 作者声明**：[plugins/mole/skills/mole/references/windows.md:31-43](https://github.com/tw93/Mole/blob/b11de67aaaf75d7cedea399087e692409512348f/plugins/mole/skills/mole/references/windows.md#L31-L43)
 
-没有候选授权对象或执行接口。
+厂商卸载器和回收站差异。
 
 <details>
-<summary>查看原文（35行）</summary>
+<summary>查看原文（13行）</summary>
 
 ```text
-const provider = {
-  name: PROVIDER,
-  async list() {
-    const { description } = await loadSkill()
-    return [{
-      name: 'mole',
-      description,
-      invocation: INVOCATION,
-      provider: PROVIDER,
-      source: 'bundled',
-      resourceBase: RESOURCE_BASE,
-      rank: RANK,
-      locator: SKILL_FILE,
-    }]
-  },
-  async get() {
-    const { description, content } = await loadSkill()
-    return {
-      name: 'mole',
-      description,
-      invocation: INVOCATION,
-      provider: PROVIDER,
-      source: 'bundled',
-      resourceBase: RESOURCE_BASE,
-      content,
-    }
-  },
-}
+| `mo uninstall --dry-run` | 1.44.0+: prints app inventory and exits 0 off-console; opens list naming each uninstaller with one | Agent |
+| `mo uninstall` | Selection list, then each app's uninstaller | User |
+| `mo clean --whitelist` | Opens whitelist in Notepad and waits | User, or edit file below |
+| `mo purge --paths` | Interactive editor | User |
 
+- **Uninstall:** takes no app name. After `--list`, give the user the `name` to pick (list supports type-to-search) and suggest `mo uninstall --dry-run` first. Vendor uninstallers decide what they delete inside their install folder (warn about game libraries or local saves). There is no `--yes` and no `slim` command on Windows.
+- **Elevation:** the user opens an elevated PowerShell ("Run as administrator"); the agent never elevates. A separate admin account has its own `%USERPROFILE%`, whitelist, logs and path list.
+
+## What can be undone
+
+- `mo clean`, `mo purge` and `mo optimize` delete permanently. `mo clean` never empties the Recycle Bin.
+- `mo uninstall` runs the vendor uninstaller, then moves any verified leftover install folder to the Recycle Bin.
+- Interactive `mo analyze` deletes and `mo installer` move chosen files to the Recycle Bin.
+```
+
+</details>
+
+**依据 4 · 源码核查**：[plugins/mole/index.js:69-74](https://github.com/tw93/Mole/blob/b11de67aaaf75d7cedea399087e692409512348f/plugins/mole/index.js#L69-L74)
+
+Host 能力仅注册技能。
+
+```text
 export const name = 'dsh-mole'
 export const inject = ['skills']
 
@@ -587,12 +416,71 @@ export function apply(ctx) {
 }
 ```
 
+#### 缺口
+
+- 真实命令对旧版本、不同权限和卸载器的数据效果未验证。
+  **影响**：不可依据说明或退出码承诺删除范围与可恢复性。
+  **进一步探讨**：仅用可弃样本和历史回执先比较正确的报告和失败识别。
+
+<a id="research-q03"></a>
+
+<a id="detail-section-13"></a>
+
+### Q03 · 何时比系统存储及 CLI 输出手审更值得使用？
+
+**研究主题**：效果与总成本、采用判断、新假设与验证
+
+#### 完整回答
+
+未验证假设：按平台手册整理预览和未知项，可减少重复确认时间。首次核 CLI 版本、本机 shell 和受限环境；持续复核 CLI 更新后字段、候选和资料；预览失败回退系统存储界面或本人阅读输出。用合成告警和一次预览失败分别对照结论正确率、解释耗时与恢复过程。现金、人工、持续维护和实际节约均未实测。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[plugins/mole/skills/mole/SKILL.md:45-52](https://github.com/tw93/Mole/blob/b11de67aaaf75d7cedea399087e692409512348f/plugins/mole/skills/mole/SKILL.md#L45-L52)
+
+预览失败与手工交接
+
+```text
+## 3. If your shell is sandboxed
+
+Agent sandboxes often block writes outside the workspace. Because Mole writes under the home directory and deletes files, sandbox denials look like: `Operation not permitted` / `No such file or directory` on `clean-list.txt` or `operations.log`, `audit log unavailable`, `Unable to create a safe cleanup preview file`, `top_processes: null` (`fork/exec /bin/ps: operation not permitted`), or on Windows `Access to the path ... is denied` on `.config`, `clean-list.txt` or `app_scan_cache`.
+
+- **What still works:** `mo analyze --json`, `mo status --json`, `mo history --json`, and on macOS `mo uninstall --list`. Without `top_processes`, say the CPU owner is unknown and hand the user `mo status`.
+- **What fails:** `mo clean --dry-run`, `mo optimize --dry-run`, and on Windows `mo uninstall --list` (writes `app_scan_cache`). Treat a failed preview as a sandbox block, never as an empty result or Mole bug.
+- **Windows first run:** `mo --version` failing on `.config` means Mole has never initialized for this user; ask them to run `mo --version` once in their terminal.
+- **Never run a removing command in a sandbox.** A denied delete can report `Cleanup complete` with exit 0 and nothing removed. Either request host approval for the exact command with the reason, or hand the command to the user's terminal. Rule 3 still applies.
+```
+
+**依据 2 · 源码核查**：[plugins/mole/skills/mole/SKILL.md:72-85](https://github.com/tw93/Mole/blob/b11de67aaaf75d7cedea399087e692409512348f/plugins/mole/skills/mole/SKILL.md#L72-L85)
+
+减少误读的具体规则。
+
+<details>
+<summary>查看原文（14行）</summary>
+
+```text
+- **Start from the goal.** If `status` shows plenty of free space, say cleanup is unnecessary. Given a target ("30 GB for an OS update"), suggest the smallest set of steps that reaches it.
+- **Rank by regret, not size.** Offline-rebuildable logs/caches first; redownloadable package/container/model caches second; anything the user might miss last.
+- **Separate reading from measurement.** You may identify what tool owns a folder, but label it as your inference, say "unknown" instead of guessing, and rely on `--dry-run` (not Mole's source) for coverage.
+- **Check previews against context.** Flag items the user likely cares about (active projects, running tools, costly downloads, Trash contents) and offer the whitelist first.
+- **Never sum overlapping `analyze` sizes.** Entries nest and include non-cleanable data; only a preview total answers how much can be freed.
+- **Diagnose slowness carefully.** Compare 2-3 samples before blaming an app, consider indexing/backups/thermal throttling, and call causes likely unless sustained.
+- **Point to native tools for uncovered data.** For Xcode archives, container images or photo libraries, name that app's own setting or command rather than `rm`.
+
+## 6. Reporting
+
+- Lead with the conclusion, then concise recommendations and reasons; keep Mole measurements distinct from your inferences.
+- Quote Mole's own sizes, counts, and `partial`/`unavailable` markers (never substitute `du` or `Get-ChildItem`); a partial scan is a lower bound.
+- After a real run, check the summary and `mo history --json --limit 1`, report removed/failed/skipped items, and never retry deliberate skips.
+
+```
+
 </details>
 
 #### 缺口
 
-- 收益、误判及权限流程未量化
-  **影响**：只读采用建议限于明确人群和任务
-  **进一步探讨**：比较命令解释的正确率、用户交接次数和误读上限。
+- 缺少使用频率、同一告警的处理耗时及误判率。
+  **影响**：当前材料只能说明指导和可核验候选，解释是否更快、实际误判率及维护成本均待测。
+  **进一步探讨**：就四个合成回执与原生说明独立评估大小、失败标记及解释时间。
 
 [返回分类](../../views/categories/PERSONAL-PRODUCTIVITY.md) · [返回首页](../../../README.md)

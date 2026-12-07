@@ -1,18 +1,18 @@
-# dsh-auto-memory
+# DSH Auto Memory
 
-[返回分类](../../views/categories/RESEARCH-KNOWLEDGE.md) · [返回首页](../../../README.md)
+[返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)
 
-源码版本：[aa2d813](https://github.com/AskTheWay/dsh-auto-memory/tree/aa2d8135eeeac39c32131b946c30f5299336cb4e)
+源码版本：[57ac233](https://github.com/AskTheWay/dsh-auto-memory/tree/57ac233d7532ce664bfdd7a3137518c0656c6ae0)
 
 <!-- BEGIN META -->
-[![GitHub ★ 141](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=141&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/AskTheWay/dsh-auto-memory) [![npm 30d 18,859](https://img.shields.io/static/v1?label=npm+30d&message=18%2C859&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-auto-memory) [![最新发布 2026-11-20](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-20&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-auto-memory)
+[![GitHub ★ 146](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=146&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/AskTheWay/dsh-auto-memory) [![npm 30d 26,472](https://img.shields.io/static/v1?label=npm+30d&message=26%2C472&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-auto-memory) [![最新发布 2026-12-04](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-04&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-auto-memory)
 <!-- END META -->
 
-> **功能**：用工作区或用户范围的本地 Markdown 给新编码会话提供可追溯的历史提示。
+> **功能**：为 DSH 保存并召回项目记忆，提供事件时间线、检索与自动固化。
 
-> **亮点**：把索引、主动读取和审计拼成可回查工作流，范围可在第一轮前确定；源码可追到具体提示文本何时定格，见 [Q01](#research-q01)。
+> **亮点**：事件从一般项目约定中分出，可以保存发生日和用户证据供后续核查。[Q01](#research-q01) [Q02](#research-q02)
 
-> **主要限制**：会话快照可能继续使用曾读取的内容，索引变更不保证当前会话立即更新。关闭固化与关闭记忆是不同动作，见 [Q01](#research-q01)、[Q03](#research-q03)。
+> **主要限制**：相同引用、无日期与重复发生，及跨项目查询都会影响计数和归属。[Q01](#research-q01) [Q02](#research-q02)
 
 **本文目录**
 
@@ -26,10 +26,10 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 同一项目跨编码会话怎样复用已经核查的约定？](#detail-section-11)
-  - [Q02 · 写盘、会话模式和面板分别保护哪些信息？](#detail-section-12)
-  - [Q03 · 什么时候自动固化会调用模型？](#detail-section-13)
-  - [Q04 · 怎样判断减少重复输入的收益超过错误记忆？](#detail-section-14)
+  - [Q01 · 不同发生记录会怎样成为独立记忆？](#detail-section-11)
+  - [Q02 · 检索可按哪些范围和日期？](#detail-section-12)
+  - [Q03 · 何时会动用模型，面板与评测支持什么？](#detail-section-13)
+  - [Q04 · 怎么验证时间收益与事件正确性？](#detail-section-14)
 
 <a id="detail-section-1"></a>
 
@@ -39,76 +39,70 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：维护一个反复处理发布或调试的项目，在新会话中找回先前已经核实的操作步骤。
+> **用途**：持续跟进项目发生项的人可以按事件和日期追溯上次会话描述。[Q01](#research-q01)
 
-在项目内维护团队说明，并在新会话手动贴入一条相关约定及其证据。
+在项目日志按日期维护原文、事件和更正记录。[Q04](#research-q04)
 
 <a id="detail-section-3"></a>
 
 ### 1.2 能力、流程与成本
 
-#### 能力
+**能力**
 
-| 能力 | 主要用途 | 使用条件与边界 | 
- | --- | --- | --- | 
- | 索引与查找 | 新会话定位项目事实 | 快照定格后新写入不更新该段 | 
- | 范围 | 工作区、默认范围或关闭 | 第一轮之前选择 | 
- | 可选固化 | 提取会话中的候选 | 须独立授权模型处理 |
+| 能力 | 用途 | 边界 |
+| --- | --- | --- |
+| 事件提取 | 记录独立发生项 | 依赖来源、日期和模型 |
+| 范围检索 | 在当前和明确其它范围回读 | 权限及日期运算 |
+| 时间线 | 按月核对记录 | 无日期单列 |
 
-#### 启动与依赖
+**流程与依赖**
 
-| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 | 
- | --- | --- | --- | --- | 
- | 匹配 DSH tools、systemPrompt 和 Node | 启动 | 挂载工具与注入 | 功能加载失败 | 
- | 本地记忆目录 | 持久化 | 存项目或用户条目 | 写入和读取失效 | 
- | 宿主 connection | Web 面板 | 注册设置和记忆路由 | 仍可有宿主工具，面板不存在 | 
- | 可用 LLM 路由 | 仅自动固化 | 处理会话片段 | 生成不能完成 | 
+| 条件 | 是否必需 | 用途 | 缺失时 |
+| --- | --- | --- | --- |
+| DSH 宿主 | 是 | 工具和会话 | 不装配 |
+| 模型 | 自动固化需要 | 提取事例 | 手动补记 |
 
-#### 启动步骤
+| 阶段 | 操作 | 判据 |
+| --- | --- | --- |
+| 记录 | 输入合成发生项 | 每条有发生日期或声明未知 |
+| 检索 | 按期与项目查询 | 归属正确 |
+| 回退 | 保留人工日志 | 重查旧事例 |
 
- | 步骤 | 执行者与动作 | 成功判据或失败处理 | 
- | --- | --- | --- | 
- | 准备 | 用独立测试记忆目录和一条无敏感项目约定 | 第一轮前选工作区模式 | 
- | 读取 | 新会话要求核对记录中的一个事实 | 看到预期来源并核对正文 | 
- | 停用 | 另起关闭记忆的会话并检查工具及提示 | 旧记录在磁盘上的保留另外判断 |
+**效果与成本**
 
-#### 成本
+| 阶段 | 资源 | 人工 | 未知 |
+| --- | --- | --- | --- |
+| 首次 | 本地盘 | 设置项目 | 耗时未测 |
+| 持续 | 模型用量 | 核查条目 | 词元未测 |
+| 退出 | 人工日志 | 检查误写 | 恢复未测 |
 
-| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 | 
- | --- | --- | --- | --- | 
- | 首次 | 独立可写目录和匹配宿主 | 核清范围、模式及是否开固化 | 版本或认证待检查 | 
- | 持续 | Markdown、审计和模型上下文 | 复核候选与旧记录 | 模型和维护成本未量化 | 
- | 退出 | 独立项目说明保留 | 新会话确认关闭并按需要管理本地文件 | 不会撤销模型已收内容 | 
+| 效果 | 已有 | 待验 |
+| --- | --- | --- |
+| 事件分开 | 确定性标识 | 重复口语 |
+| 日期 | 闭区间 | 无日期查找 |
+| 归属 | 范围检查 | 真实跨项目 |
 
-#### 效果
-
- | 效果项 | 当前证据支持 | 尚不能确定 | 
- | --- | --- | --- | 
- | 工作区约定 | 宿主提示快照与主动读 | 是否提升后续会话正确率 | 
- | 会话范围 | 关闭与工作区限制 | 真实部署的路由授权 | 
- | 固化 | 可选宿主模型生成 | 外发保留与质量 |
-
-> **思考**：会话快照可能继续使用曾读取的内容，索引变更不保证当前会话立即更新。关闭固化与关闭记忆是不同动作，见 [Q01](#research-q01)、[Q03](#research-q03)。
+> **思考**：相同引用、无日期与重复发生，及跨项目查询都会影响计数和归属。[Q01](#research-q01) [Q02](#research-q02)
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：把索引、主动读取和审计拼成可回查工作流，范围可在第一轮前确定；源码可追到具体提示文本何时定格，见 [Q01](#research-q01)。
+> **亮点**：事件从一般项目约定中分出，可以保存发生日和用户证据供后续核查。[Q01](#research-q01) [Q02](#research-q02)
 
-明确记录与上下文快照的边界。索引预览、正文命中和固化属于不同运行链。
+将提取、落盘、日期、访问和面板分别验证。[Q01](#research-q01) [Q02](#research-q02)
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-会话快照可能继续使用曾读取的内容，索引变更不保证当前会话立即更新。关闭固化与关闭记忆是不同动作，见 [Q01](#research-q01)、[Q03](#research-q03)。
+相同引用、无日期与重复发生，及跨项目查询都会影响计数和归属。[Q01](#research-q01) [Q02](#research-q02)
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-有重复工作区任务的维护者先在独立目录、关自动固化，用工作区模式测试一条可核对约定。新会话核对是否正确召回与读到所需正文。若拉入其他项目内容、需立即撤回旧提示或不清楚宿主权限，则切回人工项目说明，见 [Q04](#research-q04)。
+按四类样本对照，核对每个条目与原文后再纳入真实事件。[Q04](#research-q04)
 
 <a id="detail-section-7"></a>
 
@@ -116,18 +110,18 @@
 
 **核查状态**：已检查源码。
 
-已核查宿主注入、写入、权限依赖与固化分界。实际宿主权限和召回收益待验证。
+确认固定源码的事件、时间与访问路径，实际效果待验证。
 
-- 已检查：作者 README、包清单、源码路径 cordis.patch.yml、package.json、src/audit.ts、src/consolidate.ts、src/index.ts、src/memory-api.ts、src/session-memory.ts、src/store.ts、src/tools.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 CHANGELOG.md、src/client/EventTimeline.tsx、src/consolidate.ts、src/index.ts、src/recall-ranking.ts、src/tools.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：读旧正式稿、固定仓库两版差异、根挂载、索引快照、会话模式、写入、Web 设置、可选固化。
-- 下一步：在真实授权宿主核对模式、模型请求、面板权限和回退。
+- 边界：固定根包的事件写入、工具筛选和客户端时间线。
+- 下一步：只读 Git 版本与源码，未运行模型或插件。
 
 **分析版本**
 
 - **仓库**：[AskTheWay/dsh-auto-memory](https://github.com/AskTheWay/dsh-auto-memory)
-- **版本号**：1.12.0（[固定提交 aa2d813](https://github.com/AskTheWay/dsh-auto-memory/tree/aa2d8135eeeac39c32131b946c30f5299336cb4e)）
-- **版本日期**：2026-11-30（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：1.13.0（[固定提交 57ac233](https://github.com/AskTheWay/dsh-auto-memory/tree/57ac233d7532ce664bfdd7a3137518c0656c6ae0)）
+- **版本日期**：2026-12-04（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -135,9 +129,9 @@
 
 <a id="innovation"></a>
 
-用事先标注的两条项目约定和一条反例，比较手工提示与自动索引在召回、误用和提示体积上的差异，见 [Q04](#research-q04)。
+对同一批发生项，带原文的自动写入能减少重复操作；出现误合并、串项目或耗时不减即否决。[Q04](#research-q04)
 
-在真实授权宿主核对模式、模型请求、面板权限和回退。
+只读 Git 版本与源码，未运行模型或插件。
 
 <a id="detail-section-9"></a>
 
@@ -150,340 +144,119 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 14 | 2130 | — | — | 26098 |
-| .ts | source | 31 | 8131 | 6477 | 1301 | — |
+| .md | source | 14 | 2202 | — | — | 27815 |
+| .ts | source | 32 | 8260 | 6601 | 1306 | — |
 | .mjs | source | 8 | 1086 | 980 | 40 | — |
-| .ts | test | 28 | 4363 | 3811 | 333 | — |
-| .tsx | source | 12 | 1938 | 1785 | 10 | — |
+| .ts | test | 29 | 4481 | 3924 | 334 | — |
+| .tsx | source | 13 | 2002 | 1843 | 10 | — |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 8](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=8&color=737b86&logo=github)](https://github.com/AskTheWay/dsh-auto-memory/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 3](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=3&color=737b86&logo=github)](https://github.com/AskTheWay/dsh-auto-memory/issues?q=is%3Aissue+created%3A2026-11-02T03%3A14%3A18.784Z..2026-12-02T03%3A14%3A18.784Z) [![近30天关闭 0](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=0&color=737b86&logo=github)](https://github.com/AskTheWay/dsh-auto-memory/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-02T03%3A14%3A18.784Z..2026-12-02T03%3A14%3A18.784Z)
+[![Issue 未关闭 10](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=10&color=737b86&logo=github)](https://github.com/AskTheWay/dsh-auto-memory/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 5](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=5&color=737b86&logo=github)](https://github.com/AskTheWay/dsh-auto-memory/issues?q=is%3Aissue+created%3A2026-11-07T06%3A43%3A32.995Z..2026-12-07T06%3A43%3A32.995Z) [![近30天关闭 0](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=0&color=737b86&logo=github)](https://github.com/AskTheWay/dsh-auto-memory/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-07T06%3A43%3A32.995Z..2026-12-07T06%3A43%3A32.995Z)
 
 
 
-统计日期：2026-12-02。
+统计日期：2026-12-07。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：项目维护者能否在下次会话复用可核查的操作约定，并控制什么时候带入其他记忆？
+**插件研究总目标**：能否把同一主题的多次事件分开保存、按日期回读，并避免扩大跨项目暴露？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 同一项目跨编码会话怎样复用已经核查的约定？
+### Q01 · 不同发生记录会怎样成为独立记忆？
 
 **研究主题**：场景与需求、贡献与相对优势、功能与机制
 
 #### 完整回答
 
-在项目根为一条经核实的约定建立测试记录，新工作区会话先得到索引再请求相关正文。宿主在系统提示文本回调按当前会话 ID、cwd 及模式调用审计注入。新版会以首条用户文本关联查询，得到非空注入后把结果定格，同模式后续回调直接读取缓存。增加、删除、跨天和索引重建都不会自动刷新已经定格的段；下一轮新会话可观察修改。旧报告的逐步动态注入因此需缩窄。
+同一项目里需要回溯多次独立事件的人，可让固化把用户明确追踪的发生项分为多条记录。自动路径需要 candidate.event 和 evidence；用日期和规范化后的引用生成确定性名称，同名重试使用 onlyIfAbsent，显式纠正只面向同范围可修改候选。和人工在项目日志按日期写条相比，复用线索更自动，但重复句子或日期缺失可能映射到同一身份，自动日志仍须复核。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/index.ts:138-155](https://github.com/AskTheWay/dsh-auto-memory/blob/aa2d8135eeeac39c32131b946c30f5299336cb4e/src/index.ts#L138-L155)
+**依据 1 · 源码核查**：[src/consolidate.ts:310-324](https://github.com/AskTheWay/dsh-auto-memory/blob/57ac233d7532ce664bfdd7a3137518c0656c6ae0/src/consolidate.ts#L310-L324)
 
-运行时系统提示接线。
+提示要求区分发生项与显式纠正
 
 <details>
-<summary>查看原文（18行）</summary>
+<summary>查看原文（15行）</summary>
 
 ```text
-  // 0.9.0:注入经 registerInjectionAudit 包装——注入集合(按会话)变化时追加
-  // audit.jsonl(注入审计 #11);返回值即注入文本,审计纯副作用绝不影响注入。
-  // 1.3.0(#18):固化 handle 的 getQueryText 传入——注入侧冻结会话词集,
-  // 超预算时按相关性截断(词集由 audit 层冻结,KV-safe)
-  // 1.4.0 修复(审查 major):传 live 而非冻结 config——设置中心改 maxBytes
-  // 后注入预算立即生效(此前传 config 导致设置永不作用于注入路径,重启也不恢复)
-  const audit = registerInjectionAudit(store, live, rootDir, consolidation.getQueryText)
-  ctx.effect(function* () {
-    yield async () => { await audit.flush() }
-  }, 'dsh-auto-memory audit drain')
-  ctx.systemPrompt.section({
-    name: MEMORY_SECTION,
-    order: 4000,
-    text: context => {
-      const session = context.agent?.session
-      return audit.text(session?.header.cwd, session?.id, sessionMode(session))
-    },
+- Existing memories (do not duplicate them): ${known}
+- Exception for a user-tracked series: record a completed occurrence that the USER
+  explicitly asks to remember/track, or describes while explicitly tracking that
+  topic. Ignore incidental amounts, hypotheticals, and guesses by the assistant.
+  Return one item per occurrence, with "event":true, the topic and observed value
+  with units in the description/body, and an exact USER quote covering the topic
+  and value together when available. Preserve the original topic wording as a keyword.
+  Include "occurredOn":"YYYY-MM-DD" only when an exact day is supported. Keep
+  imprecise or relative timing in the body without guessing the day.
+  Do not replace a different occurrence on the same topic. Only when the USER
+  explicitly corrects the same occurrence, add "correctsEvent" with its exact
+  saved name. If the correction's target is unclear, omit that item.
+  Saved events available for correction: ${knownEvents || '(none)'}
+- If a non-event fact UPDATES an existing memory, output it with that memory's EXACT
+  existing name — reusing the name replaces the old version; a new name
+```
+
+</details>
+
+**依据 2 · 源码核查**：[src/consolidate.ts:568-589](https://github.com/AskTheWay/dsh-auto-memory/blob/57ac233d7532ce664bfdd7a3137518c0656c6ae0/src/consolidate.ts#L568-L589)
+
+事件标识、仅首次写入与纠正约束
+
+<details>
+<summary>查看原文（22行）</summary>
+
+```text
+          if (candidate.event && candidate.evidence) {
+            const { correctsEvent, ...event } = withValidUntil(candidate)
+            const target = correctsEvent === undefined ? undefined : existingAll.find(record =>
+              record.name === correctsEvent && record.scope === event.scope && record.event)
+            if (correctsEvent !== undefined && (target?.status !== 'candidate' || !target.evidence || target.disabled)) continue
+            if (target?.evidence?.quote === candidate.evidence.quote) continue
+            if (target === undefined && ((event.importance ?? DEFAULT_IMPORTANCE[event.type]) < options.minImportance
+              || isChitchat(event.body))) continue
+            // The source quote identifies an occurrence across extraction retries. The title remains human-readable.
+            const id = createHash('sha256').update(JSON.stringify([
+              event.occurredOn ?? '', candidate.evidence.quote.normalize('NFC').replace(/\s+/g, ' '),
+            ])).digest('hex').slice(0, 32)
+            const { status, ...fields } = event
+            const saved = await store.write({
+              ...fields,
+              name: target?.name ?? 'event-' + id,
+              title: event.title ?? event.description,
+              ...(target?.evidence ? { expectedEventEvidence: target.evidence } : { status, onlyIfAbsent: true }),
+            }, event.scope, cwd)
+            if (saved !== null) written += 1
+            continue
+          }
+```
+
+</details>
+
+**依据 3 · 源码核查**：[src/index.ts:82-98](https://github.com/AskTheWay/dsh-auto-memory/blob/57ac233d7532ce664bfdd7a3137518c0656c6ae0/src/index.ts#L82-L98)
+
+宿主实际注册固化及工具
+
+<details>
+<summary>查看原文（17行）</summary>
+
+```text
+  const worktrees = new WorktreeReferences(rootDir)
+  const modes = new SessionMemoryModes(rootDir, id => ctx.get('sessions')?.get(id))
+  const sessionMode: SessionMemoryModes['mode'] = session => modes.mode(session)
+  registerMemoryTools(ctx, store, live, { worktrees, sessionMode, onSearch: event => appendSearchExposure(rootDir, event) })
+  ctx.on('session/event', (session, event) => {
+    if (event.type === 'turn/start' || event.type === 'user/message' || event.type === 'request/header') modes.markStarted(session)
   })
-```
 
-</details>
-
-**依据 2 · 源码核查**：[src/audit.ts:407-439](https://github.com/AskTheWay/dsh-auto-memory/blob/aa2d8135eeeac39c32131b946c30f5299336cb4e/src/audit.ts#L407-L439)
-
-定格判据及返回已有快照。
-
-<details>
-<summary>查看原文（33行）</summary>
-
-```text
-): { text: (cwd: string | undefined, sessionId: string | undefined, mode?: SessionMemoryMode) => string; cleanup: (sessionId: string) => void; flush: () => Promise<void> } {
-  /** sessionId → 最近注入集合签名(含截断名单与 cwd——换工作区重算)。 */
-  const lastSignature = new Map<string, string>()
-  /** sessionId → 定格的会话注入快照文本(1.9.0;定格后直返,不再求值)。 */
-  const sessionSnapshot = new Map<string, { mode: SessionMemoryMode; text: string }>()
-  return {
-    text: (cwd, sessionId, mode = 'default') => {
-    if (mode === 'off') return ''
-    // 快照已定格:会话内绝对稳定——写入/跨天/索引重建都不改本会话注入
-    // (审计签名天然恒定,不再追加;0.2.x 下零追加 system message)
-    const snap = sessionId !== undefined ? sessionSnapshot.get(sessionId) : undefined
-    if (snap?.mode === mode) return snap.text
-    // 首条 USER 可得(词集源):一次性选择 + 定格快照
-    let query = sessionId !== undefined && getQueryText !== undefined ? getQueryText(sessionId) : undefined
-    if (query !== undefined && query.trim().length === 0) query = undefined
-    const detail = renderMemoryIndexDetail(store, mode === 'workspace' ? { ...config, enableUserScope: false } : config, cwd, query)
-    if (detail.text.length === 0 || sessionId === undefined || cwd === undefined) {
-      // 注入转空(会话中途 delete_all/删光):不记空事件,但必须复位该会话
-      // 签名——否则空档后同名集合回归会被残留签名吞掉,真实再注入漏记(审查实测)。
-      if (sessionId !== undefined && detail.text.length === 0) lastSignature.delete(sessionId)
-      return detail.text
-    }
-    if (query !== undefined) {
-      // 快照定格纪律(1.9.0):只要首 USER 已知就定格——预算内全量也定格
-      // (字节与动态求值相同,但把「会话内不变」从输出稳定升级为显式快照,
-      // 后续写入/跨天不再进入本会话注入)。空文本不定格(空库首写入场景
-      // 留给下一次组装)。
-      sessionSnapshot.set(sessionId, { mode, text: detail.text })
-    }
-    const frozen = query !== undefined
-    const signature = JSON.stringify([cwd, config.maxBytes, frozen, detail.items])
-    if (lastSignature.get(sessionId) === signature) return detail.text
-    lastSignature.set(sessionId, signature)
-```
-
-</details>
-
-**依据 3 · 源码核查**：[src/tools.ts:249-265](https://github.com/AskTheWay/dsh-auto-memory/blob/aa2d8135eeeac39c32131b946c30f5299336cb4e/src/tools.ts#L249-L265)
-
-独立正文读取入口。
-
-<details>
-<summary>查看原文（17行）</summary>
-
-```text
-    name: 'memory_read',
-    description: 'Read one persistent memory by name (full body, with one level of [[name]] cross-links resolved). '
-      + 'Includes saved source evidence when available. Search the injected memory index for the name first.',
-    parameters: {
-      name: { type: 'string', required: true, description: 'Memory name from the index (kebab-case)' },
-      scope: { type: 'string', enum: ['project', 'user', 'cross_project', 'worktree'], description: 'Default searches user then project. Use cross_project together with project to read an example from another workspace, or worktree for the linked worktree.' },
-      project: { type: 'string', description: 'With scope cross_project, specify the result’s source project ID, or an exact workspace path or unique project name.' },
-      includeSourceContext: { type: 'boolean', description: 'Look up a brief window around the saved quote in its source session within the current workspace' },
-      includeHistory: { type: 'boolean', description: 'Show saved versions in the same scope and any broken or conflicting version links. Use this to compare versions or find what replaced a historical record.' },
-      at: { type: 'string', description: 'Read the version effective at this past timestamp, such as 2026-11-23T14:30:00+08:00. Requires effective times confirmed in the Memory Library.' },
-    },
-    output: {
-      schema: {
-        type: 'object',
-        additionalProperties: false,
-        properties: {
-          name: { type: 'string', required: true },
-```
-
-</details>
-
-#### 缺口
-
-- 首条意图偏离后续任务时的召回效果未知
-  **影响**：容易沿用过时的约定
-  **进一步探讨**：分别在旧会话与新会话读回一次
-
-<a id="research-q02"></a>
-
-<a id="detail-section-12"></a>
-
-### Q02 · 写盘、会话模式和面板分别保护哪些信息？
-
-**研究主题**：缺陷与关键质疑、工程质量与复用
-
-#### 完整回答
-
-模型工具会检查 off 和工作区范围；工作区限制用户层，默认模式还取决于 enableUserScope。会话模式在第一轮之后锁定，子会话可继承，异常继承路径保守退回 off。写入工具检查范围后直接持久化，函数内未见逐条用户确认；磁盘采用锁、受限权限与原子写，但启发式敏感内容处理和指令识别不能保证数据安全。Web 服务由宿主 connection 提供才注册。固定 memory-api.ts 两版都含一个 NUL，本轮只核对该文件的可读设置路段；字段白名单不是宿主身份及账户授权的证明。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[src/session-memory.ts:27-59](https://github.com/AskTheWay/dsh-auto-memory/blob/aa2d8135eeeac39c32131b946c30f5299336cb4e/src/session-memory.ts#L27-L59)
-
-模式锁定及继承。
-
-<details>
-<summary>查看原文（33行）</summary>
-
-```text
-  mode(session?: Session): SessionMemoryMode {
-    if (session === undefined) return 'default'
-    const own = this.load(session)
-    return own ?? (isChild(session) ? this.resolve(session, new Set()) : 'default')
-  }
-
-  editable(session: Session, running = false): boolean {
-    return !running && !isChild(session) && !session.header.isSeeded && !this.started.has(session)
-      && session.requestHeader?.() === undefined && (session.surface?.nodes.length ?? session.seq) === 0
-  }
-
-  markStarted(session: Session): void {
-    this.started.add(session)
-  }
-
-  set(session: Session, mode: SessionMemoryMode, running = false): void {
-    if (!this.editable(session, running)) throw new Error('Session memory mode is locked after the first turn.')
-    this.save(session, mode)
-  }
-
-  bindChild(session: Session): void {
-    if (isChild(session) && this.load(session) === null) this.save(session, this.mode(session))
-  }
-
-  private resolve(session: Session, seen: Set<SessionId>): SessionMemoryMode {
-    const own = this.load(session)
-    if (own !== null) return own
-    if (!isChild(session)) return 'default'
-    const parentId = session.header.parentSession
-    seen.add(session.id)
-    if (parentId === undefined || seen.has(parentId)) return 'off'
-    const parent = this.findSession(parentId)
-    return parent === undefined ? this.read(parentId) ?? 'off' : this.resolve(parent, seen)
-```
-
-</details>
-
-**依据 2 · 源码核查**：[src/tools.ts:91-107](https://github.com/AskTheWay/dsh-auto-memory/blob/aa2d8135eeeac39c32131b946c30f5299336cb4e/src/tools.ts#L91-L107)
-
-模型工具范围与注册可用性。
-
-<details>
-<summary>查看原文（17行）</summary>
-
-```text
-  const access = (session: Session | undefined) => {
-    const mode = options.sessionMode?.(session) ?? 'default'
-    if (mode === 'off') throw new Error('Persistent memory is disabled for this session.')
-    const user = mode === 'default' && config.enableUserScope
-    const scopes = (scope?: MemoryScope): readonly MemoryScope[] => {
-      if (scope === undefined) return user ? ['user', 'project'] : ['project']
-      if (scope === 'user' && !user) throw new Error(mode === 'workspace'
-        ? 'Only this workspace’s memory is available in this session.'
-        : "user scope is disabled by configuration (enableUserScope: false); use 'project'")
-      return [scope]
-    }
-    return { user, scopes }
-  }
-  const register = (definition: Parameters<typeof ctx.tools.register>[0]): void => {
-    ctx.tools.register(definition, options.sessionMode === undefined ? undefined : {
-      when: ({ agent }) => options.sessionMode?.(agent.session) !== 'off',
-    })
-```
-
-</details>
-
-**依据 3 · 源码核查**：[src/tools.ts:189-226](https://github.com/AskTheWay/dsh-auto-memory/blob/aa2d8135eeeac39c32131b946c30f5299336cb4e/src/tools.ts#L189-L226)
-
-范围后直接调用 store.write。
-
-<details>
-<summary>查看原文（38行）</summary>
-
-```text
-      if (explicit !== undefined) policy.scopes(explicit)
-      const existing = await store.findIn(name, policy.scopes(), cwd)
-      const scope = explicit ?? existing?.scope ?? 'project'
-      if (args.body.length > 2000 && (args.procedure === true || (existing?.scope === scope && existing.procedure === true))) {
-        throw new Error('A procedure must fit in 2,000 characters, including its source and verification sections.')
-      }
-      // 密钥透明告警(1.6.0):脱敏一直在 store 单点发生(静默),这里给写入方
-      // 一句明确回执——模型知道自己刚试图存密钥,下次学会不存。
-      // title 也过 store 脱敏但不在 body/description 主战场——一并计数防漏报(审查修复)
-      const secretHits = detectSecrets(`${args.description}\n${args.body}\n${args.title ?? ''}`)
-      // 有效期(1.6.0):天数 → epoch;0 = 清除哨兵;越界(负数/超上限)按未传
-      // 处理(继承/永久)——与固化层 sanitize 同口径,防"出生即过期"的不可见记忆(审查修复)
-      const days = args.validUntilDays
-      const validUntil = days === undefined
-        ? undefined
-        : days === 0
-          ? 0
-          : Number.isSafeInteger(days) && days >= 1 && days <= 3650
-            ? Date.now() + days * 86_400_000
-            : undefined
-      const saved = await store.write({
-        name,
-        title: args.title !== undefined && args.title.trim().length > 0 ? args.title.trim().slice(0, 80) : undefined,
-        ...(args.pinned !== undefined ? { pinned: args.pinned } : {}),
-        ...(args.disabled !== undefined ? { disabled: args.disabled } : {}),
-        ...(validUntil !== undefined ? { validUntil } : {}),
-        // keywords(1.7.0):逗号分隔(含顿号) → 清洗;清洗后为空 = 不写键(继承)
-        // ——审查 major 修复:空数组是清除哨兵,清洗副作用不得意外触发
-        ...(args.keywords !== undefined && args.keywords.trim().length > 0
-          ? (() => { const kw = args.keywords.split(/[,，、]/)
-            .map(k => k.trim()).filter(k => k.length > 0 && k.length <= 24).slice(0, 5)
-            return kw.length > 0 ? { keywords: kw } : {} })()
-          : {}),
-        description: args.description.trim().slice(0, 160),
-        type: args.type,
-        body: args.body.slice(0, 2000),
-        ...(args.procedure === true ? { procedure: true } : {}),
-      }, scope, cwd)
-```
-
-</details>
-
-**依据 4 · 源码核查**：[src/store.ts:812-830](https://github.com/AskTheWay/dsh-auto-memory/blob/aa2d8135eeeac39c32131b946c30f5299336cb4e/src/store.ts#L812-L830)
-
-指令启发式与候选降级。
-
-<details>
-<summary>查看原文（19行）</summary>
-
-```text
-      // "status === 'candidate' 且内容变化"的固化形态。
-      if (existing?.status === 'superseded' && record.status === 'candidate' && contentChanged) return
-      let status = record.status ?? existing?.status
-      if (record.status === undefined && contentChanged) {
-        if (existing?.status === 'verified' || existing?.status === 'candidate') status = 'candidate'
-      }
-      const suspicious = (record.status === undefined || procedure) && (detectDirectivePattern(body) || detectDirectivePattern(description))
-      if (suspicious && (!procedure || status !== 'superseded')) status = 'disputed'
-      if (procedure) {
-        if (record.type !== 'feedback' || ((procedureChanged || record.status === 'verified') && parseProcedure(body) === undefined)) {
-          throw new Error('A procedure must be feedback with non-empty Preconditions, Steps, Verification and Source sections.')
-        }
-        if (record.status === 'verified' && (procedureChanged || suspicious
-          || (existing?.status !== 'candidate' && existing?.status !== 'verified'))) {
-          throw new Error('The procedure must be reviewed as saved. Reload it before verifying.')
-        }
-        if (status === undefined || (procedureChanged && status === 'verified')) status = 'candidate'
-      }
-      // evidence.quote 是自由文本(固化模型提供),与 description/body 同过
-```
-
-</details>
-
-**依据 5 · 源码核查**：[src/store.ts:903-909](https://github.com/AskTheWay/dsh-auto-memory/blob/aa2d8135eeeac39c32131b946c30f5299336cb4e/src/store.ts#L903-L909)
-
-实际原子写。
-
-```text
-      await writeFileAtomic(file, serializeMemory(next), { mode: 0o600, dirMode: 0o700 })
-      await this.rebuildIndex(scope, cwd)
-    })
-    // onlyIfAbsent 命中(锁内提前 return)时 written 未赋值 → null 表示未写入
-    return written ?? null
-  }
-
-```
-
-**依据 6 · 源码核查**：[src/index.ts:90-98](https://github.com/AskTheWay/dsh-auto-memory/blob/aa2d8135eeeac39c32131b946c30f5299336cb4e/src/index.ts#L90-L98)
-
-等待宿主 connection 服务。
-
-```text
   const consolidation = registerConsolidation(ctx, store, live, run => appendAudit(rootDir, run), sessionMode)
 
   // P2-2:Web 面板 API(宿主半路由)。connection 服务由 web-app 组合提供,
@@ -495,155 +268,190 @@
   })
 ```
 
-**依据 7 · 源码核查**：[src/memory-api.ts:350-391](https://github.com/AskTheWay/dsh-auto-memory/blob/aa2d8135eeeac39c32131b946c30f5299336cb4e/src/memory-api.ts#L350-L391)
+</details>
 
-设置读写和字段限制。
+#### 缺口
+
+- 相同措辞的两次独立无日期记录是否误合并。
+  **影响**：影响统计与追溯。
+  **进一步探讨**：输入两次真实不同但同文的合成事件并核查计数。
+
+<a id="research-q02"></a>
+
+<a id="detail-section-12"></a>
+
+### Q02 · 检索可按哪些范围和日期？
+
+**研究主题**：工程质量与复用、缺陷与关键质疑、依赖、兼容与流程
+
+#### 完整回答
+
+memory_search 原有会话访问策略仍决定候选来源，跨项目单独检查权限。事件日期是 YYYY-MM-DD 的闭区间，有起止筛选会排除无发生日期项。排名还吃 eventQuote，给同一主题原文留一个检索路径。Web 时间线另有未知月份组，面板可见条数不能替代实际搜索结果或完整汇总。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[src/tools.ts:561-595](https://github.com/AskTheWay/dsh-auto-memory/blob/57ac233d7532ce664bfdd7a3137518c0656c6ae0/src/tools.ts#L561-L595)
+
+会话访问、跨项目和日期过滤
 
 <details>
-<summary>查看原文（42行）</summary>
+<summary>查看原文（35行）</summary>
 
 ```text
-  connection.fetch.register({
-    path: `${BASE}/config.get`, methods: ['GET'], requestBody: 'buffered',
-    fetch: async () => {
-      // 设置中心:当前生效值 + 每字段来源(profile 声明 vs 用户覆盖)。
-      // 1.4.0 修复(审查 minor):以磁盘为单一真值源当场重算——启动窗口
-      // (index.ts 的异步 loadSettings 未完成)、跨进程写、手改 settings.json
-      // 三种分叉下,effective 与 sources 不再各说各话;GET 即收敛点(顺带
-      // 同步 live,外部变更也能被拉进来)
-      const overrides = await loadSettings(rootDir)
-      applyOverridesToLive(overrides)
-      const effective: Record<string, number | boolean> = {}
-      const sources: Record<string, string> = {}
-      for (const field of Object.keys(SETTABLE_FIELDS)) {
-        effective[field] = (config as Record<string, unknown>)[field] as number | boolean
-        sources[field] = Object.prototype.hasOwnProperty.call(overrides, field) ? 'override' : 'profile'
+    async execute(args, exec) {
+      const session = exec.agent?.session
+      const policy = access(session)
+      const cwd = session?.header.cwd
+      const query = String(args.query ?? '').trim()
+      if (query.length === 0) throw new Error('query must be a non-empty string')
+      const from = args.occurredFrom
+      const through = args.occurredThrough
+      if ((from !== undefined && !isEventDate(from)) || (through !== undefined && !isEventDate(through))
+        || (from !== undefined && through !== undefined && from > through)) {
+        throw new Error('Use an ascending inclusive date range in YYYY-MM-DD form.')
       }
-      return json({ effective, overrides, sources })
-    },
-  })
+      const dated = from !== undefined || through !== undefined
+      const events = args.eventOnly === true || dated
+      const crossProject = args.scope === 'cross_project'
+      if (args.project !== undefined && !crossProject) throw new Error('The project parameter requires scope cross_project.')
+      if (crossProject) {
+        requireCrossProjectAccess(session)
+        if (query.length > LIBRARY_QUERY_LIMIT) throw new Error(`Use a cross-project query of at most ${LIBRARY_QUERY_LIMIT} characters.`)
+      }
+      const grant = crossProject ? undefined : await readOnlySource(args.scope, session, exec.signal)
+      const sources = crossProject ? await crossProjectSources(store, requireCwd(cwd), args.project, exec.signal) : []
+      const all = crossProject ? await loadCrossProjectMemories(store, sources, exec.signal)
+        : grant !== undefined ? await store.listReference(grant.source, exec.signal)
+        : (await Promise.all(policy.scopes(parseExplicitScope(args.scope)).map(scope =>
+          store.list(scope, scope === 'project' ? requireCwd(cwd) : undefined, exec.signal)))).flat()
+      const now = Date.now()
+      const currentOnly = args.currentOnly ?? (crossProject || events)
+      const candidates = all.filter(record => (!currentOnly || isCurrentMemory(record, now))
+        && (args.procedureOnly !== true || record.procedure === true)
+        && (!events || record.event === true)
+        && (!dated || (record.occurredOn !== undefined
+          && (from === undefined || record.occurredOn >= from)
+          && (through === undefined || record.occurredOn <= through))))
+      const ranked = searchRecall(candidates, query, now, { preferVerified: crossProject })
+```
 
-  connection.fetch.register({
-    path: `${BASE}/config.set`, methods: ['POST'], requestBody: 'buffered',
-    fetch: async (request) => {
-      try {
-        const patch = (await request.json()) as Record<string, unknown>
-        if (patch === null || typeof patch !== 'object' || Array.isArray(patch)) {
-          return json({ error: 'body must be an object' }, 400)
-        }
-        // 越权字段(memoryDir / 未知键)直接 400——设置面只管白名单
-        const unknown = Object.keys(patch).filter(k => !Object.prototype.hasOwnProperty.call(SETTABLE_FIELDS, k))
-        if (unknown.length > 0) return json({ error: `unknown fields: ${unknown.join(', ')}` }, 400)
-        // 值为 null = 显式重置该字段(删覆盖,回 profile 默认);其余值
-        // 由 applySettings 白名单+范围校验
-        const merged = await applySettings(rootDir, patch)
-        // 原地应用到 live 配置:注入/固化/工具侧下一个请求即生效;
-        // 重置字段 merged 里已无该键 → 回 profile 默认(profileDefaults)
-        applyOverridesToLive(merged)
-        return json({ ok: true, overrides: merged })
-      } catch (error) {
-        return json({ error: String(error) }, 400)
-      }
-    },
+</details>
+
+**依据 2 · 源码核查**：[src/recall-ranking.ts:96-109](https://github.com/AskTheWay/dsh-auto-memory/blob/57ac233d7532ce664bfdd7a3137518c0656c6ae0/src/recall-ranking.ts#L96-L109)
+
+事件原文用作排名
+
+<details>
+<summary>查看原文（14行）</summary>
+
+```text
+  if (queryTerms.size === 0 || records.length === 0) return { matches: [], evidenceWeights, excerptTokens }
+
+  const documentFrequency = new Map<string, number>()
+  const fieldLengths: number[] = fields.map(() => 0)
+  const fieldDocuments: number[] = fields.map(() => 0)
+  const documents = records.map(record => {
+    const matched = new Set<string>()
+    const stats = fields.map(({ field }, i) => {
+      // Separate individual aliases so a phrase cannot be formed across neighboring keyword entries.
+      const value = field === 'eventQuote' ? (record.event ? record.evidence?.quote ?? '' : '')
+        : field === 'keywords' ? (record.keywords ?? []).join('\0') : record[field] ?? ''
+      // Characters are a cheap field-length proxy. Only tokenize fields that can contain a query term.
+      const length = value.length
+      fieldLengths[i]! += length
+```
+
+</details>
+
+**依据 3 · 源码核查**：[src/client/EventTimeline.tsx:7-17](https://github.com/AskTheWay/dsh-auto-memory/blob/57ac233d7532ce664bfdd7a3137518c0656c6ae0/src/client/EventTimeline.tsx#L7-L17)
+
+按月份累计并保留未知项
+
+<details>
+<summary>查看原文（11行）</summary>
+
+```text
+
+export function eventMonthCounts(records: ReadonlyArray<Pick<PanelMemory, 'occurredOn'>>): Array<[string, number]> {
+  const counts = new Map<string, number>()
+  for (const record of records) {
+    const key = eventMonthKey(record)
+    counts.set(key, (counts.get(key) ?? 0) + 1)
+  }
+  const months = [...counts].filter(([key]) => key !== 'unknown').sort(([a], [b]) => b.localeCompare(a))
+  const unknown = counts.get('unknown')
+  if (unknown !== undefined) months.push(['unknown', unknown])
+  return months
 ```
 
 </details>
 
 #### 缺口
 
-- 真实账户权限与模式跨会话隔离未验证
-  **影响**：工具粒度与路由可见性需具体部署确认
-  **进一步探讨**：在授权隔离宿主核对 HTTP 权限及模式
+- 两项目隔离、无日期及后续跨语召回未实测。
+  **影响**：不能直接用工具条数作为月度报表。
+  **进一步探讨**：用两个假项目和已知日期、未知日期交叉对照。
 
 <a id="research-q03"></a>
 
 <a id="detail-section-13"></a>
 
-### Q03 · 什么时候自动固化会调用模型？
+### Q03 · 何时会动用模型，面板与评测支持什么？
 
-**研究主题**：依赖、兼容与流程、效果与总成本、缺陷与关键质疑
+**研究主题**：功能与机制、效果与总成本、工程质量与复用
 
 #### 完整回答
 
-autoSummarize 默认关闭。开启时宿主在 agent 销毁读取捕获，off 不继续，子会话不直接固化。运行请求将已捕获文本和现有记忆名称组成提示，发送给当前 Provider 和模型；宿主的保留政策需独立核对。输出有中止、截断和失败路径，出现这些状态不能当成已固化。工作区模式约束插件能用的记忆库，账户隔离仍取决于实际宿主。该模式也与停用额外模型请求分别控制。仅确认本地记忆文件为 Markdown 时，还需核对会话片段的模型传输。
+Host 注册固化事件处理，模型抽取会走 llm.stream；它与只读时间线的本地筛选分开。软件可以自动复用依据，代价是带来模型用量和非确定抽取。作者登记的新评测归档覆盖旧 v1.12.0 的少量回放，不能验证当前事件能力、实际交接时间或费用。复核时记录发起固化、模型是否响应、候选落盘以及面板可回查。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/index.ts:52-61](https://github.com/AskTheWay/dsh-auto-memory/blob/aa2d8135eeeac39c32131b946c30f5299336cb4e/src/index.ts#L52-L61)
+**依据 1 · 源码核查**：[src/consolidate.ts:407-431](https://github.com/AskTheWay/dsh-auto-memory/blob/57ac233d7532ce664bfdd7a3137518c0656c6ae0/src/consolidate.ts#L407-L431)
 
-autoSummarize 默认 false。
+注册固化与会话触发
 
 <details>
-<summary>查看原文（10行）</summary>
+<summary>查看原文（25行）</summary>
 
 ```text
-export const Config: z<Config> = z.object({
-  maxBytes: z.number().default(DEFAULT_MAX_BYTES),
-  memoryDir: z.string(),
-  enableUserScope: z.boolean().default(true),
-  autoSummarize: z.boolean().default(false),
-  autoSummarizeMaxMemories: z.number().default(5),
-  autoSummarizeMaxTokens: z.number().default(2048),
-  minImportance: z.number().default(4),
-  staleAfterDays: z.number().default(0),
-})
+export function registerConsolidation(ctx: Context, store: MemoryStore, options: ConsolidationOptions,
+  recordResult?: (run: ConsolidationRun) => Promise<void>,
+  sessionMode?: (session: Session) => SessionMemoryMode,
+): ConsolidationHandle {
+  const captures = new Map<string, SessionCapture>()
+  // autoSummarize=false 时无固化,但仍保留 USER 捕获(#18 相关性截断的词集源,
+  // 与固化开关解耦——注入侧的相关性不应依赖后台总结是否开启)
+  const active = new Set<Promise<void>>()
+  // teardown 时中止在途 LLM 调用(否则排空只能干等截断输出;审查 minor 修复)
+  const abort = new AbortController()
+
+  ctx.on('session/event', (session, event) => {
+    if (sessionMode?.(session) === 'off') return
+    if (event.type === 'user/message') {
+      const message = event.data
+      // 只捕获真实人类输入(插件注入的上下文不含持久价值)
+      if (message.source?.kind !== 'user') return
+      const text = captureText('user', message as { content: unknown })
+      if (text === null) return
+      const cap = captures.get(session.id) ?? { cwd: session.header.cwd, lines: [] }
+      cap.cwd = session.header.cwd ?? cap.cwd
+      cap.lines = appendCapped(cap.lines, `USER: ${text}`)
+      captures.set(session.id, cap)
+    } else if (event.type === 'assistant/message') {
+      if (!options.autoSummarize) return // 固化关:只留 USER 捕获(词集),ASSISTANT 不需要
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[src/consolidate.ts:419-445](https://github.com/AskTheWay/dsh-auto-memory/blob/aa2d8135eeeac39c32131b946c30f5299336cb4e/src/consolidate.ts#L419-L445)
+**依据 2 · 源码核查**：[src/consolidate.ts:506-525](https://github.com/AskTheWay/dsh-auto-memory/blob/57ac233d7532ce664bfdd7a3137518c0656c6ae0/src/consolidate.ts#L506-L525)
 
-执行门槛、off 和子会话。
-
-<details>
-<summary>查看原文（27行）</summary>
-
-```text
-  ctx.on('agent/disposed', ({ agent }) => {
-    const cap = captures.get(agent.session.id)
-    if (cap === undefined) return
-    const mode = sessionMode?.(agent.session) ?? 'default'
-    if (mode === 'off') { captures.delete(agent.session.id); return }
-    // 固化关:autoSummarize 分支整体跳过,但缓冲保留到 session/disposed
-    // (#18 词集源生命周期与固化解耦,不能在此取走)
-    if (!options.autoSummarize) return
-    // 无论是否固化都取走缓冲:subagent 的捕获也会在此清理,否则常驻进程
-    // 的 captures Map 随子代理会话无界增长(审查 major 修复)
-    captures.delete(agent.session.id)
-    // 过滤 subagent:固化只针对根会话(child 的内容会在父会话流中体现)
-    const depth = Math.max(agent.session.header.delegationDepth ?? 0, agent.options.subagentDepth ?? 0)
-    if (depth > 0) {
-      // 污染传播(1.8.0 审查 minor 修复):subagent/agent-team 委派的外部检索
-      // 落在子会话(tool/call 事件不镜像父),不传播则父会话固化其转述的
-      // 外部结论时无警示无封顶——恰是该特性要抓的核心场景
-      if (cap.polluted === true) {
-        const parentId = agent.session.header.parentSession
-        if (parentId !== undefined && parentId !== agent.session.id) {
-          const parent = captures.get(parentId) ?? { cwd: undefined, lines: [] }
-          parent.polluted = true
-          captures.set(parentId, parent)
-        }
-      }
-      return
-    }
-```
-
-</details>
-
-**依据 3 · 源码核查**：[src/consolidate.ts:470-498](https://github.com/AskTheWay/dsh-auto-memory/blob/aa2d8135eeeac39c32131b946c30f5299336cb4e/src/consolidate.ts#L470-L498)
-
-模型输入和生成失败分支。
+实际模型流和解析
 
 <details>
-<summary>查看原文（29行）</summary>
+<summary>查看原文（20行）</summary>
 
 ```text
-        const pollutionNote = pollutionNoteFor(cap.polluted)
-        const prompt = buildConsolidationPrompt(
-          existing.map(r => r.name),
-          pollutionNote + cap.lines.join('\n\n'),
-          options.autoSummarizeMaxMemories,
-          digest,
+            .map(r => JSON.stringify({ name: r.name, scope: r.scope, occurredOn: r.occurredOn, description: r.description })).join('\n'),
         )
         const assembler = new BlockAssembler()
         const request: GenerateOptions = {
@@ -663,117 +471,162 @@ export const Config: z<Config> = z.object({
         if (finish.kind === 'error') {
           ctx.logger.warn('[dsh-auto-memory] consolidation llm failed')
           return
-        }
-        if (finish.kind === 'aborted') { outcome = 'aborted'; return }
-        if (finish.kind === 'max-tokens') {
-          outcome = 'truncated'
+```
+
+</details>
+
+**依据 3 · 作者声明**：[CHANGELOG.md:11-22](https://github.com/AskTheWay/dsh-auto-memory/blob/57ac233d7532ce664bfdd7a3137518c0656c6ae0/CHANGELOG.md#L11-L22)
+
+本次事件功能和旧评测适用范围
+
+<details>
+<summary>查看原文（12行）</summary>
+
+```text
+## [1.13.0] - 2026-12-04
+
+### Added
+
+- Memory Library includes an event timeline with monthly counts, filtering for undated events, and source excerpts. Event occurrence dates appear separately from update and effective dates.
+- Automatic consolidation saves separate occurrences when users explicitly track a topic. Each event retains a quote from the user. Replayed evidence avoids duplicate entries, and explicit corrections can update the relevant draft.
+- `memory_search` supports `eventOnly`, `occurredFrom`, and `occurredThrough`. Event ranking also uses the original quote, so it can match when the saved summary uses a different language.
+
+### Evaluation
+
+- Archived a paired six-question LongMemEval-S replay for v1.12.0 with 4 KiB, 16 KiB, and untruncated index budgets.
+
 ```
 
 </details>
 
 #### 缺口
 
-- 实际提供商留存或发出后取消效果未知
-  **影响**：不适合用真实机密验证
-  **进一步探讨**：关固化后用玩具文本核对模型流量
+- 当前版一次科目和一次更正的 token、耗时和成功率。
+  **影响**：无法量化接入价值。
+  **进一步探讨**：使用固定少量文本核对调用和资料落盘。
 
 <a id="research-q04"></a>
 
 <a id="detail-section-14"></a>
 
-### Q04 · 怎样判断减少重复输入的收益超过错误记忆？
+### Q04 · 怎么验证时间收益与事件正确性？
 
-**研究主题**：新假设与验证、采用判断
+**研究主题**：采用判断、新假设与验证、效果与总成本
 
 #### 完整回答
 
-先用无敏感项目的独立记忆目录。工作区模式在初轮前选定、保持自动固化关闭。新会话用同一发布任务比较手工贴约定与自动记忆，检查是否会读对应正文、是否引用错误条目、上下文增量和人工修复量。项目已附召回排序、证据和复用脚本，其存在可给实验定位，当前研究未执行，也没有认证宿主版本下的经验数据。若不易确认范围，退出到人工项目说明。
+用同一个虚构项目把日期明确、日期缺失、同文重复与显式更正分别录入人工日志和插件，比较检索结果、实际写盘和审核时长。假设自动复用减少重复记录的时间，同时不漏记、不混项目；若发生合并真正独立事件、跨项目检索异常或纠错难回看，保留人工日志。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[package.json:23-29](https://github.com/AskTheWay/dsh-auto-memory/blob/aa2d8135eeeac39c32131b946c30f5299336cb4e/package.json#L23-L29)
+**依据 1 · 源码核查**：[src/consolidate.ts:568-589](https://github.com/AskTheWay/dsh-auto-memory/blob/57ac233d7532ce664bfdd7a3137518c0656c6ae0/src/consolidate.ts#L568-L589)
 
-仓库召回与模型评估脚本声明。
-
-```text
-  "scripts": {
-    "build": "tsdown",
-    "test": "vitest run",
-    "eval:budget": "vitest run --reporter=dot evals/regression/index-budget.spec.ts evals/regression/injection-snr.spec.ts",
-    "eval:recall": "node evals/runners/recall-ranking.mjs && node evals/runners/evidence-recall.mjs && node evals/runners/procedure-reuse.mjs",
-    "eval:model": "node evals/runners/model-smoke.mjs",
-    "prepare": "tsdown"
-```
-
-**依据 2 · 源码核查**：[src/session-memory.ts:27-45](https://github.com/AskTheWay/dsh-auto-memory/blob/aa2d8135eeeac39c32131b946c30f5299336cb4e/src/session-memory.ts#L27-L45)
-
-在第一轮前选择会话模式。
-
-<details>
-<summary>查看原文（19行）</summary>
-
-```text
-  mode(session?: Session): SessionMemoryMode {
-    if (session === undefined) return 'default'
-    const own = this.load(session)
-    return own ?? (isChild(session) ? this.resolve(session, new Set()) : 'default')
-  }
-
-  editable(session: Session, running = false): boolean {
-    return !running && !isChild(session) && !session.header.isSeeded && !this.started.has(session)
-      && session.requestHeader?.() === undefined && (session.surface?.nodes.length ?? session.seq) === 0
-  }
-
-  markStarted(session: Session): void {
-    this.started.add(session)
-  }
-
-  set(session: Session, mode: SessionMemoryMode, running = false): void {
-    if (!this.editable(session, running)) throw new Error('Session memory mode is locked after the first turn.')
-    this.save(session, mode)
-  }
-```
-
-</details>
-
-**依据 3 · 源码核查**：[src/audit.ts:413-434](https://github.com/AskTheWay/dsh-auto-memory/blob/aa2d8135eeeac39c32131b946c30f5299336cb4e/src/audit.ts#L413-L434)
-
-不能在同定格会话直接推断新写入效果。
+决定事件身份和写入时机
 
 <details>
 <summary>查看原文（22行）</summary>
 
 ```text
-    text: (cwd, sessionId, mode = 'default') => {
-    if (mode === 'off') return ''
-    // 快照已定格:会话内绝对稳定——写入/跨天/索引重建都不改本会话注入
-    // (审计签名天然恒定,不再追加;0.2.x 下零追加 system message)
-    const snap = sessionId !== undefined ? sessionSnapshot.get(sessionId) : undefined
-    if (snap?.mode === mode) return snap.text
-    // 首条 USER 可得(词集源):一次性选择 + 定格快照
-    let query = sessionId !== undefined && getQueryText !== undefined ? getQueryText(sessionId) : undefined
-    if (query !== undefined && query.trim().length === 0) query = undefined
-    const detail = renderMemoryIndexDetail(store, mode === 'workspace' ? { ...config, enableUserScope: false } : config, cwd, query)
-    if (detail.text.length === 0 || sessionId === undefined || cwd === undefined) {
-      // 注入转空(会话中途 delete_all/删光):不记空事件,但必须复位该会话
-      // 签名——否则空档后同名集合回归会被残留签名吞掉,真实再注入漏记(审查实测)。
-      if (sessionId !== undefined && detail.text.length === 0) lastSignature.delete(sessionId)
-      return detail.text
-    }
-    if (query !== undefined) {
-      // 快照定格纪律(1.9.0):只要首 USER 已知就定格——预算内全量也定格
-      // (字节与动态求值相同,但把「会话内不变」从输出稳定升级为显式快照,
-      // 后续写入/跨天不再进入本会话注入)。空文本不定格(空库首写入场景
-      // 留给下一次组装)。
-      sessionSnapshot.set(sessionId, { mode, text: detail.text })
+          if (candidate.event && candidate.evidence) {
+            const { correctsEvent, ...event } = withValidUntil(candidate)
+            const target = correctsEvent === undefined ? undefined : existingAll.find(record =>
+              record.name === correctsEvent && record.scope === event.scope && record.event)
+            if (correctsEvent !== undefined && (target?.status !== 'candidate' || !target.evidence || target.disabled)) continue
+            if (target?.evidence?.quote === candidate.evidence.quote) continue
+            if (target === undefined && ((event.importance ?? DEFAULT_IMPORTANCE[event.type]) < options.minImportance
+              || isChitchat(event.body))) continue
+            // The source quote identifies an occurrence across extraction retries. The title remains human-readable.
+            const id = createHash('sha256').update(JSON.stringify([
+              event.occurredOn ?? '', candidate.evidence.quote.normalize('NFC').replace(/\s+/g, ' '),
+            ])).digest('hex').slice(0, 32)
+            const { status, ...fields } = event
+            const saved = await store.write({
+              ...fields,
+              name: target?.name ?? 'event-' + id,
+              title: event.title ?? event.description,
+              ...(target?.evidence ? { expectedEventEvidence: target.evidence } : { status, onlyIfAbsent: true }),
+            }, event.scope, cwd)
+            if (saved !== null) written += 1
+            continue
+          }
+```
+
+</details>
+
+**依据 2 · 源码核查**：[src/tools.ts:567-595](https://github.com/AskTheWay/dsh-auto-memory/blob/57ac233d7532ce664bfdd7a3137518c0656c6ae0/src/tools.ts#L567-L595)
+
+用日期和作用域验收
+
+<details>
+<summary>查看原文（29行）</summary>
+
+```text
+      const from = args.occurredFrom
+      const through = args.occurredThrough
+      if ((from !== undefined && !isEventDate(from)) || (through !== undefined && !isEventDate(through))
+        || (from !== undefined && through !== undefined && from > through)) {
+        throw new Error('Use an ascending inclusive date range in YYYY-MM-DD form.')
+      }
+      const dated = from !== undefined || through !== undefined
+      const events = args.eventOnly === true || dated
+      const crossProject = args.scope === 'cross_project'
+      if (args.project !== undefined && !crossProject) throw new Error('The project parameter requires scope cross_project.')
+      if (crossProject) {
+        requireCrossProjectAccess(session)
+        if (query.length > LIBRARY_QUERY_LIMIT) throw new Error(`Use a cross-project query of at most ${LIBRARY_QUERY_LIMIT} characters.`)
+      }
+      const grant = crossProject ? undefined : await readOnlySource(args.scope, session, exec.signal)
+      const sources = crossProject ? await crossProjectSources(store, requireCwd(cwd), args.project, exec.signal) : []
+      const all = crossProject ? await loadCrossProjectMemories(store, sources, exec.signal)
+        : grant !== undefined ? await store.listReference(grant.source, exec.signal)
+        : (await Promise.all(policy.scopes(parseExplicitScope(args.scope)).map(scope =>
+          store.list(scope, scope === 'project' ? requireCwd(cwd) : undefined, exec.signal)))).flat()
+      const now = Date.now()
+      const currentOnly = args.currentOnly ?? (crossProject || events)
+      const candidates = all.filter(record => (!currentOnly || isCurrentMemory(record, now))
+        && (args.procedureOnly !== true || record.procedure === true)
+        && (!events || record.event === true)
+        && (!dated || (record.occurredOn !== undefined
+          && (from === undefined || record.occurredOn >= from)
+          && (through === undefined || record.occurredOn <= through))))
+      const ranked = searchRecall(candidates, query, now, { preferVerified: crossProject })
+```
+
+</details>
+
+**依据 3 · 源码核查**：[src/index.ts:82-98](https://github.com/AskTheWay/dsh-auto-memory/blob/57ac233d7532ce664bfdd7a3137518c0656c6ae0/src/index.ts#L82-L98)
+
+从独立项目进入真实宿主工具路径
+
+<details>
+<summary>查看原文（17行）</summary>
+
+```text
+  const worktrees = new WorktreeReferences(rootDir)
+  const modes = new SessionMemoryModes(rootDir, id => ctx.get('sessions')?.get(id))
+  const sessionMode: SessionMemoryModes['mode'] = session => modes.mode(session)
+  registerMemoryTools(ctx, store, live, { worktrees, sessionMode, onSearch: event => appendSearchExposure(rootDir, event) })
+  ctx.on('session/event', (session, event) => {
+    if (event.type === 'turn/start' || event.type === 'user/message' || event.type === 'request/header') modes.markStarted(session)
+  })
+
+  const consolidation = registerConsolidation(ctx, store, live, run => appendAudit(rootDir, run), sessionMode)
+
+  // P2-2:Web 面板 API(宿主半路由)。connection 服务由 web-app 组合提供,
+  // 加载顺序晚于本插件——用 inject 回调等待服务就绪再注册(非 web 组合永不回调)。
+  // 回调使用框架给的 fiber ctx 注册,依赖消失时路由 effect 随作用域自动回收。
+  // 1.4.0:传 live 对象——预算/淘汰参数在设置变更后立即反映到面板
+  ctx.inject(['connection'], fiberCtx => {
+    registerMemoryApi(fiberCtx, store, rootDir, live as unknown as Parameters<typeof registerMemoryApi>[3], profileDefaults as unknown as Record<string, unknown>, modes, worktrees)
+  })
 ```
 
 </details>
 
 #### 缺口
 
-- 真实召回与维护成本无同任务对照
-  **影响**：仅支持短期有限试用
-  **进一步探讨**：记录预期条目、错用、预算与首轮范围
+- 没有同版真实沙盒的收益和回退记录。
+  **影响**：建议限在合成事件中验证。
+  **进一步探讨**：先对照四类事件，逐条开原文验证。
 
-[返回分类](../../views/categories/RESEARCH-KNOWLEDGE.md) · [返回首页](../../../README.md)
+[返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)

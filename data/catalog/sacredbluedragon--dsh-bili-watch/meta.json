@@ -1,0 +1,45 @@
+{
+    "repository": "Sacredbluedragon/dsh-bili-watch",
+    "repository_id": 1425680604,
+    "captured_at": "2026-12-07T06:43:32.995Z",
+    "window_start": "2026-11-07T06:43:32.995Z",
+    "stars": 22,
+    "pushed_at": "2026-12-01T04:51:40Z",
+    "issues": {
+        "open": 2,
+        "closed": 14,
+        "created_30d": 6,
+        "closed_30d": 6,
+        "updated_30d": 8
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-06T08:15:44.326Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "e072f63d84f44da6f98e25e9a7c02302c98ef721",
+        "blob_sha": "db598ee326cb6d861291f4b77aa70bff261e4c8e",
+        "errors_blob_sha": "69390855a5a29782027f9ed37ecb3caa0bbbceda",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-bili-watch",
+        "captured_at": "2026-12-07T00:18:29.306Z",
+        "window_start": "2026-11-07",
+        "window_end": "2026-12-06",
+        "downloads_30d": 12897,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-07:2026-12-06/dsh-bili-watch",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-10-19T14:22:42.891Z",
+            "captured_at": "2026-12-07T00:18:29.306Z",
+            "source_url": "https://registry.npmjs.org/dsh-bili-watch",
+            "error": null,
+            "latest_version": "0.4.23",
+            "latest_published_at": "2026-12-01T04:54:08.598Z",
+            "latest_error": null
+        }
+    }
+}

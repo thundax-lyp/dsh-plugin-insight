@@ -1,34 +1,34 @@
 {
     "repository": "AskTheWay/dsh-auto-memory",
     "repository_id": 1381430202,
-    "captured_at": "2026-12-02T03:14:18.784Z",
-    "window_start": "2026-11-02T03:14:18.784Z",
-    "stars": 141,
-    "pushed_at": "2026-11-29T19:39:00Z",
+    "captured_at": "2026-12-07T06:43:32.995Z",
+    "window_start": "2026-11-07T06:43:32.995Z",
+    "stars": 146,
+    "pushed_at": "2026-12-04T14:23:57Z",
     "issues": {
-        "open": 8,
+        "open": 10,
         "closed": 7,
-        "created_30d": 3,
+        "created_30d": 5,
         "closed_30d": 0,
-        "updated_30d": 3
+        "updated_30d": 5
     },
     "errors": [],
     "archived": false,
     "npm": {
         "package_name": "dsh-auto-memory",
-        "captured_at": "2026-11-29T17:55:07.315Z",
-        "window_start": "2026-10-30",
-        "window_end": "2026-11-28",
-        "downloads_30d": 18859,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-30:2026-11-28/dsh-auto-memory",
+        "captured_at": "2026-12-07T00:18:29.306Z",
+        "window_start": "2026-11-07",
+        "window_end": "2026-12-06",
+        "downloads_30d": 26472,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-07:2026-12-06/dsh-auto-memory",
         "error": null,
         "publication": {
             "first_published_at": "2026-09-22T13:17:26.635Z",
-            "captured_at": "2026-11-29T17:55:07.315Z",
+            "captured_at": "2026-12-07T00:18:29.306Z",
             "source_url": "https://registry.npmjs.org/dsh-auto-memory",
             "error": null,
-            "latest_version": "1.11.0",
-            "latest_published_at": "2026-11-19T19:38:11.059Z",
+            "latest_version": "1.13.0",
+            "latest_published_at": "2026-12-04T14:27:37.204Z",
             "latest_error": null
         }
     }

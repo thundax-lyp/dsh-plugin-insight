@@ -1,43 +1,30 @@
 {
     "repository": "iasiv5/dsh-m",
     "repository_id": 1355583974,
-    "captured_at": "2026-12-02T02:09:25.610Z",
-    "window_start": "2026-11-02T02:09:25.610Z",
-    "stars": 36,
-    "pushed_at": "2026-12-01T06:18:17Z",
+    "captured_at": "2026-12-07T06:43:32.995Z",
+    "window_start": "2026-11-07T06:43:32.995Z",
+    "stars": 37,
+    "pushed_at": "2026-12-07T04:07:25Z",
     "issues": {
-        "open": 1,
-        "closed": null,
-        "created_30d": null,
-        "closed_30d": null,
-        "updated_30d": 27
+        "open": 0,
+        "closed": 42,
+        "created_30d": 17,
+        "closed_30d": 17,
+        "updated_30d": 17
     },
-    "errors": [
-        {
-            "target": "closed",
-            "message": "GitHub request failed for search/issues?q=repo%3Aiasiv5%2Fdsh-m%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 8F18:1370AD:7763F3:7DEA2D:6B0F7E5E and timestamp 2026-12-02 02:11:45 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "created_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3Aiasiv5%2Fdsh-m%20is%3Aissue%20created%3A2026-11-02T02%3A09%3A25.610Z..2026-12-02T02%3A09%3A25.610Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 91C0:5A64E:7302C3:798BAF:6B0F7E63 and timestamp 2026-12-02 02:11:47 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "closed_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3Aiasiv5%2Fdsh-m%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-02T02%3A09%3A25.610Z..2026-12-02T02%3A09%3A25.610Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 929E:77191:7CABD8:833412:6B0F7E64 and timestamp 2026-12-02 02:11:49 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        }
-    ],
+    "errors": [],
     "archived": false,
     "npm": {
         "package_name": "dsh-m",
-        "captured_at": "2026-11-30T13:50:01.118Z",
-        "window_start": "2026-10-31",
-        "window_end": "2026-11-29",
-        "downloads_30d": 45909,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-31:2026-11-29/dsh-m",
+        "captured_at": "2026-12-06T00:10:04.706Z",
+        "window_start": "2026-11-06",
+        "window_end": "2026-12-05",
+        "downloads_30d": 39107,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-06:2026-12-05/dsh-m",
         "error": null,
         "publication": {
             "first_published_at": "2026-09-03T05:56:48.776Z",
-            "captured_at": "2026-11-30T13:50:01.118Z",
+            "captured_at": "2026-12-06T00:10:04.706Z",
             "source_url": "https://registry.npmjs.org/dsh-m",
             "error": null,
             "latest_version": "0.12.29",

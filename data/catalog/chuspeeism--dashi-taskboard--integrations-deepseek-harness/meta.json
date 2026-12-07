@@ -1,27 +1,27 @@
 {
     "repository": "chuspeeism/dashi-taskboard",
     "repository_id": 1311108439,
-    "captured_at": "2026-12-02T04:21:16.756Z",
-    "window_start": "2026-11-02T04:21:16.756Z",
-    "stars": 3546,
-    "pushed_at": "2026-11-27T05:35:18Z",
+    "captured_at": "2026-12-07T06:43:32.995Z",
+    "window_start": "2026-11-07T06:43:32.995Z",
+    "stars": 3584,
+    "pushed_at": "2026-12-03T09:43:31Z",
     "issues": {
-        "open": 21,
-        "closed": 78,
-        "created_30d": 3,
-        "closed_30d": 2,
-        "updated_30d": 5
+        "open": 23,
+        "closed": 79,
+        "created_30d": 6,
+        "closed_30d": 3,
+        "updated_30d": 8
     },
     "errors": [],
     "archived": false,
     "git_cache": {
-        "captured_at": "2026-12-01T06:25:58.838Z",
+        "captured_at": "2026-12-06T18:31:28.122Z",
         "source_repository": "thundax-lyp/dsh-plugin-meta",
         "path": "data/GIT-META.jsonl",
         "errors_path": "data/GIT-ERRORS.jsonl",
-        "commit_sha": "55eee059a45e28669256741535962728271301f1",
-        "blob_sha": "6fb2293b0e4c4551c522551ac4e4bb8a5851407f",
-        "errors_blob_sha": "1c468a529a786760980288ae9699c4672e11423a",
+        "commit_sha": "e072f63d84f44da6f98e25e9a7c02302c98ef721",
+        "blob_sha": "db598ee326cb6d861291f4b77aa70bff261e4c8e",
+        "errors_blob_sha": "69390855a5a29782027f9ed37ecb3caa0bbbceda",
         "latest_error": null
     }
 }
