@@ -1,0 +1,27 @@
+{
+    "repository": "Burns1028/moa-plus",
+    "repository_id": 1441940319,
+    "captured_at": "2026-12-08T02:40:01.776Z",
+    "window_start": "2026-11-08T02:40:01.776Z",
+    "stars": 496,
+    "pushed_at": "2026-12-03T07:27:19Z",
+    "issues": {
+        "open": 2,
+        "closed": 0,
+        "created_30d": 2,
+        "closed_30d": 0,
+        "updated_30d": 2
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-07T09:07:03.565Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "325ce02b0c4d8615fac74c4458e9eb4ce8ffad6d",
+        "blob_sha": "006b8f043495afaf8982d42e106811fb603f821b",
+        "errors_blob_sha": "2c7e0f9eb476d3e1617a8dd45f3bd3eafc69d76a",
+        "latest_error": null
+    }
+}

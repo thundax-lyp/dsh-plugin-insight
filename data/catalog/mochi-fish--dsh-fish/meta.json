@@ -1,0 +1,45 @@
+{
+    "repository": "mochi-fish/dsh-fish",
+    "repository_id": 1432411549,
+    "captured_at": "2026-12-08T02:40:01.776Z",
+    "window_start": "2026-11-08T02:40:01.776Z",
+    "stars": 234,
+    "pushed_at": "2026-12-07T13:48:31Z",
+    "issues": {
+        "open": 7,
+        "closed": 98,
+        "created_30d": 62,
+        "closed_30d": 66,
+        "updated_30d": 74
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-07T23:19:36.173Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "325ce02b0c4d8615fac74c4458e9eb4ce8ffad6d",
+        "blob_sha": "006b8f043495afaf8982d42e106811fb603f821b",
+        "errors_blob_sha": "2c7e0f9eb476d3e1617a8dd45f3bd3eafc69d76a",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "@ssamurias/dsh-fish",
+        "captured_at": "2026-12-05T07:55:05.613Z",
+        "window_start": "2026-11-05",
+        "window_end": "2026-12-04",
+        "downloads_30d": 21171,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-05:2026-12-04/%40ssamurias%2Fdsh-fish",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-11-05T01:34:59.670Z",
+            "captured_at": "2026-12-05T07:55:05.613Z",
+            "source_url": "https://registry.npmjs.org/%40ssamurias%2Fdsh-fish",
+            "error": null,
+            "latest_version": "1.1.8",
+            "latest_published_at": "2026-12-03T16:08:59.676Z",
+            "latest_error": null
+        }
+    }
+}

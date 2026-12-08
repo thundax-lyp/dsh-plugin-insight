@@ -1,0 +1,45 @@
+{
+    "repository": "dbcaskml183-dotcom/dsh-prelude",
+    "repository_id": 1443702882,
+    "captured_at": "2026-12-08T02:40:01.776Z",
+    "window_start": "2026-11-08T02:40:01.776Z",
+    "stars": 257,
+    "pushed_at": "2026-11-09T23:07:16Z",
+    "issues": {
+        "open": 1,
+        "closed": 2,
+        "created_30d": 2,
+        "closed_30d": 2,
+        "updated_30d": 3
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-07T23:19:36.173Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "325ce02b0c4d8615fac74c4458e9eb4ce8ffad6d",
+        "blob_sha": "006b8f043495afaf8982d42e106811fb603f821b",
+        "errors_blob_sha": "2c7e0f9eb476d3e1617a8dd45f3bd3eafc69d76a",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-prompt-coach",
+        "captured_at": "2026-12-06T00:10:04.706Z",
+        "window_start": "2026-11-06",
+        "window_end": "2026-12-05",
+        "downloads_30d": 2118,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-06:2026-12-05/dsh-prompt-coach",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-11-03T05:33:49.524Z",
+            "captured_at": "2026-12-06T00:10:04.706Z",
+            "source_url": "https://registry.npmjs.org/dsh-prompt-coach",
+            "error": null,
+            "latest_version": "0.4.29",
+            "latest_published_at": "2026-11-09T23:08:07.939Z",
+            "latest_error": null
+        }
+    }
+}

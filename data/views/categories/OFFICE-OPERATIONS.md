@@ -27,14 +27,13 @@
 | [DSH DingTalk](#plugin-1340650048-root) | 把钉钉消息连接到 DeepSeek Harness，可用聊天机器人接收任务并返回模型答复。 | [Q04](../../plugins/dingtalk-real-ai--dsh-dingtalk/INSIGHT.md#research-q04) 当前观察一个个人测试聊天，权限、工作区和回复均能对照才考虑继续。 |
 | [DSH Files](#plugin-1333699356-root) | 在 DSH 内查找和引用已上传附件，通过宿主文件系统抽取常见办公文档的文字。 | [Q04](../../plugins/taxueseek--dsh-files/INSIGHT.md#research-q04) 在单用户测试 profile 用公开文字 PDF 验证检索、引用和按页抽取。 |
 | [DSH Generative UI](#plugin-1340581082-root) | 让回复中的 TSX 成为内联交互界面或持续画布 | [Q04](../../plugins/mindlab-research--dsh-generative-ui/INSIGHT.md#research-q04) 以隔离 Web profile 装固定版本，首先试不导入外部依赖的纯 React 计算卡。 |
-| [DSH GenUI](#plugin-1333128726-root) | 在 DeepSeek Harness 对话中把模型生成的规格显示为图表、选择表和交互面板，并可导出部分内容。 | [Q02](../../plugins/omdsh-dev--dsh-genui/INSIGHT.md#research-q02) 仅用无副作用公开内容，并对照会话实际接收；[Q03](../../plugins/omdsh-dev--dsh-genui/INSIGHT.md#research-q03) 导出前核资料。 |
 | [DSH Notes Export](#plugin-1182135360-dsh-plugin) | 把整理后的对话导出为工作区便签，或通过演示服务渲染为图片。 | [Q04](../../plugins/zhaoolee--notes--dsh-plugin/INSIGHT.md#research-q04) 建议已有可信便签服务的用户先用非敏感短文本核实目的地、内容与结果；超时后先回查再决定是否重试。 |
 | [DSH Office](#plugin-1334182694-root) | 为 DSH 提供表格、PDF、PPTX 和 DOCX 文件工具，包含生成、读取、部分编辑及公式检查。 | 先在新目录用小表和短报告试用，保留原件，指定output_path并检查实际文件与页面；公式检查不写回缓存。 |
 | [DSH Office](#plugin-1404250132-root) | 在 Windows 的原生 Word、Excel 与 PowerPoint 中读取、编辑、渲染和保存当前文档。 | [Q04](../../plugins/copylee711--dsh-office/INSIGHT.md#research-q04) 用副本文稿核对连续与每页编号、批次部分失败和保存。 |
 | [DSH Office Kit](#plugin-1426456030-root) | 在 DSH 预览中批注文档、把位置和修改要求带回会话，并通过文件技能处理输出副本。 | [Q04](../../plugins/tranquillitatis-lab--dsh-office-kit/INSIGHT.md#research-q04) 以公开短稿对照手工页码，验收所改位置和输出副本。 |
 | [DSH Overdrive Gateway Core](#plugin-1336179025-packages-gateway-core) | 在 DeepSeek Harness 宿主内桥接消息渠道、会话和用户审批。 | [Q04](../../plugins/temotee2103--dsh-overdrive--packages-gateway-core/INSIGHT.md#research-q04) 先观察无副作用且不含敏感资料的合成消息。 |
 | [DSH Reaudit](#plugin-1172884215-packages-dsh-reaudit) | 通过 DSH MCP 客户端连接 Reaudit 托管服务，使用其远端工具。 | [Q04](../../plugins/rosesamaras--reaudit-ai-plugin--packages-dsh-reaudit/INSIGHT.md#research-q04) 建议先核服务政策与权限，再在隔离账户尝试非敏感只读请求；结果或目标不明时停止并人工回查。 |
-| [DSH Univer Office](#plugin-1335241492-root) | 在 DSH 中通过 Univer 预览文档、创建可审阅的工作副本，并导出 Office 文件。 | [Q04](../../plugins/dream-num--dsh-univer-office/INSIGHT.md#research-q04) 先用隔离合成表对照正常副本和重开结果。 |
+| [DSH Univer Office](#plugin-1335241492-root) | 在 DSH 中预览与编辑 Office 文档，借助 Univer 工作副本审阅助手改动并导出文件。 | [Q04](../../plugins/dream-num--dsh-univer-office/INSIGHT.md#research-q04) 先对照含两张表的合成工作簿，单独记录草稿、合并回读和原应用打开结果。 |
 | [DSH W Archive Manager](#plugin-1334710111-dsh-w-archive-manager) | 管理 DSH 已归档会话，支持恢复、待删除处理及按 30 天保留策略清理。 | [Q04](../../plugins/wzxaaaa--dsh-w-plugin-ecosystem--dsh-w-archive-manager/INSIGHT.md#research-q04) 使用可丢测试档案验收恢复和到期。 |
 | [DSH Web Remote](#plugin-1335163418-root) | 在 DSH 提供远程访问界面与渠道生命周期。 | 维护受管 DSH 的人员可在隔离网络验证一次远程连接状态。 |
 | [DSH Workflow Lite](#plugin-1409615902-root) | 在 DSH 会话中绘制流程图、编译步骤与提示，并查看工作流实例的运行记录。 | [Q04](../../plugins/xiaoso456--dsh-workflow-lite/INSIGHT.md#research-q04) 先用一个两至三步文档样例比较手工结果，保留人工确认和关停。 |
@@ -329,22 +328,6 @@
 
 [查看完整分析](../../plugins/mindlab-research--dsh-generative-ui/INSIGHT.md) · [返回表格](#category-index)
 
-<a id="plugin-1333128726-root"></a>
-
-## [DSH GenUI](../../plugins/omdsh-dev--dsh-genui/INSIGHT.md)
-
-[![GitHub ★ 1,082](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=1%2C082&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/omdsh-dev/dsh-genui) [![npm 30d 64,724](https://img.shields.io/static/v1?label=npm+30d&message=64%2C724&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@changfenhuang/dsh-genui) [![最新发布 2026-11-22](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-22&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@changfenhuang/dsh-genui)
-
-> **用途**：希望在 DSH 会话比较公开数据或提交无副作用选项的用户。
-
-> **亮点**：[Q01](../../plugins/omdsh-dev--dsh-genui/INSIGHT.md#research-q01) 让有限规格进入宿主交互和提示。[Q03](../../plugins/omdsh-dev--dsh-genui/INSIGHT.md#research-q03) 对同源图片的导出能减少离线丢图。
-
-> **思考**：[Q02](../../plugins/omdsh-dev--dsh-genui/INSIGHT.md#research-q02) 聚合过滤和单项回传范围不同。[Q03](../../plugins/omdsh-dev--dsh-genui/INSIGHT.md#research-q03) 导出内容有自己的流转边界。
-
-> **建议**：[Q04](../../plugins/omdsh-dev--dsh-genui/INSIGHT.md#research-q04) 带来源和会话的回执可试验是否改善误投。
-
-[查看完整分析](../../plugins/omdsh-dev--dsh-genui/INSIGHT.md) · [返回表格](#category-index)
-
 <a id="plugin-1182135360-dsh-plugin"></a>
 
 ## [DSH Notes Export](../../plugins/zhaoolee--notes--dsh-plugin/INSIGHT.md)
@@ -445,15 +428,15 @@
 
 ## [DSH Univer Office](../../plugins/dream-num--dsh-univer-office/INSIGHT.md)
 
-[![GitHub ★ 769](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=769&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/dream-num/dsh-univer-office) [![npm 30d 70,855](https://img.shields.io/static/v1?label=npm+30d&message=70%2C855&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-univer-office) [![最新发布 2026-11-26](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-26&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-univer-office)
+[![GitHub ★ 789](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=789&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/dream-num/dsh-univer-office) [![npm 30d 62,159](https://img.shields.io/static/v1?label=npm+30d&message=62%2C159&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-univer-office) [![最新发布 2026-11-26](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-26&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-univer-office)
 
-> **用途**：需要检查模型修改工作簿的数据、公式和交付内容后再发布。
+> **用途**：负责复核重复工作簿任务的用户，要在交付前确认公式、结构和版本。
 
-> **亮点**：[Q01](../../plugins/dream-num--dsh-univer-office/INSIGHT.md#research-q01) [Q02](../../plugins/dream-num--dsh-univer-office/INSIGHT.md#research-q02) 将模型草稿、特定会话授权和宿主审阅串成路径。
+> **亮点**：[Q01](../../plugins/dream-num--dsh-univer-office/INSIGHT.md#research-q01) 的目标和草稿绑定，加上 [Q02](../../plugins/dream-num--dsh-univer-office/INSIGHT.md#research-q02) 的左右版本展示，让审阅者可以在原会话里识别候选并决定发布；工作树和比较渲染基础来自 Univer 的组件。
 
-> **思考**：[Q03](../../plugins/dream-num--dsh-univer-office/INSIGHT.md#research-q03) 文件有输出不能证明来于所审阅版本或格式完整。
+> **思考**：[Q02](../../plugins/dream-num--dsh-univer-office/INSIGHT.md#research-q02) 的过期刷新与合并请求分开，界面所见版本没有作为本次合并参数。[Q03](../../plugins/dream-num--dsh-univer-office/INSIGHT.md#research-q03) 的导出也有独立来源选择，交付前应核对真实版本和文件内容。
 
-> **建议**：[Q04](../../plugins/dream-num--dsh-univer-office/INSIGHT.md#research-q04) 检验并列显示工作树、合并和导出核验能否减少错误交付。
+> **建议**：[Q04](../../plugins/dream-num--dsh-univer-office/INSIGHT.md#research-q04) 提出将比较所见修订写入合并确认回执并在漂移时要求重审。用合成并发样本比较错交付和额外人工负担，当前属于待验证假设。
 
 [查看完整分析](../../plugins/dream-num--dsh-univer-office/INSIGHT.md) · [返回表格](#category-index)
 
@@ -1309,4 +1292,4 @@
 
 ## 更新时间
 
-2026-12-07
+2026-12-08

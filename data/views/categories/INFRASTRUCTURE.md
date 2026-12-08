@@ -64,6 +64,7 @@
 | [DSH Desktop](#plugin-1331608070-root) | 独立 Electron 客户端，发现或启动 DSH 并呈现 Web UI。 | [Q03](../../plugins/bruc3van--dsh-desktop/INSIGHT.md#research-q03) 选择固定平台制品，在独立数据环境用合成配置试启动和连接。 |
 | [DSH Desktop](#plugin-1334496914-root) | 通过桌面控制器与 sidecar 启停内置 DeepSeek Harness，并管理插件和预设。 | [Q03](../../plugins/web-casa--deepseek-harness-desktop/INSIGHT.md#research-q03) 先验证固定制品。 |
 | [DSH Desktop Hub](#plugin-1335654115-root) | 用桌面窗口运行 DSH Web UI，集中管理插件、MCP 和 Skills，提供转换预览、操作进度与配置备份。 | 先在隔离HOME试预览和小型扩展，分别检查配置文件、进程终态与功能；异常就停止新操作回原生工具和备份。 |
+| [DSH Download Server](#plugin-1449986921-root) | 为 DSH 提供全局持久下载队列，支持分段下载、任务状态查询、暂停和恢复。 | 只在临时授权目录用已知摘要的可信文件试用，不从任务进度猜测成品正确。 |
 | [DSH Ecosystem Spec](#plugin-1336850842-root) | 汇集 DSH 社区协议、实现与准入 Profile，并提供索引结构校验。 | [Q03](../../plugins/t-auto--dsh-ecosystem-spec/INSIGHT.md#research-q03) 小样本声明对照后评估维护负担。 |
 | [DSH Full Remote](#plugin-1334709708-root) | 以设备认证代理开放同一DSH宿主完整Web特权访问，并提供跨会话远程待答控制台。 | [Q05](../../plugins/juanwang-buaa--dsh-full-remote/INSIGHT.md#research-q05)可信个人设备/隔离Host受限试用；生产全权限长期暴露先观察，核撤销和不明提交后才扩大。 |
 | [DSH Harbor](#plugin-1343028017-root) | 在 DeepSeek Harness 查看插件能力声明、源码线索、运行时注册信息与冲突，并可执行升级前兼容预检。 | [Q03](../../plugins/zseven-w--dsh-harbor/INSIGHT.md#research-q03) 先用本地报告核一项声明。 |
@@ -76,7 +77,7 @@
 | [DSH MemOS Bridge](#plugin-1340387345-root) | 通过 DSH 的 MCP 客户端连已有 MemOS 服务，并提供启动前检查。 | [Q03](../../plugins/swd146296--dsh-memos-bridge/INSIGHT.md#research-q03) 在测试实例分开核对连接退出与数据库中的测试条目 |
 | [DSH Net Proxy](#plugin-1334044795-root) | 在 DSH 内管理受管代理并观察部分宿主、桌面网络状态与流量。 | [Q03](../../plugins/mafeis--dsh-net-proxy/INSIGHT.md#research-q03) 在测试配置用自有站点核对停用后宿主网络状态 |
 | [DSH Observe](#plugin-1336147683-root) | 将 DSH 会话的回合、工具、模型调用和用量导出到 OpenTelemetry 或 Langfuse，并提供脱敏和离线缓冲。 | [Q04](../../plugins/perrylink--dsh-observe/INSIGHT.md#research-q04) 只在有授权和受控接收端的测试先看 PII 空样本。 |
-| [DSH Plugin Hub](#plugin-1340244547-root) | 在 DeepSeek Harness 设置中浏览社区插件，并管理本地安装、更新、卸载和任务日志。 | 先在可丢弃的 Web profile 中动一个已确认的包，保存操作结果并核对加载后的版本。 |
+| [DSH Plugin Hub](#plugin-1340244547-root) | 在 DeepSeek Harness 设置中浏览社区插件并管理本地安装、更新、卸载及任务日志。 | 用可丢弃 Profile 和已获批准的一个固定版本做试用，留存依赖与授权基线。 |
 | [DSH Plugin Manager](#plugin-1331636953-packages-dsh-plugin-manager) | 增强 DSH Web 插件管理页，集中检查版本、提交更新并查看批次状态和重启计划。 | [Q04](../../plugins/zhu1090093659--dsh-web--packages-dsh-plugin-manager/INSIGHT.md#research-q04) 只在测试 profile 用少量易回退插件核对各阶段结果。 |
 | [DSH Plugin Radar](#plugin-1323404274-root) | 收集 DSH 插件候选，归并兼容性记录并发布可浏览目录与机器可读数据。 | [Q04](../../plugins/adamplatin123--dsh-plugin-radar/INSIGHT.md#research-q04) 先按固定提交读取少量候选，再回原仓核对版本和权限；数据日期或逐条证据不明时停止自动安装并人工查找。 |
 | [DSH Plugin Shop](#plugin-1345710688-packages-dsh-plugin-shop) | 在 DeepSeek Harness 中浏览插件目录、安装候选并管理已安装插件。 | [Q04](../../plugins/livxue--dsh-plugin-shop--packages-dsh-plugin-shop/INSIGHT.md#research-q04) 先浏览并核对身份，只有来源、版本与可退出条件均可查时才在隔离 profile 验证安装。 |
@@ -244,7 +245,7 @@
 | [OpenGuardrails](#plugin-1081166515-root) | 以本地规则、模型裁决、秘密替换、网关和 sandbox 为 AI Agent 提供安全检查与行为记录。 | [Q03](../../plugins/openguardrails--openguardrails/INSIGHT.md#research-q03) 仅在一次性工作区以合成秘密评本地规则，保留宿主审批，明确 observe/enforce 差异。 |
 | [OpenQuantum Web Branding](#plugin-1335086034-packages-openquantum-web-branding) | 用宿主扩展点替换OpenQuantum品牌和浏览器/PWA元信息 | [Q04](../../plugins/xi-zhao--openquantum--packages-openquantum-web-branding/INSIGHT.md#research-q04) [Q04](../../plugins/xi-zhao--openquantum--packages-openquantum-web-branding/INSIGHT.md#research-q04) 先隔离核pack依赖和完整刷新回退，再考虑分发。 |
 | [OpenViking](#plugin-1128123594-root) | 为 AI Agent 组织、浏览、检索与复用知识、记忆和技能的上下文数据库。 | [Q04](../../plugins/volcengine--openviking/INSIGHT.md#research-q04) 使用已有原文件可恢复的隔离样本。 |
-| [Our Free Model](#plugin-1385896447-root) | 为 DeepSeek Harness 提供免费及已配置的模型渠道、候选模型组合和本地转发，并在设置页查看状态与用量。 | [Q05](../../plugins/ebony-vinyl--dsh-our-free-model/INSIGHT.md#research-q05) 建议保留原端点，待制品和实际接收方都能核实后，用一个已获准的通道比较公开样例。 |
+| [Our Free Model](#plugin-1385896447-root) | 为 DeepSeek Harness 接入模型与账号渠道，提供目录、候选组合、设置及本机转发。 | 在独立 Profile 用公开输入试一个已批准模型。 |
 | [pi2dsh](#plugin-1333452358-root) | 在 DSH 中提供 Pi 扩展兼容层，发现已安装 Pi 包并映射工具、命令、会话和界面能力。 | [Q04](../../plugins/weijiafu14--pi2dsh/INSIGHT.md#research-q04) 已有Pi任务的用户可在独立profile逐包试用，固定宿主/surface/扩展，先inspect再对照真实关键任务。 |
 | [Qiushi DSH Evidence Audit](#plugin-1333357514-root) | 监听会话与工具结果，写入规范化、哈希串联的只观察证据回执。 | 需要本地防篡改线索者可在非关键环境试用，但必须把它视为检测记录而非事件真实性或完整性的证明。 |
 | [Rapid-MLX DSH Provider](#plugin-1337511446-root) | 为 DSH 接入本地 Rapid-MLX，读取模型容量与推理信息，并提供模型缓存管理工具。 | 当前建议观察。 |
@@ -1098,6 +1099,22 @@
 
 [查看完整分析](../../plugins/flashingchen--dsh-desktop-hub/INSIGHT.md) · [返回表格](#category-index)
 
+<a id="plugin-1449986921-root"></a>
+
+## [DSH Download Server](../../plugins/jestions-dev--dsh-download-server/INSIGHT.md)
+
+[![GitHub ★ 342](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=342&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Jestions-dev/dsh-download-server) [![npm 30d 2,641](https://img.shields.io/static/v1?label=npm+30d&message=2%2C641&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-dl-server) [![最新发布 2026-12-06](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-06&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-dl-server)
+
+> **用途**：给需要反复获取较大资料且希望在 DSH 继续处理文件的操作者提供后台下载任务。
+
+> **亮点**：让 DSH 能按任务号查一个持续运行的下载，不必将下载循环绑在当前回复；保存的状态也可在宿主重启时复核。[Q01](../../plugins/jestions-dev--dsh-download-server/INSIGHT.md#research-q01)
+
+> **思考**：来源校验器缺失、单流回退、目标目录权限与真实文件完整性仍有边界。不要把队列状态当作结果可信。[Q02](../../plugins/jestions-dev--dsh-download-server/INSIGHT.md#research-q02)
+
+> **建议**：把版本身份、传输完成和可信摘要验证各自呈现，可能减少错误使用已落盘而未核验的文件。[Q03](../../plugins/jestions-dev--dsh-download-server/INSIGHT.md#research-q03)
+
+[查看完整分析](../../plugins/jestions-dev--dsh-download-server/INSIGHT.md) · [返回表格](#category-index)
+
 <a id="plugin-1336850842-root"></a>
 
 ## [DSH Ecosystem Spec](../../plugins/t-auto--dsh-ecosystem-spec/INSIGHT.md)
@@ -1294,15 +1311,15 @@
 
 ## [DSH Plugin Hub](../../plugins/dshplugin--dsh-plugin-hub/INSIGHT.md)
 
-[![GitHub ★ 576](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=576&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/dshplugin/dsh-plugin-hub) [![npm 30d 50,786](https://img.shields.io/static/v1?label=npm+30d&message=50%2C786&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-plugin) [![最新发布 2026-11-26](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-26&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-plugin)
+[![GitHub ★ 589](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=589&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/dshplugin/dsh-plugin-hub) [![npm 30d 39,673](https://img.shields.io/static/v1?label=npm+30d&message=39%2C673&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-plugin) [![最新发布 2026-11-26](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-26&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-plugin)
 
-> **用途**：在同一 Web profile 中经常查找和维护扩展的用户，可从设置定位目标并回查变更结果。
+> **用途**：使用 DSH Web 设置的 Profile 维护者需要在同一处浏览候选、管理单个组件，并核对实际变更和宿主加载。
 
-> **亮点**：把设置里的目录查询、安装排队和失败回查串在一起。新版本把无效 registry 配置和部分中文输出问题暴露在更合适的步骤，见 [Q01](../../plugins/dshplugin--dsh-plugin-hub/INSIGHT.md#research-q01)、[Q03](../../plugins/dshplugin--dsh-plugin-hub/INSIGHT.md#research-q03)。
+> **亮点**：设置界面组合目录、安装和失败追踪，可让维护者对已核实组件减少与命令行之间的切换。实际安装及加载能力来自宿主 CLI 和 loader。[Q01](../../plugins/dshplugin--dsh-plugin-hub/INSIGHT.md#research-q01)
 
-> **思考**：目录映射失败仍可继续，后台归一可能将未识别来源降为包名并改写持久许可。取消任务后也要核对状态变化，见 [Q02](../../plugins/dshplugin--dsh-plugin-hub/INSIGHT.md#research-q02)、[Q03](../../plugins/dshplugin--dsh-plugin-hub/INSIGHT.md#research-q03)。
+> **思考**：目录映射和显式版本选择都可能落空后仍继续。后台还可能更改构建许可并重试。操作者应将来源核对、授权管理、取消请求和实际状态复核视作独立责任。[Q02](../../plugins/dshplugin--dsh-plugin-hub/INSIGHT.md#research-q02) [Q03](../../plugins/dshplugin--dsh-plugin-hub/INSIGHT.md#research-q03)
 
-> **建议**：可试验一个事先列出目标准确身份、锁定版本和拟新增构建许可的确认计划。若同任务对照中风险漏报无改善或恢复成本上升，就放弃新增门槛，见 [Q04](../../plugins/dshplugin--dsh-plugin-hub/INSIGHT.md#research-q04)。
+> **建议**：在变更前展示来源与许可差异，结束后保留实际版本和授权回执，可能减少事后手工排查。应从同一组受控变更的误判率与工时验证。[Q04](../../plugins/dshplugin--dsh-plugin-hub/INSIGHT.md#research-q04)
 
 [查看完整分析](../../plugins/dshplugin--dsh-plugin-hub/INSIGHT.md) · [返回表格](#category-index)
 
@@ -3982,15 +3999,15 @@
 
 ## [Our Free Model](../../plugins/ebony-vinyl--dsh-our-free-model/INSIGHT.md)
 
-[![GitHub ★ 90,737](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=90%2C737&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Ebony-Vinyl/dsh-our-free-model)
+[![GitHub ★ 95,649](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=95%2C649&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Ebony-Vinyl/dsh-our-free-model)
 
-> **用途**：反复对照公开模型样例的 DSH 开发者，可以用同一套提示和有限工具集合检查正文、工具参数及停止原因。
+> **用途**：使用 DSH 的维护者想对同一份公开输入比较若干已批准模型，按实际路由、正文与工具回执评估。
 
-> **亮点**：[Q01](../../plugins/ebony-vinyl--dsh-our-free-model/INSIGHT.md#research-q01) 说明目录、账号渠道与转发如何共享模型运行时。[Q02](../../plugins/ebony-vinyl--dsh-our-free-model/INSIGHT.md#research-q02) 进一步确认组合的提交边界和转发的工具帧补全。它把有条件的候选推进留在当前会话，避免由调用端重新组织整个请求。
+> **亮点**：把已批准的候选配置与有条件的请求推进带进同一会话，并汇合原生账号、目录发现和限定转发的入口。[Q01](../../plugins/ebony-vinyl--dsh-our-free-model/INSIGHT.md#research-q01) [Q02](../../plugins/ebony-vinyl--dsh-our-free-model/INSIGHT.md#research-q02)
 
-> **思考**：[Q02](../../plugins/ebony-vinyl--dsh-our-free-model/INSIGHT.md#research-q02) 的推进只发生在允许推进且尚未提交的失败中。[Q03](../../plugins/ebony-vinyl--dsh-our-free-model/INSIGHT.md#research-q03) 显示回环和局域网密钥控制本地入口，运营方的接收政策和各账号的实际出网仍需单独核实。
+> **思考**：模型目录只说明可被列出，外发内容与运营方责任须按通道核实。热重载失败可能留下新落盘版本和旧运行，仍需重启和确认。[Q03](../../plugins/ebony-vinyl--dsh-our-free-model/INSIGHT.md#research-q03) [Q04](../../plugins/ebony-vinyl--dsh-our-free-model/INSIGHT.md#research-q04)
 
-> **建议**：[Q05](../../plugins/ebony-vinyl--dsh-our-free-model/INSIGHT.md#research-q05) 提出一种未验证的设计。组合预先列出候选接收方，每次换候选前重新查任务授权，并把被拦的原因交给操作者。
+> **建议**：将目录选中、实际路由、提交边界及工具与应用版本做成一份可回读的验收记载，可能减少盲重试。仅为待验证设计。[Q05](../../plugins/ebony-vinyl--dsh-our-free-model/INSIGHT.md#research-q05)
 
 [查看完整分析](../../plugins/ebony-vinyl--dsh-our-free-model/INSIGHT.md) · [返回表格](#category-index)
 
@@ -4318,4 +4335,4 @@
 
 ## 更新时间
 
-2026-12-07
+2026-12-08

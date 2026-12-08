@@ -1,0 +1,45 @@
+{
+    "repository": "oriliz/agent-crop",
+    "repository_id": 1457507582,
+    "captured_at": "2026-12-08T02:40:01.776Z",
+    "window_start": "2026-11-08T02:40:01.776Z",
+    "stars": 342,
+    "pushed_at": "2026-11-20T01:01:53Z",
+    "issues": {
+        "open": 9,
+        "closed": 10,
+        "created_30d": 19,
+        "closed_30d": 10,
+        "updated_30d": 19
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-07T23:19:36.173Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "325ce02b0c4d8615fac74c4458e9eb4ce8ffad6d",
+        "blob_sha": "006b8f043495afaf8982d42e106811fb603f821b",
+        "errors_blob_sha": "2c7e0f9eb476d3e1617a8dd45f3bd3eafc69d76a",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "agent-crop-dsh",
+        "captured_at": "2026-12-06T17:56:22.880Z",
+        "window_start": "2026-11-06",
+        "window_end": "2026-12-05",
+        "downloads_30d": 2603,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-06:2026-12-05/agent-crop-dsh",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-11-15T12:34:24.718Z",
+            "captured_at": "2026-12-06T17:56:22.880Z",
+            "source_url": "https://registry.npmjs.org/agent-crop-dsh",
+            "error": null,
+            "latest_version": "0.8.4",
+            "latest_published_at": "2026-11-18T04:54:07.756Z",
+            "latest_error": null
+        }
+    }
+}

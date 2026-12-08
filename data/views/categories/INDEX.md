@@ -8,20 +8,20 @@
 
 | 分类 | 适用任务 | 插件数 |
 | --- | --- | ---: |
-| [个人效率](PERSONAL-PRODUCTIVITY.md) | 输入、会话、快捷操作与个人工作体验 | 488 |
-| [办公与运营](OFFICE-OPERATIONS.md) | 工作记录、日程、团队用量与日常运营 | 76 |
-| [研究与知识](RESEARCH-KNOWLEDGE.md) | 信息检索、网页读取、笔记与长期知识 | 197 |
-| [软件交付](SOFTWARE-DELIVERY.md) | 代码开发、任务编排、调试与交付流程 | 547 |
-| [内容生产](CONTENT-CREATION.md) | 写作、语音、图片与视频内容生产 | 103 |
+| [个人效率](PERSONAL-PRODUCTIVITY.md) | 输入、会话、快捷操作与个人工作体验 | 494 |
+| [办公与运营](OFFICE-OPERATIONS.md) | 工作记录、日程、团队用量与日常运营 | 75 |
+| [研究与知识](RESEARCH-KNOWLEDGE.md) | 信息检索、网页读取、笔记与长期知识 | 200 |
+| [软件交付](SOFTWARE-DELIVERY.md) | 代码开发、任务编排、调试与交付流程 | 551 |
+| [内容生产](CONTENT-CREATION.md) | 写作、语音、图片与视频内容生产 | 107 |
 | [客户服务](CUSTOMER-SERVICE.md) | 客户沟通、服务响应与支持流程 | 1 |
-| [基础设施](INFRASTRUCTURE.md) | 模型接入、认证、运行环境与系统支撑 | 253 |
+| [基础设施](INFRASTRUCTURE.md) | 模型接入、认证、运行环境与系统支撑 | 254 |
 | [其他](OTHER.md) | 其他尚未归入上述场景的插件 | 5 |
 
 ## 分类 Star 榜
 
 > 各类按 GitHub Star 排序。Star 反映关注度，使用建议请看完整分析。
 
-### [个人效率（488）](PERSONAL-PRODUCTIVITY.md)
+### [个人效率（494）](PERSONAL-PRODUCTIVITY.md)
 
 | 插件 | 主要用途 | GitHub Star |
 | --- | --- | ---: |
@@ -33,7 +33,7 @@
 
 [查看全部插件 →](PERSONAL-PRODUCTIVITY.md)
 
-### [办公与运营（76）](OFFICE-OPERATIONS.md)
+### [办公与运营（75）](OFFICE-OPERATIONS.md)
 
 | 插件 | 主要用途 | GitHub Star |
 | --- | --- | ---: |
@@ -45,7 +45,7 @@
 
 [查看全部插件 →](OFFICE-OPERATIONS.md)
 
-### [研究与知识（197）](RESEARCH-KNOWLEDGE.md)
+### [研究与知识（200）](RESEARCH-KNOWLEDGE.md)
 
 | 插件 | 主要用途 | GitHub Star |
 | --- | --- | ---: |
@@ -57,7 +57,7 @@
 
 [查看全部插件 →](RESEARCH-KNOWLEDGE.md)
 
-### [软件交付（547）](SOFTWARE-DELIVERY.md)
+### [软件交付（551）](SOFTWARE-DELIVERY.md)
 
 | 插件 | 主要用途 | GitHub Star |
 | --- | --- | ---: |
@@ -69,7 +69,7 @@
 
 [查看全部插件 →](SOFTWARE-DELIVERY.md)
 
-### [内容生产（103）](CONTENT-CREATION.md)
+### [内容生产（107）](CONTENT-CREATION.md)
 
 | 插件 | 主要用途 | GitHub Star |
 | --- | --- | ---: |
@@ -89,12 +89,12 @@
 
 [查看全部插件 →](CUSTOMER-SERVICE.md)
 
-### [基础设施（253）](INFRASTRUCTURE.md)
+### [基础设施（254）](INFRASTRUCTURE.md)
 
 | 插件 | 主要用途 | GitHub Star |
 | --- | --- | ---: |
 | [DeepSeek Harness](../../plugins/deepseek-ai--deepseek-harness/INSIGHT.md) | 基于 Cordis 插件架构的开源 Agent 宿主，可组合模型、工具、执行策略、会话与交互界面。 | [![GitHub Star 273,708](https://img.shields.io/static/v1?label=&message=273%2C708&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness) |
-| [Our Free Model](../../plugins/ebony-vinyl--dsh-our-free-model/INSIGHT.md) | 为 DeepSeek Harness 提供免费及已配置的模型渠道、候选模型组合和本地转发，并在设置页查看状态与用量。 | [![GitHub Star 90,737](https://img.shields.io/static/v1?label=&message=90%2C737&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/Ebony-Vinyl/dsh-our-free-model) |
+| [Our Free Model](../../plugins/ebony-vinyl--dsh-our-free-model/INSIGHT.md) | 为 DeepSeek Harness 接入模型与账号渠道，提供目录、候选组合、设置及本机转发。 | [![GitHub Star 95,649](https://img.shields.io/static/v1?label=&message=95%2C649&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/Ebony-Vinyl/dsh-our-free-model) |
 | [OpenViking](../../plugins/volcengine--openviking/INSIGHT.md) | 为 AI Agent 组织、浏览、检索与复用知识、记忆和技能的上下文数据库。 | [![GitHub Star 41,761](https://img.shields.io/static/v1?label=&message=41%2C761&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/volcengine/OpenViking) |
 | [dsh-purge Community](../../plugins/kingcharleslzy-ai--dsh-purge/INSIGHT.md) | 为 DSH 提供宿主状态检查、规则与提示词管理、维护备份和回滚入口。 | [![GitHub Star 15,738](https://img.shields.io/static/v1?label=&message=15%2C738&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/kingcharleslzy-ai/dsh-purge) |
 | [DSH 插件市场](../../plugins/dsh-market--dsh-market/INSIGHT.md) | 在 DeepSeek Harness 内浏览并检索社区插件、安装和更新包，管理 profile 配置备份与更新提醒。 | [![GitHub Star 14,262](https://img.shields.io/static/v1?label=&message=14%2C262&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/dsh-market/dsh-market) |
@@ -115,4 +115,4 @@
 
 ## 更新时间
 
-2026-12-07
+2026-12-08

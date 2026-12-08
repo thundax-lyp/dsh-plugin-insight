@@ -1,45 +1,50 @@
 {
     "repository": "openBitFun/OpenBitFun",
     "repository_id": 1147866277,
-    "captured_at": "2026-12-07T06:43:32.995Z",
-    "window_start": "2026-11-07T06:43:32.995Z",
-    "stars": 4710,
-    "pushed_at": "2026-12-07T06:42:51Z",
+    "captured_at": "2026-12-08T02:40:01.776Z",
+    "window_start": "2026-11-08T02:40:01.776Z",
+    "stars": 4716,
+    "pushed_at": null,
     "issues": {
-        "open": 114,
-        "closed": 437,
-        "created_30d": 80,
-        "closed_30d": 54,
-        "updated_30d": 105
+        "open": null,
+        "closed": null,
+        "created_30d": null,
+        "closed_30d": null,
+        "updated_30d": null
     },
-    "errors": [],
+    "errors": [
+        {
+            "target": "openBitFun/OpenBitFun",
+            "message": "GitHub request failed for repositories/1147866277: Get \"https://api.github.com/repositories/1147866277\": EOF"
+        }
+    ],
     "archived": false,
     "git_cache": {
-        "captured_at": "2026-12-06T18:31:28.122Z",
+        "captured_at": "2026-12-07T23:27:15.654Z",
         "source_repository": "thundax-lyp/dsh-plugin-meta",
         "path": "data/GIT-META.jsonl",
         "errors_path": "data/GIT-ERRORS.jsonl",
-        "commit_sha": "e072f63d84f44da6f98e25e9a7c02302c98ef721",
-        "blob_sha": "db598ee326cb6d861291f4b77aa70bff261e4c8e",
-        "errors_blob_sha": "69390855a5a29782027f9ed37ecb3caa0bbbceda",
+        "commit_sha": "325ce02b0c4d8615fac74c4458e9eb4ce8ffad6d",
+        "blob_sha": "006b8f043495afaf8982d42e106811fb603f821b",
+        "errors_blob_sha": "2c7e0f9eb476d3e1617a8dd45f3bd3eafc69d76a",
         "latest_error": null
     },
     "npm": {
         "package_name": "dsh-openbitfun",
-        "captured_at": "2026-12-07T06:43:32.995Z",
-        "window_start": "2026-11-07",
-        "window_end": "2026-12-06",
+        "captured_at": "2026-12-08T02:40:01.776Z",
+        "window_start": "2026-11-08",
+        "window_end": "2026-12-07",
         "downloads_30d": null,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-11-07:2026-12-06/dsh-openbitfun",
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-08:2026-12-07/dsh-openbitfun",
         "error": "HTTP 404",
         "publication": {
             "first_published_at": null,
-            "captured_at": "2026-12-07T06:43:32.995Z",
+            "captured_at": "2026-12-08T02:40:01.776Z",
             "source_url": "https://registry.npmjs.org/dsh-openbitfun",
-            "error": "HTTP 404",
+            "error": "fetch failed",
             "latest_version": null,
             "latest_published_at": null,
-            "latest_error": "HTTP 404"
+            "latest_error": "fetch failed"
         }
     }
 }

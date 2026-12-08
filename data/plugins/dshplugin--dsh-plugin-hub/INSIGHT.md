@@ -2,17 +2,17 @@
 
 [返回分类](../../views/categories/INFRASTRUCTURE.md) · [返回首页](../../../README.md)
 
-源码版本：[66e0e9b](https://github.com/dshplugin/dsh-plugin-hub/tree/66e0e9b5a5530d192f1106f578a65b872952c3a7)
+源码版本：[bfb2148](https://github.com/dshplugin/dsh-plugin-hub/tree/bfb21486df8daa7a5c984b4bfc7a03f33c781713)
 
 <!-- BEGIN META -->
-[![GitHub ★ 576](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=576&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/dshplugin/dsh-plugin-hub) [![npm 30d 50,786](https://img.shields.io/static/v1?label=npm+30d&message=50%2C786&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-plugin) [![最新发布 2026-11-26](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-26&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-plugin)
+[![GitHub ★ 589](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=589&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/dshplugin/dsh-plugin-hub) [![npm 30d 39,673](https://img.shields.io/static/v1?label=npm+30d&message=39%2C673&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-plugin) [![最新发布 2026-11-26](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-26&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-plugin)
 <!-- END META -->
 
-> **功能**：在 DeepSeek Harness 设置中浏览社区插件，并管理本地安装、更新、卸载和任务日志。
+> **功能**：在 DeepSeek Harness 设置中浏览社区插件并管理本地安装、更新、卸载及任务日志。
 
-> **亮点**：把设置里的目录查询、安装排队和失败回查串在一起。新版本把无效 registry 配置和部分中文输出问题暴露在更合适的步骤，见 [Q01](#research-q01)、[Q03](#research-q03)。
+> **亮点**：设置界面组合目录、安装和失败追踪，可让维护者对已核实组件减少与命令行之间的切换。实际安装及加载能力来自宿主 CLI 和 loader。[Q01](#research-q01)
 
-> **主要限制**：目录映射失败仍可继续，后台归一可能将未识别来源降为包名并改写持久许可。取消任务后也要核对状态变化，见 [Q02](#research-q02)、[Q03](#research-q03)。
+> **主要限制**：目录映射和显式版本选择都可能落空后仍继续。后台还可能更改构建许可并重试。操作者应将来源核对、授权管理、取消请求和实际状态复核视作独立责任。[Q02](#research-q02) [Q03](#research-q03)
 
 **本文目录**
 
@@ -26,10 +26,10 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 设置市场怎样完成目录查询及有回执的本地操作？](#detail-section-11)
-  - [Q02 · 来源、版本与持久许可在哪些阶段受到约束？](#detail-section-12)
-  - [Q03 · 新增解码和失败反馈在何处改善诊断？](#detail-section-13)
-  - [Q04 · 哪一类试用值得承担配置、许可与恢复成本？](#detail-section-14)
+  - [Q01 · 列表操作怎样到达可核对的变更回执？](#detail-section-11)
+  - [Q02 · 目录候选来源与持久构建授权在哪些步骤有剩余风险？](#detail-section-12)
+  - [Q03 · 日志与恢复能力能否分辨安装故障及取消状态？](#detail-section-13)
+  - [Q04 · 哪类管理员适合受控试用，新回执假设怎样验证？](#detail-section-14)
 
 <a id="detail-section-1"></a>
 
@@ -39,9 +39,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：在同一 Web profile 中经常查找和维护扩展的用户，可从设置定位目标并回查变更结果。
+> **用途**：使用 DSH Web 设置的 Profile 维护者需要在同一处浏览候选、管理单个组件，并核对实际变更和宿主加载。
 
-直接用宿主 CLI 执行变更时，要另外查找候选、核对 npm 包名和版本，并保存操作输出。已有可信清单时，这条路径少依赖市场目录。
+从社区目录选包，独立核对来源和版本，再使用宿主 CLI 管理并读回 Profile。
 
 <a id="detail-section-3"></a>
 
@@ -51,64 +51,63 @@
 
 | 能力 | 主要用途 | 使用条件与边界 |
 | --- | --- | --- |
-| 设置市场 | 查找社区条目 | 依赖 Web host slots、locale 与服务端路由 |
-| 目录代理与缓存 | 查询陈列并在网络异常时显示旧目录 | 缓存可能陈旧 |
-| npm 变更任务 | 管理安装、更新和卸载 | 有 profile 与 CLI，需核对具体对象 |
-| 失败诊断 | 区分配置、命令和声明入口问题 | 受输出编码和日志可读性限制 |
+| 目录面板 | 查看候选条目 | 缓存与来源身份需分开判断 |
+| 安装更新 | 发起目标版本的宿主变更 | 核对来源、版本与持久授权 |
+| 任务诊断 | 查询进度和故障 | 实际版本、许可及加载需回读 |
 
 #### 启动与依赖
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
 | --- | --- | --- | --- |
-| Web UI slots、locale 与宿主 webServer | 是 | 接入设置页和同源 API | 无此界面或 API |
-| DSH CLI、有效 profile | 本地变更需要 | 启动 npm 对应 profile 变更 | 可能在任务启动前直接失败 |
-| 可信 registry 与可达网络 | 新安装需要 | 查询版本和下载 | 首装预检或实际命令失败 |
+| 宿主 Web 与设置槽位 | 设定场景必需 | 显示面板和挂载路由 | 无法从设置操作 |
+| 可信目录与 registry | 浏览或安装所需 | 寻找候选及解析发布物 | 列表或安装失败，目录可能显示缓存 |
+| 独立可审阅 Profile | 试用所需 | 回查依赖版本和持久授权 | 停止试用或只浏览 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
 | --- | --- | --- |
-| 搜索 | 用户查询目标并核实包身份 | 旧缓存只提供候选 |
-| 预检与入队 | 目录目标可先查询映射，随后首装连通性校验与入队 | HTTP 错误或生成可轮询任务 |
-| 核对 | 用户检查已装版本、声明入口及真实宿主加载 | 检查持久构建许可，必要时退出测试 profile |
+| 浏览 | 管理员确认独立 Profile 与候选来源 | 确认请求指向预期组件 |
+| 变更 | 批准核实过的单项变更 | 核对实际安装版本、授权变更和必要重载 |
+| 退出 | 处理取消或不一致后的回读 | 保存实际状态，再退回批准的 CLI 流程 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
 | --- | --- | --- | --- |
-| 首次使用 | 下载和临时 profile 存储 | 准备 CLI 与选可信源 | 流量、时间和现金额未知 |
-| 持续使用 | 目录缓存与包存储 | 核对目录新鲜度及安装对象 | 更新发生频率未知 |
-| 失败恢复 | 诊断日志与可能的重装 | 检查实际状态、许可和残留 | 未见完整状态回滚保证 |
+| 首次 | 目录与安装网络访问 | 审查版本、来源和权限设置 | 用时和费用未测 |
+| 持续 | 缓存、插件下载和任务日志 | 维护 Profile 并复核权限漂移 | 重启频次未知 |
+| 失败恢复 | 重试可能重复下载 | 查看日志、读取依赖和许可 | 取消不保证回滚 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
 | --- | --- | --- |
-| 设置内从目录到任务 | 宿主设置与后台任务相接 | 同任务节时与目标错误率 |
-| 首装配置诊断 | 识别非法地址并前置返回 | 私有源、代理和不同宿主兼容性 |
-| 调试输出 | 按条件 GBK 流式解码与补读 operation 日志 | Windows 真实成功率与长尾编码表现 |
+| 设置集中管理 | 面板注册与真实同源路由 | 综合节时及用户量 |
+| 追查任务 | 记录队列进度和实际版本 | 各种宿主发布的显示及热加载 |
+| 恢复 | 部分网络及输出错误具独立反馈 | 取消后系统状态需读回 |
 
-> **思考**：目录映射失败仍可继续，后台归一可能将未识别来源降为包名并改写持久许可。取消任务后也要核对状态变化，见 [Q02](#research-q02)、[Q03](#research-q03)。
+> **思考**：目录映射和显式版本选择都可能落空后仍继续。后台还可能更改构建许可并重试。操作者应将来源核对、授权管理、取消请求和实际状态复核视作独立责任。[Q02](#research-q02) [Q03](#research-q03)
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：把设置里的目录查询、安装排队和失败回查串在一起。新版本把无效 registry 配置和部分中文输出问题暴露在更合适的步骤，见 [Q01](#research-q01)、[Q03](#research-q03)。
+> **亮点**：设置界面组合目录、安装和失败追踪，可让维护者对已核实组件减少与命令行之间的切换。实际安装及加载能力来自宿主 CLI 和 loader。[Q01](#research-q01)
 
-把设置槽位、宿主 routes、命令队列和按次流式解码分开便于故障归因。解码回退只在 UTF-8 出现替换字符时启动，记录实际输出对区分编码与真正安装故障很重要。
+入队前无异步间隔的重复任务复查与最终依赖版本回读提供明确检查点；当前生产实现还需针对权限变化和取消结果引入明确的操作者责任。
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-目录映射失败仍可继续，后台归一可能将未识别来源降为包名并改写持久许可。取消任务后也要核对状态变化，见 [Q02](#research-q02)、[Q03](#research-q03)。
+目录映射和显式版本选择都可能落空后仍继续。后台还可能更改构建许可并重试。操作者应将来源核对、授权管理、取消请求和实际状态复核视作独立责任。[Q02](#research-q02) [Q03](#research-q03)
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-先在可丢弃的 Web profile 中动一个已确认的包，保存操作结果并核对加载后的版本。构建许可意外扩大、目标版本无法确认或依赖残留不明时停止并回到原生 CLI，见 [Q04](#research-q04)。
+用可丢弃 Profile 和已获批准的一个固定版本做试用，留存依赖与授权基线。出现未料到的许可或来源差异时停止，并按宿主实际状态处理。[Q04](#research-q04)
 
 <a id="detail-section-7"></a>
 
@@ -116,18 +115,18 @@
 
 **核查状态**：已检查源码。
 
-固定源码支持设置接入、市场缓存、队列、首装协议校验和部分失败诊断；真实宿主兼容性、镜像效果及同任务成本仍未知。
+固定源码确认设置面板挂载、安装队列、来源软检查、持久许可修改与取消状态。提出的决策回执和节省工时仍待验证。
 
-- 已检查：作者 README、包清单、源码路径 lib/http/catalog.js、lib/http/install.js、lib/index.js、lib/services/install/decode-output.js、lib/services/install/npm-resolve.js、lib/services/install/registry-fallback.js、lib/services/install/task-queue.js、lib/services/profile/profile.js、package.json、src/client/index.tsx 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 client/client.js、lib/http/catalog.js、lib/http/install.js、lib/http/routes.js、lib/index.js、lib/services/install/decode-output.js、lib/services/install/task-queue.js、tests/npm-resolve.test.ts、tests/registry-fallback.test.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：核查根组件固定源码、分发入口、目录、registry 与任务处理。目录服务现状、目标市场包与真实宿主组合均未验证。
-- 下一步：获准后以同一已核包、一次合法首装和一次非法源配置对照手工 CLI，核对结果、实装版本、构建许可差异以及退出成本。
+- 边界：固定 Git 版本的设置注册、实际服务端与任务路径，另对照本轮调整的专项测试文件。未执行目标包、CLI 安装或宿主测试。
+- 下一步：创建独立 Profile，对同一已核实组件比较读取目录、成功任务、取消任务后的依赖和权限，并记录是否需要重启。
 
 **分析版本**
 
 - **仓库**：[dshplugin/dsh-plugin-hub](https://github.com/dshplugin/dsh-plugin-hub)
-- **版本号**：2.4.4（[固定提交 66e0e9b](https://github.com/dshplugin/dsh-plugin-hub/tree/66e0e9b5a5530d192f1106f578a65b872952c3a7)）
-- **版本日期**：2026-11-26（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：2.4.4（[固定提交 bfb2148](https://github.com/dshplugin/dsh-plugin-hub/tree/bfb21486df8daa7a5c984b4bfc7a03f33c781713)）
+- **版本日期**：2026-12-02（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -135,9 +134,9 @@
 
 <a id="innovation"></a>
 
-可试验一个事先列出目标准确身份、锁定版本和拟新增构建许可的确认计划。若同任务对照中风险漏报无改善或恢复成本上升，就放弃新增门槛，见 [Q04](#research-q04)。
+在变更前展示来源与许可差异，结束后保留实际版本和授权回执，可能减少事后手工排查。应从同一组受控变更的误判率与工时验证。[Q04](#research-q04)
 
-获准后以同一已核包、一次合法首装和一次非法源配置对照手工 CLI，核对结果、实装版本、构建许可差异以及退出成本。
+创建独立 Profile，对同一已核实组件比较读取目录、成功任务、取消任务后的依赖和权限，并记录是否需要重启。
 
 <a id="detail-section-9"></a>
 
@@ -150,83 +149,115 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 86 | 3034 | — | — | 29743 |
+| .md | source | 87 | 3324 | — | — | 32024 |
 | .js | source | 36 | 12832 | 10579 | 2339 | — |
-| .mjs | source | 5 | 401 | 273 | 93 | — |
+| .mjs | source | 6 | 643 | 462 | 128 | — |
 | .tsx | source | 26 | 5719 | 4536 | 1018 | — |
 | .ts | source | 57 | 9568 | 6574 | 2602 | — |
-| .ts | test | 32 | 3682 | 2760 | 768 | — |
+| .ts | test | 32 | 3643 | 2725 | 760 | — |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 0](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=0&color=737b86&logo=github)](https://github.com/dshplugin/dsh-plugin-hub/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 423](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=423&color=737b86&logo=github)](https://github.com/dshplugin/dsh-plugin-hub/issues?q=is%3Aissue+created%3A2026-11-02T02%3A09%3A25.610Z..2026-12-02T02%3A09%3A25.610Z) [![近30天关闭 430](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=430&color=737b86&logo=github)](https://github.com/dshplugin/dsh-plugin-hub/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-02T02%3A09%3A25.610Z..2026-12-02T02%3A09%3A25.610Z)
+[![Issue 未关闭 0](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=0&color=737b86&logo=github)](https://github.com/dshplugin/dsh-plugin-hub/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 372](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=372&color=737b86&logo=github)](https://github.com/dshplugin/dsh-plugin-hub/issues?q=is%3Aissue+created%3A2026-11-08T02%3A40%3A01.776Z..2026-12-08T02%3A40%3A01.776Z) [![近30天关闭 382](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=382&color=737b86&logo=github)](https://github.com/dshplugin/dsh-plugin-hub/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-08T02%3A40%3A01.776Z..2026-12-08T02%3A40%3A01.776Z)
 
 
 
-统计日期：2026-12-02。
+统计日期：2026-12-08。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：Web profile 维护者怎样用设置内市场完成可追溯的单包变更，哪些风险需独立确认？
+**插件研究总目标**：DSH Plugin Hub 能否把插件变更集中到可管理的设置入口，同时让操作者保有来源、许可与退出控制？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 设置市场怎样完成目录查询及有回执的本地操作？
+### Q01 · 列表操作怎样到达可核对的变更回执？
 
-**研究主题**：场景与需求、功能与机制、贡献与相对优势、依赖、兼容与流程
+**研究主题**：场景与需求、功能与机制、贡献与相对优势
 
 #### 完整回答
 
-维护 Web profile 的用户可在设置找一个候选，再把已知 npm 对象提交给绑定 profile 的后台。普通 CLI 仍能完成变更，市场的增量在于把发现和回查放到一起。浏览器注册 locale 字典和 settings.section，再挂载市场组件。目录按界面语言取中英文索引，优先读本地 TTL 缓存，回源失败时可读任意年龄的旧缓存，无可读缓存才报 502。用户在网络故障下仍可能看见目录，但条目的版本及可安装性需另核。任务入队前后重查同一目标，避免本进程内并发重复，随后客户端轮询；可见条目、任务回执和实际宿主加载对应不同阶段。
+使用 Web 设置管理多个插件的 Profile 维护者，在浏览候选后需要确认同一个已核实版本被登记在正确的 Profile，并知道要不要重载。浏览器 bundle 用设置槽位渲染面板；服务端注入 webServer 后分别挂载目录、安装、日志、诊断与任务的路由。目录响应可来自磁盘缓存，安装由独立路由根据目标和版本入队。入队前再次检查相同目标，以阻止同一目标重复排队。之后后台 CLI 执行，页面轮询任务状态，成功时会尝试回读实际安装版本，并处理是否待重启。
+
+相对直接运行宿主 CLI，此包新增的是目录搜索、变更与失败追踪统一入口。可信结果仍需从安装后依赖、运行状态和必要的重启反查。在目录的卡片或任务刚入队时观察到目标名称，不能替代这些回查。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/client/index.tsx:17-30](https://github.com/dshplugin/dsh-plugin-hub/blob/66e0e9b5a5530d192f1106f578a65b872952c3a7/src/client/index.tsx#L17-L30)
+**依据 1 · 源码核查**：[client/client.js:8110-8130](https://github.com/dshplugin/dsh-plugin-hub/blob/bfb21486df8daa7a5c984b4bfc7a03f33c781713/client/client.js#L8110-L8130)
 
-接入宿主 locale 服务与设置槽位。
+发布浏览器 bundle 挂载真实设置面板。
 
 <details>
-<summary>查看原文（14行）</summary>
+<summary>查看原文（21行）</summary>
 
 ```text
-export const name = NS
-export const inject = ['slots', 'locale']
-
-export function apply(ctx: HubClientContext): void {
-  ctx.effect(() => ctx.locale.register(NS, { zh, en }), `${NS}: dictionaries`)
-  const t = ctx.locale.bind(NS)
-  ctx.slots.inject('settings.section', () => ctx.slots.register({
-    name: 'settings.section',
-    id: NS,
-    order: 60,
-    label: () => t('nav'),
-    locale: NS,
-    inject: () => ({ t, locale: ctx.locale }),
-  }, () => h(PluginHubSection, { t, locale: ctx.locale })))
+		const inject = ["slots", "locale"];
+		function apply(ctx) {
+			ctx.effect(() => ctx.locale.register(NS, {
+				zh,
+				en
+			}), `${NS}: dictionaries`);
+			const t = ctx.locale.bind(NS);
+			ctx.slots.inject("settings.section", () => ctx.slots.register({
+				name: "settings.section",
+				id: NS,
+				order: 60,
+				label: () => t("nav"),
+				locale: NS,
+				inject: () => ({
+					t,
+					locale: ctx.locale
+				})
+			}, () => (0, react.createElement)(PluginHubSection, {
+				t,
+				locale: ctx.locale
+			})));
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[lib/http/catalog.js:105-141](https://github.com/dshplugin/dsh-plugin-hub/blob/66e0e9b5a5530d192f1106f578a65b872952c3a7/lib/http/catalog.js#L105-L141)
+**依据 2 · 源码核查**：[lib/index.js:17-22](https://github.com/dshplugin/dsh-plugin-hub/blob/bfb21486df8daa7a5c984b4bfc7a03f33c781713/lib/index.js#L17-L22)
 
-从语言化源刷新，网络错误仍可能返回旧缓存。
-
-<details>
-<summary>查看原文（37行）</summary>
+宿主应用路由通过注入 webServer 启动。
 
 ```text
-                // 都取英文目录，避免非中文用户拿到中文插件描述。
-                const lang = url.searchParams.get('lang') === 'zh' ? 'zh' : 'en';
-                const target = isStats
-                    ? 'https://api.dsh-plugin.org/stats.json'
-                    : `https://api.dsh-plugin.org/plugins.${lang}.json`;
-                // 1 小时本地缓存：命中直接返回（跨重启生效，插件市场秒开），未命中才走 curl 拉远程。
+export function apply(ctx, config = {}) {
+    const profile = config.profile ?? readProfileArg('web');
+    ctx.inject(['webServer'], (host) => {
+        host.effect(() => mountPluginHubRoutes(host.webServer, profile, host.loader), 'dsh-plugin: http routes');
+    });
+}
+```
+
+**依据 3 · 源码核查**：[lib/http/routes.js:29-37](https://github.com/dshplugin/dsh-plugin-hub/blob/bfb21486df8daa7a5c984b4bfc7a03f33c781713/lib/http/routes.js#L29-L37)
+
+宿主服务同时挂载目录、安装、诊断和任务。
+
+```text
+        ...registerCatalogRoutes(webServer, profile),
+        ...registerInstallRoutes(webServer, profile, loader),
+        ...registerSettingsRoutes(webServer, profile),
+        ...registerLogsRoutes(webServer, profile),
+        ...registerDiagnosticsRoutes(webServer, profile),
+        ...registerTaskRoutes(webServer, profile, loader),
+        ...registerNpmReleaseAgeRoutes(webServer, profile),
+    ];
+    const disposers = routes.map((route) => webServer.register(route));
+```
+
+**依据 4 · 源码核查**：[lib/http/catalog.js:111-120](https://github.com/dshplugin/dsh-plugin-hub/blob/bfb21486df8daa7a5c984b4bfc7a03f33c781713/lib/http/catalog.js#L111-L120)
+
+缓存命中可以直接返回。
+
+<details>
+<summary>查看原文（10行）</summary>
+
+```text
                 // refresh=1 跳过 TTL 缓存直接回源（「强制刷新」用）；成功后照样覆盖缓存，
                 // 失败仍回退旧缓存，所以强制刷新不会把可用的旧数据弄丢。
                 const cacheFile = catalogCacheFile(profile, isStats ? 'stats' : `plugins-${lang}`);
@@ -237,39 +268,26 @@ export function apply(ctx: HubClientContext): void {
                         sendJson(response, 200, JSON.parse(cached));
                         return;
                     }
-                    catch {
-                        // 缓存正文损坏：忽略，走重新拉取并覆盖写盘
-                    }
-                }
-                const r = await fetchCatalogOnce(target, proxy);
-                if (!r.ok || r.body === '') {
-                    // 实时拉取失败：退回任意年龄的本地缓存（上次成功数据），
-                    // 避免证书吊销受阻 / 网络抖动时整个插件市场打不开 —— 数据可能过期，但好过空白。
-                    const stale = readCatalogCache(cacheFile, Number.POSITIVE_INFINITY);
-                    if (stale !== null) {
-                        try {
-                            sendJson(response, 200, JSON.parse(stale));
-                            return;
-                        }
-                        catch {
-                            // 备用缓存也损坏：落到下面的 502
-                        }
-                    }
-                    // 带上 curl 退出码与 stderr 末行：只回 error 字段时，用户贴出来的响应里
-                    // 没有任何可诊断信息
-                    sendJson(response, 502, { error: 'catalog fetch failed', detail: r.detail });
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[lib/http/install.js:203-225](https://github.com/dshplugin/dsh-plugin-hub/blob/66e0e9b5a5530d192f1106f578a65b872952c3a7/lib/http/install.js#L203-L225)
+**依据 5 · 源码核查**：[lib/http/install.js:195-226](https://github.com/dshplugin/dsh-plugin-hub/blob/bfb21486df8daa7a5c984b4bfc7a03f33c781713/lib/http/install.js#L195-L226)
 
-再次检查同一目标后创建带 profile 和 loader 接线的后台任务。
+并发复检、版本选择与实际后台任务接线。
 
 <details>
-<summary>查看原文（23行）</summary>
+<summary>查看原文（32行）</summary>
 
 ```text
+                    let installSpec = pinVersion !== '' ? `${target}@${pinVersion}` : undefined;
+                    if (installSpec === undefined && already === null) {
+                        // 解析源与安装首选源一致，锁定的版本一定存在于真正会用的那个源；解析失败则不锁定，不阻断安装。
+                        // 超时 5s：网络刚探测通过，卡住时也不能把安装请求拖到默认的 8s
+                        const release = await lookupReleaseAge(target, ordered[0] ?? '', effectiveProxy, 5000);
+                        if (release !== null && release.installable !== null)
+                            installSpec = `${target}@${release.installable.version}`;
+                    }
                     // 入队前复检：网络探测的 await 期间并发请求可能已通过上方检查，而此处到 startPluginMutation
                     // 之间无 await，JS 单线程保证同一目标至多一个任务，杜绝双击/并发双任务。
                     if (hasQueuedTarget(target)) {
@@ -293,35 +311,64 @@ export function apply(ctx: HubClientContext): void {
                         env: mutationEnv(settings),
                         // 候选源（首选在前）：任务内遇到传输层失败时按顺序换源重试
                         registries: ordered,
+                        installSpec,
+```
+
+</details>
+
+**依据 6 · 源码核查**：[lib/services/install/task-queue.js:635-650](https://github.com/dshplugin/dsh-plugin-hub/blob/bfb21486df8daa7a5c984b4bfc7a03f33c781713/lib/services/install/task-queue.js#L635-L650)
+
+成功时读回已装版本及检查 bundle 选择状态。
+
+<details>
+<summary>查看原文（16行）</summary>
+
+```text
+            task.exitCode = result.exitCode;
+            task.timedOut = result.timedOut;
+            if (task.status !== 'cancelled') {
+                task.status = result.timedOut || result.exitCode !== 0 ? 'failed' : 'done';
+                if (task.status === 'done') {
+                    task.progress = 100;
+                    // 实际装上的版本：目录版本可能滞后，客户端账本必须记这个值，否则「有更新」永久失真
+                    if (!isGlobalNpm && action !== 'remove') {
+                        const installed = installedVersionOf(profile, target);
+                        if (installed !== null)
+                            task.installedVersion = installed;
+                    }
+                    // 市场自更新：若 bundle 已被取消勾选，重启后市场不会出现，结果页要明确提示
+                    if ((action === 'add' || action === 'update') && (target === 'dsh-plugin' || target.startsWith('dsh-plugin@'))
+                        && !bundleIncludes(profile, 'dsh-plugin')) {
+                        task.bundleDeselected = true;
 ```
 
 </details>
 
 #### 缺口
 
-- 目录服务的现时可用性与旧索引平均年龄未知
-  **影响**：不能估算查找节时或安装命中率
-  **进一步探讨**：用同版本真实宿主记录目录时间戳，并比较断网重开时的搜索与包身份核对结果
+- 未运行任何主机设置界面
+  **影响**：交互、热加载或重启是否按具体宿主构建呈现未知
+  **进一步探讨**：在隔离 Profile 以已核实组件检查依赖与加载回执
 
 <a id="research-q02"></a>
 
 <a id="detail-section-12"></a>
 
-### Q02 · 来源、版本与持久许可在哪些阶段受到约束？
+### Q02 · 目录候选来源与持久构建授权在哪些步骤有剩余风险？
 
-**研究主题**：缺陷与关键质疑、依赖、兼容与流程、工程质量与复用
+**研究主题**：依赖、兼容与流程、缺陷与关键质疑、工程质量与复用
 
 #### 完整回答
 
-新增 npm 安装的连通性预检先校验候选 registry URL 的 http/https 协议，非法配置在该预检探测和入队前返回可读错误；已装对象的更新跳过这段首装预检。目录安装的仓库和包名映射查询更早执行，协议有效时可能已发出元数据请求，协议无效时该查询直接返回失败。源在根探测可达后才前置；首选源发布年龄查询成功时可锁具体版本，显式版本优先，查询失败仍可继续未锁定的安装。目录包与仓库的匹配成功时记映射，匹配失败在所引代码中没有阻断，因此栏内显示不能充当完整身份保证。后台执行会尝试整理原有构建许可，指定失败分支会写入持久许可并重试。保守策略应在隔离 profile 中手工核对包、版本和构建写入，错误变得好读并不降低长期许可负担。
+目录查询元数据校验用于确认条目与 npm 包的一致性，只有成功时记录映射，失败没有阻止后续处理。版本文本格式通过检查，也无法独立证明发布内容匹配预期来源。在没有显式版本且本项为新安装时，版本查询成功才设置精确候选；查询落空仍会进入安装。目录说明、映射完整与版本锁定是不同信号，管理员必须事先独立核对三者。
 
-新版归一保留精确版本，并为可识别的 Git 来源保留仓库级键；不识别的 spec 仍会降为裸包名。预清理用 Map 顺序写入，归一冲突时后处理值覆盖同键旧值；失败恢复的增补也会给归一后的键写 true。应另核对 profile 的持久许可差异。
+Profile 安装可能整理已有的构建授权，并在部分被拒构建的失败中写入持久授权后再次尝试。这个恢复过程减少处理旧配置的步骤，也提高了管理责任。共享 Profile 的操作者应先核对授权基线、限制可安装对象与记录结果，不能把一次界面同意理解为只产生当前任务的临时授权。取消装入任务仍应复核配置与已加载组件。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[lib/http/install.js:124-145](https://github.com/dshplugin/dsh-plugin-hub/blob/66e0e9b5a5530d192f1106f578a65b872952c3a7/lib/http/install.js#L124-L145)
+**依据 1 · 源码核查**：[lib/http/install.js:124-145](https://github.com/dshplugin/dsh-plugin-hub/blob/bfb21486df8daa7a5c984b4bfc7a03f33c781713/lib/http/install.js#L124-L145)
 
-验证显式版本并写入成功解析的目录映射；未命中没有进入拒绝分支。
+版本校验与目录映射成功是不同检查，映射查询落空继续。
 
 <details>
 <summary>查看原文（22行）</summary>
@@ -353,12 +400,110 @@ export function apply(ctx: HubClientContext): void {
 
 </details>
 
-**依据 2 · 源码核查**：[lib/http/install.js:157-202](https://github.com/dshplugin/dsh-plugin-hub/blob/66e0e9b5a5530d192f1106f578a65b872952c3a7/lib/http/install.js#L157-L202)
+**依据 2 · 源码核查**：[lib/http/install.js:195-212](https://github.com/dshplugin/dsh-plugin-hub/blob/bfb21486df8daa7a5c984b4bfc7a03f33c781713/lib/http/install.js#L195-L212)
 
-首装执行协议和连通性检查，查询到可安装版本才锁定。
+仅版本可解析时补固定 spec。
 
 <details>
-<summary>查看原文（46行）</summary>
+<summary>查看原文（18行）</summary>
+
+```text
+                    let installSpec = pinVersion !== '' ? `${target}@${pinVersion}` : undefined;
+                    if (installSpec === undefined && already === null) {
+                        // 解析源与安装首选源一致，锁定的版本一定存在于真正会用的那个源；解析失败则不锁定，不阻断安装。
+                        // 超时 5s：网络刚探测通过，卡住时也不能把安装请求拖到默认的 8s
+                        const release = await lookupReleaseAge(target, ordered[0] ?? '', effectiveProxy, 5000);
+                        if (release !== null && release.installable !== null)
+                            installSpec = `${target}@${release.installable.version}`;
+                    }
+                    // 入队前复检：网络探测的 await 期间并发请求可能已通过上方检查，而此处到 startPluginMutation
+                    // 之间无 await，JS 单线程保证同一目标至多一个任务，杜绝双击/并发双任务。
+                    if (hasQueuedTarget(target)) {
+                        sendJson(response, 409, { error: `already queued: ${target}` });
+                        return;
+                    }
+                    // 后台启动 CLI；客户端轮询 /status 获取进度
+                    const task = startPluginMutation({
+                        // mode=update（已安装目标的覆盖更新）以 update 动作入队：
+                        // 日志按 update 类别写入磁盘（update.start/done/fail），实际 CLI 执行仍是 add <target>@latest
+```
+
+</details>
+
+**依据 3 · 源码核查**：[lib/services/install/task-queue.js:911-928](https://github.com/dshplugin/dsh-plugin-hub/blob/bfb21486df8daa7a5c984b4bfc7a03f33c781713/lib/services/install/task-queue.js#L911-L928)
+
+Profile 权限整理与操作主线的关系。
+
+<details>
+<summary>查看原文（18行）</summary>
+
+```text
+export async function runPluginMutation(options) {
+    // operation 日志只在运行期存在（宿主结束后可能清掉），先开抓取，退出后按路径读取作为后备
+    const profileDir = profileDirectory(options.profile);
+    const logTap = createOperationLogTap(profileDir);
+    // 装前修掉 allowBuilds 里的非版本 spec（`pkg@https://…` / `pkg@file:…`）：pnpm v11 在依赖
+    // 解析前就会抛 ERR_PNPM_INVALID_VERSION_UNION，该 profile 里之后任何安装都会失败（#730）。
+    // 这一步失败不影响主流程 —— 真有问题仍由 pnpm 的报错决定怎么提示。
+    if (options.action !== 'remove' && (options.globalNpm ?? []).length === 0) {
+        try {
+            sanitizeAllowBuilds(options.profile);
+        }
+        catch { /* 读不到/写不进就按原样继续 */ }
+    }
+    let result = await spawnMutation(options);
+    // allowBuilds 放行 / 装后入口校验都是 profile 专属（pnpm 装进 profile 的场景）；
+    // 全局 npm 安装直接走 npm，无 pnpm allowBuilds 拦截、也不进 profile，跳过这两类恢复
+    // 安装与更新（同为 add 通道执行）共享同一套恢复路径；卸载不适用
+    if (options.action !== 'remove' && result.exitCode !== 0 && !result.timedOut && (options.globalNpm ?? []).length === 0) {
+```
+
+</details>
+
+**依据 4 · 源码核查**：[lib/services/install/task-queue.js:953-961](https://github.com/dshplugin/dsh-plugin-hub/blob/bfb21486df8daa7a5c984b4bfc7a03f33c781713/lib/services/install/task-queue.js#L953-L961)
+
+恢复步骤写入持久构建授权后重试，不承诺在任务失败时自动撤回。
+
+```text
+                if (options.task) {
+                    options.task.status = 'running';
+                    options.task.exitCode = null;
+                    pushLine(options.task, `[allow build] ${keys.join(', ')}`);
+                }
+                for (const key of keys)
+                    addAllowBuildsKey(options.profile, key);
+                result = await spawnMutation(options);
+            }
+```
+
+#### 缺口
+
+- 没有实际 Profile 的许可和锁文件前后对照
+  **影响**：不能证明受影响版本与授权增量符合用户预期
+  **进一步探讨**：只在一次性 Profile 比较已备份状态及回读后的授权、依赖与回执
+
+<a id="research-q03"></a>
+
+<a id="detail-section-13"></a>
+
+### Q03 · 日志与恢复能力能否分辨安装故障及取消状态？
+
+**研究主题**：工程质量与复用、缺陷与关键质疑
+
+#### 完整回答
+
+新装路径先检查 registry 形式与网络，访问不到时返回可读错误并退出。已有安装的更新路径不走这段预检。生产解码采用跨分片 UTF-8 解码，有替换字符时尝试 GBK；这种回退依赖输入形态，不能作为读到任意中文输出的保证。在本次对照中，固定服务分支保留了检查逻辑，但两个测试文件不再含独立的 registry 协议断言或调用本地 HTTP 服务器的 npm mapping 专项测试。本次未运行其余测试，也不能从这两个文件证明全仓回归覆盖消失。
+
+排队时取消会从队列移除。运行中取消会立即设置 cancelled 并尝试停止子进程。安装程序可能已经修改过 Profile，取消消息无权撤回全部副作用。将日志与当前 Profile 包版本、构建授权和加载状态同时对照，比只看进度面板更能说明实际结果。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[lib/http/install.js:157-179](https://github.com/dshplugin/dsh-plugin-hub/blob/bfb21486df8daa7a5c984b4bfc7a03f33c781713/lib/http/install.js#L157-L179)
+
+仅新装执行地址与预探测，失败返回可读原因。
+
+<details>
+<summary>查看原文（23行）</summary>
 
 ```text
                     // 安装前网络探测：探 registry 根而非具体包（404 是「包不存在」而非网络不通）；仅新安装执行，更新跳过。
@@ -384,259 +529,18 @@ export function apply(ctx: HubClientContext): void {
                             if (net.ok) {
                                 chosen = candidate;
                                 break;
-                            }
-                        }
-                        if (chosen === null) {
-                            // 错误消息按界面语言输出，让用户看清是网络问题而非插件问题
-                            const hosts = tried.map(registryHost).join(' → ');
-                            const error = lang === 'zh'
-                                ? `[network] 安装已中止：安装前无法连接到 npm 源（${hosts}）—— 您的网络似乎不通或被拦截（断网 / DNS 解析失败 / 防火墙 / 代理配置问题）。这不是插件本身的问题，请检查网络连接或代理设置，运行「系统诊断」检测各通道连通性后重试。`
-                                : `[network] install aborted: cannot reach the npm registry (${hosts}) before install — your network connection appears to be down or blocked (DNS / proxy / firewall). This is not a problem with the plugin itself. Check your connection or proxy settings, run the connectivity diagnostic, then retry.`;
-                            sendJson(response, 400, { error, attempts });
-                            return;
-                        }
-                        ordered = [chosen, ...registries.filter((r) => r !== chosen)];
-                    }
-                    // 新安装锁定「已过发布冷却期」的最高稳定版：pnpm 对发布还不满 24 小时的版本会不提示地回退，
-                    // 锁定后装到的就是预期版本。更新已有目标时客户端已按冷却期筛选，继续走 @latest。
-                    let installSpec = pinVersion !== '' ? `${target}@${pinVersion}` : undefined;
-                    if (installSpec === undefined && already === null) {
-                        // 解析源与安装首选源一致，锁定的版本一定存在于真正会用的那个源；解析失败则不锁定，不阻断安装。
-                        // 超时 5s：网络刚探测通过，卡住时也不能把安装请求拖到默认的 8s
-                        const release = await lookupReleaseAge(target, ordered[0] ?? '', effectiveProxy, 5000);
-                        if (release !== null && release.installable !== null)
-                            installSpec = `${target}@${release.installable.version}`;
-                    }
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[lib/services/install/registry-fallback.js:23-39](https://github.com/dshplugin/dsh-plugin-hub/blob/66e0e9b5a5530d192f1106f578a65b872952c3a7/lib/services/install/registry-fallback.js#L23-L39)
+**依据 2 · 源码核查**：[lib/services/install/decode-output.js:7-29](https://github.com/dshplugin/dsh-plugin-hub/blob/bfb21486df8daa7a5c984b4bfc7a03f33c781713/lib/services/install/decode-output.js#L7-L29)
 
-协议检测接收 HTTP 和 HTTPS。
-
-<details>
-<summary>查看原文（17行）</summary>
-
-```text
-/**
- * registry 地址的协议：只接受 http / https。
- * 缺协议（`registry.npmjs.org`）或其它协议（ftp: 等）返回 null —— 调用方据此给出
- * 可读错误，而不是让 node:https 抛 `Protocol "http:" not supported`（见 #930）。
- */
-export function registryProtocol(value) {
-    try {
-        const protocol = new URL(normalizeRegistry(value)).protocol;
-        if (protocol === 'https:')
-            return 'https';
-        if (protocol === 'http:')
-            return 'http';
-        return null;
-    }
-    catch {
-        return null;
-    }
-```
-
-</details>
-
-**依据 4 · 源码核查**：[lib/services/install/task-queue.js:911-942](https://github.com/dshplugin/dsh-plugin-hub/blob/66e0e9b5a5530d192f1106f578a65b872952c3a7/lib/services/install/task-queue.js#L911-L942)
-
-命令前清理许可，特定构建错误后持久写入并重试。
-
-<details>
-<summary>查看原文（32行）</summary>
-
-```text
-export async function runPluginMutation(options) {
-    // operation 日志只在运行期存在（宿主结束后可能清掉），先开抓取，退出后按路径读取作为后备
-    const profileDir = profileDirectory(options.profile);
-    const logTap = createOperationLogTap(profileDir);
-    // 装前修掉 allowBuilds 里的非版本 spec（`pkg@https://…` / `pkg@file:…`）：pnpm v11 在依赖
-    // 解析前就会抛 ERR_PNPM_INVALID_VERSION_UNION，该 profile 里之后任何安装都会失败（#730）。
-    // 这一步失败不影响主流程 —— 真有问题仍由 pnpm 的报错决定怎么提示。
-    if (options.action !== 'remove' && (options.globalNpm ?? []).length === 0) {
-        try {
-            sanitizeAllowBuilds(options.profile);
-        }
-        catch { /* 读不到/写不进就按原样继续 */ }
-    }
-    let result = await spawnMutation(options);
-    // allowBuilds 放行 / 装后入口校验都是 profile 专属（pnpm 装进 profile 的场景）；
-    // 全局 npm 安装直接走 npm，无 pnpm allowBuilds 拦截、也不进 profile，跳过这两类恢复
-    // 安装与更新（同为 add 通道执行）共享同一套恢复路径；卸载不适用
-    if (options.action !== 'remove' && result.exitCode !== 0 && !result.timedOut && (options.globalNpm ?? []).length === 0) {
-        const output = `${result.stderr}\n${result.stdout}`;
-        // git 源：pnpm 打印的 key@url 提示
-        if (output.includes('ERR_PNPM_GIT_DEP_PREPARE_NOT_ALLOWED')) {
-            const key = parseAllowBuildsKey(output);
-            if (key !== null) {
-                if (options.task) {
-                    // 首次尝试已把任务标为失败；重置它，让重试重新以 running 任务形式流式输出进度。
-                    options.task.status = 'running';
-                    options.task.exitCode = null;
-                    pushLine(options.task, `[allow build] ${key}`);
-                }
-                addAllowBuildsKey(options.profile, key);
-                result = await spawnMutation(options);
-            }
-```
-
-</details>
-
-**依据 5 · 源码核查**：[lib/services/install/npm-resolve.js:48-60](https://github.com/dshplugin/dsh-plugin-hub/blob/66e0e9b5a5530d192f1106f578a65b872952c3a7/lib/services/install/npm-resolve.js#L48-L60)
-
-目录映射查询独立校验构造后的 URL，协议有效即发请求，非法直接返回 false。
-
-<details>
-<summary>查看原文（13行）</summary>
-
-```text
-export function isDshNpmPackageForRepo(packageName, repo, registry = '', proxy = '', version = '') {
-    if (packageName === '' || repo === '')
-        return Promise.resolve(false);
-    const base = registry === '' ? 'https://registry.npmjs.org' : registry.replace(/\/+$/, '');
-    const url = `${base}/${npmMetadataPath(packageName, version)}`;
-    // registry 允许 http（自建 / 内网源常见），按协议选 http / https 模块；
-    // 协议非法时不发请求，避免 node:https 抛 `Protocol "http:" not supported`（#930）。
-    const protocol = registryProtocol(url);
-    if (protocol === null)
-        return Promise.resolve(false);
-    const get = protocol === 'http' ? httpGet : httpsGet;
-    return new Promise((resolve) => {
-        const req = get(url, { timeout: REQUEST_TIMEOUT_MS }, (res) => {
-```
-
-</details>
-
-**依据 6 · 源码核查**：[lib/services/profile/profile.js:207-238](https://github.com/dshplugin/dsh-plugin-hub/blob/66e0e9b5a5530d192f1106f578a65b872952c3a7/lib/services/profile/profile.js#L207-L238)
-
-精确版本原样保留，可识别 Git 规范到仓库键，无法识别时退回包名。
-
-<details>
-<summary>查看原文（32行）</summary>
-
-```text
-export function safeAllowBuildsKey(key) {
-    const at = key.startsWith('@') ? key.indexOf('@', 1) : key.indexOf('@');
-    if (at <= 0)
-        return key;
-    const name = key.slice(0, at);
-    const spec = key.slice(at + 1);
-    if (EXACT_VERSION_RE.test(spec))
-        return key;
-    const repo = gitRepoKeyOf(spec);
-    return repo === null ? name : `${name}@${repo}`;
-}
-/**
- * git-hosted spec → pnpm 认的 repo key。pnpm 报错里打印的是实际 fetch 的 tarball 地址
- * （codeload / bitbucket get / GitLab `-/archive`），直接写回会被当版本解析；
- * 归一成 `git+<repo>.git` 后 pnpm 走 gitRepos 规则匹配。认不出则返回 null。
- */
-function gitRepoKeyOf(spec) {
-    if (spec.startsWith('git+'))
-        return spec;
-    const github = /^https:\/\/codeload\.github\.com\/([^/]+)\/([^/]+)\/tar\.gz\//.exec(spec);
-    if (github !== null)
-        return `git+https://github.com/${github[1]}/${github[2]}.git`;
-    const bitbucket = /^https:\/\/bitbucket\.org\/([^/]+)\/([^/]+)\/get\//.exec(spec);
-    if (bitbucket !== null)
-        return `git+https://bitbucket.org/${bitbucket[1]}/${bitbucket[2]}.git`;
-    // GitLab / Gitea 等：https://host/owner/repo/-/archive/<ref>/...
-    const generic = /^https:\/\/([^/]+)\/(.+?)\/-\/archive\/[^/]+\//.exec(spec);
-    if (generic !== null)
-        return `git+https://${generic[1]}/${generic[2]}.git`;
-    if (/^https?:\/\/.+\.git(?:#.*)?$/.test(spec))
-        return `git+${spec}`;
-    return null;
-```
-
-</details>
-
-**依据 7 · 源码核查**：[lib/services/profile/profile.js:244-262](https://github.com/dshplugin/dsh-plugin-hub/blob/66e0e9b5a5530d192f1106f578a65b872952c3a7/lib/services/profile/profile.js#L244-L262)
-
-Map 顺序重建，后值覆盖归一到同键的先值，最终写回。
-
-<details>
-<summary>查看原文（19行）</summary>
-
-```text
-export function sanitizeAllowBuilds(profile) {
-    const file = join(profileDirectory(profile), 'pnpm-workspace.yaml');
-    let yaml = '';
-    try {
-        yaml = readFileSync(file, 'utf8');
-    }
-    catch {
-        return false;
-    }
-    if (Array.from(yaml.matchAll(ALLOW_BLOCK_RE)).length === 0)
-        return false;
-    const before = readAllowBuilds(yaml);
-    const after = new Map();
-    for (const [k, v] of before)
-        after.set(safeAllowBuildsKey(k), v);
-    if (after.size === before.size && Array.from(after).every(([k, v]) => before.get(k) === v))
-        return false;
-    writeFileSync(file, writeAllowBuilds(yaml, after));
-    return true;
-```
-
-</details>
-
-**依据 8 · 源码核查**：[lib/services/profile/profile.js:274-283](https://github.com/dshplugin/dsh-plugin-hub/blob/66e0e9b5a5530d192f1106f578a65b872952c3a7/lib/services/profile/profile.js#L274-L283)
-
-失败恢复所用增补会以 true 覆盖归一后的键。
-
-<details>
-<summary>查看原文（10行）</summary>
-
-```text
-export function addAllowBuildsKey(profile, key) {
-    const file = join(profileDirectory(profile), 'pnpm-workspace.yaml');
-    let yaml = '';
-    try {
-        yaml = readFileSync(file, 'utf8');
-    }
-    catch { /* 文件不存在，下方创建 */ }
-    const map = readAllowBuilds(yaml);
-    map.set(safeAllowBuildsKey(key), 'true');
-    writeFileSync(file, writeAllowBuilds(yaml, map));
-```
-
-</details>
-
-#### 缺口
-
-- 私有 HTTP 镜像、代理和宿主组合的版本解析结果未实测
-  **影响**：只支持条件式试用且不能把 URL 通过、镜像可信与安装验证混为一项
-  **进一步探讨**：在控制范围内比较合法 HTTPS 源、可信内网 HTTP 源与非法地址的拒绝点及实际版本
-
-<a id="research-q03"></a>
-
-<a id="detail-section-13"></a>
-
-### Q03 · 新增解码和失败反馈在何处改善诊断？
-
-**研究主题**：功能与机制、工程质量与复用、效果与总成本
-
-#### 完整回答
-
-后台每次启动独立维护 stdout 和 stderr 两个解码器，先用有跨块缓冲的 UTF-8，出现替换字符时在该分支以 GBK 流式尝试，接受无替换且含中文或者暂时为空的结果。GBK 处理由 UTF-8 异常触发，不能推断任意编码、混合流或流末都能无损还原。命令退出成功后还有分发入口存在性检查，失败会撤销待重启提示并将任务改为失败；这条路径未显示将已安装文件回滚。失败或超时且输出还没有错误码时，可回读 operation 日志补充诊断。对运维来说这给出了排错材料，可靠证据仍需同时包含实际安装版本和重新加载后界面或能力。
-
-排队阶段取消只移除未启动项目，运行中取消则设置 cancelled 并尝试终止当前子进程。固定取消分支没有快照还原；部分其他重试路径对 cancelled 有守卫，因此仍应复查磁盘和构建许可，不能把状态标签当成没有过写入。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[lib/services/install/decode-output.js:6-28](https://github.com/dshplugin/dsh-plugin-hub/blob/66e0e9b5a5530d192f1106f578a65b872952c3a7/lib/services/install/decode-output.js#L6-L28)
-
-UTF-8 缓冲和按异常触发的 GBK 回退具有不同接受条件。
+字节流解码与有条件的回退。
 
 <details>
 <summary>查看原文（23行）</summary>
 
 ```text
-import { StringDecoder } from 'node:string_decoder';
 export class OutputDecoder {
     utf8 = new StringDecoder('utf8');
     gbk = null;
@@ -659,102 +563,19 @@ export class OutputDecoder {
             // 无完整 ICU（TextDecoder 不支持 gbk）时退回 UTF-8 结果
         }
         return text;
-```
-
-</details>
-
-**依据 2 · 源码核查**：[lib/services/install/task-queue.js:413-429](https://github.com/dshplugin/dsh-plugin-hub/blob/66e0e9b5a5530d192f1106f578a65b872952c3a7/lib/services/install/task-queue.js#L413-L429)
-
-每次子进程为两个通道分别建解码器，并前置检查 CLI。
-
-<details>
-<summary>查看原文（17行）</summary>
-
-```text
-    const spawnOnce = (attemptArgs, registry) => new Promise((resolveOnce) => {
-        let stdout = '';
-        let stderr = '';
-        // 每次 spawn 独立解码器：中文 Windows 下 dsh/pnpm 可能输出 GBK，需按流判定编码
-        const stdoutDecoder = new OutputDecoder();
-        const stderrDecoder = new OutputDecoder();
-        let timedOut = false;
-        let settled = false;
-        let child;
-        try {
-            // 独立 CLI 场景（file: 'dsh'，宿主加载器走 node bin 不经过这里）：先探测 dsh 是否在 PATH。
-            // 命令缺失时各平台报错形态不同（GBK 乱码 / spawn ENOENT），统一前置拦截并打 ASCII 标记
-            // [dsh-missing]，前端据此精准提示「dsh 未加入 PATH」而不是笼统的插件失败。
-            if (invocation.file === 'dsh' && !commandOnPath('dsh', env)) {
-                const detail = '[dsh-missing] the dsh CLI was not found on this machine (DeepSeek Harness not installed, or dsh not on the PATH)';
-                if (task) {
-                    task.status = 'failed';
-```
-
-</details>
-
-**依据 3 · 源码核查**：[lib/services/install/task-queue.js:966-1002](https://github.com/dshplugin/dsh-plugin-hub/blob/66e0e9b5a5530d192f1106f578a65b872952c3a7/lib/services/install/task-queue.js#L966-L1002)
-
-安装后验证声明文件，按条件从日志补证。
-
-<details>
-<summary>查看原文（37行）</summary>
-
-```text
-    // pnpm 安装本身成功，但目标包声明分发的文件缺失（分发物缺构建产物 / 缺声明的补丁）→ 判为失败：
-    // 撤销刚登记的待重启，避免用户重启时宿主加载残缺包直接崩溃。
-    // 全局 npm 安装不进 profile（profile deps 里没有这些包），跳过入口校验
-    if (options.action !== 'remove' && result.exitCode === 0 && !result.timedOut && (options.globalNpm ?? []).length === 0) {
-        const verified = verifyInstalledEntry(options.profile, options.target);
-        if (verified.name !== null && verified.missing !== null) {
-            clearPendingRestart(options.displayTarget ?? options.target);
-            const detail = `[packaging] ${verified.name}: declared file missing: ${verified.missing} (the published package is missing this file — report it to the author)`;
-            if (options.task && options.task.status !== 'cancelled') {
-                options.task.status = 'failed';
-                options.task.exitCode = null;
-                options.task.progress = 0;
-                pushLine(options.task, detail);
-            }
-            return { exitCode: 1, timedOut: false, error: `declared file missing: ${verified.missing}`, stdout: result.stdout, stderr: `${result.stderr}\n${detail}` };
-        }
     }
-    // 宿主只把一行摘要（`dsh: plugin command failed; diagnostics: <path>`）回显到控制台、真正的报错
-    // 写进该日志文件时，前端拿不到任何错误特征、只能归为「未知」。按该路径回捞日志尾部补进失败信息。
-    // 只在输出本就不含错误码时回捞 —— pnpm 已回显报错时无需多读一次文件。
-    // 超时同样回捞：被强杀前 pnpm 往往已经把真实原因写进 operation 日志。
-    if ((result.exitCode !== 0 || result.timedOut) && !/\bERR_[A-Z0-9_]+\b/.test(`${result.stderr}\n${result.stdout}`)) {
-        const output = `${result.stderr}\n${result.stdout}`;
-        const backfilled = tappedLog !== '' ? tappedLog : backfillOperationLog(output, profileDir);
-        if (backfilled !== null) {
-            if (options.task && options.task.status !== 'cancelled') {
-                pushLine(options.task, '[pnpm log] DSH did not echo pnpm output — recovered the operation log from disk');
-                for (const line of backfilled.split(/\r?\n/))
-                    if (line.trim() !== '')
-                        pushLine(options.task, line.trimEnd());
-            }
-            result = { ...result, stderr: `${result.stderr}\n${backfilled}` };
-        }
-        else if (options.task && options.task.status !== 'cancelled') {
-            if (operationLogPathOf(output) !== null) {
-                // 诊断路径在、日志却取不到：留一行证据，否则下一次同类上报又只剩宿主那句摘要、看不出根因
-                pushLine(options.task, '[pnpm log] the host-reported diagnostics log could not be read from disk (missing, empty, or unreadable)');
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[lib/services/install/task-queue.js:92-119](https://github.com/dshplugin/dsh-plugin-hub/blob/66e0e9b5a5530d192f1106f578a65b872952c3a7/lib/services/install/task-queue.js#L92-L119)
+**依据 3 · 源码核查**：[lib/services/install/task-queue.js:98-116](https://github.com/dshplugin/dsh-plugin-hub/blob/bfb21486df8daa7a5c984b4bfc7a03f33c781713/lib/services/install/task-queue.js#L98-L116)
 
-区分排队移除和运行中标记并终止当前子进程。
+排队与运行中取消的不同效果。
 
 <details>
-<summary>查看原文（28行）</summary>
+<summary>查看原文（19行）</summary>
 
 ```text
-/**
- * 取消排队中或运行中的任务。
- * - pending：立即移出队列（从未 spawn）。
- * - running：杀掉子进程；队列 worker 随后取下一个。
- * 任务不存在或已结束时返回 false。
- */
 export function cancelTask(id) {
     const task = tasks.get(id);
     if (!task)
@@ -774,238 +595,124 @@ export function cancelTask(id) {
         if (child)
             stopChild(child);
         return true;
-    }
-    return false;
-}
 ```
 
 </details>
 
-**依据 5 · 源码核查**：[lib/services/install/task-queue.js:588-612](https://github.com/dshplugin/dsh-plugin-hub/blob/66e0e9b5a5530d192f1106f578a65b872952c3a7/lib/services/install/task-queue.js#L588-L612)
+**依据 4 · 源码核查**：[tests/npm-resolve.test.ts:35-40](https://github.com/dshplugin/dsh-plugin-hub/blob/bfb21486df8daa7a5c984b4bfc7a03f33c781713/tests/npm-resolve.test.ts#L35-L40)
 
-镜像切换和全局 npm 的特定重试判断 cancelled。
-
-<details>
-<summary>查看原文（25行）</summary>
+剩下的尾部测试只断言元数据路径版本拼接。
 
 ```text
-        let result = await spawnOnce(args, activeRegistry);
-        // 传输层失败（超时 / 连接重置 / DNS / 5xx）才换下一个公共镜像；404、版本不存在、鉴权错误
-        // 保持原样，否则会掩盖作者侧问题或装到滞后版本。整段超时也不再换源，避免耗时翻倍。
-        for (const candidate of candidates.slice(1)) {
-            if (task?.status === 'cancelled' || result.exitCode === 0 || result.timedOut)
-                break;
-            if (!isTransportFailure(`${result.stderr}\n${result.stdout}`))
-                break;
-            if (task) {
-                pushLine(task, `[registry-fallback] ${registryHost(activeRegistry ?? '')} unreachable — retrying with ${registryHost(candidate)}`);
-            }
-            activeRegistry = candidate;
-            result = await spawnOnce(args, candidate);
-        }
-        // npm 11 的 arborist peer-set bug（`Cannot read properties of null (reading 'children')`）
-        // 会让 `npm install -g` 在解析阶段直接崩溃。首次失败后自动带 `--legacy-peer-deps` 重试一次：
-        // 跳过 peer 自动解析即可绕过该 bug；二次尝试仍失败则保留其错误信息，不掩盖真正的原因。
-        if (isGlobalNpm && result.exitCode !== 0 && !result.timedOut && task?.status !== 'cancelled') {
-            const retryArgs = ['install', '-g', '--legacy-peer-deps', ...(globalNpm ?? [])];
-            const retryExecuted = `npm install -g --legacy-peer-deps ${(globalNpm ?? []).join(' ')}`;
-            if (task && !task.attempts.includes(retryExecuted))
-                task.attempts.push(retryExecuted);
-            if (task)
-                pushLine(task, '[npm] peer-set resolution crashed npm (known npm bug) — retrying with --legacy-peer-deps');
-            result = await spawnOnce(retryArgs, activeRegistry);
+test('npmMetadataPath: latest by default, exact version when provided, scoped names encoded', () => {
+  assert.equal(npmMetadataPath('dsh-whale-widget'), 'dsh-whale-widget/latest')
+  assert.equal(npmMetadataPath('dsh-whale-widget', '0.4.2'), 'dsh-whale-widget/0.4.2')
+  assert.equal(npmMetadataPath('dsh-whale-widget', 'v0.4.2'), 'dsh-whale-widget/0.4.2')
+  assert.equal(npmMetadataPath('@scope/name', '1.2.3'), '%40scope%2Fname/1.2.3')
+})
 ```
 
-</details>
+**依据 5 · 源码核查**：[tests/registry-fallback.test.ts:88-91](https://github.com/dshplugin/dsh-plugin-hub/blob/bfb21486df8daa7a5c984b4bfc7a03f33c781713/tests/registry-fallback.test.ts#L88-L91)
 
-**依据 6 · 源码核查**：[lib/services/install/task-queue.js:614-638](https://github.com/dshplugin/dsh-plugin-hub/blob/66e0e9b5a5530d192f1106f578a65b872952c3a7/lib/services/install/task-queue.js#L614-L638)
-
-特定磁盘复查和结果改判明确跳过 cancelled，保留取消终态。
-
-<details>
-<summary>查看原文（25行）</summary>
+剩余末尾测试关注日志显示域名。
 
 ```text
-        // 超时被强杀 ≠ 没装上：命中的安装可能已经写入磁盘（日志里 pnpm 已打印 Done，只是 dsh 进程迟迟不退出
-        // 而被我们超时掐掉）。判失败之前先复核 profile —— 目标已在依赖里、且声明分发的入口文件都在，
-        // 就按成功收尾，避免「其实装好了却报安装失败」并被自动归档成未知失败。
-        if (result.timedOut && !wasInstalled && action !== 'remove' && !isGlobalNpm && task?.status !== 'cancelled') {
-            const verified = verifyInstalledEntry(profile, target);
-            if (verified.name !== null && verified.missing === null) {
-                result = { ...result, timedOut: false, exitCode: 0, error: null };
-                if (task)
-                    pushLine(task, '[timeout] the install had already completed — treating it as a success');
-            }
-        }
-        // 重复卸载：依赖已经不在 profile 里，pnpm 拒绝移除并报「没有这个依赖」。
-        // 与卸载成功同义（用户要的结果已达成），按成功收尾，避免误报失败、误提 Issue。
-        if (!result.timedOut && task?.status !== 'cancelled'
-            && isAlreadyRemoved(action, `${result.stderr}\n${result.stdout}`)) {
-            result = { ...result, exitCode: 0, error: null };
-            if (task)
-                pushLine(task, '[already removed] the package is no longer in the profile — treating it as uninstalled');
-        }
-        // 统一终态后处理：exitCode/status/needsRestart 以最后一次尝试为准
-        if (task) {
-            task.exitCode = result.exitCode;
-            task.timedOut = result.timedOut;
-            if (task.status !== 'cancelled') {
-                task.status = result.timedOut || result.exitCode !== 0 ? 'failed' : 'done';
+test('registryHost: 只取主机名用于日志', () => {
+  assert.equal(registryHost('https://registry.npmmirror.com/'), 'registry.npmmirror.com')
+  assert.equal(registryHost('not a url'), 'not a url')
+})
 ```
-
-</details>
 
 #### 缺口
 
-- 中文 Windows 的真实子进程编码和流尾表现未知
-  **影响**：不能断言诊断从此完整或定位耗时降低
-  **进一步探讨**：以固定合成中英文日志覆盖拆分、截尾及异常输出，并在获准时对照同版本 Windows CLI
+- 没有固定发布组的实际日志编码、停止结果和安装副作用
+  **影响**：目前只能判断代码的流程覆盖
+  **进一步探讨**：用受控无业务数据的 Profile，验证中止后回读依赖、许可与真实加载状态
 
 <a id="research-q04"></a>
 
 <a id="detail-section-14"></a>
 
-### Q04 · 哪一类试用值得承担配置、许可与恢复成本？
+### Q04 · 哪类管理员适合受控试用，新回执假设怎样验证？
 
-**研究主题**：采用判断、效果与总成本、新假设与验证、缺陷与关键质疑
+**研究主题**：效果与总成本、采用判断、新假设与验证
 
 #### 完整回答
 
-经常在同一 Web profile 寻找和管理 DSH 插件、愿意核对一个明确 npm 包的维护者适合有限试用。首次成本是配置 Web 宿主、CLI、可信 registry 和可丢弃测试 profile，持续成本包括独立核对安装目标、目录陈旧和版本，异常时检查实际残留与恢复构建策略，时间和现金支出未知。对于已有固定可信清单、只偶尔装一个包的用户，原生 CLI 少用一层目录代理。可测试的设计是先显示不可变安装计划，列明已核身份、解析版本和拟新增的构建许可，确认后提交。对照同一任务的当前流程，记录对象错误数、额外动作与恢复负担；如果风险漏报未下降而操作成本明显增加，就不采用新门槛。当前实现的预检与日志为这一假设提供参照，尚未显示完整确认流程。
+已经使用 Web 设置并能管理单次 Profile 状态的维护者，可先在一次性 Profile 浏览候选，随后用经过独立核实且来源、版本和授权范围明确的单个组件，观察 UI 与后台报告能否一致。从首次配置、复核目录与版本到查询日志都要占管理员时间。持续要维护目录可用性、权限基线和重启安排，失败需要回查依赖和许可。源码未给出可比工时或现金消耗。若环境禁止自动修改构建授权，停留在目录查询并从经批准的 CLI 流程执行实际变更。
+
+一个待验证的改善是把目录映射检查、安装前的授权差异与真正执行后的配置账本放在同一个决策回执。管理员可在确认变更前知道是否触发额外许可，随后看到实际结果。可用同一组已核实包和无业务数据的 Profile 对照普通任务日志与该回执，比较正确识别来源、版本、授权变化的比例和审阅时间。如果回执增加误判或无法和磁盘回读匹配，应维持显式安装与独立审阅。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[lib/http/install.js:193-223](https://github.com/dshplugin/dsh-plugin-hub/blob/66e0e9b5a5530d192f1106f578a65b872952c3a7/lib/http/install.js#L193-L223)
+**依据 1 · 源码核查**：[lib/http/install.js:133-145](https://github.com/dshplugin/dsh-plugin-hub/blob/bfb21486df8daa7a5c984b4bfc7a03f33c781713/lib/http/install.js#L133-L145)
 
-队列可绑定候选锁定版本及 profile，但首装版本解析失败存在回退。
+当前映射是软检查，为对照设计提供问题来源。
 
 <details>
-<summary>查看原文（31行）</summary>
+<summary>查看原文（13行）</summary>
 
 ```text
-                    // 新安装锁定「已过发布冷却期」的最高稳定版：pnpm 对发布还不满 24 小时的版本会不提示地回退，
-                    // 锁定后装到的就是预期版本。更新已有目标时客户端已按冷却期筛选，继续走 @latest。
-                    let installSpec = pinVersion !== '' ? `${target}@${pinVersion}` : undefined;
-                    if (installSpec === undefined && already === null) {
-                        // 解析源与安装首选源一致，锁定的版本一定存在于真正会用的那个源；解析失败则不锁定，不阻断安装。
-                        // 超时 5s：网络刚探测通过，卡住时也不能把安装请求拖到默认的 8s
-                        const release = await lookupReleaseAge(target, ordered[0] ?? '', effectiveProxy, 5000);
-                        if (release !== null && release.installable !== null)
-                            installSpec = `${target}@${release.installable.version}`;
+                    // 目录插件安装：目录数据可能滞后于打包拆分，确认目录下发的 npm 目标确为该仓库的 DSH 包，
+                    // 命中则记录 repo → 包名映射，客户端据此把依赖 key 匹配回仓库、列表立即显示「已安装」。
+                    const catalogRepo = source === 'catalog' ? githubRepoOf(displayRepo) : null;
+                    if (catalogRepo !== null) {
+                        const catalogTargetIsDsh = await isDshNpmPackageForRepo(rawRepo, catalogRepo, settings.npmRegistry, effectiveProxy, pinVersion);
+                        if (catalogTargetIsDsh)
+                            recordResolvedNpmPackage(profile, catalogRepo, rawRepo);
                     }
-                    // 入队前复检：网络探测的 await 期间并发请求可能已通过上方检查，而此处到 startPluginMutation
-                    // 之间无 await，JS 单线程保证同一目标至多一个任务，杜绝双击/并发双任务。
-                    if (hasQueuedTarget(target)) {
-                        sendJson(response, 409, { error: `already queued: ${target}` });
+                    // 命令行安装（目录外）受「启用 NPM 安装」开关控制；目录插件安装走目录白名单，不受开关影响。
+                    if (source !== 'catalog' && !settings.enableNpmInstall) {
+                        sendJson(response, 403, { error: 'npm installs are disabled by the security settings' });
                         return;
                     }
-                    // 后台启动 CLI；客户端轮询 /status 获取进度
-                    const task = startPluginMutation({
-                        // mode=update（已安装目标的覆盖更新）以 update 动作入队：
-                        // 日志按 update 类别写入磁盘（update.start/done/fail），实际 CLI 执行仍是 add <target>@latest
-                        action: mode === 'update' ? 'update' : 'add',
-                        profile,
-                        target,
-                        // npm 安装时 target 是包名：displayTarget 固定展示仓库名，待重启行/前端恢复不因安装目标形态而变
-                        displayTarget: githubRepoOf(displayRepo) ?? undefined,
-                        // 覆盖更新：npm 命令显式 @latest（pnpm add 无版本对已存在依赖是幂等的，不加版本不会真更新）
-                        updateNpm: mode === 'update',
-                        // 运行中 loader：安装成功后把新插件热加载进 loader，非桌面端 + 纯服务端插件无需重启即生效
-                        loader,
-                        timeoutMs: COMMAND_TIMEOUT_MS,
-                        env: mutationEnv(settings),
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[lib/services/install/task-queue.js:911-942](https://github.com/dshplugin/dsh-plugin-hub/blob/66e0e9b5a5530d192f1106f578a65b872952c3a7/lib/services/install/task-queue.js#L911-L942)
+**依据 2 · 源码核查**：[lib/services/install/task-queue.js:635-645](https://github.com/dshplugin/dsh-plugin-hub/blob/bfb21486df8daa7a5c984b4bfc7a03f33c781713/lib/services/install/task-queue.js#L635-L645)
 
-已实现的持久许可和重试会产生额外退出成本。
+任务有实际版本回读，可做回执的一部分。
 
 <details>
-<summary>查看原文（32行）</summary>
+<summary>查看原文（11行）</summary>
 
 ```text
-export async function runPluginMutation(options) {
-    // operation 日志只在运行期存在（宿主结束后可能清掉），先开抓取，退出后按路径读取作为后备
-    const profileDir = profileDirectory(options.profile);
-    const logTap = createOperationLogTap(profileDir);
-    // 装前修掉 allowBuilds 里的非版本 spec（`pkg@https://…` / `pkg@file:…`）：pnpm v11 在依赖
-    // 解析前就会抛 ERR_PNPM_INVALID_VERSION_UNION，该 profile 里之后任何安装都会失败（#730）。
-    // 这一步失败不影响主流程 —— 真有问题仍由 pnpm 的报错决定怎么提示。
-    if (options.action !== 'remove' && (options.globalNpm ?? []).length === 0) {
-        try {
-            sanitizeAllowBuilds(options.profile);
-        }
-        catch { /* 读不到/写不进就按原样继续 */ }
-    }
-    let result = await spawnMutation(options);
-    // allowBuilds 放行 / 装后入口校验都是 profile 专属（pnpm 装进 profile 的场景）；
-    // 全局 npm 安装直接走 npm，无 pnpm allowBuilds 拦截、也不进 profile，跳过这两类恢复
-    // 安装与更新（同为 add 通道执行）共享同一套恢复路径；卸载不适用
-    if (options.action !== 'remove' && result.exitCode !== 0 && !result.timedOut && (options.globalNpm ?? []).length === 0) {
-        const output = `${result.stderr}\n${result.stdout}`;
-        // git 源：pnpm 打印的 key@url 提示
-        if (output.includes('ERR_PNPM_GIT_DEP_PREPARE_NOT_ALLOWED')) {
-            const key = parseAllowBuildsKey(output);
-            if (key !== null) {
+            task.exitCode = result.exitCode;
+            task.timedOut = result.timedOut;
+            if (task.status !== 'cancelled') {
+                task.status = result.timedOut || result.exitCode !== 0 ? 'failed' : 'done';
+                if (task.status === 'done') {
+                    task.progress = 100;
+                    // 实际装上的版本：目录版本可能滞后，客户端账本必须记这个值，否则「有更新」永久失真
+                    if (!isGlobalNpm && action !== 'remove') {
+                        const installed = installedVersionOf(profile, target);
+                        if (installed !== null)
+                            task.installedVersion = installed;
+```
+
+</details>
+
+**依据 3 · 源码核查**：[lib/services/install/task-queue.js:953-961](https://github.com/dshplugin/dsh-plugin-hub/blob/bfb21486df8daa7a5c984b4bfc7a03f33c781713/lib/services/install/task-queue.js#L953-L961)
+
+持久许可重试，是操作者必须单独核对的差异。
+
+```text
                 if (options.task) {
-                    // 首次尝试已把任务标为失败；重置它，让重试重新以 running 任务形式流式输出进度。
                     options.task.status = 'running';
                     options.task.exitCode = null;
-                    pushLine(options.task, `[allow build] ${key}`);
+                    pushLine(options.task, `[allow build] ${keys.join(', ')}`);
                 }
-                addAllowBuildsKey(options.profile, key);
+                for (const key of keys)
+                    addAllowBuildsKey(options.profile, key);
                 result = await spawnMutation(options);
             }
 ```
 
-</details>
-
-**依据 3 · 源码核查**：[lib/services/install/task-queue.js:966-993](https://github.com/dshplugin/dsh-plugin-hub/blob/66e0e9b5a5530d192f1106f578a65b872952c3a7/lib/services/install/task-queue.js#L966-L993)
-
-实现能区分安装命令与声明入口缺失并保留诊断。
-
-<details>
-<summary>查看原文（28行）</summary>
-
-```text
-    // pnpm 安装本身成功，但目标包声明分发的文件缺失（分发物缺构建产物 / 缺声明的补丁）→ 判为失败：
-    // 撤销刚登记的待重启，避免用户重启时宿主加载残缺包直接崩溃。
-    // 全局 npm 安装不进 profile（profile deps 里没有这些包），跳过入口校验
-    if (options.action !== 'remove' && result.exitCode === 0 && !result.timedOut && (options.globalNpm ?? []).length === 0) {
-        const verified = verifyInstalledEntry(options.profile, options.target);
-        if (verified.name !== null && verified.missing !== null) {
-            clearPendingRestart(options.displayTarget ?? options.target);
-            const detail = `[packaging] ${verified.name}: declared file missing: ${verified.missing} (the published package is missing this file — report it to the author)`;
-            if (options.task && options.task.status !== 'cancelled') {
-                options.task.status = 'failed';
-                options.task.exitCode = null;
-                options.task.progress = 0;
-                pushLine(options.task, detail);
-            }
-            return { exitCode: 1, timedOut: false, error: `declared file missing: ${verified.missing}`, stdout: result.stdout, stderr: `${result.stderr}\n${detail}` };
-        }
-    }
-    // 宿主只把一行摘要（`dsh: plugin command failed; diagnostics: <path>`）回显到控制台、真正的报错
-    // 写进该日志文件时，前端拿不到任何错误特征、只能归为「未知」。按该路径回捞日志尾部补进失败信息。
-    // 只在输出本就不含错误码时回捞 —— pnpm 已回显报错时无需多读一次文件。
-    // 超时同样回捞：被强杀前 pnpm 往往已经把真实原因写进 operation 日志。
-    if ((result.exitCode !== 0 || result.timedOut) && !/\bERR_[A-Z0-9_]+\b/.test(`${result.stderr}\n${result.stdout}`)) {
-        const output = `${result.stderr}\n${result.stdout}`;
-        const backfilled = tappedLog !== '' ? tappedLog : backfillOperationLog(output, profileDir);
-        if (backfilled !== null) {
-            if (options.task && options.task.status !== 'cancelled') {
-                pushLine(options.task, '[pnpm log] DSH did not echo pnpm output — recovered the operation log from disk');
-                for (const line of backfilled.split(/\r?\n/))
-```
-
-</details>
-
 #### 缺口
 
-- 未见相同合格任务的 CLI 对照与恢复实测
-  **影响**：无法确定 GUI 能省时或降低误操作
-  **进一步探讨**：在临时 profile 上记录每次结果和前后状态，对照直接 CLI 后再决定是否扩到常用环境
+- 未实施和比较所提回执
+  **影响**：不能据设计推断减少时间或返工
+  **进一步探讨**：同一批受控变更逐项比较正确归因和实际耗时
 
 [返回分类](../../views/categories/INFRASTRUCTURE.md) · [返回首页](../../../README.md)

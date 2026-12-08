@@ -1,0 +1,45 @@
+{
+    "repository": "huaguoxingkong/dsh-prompt-rewriter",
+    "repository_id": 1436584953,
+    "captured_at": "2026-12-08T02:40:01.776Z",
+    "window_start": "2026-11-08T02:40:01.776Z",
+    "stars": 337,
+    "pushed_at": "2026-11-28T11:52:24Z",
+    "issues": {
+        "open": 3,
+        "closed": 7,
+        "created_30d": 9,
+        "closed_30d": 7,
+        "updated_30d": 10
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-07T23:19:36.173Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "325ce02b0c4d8615fac74c4458e9eb4ce8ffad6d",
+        "blob_sha": "006b8f043495afaf8982d42e106811fb603f821b",
+        "errors_blob_sha": "2c7e0f9eb476d3e1617a8dd45f3bd3eafc69d76a",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-prompt-rewriter",
+        "captured_at": "2026-12-07T13:37:34.318Z",
+        "window_start": "2026-11-07",
+        "window_end": "2026-12-06",
+        "downloads_30d": 12599,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-07:2026-12-06/dsh-prompt-rewriter",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-10-28T06:21:55.608Z",
+            "captured_at": "2026-12-07T13:37:34.318Z",
+            "source_url": "https://registry.npmjs.org/dsh-prompt-rewriter",
+            "error": null,
+            "latest_version": "1.10.2",
+            "latest_published_at": "2026-11-28T11:54:55.035Z",
+            "latest_error": null
+        }
+    }
+}

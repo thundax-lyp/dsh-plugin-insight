@@ -1,0 +1,45 @@
+{
+    "repository": "SAOS-3624/dsh-video-storyboard",
+    "repository_id": 1434973188,
+    "captured_at": "2026-12-08T02:40:01.776Z",
+    "window_start": "2026-11-08T02:40:01.776Z",
+    "stars": 631,
+    "pushed_at": "2026-12-06T16:02:51Z",
+    "issues": {
+        "open": 0,
+        "closed": 57,
+        "created_30d": 14,
+        "closed_30d": 15,
+        "updated_30d": 15
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-07T23:19:36.173Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "325ce02b0c4d8615fac74c4458e9eb4ce8ffad6d",
+        "blob_sha": "006b8f043495afaf8982d42e106811fb603f821b",
+        "errors_blob_sha": "2c7e0f9eb476d3e1617a8dd45f3bd3eafc69d76a",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-video-storyboard",
+        "captured_at": "2026-12-06T07:40:49.246Z",
+        "window_start": "2026-11-06",
+        "window_end": "2026-12-05",
+        "downloads_30d": 34649,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-06:2026-12-05/dsh-video-storyboard",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-10-28T05:20:38.958Z",
+            "captured_at": "2026-12-06T07:40:49.246Z",
+            "source_url": "https://registry.npmjs.org/dsh-video-storyboard",
+            "error": null,
+            "latest_version": "0.8.3",
+            "latest_published_at": "2026-12-03T04:53:31.785Z",
+            "latest_error": null
+        }
+    }
+}

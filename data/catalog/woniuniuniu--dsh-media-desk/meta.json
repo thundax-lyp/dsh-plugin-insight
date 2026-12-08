@@ -1,0 +1,45 @@
+{
+    "repository": "woniuniuniu/dsh-media-desk",
+    "repository_id": 1442519465,
+    "captured_at": "2026-12-08T02:40:01.776Z",
+    "window_start": "2026-11-08T02:40:01.776Z",
+    "stars": 1888,
+    "pushed_at": "2026-11-18T14:29:36Z",
+    "issues": {
+        "open": 9,
+        "closed": 10,
+        "created_30d": 14,
+        "closed_30d": 6,
+        "updated_30d": 15
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-07T23:19:36.173Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "325ce02b0c4d8615fac74c4458e9eb4ce8ffad6d",
+        "blob_sha": "006b8f043495afaf8982d42e106811fb603f821b",
+        "errors_blob_sha": "2c7e0f9eb476d3e1617a8dd45f3bd3eafc69d76a",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-media-desk",
+        "captured_at": "2026-12-07T13:37:34.318Z",
+        "window_start": "2026-11-07",
+        "window_end": "2026-12-06",
+        "downloads_30d": 21409,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-07:2026-12-06/dsh-media-desk",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-11-04T12:59:49.725Z",
+            "captured_at": "2026-12-07T13:37:34.318Z",
+            "source_url": "https://registry.npmjs.org/dsh-media-desk",
+            "error": null,
+            "latest_version": "2.7.2",
+            "latest_published_at": "2026-11-15T17:12:12.533Z",
+            "latest_error": null
+        }
+    }
+}
