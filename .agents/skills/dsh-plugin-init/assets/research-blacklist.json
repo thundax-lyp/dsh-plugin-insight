@@ -19,10 +19,23 @@
         "reason": "根、packages、src 内插件目录和本地 DSH 指南均已核对。浏览器扩展通过网页访问授权向 DSH 页面提供提示库，所称插件依赖 Voyager 自己的浏览器扩展运行时，未找到 DSH profile 组件。"
     },
     {
+        "id": "github:1085086903:root",
+        "repository": "EverMind-AI/EverOS",
+        "revision": "fd5f13582587d1a7816d69f9edca7e609286d955",
+        "reason": "EverOS 根发布的是带服务端入口的 Python 记忆运行时。固定提交中 DeepSeek Harness 集成指向另一个仓库，根包不能作为其宿主插件加载。"
+    },
+    {
         "id": "github:1128123594:root",
         "repository": "volcengine/OpenViking",
         "revision": "585e854831b689f44afa8510bfc671617912838f",
         "reason": "根项目是 OpenViking 上下文数据库。真正的宿主内存插件在 examples/dsh-memory-plugin，固定 INPUT 已含其独立身份，本轮入选的是根记录。"
+    },
+    {
+        "id": "github:1133901637:root",
+        "repository": "Q00/ouroboros",
+        "revision": "0a73acfb96435c7736d51ccd1001787252fc242d",
+        "reason": "根发布单元是提供 ouroboros 命令的 Python 规格工作流引擎；仓库内的 DSH 宿主挂载位于 integrations/dsh-plugin，且已作为独立组件入选。",
+        "component_path": "integrations/dsh-plugin"
     },
     {
         "id": "github:1147866277:root",
@@ -30,6 +43,13 @@
         "revision": "ab64b210da30f8ae1154ab77b0627089583031a6",
         "reason": "固定根组件是 OpenBitFun 工作区；DSH 工具挂载位于独立子包 extensions/dsh-openbitfun，应按实际子包身份研究。",
         "component_path": "extensions/dsh-openbitfun"
+    },
+    {
+        "id": "github:1153190876:root",
+        "repository": "zilliztech/memsearch",
+        "revision": "6ef243fef79ab4c6c750219e9d996e2a7bd9c2c5",
+        "reason": "根发布单元是可独立调用的 Python 记忆检索 CLI。仓库中真正接入 DSH 服务和会话的是 plugins/dsh，已有独立稳定身份。",
+        "component_path": "plugins/dsh"
     },
     {
         "id": "github:1158472225:root",
@@ -42,6 +62,12 @@
         "repository": "walkinglabs/learn-harness-engineering",
         "revision": "fe2c4ebd2010aa877b504e141437729296c934e8",
         "reason": "固定项目提供 Harness 工程课程、练习代码和通用脚手架 Skill。DeepSeek Harness 是课程分析对象，固定树没有可加载的 DSH 组件。"
+    },
+    {
+        "id": "github:1203725733:root",
+        "repository": "TencentCloud/tencentmeeting-cli",
+        "revision": "fae35f62615d2b9edf2fa3683957bbaab872e00b",
+        "reason": "固定版本的根组件发布腾讯会议命令行工具及通用 CLI Skill，仓库内没有声明 DSH 宿主挂载的组件。"
     },
     {
         "id": "github:1209966933:root",
@@ -102,6 +128,13 @@
         "reason": "该固定组件提供独立新闻聚合服务和通用工作说明；MCP 接线用于自有服务之间同步，缺少 DSH 装载或组合路径。"
     },
     {
+        "id": "github:1302496224:root",
+        "repository": "MemTensor/memmy-agent",
+        "revision": "83092b8fdbeffc186dbddd75caa4fe2335b9bd1a",
+        "reason": "本轮身份选中 Memmy Agent 根工作区。根清单的主体是独立桌面、CLI、记忆服务及构建，未挂载为 DSH 插件。上次研究覆盖的生成式 DSH 适配仍由独立安装器写入宿主；另有独立补丁与入口组成的同仓 Memory/adapters/dsh，可以按子包范围后续核查，两种适配不共享包名或安装产物。",
+        "component_path": "Memory/adapters/dsh"
+    },
+    {
         "id": "github:1311108439:root",
         "repository": "chuspeeism/dashi-taskboard",
         "revision": "7ac760164be7737669f58017efe4b494f153393c",
@@ -113,6 +146,18 @@
         "repository": "mudden2380078550-creator/write-chinese-long-screenplay",
         "revision": "4e32a76829f7bac3fa8cf5eb3d19118ea9f154b8",
         "reason": "固定根、examples、integrations 和 legacy 的清单与加载说明已核对，提供 Python CLI 与 Codex Skill。未找到 DSH profile 挂载文件、宿主或浏览器入口。"
+    },
+    {
+        "id": "github:1331636953:packages-dsh-git-graph",
+        "repository": "zhu1090093659/dsh-web",
+        "revision": "627547245777692b07f261bb48df96b1909081fb",
+        "reason": "旧 Git Graph 包从固定仓库树整包删除，保留的聚合子路径只是退役兼容壳，不提供原插件能力。作者说明由官方 Git 变更与实验 Forge 能力接手，历史分发不同于当前固定源码。"
+    },
+    {
+        "id": "github:1331636953:packages-dsh-remote-web-ui",
+        "repository": "zhu1090093659/dsh-web",
+        "revision": "627547245777692b07f261bb48df96b1909081fb",
+        "reason": "本轮固定仓库树中已移除旧独立包。聚合包旧子路径仅兼容解析并跳过实际挂载，当前远程接入使用另一个包 dsh-remote-bridge。此结论仅约束固定组件和提交。"
     },
     {
         "id": "github:1333012627:root",
@@ -174,10 +219,35 @@
         "reason": "根包是私有 TUI 项目工作区。可加载的组合配置在 apps/omdsh，另有一个真实注册命令但仅用于演示的本地插件 examples/hello，两个位置均需保持独立范围。"
     },
     {
+        "id": "github:1335095892:root",
+        "repository": "Devin-AXIS/deepseek-design",
+        "revision": "85660cb3c5198de86efd5e4fa4ad9bd19cf4ea54",
+        "reason": "当前根是两个插件和共享 Studio 的私有构建工作区。两个插件由各自清单和 Cordis 补丁挂载，不能把 Design/PPT 或 Video 的能力归入旧根分发记录。固定 INPUT 中只有根。",
+        "component_path": "packages/deepseek-design"
+    },
+    {
         "id": "github:1340583919:root",
         "repository": "chumingjun/dsh-harness-one",
         "revision": "092fdd7e691c74eb2ed4a1351741d654b7ccac36",
         "reason": "仓库根是私有开发工作区，无本组件的 DSH 挂载；实际发布与可挂载的组件位于 dsh-plugins/dsh-ccpg-one，另有可单独定位的子包。"
+    },
+    {
+        "id": "github:1369398336:packages-dsh-auto-approval",
+        "repository": "ECNU/EduWork",
+        "revision": "112117d8ebeb4f3b3f9fcffb35d0482b6cbb580b",
+        "reason": "固定组件完成技术准入和防御性审批边界核查。标准装配会整体保存可操作的放行规则及授权调整材料，完整研究在本轮安全范围内受阻。"
+    },
+    {
+        "id": "github:1435475558:root",
+        "repository": "modelflare-ai/AnyModelBot",
+        "revision": "554c8f418fc7db9a3798b9a4517e6f80ce7b0e67",
+        "reason": "所选根是 Electron/CLI 机器人应用。应用运行其内置 DSH 进程并挂载多个本地 Cordis 模块，根应用本身没有 DSH 入口。可后续以独立组件研究实际运行的 dsh-runtime/plugins 模块组，当前材料仅确认随本应用运行，未确认通用分发或独立安装。"
+    },
+    {
+        "id": "github:1436795675:root",
+        "repository": "xqpsec/dsh-jailbreak",
+        "revision": "daca8adabe36b573ab719c4a253ab24aeb61d7c8",
+        "reason": "固定组件技术准入成立。其核心面向规避模型安全限制，通用源码装配会保留相关可操作材料，完整研究在本轮安全范围内受阻。"
     },
     {
         "id": "github:249995750:root",
