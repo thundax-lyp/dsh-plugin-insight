@@ -2,17 +2,17 @@
 
 [返回分类](../../views/categories/INFRASTRUCTURE.md) · [返回首页](../../../README.md)
 
-源码版本：[285e9f5](https://github.com/Ebony-Vinyl/dsh-our-free-model/tree/285e9f512c7a88e90758b5647528deac25f45641)
+源码版本：[fb4fd6a](https://github.com/Ebony-Vinyl/dsh-our-free-model/tree/fb4fd6af7e77a99cf4d61654b1e863e4bc346ae0)
 
 <!-- BEGIN META -->
-[![GitHub ★ 90,737](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=90%2C737&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Ebony-Vinyl/dsh-our-free-model)
+[![GitHub ★ 95,649](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=95%2C649&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Ebony-Vinyl/dsh-our-free-model)
 <!-- END META -->
 
-> **功能**：为 DeepSeek Harness 提供免费及已配置的模型渠道、候选模型组合和本地转发，并在设置页查看状态与用量。
+> **功能**：为 DeepSeek Harness 接入模型与账号渠道，提供目录、候选组合、设置及本机转发。
 
-> **亮点**：[Q01](#research-q01) 说明目录、账号渠道与转发如何共享模型运行时。[Q02](#research-q02) 进一步确认组合的提交边界和转发的工具帧补全。它把有条件的候选推进留在当前会话，避免由调用端重新组织整个请求。
+> **亮点**：把已批准的候选配置与有条件的请求推进带进同一会话，并汇合原生账号、目录发现和限定转发的入口。[Q01](#research-q01) [Q02](#research-q02)
 
-> **主要限制**：[Q02](#research-q02) 的推进只发生在允许推进且尚未提交的失败中。[Q03](#research-q03) 显示回环和局域网密钥控制本地入口，运营方的接收政策和各账号的实际出网仍需单独核实。
+> **主要限制**：模型目录只说明可被列出，外发内容与运营方责任须按通道核实。热重载失败可能留下新落盘版本和旧运行，仍需重启和确认。[Q03](#research-q03) [Q04](#research-q04)
 
 **本文目录**
 
@@ -26,11 +26,11 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 宿主怎么挂载模型，目录何时能提示可用性？](#detail-section-11)
-  - [Q02 · 多模型组合及协议适配何时能减少手工重发？](#detail-section-12)
-  - [Q03 · 本机与局域网转发、账号通道各有什么独立信任边界？](#detail-section-13)
-  - [Q04 · 何种分发和升级路径允许可控退出？](#detail-section-14)
-  - [Q05 · 公开样例的接入何时值得，何时停止？](#detail-section-15)
+  - [Q01 · 模型怎样挂载与更新目录，原生扩展的范围有什么变化？](#detail-section-11)
+  - [Q02 · 候选推进与协议转发什么时候仍保持同一次回答？](#detail-section-12)
+  - [Q03 · 模型请求经过哪些明确的信任边界？](#detail-section-13)
+  - [Q04 · 版更与退出的信任和故障恢复是什么？](#detail-section-14)
+  - [Q05 · 谁可以验证非敏模型对照，什么情况及时退出？](#detail-section-15)
 
 <a id="detail-section-1"></a>
 
@@ -40,9 +40,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：反复对照公开模型样例的 DSH 开发者，可以用同一套提示和有限工具集合检查正文、工具参数及停止原因。
+> **用途**：使用 DSH 的维护者想对同一份公开输入比较若干已批准模型，按实际路由、正文与工具回执评估。
 
-已经接好一个模型端点的工作区通常保留端点并按需手工重发。统一选择与组合减少在宿主间切换的步骤，但在接收方须严格固定时，原端点仍提供更清晰的控制。
+在宿主直接配置一个已批准的模型 provider，逐项人工切换目标、检查失败、回读版本。
 
 <a id="detail-section-3"></a>
 
@@ -51,67 +51,65 @@
 #### 能力
 
 | 能力 | 主要用途 | 使用条件与边界 |
-|---|---|---|
-| 模型目录与路由 | 在 DSH 中选择候选模型 | 需要 llm 服务，列出不证明生成可用 |
-| 模型组合 | 在提交前切换合格后备模型 | 提交后保持同一候选，限制见 Q02 |
-| 回环与可选局域网转发 | 连接本机或受控网络客户端 | 两种监听分别鉴权，外部接收方另查 |
-| Web 设置与事件 | 查看和管理渠道状态 | 需要 Web 服务，账号功能另有注入依赖 |
+| --- | --- | --- |
+| 模型选择 | 在 Profile 查找当下登记的模型 | 目录不等于能调用 |
+| 候选链 | 在特定未提交失败时推进 | 已提交结果不切换 |
+| 原生扩展安装 | 按目标包摘要进入安装计划 | 需可信市场、可用运行时与明确授权 |
+| 升级 | 核验后更换固定文件 | 需重启或检查实际恢复 |
 
 #### 启动与依赖
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
-|---|---|---|---|
-| DSH 与 llm 注入 | 宿主入口必需 | 注册模型适配器 | 无法挂载模型能力 |
-| Web 服务 | 设置页所需 | API 与事件通知 | 路由等待，模型适配器独立加载 |
-| 凭据、命令服务与 llm | 对应账号渠道所需 | 加载渠道包 | 对应渠道作用域等待 |
-| 已授权端点、供应商凭据或本机转发密钥 | 按操作而定 | 生成和访问转发入口 | 可能拒绝生成或返回鉴权错误 |
+| --- | --- | --- | --- |
+| 适配的 DSH Profile | 宿主内运行需 | 注册模型与发现入口 | 只能回退原有 provider |
+| 获批准制品、服务和账号 | 实际推理需 | 连接特定模型输出 | 停止外发与试用 |
+| 备份与可重启宿主 | 版更需 | 恢复安装与验证运行 | 保持已验证路径 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
-|---|---|---|
-| 核对版本 | 操作者核对固定安装包及安装归属 | 来源与组件版本可追溯，保留原端点 |
-| 加载 | DSH 载入组合插入的根包 | 选择器出现模型，列表出现只证明发现 |
-| 验收 | 操作者使用获准的单通道与公开样例 | 正文、工具参数与停止状态一致，否则切回原端点 |
+| --- | --- | --- |
+| 核实 | 操作员对照版本、渠道和网络许可 | 确认实际使用的 Provider 范围 |
+| 公开样例 | 比较正文、工具帧和停止原因 | 结果可回查，失败不盲目重发 |
+| 退出 | 断开试用并检查实际状态 | 回到已验证宿主配置 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
-|---|---|---|---|
-| 首次使用 | 宿主与网络资源 | 核验制品、入口、接收方 | 接入时长未知 |
-| 持续使用 | 依所用端点、账号及上游条款 | 检查模型状态、额度和结果 | 合格任务单价未知 |
-| 失败恢复 | 已发请求仍按端点规则处理 | 检查流结束、更新恢复及重启 | 频率与恢复时间未知 |
-| 退出 | 原端点仍按原额度运行 | 停用插件和监听，切回原端点 | 本地配置和上游留存需分别处理 |
+| --- | --- | --- | --- |
+| 首次 | 制品、测试和服务资源 | 审核来源、账号和路径 | 实际费用和工时未知 |
+| 持续 | 模型与转发开销 | 复核出口、工具端点与版本 | 不能由免费标签外推 |
+| 失败 | 可能重启、待恢复、继续推理 | 读回终态及已装运行版本 | 不同宿主恢复表现未测 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
-|---|---|---|
-| 统一模型入口 | 固定宿主适配器及共享目录 | 在线模型可用率 |
-| 提交前切换 | 满足失败判据时推进候选 | 同类真实任务办结率与额外调用 |
-| 转发工具帧 | 关闭工具块可补上完整参数或尾段 | 不同客户端与上游的端到端兼容性 |
+| --- | --- | --- |
+| 模型对照 | 目录链接实际适配 | 目录实时可用率 |
+| 减少重试 | 有条件的提交前候选推进 | 实际收益及结果一致性 |
+| 安全退出 | 备份及重启分支 | 实际故障后恢复时长 |
 
-> **思考**：[Q02](#research-q02) 的推进只发生在允许推进且尚未提交的失败中。[Q03](#research-q03) 显示回环和局域网密钥控制本地入口，运营方的接收政策和各账号的实际出网仍需单独核实。
+> **思考**：模型目录只说明可被列出，外发内容与运营方责任须按通道核实。热重载失败可能留下新落盘版本和旧运行，仍需重启和确认。[Q03](#research-q03) [Q04](#research-q04)
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q01](#research-q01) 说明目录、账号渠道与转发如何共享模型运行时。[Q02](#research-q02) 进一步确认组合的提交边界和转发的工具帧补全。它把有条件的候选推进留在当前会话，避免由调用端重新组织整个请求。
+> **亮点**：把已批准的候选配置与有条件的请求推进带进同一会话，并汇合原生账号、目录发现和限定转发的入口。[Q01](#research-q01) [Q02](#research-q02)
 
-[Q02](#research-q02) 的缓冲区把候选提交与失败推进分开。转发器只补充已发参数之后的后缀，遇到不兼容前缀时按截断处理，避免客户端执行被拼坏的调用。[Q04](#research-q04) 的签名与暂存检查放在替换前，恢复结果另有显式状态。
+路由、候选提交与独立更新状态为不同故障提供观察入口；必须分别通过实际出口、任务结果和宿主进程回读验收。
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-[Q02](#research-q02) 的推进只发生在允许推进且尚未提交的失败中。[Q03](#research-q03) 显示回环和局域网密钥控制本地入口，运营方的接收政策和各账号的实际出网仍需单独核实。
+模型目录只说明可被列出，外发内容与运营方责任须按通道核实。热重载失败可能留下新落盘版本和旧运行，仍需重启和确认。[Q03](#research-q03) [Q04](#research-q04)
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-[Q05](#research-q05) 建议保留原端点，待制品和实际接收方都能核实后，用一个已获准的通道比较公开样例。输出、费用或接收方超出预期就停用新增入口。
+在独立 Profile 用公开输入试一个已批准模型。无法解释接收端、工具回执或实际版本时退出。[Q05](#research-q05)
 
 <a id="detail-section-7"></a>
 
@@ -119,18 +117,18 @@
 
 **核查状态**：已检查源码。
 
-源码确认宿主挂载、模型目录和有条件的候选推进。转发工具帧的补全是协议层机制。接收方授权约束为未验证设计，真实任务成功率、成本和运营方政策仍未知。
+源码确认真实模型接线、候选提交边界、部分信任边界和升级恢复。已批准通道实际表现、运营方政策及范围化采用结果未验证。
 
-- 已检查：作者 README、包清单、源码路径 cordis.patch.yml、index.js、src/core.js、src/adapter.js、src/forward.js、docs/verification/2026-11-18-independent-core.md、docs/privacy-and-network.md、package.json、README.md、src/updater.js、client.js 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 README.md、docs/privacy-and-network.md、index.js、src/adapter.js、src/core/stats.js、src/eac-login.js、src/eac.js、src/forward.js、src/native-market.js、src/updater.js 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：只研究根 DSH 插件的固定源码。独立端、发布包、账号包内部端点、上游条款和实际模型执行依据各题保留范围。
-- 下一步：保存独立单端点与组合的公开对照样例，检查真实接收方、正文和工具参数，并在隔离工作区验收退出。授权策略假设应先用模拟端点验证。
+- 边界：固定源码读取宿主注册、原生市场、提交边界、转发与登录、应用升级。未安装制品或运行模型及目标代码。
+- 下一步：以公开输入测获准渠道的回执，并在隔离宿主验证断开、保留备份、必要重启和实际版本。
 
 **分析版本**
 
 - **仓库**：[Ebony-Vinyl/dsh-our-free-model](https://github.com/Ebony-Vinyl/dsh-our-free-model)
-- **版本号**：2.9.2（[固定提交 285e9f5](https://github.com/Ebony-Vinyl/dsh-our-free-model/tree/285e9f512c7a88e90758b5647528deac25f45641)）
-- **版本日期**：2026-11-29（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：3.0.1（[固定提交 fb4fd6a](https://github.com/Ebony-Vinyl/dsh-our-free-model/tree/fb4fd6af7e77a99cf4d61654b1e863e4bc346ae0)）
+- **版本日期**：2026-12-08（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -138,9 +136,9 @@
 
 <a id="innovation"></a>
 
-[Q05](#research-q05) 提出一种未验证的设计。组合预先列出候选接收方，每次换候选前重新查任务授权，并把被拦的原因交给操作者。
+将目录选中、实际路由、提交边界及工具与应用版本做成一份可回读的验收记载，可能减少盲重试。仅为待验证设计。[Q05](#research-q05)
 
-保存独立单端点与组合的公开对照样例，检查真实接收方、正文和工具参数，并在隔离工作区验收退出。授权策略假设应先用模拟端点验证。
+以公开输入测获准渠道的回执，并在隔离宿主验证断开、保留备份、必要重启和实际版本。
 
 <a id="detail-section-9"></a>
 
@@ -153,63 +151,74 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .js | source | 129 | 56281 | 39616 | 14454 | — |
-| .md | source | 129 | 10474 | — | — | 212822 |
-| .mjs | source | 283 | 136857 | 118594 | 15433 | — |
-| .tsx | source | 23 | 3811 | 3482 | 169 | — |
-| .ts | source | 5 | 726 | 594 | 96 | — |
-| .md | example | 1 | 8 | — | — | 159 |
-| .mjs | example | 2 | 1551 | 1126 | 358 | — |
+| .js | source | 171 | 75271 | 55161 | 17540 | — |
+| .md | source | 159 | 13711 | — | — | 262196 |
+| .mjs | source | 461 | 168213 | 147767 | 16748 | — |
+| .mjs | test | 54 | 11809 | 10955 | 310 | — |
+| .tsx | source | 24 | 4622 | 4259 | 183 | — |
+| .ts | source | 7 | 853 | 707 | 108 | — |
+| .md | example | 2 | 12 | — | — | 210 |
+| .mjs | example | 11 | 1840 | 1405 | 364 | — |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 97](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=97&color=737b86&logo=github)](https://github.com/Ebony-Vinyl/dsh-our-free-model/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 169](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=169&color=737b86&logo=github)](https://github.com/Ebony-Vinyl/dsh-our-free-model/issues?q=is%3Aissue+created%3A2026-10-31T07%3A40%3A10.738Z..2026-11-30T07%3A40%3A10.738Z) [![近30天关闭 144](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=144&color=737b86&logo=github)](https://github.com/Ebony-Vinyl/dsh-our-free-model/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-10-31T07%3A40%3A10.738Z..2026-11-30T07%3A40%3A10.738Z)
+[![Issue 未关闭 100](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=100&color=737b86&logo=github)](https://github.com/Ebony-Vinyl/dsh-our-free-model/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 156](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=156&color=737b86&logo=github)](https://github.com/Ebony-Vinyl/dsh-our-free-model/issues?q=is%3Aissue+created%3A2026-11-08T02%3A40%3A01.776Z..2026-12-08T02%3A40%3A01.776Z) [![近30天关闭 171](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=171&color=737b86&logo=github)](https://github.com/Ebony-Vinyl/dsh-our-free-model/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-08T02%3A40%3A01.776Z..2026-12-08T02%3A40%3A01.776Z)
 
 
 
-统计日期：2026-11-30。
+统计日期：2026-12-08。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：在具备任务数据授权的 DSH 工作区里，模型目录、择路及转发分别能解决哪一段重复工作，出现哪些异常时应切回原端点？
+**插件研究总目标**：Our Free Model 能否让同一宿主验证固定模型路径、回执并安全退出？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 宿主怎么挂载模型，目录何时能提示可用性？
+### Q01 · 模型怎样挂载与更新目录，原生扩展的范围有什么变化？
 
-**研究主题**：场景与需求、功能与机制、依赖、兼容与流程
+**研究主题**：场景与需求、功能与机制、贡献与相对优势
 
 #### 完整回答
 
-已有 DSH 工作区的开发者在对照公开提示或工具样例时，可以从一个模型选择器读取原本分散的可用条目。根包补丁插入宿主实例，宿主用 llm 注册两条路由，将共享模型运行时的适配器接入宿主，并把该运行时的 complete 交给转发层。Web 服务在独立作用域注册设置路由，账号渠道另等凭据、命令及 llm。作者给独立端也描述了共用核心的兼容边界，独立端包的启动结论不外推到 DSH。日常目录刷新合并账号目录并通知拓扑变化。只有带探测参数的刷新才进入可用性核查，真实请求失败本身也不触发额外后台探测。模型显示、人工探测、可复现的任务完成是三种不同结果。
+在已有 DSH 环境比较几条经过批准的模型路径时，维护者希望用可识别的模型标签运行相同公开样例，并检查正文、工具回执及停止原因。源码实际注册两条适配路由和发现入口，发现刷新只刷新目录并据当前归属筛选，不会主动逐项探测可用性。原生候选初始化后以实时 scope 连接账号或提供商能力，变更时回同步综合目录；初始化失败会记录告警，旧模型入口可以与该结果分开讨论。
+
+新版区分原生制品与旧式扩展的安装。市场请求找到原生条目时交给对应安装存储，计划和应用使用目标版及摘要，返回该存储报告的启用状态。它连接了目录、分发与动态目录更新，不能据此保证任一外部现代包实际可取得或请求可用。直接采用宿主配置单个 provider 的管理员不需要承受市场与后台初始化负担。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[cordis.patch.yml:5-8](https://github.com/Ebony-Vinyl/dsh-our-free-model/blob/285e9f512c7a88e90758b5647528deac25f45641/cordis.patch.yml#L5-L8)
+**依据 1 · 源码核查**：[index.js:579-609](https://github.com/Ebony-Vinyl/dsh-our-free-model/blob/fb4fd6af7e77a99cf4d61654b1e863e4bc346ae0/index.js#L579-L609)
 
-组合插入实际宿主包
-
-```text
-- insert:
-    - id: our-free-model
-      name: 'dsh-our-free-model'
-      config: {}
-```
-
-**依据 2 · 源码核查**：[index.js:513-537](https://github.com/Ebony-Vinyl/dsh-our-free-model/blob/285e9f512c7a88e90758b5647528deac25f45641/index.js#L513-L537)
-
-一个运行时分别接模型适配器和转发完成入口
+实际原生候选初始化并把 live scope 连接到模型目录。
 
 <details>
-<summary>查看原文（25行）</summary>
+<summary>查看原文（31行）</summary>
 
 ```text
+  const nativeCandidateReady = candidateOptions === undefined ? undefined : candidateOptions.then(options => {
+    candidatePurpose = options.purpose
+    // Bound before the store opens: its provider surfaces read usage through
+    // this port from their first request.
+    options.bindUsageReadModel?.(createUsageReadModel({ stats: stores.stats, catalog: () => modelRuntime.catalog }))
+    return openCandidateHost({ directory: options.dataDir, options, extensions, ready: extensionsReady, hostVersion: packageVersion })
+  })
+  nativeCandidateReady?.then(async candidate => {
+    if (candidatePurpose !== 'product' || disposed) return
+    // Scopes come from the live runtime, not a boot-time snapshot: installing or
+    // disabling a package through the store changes the provider set while the
+    // process is up, and the catalog has to follow.
+    nativeModels = createNativeProductModels({ candidate, scopesOf: () => candidate.providerScopes(), stats: stores.stats, logger, onChanged: () => { if (!disposed) modelRuntime.syncAggregateCatalog() } })
+    await nativeModels.refresh()
+  }).catch(error => logger.warn?.(`our-free-model: isolated native candidate unavailable (${error.code ?? 'CANDIDATE_FAILED'})`))
+  extensionHookRuntime = extensions
+  const accountChannelRuntime = createAccountChannelBridge(ctx.llm, () => {
+    if (!disposed) modelRuntime.syncAggregateCatalog()
+  }, () => ctx.accountPool?.listAllAccounts?.() ?? [])
   const modelRuntime = createModelRuntime({
     ...stores,
     logger,
@@ -222,135 +231,137 @@
     onSealedUnavailable: () => logger.warn?.('our-free-model: the sealed lane is not available in this composition (no recognized host profile); its models stay hidden'),
     onTopology: () => emitTopology(),
   })
-  const { state, adapter, refreshCatalog, refreshAvailability, watchEgress, fetchListing, publicModelRows, syncAggregateCatalog, clearLaneBreaker, laneGate } = modelRuntime
-  const runForwarded = modelRuntime.complete
-  ctx.effect(() => () => accountChannelRuntime.dispose(), 'our-free-model: account channel bridge')
-  ctx.on?.('llm/adapters-updated', () => {
-    void accountChannelRuntime.refresh().catch(error => logger.warn?.(`our-free-model: account catalog unavailable (${error?.message ?? error})`))
-  })
+```
 
+</details>
+
+**依据 2 · 源码核查**：[index.js:617-634](https://github.com/Ebony-Vinyl/dsh-our-free-model/blob/fb4fd6af7e77a99cf4d61654b1e863e4bc346ae0/index.js#L617-L634)
+
+注册适配与发现，刷新不做能力探测。
+
+<details>
+<summary>查看原文（18行）</summary>
+
+```text
   // ── registration ────────────────────────────────────────────────────────────
   const routes = () => Object.keys(state().membership)
   const registration = ctx.llm.registerAdapter([ROUTE_MAIN, ROUTE_REGION], adapter)
   ctx.llm.registerConfigurableProviders?.([
     { provider: ROUTE_MAIN, displayName: ROUTE_LABELS[ROUTE_MAIN], settingsNs: ctx.fiber?.entry?.options?.id ?? name, settingsPath: [] },
   ])
+
+  // Advertise a probe endpoint for the in-app "detect models" button. It offers
+  // what the picker itself advertises — a model the gateway refuses to route at
+  // all must not be addable to a profile just because it still appears in the
+  // upstream listing. Automatic availability probing is disabled by owner
+  // policy, so discovery refreshes the listing only.
+  ctx.llm.registerModelDiscovery?.(ctx.fiber?.entry?.options?.id ?? name, async () => {
+    await refreshCatalog({ probe: false, force: true })
+    const advertised = new Set(Object.values(state().membership).flat())
+    return modelRuntime.catalog
+      .filter(entry => advertised.has(entry.id))
+      .map(entry => ({
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[index.js:1176-1189](https://github.com/Ebony-Vinyl/dsh-our-free-model/blob/285e9f512c7a88e90758b5647528deac25f45641/index.js#L1176-L1189)
+**依据 3 · 源码核查**：[index.js:2586-2607](https://github.com/Ebony-Vinyl/dsh-our-free-model/blob/fb4fd6af7e77a99cf4d61654b1e863e4bc346ae0/index.js#L2586-L2607)
 
-账号包在额外注入作用域加载
+实际原生与旧式安装分流。
 
 <details>
-<summary>查看原文（14行）</summary>
+<summary>查看原文（22行）</summary>
 
 ```text
-  let channelPack = { state: 'pending', error: '' }
-  ctx.inject(['credentials', 'commands', 'llm'], scoped => {
-    let stopped = false
-    scoped.effect(() => () => { stopped = true }, 'our-free-model: channel pack')
-    // Dynamic import: the pack's own imports (the kernel's llm and credential
-    // modules) are host-provided, and a composition that lacks them must still
-    // load this plugin's free lane. `pack.js` is the bundled form of the
-    // vendored tree (see scripts/build-channel-pack.mjs) — one file, so the
-    // release manifest stays inside its file cap.
-    void import('./vendor/channel-pack/pack.js').then(pack => {
-      if (stopped) return
-      pack.apply(scoped, {
-        disableOpencode: true,
-        outlet: { active: egressActive, fetch: egressFetch },
+        if (method === 'POST' && routePath === '/extensions/install') {
+          const body = await readJson(req)
+          try {
+            const id = String(body?.id ?? '')
+            // A native row cannot go through `extensions.install`: that path is
+            // the legacy VM installer, whose static scan admits only `ofm:sdk`
+            // imports and rejects a native package's relative ones. Route it to
+            // the installation store instead, which plans against the digest the
+            // signed index published and verifies the bytes before mounting.
+            const nativeRow = nativeMarketRow(extensions, id)
+            if (nativeRow !== undefined) {
+              const record = await installNativeMarketRow(deps.nativeCandidate, nativeRow, { version: typeof body?.version === 'string' ? body.version : undefined })
+              // The marker is `nativeInstall`, not `native`: the page spreads
+              // this response over its state, and `native` is the store roster
+              // block — reusing that key would replace the roster with `true`.
+              return send(200, { ok: true, record, nativeInstall: true, installed: extensions.listInstalled().filter(record => record.builtin !== true) })
+            }
+            const record = await extensions.install(id, { version: typeof body?.version === 'string' ? body.version : undefined })
+            return send(200, { ok: true, record, nativeInstall: false, installed: extensions.listInstalled().filter(record => record.builtin !== true) })
+          } catch (error) {
+            return send(400, { error: String(error?.message ?? error) })
+          }
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[index.js:1538-1544](https://github.com/Ebony-Vinyl/dsh-our-free-model/blob/285e9f512c7a88e90758b5647528deac25f45641/index.js#L1538-L1544)
+**依据 4 · 源码核查**：[src/native-market.js:88-108](https://github.com/Ebony-Vinyl/dsh-our-free-model/blob/fb4fd6af7e77a99cf4d61654b1e863e4bc346ae0/src/native-market.js#L88-L108)
 
-Web 设置与事件路由单独注册
-
-```text
-  ctx.inject(['webServer'], scoped => {
-    const server = scoped.webServer
-    scoped.effect(() => server.register({ kind: 'prefix', path: '/api/our-free-model', auth: 'required', handler: api }), 'our-free-model: api routes')
-    // The events stream is an exact route: exact dispatch outranks the prefix, so
-    // the hub's handler owns the socket while every other path still lands on the
-    // JSON API.
-    scoped.effect(() => server.register({ kind: 'exact', path: '/api/our-free-model/events', auth: 'required', handler: eventsRoute }), 'our-free-model: events stream')
-```
-
-**依据 5 · 源码核查**：[src/core.js:481-493](https://github.com/Ebony-Vinyl/dsh-our-free-model/blob/285e9f512c7a88e90758b5647528deac25f45641/src/core.js#L481-L493)
-
-刷新合并清单后按显式标志决定是否探测
+分发计划以版本和摘要交给安装存储，并记录结果。
 
 <details>
-<summary>查看原文（13行）</summary>
+<summary>查看原文（21行）</summary>
 
 ```text
-    if (disposed) return { catalog, sources };
-    if (typeof accountChannelRuntime?.refresh === "function") {
-      try {
-        await accountChannelRuntime.refresh();
-      } catch (error) {
-        logger.warn?.(`our-free-model: account catalog refresh failed (${error?.message ?? error})`);
-      }
-    }
-    if (disposed) return { catalog, sources };
-    mergeCatalogs();
-    if (probe) await refreshAvailability(force);
-    emitTopology();
-    return { catalog, sources };
+export async function installNativeMarketRow(candidatePromise, row, { version, timeoutMs = 120_000 } = {}) {
+  if (!candidatePromise) throw Object.assign(new Error('NATIVE_CANDIDATE_NOT_ENABLED'), { code: 'NATIVE_CANDIDATE_NOT_ENABLED' })
+  const candidate = await candidatePromise
+  const wanted = typeof version === 'string' && version !== '' ? version : row.version
+  // A historical version's digest lives on `versions[]`; the row's own digest
+  // describes only its newest release.
+  const chosen = (row.versions ?? []).find(item => item.version === wanted)
+  const artifactDigest = chosen?.sha256 ?? row.artifactDigest
+  if (typeof artifactDigest !== 'string' || !/^[0-9a-f]{64}$/.test(artifactDigest)) {
+    throw Object.assign(new Error('INSTALL_NATIVE_ARTIFACT_REQUIRED'), { code: 'INSTALL_NATIVE_ARTIFACT_REQUIRED' })
+  }
+  const request = { id: row.id, version: wanted, artifactDigest }
+  const plan = await candidate.dispatch({ method: 'packages.plan', params: { requests: [request] } }, { signal: AbortSignal.timeout(timeoutMs) })
+  const status = await candidate.dispatch({ method: 'packages.apply', params: { planId: plan.id } }, { signal: AbortSignal.timeout(timeoutMs) })
+  const installed = (status?.packages ?? []).find(item => item.id === row.id)
+  return {
+    id: row.id,
+    version: installed?.version ?? wanted,
+    enabled: installed?.enabled === true,
+    artifactDigest: installed?.artifactDigest ?? artifactDigest,
+    state: installed?.enabled === true ? 'running' : 'stopped',
 ```
 
 </details>
-
-**依据 6 · 源码核查**：[src/core.js:418-423](https://github.com/Ebony-Vinyl/dsh-our-free-model/blob/285e9f512c7a88e90758b5647528deac25f45641/src/core.js#L418-L423)
-
-真实出口拒绝记录观察状态，自动补探测已停用
-
-```text
-    onRegionBlocked: (modelId) => {
-      if (!disposed) recordPassiveResult(modelId, STATE.regionBlocked);
-    }
-    // Automatic probing is disabled by owner policy: a region refusal from a
-    // real turn stays a turn failure and never fires a background probe.
-  });
-```
 
 #### 缺口
 
-- 目标宿主和许可出口上实际模型、工具可用率未知
-  **影响**：列表可见可能与可交付结果脱节
-  **进一步探讨**：使用已授权端点对一组公开固定样例检查正文、合法工具参数和停止原因
+- 缺少同版实际制品获取和目录后续请求
+  **影响**：目录与市场不能证明已具备用量和执行能力
+  **进一步探讨**：先选已核实的制品和渠道，用公开输入回读实际模型与终态
 
 <a id="research-q02"></a>
 
 <a id="detail-section-12"></a>
 
-### Q02 · 多模型组合及协议适配何时能减少手工重发？
+### Q02 · 候选推进与协议转发什么时候仍保持同一次回答？
 
-**研究主题**：贡献与相对优势、缺陷与关键质疑
+**研究主题**：功能与机制、缺陷与关键质疑、工程质量与复用
 
 #### 完整回答
 
-组合可以把同一个任务的候选推进留在既有会话。候选先缓存事件，出现可提交正文或工具块后释放缓冲，此后保留同一候选，避免拼成跨模型答案。支持推进的提交前失败才交给下一候选，取消与不可推进的失败返回原结束结果。早期研究记录的匿名断路器阻断现已收窄，固定版返回 allowAdvance 条件，只有组合可推进且任务未取消时才给后续候选机会。网关的另一个实际增量是流式工具块结束时可发完整调用或剩余参数，已经发出的参数与最终值不相容时标记截断。这个变化改善协议交接，不能保证模型给出正确调用。对于原先记录的匿名工具历史清理，作者 11 月的独立核心记录声明重写历史引用及请求整形后保持接口，也记录真实工具请求被额度拒绝。本轮不由历史线上结果推断当前实际请求成功。
+模型组合对候选流先暂存输出，满足提交条件才发送累计片段；输出已经提交后从当前流继续读，结束时不改换其他模型生成下半截。未提交时仍只有明确允许推进的结果才切到下一项，取消和耗尽单模型恢复预算等情况保留原结束原因。这样可减少一类完全失败前的人工重发，不会让所有异常自动恢复。
+
+转发又有协议层分帧，框架在文本和工具片段转译时可能在收尾补全一个已知调用；客户端既要看到完整参数也要核对停止原因。转发进程返回成功不等于工具已被执行，更不等于上游模型实际省去费用。当前固定版的失败统计把物理请求数和逻辑轮次分开，不能直接拿某一个失败总量表示用户任务未完成次数。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/adapter.js:398-442](https://github.com/Ebony-Vinyl/dsh-our-free-model/blob/285e9f512c7a88e90758b5647528deac25f45641/src/adapter.js#L398-L442)
+**依据 1 · 源码核查**：[src/adapter.js:426-468](https://github.com/Ebony-Vinyl/dsh-our-free-model/blob/fb4fd6af7e77a99cf4d61654b1e863e4bc346ae0/src/adapter.js#L426-L468)
 
-缓冲、提交、取消和结束分支
+输出提交、取消、推进与保留失败的真实逻辑。
 
 <details>
-<summary>查看原文（45行）</summary>
+<summary>查看原文（43行）</summary>
 
 ```text
-      const iterator = this.runSingle(candidateOptions, candidate, snapshot, {
-        wire: wireOf(candidate),
-        turnModel: entry.id,
-        recordTurn: false,
-        allowAdvance: true,
-      })
       let committed = false
       let completed = false
       let ending
@@ -390,159 +401,126 @@ Web 设置与事件路由单独注册
         rejectedTurn(index + 1)
         for (const chunk of held) yield chunk
         return
-```
-
-</details>
-
-**依据 2 · 源码核查**：[src/adapter.js:543-553](https://github.com/Ebony-Vinyl/dsh-our-free-model/blob/285e9f512c7a88e90758b5647528deac25f45641/src/adapter.js#L543-L553)
-
-匿名断路器拒绝返回条件推进标记
-
-<details>
-<summary>查看原文（11行）</summary>
-
-```text
-            },
-          },
-        }
-        // A combo may still have a candidate this gate does not cover (a Kilo or
-        // EAC row carries its own lane), so the refusal stays advanceable. For a
-        // single model `allowAdvance` is absent and nothing moves.
-        return {
-          ok: false,
-          advance: plan.allowAdvance === true && options.signal?.aborted !== true,
-          verdict: null,
-        }
-```
-
-</details>
-
-**依据 3 · 源码核查**：[src/forward.js:879-905](https://github.com/Ebony-Vinyl/dsh-our-free-model/blob/285e9f512c7a88e90758b5647528deac25f45641/src/forward.js#L879-L905)
-
-工具块终止回调发后缀、拒绝不一致前缀
-
-<details>
-<summary>查看原文（27行）</summary>
-
-```text
-    admitBlockEnd(block, blockIndex) {
-      if (classified.get(blockIndex) === false) return { kind: 'drop' }
-      const name = typeof block?.name === 'string' ? block.name : ''
-      if (name === '') return { kind: 'drop' }
-      if (!this.executable(name)) { classified.set(blockIndex, false); return { kind: 'drop' } }
-      const namedEarlier = classified.get(blockIndex) === true
-      classified.set(blockIndex, true)
-      const parked = held.get(blockIndex)
-      held.delete(blockIndex)
-      // The block owns the complete call. Held fragments were never forwarded,
-      // and bytes already sent are only usable when they are a prefix of that
-      // complete value. A mismatch cannot be repaired after the fact, so report
-      // it as truncation rather than announcing a corrupt call as executable.
-      const finalArgs = typeof block.arguments === 'string'
-        ? block.arguments
-        : parked?.args.join('') ?? ''
-      const forwarded = forwardedArgs.get(blockIndex)
-      if (forwarded !== undefined && !finalArgs.startsWith(forwarded)) {
-        return { kind: 'drop', truncated: true }
       }
-      const args = forwarded === undefined ? finalArgs : finalArgs.slice(forwarded.length)
-      recordForwardedArgs(blockIndex, args)
-      return {
-        kind: 'forward', openAiIndex: this.indexOf(blockIndex), first: !namedEarlier,
-        id: typeof block.id === 'string' && block.id !== '' ? block.id : parked?.id,
-        name, args,
+      const reason = result.verdict === null || result.verdict === undefined ? 'failed' : describeVerdict(result.verdict)
+      tried.push(`${candidate.id} (${reason})`)
+      this.deps.warn?.(`our-free-model: chain "${entry.name}" advanced past ${candidate.id} — ${reason}`)
+```
+
+</details>
+
+**依据 2 · 源码核查**：[src/forward.js:1023-1052](https://github.com/Ebony-Vinyl/dsh-our-free-model/blob/fb4fd6af7e77a99cf4d61654b1e863e4bc346ae0/src/forward.js#L1023-L1052)
+
+流式转发的文本、工具帧及用量片段处理。
+
+<details>
+<summary>查看原文（30行）</summary>
+
+```text
+        sendSse(res, { id, object: 'chat.completion.chunk', created, model, choices: [{ index: 0, delta: { content: chunk.text }, finish_reason: null }] })
+        return
+      }
+      if (chunk.type === 'reasoning-delta') {
+        sendSse(res, { id, object: 'chat.completion.chunk', created, model, choices: [{ index: 0, delta: { reasoning: chunk.text }, finish_reason: null }] })
+        return
+      }
+      if (chunk.type === 'tool-call-delta') {
+        emitAction(tools.admit(chunk))
+        return
+      }
+      // Some adapters close a tool block without ever streaming a delta for it
+      // (issue #829). `foldForwardOutcome` has always read these blocks, so the
+      // non-streaming path and `finish_reason` both knew about the call while
+      // the stream carried no frame for it — the client saw `tool_calls` with
+      // nothing to run. Emit the block through the same gate as a delta.
+      if (chunk.type === 'block-end' && chunk.block?.type === 'tool-call') {
+        const action = tools.admitBlockEnd(chunk.block, chunk.index)
+        if (action.truncated === true) {
+          toolArgsTruncated = true
+          return
+        }
+        // `admitBlockEnd` suppresses arguments already forwarded, while still
+        // allowing a block-end to supply arguments after a name-only delta.
+        emitAction(action)
+        return
+      }
+      if (chunk.type === 'usage') {
+        sendSse(res, { id, object: 'chat.completion.chunk', created, model, choices: [], usage: toOpenAiUsage(chunk.usage) })
       }
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[src/forward.js:1097-1113](https://github.com/Ebony-Vinyl/dsh-our-free-model/blob/285e9f512c7a88e90758b5647528deac25f45641/src/forward.js#L1097-L1113)
+**依据 3 · 源码核查**：[src/core/stats.js:58-78](https://github.com/Ebony-Vinyl/dsh-our-free-model/blob/fb4fd6af7e77a99cf4d61654b1e863e4bc346ae0/src/core/stats.js#L58-L78)
 
-结束标记与可执行帧的一致性兜底
-
-<details>
-<summary>查看原文（17行）</summary>
-
-```text
-  // Last-resort consistency: `finish_reason` is derived from the outcome, so a
-  // turn that reports `tool_calls` must carry the frames for them. If every
-  // delta was dropped as a decoy but the outcome still holds runnable calls,
-  // synthesize one frame each rather than announcing a call the client cannot
-  // see. This is the guard #829 asked for; the block-end branch above is the
-  // normal path.
-  if (calls.length > 0 && opened.size === 0) {
-    for (const [i, call] of calls.entries()) {
-      opened.add(i)
-      emitToolFrame({ kind: 'forward', openAiIndex: i, first: true, id: call.id, name: call.name, args: call.arguments })
-    }
-  }
-  sendSse(res, {
-    id, object: 'chat.completion.chunk', created, model,
-    choices: [{ index: 0, delta: {}, finish_reason: calls.length ? 'tool_calls' : wireOutcome.truncated ? 'length' : 'stop' }],
-  })
-  res.write('data: [DONE]\n\n')
-```
-
-</details>
-
-**依据 5 · 作者声明**：[docs/verification/2026-11-18-independent-core.md:7-14](https://github.com/Ebony-Vinyl/dsh-our-free-model/blob/285e9f512c7a88e90758b5647528deac25f45641/docs/verification/2026-11-18-independent-core.md#L7-L14)
-
-作者记录协议重写与接口保留
-
-```text
-| 历史实现或资产 | 当前处理 | 验证边界 |
-| --- | --- | --- |
-| FCC 本地应答与失败分类 | 重写请求识别、命令解析、错误规则及分类入口，保留公开接口与优先级 | 既有本地应答和路由行为套件；真实供应商错误仍随服务变化 |
-| FCC 供应商目录 | 从官方资料、明确许可的模型目录重建；十项不确定记录按用户确认保留为手工维护的兼容记录 | 保留历史 ID 不证明旧模型当前在线；详见兼容说明 |
-| opencode2api 请求整形 | 重写会话、工具名、历史引用及请求体处理；保持 wire 导出 | 三协议及真实适配器流式工具名恢复检查；线上工具调用尚受配额限制 |
-| 两个逐字复制的请求资产 | 从当前源码树删除，改用 OFM 编写的上下文和工具描述 | 构建内联新资产；Git 历史保留，未进行历史重写 |
-| RTK 工具输出压缩与提示处理 | 重写过滤器、调度、协议遍历与提示注入/撤销，保留阈值、统计和协议形状 | 十二类固定大输入输出对照；CLI 展开提示有明确纠正 |
-| 扩展侧 RTK 引擎 | 单独在 ofm-extensions PR #5 交付替换与安装迁移 | 本主仓库提交不自动升级用户社区桥 |
-```
-
-**依据 6 · 作者声明**：[docs/verification/2026-11-18-independent-core.md:44-48](https://github.com/Ebony-Vinyl/dsh-our-free-model/blob/285e9f512c7a88e90758b5647528deac25f45641/docs/verification/2026-11-18-independent-core.md#L44-L48)
-
-作者说明真实工具任务仍受上游额度限制
-
-```text
-## 运行与来源限制
-
-真实普通 Chat 已有单次 HTTP 200/PONG 记录。真实工具调用请求到达上游后返回 429/FreeUsageLimitError，须等额度窗口恢复后再验收；没有通过换身份、换出口或更换模型重试。
-
-2026-11-18 用户选择保留旧 ID 并标注限制，不自动迁移模型或协议。十项手工维护记录保留旧配置预算和请求字段，重新编写说明并明确当前限制；它们不是已获官方确认的实时模型清单。历史来源与逐项核对见 `docs/provider-compatibility.md`、`docs/plans/provider-compatibility.json` 和 `docs/plans/provider-evidence.md`。
-```
-
-#### 缺口
-
-- 改写后的样例在当前上游是否保持同一正确工具语义未知
-  **影响**：协议层状态修正不足以证明业务端工具达到可执行验收
-  **进一步探讨**：在授权环境比较相同工具集合的已提交和未提交断流样例
-
-<a id="research-q03"></a>
-
-<a id="detail-section-13"></a>
-
-### Q03 · 本机与局域网转发、账号通道各有什么独立信任边界？
-
-**研究主题**：依赖、兼容与流程、缺陷与关键质疑、效果与总成本
-
-#### 完整回答
-
-本机转发有独立的回环绑定约束，对推理与目录等业务接口校验本机密钥。另启的局域网中继有自己的启用开关和密钥，关停或密钥失败会独立返回错误。账号通道凭据仍属于各自外部提供商，宿主把出口作为可用能力传入渠道包，但这不能证明每个登录或余额子调用实际走同一出口。已有 Gemini 额度查询记录只能当待确认项，本轮核到的是包的出口接线。即使客户端调用地址是 localhost，转发的提示、上下文及已有工具结果仍可能到选中的外部提供商。作者网络说明也将运营方留存、训练用途与删除期限列为待确认。选用个人账号或 API Key 仍需核对授权、服务条款和实际用量。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[src/forward.js:179-199](https://github.com/Ebony-Vinyl/dsh-our-free-model/blob/285e9f512c7a88e90758b5647528deac25f45641/src/forward.js#L179-L199)
-
-回环解析限制
+物理请求和逻辑轮次统计使用不同字段。
 
 <details>
 <summary>查看原文（21行）</summary>
 
 ```text
+      failedTurns: logicalModels[model]?.failed ?? (logicalReady ? 0 : row.failed),
+      recoveredTurns: logicalModels[model]?.recovered ?? 0,
+      name: catalog.find(entry => entry.id === model)?.name ?? model,
+      // A rate over too few measurable calls is a rounding error with a unit on it.
+      tps: row.decodeMs >= MIN_DECODE_MS ? Math.round(row.decodeTokens / (row.decodeMs / 1000)) : null,
+      avgTtftMs: row.ttftSamples > 0 ? Math.round(row.ttftMs / row.ttftSamples) : null,
+    }
+  })
+  const physicalFailed = named.reduce((sum, row) => sum + row.failed, 0)
+  const turns = logicalReady ? logical.turns : named.reduce((sum, row) => sum + row.turns, 0)
+  const failedTurns = Number.isSafeInteger(logical.failed) ? logical.failed : named.reduce((sum, row) => sum + row.failedTurns, 0)
+  const recoveredTurns = Number.isSafeInteger(logical.recovered) ? logical.recovered : named.reduce((sum, row) => sum + row.recoveredTurns, 0)
+  const hasLifetimeFailures = Number.isSafeInteger(stats.failedRequests)
+  const savings = { ...emptySavings(), ...(stats.savings ?? {}) }
+  return {
+    requests: stats.requests ?? 0,
+    requestFailures: hasLifetimeFailures ? stats.failedRequests : physicalFailed,
+    requestFailuresEstimated: stats.failedRequestsEstimated === true || !hasLifetimeFailures,
+    logicalEstimated: logical.estimated === true,
+    turns,
+    failedTurns,
+```
+
+</details>
+
+#### 缺口
+
+- 未测同一请求的供应商短流、拒绝和已提交流中断
+  **影响**：不知道何种比例能省去重试或出现协议不兼容
+  **进一步探讨**：用合成请求与受控模型后端分别验证各终态及工具参数
+
+<a id="research-q03"></a>
+
+<a id="detail-section-13"></a>
+
+### Q03 · 模型请求经过哪些明确的信任边界？
+
+**研究主题**：依赖、兼容与流程、缺陷与关键质疑
+
+#### 完整回答
+
+本机转发监听有环回约束，启用局域网转接则持有单独许可状态。该访问边界只覆盖进程接入，并不等于模型推理离线。使用需要外部账号或服务时，实际通道向相应服务发送完成请求所需材料。例如 EAC 流会把已成形的本次请求体序列化并发送给网关。授权面展示数据范围，运营方能收到完整当前轮内容；源码没有确定运营者日志、留存、训练或删除周期。
+
+EAC 当前登录为每次绑定保留本地 verifier 并使用确认环节。它针对的是令牌交付链，不能改变模型请求正文外发。采用上应在试用前确认具体出口及运营方，只提交已允许发送的公开样例，禁止把 LLM 看似在本机挂载理解为数据留本机。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[src/forward.js:175-200](https://github.com/Ebony-Vinyl/dsh-our-free-model/blob/fb4fd6af7e77a99cf4d61654b1e863e4bc346ae0/src/forward.js#L175-L200)
+
+限制本机转发绑定地址。
+
+<details>
+<summary>查看原文（26行）</summary>
+
+```text
+ * or enterprise DNS that points it at a routable interface would hand the
+ *免密 lane's quota to the whole subnet while the check kept passing (issue #19).
+ * The listener binds a resolved IP, never the original spelling.
+ *
  * @returns {Promise<string>} the address to pass to `server.listen`
  */
-export async function resolveLoopbackBind(host) {
+export async function resolveLoopbackBind(host, { lookup = dns.promises.lookup } = {}) {
   const value = String(host ?? '').trim() || '127.0.0.1'
   const literal = value.replace(/^\[|\]$/g, '')
   if (net.isIP(literal)) {
@@ -551,7 +529,7 @@ export async function resolveLoopbackBind(host) {
   }
   let addresses
   try {
-    addresses = await dns.promises.lookup(literal, { all: true, verbatim: true })
+    addresses = await lookup(literal, { all: true, verbatim: true })
   } catch (error) {
     throw new Error(`could not resolve the forward bind host "${value}" (${error?.message ?? error})`)
   }
@@ -561,40 +539,22 @@ export async function resolveLoopbackBind(host) {
   const routable = addresses.find(address => !isLoopbackIp(address.address))
   if (routable !== undefined) {
     throw new Error(`the forward listener binds a loopback address only — "${value}" resolves to ${routable.address}`)
+  }
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[src/forward.js:367-379](https://github.com/Ebony-Vinyl/dsh-our-free-model/blob/285e9f512c7a88e90758b5647528deac25f45641/src/forward.js#L367-L379)
+**依据 2 · 源码核查**：[src/forward.js:547-560](https://github.com/Ebony-Vinyl/dsh-our-free-model/blob/fb4fd6af7e77a99cf4d61654b1e863e4bc346ae0/src/forward.js#L547-L560)
 
-健康探针与受密钥控制的业务路由分开
+可选局域网转接检查独立许可。
 
 <details>
-<summary>查看原文（13行）</summary>
+<summary>查看原文（14行）</summary>
 
 ```text
-    // count of nothing — the model roster is what the authenticated routes serve.
-    if (path === '/' || path === '/health') {
-      json(res, 200, health())
+      res.end()
       return
     }
-    const googleKey = req.headers['x-goog-api-key'] ?? url.searchParams.get('key')
-    const googleAuthorized = gemini && typeof settings.key === 'string' && settings.key !== ''
-      && keyMatches(googleKey, settings.key)
-    if (!authorized(req, settings.key) && !googleAuthorized) {
-      if (gemini) { geminiError(res, 401, 'missing or invalid API key'); return }
-      openAiError(res, 401, 'invalid_request_error', 'missing or invalid API key')
-      return
-    }
-```
-
-</details>
-
-**依据 3 · 源码核查**：[src/forward.js:550-558](https://github.com/Ebony-Vinyl/dsh-our-free-model/blob/285e9f512c7a88e90758b5647528deac25f45641/src/forward.js#L550-L558)
-
-局域网中继开关和独立密钥
-
-```text
     const settings = config()
     if (!settings.enabled) {
       openAiError(res, 503, 'service_unavailable', 'the LAN relay is switched off in Our Free Model settings')
@@ -604,149 +564,98 @@ export async function resolveLoopbackBind(host) {
       openAiError(res, 401, 'invalid_request_error', 'missing or invalid LAN key')
       return
     }
-```
-
-**依据 4 · 源码核查**：[index.js:1176-1189](https://github.com/Ebony-Vinyl/dsh-our-free-model/blob/285e9f512c7a88e90758b5647528deac25f45641/index.js#L1176-L1189)
-
-渠道包具备宿主传入的出口能力
-
-<details>
-<summary>查看原文（14行）</summary>
-
-```text
-  let channelPack = { state: 'pending', error: '' }
-  ctx.inject(['credentials', 'commands', 'llm'], scoped => {
-    let stopped = false
-    scoped.effect(() => () => { stopped = true }, 'our-free-model: channel pack')
-    // Dynamic import: the pack's own imports (the kernel's llm and credential
-    // modules) are host-provided, and a composition that lacks them must still
-    // load this plugin's free lane. `pack.js` is the bundled form of the
-    // vendored tree (see scripts/build-channel-pack.mjs) — one file, so the
-    // release manifest stays inside its file cap.
-    void import('./vendor/channel-pack/pack.js').then(pack => {
-      if (stopped) return
-      pack.apply(scoped, {
-        disableOpencode: true,
-        outlet: { active: egressActive, fetch: egressFetch },
+    // The one way this can happen is a relay port equal to the local forward
+    // port: the relay would then be dialing itself. Refuse the second pass
 ```
 
 </details>
 
-**依据 5 · 作者声明**：[docs/privacy-and-network.md:48-48](https://github.com/Ebony-Vinyl/dsh-our-free-model/blob/285e9f512c7a88e90758b5647528deac25f45641/docs/privacy-and-network.md#L48-L48)
+**依据 3 · 源码核查**：[src/eac.js:397-408](https://github.com/Ebony-Vinyl/dsh-our-free-model/blob/fb4fd6af7e77a99cf4d61654b1e863e4bc346ae0/src/eac.js#L397-L408)
 
-作者明确列出运营方政策和安装制品边界
+模型通道实际提交已序列化的请求体。
+
+<details>
+<summary>查看原文（12行）</summary>
 
 ```text
-Client source does not establish an operator's access logs, body logs, retention period, training use, subprocessors, jurisdiction or deletion procedure. Those EAC/operator policies still need a statement from the responsible operator. This change does not verify an installed Windows executable's Authenticode signature or independently reproduce the Magpie binary. The engine's pinned source, local patch, build recipe and hashes are documented in [`vendor/magpie/engine.json`](../vendor/magpie/engine.json), [`vendor/magpie/NOTICE.md`](../vendor/magpie/NOTICE.md) and [`scripts/build-magpie-engine.mjs`](../scripts/build-magpie-engine.mjs); hashes identify bytes, while the project's signing key remains the update trust anchor.
+export async function postSealedStreamed({ credential, body, signal, onData, timeoutMs = TURN_TIMEOUT_MS }) {
+  const bodyText = JSON.stringify(body)
+  const turnUrl = `${credential.base}/chat/completions`
+  let response
+  try {
+    response = await laneFetch(turnUrl, {
+      method: 'POST',
+      headers: headersFor(credential, 'POST', turnUrl, bodyText),
+      body: bodyText,
+      redirect: 'error',
+      signal,
+    })
+```
+
+</details>
+
+**依据 4 · 源码核查**：[src/eac-login.js:115-124](https://github.com/Ebony-Vinyl/dsh-our-free-model/blob/fb4fd6af7e77a99cf4d61654b1e863e4bc346ae0/src/eac-login.js#L115-L124)
+
+当前登录确认环节与绑定记录收尾。
+
+<details>
+<summary>查看原文（10行）</summary>
+
+```text
+    const result = { status: 'ok', login: saved.login }
+    receipts.set(link, { hash: digest(saved.token), result, exp: now() + RECEIPT_TTL })
+    // The local save is the commit point. Exhausting ACK retries leaves the
+    // gateway's delivery available only until its original expiry.
+    if (data.ackRequired === true) {
+      await acknowledge(root, query, saved.token, proof, controller.signal)
+    }
+    // Redeemed: the receipt answers any retry from here, so the secret goes.
+    verifiers.delete(link)
+    return startedGeneration === generation ? result : { error: 'cancelled' }
+```
+
+</details>
+
+**依据 5 · 作者声明**：[docs/privacy-and-network.md:59-63](https://github.com/Ebony-Vinyl/dsh-our-free-model/blob/fb4fd6af7e77a99cf4d61654b1e863e4bc346ae0/docs/privacy-and-network.md#L59-L63)
+
+作者列明运营方政策及发布签名仍需外部证据。
+
+```text
+## What remains unverified
+
+Client source does not establish an operator's access logs, body logs, retention period, training use, subprocessors, jurisdiction or deletion procedure. Those EAC/operator policies still need a statement from the responsible operator; no retention, no-training or deletion promise can be inferred from the client. Formal artifact signing remains unclosed: this change does not verify an installed Windows executable's Authenticode signature or independently reproduce the Magpie binary. The engine's pinned source, local patch, build recipe and hashes are documented in [`vendor/magpie/engine.json`](../vendor/magpie/engine.json), [`vendor/magpie/NOTICE.md`](../vendor/magpie/NOTICE.md) and [`scripts/build-magpie-engine.mjs`](../scripts/build-magpie-engine.mjs); hashes identify bytes, while the project's signing key remains the update trust anchor.
+
+Issue #947 contains claims about a particular older install. The current source establishes the dispatch and discovery boundaries above; it does not prove or disprove every observation on that machine. **#947 needs operator input before closure**: an explicit EAC retention/training/deletion policy, artifact-specific formal signature/build evidence, and any additional runtime evidence remain outstanding. The local notice acknowledgement does not close those gaps.
 ```
 
 #### 缺口
 
-- Gemini 余额调用、第三方包内每个端点的实际出口及接收方未核定
-  **影响**：账号用户无法仅由宿主接线确认凭据及余额数据路径
-  **进一步探讨**：针对已授权单一账户核对目标域、出口日志和官方接收政策
+- 无运营方独立的数据留存或训练与删除凭证
+  **影响**：无法确定能否承载含业务原件任务
+  **进一步探讨**：拨清渠道负责方及获得适用政策，使用公开测试任务确认实际网络出口
 
 <a id="research-q04"></a>
 
 <a id="detail-section-14"></a>
 
-### Q04 · 何种分发和升级路径允许可控退出？
+### Q04 · 版更与退出的信任和故障恢复是什么？
 
-**研究主题**：工程质量与复用、效果与总成本
+**研究主题**：工程质量与复用、效果与总成本、缺陷与关键质疑
 
 #### 完整回答
 
-根包声明 private，导出 index.js 和 client.js，并将组合补丁列入包文件。作者把 scoped npm、Release tarball 与桌面制品列为不同入口，并提示裸名发布物由第三方打包。用户应保留原有安装归属。宿主判定为外部包管理时退出自写入模式，更新器识别硬链接与包管理标记。自更新路径才消费签名清单，清单校验与暂存核对在备份和换入前完成；异常时有回滚不完整状态，若只是新一代进程激活失败而旧运行时代码恢复，签名新文件可留盘等待重启。源码能解释这类分支，实际硬链接、升级用时、热重载提示在多个浏览器页之间是否重复仍未知。把老端点和配置拷贝留到验证通过，退出时用原包管理器停用组件并确认回环与局域网监听已关闭。
+应用内版更要求清单通过固定公钥签名检查，再下载暂存、验证字节、备份已装包、要求引擎释放被占用的文件。写入前记录意图，安装和激活分别处理。若可用热重载，仍须回读新运行实体；若旧运行接线恢复而新文件落盘完整，要求重启后才能加载新版本。落盘恢复失败或运行恢复不明确会报告需要恢复，不应继续叠加升级。宿主管理的副本会被拒绝此路径，按其管理器处理。
+
+这个信任根可确认清单发布方，却不能反推 Windows 可执行签名均已独立核实，也无法保证收到的第三方裸名 npm 正是本仓库的包。更新路径需要预留备份、停机与恢复时间。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[package.json:1-20](https://github.com/Ebony-Vinyl/dsh-our-free-model/blob/285e9f512c7a88e90758b5647528deac25f45641/package.json#L1-L20)
+**依据 1 · 源码核查**：[src/updater.js:1231-1256](https://github.com/Ebony-Vinyl/dsh-our-free-model/blob/fb4fd6af7e77a99cf4d61654b1e863e4bc346ae0/src/updater.js#L1231-L1256)
 
-固定源码为 2.9.2 私有根包，声明两个入口
-
-<details>
-<summary>查看原文（20行）</summary>
-
-```text
-{
-  "name": "dsh-our-free-model",
-  "version": "2.9.2",
-  "private": true,
-  "type": "module",
-  "description": "Our Free Model — 在 dsh 里装上这个插件即可，无需登录、注册或填 API Key，就能使用包括 DeepSeek V4.1 Flash、Kimi K3 在内的前沿模型，桌面端另有 EAC 协付渠道；2.0 起接入 LobsterAI、Qoder、TRAE、Cline、Loomy、Raccoon、MiniMax、ZCode、Gemini 十个账号渠道（原有匿名免费通道保留）（登录、账号池、积分领取、本地 OpenAI 网关与局域网转发、数据看板与运行日志），六页毛玻璃界面统一呈现。",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/Ebony-Vinyl/dsh-our-free-model.git"
-  },
-  "homepage": "https://github.com/Ebony-Vinyl/dsh-our-free-model",
-  "bugs": {
-    "url": "https://github.com/Ebony-Vinyl/dsh-our-free-model/issues"
-  },
-  "main": "./index.js",
-  "exports": {
-    ".": "./index.js",
-    "./client": "./client.js",
-    "./package.json": "./package.json",
-    "./locale/*.json": "./locale/*.json"
-```
-
-</details>
-
-**依据 2 · 作者声明**：[README.md:98-108](https://github.com/Ebony-Vinyl/dsh-our-free-model/blob/285e9f512c7a88e90758b5647528deac25f45641/README.md#L98-L108)
-
-作者给出 scoped 发布名，提示第三方裸名差异
+签名、暂存验证和写入之前的备份及进程释放。
 
 <details>
-<summary>查看原文（11行）</summary>
-
-````text
-### 从 npm 装
-
-本仓库发布的是带 scope 的 `@ebony-vinyl/dsh-our-free-model`：
-
-```
-dsh plugin --profile web add @ebony-vinyl/dsh-our-free-model
-```
-
-不写版本号就装 npm 上的最新版。
-
-npm 上那个裸名的 `dsh-our-free-model` 由第三方打包，与本仓库不一致：`index.js` 与 `client.js` 被改动，还多出本仓库从未有过的 `src/channel-visibility.js`。装它拿不到签名清单校验与应用内升级。
-````
-
-</details>
-
-**依据 3 · 源码核查**：[index.js:202-205](https://github.com/Ebony-Vinyl/dsh-our-free-model/blob/285e9f512c7a88e90758b5647528deac25f45641/index.js#L202-L205)
-
-宿主读取分发归属
-
-```text
-  /** `managed` stands down everything that would rewrite the installed bytes. */
-  const distribution = distributionOf(config, settings)
-  const managed = distribution === 'managed'
-    || installationIsManaged(PKG_DIR)
-```
-
-**依据 4 · 源码核查**：[src/updater.js:173-180](https://github.com/Ebony-Vinyl/dsh-our-free-model/blob/285e9f512c7a88e90758b5647528deac25f45641/src/updater.js#L173-L180)
-
-归属信号为硬链接或包管理标记
-
-```text
-    try { if (fs.statSync(path.join(pkgDir, rel)).nlink > 1) return true } catch { /* incomplete package: normal startup diagnostics handle it */ }
-  }
-  return false
-}
-
-/** Detect either store-linked bytes or a package-manager-owned installed copy. */
-export function installationIsManaged(pkgDir) {
-  return packageUsesHardLinks(pkgDir) || isPackageManagerOwned(pkgDir)
-```
-
-**依据 5 · 源码核查**：[src/updater.js:1219-1236](https://github.com/Ebony-Vinyl/dsh-our-free-model/blob/285e9f512c7a88e90758b5647528deac25f45641/src/updater.js#L1219-L1236)
-
-先校验签名和暂存，再备份并记写入意图
-
-<details>
-<summary>查看原文（18行）</summary>
+<summary>查看原文（26行）</summary>
 
 ```text
       onProgress({ phase: 'download' })
@@ -764,22 +673,62 @@ export function installationIsManaged(pkgDir) {
 
       onProgress({ phase: 'install' })
       const backedUp = await backupPackage(this.deps.pkgDir, this.backupDir)
+      // Let the host release files this release drops (a running engine image,
+      // a locked cache) while the verified backup already exists. A throw here
+      // leaves the installed package byte-for-byte untouched.
+      if (typeof beforeInstall === 'function') await beforeInstall()
       state = { from: previous, to: manifest.version, at: Date.now(), phase: 'installing' }
       // Persist the intent before the first installed byte changes.
       this.saveUpgradeState(state)
+      const result = { version: manifest.version, previous, files: manifest.files.length, bytes: staged.bytes }
+      try {
+        installed = true
+        const swap = await installStaged(this.stageDir, this.deps.pkgDir, manifest.files.map(file => file.path))
 ```
 
 </details>
 
-**依据 6 · 源码核查**：[src/updater.js:1267-1292](https://github.com/Ebony-Vinyl/dsh-our-free-model/blob/285e9f512c7a88e90758b5647528deac25f45641/src/updater.js#L1267-L1292)
+**依据 2 · 源码核查**：[index.js:1152-1172](https://github.com/Ebony-Vinyl/dsh-our-free-model/blob/fb4fd6af7e77a99cf4d61654b1e863e4bc346ae0/index.js#L1152-L1172)
 
-恢复失败如实报告，存在必须重启的分支
+管理副本、宿主能力和重载分支。
 
 <details>
-<summary>查看原文（26行）</summary>
+<summary>查看原文（21行）</summary>
 
 ```text
-      } catch (error) {
+  async function applyUpgrade(version) {
+    if (managed) throw httpError(409, MANAGED_MESSAGE)
+    if (isReloading()) throw new Error('a reload is already in progress')
+    if (updater.status().restartRequired) throw new Error('the installed version is ready; restart the host before applying another update')
+    const pendingKey = Symbol.for('our-free-model.pending-upgrade')
+    let pending
+    let resumeEngine
+    try {
+      const result = await updater.apply({
+        version,
+        // The optional workbench has its own data-directory executable and can
+        // keep using the proxy while the owned legacy process releases its image.
+        beforeInstall: async () => { resumeEngine = await magpieEngine.pauseForUpgrade() },
+        activate: async installed => {
+          if (!canSafelyHotReload(ctx.loader, PKG_URL.href)) {
+            return { ok: false, error: 'safe hot reload is unavailable in this host; restart the host to load installed files', restored: true, restartRequired: true }
+          }
+          pending = { version: installed.version }
+          globalThis[pendingKey] = pending
+          return selfReload(ctx, { logger, packageUrl: PKG_URL.href, entryUrl: ENTRY_URL, expectedVersion: installed.version })
+        },
+```
+
+</details>
+
+**依据 3 · 源码核查**：[src/updater.js:1288-1310](https://github.com/Ebony-Vinyl/dsh-our-free-model/blob/fb4fd6af7e77a99cf4d61654b1e863e4bc346ae0/src/updater.js#L1288-L1310)
+
+分开新文件、旧运行与实际备份恢复。
+
+<details>
+<summary>查看原文（23行）</summary>
+
+```text
         // The installed copy is now in an unknown state: put the old one back
         // before surfacing the failure, so the next boot still works. A failed
         // restore must not mask the install failure that caused it, and the
@@ -803,74 +752,67 @@ export function installationIsManaged(pkgDir) {
           // process restart rather than rolling them back invisibly.
         } else if (restoreError !== null) {
           throw new Error(`upgrade failed (${error?.message ?? error}); rollback also failed (${restoreError?.message ?? restoreError})`)
-        }
-        if (!safeToKeepInstalled) throw new Error(`upgrade failed, previous files restored (${error?.message ?? error})`)
 ```
 
 </details>
 
+**依据 4 · 作者声明**：[README.md:138-144](https://github.com/Ebony-Vinyl/dsh-our-free-model/blob/fb4fd6af7e77a99cf4d61654b1e863e4bc346ae0/README.md#L138-L144)
+
+作者披露不同分发来源和签名边界。
+
+```text
+不写版本号就装 npm 上的最新版。
+
+npm 上那个裸名的 `dsh-our-free-model` 由第三方打包，与本仓库不一致：`index.js` 与 `client.js` 被改动，还多出本仓库从未有过的 `src/channel-visibility.js`。装它拿不到签名清单校验与应用内升级。
+
+### 桌面安装包
+
+Windows 版随 Release 发布。macOS 版是社区构建，未做 Apple 签名与公证，首次启动会被 Gatekeeper 拦下。放行方法见[安装说明](docs/install.md#桌面安装包macos社区构建)。
+```
+
 #### 缺口
 
-- 发布制品字节、旧记录的多页重载确认竞争和真实升级回滚都未验证
-  **影响**：无法把源码签名路径当成当前环境可恢复证明
-  **进一步探讨**：先做离线包与来源核对，在可丢弃工作区测试一次升级及退出
+- 无实际安装路径与操作系统制品签名验证
+  **影响**：不能确认具体发布副本、升级耗时和成功恢复
+  **进一步探讨**：独立核对批准制品来源，在测试 Profile 保存旧版并验证重启和必要退出
 
 <a id="research-q05"></a>
 
 <a id="detail-section-15"></a>
 
-### Q05 · 公开样例的接入何时值得，何时停止？
+### Q05 · 谁可以验证非敏模型对照，什么情况及时退出？
 
-**研究主题**：采用判断、场景与需求、新假设与验证
+**研究主题**：效果与总成本、采用判断、新假设与验证
 
 #### 完整回答
 
-已有单一托管端点、需要反复对照模型或多工具客户端的团队可以先观察，不应把本轮目录作为默认运维替代。对照办法是保留已授权单端点、必要时明确重发。等固定安装制品与数据接收方均核实后，只用不含敏感信息的公开样例，从一个已授权通道核对普通正文、工具参数和结束状态；存在重复对照需求时再比较已知接收方的组合。出现目录可见却持续失败、费用无法解释、工具参数不一致或接收方未知就切回原端点。未验证假设是让组合运行前产生可审计的候选接收方计划，并在每次推进前重查租户授权。候选顺序固定、模型集合相同，向模拟上游注入限额和断流，比较现有组合与受策略约束的组合在未授权发送、错误拒绝、已验收任务与额外请求上的差异。策略在未减少未授权发送或过多拒绝正常任务时应撤回。
+已经有获准模型账号和独立 Profile 的维护者，可以在核实分发和实际出网后，使用同一份公开文本、有限可核验工具及明确终态做一次样例。先记录目录中的模型、实际路由、正文及工具返回。若通道外发不在授权范围、工具帧与终态矛盾、或安装与重启状态说不清，停止并使用宿主直配的已批准 provider。首次维护范围包括安装验证、账号、出口和模型挑选，后续还需检查恢复及输出协议，无法由名称推出全部模型的价费、额度或效率。
+
+可把模型选定、真实通道、提交状态、应用重启和工具事务拆成一份可见回执。在一个人为可核查的公开小任务组里，对比手工直配与组合路由，记录故障分类正确性、重复发送及合格结果成本。即使少几次手工重发，若出口确认或失败修复时间增加，仍须重新评估价值。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/adapter.js:398-442](https://github.com/Ebony-Vinyl/dsh-our-free-model/blob/285e9f512c7a88e90758b5647528deac25f45641/src/adapter.js#L398-L442)
+**依据 1 · 源码核查**：[index.js:629-634](https://github.com/Ebony-Vinyl/dsh-our-free-model/blob/fb4fd6af7e77a99cf4d61654b1e863e4bc346ae0/index.js#L629-L634)
 
-候选推进和提交前窗口构成实验边界
-
-<details>
-<summary>查看原文（45行）</summary>
+发现目录与实际推理分开。
 
 ```text
-      const iterator = this.runSingle(candidateOptions, candidate, snapshot, {
-        wire: wireOf(candidate),
-        turnModel: entry.id,
-        recordTurn: false,
-        allowAdvance: true,
-      })
-      let committed = false
-      let completed = false
-      let ending
-      let result
-      const held = []
-      try {
-        while (true) {
-          const row = committed ? await iterator.next() : await nextOrSilence(iterator, CHAIN_SILENCE_MS)
-          if (row.done === true) { completed = true; result = row.value; break }
-          if (row.value?.type === 'finish') ending = row.value
-          if (committed) { yield row.value; continue }
-          held.push(row.value)
-          if (commitsAnswer(row.value)) {
-            committed = true
-            for (const chunk of held) yield chunk
-            held.length = 0
-          }
-        }
-      } finally {
-        candidateController.abort()
-        if (!completed) {
-          try { await iterator.return?.() }
-          finally {
-            this.deps.recordTurn?.({ at: started, model: entry.id, ok: ending?.reason?.kind === 'stop',
-              recovered: false, attempts: index + 1, origin: 'harness' })
-          }
-        }
-      }
+  ctx.llm.registerModelDiscovery?.(ctx.fiber?.entry?.options?.id ?? name, async () => {
+    await refreshCatalog({ probe: false, force: true })
+    const advertised = new Set(Object.values(state().membership).flat())
+    return modelRuntime.catalog
+      .filter(entry => advertised.has(entry.id))
+      .map(entry => ({
+```
+
+**依据 2 · 源码核查**：[src/adapter.js:454-468](https://github.com/Ebony-Vinyl/dsh-our-free-model/blob/fb4fd6af7e77a99cf4d61654b1e863e4bc346ae0/src/adapter.js#L454-L468)
+
+链路提交后保留真实终态。
+
+<details>
+<summary>查看原文（15行）</summary>
+
+```text
       if (committed) {
         this.deps.recordTurn?.({ at: started, model: entry.id, ok: result?.ok === true, recovered: result?.recovered === true, attempts: index + 1, origin: 'harness' })
         return
@@ -882,47 +824,47 @@ export function installationIsManaged(pkgDir) {
         rejectedTurn(index + 1)
         for (const chunk of held) yield chunk
         return
+      }
+      const reason = result.verdict === null || result.verdict === undefined ? 'failed' : describeVerdict(result.verdict)
+      tried.push(`${candidate.id} (${reason})`)
+      this.deps.warn?.(`our-free-model: chain "${entry.name}" advanced past ${candidate.id} — ${reason}`)
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[src/core.js:481-493](https://github.com/Ebony-Vinyl/dsh-our-free-model/blob/285e9f512c7a88e90758b5647528deac25f45641/src/core.js#L481-L493)
+**依据 3 · 源码核查**：[src/updater.js:1292-1308](https://github.com/Ebony-Vinyl/dsh-our-free-model/blob/fb4fd6af7e77a99cf4d61654b1e863e4bc346ae0/src/updater.js#L1292-L1308)
 
-目录刷新可与实际任务结果分开计数
+升级后实际运行与落盘可能不同。
 
 <details>
-<summary>查看原文（13行）</summary>
+<summary>查看原文（17行）</summary>
 
 ```text
-    if (disposed) return { catalog, sources };
-    if (typeof accountChannelRuntime?.refresh === "function") {
-      try {
-        await accountChannelRuntime.refresh();
-      } catch (error) {
-        logger.warn?.(`our-free-model: account catalog refresh failed (${error?.message ?? error})`);
-      }
-    }
-    if (disposed) return { catalog, sources };
-    mergeCatalogs();
-    if (probe) await refreshAvailability(force);
-    emitTopology();
-    return { catalog, sources };
+        const safeToKeepInstalled = state.phase === 'activating' && error.runtimeRestored === true
+        let restoreError = null
+        if (!safeToKeepInstalled) {
+          try { restoreBackup(this.backupDir, this.deps.pkgDir) } catch (rollbackError) { restoreError = rollbackError }
+        } else {
+          restartRequired = true
+        }
+        state = {
+          ...state,
+          phase: safeToKeepInstalled ? 'complete' : restoreError !== null || (state.phase === 'activating' && error.runtimeRestored !== true) ? 'recovery-required' : 'rolled-back',
+          diskRestored: safeToKeepInstalled || restoreError === null,
+          runtimeRestored: state.phase !== 'activating' || error.runtimeRestored === true,
+        }
+        if (safeToKeepInstalled) {
+          // Activation failed, but selfReload restored the old in-memory
+          // generation. The new signed files are verified on disk; require a
+          // process restart rather than rolling them back invisibly.
 ```
 
 </details>
-
-**依据 3 · 作者声明**：[docs/privacy-and-network.md:48-48](https://github.com/Ebony-Vinyl/dsh-our-free-model/blob/285e9f512c7a88e90758b5647528deac25f45641/docs/privacy-and-network.md#L48-L48)
-
-固定版本作者说明保留运营方政策缺口
-
-```text
-Client source does not establish an operator's access logs, body logs, retention period, training use, subprocessors, jurisdiction or deletion procedure. Those EAC/operator policies still need a statement from the responsible operator. This change does not verify an installed Windows executable's Authenticode signature or independently reproduce the Magpie binary. The engine's pinned source, local patch, build recipe and hashes are documented in [`vendor/magpie/engine.json`](../vendor/magpie/engine.json), [`vendor/magpie/NOTICE.md`](../vendor/magpie/NOTICE.md) and [`scripts/build-magpie-engine.mjs`](../scripts/build-magpie-engine.mjs); hashes identify bytes, while the project's signing key remains the update trust anchor.
-```
 
 #### 缺口
 
-- 缺少同样任务和接收方约束下的对照结果
-  **影响**：目前只能形成可测假设和观察条件
-  **进一步探讨**：先在模拟端点查未授权发送与误拦，再决定是否对授权上游做小范围任务比较
+- 没有批准通道的同一任务成本与效果对照
+  **影响**：不宜以目录规模推出质量或经济增益
+  **进一步探讨**：使用已批准公开样本，记录实际终态和每份合格结果成本
 
 [返回分类](../../views/categories/INFRASTRUCTURE.md) · [返回首页](../../../README.md)

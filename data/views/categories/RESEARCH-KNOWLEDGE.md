@@ -60,6 +60,7 @@
 | [DSH Data Agent](#plugin-1331112087-root) | 在 DSH Web 与 TUI 中管理数据库连接、查询、版本化业务 Catalog 和分析报告。 | [Q04](../../plugins/omdsh-dev--dsh-data-agent/INSIGHT.md#research-q04) 仅在脱敏副本、数据库只读角色和显式readonly下试用，先核SQL/口径/截断；异常即回原客户端。 |
 | [DSH Data Quality](#plugin-1339628067-root) | 在 DSH 中确定性分析、清理、校验表格数据，提供 citation 核值服务与持久报告回读。 | 试用限定可信无链接副本的小文件分析与clean dryRun，人工核规则/分数，不提供outputPath。 |
 | [DSH Decision Review](#plugin-1428126356-root) | 为 DSH 的低风险有限候选选择增加第二模型复核，可在影子模式观察或提供有阈值的建议。 | [Q04](../../plugins/ninetyhe-90--dsh-decision-review/INSIGHT.md#research-q04) 先用影子采样，比较正确改错、错误改对、弃权和耗时。 |
+| [DSH eNSP](#plugin-1452892046-root) | 为 DSH 提供 eNSP 模拟拓扑生成、设备启动、配置记录和实验验收报告。 | 只在已核实授权、隔离且可还原的教学模拟内试用。 |
 | [DSH Fact Check](#plugin-1380181057-root) | 将公开事实拆点核查，组织多来源检索、原文交叉验证与可选判断。 | [Q05](../../plugins/7starsseeker--dsh-fact-check/INSIGHT.md#research-q05) 建议能审查原文的研究者先选少量公开事实点并手工核引文；正文不可得或来源独立性不明时明确无法核实。 |
 | [DSH Failover Search](#plugin-1374007757-plugins-dsh-failover-search-plugin) | 为 DSH 公共网页检索和取回提供独立的失败回退链，并可按会话选择。 | 在可还原的 profile 只对公开资料核对两条路径。 |
 | [DSH Industry Research](#plugin-1339669759-root) | 提供产业链建图、公开动态追踪、公司卡片和带来源及缺口的行业研究报告。 | [Q05](../../plugins/perrylink--dsh-industry-research/INSIGHT.md#research-q05) 公开文本/非敏感副本先用unverified fallback，人工逐值核口径/来源；缺正文/冲突停并回手工。 |
@@ -146,6 +147,7 @@
 | [dsh-wsl-vecmem](#plugin-1381726438-root) | 通过 Ollama 嵌入向量保存和检索 DSH 中的项目短记。 | [Q04](../../plugins/173787247--dsh-wsl-vecmem/INSIGHT.md#research-q04) 先隔离存储路径并保留原件。 |
 | [dshfind](#plugin-1333082908-root) | 围绕 DeepSeek Harness 的插件发现、学习和社区网站。 | [Q04](../../plugins/hikariming--dshfind/INSIGHT.md#research-q04) 将目录当候选入口，安装前回固定源码核权限和兼容；来源或安全条件不明就停止。 |
 | [EduWork Literature](#plugin-1369398336-packages-dsh-literature) | 为 DSH 提供 DBLP、arXiv 文献搜索、BibTeX 和可访问全文提取。 | 先用公开论文核对来源和引用；部分失败及取消后回原站和目录确认。 |
+| [EduWork VeryMath](#plugin-1369398336-packages-dsh-verymath) | 为 DSH 集成数学研究技能、术语库、论文依赖图与外部工具环境检查。 | 先用有备份的非生产术语表试用，并对照修改日志。 |
 | [Envoy](#plugin-1262941478-integrations-dsh-envoy-dsh) | DSH 子包注册 Envoy Skill、MCP 和链接读取提示，输出可定位资料。 | [Q03](../../plugins/regrevia--envoy--integrations-dsh-envoy-dsh/INSIGHT.md#research-q03) 固定链接同预算人工对照。 |
 | [EvoResearch DSH 插件](#plugin-1334115490-packages-evoresearch-plugin) | 为 DSH 提供科研工作区、实验进程与账本、科研笔记和记忆，并带可单独启用的 Web 扩展。 | 先核对固定 DSH、数据根和当前可见入口，只观察可丢弃的本地样本。 |
 | [Eyes](#plugin-1250328893-root) | 为 DSH 提供公共热点查询、事件去重和整理模板的 Skill，并带 Python 辅助脚本。 | [Q03](../../plugins/kobenfang--eyes/INSIGHT.md#research-q03) 以非交易公开主题检查原始报道和时间，避免把分类或相关标的提示用于决策。 |
@@ -153,6 +155,7 @@
 | [GEML for DeepSeek Harness](#plugin-1272251780-integrations-dsh-plugin) | 在 DeepSeek Harness 中加入 GEML 文档块 MCP 与文档、调用图技能。 | 先观察已知 CLI 版本和实际 cwd 后的只读定位，同仓规范作对照。 |
 | [GeoChat 画布](#plugin-959005755-plugins-deepseek-harness) | 让 DSH 模型操作会话右侧的 GeoGebra 画布 | [Q04](../../plugins/tiwe0--geochat--plugins-deepseek-harness/INSIGHT.md#research-q04) 使用固定 Web 版本对照双会话与断流。 |
 | [GLM-5.3-Flash J-Space能力报告](#plugin-1335867536-root) | 介绍J-Space选择性加载、任务状态记录与恢复协议，并汇总作者报告的基准估计。 | 长任务Agent研究者可阅读报告并提取状态外化与恢复的验证问题；先取得原始套件固定提交和任务级数据，不把README安装指令当作本仓库已提供实现；关键材料未补齐前仅观察。 |
+| [Google Trends for Agent](#plugin-1471739272-root) | 在 DeepSeek Harness 查询公开词条的相对趋势、相关词、校准量级与查询记录。 | 先用小批公开词试用，保留地区、窗口和实际出口。 |
 | [Graph Memory](#plugin-1178312395-root) | 为 DSH 和 OpenClaw 压缩历史上下文，以图与向量导航召回原始问答并持久保存记忆。 | [Q04](../../plugins/adoresever--graph-memory/INSIGHT.md#research-q04) 个人非敏感任务用副本库对照；审计或多租户任务先保留原历史并验证隔离。 |
 | [Hanai Worth 值见](#plugin-1334675451-root) | 将行情快照、研究会话与可校验报告归档集中在独立 DSH 工作台 | [Q04](../../plugins/hancao97--hanai-investment-dsh/INSIGHT.md#research-q04) 用虚构历史材料确认缓存、封存与迁移。 |
 | [hello-dsh](#plugin-1333303761-root) | 提供中文 DSH 入门教程、示例 Skill 和最小代码插件。 | [Q03](../../plugins/pingfanfan--hello-dsh/INSIGHT.md#research-q03) 先用临时环境和单个固定示例。 |
@@ -977,6 +980,22 @@
 > **建议**：[Q04](../../plugins/ninetyhe-90--dsh-decision-review/INSIGHT.md#research-q04) 验证隐去主模型初选是否减少跟随错误，并比较弃权和延迟。
 
 [查看完整分析](../../plugins/ninetyhe-90--dsh-decision-review/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1452892046-root"></a>
+
+## [DSH eNSP](../../plugins/lizi600jin--dsh-ensp/INSIGHT.md)
+
+[![GitHub ★ 308](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=308&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/lizi600jin/dsh-ensp) [![npm 30d 5,798](https://img.shields.io/static/v1?label=npm+30d&message=5%2C798&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-ensp) [![最新发布 2026-12-05](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-05&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-ensp)
+
+> **用途**：适合在已授权的 Windows eNSP 教学模拟环境重复建设拓扑和检查实验结果。
+
+> **亮点**：把拓扑、设备准备和有断言的验收接成有中间回执的任务，在重复课堂实验里更易查找失败阶段。[Q01](../../plugins/lizi600jin--dsh-ensp/INSIGHT.md#research-q01) [Q02](../../plugins/lizi600jin--dsh-ensp/INSIGHT.md#research-q02)
+
+> **思考**：配置可能部分生效，已开模拟器或已生成报告不代表实验通过。运行需要预先确认教育环境隔离与授权。[Q02](../../plugins/lizi600jin--dsh-ensp/INSIGHT.md#research-q02)
+
+> **建议**：在报告中并列实际结果、教学预期和未验证状态，可能减少老师反查实验步骤的时间。[Q03](../../plugins/lizi600jin--dsh-ensp/INSIGHT.md#research-q03)
+
+[查看完整分析](../../plugins/lizi600jin--dsh-ensp/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1380181057-root"></a>
 
@@ -2354,6 +2373,22 @@
 
 [查看完整分析](../../plugins/ecnu--eduwork--packages-dsh-literature/INSIGHT.md) · [返回表格](#category-index)
 
+<a id="plugin-1369398336-packages-dsh-verymath"></a>
+
+## [EduWork VeryMath](../../plugins/ecnu--eduwork--packages-dsh-verymath/INSIGHT.md)
+
+[![GitHub ★ 485](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=485&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/ECNU/EduWork) [![npm 30d 555](https://img.shields.io/static/v1?label=npm+30d&message=555&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@eduwork/dsh-verymath) [![最新发布 2026-12-01](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-01&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@eduwork/dsh-verymath)
+
+> **用途**：面向需要共享双语术语和组织论文阅读步骤的数学学习者与研究团队。
+
+> **亮点**：面板和对话工具共享术语更新，图形端对论文批次做合并和拓扑检查，使原本分散的资料可在同一工作区回看。[Q01](../../plugins/ecnu--eduwork--packages-dsh-verymath/INSIGHT.md#research-q01) [Q02](../../plugins/ecnu--eduwork--packages-dsh-verymath/INSIGHT.md#research-q02)
+
+> **思考**：术语文件保存与日志不构成同一提交。图检查结构，既不确认源文抽取正确，也不验证证明。[Q01](../../plugins/ecnu--eduwork--packages-dsh-verymath/INSIGHT.md#research-q01) [Q02](../../plugins/ecnu--eduwork--packages-dsh-verymath/INSIGHT.md#research-q02)
+
+> **建议**：为依赖边保留原文位置与人工复核状态，可能减少回查错误关系的时间。[Q03](../../plugins/ecnu--eduwork--packages-dsh-verymath/INSIGHT.md#research-q03)
+
+[查看完整分析](../../plugins/ecnu--eduwork--packages-dsh-verymath/INSIGHT.md) · [返回表格](#category-index)
+
 <a id="plugin-1262941478-integrations-dsh-envoy-dsh"></a>
 
 ## [Envoy](../../plugins/regrevia--envoy--integrations-dsh-envoy-dsh/INSIGHT.md)
@@ -2465,6 +2500,22 @@
 > **建议**：用原生指令、简单账本和完整协议三组消融判断收益是否主要来自状态外化；若简单组等效且更便宜就停止增加模块，尚未验证。[Q04](../../plugins/tiger3807861189--glm-5.3-flash-j-space-capability-realization-report/INSIGHT.md#research-q04)
 
 [查看完整分析](../../plugins/tiger3807861189--glm-5.3-flash-j-space-capability-realization-report/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1471739272-root"></a>
+
+## [Google Trends for Agent](../../plugins/meka-im--google-trends-for-agent/INSIGHT.md)
+
+[![GitHub ★ 353](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=353&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/meka-im/google-trends-for-agent) [![npm 30d 769](https://img.shields.io/static/v1?label=npm+30d&message=769&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/google-trends-for-agent) [![最新发布 2026-11-26](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-26&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/google-trends-for-agent)
+
+> **用途**：经常整理公开主题的研究人员，需要比较数个词在同地区和窗口的相对变化，保留供同事核对的条件与结果。
+
+> **亮点**：把查询条件、相对曲线、可选校准和查询历史放进可编程的 DSH 流程，允许重复核对相同范围的数据。[Q01](../../plugins/meka-im--google-trends-for-agent/INSIGHT.md#research-q01) [Q02](../../plugins/meka-im--google-trends-for-agent/INSIGHT.md#research-q02)
+
+> **思考**：估算依赖同批锚点和外部基线，不能从相关榜的分值推导实际流量。取消结果和费用仍需独立回读外部记录。[Q02](../../plugins/meka-im--google-trends-for-agent/INSIGHT.md#research-q02) [Q03](../../plugins/meka-im--google-trends-for-agent/INSIGHT.md#research-q03)
+
+> **建议**：给每份图表绑定实际出口、校准状态与基线版本及历史身份，可能减少相对与绝对数据的误判。需用同口径手工对照验证。[Q05](../../plugins/meka-im--google-trends-for-agent/INSIGHT.md#research-q05)
+
+[查看完整分析](../../plugins/meka-im--google-trends-for-agent/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1178312395-root"></a>
 
@@ -3366,4 +3417,4 @@
 
 ## 更新时间
 
-2026-12-07
+2026-12-08

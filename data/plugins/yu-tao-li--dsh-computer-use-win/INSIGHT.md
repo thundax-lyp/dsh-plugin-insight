@@ -1,18 +1,18 @@
 # DSH Computer Use Win
 
-[返回分类](../../views/categories/PERSONAL-PRODUCTIVITY.md) · [返回首页](../../../README.md)
+[返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)
 
-源码版本：[9ceca5d](https://github.com/Yu-tao-Li/dsh-computer-use-win/tree/9ceca5d5414bfaa24b989930dc775aa5d28cb635)
+源码版本：[a89fbed](https://github.com/Yu-tao-Li/dsh-computer-use-win/tree/a89fbed7be60b92a6ee596be89bdacaf99fb7bc1)
 
 <!-- BEGIN META -->
-[![GitHub ★ 985](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=985&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Yu-tao-Li/dsh-computer-use-win) [![npm 30d 44,829](https://img.shields.io/static/v1?label=npm+30d&message=44%2C829&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-computer-use-win) [![最新发布 2026-11-29](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-29&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-computer-use-win)
+[![GitHub ★ 1,078](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=1%2C078&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Yu-tao-Li/dsh-computer-use-win) [![npm 30d 45,460](https://img.shields.io/static/v1?label=npm+30d&message=45%2C460&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-computer-use-win) [![最新发布 2026-12-02](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-02&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-computer-use-win)
 <!-- END META -->
 
-> **功能**：将 Windows 桌面与浏览器的观察、输入、截图和 OCR 能力接到 DeepSeek Harness。
+> **功能**：为 DeepSeek Harness 提供 Windows 桌面和浏览器的观察、输入、截图与 OCR 支持。
 
-> **亮点**：从同一会话组合观察与操作，并提供低干扰目标、隔离连接和批量边界，见 [Q01](#research-q01)、[Q02](#research-q02)、[Q03](#research-q03)。
+> **亮点**：统一观察和有限操作的接线，能在同一会话管理不同本机测试目标。懒启动和局部视觉比对降低重复等待或观察的潜在负担。[Q01](#research-q01) [Q03](#research-q03)
 
-> **主要限制**：停止、审批、后台输入和批量完成各有边界。真实字段与业务状态需要独立回查，见 [Q02](#research-q02)、[Q03](#research-q03)、[Q05](#research-q05)。
+> **主要限制**：无具体去向时可能使用已连接个人浏览器。发出动作、接管取消和实际业务交付不能合并判断，尤其在后台窗口及批量操作中。[Q01](#research-q01) [Q02](#research-q02) [Q04](#research-q04)
 
 **本文目录**
 
@@ -26,11 +26,11 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 同一宿主会话怎样观察和操作专用测试桌面或网页？](#detail-section-11)
-  - [Q02 · 后台输入、真实输入和接管停止怎么区分？](#detail-section-12)
-  - [Q03 · 为什么批量完成数不代表任务达到目标？](#detail-section-13)
-  - [Q04 · OCR 小字放大改变了什么？](#detail-section-14)
-  - [Q05 · 怎样安全试用并判断引入接管和审批的成本？](#detail-section-15)
+  - [Q01 · 设置场景如何真正进入目标桌面或浏览器？](#detail-section-11)
+  - [Q02 · 停止与后台输入回执何时能用于验收？](#detail-section-12)
+  - [Q03 · 视觉目标与 OCR 哪些动静态情况下可复用？](#detail-section-13)
+  - [Q04 · 批量状态能否说明实际任务成功？](#detail-section-14)
+  - [Q05 · 什么受控任务值得试，如何验证增量？](#detail-section-15)
 
 <a id="detail-section-1"></a>
 
@@ -40,9 +40,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：面向需要在没有业务接口的 Windows 程序读取字段、在网页或桌面录入少量草稿的 DSH 使用者。
+> **用途**：需要在 Windows 做重复界面验证的 DSH 用户，想从对话观察测试窗、操作可明确定位的控件，再回读实际结果。
 
-人工逐步操作适合高影响动作，固定脚本适合控件稳定的重复任务。
+人工查看 Windows 应用或浏览器并输入，对关键控件与保存结果分别确认。
 
 <a id="detail-section-3"></a>
 
@@ -50,65 +50,65 @@
 
 #### 能力
 
-| 能力 | 主要用途 | 使用条件与边界 | 
- | --- | --- | --- | 
- | Windows 观察和输入 | 读应用字段、填测试草稿 | 需要实际目标及控件支持 | 
- | 浏览器操作 | 读取和操作授权网页 | 依赖独立浏览器或可控已授权会话 | 
- | 图像与 OCR | 补充不可访问文字 | 依赖截图、语言和尺寸 |
+| 能力 | 主要用途 | 使用条件与边界 |
+| --- | --- | --- |
+| 桌面与浏览器观察 | 读取窗口、快照和控件 | 必须核对目标环境与访问范围 |
+| 输入和动作 | 在授权目标处理合成任务 | 独立回读实际结果 |
+| 批量和停止 | 标记步骤、取消轮次 | 不会替外部程序回滚相关动作 |
 
 #### 启动与依赖
 
-| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 | 
- | --- | --- | --- | --- | 
- | DSH MCP bridge 与 Windows 能力 | 是 | 启动工具及本机后端 | 挂载或操作不可用 | 
- | 隔离目标或受控浏览器 | 按模式 | 避免在惯用账号和窗口操作 | 未验证模式不能混用 | 
- | OCR 语言运行时 | 按观察任务 | 图像转文字 | 缺失时依赖 UIA 或人工 | 
+| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
+| --- | --- | --- | --- |
+| 兼容 DSH 与 Windows 工具进程 | 必需 | 挂载观察和操作工具 | 入口或审批不完整 |
+| 可单独控制的浏览器或 VM | 隔离试用所需 | 避免涉及个人登录及桌面数据 | 暂停试用，退回手动 |
+| 授权目标及可回读结果 | 输入操作所需 | 限制行为并验收实际影响 | 不继续发操作 |
 
 #### 启动步骤
 
- | 步骤 | 执行者与动作 | 成功判据或失败处理 | 
- | --- | --- | --- | 
- | 准备 | 用户打开无副作用应用 | 实际窗口与名称一致 | 
- | 观察与草稿 | Agent 读取字段并写非敏感值 | 按目标回读，不用入队替代 | 
- | 退出 | 停止并检查原应用状态 | 保留异常并退回手工 |
+| 步骤 | 执行者与动作 | 成功判据或失败处理 |
+| --- | --- | --- |
+| 确认目标 | 确认专用测试环境和活动窗 | 工具列出对应目标 |
+| 观察及写入 | 读取一处可核对控件并输入合成值 | 查看实际回读，出现异常即停 |
+| 收尾 | 确认终态、文件和取消状态 | 不用计划完成代替业务完成 |
 
 #### 成本
 
-| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 | 
- | --- | --- | --- | --- | 
- | 首次 | Windows 和宿主环境 | 验证账号、后端与目标 | 时间和费用未知 | 
- | 持续 | 模型、连接及截图资源 | 复核结果、授权与日志 | 单位任务未测 | 
- | 失败恢复 | 可能保留测试窗口或浏览器 | 核对残留与目标变化 | 已发生动作需要单独处理 | 
+| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
+| --- | --- | --- | --- |
+| 首次 | 平台、浏览器、可选 VM 资源 | 配目标、版本、权限 | 初次时间未知 |
+| 持续 | 模型和 OCR、截图、浏览器运行 | 复查打开的目标、状态、审批 | 金额和使用频次未测 |
+| 失败 | 额外观察、退出和恢复资源 | 检查未确认请求及真实状态 | 退出不回滚已执行动作 |
 
 #### 效果
 
- | 效果项 | 当前证据支持 | 尚不能确定 | 
- | --- | --- | --- | 
- | 本机或隔离目标 | 按设置选择桥与目标 | 实际启动兼容性 | 
- | 批量草稿 | 有中断和最终观察状态 | 同任务节时及提交准确率 | 
- | OCR | 受限的多档识别 | 常用字体准确率 |
+| 效果项 | 当前证据支持 | 尚不能确定 |
+| --- | --- | --- |
+| 统一会话观察 | 工具分流和窗口状态 | 实际完整任务节时 |
+| 视觉续用 | 受限局部像素比对 | 误识别与误操作率 |
+| 退出 | 轮次停止请求与批量终态 | 目标应用内实际停止 |
 
-> **思考**：停止、审批、后台输入和批量完成各有边界。真实字段与业务状态需要独立回查，见 [Q02](#research-q02)、[Q03](#research-q03)、[Q05](#research-q05)。
+> **思考**：无具体去向时可能使用已连接个人浏览器。发出动作、接管取消和实际业务交付不能合并判断，尤其在后台窗口及批量操作中。[Q01](#research-q01) [Q02](#research-q02) [Q04](#research-q04)
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：从同一会话组合观察与操作，并提供低干扰目标、隔离连接和批量边界，见 [Q01](#research-q01)、[Q02](#research-q02)、[Q03](#research-q03)。
+> **亮点**：统一观察和有限操作的接线，能在同一会话管理不同本机测试目标。懒启动和局部视觉比对降低重复等待或观察的潜在负担。[Q01](#research-q01) [Q03](#research-q03)
 
-将权限宽度、输入确认和最终状态分别暴露，便于在失败时定位到后端、应用控件或观察链路。
+运行请求、工具回执和实际外部结果各需具备证据。视觉区域检查、停止归属及闲时回收给出可独立验证的边界。
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-停止、审批、后台输入和批量完成各有边界。真实字段与业务状态需要独立回查，见 [Q02](#research-q02)、[Q03](#research-q03)、[Q05](#research-q05)。
+无具体去向时可能使用已连接个人浏览器。发出动作、接管取消和实际业务交付不能合并判断，尤其在后台窗口及批量操作中。[Q01](#research-q01) [Q02](#research-q02) [Q04](#research-q04)
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-先用专用 Windows 测试目标读取和填写一条非敏感草稿。回读、接管或授权状态不符时停用，并在真实应用手工确认，见 [Q05](#research-q05)。
+在专用合成目标里验证一次观察、输入和回读。若尝试取消，分别查宿主轮次、应用状态和文件结果，再决定退出或继续。[Q05](#research-q05)
 
 <a id="detail-section-7"></a>
 
@@ -116,18 +116,18 @@
 
 **核查状态**：已检查源码。
 
-源码支持宿主桥、目标分流、批处理、OCR 与接管检查。未验证任何目标组合的端到端成功率。
+源码确认桌面与浏览器分流、局部视觉守卫、批处理及停止边界。实际端到端效果、资源节省和待验证设计未实测。
 
-- 已检查：作者 README、包清单、源码路径 cordis.patch.yml、mcp/dsh-plugin.mjs、mcp/policy.mjs、mcp/server.mjs、mcp/takeover.mjs、package.json、scripts/windows-uia.ps1 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 mcp/activity.mjs、mcp/browser.mjs、mcp/dsh-plugin.mjs、mcp/hyperv-relay.mjs、mcp/server.mjs、mcp/visual-controls.mjs、scripts/windows-uia.ps1 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：核查固定包、桥重启、模式、许可、批量和 OCR 代码，未运行平台、VM 或浏览器扩展。
-- 下一步：在隔离目标上核对模式选择、文字回读、停止、末步导航与 OCR 的确定输入。
+- 边界：固定源码检查宿主桥、浏览器默认目标、独立进程、状态和视觉识别。未执行 Windows、浏览器、VM 或应用。
+- 下一步：在隔离目标验证首次连接、实际输入和读回、取消、OCR 小字与局部图像变化，不触达真实账户与文档。
 
 **分析版本**
 
 - **仓库**：[Yu-tao-Li/dsh-computer-use-win](https://github.com/Yu-tao-Li/dsh-computer-use-win)
-- **版本号**：0.6.7（[固定提交 9ceca5d](https://github.com/Yu-tao-Li/dsh-computer-use-win/tree/9ceca5d5414bfaa24b989930dc775aa5d28cb635)）
-- **版本日期**：2026-12-02（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：0.6.8（[固定提交 a89fbed](https://github.com/Yu-tao-Li/dsh-computer-use-win/tree/a89fbed7be60b92a6ee596be89bdacaf99fb7bc1)）
+- **版本日期**：2026-12-08（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -135,9 +135,9 @@
 
 <a id="innovation"></a>
 
-先向用户显示明确目标及可验证结果，再进行低风险操作，与现有路径比较误窗口和失败后的恢复成本，见 [Q05](#research-q05)。
+若将本机目标标识、观察证据、回读和停止确认一起呈现，可降低错目标与盲重试。合成任务应对照人工流程验证。[Q05](#research-q05)
 
-在隔离目标上核对模式选择、文字回读、停止、末步导航与 OCR 的确定输入。
+在隔离目标验证首次连接、实际输入和读回、取消、OCR 小字与局部图像变化，不触达真实账户与文档。
 
 <a id="detail-section-9"></a>
 
@@ -150,48 +150,47 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .js | source | 14 | 8324 | 7433 | 814 | — |
-| .mjs | source | 42 | 14744 | 12988 | 1287 | — |
-| .md | source | 19 | 4109 | — | — | 148372 |
-| .mjs | test | 131 | 19131 | 17482 | 1192 | — |
-| .cjs | test | 4 | 2221 | 1976 | 243 | — |
+| .js | source | 14 | 9024 | 8079 | 870 | — |
+| .mjs | source | 43 | 15266 | 13420 | 1367 | — |
+| .md | source | 19 | 4152 | — | — | 149566 |
+| .mjs | test | 133 | 20115 | 18366 | 1281 | — |
+| .cjs | test | 4 | 2480 | 2228 | 252 | — |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 0](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=0&color=737b86&logo=github)](https://github.com/Yu-tao-Li/dsh-computer-use-win/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 34](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=34&color=737b86&logo=github)](https://github.com/Yu-tao-Li/dsh-computer-use-win/issues?q=is%3Aissue+created%3A2026-11-02T02%3A09%3A25.610Z..2026-12-02T02%3A09%3A25.610Z) [![近30天关闭 38](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=38&color=737b86&logo=github)](https://github.com/Yu-tao-Li/dsh-computer-use-win/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-02T02%3A09%3A25.610Z..2026-12-02T02%3A09%3A25.610Z)
+[![Issue 未关闭 3](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=3&color=737b86&logo=github)](https://github.com/Yu-tao-Li/dsh-computer-use-win/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 32](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=32&color=737b86&logo=github)](https://github.com/Yu-tao-Li/dsh-computer-use-win/issues?q=is%3Aissue+created%3A2026-11-08T02%3A40%3A01.776Z..2026-12-08T02%3A40%3A01.776Z) [![近30天关闭 31](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=31&color=737b86&logo=github)](https://github.com/Yu-tao-Li/dsh-computer-use-win/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-08T02%3A40%3A01.776Z..2026-12-08T02%3A40%3A01.776Z)
 
 
 
-统计日期：2026-12-02。
+统计日期：2026-12-08。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：何时能可靠地在专用 Windows 测试目标观察和操作，如何正确读取验证、停止和授权状态？
+**插件研究总目标**：在隔离的 Windows 任务中，插件能否交付可回查的观察、输入与收尾？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 同一宿主会话怎样观察和操作专用测试桌面或网页？
+### Q01 · 设置场景如何真正进入目标桌面或浏览器？
 
 **研究主题**：场景与需求、功能与机制、贡献与相对优势、依赖、兼容与流程
 
 #### 完整回答
 
-宿主加载根包并导入官方 DSH MCP 桥，根据设置启动本机打包 server 或隔离目标转接。设置改变走清退和替换连接，等待旧桥退出以免名称重叠。MCP 服务先检查启用工具、许可与目标，再把浏览器参数导向网页路径，其他目标进桌面路径。相对手工点开多个工具窗口，这使同一 DSH 会话可记录观察与少量操作；长期重复的稳定控件仍可用固定脚本，资金和时间优势没有实测。
+在 Windows 上重复执行受控桌面验证或测试网页的人，可以在同一 DSH 会话中观察、发出局部操作并读回。宿主挂载 MCP 客户端，按设置选择本机服务或独立桌面 relay。隔离路径的初始化和工具清单可由本地 relay 返回，实际工具调用到达时才开启对应工作进程并转发。当前桌面 worker 无待处理任务时可定时回收，MCP 本身仍可用。因此工具能列出不证明 VM 已打开或完成连接。
+
+浏览器有个人浏览器与 DSH 专用浏览器两条路径。未指定去向时优先当前可用且已连接的个人浏览器，无法选中时采用专用环境；已经安装扩展不等于连通。首次试用不应把已有登录态一起纳入范围，明确选独立测试浏览器或 VM。相比人工分别开多个窗口，增量是统一观察和有限输入，但目标隔离需依赖实际配置。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[mcp/dsh-plugin.mjs:159-191](https://github.com/Yu-tao-Li/dsh-computer-use-win/blob/9ceca5d5414bfaa24b989930dc775aa5d28cb635/mcp/dsh-plugin.mjs#L159-L191)
+**依据 1 · 源码核查**：[mcp/dsh-plugin.mjs:159-165](https://github.com/Yu-tao-Li/dsh-computer-use-win/blob/a89fbed7be60b92a6ee596be89bdacaf99fb7bc1/mcp/dsh-plugin.mjs#L159-L165)
 
-绑定工具模式、本地/隔离转接与 stdio。
-
-<details>
-<summary>查看原文（33行）</summary>
+宿主按本机或隔离设置选择 MCP 入口。
 
 ```text
 export function bridgeConfig(config = {}, runtime = {}) {
@@ -201,46 +200,16 @@ export function bridgeConfig(config = {}, runtime = {}) {
   const toolMode = settings.toolPreset === 'lazy' ? 'lazy' : settings.mode === 'lite' ? 'lite' : 'full';
   return {
     serverName: 'wincu', transport: 'stdio', command: process.execPath, args: [entry],
-    env: { ELECTRON_RUN_AS_NODE: '1', WCU_IMAGE_MODE: 'file', WCU_COMPUTER_USE_ENABLED: settings.computerUseEnabled?'1':'0', WCU_BROWSER_ENABLED: settings.browserEnabled?'1':'0', WCU_BROWSER_ATTACH_USER: settings.browserAttachUser?'1':'0', WCU_BROWSER_HEADLESS: settings.browserVisible?'0':'1', WCU_BROWSER_APP: settings.browserApp, ...(settings.browserApp === 'custom' && settings.browserPath ? { WCU_BROWSER_EXE: settings.browserPath } : {}), WCU_BROWSER_SIGNIN: settings.browserSignIn?'1':'0', WCU_TOOL_MODE: toolMode, WCU_ENABLED_TOOLS: JSON.stringify(enabledToolsForSettings(settings)), WCU_SETTINGS_JSON: JSON.stringify(settings),
-      ...(runtime.backgroundFile && !isolated ? {WCU_BACKGROUND_FILE:runtime.backgroundFile} : {}),
-      ...(process.env.DSH_HOME ? { DSH_HOME: process.env.DSH_HOME } : {}),
-      ...(runtime.approvalSecret ? {WCU_APPROVAL_SECRET: runtime.approvalSecret,WCU_APPROVAL_LEDGER:runtime.approvalLedger, WCU_HOST_PID: String(process.pid),WCU_HOST_EXECUTABLE:process.execPath, WCU_HOST_PORTS: (runtime.hostPorts ?? []).join('|'), WCU_HOST_PORT_FILE:runtime.hostPortFile, WCU_USER_TABS_FILE:runtime.userTabsFile} : {}),
-      ...(runtime.configFile ? { WCU_CONFIG_FILE: runtime.configFile, WCU_STATE_FILE: runtime.stateFile } : {}),
-      ...(!isolated && settings.visualControlsEnabled ? Object.fromEntries(
-        ['WCU_VISION_PYTHON','WCU_VISION_MODELS','WCU_VISION_DEVICE'].filter(key=>process.env[key]).map(key=>[key,process.env[key]])
-      ) : {}),
-      ...(runtime.activityFile ? {WCU_ACTIVITY_FILE:runtime.activityFile}: {}),
-      ...(runtime.layoutFile ? {WCU_LAYOUT_FILE:runtime.layoutFile}: {}),
-      ...(isolated ? { WCU_VM_BACKEND: settings.vmBackend, ...(settings.vmBackend === 'winrm' ? { WCU_REMOTE_HOST: settings.remoteHost } : settings.vmBackend === 'virtualbox' ? { WCU_VBOX_VM: settings.virtualboxVm } : settings.vmBackend === 'hyperv' ? { WCU_HYPERV_VM: settings.hypervVm } : {}) } : {}),
-      ...(runtime.notices ? {WCU_ADAPTER_NOTICES:JSON.stringify(runtime.notices)}: {}),
-      // #112: the server accepts the DSH browser extension on this user's pipe.
-      // Not in a VM work mode, whose browser runs in the VM, nor beside the
-      // Firefox-family lane.
-      ...(runtime.browserExtension && settings.browserEnabled && settings.browserExtension && !isolated && settings.browserApp !== 'firefox'
-        ? { WCU_BROWSER_EXTENSION_PIPE: runtime.browserExtension.pipe, WCU_BROWSER_EXTENSION_SECRET_FILE: runtime.browserExtension.secretFile,
-          ...(runtime.browserExtension.stateFile ? { WCU_BROWSER_EXTENSION_STATE_FILE: runtime.browserExtension.stateFile } : {}),
-          ...(runtime.browserExtension.seenFile ? { WCU_BROWSER_EXTENSION_SEEN_FILE: runtime.browserExtension.seenFile } : {}) } : {}) },
-    toolCallTimeoutMs: config.toolCallTimeoutMs ?? 90000,
-    failOnStartupError: config.failOnStartupError ?? false
-  };
-}
-export async function apply(ctx, config) {
-  const bridge = await import('@deepseek-ai/dsh-mcp-client');
-  const support = bridgeSupport();
 ```
 
-</details>
+**依据 2 · 源码核查**：[mcp/dsh-plugin.mjs:875-884](https://github.com/Yu-tao-Li/dsh-computer-use-win/blob/a89fbed7be60b92a6ee596be89bdacaf99fb7bc1/mcp/dsh-plugin.mjs#L875-L884)
 
-**依据 2 · 源码核查**：[mcp/dsh-plugin.mjs:843-855](https://github.com/Yu-tao-Li/dsh-computer-use-win/blob/9ceca5d5414bfaa24b989930dc775aa5d28cb635/mcp/dsh-plugin.mjs#L843-L855)
-
-设置变动重新挂桥并等待卸载。
+真实卸载、重载宿主连接。
 
 <details>
-<summary>查看原文（13行）</summary>
+<summary>查看原文（10行）</summary>
 
 ```text
-  async function replaceBridge(options) {
-    const previous = connection;
     connection = undefined;
     if (previous) {
       try { await previous.dispose(); } catch (error) { logError(error); }
@@ -251,17 +220,166 @@ export async function apply(ctx, config) {
     if (stopped) return;
     connection = ctx.plugin(bridge, options);
     await connection;
-  }
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[mcp/server.mjs:1646-1667](https://github.com/Yu-tao-Li/dsh-computer-use-win/blob/9ceca5d5414bfaa24b989930dc775aa5d28cb635/mcp/server.mjs#L1646-L1667)
+**依据 3 · 源码核查**：[mcp/hyperv-relay.mjs:201-215](https://github.com/Yu-tao-Li/dsh-computer-use-win/blob/a89fbed7be60b92a6ee596be89bdacaf99fb7bc1/mcp/hyperv-relay.mjs#L201-L215)
 
-服务端启用门、参数与浏览器分流。
+relay 处理工具查询以及待处理请求的独立路径。
 
 <details>
-<summary>查看原文（22行）</summary>
+<summary>查看原文（15行）</summary>
+
+```text
+      if (method === 'server/discover') {
+        errorReply(id, -32601, 'Method not found: server/discover'); continue;
+      }
+      if (method !== 'tools/call' || params?.name === 'windows_computer_use_tools') {
+        try {
+          catalog ??= import('./server.mjs?relay-catalog');
+          const result = await (await catalog).handleRequest(message, send);
+          if (method === 'initialize' && result?.result) initializeParams = params;
+          send(result);
+        } catch (error) { errorReply(id, -32603, String(error.message)); }
+        continue;
+      }
+      if (worker?.pending.has(id)) {
+        errorReply(id, -32600, 'Duplicate in-flight request id'); continue;
+      }
+```
+
+</details>
+
+**依据 4 · 源码核查**：[mcp/hyperv-relay.mjs:232-240](https://github.com/Yu-tao-Li/dsh-computer-use-win/blob/a89fbed7be60b92a6ee596be89bdacaf99fb7bc1/mcp/hyperv-relay.mjs#L232-L240)
+
+实际调用启动并写入远程工作进程。
+
+```text
+      }
+      try {
+        worker ??= startWorker();
+        worker.pending.add(id);
+        worker.child.stdin.write(JSON.stringify(message) + '\n');
+      } catch (error) {
+        worker?.pending.delete(id);
+        failResult(id, String(error.message));
+      }
+```
+
+**依据 5 · 源码核查**：[mcp/server.mjs:1102-1113](https://github.com/Yu-tao-Li/dsh-computer-use-win/blob/a89fbed7be60b92a6ee596be89bdacaf99fb7bc1/mcp/server.mjs#L1102-L1113)
+
+浏览器以外的桌面 worker 可闲时清理，MCP 留存。
+
+<details>
+<summary>查看原文（12行）</summary>
+
+```text
+function dispatchNextBackend(proc) {
+  clearTimeout(proc.wcuIdleTimer);
+  if (retiringBackends.has(proc)||!proc.wcuReady) return;
+  const pending = [...backendWaiters.entries()].filter(([, w]) => w.proc === proc);
+  if (pending.some(([, w]) => w.sent)) return;
+  const entry = pending[0];
+  if (!entry) {
+    // The MCP connection stays available. Only the now-idle desktop worker
+    // is reclaimed; the next call starts another one on the same desktop.
+    proc.wcuIdleTimer = setTimeout(() => killBackend(undefined, proc), backendIdleMs);
+    proc.wcuIdleTimer.unref?.();
+    return;
+```
+
+</details>
+
+**依据 6 · 源码核查**：[mcp/browser.mjs:985-1009](https://github.com/Yu-tao-Li/dsh-computer-use-win/blob/a89fbed7be60b92a6ee596be89bdacaf99fb7bc1/mcp/browser.mjs#L985-L1009)
+
+未指定浏览器时按当前连接择优，并提供回退说明。
+
+<details>
+<summary>查看原文（25行）</summary>
+
+```text
+  // otherwise the user's own connected browser, and the DSH browser only when
+  // none is connected.
+  async newTabBrowser(browserKey, request) {
+    if (browserKey === DSH_BROWSER) return this.ensureAgent(request);
+    if (browserKey) {
+      const browser = [...this.browsers.values()].find(item => item.key === browserKey && item.status === 'connected' && !item.cdp.closed);
+      if (!browser) fail('BROWSER_TAB_NOT_FOUND', `no connected browser ${browserKey}; call list_windows for current browser ids`);
+      return browser;
+    }
+    return this.connectedPersonal(await this.userDefaultApp())[0] ?? this.ensureAgent(request);
+  }
+
+  // A plain new-tab fell back to the separate browser. Check the connection
+  // record first, then browser preferences for a newly installed extension.
+  async localFallbackNote() {
+    if (!this.env.WCU_BROWSER_EXTENSION_PIPE) return {};
+    const seenFile = this.env.WCU_BROWSER_EXTENSION_SEEN_FILE;
+    if (seenFile) {
+      try {
+        if (Object.keys(JSON.parse(readFileSync(seenFile, 'utf8'))).length) return { note: LOCAL_FALLBACK_NOTE };
+      } catch { }
+    }
+    const profiles = await Promise.all(Object.keys(REGISTRY_ROOTS).map(app =>
+      extensionInProfiles(app, { localAppData: this.env.LOCALAPPDATA || localAppData })));
+    return profiles.some(profile => profile.installed) ? { note: LOCAL_FALLBACK_NOTE } : {};
+```
+
+</details>
+
+#### 缺口
+
+- 未运行不同 Windows、VM 平台与浏览器配置
+  **影响**：无法证明实际连接、启动及回退时长
+  **进一步探讨**：在受控本机测试 Profile 记录启动目标、首次结果和断开状态
+
+<a id="research-q02"></a>
+
+<a id="detail-section-12"></a>
+
+### Q02 · 停止与后台输入回执何时能用于验收？
+
+**研究主题**：工程质量与复用、缺陷与关键质疑
+
+#### 完整回答
+
+后台低干扰输入可能只是系统队列或控件写入尝试，当前实现把部分无法回读或后台控件写入标作 unconfirmed。实际文件保存需要从目标应用或临时测试文件回读。宿主桥提供版本与审批能力提示，本版缺失有要求的授权时在实际操作边界拒绝，不能因为看到一个页面按钮就推断批准已经发生。
+
+接管停止会查当前活动所属会话、运行轮和停止序列，条件一致才向该 Agent 发取消。已经发送给外部应用的副作用不随取消还原，仍需检查应用和文件而非只看插件停止指示。取消作用到哪一轮及目标恢复情况要用合成操作确认。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[mcp/server.mjs:1454-1459](https://github.com/Yu-tao-Li/dsh-computer-use-win/blob/a89fbed7be60b92a6ee596be89bdacaf99fb7bc1/mcp/server.mjs#L1454-L1459)
+
+后台输入无法可靠回读时明确打未确认标志。
+
+```text
+    try {
+      const result = await runBackendOnce(action, { ...backgroundArgs, _wcuQuiet: true }, timeoutMs, request, true, desk);
+      if (!backgroundDesktop && args.nativeWindowHandle != null) rememberWindow('background', args.nativeWindowHandle);
+      if ((action === 'type_text' && result.verified === false) ||
+          (action === 'set_value' && result.method === 'ValuePattern')) {
+        return { ...result, verified: false, verification: 'unconfirmed', note: HIDDEN_TEXT_UNCONFIRMED };
+```
+
+**依据 2 · 源码核查**：[mcp/dsh-plugin.mjs:784-787](https://github.com/Yu-tao-Li/dsh-computer-use-win/blob/a89fbed7be60b92a6ee596be89bdacaf99fb7bc1/mcp/dsh-plugin.mjs#L784-L787)
+
+宿主兼容风险和审批缺失边界。
+
+```text
+  ctx.effect(() => () => clearTimeout(sweepTimer));
+  if(!support.tested){runtime.notices={hostBridgeUnverified:support.version};ctx.logger.warn('dsh-computer-use-win: bridge %s is unverified for this release; actions requiring approval fail closed if approval is unavailable.',support.version);}
+  if(support.peerMismatches.length)ctx.logger.warn('dsh-computer-use-win: bridge %s resolved DSH peer versions outside its declared requirements: %s. Use the bridge supplied with this DSH Host.',support.version,support.peerMismatches.map(({name,expected,actual})=>name+' '+actual+' (expected '+expected+')').join(', '));
+  if(support.legacyApprovalUiUnverified){runtime.notices={...runtime.notices,legacyApprovalUiUnverified:support.version};ctx.logger.warn('dsh-computer-use-win: legacy bridge %s does not support interactive web approval prompts; actions requiring approval will be blocked.',support.version);}
+```
+
+**依据 3 · 源码核查**：[mcp/server.mjs:1695-1705](https://github.com/Yu-tao-Li/dsh-computer-use-win/blob/a89fbed7be60b92a6ee596be89bdacaf99fb7bc1/mcp/server.mjs#L1695-L1705)
+
+操作前检查设置、需要的批准和参数。
+
+<details>
+<summary>查看原文（11行）</summary>
 
 ```text
   if (!allowedTools.has(name) && TOOL_NAMES.includes(shortName)) throw new Error('TOOL_DISABLED_IN_SETTINGS: This tool is disabled by the user in Settings > Computer Use (设置 > 电脑操控 in the Chinese interface).');
@@ -275,244 +393,168 @@ export async function apply(ctx, config) {
   }
   assertOperation(name, args, { env: process.env, grants: request?.approvalGrants });
   if (!batchPrevalidated.has(args)) args = validateArguments(scopedInputSchema(definition, shortName, sessionScope), args);
-  args = validateTargetArgs(args);
-  if (name === 'windows_computer_use_batch') return runBatch(args, request);
-  const actionName = name.replace("windows_computer_use_", "");
-  const browser = isBrowserCall(args);
-  if (args.visualRegion && (browser || args.scope==='desktop' || args.visualRegion[0]>=args.visualRegion[2] || args.visualRegion[1]>=args.visualRegion[3])) {
-    throw new Error('INVALID_ARGUMENTS: visualRegion needs a nonempty rectangle in one native window.');
-  }
-  validateActionArguments(actionName, args);
-  if (browser) return runBrowser(actionName === "accessibility_tree" ? "tree" : actionName, args, request);
-  if (typeof args.elementId === 'string' && args.elementId.startsWith('visual-')) {
-    if (!visualControls) throw new Error('WCU_VISUAL_STALE: local visual controls are disabled.');
+```
+
+</details>
+
+**依据 4 · 源码核查**：[mcp/activity.mjs:113-138](https://github.com/Yu-tao-Li/dsh-computer-use-win/blob/a89fbed7be60b92a6ee596be89bdacaf99fb7bc1/mcp/activity.mjs#L113-L138)
+
+停止事件限定到对应活动与当前 Agent 轮次，再发取消。
+
+<details>
+<summary>查看原文（26行）</summary>
+
+```text
+export function installActivity(ctx,file,{idleMs=ACTIVITY_IDLE_MS,lingerMs=PROGRESS_LINGER_MS,getSettings=()=>({}),getLocale=systemLocale,summaryOptions={},requirePlan=false,stateFile,stateIntervalMs=150}={}){
+  let owner,lingering,closed=false,needsPublish=true;
+  const stopTurn=(target,agent)=>{
+    const phase=agent?.phase;
+    if(closed||!target||owner!==target||target.stopped||agent?.session?.id!==target.id||
+      phase?.kind!=='running'||phase.turn!==target.turn||typeof agent.cancel!=='function')return;
+    target.stopped=true;
+    const warn=error=>{
+      try{ctx.logger?.warn?.('dsh-computer-use-win: could not stop the turn: %s',error?.message??error);}catch{}
+    };
+    try{Promise.resolve(agent.cancel({kind:'user'},{keepInbox:true})).catch(warn);}catch(error){warn(error);}
+  };
+  const readStop=()=>{
+    if(!stateFile)return null;
+    try{
+      const {stoppedAt,stopEventSeriesKey}=JSON.parse(readFileSync(stateFile,'utf8'));
+      return Number.isFinite(stoppedAt)?{at:stoppedAt,key:stopEventSeriesKey}:null;
+    }catch{return null;}
+  };
+  let seenStoppedAt=readStop()?.at??0;
+  const consumeStop=target=>{
+    const stop=readStop();
+    if(!stop||stop.at<=seenStoppedAt)return;
+    seenStoppedAt=stop.at;
+    if(target&&target.key===stop.key&&stop.at>=target.startedAt)stopTurn(target,target.agent);
+  };
 ```
 
 </details>
 
 #### 缺口
 
-- 目标宿主与设备上的实际挂载未验收
-  **影响**：不能写成支持每种桌面和浏览器组合
-  **进一步探讨**：用可丢弃工作区检查服务实际工具表和一次无副作用观察
-
-<a id="research-q02"></a>
-
-<a id="detail-section-12"></a>
-
-### Q02 · 后台输入、真实输入和接管停止怎么区分？
-
-**研究主题**：功能与机制、工程质量与复用、缺陷与关键质疑
-
-#### 完整回答
-
-当前版本区分用户桌面低干扰、前台以及隔离目标。用户桌面上某些操作先尝试后台，只有声明需要真实输入且请求未取消才改走前台，低干扰时可在特定真实输入前等待合适时机。隐藏桌面仅接收窗口消息和 UI Automation 等动作，对需要真实输入的动作报边界，不直接退回用户前台。后台文字入队不证明接收；只能读回的控件才有复核，其他给未验证。WSL 下还有 Windows 路径、环境和互操作前提。停止影响后续动作，已送达应用的改变仍需检查。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[mcp/server.mjs:1394-1428](https://github.com/Yu-tao-Li/dsh-computer-use-win/blob/9ceca5d5414bfaa24b989930dc775aa5d28cb635/mcp/server.mjs#L1394-L1428)
-
-背景目标拒绝实际前台输入，用户桌面可选择前台回退。
-
-<details>
-<summary>查看原文（35行）</summary>
-
-```text
-// One that needs the real pointer or keyboard says so before sending any
-// (WCU_NEEDS_INPUT) and runs again with both.
-// A window on a hidden desktop takes UI Automation and window messages only:
-// Windows delivers real pointer and keyboard input to the desktop on screen.
-const HIDDEN_LIMIT = backgroundDesktop
-  ? 'WCU_BACKGROUND_DESKTOP_LIMIT: This desktop takes UI Automation and window-message actions only. Real pointer and keyboard input and full-screen capture need the user\'s desktop.'
-  : 'WCU_BACKGROUND_DESKTOP_LIMIT: This window is on DSH\'s hidden desktop, which takes UI Automation and window-message actions only (element ids, set_value, invoke, type_text, dispatch:"background", window screenshots). Real pointer and keyboard input and full-screen capture cannot reach it; for those, close the app and launch it again with desktop:"current".';
-async function runBackend(action, args = {}, timeoutMs = 30000, request) { return runBackendOn(undefined, action, args, timeoutMs, request); }
-// runBackend with the desktop chosen by the caller (else by deskFor).
-async function runBackendOn(desk, action, args = {}, timeoutMs = 30000, request) {
-  desk ??= await deskFor(action, args);
-  if (desk === 'background' && !hasWindowTarget(args) && !HIDDEN_FREE.has(action) && action !== 'launch_app' && followsHidden()) args = { ...args, nativeWindowHandle: lastWindow.handle };
-  if (desk === 'current' && !backgroundDesktop) args = modeArgs(action, args, workMode());
-  const quiet = action === 'test_case_application' || isQuietCall(action, args);
-  if (backgroundDesktop || desk === 'background') {
-    if (args.activate || args.scope === 'desktop' || (!quiet && !['launch_app','close_window','move_window'].includes(action))) throw new Error(HIDDEN_LIMIT);
-    if (['tree','find','snapshot','screenshot','ocr','element_info','wait_for','close_window','move_window'].includes(action) && !hasWindowTarget(args)) {
-      throw new Error('WCU_BACKGROUND_DESKTOP_TARGET_REQUIRED: list_windows can find a window on this desktop. Pass its nativeWindowHandle.');
-    }
-    const backgroundArgs = action==='ocr' ? { ...args, resolveControl:false } : args;
-    try {
-      const result = await runBackendOnce(action, { ...backgroundArgs, _wcuQuiet: true }, timeoutMs, request, true, desk);
-      if (!backgroundDesktop && args.nativeWindowHandle != null) rememberWindow('background', args.nativeWindowHandle);
-      return result;
-    } catch (error) {
-      if (!/^WCU_NEEDS_INPUT\b/.test(error.message)) throw error;
-      throw new Error(HIDDEN_LIMIT);
-    }
-  }
-  if (hasWindowTarget(args) && !HIDDEN_FREE.has(action)) rememberWindow('current', args.nativeWindowHandle);
-  const mayUpgrade = BACKGROUND_FIRST.has(action) || (action === 'click' && (args.dispatch ?? 'auto') === 'auto' && args.elementId != null);
-  if (quiet && mayUpgrade) {
-    try { return await runBackendOnce(action, { ...args, _wcuQuiet: true }, timeoutMs, request, true); }
-    catch (error) { if (!/^WCU_NEEDS_INPUT\b/.test(error.message) || request?.cancelled) throw error; }
-    return runBackendOnce(action, args, timeoutMs, request, false);
-```
-
-</details>
-
-**依据 2 · 源码核查**：[mcp/server.mjs:1433-1449](https://github.com/Yu-tao-Li/dsh-computer-use-win/blob/9ceca5d5414bfaa24b989930dc775aa5d28cb635/mcp/server.mjs#L1433-L1449)
-
-低干扰真实输入等待、接管和捕捉状态。
-
-<details>
-<summary>查看原文（17行）</summary>
-
-```text
-async function runBackendOnce(action, args, timeoutMs, request, quiet, desk = 'current') {
-  const changesDesktop = action!=='health';
-  const lowDisruption = desk === 'current' && !backgroundDesktop && workMode() === 'quiet';
-  if (request) request.requiresInput = !quiet;
-  let acquired = false, capturing = false, waitedForUser = 0;
-  // Reserve preparation in arrival order. Otherwise awaiting the native
-  // indicator can let a later observation reach the backend before its input.
-  const prepared = takeoverSetup.then(async () => {
-    if (request?.cancelled) throw new Error(request.stoppedByUser ? STOPPED : 'COMPUTER_USE_CANCELLED');
-    if (!quiet && lowDisruption && BORROW_ACTIONS.has(action)) waitedForUser = await waitForSafeMoment(request, args);
-    if (changesDesktop) { await takeover.begin({ quiet }); acquired = true; }
-    if(takeover.child && (['screenshot','ocr'].includes(action) || (action==='snapshot' && args.includeScreenshot!==false) || (action==='wait_for' && args.condition==='text'))) {
-      try { await takeover.command('capture_begin');capturing=true; }
-      catch (error) { takeover.presentationError(error); }
-    }
-  });
-  takeoverSetup = prepared.catch(() => {});
-```
-
-</details>
-
-**依据 3 · 源码核查**：[scripts/windows-uia.ps1:4728-4744](https://github.com/Yu-tao-Li/dsh-computer-use-win/blob/9ceca5d5414bfaa24b989930dc775aa5d28cb635/scripts/windows-uia.ps1#L4728-L4744)
-
-选中控件后台送字，确认或未知各自回报。
-
-<details>
-<summary>查看原文（17行）</summary>
-
-```text
-      # Background path: post WM_CHAR to the control with the keyboard focus
-      # in the target window — no clipboard, no foreground, no system input
-      # queue.
-      if ($method -eq "background") {
-        if (-not (Has-WindowTarget $inputObject)) {
-          throw "method:'background' requires a window target (windowTitle / processId / nativeWindowHandle)."
-        }
-        $hwnd = Resolve-TargetHwnd $inputObject
-        if (-not ($hwnd -and $hwnd -ne 0)) { throw "No window handle found for the target." }
-        $focus = Get-BackgroundKeyTarget $hwnd
-        $before = Get-EditTextLength $focus
-        $ok = Post-BackgroundText -Hwnd $focus -Text $text
-        if (-not $ok) { throw "background_unavailable: some WM_CHAR messages were refused. Retry with method:'clipboard'." }
-        $typed = Test-BackgroundTyped $focus $before $text
-        $result = [ordered]@{ ok = $true; action = "type_text"; length = $text.Length; method = "postmessage-wmchar"; verified = ($typed -eq $true) }
-        if ($null -eq $typed) { $result["note"] = "Background text queued to the focused control, delivery unverified; controls that reject WM_CHAR (some custom UIs) need method:'clipboard'." }
-        elseif (-not $typed) { $result["note"] = "The focused field did not take the text within a second: it may reject WM_CHAR or limit its length. Check the field, or use method:'clipboard'." }
-```
-
-</details>
-
-**依据 4 · 源码核查**：[mcp/takeover.mjs:43-64](https://github.com/Yu-tao-Li/dsh-computer-use-win/blob/9ceca5d5414bfaa24b989930dc775aa5d28cb635/mcp/takeover.mjs#L43-L64)
-
-WSL 环境和路径桥接。
-
-<details>
-<summary>查看原文（22行）</summary>
-
-```text
-export const IN_WSL = process.platform === 'linux' && (!!process.env.WSL_DISTRO_NAME || !!process.env.WSL_INTEROP || /microsoft/i.test(readText('/proc/sys/kernel/osrelease')));
-const wslpath = (flag, file) => execFileSync('wslpath', [flag, file], { encoding: 'utf8', timeout: 5000, stdio: ['ignore', 'pipe', 'ignore'], windowsHide: true }).trim();
-export function windowsPath(file, { wsl = IN_WSL, distro = process.env.WSL_DISTRO_NAME, convert = wslpath } = {}) {
-  if (!wsl || typeof file !== 'string' || !file.startsWith('/')) return file;
-  try { const converted = convert('-w', file); if (converted) return converted; } catch { }
-  const drive = /^\/mnt\/([a-z])(?=\/|$)(.*)$/i.exec(file);
-  if (drive) return `${drive[1].toUpperCase()}:${(drive[2] || '/').replaceAll('/', '\\')}`;
-  return distro ? `\\\\wsl.localhost\\${distro}${file.replaceAll('/', '\\')}` : file;
-}
-export function linuxPath(file, { wsl = IN_WSL, convert = wslpath } = {}) {
-  if (!wsl || typeof file !== 'string' || !/^[A-Za-z]:[\\/]/.test(file)) return file;
-  try { const converted = convert('-u', file); if (converted) return converted; } catch { }
-  return `/mnt/${file[0].toLowerCase()}${file.slice(2).replaceAll('\\', '/')}`;
-}
-// The variables named here reach Windows processes as they are (/w: only
-// when WSL starts a Windows process; /u would mean the other way round).
-export function windowsEnv(env, names, { wsl = IN_WSL } = {}) {
-  if (!wsl) return env;
-  const shared = String(env.WSLENV ?? '').split(':').filter(Boolean);
-  const listed = new Set(shared.map(item => item.split('/')[0]));
-  for (const name of names) if (!listed.has(name)) shared.push(name + '/w');
-  return { ...env, WSLENV: shared.join(':') };
-```
-
-</details>
-
-#### 缺口
-
-- 真实前台、后台控件和 WSL 的行为没有对照
-  **影响**：可能因控件或环境回读失败
-  **进一步探讨**：用空测试字段核对文本、实际聚焦和停止后的状态
+- 无真实应用的中止、焦点恢复和已保存文件记录
+  **影响**：不能确认停用后无外部副作用
+  **进一步探讨**：用合成临时窗口注入一次明确停止，分别看 DSH 轮次、目标界面与磁盘
 
 <a id="research-q03"></a>
 
 <a id="detail-section-13"></a>
 
-### Q03 · 为什么批量完成数不代表任务达到目标？
+### Q03 · 视觉目标与 OCR 哪些动静态情况下可复用？
 
-**研究主题**：功能与机制、工程质量与复用、缺陷与关键质疑
+**研究主题**：功能与机制、贡献与相对优势、缺陷与关键质疑、工程质量与复用
 
 #### 完整回答
 
-批量在唯一目标匹配后固定窗口句柄和进程，检查一组调用的许可与可用工具。每步重新调用统一工具路径并检查停止、截止和未确认。中途出现导航、弹窗、新窗口或关闭就停止，若是最后一步则作为结果补充，控制流可以算完成。目标关闭、时间预算不足、请求取消或无可用观察工具时，最后的观察可能未做。批量推进适合可计划的短步骤，报告完成数及 ok 只说明批量执行状态。
+视觉控件缓存不再要求整个窗口图像摘要始终保持完全一致。实际调用仍重抓窗口并检验进程与目标身份、当前图像尺寸和缩放方式、缓存时效。全图变化时再比局部内容；该区域不再一样则要求重新观察。这对其他区域会滚动或刷新的界面有价值，但局部外观一致也不能证明应用业务状态没变，读回仍必要。
+
+OCR 本身保留对小字的缩放策略，结合图像和像素预算选择重读比例，不适合替代可访问控件提供的结构和名称。快速变化的界面或不同语言包会影响观察，文本识别有额外的处理开销。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[mcp/server.mjs:2120-2143](https://github.com/Yu-tao-Li/dsh-computer-use-win/blob/9ceca5d5414bfaa24b989930dc775aa5d28cb635/mcp/server.mjs#L2120-L2143)
+**依据 1 · 源码核查**：[mcp/visual-controls.mjs:285-288](https://github.com/Yu-tao-Li/dsh-computer-use-win/blob/a89fbed7be60b92a6ee596be89bdacaf99fb7bc1/mcp/visual-controls.mjs#L285-L288)
 
-唯一窗口和进程绑定、逐步重走 scope。
-
-<details>
-<summary>查看原文（24行）</summary>
+缓存记录各视觉控件的局部摘要与有效时间。
 
 ```text
-    }
-    // Once resolved the target is pinned to its HWND, so no match means it closed.
-    if (nativeHandle && matches.length === 0) return { closed: true };
-    if (matches.length !== 1) throw new Error('BATCH_TARGET_UNAVAILABLE: target is missing or ambiguous; specify its nativeWindowHandle.');
-    const found = matches[0]; nativeHandle ??= String(found.nativeWindowHandle); nativePid ??= found.processId;
-    if (found.processId !== nativePid) throw new Error('BATCH_TARGET_CHANGED: target process changed.');
-    // The target may itself be a dialog; only another dialog of its process blocks it.
-    return { className:found.className, title: withoutUnsavedMark(found.name ?? found.title), windows: windows.map(window => String(window.nativeWindowHandle)).sort(), dialog: windows.some(window => window.className === '#32770' && window.processId === nativePid && String(window.nativeWindowHandle) !== nativeHandle) };
-  };
-  try {
-    await takeover.begin({ quiet: true }); lease = true;
-    before = await state();
-    if (before.dialog) stopReason = 'dialog';
-    if (testCase && !before.dialog && !before.closed) {
-      if (!target.browserTab) {
-        const identity = await runBackendOn(targetDesk,'test_case_application',{nativeWindowHandle:Number(nativeHandle),processId:nativePid},10000,request);
-        before.application = identity.application;
+          const controlsForFrame = [...text, ...icons];
+          const pixels = windowPixels(frame.bytes);
+          const regions = pixels ? controlsForFrame.map(control => controlRegion(pixels, b, control.boundingBox)) : [];
+          const value={controls:controlsForFrame,regions,device,target:frame.target,bounds:b,digest:frame.digest,imageScale:frame.imageScale,method:frame.method,layout,expires:Date.now()+120000};
+```
+
+**依据 2 · 源码核查**：[mcp/visual-controls.mjs:321-338](https://github.com/Yu-tao-Li/dsh-computer-use-win/blob/a89fbed7be60b92a6ee596be89bdacaf99fb7bc1/mcp/visual-controls.mjs#L321-L338)
+
+实际重读后比较身份、整体和局部像素，失效时拒绝续用。
+
+<details>
+<summary>查看原文（18行）</summary>
+
+```text
+      if (index < 0 || Date.now() > entry.expires) continue;
+      const control = entry.controls[index], region = entry.regions[index];
+      for (const key of ['nativeWindowHandle','processId']) if (args[key]!==undefined && Number(args[key])!==entry.target[key]) throw stale();
+      let frame;
+      try { frame = await this.frame(entry.target,request); }
+      catch (error) { if (request?.cancelled) throw error; else throw stale(); }
+      if (frame.bounds.width!==entry.bounds.width || frame.bounds.height!==entry.bounds.height ||
+          frame.imageScale!==entry.imageScale || frame.method!==entry.method || request?.cancelled || Date.now()>entry.expires) throw stale();
+      if (frame.digest !== entry.digest) {
+        const pixels = region && windowPixels(frame.bytes);
+        if (!pixels || pixels.width !== region.imageWidth || pixels.height !== region.imageHeight || regionDigest(pixels, region) !== region.digest) throw stale();
       }
-      const call=async (action,params)=>{
-        if(request.cancelled || userStopped()) throw Error('COMPUTER_USE_CANCELLED');
-        const schema=scopedInputSchema(toolByName.get(prefix+action),action,request.sessionScope);
-        const pinned=target.browserTab?{browserTab:target.browserTab}:{nativeWindowHandle:Number(nativeHandle)};
-        const input={...pinned,...params};
-        for (const key of Object.keys(input)) if(!Object.hasOwn(schema.properties,key)) delete input[key];
+      const box={...control.boundingBox,x:control.boundingBox.x+frame.bounds.x-entry.bounds.x,y:control.boundingBox.y+frame.bounds.y-entry.bounds.y};
+      const x=box.x+Math.floor(box.width/2), y=box.y+Math.floor(box.height/2);
+      const {elementId,...rest}=args;
+      return {control:{...control,boundingBox:box},args:{...rest,...entry.target,x,y,
+        ...(frame.token && {observationToken:frame.token}),dispatch:args.dispatch==='foreground'?'foreground':'background',
+        _visualGuard:{digest:frame.digest,region,imageScale:frame.imageScale,width:frame.bounds.width,height:frame.bounds.height,dx:x-frame.bounds.x,dy:y-frame.bounds.y,expires:entry.expires,pid:entry.target.processId}}};
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[mcp/server.mjs:2154-2187](https://github.com/Yu-tao-Li/dsh-computer-use-win/blob/9ceca5d5414bfaa24b989930dc775aa5d28cb635/mcp/server.mjs#L2154-L2187)
+**依据 3 · 源码核查**：[scripts/windows-uia.ps1:2586-2601](https://github.com/Yu-tao-Li/dsh-computer-use-win/blob/a89fbed7be60b92a6ee596be89bdacaf99fb7bc1/scripts/windows-uia.ps1#L2586-L2601)
 
-每步取消、验证与导航终态分流。
+OCR 放大受目标高度及图像预算约束。
 
 <details>
-<summary>查看原文（34行）</summary>
+<summary>查看原文（16行）</summary>
 
 ```text
+  public const double TargetWordHeight = 36, MaxUpscale = 3, PixelBudget = 36e6;
+  public static double Fit(int width, int height, double maxDimension) {
+    return Math.Min(maxDimension / Math.Max(width, height), Math.Sqrt(PixelBudget / ((double)width * height)));
+  }
+  public static double ReadScale(double[] wordHeights, int width, int height, double maxDimension) {
+    double scale = MaxUpscale;
+    if (wordHeights.Length > 0) {
+      var sorted = (double[])wordHeights.Clone();
+      Array.Sort(sorted);
+      double median = sorted[sorted.Length / 2];
+      if (median > 0) scale = Math.Min(MaxUpscale, TargetWordHeight / median);
+    }
+    return Math.Min(scale, Fit(width, height, maxDimension));
+  }
+
+  // Chinese and Japanese lines come back with a space between characters.
+```
+
+</details>
+
+#### 缺口
+
+- 无实测点击、误识别和重观察成本
+  **影响**：无法验证像素放宽能提高合格任务成功率
+  **进一步探讨**：用受控动态窗口比对目标外观改变、背景改变和人工真实结果
+
+<a id="research-q04"></a>
+
+<a id="detail-section-14"></a>
+
+### Q04 · 批量状态能否说明实际任务成功？
+
+**研究主题**：工程质量与复用、缺陷与关键质疑、效果与总成本
+
+#### 完整回答
+
+批处理把逐步执行绑定到最初解析的目标。每步前有取消和期限条件，执行错误或不确认结果时中断。导航、打开窗口、文件选择器等会改变后续目标，发生在末步也可以在显示上完成了计划。这说明计划边界得到检查，不代表下载、内容保存或其他业务条件都达标。工具回执还把发出和观察到的结果区分。管理员或试用者应给最后的任务单设独立可核对条件，例如文本字段值与临时文件一致。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[mcp/server.mjs:2203-2227](https://github.com/Yu-tao-Li/dsh-computer-use-win/blob/a89fbed7be60b92a6ee596be89bdacaf99fb7bc1/mcp/server.mjs#L2203-L2227)
+
+逐步边界、停止、未确认和最后一步窗口变化。
+
+<details>
+<summary>查看原文（25行）</summary>
+
+```text
+    }
     for (const [index,step] of plan.entries()) {
       if (stopReason !== 'completed') break;
       if (request.cancelled || userStopped()) { stopReason = 'cancelled'; break; }
@@ -537,290 +579,147 @@ export function windowsEnv(env, names, { wsl = IN_WSL } = {}) {
       if (data?.dialog || data?.fileChooser) change = 'dialog';
       else if (data?.openedTabs?.length) change = 'newWindow';
       else if (data?.tabClosed) change = 'targetClosed';
-      else {
-        const after = await state();
-        if (after.closed) change = 'targetClosed';
-        else if (after.dialog) change = 'dialog';
-        else if (after.windows.some(id => !before.windows.includes(id))) change = 'newWindow';
-        else if (after.url !== before.url || after.document !== before.document || after.load !== before.load || after.title !== before.title || data?.stillLoading) change = 'navigation';
-        if (!after.closed) before = after;
-      }
-      if (change) { if (index === plan.length - 1) afterLastStep = change; else stopReason = change; break; }
-    }
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[mcp/server.mjs:2191-2208](https://github.com/Yu-tao-Li/dsh-computer-use-win/blob/9ceca5d5414bfaa24b989930dc775aa5d28cb635/mcp/server.mjs#L2191-L2208)
+**依据 2 · 源码核查**：[mcp/server.mjs:2294-2298](https://github.com/Yu-tao-Li/dsh-computer-use-win/blob/a89fbed7be60b92a6ee596be89bdacaf99fb7bc1/mcp/server.mjs#L2294-L2298)
 
-最终观察预算、缺结果与报告形态。
-
-<details>
-<summary>查看原文（18行）</summary>
+发出与观察不同，提示再次看结果。
 
 ```text
-    if(testCase) return caseResponse(caseResult??{ok:false,reason:message??(before?.closed?'targetClosed':stopReason)});
-    const closed = stopReason === 'targetClosed' || afterLastStep === 'targetClosed';
-    if (closed) content.push({ type: 'text', text: 'Final observation skipped: the target closed.' });
-    else if (batchDeadline - Date.now() < 8000) content.push({ type: 'text', text: 'Final observation skipped: batch wall-clock budget reached.' });
-    else if (before && !request.cancelled && !userStopped()) {
-      const observer = allowedTools.has(prefix + 'accessibility_tree') ? 'accessibility_tree' : allowedTools.has(prefix + 'screenshot') ? 'screenshot' : null;
-      if (observer) {
-        const previousDeadline = request.deadlineMs;
-        request.deadlineMs = batchDeadline;
-        try {
-          const final = await callTool(prefix + observer, target.browserTab ? { browserTab: target.browserTab } : { ...target, nativeWindowHandle: Number(nativeHandle), activate: false }, request);
-          content.push({ type: 'text', text: 'Final observation:' }, ...final.content);
-        } catch (error) { content.push({ type: 'text', text: 'Final observation unavailable: ' + error.message }); }
-        finally { request.deadlineMs = previousDeadline; }
-      }
-    }
-    const result = { content: [{ type: 'text', text: safeJson({ ok: stopReason === 'completed', action: 'batch', planned: plan.length, completed: steps.filter(step => step.ok).length, stopReason, ...(afterLastStep ? { afterLastStep } : {}), steps, ...(message ? { message } : {}) }) }, ...content], ...(stopReason !== 'completed' ? { isError: true } : {}) };
-    request.batchResult = true;
+    result.verification = guessed || result.moved === false || result.posted === false || result.activated === false ? "unconfirmed" :
+      result.verification ?? (action === 'type_text' && result.verified === false ? 'unconfirmed' : 'sent');
+    result.verificationNote = guessed ? "No window target was given and DSH had not worked in a window this turn, so this went to the window in front (deliveredTo). If another window was meant, pass its nativeWindowHandle and check that window."
+      : result.verification === "observed" ? result.note ?? "The focused edit contained the expected text after input."
+      : result.verification === "sent" ? "The action was dispatched. Use wait_for or a fresh observation to verify the expected effect."
 ```
-
-</details>
 
 #### 缺口
 
-- 真实应用对话框、导航和不可逆状态未运行
-  **影响**：不能用批量 ok 作为业务完成回执
-  **进一步探讨**：用无敏感测试页面确认中途及末步变化并读回应用状态
-
-<a id="research-q04"></a>
-
-<a id="detail-section-14"></a>
-
-### Q04 · OCR 小字放大改变了什么？
-
-**研究主题**：功能与机制、效果与总成本、工程质量与复用
-
-#### 完整回答
-
-Windows 内置 OCR 在获得小字后尝试把中值高度推向 36 像素，最高三倍并服从引擎尺寸和像素预算；读取坐标和工具回报仍说明比例。中文和日文文本采用基于符号及拉丁词边界的拼接；韩文仍走通用空格规则。作者对特定小字样本的误差改进不能外推，复杂背景和语言包影响结果，额外一次解码有资源负担。应用可提供可访问树时优先读取原节点，OCR 更适合辅助观察。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[scripts/windows-uia.ps1:2495-2513](https://github.com/Yu-tao-Li/dsh-computer-use-win/blob/9ceca5d5414bfaa24b989930dc775aa5d28cb635/scripts/windows-uia.ps1#L2495-L2513)
-
-缩放比例、像素和尺寸限制。
-
-<details>
-<summary>查看原文（19行）</summary>
-
-```text
-  // Windows OCR misreads small text (#75). As in Text-Grab, a first pass
-  // measures the words; when the median word is under 30 px tall the image is
-  // read again enlarged toward 36 px, at most 3x and within the engine's
-  // maximum image size and a 36-megapixel budget. On rendered 9-20 px UI text
-  // this halved the character error rate; enlarging 4x did worse than 3x.
-  public const double TargetWordHeight = 36, MaxUpscale = 3, PixelBudget = 36e6;
-  public static double Fit(int width, int height, double maxDimension) {
-    return Math.Min(maxDimension / Math.Max(width, height), Math.Sqrt(PixelBudget / ((double)width * height)));
-  }
-  public static double ReadScale(double[] wordHeights, int width, int height, double maxDimension) {
-    double scale = MaxUpscale;
-    if (wordHeights.Length > 0) {
-      var sorted = (double[])wordHeights.Clone();
-      Array.Sort(sorted);
-      double median = sorted[sorted.Length / 2];
-      if (median > 0) scale = Math.Min(MaxUpscale, TargetWordHeight / median);
-    }
-    return Math.Min(scale, Fit(width, height, maxDimension));
-  }
-```
-
-</details>
-
-**依据 2 · 源码核查**：[scripts/windows-uia.ps1:2515-2531](https://github.com/Yu-tao-Li/dsh-computer-use-win/blob/9ceca5d5414bfaa24b989930dc775aa5d28cb635/scripts/windows-uia.ps1#L2515-L2531)
-
-部分语言的文本拼接规则。
-
-<details>
-<summary>查看原文（17行）</summary>
-
-```text
-  // Chinese and Japanese lines come back with a space between characters.
-  // Their words are joined the way PowerToys Text Extractor does it
-  // (OcrTextFormatter): a space only next to a word holding Latin letters or
-  // digits, never after opening or before closing punctuation.
-  public static bool UsesSpaces(string languageTag) {
-    return !(languageTag.StartsWith("zh", StringComparison.OrdinalIgnoreCase) || languageTag.StartsWith("ja", StringComparison.OrdinalIgnoreCase));
-  }
-  private static bool Punctuation(UnicodeCategory c) {
-    return c == UnicodeCategory.ConnectorPunctuation || c == UnicodeCategory.DashPunctuation || c == UnicodeCategory.OpenPunctuation || c == UnicodeCategory.ClosePunctuation
-      || c == UnicodeCategory.InitialQuotePunctuation || c == UnicodeCategory.FinalQuotePunctuation || c == UnicodeCategory.OtherPunctuation;
-  }
-  private static bool TightPunctuation(int point) {
-    switch (point) {
-      case 0x3001: case 0x3002: case 0x30FB: case 0xFF01: case 0xFF05: case 0xFF0C: case 0xFF0E:
-      case 0xFF1A: case 0xFF1B: case 0xFF1F: case 0xFF61: case 0xFF64: case 0xFF65: return true;
-    }
-    return false;
-```
-
-</details>
-
-**依据 3 · 源码核查**：[scripts/windows-uia.ps1:2597-2615](https://github.com/Yu-tao-Li/dsh-computer-use-win/blob/9ceca5d5414bfaa24b989930dc775aa5d28cb635/scripts/windows-uia.ps1#L2597-L2615)
-
-低高度时再识别的调用点。
-
-<details>
-<summary>查看原文（19行）</summary>
-
-```text
-        BitmapDecoder decoder = WaitOp(BitmapDecoder.CreateAsync(stream));
-        int width = (int)decoder.PixelWidth, height = (int)decoder.PixelHeight;
-        double maxDimension = OcrEngine.MaxImageDimension;
-        double scale = Math.Min(1, Fit(width, height, maxDimension));
-        OcrResult result;
-        using (var bitmap = Decode(decoder, width, height, scale)) result = WaitOp(engine.RecognizeAsync(bitmap));
-        var heights = new List<double>();
-        foreach (OcrLine line in result.Lines)
-          foreach (OcrWord word in line.Words)
-            if (word.BoundingRect.Height > 0) heights.Add(word.BoundingRect.Height / scale);
-        double larger = ReadScale(heights.ToArray(), width, height, maxDimension);
-        if (larger > scale * 1.2) {
-          scale = larger;
-          using (var bitmap = Decode(decoder, width, height, scale)) result = WaitOp(engine.RecognizeAsync(bitmap));
-        }
-        string tag = engine.RecognizerLanguage.LanguageTag;
-        bool spaced = UsesSpaces(tag);
-        var sb = new StringBuilder();
-        sb.Append("LANG\t").AppendLine(tag);
-```
-
-</details>
-
-**依据 4 · 源码核查**：[scripts/windows-uia.ps1:5198-5207](https://github.com/Yu-tao-Li/dsh-computer-use-win/blob/9ceca5d5414bfaa24b989930dc775aa5d28cb635/scripts/windows-uia.ps1#L5198-L5207)
-
-结果含语言和缩放供复核。
-
-<details>
-<summary>查看原文（10行）</summary>
-
-```text
-        source = if ($winEl -ne $null) { "window" } else { "desktop" }
-      }
-      $result['coordinateSpace'] = 'screen'
-      $result['imageScale'] = $scale
-      # The recognizer that read the text, and how much the capture was
-      # enlarged for it (1 = read at capture size).
-      $result['language'] = $ocr.language
-      $result['ocrScale'] = $ocr.readScale
-      if ($region) { $result['windowObservation'] = $script:WindowCache[[string]$winEl.nativeWindowHandle] }
-      $result['captureMethod'] = $shot.method
-```
-
-</details>
-
-#### 缺口
-
-- 不同字体、语言与截图流的准确率及延迟未知
-  **影响**：不能把作者个案视为运行性能
-  **进一步探讨**：用固定阅读资料比较 UIA、原尺寸和两遍结果
+- 无对照任务错误处理与最终状态统计
+  **影响**：不能估计批处理节省次数或返工
+  **进一步探讨**：比较人工方式与工具流程的最终达标、错误和重试次数
 
 <a id="research-q05"></a>
 
 <a id="detail-section-15"></a>
 
-### Q05 · 怎样安全试用并判断引入接管和审批的成本？
+### Q05 · 什么受控任务值得试，如何验证增量？
 
-**研究主题**：依赖、兼容与流程、缺陷与关键质疑、效果与总成本、采用判断、新假设与验证
+**研究主题**：效果与总成本、采用判断、新假设与验证
 
 #### 完整回答
 
-首轮只在无敏感数据的专用账号、一次性目标或隔离桌面做读取和写草稿。服务器检查选用工具和操作许可，部分敏感动作涉及短时且绑定动作参数的授权；不用从审批成功推导所有工具都受同一外层权限覆盖。浏览器、真前台动作和本地文件的风险不同，拒绝或回读不确定时先停。可比较有明确目标确认再执行与默认路径，分别验收窗口身份、草稿内容、停止后残留及时间，若仍错窗或成本未改善就继续手工。依赖 Windows、宿主桥、可控浏览器或目标 VM，实际资源、用量和恢复时间未知。
+有可单独断开和恢复的 Windows 测试环境时，可以尝试在合成页面或本地临时窗口执行：观察一个确定控件，输入测试值，检查回读并确认仍在正确目标，再结束。先检查实际使用的浏览器、模式及审批链路，保持生产标签页和已登录业务应用退出。出现目标不符、未确认输入、取消后仍有操作或业务状态无法验证，就停手检查并退回手动。
+
+可比较单独目标的专用环境与人工操作，额外记录首次 VM 唤醒、窗口状态异常、错误重复操作、停用后收尾，以及实际完成任务总时间。若自动化步骤虽少但前后核查多、或错目标频率不降，先不扩大使用。本轮不声称资源节省或收益已验证。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[mcp/server.mjs:1646-1658](https://github.com/Yu-tao-Li/dsh-computer-use-win/blob/9ceca5d5414bfaa24b989930dc775aa5d28cb635/mcp/server.mjs#L1646-L1658)
+**依据 1 · 源码核查**：[mcp/browser.mjs:985-1009](https://github.com/Yu-tao-Li/dsh-computer-use-win/blob/a89fbed7be60b92a6ee596be89bdacaf99fb7bc1/mcp/browser.mjs#L985-L1009)
 
-启用工具和服务端实际审批检查。
-
-<details>
-<summary>查看原文（13行）</summary>
-
-```text
-  if (!allowedTools.has(name) && TOOL_NAMES.includes(shortName)) throw new Error('TOOL_DISABLED_IN_SETTINGS: This tool is disabled by the user in Settings > Computer Use (设置 > 电脑操控 in the Chinese interface).');
-  const suppliedApproval = args._wcuApproval;
-  if (suppliedApproval !== undefined) {
-    const {_wcuApproval, ...plain} = args;
-    args = plain;
-    if(process.env.WCU_APPROVAL_SECRET&&!process.env.WCU_APPROVAL_LEDGER)throw Error('WCU_APPROVAL_STATE_UNAVAILABLE: host approval registry is missing; no action was executed.');
-    if (!consumeGrant(suppliedApproval, name, args, process.env.WCU_APPROVAL_SECRET, usedApprovalGrants,Date.now(),process.env.WCU_APPROVAL_LEDGER)) throw Error('WCU_POLICY_DENIED: invalid, expired or already used approval grant.');
-    if (request) request.approvalGrants = collectApprovalRequirements(name, args, process.env);
-  }
-  assertOperation(name, args, { env: process.env, grants: request?.approvalGrants });
-  if (!batchPrevalidated.has(args)) args = validateArguments(scopedInputSchema(definition, shortName, sessionScope), args);
-  args = validateTargetArgs(args);
-  if (name === 'windows_computer_use_batch') return runBatch(args, request);
-```
-
-</details>
-
-**依据 2 · 源码核查**：[mcp/policy.mjs:495-510](https://github.com/Yu-tao-Li/dsh-computer-use-win/blob/9ceca5d5414bfaa24b989930dc775aa5d28cb635/mcp/policy.mjs#L495-L510)
-
-时效、参数完整性和重复使用守卫。
+目标可能随实际连接和显式选择变化。
 
 <details>
-<summary>查看原文（16行）</summary>
+<summary>查看原文（25行）</summary>
 
 ```text
-export function consumeGrant(token, name, args, secret, used, now = Date.now(), registryFile) {
-  if (!secret || typeof token !== 'string') return false;
-  try {
-    const [payload, signature, extra] = token.split('.');
-    if (extra !== undefined || !payload || !signature) return false;
-    const want = createHmac('sha256', secret).update(payload).digest();
-    const got = Buffer.from(signature, 'base64url');
-    if (got.length !== want.length || !timingSafeEqual(want, got)) return false;
-    const body = JSON.parse(Buffer.from(payload, 'base64url'));
-    if (!Number.isFinite(body.expires) || typeof body.nonce !== 'string' || !body.nonce || body.expires < now || body.expires > now + 125000 || body.name !== short(name)) return false;
-    for (const [nonce, expires] of used) if (expires < now) used.delete(nonce);
-    if (used.has(body.nonce) || stable(body.args) !== stable(args)) return false;
-    if (registryFile && !reserveNonce(registryFile, body.nonce, body.expires, now)) return false;
-    used.set(body.nonce, body.expires);
-    return true;
-  } catch (error) { if (error.code === 'WCU_APPROVAL_STATE_UNAVAILABLE') throw error; return false; }
-```
-
-</details>
-
-**依据 3 · 源码核查**：[mcp/server.mjs:2191-2208](https://github.com/Yu-tao-Li/dsh-computer-use-win/blob/9ceca5d5414bfaa24b989930dc775aa5d28cb635/mcp/server.mjs#L2191-L2208)
-
-最终观察会被预算或目标状态限制。
-
-<details>
-<summary>查看原文（18行）</summary>
-
-```text
-    if(testCase) return caseResponse(caseResult??{ok:false,reason:message??(before?.closed?'targetClosed':stopReason)});
-    const closed = stopReason === 'targetClosed' || afterLastStep === 'targetClosed';
-    if (closed) content.push({ type: 'text', text: 'Final observation skipped: the target closed.' });
-    else if (batchDeadline - Date.now() < 8000) content.push({ type: 'text', text: 'Final observation skipped: batch wall-clock budget reached.' });
-    else if (before && !request.cancelled && !userStopped()) {
-      const observer = allowedTools.has(prefix + 'accessibility_tree') ? 'accessibility_tree' : allowedTools.has(prefix + 'screenshot') ? 'screenshot' : null;
-      if (observer) {
-        const previousDeadline = request.deadlineMs;
-        request.deadlineMs = batchDeadline;
-        try {
-          const final = await callTool(prefix + observer, target.browserTab ? { browserTab: target.browserTab } : { ...target, nativeWindowHandle: Number(nativeHandle), activate: false }, request);
-          content.push({ type: 'text', text: 'Final observation:' }, ...final.content);
-        } catch (error) { content.push({ type: 'text', text: 'Final observation unavailable: ' + error.message }); }
-        finally { request.deadlineMs = previousDeadline; }
-      }
+  // otherwise the user's own connected browser, and the DSH browser only when
+  // none is connected.
+  async newTabBrowser(browserKey, request) {
+    if (browserKey === DSH_BROWSER) return this.ensureAgent(request);
+    if (browserKey) {
+      const browser = [...this.browsers.values()].find(item => item.key === browserKey && item.status === 'connected' && !item.cdp.closed);
+      if (!browser) fail('BROWSER_TAB_NOT_FOUND', `no connected browser ${browserKey}; call list_windows for current browser ids`);
+      return browser;
     }
-    const result = { content: [{ type: 'text', text: safeJson({ ok: stopReason === 'completed', action: 'batch', planned: plan.length, completed: steps.filter(step => step.ok).length, stopReason, ...(afterLastStep ? { afterLastStep } : {}), steps, ...(message ? { message } : {}) }) }, ...content], ...(stopReason !== 'completed' ? { isError: true } : {}) };
-    request.batchResult = true;
+    return this.connectedPersonal(await this.userDefaultApp())[0] ?? this.ensureAgent(request);
+  }
+
+  // A plain new-tab fell back to the separate browser. Check the connection
+  // record first, then browser preferences for a newly installed extension.
+  async localFallbackNote() {
+    if (!this.env.WCU_BROWSER_EXTENSION_PIPE) return {};
+    const seenFile = this.env.WCU_BROWSER_EXTENSION_SEEN_FILE;
+    if (seenFile) {
+      try {
+        if (Object.keys(JSON.parse(readFileSync(seenFile, 'utf8'))).length) return { note: LOCAL_FALLBACK_NOTE };
+      } catch { }
+    }
+    const profiles = await Promise.all(Object.keys(REGISTRY_ROOTS).map(app =>
+      extensionInProfiles(app, { localAppData: this.env.LOCALAPPDATA || localAppData })));
+    return profiles.some(profile => profile.installed) ? { note: LOCAL_FALLBACK_NOTE } : {};
+```
+
+</details>
+
+**依据 2 · 源码核查**：[mcp/activity.mjs:115-138](https://github.com/Yu-tao-Li/dsh-computer-use-win/blob/a89fbed7be60b92a6ee596be89bdacaf99fb7bc1/mcp/activity.mjs#L115-L138)
+
+可分别测试轮次取消的识别与实际停止。
+
+<details>
+<summary>查看原文（24行）</summary>
+
+```text
+  const stopTurn=(target,agent)=>{
+    const phase=agent?.phase;
+    if(closed||!target||owner!==target||target.stopped||agent?.session?.id!==target.id||
+      phase?.kind!=='running'||phase.turn!==target.turn||typeof agent.cancel!=='function')return;
+    target.stopped=true;
+    const warn=error=>{
+      try{ctx.logger?.warn?.('dsh-computer-use-win: could not stop the turn: %s',error?.message??error);}catch{}
+    };
+    try{Promise.resolve(agent.cancel({kind:'user'},{keepInbox:true})).catch(warn);}catch(error){warn(error);}
+  };
+  const readStop=()=>{
+    if(!stateFile)return null;
+    try{
+      const {stoppedAt,stopEventSeriesKey}=JSON.parse(readFileSync(stateFile,'utf8'));
+      return Number.isFinite(stoppedAt)?{at:stoppedAt,key:stopEventSeriesKey}:null;
+    }catch{return null;}
+  };
+  let seenStoppedAt=readStop()?.at??0;
+  const consumeStop=target=>{
+    const stop=readStop();
+    if(!stop||stop.at<=seenStoppedAt)return;
+    seenStoppedAt=stop.at;
+    if(target&&target.key===stop.key&&stop.at>=target.startedAt)stopTurn(target,target.agent);
+  };
+```
+
+</details>
+
+**依据 3 · 源码核查**：[mcp/server.mjs:2214-2227](https://github.com/Yu-tao-Li/dsh-computer-use-win/blob/a89fbed7be60b92a6ee596be89bdacaf99fb7bc1/mcp/server.mjs#L2214-L2227)
+
+独立验收最终结果有现实必要。
+
+<details>
+<summary>查看原文（14行）</summary>
+
+```text
+      const summary = { index: index + 1, action: step.action, ok: result.isError !== true, verification: data?.verification ?? 'sent' };
+      for (const key of ['dialog','openedTabs','fileChooser','stillLoading','tabClosed','warning']) if (data?.[key] !== undefined) summary[key] = data[key];
+      if (result.isError) { summary.error = result.content?.[0]?.text; stopReason = 'error'; }
+      steps.push(summary);
+      if (result.isError) break;
+      if (request.cancelled || userStopped()) { stopReason = 'cancelled'; break; }
+      if (data?.verification === 'unconfirmed' || data?.verified === false) { stopReason = 'unconfirmed'; break; }
+      // What the action changed. Before another action this stops the plan; a
+      // change caused by the last action (a submit that navigates, a confirm
+      // dialog, a closed window) completes the plan and is reported with it.
+      let change;
+      if (data?.dialog || data?.fileChooser) change = 'dialog';
+      else if (data?.openedTabs?.length) change = 'newWindow';
+      else if (data?.tabClosed) change = 'targetClosed';
 ```
 
 </details>
 
 #### 缺口
 
-- 真实 Windows 设备、VM 和宿主权限联动未实测
-  **影响**：不宜扩大到敏感窗口、真实提交或已登录资料
-  **进一步探讨**：手工和插件对照空白内置应用读写草稿，逐次保存验证证据
+- 无真实宿主使用数据和等条件对照
+  **影响**：无法证明预期提效与训练投入合理
+  **进一步探讨**：用临时窗口与合成页面比较成功率、用时及取消结果
 
-[返回分类](../../views/categories/PERSONAL-PRODUCTIVITY.md) · [返回首页](../../../README.md)
+[返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)
