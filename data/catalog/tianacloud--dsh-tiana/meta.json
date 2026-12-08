@@ -1,0 +1,45 @@
+{
+    "repository": "tianacloud/dsh-tiana",
+    "repository_id": 1459594213,
+    "captured_at": "2026-12-08T02:40:01.776Z",
+    "window_start": "2026-11-08T02:40:01.776Z",
+    "stars": 509,
+    "pushed_at": "2026-12-07T14:24:38Z",
+    "issues": {
+        "open": 0,
+        "closed": 0,
+        "created_30d": 0,
+        "closed_30d": 0,
+        "updated_30d": 0
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-07T23:19:36.173Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "325ce02b0c4d8615fac74c4458e9eb4ce8ffad6d",
+        "blob_sha": "006b8f043495afaf8982d42e106811fb603f821b",
+        "errors_blob_sha": "2c7e0f9eb476d3e1617a8dd45f3bd3eafc69d76a",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "@tianacloud/dsh-tiana",
+        "captured_at": "2026-12-06T17:56:22.880Z",
+        "window_start": "2026-11-06",
+        "window_end": "2026-12-05",
+        "downloads_30d": 1833,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-06:2026-12-05/%40tianacloud%2Fdsh-tiana",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-11-16T15:53:57.805Z",
+            "captured_at": "2026-12-06T17:56:22.880Z",
+            "source_url": "https://registry.npmjs.org/%40tianacloud%2Fdsh-tiana",
+            "error": null,
+            "latest_version": "0.11.5",
+            "latest_published_at": "2026-11-26T07:45:43.916Z",
+            "latest_error": null
+        }
+    }
+}

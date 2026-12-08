@@ -1,0 +1,27 @@
+{
+    "repository": "aureth-labs/dsh-aurabot-qq",
+    "repository_id": 1431897471,
+    "captured_at": "2026-12-08T02:40:01.776Z",
+    "window_start": "2026-11-08T02:40:01.776Z",
+    "stars": 823,
+    "pushed_at": "2026-12-07T11:59:30Z",
+    "issues": {
+        "open": 54,
+        "closed": 117,
+        "created_30d": 92,
+        "closed_30d": 75,
+        "updated_30d": 123
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-07T23:19:36.173Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "325ce02b0c4d8615fac74c4458e9eb4ce8ffad6d",
+        "blob_sha": "006b8f043495afaf8982d42e106811fb603f821b",
+        "errors_blob_sha": "2c7e0f9eb476d3e1617a8dd45f3bd3eafc69d76a",
+        "latest_error": null
+    }
+}

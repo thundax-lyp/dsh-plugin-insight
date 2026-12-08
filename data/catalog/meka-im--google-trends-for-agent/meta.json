@@ -1,0 +1,45 @@
+{
+    "repository": "meka-im/google-trends-for-agent",
+    "repository_id": 1471739272,
+    "captured_at": "2026-12-08T02:40:01.776Z",
+    "window_start": "2026-11-08T02:40:01.776Z",
+    "stars": 353,
+    "pushed_at": "2026-12-07T13:33:25Z",
+    "issues": {
+        "open": 2,
+        "closed": 1,
+        "created_30d": 3,
+        "closed_30d": 1,
+        "updated_30d": 3
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-07T23:19:36.173Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "325ce02b0c4d8615fac74c4458e9eb4ce8ffad6d",
+        "blob_sha": "006b8f043495afaf8982d42e106811fb603f821b",
+        "errors_blob_sha": "2c7e0f9eb476d3e1617a8dd45f3bd3eafc69d76a",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "google-trends-for-agent",
+        "captured_at": "2026-11-29T07:34:47.248Z",
+        "window_start": "2026-10-30",
+        "window_end": "2026-11-28",
+        "downloads_30d": 769,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-30:2026-11-28/google-trends-for-agent",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-11-26T06:41:51.812Z",
+            "captured_at": "2026-11-29T07:34:47.248Z",
+            "source_url": "https://registry.npmjs.org/google-trends-for-agent",
+            "error": null,
+            "latest_version": "0.2.44",
+            "latest_published_at": "2026-11-26T11:40:35.352Z",
+            "latest_error": null
+        }
+    }
+}

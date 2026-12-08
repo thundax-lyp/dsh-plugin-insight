@@ -1,0 +1,45 @@
+{
+    "repository": "weiwenhao/dudu",
+    "repository_id": 1454103024,
+    "captured_at": "2026-12-08T02:40:01.776Z",
+    "window_start": "2026-11-08T02:40:01.776Z",
+    "stars": 192,
+    "pushed_at": "2026-12-05T09:20:59Z",
+    "issues": {
+        "open": 0,
+        "closed": 2,
+        "created_30d": 2,
+        "closed_30d": 2,
+        "updated_30d": 2
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-07T23:19:36.173Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "325ce02b0c4d8615fac74c4458e9eb4ce8ffad6d",
+        "blob_sha": "006b8f043495afaf8982d42e106811fb603f821b",
+        "errors_blob_sha": "2c7e0f9eb476d3e1617a8dd45f3bd3eafc69d76a",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-dudu",
+        "captured_at": "2026-12-05T18:04:05.550Z",
+        "window_start": "2026-11-05",
+        "window_end": "2026-12-04",
+        "downloads_30d": 1961,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-05:2026-12-04/dsh-dudu",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-11-19T08:40:56.503Z",
+            "captured_at": "2026-12-05T18:04:05.550Z",
+            "source_url": "https://registry.npmjs.org/dsh-dudu",
+            "error": null,
+            "latest_version": "0.4.0",
+            "latest_published_at": "2026-12-03T14:41:10.050Z",
+            "latest_error": null
+        }
+    }
+}
