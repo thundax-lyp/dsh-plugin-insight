@@ -1,0 +1,45 @@
+{
+    "repository": "regrevia/dsh-unlag",
+    "repository_id": 1433073159,
+    "captured_at": "2026-12-09T02:26:15.955Z",
+    "window_start": "2026-11-09T02:26:15.955Z",
+    "stars": 162,
+    "pushed_at": "2026-12-07T21:55:53Z",
+    "issues": {
+        "open": 1,
+        "closed": 13,
+        "created_30d": 9,
+        "closed_30d": 8,
+        "updated_30d": 9
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-08T23:47:17.805Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "364f400656115944900292d049eddf78cd58208e",
+        "blob_sha": "a275a64244746e9b1d5bada6f7a1b63e5cafccfd",
+        "errors_blob_sha": "934beb8ba858533bb350fca9d988fdd09237d27b",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-unlag",
+        "captured_at": "2026-12-06T07:40:49.246Z",
+        "window_start": "2026-11-06",
+        "window_end": "2026-12-05",
+        "downloads_30d": 34182,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-06:2026-12-05/dsh-unlag",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-10-25T12:22:20.878Z",
+            "captured_at": "2026-12-06T07:40:49.246Z",
+            "source_url": "https://registry.npmjs.org/dsh-unlag",
+            "error": null,
+            "latest_version": "1.17.16",
+            "latest_published_at": "2026-12-06T02:53:51.348Z",
+            "latest_error": null
+        }
+    }
+}

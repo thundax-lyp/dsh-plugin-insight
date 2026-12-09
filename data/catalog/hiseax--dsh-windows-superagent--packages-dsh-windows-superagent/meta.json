@@ -1,0 +1,27 @@
+{
+    "repository": "HiSeax/dsh-windows-superagent",
+    "repository_id": 1462346037,
+    "captured_at": "2026-12-09T02:26:15.955Z",
+    "window_start": "2026-11-09T02:26:15.955Z",
+    "stars": 142,
+    "pushed_at": "2026-12-08T06:42:02Z",
+    "issues": {
+        "open": 0,
+        "closed": 0,
+        "created_30d": 0,
+        "closed_30d": 0,
+        "updated_30d": 0
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-08T23:47:17.805Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "364f400656115944900292d049eddf78cd58208e",
+        "blob_sha": "a275a64244746e9b1d5bada6f7a1b63e5cafccfd",
+        "errors_blob_sha": "934beb8ba858533bb350fca9d988fdd09237d27b",
+        "latest_error": null
+    }
+}

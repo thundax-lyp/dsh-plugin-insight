@@ -1,47 +1,44 @@
 {
     "repository": "Windsander/Mebular",
     "repository_id": 1339704814,
-    "captured_at": "2026-12-02T03:14:18.784Z",
-    "window_start": "2026-11-02T03:14:18.784Z",
-    "stars": 381,
-    "pushed_at": "2026-12-02T02:57:23Z",
+    "captured_at": "2026-12-09T02:26:15.955Z",
+    "window_start": "2026-11-09T02:26:15.955Z",
+    "stars": 441,
+    "pushed_at": "2026-12-08T21:37:21Z",
     "issues": {
-        "open": 9,
-        "closed": 4,
-        "created_30d": null,
-        "closed_30d": null,
-        "updated_30d": null
+        "open": 10,
+        "closed": 9,
+        "created_30d": 11,
+        "closed_30d": 6,
+        "updated_30d": 16
     },
-    "errors": [
-        {
-            "target": "created_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3AWindsander%2FMebular%20is%3Aissue%20created%3A2026-11-02T03%3A14%3A18.784Z..2026-12-02T03%3A14%3A18.784Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 0BB8:175819:841956:8B9EEC:6B0F8E08 and timestamp 2026-12-02 03:18:33 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "closed_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3AWindsander%2FMebular%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-02T03%3A14%3A18.784Z..2026-12-02T03%3A14%3A18.784Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 0C38:272CFB:88E996:9063E9:6B0F8E0A and timestamp 2026-12-02 03:18:34 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "updated_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3AWindsander%2FMebular%20is%3Aissue%20updated%3A2026-11-02T03%3A14%3A18.784Z..2026-12-02T03%3A14%3A18.784Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 0CC8:291D90:87CE1E:8F5A6D:6B0F8E0B and timestamp 2026-12-02 03:18:35 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        }
-    ],
+    "errors": [],
     "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-08T23:47:17.805Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "364f400656115944900292d049eddf78cd58208e",
+        "blob_sha": "a275a64244746e9b1d5bada6f7a1b63e5cafccfd",
+        "errors_blob_sha": "934beb8ba858533bb350fca9d988fdd09237d27b",
+        "latest_error": null
+    },
     "npm": {
         "package_name": "@mebular/dsh-plugin",
-        "captured_at": "2026-12-01T05:50:15.276Z",
-        "window_start": "2026-11-01",
-        "window_end": "2026-11-30",
-        "downloads_30d": 17597,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/%40mebular%2Fdsh-plugin",
+        "captured_at": "2026-12-05T07:55:05.613Z",
+        "window_start": "2026-11-05",
+        "window_end": "2026-12-04",
+        "downloads_30d": 39899,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-05:2026-12-04/%40mebular%2Fdsh-plugin",
         "error": null,
         "publication": {
             "first_published_at": "2026-10-24T11:00:07.654Z",
-            "captured_at": "2026-12-01T05:50:15.276Z",
+            "captured_at": "2026-12-05T07:55:05.613Z",
             "source_url": "https://registry.npmjs.org/%40mebular%2Fdsh-plugin",
             "error": null,
-            "latest_version": "0.3.7",
-            "latest_published_at": "2026-11-28T06:54:18.946Z",
+            "latest_version": "0.3.8",
+            "latest_published_at": "2026-12-03T06:25:14.235Z",
             "latest_error": null
         }
     }

@@ -1,34 +1,44 @@
 {
     "repository": "tencent-connect/dsh-qqbot",
     "repository_id": 1334237364,
-    "captured_at": "2026-12-01T06:13:18.235Z",
-    "window_start": "2026-11-01T06:13:18.235Z",
-    "stars": 639,
-    "pushed_at": "2026-11-24T08:39:23Z",
+    "captured_at": "2026-12-09T02:26:15.955Z",
+    "window_start": "2026-11-09T02:26:15.955Z",
+    "stars": 653,
+    "pushed_at": "2026-12-07T11:00:42Z",
     "issues": {
-        "open": 28,
-        "closed": 41,
-        "created_30d": 14,
-        "closed_30d": 8,
-        "updated_30d": 21
+        "open": 20,
+        "closed": 52,
+        "created_30d": 12,
+        "closed_30d": 19,
+        "updated_30d": 31
     },
     "errors": [],
     "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-08T23:47:17.805Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "364f400656115944900292d049eddf78cd58208e",
+        "blob_sha": "a275a64244746e9b1d5bada6f7a1b63e5cafccfd",
+        "errors_blob_sha": "934beb8ba858533bb350fca9d988fdd09237d27b",
+        "latest_error": null
+    },
     "npm": {
         "package_name": "@tencent-connect/dsh-qqbot",
-        "captured_at": "2026-11-28T23:43:00.699Z",
-        "window_start": "2026-10-29",
-        "window_end": "2026-11-27",
-        "downloads_30d": 63040,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-29:2026-11-27/%40tencent-connect%2Fdsh-qqbot",
+        "captured_at": "2026-12-08T04:26:14.201Z",
+        "window_start": "2026-11-08",
+        "window_end": "2026-12-07",
+        "downloads_30d": 32986,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-08:2026-12-07/%40tencent-connect%2Fdsh-qqbot",
         "error": null,
         "publication": {
             "first_published_at": "2026-08-14T13:44:51.665Z",
-            "captured_at": "2026-11-28T23:43:00.699Z",
+            "captured_at": "2026-12-08T04:26:14.201Z",
             "source_url": "https://registry.npmjs.org/%40tencent-connect%2Fdsh-qqbot",
             "error": null,
-            "latest_version": "0.5.5",
-            "latest_published_at": "2026-10-30T15:59:15.778Z",
+            "latest_version": "0.5.6",
+            "latest_published_at": "2026-12-07T10:59:36.607Z",
             "latest_error": null
         }
     }

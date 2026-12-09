@@ -1,0 +1,434 @@
+{
+    "schema_version": 4,
+    "id": "cbc291654fa7c54a048ab21ca5e25b38",
+    "identity": "github:1269979871:dsh-plugins-ark-managed-agents",
+    "slug": "volcengine--ark-cli--dsh-plugins-ark-managed-agents",
+    "data": {
+        "catalog.plugins": {
+            "id": "github:1269979871:dsh-plugins-ark-managed-agents",
+            "repository_id": 1269979871,
+            "component_id": "dsh-plugins-ark-managed-agents",
+            "repository": "volcengine/ark-cli",
+            "path": "dsh-plugins/ark-managed-agents",
+            "aliases": [],
+            "name": "Ark Managed Agents",
+            "entry_type": "plugin",
+            "technical_category": "agent-workflow",
+            "business_category": "infrastructure",
+            "tags": [],
+            "availability": "unknown",
+            "research_depth": "source",
+            "fingerprints": {
+                "directory": "c33ca674e88aee8028cf5ee2e1c788ee7046b08d7c049bf2b714d36c76717333",
+                "code": "b16731d20d84dcd169dbf61124bc7e274132a265",
+                "maintenance": "2886a2d4a6751d19242e63143c9f521b36aa1646ba38f70831c8116bc60cbba2"
+            },
+            "sources": [
+                {
+                    "id": "2026-12-09-01-github-1269979871-dsh-plugins-ark-managed-agents-directory-0",
+                    "url": "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin",
+                    "revision": "1a714da5b301be63e58c5f04c93eb40c644bbf68",
+                    "retrieved_at": "2026-12-09T03:58:20.437Z",
+                    "membership": "present"
+                }
+            ],
+            "evidence": [
+                {
+                    "id": "2026-12-09-01-github-1269979871-dsh-plugins-ark-managed-agents-author",
+                    "kind": "author_claim",
+                    "url": "https://github.com/volcengine/ark-cli/blob/b16731d20d84dcd169dbf61124bc7e274132a265/dsh-plugins/ark-managed-agents/README.md",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/volcengine/ark-cli",
+                            "commit": "b16731d20d84dcd169dbf61124bc7e274132a265",
+                            "path": "dsh-plugins/ark-managed-agents/README.md",
+                            "content_sha256": "b43d270c5fe19749c6473c6708c4881785cdc07f52cb53b3f4a09d4f857e3c3f"
+                        }
+                    ],
+                    "revision": "b16731d20d84dcd169dbf61124bc7e274132a265",
+                    "captured_at": "2026-12-09T03:58:20.437Z",
+                    "summary": "通过 DSH 的 stdio MCP 入口接入火山方舟托管 Agent。",
+                    "artifact": "data/runs/2026-12-09-01/volcengine--ark-cli--dsh-plugins-ark-managed-agents/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "功能摘要根据作者固定版本材料归纳，不是逐字引文或独立效果验证。"
+                    ]
+                },
+                {
+                    "id": "2026-12-09-01-github-1269979871-dsh-plugins-ark-managed-agents-source",
+                    "kind": "source_inspection",
+                    "url": "https://github.com/volcengine/ark-cli/blob/b16731d20d84dcd169dbf61124bc7e274132a265/dsh-plugins/ark-managed-agents/README.md",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/volcengine/ark-cli",
+                            "commit": "b16731d20d84dcd169dbf61124bc7e274132a265",
+                            "path": "dsh-plugins/ark-managed-agents/README.md",
+                            "content_sha256": "b43d270c5fe19749c6473c6708c4881785cdc07f52cb53b3f4a09d4f857e3c3f"
+                        },
+                        {
+                            "repository_url": "https://github.com/volcengine/ark-cli",
+                            "commit": "b16731d20d84dcd169dbf61124bc7e274132a265",
+                            "path": "dsh-plugins/ark-managed-agents/cordis.patch.yml",
+                            "content_sha256": "41f894fded6aadc87b51c7d18cee24763ba83c4e33acdd98ddfc422c4808f8f3"
+                        },
+                        {
+                            "repository_url": "https://github.com/volcengine/ark-cli",
+                            "commit": "b16731d20d84dcd169dbf61124bc7e274132a265",
+                            "path": "dsh-plugins/ark-managed-agents/package.json",
+                            "content_sha256": "114fcb93ffb2ffe2872b8433f272b4205b9e001e697eda122ef97035ff7c6a58"
+                        }
+                    ],
+                    "revision": "b16731d20d84dcd169dbf61124bc7e274132a265",
+                    "captured_at": "2026-12-09T03:58:20.437Z",
+                    "summary": "核查 dsh-plugins/ark-managed-agents/README.md、dsh-plugins/ark-managed-agents/cordis.patch.yml、dsh-plugins/ark-managed-agents/package.json；补丁挂载 Web 插件和宿主 MCP 客户端，服务目录由分发包提供。",
+                    "artifact": "data/runs/2026-12-09-01/volcengine--ark-cli--dsh-plugins-ark-managed-agents/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "固定清单、补丁和作者契约，外部包仅检查文件表和发行身份。",
+                        "只执行本工程的统计和结构验证；没有执行目标插件、测试、安装或真实宿主验收。",
+                        "GitHub/npm 活跃度只作采集背景，未核实独立用户采用或同条件收益对照。"
+                    ]
+                }
+            ],
+            "findings": [
+                {
+                    "id": "scenario",
+                    "topic": "positioning",
+                    "basis": "interpretation",
+                    "text": "团队希望从 DSH 委派需要方舟 AgentKit 的任务并取回产物。",
+                    "evidence_ids": [
+                        "2026-12-09-01-github-1269979871-dsh-plugins-ark-managed-agents-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1269979871:dsh-plugins-ark-managed-agents",
+                            "area": "code",
+                            "fingerprint": "b16731d20d84dcd169dbf61124bc7e274132a265"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-09T03:58:20.437Z",
+                    "status": "current"
+                },
+                {
+                    "id": "mechanism",
+                    "topic": "mechanism",
+                    "basis": "supported",
+                    "text": "补丁挂载 Web 插件和宿主 MCP 客户端，服务目录由分发包提供。",
+                    "evidence_ids": [
+                        "2026-12-09-01-github-1269979871-dsh-plugins-ark-managed-agents-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1269979871:dsh-plugins-ark-managed-agents",
+                            "area": "code",
+                            "fingerprint": "b16731d20d84dcd169dbf61124bc7e274132a265"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-09T03:58:20.437Z",
+                    "status": "current"
+                },
+                {
+                    "id": "scope",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "固定清单、补丁和作者契约，外部包仅检查文件表和发行身份。",
+                    "evidence_ids": [
+                        "2026-12-09-01-github-1269979871-dsh-plugins-ark-managed-agents-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1269979871:dsh-plugins-ark-managed-agents",
+                            "area": "code",
+                            "fingerprint": "b16731d20d84dcd169dbf61124bc7e274132a265"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-09T03:58:20.437Z",
+                    "status": "current"
+                },
+                {
+                    "id": "distribution",
+                    "topic": "engineering",
+                    "basis": "supported",
+                    "text": "npm 0.1.0 发布包列有客户端和 MCP 服务，固定 Git 路径未包含实现。",
+                    "evidence_ids": [
+                        "2026-12-09-01-github-1269979871-dsh-plugins-ark-managed-agents-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1269979871:dsh-plugins-ark-managed-agents",
+                            "area": "code",
+                            "fingerprint": "b16731d20d84dcd169dbf61124bc7e274132a265"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-09T03:58:20.437Z",
+                    "status": "current"
+                },
+                {
+                    "id": "dependencies",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "#### 启动与依赖\n\n| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |\n| --- | --- | --- | --- |\n| DSH 与 MCP 客户端 | 必需 | 本地挂载 | 无法注册工具 |\n| 已授权方舟 AgentKit 账户 | 必需 | 实际派发 | 只能查本地入口 |",
+                    "evidence_ids": [
+                        "2026-12-09-01-github-1269979871-dsh-plugins-ark-managed-agents-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1269979871:dsh-plugins-ark-managed-agents",
+                            "area": "code",
+                            "fingerprint": "b16731d20d84dcd169dbf61124bc7e274132a265"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-09T03:58:20.437Z",
+                    "status": "current"
+                },
+                {
+                    "id": "cost",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "#### 成本\n\n| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |\n| --- | --- | --- | --- |\n| 首次 | 云测试账户 | 核查发行与凭据 | 未核实政策与计费 |\n| 持续 | 任务与产物资源 | 分辨重试和云端状态 | 未知 |\n| 恢复 | 保留任务 ID | 控制台核对 | 未知 |",
+                    "evidence_ids": [
+                        "2026-12-09-01-github-1269979871-dsh-plugins-ark-managed-agents-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1269979871:dsh-plugins-ark-managed-agents",
+                            "area": "code",
+                            "fingerprint": "b16731d20d84dcd169dbf61124bc7e274132a265"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-09T03:58:20.437Z",
+                    "status": "current"
+                },
+                {
+                    "id": "adoption",
+                    "topic": "adoption",
+                    "basis": "interpretation",
+                    "text": "先跟踪确切发行构建及一次端到端验收。[Q04](#research-q04)",
+                    "evidence_ids": [
+                        "2026-12-09-01-github-1269979871-dsh-plugins-ark-managed-agents-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1269979871:dsh-plugins-ark-managed-agents",
+                            "area": "code",
+                            "fingerprint": "b16731d20d84dcd169dbf61124bc7e274132a265"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-09T03:58:20.437Z",
+                    "status": "current"
+                },
+                {
+                    "id": "value",
+                    "topic": "business_value",
+                    "basis": "interpretation",
+                    "text": "#### 效果\n\n| 效果项 | 当前证据支持 | 尚不能确定 |\n| --- | --- | --- |\n| 派发入口 | MCP 配置 | 成功闭环 |\n| 产物取回 | 作者工具契约 | 安全下载范围和可恢复性 |",
+                    "evidence_ids": [
+                        "2026-12-09-01-github-1269979871-dsh-plugins-ark-managed-agents-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1269979871:dsh-plugins-ark-managed-agents",
+                            "area": "code",
+                            "fingerprint": "b16731d20d84dcd169dbf61124bc7e274132a265"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-09T03:58:20.437Z",
+                    "status": "current"
+                },
+                {
+                    "id": "engineering",
+                    "topic": "engineering",
+                    "basis": "interpretation",
+                    "text": "宿主超时非阻断，并约束单次调用；实际服务生命周期待核。",
+                    "evidence_ids": [
+                        "2026-12-09-01-github-1269979871-dsh-plugins-ark-managed-agents-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1269979871:dsh-plugins-ark-managed-agents",
+                            "area": "code",
+                            "fingerprint": "b16731d20d84dcd169dbf61124bc7e274132a265"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-09T03:58:20.437Z",
+                    "status": "current"
+                },
+                {
+                    "id": "contribution",
+                    "topic": "mechanism",
+                    "basis": "supported",
+                    "text": "固定补丁将方舟包和 MCP 客户端并入 DSH profile。[Q01](#research-q01)",
+                    "evidence_ids": [
+                        "2026-12-09-01-github-1269979871-dsh-plugins-ark-managed-agents-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1269979871:dsh-plugins-ark-managed-agents",
+                            "area": "code",
+                            "fingerprint": "b16731d20d84dcd169dbf61124bc7e274132a265"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-09T03:58:20.437Z",
+                    "status": "current"
+                },
+                {
+                    "id": "critical_question",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "固定树缺运行实现；云任务重试、超时后状态和文件处理待核。[Q02](#research-q02) [Q03](#research-q03)",
+                    "evidence_ids": [
+                        "2026-12-09-01-github-1269979871-dsh-plugins-ark-managed-agents-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1269979871:dsh-plugins-ark-managed-agents",
+                            "area": "code",
+                            "fingerprint": "b16731d20d84dcd169dbf61124bc7e274132a265"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-09T03:58:20.437Z",
+                    "status": "current"
+                },
+                {
+                    "id": "innovation_hypothesis",
+                    "topic": "engineering",
+                    "basis": "unverified",
+                    "text": "确认产物和任务 ID 可复查后，再验证减少手工往返的幅度。[Q04](#research-q04)",
+                    "evidence_ids": [
+                        "2026-12-09-01-github-1269979871-dsh-plugins-ark-managed-agents-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1269979871:dsh-plugins-ark-managed-agents",
+                            "area": "code",
+                            "fingerprint": "b16731d20d84dcd169dbf61124bc7e274132a265"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-09T03:58:20.437Z",
+                    "status": "current"
+                }
+            ],
+            "last_checked_at": "2026-12-09T03:58:20.437Z",
+            "innovation_scores": {
+                "rubric": "innovation-v1",
+                "revision": "b16731d20d84dcd169dbf61124bc7e274132a265",
+                "reviewed_at": "2026-12-09T03:58:20.437Z",
+                "status": "current",
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1269979871:dsh-plugins-ark-managed-agents",
+                        "area": "code",
+                        "fingerprint": "b16731d20d84dcd169dbf61124bc7e274132a265"
+                    }
+                ],
+                "technical": {
+                    "criteria": {
+                        "novelty": 9,
+                        "mechanism": 8,
+                        "transferability": 5,
+                        "simplification": 4
+                    },
+                    "rationale": "已有 MCP 标准接法与应用分发组合。具体实现只能查到配置，难以确认实际能力和迁移成本。",
+                    "basis": "interpretation",
+                    "score": 26,
+                    "evidence_ids": [
+                        "2026-12-09-01-github-1269979871-dsh-plugins-ark-managed-agents-source"
+                    ]
+                },
+                "business": {
+                    "criteria": {
+                        "workflow": 9,
+                        "delivery": 8,
+                        "reach": 5,
+                        "economics": 0
+                    },
+                    "rationale": "减少宿主间切换是合理设想，交接与成本闭环仍未知。",
+                    "basis": "interpretation",
+                    "score": 22,
+                    "evidence_ids": [
+                        "2026-12-09-01-github-1269979871-dsh-plugins-ark-managed-agents-source"
+                    ]
+                }
+            },
+            "recommendation": {
+                "rubric": "adoption-v1",
+                "decision": "observe",
+                "reason": "已有方舟 AgentKit 的团队可以跟踪与当前 revision 对齐的发行构建。固定补丁证明接入意图和宿主入口，状态重查、下载范围及费用仍需验收。取得这些证据前继续用现有控制台流程。",
+                "criteria": {
+                    "scenario": {
+                        "score": 15,
+                        "rationale": "[Q01](#research-q01) 有现成云团队和重复操作场景。"
+                    },
+                    "advantage": {
+                        "score": 6,
+                        "rationale": "[Q02](#research-q02) 配置已有，工具闭环未验。"
+                    },
+                    "evidence": {
+                        "score": 6,
+                        "rationale": "[Q02](#research-q02) 源码可确认宿主配置，无法确认实际 MCP 机制。"
+                    },
+                    "cost": {
+                        "score": 5,
+                        "rationale": "[Q03](#research-q03) 外部有账户、费用与云端退出门槛。"
+                    }
+                },
+                "score": 32,
+                "revision": "b16731d20d84dcd169dbf61124bc7e274132a265",
+                "reviewed_at": "2026-12-09T03:58:20.437Z",
+                "status": "current",
+                "evaluator": "ai",
+                "evidence_ids": [
+                    "2026-12-09-01-github-1269979871-dsh-plugins-ark-managed-agents-source"
+                ],
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1269979871:dsh-plugins-ark-managed-agents",
+                        "area": "code",
+                        "fingerprint": "b16731d20d84dcd169dbf61124bc7e274132a265"
+                    }
+                ]
+            }
+        },
+        "publication.records": {
+            "id": "github:1269979871:dsh-plugins-ark-managed-agents",
+            "repository": "volcengine/ark-cli",
+            "path": "dsh-plugins/ark-managed-agents",
+            "revision": "b16731d20d84dcd169dbf61124bc7e274132a265",
+            "fingerprints": {
+                "directory": "c33ca674e88aee8028cf5ee2e1c788ee7046b08d7c049bf2b714d36c76717333",
+                "code": "b16731d20d84dcd169dbf61124bc7e274132a265",
+                "maintenance": "2886a2d4a6751d19242e63143c9f521b36aa1646ba38f70831c8116bc60cbba2"
+            },
+            "source_urls": [
+                "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin"
+            ],
+            "status": "complete",
+            "checked_at": "2026-12-09T02:15:11Z",
+            "analysis_sha256": "22c8bfee71234543ee08b6825501e1c8119d4a64323b8c6ed79efcb99a0390d8"
+        },
+        "publication.metadata": "data/catalog/volcengine--ark-cli--dsh-plugins-ark-managed-agents/meta.json",
+        "publication.summaries": {
+            "text": "通过 DSH 的 stdio MCP 入口接入火山方舟托管 Agent。",
+            "revision": "b16731d20d84dcd169dbf61124bc7e274132a265",
+            "source_url": "https://github.com/volcengine/ark-cli/blob/b16731d20d84dcd169dbf61124bc7e274132a265/dsh-plugins/ark-managed-agents/README.md"
+        },
+        "publication.capabilities": {
+            "revision": "b16731d20d84dcd169dbf61124bc7e274132a265",
+            "items": {
+                "Host 路由": "以 stdio 配置挂载 Ark MCP 入口"
+            },
+            "table": "| 能力 | 主要用途 | 使用条件与边界 |\n| --- | --- | --- |\n| MCP 接入 | 把任务工具接入 DSH | 依赖发行服务实现 |\n| Web 设置 | 作者声明凭据配置入口 | 宿主运行未验收 |\n| 任务和产物 | 作者提供工具契约 | 云端状态与实际产物待验证 |"
+        },
+        "publication.advice": {
+            "revision": "b16731d20d84dcd169dbf61124bc7e274132a265",
+            "text": "先跟踪确切发行构建及一次端到端验收。[Q04](#research-q04)"
+        },
+        "registry": "data/plugins/volcengine--ark-cli--dsh-plugins-ark-managed-agents",
+        "reports": "# Ark Managed Agents\n\n> 通过 DSH 的 stdio MCP 入口接入火山方舟托管 Agent。\n\n## 研究范围\n\n- **仓库**：[volcengine/ark-cli](https://github.com/volcengine/ark-cli)\n- **版本号**：0.1.0（[固定提交 b16731d20d84dcd169dbf61124bc7e274132a265](https://github.com/volcengine/ark-cli/tree/b16731d20d84dcd169dbf61124bc7e274132a265)）\n- **版本日期**：2026-12-08（固定提交日期，北京时间；不是包发布日期）\n\n## 结论状态\n\n固定补丁已核查；npm 0.1.0 文件布局由发行归档核实，gitHead 与固定 Git 修订不同，未执行。\n\n## 洞察短评\n\n- **用途**：团队希望从 DSH 委派需要方舟 AgentKit 的任务并取回产物。\n- **亮点**：固定补丁将方舟包和 MCP 客户端并入 DSH profile。[Q01](#research-q01)\n- **思考**：固定树缺运行实现；云任务重试、超时后状态和文件处理待核。[Q02](#research-q02) [Q03](#research-q03)\n- **建议**：确认产物和任务 ID 可复查后，再验证减少手工往返的幅度。[Q04](#research-q04)\n\n采用建议：先跟踪确切发行构建及一次端到端验收。[Q04](#research-q04)\n\n## 核心贡献\n\n固定补丁将方舟包和 MCP 客户端并入 DSH profile。[Q01](#research-q01)\n\n## 关键质疑\n\n固定树缺运行实现；云任务重试、超时后状态和文件处理待核。[Q02](#research-q02) [Q03](#research-q03)\n\n<a id=\"innovation\"></a>\n\n## 重点创新推演与最小验证\n\n确认产物和任务 ID 可复查后，再验证减少手工往返的幅度。[Q04](#research-q04)\n\n对照任务 ID、云状态、结果、产物和费用。\n\n## 场景与替代办法\n\n团队希望从 DSH 委派需要方舟 AgentKit 的任务并取回产物。\n\n在 DSH 策划任务，再到方舟控制台派发、跟踪和下载。\n\n## 依赖与流程\n\n#### 启动与依赖\n\n| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |\n| --- | --- | --- | --- |\n| DSH 与 MCP 客户端 | 必需 | 本地挂载 | 无法注册工具 |\n| 已授权方舟 AgentKit 账户 | 必需 | 实际派发 | 只能查本地入口 |\n\n#### 启动步骤\n\n| 步骤 | 执行者与动作 | 成功判据或失败处理 |\n| --- | --- | --- |\n| 准备 | 核实发行包与 profile | 工具可发现 |\n| 验收 | 派发非敏感任务 | 可重查状态与产物 |\n| 退出 | 移除本地挂载并核对云端 | 确认无遗留任务 |\n\n## 成本与效果\n\n#### 成本\n\n| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |\n| --- | --- | --- | --- |\n| 首次 | 云测试账户 | 核查发行与凭据 | 未核实政策与计费 |\n| 持续 | 任务与产物资源 | 分辨重试和云端状态 | 未知 |\n| 恢复 | 保留任务 ID | 控制台核对 | 未知 |\n\n#### 效果\n\n| 效果项 | 当前证据支持 | 尚不能确定 |\n| --- | --- | --- |\n| 派发入口 | MCP 配置 | 成功闭环 |\n| 产物取回 | 作者工具契约 | 安全下载范围和可恢复性 |\n\n## 研究问题与完整回答\n\n**插件研究总目标**：方舟任务派发入口和固定材料到底能确认什么？\n\n<a id=\"research-q01\"></a>\n\n### Q01 · DSH 如何挂载方舟入口？\n\n**研究主题**：场景与需求、功能与机制、贡献与相对优势\n\n#### 完整回答\n\n面向已有方舟托管 Agent 的团队，补丁计划在同一 DSH 中连接云任务。固定配置插入插件和宿主 MCP 客户端，以当前 Node 或 Electron 进程路径启动独立 stdio 服务，通过 profile 等候选位置解析包子路径。服务启动失败被设置为非阻断，不能据此判断工具就绪。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[dsh-plugins/ark-managed-agents/package.json:24-35](https://github.com/volcengine/ark-cli/blob/b16731d20d84dcd169dbf61124bc7e274132a265/dsh-plugins/ark-managed-agents/package.json#L24-L35)\n\nWeb 设置与 bundle 声明。\n\n<details>\n<summary>查看原文（12行）</summary>\n\n```text\n  \"dsh\": {\n    \"plugin\": true,\n    \"kind\": \"server\",\n    \"bundle\": {\n      \"patch\": \"./cordis.patch.yml\"\n    },\n    \"client\": {\n      \"inject\": [\n        \"@deepseek-ai/dsh-client-ui-settings\"\n      ],\n      \"platform\": \"web\"\n    }\n```\n\n</details>\n\n**依据 2 · 源码核查**：[dsh-plugins/ark-managed-agents/cordis.patch.yml:26-46](https://github.com/volcengine/ark-cli/blob/b16731d20d84dcd169dbf61124bc7e274132a265/dsh-plugins/ark-managed-agents/cordis.patch.yml#L26-L46)\n\nMCP 注册行、进程与入口解析。\n\n<details>\n<summary>查看原文（21行）</summary>\n\n```text\n- insert:\n    - id: '@volcengine/ark-managed-agents'\n      name: '@volcengine/ark-managed-agents'\n\n    - id: '@volcengine/ark-managed-agents-mcp'\n      name: '@deepseek-ai/dsh-mcp-client'\n      config:\n        serverName: ark_ma\n        transport: stdio\n        command: !!js process.execPath\n        args:\n          - !!js >-\n              (function(){ var M=process.getBuiltinModule('node:module'); var a=[];\n              try{ if(typeof baseUrl!=='undefined'&&baseUrl) a.push(baseUrl); }catch(e){}\n              try{ if(typeof loader!=='undefined'&&loader&&loader.filename) a.push(loader.filename); }catch(e){}\n              try{ if(typeof loader!=='undefined'&&loader&&loader.url) a.push(loader.url); }catch(e){}\n              try{ a.push(dshHomePath('profiles','web','package.json')); }catch(e){}\n              try{ a.push(process.cwd()+'/'); }catch(e){}\n              var spec='@volcengine/ark-managed-agents/mcp-server';\n              for(var i=0;i<a.length;i++){ try{ return M.createRequire(a[i]).resolve(spec); }catch(e){} }\n              throw new Error('@volcengine/ark-managed-agents: cannot resolve mcp-server from '+JSON.stringify(a)); })()\n```\n\n</details>\n\n**依据 3 · 源码核查**：[dsh-plugins/ark-managed-agents/cordis.patch.yml:47-56](https://github.com/volcengine/ark-cli/blob/b16731d20d84dcd169dbf61124bc7e274132a265/dsh-plugins/ark-managed-agents/cordis.patch.yml#L47-L56)\n\n环境配置和启动条件。\n\n<details>\n<summary>查看原文（10行）</summary>\n\n```text\n        env:\n          ELECTRON_RUN_AS_NODE: '1'\n          ARK_MA_API_KEY: !!js process.env.ARK_MA_API_KEY || ''\n          ARK_API_KEY: !!js process.env.ARK_API_KEY || ''\n          ARK_MA_BASE_URL: !!js process.env.ARK_MA_BASE_URL || ''\n          DSH_HOME: !!js process.env.DSH_HOME || (process.getBuiltinModule('node:path').join(process.env.HOME || process.env.USERPROFILE || '', '.dsh'))\n          HOME: !!js process.env.HOME || ''\n          PATH: !!js process.env.PATH || ''\n        toolCallTimeoutMs: 300000\n        failOnStartupError: false\n```\n\n</details>\n\n#### 缺口\n\n- 未运行 DSH Host\n  **影响**：无法确认当前 profile 的客户端实际加载\n  **进一步探讨**：在隔离 profile 验证入口、子进程和工具发现\n\n<a id=\"research-q02\"></a>\n\n### Q02 · 任务与产物接口可核对到哪一层？\n\n**研究主题**：功能与机制、工程质量与复用、缺陷与关键质疑\n\n#### 完整回答\n\n作者列出 Agent 查询、派发、状态、轨迹、结果及下载工具，固定补丁能确认服务名和五分钟调用上限。固定 Git 目录只有包清单、补丁、README 和许可，服务端、客户端本体未提交于该树。npm 0.1.0 归档的文件表确认含两个运行入口，但注册表 gitHead 与目录固定提交不同，因此不把发行包实现当作该 Git 修订的源码。\n\n#### 证据与依据\n\n**依据 1 · 作者声明**：[dsh-plugins/ark-managed-agents/README.md:67-85](https://github.com/volcengine/ark-cli/blob/b16731d20d84dcd169dbf61124bc7e274132a265/dsh-plugins/ark-managed-agents/README.md#L67-L85)\n\n作者工具契约和调用超时。\n\n<details>\n<summary>查看原文（19行）</summary>\n\n```text\n## Exposed MCP Tools / 暴露的 MCP 工具\n\nAfter restart, the following tools (prefixed `mcp__ark_ma__`) are available to the model:\n\n重启后模型可使用以下工具（前缀 `mcp__ark_ma__`）：\n\n| Tool / 工具 | Purpose / 用途 |\n|---|---|\n| `ma_list_agents` | List agents in the configured Ark account / 列出账号下的 Agent |\n| `ma_dispatch_task` | Dispatch a task to a specified agent / 向指定 Agent 派发任务 |\n| `ma_get_status` | Poll a running task's status / 查询任务运行状态 |\n| `ma_get_trajectory` | Retrieve a task's execution trajectory (thoughts, tool calls) / 获取任务执行轨迹（思考、工具调用） |\n| `ma_get_result` | Retrieve a completed task's final result / 获取已完成任务的最终结果 |\n| `ma_list_artifacts` | List artifacts produced by a task / 列出任务产生的产物 |\n| `ma_download_artifacts` | Download task artifacts to local disk / 将任务产物下载到本地 |\n\n`toolCallTimeoutMs` is set to 5 minutes (300000 ms) to accommodate long-running agent tasks.\n\n工具调用超时设为 5 分钟（300000 ms），以适配长时间运行的 Agent 任务。\n```\n\n</details>\n\n**依据 2 · 源码核查**：[dsh-plugins/ark-managed-agents/package.json:58-70](https://github.com/volcengine/ark-cli/blob/b16731d20d84dcd169dbf61124bc7e274132a265/dsh-plugins/ark-managed-agents/package.json#L58-L70)\n\n发行文件和运行时入口。\n\n<details>\n<summary>查看原文（13行）</summary>\n\n```text\n  \"files\": [\n    \"lib\",\n    \"client\",\n    \"cordis.patch.yml\",\n    \"README.md\",\n    \"LICENSE\"\n  ],\n  \"exports\": {\n    \".\": \"./lib/index.js\",\n    \"./client\": \"./client/client.js\",\n    \"./mcp-server\": \"./lib/mcp-server.js\",\n    \"./cordis.patch.yml\": \"./cordis.patch.yml\",\n    \"./package.json\": \"./package.json\"\n```\n\n</details>\n\n**依据 3 · 源码核查**：[dsh-plugins/ark-managed-agents/cordis.patch.yml:47-56](https://github.com/volcengine/ark-cli/blob/b16731d20d84dcd169dbf61124bc7e274132a265/dsh-plugins/ark-managed-agents/cordis.patch.yml#L47-L56)\n\n传入环境及五分钟调用上限。\n\n<details>\n<summary>查看原文（10行）</summary>\n\n```text\n        env:\n          ELECTRON_RUN_AS_NODE: '1'\n          ARK_MA_API_KEY: !!js process.env.ARK_MA_API_KEY || ''\n          ARK_API_KEY: !!js process.env.ARK_API_KEY || ''\n          ARK_MA_BASE_URL: !!js process.env.ARK_MA_BASE_URL || ''\n          DSH_HOME: !!js process.env.DSH_HOME || (process.getBuiltinModule('node:path').join(process.env.HOME || process.env.USERPROFILE || '', '.dsh'))\n          HOME: !!js process.env.HOME || ''\n          PATH: !!js process.env.PATH || ''\n        toolCallTimeoutMs: 300000\n        failOnStartupError: false\n```\n\n</details>\n\n#### 缺口\n\n- 固定树缺少服务端实现\n  **影响**：无法确认云任务幂等、取消或下载保护\n  **进一步探讨**：取得精确关联的发行构建后核查同一任务生命周期\n\n<a id=\"research-q03\"></a>\n\n### Q03 · 接入需要哪些资源，失败影响什么？\n\n**研究主题**：依赖、兼容与流程、工程质量与复用、缺陷与关键质疑\n\n#### 完整回答\n\nREADME 要求方舟 AgentKit 账户和授权 API key，并提供设置页或环境变量说明。固定补丁将部分环境配置传给本地进程；实际凭据存储、访问范围、日志及重试还需要发行实现和宿主验证。五分钟是宿主单次调用配置，超时后云任务是否继续、是否持久寻址仍需核对。\n\n#### 证据与依据\n\n**依据 1 · 作者声明**：[dsh-plugins/ark-managed-agents/README.md:51-65](https://github.com/volcengine/ark-cli/blob/b16731d20d84dcd169dbf61124bc7e274132a265/dsh-plugins/ark-managed-agents/README.md#L51-L65)\n\n作者配置与重启要求。\n\n<details>\n<summary>查看原文（15行）</summary>\n\n```text\n**Restart DSH after install.** The MCP server row carries a `config:` entry and only activates on the next host start. After restart, open **Settings → Managed Agents** to configure credentials.\n\n**安装后必须重启 DSH**（MCP 服务在 `config:` 行注册，需重启生效）。重启后打开 **Settings → Managed Agents** 配置凭据。\n\n## Configuration / 配置\n\nConfigure in the UI settings panel (preferred), or via environment variables (used as fallback):\n\n在 UI 设置面板中配置（推荐），或通过环境变量配置（作为兜底）：\n\n| Setting / 设置项 | Env var / 环境变量 | Purpose / 说明 |\n|---|---|---|\n| API Key | `ARK_MA_API_KEY` / `ARK_API_KEY` | Volcengine Ark API key. `ARK_API_KEY` is used as a shared fallback. / 方舟 API Key；`ARK_API_KEY` 作为通用兜底。 |\n| Base URL | `ARK_MA_BASE_URL` | API base URL. Default: `https://ark.cn-beijing.volces.com/api/agentkit`. / API 基础地址，默认指向 cn-beijing AgentKit。 |\n| Default Model | `ARK_MA_MODEL` | Model ID used when an agent does not specify one. / Agent 未指定模型时使用的默认模型 ID。 |\n```\n\n</details>\n\n**依据 2 · 作者声明**：[dsh-plugins/ark-managed-agents/README.md:87-101](https://github.com/volcengine/ark-cli/blob/b16731d20d84dcd169dbf61124bc7e274132a265/dsh-plugins/ark-managed-agents/README.md#L87-L101)\n\n作者宿主、账户与启动条件。\n\n<details>\n<summary>查看原文（15行）</summary>\n\n```text\n## Requirements / 前置条件\n\n- DSH ≥ 0.1.0\n- Node.js ≥ 22.19.0 (ships with DSH)\n- A Volcengine Ark account with Managed Agents (AgentKit) enabled\n- An API key with access to the AgentKit API\n\n## Notes / 说明\n\n- The MCP server runs as a local Node.js subprocess using `process.execPath` with `ELECTRON_RUN_AS_NODE=1`, so it works under both the `dsh` CLI and the DSH desktop app.\n  MCP 服务以本地 Node.js 子进程运行（使用 `process.execPath` + `ELECTRON_RUN_AS_NODE=1`），同时兼容 `dsh` CLI 与桌面版 DSH。\n- Server path is resolved from the DSH profile directory at runtime — no hard-coded absolute paths.\n  服务路径在运行时从 DSH profile 目录解析，不依赖硬编码绝对路径。\n- `failOnStartupError: false` is set so a misconfigured API key does not prevent DSH from starting; configure the key and restart when ready.\n  设置了 `failOnStartupError: false`，API Key 配置错误不会阻止 DSH 启动；填好后重启即可。\n```\n\n</details>\n\n**依据 3 · 源码核查**：[dsh-plugins/ark-managed-agents/cordis.patch.yml:47-56](https://github.com/volcengine/ark-cli/blob/b16731d20d84dcd169dbf61124bc7e274132a265/dsh-plugins/ark-managed-agents/cordis.patch.yml#L47-L56)\n\n环境传递及宿主超时。\n\n<details>\n<summary>查看原文（10行）</summary>\n\n```text\n        env:\n          ELECTRON_RUN_AS_NODE: '1'\n          ARK_MA_API_KEY: !!js process.env.ARK_MA_API_KEY || ''\n          ARK_API_KEY: !!js process.env.ARK_API_KEY || ''\n          ARK_MA_BASE_URL: !!js process.env.ARK_MA_BASE_URL || ''\n          DSH_HOME: !!js process.env.DSH_HOME || (process.getBuiltinModule('node:path').join(process.env.HOME || process.env.USERPROFILE || '', '.dsh'))\n          HOME: !!js process.env.HOME || ''\n          PATH: !!js process.env.PATH || ''\n        toolCallTimeoutMs: 300000\n        failOnStartupError: false\n```\n\n</details>\n\n#### 缺口\n\n- 尚未确认持久运行及云任务取消\n  **影响**：可能产生未核对的任务或费用\n  **进一步探讨**：对测试任务记录任务 ID 并对照宿主退出与云端状态\n\n<a id=\"research-q04\"></a>\n\n### Q04 · 何时值得采用？\n\n**研究主题**：效果与总成本、采用判断、新假设与验证\n\n#### 完整回答\n\n若团队已有稳定可用的方舟 Agent，统一入口可能缩短分发、查看结果和取产物的路径。采用门槛是一次明确的派发、状态重查、结果和指定路径产物验收，以及真实费用与重试行为。现有固定证据适合跟踪，手工使用方舟控制台仍可作为对照流程。\n\n#### 证据与依据\n\n**依据 1 · 作者声明**：[dsh-plugins/ark-managed-agents/README.md:16-23](https://github.com/volcengine/ark-cli/blob/b16731d20d84dcd169dbf61124bc7e274132a265/dsh-plugins/ark-managed-agents/README.md#L16-L23)\n\n作者描述跨端任务流程。\n\n```text\n## Features / 功能\n\n- Browse and search agents in your Ark account without leaving DSH / 在 DSH 内浏览、搜索 Ark 账号下的 Agent\n- Dispatch tasks to any managed agent through the standard MCP tool interface / 通过 MCP 工具向任意 Managed Agent 派发任务\n- Streaming responses with thought-step and tool-call visibility / 流式返回，展示思考步骤与工具调用\n- Long-running task polling with automatic trajectory/result retrieval / 长任务自动轮询，取回完整轨迹与结果\n- List and download agent artifacts / 列出并下载 Agent 产物\n- Per-agent model and parameter overrides preserved from the Ark console / 保留 Ark 控制台配置的模型与参数覆盖\n```\n\n**依据 2 · 作者声明**：[dsh-plugins/ark-managed-agents/README.md:73-92](https://github.com/volcengine/ark-cli/blob/b16731d20d84dcd169dbf61124bc7e274132a265/dsh-plugins/ark-managed-agents/README.md#L73-L92)\n\n需要验证的结果和账户门槛。\n\n<details>\n<summary>查看原文（20行）</summary>\n\n```text\n| Tool / 工具 | Purpose / 用途 |\n|---|---|\n| `ma_list_agents` | List agents in the configured Ark account / 列出账号下的 Agent |\n| `ma_dispatch_task` | Dispatch a task to a specified agent / 向指定 Agent 派发任务 |\n| `ma_get_status` | Poll a running task's status / 查询任务运行状态 |\n| `ma_get_trajectory` | Retrieve a task's execution trajectory (thoughts, tool calls) / 获取任务执行轨迹（思考、工具调用） |\n| `ma_get_result` | Retrieve a completed task's final result / 获取已完成任务的最终结果 |\n| `ma_list_artifacts` | List artifacts produced by a task / 列出任务产生的产物 |\n| `ma_download_artifacts` | Download task artifacts to local disk / 将任务产物下载到本地 |\n\n`toolCallTimeoutMs` is set to 5 minutes (300000 ms) to accommodate long-running agent tasks.\n\n工具调用超时设为 5 分钟（300000 ms），以适配长时间运行的 Agent 任务。\n\n## Requirements / 前置条件\n\n- DSH ≥ 0.1.0\n- Node.js ≥ 22.19.0 (ships with DSH)\n- A Volcengine Ark account with Managed Agents (AgentKit) enabled\n- An API key with access to the AgentKit API\n```\n\n</details>\n\n**依据 3 · 源码核查**：[dsh-plugins/ark-managed-agents/package.json:65-70](https://github.com/volcengine/ark-cli/blob/b16731d20d84dcd169dbf61124bc7e274132a265/dsh-plugins/ark-managed-agents/package.json#L65-L70)\n\nMCP 与客户端发行出口。\n\n```text\n  \"exports\": {\n    \".\": \"./lib/index.js\",\n    \"./client\": \"./client/client.js\",\n    \"./mcp-server\": \"./lib/mcp-server.js\",\n    \"./cordis.patch.yml\": \"./cordis.patch.yml\",\n    \"./package.json\": \"./package.json\"\n```\n\n#### 缺口\n\n- 未见固定版本下真实部署和团队交付记录\n  **影响**：无法判断接入收益或维护负担\n  **进一步探讨**：用非敏感任务逐项对照凭据作用域、流程和费用\n\n## 工程统计\n\n统计范围：git tracked files at exact commit; component scope only；组件：dsh-plugins/ark-managed-agents；内容摘要：2a663dfe917b971ce4f2e9e168ba3d5cf9b02bfbd360a5bd307f5c7d49dbbe6c。sloc 0.3.2，TypeScript 5.9.3。\n\n仅统计 Markdown 和指定的 JavaScript／TypeScript 扩展名；Python 等其他语言不纳入，表格不代表全语言代码规模。\n\n| 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |\n|---|---|---:|---:|---:|---:|---:|\n| .md | source | 1 | 105 | — | — | 1084 |\n\n排除 0 项，解析错误 0 项；默认排除规则是启发式，源文件与打包产物可能重复，不能从行数推算原创量或工时。Markdown 字数与代码行分别计量，未知不填0。\n\n## 能力清单\n\n| 能力 | 主要用途 | 使用条件与边界 |\n| --- | --- | --- |\n| MCP 接入 | 把任务工具接入 DSH | 依赖发行服务实现 |\n| Web 设置 | 作者声明凭据配置入口 | 宿主运行未验收 |\n| 任务和产物 | 作者提供工具契约 | 云端状态与实际产物待验证 |\n\n## 工程亮点\n\n宿主超时非阻断，并约束单次调用；实际服务生命周期待核。\n\n## 验证与边界\n\n- 已检查：作者 README、包清单、源码路径 dsh-plugins/ark-managed-agents/README.md、dsh-plugins/ark-managed-agents/cordis.patch.yml、dsh-plugins/ark-managed-agents/package.json 及固定范围 inventory；组件：dsh-plugins/ark-managed-agents。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。\n- 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。\n- 边界：固定清单、补丁和作者契约，外部包仅检查文件表和发行身份。\n- 下一步：对照任务 ID、云状态、结果、产物和费用。\n"
+    },
+    "artifacts": {
+        "data/runs/2026-12-09-01/volcengine--ark-cli--dsh-plugins-ark-managed-agents/REVIEWED-SOURCE.json": {
+            "content": "{\n  \"repository\": \"volcengine/ark-cli\",\n  \"revision\": \"b16731d20d84dcd169dbf61124bc7e274132a265\",\n  \"component\": \"dsh-plugins/ark-managed-agents\",\n  \"inspected_paths\": [\n    \"dsh-plugins/ark-managed-agents/README.md\",\n    \"dsh-plugins/ark-managed-agents/package.json\",\n    \"README.md\",\n    \"dsh-plugins/ark-managed-agents/cordis.patch.yml\"\n  ],\n  \"research_questions\": {\n    \"goal\": \"方舟任务派发入口和固定材料到底能确认什么？\",\n    \"questions\": [\n      {\n        \"id\": \"Q01\",\n        \"question\": \"DSH 如何挂载方舟入口？\",\n        \"topics\": [\n          \"scenario\",\n          \"mechanism\",\n          \"contribution\"\n        ],\n        \"answer\": \"面向已有方舟托管 Agent 的团队，补丁计划在同一 DSH 中连接云任务。固定配置插入插件和宿主 MCP 客户端，以当前 Node 或 Electron 进程路径启动独立 stdio 服务，通过 profile 等候选位置解析包子路径。服务启动失败被设置为非阻断，不能据此判断工具就绪。\",\n        \"evidence\": [\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"dsh-plugins/ark-managed-agents/package.json\",\n            \"line_start\": 24,\n            \"line_end\": 35,\n            \"observation\": \"Web 设置与 bundle 声明。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"dsh-plugins/ark-managed-agents/cordis.patch.yml\",\n            \"line_start\": 26,\n            \"line_end\": 46,\n            \"observation\": \"MCP 注册行、进程与入口解析。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"dsh-plugins/ark-managed-agents/cordis.patch.yml\",\n            \"line_start\": 47,\n            \"line_end\": 56,\n            \"observation\": \"环境配置和启动条件。\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"未运行 DSH Host\",\n            \"impact\": \"无法确认当前 profile 的客户端实际加载\",\n            \"next_step\": \"在隔离 profile 验证入口、子进程和工具发现\"\n          }\n        ],\n        \"status\": \"partial\"\n      },\n      {\n        \"id\": \"Q02\",\n        \"question\": \"任务与产物接口可核对到哪一层？\",\n        \"topics\": [\n          \"mechanism\",\n          \"engineering\",\n          \"limitations\"\n        ],\n        \"answer\": \"作者列出 Agent 查询、派发、状态、轨迹、结果及下载工具，固定补丁能确认服务名和五分钟调用上限。固定 Git 目录只有包清单、补丁、README 和许可，服务端、客户端本体未提交于该树。npm 0.1.0 归档的文件表确认含两个运行入口，但注册表 gitHead 与目录固定提交不同，因此不把发行包实现当作该 Git 修订的源码。\",\n        \"evidence\": [\n          {\n            \"kind\": \"author_claim\",\n            \"source_path\": \"dsh-plugins/ark-managed-agents/README.md\",\n            \"line_start\": 67,\n            \"line_end\": 85,\n            \"observation\": \"作者工具契约和调用超时。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"dsh-plugins/ark-managed-agents/package.json\",\n            \"line_start\": 58,\n            \"line_end\": 70,\n            \"observation\": \"发行文件和运行时入口。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"dsh-plugins/ark-managed-agents/cordis.patch.yml\",\n            \"line_start\": 47,\n            \"line_end\": 56,\n            \"observation\": \"传入环境及五分钟调用上限。\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"固定树缺少服务端实现\",\n            \"impact\": \"无法确认云任务幂等、取消或下载保护\",\n            \"next_step\": \"取得精确关联的发行构建后核查同一任务生命周期\"\n          }\n        ],\n        \"status\": \"partial\"\n      },\n      {\n        \"id\": \"Q03\",\n        \"question\": \"接入需要哪些资源，失败影响什么？\",\n        \"topics\": [\n          \"dependencies\",\n          \"engineering\",\n          \"limitations\"\n        ],\n        \"answer\": \"README 要求方舟 AgentKit 账户和授权 API key，并提供设置页或环境变量说明。固定补丁将部分环境配置传给本地进程；实际凭据存储、访问范围、日志及重试还需要发行实现和宿主验证。五分钟是宿主单次调用配置，超时后云任务是否继续、是否持久寻址仍需核对。\",\n        \"evidence\": [\n          {\n            \"kind\": \"author_claim\",\n            \"source_path\": \"dsh-plugins/ark-managed-agents/README.md\",\n            \"line_start\": 51,\n            \"line_end\": 65,\n            \"observation\": \"作者配置与重启要求。\"\n          },\n          {\n            \"kind\": \"author_claim\",\n            \"source_path\": \"dsh-plugins/ark-managed-agents/README.md\",\n            \"line_start\": 87,\n            \"line_end\": 101,\n            \"observation\": \"作者宿主、账户与启动条件。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"dsh-plugins/ark-managed-agents/cordis.patch.yml\",\n            \"line_start\": 47,\n            \"line_end\": 56,\n            \"observation\": \"环境传递及宿主超时。\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"尚未确认持久运行及云任务取消\",\n            \"impact\": \"可能产生未核对的任务或费用\",\n            \"next_step\": \"对测试任务记录任务 ID 并对照宿主退出与云端状态\"\n          }\n        ],\n        \"status\": \"partial\"\n      },\n      {\n        \"id\": \"Q04\",\n        \"question\": \"何时值得采用？\",\n        \"topics\": [\n          \"cost\",\n          \"adoption\",\n          \"hypothesis\"\n        ],\n        \"answer\": \"若团队已有稳定可用的方舟 Agent，统一入口可能缩短分发、查看结果和取产物的路径。采用门槛是一次明确的派发、状态重查、结果和指定路径产物验收，以及真实费用与重试行为。现有固定证据适合跟踪，手工使用方舟控制台仍可作为对照流程。\",\n        \"evidence\": [\n          {\n            \"kind\": \"author_claim\",\n            \"source_path\": \"dsh-plugins/ark-managed-agents/README.md\",\n            \"line_start\": 16,\n            \"line_end\": 23,\n            \"observation\": \"作者描述跨端任务流程。\"\n          },\n          {\n            \"kind\": \"author_claim\",\n            \"source_path\": \"dsh-plugins/ark-managed-agents/README.md\",\n            \"line_start\": 73,\n            \"line_end\": 92,\n            \"observation\": \"需要验证的结果和账户门槛。\"\n          },\n          {\n            \"kind\": \"source_inspection\",\n            \"source_path\": \"dsh-plugins/ark-managed-agents/package.json\",\n            \"line_start\": 65,\n            \"line_end\": 70,\n            \"observation\": \"MCP 与客户端发行出口。\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"未见固定版本下真实部署和团队交付记录\",\n            \"impact\": \"无法判断接入收益或维护负担\",\n            \"next_step\": \"用非敏感任务逐项对照凭据作用域、流程和费用\"\n          }\n        ],\n        \"status\": \"partial\"\n      }\n    ]\n  },\n  \"files\": [\n    {\n      \"path\": \"dsh-plugins/ark-managed-agents/README.md\",\n      \"content\": \"# @volcengine/ark-managed-agents\\n\\nA [DeepSeek Harness (DSH)](https://github.com/deepseek-ai/deepseek-harness) plugin that integrates [Volcengine Ark Managed Agents](https://www.volcengine.com/product/ark) (AgentKit/Coze-style cloud agents) into the DSH chat UI. After install and an API key, you can browse your Ark managed agents and dispatch long-running agent tasks directly from DSH via MCP tools.\\n\\n火山方舟 Managed Agents 插件。将方舟云端托管 Agent（AgentKit/Coze 风格）接入 DSH 对话界面；安装并配置 API Key 后，即可在 DSH 中浏览你的 Managed Agent、通过 MCP 工具派发长任务、取回执行轨迹与产物。\\n\\nThis package ships two runtime pieces:\\n\\n本插件包含两部分：\\n\\n- **Server** — A cordis plugin that launches a local stdio MCP server, exposing Ark Managed Agents operations as MCP tools (`mcp__ark_ma__*`).\\n  服务端：cordis 插件，启动本地 stdio MCP 服务，将 Ark Managed Agents 操作暴露为 MCP 工具（`mcp__ark_ma__*`）。\\n- **Client UI** — A web-profile injection that adds a **Managed Agents** settings section under **Settings** for API key, base URL and default model configuration.\\n  客户端 UI：web profile 注入，在设置页新增 **Managed Agents** 区块，用于配置 API Key、Base URL 和默认模型。\\n\\n## Features / 功能\\n\\n- Browse and search agents in your Ark account without leaving DSH / 在 DSH 内浏览、搜索 Ark 账号下的 Agent\\n- Dispatch tasks to any managed agent through the standard MCP tool interface / 通过 MCP 工具向任意 Managed Agent 派发任务\\n- Streaming responses with thought-step and tool-call visibility / 流式返回，展示思考步骤与工具调用\\n- Long-running task polling with automatic trajectory/result retrieval / 长任务自动轮询，取回完整轨迹与结果\\n- List and download agent artifacts / 列出并下载 Agent 产物\\n- Per-agent model and parameter overrides preserved from the Ark console / 保留 Ark 控制台配置的模型与参数覆盖\\n\\n## Install / 安装\\n\\n### From npm (recommended / 推荐)\\n\\n```sh\\nnpx -y @deepseek-ai/dsh plugin --profile web add @volcengine/ark-managed-agents\\n```\\n\\n### From GitHub Release\\n\\n```sh\\nnpx -y @deepseek-ai/dsh plugin --profile web add https://github.com/volcengine/ark-cli/releases/download/dsh-plugins%2Fv0.1.0/ark-managed-agents.tgz\\n```\\n\\n### Via awesome-dsh-plugin registry\\n\\n```sh\\nnpx -y @deepseek-ai/dsh plugin --profile web add volcengine/ark-cli#ark-managed-agents\\n```\\n\\n### From a local clone (development / 开发用)\\n\\n```sh\\nnpx -y @deepseek-ai/dsh plugin --profile web add ./dsh-plugins/ark-managed-agents\\n```\\n\\n**Restart DSH after install.** The MCP server row carries a `config:` entry and only activates on the next host start. After restart, open **Settings → Managed Agents** to configure credentials.\\n\\n**安装后必须重启 DSH**（MCP 服务在 `config:` 行注册，需重启生效）。重启后打开 **Settings → Managed Agents** 配置凭据。\\n\\n## Configuration / 配置\\n\\nConfigure in the UI settings panel (preferred), or via environment variables (used as fallback):\\n\\n在 UI 设置面板中配置（推荐），或通过环境变量配置（作为兜底）：\\n\\n| Setting / 设置项 | Env var / 环境变量 | Purpose / 说明 |\\n|---|---|---|\\n| API Key | `ARK_MA_API_KEY` / `ARK_API_KEY` | Volcengine Ark API key. `ARK_API_KEY` is used as a shared fallback. / 方舟 API Key；`ARK_API_KEY` 作为通用兜底。 |\\n| Base URL | `ARK_MA_BASE_URL` | API base URL. Default: `https://ark.cn-beijing.volces.com/api/agentkit`. / API 基础地址，默认指向 cn-beijing AgentKit。 |\\n| Default Model | `ARK_MA_MODEL` | Model ID used when an agent does not specify one. / Agent 未指定模型时使用的默认模型 ID。 |\\n\\n## Exposed MCP Tools / 暴露的 MCP 工具\\n\\nAfter restart, the following tools (prefixed `mcp__ark_ma__`) are available to the model:\\n\\n重启后模型可使用以下工具（前缀 `mcp__ark_ma__`）：\\n\\n| Tool / 工具 | Purpose / 用途 |\\n|---|---|\\n| `ma_list_agents` | List agents in the configured Ark account / 列出账号下的 Agent |\\n| `ma_dispatch_task` | Dispatch a task to a specified agent / 向指定 Agent 派发任务 |\\n| `ma_get_status` | Poll a running task's status / 查询任务运行状态 |\\n| `ma_get_trajectory` | Retrieve a task's execution trajectory (thoughts, tool calls) / 获取任务执行轨迹（思考、工具调用） |\\n| `ma_get_result` | Retrieve a completed task's final result / 获取已完成任务的最终结果 |\\n| `ma_list_artifacts` | List artifacts produced by a task / 列出任务产生的产物 |\\n| `ma_download_artifacts` | Download task artifacts to local disk / 将任务产物下载到本地 |\\n\\n`toolCallTimeoutMs` is set to 5 minutes (300000 ms) to accommodate long-running agent tasks.\\n\\n工具调用超时设为 5 分钟（300000 ms），以适配长时间运行的 Agent 任务。\\n\\n## Requirements / 前置条件\\n\\n- DSH ≥ 0.1.0\\n- Node.js ≥ 22.19.0 (ships with DSH)\\n- A Volcengine Ark account with Managed Agents (AgentKit) enabled\\n- An API key with access to the AgentKit API\\n\\n## Notes / 说明\\n\\n- The MCP server runs as a local Node.js subprocess using `process.execPath` with `ELECTRON_RUN_AS_NODE=1`, so it works under both the `dsh` CLI and the DSH desktop app.\\n  MCP 服务以本地 Node.js 子进程运行（使用 `process.execPath` + `ELECTRON_RUN_AS_NODE=1`），同时兼容 `dsh` CLI 与桌面版 DSH。\\n- Server path is resolved from the DSH profile directory at runtime — no hard-coded absolute paths.\\n  服务路径在运行时从 DSH profile 目录解析，不依赖硬编码绝对路径。\\n- `failOnStartupError: false` is set so a misconfigured API key does not prevent DSH from starting; configure the key and restart when ready.\\n  设置了 `failOnStartupError: false`，API Key 配置错误不会阻止 DSH 启动；填好后重启即可。\\n\\n## License\\n\\nApache-2.0 © 2025-2026 Beijing Volcano Engine Technology Co., Ltd.\\n\"\n    },\n    {\n      \"path\": \"dsh-plugins/ark-managed-agents/package.json\",\n      \"content\": \"{\\n  \\\"name\\\": \\\"@volcengine/ark-managed-agents\\\",\\n  \\\"version\\\": \\\"0.1.0\\\",\\n  \\\"description\\\": \\\"Volcengine Ark Managed Agents plugin for DeepSeek Harness (DSH): a Managed Agents settings tab plus tools to dispatch tasks to Ark cloud Managed Agents and retrieve their trajectory, result, and artifacts.\\\",\\n  \\\"type\\\": \\\"module\\\",\\n  \\\"license\\\": \\\"Apache-2.0\\\",\\n  \\\"author\\\": \\\"Beijing Volcano Engine Technology Co., Ltd.\\\",\\n  \\\"homepage\\\": \\\"https://www.volcengine.com/product/ark\\\",\\n  \\\"main\\\": \\\"./lib/index.js\\\",\\n  \\\"keywords\\\": [\\n    \\\"deepseek-harness\\\",\\n    \\\"dsh\\\",\\n    \\\"dsh-plugin\\\",\\n    \\\"dsh-bundle\\\",\\n    \\\"cordis-plugin\\\",\\n    \\\"ark\\\",\\n    \\\"volcengine\\\",\\n    \\\"managed-agents\\\",\\n    \\\"mcp\\\"\\n  ],\\n  \\\"engines\\\": {\\n    \\\"node\\\": \\\"^22.19.0 || >=24\\\"\\n  },\\n  \\\"dsh\\\": {\\n    \\\"plugin\\\": true,\\n    \\\"kind\\\": \\\"server\\\",\\n    \\\"bundle\\\": {\\n      \\\"patch\\\": \\\"./cordis.patch.yml\\\"\\n    },\\n    \\\"client\\\": {\\n      \\\"inject\\\": [\\n        \\\"@deepseek-ai/dsh-client-ui-settings\\\"\\n      ],\\n      \\\"platform\\\": \\\"web\\\"\\n    }\\n  },\\n  \\\"repository\\\": {\\n    \\\"type\\\": \\\"git\\\",\\n    \\\"url\\\": \\\"https://github.com/volcengine/ark-cli.git\\\",\\n    \\\"directory\\\": \\\"dsh-plugins/ark-managed-agents\\\"\\n  },\\n  \\\"scripts\\\": {\\n    \\\"build\\\": \\\"tsc -p tsconfig.json\\\",\\n    \\\"prepare\\\": \\\"tsc -p tsconfig.json\\\"\\n  },\\n  \\\"devDependencies\\\": {\\n    \\\"@types/node\\\": \\\"^22.20.1\\\",\\n    \\\"typescript\\\": \\\"^5.9.3\\\"\\n  },\\n  \\\"peerDependencies\\\": {\\n    \\\"@deepseek-ai/cordis\\\": \\\"^4.0.1\\\"\\n  },\\n  \\\"peerDependenciesMeta\\\": {\\n    \\\"@deepseek-ai/cordis\\\": {\\n      \\\"optional\\\": true\\n    }\\n  },\\n  \\\"files\\\": [\\n    \\\"lib\\\",\\n    \\\"client\\\",\\n    \\\"cordis.patch.yml\\\",\\n    \\\"README.md\\\",\\n    \\\"LICENSE\\\"\\n  ],\\n  \\\"exports\\\": {\\n    \\\".\\\": \\\"./lib/index.js\\\",\\n    \\\"./client\\\": \\\"./client/client.js\\\",\\n    \\\"./mcp-server\\\": \\\"./lib/mcp-server.js\\\",\\n    \\\"./cordis.patch.yml\\\": \\\"./cordis.patch.yml\\\",\\n    \\\"./package.json\\\": \\\"./package.json\\\"\\n  }\\n}\\n\"\n    },\n    {\n      \"path\": \"README.md\",\n      \"content\": \"<div align=\\\"center\\\">\\n\\n# Ark CLI\\n\\n**给你的 AI Agent 赋予火山方舟的全部能力**\\n\\n[![npm](https://img.shields.io/npm/v/@volcengine/ark-cli?color=brightgreen&label=npm)](https://www.npmjs.com/package/@volcengine/ark-cli)\\n[![license](https://img.shields.io/badge/license-Apache--2.0-blue)](./LICENSE)\\n[![node](https://img.shields.io/badge/node-%3E%3D16-brightgreen)](https://nodejs.org)\\n\\n火山方舟模型、生成、多模态理解、Plan、精调、部署、用量、账单和诊断能力，都可以通过 Ark CLI + Skills 交给 Claude Code、OpenCode、Codex 等本地 Agent 调用。\\n\\n[安装并在当前终端生效](#安装与初始化)。\\n\\n</div>\\n\\n---\\n\\n## Ark CLI 能做什么\\n\\n让你的 AI Agent 具备这些方舟能力，并能在复杂任务中组合调用：\\n\\n- **模型调用**：文本对话、多模态输入、流式输出、多轮接续\\n- **图片 / 视频生成**：Seedream 生图、Seedance 生视频，产物自动下载到本地\\n- **多模态理解**：OCR、视频总结、语音转写、字幕打轴、文档字段抽取\\n- **Plan 管理**：Agent Plan / Coding Plan 查询、购买、续费、团队席位管理\\n- **Agent 接入**：安装 Ark Skills，配置 Harness / MCP，让本地 Agent 调用方舟能力\\n- **模型生产**：精调任务、自定义模型、训练状态跟踪\\n- **服务上线**：基础模型或自定义模型一键部署为 Endpoint\\n- **治理闭环**：Usage、Billing、Doctor、监控指标和错误码诊断\\n\\n## 为什么需要 Ark CLI\\n\\nArk CLI 不是让你记住更多命令，而是把火山方舟 MaaS 平台能力变成 Agent 可以调用的工具箱。\\n\\n```text\\n消费链路:\\n选择模型\\n  -> 开通 Plan 或部署模型\\n  -> 接入本地 Agent / Harness\\n  -> 调用、理解、生成\\n  -> 查看用量、账单、监控和诊断结果\\n\\n生产链路:\\n准备数据\\n  -> 创建精调任务\\n  -> 得到自定义模型\\n  -> 部署成 Endpoint\\n  -> 回到消费链路继续使用\\n```\\n\\n## 安装与初始化\\n\\n下面是一条 Zsh 安装命令，包含安装、入口验证和当前终端生效。Bash 将\\n`--activate-shell zsh` 换成 `--activate-shell bash`。不同产品使用独立 prefix，避免同名入口冲突：\\n\\n```shell\\n{\\n  _arkcli_script=$(curl -fsS 'https://lf3-static.bytednsdoc.com/obj/eden-cn/psjryh/ljhwZthlaukjlkulzlp/prod/install.sh') &&\\n  _arkcli_activation=$(printf '%s\\\\n' \\\"$_arkcli_script\\\" | sh -s -- \\\\\\n    --activate-shell zsh --install-npm @volcengine/ark-cli@latest) &&\\n  eval \\\"$_arkcli_activation\\\"\\n}\\n```\\n\\nPowerShell 使用：\\n\\n```powershell\\n& {\\n  $saved = $env:ARKCLI_INSTALL_NPM\\n  try {\\n    $env:ARKCLI_INSTALL_NPM = '@volcengine/ark-cli@latest'\\n    Invoke-Expression ((Invoke-WebRequest -UseBasicParsing 'https://lf3-static.bytednsdoc.com/obj/eden-cn/psjryh/ljhwZthlaukjlkulzlp/prod/install.ps1').Content)\\n  } finally { $env:ARKCLI_INSTALL_NPM = $saved }\\n}\\n```\\n\\n可指定旧版本降级，包括没有入口激活命令的历史包。安装器保留或下载经过校验的临时当前程序激活旧目标；新包可直接激活，兼容禁用 lifecycle scripts。临时程序完成后清理，运行中的 helper/exp 继续到退出。可通过 ARKCLI_NPM_PREFIX 和 ARKCLI_NPM_REGISTRY 指定 prefix 与 registry。\\n\\n安装流程通过受管入口选择真实产品二进制。当前终端下一条 `arkcli` 和加载配置的\\n新终端使用这个入口；用户自定义 alias/function 保留。原样 `npm i -g ...` 仍可安装，\\n任意混装后的当前父终端切换由上面的完整安装命令负责。\\n\\n安装后确认入口并初始化：\\n\\n```shell\\narkcli --version\\n\\n# 登录火山方舟\\narkcli auth login volc-sso\\narkcli auth status\\n\\n# 同步 Ark Skills 到本地 Agent\\narkcli +connect\\n```\\n\\n公网 npm 会随主包安装当前平台的二进制和 Skills。在交互式终端直接执行 `npm install -g` 时，安装脚本会运行 `arkcli +connect` 并显示结果（前提是 npm 允许该包运行安装脚本）。npm 12 默认阻止未授权脚本时，可在本次安装加 `--allow-scripts=@volcengine/ark-cli`，或直接在安装后运行 `arkcli +connect`。只想跳过自动同步可加 `--ignore-scripts`；跳过自动同步后也可以手动运行 `arkcli +connect`。`arkcli +connect --refresh` 先校验本地 Skills，缺失或损坏时从 npm 获取当前版本的平台子包进行修复。\\n\\n无浏览器环境，例如远程开发机、CI 或 Agent 沙箱：\\n\\n```shell\\narkcli auth login --no-browser\\narkcli auth login --no-browser --code <授权码>\\n```\\n\\n## 一次完整任务可以这样开始\\n\\n你可以直接告诉 Agent 一个目标：\\n\\n```text\\n帮我选择一个适合图文理解的模型，配置到本地 Agent，\\n然后用它总结一段视频，并告诉我本月用了多少 token。\\n```\\n\\nAgent 可以通过 Ark CLI 串起完整流程：\\n\\n```text\\narkcli models search\\n  -> arkcli plans get / arkcli plans model-list\\n  -> arkcli +connect / arkcli helper configure\\n  -> arkcli +understand video-summary\\n  -> arkcli usage stats / arkcli billing list\\n```\\n\\n用户描述目标，Agent 负责选择命令、调用方舟能力、汇总结果。\\n\\n## 常用任务\\n\\n### 选择并调用模型\\n\\n```shell\\narkcli +chat \\\"总结一下 RAG 的核心思想\\\"\\n\\narkcli +chat --input @photo.jpg \\\"描述这张图片\\\"\\n\\narkcli +understand video-summary --input @demo.mp4 \\\"按章节总结这个视频\\\"\\n\\narkcli +gen \\\"生成一张未来城市海报\\\"\\n```\\n\\n### 开通和管理 Plan\\n\\n```shell\\n# 查看当前账号持有哪些套餐\\narkcli plans get\\n\\n# 查看 Plan 支持哪些模型\\narkcli plans model-list --plan agent-plan\\n\\n# 查看团队版席位\\narkcli plans team seat-list --plan agent-plan-team\\n\\n# 查看本机 Agent 上 Plan 相关能力状态\\narkcli plans harness-status\\n\\n# 购买或续费前先查看参数\\narkcli plans buy --help\\narkcli plans renew --help\\n```\\n\\n`plans buy` / `plans renew` 是计费操作，Ark CLI 会先展示协议和确认步骤，不会默认直接扣款。\\n\\n### 接入方舟服务能力\\n\\n`+connect` 安装 Ark Skills，让 Agent 知道有哪些方舟任务可以做。`helper` 配置 Harness / MCP / Plan，让 Agent 真正接上模型和工具能力。\\n\\n```shell\\n# 查看会检测到哪些本地 Agent\\narkcli +connect list\\n\\n# 安装 Ark Skills\\narkcli +connect\\n\\n# 清理已注入的 Ark Skills\\narkcli +connect uninstall\\n\\n# 查看 Harness / Agent 配置状态\\narkcli helper list\\n\\n# 给当前 Agent 注入 MCP 工具能力\\narkcli helper mcp\\n\\n# 配置指定 Harness，并同步注入 MCP\\narkcli helper configure codex --with-mcp\\n```\\n\\n`arkcli +connect uninstall` 会清理注入到本地 Agent 的 `ark-` / `arkcli-` 前缀 Skills，适合想恢复干净 Agent 环境、或担心 Skills 过多影响 Agent 路由时使用。它不会卸载 `arkcli` 命令本身。\\n\\n### 生产模型\\n\\n```shell\\narkcli train finetune --help\\narkcli train finetune capability get --model <model> --version <version>\\narkcli train finetune create --help\\narkcli train finetune watch <job-id>\\n```\\n\\n### 上线服务\\n\\n```shell\\narkcli +deploy --name my-endpoint --model doubao-seed-2-0-pro-260215 --dry-run\\narkcli +deploy --name my-endpoint --model doubao-seed-2-0-pro-260215\\narkcli infer endpoint list\\narkcli infer endpoint get <endpoint-id>\\n```\\n\\n### 管成本、状态和健康\\n\\n```shell\\narkcli usage plan\\narkcli usage stats --start 2026-07-01 --mine\\narkcli billing list --start 2026-07\\narkcli billing list --start 2026-07 --endpoint ep-xxx\\n\\narkcli doctor\\narkcli doctor model <model-name>\\narkcli doctor infer-endpoint <endpoint-id>\\narkcli doctor metrics request.qpm\\narkcli doctor error ContentRiskBlocked\\n```\\n\\n`doctor` 默认是只读诊断，不会修改资源。需要修复时会通过确认流程执行。\\n\\n## 命令入口\\n\\n| 任务 | 命令 |\\n|---|---|\\n| 对话和多模态推理 | `arkcli +chat` |\\n| 图片 / 视频生成 | `arkcli +gen` |\\n| OCR、视频总结、语音转写、文档抽取 | `arkcli +understand` |\\n| 模型查询 | `arkcli models` |\\n| Plan / 套餐管理 | `arkcli plans` |\\n| Agent 接入和 Harness 配置 | `arkcli +connect`, `arkcli helper` |\\n| 精调任务 | `arkcli train finetune` |\\n| 一键部署 Endpoint | `arkcli +deploy` |\\n| Endpoint 管理 | `arkcli infer endpoint` |\\n| 用量查询 | `arkcli usage` |\\n| 账单查询 | `arkcli billing` |\\n| 诊断和自助排障 | `arkcli doctor` |\\n\\n每个命令都自带帮助：\\n\\n```shell\\narkcli +chat --help\\narkcli +gen --help\\narkcli +understand --help\\narkcli +deploy --help\\narkcli plans --help\\narkcli doctor --help\\n```\\n\\n## 认证\\n\\n推荐使用火山 SSO：\\n\\n```shell\\narkcli auth login volc-sso\\n```\\n\\n登录后 Ark CLI 会自动完成身份、profile 和 API Key 配置。你通常不需要手动复制密钥。\\n\\n```shell\\narkcli auth status\\narkcli auth apikey\\narkcli auth logout\\n```\\n\\n## 配置\\n\\n```shell\\n# 查看当前 profile\\narkcli profile show\\n\\n# 列出所有 profile\\narkcli profile list\\n\\n# 切换 profile\\narkcli profile use <profile-name>\\n```\\n\\n更多 profile 管理能力可查看 `arkcli profile --help`。\\n\\n## AI Agent Skills\\n\\n本仓库的 [`skills/`](https://github.com/volcengine/ark-cli/tree/main/skills) 收录了 Ark CLI 内置的 Agent Skills。执行：\\n\\n```shell\\narkcli +connect\\n```\\n\\nArk CLI 会把这些 Skills 安装到本机 Agent，使 Agent 能通过自然语言调用火山方舟能力，包括对话、多模态理解、图片视频生成、模型查询、Plan 管理、Endpoint 部署、精调、用量、账单和诊断。\\n\\n## 用户交流群\\n\\n扫码加入 Ark CLI 飞书用户交流群，获取使用答疑、问题排查、Bug 反馈和使用经验交流支持。你可以在群里咨询安装、登录、模型调用、Skill 使用、版本升级等问题，也欢迎反馈 GitHub Issues 中未覆盖的异常。\\n\\n请勿在群内发送 API Key、AK/SK、Token 等敏感信息。对于可稳定复现的 Bug，建议同步提交 GitHub Issue，便于跟踪和修复。\\n\\n<img src=\\\"./assets/lark-user-group.png\\\" width=\\\"360\\\" alt=\\\"Ark CLI 飞书用户交流群二维码\\\" />\\n\\n## 链接\\n\\n- 火山方舟：<https://www.volcengine.com/product/ark>\\n- npm：<https://www.npmjs.com/package/@volcengine/ark-cli>\\n- GitHub Releases：<https://github.com/volcengine/ark-cli/releases>\\n- 内置 Skills：<https://github.com/volcengine/ark-cli/tree/main/skills>\\n\\n## Changelog\\n\\nRelease notes live in [GitHub Releases](https://github.com/volcengine/ark-cli/releases).\\n\\n## License\\n\\n[Apache-2.0](./LICENSE)\\n\"\n    },\n    {\n      \"path\": \"dsh-plugins/ark-managed-agents/cordis.patch.yml\",\n      \"content\": \"# Copyright (c) 2025-2026 Beijing Volcano Engine Technology Co., Ltd.\\n# SPDX-License-Identifier: Apache-2.0\\n# ============================================================================\\n# ark-managed-agents — DeepSeek Harness bundle patch\\n#\\n# Inserts two rows:\\n#  1. @volcengine/ark-managed-agents — this package's own node half, so DSH\\n#     mounts its fiber and serves the client face (the \\\"Managed Agents\\\"\\n#     settings tab).\\n#  2. @volcengine/ark-managed-agents-mcp — an @deepseek-ai/dsh-mcp-client\\n#     instance (the MCP bridge ships with DSH) that spawns the bundled stdio\\n#     MCP server (lib/mcp-server.js), exposing the Managed-Agents task tools\\n#     to the agent as mcp__ark_ma__ma_dispatch_task / ma_get_status /\\n#     ma_get_trajectory / ma_get_result / ma_list_agents /\\n#     ma_list_artifacts / ma_download_artifacts.\\n#\\n# Because the mcp-client row carries `config:`, the tools activate on the next\\n# Host start (not via live hot-mount).\\n#\\n# command uses process.execPath (the running node/Electron binary) with\\n# ELECTRON_RUN_AS_NODE so it works under both `dsh` (system node) and the\\n# desktop app. The server path is resolved from the profile (loader.filename\\n# lives in the profile dir) so it works wherever the package is installed.\\n# ============================================================================\\n\\n- insert:\\n    - id: '@volcengine/ark-managed-agents'\\n      name: '@volcengine/ark-managed-agents'\\n\\n    - id: '@volcengine/ark-managed-agents-mcp'\\n      name: '@deepseek-ai/dsh-mcp-client'\\n      config:\\n        serverName: ark_ma\\n        transport: stdio\\n        command: !!js process.execPath\\n        args:\\n          - !!js >-\\n              (function(){ var M=process.getBuiltinModule('node:module'); var a=[];\\n              try{ if(typeof baseUrl!=='undefined'&&baseUrl) a.push(baseUrl); }catch(e){}\\n              try{ if(typeof loader!=='undefined'&&loader&&loader.filename) a.push(loader.filename); }catch(e){}\\n              try{ if(typeof loader!=='undefined'&&loader&&loader.url) a.push(loader.url); }catch(e){}\\n              try{ a.push(dshHomePath('profiles','web','package.json')); }catch(e){}\\n              try{ a.push(process.cwd()+'/'); }catch(e){}\\n              var spec='@volcengine/ark-managed-agents/mcp-server';\\n              for(var i=0;i<a.length;i++){ try{ return M.createRequire(a[i]).resolve(spec); }catch(e){} }\\n              throw new Error('@volcengine/ark-managed-agents: cannot resolve mcp-server from '+JSON.stringify(a)); })()\\n        env:\\n          ELECTRON_RUN_AS_NODE: '1'\\n          ARK_MA_API_KEY: !!js process.env.ARK_MA_API_KEY || ''\\n          ARK_API_KEY: !!js process.env.ARK_API_KEY || ''\\n          ARK_MA_BASE_URL: !!js process.env.ARK_MA_BASE_URL || ''\\n          DSH_HOME: !!js process.env.DSH_HOME || (process.getBuiltinModule('node:path').join(process.env.HOME || process.env.USERPROFILE || '', '.dsh'))\\n          HOME: !!js process.env.HOME || ''\\n          PATH: !!js process.env.PATH || ''\\n        toolCallTimeoutMs: 300000\\n        failOnStartupError: false\\n\"\n    }\n  ],\n  \"inventory\": {\n    \"schema_version\": 1,\n    \"revision\": \"b16731d20d84dcd169dbf61124bc7e274132a265\",\n    \"component\": \"dsh-plugins/ark-managed-agents\",\n    \"coverage\": \"git tracked files at exact commit; component scope only\",\n    \"omitted_non_regular\": [],\n    \"tools\": {\n      \"loc\": {\n        \"name\": \"sloc\",\n        \"version\": \"0.3.2\",\n        \"command\": \"node node_modules/sloc/bin/sloc --format json --details <selected-files-directory>\"\n      },\n      \"parser\": {\n        \"name\": \"typescript\",\n        \"version\": \"5.9.3\"\n      }\n    },\n    \"content_digest\": \"2a663dfe917b971ce4f2e9e168ba3d5cf9b02bfbd360a5bd307f5c7d49dbbe6c\",\n    \"groups\": [\n      {\n        \"extension\": \".md\",\n        \"role\": \"source\",\n        \"files\": 1,\n        \"lines\": 105,\n        \"words\": 1084\n      }\n    ],\n    \"excluded\": [],\n    \"skills\": {\n      \"entry_candidates\": [],\n      \"non_example_candidates\": 0,\n      \"status\": \"ownership_and_runtime_registration_require_review\"\n    },\n    \"capabilities\": {\n      \"agents\": [],\n      \"tools\": [],\n      \"commands\": [],\n      \"events\": [],\n      \"timers\": [],\n      \"ui\": []\n    },\n    \"capability_summary\": {\n      \"agents\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"tools\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"commands\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"events\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"timers\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"ui\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      }\n    },\n    \"parse_errors\": [],\n    \"limitations\": [\n      \"LOC uses pinned sloc total; comment and source counts can overlap. Files use visible synthetic staging names because sloc ignores dot-prefixed paths; Markdown is staged as HTML for total lines only, and cjs/mts/cts are staged as js/ts because CLI aliases are ineffective.\",\n      \"Markdown words: one Han character or one contiguous non-Han letter/number word; markup and fenced code included.\",\n      \"Generated/vendor exclusions are heuristics; manually identify copied or bundled third-party code.\",\n      \"Agent counts are preset-definition candidates, not AGENTS.md, prompt roles, spawned instances or runtime availability.\",\n      \"Zero static candidates means not detected, not confirmed absent. YAML/JSON preset composition, aliases, dynamic factories and external providers need manual review.\"\n    ]\n  }\n}\n",
+            "sha256": "a7b64f496ba5604a2c33c1c2e590e98a55cb5f9e91aa0b03ed79886e1715efed"
+        }
+    },
+    "unavailable_artifacts": []
+}

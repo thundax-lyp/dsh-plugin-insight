@@ -1,0 +1,45 @@
+{
+    "repository": "killher1/dsh-claude-preset",
+    "repository_id": 1466591246,
+    "captured_at": "2026-12-09T02:26:15.955Z",
+    "window_start": "2026-11-09T02:26:15.955Z",
+    "stars": 118,
+    "pushed_at": "2026-12-07T12:03:42Z",
+    "issues": {
+        "open": 0,
+        "closed": 6,
+        "created_30d": 6,
+        "closed_30d": 6,
+        "updated_30d": 6
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-08T23:47:17.805Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "364f400656115944900292d049eddf78cd58208e",
+        "blob_sha": "a275a64244746e9b1d5bada6f7a1b63e5cafccfd",
+        "errors_blob_sha": "934beb8ba858533bb350fca9d988fdd09237d27b",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-claude-preset",
+        "captured_at": "2026-12-08T18:37:07.275Z",
+        "window_start": "2026-11-08",
+        "window_end": "2026-12-07",
+        "downloads_30d": 21376,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-08:2026-12-07/dsh-claude-preset",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-11-21T14:02:25.250Z",
+            "captured_at": "2026-12-08T18:37:07.275Z",
+            "source_url": "https://registry.npmjs.org/dsh-claude-preset",
+            "error": null,
+            "latest_version": "1.0.3",
+            "latest_published_at": "2026-12-07T12:11:53.061Z",
+            "latest_error": null
+        }
+    }
+}

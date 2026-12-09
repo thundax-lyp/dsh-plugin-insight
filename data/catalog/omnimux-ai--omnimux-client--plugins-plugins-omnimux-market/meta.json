@@ -1,0 +1,45 @@
+{
+    "repository": "omnimux-ai/omnimux-client",
+    "repository_id": 1456329059,
+    "captured_at": "2026-12-09T02:26:15.955Z",
+    "window_start": "2026-11-09T02:26:15.955Z",
+    "stars": 177,
+    "pushed_at": "2026-12-08T17:11:19Z",
+    "issues": {
+        "open": 3,
+        "closed": 289,
+        "created_30d": 292,
+        "closed_30d": 289,
+        "updated_30d": 292
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-08T23:47:17.805Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "364f400656115944900292d049eddf78cd58208e",
+        "blob_sha": "a275a64244746e9b1d5bada6f7a1b63e5cafccfd",
+        "errors_blob_sha": "934beb8ba858533bb350fca9d988fdd09237d27b",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "omnimux-market",
+        "captured_at": "2026-12-09T02:26:15.955Z",
+        "window_start": "2026-11-09",
+        "window_end": "2026-12-08",
+        "downloads_30d": 584,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-09:2026-12-08/omnimux-market",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-10-26T16:16:41.717Z",
+            "captured_at": "2026-12-09T02:26:15.955Z",
+            "source_url": "https://registry.npmjs.org/omnimux-market",
+            "error": null,
+            "latest_version": "0.2.13-omni.2",
+            "latest_published_at": "2026-11-16T06:43:46.364Z",
+            "latest_error": null
+        }
+    }
+}

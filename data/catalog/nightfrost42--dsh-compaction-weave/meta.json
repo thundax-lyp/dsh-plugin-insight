@@ -1,0 +1,66 @@
+{
+    "repository": "NightFrost42/dsh-compaction-weave",
+    "repository_id": 1453189612,
+    "captured_at": "2026-12-09T02:26:15.955Z",
+    "window_start": "2026-11-09T02:26:15.955Z",
+    "stars": 115,
+    "pushed_at": "2026-12-08T15:25:04Z",
+    "issues": {
+        "open": null,
+        "closed": null,
+        "created_30d": null,
+        "closed_30d": null,
+        "updated_30d": null
+    },
+    "errors": [
+        {
+            "target": "open",
+            "message": "GitHub request failed for search/issues?q=repo%3ANightFrost42%2Fdsh-compaction-weave%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 8322:3C7F80:83B7EB:170506F:6B18BE3B and timestamp 2026-12-09 02:34:36 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed",
+            "message": "GitHub request failed for search/issues?q=repo%3ANightFrost42%2Fdsh-compaction-weave%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 8366:2C1254:885F57:17D95E6:6B18BE3D and timestamp 2026-12-09 02:34:37 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "created_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3ANightFrost42%2Fdsh-compaction-weave%20is%3Aissue%20created%3A2026-11-09T02%3A26%3A15.955Z..2026-12-09T02%3A26%3A15.955Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 83AC:1EC66E:841090:1719293:6B18BE3E and timestamp 2026-12-09 02:34:39 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3ANightFrost42%2Fdsh-compaction-weave%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-09T02%3A26%3A15.955Z..2026-12-09T02%3A26%3A15.955Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 83E8:1C4FF7:7AB881:15779BF:6B18BE40 and timestamp 2026-12-09 02:34:40 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3ANightFrost42%2Fdsh-compaction-weave%20is%3Aissue%20updated%3A2026-11-09T02%3A26%3A15.955Z..2026-12-09T02%3A26%3A15.955Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 841E:11145A:8222B4:16B32D2:6B18BE42 and timestamp 2026-12-09 02:34:42 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-08T23:47:17.805Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "364f400656115944900292d049eddf78cd58208e",
+        "blob_sha": "a275a64244746e9b1d5bada6f7a1b63e5cafccfd",
+        "errors_blob_sha": "934beb8ba858533bb350fca9d988fdd09237d27b",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-compaction-weave",
+        "captured_at": "2026-12-05T18:04:05.550Z",
+        "window_start": "2026-11-05",
+        "window_end": "2026-12-04",
+        "downloads_30d": 6154,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-05:2026-12-04/dsh-compaction-weave",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-11-21T10:06:08.656Z",
+            "captured_at": "2026-12-05T18:04:05.550Z",
+            "source_url": "https://registry.npmjs.org/dsh-compaction-weave",
+            "error": null,
+            "latest_version": "0.8.1",
+            "latest_published_at": "2026-12-05T13:17:35.464Z",
+            "latest_error": null
+        }
+    }
+}

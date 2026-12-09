@@ -1,0 +1,45 @@
+{
+    "repository": "lishize20040802-rgb/dsh-deep-ptc-mode",
+    "repository_id": 1436077930,
+    "captured_at": "2026-12-09T02:26:15.955Z",
+    "window_start": "2026-11-09T02:26:15.955Z",
+    "stars": 118,
+    "pushed_at": "2026-12-07T19:09:01Z",
+    "issues": {
+        "open": 3,
+        "closed": 52,
+        "created_30d": 51,
+        "closed_30d": 52,
+        "updated_30d": 55
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-08T23:47:17.805Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "364f400656115944900292d049eddf78cd58208e",
+        "blob_sha": "a275a64244746e9b1d5bada6f7a1b63e5cafccfd",
+        "errors_blob_sha": "934beb8ba858533bb350fca9d988fdd09237d27b",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-deep-ptc-mode",
+        "captured_at": "2026-12-08T18:37:07.275Z",
+        "window_start": "2026-11-08",
+        "window_end": "2026-12-07",
+        "downloads_30d": 23740,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-08:2026-12-07/dsh-deep-ptc-mode",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-10-28T12:10:10.546Z",
+            "captured_at": "2026-12-08T18:37:07.275Z",
+            "source_url": "https://registry.npmjs.org/dsh-deep-ptc-mode",
+            "error": null,
+            "latest_version": "2.8.1",
+            "latest_published_at": "2026-12-07T19:11:34.445Z",
+            "latest_error": null
+        }
+    }
+}
