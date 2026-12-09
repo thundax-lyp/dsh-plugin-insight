@@ -59,6 +59,7 @@
 | [dsh-plugin-education](#plugin-1336663611-root) | 用edu_kit提供教案与题目骨架、测验结构检查、格式转换和成绩/计划统计，不替代教学内容审阅。 | 教师审阅下试用模板/转换，数值与答案复核后使用。 |
 | [dsh-plugin-mission-control](#plugin-1337780031-integrations-deepseek-harness-dsh-plugin-mission-control) | 将 DSH 会话、消息与工具活动镜像到 JARVIS 看板，并把结束回合送入人工审查。 | 已有可信自托管JARVIS看板的用户可在无敏感信息的会话先试。 |
 | [dsh-plugin-nlbi](#plugin-1343622602-root) | 把MySQL连接、Schema驱动Text2SQL、查询结果与BI报表接入DSH对话和侧栏。 | 先观察，优先修/核多入口策略与确认，DB原生权限兜底后再评估脱敏测试库。 |
+| [dsh-qqbot](#plugin-1334237364-root) | 在 QQ 私聊和群聊中使用 DeepSeek Harness，支持会话续聊、轮次处理、问题交互及机器人绑定设置。 | [Q04](../../plugins/tencent-connect--dsh-qqbot/INSIGHT.md#research-q04) 先在单一私聊对照两条无敏感内容，不开启工具、附件或新的发送范围。 |
 | [dsh-team-cost](#plugin-1364961230-root) | 从 DSH 会话事件记团队 token/成本，提供成员预算、告警和报表。 | 隔离 profile 先固定成员路径、模型价和真实账单对照，测试崩溃/事件 replay/相邻路径，再考虑 alert；不要以此版结算或启用强制拦截。 |
 | [dsh-tool-describe-image](#plugin-1335248751-packages-dsh-tool-describe-image) | 让 DeepSeek Harness 的文本模型通过配置的视觉服务读取本地、网络或附件中的图片，并返回文字描述。 | [Q04](../../plugins/damonkoy--dsh-web-ui--packages-dsh-tool-describe-image/INSIGHT.md#research-q04) 建议先确认宿主访问权和视觉端点的数据边界。 |
 | [dsh-whale-catch](#plugin-1425215508-root) | 在 DSH 侧栏收集会话产物，提供预览、差异、交付台账、体检、归档和还原。 | 先用含旧mtime复制件的固定目录核对漏收，仅复制归档；还原放在可丢弃目录并逐项确认，异常退回人工打包。 |
@@ -840,6 +841,22 @@
 
 [查看完整分析](../../plugins/1byteone--dsh-plugin-nlbi/INSIGHT.md) · [返回表格](#category-index)
 
+<a id="plugin-1334237364-root"></a>
+
+## [dsh-qqbot](../../plugins/tencent-connect--dsh-qqbot/INSIGHT.md)
+
+[![GitHub ★ 653](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=653&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/tencent-connect/dsh-qqbot) [![npm 30d 32,986](https://img.shields.io/static/v1?label=npm+30d&message=32%2C986&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@tencent-connect/dsh-qqbot) [![最新发布 2026-12-07](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-07&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@tencent-connect/dsh-qqbot)
+
+> **用途**：已有 DSH 的维护者希望在实际 QQ 私聊续问本机会话，保留回复对象和工作范围，能够从宿主发现连接或授权问题。
+
+> **亮点**：[Q01](../../plugins/tencent-connect--dsh-qqbot/INSIGHT.md#research-q01) QQ 回复与宿主工作流连到同一会话和明确的来源目标。[Q03](../../plugins/tencent-connect--dsh-qqbot/INSIGHT.md#research-q03) 人机提问可在 Web 或 QQ 完成，连接状态连接 SDK 和统一设置席位。
+
+> **思考**：[Q02](../../plugins/tencent-connect--dsh-qqbot/INSIGHT.md#research-q02) 私聊、群聊和命令的默认开放需要在实际 profile 核对。[Q01](../../plugins/tencent-connect--dsh-qqbot/INSIGHT.md#research-q01) 主动消息许可、发送目标和缓冲归属不同于连接状态，不能以在线判断实际回复。
+
+> **建议**：[Q04](../../plugins/tencent-connect--dsh-qqbot/INSIGHT.md#research-q04) 有承接关系的两条授权输入若在处理中插入，可能缩短等待但增加归属歧义。用排队和插话的同条件对照测回复绑定、漏答和等待。
+
+[查看完整分析](../../plugins/tencent-connect--dsh-qqbot/INSIGHT.md) · [返回表格](#category-index)
+
 <a id="plugin-1364961230-root"></a>
 
 ## [dsh-team-cost](../../plugins/1569126506-sudo--dsh-team-cost/INSIGHT.md)
@@ -1292,4 +1309,4 @@
 
 ## 更新时间
 
-2026-12-08
+2026-12-09

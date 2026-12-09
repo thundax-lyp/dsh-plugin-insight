@@ -2,17 +2,17 @@
 
 [返回分类](../../views/categories/PERSONAL-PRODUCTIVITY.md) · [返回首页](../../../README.md)
 
-源码版本：[ce61281](https://github.com/flizzywine/dsh-tavern/tree/ce61281471320e0e64f3f4d363ee220ad6888944/tavern-plugin/packages/dsh-tavern)
+源码版本：[3ae9a86](https://github.com/flizzywine/dsh-tavern/tree/3ae9a86b8e16360b2d0cb84ca1187ce90daa0fb6/tavern-plugin/packages/dsh-tavern)
 
 <!-- BEGIN META -->
-[![GitHub ★ 1,841](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=1%2C841&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/flizzywine/dsh-tavern) [![npm 30d 9,793](https://img.shields.io/static/v1?label=npm+30d&message=9%2C793&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-tavern) [![最新发布 2026-11-22](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-22&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-tavern)
+[![GitHub ★ 1,922](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=1%2C922&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/flizzywine/dsh-tavern) [![npm 30d 9,302](https://img.shields.io/static/v1?label=npm+30d&message=9%2C302&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-tavern) [![最新发布 2026-12-05](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-05&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-tavern)
 <!-- END META -->
 
-> **功能**：维护 Tavern Profile 的桌面用户可通过宿主处理安装或切换并查请求回执，HTTP 200 的结果体仍可表示失败。
+> **功能**：在官方 DeepSeek Harness 桌面和 DSH NEXT 中安装、切换及管理 Tavern Profile。
 
-> **亮点**：在 DSH 桌面连接 Tavern Profile 安装与切换。 [Q01](#research-q01)
+> **亮点**：[Q01](#research-q01) 的任务回执把桌面关闭与目录处置接入同一入口。[Q03](#research-q03) 所述的中断记录和受控恢复提供明确的停止边界。
 
-> **主要限制**：目录与活动选择可能在人工恢复时需要分别检查。[Q02](#research-q02)
+> **主要限制**：[Q02](#research-q02) 的认证取决于目标宿主。即使传输成功，仍须按 [Q03](#research-q03) 核对回执、活动选择与备份，分别确认操作和恢复完成。
 
 **本文目录**
 
@@ -26,9 +26,11 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 桌面启动器相较手动管理 Profile 增加哪些能力？](#detail-section-11)
-  - [Q02 · 目录或进程失败时，哪些状态值得信任？](#detail-section-12)
-  - [Q03 · 一次性桌面续接如何改变采用和退出？](#detail-section-13)
+  - [Q01 · 哪些工作由 Tavern 启动器代办，哪些必须回宿主处理？](#detail-section-11)
+  - [Q02 · 新版认证分工改变哪条处理链，如何识别通信与业务故障？](#detail-section-12)
+  - [Q03 · 上次更新中断，何时可以恢复，NEXT 退出如何判断？](#detail-section-13)
+  - [Q04 · 切换成功后首次、再次启动有何差异？](#detail-section-14)
+  - [Q05 · 怎样在可恢复前提下试点，哪些结果会推翻收益假设？](#detail-section-15)
 
 <a id="detail-section-1"></a>
 
@@ -38,9 +40,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：已经使用 Tavern Profile 的桌面维护者
+> **用途**：已经使用 Tavern Profile 又需返回原版的桌面维护者，要求每次切换后确认运行入口和用户数据仍然正确。
 
-手工处理 Profile 路径及桌面重启。
+对照官方宿主原生的 Profile 选择，以及手工确认配置入口、关闭桌面、重新启动和回退。
 
 <a id="detail-section-3"></a>
 
@@ -49,55 +51,67 @@
 #### 能力
 
 | 能力 | 主要用途 | 使用条件与边界 |
-| --- | --- | --- |
-| 启动器 | 管理桌面 Profile | 需要平台配合和可撤范围 |
+|---|---|---|
+| 传统桌面切换 | 在原版 DSH 与 Tavern 入口之间切换 | 需兼容桌面和已验证的目录状态 |
+| NEXT 安装和退出 | 安装更新或隔离 Tavern 并恢复选择 | NEXT 使用原生 Profile，数据须单独查验 |
+| 应用更新管理 | 检查更新和安排宿主配合 | 取决于宿主类型、updater 和退出状态 |
+| 任务回执和续接 | 查看后台结果并维持一次明确选择 | 成功回执需再核对重开，进程和标记生命周期不同 |
 
 #### 启动与依赖
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
-| --- | --- | --- | --- |
-| 兼容 DSH 桌面及备份目录 | 必需 | 加载固定接线 | 回原工作流 |
+|---|---|---|---|
+| 兼容官方 DSH 或 DSH NEXT | 对应宿主必需 | 装载双端模块并管理 Profile | 对照原生 Profile 操作 |
+| Connection 与宿主认证 | 管理请求必需 | 识别合法浏览器会话 | 不以素材加载推断已授权 |
+| 可核对的本地目录与备份 | 管理操作需要 | 提交或回滚目录和选择 | 保留原状态检查日志 |
+| Tavern 应用 updater | 对应更新需要 | 检查并安排应用更新 | 不在现场强行重启 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
-| --- | --- | --- |
-| 准备 | 隔离输入与宿主配置 | 对照目标与结果 |
-| 退出 | 撤试用配置 | 核回原流程 |
+|---|---|---|
+| 准备 | 用户检查走传统还是 NEXT 原生选择，备份试验目录 | 不动正在运行的真实 Profile |
+| 安排 | 在宿主提交测试切换并记录任务标识 | 仅表示排队 |
+| 核对 | 对照任务结果、实际目录和重开 | 日志不完整则停止继续操作 |
+| 退出 | 还原入口和活动选择，核实用户数据位置 | 未恢复先保留备份和日志 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
-| --- | --- | --- | --- |
-| 试用 | 兼容 DSH 桌面及备份目录 | 宿主、操作及恢复复核 | 未实测 |
+|---|---|---|---|
+| 首次使用 | 测试宿主、Profile 与备份空间 | 确认宿主和权限范围 | 实际空间与现金成本未知 |
+| 持续使用 | 后台助手和重开占用 | 核对回执及实时入口 | 切换耗时及失败率未知 |
+| 失败恢复 | 原目录、隔离目录与日志需要暂存 | 手工查记录、活动选择和用户数据 | 无恢复耗时实证 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
-| --- | --- | --- |
-| 增量 | 在 DSH 桌面连接 Tavern Profile 安装与切换。 | 实际收益未测 |
+|---|---|---|
+| 受控切换 | 已知任务标识连接排队和后台回执 | 目标版本宿主实际成功率 |
+| 重开续接 | 有一次性记录、有效期和进程标记 | 异常重开后的用户体验 |
+| 回滚 | 日志与备份有分阶段保留与边界 | 所有 Windows 或 NEXT 实际路径能否恢复 |
 
-> **思考**：目录与活动选择可能在人工恢复时需要分别检查。[Q02](#research-q02)
+> **思考**：[Q02](#research-q02) 的认证取决于目标宿主。即使传输成功，仍须按 [Q03](#research-q03) 核对回执、活动选择与备份，分别确认操作和恢复完成。
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：在 DSH 桌面连接 Tavern Profile 安装与切换。 [Q01](#research-q01)
+> **亮点**：[Q01](#research-q01) 的任务回执把桌面关闭与目录处置接入同一入口。[Q03](#research-q03) 所述的中断记录和受控恢复提供明确的停止边界。
 
-后台尝试按记录处理目录占用。只有可验证且符合场景的已有进程才会尝试清理，未知占用只等待。成功才写 succeeded；失败记录 failed 及 recoveryRequired。要求人工恢复时不会自行打开桌面，保留日志以避免覆盖已存在结果。
+把授权请求、排队、持久回执和界面重开拆成可观察阶段，并限定目录占用重试与任务所有权。完整性门槛优先于自动打开桌面，便于人工接手。
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-目录与活动选择可能在人工恢复时需要分别检查。[Q02](#research-q02)
+[Q02](#research-q02) 的认证取决于目标宿主。即使传输成功，仍须按 [Q03](#research-q03) 核对回执、活动选择与备份，分别确认操作和恢复完成。
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-需反复切换 Tavern Profile 的桌面维护者可在可丢弃配置中试点。相比手工切目录，组件提供分阶段回执、桌面一次性续接及 NEXT 卸载状态记录。若两次重开不符、活动选择和目录出现分歧或回执要求人工恢复，就保留日志并回原配置。 [Q03](#research-q03)
+[Q05](#research-q05) 先备份并用测试 Profile，独立核对排队、两次启动和原入口。任务回执需恢复或目录与状态分歧时保留证据，回到受控原生配置。
 
 <a id="detail-section-7"></a>
 
@@ -105,18 +119,18 @@
 
 **核查状态**：已检查源码。
 
-固定版本源码核查。现场运行、耗时、服务和成本未验证。
+证据来自固定子包和安装恢复源码，真实宿主的认证、文件占用、重启和收益均待验证。
 
-- 已检查：作者 README、包清单、源码路径 tavern-plugin/packages/dsh-tavern/package.json、tavern-plugin/packages/dsh-tavern/cordis.patch.yml、tavern-plugin/packages/dsh-tavern/index.js、tavern-plugin/packages/dsh-tavern/lib/worker.mjs、tavern-plugin/packages/dsh-tavern/lib/installation.mjs、tavern-plugin/packages/dsh-tavern/lib/state.mjs、tavern-plugin/packages/dsh-tavern/lib/startup-profile.mjs 及固定范围 inventory；组件：tavern-plugin/packages/dsh-tavern。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 bin/desktop-profile-installation.mjs、bin/original-bridge-update.mjs、tavern-plugin/packages/dsh-tavern/README.md、tavern-plugin/packages/dsh-tavern/cordis.patch.yml、tavern-plugin/packages/dsh-tavern/index.js、tavern-plugin/packages/dsh-tavern/lib/helper.mjs、tavern-plugin/packages/dsh-tavern/lib/installation.mjs、tavern-plugin/packages/dsh-tavern/lib/startup-profile.mjs、tavern-plugin/packages/dsh-tavern/lib/worker.mjs、tavern-plugin/packages/dsh-tavern/package.json 及固定范围 inventory；组件：tavern-plugin/packages/dsh-tavern。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：仅研究固定组件与已引证的直接依赖。
-- 下一步：传统桌面切换成功时尝试写短期续接标记，重开宿主后只有当前 Profile 匹配且标记未过期才跳过默认 Profile 自动切换；标记只消费一次，写入失败不阻断工作流。试点逐项核切换、首次重开、第二次重开和回原入口，NEXT 另核卸载后的活动选择和失败回执。
+- 边界：固定子包与同仓直接安装恢复链。涉及静态资源、宿主认证及本机目录事务，未评价 Tavern 故事和角色功能。
+- 下一步：复核目标宿主上的会话准入和失败回执，以有备份的隔离目录测试首次及第二次启动和中断状态。
 
 **分析版本**
 
 - **仓库**：[flizzywine/dsh-tavern](https://github.com/flizzywine/dsh-tavern)
-- **版本号**：1.5.4（[固定提交 ce61281](https://github.com/flizzywine/dsh-tavern/tree/ce61281471320e0e64f3f4d363ee220ad6888944)）
-- **版本日期**：2026-12-02（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：1.5.4（[固定提交 3ae9a86](https://github.com/flizzywine/dsh-tavern/tree/3ae9a86b8e16360b2d0cb84ca1187ce90daa0fb6)）
+- **版本日期**：2026-12-09（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -124,9 +138,9 @@
 
 <a id="innovation"></a>
 
-核切换前后目录与失败标记，再用原入口核结果。[Q03](#research-q03)
+[Q05](#research-q05) 提出一个待验证假设。把切换、重开和恢复各阶段留回执，能在频繁往返两套配置时降低人工返工。
 
-传统桌面切换成功时尝试写短期续接标记，重开宿主后只有当前 Profile 匹配且标记未过期才跳过默认 Profile 自动切换；标记只消费一次，写入失败不阻断工作流。试点逐项核切换、首次重开、第二次重开和回原入口，NEXT 另核卸载后的活动选择和失败回执。
+复核目标宿主上的会话准入和失败回执，以有备份的隔离目录测试首次及第二次启动和中断状态。
 
 <a id="detail-section-9"></a>
 
@@ -139,103 +153,86 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .js | source | 2 | 1186 | 1071 | 84 | — |
+| .js | source | 2 | 1199 | 1084 | 84 | — |
 | .mjs | source | 13 | 2337 | 2029 | 201 | — |
-| .md | source | 1 | 284 | — | — | 4997 |
+| .md | source | 1 | 288 | — | — | 5012 |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 4](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=4&color=737b86&logo=github)](https://github.com/flizzywine/dsh-tavern/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 126](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=126&color=737b86&logo=github)](https://github.com/flizzywine/dsh-tavern/issues?q=is%3Aissue+created%3A2026-11-02T06%3A20%3A43.774Z..2026-12-02T06%3A20%3A43.774Z) [![近30天关闭 123](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=123&color=737b86&logo=github)](https://github.com/flizzywine/dsh-tavern/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-02T06%3A20%3A43.774Z..2026-12-02T06%3A20%3A43.774Z)
+[![Issue 未关闭 4](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=4&color=737b86&logo=github)](https://github.com/flizzywine/dsh-tavern/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 132](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=132&color=737b86&logo=github)](https://github.com/flizzywine/dsh-tavern/issues?q=is%3Aissue+created%3A2026-11-09T02%3A26%3A15.955Z..2026-12-09T02%3A26%3A15.955Z) [![近30天关闭 133](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=133&color=737b86&logo=github)](https://github.com/flizzywine/dsh-tavern/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-09T02%3A26%3A15.955Z..2026-12-09T02%3A26%3A15.955Z)
 
 
 
-统计日期：2026-12-02。
+统计日期：2026-12-09。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：在 DSH 桌面连接 Tavern Profile 安装与切换。
+**插件研究总目标**：兼容更新后，Tavern Profile 管理的请求、切换、故障恢复和退出有哪些能独立核查的状态？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 桌面启动器相较手动管理 Profile 增加哪些能力？
+### Q01 · 哪些工作由 Tavern 启动器代办，哪些必须回宿主处理？
 
-**研究主题**：场景与需求、贡献与相对优势、功能与机制
+**研究主题**：场景与需求、功能与机制、贡献与相对优势
 
 #### 完整回答
 
-维护 Tavern Profile 的桌面用户可通过宿主处理安装或切换并查请求回执，HTTP 200 的结果体仍可表示失败。新版把 CLI 更新与桌面管理分开：CLI 依赖注入的 updater，只给有限状态及更新操作；桌面重启仅在官方桌面、新版已待退出时受理。成就库已进入单独路由，不改变 Profile 成功口径。
+须在官方桌面反复切换原版 DSH 和 Tavern 的人，可以用启动器安排操作并核对回执，省去自行改 Profile 目录、找占用进程、启动桌面和追查进程状态。传统 GUI 写死 desktop，因此切换经独立助手在桌面退出后处置已验证的入口；NEXT 原生支持独立 Profile，这个子包拒绝在 NEXT 走传统链接、取消链接或迁移接口。首次安装有显式确认和安装环境判断。CLI 路径仅在注入 Tavern updater 时提供更新状态及有限更新操作，不执行桌面重启；成就库走单独的读取分支，不是 Profile 是否正常的依据。对于官方桌面，更新重启请求还需要 updater 告知已经准备好等待退出。排队返回只说明任务已安排，用户仍需按同一任务标识核对结果和实际打开的 Profile。具备官方原生 Profile 切换能力的用户，先以原生流程作为对照。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[tavern-plugin/packages/dsh-tavern/index.js:28-72](https://github.com/flizzywine/dsh-tavern/blob/ce61281471320e0e64f3f4d363ee220ad6888944/tavern-plugin/packages/dsh-tavern/index.js#L28-L72)
+**依据 1 · 源码核查**：[tavern-plugin/packages/dsh-tavern/index.js:87-114](https://github.com/flizzywine/dsh-tavern/blob/3ae9a86b8e16360b2d0cb84ca1187ce90daa0fb6/tavern-plugin/packages/dsh-tavern/index.js#L87-L114)
 
-桌面更新可用性及重启就绪检查。
+传统桌面与 NEXT 分流、确认、宿主环境、后台调度。
 
 <details>
-<summary>查看原文（45行）</summary>
+<summary>查看原文（28行）</summary>
 
 ```text
-  const installation = inspectInstallation(paths)
+async function runSwitch(mode, paths, payload, updateInstallation) {
+  const request = typeof payload === 'object' && payload !== null ? payload : {}
   const next = paths.host === 'next'
-  const original = paths.activeDir === join(paths.profilesDir, 'desktop')
-  const desktopApp = isDesktopApp()
-  if (!next && !(original && desktopApp) && !isDesktopTavernWindow(paths, installation)) {
-    fail('not-desktop', '请在 DSH 桌面或 DSH 酒馆独立窗口中管理更新。')
+  if (next && ['link', 'unlink', 'relocate'].includes(mode)) fail('unsupported', 'NEXT 使用原生 Profile 切换，酒馆 Profile 必须保留为独立目录。')
+  if (mode === 'install' && (request.confirmed !== true || (!updateInstallation && !canInstallTavern(paths)))) {
+    fail('install-unavailable', '请在桌面的原版配置中确认首次安装。')
   }
-  if (!installation.available) fail('update-unavailable', installation.reason)
-  // Official updates run from Tavern and refresh the inactive original launcher.
-  // NEXT prepares the update from either managed Profile before asking to restart.
-  // The Windows publisher needs the native desktop's exit gate to replace the running install.
-  const standaloneWindows = !next && !desktopApp && process.platform === 'win32'
-  const canUpdate = !standaloneWindows && (isActiveTavern(paths, installation) || (next && original))
-  if (['start', 'cancel', 'restart'].includes(method) && !canUpdate) {
-    if (standaloneWindows) fail('update-unavailable', '请打开官方 DeepSeek Harness，切换到酒馆并停止独立后台后，再在启动器中更新。')
-    fail('update-unavailable', next ? '请在 NEXT 的原版 DSH 或酒馆配置中更新。' : '请先切换到 DSH 酒馆，再在启动器中更新。')
+  if (mode === 'link' && basename(paths.activeDir) !== 'desktop') {
+    fail(
+      'not-desktop',
+      `This Harness is running profile "${paths.activeName}" (${paths.activeDir}), which you already chose by hand. `
+      + 'The profile link exists only for the Desktop app, which hardcodes profiles/desktop; start the app, or run `dsh --profile <name>` instead.',
+    )
   }
-  const sourceRoot = installation.appDir
-  const dataRoot = join(installation.sharedHome, 'profile-data', 'tavern', 'data')
-  const runtimeHost = next ? 'next' : 'desktop'
-  const key = JSON.stringify([sourceRoot, dataRoot, runtimeHost])
-  if (installedUpdater?.key !== key) {
-    // Use the updater in the verified Tavern installation.
-    const runtime = join(sourceRoot, 'tavern-plugin', 'lib')
-    const entry = pathToFileURL(join(runtime, 'application-updater.js'))
-    const service = import(entry.href).then(({ createApplicationUpdater }) => createApplicationUpdater({
-      dataRoot, sourceRoot, dshHome: installation.sharedHome, runtimeHost,
-      hostDependencyAnchor: join(runtime, 'index.js'),
-    }))
-    installedUpdater = { key, service }
-    service.catch(() => { if (installedUpdater?.service === service) installedUpdater = undefined })
+  const management = ['relocate', 'uninstall'].includes(mode)
+    ? validateInstallationRequest(paths, mode, request) : undefined
+  const target = mode === 'link' ? validateTarget(paths, request.target) : undefined
+  const relaunch = next || mode === 'install' ? process.execPath : detectAppExe()
+  if (!process.versions.electron || !process.send || process.ppid <= 1) {
+    fail('not-desktop', '请在 DSH 桌面中执行此操作。')
   }
-  const updater = await installedUpdater.service
-  if (method === 'restart') {
-    if (next || !isOfficialDesktopApp()) fail('not-desktop', '请在官方 DeepSeek Harness 中重启应用。')
-    const current = await updater.status()
-    if (!current.awaitingDesktopExit) fail('update-not-ready', '新版尚未准备好，或当前更新已结束。')
-    const closesApp = await requestDesktopQuit({ pid: process.ppid, executable: process.execPath })
-    return { ...current, canUpdate, closesApp }
-  }
-  if (next && method === 'start') {
-    const current = await updater.check()
-    if (!['update-available', 'repair-required'].includes(current.phase)) return { ...current, canUpdate }
-    const scheduled = await runSwitch('install', paths, { confirmed: true }, installation)
-    return { ...current, canUpdate: false, scheduled }
+  // Snapshot before quitting: detached children lose a trustworthy parent once it exits.
+  const ownership = await captureOwnedProcesses([process.pid, process.ppid])
+  const result = scheduleSwitch({ ...management, mode, host: paths.host, appDir: updateInstallation?.logicalAppDir,
+    home: paths.home, profilesRoot: management?.profilesRoot ?? paths.profilesDir, liveDir: management?.liveDir ?? paths.activeDir,
+    activeName: paths.activeName, targetDir: target?.dir, stateDir: paths.stateDir,
+    stamp: new Date().toISOString().replace(/[:.]/g, '-') + '-' + process.pid,
+    pids: [process.pid, process.ppid], ownership, relaunch })
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[tavern-plugin/packages/dsh-tavern/index.js:139-155](https://github.com/flizzywine/dsh-tavern/blob/ce61281471320e0e64f3f4d363ee220ad6888944/tavern-plugin/packages/dsh-tavern/index.js#L139-L155)
+**依据 2 · 源码核查**：[tavern-plugin/packages/dsh-tavern/index.js:139-164](https://github.com/flizzywine/dsh-tavern/blob/3ae9a86b8e16360b2d0cb84ca1187ce90daa0fb6/tavern-plugin/packages/dsh-tavern/index.js#L139-L164)
 
-成就查询与 CLI 能力分支。
+CLI、成就读取、桌面更新和 Profile 操作分流。
 
 <details>
-<summary>查看原文（17行）</summary>
+<summary>查看原文（26行）</summary>
 
 ```text
 async function handleCall(ctx, endpoint, payload) {
@@ -255,20 +252,199 @@ async function handleCall(ctx, endpoint, payload) {
     }
     if (endpoint === 'status') return { ok: true, value: statusPayload(paths) }
     if (endpoint === 'set-default') {
+      if (paths.host === 'next' || !isOfficialDesktopApp() || basename(paths.activeDir) !== 'desktop') fail('not-desktop', '请在官方桌面中设置默认配置。')
+      if (payload?.profile === 'tavern') validateTarget(paths, 'tavern')
+      return { ok: true, value: setDefaultProfile(paths.home, payload?.profile) }
+    }
+    if (endpoint === 'restart-update') return { ok: true, value: confirmNextUpdate(paths, payload?.stamp) }
+    if (updateActions.has(endpoint)) return { ok: true, value: await runUpdate(updateActions.get(endpoint), paths) }
+    if (['link', 'unlink', 'install', 'relocate', 'uninstall'].includes(endpoint)) return { ok: true, value: await runSwitch(endpoint, paths, payload) }
+    if (endpoint === 'shortcut' && paths.host !== 'next') return { ok: true, value: createTavernShortcut({ paths }) }
+    if (endpoint === 'openOriginal') return { ok: true, value: openOriginal() }
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[tavern-plugin/packages/dsh-tavern/index.js:305-332](https://github.com/flizzywine/dsh-tavern/blob/ce61281471320e0e64f3f4d363ee220ad6888944/tavern-plugin/packages/dsh-tavern/index.js#L305-L332)
+**依据 3 · 源码核查**：[tavern-plugin/packages/dsh-tavern/index.js:60-74](https://github.com/flizzywine/dsh-tavern/blob/3ae9a86b8e16360b2d0cb84ca1187ce90daa0fb6/tavern-plugin/packages/dsh-tavern/index.js#L60-L74)
 
-解析 RPC 封套和实际宿主结果。
+桌面版本等待退出及 NEXT 更新准备的各自条件。
 
 <details>
-<summary>查看原文（28行）</summary>
+<summary>查看原文（15行）</summary>
 
 ```text
-        const pathname = new URL(req.url ?? '/', 'http://localhost').pathname
-        const endpoint = decodeURIComponent(pathname.slice(CHANNEL.length).replace(/^\/+/u, ''))
+  const updater = await installedUpdater.service
+  if (method === 'restart') {
+    if (next || !isOfficialDesktopApp()) fail('not-desktop', '请在官方 DeepSeek Harness 中重启应用。')
+    const current = await updater.status()
+    if (!current.awaitingDesktopExit) fail('update-not-ready', '新版尚未准备好，或当前更新已结束。')
+    const closesApp = await requestDesktopQuit({ pid: process.ppid, executable: process.execPath })
+    return { ...current, canUpdate, closesApp }
+  }
+  if (next && method === 'start') {
+    const current = await updater.check()
+    if (!['update-available', 'repair-required'].includes(current.phase)) return { ...current, canUpdate }
+    const scheduled = await runSwitch('install', paths, { confirmed: true }, installation)
+    return { ...current, canUpdate: false, scheduled }
+  }
+  return { ...await updater[method](), canUpdate }
+```
+
+</details>
+
+**依据 4 · 源码核查**：[tavern-plugin/packages/dsh-tavern/lib/worker.mjs:150-169](https://github.com/flizzywine/dsh-tavern/blob/3ae9a86b8e16360b2d0cb84ca1187ce90daa0fb6/tavern-plugin/packages/dsh-tavern/lib/worker.mjs#L150-L169)
+
+工作器按任务标识留结果并等待桌面退出。
+
+<details>
+<summary>查看原文（20行）</summary>
+
+```text
+    log = message => appendFileSync(join(request.stateDir, 'last-run.log'), new Date().toISOString() + ' ' + message + '\n')
+    const persist = result => writeFileSync(join(request.stateDir, 'last-result.json'), JSON.stringify({
+      mode: request.mode, stamp: request.stamp, finishedAt: new Date().toISOString(),
+      logPath: join(request.stateDir, 'last-run.log'), ...result,
+    }), { mode: 0o600 })
+    log(`已排队 ${request.stamp} (${request.mode})。`)
+    try {
+      const stagedUpdate = stagesNextUpdate(request)
+      const waitForDesktop = async () => {
+        if (request.ownership) await waitOwned(request.ownership)
+        else await wait(request.pids)
+        exited = true
+        // NEXT terminals can outlive the GUI. The installer independently checks
+        // for other desktops and rolls back if an open handle blocks publication.
+        if (!stagedUpdate && ['install', 'relocate', 'uninstall'].includes(request.mode) && request.ownership?.descendants?.length) {
+          await waitOwned({ roots: request.ownership.descendants }, { timeout: 15000 })
+        }
+      }
+      if (!stagedUpdate && (request.mode !== 'install' || request.host === 'next')) await waitForDesktop()
+      let cleaned = false
+```
+
+</details>
+
+#### 缺口
+
+- 官方桌面和 NEXT 实际装载未发生
+  **影响**：不能把排队机制视为目标环境已可用
+  **进一步探讨**：在测试 Profile 对照任务标识、最终结果与实际入口
+
+<a id="research-q02"></a>
+
+<a id="detail-section-12"></a>
+
+### Q02 · 新版认证分工改变哪条处理链，如何识别通信与业务故障？
+
+**研究主题**：功能与机制、依赖、兼容与流程、工程质量与复用、缺陷与关键质疑
+
+#### 完整回答
+
+主路径仍由 DSH Connection 服务注册 RPC 频道，插件把注销交给宿主作用域。注册不可用才提供自身 Web 备用通道。当前版明确将管理通道声明为需认证，将图标与成就插画等固定静态资源声明为匿名读取，静态处理器只响应读取请求。对于宿主传入的请求身份，插件以宿主已经进行了准入为前提并识别信号取消；缺少宿主身份对象时，代码还适配不同的 Connection 认证接口。这里的设计依赖目标宿主兑现自己的认证、受信来源和会话语义。备用通道的认证失败与请求结构失败作为传输响应区分，完成派发后 HTTP 200 的 result.ok 仍可为 false。因而 UI 能加载图片、HTTP 连通和目录操作成功是三个需分开验证的事实。相对基线，这是权限声明与跨版本接线补齐，差异没有替换 Profile 后台事务。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[tavern-plugin/packages/dsh-tavern/index.js:190-205](https://github.com/flizzywine/dsh-tavern/blob/3ae9a86b8e16360b2d0cb84ca1187ce90daa0fb6/tavern-plugin/packages/dsh-tavern/index.js#L190-L205)
+
+宿主身份与不同 Connection 认证接口的兼容分支。
+
+<details>
+<summary>查看原文（16行）</summary>
+
+```text
+function rejectRequest(ctx, req, peer) {
+  if (peer !== undefined) return peer?.signal?.aborted ? 401 : undefined
+  try {
+    if (typeof ctx.connection?.requestRejection === 'function') {
+      return ctx.connection.requestRejection({ headers: req.headers })
+    }
+    const auth = ctx.get?.('connection.authentication')
+    if (auth && typeof auth.authenticate === 'function') {
+      if (typeof ctx.connection?.isTrustedRequest === 'function' && !ctx.connection.isTrustedRequest({ headers: req.headers })) return 403
+      const admission = auth.authenticate({ headers: req.headers })
+      return admission && 'rejection' in admission ? admission.rejection : undefined
+    }
+    if (typeof ctx.connection?.admit === 'function') {
+      const admission = ctx.connection.admit({ headers: req.headers })
+      return admission && 'rejection' in admission ? admission.rejection : undefined
+    }
+```
+
+</details>
+
+**依据 2 · 源码核查**：[tavern-plugin/packages/dsh-tavern/index.js:269-287](https://github.com/flizzywine/dsh-tavern/blob/3ae9a86b8e16360b2d0cb84ca1187ce90daa0fb6/tavern-plugin/packages/dsh-tavern/index.js#L269-L287)
+
+开放读取的是清单内固定资源。
+
+<details>
+<summary>查看原文（19行）</summary>
+
+```text
+    ...['medal', 'badges', 'paper', 'icons'].map(asset => [
+      `${CHANNEL}/achievement-${asset}.webp`, `achievement-${asset}.webp`, 'image/webp',
+    ]),
+    [`${CHANNEL}/achievement-art.css`, 'achievement-art.css', 'text/css; charset=utf-8'],
+  ]) {
+    const image = readFileSync(new URL('./assets/' + filename, import.meta.url))
+    ctx.effect(() => ctx.webServer.register({
+      kind: 'exact',
+      path: route,
+      auth: 'anonymous',
+      handler(req, res) {
+        if (req.method !== 'GET' && req.method !== 'HEAD') {
+          res.writeHead(405, { allow: 'GET, HEAD' }).end()
+          return
+        }
+        res.writeHead(200, { 'content-type': type, 'content-length': image.length })
+        res.end(req.method === 'HEAD' ? undefined : image)
+      },
+    }), 'profile-bridge: ' + filename)
+```
+
+</details>
+
+**依据 3 · 源码核查**：[tavern-plugin/packages/dsh-tavern/index.js:290-311](https://github.com/flizzywine/dsh-tavern/blob/3ae9a86b8e16360b2d0cb84ca1187ce90daa0fb6/tavern-plugin/packages/dsh-tavern/index.js#L290-L311)
+
+优先共享频道，备用入口声明需认证并区分拒绝。
+
+<details>
+<summary>查看原文（22行）</summary>
+
+```text
+  // Preferred: the Connection service's own channel registry (it also applies the
+  // browser-trust fence and session authentication).
+  try {
+    const disposer = ctx.connection.rpc.handle(CHANNEL, async (endpoint, payload) => handleCall(ctx, endpoint, payload))
+    ctx.effect(() => disposer, 'profile-bridge: shared rpc channel')
+    return
+  } catch (error) {
+    ctx.logger?.debug?.(`profile-bridge: connection.rpc.handle unavailable (${String(error?.message ?? error)}); serving the channel directly`)
+  }
+
+  // Fallback: the same envelope on our own Web route, guarded by the same fence.
+  const route = {
+    kind: 'prefix',
+    path: CHANNEL,
+    auth: 'required',
+    handler: async (req, res, peer) => {
+      try {
+        const rejection = rejectRequest(ctx, req, peer)
+        if (rejection !== undefined) {
+          res.writeHead(rejection, { 'content-type': 'text/plain; charset=utf-8' })
+          res.end(rejection === 401 ? 'unauthorized' : 'forbidden')
+          return
+```
+
+</details>
+
+**依据 4 · 源码核查**：[tavern-plugin/packages/dsh-tavern/index.js:320-330](https://github.com/flizzywine/dsh-tavern/blob/3ae9a86b8e16360b2d0cb84ca1187ce90daa0fb6/tavern-plugin/packages/dsh-tavern/index.js#L320-L330)
+
+业务结果仍在响应体内。
+
+<details>
+<summary>查看原文（11行）</summary>
+
+```text
         const message = await readJsonBody(req)
         const rpcId = typeof message?.rpcId === 'string' ? message.rpcId : 'invalid-request'
         if (message?.type !== 'client-request' || typeof message.method !== 'string' || message.method !== endpoint) {
@@ -280,195 +456,165 @@ async function handleCall(ctx, endpoint, payload) {
           return
         }
         sendJson(res, 200, { type: 'server-response', rpcId, result: await handleCall(ctx, endpoint, message.payload) })
-      } catch (error) {
-        ctx.logger?.warn?.(`profile-bridge: ${String(error?.message ?? error)}`)
-        if (!res.headersSent) {
-          sendJson(res, 500, {
-            type: 'server-response',
-            rpcId: 'invalid-request',
-            result: { ok: false, error: { code: 'internal', message: String(error?.message ?? error) } },
-          })
-        } else {
-          res.destroy()
-        }
-      }
-    },
-  }
-  ctx.effect(() => ctx.webServer.register(route), 'profile-bridge: rpc route')
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[tavern-plugin/packages/dsh-tavern/lib/state.mjs:35-57](https://github.com/flizzywine/dsh-tavern/blob/ce61281471320e0e64f3f4d363ee220ad6888944/tavern-plugin/packages/dsh-tavern/lib/state.mjs#L35-L57)
+**依据 5 · 源码核查**：[tavern-plugin/packages/dsh-tavern/index.js:166-175](https://github.com/flizzywine/dsh-tavern/blob/3ae9a86b8e16360b2d0cb84ca1187ce90daa0fb6/tavern-plugin/packages/dsh-tavern/index.js#L166-L175)
 
-不同宿主的路径解析。
+业务错误的稳定封装。
 
 <details>
-<summary>查看原文（23行）</summary>
+<summary>查看原文（10行）</summary>
 
 ```text
-  return ['app', 'app.asar'].some(dir => readManifest(join(resources, dir))?.name === '@deepseek-ai/dsh-desktop')
-}
-
-export function launcherPaths(ctx, env = process.env) {
-  const profile = ctx.get?.('profileContext') ?? ctx.profileContext
-  const desktop = ctx.get?.('desktopProfiles')?.current
-  if (desktop && profile && desktop.dir === profile.dir) {
-    return { ...resolvePaths({ DSH_HOME: profile.home, DSH_PROFILE: profile.name, DSH_PROFILE_DIR: profile.dir }), host: 'next' }
-  }
-  if (env.DSH_TAVERN_RUNTIME_HOST === 'cli' && !isDesktopApp()) {
-    return { ...resolvePaths(env), host: 'cli' }
-  }
-  if (env.DSH_TAVERN_RUNTIME_HOST === 'desktop' && !isDesktopApp() && profile?.name === 'tavern' &&
-      typeof profile.home === 'string' && isAbsolute(profile.home) && typeof profile.dir === 'string' && isAbsolute(profile.dir)) {
-    return resolvePaths({ DSH_HOME: profile.home, DSH_PROFILE: profile.name, DSH_PROFILE_DIR: profile.dir })
-  }
-  return resolvePaths(env)
-}
-
-export function isActiveTavern(paths, installation) {
-  if (!installation.available) return false
-  try { return relative(realpathSync(paths.activeDir), installation.profileDir) === '' } catch { return false }
-}
+  } catch (error) {
+    return {
+      ok: false,
+      error: {
+        code: typeof error?.code === 'string' ? error.code : 'bridge-error',
+        message: error instanceof Error ? error.message : String(error),
+        // The Connection client rejects a failure without a details record.
+        details: {},
+      },
+    }
 ```
 
 </details>
 
 #### 缺口
 
-- CLI 更新服务与桌面退出未运行
-  **影响**：HTTP 状态与结果对象都不足以证明切换或退出落地
-  **进一步探讨**：在隔离环境分别核对各宿主可用操作、真实 Profile 和请求回执
+- 未在任何目标 Host 版本观察真实准入结果
+  **影响**：不能用静态权限声明证明实际宿主授权行为或各版本都能正常请求
+  **进一步探讨**：在隔离宿主以无敏 Profile 核对正常登录、会话结束、静态素材与失败回执
 
-<a id="research-q02"></a>
+<a id="research-q03"></a>
 
-<a id="detail-section-12"></a>
+<a id="detail-section-13"></a>
 
-### Q02 · 目录或进程失败时，哪些状态值得信任？
+### Q03 · 上次更新中断，何时可以恢复，NEXT 退出如何判断？
 
-**研究主题**：功能与机制、工程质量与复用、缺陷与关键质疑、依赖、兼容与流程
+**研究主题**：工程质量与复用、功能与机制、缺陷与关键质疑
 
 #### 完整回答
 
-继续只对可验证且符合场景的已知进程尝试清理，失败保留 recoveryRequired 且跳过自动打开。新版 Windows 阶段对限定暂态错误做重试，危险租约状态保留供人工接管。NEXT 卸载如当前选择为 Tavern，先在日志保存选择状态，再将活动选择写为 desktop；回滚会尝试恢复原选择和目录，恢复失败仍交人工。
+工作器只在存在可验证的所有权记录且操作类型允许时尝试清理相关进程，未知占用一般等待。安装和目录处理对短暂的 Windows 占用有限重试，还存在命名冲突与所有权失效等需要人工恢复的状态。固定版本的 helper 仍拒绝未完成的 bridge 更新，只是提示从检查备份改为由安装器重跑恢复。实际安装入口确实先调用恢复函数，但只有可读取、受管的 preparing 才进入恢复流程，事务所有者仍活着时不会回滚，日志或路径冲突也可导致恢复失败。日志不可读或人工恢复状态不能按提示当成已经安全，更不能用重启验证破坏性目录操作。NEXT 卸载将代码和 Profile 隔离保留，提交时按原状态把活动选择切回 desktop，独立数据路径继续保留。如果后续失败，依次尝试撤回目录操作、安装记录及原选择，回滚失败会要求人工保留备份及日志。工作器遇到这一状态不会自动重开桌面。退出须分别检查激活状态、入口目录和数据位置，不能只看窗口关闭。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[tavern-plugin/packages/dsh-tavern/lib/worker.mjs:118-135](https://github.com/flizzywine/dsh-tavern/blob/ce61281471320e0e64f3f4d363ee220ad6888944/tavern-plugin/packages/dsh-tavern/lib/worker.mjs#L118-L135)
+**依据 1 · 源码核查**：[tavern-plugin/packages/dsh-tavern/lib/helper.mjs:358-377](https://github.com/flizzywine/dsh-tavern/blob/3ae9a86b8e16360b2d0cb84ca1187ce90daa0fb6/tavern-plugin/packages/dsh-tavern/lib/helper.mjs#L358-L377)
 
-Windows 暂态重试和保留危险租约。
-
-<details>
-<summary>查看原文（18行）</summary>
-
-```text
-    throw error
-  } finally {
-    // Unsafe transactions retain the install fence until explicit recovery.
-    for (let retry = 0; ; retry++) {
-      try {
-        if (!lease.owner.unsafeToRetry) lease.release()
-        break
-      } catch (error) {
-        if (process.platform !== 'win32' || !['EPERM', 'EACCES', 'EBUSY'].includes(error.code) || retry >= 5) {
-          options.log(`安装锁清理未完成：${error.message}`)
-          break
-        }
-        await delay(50 * (retry + 1))
-      }
-    }
-  }
-}
-
-```
-
-</details>
-
-**依据 2 · 源码核查**：[tavern-plugin/packages/dsh-tavern/lib/worker.mjs:169-201](https://github.com/flizzywine/dsh-tavern/blob/ce61281471320e0e64f3f4d363ee220ad6888944/tavern-plugin/packages/dsh-tavern/lib/worker.mjs#L169-L201)
-
-进程边界和完成、失败、人工恢复分支。
-
-<details>
-<summary>查看原文（33行）</summary>
-
-```text
-      let cleaned = false
-      const result = await perform(request, { log, waitForDesktop: stagedUpdate ? waitForDesktop : undefined, retry: { onRetry: async ({ from, to, code, attempt }) => {
-        log(`目录占用重试 ${attempt}: ${code} ${from} → ${to}`)
-        if (!cleaned) {
-          cleaned = true
-          // Only identities captured while Desktop was still alive are eligible.
-          // Unrelated sessions and unknown occupiers are never force-closed.
-          if (request.ownership && !['relocate', 'uninstall'].includes(request.mode)) await cleanup(request.ownership, { log })
-          else log('无可验证的桌面子进程记录；仅等待目录锁释放，不结束任何进程。')
-        }
-      } } })
-      log(JSON.stringify(result))
-      if (request.host !== 'next' && ['link', 'unlink'].includes(request.mode)) {
-        try { recordProfileContinuation(request.home || dirname(resolve(request.stateDir)), request.mode === 'link' ? 'tavern' : 'desktop') } catch {}
-      }
-      const message = stagedUpdate ? '酒馆更新完成。' : request.mode === 'install' ? '酒馆安装完成。' : '切换完成。'
-      persist({ status: 'succeeded', message, updated: stagedUpdate })
-      log(message)
-    } catch (error) {
-      failed = true
-      recoveryRequired = error.recoveryRequired === true
-      log('ERROR: ' + error.message)
-      persist({ status: 'failed', message: error.message, code: error.code, recoveryRequired })
-    }
-  } catch (error) {
-    failed = true
-    log('ERROR: ' + error.message)
-  } finally {
-    if (exited && !recoveryRequired && request?.relaunch) {
-      try { relaunch(request.relaunch, { continueProfile: request.host !== 'next' }); log('已重新打开桌面。') } catch (error) { log('ERROR: 无法重新打开桌面：' + error.message) }
-    }
-    if (recoveryRequired) log('入口需要手动恢复，未重新打开桌面；请保留备份和日志。')
-    try {
-```
-
-</details>
-
-**依据 3 · 源码核查**：[tavern-plugin/packages/dsh-tavern/lib/installation.mjs:209-228](https://github.com/flizzywine/dsh-tavern/blob/ce61281471320e0e64f3f4d363ee220ad6888944/tavern-plugin/packages/dsh-tavern/lib/installation.mjs#L209-L228)
-
-NEXT 活动选择纳入日志。
+固定版本日志门槛和重跑指引。
 
 <details>
 <summary>查看原文（20行）</summary>
 
 ```text
-  }
-  const registryFile = path.join(request.stateDir, 'installation.json')
-  const previousRegistry = present(registryFile) ? fs.readFileSync(registryFile, 'utf8') : null
-  // NEXT remembers the selected Profile separately and would reopen Tavern after a restart.
-  const nextProfileFile = path.join(fresh.installation.home, 'desktop-next.json')
-  let previousNextProfile
-  if (request.mode === 'uninstall' && request.host === 'next') {
-    identity.ordinary(nextProfileFile)
-    if (present(nextProfileFile)) {
-      const selection = json(nextProfileFile)
-      if (selection?.active === 'tavern') previousNextProfile = selection
-    }
-  }
-  let nextProfileWritten = false
-  let registryWritten = false
-  const stamp = randomUUID(), journalFile = path.join(request.stateDir, 'installation-operation.json')
-  const journal = { schemaVersion: 1, mode: request.mode, phase: 'preparing', stamp, actions: [], retained: [] }
-  if (previousNextProfile) journal.nextProfile = { file: nextProfileFile, previous: previousNextProfile }
-  guard(() => fs.mkdirSync(request.stateDir, { recursive: true })); persist(journalFile, journal)
-  const move = async (from, to) => {
+function assertBridgeUpdateComplete(stateDir) {
+  const file = join(stateDir, 'bridge-update.json')
+  if (!present(file)) return
+  try {
+    trustedHome(dirname(resolve(stateDir))).ordinary(file)
+    const record = JSON.parse(readFileSync(file, 'utf8'))
+    if (record.schemaVersion === 1 && ['completed', 'rolled-back'].includes(record.phase)) return
+  } catch {}
+  throw Object.assign(new Error(`原版切换组件更新尚未安全结束，未安排切换；重新运行安装器会自动恢复中断的更新（记录：${file}）。`), { code: 'recovery-required', recoveryRequired: true })
+}
+
+function assertManagementJournalComplete(stateDir) {
+  const file = join(stateDir, 'installation-operation.json')
+  if (!present(file)) return
+  try {
+    trustedHome(dirname(resolve(stateDir))).ordinary(file)
+    const record = JSON.parse(readFileSync(file, 'utf8'))
+    if (record.schemaVersion === 1 && ['completed', 'rolled-back'].includes(record.phase)) return
+  } catch {}
+  throw Object.assign(new Error(`安装管理记录尚未安全结束；请先检查备份与 ${file}，未安排切换。`), { code: 'recovery-required', recoveryRequired: true })
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[tavern-plugin/packages/dsh-tavern/lib/installation.mjs:261-296](https://github.com/flizzywine/dsh-tavern/blob/ce61281471320e0e64f3f4d363ee220ad6888944/tavern-plugin/packages/dsh-tavern/lib/installation.mjs#L261-L296)
+**依据 2 · 源码核查**：[bin/desktop-profile-installation.mjs:89-105](https://github.com/flizzywine/dsh-tavern/blob/3ae9a86b8e16360b2d0cb84ca1187ce90daa0fb6/bin/desktop-profile-installation.mjs#L89-L105)
 
-写新选择并在恢复链尝试还原原选择。
+同仓安装入口在进一步处置前调用恢复。
 
 <details>
-<summary>查看原文（36行）</summary>
+<summary>查看原文（17行）</summary>
 
 ```text
+// Existing installs retain their independent original profile and refresh only its
+// bridge. Tavern-active updates need no Desktop shutdown or profile replacement.
+export function beginDesktopProfileInstallation({ home, sourceRoot, host = 'desktop', guiRoot, preparingForPid, launcherGate, prepareNext = false, checkStopped = (allowedPid) => assertDesktopStopped([home], { requireGuiClosed: true, guiRoot, preparingForPid: allowedPid }), rename = renameSync, retry = {} }) {
+  const moveDirectory = (from, to) => renameWithRetrySync(from, to, { ...retry, rename })
+  recoverInterruptedBridgeUpdate(home, { rename })
+  const profiles = path.join(home, 'profiles'), live = path.join(profiles, 'desktop'), tavern = path.join(profiles, 'tavern')
+  let replacesNext = hasNextTavern(home)
+  const interrupted = (() => { try { return JSON.parse(readFileSync(path.join(home, 'profile-bridge', 'install.json'), 'utf8')).phase === 'preparing' } catch { return false } })()
+  const linkedToTavern = present(live) && lstatSync(live).isSymbolicLink() && present(tavern) && realpathSync(live) === realpathSync(tavern)
+  const registryFile = path.join(home, 'profile-bridge', 'installation.json')
+  const hasInstallationRecord = present(registryFile)
+  const installationRecord = (() => {
+    try {
+      return JSON.parse(readFileSync(registryFile, 'utf8'))
+    } catch (error) {
+      if (error.code === 'ENOENT') return null
+      throw Error(`安装位置记录不可读，请先恢复安装管理记录与备份：${error.message}`)
+```
+
+</details>
+
+**依据 3 · 源码核查**：[bin/original-bridge-update.mjs:114-127](https://github.com/flizzywine/dsh-tavern/blob/3ae9a86b8e16360b2d0cb84ca1187ce90daa0fb6/bin/original-bridge-update.mjs#L114-L127)
+
+准备阶段与事务所有者退出条件，失败保留证据。
+
+<details>
+<summary>查看原文（14行）</summary>
+
+```text
+// An installer killed mid-update (e.g. a stopped debug start) leaves its journal
+// in preparing. Once the process holding its switch fence is gone, finish that
+// rollback from the journal; the fence it left is then reclaimed as stale.
+export function recoverInterruptedBridgeUpdate(home, { rename = renameSync } = {}) {
+  home = installationLocation.trustedHome(home).physical
+  const state = path.join(home, 'profile-bridge'), journalFile = path.join(state, 'bridge-update.json')
+  ordinary(state)
+  if (!present(journalFile) || lstatSync(journalFile).isSymbolicLink()) return
+  const journal = JSON.parse(readFileSync(journalFile, 'utf8'))
+  if (journal.schemaVersion !== 1 || journal.phase !== 'preparing') return
+  const owner = transactionOwner(state, journal)
+  if (processAlive(owner)) throw unsafe(`切换组件更新仍在进程 ${owner} 中进行，请等它结束后重试；若该进程已不是安装器，结束它后重试会自动恢复。`)
+  try { revertJournal(journal, journalFile, path.join(state, 'installation-operation.json'), rename) }
+  catch (error) { throw unsafe(`上次中断的切换组件更新自动恢复失败，请勿启动桌面或切换；保留 ${journalFile} 与备份：${error.message}`) }
+```
+
+</details>
+
+**依据 4 · 源码核查**：[tavern-plugin/packages/dsh-tavern/lib/installation.mjs:17-23](https://github.com/flizzywine/dsh-tavern/blob/3ae9a86b8e16360b2d0cb84ca1187ce90daa0fb6/tavern-plugin/packages/dsh-tavern/lib/installation.mjs#L17-L23)
+
+Windows 限定重试。
+
+```text
+  // A Windows reader or scanner can briefly lock the previous record.
+  for (let retry = 0; ; retry++) {
+    try { fs.renameSync(temp, file); break } catch (error) {
+      if (process.platform !== 'win32' || !['EPERM', 'EACCES', 'EBUSY'].includes(error.code) || retry >= 5) throw error
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 10 * (retry + 1))
+    }
+  }
+```
+
+**依据 5 · 源码核查**：[tavern-plugin/packages/dsh-tavern/lib/installation.mjs:257-294](https://github.com/flizzywine/dsh-tavern/blob/3ae9a86b8e16360b2d0cb84ca1187ce90daa0fb6/tavern-plugin/packages/dsh-tavern/lib/installation.mjs#L257-L294)
+
+NEXT 卸载隔离目录、更改活动状态和回滚。
+
+<details>
+<summary>查看原文（38行）</summary>
+
+```text
+    } else {
+      // Quarantine both code and profile; never delete user data or backups.
+      for (const e of entries.filter(e => e.kind !== 'data')) {
+        const backup = e.source + '.switch-removed-' + stamp
         await move(e.source, backup); journal.retained.push(backup); persist(journalFile, journal)
         if (e.from !== e.source) { const aliasBackup = e.from + '.switch-removed-' + stamp; await move(e.from, aliasBackup); journal.retained.push(aliasBackup); persist(journalFile, journal) }
       }
@@ -503,40 +649,27 @@ NEXT 活动选择纳入日志。
       if (nextProfileWritten) persist(nextProfileFile, previousNextProfile)
       journal.phase = 'rolled-back'; journal.error = error.message; persist(journalFile, journal)
     } catch (rollback) { throw Object.assign(new Error(`操作失败且需人工恢复；请保留所有目录和日志 ${journalFile}：${rollback.message}`, { cause: error }), { code: 'recovery-required', recoveryRequired: true }) }
-    throw error
-  }
 ```
 
 </details>
 
-#### 缺口
+**依据 6 · 源码核查**：[tavern-plugin/packages/dsh-tavern/lib/worker.mjs:169-200](https://github.com/flizzywine/dsh-tavern/blob/3ae9a86b8e16360b2d0cb84ca1187ce90daa0fb6/tavern-plugin/packages/dsh-tavern/lib/worker.mjs#L169-L200)
 
-- Windows 文件占用与多步回滚未运行
-  **影响**：目录与活动选择可能在人工恢复时需要分别检查
-  **进一步探讨**：用隔离状态对比目录和活动选择，并确认 recoveryRequired 后无自动重启
-
-<a id="research-q03"></a>
-
-<a id="detail-section-13"></a>
-
-### Q03 · 一次性桌面续接如何改变采用和退出？
-
-**研究主题**：效果与总成本、采用判断、新假设与验证
-
-#### 完整回答
-
-传统桌面切换成功时尝试写短期续接标记，重开宿主后只有当前 Profile 匹配且标记未过期才跳过默认 Profile 自动切换；标记只消费一次，写入失败不阻断工作流。试点逐项核切换、首次重开、第二次重开和回原入口，NEXT 另核卸载后的活动选择和失败回执。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[tavern-plugin/packages/dsh-tavern/lib/worker.mjs:178-201](https://github.com/flizzywine/dsh-tavern/blob/ce61281471320e0e64f3f4d363ee220ad6888944/tavern-plugin/packages/dsh-tavern/lib/worker.mjs#L178-L201)
-
-成功状态前尝试记一次性续接；失败时可跳重启。
+按所有权清理、持久回执与人工恢复时不重启。
 
 <details>
-<summary>查看原文（24行）</summary>
+<summary>查看原文（32行）</summary>
 
 ```text
+      let cleaned = false
+      const result = await perform(request, { log, waitForDesktop: stagedUpdate ? waitForDesktop : undefined, retry: { onRetry: async ({ from, to, code, attempt }) => {
+        log(`目录占用重试 ${attempt}: ${code} ${from} → ${to}`)
+        if (!cleaned) {
+          cleaned = true
+          // Only identities captured while Desktop was still alive are eligible.
+          // Unrelated sessions and unknown occupiers are never force-closed.
+          if (request.ownership && !['relocate', 'uninstall'].includes(request.mode)) await cleanup(request.ownership, { log })
+          else log('无可验证的桌面子进程记录；仅等待目录锁释放，不结束任何进程。')
         }
       } } })
       log(JSON.stringify(result))
@@ -560,14 +693,44 @@ NEXT 活动选择纳入日志。
       try { relaunch(request.relaunch, { continueProfile: request.host !== 'next' }); log('已重新打开桌面。') } catch (error) { log('ERROR: 无法重新打开桌面：' + error.message) }
     }
     if (recoveryRequired) log('入口需要手动恢复，未重新打开桌面；请保留备份和日志。')
-    try {
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[tavern-plugin/packages/dsh-tavern/lib/startup-profile.mjs:23-52](https://github.com/flizzywine/dsh-tavern/blob/ce61281471320e0e64f3f4d363ee220ad6888944/tavern-plugin/packages/dsh-tavern/lib/startup-profile.mjs#L23-L52)
+#### 缺口
 
-原子声明、单次领取、匹配及过期。
+- 没有在实际 Windows 目录占用、退出与中断情境执行
+  **影响**：无法确认重跑会恢复具体一套历史目录
+  **进一步探讨**：用有备份的隔离工作区检查正常退出、仍活跃安装器与需人工恢复的报告范围
+
+<a id="research-q04"></a>
+
+<a id="detail-section-14"></a>
+
+### Q04 · 切换成功后首次、再次启动有何差异？
+
+**研究主题**：功能与机制、依赖、兼容与流程、效果与总成本
+
+#### 完整回答
+
+传统 link 或 unlink 成功后，工作器尝试写入带目标 Profile 与过期时间的一次性记录，写失败不阻断写入成功回执。记录有效期两分钟，通过改名认领，只有身份和时间都匹配才跳过默认自动切换；不匹配也消费记录。桌面桥接重启另外携带本次会话的进程标记。Host 只在官方桌面且活动入口名为 desktop 的新进程执行一次默认检查；同进程插件重载不会反复触发。下一次独立启动如果既没有进程标记也没有有效的续接记录，则按已保存的启动偏好选择原版或 Tavern。操作成功和重新打开桌面分属不同步骤，后者失败可出现在成功回执之后，需另外看日志和实际 Profile。NEXT 不继承传统一次性链接入口，采用自己原生的选择记录。验证退出时，应分别观察切换后重开和下一次独立启动，以免把预期的默认恢复误读为切换丢失。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[tavern-plugin/packages/dsh-tavern/lib/startup-profile.mjs:6-9](https://github.com/flizzywine/dsh-tavern/blob/3ae9a86b8e16360b2d0cb84ca1187ce90daa0fb6/tavern-plugin/packages/dsh-tavern/lib/startup-profile.mjs#L6-L9)
+
+区分桥接重启与普通启动，明确续接期限。
+
+```text
+// A bridge-controlled restart continues the selected session. A fresh launch
+// from the official app entry has no marker and applies the saved preference.
+export const SESSION_SWITCH_ENV = 'DSH_TAVERN_CONTINUE_PROFILE'
+const CONTINUATION_TTL_MS = 2 * 60 * 1000
+```
+
+**依据 2 · 源码核查**：[tavern-plugin/packages/dsh-tavern/lib/startup-profile.mjs:23-52](https://github.com/flizzywine/dsh-tavern/blob/3ae9a86b8e16360b2d0cb84ca1187ce90daa0fb6/tavern-plugin/packages/dsh-tavern/lib/startup-profile.mjs#L23-L52)
+
+一次性记录写入与按目标和时间消费。
 
 <details>
 <summary>查看原文（30行）</summary>
@@ -607,14 +770,51 @@ export function consumeProfileContinuation(home, currentProfile, { now = Date.no
 
 </details>
 
-**依据 3 · 源码核查**：[tavern-plugin/packages/dsh-tavern/index.js:243-254](https://github.com/flizzywine/dsh-tavern/blob/ce61281471320e0e64f3f4d363ee220ad6888944/tavern-plugin/packages/dsh-tavern/index.js#L243-L254)
+**依据 3 · 源码核查**：[tavern-plugin/packages/dsh-tavern/lib/startup-profile.mjs:75-94](https://github.com/flizzywine/dsh-tavern/blob/3ae9a86b8e16360b2d0cb84ca1187ce90daa0fb6/tavern-plugin/packages/dsh-tavern/lib/startup-profile.mjs#L75-L94)
 
-实际启动消费与默认切换分支。
+默认偏好与进程标记的优先关系。
 
 <details>
-<summary>查看原文（12行）</summary>
+<summary>查看原文（20行）</summary>
 
 ```text
+export function initializeDefaultProfile(home, currentProfile) {
+  // Preserve the explicitly selected default from older launcher releases once.
+  // Thereafter switching never writes this setting.
+  if (!existsSync(preferenceFile(home))) setDefaultProfile(home, currentProfile === 'tavern' ? 'tavern' : null)
+  return readDefaultProfile(home)
+}
+
+export function startupSwitchMode(currentProfile, defaultProfile, env = process.env) {
+  if (env[SESSION_SWITCH_ENV] === '1' || !['desktop', 'tavern'].includes(currentProfile)) return undefined
+  const desired = defaultProfile || 'desktop'
+  if (desired === currentProfile) return undefined
+  return desired === 'tavern' ? 'link' : 'unlink'
+}
+
+export function relaunchEnvironment(env, continueProfile = false) {
+  const result = { ...env }
+  delete result.ELECTRON_RUN_AS_NODE
+  delete result[SESSION_SWITCH_ENV]
+  if (continueProfile) result[SESSION_SWITCH_ENV] = '1'
+  return result
+```
+
+</details>
+
+**依据 4 · 源码核查**：[tavern-plugin/packages/dsh-tavern/index.js:249-266](https://github.com/flizzywine/dsh-tavern/blob/3ae9a86b8e16360b2d0cb84ca1187ce90daa0fb6/tavern-plugin/packages/dsh-tavern/index.js#L249-L266)
+
+每进程一次的官方桌面启动判定。
+
+<details>
+<summary>查看原文（18行）</summary>
+
+```text
+export function apply(ctx) {
+  // The official GUI hardcodes profiles/desktop. On a fresh process launch the
+  // Host applies the saved preference using the existing guarded transaction.
+  // Explicit switches carry a process-only continuation marker, so they do not
+  // immediately bounce back to the default. Never repeat this on plugin reload.
   const startupKey = Symbol.for('dsh-tavern.startup-profile')
   const paths = launcherPaths(ctx)
   if (isOfficialDesktopApp() && basename(paths.activeDir) === 'desktop' && !globalThis[startupKey]) {
@@ -627,14 +827,158 @@ export function consumeProfileContinuation(home, currentProfile, { now = Date.no
       const mode = continued ? undefined : startupSwitchMode(current, preferred)
       if (mode) await runSwitch(mode, paths, { target: 'tavern' })
     }).catch(error => ctx.logger?.warn?.(`默认配置未能应用：${error.message}`))
+  }
+```
+
+</details>
+
+**依据 5 · 源码核查**：[tavern-plugin/packages/dsh-tavern/lib/worker.mjs:180-200](https://github.com/flizzywine/dsh-tavern/blob/3ae9a86b8e16360b2d0cb84ca1187ce90daa0fb6/tavern-plugin/packages/dsh-tavern/lib/worker.mjs#L180-L200)
+
+状态提交和重开分离。
+
+<details>
+<summary>查看原文（21行）</summary>
+
+```text
+      log(JSON.stringify(result))
+      if (request.host !== 'next' && ['link', 'unlink'].includes(request.mode)) {
+        try { recordProfileContinuation(request.home || dirname(resolve(request.stateDir)), request.mode === 'link' ? 'tavern' : 'desktop') } catch {}
+      }
+      const message = stagedUpdate ? '酒馆更新完成。' : request.mode === 'install' ? '酒馆安装完成。' : '切换完成。'
+      persist({ status: 'succeeded', message, updated: stagedUpdate })
+      log(message)
+    } catch (error) {
+      failed = true
+      recoveryRequired = error.recoveryRequired === true
+      log('ERROR: ' + error.message)
+      persist({ status: 'failed', message: error.message, code: error.code, recoveryRequired })
+    }
+  } catch (error) {
+    failed = true
+    log('ERROR: ' + error.message)
+  } finally {
+    if (exited && !recoveryRequired && request?.relaunch) {
+      try { relaunch(request.relaunch, { continueProfile: request.host !== 'next' }); log('已重新打开桌面。') } catch (error) { log('ERROR: 无法重新打开桌面：' + error.message) }
+    }
+    if (recoveryRequired) log('入口需要手动恢复，未重新打开桌面；请保留备份和日志。')
 ```
 
 </details>
 
 #### 缺口
 
-- 连续两次重启和转回原配置未运行
-  **影响**：默认 Profile 可能再次覆盖本次选择，带来额外恢复工作
-  **进一步探讨**：验证首次重开保留本次选择，第二次回到默认策略，再核回原入口和恢复人时
+- 未测宿主重开速度、标记读写失败和 NEXT 窗口行为
+  **影响**：不能确认两次重开的入口符合实际用户预期
+  **进一步探讨**：使用同一测试配置依序记录显式切换、首次重开与第二次独立启动
+
+<a id="research-q05"></a>
+
+<a id="detail-section-15"></a>
+
+### Q05 · 怎样在可恢复前提下试点，哪些结果会推翻收益假设？
+
+**研究主题**：采用判断、效果与总成本、新假设与验证
+
+#### 完整回答
+
+已认领 Tavern Profile 且要在原版和 Tavern 间反复切换的桌面维护者，可在有备份的测试环境走一次操作闭环，手工基线是使用宿主原生 Profile 或手工确认目录与重开状态。用同一套非生产目录记录选择、排队、最终状态、首次重开、下一次启动及回到原入口。NEXT 检查活跃选择恢复而非仅看卸载界面。路由返回拒绝、回执要求人工恢复、日志未写完或目录及活动选择不一致时终止下一次操作，保留原始备份并回到可验证的已知 Profile；先核对原目录及用户数据，再判断是否恢复工具。假设是启动器可以用任务标识和失败日志降低人工核对的返工，即使多一次进程交接。若重开失配或单次恢复比原生切换更耗人工，收益假设不成立。首次需要准备匹配的宿主和备份空间，持续有重开和核对成本，恢复可能需要人工检视和额外目录，未测具体耗时或现金支出。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[tavern-plugin/packages/dsh-tavern/index.js:101-122](https://github.com/flizzywine/dsh-tavern/blob/3ae9a86b8e16360b2d0cb84ca1187ce90daa0fb6/tavern-plugin/packages/dsh-tavern/index.js#L101-L122)
+
+宿主排队标识、条件和关闭状态。
+
+<details>
+<summary>查看原文（22行）</summary>
+
+```text
+  const management = ['relocate', 'uninstall'].includes(mode)
+    ? validateInstallationRequest(paths, mode, request) : undefined
+  const target = mode === 'link' ? validateTarget(paths, request.target) : undefined
+  const relaunch = next || mode === 'install' ? process.execPath : detectAppExe()
+  if (!process.versions.electron || !process.send || process.ppid <= 1) {
+    fail('not-desktop', '请在 DSH 桌面中执行此操作。')
+  }
+  // Snapshot before quitting: detached children lose a trustworthy parent once it exits.
+  const ownership = await captureOwnedProcesses([process.pid, process.ppid])
+  const result = scheduleSwitch({ ...management, mode, host: paths.host, appDir: updateInstallation?.logicalAppDir,
+    home: paths.home, profilesRoot: management?.profilesRoot ?? paths.profilesDir, liveDir: management?.liveDir ?? paths.activeDir,
+    activeName: paths.activeName, targetDir: target?.dir, stateDir: paths.stateDir,
+    stamp: new Date().toISOString().replace(/[:.]/g, '-') + '-' + process.pid,
+    pids: [process.pid, process.ppid], ownership, relaunch })
+  if (mode === 'install' && !next) return { ...result, mode, warnings: [], reopensApp: true }
+  const closesApp = !next && await requestDesktopQuit({ pid: process.ppid, executable: relaunch }, {
+    onError: error => {
+      try { appendFileSync(result.logPath, new Date().toISOString() + ' 自动退出失败，可从托盘退出：' + error.message + '\n') } catch {}
+    },
+  })
+  if (!next) recordPendingQuitStatus(paths.stateDir, result.stamp, closesApp)
+  return { ...result, mode, target: target?.name, warnings: target?.warnings ?? [], closesApp, reopensApp: true }
+```
+
+</details>
+
+**依据 2 · 源码核查**：[tavern-plugin/packages/dsh-tavern/lib/installation.mjs:257-271](https://github.com/flizzywine/dsh-tavern/blob/3ae9a86b8e16360b2d0cb84ca1187ce90daa0fb6/tavern-plugin/packages/dsh-tavern/lib/installation.mjs#L257-L271)
+
+退出保留清单和 data 位置提供复核对象。
+
+<details>
+<summary>查看原文（15行）</summary>
+
+```text
+    } else {
+      // Quarantine both code and profile; never delete user data or backups.
+      for (const e of entries.filter(e => e.kind !== 'data')) {
+        const backup = e.source + '.switch-removed-' + stamp
+        await move(e.source, backup); journal.retained.push(backup); persist(journalFile, journal)
+        if (e.from !== e.source) { const aliasBackup = e.from + '.switch-removed-' + stamp; await move(e.from, aliasBackup); journal.retained.push(aliasBackup); persist(journalFile, journal) }
+      }
+      if (previousNextProfile) {
+        persist(nextProfileFile, { ...previousNextProfile, active: 'desktop' })
+        nextProfileWritten = true
+      }
+      persist(registryFile, { schemaVersion: 1, phase: 'uninstalled', retained: journal.retained, dataDir: fresh.installation.dataDir }); registryWritten = true
+    }
+    journal.phase = 'completed'; persist(journalFile, journal)
+    return { changed: true, mode: request.mode, destination: request.destination, retained: journal.retained, dataDir: request.mode === 'relocate' ? path.join(request.destination, 'data') : fresh.installation.dataDir }
+```
+
+</details>
+
+**依据 3 · 源码核查**：[tavern-plugin/packages/dsh-tavern/lib/worker.mjs:184-200](https://github.com/flizzywine/dsh-tavern/blob/3ae9a86b8e16360b2d0cb84ca1187ce90daa0fb6/tavern-plugin/packages/dsh-tavern/lib/worker.mjs#L184-L200)
+
+失败、人工恢复及重启分阶段可观察。
+
+<details>
+<summary>查看原文（17行）</summary>
+
+```text
+      const message = stagedUpdate ? '酒馆更新完成。' : request.mode === 'install' ? '酒馆安装完成。' : '切换完成。'
+      persist({ status: 'succeeded', message, updated: stagedUpdate })
+      log(message)
+    } catch (error) {
+      failed = true
+      recoveryRequired = error.recoveryRequired === true
+      log('ERROR: ' + error.message)
+      persist({ status: 'failed', message: error.message, code: error.code, recoveryRequired })
+    }
+  } catch (error) {
+    failed = true
+    log('ERROR: ' + error.message)
+  } finally {
+    if (exited && !recoveryRequired && request?.relaunch) {
+      try { relaunch(request.relaunch, { continueProfile: request.host !== 'next' }); log('已重新打开桌面。') } catch (error) { log('ERROR: 无法重新打开桌面：' + error.message) }
+    }
+    if (recoveryRequired) log('入口需要手动恢复，未重新打开桌面；请保留备份和日志。')
+```
+
+</details>
+
+#### 缺口
+
+- 没有实地对照人工流程、空间峰值和恢复耗时
+  **影响**：只支持有备份条件下的试点判断
+  **进一步探讨**：按同一受控切换的首次、持续及恢复阶段记录人工干预次数和耗时
 
 [返回分类](../../views/categories/PERSONAL-PRODUCTIVITY.md) · [返回首页](../../../README.md)
