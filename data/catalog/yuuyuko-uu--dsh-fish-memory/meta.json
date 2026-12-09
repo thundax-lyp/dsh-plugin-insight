@@ -1,34 +1,44 @@
 {
     "repository": "Yuuyuko-uu/dsh-fish-memory",
     "repository_id": 1379834969,
-    "captured_at": "2026-12-02T02:09:25.610Z",
-    "window_start": "2026-11-02T02:09:25.610Z",
-    "stars": 559,
-    "pushed_at": "2026-11-25T15:02:02Z",
+    "captured_at": "2026-12-09T02:26:15.955Z",
+    "window_start": "2026-11-09T02:26:15.955Z",
+    "stars": 563,
+    "pushed_at": "2026-12-08T12:31:20Z",
     "issues": {
         "open": 2,
-        "closed": 28,
-        "created_30d": 14,
-        "closed_30d": 13,
-        "updated_30d": 15
+        "closed": 30,
+        "created_30d": 11,
+        "closed_30d": 10,
+        "updated_30d": 12
     },
     "errors": [],
     "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-08T23:47:17.805Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "364f400656115944900292d049eddf78cd58208e",
+        "blob_sha": "a275a64244746e9b1d5bada6f7a1b63e5cafccfd",
+        "errors_blob_sha": "934beb8ba858533bb350fca9d988fdd09237d27b",
+        "latest_error": null
+    },
     "npm": {
         "package_name": "dsh-fish-memory",
-        "captured_at": "2026-11-28T07:55:39.566Z",
-        "window_start": "2026-10-29",
-        "window_end": "2026-11-27",
-        "downloads_30d": 50098,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-29:2026-11-27/dsh-fish-memory",
+        "captured_at": "2026-12-08T18:37:07.275Z",
+        "window_start": "2026-11-08",
+        "window_end": "2026-12-07",
+        "downloads_30d": 30403,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-08:2026-12-07/dsh-fish-memory",
         "error": null,
         "publication": {
             "first_published_at": "2026-10-30T05:43:22.605Z",
-            "captured_at": "2026-11-28T07:55:39.566Z",
+            "captured_at": "2026-12-08T18:37:07.275Z",
             "source_url": "https://registry.npmjs.org/dsh-fish-memory",
             "error": null,
-            "latest_version": "1.6.7",
-            "latest_published_at": "2026-11-25T12:22:36.287Z",
+            "latest_version": "1.6.8",
+            "latest_published_at": "2026-12-08T12:38:57.502Z",
             "latest_error": null
         }
     }

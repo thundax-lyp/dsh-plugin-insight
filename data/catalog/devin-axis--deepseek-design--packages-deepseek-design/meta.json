@@ -1,0 +1,45 @@
+{
+    "repository": "Devin-AXIS/deepseek-design",
+    "repository_id": 1335095892,
+    "captured_at": "2026-12-09T02:26:15.955Z",
+    "window_start": "2026-11-09T02:26:15.955Z",
+    "stars": 2215,
+    "pushed_at": "2026-11-28T03:42:30Z",
+    "issues": {
+        "open": 6,
+        "closed": 0,
+        "created_30d": 0,
+        "closed_30d": 0,
+        "updated_30d": 0
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-08T23:55:08.831Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "364f400656115944900292d049eddf78cd58208e",
+        "blob_sha": "a275a64244746e9b1d5bada6f7a1b63e5cafccfd",
+        "errors_blob_sha": "934beb8ba858533bb350fca9d988fdd09237d27b",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "deepseek-idesign",
+        "captured_at": "2026-12-08T18:37:07.275Z",
+        "window_start": "2026-11-08",
+        "window_end": "2026-12-07",
+        "downloads_30d": 3175,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-08:2026-12-07/deepseek-idesign",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-08-15T11:26:28.550Z",
+            "captured_at": "2026-12-08T18:37:07.275Z",
+            "source_url": "https://registry.npmjs.org/deepseek-idesign",
+            "error": null,
+            "latest_version": "1.0.0-beta.30",
+            "latest_published_at": "2026-11-16T07:55:38.841Z",
+            "latest_error": null
+        }
+    }
+}

@@ -21,6 +21,7 @@
 | [Awesome GPT-Image2](#plugin-1220744720-root) | 收录 GPT-Image2 画廊案例和工业提示词模板，并提供辅助选择模板与风格的 Skill。 | [Q04](../../plugins/freestylefly--awesome-gpt-image-2/INSIGHT.md#research-q04) 先用一份商品海报简报对比两种写法，再按文案、比例、构图和返工次数决定是否继续参考。 |
 | [Cutline 切线](#plugin-1232876215-zhizhen-cut) | 从 DeepSeek Harness 会话打开浏览器视频编辑台，导入素材、剪辑、制作字幕并导出。 | 仅在隔离 profile 使用可重新取得的公开短样，首次应实际导出后从独立播放器验证。 |
 | [DeepBlend Studio Bundle](#plugin-1368481604-packages-deepblend-bundle) | 组合 DSH 中的 Blender runtime、业务 host 与工作台。 | [Q03](../../plugins/pearjelly--deep-blend--packages-deepblend-bundle/INSIGHT.md#research-q03) 固定 DSH、Node、Blender 和视频工具版本，使用独立工作目录与最小场景。 |
+| [DeepSeek Design](#plugin-1335095892-packages-deepseek-design) | 把 HTML 设计与演示编辑器接入 DeepSeek Harness 原生面板，支持修改文本、管理版本和标注会话。 | [Q06](../../plugins/devin-axis--deepseek-design--packages-deepseek-design/INSIGHT.md#research-q06) 用非敏感模板副本确认替换、冲突、历史及交付，发现错文件、输出失真或无法判断数据去向时退出该路径。 |
 | [DeepSeek Design 分发与贡献入口](#plugin-1335095892-root) | 组织面向 DSH 的 Design、PPT 和 Video 可视化创作插件与上游源码。 | 核对完整许可和具体包版本，先在隔离样例验收，异常时回原设计工具。 |
 | [DeepSeek iDesign](#plugin-1335095892-packages-deepseek-idesign) | 在 DSH 对话中提供 iPolloWork Design Studio 可视化设计视图。 | 核对宿主与许可，用测试工作区验证草稿及并发保存；异常回原工具。 |
 | [deepseek-ivideo](#plugin-1335095892-packages-deepseek-ivideo) | 在 DeepSeek Harness 对话中编辑、预览和导出视频。 | [Q04](../../plugins/devin-axis--deepseek-design--packages-deepseek-ivideo/INSIGHT.md#research-q04) 确认 peer 范围后在隔离工作区备份并试一段视频；审查成片再使用，失败时手动核对恢复。 |
@@ -65,7 +66,6 @@
 | [dsh-LorebookMD](#plugin-1334395883-root) | 将Tavern角色卡与世界书导入DSH，生成本地设定文档和世界书、创作提示词，并按关键词追加设定条目。 | 先观察。 |
 | [dsh-markdown-live](#plugin-1426477683-root) | 在 DSH 输入框实时着色/成形 Markdown，并让已发送用户文本复用宿主 Markdown 渲染器。 | 经常写 Markdown 且能接受表格/图片限制的 DSH Desktop 用户可在非关键草稿试用；先复制带中英混排、列表、链接和代码围栏的固定样本，校验发送前后字节与撤销。 |
 | [dsh-media-studio](#plugin-1399694663-root) | 在 DSH 会话生成或发送图片与视频，并提供内联预览和后台推送。 | [Q03](../../plugins/1497105876--dsh-media-studio/INSIGHT.md#research-q03) 先用可披露素材和测试模型核对同步，再检查后台是否可追踪。 |
-| [dsh-meme](#plugin-1333232606-root) | 在 DSH 会话中选择或发送表情图，并管理本地图库。 | [Q04](../../plugins/yyh-001--dsh-meme/INSIGHT.md#research-q04) 暂关立即发送，在非敏感会话对比原生上传。 |
 | [dsh-mimotts](#plugin-1397477851-root) | 为 DSH 助手回复合成语音，提供内联播放器、语音历史和工作区 WAV 工具。 | [Q03](../../plugins/1497105876--dsh-mimotts/INSIGHT.md#research-q03) 先用可披露文本，核对音频、索引和失败再扩大使用。 |
 | [dsh-novel-writer](#plugin-1335850864-root) | 在 DeepSeek Harness 中整理小说设定与章节资料、追加草稿，并用风格量化和跨章检查辅助改稿。 | [Q03](../../plugins/siweina--dsh-novel-writer/INSIGHT.md#research-q03) 在小书稿副本观察资料和草稿，保持正文备份。 |
 | [dsh-oil-creator](#plugin-1339110580-root) | 为 DSH Desktop 提供本地内容工作台，组织选题脚本、录屏工程、字幕封面、视觉审查与发布状态。 | [Q03](../../plugins/oil-oil--dsh-oil-creator/INSIGHT.md#research-q03)复制小库仅核心片库/脚本/自有会话trial，先预览不批量整理。 |
@@ -99,6 +99,8 @@
 | [Notes](#plugin-1182135360-root) | 提供便签编辑、主题排版与图片、Markdown 和网站导出。 | [Q04](../../plugins/zhaoolee--notes/INSIGHT.md#research-q04) 先以单活动编辑端和非敏感稿件试用，保留源稿并核对导出；多端状态不明时停止云写入并比较副本。 |
 | [novel-writer](#plugin-1335828785-root) | 为 DSH 安装小说创作预设，提供专用写作 Agent 能力。 | 在独立 DSH_HOME 做一次短场景试写，先核对两份预设的来源与成对性，再与手工提示比较设定一致性。 |
 | [Oh Story DSH](#plugin-1339737707-root) | 在 DSH 原生会话中提供小说、短剧、互动游戏和视频解说的文件创作工作台。 | [Q05](../../plugins/zenstory-ai--oh-story-dsh/INSIGHT.md#research-q05) 先用文本副本检验改稿、保存与冲突恢复，不把付费媒体纳入已支持试用范围；草稿或状态失配就保全文件回原流程。 |
+| [OmniMux Clip](#plugin-1456329059-plugins-plugins-omnimux-clip) | 在 DSH 画布或侧栏剪辑视频，让 Agent 参与时间轴编辑并核对导出。 | 仅用自有短媒体与独立测试工程。 |
+| [Omnimux Workflow](#plugin-1456329059-plugins-plugins-omnimux-workflow) | 在 DeepSeek Harness 中编辑媒体工作流画布、执行节点并回写生成及剪辑结果。 | [Q04](../../plugins/omnimux-ai--omnimux-client--plugins-plugins-omnimux-workflow/INSIGHT.md#research-q04) 仅在合成媒体及一次性项目中先核图保存、网关模式与成片回写，不能确认退出条件时回手工流程。 |
 | [OpenPencil](#plugin-1159938129-root) | 独立桌面与 Web 设计应用，支持通过 MCP 读写可编辑 .op 文档和导出代码。 | [Q05](../../plugins/zseven-w--openpencil/INSIGHT.md#research-q05) 单写者在可销毁文件副本上试一个节点。 |
 | [OpenStory](#plugin-1197966970-root) | 基于 Agent-Kernel 的多智能体故事推演框架，含 WorldKernel 世界生成示例 | [Q04](../../plugins/zju-llms--openstory/INSIGHT.md#research-q04) 有Python/Redis/Ray能力者可在独立目录按固定小预算试世界与少量tick；角色失步或语义生成报错时暂停并回手工配置/单模型基线。 |
 | [OpenWrite](#plugin-1171186947-root) | 为 DeepSeek Harness 提供长篇小说写作预设、创作工作台与 Core 桥接。 | [Q03](../../plugins/lipu-jpg--openwrite/INSIGHT.md#research-q03) 有备份才试单章，先验证工作区与模型目的地，异常以原任务和文件对账。 |
@@ -263,6 +265,22 @@
 > **建议**：[Q04](../../plugins/pearjelly--deep-blend--packages-deepblend-bundle/INSIGHT.md#research-q04) 对照当前 host 审批和任务流程，试验用任务 ID、执行代和落盘帧读回确认取消。延迟结果及取消后恢复对照重复帧和误完成，若没有改善则撤回。
 
 [查看完整分析](../../plugins/pearjelly--deep-blend--packages-deepblend-bundle/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1335095892-packages-deepseek-design"></a>
+
+## [DeepSeek Design](../../plugins/devin-axis--deepseek-design--packages-deepseek-design/INSIGHT.md)
+
+[![GitHub ★ 2,215](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=2%2C215&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Devin-AXIS/deepseek-design) [![npm 30d 3,175](https://img.shields.io/static/v1?label=npm+30d&message=3%2C175&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/deepseek-idesign) [![最新发布 2026-11-16](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-16&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/deepseek-idesign)
+
+> **用途**：现有 DSH 用户在同一模板上反复改网页或演示，希望审阅者仍可直接打开和修改交付。
+
+> **亮点**：[Q01](../../plugins/devin-axis--deepseek-design--packages-deepseek-design/INSIGHT.md#research-q01) 将原生面板的会话、文件和交付连接起来，[Q02](../../plugins/devin-axis--deepseek-design--packages-deepseek-design/INSIGHT.md#research-q02) 的修订绑定可保留非目标源码，[Q04](../../plugins/devin-axis--deepseek-design--packages-deepseek-design/INSIGHT.md#research-q04) 让标注直接回到现会话。
+
+> **思考**：[Q02](../../plugins/devin-axis--deepseek-design--packages-deepseek-design/INSIGHT.md#research-q02) 的源码区间保留无法保证长文排版和导出。模型与外部发布分别需核对实际处理路径，见 [Q04](../../plugins/devin-axis--deepseek-design--packages-deepseek-design/INSIGHT.md#research-q04) 和 [Q05](../../plugins/devin-axis--deepseek-design--packages-deepseek-design/INSIGHT.md#research-q05)。
+
+> **建议**：[Q06](../../plugins/devin-axis--deepseek-design--packages-deepseek-design/INSIGHT.md#research-q06) 提出一项待验证假设。原生会话中按修订编辑文本，可能减少改模板时的版式返工，保留确认过的 HTML 作为退路。
+
+[查看完整分析](../../plugins/devin-axis--deepseek-design--packages-deepseek-design/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1335095892-root"></a>
 
@@ -968,22 +986,6 @@
 
 [查看完整分析](../../plugins/1497105876--dsh-media-studio/INSIGHT.md) · [返回表格](#category-index)
 
-<a id="plugin-1333232606-root"></a>
-
-## [dsh-meme](../../plugins/yyh-001--dsh-meme/INSIGHT.md)
-
-[![GitHub ★ 614](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=614&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/yyh-001/dsh-meme) [![npm 30d 57,412](https://img.shields.io/static/v1?label=npm+30d&message=57%2C412&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-meme) [![最新发布 2026-11-23](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-23&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-meme)
-
-> **用途**：会话用户想不离开输入框选图并保留原草稿。
-
-> **亮点**：[Q01](../../plugins/yyh-001--dsh-meme/INSIGHT.md#research-q01) 将图库和当前草稿相连。[Q03](../../plugins/yyh-001--dsh-meme/INSIGHT.md#research-q03) 维护元数据有独立入口。
-
-> **思考**：[Q02](../../plugins/yyh-001--dsh-meme/INSIGHT.md#research-q02) 候选和实际投递需分别验证。[Q03](../../plugins/yyh-001--dsh-meme/INSIGHT.md#research-q03) 文件与索引写入可部分完成。
-
-> **建议**：[Q04](../../plugins/yyh-001--dsh-meme/INSIGHT.md#research-q04) 比较带目标会话确认的选择器能否减少错发送。
-
-[查看完整分析](../../plugins/yyh-001--dsh-meme/INSIGHT.md) · [返回表格](#category-index)
-
 <a id="plugin-1397477851-root"></a>
 
 ## [dsh-mimotts](../../plugins/1497105876--dsh-mimotts/INSIGHT.md)
@@ -1512,6 +1514,38 @@
 
 [查看完整分析](../../plugins/zenstory-ai--oh-story-dsh/INSIGHT.md) · [返回表格](#category-index)
 
+<a id="plugin-1456329059-plugins-plugins-omnimux-clip"></a>
+
+## [OmniMux Clip](../../plugins/omnimux-ai--omnimux-client--plugins-plugins-omnimux-clip/INSIGHT.md)
+
+[![GitHub ★ 177](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=177&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/omnimux-ai/omnimux-client) [![npm 30d 608](https://img.shields.io/static/v1?label=npm+30d&message=608&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/omnimux-clip) [![最新发布 2026-11-16](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-16&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/omnimux-clip)
+
+> **用途**：在 OmniMux 画布剪短片，需要交给 Agent 粗编再由人验收的创作者。
+
+> **亮点**：同一个工作区可接入 Agent 批次、工程版本及独立的文件和画布回执，减少跨界面反复说明目标。[Q01](../../plugins/omnimux-ai--omnimux-client--plugins-plugins-omnimux-clip/INSIGHT.md#research-q01) [Q02](../../plugins/omnimux-ai--omnimux-client--plugins-plugins-omnimux-clip/INSIGHT.md#research-q02) [Q03](../../plugins/omnimux-ai--omnimux-client--plugins-plugins-omnimux-clip/INSIGHT.md#research-q03)
+
+> **思考**：本地草稿、Host 确认、MP4 落盘和画布回写是不同结果。版本冲突或部分成功都要按各自回执处理。[Q02](../../plugins/omnimux-ai--omnimux-client--plugins-plugins-omnimux-clip/INSIGHT.md#research-q02) [Q03](../../plugins/omnimux-ai--omnimux-client--plugins-plugins-omnimux-clip/INSIGHT.md#research-q03)
+
+> **建议**：以同一工程、修订和导出任务标识串接交接检查，可能更快发现交付的是旧成片。用相同素材与独立剪辑器做受控对照。[Q03](../../plugins/omnimux-ai--omnimux-client--plugins-plugins-omnimux-clip/INSIGHT.md#research-q03) [Q04](../../plugins/omnimux-ai--omnimux-client--plugins-plugins-omnimux-clip/INSIGHT.md#research-q04)
+
+[查看完整分析](../../plugins/omnimux-ai--omnimux-client--plugins-plugins-omnimux-clip/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1456329059-plugins-plugins-omnimux-workflow"></a>
+
+## [Omnimux Workflow](../../plugins/omnimux-ai--omnimux-client--plugins-plugins-omnimux-workflow/INSIGHT.md)
+
+[![GitHub ★ 177](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=177&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/omnimux-ai/omnimux-client) [![npm 30d 441](https://img.shields.io/static/v1?label=npm+30d&message=441&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/omnimux-workflow) [![最新发布 2026-11-16](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-16&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/omnimux-workflow)
+
+> **用途**：经常重复制作媒体素材的 DSH 用户需要保留一张可编辑的工作流，跟踪外部生成任务并得到可用于后续节点的成片。
+
+> **亮点**：[Q01](../../plugins/omnimux-ai--omnimux-client--plugins-plugins-omnimux-workflow/INSIGHT.md#research-q01) 图、素材及执行入口可以从浏览器与 Agent 共用。[Q03](../../plugins/omnimux-ai--omnimux-client--plugins-plugins-omnimux-workflow/INSIGHT.md#research-q03) 剪辑成片可以作为独立回执和下游节点共同进入画布。
+
+> **思考**：[Q02](../../plugins/omnimux-ai--omnimux-client--plugins-plugins-omnimux-workflow/INSIGHT.md#research-q02) 模拟执行、外部任务受理和成片交付不同。[Q03](../../plugins/omnimux-ai--omnimux-client--plugins-plugins-omnimux-workflow/INSIGHT.md#research-q03) 导出文件可以在画布回写失败时已存在，不能把同一张图的保存视为整个外部流程事务。
+
+> **建议**：[Q04](../../plugins/omnimux-ai--omnimux-client--plugins-plugins-omnimux-workflow/INSIGHT.md#research-q04) 同屏并列画布版本、上游任务与成片回执可能降低误认为已完成和重复提交，需用故障和冲突样本对照。
+
+[查看完整分析](../../plugins/omnimux-ai--omnimux-client--plugins-plugins-omnimux-workflow/INSIGHT.md) · [返回表格](#category-index)
+
 <a id="plugin-1159938129-root"></a>
 
 ## [OpenPencil](../../plugins/zseven-w--openpencil/INSIGHT.md)
@@ -1836,4 +1870,4 @@
 
 ## 更新时间
 
-2026-12-08
+2026-12-09

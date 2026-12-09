@@ -1,18 +1,18 @@
-# DSH ESP32 Agent（Handsy）
+# ESP32 Agent DSH 集成
 
 [返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)
 
-源码版本：[5a4fddf](https://github.com/onehumanbeing/esp32-iphone-agent/tree/5a4fddfbb1f2ce25fee9de816f93259ec5e3b9fa/integrations/dsh)
+源码版本：[5e47d3b](https://github.com/onehumanbeing/esp32-iphone-agent/tree/5e47d3b53785354a2c74f130b2ea91f2cf08d41a/integrations/dsh)
 
 <!-- BEGIN META -->
-[![GitHub ★ 4,831](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=4%2C831&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/onehumanbeing/esp32-iphone-agent) [![npm 30d 947](https://img.shields.io/static/v1?label=npm+30d&message=947&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-esp32agent) [![最新发布 2026-11-09](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-09&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-esp32agent)
+[![GitHub ★ 5,970](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=5%2C970&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/onehumanbeing/esp32-iphone-agent) [![npm 30d 1,569](https://img.shields.io/static/v1?label=npm+30d&message=1%2C569&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-esp32agent) [![最新发布 2026-12-06](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-06&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-esp32agent)
 <!-- END META -->
 
-> **功能**：将 ESP32 Agent 的 iPhone 截图、触控和操作指引接入 DSH。
+> **功能**：为 DSH 挂载真实 iPhone 的 ESP32 Agent MCP 与 manina 技能，适合在授权测试机核对屏幕导航。
 
-> **亮点**：把已有设备工具和一图一动作的说明组装为 DSH profile 扩展，避免分开配置和说明，见 [Q01](#research-q01) 与 [Q02](#research-q02)。
+> **亮点**：[Q01](#research-q01) 固定 MCP 包版本和改名后的技能，保留 Host 装配路径和设备选择。
 
-> **主要限制**：手机上动作有真实副作用，Skill 的请求确认属于行为指引。截图冻结或板号不明时，动作目标也无法靠一次返回判定，见 [Q03](#research-q03)。
+> **主要限制**：[Q02](#research-q02) 区分配置存在与设备可用；[Q03](#research-q03) 只有行为说明，需按真实设备权限判定。
 
 **本文目录**
 
@@ -26,11 +26,10 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 接入 DSH 后能减少真实手机回归中的哪一步？](#detail-section-11)
-  - [Q02 · 启动时如何锁定工具与技能，缺板时发生什么？](#detail-section-12)
-  - [Q03 · 真实屏幕动作受哪些条件约束，提示能否约束副作用？](#detail-section-13)
-  - [Q04 · 现有板卡用户何时值得采用，怎样保留人工退出？](#detail-section-14)
-  - [Q05 · 动作前检查截图是否过期能否减少误点？](#detail-section-15)
+  - [Q01 · 当前版本如何加载工具和技能，与历史版本有哪些变化？](#detail-section-11)
+  - [Q02 · 设备画面和动作依赖哪些条件？](#detail-section-12)
+  - [Q03 · 设备权限和动作确认由谁执行？](#detail-section-13)
+  - [Q04 · 怎样衡量在独立测试机上的工作价值？](#detail-section-14)
 
 <a id="detail-section-1"></a>
 
@@ -40,9 +39,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：适合已有 Handsy 板和独立测试手机、需要复核真实界面导航的开发者，见 [Q01](#research-q01)。
+> **用途**：已有板卡和专用手机的移动应用开发者需要复现低影响导航、保留画面证据。
 
-使用人工手机操作或手动配置同一个 ESP32 Agent MCP 服务。
+同组件 0.1.3 归档，旧 CLI 0.1.5 和 handsy；生产流程另可对照手动配置相同 MCP 或手工手机导航。
 
 <a id="detail-section-3"></a>
 
@@ -52,61 +51,62 @@
 
 | 能力 | 主要用途 | 使用条件与边界 |
 | --- | --- | --- |
-| 设备 MCP | 配置截图及触控入口 | 需 CLI、设备和镜像 |
-| handsy Skill | 指导逐屏核对 | 文本规则依赖模型遵循 |
+| MCP | 读取授权测试机画面和控制 | 板卡及画面路径可用 |
+| manina | 向 Agent 说明检查步骤 | 行为提示需操作者约束 |
 
 #### 启动与依赖
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
 | --- | --- | --- | --- |
-| DSH MCP 与 Skill 服务 | 必需 | 挂载工具及指引 | 相应入口不可用 |
-| 配对板卡、手机、Node 与 ffmpeg | 任务所需 | 真实画面与动作 | 镜像或工具报错 |
-| 设备选择 | 多板时 | 固定任务对象 | 需人工核对设备 |
+| DSH MCP 和技能 | 必需 | 挂载工具和说明 | 只有部分入口 |
+| 板卡、固件及测试机 | 设备验证 | 真实画面和动作 | 不能确认导航 |
+| Node 与截图依赖 | 上游所需 | 启动 CLI 和读取图像 | 无 MCP 或画面 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
 | --- | --- | --- |
-| 准备 | 连接空白手机并核对板号 | 目标和屏幕一致 |
-| 执行 | 每次查看一张图再做一步 | 下一屏符合预期 |
-| 退出 | 冻结、锁屏或意外页面时停手 | 由人接管 |
+| 准备 | 用户选专用试验机 | 设备识别正确 |
+| 验证 | 在无状态页面测试 | 核对图像与实际页面 |
+| 结束 | 留存合成证据并回起点 | 异常即退回手工 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
 | --- | --- | --- | --- |
-| 首次 | 板卡和转接资源 | 刷机与配对 | 费用和时长未量化 |
-| 持续 | 模型与设备 | 校准和复核 | 合格任务费用未知 |
-| 恢复 | 设备与重新连接 | 人工检查状态 | 不自动扩大操作 |
+| 准备 | 板卡及手机 | 配置与联通 | 价格、耗时未测 |
+| 使用 | 宿主模型和截图 | 核对页面 | 时延和净成本未知 |
+| 恢复 | 无额外付费证据 | 终止并手工恢复 | 恢复耗时未知 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
 | --- | --- | --- |
-| 工具挂载 | MCP 配置和 Skill 实际注册 | 真实宿主工具状态 |
-| 导航 | 有一图一动作指引 | 错触率和持续性 |
+| 装配 | Skill 和 MCP 两个入口 | 真实加载成功率 |
+| 导航 | 说明有逐步反馈 | 端到端净工时 |
+| 复用 | 可提供同一流程提示 | 跨设备可重复性 |
 
-> **思考**：手机上动作有真实副作用，Skill 的请求确认属于行为指引。截图冻结或板号不明时，动作目标也无法靠一次返回判定，见 [Q03](#research-q03)。
+> **思考**：[Q02](#research-q02) 区分配置存在与设备可用；[Q03](#research-q03) 只有行为说明，需按真实设备权限判定。
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：把已有设备工具和一图一动作的说明组装为 DSH profile 扩展，避免分开配置和说明，见 [Q01](#research-q01) 与 [Q02](#research-q02)。
+> **亮点**：[Q01](#research-q01) 固定 MCP 包版本和改名后的技能，保留 Host 装配路径和设备选择。
 
-技能与 MCP 分离，工具缺失与说明可见可以同时发生。配置显式传递设备选择，首次 npm 下载仍是依赖，见 [Q02](#research-q02)。
+MCP 和 Skill 独立挂载，失败条件分开；本次变化升级分发依赖并改技能名。
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-手机上动作有真实副作用，Skill 的请求确认属于行为指引。截图冻结或板号不明时，动作目标也无法靠一次返回判定，见 [Q03](#research-q03)。
+[Q02](#research-q02) 区分配置存在与设备可用；[Q03](#research-q03) 只有行为说明，需按真实设备权限判定。
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-仅在空白测试手机检查一个无写入导航。画面异常或设备不明确时回到人工，见 [Q04](#research-q04)。
+[Q04](#research-q04) 使用授权独立测试机，以人工路径作基准并核验屏幕结果。
 
 <a id="detail-section-7"></a>
 
@@ -114,18 +114,18 @@
 
 **核查状态**：已检查源码。
 
-源码确认 MCP 和 Skill 挂载；设备运行、截图时序及合格任务成本仍待核对。
+源码确认 DSH 接入及同组件版本变化，未经设备和宿主实测。
 
-- 已检查：作者 README、包清单、源码路径 integrations/dsh/README.md、integrations/dsh/cordis.patch.yml、integrations/dsh/package.json、integrations/dsh/index.js、cli/npm/package.json、integrations/dsh/skills/handsy/SKILL.md 及固定范围 inventory；组件：integrations/dsh。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 integrations/dsh/README.md、integrations/dsh/cordis.patch.yml、integrations/dsh/index.js、integrations/dsh/package.json、integrations/dsh/skills/manina/SKILL.md 及固定范围 inventory；组件：integrations/dsh。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：核对 DSH bundle、技能注册及同树 CLI 版本声明。未运行工具或核验手机、固件和发布包同源。
-- 下一步：空白测试机核对板号、截图一致性和失效后的停手，再比较人工导航。
+- 边界：固定 integrations/dsh 子包。板端、外部 npm 构件及真实设备只作为依赖而未执行。
+- 下一步：建议固定宿主与单一测试设备，记录工具发现、画面、新旧技能名和结束后状态。
 
 **分析版本**
 
 - **仓库**：[onehumanbeing/esp32-iphone-agent](https://github.com/onehumanbeing/esp32-iphone-agent)
-- **版本号**：0.1.3（[固定提交 5a4fddf](https://github.com/onehumanbeing/esp32-iphone-agent/tree/5a4fddfbb1f2ce25fee9de816f93259ec5e3b9fa)）
-- **版本日期**：2026-11-10（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：0.1.8（[固定提交 5e47d3b](https://github.com/onehumanbeing/esp32-iphone-agent/tree/5e47d3b53785354a2c74f130b2ea91f2cf08d41a)）
+- **版本日期**：2026-12-07（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -133,9 +133,9 @@
 
 <a id="innovation"></a>
 
-让动作携带设备与上一次画面标识，检验过期动作拒绝能否减少错触，见 [Q05](#research-q05)。
+[Q04](#research-q04) 将可回查的屏幕反馈纳入同一 DSH 会话，可能降低重复导航与复述成本。
 
-空白测试机核对板号、截图一致性和失效后的停手，再比较人工导航。
+建议固定宿主与单一测试设备，记录工具发现、画面、新旧技能名和结束后状态。
 
 <a id="detail-section-9"></a>
 
@@ -149,131 +149,51 @@
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
 | .js | source | 1 | 41 | 34 | 2 | — |
-| .md | source | 3 | 303 | — | — | 2651 |
+| .md | source | 3 | 312 | — | — | 2955 |
 
 </details>
 
 **活跃度**
 
-Issue 活跃度数据暂未获取（查询日期：2026-11-12），可前往 [GitHub Issues](https://github.com/onehumanbeing/esp32-iphone-agent/issues) 查看。
+[![Issue 未关闭 19](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=19&color=737b86&logo=github)](https://github.com/onehumanbeing/esp32-iphone-agent/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 37](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=37&color=737b86&logo=github)](https://github.com/onehumanbeing/esp32-iphone-agent/issues?q=is%3Aissue+created%3A2026-11-09T02%3A26%3A15.955Z..2026-12-09T02%3A26%3A15.955Z) [![近30天关闭 27](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=27&color=737b86&logo=github)](https://github.com/onehumanbeing/esp32-iphone-agent/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-09T02%3A26%3A15.955Z..2026-12-09T02%3A26%3A15.955Z)
+
+
+
+统计日期：2026-12-09。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：确定 DSH 的 MCP 和 Skill 怎样接入真实 iPhone，以及何时适合做可核验的屏幕导航。
+**插件研究总目标**：如何在 DSH 中接入一台授权测试 iPhone 并核对可观察的操作？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 接入 DSH 后能减少真实手机回归中的哪一步？
+### Q01 · 当前版本如何加载工具和技能，与历史版本有哪些变化？
 
-**研究主题**：场景与需求、贡献与相对优势
-
-#### 完整回答
-
-已有 Handsy 板和独立测试手机的移动端开发者，可以把截图及输入动作接进 DSH 会话，记录屏幕导航回归。相比手工拿手机操作，增量是 DSH 能直接消费截图与动作结果。相比自行配置同一 MCP，增量是 bundle 同时布置 MCP 与操作说明，真实手机驱动仍来自板卡和上游 CLI。合格结果应是走到目标页面，截图与真实设备状态一致并返回起点。仅有一次截图或模型描述不能证明完成。
-
-#### 证据与依据
-
-**依据 1 · 作者声明**：[integrations/dsh/README.md:5-11](https://github.com/onehumanbeing/esp32-iphone-agent/blob/5a4fddfbb1f2ce25fee9de816f93259ec5e3b9fa/integrations/dsh/README.md#L5-L11)
-
-作者说明 DSH 的增量能力。
-
-```text
-A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (dsh) plugin that lets the agent see and drive
-a real iPhone through an ESP32 Agent (Handsy) board. It adds:
-
-- the `esp32agent` MCP server (`npx -y esp32agent mcp`): `screenshot`, `tap`, `longpress`, `swipe`, `type_text`,
-  `press_key`, `press_button`, `device_info`, plus saved intents and history. Tools show up as
-  `mcp__esp32agent__<tool>`.
-- the `handsy` skill: the see-act loop, how to save what worked, and safety rules.
-```
-
-**依据 2 · 作者声明**：[integrations/dsh/README.md:40-51](https://github.com/onehumanbeing/esp32-iphone-agent/blob/5a4fddfbb1f2ce25fee9de816f93259ec5e3b9fa/integrations/dsh/README.md#L40-L51)
-
-给出安装和读取 WLAN 的示例。
-
-<details>
-<summary>查看原文（12行）</summary>
-
-````text
-5. **Install the plugin** and restart `dsh web`:
-
-   ```sh
-   dsh plugin --profile web add dsh-esp32agent
-   # or straight from GitHub
-   dsh plugin --profile web add "github:onehumanbeing/esp32-iphone-agent#main&path:/integrations/dsh"
-   ```
-
-6. **Try a small task** in dsh:
-
-   > Use the esp32agent tools to control my iPhone. Take a screenshot first, then open Settings, go into WLAN, and
-   > tell me which Wi-Fi network the phone is connected to. Finally press Home.
-````
-
-</details>
-
-**依据 3 · 源码核查**：[integrations/dsh/cordis.patch.yml:2-20](https://github.com/onehumanbeing/esp32-iphone-agent/blob/5a4fddfbb1f2ce25fee9de816f93259ec5e3b9fa/integrations/dsh/cordis.patch.yml#L2-L20)
-
-MCP 与技能各占一条真实挂载。
-
-<details>
-<summary>查看原文（19行）</summary>
-
-```text
-- insert:
-    # The esp32agent CLI is a stdio MCP server; tools show up as mcp__esp32agent__<tool>.
-    - id: esp32agent-mcp
-      name: '@deepseek-ai/dsh-mcp-client'
-      config:
-        serverName: esp32agent
-        transport: stdio
-        command: npx
-        args: [-y, esp32agent@0.1.5, mcp]
-        # dsh scrubs the inherited env before spawning, so pass the board selector through explicitly.
-        env: !!js "process.env.ESP32AGENT_DEVICE ? { ESP32AGENT_DEVICE: process.env.ESP32AGENT_DEVICE } : {}"
-        # First run downloads the CLI binary; screenshots go through AirPlay decode.
-        startupTimeoutMs: 120000
-        toolCallTimeoutMs: 120000
-        # Keep dsh usable when the board is unplugged; the tools report the error instead.
-        failOnStartupError: false
-    # Registers the handsy skill (see-act loop, safety rules).
-    - id: esp32agent-skill
-      name: dsh-esp32agent
-```
-
-</details>
-
-#### 缺口
-
-- 与原 MCP 手动配置及人工操作的单任务时间未知
-  **影响**：不能声称回归更快或更稳定
-  **进一步探讨**：同一测试机执行相同导航并独立核对页面与耗时
-
-<a id="research-q02"></a>
-
-<a id="detail-section-12"></a>
-
-### Q02 · 启动时如何锁定工具与技能，缺板时发生什么？
-
-**研究主题**：功能与机制、工程质量与复用
+**研究主题**：场景与需求、功能与机制、贡献与相对优势
 
 #### 完整回答
 
-补丁通过宿主 MCP client 启动 stdio 的 esp32agent npm 0.1.5，只显式把所选板号环境变量转入，并给启动与工具调用各 120 秒。设置 failOnStartupError 为 false 表明此条挂载允许 MCP 启动失败；不能据此断言工具此时能工作。另一行加载本包 JS，启动读本地 SKILL.md，解析描述后注册名为 handsy 的候选，调用时再读正文。缺 frontmatter 或描述会抛错。npm 包元数据的 CLI 包版本和二进制版本不同，版本锁定也仍需确认首次下载到的产物。
+正式基线 0.1.3 使用名为 handsy 的技能和 esp32agent npm 0.1.5。本次子包 0.1.8 把候选改为 manina，并将 stdio 调用固定至 npm 0.1.10。Host 从包内读 frontmatter，注册可由模型或用户调用的候选，调用时再从本地读取正文。工具仍由补丁中的宿主 MCP client 挂载，并不由 Skill provider 定义。以往按名调用 handsy 的用法要核对，不能根据包版本推断板端协议和传输能力。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[integrations/dsh/package.json:6-28](https://github.com/onehumanbeing/esp32-iphone-agent/blob/5a4fddfbb1f2ce25fee9de816f93259ec5e3b9fa/integrations/dsh/package.json#L6-L28)
+**依据 1 · 源码核查**：[integrations/dsh/package.json:1-29](https://github.com/onehumanbeing/esp32-iphone-agent/blob/5e47d3b53785354a2c74f130b2ea91f2cf08d41a/integrations/dsh/package.json#L1-L29)
 
-模块出口与 DSH bundle 声明。
+固定版本和独立发布入口。
 
 <details>
-<summary>查看原文（23行）</summary>
+<summary>查看原文（29行）</summary>
 
 ```text
+{
+  "name": "dsh-esp32agent",
+  "version": "0.1.8",
+  "description": "DeepSeek Harness plugin: see and drive a real iPhone through an ESP32 Agent (Manina AI) board. Adds the esp32agent MCP server and the manina skill.",
+  "type": "module",
   "main": "index.js",
   "exports": {
     ".": "./index.js",
@@ -297,19 +217,19 @@ MCP 与技能各占一条真实挂载。
   "peerDependencies": {
     "@deepseek-ai/cordis": "*",
     "@deepseek-ai/dsh-skill": "*"
+  },
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[integrations/dsh/cordis.patch.yml:2-20](https://github.com/onehumanbeing/esp32-iphone-agent/blob/5a4fddfbb1f2ce25fee9de816f93259ec5e3b9fa/integrations/dsh/cordis.patch.yml#L2-L20)
+**依据 2 · 源码核查**：[integrations/dsh/cordis.patch.yml:3-20](https://github.com/onehumanbeing/esp32-iphone-agent/blob/5e47d3b53785354a2c74f130b2ea91f2cf08d41a/integrations/dsh/cordis.patch.yml#L3-L20)
 
-实际工具启动条件与软失败设置。
+CLI 固定目标和 Skill 二路挂载。
 
 <details>
-<summary>查看原文（19行）</summary>
+<summary>查看原文（18行）</summary>
 
 ```text
-- insert:
     # The esp32agent CLI is a stdio MCP server; tools show up as mcp__esp32agent__<tool>.
     - id: esp32agent-mcp
       name: '@deepseek-ai/dsh-mcp-client'
@@ -317,7 +237,7 @@ MCP 与技能各占一条真实挂载。
         serverName: esp32agent
         transport: stdio
         command: npx
-        args: [-y, esp32agent@0.1.5, mcp]
+        args: [-y, esp32agent@0.1.10, mcp]
         # dsh scrubs the inherited env before spawning, so pass the board selector through explicitly.
         env: !!js "process.env.ESP32AGENT_DEVICE ? { ESP32AGENT_DEVICE: process.env.ESP32AGENT_DEVICE } : {}"
         # First run downloads the CLI binary; screenshots go through AirPlay decode.
@@ -325,24 +245,24 @@ MCP 与技能各占一条真实挂载。
         toolCallTimeoutMs: 120000
         # Keep dsh usable when the board is unplugged; the tools report the error instead.
         failOnStartupError: false
-    # Registers the handsy skill (see-act loop, safety rules).
+    # Registers the manina skill (see-act loop, safety rules).
     - id: esp32agent-skill
       name: dsh-esp32agent
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[integrations/dsh/index.js:10-40](https://github.com/onehumanbeing/esp32-iphone-agent/blob/5a4fddfbb1f2ce25fee9de816f93259ec5e3b9fa/integrations/dsh/index.js#L10-L40)
+**依据 3 · 源码核查**：[integrations/dsh/index.js:10-40](https://github.com/onehumanbeing/esp32-iphone-agent/blob/5e47d3b53785354a2c74f130b2ea91f2cf08d41a/integrations/dsh/index.js#L10-L40)
 
-技能解析、拒绝分支、注册和读取。
+包内资源、候选及实际注册。
 
 <details>
 <summary>查看原文（31行）</summary>
 
 ```text
-const SKILL_DIR = fileURLToPath(new URL('./skills/handsy/', import.meta.url))
+const SKILL_DIR = fileURLToPath(new URL('./skills/manina/', import.meta.url))
 const SKILL_PATH = `${SKILL_DIR}SKILL.md`
-// Same rank as dsh's bundled skills (BUNDLED_SKILL_RANK), so a user's own handsy skill wins.
+// Same rank as dsh's bundled skills (BUNDLED_SKILL_RANK), so a user's own manina skill wins.
 const RANK = 600
 
 function parse(raw) {
@@ -356,7 +276,7 @@ function parse(raw) {
 export function apply(ctx) {
   const { description } = parse(readFileSync(SKILL_PATH, 'utf8'))
   const candidate = {
-    name: 'handsy', description,
+    name: 'manina', description,
     invocation: { modelInvocable: true, userInvocable: true },
     provider: name, source: 'bundled', rank: RANK,
     resourceBase: { kind: 'directory', path: SKILL_DIR },
@@ -375,159 +295,37 @@ export function apply(ctx) {
 
 </details>
 
-**依据 4 · 源码核查**：[cli/npm/package.json:1-14](https://github.com/onehumanbeing/esp32-iphone-agent/blob/5a4fddfbb1f2ce25fee9de816f93259ec5e3b9fa/cli/npm/package.json#L1-L14)
-
-同树的 0.1.5 包描述了 0.1.4 二进制及安装钩子。
-
-<details>
-<summary>查看原文（14行）</summary>
-
-```text
-{
-  "name": "esp32agent",
-  "version": "0.1.5",
-  "mcpName": "io.github.onehumanbeing/esp32agent",
-  "binaryVersion": "0.1.4",
-  "description": "See and drive an iPhone through an ESP32 Agent board over Bluetooth or Wi-Fi (CLI + MCP server for coding agents)",
-  "license": "MIT",
-  "repository": { "type": "git", "url": "git+https://github.com/onehumanbeing/esp32-iphone-agent.git", "directory": "cli" },
-  "bin": { "esp32agent": "bin/esp32agent.js" },
-  "scripts": { "postinstall": "node install.js" },
-  "files": ["bin/esp32agent.js", "install.js"],
-  "os": ["darwin", "linux", "win32"],
-  "cpu": ["x64", "arm64"],
-  "engines": { "node": ">=18" }
-```
-
-</details>
-
 #### 缺口
 
-- 未核实 npm 下载产物与当前树一致，未试宿主如何呈现软失败
-  **影响**：不能将配置证据当成可用性
-  **进一步探讨**：在隔离 profile 分别用已连接及无板条件核查实际工具目录
+- 只有归档旧证据和本轮固定组件文件
+  **影响**：旧名称、版本变化可验，板端兼容及远程发布内容仍未知
+  **进一步探讨**：用同一台隔离测试设备检查技能发现和 MCP 健康
 
-<a id="research-q03"></a>
+<a id="research-q02"></a>
 
-<a id="detail-section-13"></a>
+<a id="detail-section-12"></a>
 
-### Q03 · 真实屏幕动作受哪些条件约束，提示能否约束副作用？
+### Q02 · 设备画面和动作依赖哪些条件？
 
-**研究主题**：缺陷与关键质疑、依赖、兼容与流程
+**研究主题**：工程质量与复用、依赖、兼容与流程、缺陷与关键质疑
 
 #### 完整回答
 
-作者要求 ESP32S3、配对、手机解锁、镜像和 AssistiveTouch，电脑需 Node、ffmpeg 及可用连接。截图与输入不同步时，应按一图一动作再拍核对；镜像冻结、板卡忙或设备锁定时停在当前步骤。技能明确要求在敏感动作前向用户确认，但插件 JS 只注册技能，补丁只配置 MCP 连接，没有动作逐次审批字段。涉及发送、支付和改设置的操作必须在任务范围外保留给用户。多板环境应先绑定设备并独立核验，不能从模型文字推断选择准确。
+stdio MCP 有 120 秒启动和调用等待，仅显式透传可选设备选择变量，启动失败可容忍。因此 profile 和 Skill 可用时，板卡或画面仍可能不可用。作者列出配套板卡和固件、真实手机画面镜像、输入连接、Node 与 ffmpeg 等依赖。Skill 的逐步反馈指引建立在镜像反映最新屏幕的前提上；它不能证明截图在某个平台及时，也不能保证每次输入准确。组件内没有板端实现或实际硬件测量。
 
 #### 证据与依据
 
-**依据 1 · 作者声明**：[integrations/dsh/README.md:21-39](https://github.com/onehumanbeing/esp32-iphone-agent/blob/5a4fddfbb1f2ce25fee9de816f93259ec5e3b9fa/integrations/dsh/README.md#L21-L39)
+**依据 1 · 源码核查**：[integrations/dsh/cordis.patch.yml:8-17](https://github.com/onehumanbeing/esp32-iphone-agent/blob/5e47d3b53785354a2c74f130b2ea91f2cf08d41a/integrations/dsh/cordis.patch.yml#L8-L17)
 
-作者给出接线、配对、镜像及固件条件。
-
-<details>
-<summary>查看原文（19行）</summary>
-
-````text
-## Quick start
-
-1. **Get a board.** Seeed Studio XIAO ESP32S3 (standard 8 MB flash / 8 MB PSRAM) with its antenna, and a short
-   USB-C data cable (Lightning iPhones: a Lightning to USB Camera Adapter):
-   [hardware guide](https://handsy.tech/docs/hardware).
-2. **Flash the firmware** from your browser (Chrome or Edge, board on USB):
-   [handsy.tech/install?build=testflight](https://handsy.tech/install?build=testflight). Firmware v0.2.3 or
-   later (v0.2.2 works over Bluetooth only).
-3. **Pair the computer** within 3 minutes of plugging the board into the iPhone (needs Node.js 18+ and `ffmpeg`):
-
-   ```sh
-   npx -y esp32agent pair
-   ```
-
-4. **Set up the iPhone:** join the board's Wi-Fi hotspot (`npx -y esp32agent net` shows its name and password),
-   turn on **Control Center → Screen Mirroring → ESP32 Agent**, and enable
-   **Settings → Accessibility → Touch → AssistiveTouch**.
-   Optional: `npx -y esp32agent net join` puts the board on your home Wi-Fi instead, so dsh's commands and screenshots
-   go over Wi-Fi rather than Bluetooth.
-````
-
-</details>
-
-**依据 2 · 作者声明**：[integrations/dsh/README.md:61-69](https://github.com/onehumanbeing/esp32-iphone-agent/blob/5a4fddfbb1f2ce25fee9de816f93259ec5e3b9fa/integrations/dsh/README.md#L61-L69)
-
-多板选择及宿主缺逐动作审批。
-
-```text
-With several boards, set `ESP32AGENT_DEVICE` to the board id before starting dsh; the plugin passes it to the MCP
-server (dsh drops the rest of the inherited environment).
-
-## Safety
-
-dsh has no per-action confirmation for MCP tools, and these tools act on a real phone. The `handsy` skill tells the
-agent to ask before anything that spends money, sends a message, calls someone, deletes data or changes security
-settings, and to hand passwords and one-time codes to you. Review
-the [skill](skills/handsy/SKILL.md) before you give the agent open-ended tasks.
-```
-
-**依据 3 · 作者声明**：[integrations/dsh/skills/handsy/SKILL.md:106-113](https://github.com/onehumanbeing/esp32-iphone-agent/blob/5a4fddfbb1f2ce25fee9de816f93259ec5e3b9fa/integrations/dsh/skills/handsy/SKILL.md#L106-L113)
-
-一图一动作流程。
-
-```text
-## The see-act loop
-
-1. Take a screenshot (`screenshot` tool, or `esp32agent screenshot` and read the PNG at `filePath`).
-   It waits until the screen has settled after your last action.
-2. Decide one action from what you see.
-3. Do that one action, with coordinates in pixels of that full-size screenshot. If you used `--scale` or
-   `--max-size`, convert the coordinates back to full size.
-4. Take another screenshot and check the result before the next step. Never chain several taps blind.
-```
-
-**依据 4 · 作者声明**：[integrations/dsh/skills/handsy/SKILL.md:136-155](https://github.com/onehumanbeing/esp32-iphone-agent/blob/5a4fddfbb1f2ce25fee9de816f93259ec5e3b9fa/integrations/dsh/skills/handsy/SKILL.md#L136-L155)
-
-作者的提示约束与失败信号。
+等待、选择变量和启动失败策略。
 
 <details>
-<summary>查看原文（20行）</summary>
+<summary>查看原文（10行）</summary>
 
 ```text
-## Safety
-
-You are using a real phone with the owner's accounts, money and contacts.
-- Ask the user to confirm before anything that spends money, sends a message, email or post, calls someone,
-  deletes data, changes passwords or security settings, or accepts terms.
-- Do not read or copy private content (messages, photos, codes, passwords) beyond what the task needs.
-- If a screen asks for a password, passcode, Face ID or a one-time code, stop and hand it to the user.
-- Stop and ask when the screen is not what you expected.
-
-## Troubleshooting
-
-| Error or symptom | What to do |
-|---|---|
-| `not paired` | Replug the board into the iPhone and run `pair` within 3 minutes |
-| `screen mirroring is off` | Ask the user to start Screen Mirroring to ESP32 Agent |
-| `video frozen` | Ask the user to stop and restart Screen Mirroring |
-| `phone usb asleep` | The phone is locked; ask the user to unlock it |
-| `busy: the app is using the phone` | The ESP32 Agent iOS app is driving the phone. Wait and retry later |
-| `no cli service (firmware too old?)` | Update the board firmware to v0.2.2 or later at https://handsy.tech/install |
-| `not supported on ESP32 Agent` | There is no app list, UI tree or file access; work from screenshots |
-```
-
-</details>
-
-**依据 5 · 源码核查**：[integrations/dsh/cordis.patch.yml:6-17](https://github.com/onehumanbeing/esp32-iphone-agent/blob/5a4fddfbb1f2ce25fee9de816f93259ec5e3b9fa/integrations/dsh/cordis.patch.yml#L6-L17)
-
-实际运行配置未提供逐动作审批。
-
-<details>
-<summary>查看原文（12行）</summary>
-
-```text
-      config:
-        serverName: esp32agent
         transport: stdio
         command: npx
-        args: [-y, esp32agent@0.1.5, mcp]
+        args: [-y, esp32agent@0.1.10, mcp]
         # dsh scrubs the inherited env before spawning, so pass the board selector through explicitly.
         env: !!js "process.env.ESP32AGENT_DEVICE ? { ESP32AGENT_DEVICE: process.env.ESP32AGENT_DEVICE } : {}"
         # First run downloads the CLI binary; screenshots go through AirPlay decode.
@@ -539,138 +337,31 @@ You are using a real phone with the owner's accounts, money and contacts.
 
 </details>
 
-#### 缺口
+**依据 2 · 源码核查**：[integrations/dsh/skills/manina/SKILL.md:23-32](https://github.com/onehumanbeing/esp32-iphone-agent/blob/5e47d3b53785354a2c74f130b2ea91f2cf08d41a/integrations/dsh/skills/manina/SKILL.md#L23-L32)
 
-- 固定宿主和固件组合的截图时序、设备选择与权限边界未知
-  **影响**：未验证任务过程中能持续对准同一设备
-  **进一步探讨**：在空白测试机核对状态、误设备、冻结和恢复，不接真实账户
-
-<a id="research-q04"></a>
-
-<a id="detail-section-14"></a>
-
-### Q04 · 现有板卡用户何时值得采用，怎样保留人工退出？
-
-**研究主题**：效果与总成本、采用判断
-
-#### 完整回答
-
-已经具备板卡及无个人账户测试机的开发者，可以观察同一低风险页面导航是否可重复。先确认板号和屏幕状态，再完成一次无写入的导航，最后独立比对手机页面及截图并返回起点。相同任务用手动导航作基线。现金资源包括板、适配器和可能的模型输入，人工另计刷机、镜像、校准和处理断连。遇到意外页面、镜像冻结或不明确目标设备就停止，回到人工操作。现有证据不足以把扩展直接用于带账户设备的开放任务。
-
-#### 证据与依据
-
-**依据 1 · 作者声明**：[integrations/dsh/README.md:21-51](https://github.com/onehumanbeing/esp32-iphone-agent/blob/5a4fddfbb1f2ce25fee9de816f93259ec5e3b9fa/integrations/dsh/README.md#L21-L51)
-
-作者说明硬件、配置和低风险任务。
+随包说明列出外部条件。
 
 <details>
-<summary>查看原文（31行）</summary>
-
-````text
-## Quick start
-
-1. **Get a board.** Seeed Studio XIAO ESP32S3 (standard 8 MB flash / 8 MB PSRAM) with its antenna, and a short
-   USB-C data cable (Lightning iPhones: a Lightning to USB Camera Adapter):
-   [hardware guide](https://handsy.tech/docs/hardware).
-2. **Flash the firmware** from your browser (Chrome or Edge, board on USB):
-   [handsy.tech/install?build=testflight](https://handsy.tech/install?build=testflight). Firmware v0.2.3 or
-   later (v0.2.2 works over Bluetooth only).
-3. **Pair the computer** within 3 minutes of plugging the board into the iPhone (needs Node.js 18+ and `ffmpeg`):
-
-   ```sh
-   npx -y esp32agent pair
-   ```
-
-4. **Set up the iPhone:** join the board's Wi-Fi hotspot (`npx -y esp32agent net` shows its name and password),
-   turn on **Control Center → Screen Mirroring → ESP32 Agent**, and enable
-   **Settings → Accessibility → Touch → AssistiveTouch**.
-   Optional: `npx -y esp32agent net join` puts the board on your home Wi-Fi instead, so dsh's commands and screenshots
-   go over Wi-Fi rather than Bluetooth.
-5. **Install the plugin** and restart `dsh web`:
-
-   ```sh
-   dsh plugin --profile web add dsh-esp32agent
-   # or straight from GitHub
-   dsh plugin --profile web add "github:onehumanbeing/esp32-iphone-agent#main&path:/integrations/dsh"
-   ```
-
-6. **Try a small task** in dsh:
-
-   > Use the esp32agent tools to control my iPhone. Take a screenshot first, then open Settings, go into WLAN, and
-   > tell me which Wi-Fi network the phone is connected to. Finally press Home.
-````
-
-</details>
-
-**依据 2 · 作者声明**：[integrations/dsh/skills/handsy/SKILL.md:56-62](https://github.com/onehumanbeing/esp32-iphone-agent/blob/5a4fddfbb1f2ce25fee9de816f93259ec5e3b9fa/integrations/dsh/skills/handsy/SKILL.md#L56-L62)
-
-配对与指针校准。
+<summary>查看原文（10行）</summary>
 
 ```text
-## Pair (once per computer)
+## Prerequisites
 
-1. Plug the board into the iPhone. Within 3 minutes run `npx -y esp32agent pair`.
-2. Start Screen Mirroring on the iPhone to ESP32 Agent.
-3. `npx -y esp32agent screenshot` should now save a PNG of the phone's screen.
-4. `npx -y esp32agent calibrate` measures the pointer. It also runs by itself before the earliest tap. It needs
-   the pointer visible on screen.
-```
-
-**依据 3 · 作者声明**：[integrations/dsh/skills/handsy/SKILL.md:136-155](https://github.com/onehumanbeing/esp32-iphone-agent/blob/5a4fddfbb1f2ce25fee9de816f93259ec5e3b9fa/integrations/dsh/skills/handsy/SKILL.md#L136-L155)
-
-停止及故障条件。
-
-<details>
-<summary>查看原文（20行）</summary>
-
-```text
-## Safety
-
-You are using a real phone with the owner's accounts, money and contacts.
-- Ask the user to confirm before anything that spends money, sends a message, email or post, calls someone,
-  deletes data, changes passwords or security settings, or accepts terms.
-- Do not read or copy private content (messages, photos, codes, passwords) beyond what the task needs.
-- If a screen asks for a password, passcode, Face ID or a one-time code, stop and hand it to the user.
-- Stop and ask when the screen is not what you expected.
-
-## Troubleshooting
-
-| Error or symptom | What to do |
-|---|---|
-| `not paired` | Replug the board into the iPhone and run `pair` within 3 minutes |
-| `screen mirroring is off` | Ask the user to start Screen Mirroring to ESP32 Agent |
-| `video frozen` | Ask the user to stop and restart Screen Mirroring |
-| `phone usb asleep` | The phone is locked; ask the user to unlock it |
-| `busy: the app is using the phone` | The ESP32 Agent iOS app is driving the phone. Wait and retry later |
-| `no cli service (firmware too old?)` | Update the board firmware to v0.2.2 or later at https://handsy.tech/install |
-| `not supported on ESP32 Agent` | There is no app list, UI tree or file access; work from screenshots |
+- A Seeed Studio XIAO ESP32S3 board (8 MB flash, 8 MB PSRAM), or a similar ESP32-S3 board with native USB.
+- Board firmware v0.2.2 or later. Install it in Chrome or Edge at https://manina.ai/install?ref=skill
+  (one USB data cable, nothing else to install). Bluetooth mode needs v0.2.7 or later with both inputs.
+- On the iPhone:
+  - AssistiveTouch on (Settings > Accessibility > Touch > AssistiveTouch), so the mouse pointer shows and taps.
+  - Screen Mirroring to the board: join the board's Wi-Fi, then Control Center > Screen Mirroring > ESP32 Agent.
+  - The phone unlocked while the agent works.
+- On the computer: Bluetooth, Node.js 18 or later (for `npx`), and `ffmpeg` (needed for screenshots).
 ```
 
 </details>
 
-#### 缺口
+**依据 3 · 源码核查**：[integrations/dsh/skills/manina/SKILL.md:109-116](https://github.com/onehumanbeing/esp32-iphone-agent/blob/5e47d3b53785354a2c74f130b2ea91f2cf08d41a/integrations/dsh/skills/manina/SKILL.md#L109-L116)
 
-- 真实设备合格任务成本及人工纠偏频率未知
-  **影响**：无法判断能否摊薄前置成本
-  **进一步探讨**：同一空白手机重复做一个页面任务，对照人工耗时与错触
-
-<a id="research-q05"></a>
-
-<a id="detail-section-15"></a>
-
-### Q05 · 动作前检查截图是否过期能否减少误点？
-
-**研究主题**：新假设与验证
-
-#### 完整回答
-
-可让测试动作携带上一张截图的设备和状态标识，服务端遇到设备变更或画面过期先要求重新截图。现有技能要求再看一张图，假设的增量是工具级拒绝无法确认的动作。用测试机在两个步骤间人为改变页面并对照普通单步指引和拒绝策略，记录错误点击、重新截图次数与完成率。若错误未降，或正常页面动画造成大量误拒，就不采用严格锁定。
-
-#### 证据与依据
-
-**依据 1 · 作者声明**：[integrations/dsh/skills/handsy/SKILL.md:106-113](https://github.com/onehumanbeing/esp32-iphone-agent/blob/5a4fddfbb1f2ce25fee9de816f93259ec5e3b9fa/integrations/dsh/skills/handsy/SKILL.md#L106-L113)
-
-当前观察与动作靠技能指导。
+逐次检查画面与单个动作。
 
 ```text
 ## The see-act loop
@@ -683,18 +374,91 @@ You are using a real phone with the owner's accounts, money and contacts.
 4. Take another screenshot and check the result before the next step. Never chain several taps blind.
 ```
 
-**依据 2 · 作者声明**：[integrations/dsh/skills/handsy/SKILL.md:132-143](https://github.com/onehumanbeing/esp32-iphone-agent/blob/5a4fddfbb1f2ce25fee9de816f93259ec5e3b9fa/integrations/dsh/skills/handsy/SKILL.md#L132-L143)
+#### 缺口
 
-记录复用和意外状态处理也是文本规则。
+- 未核对真实蓝牙与画面时延
+  **影响**：失败原因和重复操作代价未知
+  **进一步探讨**：使用不含账户数据的自有测试机验收稳定性
+
+<a id="research-q03"></a>
+
+<a id="detail-section-13"></a>
+
+### Q03 · 设备权限和动作确认由谁执行？
+
+**研究主题**：功能与机制、缺陷与关键质疑、工程质量与复用
+
+#### 完整回答
+
+Cordis 注册提供者与 MCP 客户端，Skill 正文要求在有影响的动作前请用户确认、回避无关私人内容，并将凭据页面交给用户。配置只向 MCP 发起 stdio 请求，没实现按动作拦截；作者亦说明宿主无逐动作确认。因此模型纪律与物理设备的授权是实际边界。测试范围宜是独立手机上的无状态导航，收包和画面能取到并不等于得到账号授权。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[integrations/dsh/cordis.patch.yml:3-20](https://github.com/onehumanbeing/esp32-iphone-agent/blob/5e47d3b53785354a2c74f130b2ea91f2cf08d41a/integrations/dsh/cordis.patch.yml#L3-L20)
+
+该组件没定义拦截代理。
 
 <details>
-<summary>查看原文（12行）</summary>
+<summary>查看原文（18行）</summary>
 
 ```text
-To reuse one, `intent show NAME`, convert its 0-1000 coordinates to pixels (x * width / 1000,
-y * height / 1000), and check each screen against the step's reference screen. If the screen looks different,
-drop the recorded steps and continue with the normal loop.
+    # The esp32agent CLI is a stdio MCP server; tools show up as mcp__esp32agent__<tool>.
+    - id: esp32agent-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: esp32agent
+        transport: stdio
+        command: npx
+        args: [-y, esp32agent@0.1.10, mcp]
+        # dsh scrubs the inherited env before spawning, so pass the board selector through explicitly.
+        env: !!js "process.env.ESP32AGENT_DEVICE ? { ESP32AGENT_DEVICE: process.env.ESP32AGENT_DEVICE } : {}"
+        # First run downloads the CLI binary; screenshots go through AirPlay decode.
+        startupTimeoutMs: 120000
+        toolCallTimeoutMs: 120000
+        # Keep dsh usable when the board is unplugged; the tools report the error instead.
+        failOnStartupError: false
+    # Registers the manina skill (see-act loop, safety rules).
+    - id: esp32agent-skill
+      name: dsh-esp32agent
+```
 
+</details>
+
+**依据 2 · 源码核查**：[integrations/dsh/index.js:23-40](https://github.com/onehumanbeing/esp32-iphone-agent/blob/5e47d3b53785354a2c74f130b2ea91f2cf08d41a/integrations/dsh/index.js#L23-L40)
+
+技能仅提供说明。
+
+<details>
+<summary>查看原文（18行）</summary>
+
+```text
+export function apply(ctx) {
+  const { description } = parse(readFileSync(SKILL_PATH, 'utf8'))
+  const candidate = {
+    name: 'manina', description,
+    invocation: { modelInvocable: true, userInvocable: true },
+    provider: name, source: 'bundled', rank: RANK,
+    resourceBase: { kind: 'directory', path: SKILL_DIR },
+    locator: SKILL_PATH,
+  }
+  ctx.skills.registerProvider(() => ({
+    name,
+    list: () => Promise.resolve([candidate]),
+    async get(c, options) {
+      const { rank: _rank, locator, ...summary } = c
+      const raw = await readFile(locator, { encoding: 'utf8', signal: options?.signal })
+      return { ...summary, content: parse(raw).content }
+    },
+  }))
+```
+
+</details>
+
+**依据 3 · 源码核查**：[integrations/dsh/skills/manina/SKILL.md:141-148](https://github.com/onehumanbeing/esp32-iphone-agent/blob/5e47d3b53785354a2c74f130b2ea91f2cf08d41a/integrations/dsh/skills/manina/SKILL.md#L141-L148)
+
+明确动作确认和凭据委托。
+
+```text
 ## Safety
 
 You are using a real phone with the owner's accounts, money and contacts.
@@ -705,12 +469,95 @@ You are using a real phone with the owner's accounts, money and contacts.
 - Stop and ask when the screen is not what you expected.
 ```
 
-</details>
+**依据 4 · 作者声明**：[integrations/dsh/README.md:66-71](https://github.com/onehumanbeing/esp32-iphone-agent/blob/5e47d3b53785354a2c74f130b2ea91f2cf08d41a/integrations/dsh/README.md#L66-L71)
+
+区分宿主能力和作者建议。
+
+```text
+## Safety
+
+dsh has no per-action confirmation for MCP tools, and these tools act on a real phone. The `manina` skill tells the
+agent to ask before anything that spends money, sends a message, calls someone, deletes data or changes security
+settings, and to hand passwords and one-time codes to you. Review
+the [skill](skills/manina/SKILL.md) before you give the agent open-ended tasks.
+```
 
 #### 缺口
 
-- 是否可取得可靠设备和屏幕时序标识未知
-  **影响**：会影响拒绝规则可实现性
-  **进一步探讨**：先测滚动和动画下的状态漂移，再试拒绝
+- 没有可证明逐动作拦截的运行记录
+  **影响**：不能用于无人值守高影响操作验收
+  **进一步探讨**：检查受控范围和人能随时终止的界面
+
+<a id="research-q04"></a>
+
+<a id="detail-section-14"></a>
+
+### Q04 · 怎样衡量在独立测试机上的工作价值？
+
+**研究主题**：采用判断、效果与总成本、新假设与验证
+
+#### 完整回答
+
+对照人工与 DSH 在独立手机上的无账号测试页面导航，要求抵达预定页面、取得真实反馈并返回起点。分开记录首次硬件配备、接入及每轮验证时间，统计图像滞后、误点和退出。假设打包技能和 MCP 可减少录入配置与复述步骤；收益取决于已有板卡、能否识别真实页面和失败重试成本。出现错误设备、不明屏幕或需要凭据就结束测试，随后手工回到起点。该方案是研究验证设计。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[integrations/dsh/cordis.patch.yml:8-17](https://github.com/onehumanbeing/esp32-iphone-agent/blob/5e47d3b53785354a2c74f130b2ea91f2cf08d41a/integrations/dsh/cordis.patch.yml#L8-L17)
+
+可观测的加载与设备选择条件。
+
+<details>
+<summary>查看原文（10行）</summary>
+
+```text
+        transport: stdio
+        command: npx
+        args: [-y, esp32agent@0.1.10, mcp]
+        # dsh scrubs the inherited env before spawning, so pass the board selector through explicitly.
+        env: !!js "process.env.ESP32AGENT_DEVICE ? { ESP32AGENT_DEVICE: process.env.ESP32AGENT_DEVICE } : {}"
+        # First run downloads the CLI binary; screenshots go through AirPlay decode.
+        startupTimeoutMs: 120000
+        toolCallTimeoutMs: 120000
+        # Keep dsh usable when the board is unplugged; the tools report the error instead.
+        failOnStartupError: false
+```
+
+</details>
+
+**依据 2 · 源码核查**：[integrations/dsh/skills/manina/SKILL.md:109-116](https://github.com/onehumanbeing/esp32-iphone-agent/blob/5e47d3b53785354a2c74f130b2ea91f2cf08d41a/integrations/dsh/skills/manina/SKILL.md#L109-L116)
+
+反馈闭环。
+
+```text
+## The see-act loop
+
+1. Take a screenshot (`screenshot` tool, or `esp32agent screenshot` and read the PNG at `filePath`).
+   It waits until the screen has settled after your last action.
+2. Decide one action from what you see.
+3. Do that one action, with coordinates in pixels of that full-size screenshot. If you used `--scale` or
+   `--max-size`, convert the coordinates back to full size.
+4. Take another screenshot and check the result before the next step. Never chain several taps blind.
+```
+
+**依据 3 · 源码核查**：[integrations/dsh/skills/manina/SKILL.md:141-148](https://github.com/onehumanbeing/esp32-iphone-agent/blob/5e47d3b53785354a2c74f130b2ea91f2cf08d41a/integrations/dsh/skills/manina/SKILL.md#L141-L148)
+
+合成任务终止边界。
+
+```text
+## Safety
+
+You are using a real phone with the owner's accounts, money and contacts.
+- Ask the user to confirm before anything that spends money, sends a message, email or post, calls someone,
+  deletes data, changes passwords or security settings, or accepts terms.
+- Do not read or copy private content (messages, photos, codes, passwords) beyond what the task needs.
+- If a screen asks for a password, passcode, Face ID or a one-time code, stop and hand it to the user.
+- Stop and ask when the screen is not what you expected.
+```
+
+#### 缺口
+
+- 无本轮实际对照
+  **影响**：不能量化人工收益和首装成本
+  **进一步探讨**：记录同一页面导航、次数和成功判据
 
 [返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)

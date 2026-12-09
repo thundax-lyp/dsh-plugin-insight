@@ -58,6 +58,13 @@
         "reason": "固定根为独立桌面程序及下载网站。检查 src、website、安装资料、根与子包清单和整个 Git 树的 DSH 挂载路径，DSH 仅为可安装的外部应用。"
     },
     {
+        "id": "github:1159938129:root",
+        "repository": "ZSeven-W/openpencil",
+        "revision": "2f613b1558147a9f4ae9ab3752b7783548d68327",
+        "reason": "固定根组件是 OpenPencil 的 Rust 应用工作区，默认构建桌面、CLI 与 Web 服务。根没有 DSH 包清单或 Cordis 补丁。真正的 DSH 挂载是独立发布范围 packages/op-dsh，应另按组件身份进入后续 INPUT。",
+        "component_path": "packages/op-dsh"
+    },
+    {
         "id": "github:1195243030:root",
         "repository": "walkinglabs/learn-harness-engineering",
         "revision": "fe2c4ebd2010aa877b504e141437729296c934e8",
@@ -94,6 +101,13 @@
         "reason": "根包是私有 OpenDesign 工作区。实际向 DSH 加载并接入 OpenDesign 协议的是独立的 packages/dsh-runtime，固定 INPUT 仅含根组件，须交回 INIT 作路径纠正。"
     },
     {
+        "id": "github:1227102698:root",
+        "repository": "crafter-station/petdex",
+        "revision": "917ede68d558e80330a3bb09261c73e349941d47",
+        "reason": "Petdex 仓库根是 Next.js 应用，根清单没有 DSH 挂载或宿主入口。真正的 DSH 事件桥是随桌面应用分发的独立同仓组件，位于 packages/petdex-desktop-native/integrations/dsh。",
+        "component_path": "packages/petdex-desktop-native/integrations/dsh"
+    },
+    {
         "id": "github:1231135337:root",
         "repository": "strukto-ai/mirage",
         "revision": "ace5ff9269e818533476dd1b6ad53f29b8f4e3d9",
@@ -128,10 +142,17 @@
         "reason": "该固定组件提供独立新闻聚合服务和通用工作说明；MCP 接线用于自有服务之间同步，缺少 DSH 装载或组合路径。"
     },
     {
+        "id": "github:1300173275:root",
+        "repository": "vshulcz/deja-vu",
+        "revision": "14ea5c5a16cf15aec31998c65093f9538e97bbe0",
+        "reason": "仓库根可作为 dsh-deja 的 Git 安装别名，实际复用 extensions/dsh 的宿主和浏览器入口及 Cordis 补丁。根清单不提供第二个独立插件组件。本轮固定 INPUT 已有同仓同提交的独立子包身份。",
+        "component_path": "extensions/dsh"
+    },
+    {
         "id": "github:1302496224:root",
         "repository": "MemTensor/memmy-agent",
-        "revision": "83092b8fdbeffc186dbddd75caa4fe2335b9bd1a",
-        "reason": "本轮身份选中 Memmy Agent 根工作区。根清单的主体是独立桌面、CLI、记忆服务及构建，未挂载为 DSH 插件。上次研究覆盖的生成式 DSH 适配仍由独立安装器写入宿主；另有独立补丁与入口组成的同仓 Memory/adapters/dsh，可以按子包范围后续核查，两种适配不共享包名或安装产物。",
+        "revision": "2aa923880023c9b9ed4b5bae27312ed83e7c23c6",
+        "reason": "固定根清单是私有工作区，没有 DSH 挂载声明或主入口。Memory/adapters/dsh/package.json 声明独立包和 index.js 主入口，cordis.patch.yml 将该包插入宿主。index.js 注入 systemPrompt 与 tools 并注册记忆工具。",
         "component_path": "Memory/adapters/dsh"
     },
     {
@@ -146,6 +167,12 @@
         "repository": "mudden2380078550-creator/write-chinese-long-screenplay",
         "revision": "4e32a76829f7bac3fa8cf5eb3d19118ea9f154b8",
         "reason": "固定根、examples、integrations 和 legacy 的清单与加载说明已核对，提供 Python CLI 与 Codex Skill。未找到 DSH profile 挂载文件、宿主或浏览器入口。"
+    },
+    {
+        "id": "github:1323404274:root",
+        "repository": "AdamPlatin123/dsh-plugin-radar",
+        "revision": "d012ba77583b3e7784881456eece32974023f45a",
+        "reason": "固定仓库根发布 DSH 插件目录、聚合数据与站点。固定树中的两个 Node 清单分别属于独立 Vue/Vite 站点及目录补充采集工具。公开引擎承担发现和聚合等仓库管线；未找到随本仓提供的 DSH 宿主挂载或独立插件子包。"
     },
     {
         "id": "github:1331636953:packages-dsh-git-graph",
@@ -204,6 +231,13 @@
         "revision": "7453572a3a03be08dfb681e609bce8f4faca0698",
         "reason": "根是应用工作区和桌面启动项目。可独立定位真实 DSH Host 包，另有自定义浏览器表面组合。",
         "component_path": "packages/evoresearch-plugin"
+    },
+    {
+        "id": "github:1334304098:root",
+        "repository": "ADWMC/helm-d",
+        "revision": "0c30e17542e5d4d26ec4113f8d2ebe53fee92f1a",
+        "reason": "仓库根是私有 pnpm 构建与发布工作区。完整根清单没有 DSH 挂载、宿主入口或浏览器导出。实际发布宿主入口位于已独立纳入本轮 INPUT 的 packages/helmd。工作区另有带独立装配的辅助组件，根的判定不扩展到各包。",
+        "component_path": "packages/helmd"
     },
     {
         "id": "github:1334710111:root",

@@ -1,0 +1,45 @@
+{
+    "repository": "volcengine/ark-cli",
+    "repository_id": 1269979871,
+    "captured_at": "2026-12-09T02:26:15.955Z",
+    "window_start": "2026-11-09T02:26:15.955Z",
+    "stars": 157,
+    "pushed_at": "2026-12-07T23:38:45Z",
+    "issues": {
+        "open": 10,
+        "closed": 20,
+        "created_30d": 2,
+        "closed_30d": 1,
+        "updated_30d": 2
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-08T23:47:17.805Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "364f400656115944900292d049eddf78cd58208e",
+        "blob_sha": "a275a64244746e9b1d5bada6f7a1b63e5cafccfd",
+        "errors_blob_sha": "934beb8ba858533bb350fca9d988fdd09237d27b",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "@volcengine/ark-managed-agents",
+        "captured_at": "2026-12-08T04:26:14.201Z",
+        "window_start": "2026-11-08",
+        "window_end": "2026-12-07",
+        "downloads_30d": 1060,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-08:2026-12-07/%40volcengine%2Fark-managed-agents",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-08-26T09:58:28.507Z",
+            "captured_at": "2026-12-08T04:26:14.201Z",
+            "source_url": "https://registry.npmjs.org/%40volcengine%2Fark-managed-agents",
+            "error": null,
+            "latest_version": "0.1.0",
+            "latest_published_at": "2026-08-26T09:58:28.807Z",
+            "latest_error": null
+        }
+    }
+}

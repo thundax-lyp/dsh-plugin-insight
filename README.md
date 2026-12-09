@@ -1,4 +1,4 @@
-# DSH Plugin Insight [![已研究 1687](https://img.shields.io/static/v1?label=%E5%B7%B2%E7%A0%94%E7%A9%B6&message=1687&color=766494&style=flat&labelColor=555555&logoColor=white)](data/views/categories/INDEX.md)
+# DSH Plugin Insight [![已研究 1707](https://img.shields.io/static/v1?label=%E5%B7%B2%E7%A0%94%E7%A9%B6&message=1707&color=766494&style=flat&labelColor=555555&logoColor=white)](data/views/categories/INDEX.md)
 
 按 DSH 使用场景查找插件与相关工具，了解用途、使用条件和核查结果。
 
@@ -18,29 +18,29 @@
 
     [查看完整分析](data/plugins/kenryu42--cc-safety-net/INSIGHT.md)
 
-- **[DSH Better Sidebar](data/plugins/omdsh-dev--dsh-better-sidebar/INSIGHT.md)** ｜ 为 DeepSeek Harness 提供会话侧栏和底部工作台，集中查看文件、Git 变更、任务与侧聊，并支持插件扩展标签与预览。
+- **[ModLens](data/plugins/liustack--modlens/INSIGHT.md)** ｜ 为 DSH 文本模型补充贴图和图像读取能力，将截图转换成可追问的结构化文字证据。
 
-    **推荐理由**：已经使用匹配 DSH alpha 版本的开发者，可以在独立低权限配置里试着只读定位两份不同工作树的同名文件。相比到外部编辑器逐个切目录，他们可以从会话旁直接查看解析到的文件和改动。若出现双挂载、文件来源不明或授权无法确认，开发者应停止在侧栏编辑并回到原生 DSH 和编辑器。
+    **推荐理由**：经常在 DSH 文本会话里核对非敏感截图的用户，可以借 ModLens 保留图像引用并追问某个字段。相比重新找原图后手工回填，插件可从会话里按已知附件及关注点发起结构化读取。若说不清截图会被发给哪个服务、字段核对失败或停用后仍能调用旧路由，就停止试用并回到手工摘录。
 
-    **试用条件**：先在隔离的低权限 DSH profile 中做两个同名文件的只读定位，再检查侧聊草稿和关闭增强时间线后的回退；任何路径或授权无法确认时从原生 DSH 或编辑器继续。[Q05](data/plugins/omdsh-dev--dsh-better-sidebar/INSIGHT.md#research-q05)
+    **试用条件**：[Q05](data/plugins/liustack--modlens/INSIGHT.md#research-q05) 先查批准的引擎、数据去向和预算，再以两张可区别的合成图分别测试初读、重复追问和关停。若关停前已经开始粘贴，确认收到的路径后再主动补贴遗漏图片。原图错配、关键字段误读、端点不明或禁用后旧路由仍留存时，回到人工摘录或已验收的原生视觉。
 
-    [查看完整分析](data/plugins/omdsh-dev--dsh-better-sidebar/INSIGHT.md)
+    [查看完整分析](data/plugins/liustack--modlens/INSIGHT.md)
 
-- **[DSH 插件市场](data/plugins/dsh-market--dsh-market/INSIGHT.md)** ｜ 在 DeepSeek Harness 内浏览并检索社区插件、安装和更新包，管理 profile 配置备份与更新提醒。
+- **[Mirage DSH Providers](data/plugins/strukto-ai--mirage--typescript-packages-dsh/INSIGHT.md)** ｜ 为 DeepSeek Harness 提供 Mirage 工作区的文件、命令、受管进程及长输出存储接口。
 
-    **推荐理由**：经常维护多个社区插件的 DSH 管理者可在独立 Web profile 试用一个非关键包。市场把目录候选与宿主管理回执集中起来，可和手工安装逐步核对来源、落盘及激活。来源无法确认或写入迟迟未收敛时暂停变更并切回原 profile。
+    **推荐理由**：已有 Mirage 挂载、要让 DSH 同时查同一份文件并生成短结果的人员，可以先在独立配置里试合成数据。相比先把资料下载到原生命令目录，插件可让受支持的文件、Bash 和溢出输出接口使用同一虚拟路径。若文件位置、权限回执或完整输出无法相互核对，就保留测试记录并回到原生配置。
 
-    **试用条件**：在独立的 Web profile 选一个已能手工安装的非关键插件。分别检查目录来源、依赖写入和重启后的核心功能。使用 Desktop 时先确认宿主的包管理服务和实际目录。出现回执不明确时暂停追加变更，待证据收敛再退出测试 profile。[Q03](data/plugins/dsh-market--dsh-market/INSIGHT.md#research-q03) [Q04](data/plugins/dsh-market--dsh-market/INSIGHT.md#research-q04) [Q06](data/plugins/dsh-market--dsh-market/INSIGHT.md#research-q06)
+    **试用条件**：[Q06](data/plugins/strukto-ai--mirage--typescript-packages-dsh/INSIGHT.md#research-q06) 用独立 profile 核对 cwd、权限拒绝和输出恢复，任何不明就先回到原生 provider。
 
-    [查看完整分析](data/plugins/dsh-market--dsh-market/INSIGHT.md)
+    [查看完整分析](data/plugins/strukto-ai--mirage--typescript-packages-dsh/INSIGHT.md)
 
 ## [最近发布](data/views/columns/LATEST.md)
 
 > 查看最近发布的版本，了解用途和使用条件。
 
-- [DSH 控制台](data/plugins/chenjun25--dsh-console-hm/INSIGHT.md) · 在 DSH 电脑端提供鸿蒙客户端连接和宿主状态面板，可分别观察手机活动及 DSH 会话服务健康。 · [![最新发布 2026-12-07](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-07&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-console-hm)
-- [DSH Mobile](data/plugins/saya-ch--dsh-mobile/INSIGHT.md) · 为 DeepSeek Harness 提供局域网与远程访问、设备配对和移动界面。 · [![最新发布 2026-12-06](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-06&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-mobile)
-- [DSH Download Server](data/plugins/jestions-dev--dsh-download-server/INSIGHT.md) · 为 DSH 提供全局持久下载队列，支持分段下载、任务状态查询、暂停和恢复。 · [![最新发布 2026-12-06](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-06&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-dl-server)
+- [DSH Fish Memory](data/plugins/yuuyuko-uu--dsh-fish-memory/INSIGHT.md) · 为 DeepSeek Harness 会话保存和召回长期记忆，在设置页管理记忆、检索策略和诊断记录。 · [![最新发布 2026-12-08](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-08&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-fish-memory)
+- [dsh-deep-ptc-mode](data/plugins/lishize20040802-rgb--dsh-deep-ptc-mode/INSIGHT.md) · 通过 DSH 预设和会话投影串联任务简报、互动卡片及宿主测试的许可。 · [![最新发布 2026-12-08](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-08&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-deep-ptc-mode)
+- [DSH Memory 灵枢](data/plugins/furongjun-1999--dsh-memory/INSIGHT.md) · 将 DSH 会话接入认知图，支持记忆写入、主动检索与自动召回。 · [![最新发布 2026-12-08](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-08&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@furongjun1999/dsh-memory)
 
 ## [下载热门](data/views/columns/HOT.md)
 
@@ -54,13 +54,13 @@
 
 | 分类 | 用途 | 数量 |
 | --- | --- | ---: |
-| [个人效率](data/views/categories/PERSONAL-PRODUCTIVITY.md) | 输入、会话、快捷操作与个人工作体验 | 494 |
-| [办公与运营](data/views/categories/OFFICE-OPERATIONS.md) | 工作记录、日程、团队用量与日常运营 | 75 |
-| [研究与知识](data/views/categories/RESEARCH-KNOWLEDGE.md) | 信息检索、网页读取、笔记与长期知识 | 200 |
-| [软件交付](data/views/categories/SOFTWARE-DELIVERY.md) | 代码开发、任务编排、调试与交付流程 | 551 |
-| [内容生产](data/views/categories/CONTENT-CREATION.md) | 写作、语音、图片与视频内容生产 | 107 |
+| [个人效率](data/views/categories/PERSONAL-PRODUCTIVITY.md) | 输入、会话、快捷操作与个人工作体验 | 495 |
+| [办公与运营](data/views/categories/OFFICE-OPERATIONS.md) | 工作记录、日程、团队用量与日常运营 | 76 |
+| [研究与知识](data/views/categories/RESEARCH-KNOWLEDGE.md) | 信息检索、网页读取、笔记与长期知识 | 202 |
+| [软件交付](data/views/categories/SOFTWARE-DELIVERY.md) | 代码开发、任务编排、调试与交付流程 | 563 |
+| [内容生产](data/views/categories/CONTENT-CREATION.md) | 写作、语音、图片与视频内容生产 | 109 |
 | [客户服务](data/views/categories/CUSTOMER-SERVICE.md) | 客户沟通、服务响应与支持流程 | 1 |
-| [基础设施](data/views/categories/INFRASTRUCTURE.md) | 模型接入、认证、运行环境与系统支撑 | 254 |
+| [基础设施](data/views/categories/INFRASTRUCTURE.md) | 模型接入、认证、运行环境与系统支撑 | 256 |
 | [其他](data/views/categories/OTHER.md) | 其他尚未归入上述场景的插件 | 5 |
 
 [浏览全部分类](data/views/categories/INDEX.md)
@@ -76,4 +76,4 @@
 
 ## 更新时间
 
-2026-12-08
+2026-12-09
