@@ -171,7 +171,8 @@ export async function main(args = process.argv.slice(2)) {
         if (!v.plugin) throw Error('--plugin required');
         changeBlockRecord(need('work'), v.plugin, command === 'block' ? read(need('input')) : null);
     } else if (command === 'plan') {
-        atomicWrite(need('out'), planSnapshot(need('work')));
+        const { base_digest, work_path, work_digest, result_digest } = planSnapshot(need('work'));
+        atomicWrite(need('out'), { plan_version: 2, base_digest, work_path, work_digest, result_digest });
     } else if (command === 'apply') {
         console.log(applySnapshot(read(need('plan'))));
         renderSnapshot();

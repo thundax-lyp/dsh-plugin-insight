@@ -57,10 +57,51 @@ const canonical = (value) => {
     }
     return value;
 };
-export const digest = (value) =>
-    createHash('sha256')
-        .update(JSON.stringify(canonical(value)))
-        .digest('hex');
+export const digest = (value) => {
+    const sorted = canonical(value);
+    const hash = createHash('sha256');
+    try {
+        return hash.update(JSON.stringify(sorted)).digest('hex');
+    } catch (error) {
+        if (!(error instanceof RangeError) || error.message !== 'Invalid string length') throw error;
+    }
+
+    // The same JSON bytes can exceed V8's limit for a single string.
+    let buffer = '';
+    const append = (part) => {
+        buffer += part;
+        if (buffer.length >= 64 * 1024) {
+            hash.update(buffer);
+            buffer = '';
+        }
+    };
+    const appendJson = (item) => {
+        if (Array.isArray(item)) {
+            append('[');
+            for (let index = 0; index < item.length; index++) {
+                if (index !== 0) append(',');
+                appendJson(item[index]);
+            }
+            append(']');
+        } else if (item !== null && typeof item === 'object') {
+            append('{');
+            let first = true;
+            for (const [key, entry] of Object.entries(item)) {
+                if (entry === undefined || typeof entry === 'function' || typeof entry === 'symbol') continue;
+                if (!first) append(',');
+                first = false;
+                append(JSON.stringify(key));
+                append(':');
+                appendJson(entry);
+            }
+            append('}');
+        } else {
+            append(JSON.stringify(item) ?? 'null');
+        }
+    };
+    appendJson(sorted);
+    return hash.update(buffer).digest('hex');
+};
 
 export const analysisDigest = (plugin) =>
     digest({
