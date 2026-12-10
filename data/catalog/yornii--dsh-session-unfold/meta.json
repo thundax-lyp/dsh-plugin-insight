@@ -1,0 +1,45 @@
+{
+    "repository": "Yornii/dsh-session-unfold",
+    "repository_id": 1452561347,
+    "captured_at": "2026-12-10T01:53:02.131Z",
+    "window_start": "2026-11-10T01:53:02.131Z",
+    "stars": 71,
+    "pushed_at": "2026-11-27T05:21:18Z",
+    "issues": {
+        "open": 0,
+        "closed": 0,
+        "created_30d": 0,
+        "closed_30d": 0,
+        "updated_30d": 0
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-09T12:00:37.961Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "de711f60c324499c005f72eec4e305759166ff1c",
+        "blob_sha": "064d5750989b5ebf2e63282deb11a6e629efb463",
+        "errors_blob_sha": "4477b38b11fc3b09c0479b6b015a3c8065ae11cb",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "@yornni/dsh-session-unfold",
+        "captured_at": "2026-12-06T17:56:22.880Z",
+        "window_start": "2026-11-06",
+        "window_end": "2026-12-05",
+        "downloads_30d": 1012,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-06:2026-12-05/%40yornni%2Fdsh-session-unfold",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-11-11T09:28:23.174Z",
+            "captured_at": "2026-12-06T17:56:22.880Z",
+            "source_url": "https://registry.npmjs.org/%40yornni%2Fdsh-session-unfold",
+            "error": null,
+            "latest_version": "0.14.1",
+            "latest_published_at": "2026-11-27T05:20:29.085Z",
+            "latest_error": null
+        }
+    }
+}

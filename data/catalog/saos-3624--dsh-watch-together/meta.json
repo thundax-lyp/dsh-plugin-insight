@@ -1,0 +1,35 @@
+{
+    "repository": "SAOS-3624/dsh-watch-together",
+    "repository_id": 1440879963,
+    "captured_at": "2026-12-10T03:23:35.372Z",
+    "window_start": "2026-11-10T03:23:35.372Z",
+    "stars": 67,
+    "pushed_at": "2026-12-06T16:03:45Z",
+    "issues": {
+        "open": 0,
+        "closed": 25,
+        "created_30d": 2,
+        "closed_30d": 4,
+        "updated_30d": 4
+    },
+    "errors": [],
+    "archived": false,
+    "npm": {
+        "package_name": "dsh-watch-together",
+        "captured_at": "2026-11-29T07:34:47.248Z",
+        "window_start": "2026-10-30",
+        "window_end": "2026-11-28",
+        "downloads_30d": 12426,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-30:2026-11-28/dsh-watch-together",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-10-31T13:25:15.303Z",
+            "captured_at": "2026-11-29T07:34:47.248Z",
+            "source_url": "https://registry.npmjs.org/dsh-watch-together",
+            "error": null,
+            "latest_version": "0.3.7",
+            "latest_published_at": "2026-11-25T05:17:35.313Z",
+            "latest_error": null
+        }
+    }
+}

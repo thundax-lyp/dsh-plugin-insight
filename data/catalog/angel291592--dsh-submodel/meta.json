@@ -1,0 +1,35 @@
+{
+    "repository": "angel291592/dsh-submodel",
+    "repository_id": 1439981016,
+    "captured_at": "2026-12-10T03:23:35.372Z",
+    "window_start": "2026-11-10T03:23:35.372Z",
+    "stars": 55,
+    "pushed_at": "2026-12-09T13:52:00Z",
+    "issues": {
+        "open": 0,
+        "closed": 0,
+        "created_30d": 0,
+        "closed_30d": 0,
+        "updated_30d": 0
+    },
+    "errors": [],
+    "archived": false,
+    "npm": {
+        "package_name": "dsh-submodel",
+        "captured_at": "2026-12-06T07:40:49.246Z",
+        "window_start": "2026-11-06",
+        "window_end": "2026-12-05",
+        "downloads_30d": 2818,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-06:2026-12-05/dsh-submodel",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-10-30T16:35:49.747Z",
+            "captured_at": "2026-12-06T07:40:49.246Z",
+            "source_url": "https://registry.npmjs.org/dsh-submodel",
+            "error": null,
+            "latest_version": "0.4.6",
+            "latest_published_at": "2026-12-03T11:09:36.171Z",
+            "latest_error": null
+        }
+    }
+}

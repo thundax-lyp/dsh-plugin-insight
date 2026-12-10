@@ -1,0 +1,45 @@
+{
+    "repository": "cloudoyx/any-audio",
+    "repository_id": 1436514499,
+    "captured_at": "2026-12-10T01:53:02.131Z",
+    "window_start": "2026-11-10T01:53:02.131Z",
+    "stars": 90,
+    "pushed_at": "2026-12-07T17:31:40Z",
+    "issues": {
+        "open": 1,
+        "closed": 1,
+        "created_30d": 2,
+        "closed_30d": 1,
+        "updated_30d": 2
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-09T12:00:37.961Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "de711f60c324499c005f72eec4e305759166ff1c",
+        "blob_sha": "064d5750989b5ebf2e63282deb11a6e629efb463",
+        "errors_blob_sha": "4477b38b11fc3b09c0479b6b015a3c8065ae11cb",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-any-audio",
+        "captured_at": "2026-12-09T21:11:00.353Z",
+        "window_start": "2026-11-09",
+        "window_end": "2026-12-08",
+        "downloads_30d": 6831,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-09:2026-12-08/dsh-any-audio",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-10-28T06:23:15.745Z",
+            "captured_at": "2026-12-09T21:11:00.353Z",
+            "source_url": "https://registry.npmjs.org/dsh-any-audio",
+            "error": null,
+            "latest_version": "0.6.1",
+            "latest_published_at": "2026-12-07T17:29:40.178Z",
+            "latest_error": null
+        }
+    }
+}

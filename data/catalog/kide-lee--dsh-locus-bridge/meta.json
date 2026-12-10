@@ -1,0 +1,35 @@
+{
+    "repository": "Kide-Lee/dsh-locus-bridge",
+    "repository_id": 1452070941,
+    "captured_at": "2026-12-10T03:23:35.372Z",
+    "window_start": "2026-11-10T03:23:35.372Z",
+    "stars": 58,
+    "pushed_at": "2026-11-30T03:52:25Z",
+    "issues": {
+        "open": 0,
+        "closed": 0,
+        "created_30d": 0,
+        "closed_30d": 0,
+        "updated_30d": 0
+    },
+    "errors": [],
+    "archived": false,
+    "npm": {
+        "package_name": "dsh-locus-bridge",
+        "captured_at": "2026-12-10T03:23:35.372Z",
+        "window_start": "2026-11-10",
+        "window_end": "2026-12-09",
+        "downloads_30d": null,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-10:2026-12-09/dsh-locus-bridge",
+        "error": "HTTP 404",
+        "publication": {
+            "first_published_at": null,
+            "captured_at": "2026-12-10T03:23:35.372Z",
+            "source_url": "https://registry.npmjs.org/dsh-locus-bridge",
+            "error": "HTTP 404",
+            "latest_version": null,
+            "latest_published_at": null,
+            "latest_error": "HTTP 404"
+        }
+    }
+}

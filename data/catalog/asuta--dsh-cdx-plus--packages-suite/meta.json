@@ -1,0 +1,50 @@
+{
+    "repository": "Asuta/dsh-cdx-plus",
+    "repository_id": 1454598880,
+    "captured_at": "2026-12-10T01:53:02.131Z",
+    "window_start": "2026-11-10T01:53:02.131Z",
+    "stars": 103,
+    "pushed_at": "2026-12-01T00:10:17Z",
+    "issues": {
+        "open": 0,
+        "closed": 0,
+        "created_30d": 0,
+        "closed_30d": null,
+        "updated_30d": 0
+    },
+    "errors": [
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3AAsuta%2Fdsh-cdx-plus%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-10T01%3A53%3A02.131Z..2026-12-10T01%3A53%3A02.131Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 1FB6:A4AF9:9DE274:1C3BDF8:6B1A0754 and timestamp 2026-12-10 01:58:45 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-09T12:00:37.961Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "de711f60c324499c005f72eec4e305759166ff1c",
+        "blob_sha": "064d5750989b5ebf2e63282deb11a6e629efb463",
+        "errors_blob_sha": "4477b38b11fc3b09c0479b6b015a3c8065ae11cb",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-asuta-cdx-plus",
+        "captured_at": "2026-12-09T21:11:00.353Z",
+        "window_start": "2026-11-09",
+        "window_end": "2026-12-08",
+        "downloads_30d": 6359,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-09:2026-12-08/dsh-asuta-cdx-plus",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-11-13T07:26:30.590Z",
+            "captured_at": "2026-12-09T21:11:00.353Z",
+            "source_url": "https://registry.npmjs.org/dsh-asuta-cdx-plus",
+            "error": null,
+            "latest_version": "0.1.27",
+            "latest_published_at": "2026-12-01T00:07:40.229Z",
+            "latest_error": null
+        }
+    }
+}

@@ -1,0 +1,35 @@
+{
+    "repository": "taxueseek/plugin-fast-adapt",
+    "repository_id": 1432270473,
+    "captured_at": "2026-12-10T03:23:35.372Z",
+    "window_start": "2026-11-10T03:23:35.372Z",
+    "stars": 50,
+    "pushed_at": "2026-12-04T05:56:20Z",
+    "issues": {
+        "open": 0,
+        "closed": 0,
+        "created_30d": 0,
+        "closed_30d": 0,
+        "updated_30d": 0
+    },
+    "errors": [],
+    "archived": false,
+    "npm": {
+        "package_name": "plugin-fast-adapt",
+        "captured_at": "2026-11-29T07:34:47.248Z",
+        "window_start": "2026-10-30",
+        "window_end": "2026-11-28",
+        "downloads_30d": 4185,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-30:2026-11-28/plugin-fast-adapt",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-10-26T12:06:51.626Z",
+            "captured_at": "2026-11-29T07:34:47.248Z",
+            "source_url": "https://registry.npmjs.org/plugin-fast-adapt",
+            "error": null,
+            "latest_version": "0.5.5",
+            "latest_published_at": "2026-11-25T13:53:10.681Z",
+            "latest_error": null
+        }
+    }
+}
