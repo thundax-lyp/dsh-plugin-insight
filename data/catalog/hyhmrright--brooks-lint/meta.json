@@ -1,10 +1,10 @@
 {
     "repository": "hyhmrright/brooks-lint",
-    "repository_id": 1192608669,
-    "captured_at": "2026-11-04T08:22:39.587Z",
-    "window_start": "2026-10-05T08:22:39.587Z",
-    "stars": 1558,
-    "pushed_at": "2026-11-04T07:20:37Z",
+    "repository_id": null,
+    "captured_at": "2026-12-10T03:23:35.372Z",
+    "window_start": "2026-11-10T03:23:35.372Z",
+    "stars": null,
+    "pushed_at": null,
     "issues": {
         "open": null,
         "closed": null,
@@ -14,42 +14,25 @@
     },
     "errors": [
         {
-            "target": "open",
-            "message": "GitHub request failed for search/issues?q=repo%3Ahyhmrright%2Fbrooks-lint%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 8748:41EF6:770071:7F9473:6AEAEB91 and timestamp 2026-11-04 08:23:46 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "closed",
-            "message": "GitHub request failed for search/issues?q=repo%3Ahyhmrright%2Fbrooks-lint%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 87F8:522DF:735582:7BE980:6AEAEB93 and timestamp 2026-11-04 08:23:48 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "created_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3Ahyhmrright%2Fbrooks-lint%20is%3Aissue%20created%3A2026-10-05T08%3A22%3A39.587Z..2026-11-04T08%3A22%3A39.587Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 8828:2124D3:6F55F9:77EF3D:6AEAEB94 and timestamp 2026-11-04 08:23:49 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "closed_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3Ahyhmrright%2Fbrooks-lint%20is%3Aissue%20is%3Aclosed%20closed%3A2026-10-05T08%3A22%3A39.587Z..2026-11-04T08%3A22%3A39.587Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 8892:20DAE5:72F3A8:7B8314:6AEAEB96 and timestamp 2026-11-04 08:23:50 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "updated_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3Ahyhmrright%2Fbrooks-lint%20is%3Aissue%20updated%3A2026-10-05T08%3A22%3A39.587Z..2026-11-04T08%3A22%3A39.587Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 88EE:552CD:8D3D74:95D66E:6AEAEB97 and timestamp 2026-11-04 08:23:52 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+            "target": "hyhmrright/brooks-lint",
+            "message": "GitHub request failed for repositories/1192608669: Get \"https://api.github.com/repositories/1192608669\": EOF"
         }
     ],
-    "archived": false,
     "npm": {
         "package_name": "brooks-lint",
-        "captured_at": "2026-11-02T00:48:10.719Z",
-        "window_start": "2026-10-03",
-        "window_end": "2026-11-01",
-        "downloads_30d": 1110,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-03:2026-11-01/brooks-lint",
+        "captured_at": "2026-12-09T05:51:22.916Z",
+        "window_start": "2026-11-09",
+        "window_end": "2026-12-08",
+        "downloads_30d": 4838,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-09:2026-12-08/brooks-lint",
         "error": null,
         "publication": {
             "first_published_at": "2026-10-24T01:22:26.825Z",
-            "captured_at": "2026-11-02T00:48:10.719Z",
+            "captured_at": "2026-12-09T05:51:22.916Z",
             "source_url": "https://registry.npmjs.org/brooks-lint",
             "error": null,
-            "latest_version": "1.9.1",
-            "latest_published_at": "2026-10-24T01:50:17.254Z",
+            "latest_version": "2.1.0",
+            "latest_published_at": "2026-12-01T16:31:55.144Z",
             "latest_error": null
         }
     }

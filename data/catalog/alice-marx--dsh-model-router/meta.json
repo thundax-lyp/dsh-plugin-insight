@@ -1,34 +1,44 @@
 {
     "repository": "Alice-Marx/dsh-model-router",
     "repository_id": 1353534254,
-    "captured_at": "2026-12-02T04:21:16.756Z",
-    "window_start": "2026-11-02T04:21:16.756Z",
-    "stars": 1032,
-    "pushed_at": "2026-12-01T13:05:33Z",
+    "captured_at": "2026-12-10T01:53:02.131Z",
+    "window_start": "2026-11-10T01:53:02.131Z",
+    "stars": 1037,
+    "pushed_at": "2026-12-09T14:03:49Z",
     "issues": {
         "open": 9,
         "closed": 0,
-        "created_30d": 9,
+        "created_30d": 3,
         "closed_30d": 0,
-        "updated_30d": 9
+        "updated_30d": 3
     },
     "errors": [],
     "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-09T12:00:37.961Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "de711f60c324499c005f72eec4e305759166ff1c",
+        "blob_sha": "064d5750989b5ebf2e63282deb11a6e629efb463",
+        "errors_blob_sha": "4477b38b11fc3b09c0479b6b015a3c8065ae11cb",
+        "latest_error": null
+    },
     "npm": {
         "package_name": "@ljwei-stak/dsh-model-route-bot",
-        "captured_at": "2026-12-01T05:50:15.276Z",
-        "window_start": "2026-11-01",
-        "window_end": "2026-11-30",
-        "downloads_30d": 11521,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/%40ljwei-stak%2Fdsh-model-route-bot",
+        "captured_at": "2026-12-08T04:26:14.201Z",
+        "window_start": "2026-11-08",
+        "window_end": "2026-12-07",
+        "downloads_30d": 11614,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-08:2026-12-07/%40ljwei-stak%2Fdsh-model-route-bot",
         "error": null,
         "publication": {
             "first_published_at": "2026-11-06T10:34:50.502Z",
-            "captured_at": "2026-12-01T05:50:15.276Z",
+            "captured_at": "2026-12-08T04:26:14.201Z",
             "source_url": "https://registry.npmjs.org/%40ljwei-stak%2Fdsh-model-route-bot",
             "error": null,
-            "latest_version": "0.82.6",
-            "latest_published_at": "2026-11-27T11:15:18.591Z",
+            "latest_version": "0.84.0",
+            "latest_published_at": "2026-12-02T05:11:15.391Z",
             "latest_error": null
         }
     }

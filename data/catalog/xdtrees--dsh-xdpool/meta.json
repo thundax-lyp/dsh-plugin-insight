@@ -1,32 +1,29 @@
 {
     "repository": "XDTrees/dsh-xdpool",
     "repository_id": 1356951582,
-    "captured_at": "2026-12-02T03:14:18.784Z",
-    "window_start": "2026-11-02T03:14:18.784Z",
-    "stars": 650,
-    "pushed_at": "2026-11-24T11:32:39Z",
+    "captured_at": "2026-12-10T01:53:02.131Z",
+    "window_start": "2026-11-10T01:53:02.131Z",
+    "stars": 690,
+    "pushed_at": "2026-12-09T17:06:14Z",
     "issues": {
-        "open": null,
-        "closed": null,
-        "created_30d": null,
-        "closed_30d": 87,
-        "updated_30d": 136
+        "open": 22,
+        "closed": 145,
+        "created_30d": 76,
+        "closed_30d": 126,
+        "updated_30d": 148
     },
-    "errors": [
-        {
-            "target": "open",
-            "message": "GitHub request failed for search/issues?q=repo%3AXDTrees%2Fdsh-xdpool%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID EEBE:719FA:856B7E:8CE40E:6B0F8DD7 and timestamp 2026-12-02 03:17:44 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "closed",
-            "message": "GitHub request failed for search/issues?q=repo%3AXDTrees%2Fdsh-xdpool%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID F050:2ACE09:9D9440:A51B9A:6B0F8DD9 and timestamp 2026-12-02 03:17:46 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "created_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3AXDTrees%2Fdsh-xdpool%20is%3Aissue%20created%3A2026-11-02T03%3A14%3A18.784Z..2026-12-02T03%3A14%3A18.784Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID F0F8:63A33:88EC97:9072EA:6B0F8DDB and timestamp 2026-12-02 03:17:47 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        }
-    ],
+    "errors": [],
     "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-09T12:00:37.961Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "de711f60c324499c005f72eec4e305759166ff1c",
+        "blob_sha": "064d5750989b5ebf2e63282deb11a6e629efb463",
+        "errors_blob_sha": "4477b38b11fc3b09c0479b6b015a3c8065ae11cb",
+        "latest_error": null
+    },
     "npm": {
         "package_name": "dsh-xdpool",
         "captured_at": "2026-11-29T07:34:47.248Z",

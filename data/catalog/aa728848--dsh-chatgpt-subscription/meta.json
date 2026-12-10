@@ -1,65 +1,34 @@
 {
     "repository": "Aa728848/dsh-chatgpt-subscription",
     "repository_id": 1334025844,
-    "captured_at": "2026-12-03T03:14:37.728Z",
-    "window_start": "2026-11-03T03:14:37.728Z",
-    "stars": 109,
-    "pushed_at": "2026-12-02T17:38:08Z",
+    "captured_at": "2026-12-10T01:53:02.131Z",
+    "window_start": "2026-11-10T01:53:02.131Z",
+    "stars": 114,
+    "pushed_at": "2026-12-10T00:50:32Z",
     "issues": {
-        "open": null,
-        "closed": null,
-        "created_30d": null,
-        "closed_30d": null,
-        "updated_30d": null
+        "open": 0,
+        "closed": 106,
+        "created_30d": 62,
+        "closed_30d": 62,
+        "updated_30d": 62
     },
-    "errors": [
-        {
-            "target": "open",
-            "message": "GitHub request failed for search/issues?q=repo%3AAa728848%2Fdsh-chatgpt-subscription%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID B0EA:29ABD4:129F10:13B91C:6B10DEDA and timestamp 2026-12-03 03:15:38 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "closed",
-            "message": "GitHub request failed for search/issues?q=repo%3AAa728848%2Fdsh-chatgpt-subscription%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID B1A0:DA786:10EFE4:120AC2:6B10DEDB and timestamp 2026-12-03 03:15:39 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "created_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3AAa728848%2Fdsh-chatgpt-subscription%20is%3Aissue%20created%3A2026-11-03T03%3A14%3A37.728Z..2026-12-03T03%3A14%3A37.728Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID B238:333CE0:1226F5:1344A2:6B10DEDC and timestamp 2026-12-03 03:15:41 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "closed_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3AAa728848%2Fdsh-chatgpt-subscription%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-03T03%3A14%3A37.728Z..2026-12-03T03%3A14%3A37.728Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID B2F0:34D343:12856D:13A1F5:6B10DEDE and timestamp 2026-12-03 03:15:42 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "updated_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3AAa728848%2Fdsh-chatgpt-subscription%20is%3Aissue%20updated%3A2026-11-03T03%3A14%3A37.728Z..2026-12-03T03%3A14%3A37.728Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID B3A0:34CEEC:1105AB:121F27:6B10DEDF and timestamp 2026-12-03 03:15:44 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        }
-    ],
+    "errors": [],
     "archived": false,
-    "git_cache": {
-        "captured_at": "2026-12-03T03:10:52.934Z",
-        "source_repository": "thundax-lyp/dsh-plugin-meta",
-        "path": "data/GIT-META.jsonl",
-        "errors_path": "data/GIT-ERRORS.jsonl",
-        "commit_sha": "c831b539d6fa5eea016f32454337d0e4dd0ee9df",
-        "blob_sha": "d607d966c345e418e46a5625bda37d6614f893c5",
-        "errors_blob_sha": "94c24116e60968628407c7548917c0256dd4932d",
-        "latest_error": null
-    },
     "npm": {
         "package_name": "@eddyskywalker/dsh-chatgpt-subscription",
-        "captured_at": "2026-12-03T02:27:55.558Z",
-        "window_start": "2026-11-03",
-        "window_end": "2026-12-02",
-        "downloads_30d": 28075,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-11-03:2026-12-02/%40eddyskywalker%2Fdsh-chatgpt-subscription",
+        "captured_at": "2026-12-09T05:51:22.916Z",
+        "window_start": "2026-11-09",
+        "window_end": "2026-12-08",
+        "downloads_30d": 31777,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-09:2026-12-08/%40eddyskywalker%2Fdsh-chatgpt-subscription",
         "error": null,
         "publication": {
             "first_published_at": "2026-08-14T16:42:04.943Z",
-            "captured_at": "2026-12-03T02:27:55.558Z",
+            "captured_at": "2026-12-09T05:51:22.916Z",
             "source_url": "https://registry.npmjs.org/%40eddyskywalker%2Fdsh-chatgpt-subscription",
             "error": null,
-            "latest_version": "1.3.1",
-            "latest_published_at": "2026-12-02T17:48:23.168Z",
+            "latest_version": "1.26.1",
+            "latest_published_at": "2026-12-09T02:51:55.779Z",
             "latest_error": null
         }
     }
