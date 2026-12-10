@@ -1,18 +1,18 @@
-# easyeda-agent
+# EasyEDA Agent
 
 [返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)
 
-源码版本：[4a74c56](https://github.com/zhoushoujianwork/easyeda-agent/tree/4a74c5636670e91c9894ac413f0badcf425757a9)
+源码版本：[87bc690](https://github.com/zhoushoujianwork/easyeda-agent/tree/87bc690563209ef0f53366357198d89409ce2d79)
 
 <!-- BEGIN META -->
-[![GitHub ★ 906](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=906&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/zhoushoujianwork/easyeda-agent)
+[![GitHub ★ 1,467](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=1%2C467&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/zhoushoujianwork/easyeda-agent)
 <!-- END META -->
 
-> **功能**：通过 CLI、MCP 与连接器让 Agent 读取和操作 EasyEDA Pro 工程，并配套设计与回读 Skill。
+> **功能**：为 DeepSeek Harness 接入嘉立创 EDA 专业版，提供 MCP 工具和配套 Skill，支持原理图、PCB 与工程检查。
 
-> **亮点**：[Q01](#research-q01)、[Q02](#research-q02) 支持的贡献是DSH配置接线、类型化工具目录与真实目标约束，配合领域Skill要求回读和保存。CLI、EDA官方接口与专业资料各有独立职责，不把根空apply误作无功能，也不把集成夸为新EDA算法。
+> **亮点**：[Q01](#research-q01) 和 [Q02](#research-q02) 显示，配置包把类型化动作、目标约束和领域操作手册接到同一 DSH profile。新版局部读取进一步给独立 CLI 调用方提供阶段索引和正文散列，便于选定本次任务所需的规则，[Q04](#research-q04)。
 
-> **主要限制**：[Q03](#research-q03) 超时不等于EDA未修改，普通放弃后仍可晚到；整文档roundtrip则继续占住FIFO直到handler结束。handler返回、局部DRC与外层ok都不能证明保存或生产合格，不能用盲重试解决未知状态。
+> **主要限制**：[Q03](#research-q03) 显示普通弃等动作仍可能晚到，整份文档恢复和 roundtrip 则保留有序队列至真实处理结束。当前写前检查点只覆盖合适的原理图且失败可继续写入，必须以目标身份和实际保存重开后的结果验收。
 
 **本文目录**
 
@@ -26,11 +26,12 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 谁使用什么交付，DSH 包实际提供什么增量？](#detail-section-11)
-  - [Q02 · Agent 工具如何形成类型化 EDA 动作并定位文档？](#detail-section-12)
-  - [Q03 · 超时与排队能保证什么，晚到写如何处理？](#detail-section-13)
-  - [Q04 · 专业用户怎样承担全周期成本与采用边界？](#detail-section-14)
-  - [Q05 · 已有顺序与变更上下文之上还能验证什么恢复假设？](#detail-section-15)
+  - [Q01 · 对已使用 DSH 的电子工程师，组合包能增加哪些重复作业能力？](#detail-section-11)
+  - [Q02 · 一次 Agent 动作如何锁定目标并进入 EasyEDA，哪个失败会阻止动作？](#detail-section-12)
+  - [Q03 · 文档保存重载、弃等和恢复分别能证明什么？](#detail-section-13)
+  - [Q04 · 分阶段 Skill 读取改变了什么，能否当作人工验收材料？](#detail-section-14)
+  - [Q05 · 哪类用户值得承担安装、排障和失败恢复成本？](#detail-section-15)
+  - [Q06 · 能否在现有重载和审计机制上增加保守的写入恢复回执？](#detail-section-16)
 
 <a id="detail-section-1"></a>
 
@@ -40,9 +41,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：能核对电路和制造规则的工程师可在工程副本中读取真实对象、试有限编辑并回读，最终结果需身份、引脚、几何、检查和保存证据，而非单一动作成功。
+> **用途**：已经在 DSH 中协作的电子工程师可把已有工程的局部检查或修订交给 Agent，再按项目、页和对象身份独立验收连接、几何与保存结果。
 
-默认人工EDA编辑和截图指挥是直接基线。本包把领域动作与知识流程接到Agent，避免仅凭截图猜连接；未证明完整电路设计更快或更可靠。
+原生 EasyEDA 可以手工完成设计与复核。直接 CLI 和独立 MCP 也使用同一套底层 EDA 逻辑。DSH 入口把工具和操作手册放在同一 profile，适合反复进行局部修订的现有 DSH 用户。
 
 <a id="detail-section-3"></a>
 
@@ -51,74 +52,73 @@
 #### 能力
 
 | 能力 | 主要用途 | 使用条件与边界 |
-|---|---|---|
-| 连接健康读取 | 确认daemon和EDA窗口 | 依赖本地CLI与connector |
-| 动作目录与领域调用 | 发现并执行类型化EDA动作 | domain核对，变更需目标；非幂等 |
-| 工程转移入口 | 打开或导出指定工程 | 明确window/UUID，打开需接受未保存风险 |
-| 电路块读取 | 列举、搜索和读取可复用块 | 不等于对应工程已验证 |
-| workflow入口 | 读取或推进设计流状态 | 状态不能代替专业验收 |
-| 领域Skill | 指导计划、回读与保存 | 提供正文不证明已执行 |
+| --- | --- | --- |
+| 检查窗口健康 | 查看本地 daemon 与 EasyEDA 窗口连接 | 入口启动需 CLI 可解析 |
+| 检索类型化动作 | 查动作、领域、参数和变更标记 | 动作目录依赖当前安装的 CLI |
+| 领域调用 | 在明确窗口及页面触发标明的编辑或检查 | 常规变更需提供工程和页；成功响应需独立验收 |
+| 原生项目转移 | 按窗口和 UUID 打开或导出 | 打开需保存与显式确认丢弃风险，导出要求预期工程活动 |
+| 电路块查询 | 搜索或检视内置复用电路块 | 查询结果仍需要与实际元器件和板规核对 |
+| 流程状态 | 检查与推进已保存的设计流程 | 由 CLI 状态和域规则约束，需要复核现场 |
+| 领域 Skill | 在 DSH 提供与本域相符的操作指引 | Skill provider 读包内目录，阅读本身不构成执行证据 |
 
 #### 启动与依赖
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
-|---|---|---|---|
-| DSH及内置MCP/Skill插件 | DSH入口必需 | 注册stdio工具与隔离Skill | 根apply不提供替代服务 |
-| Node >=20.17与MCP SDK | MCP必需 | 运行服务与路径表达式 | 动作目录启动失败则退出 |
-| easyeda CLI/daemon | 现场动作必需 | 读取目录和转发领域请求 | PATH或EASYEDA_BIN需核对 |
-| EasyEDA Pro V4及connector | 现场动作必需 | 运行eda接口 | 需允许外部交互，health未就绪先停 |
-| 专业资料与工程副本 | 可信编辑必需 | 核对器件、引脚、几何与恢复 | 未知不能当空，生产任务不直接试 |
-| 模型与人工复核 | Agent编辑必需 | 选择动作并验收 | 费用、质量与投入未知 |
+| --- | --- | --- | --- |
+| DSH profile 与内置 MCP、Skill provider | DSH 接入必需 | 加载补丁并挂载工具与手册 | 检查 profile 配置和宿主模块解析 |
+| Node 20.17 及以上、MCP SDK | MCP 必需 | 执行路径求值和 stdio server | 插件无法按该服务方式启动 |
+| 可找到的 easyeda CLI、本地 daemon | CLI 目录与现场操作分别必需 | 提供动作列表、把操作发给连接器 | 动作目录失败即退出，daemon 不通则现场操作无法成立 |
+| EasyEDA Pro、可用连接器、明确工程与页 | 现场操作必需 | 执行、核对对象身份和保存 | 到 health 与只读身份定位为止 |
+| 项目副本与能复核原理图及板规的人 | 写入试用所需 | 控制回退成本并判断制造条件 | 保留只读或手工流程 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
-|---|---|---|
-| 准备 | 工程师保存副本并确认CLI/connector/DSH | health确认窗口、工程、文档与V4条件 |
-| 计划 | Agent读真实快照、动作目录和help，生成小范围计划 | 目标与输入明确，支持时先预览 |
-| 执行 | typed动作串行写入 | partial/超时/漂移先停依赖写，不盲重发 |
-| 回读 | 工程师核对身份、引脚、几何与相关检查 | 保存→重载→新回读，saved必须布尔true |
-| 恢复 | 普通迟到写核对现场；保留FIFO模式只做允许诊断 | 无法确定就保持未知，必要时退回原工程人工操作 |
+| --- | --- | --- |
+| 确认加载 | 使用者在专用 profile 接入 bundle，确认 CLI 可从该进程解析 | 具备 MCP 工具目录与 Skill；目录报错先核对 CLI |
+| 锁定目标 | 使用者打开副本，Agent 查 health 并只读定位页 | 窗口、工程和页身份可重复确认 |
+| 小范围修改 | Agent 仅在已给定范围调用领域动作 | 回读对象和上下文，弃等或 partial 时保留未知并检查现场 |
+| 验收与退出 | 工程师检查连接与 DRC，显式保存并重开副本 | 最终回读与合格条件一致；不一致可从原副本重新开始 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
-|---|---|---|---|
-| 首次使用 | CLI/EDA/模型和本地资源费用未知 | 多层安装、版本/窗口核对和备份；时长未知 | 单装DSH包不等于完整环境 |
-| 持续使用 | 模型调用与本地计算未知 | 手册、引脚、几何、DRC及保存复核 | 无总尝试/合格数 |
-| 失败恢复 | 晚到修改和重试可能产生修正开销 | 等待、现场回读、修源重算与专业复核 | 超时不是取消，不能估零恢复成本 |
-| 退出/迁移 | 工程副本与资料保存资源未知 | 停止Agent写入、人工EDA接管 | 生产/硬件验证另计 |
+| --- | --- | --- | --- |
+| 首次使用 | 模型、编辑器与独立环境资源成本未测 | CLI、profile、宿主连接器和备份配置 | 所需时间取决于用户已有环境 |
+| 持续使用 | 模型调用和本地 EDA 计算取决任务 | 核对对象、连接、板规和持久化 | 无合格任务总量或可比较单次费用 |
+| 失败恢复 | 副本、审计资料和潜在返工 | 等待现场、重新读取、与已知副本对账 | 在未知写期间不能假定可安全重放 |
+| 退出 | 保存工程副本和已有证据 | 移除 DSH profile 入口并以手工流程完成任务 | 退出不能撤销已写入的工程变化 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
-|---|---|---|
-| Agent领域接线 | patch、动态目录和domain/target校验 | 实际DSH/EDA环境兼容 |
-| 顺序与未知结果 | FIFO、abandoned及整文档保留模式 | 真实后台窗口延迟/故障表现 |
-| 合格工程 | Skill要求回读、显式保存和专业检查 | 电气、制造与硬件结果 |
-| 效率成本 | 有自动化与专业复核流程 | 无同条件节时、ROI或单位合格成本 |
+| --- | --- | --- |
+| 明确目标的自动化动作 | 源码建立动态工具目录、参数约束与独立进程调用 | 当前版本与实际 DSH、连接器组合的运行结果 |
+| 保存和恢复诊断 | 源码记录重载、活动页恢复检查和部分失败阶段 | 悬挂或超时后的实际恢复时长与成功率 |
+| 减少规则正文输入 | CLI 实现索引与选段，摘要可定位所读内容 | 是否减少端到端时间或导致遗漏 |
+| 有效的工程交付 | 支持展开检查和读回的流程，作者有旧版定向用例 | 制造签核、可靠性与总成本收益 |
 
-> **思考**：[Q03](#research-q03) 超时不等于EDA未修改，普通放弃后仍可晚到；整文档roundtrip则继续占住FIFO直到handler结束。handler返回、局部DRC与外层ok都不能证明保存或生产合格，不能用盲重试解决未知状态。
+> **思考**：[Q03](#research-q03) 显示普通弃等动作仍可能晚到，整份文档恢复和 roundtrip 则保留有序队列至真实处理结束。当前写前检查点只覆盖合适的原理图且失败可继续写入，必须以目标身份和实际保存重开后的结果验收。
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q01](#research-q01)、[Q02](#research-q02) 支持的贡献是DSH配置接线、类型化工具目录与真实目标约束，配合领域Skill要求回读和保存。CLI、EDA官方接口与专业资料各有独立职责，不把根空apply误作无功能，也不把集成夸为新EDA算法。
+> **亮点**：[Q01](#research-q01) 和 [Q02](#research-q02) 显示，配置包把类型化动作、目标约束和领域操作手册接到同一 DSH profile。新版局部读取进一步给独立 CLI 调用方提供阶段索引和正文散列，便于选定本次任务所需的规则，[Q04](#research-q04)。
 
-[Q03](#research-q03) 将放弃响应与停止执行分开，且为不可取消整文档setter保留FIFO，是比统一超时重试更明确的设计。类型化目录和目标参数也让调用可审阅。移植要保留旁路弱证据、晚到效果和领域验收，不能只复制MCP schema；inventory的JS/TS统计不代表Go CLI或全语言原创规模。
+[Q03](#research-q03) 的连接器将响应截止与任务停止分开，特别处理整文档晚到写入。可借鉴的是把弃等、顺序与可读性分别记录，移植时仍需按宿主 API 明确哪些 handler 可取消、哪些操作会阻塞。对于规则供给，[Q04](#research-q04) 的内容摘要可以定位实际返回的知识材料，验收还要读取应用现场的证据。
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-[Q03](#research-q03) 超时不等于EDA未修改，普通放弃后仍可晚到；整文档roundtrip则继续占住FIFO直到handler结束。handler返回、局部DRC与外层ok都不能证明保存或生产合格，不能用盲重试解决未知状态。
+[Q03](#research-q03) 显示普通弃等动作仍可能晚到，整份文档恢复和 roundtrip 则保留有序队列至真实处理结束。当前写前检查点只覆盖合适的原理图且失败可继续写入，必须以目标身份和实际保存重开后的结果验收。
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-[Q04](#research-q04) 专业用户仅在备份副本中先确认health和目标身份，再试一项小编辑并回读、检查和保存重载。对象不可读、身份漂移、引脚差异未解、放弃回执或保存不明确时停止依赖写入，等待并人工核对，不以重复执行解决未知结果。
+[Q05](#research-q05) 适合用副本先查工具目录、health 和目标页面，再选一个人工可核对的局部任务。保存重开后若无法确认身份、连接或几何，改用 EasyEDA 手工作业并从原副本继续。
 
 <a id="detail-section-7"></a>
 
@@ -126,18 +126,18 @@
 
 **核查状态**：已检查源码。
 
-固定源码支持DSH注册、MCP目标保护与队列未知结果语义；未执行EDA、目标测试或真实电路任务。恢复记录为条件性假设，未计为已有功能。
+固定源码支持配置挂载、动作约束、按阶段读取及文档恢复设计的存在。当前宿主行为和收益仍待验证，跨调用回执是未来设计假设。
 
-- 已检查：作者 README、包清单、源码路径 package.json、cordis.patch.yml、index.js、README.md、mcp/src/server.mjs、mcp/src/core.mjs、extension/src/action-queue.ts、extension/src/transport.ts、.agents/skills/easyeda-agent/SKILL.md、.agents/skills/easyeda-agent/references/actions.md 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 README.md、package.json、index.js、cordis.patch.yml、mcp/src/server.mjs、mcp/src/core.mjs、extension/src/action-queue.ts、extension/src/transport.ts、internal/app/doc_reload_receipt.go、internal/app/cmd_doc_ready.go、internal/app/checkpoint_auto.go、internal/app/cmd_doc_source.go、internal/app/cmd_skill_read.go、docs/dsh-integration.md、docs/releases/evidence/v1.25.0/test-report.md 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：固定DSH包、MCP目录/参数调用、connector队列与响应和Skill恢复规则；未穷尽Go CLI与全部领域handler，不执行安装、目标代码、真实宿主或硬件验证。
-- 下一步：按 [Q05](#research-q05) 先核查既有CLI/audit等价记录，再在隔离工程比较普通迟到写和整文档保留的恢复错误、重复修改与人工投入。
+- 边界：源码抽查覆盖配置、MCP 路由、动作弃等与恢复、安装说明和章节读取。此次未在 DSH 或 EasyEDA 运行，未复现作者所报用例，底层 PCB 算法与 EdaDesk Desktop 内部实现未完整审计。作者历史结果只在所述版本、环境及用例范围内有效。
+- 下一步：在同一项目副本用固定 CLI、宿主和连接器，先通过只读流程，再核对一次局部修改的连接、原生 DRC、保存重载和新回读。比较代表性任务中新增回执、现有审计和人工对账的误判与返工成本。
 
 **分析版本**
 
 - **仓库**：[zhoushoujianwork/easyeda-agent](https://github.com/zhoushoujianwork/easyeda-agent)
-- **版本号**：1.13.1（[固定提交 4a74c56](https://github.com/zhoushoujianwork/easyeda-agent/tree/4a74c5636670e91c9894ac413f0badcf425757a9)）
-- **版本日期**：2026-10-31（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：1.25.2（[固定提交 87bc690](https://github.com/zhoushoujianwork/easyeda-agent/tree/87bc690563209ef0f53366357198d89409ce2d79)）
+- **版本日期**：2026-12-09（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -145,9 +145,9 @@
 
 <a id="innovation"></a>
 
-[Q05](#research-q05) 条件性未验证假设是把未知写、原目标与后续只读核对组织为审阅记录，减少错误解除未知和重复修改。现有Skill已有先回读/不盲重发，须先排除CLI/audit等价能力，再比较恢复错误与复核投入。
+[Q06](#research-q06) 推导了一个待验证设计。将弃等动作、原目标和后续独立保存回读组织成可审阅回执，尝试减少未知写被误判为已取消或已恢复。先核对现有审计记录能否直接提供相同证据。
 
-按 [Q05](#research-q05) 先核查既有CLI/audit等价记录，再在隔离工程比较普通迟到写和整文档保留的恢复错误、重复修改与人工投入。
+在同一项目副本用固定 CLI、宿主和连接器，先通过只读流程，再核对一次局部修改的连接、原生 DRC、保存重载和新回读。比较代表性任务中新增回执、现有审计和人工对账的误判与返工成本。
 
 <a id="detail-section-9"></a>
 
@@ -160,73 +160,78 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 189 | 26080 | — | — | 489442 |
-| .md | example | 15 | 1902 | — | — | 32106 |
+| .md | source | 230 | 29374 | — | — | 575036 |
+| .md | example | 15 | 1902 | — | — | 32119 |
 | .js | source | 5 | 292 | 241 | 49 | — |
-| .ts | source | 43 | 23719 | 18365 | 4236 | — |
+| .ts | source | 45 | 25607 | 19883 | 4535 | — |
 | .mjs | source | 5 | 591 | 507 | 47 | — |
-| .ts | test | 61 | 14241 | 12732 | 525 | — |
-| .mjs | test | 4 | 373 | 329 | 23 | — |
+| .ts | test | 65 | 16240 | 14528 | 595 | — |
+| .mjs | test | 5 | 427 | 368 | 36 | — |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 1](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=1&color=737b86&logo=github)](https://github.com/zhoushoujianwork/easyeda-agent/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 7](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=7&color=737b86&logo=github)](https://github.com/zhoushoujianwork/easyeda-agent/issues?q=is%3Aissue+created%3A2026-10-03T02%3A08%3A50.948Z..2026-11-02T02%3A08%3A50.948Z) [![近30天关闭 30](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=30&color=737b86&logo=github)](https://github.com/zhoushoujianwork/easyeda-agent/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-10-03T02%3A08%3A50.948Z..2026-11-02T02%3A08%3A50.948Z)
+[![Issue 未关闭 5](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=5&color=737b86&logo=github)](https://github.com/zhoushoujianwork/easyeda-agent/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 29](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=29&color=737b86&logo=github)](https://github.com/zhoushoujianwork/easyeda-agent/issues?q=is%3Aissue+created%3A2026-11-10T01%3A53%3A02.131Z..2026-12-10T01%3A53%3A02.131Z) [![近30天关闭 28](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=28&color=737b86&logo=github)](https://github.com/zhoushoujianwork/easyeda-agent/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-10T01%3A53%3A02.131Z..2026-12-10T01%3A53%3A02.131Z)
 
 
 
-统计日期：2026-11-02。
+统计日期：2026-12-10。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：DSH配置插件如何将Agent请求接到EDA工程，并让专业用户处理迟到写入及专业验收的不确定性？
+**插件研究总目标**：验证 EasyEDA Agent 在 DSH 内做局部工程修改与回读的可控范围，确认依赖、弃等和恢复的证据边界。
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 谁使用什么交付，DSH 包实际提供什么增量？
+### Q01 · 对已使用 DSH 的电子工程师，组合包能增加哪些重复作业能力？
 
 **研究主题**：场景与需求、贡献与相对优势
 
 #### 完整回答
 
-适合能核对器件、电路和制造规则的工程师，在已有 EasyEDA Pro 工程中让 Agent 读取真实对象、执行受约束编辑并回读。合格结果不是一句动作成功，而是目标身份、引脚网络和几何与需求一致，检查覆盖明确，显式保存后重载回读；实际制造和硬件性能仍需领域验证。相比截图驱动的人工指挥，类型化操作与真实数据可减少凭图猜连接，但没有同任务实测证明总工作量下降。
+适用的是已经用 DSH、需要反复修改和复核 EasyEDA Pro 工程的人。以已有板卡修订为例，工程师可要求 Agent 在明确项目和页内检查器件、修改约定范围、回读身份与连接，再汇集原生检查和保存结果。合格交付至少包括确认过的修改对象、检查结果和重新打开后的工程，DRC 无报错仍需要与实际板规和制造条件核对。
 
-根包是有效的 DSH 配置插件：package 声明 bundle，cordis.patch 注册 stdio MCP 和隔离的 Skill filesystem 实例；index.js 的 apply 有意为空，防止重复服务。它不把 EasyEDA 或 CLI 全部装进一个 Node 入口，仍需单独 CLI/daemon、EDA连接器及正确宿主。README 推荐的 Desktop 内测工作台源码未公开，不能把其能力或验收归为本次公开代码核查结果。
-
-贡献在领域工具与知识工作流接线，而非发明新的 EDA 算法。README 自己限定示例存在未做实物装配与 DRC 的边界，本研究也不把作者样例当独立复现；“从需求做到板”的宣传不能升级为无人监督生产许可。
+手工操作同样能完成这些动作，直接调用 easyeda CLI 或在别的客户端配置 stdio MCP 也能复用同一个底层执行链。DSH 包的实质增量是同一 profile 内获得已命名的动作入口和专用 Skill 指引，减少两套配置与任务交接摩擦。根包的 apply 为空，因为补丁已分别注册内置 MCP client 和独立 Skill filesystem。README 描述的自动布线、建库和电路块并非由这层 DSH 挂载新创，复杂板的能力也要按底层约束判断。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[package.json:1-29](https://github.com/zhoushoujianwork/easyeda-agent/blob/4a74c5636670e91c9894ac413f0badcf425757a9/package.json#L1-L29)
+**依据 1 · 作者声明**：[README.md:59-70](https://github.com/zhoushoujianwork/easyeda-agent/blob/87bc690563209ef0f53366357198d89409ce2d79/README.md#L59-L70)
 
-根是private DSH bundle配置包，Node入口与依赖声明。
+作者列举适用任务及配套检查、回读和交付。
 
 <details>
-<summary>查看原文（29行）</summary>
+<summary>查看原文（12行）</summary>
 
 ```text
-{
-  "name": "easyeda-agent-dsh",
-  "version": "1.13.1",
-  "private": true,
-  "description": "EasyEDA Pro (JLC EDA) automation for DeepSeek Harness: MCP bridge + agent skill bundle",
-  "license": "MIT",
-  "main": "./index.js",
-  "files": [
-    "index.js",
-    "cordis.patch.yml",
-    "mcp/package.json",
-    "mcp/src/",
-    ".agents/skills/easyeda-agent/"
-  ],
-  "scripts": {
-    "test:dsh": "node --test scripts/tests/test_dsh_bundle.mjs scripts/tests/test_dsh_packaging.mjs"
-  },
+## 它能做什么
+
+| 使用场景 | 能力 |
+|---|---|
+| **拿 PDF / 尺寸图建库** | 读取型号、引脚和封装证据，创建 Symbol、Footprint、Device 和可选 3D Model；校验来源、焊盘依据和 pin↔pad 映射。[实战：AS07 私有库与框外丝印](docs/examples/as07-m1101d-sma/README.md) |
+| **从需求做到一块板** | 从自然语言需求完成选型、原理图、分区布局、PCB、板框、叠层、布线、铺铜、丝印、DRC 和制造检查 |
+| **原理图器件标准化** | 用 LCSC C 号或准确型号替换非标准器件，保留位号、位置和 PCB 同步身份；报告引脚差异并指导重新接线 |
+| **原理图整理与修复** | 读取完整连接图，检查悬空、短路、跨页网名、NC、位号和模块归属，重新排版并回读验证 |
+| **PCB 布局与布线** | 模块感知自动布局、板框贴合、规则感知短线布线、过孔、铺铜、4 层电源平面、天线 keepout |
+| **丝印调整** | 自动避开焊盘、器件体、禁区、板框和其他标签；添加板注、接口名、LED 极性及 SVG Logo |
+| **复用成熟电路** | 从内置电路块库复用 CH340、ESP32 自动下载、按键、USB Hub、降压等拓扑，放件、连线并对账 |
+| **检查与交付** | 原理图连接与几何检查、PCB DRC/DFM、BOM、网表、制造文件、截图、审计日志和显式保存 |
+```
+
+</details>
+
+**依据 2 · 源码核查**：[package.json:37-47](https://github.com/zhoushoujianwork/easyeda-agent/blob/87bc690563209ef0f53366357198d89409ce2d79/package.json#L37-L47)
+
+声明 DSH patch 和 MCP SDK。
+
+<details>
+<summary>查看原文（11行）</summary>
+
+```text
   "engines": {
     "node": ">=20.17.0"
   },
@@ -238,14 +243,25 @@
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.30.0"
   }
-}
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[cordis.patch.yml:20-38](https://github.com/zhoushoujianwork/easyeda-agent/blob/4a74c5636670e91c9894ac413f0badcf425757a9/cordis.patch.yml#L20-L38)
+**依据 3 · 源码核查**：[index.js:3-7](https://github.com/zhoushoujianwork/easyeda-agent/blob/87bc690563209ef0f53366357198d89409ce2d79/index.js#L3-L7)
 
-实际注册MCP及隔离Skill发现实例。
+入口是供安装解析的空 apply。
+
+```text
+// DSH installers resolve the package entry even for a configuration-only bundle.
+// MCP and Skill registration belongs to cordis.patch.yml; loading this entry
+// must not start another server or register duplicate providers.
+exports.name = 'easyeda-agent-dsh';
+exports.apply = function apply() {};
+```
+
+**依据 4 · 源码核查**：[cordis.patch.yml:20-38](https://github.com/zhoushoujianwork/easyeda-agent/blob/87bc690563209ef0f53366357198d89409ce2d79/cordis.patch.yml#L20-L38)
+
+同一补丁绑定两条独立挂载。
 
 <details>
 <summary>查看原文（19行）</summary>
@@ -274,91 +290,47 @@
 
 </details>
 
-**依据 3 · 源码核查**：[index.js:1-7](https://github.com/zhoushoujianwork/easyeda-agent/blob/4a74c5636670e91c9894ac413f0badcf425757a9/index.js#L1-L7)
+**依据 5 · 作者声明**：[README.md:269-274](https://github.com/zhoushoujianwork/easyeda-agent/blob/87bc690563209ef0f53366357198d89409ce2d79/README.md#L269-L274)
 
-空apply是配置插件入口，不启动重复服务。
-
-```text
-'use strict';
-
-// DSH installers resolve the package entry even for a configuration-only bundle.
-// MCP and Skill registration belongs to cordis.patch.yml; loading this entry
-// must not start another server or register duplicate providers.
-exports.name = 'easyeda-agent-dsh';
-exports.apply = function apply() {};
-```
-
-**依据 4 · 作者声明**：[README.md:37-45](https://github.com/zhoushoujianwork/easyeda-agent/blob/4a74c5636670e91c9894ac413f0badcf425757a9/README.md#L37-L45)
-
-Desktop内测、源码未公开及额度/签名边界是作者说明，不能移作公开源码验收。
+披露外部布线、无程序化 undo、阻抗和建库证据限制。
 
 ```text
-当前 Desktop **0.1.0 内测版**内置 easyeda-agent **1.16.0**，提供 **macOS Apple Silicon**
-和 **Windows x64** 安装包；文件托管在本项目的
-[GitHub Release](https://github.com/zhoushoujianwork/easyeda-agent/releases/tag/v1.16.0#edadesk-desktop)，
-无需访问私有仓库即可下载。后续版本与支持平台以 [Desktop 官网](https://eda.daboluo.cc/) 为准。
+## 能力边界
 
-Desktop 源码暂不公开，开源时间待定；本仓库的 easyeda-agent 继续按下方开源许可提供。
-macOS 包尚未开发者签名和公证，Windows 包尚未签名或完成真机验收。
-可使用自行安装并登录的本机智能体或自定义模型；官方 Token 赠送与统一模型服务尚未开放，
-下载安装不代表获得额度。首次体验建议使用可丢弃的测试工程。
+- 稠密板的完整迷宫自动布线需要外部 Freerouting；内置路由器适合短线和清晰局部连接。
+- EasyEDA 扩展 API 不提供编程式 undo，项目通过源数据、写前守卫、回读和失败回滚降低风险。
+- 受控阻抗所需的介质厚度、Er 和铜厚无法从当前 `eda.*` API 完整读取，不能自动声称阻抗合格。
+- PDF 自动建库仍以具体型号和原厂证据为准；扫描模糊、封装后缀不明或缺少焊盘依据时会暂停询问。
 ```
-
-**依据 5 · 作者声明**：[README.md:123-135](https://github.com/zhoushoujianwork/easyeda-agent/blob/4a74c5636670e91c9894ac413f0badcf425757a9/README.md#L123-L135)
-
-作者示例明确没有覆盖实物装配和部分现场检查。
-
-<details>
-<summary>查看原文（13行）</summary>
-
-```text
-**需求：** 按用户提供的 AS07-M1101D-SMA 尺寸与引脚图创建个人库，原理图保持双排引脚的
-左右顺序；封装标注引脚名和型号，丝印全部放在模块覆盖区域外，安装后仍可查看，并收紧、对齐。
-
-**结果：** 已创建并保存 Symbol、Footprint 和 Device，核对 8 个引脚与 8 个通孔焊盘映射；
-修正符号边框闭合和引脚方向。封装左侧用两列脚号＋名称，列间距约 0.5 mm，靠框一列距框
-约 0.6 mm；型号居中放在框外上方，实际文字包围盒回读无重叠。
-最终按用户要求使用普通引脚线和未定义类型，1 脚使用独立圆形标记；保留用户清理 NC 后的状态。
-
-![AS07 原理图符号：与用户引脚图一致的左右顺序](docs/examples/as07-m1101d-sma/symbol.png)
-
-这次输入是用户尺寸图，不是完整原厂 PDF；焊盘与部分偏移采用明确假设计算。
-尚未验证实物装配、放置实例和 PCB DRC，不作为生产就绪证明。
-[查看原始需求图、封装预览、规格与回读结果](docs/examples/as07-m1101d-sma/README.md)。
-```
-
-</details>
 
 #### 缺口
 
-- 缺少同任务独立复现与工程师总投入对照
-  **影响**：不能证明自动化比手工更快、更可靠或可直接生产
-  **进一步探讨**：在可丢弃工程比较一项明确编辑，记录正确性、全部尝试、回读复核和恢复时间。
+- 缺少 DSH 与直接 CLI 或手工操作的同任务对照。
+  **影响**：尚无法量化任务耗时和返工率。
+  **进一步探讨**：用一个已复制工程对照同样的修改和验收标准。
 
 <a id="research-q02"></a>
 
 <a id="detail-section-12"></a>
 
-### Q02 · Agent 工具如何形成类型化 EDA 动作并定位文档？
+### Q02 · 一次 Agent 动作如何锁定目标并进入 EasyEDA，哪个失败会阻止动作？
 
 **研究主题**：功能与机制、依赖、兼容与流程
 
 #### 完整回答
 
-MCP 服务启动先调用 easyeda actions 读取动作目录，失败即退出，不臆造工具列表。按允许领域筛选后生成领域工具的动作枚举；调用时再次核对动作是否属于目标领域，再以 execFile 参数数组运行 CLI，而非拼成 shell 命令。普通变更要求 project 与 doc；新建工程例外必须给 health 中的 window，打开/导出工程则要求明确窗口与工程UUID，打开还需确认可能丢弃未保存内容。工具注解明确不保证幂等。
+启动时 MCP server 先向 easyeda CLI 取动作目录。调用失败或返回值不是列表时进程输出错误并退出，注册工具依赖这一环。工具调用检查 action 与领域是否一致，普通变更须提供 project 和 doc，创建项目例外需要明确的 window，项目导入导出另用明确窗口和 UUID。通过参数构造后以 execFile 启动 CLI，参数不经 shell 拼接。工具返回的 CLI 状态也未覆盖连接器是否在预期页上完成保存。
 
-连接器 transport 把 request 同步放入每窗口 ActionQueue，再调用 runAction；成功响应可携带实际 context、mutationContext 与其可用性/错误字段。队列为普通 handler 建立先后，旁路名单仅 document.current，且标记 unordered。这样可为后续核对提供位置与顺序材料，但不证明每个领域动作都完整校验引脚与几何。
-
-必须先准备 EasyEDA Pro V4、连接器并允许外部交互，CLI/daemon可达；Node MCP在启动目录读取失败时不可用。DSH bundle只接注册，并不替用户确认窗口或装好全部环境。所查链覆盖DSH→MCP→CLI调用及connector入队/响应，未穷尽Go CLI与全部领域handler，因此本题对全动作正确性保留未知，而非把schema存在当已用通。
+连接器运行在 EasyEDA Pro 内，由本地 daemon 对接。工具目录和 health 是不同探针，前者可帮助确认 CLI 识别，后者才返回 daemon 和已连接窗口。DSH profile 中设置 EASYEDA_BIN 只解决定位 CLI，不能替代 EasyEDA 进程、连接器版本、目标页和权限检查。离线 Skill reader 是独立 CLI 命令，DSH 的 filesystem provider 直接读包内目录；列出的 MCP 工具及通用领域调用提供动作目录内的 EDA 动作，不能由此推断 Skill reader 已新增专用 MCP 路由。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[mcp/src/server.mjs:20-37](https://github.com/zhoushoujianwork/easyeda-agent/blob/4a74c5636670e91c9894ac413f0badcf425757a9/mcp/src/server.mjs#L20-L37)
+**依据 1 · 源码核查**：[mcp/src/server.mjs:20-38](https://github.com/zhoushoujianwork/easyeda-agent/blob/87bc690563209ef0f53366357198d89409ce2d79/mcp/src/server.mjs#L20-L38)
 
-动态目录启动门槛与工具说明。
+启动依赖 CLI 目录和列表形态。
 
 <details>
-<summary>查看原文（18行）</summary>
+<summary>查看原文（19行）</summary>
 
 ```text
 const catalogExecution = await runEasyeda(['actions'], 30_000);
@@ -379,18 +351,40 @@ const server = new Server(
       'Inspect before editing and run schematic/PCB checks plus native DRC after editing.',
       'Do not bypass workflow gates or use force-unsafe in real projects.',
     ].join(' '),
+  },
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[mcp/src/server.mjs:194-206](https://github.com/zhoushoujianwork/easyeda-agent/blob/4a74c5636670e91c9894ac413f0badcf425757a9/mcp/src/server.mjs#L194-L206)
+**依据 2 · 源码核查**：[mcp/src/server.mjs:173-210](https://github.com/zhoushoujianwork/easyeda-agent/blob/87bc690563209ef0f53366357198d89409ce2d79/mcp/src/server.mjs#L173-L210)
 
-调用时再次按domain检验动作并构造CLI调用。
+区分 health、目录、workflow 与领域路由。
 
 <details>
-<summary>查看原文（13行）</summary>
+<summary>查看原文（38行）</summary>
 
 ```text
+server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools }));
+
+server.setRequestHandler(CallToolRequestSchema, async (request) => {
+  const { name, arguments: input = {} } = request.params;
+  try {
+    if (name === 'easyeda_project_transfer') {
+      return toMcpResult(await runEasyeda(buildProjectTransferArgs(input), 90_000));
+    }
+    if (name === 'easyeda_health') {
+      return toMcpResult(await runEasyeda(['daemon', 'health'], 30_000));
+    }
+    if (name === 'easyeda_actions') {
+      const filtered = filterActions(actions, input);
+      return toMcpResult({ ok: true, result: { count: filtered.length, actions: filtered } });
+    }
+    if (name === 'easyeda_blocks') {
+      return toMcpResult(await runEasyeda(buildBlocksArgs(input), 30_000));
+    }
+    if (name === 'easyeda_workflow') {
+      return toMcpResult(await runEasyeda(buildWorkflowArgs(input)));
+    }
     if (name.startsWith('easyeda_')) {
       const domain = name.slice('easyeda_'.length);
       if (!DOMAIN_NAMES.includes(domain)) throw new Error(`unknown EasyEDA domain tool: ${name}`);
@@ -404,48 +398,17 @@ const server = new Server(
   }
   catch (error) {
     return toMcpResult({ ok: false, error: { message: error.message } });
-```
-
-</details>
-
-**依据 3 · 源码核查**：[mcp/src/core.mjs:20-42](https://github.com/zhoushoujianwork/easyeda-agent/blob/4a74c5636670e91c9894ac413f0badcf425757a9/mcp/src/core.mjs#L20-L42)
-
-execFile参数数组及超时/错误返回。
-
-<details>
-<summary>查看原文（23行）</summary>
-
-```text
-export async function runEasyeda(args, timeoutMs = 300_000) {
-  try {
-    const { stdout, stderr } = await execFileAsync(easyedaBinary(), args, {
-      encoding: 'utf8',
-      maxBuffer: 32 * 1024 * 1024,
-      timeout: timeoutMs,
-    });
-    return {
-      ok: true,
-      result: parseOutput(stdout),
-      stderr: stderr.trim() || undefined,
-    };
   }
-  catch (error) {
-    return {
-      ok: false,
-      error: {
-        message: error.message,
-        code: error.code ?? null,
-        stdout: parseOutput(error.stdout || ''),
-        stderr: String(error.stderr || '').trim() || undefined,
-      },
-    };
+});
+
+await server.connect(new StdioServerTransport());
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[mcp/src/core.mjs:70-107](https://github.com/zhoushoujianwork/easyeda-agent/blob/4a74c5636670e91c9894ac413f0badcf425757a9/mcp/src/core.mjs#L70-L107)
+**依据 3 · 源码核查**：[mcp/src/core.mjs:70-107](https://github.com/zhoushoujianwork/easyeda-agent/blob/87bc690563209ef0f53366357198d89409ce2d79/mcp/src/core.mjs#L70-L107)
 
-变更目标和工程转移的具体约束。
+显示三类目标参数要求和 CLI argv 组装。
 
 <details>
 <summary>查看原文（38行）</summary>
@@ -493,139 +456,98 @@ export function buildCallArgs(action, input = {}) {
 
 </details>
 
-**依据 5 · 源码核查**：[extension/src/transport.ts:1095-1126](https://github.com/zhoushoujianwork/easyeda-agent/blob/4a74c5636670e91c9894ac413f0badcf425757a9/extension/src/transport.ts#L1095-L1126)
+**依据 4 · 源码核查**：[mcp/src/core.mjs:16-41](https://github.com/zhoushoujianwork/easyeda-agent/blob/87bc690563209ef0f53366357198d89409ce2d79/mcp/src/core.mjs#L16-L41)
 
-真正入队runAction并传递context与mutationContext。
+调用独立进程，保留错误及输出边界。
 
 <details>
-<summary>查看原文（32行）</summary>
+<summary>查看原文（26行）</summary>
 
 ```text
-async function handleRequest(request: RequestFrame): Promise<void> {
-	const base = {
-		type: 'response' as const,
-		id: request.id,
-		version: request.version ?? PROTOCOL_VERSION,
-	};
+export function easyedaBinary() {
+  return process.env.EASYEDA_BIN || 'easyeda';
+}
 
-	// 入队是**同步**发生的(submit 在第一个 await 之前就把任务挂上了链),
-	// 所以入队顺序 === 消息到达顺序。这一点是整个 happens-before 的地基:
-	// 换成先 await 再入队,FIFO 立刻退化回原来的并发。
-	const outcome = await actionQueue.submit({
-		id: request.id,
-		timeoutMs: request.timeoutMs,
-		bypass: isBypassAction(request.action),
-		holdAfterAbandon: mustHoldAfterAbandon(request.action),
-		run: () => runAction(request.action, request.payload),
-	});
-
-	let response: ResponseFrame;
-	switch (outcome.status) {
-		case 'ok': {
-			const result = outcome.value;
-			response = { ...base, ok: true };
-			if (result.result !== undefined) {
-				response.result = result.result;
-			}
-			if (result.context !== undefined) {
-				response.context = result.context;
-			}
-			if (result.mutationContext !== undefined) response.mutationContext = result.mutationContext;
-			if (result.mutationContextAvailable !== undefined) response.mutationContextAvailable = result.mutationContextAvailable;
-			if (result.mutationContextError !== undefined) response.mutationContextError = result.mutationContextError;
+export async function runEasyeda(args, timeoutMs = 300_000) {
+  try {
+    const { stdout, stderr } = await execFileAsync(easyedaBinary(), args, {
+      encoding: 'utf8',
+      maxBuffer: 32 * 1024 * 1024,
+      timeout: timeoutMs,
+    });
+    return {
+      ok: true,
+      result: parseOutput(stdout),
+      stderr: stderr.trim() || undefined,
+    };
+  }
+  catch (error) {
+    return {
+      ok: false,
+      error: {
+        message: error.message,
+        code: error.code ?? null,
+        stdout: parseOutput(error.stdout || ''),
+        stderr: String(error.stderr || '').trim() || undefined,
+      },
 ```
 
 </details>
 
-**依据 6 · 作者声明**：[README.md:202-222](https://github.com/zhoushoujianwork/easyeda-agent/blob/4a74c5636670e91c9894ac413f0badcf425757a9/README.md#L202-L222)
+**依据 5 · 作者声明**：[README.md:254-267](https://github.com/zhoushoujianwork/easyeda-agent/blob/87bc690563209ef0f53366357198d89409ce2d79/README.md#L254-L267)
 
-连接器、允许外部交互、health与V4要求。
+作者描述 daemon 到宿主连接器的总体结构。
 
 <details>
-<summary>查看原文（21行）</summary>
+<summary>查看原文（14行）</summary>
 
 ````text
-### 2. 安装连接器
-
-从 [立创插件市场](https://jlc-ext.com/item/zhoushoujian/easyeda-agent-connector) 安装，或从
-[最新 GitHub Release](https://github.com/zhoushoujianwork/easyeda-agent/releases/latest) 下载
-`easyeda-agent-connector.eext` 后在 EasyEDA Pro 的扩展管理器中导入。
-
-### 3. 打开工程并检查
-
-打开目标 EasyEDA 工程，并启用 **设置 → 允许外部交互**，然后运行：
-
-```bash
-easyeda health
+```text
+AI Agent / Skill
+       │
+       ▼
+easyeda CLI + local daemon
+       │ typed actions / audit / artifacts
+       ▼
+EDA Agent Connector (.eext)
+       │ official eda.* API
+       ▼
+EasyEDA Pro project
 ```
 
-它逐项列出 daemon、连接器、版本、EasyEDA 宿主、工程与标签页是否就绪，未就绪项直接给出下一步。
-daemon 不用手动常驻：任何 `easyeda` 命令发现它没在运行时会自动在后台启动（日志在
-`~/.easyeda-agent/daemon.log`；`EASYEDA_NO_AUTOSTART=1` 关闭）。需要安装对账时再运行
-`easyeda update --check --exit-code`。
-
-项目主线要求 **EasyEDA Pro V4**，推荐升级到已验证的 **V4.1.60 或更新 V4**。
-`easyeda health` 会在 `hostCompatibility` 中单独报告宿主产品版本；V3 环境应先升级再做现场写入。
+架构与协议细节见 [架构说明](docs/architecture.md) 和 [协议说明](docs/protocol.md)。
 ````
 
 </details>
 
 #### 缺口
 
-- 未逐一跟完Go CLI和全部EDA领域handler的身份与结果校验
-  **影响**：不能保证所有动作满足同等保护或宿主兼容
-  **进一步探讨**：对准备试用的具体动作定向核查CLI路由、领域handler和实际副本回读。
+- 固定包与目标 DSH profile、CLI、连接器组合未运行。
+  **影响**：不能承诺所有组合能完成领域调用。
+  **进一步探讨**：在复制工程先依次验证工具列表、health 和明确页的只读查询。
 
 <a id="research-q03"></a>
 
 <a id="detail-section-13"></a>
 
-### Q03 · 超时与排队能保证什么，晚到写如何处理？
+### Q03 · 文档保存重载、弃等和恢复分别能证明什么？
 
 **研究主题**：缺陷与关键质疑、工程质量与复用
 
 #### 完整回答
 
-队列提供的是handler级先后，不是EDA文档已提交或已保存。普通任务依次运行，积压到64明确返回overflow；deadline后返回abandoned会增加seqAbandoned并记录请求ID，但底层handler仍可能运行。普通abandoned之后队列可继续，所以后来的读写不能假定前一写没有发生；MCP子进程超时也不能停止已经送到EDA的效果。明确未知结果是这条链最值得借鉴的边界。
+当前连接器的 Promise race 超预算可回 abandoned，计数变化使受影响窗口的顺序证据失效，普通动作可能继续运行。整份源码 roundtrip 和 restore 均被实际 transport 接到保留 FIFO 的路径，诊断先返回、队尾等 handler 结束，降低后续有序动作与晚到 setter 交叠的可能。代价是卡住的 handler 可以继续阻塞有序操作，已返回的 timeout 仍不能作为已取消证明。
 
-有一个重要例外不能遗漏：document.source.roundtrip 在响应已放弃后仍等待底层handler settle，保持FIFO阻塞，避免迟到的整文档setter覆盖后续有序编辑。document.current仍可走旁路观察当前文档，但unordered响应不是写入完成或新鲜快照证明。源码实际将holdAfterAbandon判定传到submit，transport对该类超时返回“不要重试写，只做当前文档诊断”的说明。
-
-因此操作策略不是所有超时一律重试，也不是所有队列都会在超时后释放。普通写结果未知时先停止依赖写入，核对晚到状态；整文档保留模式则等待真正settle，不用有序读试图穿过阻塞。正常handler成功也只到其返回边界，最终保存仍要求Skill的save→reload→fresh readback。以上是源码机制核查，没有在真实后台窗口验证worker时钟与实际落盘。
+CLI 的 doc reload 将各步和观察写入回执，保存或关闭之后失败会报告 partial；返回原活动页需验证其文档、工程与标签身份。readiness 的连续器件样本只能证明目标文档可稳定读取。原理图写前检查点失败仅告警并继续，PCB 不覆盖；源码 restore 回执初始 persistenceVerified 为 false，失败处理引导检查现场页。即使可读、恢复或保存回执存在，也应在副本中另以重载后的目标身份与内容核对持久结果，PCB 更需保留项目或板卡副本。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[extension/src/action-queue.ts:165-178](https://github.com/zhoushoujianwork/easyeda-agent/blob/4a74c5636670e91c9894ac413f0badcf425757a9/extension/src/action-queue.ts#L165-L178)
+**依据 1 · 源码核查**：[extension/src/action-queue.ts:223-245](https://github.com/zhoushoujianwork/easyeda-agent/blob/87bc690563209ef0f53366357198d89409ce2d79/extension/src/action-queue.ts#L223-L245)
 
-入队顺序、溢出与串行链。
-
-<details>
-<summary>查看原文（14行）</summary>
-
-```text
-	submit<T>(task: QueueTask<T>): Promise<QueueOutcome<T>> {
-		if (task.bypass) {
-			return this.runBypass(task);
-		}
-		if (this.depth >= this.maxDepth) {
-			// 溢出保护:明确拒绝,而不是让积压无限增长。调用方把它翻译成一个
-			// 可读的 error code,调用者于是知道「连接器堵了」而不是「超时了」。
-			return Promise.resolve({ status: 'overflow', depth: this.depth, stamp: this.stamp(false) });
-		}
-		this.depth += 1;
-		return new Promise<QueueOutcome<T>>((resolve) => {
-			// 链上每一环都必须**永不 reject**,否则一次失败会把整条链断掉,
-			// 后续动作全部静默消失 —— 那正是这个文件要根治的病。
-			this.tail = this.tail.then(() => this.runHead(task, resolve));
-```
-
-</details>
-
-**依据 2 · 源码核查**：[extension/src/action-queue.ts:223-253](https://github.com/zhoushoujianwork/easyeda-agent/blob/4a74c5636670e91c9894ac413f0badcf425757a9/extension/src/action-queue.ts#L223-L253)
-
-放弃响应后普通继续/保留等待的实际分支，成功只计handler完成。
+弃等可能有晚到工作；特别分支保留队尾。
 
 <details>
-<summary>查看原文（31行）</summary>
+<summary>查看原文（23行）</summary>
 
 ```text
 		const outcome = await Promise.race([running, abandonSignal]);
@@ -651,60 +573,28 @@ daemon 不用手动常驻：任何 `easyeda` 命令发现它没在运行时会�
 			}
 			return;
 		}
-
-		// settle 了(成功或失败都算完成)→ 计数 +1,响应带的是完成之后的值。
-		this.seq += 1;
-		if (outcome.kind === 'ok') {
-			resolve({ status: 'ok', value: outcome.value, stamp: this.stamp(false) });
-		}
-		else {
-			resolve({ status: 'error', error: outcome.error, stamp: this.stamp(false) });
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[extension/src/action-queue.ts:282-308](https://github.com/zhoushoujianwork/easyeda-agent/blob/4a74c5636670e91c9894ac413f0badcf425757a9/extension/src/action-queue.ts#L282-L308)
+**依据 2 · 源码核查**：[extension/src/action-queue.ts:302-309](https://github.com/zhoushoujianwork/easyeda-agent/blob/87bc690563209ef0f53366357198d89409ce2d79/extension/src/action-queue.ts#L302-L309)
 
-唯一旁路与整文档保留名单。
-
-<details>
-<summary>查看原文（27行）</summary>
+以具体动作名区分整文档写入。
 
 ```text
- * 名单:
- *   - `document.current` —— 「编辑器还活着吗、现在开着哪一页」的规范探针,只读
- *     `eda.dmt_*` 的当前文档信息,不碰任何图元。第 3 条尤其成立:它抢在一个还
- *     排在队里的 `document.open` 前面时,只会报**旧的**那一页,于是 `--doc` 门
- *     (ensureActiveDoc)判定「还没切过去」→ 重试;它不可能反过来谎报「已经切到
- *     目标页了」——那一页此刻确实还没被打开。也就是说旁路只会让它更保守。
- *
- * 铁律:**旁路的响应永远不能被当成新鲜度证据**。它们打 `unordered: true`,Go 侧
- * 见到这个标记就退回弱证据档(见 internal/app/sch_place_adopt.go)。
- */
-export const BYPASS_ACTIONS: ReadonlySet<string> = new Set<string>([
-	'document.current',
-]);
-
-/**
- * 判断一个 action 是否走旁路通道。
- *
- * @param action - action 名
- * @returns true = 不进 FIFO,响应打 unordered
- */
 export function isBypassAction(action: string): boolean {
 	return BYPASS_ACTIONS.has(action);
 }
 
 /** Whole-document writes retain FIFO even after their response budget expires. */
 export function mustHoldAfterAbandon(action: string): boolean {
-	return action === 'document.source.roundtrip';
+	return action === 'document.source.roundtrip' || action === 'document.source.restore';
+}
 ```
 
-</details>
+**依据 3 · 源码核查**：[extension/src/transport.ts:1106-1113](https://github.com/zhoushoujianwork/easyeda-agent/blob/87bc690563209ef0f53366357198d89409ce2d79/extension/src/transport.ts#L1106-L1113)
 
-**依据 4 · 源码核查**：[extension/src/transport.ts:1105-1110](https://github.com/zhoushoujianwork/easyeda-agent/blob/4a74c5636670e91c9894ac413f0badcf425757a9/extension/src/transport.ts#L1105-L1110)
-
-holdAfterAbandon确实接入请求路径。
+超时持有标记来源于请求 action，实际接入队列。
 
 ```text
 	const outcome = await actionQueue.submit({
@@ -713,183 +603,555 @@ holdAfterAbandon确实接入请求路径。
 		bypass: isBypassAction(request.action),
 		holdAfterAbandon: mustHoldAfterAbandon(request.action),
 		run: () => runAction(request.action, request.payload),
+	});
+
 ```
 
-**依据 5 · 源码核查**：[extension/src/transport.ts:1138-1152](https://github.com/zhoushoujianwork/easyeda-agent/blob/4a74c5636670e91c9894ac413f0badcf425757a9/extension/src/transport.ts#L1138-L1152)
+**依据 4 · 源码核查**：[internal/app/doc_reload_receipt.go:83-125](https://github.com/zhoushoujianwork/easyeda-agent/blob/87bc690563209ef0f53366357198d89409ce2d79/internal/app/doc_reload_receipt.go#L83-L125)
 
-超时响应明确区分仍运行和FIFO仍阻塞。
+形成 partial、failedStage、原页恢复身份检查。
 
 <details>
-<summary>查看原文（15行）</summary>
+<summary>查看原文（43行）</summary>
 
 ```text
-		case 'abandoned':
-			// daemon 多半已经在 (timeoutMs - 2s) 就超时了,所以这条回执往往落不到
-			// 任何等待者手上 —— 那不要紧:它的价值在于**下一条**响应上递增了的
-			// seqAbandoned。措辞必须停在可证边界内:我们只知道「不再等它了」,
-			// 不知道它到底做没做成。
-			response = {
-				...base,
-				ok: false,
-				error: {
-					code: ErrorCodes.ACTION_ABANDONED,
-					message: `action "${request.action}" response was abandoned after ${outcome.waitedMs}ms`,
-					detail: mustHoldAfterAbandon(request.action)
-						? 'the handler is still running; FIFO remains blocked until it actually settles. Use only document.current diagnostic reads; do not retry this write (seqAbandoned was incremented)'
-						: 'the handler is still running; its effect may land later — treat any conclusion about this write as unproven (seqAbandoned was incremented)',
-				},
+func reloadDocumentWithReceipt(cfg *appConfig, win, target, restore string) (r *documentReloadReceipt, err error) {
+	r = &documentReloadReceipt{SchemaVersion: 1, Status: "failed", WindowID: win, Target: target,
+		StartedAt: reloadNow(), TimeSource: "cli-host-observation", Steps: []documentReloadStep{}}
+	defer func() {
+		r.CompletedAt = reloadNow()
+		if err != nil {
+			r.Error = err.Error()
+			if r.Saved || r.Closed {
+				r.Status = "partial"
+			}
+			if len(r.Steps) > 0 {
+				s := &r.Steps[len(r.Steps)-1]
+				r.FailedStage = s.Stage
+				s.OK = false
+				s.Error = err.Error()
+			}
+		} else {
+			r.Status = "passed"
+		}
+	}()
+	// Never allow an inherited --doc selector to introduce unrecorded navigation.
+	local := *cfg
+	local.doc = ""
+	r.DocumentType, err = reloadDocumentObserved(&local, win, target, r)
+	if err != nil {
+		return r, err
+	}
+	if restore == "" || restore == target {
+		r.ActiveRestored = target
+		return r, nil
+	}
+	if _, err = r.request(&local, "restore", "document.open", win, map[string]any{"uuid": restore}, defaultActionTimeout); err != nil {
+		return r, err
+	}
+	var cur *actionResult
+	cur, err = r.request(&local, "restore-verify", "document.current", win, nil, defaultActionTimeout)
+	if err != nil {
+		return r, err
+	}
+	if cur.Context == nil || cur.Context.DocumentUUID != restore || cur.Context.ProjectUUID != r.TargetContext.ProjectUUID || cur.Context.TabID == "" {
+		return r, fmt.Errorf("reload succeeded but restoring previous active document was not verified")
+	}
+	r.ActiveRestored, r.FinalContext = restore, cur.Context
 ```
 
 </details>
 
-**依据 6 · 源码核查**：[.agents/skills/easyeda-agent/SKILL.md:25-31](https://github.com/zhoushoujianwork/easyeda-agent/blob/4a74c5636670e91c9894ac413f0badcf425757a9/.agents/skills/easyeda-agent/SKILL.md#L25-L31)
+**依据 5 · 源码核查**：[internal/app/cmd_doc_ready.go:208-230](https://github.com/zhoushoujianwork/easyeda-agent/blob/87bc690563209ef0f53366357198d89409ce2d79/internal/app/cmd_doc_ready.go#L208-L230)
 
-专业工作循环要求回读及显式保存/重载，不把外层ok当saved。
+连续一致器件样本才形成 ready 观测。
+
+<details>
+<summary>查看原文（23行）</summary>
 
 ```text
-5. 用当前 `--help` / `easyeda actions` 核对接口，从新鲜快照生成计划，支持 dry-run 时先检查。
-   仅经 Cobra 子命令、typed action 或 `easyeda apply` 写入；同一窗口的调用串行执行。
-6. 操作后检查宿主弹窗/进度阻塞，按[恢复流程](references/environment-setup.md#宿主弹窗与进度阻塞)处理；CLI 成功不等于界面无阻塞。
-   回读身份、逐脚连接和实际几何，与目标对账。部分成功、超时或 stale ID 时先回读，再修源并重算。
-7. 稳定检查点显式保存；最终完成 `save → doc reload → fresh readback/render`。
-   必须返回布尔 `saved:true`；`saved:false`、缺失或其他类型均为失败，外层 `ok:true` 和 autosave 不替代保存证据。
-8. 交付具体结果、证据与未覆盖项；检查、评分、版本或旧 `workflow/stage` 状态不作为普通动作许可。
+		if err != nil {
+			return nil, err
+		}
+		if !readyContextEqual(identity, after) {
+			return nil, fmt.Errorf("document readiness context changed while reading components")
+		}
+		samples++
+		if hash == previousHash {
+			stable++
+		} else {
+			previousHash, stable = hash, 1
+		}
+		required := 2
+		if count == 0 {
+			required = 3
+		}
+		if stable >= required {
+			return &documentReadyObservation{Ready: true, Scope: "component-inventory-readiness", Active: after,
+				ComponentCount: count, ComponentSHA256: hash, Samples: samples, StableSamples: stable,
+				RequestIDs: requestIDs, ObservedAt: time.Now().UTC().Format(time.RFC3339Nano)}, nil
+		}
+		remaining := time.Until(deadline)
+		if remaining <= 0 {
 ```
+
+</details>
+
+**依据 6 · 源码核查**：[internal/app/checkpoint_auto.go:57-70](https://github.com/zhoushoujianwork/easyeda-agent/blob/87bc690563209ef0f53366357198d89409ce2d79/internal/app/checkpoint_auto.go#L57-L70)
+
+失败告警后继续，PCB 没有原理图检查点。
+
+<details>
+<summary>查看原文（14行）</summary>
+
+```text
+	entry, err := captureCheckpoint(cfg, action, window)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "⚠ no checkpoint before %s: %v (the write continues; this step cannot be rolled back)\n", action, err)
+		return
+	}
+	if entry != nil {
+		fmt.Fprintf(os.Stderr, "checkpoint %s (%s, %d bytes stored)\n", entry.ID, entry.Kind, entry.Stored)
+	}
+}
+
+// captureCheckpoint returns nil without error when there is nothing to record:
+// the active document is not a schematic page, or this process already
+// recorded it.
+func captureCheckpoint(cfg *appConfig, action, window string) (*checkpointEntry, error) {
+```
+
+</details>
+
+**依据 7 · 源码核查**：[internal/app/cmd_doc_source.go:537-575](https://github.com/zhoushoujianwork/easyeda-agent/blob/87bc690563209ef0f53366357198d89409ce2d79/internal/app/cmd_doc_source.go#L537-L575)
+
+restore 调用与回执明确保留持久化边界。
+
+<details>
+<summary>查看原文（39行）</summary>
+
+```text
+			hashes := map[string]any{"snapshotSha256": snapshot.SourceSHA256, "expectedSha256": expected.SourceSHA256, "persistenceVerified": false}
+			// One dispatch, no retries at any layer: a late setter must not run twice.
+			res, callErr := requestActionOnce(cfg, "document.source.restore", *window, payload, 60*time.Second)
+			if callErr != nil {
+				hashes["error"], hashes["response"] = callErr.Error(), res
+				_ = writeSourceEvidence(f, hashes)
+				return callErr
+			}
+			report := res.Result
+			failures := sourceRestoreErrors(report, snapshot, expected, dryRun)
+			if report == nil {
+				report = map[string]any{}
+			}
+			for key, value := range hashes {
+				report[key] = value
+			}
+			if len(failures) > 0 {
+				report["validationErrors"], report["verified"], report["incomplete"] = failures, false, true
+			}
+			if err = writeSourceEvidence(f, report); err != nil {
+				return err
+			}
+			absolute, err := filepath.Abs(out)
+			if err != nil {
+				return err
+			}
+			summary := map[string]any{"path": absolute, "persistenceVerified": false, "snapshotSha256": snapshot.SourceSHA256, "expectedSha256": expected.SourceSHA256}
+			for _, key := range []string{"target", "dryRun", "alreadyAtSnapshot", "writeAttempted", "written", "verified", "partial", "incomplete", "beforeSourceSha256", "afterSourceSha256", "validationErrors"} {
+				if value, exists := report[key]; exists {
+					summary[key] = value
+				}
+			}
+			if err = encodeResultEnvelope(res, summary, stdout); err != nil {
+				return err
+			}
+			if report["verified"] != true || report["partial"] == true || report["incomplete"] == true {
+				return fmt.Errorf("document source restore was not verified; the pre-restore page is beforeSource in %s — inspect the page before any further write", absolute)
+			}
+			return nil
+```
+
+</details>
+
+#### 缺口
+
+- 未运行挂起、晚到及 restore 的真实宿主故障注入。
+  **影响**：无法确定在不同宿主版本何时应重新建连或切换副本。
+  **进一步探讨**：在单独副本诱发超时，记录原请求、目标页、重新连接及重载内容。
 
 <a id="research-q04"></a>
 
 <a id="detail-section-14"></a>
 
-### Q04 · 专业用户怎样承担全周期成本与采用边界？
+### Q04 · 分阶段 Skill 读取改变了什么，能否当作人工验收材料？
 
-**研究主题**：效果与总成本、采用判断
+**研究主题**：贡献与相对优势、工程质量与复用、缺陷与关键质疑
 
 #### 完整回答
 
-可控试用应从备份工程副本和只读health开始，确认窗口、工程、文档，读取当前动作目录与help。先选一项范围很小的编辑，保存原件、预览计划，操作后按真实身份和几何回读，再执行相关连接检查、DRC和显式保存重载。这里的能力证据支持让专业用户探索，而不支持把大型设计交给无人值守Agent。
+新增的可用增量是给 CLI 调用方提供按阶段索引和局部返回。命令先从已安装或显式目录读取完整阶段，按预定义章节路由和正文散列形成阶段摘要。索引保留入口及章节标题和长度，调用者可按路径和标题或编号追加读取，跨章节引用只从同一 Skill 根读取。路径不符、标题找不到、目标逃出根目录、内容超限或非 UTF-8 都会报错。局部返回仍预读阶段正文，收益主要是传给 Agent 的文本量，不能据此宣称本地 I/O 或推理时间下降。
 
-首次投入包含CLI/连接器/DSH注册和宿主V4适配；持续投入包含模型调用、器件资料核对、几何与引脚检查、复核弹窗和保存状态。失败后要等待迟到效果、重读现场并从当前状态重算，不只是重试一次命令。现金金额、模型消耗、完整尝试时间及专业复核成本均未知，没有合格数与总尝试数，不能计算ROI或单位成本。
-
-Skill已明确变更超时不自动重发、部分成功要先回读；采用建议不能把相同约束包装成尚未实现的新功能。若对象读不出、工程身份漂移、引脚差异未解、ACTION_ABANDONED或saved不是布尔true，应停止依赖写入并由工程师核对副本，必要时回到原工程及人工EDA操作。
+稳定摘要可在运行记录中标注明确读过的规则版本，无法证明用户照章完成操作。阶段索引与 DSH 的包内 Skill provider 是两条接口，环境中如果只有 DSH 工具，本次源码未发现专用 Skill 阅读的 MCP 工具。用文本发送量衡量该功能时，应同时检查引用遗漏，特别是布线、制造检查和交付章节之间的交叉约束。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[.agents/skills/easyeda-agent/SKILL.md:19-31](https://github.com/zhoushoujianwork/easyeda-agent/blob/4a74c5636670e91c9894ac413f0badcf425757a9/.agents/skills/easyeda-agent/SKILL.md#L19-L31)
+**依据 1 · 源码核查**：[internal/app/cmd_skill_read.go:18-35](https://github.com/zhoushoujianwork/easyeda-agent/blob/87bc690563209ef0f53366357198d89409ce2d79/internal/app/cmd_skill_read.go#L18-L35)
 
-health、快照、串行typed操作、回读和保存的现有流程。
+阶段路由和输出中的章节路径及散列。
 
 <details>
-<summary>查看原文（13行）</summary>
+<summary>查看原文（18行）</summary>
 
 ```text
-1. 明确供电、接口、机械与装配约束；已有授权内自主完成常规取舍，只澄清影响目标的缺失信息。
-2. 现场读写前用 `easyeda health` 确认用户已打开的内置浏览器 Web EDA、工程和文档。
-   宿主要求 V4；连接或版本异常按[环境配置](references/environment-setup.md)处理，不擅自切换桌面版。
-3. 保留原始快照，核实真实库身份、完整引脚、网络、NC、几何与规则；未知不能当作空或 NC。
-4. 在源副本中明确连接、核心外围归属、单位与约束，生成候选并检查和预览。
-   求解器、样例或模型生成的数据均须满足[数据契约](references/schematic-data.md#数据驱动架构基准)；不强制某个求解器。
-5. 用当前 `--help` / `easyeda actions` 核对接口，从新鲜快照生成计划，支持 dry-run 时先检查。
-   仅经 Cobra 子命令、typed action 或 `easyeda apply` 写入；同一窗口的调用串行执行。
-6. 操作后检查宿主弹窗/进度阻塞，按[恢复流程](references/environment-setup.md#宿主弹窗与进度阻塞)处理；CLI 成功不等于界面无阻塞。
-   回读身份、逐脚连接和实际几何，与目标对账。部分成功、超时或 stale ID 时先回读，再修源并重算。
-7. 稳定检查点显式保存；最终完成 `save → doc reload → fresh readback/render`。
-   必须返回布尔 `saved:true`；`saved:false`、缺失或其他类型均为失败，外层 `ok:true` 和 autosave 不替代保存证据。
-8. 交付具体结果、证据与未覆盖项；检查、评分、版本或旧 `workflow/stage` 状态不作为普通动作许可。
+// These are chapter routes, not a second copy of the engineering rules.
+var skillStageChapters = map[string][]string{
+	"requirements": {"references/design-flow.md", "references/design-decisions.md", "references/part-selection.md"},
+	"schematic":    {"references/schematic-data.md", "references/auto-layout-sop.md", "references/schematic-placement.md", "references/schematic-wiring.md"},
+	"pcb-init":     {"references/pcb-config.md", "references/pcb-layout.md", "references/pcb-design-rules.md"},
+	"pcb-layout":   {"references/pcb-layout.md", "references/pcb-design-rules.md"},
+	"pcb-routing":  {"references/pcb-routing.md", "references/pcb-design-rules.md"},
+	"check":        {"references/pcb.md", "references/pcb-design-rules.md", "references/design-drawings.md"},
+	"enclosure":    {"references/pcb.md", "references/pcb-layout.md"},
+	"delivery":     {"references/design-drawings.md", "references/pcb-design-rules.md"},
+}
+
+type skillChapterRead struct {
+	Path    string `json:"path"`
+	Section string `json:"section,omitempty"`
+	SHA256  string `json:"sha256"`
+	Content string `json:"content"`
+}
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[.agents/skills/easyeda-agent/SKILL.md:35-49](https://github.com/zhoushoujianwork/easyeda-agent/blob/4a74c5636670e91c9894ac413f0badcf425757a9/.agents/skills/easyeda-agent/SKILL.md#L35-L49)
+**依据 2 · 源码核查**：[internal/app/cmd_skill_read.go:71-108](https://github.com/zhoushoujianwork/easyeda-agent/blob/87bc690563209ef0f53366357198d89409ce2d79/internal/app/cmd_skill_read.go#L71-L108)
 
-不支持时停写，检查覆盖与制造验证分别表达。
+先读完整阶段，再生成索引或选段。
 
 <details>
-<summary>查看原文（15行）</summary>
+<summary>查看原文（38行）</summary>
 
 ```text
-- 工程编辑、保存、重载和验证使用 typed 接口，不用 GUI 或 `debug.exec_js` 绕过缺失设计接口；
-  已有授权操作引起的宿主确认/取消弹窗可按恢复流程处理，不能扩展为画布或属性面板编辑。
-  接口缺失或宿主持续加载、对象不可读时停止依赖写入，保留输入与错误，标 `unsupported/incomplete`，先修工具验证。
-- 原始观测不可改写；改源数据后重新生成受保护队列，不手改队列、SVG 或回读来掩盖差异。
-- 库中的相近型号须核对引脚和封装后复用；多变体未支持选择时拒绝，不默认取第一项。
-- 原理图用 raw、y 向上、5 raw 网格；PCB 命令通常用 mil。明确原点、anchor 与 bbox 语义。
-- 保留全部物理脚与明确 NC。`netAmbiguous:true` 表示歧义，不能转成未连接；标记通过非零导线接脚。
-  同名网络、同框或高分不能代替要求的外围实际直连；功能归属与网名分别核验（`sch check` 按已登记模块报 `peripheral-not-direct`，严格门禁失败）。
-- 位号参与碰撞与入框检查；其余属性保留原值，最终导图仍须检查全部可见文字，不能由零碰撞推断无叠字。
-- PCB 按真实机械、回流与器件要求安排布局；采集缺测不等于空，检查须说明几何与铜的覆盖范围。
-  完成前按[布局规则](references/pcb-layout.md)通过连续两轮自检，第二轮包含保存重载和新回读；修复后重来。
-  展示最新回读版本并获用户确认后进入整板布线；确认前仅允许规则范围内的电源模块局部连接。
-- 临时隐藏属性只能使用可恢复的 typed 视图接口，保存旧值、恢复并回读；不改属性内容来隐藏问题。
-- DRC、连接检查、几何和图面分别说明覆盖事实；原生 `pcb drc` 的 `passed:false` 是失败，SCH 的 INFO 不等于错误。
-  离线通过、导出成功或截图不能代替现场持久化、制造或硬件验证。
+func newSkillReadCmd(stdout io.Writer) *cobra.Command {
+	var stage, root string
+	var index bool
+	var sections []string
+	c := &cobra.Command{Use: "read", Short: "Read actual stage Skill chapters offline with source hashes (no EDA calls)",
+		Long: "Without --index or --section the entry and every chapter of the stage are returned in full.\n" +
+			"--index returns the entry in full plus a heading index (n, level, heading, chars) of each stage chapter; then\n" +
+			"--section <path>#<n|heading> (repeatable) or --section <path> returns only those sections or chapters.",
+		Args: cobra.NoArgs,
+		RunE: func(cmd *cobra.Command, args []string) error {
+			if _, ok := skillStageChapters[stage]; !ok {
+				return fmt.Errorf("unknown Skill stage %q; use requirements|schematic|pcb-init|pcb-layout|pcb-routing|check|enclosure|delivery", stage)
+			}
+			if index && len(sections) > 0 {
+				return fmt.Errorf("use either --index or --section")
+			}
+			if root == "" {
+				entry, err := (skillAsset{name: "SKILL.md", rels: []string{"easyeda-agent/SKILL.md"}, flagHint: "--skill-root"}).resolve("")
+				if err != nil {
+					return err
+				}
+				root = filepath.Dir(entry)
+			}
+			result, err := readSkillStage(root, stage)
+			if err == nil && index {
+				result = skillStageIndex(result)
+			} else if err == nil && len(sections) > 0 {
+				result, err = skillStageSections(root, result, sections)
+			}
+			if err != nil {
+				return err
+			}
+			return writeJSON(stdout, result)
+		}}
+	c.Flags().StringVar(&stage, "stage", "", "required design stage; PCB uses pcb-init, pcb-layout and pcb-routing separately")
+	c.Flags().StringVar(&root, "skill-root", "", "explicit local Skill directory; otherwise use the installed Skill resolver")
+	c.Flags().BoolVar(&index, "index", false, "return the entry in full and a heading index of the stage chapters instead of their text")
+	c.Flags().StringArrayVar(&sections, "section", nil, "references/<name>.md or references/<name>.md#<n|heading> from the index; repeatable")
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[.agents/skills/easyeda-agent/references/actions.md:64-76](https://github.com/zhoushoujianwork/easyeda-agent/blob/4a74c5636670e91c9894ac413f0badcf425757a9/.agents/skills/easyeda-agent/references/actions.md#L64-L76)
+**依据 3 · 源码核查**：[internal/app/cmd_skill_read.go:205-218](https://github.com/zhoushoujianwork/easyeda-agent/blob/87bc690563209ef0f53366357198d89409ce2d79/internal/app/cmd_skill_read.go#L205-L218)
 
-现有执行默认失败即停、只读可重试、变更超时不自动重发。
+索引只保留入口全文，其他章返回标题与长度。
 
 <details>
-<summary>查看原文（13行）</summary>
+<summary>查看原文（14行）</summary>
 
 ```text
-支持 `exists`、`true/false`、`==/!=`、数值比较及 `len` 比较。内部 run 继承目标工程/页。
-
-执行默认失败即停，只读步骤可重试；变更超时不自动重发。`partial:true` 或非空
-`notApplied` 会使 typed 步骤失败。成功回执不等于保存；计划应包含读回与显式 save。
-可选 `verify` 是失败后的落地检查，不是事务回滚。已生效的前序步骤保留在画布和 journal。
-
-CLI 完整读取单次 action 的 HTTP 响应，最多 32 MiB；health 清单另限 1 MiB。
-超限必须报错且不输出截断内容。整页含属性、pins、bbox 与 wires 的快照可能超过 1 MiB；
-旧 CLI 会静默截断并导致 JSON 解析失败，不能据此判断宿主对象缺失。遇回读失败先停止依赖写入，
-保留 journal、输入和原始输出；已写入状态可 typed save/原生导出冻结，但不算验证通过。
-修复读取后重新采集完整快照、核对已生效步骤，并从当前状态重算受保护队列；不要盲重放或删减必要字段。
-
-**生成的保护计划**（如 compose、designators、connectivity plan）禁止改目标、
+	out := *full
+	out.Mode, out.StageSHA256, out.Usage = "index", full.SHA256, skillIndexUsage
+	out.Chapters = full.Chapters[:1]
+	out.Index = nil
+	manifest := sha256.New()
+	fmt.Fprintf(manifest, "index\x00%s\x00", full.SHA256)
+	for _, chapter := range full.Chapters[1:] {
+		entry := skillChapterIndex{Path: chapter.Path, SHA256: chapter.SHA256, Chars: utf8.RuneCountInString(chapter.Content)}
+		for _, section := range splitSkillSections(chapter.Content) {
+			entry.Sections = append(entry.Sections, section.index)
+		}
+		out.Index = append(out.Index, entry)
+	}
+	out.SHA256 = hex.EncodeToString(manifest.Sum(nil))
 ```
 
 </details>
 
-**依据 4 · 作者声明**：[README.md:174-175](https://github.com/zhoushoujianwork/easyeda-agent/blob/4a74c5636670e91c9894ac413f0badcf425757a9/README.md#L174-L175)
+**依据 4 · 源码核查**：[internal/app/cmd_skill_read.go:237-276](https://github.com/zhoushoujianwork/easyeda-agent/blob/87bc690563209ef0f53366357198d89409ce2d79/internal/app/cmd_skill_read.go#L237-L276)
 
-CLI/daemon、connector和Skill是三部分。
+匹配、去重和段落摘要形成局部输出。
+
+<details>
+<summary>查看原文（40行）</summary>
 
 ```text
-easyeda-agent 由三部分组成：`easyeda` CLI/daemon、运行在 EasyEDA 内的
-**EDA Agent Connector**，以及安装在 AI 客户端中的 `easyeda-agent` Skill。
+	for _, selector := range selectors {
+		path, want, _ := strings.Cut(strings.TrimSpace(selector), "#")
+		if !skillSectionPath.MatchString(path) {
+			return nil, fmt.Errorf("--section %q: use references/<name>.md or references/<name>.md#<n|heading> from --index", selector)
+		}
+		content, ok := loaded[path]
+		if !ok {
+			chapter, err := readSkillChapter(root, path)
+			if err != nil {
+				return nil, err
+			}
+			content, loaded[path] = chapter.Content, chapter.Content
+		}
+		var picked []skillChapterRead
+		if want == "" {
+			picked = []skillChapterRead{{Path: path, Content: content}}
+		} else {
+			for _, section := range splitSkillSections(content) {
+				if want == fmt.Sprint(section.index.N) || strings.EqualFold(want, section.index.Heading) {
+					picked = append(picked, skillChapterRead{Path: path, Section: fmt.Sprintf("%d %s", section.index.N, section.index.Heading), Content: section.content})
+					break
+				}
+			}
+			if len(picked) == 0 {
+				return nil, fmt.Errorf("--section %q: no such section; run skill read --stage %s --index", selector, full.Stage)
+			}
+		}
+		for _, item := range picked {
+			key := item.Path + "#" + item.Section
+			if seen[key] {
+				continue
+			}
+			seen[key] = true
+			hash := sha256.Sum256([]byte(item.Content))
+			item.SHA256 = hex.EncodeToString(hash[:])
+			fmt.Fprintf(manifest, "%s\x00%s\x00%s\x00", item.Path, item.Section, item.SHA256)
+			out.Chapters = append(out.Chapters, item)
+		}
+	}
+	out.SHA256 = hex.EncodeToString(manifest.Sum(nil))
+```
+
+</details>
+
+**依据 5 · 源码核查**：[internal/app/cmd_skill_read.go:280-303](https://github.com/zhoushoujianwork/easyeda-agent/blob/87bc690563209ef0f53366357198d89409ce2d79/internal/app/cmd_skill_read.go#L280-L303)
+
+解析真实路径并限制正文格式和大小。
+
+<details>
+<summary>查看原文（24行）</summary>
+
+```text
+// readSkillChapter reads one chapter below an already resolved root, refusing escapes and bad text.
+func readSkillChapter(root, path string) (skillChapterRead, error) {
+	real, err := filepath.EvalSymlinks(filepath.Join(root, filepath.FromSlash(path)))
+	if err != nil {
+		return skillChapterRead{}, fmt.Errorf("required Skill chapter %s: %w", path, err)
+	}
+	rel, err := filepath.Rel(root, real)
+	if err != nil || rel == ".." || strings.HasPrefix(rel, ".."+string(filepath.Separator)) || filepath.IsAbs(rel) {
+		return skillChapterRead{}, fmt.Errorf("Skill chapter %s escapes the selected root", path)
+	}
+	f, err := os.Open(real)
+	if err != nil {
+		return skillChapterRead{}, err
+	}
+	data, err := io.ReadAll(io.LimitReader(f, 1024*1024+1))
+	f.Close()
+	if err != nil {
+		return skillChapterRead{}, err
+	}
+	if len(data) > 1024*1024 || len(strings.TrimSpace(string(data))) == 0 || !utf8.Valid(data) {
+		return skillChapterRead{}, fmt.Errorf("Skill chapter %s is empty, oversized or invalid UTF-8", path)
+	}
+	hash := sha256.Sum256(data)
+	return skillChapterRead{Path: path, SHA256: hex.EncodeToString(hash[:]), Content: string(data)}, nil
+```
+
+</details>
+
+**依据 6 · 源码核查**：[cordis.patch.yml:32-38](https://github.com/zhoushoujianwork/easyeda-agent/blob/87bc690563209ef0f53366357198d89409ce2d79/cordis.patch.yml#L32-L38)
+
+DSH 直接发现包内 Skill，与 CLI 按需读取独立。
+
+```text
+    - id: easyeda-skill-fs
+      name: '@deepseek-ai/dsh-skill-filesystem'
+      config:
+        providerName: easyeda
+        includeDefaultRoots: false
+        customSkillDirs:
+          - !!js "process.getBuiltinModule('node:url').fileURLToPath(new URL('node_modules/easyeda-agent-dsh/.agents/skills/easyeda-agent', baseUrl))"
 ```
 
 #### 缺口
 
-- 实际合格结果、全部模型/资源费用与人工复核时间未测
-  **影响**：不能承诺经济优势或自主生产适用
-  **进一步探讨**：仅对一项有明确验收的小编辑记全尝试、专业核对及故障恢复，再决定是否扩范围。
+- 缺少全文与局部读取对工具调用和规则漏读的实际比较。
+  **影响**：无法确认减少文本是否仍保持任务质量。
+  **进一步探讨**：对同一复制工程以固定任务比较输入文本量、依赖章节是否遗漏和验收结果。
 
 <a id="research-q05"></a>
 
 <a id="detail-section-15"></a>
 
-### Q05 · 已有顺序与变更上下文之上还能验证什么恢复假设？
+### Q05 · 哪类用户值得承担安装、排障和失败恢复成本？
+
+**研究主题**：效果与总成本、采用判断
+
+#### 完整回答
+
+已安装 EasyEDA Pro 且可在副本工作、懂得复核连接和板规的工程师有可控试用路径。先只读定位具体页，再挑一个可手工核对的局部任务，保存、重开并按原验收规则独立回读。若 CLI 目录、宿主连接或目标身份有一环核不清，应停止写入，转回 EasyEDA 手工路径。可先卸下 DSH 入口而仍使用 EasyEDA 和 CLI。已发生的工程变化要从副本、适用版本的检查点或人工方式恢复，移除插件不撤销写入。
+
+首次成本在版本匹配、独立 CLI 与连接器、配置以及建立副本，持续成本包括人工复核、修正板规和重测升级；失败恢复主要是查 handler 结果、找回正确文档和对账。作者文档记有较早 Git ref 的 DSH 只读装载，另外 v1.25.0 定向记录报告封装回退、原理图建页/重载等样例，候选提交与本轮不同，原始日志不在仓库，且作者明确 E2E 未运行。读者可把它们用作复测方向，关键采用依据仍是本版固定源码和个人副本验证。生产签核或复杂全板自动设计目前缺少与采用要求相称的直接结果。
+
+#### 证据与依据
+
+**依据 1 · 作者声明**：[README.md:184-189](https://github.com/zhoushoujianwork/easyeda-agent/blob/87bc690563209ef0f53366357198d89409ce2d79/README.md#L184-L189)
+
+作者拆分 CLI、宿主扩展和 Skill 等安装责任。
+
+```text
+本节面向 CLI / Skill / MCP 用户；桌面工作台用户可先按 [Desktop 官网](https://eda.daboluo.cc/#desktop) 的说明安装。
+
+easyeda-agent 由三部分组成：`easyeda` CLI/daemon、运行在 EasyEDA 内的
+**EDA Agent Connector**，以及安装在 AI 客户端中的 `easyeda-agent` Skill。
+
+### 1. 安装 CLI 和 Skill
+```
+
+**依据 2 · 作者声明**：[docs/dsh-integration.md:15-27](https://github.com/zhoushoujianwork/easyeda-agent/blob/87bc690563209ef0f53366357198d89409ce2d79/docs/dsh-integration.md#L15-L27)
+
+作者指示独立 CLI、profile 重启、退出入口与分发。
+
+<details>
+<summary>查看原文（13行）</summary>
+
+````text
+先按[安装说明](quick-start.md)安装独立的 `easyeda` CLI，再安装包含修复的 Git 分发包：
+
+```sh
+dsh plugin --profile web add git+https://github.com/zhoushoujianwork/easyeda-agent.git
+# 重启 dsh web 生效；升级/卸载走 Settings → Plugins
+```
+
+含 `easyeda-agent-dsh.tgz` 资产的版本起，也可以装预构建 tarball（不拉整仓，约 650 KB）：
+
+```sh
+dsh plugin --profile web add https://github.com/zhoushoujianwork/easyeda-agent/releases/download/vX.Y.Z/easyeda-agent-dsh.tgz
+```
+
+````
+
+</details>
+
+**依据 3 · 作者声明**：[docs/dsh-integration.md:59-66](https://github.com/zhoushoujianwork/easyeda-agent/blob/87bc690563209ef0f53366357198d89409ce2d79/docs/dsh-integration.md#L59-L66)
+
+早期 DSH 作者验证的版本及排除范围。
+
+```text
+**当前验证范围**：2026-10-11 在 macOS arm64 的独立 `DSH_HOME` 和全新 `web`
+profile，验证 main 的 `a3f2b7e` Git 安装、Plugin Hub v1.4.8 原版装后入口检查，以及
+官方 DSH profile 启动链中的 Web HTTP 200、12 个 MCP 工具、真实 CLI 的只读目录调用和
+Skill provider `easyeda` 正文读取。CLI 为 0.1.5-rc.1，npm 版本范围将 MCP/Skill 模块解析为
+0.1.5-rc.3，loader 为 1.0.3。Windows 原报障环境、Hub 网页完整安装和装前预检未计为通过；
+详细结果与复测反馈见 [#274](https://github.com/zhoushoujianwork/easyeda-agent/issues/274#issuecomment-6104813413)。
+
+Windows 安装器不自动修改 PATH；启动 DSH 的同一 PowerShell 中应检查 CLI 路径：
+```
+
+**依据 4 · 作者声明**：[docs/releases/evidence/v1.25.0/test-report.md:3-6](https://github.com/zhoushoujianwork/easyeda-agent/blob/87bc690563209ef0f53366357198d89409ce2d79/docs/releases/evidence/v1.25.0/test-report.md#L3-L6)
+
+作者定向观测的候选版本和原始日志口径。
+
+```text
+源码候选 `813822144cd6447e0639ba96e4cd99b1080c98ce`；现场宿主 EdaDesk DEV（`127.0.0.1:60833`）、EasyEDA Pro 4.1.126。
+范围与起点见 [baseline.md](baseline.md)，用例见 [test-cases.md](test-cases.md)。原始记录在本地忽略的 `artifacts/v1.25.0-logs/`，SHA256 见“可追溯证据”。
+现场时间均为 2026-12-06（UTC）。
+
+```
+
+**依据 5 · 作者声明**：[docs/releases/evidence/v1.25.0/test-report.md:20-20](https://github.com/zhoushoujianwork/easyeda-agent/blob/87bc690563209ef0f53366357198d89409ce2d79/docs/releases/evidence/v1.25.0/test-report.md#L20-L20)
+
+作者将完整设计验收标为未运行。
+
+```text
+| E2E | not-run | 本版用户在被告知范围后回复“按这个范围发”；完整设计及其 DRC、保存重载、新回读延期至 follow-up，未执行，不能用本版定向用例补签通过。 |
+```
+
+**依据 6 · 源码核查**：[internal/app/checkpoint_auto.go:57-70](https://github.com/zhoushoujianwork/easyeda-agent/blob/87bc690563209ef0f53366357198d89409ce2d79/internal/app/checkpoint_auto.go#L57-L70)
+
+落实失败恢复操作负担及 PCB 边界。
+
+<details>
+<summary>查看原文（14行）</summary>
+
+```text
+	entry, err := captureCheckpoint(cfg, action, window)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "⚠ no checkpoint before %s: %v (the write continues; this step cannot be rolled back)\n", action, err)
+		return
+	}
+	if entry != nil {
+		fmt.Fprintf(os.Stderr, "checkpoint %s (%s, %d bytes stored)\n", entry.ID, entry.Kind, entry.Stored)
+	}
+}
+
+// captureCheckpoint returns nil without error when there is nothing to record:
+// the active document is not a schematic page, or this process already
+// recorded it.
+func captureCheckpoint(cfg *appConfig, action, window string) (*checkpointEntry, error) {
+```
+
+</details>
+
+#### 缺口
+
+- 没有同任务的安装耗时、人工复核工时、模型费用和失败恢复对照。
+  **影响**：只能识别负担构成，无法承诺成本或收益。
+  **进一步探讨**：记录对照试用的实际时间、模型费用、回读失败和人工返工。
+
+<a id="research-q06"></a>
+
+<a id="detail-section-16"></a>
+
+### Q06 · 能否在现有重载和审计机制上增加保守的写入恢复回执？
 
 **研究主题**：新假设与验证
 
 #### 完整回答
 
-现有Skill和actions参考已经规定超时先回读、变更不自动重发，队列也已有seqAbandoned、abandonedIds和整文档保留模式，所以“给Agent一个别重试的提醒”不能算新方向。可检验的增量是把一次未知写的请求身份、原目标、晚到现象和后续只读核对汇总成可审阅恢复记录，帮助专业用户区分已变更、未变更与仍未知，而不自动把其中一种当成功。
+一个待验证的增量是把弃等请求的动作、目标身份、后续有序回读与最终保存核验绑定到同一条可审阅记录，并允许结论保持未决。现有 abandoned id、队列序号、重载及阶段读取已经给了局部材料，记录只聚合跨调用证据，不重做现有重载步骤。应用上应先核对 CLI 审计原件是否已经足以提供同样的关联，再决定是否增加结构。
 
-推导依据是普通abandoned可有迟到效果、旁路不证明新鲜度，而成功响应可附mutationContext。实验必须先盘点CLI/audit已有记录是否已提供等价关联；若已有，就比较现有呈现与新组织，不重复造一个恢复器。使用隔离副本设置普通写迟到、整文档setter长期运行和窗口切换，记录重复修改、错误解除未知状态、恢复时间与复核成本。保留模式下不可用额外有序读绕过队列，只能保留未知和已允许诊断。
-
-若现有日志已经同样清楚、汇总误把旁路视为提交证据，或用户复核成本更高，则否定新方案。没有执行该对照，也未穷尽CLI全部审计视图，因此它是条件性假设，不是项目已缺少恢复能力的结论。
+在复制页选普通命令晚到和整页写挂起两例，比较现有人工串联与关联回执在错误重发、误判已恢复、核对耗时上的差异。回执应能表明目标变化未知、仅可读、保存重开后证实三个有区别的状态，且不能从超时自动转换成未写入。如果现有审计能完整重建链，或回执让操作者更早误以为已恢复，假设失去价值。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[extension/src/action-queue.ts:227-244](https://github.com/zhoushoujianwork/easyeda-agent/blob/4a74c5636670e91c9894ac413f0badcf425757a9/extension/src/action-queue.ts#L227-L244)
+**依据 1 · 源码核查**：[extension/src/action-queue.ts:227-245](https://github.com/zhoushoujianwork/easyeda-agent/blob/87bc690563209ef0f53366357198d89409ce2d79/extension/src/action-queue.ts#L227-L245)
 
-普通与整文档超时分支的差异。
+产生弃等标记，且区分保留队列的路径。
 
 <details>
-<summary>查看原文（18行）</summary>
+<summary>查看原文（19行）</summary>
 
 ```text
 		if (outcome.kind === 'abandoned') {
@@ -910,77 +1172,85 @@ easyeda-agent 由三部分组成：`easyeda` CLI/daemon、运行在 EasyEDA 内�
 				running.then(() => undefined, () => undefined); // 防未处理拒绝
 			}
 			return;
+		}
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[extension/src/transport.ts:1121-1126](https://github.com/zhoushoujianwork/easyeda-agent/blob/4a74c5636670e91c9894ac413f0badcf425757a9/extension/src/transport.ts#L1121-L1126)
+**依据 2 · 源码核查**：[internal/app/doc_reload_receipt.go:68-100](https://github.com/zhoushoujianwork/easyeda-agent/blob/87bc690563209ef0f53366357198d89409ce2d79/internal/app/doc_reload_receipt.go#L68-L100)
 
-成功响应已有变更上下文字段，不应假定没有关联材料。
+重载有局部观察轨迹和 partial 状态，可作对照。
+
+<details>
+<summary>查看原文（33行）</summary>
 
 ```text
-			if (result.context !== undefined) {
-				response.context = result.context;
+func (r *documentReloadReceipt) observeReady(cfg *appConfig, win, target string) (*documentReadyObservation, error) {
+	step := documentReloadStep{Stage: "ready", StartedAt: reloadNow()}
+	ready, err := verifyDocumentReady(cfg, win, target, documentReadyBudget)
+	step.CompletedAt, step.OK = reloadNow(), err == nil
+	if err != nil {
+		step.Error = err.Error()
+		step.Reads = documentReadyReads(err)
+	}
+	if ready != nil {
+		r.Readiness, step.Context, step.Reads = ready, ready.Active, ready.Reads
+	}
+	r.Steps = append(r.Steps, step)
+	return ready, err
+}
+
+func reloadDocumentWithReceipt(cfg *appConfig, win, target, restore string) (r *documentReloadReceipt, err error) {
+	r = &documentReloadReceipt{SchemaVersion: 1, Status: "failed", WindowID: win, Target: target,
+		StartedAt: reloadNow(), TimeSource: "cli-host-observation", Steps: []documentReloadStep{}}
+	defer func() {
+		r.CompletedAt = reloadNow()
+		if err != nil {
+			r.Error = err.Error()
+			if r.Saved || r.Closed {
+				r.Status = "partial"
 			}
-			if (result.mutationContext !== undefined) response.mutationContext = result.mutationContext;
-			if (result.mutationContextAvailable !== undefined) response.mutationContextAvailable = result.mutationContextAvailable;
-			if (result.mutationContextError !== undefined) response.mutationContextError = result.mutationContextError;
-```
-
-**依据 3 · 源码核查**：[.agents/skills/easyeda-agent/references/actions.md:64-76](https://github.com/zhoushoujianwork/easyeda-agent/blob/4a74c5636670e91c9894ac413f0badcf425757a9/.agents/skills/easyeda-agent/references/actions.md#L64-L76)
-
-已有恢复约束是强反证，限定假设增量。
-
-<details>
-<summary>查看原文（13行）</summary>
-
-```text
-支持 `exists`、`true/false`、`==/!=`、数值比较及 `len` 比较。内部 run 继承目标工程/页。
-
-执行默认失败即停，只读步骤可重试；变更超时不自动重发。`partial:true` 或非空
-`notApplied` 会使 typed 步骤失败。成功回执不等于保存；计划应包含读回与显式 save。
-可选 `verify` 是失败后的落地检查，不是事务回滚。已生效的前序步骤保留在画布和 journal。
-
-CLI 完整读取单次 action 的 HTTP 响应，最多 32 MiB；health 清单另限 1 MiB。
-超限必须报错且不输出截断内容。整页含属性、pins、bbox 与 wires 的快照可能超过 1 MiB；
-旧 CLI 会静默截断并导致 JSON 解析失败，不能据此判断宿主对象缺失。遇回读失败先停止依赖写入，
-保留 journal、输入和原始输出；已写入状态可 typed save/原生导出冻结，但不算验证通过。
-修复读取后重新采集完整快照、核对已生效步骤，并从当前状态重算受保护队列；不要盲重放或删减必要字段。
-
-**生成的保护计划**（如 compose、designators、connectivity plan）禁止改目标、
+			if len(r.Steps) > 0 {
+				s := &r.Steps[len(r.Steps)-1]
+				r.FailedStage = s.Stage
+				s.OK = false
+				s.Error = err.Error()
+			}
+		} else {
+			r.Status = "passed"
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[extension/src/action-queue.ts:282-294](https://github.com/zhoushoujianwork/easyeda-agent/blob/4a74c5636670e91c9894ac413f0badcf425757a9/extension/src/action-queue.ts#L282-L294)
+**依据 3 · 源码核查**：[internal/app/cmd_doc_source.go:563-575](https://github.com/zhoushoujianwork/easyeda-agent/blob/87bc690563209ef0f53366357198d89409ce2d79/internal/app/cmd_doc_source.go#L563-L575)
 
-旁路unordered不能升级为新鲜度证据。
+恢复回执保留持久化未知和继续写入前的核对条件。
 
 <details>
 <summary>查看原文（13行）</summary>
 
 ```text
- * 名单:
- *   - `document.current` —— 「编辑器还活着吗、现在开着哪一页」的规范探针,只读
- *     `eda.dmt_*` 的当前文档信息,不碰任何图元。第 3 条尤其成立:它抢在一个还
- *     排在队里的 `document.open` 前面时,只会报**旧的**那一页,于是 `--doc` 门
- *     (ensureActiveDoc)判定「还没切过去」→ 重试;它不可能反过来谎报「已经切到
- *     目标页了」——那一页此刻确实还没被打开。也就是说旁路只会让它更保守。
- *
- * 铁律:**旁路的响应永远不能被当成新鲜度证据**。它们打 `unordered: true`,Go 侧
- * 见到这个标记就退回弱证据档(见 internal/app/sch_place_adopt.go)。
- */
-export const BYPASS_ACTIONS: ReadonlySet<string> = new Set<string>([
-	'document.current',
-]);
+			summary := map[string]any{"path": absolute, "persistenceVerified": false, "snapshotSha256": snapshot.SourceSHA256, "expectedSha256": expected.SourceSHA256}
+			for _, key := range []string{"target", "dryRun", "alreadyAtSnapshot", "writeAttempted", "written", "verified", "partial", "incomplete", "beforeSourceSha256", "afterSourceSha256", "validationErrors"} {
+				if value, exists := report[key]; exists {
+					summary[key] = value
+				}
+			}
+			if err = encodeResultEnvelope(res, summary, stdout); err != nil {
+				return err
+			}
+			if report["verified"] != true || report["partial"] == true || report["incomplete"] == true {
+				return fmt.Errorf("document source restore was not verified; the pre-restore page is beforeSource in %s — inspect the page before any further write", absolute)
+			}
+			return nil
 ```
 
 </details>
 
 #### 缺口
 
-- 未穷尽CLI审计视图，也无恢复呈现对照
-  **影响**：不能认定新增恢复记录有独立价值
-  **进一步探讨**：先对现有audit和CLI记录做等价检查，再比较错误解除未知、重复写和复核时间；无改善则不新增。
+- 未确认现有审计能否关联全部阶段，也未测新增回执的效果。
+  **影响**：该设计是待验证假设。
+  **进一步探讨**：先只读检查原记录，再进行复制工程对照并记录误判和核对耗时。
 
 [返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)

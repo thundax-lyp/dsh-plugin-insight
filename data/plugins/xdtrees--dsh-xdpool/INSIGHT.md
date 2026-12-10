@@ -2,17 +2,17 @@
 
 [返回分类](../../views/categories/INFRASTRUCTURE.md) · [返回首页](../../../README.md)
 
-源码版本：[81cb4e0](https://github.com/XDTrees/dsh-xdpool/tree/81cb4e0fa08d4ee46eac9d9308c09a13844cf7ae)
+源码版本：[783cc7b](https://github.com/XDTrees/dsh-xdpool/tree/783cc7bc26c968f774d1ddc2f96c007e7b567e42)
 
 <!-- BEGIN META -->
-[![GitHub ★ 650](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=650&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/XDTrees/dsh-xdpool) [![npm 30d 20,139](https://img.shields.io/static/v1?label=npm+30d&message=20%2C139&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-xdpool) [![最新发布 2026-11-24](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-24&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-xdpool)
+[![GitHub ★ 690](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=690&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/XDTrees/dsh-xdpool) [![npm 30d 20,139](https://img.shields.io/static/v1?label=npm+30d&message=20%2C139&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-xdpool) [![最新发布 2026-11-24](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-24&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-xdpool)
 <!-- END META -->
 
-> **功能**：把已获授权的模型来源与用户组合纳入 DSH，提供本地状态管理和独立备份。
+> **功能**：在 DSH 中汇总已配置的模型与账户状态，提供额度视图、路线管理、本地或 Magpie 后端。
 
-> **亮点**：[Q01](#research-q01) 统一发现和组合入口，有限流前容错。
+> **亮点**：宿主模型与设置实际连通，并分开保留积分、Token、请求和自定义单位。切换 Magpie 前有配对与健康状态检查。[Q01](#research-q01) [Q02](#research-q02) [Q03](#research-q03)
 
-> **主要限制**：[Q02](#research-q02) 活跃凭据、备份与系统访问范围如何区分？
+> **主要限制**：模式切换返回值不能证明异步模型目录就绪。源账号与实际费用仍须核对，活动账号记录与密码备份是不同保护边界。[Q02](#research-q02) [Q04](#research-q04)
 
 **本文目录**
 
@@ -26,9 +26,11 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 账号池更新改变了什么模型使用流程？](#detail-section-11)
-  - [Q02 · 活跃账号、备份及两个可选功能会带来哪些治理成本？](#detail-section-12)
-  - [Q03 · 哪些用户适合观察，如何判断恢复价值？](#detail-section-13)
+  - [Q01 · 本地池接进宿主之后如何理解模型及结果？](#detail-section-11)
+  - [Q02 · Magpie 模式切换与本地回退怎样发生？](#detail-section-12)
+  - [Q03 · 统一额度是否代表总价格？](#detail-section-13)
+  - [Q04 · 损坏持久记录能否恢复，哪些仍是敏感材料？](#detail-section-14)
+  - [Q05 · 怎样试查单项管理价值而不扩大授权？](#detail-section-15)
 
 <a id="detail-section-1"></a>
 
@@ -38,9 +40,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：[Q01](#research-q01) 多个已有授权的来源反复切换。
+> **用途**：已有获准使用的模型账号的 DSH 操作者，可在当前设置页查看渠道、选路并核对用量状态。
 
-宿主直接 provider 与人工列表切换。
+原办法是在供应商运行入口分别核对模型、授权与费用。统一入口能集中查看，真实额度和账单仍由对应服务方决定。
 
 <a id="detail-section-3"></a>
 
@@ -50,58 +52,66 @@
 
 | 能力 | 主要用途 | 使用条件与边界 |
 | --- | --- | --- |
-| 聚合目录 | 展示模型 | 需上游授权 |
-| 备份 | 保留状态副本 | 活跃数据另需保护 |
+| 宿主模型适配器 | 在 DSH 选用已配置模型 | 需明确授权 |
+| 模式切换 | 管理本地和配对后端 | 模式成功后仍查目录 |
+| 额度中心 | 分类核对不同资源单元 | 不等价于账单总额 |
+| 备份 | 准备可携带的加密文件 | 活动记录和备份分开保护 |
 
 #### 启动与依赖
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
-| --- | --- | --- | --- |
-| DSH Host 与界面 | 是 | 登记和展示模型 | 无原生选模 |
-| 用户授权上游 | 是 | 调用模型 | 使用原有方式 |
+| --- | --- | --- |
+| 匹配 DSH 与 Node | 必需 | 加载模型与设置 | 回原服务入口 |
+| 已授权且当前可用的模型账户 | 线路必需 | 核实请求及账单 | 不扩大授权 |
+| 已配对、健康的 Magpie 服务 | 相应模式必需 | 加载对应后端 | 检查模式和目录详情 |
+| 受控工作区与账号目录 | 保存必需 | 保留记录与备份 | 修复前避免覆盖原件 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
 | --- | --- | --- |
-| 对照 | 比较同一已授权模型任务 | 核查任务结果和费用 |
-| 退出 | 复核本地状态 | 恢复原 provider |
+| 准备 | 操作者核对当前宿主、账户和授权 | 单一线路范围明确 |
+| 观察 | 对照额度单位和当前模型 | 状态可解释并能查原服务 |
+| 比较 | 执行一个低成本文本任务并检查账单 | 项目用量与原服务一致 |
+| 退出 | 恢复原入口并单独核对持久状态 | 仍能确认凭据归属与账单 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
 | --- | --- | --- | --- |
-| 调用 | 按授权上游计费 | 比较和维护 | 价格未核实 |
-| 管理 | 本地状态和备份 | 验证权限与恢复 | 跨平台未知 |
+| 首次 | 本地环境和已有账号 | 校验权限、兼容和后端 | 配置时长未测 |
+| 持续 | 模型消费和状态存储 | 核对余额计量与账单 | 账单未测 |
+| 恢复 | 保存旧代与恢复原入口 | 对账和撤权 | 无实际恢复时长 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
 | --- | --- | --- |
-| 目录 | 宿主发现 | 真实可用率 |
-| 恢复 | 有限流前处理 | 任务收益 |
+| 查看渠道 | 模型和设置可注册 | 实际可用率 |
+| 分类额度 | 按单位与到期证据聚合 | 可支付金额或真实账单 |
+| 恢复账号 | 保护坏代及有效备份条件 | 跨平台实际恢复 |
 
-> **思考**：[Q02](#research-q02) 活跃凭据、备份与系统访问范围如何区分？
+> **思考**：模式切换返回值不能证明异步模型目录就绪。源账号与实际费用仍须核对，活动账号记录与密码备份是不同保护边界。[Q02](#research-q02) [Q04](#research-q04)
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q01](#research-q01) 统一发现和组合入口，有限流前容错。
+> **亮点**：宿主模型与设置实际连通，并分开保留积分、Token、请求和自定义单位。切换 Magpie 前有配对与健康状态检查。[Q01](#research-q01) [Q02](#research-q02) [Q03](#research-q03)
 
-模型目录、拒绝分类与持久安全分开核查。
+公共设置入口包容模式和渠道变化，安装根包与切换后端是两步。坏代保护、验证上一代与加密导出各自解决不同问题。[Q02](#research-q02) [Q04](#research-q04)
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-[Q02](#research-q02) 活跃凭据、备份与系统访问范围如何区分？
+模式切换返回值不能证明异步模型目录就绪。源账号与实际费用仍须核对，活动账号记录与密码备份是不同保护边界。[Q02](#research-q02) [Q04](#research-q04)
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-[Q03](#research-q03) 多来源操作者可观察。
+先观察一个已获授权的模型账号，核对单位、目录就绪及原服务账单。信息不一致时恢复原入口。[Q05](#research-q05)
 
 <a id="detail-section-7"></a>
 
@@ -109,18 +119,18 @@
 
 **核查状态**：已检查源码。
 
-固定源码静读，跨平台与调用未验。
+固定源码核实代表性模型接线和额度分类，现场可用性、成本及回退效果未独立验证。
 
-- 已检查：作者 README、包清单、源码路径 package.json、src/account-store.ts、src/adapter.ts、src/aggregate.ts、src/backup-store.ts、src/file-perms.ts、src/index.ts、src/relay.ts、src/scheduler.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 src/index.ts、src/client/index.tsx、src/shim.ts、src/backend/mode-controller.ts、CHANGELOG.md、src/client/quota-aggregate.ts、src/account-store.ts、src/client/backup-crypto.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：固定插件中已有授权的普通用法及本地防护。
-- 下一步：只读固定源码。
+- 边界：固定源码的宿主、账户与额度代表性路径。无实际账号调度、服务验证、宿主运行或供应商政策判定。
+- 下一步：使用单一明确授权账号，在匹配宿主验证普通请求、额度时效和退出，不扩展账号权限或自动任务。
 
 **分析版本**
 
 - **仓库**：[XDTrees/dsh-xdpool](https://github.com/XDTrees/dsh-xdpool)
-- **版本号**：3.0.7（[固定提交 81cb4e0](https://github.com/XDTrees/dsh-xdpool/tree/81cb4e0fa08d4ee46eac9d9308c09a13844cf7ae)）
-- **版本日期**：2026-11-24（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：3.3.1（[固定提交 783cc7b](https://github.com/XDTrees/dsh-xdpool/tree/783cc7bc26c968f774d1ddc2f96c007e7b567e42)）
+- **版本日期**：2026-12-07（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -128,9 +138,9 @@
 
 <a id="innovation"></a>
 
-[Q03](#research-q03) 聚合可减少多来源管理时间。
+把单位、更新时间、账号归属和就绪状态同时可见，可能减少使用者将不同渠道余额误认成实际可花金额。就同一授权任务核对误判和真实账单。[Q05](#research-q05)
 
-只读固定源码。
+使用单一明确授权账号，在匹配宿主验证普通请求、额度时效和退出，不扩展账号权限或自动任务。
 
 <a id="detail-section-9"></a>
 
@@ -143,607 +153,556 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .ts | test | 166 | 28368 | 19670 | 6489 | — |
-| .tsx | source | 35 | 23771 | 17186 | 6211 | — |
-| .ts | source | 164 | 67798 | 40347 | 25239 | — |
-| .mjs | source | 75 | 8819 | 5970 | 2549 | — |
-| .md | source | 5 | 3142 | — | — | 70809 |
-| .js | source | 3 | 74423 | 59563 | 15851 | — |
+| .ts | test | 224 | 36571 | 26090 | 7572 | — |
+| .tsx | source | 38 | 28890 | 21676 | 6688 | — |
+| .ts | source | 195 | 81374 | 49844 | 28684 | — |
+| .mjs | source | 75 | 8823 | 5972 | 2551 | — |
+| .md | source | 22 | 6395 | — | — | 133079 |
+| .js | source | 3 | 83340 | 66111 | 18263 | — |
 
 </details>
 
 **活跃度**
 
-[![近30天关闭 87](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=87&color=737b86&logo=github)](https://github.com/XDTrees/dsh-xdpool/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-02T03%3A14%3A18.784Z..2026-12-02T03%3A14%3A18.784Z)
+[![Issue 未关闭 22](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=22&color=737b86&logo=github)](https://github.com/XDTrees/dsh-xdpool/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 76](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=76&color=737b86&logo=github)](https://github.com/XDTrees/dsh-xdpool/issues?q=is%3Aissue+created%3A2026-11-10T01%3A53%3A02.131Z..2026-12-10T01%3A53%3A02.131Z) [![近30天关闭 126](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=126&color=737b86&logo=github)](https://github.com/XDTrees/dsh-xdpool/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-10T01%3A53%3A02.131Z..2026-12-10T01%3A53%3A02.131Z)
 
-暂未获取：Issue 未关闭、近30天新建。
 
-统计日期：2026-12-02。
+
+统计日期：2026-12-10。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：以正式旧稿 74a80b6 的 Q01–Q03 对照 81cb4e0，核查固定目录、有限拒绝及敏感数据分层。
+**插件研究总目标**：已有受支持账号并获准直接使用其 API 的 DSH 操作者，何时能从同一入口核对模型路线、额度和恢复状态？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 账号池更新改变了什么模型使用流程？
+### Q01 · 本地池接进宿主之后如何理解模型及结果？
 
-**研究主题**：场景与需求、贡献与相对优势、功能与机制
-
-#### 完整回答
-
-把已有账号池、聚合厂商与用户配置的组合接到 DSH 模型发现，分别发布有厂商来源的模型和组合条目。聚合适配对响应建立之前特定拒绝作有限重试。旧 WorkBuddy 池的有限容错未证明流中断后透明复原；在新聚合路径也未见能支持此结论的证据。调用受上游授权、接口和费用约束。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[src/index.ts:2731-2764](https://github.com/XDTrees/dsh-xdpool/blob/81cb4e0fa08d4ee46eac9d9308c09a13844cf7ae/src/index.ts#L2731-L2764)
-
-宿主注册模型发现
-
-<details>
-<summary>查看原文（34行）</summary>
-
-```text
-        // The model picker asks the host for a provider's catalog; answering
-        // here (rather than only from the adapter's static snapshot) is what
-        // makes a saved selection visible without a restart. Each region answers
-        // from its own catalog — the two gateways do not advertise the same
-        // roster, so one shared list would serve the wrong models to one of them.
-        ctx.llm.registerModelDiscovery(XDPOOL_SETTINGS_NS, async (request: { provider?: string }) => {
-          // The free lane's mapper: the picker asks for a flat shape and the
-          // roster already carries the fields it wants. Narrowed rather than cast
-          // so a new field on the row has to be accounted for.
-          if (request.provider === XDPOOL_FREE_PROVIDER) {
-            return freeCatalog.current().map(row => ({
-              id: row.modelId,
-              name: row.name,
-              contextWindow: row.contextWindow,
-              maxTokens: row.maxOutput,
-              inputModalities: row.vision ? ['text', 'image'] : ['text'],
-            }))
-          }
-          if (request.provider === XDPOOL_AGGREGATE_PROVIDER) {
-            // Both row kinds answer here: a chain is a route the user can pick
-            // directly, so hiding it from the picker would make it reachable only
-            // by typing its id. The shared fields are read off a union rather than
-            // cast, so a new field on either kind has to be accounted for.
-            return aggregateCatalog.current().map(row => ({
-              id: row.id,
-              name: row.name,
-              contextWindow: row.contextWindow,
-              maxTokens: row.maxOutputTokens,
-              inputModalities: row.supportsImages ? ['text', 'image'] : ['text'],
-            }))
-          }
-          if (request.provider !== XDPOOL_PROVIDER
-            && request.provider !== XDPOOL_GLOBAL_PROVIDER) return []
-          const region = request.provider === XDPOOL_GLOBAL_PROVIDER ? 'global' : 'cn'
-```
-
-</details>
-
-**依据 2 · 源码核查**：[src/adapter.ts:359-389](https://github.com/XDTrees/dsh-xdpool/blob/81cb4e0fa08d4ee46eac9d9308c09a13844cf7ae/src/adapter.ts#L359-L389)
-
-单厂商和组合映射到 DSH
-
-<details>
-<summary>查看原文（31行）</summary>
-
-```text
- * different kind of record, not a differently-populated pool row.
- */
-export function createWorkBuddyAdapter(options: WorkBuddyAdapterOptions): WorkBuddyAdapter {
-  const { shim, catalog } = options
-  const providerId = options.providerId ?? XDPOOL_PROVIDER
-  const displayName = options.displayName ?? 'XD Pool'
-  const aggregateCatalog = isAggregateCatalog(catalog)
-  const extraRows = options.extraRows
-  const buildModels = (): Model<Api>[] => {
-    /**
-     * No account, no catalogue — issue #204. Answered before anything else so a
-     * machine that never signed in shows no group at all rather than a list of
-     * models that cannot answer.
-     */
-    if (options.hasAccounts?.() === false) return []
-    const baseUrl = `${shim.baseUrl()}/v1`
-    if (extraRows !== undefined) {
-      return (extraRows() ?? []).map(row => toExtraLaneModel(row, baseUrl, providerId))
-    }
-    if (aggregateCatalog) {
-      // Narrowed per set on purpose: a third-party row and a chain row are
-      // different records with different fields, and pushing both through one
-      // mapper is what would let a chain row claim a provider it has none of.
-      return [
-        ...catalog.providerRows().map(row => toAggregateModel(row, baseUrl, providerId)),
-        ...catalog.comboRows().map(row => toComboModel(row, baseUrl, providerId)),
-      ]
-    }
-    /**
-     * The models this provider LISTS — the user's tick boxes, nothing else.
-     *
-```
-
-</details>
-
-**依据 3 · 源码核查**：[src/aggregate.ts:860-900](https://github.com/XDTrees/dsh-xdpool/blob/81cb4e0fa08d4ee46eac9d9308c09a13844cf7ae/src/aggregate.ts#L860-L900)
-
-可重试类别只覆盖建立响应前的特定拒绝
-
-<details>
-<summary>查看原文（41行）</summary>
-
-```text
-     * Only the request-credential classes retry — `soft_rate` (429) and
-     * `session_dead` (401). A `client` (400), `not_found` (404), `hard_credit`
-     * (402) or `server` (5xx) failure is about the request or the account balance
-     * and would fail identically on every key, so retrying would only multiply the
-     * wait. Keys are tried in order and each at most once, so the attempt count is
-     * bounded by how many the user pasted.
-     */
-    const keys = resolved.apiKeys.length === 0 ? [''] : resolved.apiKeys
-    let response!: Response
-    let usedKey = resolved.apiKey
-    for (const [index, key] of keys.entries()) {
-      usedKey = key
-      // The provider's own headers, with THIS key swapped in. `defaultHeaders`
-      // produced the map for key 0, so the credential entry is replaced rather
-      // than the whole map rebuilt (which would drop a `user-agent` or an
-      // `anthropic-beta` the provider declared).
-      const headers: Record<string, string> = { ...resolved.headers, accept: 'text/event-stream' }
-      if (resolved.apiKey !== '') {
-        for (const [name, value] of Object.entries(headers)) {
-          if (value === resolved.apiKey) headers[name] = key
-        }
-      }
-      response = await fetch(resolved.chatUrl, {
-        method: 'POST',
-        headers,
-        body: bodyText,
-        redirect: 'error',
-        signal: controller.signal,
-      })
-      if (response.ok) break
-      const retryAfter = retryAfterMs(response)
-      const refusal = await response.text().catch(() => '')
-      const failure = classifyUpstream(response.status, refusal, retryAfter, key)
-      const rotatable = failure.kind === 'soft_rate' || failure.kind === 'session_dead'
-      if (!rotatable || index === keys.length - 1) throw failure
-    }
-    if (response.body === null) throw new AggregateError('server', 'the provider returned no body', response.status)
-    const head = await readSseHead(response.body, controller.signal, timeoutMs)
-    if (head.shape === 'empty') throw new AggregateError('server', 'the provider returned no body', response.status)
-    if (head.shape === 'sse') {
-      // Raw payloads, straight through: the wire's own decoder reads them, so
-```
-
-</details>
-
-#### 缺口
-
-- 无真实授权调用记录
-  **影响**：目录覆盖和容错收益不明
-  **进一步探讨**：同模型、同任务对照宿主与聚合目录
-
-<a id="research-q02"></a>
-
-<a id="detail-section-12"></a>
-
-### Q02 · 活跃账号、备份及两个可选功能会带来哪些治理成本？
-
-**研究主题**：功能与机制、工程质量与复用、缺陷与关键质疑
+**研究主题**：场景与需求、功能与机制、贡献与相对优势
 
 #### 完整回答
 
-活跃账号仍写明文 JSON，经临时文件原子替换。现版设置类 Unix 所有者权限，已存在路径的 chmod 仅尽力，Windows 依赖环境 ACL。独立备份保存通过密文封套检查的对象并有保留轮换；这保护范围与活跃账号不同。旧文件、备份副本和有效权限都需核实。
-
-可选局域网网关与自动化仍在。网关无保存设置时关闭并选回环地址。只有显式开启且监听配置有效时才建监听；单独校验网关访问凭据和请求范围。网关自身以 HTTP 监听，密钥保护不能替代传输保密或网络隔离。停用关闭额外监听及连接。积分自动化计时器随宿主启动、默认关闭，定时循环在未启用时直接退出，卸载停止计时。启用涉及使用已授权账号写远端状态，停止计时不撤回已发生的写入。主池观察仍限本地小样，网关与自动化是否采用须另确认，并核对上游规则和实际副作用。
+它将符合条件的现有模型服务通过 DSH 适配器展示，并在宿主设置里提供账号和渠道视图。原本按供应商在各自客户端或适配器核对模型与身份的操作者，可在 DSH 当前会话保留一处选择入口。多个地区以及聚合线路有各自注册，不应仅看菜单名称推断实际身份和服务能力。对配置了模型组的渠道，有一条复用宿主单模型路径的分支，会缓冲候选的输出并在终态后提交，以免一个失败模型的部分响应与别的模型拼成一条内容。正常空回答也可能是合法响应，程序不会仅因没有肉眼可见文字就换一个模型。对这种渠道，宿主记录可以有模型与通道，但未必报告实际账号。因此本次能核实的是模型目录、部分输出边界和渠道记录，无法确认所有显示项上游均可用。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/account-store.ts:108-124](https://github.com/XDTrees/dsh-xdpool/blob/81cb4e0fa08d4ee46eac9d9308c09a13844cf7ae/src/account-store.ts#L108-L124)
+**依据 1 · 源码核查**：[src/index.ts:2929-2940](https://github.com/XDTrees/dsh-xdpool/blob/783cc7bc26c968f774d1ddc2f96c007e7b567e42/src/index.ts#L2929-L2940)
 
-活跃账号 JSON 和原子替换
+地区与聚合模型分别注册。
 
 <details>
-<summary>查看原文（17行）</summary>
+<summary>查看原文（12行）</summary>
 
 ```text
-export async function saveStoredAccounts(path: string, accounts: readonly WorkBuddyAccount[]): Promise<void> {
-  const stored: StoredAccount[] = accounts.map(account => ({
-    id: account.id,
-    label: account.label,
-    credential: account.credential,
-    savedAtMs: Date.now(),
-  }))
-  const document = JSON.stringify({ version: 1, accounts: stored }, null, 2) + '\n'
-  // Owner-only: this file carries `accessToken` / `refreshToken` verbatim, and a
-  // plain writeFile leaves it at the process umask (typically 0644, readable by
-  // every other user on the host). The mode is applied when the TEMP file is
-  // created, so the rename carries it to the destination — no window where the
-  // real path exists with the old permissions.
-  await ensureSecretDir(join(path, '..'))
-  const tmp = `${path}.tmp`
-  await writeSecretFile(tmp, document)
-  await rename(tmp, path)
+          releaseAdapterCn = ctx.llm.registerAdapter(
+            [POOL_PROVIDER_BY_REGION.cn],
+            adaptersByRegion.cn.adapter,
+          )
+          releaseAdapterGlobal = ctx.llm.registerAdapter(
+            [POOL_PROVIDER_BY_REGION.global],
+            adaptersByRegion.global.adapter,
+          )
+          releaseAdapterAggregate = ctx.llm.registerAdapter(
+            [XDPOOL_AGGREGATE_PROVIDER],
+            adaptersByRegion.aggregate.adapter,
+          )
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[src/file-perms.ts:36-91](https://github.com/XDTrees/dsh-xdpool/blob/81cb4e0fa08d4ee46eac9d9308c09a13844cf7ae/src/file-perms.ts#L36-L91)
+**依据 2 · 源码核查**：[src/client/index.tsx:143-157](https://github.com/XDTrees/dsh-xdpool/blob/783cc7bc26c968f774d1ddc2f96c007e7b567e42/src/client/index.tsx#L143-L157)
 
-POSIX 权限及尽力收紧
-
-<details>
-<summary>查看原文（56行）</summary>
-
-```text
-
-/** Owner-only, for a file that holds a secret. */
-const SECRET_FILE_MODE = 0o600
-/** Owner-only, for the directory that holds them. */
-const SECRET_DIR_MODE = 0o700
-
-/**
- * True on a platform where POSIX modes are meaningful.
- *
- * Computed through a `typeof process` guard rather than read straight off the
- * global: this module is host-only in intent, but `store.ts` imports it and the
- * browser bundle imports `store.ts` for its row types, so the module body DOES
- * get bundled for the browser. A bare `process.platform` there throws
- * `ReferenceError: process is not defined` at first render — and it is the kind
- * of failure that only shows up in the packaged app.
- */
-const POSIX = typeof process === 'undefined' ? false : process.platform !== 'win32'
-
-/**
- * Create the directory a secret lives in, owner-only.
- *
- * `recursive` so a fresh install works, and the mode applies to every directory
- * this call creates. An existing directory keeps its mode — `mkdir` does not
- * change what is already there — so `chmod` runs too, best-effort: tightening a
- * directory that a previous version created permissively is exactly the case
- * worth fixing, and a failure is not worth aborting a save over.
- */
-export async function ensureSecretDir(dir: string): Promise<void> {
-  await mkdir(dir, { recursive: true, ...POSIX ? { mode: SECRET_DIR_MODE } : {} })
-  if (!POSIX) return
-  try {
-    await chmod(dir, SECRET_DIR_MODE)
-  } catch {
-    // A directory we do not own, or a filesystem without modes. The file mode
-    // below is the protection that matters; a directory that cannot be tightened
-    // must not fail the write.
-  }
-}
-
-/**
- * Write `contents` to `path` with owner-only permissions.
- *
- * Not atomic on its own — callers that need the crash-safe temp+rename dance keep
- * doing it and just route the temp write through here, which is why the mode is
- * applied at creation: the rename then carries it to the final file.
- */
-export async function writeSecretFile(path: string, contents: string): Promise<void> {
-  await writeFile(path, contents, POSIX ? { encoding: 'utf8', mode: SECRET_FILE_MODE } : 'utf8')
-  if (!POSIX) return
-  try {
-    // Covers a destination that already existed with looser permissions, and a
-    // filesystem that ignored the creation mode.
-    await chmod(path, SECRET_FILE_MODE)
-  } catch {
-    // Best effort, as above.
-  }
-```
-
-</details>
-
-**依据 3 · 源码核查**：[src/backup-store.ts:137-157](https://github.com/XDTrees/dsh-xdpool/blob/81cb4e0fa08d4ee46eac9d9308c09a13844cf7ae/src/backup-store.ts#L137-L157)
-
-只写通过密文信封检查的备份对象并轮换
-
-<details>
-<summary>查看原文（21行）</summary>
-
-```text
-export async function saveBackup(
-  envelope: unknown,
-  accounts: number,
-  dir: string = backupsDir(),
-): Promise<StoredBackup> {
-  if (!isEnvelope(envelope)) throw new Error('not an encrypted backup envelope')
-  const count = Number.isFinite(accounts) && accounts >= 0 ? Math.min(Math.trunc(accounts), 999_999) : 0
-  const ms = Date.now()
-  const id = `${String(ms)}-${randomBytes(3).toString('hex')}`
-  const text = JSON.stringify(envelope, null, 2)
-  await ensureSecretDir(dir)
-  const target = join(dir, `${id}.a${String(count)}.json`)
-  const temp = `${target}.tmp`
-  await writeSecretFile(temp, text)
-  await rename(temp, target)
-  // 超出上限就删最旧的。
-  const all = await listBackups(dir)
-  for (const extra of all.slice(MAX_BACKUPS)) {
-    await deleteBackup(extra.id, dir).catch(() => false)
-  }
-  return { id, createdAt: new Date(ms).toISOString(), size: Buffer.byteLength(text), accounts: count }
-```
-
-</details>
-
-**依据 4 · 源码核查**：[src/index.ts:139-148](https://github.com/XDTrees/dsh-xdpool/blob/81cb4e0fa08d4ee46eac9d9308c09a13844cf7ae/src/index.ts#L139-L148)
-
-可选网关默认关闭及回环
-
-<details>
-<summary>查看原文（10行）</summary>
-
-```text
-function relaySettingsOf(store: AggregateStore): RelaySettings {
-  const saved = store.relay ?? {}
-  const host = RELAY_HOSTS.includes(saved.host ?? '') ? saved.host ?? RELAY_HOSTS[0] ?? '127.0.0.1' : RELAY_HOSTS[0] ?? '127.0.0.1'
-  return {
-    enabled: saved.enabled === true,
-    host,
-    port: saved.port ?? RELAY_DEFAULT_PORT,
-    key: saved.key ?? '',
-  }
-}
-```
-
-</details>
-
-**依据 5 · 源码核查**：[src/relay.ts:301-311](https://github.com/XDTrees/dsh-xdpool/blob/81cb4e0fa08d4ee46eac9d9308c09a13844cf7ae/src/relay.ts#L301-L311)
-
-网关以 HTTP 创建监听
-
-<details>
-<summary>查看原文（11行）</summary>
-
-```text
-  const start = (host: string, port: number): Promise<void> =>
-    new Promise<void>(resolve => {
-      const next = createServer(handle)
-      const fail = (error: unknown): void => {
-        const raw = error instanceof Error ? error.message : String(error)
-        bindError = explainBindFailure(raw, host, port)
-        logger?.warn(`xdpool relay: cannot bind ${host}:${port} — ${raw}`)
-        next.close(() => resolve())
-      }
-      next.once('error', fail)
-      next.listen(port, host, () => {
-```
-
-</details>
-
-**依据 6 · 源码核查**：[src/relay.ts:340-356](https://github.com/XDTrees/dsh-xdpool/blob/81cb4e0fa08d4ee46eac9d9308c09a13844cf7ae/src/relay.ts#L340-L356)
-
-关闭与鉴权及请求范围
-
-<details>
-<summary>查看原文（17行）</summary>
-
-```text
-    // Switch before key: a disabled relay holds no listener, so this only fires
-    // for a request already in flight when the user turned it off — and there,
-    // 503 says "off" where a 401 would tell the client its key is stale and
-    // prompt for one that would not help.
-    if (!settings.enabled) {
-      writeJson(res, 503, 'relay_disabled', 'the XD Pool LAN relay is switched off')
-      return
-    }
-    if (!keyMatches(bearerOf(req), settings.key)) {
-      writeJson(res, 401, 'relay_unauthorized', 'a valid XD Pool relay key is required')
-      return
-    }
-    const path = (req.url ?? '').split('?')[0] ?? ''
-    if (!RELAY_FORWARDED_PATHS.has(path)) {
-      writeJson(res, 404, 'relay_no_route', `${path} is not a path this relay forwards`)
-      return
-    }
-```
-
-</details>
-
-**依据 7 · 源码核查**：[src/relay.ts:411-425](https://github.com/XDTrees/dsh-xdpool/blob/81cb4e0fa08d4ee46eac9d9308c09a13844cf7ae/src/relay.ts#L411-L425)
-
-按启用状态创建或关闭监听
+账号池设置实际挂入宿主插槽。
 
 <details>
 <summary>查看原文（15行）</summary>
 
 ```text
-  const sync = async (): Promise<void> => {
-    const settings = settingsOf()
-    const target = bindTarget(settings)
-    if (!settings.enabled || target === undefined) {
-      await stop()
-      bindError =
-        settings.enabled && target === undefined
-          ? `port ${settings.port} is not a port this relay can bind`
-          : ''
-      return
+    ctx.slots.inject('settings.section', () => ctx.slots.register({
+      name: 'settings.section',
+      id: 'xdpool',
+      // Sorted after the built-in pages (General 0 / Models 10 / Plugins 15 /
+      // presets 20 / market 40) so the pool sits with the other community
+      // pages rather than pushing a first-party one down.
+      order: 440,
+      // A thunk, not the resolved string: the shell re-reads it on every
+      // projection, so the nav row follows a locale change without this entry
+      // re-registering.
+      label: () => t('row.navLabel'),
+      inject: (): Partial<PoolCardInjected> => settingsScope === undefined
+        ? { t }
+        : { t, settingsScope },
+    }, MagpieAwareCard))
+```
+
+</details>
+
+**依据 3 · 源码核查**：[src/shim.ts:1310-1334](https://github.com/XDTrees/dsh-xdpool/blob/783cc7bc26c968f774d1ddc2f96c007e7b567e42/src/shim.ts#L1310-L1334)
+
+组合中登录渠道沿用宿主适配器，先缓冲结果。
+
+<details>
+<summary>查看原文（25行）</summary>
+
+```text
+       * A 扫码登录 channel member, served by the HOST's adapter registry.
+       *
+       * This is the branch that makes a chain able to name TRAE / Qoder /
+       * CodeBuddy at all. It goes through `channels.turn`, the same seam the
+       * single-model path uses, so the credential, endpoint and wire dialect are
+       * the host's problem rather than ours — and the model a chain reaches is
+       * literally the one the picker shows.
+       *
+       * Frames are BUFFERED like every other member (`frames.push`, written only on
+       * success): "retry only before any visible content" is what the chain
+       * promises, and streaming straight to the socket here would leave two models'
+       * text spliced together on screen when a later member answered.
+       */
+      if (member.host === true) {
+        if (channels === undefined) {
+          last = { kind: 'combo_config', status: 503, message: `member ${member.modelId} needs the login-channel lane, which this build does not mount` }
+          noteSwitch(member.modelId, 'combo_config', 503)
+          continue
+        }
+        const channelTarget = channels.resolve(member.modelId)
+        if (channelTarget === undefined) {
+          last = { kind: 'combo_config', status: 400, message: `member ${member.modelId} is not a resolvable channel model id` }
+          noteSwitch(member.modelId, 'combo_config', 400)
+          continue
+        }
+```
+
+</details>
+
+**依据 4 · 源码核查**：[src/shim.ts:1394-1424](https://github.com/XDTrees/dsh-xdpool/blob/783cc7bc26c968f774d1ddc2f96c007e7b567e42/src/shim.ts#L1394-L1424)
+
+空响应不自动改道，保留渠道但账号字段可能为空。
+
+<details>
+<summary>查看原文（31行）</summary>
+
+```text
+          /**
+           * An empty answer is still an ANSWER.
+           *
+           * The reference router settled this and it is right: a model that replied
+           * with nothing visible has responded, so falling through to the next
+           * member would silently substitute a different model over a legitimate
+           * (if unhelpful) result. The terminal frame is therefore always emitted,
+           * whether or not anything preceded it.
+           */
+          hostFrames.push(frameOf({}, finishReason))
+        } catch (error: unknown) {
+          const message = error instanceof Error ? error.message : String(error)
+          const kind = error instanceof ChannelRequestError ? 'client' : 'server'
+          last = {
+            kind,
+            status: kind === 'client' ? 400 : 502,
+            message: `channel ${channelTarget.channel}: ${message}`,
+          }
+          noteSwitch(member.modelId, kind, last.status)
+          continue
+        }
+        // Buffered payloads become the response, exactly as the aggregate branch
+        // does below.
+        // A sign-in channel member answered. The account stays empty: its adapter
+        // picked one from the vendor account pool and does not report which.
+        noteSessionRoute(sessionId, {
+          channel: channelTarget.channel,
+          region: '',
+          model: member.modelId,
+          account: '',
+        })
+```
+
+</details>
+
+<a id="research-q02"></a>
+
+<a id="detail-section-12"></a>
+
+### Q02 · Magpie 模式切换与本地回退怎样发生？
+
+**研究主题**：功能与机制、依赖、兼容与流程、缺陷与关键质疑
+
+#### 完整回答
+
+根包用模式控制器选择本地实现或 Magpie 子实例。同一活动模式的重复切换直接返回，已有切换未完成则返回忙。切换到 Magpie 前，通过控制接口核对此配置已经配对且后端在线，前置检查失败会保留本地。正式切换时先卸载旧子实例、再尝试挂载新实例；同步挂载失败会尝试恢复旧实例，但旧实例恢复也可能失败。宿主入口里的 Magpie 初始化本身是异步执行，错误在回调内部记录。因此界面收到模式切换成功，仍应单独检查模型目录和数据面请求真正就绪。依据是实际宿主挂载方式，而不是把控制器注释中的原子性承诺当作现场结果。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[src/index.ts:921-958](https://github.com/XDTrees/dsh-xdpool/blob/783cc7bc26c968f774d1ddc2f96c007e7b567e42/src/index.ts#L921-L958)
+
+真实入口创建控制器，异步挂载 Magpie 并单独记录初始化异常。
+
+<details>
+<summary>查看原文（38行）</summary>
+
+```text
+export function apply(ctx: Context, config: Config = {}): void {
+  /*
+   * Volatile settings fields arrive as `{ get(): T }` on newer hosts. The
+   * branch below runs before `current()` exists, so peel the references here;
+   * otherwise a saved `magpieMode: true` would read as an object and silently
+   * boot the Local lane instead.
+   */
+  const earlyConfig = unwrapVolatileDeep(config)
+  const rootFiber = ctx.fiber
+  const controller = createModeController({
+    initialMode: earlyConfig.magpieMode === true ? 'magpie' : 'local',
+    getControlUrl: () => unwrapVolatileDeep(config).magpieControlUrl,
+    mountLane: (mode) => {
+      if (mode === 'magpie') {
+        return ctx.plugin((childCtx) => {
+          void applyMagpieMode(childCtx, { ...unwrapVolatileDeep(config), magpieMode: true }).catch((error: unknown) => {
+            childCtx.logger.warn(`dsh-xdpool: Magpie 模式异常退出：${error instanceof Error ? error.message : String(error)}`)
+          })
+        })
+      }
+      return ctx.plugin((childCtx) => {
+        applyLocalLane(childCtx, config, rootFiber)
+      })
+    },
+    onModeChanged: (mode) => {
+      ctx.logger.info(`dsh-xdpool: 运行模式已切换为 ${mode === 'magpie' ? 'Magpie 模式' : 'Local 模式'}`)
+    },
+  })
+  controller.start()
+  ctx.effect(() => () => { controller.dispose() })
+  ctx.inject(['webServer'], (webCtx) => {
+    const disposeRoute = webCtx.webServer.register({
+      kind: 'exact',
+      path: POOL_MODE_PATH,
+      handler: createModeRouteHandler(controller),
+    })
+    webCtx.effect(() => disposeRoute)
+  })
+```
+
+</details>
+
+**依据 2 · 源码核查**：[src/backend/mode-controller.ts:118-154](https://github.com/XDTrees/dsh-xdpool/blob/783cc7bc26c968f774d1ddc2f96c007e7b567e42/src/backend/mode-controller.ts#L118-L154)
+
+当前模式、并发切换、后端健康和配对判断。
+
+<details>
+<summary>查看原文（37行）</summary>
+
+```text
+    if (target === activeMode) {
+      return { ok: true, mode: activeMode, unchanged: true }
     }
-    if (satisfied(target.host, target.port)) return
-    await stop()
-    await start(target.host, target.port)
-  }
-```
-
-</details>
-
-**依据 8 · 源码核查**：[src/index.ts:663-672](https://github.com/XDTrees/dsh-xdpool/blob/81cb4e0fa08d4ee46eac9d9308c09a13844cf7ae/src/index.ts#L663-L672)
-
-积分自动化默认开关与远端活动范围
-
-<details>
-<summary>查看原文（10行）</summary>
-
-```text
-const automationSchema = z.object({
-  enabled: z.boolean().default(false).description('Run the daily points automation'),
-  checkinHours: z.array(z.number().step(1).min(0).max(23)).description('Local hours for the daily check-in'),
-  reportHours: z.array(z.number().step(1).min(0).max(23)).description('Local hours for the activity report (runs before tasks)'),
-  taskHours: z.array(z.number().step(1).min(0).max(23)).description('Local hours for task enrolment and claiming'),
-  streakHours: z.array(z.number().step(1).min(0).max(23)).description('Local hours for streak redemption'),
-  travelHours: z.array(z.number().step(1).min(0).max(23)).description('Local hours for the buddy travel loop'),
-  compensationHours: z.array(z.number().step(1).min(0).max(23)).description('Local hours for the outage-compensation claim'),
-  exhaustCooldownMs: z.number().step(1).min(1000).description('How long a spent account rests, in milliseconds'),
-})
-```
-
-</details>
-
-**依据 9 · 源码核查**：[src/index.ts:1575-1587](https://github.com/XDTrees/dsh-xdpool/blob/81cb4e0fa08d4ee46eac9d9308c09a13844cf7ae/src/index.ts#L1575-L1587)
-
-卸载关闭监听与调度器
-
-<details>
-<summary>查看原文（13行）</summary>
-
-```text
-  ctx.effect(() => () => {
-    stopped = true
-    // Before the shim it points at: a relay must not outlive the listener it
-    // forwards to, or it keeps accepting requests it can only answer with 502.
-    void relay.close()
-    void shims.cn.close()
-    void shims.global.close()
-    // The scheduler holds a timer; stop it before the shims so a tick in flight
-    // cannot reach an upstream client whose base has already gone.
-    core.scheduler.stop()
-    // Same reason: the Doubao automation holds a timer, and a pass filing a claim after the
-    // plugin is gone would report into nothing.
-    doubaoAutomation.stop()
-```
-
-</details>
-
-**依据 10 · 源码核查**：[src/index.ts:2264-2267](https://github.com/XDTrees/dsh-xdpool/blob/81cb4e0fa08d4ee46eac9d9308c09a13844cf7ae/src/index.ts#L2264-L2267)
-
-宿主启动计时器，与已启用不同
-
-```text
-  // Start the automation last, once every runtime object exists: a tick firing
-  // immediately must not find a half-applied core. The scheduler no-ops while
-  // `enabled` is false, so this is safe on an install that never opened the card.
-  core.scheduler.start()
-```
-
-**依据 11 · 源码核查**：[src/scheduler.ts:959-972](https://github.com/XDTrees/dsh-xdpool/blob/81cb4e0fa08d4ee46eac9d9308c09a13844cf7ae/src/scheduler.ts#L959-L972)
-
-定时任务的关闭与忙碌保护
-
-<details>
-<summary>查看原文（14行）</summary>
-
-```text
-  private async tick(): Promise<void> {
-    if (!this.enabled || this.stopped || this.busy) return
-    this.busy = true
+    if (switching) {
+      return {
+        ok: false,
+        mode: activeMode,
+        error: { code: 'busy', message: '正在切换运行模式，请稍候。' },
+      }
+    }
+    switching = true
+    const prevMode = activeMode
     try {
-      const now = this.now()
-      const slot = slotKey(now)
-      const today = dayKey(now)
-      for (const kind of JOB_KINDS) {
-        if (this.stopped) return
-        // Throttle only: never start the same job twice inside one clock hour.
-        // This is NOT the schedule ledger — that is `firedSlots`, checked by
-        // `dueSlot` below. Tying the throttle to the ledger is what let a
-        // catch-up run consume a slot it had not actually been scheduled for.
-        if (this.states[kind].lastFiredHour === slot) continue
+      if (target === 'magpie') {
+        const { controlUrl, token } = resolveControlUrl()
+        const probe = await (options.probeMagpie ?? defaultProbeMagpie)(controlUrl, token)
+        if (!probe.online) {
+          return {
+            ok: false,
+            mode: activeMode,
+            error: {
+              code: 'magpie_offline',
+              message: probe.reason ?? 'Magpie Gateway 或 XDPool Bridge 当前离线，已保留 Local 模式。',
+            },
+          }
+        }
+        if (!probe.paired) {
+          return {
+            ok: false,
+            mode: activeMode,
+            error: {
+              code: 'not_paired',
+              message: probe.reason ?? '尚未完成配对，已保留 Local 模式。',
+            },
+          }
+        }
+      }
+```
+
+</details>
+
+**依据 3 · 源码核查**：[src/backend/mode-controller.ts:156-182](https://github.com/XDTrees/dsh-xdpool/blob/783cc7bc26c968f774d1ddc2f96c007e7b567e42/src/backend/mode-controller.ts#L156-L182)
+
+卸载/挂载顺序、同步错误回退及忙状态复位。
+
+<details>
+<summary>查看原文（27行）</summary>
+
+```text
+      // Tear down old lane and mount target lane atomically; roll back on error.
+      const prevLane = activeLane
+      activeLane = undefined
+      try { prevLane?.dispose() } catch {}
+
+      try {
+        activeLane = options.mountLane(target)
+        activeMode = target
+        options.onModeChanged?.(target)
+        return { ok: true, mode: activeMode, prevMode }
+      } catch (mountError) {
+        const message = mountError instanceof Error ? mountError.message : String(mountError)
+        try {
+          activeLane = options.mountLane(prevMode)
+          activeMode = prevMode
+        } catch {}
+        return {
+          ok: false,
+          mode: activeMode,
+          error: {
+            code: 'switch_failed',
+            message: `切换到 ${target === 'magpie' ? 'Magpie' : 'Local'} 模式失败，已回滚至原模式：${message}`,
+          },
+        }
+      }
+    } finally {
+      switching = false
 ```
 
 </details>
 
 #### 缺口
 
-- 未验真实权限与恢复
-  **影响**：旧副本和跨平台隔离效果未知
-  **进一步探讨**：以专用测试配置核验权限、备份和恢复
-- 未验网关实际网络隔离、兼容环境与自动化副作用
-  **影响**：访问范围、预计费用及上游许可仍需确认
-  **进一步探讨**：在隔离环境核对正常授权的访问边界与停用清理
+- Magpie 实例切换、并发和回退未做同版本运行
+  **影响**：不能用返回状态证明数据面就绪
+  **进一步探讨**：在已获授权的测试环境单独核对模式、目录和一个小请求
 
 <a id="research-q03"></a>
 
 <a id="detail-section-13"></a>
 
-### Q03 · 哪些用户适合观察，如何判断恢复价值？
+### Q03 · 统一额度是否代表总价格？
 
-**研究主题**：依赖、兼容与流程、效果与总成本、采用判断、新假设与验证
+**研究主题**：功能与机制、工程质量与复用、缺陷与关键质疑
 
 #### 完整回答
 
-已有多个已获授权来源且能管理本地敏感数据的操作者可比较原 provider 与聚合目录下同任务结果。须核调用成本、厂商授权、备份和清理；宿主释放 provider 后仍需核对本地账号状态。只需单一稳定来源时原 provider 维护负担较轻。
+统一中心的输入是各渠道和账户上报的资源窗口。客户端首先按结构化单位与资源类型区分积分、Token、请求和自定义单位，旧数据才借助显示名识别，估算 Token 有单独保护以免被并进积分。积分窗口若没有可核验的到期时间和明确长期标记，会留在到期未知项；渠道汇总仍按单位各自汇加，自定义单位按稳定标识分桶。这个设计让用户少做多面板的人工单位分辨。各供应商的积分换算比例、有效期与真实结算可能不同；即使单位显示相同，也不能把跨渠道积分总数直接当成可互换的钱或可继续执行的共同额度。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/aggregate.ts:860-900](https://github.com/XDTrees/dsh-xdpool/blob/81cb4e0fa08d4ee46eac9d9308c09a13844cf7ae/src/aggregate.ts#L860-L900)
+**依据 1 · 作者声明**：[CHANGELOG.md:11-16](https://github.com/XDTrees/dsh-xdpool/blob/783cc7bc26c968f774d1ddc2f96c007e7b567e42/CHANGELOG.md#L11-L16)
 
-可重试类别只覆盖建立响应前的特定拒绝
-
-<details>
-<summary>查看原文（41行）</summary>
+作者将新模式和额度中心列为本次变化。
 
 ```text
-     * Only the request-credential classes retry — `soft_rate` (429) and
-     * `session_dead` (401). A `client` (400), `not_found` (404), `hard_credit`
-     * (402) or `server` (5xx) failure is about the request or the account balance
-     * and would fail identically on every key, so retrying would only multiply the
-     * wait. Keys are tried in order and each at most once, so the attempt count is
-     * bounded by how many the user pasted.
-     */
-    const keys = resolved.apiKeys.length === 0 ? [''] : resolved.apiKeys
-    let response!: Response
-    let usedKey = resolved.apiKey
-    for (const [index, key] of keys.entries()) {
-      usedKey = key
-      // The provider's own headers, with THIS key swapped in. `defaultHeaders`
-      // produced the map for key 0, so the credential entry is replaced rather
-      // than the whole map rebuilt (which would drop a `user-agent` or an
-      // `anthropic-beta` the provider declared).
-      const headers: Record<string, string> = { ...resolved.headers, accept: 'text/event-stream' }
-      if (resolved.apiKey !== '') {
-        for (const [name, value] of Object.entries(headers)) {
-          if (value === resolved.apiKey) headers[name] = key
-        }
-      }
-      response = await fetch(resolved.chatUrl, {
-        method: 'POST',
-        headers,
-        body: bodyText,
-        redirect: 'error',
-        signal: controller.signal,
-      })
-      if (response.ok) break
-      const retryAfter = retryAfterMs(response)
-      const refusal = await response.text().catch(() => '')
-      const failure = classifyUpstream(response.status, refusal, retryAfter, key)
-      const rotatable = failure.kind === 'soft_rate' || failure.kind === 'session_dead'
-      if (!rotatable || index === keys.length - 1) throw failure
-    }
-    if (response.body === null) throw new AggregateError('server', 'the provider returned no body', response.status)
-    const head = await readSseHead(response.body, controller.signal, timeoutMs)
-    if (head.shape === 'empty') throw new AggregateError('server', 'the provider returned no body', response.status)
-    if (head.shape === 'sse') {
-      // Raw payloads, straight through: the wire's own decoder reads them, so
+## [3.3.0](https://github.com/XDTrees/dsh-xdpool/compare/dsh-xdpool-v3.2.0...dsh-xdpool-v3.3.0) (2026-12-07)
+
+
+### Features
+
+* **magpie:** Magpie mode + unified quota center on 3.2.0, with per-unit credit isolation ([#265](https://github.com/XDTrees/dsh-xdpool/issues/265)) ([ab33172](https://github.com/XDTrees/dsh-xdpool/commit/ab33172639e236bb3d626fda6db852aaf75715ec))
+```
+
+**依据 2 · 源码核查**：[src/client/quota-aggregate.ts:231-263](https://github.com/XDTrees/dsh-xdpool/blob/783cc7bc26c968f774d1ddc2f96c007e7b567e42/src/client/quota-aggregate.ts#L231-L263)
+
+确定单位的证据优先级与估算识别。
+
+<details>
+<summary>查看原文（33行）</summary>
+
+```text
+/**
+ * Resolve one window to exactly one unit.
+ *
+ * Evidence order:
+ * 1. an explicit estimated-token resource (safety rule, see invariant 0);
+ * 2. the structured `unit` field Magpie forwards;
+ * 3. `kind` / `resourceType` metadata;
+ * 4. the display name (legacy fallback; the WorkBuddy token pack has no `unit`);
+ * 5. an unrecognised `unit` string stays a vendor custom unit, never credits.
+ */
+export function classifyResourceUnit(
+  w: Pick<RawQuotaWindow, 'unit' | 'name' | 'display' | 'kind' | 'resourceType' | 'estimated' | 'estimate'>,
+): ResourceUnitInfo {
+  const rawUnit = typeof w.unit === 'string' ? w.unit.trim() : ''
+  const name = typeof w.name === 'string' ? w.name : ''
+  const display = typeof w.display === 'string' ? w.display : ''
+  const estimated = w.estimated === true || w.estimate === true
+    || ESTIMATE_RE.test(name) || ESTIMATE_RE.test(display)
+  const nameLooksToken = TOKEN_NAME_RE.test(name)
+  const displayLooksToken = TOKEN_NAME_RE.test(display)
+
+  // Safety rule 0: an explicitly estimated token resource is never credits.
+  if (estimated && (nameLooksToken || displayLooksToken)) {
+    return makeUnit('tokens', rawUnit, true, nameLooksToken ? 'name' : 'display')
+  }
+
+  const fromUnit = unitKindFromKey(normalizeUnitKey(rawUnit))
+  if (fromUnit !== null) return makeUnit(fromUnit, rawUnit, estimated, 'unit')
+
+  const fromMetadata = unitKindFromMetadata(w)
+  if (fromMetadata !== null) return makeUnit(fromMetadata, rawUnit, estimated, 'metadata')
+
+  if (nameLooksToken) return makeUnit('tokens', rawUnit, estimated, 'name')
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[src/account-store.ts:108-124](https://github.com/XDTrees/dsh-xdpool/blob/81cb4e0fa08d4ee46eac9d9308c09a13844cf7ae/src/account-store.ts#L108-L124)
+**依据 3 · 源码核查**：[src/client/quota-aggregate.ts:322-350](https://github.com/XDTrees/dsh-xdpool/blob/783cc7bc26c968f774d1ddc2f96c007e7b567e42/src/client/quota-aggregate.ts#L322-L350)
 
-活跃账号 JSON 和原子替换
+长期与未知到期分开处理。
 
 <details>
-<summary>查看原文（17行）</summary>
+<summary>查看原文（29行）</summary>
 
 ```text
-export async function saveStoredAccounts(path: string, accounts: readonly WorkBuddyAccount[]): Promise<void> {
+  const { total, used, remaining } = resolveAmounts(w)
+  const expiresAt = w.runsOutAt ?? w.resetsAt ?? null
+  const expiresMs = parseTimestamp(expiresAt)
+  const isExpiringSoon = expiresMs !== null && expiresMs >= nowMs && expiresMs <= nowMs + horizonMs
+
+  let expiringSoonAmount = 0
+  let permanentAmount = 0
+  let unknownExpiryAmount = 0
+
+  if (unit.kind === 'credits' && remaining !== null) {
+    const explicitRunsOut = typeof w.runsOut === 'number' && Number.isFinite(w.runsOut) && w.runsOut > 0 ? w.runsOut : null
+    const explicitOutlasts = typeof w.outlasts === 'number' && Number.isFinite(w.outlasts) && w.outlasts > 0 ? w.outlasts : null
+
+    if (explicitRunsOut !== null && isExpiringSoon) {
+      expiringSoonAmount = Math.min(remaining, explicitRunsOut)
+    } else if (isExpiringSoon) {
+      expiringSoonAmount = remaining
+    }
+
+    if (explicitOutlasts !== null) {
+      permanentAmount = Math.min(Math.max(0, remaining - expiringSoonAmount), explicitOutlasts)
+    } else if (w.unlimited === true) {
+      permanentAmount = Math.max(0, remaining - expiringSoonAmount)
+    }
+
+    // Any remaining credits neither timed to expire nor explicitly marked permanent -> unknownExpiry
+    if (expiresMs === null && explicitOutlasts === null && w.unlimited !== true) {
+      unknownExpiryAmount = Math.max(0, remaining - expiringSoonAmount - permanentAmount)
+    }
+```
+
+</details>
+
+**依据 4 · 源码核查**：[src/client/quota-aggregate.ts:745-776](https://github.com/XDTrees/dsh-xdpool/blob/783cc7bc26c968f774d1ddc2f96c007e7b567e42/src/client/quota-aggregate.ts#L745-L776)
+
+用量按单位分别收集及自定义分组。
+
+<details>
+<summary>查看原文（32行）</summary>
+
+```text
+  for (const ch of channels) {
+    if (ch.credits !== null) {
+      hasCredits = true
+      cTotal += ch.credits.total
+      cUsed += ch.credits.used
+      cRem += ch.credits.remaining
+      cExp += ch.credits.expiringSoon
+      cPerm += ch.credits.permanent
+      cUnk += ch.credits.unknownExpiry
+    }
+    if (ch.tokens !== null) {
+      hasTokens = true
+      tTotal += ch.tokens.total
+      tUsed += ch.tokens.used
+      tRem += ch.tokens.remaining
+      if (ch.tokens.includesEstimate) tokensIncludeEstimate = true
+    }
+    if (ch.requests !== null) {
+      hasRequests = true
+      rTotal += ch.requests.total
+      rUsed += ch.requests.used
+      rRem += ch.requests.remaining
+    }
+    for (const entry of ch.others) {
+      const group = otherAgg.get(entry.unit.id)
+        ?? { unit: entry.unit, total: 0, used: 0, remaining: 0, hasAny: false }
+      group.hasAny = true
+      group.total += entry.total
+      group.used += entry.used
+      group.remaining += entry.remaining
+      otherAgg.set(entry.unit.id, group)
+    }
+```
+
+</details>
+
+#### 缺口
+
+- 供应商上报时效及报价未对账
+  **影响**：不能以中心余额替代服务商账单或执行准入
+  **进一步探讨**：抽查已授权账户的中心读数和提供商账单
+
+<a id="research-q04"></a>
+
+<a id="detail-section-14"></a>
+
+### Q04 · 损坏持久记录能否恢复，哪些仍是敏感材料？
+
+**研究主题**：工程质量与复用、缺陷与关键质疑、依赖、兼容与流程
+
+#### 完整回答
+
+活跃账号持久记录与用户导出的密码备份是两个流程。本地读取发现主文件无效时会尝试从经过校验的上一代补齐有效对象，主代保持原样。写侧只有上一代实体实际存在、有效且非空才允许隔离损坏代，再写新数据；否则拒绝替换，要求人工恢复。成功写入使用所有者访问边界，平台实际设置仍需验证。这不意味着活动账号文件的内容已经加密。另有浏览器密码备份实现，在导出生成随机盐和随机向量，以密码派生密钥用认证加密封装。导出因此可以对可携带文件做独立保护，活动状态、旧记录与坏代保留文件仍应按敏感资料处理。撤销账号时也要核对原服务端授权，不能把删除客户端记录等同撤销上游授权。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[src/account-store.ts:226-237](https://github.com/XDTrees/dsh-xdpool/blob/783cc7bc26c968f774d1ddc2f96c007e7b567e42/src/account-store.ts#L226-L237)
+
+读取损坏主代时只采用已校验上一代的有效补充。
+
+<details>
+<summary>查看原文（12行）</summary>
+
+```text
+ * Read valid records with diagnostics. A damaged primary is never rewritten;
+ * a validated previous generation can supply missing records in memory.
+ */
+export async function loadStoredAccounts(path: string, warn: (message: string) => void = message => process.emitWarning(message)): Promise<StoredAccount[]> {
+  const primary = await inspectStore(path)
+  if (primary.safe) return primary.accounts
+  warn('Account store has invalid entries or structure; preserving the original and blocking replacement')
+  const backup = await inspectStore(`${path}.bak`)
+  if (!backup.safe) throw new Error('Account store and backup are invalid; manual recovery required')
+  const merged = new Map(primary.accounts.map(account => [account.id, account]))
+  for (const account of backup.accounts) if (!merged.has(account.id)) merged.set(account.id, account)
+  return [...merged.values()]
+```
+
+</details>
+
+**依据 2 · 源码核查**：[src/account-store.ts:261-296](https://github.com/XDTrees/dsh-xdpool/blob/783cc7bc26c968f774d1ddc2f96c007e7b567e42/src/account-store.ts#L261-L296)
+
+备份门槛、隔离坏代、所有者访问边界及新记录。
+
+<details>
+<summary>查看原文（36行）</summary>
+
+```text
+  let quarantined: string | undefined
+  if (!previous.safe) {
+    const backup = await inspectStore(`${path}.bak`)
+    /**
+     * Rebuilding needs a backup that actually holds something.
+     *
+     * An absent or empty backup would turn "repair" into "replace the user's list with whatever
+     * is in memory", and a damaged file may still be hand-recoverable. Those cases keep refusing.
+     */
+    if (backup.text === undefined || !backup.safe || backup.accounts.length === 0) {
+      throw new Error('Refusing to overwrite an invalid account store; original preserved for recovery')
+    }
+    quarantined = `${path}.corrupt-${new Date().toISOString().replaceAll(':', '-').replaceAll('.', '-')}`
+    await rename(path, quarantined)
+  }
   const stored: StoredAccount[] = accounts.map(account => ({
     id: account.id,
     label: account.label,
@@ -757,88 +716,205 @@ export async function saveStoredAccounts(path: string, accounts: readonly WorkBu
   // created, so the rename carries it to the destination — no window where the
   // real path exists with the old permissions.
   await ensureSecretDir(join(path, '..'))
-  const tmp = `${path}.tmp`
-  await writeSecretFile(tmp, document)
-  await rename(tmp, path)
-```
-
-</details>
-
-**依据 3 · 源码核查**：[src/backup-store.ts:137-157](https://github.com/XDTrees/dsh-xdpool/blob/81cb4e0fa08d4ee46eac9d9308c09a13844cf7ae/src/backup-store.ts#L137-L157)
-
-只写通过密文信封检查的备份对象并轮换
-
-<details>
-<summary>查看原文（21行）</summary>
-
-```text
-export async function saveBackup(
-  envelope: unknown,
-  accounts: number,
-  dir: string = backupsDir(),
-): Promise<StoredBackup> {
-  if (!isEnvelope(envelope)) throw new Error('not an encrypted backup envelope')
-  const count = Number.isFinite(accounts) && accounts >= 0 ? Math.min(Math.trunc(accounts), 999_999) : 0
-  const ms = Date.now()
-  const id = `${String(ms)}-${randomBytes(3).toString('hex')}`
-  const text = JSON.stringify(envelope, null, 2)
-  await ensureSecretDir(dir)
-  const target = join(dir, `${id}.a${String(count)}.json`)
-  const temp = `${target}.tmp`
-  await writeSecretFile(temp, text)
-  await rename(temp, target)
-  // 超出上限就删最旧的。
-  const all = await listBackups(dir)
-  for (const extra of all.slice(MAX_BACKUPS)) {
-    await deleteBackup(extra.id, dir).catch(() => false)
+  if (quarantined === undefined && previous.text !== undefined) await replaceSecret(`${path}.bak`, previous.text)
+  await replaceSecret(path, document)
+  if (quarantined !== undefined) {
+    process.emitWarning(
+      `dsh-xdpool: account store was invalid and has been preserved at ${quarantined}; `
+      + 'the list was rebuilt from the last good backup',
+    )
   }
-  return { id, createdAt: new Date(ms).toISOString(), size: Buffer.byteLength(text), accounts: count }
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[src/index.ts:2714-2739](https://github.com/XDTrees/dsh-xdpool/blob/81cb4e0fa08d4ee46eac9d9308c09a13844cf7ae/src/index.ts#L2714-L2739)
+**依据 3 · 源码核查**：[src/client/backup-crypto.ts:94-110](https://github.com/XDTrees/dsh-xdpool/blob/783cc7bc26c968f774d1ddc2f96c007e7b567e42/src/client/backup-crypto.ts#L94-L110)
 
-注册资源有释放路径
+便携备份的密码派生和认证加密封装。
 
 <details>
-<summary>查看原文（26行）</summary>
+<summary>查看原文（17行）</summary>
 
 ```text
-        /** Release everything the providers registered, once. */
-        const releaseProviders = (): void => {
-          releaseAdapterCn?.()
-          releaseAdapterGlobal?.()
-          releaseAdapterAggregate?.()
-          releaseAdapterFree?.()
-          releaseAdapterDoubao?.()
-          releaseAdapterMarvis?.()
-          releaseAdapterAstudio?.()
-          releaseDirectory?.()
-        }
-        try {
-          ctx.effect(() => releaseProviders)
-        } catch {
-          // The plugin was disposed while registering; release immediately.
-          releaseProviders()
-        }
-        // The model picker asks the host for a provider's catalog; answering
-        // here (rather than only from the adapter's static snapshot) is what
-        // makes a saved selection visible without a restart. Each region answers
-        // from its own catalog — the two gateways do not advertise the same
-        // roster, so one shared list would serve the wrong models to one of them.
-        ctx.llm.registerModelDiscovery(XDPOOL_SETTINGS_NS, async (request: { provider?: string }) => {
-          // The free lane's mapper: the picker asks for a flat shape and the
-          // roster already carries the fields it wants. Narrowed rather than cast
-          // so a new field on the row has to be accounted for.
+export async function encryptBackup(plaintext: string, password: string): Promise<EncryptedEnvelope> {
+  const salt = crypto.getRandomValues(new Uint8Array(16))
+  const iv = crypto.getRandomValues(new Uint8Array(12))
+  const key = await deriveKey(password, salt, ITERATIONS)
+  const cipher = await crypto.subtle.encrypt(
+    { name: 'AES-GCM', iv: iv as unknown as never },
+    key,
+    new TextEncoder().encode(plaintext),
+  )
+  return {
+    format: ENCRYPTED_FORMAT,
+    version: 1,
+    salt: toBase64(salt),
+    iv: toBase64(iv),
+    iterations: ITERATIONS,
+    data: toBase64(new Uint8Array(cipher)),
+  }
 ```
 
 </details>
 
 #### 缺口
 
-- 没有任务完成率和跨平台恢复数据
-  **影响**：无法判断长期迁移收益
-  **进一步探讨**：固定测试配置比较同任务、成本及撤回
+- 跨系统文件权限、备份恢复与实际授权撤销未运行
+  **影响**：不能以源码保证所有旧代同样受保护
+  **进一步探讨**：仅在隔离用户数据上核对最小权限、可恢复材料和上游授权状态
+
+<a id="research-q05"></a>
+
+<a id="detail-section-15"></a>
+
+### Q05 · 怎样试查单项管理价值而不扩大授权？
+
+**研究主题**：采用判断、效果与总成本、新假设与验证
+
+#### 完整回答
+
+已有一条明确支持且本人获准使用的模型接口时，可先观察一项低成本、非敏感的固定文本任务。用原服务客户端做同等任务，再用 DSH 中明确选择的这条线路执行一次。比较选路识别、用量单位、操作次数、账单与失败退出。若模式切换报告当前状态但目录或实际请求不可用，若账号归属无法确认，或者中心读数与账单不能对齐，停止扩展配置，退出该试用入口并回原服务。本文不据目录数量把其他渠道的权益或自动任务视为默认授权。
+
+一个可验的假设是把单位、更新时间、计费账号以及当前模式就绪状态一并列出，会降低用户误判可用额度的概率。对照当前 UI 做几次无敏任务比较误判、核对时间和真实账单。若仍需频繁跳回账单页或清晰显示后误判未降低，则集中界面未获得采用收益支持。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[src/client/index.tsx:143-157](https://github.com/XDTrees/dsh-xdpool/blob/783cc7bc26c968f774d1ddc2f96c007e7b567e42/src/client/index.tsx#L143-L157)
+
+统一设置在宿主界面的查阅入口。
+
+<details>
+<summary>查看原文（15行）</summary>
+
+```text
+    ctx.slots.inject('settings.section', () => ctx.slots.register({
+      name: 'settings.section',
+      id: 'xdpool',
+      // Sorted after the built-in pages (General 0 / Models 10 / Plugins 15 /
+      // presets 20 / market 40) so the pool sits with the other community
+      // pages rather than pushing a first-party one down.
+      order: 440,
+      // A thunk, not the resolved string: the shell re-reads it on every
+      // projection, so the nav row follows a locale change without this entry
+      // re-registering.
+      label: () => t('row.navLabel'),
+      inject: (): Partial<PoolCardInjected> => settingsScope === undefined
+        ? { t }
+        : { t, settingsScope },
+    }, MagpieAwareCard))
+```
+
+</details>
+
+**依据 2 · 源码核查**：[src/backend/mode-controller.ts:156-182](https://github.com/XDTrees/dsh-xdpool/blob/783cc7bc26c968f774d1ddc2f96c007e7b567e42/src/backend/mode-controller.ts#L156-L182)
+
+状态切换与挂载错误有可观察分支。
+
+<details>
+<summary>查看原文（27行）</summary>
+
+```text
+      // Tear down old lane and mount target lane atomically; roll back on error.
+      const prevLane = activeLane
+      activeLane = undefined
+      try { prevLane?.dispose() } catch {}
+
+      try {
+        activeLane = options.mountLane(target)
+        activeMode = target
+        options.onModeChanged?.(target)
+        return { ok: true, mode: activeMode, prevMode }
+      } catch (mountError) {
+        const message = mountError instanceof Error ? mountError.message : String(mountError)
+        try {
+          activeLane = options.mountLane(prevMode)
+          activeMode = prevMode
+        } catch {}
+        return {
+          ok: false,
+          mode: activeMode,
+          error: {
+            code: 'switch_failed',
+            message: `切换到 ${target === 'magpie' ? 'Magpie' : 'Local'} 模式失败，已回滚至原模式：${message}`,
+          },
+        }
+      }
+    } finally {
+      switching = false
+```
+
+</details>
+
+**依据 3 · 源码核查**：[src/client/quota-aggregate.ts:745-776](https://github.com/XDTrees/dsh-xdpool/blob/783cc7bc26c968f774d1ddc2f96c007e7b567e42/src/client/quota-aggregate.ts#L745-L776)
+
+比较任务要针对同一实际单位。
+
+<details>
+<summary>查看原文（32行）</summary>
+
+```text
+  for (const ch of channels) {
+    if (ch.credits !== null) {
+      hasCredits = true
+      cTotal += ch.credits.total
+      cUsed += ch.credits.used
+      cRem += ch.credits.remaining
+      cExp += ch.credits.expiringSoon
+      cPerm += ch.credits.permanent
+      cUnk += ch.credits.unknownExpiry
+    }
+    if (ch.tokens !== null) {
+      hasTokens = true
+      tTotal += ch.tokens.total
+      tUsed += ch.tokens.used
+      tRem += ch.tokens.remaining
+      if (ch.tokens.includesEstimate) tokensIncludeEstimate = true
+    }
+    if (ch.requests !== null) {
+      hasRequests = true
+      rTotal += ch.requests.total
+      rUsed += ch.requests.used
+      rRem += ch.requests.remaining
+    }
+    for (const entry of ch.others) {
+      const group = otherAgg.get(entry.unit.id)
+        ?? { unit: entry.unit, total: 0, used: 0, remaining: 0, hasAny: false }
+      group.hasAny = true
+      group.total += entry.total
+      group.used += entry.used
+      group.remaining += entry.remaining
+      otherAgg.set(entry.unit.id, group)
+    }
+```
+
+</details>
+
+**依据 4 · 源码核查**：[src/shim.ts:1415-1424](https://github.com/XDTrees/dsh-xdpool/blob/783cc7bc26c968f774d1ddc2f96c007e7b567e42/src/shim.ts#L1415-L1424)
+
+所用渠道与账号字段可能不同时可得。
+
+<details>
+<summary>查看原文（10行）</summary>
+
+```text
+        // Buffered payloads become the response, exactly as the aggregate branch
+        // does below.
+        // A sign-in channel member answered. The account stays empty: its adapter
+        // picked one from the vendor account pool and does not report which.
+        noteSessionRoute(sessionId, {
+          channel: channelTarget.channel,
+          region: '',
+          model: member.modelId,
+          account: '',
+        })
+```
+
+</details>
+
+#### 缺口
+
+- 同一授权任务的总成本、误判率和切换收益未测
+  **影响**：不能宣称长期可节省用量或正常完成率提升
+  **进一步探讨**：在单一测试账户用真实服务商用量做小规模对照
 
 [返回分类](../../views/categories/INFRASTRUCTURE.md) · [返回首页](../../../README.md)

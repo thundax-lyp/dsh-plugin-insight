@@ -1,18 +1,18 @@
-# dsh-boot-suite
+# DSH Boot Suite
 
 [返回分类](../../views/categories/PERSONAL-PRODUCTIVITY.md) · [返回首页](../../../README.md)
 
-源码版本：[83645b8](https://github.com/LeeRolling/dsh-boot-suite/tree/83645b8aa9e5b9d8f964dc6e29b4c66dc40f8ddd)
+源码版本：[5aa5cde](https://github.com/LeeRolling/dsh-boot-suite/tree/5aa5cde893e7abc0fe4e38fde6eeb176da580cb9)
 
 <!-- BEGIN META -->
-[![GitHub ★ 200](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=200&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/LeeRolling/dsh-boot-suite) [![npm 30d 44,085](https://img.shields.io/static/v1?label=npm+30d&message=44%2C085&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-boot-suite) [![最新发布 2026-11-28](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-28&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-boot-suite)
+[![GitHub ★ 212](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=212&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/LeeRolling/dsh-boot-suite) [![npm 30d 38,121](https://img.shields.io/static/v1?label=npm+30d&message=38%2C121&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-boot-suite) [![最新发布 2026-11-30](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-30&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-boot-suite)
 <!-- END META -->
 
-> **功能**：为 DSH 提供可配置的启动动画、声音、转场和聊天背景，支持导入图片及视频。
+> **功能**：为 DSH 增加首屏动画与聊天壁纸，可在设置中配置。
 
-> **亮点**：[Q01](#research-q01) 证实一包集成首屏和背景，两个配置仍独立。[Q02](#research-q02) 的主题重判和收尾条件使外观设置具备可退出的工程基础。
+> **亮点**：新增运行阶段止损，收窄主题观察并改进权限确认交互。[Q01](#research-q01) [Q02](#research-q02) [Q03](#research-q03)
 
-> **主要限制**：[Q03](#research-q03) 显示两类管理入口对连接权限缺失的处理不同，Windows 更新回执亦不代表新版本已应用。常用环境采用前须分别核对。
+> **主要限制**：计时器能否执行依赖事件循环，授权和主题效果都与宿主版本及其他插件有关。[Q01](#research-q01) [Q02](#research-q02) [Q03](#research-q03)
 
 **本文目录**
 
@@ -26,10 +26,10 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 外观定制怎样介入首屏并把聊天操作权交还用户？](#detail-section-11)
-  - [Q02 · 主题背景和第三方启动模板分别受到什么限制？](#detail-section-12)
-  - [Q03 · 宿主权限缺失和更新失败时哪些边界仍成立？](#detail-section-13)
-  - [Q04 · 个人试用应承担哪些成本，怎样验证可退出方案？](#detail-section-14)
+  - [Q01 · 开机卡住时何时归还键鼠？](#detail-section-11)
+  - [Q02 · 壁纸主题和其他外观插件如何并存？](#detail-section-12)
+  - [Q03 · 新旧宿主如何处理插件路由，更新退出还有什么边界？](#detail-section-13)
+  - [Q04 · 如何试用且能回到原生外观？](#detail-section-14)
 
 <a id="detail-section-1"></a>
 
@@ -39,9 +39,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：已有本机 DSH 的个人用户想让冷启动和聊天背景各自可配置，[Q01](#research-q01) 的成功判据是跳过后仍可使用聊天。
+> **用途**：想定制启动及聊天外观的用户希望仍能及时操作原生宿主。
 
-原生主题可调整进入界面后的视觉，单独开屏脚本或手改 CSS 则要分别维护。插件形成可配置的两段体验但增加宿主钩子和媒体运行负担。
+使用 DSH 原生外观和立即可操作的首屏。
 
 <a id="detail-section-3"></a>
 
@@ -51,63 +51,63 @@
 
 | 能力 | 主要用途 | 使用条件与边界 |
 | --- | --- | --- |
-| 首屏动画 | 定制进入聊天前的播放 | 依赖宿主注入，跳过后应恢复输入 |
-| 聊天背景 | 选图、视频或主题样式 | 宿主 DOM 和主题决定对比度 |
-| 设置面板 | 调整与退出外观 | 需要浏览器设置插槽 |
+| 片头 | 呈现定制素材 | 宿主及事件循环可运行 |
+| 主题壁纸 | 个性化对话窗口 | 主题与其他插件可能影响 |
+| 运行保护 | 条件满足时恢复交互 | 硬失效仍需核对 |
 
 #### 启动与依赖
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
 | --- | --- | --- | --- |
-| 宿主 Web 服务与连接服务 | 宿主半侧必需 | 注册首屏和壁纸 | 管理权限表现须重核 |
-| Web 设置插槽和 DOM | 界面能力所需 | 挂载设置页与壁纸 | 插槽无入口或客户端自举停止 |
-| Windows PowerShell | 仅 Windows 更新 | 启动替换脚本 | 更新链不能关联首屏播放成功 |
+| 兼容 DSH 与浏览器 | 必需 | 首屏及设置 | 回原生外观 |
+| 宿主授权服务 | 动态路由需要 | 读写受保护配置 | 检查宿主版本和失败状态 |
+| 本地或已核对模板 | 对应外观需要 | 显示素材 | 不启用该模板 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
 | --- | --- | --- |
-| 准备 | 用户建隔离配置并选择自制素材 | 保留原主题与配置 |
-| 加载 | 宿主挂载首屏与背景 | 首屏能交回输入与滚动 |
-| 检查 | 用户切换主题并清除背景 | 恢复原对比度；异常时撤下插件 |
+| 配置 | 使用者在隔离环境启用单项 | 首屏可点击 |
+| 共存 | 切换深浅和打开其他外观 | 无持续卡顿 |
+| 退出 | 停用并核对原生外观 | 原生界面正常 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
 | --- | --- | --- | --- |
-| 首次 | 本机媒体载入，现金成本未知 | 隔离配置和素材兼容核对 | 启动延时无实测 |
-| 持续 | 静态图和循环视频资源开销不同 | 随主题和宿主升级复核 | 视频帧负担无实测 |
-| 失败恢复 | 配置和素材备份空间未知 | 关闭外观、还原设定并重核权限 | 安装器副作用或回滚耗时未知 |
+| 首次 | 测试 profile 和素材 | 核对版本 | 安装未测 |
+| 持续 | 视频或主题渲染资源 | 检查交互和可读性 | 资源用量未知 |
+| 退出 | 保留原设置 | 检查更新、清理及恢复 | 实际未验证 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
 | --- | --- | --- |
-| 首屏复位 | 存在停止音频与恢复滚动逻辑 | 不同宿主黑屏恢复情况 |
-| 背景与对比度 | 主题和素材状态驱动背景与校正 | 长期文字可读性及实际开销 |
-| 外观采用 | 同一载具组合两个设置入口 | 真实用户节时与愿意持续使用的比例 |
+| 外观 | 可配置启动及壁纸 | 个人审美与长期使用 |
+| 交互 | 两类启动保护 | 组合和全部故障覆盖 |
+| 共存 | 主题观察缩小 | 各模板和宿主实效 |
 
-> **思考**：[Q03](#research-q03) 显示两类管理入口对连接权限缺失的处理不同，Windows 更新回执亦不代表新版本已应用。常用环境采用前须分别核对。
+> **思考**：计时器能否执行依赖事件循环，授权和主题效果都与宿主版本及其他插件有关。[Q01](#research-q01) [Q02](#research-q02) [Q03](#research-q03)
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q01](#research-q01) 证实一包集成首屏和背景，两个配置仍独立。[Q02](#research-q02) 的主题重判和收尾条件使外观设置具备可退出的工程基础。
+> **亮点**：新增运行阶段止损，收窄主题观察并改进权限确认交互。[Q01](#research-q01) [Q02](#research-q02) [Q03](#research-q03)
 
-分开配置降低迁移耦合，宿主合并入口隔离壁纸同步失败；[Q01](#research-q01) 的首屏清理明确了多个副作用的释放点，[Q03](#research-q03) 的认证差异需要统一策略。
+启动于不同阶段设定结束时点，主题观察只接相关属性，路由按宿主授权能力注册。[Q01](#research-q01) [Q02](#research-q02) [Q03](#research-q03)
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-[Q03](#research-q03) 显示两类管理入口对连接权限缺失的处理不同，Windows 更新回执亦不代表新版本已应用。常用环境采用前须分别核对。
+计时器能否执行依赖事件循环，授权和主题效果都与宿主版本及其他插件有关。[Q01](#research-q01) [Q02](#research-q02) [Q03](#research-q03)
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-在隔离 profile 中先只试自制素材和默认主题恢复，[Q04](#research-q04) 所列输入、滚动与设定复位都通过后再考虑保留。壁纸服务或更新行为仍不明时可直接恢复原生主题。
+从隔离配置的单张壁纸和首屏交互开始。分别检查共存及停用。[Q04](#research-q04)
 
 <a id="detail-section-7"></a>
 
@@ -115,18 +115,18 @@
 
 **核查状态**：已检查源码。
 
-同一固定源码的机制复核。真实宿主、Windows 更新和可读性未知，未来方案未验证。
+确认 2.16.13 到 2.16.18 的源码差异，实际浏览器、安装和回退未运行。
 
-- 已检查：作者 README、包清单、源码路径 cordis.patch.yml、lib/client.js、lib/host-startup.js、lib/host-wallpaper.js、lib/index.js、lib/splash.js、package.json、tools/update-apply.ps1 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 lib/splash.css、lib/splash.js、lib/client.js、CHANGELOG.md、lib/host-startup.js、lib/index.js 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：本轮核查固定版本根包的挂载、首屏收尾、壁纸客户端、连接决策和更新链。该版本等于最后一次完成研究所用提交，目录候选缺席仍按覆盖未知处理。
-- 下一步：已检查源码与固定材料。未执行目标代码。需分别核对桌面首屏、壁纸管理授权和 Windows 更新三个结果。
+- 边界：固定根包的启动界面、主题和启动宿主授权，更新与真实兼容仅静态支持。未运行。
+- 下一步：在独立环境对照原生界面，测单模板和共存、停用及至少一次启动异常。
 
 **分析版本**
 
 - **仓库**：[LeeRolling/dsh-boot-suite](https://github.com/LeeRolling/dsh-boot-suite)
-- **版本号**：2.16.13（[固定提交 83645b8](https://github.com/LeeRolling/dsh-boot-suite/tree/83645b8aa9e5b9d8f964dc6e29b4c66dc40f8ddd)）
-- **版本日期**：2026-11-13（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：2.16.18（[固定提交 5aa5cde](https://github.com/LeeRolling/dsh-boot-suite/tree/5aa5cde893e7abc0fe4e38fde6eeb176da580cb9)）
+- **版本日期**：2026-12-02（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -134,9 +134,9 @@
 
 <a id="innovation"></a>
 
-[Q04](#research-q04) 提出以轻量默认外观和可观测退路换取更短冷启动。通过同机交替比较，若出现输入还原失败或持续维护负担，则推翻。
+限制主题副作用和实际可交互时间有望降低外观定制开销，须做组合对照。[Q04](#research-q04)
 
-已检查源码与固定材料。未执行目标代码。需分别核对桌面首屏、壁纸管理授权和 Windows 更新三个结果。
+在独立环境对照原生界面，测单模板和共存、停用及至少一次启动异常。
 
 <a id="detail-section-9"></a>
 
@@ -149,223 +149,264 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 104 | 12028 | — | — | 183071 |
+| .md | source | 110 | 12689 | — | — | 194551 |
 | .tsx | source | 19 | 1404 | 1242 | 86 | — |
 | .ts | source | 4 | 216 | 165 | 17 | — |
 | .mjs | source | 11 | 1590 | 1277 | 200 | — |
-| .js | source | 18 | 13937 | 11933 | 1644 | — |
-| .mjs | test | 16 | 5528 | 4771 | 446 | — |
+| .js | source | 18 | 14153 | 12088 | 1709 | — |
+| .mjs | test | 17 | 5810 | 5006 | 475 | — |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 8](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=8&color=737b86&logo=github)](https://github.com/LeeRolling/dsh-boot-suite/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 5](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=5&color=737b86&logo=github)](https://github.com/LeeRolling/dsh-boot-suite/issues?q=is%3Aissue+created%3A2026-11-02T02%3A09%3A25.610Z..2026-12-02T02%3A09%3A25.610Z) [![近30天关闭 1](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=1&color=737b86&logo=github)](https://github.com/LeeRolling/dsh-boot-suite/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-02T02%3A09%3A25.610Z..2026-12-02T02%3A09%3A25.610Z)
+[![Issue 未关闭 8](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=8&color=737b86&logo=github)](https://github.com/LeeRolling/dsh-boot-suite/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 5](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=5&color=737b86&logo=github)](https://github.com/LeeRolling/dsh-boot-suite/issues?q=is%3Aissue+created%3A2026-11-10T03%3A23%3A35.372Z..2026-12-10T03%3A23%3A35.372Z) [![近30天关闭 1](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=1&color=737b86&logo=github)](https://github.com/LeeRolling/dsh-boot-suite/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-10T03%3A23%3A35.372Z..2026-12-10T03%3A23%3A35.372Z)
 
 
 
-统计日期：2026-12-02。
+统计日期：2026-12-10。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：固定版 Boot Suite 能否为个人 DSH 提供可跳过的启动体验与可读聊天背景，现有宿主和更新边界如何影响采用？
+**插件研究总目标**：判断固定更新的界面保护、插件共存及采用边界。
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 外观定制怎样介入首屏并把聊天操作权交还用户？
+### Q01 · 开机卡住时何时归还键鼠？
 
 **研究主题**：场景与需求、功能与机制、贡献与相对优势
 
 #### 完整回答
 
-这套插件适合想在冷启动看定制动画、进入对话后长期保留背景的个人用户。原生主题主要改变已加载页面的外观；同一包把首屏注入和持久背景接到两个独立配置入口。宿主先给壁纸半侧机会，捕获其同步装配错误后继续启动侧，再通过 Web 服务插入首屏运行时。首屏结束函数失效旧定时任务、停止音频、释放资源并恢复文档滚动，保持可继续输入的设计目标。常规收尾路径和异常注入失败要分别确认，不能将壁纸异常隔离推广到所有首屏错误。
+桌面使用者可以自定义首屏，但原生聊天须及时可操作。固定新版把黑幕改为透传鼠标，等待确认以捕获阶段监听 Enter 和空格。脚本入口 9 秒兜底覆盖早期未准备，运行阶段另设较大上限，至少 120 秒并随模板步数增长，到期执行结束或最小清理。计时器需要事件循环可运行；不能据上限推断任意冻结都能自动解除。与原生界面相比提供主题定制，也增加等待和兼容性成本。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[lib/index.js:11-26](https://github.com/LeeRolling/dsh-boot-suite/blob/83645b8aa9e5b9d8f964dc6e29b4c66dc40f8ddd/lib/index.js#L11-L26)
+**依据 1 · 源码核查**：[lib/splash.css:160-170](https://github.com/LeeRolling/dsh-boot-suite/blob/5aa5cde893e7abc0fe4e38fde6eeb176da580cb9/lib/splash.css#L160-L170)
 
-宿主声明 Web 服务和连接服务；壁纸出错时记录并继续装配首屏。
+黑幕层透传鼠标。
+
+<details>
+<summary>查看原文（11行）</summary>
+
+```text
+.dsu-black {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  display: grid;
+  place-items: center;
+  z-index: 40;
+  opacity: 1;
+  /* 黑幕只负责遮画面，不参与交互；淡出到透明后也不许挡住下面的按钮 */
+  pointer-events: none;
+}
+```
+
+</details>
+
+**依据 2 · 源码核查**：[lib/splash.js:586-601](https://github.com/LeeRolling/dsh-boot-suite/blob/5aa5cde893e7abc0fe4e38fde6eeb176da580cb9/lib/splash.js#L586-L601)
+
+早期加载计时路径。
 
 <details>
 <summary>查看原文（16行）</summary>
 
 ```text
-import * as startup from './host-startup.js'
-import wallpaperPlugin from './host-wallpaper.js'
-
-const name = 'dsh-boot-suite'
-const inject = ['webServer', 'connection']
-
-function apply(ctx) {
-  /* 壁纸半侧"绝不抛异常"：壁纸坏了只能是没有壁纸，绝不能影响 DSH 启动。 */
-  try {
-    wallpaperPlugin.apply(ctx)
-  } catch (err) {
-    try {
-      ctx.logger?.warn?.('[dsh-boot-suite] 聊天壁纸半侧启动失败，已跳过：' + String((err && err.message) || err))
-    } catch (e2) { /* 日志失败不影响加载 */ }
   }
-  startup.apply(ctx)
-```
 
-</details>
-
-**依据 2 · 源码核查**：[lib/host-startup.js:1269-1287](https://github.com/LeeRolling/dsh-boot-suite/blob/83645b8aa9e5b9d8f964dc6e29b4c66dc40f8ddd/lib/host-startup.js#L1269-L1287)
-
-优先在注入到 webServer 的上下文订阅，只有宿主不提供该能力时回退。
-
-<details>
-<summary>查看原文（19行）</summary>
-
-```text
-     ctx.inject(['webServer'], webCtx => webCtx.on(...))。只有宿主根本不提供 inject
-     时才回退 ctx.on；不能在 inject 回调尚未执行时同步订阅 ctx.on，否则同一事件
-     会被两个监听器处理，生成两个互相覆盖的启动根节点。 */
-  let rowsSubscribed = false
-  if (typeof ctx.inject === 'function') {
+  /* 最后一道保险：无论前面哪一步抛异常，都不许把用户留在黑幕里 */
+  setTimeout(function () {
     try {
-      ctx.inject(['webServer'], (webCtx) => {
-        if (!webCtx || typeof webCtx.on !== 'function') { diag('webCtx 没有 on'); return }
-        const off = webCtx.on('webserver/index-inject', contributeRows)
-        rowsSubscribed = true
-        diag('rows 订阅成功')
-        if (typeof off === 'function') disposers.push(off)
-      })
-    } catch (err) { diag('ctx.inject 订阅失败: ' + String((err && err.message) || err)) }
-  } else {
-    if (typeof ctx.on === 'function') {
-      try {
-        const off = ctx.on('webserver/index-inject', contributeRows)
-        rowsSubscribed = true
-```
-
-</details>
-
-**依据 3 · 源码核查**：[lib/splash.js:3938-3968](https://github.com/LeeRolling/dsh-boot-suite/blob/83645b8aa9e5b9d8f964dc6e29b4c66dc40f8ddd/lib/splash.js#L3938-L3968)
-
-结束时释放媒体和计时器，清除页面滚动锁。
-
-<details>
-<summary>查看原文（31行）</summary>
-
-```text
-  function finish() {
-    bgm.stop()
-    if (iframeCleanup) { try { var cleanIframe = iframeCleanup; iframeCleanup = null; cleanIframe() } catch (eIframe) { /* noop */ } }
-    if (finished) return
-    diagRun('finish videos=' + videoCount())
-    finished = true
-    invalidateRun()   /* 取消体系：本次播放的延时任务全部作废 */
-    /* v2.12.0：转场覆盖层兜底清理。transOut 的「揭开」阶段要保留覆盖层，
-       此时 transPreserve=true，由 transPlayReveal 负责移除。 */
-    if (!transPreserve) { try { transCleanup() } catch (eTrans) { /* 忽略 */ } }
-    audio.bedStop()   /* 本地补丁：通道常开，到这里才关 */
-    releaseAll()
-    stopHex()
-    voice.stop()
-    if (clockTimer) { clearInterval(clockTimer); clockTimer = null }
-    try {
-      if (C.mode === 'session') window.sessionStorage.setItem('dsh-startup-screen:shown', '1')
-      if (C.mode === 'daily') {
-        window.localStorage.setItem('dsh-startup-screen:day', new Date().toISOString().slice(0, 10))
+      var r = document.getElementById(ROOT_ID)
+      if (r && r.classList && r.classList.contains('dsu-boot')) {
+        if (r.parentNode) r.parentNode.removeChild(r)
+        document.documentElement.classList.remove('dsu-lock')
+        if (document.body) document.body.style.overflow = ''
+        window.__DSH_STARTUP_FAILED__ = true
+        if (hardStopTimer) { clearTimeout(hardStopTimer); hardStopTimer = null }
       }
-    } catch (err) { /* 隐私模式下不可写，忽略 */ }
-    /* 解锁：Host 注入的关键样式用 html.dsu-lock 锁滚动，这里必须一并摘掉，
-       否则揭幕后主界面会永远滚不动。 */
-    /* 标题栏还回去：移除探针样式会让 DSH 重新测量一次，恢复它自己的颜色 */
-    try {
-      var capStyle = document.getElementById('dsh-startup-caption')
-      if (capStyle && capStyle.parentNode) capStyle.parentNode.removeChild(capStyle)
-    } catch (e3) { /* noop */ }
-    document.documentElement.classList.remove('dsu-lock')
-    document.documentElement.style.overflow = ''
-    if (document.body) document.body.style.overflow = ''
+    } catch (e) { /* 兜底本身不许再抛 */ }
+  }, 9000)
+
 ```
 
 </details>
+
+**依据 3 · 源码核查**：[lib/splash.js:917-939](https://github.com/LeeRolling/dsh-boot-suite/blob/5aa5cde893e7abc0fe4e38fde6eeb176da580cb9/lib/splash.js#L917-L939)
+
+运行阶段止损与结束异常降级。
+
+<details>
+<summary>查看原文（23行）</summary>
+
+```text
+  /* ── 硬止损（最后一道保险）─────────────────────────────────────────────
+     9 秒那条只负责“splash.js 根本没跑起来”；一旦脚本开始跑，它会把
+     dsu-boot 摘掉，所以启动后卡死那条旧兜底就失效了。这里单独挂一条
+     与模板步数相关的上限：正常动画（默认约 16 秒）绝不会被误伤；真遇到
+     未捕获的卡死，也最多等这么久就强制揭幕，不把用户永久锁在黑屏里。 */
+  var HARD_STOP_MS = Math.max(120000, STEPS.length * 8000 + 30000)
+  var hardStopTimer = null
+  function hardStop() {
+    hardStopTimer = null
+    if (finished) return
+    try {
+      window.__DSH_STARTUP_FAILED__ = true
+      diagRun('watchdog hard-stop after ' + HARD_STOP_MS + 'ms')
+      finish()
+    } catch (eHS) {
+      /* finish 本身再出问题，就直接做最小限度的放行，绝不再抛 */
+      try {
+        if (root && root.parentNode) root.parentNode.removeChild(root)
+        document.documentElement.classList.remove('dsu-lock')
+        if (document.body) document.body.style.overflow = ''
+      } catch (eHS2) { /* noop */ }
+    }
+  }
+```
+
+</details>
+
+**依据 4 · 源码核查**：[lib/splash.js:1017-1044](https://github.com/LeeRolling/dsh-boot-suite/blob/5aa5cde893e7abc0fe4e38fde6eeb176da580cb9/lib/splash.js#L1017-L1044)
+
+捕获确认键并清除监听。
+
+<details>
+<summary>查看原文（28行）</summary>
+
+```text
+  function waitAction() {
+    return new Promise(function (resolve) {
+      if (skipped || !C.requireInteraction) return resolve()
+      var done = false
+      function fin() {
+        if (done) return
+        done = true
+        cleanup()
+        resolve()
+      }
+      function onKey(e) {
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); fin() }
+      }
+      function onClick(e) { e.preventDefault(); fin() }
+      function cleanup() {
+        ui.btn.removeEventListener('click', onClick)
+        ui.action.removeEventListener('click', onClick)
+        document.removeEventListener('keydown', onKey, true)
+        var i = waiters.indexOf(fin)
+        if (i >= 0) waiters.splice(i, 1)
+      }
+      ui.btn.addEventListener('click', onClick)
+      ui.action.addEventListener('click', onClick)
+      /* 捕获阶段：DSH 的输入框/外壳有时会在冒泡到 document 前 stopPropagation，
+         挂在冒泡阶段会收不到 Enter/Space，用户就会卡在“等待确认” */
+      document.addEventListener('keydown', onKey, true)
+      waiters.push(fin)
+    })
+```
+
+</details>
+
+**依据 5 · 源码核查**：[lib/splash.js:4073-4081](https://github.com/LeeRolling/dsh-boot-suite/blob/5aa5cde893e7abc0fe4e38fde6eeb176da580cb9/lib/splash.js#L4073-L4081)
+
+设置锁后启动运行阶段计时。
+
+```text
+  /* 锁滚动，动画期间不露出下面的应用 */
+  document.documentElement.classList.add('dsu-lock')
+  document.documentElement.style.overflow = 'hidden'
+  if (document.body) document.body.style.overflow = 'hidden'
+  setProgress(0.05)
+  root.classList.remove('dsu-boot')
+  /* 启动后的硬止损：与“脚本没跑起来”的 9 秒兜底分开，避免误伤正常长动画 */
+  hardStopTimer = setTimeout(hardStop, HARD_STOP_MS)
+
+```
 
 #### 缺口
 
-- 目标桌面宿主的首屏注入顺序及失败恢复结果未知
-  **影响**：无法承诺用户一定能退出异常首屏
-  **进一步探讨**：在隔离 profile 对默认模板、跳过和素材缺失分别观察输入恢复
+- 未验证真实桌面覆盖可否点击及最慢耗时。
+  **影响**：某些挂起需要手动关闭。
+  **进一步探讨**：在独立配置用本地素材验证点击、确认键和失效恢复。
 
 <a id="research-q02"></a>
 
 <a id="detail-section-12"></a>
 
-### Q02 · 主题背景和第三方启动模板分别受到什么限制？
+### Q02 · 壁纸主题和其他外观插件如何并存？
 
-**研究主题**：功能与机制、依赖、兼容与流程、工程质量与复用
+**研究主题**：功能与机制、工程质量与复用、缺陷与关键质疑
 
 #### 完整回答
 
-壁纸浏览器侧先判断主题，再挂载底图与横幅；有图像或视频时才开始对比度校正，未取得可用媒体则停止校正。设置入口经宿主的 slots 注册，浏览器部分依赖 DOM；没有相应槽位时设置入口跳过，不能因包可安装就假定全套设置可用。首屏按模板信任状态选择 iframe 权限。用户模板的 sandbox 只含 allow-scripts，不配置 allow-same-origin，能力会话无法取得时也保留该限制。运行时先核对消息来自当前 iframe；沙盒模板只能用完成或跳过事件触发收尾，受信内置模板才进入音乐和配音事件分支。主题变量变化、浏览器媒体限制和用户素材质量依然能改变可读性，实际浅色、深色和动态视频帧应分别检查。
+新版壁纸观察者只监听和主题相关属性，并在所需深浅主题未变时提前返回。真正的主题切换更新 class 与对比度。这样减少其他插件频繁改写 style 引发的回调；作者称特定组合曾形成循环，本轮未重现。导入的第三方 iframe 继续使用无同源权限的 sandbox；内置模板与其不同，属于不同信任输入。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[lib/client.js:2949-2974](https://github.com/LeeRolling/dsh-boot-suite/blob/83645b8aa9e5b9d8f964dc6e29b4c66dc40f8ddd/lib/client.js#L2949-L2974)
+**依据 1 · 源码核查**：[lib/client.js:3088-3106](https://github.com/LeeRolling/dsh-boot-suite/blob/5aa5cde893e7abc0fe4e38fde6eeb176da580cb9/lib/client.js#L3088-L3106)
 
-按主题切换 CSS 类后挂载底图及横幅，素材有效时开启对比度校正。
+主题属性过滤与按实际变化更新。
 
 <details>
-<summary>查看原文（26行）</summary>
+<summary>查看原文（19行）</summary>
 
 ```text
-    function setThemeClass(dark) {
-      var next = dark ? 'dsh-cw-dark' : 'dsh-cw-light'
-      if (themeClass === next) return
-      document.documentElement.classList.remove('dsh-cw-dark', 'dsh-cw-light')
-      document.documentElement.classList.add(next)
-      themeClass = next
+    /** 主题变化时只换主题 class（换纱换色）。观察者**只改 class**，绝不挂载/重挂任何层。 */
+    function watchTheme(cfg) {
+      if (observer || typeof MutationObserver === 'undefined') return
+      observer = new MutationObserver(function () {
+        if (!current) return
+        var dark = looksDark()
+        var want = dark ? 'dsh-cw-dark' : 'dsh-cw-light'
+        /* v2.16.18：主题没变就直接 return。别在这里写 head/style 或扫全页，
+           否则每次任意属性变化都会吵醒别的插件的全局观察者（同开卡死根因）。 */
+        if (themeClass === want) return
+        log('主题切换 →', dark ? '深色纱' : '白纱')
+        setThemeClass(dark)
+        /* 外观变了文字 token 也变；壁纸亮度和文字模式可能得跟着重算一次 */
+        refreshContrast()
+      })
+      /* 只盯真正能表示外观的属性；style 等高频写入一律忽略。 */
+      observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-ds-theme-source', 'data-ds-dark-theme'] })
+      if (document.body) observer.observe(document.body, { attributes: true, attributeFilter: ['class', 'data-ds-dark-theme'] })
     }
-
-    function applyNow(cfg) {
-      current = cfg
-      var dark = looksDark()
-      setThemeClass(dark)
-      /* v2.13.17：黑白（原版素材）模式 → 关掉主题色纱，保留原画面 */
-      try { document.documentElement.classList.toggle('dsh-cw-mono', cfg.colorMode === 'mono') } catch (e) { /* 忽略 */ }
-      log('套用壁纸', { image: cfg.__image, theme: dark ? 'dark' : 'light' })
-      injectCss(cfg)
-      mountBg(cfg)            /* 最底：聊天底图（用户自己定的那张，可选）*/
-      mountBanner(cfg)        /* 其上：铺满窗口的大字（可选）*/
-      /* v2.13.5：先按主题给个初值避免闪一下，再按壁纸实际亮度校正 */
-      if (cfg.__imageOk || cfg.__videoOk) {
-        setBgClass(dark ? 'dark' : 'light')
-        setTxtMode(dark ? 'dark' : 'light')
-        startContrast()
-      } else {
-        stopContrast()
-      }
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[lib/splash.js:1999-2018](https://github.com/LeeRolling/dsh-boot-suite/blob/83645b8aa9e5b9d8f964dc6e29b4c66dc40f8ddd/lib/splash.js#L1999-L2018)
+**依据 2 · 源码核查**：[lib/splash.js:2038-2066](https://github.com/LeeRolling/dsh-boot-suite/blob/5aa5cde893e7abc0fe4e38fde6eeb176da580cb9/lib/splash.js#L2038-L2066)
 
-模板的信任分类决定 sandbox，能力握手失败仍强制启用 allow-scripts 沙盒。
+模板信任分类及回退仍 sandbox。
 
 <details>
-<summary>查看原文（20行）</summary>
+<summary>查看原文（29行）</summary>
 
 ```text
+       - 用户目录里的模板（untrusted）→ sandbox（无 allow-same-origin），拿不到 DSH Cookie/同源数据
+       - 插件自带模板（trusted）→ 不加 sandbox，保留原来的同源注入（样式/Esc/焦点）
+       - token 申请失败时退回旧的 template-file 同源地址，避免插件故障时开机动画卡死 */
+    var sessionP = fetch(DSU_ROUTE + '/frame-session', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: tpl.id })
+    }).then(function (r) { return r.json() }).catch(function () { return { ok: false } })
     return sessionP.then(function (ts) {
       var sandboxed = false
       var frameSrc = ''
       if (ts && ts.ok === true && ts.token) {
         sandboxed = ts.untrusted === true
-        frameSrc = '/dsh-startup/template-frame/' + encodeURIComponent(ts.token) + '/' + entry + (C.bigfishForceEgg ? '?egg=1' : '')
+        frameSrc = DSU_ROUTE + '/template-frame/' + encodeURIComponent(ts.token) + '/' + entry + (C.bigfishForceEgg ? '?egg=1' : '')
       } else {
         /* F-04：能力会话失败时绝不能再退回“同源且无 sandbox”的旧地址——
            那会让用户模板拿到 DSH 同源权限。回退也强制 sandbox，宁可动画能力受限也不放行同源。 */
         diagRun('frame-session failed; fallback template-file (sandboxed)')
         sandboxed = true
-        frameSrc = '/dsh-startup/template-file/' + encodeURIComponent(tpl.id) + '/' + entry + (C.bigfishForceEgg ? '?egg=1' : '')
+        frameSrc = DSU_ROUTE + '/template-file/' + encodeURIComponent(tpl.id) + '/' + entry + (C.bigfishForceEgg ? '?egg=1' : '')
       }
       var wrap = document.createElement('div')
       wrap.setAttribute('data-dsh-iframe-template', tpl.id)
@@ -374,100 +415,69 @@ function apply(ctx) {
       frame.setAttribute('allow', 'autoplay; fullscreen')
       frame.setAttribute('allowfullscreen', 'true')
       if (sandboxed) frame.setAttribute('sandbox', 'allow-scripts')
+      frame.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;display:block'
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[lib/splash.js:2027-2037](https://github.com/LeeRolling/dsh-boot-suite/blob/83645b8aa9e5b9d8f964dc6e29b4c66dc40f8ddd/lib/splash.js#L2027-L2037)
+**依据 3 · 作者声明**：[CHANGELOG.md:1-7](https://github.com/LeeRolling/dsh-boot-suite/blob/5aa5cde893e7abc0fe4e38fde6eeb176da580cb9/CHANGELOG.md#L1-L7)
 
-消息源需为当前 iframe；沙盒只接受结束和跳过，内置模板可发音频事件。
-
-<details>
-<summary>查看原文（11行）</summary>
+作者宣称修复组合反馈循环。
 
 ```text
-      function finishOnce() { if (settle) { var fn2 = settle; settle = null; fn2() } }
-      function onMessage(e) {
-        /* F-03：只接受来自本 iframe 的消息（sandbox 时 origin 为 "null"，只能靠 source 校验） */
-        if (!e || e.source !== frame.contentWindow) return
-        var d = e.data
-        if (d && typeof d === 'object' && (d.type === 'dsh-startup-done' || d.type === 'dsh-startup-skip')) finishOnce()
-        /* 第三方 sandbox 模板只允许结束/跳过，不允许控 BGM/配音（内置受信模板才可） */
-        if (sandboxed) return
-        if (d && typeof d === 'object' && d.type === 'dsh-startup-voice') bgm.duck(d.on === true)
-        if (d && typeof d === 'object' && d.type === 'dsh-startup-bgm') { if (d.on === false) bgm.cut(); else bgm.restart() }
-      }
+## [2.16.18] — 2026-11-30
+
+- 修复：与 dsh-any-background 0.5.1 同开时启动卡死。根因是主题观察者监听 html/body 的任意属性：第三方插件每次写 :root 的 style 都会触发 syncCaptionProbe 往 head 塞一个空 style；any-background 的全局 head 观察者又把这次 childList 变成一次全量 pass，继续写 :root，形成每秒数百次的死循环。现在只在主题真正变化时重测窗口按钮色，观察范围收窄到 class / data-ds-theme-source / data-ds-dark-theme。
+- 回归：smoke-wallpaper-apply 新增 E2，断言「非主题属性变化不创建 style、不调 caption sync」，同时断言主题切换仍会触发一次。
+- 版本 2.16.18，构建号 cw-84。
+
+## [2.16.17] — 2026-11-28
 ```
-
-</details>
-
-**依据 4 · 源码核查**：[lib/client.js:3081-3107](https://github.com/LeeRolling/dsh-boot-suite/blob/83645b8aa9e5b9d8f964dc6e29b4c66dc40f8ddd/lib/client.js#L3081-L3107)
-
-设置入口依赖 slots，壁纸启动还设 DOM 就绪兜底。
-
-<details>
-<summary>查看原文（27行）</summary>
-
-```text
-    function apply(ctx) {
-      /* 设置页入口：与「启动动画」并列的「聊天背景」（order 27）。 */
-      try {
-        if (ctx && ctx.slots && typeof ctx.slots.inject === 'function') {
-          ctx.slots.inject('settings.section', function () {
-            return ctx.slots.register(
-              { name: 'settings.section', id: 'chat-wallpaper', order: 27, label: '聊天背景' },
-              function () { return cwH(WallpaperPanel, {}) }
-            )
-          })
-          wdiag('settings.section 已注册（聊天背景）')
-        } else {
-          wdiag('没有 ctx.slots，设置页入口跳过')
-        }
-      } catch (e) { wdiag('设置节注册失败: ' + String((e && e.message) || e)) }
-
-      if (typeof document === 'undefined') { wdiag('没有 document，放弃自举'); return }
-      wdiag('apply: readyState=' + document.readyState)
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', boot, { once: true })
-        /* 保险：DOMContentLoaded 万一在 apply 之前就烧掉了（客户端模块晚于它加载），
-           监听器永远不触发，壁纸就整块死掉。2 秒后自己补一次。 */
-        setTimeout(function () {
-          try { if (!booted) { wdiag('DOMContentLoaded 没等到，强制自举'); boot() } } catch (e) { /* noop */ }
-        }, 2000)
-      } else {
-        boot()
-```
-
-</details>
 
 #### 缺口
 
-- 宿主不同主题的 CSS 优先级和实际视频帧对比未测
-  **影响**：代码中的主题判断不等于聊天字号或语音控制可用
-  **进一步探讨**：用同一测试对话在浅色、深色、纯色底图和短视频逐项检查
+- 真实外观插件组合与资源波动未测。
+  **影响**：主题仍可能在不同宿主有不一致表现。
+  **进一步探讨**：对照单独及共存启动，再切浅深主题。
 
 <a id="research-q03"></a>
 
 <a id="detail-section-13"></a>
 
-### Q03 · 宿主权限缺失和更新失败时哪些边界仍成立？
+### Q03 · 新旧宿主如何处理插件路由，更新退出还有什么边界？
 
-**研究主题**：缺陷与关键质疑、依赖、兼容与流程、工程质量与复用
+**研究主题**：工程质量与复用、缺陷与关键质疑、依赖、兼容与流程
 
 #### 完整回答
 
-启动管理和壁纸管理的权限失败策略存在差异。前者在连接服务缺失或错误时进入默认拒绝，静态客户端素材由单独分支登记；后者在连接服务未给出有效决定时会继续正常处理。宿主是否在更外层拒绝请求需要由部署者单独确认，不应把壁纸插件当作独立访问围栏。Windows 更新回执仅表示发起进程。脚本意图先由 Get-FileHash 或 .NET 后备方法计算 SHA-256，再备份启动配置和旧包目录，安装失败时尽力分别恢复，目录恢复有自身异常分支，配置恢复也未覆盖安装器产生的所有 profile 副作用。摘要函数前的注释标记存在语法风险，摘要计算、安装及回滚路径均未经过 Windows 实测。两项顾虑都应影响采用，即使同次启动能成功。
+当 connection 含 admit 且不再有旧 requestRejection，新版启动半侧用宿主 WebServer 授权：需要权限的动态路由标 required，明确分类的静态路由标 anonymous。旧宿主仍对动态路径保留旧信任检查，缺席时失败；该分支针对启动半侧，不能推断壁纸及所有宿主服务的权限一致。历史版本保留更新校验与回退，在新版发布说明中只有脚本兼容调整，当前未重跑。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[lib/host-startup.js:363-381](https://github.com/LeeRolling/dsh-boot-suite/blob/83645b8aa9e5b9d8f964dc6e29b4c66dc40f8ddd/lib/host-startup.js#L363-L381)
+**依据 1 · 源码核查**：[lib/host-startup.js:367-403](https://github.com/LeeRolling/dsh-boot-suite/blob/5aa5cde893e7abc0fe4e38fde6eeb176da580cb9/lib/host-startup.js#L367-L403)
 
-连接服务缺失或异常交由启动侧默认拒绝规则。
+根据宿主 API 能力选择授权，旧动态路径拒绝。
 
 <details>
-<summary>查看原文（19行）</summary>
+<summary>查看原文（37行）</summary>
 
 ```text
+  /* DSH 0.2.3 起，connection 服务去掉了 requestRejection，改由 WebServer 的
+     webserver/authorize 统一做 Host/Origin 与认证检查；插件路由通过 route.auth
+     声明 anonymous / required 即可，不能再手写 requestRejection 栅栏。
+     旧版 DSH（0.2.2 及以前）仍然只有 requestRejection，继续走原来的 fail-closed 包装。
+     测试机 0.2.2-rc.3 + 运行时 0.2.3-alpha.2 就是“没有 requestRejection、有 admit”的组合，
+     旧代码把缺 API 当成栅栏故障，导致 config/配音/第二幕视频全部 403。 */
+  const connection = resolveConnection(ctx)
+  const platformAuth = !!connection &&
+    typeof connection.requestRejection !== 'function' &&
+    typeof connection.admit === 'function'
+  if (platformAuth) diag('trust guard delegated to webserver/authorize (0.2.3+ route auth)')
+
+  /** 浏览器信任栅栏：仅旧版 DSH 使用。自定义路由必须过一遍，否则可被任意网页读写。
+      fail-closed：栅栏自身出错、或宿主没有 connection 服务时一律拒绝，绝不“放行兜底”。 */
+  function rejected(req, res) {
+    let code = null
     let failure = null
     try {
       const conn = (typeof ctx.get === 'function' ? ctx.get('connection') : undefined) || ctx.connection
@@ -487,177 +497,111 @@ function apply(ctx) {
       res.setHeader('Content-Type', 'application/json; charset=utf-8')
       res.setHeader('Cache-Control', 'no-store')
       res.end(JSON.stringify({ ok: false, error: decision.reason || 'request rejected' }))
+    } catch (err) { /* 响应对象已坏就放弃 */ }
+    return true
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[lib/host-wallpaper.js:728-742](https://github.com/LeeRolling/dsh-boot-suite/blob/83645b8aa9e5b9d8f964dc6e29b4c66dc40f8ddd/lib/host-wallpaper.js#L728-L742)
+**依据 2 · 源码核查**：[lib/host-startup.js:406-432](https://github.com/LeeRolling/dsh-boot-suite/blob/5aa5cde893e7abc0fe4e38fde6eeb176da580cb9/lib/host-startup.js#L406-L432)
 
-壁纸侧对连接健康存在独立假设；未取得拒绝决定时调用正常处理器。
+静态和动态注册路径。
 
 <details>
-<summary>查看原文（15行）</summary>
+<summary>查看原文（27行）</summary>
 
 ```text
-    function rejected(req, res) {
-      try {
-        const conn = (typeof ctx.get === 'function' ? ctx.get('connection') : undefined) || ctx.connection
-        if (!conn || typeof conn.requestRejection !== 'function') return false
-        const code = conn.requestRejection(req)
-        if (!code) return false
-        res.statusCode = code
-        res.end()
-        return true
-      } catch { return false }
+  function registerRoute(route) {
+    const inner = route && route.handler
+    /* 0.2.3+：授权已下沉到 WebServer。动态路由显式 required；splash.js/css、
+       音效等静态资源显式 anonymous（仍会过 Host/Origin 信任检查）。 */
+    if (platformAuth) {
+      const clean = Object.assign({}, route)
+      const isStatic = clean.guard === false
+      delete clean.guard
+      clean.auth = isStatic ? 'anonymous' : 'required'
+      return webServer.register(clean)
     }
-    function registerRoute(route) {
-      const ws = resolveWebServer(ctx)
-      const handler = route.handler
-      ws.register(Object.assign({}, route, { handler: (req, res) => (rejected(req, res) ? undefined : handler(req, res)) }))
-```
-
-</details>
-
-**依据 3 · 源码核查**：[lib/host-startup.js:2071-2079](https://github.com/LeeRolling/dsh-boot-suite/blob/83645b8aa9e5b9d8f964dc6e29b4c66dc40f8ddd/lib/host-startup.js#L2071-L2079)
-
-HTTP 成功回执发生在子进程启动请求之后，安装和回滚结论另需核验。
-
-```text
-        const child = spawn('cmd.exe', ['/c', cmdFile], { detached: true, stdio: 'ignore', windowsHide: false })
-        child.on('error', (eC) => blog('launch error: ' + String((eC && eC.message) || eC)))
-        child.unref()
-        blog('launched pid=' + (child.pid || '?'))
-        diag('update-apply launched updater window v' + version)
-        sendJson(res, 200, { ok: true, version, started: true, manualClose: true })
-      } catch (err) {
-        diag('update-apply failed ' + String((err && err.message) || err))
-        sendJson(res, 200, { ok: false, error: String((err && err.message) || err) })
-```
-
-**依据 4 · 源码核查**：[tools/update-apply.ps1:37-52](https://github.com/LeeRolling/dsh-boot-suite/blob/83645b8aa9e5b9d8f964dc6e29b4c66dc40f8ddd/tools/update-apply.ps1#L37-L52)
-
-摘要计算有 PowerShell 命令和 .NET 后备两路，前置说明使用了不符合 PowerShell 注释语法的标记。
-
-<details>
-<summary>查看原文（16行）</summary>
-
-```text
-function Fail($m) { throw $m }
-
-/* Get-FileHash 在部分 CI/精简 PowerShell 环境里不存在（模块被裁掉），
-   这里用 .NET SHA256 兜底，避免更新器 dry-run 在 CI 里整段失败。 */
-function Get-Sha256([string]$Path) {
-  try { return (Get-FileHash -Path $Path -Algorithm SHA256).Hash.ToLower() } catch { }
-  $sha = $null; $fs = $null
-  try {
-    $sha = [System.Security.Cryptography.SHA256]::Create()
-    $fs = [System.IO.File]::OpenRead($Path)
-    $bytes = $sha.ComputeHash($fs)
-    return ([System.BitConverter]::ToString($bytes) -replace '-', '').ToLower()
-  } finally {
-    if ($fs) { $fs.Dispose() }
-    if ($sha) { $sha.Dispose() }
+    /* 旧版 DSH：静态资源（splash.js/css、音效）不碰用户数据，不挂信任栅栏：
+       桌面端 0.2.2 的 connection 服务不可用时，栅栏 fail-closed 会把
+       script 请求一起拒掉，表现为 failed to load /dsh-startup/splash.js。 */
+    if (route && route.guard === false) {
+      const clean = Object.assign({}, route)
+      delete clean.guard
+      return webServer.register(clean)
+    }
+    const wrapped = Object.assign({}, route, {
+      handler: async (req, res) => {
+        if (rejected(req, res)) return
+        return inner(req, res)
+      }
+    })
+    return webServer.register(wrapped)
   }
 ```
 
 </details>
 
-**依据 5 · 源码核查**：[tools/update-apply.ps1:123-136](https://github.com/LeeRolling/dsh-boot-suite/blob/83645b8aa9e5b9d8f964dc6e29b4c66dc40f8ddd/tools/update-apply.ps1#L123-L136)
+**依据 3 · 作者声明**：[CHANGELOG.md:21-40](https://github.com/LeeRolling/dsh-boot-suite/blob/5aa5cde893e7abc0fe4e38fde6eeb176da580cb9/CHANGELOG.md#L21-L40)
 
-更新退出后备份启动配置，安装包先解到临时目录。
-
-<details>
-<summary>查看原文（14行）</summary>
-
-```text
-  Log '已检测到 DSH 退出，开始安装…'
-
-  Log '备份配置…'
-  $bk = Join-Path $work 'backup'
-  New-Item -ItemType Directory -Force -Path $bk | Out-Null
-  if (Test-Path $Config) { Copy-Item $Config (Join-Path $bk 'dsh-startup.json') -Force }
-
-  Log '解压新版本到临时目录…'
-  if (Test-Path $pkgNew) { Remove-Item $pkgNew -Recurse -Force -ErrorAction SilentlyContinue }
-  New-Item -ItemType Directory -Force -Path $pkgNew | Out-Null
-  try {
-    Expand-Archive -Path $Zip -DestinationPath $pkgNew -Force -ErrorAction Stop
-  } catch {
-    Fail ('解压失败（安装包可能损坏）：' + $_.Exception.Message)
-```
-
-</details>
-
-**依据 6 · 源码核查**：[tools/update-apply.ps1:183-206](https://github.com/LeeRolling/dsh-boot-suite/blob/83645b8aa9e5b9d8f964dc6e29b4c66dc40f8ddd/tools/update-apply.ps1#L183-L206)
-
-失败后分别尽力恢复旧目录和启动配置，跟踪失败或继续重启。
+作者记录新版授权和旧 PowerShell 更新脚本调整。
 
 <details>
-<summary>查看原文（24行）</summary>
+<summary>查看原文（20行）</summary>
 
 ```text
-} catch {
-  Log ('更新失败：' + $_.Exception.Message)
 
-  try {
-    if ($hadOld -and (Test-Path $pkgOld)) {
-      if (Test-Path $pkg) { Remove-Item $pkg -Recurse -Force -ErrorAction SilentlyContinue }
-      Move-Item $pkgOld $pkg -Force
-      Log '已恢复旧版本目录。'
-    }
-  } catch { Log ('恢复旧版本目录失败：' + $_.Exception.Message) }
+## [2.16.15] — 2026-11-24
 
-  try {
-    $bk = Join-Path $work 'backup'
-    if (Test-Path (Join-Path $bk 'dsh-startup.json')) { Copy-Item (Join-Path $bk 'dsh-startup.json') $Config -Force }
-    Log '配置已恢复。'
-  } catch {}
+- 修复（阻断）：DSH 0.2.3 起 connection 服务移除 requestRejection，旧信任栅栏把“缺 API”当成故障 fail-closed，导致设置页读配置 403、片头配音 403、第二幕视频 403 黑屏。现在检测到 0.2.3+ 时不再手写栅栏，改由 WebServer 的 webserver/authorize 授权：动态路由 auth:'required'，splash.js/css/音效等静态资源 auth:'anonymous'；Host/Origin 检查仍由平台执行。旧版 DSH 继续走原 requestRejection 路径。
+- 修复：更新器 PowerShell 注释误用 C 风格 /* ... */，Windows PowerShell 5.1 报 CommandNotFoundException；改为 # 注释，DryRun 的 stderr 增加回归断言（smoke-update-dryrun.mjs）。
+- 2.16.14 候选包在独立测试机复测未通过（第 3、10 项失败），该候选包与测试 MD 作废，未发布 GitHub Release / npm。
+- 版本 2.16.15，构建号 cw-81。
 
-  if (-not $DryRun) {
-    Log '旧版插件应仍可用，正在重新打开 DSH…'
-    if (Test-Path $Exe) { Start-Process -FilePath $Exe }
-    Log ('请把「更新日志」文件发给作者：' + $log)
-    Start-Sleep -Seconds 30
-  }
-  exit 1
+## [2.16.14] — 2026-11-24（未发布）
+
+- 性能：聊天区/侧栏/标题栏的对比度刷新不再每 1.5 秒对整棵子树重加 class；侧栏/标题栏根节点找到后缓存，元素断开才重找，连续未找到时 3 秒内不重复全页扫描（#11）。
+- 性能：开机动画两幕播放期间暂停聊天壁纸的对比度扫描，片头结束后补一次，减少片头掉帧。
+- 聊天背景文字阴影默认关闭；开启时只保留单层轻微阴影，去掉 10px 大模糊层（#11）。
+- 更新器 `-DryRun` 只做校验，不修改文件、不等待退出、不启动 DSH；SHA-256 计算在旧 PowerShell 下用 .NET 兜底；打包前清理 package.json BOM。
+- 本版未包含 #10（fnOS 子路径）与 #8/#9。
+- 版本 2.16.14，构建号 cw-80。
+
+## [2.16.13] — 2026-11-12
+
+- 修复 2.16.12 的版本兜底常量未同步（FALLBACK_VERSION 仍是 2.16.11），CI 版本一致性测试失败；同步到 2.16.13。
 ```
 
 </details>
 
 #### 缺口
 
-- 目标宿主外层权限及 Windows 固定脚本的解析与回滚未验证
-  **影响**：管理界面的可用性和回执都不能单独证明受限或更新成功
-  **进一步探讨**：在隔离环境对合成素材检查拒绝边界并只解析更新脚本，再单独核验恢复
+- 未实际运行新旧宿主或更新。
+  **影响**：仍可能遇到插件部署或回退失败。
+  **进一步探讨**：在独立 profile 先查静态资源和授权界面，再演练停用。
 
 <a id="research-q04"></a>
 
 <a id="detail-section-14"></a>
 
-### Q04 · 个人试用应承担哪些成本，怎样验证可退出方案？
+### Q04 · 如何试用且能回到原生外观？
 
-**研究主题**：效果与总成本、采用判断、新假设与验证
+**研究主题**：采用判断、效果与总成本、新假设与验证
 
 #### 完整回答
 
-当前更适合观察，不宜直接修改常用桌面配置。已有本机 DSH 的个人用户可先用隔离配置和自制短素材看正常播放、手工跳过、背景清除能否返回同一条可输入的聊天。插件把两个设置入口放到同一安装面，减少自行拼装启动脚本和 CSS 的必要；启动时间、解码负担、更新恢复劳动仍未知。首次要确认 webServer、连接服务、settings 插槽和宿主版本，持续还要复核主题、素材和升级。退出时先恢复原主题和独立配置，避免同时动业务对话。未验证假设是用轻量默认模式搭配明确失效退回，可在保留个性化的同时降低等待与维护。对照只开原生主题，若同一设备多轮冷启动无法稳定恢复输入或外观配置残留需要经常修复，则应推翻这一假设。
+适合明确想定制启动或背景的个人用户。先在独立 profile 用一张本地图片，逐项试壁纸和短片头，记录可操作首屏所需时间、按键或按钮失败和深浅主题变化。再单独验证与现有外观插件共存及退出后的原生启动。与原生外观比较，若降低可读性、阻挡交互或退出成本高，则停用该增强。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[lib/index.js:11-26](https://github.com/LeeRolling/dsh-boot-suite/blob/83645b8aa9e5b9d8f964dc6e29b4c66dc40f8ddd/lib/index.js#L11-L26)
+**依据 1 · 源码核查**：[lib/index.js:17-27](https://github.com/LeeRolling/dsh-boot-suite/blob/5aa5cde893e7abc0fe4e38fde6eeb176da580cb9/lib/index.js#L17-L27)
 
-宿主声明 Web 服务和连接服务；壁纸出错时记录并继续装配首屏。
+壁纸与动画各自的启动入口。
 
 <details>
-<summary>查看原文（16行）</summary>
+<summary>查看原文（11行）</summary>
 
 ```text
-import * as startup from './host-startup.js'
-import wallpaperPlugin from './host-wallpaper.js'
-
-const name = 'dsh-boot-suite'
-const inject = ['webServer', 'connection']
-
 function apply(ctx) {
   /* 壁纸半侧"绝不抛异常"：壁纸坏了只能是没有壁纸，绝不能影响 DSH 启动。 */
   try {
@@ -668,112 +612,81 @@ function apply(ctx) {
     } catch (e2) { /* 日志失败不影响加载 */ }
   }
   startup.apply(ctx)
+}
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[lib/splash.js:3938-3968](https://github.com/LeeRolling/dsh-boot-suite/blob/83645b8aa9e5b9d8f964dc6e29b4c66dc40f8ddd/lib/splash.js#L3938-L3968)
+**依据 2 · 源码核查**：[lib/client.js:3088-3106](https://github.com/LeeRolling/dsh-boot-suite/blob/5aa5cde893e7abc0fe4e38fde6eeb176da580cb9/lib/client.js#L3088-L3106)
 
-结束时释放媒体和计时器，清除页面滚动锁。
+观测主题变化的实际边界。
 
 <details>
-<summary>查看原文（31行）</summary>
+<summary>查看原文（19行）</summary>
 
 ```text
-  function finish() {
-    bgm.stop()
-    if (iframeCleanup) { try { var cleanIframe = iframeCleanup; iframeCleanup = null; cleanIframe() } catch (eIframe) { /* noop */ } }
+    /** 主题变化时只换主题 class（换纱换色）。观察者**只改 class**，绝不挂载/重挂任何层。 */
+    function watchTheme(cfg) {
+      if (observer || typeof MutationObserver === 'undefined') return
+      observer = new MutationObserver(function () {
+        if (!current) return
+        var dark = looksDark()
+        var want = dark ? 'dsh-cw-dark' : 'dsh-cw-light'
+        /* v2.16.18：主题没变就直接 return。别在这里写 head/style 或扫全页，
+           否则每次任意属性变化都会吵醒别的插件的全局观察者（同开卡死根因）。 */
+        if (themeClass === want) return
+        log('主题切换 →', dark ? '深色纱' : '白纱')
+        setThemeClass(dark)
+        /* 外观变了文字 token 也变；壁纸亮度和文字模式可能得跟着重算一次 */
+        refreshContrast()
+      })
+      /* 只盯真正能表示外观的属性；style 等高频写入一律忽略。 */
+      observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-ds-theme-source', 'data-ds-dark-theme'] })
+      if (document.body) observer.observe(document.body, { attributes: true, attributeFilter: ['class', 'data-ds-dark-theme'] })
+    }
+```
+
+</details>
+
+**依据 3 · 源码核查**：[lib/splash.js:917-939](https://github.com/LeeRolling/dsh-boot-suite/blob/5aa5cde893e7abc0fe4e38fde6eeb176da580cb9/lib/splash.js#L917-L939)
+
+停止条件与最小清理。
+
+<details>
+<summary>查看原文（23行）</summary>
+
+```text
+  /* ── 硬止损（最后一道保险）─────────────────────────────────────────────
+     9 秒那条只负责“splash.js 根本没跑起来”；一旦脚本开始跑，它会把
+     dsu-boot 摘掉，所以启动后卡死那条旧兜底就失效了。这里单独挂一条
+     与模板步数相关的上限：正常动画（默认约 16 秒）绝不会被误伤；真遇到
+     未捕获的卡死，也最多等这么久就强制揭幕，不把用户永久锁在黑屏里。 */
+  var HARD_STOP_MS = Math.max(120000, STEPS.length * 8000 + 30000)
+  var hardStopTimer = null
+  function hardStop() {
+    hardStopTimer = null
     if (finished) return
-    diagRun('finish videos=' + videoCount())
-    finished = true
-    invalidateRun()   /* 取消体系：本次播放的延时任务全部作废 */
-    /* v2.12.0：转场覆盖层兜底清理。transOut 的「揭开」阶段要保留覆盖层，
-       此时 transPreserve=true，由 transPlayReveal 负责移除。 */
-    if (!transPreserve) { try { transCleanup() } catch (eTrans) { /* 忽略 */ } }
-    audio.bedStop()   /* 本地补丁：通道常开，到这里才关 */
-    releaseAll()
-    stopHex()
-    voice.stop()
-    if (clockTimer) { clearInterval(clockTimer); clockTimer = null }
     try {
-      if (C.mode === 'session') window.sessionStorage.setItem('dsh-startup-screen:shown', '1')
-      if (C.mode === 'daily') {
-        window.localStorage.setItem('dsh-startup-screen:day', new Date().toISOString().slice(0, 10))
-      }
-    } catch (err) { /* 隐私模式下不可写，忽略 */ }
-    /* 解锁：Host 注入的关键样式用 html.dsu-lock 锁滚动，这里必须一并摘掉，
-       否则揭幕后主界面会永远滚不动。 */
-    /* 标题栏还回去：移除探针样式会让 DSH 重新测量一次，恢复它自己的颜色 */
-    try {
-      var capStyle = document.getElementById('dsh-startup-caption')
-      if (capStyle && capStyle.parentNode) capStyle.parentNode.removeChild(capStyle)
-    } catch (e3) { /* noop */ }
-    document.documentElement.classList.remove('dsu-lock')
-    document.documentElement.style.overflow = ''
-    if (document.body) document.body.style.overflow = ''
-```
-
-</details>
-
-**依据 3 · 源码核查**：[lib/client.js:3081-3107](https://github.com/LeeRolling/dsh-boot-suite/blob/83645b8aa9e5b9d8f964dc6e29b4c66dc40f8ddd/lib/client.js#L3081-L3107)
-
-设置入口依赖 slots，壁纸启动还设 DOM 就绪兜底。
-
-<details>
-<summary>查看原文（27行）</summary>
-
-```text
-    function apply(ctx) {
-      /* 设置页入口：与「启动动画」并列的「聊天背景」（order 27）。 */
+      window.__DSH_STARTUP_FAILED__ = true
+      diagRun('watchdog hard-stop after ' + HARD_STOP_MS + 'ms')
+      finish()
+    } catch (eHS) {
+      /* finish 本身再出问题，就直接做最小限度的放行，绝不再抛 */
       try {
-        if (ctx && ctx.slots && typeof ctx.slots.inject === 'function') {
-          ctx.slots.inject('settings.section', function () {
-            return ctx.slots.register(
-              { name: 'settings.section', id: 'chat-wallpaper', order: 27, label: '聊天背景' },
-              function () { return cwH(WallpaperPanel, {}) }
-            )
-          })
-          wdiag('settings.section 已注册（聊天背景）')
-        } else {
-          wdiag('没有 ctx.slots，设置页入口跳过')
-        }
-      } catch (e) { wdiag('设置节注册失败: ' + String((e && e.message) || e)) }
-
-      if (typeof document === 'undefined') { wdiag('没有 document，放弃自举'); return }
-      wdiag('apply: readyState=' + document.readyState)
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', boot, { once: true })
-        /* 保险：DOMContentLoaded 万一在 apply 之前就烧掉了（客户端模块晚于它加载），
-           监听器永远不触发，壁纸就整块死掉。2 秒后自己补一次。 */
-        setTimeout(function () {
-          try { if (!booted) { wdiag('DOMContentLoaded 没等到，强制自举'); boot() } } catch (e) { /* noop */ }
-        }, 2000)
-      } else {
-        boot()
+        if (root && root.parentNode) root.parentNode.removeChild(root)
+        document.documentElement.classList.remove('dsu-lock')
+        if (document.body) document.body.style.overflow = ''
+      } catch (eHS2) { /* noop */ }
+    }
+  }
 ```
 
 </details>
-
-**依据 4 · 源码核查**：[lib/host-startup.js:2071-2079](https://github.com/LeeRolling/dsh-boot-suite/blob/83645b8aa9e5b9d8f964dc6e29b4c66dc40f8ddd/lib/host-startup.js#L2071-L2079)
-
-HTTP 成功回执发生在子进程启动请求之后，安装和回滚结论另需核验。
-
-```text
-        const child = spawn('cmd.exe', ['/c', cmdFile], { detached: true, stdio: 'ignore', windowsHide: false })
-        child.on('error', (eC) => blog('launch error: ' + String((eC && eC.message) || eC)))
-        child.unref()
-        blog('launched pid=' + (child.pid || '?'))
-        diag('update-apply launched updater window v' + version)
-        sendJson(res, 200, { ok: true, version, started: true, manualClose: true })
-      } catch (err) {
-        diag('update-apply failed ' + String((err && err.message) || err))
-        sendJson(res, 200, { ok: false, error: String((err && err.message) || err) })
-```
 
 #### 缺口
 
-- 同机启动到可输入时间和回退耗时无测量
-  **影响**：无法估计外观收益是否值得额外冷启动与排障
-  **进一步探讨**：在测试 profile 交叉比较默认主题和插件，并记录从启动到满足同一输入判据的分布
+- 无实测首次可交互时间及 CPU 代价。
+  **影响**：个人感受和宿主配置可能使收益为负。
+  **进一步探讨**：隔离配置对照原生启动、失败与停用各一轮。
 
 [返回分类](../../views/categories/PERSONAL-PRODUCTIVITY.md) · [返回首页](../../../README.md)

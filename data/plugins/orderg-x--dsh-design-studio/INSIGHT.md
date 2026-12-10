@@ -1,18 +1,18 @@
 # DSH Design Studio
 
-[返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)
+[返回分类](../../views/categories/CONTENT-CREATION.md) · [返回首页](../../../README.md)
 
-源码版本：[49e1bcf](https://github.com/OrderG-X/dsh-design-studio/tree/49e1bcfbb23f4ab03fc74b649b9109966429de43)
+源码版本：[21e01de](https://github.com/OrderG-X/dsh-design-studio/tree/21e01de94507e567fb7c4884bfea8a92d79f7322)
 
 <!-- BEGIN META -->
-[![GitHub ★ 198](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=198&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/OrderG-X/dsh-design-studio) [![npm 30d 18,452](https://img.shields.io/static/v1?label=npm+30d&message=18%2C452&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-design-studio) [![最新发布 2026-11-29](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-29&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-design-studio)
+[![GitHub ★ 295](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=295&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/OrderG-X/dsh-design-studio) [![npm 30d 22,677](https://img.shields.io/static/v1?label=npm+30d&message=22%2C677&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-design-studio) [![最新发布 2026-12-09](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-09&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-design-studio)
 <!-- END META -->
 
-> **功能**：在 DSH 会话侧栏预览设计、回传反馈，并记录局部编辑供核查和撤销。
+> **功能**：DSH 右侧工作台提供页面预览、模板试用和设计编辑。
 
-> **亮点**：[Q01](#research-q01) 会话中的预览反馈和编辑记录。
+> **亮点**：更新新增会话级入口控制和连续模板试用返回，并保留实际源文件编辑入口。[Q01](#research-q01) [Q02](#research-q02) [Q03](#research-q03)
 
-> **主要限制**：[Q03](#research-q03) owner 准入、文件与分享边界如何核对？
+> **主要限制**：回去看原设计、关闭预览与撤销实际文件变更分别验证。[Q02](#research-q02) [Q03](#research-q03)
 
 **本文目录**
 
@@ -26,10 +26,10 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 工作台怎样缩短页面变更和会话反馈？](#detail-section-11)
-  - [Q02 · 本地预览和工作台编辑如何保护文件边界？](#detail-section-12)
-  - [Q03 · 宿主管理、预览和外部能力的边界是什么？](#detail-section-13)
-  - [Q04 · 哪些人适合试用，如何核算错页、重做和退出？](#detail-section-14)
+  - [Q01 · 设计台怎么在不同会话启停？](#detail-section-11)
+  - [Q02 · 模板试用如何回到原设计并保留？](#detail-section-12)
+  - [Q03 · 屏内预览、源文件和工作区各有什么边界？](#detail-section-13)
+  - [Q04 · 怎样验证收益及撤回？](#detail-section-14)
 
 <a id="detail-section-1"></a>
 
@@ -39,9 +39,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：[Q01](#research-q01) 模型修改本地页面后，使用者定位目标并核对修改。
+> **用途**：开发者与模型协作修改自有页面时，希望更快核对当前屏幕和落盘变更。
 
-独立浏览器与上一次正式研究。
+以编辑器加浏览器实时看页面，在会话中手工标明对象。
 
 <a id="detail-section-3"></a>
 
@@ -51,58 +51,63 @@
 
 | 能力 | 主要用途 | 使用条件与边界 |
 | --- | --- | --- |
-| 本地预览 | 在会话中看页面 | 依赖 Web 侧栏与选定根 |
-| 编辑事务 | 核查及撤回工作台改动 | 关注外部编辑冲突 |
+| 会话开关 | 控制设计工作台介入 | 需核对各宿主会话接口 |
+| 模板试用 | 探索设计并可返回原目标 | 切视图不自动撤销文件 |
+| 文件预览与编辑 | 核对页面和样式 | 路径权限及修改需核查 |
 
 #### 启动与依赖
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
 | --- | --- | --- | --- |
-| DSH Web 与侧栏服务 | 是 | 注册设计工作台 | 用独立浏览器 |
-| 当前选定的可信根 | 是 | 约束本地文件预览 | 关闭预览 |
+| 兼容 DSH、Web 和槽位 | 工作台需要 | 显示和接线 | 回普通编辑器 |
+| 自有工作区及本地项目 | 编辑需要 | 保存修改 | 只看预览 |
+| 适用浏览器 | 演示和设备框需要 | 渲染反馈 | 手工比对 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
 | --- | --- | --- |
-| 对照 | 在默认浏览器和工作台定位同一处改动 | 确认同一会话和页面 |
-| 退出 | 关闭预览，核对文件或还原样本 | 无意外监听或改动 |
+| 选择 | 开发者开随意可删项目 | 确认工作区和当前屏 |
+| 修改 | 反馈一处明确变化 | 读回源文件和预览 |
+| 撤回 | 退出或回原设计 | 检查会话、文件和服务 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
 | --- | --- | --- | --- |
-| 试用 | 本地 DSH 与预览资源 | 样本验证与撤回 | 无实测时间 |
-| 维护 | 可选额度和网络资源 | 更新依赖和兼容检查 | 外部服务未验 |
+| 首次 | 浏览器及隔离副本 | 核对入口与路径 | 未测 |
+| 持续 | 渲染和模型 | 回查变更和资源 | 费用未知 |
+| 退出 | 保留原代码 | 确认状态及残留 | 未演练 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
 | --- | --- | --- |
-| 反馈 | 会话右栏绑定 | 实际准确率 |
-| 撤回 | 事务散列与回滚 | 真实退出效果 |
+| 协作反馈 | 在会话内看目标 | 错页率 |
+| 模板试用 | 保留原目标并可显式保留 | 临时文件退出 |
+| 预览关闭 | 清理相关会话服务 | 实际环境兼容 |
 
-> **思考**：[Q03](#research-q03) owner 准入、文件与分享边界如何核对？
+> **思考**：回去看原设计、关闭预览与撤销实际文件变更分别验证。[Q02](#research-q02) [Q03](#research-q03)
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q01](#research-q01) 会话中的预览反馈和编辑记录。
+> **亮点**：更新新增会话级入口控制和连续模板试用返回，并保留实际源文件编辑入口。[Q01](#research-q01) [Q02](#research-q02) [Q03](#research-q03)
 
-宿主 owner 判定、回环预览以及写事务分别核对。
+模型工具、模板视图和写入各有条件。代表 CSS 约束不扩大到其他能力。[Q01](#research-q01) [Q02](#research-q02) [Q03](#research-q03)
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-[Q03](#research-q03) owner 准入、文件与分享边界如何核对？
+回去看原设计、关闭预览与撤销实际文件变更分别验证。[Q02](#research-q02) [Q03](#research-q03)
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-[Q04](#research-q04) 在本地可信预览观察会话反馈。
+先用一个自有隔离页面验证开关、当前目标和退出。[Q04](#research-q04)
 
 <a id="detail-section-7"></a>
 
@@ -110,18 +115,18 @@
 
 **核查状态**：已检查源码。
 
-固定源码核查，真实预览与回退未验。
+对照旧正式研究和固定新版主路径；未跑宿主、页面及发布。
 
-- 已检查：作者 README、包清单、源码路径 cordis.patch.yml、lib/client.js、lib/design-transactions.js、lib/embedded-trust.js、lib/index.js、lib/phone.js、lib/serve.js、package.json 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 lib/index.js、lib/tool.js、lib/client.js、CHANGELOG.md、lib/tweaks.js 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：仅固定根插件及其挂载；本地正常授权用法。
-- 下一步：未运行目标包，静读固定源。
+- 边界：固定根包 2.7.0 的工作台主路径，参照最后成功旧报告；未运行，也未展开所有模板和交接模式。
+- 下一步：隔离样例进行一次新建、试用返回、定向更改和停用，逐项核对结果。
 
 **分析版本**
 
 - **仓库**：[OrderG-X/dsh-design-studio](https://github.com/OrderG-X/dsh-design-studio)
-- **版本号**：2.2.1（[固定提交 49e1bcf](https://github.com/OrderG-X/dsh-design-studio/tree/49e1bcfbb23f4ab03fc74b649b9109966429de43)）
-- **版本日期**：2026-12-02（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：2.7.0（[固定提交 21e01de](https://github.com/OrderG-X/dsh-design-studio/tree/21e01de94507e567fb7c4884bfea8a92d79f7322)）
+- **版本日期**：2026-12-09（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -129,9 +134,9 @@
 
 <a id="innovation"></a>
 
-[Q04](#research-q04) 会话邻接可能减少错页与反馈遗漏。
+屏幕选择和会话开关可能减少错页及无关交互，真实成本需要对照。[Q04](#research-q04)
 
-未运行目标包，静读固定源。
+隔离样例进行一次新建、试用返回、定向更改和停用，逐项核对结果。
 
 <a id="detail-section-9"></a>
 
@@ -144,698 +149,476 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .mjs | source | 9 | 8303 | 7795 | 473 | — |
-| .md | source | 28 | 2375 | — | — | 63328 |
-| .js | source | 66 | 55854 | 48586 | 6470 | — |
+| .mjs | source | 11 | 8947 | 8407 | 502 | — |
+| .md | source | 35 | 4445 | — | — | 114712 |
+| .js | source | 72 | 61002 | 53201 | 6941 | — |
 | .mjs | example | 1 | 45 | 40 | 7 | — |
-| .mjs | test | 43 | 18072 | 15761 | 2135 | — |
+| .mjs | test | 46 | 21312 | 18786 | 2349 | — |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 0](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=0&color=737b86&logo=github)](https://github.com/OrderG-X/dsh-design-studio/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 30](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=30&color=737b86&logo=github)](https://github.com/OrderG-X/dsh-design-studio/issues?q=is%3Aissue+created%3A2026-11-02T03%3A14%3A18.784Z..2026-12-02T03%3A14%3A18.784Z) [![近30天关闭 30](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=30&color=737b86&logo=github)](https://github.com/OrderG-X/dsh-design-studio/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-02T03%3A14%3A18.784Z..2026-12-02T03%3A14%3A18.784Z)
+[![Issue 未关闭 5](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=5&color=737b86&logo=github)](https://github.com/OrderG-X/dsh-design-studio/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 25](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=25&color=737b86&logo=github)](https://github.com/OrderG-X/dsh-design-studio/issues?q=is%3Aissue+created%3A2026-11-10T03%3A23%3A35.372Z..2026-12-10T03%3A23%3A35.372Z) [![近30天关闭 23](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=23&color=737b86&logo=github)](https://github.com/OrderG-X/dsh-design-studio/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-10T03%3A23%3A35.372Z..2026-12-10T03%3A23%3A35.372Z)
 
 
 
-统计日期：2026-12-02。
+统计日期：2026-12-10。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：以正式旧稿 09cc3325a8ccaf935c88293566bfb9eb0c8ac13c 的 Q01–Q04 对照固定 49e1bcfbb23f4ab03fc74b649b9109966429de43，核实预览、写事务和入口边界。
+**插件研究总目标**：核查新版会话开关、试用模板和真实编辑边界。
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 工作台怎样缩短页面变更和会话反馈？
+### Q01 · 设计台怎么在不同会话启停？
 
-**研究主题**：场景与需求、贡献与相对优势、功能与机制
+**研究主题**：场景与需求、功能与机制、贡献与相对优势
 
 #### 完整回答
 
-DSH 客户端在会话右侧栏展示设计工作台，维持旧版已定位的会话内预览。当前新增一条使其中编辑形成可回查文件、属性和编辑序号的机制。与独立浏览器比较，实际增量是把预览和反馈放在会话附近并记下工作台内编辑；发布后的真实行为仍可归独立浏览器复核。
+开发者可以对用户自己提供的设计调整一个屏幕，并留在同一会话看到预览。固定新版根宿主安装会话状态提供器，模型工具注册时按会话判断，执行时再次验证。宿主预处理也检查状态再读设计内容。会话关闭可减少无关工作台行为；来源不明的调用上下文仍需按宿主实测，不能算普遍节省模型费用。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[package.json:22-44](https://github.com/OrderG-X/dsh-design-studio/blob/49e1bcfbb23f4ab03fc74b649b9109966429de43/package.json#L22-L44)
+**依据 1 · 源码核查**：[lib/index.js:297-309](https://github.com/OrderG-X/dsh-design-studio/blob/21e01de94507e567fb7c4884bfea8a92d79f7322/lib/index.js#L297-L309)
 
-根 Host、客户端和可选能力实际导出
-
-<details>
-<summary>查看原文（23行）</summary>
-
-```text
-  "exports": {
-    ".": "./lib/index.js",
-    "./client": "./lib/client.js",
-    "./auto": "./lib/auto.js",
-    "./auto/locale/*.json": "./locale/auto/*.json",
-    "./auto/icon": "./icon.svg",
-    "./offline": "./lib/offline.js",
-    "./offline/locale/*.json": "./locale/offline/*.json",
-    "./offline/icon": "./icon.svg",
-    "./annotations": "./lib/annotations-row.js",
-    "./annotations/locale/*.json": "./locale/annotations/*.json",
-    "./annotations/icon": "./icon.svg",
-    "./tool": "./lib/tool.js",
-    "./tool/locale/*.json": "./locale/tool/*.json",
-    "./tool/icon": "./icon.svg",
-    "./skill": "./lib/skill.js",
-    "./skill/locale/*.json": "./locale/skill/*.json",
-    "./skill/icon": "./icon.svg",
-    "./preset": "./lib/preset.js",
-    "./preset/locale/*.json": "./locale/preset/*.json",
-    "./preset/icon": "./icon.svg",
-    "./gallery": "./lib/gallery/index.js",
-    "./package.json": "./package.json",
-```
-
-</details>
-
-**依据 2 · 源码核查**：[cordis.patch.yml:3-28](https://github.com/OrderG-X/dsh-design-studio/blob/49e1bcfbb23f4ab03fc74b649b9109966429de43/cordis.patch.yml#L3-L28)
-
-装配本体、自动预览和可选行
-
-<details>
-<summary>查看原文（26行）</summary>
-
-```text
-- insert:
-    # 设计工作台本体：右侧栏、接口、预览服务器
-    - id: dsh-design-studio
-      name: dsh-design-studio
-    # 自动打开预览（模型写了设计用的 HTML、开发服务器起来时）
-    - id: dsh-design-studio-auto
-      name: dsh-design-studio/auto
-    # 设计库不联网（默认关）：打开后「市场」不访问任何网址，只看下载过的。
-    # 反着来是故意的：老版本升级上来没有这一行时，市场照常联网
-    - id: dsh-design-studio-offline
-      name: dsh-design-studio/offline
-      disabled: true
-    # 业务标注（试验，默认关）：打开后模型随设计写 annotations.json，右侧栏多一个按钮
-    - id: dsh-design-studio-annotations
-      name: dsh-design-studio/annotations
-      disabled: true
-    # 其他模式（标准、创造 …）也能用预览工具、设计技能；设计模式里自带一份，不受这两行影响
-    - id: dsh-design-studio-tool
-      name: dsh-design-studio/tool
-    - id: dsh-design-studio-skill
-      name: dsh-design-studio/skill
-    # 设计模式：照抄 DSH 标准模式（web-app 的 presets/standard.patch.yml）的全套插件，
-    # 人设换成做设计的，再挂上预览工具和设计技能。DSH 标准模式有变动时跟着改；
-    # 只写 0.2.1 和 0.2.2 都有的插件——清单里有一个装不上，整个设计模式就不出来
-    - id: preset-design
-      name: dsh-design-studio/preset
-```
-
-</details>
-
-**依据 3 · 源码核查**：[lib/client.js:21038-21050](https://github.com/OrderG-X/dsh-design-studio/blob/49e1bcfbb23f4ab03fc74b649b9109966429de43/lib/client.js#L21038-L21050)
-
-客户端在宿主注册设计侧栏
+开关接到宿主状态。
 
 <details>
 <summary>查看原文（13行）</summary>
 
 ```text
-      ctx.effect(() => ctx.slots.inject('sidebar.right.pane.tab', () => ctx.slots.register({
-        name: 'sidebar.right.pane.tab',
-        key: TAB_ID,
-        locale: NS,
-        inject: (sessionId) => ({ sid: sessionId, t }),
-      }, PreviewTab)), 'dsh-design-studio: tab body')
-
-      // 点选标签（DSH 0.2.1 起有这些服务；没有就不注册，点选照旧插字）
-      if (typeof ctx.inject === 'function') ctx.inject(['sessions', 'inputTriggers'], (scope) => {
-        if (scope.sessions) scope.effect(() => { sessApi = scope.sessions; return () => { sessApi = null } }, 'dsh-design-studio: stop button')
-        if (!scope.inputTriggers || typeof scope.inputTriggers.registerSource !== 'function') return
-        // 每种图标一个来源（输入框里的标签只带来源名，图标靠它分）；@ 菜单里不出东西
-        for (const i of Object.keys(CHIP_ICON)) {
+export function apply(ctx) {
+  const log = (e) => {
+    try { ctx.logger.warn(`dsh-design-studio: ${e && e.message ? e.message : e}`) } catch { /* 没 logger 就算了 */ }
+  }
+  const disabledStore = createDisabledStore(DISABLED_DIR, log)
+  ctx.effect(() => {
+    studio.isEnabled = disabledStore.isEnabled
+    studio.setEnabled = disabledStore.setEnabled
+    return () => {
+      if (studio.isEnabled === disabledStore.isEnabled) studio.isEnabled = () => true
+      if (studio.setEnabled === disabledStore.setEnabled) studio.setEnabled = null
+    }
+  }, 'dsh-design-studio: session toggle')
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[lib/design-transactions.js:141-169](https://github.com/OrderG-X/dsh-design-studio/blob/49e1bcfbb23f4ab03fc74b649b9109966429de43/lib/design-transactions.js#L141-L169)
+**依据 2 · 源码核查**：[lib/tool.js:10-35](https://github.com/OrderG-X/dsh-design-studio/blob/21e01de94507e567fb7c4884bfea8a92d79f7322/lib/tool.js#L10-L35)
 
-用内容散列、文件及属性记录编辑版本
+模型可见和执行均有条件。
 
 <details>
-<summary>查看原文（29行）</summary>
+<summary>查看原文（26行）</summary>
 
 ```text
-      const wrapped = value && typeof value === 'object' && !Buffer.isBuffer(value)
-      const data = asBytes(wrapped ? value.data : value)
-      const hash = data === null ? null : fingerprint(data)
-      if (hash === before.hash) continue
-      if ((data?.length || 0) > MAX_FILE || (total += (data?.length || 0) + (before.data?.length || 0)) > MAX_TOTAL) throw studioError('backup', '事务超过备份大小')
-      items.push({ key, settings: settingsFiles.includes(key), before: put(id, before), after: put(id, { data, hash, mode: (wrapped ? value.mode : 0) || before.mode || 0o644 }) })
-    }
-    const attributes = Object.entries(metadata).map(([key, after]) => {
-      const before = key === 'screenOrder' && beforeOrder && !db.screenOrder?.length ? beforeOrder : db[key]
-      return { key, before: before ?? null, after: after ?? null }
-    }).filter(({ before, after }) => JSON.stringify(before) !== JSON.stringify(after))
-    if (!items.length && !attributes.length) return { ok: true, ...response }
-    const commitId = randomUUID()
-    const change = { id: replayOf || commitId, designId: id, kind, label, pages, beforeRev: rev, afterRev: rev + 1 }
-    if (kind === 'text' && detail.after) change.text = detail.after
-    if ((kind === 'style' || kind === 'rule') && detail.css) change.css = detail.css
-    const record = { change, items, attributes, focus, next: 'undo' }
-    if (replayOf) db.records[replayOf].next = direction === 'undo' ? 'redo' : 'undo'
-    else db.records[commitId] = record
-    for (const { key, after } of attributes) db[key] = after
-    if (attributes.some(a => a.key === 'positions')) db.layoutRev++
-    if (items.length || attributes.some(a => a.key === 'settings' || a.key === 'display')) {
-      db.edits.push({
-        ...detail, seq: db.nextSeq++, kind: replayOf ? 'replay' : (detail.kind || kind), label, pageKeys: pages,
-        files: items.map(i => i.key), expectedHashes: Object.fromEntries(items.map(i => [i.key, i.after.hash])),
-        settings: kind === 'settings' || attributes.some(a => a.key === 'settings' || a.key === 'display') || items.some(i => i.settings),
-        settingsFiles: items.filter(i => i.settings).map(i => i.key),
-        scope: target.scope, root: target.root, at: now(), ...(direction ? { direction } : {}),
-      })
+export function apply(ctx) {
+  const opts = { when: (c) => studio.isEnabled(c && c.agent && c.agent.session && c.agent.session.id) }
+  const reg = (tool, withCtx = false) => ctx.tools.register({
+    ...tool,
+    execute: (args, exec) => {
+      const sid = exec && exec.agent && exec.agent.session && exec.agent.session.id
+      if (sid && !studio.isEnabled(sid)) {
+        throw new Error('当前会话已关闭设计工作台，如需使用请先在输入框左下角重新打开「设计台」开关')
+      }
+      return withCtx ? tool.execute(args, exec, ctx) : tool.execute(args, exec)
+    },
+  }, opts)
+  reg(previewTool)
+  reg(readDesignChangesTool)
+  // 截的图要存进 DSH 的附件库（ctx.get('attachments')），把这一行的 ctx 带进去
+  reg(checkTool, true)
+  reg(lookTool, true)
+  reg(systemTool, true)
+  reg(handoffTool, true)
+  reg(compareTool, true)
+  reg(photoTool)
+  reg(findIconsTool)
+  reg(useIconsTool)
+  reg(fontTool)
+  reg(styleTool)
+  reg(frameTool, true)
+```
+
+</details>
+
+**依据 3 · 源码核查**：[lib/index.js:2326-2341](https://github.com/OrderG-X/dsh-design-studio/blob/21e01de94507e567fb7c4884bfea8a92d79f7322/lib/index.js#L2326-L2341)
+
+消息预处理检查当前会话。
+
+<details>
+<summary>查看原文（16行）</summary>
+
+```text
+    ctx.on('agent/pre-step', async (payload, next) => {
+      const decision = typeof next === 'function' ? await next() : undefined
+      try {
+        if (!decision || decision.kind !== 'enter' || !Array.isArray(decision.messages) || (payload && payload.signal && payload.signal.aborted)) return decision
+        const id = payload && payload.agent && payload.agent.session && payload.agent.session.id
+        if (!id) return decision
+        const sid = String(id)
+        if (!disabledStore.isEnabled(sid)) return decision
+        const user = latestUser(decision.messages)
+        if (!user || startsNewDesign(user)) return decision
+        const lang = langOf(decision.messages)
+        const snap = await modelSnapshot(sid)
+        const key = designKey(snap.target)
+        if (!key || !relevantDesign(user, snap, decision.messages)) return decision
+        promoteDesign(snap.target)
+        const edits = tracker.unreadEdits(sid).slice(0, 20)
 ```
 
 </details>
 
 #### 缺口
 
-- 未实际修改页面或回传选择
-  **影响**：未知是否减少误页和遗漏
-  **进一步探讨**：用同一页面比较侧栏与浏览器反馈路径
+- 未同时跑两个实际 DSH 会话。
+  **影响**：无法验证用户关闭后的全链状态。
+  **进一步探讨**：对照两个无敏会话分别开启关闭。
 
 <a id="research-q02"></a>
 
 <a id="detail-section-12"></a>
 
-### Q02 · 本地预览和工作台编辑如何保护文件边界？
+### Q02 · 模板试用如何回到原设计并保留？
 
-**研究主题**：功能与机制、工程质量与复用、依赖、兼容与流程
+**研究主题**：功能与机制、贡献与相对优势、缺陷与关键质疑
 
 #### 完整回答
 
-文件预览在选定根中检查真实路径，分别复用自己的回环预览端口。选定根是本次暴露边界，采用时要确保根选择符合工作区任务。新增编辑事务记录前后内容散列，在写入前重检，部分写入失败时恢复已应用项并清理日志。外部编辑冲突和崩溃恢复要分别验证。
+新版区分浏览、切到试用目标和保留。客户端在连续试用中延续之前保存的原目标，返回时重新打开该地址；保留触发独立 works 操作并清掉相应返回状态。试用可产生实际目录或文件，返回设计只是切视图，不能推断临时文件自动删除。实际编辑变更可触发 promoteDesign，将草稿变更进入正式状态。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[lib/serve.js:289-309](https://github.com/OrderG-X/dsh-design-studio/blob/49e1bcfbb23f4ab03fc74b649b9109966429de43/lib/serve.js#L289-L309)
+**依据 1 · 源码核查**：[lib/client.js:23237-23265](https://github.com/OrderG-X/dsh-design-studio/blob/21e01de94507e567fb7c4884bfea8a92d79f7322/lib/client.js#L23237-L23265)
 
-文件路径限定在选定根
-
-<details>
-<summary>查看原文（21行）</summary>
-
-```text
-  const realRoot = fs.realpathSync(root)
-  return real === realRoot || real.startsWith(realRoot + path.sep)
-}
-
-/** URL 路径 → 根目录下的真实文件；跳出根目录（含软链接）返回 null */
-export function resolveInRoot(root, pathname) {
-  let rel
-  try { rel = decodeURIComponent(pathname) } catch { return null }
-  if (rel.includes('\0')) return null
-  if (path.sep === '\\') rel = rel.replace(/\\/g, '/') // Windows：反斜杠也是分隔符，先换成 / 再去掉 ..（不然 ..\ 绕得出去）
-  const abs = path.resolve(root, '.' + path.posix.normalize('/' + rel))
-  const base = path.resolve(root)
-  if (abs !== base && !abs.startsWith(base + path.sep)) return null // 文件还不存在（正在写的草稿）也不许出根目录
-  let real
-  try { real = fs.realpathSync(abs) } catch { return { abs, real: null } }
-  if (!inRoot(root, real)) return null
-  return { abs, real }
-}
-
-/** 文件在设计目录里的相对路径（报错用；真实路径对不上就给文件名） */
-function relOf(root, file) {
-```
-
-</details>
-
-**依据 2 · 源码核查**：[lib/serve.js:1018-1032](https://github.com/OrderG-X/dsh-design-studio/blob/49e1bcfbb23f4ab03fc74b649b9109966429de43/lib/serve.js#L1018-L1032)
-
-预览以独立端口监听回环
-
-<details>
-<summary>查看原文（15行）</summary>
-
-```text
-    entry.server = server
-    servers.set(key, entry)
-    const listen = (p) => new Promise((resolve, reject) => {
-      server.once('error', reject)
-      server.listen(p, '127.0.0.1', () => {
-        server.off('error', reject)
-        resolve()
-      })
-    })
-    const wanted = Number.isInteger(Number(want)) && want > 0 && want < 65536 ? Number(want) : 0
-    entry.ready = (wanted ? listen(wanted).catch(() => listen(0)) : listen(0)).then(() => {
-      entry.listenPort = server.address().port
-      entry.origin = `http://127.0.0.1:${entry.listenPort}`
-    })
-    try {
-```
-
-</details>
-
-**依据 3 · 源码核查**：[lib/design-transactions.js:141-169](https://github.com/OrderG-X/dsh-design-studio/blob/49e1bcfbb23f4ab03fc74b649b9109966429de43/lib/design-transactions.js#L141-L169)
-
-用内容散列、文件及属性记录编辑版本
+连续试用保留原目标及显式保留。
 
 <details>
 <summary>查看原文（29行）</summary>
 
 ```text
-      const wrapped = value && typeof value === 'object' && !Buffer.isBuffer(value)
-      const data = asBytes(wrapped ? value.data : value)
-      const hash = data === null ? null : fingerprint(data)
-      if (hash === before.hash) continue
-      if ((data?.length || 0) > MAX_FILE || (total += (data?.length || 0) + (before.data?.length || 0)) > MAX_TOTAL) throw studioError('backup', '事务超过备份大小')
-      items.push({ key, settings: settingsFiles.includes(key), before: put(id, before), after: put(id, { data, hash, mode: (wrapped ? value.mode : 0) || before.mode || 0o644 }) })
-    }
-    const attributes = Object.entries(metadata).map(([key, after]) => {
-      const before = key === 'screenOrder' && beforeOrder && !db.screenOrder?.length ? beforeOrder : db[key]
-      return { key, before: before ?? null, after: after ?? null }
-    }).filter(({ before, after }) => JSON.stringify(before) !== JSON.stringify(after))
-    if (!items.length && !attributes.length) return { ok: true, ...response }
-    const commitId = randomUUID()
-    const change = { id: replayOf || commitId, designId: id, kind, label, pages, beforeRev: rev, afterRev: rev + 1 }
-    if (kind === 'text' && detail.after) change.text = detail.after
-    if ((kind === 'style' || kind === 'rule') && detail.css) change.css = detail.css
-    const record = { change, items, attributes, focus, next: 'undo' }
-    if (replayOf) db.records[replayOf].next = direction === 'undo' ? 'redo' : 'undo'
-    else db.records[commitId] = record
-    for (const { key, after } of attributes) db[key] = after
-    if (attributes.some(a => a.key === 'positions')) db.layoutRev++
-    if (items.length || attributes.some(a => a.key === 'settings' || a.key === 'display')) {
-      db.edits.push({
-        ...detail, seq: db.nextSeq++, kind: replayOf ? 'replay' : (detail.kind || kind), label, pageKeys: pages,
-        files: items.map(i => i.key), expectedHashes: Object.fromEntries(items.map(i => [i.key, i.after.hash])),
-        settings: kind === 'settings' || attributes.some(a => a.key === 'settings' || a.key === 'display') || items.some(i => i.settings),
-        settingsFiles: items.filter(i => i.settings).map(i => i.key),
-        scope: target.scope, root: target.root, at: now(), ...(direction ? { direction } : {}),
-      })
+        }
+        setEditing(false)
+        homeAway()
+        if (pane === 'zip' || pane === 'pack' || pane === 'share') { setPane(''); setZipIssues(null) }
+        if (poll && d.snap) { poll.set(d.snap); poll.kick() }
+        const tt = d.title || {}
+        // 试用：记住原设计（连着试好几套时一直记最早那个正式的，不等下一次轮询回写 st.trial），顶栏常驻「返回原设计」
+        if (d.trial) setTrialPrev((p) => (p && p.previous ? { ...p, dir: d.dir, seen: false } : previous ? { previous, dir: d.dir, seen: false } : null))
+        else setTrialPrev(null)
+        const acts = [d.trial ? { label: t('trialKeep'), run: () => keepTrial(d.dir) } : null,
+          previous ? { label: t('prevDesign'), run: () => openTarget(sid, previous).catch(er => sayErr(er.message)) } : null].filter(Boolean)
+        say(t(d.trial ? 'tplTrying' : 'zipOpened', { name: (t('lang') === 'en' ? tt.en || tt.zh : tt.zh || tt.en) || baseName(d.dir) }), acts.length ? acts : null)
+        return true
+      }
+      // 试用的模板转正（进「我的 › 设计」和首页最近设计）：dir 不给就是正在看的这套
+      function trialKept() { hwStore.bump(); if (poll) poll.kick() }
+      async function keepTrial(dir) {
+        const where = dir || (fileTarget ? (st.target.directory ? st.target.root : st.target.file) : '')
+        if (!where) return false
+        try {
+          await post('works', { op: 'keep', dir: where })
+          trialKept()
+          if (!dir || (trialPrev && trialPrev.dir === dir)) setTrialPrev(null)
+          say(t('trialKept'))
+          return true
+        } catch (er) {
+          sayErr(t('libFail', { msg: er.message }))
+          return false
+        }
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[lib/design-transactions.js:171-193](https://github.com/OrderG-X/dsh-design-studio/blob/49e1bcfbb23f4ab03fc74b649b9109966429de43/lib/design-transactions.js#L171-L193)
+**依据 2 · 源码核查**：[lib/client.js:22814-22821](https://github.com/OrderG-X/dsh-design-studio/blob/21e01de94507e567fb7c4884bfea8a92d79f7322/lib/client.js#L22814-L22821)
 
-临时日志、重检散列、异常回滚
-
-<details>
-<summary>查看原文（23行）</summary>
+返回时重新打开原目标。
 
 ```text
-    const result = { ok: true, ...response, change, layoutRev: db.layoutRev, ...(focus ? { focus: { from: focus.before, to: focus.after } } : {}) }
-    if (request) db.requests[request] = result
-    db.lastCommit = commitId
-    if (base && items.length) atomicWrite(journal(id), JSON.stringify({ id: commitId, root: fs.realpathSync(target.root), items }))
-    const applied = []
-    let rollbackEffect
+              away: route !== 'canvas', onBack: () => goCanvas(), trial: !!st?.trial, onKeep: () => keepTrial(),
+              recent: recentProj, onSwitch: w => openHomeWork(w, null, false), onNew: openNew, onZip: () => pickZip(),
+            }) : null,
+          // 试用模板：项目页签右边常驻「返回原设计」（试用前开着别的设计才有）和「保留」，不用去菜单里找
+          !addr && url && onCanvasView && st?.trial ? h(TrialBar, { key: 'trial', t, prev: trialPrev && trialPrev.previous,
+            onBack: () => { const p = trialPrev && trialPrev.previous; if (p) openTarget(sid, p).catch((er) => sayErr(er.message)) },
+            onKeep: () => keepTrial() }) : null,
+          !addr && url ? h('i', { key: 'div', className: 'dd-tdiv', 'aria-hidden': true }) : null,
+```
+
+**依据 3 · 源码核查**：[lib/index.js:1211-1224](https://github.com/OrderG-X/dsh-design-studio/blob/21e01de94507e567fb7c4884bfea8a92d79f7322/lib/index.js#L1211-L1224)
+
+保存真实变化触发提升。
+
+<details>
+<summary>查看原文（14行）</summary>
+
+```text
     try {
-      for (const item of items) if (readItem(target.root, item.key).hash !== item.before.hash) throw studioError('changed', item.key + ' 已更新')
-      rollbackEffect = beforeWrite?.()
-      for (const item of items) {
-        if (readItem(target.root, item.key).hash !== item.before.hash) throw studioError('changed', item.key + ' 已更新')
-        replace(id, target.root, item.key, item.after, write)
-        applied.push(item)
-      }
-      save(id, db)
+      const result = (!body.selection || Object.keys(patch).length)
+        ? await tracker.setView(session, { ...patch, targetKey: body.targetKey, requestId: body.requestId }) : null
+      const after = tracker.snapshot(session)
+      if (patch.focus) designSelection.delete(session)
+      if (body.selection || patch.settings?.page) selectDesignScreen(session, after,
+        body.selection?.targetKey || body.selection?.target || body.targetKey || patch.settings?.target,
+        body.selection?.screen ?? patch.settings?.page)
+      if (result?.change) promoteDesign(after.target)
+      const enabled = disabledStore.isEnabled(session)
+      const afterWithToggle = { ...after, enabled }
+      json(res, 200, { ...afterWithToggle, ok: true, ...(result?.change ? { change: result.change, state: afterWithToggle } : {}), ...annotsField(session), pub: pub.status(session, { brief: true }) })
     } catch (e) {
-      rollback(id, target.root, applied)
-      rollbackEffect?.()
-      if (base) fs.rmSync(journal(id), { force: true })
-      throw e
-    }
-    if (base) try { fs.rmSync(journal(id), { force: true }) } catch (e) { log(e) }
-    return result
+      json(res, 400, { ok: false, reason: e.code || 'changed', error: e.message })
+```
+
+</details>
+
+**依据 4 · 作者声明**：[CHANGELOG.md:67-80](https://github.com/OrderG-X/dsh-design-studio/blob/21e01de94507e567fb7c4884bfea8a92d79f7322/CHANGELOG.md#L67-L80)
+
+作者说明模板试用的三段行为。
+
+<details>
+<summary>查看原文（14行）</summary>
+
+```text
+
+**一条常驻顶栏平级导航、模板三步试用流与存放位置可控、排版级样式面板、微交互组件增至 157 / Unified Top Bar, 3-Step Template Trial Flow, Typography-Grade StylePanel & 157 Components**
+
+- **一条常驻顶栏平级切换 + 卡片视觉统一**：
+  - 去掉盖在画布上的全屏首页弹层与双顶栏跳动；`[当前项目]` 与 `[首页 / 素材库 / 我的]` 留在同一条 52px 顶栏平级切换（画布上毛玻璃浮顶、浏览页实底，点项目页签直接回画布），360 / 560 / 640 / 1000 宽窄屏全适配且图标清晰可见。
+  - 首页、素材库与「我的 › 设计」统一圆角卡片外框，类型、页数、时间/行业拆为小圆角标签框，扫一眼更利落；多屏封面截图失败时服务端直接回退市场封面 Buffer，彻底杜绝裂图。
+- **模板三步开始 + 试用态 + 存放位置可控**：
+  - 浏览（去「精选」角标与卡片直接安装）→ 快速预览 / 详情 → 点「用这个开始」落地；支持动态两级筛选菜单（浅/深色、行业、风格）和窄侧栏自适应两行搜索栏。
+  - 新建与模板预览均明确展示「存到：当前项目（xxx）/ 默认（DSH 设计）」，支持每套模板独立自定义目录（含桌面文件夹选择器、相对路径与 `~` 展开，路径非法留在预览不丢状态）。
+  - 用模板开始后默认进入「试用」态：首屏即带沙盒、不污染首页「最近设计」、不往聊天输入框塞提示词；在「我的 › 设计 › 试过的模板」或顶栏/通知条一键「保留」，真正改文件或让 AI 修改当前设计时自动转正。
+- **排版级 StylePanel（Wave 2）**：扩展至 27 项样式属性、5 大分组（文字 / 颜色 / 间距 / 边框与阴影 / 布局与尺寸），支持本页 `<style>` 规则改写、单行还原与选中操作条直接进入。
+- **组件库扩充至 157 个（Wave 3）**：新增 25 个 MIT 旗舰微交互与动效背景组件（132 → 157），新增 `bg`（背景）分类并补齐深浅双主题预览。
+
+---
 ```
 
 </details>
 
 #### 缺口
 
-- 未验文件冲突、崩溃和改动恢复
-  **影响**：不能将静态记录视为工作区完全无损
-  **进一步探讨**：在临时受信任工作区对照撤销和拒绝冲突
+- 未核对视图返回与真实磁盘残留。
+  **影响**：切回原设计仍需复核作品目录。
+  **进一步探讨**：连续试两个模板并检查返回及留存。
 
 <a id="research-q03"></a>
 
 <a id="detail-section-13"></a>
 
-### Q03 · 宿主管理、预览和外部能力的边界是什么？
+### Q03 · 屏内预览、源文件和工作区各有什么边界？
 
-**研究主题**：缺陷与关键质疑、工程质量与复用、依赖、兼容与流程
+**研究主题**：工程质量与复用、缺陷与关键质疑、依赖、兼容与流程
 
 #### 完整回答
 
-当前管理入口在收到宿主认证的身份时要求 owner，兼容旧宿主时依宿主连接服务或本机围栏判定。页面预览和手机分享是分开的监听，严格页面与常规 iframe 处理有差别。嵌入工程渲染有面板确认，绑定当前工程快照。离线市场及标注行默认关闭的旧结论保留，市场的离线模式需显式打开。
+舞台和设备框为页面预览，并不验证真机。调整外观变量的代表路径只选条件匹配的 CSS 文件，文件必须是普通文件且解析路径在设计根下；同一检查不能直接外推到所有其他写入或子路径。关闭预览会移除跟踪和选择并停止相应手机服务与发布状态，已写文件要独立核对。已有工程可以直接编辑，按会话禁用设计台有助于控制额外行为。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[lib/index.js:1472-1493](https://github.com/OrderG-X/dsh-design-studio/blob/49e1bcfbb23f4ab03fc74b649b9109966429de43/lib/index.js#L1472-L1493)
+**依据 1 · 源码核查**：[lib/tweaks.js:280-299](https://github.com/OrderG-X/dsh-design-studio/blob/21e01de94507e567fb7c4884bfea8a92d79f7322/lib/tweaks.js#L280-L299)
 
-宿主 owner 准入与兼容分支
-
-<details>
-<summary>查看原文（22行）</summary>
-
-```text
-  function admit(req, res) {
-    const peer = req[ADMITTED]
-    if (peer) {
-      // DSH 的 WebServer 准入已经验过登录与来源（见 ADMITTED 的说明）；设计台只给「主人」用：别的身份（以后 DSH 加的访客之类）一律不让进
-      if (peer.principal && peer.principal.kind === 'owner') return true
-      json(res, 403, { error: 'forbidden' })
-      return false
-    }
-    const conn = connectionOf(ctx)
-    if (conn) {
-      const rejected = conn.requestRejection(req)
-      if (rejected) {
-        json(res, rejected, { error: rejected === 401 ? 'unauthorized' : 'forbidden' })
-        return false
-      }
-      return true
-    }
-    if (!LOOPBACK.has(req.socket.remoteAddress) || !fenceOk(req, ownHost(ctx))) {
-      json(res, 403, { error: 'forbidden' })
-      return false
-    }
-    return true
-```
-
-</details>
-
-**依据 2 · 源码核查**：[lib/serve.js:1018-1032](https://github.com/OrderG-X/dsh-design-studio/blob/49e1bcfbb23f4ab03fc74b649b9109966429de43/lib/serve.js#L1018-L1032)
-
-预览以独立端口监听回环
+代表 CSS 路径过滤。
 
 <details>
-<summary>查看原文（15行）</summary>
+<summary>查看原文（20行）</summary>
 
 ```text
-    entry.server = server
-    servers.set(key, entry)
-    const listen = (p) => new Promise((resolve, reject) => {
-      server.once('error', reject)
-      server.listen(p, '127.0.0.1', () => {
-        server.off('error', reject)
-        resolve()
-      })
-    })
-    const wanted = Number.isInteger(Number(want)) && want > 0 && want < 65536 ? Number(want) : 0
-    entry.ready = (wanted ? listen(wanted).catch(() => listen(0)) : listen(0)).then(() => {
-      entry.listenPort = server.address().port
-      entry.origin = `http://127.0.0.1:${entry.listenPort}`
-    })
+/**
+ * 试穿风格（2.0）只写进页面真正用的那几份公共样式表：相对路径（可以在子目录里），.css、设计目录里自己的普通文件（不跟软链接）。
+ * 别的屏自己 <style> 里的同名变量、别的样式表都不动。不合格的丢掉
+ */
+export function onlyCss(root, realRoot, list, max = 8) {
+  if (!Array.isArray(list)) return null
+  const out = []
+  for (const x of list.slice(0, max)) {
+    const rel = String(x || '').replace(/\\/g, '/').replace(/^\/+/, '')
+    if (!rel || !/\.css$/i.test(rel) || rel.split('/').some((p) => !p || p === '.' || p === '..' || p.startsWith('.'))) continue
+    const abs = path.join(root, rel)
     try {
-```
-
-</details>
-
-**依据 3 · 源码核查**：[lib/phone.js:137-152](https://github.com/OrderG-X/dsh-design-studio/blob/49e1bcfbb23f4ab03fc74b649b9109966429de43/lib/phone.js#L137-L152)
-
-手机预览另开地址监听
-
-<details>
-<summary>查看原文（16行）</summary>
-
-```text
-    server.on('upgrade', (req, socket, head) => {
-      try { upgrade(s, req, socket, head) } catch (e) { log(e); socket.destroy() }
-    })
-    server.on('connection', (c) => { s.sockets.add(c); c.on('close', () => s.sockets.delete(c)) })
-    server.on('clientError', (_e, c) => c.destroy())
-    s.server = server
-    shares.set(session, s)
-    try {
-      await new Promise((resolve, reject) => {
-        server.once('error', reject)
-        server.listen(0, ip, () => resolve())
-      })
-    } catch (e) {
-      shares.delete(session)
-      log(e)
-      return { on: false, error: 'listen', message: e.message }
-```
-
-</details>
-
-**依据 4 · 源码核查**：[lib/embedded-trust.js:60-76](https://github.com/OrderG-X/dsh-design-studio/blob/49e1bcfbb23f4ab03fc74b649b9109966429de43/lib/embedded-trust.js#L60-L76)
-
-嵌入渲染允许确认绑定当前快照
-
-<details>
-<summary>查看原文（17行）</summary>
-
-```text
-
-// Only the panel can return a challenge, bound to the session, design, screen
-// and exact copy. The model tool never takes an approval field.
-export function createRenderConsent() {
-  const secret = randomBytes(32)
-  const grants = new Map()
-  return (project, scope, reply) => {
-    const { dir, fingerprint } = project
-    if (grants.get(dir) === fingerprint) return { allowed: true }
-    const ticket = createHmac('sha256', secret).update(JSON.stringify([scope, dir, fingerprint])).digest('hex')
-    if (ticket === reply) {
-      grants.set(dir, fingerprint)
-      return { allowed: true }
-    }
-    return { allowed: false, ticket }
+      if (!fs.lstatSync(abs).isFile()) continue
+      const real = fs.realpathSync(abs)
+      if (!real.startsWith(realRoot + path.sep)) continue
+      // 路上的每一层也不能是软链接（realpath 已经在里面，再看一眼文件自己不是链接就够了）
+    } catch { continue }
+    if (!out.includes(rel)) out.push(rel)
   }
-}
+  return out
 ```
 
 </details>
 
-**依据 5 · 源码核查**：[lib/client.js:9978-9982](https://github.com/OrderG-X/dsh-design-studio/blob/49e1bcfbb23f4ab03fc74b649b9109966429de43/lib/client.js#L9978-L9982)
+**依据 2 · 源码核查**：[lib/index.js:1228-1239](https://github.com/OrderG-X/dsh-design-studio/blob/21e01de94507e567fb7c4884bfea8a92d79f7322/lib/index.js#L1228-L1239)
 
-普通和严格预览 iframe 行为不同
-
-```text
-            className: 'ddp-frame' + (f.id === cur ? ' cur' + (f.dir ? (f.dir > 0 ? ' fin-r' : ' fin-l') : '') + (f.id === held ? ' held' : '') : f.id < cur ? ' old' + (f.id === held && frames.find(x => x.id === cur)?.dir ? ' fin-out' : '') : ''),
-            ...(typeof f.doc === 'string' ? { srcDoc: f.doc, sandbox: strict ? 'allow-scripts' : 'allow-scripts allow-forms', referrerPolicy: 'no-referrer' }
-              : strict ? { src: f.src, sandbox: 'allow-scripts allow-same-origin', referrerPolicy: 'no-referrer' } : { src: f.src }),
-            title: props.label || '',
-            tabIndex: f.id === cur && f.id !== held ? 0 : -1,
-```
-
-**依据 6 · 源码核查**：[cordis.patch.yml:3-28](https://github.com/OrderG-X/dsh-design-studio/blob/49e1bcfbb23f4ab03fc74b649b9109966429de43/cordis.patch.yml#L3-L28)
-
-装配本体、自动预览和可选行
+关闭时清除预览状态和服务。
 
 <details>
-<summary>查看原文（26行）</summary>
+<summary>查看原文（12行）</summary>
 
 ```text
-- insert:
-    # 设计工作台本体：右侧栏、接口、预览服务器
-    - id: dsh-design-studio
-      name: dsh-design-studio
-    # 自动打开预览（模型写了设计用的 HTML、开发服务器起来时）
-    - id: dsh-design-studio-auto
-      name: dsh-design-studio/auto
-    # 设计库不联网（默认关）：打开后「市场」不访问任何网址，只看下载过的。
-    # 反着来是故意的：老版本升级上来没有这一行时，市场照常联网
-    - id: dsh-design-studio-offline
-      name: dsh-design-studio/offline
-      disabled: true
-    # 业务标注（试验，默认关）：打开后模型随设计写 annotations.json，右侧栏多一个按钮
-    - id: dsh-design-studio-annotations
-      name: dsh-design-studio/annotations
-      disabled: true
-    # 其他模式（标准、创造 …）也能用预览工具、设计技能；设计模式里自带一份，不受这两行影响
-    - id: dsh-design-studio-tool
-      name: dsh-design-studio/tool
-    - id: dsh-design-studio-skill
-      name: dsh-design-studio/skill
-    # 设计模式：照抄 DSH 标准模式（web-app 的 presets/standard.patch.yml）的全套插件，
-    # 人设换成做设计的，再挂上预览工具和设计技能。DSH 标准模式有变动时跟着改；
-    # 只写 0.2.1 和 0.2.2 都有的插件——清单里有一个装不上，整个设计模式就不出来
-    - id: preset-design
-      name: dsh-design-studio/preset
+  async function closeRoute(req, res) {
+    if (!admit(req, res)) return
+    if (req.method !== 'POST') return json(res, 405, { error: 'method not allowed' })
+    let body
+    try { body = await readBody(req) } catch (e) { return json(res, 400, { error: e.message }) }
+    const session = String(body.session || '')
+    tracker.clear(session)
+    designSelection.delete(session)
+    phone.stop(session)
+    pub.stop(session)
+    json(res, 200, { ...tracker.snapshot(session), enabled: disabledStore.isEnabled(session) })
+  }
 ```
 
 </details>
+
+**依据 3 · 作者声明**：[CHANGELOG.md:19-27](https://github.com/OrderG-X/dsh-design-studio/blob/21e01de94507e567fb7c4884bfea8a92d79f7322/CHANGELOG.md#L19-L27)
+
+作者公开的舞台、设备框和动效变化。
+
+```text
+  - 移除顶栏紫蓝渐变、四角星 Logo、彩虹分段标签与青色霓虹发光，全站换装单色取景框 Logo 与精工浮起中性滑块，并补齐亮暗主题对比度与焦点环无障碍细节。
+  - 快速预览与全页详情头部增加吸顶 `< 返回` / `×` 控制条且避开底部「输入消息」条遮挡；进入模板试用态时顶栏常驻 `← 返回原设计` 与 `✓ 保留`（连续试用不再覆盖原设计）。
+- **真尺寸零滚轮舞台 + 真机外框 + 一键全屏**：
+  - 桌面端预览按作品真实 `size` 自动缩放适配舞台，App 预览自动套上钛金属灵动岛与 Home Indicator 仿真机框，画幅预设补齐 iPhone 16 / 16 Pro / 16 Pro Max；支持右上角一键全屏（同步随侧栏宽度伸缩，隔离全屏键盘焦点并收口浮层层级）。
+- **原生 iOS 屏内演示动效**：
+  - 演示模式只保留一台静止手机壳，屏内原生支持 iOS 推屏视差（380ms + 旧屏左移压暗）、退屏反滑、底栏 Tab 淡入切换与按钮独立按压回弹；收紧 `picker.js` 的 Tab 识别，避免误将普通顶部导航/页脚判为 Tab 切页，并补齐慢网/快切竞态与减少动效（`prefers-reduced-motion`）兜底。
+- **组件库增至 168 个 + 设计规范升级**：
+  - 新增 11 个离线可交互组件（157 → 168）：10 个 MIT `ui-moments` 触感微交互（Bloom Toggle / Breath Orb / Elastic String / Jelly Cube / Magnet Grid / Merge Drops / Notch Slider / Pull Cord Lamp / Ripple Pad / Scrub Wave）与 1 个原生 iOS 液态悬浮胶囊底栏（`ios-pill-tabbar`）。
+  - 升级内置 `ui-design` 技能规范：`app.md` 确立默认原生 iOS 旗舰质感与 ≥ 4.5:1 对比度基准，`craft.md` 将去 AI 味细化为硬禁项与直接替换手法（同时为特种风格卡和专项形态保留边界）。
+```
 
 #### 缺口
 
-- 未验宿主版本或手机网络实际准入
-  **影响**：不能外推所有预览模式共用隔离等级
-  **进一步探讨**：以默认本地可信预览先验，其他入口另审
+- 未运行真实浏览器、移动端、改写及恢复。
+  **影响**：视觉结果或服务状态不能代替源文件检查。
+  **进一步探讨**：在自有隔离项目核对预览、路径与停用。
 
 <a id="research-q04"></a>
 
 <a id="detail-section-14"></a>
 
-### Q04 · 哪些人适合试用，如何核算错页、重做和退出？
+### Q04 · 怎样验证收益及撤回？
 
-**研究主题**：场景与需求、效果与总成本、采用判断、新假设与验证
+**研究主题**：采用判断、效果与总成本、新假设与验证
 
 #### 完整回答
 
-经常让模型改本地 UI 的使用者可观察只开的本地预览。以同一页面比较默认浏览器和宿主侧栏完成定位、反馈、复核及撤回的全过程。改动误入其他文件、预览连错会话或多出预期外监听，关闭预览与分享、恢复样本并回独立浏览器。兼容性、所需时间和长期素材成本仍待验。
+需要反复和模型对齐页面修改的开发者可用独立样例项目选择一处目标，并和普通编辑器加浏览器相比。分别记录目标定位时间、保存产物、错误页面、返工及实际关闭效果。若只改已有代码、预览指向别处或占用超过收益，回普通编辑器与现有预览。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[lib/client.js:21038-21050](https://github.com/OrderG-X/dsh-design-studio/blob/49e1bcfbb23f4ab03fc74b649b9109966429de43/lib/client.js#L21038-L21050)
+**依据 1 · 源码核查**：[lib/index.js:1211-1239](https://github.com/OrderG-X/dsh-design-studio/blob/21e01de94507e567fb7c4884bfea8a92d79f7322/lib/index.js#L1211-L1239)
 
-客户端在宿主注册设计侧栏
-
-<details>
-<summary>查看原文（13行）</summary>
-
-```text
-      ctx.effect(() => ctx.slots.inject('sidebar.right.pane.tab', () => ctx.slots.register({
-        name: 'sidebar.right.pane.tab',
-        key: TAB_ID,
-        locale: NS,
-        inject: (sessionId) => ({ sid: sessionId, t }),
-      }, PreviewTab)), 'dsh-design-studio: tab body')
-
-      // 点选标签（DSH 0.2.1 起有这些服务；没有就不注册，点选照旧插字）
-      if (typeof ctx.inject === 'function') ctx.inject(['sessions', 'inputTriggers'], (scope) => {
-        if (scope.sessions) scope.effect(() => { sessApi = scope.sessions; return () => { sessApi = null } }, 'dsh-design-studio: stop button')
-        if (!scope.inputTriggers || typeof scope.inputTriggers.registerSource !== 'function') return
-        // 每种图标一个来源（输入框里的标签只带来源名，图标靠它分）；@ 菜单里不出东西
-        for (const i of Object.keys(CHIP_ICON)) {
-```
-
-</details>
-
-**依据 2 · 源码核查**：[lib/design-transactions.js:171-193](https://github.com/OrderG-X/dsh-design-studio/blob/49e1bcfbb23f4ab03fc74b649b9109966429de43/lib/design-transactions.js#L171-L193)
-
-临时日志、重检散列、异常回滚
+选择、保存与关闭各有路径。
 
 <details>
-<summary>查看原文（23行）</summary>
+<summary>查看原文（29行）</summary>
 
 ```text
-    const result = { ok: true, ...response, change, layoutRev: db.layoutRev, ...(focus ? { focus: { from: focus.before, to: focus.after } } : {}) }
-    if (request) db.requests[request] = result
-    db.lastCommit = commitId
-    if (base && items.length) atomicWrite(journal(id), JSON.stringify({ id: commitId, root: fs.realpathSync(target.root), items }))
-    const applied = []
-    let rollbackEffect
     try {
-      for (const item of items) if (readItem(target.root, item.key).hash !== item.before.hash) throw studioError('changed', item.key + ' 已更新')
-      rollbackEffect = beforeWrite?.()
-      for (const item of items) {
-        if (readItem(target.root, item.key).hash !== item.before.hash) throw studioError('changed', item.key + ' 已更新')
-        replace(id, target.root, item.key, item.after, write)
-        applied.push(item)
-      }
-      save(id, db)
+      const result = (!body.selection || Object.keys(patch).length)
+        ? await tracker.setView(session, { ...patch, targetKey: body.targetKey, requestId: body.requestId }) : null
+      const after = tracker.snapshot(session)
+      if (patch.focus) designSelection.delete(session)
+      if (body.selection || patch.settings?.page) selectDesignScreen(session, after,
+        body.selection?.targetKey || body.selection?.target || body.targetKey || patch.settings?.target,
+        body.selection?.screen ?? patch.settings?.page)
+      if (result?.change) promoteDesign(after.target)
+      const enabled = disabledStore.isEnabled(session)
+      const afterWithToggle = { ...after, enabled }
+      json(res, 200, { ...afterWithToggle, ok: true, ...(result?.change ? { change: result.change, state: afterWithToggle } : {}), ...annotsField(session), pub: pub.status(session, { brief: true }) })
     } catch (e) {
-      rollback(id, target.root, applied)
-      rollbackEffect?.()
-      if (base) fs.rmSync(journal(id), { force: true })
-      throw e
+      json(res, 400, { ok: false, reason: e.code || 'changed', error: e.message })
     }
-    if (base) try { fs.rmSync(journal(id), { force: true }) } catch (e) { log(e) }
-    return result
+  }
+
+  async function closeRoute(req, res) {
+    if (!admit(req, res)) return
+    if (req.method !== 'POST') return json(res, 405, { error: 'method not allowed' })
+    let body
+    try { body = await readBody(req) } catch (e) { return json(res, 400, { error: e.message }) }
+    const session = String(body.session || '')
+    tracker.clear(session)
+    designSelection.delete(session)
+    phone.stop(session)
+    pub.stop(session)
+    json(res, 200, { ...tracker.snapshot(session), enabled: disabledStore.isEnabled(session) })
+  }
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[lib/index.js:1472-1493](https://github.com/OrderG-X/dsh-design-studio/blob/49e1bcfbb23f4ab03fc74b649b9109966429de43/lib/index.js#L1472-L1493)
+**依据 2 · 源码核查**：[lib/tool.js:10-25](https://github.com/OrderG-X/dsh-design-studio/blob/21e01de94507e567fb7c4884bfea8a92d79f7322/lib/tool.js#L10-L25)
 
-宿主 owner 准入与兼容分支
-
-<details>
-<summary>查看原文（22行）</summary>
-
-```text
-  function admit(req, res) {
-    const peer = req[ADMITTED]
-    if (peer) {
-      // DSH 的 WebServer 准入已经验过登录与来源（见 ADMITTED 的说明）；设计台只给「主人」用：别的身份（以后 DSH 加的访客之类）一律不让进
-      if (peer.principal && peer.principal.kind === 'owner') return true
-      json(res, 403, { error: 'forbidden' })
-      return false
-    }
-    const conn = connectionOf(ctx)
-    if (conn) {
-      const rejected = conn.requestRejection(req)
-      if (rejected) {
-        json(res, rejected, { error: rejected === 401 ? 'unauthorized' : 'forbidden' })
-        return false
-      }
-      return true
-    }
-    if (!LOOPBACK.has(req.socket.remoteAddress) || !fenceOk(req, ownHost(ctx))) {
-      json(res, 403, { error: 'forbidden' })
-      return false
-    }
-    return true
-```
-
-</details>
-
-**依据 4 · 源码核查**：[lib/serve.js:1018-1032](https://github.com/OrderG-X/dsh-design-studio/blob/49e1bcfbb23f4ab03fc74b649b9109966429de43/lib/serve.js#L1018-L1032)
-
-预览以独立端口监听回环
-
-<details>
-<summary>查看原文（15行）</summary>
-
-```text
-    entry.server = server
-    servers.set(key, entry)
-    const listen = (p) => new Promise((resolve, reject) => {
-      server.once('error', reject)
-      server.listen(p, '127.0.0.1', () => {
-        server.off('error', reject)
-        resolve()
-      })
-    })
-    const wanted = Number.isInteger(Number(want)) && want > 0 && want < 65536 ? Number(want) : 0
-    entry.ready = (wanted ? listen(wanted).catch(() => listen(0)) : listen(0)).then(() => {
-      entry.listenPort = server.address().port
-      entry.origin = `http://127.0.0.1:${entry.listenPort}`
-    })
-    try {
-```
-
-</details>
-
-**依据 5 · 源码核查**：[lib/phone.js:137-152](https://github.com/OrderG-X/dsh-design-studio/blob/49e1bcfbb23f4ab03fc74b649b9109966429de43/lib/phone.js#L137-L152)
-
-手机预览另开地址监听
+可以分会话观察工具状态。
 
 <details>
 <summary>查看原文（16行）</summary>
 
 ```text
-    server.on('upgrade', (req, socket, head) => {
-      try { upgrade(s, req, socket, head) } catch (e) { log(e); socket.destroy() }
-    })
-    server.on('connection', (c) => { s.sockets.add(c); c.on('close', () => s.sockets.delete(c)) })
-    server.on('clientError', (_e, c) => c.destroy())
-    s.server = server
-    shares.set(session, s)
-    try {
-      await new Promise((resolve, reject) => {
-        server.once('error', reject)
-        server.listen(0, ip, () => resolve())
-      })
-    } catch (e) {
-      shares.delete(session)
-      log(e)
-      return { on: false, error: 'listen', message: e.message }
+export function apply(ctx) {
+  const opts = { when: (c) => studio.isEnabled(c && c.agent && c.agent.session && c.agent.session.id) }
+  const reg = (tool, withCtx = false) => ctx.tools.register({
+    ...tool,
+    execute: (args, exec) => {
+      const sid = exec && exec.agent && exec.agent.session && exec.agent.session.id
+      if (sid && !studio.isEnabled(sid)) {
+        throw new Error('当前会话已关闭设计工作台，如需使用请先在输入框左下角重新打开「设计台」开关')
+      }
+      return withCtx ? tool.execute(args, exec, ctx) : tool.execute(args, exec)
+    },
+  }, opts)
+  reg(previewTool)
+  reg(readDesignChangesTool)
+  // 截的图要存进 DSH 的附件库（ctx.get('attachments')），把这一行的 ctx 带进去
+  reg(checkTool, true)
+```
+
+</details>
+
+**依据 3 · 源码核查**：[lib/client.js:23248-23265](https://github.com/OrderG-X/dsh-design-studio/blob/21e01de94507e567fb7c4884bfea8a92d79f7322/lib/client.js#L23248-L23265)
+
+可比较保留与返回。
+
+<details>
+<summary>查看原文（18行）</summary>
+
+```text
+        say(t(d.trial ? 'tplTrying' : 'zipOpened', { name: (t('lang') === 'en' ? tt.en || tt.zh : tt.zh || tt.en) || baseName(d.dir) }), acts.length ? acts : null)
+        return true
+      }
+      // 试用的模板转正（进「我的 › 设计」和首页最近设计）：dir 不给就是正在看的这套
+      function trialKept() { hwStore.bump(); if (poll) poll.kick() }
+      async function keepTrial(dir) {
+        const where = dir || (fileTarget ? (st.target.directory ? st.target.root : st.target.file) : '')
+        if (!where) return false
+        try {
+          await post('works', { op: 'keep', dir: where })
+          trialKept()
+          if (!dir || (trialPrev && trialPrev.dir === dir)) setTrialPrev(null)
+          say(t('trialKept'))
+          return true
+        } catch (er) {
+          sayErr(t('libFail', { msg: er.message }))
+          return false
+        }
 ```
 
 </details>
 
 #### 缺口
 
-- 未获得真 UI 耗时或退出实测
-  **影响**：无法量化迁移成本和回报
-  **进一步探讨**：用可丢弃的本地样本记录准确率、恢复时间和退出状态
+- 没有真实误改率、工时或资源比较。
+  **影响**：使用者未必从画布获益。
+  **进一步探讨**：用一屏一项改动进行对照。
 
-[返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)
+[返回分类](../../views/categories/CONTENT-CREATION.md) · [返回首页](../../../README.md)

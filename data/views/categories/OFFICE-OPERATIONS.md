@@ -84,6 +84,7 @@
 | [WeLink DSH 插件](#plugin-1184366339-plugins-dsh-welink) | 在 DSH 中按需查看授权 WeLink 会话的日期，并在获准时读取或搜索有限消息。 | 先用虚构聊天与假后端，区分日期与正文许可；无法验证后端拒绝或结果去向时保留手工复制。 |
 | [公文全流程处理专家](#plugin-1306637593-root) | 在 DSH 中调用公文检查、修复与修订工具 | [Q04](../../plugins/linhut--gongwen-skill/INSIGHT.md#research-q04) 用虚构文档验证原件、取消与渲染。 |
 | [公文写作助手](#plugin-1288906094-root) | 在 DeepSeek Harness 中加载公文写作技能，提供文种模板、草稿核对清单和可选 Word 导出。 | [Q04](../../plugins/onlylt--wow-gongwen-writing/INSIGHT.md#research-q04) 建议先比对公开例行任务，用本单位流程核对初稿、来源与打印呈现。 |
+| [刷抖音](#plugin-1429868629-root) | 在 DSH 设置页查看基于文案、互动和部分评论筛出的抖音候选，并按时段汇总报告。 | [Q04](../../plugins/newjo123--dsh-douyin-scroll/INSIGHT.md#research-q04) 观察离线样本的命中率与浏览工时。 |
 | [店铺账号管理](#plugin-1422904223-root) | 管理本地店铺档案，按经营域与日期检查报表缺口，并将取得的日报归档供查询。 | [Q04](../../plugins/world-geniuses--dsh-plugin-shop-accounts/INSIGHT.md#research-q04) 用单店单日报和手工导出核对字段、覆盖、错误。 |
 | [新诉讼可视化](#plugin-1294942686-root) | 把案件材料整理成有出处、可编辑和可打印的图表 | [Q04](../../plugins/miaoqichuan--new-litigation-visualization/INSIGHT.md#research-q04) 先以虚构材料试用时间轴，限制目标格式并保留复核。 |
 | [赤诚推送 chicheng-push](#plugin-1335382133-root) | 统一管理多种推送渠道，通过设置页、pushNotifier服务和HTTP API发送任务通知。 | 观察，继续从本机认证、最小凭证/目标与脱敏内容及明确受理证据入手。 |
@@ -1241,6 +1242,22 @@
 
 [查看完整分析](../../plugins/onlylt--wow-gongwen-writing/INSIGHT.md) · [返回表格](#category-index)
 
+<a id="plugin-1429868629-root"></a>
+
+## [刷抖音](../../plugins/newjo123--dsh-douyin-scroll/INSIGHT.md)
+
+[![GitHub ★ 87](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=87&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/NEWJO123/dsh-douyin-scroll)
+
+> **用途**：希望以简短日报压缩推荐流浏览时间，愿意自行确认候选与原视频是否相符。
+
+> **亮点**：[Q01](../../plugins/newjo123--dsh-douyin-scroll/INSIGHT.md#research-q01) 和 [Q04](../../plugins/newjo123--dsh-douyin-scroll/INSIGHT.md#research-q04) 支持的增量是把候选、判断证据、推荐和轮次状态放进 DSH 可查的报告。
+
+> **思考**：[Q02](../../plugins/newjo123--dsh-douyin-scroll/INSIGHT.md#research-q02) 已启动即会标记窗口用过，[Q03](../../plugins/newjo123--dsh-douyin-scroll/INSIGHT.md#research-q03) 依赖外部登录和文本证据，缺失与执行失败会制约日报价值。
+
+> **建议**：[Q05](../../plugins/newjo123--dsh-douyin-scroll/INSIGHT.md#research-q05) 提出在报告中展示证据完整度并比较前三项命中率和漏荐。
+
+[查看完整分析](../../plugins/newjo123--dsh-douyin-scroll/INSIGHT.md) · [返回表格](#category-index)
+
 <a id="plugin-1422904223-root"></a>
 
 ## [店铺账号管理](../../plugins/world-geniuses--dsh-plugin-shop-accounts/INSIGHT.md)
@@ -1309,4 +1326,4 @@
 
 ## 更新时间
 
-2026-12-09
+2026-12-10
