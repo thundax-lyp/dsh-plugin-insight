@@ -1,29 +1,32 @@
 {
     "repository": "Phant0Meow/dsh-meow-memory",
     "repository_id": 1333986968,
-    "captured_at": "2026-12-03T03:14:37.728Z",
-    "window_start": "2026-11-03T03:14:37.728Z",
-    "stars": 418,
-    "pushed_at": "2026-11-29T15:27:07Z",
+    "captured_at": "2026-12-10T03:23:35.372Z",
+    "window_start": "2026-11-10T03:23:35.372Z",
+    "stars": 419,
+    "pushed_at": "2026-12-04T17:38:42Z",
     "issues": {
-        "open": 20,
-        "closed": 81,
-        "created_30d": 32,
-        "closed_30d": 29,
-        "updated_30d": 45
+        "open": 6,
+        "closed": null,
+        "created_30d": null,
+        "closed_30d": null,
+        "updated_30d": 44
     },
-    "errors": [],
+    "errors": [
+        {
+            "target": "closed",
+            "message": "GitHub request failed for search/issues?q=repo%3APhant0Meow%2Fdsh-meow-memory%20is%3Aissue%20is%3Aclosed&per_page=1: Get \"https://api.github.com/search/issues?q=repo%3APhant0Meow%2Fdsh-meow-memory%20is%3Aissue%20is%3Aclosed&per_page=1\": EOF"
+        },
+        {
+            "target": "created_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3APhant0Meow%2Fdsh-meow-memory%20is%3Aissue%20created%3A2026-11-10T03%3A23%3A35.372Z..2026-12-10T03%3A23%3A35.372Z&per_page=1: Get \"https://api.github.com/search/issues?q=repo%3APhant0Meow%2Fdsh-meow-memory%20is%3Aissue%20created%3A2026-11-10T03%3A23%3A35.372Z..2026-12-10T03%3A23%3A35.372Z&per_page=1\": EOF"
+        },
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3APhant0Meow%2Fdsh-meow-memory%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-10T03%3A23%3A35.372Z..2026-12-10T03%3A23%3A35.372Z&per_page=1: Get \"https://api.github.com/search/issues?q=repo%3APhant0Meow%2Fdsh-meow-memory%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-10T03%3A23%3A35.372Z..2026-12-10T03%3A23%3A35.372Z&per_page=1\": EOF"
+        }
+    ],
     "archived": false,
-    "git_cache": {
-        "captured_at": "2026-12-03T03:10:52.934Z",
-        "source_repository": "thundax-lyp/dsh-plugin-meta",
-        "path": "data/GIT-META.jsonl",
-        "errors_path": "data/GIT-ERRORS.jsonl",
-        "commit_sha": "c831b539d6fa5eea016f32454337d0e4dd0ee9df",
-        "blob_sha": "d607d966c345e418e46a5625bda37d6614f893c5",
-        "errors_blob_sha": "94c24116e60968628407c7548917c0256dd4932d",
-        "latest_error": null
-    },
     "npm": {
         "package_name": "meow-memory",
         "captured_at": "2026-11-29T07:34:47.248Z",

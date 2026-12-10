@@ -1,65 +1,34 @@
 {
     "repository": "xiajiajun516/dsh-config-manager",
     "repository_id": 1334434081,
-    "captured_at": "2026-12-03T03:14:37.728Z",
-    "window_start": "2026-11-03T03:14:37.728Z",
-    "stars": 413,
-    "pushed_at": "2026-12-03T02:05:29Z",
+    "captured_at": "2026-12-10T03:23:35.372Z",
+    "window_start": "2026-11-10T03:23:35.372Z",
+    "stars": 433,
+    "pushed_at": "2026-12-09T16:30:26Z",
     "issues": {
-        "open": null,
-        "closed": null,
-        "created_30d": null,
-        "closed_30d": null,
-        "updated_30d": null
+        "open": 9,
+        "closed": 92,
+        "created_30d": 33,
+        "closed_30d": 27,
+        "updated_30d": 35
     },
-    "errors": [
-        {
-            "target": "open",
-            "message": "GitHub request failed for search/issues?q=repo%3Axiajiajun516%2Fdsh-config-manager%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID AF66:321AA4:121AC3:1335D0:6B10DED7 and timestamp 2026-12-03 03:15:36 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "closed",
-            "message": "GitHub request failed for search/issues?q=repo%3Axiajiajun516%2Fdsh-config-manager%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID B02A:34D343:128005:139C67:6B10DED9 and timestamp 2026-12-03 03:15:37 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "created_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3Axiajiajun516%2Fdsh-config-manager%20is%3Aissue%20created%3A2026-11-03T03%3A14%3A37.728Z..2026-12-03T03%3A14%3A37.728Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID B10E:35D33:11BADD:12D613:6B10DEDA and timestamp 2026-12-03 03:15:38 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "closed_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3Axiajiajun516%2Fdsh-config-manager%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-03T03%3A14%3A37.728Z..2026-12-03T03%3A14%3A37.728Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID B1B8:32D27A:14BF1A:15DB85:6B10DEDB and timestamp 2026-12-03 03:15:40 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "updated_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3Axiajiajun516%2Fdsh-config-manager%20is%3Aissue%20updated%3A2026-11-03T03%3A14%3A37.728Z..2026-12-03T03%3A14%3A37.728Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID B258:29ABD4:12A1B3:13BBD2:6B10DEDC and timestamp 2026-12-03 03:15:41 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        }
-    ],
+    "errors": [],
     "archived": false,
-    "git_cache": {
-        "captured_at": "2026-12-03T03:10:52.934Z",
-        "source_repository": "thundax-lyp/dsh-plugin-meta",
-        "path": "data/GIT-META.jsonl",
-        "errors_path": "data/GIT-ERRORS.jsonl",
-        "commit_sha": "c831b539d6fa5eea016f32454337d0e4dd0ee9df",
-        "blob_sha": "d607d966c345e418e46a5625bda37d6614f893c5",
-        "errors_blob_sha": "94c24116e60968628407c7548917c0256dd4932d",
-        "latest_error": null
-    },
     "npm": {
         "package_name": "dsh-config-manager",
-        "captured_at": "2026-11-29T17:55:07.315Z",
-        "window_start": "2026-10-30",
-        "window_end": "2026-11-28",
-        "downloads_30d": 29232,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-30:2026-11-28/dsh-config-manager",
+        "captured_at": "2026-12-09T21:11:00.353Z",
+        "window_start": "2026-11-09",
+        "window_end": "2026-12-08",
+        "downloads_30d": 23003,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-09:2026-12-08/dsh-config-manager",
         "error": null,
         "publication": {
             "first_published_at": "2026-08-14T19:01:25.833Z",
-            "captured_at": "2026-11-29T17:55:07.315Z",
+            "captured_at": "2026-12-09T21:11:00.353Z",
             "source_url": "https://registry.npmjs.org/dsh-config-manager",
             "error": null,
-            "latest_version": "0.12.0",
-            "latest_published_at": "2026-11-21T22:08:05.385Z",
+            "latest_version": "0.13.0",
+            "latest_published_at": "2026-11-29T18:37:39.557Z",
             "latest_error": null
         }
     }

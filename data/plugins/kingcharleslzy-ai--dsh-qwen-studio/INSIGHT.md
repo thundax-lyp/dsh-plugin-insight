@@ -1,18 +1,18 @@
-# DSH Qwen Studio
+# DSH-Spicy
 
 [返回分类](../../views/categories/CONTENT-CREATION.md) · [返回首页](../../../README.md)
 
-源码版本：[607f21a](https://github.com/kingcharleslzy-ai/dsh-qwen-studio/tree/607f21a238c9c04a73f8981a6699a13e93f25df9)
+源码版本：[c7505df](https://github.com/kingcharleslzy-ai/DSH-Spicy/tree/c7505df04c042eff60e54d035242b3719f46c094)
 
 <!-- BEGIN META -->
-[![GitHub ★ 57](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=57&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/kingcharleslzy-ai/dsh-qwen-studio)
+[![GitHub ★ 929](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=929&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/kingcharleslzy-ai/DSH-Spicy) [![npm 30d 614](https://img.shields.io/static/v1?label=npm+30d&message=614&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-qwen-studio) [![最新发布 2026-12-06](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-06&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-qwen-studio)
 <!-- END META -->
 
-> **功能**：把本地 MLX 或自托管图像服务接入 DSH 对话，记录生成任务并按 ID 取回状态与附件。
+> **功能**：在 DSH 中连接图像、单镜视频和多镜头制作，提供任务回查、素材图库与剪辑审片流程。
 
-> **亮点**：[Q01](#research-q01) 和 [Q02](#research-q02) 显示，会话生成、任务记录和成图附件可用同一 ID 回查，减少在工具之间搬运文件。
+> **亮点**：在 DSH 内给图片、短镜和长片各保留任务标识与产物记录，视频同 ID 回查时校验文件，逐镜审片绑定具体素材。[Q01](#research-q01) [Q03](#research-q03) [Q04](#research-q04)
 
-> **主要限制**：[Q03](#research-q03) 对话取消、提交回执丢失、本地终态和远端终态不同。能查本地 ID 的机制不足以证实上游没有继续执行。
+> **主要限制**：本地取消或有完成文件，分别不足以证明远端已停止、会话已收到或母版已审片，应核对对应任务与验收记录。[Q02](#research-q02) [Q04](#research-q04)
 
 **本文目录**
 
@@ -26,11 +26,11 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 本地生图工作台相对手工启动与上传增加什么？](#detail-section-11)
-  - [Q02 · DSH 工具怎样进入 worker 并产生最终附件？](#detail-section-12)
-  - [Q03 · 取消、失败和重试对后端与文件意味着什么？](#detail-section-13)
-  - [Q04 · 何种环境适合试用，失败时如何恢复？](#detail-section-14)
-  - [Q05 · 能否用故障注入区分完成与未知？](#detail-section-15)
+  - [Q01 · 改名后图片、单镜和长片怎样挂载？](#detail-section-11)
+  - [Q02 · 图片任务失败后如何知道是否已经提交？](#detail-section-12)
+  - [Q03 · 单镜如何按任务 ID 取回并验证文件？](#detail-section-13)
+  - [Q04 · 母版文件与审片通过有何区别？](#detail-section-14)
+  - [Q05 · 哪些环境可以试用，成本与退出怎样核对？](#detail-section-15)
 
 <a id="detail-section-1"></a>
 
@@ -40,75 +40,78 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：已部署可用本地或自托管生图服务的 DSH 创作者，希望在对话中发起一张测试图，等候或切页后按任务取回结果。
+> **用途**：已有适配推理后端的 DSH 创作者可提交配图或短镜，通过会话与图库取回同一任务的产物。
 
-在自托管服务的原界面或 API 手动启动、提交、轮询并下载图片，再上传到对话。
+手工启停外部引擎时，需要另处回查进度、下载确认并传回会话，多镜头还要人工保存版本与验收记录。
 
 <a id="detail-section-3"></a>
 
 ### 1.2 能力、流程与成本
 
-**能力**
+#### 能力
 
-- **模型工具**：qwen_generate_image、qwen_image_status 和 qwen_image_cancel
-- **界面**：DSH Web 客户端声明
-- **Skill**：有 Host 技能服务时注册内置图像 Skill
+| 能力 | 主要用途 | 使用条件与边界 |
+| --- | --- | --- |
+| 图片生成 | 会话交付配图 | 可用 Qwen 线路 |
+| 单镜取回 | 按任务取回 MP4 | 可用 H3 后端与图库 |
+| 长片项目 | 逐镜处理、剪辑和审片 | POSIX＋FFmpeg，实际视听另核 |
+| 状态回查 | 核对任务、结果和已保存的媒体 | 本地与远端状态分别核对 |
 
 #### 启动与依赖
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
 | --- | --- | --- | --- |
-| manifest 声明的 DSH 与 Node | 启动必需 | 装载工具和附件 | 对应宿主不一定加载 |
-| 本地 Python、MFLUX、完整模型与适配硬件 | 本地推理必需 | 启动本地队列 | 不能执行本地推理 |
-| 可达的自托管服务、地址、凭据 | 远程推理必需 | 运行和回查任务 | 远端请求失败或能力受限 |
-| 隔离图库及可读写空间 | 试用与交付必需 | 保存任务和 PNG | 无法回读或附图 |
+| 匹配 DSH 与 Node | 宿主必需 | 工具与附件 | 核对版本和配置 |
+| Qwen 推理后端并有权重 | 图像必需 | 执行生成 | 图像任务不能产出 |
+| H3 推理与可读写图库 | 单镜必需 | 生成与校验 MP4 | 仅能回查可见任务 |
+| POSIX、Python、FFmpeg | 长片需要 | 桥接与剪辑 | 单镜不表示可剪长片 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
 | --- | --- | --- |
-| 准备 | 用户选已知硬件和后端，配置隔离图库 | 可核对服务和模型 |
-| 加载 | Host 挂载插件，用户确认工具 | 生成和状态工具可用 |
-| 执行 | 用户提交一张无敏感图 | 取得任务 ID，后端或图库出现该 ID |
-| 验收 | 用户按原 ID 取回并打开附件 | PNG、状态和会话三者一致，异常时先核对 |
+| 准备 | 操作者确认版本、后端与独立图库 | 受支持的单一路线可用 |
+| 提交 | 以非敏感素材创作单张图或短镜 | 取得任务 ID |
+| 取回 | 核对实际附件或校验后的 MP4 | 保留同 ID 核对失败 |
+| 人审 | 看完整媒体和母版回执 | 技术与内容均合格才交付 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
 | --- | --- | --- | --- |
-| 首次使用 | DSH、适配硬件、权重、图库和网络 | 准备推理环境及验明连接 | 固定版本的费用、峰值及配置人时未测 |
-| 持续使用 | 模型占用、算力、电力与传图 | 评审图质并核对队列 | 依任务参数及硬件变化，无统一耗时 |
-| 失败恢复 | 原任务记录、后端和替代入口 | 比对两端同 ID、恢复或决定补图 | 远端结果未知时无法直接核算资源 |
+| 首次 | 权重、环境、显存与存储 | 测试账户、图库和安装 | 取决于已有后端 |
+| 持续 | 推理、电力、传输与项目盘 | 查图、听检、剪辑审看 | 未测单次时间或费用 |
+| 恢复 | 可同时占据后端与工作区 | 原 ID 对账和人工补片 | 取消回执不一定可得 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
 | --- | --- | --- |
-| 对话交付 | 固定源码串联任务、PNG 与附件 | 实际图片质量及人时 |
-| 结果取回 | 状态工具读取本地记录，无新增提交 | 网关回执异常后的远端状态 |
-| 进度与取消 | 有状态轮询与取消请求 | 固定版本的设备适配和取消实际效果 |
+| 图像交付 | 任务 ID、本地 PNG 和附件接线 | 基准画质和耗时 |
+| 单镜取回 | 大小与 SHA-256 对账 | 音轨和视听效果 |
+| 审片 | 逐镜与母版签记 | 人审是否实际完成 |
 
-> **思考**：[Q03](#research-q03) 对话取消、提交回执丢失、本地终态和远端终态不同。能查本地 ID 的机制不足以证实上游没有继续执行。
+> **思考**：本地取消或有完成文件，分别不足以证明远端已停止、会话已收到或母版已审片，应核对对应任务与验收记录。[Q02](#research-q02) [Q04](#research-q04)
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q01](#research-q01) 和 [Q02](#research-q02) 显示，会话生成、任务记录和成图附件可用同一 ID 回查，减少在工具之间搬运文件。
+> **亮点**：在 DSH 内给图片、短镜和长片各保留任务标识与产物记录，视频同 ID 回查时校验文件，逐镜审片绑定具体素材。[Q01](#research-q01) [Q03](#research-q03) [Q04](#research-q04)
 
-任务 ID 在提交前记录，本地准入、远端接收、本地保存以及会话附图分别有判断点。远端轮询中断与首次提交回执丢失不能使用同一恢复判断。
+视频下载先校验再替换文件。长片把审片锁在素材与母版哈希上，防止把旧回执套入新产物；图像本地状态与远端终态仍需区分。[Q02](#research-q02) [Q03](#research-q03) [Q04](#research-q04)
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-[Q03](#research-q03) 对话取消、提交回执丢失、本地终态和远端终态不同。能查本地 ID 的机制不足以证实上游没有继续执行。
+本地取消或有完成文件，分别不足以证明远端已停止、会话已收到或母版已审片，应核对对应任务与验收记录。[Q02](#research-q02) [Q04](#research-q04)
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-[Q01](#research-q01) 已有推理设备并能隔离图库的创作者，可先提交一张无敏感输入的配图再按 ID 取回。[Q03](#research-q03) 出现提交未确认、图库和远端不一致或 PNG 不可读时停止重投，按同 ID 查两端，再回原后端恢复。
+仅在已有受支持后端时先做单张配图或短镜，按原 ID 对照两端和实际文件。长片应另做独立视听验证。[Q05](#research-q05)
 
 <a id="detail-section-7"></a>
 
@@ -116,18 +119,18 @@
 
 **核查状态**：已检查源码。
 
-固定源码核实根 DSH 插件、worker 与任务状态接线。历史验收来自作者且版本不同。本轮没有实际运行宿主、网关或模型。
+固定源码支持实际图像、视频和剪辑接线。媒体质量、显存适配、远端取消与当前宿主运行未独立验证。
 
-- 已检查：作者 README、包清单、源码路径 README.md、package.json、cordis.patch.yml、src/index.ts、src/tools.ts、src/worker.ts、backend/server.py、src/status-tool.ts、src/gallery-tool.ts、src/remote-protocol.ts、src/remote.ts、docs/VERIFICATION.md 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 package.json、cordis.patch.yml、src/index.ts、src/client/index.tsx、CHANGELOG.md、src/tools.ts、src/remote-protocol.ts、src/remote.ts、video/index.js、film/index.js、film/bridge.py、docs/H3-SETUP.md、docs/WINDOWS-LOCAL.md 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：根 DSH 插件的对话生成、本地与远程 worker、状态和取消。高级编辑、模型质量、更新器、SSH 细节及市场状态未完整审计。
-- 下一步：固定源码。下一步以同一小输入分别丢提交回执、状态轮询回包及拒绝取消，按任务 ID 对照网关、本地 job、PNG 和会话结果，观察重复请求与恢复耗时。
+- 边界：固定根组件、图像与新增代表性视频链路的源码研究，未运行、部署、审查生成内容或测性能。
+- 下一步：在隔离图库以一个短作业核对实际附件、用量和同 ID 的两端状态，另对两镜头母版做人工视听验收。
 
 **分析版本**
 
-- **仓库**：[kingcharleslzy-ai/dsh-qwen-studio](https://github.com/kingcharleslzy-ai/dsh-qwen-studio)
-- **版本号**：2.19.2（[固定提交 607f21a](https://github.com/kingcharleslzy-ai/dsh-qwen-studio/tree/607f21a238c9c04a73f8981a6699a13e93f25df9)）
-- **版本日期**：2026-11-07（固定提交日期，北京时间；不是包发布日期）
+- **仓库**：[kingcharleslzy-ai/DSH-Spicy](https://github.com/kingcharleslzy-ai/DSH-Spicy)
+- **版本号**：3.1.3（[固定提交 c7505df](https://github.com/kingcharleslzy-ai/DSH-Spicy/tree/c7505df04c042eff60e54d035242b3719f46c094)）
+- **版本日期**：2026-11-14（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -135,9 +138,9 @@
 
 <a id="innovation"></a>
 
-[Q05](#research-q05) 通过提交、轮询和取消三个故障点比较同 ID 两端状态，可验证何时安全恢复和避免重复出图。
+按同一任务同时展示后端接收、媒体完整性、附件和审片结果，可能减少重投及误认完成。若短任务对照没有减少误认或人工核对时间，则收益假设不成立。[Q05](#research-q05)
 
-固定源码。下一步以同一小输入分别丢提交回执、状态轮询回包及拒绝取消，按任务 ID 对照网关、本地 job、PNG 和会话结果，观察重复请求与恢复耗时。
+在隔离图库以一个短作业核对实际附件、用量和同 ID 的两端状态，另对两镜头母版做人工视听验收。
 
 <a id="detail-section-9"></a>
 
@@ -150,94 +153,88 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 12 | 1373 | — | — | 31295 |
-| .mjs | source | 12 | 206 | 197 | 17 | — |
-| .ts | source | 38 | 4665 | 4561 | 68 | — |
-| .tsx | source | 13 | 3521 | 3514 | 5 | — |
-| .ts | test | 22 | 2175 | 2117 | 31 | — |
+| .md | source | 19 | 1605 | — | — | 40051 |
+| .mjs | source | 12 | 215 | 206 | 16 | — |
+| .js | source | 8 | 912 | 871 | 14 | — |
+| .ts | source | 38 | 4692 | 4586 | 69 | — |
+| .tsx | source | 13 | 3523 | 3516 | 5 | — |
+| .ts | test | 24 | 2225 | 2164 | 32 | — |
 | .tsx | test | 2 | 224 | 223 | 1 | — |
 
 </details>
 
 **活跃度**
 
-Issue 活跃度数据暂未获取（查询日期：2026-11-09），可前往 [GitHub Issues](https://github.com/kingcharleslzy-ai/dsh-qwen-studio/issues) 查看。
+[![Issue 未关闭 4](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=4&color=737b86&logo=github)](https://github.com/kingcharleslzy-ai/DSH-Spicy/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 3](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=3&color=737b86&logo=github)](https://github.com/kingcharleslzy-ai/DSH-Spicy/issues?q=is%3Aissue+created%3A2026-11-10T01%3A53%3A02.131Z..2026-12-10T01%3A53%3A02.131Z) [![近30天关闭 0](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=0&color=737b86&logo=github)](https://github.com/kingcharleslzy-ai/DSH-Spicy/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-10T01%3A53%3A02.131Z..2026-12-10T01%3A53%3A02.131Z)
+
+
+
+统计日期：2026-12-10。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：判断已具本地或自托管生图设备的 DSH 用户，能否从会话得到可回查的任务、预览和最终图片，并在断连或失败时区分插件侧和后端状态。
+**插件研究总目标**：已有受支持后端的 DSH 创作者，用同一包时如何区分图片任务、单镜任务和需要审片的母版交付？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 本地生图工作台相对手工启动与上传增加什么？
+### Q01 · 改名后图片、单镜和长片怎样挂载？
 
-**研究主题**：场景与需求、贡献与相对优势
+**研究主题**：场景与需求、功能与机制、贡献与相对优势
 
 #### 完整回答
 
-已有本机 MLX 或自托管 GPU 的 DSH 创作者，可以把配图任务和结果带进会话。作者描述持久任务、图库与查询，固定根包及代码接线显示 DSH 实际加载 worker 和工具。对比外部工作流提交、查图和传回会话，插件给任务稳定 ID，并可查询记录与可打开的附件。合格结果仍包括指定构图或编辑要求及无重复提交。只偶尔出图且外部流程顺手的人可能无需再维护一个入口。
+根包在 DSH 的包名仍是 dsh-qwen-studio，使用同一个补丁行与稳定仓库身份。新版根模块启动图像 worker，注册图像、状态和图库工具，并按当前 profile 已选择的独立视频、长片包决定是否挂载新版的同类模块。旧独立包已选中时仍由旧模块拥有对应工具，避免同名注册；这不是数据迁移已通过的证明。浏览器端注册实际任务进展和结果事件。适合已经在 DSH 里使用可调用模型且手头有对应推理端的创作者，以同一个会话组织配图和取得镜头。和手动切换客户端、下文件再上传相比，宿主内按任务回看让交付有一个关联点；多镜头仍有各自工作记录、剪辑环境和审看责任。
 
 #### 证据与依据
 
-**依据 1 · 作者声明**：[README.md:46-57](https://github.com/kingcharleslzy-ai/dsh-qwen-studio/blob/607f21a238c9c04a73f8981a6699a13e93f25df9/README.md#L46-L57)
+**依据 1 · 源码核查**：[package.json:2-30](https://github.com/kingcharleslzy-ai/DSH-Spicy/blob/c7505df04c042eff60e54d035242b3719f46c094/package.json#L2-L30)
 
-作者描述的场景与任务工作流
-
-<details>
-<summary>查看原文（12行）</summary>
-
-```text
-**让 Agent 创作**：在会话里说「找一张参考图，把它改成水彩」。内置技能指导模型搜索、导入，再使用插件工具；对话和创作页显示同一任务的进度与图片。
-
-![DSH 创作页：原位预览、参考对比与参数编辑](docs/media/creation.png)
-
-- **按图改画风** — 本机 MLX 与配套远程网关均支持原生参考编辑。参考图片和指令共同参与生成，按完整步数采样。
-- **把高级功能点出来** — LoRA、ControlNet、蒙版、负向词、CFG、调度器均在高级设置中配置；本机文件选择器和资源清单可反复选用。
-- **调好一次，保存一套** — 命名预设、默认项、参数复用、JSON 导入导出；Agent 与面板使用同一个预设库。
-- **切页继续，进度跟随** — 持久任务队列，真实采样步数；完成图在对话、创作页和图库同步。查询已有结果不会重新生图。
-- **用时启动，空闲释放** — 本机模型按需加载；远程按需 SSH、资源自动同步，模型卸载后断开。统一空闲时间可由界面或 Agent 调整。
-- **试稿收好，作品精选** — 默认存入隐私图库，收藏后进入普通图库；支持搜索、批量归档与回收站。隐私分类不隐藏对话图片，也不是加密或密码锁。
-
-这是 **DeepSeek Harness 插件**，不是独立生图 App。应用里叫「图像」，安装包为 `dsh-qwen-studio`，当前 **2.19.2**。独立维护、独立发布，无需安装旧 `dsh-image-gen`。
-```
-
-</details>
-
-**依据 2 · 源码核查**：[package.json:56-71](https://github.com/kingcharleslzy-ai/dsh-qwen-studio/blob/607f21a238c9c04a73f8981a6699a13e93f25df9/package.json#L56-L71)
-
-DSH bundle 与 Web 注入
+明确保留包名，并输出宿主、客户端与视频/长片子入口。
 
 <details>
-<summary>查看原文（16行）</summary>
+<summary>查看原文（29行）</summary>
 
 ```text
-  "dsh": {
-    "bundle": {
-      "patch": "./cordis.patch.yml"
+  "name": "dsh-qwen-studio",
+  "version": "3.1.3",
+  "description": "完美适配 purge 的 nsfw content creation 插件",
+  "type": "module",
+  "author": "kingcharleslzy-ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kingcharleslzy-ai/DSH-Spicy.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kingcharleslzy-ai/DSH-Spicy/issues"
+  },
+  "homepage": "https://github.com/kingcharleslzy-ai/DSH-Spicy#readme",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
     },
-    "client": {
-      "inject": [
-        "@deepseek-ai/dsh-client-connection",
-        "@deepseek-ai/dsh-api-remotes",
-        "@deepseek-ai/dsh-client-ui-conversation",
-        "@deepseek-ai/dsh-client-ui-settings",
-        "@deepseek-ai/dsh-client-ui-settings-plugins",
-        "@deepseek-ai/dsh-client-ui-layout",
-        "@deepseek-ai/dsh-client-ui-sidebar"
-      ],
-      "platform": "web"
-    }
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./package.json": "./package.json",
+    "./video-host": "./video/index.js",
+    "./film-host": "./film/index.js",
+    "./video-client": "./video/client.js",
+    "./locale/*.json": "./locale/*.json"
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[cordis.patch.yml:1-4](https://github.com/kingcharleslzy-ai/dsh-qwen-studio/blob/607f21a238c9c04a73f8981a6699a13e93f25df9/cordis.patch.yml#L1-L4)
+**依据 2 · 源码核查**：[cordis.patch.yml:1-4](https://github.com/kingcharleslzy-ai/DSH-Spicy/blob/c7505df04c042eff60e54d035242b3719f46c094/cordis.patch.yml#L1-L4)
 
-根插件组合
+DSH 实际挂载根插件包。
 
 ```text
 - insert:
@@ -246,765 +243,129 @@ DSH bundle 与 Web 注入
       config: {}
 ```
 
-**依据 4 · 源码核查**：[src/index.ts:57-73](https://github.com/kingcharleslzy-ai/dsh-qwen-studio/blob/607f21a238c9c04a73f8981a6699a13e93f25df9/src/index.ts#L57-L73)
+**依据 3 · 源码核查**：[src/index.ts:39-50](https://github.com/kingcharleslzy-ai/DSH-Spicy/blob/c7505df04c042eff60e54d035242b3719f46c094/src/index.ts#L39-L50)
 
-实际构造 worker 并注册工具
-
-<details>
-<summary>查看原文（17行）</summary>
-
-```text
-  const worker = new Worker(current);
-  const gallerySnapshots = new GallerySnapshots();
-  ctx.effect(() => () => { void worker.dispose().catch(() => {}); }, "qwen-studio SSH lifecycle");
-  let updater: UpdateController | undefined;
-  let updateError = "";
-  const updateReady = (async () => {
-    try {
-      const installer = new PackageInstaller();
-      const version = JSON.parse(await readFile(join(installer.paths.packageRoot, "package.json"), "utf8")).version as string;
-      updater = new UpdateController(installer.paths.state, version, fn => worker.withMaintenance(fn), installer);
-      await updater.init();
-    } catch(e) { updateError = e instanceof Error ? e.message : String(e); }
-  })();
-  ctx.effect(() => () => { updater?.stop(); closeGalleryIndexes(); }, "qwen-studio updates and gallery index");
-  registerTools(ctx, worker);
-  (ctx.inject as unknown as (services: string[], callback: (owner: Context) => void) => void)(["settings"], (owner) => {
-    registerConnectionTool(owner, worker, owner.get("settings") as ConnectionSettings);
-```
-
-</details>
-
-**依据 5 · 源码核查**：[src/tools.ts:104-125](https://github.com/kingcharleslzy-ai/dsh-qwen-studio/blob/607f21a238c9c04a73f8981a6699a13e93f25df9/src/tools.ts#L104-L125)
-
-回查任务和会话附件的实现
-
-<details>
-<summary>查看原文（22行）</summary>
-
-```text
-        const started = Date.now();
-        while (Date.now() - started < 20 * 60 * 1000) {
-          if (exec.signal.aborted)
-            throw Error(`等待已取消，任务 ${id} 仍保留；用 qwen_image_status 查询或在图像中取消。`);
-          const job = await readJob(dir, id);
-          if (job && !active(job)) {
-            if (job.status !== "complete")
-              throw Error(`任务 ${id}：${job.error ?? job.status}。可用 qwen_image_status 查看，勿自动换脚本或重复提交。`);
-            const data = await readFile(await imagePath(dir, id));
-            const attachment = await ctx.attachments.saveImage({
-              data,
-              mediaType: "image/png",
-              name: `qwen-${id.slice(0, 8)}.png`,
-            });
-            return { id, attachment };
-          }
-          try { await wait(1000, undefined, { signal: exec.signal }); }
-          catch { throw Error(`等待已取消，任务 ${id} 仍保留；用 qwen_image_status 查询或在图像中取消。`); }
-        }
-        throw Error(
-          `等待超时，任务 ${id} 仍保留；用 qwen_image_status 查询，不要重复提交或改跑脚本。`,
-        );
-```
-
-</details>
-
-#### 缺口
-
-- 没有与自托管原界面的同任务人工对照。
-  **影响**：不能量化时间、失败处理或图片质量优势。
-  **进一步探讨**：用固定模型生成一张能回读 ID 的测试图，比较首次和再次取回步骤。
-
-<a id="research-q02"></a>
-
-<a id="detail-section-12"></a>
-
-### Q02 · DSH 工具怎样进入 worker 并产生最终附件？
-
-**研究主题**：功能与机制、工程质量与复用
-
-#### 完整回答
-
-生成工具先验证参数和登记调用与任务 ID，再提交本地或远程任务。Windows 等远程通过配置服务，普通接口与扩展网关的能力有区别。默认本地分支按需启动 Python worker；本地队列同 ID 同参数可返回已有任务，参数冲突拒绝，准入先写任务记录再交付 202。工具轮询本地记录，只有 complete 后才读 PNG、存 Host 附件。只读状态工具可从本地记录再读出图像和创建附件，没有再发生成请求。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[src/tools.ts:79-118](https://github.com/kingcharleslzy-ai/dsh-qwen-studio/blob/607f21a238c9c04a73f8981a6699a13e93f25df9/src/tools.ts#L79-L118)
-
-任务 ID、调用记录、提交、轮询和附件
-
-<details>
-<summary>查看原文（40行）</summary>
-
-```text
-      async execute(args, exec) {
-        validateGeneration(args);
-        const id = newJobId(),
-          dir = worker.directory();
-        await recordInvocation(
-          dir,
-          exec.callId,
-          args.prompt,
-          id,
-          undefined,
-          exec.agent?.id ?? "",
-        );
-        try {
-          await worker.post("/v1/jobs", generationPayload(args, id), true);
-        } catch (error) {
-          await recordInvocation(
-            dir,
-            exec.callId,
-            args.prompt,
-            id,
-            error instanceof Error ? error.message : String(error),
-            exec.agent?.id ?? "",
-          );
-          throw Error(`提交任务 ${id} 未确认：${error instanceof Error ? error.message : String(error)}。先用 qwen_image_status 查询该 ID，勿自动重试或运行脚本。`);
-        }
-        const started = Date.now();
-        while (Date.now() - started < 20 * 60 * 1000) {
-          if (exec.signal.aborted)
-            throw Error(`等待已取消，任务 ${id} 仍保留；用 qwen_image_status 查询或在图像中取消。`);
-          const job = await readJob(dir, id);
-          if (job && !active(job)) {
-            if (job.status !== "complete")
-              throw Error(`任务 ${id}：${job.error ?? job.status}。可用 qwen_image_status 查看，勿自动换脚本或重复提交。`);
-            const data = await readFile(await imagePath(dir, id));
-            const attachment = await ctx.attachments.saveImage({
-              data,
-              mediaType: "image/png",
-              name: `qwen-${id.slice(0, 8)}.png`,
-            });
-            return { id, attachment };
-```
-
-</details>
-
-**依据 2 · 源码核查**：[src/worker.ts:164-187](https://github.com/kingcharleslzy-ai/dsh-qwen-studio/blob/607f21a238c9c04a73f8981a6699a13e93f25df9/src/worker.ts#L164-L187)
-
-本地 Python worker 启动
-
-<details>
-<summary>查看原文（24行）</summary>
-
-```text
-    const dir = this.directory(),
-      python = resolveConfig(this.config()).pythonPath;
-    const model = resolveConfig(this.config()).modelPath;
-    await access(model);
-    const bundled = resolve(
-      dirname(fileURLToPath(import.meta.url)),
-      "../backend/server.py",
-    );
-    await copyFile(bundled, join(dir, "server.py"));
-    await access(python);
-    const fd = openSync(join(dir, "state/service.log"), "a", 0o600);
-    const child = spawn(python, ["-u", join(dir, "server.py")], {
-      cwd: dir,
-      stdio: ["ignore", fd, fd],
-      env: {
-        ...process.env,
-        HF_HUB_OFFLINE: "1",
-        QWEN_DATA_DIR: dir,
-        QWEN_MODEL_PATH: model,
-        HF_HOME: resolveConfig(this.config()).hfHome,
-      },
-    });
-    closeSync(fd);
-    child.unref();
-```
-
-</details>
-
-**依据 3 · 源码核查**：[src/worker.ts:290-325](https://github.com/kingcharleslzy-ai/dsh-qwen-studio/blob/607f21a238c9c04a73f8981a6699a13e93f25df9/src/worker.ts#L290-L325)
-
-扩展远端和本地 HTTP 请求分流
-
-<details>
-<summary>查看原文（36行）</summary>
-
-```text
-    if (start && this.mode() === "remote") {
-      const config = this.transportConfig();
-      let release: (() => void) | undefined;
-      try {
-        if (this.managedSSH()) release = await this.lifecycle.acquire(config);
-        else if (await this.capabilities()) await this.configureRemote(config, Math.round((config.localMfluxIdleMinutes ?? 10) * 60));
-        return await this.remote.submit(this.directory(), config, data as Record<string, unknown>, release, this.managedSSH() ? () => this.lifecycle.reconnect(config) : undefined);
-      } catch (e) { release?.(); throw e; }
-    }
-    if (path === "/v1/unload" && this.mode() === "remote") {
-      if (this.managedSSH()) { await this.lifecycle.unload(); return { unloaded: true, disconnected: true }; }
-      if (!await this.remote.capabilities(this.transportConfig())) throw Error("普通远程接口不支持释放模型");
-      const r = await fetch(remoteURL(this.transportConfig()) + "/qwen/unload", { method: "POST", headers: headers(this.transportConfig()), body: "{}", signal: AbortSignal.timeout(45000), redirect: "error" });
-      if (!r.ok) throw Error("远程仍有任务或释放失败，请查询当前任务状态");
-      return r.json();
-    }
-    if (path === "/v1/cancel") {
-      const id = (data as { id: string }).id;
-      const job = (await readJobs(this.directory())).find((j) => j.id === id);
-      if (job?.source === "remote") return this.remote.cancel(id);
-    }
-    if (start) await this.ensure();
-    const token = (
-      await readFile(join(this.directory(), "state/api-key"), "utf8")
-    ).trim();
-    const response = await fetch(BASE + path, {
-      method: "POST",
-      headers: {
-        "content-type": "application/json",
-        authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify(data),
-      signal: AbortSignal.timeout(10000),
-    });
-    const value = (await response.json()) as { error?: string };
-    if (!response.ok) throw Error(value.error ?? "本地任务请求失败");
-```
-
-</details>
-
-**依据 4 · 源码核查**：[backend/server.py:175-185](https://github.com/kingcharleslzy-ai/dsh-qwen-studio/blob/607f21a238c9c04a73f8981a6699a13e93f25df9/backend/server.py#L175-L185)
-
-本地同 ID 复用与参数冲突
-
-<details>
-<summary>查看原文（11行）</summary>
-
-```text
-    def submit(self, data):
-        params = validate(data)
-        job_id = data.get('id', uuid.uuid4().hex)
-        if not isinstance(job_id, str) or not re.fullmatch('[a-f0-9]{32}', job_id): raise ValueError('任务ID无效')
-        with self.lock:
-            if job_id in self.jobs:
-                job = self.jobs[job_id]
-                request = job.get('request', {k: job.get(k) for k in params})
-                if request != params: raise ValueError('任务ID已被其他参数使用')
-                return dict(job)
-            if self.closing or self.pending >= 4: raise RuntimeError('队列已满或服务正在退出，请稍后重试')
-```
-
-</details>
-
-**依据 5 · 源码核查**：[backend/server.py:220-230](https://github.com/kingcharleslzy-ai/dsh-qwen-studio/blob/607f21a238c9c04a73f8981a6699a13e93f25df9/backend/server.py#L220-L230)
-
-准入记录先于生成
-
-<details>
-<summary>查看原文（11行）</summary>
-
-```text
-            job = dict(id=job_id, status='queued', model=MODEL_ID, started_at=time.time(), **params)
-            job['sampling_steps'] = params['steps'] - max(1, int(params['steps'] * (1-params['change_strength']))) if 'change_strength' in params else params['steps']
-            job['request'] = dict(params)
-            job['seed'] = params['seed'] if params['seed'] is not None else secrets.randbelow(2**32)
-            job.update(step=0, phase='queued', worker_pid=os.getpid())
-            self.write(job)  # Admission receipt is durable before HTTP 202.
-            self.jobs[job_id] = job
-            self.events[job_id] = threading.Event()
-            self.pending += 1
-            self.futures[job_id] = self.pool.submit(self.run, job_id)
-            return dict(job)
-```
-
-</details>
-
-**依据 6 · 源码核查**：[src/status-tool.ts:48-58](https://github.com/kingcharleslzy-ai/dsh-qwen-studio/blob/607f21a238c9c04a73f8981a6699a13e93f25df9/src/status-tool.ts#L48-L58)
-
-状态回查读取本地文件并可附图
-
-<details>
-<summary>查看原文（11行）</summary>
-
-```text
-    async execute({ id }) {
-      const dir = worker.directory(), job = await readJob(dir, id);
-      if (!job) throw Error(`任务 ${id} 不存在，请确认原始 ID；未提交新任务。`);
-      const attachment = job.status === "complete" && !job.deleted
-        ? await ctx.attachments.saveImage({ data: await readFile(await imagePath(dir, id)), mediaType: "image/png", name: `qwen-${id.slice(0, 8)}.png` })
-        : undefined;
-      return { id, status: job.deleted ? "trashed" : job.status, prompt: job.prompt,
-        steps: job.sampling_steps ?? job.steps,
-        ...(job.step !== undefined ? { step: job.step } : {}),
-        ...(job.error ? { error: job.error } : {}), ...(attachment ? { attachment } : {}),
-      };
-```
-
-</details>
-
-#### 缺口
-
-- 未验证真实宿主、模型和 PNG 返回。
-  **影响**：任务被接收并不表示推理或附件已可用。
-  **进一步探讨**：分别检查准入记录、完整 PNG 和会话打开结果。
-
-<a id="research-q03"></a>
-
-<a id="detail-section-13"></a>
-
-### Q03 · 取消、失败和重试对后端与文件意味着什么？
-
-**研究主题**：缺陷与关键质疑、工程质量与复用
-
-#### 完整回答
-
-对话停止等待不调用取消。显式取消仍需稍后查终态，本地 worker 先置 cancelling，若结果已提交则完成可以优先。配套远端将待处理控制器保存在当前进程。扩展请求只有在已通过 POST 返回后，GET 轮询断线才按同 ID 重连查询，不重发；POST 回执丢失会跳到外层 catch，记录可为 failed，而远端可能已接受。普通远端取消只是停止请求等待；扩展取消请求也没有核对响应 HTTP 成功，连接异常仍可记本地 cancelled。状态工具查本地记录，不能以本地失败、取消或没有附件断言远端未生成。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[src/tools.ts:104-125](https://github.com/kingcharleslzy-ai/dsh-qwen-studio/blob/607f21a238c9c04a73f8981a6699a13e93f25df9/src/tools.ts#L104-L125)
-
-停止等待与任务本身分开
-
-<details>
-<summary>查看原文（22行）</summary>
-
-```text
-        const started = Date.now();
-        while (Date.now() - started < 20 * 60 * 1000) {
-          if (exec.signal.aborted)
-            throw Error(`等待已取消，任务 ${id} 仍保留；用 qwen_image_status 查询或在图像中取消。`);
-          const job = await readJob(dir, id);
-          if (job && !active(job)) {
-            if (job.status !== "complete")
-              throw Error(`任务 ${id}：${job.error ?? job.status}。可用 qwen_image_status 查看，勿自动换脚本或重复提交。`);
-            const data = await readFile(await imagePath(dir, id));
-            const attachment = await ctx.attachments.saveImage({
-              data,
-              mediaType: "image/png",
-              name: `qwen-${id.slice(0, 8)}.png`,
-            });
-            return { id, attachment };
-          }
-          try { await wait(1000, undefined, { signal: exec.signal }); }
-          catch { throw Error(`等待已取消，任务 ${id} 仍保留；用 qwen_image_status 查询或在图像中取消。`); }
-        }
-        throw Error(
-          `等待超时，任务 ${id} 仍保留；用 qwen_image_status 查询，不要重复提交或改跑脚本。`,
-        );
-```
-
-</details>
-
-**依据 2 · 源码核查**：[src/gallery-tool.ts:146-162](https://github.com/kingcharleslzy-ai/dsh-qwen-studio/blob/607f21a238c9c04a73f8981a6699a13e93f25df9/src/gallery-tool.ts#L146-L162)
-
-显式取消返回请求状态并提示复核
-
-<details>
-<summary>查看原文（17行）</summary>
-
-```text
-    async execute({ ids }) {
-      if (!Array.isArray(ids) || !ids.length || ids.length > 50 || ids.some((id) => !validId(id))) throw Error("ids 需要 1–50 个 32 位十六进制任务 ID");
-      const dir = worker.directory(), results: Array<Record<string, unknown>> = [];
-      for (const id of ids) {
-        const job = await readJob(dir, id);
-        if (!job) { results.push({ id, ok: false, error: "任务不存在" }); continue; }
-        if (!active(job)) { results.push({ id, ok: false, error: `任务已结束（${job.deleted ? "trashed" : job.status}）` }); continue; }
-        try {
-          await worker.post("/v1/cancel", { id });
-          await wait(150);
-          const next = await readJob(dir, id);
-          results.push({ id, ok: true, status: next?.deleted ? "trashed" : next?.status ?? "cancelling" });
-        } catch (error) {
-          results.push({ id, ok: false, error: error instanceof Error ? error.message : String(error) });
-        }
-      }
-      return { result: JSON.stringify({ results, requested: ids.length, note: "取消只影响任务，不删除图片；稍后用 qwen_image_jobs 复核最终状态。" }) };
-```
-
-</details>
-
-**依据 3 · 源码核查**：[backend/server.py:239-273](https://github.com/kingcharleslzy-ai/dsh-qwen-studio/blob/607f21a238c9c04a73f8981a6699a13e93f25df9/backend/server.py#L239-L273)
-
-本地取消与提交结果竞争
-
-<details>
-<summary>查看原文（35行）</summary>
-
-```text
-    def run(self, job_id):
-        start = time.monotonic()
-        with self.lock:
-            self.current = job_id
-            job = self.jobs[job_id]
-            event = self.events[job_id]
-        try:
-            if event.is_set(): raise Cancelled()
-            output = self.root / 'images' / job_id / 'image.png'
-            result = self.runner(job, output, lambda phase, step=0: self.progress(job_id, phase, step), event)
-            with self.lock:
-                # Once the output is committed, completion wins over a late cancellation.
-                job.update(status='complete', phase='complete', step=job.get('sampling_steps',job['steps']), output=str(output), elapsed_seconds=round(time.monotonic()-start, 2), **(result or {}))
-        except Cancelled:
-            with self.lock: job.update(status='cancelled', phase='cancelled')
-        except Exception as exc:
-            with self.lock: job.update(status='failed', phase='failed', error=str(exc))
-        finally:
-            with self.lock:
-                self.write(job)
-                self.pending -= 1
-                self.current = None
-                self.last_finished = time.monotonic()
-                self.events.pop(job_id, None)
-                self.futures.pop(job_id, None)
-
-    def cancel(self, job_id):
-        with self.lock:
-            if job_id not in self.jobs: raise ValueError('任务不存在')
-            job = self.jobs[job_id]
-            if job['status'] in ACTIVE:
-                self.events[job_id].set()
-                job.update(status='cancelling', phase='cancelling')
-                self.write(job)
-            return dict(job)
-```
-
-</details>
-
-**依据 4 · 源码核查**：[src/remote-protocol.ts:114-141](https://github.com/kingcharleslzy-ai/dsh-qwen-studio/blob/607f21a238c9c04a73f8981a6699a13e93f25df9/src/remote-protocol.ts#L114-L141)
-
-提交 ACK 与轮询恢复边界
-
-<details>
-<summary>查看原文（28行）</summary>
-
-```text
-  signal.throwIfAborted();
-  accepted(); // Submission may be accepted even if its response is lost.
-  await responseJSON(await fetch(base + "/qwen/jobs", { method: "POST", headers, body: JSON.stringify(body), signal, redirect: "error" }));
-  const started = Date.now();
-  while (true) {
-    signal.throwIfAborted();
-    let response: Response;
-    try {
-      response = await fetch(base + "/qwen/jobs/" + job.id, { headers, signal, redirect: "error" });
-      if ([502, 503, 504].includes(response.status)) throw Error("Remote temporarily unavailable");
-    } catch (error) {
-      signal.throwIfAborted();
-      await patch({ phase: "连接中断，正在重连；不会重新提交" });
-      if (reconnect) await reconnect().catch(() => {});
-      await wait(1500, undefined, { signal });
-      continue;
-    }
-    const remote = await responseJSON(response);
-    const status = ["queued", "loading", "running", "saving", "cancelling", "complete", "cancelled", "failed"].includes(remote.status) ? remote.status : "running";
-    // Publish completion only after the PNG has been saved locally.
-    await patch({ status: status === "complete" ? "saving" : status, phase: String(remote.phase || ""), step: Number(remote.step) || 0, sampling_steps: Number(remote.sampling_steps) || job.steps, progress_supported: true, elapsed_seconds: (Date.now() - started) / 1000 });
-    if (status === "failed") throw Error(remote.error || "远程生成失败");
-    if (status === "cancelled") throw Error("远程任务已取消");
-    if (status === "complete") {
-      const response = await fetch(base + "/qwen/jobs/" + job.id + "/image", { headers, signal, redirect: "error" });
-      if (!response.ok) throw Error("远程结果暂不可用，请查询原任务，勿重复提交");
-      if (Number(response.headers.get("content-length")) > 64 * 1024 ** 2) throw Error("远程图片超过64MB");
-      return Buffer.from(await response.arrayBuffer());
-```
-
-</details>
-
-**依据 5 · 源码核查**：[src/remote.ts:223-262](https://github.com/kingcharleslzy-ai/dsh-qwen-studio/blob/607f21a238c9c04a73f8981a6699a13e93f25df9/src/remote.ts#L223-L262)
-
-本地最终文件、取消请求及控制器的进程边界
-
-<details>
-<summary>查看原文（40行）</summary>
-
-```text
-      controller.signal.throwIfAborted();
-      await patch({ status: "saving" });
-      await writeFile(join(folder, "image.pending.png"), bytes);
-      await rename(
-        join(folder, "image.pending.png"),
-        join(folder, "image.png"),
-      );
-      await patch({
-        status: "complete",
-        width: bytes.readUInt32BE(16),
-        height: bytes.readUInt32BE(20),
-        step: extended ? JSON.parse(await readFile(file, "utf8")).sampling_steps ?? job.steps : job.steps,
-        elapsed_seconds: Math.round((Date.now() - start) / 10) / 100,
-      });
-    } catch (e) {
-      if (controller.signal.aborted && extended && extendedAccepted) {
-        try {
-          await fetch(remoteURL(config) + "/qwen/jobs/" + job.id + "/cancel", { method: "POST", headers: headers(config), redirect: "error", signal: AbortSignal.timeout(5000) });
-        } catch { /* The local cancellation still records that remote acknowledgement was lost. */ }
-      }
-      await patch({
-        status: controller.signal.aborted ? "cancelled" : "failed",
-        error: controller.signal.aborted
-          ? extended ? "已停止等待并请求取消远程任务；连接中断时请检查远程状态" : "已停止等待；远程服务可能仍在计算"
-          : e instanceof Error
-            ? e.message
-            : String(e),
-      });
-    } finally {
-      clearTimeout(timer);
-      this.pending.delete(job.id);
-      this.configs.delete(job.id);
-      settled?.();
-    }
-  }
-  cancel(id: string) {
-    const controller = this.pending.get(id);
-    if (!controller) throw Error("远程任务已结束或当前DSH进程不持有该任务");
-    controller.abort();
-    return { ok: true };
-```
-
-</details>
-
-**依据 6 · 源码核查**：[src/status-tool.ts:48-58](https://github.com/kingcharleslzy-ai/dsh-qwen-studio/blob/607f21a238c9c04a73f8981a6699a13e93f25df9/src/status-tool.ts#L48-L58)
-
-状态工具只查询本地记录
-
-<details>
-<summary>查看原文（11行）</summary>
-
-```text
-    async execute({ id }) {
-      const dir = worker.directory(), job = await readJob(dir, id);
-      if (!job) throw Error(`任务 ${id} 不存在，请确认原始 ID；未提交新任务。`);
-      const attachment = job.status === "complete" && !job.deleted
-        ? await ctx.attachments.saveImage({ data: await readFile(await imagePath(dir, id)), mediaType: "image/png", name: `qwen-${id.slice(0, 8)}.png` })
-        : undefined;
-      return { id, status: job.deleted ? "trashed" : job.status, prompt: job.prompt,
-        steps: job.sampling_steps ?? job.steps,
-        ...(job.step !== undefined ? { step: job.step } : {}),
-        ...(job.error ? { error: job.error } : {}), ...(attachment ? { attachment } : {}),
-      };
-```
-
-</details>
-
-#### 缺口
-
-- 缺 2.19.2 的 POST 丢回执和取消响应失败实测。
-  **影响**：无法从用户界面确认远程最终算力消耗和结果可取回性。
-  **进一步探讨**：在隔离网关分别丢提交回执、丢轮询回包及拒绝取消，按同 ID 比对两端。
-
-<a id="research-q04"></a>
-
-<a id="detail-section-14"></a>
-
-### Q04 · 何种环境适合试用，失败时如何恢复？
-
-**研究主题**：依赖、兼容与流程、效果与总成本、采用判断
-
-#### 完整回答
-
-需 manifest 指定的 Node 和 DSH。已有硬件用户可选本机 MLX 和完整权重，或配置自托管服务、地址和凭据。插件包不包含模型权重。作者有 2.19.0 在具体设备和 DSH 版本的功能记录，不能外推 2.19.2 或其他设备。小试先用已知硬件、低副作用输入及隔离图库。若同一任务 ID 远端和本地不一致、PNG 读不到或取消仍未终止，应停止提交，核对 worker 和远端状态后在已知后端恢复。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[package.json:83-86](https://github.com/kingcharleslzy-ai/dsh-qwen-studio/blob/607f21a238c9c04a73f8981a6699a13e93f25df9/package.json#L83-L86)
-
-Node 与 DSH 声明版本
-
-```text
-  "engines": {
-    "node": "^22.19.0 || >=24.0.0",
-    "dsh": ">=0.2.1-rc.1 <0.2.2-0 || 0.2.2-rc.1"
-  },
-```
-
-**依据 2 · 作者声明**：[README.md:59-70](https://github.com/kingcharleslzy-ai/dsh-qwen-studio/blob/607f21a238c9c04a73f8981a6699a13e93f25df9/README.md#L59-L70)
-
-作者的硬件及磁盘说明
+宿主按已配置的旧独立 bundle 判断分工和注入。
 
 <details>
 <summary>查看原文（12行）</summary>
 
 ```text
-## 先看这台机器跑不跑得动
-
-Qwen Image 2.1 有量化版本，**门槛比想象中低**。按显存/内存挑档位，别一上来就下 bf16 全家桶：
-
-| 环境 | 最低（量化） | 舒适 | 能做多少 |
-| --- | --- | --- | --- |
-| Apple Silicon Mac | MFLUX + 对应 MLX 权重 | 本次实机为 128 GB Apple Silicon | 16/24/32 GB 设备未做本版实测，不承诺低内存原生编辑；按模型实际峰值预留系统内存 |
-| Windows + NVIDIA | 本包仅验证 24 GB RTX 4090 D 的指定 int8 safetensors | 24 GB | 不支持直接替换 GGUF；10–12 GB 尚未真机验证 |
-| bf16 全量 | 另行核算权重、编码器和推理峰值 | 本版未验收 | 不能仅凭权重精度承诺最高画质或固定内存门槛 |
-| Intel Mac / 无独显 | — | — | 只装插件看界面，推理走局域网里带 GPU 的机器 |
-
-磁盘：量化权重约 **40 GB** 起，bf16 全家桶 80 GB 起。显存/内存要给系统留 2–4 GB 余量，刚好卡满会 OOM 或被迫走 swap。
+// A selected standalone bundle owns its original tools until the user migrates.
+function selectedLegacyBundles() {
+  let profile: string;
+  try { profile = installedPaths().profile; }
+  catch { return { video: false, film: false }; }
+  const manifest = JSON.parse(readFileSync(join(profile, "package.json"), "utf8"));
+  const selected: string[] = manifest.dsh?.profile?.bundles ?? [];
+  return { video: selected.includes("dsh-h3-video"), film: selected.includes("dsh-h3-film-local") };
+}
+export { Config };
+export const name = "qwen-studio";
+export const inject = ["webServer", "tools", "attachments"];
 ```
 
 </details>
 
-**依据 3 · 作者声明**：[README.md:87-99](https://github.com/kingcharleslzy-ai/dsh-qwen-studio/blob/607f21a238c9c04a73f8981a6699a13e93f25df9/README.md#L87-L99)
+**依据 4 · 源码核查**：[src/index.ts:85-103](https://github.com/kingcharleslzy-ai/DSH-Spicy/blob/c7505df04c042eff60e54d035242b3719f46c094/src/index.ts#L85-L103)
 
-作者的后端和权重准备条件
+真正挂载各模块和技能。
+
+<details>
+<summary>查看原文（19行）</summary>
+
+```text
+  const legacy = selectedLegacyBundles();
+  if (!legacy.video) applyVideo(ctx);
+  if (!legacy.film) applyFilm(ctx);
+  registerTools(ctx, worker);
+  (ctx.inject as unknown as (services: string[], callback: (owner: Context) => void) => void)(["settings"], (owner) => {
+    registerConnectionTool(owner, worker, owner.get("settings") as ConnectionSettings);
+  });
+  (
+    ctx.inject as unknown as (
+      services: string[],
+      callback: (owner: Context) => void,
+    ) => void
+  )(["skills"], (owner) => {
+    const skills = owner.get("skills") as {
+      register(skill: object): () => void;
+    };
+    for (const name of ["qwen-image", "studio-model-setup", "studio-creation", ...(!legacy.video ? ["h3-video"] : []), ...(!legacy.film ? ["h3-long-film"] : [])]) {
+      owner.effect(() => skills.register(bundledSkill(name)), name);
+    }
+```
+
+</details>
+
+**依据 5 · 源码核查**：[src/client/index.tsx:59-69](https://github.com/kingcharleslzy-ai/DSH-Spicy/blob/c7505df04c042eff60e54d035242b3719f46c094/src/client/index.tsx#L59-L69)
+
+浏览器接入实际任务进展和结果。
+
+<details>
+<summary>查看原文（11行）</summary>
+
+```text
+    const conversation = owner.get("uiConversation") as {
+      events: { register(definition: unknown): () => void };
+    };
+    owner.effect(
+      () => conversation.events.register(progressDefinition),
+      "image progress",
+    );
+    owner.effect(
+      () => conversation.events.register(resultDefinition),
+      "image result",
+    );
+```
+
+</details>
+
+**依据 6 · 作者声明**：[CHANGELOG.md:20-32](https://github.com/kingcharleslzy-ai/DSH-Spicy/blob/c7505df04c042eff60e54d035242b3719f46c094/CHANGELOG.md#L20-L32)
+
+作者分别说明仓库改名、包名保留与媒体合并。
 
 <details>
 <summary>查看原文（13行）</summary>
 
 ```text
-**2. 选择推理位置。** 正常退出并重新打开 DSH，在插件设置中配置「图像」：
+## 3.0.2 — 2026-11-13
 
-| 本机 Apple Silicon Mac | 自己的 NVIDIA GPU（Windows / Linux） |
-| --- | --- |
-| Python 3.12 + MFLUX 0.22.0 | 配套 CUDA / ComfyUI Qwen 网关 |
-| 准备完整 Qwen Image 2.1 权重 | 准备服务器模型与访问地址 |
-| 选择 Python 环境、模型和图库目录 | 填写 `/v1` 地址、模型名、配套网关必需的密钥及可选 SSH 别名 |
-| [本机安装步骤 →](docs/SETUP.md) | [远程部署步骤 →](docs/REMOTE.md) |
-| Python 3.12 + MFLUX 0.22.0 | 网关默认 `127.0.0.1:19488`，模型 `qwen-image-2.1-int8` |
+- GitHub 仓库更名为 DSH-Spicy，更新器、安装指南和插件市场使用新地址。3.0.1 及以前的用户可通过新市场索引或 Release 安装包升级。
 
-Windows 没有 MLX：本机只装插件看界面，真正的推理要么走局域网里的 NVIDIA 机器，要么用同一台机器的 GPU 跑网关。Windows 上 `dsh` 是 `.cmd`，必须用 `dsh.cmd` 或 `cmd /c dsh.cmd`，直接 `dsh` 会 EINVAL。
+## 3.0.1 — 2026-11-13
 
-模型权重独立准备，不随插件分发，也不会在首次打开时自动下载几十 GB 文件。原生编辑需要含视觉编码器与 `processor` 的完整模型；纯文本导出不通用。已有用户原位升级，沿用当前数据目录与预设。
+- 插件更名为 DSH-Spicy。DSH 侧栏、插件列表、市场与安装文档使用新名称；安装包仍为 `dsh-qwen-studio`，原安装可直接更新。
+
+## 3.0.0 — 2026-11-13
+
+- 将 Qwen Image 2.1、MiniMax H3 单镜和长片剪辑合为一个创作插件，保留已有任务 ID、连接和作品目录。
+- 提供一个图像 / 视频工作区及五项 DSH 技能，覆盖模型安装、图转视频、角色卡、逐镜审片和母版交付。
+- 内置独立运行的长片桥接与 H3 节点、权重检查脚本。平台支持及迁移见 AGENTS.md 和 docs/H3-SETUP.md。
 ```
 
 </details>
 
-**依据 4 · 作者声明**：[docs/VERIFICATION.md:1-17](https://github.com/kingcharleslzy-ai/dsh-qwen-studio/blob/607f21a238c9c04a73f8981a6699a13e93f25df9/docs/VERIFICATION.md#L1-L17)
+<a id="research-q02"></a>
 
-作者旧版、受约束的验收记录
+<a id="detail-section-12"></a>
 
-<details>
-<summary>查看原文（17行）</summary>
+### Q02 · 图片任务失败后如何知道是否已经提交？
 
-```text
-# 2.19.0 Windows 修复验收（2026-10-21）
-
-本节区分原生系统测试、真实 GPU 和历史验收。旧版记录不能替代本版结果。
-
-- Windows 11 Pro Build 26300.9550、PowerShell 5.1、Node 22.23.2、RTX 4090 D 24 GB、驱动 616.92；源码位于含中文和空格的目录，干净安装 npm 依赖。
-- Windows：98 项 TypeScript 测试、34 项 Python 测试、类型检查、构建与安装包清单检查通过。Mac：97 项通过，1 项 Windows 专属批处理测试不运行，34 项 Python 测试通过。
-- 原生 Windows 批处理测试覆盖中文、空格、`&`、`%PATH%`、`!`、括号，实际调用带这些字符的 `.cmd` 路径并核对完整 argv。
-- Mac 与 Windows 均在隔离 DSH_HOME 中调用原生 DSH 0.2.1-rc.2 CLI：安装 2.18.3、升级 2.19.0、回滚 2.18.3、模拟安装回执丢失后的自动恢复、卸载。profile patch 与用户数据哨兵未变，备份保留。Windows DSH_HOME 本身含中文、空格和 `&`。
-- 两端从新建 venv 运行客户端依赖安装脚本，安装 Pillow/numpy。发现并修复 pip 用户级安装设置干扰 venv 的问题；只在安装子进程设 PIP_USER=false，保留原源和证书设置。
-- 真实 Windows Worker → 配套网关 → ComfyUI：512×512、4 步文生图、单图/双图原生编辑、参考变体、蒙版与 ControlNet、零增量匹配 LoRA 均完成；不匹配 LoRA 明确失败。零增量 LoRA 验证实际加载路径，不证明任意第三方适配器效果。
-- 蒙版黑色半区 131072 像素逐像素保持；正在采样任务取消后可以继续生成；空闲后 loaded=false。上述低步数案例是功能验收，不是质量基准。
-- Mac 经原生 SSH 按需连接真实 Windows 网关：离线检查不建隧道；1024×1024、40 步运行中主动断开本次隧道，恢复查询同一 ID 并完成；空闲卸载后断开。
-- 没有 10–12 GB / 多 GPU / Linux GPU 实机证据；删除原先 GGUF 与低显存保证，不能将静态分支或模拟测试写成硬件实测。
-
-- Windows 原生 DSH 图像创作页：默认 1024×1024、40 步完成蓝杯，显示进度、预览与图库；同一图片通过 Windows 原生文件选择器导入并显示缩略图。发现并修复 Windows 按钮误显示 macOS 快捷键。
-- Windows 原生 DSH 会话调用 qwen_generate_image：512×512、4 步红杯完成，工具图片卡片可见。模型回答额外拼接的 Windows 附件路径不能渲染，因此技能增加不要手写本机附件 Markdown 链接的指导；该指导不能保证任意模型完全遵从。
-- Mac 原生 DSH 会话自动读取技能并调用连接/生成/状态工具：512×512、4 步蓝杯与红杯原生编辑完成，两个图片附件可见；结束恢复原 remote 模式和 30 分钟空闲设置。MFLUX 0.22.0，低步数不作为画质保证。
-```
-
-</details>
-
-**依据 5 · 源码核查**：[src/tools.ts:91-103](https://github.com/kingcharleslzy-ai/dsh-qwen-studio/blob/607f21a238c9c04a73f8981a6699a13e93f25df9/src/tools.ts#L91-L103)
-
-提交不确定时保留 ID 而不重试
-
-<details>
-<summary>查看原文（13行）</summary>
-
-```text
-        try {
-          await worker.post("/v1/jobs", generationPayload(args, id), true);
-        } catch (error) {
-          await recordInvocation(
-            dir,
-            exec.callId,
-            args.prompt,
-            id,
-            error instanceof Error ? error.message : String(error),
-            exec.agent?.id ?? "",
-          );
-          throw Error(`提交任务 ${id} 未确认：${error instanceof Error ? error.message : String(error)}。先用 qwen_image_status 查询该 ID，勿自动重试或运行脚本。`);
-        }
-```
-
-</details>
-
-#### 缺口
-
-- 没有固定版本的资源峰值、跨设备时延或恢复成本。
-  **影响**：实际部署可能受权重大小、显存与网络影响。
-  **进一步探讨**：记录首次准备时间、单张推理及故障后按 ID 恢复的人时。
-
-<a id="research-q05"></a>
-
-<a id="detail-section-15"></a>
-
-### Q05 · 能否用故障注入区分完成与未知？
-
-**研究主题**：新假设与验证
+**研究主题**：功能与机制、缺陷与关键质疑、工程质量与复用
 
 #### 完整回答
 
-固定同一小输入和专用网关。先在提交接收后丢 POST 回执，再在已知成功提交后丢一次状态 GET，最后让取消请求返回错误。对每个 ID 记录请求次数、网关实际任务、图库状态、PNG 和会话附件。若正常轮询恢复重发任务，或本地失败和网关完成总无法定位到原 ID，对照将推翻可可靠追踪的假设。
+宿主先生成任务 ID，记录工具调用与该 ID，再经 worker 提交。提交异常会记录原因并向用户返回原 ID 和未确认提示，不能直接推断后端没有接受。已开始等待以后，取消对话或本地轮询超时，也仍保留该任务。图像工具只在读到完成态、取出本地 PNG 并通过宿主附件保存后才向会话返回成图，因此远端计算结束与聊天附件可见是两个节点。扩展远端轮询遇到网络中断会以同一 ID 续查，不发送第二份生成。用户取消等待时扩展模式可尝试发远端取消请求；如果请求回执没收到或线路不支持，仍需核查远端。适合在两端按原 ID 对账后，再决定取回结果还是交代失败。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/remote-protocol.ts:114-141](https://github.com/kingcharleslzy-ai/dsh-qwen-studio/blob/607f21a238c9c04a73f8981a6699a13e93f25df9/src/remote-protocol.ts#L114-L141)
+**依据 1 · 源码核查**：[src/tools.ts:79-124](https://github.com/kingcharleslzy-ai/DSH-Spicy/blob/c7505df04c042eff60e54d035242b3719f46c094/src/tools.ts#L79-L124)
 
-提交与状态请求的两个注入点
-
-<details>
-<summary>查看原文（28行）</summary>
-
-```text
-  signal.throwIfAborted();
-  accepted(); // Submission may be accepted even if its response is lost.
-  await responseJSON(await fetch(base + "/qwen/jobs", { method: "POST", headers, body: JSON.stringify(body), signal, redirect: "error" }));
-  const started = Date.now();
-  while (true) {
-    signal.throwIfAborted();
-    let response: Response;
-    try {
-      response = await fetch(base + "/qwen/jobs/" + job.id, { headers, signal, redirect: "error" });
-      if ([502, 503, 504].includes(response.status)) throw Error("Remote temporarily unavailable");
-    } catch (error) {
-      signal.throwIfAborted();
-      await patch({ phase: "连接中断，正在重连；不会重新提交" });
-      if (reconnect) await reconnect().catch(() => {});
-      await wait(1500, undefined, { signal });
-      continue;
-    }
-    const remote = await responseJSON(response);
-    const status = ["queued", "loading", "running", "saving", "cancelling", "complete", "cancelled", "failed"].includes(remote.status) ? remote.status : "running";
-    // Publish completion only after the PNG has been saved locally.
-    await patch({ status: status === "complete" ? "saving" : status, phase: String(remote.phase || ""), step: Number(remote.step) || 0, sampling_steps: Number(remote.sampling_steps) || job.steps, progress_supported: true, elapsed_seconds: (Date.now() - started) / 1000 });
-    if (status === "failed") throw Error(remote.error || "远程生成失败");
-    if (status === "cancelled") throw Error("远程任务已取消");
-    if (status === "complete") {
-      const response = await fetch(base + "/qwen/jobs/" + job.id + "/image", { headers, signal, redirect: "error" });
-      if (!response.ok) throw Error("远程结果暂不可用，请查询原任务，勿重复提交");
-      if (Number(response.headers.get("content-length")) > 64 * 1024 ** 2) throw Error("远程图片超过64MB");
-      return Buffer.from(await response.arrayBuffer());
-```
-
-</details>
-
-**依据 2 · 源码核查**：[src/remote.ts:237-250](https://github.com/kingcharleslzy-ai/dsh-qwen-studio/blob/607f21a238c9c04a73f8981a6699a13e93f25df9/src/remote.ts#L237-L250)
-
-远程取消失败与本地状态的观测点
+记录 ID、请求、等待、读取 PNG 及宿主附件的实际顺序。
 
 <details>
-<summary>查看原文（14行）</summary>
-
-```text
-    } catch (e) {
-      if (controller.signal.aborted && extended && extendedAccepted) {
-        try {
-          await fetch(remoteURL(config) + "/qwen/jobs/" + job.id + "/cancel", { method: "POST", headers: headers(config), redirect: "error", signal: AbortSignal.timeout(5000) });
-        } catch { /* The local cancellation still records that remote acknowledgement was lost. */ }
-      }
-      await patch({
-        status: controller.signal.aborted ? "cancelled" : "failed",
-        error: controller.signal.aborted
-          ? extended ? "已停止等待并请求取消远程任务；连接中断时请检查远程状态" : "已停止等待；远程服务可能仍在计算"
-          : e instanceof Error
-            ? e.message
-            : String(e),
-      });
-```
-
-</details>
-
-**依据 3 · 源码核查**：[src/tools.ts:79-103](https://github.com/kingcharleslzy-ai/dsh-qwen-studio/blob/607f21a238c9c04a73f8981a6699a13e93f25df9/src/tools.ts#L79-L103)
-
-记录调用 ID 和不确定提交
-
-<details>
-<summary>查看原文（25行）</summary>
+<summary>查看原文（46行）</summary>
 
 ```text
       async execute(args, exec) {
@@ -1032,14 +393,477 @@ Windows 没有 MLX：本机只装插件看界面，真正的推理要么走局�
           );
           throw Error(`提交任务 ${id} 未确认：${error instanceof Error ? error.message : String(error)}。先用 qwen_image_status 查询该 ID，勿自动重试或运行脚本。`);
         }
+        const started = Date.now();
+        while (Date.now() - started < 20 * 60 * 1000) {
+          if (exec.signal.aborted)
+            throw Error(`等待已取消，任务 ${id} 仍保留；用 qwen_image_status 查询或在图像中取消。`);
+          const job = await readJob(dir, id);
+          if (job && !active(job)) {
+            if (job.status !== "complete")
+              throw Error(`任务 ${id}：${job.error ?? job.status}。可用 qwen_image_status 查看，勿自动换脚本或重复提交。`);
+            const data = await readFile(await imagePath(dir, id));
+            const attachment = await ctx.attachments.saveImage({
+              data,
+              mediaType: "image/png",
+              name: `qwen-${id.slice(0, 8)}.png`,
+            });
+            return { id, attachment };
+          }
+          try { await wait(1000, undefined, { signal: exec.signal }); }
+          catch { throw Error(`等待已取消，任务 ${id} 仍保留；用 qwen_image_status 查询或在图像中取消。`); }
+        }
+        throw Error(
+          `等待超时，任务 ${id} 仍保留；用 qwen_image_status 查询，不要重复提交或改跑脚本。`,
+```
+
+</details>
+
+**依据 2 · 源码核查**：[src/remote-protocol.ts:114-137](https://github.com/kingcharleslzy-ai/DSH-Spicy/blob/c7505df04c042eff60e54d035242b3719f46c094/src/remote-protocol.ts#L114-L137)
+
+先标记可能已接受，轮询重连仍用原 ID，完成前本地先进入保存。
+
+<details>
+<summary>查看原文（24行）</summary>
+
+```text
+  signal.throwIfAborted();
+  accepted(); // Submission may be accepted even if its response is lost.
+  await responseJSON(await fetch(base + "/qwen/jobs", { method: "POST", headers, body: JSON.stringify(body), signal, redirect: "error" }));
+  const started = Date.now();
+  while (true) {
+    signal.throwIfAborted();
+    let response: Response;
+    try {
+      response = await fetch(base + "/qwen/jobs/" + job.id, { headers, signal, redirect: "error" });
+      if ([502, 503, 504].includes(response.status)) throw Error("Remote temporarily unavailable");
+    } catch (error) {
+      signal.throwIfAborted();
+      await patch({ phase: "连接中断，正在重连；不会重新提交" });
+      if (reconnect) await reconnect().catch(() => {});
+      await wait(1500, undefined, { signal });
+      continue;
+    }
+    const remote = await responseJSON(response);
+    const status = ["queued", "loading", "running", "saving", "cancelling", "complete", "cancelled", "failed"].includes(remote.status) ? remote.status : "running";
+    // Publish completion only after the PNG has been saved locally.
+    await patch({ status: status === "complete" ? "saving" : status, phase: String(remote.phase || ""), step: Number(remote.step) || 0, sampling_steps: Number(remote.sampling_steps) || job.steps, progress_supported: true, elapsed_seconds: (Date.now() - started) / 1000 });
+    if (status === "failed") throw Error(remote.error || "远程生成失败");
+    if (status === "cancelled") throw Error("远程任务已取消");
+    if (status === "complete") {
+```
+
+</details>
+
+**依据 3 · 源码核查**：[src/remote.ts:237-249](https://github.com/kingcharleslzy-ai/DSH-Spicy/blob/c7505df04c042eff60e54d035242b3719f46c094/src/remote.ts#L237-L249)
+
+取消请求与独立的本地终态。
+
+<details>
+<summary>查看原文（13行）</summary>
+
+```text
+    } catch (e) {
+      if (controller.signal.aborted && extended && extendedAccepted) {
+        try {
+          await fetch(remoteURL(config) + "/qwen/jobs/" + job.id + "/cancel", { method: "POST", headers: headers(config), redirect: "error", signal: AbortSignal.timeout(5000) });
+        } catch { /* The local cancellation still records that remote acknowledgement was lost. */ }
+      }
+      await patch({
+        status: controller.signal.aborted ? "cancelled" : "failed",
+        error: controller.signal.aborted
+          ? extended ? "已停止等待并请求取消远程任务；连接中断时请检查远程状态" : "已停止等待；远程服务可能仍在计算"
+          : e instanceof Error
+            ? e.message
+            : String(e),
 ```
 
 </details>
 
 #### 缺口
 
-- 故障对照未执行。
-  **影响**：只能指出状态差异在实现上可能发生。
-  **进一步探讨**：先用能够记录 ID 的假网关，并在固定时间比对两边同一任务。
+- 同版本远端断开与取消未实际演练
+  **影响**：无法从本地状态单独保证停止算力或计费
+  **进一步探讨**：在自用低成本测试服务上按任务 ID 对照最终记录
+
+<a id="research-q03"></a>
+
+<a id="detail-section-13"></a>
+
+### Q03 · 单镜如何按任务 ID 取回并验证文件？
+
+**研究主题**：功能与机制、工程质量与复用
+
+#### 完整回答
+
+单镜工具有稳定执行身份时从代理及调用 ID 派生任务 ID，否则使用随机 ID，提交后在限定时间内尝试读取。状态工具使用原 ID 独立收取，无需生成新镜头。收取方法先等待后端成功状态，再核字节长度和 SHA-256；同名本地缓存通过校验就复用，否则下载到临时文件、校验并改名，避免把不完整传输当成可播放结果。这个哈希证实客户端取得的是后端这次报告的文件，媒体内容是否符合构图、音轨和许可仍靠用户检查。单镜结果在会话里可以用播放入口回看，独立媒体交接相较手工传输多了完整性回执。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[video/index.js:47-71](https://github.com/kingcharleslzy-ai/DSH-Spicy/blob/c7505df04c042eff60e54d035242b3719f46c094/video/index.js#L47-L71)
+
+同 ID 查状态、下载、哈希与大小复核、原子换名。
+
+<details>
+<summary>查看原文（25行）</summary>
+
+```text
+async function collect(id, signal, waitMs) {
+  if (!uuid.test(id)) throw Error('请输入 H3 返回的完整任务 ID。');
+  const until = Date.now() + waitMs;
+  let result;
+  do {
+    result = await remote({ op: 'status', id }, signal);
+    if (!['running', 'queued'].includes(result.status) || Date.now() >= until) break;
+    await sleep(3500, undefined, { signal });
+  } while (true);
+  if (result.status !== 'complete') return result;
+  await mkdir(videos, { recursive: true });
+  const path = join(videos, id + '.mp4');
+  const verified = bytes => bytes.length === result.bytes && createHash('sha256').update(bytes).digest('hex') === result.sha256;
+  const cached = await readFile(path).catch(e => { if (e.code !== 'ENOENT') throw e; });
+  if (!cached || !verified(cached)) {
+    const data = await remote({ op: 'download', id }, signal);
+    if (!verified(data)) throw Error('视频传输校验失败，请用同一任务 ID 重试。');
+    const tmp = path + '.' + randomUUID() + '.part';
+    try {
+      await writeFile(tmp, data, { flag: 'wx', mode: 0o600 });
+      await rename(tmp, path);
+    } finally { await rm(tmp, { force: true }); }
+  }
+  const { file, sha256, ...receipt } = result;
+  return { ...receipt, path, playback_markdown: '[播放视频](/api/h3-video/video?id='+id+')' };
+```
+
+</details>
+
+**依据 2 · 源码核查**：[video/index.js:131-150](https://github.com/kingcharleslzy-ai/DSH-Spicy/blob/c7505df04c042eff60e54d035242b3719f46c094/video/index.js#L131-L150)
+
+生成、查询与释放显存三个工具实际注册。
+
+<details>
+<summary>查看原文（20行）</summary>
+
+```text
+export function apply(ctx) {
+  ctx.inject(['webServer','attachments'], owner => registerStudio(owner, {
+    videos, uuid, submitVideo, collect, release: () => remote({op:'release'}),
+  }));
+  ctx.tools.register(tool('h3_generate_video',
+    '用 MiniMax H3 生成一个有声镜头。480p Turbo 预览用 turbo480，768p 质量档用 quality768。duration_seconds 指定 1–15 秒，默认 5 秒。按返回的任务 ID 继续查询，完成后将 playback_markdown 原样写入最终回复。',
+    { reference_images:{type:'array',items:{type:'string'},description:'按 <Picture N> 顺序排列的 DSH 图片附件 ID；默认 quality480。'}, prompt: {type:'string'}, duration_seconds: {type:'number',description:'单镜请求时长（秒），1–15，默认 5。'}, preset: {type:'string',enum:presets}, aspect:{type:'string',enum:['landscape','portrait','square']}, steps:{type:'integer',minimum:4,maximum:50,description:'仅质量档可覆盖采样步数。'}, seed: {type:'integer', description:'0 到 2147483647，可复现同档位的随机输入。'} },
+    ['prompt'], async (args, exec = {}) => {
+      const id = exec.agent?.id && exec.callId ? stableId(exec.agent.id, exec.callId) : randomUUID();
+      try {
+        await submitVideo(args, id, exec.signal);
+        return await collect(id, exec.signal, 65000);
+      } catch (err) { throw Error('H3 任务 ' + id + '：' + err.message); }
+    }));
+  ctx.tools.register(tool('h3_video_status',
+    '用生成时返回的 ID 查询同一个任务，完成后校验并取回 MP4。可以在稍后的对话中继续取片。',
+    {id:{type:'string'}}, ['id'], ({ id }, exec = {}) => collect(id, exec.signal, 40000)));
+  ctx.tools.register(tool('h3_release_gpu',
+    '视频处理结束后，释放由本插件启动的空闲工作台，以便 DSH Qwen 生图。外部工作台继续由其原入口管理。',
+    {}, [], (_args, exec = {}) => remote({ op:'release' }, exec.signal)));
+```
+
+</details>
+
+#### 缺口
+
+- 真实传输延迟、缓存完整性与音轨效果未验收
+  **影响**：不能承诺现场时长或所有后端的稳定性
+  **进一步探讨**：对同一个短镜头核对前后端文件及本地播放
+
+<a id="research-q04"></a>
+
+<a id="detail-section-14"></a>
+
+### Q04 · 母版文件与审片通过有何区别？
+
+**研究主题**：功能与机制、缺陷与关键质疑、贡献与相对优势
+
+#### 完整回答
+
+长片桥在本地维护项目记录。继续同一项目时，有已知生成任务便取状态，否则交由已挂载的 H3 工具生成；项目 ID 和分镜 take 绑定调用标识，使换会话对接同一镜头有依据。逐镜接受要求当前状态、对应审片令牌和素材与当时的哈希匹配，有技术检查错误的镜头不能直接通过。剪辑得到 MP4 后，仍应观看和听检；终审动作核对当前母版 SHA-256 和技术检查，再保存审片记录。终审字段是流程签记，源码不能证明有人实际看完或主观质量合格。对比手工拼接，这提供了逐镜证据与交接，但新增 Python、剪辑工具和有明确责任人的审片工作。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[film/index.js:66-87](https://github.com/kingcharleslzy-ai/DSH-Spicy/blob/c7505df04c042eff60e54d035242b3719f46c094/film/index.js#L66-L87)
+
+继续、状态、旁白、终审、逐镜审查实际绑定。
+
+<details>
+<summary>查看原文（22行）</summary>
+
+```text
+  register('h3_film_next','继续同一个长片项目，从持久记录逐镜执行。返回当前片段供模型审片，全部通过后剪辑导出完整 MP4。',
+    {id:string},['id'],async ({id},exec)=>{
+      const next=await local('next',{id},exec.signal);
+      if(next.status!=='generate')return present(next);
+      const toolName=next.job_id?'h3_video_status':'h3_generate_video';
+      const tool=ctx.tools.get(toolName,exec.agent,exec.toolSet);
+      if(!tool)throw Error('当前会话需要启用视频工具 '+toolName);
+      const args=next.job_id?{id:next.job_id}:next.generation;
+      // The H3 tool keys submissions on agent ID and call ID. Both must remain
+      // stable when a film is resumed in a different chat or device session.
+      const result=await tool.execute(args,{...exec,agent:{id:'h3-film-'+id},callId:next.take});
+      return present(await local('receipt',{id,take:next.take,receipt:result},exec.signal));
+    });
+  register('h3_film_status','查询项目当前状态、审片素材或完整母版，无生成开销。',
+    {id:string},['id'],async (args,exec)=>present(await local('status',args,exec.signal)));
+  register('h3_film_narration','修改指定分镜的本地配音文案，例如缩短超时旁白。空字符串留白。',
+    {id:string,shot_number:integer,narration:string},['id','shot_number','narration'],(args,exec)=>local('narration',args,exec.signal));
+  register('h3_film_finish_review','完整观看并听检母版后，按母版 SHA-256 登记最终审片结论。未观看时保留待审状态。',
+    {id:string,sha256:string,notes:string},['id','sha256','notes'],async (args,exec)=>present(await local('finish_review',args,exec.signal)));
+  register('h3_film_review','记录当前镜头的实际审片结果。reject 时可修订提示词重生成；accept 后继续 h3_film_next。',
+    {id:string,review_token:string,decision:{type:'string',enum:['accept','reject']},reason:string,replacement_prompt:string},
+    ['id','review_token','decision','reason'],(args,exec)=>local('review',args,exec.signal));
+```
+
+</details>
+
+**依据 2 · 源码核查**：[film/bridge.py:470-503](https://github.com/kingcharleslzy-ai/DSH-Spicy/blob/c7505df04c042eff60e54d035242b3719f46c094/film/bridge.py#L470-L503)
+
+旧回执幂等返回、版本校验和技术错误限制。
+
+<details>
+<summary>查看原文（34行）</summary>
+
+```text
+        elif op == "review":
+            token = a["review_token"]
+            if token == s.get("last_review_token"):
+                return result(s)
+            shot, sid, take = assigned(s)
+            failed = s["status"] == "shot_failed"
+            if failed and a["decision"] == "accept":
+                raise ValueError("失败的镜头无法接受")
+            if not failed and s["status"] != "review_shot":
+                raise ValueError("当前没有待审镜头")
+            review = s.get("review", {})
+            if token != (take if failed else review["review_token"]):
+                raise ValueError("审片版本已变化")
+            reason = text(a.get("reason"), "审片依据")
+            accept = a["decision"] == "accept"
+            if a["decision"] not in ("reject", "accept"):
+                raise ValueError("无效审片决定")
+            if accept and review["technical_errors"]:
+                raise ValueError("该镜技术检查未通过，请重做")
+            p = load_video_project(root)
+            row = p.shot_map[sid]
+            if not failed:
+                clip = Path(review["clip_path"])
+                if token != take + "-" + sha256_file(clip)[:16]:
+                    raise ValueError("素材已变化，请重新生成或审片")
+                record_shot_decision(
+                    root,
+                    run_id=key,
+                    shot_id=sid,
+                    decision="accepted" if accept else "rejected",
+                    source=clip,
+                    reason=reason,
+                )
+            if accept:
+```
+
+</details>
+
+**依据 3 · 源码核查**：[film/bridge.py:519-551](https://github.com/kingcharleslzy-ai/DSH-Spicy/blob/c7505df04c042eff60e54d035242b3719f46c094/film/bridge.py#L519-L551)
+
+母版哈希、技术质检和审片记录。
+
+<details>
+<summary>查看原文（33行）</summary>
+
+```text
+        elif op == "finish_review":
+            if s["status"] != "master_ready" or a["sha256"] != s["master"]["sha256"]:
+                raise ValueError("请先查看最终版并核对母版哈希")
+            if sha256_file(Path(s["master"]["path"])) != a["sha256"]:
+                raise ValueError("母版已变化，请重新检查")
+            project = load_video_project(root)
+            notes = text(a.get("notes"), "终审意见")
+            checks = qa_video_project(project)
+            if any(
+                c.status == "ERROR" and c.name != "agent_final_review" for c in checks
+            ):
+                raise ValueError("技术质检仍有错误")
+            put(
+                root / "工程/agent_review.json",
+                {
+                    "schema_version": 1,
+                    "project_id": project.project_id,
+                    "status": "approved",
+                    "reviewer": "agent",
+                    "reviewed_at": datetime.now().isoformat(timespec="seconds"),
+                    "notes": notes,
+                    "master_sha256": a["sha256"],
+                },
+            )
+            from video_pipeline.qa import agent_review_check
+
+            write_video_report(
+                project,
+                [c for c in checks if c.name != "agent_final_review"]
+                + [agent_review_check(project)],
+            )
+            write_production_plan(project)
+            s["master"]["final_review"] = "已按母版哈希登记"
+```
+
+</details>
+
+**依据 4 · 作者声明**：[docs/H3-SETUP.md:48-51](https://github.com/kingcharleslzy-ai/DSH-Spicy/blob/c7505df04c042eff60e54d035242b3719f46c094/docs/H3-SETUP.md#L48-L51)
+
+作者明确长片桥的宿主平台、媒体工具和单镜差异。
+
+```text
+## 长片剪辑与旁白
+
+单镜可由 Windows GPU 生成。内置长片桥接在运行 DSH 的 POSIX 主机执行，使用 Python 3.11+、FFmpeg（含 libx264 和 AAC 编码器）、ffprobe、Pillow、PyYAML。macOS 支持系统 say 旁白；Windows 原生 DSH 的单镜可用，内置长片桥接使用 fcntl，不支持 Windows 原生剪辑。使用 Windows GPU 时可让 Mac 运行 DSH 和长片剪辑。Linux 无旁白路径需要在目标机验收。
+
+```
+
+#### 缺口
+
+- 真实多镜头连续性、音轨和人审未运行
+  **影响**：不能以回执或文件存在推定作品合格
+  **进一步探讨**：用两镜头合成对照独立的完整视听验收
+
+<a id="research-q05"></a>
+
+<a id="detail-section-15"></a>
+
+### Q05 · 哪些环境可以试用，成本与退出怎样核对？
+
+**研究主题**：依赖、兼容与流程、效果与总成本、采用判断、新假设与验证
+
+#### 完整回答
+
+建议从已经能运行一条所需推理线路的 DSH 环境开始。根包声明 Node 和 DSH 最低版本，图片所需权重与硬件取决于本地或自托管配置，视频要有 H3 后端；长片桥另需 POSIX 主机和可用剪辑工具。作者记录普通账户在 Windows 的特定 GPU 环境完成两份样例并核对权重与 MP4，记录是作者报告，本次没有重放。基础双模型下载规模、环境配置、运行缓存和后续显存争用都足以影响首次试用，即使已有权重也要重新核对该档媒体产物可读。
+
+先选无敏感素材的单张图或短镜，以可播放、画幅正确和原任务可取回作为成功条件。出图拒绝、结果只是本地终态或同 ID 两端无法对账时停下，回已知后端查询原任务，再择是否人工继续。可检验假设是以同一个任务视图并列后端已接收、文件已校验、附件已保存及审片状态，减少传输中断后的重投或误报完成。与分开核查两个入口的小任务比较误认率和回查时间；若没有减少或导致更频繁等待，则不支持使用这一呈现来简化恢复。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[package.json:98-101](https://github.com/kingcharleslzy-ai/DSH-Spicy/blob/c7505df04c042eff60e54d035242b3719f46c094/package.json#L98-L101)
+
+声明最低宿主与 Node 约束。
+
+```text
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": ">=0.2.2-rc.1"
+  },
+```
+
+**依据 2 · 作者声明**：[docs/WINDOWS-LOCAL.md:5-11](https://github.com/kingcharleslzy-ai/DSH-Spicy/blob/c7505df04c042eff60e54d035242b3719f46c094/docs/WINDOWS-LOCAL.md#L5-L11)
+
+作者明确基础权重规模、额外空间与普通账户目录。
+
+```text
+## 1. 确认设备，安装 DSH
+
+运行 `nvidia-smi`、`py -0p`、`Get-PSDrive -PSProvider FileSystem`。记录显卡、驱动、显存、Python 和剩余空间。按实际模型仓库的文件大小计算预算。基础质量档图像和纯文字质量档视频共七个权重，约 57.4 GB，另留环境、缓存、临时文件和输出空间。Turbo、参考图视频和 ControlNet 需要额外权重。
+
+**选择部署位置。** 先检查当前工作区以及 `$env:DSH_HOME` 所在的卷。工作区空间足够时在其中新建专用目录。若系统盘空间紧张而 DSH 数据卷充足，优先在用户管理的 DSH 数据目录下新建 `models-runtime`，将 ComfyUI、venv、权重和下载缓存放在同一卷。可用 PowerShell 的 `Get-Item env:DSH_HOME` 和 `Get-PSDrive -PSProvider FileSystem` 定位，实际创建、写入并删除一个小文件验证权限。宿主对工作区外写入弹出确认时，只申请本次所需目录。已有模型目录无法读取或无法写入时，跳过该目录，改用上述专用子目录。已有安装先核对内容，缺少可用目录、空间不足或会改动其他人的文件时再请用户选择。
+
+用户同时要求生图和视频时，默认先装 Qwen 并生成一张图，再装 H3 并生成一段带声视频。使用同一块 GPU 串行验收。在工具回执中记录生成文件和任务 ID。除非用户要求特定模型或下载预算，两个阶段可沿用同一个安装决定。
+```
+
+**依据 3 · 作者声明**：[docs/WINDOWS-LOCAL.md:100-100](https://github.com/kingcharleslzy-ai/DSH-Spicy/blob/c7505df04c042eff60e54d035242b3719f46c094/docs/WINDOWS-LOCAL.md#L100-L100)
+
+作者的实际环境、样例结果和人工权限确认边界。
+
+```text
+**只发仓库链接的 Windows 验收（2026-11-14）。** 在独立普通账户中隔离原有权重、插件包和服务。使用可调用工具的对话模型、大容量数据盘上的空工作区及标准 DSH 审批。会话唯一的用户输入是首页的安装请求和仓库链接。Agent 安装 3.1.3，加载部署技能，自行下载七个权重（总计 53.42 GiB），完成 CUDA 检查，用独立端口部署 Qwen 和 H3。七个文件的 SHA-256 均与发布者 LFS 摘要一致。DSH 生成了 512×512 陶杯图和 864×480、24 fps、73 帧、AAC 音轨的短片，聊天附件与生成器输出的 MP4 哈希相同。测试中人工确认了宿主权限弹窗，没有在聊天中提供路径、命令或额外提示。
+```
+
+**依据 4 · 作者声明**：[docs/H3-SETUP.md:48-51](https://github.com/kingcharleslzy-ai/DSH-Spicy/blob/c7505df04c042eff60e54d035242b3719f46c094/docs/H3-SETUP.md#L48-L51)
+
+Windows 单镜与 POSIX 长片的不同条件。
+
+```text
+## 长片剪辑与旁白
+
+单镜可由 Windows GPU 生成。内置长片桥接在运行 DSH 的 POSIX 主机执行，使用 Python 3.11+、FFmpeg（含 libx264 和 AAC 编码器）、ffprobe、Pillow、PyYAML。macOS 支持系统 say 旁白；Windows 原生 DSH 的单镜可用，内置长片桥接使用 fcntl，不支持 Windows 原生剪辑。使用 Windows GPU 时可让 Mac 运行 DSH 和长片剪辑。Linux 无旁白路径需要在目标机验收。
+
+```
+
+**依据 5 · 源码核查**：[src/tools.ts:104-124](https://github.com/kingcharleslzy-ai/DSH-Spicy/blob/c7505df04c042eff60e54d035242b3719f46c094/src/tools.ts#L104-L124)
+
+附件完成与等待中止的实际分支。
+
+<details>
+<summary>查看原文（21行）</summary>
+
+```text
+        const started = Date.now();
+        while (Date.now() - started < 20 * 60 * 1000) {
+          if (exec.signal.aborted)
+            throw Error(`等待已取消，任务 ${id} 仍保留；用 qwen_image_status 查询或在图像中取消。`);
+          const job = await readJob(dir, id);
+          if (job && !active(job)) {
+            if (job.status !== "complete")
+              throw Error(`任务 ${id}：${job.error ?? job.status}。可用 qwen_image_status 查看，勿自动换脚本或重复提交。`);
+            const data = await readFile(await imagePath(dir, id));
+            const attachment = await ctx.attachments.saveImage({
+              data,
+              mediaType: "image/png",
+              name: `qwen-${id.slice(0, 8)}.png`,
+            });
+            return { id, attachment };
+          }
+          try { await wait(1000, undefined, { signal: exec.signal }); }
+          catch { throw Error(`等待已取消，任务 ${id} 仍保留；用 qwen_image_status 查询或在图像中取消。`); }
+        }
+        throw Error(
+          `等待超时，任务 ${id} 仍保留；用 qwen_image_status 查询，不要重复提交或改跑脚本。`,
+```
+
+</details>
+
+**依据 6 · 源码核查**：[video/index.js:47-71](https://github.com/kingcharleslzy-ai/DSH-Spicy/blob/c7505df04c042eff60e54d035242b3719f46c094/video/index.js#L47-L71)
+
+可从同一任务读取已校验的 MP4。
+
+<details>
+<summary>查看原文（25行）</summary>
+
+```text
+async function collect(id, signal, waitMs) {
+  if (!uuid.test(id)) throw Error('请输入 H3 返回的完整任务 ID。');
+  const until = Date.now() + waitMs;
+  let result;
+  do {
+    result = await remote({ op: 'status', id }, signal);
+    if (!['running', 'queued'].includes(result.status) || Date.now() >= until) break;
+    await sleep(3500, undefined, { signal });
+  } while (true);
+  if (result.status !== 'complete') return result;
+  await mkdir(videos, { recursive: true });
+  const path = join(videos, id + '.mp4');
+  const verified = bytes => bytes.length === result.bytes && createHash('sha256').update(bytes).digest('hex') === result.sha256;
+  const cached = await readFile(path).catch(e => { if (e.code !== 'ENOENT') throw e; });
+  if (!cached || !verified(cached)) {
+    const data = await remote({ op: 'download', id }, signal);
+    if (!verified(data)) throw Error('视频传输校验失败，请用同一任务 ID 重试。');
+    const tmp = path + '.' + randomUUID() + '.part';
+    try {
+      await writeFile(tmp, data, { flag: 'wx', mode: 0o600 });
+      await rename(tmp, path);
+    } finally { await rm(tmp, { force: true }); }
+  }
+  const { file, sha256, ...receipt } = result;
+  return { ...receipt, path, playback_markdown: '[播放视频](/api/h3-video/video?id='+id+')' };
+```
+
+</details>
+
+#### 缺口
+
+- 不同设备上的耗时、缓存和部署成本没有独立复测
+  **影响**：不能估算适用设备或媒体质量
+  **进一步探讨**：用项目允许的账户和一个短作业在目标设备核对资源与结果
 
 [返回分类](../../views/categories/CONTENT-CREATION.md) · [返回首页](../../../README.md)

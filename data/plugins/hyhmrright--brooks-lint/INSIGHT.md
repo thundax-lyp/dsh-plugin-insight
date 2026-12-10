@@ -2,17 +2,17 @@
 
 [返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)
 
-源码版本：[17cdd1c](https://github.com/hyhmrright/brooks-lint/tree/17cdd1c7a6507e19bfaae821cb7847496f34a2dd)
+源码版本：[4785c58](https://github.com/hyhmrright/brooks-lint/tree/4785c582127c704cba95c3fd58d3e98306ec0998)
 
 <!-- BEGIN META -->
-[![GitHub ★ 1,558](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=1%2C558&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/hyhmrright/brooks-lint) [![npm 30d 1,110](https://img.shields.io/static/v1?label=npm+30d&message=1%2C110&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/brooks-lint) [![最新发布 2026-10-24](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-10-24&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/brooks-lint)
+[![npm 30d 4,838](https://img.shields.io/static/v1?label=npm+30d&message=4%2C838&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/brooks-lint) [![最新发布 2026-12-02](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-02&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/brooks-lint)
 <!-- END META -->
 
-> **功能**：基于工程书籍整理代码质量评审技能，提供风险诊断、分数与多种审查模式。
+> **功能**：在 DSH 注册代码审阅与独立 Lean 合约核查技能，提供报告与交付校验。
 
-> **亮点**：[Q01](#research-q01) 和 [Q02](#research-q02) 显示项目把工程方法与四段诊断接入代理技能；[Q04](#research-q04) 另提供可消费报告的 CI 链路，但不保证问题真实。
+> **亮点**：固定更新新增合约验证，并把 Health 与 CI 的缺评、跳过和交付状态明确化。[Q01](#research-q01) [Q02](#research-q02) [Q03](#research-q03)
 
-> **主要限制**：[Q03](#research-q03) 的健康分取决于配置与模型发现，解析保真不能证明代码正确；[Q04](#research-q04) 中 CI 只看到选定 diff，还需检查传输边界。
+> **主要限制**：Lean 结论只约束识别的模型，交付回执只核对产物一致，冻结盲样本全部弃判。[Q02](#research-q02) [Q03](#research-q03) [Q04](#research-q04)
 
 **本文目录**
 
@@ -26,11 +26,11 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 谁会使用它，它比既有代码评审流程多做什么？](#detail-section-11)
-  - [Q02 · DSH 如何发现技能并读取共享材料？](#detail-section-12)
-  - [Q03 · 诊断格式、健康分数和现有评估能够证明什么？](#detail-section-13)
-  - [Q04 · 交互式评审和 CI 路径的依赖、成本和停止条件是什么？](#detail-section-14)
-  - [Q05 · 能提出什么可证伪的改进方向？](#detail-section-15)
+  - [Q01 · DSH 可从哪里发现评审和验证能力？](#detail-section-11)
+  - [Q02 · 评分、交付、CI 升级改变哪些消费者？](#detail-section-12)
+  - [Q03 · Lean 验证可证明什么，遇到未知如何退出？](#detail-section-13)
+  - [Q04 · 现有评估支持什么？](#detail-section-14)
+  - [Q05 · 何时继续采用，怎样对照人工评审？](#detail-section-15)
 
 <a id="detail-section-1"></a>
 
@@ -40,9 +40,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：已有代码评审流程的开发者可以用它组织 diff 或项目审查，再逐项核对源码、影响和建议。
+> **用途**：有重复代码审阅需求的维护者可复用检查框架，并为特定合约增加可复核证据。
 
-人工评审、现有静态检查和通用模型均可发现部分问题；本包主要增加统一风险框架、来源说明与报告解析。
+人工按项目清单评审，以原生测试复核，手工汇总报告。
 
 <a id="detail-section-3"></a>
 
@@ -51,68 +51,64 @@
 #### 能力
 
 | 能力 | 主要用途 | 使用条件与边界 |
-|---|---|---|
-| Review | 按风险分析代码或 diff | 模型结果需人工核源码 |
-| 其他审查技能 | 检查架构、债务、测试和健康 | 本次未逐项审计或运行 |
-| Sweep | 组织扫描与修改 | 指南要求事前同意并验证 |
-| CI 评审 | 处理选定 diff 和报告门禁 | 仅 review，模型须接收 diff |
+| --- | --- | --- |
+| DSH 审阅技能 | 重复评审使用同一规范 | 模型发现仍需复核 |
+| Health 和 CI | 产物及缺评状态 | 回执只绑定交付 |
+| Lean 合约核查 | 输出证明、反例或弃判 | 仅已识别范围 |
 
 #### 启动与依赖
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
-|---|---|---|---|
-| 兼容 DSH skills 服务及 Node | DSH 使用需要 | 发现并加载技能 | 宿主兼容尚未实测 |
-| 可访问的代码与模型 | 评审需要 | 产生并核对诊断 | 范围缺失不能证明完整评审 |
-| Git、模型 SDK 与授权 | CI 路径需要 | 收集 diff 并调用模型 | 引用或服务不可用时失败 |
-| 人工复核 | 采用结论需要 | 校验位置、影响和修法 | 格式合法不保证事实正确 |
+| --- | --- | --- | --- |
+| DSH 技能宿主 | 交互接入所需 | 发现包内技能 | 使用人工清单 |
+| Python、Lean 4、可写临时目录 | 形式验证需要 | 生成与核查证书 | 判未验证 |
+| CI 及现有模型后端 | 自动审阅需要 | 运行 Review | 保留手工审阅 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
-|---|---|---|
-| 准备 | 开发者确定允许发送的代码范围 | 敏感或不完整时停止 |
-| 加载 | 开发者选择 review 技能 | 宿主实际读取共享指南 |
-| 评审 | 模型按风险生成诊断 | 核对每项位置、后果及替代解释 |
-| 决定 | 维护者结合原有测试判断 | 无法复核时不凭分数合并 |
+| --- | --- | --- |
+| 准备 | 维护者冻结小改动、合约与预算 | 原生结果可验证 |
+| 审阅 | 以交互技能查问题，以验证技能检查独立合约 | 记录原文、合约形态和弃判 |
+| 退出 | 用人工复核有效性和消费端状态 | 成本不合适时回人工 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
-|---|---|---|---|
-| 首次 | 宿主与模型接入费用未知 | 配置权限及确认 diff 范围 | 宿主未实测 |
-| 持续 | 模型 token 与网络费用未知 | 审阅诊断及源码上下文 | 准确率和节时未对照 |
-| 失败恢复 | 重跑和上下文采集资源未知 | 丢弃误报并重新核对 | 截断或缺引用应停止 |
-| 修改和退出 | 模型及执行资源未知 | sweep 修改需复核和回退 | 权限与回滚依实际仓库 |
+| --- | --- | --- | --- |
+| 首次 | DSH 和验证工具链 | 准备消费端与样例 | 实际时间未知 |
+| 运行 | 模型、内核和测试 | 独立复核和维护合约 | 净收益未验证 |
+| 回退 | 保留原测试与报告流程 | 恢复旧规则或留人工 | 退回步骤未实测 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
-|---|---|---|
-| 诊断结构 | Skill 要求四段依据 | 模型遵守与发现准确率 |
-| 宿主发现 | provider 注册与共享路径接线 | 实际 DSH 加载和行为 |
-| CI 解析 | 空 diff、截断和格式检查有实现 | 报告事实正确或完整覆盖 |
+| --- | --- | --- |
+| 体验 | 交互评审与独立合约 | 广泛准确率 |
+| 交付 | 空分、回执和失败状态 | 全部消费者兼容 |
+| 验证 | 模型限定的证书或弃判 | 新项目覆盖 |
 
-> **思考**：[Q03](#research-q03) 的健康分取决于配置与模型发现，解析保真不能证明代码正确；[Q04](#research-q04) 中 CI 只看到选定 diff，还需检查传输边界。
+> **思考**：Lean 结论只约束识别的模型，交付回执只核对产物一致，冻结盲样本全部弃判。[Q02](#research-q02) [Q03](#research-q03) [Q04](#research-q04)
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q01](#research-q01) 和 [Q02](#research-q02) 显示项目把工程方法与四段诊断接入代理技能；[Q04](#research-q04) 另提供可消费报告的 CI 链路，但不保证问题真实。
+> **亮点**：固定更新新增合约验证，并把 Health 与 CI 的缺评、跳过和交付状态明确化。[Q01](#research-q01) [Q02](#research-q02) [Q03](#research-q03)
 
-[Q02](#research-q02) 的每技能资源目录与共享指南简化复用，读取失败显式返回；[Q04](#research-q04) 的输入选择和报告校验有清晰边界，不能代替语义评审。
+提供器仍按资源根加载；评分缺项、交付回执和证明各约束不同对象。[Q01](#research-q01) [Q02](#research-q02) [Q03](#research-q03)
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-[Q03](#research-q03) 的健康分取决于配置与模型发现，解析保真不能证明代码正确；[Q04](#research-q04) 中 CI 只看到选定 diff，还需检查传输边界。
+Lean 结论只约束识别的模型，交付回执只核对产物一致，冻结盲样本全部弃判。[Q02](#research-q02) [Q03](#research-q03) [Q04](#research-q04)
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-[Q04](#research-q04) 建议先在允许外发的小 diff 试用 review 并保留人工评审；选区不全或发现无法核对时停止依据报告作决策。
+先试只读小改动评审，再以原生测试核对一条受支持合约。检查空分或弃判的分支。[Q05](#research-q05)
 
 <a id="detail-section-7"></a>
 
@@ -120,18 +116,18 @@
 
 **核查状态**：已检查源码。
 
-固定源码支持技能接线与报告处理的条件性判断；模型评审效果、宿主行为与新设想未验证。
+确认 1.9.1 到 2.1.0 的实际源码变化。宿主、合约证书和评审比较未运行。
 
-- 已检查：作者 README、包清单、源码路径 package.json、lib/index.js、skills/brooks-review/SKILL.md、skills/brooks-sweep/SKILL.md、skills/_shared/common.md、README.md、scripts/ci-diff.mjs、scripts/ci-review.mjs、scripts/ci-gate.mjs 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 lib/index.js、skills/brooks-verify/SKILL.md、docs/dsh/index.json、CHANGELOG.md、.github/actions/brooks-lint/action.yml、skills/brooks-health/scripts/score-dashboard.mjs、skills/brooks-health/scripts/deliver-dashboard.mjs、docs/migration-v2.md、skills/brooks-verify/scripts/lean_review.py、docs/research/001-evidence.md 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：复核旧场景、机制、分发、成本、采用、价值、工程、贡献、质疑与假设；检查 provider、review 与共享规则、独立 CI diff、调用和门禁。未执行目标代码、测试、模型、宿主或远端 CI，其他模式仅核边界。
-- 下一步：固定模型和插件版本，在隔离仓库比较 staged/unstaged、空 diff、截断及已知缺陷；记录真实宿主与人工复核结果。
+- 边界：对照 1.9.1 和固定 2.1.0 源码，重核技能入口及两类报告能力，未运行上游实验。
+- 下一步：独立对照本地同一小改动、一个已知合约和下游三类状态。
 
 **分析版本**
 
 - **仓库**：[hyhmrright/brooks-lint](https://github.com/hyhmrright/brooks-lint)
-- **版本号**：1.9.1（[固定提交 17cdd1c](https://github.com/hyhmrright/brooks-lint/tree/17cdd1c7a6507e19bfaae821cb7847496f34a2dd)）
-- **版本日期**：2026-11-04（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：2.1.0（[固定提交 4785c58](https://github.com/hyhmrright/brooks-lint/tree/4785c582127c704cba95c3fd58d3e98306ec0998)）
+- **版本日期**：2026-12-07（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -139,9 +135,9 @@
 
 <a id="innovation"></a>
 
-[Q05](#research-q05) 提出为每项结论保留反例与适用例外的未验证设想；若盲测不降低误报或增加漏报及负担，就不采用。
+仅在可识别合约或重复审阅中，独立证据可能降低复核成本，须记录覆盖与弃判。[Q05](#research-q05)
 
-固定模型和插件版本，在隔离仓库比较 staged/unstaged、空 diff、截断及已知缺陷；记录真实宿主与人工复核结果。
+独立对照本地同一小改动、一个已知合约和下游三类状态。
 
 <a id="detail-section-9"></a>
 
@@ -154,224 +150,47 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 122 | 18354 | — | — | 132284 |
-| .mjs | source | 31 | 4064 | 2787 | 908 | — |
-| .js | source | 2 | 189 | 123 | 54 | — |
-| .mjs | test | 9 | 3528 | 2935 | 202 | — |
+| .md | source | 177 | 20658 | — | — | 166938 |
+| .mjs | source | 34 | 4406 | 3102 | 921 | — |
+| .js | source | 4 | 213 | 138 | 60 | — |
+| .cjs | source | 1 | 33 | 28 | 4 | — |
+| .mjs | test | 13 | 4273 | 3638 | 219 | — |
+| .md | example | 1 | 11 | — | — | 85 |
 
 </details>
 
 **活跃度**
 
-Issue 活跃度数据暂未获取（查询日期：2026-11-04），可前往 [GitHub Issues](https://github.com/hyhmrright/brooks-lint/issues) 查看。
+Issue 活跃度数据暂未获取（查询日期：2026-12-10），可前往 [GitHub Issues](https://github.com/hyhmrright/brooks-lint/issues) 查看。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：核查固定版本如何将评审方法接入 DSH 与 CI，区分报告格式和实际发现正确性。
+**插件研究总目标**：识别更新后的审阅、交付和合约边界。
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 谁会使用它，它比既有代码评审流程多做什么？
+### Q01 · DSH 可从哪里发现评审和验证能力？
 
-**研究主题**：场景与需求、贡献与相对优势
-
-#### 完整回答
-
-开发者可以将已有代码或 diff 交给评审技能，按维护性风险组织问题，并要求每项提供现象、出处、后果与修法。人工评审、静态检查和通用模型也能发现部分问题；本项目把工程文献中的风险分类及共同报告格式接入多个代理工作流，便于读者逐条核对，而非提供一个确定性程序来证明代码正确。它另有架构、债务、测试、健康检查及可修改文件的 sweep 模式；不同模式的权限与覆盖不应混为一次只读评审。未有本轮同一代码任务的准确率、误报或净节时对照。
-
-#### 证据与依据
-
-**依据 1 · 作者声明**：[skills/brooks-review/SKILL.md:1-14](https://github.com/hyhmrright/brooks-lint/blob/17cdd1c7a6507e19bfaae821cb7847496f34a2dd/skills/brooks-review/SKILL.md#L1-L14)
-
-评审技能面向已有代码或 diff，说明报告形式。
-
-<details>
-<summary>查看原文（14行）</summary>
-
-```text
----
-name: brooks-review
-description: >
-  PR code review that surfaces decay risks, design smells, and maintainability
-  issues with concrete Symptom → Source → Consequence → Remedy findings, drawing
-  on twelve classic engineering books.
-  Triggers when: user asks to review code, check a PR, shares a diff or pastes
-  code asking "does this look right?" / "any issues here?" / "ready to merge?",
-  or asks for feedback on a function, class, or file.
-  Also triggers when user mentions: code smells / refactoring / clean architecture /
-  DDD / SOLID principles / Hyrum's Law / deep modules / tactical programming /
-  conceptual integrity / Brooks's Law / Mythical Man-Month / second system effect.
-  Do NOT trigger for: questions about how to write code from scratch, language syntax
-  questions, or framework/tool questions where no existing code is shared.
-```
-
-</details>
-
-**依据 2 · 作者声明**：[skills/brooks-review/SKILL.md:21-39](https://github.com/hyhmrright/brooks-lint/blob/17cdd1c7a6507e19bfaae821cb7847496f34a2dd/skills/brooks-review/SKILL.md#L21-L39)
-
-载入共享方法并要求逐项分析。
-
-<details>
-<summary>查看原文（19行）</summary>
-
-```text
-## Setup
-
-Read in order:
-
-1. `../_shared/common.md` — Iron Law, Project Config, Report Template, Health Score
-2. `../_shared/source-coverage.md` — book coverage, exceptions, tradeoffs
-3. `../_shared/decay-risks.md` — symptom definitions and source attributions
-4. `../_shared/test-decay-risks.md` — test risk definitions for the Quick Test Check
-5. `pr-review-guide.md` (this directory) — the analysis process
-
-## Process
-
-**Scope:** if the user did not specify files or paste code, apply Auto Scope Detection
-(`../_shared/common.md`) first.
-
-1. Understand the review scope, then scan for each decay risk in the order specified (Steps 1–6 of the guide)
-2. Run the Quick Test Check (Step 7 of the guide) — skip for docs-only or non-production changes
-3. Apply the Iron Law to every finding
-4. Output using the Report Template from common.md
-```
-
-</details>
-
-**依据 3 · 作者声明**：[skills/_shared/common.md:6-14](https://github.com/hyhmrright/brooks-lint/blob/17cdd1c7a6507e19bfaae821cb7847496f34a2dd/skills/_shared/common.md#L6-L14)
-
-四段诊断要求。
-
-````text
-## The Iron Law
-
-```
-NEVER suggest fixes before completing risk diagnosis.
-EVERY finding must follow: Symptom → Source → Consequence → Remedy.
-```
-
-Violating this law produces reviews that list rule violations without explaining why they
-matter. A finding without a consequence and a remedy is not a finding — it is noise.
-````
-
-**依据 4 · 作者声明**：[skills/brooks-sweep/SKILL.md:31-40](https://github.com/hyhmrright/brooks-lint/blob/17cdd1c7a6507e19bfaae821cb7847496f34a2dd/skills/brooks-sweep/SKILL.md#L31-L40)
-
-sweep 要求同意并包含修改和验证。
-
-<details>
-<summary>查看原文（10行）</summary>
-
-```text
-## Process
-
-**Scope:** if the user did not specify a project or directory, apply Auto Scope Detection
-(`../_shared/common.md`) first.
-
-1. Show the pre-flight consent notice and wait for one-time approval (Step 0 of the guide)
-2. Enumerate scope and initialize pipeline state (Step 1 of the guide)
-3. Run the four dimensions in sequence — review, test, debt, audit — each scanning, classifying, fixing, and verifying (Steps 2–5 of the guide)
-4. Iterate over modified files and their consumers until a clean round or the cap (Step 6 of the guide)
-5. Aggregate residual and unresolvable items and output the Full Sweep Report (Steps 7–8 of the guide)
-```
-
-</details>
-
-#### 缺口
-
-- 未针对相同变更对照人工、静态工具与模型
-  **影响**：不能量化正确率、误报或节时
-  **进一步探讨**：用带已知缺陷和合理例外的小 diff 做盲审并记录复核时间。
-
-<a id="research-q02"></a>
-
-<a id="detail-section-12"></a>
-
-### Q02 · DSH 如何发现技能并读取共享材料？
-
-**研究主题**：功能与机制、工程质量与复用
+**研究主题**：场景与需求、功能与机制、贡献与相对优势
 
 #### 完整回答
 
-包的 DSH bundle 入口注入 skills 服务，apply 在注册表安装 provider。provider 列出技能子目录并读取 SKILL.md，缺失文件的目录被跳过，其他读取错误或 frontmatter 缺失会报错；候选的 resourceBase 指向各技能目录，使 review 的 ../_shared 引用可按目录关系解析。get 再次读取候选正文。该接线可减少跨平台复制指南造成的漂移，但不能证明某个真实宿主会正确加载、模型会读完全套材料或遵循报告规则。
+此前六个评审技能已能通过 DSH 原生注册发现；更新仍以包内技能目录为入口，返回技能自己的资源根。2.1.0 新增独立 brooks-verify，适合知道具体合约的维护者，普通 PR 仍用审阅技能。相较向模型临时说明相同规则，技能给出稳定的检查和交付形态。市场索引在当前树已指向 2.1.0，与 CHANGELOG 中仍称锁 2.0.0 的文字不同；索引声明未独立验证发行件或官方市场。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[package.json:1-24](https://github.com/hyhmrright/brooks-lint/blob/17cdd1c7a6507e19bfaae821cb7847496f34a2dd/package.json#L1-L24)
+**依据 1 · 源码核查**：[lib/index.js:91-107](https://github.com/hyhmrright/brooks-lint/blob/4785c582127c704cba95c3fd58d3e98306ec0998/lib/index.js#L91-L107)
 
-包入口、包含的 skills 与 DSH bundle 声明。
-
-<details>
-<summary>查看原文（24行）</summary>
-
-```text
-{
-  "name": "brooks-lint",
-  "version": "1.9.1",
-  "type": "module",
-  "main": "lib/index.js",
-  "exports": {
-    ".": "./lib/index.js",
-    "./package.json": "./package.json"
-  },
-  "files": [
-    "lib",
-    "skills",
-    "cordis.patch.yml",
-    "README.md",
-    "LICENSE",
-    "bin",
-    "scripts/install.sh",
-    "scripts/npm-platforms.mjs"
-  ],
-  "license": "MIT",
-  "dsh": {
-    "bundle": {
-      "patch": "./cordis.patch.yml"
-    }
-```
-
-</details>
-
-**依据 2 · 源码核查**：[lib/index.js:62-68](https://github.com/hyhmrright/brooks-lint/blob/17cdd1c7a6507e19bfaae821cb7847496f34a2dd/lib/index.js#L62-L68)
-
-解析 frontmatter 并在缺失时拒绝。
-
-```text
-function parseSkill(raw, path) {
-	const match = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/u.exec(raw);
-	if (match === null) throw new Error(`${PROVIDER}: ${path} has no YAML frontmatter`);
-	return {
-		description: readDescription(match[1], path),
-		content: raw.slice(match[0].length).trim()
-	};
-```
-
-**依据 3 · 源码核查**：[lib/index.js:77-109](https://github.com/hyhmrright/brooks-lint/blob/17cdd1c7a6507e19bfaae821cb7847496f34a2dd/lib/index.js#L77-L109)
-
-扫描子目录、错误处理与 resourceBase。
+技能摘要、调用方式与资源根。
 
 <details>
-<summary>查看原文（33行）</summary>
+<summary>查看原文（17行）</summary>
 
 ```text
-async function scan(assetRoot) {
-	const entries = await readdir(assetRoot, { withFileTypes: true });
-	const found = [];
-	for (const entry of entries) {
-		if (!entry.isDirectory()) continue;
-		const directory = join(assetRoot, entry.name);
-		const locator = join(directory, "SKILL.md");
-		let raw;
-		try {
-			raw = await readFile(locator, "utf8");
-		} catch (error) {
-			if (error.code === "ENOENT") continue;
-			throw new Error(`${PROVIDER}: failed to read ${locator}`, { cause: error });
-		}
 		const { description } = parseSkill(raw, locator);
 		found.push({
 			name: entry.name,
@@ -389,18 +208,16 @@ async function scan(assetRoot) {
 			},
 			locator
 		});
-	}
-	return found.sort((left, right) => left.name.localeCompare(right.name));
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[lib/index.js:117-131](https://github.com/hyhmrright/brooks-lint/blob/17cdd1c7a6507e19bfaae821cb7847496f34a2dd/lib/index.js#L117-L131)
+**依据 2 · 源码核查**：[lib/index.js:117-134](https://github.com/hyhmrright/brooks-lint/blob/4785c582127c704cba95c3fd58d3e98306ec0998/lib/index.js#L117-L134)
 
-apply 注册 provider 并读取正文。
+实际注册提供器并加载技能。
 
 <details>
-<summary>查看原文（15行）</summary>
+<summary>查看原文（18行）</summary>
 
 ```text
 function apply(ctx, config = {}) {
@@ -418,436 +235,507 @@ function apply(ctx, config = {}) {
 		}
 	};
 	ctx.skills.registerProvider(() => provider);
+}
+
+export { apply, inject, name };
 ```
 
 </details>
 
-**依据 5 · 作者声明**：[skills/brooks-review/SKILL.md:21-29](https://github.com/hyhmrright/brooks-lint/blob/17cdd1c7a6507e19bfaae821cb7847496f34a2dd/skills/brooks-review/SKILL.md#L21-L29)
+**依据 3 · 源码核查**：[skills/brooks-verify/SKILL.md:2-16](https://github.com/hyhmrright/brooks-lint/blob/4785c582127c704cba95c3fd58d3e98306ec0998/skills/brooks-verify/SKILL.md#L2-L16)
 
-review 依赖共享文档及本目录指南。
+独立合约验证技能的适用范围。
+
+<details>
+<summary>查看原文（15行）</summary>
 
 ```text
-## Setup
+name: brooks-verify
+description: >
+  Verify a supported Python integer predicate, stable deduplication cost,
+  validate-before-write batch update, Bash/xargs worker exit propagation,
+  Go file handle lifetimes, Go 1.22 loop capture and callback completion,
+  Python cross-call Fibonacci cache correctness, Java date formatter concurrency,
+  or JavaScript comma-separated word-list acceptance
+  against an explicit contract with Lean 4.
+  Trigger for requests for formal verification, proof of order or failure
+  behavior, or a certified counterexample to a stated obligation.
+  Explain confirmed defects using the project's finding convention drawn from
+  twelve classic engineering books.
+  Do NOT trigger for: general PR reviews, architecture audits, debt assessments,
+  test-suite reviews, health dashboards, automated fixes, or Lean tutorials.
+metadata:
+```
 
-Read in order:
+</details>
 
-1. `../_shared/common.md` — Iron Law, Project Config, Report Template, Health Score
-2. `../_shared/source-coverage.md` — book coverage, exceptions, tradeoffs
-3. `../_shared/decay-risks.md` — symptom definitions and source attributions
-4. `../_shared/test-decay-risks.md` — test risk definitions for the Quick Test Check
-5. `pr-review-guide.md` (this directory) — the analysis process
+**依据 4 · 源码核查**：[docs/dsh/index.json:29-37](https://github.com/hyhmrright/brooks-lint/blob/4785c582127c704cba95c3fd58d3e98306ec0998/docs/dsh/index.json#L29-L37)
+
+当前固定树声明的索引版本。
+
+```text
+      "versions": [
+        {
+          "version": "2.1.0",
+          "publishTimestamp": 1796142715,
+          "source": {
+            "type": "npm",
+            "registry": "https://registry.npmjs.org/"
+          }
+        }
+```
+
+**依据 5 · 作者声明**：[CHANGELOG.md:15-20](https://github.com/hyhmrright/brooks-lint/blob/4785c582127c704cba95c3fd58d3e98306ec0998/CHANGELOG.md#L15-L20)
+
+历史文字保留了较早的索引状态。
+
+```text
+- Diagnose the six skills' limited comparative evidence and add bounded causal checks for change attribution, graph edge types, test witnesses, debt priority uncertainty, capped dashboard completeness and sweep repair verification. These offline improvements do not establish new model efficacy (#50).
+- Pin the DSH market entry to the published 2.0.0 artifact. The next index refresh follows registry publication and verification.
+- Align GitHub About, topics, labels and Pages previews with the supported contract families. The six-language site distinguishes source and registry installations and links the underlying experiments, including adverse results.
+- Document the writable temporary directory used for certificate checking and the original checker's exit status when the kernel cannot run.
+
+### Fixed
 ```
 
 #### 缺口
 
-- 没有实际宿主加载或读取共享路径
-  **影响**：不能确认真实版本和权限条件下可用
-  **进一步探讨**：在隔离宿主验证注册目录、调用技能及共享资源读取。
+- 未在当前 DSH 加载或核对 npm 成品。
+  **影响**：存在版本或资源层差异。
+  **进一步探讨**：同版本宿主检验目录、共享材料与新版技能。
 
-<a id="research-q03"></a>
+<a id="research-q02"></a>
 
-<a id="detail-section-13"></a>
+<a id="detail-section-12"></a>
 
-### Q03 · 诊断格式、健康分数和现有评估能够证明什么？
+### Q02 · 评分、交付、CI 升级改变哪些消费者？
 
-**研究主题**：缺陷与关键质疑、功能与机制
+**研究主题**：功能与机制、工程质量与复用、缺陷与关键质疑
 
 #### 完整回答
 
-共享指南要求先依据实际后果定严重度，再按 strict、balanced 或 legacy-friendly 不同扣分规则从 100 扣分；同一发现集在不同配置下可以得到不同分数，且分数依赖模型找到并分级的项，不是独立代码质量真值。仓库 README 将 30 份冻结报告的解析保真与模型发现是否正确明确区分；文档所述评估是作者给定样本和方法，不是本次执行结果，也不能推广为实际生产召回率。指南可要求证据和后果，但生成质量仍需读代码与上下文人工审阅。
+1.9.1 的消费者需处理新状态。Action 为空 diff 输出 skipped 和空分数，并跳过后续分数门槛；迁移说明限定 CI 仅 Review，结构不合格应显式失败。交互式 Health 在必要维度未评估时留空总分；交付脚本校验账本、稿件及对外文本字节，不能证明发现准确。Sweep 所有轮次计入上限，修复行为仍依赖既有权限。消费者应分别识别跳过、未评和正常分数。
 
 #### 证据与依据
 
-**依据 1 · 作者声明**：[skills/_shared/common.md:23-53](https://github.com/hyhmrright/brooks-lint/blob/17cdd1c7a6507e19bfaae821cb7847496f34a2dd/skills/_shared/common.md#L23-L53)
+**依据 1 · 源码核查**：[.github/actions/brooks-lint/action.yml:142-161](https://github.com/hyhmrright/brooks-lint/blob/4785c582127c704cba95c3fd58d3e98306ec0998/.github/actions/brooks-lint/action.yml#L142-L161)
 
-先根据证据和影响定级，严厉程度调整扣分。
+输出有没有审阅以及空分分支。
 
 <details>
-<summary>查看原文（31行）</summary>
+<summary>查看原文（20行）</summary>
 
 ```text
-After completing each Iron Law diagnosis, choose severity from its evidenced
-consequence and affected scope, before calculating the score. This calibration
-governs every risk-specific severity guide and numeric smell threshold: a pattern,
-ratio, file count, business label, or missing test is a diagnostic signal, not an
-automatic severity assignment.
+      shell: bash
+      id: score
+      run: |
+        score=$(node --input-type=module -e "
+          import { readFileSync } from 'fs';
+          const r = JSON.parse(readFileSync('brooks-lint-report.json', 'utf8'));
+          if (r.status === 'skipped') console.log('');
+          else if (r.status !== 'complete' || !Number.isInteger(r.score) || r.score < 0 || r.score > 100) process.exit(1);
+          else console.log(r.score);
+        ")
+        echo "score=$score" >> "$GITHUB_OUTPUT"
+        if [ -z "$score" ]; then
+          echo "skipped=true" >> "$GITHUB_OUTPUT"
+          echo "No diff to review — skipped without a score or quality verdict."
+        else
+          echo "skipped=false" >> "$GITHUB_OUTPUT"
+        fi
 
-- **🔴 Critical:** evidence establishes serious impact and relevant exposure, such
-  as data loss, security compromise, a widespread failure of an essential workflow,
-  or an architectural/test barrier that makes a high-impact change unsafe. State
-  the affected behavior, reach, and evidence in the Consequence. A hypothetical
-  worst case or the risk code alone is insufficient.
-- **🟡 Warning:** a demonstrated behavior defect, meaningful protection gap in
-  changed behavior, or recurring change burden needs correction, but the evidence
-  does not establish Critical impact. A bounded business-rule inconsistency or
-  mocking the subject under test normally belongs here.
-- **🟢 Suggestion:** a supported local maintainability or regression-protection
-  improvement with limited evidenced impact. Missing tests in a small, isolated
-  module alone may justify this tier; do not promote it merely because tests could
-  prevent future bugs. Style preferences without a concrete consequence are not
-  findings.
-
-Distinguish a current defect from an additional recommendation to guard against its
-recurrence. Do not inherit the defect's severity for that recommendation. Conversely,
-do not downgrade an evidenced high-impact condition merely because its code is short.
-If impact evidence is missing, state the limitation and use the lowest tier supported
-by what was inspected; do not invent production scale, release exposure, or urgency.
-Check each finding's title, emoji, prose, and score deduction for agreement.
-
-Apply an explicit project `severity` override after this assessment and identify the
-override when it changes the tier. `strictness` changes deduction weights and framing,
-not the evidence threshold for Critical or the finding's severity.
+    - name: Post PR Comment
+      if: github.event_name == 'pull_request' && steps.score.outputs.skipped != 'true'
 ```
 
 </details>
 
-**依据 2 · 作者声明**：[skills/_shared/common.md:270-281](https://github.com/hyhmrright/brooks-lint/blob/17cdd1c7a6507e19bfaae821cb7847496f34a2dd/skills/_shared/common.md#L270-L281)
+**依据 2 · 源码核查**：[skills/brooks-health/scripts/score-dashboard.mjs:87-108](https://github.com/hyhmrright/brooks-lint/blob/4785c582127c704cba95c3fd58d3e98306ec0998/skills/brooks-health/scripts/score-dashboard.mjs#L87-L108)
 
-三个预设对应不同扣分。
+必要维度缺评时抑制总分。
 
 <details>
-<summary>查看原文（12行）</summary>
+<summary>查看原文（22行）</summary>
 
 ```text
-## Health Score Calculation
+        throw new Error(`${at}: invalid severity`);
+      }
+      return { ...finding };
+    });
+    const deduction = findings.reduce((sum, finding) => sum + DEDUCTIONS[strictness][finding.severity], 0);
+    return { key, label, weight, status: 'assessed', findings, deduction, score: Math.max(0, 100 - deduction) };
+  });
+  const incomplete = dimensions.filter(dimension => dimension.status === 'unassessed');
+  const denominator = dimensions.reduce((sum, dimension) => sum + dimension.weight, 0);
+  const numerator = incomplete.length ? null : dimensions.reduce((sum, dimension) =>
+    sum + (dimension.status === 'skipped' ? 0 : dimension.weight * dimension.score), 0);
+  const composite = numerator === null ? null : Math.floor((2 * numerator + denominator) / (2 * denominator));
+  const debtDimension = dimensions.find(dimension => dimension.key === 'debt');
+  const debtRiskCapVerified = debtDimension.status === 'assessed'
+    ? debtDimension.findings.every(finding => own(finding, 'risk')) : null;
+  return { strictness, hasDiff: ledger.hasDiff, suppliedCappedLedger: ledger.suppliedCappedLedger === true,
+    debtRiskCapVerified, dimensions, numerator, denominator, composite };
+}
 
-Base score: 100. Per-finding deductions depend on the `strictness` preset
-(`balanced` is used when no preset is set):
-
-| Preset | 🔴 Critical | 🟡 Warning | 🟢 Suggestion |
-|--------|------------|-----------|--------------|
-| `strict` | −20 | −8 | −2 |
-| `balanced` (default) | −15 | −5 | −1 |
-| `legacy-friendly` | −8 | −3 | −1 |
-
-Floor: 0 (score cannot go below 0).
+/** Render the sole score-bearing block; never accepts model-proposed totals. */
+export function renderScoreBlock(ledger) {
+  const result = calculateDashboard(ledger);
 ```
 
 </details>
 
-**依据 3 · 作者声明**：[README.md:214-232](https://github.com/hyhmrright/brooks-lint/blob/17cdd1c7a6507e19bfaae821cb7847496f34a2dd/README.md#L214-L232)
+**依据 3 · 源码核查**：[skills/brooks-health/scripts/deliver-dashboard.mjs:8-26](https://github.com/hyhmrright/brooks-lint/blob/4785c582127c704cba95c3fd58d3e98306ec0998/skills/brooks-health/scripts/deliver-dashboard.mjs#L8-L26)
 
-作者将冻结报告的解析保真与发现正确性区分。
+校验交付和回执对应。
 
 <details>
 <summary>查看原文（19行）</summary>
 
 ```text
-### Reproducible benchmarks
-
-The table above is illustrative. These numbers are **deterministic and you can reproduce them locally**:
-
-**Parser fidelity** — SARIF export and the CI gates depend on parsing the model's Markdown report correctly. Against a **frozen corpus of 30 real, model-generated reports** spanning all six modes (`evals/benchmark-corpus.json`), each paired with an **independently graded** finding inventory (a separate model pass, spot-checked by hand), the shipped parser scores — run `npm run benchmark`:
-
-| Metric (n = 30, frozen corpus) | Result |
-|---|:---:|
-| Exact severity-count match (parser vs. graded truth) | 30 / 30 |
-| Risk-code precision / recall | 100% / 100% (56 finding-level codes, 0 FP / 0 FN) |
-| Valid SARIF 2.1.0 emitted | 30 / 30 |
-
-Because the parser is deterministic and the corpus is frozen, `npm run benchmark` gives everyone the same result, and `npm test` guards it as a regression. The corpus deliberately includes 9 false-positive / tradeoff reports (e.g. a ports-and-adapters design that *looks* like a dependency cycle) that must stay clean.
-
-**Scoring determinism** — for a fixed finding set (2 Critical / 3 Warning / 1 Suggestion), the strictness presets produce exactly the scores their `common.md` table predicts: strict **34**, balanced **54**, legacy-friendly **74** — and only `legacy-friendly` leads with the top-three fixes.
-
-**Eval contracts** — the **64-scenario eval suite** (`evals/evals.json`) checks scenario structure with `npm run evals` and model report structure/risk codes with `npm run evals:live` (requires `ANTHROPIC_API_KEY`). These deterministic checks do not establish semantic correctness. The API runner evaluates supplied fixtures in `review`, `audit`, `debt`, `test`, and `health`; it explicitly skips `sweep` in default runs, excludes it from pass rates, and rejects explicit selection. Full Sweep needs interactive execution. See [runner contracts](docs/runner-contracts.md).
-
-> Scope & honesty: the parser numbers are deterministic and exactly reproducible. The strictness and eval-suite figures are single-run live measurements against the model and vary slightly run to run. The parser benchmark measures report-parsing fidelity (does the tooling read every finding the report states?), not whether a given finding is "correct." The severity-count match is the fully independent signal; risk-code agreement also reflects the shared canonical name→code legend.
-```
-
-</details>
-
-#### 缺口
-
-- 未执行基准或同任务语义评审
-  **影响**：无法宣称本次验证分数、准确率或真实代码质量
-  **进一步探讨**：固定版本先验证评估范围，再以专家独立标注检查实际发现。
-
-<a id="research-q04"></a>
-
-<a id="detail-section-14"></a>
-
-### Q04 · 交互式评审和 CI 路径的依赖、成本和停止条件是什么？
-
-**研究主题**：功能与机制、依赖、兼容与流程、效果与总成本、采用判断
-
-#### 完整回答
-
-交互路径需要兼容 DSH skills 服务、模型和被审代码；包声明 Node 20 以上。独立 CI 路径读取 Git diff，默认非 PR 时先选暂存 diff，有则不会同时读取未暂存部分；PR 从事件或显式参数取得 base/head，缺引用会报错，空 diff 返回 skipped 和 null 分数。它将 diff 和指南发送给 Anthropic SDK，拒绝截断或格式无效的报告，门禁还检查解析结果与分数一致；这些检查确保报告可消费，不验证诊断事实。首次需要配置服务和范围，持续可能产生模型调用费用并需人工核实，失败需重新获取上下文或修复环境，具体金额和时间未知。先对允许发送的非敏感小 diff 试用；范围不全、引用无法核实、模型输出被截断或敏感数据不可外发时停止依赖该结果，回到人工评审与静态工具。sweep 另有修改代码、确认与验证流程，不应默认为只读。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[package.json:70-72](https://github.com/hyhmrright/brooks-lint/blob/17cdd1c7a6507e19bfaae821cb7847496f34a2dd/package.json#L70-L72)
-
-声明 Node 环境要求。
-
-```text
-  "engines": {
-    "node": ">=20"
-  },
-```
-
-**依据 2 · 源码核查**：[scripts/ci-diff.mjs:18-35](https://github.com/hyhmrright/brooks-lint/blob/17cdd1c7a6507e19bfaae821cb7847496f34a2dd/scripts/ci-diff.mjs#L18-L35)
-
-PR 来源以及本地暂存优先和空 diff 判定。
-
-<details>
-<summary>查看原文（18行）</summary>
-
-```text
-  const isPR = env.GITHUB_EVENT_NAME?.startsWith("pull_request") || Boolean(env.GITHUB_BASE_REF);
-  if (isPR) {
-    let pr;
-    if (env.GITHUB_EVENT_PATH) {
-      try { pr = JSON.parse(readFileSync(env.GITHUB_EVENT_PATH, "utf8")).pull_request; }
-      catch (error) { throw new Error("Cannot read GitHub pull request event", { cause: error }); }
-    }
-    baseRef ??= pr?.base?.sha;
-    headRef ??= pr?.head?.sha;
-    if (!baseRef || !headRef) throw new Error("PR review requires base/head SHAs from the GitHub event or explicit --base-ref and --head-ref.");
-  }
-  const result = (diff, scope, base = null) => ({ status: diff.trim() ? "ready" : "skipped", diff, scope, baseRef: base });
-  const diff = (...args) => git("diff", "--no-ext-diff", "--no-textconv", ...args);
-  if (!isPR && baseRef === undefined && headRef === undefined) {
-    const staged = diff("--cached");
-    if (staged.trim()) return result(staged, "staged changes (git diff --cached)");
-    const unstaged = diff();
-    if (unstaged.trim()) return result(unstaged, "unstaged changes (git diff)");
-```
-
-</details>
-
-**依据 3 · 源码核查**：[scripts/ci-diff.mjs:43-51](https://github.com/hyhmrright/brooks-lint/blob/17cdd1c7a6507e19bfaae821cb7847496f34a2dd/scripts/ci-diff.mjs#L43-L51)
-
-解析基线和 head，diff 不可用报错。
-
-```text
-    if (!baseRef) throw new Error("No comparison base is available. Fetch the base or pass --base-ref explicitly.");
-  }
-  headRef ??= "HEAD";
-  const base = resolve(baseRef);
-  const head = resolve(headRef);
-  try {
-    return result(diff(`${base}...${head}`), `branch changes ${baseRef}...${headRef}`, base);
-  } catch (error) {
-    throw new Error(`Cannot read diff ${baseRef}...${headRef}; fetch complete history and a common ancestor.`, { cause: error });
-```
-
-**依据 4 · 源码核查**：[scripts/ci-review.mjs:85-96](https://github.com/hyhmrright/brooks-lint/blob/17cdd1c7a6507e19bfaae821cb7847496f34a2dd/scripts/ci-review.mjs#L85-L96)
-
-空 diff 显式跳过并返回 null。
-
-<details>
-<summary>查看原文（12行）</summary>
-
-```text
-// ── Main ──────────────────────────────────────────────────────────────────────
-let input;
-try { input = readCiDiff({ projectDir, baseRef: args["base-ref"], headRef: args["head-ref"] }); }
-catch (error) { console.error(JSON.stringify({ error: error.message, mode })); process.exit(1); }
-const { diff, scope } = input;
-if (input.status === "skipped") {
-  if (format === "sarif") {
-    console.error("No diff to review; SARIF was not generated.");
-  } else {
-    console.log(JSON.stringify({ status: "skipped", reason: "No changes in the selected diff", report: "", score: null, mode, scope, findings: { critical: 0, warning: 0, suggestion: 0 } }));
-  }
-  process.exit(0);
-```
-
-</details>
-
-**依据 5 · 源码核查**：[scripts/ci-review.mjs:119-157](https://github.com/hyhmrright/brooks-lint/blob/17cdd1c7a6507e19bfaae821cb7847496f34a2dd/scripts/ci-review.mjs#L119-L157)
-
-将 diff 送模型并拒绝截断或无效结果。
-
-<details>
-<summary>查看原文（39行）</summary>
-
-```text
-const systemBlocks = [
-  { type: "text", text: assembleSystemPrompt(mode, skillsDir) },
-  { type: "text", text: configSystemBlock(projectConfig) },
-  { type: "text", text: runnerInstructions("ci") },
-];
-
-// common.md makes custom-risks-guide.md a conditional read; CI has no on-demand
-// read, so the condition has to be mirrored here or `Cx` codes arrive undefined.
-if (projectConfig.content && hasCustomRisks(projectConfig.content)) {
-  const guide = customRisksBlock(skillsDir);
-  if (guide) systemBlocks.push({ type: "text", text: guide });
+/** Check the actual delivery against an independently retained finalizer receipt. */
+export function verifyDelivery(ledger, finalReport, receipt, delivered) {
+  const checked = verifyDashboard(ledger, finalReport);
+  if (!receipt || receipt.valid !== true || receipt.ledgerSha256 !== checked.ledgerSha256 ||
+      receipt.reportSha256 !== checked.reportSha256) throw Error('finalizer receipt does not bind this ledger and report');
+  if (typeof delivered !== 'string' || delivered !== finalReport) throw Error('delivered report differs from finalized report (including whitespace)');
+  return { valid: true, scope: 'exact supplied delivery bytes', ledgerSha256: checked.ledgerSha256,
+    reportSha256: hash(delivered), limitation: 'Checks supplied bytes, not a subsequent UI rendering, diagnosis or transport.' };
 }
 
-const userMessage = `Run brooks-lint ${mode} mode on the following diff.\n\nScope: ${scope}\n\n\`\`\`diff\n${diff}\n\`\`\``;
-
-let message;
-try {
-  const { default: Anthropic } = await import("@anthropic-ai/sdk");
-  const client = new Anthropic();
-  message = await client.messages.create({
-    model,
-    max_tokens: maxTokens,
-    system: systemBlocks,
-    messages: [{ role: "user", content: userMessage }],
-  });
-} catch (err) {
-  console.error(JSON.stringify({ error: err.message, mode, scope }, null, 2));
-  process.exit(1);
+/** Assemble structured output without having a model retype the report string. */
+export function assembleDelivery(ledger, finalReport, receipt, fields) {
+  verifyDelivery(ledger, finalReport, receipt, finalReport);
+  if (!fields || typeof fields !== 'object' || Array.isArray(fields) || Object.hasOwn(fields, 'report'))
+    throw Error('fields must be an object without a report property');
+  const output = JSON.stringify({ ...fields, report: finalReport });
+  verifyDelivery(ledger, finalReport, receipt, JSON.parse(output).report);
+  return output;
 }
-
-// Truncation is diagnostic output only; it cannot produce a passing CI result.
-const truncated = warnIfTruncated(message);
-
-const report = message.content.filter((block) => block.type === "text").map((block) => block.text).join("\n");
-
-const parsed = parseReport(report, { mode });
-if (truncated || !parsed.valid) {
-  console.error(JSON.stringify({ status: "incomplete", error: truncated ? "Model response was truncated" : "Invalid review report", errors: parsed.errors, mode, scope, report }));
-  process.exit(1);
 ```
 
 </details>
 
-**依据 6 · 源码核查**：[scripts/ci-gate.mjs:45-53](https://github.com/hyhmrright/brooks-lint/blob/17cdd1c7a6507e19bfaae821cb7847496f34a2dd/scripts/ci-gate.mjs#L45-L53)
+**依据 4 · 作者声明**：[docs/migration-v2.md:15-24](https://github.com/hyhmrright/brooks-lint/blob/4785c582127c704cba95c3fd58d3e98306ec0998/docs/migration-v2.md#L15-L24)
 
-门禁区分跳过与不完整报告。
-
-```text
-  if (report.status === "skipped") {
-    console.log("brooks-lint skipped: no diff to review; no score or quality verdict.");
-    process.exit(0);
-  }
-  const parsed = parseReport(report.report, { mode: report.mode });
-  if (report.truncated || !parsed.valid || parsed.score !== report.score ||
-      (report.status && report.status !== "complete")) {
-    console.error("Quality gates require a complete, valid report and matching score.");
-    process.exit(1);
-```
-
-**依据 7 · 作者声明**：[skills/brooks-sweep/SKILL.md:31-40](https://github.com/hyhmrright/brooks-lint/blob/17cdd1c7a6507e19bfaae821cb7847496f34a2dd/skills/brooks-sweep/SKILL.md#L31-L40)
-
-sweep 模式含事前同意、修改与验证。
+版本迁移时用户可见的契约。
 
 <details>
 <summary>查看原文（10行）</summary>
 
 ```text
-## Process
-
-**Scope:** if the user did not specify a project or directory, apply Auto Scope Detection
-(`../_shared/common.md`) first.
-
-1. Show the pre-flight consent notice and wait for one-time approval (Step 0 of the guide)
-2. Enumerate scope and initialize pipeline state (Step 1 of the guide)
-3. Run the four dimensions in sequence — review, test, debt, audit — each scanning, classifying, fixing, and verifying (Steps 2–5 of the guide)
-4. Iterate over modified files and their consumers until a clean round or the cap (Step 6 of the guide)
-5. Aggregate residual and unresolvable items and output the Full Sweep Report (Steps 7–8 of the guide)
+| Contract | v1.9.1 | Merged main | Upgrade action |
+| --- | --- | --- | --- |
+| Action score output | Missing score fell back to numeric 0 | Empty diff yields empty `score` plus `skipped=true`; comment, SARIF, thresholds and gates are skipped | Branch on `skipped` before parsing score; absence is neither a clean verdict nor zero |
+| Action mode input | Described all six modes | Only `review` admitted; unsupported modes fail before a request | Move architecture/debt/test/health/sweep workflows to interactive agents; do not expect API tools or edits |
+| Report admission | Previously permissive parsing paths | Invalid, truncated or ambiguous reports fail closed | Handle errors explicitly; do not map failed reports to passing scores |
+| Health evidence status | A dimension without findings receives 100; only PR without a diff is omitted | A required dimension with decisive missing evidence is unassessed; numeric composite is withheld. PR without a diff alone is skipped | Consumers must accept an absent numeric composite, preserve the missing-evidence reason and not convert absence to zero or 100 |
+| Health delivery | Markdown dashboard and manually derived weighted score | One capped ledger; bundled Node finalization/receipt/delivery tools when execution is available; exact supplied delivery bytes are checked | Preserve ledger and report correspondence, avoid retyping finalized text, declare non-executed fallback limits. A receipt does not prove the diagnosis |
+| Sweep max_iterations | Non-critical re-scan rounds capped; Critical findings exempt from that cap | All repair rounds count, including initial and Critical-only rounds | Revisit configured budgets; expect unresolved findings at the stop boundary instead of assuming Critical work continues outside the cap |
+| Sweep authorization | A separate fixed pre-flight consent interaction | Existing explicit authorization is reused; missing edit authority still requires approval | Automation must not depend on a mandatory repeated Y/n prompt; state scope and edit authority clearly |
+| Sweep report | Fix log and Health Score Delta/After layout | Final health dashboard contract plus supported stop reason and residuals | Custom consumers of the old layout need updating. The shipped parser preserves legacy After-score recognition; that does not make every custom consumer compatible |
 ```
 
 </details>
 
 #### 缺口
 
-- 未运行 DSH、模型、CI 或真实供应商
-  **影响**：无法证明宿主兼容、实际报告质量和服务费用
-  **进一步探讨**：在隔离仓库试验 staged/unstaged、空 diff、截断以及人工标注案例。
+- 未测试真实流水线、客户端渲染和旧消费端。
+  **影响**：下游可能把空值误判为成功。
+  **进一步探讨**：用空 diff、不可评和明确失败三例比对下游。
 
-<a id="research-q05"></a>
+<a id="research-q03"></a>
 
-<a id="detail-section-15"></a>
+<a id="detail-section-13"></a>
 
-### Q05 · 能提出什么可证伪的改进方向？
+### Q03 · Lean 验证可证明什么，遇到未知如何退出？
 
-**研究主题**：新假设与验证
+**研究主题**：功能与机制、缺陷与关键质疑、依赖、兼容与流程
 
 #### 完整回答
 
-可探索要求每项评审结论显式列出最可能使其不成立的项目约束或合理例外，并把这项内容与证据和后果一起展示。现有诊断已要求现象、出处、后果和修法，也按影响校准严重度；新增部分是将反证和例外作为固定可比较对象，而不是声称现有指南从不考虑取舍。以已知合理例外的 PR 和已知缺陷对照盲审，记录误报、漏报与复核时间；若仅增加篇幅、未降低误报或明显增加漏报与耗时，就否定此方案。尚无实现与实验。
+新技能要求先明确独立合约，再使用识别受限源码形态的前端交给 Lean。样例支持整数谓词、工作进程退出和批量更新等具体族。以 Python 主检查器为代表，找到可信 Lean 可执行文件，在可写临时目录中核验证书，并对不合格程序、环境或超时用 unverified 退出。证书约束识别模型和指定性质，未识别程序、其他副作用及运行环境仍需原生测试。
 
 #### 证据与依据
 
-**依据 1 · 作者声明**：[skills/_shared/common.md:6-14](https://github.com/hyhmrright/brooks-lint/blob/17cdd1c7a6507e19bfaae821cb7847496f34a2dd/skills/_shared/common.md#L6-L14)
+**依据 1 · 源码核查**：[skills/brooks-verify/SKILL.md:2-15](https://github.com/hyhmrright/brooks-lint/blob/4785c582127c704cba95c3fd58d3e98306ec0998/skills/brooks-verify/SKILL.md#L2-L15)
 
-已有四段诊断。
-
-````text
-## The Iron Law
-
-```
-NEVER suggest fixes before completing risk diagnosis.
-EVERY finding must follow: Symptom → Source → Consequence → Remedy.
-```
-
-Violating this law produces reviews that list rule violations without explaining why they
-matter. A finding without a consequence and a remedy is not a finding — it is noise.
-````
-
-**依据 2 · 作者声明**：[skills/_shared/common.md:23-48](https://github.com/hyhmrright/brooks-lint/blob/17cdd1c7a6507e19bfaae821cb7847496f34a2dd/skills/_shared/common.md#L23-L48)
-
-已有按实际影响分级及缺证据时的约束。
+合约和源码族的白名单。
 
 <details>
-<summary>查看原文（26行）</summary>
+<summary>查看原文（14行）</summary>
 
 ```text
-After completing each Iron Law diagnosis, choose severity from its evidenced
-consequence and affected scope, before calculating the score. This calibration
-governs every risk-specific severity guide and numeric smell threshold: a pattern,
-ratio, file count, business label, or missing test is a diagnostic signal, not an
-automatic severity assignment.
-
-- **🔴 Critical:** evidence establishes serious impact and relevant exposure, such
-  as data loss, security compromise, a widespread failure of an essential workflow,
-  or an architectural/test barrier that makes a high-impact change unsafe. State
-  the affected behavior, reach, and evidence in the Consequence. A hypothetical
-  worst case or the risk code alone is insufficient.
-- **🟡 Warning:** a demonstrated behavior defect, meaningful protection gap in
-  changed behavior, or recurring change burden needs correction, but the evidence
-  does not establish Critical impact. A bounded business-rule inconsistency or
-  mocking the subject under test normally belongs here.
-- **🟢 Suggestion:** a supported local maintainability or regression-protection
-  improvement with limited evidenced impact. Missing tests in a small, isolated
-  module alone may justify this tier; do not promote it merely because tests could
-  prevent future bugs. Style preferences without a concrete consequence are not
-  findings.
-
-Distinguish a current defect from an additional recommendation to guard against its
-recurrence. Do not inherit the defect's severity for that recommendation. Conversely,
-do not downgrade an evidenced high-impact condition merely because its code is short.
-If impact evidence is missing, state the limitation and use the lowest tier supported
-by what was inspected; do not invent production scale, release exposure, or urgency.
+name: brooks-verify
+description: >
+  Verify a supported Python integer predicate, stable deduplication cost,
+  validate-before-write batch update, Bash/xargs worker exit propagation,
+  Go file handle lifetimes, Go 1.22 loop capture and callback completion,
+  Python cross-call Fibonacci cache correctness, Java date formatter concurrency,
+  or JavaScript comma-separated word-list acceptance
+  against an explicit contract with Lean 4.
+  Trigger for requests for formal verification, proof of order or failure
+  behavior, or a certified counterexample to a stated obligation.
+  Explain confirmed defects using the project's finding convention drawn from
+  twelve classic engineering books.
+  Do NOT trigger for: general PR reviews, architecture audits, debt assessments,
+  test-suite reviews, health dashboards, automated fixes, or Lean tutorials.
 ```
 
 </details>
 
-**依据 3 · 作者声明**：[README.md:218-230](https://github.com/hyhmrright/brooks-lint/blob/17cdd1c7a6507e19bfaae821cb7847496f34a2dd/README.md#L218-L230)
+**依据 2 · 源码核查**：[skills/brooks-verify/SKILL.md:22-34](https://github.com/hyhmrright/brooks-lint/blob/4785c582127c704cba95c3fd58d3e98306ec0998/skills/brooks-verify/SKILL.md#L22-L34)
 
-作者的冻结语料包含合理例外，但衡量的是解析和评估契约。
+依赖与独立合约工作流。
 
 <details>
 <summary>查看原文（13行）</summary>
 
 ```text
-**Parser fidelity** — SARIF export and the CI gates depend on parsing the model's Markdown report correctly. Against a **frozen corpus of 30 real, model-generated reports** spanning all six modes (`evals/benchmark-corpus.json`), each paired with an **independently graded** finding inventory (a separate model pass, spot-checked by hand), the shipped parser scores — run `npm run benchmark`:
+## Setup
 
-| Metric (n = 30, frozen corpus) | Result |
-|---|:---:|
-| Exact severity-count match (parser vs. graded truth) | 30 / 30 |
-| Risk-code precision / recall | 100% / 100% (56 finding-level codes, 0 FP / 0 FN) |
-| Valid SARIF 2.1.0 emitted | 30 / 30 |
+Read `verify-guide.md` in this directory and the Iron Law in
+`../_shared/common.md`. Use the verification result format in the guide.
+Python 3, a trusted Lean 4 executable on PATH and a writable temporary directory are required to run the checker.
 
-Because the parser is deterministic and the corpus is frozen, `npm run benchmark` gives everyone the same result, and `npm test` guards it as a regression. The corpus deliberately includes 9 false-positive / tradeoff reports (e.g. a ports-and-adapters design that *looks* like a dependency cycle) that must stay clean.
+## Process
 
-**Scoring determinism** — for a fixed finding set (2 Critical / 3 Warning / 1 Suggestion), the strictness presets produce exactly the scores their `common.md` table predicts: strict **34**, balanced **54**, legacy-friendly **74** — and only `legacy-friendly` leads with the top-three fixes.
+1. Identify the exact source file and its governing contract (Step 1 of the guide).
+2. Encode the independent contract and run the bundled checker (Steps 2–3).
+3. Report the kernel result, its scope and any reachable witness (Step 4).
 
-**Eval contracts** — the **64-scenario eval suite** (`evals/evals.json`) checks scenario structure with `npm run evals` and model report structure/risk codes with `npm run evals:live` (requires `ANTHROPIC_API_KEY`). These deterministic checks do not establish semantic correctness. The API runner evaluates supplied fixtures in `review`, `audit`, `debt`, `test`, and `health`; it explicitly skips `sweep` in default runs, excludes it from pass rates, and rejects explicit selection. Full Sweep needs interactive execution. See [runner contracts](docs/runner-contracts.md).
+**Mode line in report:** `Contract Verification`
+```
+
+</details>
+
+**依据 3 · 源码核查**：[skills/brooks-verify/scripts/lean_review.py:225-250](https://github.com/hyhmrright/brooks-lint/blob/4785c582127c704cba95c3fd58d3e98306ec0998/skills/brooks-verify/scripts/lean_review.py#L225-L250)
+
+内核调用、时限及三类退出码。
+
+<details>
+<summary>查看原文（26行）</summary>
+
+```text
+def certify(program):
+    # Resolve the trusted installed binary outside the reviewed project's environment.
+    binary = shutil.which("lean")
+    if not binary:
+        raise ValueError("Lean 4 executable is unavailable")
+    binary = os.path.abspath(binary)
+    with tempfile.TemporaryDirectory() as work:
+        path = Path(work, "Review.lean")
+        path.write_text(program, encoding="utf-8")
+        env = {k: v for k, v in os.environ.items() if k not in ("LEAN_PATH", "LEAN_SRC_PATH")}
+        result = subprocess.run([binary, str(path)], cwd=work, env=env,
+                                capture_output=True, text=True, timeout=20)
+        if result.returncode or result.stderr.strip() or result.stdout.strip():
+            raise ValueError("Lean did not certify the obligation: " +
+                             (result.stdout + result.stderr).strip()[:1000])
+
+
+if __name__ == "__main__":
+    try:
+        if len(sys.argv) != 3:
+            raise ValueError("Usage: lean_review.py SOURCE.py CONTRACT.json")
+        output = check(*sys.argv[1:])
+    except (ValueError, SyntaxError, OSError, subprocess.TimeoutExpired, RecursionError) as error:
+        output = {"status": "unverified", "reason": str(error)}
+    print(json.dumps(output))
+    sys.exit({"verified": 0, "counterexample": 1, "unverified": 2}[output["status"]])
 ```
 
 </details>
 
 #### 缺口
 
-- 反证字段设计未实现或评估
-  **影响**：不能声称减少误报或工作量
-  **进一步探讨**：预先设置已知缺陷和合理例外，盲测误报漏报及总复核时间。
+- 本次未重放任何证书或原生用例。
+  **影响**：无法把工具流程认作复现实验。
+  **进一步探讨**：对同一合约比较固定程序、已知错误和未知形状。
+
+<a id="research-q04"></a>
+
+<a id="detail-section-14"></a>
+
+### Q04 · 现有评估支持什么？
+
+**研究主题**：贡献与相对优势、工程质量与复用、缺陷与关键质疑
+
+#### 完整回答
+
+作者固定文档区分既有案例、代码修复后的确认和冻结检查器的较新迁移测试。冻结版本对 13 个未见 CLI 全部弃判，因此该批样本没有正向准确率可估。后来源码绑定的策略或重放记录只能提供相应版本和场景的证据，不填补盲测缺口。规则和报告结构可从固定源核查，评审本身还需要对同一模型、输入、成本和真实问题做对照。
+
+#### 证据与依据
+
+**依据 1 · 作者声明**：[docs/research/001-evidence.md:12-33](https://github.com/hyhmrright/brooks-lint/blob/4785c582127c704cba95c3fd58d3e98306ec0998/docs/research/001-evidence.md#L12-L33)
+
+分母、零结论及独立对照。
+
+<details>
+<summary>查看原文（22行）</summary>
+
+```text
+## Transfer to previously untested tools
+
+Coverage counts projects that received a proof or certified counterexample
+from the checker frozen for each round. The two contracts have separate
+denominators. Follow-ups on known tools use the original blind results
+as controls and do not contribute fresh blind successes.
+
+| Frozen CLI round | Version mismatch conclusive / tested | Missing input conclusive / tested | Verified tools with observed mutations / verified tools |
+|---|---:|---:|---:|
+| [Three releases](001-blind-cli/) | 0/2 | 0/1 | 0/0 |
+| [Four releases](001-blind-four/) | 0/2 | 0/2 | 0/0 |
+| [Four further releases](001-blind-next/) | 0/2 | 0/2 | 0/0 |
+| [Integration holdout](001-blind-integration/) | 0/1 | 0/1 | 0/0 |
+
+Across these successive checker revisions, all 13 held-out CLI projects
+received an abstention. These purposive trials supply no positive-verdict
+precision estimate. The integration holdout records a failed success control
+and a separately identified exploratory rerun. Earlier independent evidence
+includes the [seven-source comparison](001-independent/) and the
+[three-source holdout](001-independent/holdout/). The seven-source comparison
+found zero approvals in 18 failure runs with target writes. Its two approved
+samples preserved the targets in all 16 observed failure runs.
+```
+
+</details>
+
+**依据 2 · 作者声明**：[docs/research/001-evidence.md:35-48](https://github.com/hyhmrright/brooks-lint/blob/4785c582127c704cba95c3fd58d3e98306ec0998/docs/research/001-evidence.md#L35-L48)
+
+基于源码绑定的后续证据。
+
+<details>
+<summary>查看原文（14行）</summary>
+
+```text
+## Source-bound evidence and replay
+
+Each study links the original sources or distribution, contract, checked
+results, assumptions and reproduction command. Use a full Git checkout;
+frozen revisions must be reachable. The [nine-case replay](verify-evidence.md)
+covers the other capabilities of the skill.
+
+| Contract or profile | Evidence |
+|---|---|
+| Staged multi-file updates and equivalent loops | [Original case](logic-lens-001/), [independent comparison](001-independent/) |
+| Patch context mismatch | [OpenAI Cookbook](001-cookbook/), [patch-ng original and repair](001-patch-ng/) |
+| Required version field | [Hermes original and repair](001-hermes/) |
+| Required version match in a release CLI | [bump2version and mutant](001-bump2version/), [tbump and bumpver](001-version-clis/), [staged bumpver](001-bumpver-staged/), [Punch](001-punch/), [rpl](001-rpl/), [sedeuce](001-sedeuce/) |
+| Required input exists | [pyupgrade](001-pyupgrade/), [isort](001-isort/), [autoflake](001-autoflake/), [reorder-python-imports](001-reorder-python-imports/), [ssort](001-ssort/) |
+```
+
+</details>
+
+**依据 3 · 作者声明**：[CHANGELOG.md:5-16](https://github.com/hyhmrright/brooks-lint/blob/4785c582127c704cba95c3fd58d3e98306ec0998/CHANGELOG.md#L5-L16)
+
+作者区分新功能与未建立的模型增益。
+
+<details>
+<summary>查看原文（12行）</summary>
+
+```text
+## [2.1.0] - 2026-12-02
+
+### Added
+
+- Add the independent `brooks-verify` Agent Skill. Its Python frontends recognize bounded Python, Bash, Go, Java and JavaScript source forms and submit explicit contract obligations to Lean 4. Reports include a proof or counterexample for the recognized model, or explain why verification stopped. The skill has a separate entry point from PR review, paired evals, and a [shipping-policy walkthrough](docs/lean-review.md) (#51).
+- Include original logic-lens inputs, contracts, certificate evidence, native runtime comparisons and Linux CI replays for update ordering, exit propagation, resource lifetimes, concurrency, predicate boundaries, cache invariants, word-list acceptance and deduplication costs. An independent Node.js updater exercises transfer beyond the original cases. The [current evidence table](docs/research/verify-evidence.md) distinguishes the original defects from narrower properties, fixed-only controls and an independent transfer experiment.
+- Extend the multi-file updater checker to pinned CLI releases and repaired implementations. The [001 evidence index](docs/research/001-evidence.md) links frozen blind predictions, Lean certificates and native traces for version mismatches and missing inputs. The frozen checkers abstained on all 13 previously unseen CLI tools. Later source-bound profiles cover specific tools and repairs. Keep the check optional for new implementations (#52).
+
+### Changed
+
+- Diagnose the six skills' limited comparative evidence and add bounded causal checks for change attribution, graph edge types, test witnesses, debt priority uncertainty, capped dashboard completeness and sweep repair verification. These offline improvements do not establish new model efficacy (#50).
+- Pin the DSH market entry to the published 2.0.0 artifact. The next index refresh follows registry publication and verification.
+```
+
+</details>
+
+#### 缺口
+
+- 未重放记录，泛化证据有限。
+  **影响**：发布前描述可能被误读为普遍可靠。
+  **进一步探讨**：对未见样本记录弃判率、误报和验证耗时。
+
+<a id="research-q05"></a>
+
+<a id="detail-section-15"></a>
+
+### Q05 · 何时继续采用，怎样对照人工评审？
+
+**研究主题**：采用判断、效果与总成本、新假设与验证
+
+#### 完整回答
+
+试用场景是维护者需要审阅同类小改动，手工流程用项目清单和测试。先比较固定模型、相同 diff 与独立人工裁判下的有效发现、无效发现和复核时间。单独选择一个已知的合约用原生测试对照 Lean，设置不可评即回人工。若额外环境、维护合约或归因开销超过节省，沿用人工清单和原生测试。升级前检查 CI 消费状态、Health 权重和缺评。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[skills/brooks-verify/SKILL.md:22-34](https://github.com/hyhmrright/brooks-lint/blob/4785c582127c704cba95c3fd58d3e98306ec0998/skills/brooks-verify/SKILL.md#L22-L34)
+
+验证独立工作流需要工具链。
+
+<details>
+<summary>查看原文（13行）</summary>
+
+```text
+## Setup
+
+Read `verify-guide.md` in this directory and the Iron Law in
+`../_shared/common.md`. Use the verification result format in the guide.
+Python 3, a trusted Lean 4 executable on PATH and a writable temporary directory are required to run the checker.
+
+## Process
+
+1. Identify the exact source file and its governing contract (Step 1 of the guide).
+2. Encode the independent contract and run the bundled checker (Steps 2–3).
+3. Report the kernel result, its scope and any reachable witness (Step 4).
+
+**Mode line in report:** `Contract Verification`
+```
+
+</details>
+
+**依据 2 · 作者声明**：[docs/migration-v2.md:15-24](https://github.com/hyhmrright/brooks-lint/blob/4785c582127c704cba95c3fd58d3e98306ec0998/docs/migration-v2.md#L15-L24)
+
+迁移会影响消费端。
+
+<details>
+<summary>查看原文（10行）</summary>
+
+```text
+| Contract | v1.9.1 | Merged main | Upgrade action |
+| --- | --- | --- | --- |
+| Action score output | Missing score fell back to numeric 0 | Empty diff yields empty `score` plus `skipped=true`; comment, SARIF, thresholds and gates are skipped | Branch on `skipped` before parsing score; absence is neither a clean verdict nor zero |
+| Action mode input | Described all six modes | Only `review` admitted; unsupported modes fail before a request | Move architecture/debt/test/health/sweep workflows to interactive agents; do not expect API tools or edits |
+| Report admission | Previously permissive parsing paths | Invalid, truncated or ambiguous reports fail closed | Handle errors explicitly; do not map failed reports to passing scores |
+| Health evidence status | A dimension without findings receives 100; only PR without a diff is omitted | A required dimension with decisive missing evidence is unassessed; numeric composite is withheld. PR without a diff alone is skipped | Consumers must accept an absent numeric composite, preserve the missing-evidence reason and not convert absence to zero or 100 |
+| Health delivery | Markdown dashboard and manually derived weighted score | One capped ledger; bundled Node finalization/receipt/delivery tools when execution is available; exact supplied delivery bytes are checked | Preserve ledger and report correspondence, avoid retyping finalized text, declare non-executed fallback limits. A receipt does not prove the diagnosis |
+| Sweep max_iterations | Non-critical re-scan rounds capped; Critical findings exempt from that cap | All repair rounds count, including initial and Critical-only rounds | Revisit configured budgets; expect unresolved findings at the stop boundary instead of assuming Critical work continues outside the cap |
+| Sweep authorization | A separate fixed pre-flight consent interaction | Existing explicit authorization is reused; missing edit authority still requires approval | Automation must not depend on a mandatory repeated Y/n prompt; state scope and edit authority clearly |
+| Sweep report | Fix log and Health Score Delta/After layout | Final health dashboard contract plus supported stop reason and residuals | Custom consumers of the old layout need updating. The shipped parser preserves legacy After-score recognition; that does not make every custom consumer compatible |
+```
+
+</details>
+
+**依据 3 · 作者声明**：[docs/research/001-evidence.md:3-10](https://github.com/hyhmrright/brooks-lint/blob/4785c582127c704cba95c3fd58d3e98306ec0998/docs/research/001-evidence.md#L3-L10)
+
+作者对陌生项目建议可选。
+
+```text
+For a pinned integration with an explicit failure policy, require the source
+binding, Lean certificate and native replay together. Inspect the exact
+command, target set (including config or version records), modeled failure,
+and filesystem assumptions in the profile. A certified violating witness
+can block that invocation. Recheck after source, release, arguments or
+environment changes. For unfamiliar projects keep verification optional and
+route an abstention to native tests or review. Crash recovery, concurrent
+file replacement and commit-time I/O errors require separate contracts.
+```
+
+#### 缺口
+
+- 实际付费、耗时和减少返工程度未知。
+  **影响**：不能预先承诺替代人工评审。
+  **进一步探讨**：用一对小 PR 和一条已知合约执行盲评。
 
 [返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)

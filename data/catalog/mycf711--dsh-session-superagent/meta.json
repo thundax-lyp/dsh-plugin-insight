@@ -1,0 +1,35 @@
+{
+    "repository": "MYCF711/dsh-session-superagent",
+    "repository_id": 1441679698,
+    "captured_at": "2026-12-10T03:23:35.372Z",
+    "window_start": "2026-11-10T03:23:35.372Z",
+    "stars": 58,
+    "pushed_at": "2026-12-09T09:08:17Z",
+    "issues": {
+        "open": 4,
+        "closed": 12,
+        "created_30d": 10,
+        "closed_30d": 9,
+        "updated_30d": 13
+    },
+    "errors": [],
+    "archived": false,
+    "npm": {
+        "package_name": "dsh-session-superagent",
+        "captured_at": "2026-12-06T07:40:49.246Z",
+        "window_start": "2026-11-06",
+        "window_end": "2026-12-05",
+        "downloads_30d": 40280,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-06:2026-12-05/dsh-session-superagent",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-11-01T18:43:32.944Z",
+            "captured_at": "2026-12-06T07:40:49.246Z",
+            "source_url": "https://registry.npmjs.org/dsh-session-superagent",
+            "error": null,
+            "latest_version": "2.0.117",
+            "latest_published_at": "2026-12-06T03:27:24.829Z",
+            "latest_error": null
+        }
+    }
+}

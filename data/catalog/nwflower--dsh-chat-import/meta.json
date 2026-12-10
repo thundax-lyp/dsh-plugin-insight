@@ -1,65 +1,34 @@
 {
     "repository": "Nwflower/dsh-chat-import",
     "repository_id": 1333200468,
-    "captured_at": "2026-12-03T03:14:37.728Z",
-    "window_start": "2026-11-03T03:14:37.728Z",
-    "stars": 339,
-    "pushed_at": "2026-11-23T12:30:57Z",
+    "captured_at": "2026-12-10T03:23:35.372Z",
+    "window_start": "2026-11-10T03:23:35.372Z",
+    "stars": 341,
+    "pushed_at": "2026-12-09T16:00:10Z",
     "issues": {
-        "open": null,
-        "closed": null,
-        "created_30d": null,
-        "closed_30d": null,
-        "updated_30d": null
+        "open": 0,
+        "closed": 61,
+        "created_30d": 12,
+        "closed_30d": 15,
+        "updated_30d": 15
     },
-    "errors": [
-        {
-            "target": "open",
-            "message": "GitHub request failed for search/issues?q=repo%3ANwflower%2Fdsh-chat-import%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID B050:178BEB:13A2B3:14BFDC:6B10DED9 and timestamp 2026-12-03 03:15:37 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "closed",
-            "message": "GitHub request failed for search/issues?q=repo%3ANwflower%2Fdsh-chat-import%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID B120:7A501:144931:1564EB:6B10DEDA and timestamp 2026-12-03 03:15:38 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "created_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3ANwflower%2Fdsh-chat-import%20is%3Aissue%20created%3A2026-11-03T03%3A14%3A37.728Z..2026-12-03T03%3A14%3A37.728Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID B1CA:ED232:12D7BD:13F2F3:6B10DEDB and timestamp 2026-12-03 03:15:40 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "closed_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3ANwflower%2Fdsh-chat-import%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-03T03%3A14%3A37.728Z..2026-12-03T03%3A14%3A37.728Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID B274:331F3C:116296:127FB9:6B10DEDD and timestamp 2026-12-03 03:15:41 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "updated_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3ANwflower%2Fdsh-chat-import%20is%3Aissue%20updated%3A2026-11-03T03%3A14%3A37.728Z..2026-12-03T03%3A14%3A37.728Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID B318:2E92ED:13E597:15010E:6B10DEDE and timestamp 2026-12-03 03:15:42 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        }
-    ],
+    "errors": [],
     "archived": false,
-    "git_cache": {
-        "captured_at": "2026-12-03T03:10:52.934Z",
-        "source_repository": "thundax-lyp/dsh-plugin-meta",
-        "path": "data/GIT-META.jsonl",
-        "errors_path": "data/GIT-ERRORS.jsonl",
-        "commit_sha": "c831b539d6fa5eea016f32454337d0e4dd0ee9df",
-        "blob_sha": "d607d966c345e418e46a5625bda37d6614f893c5",
-        "errors_blob_sha": "94c24116e60968628407c7548917c0256dd4932d",
-        "latest_error": null
-    },
     "npm": {
         "package_name": "dsh-chat-import",
-        "captured_at": "2026-11-29T17:55:07.315Z",
-        "window_start": "2026-10-30",
-        "window_end": "2026-11-28",
-        "downloads_30d": 21683,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-30:2026-11-28/dsh-chat-import",
+        "captured_at": "2026-12-09T21:11:00.353Z",
+        "window_start": "2026-11-09",
+        "window_end": "2026-12-08",
+        "downloads_30d": 19480,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-09:2026-12-08/dsh-chat-import",
         "error": null,
         "publication": {
             "first_published_at": "2026-08-13T15:36:11.097Z",
-            "captured_at": "2026-11-29T17:55:07.315Z",
+            "captured_at": "2026-12-09T21:11:00.353Z",
             "source_url": "https://registry.npmjs.org/dsh-chat-import",
             "error": null,
-            "latest_version": "0.26.9",
-            "latest_published_at": "2026-11-23T12:36:13.631Z",
+            "latest_version": "0.26.10",
+            "latest_published_at": "2026-12-09T16:04:42.465Z",
             "latest_error": null
         }
     }

@@ -2,17 +2,17 @@
 
 [返回分类](../../views/categories/INFRASTRUCTURE.md) · [返回首页](../../../README.md)
 
-源码版本：[427b52a](https://github.com/sandbaseai/sandbase-harness/tree/427b52a96a5309ca23268407f85c237468ab6a4e)
+源码版本：[58d4800](https://github.com/sandbaseai/sandbase-harness/tree/58d48004631a432ef98278f6ec688afc3b58ca36)
 
 <!-- BEGIN META -->
-[![GitHub ★ 636](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=636&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/sandbaseai/sandbase-harness)
+[![GitHub ★ 643](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=643&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/sandbaseai/sandbase-harness)
 <!-- END META -->
 
-> **功能**：本地优先的 Agent 运行时，管理持久会话、工具、记忆、凭据、审计与控制台
+> **功能**：从 DSH 通过 stdio MCP 调用独立的持久 Agent 会话、工作状态与产物。
 
-> **亮点**：[Q01](#research-q01) 将会话和产物管理集中到独立运行时；[Q02](#research-q02) 提供真实MCP到会话API桥接。其贡献是资源管理和接入组织，模型推理与MCP协议不是本项目原创。
+> **亮点**：明确活动 profile 装配路径，并将运行事件、状态与产物分开。[Q01](#research-q01) [Q02](#research-q02)
 
-> **主要限制**：[Q02](#research-q02) 的idle和文本回传不等于研究报告验收。[Q03](#research-q03) 本地provider非强隔离且路径写入有末端悬空链接边界，不应对任意仓库开放执行。
+> **主要限制**：流末、等待状态、真实权限与业务交付是不同阶段。自托管边界依赖实际 worker。[Q02](#research-q02) [Q03](#research-q03)
 
 **本文目录**
 
@@ -26,11 +26,10 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 相比单次脚本 worker，运行时改变哪种交付责任？](#detail-section-11)
-  - [Q02 · MCP 如何创建、运行及返回会话，idle代表什么？](#detail-section-12)
-  - [Q03 · 本地 sandbox 是否足以执行不可信仓库内容？](#detail-section-13)
-  - [Q04 · 如何计量部署、调用与人工验收成本并给出采用判断？](#detail-section-14)
-  - [Q05 · 版本绑定报告契约能否使其成为可验收研究 worker？](#detail-section-15)
+  - [Q01 · DSH 调用的哪一层真的改变了？](#detail-section-11)
+  - [Q02 · 怎样知道会话有交付或仍在等待？](#detail-section-12)
+  - [Q03 · 新 worker 接线是否意味着取消审批或隔离？](#detail-section-13)
+  - [Q04 · 谁有理由测试，怎样接受或撤回？](#detail-section-14)
 
 <a id="detail-section-1"></a>
 
@@ -40,9 +39,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：需要持久会话、产物查询与停止接口的Agent开发者，可以用它替代自行拼装脚本worker管理层；DSH通过示例MCP桥连接独立运行时。
+> **用途**：开发者希望委托一段可追问、有结构化产物的工作并人工验收。
 
-简单基线是固定只读目录中的单次worker脚本，写报告后由父编排者读取并验收。若没有恢复与管理需求，引入独立服务可能增加负担。
+单次脚本执行任务，以人工文件及版本记录处理后续。
 
 <a id="detail-section-3"></a>
 
@@ -52,69 +51,63 @@
 
 | 能力 | 主要用途 | 使用条件与边界 |
 | --- | --- | --- |
-| MCP会话管理 | 创建、运行、查询和停止worker会话 | 需已运行服务，不自带报告验收 |
-| 产物列表 | 回收会话输出线索 | 文件存在不证明研究合格 |
-| 本地provider | 可信开发任务执行 | 同用户子进程，非强隔离 |
+| 会话操作 | 创建、追问、查看或停止 | 独立服务可达，停止语义限当前回合 |
+| 产物列表 | 核对结果引用 | 还需实际业务验收 |
+| worker 转接 | 处理满足守卫的待结果调用 | 作用于实际配置与基础设施 |
 
 #### 启动与依赖
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
 | --- | --- | --- | --- |
-| Node22+ 与本地独立服务 | 必需 | 运行会话API及控制台 | MCP不是自行启动全部任务环境 |
-| 模型供应商密钥与匹配Agent模型 | 生成必需 | 实际执行模型轮次 | 保存配置可能需重启，错误模型ID会失败 |
-| MCP客户端与正确URL/API key | MCP接入必需 | 上层调用会话接口 | 先核对已知session，勿盲目重建重跑 |
-| 可验证隔离后端 | 执行不可信内容才必需 | 限制代码副作用 | 本地provider不满足强隔离，停止执行 |
+| 可用 DSH 与 MCP 客户端 | 接入必需 | 创建子进程 | 继续脚本 |
+| 运行时与模型 | 执行必需 | 维持会话、产出结果 | 保留人工记录 |
+| 按实际校验的 worker | 自托管需用 | 处理工作项 | 先隔离有限测试 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
 | --- | --- | --- |
-| 部署 | 开发者从核实源码构建服务并配置模型 | 模型与供应商匹配，设置生效后再接入 |
-| 建会话 | 编排者选择Agent并保存session_id | 后续可查询同一资源 |
-| 运行 | MCP发送消息并回收流文本 | idle仅代表状态，仍检查产物和任务完成 |
-| 验收 | 父端核对固定提交、报告和证据 | 不合格补查，中断先查询再决定重试 |
+| 准备 | 开发者开隔离运行时和 profile | 完成握手 |
+| 验证 | 跑良性样例并核对产物 | 结果可信而可验收 |
+| 退出 | 核对会话停止及环境 | 不确定则用原脚本 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
 | --- | --- | --- | --- |
-| 首次使用 | 模型账户、服务与存储，金额未知 | 构建、设置与接口核对 | 未安装运行目标代码 |
-| 持续使用 | 父端和worker端模型调用及服务资源 | 逐题验收与运行时维护 | 并发吞吐和总token未知 |
-| 失败恢复 | 重试可能再次消耗模型 | 查询已知会话、核对产物与副作用 | 连接失败不证明任务未执行 |
-| 退出 | 保留会话和报告存储 | 停止服务并回收状态 | 需自行保全实际产物 |
+| 首次 | 宿主和独立服务 | 安装及策略确认 | 耗时未知 |
+| 持续 | 模型及执行资源 | 核对产物 | 实际净收益未测 |
+| 恢复 | 维持原脚本和文件 | 检查待处理与停止 | 未测试真实恢复 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
 | --- | --- | --- |
-| 会话调用 | MCP真实映射创建/运行/查询/停止 | 审批、预算与所有终态边界 |
-| 研究交付 | 可返回文本与列产物 | 固定版本和逐题报告合格性 |
-| 执行隔离 | 本地目录路径约束可查 | 不支持将其视为强隔离 |
-| 成本 | 独立worker模型调用机制存在 | 主端及总token节省幅度 |
+| 会话 | 可创建、查看和停止 | 部署可靠性 |
+| 产物 | 可查询列表 | 可用性和完整度 |
+| 执行转接 | worker 待结果和回执检查 | 隔离强度及重试 |
 
-> **思考**：[Q02](#research-q02) 的idle和文本回传不等于研究报告验收。[Q03](#research-q03) 本地provider非强隔离且路径写入有末端悬空链接边界，不应对任意仓库开放执行。
+> **思考**：流末、等待状态、真实权限与业务交付是不同阶段。自托管边界依赖实际 worker。[Q02](#research-q02) [Q03](#research-q03)
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q01](#research-q01) 将会话和产物管理集中到独立运行时；[Q02](#research-q02) 提供真实MCP到会话API桥接。其贡献是资源管理和接入组织，模型推理与MCP协议不是本项目原创。
+> **亮点**：明确活动 profile 装配路径，并将运行事件、状态与产物分开。[Q01](#research-q01) [Q02](#research-q02)
 
-[Q02](#research-q02) MCP handler与SDK分离，方便替换客户端和记录会话；但全量events数组会随长任务增长，idle不是成果判断。[Q03](#research-q03) local-provider明确非强隔离，已查写入边界不可据sandbox命名忽略。
+MCP 生命周期、持久会话、worker 回执和实际权限按各层解释。[Q01](#research-q01) [Q02](#research-q02) [Q03](#research-q03)
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-[Q02](#research-q02) 的idle和文本回传不等于研究报告验收。[Q03](#research-q03) 本地provider非强隔离且路径写入有末端悬空链接边界，不应对任意仓库开放执行。
+流末、等待状态、真实权限与业务交付是不同阶段。自托管边界依赖实际 worker。[Q02](#research-q02) [Q03](#research-q03)
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-[Q04](#research-q04) 建议先观察，只用可信只读输入评估会话回收与产物接口；报告不绑定固定提交或结果未知时停止并回到单次脚本加人工验收。
-
-最小验证选五个不同机制的仓库，比较当前文本回传与版本绑定结构交付，在相同报告标准下记录父端阅读token、worker额外token、补证次数和漏放错误。必须同时计算两端与重试总量；如果worker为了结构重复输出大量材料、父端仍需重查全部源码，或者完整报告质量下降，就否定省token假设。现有MCP只提供会话调用基础，报告契约、验收链及并发负载保障均不能计入当前能力。 具体见 [Q05](#research-q05)。
+先用公开文档报告比较原脚本和隔离环境中的持久会话。[Q04](#research-q04)
 
 <a id="detail-section-7"></a>
 
@@ -122,18 +115,18 @@
 
 **核查状态**：已检查源码。
 
-会话MCP适配与本地provider边界有固定源码依据；全部后端、安全隔离、并发吞吐与交付效果未验收。版本绑定研究契约仅为未验证假设。
+固定源码验证 DSH 装配、会话工具与 worker 边界，旧完整工作树不在缓存，未跑宿主。
 
-- 已检查：作者 README、包清单、源码路径 README.md、package.json、examples/deepseek-harness/cordis.yml、src/mcp/server.ts、src/sdk/client.ts、src/sandbox/local-provider.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 package.json、examples/deepseek-harness/cordis.yml、tsdown.config.ts、src/mcp/index.ts、examples/deepseek-harness/README.md、src/mcp/server.ts、src/core/session/parked-calls.ts、src/strategy/default-strategy.ts、src/core/session/tool-result-admission.ts、src/sandbox/self-hosted-provider.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：固定427b52a96a5309ca23268407f85c237468ab6a4e，检查README、package、DSH桥、MCP handler、SDK chat和本地provider关键路径；不声称全面审计运行时、审批和全部后端。
-- 下一步：仅固定源码核查。未构建、运行服务、调用模型或执行仓库代码；未验证并发、安全隔离与报告效果。
+- 边界：固定根包 DSH 接线及当前 worker 代表路径；旧版用最后正式报告作对照，未运行。不将权限枚举写作实际配置。
+- 下一步：在无真实凭证的独立环境检查握手、运行、产物、停止及设置。
 
 **分析版本**
 
 - **仓库**：[sandbaseai/sandbase-harness](https://github.com/sandbaseai/sandbase-harness)
-- **版本号**：0.3.8（[固定提交 427b52a](https://github.com/sandbaseai/sandbase-harness/tree/427b52a96a5309ca23268407f85c237468ab6a4e)）
-- **版本日期**：2026-10-12（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：0.3.8（[固定提交 58d4800](https://github.com/sandbaseai/sandbase-harness/tree/58d48004631a432ef98278f6ec688afc3b58ca36)）
+- **版本日期**：2026-11-18（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -141,11 +134,9 @@
 
 <a id="innovation"></a>
 
-可以推导未验证的研究交付适配层。保留现有会话管理，在结果里增加固定仓库提交、问题/答案/证据、材料摘要与报告位置，并将父端逐题决定和交付摘要绑定。相对现在只返回文本和最后事件，增量是让脚本预查版本、文件和覆盖关系，父模型只检查逐题语义与关键依赖，而不重做材料整理。
+同一持久会话可能降低需要追问的报告交付成本，须对照脚本与验收。[Q04](#research-q04)
 
-最小验证选五个不同机制的仓库，比较当前文本回传与版本绑定结构交付，在相同报告标准下记录父端阅读token、worker额外token、补证次数和漏放错误。必须同时计算两端与重试总量；如果worker为了结构重复输出大量材料、父端仍需重查全部源码，或者完整报告质量下降，就否定省token假设。现有MCP只提供会话调用基础，报告契约、验收链及并发负载保障均不能计入当前能力。 具体见 [Q05](#research-q05)。
-
-仅固定源码核查。未构建、运行服务、调用模型或执行仓库代码；未验证并发、安全隔离与报告效果。
+在无真实凭证的独立环境检查握手、运行、产物、停止及设置。
 
 <a id="detail-section-9"></a>
 
@@ -154,111 +145,57 @@
 <details>
 <summary>工程统计</summary>
 
+仅统计 Markdown 和指定的 JavaScript／TypeScript 扩展名；Python 等其他语言不纳入，表格不代表全语言代码规模。
+
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 57 | 18527 | — | — | 234498 |
-| .ts | source | 300 | 73434 | 50230 | 18180 | — |
-| .tsx | source | 67 | 15191 | 13896 | 591 | — |
-| .md | test | 10 | 3017 | — | — | 16861 |
-| .md | example | 5 | 547 | — | — | 3354 |
+| .md | source | 125 | 54847 | — | — | 448414 |
+| .ts | source | 308 | 77943 | 53140 | 19568 | — |
+| .tsx | source | 68 | 15278 | 13976 | 593 | — |
+| .md | test | 11 | 3413 | — | — | 18609 |
+| .md | example | 5 | 561 | — | — | 3495 |
 | .mjs | example | 6 | 524 | 368 | 117 | — |
-| .mjs | source | 3 | 379 | 309 | 42 | — |
-| .ts | test | 399 | 82980 | 64229 | 10002 | — |
-| .tsx | test | 26 | 5563 | 4674 | 331 | — |
+| .mjs | source | 4 | 444 | 368 | 45 | — |
+| .ts | test | 423 | 88651 | 68774 | 10657 | — |
+| .ts | example | 1 | 23 | 21 | 1 | — |
+| .tsx | test | 27 | 5683 | 4784 | 334 | — |
 
 </details>
 
 **活跃度**
 
-[![近30天新建 136](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=136&color=737b86&logo=github)](https://github.com/sandbaseai/sandbase-harness/issues?q=is%3Aissue+created%3A2026-09-27T08%3A34%3A14.025Z..2026-10-27T08%3A34%3A14.025Z) [![近30天关闭 141](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=141&color=737b86&logo=github)](https://github.com/sandbaseai/sandbase-harness/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-09-27T08%3A34%3A14.025Z..2026-10-27T08%3A34%3A14.025Z)
+[![Issue 未关闭 1](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=1&color=737b86&logo=github)](https://github.com/sandbaseai/sandbase-harness/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 0](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=0&color=737b86&logo=github)](https://github.com/sandbaseai/sandbase-harness/issues?q=is%3Aissue+created%3A2026-11-10T03%3A23%3A35.372Z..2026-12-10T03%3A23%3A35.372Z) [![近30天关闭 0](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=0&color=737b86&logo=github)](https://github.com/sandbaseai/sandbase-harness/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-10T03%3A23%3A35.372Z..2026-12-10T03%3A23%3A35.372Z)
 
-暂未获取：Issue 未关闭。
 
-统计日期：2026-10-27。
+
+统计日期：2026-12-10。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：开发者能否把持久会话交给独立运行时并通过MCP回收可验收研究结果？
+**插件研究总目标**：核对 DSH 装配、持久会话和执行权限边界。
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 相比单次脚本 worker，运行时改变哪种交付责任？
+### Q01 · DSH 调用的哪一层真的改变了？
 
-**研究主题**：场景与需求、贡献与相对优势
+**研究主题**：场景与需求、功能与机制、贡献与相对优势
 
 #### 完整回答
 
-对象是已经有模型密钥、需要保存多轮任务状态和回收产物的开发者。简单基线是启动一个脚本 worker，传入提示与目录，等进程退出后读文件；SandBase 把会话创建、模型执行、产物清单和停止接口放进本地运行时，再通过 MCP 给上层编排者调用。其增量是可查询的会话资源接口和统一管理，不是新的模型算法，也不能把任务输出直接视为通过验收。
-
-根包是 private managed-agents 运行时，公开声明的 DSH bundle 只是插入 dsh-mcp-client 的示例配置，让 DSH 连接已存在的独立服务。主要条目应按带 DSH 适配的运行时工具理解，而不是所有能力都在宿主进程内的原生插件。README 警告 npm 同名包不是本项目；因此不能按名称直接安装未核实 npm 包。
+与旧报告相同，DSH 从 profile 内装配 stdio MCP，再由独立 SandBase 运行时持有代理及会话。新版补丁直接从活动 profile 取包入口，需要宿主提供 profileContext；构建从独立 MCP 源生成。与脚本一次执行相比，同一运行时有会话、独立状态和产物入口。根清单仍写 0.3.8 且 private，不能从相同版本号推断原 npm 包具备固定源码的现有能力。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[README.md:15-46](https://github.com/sandbaseai/sandbase-harness/blob/427b52a96a5309ca23268407f85c237468ab6a4e/README.md#L15-L46)
+**依据 1 · 源码核查**：[package.json:1-31](https://github.com/sandbaseai/sandbase-harness/blob/58d48004631a432ef98278f6ec688afc3b58ca36/package.json#L1-L31)
 
-作者定位独立运行时并列会话、工具和控制台。
-
-<details>
-<summary>查看原文（32行）</summary>
-
-```text
-A local-first runtime for AI agents. Sessions, sandboxed tools, memory,
-credentials, audit trails, and a built-in Console — all running on your
-machine or in your own infrastructure.
-
-![SandBase Harness architecture](docs/assets/sandbase-harness-architecture.svg)
-
-## Why
-
-Agent SDKs handle the model loop. Production agents need more: persistent
-sessions, tool governance, sandbox boundaries, credential handling, memory,
-auditability, and a UI for humans to inspect what happened. `managed-agents`
-is that runtime layer — not a visual workflow builder and not another model SDK.
-
-| Need | What Harness provides |
-| --- | --- |
-| Run generated code safely | Local, Docker, Kubernetes, and self-hosted worker sandboxes |
-| Inspect long-running agents | Persistent sessions, resumable event streams, audit, and replay |
-| Control tool access | MCP toolsets, credential vaults, permission policies, and approvals |
-| Operate any model | OpenAI, Anthropic, MiniMax, and OpenAI-compatible providers, including DeepSeek V4 |
-| Keep infrastructure yours | Local-first SQLite and file storage with no required hosted control plane |
-
-## Features
-
-- Claude Managed Agents-style `/v1` API and local Console
-- SQLite metadata by default for agents, sessions, environments, credential
-  vaults, memory stores, files, skills, and API keys — local file/skill bytes
-  in the workspace state directory
-- Resumable Server-Sent Events for session replay and debugging
-- One active model provider boundary configured through Settings V2
-- Sandbox backends: local process, Docker (per-session containers), Kubernetes
-  (kubectl exec/cp), self-hosted worker queue
-- MCP toolsets, permission policies, built-in tools, and skill packages
-```
-
-</details>
-
-**依据 2 · 源码核查**：[README.md:97-100](https://github.com/sandbaseai/sandbase-harness/blob/427b52a96a5309ca23268407f85c237468ab6a4e/README.md#L97-L100)
-
-明确 npm 同名包不是本项目。
-
-```text
-The unscoped `managed-agents` name on npm is not this project. Until an
-official scoped package is announced in this repository, install only from the
-tagged GitHub source release shown above. Do not run `npx managed-agents` or
-`npm install managed-agents`.
-```
-
-**依据 3 · 源码核查**：[package.json:1-29](https://github.com/sandbaseai/sandbase-harness/blob/427b52a96a5309ca23268407f85c237468ab6a4e/package.json#L1-L29)
-
-private、CLI及DSH示例bundle入口。
+当前包版本、私有属性及 DSH 声明。
 
 <details>
-<summary>查看原文（29行）</summary>
+<summary>查看原文（31行）</summary>
 
 ```text
 {
@@ -290,13 +227,15 @@ private、CLI及DSH示例bundle入口。
   "bin": {
     "managed-agents": "dist/index.js",
     "managed-agents-mcp": "dist/mcp/index.js"
+  },
+  "main": "./dist/index.js",
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[examples/deepseek-harness/cordis.yml:1-13](https://github.com/sandbaseai/sandbase-harness/blob/427b52a96a5309ca23268407f85c237468ab6a4e/examples/deepseek-harness/cordis.yml#L1-L13)
+**依据 2 · 源码核查**：[examples/deepseek-harness/cordis.yml:1-13](https://github.com/sandbaseai/sandbase-harness/blob/58d48004631a432ef98278f6ec688afc3b58ca36/examples/deepseek-harness/cordis.yml#L1-L13)
 
-DSH桥通过stdio MCP连接本地独立服务。
+宿主装配和实际产物路径。
 
 <details>
 <summary>查看原文（13行）</summary>
@@ -310,7 +249,7 @@ DSH桥通过stdio MCP连接本地独立服务。
         transport: stdio
         command: node
         args:
-          - !!js dshHomePath('profiles/web/node_modules/managed-agents/dist/mcp/index.js')
+          - !!js profileContext.dir + '/node_modules/managed-agents/dist/mcp/index.js'
         env:
           MANAGED_AGENTS_URL: !!js process.env.MANAGED_AGENTS_URL ?? 'http://127.0.0.1:3000'
           MANAGED_AGENTS_API_KEY: !!js process.env.MANAGED_AGENTS_API_KEY ?? ''
@@ -319,34 +258,104 @@ DSH桥通过stdio MCP连接本地独立服务。
 
 </details>
 
+**依据 3 · 源码核查**：[tsdown.config.ts:4-15](https://github.com/sandbaseai/sandbase-harness/blob/58d48004631a432ef98278f6ec688afc3b58ca36/tsdown.config.ts#L4-L15)
+
+构建目标对应源码。
+
+<details>
+<summary>查看原文（12行）</summary>
+
+```text
+export default defineConfig([
+  {
+    entry: { index: 'src/index.ts', 'mcp/index': 'src/mcp/index.ts' },
+    format: ['esm'],
+    dts: true,
+    sourcemap: true,
+    clean: true,
+    platform: 'node',
+    target: 'node22',
+    outExtensions: () => ({ js: '.js', dts: '.d.ts' }),
+    banner: { js: '#!/usr/bin/env node' },
+  },
+```
+
+</details>
+
+**依据 4 · 源码核查**：[src/mcp/index.ts:1-13](https://github.com/sandbaseai/sandbase-harness/blob/58d48004631a432ef98278f6ec688afc3b58ca36/src/mcp/index.ts#L1-L13)
+
+标准输入输出入口。
+
+<details>
+<summary>查看原文（13行）</summary>
+
+```text
+import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
+import { createManagedAgentsMcpServer } from './server.js';
+
+async function main(): Promise<void> {
+  const server = createManagedAgentsMcpServer();
+  await server.connect(new StdioServerTransport());
+  process.stderr.write('sandbase-harness MCP server connected over stdio\n');
+}
+
+main().catch((error) => {
+  process.stderr.write(`sandbase-harness MCP server failed: ${String(error)}\n`);
+  process.exitCode = 1;
+});
+```
+
+</details>
+
+**依据 5 · 作者声明**：[examples/deepseek-harness/README.md:84-94](https://github.com/sandbaseai/sandbase-harness/blob/58d48004631a432ef98278f6ec688afc3b58ca36/examples/deepseek-harness/README.md#L84-L94)
+
+作者区分旧固定版与当前 profile 装载。
+
+<details>
+<summary>查看原文（11行）</summary>
+
+```text
+For Desktop or a custom profile, build the current source from `main` instead
+of `v0.3.8`, then add that checkout to the intended profile. The source bundle
+resolves its MCP entry from DSH's active `profileContext.dir`, so each profile
+uses its own installed package. A clean profile needs neither a global
+`npm link` nor a custom `PATH` entry. Use the same profile for installation and
+launch; for Desktop, initialize its profile in the app and quit it before
+running `dsh plugin --profile desktop add -w ../sandbase-harness`.
+This profile-aware bundle requires a DSH launcher that provides
+`profileContext` (verified against `0.2.0-rc.2`).
+
+DSH receives these tools under its stable MCP namespace:
+```
+
+</details>
+
 #### 缺口
 
-- 没有同任务脚本worker与运行时的恢复、运维和交付对照。
-  **影响**：不能确认多一层会话管理带来净收益。
-  **进一步探讨**：固定需要恢复的仓库研究任务，比较故障后回收完整报告、恢复次数和维护时间。
+- 未从旧工作树逐文件比较，也没有实装新版。
+  **影响**：升级后宿主、构建和运行时容易混淆。
+  **进一步探讨**：验证同一独立 profile 构建、握手和工具状态。
 
 <a id="research-q02"></a>
 
 <a id="detail-section-12"></a>
 
-### Q02 · MCP 如何创建、运行及返回会话，idle代表什么？
+### Q02 · 怎样知道会话有交付或仍在等待？
 
-**研究主题**：功能与机制、缺陷与关键质疑
+**研究主题**：功能与机制、工程质量与复用、缺陷与关键质疑
 
 #### 完整回答
 
-createManagedAgentsMcpServer 使用 ManagedAgentsClient 指向配置 URL 和 API key，注册列Agent、建会话、运行、查询、列产物和停止入口。run_session 调用 SDK sessions.chat，累积全部流事件与 delta，返回 session_id、拼接文本、最后事件类型和事件数。SDK 的 chat 实际发消息并遍历事件，到 session.status_idle 或 session.status_terminated 即返回。
-
-因此 idle 是一轮停止流转的状态，不证明仓库问题全答完、证据有效、报告符合约定或产物可独立复现。MCP返回没有专用报告 schema、提交摘要或逐题验收决定。客户端一次等整个流结束且将事件保存在数组，长任务事件量会增加内存；中途连接失败时上层必须按已有session_id查询，不能未经确认就另建会话重跑。stop 工具描述保留sandbox以继续下一消息，也不是删除产物或撤销外部副作用。
+runSession 收集服务端事件和文字，返回流末事件类型和计数；它不验收业务输出。另有 getSession、listArtifacts 和 stopSession，每项由 SDK 转发。停止一个回合与销毁运行时或沙箱分开，idle 也不证明产物满足交付要求。新 worker 可以令运行停在等待结果；MCP 的基本包装没有因此成为工作队列或验收 UI。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/mcp/server.ts:28-63](https://github.com/sandbaseai/sandbase-harness/blob/427b52a96a5309ca23268407f85c237468ab6a4e/src/mcp/server.ts#L28-L63)
+**依据 1 · 源码核查**：[src/mcp/server.ts:28-73](https://github.com/sandbaseai/sandbase-harness/blob/58d48004631a432ef98278f6ec688afc3b58ca36/src/mcp/server.ts#L28-L73)
 
-handler映射会话API，run只拼接delta并回末事件。
+流消费、状态、产物和停止分别调用 SDK。
 
 <details>
-<summary>查看原文（36行）</summary>
+<summary>查看原文（46行）</summary>
 
 ```text
 export function createManagedAgentsMcpHandlers(client: ManagedAgentsMcpClient) {
@@ -385,18 +394,8 @@ export function createManagedAgentsMcpHandlers(client: ManagedAgentsMcpClient) {
       return client.sessions.stop(sessionId);
     },
   };
-```
+}
 
-</details>
-
-**依据 2 · 源码核查**：[src/mcp/server.ts:66-119](https://github.com/sandbaseai/sandbase-harness/blob/427b52a96a5309ca23268407f85c237468ab6a4e/src/mcp/server.ts#L66-L119)
-
-实际MCP注册与服务配置。
-
-<details>
-<summary>查看原文（54行）</summary>
-
-```text
 export function createManagedAgentsMcpServer(options: {
   client?: ManagedAgentsMcpClient;
   baseUrl?: string;
@@ -405,27 +404,18 @@ export function createManagedAgentsMcpServer(options: {
   const client = options.client ?? new ManagedAgentsClient({
     baseUrl: options.baseUrl ?? process.env.MANAGED_AGENTS_URL ?? 'http://127.0.0.1:3000',
     apiKey: options.apiKey ?? process.env.MANAGED_AGENTS_API_KEY,
-  });
-  const handlers = createManagedAgentsMcpHandlers(client);
-  const server = new McpServer({ name: 'sandbase-harness', version: '0.1.0' });
+```
 
-  server.registerTool('list_agents', {
-    description: 'List agents available in the connected SandBase managed-agents runtime.',
-  }, async () => result(await handlers.listAgents()));
+</details>
 
-  server.registerTool('create_session', {
-    description: 'Create a SandBase managed-agents session for an agent.',
-    inputSchema: {
-      agent: z.string().describe('Agent id, for example agent_assistant'),
-      environment_id: z.string().optional().describe('Optional environment id'),
-      title: z.string().optional().describe('Optional session title'),
-    },
-  }, async ({ agent, environment_id, title }) => result(await handlers.createSession({
-    agent,
-    environmentId: environment_id,
-    title,
-  })));
+**依据 2 · 源码核查**：[src/mcp/server.ts:95-119](https://github.com/sandbaseai/sandbase-harness/blob/58d48004631a432ef98278f6ec688afc3b58ca36/src/mcp/server.ts#L95-L119)
 
+MCP 实际参数和工具说明。
+
+<details>
+<summary>查看原文（25行）</summary>
+
+```text
   server.registerTool('run_session', {
     description: 'Send a message to a session and wait until its streamed turn becomes idle.',
     inputSchema: {
@@ -455,184 +445,225 @@ export function createManagedAgentsMcpServer(options: {
 
 </details>
 
-**依据 3 · 源码核查**：[src/sdk/client.ts:877-884](https://github.com/sandbaseai/sandbase-harness/blob/427b52a96a5309ca23268407f85c237468ab6a4e/src/sdk/client.ts#L877-L884)
+**依据 3 · 源码核查**：[src/core/session/parked-calls.ts:84-98](https://github.com/sandbaseai/sandbase-harness/blob/58d48004631a432ef98278f6ec688afc3b58ca36/src/core/session/parked-calls.ts#L84-L98)
 
-chat在idle或terminated退出。
+运行时保存等待状态。
+
+<details>
+<summary>查看原文（15行）</summary>
 
 ```text
-  async *chat(id: string, text: string): AsyncIterable<StreamedEvent> {
-    const stream = this.message(id, text);
-    for await (const event of stream) {
-      yield event;
-      if (event.type === 'session.status_idle' || event.type === 'session.status_terminated') {
-        return;
-      }
+        | undefined;
+      if (block) parked.push({ eventId: event.id, blockId: block.id, parkedAt: event.createdAt });
+      continue;
     }
+    if (event.type !== 'agent.tool_use' && event.type !== 'agent.mcp_tool_use') continue;
+    const block = event.content?.find((item) => item.type === 'tool_use') as
+      | { type: 'tool_use'; id: string; requires_confirmation?: boolean }
+      | undefined;
+    if (block && (block.requires_confirmation || event.metadata?.awaiting_tool_result === true)) {
+      parked.push({ eventId: event.id, blockId: block.id, parkedAt: event.createdAt });
+    }
+  }
+
+  return parked.filter((call) => !resolved.has(call.blockId));
+}
 ```
+
+</details>
 
 #### 缺口
 
-- 未沿全部核心任务执行器核对每类idle与审批等待、预算耗尽的映射。
-  **影响**：本轮可确认MCP结果不足业务验收，不能认定所有终止状态均已解释。
-  **进一步探讨**：为需批准、预算耗尽、模型错误和成功产物各取同版事件，核对run返回与查询状态。
+- 未用独立宿主验证等待、产物和停止。
+  **影响**：流末事件可能被误读为交付成功。
+  **进一步探讨**：比较终止事件、服务状态、可读产物与验收。
 
 <a id="research-q03"></a>
 
 <a id="detail-section-13"></a>
 
-### Q03 · 本地 sandbox 是否足以执行不可信仓库内容？
+### Q03 · 新 worker 接线是否意味着取消审批或隔离？
 
-**研究主题**：工程质量与复用、依赖、兼容与流程
+**研究主题**：工程质量与复用、缺陷与关键质疑、依赖、兼容与流程
 
 #### 完整回答
 
-不能按“sandbox”名称推断强隔离。本地provider明确声明 isolatedExecution:false，命令以同一操作系统用户启动；路径工具有工作目录约束，命令字符串内绝对路径不是工具路径映射。源码实际在assertExistingPathInsideWorkDir遇到不存在目标时直接返回，而writeFile随后创建目录并写文件；末端悬空符号链接指向不存在的外部路径时可能绕过现存路径的realpath校验。这是具体实现边界，不是运行验证或泛化全部后端。
-
-适用范围是可信本地开发与隔离资料，不宜直接给任意仓库内容执行权限。README列Docker、Kubernetes和自托管worker并不证明这些后端在本轮已检查；选择它们仍需核对挂载、网络、凭据和资源限制。上层研究worker应先固定只读源码、限定可写交付目录并禁用目标代码执行；若需要执行不可信代码，本轮材料不足以推荐任何后端作为已验收安全环境。
+当前自托管 worker 的部分工具调用在匹配守卫决定后写成待结果事件，再尝试提交队列；队列失败时仍保留等待记录。工具结果仅匹配实际已停放调用，审批型工具与其结果通道不同。自托管网络声明是 best effort，执行隔离取决于 worker 所在基础设施。上一轮出现无审批主张，类型枚举无法证明实际启用策略，因此评估只描述当前实际检查和注册，任何实际审批配置需按宿主和任务单查。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/sandbox/local-provider.ts:4-17](https://github.com/sandbaseai/sandbase-harness/blob/427b52a96a5309ca23268407f85c237468ab6a4e/src/sandbox/local-provider.ts#L4-L17)
+**依据 1 · 源码核查**：[src/strategy/default-strategy.ts:905-945](https://github.com/sandbaseai/sandbase-harness/blob/58d48004631a432ef98278f6ec688afc3b58ca36/src/strategy/default-strategy.ts#L905-L945)
 
-作者明确无VM隔离并标注不适合不可信输出。
+守卫决定、待结果与排队顺序。
 
 <details>
-<summary>查看原文（14行）</summary>
+<summary>查看原文（41行）</summary>
 
 ```text
- * Default execution backend: runs commands as local subprocesses.
- * Working directory: <runtime-data-dir>/sandbox/<session_id>/
+      for (const pendingCall of pendingWorkerToolCalls) {
+        const matches = guarded.decisions.filter(
+          (decision) => decision.toolCallId === pendingCall.toolCallId && decision.name === pendingCall.toolName,
+        );
+        if (matches.length !== 1) continue;
+
+        const authority = guard.takeDecision(matches[0].internalId);
+        if (!authority || !authority.value || typeof authority.value !== 'object' || Array.isArray(authority.value)) continue;
+
+        workerToolCallIds.add(pendingCall.toolCallId);
+        const toolUseEvent = eventLog.append(session.id, {
+          type: 'agent.tool_use',
+          content: [{
+            type: 'tool_use',
+            id: pendingCall.toolCallId,
+            name: pendingCall.toolName,
+            input: authority.value as Record<string, unknown>,
+          }] as ContentBlock[],
+          tokensIn: pendingCall.tokensIn,
+          tokensOut: pendingCall.tokensOut,
+          modelUsed,
+          stopReason: pendingCall.stopReason,
+          // The parked-call marker `parkedCalls` and `validateToolResult` read:
+          // this call waits on a worker's `user.tool_result`, not on a
+          // confirmation. `requires_confirmation` is deliberately absent — the
+          // answer channel is the tool-result, not `user.tool_confirmation`.
+          metadata: { awaiting_tool_result: true },
+        });
+        broadcast(toolUseEvent);
+        // The sandbox instance owns the queue and the event must already be on
+        // the log so the worker's `user.tool_result` resolves the parked call
+        // by its tool_use block id — the same ordering the custom path keeps.
+        try {
+          toolCallSubmitter?.({
+            name: pendingCall.toolName,
+            toolUseId: pendingCall.toolCallId,
+            input: authority.value,
+          });
+        } catch {
+          // Enqueueing is best-effort; the parked event is the record.
+        }
+```
+
+</details>
+
+**依据 2 · 源码核查**：[src/core/session/tool-result-admission.ts:94-118](https://github.com/sandbaseai/sandbase-harness/blob/58d48004631a432ef98278f6ec688afc3b58ca36/src/core/session/tool-result-admission.ts#L94-L118)
+
+已停放调用与其他答复通道分开。
+
+<details>
+<summary>查看原文（25行）</summary>
+
+```text
+ * Resolve a `user.tool_result`'s `tool_use_id` to a parked worker-executed call.
  *
- * No VM-level isolation. File tools are confined to the workspace by path
- * resolution (including symlink-escape checks) and the subprocess environment
- * is reduced to an allowlist. On POSIX hosts that carry the tooling,
- * `execute` additionally wraps each command in OS-level confinement —
- * `sandbox-exec` on macOS, `bubblewrap` on Linux — which denies writes
- * outside the workdir (see `local-isolation.ts`). That is a best-effort
- * seatbelt/namespace boundary, not a kernel VM boundary: a command still runs
- * as the same OS user, can read the host filesystem, and reaches the network
- * subject to the egress policy. This is why the provider keeps
- * `isolatedExecution: false` — suitable for trusted local development, not
- * for running untrusted agent output; use `docker` for that.
+ * Only a builtin `agent.tool_use` carrying the `awaiting_tool_result` marker
+ * qualifies: that is the one call shape this runtime hands to a worker and the
+ * only one a `user.tool_result` may answer. An approval-gated call, an MCP
+ * call, a custom call, and a call the runtime executed all resolve to
+ * nothing — each has its own answer channel and none of them is this one. The
+ * event id is matched before the block id, matching the two-spelling rule the
+ * confirmation and custom-result resolvers already follow.
+ */
+function resolveWorkerToolUse(
+  reference: string,
+  events: SessionEvent[],
+): ToolResultAdmissionTarget | undefined {
+  for (const loggedEvent of events) {
+    if (loggedEvent.type !== 'agent.tool_use') continue;
+    if (loggedEvent.metadata?.awaiting_tool_result !== true) continue;
+    const block = loggedEvent.content?.find((item) => item.type === 'tool_use') as
+      | { type: 'tool_use'; id: string }
+      | undefined;
+    if (!block) continue;
+    if (loggedEvent.id !== reference && block.id !== reference) continue;
+    return { blockId: block.id };
+  }
+  return undefined;
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[src/sandbox/local-provider.ts:312-327](https://github.com/sandbaseai/sandbase-harness/blob/427b52a96a5309ca23268407f85c237468ab6a4e/src/sandbox/local-provider.ts#L312-L327)
+**依据 3 · 源码核查**：[src/sandbox/self-hosted-provider.ts:1120-1141](https://github.com/sandbaseai/sandbase-harness/blob/58d48004631a432ef98278f6ec688afc3b58ca36/src/sandbox/self-hosted-provider.ts#L1120-L1141)
 
-不存在路径跳过realpath，命令使用本地cwd。
+worker 权限基础和网络约束。
 
 <details>
-<summary>查看原文（16行）</summary>
+<summary>查看原文（22行）</summary>
 
 ```text
-  private assertExistingPathInsideWorkDir(fullPath: string, inputPath: string): void {
-    if (!existsSync(fullPath)) return;
+export class SelfHostedSandboxProvider implements SandboxProvider {
+  readonly type = 'self_hosted';
 
-    const realPath = realpathSync(fullPath);
-    const realWorkDir = realpathSync(this.workDir);
-    const isInside = realPath === realWorkDir || realPath.startsWith(`${realWorkDir}${sep}`);
-
-    if (!isInside) {
-      throw new Error(`Path escapes sandbox workspace: ${inputPath}`);
-    }
-  }
-
-  async execute(command: string, options?: ExecOptions): Promise<ExecResult> {
-    const timeout = options?.timeout ?? 300_000; // 5 minutes default
-    const cwd = options?.cwd ? this.resolveInsideWorkDir(options.cwd) : this.workDir;
-    this.assertExistingPathInsideWorkDir(cwd, options?.cwd ?? '.');
+  readonly capabilities = sandboxCapabilities({
+    // Execution happens on infrastructure the user runs; the runtime host is
+    // not the execution host. Whatever isolation the worker applies is outside
+    // this process's knowledge, so from the runtime's perspective the work is
+    // off-host rather than kernel-confined here.
+    isolatedExecution: true,
+    // Files live wherever the worker put them; the queue protocol exposes no
+    // host path back to the runtime.
+    hostFilesystem: false,
+    // The work-item protocol carries no resource-limit fields today.
+    resourceLimits: false,
+    // A `limited` policy installs the same per-session `EgressProxy` the local
+    // provider uses, bound to loopback, and injects its variables into every
+    // work item's `env`. Enforcement is advisory — a worker that ignores proxy
+    // variables egresses freely on its own network — so the provider reports
+    // `best_effort`, never `enforced`: the boundary is what the environment
+    // reaches through, not a wall the worker is confined behind.
+    networkPolicyEnforcement: 'best_effort',
+  });
 ```
 
 </details>
-
-**依据 3 · 源码核查**：[src/sandbox/local-provider.ts:430-436](https://github.com/sandbaseai/sandbase-harness/blob/427b52a96a5309ca23268407f85c237468ab6a4e/src/sandbox/local-provider.ts#L430-L436)
-
-writeFile路径检查后直接创建和写入。
-
-```text
-  async writeFile(path: string, content: string | Buffer): Promise<void> {
-    const fullPath = this.resolveInsideWorkDir(path);
-    const dir = dirname(fullPath);
-    this.assertExistingPathInsideWorkDir(dir, path);
-    this.assertExistingPathInsideWorkDir(fullPath, path);
-    mkdirSync(dir, { recursive: true });
-    writeFileSync(fullPath, content);
-```
 
 #### 缺口
 
-- 未对Docker、Kubernetes与self-hosted后端做相同范围隔离核查。
-  **影响**：不能将本地后端边界泛化，也不能据产品列表认为其他后端安全。
-  **进一步探讨**：先固定实际后端和权限，以只读输入与受限输出检查路径逃逸、凭据和网络边界。
+- 未演练 worker 真实权限、重试和网络阻断。
+  **影响**：源码类型不能代替部署授权与隔离。
+  **进一步探讨**：在干净 worker 上用无副作用任务检查实际设置。
 
 <a id="research-q04"></a>
 
 <a id="detail-section-14"></a>
 
-### Q04 · 如何计量部署、调用与人工验收成本并给出采用判断？
+### Q04 · 谁有理由测试，怎样接受或撤回？
 
-**研究主题**：效果与总成本、采用判断
+**研究主题**：采用判断、效果与总成本、新假设与验证
 
 #### 完整回答
 
-采用单位是一份通过父编排者验收的研究交付，而不是run_session返回一次。需要部署服务、提供模型账户、配置Agent模型、保存工作区和会话状态，并将MCP指向正确运行时。README说明保存供应商设置后要重启，Agent模型ID还需匹配供应商；这说明配置成功不等于任务可跑。现金应包括worker模型、父模型验收、重试、计算和存储；人工应包括报告补证、版本一致性检查和异常会话回收。
-
-建议观察，适合已有多轮独立worker需求且能维护本地服务的开发者先做只读样例评估。相对一次性脚本，会话和产物查询有可解释便利，但当前MCP契约不约束研究交付，本地执行也不是强隔离，无法直接支持把任意仓库交给高并发worker的持续采用。若连接断开后无法确认会话结果、交付不绑定固定版本或必须开放宿主执行权限，停止整合并回到固定目录中的单次只读worker和人工验收。没有实测总token和通过率，不能给出节省百分比。
+需要多次追问并保留结构化产物的开发者可测试一份公开文档摘要，与单次脚本比较。将文字、会话 ID、产物、需求匹配和人工验收耗时逐项记录。另计服务部署、模型、worker 和退出核对成本。若无法核对真实权限、产物或停止，应继续用单次脚本和人工版本记录。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[README.md:50-82](https://github.com/sandbaseai/sandbase-harness/blob/427b52a96a5309ca23268407f85c237468ab6a4e/README.md#L50-L82)
+**依据 1 · 源码核查**：[examples/deepseek-harness/cordis.yml:4-13](https://github.com/sandbaseai/sandbase-harness/blob/58d48004631a432ef98278f6ec688afc3b58ca36/examples/deepseek-harness/cordis.yml#L4-L13)
 
-部署依赖、供应商保存需重启和Agent模型匹配。
+宿主与独立运行时的边界。
 
 <details>
-<summary>查看原文（33行）</summary>
+<summary>查看原文（10行）</summary>
 
-````text
-## Quick Start
-
-Requirements: Node.js 22+, npm 10+, and a model provider API key (OpenAI,
-Anthropic, MiniMax, or any OpenAI-compatible endpoint). Docker is optional and
-only needed for Docker-backed sandboxes.
-
-```bash
-git clone --branch v0.3.8 --depth 1 https://github.com/sandbaseai/sandbase-harness.git
-cd sandbase-harness
-npm ci
-npm run build
-mkdir ../my-agents && cd ../my-agents
-node ../sandbase-harness/dist/index.js init
-node ../sandbase-harness/dist/index.js start
+```text
+      config:
+        serverName: sandbase
+        transport: stdio
+        command: node
+        args:
+          - !!js profileContext.dir + '/node_modules/managed-agents/dist/mcp/index.js'
+        env:
+          MANAGED_AGENTS_URL: !!js process.env.MANAGED_AGENTS_URL ?? 'http://127.0.0.1:3000'
+          MANAGED_AGENTS_API_KEY: !!js process.env.MANAGED_AGENTS_API_KEY ?? ''
+        failOnStartupError: true
 ```
-
-`init` writes a workspace into the directory you run it from: an agent, a skills
-folder, and `config.yaml`, whose provider reference is the `${OPENAI_API_KEY}`
-environment variable. `start` serves the API and the Console on
-<http://127.0.0.1:3000>.
-
-Two steps finish the setup, both on **Settings > Setup** at
-<http://127.0.0.1:3000/dashboard>:
-
-1. **The provider.** Paste your API key into the provider form and save. The page
-   then reports that the saved configuration is not active yet, so restart the
-   runtime — stop it with Ctrl+C and run the `start` command again, or use the
-   restart button. A saved setting only takes effect at startup. If your provider
-   is not in the list, choose the OpenAI-compatible vendor and set its base URL.
-2. **The model.** In the **Agent models** panel, set the model ID your provider
-   actually serves — `deepseek-chat` for DeepSeek, for example. An agent carries
-   its own model ID, so the `gpt-4o` that `init` writes is not valid for every
-   provider, and a wrong ID fails the turn with `model_not_found`.
-````
 
 </details>
 
-**依据 2 · 源码核查**：[src/mcp/server.ts:40-61](https://github.com/sandbaseai/sandbase-harness/blob/427b52a96a5309ca23268407f85c237468ab6a4e/src/mcp/server.ts#L40-L61)
+**依据 2 · 源码核查**：[src/mcp/server.ts:40-63](https://github.com/sandbaseai/sandbase-harness/blob/58d48004631a432ef98278f6ec688afc3b58ca36/src/mcp/server.ts#L40-L63)
 
-结果与产物查询可用但无验收契约。
+可对照的状态和交付入口。
 
 <details>
-<summary>查看原文（22行）</summary>
+<summary>查看原文（24行）</summary>
 
 ```text
     async runSession(input: { sessionId: string; message: string }) {
@@ -657,93 +688,47 @@ Two steps finish the setup, both on **Settings > Setup** at
     },
     async stopSession(sessionId: string) {
       return client.sessions.stop(sessionId);
+    },
+  };
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[src/sandbox/local-provider.ts:4-17](https://github.com/sandbaseai/sandbase-harness/blob/427b52a96a5309ca23268407f85c237468ab6a4e/src/sandbox/local-provider.ts#L4-L17)
+**依据 3 · 源码核查**：[src/sandbox/self-hosted-provider.ts:1123-1141](https://github.com/sandbaseai/sandbase-harness/blob/58d48004631a432ef98278f6ec688afc3b58ca36/src/sandbox/self-hosted-provider.ts#L1123-L1141)
 
-本地隔离负担限制试用范围。
-
-<details>
-<summary>查看原文（14行）</summary>
-
-```text
- * Default execution backend: runs commands as local subprocesses.
- * Working directory: <runtime-data-dir>/sandbox/<session_id>/
- *
- * No VM-level isolation. File tools are confined to the workspace by path
- * resolution (including symlink-escape checks) and the subprocess environment
- * is reduced to an allowlist. On POSIX hosts that carry the tooling,
- * `execute` additionally wraps each command in OS-level confinement —
- * `sandbox-exec` on macOS, `bubblewrap` on Linux — which denies writes
- * outside the workdir (see `local-isolation.ts`). That is a best-effort
- * seatbelt/namespace boundary, not a kernel VM boundary: a command still runs
- * as the same OS user, can read the host filesystem, and reaches the network
- * subject to the egress policy. This is why the provider keeps
- * `isolatedExecution: false` — suitable for trusted local development, not
- * for running untrusted agent output; use `docker` for that.
-```
-
-</details>
-
-#### 缺口
-
-- 父worker两端token、合格率与并发吞吐未记录。
-  **影响**：无法将模型单价或主端token下降等同总成本下降。
-  **进一步探讨**：用固定仓库和同一验收标准记录父端、worker端、失败补查token以及合格报告数。
-
-<a id="research-q05"></a>
-
-<a id="detail-section-15"></a>
-
-### Q05 · 版本绑定报告契约能否使其成为可验收研究 worker？
-
-**研究主题**：新假设与验证
-
-#### 完整回答
-
-可以推导未验证的研究交付适配层。保留现有会话管理，在结果里增加固定仓库提交、问题/答案/证据、材料摘要与报告位置，并将父端逐题决定和交付摘要绑定。相对现在只返回文本和最后事件，增量是让脚本预查版本、文件和覆盖关系，父模型只检查逐题语义与关键依赖，而不重做材料整理。
-
-最小验证选五个不同机制的仓库，比较当前文本回传与版本绑定结构交付，在相同报告标准下记录父端阅读token、worker额外token、补证次数和漏放错误。必须同时计算两端与重试总量；如果worker为了结构重复输出大量材料、父端仍需重查全部源码，或者完整报告质量下降，就否定省token假设。现有MCP只提供会话调用基础，报告契约、验收链及并发负载保障均不能计入当前能力。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[src/mcp/server.ts:40-58](https://github.com/sandbaseai/sandbase-harness/blob/427b52a96a5309ca23268407f85c237468ab6a4e/src/mcp/server.ts#L40-L58)
-
-当前仅文本/事件与单独产物列表，给出结构契约的直接差距。
+运行基础设施由用户另行承担。
 
 <details>
 <summary>查看原文（19行）</summary>
 
 ```text
-    async runSession(input: { sessionId: string; message: string }) {
-      const events: StreamedEvent[] = [];
-      let text = '';
-      for await (const event of client.sessions.chat(input.sessionId, input.message)) {
-        events.push(event);
-        if (typeof event.delta === 'string') text += event.delta;
-      }
-      return {
-        session_id: input.sessionId,
-        text,
-        terminal_event: events.at(-1)?.type ?? null,
-        event_count: events.length,
-      };
-    },
-    async getSession(sessionId: string) {
-      return client.sessions.get(sessionId);
-    },
-    async listArtifacts(sessionId: string) {
-      return (await client.sessions.artifacts(sessionId)).data;
+  readonly capabilities = sandboxCapabilities({
+    // Execution happens on infrastructure the user runs; the runtime host is
+    // not the execution host. Whatever isolation the worker applies is outside
+    // this process's knowledge, so from the runtime's perspective the work is
+    // off-host rather than kernel-confined here.
+    isolatedExecution: true,
+    // Files live wherever the worker put them; the queue protocol exposes no
+    // host path back to the runtime.
+    hostFilesystem: false,
+    // The work-item protocol carries no resource-limit fields today.
+    resourceLimits: false,
+    // A `limited` policy installs the same per-session `EgressProxy` the local
+    // provider uses, bound to loopback, and injects its variables into every
+    // work item's `env`. Enforcement is advisory — a worker that ignores proxy
+    // variables egresses freely on its own network — so the provider reports
+    // `best_effort`, never `enforced`: the boundary is what the environment
+    // reaches through, not a wall the worker is confined behind.
+    networkPolicyEnforcement: 'best_effort',
+  });
 ```
 
 </details>
 
 #### 缺口
 
-- 结构交付能否在保持逐题质量时减少父端及总token。
-  **影响**：不能预先承诺节省比例或说MCP天然压缩研究成本。
-  **进一步探讨**：五仓库同条件盲验并完整计量双方与重试，质量门槛下降即失败。
+- 未验证跨环境成本和业务接受率。
+  **影响**：新增部署可能抵消追问节时。
+  **进一步探讨**：与同一公开样本的脚本及人工审阅实测。
 
 [返回分类](../../views/categories/INFRASTRUCTURE.md) · [返回首页](../../../README.md)

@@ -1,18 +1,18 @@
-# dsh-agy-link
+# DSH AGY Link
 
 [返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)
 
-源码版本：[b8962ba](https://github.com/amlyczz/dsh-agy-link/tree/b8962bae920959ede88edb38c890daf66e65ac17)
+源码版本：[50aee3e](https://github.com/amlyczz/dsh-agy-link/tree/50aee3e1efe6fb2ea2343d686ffa17d8e124d66c)
 
 <!-- BEGIN META -->
-[![GitHub ★ 269](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=269&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/amlyczz/dsh-agy-link) [![npm 30d 44,251](https://img.shields.io/static/v1?label=npm+30d&message=44%2C251&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-agy-link) [![最新发布 2026-11-29](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-29&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-agy-link)
+[![GitHub ★ 317](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=317&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/amlyczz/dsh-agy-link) [![npm 30d 49,506](https://img.shields.io/static/v1?label=npm+30d&message=49%2C506&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-agy-link) [![最新发布 2026-12-10](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-10&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-agy-link)
 <!-- END META -->
 
-> **功能**：把 Google Antigravity CLI 的模型、流式输出和账号操作接入 DeepSeek Harness。
+> **功能**：将已有 AGY CLI 接入 DSH 模型入口，管理会话交接和模型配额显示。
 
-> **亮点**：[Q01](#research-q01) 可把外部 CLI 的工具进度和续接映射到原会话。[Q02](#research-q02) 使已发现的账号目录优先于过期配额，能收窄某些显示误判。
+> **亮点**：[Q01](#research-q01) 与 [Q02](#research-q02) 给出池内会话交接和同窗额度保护。
 
-> **主要限制**：[Q03](#research-q03) 的导入成功仍不足以确认系统凭据已持久化；[Q04](#research-q04) 的媒体策略收紧但要随宿主核查。[Q01](#research-q01) 的默认权限配置也需要单独审阅。
+> **主要限制**：[Q02](#research-q02) 的配额更新与返回不同，[Q03](#research-q03) 的持久失败与 [Q04](#research-q04) 的媒体范围独立。
 
 **本文目录**
 
@@ -26,11 +26,11 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · DSH 模型适配相较独立 CLI 适合哪类任务，续接会发生什么？](#detail-section-11)
-  - [Q02 · 切换账号后模型与订阅等级分别何时可信？](#detail-section-12)
-  - [Q03 · 账号导入、备份及并发槽释放分别说明了什么？](#detail-section-13)
-  - [Q04 · 新版媒体预览和桌面打开的授权边界有什么变化？](#detail-section-14)
-  - [Q05 · 哪些用户值得继续观察，何时退回独立 CLI？](#detail-section-15)
+  - [Q01 · 新版会话恢复怎样缩小重复执行风险？](#detail-section-11)
+  - [Q02 · 配额、订阅和单次用量为什么需要分别验收？](#detail-section-12)
+  - [Q03 · 凭据持久和新的 ACP 交接是否采用同一事务？](#detail-section-13)
+  - [Q04 · 媒体预览与 Plan Mode 是否覆盖同一权限边界？](#detail-section-14)
+  - [Q05 · 用什么对照判断是否继续使用？](#detail-section-15)
 
 <a id="detail-section-1"></a>
 
@@ -40,75 +40,76 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：[Q01](#research-q01) 的对象是有可用独立 CLI，却希望保留同一 DSH 会话和工具过程的开发者。
+> **用途**：已有独立 AGY 环境并希望从 DSH 继续外部会话。
 
-原有做法是离开 DSH 运行 CLI，再手工复制输出。集成可在同一应用保留工具进度，但上游模型和授权仍需要单独维护。
+在独立 CLI 继续任务，人工核对配额、授权和进程。
 
 <a id="detail-section-3"></a>
 
 ### 1.2 能力、流程与成本
 
-#### 能力
+**能力**
 
-| 能力 | 主要用途 | 使用条件与边界 |
+#### 可用能力
+
+| 能力 | 用途 | 边界 |
 | --- | --- | --- |
-| 模型适配 | 调用 CLI 并续接工具流 | 须有可用账号与受控模式 |
-| 账号与额度 | 选择账号、查看目录与额度 | 显示与可执行状态分别检查 |
-| 媒体预览与打开 | 核对会话中的本机结果 | 需要对应授权和允许根 |
+| 模型适配 | 连接已授权 CLI | 依赖外部服务 |
+| 同窗额度 | 缓解缓存上浮 | 部分返回仍需核对 |
+
+**流程与依赖**
 
 #### 启动与依赖
 
-| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
-| --- | --- | --- | --- |
-| DSH llm 与 commands | 是 | 模型与命令注册 | 主功能无法接线 |
-| agy CLI、上游网络及账号 | 按调用必需 | 提供模型和额度 | 插件可挂载但调用不成立 |
-| Web 服务与设置槽 | 仅图形管理 | 展示目录和媒体 | 使用受限，需要核查宿主配置 |
+| 依赖 | 用途 | 缺失时 |
+| --- | --- | --- |
+| DSH 与已授权 CLI | 工作区调用与恢复 | 无法建立真实会话 |
+| 权限模式 | 限制对应请求 | 默认权限需核对 |
 
 #### 启动步骤
 
-| 步骤 | 执行者与动作 | 成功判据或失败处理 |
+| 步骤 | 动作 | 验收 |
 | --- | --- | --- |
-| 准备 | 用户使用隔离组态和合成素材 | 保留既有 CLI 工作流 |
-| 调用 | 宿主输出同一会话的结果 | 核对实际账号及模式 |
-| 退出 | 用户验证结果、清理与退路 | 未知时继续独立 CLI |
+| 对照 | 用隔离纯文本与固定样本 | 会话结果可比较 |
+| 退出 | 核对工具、账号及副本 | 能回独立 CLI |
+
+**效果与成本**
 
 #### 成本
 
-| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
-| --- | --- | --- | --- |
-| 首次 | 外部账号、网络和本机 CLI | 核对兼容和权限 | 现金成本未知 |
-| 持续 | 目录与额度刷新和外部模型 | 维护账户和宿主升级 | 真实频次和消耗未测 |
-| 失败恢复 | 重试可能再占容量 | 核对工具结果、状态和可退出性 | 恢复时间未知 |
+| 阶段 | 资源 | 人工与未知 |
+| --- | --- | --- |
+| 初次 | 宿主与外部 CLI | 配置时间未知 |
+| 持续 | 上游用量及兼容维护 | 额度、延迟和实付未知 |
 
 #### 效果
 
-| 效果项 | 当前证据支持 | 尚不能确定 |
+| 结果 | 证据 | 未知 |
 | --- | --- | --- |
-| 工作连续性 | 同一宿主流和工具记录 | 实际节时和外部操作副作用 |
-| 账号可见性 | 有效目录和等级复核按条件处理 | 真实模型权益与刷新时效 |
-| 本机资源 | 对范围、来源和类型分别检查 | 具体部署的跨会话权限 |
+| 会话交接 | 旧 owner 释放确认 | 跨池恢复未知 |
+| 额度保护 | 同窗不增 | 实际返回与账务未知 |
 
-> **思考**：[Q03](#research-q03) 的导入成功仍不足以确认系统凭据已持久化；[Q04](#research-q04) 的媒体策略收紧但要随宿主核查。[Q01](#research-q01) 的默认权限配置也需要单独审阅。
+> **思考**：[Q02](#research-q02) 的配额更新与返回不同，[Q03](#research-q03) 的持久失败与 [Q04](#research-q04) 的媒体范围独立。
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q01](#research-q01) 可把外部 CLI 的工具进度和续接映射到原会话。[Q02](#research-q02) 使已发现的账号目录优先于过期配额，能收窄某些显示误判。
+> **亮点**：[Q01](#research-q01) 与 [Q02](#research-q02) 给出池内会话交接和同窗额度保护。
 
-[Q01](#research-q01) 的内存继续与重组分支、[Q02](#research-q02) 的按账号时钟分别呈现会话与目录的一致性边界。[Q04](#research-q04) 将资源范围和打开权限分离。
+[Q01](#research-q01) 按确认关闭控制交接，[Q02](#research-q02) 把同窗保护应用到池。
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-[Q03](#research-q03) 的导入成功仍不足以确认系统凭据已持久化；[Q04](#research-q04) 的媒体策略收紧但要随宿主核查。[Q01](#research-q01) 的默认权限配置也需要单独审阅。
+[Q02](#research-q02) 的配额更新与返回不同，[Q03](#research-q03) 的持久失败与 [Q04](#research-q04) 的媒体范围独立。
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-先按 [Q05](#research-q05) 在隔离配置核对一条纯文本任务的实际账户和权限。任何阶段需要改动真实凭据或无法确认退出状态，都先停用插件并保留 CLI 原流程。
+[Q05](#research-q05) 继续观察并保留独立 CLI。
 
 <a id="detail-section-7"></a>
 
@@ -116,18 +117,18 @@
 
 **核查状态**：已检查源码。
 
-固定源码支持运行接线、目录和权限机制的有限判断。没有本轮实际安装、模型任务或凭据写入验证。
+0.6.153 已核对池内交接、只读失败和缓存额度，历史权限与存储限制继续适用。
 
-- 已检查：作者 README、包清单、源码路径 README.md、cordis.patch.yml、package.json、src/client/sections/AccountsPanel.ts、src/common/account-models.ts、src/domain/credentials/backup.ts、src/features/quota/refresh.ts、src/host/adapter.ts、src/host/media-open.ts、src/host/media-route.ts、src/host/models.ts、src/host/plan-tier-reverify.ts、src/host/pool-auth.ts、src/host/quota.ts、src/index.ts、src/provider/attempt-slot.ts、src/provider/call-context.ts、src/transport/http/routes/media.ts、src/transport/http/routes/pool.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 cordis.patch.yml、package.json、src/features/acp/session-handoff.ts、src/host/service-helpers.ts、src/features/acp/session-ops.ts、src/domain/quota/parse.ts、src/features/quota/refresh.ts、CHANGELOG.md、src/host/recording-helpers.ts、src/host/pool-auth.ts、src/domain/credentials/backup.ts、src/host/media-route.ts、src/host/media-open.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：固定提交的宿主、客户端、配额、凭据处理和媒体路径静态核查。没有读写实际凭据。
-- 下一步：先在隔离无敏感数据的 profile 核对账号映射、模式、读写权限和停用状态；真实 Google 服务结果须单独验收。
+- 边界：与最后成功源码 b8962bae920959ede88edb38c890daf66e65ac17 对照。未执行目标代码、提取凭据、登录、调用外部模型或运行真实恢复。
+- 下一步：用独立合成 profile 检查会话交接、只读模式和配额返回。
 
 **分析版本**
 
 - **仓库**：[amlyczz/dsh-agy-link](https://github.com/amlyczz/dsh-agy-link)
-- **版本号**：0.6.122（[固定提交 b8962ba](https://github.com/amlyczz/dsh-agy-link/tree/b8962bae920959ede88edb38c890daf66e65ac17)）
-- **版本日期**：2026-12-02（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：0.6.153（[固定提交 50aee3e](https://github.com/amlyczz/dsh-agy-link/tree/50aee3e1efe6fb2ea2343d686ffa17d8e124d66c)）
+- **版本日期**：2026-12-10（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -135,9 +136,9 @@
 
 <a id="innovation"></a>
 
-[Q05](#research-q05) 提出把账号目录的来源和时间显示到实际运行结果旁，若模拟切换、失败和未确认的实测中没有减少误选和排查，就放弃。
+[Q05](#research-q05) 设想可见的窗口、取样和会话归属说明可减少误读。
 
-先在隔离无敏感数据的 profile 核对账号映射、模式、读写权限和停用状态；真实 Google 服务结果须单独验收。
+用独立合成 profile 检查会话交接、只读模式和配额返回。
 
 <a id="detail-section-9"></a>
 
@@ -150,11 +151,11 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 41 | 8885 | — | — | 245678 |
-| .mjs | source | 6 | 767 | 561 | 161 | — |
+| .md | source | 27 | 7701 | — | — | 250243 |
+| .mjs | source | 6 | 1004 | 775 | 175 | — |
 | .mts | source | 2 | 168 | 131 | 20 | — |
-| .ts | source | 412 | 80091 | 62648 | 12633 | — |
-| .ts | test | 243 | 61825 | 52765 | 4280 | — |
+| .ts | source | 478 | 98469 | 79157 | 13565 | — |
+| .ts | test | 289 | 78413 | 67644 | 4949 | — |
 | .mjs | test | 1 | 450 | 359 | 76 | — |
 | .mjs | example | 2 | 128 | 108 | 14 | — |
 | .md | test | 1 | 43 | — | — | 649 |
@@ -163,118 +164,151 @@
 
 **活跃度**
 
-[![Issue 未关闭 0](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=0&color=737b86&logo=github)](https://github.com/amlyczz/dsh-agy-link/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 94](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=94&color=737b86&logo=github)](https://github.com/amlyczz/dsh-agy-link/issues?q=is%3Aissue+created%3A2026-11-02T02%3A09%3A25.610Z..2026-12-02T02%3A09%3A25.610Z) [![近30天关闭 94](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=94&color=737b86&logo=github)](https://github.com/amlyczz/dsh-agy-link/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-02T02%3A09%3A25.610Z..2026-12-02T02%3A09%3A25.610Z)
+[![Issue 未关闭 1](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=1&color=737b86&logo=github)](https://github.com/amlyczz/dsh-agy-link/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 121](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=121&color=737b86&logo=github)](https://github.com/amlyczz/dsh-agy-link/issues?q=is%3Aissue+created%3A2026-11-10T03%3A23%3A35.372Z..2026-12-10T03%3A23%3A35.372Z) [![近30天关闭 123](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=123&color=737b86&logo=github)](https://github.com/amlyczz/dsh-agy-link/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-10T03%3A23%3A35.372Z..2026-12-10T03%3A23%3A35.372Z)
 
 
 
-统计日期：2026-12-02。
+统计日期：2026-12-10。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：已有 Antigravity CLI 的开发者能否在 DSH 中保留会话和工具结果，新版的账号显示、凭据与本机资源管理在什么条件下可信？
+**插件研究总目标**：核查固定版本的 ACP 所有权、额度合并及旧边界。
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · DSH 模型适配相较独立 CLI 适合哪类任务，续接会发生什么？
+### Q01 · 新版会话恢复怎样缩小重复执行风险？
 
 **研究主题**：场景与需求、功能与机制、贡献与相对优势
 
 #### 完整回答
 
-已有独立 agy 且反复在 DSH 开发的人，可通过宿主模型适配器保留工具进度并继续同一任务。相比切回终端再手工复制对话，增量是把外部 CLI 输出和工具事件接回原宿主生命周期，模型与服务权益依然来自 agy 上游。适配器按末尾工具上下文接续内存记录；若没有可消费结果、遇到满足重试条件的失败或记录已丢失，则回到重新组装提示，不能把重试当作同一外部动作只执行一次。默认权限仍需复核：常规配置默认为跳过确认，辅助链有单独计划模式，实际权限要看调用路径和宿主。
+旧稿的外部 CLI 生命周期复用和断线后重新组装仍成立。0.6.151 的交接在同一进程池会话恢复前尝试确认旧会话关闭；隔离的旧进程可被终止并等待退出，不能确认时停止交接。这缩小池内重复持有，无法保证跨池、跨进程或外部工作只执行一次。常规默认配置仍是跳过确认。Plan Mode 的稳定 active 修复及只读设定失败即停止仅作用于对应路径。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/index.ts:172-195](https://github.com/amlyczz/dsh-agy-link/blob/b8962bae920959ede88edb38c890daf66e65ac17/src/index.ts#L172-L195)
+**依据 1 · 源码核查**：[src/features/acp/session-handoff.ts:347-400](https://github.com/amlyczz/dsh-agy-link/blob/50aee3e1efe6fb2ea2343d686ffa17d8e124d66c/src/features/acp/session-handoff.ts#L347-L400)
 
-启用时向宿主注册适配器，并随关闭更新或释放注册。
+关闭确认、退出和失败停止。
 
 <details>
-<summary>查看原文（24行）</summary>
+<summary>查看原文（54行）</summary>
 
 ```text
-  let adapterHandle: { replace?: (providers: string[]) => void; dispose?: () => void } | null = null
-  const syncAdapterRegistration = (): void => {
-    const want = getConfig().enabled
-    if (want) {
-      if (adapterHandle === null) {
-        try {
-          adapterHandle = (ctx.llm.registerAdapter([PROVIDER_ID], adapter) as unknown as typeof adapterHandle) ?? {}
-          log('registered provider route: ' + PROVIDER_ID)
-        } catch (e) {
-          log('adapter registration failed: ' + String(e))
-        }
-      } else if (typeof adapterHandle.replace === 'function') {
-        adapterHandle.replace([PROVIDER_ID])
-      }
-    } else if (adapterHandle !== null) {
-      if (typeof adapterHandle.replace === 'function') {
-        adapterHandle.replace([])
-      } else if (typeof adapterHandle.dispose === 'function') {
-        adapterHandle.dispose()
-        adapterHandle = null
-      }
-    }
+  if (opts.signal?.aborted) throw new Error(`ACP session ownership handoff for ${sessionId} aborted`)
+  const seen = new Set<P>()
+  const holders: P[] = []
+  for (const proc of candidates) {
+    if (proc === opts.except || seen.has(proc)) continue
+    seen.add(proc)
+    if (isProcessExited(proc)) continue
+    if (typeof proc.hasOpenSession !== 'function' || !proc.hasOpenSession(sessionId)) continue
+    holders.push(proc)
   }
-  syncAdapterRegistration()
+  const timeoutMs = opts.closeTimeoutMs ?? DEFAULT_HANDOFF_CLOSE_MS
+  const exitTimeoutMs = opts.exitTimeoutMs ?? DEFAULT_HANDOFF_EXIT_MS
+  for (const proc of holders) {
+    if (opts.signal?.aborted) throw new Error(`ACP session ownership handoff for ${sessionId} aborted`)
+    const hadOtherSessions = (proc.sessionCount ?? 1) > 1
+    opts.log?.(
+      `[acp-pool] releasing session ${sessionId} from pid=${proc.pid ?? '?'} before resuming on pid=${opts.except?.pid ?? 'new'}`,
+    )
+    if (proc.isAlive()) {
+      try { proc.cancelSession?.(sessionId) } catch { /* peer may already be closing */ }
+    }
+
+    let confirmed = false
+    if (typeof proc.closeSessionConfirmed === 'function') {
+      confirmed = await proc.closeSessionConfirmed(sessionId, timeoutMs, opts.signal)
+    } else if (proc.isAlive() && typeof proc.closeSession === 'function') {
+      const outcome = await waitLegacyClose(proc.closeSession(sessionId), timeoutMs, opts.signal)
+      if (outcome === 'aborted') throw new Error(`ACP session ownership handoff for ${sessionId} aborted`)
+      confirmed = outcome === 'closed' || isProcessExited(proc)
+    } else {
+      confirmed = isProcessExited(proc)
+    }
+
+    if (opts.signal?.aborted) throw new Error(`ACP session ownership handoff for ${sessionId} aborted`)
+    if (confirmed || isProcessExited(proc)) continue
+
+    // Already terminating (`!isAlive()`, e.g. prior killTree still escalating): await actual exit.
+    if (!proc.isAlive() && typeof proc.waitForExit === 'function') {
+      const exited = await proc.waitForExit(exitTimeoutMs, opts.signal)
+      if (opts.signal?.aborted) throw new Error(`ACP session ownership handoff for ${sessionId} aborted`)
+      if (exited && isProcessExited(proc)) continue
+    } else if (!hadOtherSessions && opts.forceTerminate) {
+      opts.log?.(
+        `[acp-pool] pid=${proc.pid ?? '?'} did not confirm close for ${sessionId} within ${timeoutMs}ms — forcibly terminating isolated peer and awaiting exit`,
+      )
+      opts.forceTerminate(proc)
+      const exited = typeof proc.waitForExit === 'function'
+        ? await proc.waitForExit(exitTimeoutMs, opts.signal)
+        : isProcessExited(proc)
+      if (opts.signal?.aborted) throw new Error(`ACP session ownership handoff for ${sessionId} aborted`)
+      if (exited && isProcessExited(proc)) continue
+    }
+    throw new AcpSessionHandoffError(
+      `ACP session ownership handoff failed for ${sessionId}: previous pid=${proc.pid ?? '?'} did not confirm close or exit`,
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[src/host/adapter.ts:265-299](https://github.com/amlyczz/dsh-agy-link/blob/b8962bae920959ede88edb38c890daf66e65ac17/src/host/adapter.ts#L265-L299)
+**依据 2 · 源码核查**：[src/host/service-helpers.ts:143-151](https://github.com/amlyczz/dsh-agy-link/blob/50aee3e1efe6fb2ea2343d686ffa17d8e124d66c/src/host/service-helpers.ts#L143-L151)
 
-实时记录续接与已终止、失败或丢失情况下重新准备分别处理。
-
-<details>
-<summary>查看原文（35行）</summary>
+稳定 active 读取。
 
 ```text
-    const bridgeTools = resolveBridgeToolSupport(options.tools, options.system, { planActive: isPlanMode(options.messages, options.system, livePlanMode), aux: isAux })
-    // Native tool mirroring continuation spans (v0.3): resume live RunRecording without re-running prompt assembly.
-    const continuation = detectContinuation(options.messages)
-    if (continuation !== null) {
-      const rec = this.deps.runs.get(continuation.runId)
-      // Do not re-drive a settled recording that failed account-scoped or lacks finishable events:
-      // forget it so prompt assembly can rotate accounts or retry cleanly.
-      const deadFailure = rec !== undefined && rec.isSettled ? rec.failureInfo : null
-      const mirrorLive = policy.mirrorTools && hasToolSupport && (this.deps.isMirrorToolAvailable?.(sessionKey) ?? true)
-      const deadNoResult = rec !== undefined && rec.isSettled && deadFailure === null && !rec.hasFinishableEventFrom(continuation.eventIndex + 1, mirrorLive)
-      const deadRevivable = deadFailure !== null && isRevivableFailure(deadFailure.code)
-      if (rec !== undefined && !deadNoResult && !deadRevivable && !(deadFailure !== null && this.claimFailover(sessionKey, deadFailure.code))) {
-        lease?.resume()
-        yield* driveSpanImpl(this.deps, rec, continuation.eventIndex + 1, policy.mirrorTools && hasToolSupport, isCodeMode, goalContext, bridgeTools, options.signal, undefined, false, sessionKey)
-        return
+    const state = planMode.get(agent)
+    if (!state || typeof state !== 'object') return undefined
+    // `pending:false` only means no transition is waiting; it does NOT mean
+    // plan mode is inactive. Stable plan mode is `{ active:true, pending:false }`
+    // and must remain read-only (issue #319).
+    if (state.pending === true || state.active === true) return true
+    if (typeof state.pending === 'boolean' || typeof state.active === 'boolean') return false
+    return undefined
+  } catch {
+```
+
+**依据 3 · 源码核查**：[src/features/acp/session-ops.ts:156-177](https://github.com/amlyczz/dsh-agy-link/blob/50aee3e1efe6fb2ea2343d686ffa17d8e124d66c/src/features/acp/session-ops.ts#L156-L177)
+
+只读模式应用失败处理。
+
+<details>
+<summary>查看原文（22行）</summary>
+
+```text
+  if (signal?.aborted) throw new Error('ACP session config aborted')
+  const { mode, model, effort } = opts
+  let appliedMode = prev?.mode ?? ''
+  if (prev?.mode !== mode) {
+    if (mode !== 'skip') {
+      const ok = await host.request('session/set_mode', { sessionId: sid, modeId: mode }, 15_000, signal)
+        .then(() => true)
+        .catch(() => false)
+      if (signal?.aborted) throw new Error('ACP session config aborted')
+      if (!ok && mode === 'plan') {
+        // Plan mode is a read-only safety contract. Never continue in an unknown
+        // or writable ACP mode when the host could not apply it (issue #319).
+        throw new Error('ACP plan mode could not be enabled (session/set_mode failed); refusing to run with write permissions')
       }
-      if (rec !== undefined) {
-        this.deps.runs.forget(continuation.runId)
-        this.warnOnce(
-          'dead-continuation:' + continuation.runId,
-          deadNoResult
-            ? 'agy run ' + continuation.runId + ' settled without a consumable result — retrying this step instead of replaying it'
-            : 'agy run ' + continuation.runId + ' settled in ' + (deadFailure?.code ?? '') + ' — retrying this step instead of replaying it'
-              + (deadRevivable ? ' with a fresh process' : (deadFailure?.code === Err.NETWORK && this.sharesSingleEgress() ? ' on the same account (shared egress)' : ' on another account')),
-        )
-      } else {
-        this.warnOnce(
-          'stale-continuation:' + continuation.runId,
-          'agy run ' + continuation.runId + ' is no longer available in memory (server restarted?) — falling back to fresh turn prompt assembly',
-        )
-      }
-    }
-    // Session ownership: steer preemption + duplicate debounce AFTER prompt assembly.
-    const forcedPlan = !isAux && sessionKey !== '' && (this.deps.consumeForcedPlanMode?.(sessionKey) ?? false)
-    const agyPermissionMode = effectivePermissionMode(permissionMode, Boolean(bridgeTools.planExit) || forcedPlan, isAux)
+      if (ok) appliedMode = mode
+    } else if (prev?.mode && prev.mode !== 'skip') {
+      const ok = await host.request('session/set_mode', { sessionId: sid, modeId: 'default' }, 15_000, signal)
+        .then(() => true)
+        .catch(() => false)
+      if (signal?.aborted) throw new Error('ACP session config aborted')
+      if (ok) appliedMode = 'skip'
+    } else {
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[cordis.patch.yml:7-15](https://github.com/amlyczz/dsh-agy-link/blob/b8962bae920959ede88edb38c890daf66e65ac17/cordis.patch.yml#L7-L15)
+**依据 4 · 源码核查**：[cordis.patch.yml:7-15](https://github.com/amlyczz/dsh-agy-link/blob/50aee3e1efe6fb2ea2343d686ffa17d8e124d66c/cordis.patch.yml#L7-L15)
 
-根挂载配置的默认模式及工作区字段。
+普通配置默认权限。
 
 ```text
       config:
@@ -288,285 +322,181 @@
         defaultEffort: !!js "process.env.DSH_AGY_DEFAULT_EFFORT ?? ''"
 ```
 
-**依据 4 · 源码核查**：[src/provider/call-context.ts:119-130](https://github.com/amlyczz/dsh-agy-link/blob/b8962bae920959ede88edb38c890daf66e65ac17/src/provider/call-context.ts#L119-L130)
-
-辅助与常规路径选择模式存在分支。
-
-<details>
-<summary>查看原文（12行）</summary>
-
-```text
-  const isAux = isCompaction || isTitle || isReview || isTranslate || isImage
-
-  // Image may override the configured mode for one call (headless `skip`).
-  // Everything else keeps the historical rules: aux runs are read-only plan
-  // mode; titles keep the configured mode.
-  const imageMode = isImage ? options.agyPermissionMode : undefined
-  const permissionMode: PermissionMode =
-    imageMode === 'skip' || imageMode === 'auto' || imageMode === 'plan' || imageMode === 'accept-edits'
-      ? imageMode
-      : isAux && !isTitle && !isImage
-        ? 'plan'
-        : cfg.permissionMode
-```
-
-</details>
-
 #### 缺口
 
-- 实际 CLI 行为和异常后恢复未执行
-  **影响**：不能从内存游标推导外部副作用幂等
-  **进一步探讨**：在隔离环境通过合成任务分别核对正常收尾及取消状态
+- 未模拟池变化、进程重启与真实工具
+  **影响**：不能保证外部动作只执行一次
+  **进一步探讨**：仅以本地对照跟踪会话交接。
 
 <a id="research-q02"></a>
 
 <a id="detail-section-12"></a>
 
-### Q02 · 切换账号后模型与订阅等级分别何时可信？
+### Q02 · 配额、订阅和单次用量为什么需要分别验收？
 
 **研究主题**：功能与机制、工程质量与复用、缺陷与关键质疑
 
 #### 完整回答
 
-新版在账号自己的非空已发现目录存在时优先使用该目录。没有条件时选择器仍可退到已发现全局目录或备用表，切换回执只确认账号指针，后台探测尚未完成。额度卡片的家族可见性单独有规则：当前账号非空目录优先于陈旧配额，没目录时仍参考缓存与冷却；即使没有其他模型家族，只要当前有模型分项也保留展开。订阅等级另有内存复核窗口。配额刷新在没有人工覆盖且具备探测能力时，可主动对先前 ACP 确认为已到期的账号复核；返回有效等级才登记验证。窗口是复核资格，进程重启、满足刷新条件以及网络均影响实际时间，不能当成 24 小时 SLA。显示出来的目录、账户档位和服务接受实际运行也应分别验收。
+保留上次账号目录优先和切换后后台更新的限制。0.6.153 的 CLI 缓存合并检测同一周或短时重置边界，若新比例比原比例高则保留原值；没有可配对的旧值或窗口重置后接受候选。实际在更新账户池时使用修正，函数仍原样返回 CLI families，不能仅据此保证所有面板和调用者都拿修正值。作者说明另外区分 Plus 和 Pro Trial，单次真实采样缺失时不把会话累计信封当作单次用量。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/host/models.ts:207-236](https://github.com/amlyczz/dsh-agy-link/blob/b8962bae920959ede88edb38c890daf66e65ac17/src/host/models.ts#L207-L236)
+**依据 1 · 源码核查**：[src/domain/quota/parse.ts:328-360](https://github.com/amlyczz/dsh-agy-link/blob/50aee3e1efe6fb2ea2343d686ffa17d8e124d66c/src/domain/quota/parse.ts#L328-L360)
 
-已有账号目录优先，缺失时回全局或备用。
+比较窗口与剩余额度。
 
 <details>
-<summary>查看原文（30行）</summary>
+<summary>查看原文（33行）</summary>
 
 ```text
-  getModelsForAccount(acc: ManagedAccount, pool?: AccountPoolManager | null): readonly CatalogEntry[] {
-    const accountCat = this.accountCatalogs.get(acc.id)
-    if (accountCat && accountCat.source === 'discovered' && accountCat.models.length > 0) {
-      return accountCat.models
+export function keepDrainedWindows(
+  prev: Partial<Record<ModelFamily, FamilyQuotaInfo>> | undefined,
+  incoming: Partial<Record<ModelFamily, FamilyQuotaInfo>>,
+): Partial<Record<ModelFamily, FamilyQuotaInfo>> {
+  const out: Partial<Record<ModelFamily, FamilyQuotaInfo>> = {}
+  for (const [family, next] of Object.entries(incoming) as [ModelFamily, FamilyQuotaInfo | undefined][]) {
+    if (!next) {
+      out[family] = next
+      continue
     }
-
-    const hasArgon = accountHasArgon(acc, pool, this.current)
-    if (this.current.source === 'discovered' && this.current.models.length > 0) {
-      const filtered = this.current.models.filter((m) => !(isArgonModel(m.id) && !hasArgon))
-      if (hasArgon && !filtered.some((m) => isArgonModel(m.id))) {
-        const argonCandidates = [
-          ...[...this.accountCatalogs.values()]
-            .filter((c) => c.source === 'discovered')
-            .flatMap((c) => c.models),
-          ...buildFallbackCatalog(this.fallbackDefs),
-        ].filter((m) => isArgonModel(m.id))
-        const seen = new Set(filtered.map((m) => m.id))
-        const extra: CatalogEntry[] = []
-        for (const m of argonCandidates) {
-          if (!seen.has(m.id)) {
-            seen.add(m.id)
-            extra.push(m)
-          }
-        }
-        if (extra.length > 0) return [...extra, ...filtered]
-      }
-      return filtered
+    const before = prev?.[family]
+    if (!before) {
+      out[family] = next
+      continue
     }
-
-    return buildFallbackCatalog(this.fallbackDefs).filter((m) => !(isArgonModel(m.id) && !hasArgon))
+    const merged = { ...next }
+    if (
+      sameQuotaWindow(before.weeklyResetTime, merged.weeklyResetTime) &&
+      typeof before.weeklyFraction === 'number' &&
+      (merged.weeklyFraction ?? 1) > before.weeklyFraction
+    ) {
+      merged.weeklyFraction = before.weeklyFraction
+    }
+    if (
+      sameQuotaWindow(before.resetTime, merged.resetTime) &&
+      typeof before.remainingFraction === 'number' &&
+      (merged.remainingFraction ?? 1) > before.remainingFraction
+    ) {
+      merged.remainingFraction = before.remainingFraction
+    }
+    out[family] = merged
+  }
+  return out
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[src/transport/http/routes/pool.ts:455-469](https://github.com/amlyczz/dsh-agy-link/blob/b8962bae920959ede88edb38c890daf66e65ac17/src/transport/http/routes/pool.ts#L455-L469)
+**依据 2 · 源码核查**：[src/features/quota/refresh.ts:347-360](https://github.com/amlyczz/dsh-agy-link/blob/50aee3e1efe6fb2ea2343d686ffa17d8e124d66c/src/features/quota/refresh.ts#L347-L360)
 
-指针切换与目录刷新拆开。
+合并后的存储与原始返回。
 
 <details>
-<summary>查看原文（15行）</summary>
+<summary>查看原文（14行）</summary>
 
 ```text
-        const targetFamily = family ?? 'google'
-        const prev = pool.getActiveAccountId(targetFamily)
-        const ok = id !== '' && pool.setActiveAccount(id, targetFamily)
-        if (ok) {
-          const alreadyNotified = typeof pool.onAccountSwitch === 'function' && id !== prev
-          if (!alreadyNotified) {
-            notifyPicker()
-            if (typeof catalog.forceRefreshAndNotify === 'function') {
-              void catalog.forceRefreshAndNotify(id).catch(() => undefined)
-            } else if (typeof catalog.forceRefresh === 'function') {
-              void catalog.forceRefresh(id).catch(() => undefined)
-            }
-          }
+          deps.setPlanTierDowngradeHandled?.(account, acpTier !== 'free' && acpTier !== 'plus')
         }
-        sendJson(res as RawRes, ok ? 200 : 400, { ok, pool: pool.getPoolData() })
-```
-
-</details>
-
-**依据 3 · 源码核查**：[src/common/account-models.ts:239-260](https://github.com/amlyczz/dsh-agy-link/blob/b8962bae920959ede88edb38c890daf66e65ac17/src/common/account-models.ts#L239-L260)
-
-非空账号目录与缺少发现时的两套家族判断。
-
-<details>
-<summary>查看原文（22行）</summary>
-
-```text
-export function accountHasFamilyAccess(
-  acc: ManagedAccount,
-  family: 'anthropic' | 'openai',
-  catalogModels?: readonly Pick<AccountModelCatalogItem, 'id'>[],
-  now = Date.now(),
-): boolean {
-  if (Array.isArray(catalogModels) && catalogModels.length > 0) {
-    return catalogModels.some((m) => modelFamilyOf(m.id) === family)
-  }
-  if (acc.quotas?.[family] !== undefined) return true
-  const cd = acc.cooldowns?.[family]
-  if (cd && cd.cooldownUntil > now) return true
-  // "No access" needs evidence that this account was ever asked: a quota refresh
-  // that stored buckets, a cooldown it once served, or an answer from model
-  // discovery. A freshly added account has none of these — the poll has not run
-  // yet — and hiding the expand entry there would remove the very control a user
-  // opens to look (it comes back on its own once any of them lands).
-  const everAsked =
-    (acc.quotas !== undefined && Object.keys(acc.quotas).length > 0) ||
-    (acc.cooldowns !== undefined && Object.keys(acc.cooldowns).length > 0) ||
-    Array.isArray(catalogModels)
-  return !everAsked
-```
-
-</details>
-
-**依据 4 · 源码核查**：[src/client/sections/AccountsPanel.ts:123-129](https://github.com/amlyczz/dsh-agy-link/blob/b8962bae920959ede88edb38c890daf66e65ac17/src/client/sections/AccountsPanel.ts#L123-L129)
-
-只要存在可显示分项，仍保留展开按钮。
-
-```text
-		const displayAlias = accountDisplayAlias(acc, accIndex, t);
-
-		const hasClaude = accountHasFamilyAccess(acc, 'anthropic', accountModels?.[acc.id], now);
-		const hasOpenAi = accountHasFamilyAccess(acc, 'openai', accountModels?.[acc.id], now);
-		const childModels = buildAccountModelRows(acc, accountModels?.[acc.id]);
-		const canExpand = hasClaude || hasOpenAi || childModels.length > 0;
-		const renderQuotaBar = (label: string, familyKey: QuotaFamily): unknown => {
-```
-
-**依据 5 · 源码核查**：[src/host/plan-tier-reverify.ts:11-36](https://github.com/amlyczz/dsh-agy-link/blob/b8962bae920959ede88edb38c890daf66e65ac17/src/host/plan-tier-reverify.ts#L11-L36)
-
-内存时钟记录每个账号验证窗口。
-
-<details>
-<summary>查看原文（26行）</summary>
-
-```text
-/** How long an ACP-verified tier is trusted before the next background re-check. */
-export const ACP_TIER_REVERIFY_MS = 24 * 60 * 60_000
-
-export interface PlanTierReverify {
-  /** True when `accountId` has never been verified, or its window has elapsed. */
-  (accountId: string): boolean
-  /** Record that `accountId` was just verified by `agy acp`. */
-  markVerified(accountId: string): void
-  /** Drop an account's state (it was removed from the pool). */
-  forget(accountId: string): void
-}
-
-/** In-memory, per-account windows over an injectable clock. */
-export function createPlanTierReverify(now: () => number = Date.now, windowMs = ACP_TIER_REVERIFY_MS): PlanTierReverify {
-  const verifiedAt = new Map<string, number>()
-  const isDue = (accountId: string): boolean => {
-    const at = verifiedAt.get(accountId)
-    return at === undefined || now() - at >= windowMs
-  }
-  return Object.assign(isDue, {
-    markVerified: (accountId: string) => {
-      verifiedAt.set(accountId, now())
-    },
-    forget: (accountId: string) => {
-      verifiedAt.delete(accountId)
-    },
-```
-
-</details>
-
-**依据 6 · 源码核查**：[src/features/quota/refresh.ts:207-225](https://github.com/amlyczz/dsh-agy-link/blob/b8962bae920959ede88edb38c890daf66e65ac17/src/features/quota/refresh.ts#L207-L225)
-
-区分强制刷新、人工覆盖与 ACP 已验证过期。
-
-<details>
-<summary>查看原文（19行）</summary>
-
-```text
-      const cliTier = inferAccountPlanTier({
-        groups: deps.lastCliUsageGroups?.(),
-        quotas: cliFamilies,
-      })
-      const shouldProbeAcpTier =
-        deps.readCliPlanTier !== undefined
-        && account.planTierOverride === undefined
-        && (force
-          || (account.planTierSource !== 'acp' && cliTier === 'pro')
-          || (account.planTierSource === 'acp' && deps.planTierReverifyDue?.(account) === true))
-      const acpTier = shouldProbeAcpTier
-        ? await deps.readCliPlanTier!(account).catch(() => null)
-        : null
-      if (acpTier !== null && acpTier !== undefined) {
-        deps.pool.setAccountPlanTier?.(account.id, acpTier, 'acp')
-      } else if (cliTier !== undefined) {
-        deps.pool.setAccountPlanTier?.(account.id, cliTier, 'inferred')
+      } else {
+        if (shouldProbeAcpTier) deps.notePlanTierProbeFailed?.(account)
+        if (cliTier !== undefined) {
+          deps.pool.setAccountPlanTier?.(account.id, cliTier, 'inferred', {
+            allowDowngrade: account.planTierSource !== 'acp' && (cliGroups?.length ?? 0) > 0,
+          })
+        }
       }
-      deps.pool.updateAccountQuotas(account.id, cliFamilies, email)
+      // A cached CLI print (its background quota refresh can be cancelled at
+      // exit) must not raise a window that can only drain.
+      deps.pool.updateAccountQuotas(account.id, keepDrainedWindows(account.quotas, cliFamilies), email)
+      return cliFamilies
 ```
 
 </details>
 
-**依据 7 · 源码核查**：[src/host/quota.ts:332-342](https://github.com/amlyczz/dsh-agy-link/blob/b8962bae920959ede88edb38c890daf66e65ac17/src/host/quota.ts#L332-L342)
+**依据 3 · 作者声明**：[CHANGELOG.md:13-23](https://github.com/amlyczz/dsh-agy-link/blob/50aee3e1efe6fb2ea2343d686ffa17d8e124d66c/CHANGELOG.md#L13-L23)
 
-有效探测响应才标记复核。
+订阅等级调整。
 
 <details>
 <summary>查看原文（11行）</summary>
 
 ```text
-      bin: this.cliDeps.bin?.(),
-      agyVersion: this.agyVersion(),
-      env: buildAgyEnvWithProxy({ account, proxy: pickProxy(account.proxyUrl, this.globalProxy()) }),
-      preemptAutoUpdate: this.cliDeps.preemptAutoUpdate?.() !== false,
-      skipUntil: this.acpTierSkipUntil,
-      cliSlotHoldsAccount: (a) => this.cliSlotHoldsAccount(a),
-      prepareCliToken: (a, sync) => this.prepareCliToken(a, sync),
-    }).then((tier) => {
-      if (tier !== null) this.planTierReverify.markVerified(account.id)
-      return tier
-    })
+## 0.6.152 (2026-12-09)
+
+### English
+
+- **Fix(quota, plan): distinguish Google AI Plus / Pro Trial and prevent stale third-party quota from resurrecting downgraded accounts (PR #309, thanks @Ronnoc).** ACP tier metadata now maps `g1-plus-tier` to `plus` and `g1-pro-tier` with `Trial` to `pro-trial`; ACP-verified Plus/Pro Trial resist conservative quota re-inference. Authoritative CLI/REST cleanup removes stale `anthropic` rows only when the snapshot is complete and explicitly omits Claude, while legacy top-level buckets, empty groups, partial CLI output, and unrecognized taxonomies preserve last-known-good data. Explicit group member lists take precedence over generic `3p` bucket names. ACP tier probes are negative-cached only after a real failed attempt, and an explicit downgrade-handled edge prevents repeated ACP resume/close churn on weekly-only accounts.
+- **Fix(client): preserve the full HTTPS verification URL in the account badge.** The URL extractor stopped at dots in hostnames/query strings and could truncate the actionable verification link. It now keeps the full URL and strips only trailing sentence punctuation.
+
+### 中文
+
+- **修复(quota / plan)：区分 Google AI Plus 与 Pro Trial，防止陈旧第三方配额把已降级账号重新判为付费（PR #309，感谢 @Ronnoc）。** ACP tier 元数据现在把 `g1-plus-tier` 映射为 `plus`，把带 `Trial` 的 `g1-pro-tier` 映射为 `pro-trial`；ACP 已验证的 Plus/Pro Trial 不再被保守配额推断覆盖。权威 CLI/REST 只有在快照完整且明确不含 Claude 时才清理陈旧 `anthropic` 行；旧版顶层 buckets、空分组、CLI 部分输出和未识别分类都保留 last-known-good。显式分组成员列表优先于通用 `3p` bucket 名称。ACP tier 探针只在真实失败后退避，显式降级边沿状态避免周配额账号反复 ACP resume/close。
+- **修复(client)：账号徽章保留完整 HTTPS 验证 URL。** URL 提取器过去会在主机名/查询串中的点处截断，导致可操作的验证链接不完整；现在保留完整 URL，只移除句尾标点。
+```
+
+</details>
+
+**依据 4 · 源码核查**：[src/host/recording-helpers.ts:31-53](https://github.com/amlyczz/dsh-agy-link/blob/50aee3e1efe6fb2ea2343d686ffa17d8e124d66c/src/host/recording-helpers.ts#L31-L53)
+
+单次用量选择。
+
+<details>
+<summary>查看原文（23行）</summary>
+
+```text
+export function selectSpanUsage(
+  pending: RawUsage | null,
+  _resultRaw: RawUsage | undefined,
+): RawUsage | null {
+  // The result envelope is CUMULATIVE across the whole agy conversation, not
+  // the current context occupancy. Without a per-call breakdown, emitting it
+  // inflates DSH's pressure meter by tens of times (issue #320), so omit usage.
+  return pending !== null && hasUsageBreakdown(pending) ? pending : null
+}
+
+/**
+ * True when a usage sample carries a token breakdown rather than a bare input
+ * count. Only such samples may stand in for the result envelope's usage; see
+ * `RunRecording.finalUsage` and issue #158.
+ */
+export function hasUsageBreakdown(raw: RawUsage): boolean {
+  const positive = (v: number | undefined): boolean => typeof v === 'number' && Number.isFinite(v) && v > 0
+  return positive(raw.output_tokens) || positive(raw.cache_read_tokens) ||
+    positive(raw.cache_write_tokens) || positive(raw.thinking_tokens) ||
+    positive(raw.total_tokens)
+}
+
+export interface EmittedUsageBuckets {
 ```
 
 </details>
 
 #### 缺口
 
-- 实际账号权益、网络、热更新周期和模型完成情况未知
-  **影响**：额度卡片与选择器都不能当作确认可用
-  **进一步探讨**：在受控空账号夹具对照变更、探测失败、手工覆盖和无缓存四种结果
+- 未对照两类 quota 来源和真实账号
+  **影响**：可见数字和账务仍依上游
+  **进一步探讨**：用合成同窗、重置和缺数据样本比对。
 
 <a id="research-q03"></a>
 
 <a id="detail-section-13"></a>
 
-### Q03 · 账号导入、备份及并发槽释放分别说明了什么？
+### Q03 · 凭据持久和新的 ACP 交接是否采用同一事务？
 
 **研究主题**：依赖、兼容与流程、工程质量与复用、缺陷与关键质疑
 
 #### 完整回答
 
-导入先验证会话凭据并按账号标识匹配。如果已有独立账号目录，写入和备份在对应分支执行；Windows 已存在系统账号的槽位、主凭据快照与本地镜像写入由同一内部 try 包住，异常被吞后仍会清状态、刷新并返回成功。非 Windows 且非测试上下文中，系统账号文件、备份和系统凭据库也走独立的尽力写回分支，异常同样不会阻断后续成功回执。已有独立目录的写入没有这两处内部 catch，异常会进入外层失败返回；新账号另走暂存和提交。因而需结合账号类型和实际回执判断，不能用 HTTP 成功替代实际登录与磁盘一致性。凭据读取可以回退至备份并尝试修复文件，若写回失败仍可能返回备份中的可读内容。使用者需独立核对持久化及敏感副本管理。并发槽自身的 releaseOnce 保护重复释放，交接场景交还给交接对象；这仅约束该次调用过程，不能证明跨进程退出和系统存储都已恢复。
+上次独立目录、系统槽、备份回读和并发 releaseOnce 的边界不能由本轮修补改变。系统槽同步的内部异常仍需核查实际磁盘和登录；会话交接确认关闭是运行期所有权处理，不会把凭据写入变成原子事务。新的用量缺失保护也不能替代对账号真实可用、存储范围和用户授权的核对。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/host/pool-auth.ts:282-298](https://github.com/amlyczz/dsh-agy-link/blob/b8962bae920959ede88edb38c890daf66e65ac17/src/host/pool-auth.ts#L282-L298)
+**依据 1 · 源码核查**：[src/host/pool-auth.ts:282-325](https://github.com/amlyczz/dsh-agy-link/blob/50aee3e1efe6fb2ea2343d686ffa17d8e124d66c/src/host/pool-auth.ts#L282-L325)
 
-独立目录直接写入，Windows 系统槽位、快照与镜像写入在分支内捕获错误。
+不同路径的写回及回执。
 
 <details>
-<summary>查看原文（17行）</summary>
+<summary>查看原文（44行）</summary>
 
 ```text
       if (existing) {
@@ -586,93 +516,46 @@ export function createPlanTierReverify(now: () => number = Date.now, windowMs = 
           } catch {
             // best effort
           }
-```
-
-</details>
-
-**依据 2 · 源码核查**：[src/host/pool-auth.ts:299-308](https://github.com/amlyczz/dsh-agy-link/blob/b8962bae920959ede88edb38c890daf66e65ac17/src/host/pool-auth.ts#L299-L308)
-
-非 Windows 常规运行有独立的系统账号写回分支，异常由分支内捕获。
-
-<details>
-<summary>查看原文（10行）</summary>
-
-```text
         } else if (process.env.NODE_TEST_CONTEXT === undefined) {
           try {
             const { homedir } = await import('node:os')
             const primaryFile = writeAgyTokenFile(homedir(), tokens)
             saveCredentialBackup(primaryFile)
-            this.writeKeyring(readFileSync(primaryFile, 'utf8'), homedir())
+            if (!macFileAuthOnly()) {
+              this.writeKeyring(readFileSync(primaryFile, 'utf8'), homedir())
+            }
           } catch {
             // best effort
           }
         }
-```
-
-</details>
-
-**依据 3 · 源码核查**：[src/host/pool-auth.ts:328-345](https://github.com/amlyczz/dsh-agy-link/blob/b8962bae920959ede88edb38c890daf66e65ac17/src/host/pool-auth.ts#L328-L345)
-
-新目录另走暂存和提交。未被分支吞掉的异常由外层失败返回处理。
-
-<details>
-<summary>查看原文（18行）</summary>
-
-```text
-      // New account: create staging slot -> write token -> commit
-      const staging = this.pool.createStagingSlot()
-      writeAgyTokenFile(staging.dir, tokens)
-      const targetAcc = this.pool.commitStagingAccount(staging.id, staging.dir, alias, email, proxyUrl)
-      const accountFile = join(targetAcc.dir, '.gemini', 'antigravity-cli', 'antigravity-oauth-token')
-      saveCredentialBackup(accountFile)
-      this.onIsolatedAccountCommitted?.(targetAcc)
-      void this.quota.refreshAccountQuota(targetAcc).catch(() => undefined)
-      this.log(`imported refresh token as new account ${targetAcc.id}${email ? ` <${email}>` : ''}`)
-      this.setStatus({ phase: 'done', alias: targetAcc.alias || email, code: 'account_activated' })
-      this.onUpdate?.()
-      return { ok: true, account: targetAcc, isNew: true, email }
-    } catch (err) {
-      this.fail('exchange_failed', err)
-      return {
-        ok: false,
-        error: err instanceof Error ? err.message : String(err),
-        code: 'exchange_failed',
-```
-
-</details>
-
-**依据 4 · 源码核查**：[src/host/pool-auth.ts:315-325](https://github.com/amlyczz/dsh-agy-link/blob/b8962bae920959ede88edb38c890daf66e65ac17/src/host/pool-auth.ts#L315-L325)
-
-账号状态更新及返回成功不与系统写回错误绑定。
-
-<details>
-<summary>查看原文（11行）</summary>
-
-```text
+        if (alias?.trim()) {
+          this.pool.setAccountAlias(existing.id, alias.trim())
+        }
+        if (proxyUrl?.trim()) {
+          this.pool.setAccountProxy(existing.id, proxyUrl.trim())
+        }
         // A completed import is an explicit user action: it may lift even a
         // terminal TOS quarantine (the user may have won an appeal).
         this.pool.clearAuthRequired(existing.id, true)
         this.pool.clearCooldown(existing.id, undefined, true)
         this.pool.updateAccountQuotas(existing.id, existing.quotas ?? {}, email)
-        void this.quota.refreshAccountQuota(existing).catch(() => undefined)
+        void this.quota.refreshAccountQuota(existing, true).catch(() => undefined)
         this.log(`imported refresh token for existing account ${existing.id}${email ? ` <${email}>` : ''}`)
         this.setStatus({ phase: 'done', alias: existing.alias || email, code: 'account_activated' })
         this.onAccountReauthenticated?.(existing.id)
-        this.onUpdate?.()
-        return { ok: true, account: existing, isNew: false, email }
 ```
 
 </details>
 
-**依据 5 · 源码核查**：[src/domain/credentials/backup.ts:81-112](https://github.com/amlyczz/dsh-agy-link/blob/b8962bae920959ede88edb38c890daf66e65ac17/src/domain/credentials/backup.ts#L81-L112)
+**依据 2 · 源码核查**：[src/domain/credentials/backup.ts:81-112](https://github.com/amlyczz/dsh-agy-link/blob/50aee3e1efe6fb2ea2343d686ffa17d8e124d66c/src/domain/credentials/backup.ts#L81-L112)
 
-尝试恢复但最终仍可能只返回已读备份。
+备份回读。
 
 <details>
 <summary>查看原文（32行）</summary>
 
 ```text
+
   // 2. File does not exist on disk or lacks a valid refresh token: check if valid backup exists
   const backupFile = file + '.bak'
   const backup = readWithRetry(backupFile)
@@ -704,192 +587,109 @@ export function createPlanTierReverify(now: () => number = Date.now, windowMs = 
       break
     }
   }
-  return backup
 ```
 
 </details>
 
-**依据 6 · 源码核查**：[src/provider/attempt-slot.ts:16-32](https://github.com/amlyczz/dsh-agy-link/blob/b8962bae920959ede88edb38c890daf66e65ac17/src/provider/attempt-slot.ts#L16-L32)
+**依据 3 · 源码核查**：[src/features/acp/session-handoff.ts:369-400](https://github.com/amlyczz/dsh-agy-link/blob/50aee3e1efe6fb2ea2343d686ffa17d8e124d66c/src/features/acp/session-handoff.ts#L369-L400)
 
-一次调用局部释放和交接边界。
+独立的会话交接状态。
 
 <details>
-<summary>查看原文（17行）</summary>
+<summary>查看原文（32行）</summary>
 
 ```text
-  let release = concurrencyRelease
-  let released = false
-  let handoff: SlotHandoff | null = null
-  const releaseOnce = (): void => {
-    if (released) return
-    released = true
-    if (handoff !== null) {
-      handoff.dispose()
+    let confirmed = false
+    if (typeof proc.closeSessionConfirmed === 'function') {
+      confirmed = await proc.closeSessionConfirmed(sessionId, timeoutMs, opts.signal)
+    } else if (proc.isAlive() && typeof proc.closeSession === 'function') {
+      const outcome = await waitLegacyClose(proc.closeSession(sessionId), timeoutMs, opts.signal)
+      if (outcome === 'aborted') throw new Error(`ACP session ownership handoff for ${sessionId} aborted`)
+      confirmed = outcome === 'closed' || isProcessExited(proc)
     } else {
-      try {
-        credentialLease?.release()
-      } catch {
-        // best-effort
-      }
+      confirmed = isProcessExited(proc)
     }
-    release?.()
-    release = null
+
+    if (opts.signal?.aborted) throw new Error(`ACP session ownership handoff for ${sessionId} aborted`)
+    if (confirmed || isProcessExited(proc)) continue
+
+    // Already terminating (`!isAlive()`, e.g. prior killTree still escalating): await actual exit.
+    if (!proc.isAlive() && typeof proc.waitForExit === 'function') {
+      const exited = await proc.waitForExit(exitTimeoutMs, opts.signal)
+      if (opts.signal?.aborted) throw new Error(`ACP session ownership handoff for ${sessionId} aborted`)
+      if (exited && isProcessExited(proc)) continue
+    } else if (!hadOtherSessions && opts.forceTerminate) {
+      opts.log?.(
+        `[acp-pool] pid=${proc.pid ?? '?'} did not confirm close for ${sessionId} within ${timeoutMs}ms — forcibly terminating isolated peer and awaiting exit`,
+      )
+      opts.forceTerminate(proc)
+      const exited = typeof proc.waitForExit === 'function'
+        ? await proc.waitForExit(exitTimeoutMs, opts.signal)
+        : isProcessExited(proc)
+      if (opts.signal?.aborted) throw new Error(`ACP session ownership handoff for ${sessionId} aborted`)
+      if (exited && isProcessExited(proc)) continue
+    }
+    throw new AcpSessionHandoffError(
+      `ACP session ownership handoff failed for ${sessionId}: previous pid=${proc.pid ?? '?'} did not confirm close or exit`,
 ```
 
 </details>
 
 #### 缺口
 
-- 操作系统实际写回、失败恢复及退出副作用未核验
-  **影响**：凭据变更会影响常用 CLI 会话，操作不能凭回执判定
-  **进一步探讨**：在无真实凭据的独立测试目录审查错误状态与清理逻辑
+- 未运行存储故障、登录和备份恢复
+  **影响**：不能把成功回执视为已完整持久
+  **进一步探讨**：用合成目录与只读样本观察失败落盘。
 
 <a id="research-q04"></a>
 
 <a id="detail-section-14"></a>
 
-### Q04 · 新版媒体预览和桌面打开的授权边界有什么变化？
+### Q04 · 媒体预览与 Plan Mode 是否覆盖同一权限边界？
 
 **研究主题**：缺陷与关键质疑、依赖、兼容与流程
 
 #### 完整回答
 
-与上一版只看见宽路径解析不同，当前预览在连接授权检查、媒体类型检查之后还核对规范化的允许根路径。桌面打开另有更窄的本机请求条件、工作区约束以及文件类型限制。路径解析本身虽然仍决定候选文件，能否提供结果还须经过这些检查。实际根集合可包含活跃会话、配置目录和服务进程等来源，历史会话目录还能用于只读预览。因此不能把宿主级范围看成请求会话的独立权限边界。对浏览器远程访问、代理和宿主认证组合，应在合成数据下单独复核；系统打开的成功回执只说明发起，并不保证用户看见窗口。
+上次的宿主认证、允许根和桌面打开窄门仍需分别验收。新增只读模式失败即停止发生在 ACP 调度；媒体预览与本机打开仍走宿主路由，不能推断两者获得统一逐会话隔离。用受控 profile 比较纯文本、Plan Mode 和媒体所在范围，退出时核插件关闭与副本留存。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/host/media-route.ts:257-267](https://github.com/amlyczz/dsh-agy-link/blob/b8962bae920959ede88edb38c890daf66e65ac17/src/host/media-route.ts#L257-L267)
+**依据 1 · 源码核查**：[src/host/media-route.ts:257-267](https://github.com/amlyczz/dsh-agy-link/blob/50aee3e1efe6fb2ea2343d686ffa17d8e124d66c/src/host/media-route.ts#L257-L267)
 
-媒体处理先请求宿主连接授权决定。
+宿主预览检查入口。
 
 <details>
 <summary>查看原文（11行）</summary>
 
 ```text
-function resolveAuthorizedMediaTarget(
-  req: HttpRequestLike,
-  res: HttpResponseLike,
-  opts: MediaRequestOptions,
-): ResolvedMediaTarget | null {
-  const rejection = authorizePluginRequest(req, opts.connection);
-  if (rejection !== undefined) {
-    res.writeHead(rejection, { 'Content-Type': 'text/plain' });
-    res.end(rejection === 401 ? 'authentication required' : 'cross-origin media access denied');
-    return null;
-  }
-```
-
-</details>
-
-**依据 2 · 源码核查**：[src/host/media-route.ts:306-325](https://github.com/amlyczz/dsh-agy-link/blob/b8962bae920959ede88edb38c890daf66e65ac17/src/host/media-route.ts#L306-L325)
-
-预览要求媒体类型及根范围。
-
-<details>
-<summary>查看原文（20行）</summary>
-
-```text
-    const ext = extname(filePath).toLowerCase();
-    const contentType = MIME_MAP[ext] ?? 'application/octet-stream';
-    const isMedia =
-      contentType.startsWith('image/') ||
-      contentType.startsWith('video/') ||
-      contentType.startsWith('audio/') ||
-      contentType === 'application/pdf' ||
-      ext === '.svg';
-    if (!isMedia) {
-      res.writeHead(403, { 'Content-Type': 'text/plain' });
-      res.end('access denied: not an image');
-      return null;
-    }
-
-    if (!isConfinementAllowed(filePath, roots)) {
-      res.writeHead(403, { 'Content-Type': 'text/plain' });
-      res.end('access denied: outside allowed workspace roots');
-      return null;
-    }
-
-```
-
-</details>
-
-**依据 3 · 源码核查**：[src/host/media-route.ts:87-110](https://github.com/amlyczz/dsh-agy-link/blob/b8962bae920959ede88edb38c890daf66e65ac17/src/host/media-route.ts#L87-L110)
-
-规范化实际目标与根后再做限制判断。
-
-<details>
-<summary>查看原文（24行）</summary>
-
-```text
-export function isConfinementAllowed(filePath: string, workspaceRoots?: string | readonly string[]): boolean {
-  if (SENSITIVE_PATH_RE.test(filePath)) return false;
-  if (workspaceRoots === undefined) return true;
-  const rawRoots = typeof workspaceRoots === 'string'
-    ? (workspaceRoots ? [workspaceRoots] : [])
-    : workspaceRoots.filter((r) => typeof r === 'string' && r !== '');
-  if (rawRoots.length === 0) return true;
-  let realTarget: string;
-  try {
-    realTarget = realpathSync(filePath);
-  } catch {
-    realTarget = resolve(filePath);
-  }
-  if (SENSITIVE_PATH_RE.test(realTarget)) return false;
-  for (const r of rawRoots) {
-    let realRoot: string;
-    try {
-      realRoot = realpathSync(r);
-    } catch {
-      realRoot = resolve(r);
-    }
-    const cmpTarget = IS_WIN ? realTarget.toLowerCase() : realTarget;
-    const cmpRoot = IS_WIN ? realRoot.toLowerCase() : realRoot;
-    if (cmpTarget === cmpRoot || cmpTarget.startsWith(cmpRoot.endsWith(sep) ? cmpRoot : cmpRoot + sep)) {
-```
-
-</details>
-
-**依据 4 · 源码核查**：[src/transport/http/routes/media.ts:71-91](https://github.com/amlyczz/dsh-agy-link/blob/b8962bae920959ede88edb38c890daf66e65ac17/src/transport/http/routes/media.ts#L71-L91)
-
-预览范围包括当前会话和已持久化会话的路径来源。
-
-<details>
-<summary>查看原文（21行）</summary>
-
-```text
-  // Collect active session directories
-  if (typeof activeCwds === 'function') {
-    for (const c of activeCwds()) {
-      if (c && !roots.includes(c)) roots.push(c)
-    }
-  }
-
-  // Read-only media preview also honours workspaces from persisted sessions so
-  // historical chat transcripts can still preview videos/images after a restart.
-  if (opts.includePersistedCwds !== false && typeof store?.all === 'function') {
-    try {
-      for (const binding of Object.values(store.all())) {
-        const c = binding?.cwd
-        if (typeof c === 'string' && c !== '' && !roots.includes(c) && existsSync(c)) roots.push(c)
       }
-    } catch {
-      // ignore
     }
-  }
-
-  const cwd = process.cwd()
+    for (const ent of entries) {
+      if (ent.isDirectory() && !ent.name.startsWith('.') && !SKIP_DIRS.has(ent.name)) {
+        const sub = join(dir, ent.name);
+        if (targetRel !== '') {
+          const direct = join(sub, targetRel);
+          if (existsSync(direct)) return direct;
+        }
+        const found = searchInDirectory(sub, targetRel, baseName, maxDepth, currentDepth + 1);
+        if (found) return found;
 ```
 
 </details>
 
-**依据 5 · 源码核查**：[src/host/media-open.ts:139-155](https://github.com/amlyczz/dsh-agy-link/blob/b8962bae920959ede88edb38c890daf66e65ac17/src/host/media-open.ts#L139-L155)
+**依据 2 · 源码核查**：[src/host/media-open.ts:139-155](https://github.com/amlyczz/dsh-agy-link/blob/50aee3e1efe6fb2ea2343d686ffa17d8e124d66c/src/host/media-open.ts#L139-L155)
 
-打开操作的本机限制与预览区分。
+本机打开范围。
 
 <details>
 <summary>查看原文（17行）</summary>
 
 ```text
+  req: HttpRequestLike,
+  res: HttpResponseLike,
+  deps: OpenFileDeps,
+  opts: { workspaceRoots?: string | readonly string[]; connection?: ConnectionTrustLike } = {},
 ): void {
   const method = (req.method ?? 'GET').toUpperCase()
   if (method !== 'POST') {
@@ -903,151 +703,127 @@ export function isConfinementAllowed(filePath: string, workspaceRoots?: string |
     res.end(JSON.stringify({ ok: false, error: authRejection === 401 ? 'authentication required' : 'cross-origin open denied' }))
     return
   }
-  if (isRemoteOpenBlocked(req)) {
-    res.writeHead(403, { 'Content-Type': 'application/json' })
-    res.end(JSON.stringify({ ok: false, error: 'cross-origin or remote open denied: host desktop launch is disabled for remote browsers' }))
-    return
 ```
 
 </details>
 
-**依据 6 · 源码核查**：[src/host/media-open.ts:182-202](https://github.com/amlyczz/dsh-agy-link/blob/b8962bae920959ede88edb38c890daf66e65ac17/src/host/media-open.ts#L182-L202)
+**依据 3 · 源码核查**：[src/features/acp/session-ops.ts:156-177](https://github.com/amlyczz/dsh-agy-link/blob/50aee3e1efe6fb2ea2343d686ffa17d8e124d66c/src/features/acp/session-ops.ts#L156-L177)
 
-桌面打开额外核对范围和类型，回执只反映系统调用发起。
+ACP 只读失败停止。
 
 <details>
-<summary>查看原文（21行）</summary>
+<summary>查看原文（22行）</summary>
 
 ```text
-  if (!deps.isConfinementAllowed(filePath, opts.workspaceRoots)) {
-    res.writeHead(403, { 'Content-Type': 'application/json' })
-    res.end(JSON.stringify({ ok: false, error: 'access denied: path outside allowed workspace roots' }))
-    return
-  }
-
-  if (!reveal && DANGEROUS_OPEN_EXTS.has(extname(filePath).toLowerCase())) {
-    res.writeHead(403, { 'Content-Type': 'application/json' })
-    res.end(JSON.stringify({ ok: false, error: 'access denied: executable file type requires reveal=1' }))
-    return
-  }
-
-  const result = executeOpenInSystem(filePath, reveal)
-  if (!result.ok) {
-    res.writeHead(500, { 'Content-Type': 'application/json' })
-    res.end(JSON.stringify({ ok: false, error: result.error }))
-    return
-  }
-
-  res.writeHead(200, { 'Content-Type': 'application/json' })
-  res.end(JSON.stringify({ ok: true, path: filePath, revealed: reveal }))
+  if (signal?.aborted) throw new Error('ACP session config aborted')
+  const { mode, model, effort } = opts
+  let appliedMode = prev?.mode ?? ''
+  if (prev?.mode !== mode) {
+    if (mode !== 'skip') {
+      const ok = await host.request('session/set_mode', { sessionId: sid, modeId: mode }, 15_000, signal)
+        .then(() => true)
+        .catch(() => false)
+      if (signal?.aborted) throw new Error('ACP session config aborted')
+      if (!ok && mode === 'plan') {
+        // Plan mode is a read-only safety contract. Never continue in an unknown
+        // or writable ACP mode when the host could not apply it (issue #319).
+        throw new Error('ACP plan mode could not be enabled (session/set_mode failed); refusing to run with write permissions')
+      }
+      if (ok) appliedMode = mode
+    } else if (prev?.mode && prev.mode !== 'skip') {
+      const ok = await host.request('session/set_mode', { sessionId: sid, modeId: 'default' }, 15_000, signal)
+        .then(() => true)
+        .catch(() => false)
+      if (signal?.aborted) throw new Error('ACP session config aborted')
+      if (ok) appliedMode = 'skip'
+    } else {
 ```
 
 </details>
 
 #### 缺口
 
-- 代理、跨会话绑定与宿主真实认证未执行
-  **影响**：固定源码可核对边界设计，无法确认真实部署中的隔离
-  **进一步探讨**：以无敏感内容的两个测试会话核对各自媒体归属和授权报告
+- 未在远程请求或真实媒体文件验证
+  **影响**：范围和桌面副作用须独立核实
+  **进一步探讨**：使用合成媒体核对被允许的路径。
 
 <a id="research-q05"></a>
 
 <a id="detail-section-15"></a>
 
-### Q05 · 哪些用户值得继续观察，何时退回独立 CLI？
+### Q05 · 用什么对照判断是否继续使用？
 
 **研究主题**：效果与总成本、采用判断、新假设与验证
 
 #### 完整回答
 
-建议观察。已有独立 CLI 的开发者先保留常用流程，使用隔离 DSH profile 只对照纯文本及明确权限模式。首次成本包括兼容宿主、Node、CLI、外部授权及网络。持续要维护账户目录和额度探测、客户端兼容和本机媒体范围，失败要确认是否已有 CLI 结果以及停止后的凭据副本状态。没有费用和延迟实测。一个待验证方向是把目录来源、探测时间与实际运行账号关联，同时明确配置、回退和权限范围。比较两个模拟目录及一个探测失败分支，若误认模型和人工排查未减少，或显示阻塞正常任务，就不采用。任何权限边界或凭据状态无可靠结果，继续使用独立 CLI。
+维持观察。用独立 CLI 作基线，比较 DSH 的纯文本请求、稳定只读模式和同一会话切换；在第一个合成帐户的两次配额观察中控制窗口是否相同。若回执能区分实测窗口、取样缺失和会话 owner，可能减少误认。用重置前后与旧会话未退出三种样本比较误判和用时，不满足即保留独立 CLI。
 
 #### 证据与依据
 
-**依据 1 · 作者声明**：[README.md:101-110](https://github.com/amlyczz/dsh-agy-link/blob/b8962bae920959ede88edb38c890daf66e65ac17/README.md#L101-L110)
+**依据 1 · 源码核查**：[src/features/quota/refresh.ts:347-360](https://github.com/amlyczz/dsh-agy-link/blob/50aee3e1efe6fb2ea2343d686ffa17d8e124d66c/src/features/quota/refresh.ts#L347-L360)
 
-作者列出宿主、Node、CLI 与上游联网依赖。
+回执与持久更新的分界。
 
 <details>
-<summary>查看原文（10行）</summary>
+<summary>查看原文（14行）</summary>
 
 ```text
-## 📋 前置要求
-
-| 前置项 | 说明 / 验证方式 |
-| --- | --- |
-| **1. 系统网络代理** | **【必须开启】**（开启 TUN 模式或设置 `HTTPS_PROXY`，确保可连接 Google 服务） |
-| **2. DeepSeek Harness (DSH)** | 宿主客户端；`dsh --version` 验证 |
-| **3. Node.js ≥ 24** | DSH 运行环境；`node --version` 验证 |
-| **4. Google Antigravity `agy` CLI (≥ 1.5)** | 按 [Google 官方安装文档](https://antigravity.google/docs/cli/install) 安装；`agy --version` 验证 |
-
-> 💡 即使 `agy` 尚未登录，也可以直接安装插件；随后点击顶部 `AGY` 徽标或进入「设置 → 插件 → Antigravity」，点击「➕ 添加 Google 账号」即可直接在浏览器中完成登录。
+          deps.setPlanTierDowngradeHandled?.(account, acpTier !== 'free' && acpTier !== 'plus')
+        }
+      } else {
+        if (shouldProbeAcpTier) deps.notePlanTierProbeFailed?.(account)
+        if (cliTier !== undefined) {
+          deps.pool.setAccountPlanTier?.(account.id, cliTier, 'inferred', {
+            allowDowngrade: account.planTierSource !== 'acp' && (cliGroups?.length ?? 0) > 0,
+          })
+        }
+      }
+      // A cached CLI print (its background quota refresh can be cancelled at
+      // exit) must not raise a window that can only drain.
+      deps.pool.updateAccountQuotas(account.id, keepDrainedWindows(account.quotas, cliFamilies), email)
+      return cliFamilies
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[src/index.ts:161-169](https://github.com/amlyczz/dsh-agy-link/blob/b8962bae920959ede88edb38c890daf66e65ac17/src/index.ts#L161-L169)
+**依据 2 · 源码核查**：[src/features/acp/session-handoff.ts:380-400](https://github.com/amlyczz/dsh-agy-link/blob/50aee3e1efe6fb2ea2343d686ffa17d8e124d66c/src/features/acp/session-handoff.ts#L380-L400)
 
-账号目录有持续刷新及生命周期清理。
-
-```text
-  // Catalog freshness without probing from listModels(): refreshIfNeeded()
-  // honours its TTL, so this costs at most one `agy models` spawn per window
-  // and cannot feed back into a listing loop.
-  const catalogPollTimer = setInterval(() => {
-    const activeId = services.pool.getActiveAccountId('google')
-    void catalog.refreshIfNeeded(activeId).catch(() => undefined)
-  }, 30 * 60_000)
-  catalogPollTimer.unref?.()
-  ctx.effect(() => () => clearInterval(catalogPollTimer))
-```
-
-**依据 3 · 源码核查**：[src/host/models.ts:207-236](https://github.com/amlyczz/dsh-agy-link/blob/b8962bae920959ede88edb38c890daf66e65ac17/src/host/models.ts#L207-L236)
-
-可据不同目录来源显示未确认状态。
+未确认旧进程的路径。
 
 <details>
-<summary>查看原文（30行）</summary>
+<summary>查看原文（21行）</summary>
 
 ```text
-  getModelsForAccount(acc: ManagedAccount, pool?: AccountPoolManager | null): readonly CatalogEntry[] {
-    const accountCat = this.accountCatalogs.get(acc.id)
-    if (accountCat && accountCat.source === 'discovered' && accountCat.models.length > 0) {
-      return accountCat.models
-    }
+    if (opts.signal?.aborted) throw new Error(`ACP session ownership handoff for ${sessionId} aborted`)
+    if (confirmed || isProcessExited(proc)) continue
 
-    const hasArgon = accountHasArgon(acc, pool, this.current)
-    if (this.current.source === 'discovered' && this.current.models.length > 0) {
-      const filtered = this.current.models.filter((m) => !(isArgonModel(m.id) && !hasArgon))
-      if (hasArgon && !filtered.some((m) => isArgonModel(m.id))) {
-        const argonCandidates = [
-          ...[...this.accountCatalogs.values()]
-            .filter((c) => c.source === 'discovered')
-            .flatMap((c) => c.models),
-          ...buildFallbackCatalog(this.fallbackDefs),
-        ].filter((m) => isArgonModel(m.id))
-        const seen = new Set(filtered.map((m) => m.id))
-        const extra: CatalogEntry[] = []
-        for (const m of argonCandidates) {
-          if (!seen.has(m.id)) {
-            seen.add(m.id)
-            extra.push(m)
-          }
-        }
-        if (extra.length > 0) return [...extra, ...filtered]
-      }
-      return filtered
+    // Already terminating (`!isAlive()`, e.g. prior killTree still escalating): await actual exit.
+    if (!proc.isAlive() && typeof proc.waitForExit === 'function') {
+      const exited = await proc.waitForExit(exitTimeoutMs, opts.signal)
+      if (opts.signal?.aborted) throw new Error(`ACP session ownership handoff for ${sessionId} aborted`)
+      if (exited && isProcessExited(proc)) continue
+    } else if (!hadOtherSessions && opts.forceTerminate) {
+      opts.log?.(
+        `[acp-pool] pid=${proc.pid ?? '?'} did not confirm close for ${sessionId} within ${timeoutMs}ms — forcibly terminating isolated peer and awaiting exit`,
+      )
+      opts.forceTerminate(proc)
+      const exited = typeof proc.waitForExit === 'function'
+        ? await proc.waitForExit(exitTimeoutMs, opts.signal)
+        : isProcessExited(proc)
+      if (opts.signal?.aborted) throw new Error(`ACP session ownership handoff for ${sessionId} aborted`)
+      if (exited && isProcessExited(proc)) continue
     }
-
-    return buildFallbackCatalog(this.fallbackDefs).filter((m) => !(isArgonModel(m.id) && !hasArgon))
+    throw new AcpSessionHandoffError(
+      `ACP session ownership handoff failed for ${sessionId}: previous pid=${proc.pid ?? '?'} did not confirm close or exit`,
 ```
 
 </details>
 
 #### 缺口
 
-- 运行延迟、服务费用、账户条款适用性及用户反馈未知
-  **影响**：源码适配不能证明经济收益或常用配置可安全迁移
-  **进一步探讨**：同一环境用合成任务分别核对独立 CLI 与宿主结果并记录退出成本
+- 无真实账务或延时
+  **影响**：不能量化节约
+  **进一步探讨**：先比较受控样本及人工排查。
 
 [返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)

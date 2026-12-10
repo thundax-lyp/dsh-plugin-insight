@@ -1,18 +1,18 @@
-# LoopX DSH Plugin
+# LoopX for DSH
 
 [返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)
 
-源码版本：[f38fae0](https://github.com/loopx-project/loopx/tree/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin)
+源码版本：[0168320](https://github.com/loopx-project/loopx/tree/01683204885f59846a8fda4cbafee165fa8a88c6/packages/dsh-loopx-plugin)
 
 <!-- BEGIN META -->
-[![GitHub ★ 6,586](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=6%2C586&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/loopx-project/loopx)
+[![GitHub ★ 6,830](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=6%2C830&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/loopx-project/loopx) [![npm 30d 1,222](https://img.shields.io/static/v1?label=npm+30d&message=1%2C222&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-loopx-plugin) [![最新发布 2026-11-25](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-25&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-loopx-plugin)
 <!-- END META -->
 
-> **功能**：将 LoopX 初始化、同会话续轮和 GoalBar 接到 DeepSeek Harness。
+> **功能**：为 DeepSeek Harness 安装 LoopX Skill，在当前会话续办经 LoopX 许可的任务，并显示 GoalBar 与工作区面板。
 
-> **亮点**：[Q02](#research-q02) 将 Goal、Agent、轮次和宿主当前会话绑定到同一预约。[Q03](#research-q03) 提供分离的目标暂停和待处理队列撤销路径。业务状态与执行责任仍分属 LoopX 与 DSH。
+> **亮点**：[Q01](#research-q01) 经同一轮身份的授权和任务送回当前会话，用 pre-step 再次验证竞争消息。[Q02](#research-q02) 已完成却欠选择的原轮进入有界恢复，目标启停动作带状态指纹。
 
-> **主要限制**：排队消息还要通过下游竞争、确定配额回执和绑定复核，缺项或不兼容 CLI 都能影响一次合格的续轮。[Q02](#research-q02) [Q03](#research-q03)
+> **主要限制**：[Q02](#research-q02) 暂停是下一次续轮的调度决定，可能保留已认领或获准的本轮。若回执未知，操作者必须独立回读 Goal、DSH 会话事件和任务产出。
 
 **本文目录**
 
@@ -26,12 +26,11 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 哪个任务适合续轮，和手工推进相比增加什么？](#detail-section-11)
-  - [Q02 · 何时从被动观察变成有权续轮？](#detail-section-12)
-  - [Q03 · 暂停、失败或竞争时当前轮和预约会怎样？](#detail-section-13)
-  - [Q04 · 安装及配置会带来哪些依赖和副作用？](#detail-section-14)
-  - [Q05 · 怎样衡量采用价值与失败退出？](#detail-section-15)
-  - [Q06 · 更细的暂停状态能否减少误判？](#detail-section-16)
+  - [Q01 · 已经维护 LoopX 目标的开发者怎样在同一 DSH 会话连续推进任务，谁有权决定下一轮？](#detail-section-11)
+  - [Q02 · 旧轮完成却欠选择、点击 Pause 或 CLI 回执丢失时，哪些状态可确认？](#detail-section-12)
+  - [Q03 · 默认安装、可选 Todo 上下文替换和可选 SDK 模块分别有哪些权限与失败边界？](#detail-section-13)
+  - [Q04 · 首次安装、持续执行和恢复分别由谁负责，什么人可以承担一次可控试用？](#detail-section-14)
+  - [Q05 · 怎样验证把恢复和暂停状态拆开显示能否避免用户误判当轮已经停止？](#detail-section-15)
 
 <a id="detail-section-1"></a>
 
@@ -41,9 +40,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：已有 LoopX 目标并想连续推进可逐轮验收的小任务的 DSH 用户，可在原会话核对绑定和续轮。[Q01](#research-q01)
+> **用途**：使用 LoopX 管理分轮工作，已将 Goal 与 DSH Agent 正确绑定的开发者，可在同一个会话推进下一待办，读回实际工作结果后再处理新轮。
 
-人工可查 LoopX 状态、复制下一步并在 DSH 续接。自动化增量是减少切换并在实际准入时再次核对目标。[Q01](#research-q01)
+已有维护者可在 LoopX 中读取绑定与下一项工作，然后手动把任务交给 DSH。需求低频或者目标要求逐次确认时，这条原流程摩擦更低。
 
 <a id="detail-section-3"></a>
 
@@ -53,65 +52,67 @@
 
 | 能力 | 主要用途 | 使用条件与边界 |
 | --- | --- | --- |
-| 初始化和 Skill 回读 | 准备 LoopX 命令和工作流 | 可安装隔离运行时和写入 Skill |
-| 同会话 Driver | 自动接入权威给出的下一轮 | 必须有 typed 激活、唯一绑定、配额和实际准入 |
-| GoalBar | 查看目标并暂停未来续轮 | 已认领工作仍可继续，需回读 |
-| 可选事件诊断 | 记录配好的目标会话信息 | 完整配置才启用，会写诊断账本 |
+| Skill 引导 | 准备或修复当前宿主工作流 | CLI 与 Host 兼容且 bootstrap 成功 |
+| 同会话续轮 | 获准后推下一待办回当前会话 | 存在真实 Skill 证据、准确绑定和额度 |
+| GoalBar 启停 | 控制 Goal 后续准入 | 读取并核对状态指纹与绑定，暂停未撤销当前轮 |
+| 工作区侧栏 | 展示正在运行的 LoopX 控制台 | 固定本机地址，需宿主槽和预先启动的服务 |
+| 可选上下文和 SDK 模块 | 调整上下文或核对真实调用身份 | 需单独启用与验证，不作为默认能力 |
 
 #### 启动与依赖
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
 | --- | --- | --- | --- |
-| 相符的 DSH、Node 与发布包 | 装配需要 | 提供会话事件、运行和连接接口 | 回读具体版本后再试 |
-| 兼容的 LoopX CLI，或安装所需 Python 和 pip | 初始化及运行需要 | 准入、Skill 安装和读回 | 显式 CLI 不匹配时由用户处理 |
-| 当前会话已调用 Skill 且有唯一绑定 | 自动续轮需要 | 归属目标、Agent 和配额 | 不排入自动任务 |
+| Node 24.21.0 起与兼容 DSH | 是 | 加载宿主和 Web 客户端 | 需判断当前 Host 的连接接口与槽 |
+| LoopX CLI 2.4.0 起 | 是 | 校验绑定与额度，读原轮回执 | 显式不合格时失败，其他场景按条件托管准备 |
+| Python 3.11+、pip 和网络 | 按需 | 准备独立托管 CLI | 已有兼容 CLI 可复用，网络与工具缺失需查 bootstrap |
+| 本机 LoopX dashboard 和 DSH 导航槽 | 仅侧栏工作区面板 | 展示独立 LoopX UI | 面板提示探测失败，GoalBar 另判 |
+| 外部 SDK 运行时与显式 Loader | 仅额外 SDK 接口 | 只读上下文或受管理的连接 | 默认插件不启动这些工具 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
 | --- | --- | --- |
-| 准备 | 核对版本、隔离目标和已有配置 | 初始化和 Skill 回读可核实 |
-| 激活 | 用户或 Agent 调用对应 Skill | 权威绑定唯一且当前 Agent 可执行 |
-| 续轮 | Driver 核对配额并排队，宿主作步骤准入 | 仅本轮原会话接纳，结果可核查 |
-| 退出 | 暂停未来工作，复核当前轮 | 若运行或效果未知先检查，必要时回人工 |
+| 准备 | 维护者核对固定插件、CLI 与测试 profile | bootstrap 状态明确，LoopX Skill 实际可见 |
+| 推进 | 使用者在有唯一绑定的 DSH 会话调用 LoopX Skill | 读取原会话、额度和工作结果；原轮欠选择等待恢复 |
+| 退出 | 使用者停止继续排队并核对当前 DSH 轮 | 记录 Goal、预约与任务实际结果，必要时人工继续 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
 | --- | --- | --- | --- |
-| 首次 | 安装网络和运行时写盘，未量化 | 核对版本、Skill 和绑定 | 启动可能安装依赖 |
-| 持续 | CLI 和模型使用未知 | 每轮确认结果和边界 | 未知实际收益 |
-| 失败恢复 | 当前轮或外部操作可能仍消耗资源 | 查当前轮、回读目标和文件 | Pause 不撤销外部副作用 |
+| 首次 | 安装资源及潜在网络，费用未知 | 核版本、Skill、测试目标和绑定 | 固定 DSH 实际部署时间未知 |
+| 持续 | CLI 进程、模型上下文与调用 | 复核每轮产出和权限 | 未做时耗或模型支出对照 |
+| 失败恢复 | 新增回读和重新接管的时间与资源 | 核 Goal、会话、原轮选项和产出 | 未知回执可能需要先查真实结果 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
 | --- | --- | --- |
-| 自动交接 | 当前会话、目标、Agent 和轮次有身份约束 | 真实宿主并发及恰好一次 |
-| 暂停与回读 | 未来队列与已认领预约处理不同 | 用户如何理解 UI 停状态 |
-| 工作投入 | 可减少手工搬运任务 | 合格任务净节时和成本 |
+| 原会话续办 | Driver 绑定校验、配额许可与原轮身份 | 实际续办成功率与耗时 |
+| 原轮待恢复 | 固定 回执条件触发待人工关注 | 同版本真实恢复用例结果 |
+| 上下文替换 | 默认关闭的折叠实现有摘要和估算检查 | 模型缓存、关键约束保持与真实成本 |
 
-> **思考**：排队消息还要通过下游竞争、确定配额回执和绑定复核，缺项或不兼容 CLI 都能影响一次合格的续轮。[Q02](#research-q02) [Q03](#research-q03)
+> **思考**：[Q02](#research-q02) 暂停是下一次续轮的调度决定，可能保留已认领或获准的本轮。若回执未知，操作者必须独立回读 Goal、DSH 会话事件和任务产出。
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q02](#research-q02) 将 Goal、Agent、轮次和宿主当前会话绑定到同一预约。[Q03](#research-q03) 提供分离的目标暂停和待处理队列撤销路径。业务状态与执行责任仍分属 LoopX 与 DSH。
+> **亮点**：[Q01](#research-q01) 经同一轮身份的授权和任务送回当前会话，用 pre-step 再次验证竞争消息。[Q02](#research-q02) 已完成却欠选择的原轮进入有界恢复，目标启停动作带状态指纹。
 
-[Q02](#research-q02) 的可复用设计是匹配 typed 事件、绑定与确切消息，然后在真实步骤再次确认。取舍是跨系统准入仍存在阶段间隔，[Q03](#research-q03) 展示暂停后保留预约所带来的使用语义。
+[Q02](#research-q02) 将目标动作的 Core 指纹与 DSH 会话身份检查结合，并对未知写结果禁止自动重放。[Q03](#research-q03) 可选折叠固定预读期间的锚点，检测干扰后保留原上下文。
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-排队消息还要通过下游竞争、确定配额回执和绑定复核，缺项或不兼容 CLI 都能影响一次合格的续轮。[Q02](#research-q02) [Q03](#research-q03)
+[Q02](#research-q02) 暂停是下一次续轮的调度决定，可能保留已认领或获准的本轮。若回执未知，操作者必须独立回读 Goal、DSH 会话事件和任务产出。
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-按 [Q05](#research-q05) 在无外部副作用的项目试一轮。核对绑定和实际收到的任务，按 [Q03](#research-q03) 回读暂停后的当前 Agent 状态。若结果未知或绑定不符，停止下一轮并回人工推进。
+[Q04](#research-q04) 先用关闭额外模块的独立 profile 试一个无外部副作用的任务。若原轮回执不完整、绑定不一致或暂停后仍有执行，就保留现场、核对已有产出，再决定人工继续。
 
 <a id="detail-section-7"></a>
 
@@ -119,18 +120,18 @@
 
 **核查状态**：已检查源码。
 
-typed 激活、当前轮次准入、状态回读和暂停分支有静态证据。实际交付收益、跨系统竞态与拟议提示仍待验证。
+固定源码支持准入、回读、同会话恢复和可选实验边界。本轮未验证实际宿主与对照工作结果，界面分离方案属于未验证设计。
 
-- 已检查：作者 README、包清单、源码路径 packages/dsh-loopx-plugin/README.md、packages/dsh-loopx-plugin/src/index.ts、packages/dsh-loopx-plugin/src/goalbar/connection-rpc.ts、packages/dsh-loopx-plugin/src/driver.ts、packages/dsh-loopx-plugin/src/goalbar/service.ts、packages/dsh-loopx-plugin/src/client/LoopXGoalBar.tsx、packages/dsh-loopx-plugin/src/cli.ts、packages/dsh-loopx-plugin/src/init-command.ts、packages/dsh-loopx-plugin/src/observer.ts 及固定范围 inventory；组件：packages/dsh-loopx-plugin。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 packages/dsh-loopx-plugin/cordis.patch.yml、packages/dsh-loopx-plugin/src/index.ts、packages/dsh-loopx-plugin/src/driver.ts、packages/dsh-loopx-plugin/src/goalbar/service.ts、packages/dsh-loopx-plugin/src/todo-unit-fold.ts、packages/dsh-loopx-plugin/src/todo-unit-fold-coordinator.ts、packages/dsh-loopx-plugin/src/native-operation-context.ts、packages/dsh-loopx-plugin/src/native-operation.ts、packages/dsh-loopx-plugin/package.json、packages/dsh-loopx-plugin/src/cli.ts、packages/dsh-loopx-plugin/src/init-command.ts、packages/dsh-loopx-plugin/README.md、packages/dsh-loopx-plugin/src/client/index.tsx、packages/dsh-loopx-plugin/src/client/dashboard.tsx 及固定范围 inventory；组件：packages/dsh-loopx-plugin。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：仅统计子包指定 Markdown 和 JS/TS。读实际启动、Driver 及 GoalBar 代表路径、安装和诊断接线。未执行宿主、LoopX、Python 或测试，未审全量 LoopX 业务引擎和传输鉴权。 本轮当前版本复核：71190b6b..f38fae05（固定提交 f38fae05bb9a1c2cc54a2641359224cc253d32ac）；比较目标组件差异并补充其影响。
-- 下一步：在固定 DSH 和 LoopX 版本中用隔离小任务比较手工和自动交接，分别检查竞争消息、暂停和错误结果。拟议提示按 [Q06](#research-q06) 的盲测验证。 当前源码固定于 f38fae05bb9a1c2cc54a2641359224cc253d32ac；未运行插件或做生产验证。
+- 边界：覆盖独立 DSH 子包及其关键宿主接口调用。旧版本对照来自正式快照嵌入源码。未全审 LoopX Core，也没有运行发行包或真实 DSH/SDK。
+- 下一步：[Q05](#research-q05) 用可回滚任务在独立 profile 对照无需恢复、原轮待恢复、暂停仍有认领和回执未知四类状态。实际会话日志与工作产出分别留证。
 
 **分析版本**
 
 - **仓库**：[loopx-project/loopx](https://github.com/loopx-project/loopx)
-- **版本号**：0.1.1-beta.6（[固定提交 f38fae0](https://github.com/loopx-project/loopx/tree/f38fae05bb9a1c2cc54a2641359224cc253d32ac)）
-- **版本日期**：2026-11-16（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：0.1.1-beta.8（[固定提交 0168320](https://github.com/loopx-project/loopx/tree/01683204885f59846a8fda4cbafee165fa8a88c6)）
+- **版本日期**：2026-12-10（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -138,9 +139,9 @@ typed 激活、当前轮次准入、状态回读和暂停分支有静态证据�
 
 <a id="innovation"></a>
 
-[Q06](#research-q06) 提出把新轮停止、当前轮保留和效果未知分开显示，以误判率和恢复耗时比较是否值得。
+[Q05](#research-q05) 分开显示 Goal 已停止接纳、当前原生轮已认领和原轮待恢复，可能降低操作者误把暂停当即时终止的比例。
 
-在固定 DSH 和 LoopX 版本中用隔离小任务比较手工和自动交接，分别检查竞争消息、暂停和错误结果。拟议提示按 [Q06](#research-q06) 的盲测验证。 当前源码固定于 f38fae05bb9a1c2cc54a2641359224cc253d32ac；未运行插件或做生产验证。
+[Q05](#research-q05) 用可回滚任务在独立 profile 对照无需恢复、原轮待恢复、暂停仍有认领和回执未知四类状态。实际会话日志与工作产出分别留证。
 
 <a id="detail-section-9"></a>
 
@@ -153,105 +154,72 @@ typed 激活、当前轮次准入、状态回读和暂停分支有静态证据�
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .ts | source | 22 | 7987 | 7263 | 201 | — |
-| .md | source | 2 | 835 | — | — | 6532 |
-| .mjs | source | 11 | 2843 | 2654 | 75 | — |
-| .tsx | source | 3 | 373 | 312 | 34 | — |
-| .ts | test | 13 | 7849 | 7286 | 35 | — |
-| .tsx | test | 2 | 1207 | 1112 | 7 | — |
+| .ts | source | 25 | 11121 | 10061 | 393 | — |
+| .md | source | 2 | 957 | — | — | 7800 |
+| .mjs | source | 13 | 3277 | 3046 | 107 | — |
+| .tsx | source | 3 | 389 | 328 | 34 | — |
+| .ts | test | 15 | 12202 | 11302 | 114 | — |
+| .tsx | test | 2 | 1267 | 1165 | 9 | — |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 138](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=138&color=737b86&logo=github)](https://github.com/loopx-project/loopx/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 89](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=89&color=737b86&logo=github)](https://github.com/loopx-project/loopx/issues?q=is%3Aissue+created%3A2026-10-17T02%3A08%3A04.910Z..2026-11-16T02%3A08%3A04.910Z) [![近30天关闭 63](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=63&color=737b86&logo=github)](https://github.com/loopx-project/loopx/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-10-17T02%3A08%3A04.910Z..2026-11-16T02%3A08%3A04.910Z)
-
-
-
-统计日期：2026-11-16。
+Issue 活跃度数据暂未获取（查询日期：2026-12-10），可前往 [GitHub Issues](https://github.com/loopx-project/loopx/issues) 查看。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：已有 LoopX 目标的 DSH 用户在原会话自动续轮时，绑定、配额、暂停和副作用由谁负责？
+**插件研究总目标**：已有 LoopX 目标的开发者如何在同一 DSH 会话里推进下一项可检任务，遇到未结算、暂停和可选上下文改写时如何判断状态？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 哪个任务适合续轮，和手工推进相比增加什么？
+### Q01 · 已经维护 LoopX 目标的开发者怎样在同一 DSH 会话连续推进任务，谁有权决定下一轮？
 
-**研究主题**：场景与需求、贡献与相对优势
+**研究主题**：场景与需求、功能与机制、贡献与相对优势
 
 #### 完整回答
 
-适合已有 LoopX 目标与 DSH 会话、要连续推进几个可逐轮验收的小任务的人。手工办法是查询 LoopX 的绑定、当前是否可运行和下一步，再将任务送回同一会话。这个包将这段交接放入 Driver 和会话 UI。它能把权威返回的任务排到同一 Agent，并用 GoalBar 展示和操作匹配的目标。合格一轮需绑定正确、经准入、被 DSH 接受且实际产生符合要求的结果。Goal、Todo、配额与持久绑定仍由 LoopX 管，队列与执行由 DSH 管。包根实际启动的是 Host shared API，并非另起第二个 Driver；旧 RPC 注册只是另行导出的入口。README 用语与启动接线不完全一致时以固定代码为准。
+目标用户已经有 LoopX Goal、当前 DSH 会话和需要逐轮确认的待办。人工办法是查看绑定、确定是否可运行，再把下一任务交回会话。插件让真实技能调用、绑定校验与任务路由处于一条链上，GoalBar 则展示目标与会话的关联。合格结果需要核对所用目标、实际运行的轮与可见产出，自动排队的成功不能代替任务验收。对每次都要人亲自选择的一次性任务，原有手动方法仍简单。
+
+固定补丁分别挂载包根、初始化行、Driver 和 observer。包根注册 GoalBar 的 DSH 共享 API，无第二个 Driver。Driver 只在本会话收到宿主原生 LoopX Skill 调用证据后才有资格，工具调用还要等匹配的成功结果，源码同时识别 0.2.2 工具消息与较旧的用户角色结果，而普通文本并不激活。评估时向 LoopX 读唯一绑定、额度许可和带同一轮 ID 的 heartbeat，再交给同一 Agent。额度可能提供原始结果或已固定的分页捕获；分页读取走独立重试，失败不会被当作许可。执行前后都要核对预约和权威状态，竞争输入使插件撤回自己的消息；新版本在下游已经许可人类输入时保留该人类步骤。Goal、Todo 和配额仍由 LoopX 决策。
 
 #### 证据与依据
 
-**依据 1 · 作者声明**：[packages/dsh-loopx-plugin/README.md:3-22](https://github.com/loopx-project/loopx/blob/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin/README.md#L3-L22)
+**依据 1 · 源码核查**：[packages/dsh-loopx-plugin/cordis.patch.yml:1-16](https://github.com/loopx-project/loopx/blob/01683204885f59846a8fda4cbafee165fa8a88c6/packages/dsh-loopx-plugin/cordis.patch.yml#L1-L16)
 
-作者陈述初始化、续轮、GoalBar 和工作区面板的用途。
+宿主、初始化、Driver 和 observer 分行。
 
 <details>
-<summary>查看原文（20行）</summary>
+<summary>查看原文（16行）</summary>
 
 ```text
-`dsh-loopx-plugin` is one independently versioned DSH package with four
-cooperating surfaces (three Loader rows and one Client panel):
+# LoopX owns Goal, Todo, quota, and thread-binding authority.
+- insert:
+    # The package-root Host row is also the discovery anchor for dsh.client.
+    - id: loopx-goalbar
+      name: dsh-loopx-plugin
 
-- the init row automatically installs or upgrades the LoopX CLI, installs the
-  packaged workflow skills into `$DSH_AGENTS_HOME/skills` (default
-  `~/.agents/skills`), and verifies the DSH-native `loopx` entry before DSH
-  finishes loading it. `/loopx-init` remains the explicit repair command.
-- a passive same-session Driver becomes eligible only after the exact current
-  Session successfully invokes the exact `loopx` skill. It then asks LoopX
-  whether another turn may run and queues the authoritative heartbeat task
-  into that live DSH Agent.
-- the package-root Host registers GoalBar at the authenticated
-  `/api/loopx.goalbar` route required by DSH 0.1.5. Its web Client adds a compact
-  GoalBar between DSH's native GoalBar and Queue dock rows, visible only for one
-  exact live `(goalId, loopxAgentId)` binding.
-- the web Client also adds one global sidebar entry, **LoopX**, whose central
-  panel embeds the already-running personal workspace from
-  `loopx dashboard` on loopback. The panel is presentation only: it starts no
-  service, reads no LoopX state itself, and renders a recovery notice plus
-  retry when that loopback service is absent.
+    - id: loopx-init-command
+      name: dsh-loopx-plugin/init-command
+
+    - id: loopx-driver
+      name: dsh-loopx-plugin/driver
+
+    # Loaded as its own default-off Cordis row. It has no Driver or Agent
+    # injection and registers only session publication hooks when fully pinned.
+    - id: loopx-shadow-observer
+      name: dsh-loopx-plugin/observer
 ```
 
 </details>
 
-**依据 2 · 作者声明**：[packages/dsh-loopx-plugin/README.md:24-38](https://github.com/loopx-project/loopx/blob/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin/README.md#L24-L38)
+**依据 2 · 源码核查**：[packages/dsh-loopx-plugin/src/index.ts:10-27](https://github.com/loopx-project/loopx/blob/01683204885f59846a8fda4cbafee165fa8a88c6/packages/dsh-loopx-plugin/src/index.ts#L10-L27)
 
-安装、激活与 LoopX 权威边界。
-
-<details>
-<summary>查看原文（15行）</summary>
-
-```text
-Installing the plugin and starting DSH load and prepare these capabilities;
-neither creates a binding nor activates the Driver. The GoalBar
-does one bounded read when a browser row mounts, then watches exact-Session
-`step/end` and `turn/end` boundaries. It rereads LoopX only when the opaque
-revision of the authoritative binding or active Goal state changes; a watch
-lease also detects changes written outside that Session. DSH Agent-status
-events update an existing row without a LoopX business read. Until one exact
-Session contains valid typed `loopx` invocation evidence, its Driver makes no
-LoopX CLI, binding, quota, or heartbeat call, creates no timer, and queues no
-followup.
-
-The package does not expose LoopX model tools, a binding sidecar, or its own
-Goal/Todo state. Models use the installed LoopX skills and call the LoopX CLI
-directly. LoopX remains the only authority for Goal, Agent, Todo, quota,
-activation, and durable thread-binding data. The GoalBar protocol and its
-```
-
-</details>
-
-**依据 3 · 源码核查**：[packages/dsh-loopx-plugin/src/index.ts:10-27](https://github.com/loopx-project/loopx/blob/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin/src/index.ts#L10-L27)
-
-包根启动一套 GoalBar 服务并注册共享传输。
+包根只挂一个 GoalBar 服务。
 
 <details>
 <summary>查看原文（18行）</summary>
@@ -279,102 +247,17 @@ export function apply(ctx: Context): void {
 
 </details>
 
-**依据 4 · 源码核查**：[packages/dsh-loopx-plugin/src/goalbar/connection-rpc.ts:134-153](https://github.com/loopx-project/loopx/blob/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin/src/goalbar/connection-rpc.ts#L134-L153)
+**依据 3 · 源码核查**：[packages/dsh-loopx-plugin/src/driver.ts:381-416](https://github.com/loopx-project/loopx/blob/01683204885f59846a8fda4cbafee165fa8a88c6/packages/dsh-loopx-plugin/src/driver.ts#L381-L416)
 
-旧 RPC 导出与实际启动采用的 POST shared API 分开。
-
-<details>
-<summary>查看原文（20行）</summary>
-
-```text
-/** @deprecated Explicit legacy registration; the plugin uses the shared API. */
-export function registerGoalBarConnectionRpc(
-  connection: Pick<HostConnectionHandle, 'rpc'>,
-  service: GoalBarServiceHandle,
-): () => Promise<void> {
-  return connection.rpc.handle(GOALBAR_RPC_CHANNEL, createGoalBarConnectionHandler(service))
-}
-
-/** Register on the authenticated shared API required by the DSH peer floor. */
-export function registerGoalBarConnectionTransport(
-  connection: Pick<HostConnectionHandle, 'fetch'>,
-  service: GoalBarServiceHandle,
-): () => Promise<void> {
-  const handler = createGoalBarConnectionHandler(service)
-  return connection.fetch.register({
-    path: `${GOALBAR_SHARED_API_CHANNEL}/${GOALBAR_SHARED_API_ENDPOINT}`,
-    methods: ['POST'],
-    requestBody: 'buffered',
-    fetch: request => handleSharedApiRequest(request, handler),
-  })
-```
-
-</details>
-
-#### 缺口
-
-- 没有同任务手工推进与自动续轮的效果比较
-  **影响**：无法判断整体交付质量或减少了多少人工交接
-  **进一步探讨**：在一个隔离目标的同类 Todo 上记录交接和任务验收结果。
-
-<a id="research-q02"></a>
-
-<a id="detail-section-12"></a>
-
-### Q02 · 何时从被动观察变成有权续轮？
-
-**研究主题**：功能与机制、工程质量与复用
-
-#### 完整回答
-
-Driver 的会话事件处理只接受当前 Agent 的同一 Session 对象。激活来自宿主 typed skill-invocation 的 loopx instructions 消息，或工具名 skill、参数指定 loopx 且 callId 匹配成功结果的模型调用，普通文本提到 LoopX 不触发。实际评估还要求 Agent 活着且 idle、无竞争、无在途预约和待输入。随后用当前会话查唯一绑定，以同一 turnInstanceId 核对 Goal、LoopX Agent、should-run 与 heartbeat 回执。不允许运行时等待调度，模糊或无绑定不排队。通过后保留完整消息与预约身份并 followup 到原 Agent。pre-step 拒绝过期预约、竞争消息或权威不再匹配，并在后续处理返回后重查。这个分阶段设计减少错会话，不代表跨宿主事务恰好一次。
-
-CLI 达到 2.3.0 时，额度门支持原始决策或分页导航凭据，旧 CLI 则以 LOOPX_CONTEXT_DELIVERY=off 要求原始格式。初次判断先读字段索引，再选共同必需字段、当前可用的调度及记忆提示和心跳凭据；排队后重查只取共同字段及心跳凭据。分页限制单页字节，逐页核对 schema、偏移、总长、游标目录与选项；内联模式还校验选取字段和摘要。缺项、重复、字节摘要或绑定 Goal 不符会拒绝，不能把残缺回执当作放行；分页读取失败不在额度命令的传输重试内。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[packages/dsh-loopx-plugin/src/driver.ts:216-237](https://github.com/loopx-project/loopx/blob/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin/src/driver.ts#L216-L237)
-
-人类 typed 调用与模型 skill 调用形状。
+按 DSH typed skill 事件识别激活。
 
 <details>
-<summary>查看原文（22行）</summary>
+<summary>查看原文（36行）</summary>
 
 ```text
-
-function exactRecord(
-  value: unknown,
-  expectedKeys: readonly string[],
-): Record<string, unknown> | undefined {
-  const candidate = record(value)
-  if (candidate === undefined) return undefined
-  const keys = Reflect.ownKeys(candidate)
-  if (keys.some(key => typeof key !== 'string') || keys.length !== expectedKeys.length) {
-    return undefined
-  }
-  const allowed = new Set(expectedKeys)
-  return keys.every(key => typeof key === 'string' && allowed.has(key))
-    ? candidate
-    : undefined
-}
-
-function eventCallId(value: unknown): string | undefined {
-  return typeof value === 'string' && value.length > 0 ? value : undefined
-}
-
 function exactUserActivation(event: SessionEvent): boolean {
-```
-
-</details>
-
-**依据 2 · 源码核查**：[packages/dsh-loopx-plugin/src/driver.ts:240-280](https://github.com/loopx-project/loopx/blob/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin/src/driver.ts#L240-L280)
-
-模型调用需匹配无错的 tool-result 才激活。
-
-<details>
-<summary>查看原文（41行）</summary>
-
-```text
+  if (event.type !== 'user/message') return false
+  const data = record(event.data)
   const source = record(data?.source)
   return source?.kind === 'skill-invocation'
     && source.name === 'loopx'
@@ -408,446 +291,170 @@ function foldActivationEvent(
   }
   if (event.type === 'tool/call') {
     const data = record(event.data)
-    const callId = eventCallId(data?.callId)
-    if (callId === undefined) return
-    projection.pendingModelCalls.delete(callId)
-    if (exactModelActivationCall(event) !== undefined) {
-      projection.pendingModelCalls.add(callId)
-    }
-    return
-  }
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[packages/dsh-loopx-plugin/src/driver.ts:786-799](https://github.com/loopx-project/loopx/blob/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin/src/driver.ts#L786-L799)
+**依据 4 · 源码核查**：[packages/dsh-loopx-plugin/src/driver.ts:425-452](https://github.com/loopx-project/loopx/blob/01683204885f59846a8fda4cbafee165fa8a88c6/packages/dsh-loopx-plugin/src/driver.ts#L425-L452)
 
-评估的当前 Agent、会话、命令、队列和忙闲条件。
-
-<details>
-<summary>查看原文（14行）</summary>
-
-```text
-    if (!wasActivated && state.activation.activated
-      && agent.status === 'idle' && !state.pauseAfterTurnError) {
-      this.requestEvaluation(state)
-    }
-    if (event.type === 'command/run') {
-      state.commands.add(String(event.data.commandId))
-      state.competing = true
-      this.cancelPending(state)
-      return
-    }
-    if (event.type === 'command/done') {
-      state.commands.delete(String(event.data.commandId))
-      if (state.commands.size === 0) {
-        state.competing = inboxHasPending(agent.inbox)
-```
-
-</details>
-
-**依据 4 · 源码核查**：[packages/dsh-loopx-plugin/src/driver.ts:307-326](https://github.com/loopx-project/loopx/blob/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin/src/driver.ts#L307-L326)
-
-绑定必须唯一且线程与字段一致。
+按相同调用 ID 识别旧式及 0.2.2 的成功工具回应。
 
 <details>
-<summary>查看原文（20行）</summary>
+<summary>查看原文（28行）</summary>
 
 ```text
-    pendingModelCalls: new Set(),
-    activated: false,
-  }
-  try {
-    for (const event of session.snapshotEvents()) foldActivationEvent(projection, event)
-  } catch {
+  if (event.type !== 'tool/result') return
+  const data = record(event.data)
+  const message = record(data?.message)
+  const source = record(message?.source)
+  const callId = eventCallId(source?.callId)
+  if (callId === undefined) return
+  const matched = projection.pendingModelCalls.delete(callId)
+  const content = message?.content
+  const block = Array.isArray(content) && content.length === 1
+    ? record(content[0])
+    : undefined
+  // DSH 0.2.2 records a tool result as a tool-role message whose call id and
+  // error flag sit on the message; older hosts used a user-role message
+  // carrying one tool-result block. Accept both.
+  const legacyResult = message?.role === 'user'
+    && block?.type === 'tool-result'
+    && block.toolCallId === callId
+    && (block.isError === undefined || block.isError === false)
+  const toolRoleResult = message?.role === 'tool'
+    && message.toolCallId === callId
+    && (message.isError === undefined || message.isError === false)
+  const successful = source?.kind === 'tool'
+    && (legacyResult || toolRoleResult)
+    && data?.error === undefined
+  if (matched && successful) {
+    projection.activated = true
     projection.pendingModelCalls.clear()
-    projection.activated = false
   }
-  return projection
-}
-
-/**
- * Whether an Agent still holds input it has not consumed. The 0.1.5 Inbox
- * exposes the two pending queues instead of the retired `hasPending` flag.
- */
-function inboxHasPending(inbox: Agent['inbox']): boolean {
-  return inbox.nextTurn.length > 0 || inbox.nextStep.length > 0
-}
-
 ```
 
 </details>
 
-**依据 5 · 源码核查**：[packages/dsh-loopx-plugin/src/driver.ts:916-950](https://github.com/loopx-project/loopx/blob/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin/src/driver.ts#L916-L950)
+**依据 5 · 源码核查**：[packages/dsh-loopx-plugin/src/driver.ts:1543-1560](https://github.com/loopx-project/loopx/blob/01683204885f59846a8fda4cbafee165fa8a88c6/packages/dsh-loopx-plugin/src/driver.ts#L1543-L1560)
 
-解析绑定并按同一轮次验证 quota。
+先核对指向当前 Agent 的唯一绑定。
 
 <details>
-<summary>查看原文（35行）</summary>
+<summary>查看原文（18行）</summary>
 
 ```text
-  private stateFor(agent: Agent): DriverState {
-    const existing = this.states.get(agent)
-    if (existing !== undefined) {
-      if (existing.activation.session !== agent.session) {
-        this.resolveEvaluationWaiters(existing, false)
-        this.cancelPending(existing)
-        this.retireReservation(existing)
-        existing.competing = inboxHasPending(agent.inbox)
-        existing.pauseAfterTurnError = false
-        existing.schedulerToken = ''
-        existing.unchangedPolls = 0
-        existing.commands.clear()
-        existing.activation = foldSessionActivation(agent.session)
-      }
-      return existing
+    setStage('resolve-command')
+    const command = await this.loopXCommand(signal)
+    this.ensureReady(state, signal, session)
+    setStage('resolve-binding')
+    const bindingPayload = await this.resolveBinding(command, state.agent, signal)
+    this.ensureReady(state, signal, session)
+    if (bindingPayload.ok !== true) {
+      throw new LoopXCliError(
+        'typed_failure',
+        'LoopX binding authority rejected automatic continuation',
+        false,
+      )
     }
-    const state: DriverState = {
-      agent,
-      activation: foldSessionActivation(agent.session),
-      requested: false,
-      stopping: false,
-      competing: inboxHasPending(agent.inbox),
-      pauseAfterTurnError: false,
-      schedulerToken: '',
-      unchangedPolls: 0,
-      commands: new Set(),
-      evaluationWaiters: new Set(),
+    const binding = exactBinding(bindingPayload, String(state.agent.id))
+    if (binding === undefined) {
+      state.recoveryAttention = undefined
+      return { kind: 'wait', schedulerToken: '', unchangedPolls: 0 }
     }
-    this.states.set(agent, state)
-    return state
-  }
-
-  private captureIsLive(capture: GoalBarSessionCapture): boolean {
-    return !this.disposed
-      && capture.agent.session === capture.session
 ```
 
 </details>
 
-**依据 6 · 源码核查**：[packages/dsh-loopx-plugin/src/driver.ts:951-979](https://github.com/loopx-project/loopx/blob/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin/src/driver.ts#L951-L979)
+**依据 6 · 源码核查**：[packages/dsh-loopx-plugin/src/driver.ts:1580-1605](https://github.com/loopx-project/loopx/blob/01683204885f59846a8fda4cbafee165fa8a88c6/packages/dsh-loopx-plugin/src/driver.ts#L1580-L1605)
 
-heartbeat 身份通过后才构造排队计划。
+额度与绑定、原轮身份匹配。
+
+<details>
+<summary>查看原文（26行）</summary>
+
+```text
+    }
+    state.retrySelection = false
+    turnInstanceId ??= this.makeTurnInstanceId()
+    const quota = await this.readQuota(
+      command,
+      state.agent,
+      binding,
+      turnInstanceId,
+      { signal, includeSelectedTodo: this.tracksSettledTodoUnits },
+    )
+    this.ensureReady(state, signal, session)
+    if (quota.ok !== true) {
+      throw new LoopXCliError(
+        'typed_failure',
+        'LoopX quota authority rejected automatic continuation',
+        receiptWriteFailed(quota, turnInstanceId),
+      )
+    }
+    if (typeof quota.should_run !== 'boolean' || !exactQuotaContext(quota, binding)
+      || (quota.should_run === true && !exactQuotaReceipt(quota, turnInstanceId))) {
+      throw new LoopXCliError(
+        'invalid_schema',
+        'LoopX quota response did not match the bound Goal and Agent',
+        false,
+      )
+    }
+```
+
+</details>
+
+**依据 7 · 源码核查**：[packages/dsh-loopx-plugin/src/driver.ts:1623-1648](https://github.com/loopx-project/loopx/blob/01683204885f59846a8fda4cbafee165fa8a88c6/packages/dsh-loopx-plugin/src/driver.ts#L1623-L1648)
+
+等待条件及读取 heartbeat。
+
+<details>
+<summary>查看原文（26行）</summary>
+
+```text
+    if (quota.should_run !== true) {
+      const wait = schedulerWait(quota, state.schedulerToken, state.unchangedPolls)
+      const recovery = record(quota.unsettled_host_turn_recovery)
+      const attention = quota.should_run === false
+        && recovery?.schema_version === 'unsettled_host_turn_recovery_v0'
+        && recovery.state === 'attention_required'
+      state.recoveryAttention = attention ? binding : undefined
+      return attention ? { ...wait, recoveryAttention: binding } : wait
+    }
+    // A verified new Core decision clears the old hold even if reading its
+    // task body later fails. A body transport error cannot revive a prior wait.
+    state.recoveryAttention = undefined
+    setStage('heartbeat')
+    const heartbeat = await this.readHeartbeat(
+      command,
+      state.agent,
+      binding,
+      turnInstanceId,
+      signal,
+    )
+    this.ensureReady(state, signal, session)
+    if (heartbeat.ok !== true) {
+      throw new LoopXCliError(
+        'typed_failure',
+        'LoopX heartbeat authority rejected automatic continuation',
+        false,
+```
+
+</details>
+
+**依据 8 · 源码核查**：[packages/dsh-loopx-plugin/src/driver.ts:1808-1836](https://github.com/loopx-project/loopx/blob/01683204885f59846a8fda4cbafee165fa8a88c6/packages/dsh-loopx-plugin/src/driver.ts#L1808-L1836)
+
+固定额度捕获读取与再次校验。
 
 <details>
 <summary>查看原文（29行）</summary>
 
 ```text
-      && this.isLiveAgent(capture.agent)
-      && capture.agent.id === capture.session.id
-      && capture.agent.id === capture.session.header.id
-  }
-
-  private ready(state: DriverState): boolean {
-    return !this.disposed
-      && !state.stopping
-      && state.activation.session === state.agent.session
-      && state.activation.activated
-      && !state.pauseAfterTurnError
-      && !state.competing
-      && state.commands.size === 0
-      && state.reservation === undefined
-      && this.isLiveAgent(state.agent)
-      && state.agent.status === 'idle'
-      && !inboxHasPending(state.agent.inbox)
-      && state.agent.id === state.agent.session.id
-      && state.agent.id === state.agent.session.header.id
-      && typeof state.agent.session.header.cwd === 'string'
-      && state.agent.session.header.cwd.length > 0
-  }
-
-  private requestEvaluation(state: DriverState): void {
-    if (state.stopping || this.disposed
-      || state.activation.session !== state.agent.session
-      || !state.activation.activated) return
-    state.requested = true
-    if (state.run !== undefined) return
-```
-
-</details>
-
-**依据 7 · 源码核查**：[packages/dsh-loopx-plugin/src/driver.ts:875-893](https://github.com/loopx-project/loopx/blob/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin/src/driver.ts#L875-L893)
-
-原会话建立预约和实际 followup。
-
-<details>
-<summary>查看原文（19行）</summary>
-
-```text
-    }
-    const admitted = decision.messages.find(message => message.id === reservation.messageId)
-    if (decision.messages.filter(message => !isHostContextMessage(message)).length !== 1
-      || admitted === undefined
-      || !sameReservation(admitted, reservation)) {
-      this.warn(`dsh-loopx-driver: ${preStepRejection('downstream-batch', decision.messages, submitted, startedAt)}`)
-      this.retireReservation(state)
-      this.restoreOtherMessages(agent, decision.messages, submitted)
-      return { kind: 'reject' }
-    }
-    if (!(await this.authorityStillAllows(state, reservation, signal))) {
-      this.warn(`dsh-loopx-driver: ${preStepRejection('authority-after-next', decision.messages, submitted, startedAt)}`)
-      this.retireReservation(state)
-      this.restoreOtherMessages(agent, decision.messages, submitted)
-      return { kind: 'reject' }
-    }
-    return decision
-  }
-
-```
-
-</details>
-
-**依据 8 · 源码核查**：[packages/dsh-loopx-plugin/src/driver.ts:668-687](https://github.com/loopx-project/loopx/blob/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin/src/driver.ts#L668-L687)
-
-拒绝混合消息和权威失效。
-
-<details>
-<summary>查看原文（20行）</summary>
-
-```text
-    if (state === undefined) return
-    this.stopState(state)
-    this.states.delete(agent)
-  }
-
-  onSessionStart(agent: Agent): void {
-    const state = this.stateFor(agent)
-    this.cancelPending(state)
-    this.retireReservation(state)
-    state.competing = inboxHasPending(agent.inbox)
-    state.pauseAfterTurnError = false
-    state.schedulerToken = ''
-    state.unchangedPolls = 0
-    state.commands.clear()
-    state.activation = foldSessionActivation(agent.session)
-    this.requestEvaluation(state)
-  }
-
-  onAgentStatus(agent: Agent, status: AgentStatus): void {
-    if (status !== 'idle') return
-```
-
-</details>
-
-**依据 9 · 源码核查**：[packages/dsh-loopx-plugin/src/driver.ts:708-721](https://github.com/loopx-project/loopx/blob/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin/src/driver.ts#L708-L721)
-
-下游判定后再次检查消息与权威。
-
-<details>
-<summary>查看原文（14行）</summary>
-
-```text
-      return
-    }
-    state.competing = true
-  }
-
-  onInboxDiscarded(agent: Agent, message: UserMessage): void {
-    const state = this.states.get(agent)
-    if (state?.reservation !== undefined && sameReservation(message, state.reservation)) {
-      this.retireReservation(state)
-    }
-  }
-
-  onAgentError(agent: Agent): void {
-    const state = this.stateFor(agent)
-```
-
-</details>
-
-**依据 10 · 源码核查**：[packages/dsh-loopx-plugin/src/driver.ts:1253-1262](https://github.com/loopx-project/loopx/blob/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin/src/driver.ts#L1253-L1262)
-
-pre-step 和 exact Session 事件接线。
-
-<details>
-<summary>查看原文（10行）</summary>
-
-```text
-        '--format', 'json',
-        'resolve-agent-thread',
-        '--host-surface', HOST_SURFACE,
-        '--thread-id', String(agent.id),
-      ],
-      {
-        runner: this.runner,
-        cwd: agent.session.header.cwd,
-        signal,
-        attempts: 3,
-```
-
-</details>
-
-**依据 11 · 源码核查**：[packages/dsh-loopx-plugin/src/driver.ts:350-439](https://github.com/loopx-project/loopx/blob/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin/src/driver.ts#L350-L439)
-
-分页导航、选择哈希、偏移、总量和继续页约束。
-
-<details>
-<summary>查看原文（90行）</summary>
-
-```text
-const QUOTA_NAVIGATION_SCHEMA = 'context_capture_navigation_v1'
-const QUOTA_SELECTION_PAGE_SCHEMA = 'context_capture_selection_page_v1'
-const QUOTA_INLINE_PAGE_SCHEMA = 'context_capture_page_v1'
-const QUOTA_INDEX_SCHEMA = 'context_capture_index_v1'
-const QUOTA_SELECTION_SCHEMA = 'context_capture_selection_v1'
-const QUOTA_REQUIRED_POINTERS = ['/ok', '/mode', '/goal_id', '/should_run', '/agent_identity']
-const QUOTA_RECEIPT_POINTER = '/heartbeat_receipt'
-const QUOTA_OPTIONAL_POINTERS = [QUOTA_RECEIPT_POINTER, '/scheduler_hint', '/reward_memory_recall']
-
-type QuotaReadOptions = Pick<JsonCommandOptions, 'runner' | 'cwd' | 'signal'>
-
-function quotaNavigationReference(payload: Record<string, unknown>): string | undefined {
-  if (payload.schema_version !== QUOTA_NAVIGATION_SCHEMA || payload.ok !== true) return undefined
-  const path = record(payload.recovery)?.reference_file
-  return typeof path === 'string' && isAbsolute(path) && !path.includes('\0') ? path : undefined
-}
-
-async function readQuotaSelections(
-  command: LoopXCommand,
-  reference: string,
-  selectionArgs: readonly string[],
-  schema: string,
-  options: QuotaReadOptions,
-): Promise<unknown[]> {
-  let cursor = reference
-  let offset = 0
-  let total: number | undefined
-  let inlineDigests: { source: string; selection: string } | undefined
-  const parts: string[] = []
-  const isListing = schema === QUOTA_INDEX_SCHEMA
-  const pointers = isListing ? [''] : selectionArgs.filter((_, index) => index % 2 === 1)
-  for (;;) {
-    const page = await runJsonCommand(command, [
-      '--format', 'json', 'quota', 'context-read', '--reference-file', cursor,
-      '--offset', String(offset), '--page-bytes', '64000', '--max-page-output-bytes', '64000',
-      ...(offset === 0 || inlineDigests !== undefined ? selectionArgs : []),
-      ...(inlineDigests === undefined ? [] : ['--selection-sha256', inlineDigests.selection]),
-    ], options)
-    if (page.ok !== true
-      || (page.schema_version !== QUOTA_SELECTION_PAGE_SCHEMA && page.schema_version !== QUOTA_INLINE_PAGE_SCHEMA)
-      || typeof page.content !== 'string' || page.offset !== offset
-      || typeof page.total_bytes !== 'number' || !Number.isSafeInteger(page.total_bytes)
-      || page.total_bytes <= 0
-      || (total !== undefined && page.total_bytes !== total)) {
-      throw new LoopXCliError('invalid_schema', 'LoopX quota capture returned an invalid page', false)
-    }
-    if (page.schema_version === QUOTA_INLINE_PAGE_SCHEMA) {
-      const { sha256: source, selection_sha256: selection, selected_pointers: selected } = page
-      if (typeof source !== 'string' || !/^[a-f0-9]{64}$/u.test(source)
-        || typeof selection !== 'string' || !/^[a-f0-9]{64}$/u.test(selection)
-        || (page.list_fields === true) !== isListing
-        || !Array.isArray(selected) || selected.length !== pointers.length
-        || !pointers.every(pointer => selected.includes(pointer))
-        || (inlineDigests === undefined && offset !== 0)
-        || (inlineDigests !== undefined && (source !== inlineDigests.source || selection !== inlineDigests.selection))) {
-        throw new LoopXCliError('invalid_schema', 'LoopX quota capture returned an invalid inline selection', false)
-      }
-      // A read-only capture may have no derived reader descriptor. Continue
-      // through the original reference with the same selector and view hash.
-      inlineDigests = { source, selection }
-    }
-    total = page.total_bytes
-    const next = offset + Buffer.byteLength(page.content, 'utf8')
-    parts.push(page.content)
-    if (page.eof === true && next === total && page.next_offset === null) break
-    const nextReference = inlineDigests === undefined ? page.reference_file : reference
-    if (page.eof !== false || next <= offset || next >= total || page.next_offset !== next
-      || typeof nextReference !== 'string' || !isAbsolute(nextReference)
-      || nextReference.includes('\0') || dirname(nextReference) !== dirname(reference)
-      || (offset !== 0 && nextReference !== cursor)) {
-      throw new LoopXCliError('invalid_schema', 'LoopX quota capture returned an invalid continuation', false)
-    }
-    cursor = nextReference
-    offset = next
-  }
-  const selectedBody = parts.join('')
-  if (inlineDigests !== undefined
-    && createHash('sha256').update(selectedBody, 'utf8').digest('hex') !== inlineDigests.selection) {
-    throw new LoopXCliError('invalid_schema', 'LoopX quota capture selection digest did not match its bytes', false)
-  }
-  let body: Record<string, unknown> | undefined
-  try {
-    body = record(JSON.parse(selectedBody))
-  } catch {
-    throw new LoopXCliError('invalid_json', 'LoopX quota capture returned invalid selection JSON', false)
-  }
-  if (body?.schema_version !== schema || !Array.isArray(body.selections)) {
-    throw new LoopXCliError('invalid_schema', 'LoopX quota capture returned an incompatible selection', false)
-  }
-  return body.selections
-```
-
-</details>
-
-**依据 12 · 源码核查**：[packages/dsh-loopx-plugin/src/driver.ts:442-480](https://github.com/loopx-project/loopx/blob/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin/src/driver.ts#L442-L480)
-
-首次与预执行复核字段范围及缺项拒绝。
-
-<details>
-<summary>查看原文（39行）</summary>
-
-```text
-async function readQuotaCapture(
-  command: LoopXCommand,
-  reference: string,
-  options: QuotaReadOptions,
-  revalidateOnly: boolean,
-): Promise<Record<string, unknown>> {
-  // Entering a queued step requires the original Turn receipt. The scheduler
-  // and reward memory are only used when first deciding whether to queue work.
-  let pointers = [...QUOTA_REQUIRED_POINTERS, QUOTA_RECEIPT_POINTER]
-  if (!revalidateOnly) {
-    // The ordinary selector rejects missing paths. Discover which optional
-    // fields exist on the same verified capture before preparing the step.
-    const index = await readQuotaSelections(command, reference, ['--list'], QUOTA_INDEX_SCHEMA, options)
-    const root = record(index[0])
-    if (index.length !== 1 || root?.pointer !== '' || !Array.isArray(root.fields)) {
-      throw new LoopXCliError('invalid_schema', 'LoopX quota capture returned an invalid field index', false)
-    }
-    const present = new Set(root.fields.map(field => record(field)?.pointer))
-    if (!QUOTA_REQUIRED_POINTERS.every(pointer => present.has(pointer))) {
-      throw new LoopXCliError('invalid_schema', 'LoopX quota capture lacks admission fields', false)
-    }
-    pointers = [...QUOTA_REQUIRED_POINTERS, ...QUOTA_OPTIONAL_POINTERS.filter(pointer => present.has(pointer))]
-  }
-  const selected = await readQuotaSelections(
-    command, reference, pointers.flatMap(pointer => ['--select', pointer]), QUOTA_SELECTION_SCHEMA, options,
-  )
-  const result: Record<string, unknown> = {}
-  const remaining = new Set(pointers)
-  for (const item of selected) {
-    const field = record(item)
-    if (typeof field?.pointer !== 'string' || !remaining.delete(field.pointer) || !Object.hasOwn(field, 'value')) {
-      throw new LoopXCliError('invalid_schema', 'LoopX quota capture returned an unexpected admission field', false)
-    }
-    result[field.pointer.slice(1)] = field.value
-  }
-  if (remaining.size !== 0) {
-    throw new LoopXCliError('invalid_schema', 'LoopX quota capture omitted requested admission fields', false)
-  }
-  return result
-```
-
-</details>
-
-**依据 13 · 源码核查**：[packages/dsh-loopx-plugin/src/driver.ts:1279-1312](https://github.com/loopx-project/loopx/blob/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin/src/driver.ts#L1279-L1312)
-
-CLI 代际分流和配额凭据对当前绑定的核验。
-
-<details>
-<summary>查看原文（34行）</summary>
-
-```text
-    // supported CLIs continue to answer this Host-only call with raw JSON.
-    const progressive = supportedLoopXVersion(command.version, '2.3.0') !== undefined
-    const options = { runner: this.runner, cwd: agent.session.header.cwd, signal }
-    const rawAdmission = (payload: Record<string, unknown>) => payload.goal_id === binding.goalId
-      && typeof payload.ok === 'boolean' && typeof payload.should_run === 'boolean'
     const quota = await runJsonCommand(
       command,
       [
         '--registry', '.loopx/registry.json',
         '--format', 'json',
+        ...coreRouteArgs(command),
         'quota', 'should-run',
         '--goal-id', binding.goalId,
         '--agent-id', binding.agentId,
@@ -857,55 +464,207 @@ CLI 代际分流和配额凭据对当前绑定的核验。
       ],
       {
         ...options,
-        attempts: 3,
-        retryDelaysMs: this.retryDelaysMs,
         ...(progressive ? {} : { env: { ...process.env, LOOPX_CONTEXT_DELIVERY: 'off' } }),
         validate: payload => rawAdmission(payload) || (progressive && quotaNavigationReference(payload) !== undefined),
       },
     )
     const reference = progressive ? quotaNavigationReference(quota) : undefined
     if (reference === undefined) return quota
-    // Reading a saved capture is outside the guard's transport retry.
-    const decision = await readQuotaCapture(command, reference, options, revalidateOnly)
+    // Retry the exact saved page on transport loss, outside the guard retry.
+    const decision = await readQuotaCapture(
+      command, reference, options, revalidateOnly, includeSelectedTodo,
+    )
     if (!rawAdmission(decision)) {
       throw new LoopXCliError('invalid_schema', 'LoopX quota capture did not match the bound Goal', false)
     }
     return decision
-  }
 ```
 
 </details>
 
-#### 缺口
+**依据 9 · 源码核查**：[packages/dsh-loopx-plugin/src/driver.ts:1207-1235](https://github.com/loopx-project/loopx/blob/01683204885f59846a8fda4cbafee165fa8a88c6/packages/dsh-loopx-plugin/src/driver.ts#L1207-L1235)
 
-- 未在真实宿主触发重放、重新绑定或多个并行请求
-  **影响**：不能证明所有竞态均被拦住
-  **进一步探讨**：在隔离会话同时插入用户消息和变更绑定，核对实际接受的轮次。
+实际 pre-step 预约与竞争检查。
 
-<a id="research-q03"></a>
+<details>
+<summary>查看原文（29行）</summary>
 
-<a id="detail-section-13"></a>
+```text
+    const state = this.stateFor(agent)
+    const reservation = state.reservation
+    const submitted = reservation === undefined
+      ? messages.find(message => isDriverMessage(message))
+      : messages.find(message => message.id === reservation.messageId)
+        ?? messages.find(message => isDriverMessage(message))
+    if (submitted === undefined) return next()
+    const startedAt = performance.now()
+    if (reservation === undefined || !sameReservation(submitted, reservation)
+      || reservation.phase !== 'claimed') {
+      this.warn(`dsh-loopx-driver: ${preStepRejection(reservation === undefined ? 'missing-reservation' : !sameReservation(submitted, reservation) ? 'reservation-mismatch' : 'reservation-not-claimed', messages, submitted, startedAt)}`)
+      if (reservation !== undefined && submitted.id === reservation.messageId) {
+        this.retireReservation(state)
+      }
+      this.restoreCompetingMessages(agent, otherStepInputs(messages, submitted))
+      return { kind: 'reject' }
+    }
+    if (messages.some(message => message.id !== submitted.id && !isHostContextMessage(message))) {
+      this.warn(`dsh-loopx-driver: ${preStepRejection('competing-messages', messages, submitted, startedAt)}`)
+      this.retireReservation(state)
+      this.restoreCompetingMessages(agent, otherStepInputs(messages, submitted))
+      return { kind: 'reject' }
+    }
 
-### Q03 · 暂停、失败或竞争时当前轮和预约会怎样？
+    if (!(await this.authorityStillAllows(state, reservation, signal))) {
+      this.warn(`dsh-loopx-driver: ${preStepRejection('authority-before-next', messages, submitted, startedAt)}`)
+      this.retireReservation(state)
+      this.restoreCompetingMessages(agent, otherStepInputs(messages, submitted))
+      this.requestEvaluation(state)
+```
 
-**研究主题**：缺陷与关键质疑、工程质量与复用
+</details>
+
+**依据 10 · 源码核查**：[packages/dsh-loopx-plugin/src/driver.ts:1258-1278](https://github.com/loopx-project/loopx/blob/01683204885f59846a8fda4cbafee165fa8a88c6/packages/dsh-loopx-plugin/src/driver.ts#L1258-L1278)
+
+保留下游批准的人类输入，并再次核权。
+
+<details>
+<summary>查看原文（21行）</summary>
+
+```text
+    const admitted = decision.messages.find(message => message.id === reservation.messageId)
+    if (decision.messages.filter(message => !isHostContextMessage(message)).length !== 1
+      || admitted === undefined
+      || !sameReservation(admitted, reservation)) {
+      this.warn(`dsh-loopx-driver: ${preStepRejection('downstream-batch', decision.messages, submitted, startedAt)}`)
+      this.retireReservation(state)
+      const remaining = otherStepInputs(decision.messages, submitted)
+      const acceptedInputs = remaining.filter(message => !inboxContains(agent.inbox, message.id))
+      if (acceptedInputs.some(message => message.source.kind === 'user')) {
+        // Keep the downstream-approved human step. Putting the messages back
+        // after a rejection would leave them parked until another Host wake.
+        return { ...decision, messages: acceptedInputs }
+      }
+      const restoredWork = this.restoreCompetingMessages(agent, remaining)
+      if (!restoredWork && !inboxHasIndependentInput(agent.inbox)) {
+        this.setErrorPause(state, true)
+      }
+      return { kind: 'reject' }
+    }
+    if (!(await this.authorityStillAllows(state, reservation, signal))) {
+      this.warn(`dsh-loopx-driver: ${preStepRejection('authority-after-next', decision.messages, submitted, startedAt)}`)
+```
+
+</details>
+
+<a id="research-q02"></a>
+
+<a id="detail-section-12"></a>
+
+### Q02 · 旧轮完成却欠选择、点击 Pause 或 CLI 回执丢失时，哪些状态可确认？
+
+**研究主题**：功能与机制、缺陷与关键质疑、工程质量与复用
 
 #### 完整回答
 
-GoalBar 的 Pause 先核对当前绑定和目标状态，再执行 LoopX goal-lifecycle stop。若 CLI 执行未产生可核对回执，返回 operation_result_unknown。确认后才让 Driver 取消待评估与定时器，移除仍为 queued 的预约。claimed 或 admitted 预约会置 preserveAcrossPause，保留当前这一轮。对处于该状态的预约，pre-step 权威检查仍要求原绑定匹配，但允许绕过已停止目标的再次配额检查。后续回读失败或 Driver 未同步会返回带警告的应用结果。界面在目标 stopped 时显示 paused，即使 DSH Agent 仍 running。故用户需要分别检查 Goal、预约与当轮可见副作用，不能用一次 Pause 恢复已发工具效果。
+本版在正常排下一轮之前读原始选择回执。若原 Turn 仍有选择和归属义务，复用原 turnInstanceId；累计完成两次仍未解决且没有显式重试请求时转为待人工恢复。Core 若报告未结算轮须关注也可进入该状态。看到 DSH 一轮完成不会直接获得新的 LoopX 工作机会；看到恢复状态也不说明旧轮副作用可以撤回。
 
-在 pre-step 交接时，仅 runtime-context、time-context 和 skill-catalog 这三类宿主来源可与续轮消息并存；插件的类似快照或目录形式不能靠外形获准。队列含其他竞争消息时撤回预约并交还其他消息；下游处理后还要求只剩一个非宿主上下文消息，且 ID 和 reservation 一致。授权在 next 前后各重查一次，下游拒绝或抛错会撤回或标暂停。入口检查证明竞争时的代码分流，真实宿主其他钩子的相互作用未实测。
+GoalBar 的动作在 Host 侧重新查当前会话、绑定和目标可操作状态。真正执行时还带上刚读取的 Core 状态指纹，请求无结果则报告 operation_result_unknown，客户端不能凭此重复写。动作有已应用和回读/Driver 同步失败的不同结果；浏览器断线不会在已发起后取消宿主回读。暂停完成后 Driver 取消待评估、保留已认领或获准的当前轮，pre-step 仍核原绑定，保留预约可绕过已停止目标的重新额度判断。操作前应分别检查 Goal 停止接纳、预约、当前原生轮和实际材料状态。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[packages/dsh-loopx-plugin/src/goalbar/service.ts:651-683](https://github.com/loopx-project/loopx/blob/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin/src/goalbar/service.ts#L651-L683)
+**依据 1 · 源码核查**：[packages/dsh-loopx-plugin/src/driver.ts:100-108](https://github.com/loopx-project/loopx/blob/01683204885f59846a8fda4cbafee165fa8a88c6/packages/dsh-loopx-plugin/src/driver.ts#L100-L108)
 
-先核对预期绑定、目标状态及身份，再实际发 stop 或 resume。
-
-<details>
-<summary>查看原文（33行）</summary>
+原始选择恢复的完成次数上限。
 
 ```text
+
+const HOST_SURFACE = 'deepseek-harness-native'
+const RESOLUTION_SCHEMA = 'loopx_thread_agent_binding_resolution_v0'
+const HEARTBEAT_SCHEMA = 'heartbeat_agent_input_v1'
+const CONTINUATION_SCHEMA = 'loopx_dsh_continuation_v0'
+const RECEIPT_READBACK_SCHEMA = 'quota_receipt_readback_v0'
+const DEFAULT_WAIT_MS = 5 * 60_000
+const MAX_WAIT_MS = 24 * 60 * 60_000
+const SELECTION_RECOVERY_COMPLETION_LIMIT = 2
+```
+
+**依据 2 · 源码核查**：[packages/dsh-loopx-plugin/src/driver.ts:1562-1584](https://github.com/loopx-project/loopx/blob/01683204885f59846a8fda4cbafee165fa8a88c6/packages/dsh-loopx-plugin/src/driver.ts#L1562-L1584)
+
+读取原 Turn 回执，重用轮 ID 或等待关注。
+
+<details>
+<summary>查看原文（23行）</summary>
+
+```text
+    setStage('quota')
+    const selection = state.activation.pendingSelection
+    let turnInstanceId: string | undefined
+    if (selection !== undefined
+      && selection.goalId === binding.goalId && selection.agentId === binding.agentId) {
+      const receipt = await this.readSelectionReceipt(command, state.agent, selection, signal)
+      this.ensureReady(state, signal, session)
+      if (receipt.selection_required === true && receipt.settlement_binding_owed === true) {
+        if (!state.retrySelection && selection.completedAttempts >= SELECTION_RECOVERY_COMPLETION_LIMIT) {
+          return { kind: 'wait', recoveryAttention: binding }
+        }
+        turnInstanceId = selection.turnInstanceId
+      } else {
+        state.activation.pendingSelection = undefined
+        state.recoveryAttention = undefined
+      }
+    } else {
+      state.activation.pendingSelection = undefined
+    }
+    state.retrySelection = false
+    turnInstanceId ??= this.makeTurnInstanceId()
+    const quota = await this.readQuota(
+      command,
+```
+
+</details>
+
+**依据 3 · 源码核查**：[packages/dsh-loopx-plugin/src/driver.ts:1623-1634](https://github.com/loopx-project/loopx/blob/01683204885f59846a8fda4cbafee165fa8a88c6/packages/dsh-loopx-plugin/src/driver.ts#L1623-L1634)
+
+接收 Core 对未结算轮的待关注状态。
+
+<details>
+<summary>查看原文（12行）</summary>
+
+```text
+    if (quota.should_run !== true) {
+      const wait = schedulerWait(quota, state.schedulerToken, state.unchangedPolls)
+      const recovery = record(quota.unsettled_host_turn_recovery)
+      const attention = quota.should_run === false
+        && recovery?.schema_version === 'unsettled_host_turn_recovery_v0'
+        && recovery.state === 'attention_required'
+      state.recoveryAttention = attention ? binding : undefined
+      return attention ? { ...wait, recoveryAttention: binding } : wait
+    }
+    // A verified new Core decision clears the old hold even if reading its
+    // task body later fails. A body transport error cannot revive a prior wait.
+    state.recoveryAttention = undefined
+```
+
+</details>
+
+**依据 4 · 源码核查**：[packages/dsh-loopx-plugin/src/goalbar/service.ts:700-731](https://github.com/loopx-project/loopx/blob/01683204885f59846a8fda4cbafee165fa8a88c6/packages/dsh-loopx-plugin/src/goalbar/service.ts#L700-L731)
+
+由宿主核对绑定、状态指纹和 Agent 存活。
+
+<details>
+<summary>查看原文（32行）</summary>
+
+```text
+    )
+    if (binding.kind === 'ambiguous') {
+      this.logAmbiguity(request.sessionId, binding.uniquePairCount)
+    }
+    if (validationSignal.aborted || !this.captureIsCurrent(capture)) {
+      return { kind: 'rejected', code: 'binding_validation_failed' }
+    }
+    if (binding.kind !== 'bound') {
+      return { kind: 'rejected', code: 'binding_validation_failed' }
+    }
     if (binding.goalId !== request.expected.goalId
       || binding.loopxAgentId !== request.expected.loopxAgentId) {
       return { kind: 'rejected', code: 'binding_mismatch' }
@@ -915,10 +674,12 @@ GoalBar 的 Pause 先核对当前绑定和目标状态，再执行 LoopX goal-li
     if (validationSignal.aborted || !this.captureIsCurrent(capture)) {
       return { kind: 'rejected', code: 'binding_validation_failed' }
     }
-    const actionable = activation.kind === 'value'
-      && (request.op === 'start'
+    if (activation.kind !== 'value' || activation.stateFingerprint === undefined) {
+      return { kind: 'rejected', code: 'binding_validation_failed' }
+    }
+    const actionable = request.op === 'start'
         ? activation.goalActivation === 'stopped' && capture.agent.status === 'idle'
-        : activation.goalActivation === 'active')
+        : activation.goalActivation === 'active'
     if (!actionable) return { kind: 'rejected', code: 'not_actionable' }
 
     // Last identity/status fence before the child is synchronously launched.
@@ -926,7 +687,18 @@ GoalBar 的 Pause 先核对当前绑定和目标状态，再执行 LoopX goal-li
       || !this.captureIsCurrent(capture)
       || (request.op === 'start' && capture.agent.status !== 'idle')) {
       return { kind: 'rejected', code: 'binding_validation_failed' }
-    }
+```
+
+</details>
+
+**依据 5 · 源码核查**：[packages/dsh-loopx-plugin/src/goalbar/service.ts:733-765](https://github.com/loopx-project/loopx/blob/01683204885f59846a8fda4cbafee165fa8a88c6/packages/dsh-loopx-plugin/src/goalbar/service.ts#L733-L765)
+
+提交带指纹的固定变更，未知时不重放。
+
+<details>
+<summary>查看原文（33行）</summary>
+
+```text
     const targetState = request.op === 'start' ? 'active' : 'stopped'
     const operation = request.op === 'start' ? 'resume' : 'stop'
     let verified = false
@@ -938,29 +710,40 @@ GoalBar 的 Pause 先核对当前绑定和目标状态，再执行 LoopX goal-li
         '--goal-id', binding.goalId,
         '--operation', operation,
         '--actor-kind', 'owner',
+        '--expected-state-fingerprint', activation.stateFingerprint,
         '--execute',
-```
-
-</details>
-
-**依据 2 · 源码核查**：[packages/dsh-loopx-plugin/src/goalbar/service.ts:695-711](https://github.com/loopx-project/loopx/blob/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin/src/goalbar/service.ts#L695-L711)
-
-执行失败结果未知，确认后才通知 Driver。
-
-<details>
-<summary>查看原文（17行）</summary>
-
-```text
+      ], {
+        runner: this.runner,
+        cwd: capture.cwd,
+        env: this.env,
+        timeoutMs: this.actionTimeoutMs,
+        maxOutputBytes: this.actionMaxOutputBytes,
+        validate: payload => decodeGoalBarLifecycleExecutionV1(
+          payload,
+          binding.goalId,
+          targetState,
+        ),
       })
       verified = true
     } catch {
       return { kind: 'unknown', code: 'operation_result_unknown' }
     } finally {
-      // The runner promise settles only after child close, including forced kill.
+      // Release the local operation after the runner has verified the result
+      // or reported it unknown. Never replay a lifecycle mutation here.
       admission.resolveMutation()
     }
-    if (!verified) return { kind: 'unknown', code: 'operation_result_unknown' }
+```
 
+</details>
+
+**依据 6 · 源码核查**：[packages/dsh-loopx-plugin/src/goalbar/service.ts:768-792](https://github.com/loopx-project/loopx/blob/01683204885f59846a8fda4cbafee165fa8a88c6/packages/dsh-loopx-plugin/src/goalbar/service.ts#L768-L792)
+
+拆分已应用、Driver 同步与回读结果。
+
+<details>
+<summary>查看原文（25行）</summary>
+
+```text
     let driverReceipt: GoalBarDriverActionReceipt
     try {
       driverReceipt = request.op === 'start'
@@ -968,114 +751,8 @@ GoalBar 的 Pause 先核对当前绑定和目标状态，再执行 LoopX goal-li
         : await this.coordinator.cancelQueued(capture)
     } catch {
       driverReceipt = { kind: 'unavailable', reason: 'driver_unavailable' }
-```
-
-</details>
-
-**依据 3 · 源码核查**：[packages/dsh-loopx-plugin/src/driver.ts:594-614](https://github.com/loopx-project/loopx/blob/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin/src/driver.ts#L594-L614)
-
-保留已认领或已接纳的预约，再取消未来工作。
-
-<details>
-<summary>查看原文（21行）</summary>
-
-```text
-    const candidateRef = typeof value?.candidate_ref === 'string'
-      ? value.candidate_ref : ''
-    const targetClass = typeof value?.target_class === 'string'
-      ? value.target_class : ''
-    const contentSummary = typeof value?.content_summary === 'string'
-      ? value.content_summary : ''
-    return candidateRef.length > 0
-      && candidateRef.length <= 160
-      && targetClass.length > 0
-      && targetClass.length <= 80
-      && contentSummary.length > 0
-      && contentSummary.length <= 500
-      ? [{ candidate_ref: candidateRef, target_class: targetClass,
-        content_summary: contentSummary }]
-      : []
-  }).slice(0, 4)
-  if (guidance.length === 0) return taskBody
-  const packet = JSON.stringify({
-    schema_version: 'loopx_turn_reward_memory_context_v0',
-    authority: 'guidance_only',
-    instruction: 'Use only when consistent with current evidence; this grants no action authority.',
-```
-
-</details>
-
-**依据 4 · 源码核查**：[packages/dsh-loopx-plugin/src/driver.ts:1177-1189](https://github.com/loopx-project/loopx/blob/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin/src/driver.ts#L1177-L1189)
-
-取消待评估和定时器，只移除 queued。
-
-<details>
-<summary>查看原文（13行）</summary>
-
-```text
     }
-  }
 
-  private async authorityStillAllows(
-    state: DriverState,
-    reservation: Reservation,
-    signal: AbortSignal,
-  ): Promise<boolean> {
-    if (!this.reservationIsCurrent(state, reservation, signal)) return false
-    const startedAt = performance.now()
-    try {
-      const command = await this.loopXCommand(signal)
-      const bindingPayload = await this.resolveBinding(command, state.agent, signal)
-```
-
-</details>
-
-**依据 5 · 源码核查**：[packages/dsh-loopx-plugin/src/driver.ts:983-1008](https://github.com/loopx-project/loopx/blob/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin/src/driver.ts#L983-L1008)
-
-保留预约仍需精确绑定，但可不再要求新的 quota。
-
-<details>
-<summary>查看原文（26行）</summary>
-
-```text
-        while (state.requested && !state.stopping) {
-          state.requested = false
-          const waiters = [...state.evaluationWaiters]
-          for (const waiter of waiters) state.evaluationWaiters.delete(waiter)
-          let evaluated = false
-          try {
-            evaluated = await this.evaluate(state)
-          } finally {
-            this.resolveEvaluationWaiterBatch(state, waiters, evaluated)
-          }
-        }
-      })
-    } catch (error: unknown) {
-      state.requested = false
-      this.resolveEvaluationWaiters(state, false)
-      this.warn(`dsh-loopx-driver: could not start evaluation: ${renderThrown(error)}`)
-      return
-    }
-    state.run = run
-    const retire = (): void => {
-      state.run = undefined
-      if (state.requested && !state.stopping) this.requestEvaluation(state)
-    }
-    void run.then(retire, error => {
-      this.warn(`dsh-loopx-driver: evaluation failed: ${renderThrown(error)}`)
-      retire()
-```
-
-</details>
-
-**依据 6 · 源码核查**：[packages/dsh-loopx-plugin/src/goalbar/service.ts:714-737](https://github.com/loopx-project/loopx/blob/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin/src/goalbar/service.ts#L714-L737)
-
-权威回读与 Driver 同步失败分开。
-
-<details>
-<summary>查看原文（24行）</summary>
-
-```text
     // Browser disconnect after launch does not cancel authoritative readback.
     const postRead = await this.readResult(
       request.sessionId,
@@ -1092,154 +769,568 @@ GoalBar 的 Pause 先核对当前绑定和目标状态，再执行 LoopX goal-li
         code: 'driver_sync_failed',
         snapshot: postRead.snapshot,
         baseSessionEventSeq: postRead.baseSessionEventSeq,
-        sourceRevision: postRead.sourceRevision,
-      }
-    }
-    return {
-      kind: 'succeeded',
-      snapshot: postRead.snapshot,
-      baseSessionEventSeq: postRead.baseSessionEventSeq,
-      sourceRevision: postRead.sourceRevision,
 ```
 
 </details>
 
-**依据 7 · 源码核查**：[packages/dsh-loopx-plugin/src/client/LoopXGoalBar.tsx:23-28](https://github.com/loopx-project/loopx/blob/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin/src/client/LoopXGoalBar.tsx#L23-L28)
+**依据 7 · 源码核查**：[packages/dsh-loopx-plugin/src/driver.ts:1110-1128](https://github.com/loopx-project/loopx/blob/01683204885f59846a8fda4cbafee165fa8a88c6/packages/dsh-loopx-plugin/src/driver.ts#L1110-L1128)
 
-界面停状态优先于 Agent running。
-
-```text
-function visibleStatus(
-  snapshot: GoalBarSnapshotV1,
-): 'active' | 'running' | 'paused' {
-  if (snapshot.goalActivation === 'stopped') return 'paused'
-  return snapshot.agentStatus === 'running' ? 'running' : 'active'
-}
-```
-
-**依据 8 · 源码核查**：[packages/dsh-loopx-plugin/src/driver.ts:173-184](https://github.com/loopx-project/loopx/blob/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin/src/driver.ts#L173-L184)
-
-宿主上下文按来源 kind 识别。
+保留已认领及已准入预约，停止后续评估。
 
 <details>
-<summary>查看原文（12行）</summary>
+<summary>查看原文（19行）</summary>
 
 ```text
-function isDriverMessage(message: UserMessage): boolean {
-  return continuationSource(message) !== undefined
-}
+  async cancelQueued(
+    capture: GoalBarSessionCapture,
+  ): Promise<GoalBarDriverActionReceipt> {
+    if (!this.captureIsLive(capture)) {
+      return { kind: 'unavailable', reason: 'session_unavailable' }
+    }
+    const state = this.stateFor(capture.agent)
+    if (state.stopping || state.activation.session !== capture.session) {
+      return { kind: 'unavailable', reason: 'session_unavailable' }
+    }
 
-function isHostContextMessage(message: UserMessage): boolean {
-  // DSH kind identifies the producer; snapshot/catalog forms also describe plugin messages.
-  const kind: string = message.source.kind
-  return kind === 'runtime-context' || kind === 'time-context' || kind === 'skill-catalog'
-}
-
-function sameReservation(message: UserMessage, reservation: Reservation): boolean {
-  const source = continuationSource(message)
+    const retained = retainedState(capture.agent, capture.session)
+    retained.goalBarPaused = true
+    const reservation = state.reservation
+    if (reservation?.phase === 'claimed' || reservation?.phase === 'admitted') {
+      reservation.preserveAcrossPause = true
+    }
+    state.retrySelection = false
+    this.cancelPending(state)
 ```
 
 </details>
 
-**依据 9 · 源码核查**：[packages/dsh-loopx-plugin/src/driver.ts:833-888](https://github.com/loopx-project/loopx/blob/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin/src/driver.ts#L833-L888)
+**依据 8 · 源码核查**：[packages/dsh-loopx-plugin/src/driver.ts:1685-1708](https://github.com/loopx-project/loopx/blob/01683204885f59846a8fda4cbafee165fa8a88c6/packages/dsh-loopx-plugin/src/driver.ts#L1685-L1708)
 
-并行消息、授权变化和下游判决的失败分支。
+停后保留预约须匹配原 Goal/Agent 条件。
 
 <details>
-<summary>查看原文（56行）</summary>
+<summary>查看原文（24行）</summary>
 
 ```text
-    if (reservation === undefined || !sameReservation(submitted, reservation)
-      || reservation.phase !== 'claimed') {
-      this.warn(`dsh-loopx-driver: ${preStepRejection(reservation === undefined ? 'missing-reservation' : !sameReservation(submitted, reservation) ? 'reservation-mismatch' : 'reservation-not-claimed', messages, submitted, startedAt)}`)
-      if (reservation !== undefined && submitted.id === reservation.messageId) {
-        this.retireReservation(state)
+      if (bindingPayload.ok !== true) {
+        throw new LoopXCliError('typed_failure', 'LoopX binding authority rejected automatic continuation', false)
       }
-      this.restoreOtherMessages(agent, messages, submitted)
-      return { kind: 'reject' }
-    }
-    if (messages.some(message => message.id !== submitted.id && !isHostContextMessage(message))) {
-      this.warn(`dsh-loopx-driver: ${preStepRejection('competing-messages', messages, submitted, startedAt)}`)
-      this.retireReservation(state)
-      this.restoreOtherMessages(agent, messages, submitted)
-      return { kind: 'reject' }
-    }
-
-    if (!(await this.authorityStillAllows(state, reservation, signal))) {
-      this.warn(`dsh-loopx-driver: ${preStepRejection('authority-before-next', messages, submitted, startedAt)}`)
-      this.retireReservation(state)
-      this.restoreOtherMessages(agent, messages, submitted)
-      this.requestEvaluation(state)
-      return { kind: 'reject' }
-    }
-
-    let decision: PreStepDecision
-    try {
-      decision = await next()
-    } catch (error: unknown) {
-      state.pauseAfterTurnError = true
-      this.retireReservation(state)
-      throw error
-    }
-    if (signal.aborted) {
-      state.pauseAfterTurnError = true
-      this.retireReservation(state)
-      return decision
-    }
-    if (decision.kind === 'reject') {
-      this.warn(`dsh-loopx-driver: ${preStepRejection('downstream-reject', messages, submitted, startedAt)}`)
-      state.pauseAfterTurnError = true
-      this.retireReservation(state)
-      return decision
-    }
-    const admitted = decision.messages.find(message => message.id === reservation.messageId)
-    if (decision.messages.filter(message => !isHostContextMessage(message)).length !== 1
-      || admitted === undefined
-      || !sameReservation(admitted, reservation)) {
-      this.warn(`dsh-loopx-driver: ${preStepRejection('downstream-batch', decision.messages, submitted, startedAt)}`)
-      this.retireReservation(state)
-      this.restoreOtherMessages(agent, decision.messages, submitted)
-      return { kind: 'reject' }
-    }
-    if (!(await this.authorityStillAllows(state, reservation, signal))) {
-      this.warn(`dsh-loopx-driver: ${preStepRejection('authority-after-next', decision.messages, submitted, startedAt)}`)
-      this.retireReservation(state)
-      this.restoreOtherMessages(agent, decision.messages, submitted)
+      const binding = exactBinding(bindingPayload, String(state.agent.id))
+      if (binding?.goalId !== reservation.goalId || binding.agentId !== reservation.agentId) {
+        return false
+      }
+      if (reservation.preserveAcrossPause) {
+        return this.reservationIsCurrent(state, reservation, signal)
+      }
+      const quota = await this.readQuota(
+        command,
+        state.agent,
+        reservation,
+        reservation.turnInstanceId,
+        { signal, revalidateOnly: true },
+      )
+      if (!this.reservationIsCurrent(state, reservation, signal)) return false
+      if (reservation.preserveAcrossPause) return true
+      if (quota.ok !== true) {
+        throw new LoopXCliError('typed_failure', 'LoopX quota authority rejected automatic continuation',
+          receiptWriteFailed(quota, reservation.turnInstanceId))
+      }
+      return exactQuota(quota, reservation, reservation.turnInstanceId)
 ```
 
 </details>
 
 #### 缺口
 
-- 未验证暂停与已触发外部工具的实际竞态
-  **影响**：不能说暂停时所有副作用被阻止或回滚
-  **进一步探讨**：在非敏感隔离任务分别于未认领、已认领和运行中暂停，观察后续文件和消息。
+- 未运行本版本的真实 DSH 会话竞争和 Core 状态并发。
+  **影响**：不能声明所有竞态已阻断或 Pause 已停止当前轮。
+  **进一步探讨**：在无副作用任务上分别在 queued、claimed、admitted 阶段暂停，并独立核对 Goal 和 DSH 事件。
+
+<a id="research-q03"></a>
+
+<a id="detail-section-13"></a>
+
+### Q03 · 默认安装、可选 Todo 上下文替换和可选 SDK 模块分别有哪些权限与失败边界？
+
+**研究主题**：功能与机制、工程质量与复用、缺陷与关键质疑
+
+#### 完整回答
+
+Todo Fold 和更进一步的单元决策只在 Driver 显式提供配置时注入，默认 patch 没有这些开关。Fold 在可核实的已结算单元上先做宿主支持、安静边界和位置锚点检查。异步预读记录 Session、位置、事件与待办，预读中如果用户输入、尾部或单元状态变化，保留原始上下文。通过预算和载荷检查后，写入一条带来源指针的回执消息并用 Surface replace 替换所涉尾段；源码回报前缀摘要是否保持，不能换算为模型服务实际缓存或节费。另有配置才会进入反事实分支，不能把可选逻辑算成默认自我优化。
+
+另两个 SDK 子路径需由拥有宿主主动挂载。只读工具从真实执行对象、Host 当前 Agent 与 open Turn 投影取身份，输出有限模型选项，执行许可及线端证明恒为 false。操作传输则需要宿主提供绝对本地连接路径，用本轮调用身份封装请求；连接返回体或超时结果不能据此证明审批已消费或业务动作成功，代码没有自动重试。对照同版本 package 声明与默认补丁，不能将这些子路径误列为开箱模型工具，也不能从包内传输推断另一边的授权、实际用途或外部执行。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[packages/dsh-loopx-plugin/src/driver.ts:2088-2104](https://github.com/loopx-project/loopx/blob/01683204885f59846a8fda4cbafee165fa8a88c6/packages/dsh-loopx-plugin/src/driver.ts#L2088-L2104)
+
+额外 Todo 策略由显式配置派生。
+
+<details>
+<summary>查看原文（17行）</summary>
+
+```text
+export function apply(
+  ctx: Context,
+  config?: {
+    readonly todoUnitFold?: TodoUnitFoldPolicy | undefined
+    readonly todoUnitMetaDecision?: TodoUnitMetaDecisionPolicy | undefined
+  },
+): void {
+  const forkedHandles = new Map<SessionId, AgentHandle>()
+  const resolvedMetaDecision: TodoUnitMetaDecisionPolicy | undefined =
+    config?.todoUnitMetaDecision !== undefined
+      ? {
+          ...config.todoUnitMetaDecision,
+          forkCleanSession: config.todoUnitMetaDecision.forkCleanSession ?? (async req => {
+            if (req.signal.aborted) {
+              throw new LoopXCliError('aborted', 'counterfactual fork cancelled', false)
+            }
+            await runJsonMutationCommand(
+```
+
+</details>
+
+**依据 2 · 源码核查**：[packages/dsh-loopx-plugin/src/driver.ts:2143-2150](https://github.com/loopx-project/loopx/blob/01683204885f59846a8fda4cbafee165fa8a88c6/packages/dsh-loopx-plugin/src/driver.ts#L2143-L2150)
+
+只给显式配置注入相应 Driver 策略。
+
+```text
+    isLiveAgent: agent => ctx.agents.get(agent.id) === agent,
+    resolveCommand: signal => resolvePluginLoopXCommand({ signal }),
+    runDetached: operation => ctx.agents.withoutInitiator(operation),
+    warn: message => { ctx.logger.warn(message) },
+    onAdmissionChange: session => { goalBarCoordinator.publishAdmissionChange(session) },
+    ...(config?.todoUnitFold !== undefined ? { todoUnitFold: config.todoUnitFold } : {}),
+    ...(resolvedMetaDecision !== undefined ? { todoUnitMetaDecision: resolvedMetaDecision } : {}),
+  })
+```
+
+**依据 3 · 源码核查**：[packages/dsh-loopx-plugin/src/todo-unit-fold.ts:442-463](https://github.com/loopx-project/loopx/blob/01683204885f59846a8fda4cbafee165fa8a88c6/packages/dsh-loopx-plugin/src/todo-unit-fold.ts#L442-L463)
+
+默认禁用，先核历史替换能力、安静边界和锚点。
+
+<details>
+<summary>查看原文（22行）</summary>
+
+```text
+  if (policy?.enabled !== true) {
+    return failPreflight('disabled', 'disabled')
+  }
+  const effectiveHostId = request.hostId ?? 'dsh'
+  const effectiveSurfaceOp = request.surfaceOp ?? (effectiveHostId === 'dsh' ? 'replace' : undefined)
+  const erasureSafety = evaluateHostHistoryErasureSafety({
+    hostId: effectiveHostId,
+    supportedCapabilities: request.supportedCapabilities ?? DEFAULT_CAPABILITIES_BY_HOST[effectiveHostId] ?? [],
+    surfaceOp: effectiveSurfaceOp,
+    iterationContext: request.iterationContext,
+    sessionAction: request.sessionAction,
+    forcedSessionMode: request.forcedSessionMode,
+  })
+  if (!erasureSafety.erasesNativeHistory) {
+    return failPreflight('fallback_keep_raw', erasureSafety.fallbackReason ?? 'native_resume_retains_history')
+  }
+  if (request.quiescentBoundary === false) {
+    return failPreflight('fallback_keep_raw', request.nonQuiescentReason ?? 'non_quiescent_boundary')
+  }
+
+  const anchor = request.anchor ?? storedAnchor
+  if (!anchor) return failPreflight('fallback_keep_raw', 'missing_anchor')
+```
+
+</details>
+
+**依据 4 · 源码核查**：[packages/dsh-loopx-plugin/src/todo-unit-fold-coordinator.ts:132-169](https://github.com/loopx-project/loopx/blob/01683204885f59846a8fda4cbafee165fa8a88c6/packages/dsh-loopx-plugin/src/todo-unit-fold-coordinator.ts#L132-L169)
+
+预读后核 Session、锚点、用户消息、尾段和状态。
+
+<details>
+<summary>查看原文（38行）</summary>
+
+```text
+): string | null {
+  if (
+    driverDisposed || state.stopping || agent.session !== pin.session
+    || state.activation.session !== pin.activationSession
+    || agent.id !== agent.session.id || agent.id !== agent.session.header.id
+  ) {
+    return 'session_changed_during_prefetch'
+  }
+  if (retained.activeTodoUnit !== pin.activeUnit) {
+    return 'active_unit_changed_during_prefetch'
+  }
+  const currentStoredAnchor = todoId ? retained.todoUnitAnchors?.get(todoId) : undefined
+  const currentAnchor = anchorOverride ?? currentStoredAnchor
+  if (
+    currentAnchor !== pin.anchor
+    || currentStoredAnchor !== pin.storedAnchor
+    || (retained.todoUnitStepCount ?? 0) !== pin.stepCount
+  ) {
+    return 'segment_advanced_during_prefetch'
+  }
+  const events = pin.session.snapshotEvents()
+  const newEvents = events.filter((ev, idx) => idx >= pin.eventCount || Number(ev.seq) > pin.lastEventSeq)
+  if (newEvents.some(ev => ev.type === 'user/message')) {
+    return 'user_message_during_prefetch'
+  }
+  if (newEvents.some(ev => (
+    ev.type === 'step/start' || ev.type === 'turn/start'
+    || ev.type === 'assistant/message' || ev.type === 'tool/call' || ev.type === 'tool/result'
+  ))) {
+    return 'segment_advanced_during_prefetch'
+  }
+  const liveNodes = pin.session.surface.nodes
+  if (liveNodes.length !== pin.nodes.length || liveNodes.some((seq, idx) => seq !== pin.nodes[idx])) {
+    return 'tail_changed_during_prefetch'
+  }
+  if (!isTodoUnitDriverQuiescent(agent, state)) {
+    return 'non_quiescent_boundary'
+  }
+```
+
+</details>
+
+**依据 5 · 源码核查**：[packages/dsh-loopx-plugin/src/todo-unit-fold.ts:663-700](https://github.com/loopx-project/loopx/blob/01683204885f59846a8fda4cbafee165fa8a88c6/packages/dsh-loopx-plugin/src/todo-unit-fold.ts#L663-L700)
+
+预算门后才提交带引用的显示替换。
+
+<details>
+<summary>查看原文（38行）</summary>
+
+```text
+    baselineTokens,
+    replacementTokens,
+    minNetSavingsTokens: activePolicy.minNetSavingsTokens ?? DEFAULT_TODO_FOLD_MIN_NET_SAVINGS_TOKENS,
+    coldPrefillAmortizationTokens: activePolicy.coldPrefillAmortizationTokens,
+  })
+  if (!tokenGate.passed) {
+    return keepRaw(
+      tokenGate.fallback_reason ?? 'negative_net_savings',
+      baselineTokens,
+      replacementTokens,
+      obsMeta,
+    )
+  }
+
+  const foldMessage: UserMessage = {
+    id: randomUUID() as UserMessage['id'],
+    role: 'user',
+    content: [{ type: 'text', text: replacementText }],
+    source: {
+      kind: 'loopx-todo-fold',
+      schemaVersion: TODO_UNIT_FOLD_SCHEMA_VERSION,
+      form: 'recall',
+      todoId: receiptMu.todoId,
+      turnInstanceId: receiptMu.turnInstanceId,
+      completionReceiptId: receiptMu.completionReceiptId,
+      completionSha256: receiptMu.sha256,
+      contextEpoch: receiptMu.contextEpoch,
+      prefixDigest: livePrefixDigest,
+      reclaimedSeqRange: reclaimSeqRange,
+    },
+  }
+
+  let committedEvent: SessionEvent<'user/message'>
+  try {
+    committedEvent = session.append('user/message', foldMessage, {
+      surfaceOp: { op: 'replace', startSeq, endSeq },
+      sourceEventSeqs: [...shadowedSeqs],
+    })
+```
+
+</details>
+
+**依据 6 · 源码核查**：[packages/dsh-loopx-plugin/src/todo-unit-fold.ts:701-730](https://github.com/loopx-project/loopx/blob/01683204885f59846a8fda4cbafee165fa8a88c6/packages/dsh-loopx-plugin/src/todo-unit-fold.ts#L701-L730)
+
+拒绝替换时保留原状态，成功报告前缀摘要和估算量。
+
+<details>
+<summary>查看原文（30行）</summary>
+
+```text
+  } catch {
+    return keepRaw('surface_replace_rejected', baselineTokens, replacementTokens, obsMeta)
+  }
+
+  const postPrefixDigest = deriveMessagesPrefixDigest(session, anchor.prefixNodeCount)
+  const prefixPreserved = postPrefixDigest === anchor.prefixDigest
+  return {
+    schemaVersion: TODO_UNIT_FOLD_SCHEMA_VERSION,
+    operator: 'FoldToReceipt',
+    status: 'committed',
+    fallbackReason: null,
+    preservesRawState: false,
+    preservesPrefixKv: prefixPreserved,
+    todoId: request.todoId,
+    turnInstanceId: request.turnInstanceId,
+    contextEpoch: request.contextEpoch,
+    prefixDigest: postPrefixDigest,
+    reclaimRange,
+    reclaimSeqRange,
+    foldedEventSeq: committedEvent.seq,
+    receiptMu,
+    obsNextCmd: obsMeta,
+    replacementText,
+    preservedFailureFacts,
+    preservedOpenObligations,
+    baselineTokens,
+    replacementTokens,
+    netSavingsTokens: tokenGate.net_savings_tokens,
+    amortizedNetSavingsTokens: tokenGate.amortized_net_savings_tokens,
+    errorObservation: null,
+```
+
+</details>
+
+**依据 7 · 源码核查**：[packages/dsh-loopx-plugin/src/native-operation-context.ts:60-85](https://github.com/loopx-project/loopx/blob/01683204885f59846a8fda4cbafee165fa8a88c6/packages/dsh-loopx-plugin/src/native-operation-context.ts#L60-L85)
+
+只使用当前 Host 身份和有限字段，许可明确为 false。
+
+<details>
+<summary>查看原文（26行）</summary>
+
+```text
+/** Reads DSH-owned services, never caller-supplied identity. Used by both the
+ * read-only observation tool and the explicit managed-operation transport. */
+export function readNativeContext(host: NativeContextHost, tool: { name: string }, exec: Execution): NativeContext {
+  if (exec.signal.aborted) throw new Error('native context call aborted')
+  const agent = exec.agent
+  if (!agent || typeof agent.id !== 'string' || !agent.id
+    || agent.session?.id !== agent.id || agent.status !== 'running'
+    || host.agents.get(agent.id) !== agent
+    || host.tools.get(tool.name, agent) !== tool) {
+    throw new Error('native context requires the current live calling agent and tool')
+  }
+  const boundary = host.sessionProjections.stateOf(agent.session, 'turnBoundary')
+  if (!boundary || !Number.isSafeInteger(boundary.lastTurn) || boundary.lastTurn < 1
+    || !Number.isSafeInteger(boundary.openTurnStartSeq) || (boundary.openTurnStartSeq ?? -1) < 0) {
+    throw new Error('native context requires an open native Turn')
+  }
+  return {
+    schema_version: 'loopx_dsh_native_context_v0', session_id: agent.id,
+    native_turn_number: boundary.lastTurn, turn_start_seq: boundary.openTurnStartSeq as number,
+    profile_source: 'agent_options',
+    profile: {
+      provider: observedString(agent.options?.provider), model: observedString(agent.options?.model),
+      reasoning_effort: observedString(agent.options?.reasoningEffort),
+    },
+    wire_profile_verified: false, execution_allowed: false,
+  }
+```
+
+</details>
+
+**依据 8 · 源码核查**：[packages/dsh-loopx-plugin/src/native-operation.ts:52-80](https://github.com/loopx-project/loopx/blob/01683204885f59846a8fda4cbafee165fa8a88c6/packages/dsh-loopx-plugin/src/native-operation.ts#L52-L80)
+
+显式 socket、当前工具调用标识与无重试传输。
+
+<details>
+<summary>查看原文（29行）</summary>
+
+```text
+export function createNativeOperationTool(host: NativeContextHost, config: OperationConnectionConfig) {
+  if (typeof config.socketPath !== 'string' || !isAbsolute(config.socketPath)) {
+    throw new Error('an explicit parent-owned absolute operation socket is required')
+  }
+  const tool = {
+    name: OPERATION_TOOL,
+    description: 'Read context/pending, prepare an exact proposal, inspect, consume human approval once, or report original evidence. Identity comes from the owned native connection. A repeated consume never grants execution. Do not retry unknown effects.',
+    parameters: {
+      type: 'object', additionalProperties: false, required: ['action'],
+      properties: {
+        action: { type: 'string', enum: ['context', 'pending', 'prepare', 'inspect', 'consume', 'report'] },
+        proposal_id: { type: 'string' }, consumption_id: { type: 'string' }, cursor: { type: 'string' },
+        request: { type: 'object' }, outcome: { type: 'object' },
+      },
+    },
+    output: {
+      schema: { type: 'object' },
+      render: (_args: unknown, value: unknown) => [{ type: 'text' as const, text: JSON.stringify(value) }],
+    },
+    async execute(args: unknown, exec: Execution) {
+      const native = readNativeContext(host, tool, exec)
+      if (!args || typeof args !== 'object' || Array.isArray(args)
+        || typeof exec.callId !== 'string' || !exec.callId || exec.callId.length > 256) {
+        throw new Error('operation requires native call identity and object arguments')
+      }
+      // No retries: a lost reply may follow a committed canonical consumption.
+      return exchange(config.socketPath, {
+        schema_version: 'loopx_dsh_operation_call_v0', native, call_id: exec.callId, arguments: args,
+      }, exec.signal)
+```
+
+</details>
+
+**依据 9 · 源码核查**：[packages/dsh-loopx-plugin/cordis.patch.yml:1-16](https://github.com/loopx-project/loopx/blob/01683204885f59846a8fda4cbafee165fa8a88c6/packages/dsh-loopx-plugin/cordis.patch.yml#L1-L16)
+
+默认 profile 未加载这两种 SDK 工具。
+
+<details>
+<summary>查看原文（16行）</summary>
+
+```text
+# LoopX owns Goal, Todo, quota, and thread-binding authority.
+- insert:
+    # The package-root Host row is also the discovery anchor for dsh.client.
+    - id: loopx-goalbar
+      name: dsh-loopx-plugin
+
+    - id: loopx-init-command
+      name: dsh-loopx-plugin/init-command
+
+    - id: loopx-driver
+      name: dsh-loopx-plugin/driver
+
+    # Loaded as its own default-off Cordis row. It has no Driver or Agent
+    # injection and registers only session publication hooks when fully pinned.
+    - id: loopx-shadow-observer
+      name: dsh-loopx-plugin/observer
+```
+
+</details>
+
+#### 缺口
+
+- 没有本轮关于 Fold 模型结果、实际计费与 SDK 外部应用的执行证据。
+  **影响**：不能将上下文替换等同于吞吐提升，或把 SDK 模块当成已验收业务链。
+  **进一步探讨**：以预先定义的可检 Todo 跑有无 Fold 对照，单独复核实际调用和关键约束是否保持。
 
 <a id="research-q04"></a>
 
 <a id="detail-section-14"></a>
 
-### Q04 · 安装及配置会带来哪些依赖和副作用？
+### Q04 · 首次安装、持续执行和恢复分别由谁负责，什么人可以承担一次可控试用？
 
-**研究主题**：依赖、兼容与流程、效果与总成本
+**研究主题**：依赖、兼容与流程、效果与总成本、采用判断
 
 #### 完整回答
 
-固定包版本为 0.1.1-beta.6。清单列 Node ^22.22.3 或 >=24.0.0，宿主 peer 为若干具体范围。README 区分已发包的作者资格与本源候选额外声明，本轮未确认发行物等于该提交。启动初始化行自动尝试复用兼容 LoopX，显式 LOOPX_BIN 不兼容时停止，不能自动改用户指定程序。需要安装时，启动代码调用 Python 的 pip --target 把依赖写入 managed runtime，再执行 workflow skills install 并 inspect 回读。作者说明 Python 3.11+ 与 pip，缺兼容 CLI 时需要网络，最低 LoopX 版本为 1.2.4。初始化异常记状态并保留命令，不能把该处理写成全部桥接能力已可用。显式 /loopx-init 还会排队开始和完成或失败提示。观察器虽然有 Loader 行，只有 Goal、Session 和完整运行身份都有效才注册事件，并向单独的按目标哈希分账本追加诊断数据。
+适合已经有可回滚 LoopX 流程的开发者，在独立 profile 只开启默认同会话续轮与 GoalBar。当前清单要求 Node 24.21.0 起，LoopX CLI 2.4.0 起。初始化行尝试复用兼容 CLI；显式 LOOPX_BIN 无法解析或过旧时入口拒绝错误覆盖。若需安装，作者文档与实现给出 Python、pip 和隔离目录条件，网络及实际发行物仍需现场核对。兼容 peer 只是声明。初始化失败后 Host 还能启动，GoalBar、Skill 及 Driver 是否可用要读 bootstrap 位与服务状态，不能从 DSH 打开即推断。
 
-CLI 探测预先验证候选的版本，失败记录阶段、候选类型、有限 OS 错误码、退出码和 cwd 是否存在等字段；配置命令、托管启动器、PATH 和 Python 模块候选仍需按现场逐个核对。受限诊断缓解了仅见 missing 的问题，不证明任意安装环境可用。
+新增侧栏只是嵌入已有 LoopX dashboard，使用固定本机地址；加载探测不检查具体业务内容，对端口不同或宿主不声明导航槽的环境不能保证可用。首次共同成本是 CLI/Skill、Goal 与 Agent 绑定验证。持续成本是模型 Token、额度回读和人工复核，未现场测量。若绑定含糊、目标指令回执未知、原轮待结算或用户要求抢占，先暂停自动续轮，检查实际宿主轮和会话产出后回人工。试用时应先关可选组件，拿一个无外部副作用的工作项验证一轮回读；卸载可见 UI 不会撤销已经提交的修改。
 
 #### 证据与依据
 
-**依据 1 · 作者声明**：[packages/dsh-loopx-plugin/README.md:44-68](https://github.com/loopx-project/loopx/blob/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin/README.md#L44-L68)
+**依据 1 · 源码核查**：[packages/dsh-loopx-plugin/package.json:48-65](https://github.com/loopx-project/loopx/blob/01683204885f59846a8fda4cbafee165fa8a88c6/packages/dsh-loopx-plugin/package.json#L48-L65)
 
-作者描述 Python、pip、网络和独立运行时。
+固定候选要求与若干测试入口。
+
+<details>
+<summary>查看原文（18行）</summary>
+
+```text
+  "engines": {
+    "node": ">=24.21.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "bench:observer": "node --experimental-strip-types bench/observer-overhead.ts",
+    "typecheck": "tsc -p tsconfig.host.json --noEmit && tsc -p tsconfig.client.json --noEmit && tsc -p tsconfig.tests.json",
+    "test": "vitest run",
+    "prepack": "node scripts/build.mjs",
+    "smoke:artifact": "node smoke/dsh-client-artifact-smoke.mjs",
+    "smoke:peer-range": "node smoke/dsh-peer-range-smoke.mjs",
+    "smoke:mcp-transport": "node smoke/dsh-mcp-transport-smoke.mjs",
+    "smoke:install": "node smoke/dsh-installer-smoke.mjs",
+    "smoke:registry": "node smoke/dsh-registry-smoke.mjs",
+    "verify:distribution": "node scripts/verify-distribution.mjs",
+    "smoke:profile": "node smoke/dsh-profile-smoke.mjs",
+    "smoke:runtime": "node smoke/dsh-goalbar-runtime-smoke.mjs",
+    "smoke:docker": "bash smoke/dsh-clean-docker-smoke.sh"
+```
+
+</details>
+
+**依据 2 · 源码核查**：[packages/dsh-loopx-plugin/src/cli.ts:7-9](https://github.com/loopx-project/loopx/blob/01683204885f59846a8fda4cbafee165fa8a88c6/packages/dsh-loopx-plugin/src/cli.ts#L7-L9)
+
+已实现的 LoopX CLI 最低版本。
+
+```text
+// Bootstrap and every runtime consumer share this floor, including global CLIs.
+export const MINIMUM_LOOPX_VERSION = '2.4.0'
+
+```
+
+**依据 3 · 源码核查**：[packages/dsh-loopx-plugin/src/init-command.ts:318-342](https://github.com/loopx-project/loopx/blob/01683204885f59846a8fda4cbafee165fa8a88c6/packages/dsh-loopx-plugin/src/init-command.ts#L318-L342)
+
+探测兼容命令，显式无效 CLI 与托管安装分流。
 
 <details>
 <summary>查看原文（25行）</summary>
 
 ```text
-Requirements are stable Node.js 22.22.3+ (excluding Node.js 23), `pnpm`,
+  const skillsDir = resolve(options.skillsDir ?? join(resolvedAgentsHome, 'skills'))
+  const runtimeDir = pluginRuntimeDir(options)
+  const initialPython = configuredPython(options)
+  let effectiveOptions = initialPython === undefined
+    ? options
+    : withPython(options, initialPython)
+  let command: LoopXCommand | undefined
+  try {
+    command = await resolvePluginLoopXCommand(effectiveOptions)
+  } catch (error: unknown) {
+    if (isUnsafeToContinue(error)) throw error
+  }
+
+  const configuredCli = effectiveOptions.env?.LOOPX_BIN ?? process.env.LOOPX_BIN
+  if (command === undefined && configuredCli) {
+    throw new LoopXInitError('probe',
+      `LOOPX_BIN must resolve LoopX ${MINIMUM_LOOPX_VERSION} or newer; upgrade it or remove the explicit override`,
+      'incompatible')
+  }
+
+  let cliInstalled = false
+  if (command === undefined || !(await compatible(command, skillsDir, effectiveOptions))) {
+    const managedRuntime = await installCli(effectiveOptions, runtimeDir)
+    effectiveOptions = withPython(options, managedRuntime.pythonBin)
+    cliInstalled = true
+```
+
+</details>
+
+**依据 4 · 源码核查**：[packages/dsh-loopx-plugin/src/init-command.ts:628-649](https://github.com/loopx-project/loopx/blob/01683204885f59846a8fda4cbafee165fa8a88c6/packages/dsh-loopx-plugin/src/init-command.ts#L628-L649)
+
+启动失败隔离与 bootstrap 状态。
+
+<details>
+<summary>查看原文（22行）</summary>
+
+```text
+ * Make the installed plugin ready before DSH finishes loading this row.
+ *
+ * Startup failures are isolated to LoopX: DSH still boots and the registered
+ * command remains as an explicit retry surface. The awaited happy path keeps a
+ * freshly installed profile from racing its first `skill.list` readback.
+ */
+export async function apply(ctx: Context, options: LoopXInitOptions = {}): Promise<void> {
+  registerLoopXInitCommand(ctx, options)
+  let status: LoopXBootstrapStatus
+  try {
+    await initializeLoopX(options)
+    status = Object.freeze({ state: 'ready' })
+  } catch (error: unknown) {
+    status = bootstrapFailureStatus(error)
+    try {
+      ctx.logger.warn(automaticFailure(error))
+    } catch {
+      // Diagnostics must never turn an isolated LoopX bootstrap failure into a DSH startup failure.
+    }
+  }
+  ctx.reflect.provide('loopxBootstrap', status)
+}
+```
+
+</details>
+
+**依据 5 · 作者声明**：[packages/dsh-loopx-plugin/README.md:44-70](https://github.com/loopx-project/loopx/blob/01683204885f59846a8fda4cbafee165fa8a88c6/packages/dsh-loopx-plugin/README.md#L44-L70)
+
+作者的 Python/pip、托管目录与版本要求。
+
+<details>
+<summary>查看原文（27行）</summary>
+
+```text
+Requirements are stable Node.js 24.21.0+ (excluding prereleases), `pnpm`,
 Python 3.11+ with `pip`, and network access for the first DSH start when no
 compatible LoopX CLI is already installed. LoopX itself is deliberately not a
 prerequisite. The initializer
@@ -1259,8 +1350,10 @@ copy under `$DSH_AGENTS_HOME/runtime/dsh-loopx-plugin` (default
 `~/.agents/runtime/dsh-loopx-plugin`) and never mutates the system Python
 environment. This works with externally managed Python distributions that
 enforce PEP 668; the plugin does not use `--break-system-packages`.
-This version requires LoopX 1.2.4 or newer, the published release that
-includes the Windows peer-file fix. Bootstrap, Driver and GoalBar use the same
+The `0.1.1-beta.8` package retains the Core floor of LoopX 2.4.0
+(`loopx>=2.4.0`) for the original-Turn `quota receipt` reader. LoopX 2.3.0
+does not provide that command.
+Bootstrap, Driver and GoalBar use the same
 version floor; an older global or managed CLI is upgraded or rejected before
 business commands run. An explicit outdated `LOOPX_BIN` must be upgraded by its
 owner. Older plugin releases retain their original CLI requirements.
@@ -1268,537 +1361,159 @@ owner. Older plugin releases retain their original CLI requirements.
 
 </details>
 
-**依据 2 · 作者声明**：[packages/dsh-loopx-plugin/README.md:69-85](https://github.com/loopx-project/loopx/blob/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin/README.md#L69-L85)
+**依据 6 · 源码核查**：[packages/dsh-loopx-plugin/src/client/index.tsx:62-94](https://github.com/loopx-project/loopx/blob/01683204885f59846a8fda4cbafee165fa8a88c6/packages/dsh-loopx-plugin/src/client/index.tsx#L62-L94)
 
-作者分开已发包和源候选的宿主覆盖。
+新增的面板接线独立于会话 GoalBar。
 
 <details>
-<summary>查看原文（17行）</summary>
+<summary>查看原文（33行）</summary>
+
+```text
+  // Present the already-running LoopX personal workspace as one sidebar panel.
+  // Registration only navigates: it never starts, owns or duplicates the
+  // dashboard service, which remains `loopx dashboard` on loopback.
+  ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({
+    name: 'sidebar.panellist',
+    id: LOOPX_DASHBOARD_PANEL_ID,
+    order: 7,
+    label: () => LOOPX_DASHBOARD_LABEL,
+  }, LoopXDashboardIcon))
+
+  ctx.slots.inject('main', () => ctx.slots.register({
+    name: 'main',
+    key: LOOPX_DASHBOARD_PANEL_ID,
+    locale: DASHBOARD_LOCALE_NAMESPACE,
+  }, LoopXDashboardPanel))
+
+  const rpc = createGoalBarRpc(
+    ctx.connection.rpc,
+    Reflect.has(ctx.connection, 'generation'),
+  )
+  ctx.slots.inject('conversation.input.dock', () => ctx.slots.register({
+    name: 'conversation.input.dock',
+    id: 'loopx-goal',
+    order: 15,
+    locale: GOALBAR_LOCALE_NAMESPACE,
+    inject: sessionId => ({
+      rpcSessionId: String(sessionId),
+      rpc,
+      subscribeConnectionReset: (listener: () => void) => (
+        ctx.on('connection/reset', listener)
+      ),
+    }),
+  }, LoopXGoalBar))
+```
+
+</details>
+
+**依据 7 · 源码核查**：[packages/dsh-loopx-plugin/src/client/dashboard.tsx:66-85](https://github.com/loopx-project/loopx/blob/01683204885f59846a8fda4cbafee165fa8a88c6/packages/dsh-loopx-plugin/src/client/dashboard.tsx#L66-L85)
+
+探测仅确认 fetch 是否完成，不能验证页面业务结果。
+
+<details>
+<summary>查看原文（20行）</summary>
+
+```text
+  useEffect(() => {
+    const controller = new AbortController()
+    const timer = setTimeout(() => {
+      setAvailability('unavailable')
+      controller.abort()
+    }, UNAVAILABLE_PROBE_MS)
+    setAvailability('probing')
+    fetch(LOOPX_DASHBOARD_URL, {
+      mode: 'no-cors',
+      cache: 'no-store',
+      signal: controller.signal,
+    }).then(
+      () => {
+        clearTimeout(timer)
+        setAvailability('ready')
+      },
+      () => {
+        clearTimeout(timer)
+        setAvailability('unavailable')
+      },
+```
+
+</details>
+
+**依据 8 · 作者声明**：[packages/dsh-loopx-plugin/README.md:466-493](https://github.com/loopx-project/loopx/blob/01683204885f59846a8fda4cbafee165fa8a88c6/packages/dsh-loopx-plugin/README.md#L466-L493)
+
+固定地址、手动启动、可重试和 Host 槽边界。
+
+<details>
+<summary>查看原文（28行）</summary>
 
 ````text
-The continuation driver follows LoopX's context delivery setting on CLI 2.3
-and later. When the guard returns a capture reference, the driver reads the
-admission fields from that same capture. The driver requests raw admission
-JSON from older supported CLIs.
-Install the prebuilt release into the web profile:
+## Personal workspace panel
+
+The web Client registers one global sidebar entry, **LoopX**, and the matching
+central panel. The panel embeds the personal workspace served by
+`loopx dashboard` at its default loopback address
+(`http://127.0.0.1:8767/chat/`) in an iframe. Start the workspace first:
 
 ```bash
-dsh plugin --profile web add \
-  "https://github.com/loopx-project/loopx/releases/download/dsh-loopx-plugin-v0.1.1-beta.6/dsh-loopx-plugin-0.1.1-beta.6.tgz"
+loopx dashboard          # default loopback address; opens the browser unless --no-open
 ```
 
-The beta.6 package targets the qualified DSH 0.2.0-rc.2 API and retains the
-qualified frozen 0.1.5 and 0.1.7-rc.2 compatibility ranges. The exported legacy
-RPC registration remains available to explicit callers, but plugin startup
-always uses the shared API.
+The panel then shows the same workspace in DSH. It is navigation, not a second
+control plane: the iframe loads LoopX's own UI and LoopX remains the authority
+for Goals, Todos, quotas, and bindings. The iframe shares no state with the DSH
+Session, and the plugin adds no LoopX model tool, credential, or registry read
+for it.
 
-The source candidate additionally qualifies DSH 0.2.1-rc.2. Its frozen source
+When the loopback service is absent, the panel keeps the frame mounted, states
+the recovery command, and offers **Retry**; starting `loopx dashboard` and
+retrying recovers without reloading DSH. Removing or disabling the plugin
+removes the sidebar entry and panel without changing LoopX state.
+
+Current limitation: the address is the dashboard's default loopback address.
+A workspace started with an explicit other `--port` is not discovered by the
+panel; keep the default port, or open that URL in DSH's own browser panel.
+Hosts that do not declare the global sidebar or keyed main slots (DSH releases
+before the 0.2.1 line) keep the GoalBar and skills but show no panel: the
+injection simply waits for a host that declares those slots.
 ````
-
-</details>
-
-**依据 3 · 源码核查**：[packages/dsh-loopx-plugin/src/cli.ts:1-5](https://github.com/loopx-project/loopx/blob/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin/src/cli.ts#L1-L5)
-
-最低 LoopX 版本。
-
-```text
-import { spawn } from 'node:child_process'
-import { statSync } from 'node:fs'
-
-// 1.2.4 includes the released Windows peer-file fix. Bootstrap and every
-// runtime consumer must use the same floor, including an existing global CLI.
-```
-
-**依据 4 · 源码核查**：[packages/dsh-loopx-plugin/src/init-command.ts:256-281](https://github.com/loopx-project/loopx/blob/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin/src/init-command.ts#L256-L281)
-
-实际执行 Python pip --target，有超时和输出上限。
-
-<details>
-<summary>查看原文（26行）</summary>
-
-```text
-async function installCli(
-  options: LoopXInitOptions,
-  runtimeDir: string,
-): Promise<ManagedLoopXRuntime> {
-  const runner = options.runner ?? runFile
-  const python = await resolveInstallPython(options)
-  const sitePackages = join(runtimeDir, MANAGED_SITE_PACKAGES_NAME)
-  const launcherPath = join(runtimeDir, MANAGED_LAUNCHER_NAME)
-  let installResult
-  try {
-    installResult = await runner(
-      python,
-      [
-        '-m', 'pip', 'install',
-        '--disable-pip-version-check',
-        '--no-input',
-        '--upgrade',
-        '--target', sitePackages,
-        LOOPX_REQUIREMENT,
-      ],
-      {
-        env: options.env,
-        signal: options.signal,
-        timeoutMs: 120_000,
-        maxOutputBytes: 1024 * 1024,
-      },
-```
-
-</details>
-
-**依据 5 · 源码核查**：[packages/dsh-loopx-plugin/src/init-command.ts:315-339](https://github.com/loopx-project/loopx/blob/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin/src/init-command.ts#L315-L339)
-
-先找已有 CLI，拒绝不兼容的显式 override。
-
-<details>
-<summary>查看原文（25行）</summary>
-
-```text
-export async function initializeLoopX(options: LoopXInitOptions = {}): Promise<LoopXInitSummary> {
-  const resolvedAgentsHome = pluginAgentsHome(options)
-  const skillsDir = resolve(options.skillsDir ?? join(resolvedAgentsHome, 'skills'))
-  const runtimeDir = pluginRuntimeDir(options)
-  const initialPython = configuredPython(options)
-  let effectiveOptions = initialPython === undefined
-    ? options
-    : withPython(options, initialPython)
-  let command: LoopXCommand | undefined
-  try {
-    command = await resolvePluginLoopXCommand(effectiveOptions)
-  } catch (error: unknown) {
-    if (error instanceof LoopXCliError && error.kind === 'aborted') throw error
-  }
-
-  const configuredCli = effectiveOptions.env?.LOOPX_BIN ?? process.env.LOOPX_BIN
-  if (command === undefined && configuredCli) {
-    throw new LoopXInitError('probe',
-      `LOOPX_BIN must resolve LoopX ${MINIMUM_LOOPX_VERSION} or newer; upgrade it or remove the explicit override`,
-      'incompatible')
-  }
-
-  let cliInstalled = false
-  if (command === undefined || !(await compatible(command, skillsDir, effectiveOptions))) {
-    const managedRuntime = await installCli(effectiveOptions, runtimeDir)
-```
-
-</details>
-
-**依据 6 · 源码核查**：[packages/dsh-loopx-plugin/src/init-command.ts:368-401](https://github.com/loopx-project/loopx/blob/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin/src/init-command.ts#L368-L401)
-
-安装 Skill 后核对响应。
-
-<details>
-<summary>查看原文（34行）</summary>
-
-```text
-  let installed: Record<string, unknown>
-  try {
-    installed = await runJsonCommand(
-      command,
-      workflowArgs(command, skillsDir, 'install'),
-      {
-        runner: effectiveOptions.runner,
-        signal: effectiveOptions.signal,
-        env: effectiveOptions.env,
-        attempts: 1,
-        timeoutMs: 60_000,
-        validate: workflowPayload,
-      },
-    )
-  } catch (error: unknown) {
-    if (error instanceof LoopXCliError && error.kind === 'aborted') throw error
-    const kind = error instanceof LoopXCliError ? error.kind : 'transport'
-    throw new LoopXInitError('install_skills', 'LoopX skill installation failed', kind)
-  }
-  if (installed.ok !== true || installed.operation !== 'install'
-    || installed.host_surface !== HOST_SURFACE) {
-    throw new LoopXInitError(
-      'install_skills',
-      'LoopX did not confirm the DSH-native skill installation',
-      'typed_failure',
-    )
-  }
-  const skillsChanged = installedSkillsChanged(installed)
-  if (skillsChanged === undefined) {
-    throw new LoopXInitError(
-      'install_skills',
-      'LoopX returned incomplete DSH-native skill mutation status',
-      'typed_failure',
-    )
-```
-
-</details>
-
-**依据 7 · 源码核查**：[packages/dsh-loopx-plugin/src/init-command.ts:404-429](https://github.com/loopx-project/loopx/blob/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin/src/init-command.ts#L404-L429)
-
-执行 inspect 确认不需要再装。
-
-<details>
-<summary>查看原文（26行）</summary>
-
-```text
-  let readback: Record<string, unknown>
-  try {
-    readback = await runJsonCommand(
-      command,
-      workflowArgs(command, skillsDir, 'inspect'),
-      {
-        runner: effectiveOptions.runner,
-        signal: effectiveOptions.signal,
-        env: effectiveOptions.env,
-        attempts: 1,
-        validate: workflowPayload,
-      },
-    )
-  } catch (error: unknown) {
-    if (error instanceof LoopXCliError && error.kind === 'aborted') throw error
-    const kind = error instanceof LoopXCliError ? error.kind : 'transport'
-    throw new LoopXInitError('readback', 'LoopX skill readback failed', kind)
-  }
-  if (readback.ok !== true || readback.operation !== 'inspect'
-    || readback.host_surface !== HOST_SURFACE
-    || readback.install_required !== false) {
-    throw new LoopXInitError(
-      'readback',
-      'LoopX skills were not verified after installation',
-      'readback_mismatch',
-    )
-```
-
-</details>
-
-**依据 8 · 源码核查**：[packages/dsh-loopx-plugin/src/init-command.ts:570-588](https://github.com/loopx-project/loopx/blob/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin/src/init-command.ts#L570-L588)
-
-显式初始化可能送入两阶段 followup。
-
-<details>
-<summary>查看原文（19行）</summary>
-
-```text
-    async handler(invocation): Promise<CommandResult> {
-      if (invocation.rawInput.trim().length > 0) {
-        return { kind: 'error', text: 'Usage: /loopx-init' }
-      }
-      const warn = (message: string): void => { ctx.logger.warn(message) }
-      queueFollowup(invocation.agent, startFollowup(), 'start', warn)
-      try {
-        const result = await initializeLoopX({ ...options, signal: invocation.signal })
-        const commandResult = successResult(result)
-        if (!invocation.signal.aborted) {
-          queueFollowup(invocation.agent, successFollowup(result), 'complete', warn)
-        }
-        return commandResult
-      } catch (error: unknown) {
-        const commandResult = commandFailure(error)
-        if (!cancelled(error, invocation.signal)) {
-          queueFollowup(invocation.agent, failureFollowup(error), 'complete', warn)
-        }
-        return commandResult
-```
-
-</details>
-
-**依据 9 · 源码核查**：[packages/dsh-loopx-plugin/src/init-command.ts:633-647](https://github.com/loopx-project/loopx/blob/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin/src/init-command.ts#L633-L647)
-
-自动初始化、错误日志和 bootstrap 状态。
-
-<details>
-<summary>查看原文（15行）</summary>
-
-```text
-export async function apply(ctx: Context, options: LoopXInitOptions = {}): Promise<void> {
-  registerLoopXInitCommand(ctx, options)
-  let status: LoopXBootstrapStatus
-  try {
-    await initializeLoopX(options)
-    status = Object.freeze({ state: 'ready' })
-  } catch (error: unknown) {
-    status = bootstrapFailureStatus(error)
-    try {
-      ctx.logger.warn(automaticFailure(error))
-    } catch {
-      // Diagnostics must never turn an isolated LoopX bootstrap failure into a DSH startup failure.
-    }
-  }
-  ctx.reflect.provide('loopxBootstrap', status)
-```
-
-</details>
-
-**依据 10 · 源码核查**：[packages/dsh-loopx-plugin/src/observer.ts:264-279](https://github.com/loopx-project/loopx/blob/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin/src/observer.ts#L264-L279)
-
-诊断必须提供完整匹配配置。
-
-<details>
-<summary>查看原文（16行）</summary>
-
-```text
-export function resolveShadowObserverConfig(
-  env: NodeJS.ProcessEnv = process.env,
-): ShadowObserverConfig | undefined {
-  const goalId = env[ENV_GOAL_ID]?.trim()
-  const sessionId = env[ENV_SESSION_ID]?.trim()
-  const runIdentity = parseRunIdentity(env[ENV_RUN_IDENTITY])
-  if (!goalId || !IDENTITY_TOKEN.test(goalId)
-    || !isPublicSafeText(goalId)
-    || !sessionId || !IDENTITY_TOKEN.test(sessionId)
-    || !isPublicSafeText(sessionId)
-    || runIdentity === undefined) return undefined
-  const rawBound = Number.parseInt(env[ENV_BUFFER_BOUND] ?? '', 10)
-  const bufferBound = Number.isInteger(rawBound) && rawBound >= 1 && rawBound <= MAX_BUFFER_BOUND
-    ? rawBound
-    : DEFAULT_BUFFER_BOUND
-  return { goalId, sessionId, runIdentity, ledgerDir: defaultLedgerDir(env), bufferBound }
-```
-
-</details>
-
-**依据 11 · 源码核查**：[packages/dsh-loopx-plugin/src/observer.ts:315-327](https://github.com/loopx-project/loopx/blob/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin/src/observer.ts#L315-L327)
-
-账本追加的本地写盘路径。
-
-<details>
-<summary>查看原文（13行）</summary>
-
-```text
-export async function appendLedgerLines(config: ShadowObserverConfig, lines: readonly string[]): Promise<void> {
-  if (lines.length === 0) return
-  const legacy = join(config.ledgerDir, `${config.goalId.replaceAll(':', '_')}.ndjson`)
-  if (lstatSync(legacy, { throwIfNoEntry: false })) {
-    // The flush boundary counts this failure without exposing a local path or stopping the worker.
-    const error = new Error('legacy diagnostic ledger requires offline reconciliation')
-    error.name = 'LegacyDiagnosticLedgerError'
-    throw error
-  }
-  const path = ledgerPath(config)
-  await mkdir(dirname(path), { recursive: true })
-  await appendFile(path, `${lines.join('\n')}\n`, 'utf8')
-}
-```
-
-</details>
-
-**依据 12 · 源码核查**：[packages/dsh-loopx-plugin/src/observer.ts:653-674](https://github.com/loopx-project/loopx/blob/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin/src/observer.ts#L653-L674)
-
-配置缺失时不会注册观察器。
-
-<details>
-<summary>查看原文（22行）</summary>
-
-```text
-export function registerShadowObserver(ctx: Context, config: ShadowObserverConfig): ShadowObserver {
-  const observer = new ShadowObserver({
-    config,
-    warn: message => { ctx.logger.warn(message) },
-  })
-  ctx.effect(function* () {
-    ctx.on('session/created', session => { observer.observeSessionCreated(session) })
-    ctx.on('session/event', (session, event) => { observer.observeSessionEvent(session, event) })
-    ctx.on('session/disposed', session => { observer.observeSessionDisposed(session) })
-    yield async () => {
-      await observer.dispose()
-    }
-  }, 'dsh-loopx shadow observer lifecycle')
-  return observer
-}
-
-/** Cordis entrypoint. Partial configuration is the exact feature-off path. */
-export function apply(ctx: Context): void {
-  const config = resolveShadowObserverConfig()
-  if (config === undefined) return
-  registerShadowObserver(ctx, config)
-}
-```
-
-</details>
-
-**依据 13 · 源码核查**：[packages/dsh-loopx-plugin/src/cli.ts:32-65](https://github.com/loopx-project/loopx/blob/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin/src/cli.ts#L32-L65)
-
-诊断只接收受限类型及标量。
-
-<details>
-<summary>查看原文（34行）</summary>
-
-```text
-export interface LoopXCliDiagnostics {
-  osCode?: string | undefined
-  candidate?: 'configured-command' | 'managed-launcher' | 'path-loopx' | 'python-module' | undefined
-  cwdExists?: boolean | undefined
-  causeKind?: LoopXCliErrorKind | undefined
-  probes?: readonly LoopXCliError[] | undefined
-}
-
-export function spawnCwdExists(cwd?: string): boolean | undefined {
-  try {
-    return statSync(cwd ?? process.cwd(), { throwIfNoEntry: false })?.isDirectory() ?? false
-  } catch {
-    return undefined
-  }
-}
-
-/** Only closed labels and scalars belong in the driver's diagnostic record. */
-function cliFailureFields(error: unknown): string {
-  const failure = error instanceof LoopXCliError ? error : undefined
-  const details = failure?.diagnostics
-  const kind = (value: unknown): string => [
-    'aborted', 'missing', 'timeout', 'transport', 'output_limit', 'exit',
-    'typed_failure', 'invalid_json', 'invalid_schema',
-  ].includes(value as string) ? String(value) : 'internal'
-  const code = [
-    'ENOENT', 'EPERM', 'EACCES', 'ETIMEDOUT', 'EAGAIN', 'EBUSY', 'EMFILE',
-    'ENFILE', 'ENOMEM', 'ENOTDIR', 'E2BIG', 'ENOEXEC', 'EINVAL', 'ECANCELED', 'EIO',
-  ].includes(details?.osCode ?? '') ? details!.osCode : 'none'
-  const candidate = [
-    'configured-command', 'managed-launcher', 'path-loopx', 'python-module',
-  ].includes(details?.candidate ?? '') ? details!.candidate : 'unknown'
-  const exitCode = Number.isSafeInteger(failure?.exitCode) ? failure!.exitCode : 'none'
-  const cwd = typeof details?.cwdExists === 'boolean' ? details.cwdExists : 'unknown'
-  return `kind=${kind(failure?.kind)} cause_kind=${kind(details?.causeKind ?? failure?.kind)} code=${code} exit_code=${exitCode} candidate=${candidate} cwd_exists=${cwd}`
-```
-
-</details>
-
-**依据 14 · 源码核查**：[packages/dsh-loopx-plugin/src/cli.ts:432-461](https://github.com/loopx-project/loopx/blob/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin/src/cli.ts#L432-L461)
-
-版本探测失败后合并标签和原因。
-
-<details>
-<summary>查看原文（30行）</summary>
-
-```text
-          signal: options.signal,
-          timeoutMs: 5_000,
-          maxOutputBytes: 16 * 1024,
-        },
-      )
-      if (options.signal?.aborted) {
-        throw new LoopXCliError('aborted', 'operation was cancelled', false)
-      }
-      const version = result.exitCode === 0 ? supportedLoopXVersion(result.stdout) : undefined
-      if (version) return { ...candidate, version, candidate: label }
-      throw new LoopXCliError(
-        result.exitCode === 0 ? 'invalid_schema' : 'exit',
-        'LoopX version probe did not verify', false, result.exitCode,
-      )
-    } catch (error: unknown) {
-      if (options.signal?.aborted) {
-        throw new LoopXCliError('aborted', 'operation was cancelled', false)
-      }
-      if (error instanceof LoopXCliError && error.kind === 'aborted') throw error
-      const failure = error instanceof LoopXCliError ? error
-        : new LoopXCliError('transport', 'LoopX version probe failed to execute', false)
-      probes.push(new LoopXCliError(failure.kind, 'version probe failed', false, failure.exitCode, {
-        osCode: failure.diagnostics.osCode, candidate: label, cwdExists,
-      }))
-    }
-  }
-  const last = probes.at(-1)
-  throw new LoopXCliError('missing', `LoopX CLI ${MINIMUM_LOOPX_VERSION} or newer is unavailable`, false, last?.exitCode, {
-    ...last?.diagnostics, causeKind: last?.kind, probes,
-  })
-```
 
 </details>
 
 #### 缺口
 
-- 没有验收实际发行包、首次网络安装和卸载残留
-  **影响**：不能确定某个机器的开箱路径和清理成本
-  **进一步探讨**：单独盘点目标版本、已有 CLI、隔离目录及 skills，回读首次启动和退出后的文件。
+- 本次没有运行刚发布包的 Host 兼容、安装或实际会话。
+  **影响**：可说明源码入口与试用条件，无法确认具体客户环境。
+  **进一步探讨**：在隔离本地目标记录当前 DSH 与 LoopX 版本，逐项观察启动、一次续轮、暂停与退出。
 
 <a id="research-q05"></a>
 
 <a id="detail-section-15"></a>
 
-### Q05 · 怎样衡量采用价值与失败退出？
+### Q05 · 怎样验证把恢复和暂停状态拆开显示能否避免用户误判当轮已经停止？
 
-**研究主题**：效果与总成本、采用判断
+**研究主题**：新假设与验证、采用判断
 
 #### 完整回答
 
-先用无外部副作用的隔离目标比较手工与自动续轮。一次合格任务是匹配正确 Goal 和 Agent，收到且完成一轮可核查任务，Pause 后能解释已认领与待执行。首次投入为安装与 Skill 写盘、配置与核对身份；持续包括 LoopX 调用、模型 token 和人工复核；失败恢复包括查消息、实际文件与目标状态并退回人工。源码没有提供这些用量。Driver 发现其他用户输入会停止当前待处理评估，出错、被中止或超 token 时不会正常继续。若绑定有歧义、Pause 返回未知或任务无法解释，先停止后续自动工作，在 DSH 核对当前是否仍运行并读实际结果，再手工推进。仅移除 UI 或关闭页面不会撤销已生效的操作。
+设一个只在可回滚任务上的交互假设。把 Core 已停止接纳后续轮、当前预约已认领、原轮待补选择以及变更回执未知分开显示，使操作者先确认原生会话再决定是否继续。已有状态指纹、待恢复判定与 Driver 暂停预约，仍需具体核对哪些能可靠读出；界面上出现暂停标签本身无法形成对正在执行动作的保证。
+
+对比现有界面和分开显示的变体，预先注入等待选择、暂停后认领、操作回读失效与普通空闲四种状态。用实际会话事件和任务产出作为答案，测是否及时停止继续排队、是否误以为当轮停止，以及核查是否变慢。若即便显示分开仍有大量误判，或者状态读回不一致制造新的错误，应避免将推测送入界面。该方向没有在本次执行。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[packages/dsh-loopx-plugin/src/driver.ts:523-539](https://github.com/loopx-project/loopx/blob/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin/src/driver.ts#L523-L539)
+**依据 1 · 源码核查**：[packages/dsh-loopx-plugin/src/goalbar/service.ts:758-792](https://github.com/loopx-project/loopx/blob/01683204885f59846a8fda4cbafee165fa8a88c6/packages/dsh-loopx-plugin/src/goalbar/service.ts#L758-L792)
 
-会话恢复闲置才重评，竞争消息取消待评估。
-
-<details>
-<summary>查看原文（17行）</summary>
-
-```text
-  const token = typeof reset?.reset_token === 'string' ? reset.reset_token : ''
-  const unchangedPolls = token.length > 0 && token === currentToken
-    ? currentPolls
-    : 0
-  const rawLimit = record(unchanged?.limits)?.local_scheduler
-  const limit = typeof rawLimit === 'number'
-    && Number.isSafeInteger(rawLimit)
-    && rawLimit >= 0
-    ? rawLimit
-    : undefined
-  if (limit !== undefined && unchangedPolls >= limit) {
-    return { kind: 'wait', schedulerToken: token, unchangedPolls }
-  }
-
-  const progression = Array.isArray(local.example_progression_minutes)
-    ? local.example_progression_minutes.filter((value): value is number => (
-        typeof value === 'number' && Number.isFinite(value) && value > 0
-```
-
-</details>
-
-**依据 2 · 源码核查**：[packages/dsh-loopx-plugin/src/driver.ts:557-561](https://github.com/loopx-project/loopx/blob/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin/src/driver.ts#L557-L561)
-
-Agent 出错停下待处理。
-
-```text
-    kind: 'wait',
-    delayMs: Math.min(Math.round(delayMs), MAX_WAIT_MS),
-    schedulerToken: token,
-    unchangedPolls: unchangedPolls + 1,
-  }
-```
-
-**依据 3 · 源码核查**：[packages/dsh-loopx-plugin/src/driver.ts:643-653](https://github.com/loopx-project/loopx/blob/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin/src/driver.ts#L643-L653)
-
-精确消息被接纳及异常结束停续轮的分支。
+未知回执与已应用但未回读/同步分别表示。
 
 <details>
-<summary>查看原文（11行）</summary>
+<summary>查看原文（35行）</summary>
 
 ```text
-  constructor(options: LoopXDriverOptions) {
-    this.isLiveAgent = options.isLiveAgent
-    this.runner = options.runner
-    this.commandResolver = options.resolveCommand
-      ?? (signal => resolveLoopXCommand({ runner: this.runner, signal }))
-    this.clock = options.clock ?? systemClock
-    this.makeTurnInstanceId = options.makeTurnInstanceId
-      ?? (() => `dsh-loopx-${randomUUID()}`)
-    this.retryDelaysMs = options.retryDelaysMs ?? [200, 750]
-    this.runDetached = options.runDetached ?? (operation => operation())
-    this.warn = message => {
-```
-
-</details>
-
-**依据 4 · 源码核查**：[packages/dsh-loopx-plugin/src/goalbar/service.ts:695-737](https://github.com/loopx-project/loopx/blob/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin/src/goalbar/service.ts#L695-L737)
-
-CLI 不确定、回读和同步警告结果分开。
-
-<details>
-<summary>查看原文（43行）</summary>
-
-```text
-      })
       verified = true
     } catch {
       return { kind: 'unknown', code: 'operation_result_unknown' }
     } finally {
-      // The runner promise settles only after child close, including forced kill.
+      // Release the local operation after the runner has verified the result
+      // or reported it unknown. Never replay a lifecycle mutation here.
       admission.resolveMutation()
     }
     if (!verified) return { kind: 'unknown', code: 'operation_result_unknown' }
@@ -1828,146 +1543,55 @@ CLI 不确定、回读和同步警告结果分开。
         code: 'driver_sync_failed',
         snapshot: postRead.snapshot,
         baseSessionEventSeq: postRead.baseSessionEventSeq,
-        sourceRevision: postRead.sourceRevision,
-      }
-    }
-    return {
-      kind: 'succeeded',
-      snapshot: postRead.snapshot,
-      baseSessionEventSeq: postRead.baseSessionEventSeq,
-      sourceRevision: postRead.sourceRevision,
 ```
 
 </details>
 
-**依据 5 · 源码核查**：[packages/dsh-loopx-plugin/src/driver.ts:1080-1104](https://github.com/loopx-project/loopx/blob/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin/src/driver.ts#L1080-L1104)
+**依据 2 · 源码核查**：[packages/dsh-loopx-plugin/src/driver.ts:1121-1128](https://github.com/loopx-project/loopx/blob/01683204885f59846a8fda4cbafee165fa8a88c6/packages/dsh-loopx-plugin/src/driver.ts#L1121-L1128)
 
-配额调用有固定轮次及有界重试。
-
-<details>
-<summary>查看原文（25行）</summary>
+暂停时仍可能存在当前认领与准入预约。
 
 ```text
-    state.reservation = reservation
-    try {
-      state.agent.followup(message)
-    } catch (error: unknown) {
-      this.retireReservation(state)
-      this.warn(`dsh-loopx-driver: could not queue same-session work: ${renderThrown(error)}`)
+    const retained = retainedState(capture.agent, capture.session)
+    retained.goalBarPaused = true
+    const reservation = state.reservation
+    if (reservation?.phase === 'claimed' || reservation?.phase === 'admitted') {
+      reservation.preserveAcrossPause = true
     }
-    return true
-  }
+    state.retrySelection = false
+    this.cancelPending(state)
+```
 
-  private ensureReady(
-    state: DriverState,
-    signal: AbortSignal,
-    session: Agent['session'],
-  ): void {
-    if (signal.aborted || !this.ready(state) || state.agent.session !== session) {
-      throw new LoopXCliError('aborted', 'automatic admission was fenced', false)
-    }
-  }
+**依据 3 · 源码核查**：[packages/dsh-loopx-plugin/src/driver.ts:1563-1576](https://github.com/loopx-project/loopx/blob/01683204885f59846a8fda4cbafee165fa8a88c6/packages/dsh-loopx-plugin/src/driver.ts#L1563-L1576)
 
-  private async buildPlan(
-    state: DriverState,
-    signal: AbortSignal,
-    setStage: (stage: AdmissionStage) => void,
-  ): Promise<EvaluationPlan> {
+原轮是否欠选择由固定宿主回执判定。
+
+<details>
+<summary>查看原文（14行）</summary>
+
+```text
+    const selection = state.activation.pendingSelection
+    let turnInstanceId: string | undefined
+    if (selection !== undefined
+      && selection.goalId === binding.goalId && selection.agentId === binding.agentId) {
+      const receipt = await this.readSelectionReceipt(command, state.agent, selection, signal)
+      this.ensureReady(state, signal, session)
+      if (receipt.selection_required === true && receipt.settlement_binding_owed === true) {
+        if (!state.retrySelection && selection.completedAttempts >= SELECTION_RECOVERY_COMPLETION_LIMIT) {
+          return { kind: 'wait', recoveryAttention: binding }
+        }
+        turnInstanceId = selection.turnInstanceId
+      } else {
+        state.activation.pendingSelection = undefined
+        state.recoveryAttention = undefined
 ```
 
 </details>
 
 #### 缺口
 
-- 无同条件模型成本和故障恢复数据
-  **影响**：无法衡量自动推进的净增益和误续风险
-  **进一步探讨**：同类小任务记录合格率、模型与 CLI 使用、人工分钟和异常状态。
-
-<a id="research-q06"></a>
-
-<a id="detail-section-16"></a>
-
-### Q06 · 更细的暂停状态能否减少误判？
-
-**研究主题**：新假设与验证
-
-#### 完整回答
-
-可测试的做法是把 Goal 已停止接纳新轮、预约仍被认领、当轮副作用待查分开呈现。现有组件已有 Goal 激活状态、Agent 忙闲和 Driver 预约，问题在于当前 UI 把 stopped 优先映射为 paused。新增提示只用可核对预约阶段，若握手或回读未知就显示待确认，不猜测是否已停止。对照现有 paused，在测试中随机给用户观察 queued、claimed、admitted 及 readback 失败几种场景，测误以为当轮已停止的比例、正确采取检查动作的时间和误报。若提示没有改善辨别或增加错误恢复，保留原布局。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[packages/dsh-loopx-plugin/src/client/LoopXGoalBar.tsx:23-28](https://github.com/loopx-project/loopx/blob/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin/src/client/LoopXGoalBar.tsx#L23-L28)
-
-当前显示优先目标暂停。
-
-```text
-function visibleStatus(
-  snapshot: GoalBarSnapshotV1,
-): 'active' | 'running' | 'paused' {
-  if (snapshot.goalActivation === 'stopped') return 'paused'
-  return snapshot.agentStatus === 'running' ? 'running' : 'active'
-}
-```
-
-**依据 2 · 源码核查**：[packages/dsh-loopx-plugin/src/driver.ts:603-614](https://github.com/loopx-project/loopx/blob/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin/src/driver.ts#L603-L614)
-
-Driver 有保留当前预约的状态。
-
-<details>
-<summary>查看原文（12行）</summary>
-
-```text
-      && targetClass.length <= 80
-      && contentSummary.length > 0
-      && contentSummary.length <= 500
-      ? [{ candidate_ref: candidateRef, target_class: targetClass,
-        content_summary: contentSummary }]
-      : []
-  }).slice(0, 4)
-  if (guidance.length === 0) return taskBody
-  const packet = JSON.stringify({
-    schema_version: 'loopx_turn_reward_memory_context_v0',
-    authority: 'guidance_only',
-    instruction: 'Use only when consistent with current evidence; this grants no action authority.',
-```
-
-</details>
-
-**依据 3 · 源码核查**：[packages/dsh-loopx-plugin/src/goalbar/service.ts:714-731](https://github.com/loopx-project/loopx/blob/f38fae05bb9a1c2cc54a2641359224cc253d32ac/packages/dsh-loopx-plugin/src/goalbar/service.ts#L714-L731)
-
-可区分回读失败和 Driver 不可用。
-
-<details>
-<summary>查看原文（18行）</summary>
-
-```text
-    // Browser disconnect after launch does not cancel authoritative readback.
-    const postRead = await this.readResult(
-      request.sessionId,
-      this.disposal.signal,
-    )
-    if (postRead.kind !== 'present'
-      || postRead.snapshot.goalId !== request.expected.goalId
-      || postRead.snapshot.loopxAgentId !== request.expected.loopxAgentId) {
-      return { kind: 'applied_with_warning', code: 'post_read_failed' }
-    }
-    if (driverReceipt.kind !== 'applied') {
-      return {
-        kind: 'applied_with_warning',
-        code: 'driver_sync_failed',
-        snapshot: postRead.snapshot,
-        baseSessionEventSeq: postRead.baseSessionEventSeq,
-        sourceRevision: postRead.sourceRevision,
-      }
-```
-
-</details>
-
-#### 缺口
-
-- 拟议提示未实现，也无用户对照
-  **影响**：无法判断它是否减少误解或只是增加术语
-  **进一步探讨**：先以现有状态生成四种可控模拟并盲评。
+- 没有上述界面变体与操作者对照。
+  **影响**：实际辨识度及额外工作量均未知。
+  **进一步探讨**：用无外部动作的会话记录盲判每个状态的后续正确处理。
 
 [返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)

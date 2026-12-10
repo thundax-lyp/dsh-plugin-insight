@@ -1,18 +1,18 @@
-# Agency Agents
+# DSH Agency Agents
 
 [返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)
 
-源码版本：[c26c8a7](https://github.com/MichengAI/dsh-agency-agents/tree/c26c8a760125be0da92c62941f999459733f3689)
+源码版本：[80e3689](https://github.com/MichengAI/dsh-agency-agents/tree/80e36898e4548e619b6cd4048d1aab5261239dfb)
 
 <!-- BEGIN META -->
-[![GitHub ★ 295](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=295&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/MichengAI/dsh-agency-agents) [![npm 30d 56,069](https://img.shields.io/static/v1?label=npm+30d&message=56%2C069&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@michengai/dsh-agency-agents) [![最新发布 2026-11-29](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-29&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@michengai/dsh-agency-agents)
+[![GitHub ★ 309](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=309&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/MichengAI/dsh-agency-agents) [![npm 30d 53,258](https://img.shields.io/static/v1?label=npm+30d&message=53%2C258&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@michengai/dsh-agency-agents) [![最新发布 2026-12-08](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-08&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@michengai/dsh-agency-agents)
 <!-- END META -->
 
-> **功能**：在 DSH 会话调用专家和专家团，并按团队或角色选择宿主授权的模型。
+> **功能**：在 DSH 召唤专业角色或专家团，按模型路线分派并汇总成员意见。
 
-> **亮点**：[Q01](#research-q01) 固定职责和协调规则。[Q02](#research-q02) 执行分支前解析团队及成员模型。
+> **亮点**：[Q01](#research-q01) 与 [Q02](#research-q02) 将专家身份、分工和模型参数组织为可复核调用。
 
-> **主要限制**：[Q03](#research-q03) 已复用队友仍保留原模型，且委派回执先于结果。
+> **主要限制**：[Q03](#research-q03) 的已接受、已产出和实际模型有独立判断，[Q04](#research-q04) 的兼容与采用未实测。
 
 **本文目录**
 
@@ -39,74 +39,77 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：软件交付人员希望把同一评审按职责分给专家，再统一对照结论。
+> **用途**：同一资料需要两种专业判断，主会话负责最终可复核交付。
 
-主会话以同一模型逐项评审并手工合并结论。
+在一个会话手工按要求分别评审，再合并。
 
 <a id="detail-section-3"></a>
 
 ### 1.2 能力、流程与成本
 
-#### 能力
+**能力**
 
-| 能力 | 主要用途 | 使用条件与边界 |
+#### 可用能力
+
+| 能力 | 用途 | 边界 |
 | --- | --- | --- |
-| 名册查询 | 选择评审职责 | 名册和目录须同版本 |
-| 队友分发 | 并行评审 | 启动与完成分开 |
-| 成员模型 | 按职责选择路由 | 受宿主设置约束，复用队友保留创建时模型 |
+| 专家团 | 按角色调查资料 | 要求宿主子代理 |
+| 当前语言 | 界面与内建名称回退 | 实际语言质量需审读 |
+
+**流程与依赖**
 
 #### 启动与依赖
 
-| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
-| --- | --- | --- | --- |
-| DSH | 必要 | 加载插件及调度 | 无宿主不可用 |
-| 宿主 Agent Team | 原生路径必要 | 复用队友及任务消息 | 条件不足转普通子代理 |
-| 宿主授权模型 | 覆写必要 | 解析模型 | 未启用时按作者说明拒绝显式覆写 |
+| 依赖 | 用途 | 缺失时 |
+| --- | --- | --- |
+| DSH 子代理及可选团队服务 | 执行专家 | 调度不可用或改走普通路径 |
+| 已授权模型 | 用指定路由运行成员 | 模型解析无法通过 |
 
 #### 启动步骤
 
-| 步骤 | 执行者与动作 | 成功判据或失败处理 |
+| 步骤 | 动作 | 验收 |
 | --- | --- | --- |
-| 定义 | 主会话查队伍并锁定评审范围 | 名册版本冲突时重新读取 |
-| 分发 | 首次启动核对成员模型 | 复用说明与队友结果均需记录 |
-| 汇总 | 等待成员结论再去重 | 任务号以及最终报告齐备 |
+| 检查 | 落实独立任务和允许模型 | 模型与成员可观察 |
+| 执行 | 核各成员实际结果 | 有来源和明确终止 |
+| 归档 | 各结果交回父会话 | 与单会话成本对照 |
+
+**效果与成本**
 
 #### 成本
 
-| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
-| --- | --- | --- | --- |
-| 首次 | 宿主和模型 | 选角色及设置许可 | 耗时未测 |
-| 持续 | 多角色可能增加推理开销 | 等待与去重 | Token 和响应未测 |
-| 恢复 | 单会话可继续分析 | 重新定范围 | 失败面未实测 |
+| 阶段 | 资源 | 人工与未知 |
+| --- | --- | --- |
+| 首次 | 宿主及模型 | 环境核对 |
+| 持续 | 多个模型请求 | 合并与验收时间待测 |
 
 #### 效果
 
-| 效果项 | 当前证据支持 | 尚不能确定 |
+| 结果 | 证据 | 未知 |
 | --- | --- | --- |
-| 团队协作 | 有两种实际分发路径 | 团队是否改善发现 |
-| 模型分工 | 成员设置和复用说明可区分 | 是否降低总成本 |
+| 可分派专家 | 路由、角色和版本检查 | 专业性和质量 |
+| 本地化 | 按 locale 匹配且回退 | 跨语言宿主实况 |
 
-> **思考**：[Q03](#research-q03) 已复用队友仍保留原模型，且委派回执先于结果。
+> **思考**：[Q03](#research-q03) 的已接受、已产出和实际模型有独立判断，[Q04](#research-q04) 的兼容与采用未实测。
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q01](#research-q01) 固定职责和协调规则。[Q02](#research-q02) 执行分支前解析团队及成员模型。
+> **亮点**：[Q01](#research-q01) 与 [Q02](#research-q02) 将专家身份、分工和模型参数组织为可复核调用。
 
-根补丁加载接口，运行依赖宿主工具集合及可用模型。
+[Q02](#research-q02) 配置先于派发，[Q03](#research-q03) 复用与新建各有明确边界。
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-[Q03](#research-q03) 已复用队友仍保留原模型，且委派回执先于结果。
+[Q03](#research-q03) 的已接受、已产出和实际模型有独立判断，[Q04](#research-q04) 的兼容与采用未实测。
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-[Q03](#research-q03) 在新会话用非敏感评审材料测试两角色，每人确认模型及完成回执。
+[Q04](#research-q04) 建议先试两项小型公开材料评审。
 
 <a id="detail-section-7"></a>
 
@@ -114,18 +117,18 @@
 
 **核查状态**：已检查源码。
 
-固定源码识别执行分支和成员模型路由，真实宿主兼容与评审收益未验证。
+1.4.5 重点为显示语言和回退，旧调度和成员结论保持。未运行宿主。
 
-- 已检查：作者 README、包清单、源码路径 src/index.ts、src/team-engine.ts、CHANGELOG.md、package.json 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 cordis.patch.yml、package.json、src/i18n.ts、src/index.ts、CHANGELOG.md、src/team-engine.ts、src/client/index.ts、src/i18n.test.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：固定根包，关注团队分发、模型与实际交付，版本覆盖仅记载声明。
-- 下一步：本次静态查证，未调用宿主或模型。
+- 边界：与最后成功源码 c26c8a760125be0da92c62941f999459733f3689 对照。未运行工具、真实模型、宿主或浏览器。
+- 下一步：两专家最小样本同时记录模型、实际结论、引用、兼容和耗时。
 
 **分析版本**
 
 - **仓库**：[MichengAI/dsh-agency-agents](https://github.com/MichengAI/dsh-agency-agents)
-- **版本号**：1.4.1（[固定提交 c26c8a7](https://github.com/MichengAI/dsh-agency-agents/tree/c26c8a760125be0da92c62941f999459733f3689)）
-- **版本日期**：2026-11-29（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：1.4.5（[固定提交 80e3689](https://github.com/MichengAI/dsh-agency-agents/tree/80e36898e4548e619b6cd4048d1aab5261239dfb)）
+- **版本日期**：2026-12-08（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -133,9 +136,9 @@
 
 <a id="innovation"></a>
 
-[Q04](#research-q04) 以同一材料比较双角色和单会话的去重后有效发现、等待时间以及模型消耗。
+[Q04](#research-q04) 测试冻结成员路线和交付状态能否降低人工合并成本。
 
-本次静态查证，未调用宿主或模型。
+两专家最小样本同时记录模型、实际结论、引用、兼容和耗时。
 
 <a id="detail-section-9"></a>
 
@@ -148,29 +151,29 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 674 | 160950 | — | — | 1440781 |
-| .js | source | 4 | 7534 | 7149 | 348 | — |
-| .ts | source | 76 | 16192 | 14919 | 556 | — |
-| .mjs | source | 5 | 346 | 291 | 14 | — |
-| .ts | test | 48 | 10338 | 9320 | 203 | — |
-| .tsx | source | 9 | 1735 | 1649 | 34 | — |
-| .tsx | test | 6 | 528 | 514 | 4 | — |
+| .md | source | 674 | 161001 | — | — | 1442097 |
+| .js | source | 4 | 7537 | 7152 | 348 | — |
+| .ts | source | 76 | 16377 | 15090 | 566 | — |
+| .mjs | source | 5 | 348 | 293 | 14 | — |
+| .ts | test | 48 | 11179 | 10110 | 210 | — |
+| .tsx | source | 9 | 1749 | 1663 | 34 | — |
+| .tsx | test | 6 | 541 | 527 | 4 | — |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 0](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=0&color=737b86&logo=github)](https://github.com/MichengAI/dsh-agency-agents/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 12](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=12&color=737b86&logo=github)](https://github.com/MichengAI/dsh-agency-agents/issues?q=is%3Aissue+created%3A2026-11-01T06%3A13%3A18.235Z..2026-12-01T06%3A13%3A18.235Z) [![近30天关闭 12](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=12&color=737b86&logo=github)](https://github.com/MichengAI/dsh-agency-agents/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-01T06%3A13%3A18.235Z..2026-12-01T06%3A13%3A18.235Z)
+[![Issue 未关闭 0](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=0&color=737b86&logo=github)](https://github.com/MichengAI/dsh-agency-agents/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 11](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=11&color=737b86&logo=github)](https://github.com/MichengAI/dsh-agency-agents/issues?q=is%3Aissue+created%3A2026-11-10T03%3A23%3A35.372Z..2026-12-10T03%3A23%3A35.372Z) [![近30天关闭 11](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=11&color=737b86&logo=github)](https://github.com/MichengAI/dsh-agency-agents/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-10T03%3A23%3A35.372Z..2026-12-10T03%3A23%3A35.372Z)
 
 
 
-统计日期：2026-12-01。
+统计日期：2026-12-10。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：查明 1.4.1 的模型路由和旧版团队成果交付边界是否变化，建立有同材料基线的使用判据。
+**插件研究总目标**：核查 1.4.5 本地化和旧版团队调度结论。
 
 <a id="research-q01"></a>
 
@@ -184,11 +187,40 @@
 
 适用场景是同一份材料需要两种独立专业判断且主会话负责统一交付。主会话通过 list 取启用团队，通过 get 读成员分工、协调说明和引擎状态。召唤时重新读取名册与专家目录，若修订不一致直接要求重读，避免用旧名册调度。具备宿主团队服务与相应代理能力时可以走原生入口，否则检查普通子代理 provider 及所需深度能力。选路失败可拒绝启动。与直接让同一会话分别评审两个角度相比，这里按角色组织独立执行，但简单同源任务可能只会增加协调。核验应记录选用模式、成员身份和各自有效证据。
 
+1.4.5 更新本地化，专家名单仍由运行期工具按当前 locale 读出；非中文内建名称来自英文，缺描述时保留原文，不能将 UI 的多语言说成全人格翻译。
+
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/index.ts:1242-1260](https://github.com/MichengAI/dsh-agency-agents/blob/c26c8a760125be0da92c62941f999459733f3689/src/index.ts#L1242-L1260)
+**依据 1 · 源码核查**：[src/i18n.ts:225-239](https://github.com/MichengAI/dsh-agency-agents/blob/80e36898e4548e619b6cd4048d1aab5261239dfb/src/i18n.ts#L225-L239)
 
-名册读取和主会话协调。
+客户端及宿主使用的回退。
+
+<details>
+<summary>查看原文（15行）</summary>
+
+```text
+export function localizedDivision(division: string, locale: AgencyLocale): string {
+  return divisionLabel(DIVISIONS[locale], division) ?? divisionLabel(EN_DIVISION, division) ?? division
+}
+
+/** 按当前语言取专家显示名。 */
+export function localizedExpertName(expert: { readonly name: string; readonly nameEn: string }, locale: AgencyLocale): string {
+  return personaLocale(locale) === 'en' ? expert.nameEn : expert.name
+}
+
+/** EN/PT/ES use the English description if present, otherwise the original. */
+export function localizedExpertDescription(expert: { readonly description: string; readonly descriptionEn?: string }, locale: AgencyLocale): string {
+  return personaLocale(locale) === 'en' && expert.descriptionEn !== undefined && expert.descriptionEn !== ''
+    ? expert.descriptionEn
+    : expert.description
+}
+```
+
+</details>
+
+**依据 2 · 源码核查**：[src/index.ts:1242-1260](https://github.com/MichengAI/dsh-agency-agents/blob/80e36898e4548e619b6cd4048d1aab5261239dfb/src/index.ts#L1242-L1260)
+
+实际名册与团队状态。
 
 <details>
 <summary>查看原文（19行）</summary>
@@ -217,34 +249,11 @@ ctx.tools.register(localizeTeamTool(defineTool({ name: 'get_expert_team', descri
 
 </details>
 
-**依据 2 · 源码核查**：[src/team-engine.ts:136-146](https://github.com/MichengAI/dsh-agency-agents/blob/c26c8a760125be0da92c62941f999459733f3689/src/team-engine.ts#L136-L146)
-
-产品都有状态、模式和说明。
-
-<details>
-<summary>查看原文（11行）</summary>
-
-```text
-    const tx = (key: string, values?: readonly unknown[]) => teamText(locale, key, values);
-
-    const compatible = isV2TeamService(service) && isV2SubagentTeamRuntime(subagents);
-    if (!supported && !compatible)
-        return { state: 'unsupported', mode: 'subagent', reason: tx("当前宿主未检测到兼容的 Agent Team 能力，使用普通子代理。"), recommendation: '' };
-    if (!compatible || !toolsReady)
-        return { state: 'disabled', mode: 'subagent', reason: tx("Agent Team 服务或当前会话工具尚未就绪。"), recommendation: tx("建议在插件页开启 Agent Team 的 Host 与 Web 层，并重新加载会话；未开启也可继续使用普通专家团。") };
-    if (maxDepth !== undefined)
-        return { state: 'enabled', mode: 'subagent', reason: tx("原生 Agent Team 暂不支持本插件配置的深度限制，本次使用普通子代理以保留该限制。"), recommendation: '' };
-    return { state: 'enabled', mode: 'native', reason: tx("Agent Team 已启用，使用原生团队协作。"), recommendation: '' };
-}
-```
-
-</details>
-
 #### 缺口
 
-- 宿主实际注入工具集合未知
-  **影响**：不能确认每个版本的选路表现
-  **进一步探讨**：在授权宿主的两种配置记录模式和完成输出
+- 未运行实际宿主和成员
+  **影响**：兼容、结果和费用仍未知
+  **进一步探讨**：在隔离宿主用两份公开材料复核本题。
 
 <a id="research-q02"></a>
 
@@ -258,51 +267,18 @@ ctx.tools.register(localizeTeamTool(defineTool({ name: 'get_expert_team', descri
 
 模型参数须在分发前解析，成员覆盖优先于团队默认，默认未填时可延续当前上下文。解析输入包括真实宿主 agent、目标成员、两层参数、取消信号及宿主的工具上下文。解析成功之后代码才选择原生或普通分发。修改某名成员的输入参数不保证该成员已经用新模型执行，特别是复用原生队友时。作者声明授权失败会阻断，但未按任何宿主组合实测。采用时应令一名成员沿用默认、另一名使用同一宿主明确允许的路由，并从可见执行记录比对，不能只看召唤参数。
 
+1.4.4 作者验证了 DSH 0.2.3-alpha.4，包仍声明 0.2.2-rc.2 到 0.3.0 之前范围。沿用先解析模型、再查团队引擎的规则；本轮未对宿主版本实测。
+
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/index.ts:1262-1283](https://github.com/MichengAI/dsh-agency-agents/blob/c26c8a760125be0da92c62941f999459733f3689/src/index.ts#L1262-L1283)
+**依据 1 · 源码核查**：[src/index.ts:1299-1322](https://github.com/MichengAI/dsh-agency-agents/blob/80e36898e4548e619b6cd4048d1aab5261239dfb/src/index.ts#L1299-L1322)
 
-团队模型和按成员覆盖参数。
-
-<details>
-<summary>查看原文（22行）</summary>
-
-```text
-ctx.tools.register(localizeTeamTool(defineTool({ name: 'summon_expert_team', description: "按专家团配置并行委派。先读取 get_expert_team 的主理人规则；提供完整任务及资料。返回成员结果和冻结的汇总规则，由当前主会话完成最终交付，不额外启动团长。",
-    parameters: {
-        team: { type: 'string', required: true, description: "专家团稳定标识或完整名称。" },
-        task: { type: 'string', required: true, description: "目标、约束和文件路径。不要粘贴源码、CSS、HTML 或带引号的代码，否则工具参数会变成非法 JSON。最多{0}字。" },
-        provider: { type: 'string', description: "可选：团队默认 LLM provider ID（需与 model 成对提供）。不传时默认沿用当前会话模型；如需更换模型，请先通过 list_subagent_models 查询已授权路线（若该工具可用）。" },
-        model: { type: 'string', description: "可选：团队默认模型 ID（需与 provider 成对提供）。" },
-        reasoning_effort: { type: 'string', description: "可选：团队默认推理强度 ID（需同时提供 provider 与 model；省略时使用目标模型默认值）。" },
-        member_models: {
-            type: 'array',
-            description: "可选：按团队成员覆盖模型配置，优先级高于团队默认模型。",
-            items: {
-                type: 'object',
-                additionalProperties: false,
-                properties: {
-                    expert: { type: 'string', required: true, description: "团队成员的 slug 或显示名称。" },
-                    provider: { type: 'string', description: "可选：该成员单独使用的 LLM provider ID（需与 model 成对提供）。" },
-                    model: { type: 'string', description: "可选：该成员单独使用的模型 ID（需与 provider 成对提供）。" },
-                    reasoning_effort: { type: 'string', description: "可选：该成员单独使用的推理强度 ID。" },
-                },
-            },
-        },
-    }, output: teamOutput,
-```
-
-</details>
-
-**依据 2 · 源码核查**：[src/index.ts:1298-1322](https://github.com/MichengAI/dsh-agency-agents/blob/c26c8a760125be0da92c62941f999459733f3689/src/index.ts#L1298-L1322)
-
-解析上下文在分发前进入。
+先模型解析、后原生队。
 
 <details>
-<summary>查看原文（25行）</summary>
+<summary>查看原文（24行）</summary>
 
 ```text
-        });
         const memberAgentOptions = await resolveTeamMemberModels({
             ctx: ctx as unknown as ModelSelectionContext,
             providerName: config.provider,
@@ -331,25 +307,50 @@ ctx.tools.register(localizeTeamTool(defineTool({ name: 'summon_expert_team', des
 
 </details>
 
-**依据 3 · 作者声明**：[CHANGELOG.md:10-16](https://github.com/MichengAI/dsh-agency-agents/blob/c26c8a760125be0da92c62941f999459733f3689/CHANGELOG.md#L10-L16)
+**依据 2 · 作者声明**：[CHANGELOG.md:10-14](https://github.com/MichengAI/dsh-agency-agents/blob/80e36898e4548e619b6cd4048d1aab5261239dfb/CHANGELOG.md#L10-L14)
 
-作者声明宿主授权边界。
+作者兼容记录。
 
 ```text
-## [1.4.0] - 2026-11-27
+## [1.4.4] - 2026-12-07
 
-- **Per-Task Model & Reasoning Selection for Experts and Teams via Natural Language** ([#47](https://github.com/MichengAI/dsh-agency-agents/issues/47)):
-  - **Just Ask in Chat**: When summoning an expert, multiple experts, or an expert team, simply state the model or reasoning effort you want in plain language (for example, asking a reviewer to run with a lighter model or lower reasoning effort). When omitted, experts continue to inherit the current conversation's model.
-  - **Flexible Batch & Team Overrides**: When calling multiple experts or a team together, you can set a default model for the whole group while assigning a different model or reasoning effort to specific experts or team members.
-  - **Respects Host Allowlists & Clear Feedback**: Only models enabled under **Settings → Plugins → Subagent** are permitted. If subagent model selection is disabled or the requested model is not allowed, the request stops immediately with a clear message instead of silently falling back. Reusing an already active native teammate in the same conversation keeps its initial model and notes this in the result.
-  - **Prerequisite**: Make sure subagent model selection is enabled and allowed models are checked under **Settings → Plugins → Subagent** (some minimal or custom setups keep this off by default).
+- **Verified Compatibility with DeepSeek Harness `0.2.3-alpha.4`**:
+  - **Full Host Compatibility**: Verified expert summoning, custom experts, expert teams, composer quick picker, and settings management on DeepSeek Harness `0.2.3-alpha.4` while preserving full backward compatibility down to `0.2.2-rc.2`;
+  - **Support Matrix & Documentation**: Updated the host compatibility matrix, development dependencies, and multi-language README compatibility notes to cover `0.2.3-alpha.4`.
 ```
+
+**依据 3 · 源码核查**：[package.json:24-38](https://github.com/MichengAI/dsh-agency-agents/blob/80e36898e4548e619b6cd4048d1aab5261239dfb/package.json#L24-L38)
+
+依赖和入口。
+
+<details>
+<summary>查看原文（15行）</summary>
+
+```text
+  "type": "module",
+  "packageManager": "pnpm@11.22.0",
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": ">=0.2.2-rc.2 <0.3.0-0"
+  },
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+```
+
+</details>
 
 #### 缺口
 
-- 授权拒绝与时序未运行
-  **影响**：默认路由、成员覆盖和拒绝效果待确认
-  **进一步探讨**：使用宿主允许的空白测试任务验证
+- 未运行实际宿主和成员
+  **影响**：兼容、结果和费用仍未知
+  **进一步探讨**：在隔离宿主用两份公开材料复核本题。
 
 <a id="research-q03"></a>
 
@@ -363,14 +364,16 @@ ctx.tools.register(localizeTeamTool(defineTool({ name: 'summon_expert_team', des
 
 原生调度可寻找同名且可续接的后代，运行中会先失败退出。如果找到可复用成员，任务正文通过消息交给既有会话；明确给出模型时，会比较现有配置，不符则提示沿用创建时路由。新建才把已解析模型参数传入启动。原生结果写的是接受委派并等待，普通路径则要求子任务返回 completed 后才取文本。主会话只在收到有材料依据的成员结论后才适合汇总。复用、启动确认、成员结论与取消各应留出独立观察位置，避免把迟到或重复输出计作交付。
 
+固定源码再次确认原生复用通过给旧会话发消息并记录路由不一致提示。UI 本地化没有为复用成员换模型，也没有把接受派发变成成员已完成。
+
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/team-engine.ts:234-266](https://github.com/MichengAI/dsh-agency-agents/blob/c26c8a760125be0da92c62941f999459733f3689/src/team-engine.ts#L234-L266)
+**依据 1 · 源码核查**：[src/team-engine.ts:234-273](https://github.com/MichengAI/dsh-agency-agents/blob/80e36898e4548e619b6cd4048d1aab5261239dfb/src/team-engine.ts#L234-L273)
 
-复用时核对实际配置，新建时传入模型。
+复用、启动和派发回执。
 
 <details>
-<summary>查看原文（33行）</summary>
+<summary>查看原文（40行）</summary>
 
 ```text
                     if (existing) {
@@ -406,15 +409,7 @@ ctx.tools.register(localizeTeamTool(defineTool({ name: 'summon_expert_team', des
                             ...(memberOptions === undefined ? {} : { agentOptions: memberOptions }),
                             signal: args.signal,
                             delivery: 'parent',
-```
-
-</details>
-
-**依据 2 · 源码核查**：[src/team-engine.ts:268-273](https://github.com/MichengAI/dsh-agency-agents/blob/c26c8a760125be0da92c62941f999459733f3689/src/team-engine.ts#L268-L273)
-
-返回已接受待成员结果。
-
-```text
+                        });
                         launchedV2Ids.push(childId);
                     }
                     accepted = true;
@@ -423,11 +418,13 @@ ctx.tools.register(localizeTeamTool(defineTool({ name: 'summon_expert_team', des
                     return tx("委派已接受，等待成员结果。");
 ```
 
+</details>
+
 #### 缺口
 
-- 真实完成、取消和异常恢复未验证
-  **影响**：不能把已接受用作交付判据
-  **进一步探讨**：逐个记录成员结果、超时及取消状态
+- 未运行实际宿主和成员
+  **影响**：兼容、结果和费用仍未知
+  **进一步探讨**：在隔离宿主用两份公开材料复核本题。
 
 <a id="research-q04"></a>
 
@@ -441,80 +438,119 @@ ctx.tools.register(localizeTeamTool(defineTool({ name: 'summon_expert_team', des
 
 首次成本是核对宿主、团队工具、允许模型及数据访问范围；持续成本是多路调用与主会话核对成员结论，故障成本是定位无结果成员并确认是否仍在运行。具体时间、token 与费用均未知。用两份可公开的独立材料分别实施两个成员评审，与单会话逐份评审保持同样合格标准，记录引用正确、遗漏、重复判断、停止和总等待。可检验假设是冻结成员路由及交付状态能降低核对成本。若实际成员模型无法复核，或合并成本抵消收益，就回到单会话，不仅凭作者版本支持升档。
 
+增加语言切换和移动软键盘的对照：内建、多语言回退和用户自写专家分别检查，记录列表可滚动及启动成功，再单独观察输出与费用。
+
 #### 证据与依据
 
-**依据 1 · 作者声明**：[CHANGELOG.md:3-8](https://github.com/MichengAI/dsh-agency-agents/blob/c26c8a760125be0da92c62941f999459733f3689/CHANGELOG.md#L3-L8)
+**依据 1 · 作者声明**：[CHANGELOG.md:3-20](https://github.com/MichengAI/dsh-agency-agents/blob/80e36898e4548e619b6cd4048d1aab5261239dfb/CHANGELOG.md#L3-L20)
 
-作者列出新宿主支持与诊断变化。
-
-```text
-## [1.4.1] - 2026-11-29
-
-- **Full Compatibility with DeepSeek Harness `0.2.3-alpha.3`**:
-  - **Model Selection & Prompt Guidance Continuity**: Adapted expert and expert-team model selection, route discovery hints, and team collaboration checks to run reliably on DeepSeek Harness `0.2.3-alpha.3` (including PTC and step-scoped tool modes) while preserving full backward compatibility down to `0.2.2-rc.2`;
-  - **Diagnostic Resilience**: Unexpected host tool-lookup failures now log a deduplicated warning per session instead of failing silently or flooding logs;
-  - **Support Matrix & Documentation**: Aligned development dependencies, CI host compatibility matrix, and multi-language README compatibility notes to cover `0.2.3-alpha.3`.
-```
-
-**依据 2 · 源码核查**：[package.json:24-38](https://github.com/MichengAI/dsh-agency-agents/blob/c26c8a760125be0da92c62941f999459733f3689/package.json#L24-L38)
-
-运行时范围和入口。
+维护者记录本地化和移动特性。
 
 <details>
-<summary>查看原文（15行）</summary>
+<summary>查看原文（18行）</summary>
 
 ```text
-  "type": "module",
-  "packageManager": "pnpm@11.22.0",
-  "engines": {
-    "node": "^22.19.0 || >=24.0.0",
-    "dsh": ">=0.2.2-rc.2 <0.3.0-0"
-  },
-  "main": "lib/index.js",
-  "types": "lib/index.d.ts",
-  "exports": {
-    ".": {
-      "types": "./lib/index.d.ts",
-      "default": "./lib/index.js"
-    },
-    "./client": {
-      "default": "./lib/client.js"
+## [1.4.5] - 2026-12-08
+
+- **Fixed Expert Roster and UI Shell Displaying Chinese in Non-Chinese Host Locales** ([#51](https://github.com/MichengAI/dsh-agency-agents/issues/51)):
+  - **English Fallback for Built-in Experts**: Across non-Chinese host languages (English, Japanese, Spanish, French, German, Russian, and Portuguese), all 331 built-in expert names, descriptions, and prompts now fall back to English instead of Chinese, with missing English description metadata filled in;
+  - **Full 8-Locale UI Localization**: Localized settings navigation labels, Experts/Teams library tabs, all 22 division filter options and badges, smart task suggestion bar labels and reasons, `@` mention menu group headings, and modal close controls across all eight supported languages (`zh`, `en`, `ja`, `es`, `fr`, `de`, `ru`, `pt`);
+  - **Locale Terminology Refinements**: Fixed the Spanish Paid Media category label (`Publicidad de pago`) and unified Brazilian Portuguese team terminology (`Equipe` / `Equipes de especialistas`).
+
+## [1.4.4] - 2026-12-07
+
+- **Verified Compatibility with DeepSeek Harness `0.2.3-alpha.4`**:
+  - **Full Host Compatibility**: Verified expert summoning, custom experts, expert teams, composer quick picker, and settings management on DeepSeek Harness `0.2.3-alpha.4` while preserving full backward compatibility down to `0.2.2-rc.2`;
+  - **Support Matrix & Documentation**: Updated the host compatibility matrix, development dependencies, and multi-language README compatibility notes to cover `0.2.3-alpha.4`.
+
+## [1.4.3] - 2026-12-03
+
+- **Fixed Expert Popover Misalignment and List Scrolling Under Mobile Soft Keyboards** ([#48](https://github.com/MichengAI/dsh-agency-agents/issues/48)):
+  - **Anchored Above Trigger Within the Visible Area**: On mobile browsers such as iPhone Safari, when focusing the search box opens the soft keyboard or lifts the composer bar, the Experts popover now recalibrates its placement and clamps its height to remain cleanly anchored above the Experts button inside the visible area above the keyboard instead of drifting off-screen or hiding behind it;
+  - **Scrollable Lists in Compressed Popups**: When available popup height is reduced by the soft keyboard, both the **Experts** list and the compact **Teams** list keep the mode tabs and search field fixed at the top while shrinking and scrolling the list region vertically so all matching entries remain reachable.
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[src/index.ts:1303-1318](https://github.com/MichengAI/dsh-agency-agents/blob/c26c8a760125be0da92c62941f999459733f3689/src/index.ts#L1303-L1318)
+**依据 2 · 源码核查**：[src/client/index.ts:983-1014](https://github.com/MichengAI/dsh-agency-agents/blob/80e36898e4548e619b6cd4048d1aab5261239dfb/src/client/index.ts#L983-L1014)
 
-解析器收到两种工具上下文。
+系统视口和软键盘下可见范围。
 
 <details>
-<summary>查看原文（16行）</summary>
+<summary>查看原文（32行）</summary>
 
 ```text
-            targets: teamTargets,
-            teamRequest: {
-                provider: args.provider,
-                model: args.model,
-                reasoning_effort: args.reasoning_effort,
-            },
-            memberModels: args.member_models,
-            locale,
-            teamLocale: locale,
-            signal: exec.signal,
-            toolSet: (exec as { toolSet?: unknown }).toolSet,
-            toolStep: (exec as { toolStep?: unknown }).toolStep,
-        });
-        const engine = resolveTeamEngine(ctx, exec.agent, maxDepth, locale);
-        if (engine.status.mode === 'native' && engine.service && engine.subagents) {
-            const result = await dispatchNativeTeam({ team, locale, experts: catalog.experts, enabled: catalog.enabled, task: String(args.task ?? ''), revision: snapshot.revision,
+  const vv = typeof window !== 'undefined' ? window.visualViewport : null
+  const scrollX = typeof window !== 'undefined' ? (window.scrollX ?? 0) : 0
+  const scrollY = typeof window !== 'undefined' ? (window.scrollY ?? 0) : 0
+  return {
+    // WebKit 在键盘自动滚屏时同时推进 window.scrollY 与 visualViewport.offsetTop；
+    // 此时 getBoundingClientRect() 已在可视屏原点，仅扣除二者之差（如缩放平移）避免双倍扣减。
+    left: Math.max(0, (vv?.offsetLeft ?? 0) - scrollX),
+    top: Math.max(0, (vv?.offsetTop ?? 0) - scrollY),
+    width: vv?.width ?? layout.width,
+    height: vv?.height ?? layout.height,
+  }
+}
+
+export function computeExpertMenuCoords(root: HTMLElement): ExpertMenuLayoutCoords {
+  const rect = root.getBoundingClientRect()
+  const layout = readLayoutViewport()
+  const visible = readVisibleViewport(layout)
+  const next = resolveExpertMenuPosition(rect, visible.height, visible.top)
+  const width = Math.min(340, Math.max(0, visible.width - 24))
+  const left = Math.max(visible.left + 12, Math.min(rect.left, visible.left + visible.width - 12 - width))
+  const maxHeight = Math.min(360, next.maxHeight)
+  return {
+    menuLeft: Math.max(visible.left + 12 - rect.left, Math.min(0, visible.left + visible.width - 12 - width - rect.left)),
+    position: next,
+    coords: {
+      placement: next.placement,
+      left,
+      // position: fixed 的 bottom 始终相对布局视口底边，不能用会随软键盘缩小的 visualViewport.height。
+      bottom: Math.max(0, Math.floor(layout.height - rect.top + 4)),
+      top: Math.max(0, Math.floor(rect.bottom + 4)),
+      maxHeight,
+    },
+```
+
+</details>
+
+**依据 3 · 源码核查**：[src/i18n.test.ts:95-113](https://github.com/MichengAI/dsh-agency-agents/blob/80e36898e4548e619b6cd4048d1aab5261239dfb/src/i18n.test.ts#L95-L113)
+
+作者测试对英语回退和用户专家的覆盖。
+
+<details>
+<summary>查看原文（19行）</summary>
+
+```text
+
+  it.each(['en', 'pt', 'es'] as const)('uses the English persona display fields for %s when provided', (locale) => {
+    const stock = { name: '工程师', nameEn: 'Engineer', description: '原文', descriptionEn: 'English summary' }
+    expect(localizedExpertName(stock, locale)).toBe('Engineer')
+    expect(localizedExpertDescription(stock, locale)).toBe('English summary')
+    expect(localizedExpertDescription({ ...stock, descriptionEn: '' }, locale)).toBe('原文')
+    expect(localizedExpertDescription({ description: '原文' }, locale)).toBe('原文')
+  })
+
+  it('keeps the existing Chinese persona fields', () => {
+    expect(localizedExpertName({ name: '工程师', nameEn: 'Engineer' }, 'zh')).toBe('工程师')
+    expect(localizedExpertDescription({ description: '原文', descriptionEn: 'English summary' }, 'zh')).toBe('原文')
+  })
+
+  it.each(['zh', 'en', 'pt', 'es'] as const)('preserves custom persona data in %s', (locale) => {
+    const custom = { name: 'Análise técnica', nameEn: 'Análise técnica', description: 'Não alterar $&', descriptionEn: '' }
+    expect(localizedExpertName(custom, locale)).toBe(custom.name)
+    expect(localizedExpertDescription(custom, locale)).toBe(custom.description)
+  })
 ```
 
 </details>
 
 #### 缺口
 
-- 无宿主运行和评审效果样本
-  **影响**：无法确认兼容与节省成本
-  **进一步探讨**：在固定模型与材料下记录对照
+- 未运行实际宿主和成员
+  **影响**：兼容、结果和费用仍未知
+  **进一步探讨**：在隔离宿主用两份公开材料复核本题。
 
 [返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)

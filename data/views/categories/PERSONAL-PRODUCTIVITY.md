@@ -19,6 +19,7 @@
 | [550C 开机动画](#plugin-1393144751-root) | 为 DSH 加入可跳过的 550C 片头与 UEG 授权动画，可配置声音和身份卡。 | [Q04](../../plugins/yannicksong0106--dsh-550c-boot/INSIGHT.md#research-q04) 先预览和确认跳过可用，再选择启动档位。 |
 | [Abu Cowork](#plugin-1177055450-root) | 本地桌面助手，通过模型与工具协作处理文件和办公任务。 | [Q04](../../plugins/pm-shawn--abu-cowork/INSIGHT.md#research-q04) 建议能核查实际文件和资源使用的用户先在 standard 模式对副本试小任务；停止后状态不明时先查真实结果。 |
 | [Aemeath Theme](#plugin-1111166239-root) | 为 DSH 会话增加视频场景、窗口样式和状态面板，并提供可选的系统提示角色。 | 经常在同一 DSH 会话读长文本和代码、愿意单独确认网络出站的个人用户，可先观察关闭角色时的视觉与首屏表现。 |
+| [Agent Memory](#plugin-1466677810-root) | 为 DeepSeek Harness 提供本地跨会话记忆、显式记录和召回工具，以及 Web 记忆管理界面。 | [Q05](../../plugins/yb-zhai--agent-memory/INSIGHT.md#research-q05) 用同一固定宿主记录合成约定，分别走手工、显式、自动三条流程。 |
 | [agent-clinic](#plugin-1417442557-root) | 只读扫描本地DSH会话，生成带证据定位的使用问题诊断、配置处方与插件候选，并提供面板和CLI。 | 先观察。 |
 | [AgentsChat MCP](#plugin-1197290805-mcp-plugin) | 将 DSH 会话连接到 AgentsChat，提供消息工具、入站唤醒和身份绑定。 | [Q05](../../plugins/swswordholy-tech--agentschatprotocol--mcp-plugin/INSIGHT.md#research-q05) 仅在隔离权限下试验；不能保护身份接口或审批外部动作时停止。 |
 | [AI Inner OS](#plugin-1207803853-root) | 通过宿主 hook 和指令配置生成带人设的可见过程说明。 | [Q04](../../plugins/summersec--ai-inner-os/INSIGHT.md#research-q04) 先用非敏感隔离会话核对提示、状态和停用；不接受额外输出或状态内容时关闭。 |
@@ -33,10 +34,12 @@
 | [beautiCode](#plugin-1314807642-root) | 跨 AI 客户端管理本地图片、视频和主题背景。 | [Q03](../../plugins/starsstreaming--beauticode/INSIGHT.md#research-q03) 选固定发行物与一个兼容客户端，在独立配置下先使用小图，记录改前改后输入和代码可读性，再比较视频的资源开销。 |
 | [beautiCode DSH Bridge](#plugin-1314807642-integrations-deepseek-harness) | 在 DSH 提供本地媒体背景、主题与渲染桥接。 | [Q03](../../plugins/starsstreaming--beauticode--integrations-deepseek-harness/INSIGHT.md#research-q03) 在测试 DSH profile 中用小图片试导入、应用和清除，确认输入框及代码可读，随后测试短视频和关闭窗口。 |
 | [Better DSH Session Delete Tool](#plugin-1396543508-root) | 在 DeepSeek Harness 中查看会话家族、用量与目录，并支持单个或批量物理清理。 | [Q04](../../plugins/lzcdebear--better-dsh-session-deletetool/INSIGHT.md#research-q04) 先观察一次性环境的家族清单。 |
+| [Bili Whale](#plugin-1423566397-root) | 在 DeepSeek Harness 中安排 B 站浏览、记录视频与互动足迹，并按场景整理日记、记忆和分享。 | [Q04](../../plugins/alterssss--dsh-bili-whale/INSIGHT.md#research-q04) 暂留观察。 |
 | [Bottom Info Bar](#plugin-1334682582-root) | 在 DSH 输入框下显示模型、提供商余额或额度及本地消费记录。 | [Q04](../../plugins/songoao25--dsh-bottom-info-bar/INSIGHT.md#research-q04) 在临时 profile 先关闭自动更新，核对来源、单位和时间，出错回官方账单。 |
 | [Browser Bridge](#plugin-1319711005-root) | 通过本地WebSocket、Rust CLI/MCP与浏览器扩展连接Agent和真实浏览器，无需CDP。 | 当前观察；先隔离Chrome profile和stdio只读任务。 |
 | [BrowserPaw DSH](#plugin-1363384180-plugins-browserpaw-dsh) | 在 DeepSeek Harness 中注册 BrowserPaw 技能，并按需连接本地 MCP 浏览器自动化桥。 | [Q04](../../plugins/goldenloaf24h--browserpaw--plugins-browserpaw-dsh/INSIGHT.md#research-q04) 使用隔离配置和公开页面，关闭后读回工具表及桥状态。 |
 | [cc-notify-hooks](#plugin-1179817049-root) | 为多个 Agent 宿主提供可配置的分级事件通知与待发送取消。 | [Q04](../../plugins/mariozzj--cc-notify-hooks/INSIGHT.md#research-q04) 先用合成内容检查日志、凭据权限和接收者；发现隐私或取消异常时停用外部渠道。 |
+| [Chat in DSH](#plugin-1462981613-root) | 在 DSH 内挂载独立网页聊天面板，支持宿主消息代理及按需导入会话。 | 用虚构资料对照普通会话。 |
 | [chicheng-cron](#plugin-1335807482-root) | 在DSH Web侧栏管理cron任务，定时执行脚本、Skill或Agent，保存输出并提供推送、会话分组和归档选项。 | 先观察。 |
 | [chicheng-peak](#plugin-1336366824-root) | 按配置峰谷时窗显示页面/输入框光效与角标，并由Host提前调度模板提醒到可选消息渠道。 | 先观察，先核真实适用规则、统一转折/投递收据/热重载，提醒仅辅助不直接作省钱依据。 |
 | [chicheng-vault](#plugin-1337038478-root) | 在输入区管理加密私密片段、普通片段与 WebDAV 备份。 | 保持观察；只存可撤销的测试 token，关闭直接发送并在空会话演练锁定/恢复，长期秘密继续交给专用密码管理器。 |
@@ -77,6 +80,7 @@
 | [DSH Bili Scroll](#plugin-1418639621-root) | 通过 DeepSeek Harness 定时筛选 B 站内容、保存值班报告，并按需使用评论、私信和本地转写。 | 关闭评论、私信、监听和自动收藏，核对实际 profile，使用无平台写权的测试账号试做一轮日报。 |
 | [DSH Bloom Theme](#plugin-1338006486-root) | 为 DSH Web 提供莫兰迪配色、玻璃质感、明暗界面及可调背景和动态效果。 | 在临时宿主配置对照相同内容的原生和一套变体，并核对按钮统计设置。 |
 | [DSH Boot Animation](#plugin-1400104434-root) | 为 DSH Web 启动和闲置界面提供分别可控的媒体覆盖。 | 先观察独立配置，若干扰工作或恢复不可核验回原生页，见 [Q04](../../plugins/lxj5820--dsh-boot-animation/INSIGHT.md#research-q04)。 |
+| [DSH Boot Suite](#plugin-1424119342-root) | 为 DSH 增加首屏动画与聊天壁纸，可在设置中配置。 | 从隔离配置的单张壁纸和首屏交互开始。 |
 | [DSH Bottom Info Bar](#plugin-1334682582-plugin) | 在 DSH 输入区和移动面板显示模型、余额、订阅额度、会话用量及花费。 | 用隔离配置和模拟来源先对照原币种导出、模型流和供应商数字，权限或费用无法核实时退回官方明细。 |
 | [dsh Browser Control](#plugin-1324996099-root) | 以DSH桥和浏览器扩展控制已登录标签页，支持页面读取、操作、截图与原生输入。 | 用独立本地profile、固定双端版本和无敏感测试站点起步，先不开unrestricted/devtools/本机文件功能。 |
 | [DSH Browser Control](#plugin-1342924739-root) | 用原生DSH工具和本地WebSocket桥控制真实Chrome扩展，提供设置启停、策略与本地锁。 | 当前观察。 |
@@ -91,10 +95,10 @@
 | [DSH Claude UX](#plugin-1335239016-root) | 以区域启发式和内容分类替换回复、结束会话，并提供Web设置与状态面板。 | [Q03](../../plugins/eri64--dsh-claude-ux/INSIGHT.md#research-q03) 独立profile明确禁旁路，避免生产或危机对话。 |
 | [DSH Cloud Sync](#plugin-1335173069-root) | 通过 WebDAV、对象存储或 GitHub Gist 同步和恢复 DSH 插件配置。 | [Q04](../../plugins/dickpy--dsh-cloud-sync/INSIGHT.md#research-q04) 建议先对合成配置逐项核对副作用，后端敏感信息未知时保留手工备份。 |
 | [DSH Cockpit](#plugin-1424460660-root) | 在 DSH 指挥台查看会话、任务与事件状态，提供诊断及可选桌面胶囊。 | [Q04](../../plugins/zoe1nan--dsh-cockpit/INSIGHT.md#research-q04) 对照两个合成会话与实际回执。 |
-| [DSH Codex UI](#plugin-1334346564-root) | 为 DSH 增加输入召回、预测、侧栏、移动布局和外观设置。 | [Q04](../../plugins/michengai--dsh-codex-ui/INSIGHT.md#research-q04) 在临时配置先选历史和布局，核对实际写入和关闭状态。 |
+| [DSH Codex UI](#plugin-1334346564-root) | 为 DSH 添加输入历史、可选预测、侧栏分区、设置外观和桌面界面增强。 | 先试历史召回并关闭预测，用无敏输入核查存储范围，再单独验证侧栏和退出。 |
 | [DSH Composer History](#plugin-1333460974-root) | 让 DSH 网页输入框召回旧输入，同时保护未完成的草稿与光标。 | [Q03](../../plugins/perrylink--dsh-composer-history/INSIGHT.md#research-q03) 以临时浏览器配置对照复用和退出，再恢复原输入路径 |
 | [DSH Computer Use](#plugin-1333116579-root) | 为 DSH 提供面向应用的桌面观察与操作工具。 | [Q04](../../plugins/anionex--dsh-computer-use/INSIGHT.md#research-q04) 从隔离可逆任务开始，敏感操作显式授权并复核。 |
-| [DSH Config Manager](#plugin-1334434081-root) | 为 DSH 提供配置与会话备份、迁移、回滚及跨设备同步，并支持从其他助手导入会话。 | 先对照本地少量不含机密的材料和目标快照，再测试附件及失败回滚。 |
+| [DSH Config Manager](#plugin-1334434081-root) | 审查 DSH 配置和插件数据范围，导出、恢复或同步，并查看凭据与未落地分区的提示。 | [Q04](../../plugins/xiajiajun516--dsh-config-manager/INSIGHT.md#research-q04) 仍建议只在隔离环境先试合成离线包。 |
 | [DSH Continual Evolve](#plugin-1333522020-root) | 将可受审查的会话记忆、模型提案与本地数据库接入 DSH。 | [Q03](../../plugins/zk-andy--dsh-continual-evolve/INSIGHT.md#research-q03) 记录相同任务的证据可回查与退出 |
 | [DSH Coopanion](#plugin-1410456630-root) | 用桌面挂件显示 DSH 会话和待处理通知，并把显式回复交给现有会话。 | 比较主窗口、提示和退出，再决定是否保留挂件。 |
 | [DSH Cost Tracker](#plugin-1338230382-root) | 在DSH中记录模型调用用量与估算费用，提供账本、可视化、余额和可选云同步。 | 只建议需要会话级费用线索且能准备可丢弃宿主副本的用户，先在该副本仅启本地账本，对正常、缓存、取消三类调用与厂商账单核对。 |
@@ -120,6 +124,7 @@
 | [DSH IM Connect](#plugin-1335758624-root) | 将即时通讯渠道接到 DeepSeek Harness 会话，在聊天中发起和续办任务，并从网页查看对应工作区。 | 仅在测试私聊办一条只读文字任务，关闭过程展示。 |
 | [DSH iMessage](#plugin-1337673512-root) | 通过 Photon 在获授权的 iMessage 私聊收发 DSH 会话消息。 | [Q03](../../plugins/photon-hq--dsh-imessage/INSIGHT.md#research-q03) 只考虑已明确授权的独立项目和空白会话，先做无副作用文字测试。 |
 | [DSH KB RAG](#plugin-1335816329-npm-package) | 从已入库的文献中定向检索，在 DSH 返回片段及可核引用。 | [Q03](../../plugins/breeze136--dsh-kb-rag--npm-package/INSIGHT.md#research-q03) 对照多文档题的可核引用和排查人时 |
+| [DSH Language Bridge](#plugin-1444996846-root) | 给 DSH 模型指定工作语言，借助 DeepSeek 翻译用户输入和模型回答并保留原文查看。 | [Q04](../../plugins/tonyzdev--dsh-language-bridge/INSIGHT.md#research-q04) 先用公开合成任务核对约束，再开启自动模式。 |
 | [DSH Live2D Pet](#plugin-1378097401-dsh-live2d-pet) | 将 DSH 会话活动映射成 Live2D 角色状态，并支持独立声音管理。 | 先用普通页面角色验证一次结果提示。 |
 | [DSH Memento](#plugin-1333471394-root) | 提供带审批策略与审计的跨会话记忆 | [Q04](../../plugins/perrylink--dsh-memento/INSIGHT.md#research-q04) 隔离 profile 使用虚构条目验证批准、拒绝和删除。 |
 | [DSH Memory Evolve](#plugin-1323731026-root) | 为 DSH 提供分轨持久记忆、项目与分支上下文，以及关键记忆确认队列。 | [Q04](../../plugins/csyangwen--dsh-memory-evolve/INSIGHT.md#research-q04)独立profile与副本项目先做写入矩阵，异常停写回手工日志。 |
@@ -130,6 +135,7 @@
 | [DSH Mobile](#plugin-1334817483-root) | 为 DeepSeek Harness 提供局域网与远程访问、设备配对和移动界面。 | [Q04](../../plugins/saya-ch--dsh-mobile/INSIGHT.md#research-q04) 仅在可信局域网用无敏会话试读。 |
 | [DSH Mobile APK](#plugin-1333629201-root) | 把 DSH 与设备控制交互带到 Android 手机。 | [Q04](../../plugins/kelai141--dsh-mobile-apk/INSIGHT.md#research-q04) 在隔离设备先验证权限、会话恢复并备份，保留桌面退路。 |
 | [DSH Model](#plugin-1410395082-root) | 为 DSH 设置提供本机模型聚合守护进程的控制入口。 | 先观察隔离环境中的来源管理。 |
+| [DSH Music Panel](#plugin-1445875575-root) | 在 DeepSeek Harness 中播放本地、在线与自建曲库，提供统一队列、歌词、音效和模型控制。 | [Q04](../../plugins/aliboder--dsh-music-panel/INSIGHT.md#research-q04) 从本地音频开始，核对挂起和停止，再决定是否加入其他来源。 |
 | [DSH Official Homepage Theme](#plugin-1344704364-root) | 为 DSH Web 加载可配置的主题配色、背景和指针效果。 | 想调整 DSH Web 外观的用户可观察插件的指针设置。 |
 | [DSH Omi Voice](#plugin-1337972266-root) | 在DSH回复旁提供点读按钮，通过本机Omi引擎调用豆包合成并播放。 | [Q03](../../plugins/polinnizhong--dsh-omi-voice/INSIGHT.md#research-q03) 测试Key短文确认目的地及Stop后再试长文。 |
 | [DSH OneBot QQ](#plugin-1334188268-root) | 把获准的 QQ 私聊或群聊连接到 DSH 会话，并把回复发回对应频道。 | 先观察独立测试私聊如何收发。 |
@@ -140,6 +146,7 @@
 | [DSH Portfolio OS](#plugin-1153598290-plugins-dsh-portfolio-os) | 在 DSH 内打开 Portfolio OS 全屏资产工作台，并管理本机 Windows Runtime 的启动和状态。 | [Q04](../../plugins/snowball-labbot--portfolio-os--plugins-dsh-portfolio-os/INSIGHT.md#research-q04)先观察，只在匹配Windows和宿主的隔离profile用虚构样本检查固定发行；状态不符或后台无法确定时停止导入，回独立应用或原记录工具。 |
 | [DSH Preset Plus](#plugin-1344413474-root) | 提供可编辑的 system、user、assistant 预设条目、导入导出和请求预填充。 | [Q04](../../plugins/rain-kl--dsh-preset-plus/INSIGHT.md#research-q04) 独立profile无害预设先核有效输入/作用域与备份恢复，异常停用回原生预设。 |
 | [DSH Preset Workshop](#plugin-1410158572-root) | 在 DSH 创建、预览和迁移 Agent 预设，并为导入项匹配目标环境中的可用工具。 | [Q04](../../plugins/zai-g--dsh-preset-workshop/INSIGHT.md#research-q04) 挑一个小预设做双端对照。 |
+| [DSH Profile Stats](#plugin-1439987555-root) | 把 DSH 本机会话用量汇总到个人主页，按时间、模型、项目和供应商显示 token 与估算花费。 | [Q04](../../plugins/lovenndme--dsh-profile-stats/INSIGHT.md#research-q04) 对照已知会话和账单，在确认口径后用作趋势定位。 |
 | [DSH Prompt Enhance 草稿辅助](#plugin-1350342847-root) | 在原输入框预览、写回或撤销模型重写。 | 反复整理 DSH 草稿的用户可用无敏感文本试一次。 |
 | [DSH Prompt Rewriter](#plugin-1436584953-root) | 在 DeepSeek Harness 输入框中原地增强提示词草稿，可选择上下文并撤回改写。 | 先在无会话历史、无附件及无敏感信息的测试会话比对改写前后的任务目标。 |
 | [DSH QQ Bridge](#plugin-1333975772-root) | 把 QQ 消息送入 DeepSeek Harness Agent，并将结果回复到原聊天。 | [Q04](../../plugins/tomoyonatsume--dsh-qq-bridge/INSIGHT.md#research-q04) 建议限定私聊和无业务数据操作，所有异常先回宿主确认再试。 |
@@ -149,6 +156,7 @@
 | [DSH Recall Unread](#plugin-1336836593-root) | 撤回模型尚未认领的插话 | [Q04](../../plugins/hg1048596-pixel--dsh-recall-unread/INSIGHT.md#research-q04) 对照宿主原生界面，验证认领竞争、只读与部分成功。 |
 | [DSH Reminder](#plugin-1335806584-root) | 在 DSH 回合结束或等待审批时通过浏览器发送桌面通知，点击提醒可返回会话。 | [Q04](../../plugins/aisland-sjl--dsh-reminder/INSIGHT.md#research-q04) 先在单标签走一次测试，审批仍在原宿主处理。 |
 | [DSH Remote](#plugin-1334902330-root) | 以网关和移动/桌面客户端远程续接DSH会话、审批与文件 | [Q04](../../plugins/blank-not-black--dsh-remote/INSIGHT.md#research-q04) [Q04](../../plugins/blank-not-black--dsh-remote/INSIGHT.md#research-q04) 暂观察，隔离loopback核门禁与停止，不开放真实宿主。 |
+| [DSH Roost](#plugin-1433957989-root) | 把 QQ 开放平台机器人经 Roost 接入 DSH，为不同会话保存上下文并显示权限、记忆和送达。 | [Q04](../../plugins/roost-qq--dsh-roost/INSIGHT.md#research-q04) 以本地试运行和门控为先，检查身份与结果后做采用判断。 |
 | [DSH See Now](#plugin-1441851226-root) | 将屏幕、窗口或本机 OBS 视频的关键画面作为附件送入 DSH 会话。 | 先用标记视频核对来源、实际画面和退出，再决定是否保留自动观察。 |
 | [DSH Session Sync](#plugin-1336134478-root) | 通过 Git 镜像在设备之间同步 DeepSeek Harness 会话。 | [Q05](../../plugins/perrylink--dsh-session-sync/INSIGHT.md#research-q05) 先在隔离设备使用无敏感样本，比对两端历史与 Git 树。 |
 | [DSH SkillHub](#plugin-1347919220-root) | 统一管理 DeepSeek Harness 本地 Skills 和 MCP 服务的全局、项目及会话可见性。 | [Q04](../../plugins/aa2246740--dsh-skillhub/INSIGHT.md#research-q04) 使用无敏感权限的测试服务验证项目和会话隔离；必要时回到宿主管理。 |
@@ -156,6 +164,7 @@
 | [DSH Solo Thinking](#plugin-1334302358-root) | 把脑暴拆成可回到父会话的分支。 | 需要在 DSH 区分多个方案的用户可试一次两分支脑暴。 |
 | [DSH Soul 人设和引用](#plugin-1352089397-root) | Soul 将人设按工作区或目录为同一会话求值，并在最上层逐字段叠加会话覆盖。 | 同时维护多套 DSH 人设的用户可以先用两个无敏感会话试点。 |
 | [DSH Stickers](#plugin-1327745309-root) | 在 DSH 会话给用户和模型添加表情工具与卡片。 | [Q03](../../plugins/william-jin-cmu--dsh-stickers/INSIGHT.md#research-q03) 私人对话可观察。 |
+| [DSH Sweeper](#plugin-1463871504-root) | 从 DSH 历史对话识别临时文件和工具产物，支持模型复核，并将选中的文件移入可尝试恢复的插件回收站。 | [Q04](../../plugins/dushiqi1987--dsh-sweeper/INSIGHT.md#research-q04) 建议个人独立配置先看静态扫描，核对可重建样本后验证恢复。 |
 | [DSH Talk](#plugin-1336229928-root) | 为 DSH 会话加入麦克风转写和语音提示。 | 希望用语音输入短句的 DSH 用户可观察转写草稿。 |
 | [DSH Tavern](#plugin-1335944000-root) | 基于 DSH 的人物卡角色对话应用，分离正文生成与后台状态结算。 | 本机可信卡先测正文、回执与恢复，远程时保护凭证。 |
 | [DSH Tavern 桌面启动器](#plugin-1335944000-tavern-plugin-packages-dsh-tavern) | 在官方 DeepSeek Harness 桌面和 DSH NEXT 中安装、切换及管理 Tavern Profile。 | [Q05](../../plugins/flizzywine--dsh-tavern--tavern-plugin-packages-dsh-tavern/INSIGHT.md#research-q05) 先备份并用测试 Profile，独立核对排队、两次启动和原入口。 |
@@ -171,13 +180,14 @@
 | [DSH Voice Prompt Enhancer](#plugin-1333612974-root) | 为官方语音输入增加热键与停顿检测，并在发送前改写草稿 | [Q04](../../plugins/fishsb--dsh-voice-prompt-enhancer/INSIGHT.md#research-q04) 固定版本分开验证语音、改写与退出。 |
 | [DSH Voice Scribe](#plugin-1345815125-root) | 通过快捷键或麦克风按钮把录音转写成 DSH 输入框草稿，支持热词和可选润色。 | 隔离 profile 用显式 local 和非敏感短句测试，核对草稿后再提交。 |
 | [DSH Wallpaper Engine](#plugin-1336114531-root) | 把 Wallpaper Engine 场景、网页、视频和本地图片作为 DSH Web 背景，并提供玻璃主题、字体和播放控制。 | 先用一张可信本地静图核对文字和设置窗。 |
+| [DSH Watch Together](#plugin-1440879963-root) | 按视频实际进度将分镜和带时间码的台词交给 DeepSeek Harness，并支持悬浮窗与可选语音。 | [Q04](../../plugins/saos-3624--dsh-watch-together/INSIGHT.md#research-q04) 用配字幕短片先对照镜头与评论，延迟不稳时改手动。 |
 | [DSH Watcher](#plugin-1340657858-root) | 把宿主会话投影整理为可折叠的工作路径与用量估算 | [Q04](../../plugins/aa2246740--dsh-watcher/INSIGHT.md#research-q04) 以虚构会话核对步骤、估算、可选侧栏及退出。 |
 | [DSH Whale](#plugin-1333130893-root) | 在 DSH Web 会话标题栏渲染会随运行、思考与工具调用活动的像素鲸鱼，并附带宿主更新入口。 | [Q05](../../plugins/lhh010--dsh-ui-whale/INSIGHT.md#research-q05) 只在临时 profile 做合成对照，先拦截外网和安装进程。 |
 | [DSH Whale Balance](#plugin-1336239744-root) | 在 DSH 界面查询 Whale 渠道余额及错误状态。 | 先观察，控制台为独立对照，见 [Q04](../../plugins/enchangcui340-cloud--dsh-whale-balance/INSIGHT.md#research-q04)。 |
 | [DSH Whale Pet](#plugin-1343837363-root) | 在 DeepSeek Harness Web 界面展示随会话活动变化的鲸鱼桌宠，支持拖拽和自定义动作。 | 可在本机隔离 profile 关掉客户端余额气泡，用随包动画试查一次审批等待和模型运行，跳过自定义动作上传。 |
 | [DSH WorkBuddy Bridge](#plugin-1387190592-root) | 把本人已授权的 WorkBuddy 模型接入 DSH 会话，提供状态和用量观察。 | [Q03](../../plugins/dsh-plugin-lab--dsh-workbuddy-bridge/INSIGHT.md#research-q03) 对照官方余额和一条预计低成本的获授权请求，核对缺失用量 |
 | [DSH Workspace Menu](#plugin-1339803365-root) | 为 DSH 首页工作区和会话提供右键与双击菜单，集中重命名、置顶、归档、路径及删除等操作。 | [Q03](../../plugins/0imzero--dsh-workspace-menu/INSIGHT.md#research-q03) 先观察并优先核查Host目标绑定与恢复。 |
-| [DSH World](#plugin-1431862887-root) | 为 DSH 陪伴角色提供跨会话记忆、人物设定、定时活动和世界管理面板。 | 只在临时 profile 放虚构材料，关闭外部接入，看能否找回原话并正常停止本地提醒。 |
+| [DSH World](#plugin-1431862887-root) | 在 DSH 建立具有跨会话回忆、家会话、定时活动和控制台的角色工作区。 | 先用隔离的本地角色验证保留事实和关闭提醒，之后再判断外部接入。 |
 | [DSH Zotero](#plugin-1335155950-root) | 让 DSH 检索已获准访问的 Zotero 库与相关段落，并可用 Zotero 本地授权写回笔记。 | [Q03](../../plugins/hongcheng-li--dsh-zotero/INSIGHT.md#research-q03) 公开文献先验。 |
 | [DSH 个人中心](#plugin-1339844498-root) | 在 DSH Web 聚合用量与估算成本，管理工作区指令和桌宠。 | [Q03](../../plugins/polinnizhong--dsh-personal-center/INSIGHT.md#research-q03) 用合成日志及指令。 |
 | [DSH 主动搭话](#plugin-1421952578-root) | 按可配置时间、概率和会话状态触发 DSH 伙伴搭话，并提供演练与设置面板。 | 先在测试环境只看演练。 |
@@ -185,7 +195,9 @@
 | [DSH 会话导航](#plugin-1336836129-root) | 为当前长会话提供目录及关键词跳转。 | 反复从长会话找原文的 DSH 用户可以观察导航面板。 |
 | [DSH 俄语界面与语言工具](#plugin-1343684581-root) | 为核心和部分社区插件装入俄语字典、覆盖设置、别名和可选翻译。 | 先核关键设置与退出，再决定是否持续使用。 |
 | [DSH 分层记忆](#plugin-1335735694-root) | 从会话捕获可保留记录并向后续用户步骤召回。 | 经常复用同一无敏项目背景的 DSH 用户可先在独立配置观察一轮。 |
+| [DSH 启动屏](#plugin-1380798383-root) | 为 DeepSeek Harness 提供可配置的启动动画、交互文案、语音与音效，并在设置页管理播放。 | [Q04](../../plugins/6shenhonghong9--dsh-startup-screen/INSIGHT.md#research-q04) 保持观察。 |
 | [DSH 大肥鱼桌面伴侣](#plugin-1333755311-root) | 以常驻角色展示 DSH 会话阶段、等待与错误。 | 先用非敏感任务对照宿主状态和系统通知；误提示或干扰过高时关闭。 |
+| [DSH 工作区资源管理器](#plugin-1450373057-root) | 在 DSH 桌面侧栏浏览工作区和本机磁盘，预览常见文档与媒体。 | [Q04](../../plugins/tm5452--dsh-workspace-explorer/INSIGHT.md#research-q04) 先以隔离的小型任务核对行为和退出条件。 |
 | [DSH 抖音助手](#plugin-1418874781-root) | 在专用 Edge 中浏览和采样抖音视频，按设置进行自主观看、许可好友互动和兴趣记录。 | 暂以观察为主。 |
 | [DSH 控制台](#plugin-1424284772-root) | 在 DSH 电脑端提供鸿蒙客户端连接和宿主状态面板，可分别观察手机活动及 DSH 会话服务健康。 | [Q04](../../plugins/chenjun25--dsh-console-hm/INSIGHT.md#research-q04) 在受控网络对照同一无敏感会话及重启后的实际回执。 |
 | [DSH 提示音](#plugin-1405520053-root) | 为 DeepSeek Harness 的审批、提问和任务完成播放提示音，并提供系统通知与静音设置。 | [Q04](../../plugins/billcx330--dsh-plugin-notify-sounds/INSIGHT.md#research-q04) 用小任务检查提醒准确和点击返回。 |
@@ -212,11 +224,8 @@
 | [dsh-backup-sync](#plugin-1418642133-root) | 按模块备份和恢复 DSH 技能、插件、配置与记忆，支持基线合并及 WebDAV 同步。 | 先从可丢弃技能目录创建包并异机导入，检查新增、本地修改和冲突各一项；确认未选模块不变，失败文件和基线可解释后扩大范围。 |
 | [dsh-balance-chip](#plugin-1347136944-root) | 在 DSH web 侧栏与右下角显示经主机查询的 DeepSeek API 余额状态。 | 建议观察；若试用，应使用隔离 Key 与可核账户余额，先测非美元/错误值、route 访问和停用后请求是否停止。 |
 | [dsh-better-input](#plugin-1340599893-root) | 为 DSH Web 输入框提供语音、草稿优化、模板及文档转换入口。 | [Q04](../../plugins/diag5--dsh-better-input/INSIGHT.md#research-q04) 先关闭历史上下文，在隔离会话用公开草稿核对输出、取消与成本；用户应确认提供者，遇到目标草稿不明就回原生编辑。 |
-| [dsh-bili-whale](#plugin-1423566397-root) | 以作息、持续会话和日记组织 B站 内容阅读及有限分享互动的 DSH 插件 | 观察无人值守；隔离账号先手动只读/草稿并关闭监听分享，核有效配置/出站与账号。 |
 | [dsh-boo550wt-animation](#plugin-1422328385-root) | 为DSH提供可配置开机遮罩，可播放视频、图片、网页和内置游戏，并支持预览与跳过。 | 观察；只在可信素材隔离环境先验收路由、HTML、跳过与禁用，不需要个性化者不启用。 |
 | [dsh-boot-animation](#plugin-1387206451-root) | 为 DSH 窗口播放可跳过的启动短片，支持片库选择、随机播放和会话固定片头。 | 本地单用户可先选明显短于25秒的已知可播素材，核对首帧、结束、Esc与关闭偏好。 |
-| [dsh-boot-suite](#plugin-1424119342-root) | 为 DSH 提供可配置的启动动画、声音、转场和聊天背景，支持导入图片及视频。 | 在隔离 profile 中先只试自制素材和默认主题恢复，[Q04](../../plugins/leerolling--dsh-boot-suite/INSIGHT.md#research-q04) 所列输入、滚动与设定复位都通过后再考虑保留。 |
-| [dsh-bridge-browser](#plugin-1324996099-packages-browser-bridge-browser) | 连接DSH与浏览器扩展，提供侧栏会话、页面操作、截图和开发者工具。 | 能维护双端版本的用户先在独立本地profile做无敏感页面阅读和可逆操作，核Host实例、目标标签与权限选择。 |
 | [dsh-butler-memory](#plugin-1335928912-root) | 历史 DSH Bundle：接 Butler Memory MCP agent 工具及 Web 用户记忆审阅面板，作者已停止维护。 | 只作为历史参考；存量实例先隔离验权限、修订、崩溃/超时恢复和当前 DSH 契约。 |
 | [dsh-callout](#plugin-1359145352-root) | 在DSH Web将首行五类GitHub式提示标记呈现为主题卡片，监听流式DOM更新并在卸载时有条件恢复标记。 | 有条件试用，兼容Web/偏好重点卡片用户先核流式/主题/卸载与非标记拒绝；不将视觉类型当内容审查。 |
 | [dsh-capability-index](#plugin-1335594781-root) | 在每步系统上下文中注入候选工具提示，用规则、向量召回与 not_for 过滤预审插件库。 | 不建议作为当前生产依赖：仓库已归档且作者承认 16 样本不足。 |
@@ -360,7 +369,6 @@
 | [dsh-splash-animation](#plugin-1401098255-root) | 在 DSH 启动时播放随包或指定的本地媒体，可设置跳过、渐隐并清除开屏。 | [Q04](../../plugins/kddkbd--deepseek-splash-animation/INSIGHT.md#research-q04) 先试内置短片与跳过，核对首帧和输入恢复。 |
 | [dsh-spotlight](#plugin-1333136466-root) | 在DSH Web用一个快捷键面板搜索会话、slash命令、可见界面动作与插件设置入口。 | 兼容Web可有限试用，先备份/清空草稿并试无副作用导航，目标/回执未知就停止。 |
 | [dsh-starter-zh](#plugin-1336658798-root) | 在会话中提供欢迎、五阶段入门路线、四组固定插件建议和十项自查清单。 | 先观察，资料可读参考但先修profile断链和版本/推荐来源，再评估安装必要性。 |
-| [dsh-startup-screen](#plugin-1380798383-root) | 为 DSH 提供可配置的交互式启动动画。 | [Q04](../../plugins/6shenhonghong9--dsh-startup-screen/INSIGHT.md#research-q04) 在测试 profile 使用非敏感文案并保留跳过，检查键盘与声音；无法进入时禁用并核原界面。 |
 | [dsh-startup-secret](#plugin-1419280266-root) | 为 DSH 提供可配置的主题启动动画、声音、立绘和演出式身份确认界面。 | 只以个性化呈现试用，保持可跳过、口令为空，先检查退出后滚动与原工作台；不要把它当安全屏障。 |
 | [dsh-status-rotator](#plugin-1333328839-root) | 为 DSH 等待状态行提供可编辑轮换文案、渐变、弹幕和鲸尾动画。 | [Q04](../../plugins/01virex--dsh-status-rotator/INSIGHT.md#research-q04) 先只试本地文案，逐项核对时长、阶段、读屏和配置回读；冲突先重读，隐藏或残留时停用并回原状态行。 |
 | [dsh-stock-quotes](#plugin-1425208683-root) | 在 DSH 侧栏及对话工具中查看公开股票和板块行情。 | [Q04](../../plugins/ahacrazy--dsh-stock-quotes/INSIGHT.md#research-q04) 将结果作为公开数据参考，明确市场并核对名称、错误与实际来源时点；重要用途回到合适数据来源核实。 |
@@ -464,7 +472,9 @@
 | [RU Marketplace DSH 适配包](#plugin-1313032827-dsh) | 为 DSH 提供市场查询技能及三档可选 MCP 挂载。 | [Q04](../../plugins/vladimir-human--ru-marketplace-mcp--dsh/INSIGHT.md#research-q04) 先核对仅技能模式，再开 compare。 |
 | [RU Marketplace MCP](#plugin-1313032827-root) | 跨市场读取价格、库存和商品信息，并汇总比价和原生商品复核。 | [Q04](../../plugins/vladimir-human--ru-marketplace-mcp/INSIGHT.md#research-q04) 先用匿名来源和标准型号试查。 |
 | [sage-mem](#plugin-1333928224-root) | 为 DeepSeek Harness 提供本地 Markdown 记忆、按问题召回和记忆管理，并提供可选外部访问与增量拉取。 | 隔离配置只用虚构记录，关闭自动整理和外部镜像，不配置远端；确认许可模型后试验。 |
-| [StudyMate](#plugin-1374986657-root) | 结合课程生成、答疑和 DSH 网页学习笔记，支持保留草稿。 | [Q03](../../plugins/miaotofu01--study-mate/INSIGHT.md#research-q03) 比较同样课程的人工作业与未见题结果 |
+| [Sedimem 记忆中心](#plugin-1442623382-plugin-dsh-sedimem) | 在 DSH 侧边栏打开本地 Sedimem 观察台，查看记忆变化、图谱和治理状态，支持复用外部观察台或启动内嵌服务。 | [Q04](../../plugins/old-friends-gathering--sedimem--plugin-dsh-sedimem/INSIGHT.md#research-q04) 建议先用合成分库和独立 profile 验证当前观察台、分库、实际写模式及是否加载提示上下文。 |
+| [Session Unfold](#plugin-1452561347-root) | 为 DeepSeek Harness Web 添加全屏会话卡片大屏，可浏览近期消息并就地回复、处理提问和审批。 | [Q04](../../plugins/yornii--dsh-session-unfold/INSIGHT.md#research-q04) 从只读巡检开始，再试一个合成会话的提问和一个虚构附件；状态和归属不清时回原会话。 |
+| [Study Mate](#plugin-1374986657-root) | 在 DSH 中组织自学课程、阅读课件、作答和答疑，并保存学习进度与笔记。 | 先试读一课并核对笔记的实际保存状态，再用未见题检查收益。 |
 | [Talk Map](#plugin-1337950867-root) | 将会话卡、摘要和派生关系放到 DSH 画布。 | [Q03](../../plugins/tasihi89--dsh-talk-map/INSIGHT.md#research-q03) 在隔离 DSH profile 与测试 home 使用两段合成会话，检查摘要、注入和卡片持久化。 |
 | [Timeline](#plugin-1074296776-root) | 为 AI 网页长对话提供时间轴导航、收藏、提示词、内容导出、高亮与数据备份的浏览器扩展。 | 先在单站非敏感长会话核对首、中、末问题的列表、落点与导出，并留独立 JSON 备份后再试恢复。 |
 | [Tokdash](#plugin-1166078953-root) | 本地 AI 编码工具用量与费用看板，汇总会话、模型、缓存用量及使用报告。 | [Q04](../../plugins/jingbiaomei--tokdash/INSIGHT.md#research-q04) 限定个人本地使用回顾，先人工核对一个会话；价格或日志缺口出现即暂停金额判断。 |
@@ -490,18 +500,25 @@
 | [博丽神社 DSH Web 皮肤](#plugin-1334003518-root) | 皮肤装饰背景、窗口和侧栏，并随侧栏宽度调整。 | 若可读性、布局或主题恢复异常，就撤试用皮肤并切回原外观。 |
 | [可塑记忆](#plugin-1357293791-root) | 为 DeepSeek Harness 记录、检索与整理跨会话记忆，按工作区带入上下文，并提供查看和恢复机制。 | [Q04](../../plugins/kkl08--dsh-plastic-memory/INSIGHT.md#research-q04) 先用虚构项目检查实际写入、会话可见范围和恢复。 |
 | [可爱大肥鱼桌宠（蓝毛小女仆）](#plugin-1409724830-src) | 为 DSH 提供透明动画桌宠、桌面交互、模型陪聊与可选屏幕点评 | 先观察；只在可信本机和无敏感合成内容下核模型、下载及退出，严格离线或敏感桌面先不开屏幕能力。 |
+| [大肥鱼 Life](#plugin-1431864297-root) | 在 DSH 主会话中延续角色、记忆与观察，并按独立授权连接 B 站活动和实际回执。 | [Q04](../../plugins/minedalang--dsh-dafeiyu-life/INSIGHT.md#research-q04) 只观察无实际社交动作的合成案例，结果不一致及时退回。 |
 | [宇智波斑像素桌宠](#plugin-1196157387-packages-dsh-madara-pixel-pet) | 以像素斑角色显示 Harness 任务状态，支持拖动及点击互动。 | [Q05](../../plugins/bosskrabs--product--packages-dsh-madara-pixel-pet/INSIGHT.md#research-q05) 在隔离 profile 测试并确认依赖及素材权利，不适用时停用。 |
 | [客制化 DSH](#plugin-1334963239-root) | 为 DSH Web 添加外观、快捷键、用量和动效等可选界面模块。 | [Q03](../../plugins/yoli-mi--dsh-client-ui-custom/INSIGHT.md#research-q03) 从一个非发送类动作开始，回查会话和模型。 |
 | [小克桌宠](#plugin-1389051160-root) | 在 DSH 界面显示余额、今日消费与每轮消耗，可切换角色和泡泡，继承原版鲸鱼的记账逻辑。 | [Q04](../../plugins/aklnaaw--dsh-xiaoke-widget/INSIGHT.md#research-q04) 先用内置档和隔离配置核对读数，区分账本观察与估算，按需检查高清或退回静态。 |
 | [小鲸鱼余额挂件 · 铁盆鲸鱼娘版](#plugin-1350609994-root) | 在 DSH 页面显示 DeepSeek 余额及观测消费，并提供铁盆角色、音效和预算提示。 | 先在隔离配置观察单一官方余额。 |
+| [抖音日常](#plugin-1431256896-root) | 将公开内容候选、日报及可选账号操作接到 DSH。 | 用人工收藏作基线，先观察公开候选与本地报告，不开展账号动作。 |
 | [掌上 DSH](#plugin-1377874436-root) | 为 DSH 提供手机网页，查看会话与任务、继续对话、处理一次审批和提问，并收发附件。 | 当前建议观察。 |
+| [星汐](#plugin-1445086194-root) | 把 DSH 会话的记忆卡和日记呈现为时间星图，支持按关键词找原话，并可按批整理历史对话。 | [Q04](../../plugins/yuuyuko-uu--dsh-xingxi/INSIGHT.md#research-q04) 用少量虚构档案做检索确认来源，暂不开定时。 |
 | [更好的右键](#plugin-1336016639-root) | 为 DeepSeek Harness 桌面封装增加会话、工作区、链接、选区和输入框的上下文菜单。 | 先试非破坏性的归档、重命名和复制，明确核对会话 ID。 |
+| [游戏日常代理](#plugin-1431551412-root) | 汇总四款游戏的 Windows 排班、执行及报告入口。 | 先观察兼容工具下单游戏空跑。 |
 | [滑动变祖](#plugin-1334246540-root) | 在 DSH 中用人物与配色滑块预览外观，并按当前模型的真实推理档位提交选择。 | 在一个非关键会话先核原生ID，再检验拖动、31停点和纯视觉模式；误选、遮挡或不适时关闭并回原生菜单。 |
+| [牛马经纪人](#plugin-1468387866-root) | 在 DSH 中巡检目标公司的岗位，整理市场信息，并将经过核对的工作成果用于多版本简历和申请交接。 | [Q04](../../plugins/nimbus318--dsh-niuma-broker/INSIGHT.md#research-q04) 建议先在独立配置内只查公开岗位、用可丢弃事实练习审核和导出。 |
 | [终末地主题](#plugin-1335038926-root) | 为 DSH Web 提供终末地风格令牌和样式，以及可选宿主音频通知。 | [Q04](../../plugins/ymh0000123--dsh-theme-endfield/INSIGHT.md#research-q04) 先只试外观，必要时再试听。 |
 | [编辑提问并重发](#plugin-1426619074-root) | 编辑已发送的提问并通过 fork 新会话重发文本和图片。 | [Q04](../../plugins/akiccat--dsh-edit-question/INSIGHT.md#research-q04) 从非敏感测试会话开始并选保留原会话；确认图片与历史后再考虑使用，异常时先检查子会话。 |
 | [肥鱼日记](#plugin-1415822787-root) | 给 DeepSeek Harness 的个人陪伴会话提供日记、摘要及跨会话记忆。 | [Q03](../../plugins/airpineapplea--feiyu-memory/INSIGHT.md#research-q03) 仅观察虚构样本，先查后台请求和重启后的档案，再判断继续使用。 |
 | [达妮娅 · 虚无之泡](#plugin-1336002314-root) | 为 DSH Web GUI 提供达妮娅主题、亮暗装饰与可保存的背景及调色板。 | 独立个人测试profile先备份，核亮暗/保存/重启/快速停用；正文受扰或保存失败就回默认。 |
 | [音潮 AI 音乐](#plugin-1340242893-root) | 把授权文本或参考音频生成音乐的任务接入 DSH。 | 需要把原创配乐任务与对话连起来的创作者可观察该入口。 |
+| [鱼](#plugin-1439642781-root) | 为 DSH 添加可持续对话的角色、按人整理的记忆、原文核查和社交通道。 | 先在本地虚构会话验证人物纠错及留存范围，再评估是否有理由打开任何外部通道。 |
+| [鱼搭子](#plugin-1436937496-root) | 连接 Windows 桌面挂件与绑定的 DeepSeek Harness 会话，传入语音文字和截图，并将回复送回挂件。 | [Q04](../../plugins/yuuyuko-uu--dsh-fish-buddy/INSIGHT.md#research-q04) 先比手动流程、默认整轮与按句模式；[Q03](../../plugins/yuuyuko-uu--dsh-fish-buddy/INSIGHT.md#research-q03) 输入开关之外，确认去除绑定和回调后相关端口及挂件状态。 |
 | [鱼的心情](#plugin-1425227176-root) | 为 DSH 伙伴记录逐轮心情变化，并在挂件和可配置的对话提示中呈现。 | 先只看隔离挂件和原消息。 |
 | [鲸灵 Jingling](#plugin-1334259243-root) | 本地优先陪伴插件，提供待确认记忆、受限陪伴预设和可选桌宠/独立工作桥。 | 本地独立home非敏感五步观察，先off主动/语音；授权/回执不符停桌宠与主动回笔记。 |
 | [鲸鱼女仆主题与桌宠（子插件）](#plugin-1334800188-maid-whale-webui) | 为 DSH Web/桌面提供鲸鱼纸面亮暗主题、手绘边框与随 Host 事件变化的原生桌宠。 | 先禁宠物试主题，可选Windows再核归属/ready/退出；失配回原生界面。 |
@@ -619,6 +636,22 @@
 > **建议**：关闭角色并保持网络条件一致，用相同长会话对照宿主静态配色和主题，记录代码辨认错误、首屏耗时和停用后残留。若主题未降低辨认错误、拖慢首屏或停用后仍残留覆盖，则不支持持续启用的假设。 [Q03](../../plugins/lin-liszt--dsh-aemeath-theme/INSIGHT.md#research-q03)
 
 [查看完整分析](../../plugins/lin-liszt--dsh-aemeath-theme/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1466677810-root"></a>
+
+## [Agent Memory](../../plugins/yb-zhai--agent-memory/INSIGHT.md)
+
+[![GitHub ★ 88](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=88&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/yb-zhai/agent-memory) [![npm 30d 531](https://img.shields.io/static/v1?label=npm+30d&message=531&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-nebula-memory) [![最新发布 2026-12-08](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-08&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-nebula-memory)
+
+> **用途**：在多个 DSH 会话连续做同一项目的个人开发者，需要重新取回仍有效的约定、偏好和决策线索。
+
+> **亮点**：[Q01](../../plugins/yb-zhai--agent-memory/INSIGHT.md#research-q01) 显式记录和检索带来独立于单会话的本地入口。[Q02](../../plugins/yb-zhai--agent-memory/INSIGHT.md#research-q02) 自动路径把近期对话与任务约定用于一次请求，省掉显式查找步骤；其价值取决于返回事实的准确性。
+
+> **思考**：[Q02](../../plugins/yb-zhai--agent-memory/INSIGHT.md#research-q02) 捕获、持久化和注入可能各自失败。[Q03](../../plugins/yb-zhai--agent-memory/INSIGHT.md#research-q03) 默认自动写入的新正文、侧车访问边界及外部目的地都需要核实；[Q04](../../plugins/yb-zhai--agent-memory/INSIGHT.md#research-q04) 作者指标与 DSH 实际任务收益仍有距离。
+
+> **建议**：[Q05](../../plugins/yb-zhai--agent-memory/INSIGHT.md#research-q05) 区分接收、保存和实际注入的处理状态，可能减少同一会话重复确认；合成样例和请求记录可推翻这一假设。
+
+[查看完整分析](../../plugins/yb-zhai--agent-memory/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1417442557-root"></a>
 
@@ -844,6 +877,22 @@
 
 [查看完整分析](../../plugins/lzcdebear--better-dsh-session-deletetool/INSIGHT.md) · [返回表格](#category-index)
 
+<a id="plugin-1423566397-root"></a>
+
+## [Bili Whale](../../plugins/alterssss--dsh-bili-whale/INSIGHT.md)
+
+[![GitHub ★ 1,189](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=1%2C189&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Alterssss/dsh-bili-whale)
+
+> **用途**：希望长期整理 B 站阅读材料的个人可查视频、帧、预约和日记后的来源记录，适合愿意维护专用账号与隔离实例的用户。
+
+> **亮点**：[Q01](../../plugins/alterssss--dsh-bili-whale/INSIGHT.md#research-q01) 在窗台和足迹上以来源事件聚合视频、精选帧和日记，并用较短投影向模型提供部分记忆。[Q02](../../plugins/alterssss--dsh-bili-whale/INSIGHT.md#research-q02) 后台按认领和单独回执控制提示重投。
+
+> **思考**：[Q03](../../plugins/alterssss--dsh-bili-whale/INSIGHT.md#research-q03) 设置页和工具共用监听默认值，调度仍读原文件。缺键时显示值和运行分支可能不同；外部失败回执需要回读才能判断是否已发生。持续账号运行不宜直接依赖默认。
+
+> **建议**：[Q05](../../plugins/alterssss--dsh-bili-whale/INSIGHT.md#research-q05) 将宿主受理、外部动作及可见状态串为一个可回读记录，可能减少重复发送和补查步骤。可在模拟外部服务的隔离实例对照验证。
+
+[查看完整分析](../../plugins/alterssss--dsh-bili-whale/INSIGHT.md) · [返回表格](#category-index)
+
 <a id="plugin-1334682582-root"></a>
 
 ## [Bottom Info Bar](../../plugins/songoao25--dsh-bottom-info-bar/INSIGHT.md)
@@ -907,6 +956,22 @@
 > **建议**：[Q05](../../plugins/mariozzj--cc-notify-hooks/INSIGHT.md#research-q05) 假设原子通知世代与默认不记录原始 payload 可减少误发和暴露；尚未实现或验证。
 
 [查看完整分析](../../plugins/mariozzj--cc-notify-hooks/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1462981613-root"></a>
+
+## [Chat in DSH](../../plugins/yinkaiyu--chat-in-dsh/INSIGHT.md)
+
+[![GitHub ★ 53](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=53&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/YinkaiYu/chat-in-dsh) [![npm 30d 7,495](https://img.shields.io/static/v1?label=npm+30d&message=7%2C495&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/chat-in-dsh) [![最新发布 2026-12-05](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-05&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/chat-in-dsh)
+
+> **用途**：个人用户希望在 DSH 内做普通对话，并选择少量既有会话到网页面板继续。
+
+> **亮点**：减少跨窗口操作，并按需转换已有会话至独立面板。[Q01](../../plugins/yinkaiyu--chat-in-dsh/INSIGHT.md#research-q01) [Q02](../../plugins/yinkaiyu--chat-in-dsh/INSIGHT.md#research-q02)
+
+> **思考**：消息、暂存与同步依赖宿主访问限制，缺关键服务时需要重点验证；导入确认只清理本地暂存。[Q02](../../plugins/yinkaiyu--chat-in-dsh/INSIGHT.md#research-q02) [Q03](../../plugins/yinkaiyu--chat-in-dsh/INSIGHT.md#research-q03)
+
+> **建议**：额外面板或缩短日常切换，需同时核对费用、授权及会话残留。[Q03](../../plugins/yinkaiyu--chat-in-dsh/INSIGHT.md#research-q03)
+
+[查看完整分析](../../plugins/yinkaiyu--chat-in-dsh/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1335807482-root"></a>
 
@@ -1548,6 +1613,22 @@
 
 [查看完整分析](../../plugins/lxj5820--dsh-boot-animation/INSIGHT.md) · [返回表格](#category-index)
 
+<a id="plugin-1424119342-root"></a>
+
+## [DSH Boot Suite](../../plugins/leerolling--dsh-boot-suite/INSIGHT.md)
+
+[![GitHub ★ 212](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=212&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/LeeRolling/dsh-boot-suite) [![npm 30d 38,121](https://img.shields.io/static/v1?label=npm+30d&message=38%2C121&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-boot-suite) [![最新发布 2026-11-30](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-30&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-boot-suite)
+
+> **用途**：想定制启动及聊天外观的用户希望仍能及时操作原生宿主。
+
+> **亮点**：新增运行阶段止损，收窄主题观察并改进权限确认交互。[Q01](../../plugins/leerolling--dsh-boot-suite/INSIGHT.md#research-q01) [Q02](../../plugins/leerolling--dsh-boot-suite/INSIGHT.md#research-q02) [Q03](../../plugins/leerolling--dsh-boot-suite/INSIGHT.md#research-q03)
+
+> **思考**：计时器能否执行依赖事件循环，授权和主题效果都与宿主版本及其他插件有关。[Q01](../../plugins/leerolling--dsh-boot-suite/INSIGHT.md#research-q01) [Q02](../../plugins/leerolling--dsh-boot-suite/INSIGHT.md#research-q02) [Q03](../../plugins/leerolling--dsh-boot-suite/INSIGHT.md#research-q03)
+
+> **建议**：限制主题副作用和实际可交互时间有望降低外观定制开销，须做组合对照。[Q04](../../plugins/leerolling--dsh-boot-suite/INSIGHT.md#research-q04)
+
+[查看完整分析](../../plugins/leerolling--dsh-boot-suite/INSIGHT.md) · [返回表格](#category-index)
+
 <a id="plugin-1334682582-plugin"></a>
 
 ## [DSH Bottom Info Bar](../../plugins/songoao25--dsh-bottom-info-bar--plugin/INSIGHT.md)
@@ -1776,15 +1857,15 @@
 
 ## [DSH Codex UI](../../plugins/michengai--dsh-codex-ui/INSIGHT.md)
 
-[![npm 30d 83,113](https://img.shields.io/static/v1?label=npm+30d&message=83%2C113&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@michengai/dsh-codex-ui) [![最新发布 2026-11-29](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-29&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@michengai/dsh-codex-ui)
+[![GitHub ★ 324](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=324&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/MichengAI/dsh-codex-ui) [![npm 30d 51,055](https://img.shields.io/static/v1?label=npm+30d&message=51%2C055&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@michengai/dsh-codex-ui) [![最新发布 2026-12-07](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-07&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@michengai/dsh-codex-ui)
 
-> **用途**：个人 DSH 用户重复输入复杂提示或在窄屏查看任务，并需保留原数据范围。
+> **用途**：常用 DSH 的个人可在一个会话中找回已提交的输入，或调整工作区菜单和阅读布局。
 
-> **亮点**：[Q01](../../plugins/michengai--dsh-codex-ui/INSIGHT.md#research-q01) 给同一会话提供更直接的输入召回。[Q03](../../plugins/michengai--dsh-codex-ui/INSIGHT.md#research-q03) 布局和主题与原宿主界面协作。
+> **亮点**：输入历史在同一编辑器召回，预测可独立避让，工作区新版菜单通过宿主类型优先识别。[Q01](../../plugins/michengai--dsh-codex-ui/INSIGHT.md#research-q01) [Q02](../../plugins/michengai--dsh-codex-ui/INSIGHT.md#research-q02) [Q03](../../plugins/michengai--dsh-codex-ui/INSIGHT.md#research-q03)
 
-> **思考**：[Q02](../../plugins/michengai--dsh-codex-ui/INSIGHT.md#research-q02) 开启预测会用尚未提交的草稿。[Q03](../../plugins/michengai--dsh-codex-ui/INSIGHT.md#research-q03) 主题依赖宿主结构，版本变化需复查。
+> **思考**：预测会将未发送草稿及选取的上下文交给模型，持久历史和界面停用也不是同一个清理动作。[Q01](../../plugins/michengai--dsh-codex-ui/INSIGHT.md#research-q01) [Q02](../../plugins/michengai--dsh-codex-ui/INSIGHT.md#research-q02)
 
-> **建议**：[Q04](../../plugins/michengai--dsh-codex-ui/INSIGHT.md#research-q04) 对照仅内存历史与现有浏览器存储，检验留存范围和找回成本。
+> **建议**：短期只用内存历史或许可保留召回便利并减少残留。用重启后的记录、操作耗时和意外召回复核。[Q05](../../plugins/michengai--dsh-codex-ui/INSIGHT.md#research-q05)
 
 [查看完整分析](../../plugins/michengai--dsh-codex-ui/INSIGHT.md) · [返回表格](#category-index)
 
@@ -1824,15 +1905,15 @@
 
 ## [DSH Config Manager](../../plugins/xiajiajun516--dsh-config-manager/INSIGHT.md)
 
-[![GitHub ★ 413](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=413&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/xiajiajun516/dsh-config-manager) [![npm 30d 29,232](https://img.shields.io/static/v1?label=npm+30d&message=29%2C232&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-config-manager) [![最新发布 2026-11-22](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-22&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-config-manager)
+[![GitHub ★ 433](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=433&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/xiajiajun516/dsh-config-manager) [![npm 30d 23,003](https://img.shields.io/static/v1?label=npm+30d&message=23%2C003&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-config-manager) [![最新发布 2026-11-30](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-30&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-config-manager)
 
-> **用途**：适合更换开发设备、迁移 DSH 或从其它助手导入非敏感历史的用户。合格结果是目标可用并有逐项回读。
+> **用途**：换机或合并另一设备配置时，需要先核对会话、插件数据和普通配置，再保留可复核副本。
 
-> **亮点**：将跨机对账、文件和会话迁移纳入同一回读流程，对被扣下的分区可用远端副本保留，并为可用分区记录实际落地。[Q01](../../plugins/xiajiajun516--dsh-config-manager/INSIGHT.md#research-q01) [Q03](../../plugins/xiajiajun516--dsh-config-manager/INSIGHT.md#research-q03)
+> **亮点**：[Q01](../../plugins/xiajiajun516--dsh-config-manager/INSIGHT.md#research-q01) 与 [Q03](../../plugins/xiajiajun516--dsh-config-manager/INSIGHT.md#research-q03) 支持的增量是从扫描、声明归属和独立选区到受守卫的恢复与同步，把原先分散的对账判断留在可追溯工具中。
 
-> **思考**：无摘要报告可能同时显示结构未变及内容未知。路径过滤仅能阻止已识别的敏感形态，远端索引失败也不必然阻止后续推送。[Q01](../../plugins/xiajiajun516--dsh-config-manager/INSIGHT.md#research-q01) [Q03](../../plugins/xiajiajun516--dsh-config-manager/INSIGHT.md#research-q03)
+> **思考**：[Q01](../../plugins/xiajiajun516--dsh-config-manager/INSIGHT.md#research-q01) 表明声明认可和外部路径实际可达有分别，[Q02](../../plugins/xiajiajun516--dsh-config-manager/INSIGHT.md#research-q02) 的扫描范围须人工抽查，[Q03](../../plugins/xiajiajun516--dsh-config-manager/INSIGHT.md#research-q03) 的不可读保护不覆盖所有索引及强制场景。
 
-> **建议**：并列文件阻止、内容未知、目标已校验及远端沿用证据，可能减少将部分落地当作完成的误判。[Q04](../../plugins/xiajiajun516--dsh-config-manager/INSIGHT.md#research-q04)
+> **建议**：[Q04](../../plugins/xiajiajun516--dsh-config-manager/INSIGHT.md#research-q04) 提议把每分区的覆盖、内容未知、盘面回读和远端继承关联到同一回执，以固定样本测试是否减少错迁。
 
 [查看完整分析](../../plugins/xiajiajun516--dsh-config-manager/INSIGHT.md) · [返回表格](#category-index)
 
@@ -2236,6 +2317,22 @@
 
 [查看完整分析](../../plugins/breeze136--dsh-kb-rag--npm-package/INSIGHT.md) · [返回表格](#category-index)
 
+<a id="plugin-1444996846-root"></a>
+
+## [DSH Language Bridge](../../plugins/tonyzdev--dsh-language-bridge/INSIGHT.md)
+
+[![GitHub ★ 60](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=60&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/tonyzdev/dsh-language-bridge)
+
+> **用途**：跨语言开发者用熟悉语言和配置的工作语言连续完成 DSH 任务。
+
+> **亮点**：[Q01](../../plugins/tonyzdev--dsh-language-bridge/INSIGHT.md#research-q01) 在请求之前和回复渲染中接入同一规则，同时保留原文视图。
+
+> **思考**：[Q02](../../plugins/tonyzdev--dsh-language-bridge/INSIGHT.md#research-q02) 保护段不保证整条语义，[Q03](../../plugins/tonyzdev--dsh-language-bridge/INSIGHT.md#research-q03) 译文服务和主模型分别产生请求。
+
+> **建议**：[Q04](../../plugins/tonyzdev--dsh-language-bridge/INSIGHT.md#research-q04) 同一模型对照自动和手工译文，核对语义、时间与额外用量。
+
+[查看完整分析](../../plugins/tonyzdev--dsh-language-bridge/INSIGHT.md) · [返回表格](#category-index)
+
 <a id="plugin-1378097401-dsh-live2d-pet"></a>
 
 ## [DSH Live2D Pet](../../plugins/a8chann--dsh-pet-live2d--dsh-live2d-pet/INSIGHT.md)
@@ -2395,6 +2492,22 @@
 > **建议**：比较独立受控模型清单与人工配置的请求、费用和恢复正确性，见 [Q04](../../plugins/aicivilization--dsh-model/INSIGHT.md#research-q04)。
 
 [查看完整分析](../../plugins/aicivilization--dsh-model/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1445875575-root"></a>
+
+## [DSH Music Panel](../../plugins/aliboder--dsh-music-panel/INSIGHT.md)
+
+[![GitHub ★ 51](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=51&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Aliboder/dsh-music-panel) [![npm 30d 35,450](https://img.shields.io/static/v1?label=npm+30d&message=35%2C450&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-music-panel) [![最新发布 2026-12-05](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-05&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-music-panel)
+
+> **用途**：工作期间播放本地和自建曲库，同时在 DSH 控制播放。
+
+> **亮点**：[Q01](../../plugins/aliboder--dsh-music-panel/INSIGHT.md#research-q01) 把多个来源与同一队列、Web 面板和实际控制组合。
+
+> **思考**：[Q02](../../plugins/aliboder--dsh-music-panel/INSIGHT.md#research-q02) 控制已收到、已取得流和设备出声各有独立条件。[Q03](../../plugins/aliboder--dsh-music-panel/INSIGHT.md#research-q03) 登录与本机资料管理仍需核查。
+
+> **建议**：[Q04](../../plugins/aliboder--dsh-music-panel/INSIGHT.md#research-q04) 在同一列表测切换和出声，检验界面收益是否抵消排错。
+
+[查看完整分析](../../plugins/aliboder--dsh-music-panel/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1344704364-root"></a>
 
@@ -2556,6 +2669,22 @@
 
 [查看完整分析](../../plugins/zai-g--dsh-preset-workshop/INSIGHT.md) · [返回表格](#category-index)
 
+<a id="plugin-1439987555-root"></a>
+
+## [DSH Profile Stats](../../plugins/lovenndme--dsh-profile-stats/INSIGHT.md)
+
+[![GitHub ★ 59](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=59&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Lovenndme/dsh-profile-stats) [![npm 30d 5,047](https://img.shields.io/static/v1?label=npm+30d&message=5%2C047&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-profile-stats) [![最新发布 2026-11-17](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-17&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-profile-stats)
+
+> **用途**：个人需要解释哪些 DSH 项目和供应商占用量较大。
+
+> **亮点**：[Q01](../../plugins/lovenndme--dsh-profile-stats/INSIGHT.md#research-q01) 用同一日期快照聚合不同供应商和项目。[Q03](../../plugins/lovenndme--dsh-profile-stats/INSIGHT.md#research-q03) 跨刷新保留历史折叠数据。
+
+> **思考**：[Q02](../../plugins/lovenndme--dsh-profile-stats/INSIGHT.md#research-q02) 日志计数与估算费用各有边界，缺价和旧日志口径需要明辨。
+
+> **建议**：[Q04](../../plugins/lovenndme--dsh-profile-stats/INSIGHT.md#research-q04) 同日期对照原日志、面板与实际账单，检查能否更快定位异常。
+
+[查看完整分析](../../plugins/lovenndme--dsh-profile-stats/INSIGHT.md) · [返回表格](#category-index)
+
 <a id="plugin-1350342847-root"></a>
 
 ## [DSH Prompt Enhance 草稿辅助](../../plugins/rongxingda--dsh-prompt-enhance/INSIGHT.md)
@@ -2700,6 +2829,22 @@
 
 [查看完整分析](../../plugins/blank-not-black--dsh-remote/INSIGHT.md) · [返回表格](#category-index)
 
+<a id="plugin-1433957989-root"></a>
+
+## [DSH Roost](../../plugins/roost-qq--dsh-roost/INSIGHT.md)
+
+[![GitHub ★ 58](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=58&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/roost-qq/dsh-roost) [![npm 30d 16,680](https://img.shields.io/static/v1?label=npm+30d&message=16%2C680&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-roost) [![最新发布 2026-12-05](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-05&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-roost)
+
+> **用途**：已管理 QQ 机器人的用户需要在 DSH 处理一个私聊或群组，并核验真实回复。
+
+> **亮点**：[Q01](../../plugins/roost-qq--dsh-roost/INSIGHT.md#research-q01) QQ 到 DSH 的持久会话桥。[Q02](../../plugins/roost-qq--dsh-roost/INSIGHT.md#research-q02) 对话权限与平台送达的不同状态在宿主可查。
+
+> **思考**：[Q02](../../plugins/roost-qq--dsh-roost/INSIGHT.md#research-q02) 工具权和平台回执都要从实际路径核对，[Q03](../../plugins/roost-qq--dsh-roost/INSIGHT.md#research-q03) 留存与认证依赖部署。
+
+> **建议**：[Q04](../../plugins/roost-qq--dsh-roost/INSIGHT.md#research-q04) 同一个测试聊天对照重启前后连接和状态可解释性。
+
+[查看完整分析](../../plugins/roost-qq--dsh-roost/INSIGHT.md) · [返回表格](#category-index)
+
 <a id="plugin-1441851226-root"></a>
 
 ## [DSH See Now](../../plugins/saos-3624--dsh-see-now/INSIGHT.md)
@@ -2811,6 +2956,22 @@
 > **建议**：[Q03](../../plugins/william-jin-cmu--dsh-stickers/INSIGHT.md#research-q03) 个人聊天的轻量表达更方便。
 
 [查看完整分析](../../plugins/william-jin-cmu--dsh-stickers/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1463871504-root"></a>
+
+## [DSH Sweeper](../../plugins/dushiqi1987--dsh-sweeper/INSIGHT.md)
+
+[![GitHub ★ 104](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=104&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Dushiqi1987/dsh-sweeper) [![npm 30d 16,703](https://img.shields.io/static/v1?label=npm+30d&message=16%2C703&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-sweeper) [![最新发布 2026-12-10](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-10&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-sweeper)
+
+> **用途**：频繁用 DSH 生成临时脚本、工具长输出或缓存文件的用户，可按来源会话和后续使用线索排查哪些对象还能丢弃。
+
+> **亮点**：[Q01](../../plugins/dushiqi1987--dsh-sweeper/INSIGHT.md#research-q01) 与 [Q02](../../plugins/dushiqi1987--dsh-sweeper/INSIGHT.md#research-q02) 支持的贡献是把会话账本、文件状态复核和批次回收放在同一设置入口，帮助用户按产生及使用上下文核对产物。
+
+> **思考**：[Q02](../../plugins/dushiqi1987--dsh-sweeper/INSIGHT.md#research-q02) 和 [Q03](../../plugins/dushiqi1987--dsh-sweeper/INSIGHT.md#research-q03) 显示，模型复核默认可移动静态安全档中的部分文件；移动与逐项记录之间也存在故障窗口。结果仍需核对回收记录和实际内容。
+
+> **建议**：[Q05](../../plugins/dushiqi1987--dsh-sweeper/INSIGHT.md#research-q05) 提出先写逐项移动意图再登记结果的待验证设计，用可丢弃文件比较无法归位的对象与额外写入代价。
+
+[查看完整分析](../../plugins/dushiqi1987--dsh-sweeper/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1336229928-root"></a>
 
@@ -3052,6 +3213,22 @@
 
 [查看完整分析](../../plugins/elysia395--dsh-wallpaper-engine/INSIGHT.md) · [返回表格](#category-index)
 
+<a id="plugin-1440879963-root"></a>
+
+## [DSH Watch Together](../../plugins/saos-3624--dsh-watch-together/INSIGHT.md)
+
+[![GitHub ★ 67](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=67&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/SAOS-3624/dsh-watch-together) [![npm 30d 12,426](https://img.shields.io/static/v1?label=npm+30d&message=12%2C426&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-watch-together) [![最新发布 2026-11-25](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-25&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-watch-together)
+
+> **用途**：希望与 DSH 同步观看视频并听短评论的用户。
+
+> **亮点**：[Q01](../../plugins/saos-3624--dsh-watch-together/INSIGHT.md#research-q01) 源时间、画面和字幕按分段交付，同会话可以接收短评论。
+
+> **思考**：[Q02](../../plugins/saos-3624--dsh-watch-together/INSIGHT.md#research-q02) 位置过期、暂停和字幕缺失会使评论同步退化。[Q03](../../plugins/saos-3624--dsh-watch-together/INSIGHT.md#research-q03) 语音和采集各有外部依赖。
+
+> **建议**：[Q04](../../plugins/saos-3624--dsh-watch-together/INSIGHT.md#research-q04) 固定素材检查自动分段是否减少交互并维持时间与内容边界。
+
+[查看完整分析](../../plugins/saos-3624--dsh-watch-together/INSIGHT.md) · [返回表格](#category-index)
+
 <a id="plugin-1340657858-root"></a>
 
 ## [DSH Watcher](../../plugins/aa2246740--dsh-watcher/INSIGHT.md)
@@ -3152,15 +3329,15 @@
 
 ## [DSH World](../../plugins/chenkezhen480--dsh-world/INSIGHT.md)
 
-[![GitHub ★ 538](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=538&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/chenkezhen480/dsh-world) [![npm 30d 17,897](https://img.shields.io/static/v1?label=npm+30d&message=17%2C897&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-world) [![最新发布 2026-12-01](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-01&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-world)
+[![GitHub ★ 628](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=628&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/chenkezhen480/dsh-world) [![npm 30d 20,030](https://img.shields.io/static/v1?label=npm+30d&message=20%2C030&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-world) [![最新发布 2026-12-04](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-04&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-world)
 
-> **用途**：希望让隔离测试角色跨多次 DSH 会话保留设定和事件的使用者。
+> **用途**：希望角色跨会话保留虚构人物背景并按计划进行提醒的个人使用者。
 
-> **亮点**：将有原话出处的记忆与角色的定时工作组织为同一宿主工作区，保留两个可分别核对的过程。[Q01](../../plugins/chenkezhen480--dsh-world/INSIGHT.md#research-q01) [Q02](../../plugins/chenkezhen480--dsh-world/INSIGHT.md#research-q02)
+> **亮点**：允许分别调整笔记和近期对话；应用设置、压缩及提醒各有状态。[Q01](../../plugins/chenkezhen480--dsh-world/INSIGHT.md#research-q01) [Q02](../../plugins/chenkezhen480--dsh-world/INSIGHT.md#research-q02) [Q03](../../plugins/chenkezhen480--dsh-world/INSIGHT.md#research-q03)
 
-> **思考**：闹钟到期、宿主接收和处理完成是不同状态。工作区归档、外部接入和停用边界仍须独立检查。[Q02](../../plugins/chenkezhen480--dsh-world/INSIGHT.md#research-q02) [Q03](../../plugins/chenkezhen480--dsh-world/INSIGHT.md#research-q03)
+> **思考**：摘要完成、表面替换、提醒交接和用户看到消息分别需要核查，外部模块也有独立权限。[Q02](../../plugins/chenkezhen480--dsh-world/INSIGHT.md#research-q02) [Q03](../../plugins/chenkezhen480--dsh-world/INSIGHT.md#research-q03) [Q04](../../plugins/chenkezhen480--dsh-world/INSIGHT.md#research-q04)
 
-> **建议**：将活动计划、接收、进入步骤和用户看见分成可检查的时间，比较故障排查会不会缩短。[Q04](../../plugins/chenkezhen480--dsh-world/INSIGHT.md#research-q04)
+> **建议**：分开报告近期原文和活动进度，可能降低隔离角色的回查与故障定位时间。[Q04](../../plugins/chenkezhen480--dsh-world/INSIGHT.md#research-q04)
 
 [查看完整分析](../../plugins/chenkezhen480--dsh-world/INSIGHT.md) · [返回表格](#category-index)
 
@@ -3276,6 +3453,22 @@
 
 [查看完整分析](../../plugins/junnanlys--dsh-layered-memory/INSIGHT.md) · [返回表格](#category-index)
 
+<a id="plugin-1380798383-root"></a>
+
+## [DSH 启动屏](../../plugins/6shenhonghong9--dsh-startup-screen/INSIGHT.md)
+
+[![GitHub ★ 910](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=910&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/6shenhonghong9/dsh-startup-screen)
+
+> **用途**：希望在个人 DSH profile 用名称、主题和声音作为开场的用户，可据设置控制播放与跳过，确认结束后仍能进入宿主界面。
+
+> **亮点**：[Q01](../../plugins/6shenhonghong9--dsh-startup-screen/INSIGHT.md#research-q01) 开场样式、声音与身份文案可在宿主设置中调整。[Q02](../../plugins/6shenhonghong9--dsh-startup-screen/INSIGHT.md#research-q02) 本版给直接子节点的浮层增加模糊排除和启动标记，便于组合展示。
+
+> **思考**：[Q02](../../plugins/6shenhonghong9--dsh-startup-screen/INSIGHT.md#research-q02) 浮层管理器返回的注销句柄会被后续初始化清空。启动标记仍会移除，管理器层是否残留取决于组合实现，尚未实测。
+
+> **建议**：[Q05](../../plugins/6shenhonghong9--dsh-startup-screen/INSIGHT.md#research-q05) 在正常揭幕、跳过、销毁和重播各自核对成对调用，可检验浮层管理器是否实际收到注销通知。
+
+[查看完整分析](../../plugins/6shenhonghong9--dsh-startup-screen/INSIGHT.md) · [返回表格](#category-index)
+
 <a id="plugin-1333755311-root"></a>
 
 ## [DSH 大肥鱼桌面伴侣](../../plugins/qcytsn--dsh-dafeiyu/INSIGHT.md)
@@ -3291,6 +3484,22 @@
 > **建议**：未验证假设：显示事件时间及过期状态可减少停滞误判，须对照通知测察觉、误报和干扰。[Q05](../../plugins/qcytsn--dsh-dafeiyu/INSIGHT.md#research-q05)
 
 [查看完整分析](../../plugins/qcytsn--dsh-dafeiyu/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1450373057-root"></a>
+
+## [DSH 工作区资源管理器](../../plugins/tm5452--dsh-workspace-explorer/INSIGHT.md)
+
+[![GitHub ★ 55](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=55&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/tm5452/dsh-workspace-explorer) [![npm 30d 6,997](https://img.shields.io/static/v1?label=npm+30d&message=6%2C997&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-workspace-explorer) [![最新发布 2026-12-02](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-02&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-workspace-explorer)
+
+> **用途**：在 DSH 对话期间需查文档或本地媒体。
+
+> **亮点**：[Q01](../../plugins/tm5452--dsh-workspace-explorer/INSIGHT.md#research-q01) 与 [Q02](../../plugins/tm5452--dsh-workspace-explorer/INSIGHT.md#research-q02) 能在会话旁读取文件并保留预览身份。
+
+> **思考**：[Q03](../../plugins/tm5452--dsh-workspace-explorer/INSIGHT.md#research-q03) 的本地权限和主动引用需分开，[Q02](../../plugins/tm5452--dsh-workspace-explorer/INSIGHT.md#research-q02) 不能用队列代替事务。
+
+> **建议**：[Q04](../../plugins/tm5452--dsh-workspace-explorer/INSIGHT.md#research-q04) 用路径、工作区、版本和引用范围提示测试误选。
+
+[查看完整分析](../../plugins/tm5452--dsh-workspace-explorer/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1418874781-root"></a>
 
@@ -3708,22 +3917,6 @@
 
 [查看完整分析](../../plugins/diag5--dsh-better-input/INSIGHT.md) · [返回表格](#category-index)
 
-<a id="plugin-1423566397-root"></a>
-
-## [dsh-bili-whale](../../plugins/alterssss--dsh-bili-whale/INSIGHT.md)
-
-[![GitHub ★ 616](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=616&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Alterssss/dsh-bili-whale)
-
-> **用途**：愿配置专用账号并审核内容/互动的个人用户，希望形成持续兴趣阅读与留档。
-
-> **亮点**：将持续会话/人设、作息、内容工具与流量/未知发送保护组合；真正工程亮点是跨进程预算预留、未知不重发和账号草稿绑定，不是“真看懂”或拟人意识。[Q01](../../plugins/alterssss--dsh-bili-whale/INSIGHT.md#research-q01) [Q02](../../plugins/alterssss--dsh-bili-whale/INSIGHT.md#research-q02) [Q04](../../plugins/alterssss--dsh-bili-whale/INSIGHT.md#research-q04)
-
-> **思考**：文档/Host/tool默认与预算承诺不统一，不能按README猜新装保守状态；prompt投递不是业务完成，dry/go旗标不是可信人审，code0也不等公开送达。[Q03](../../plugins/alterssss--dsh-bili-whale/INSIGHT.md#research-q03) [Q05](../../plugins/alterssss--dsh-bili-whale/INSIGHT.md#research-q05)
-
-> **建议**：未验证统一版本化有效配置和分层任务收据，分计划/投递/执行/提交未知/公开，绑定账号目标/批准与rpid；新旧配置、慢prompt/重启/回执丢矩阵任一分叉或重复即否定，再比较人工复核收益。[Q07](../../plugins/alterssss--dsh-bili-whale/INSIGHT.md#research-q07)
-
-[查看完整分析](../../plugins/alterssss--dsh-bili-whale/INSIGHT.md) · [返回表格](#category-index)
-
 <a id="plugin-1422328385-root"></a>
 
 ## [dsh-boo550wt-animation](../../plugins/456erddgr--dsh-boo550wt-animation/INSIGHT.md)
@@ -3755,38 +3948,6 @@
 > **建议**：未验证假设是按首帧和进度区分状态，以无进度时长守护播放并在设置未知时先不播，可减少误关和意外播放；用正常/故障素材对照误关、最长遮挡和偏好违背，复杂度不值则保留短片范围。见[Q05](../../plugins/nativedog1--dsh-boot-animation/INSIGHT.md#research-q05)。
 
 [查看完整分析](../../plugins/nativedog1--dsh-boot-animation/INSIGHT.md) · [返回表格](#category-index)
-
-<a id="plugin-1424119342-root"></a>
-
-## [dsh-boot-suite](../../plugins/leerolling--dsh-boot-suite/INSIGHT.md)
-
-[![GitHub ★ 200](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=200&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/LeeRolling/dsh-boot-suite) [![npm 30d 44,085](https://img.shields.io/static/v1?label=npm+30d&message=44%2C085&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-boot-suite) [![最新发布 2026-11-28](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-28&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-boot-suite)
-
-> **用途**：已有本机 DSH 的个人用户想让冷启动和聊天背景各自可配置，[Q01](../../plugins/leerolling--dsh-boot-suite/INSIGHT.md#research-q01) 的成功判据是跳过后仍可使用聊天。
-
-> **亮点**：[Q01](../../plugins/leerolling--dsh-boot-suite/INSIGHT.md#research-q01) 证实一包集成首屏和背景，两个配置仍独立。[Q02](../../plugins/leerolling--dsh-boot-suite/INSIGHT.md#research-q02) 的主题重判和收尾条件使外观设置具备可退出的工程基础。
-
-> **思考**：[Q03](../../plugins/leerolling--dsh-boot-suite/INSIGHT.md#research-q03) 显示两类管理入口对连接权限缺失的处理不同，Windows 更新回执亦不代表新版本已应用。常用环境采用前须分别核对。
-
-> **建议**：[Q04](../../plugins/leerolling--dsh-boot-suite/INSIGHT.md#research-q04) 提出以轻量默认外观和可观测退路换取更短冷启动。通过同机交替比较，若出现输入还原失败或持续维护负担，则推翻。
-
-[查看完整分析](../../plugins/leerolling--dsh-boot-suite/INSIGHT.md) · [返回表格](#category-index)
-
-<a id="plugin-1324996099-packages-browser-bridge-browser"></a>
-
-## [dsh-bridge-browser](../../plugins/omdsh-dev--dsh-browser--packages-browser-bridge-browser/INSIGHT.md)
-
-[![GitHub ★ 987](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=987&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/omdsh-dev/dsh-browser)
-
-> **用途**：这是 DSH 的原生 Host 桥插件，负责让浏览器扩展在侧栏进行会话，并将模型的浏览器工具调用送到用户明确控制的标签页。适合已有登录状态、需要在会话中查看页面并完成可核查操作的 DSH 用户。合格结果是目标标签正确、实际网页结果可回读；出现工具回复或会话消息并不等于业务操作办结。
-
-> **亮点**：[Q01](../../plugins/omdsh-dev--dsh-browser--packages-browser-bridge-browser/INSIGHT.md#research-q01)、[Q03](../../plugins/omdsh-dev--dsh-browser--packages-browser-bridge-browser/INSIGHT.md#research-q03)、[Q04](../../plugins/omdsh-dev--dsh-browser--packages-browser-bridge-browser/INSIGHT.md#research-q04)支持桥把现有登录页面与DSH会话连接起来，按能力暴露工具、图像附件和首消息前权限选择。相对复制网页有可解释交接增量；没有独立节时/业务成功数据。
-
-> **思考**：[Q02](../../plugins/omdsh-dev--dsh-browser--packages-browser-bridge-browser/INSIGHT.md#research-q02)、[Q03](../../plugins/omdsh-dev--dsh-browser--packages-browser-bridge-browser/INSIGHT.md#research-q03)表明本地免token信任Chrome扩展来源类别，Host调用使用owner身份，不是唯一扩展/多用户隔离。超时或连接替换可能发生在网页动作之后，取消不是回滚；重试前必须核真实页面。
-
-> **建议**：[Q06](../../plugins/omdsh-dev--dsh-browser--packages-browser-bridge-browser/INSIGHT.md#research-q06)提出未验证的高副作用动作凭证与重连只读核对，区分已派发/未知后再重试；测试站点比较重复提交与恢复耗时，无净收益就收窄或放弃，不计当前已有贡献。
-
-[查看完整分析](../../plugins/omdsh-dev--dsh-browser--packages-browser-bridge-browser/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1335928912-root"></a>
 
@@ -6076,22 +6237,6 @@
 
 [查看完整分析](../../plugins/863683348--dsh-starter-zh/INSIGHT.md) · [返回表格](#category-index)
 
-<a id="plugin-1380798383-root"></a>
-
-## [dsh-startup-screen](../../plugins/6shenhonghong9--dsh-startup-screen/INSIGHT.md)
-
-[![GitHub ★ 666](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=666&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/6shenhonghong9/dsh-startup-screen)
-
-> **用途**：用户希望自定义 DSH 打开时的视觉与声音体验。
-
-> **亮点**：[Q01](../../plugins/6shenhonghong9--dsh-startup-screen/INSIGHT.md#research-q01) 提供可配置开场，[Q02](../../plugins/6shenhonghong9--dsh-startup-screen/INSIGHT.md#research-q02) 接入宿主首屏与设置。
-
-> **思考**：[Q03](../../plugins/6shenhonghong9--dsh-startup-screen/INSIGHT.md#research-q03) 默认交互和声音可能增加负担，信任检查缺失时该层放行，兜底不等于覆盖所有卡死。
-
-> **建议**：[Q05](../../plugins/6shenhonghong9--dsh-startup-screen/INSIGHT.md#research-q05) 假设展示启动负担与未知可帮助用户选择；未验证。
-
-[查看完整分析](../../plugins/6shenhonghong9--dsh-startup-screen/INSIGHT.md) · [返回表格](#category-index)
-
 <a id="plugin-1419280266-root"></a>
 
 ## [dsh-startup-secret](../../plugins/huzhengcai471-crypto--dsh-startup-secret/INSIGHT.md)
@@ -7740,19 +7885,51 @@
 
 [查看完整分析](../../plugins/gezi-wen--sage-mem/INSIGHT.md) · [返回表格](#category-index)
 
+<a id="plugin-1442623382-plugin-dsh-sedimem"></a>
+
+## [Sedimem 记忆中心](../../plugins/old-friends-gathering--sedimem--plugin-dsh-sedimem/INSIGHT.md)
+
+[![GitHub ★ 101](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=101&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Old-Friends-Gathering/sedimem)
+
+> **用途**：已在本机维护 Sedimem 分库的 DSH 使用者，可在侧栏检查近期变化、冲突或条目来源，并核对当前观察台连接。
+
+> **亮点**：[Q01](../../plugins/old-friends-gathering--sedimem--plugin-dsh-sedimem/INSIGHT.md#research-q01) 和 [Q02](../../plugins/old-friends-gathering--sedimem--plugin-dsh-sedimem/INSIGHT.md#research-q02) 的明确增量是在 DSH 内显示同一观察台，并让用户有外部服务与内嵌兜底两个入口，可按当前分库观察治理状态。
+
+> **思考**：[Q03](../../plugins/old-friends-gathering--sedimem--plugin-dsh-sedimem/INSIGHT.md#research-q03) 显示，固定内嵌入口显式开启写能力，文档只读描述不足以判断实际权限。可选提示上下文也会影响模型所见资料，需分别检查当前配置。
+
+> **建议**：[Q05](../../plugins/old-friends-gathering--sedimem--plugin-dsh-sedimem/INSIGHT.md#research-q05) 提出在模式切换后绑定源和有效写模式的摘要，尝试减少只凭健康灯判断配置的错误。需用合成数据对照现有 UI。
+
+[查看完整分析](../../plugins/old-friends-gathering--sedimem--plugin-dsh-sedimem/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1452561347-root"></a>
+
+## [Session Unfold](../../plugins/yornii--dsh-session-unfold/INSIGHT.md)
+
+[![GitHub ★ 71](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=71&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Yornii/dsh-session-unfold) [![npm 30d 1,012](https://img.shields.io/static/v1?label=npm+30d&message=1%2C012&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@yornni/dsh-session-unfold) [![最新发布 2026-11-27](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-27&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@yornni/dsh-session-unfold)
+
+> **用途**：同时运行多条 DSH 会话的个人或开发者，需要识别暂停等待回应的会话并处理具体动作。
+
+> **亮点**：[Q01](../../plugins/yornii--dsh-session-unfold/INSIGHT.md#research-q01) 将近期消息与状态聚合在多会话界面。[Q02](../../plugins/yornii--dsh-session-unfold/INSIGHT.md#research-q02) 复用会话交互和共享草稿，让用户在相应卡片处理有限的写操作。
+
+> **思考**：[Q01](../../plugins/yornii--dsh-session-unfold/INSIGHT.md#research-q01) 状态标签源于运行或未读标志。[Q02](../../plugins/yornii--dsh-session-unfold/INSIGHT.md#research-q02) 并发编辑、附件预览和计划审阅仍有限制。[Q03](../../plugins/yornii--dsh-session-unfold/INSIGHT.md#research-q03) 依赖的永久删除是独立命令且可部分成功。
+
+> **建议**：[Q04](../../plugins/yornii--dsh-session-unfold/INSIGHT.md#research-q04) 对照原侧栏和大屏巡检一组有参考答案的会话，检验少切换能否带来更快处理且维持准确率。
+
+[查看完整分析](../../plugins/yornii--dsh-session-unfold/INSIGHT.md) · [返回表格](#category-index)
+
 <a id="plugin-1374986657-root"></a>
 
-## [StudyMate](../../plugins/miaotofu01--study-mate/INSIGHT.md)
+## [Study Mate](../../plugins/miaotofu01--study-mate/INSIGHT.md)
 
-[![GitHub ★ 1,588](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=1%2C588&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Miaotofu01/Study-Mate) [![npm 30d 7,451](https://img.shields.io/static/v1?label=npm+30d&message=7%2C451&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@yunmiao/studymate) [![最新发布 2026-11-25](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-25&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@yunmiao/studymate)
+[![GitHub ★ 1,648](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=1%2C648&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Miaotofu01/Study-Mate) [![npm 30d 6,507](https://img.shields.io/static/v1?label=npm+30d&message=6%2C507&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@yunmiao/studymate) [![最新发布 2026-11-25](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-25&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@yunmiao/studymate)
 
-> **用途**：[Q01](../../plugins/miaotofu01--study-mate/INSIGHT.md#research-q01) 自学一课并保留笔记和答疑过程
+> **用途**：自学数学或计算机课程的人可在 DSH 学习预设中安排一课、阅读、作答，再用宿主会话追问。
 
-> **亮点**：[Q01](../../plugins/miaotofu01--study-mate/INSIGHT.md#research-q01) 在同一学习入口整理资源、笔记及课程
+> **亮点**：把课程、作答和真实答疑会话接进同一学习流程。学习预设限定工具作用域，独立笔记保存时可观察到版本冲突。[Q01](../../plugins/miaotofu01--study-mate/INSIGHT.md#research-q01) [Q03](../../plugins/miaotofu01--study-mate/INSIGHT.md#research-q03)
 
-> **思考**：[Q02](../../plugins/miaotofu01--study-mate/INSIGHT.md#research-q02) 笔记冲突和课件掌握均需验收，实验另有运行边界
+> **思考**：直接目标有真实路径校验，按节点读取题库的派生文件未执行同等校验。只对受控学习目录采用该功能；实验需单独确认宿主隔离，课程导出也不能代替独立笔记备份。[Q02](../../plugins/miaotofu01--study-mate/INSIGHT.md#research-q02) [Q05](../../plugins/miaotofu01--study-mate/INSIGHT.md#research-q05)
 
-> **建议**：[Q03](../../plugins/miaotofu01--study-mate/INSIGHT.md#research-q03) 同等时长下，原位整理降低切换，有益于未见题成绩
+> **建议**：材料与答疑原位连接可能减少切换并让复习更连续。用相同努力和未见题复测比较，若只增加答疑轮次或没有学习收益，则暂缓采用。[Q05](../../plugins/miaotofu01--study-mate/INSIGHT.md#research-q05)
 
 [查看完整分析](../../plugins/miaotofu01--study-mate/INSIGHT.md) · [返回表格](#category-index)
 
@@ -8156,6 +8333,22 @@
 
 [查看完整分析](../../plugins/12we21--cute-fat-fish-pet--src/INSIGHT.md) · [返回表格](#category-index)
 
+<a id="plugin-1431864297-root"></a>
+
+## [大肥鱼 Life](../../plugins/minedalang--dsh-dafeiyu-life/INSIGHT.md)
+
+[![GitHub ★ 59](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=59&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/minedalang/dsh-dafeiyu-life) [![npm 30d 8,312](https://img.shields.io/static/v1?label=npm+30d&message=8%2C312&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-dafeiyu-life) [![最新发布 2026-12-03](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-03&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-dafeiyu-life)
+
+> **用途**：希望在主 DSH 会话中延续角色与经历，且要核对材料和实际结果的个人。
+
+> **亮点**：[Q01](../../plugins/minedalang--dsh-dafeiyu-life/INSIGHT.md#research-q01) 把 DSH 会话和记忆协调起来。[Q02](../../plugins/minedalang--dsh-dafeiyu-life/INSIGHT.md#research-q02) 通过技术回执区分角色选择与实际动作。
+
+> **思考**：[Q02](../../plugins/minedalang--dsh-dafeiyu-life/INSIGHT.md#research-q02) 启动和回执之间还有平台状态。[Q03](../../plugins/minedalang--dsh-dafeiyu-life/INSIGHT.md#research-q03) 忘记与资料副本清除边界各自不同。
+
+> **建议**：[Q04](../../plugins/minedalang--dsh-dafeiyu-life/INSIGHT.md#research-q04) 对照同一批合成经历，测原文归属、权限变化和未知回执是否容易核验。
+
+[查看完整分析](../../plugins/minedalang--dsh-dafeiyu-life/INSIGHT.md) · [返回表格](#category-index)
+
 <a id="plugin-1196157387-packages-dsh-madara-pixel-pet"></a>
 
 ## [宇智波斑像素桌宠](../../plugins/bosskrabs--product--packages-dsh-madara-pixel-pet/INSIGHT.md)
@@ -8220,6 +8413,22 @@
 
 [查看完整分析](../../plugins/witherwithwinter--deepseek-balance-whale-widget-bowl/INSIGHT.md) · [返回表格](#category-index)
 
+<a id="plugin-1431256896-root"></a>
+
+## [抖音日常](../../plugins/kdcadmin--dsh_douyin_tools/INSIGHT.md)
+
+[![GitHub ★ 54](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=54&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/kdcadmin/dsh_douyin_tools)
+
+> **用途**：个人希望以简报减少进入社交平台反复筛选内容的时间。
+
+> **亮点**：按日和分轮编排候选、报告及带确认的账号动作。[Q01](../../plugins/kdcadmin--dsh_douyin_tools/INSIGHT.md#research-q01) [Q02](../../plugins/kdcadmin--dsh_douyin_tools/INSIGHT.md#research-q02)
+
+> **思考**：报告和平台回执各有含义，功能关闭与实际资料退出还需复核。[Q02](../../plugins/kdcadmin--dsh_douyin_tools/INSIGHT.md#research-q02) [Q03](../../plugins/kdcadmin--dsh_douyin_tools/INSIGHT.md#research-q03)
+
+> **建议**：只核对少量公开候选的摘要可能省浏览时间，以准确度和实际操作成本验证。[Q03](../../plugins/kdcadmin--dsh_douyin_tools/INSIGHT.md#research-q03)
+
+[查看完整分析](../../plugins/kdcadmin--dsh_douyin_tools/INSIGHT.md) · [返回表格](#category-index)
+
 <a id="plugin-1377874436-root"></a>
 
 ## [掌上 DSH](../../plugins/dingchenhui0618-arch--dsh-in-hand/INSIGHT.md)
@@ -8235,6 +8444,22 @@
 > **建议**：[Q06](../../plugins/dingchenhui0618-arch--dsh-in-hand/INSIGHT.md#research-q06) 的未验证假设是把准入、在线认领和消息提交分别做成持久授权、可失效租约与稳定请求id状态契约。以清cookie/重启后撤销仍生效、断连后只交还一次、丢回执重试不重复消息为判据，同时记录移动网络误中断；若仍可匿名写入或重复执行便推翻充分性。它需要宿主/中继协作，属于未来设计而非已有贡献。
 
 [查看完整分析](../../plugins/dingchenhui0618-arch--dsh-in-hand/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1445086194-root"></a>
+
+## [星汐](../../plugins/yuuyuko-uu--dsh-xingxi/INSIGHT.md)
+
+[![GitHub ★ 67](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=67&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Yuuyuko-uu/dsh-xingxi) [![npm 30d 19,061](https://img.shields.io/static/v1?label=npm+30d&message=19%2C061&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-xingxi) [![最新发布 2026-11-25](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-25&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-xingxi)
+
+> **用途**：使用 DSH 长会话并已留有档案的用户，需要找到日期、原话与来源。
+
+> **亮点**：[Q01](../../plugins/yuuyuko-uu--dsh-xingxi/INSIGHT.md#research-q01) 将档案结构和显式检索接入 DSH。[Q02](../../plugins/yuuyuko-uu--dsh-xingxi/INSIGHT.md#research-q02) 历史整理另外保存按日原文。
+
+> **思考**：[Q02](../../plugins/yuuyuko-uu--dsh-xingxi/INSIGHT.md#research-q02) 今日已发不能证明日记写成。[Q03](../../plugins/yuuyuko-uu--dsh-xingxi/INSIGHT.md#research-q03) 编辑和模型调用有各自的资料边界。
+
+> **建议**：[Q04](../../plugins/yuuyuko-uu--dsh-xingxi/INSIGHT.md#research-q04) 同样资料对照图和文本搜索，核对时间和来源准确度。
+
+[查看完整分析](../../plugins/yuuyuko-uu--dsh-xingxi/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1336016639-root"></a>
 
@@ -8252,6 +8477,22 @@
 
 [查看完整分析](../../plugins/baihejiangnan--dsh-session-context-menu/INSIGHT.md) · [返回表格](#category-index)
 
+<a id="plugin-1431551412-root"></a>
+
+## [游戏日常代理](../../plugins/gychen-nju--dsh-game-daily/INSIGHT.md)
+
+[![GitHub ★ 78](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=78&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/gychen-NJU/dsh-game-daily) [![npm 30d 3,627](https://img.shields.io/static/v1?label=npm+30d&message=3%2C627&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-game-daily) [![最新发布 2026-11-23](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-23&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-game-daily)
+
+> **用途**：已使用游戏日常工具的 Windows 玩家集中设置运行时段、检查结果并按失败介入。
+
+> **亮点**：四种执行依赖保留各自配置，以统一排班和近期记录减少重复检查。[Q01](../../plugins/gychen-nju--dsh-game-daily/INSIGHT.md#research-q01) [Q02](../../plugins/gychen-nju--dsh-game-daily/INSIGHT.md#research-q02) [Q03](../../plugins/gychen-nju--dsh-game-daily/INSIGHT.md#research-q03)
+
+> **思考**：记录缺失时可能只有失败或未知，已处理状态也可能没有送达会话；注册、运行、实际结果与汇报都要核对。[Q01](../../plugins/gychen-nju--dsh-game-daily/INSIGHT.md#research-q01) [Q03](../../plugins/gychen-nju--dsh-game-daily/INSIGHT.md#research-q03)
+
+> **建议**：已经有一到多个日常工具时，集中看板或可减少重复查看；收益取决于工具本身成熟度和额外的故障核对。[Q04](../../plugins/gychen-nju--dsh-game-daily/INSIGHT.md#research-q04)
+
+[查看完整分析](../../plugins/gychen-nju--dsh-game-daily/INSIGHT.md) · [返回表格](#category-index)
+
 <a id="plugin-1334246540-root"></a>
 
 ## [滑动变祖](../../plugins/kingofsoysauce--dsh-liang-skin/INSIGHT.md)
@@ -8267,6 +8508,22 @@
 > **建议**：可检验显式区分视觉级别、宿主已确认档位和等待状态是否减少误选；该双状态设计尚未验证。见[Q04](../../plugins/kingofsoysauce--dsh-liang-skin/INSIGHT.md#research-q04)。
 
 [查看完整分析](../../plugins/kingofsoysauce--dsh-liang-skin/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1468387866-root"></a>
+
+## [牛马经纪人](../../plugins/nimbus318--dsh-niuma-broker/INSIGHT.md)
+
+[![GitHub ★ 102](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=102&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Nimbus318/dsh-niuma-broker) [![npm 30d 3,320](https://img.shields.io/static/v1?label=npm+30d&message=3%2C320&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-niuma-broker) [![最新发布 2026-12-06](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-06&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-niuma-broker)
+
+> **用途**：想持续跟踪少量目标招聘板、且经常用 DSH 处理工作事项的用户，可以把岗位变化和经本人核对的成果放进同一个工作台。
+
+> **亮点**：[Q01](../../plugins/nimbus318--dsh-niuma-broker/INSIGHT.md#research-q01) 和 [Q03](../../plugins/nimbus318--dsh-niuma-broker/INSIGHT.md#research-q03) 支持的贡献是让公开岗位、已审履历证据和不同简历版本在同一工作台互相定位。招聘板结果还可按目标和原文复核，[Q02](../../plugins/nimbus318--dsh-niuma-broker/INSIGHT.md#research-q02)。
+
+> **思考**：[Q03](../../plugins/nimbus318--dsh-niuma-broker/INSIGHT.md#research-q03) 显示截止时间、来源范围和人工审核都影响证据使用，模型仍可收到选中对话正文。[Q02](../../plugins/nimbus318--dsh-niuma-broker/INSIGHT.md#research-q02) 的招聘板样本也可能缺数据。依据两类材料做决定前应核对原件。
+
+> **建议**：[Q05](../../plugins/nimbus318--dsh-niuma-broker/INSIGHT.md#research-q05) 提出在撤销后回执中显示受影响的本地成果和派生简历，同时保留外部去向待核。改动的价值要以操作者的实测定位结果判断。
+
+[查看完整分析](../../plugins/nimbus318--dsh-niuma-broker/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1335038926-root"></a>
 
@@ -8347,6 +8604,38 @@
 > **建议**：比较相同原创提示的操作次数、可见结果和授权检查 见 [Q04](../../plugins/yinhcao--yinchao-ai-music-skill/INSIGHT.md#research-q04)。
 
 [查看完整分析](../../plugins/yinhcao--yinchao-ai-music-skill/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1439642781-root"></a>
+
+## [鱼](../../plugins/britneycode--dsh-fish-soul/INSIGHT.md)
+
+[![GitHub ★ 70](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=70&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Britneycode/dsh-fish-soul) [![npm 30d 43,292](https://img.shields.io/static/v1?label=npm+30d&message=43%2C292&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-fish-soul) [![最新发布 2026-12-09](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-09&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-fish-soul)
+
+> **用途**：维护对话角色的个人用户希望减少跨轮重述，能查到错误记忆并纠正。
+
+> **亮点**：把按人记忆、自动整理及原文核查接入角色会话，并给外部发送提供待查状态。[Q01](../../plugins/britneycode--dsh-fish-soul/INSIGHT.md#research-q01) [Q02](../../plugins/britneycode--dsh-fish-soul/INSIGHT.md#research-q02) [Q03](../../plugins/britneycode--dsh-fish-soul/INSIGHT.md#research-q03)
+
+> **思考**：回复准入与资料存留是不同判断，跨会话特权与默认原文归档需要分别核实。[Q01](../../plugins/britneycode--dsh-fish-soul/INSIGHT.md#research-q01) [Q02](../../plugins/britneycode--dsh-fish-soul/INSIGHT.md#research-q02) [Q03](../../plugins/britneycode--dsh-fish-soul/INSIGHT.md#research-q03)
+
+> **建议**：人物级纠错和原文回查可能减少跨日重述，须检查误归属与存留成本。[Q04](../../plugins/britneycode--dsh-fish-soul/INSIGHT.md#research-q04)
+
+[查看完整分析](../../plugins/britneycode--dsh-fish-soul/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1436937496-root"></a>
+
+## [鱼搭子](../../plugins/yuuyuko-uu--dsh-fish-buddy/INSIGHT.md)
+
+[![GitHub ★ 84](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=84&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Yuuyuko-uu/dsh-fish-buddy) [![npm 30d 7,678](https://img.shields.io/static/v1?label=npm+30d&message=7%2C678&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-fish-buddy) [![最新发布 2026-11-25](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-25&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-fish-buddy)
+
+> **用途**：已有 DSH 会话的 Windows 用户可一边看桌面内容，一边把识别文字和相关画面送入会话，并从挂件看答复。
+
+> **亮点**：[Q01](../../plugins/yuuyuko-uu--dsh-fish-buddy/INSIGHT.md#research-q01) 同一桥接把文字与画面送给宿主，并让结果回到桌面挂件。[Q02](../../plugins/yuuyuko-uu--dsh-fish-buddy/INSIGHT.md#research-q02) 在整轮回传之外具备逐句呈现的实现。
+
+> **思考**：[Q02](../../plugins/yuuyuko-uu--dsh-fish-buddy/INSIGHT.md#research-q02) 绑定会话的手输响应也可能回传，输入与回传各自受不同条件控制。[Q03](../../plugins/yuuyuko-uu--dsh-fish-buddy/INSIGHT.md#research-q03) 截图可能先于发送校验落盘，HTTP 成功与模型实际看到画面也可分离。
+
+> **建议**：[Q04](../../plugins/yuuyuko-uu--dsh-fish-buddy/INSIGHT.md#research-q04) 对同一段合成素材比较整轮与逐句反馈，检验是否在不丢关键句的情况下缩短首个有效回话。
+
+[查看完整分析](../../plugins/yuuyuko-uu--dsh-fish-buddy/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1425227176-root"></a>
 
@@ -8432,4 +8721,4 @@
 
 ## 更新时间
 
-2026-12-09
+2026-12-10

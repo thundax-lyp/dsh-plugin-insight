@@ -1,0 +1,50 @@
+{
+    "repository": "Yuuyuko-uu/dsh-fish-buddy",
+    "repository_id": 1436937496,
+    "captured_at": "2026-12-10T01:53:02.131Z",
+    "window_start": "2026-11-10T01:53:02.131Z",
+    "stars": 84,
+    "pushed_at": "2026-12-08T12:29:34Z",
+    "issues": {
+        "open": 0,
+        "closed": null,
+        "created_30d": 5,
+        "closed_30d": 6,
+        "updated_30d": 6
+    },
+    "errors": [
+        {
+            "target": "closed",
+            "message": "GitHub request failed for search/issues?q=repo%3AYuuyuko-uu%2Fdsh-fish-buddy%20is%3Aissue%20is%3Aclosed&per_page=1: Get \"https://api.github.com/search/issues?q=repo%3AYuuyuko-uu%2Fdsh-fish-buddy%20is%3Aissue%20is%3Aclosed&per_page=1\": net/http: TLS handshake timeout"
+        }
+    ],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-09T12:00:37.961Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "de711f60c324499c005f72eec4e305759166ff1c",
+        "blob_sha": "064d5750989b5ebf2e63282deb11a6e629efb463",
+        "errors_blob_sha": "4477b38b11fc3b09c0479b6b015a3c8065ae11cb",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-fish-buddy",
+        "captured_at": "2026-12-10T01:53:02.131Z",
+        "window_start": "2026-11-10",
+        "window_end": "2026-12-09",
+        "downloads_30d": 7678,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-10:2026-12-09/dsh-fish-buddy",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-10-30T05:43:47.841Z",
+            "captured_at": "2026-12-10T01:53:02.131Z",
+            "source_url": "https://registry.npmjs.org/dsh-fish-buddy",
+            "error": null,
+            "latest_version": "0.9.3",
+            "latest_published_at": "2026-11-24T17:15:03.130Z",
+            "latest_error": null
+        }
+    }
+}

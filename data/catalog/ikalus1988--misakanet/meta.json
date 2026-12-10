@@ -1,65 +1,34 @@
 {
     "repository": "Ikalus1988/MisakaNet",
     "repository_id": 1224734286,
-    "captured_at": "2026-11-01T09:18:30.076Z",
-    "window_start": "2026-10-02T09:18:30.076Z",
-    "stars": 549,
-    "pushed_at": "2026-11-01T07:53:51Z",
+    "captured_at": "2026-12-10T03:23:35.372Z",
+    "window_start": "2026-11-10T03:23:35.372Z",
+    "stars": 569,
+    "pushed_at": "2026-12-10T03:28:06Z",
     "issues": {
-        "open": null,
-        "closed": null,
-        "created_30d": null,
-        "closed_30d": null,
-        "updated_30d": null
+        "open": 668,
+        "closed": 2345,
+        "created_30d": 1215,
+        "closed_30d": 813,
+        "updated_30d": 1579
     },
-    "errors": [
-        {
-            "target": "open",
-            "message": "GitHub request failed for search/issues?q=repo%3AIkalus1988%2FMisakaNet%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID E4C2:259AEC:162B44:18B1EB:6AE70491 and timestamp 2026-11-01 09:21:22 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "closed",
-            "message": "GitHub request failed for search/issues?q=repo%3AIkalus1988%2FMisakaNet%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID E570:25F116:16CEE3:19563F:6AE70494 and timestamp 2026-11-01 09:21:25 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "created_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3AIkalus1988%2FMisakaNet%20is%3Aissue%20created%3A2026-10-02T09%3A18%3A30.076Z..2026-11-01T09%3A18%3A30.076Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID E5AE:279E33:169091:19188C:6AE70496 and timestamp 2026-11-01 09:21:26 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "closed_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3AIkalus1988%2FMisakaNet%20is%3Aissue%20is%3Aclosed%20closed%3A2026-10-02T09%3A18%3A30.076Z..2026-11-01T09%3A18%3A30.076Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID E5D6:199D83:159412:181A21:6AE70497 and timestamp 2026-11-01 09:21:28 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "updated_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3AIkalus1988%2FMisakaNet%20is%3Aissue%20updated%3A2026-10-02T09%3A18%3A30.076Z..2026-11-01T09%3A18%3A30.076Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID E61A:E876E:15ADF7:1834D5:6AE70498 and timestamp 2026-11-01 09:21:29 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        }
-    ],
+    "errors": [],
     "archived": false,
-    "git_cache": {
-        "captured_at": "2026-11-01T06:52:54.214Z",
-        "source_repository": "thundax-lyp/dsh-plugin-meta",
-        "path": "data/GIT-META.jsonl",
-        "errors_path": "data/GIT-ERRORS.jsonl",
-        "commit_sha": "e516f5be7e2f7ff8db48c971647e2f477431d394",
-        "blob_sha": "90647688e043f3e8cb48336310b10dfa141e2dc1",
-        "errors_blob_sha": "ac6cffe6189fff0ecceed3b66bd3d9efa3b397b7",
-        "latest_error": null
-    },
     "npm": {
         "package_name": "misakanet",
-        "captured_at": "2026-10-31T19:20:26.627Z",
-        "window_start": "2026-10-01",
-        "window_end": "2026-10-30",
-        "downloads_30d": 6970,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-01:2026-10-30/misakanet",
+        "captured_at": "2026-11-29T07:34:47.248Z",
+        "window_start": "2026-10-30",
+        "window_end": "2026-11-28",
+        "downloads_30d": 10309,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-30:2026-11-28/misakanet",
         "error": null,
         "publication": {
             "first_published_at": "2026-09-01T08:30:40.160Z",
-            "captured_at": "2026-10-31T19:20:26.627Z",
+            "captured_at": "2026-11-29T07:34:47.248Z",
             "source_url": "https://registry.npmjs.org/misakanet",
             "error": null,
-            "latest_version": "3.0.0",
-            "latest_published_at": "2026-10-31T12:21:16.768Z",
+            "latest_version": "3.23.0",
+            "latest_published_at": "2026-11-27T01:46:29.785Z",
             "latest_error": null
         }
     }

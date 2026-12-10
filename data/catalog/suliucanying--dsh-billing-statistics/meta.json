@@ -1,0 +1,45 @@
+{
+    "repository": "SuLiuCanYing/dsh-billing-statistics",
+    "repository_id": 1445321770,
+    "captured_at": "2026-12-10T01:53:02.131Z",
+    "window_start": "2026-11-10T01:53:02.131Z",
+    "stars": 101,
+    "pushed_at": "2026-11-10T05:22:54Z",
+    "issues": {
+        "open": 0,
+        "closed": 0,
+        "created_30d": 0,
+        "closed_30d": 0,
+        "updated_30d": 0
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-09T12:00:37.961Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "de711f60c324499c005f72eec4e305759166ff1c",
+        "blob_sha": "064d5750989b5ebf2e63282deb11a6e629efb463",
+        "errors_blob_sha": "4477b38b11fc3b09c0479b6b015a3c8065ae11cb",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-billing-statistics",
+        "captured_at": "2026-12-09T21:11:00.353Z",
+        "window_start": "2026-11-09",
+        "window_end": "2026-12-08",
+        "downloads_30d": 1442,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-09:2026-12-08/dsh-billing-statistics",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-11-09T14:31:39.565Z",
+            "captured_at": "2026-12-09T21:11:00.353Z",
+            "source_url": "https://registry.npmjs.org/dsh-billing-statistics",
+            "error": null,
+            "latest_version": "1.14.0",
+            "latest_published_at": "2026-11-10T05:08:44.698Z",
+            "latest_error": null
+        }
+    }
+}

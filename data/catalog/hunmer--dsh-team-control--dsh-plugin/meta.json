@@ -1,0 +1,35 @@
+{
+    "repository": "hunmer/dsh-team-control",
+    "repository_id": 1437083201,
+    "captured_at": "2026-12-10T03:23:35.372Z",
+    "window_start": "2026-11-10T03:23:35.372Z",
+    "stars": 58,
+    "pushed_at": "2026-12-07T08:34:31Z",
+    "issues": {
+        "open": 0,
+        "closed": 3,
+        "created_30d": 3,
+        "closed_30d": 3,
+        "updated_30d": 3
+    },
+    "errors": [],
+    "archived": false,
+    "npm": {
+        "package_name": "dsh-team-control",
+        "captured_at": "2026-11-29T07:34:47.248Z",
+        "window_start": "2026-10-30",
+        "window_end": "2026-11-28",
+        "downloads_30d": 5364,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-30:2026-11-28/dsh-team-control",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-10-30T10:46:17.894Z",
+            "captured_at": "2026-11-29T07:34:47.248Z",
+            "source_url": "https://registry.npmjs.org/dsh-team-control",
+            "error": null,
+            "latest_version": "0.3.1",
+            "latest_published_at": "2026-11-26T11:07:39.132Z",
+            "latest_error": null
+        }
+    }
+}

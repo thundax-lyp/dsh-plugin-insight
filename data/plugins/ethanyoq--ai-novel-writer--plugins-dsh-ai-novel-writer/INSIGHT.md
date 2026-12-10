@@ -2,17 +2,17 @@
 
 [返回分类](../../views/categories/CONTENT-CREATION.md) · [返回首页](../../../README.md)
 
-源码版本：[b5bb7b4](https://github.com/EthanYoQ/Pagekin/tree/b5bb7b493c955ced13a7decb0c03e56f240f6d0a/plugins/dsh-ai-novel-writer)
+源码版本：[bdf8a87](https://github.com/EthanYoQ/Pagekin/tree/bdf8a878e8ce5cb885455205acfe6e363a43d865/plugins/dsh-ai-novel-writer)
 
 <!-- BEGIN META -->
-[![GitHub ★ 2,371](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=2%2C371&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/EthanYoQ/Pagekin) [![npm 30d 1,470](https://img.shields.io/static/v1?label=npm+30d&message=1%2C470&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@ethanyoq/dsh-ai-novel-writer) [![最新发布 2026-08-22](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-08-22&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@ethanyoq/dsh-ai-novel-writer)
+[![GitHub ★ 3,191](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=3%2C191&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/EthanYoQ/Pagekin) [![npm 30d 1,474](https://img.shields.io/static/v1?label=npm+30d&message=1%2C474&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@ethanyoq/dsh-ai-novel-writer) [![最新发布 2026-08-22](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-08-22&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@ethanyoq/dsh-ai-novel-writer)
 <!-- END META -->
 
-> **功能**：在DSH Web管理本地小说项目，通过V1单资产审批或V2人审提案协作写作。
+> **功能**：在 DSH 小说工作台内读取创作项目，提出可由人工决定是否应用的变更。
 
-> **亮点**：[Q01](#research-q01)、[Q02](#research-q02)支持有限小说工具面、V1单资产审批和V2持久非权威提案；以人审应用明确项目事实，增量是协作变更边界。依赖DSH既有loop/审批，不证明文学质量。
+> **亮点**：[Q01](#research-q01) 与 [Q02](#research-q02) 显示将人工决定绑定到可复核的项目变更和提案状态。
 
-> **主要限制**：[Q03](#research-q03)、[Q04](#research-q04)表明逐item事务可能partial，提案/表单非保存，迁移发布后失败仍可能有DB；Git忽略DB且无导出、冻结旧rc兼容未验，新用户不能从根桌面成熟度推可用。
+> **主要限制**：[Q03](#research-q03) 的部分应用和 [Q04](#research-q04) 的冻结、备份恢复仍制约采用。
 
 **本文目录**
 
@@ -40,82 +40,78 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：用户是已有兼容DSH Web、希望在同一会话围绕本地小说设定、架构、人物、蓝图和单章正文协作的作者。相对聊天后手工存文件，V1提供单资产审批保存，V2以结构化提案收件箱将模型建议与作者应用分开；合格结果是用户接受的项目状态与可回读receipt，而非生成文字。相对根桌面，本插件没有其批量流程或自动审稿，也无项目导出。
+> **用途**：已有兼容 DSH Web，在一部单独小说中让模型协助整理草稿和资产。
 
-聊天复制文件、DSH原生Preset/审批/文件原子写，以及同仓库独立桌面产品；不把根批量/自动审稿/导入导出算本插件。
+聊天中生成内容后手工比对和保存小说项目。
 
 <a id="detail-section-3"></a>
 
 ### 1.2 能力、流程与成本
 
-#### 能力
+**能力**
 
-| 能力 | 主要用途 | 使用条件与边界 |
-|---|---|---|
-| V1 read/apply | 单资产审批后保存 | SHA revision/lock，不是会话接受即保存 |
-| V2 read/propose | 持久非权威修改建议 | 模型不apply，局部表单需重新提交 |
-| 工作台apply | 人审更新项目 | 每item事务，partial不是全成功 |
-| V1→V2开发迁移 | 归档/候选DB转换 | 非桌面导入，发布后失败仍检查DB |
-| Preset安装 | 并存两个版本 | 冲突不覆盖，旧会话不自动切换 |
+#### 可用能力
+
+| 能力 | 用途 | 边界 |
+| --- | --- | --- |
+| 配套预设 | 限制写入工具范围 | 需新版兼容核验 |
+| 提案与应用 | 模型建议由人工审阅 | 部分成功和逐项状态需查看 |
+
+**流程与依赖**
 
 #### 启动与依赖
 
-| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
-|---|---|---|---|
-| 兼容DSH Web与rc.6 peers | 必需 | Host、客户端与agent | 冻结版本兼容当前Host未验 |
-| Node^22.19或>=24 | 必需 | 包运行 | 不满足不装 |
-| 两Preset/新V2会话 | 按版本必需 | 有限工具面 | 旧会话不自动切V2 |
-| workspace本地目录/SQLite | 必需 | V1文件/V2DB | 云同步/网络盘不支持，锁与绑定拒绝 |
-| Host模型与目录备份 | 创作/恢复必需 | 推理和独立恢复 | 本地项目不等推理离线，Git不备DB |
+| 依赖 | 用途 | 缺失时 |
+| --- | --- | --- |
+| DSH Web、Node、对应预设 | 启用工作台及专用工具 | 不能使用本插件 |
+| 独立项目备份和 SQLite | 核对数据、变更及恢复 | 可能无法恢复唯一作品 |
 
 #### 启动步骤
 
-| 步骤 | 执行者与动作 | 成功判据或失败处理 |
-|---|---|---|
-| 准备 | 独立profile核兼容与目录备份 | 不用唯一作品测试 |
-| 加载 | 同Web profile安装bundle/两个Preset，新V2会话 | 核工作台/工具/Workspace blocker |
-| 创作 | read→propose，用户编辑后重新提交 | 看到文字和pending不等事实 |
-| 应用 | 用户apply后逐item回读 | partial只处理剩余项，源变重读 |
-| 退出 | 备份DB/sidecars，停会话并移相应配置 | 不自动删作品或撤回模型文本 |
+| 步骤 | 动作 | 验收 |
+| --- | --- | --- |
+| 装配 | 在兼容 profile 打开已有副本 | 核对工作区和模式 |
+| 人审 | 对单章提交一份提案 | 逐项判断应用 |
+| 回读 | 检查状态、原文与副本 | 逐项实际恢复可核对 |
+
+**效果与成本**
 
 #### 成本
 
-| 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
-|---|---|---|---|
-| 首次 | Host/模型资源金额未知 | 旧rc兼容、profile/Preset与备份恢复 | 冻结维护，无当前安装验收 |
-| 持续 | 模型/SQLite/磁盘未知 | 每提案人审、冲突与备份 | 无文学质量/时间增益实测 |
-| 失败 | 迁移/DB恢复资源未知 | partial、stale、锁及发布后状态核对 | 非全包回滚 |
-| 退出 | 独立目录保存未知 | DB/sidecars不靠Git、无项目导出 | 已发模型内容不撤回 |
+| 阶段 | 资源 | 人工与未知 |
+| --- | --- | --- |
+| 首次 | 环境与工作区备份 | 兼容耗时未测 |
+| 持续 | 模型调用与逐项审阅 | 故事质量与返工未知 |
+| 退出 | 保留 SQLite 及关联文件 | 确认实际能重开 |
 
 #### 效果
 
-| 效果项 | 当前证据支持 | 尚不能确定 |
-|---|---|---|
-| 人审边界 | 模型提案/用户apply分开 | 当前Host授权与误操作 |
-| 持久状态 | item事务receipt、revision和inbox | 崩溃/重启/partial恢复 |
-| 小说协作 | 有限工具和阶段设置 | 叙事质量与净审阅收益 |
+| 结果 | 证据 | 未知 |
+| --- | --- | --- |
+| 人工决定 | V1 ask、V2 提案 | 内容质量未验证 |
+| 可追溯变更 | 基线、逐项回执 | 失败跨环节性质 |
 
-> **思考**：[Q03](#research-q03)、[Q04](#research-q04)表明逐item事务可能partial，提案/表单非保存，迁移发布后失败仍可能有DB；Git忽略DB且无导出、冻结旧rc兼容未验，新用户不能从根桌面成熟度推可用。
+> **思考**：[Q03](#research-q03) 的部分应用和 [Q04](#research-q04) 的冻结、备份恢复仍制约采用。
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q01](#research-q01)、[Q02](#research-q02)支持有限小说工具面、V1单资产审批和V2持久非权威提案；以人审应用明确项目事实，增量是协作变更边界。依赖DSH既有loop/审批，不证明文学质量。
+> **亮点**：[Q01](#research-q01) 与 [Q02](#research-q02) 显示将人工决定绑定到可复核的项目变更和提案状态。
 
-有限工具scope、Host来源身份、非权威inbox、item receipt与源revision有明确边界；双格式、partial/迁移后发布状态和冻结依赖仍需维护，不冒充全插件/全Host安全审计。
+[Q02](#research-q02) 的提案与 Host RPC 分离，[Q03](#research-q03) 的每项事务保留结果。
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-[Q03](#research-q03)、[Q04](#research-q04)表明逐item事务可能partial，提案/表单非保存，迁移发布后失败仍可能有DB；Git忽略DB且无导出、冻结旧rc兼容未验，新用户不能从根桌面成熟度推可用。
+[Q03](#research-q03) 的部分应用和 [Q04](#research-q04) 的冻结、备份恢复仍制约采用。
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-新用户观察冻结版本，先核兼容/备份恢复；已有用户在独立副本核read-propose-human apply-read，逐item核状态，不以Git替代DB备份。需要桌面批量或自动审稿时不要假定子包具备。见[Q04](#research-q04)。
+[Q04](#research-q04) 仍建议观察，已有用户只在独立副本测人审与恢复。
 
 <a id="detail-section-7"></a>
 
@@ -123,18 +119,18 @@
 
 **核查状态**：已检查源码。
 
-0.1.0预览冻结，Host/agent/client真实接线与人审状态有源码支持；未验真实Host兼容/持久恢复。叙事冲突预览是假设，不解除冻结前提。
+固定项更新只有 README 的桌面链接。0.1.0 子包代码和冻结状态保持，旧结论逐题保留。
 
-- 已检查：作者 README、包清单、源码路径 plugins/dsh-ai-novel-writer/README.md、plugins/dsh-ai-novel-writer/cordis.patch.yml、plugins/dsh-ai-novel-writer/package.json、plugins/dsh-ai-novel-writer/presets/ai-novel-writer-v2/agent.cordis.yml、plugins/dsh-ai-novel-writer/src/agent.ts、plugins/dsh-ai-novel-writer/src/client/workbench-v2.ts、plugins/dsh-ai-novel-writer/src/command-rpc.ts、plugins/dsh-ai-novel-writer/src/index.ts、plugins/dsh-ai-novel-writer/src/novel-migration.ts、plugins/dsh-ai-novel-writer/src/novel-project.ts、plugins/dsh-ai-novel-writer/src/novel-store.ts、plugins/dsh-ai-novel-writer/src/preset-installer.ts 及固定范围 inventory；组件：plugins/dsh-ai-novel-writer。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 package.json、plugins/dsh-ai-novel-writer/README.md、plugins/dsh-ai-novel-writer/package.json、plugins/dsh-ai-novel-writer/cordis.patch.yml、plugins/dsh-ai-novel-writer/src/agent.ts、plugins/dsh-ai-novel-writer/src/novel-project.ts、plugins/dsh-ai-novel-writer/presets/ai-novel-writer-v2/agent.cordis.yml、plugins/dsh-ai-novel-writer/src/client/workbench-v2.ts、plugins/dsh-ai-novel-writer/src/command-rpc.ts、plugins/dsh-ai-novel-writer/src/index.ts、plugins/dsh-ai-novel-writer/src/novel-store.ts、plugins/dsh-ai-novel-writer/src/novel-migration.ts、plugins/dsh-ai-novel-writer/src/preset-installer.ts 及固定范围 inventory；组件：plugins/dsh-ai-novel-writer。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：只核子包README/package/bundle、专用Preset、agent gate和V2 submit、workbench应用、Host RPC、V1原子写、V2 item/revision/绑定、迁移与Preset安装；未运行qualification或审计全Host、数据库引擎及完整UI。
-- 下一步：未安装、执行目标代码/测试/qualification、模型创作、审批或迁移。README资格说明不当本次证据；与根桌面独立评价。
+- 边界：与最后成功源码 b5bb7b493c955ced13a7decb0c03e56f240f6d0a 对照。组件局限于插件子目录，未运行宿主、使用作品或把桌面能力计入子包。
+- 下一步：用独立作品副本核对兼容、读取、提案、人工应用、逐项回读、备份和退出。
 
 **分析版本**
 
 - **仓库**：[EthanYoQ/Pagekin](https://github.com/EthanYoQ/Pagekin)
-- **版本号**：0.1.0（[固定提交 b5bb7b4](https://github.com/EthanYoQ/Pagekin/tree/b5bb7b493c955ced13a7decb0c03e56f240f6d0a)）
-- **版本日期**：2026-11-06（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：0.1.0（[固定提交 bdf8a87](https://github.com/EthanYoQ/Pagekin/tree/bdf8a878e8ce5cb885455205acfe6e363a43d865)）
+- **版本日期**：2026-12-10（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -142,9 +138,9 @@
 
 <a id="innovation"></a>
 
-[Q05](#research-q05)提出未验证的基线差异/叙事约束冲突预览加应用后回读；同章对照错误接受、返工与人审成本，不改善就放弃，不能借用桌面审稿或算当前贡献。
+[Q05](#research-q05) 假设更明确的基线差异与叙事约束预览能降低误验收。
 
-未安装、执行目标代码/测试/qualification、模型创作、审批或迁移。README资格说明不当本次证据；与根桌面独立评价。
+用独立作品副本核对兼容、读取、提案、人工应用、逐项回读、备份和退出。
 
 <a id="detail-section-9"></a>
 
@@ -157,7 +153,7 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 5 | 362 | — | — | 6015 |
+| .md | source | 5 | 362 | — | — | 6040 |
 | .mjs | source | 7 | 2200 | 2042 | 37 | — |
 | .ts | source | 22 | 13107 | 11177 | 1086 | — |
 | .tsx | source | 3 | 2274 | 2095 | 84 | — |
@@ -169,17 +165,17 @@
 
 **活跃度**
 
-[![Issue 未关闭 4](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=4&color=737b86&logo=github)](https://github.com/EthanYoQ/Pagekin/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 114](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=114&color=737b86&logo=github)](https://github.com/EthanYoQ/Pagekin/issues?q=is%3Aissue+created%3A2026-10-07T02%3A09%3A31.809Z..2026-11-06T02%3A09%3A31.809Z) [![近30天关闭 143](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=143&color=737b86&logo=github)](https://github.com/EthanYoQ/Pagekin/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-10-07T02%3A09%3A31.809Z..2026-11-06T02%3A09%3A31.809Z)
+[![Issue 未关闭 4](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=4&color=737b86&logo=github)](https://github.com/EthanYoQ/Pagekin/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 171](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=171&color=737b86&logo=github)](https://github.com/EthanYoQ/Pagekin/issues?q=is%3Aissue+created%3A2026-11-10T03%3A23%3A35.372Z..2026-12-10T03%3A23%3A35.372Z) [![近30天关闭 177](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=177&color=737b86&logo=github)](https://github.com/EthanYoQ/Pagekin/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-10T03%3A23%3A35.372Z..2026-12-10T03%3A23%3A35.372Z)
 
 
 
-统计日期：2026-11-06。
+统计日期：2026-12-10。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：辨别冻结子包的真实接线、审批/提案持久边界与采用代价，不继承桌面功能。
+**插件研究总目标**：对照冻结子包的实际改动、模型工具及人审应用和恢复边界。
 
 <a id="research-q01"></a>
 
@@ -197,9 +193,11 @@
 
 贡献在有限创作工具面和人审持久变更，而不是新模型、原生Agent loop或长篇质量突破。既有Preset和Host审批由DSH提供。冻结/旧rc依赖使新用户兼容负担显著，本次无真实宿主验收或作者时间收益。
 
+组件目录在两个固定提交之间仅 README 第 7 行链接变化。新增 Pagekin 桌面页面、桌面演示与源码入口，不改变插件冻结状态、版本、项目格式或独立发布。
+
 #### 证据与依据
 
-**依据 1 · 作者声明**：[plugins/dsh-ai-novel-writer/README.md:1-11](https://github.com/EthanYoQ/Pagekin/blob/b5bb7b493c955ced13a7decb0c03e56f240f6d0a/plugins/dsh-ai-novel-writer/README.md#L1-L11)
+**依据 1 · 源码核查**：[plugins/dsh-ai-novel-writer/README.md:1-11](https://github.com/EthanYoQ/Pagekin/blob/bdf8a878e8ce5cb885455205acfe6e363a43d865/plugins/dsh-ai-novel-writer/README.md#L1-L11)
 
 作者冻结、独立格式与Host条件。
 
@@ -213,7 +211,7 @@ The `0.1.0` plugin preview is frozen. No short-term feature work is planned. Thi
 
 The plugin adds a local novel workspace to DeepSeek Harness Web. It has its own project format and release. It does not open desktop projects. The desktop app's `1.2.0-Preview` release does not change this plugin's version or maintenance status.
 
-[Desktop app](../../README_en.md) · [npm package](https://www.npmjs.com/package/@ethanyoq/dsh-ai-novel-writer) · [Installation guide](docs/official-dsh-plugin-installation.md)
+[Pagekin desktop app](https://www.orz.md/en/ai-novel-writer/) · [Watch the Grayglass desktop writing demo](https://www.orz.md/en/ai-novel-writer/watch/grayglass/) · [Desktop source and setup](../../README_en.md) · [npm package](https://www.npmjs.com/package/@ethanyoq/dsh-ai-novel-writer) · [Installation guide](docs/official-dsh-plugin-installation.md)
 
 ## Install the plugin
 
@@ -222,7 +220,7 @@ Use a working DeepSeek Harness installation. The published package requires Node
 
 </details>
 
-**依据 2 · 作者声明**：[plugins/dsh-ai-novel-writer/README.md:33-60](https://github.com/EthanYoQ/Pagekin/blob/b5bb7b493c955ced13a7decb0c03e56f240f6d0a/plugins/dsh-ai-novel-writer/README.md#L33-L60)
+**依据 2 · 源码核查**：[plugins/dsh-ai-novel-writer/README.md:33-60](https://github.com/EthanYoQ/Pagekin/blob/bdf8a878e8ce5cb885455205acfe6e363a43d865/plugins/dsh-ai-novel-writer/README.md#L33-L60)
 
 单章工作台和Proposal非权威状态。
 
@@ -262,7 +260,7 @@ If a proposal applies only partly, inspect its status before applying the remain
 
 </details>
 
-**依据 3 · 源码核查**：[plugins/dsh-ai-novel-writer/package.json:19-40](https://github.com/EthanYoQ/Pagekin/blob/b5bb7b493c955ced13a7decb0c03e56f240f6d0a/plugins/dsh-ai-novel-writer/package.json#L19-L40)
+**依据 3 · 源码核查**：[plugins/dsh-ai-novel-writer/package.json:19-40](https://github.com/EthanYoQ/Pagekin/blob/bdf8a878e8ce5cb885455205acfe6e363a43d865/plugins/dsh-ai-novel-writer/package.json#L19-L40)
 
 Host/agent/client独立导出。
 
@@ -296,7 +294,7 @@ Host/agent/client独立导出。
 
 </details>
 
-**依据 4 · 源码核查**：[plugins/dsh-ai-novel-writer/package.json:59-83](https://github.com/EthanYoQ/Pagekin/blob/b5bb7b493c955ced13a7decb0c03e56f240f6d0a/plugins/dsh-ai-novel-writer/package.json#L59-L83)
+**依据 4 · 源码核查**：[plugins/dsh-ai-novel-writer/package.json:59-83](https://github.com/EthanYoQ/Pagekin/blob/bdf8a878e8ce5cb885455205acfe6e363a43d865/plugins/dsh-ai-novel-writer/package.json#L59-L83)
 
 bundle、Web和Node条件。
 
@@ -333,7 +331,7 @@ bundle、Web和Node条件。
 
 </details>
 
-**依据 5 · 源码核查**：[plugins/dsh-ai-novel-writer/cordis.patch.yml:1-6](https://github.com/EthanYoQ/Pagekin/blob/b5bb7b493c955ced13a7decb0c03e56f240f6d0a/plugins/dsh-ai-novel-writer/cordis.patch.yml#L1-L6)
+**依据 5 · 源码核查**：[plugins/dsh-ai-novel-writer/cordis.patch.yml:1-6](https://github.com/EthanYoQ/Pagekin/blob/bdf8a878e8ce5cb885455205acfe6e363a43d865/plugins/dsh-ai-novel-writer/cordis.patch.yml#L1-L6)
 
 Host bundle入口，工具不全局暴露。
 
@@ -348,9 +346,9 @@ Host bundle入口，工具不全局暴露。
 
 #### 缺口
 
-- 冻结0.1.0与当前DSH版本兼容及真实创作价值未验。
-  **影响**：不能把上游/桌面能力或旧测试宣传当当前可安装使用。
-  **进一步探讨**：先在可丢弃兼容profile核包/两个Preset/工作台实际接线，禁止导入唯一作品。
+- 未执行本次固定提交的 DSH 实测
+  **影响**：旧代码在真实宿主、写入或退出时的行为仍需验收
+  **进一步探讨**：在隔离工作区验证本题及完整备份。
 
 <a id="research-q02"></a>
 
@@ -368,9 +366,11 @@ V2专用Preset只装小说工具/指令，不装shell、通用文件写或Code M
 
 因此V2发出提案、在本地编辑表单和真正应用是三个状态。表单必须重新提交才替换待审提案，刷新未提交表单不成为项目事实；收件箱持久不代表内容已经接受。原生同源/loopback接线提供通道边界，本次未完整审计整个Host权限系统，不能把UI点击等同所有环境绝对授权保障。
 
+固定版本组件没有此链路的代码差异。V1 宿主批准和 V2 工作台应用仍是两个不同写入途径，不能根据新增桌面演示推定自动应用。
+
 #### 证据与依据
 
-**依据 1 · 源码核查**：[plugins/dsh-ai-novel-writer/src/agent.ts:429-442](https://github.com/EthanYoQ/Pagekin/blob/b5bb7b493c955ced13a7decb0c03e56f240f6d0a/plugins/dsh-ai-novel-writer/src/agent.ts#L429-L442)
+**依据 1 · 源码核查**：[plugins/dsh-ai-novel-writer/src/agent.ts:429-442](https://github.com/EthanYoQ/Pagekin/blob/bdf8a878e8ce5cb885455205acfe6e363a43d865/plugins/dsh-ai-novel-writer/src/agent.ts#L429-L442)
 
 V1 ask gate。
 
@@ -396,7 +396,7 @@ export function novelApprovalGate(
 
 </details>
 
-**依据 2 · 源码核查**：[plugins/dsh-ai-novel-writer/src/agent.ts:598-616](https://github.com/EthanYoQ/Pagekin/blob/b5bb7b493c955ced13a7decb0c03e56f240f6d0a/plugins/dsh-ai-novel-writer/src/agent.ts#L598-L616)
+**依据 2 · 源码核查**：[plugins/dsh-ai-novel-writer/src/agent.ts:598-616](https://github.com/EthanYoQ/Pagekin/blob/bdf8a878e8ce5cb885455205acfe6e363a43d865/plugins/dsh-ai-novel-writer/src/agent.ts#L598-L616)
 
 V1/V2 scope真实工具注册。
 
@@ -427,7 +427,7 @@ export function applyV2(ctx: Context, config: NovelV2Config = {}): void {
 
 </details>
 
-**依据 3 · 源码核查**：[plugins/dsh-ai-novel-writer/src/novel-project.ts:455-495](https://github.com/EthanYoQ/Pagekin/blob/b5bb7b493c955ced13a7decb0c03e56f240f6d0a/plugins/dsh-ai-novel-writer/src/novel-project.ts#L455-L495)
+**依据 3 · 源码核查**：[plugins/dsh-ai-novel-writer/src/novel-project.ts:455-495](https://github.com/EthanYoQ/Pagekin/blob/bdf8a878e8ce5cb885455205acfe6e363a43d865/plugins/dsh-ai-novel-writer/src/novel-project.ts#L455-L495)
 
 V1双重revision/lock和原子单资产保存receipt。
 
@@ -480,7 +480,7 @@ V1双重revision/lock和原子单资产保存receipt。
 
 </details>
 
-**依据 4 · 源码核查**：[plugins/dsh-ai-novel-writer/src/agent.ts:555-583](https://github.com/EthanYoQ/Pagekin/blob/b5bb7b493c955ced13a7decb0c03e56f240f6d0a/plugins/dsh-ai-novel-writer/src/agent.ts#L555-L583)
+**依据 4 · 源码核查**：[plugins/dsh-ai-novel-writer/src/agent.ts:555-583](https://github.com/EthanYoQ/Pagekin/blob/bdf8a878e8ce5cb885455205acfe6e363a43d865/plugins/dsh-ai-novel-writer/src/agent.ts#L555-L583)
 
 V2仅提交proposal、Host来源身份。
 
@@ -521,7 +521,7 @@ V2仅提交proposal、Host来源身份。
 
 </details>
 
-**依据 5 · 源码核查**：[plugins/dsh-ai-novel-writer/presets/ai-novel-writer-v2/agent.cordis.yml:1-19](https://github.com/EthanYoQ/Pagekin/blob/b5bb7b493c955ced13a7decb0c03e56f240f6d0a/plugins/dsh-ai-novel-writer/presets/ai-novel-writer-v2/agent.cordis.yml#L1-L19)
+**依据 5 · 源码核查**：[plugins/dsh-ai-novel-writer/presets/ai-novel-writer-v2/agent.cordis.yml:1-19](https://github.com/EthanYoQ/Pagekin/blob/bdf8a878e8ce5cb885455205acfe6e363a43d865/plugins/dsh-ai-novel-writer/presets/ai-novel-writer-v2/agent.cordis.yml#L1-L19)
 
 专用V2组合与禁止通用写入指令。
 
@@ -552,7 +552,7 @@ V2仅提交proposal、Host来源身份。
 
 </details>
 
-**依据 6 · 源码核查**：[plugins/dsh-ai-novel-writer/src/client/workbench-v2.ts:820-841](https://github.com/EthanYoQ/Pagekin/blob/b5bb7b493c955ced13a7decb0c03e56f240f6d0a/plugins/dsh-ai-novel-writer/src/client/workbench-v2.ts#L820-L841)
+**依据 6 · 源码核查**：[plugins/dsh-ai-novel-writer/src/client/workbench-v2.ts:820-841](https://github.com/EthanYoQ/Pagekin/blob/bdf8a878e8ce5cb885455205acfe6e363a43d865/plugins/dsh-ai-novel-writer/src/client/workbench-v2.ts#L820-L841)
 
 用户应用入口使用workspace/proposal identity。
 
@@ -586,7 +586,7 @@ V2仅提交proposal、Host来源身份。
 
 </details>
 
-**依据 7 · 源码核查**：[plugins/dsh-ai-novel-writer/src/command-rpc.ts:621-630](https://github.com/EthanYoQ/Pagekin/blob/b5bb7b493c955ced13a7decb0c03e56f240f6d0a/plugins/dsh-ai-novel-writer/src/command-rpc.ts#L621-L630)
+**依据 7 · 源码核查**：[plugins/dsh-ai-novel-writer/src/command-rpc.ts:621-630](https://github.com/EthanYoQ/Pagekin/blob/bdf8a878e8ce5cb885455205acfe6e363a43d865/plugins/dsh-ai-novel-writer/src/command-rpc.ts#L621-L630)
 
 Host RPC接store.apply/retry/discard。
 
@@ -608,7 +608,7 @@ Host RPC接store.apply/retry/discard。
 
 </details>
 
-**依据 8 · 源码核查**：[plugins/dsh-ai-novel-writer/src/index.ts:312-329](https://github.com/EthanYoQ/Pagekin/blob/b5bb7b493c955ced13a7decb0c03e56f240f6d0a/plugins/dsh-ai-novel-writer/src/index.ts#L312-L329)
+**依据 8 · 源码核查**：[plugins/dsh-ai-novel-writer/src/index.ts:312-329](https://github.com/EthanYoQ/Pagekin/blob/bdf8a878e8ce5cb885455205acfe6e363a43d865/plugins/dsh-ai-novel-writer/src/index.ts#L312-L329)
 
 loopback channel及dispose。
 
@@ -638,11 +638,23 @@ export function apply(ctx: Context, config: Config): void {
 
 </details>
 
+**依据 9 · 源码核查**：[plugins/dsh-ai-novel-writer/README.md:3-7](https://github.com/EthanYoQ/Pagekin/blob/bdf8a878e8ce5cb885455205acfe6e363a43d865/plugins/dsh-ai-novel-writer/README.md#L3-L7)
+
+版本、项目格式和桌面文档连接。
+
+```text
+The `0.1.0` plugin preview is frozen. No short-term feature work is planned. This README supports existing users and maintainers. Development can resume only under a new, explicitly scoped plan.
+
+The plugin adds a local novel workspace to DeepSeek Harness Web. It has its own project format and release. It does not open desktop projects. The desktop app's `1.2.0-Preview` release does not change this plugin's version or maintenance status.
+
+[Pagekin desktop app](https://www.orz.md/en/ai-novel-writer/) · [Watch the Grayglass desktop writing demo](https://www.orz.md/en/ai-novel-writer/watch/grayglass/) · [Desktop source and setup](../../README_en.md) · [npm package](https://www.npmjs.com/package/@ethanyoq/dsh-ai-novel-writer) · [Installation guide](docs/official-dsh-plugin-installation.md)
+```
+
 #### 缺口
 
-- 未执行native审批拒绝/禁用、V2工作台和重启持久。
-  **影响**：不能宣称真实宿主已隔离或人审一定防误写。
-  **进一步探讨**：在独立profile分别拒批、源变化、刷新未提交表单、提案提交/应用/重启，回读权威状态和receipt。
+- 未执行本次固定提交的 DSH 实测
+  **影响**：旧代码在真实宿主、写入或退出时的行为仍需验收
+  **进一步探讨**：在隔离工作区验证本题及完整备份。
 
 <a id="research-q03"></a>
 
@@ -660,9 +672,11 @@ V2 store维护global和aggregate revision，commit时核基线；提案应用按
 
 V1到V2转换是显式开发API：按预览fingerprint复核源、归档原资产、候选DB、发布前再核源，发布后检验。发布后检验错误不能假定DB未出现，代码保留published状态并报错；README也指出同盘/云同步和网络盘限制。它不是桌面导入或同步，重试前需检查既有DB与归档，不能直接再次迁移覆盖。
 
+SQLite、逐项提交和迁移代码均无路径变更，部分成功、旧格式、备份和工作区边界继续适用。
+
 #### 证据与依据
 
-**依据 1 · 源码核查**：[plugins/dsh-ai-novel-writer/src/novel-store.ts:2553-2623](https://github.com/EthanYoQ/Pagekin/blob/b5bb7b493c955ced13a7decb0c03e56f240f6d0a/plugins/dsh-ai-novel-writer/src/novel-store.ts#L2553-L2623)
+**依据 1 · 源码核查**：[plugins/dsh-ai-novel-writer/src/novel-store.ts:2553-2623](https://github.com/EthanYoQ/Pagekin/blob/bdf8a878e8ce5cb885455205acfe6e363a43d865/plugins/dsh-ai-novel-writer/src/novel-store.ts#L2553-L2623)
 
 逐item事务、applied跳过、stale/failed停止和partial。
 
@@ -745,7 +759,7 @@ V1到V2转换是显式开发API：按预览fingerprint复核源、归档原资�
 
 </details>
 
-**依据 2 · 源码核查**：[plugins/dsh-ai-novel-writer/src/novel-store.ts:2844-2850](https://github.com/EthanYoQ/Pagekin/blob/b5bb7b493c955ced13a7decb0c03e56f240f6d0a/plugins/dsh-ai-novel-writer/src/novel-store.ts#L2844-L2850)
+**依据 2 · 源码核查**：[plugins/dsh-ai-novel-writer/src/novel-store.ts:2844-2850](https://github.com/EthanYoQ/Pagekin/blob/bdf8a878e8ce5cb885455205acfe6e363a43d865/plugins/dsh-ai-novel-writer/src/novel-store.ts#L2844-L2850)
 
 global及aggregate revision核对。
 
@@ -759,7 +773,7 @@ global及aggregate revision核对。
       const nextGlobal = current.global + 1
 ```
 
-**依据 3 · 源码核查**：[plugins/dsh-ai-novel-writer/src/novel-store.ts:3210-3239](https://github.com/EthanYoQ/Pagekin/blob/b5bb7b493c955ced13a7decb0c03e56f240f6d0a/plugins/dsh-ai-novel-writer/src/novel-store.ts#L3210-L3239)
+**依据 3 · 源码核查**：[plugins/dsh-ai-novel-writer/src/novel-store.ts:3210-3239](https://github.com/EthanYoQ/Pagekin/blob/bdf8a878e8ce5cb885455205acfe6e363a43d865/plugins/dsh-ai-novel-writer/src/novel-store.ts#L3210-L3239)
 
 workspace/canonical绑定与锁错误。
 
@@ -801,7 +815,7 @@ workspace/canonical绑定与锁错误。
 
 </details>
 
-**依据 4 · 源码核查**：[plugins/dsh-ai-novel-writer/src/novel-store.ts:1365-1407](https://github.com/EthanYoQ/Pagekin/blob/b5bb7b493c955ced13a7decb0c03e56f240f6d0a/plugins/dsh-ai-novel-writer/src/novel-store.ts#L1365-L1407)
+**依据 4 · 源码核查**：[plugins/dsh-ai-novel-writer/src/novel-store.ts:1365-1407](https://github.com/EthanYoQ/Pagekin/blob/bdf8a878e8ce5cb885455205acfe6e363a43d865/plugins/dsh-ai-novel-writer/src/novel-store.ts#L1365-L1407)
 
 人物唯一稳定ID与关系引用验证。
 
@@ -856,7 +870,7 @@ function validateChapter(value: NovelChapterNextValue): NovelChapterNextValue {
 
 </details>
 
-**依据 5 · 源码核查**：[plugins/dsh-ai-novel-writer/src/novel-migration.ts:740-785](https://github.com/EthanYoQ/Pagekin/blob/b5bb7b493c955ced13a7decb0c03e56f240f6d0a/plugins/dsh-ai-novel-writer/src/novel-migration.ts#L740-L785)
+**依据 5 · 源码核查**：[plugins/dsh-ai-novel-writer/src/novel-migration.ts:740-785](https://github.com/EthanYoQ/Pagekin/blob/bdf8a878e8ce5cb885455205acfe6e363a43d865/plugins/dsh-ai-novel-writer/src/novel-migration.ts#L740-L785)
 
 迁移归档/源复核、发布及发布后失败状态。
 
@@ -914,7 +928,7 @@ function validateChapter(value: NovelChapterNextValue): NovelChapterNextValue {
 
 </details>
 
-**依据 6 · 作者声明**：[plugins/dsh-ai-novel-writer/README.md:83-99](https://github.com/EthanYoQ/Pagekin/blob/b5bb7b493c955ced13a7decb0c03e56f240f6d0a/plugins/dsh-ai-novel-writer/README.md#L83-L99)
+**依据 6 · 源码核查**：[plugins/dsh-ai-novel-writer/README.md:83-99](https://github.com/EthanYoQ/Pagekin/blob/bdf8a878e8ce5cb885455205acfe6e363a43d865/plugins/dsh-ai-novel-writer/README.md#L83-L99)
 
 备份/格式/存储部署及迁移范围。
 
@@ -943,11 +957,23 @@ For V2, inspect the Proposal inbox and its item status. A model response alone d
 
 </details>
 
+**依据 7 · 源码核查**：[plugins/dsh-ai-novel-writer/README.md:3-7](https://github.com/EthanYoQ/Pagekin/blob/bdf8a878e8ce5cb885455205acfe6e363a43d865/plugins/dsh-ai-novel-writer/README.md#L3-L7)
+
+版本、项目格式和桌面文档连接。
+
+```text
+The `0.1.0` plugin preview is frozen. No short-term feature work is planned. This README supports existing users and maintainers. Development can resume only under a new, explicitly scoped plan.
+
+The plugin adds a local novel workspace to DeepSeek Harness Web. It has its own project format and release. It does not open desktop projects. The desktop app's `1.2.0-Preview` release does not change this plugin's version or maintenance status.
+
+[Pagekin desktop app](https://www.orz.md/en/ai-novel-writer/) · [Watch the Grayglass desktop writing demo](https://www.orz.md/en/ai-novel-writer/watch/grayglass/) · [Desktop source and setup](../../README_en.md) · [npm package](https://www.npmjs.com/package/@ethanyoq/dsh-ai-novel-writer) · [Installation guide](docs/official-dsh-plugin-installation.md)
+```
+
 #### 缺口
 
-- 未验证锁竞争、部分应用重试、跨设备及发布后故障。
-  **影响**：不能保证全包回滚、任意复制DB可打开或迁移无损。
-  **进一步探讨**：用可丢弃V1副本测预览后改源、已有DB、发布后失败与partial重试，保留归档和完整目录备份。
+- 未执行本次固定提交的 DSH 实测
+  **影响**：旧代码在真实宿主、写入或退出时的行为仍需验收
+  **进一步探讨**：在隔离工作区验证本题及完整备份。
 
 <a id="research-q04"></a>
 
@@ -965,9 +991,11 @@ For V2, inspect the Proposal inbox and its item status. A model response alone d
 
 当前建议观察：新用户先完成兼容与备份恢复验收再考虑使用；已有用户用独立副本核单章read→propose→human apply→read，核每item状态，保留原目录。退出需备份DB/sidecars与原文、移除对应profile/Preset并停会话；卸载不应擅自删作品，也不撤回模型已收内容。若无法恢复备份或只有当前DSH最新版环境，则先不导入真实作品。
 
+链接改动没有改动 Node、Peer、安装和恢复约束，仍按冻结插件试用。桌面演示不构成宿主验证。
+
 #### 证据与依据
 
-**依据 1 · 源码核查**：[plugins/dsh-ai-novel-writer/package.json:78-105](https://github.com/EthanYoQ/Pagekin/blob/b5bb7b493c955ced13a7decb0c03e56f240f6d0a/plugins/dsh-ai-novel-writer/package.json#L78-L105)
+**依据 1 · 源码核查**：[plugins/dsh-ai-novel-writer/package.json:78-105](https://github.com/EthanYoQ/Pagekin/blob/bdf8a878e8ce5cb885455205acfe6e363a43d865/plugins/dsh-ai-novel-writer/package.json#L78-L105)
 
 Node/构建与固定rc peer条件。
 
@@ -1007,7 +1035,7 @@ Node/构建与固定rc peer条件。
 
 </details>
 
-**依据 2 · 作者声明**：[plugins/dsh-ai-novel-writer/README.md:11-33](https://github.com/EthanYoQ/Pagekin/blob/b5bb7b493c955ced13a7decb0c03e56f240f6d0a/plugins/dsh-ai-novel-writer/README.md#L11-L33)
+**依据 2 · 源码核查**：[plugins/dsh-ai-novel-writer/README.md:11-33](https://github.com/EthanYoQ/Pagekin/blob/bdf8a878e8ce5cb885455205acfe6e363a43d865/plugins/dsh-ai-novel-writer/README.md#L11-L33)
 
 同profile、安装Preset、新会话/工作区流程。
 
@@ -1042,7 +1070,7 @@ The repository's root package is a desktop application. Do not install it as a D
 
 </details>
 
-**依据 3 · 源码核查**：[plugins/dsh-ai-novel-writer/src/preset-installer.ts:94-122](https://github.com/EthanYoQ/Pagekin/blob/b5bb7b493c955ced13a7decb0c03e56f240f6d0a/plugins/dsh-ai-novel-writer/src/preset-installer.ts#L94-L122)
+**依据 3 · 源码核查**：[plugins/dsh-ai-novel-writer/src/preset-installer.ts:94-122](https://github.com/EthanYoQ/Pagekin/blob/bdf8a878e8ce5cb885455205acfe6e363a43d865/plugins/dsh-ai-novel-writer/src/preset-installer.ts#L94-L122)
 
 冲突/同内容及逐目录安装。
 
@@ -1083,7 +1111,7 @@ The repository's root package is a desktop application. Do not install it as a D
 
 </details>
 
-**依据 4 · 作者声明**：[plugins/dsh-ai-novel-writer/README.md:79-89](https://github.com/EthanYoQ/Pagekin/blob/b5bb7b493c955ced13a7decb0c03e56f240f6d0a/plugins/dsh-ai-novel-writer/README.md#L79-L89)
+**依据 4 · 源码核查**：[plugins/dsh-ai-novel-writer/README.md:79-89](https://github.com/EthanYoQ/Pagekin/blob/bdf8a878e8ce5cb885455205acfe6e363a43d865/plugins/dsh-ai-novel-writer/README.md#L79-L89)
 
 DB/sidecars忽略、无导出、用户目录备份。
 
@@ -1106,7 +1134,7 @@ If validation fails after database publication, the error states that the databa
 
 </details>
 
-**依据 5 · 作者声明**：[plugins/dsh-ai-novel-writer/README.md:153-166](https://github.com/EthanYoQ/Pagekin/blob/b5bb7b493c955ced13a7decb0c03e56f240f6d0a/plugins/dsh-ai-novel-writer/README.md#L153-L166)
+**依据 5 · 源码核查**：[plugins/dsh-ai-novel-writer/README.md:153-166](https://github.com/EthanYoQ/Pagekin/blob/bdf8a878e8ce5cb885455205acfe6e363a43d865/plugins/dsh-ai-novel-writer/README.md#L153-L166)
 
 作者qualification依赖精确DSH与浏览器，不是本次执行。
 
@@ -1132,11 +1160,23 @@ See [V2 development gates](docs/v2-development-gates.md) for evidence order and 
 
 </details>
 
+**依据 6 · 源码核查**：[plugins/dsh-ai-novel-writer/README.md:3-7](https://github.com/EthanYoQ/Pagekin/blob/bdf8a878e8ce5cb885455205acfe6e363a43d865/plugins/dsh-ai-novel-writer/README.md#L3-L7)
+
+版本、项目格式和桌面文档连接。
+
+```text
+The `0.1.0` plugin preview is frozen. No short-term feature work is planned. This README supports existing users and maintainers. Development can resume only under a new, explicitly scoped plan.
+
+The plugin adds a local novel workspace to DeepSeek Harness Web. It has its own project format and release. It does not open desktop projects. The desktop app's `1.2.0-Preview` release does not change this plugin's version or maintenance status.
+
+[Pagekin desktop app](https://www.orz.md/en/ai-novel-writer/) · [Watch the Grayglass desktop writing demo](https://www.orz.md/en/ai-novel-writer/watch/grayglass/) · [Desktop source and setup](../../README_en.md) · [npm package](https://www.npmjs.com/package/@ethanyoq/dsh-ai-novel-writer) · [Installation guide](docs/official-dsh-plugin-installation.md)
+```
+
 #### 缺口
 
-- 未在旧版Host安装、卸载/恢复备份或量化审阅净收益。
-  **影响**：冻结兼容和无导出妨碍推荐当前新用户直接试用。
-  **进一步探讨**：先可丢弃profile核安装/禁止通用写、read-propose-apply和目录备份恢复，记录模型与维护开销，再决定采用。
+- 未执行本次固定提交的 DSH 实测
+  **影响**：旧代码在真实宿主、写入或退出时的行为仍需验收
+  **进一步探讨**：在隔离工作区验证本题及完整备份。
 
 <a id="research-q05"></a>
 
@@ -1154,9 +1194,11 @@ See [V2 development gates](docs/v2-development-gates.md) for evidence order and 
 
 最小实验以相同单章/模型/预算，对照现V2与冲突预览，注入人物改名但ID不变、蓝图变化、部分失败和过时提案，测错误接受、返工、审阅耗时与盲评质量。若只改善结构却不能降低错误接受，或误报耗时更大，则停止；本次未实现，不计当前贡献，也不解除冻结维护前提。
 
+维持未验证设计：只在本插件、同一作品副本中做对照，不继承桌面演示结论。
+
 #### 证据与依据
 
-**依据 1 · 源码核查**：[plugins/dsh-ai-novel-writer/src/agent.ts:555-583](https://github.com/EthanYoQ/Pagekin/blob/b5bb7b493c955ced13a7decb0c03e56f240f6d0a/plugins/dsh-ai-novel-writer/src/agent.ts#L555-L583)
+**依据 1 · 源码核查**：[plugins/dsh-ai-novel-writer/src/agent.ts:555-583](https://github.com/EthanYoQ/Pagekin/blob/bdf8a878e8ce5cb885455205acfe6e363a43d865/plugins/dsh-ai-novel-writer/src/agent.ts#L555-L583)
 
 当前提案边界。
 
@@ -1197,7 +1239,7 @@ See [V2 development gates](docs/v2-development-gates.md) for evidence order and 
 
 </details>
 
-**依据 2 · 源码核查**：[plugins/dsh-ai-novel-writer/src/novel-store.ts:2553-2623](https://github.com/EthanYoQ/Pagekin/blob/b5bb7b493c955ced13a7decb0c03e56f240f6d0a/plugins/dsh-ai-novel-writer/src/novel-store.ts#L2553-L2623)
+**依据 2 · 源码核查**：[plugins/dsh-ai-novel-writer/src/novel-store.ts:2553-2623](https://github.com/EthanYoQ/Pagekin/blob/bdf8a878e8ce5cb885455205acfe6e363a43d865/plugins/dsh-ai-novel-writer/src/novel-store.ts#L2553-L2623)
 
 item receipt与回读状态基础。
 
@@ -1280,7 +1322,7 @@ item receipt与回读状态基础。
 
 </details>
 
-**依据 3 · 源码核查**：[plugins/dsh-ai-novel-writer/src/novel-store.ts:1365-1407](https://github.com/EthanYoQ/Pagekin/blob/b5bb7b493c955ced13a7decb0c03e56f240f6d0a/plugins/dsh-ai-novel-writer/src/novel-store.ts#L1365-L1407)
+**依据 3 · 源码核查**：[plugins/dsh-ai-novel-writer/src/novel-store.ts:1365-1407](https://github.com/EthanYoQ/Pagekin/blob/bdf8a878e8ce5cb885455205acfe6e363a43d865/plugins/dsh-ai-novel-writer/src/novel-store.ts#L1365-L1407)
 
 结构人物关系约束不是叙事事实检验。
 
@@ -1335,7 +1377,7 @@ function validateChapter(value: NovelChapterNextValue): NovelChapterNextValue {
 
 </details>
 
-**依据 4 · 作者声明**：[plugins/dsh-ai-novel-writer/README.md:35-37](https://github.com/EthanYoQ/Pagekin/blob/b5bb7b493c955ced13a7decb0c03e56f240f6d0a/plugins/dsh-ai-novel-writer/README.md#L35-L37)
+**依据 4 · 源码核查**：[plugins/dsh-ai-novel-writer/README.md:35-37](https://github.com/EthanYoQ/Pagekin/blob/bdf8a878e8ce5cb885455205acfe6e363a43d865/plugins/dsh-ai-novel-writer/README.md#L35-L37)
 
 插件无桌面批量/自动审稿。
 
@@ -1345,10 +1387,22 @@ function validateChapter(value: NovelChapterNextValue): NovelChapterNextValue {
 V2 supports project settings, story architecture, characters, a whole-book outline, chapter blueprints, and prose. Work on one chapter at a time. It does not provide the desktop app's batch workflows or automated review process.
 ```
 
+**依据 5 · 源码核查**：[plugins/dsh-ai-novel-writer/README.md:3-7](https://github.com/EthanYoQ/Pagekin/blob/bdf8a878e8ce5cb885455205acfe6e363a43d865/plugins/dsh-ai-novel-writer/README.md#L3-L7)
+
+版本、项目格式和桌面文档连接。
+
+```text
+The `0.1.0` plugin preview is frozen. No short-term feature work is planned. This README supports existing users and maintainers. Development can resume only under a new, explicitly scoped plan.
+
+The plugin adds a local novel workspace to DeepSeek Harness Web. It has its own project format and release. It does not open desktop projects. The desktop app's `1.2.0-Preview` release does not change this plugin's version or maintenance status.
+
+[Pagekin desktop app](https://www.orz.md/en/ai-novel-writer/) · [Watch the Grayglass desktop writing demo](https://www.orz.md/en/ai-novel-writer/watch/grayglass/) · [Desktop source and setup](../../README_en.md) · [npm package](https://www.npmjs.com/package/@ethanyoq/dsh-ai-novel-writer) · [Installation guide](docs/official-dsh-plugin-installation.md)
+```
+
 #### 缺口
 
-- 叙事约束预览的误报率、净人审收益与维护可行性未知。
-  **影响**：不能称未来方向已解决创作一致性或值得恢复开发。
-  **进一步探讨**：预设错误接受/返工和时间阈值，同章对照；无净增益则不继续。
+- 未执行本次固定提交的 DSH 实测
+  **影响**：旧代码在真实宿主、写入或退出时的行为仍需验收
+  **进一步探讨**：在隔离工作区验证本题及完整备份。
 
 [返回分类](../../views/categories/CONTENT-CREATION.md) · [返回首页](../../../README.md)

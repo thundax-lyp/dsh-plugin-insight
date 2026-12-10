@@ -1,0 +1,45 @@
+{
+    "repository": "LittleChenLiya/teamlead",
+    "repository_id": 1457403444,
+    "captured_at": "2026-12-10T01:53:02.131Z",
+    "window_start": "2026-11-10T01:53:02.131Z",
+    "stars": 70,
+    "pushed_at": "2026-12-08T11:25:04Z",
+    "issues": {
+        "open": 3,
+        "closed": 3,
+        "created_30d": 6,
+        "closed_30d": 3,
+        "updated_30d": 6
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-09T12:00:37.961Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "de711f60c324499c005f72eec4e305759166ff1c",
+        "blob_sha": "064d5750989b5ebf2e63282deb11a6e629efb463",
+        "errors_blob_sha": "4477b38b11fc3b09c0479b6b015a3c8065ae11cb",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "@xiangyixie/teamlead",
+        "captured_at": "2026-12-10T01:53:02.131Z",
+        "window_start": "2026-11-10",
+        "window_end": "2026-12-09",
+        "downloads_30d": 1516,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-10:2026-12-09/%40xiangyixie%2Fteamlead",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-12-04T01:08:18.424Z",
+            "captured_at": "2026-12-10T01:53:02.131Z",
+            "source_url": "https://registry.npmjs.org/%40xiangyixie%2Fteamlead",
+            "error": null,
+            "latest_version": "0.28.1",
+            "latest_published_at": "2026-12-08T10:30:24.794Z",
+            "latest_error": null
+        }
+    }
+}

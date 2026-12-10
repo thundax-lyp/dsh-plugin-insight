@@ -5,14 +5,14 @@
 源码版本：[1952733](https://github.com/yjh051108/dsh-routing-suite/tree/195273352f23bff7f9023ebe2ec0cdbdf9c98f10)
 
 <!-- BEGIN META -->
-[![GitHub ★ 6,997](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=6%2C997&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/yjh051108/dsh-routing-suite)
+[![GitHub ★ 6,995](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=6%2C995&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/yjh051108/dsh-routing-suite)
 <!-- END META -->
 
 > **功能**：组合运行时注入器、思维模式路由预设与分级任务协议。
 
-> **亮点**：相对单纯提示词，分级模块为任务编辑与锁定提供结构约束；相对每次重启开发，注入器试图缩短调试链。组合也增加了装配和状态责任，不能把三个部分的声明相加成整体收益。核心增量是开发时热装配与规格化交接，路由优于原生行为仍主要来自作者实验。 依据[Q03](#research-q03)。
+> **亮点**：[Q03](#research-q03) 与 [Q07](#research-q07) 支持热装配和阶段任务约束。两个入口分别提供工具生命周期与结构化状态，不能用作者路线的单项结果代表套装整体。
 
-> **主要限制**：核心限制有两项。README声明目标宿主<0.2.0，注入器实际访问loader.internal.loadCache并用registry.delete/plugin重建fiber，所以不能从目录收录推断当前0.2.x兼容。持久化调用链现已核清：mode-state.saveState捕获写错返回false，而index的setState不传播返回值；tools的revise_do调用saveState后直接返回ok:true，lock_stage也不检查保存结果。因此写失败时至少部分工具可能给出成功文本而磁盘仍旧，属于源码可见的错误传播缺口，尚未进行权限故障注入确认表现。不能把内存迁移和回执称为持久成功。 依据[Q04](#research-q04)。
+> **主要限制**：[Q04](#research-q04) 的两个限制仍在。根 README 的宿主目标小于 0.2.0，热装配使用宿主内部缓存；graded 的保存错误不会在部分工具回执中体现。
 
 **本文目录**
 
@@ -44,35 +44,42 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：面向反复调试DSH插件、调节任务persona并维护较长开发清单的高级用户。原办法是重启宿主、手工复制预设及聊天中打卡；合格结果是插件正确加载、当前路由可解释、任务按明确验收完成。它是三个组件的套装，不能把根包的收录理解为三个组件已经兼容当前宿主。
+> **用途**：DSH 插件开发者需要反复调试运行时插件、按任务选择提示词，并在较长清单保留阶段状态。
 
-相对单纯提示词，分级模块为任务编辑与锁定提供结构约束；相对每次重启开发，注入器试图缩短调试链。组合也增加了装配和状态责任，不能把三个部分的声明相加成整体收益。核心增量是开发时热装配与规格化交接，路由优于原生行为仍主要来自作者实验。
+使用原生预设、在组件变更时重启宿主、手工维护任务清单。
 
 <a id="detail-section-3"></a>
 
 ### 1.2 能力、流程与成本
 
-#### 能力
+**能力**
 
-| 能力 | 主要用途 | 使用条件与边界 |
-|---|---|---|
-| 热装配 | 开发时加载插件 | 依赖loader及registry |
-| 分级清单 | 规格、锁定与验收 | 持久失败需核对 |
-| persona路由 | 调节任务提示 | 效果依赖模型版本 |
+#### 可用能力
+
+| 能力 | 作用 | 边界 |
+| --- | --- | --- |
+| 注入器 | 会话里管理本地插件 | 依赖 Cordis loader 和兼容宿主 |
+| Router Standard | 会话主代理的路由与阶段提示 | 依赖独立预设和宿主工具视图 |
+| graded | 分级计划的锁定与验收状态 | 保存错误可能未反映到回执 |
+
+**流程与依赖**
 
 #### 启动与依赖
 
-| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
-|---|---|---|---|
-| 匹配DSH | 必需 | 宿主内部接口 | 超范围先观察 |
-| profile与状态目录写入 | 必需 | 装配和清单 | 失败停止推进 |
+| 条件 | 用途 | 缺失时 |
+| --- | --- | --- |
+| 匹配的 DSH 版本与 Node | 装配注入器并挂接事件 | 现行宿主能否使用待核验 |
+| 预构建输出或 tsdown | 准备宿主和客户端入口 | 构建失败停止安装 |
+| 预设目录与 graded 独立装载 | 使两个组件生效 | 取得根包仍不具备全部功能 |
+| 可写状态目录 | 保存任务清单 | 部分回执可能误报 |
 
 #### 启动步骤
 
-| 步骤 | 执行者与动作 | 成功判据或失败处理 |
-|---|---|---|
-| 1 | 核对组件与宿主范围 | 隔离profile备份 |
-| 2 | 逐组件加载并核对磁盘清单 | 失败回原生预设 |
+| 步骤 | 动作 | 验收 |
+| --- | --- | --- |
+| 启用根包 | 核对范围并留存测试 profile | 实际工具出现在宿主 |
+| 启用预设 | 选择 Router Standard 后检查首轮 | 路由上下文可解释 |
+| 确认分级 | 单独装 graded 验收任务锁和重开 | 磁盘与用户回执一致 |
 
 #### 成本
 
@@ -89,27 +96,27 @@
 | 状态约束 | 结构化工具字段与锁定 | 真正业务验收 |
 | 路由效果 | 作者实验声明 | 当前宿主同条件收益 |
 
-> **思考**：核心限制有两项。README声明目标宿主<0.2.0，注入器实际访问loader.internal.loadCache并用registry.delete/plugin重建fiber，所以不能从目录收录推断当前0.2.x兼容。持久化调用链现已核清：mode-state.saveState捕获写错返回false，而index的setState不传播返回值；tools的revise_do调用saveState后直接返回ok:true，lock_stage也不检查保存结果。因此写失败时至少部分工具可能给出成功文本而磁盘仍旧，属于源码可见的错误传播缺口，尚未进行权限故障注入确认表现。不能把内存迁移和回执称为持久成功。 依据[Q04](#research-q04)。
+> **思考**：[Q04](#research-q04) 的两个限制仍在。根 README 的宿主目标小于 0.2.0，热装配使用宿主内部缓存；graded 的保存错误不会在部分工具回执中体现。
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：相对单纯提示词，分级模块为任务编辑与锁定提供结构约束；相对每次重启开发，注入器试图缩短调试链。组合也增加了装配和状态责任，不能把三个部分的声明相加成整体收益。核心增量是开发时热装配与规格化交接，路由优于原生行为仍主要来自作者实验。 依据[Q03](#research-q03)。
+> **亮点**：[Q03](#research-q03) 与 [Q07](#research-q07) 支持热装配和阶段任务约束。两个入口分别提供工具生命周期与结构化状态，不能用作者路线的单项结果代表套装整体。
 
-可借鉴的是graded把纯状态迁移与工具定义分离，锁阶段不依赖字符串解析；这比让模型承诺不改任务更可审查。移植要补足持久化错误传播（saveState返回false当前被工具忽略）和版本兼容检查。注入器的大模块同时承担scaffold、安装和loader重建，依赖宿主细节较多，不能仅复制热重载逻辑就获得跨版本可靠性。
+[Q07](#research-q07) 的根打包测试验证了夹具入口和文件清单；[Q02](#research-q02) 的实际预设事件及 [Q04](#research-q04) 的错误链仍需宿主验收。
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-核心限制有两项。README声明目标宿主<0.2.0，注入器实际访问loader.internal.loadCache并用registry.delete/plugin重建fiber，所以不能从目录收录推断当前0.2.x兼容。持久化调用链现已核清：mode-state.saveState捕获写错返回false，而index的setState不传播返回值；tools的revise_do调用saveState后直接返回ok:true，lock_stage也不检查保存结果。因此写失败时至少部分工具可能给出成功文本而磁盘仍旧，属于源码可见的错误传播缺口，尚未进行权限故障注入确认表现。不能把内存迁移和回执称为持久成功。 依据[Q04](#research-q04)。
+[Q04](#research-q04) 的两个限制仍在。根 README 的宿主目标小于 0.2.0，热装配使用宿主内部缓存；graded 的保存错误不会在部分工具回执中体现。
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-当前建议观察套装整体；先核对目标宿主版本与组件独立装配结果，再决定是否在隔离profile做开发实验。相对手动预设，它有结构化任务锁定及热装配增量，但版本与状态失败链尚未形成可控整体。若宿主超出声明范围或保存失败，不继续注入和推进任务，保留profile与清单并回到原生预设。 依据[Q09](#research-q09)。
+[Q09](#research-q09) 保持观察。需要采用时先分别核查根工具、预设首轮和 graded 状态重开，宿主范围和持久错误未解决时回到原生预设。
 
 <a id="detail-section-7"></a>
 
@@ -117,14 +124,12 @@
 
 **核查状态**：已检查源码。
 
-贡献为固定源码支持的机制判断；效果未实测，未来设计假设未验证。
+与上次成功评审使用同一提交和代码指纹，没有可报告的新版本代码变化。本轮补查根分发、路由实现及打包测试范围。此前的兼容和保存结论仍适用，缺真实宿主实测。
 
-- 已检查：作者 README、包清单、源码路径 README.md、graded/src/mode-state.js、injector/src/index.ts、graded/src/tools.js、graded/src/index.js 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 README.md、cordis.patch.yml、injector/src/index.ts、graded/src/mode-state.js、preset/router-standard/router-bootstrap-v34.mjs、graded/src/tools.js、graded/src/index.js、injector/scripts/prepare.mjs、test/root-package-prepare.test.mjs 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：仅检查固定版本的作者说明、注册入口和下列实际源码；未执行目标代码、安装或真实宿主验收。
-- 下一步：- 已检查固定提交的README及source_paths列明的源码。
-- 本轮不执行第三方代码；源码机制不等于安装、兼容或实际效果通过。
-- 逐题缺口影响采用的范围已在相关回答与建议保留。
+- 边界：本次与上次为同一固定源码。扩大了对根包、首轮预设、pre-step 及打包测试的抽查，未执行安装、测试、目标插件和模型，没有新代码变化。
+- 下一步：先复核装配与事件实际到达，然后以隔离测试覆盖正常锁定、状态写失败和重载。
 
 **分析版本**
 
@@ -138,11 +143,9 @@
 
 <a id="innovation"></a>
 
-未验证假设是将分级状态提交与工具成功结果绑定，磁盘失败时拒绝宣告阶段锁定，可以避免内存状态与重启后清单分歧。用同一清单分别注入写权限拒绝、截断JSON和热重载，检查用户看到的阶段及重载后的状态；若只能靠人工重建或工具仍报告成功，则假设未实现。 依据[Q08](#research-q08)。
+[Q08](#research-q08) 假设把工具成功与持久写入绑定可消除误报，用写失败、正常完成及重载对照检查。
 
-- 已检查固定提交的README及source_paths列明的源码。
-- 本轮不执行第三方代码；源码机制不等于安装、兼容或实际效果通过。
-- 逐题缺口影响采用的范围已在相关回答与建议保留。
+先复核装配与事件实际到达，然后以隔离测试覆盖正常锁定、状态写失败和重载。
 
 <a id="detail-section-9"></a>
 
@@ -150,6 +153,8 @@
 
 <details>
 <summary>工程统计</summary>
+
+仅统计 Markdown 和指定的 JavaScript／TypeScript 扩展名；Python 等其他语言不纳入，表格不代表全语言代码规模。
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
@@ -164,7 +169,11 @@
 
 **活跃度**
 
-Issue 活跃度数据暂未获取（查询日期：2026-10-26），可前往 [GitHub Issues](https://github.com/yjh051108/dsh-routing-suite/issues) 查看。
+[![近30天关闭 1](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=1&color=737b86&logo=github)](https://github.com/yjh051108/dsh-routing-suite/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-10T03%3A23%3A35.372Z..2026-12-10T03%3A23%3A35.372Z)
+
+暂未获取：Issue 未关闭、近30天新建。
+
+统计日期：2026-12-10。
 
 <a id="detail-section-10"></a>
 
@@ -183,6 +192,8 @@ Issue 活跃度数据暂未获取（查询日期：2026-10-26），可前往 [Gi
 #### 完整回答
 
 面向反复调试DSH插件、调节任务persona并维护较长开发清单的高级用户。原办法是重启宿主、手工复制预设及聊天中打卡；合格结果是插件正确加载、当前路由可解释、任务按明确验收完成。它是三个组件的套装，不能把根包的收录理解为三个组件已经兼容当前宿主。
+
+上次成功评审为同一固定提交。保留开发调试与任务管理两个场景。根 Cordis 补丁只装注入器，预设由预设目录单独发现，graded 另配。验收时分别核对根宿主工具、预设行为和任务持久状态。
 
 #### 证据与依据
 
@@ -210,6 +221,28 @@ Issue 活跃度数据暂未获取（查询日期：2026-10-26），可前往 [Gi
 
 </details>
 
+**依据 2 · 源码核查**：[cordis.patch.yml:3-12](https://github.com/yjh051108/dsh-routing-suite/blob/195273352f23bff7f9023ebe2ec0cdbdf9c98f10/cordis.patch.yml#L3-L12)
+
+根包唯一宿主入口。
+
+<details>
+<summary>查看原文（10行）</summary>
+
+```text
+# 分发入口：插入 dsh-super-injector 引导器插件行。
+# 引导器是唯一需要官方装配的入口；它注入的超级模组全部走运行时注入（免重启）。
+#
+# 注：router-standard 是 **agent preset**，不是插件 ——
+# 它由 dsh-agent-presets 从 .agent-presets/ 目录加载，不走 bundle 机制。
+# 预设安装见 README / install.ps1。
+- insert:
+    - id: dsh-super-injector
+      name: '@dsh-external/dsh-super-injector'
+      config: {}
+```
+
+</details>
+
 <a id="research-q02"></a>
 
 <a id="detail-section-12"></a>
@@ -221,6 +254,8 @@ Issue 活跃度数据暂未获取（查询日期：2026-10-26），可前往 [Gi
 #### 完整回答
 
 注入器通过Cordis loader/registry加载本地模块，涉及junction、import缓存与整包重建；graded模块用结构化plan.groups维护大类、小类、锁定和审核状态。状态写入DSH_HOME/graded-state，不写官方todo。锁定靠工具层迁移校验，而任务是否真正达标仍依赖验收方。预设再以persona改变模型行为，这与工具强制约束有不同强度。
+
+上次成功评审为同一固定提交。保留热注入和 graded 状态两条链。补证确认 Router Standard 在 inbox/claimed 捕获首条用户文本，提示词组装跳过子会话，所以根插件可被加载、预设会话也能生效、子会话仍使用原提示词这三者可以同时成立。
 
 #### 证据与依据
 
@@ -296,6 +331,41 @@ export function onLockL2(prev) {
 
 </details>
 
+**依据 3 · 源码核查**：[preset/router-standard/router-bootstrap-v34.mjs:621-643](https://github.com/yjh051108/dsh-routing-suite/blob/195273352f23bff7f9023ebe2ec0cdbdf9c98f10/preset/router-standard/router-bootstrap-v34.mjs#L621-L643)
+
+首条用户文本缓存和对父会话的提示组装。
+
+<details>
+<summary>查看原文（23行）</summary>
+
+```text
+  ctx.on('agent/inbox/claimed', ({ agent, message }) => {
+    if (message?.source?.kind !== 'user') return
+    const text = extractText(message)
+    if (!text.trim()) return
+    const session = agent?.session
+    if (session !== undefined && !firstUserText.has(session.id)) firstUserText.set(session.id, text.trim())
+  })
+
+  ctx.on('system-prompt/assemble', async (_assembly, context, next) => {
+    const assembled = await next()
+    const agent = context.agent
+    if (agent === undefined) return assembled
+    if (agent.session?.header?.parentSession !== undefined) return assembled
+    const session = agent.session
+    agents.set(session.id, agent)
+
+    const selectedModel = assembled.variables?.model
+      ? { provider: assembled.variables?.provider, model: assembled.variables.model }
+      : undefined
+    if (selectedModel?.model) sessionModels.set(session.id, selectedModel)
+
+    const promoted = sessionEvents(session).some((event) => event.type === 'tool/call')
+    const planSection = (assembled.sections || []).find((s) => /plan/i.test(s.name))
+```
+
+</details>
+
 <a id="research-q03"></a>
 
 <a id="detail-section-13"></a>
@@ -307,6 +377,8 @@ export function onLockL2(prev) {
 #### 完整回答
 
 相对单纯提示词，分级模块为任务编辑与锁定提供结构约束；相对每次重启开发，注入器试图缩短调试链。组合也增加了装配和状态责任，不能把三个部分的声明相加成整体收益。核心增量是开发时热装配与规格化交接，路由优于原生行为仍主要来自作者实验。
+
+上次成功评审为同一固定提交。保留阶段锁定与免重启开发的机制增量。补证说明路由在 pre-step 依据实际事件水位和可见工具推进，工具视图不可取得时回退旧过滤语义。流程效果仍仅有作者报告，不能据代码推出正确分类与节约。
 
 #### 证据与依据
 
@@ -343,6 +415,50 @@ const groupSchema = {
 
 </details>
 
+**依据 2 · 源码核查**：[preset/router-standard/router-bootstrap-v34.mjs:679-710](https://github.com/yjh051108/dsh-routing-suite/blob/195273352f23bff7f9023ebe2ec0cdbdf9c98f10/preset/router-standard/router-bootstrap-v34.mjs#L679-L710)
+
+阶段信号和宿主接口回退。
+
+<details>
+<summary>查看原文（32行）</summary>
+
+```text
+  ctx.on('agent/pre-step', async ({ agent, messages }, next) => {
+    const decision = await next()
+    if (agent === undefined || agent.session === undefined) return decision
+    const userMsg = (messages || []).find((m) => m.role === 'user' && m.source?.kind === 'user')
+    const text = userMsg ? extractText(userMsg) : ''
+    const sid = agent.session.id
+    const st = (ensureStage()[sid] ??= { stage: 0, guided: false })
+    const events = sessionEvents(agent.session)
+    const stageAt = st.stageAtTime ?? 0
+    // consumed = 已推进过的事件下标（身份水位）；旧状态无此字段时回退到时间过滤。
+    const fresh = Number.isInteger(st.consumed)
+      ? events.slice(st.consumed)
+      : events.filter((e) => e.time === undefined || e.time >= stageAt)
+    const toolCalls = fresh.filter((e) => e.type === 'tool/call' || e.type === 'tool/code-dispatch').map((e) => ({ name: e.data?.name || e.data?.toolName || '', args: toolArgs(e.data) }))
+    // v1.17.2：被拒的锁定工具调用（如阶段 0 调 bash → unknown tool）不算行为信号——
+    // 只有当前阶段真实可调（view.visible）的工具调用才触发直达推进。
+    let advanceCalls = toolCalls
+    try {
+      const ts = agent?.ctx?.get?.('tools')
+      const vis = ts?.view?.(agent)?.visible
+      if (vis && typeof vis.has === 'function') advanceCalls = toolCalls.filter((c) => !c.name || vis.has(c.name))
+    } catch { /* 无法判定时回退旧语义：全部调用参与推进 */ }
+    const nextStage = autoAdvance(st.stage, advanceCalls, text)
+    if (nextStage > st.stage) {
+      st.stage = nextStage
+      markStageConsumed(st, agent.session)
+      st.lastAdvance = { at: Date.now(), reason: 'auto:' + advanceCalls.map((c) => c.name).filter(Boolean).join(',') }
+      saveStageState()
+      applyStageRestrict(agent, nextStage)
+      try { installMetaShim(agent, { installStage: true }) } catch { /* ignore */ }
+      // 阶段变化由 system prompt stageText 与 dev_router_status 呈现（不插用户消息打断）
+    }
+```
+
+</details>
+
 <a id="research-q04"></a>
 
 <a id="detail-section-14"></a>
@@ -355,13 +471,16 @@ const groupSchema = {
 
 核心限制有两项。README声明目标宿主<0.2.0，注入器实际访问loader.internal.loadCache并用registry.delete/plugin重建fiber，所以不能从目录收录推断当前0.2.x兼容。持久化调用链现已核清：mode-state.saveState捕获写错返回false，而index的setState不传播返回值；tools的revise_do调用saveState后直接返回ok:true，lock_stage也不检查保存结果。因此写失败时至少部分工具可能给出成功文本而磁盘仍旧，属于源码可见的错误传播缺口，尚未进行权限故障注入确认表现。不能把内存迁移和回执称为持久成功。
 
+上次成功评审为同一固定提交。保留两个关键限制。版本上，根 README 的目标为 0.1.x；graded 保存失败仍可能被工具回执吞掉。补证表明某些宿主要求对应事件钩子和工具视图，引导器与 Router Standard 的可移植性需要分别验收。
+
 #### 证据与依据
 
-**依据 1 · 作者声明**：[README.md:35-41](https://github.com/yjh051108/dsh-routing-suite/blob/195273352f23bff7f9023ebe2ec0cdbdf9c98f10/README.md#L35-L41)
+**依据 1 · 作者声明**：[README.md:34-41](https://github.com/yjh051108/dsh-routing-suite/blob/195273352f23bff7f9023ebe2ec0cdbdf9c98f10/README.md#L34-L41)
 
 目标宿主范围。
 
 ````text
+**DSH Target**：`>=0.1.0-rc.6 <0.2.0`（已跟进 rc.8 / 0.1.1-rc.2 / 0.1.2-alpha.1）
 
 > DSH 目前处于 developer preview，官方明示会有破坏性变更（breaking changes）。
 > 本仓库的版本跟进记录见 `preset/CHANGELOG.md`。
@@ -434,6 +553,39 @@ lock_stage保存后读回或回退s，不检查false。
         const cur = loadState(sid) || s
 ```
 
+**依据 6 · 源码核查**：[preset/router-standard/router-bootstrap-v34.mjs:689-709](https://github.com/yjh051108/dsh-routing-suite/blob/195273352f23bff7f9023ebe2ec0cdbdf9c98f10/preset/router-standard/router-bootstrap-v34.mjs#L689-L709)
+
+接口差异与阶段推进的条件。
+
+<details>
+<summary>查看原文（21行）</summary>
+
+```text
+    const fresh = Number.isInteger(st.consumed)
+      ? events.slice(st.consumed)
+      : events.filter((e) => e.time === undefined || e.time >= stageAt)
+    const toolCalls = fresh.filter((e) => e.type === 'tool/call' || e.type === 'tool/code-dispatch').map((e) => ({ name: e.data?.name || e.data?.toolName || '', args: toolArgs(e.data) }))
+    // v1.17.2：被拒的锁定工具调用（如阶段 0 调 bash → unknown tool）不算行为信号——
+    // 只有当前阶段真实可调（view.visible）的工具调用才触发直达推进。
+    let advanceCalls = toolCalls
+    try {
+      const ts = agent?.ctx?.get?.('tools')
+      const vis = ts?.view?.(agent)?.visible
+      if (vis && typeof vis.has === 'function') advanceCalls = toolCalls.filter((c) => !c.name || vis.has(c.name))
+    } catch { /* 无法判定时回退旧语义：全部调用参与推进 */ }
+    const nextStage = autoAdvance(st.stage, advanceCalls, text)
+    if (nextStage > st.stage) {
+      st.stage = nextStage
+      markStageConsumed(st, agent.session)
+      st.lastAdvance = { at: Date.now(), reason: 'auto:' + advanceCalls.map((c) => c.name).filter(Boolean).join(',') }
+      saveStageState()
+      applyStageRestrict(agent, nextStage)
+      try { installMetaShim(agent, { installStage: true }) } catch { /* ignore */ }
+      // 阶段变化由 system prompt stageText 与 dev_router_status 呈现（不插用户消息打断）
+```
+
+</details>
+
 #### 缺口
 
 - 错误传播静态缺口在权限失败、磁盘满时的用户表现未复现。
@@ -451,6 +603,8 @@ lock_stage保存后读回或回退s，不检查false。
 #### 完整回答
 
 需要三组件各自安装或复制到正确一级预设目录，PowerShell安装链、匹配DSH版本和可写profile/graded-state。涉及本地链接和包管理，用户需了解源码与安装副本区别。卸载要移除所选组件和预设，不直接删除任务状态当作成功退出；试验前保存profile和清单原件。
+
+上次成功评审为同一固定提交。将启动依赖细化为构建和装配两层。预构建入口存在时 prepare 直接跳过；否则使用本地 tsdown 或 npx 获取构建器，构建失败或缺输出会报错。根包安装也不能代替预设目录与 graded 的独立装配。
 
 #### 证据与依据
 
@@ -485,6 +639,55 @@ Copy-Item -Recurse .\preset\router-spec $target
 
 </details>
 
+**依据 2 · 源码核查**：[injector/scripts/prepare.mjs:41-77](https://github.com/yjh051108/dsh-routing-suite/blob/195273352f23bff7f9023ebe2ec0cdbdf9c98f10/injector/scripts/prepare.mjs#L41-L77)
+
+预构建检查、联网回退与失败返回。
+
+<details>
+<summary>查看原文（37行）</summary>
+
+```text
+function verifyOutputs() {
+  for (const file of REQUIRED) {
+    if (!existsSync(join(ROOT, file))) {
+      return false
+    }
+  }
+  return true
+}
+
+function main() {
+  if (verifyOutputs()) {
+    console.log('[prepare] lib/ already built — skipping tsdown run')
+    return 0
+  }
+
+  const bin = localTsdownBin()
+  let status
+  if (bin !== undefined) {
+    console.log('[prepare] building with local tsdown')
+    status = run(bin, ['--config', 'tsdown.config.ts'])
+  } else {
+    console.log(`[prepare] local tsdown not found — fetching ${TSDOWN_RANGE} via npx (first install only)`)
+    status = run('npx', ['--yes', TSDOWN_RANGE, '--config', 'tsdown.config.ts'])
+  }
+
+  if (status !== 0) {
+    console.error('[prepare] tsdown build failed — the plugin cannot load without lib/')
+    console.error('[prepare] alternatives: (a) install from the Release tgz (prebuilt), or')
+    console.error('[prepare] (b) run "bash scripts/build.sh" with DSH_CHECKOUT set to a dsh source checkout, then reinstall.')
+    return status ?? 1
+  }
+  if (!verifyOutputs()) {
+    console.error(`[prepare] build finished but ${REQUIRED.join(', ')} missing`)
+    return 1
+  }
+  return 0
+}
+```
+
+</details>
+
 <a id="research-q06"></a>
 
 <a id="detail-section-16"></a>
@@ -496,6 +699,8 @@ Copy-Item -Recurse .\preset\router-spec $target
 #### 完整回答
 
 首次是源码构建、组件安装和重载排查；持续是persona协议token、任务细粒度维护和热注入兼容适配；失败恢复要核对profile、链接和磁盘清单。没有同条件全流程账单与人工耗时，作者协议对比不能证明所有任务节约。旧版本边界与持久化异常使当前采用负担显著。
+
+上次成功评审为同一固定提交。保留初始配置、持续调试和失败退出成本未知。补证构建失败的退出不走宿主验收，第一次安装若需回退下载会增加环境前提。保留 profile 与任务文件后再恢复原生预设。
 
 #### 证据与依据
 
@@ -513,6 +718,38 @@ Copy-Item -Recurse .\preset\router-spec $target
 - **plan-mode 保留**：只替换 persona section，plan 边界不失忆
 - **AI 自优化工具**：`dev_router_status` / `dev_router_mode` / `dev_mode_subagent`
 ```
+
+**依据 2 · 源码核查**：[injector/scripts/prepare.mjs:56-75](https://github.com/yjh051108/dsh-routing-suite/blob/195273352f23bff7f9023ebe2ec0cdbdf9c98f10/injector/scripts/prepare.mjs#L56-L75)
+
+首次构建可能联网并导致安装失败。
+
+<details>
+<summary>查看原文（20行）</summary>
+
+```text
+  const bin = localTsdownBin()
+  let status
+  if (bin !== undefined) {
+    console.log('[prepare] building with local tsdown')
+    status = run(bin, ['--config', 'tsdown.config.ts'])
+  } else {
+    console.log(`[prepare] local tsdown not found — fetching ${TSDOWN_RANGE} via npx (first install only)`)
+    status = run('npx', ['--yes', TSDOWN_RANGE, '--config', 'tsdown.config.ts'])
+  }
+
+  if (status !== 0) {
+    console.error('[prepare] tsdown build failed — the plugin cannot load without lib/')
+    console.error('[prepare] alternatives: (a) install from the Release tgz (prebuilt), or')
+    console.error('[prepare] (b) run "bash scripts/build.sh" with DSH_CHECKOUT set to a dsh source checkout, then reinstall.')
+    return status ?? 1
+  }
+  if (!verifyOutputs()) {
+    console.error(`[prepare] build finished but ${REQUIRED.join(', ')} missing`)
+    return 1
+  }
+```
+
+</details>
 
 #### 缺口
 
@@ -532,6 +769,8 @@ Copy-Item -Recurse .\preset\router-spec $target
 
 可借鉴的是graded把纯状态迁移与工具定义分离，锁阶段不依赖字符串解析；这比让模型承诺不改任务更可审查。移植要补足持久化错误传播和版本兼容检查。注入器的大模块同时承担scaffold、安装和loader重建，依赖宿主细节较多，不能仅复制热重载逻辑就获得跨版本可靠性。
 
+上次成功评审为同一固定提交。扩充工程证据。仓库根的 prepare 测试用空的宿主和客户端输出做夹具，另测 npm 包文件清单，因此支持测试覆盖分发契约，但不能验证真实编译或 Cordis 注册成功。
+
 #### 证据与依据
 
 **依据 1 · 源码核查**：[graded/src/mode-state.js:2-10](https://github.com/yjh051108/dsh-routing-suite/blob/195273352f23bff7f9023ebe2ec0cdbdf9c98f10/graded/src/mode-state.js#L2-L10)
@@ -550,6 +789,45 @@ Copy-Item -Recurse .\preset\router-spec $target
  * 本模块只做状态迁移 + 树规范化（纯函数，可单测）。
 ```
 
+**依据 2 · 源码核查**：[test/root-package-prepare.test.mjs:39-65](https://github.com/yjh051108/dsh-routing-suite/blob/195273352f23bff7f9023ebe2ec0cdbdf9c98f10/test/root-package-prepare.test.mjs#L39-L65)
+
+打包测试的夹具与断言深度。
+
+<details>
+<summary>查看原文（27行）</summary>
+
+```text
+test('the prepared injector entry points are included in the package', () => {
+  const fixture = mkdtempSync(join(tmpdir(), 'dsh-routing-suite-pack-'))
+
+  try {
+    mkdirSync(join(fixture, 'injector', 'lib'), { recursive: true })
+    copyFileSync(join(repoRoot, 'package.json'), join(fixture, 'package.json'))
+    copyFileSync(join(repoRoot, 'injector', '.gitignore'), join(fixture, 'injector', '.gitignore'))
+
+    const npmIgnore = join(repoRoot, 'injector', '.npmignore')
+    if (existsSync(npmIgnore)) {
+      copyFileSync(npmIgnore, join(fixture, 'injector', '.npmignore'))
+    }
+
+    writeFileSync(join(fixture, 'injector', 'lib', 'index.js'), '')
+    writeFileSync(join(fixture, 'injector', 'lib', 'client.js'), '')
+
+    const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm'
+    const result = spawnSync(npm, ['pack', '--dry-run', '--json', '--ignore-scripts'], {
+      cwd: fixture,
+      encoding: 'utf8',
+      shell: process.platform === 'win32',
+    })
+
+    assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`)
+    const paths = JSON.parse(result.stdout)[0].files.map(({ path }) => path)
+    assert.ok(paths.includes('injector/lib/index.js'), 'package omits injector/lib/index.js')
+    assert.ok(paths.includes('injector/lib/client.js'), 'package omits injector/lib/client.js')
+```
+
+</details>
+
 <a id="research-q08"></a>
 
 <a id="detail-section-18"></a>
@@ -561,6 +839,8 @@ Copy-Item -Recurse .\preset\router-spec $target
 #### 完整回答
 
 未验证假设是将分级状态提交与工具成功结果绑定，磁盘失败时拒绝宣告阶段锁定，可以避免内存状态与重启后清单分歧。用同一清单分别注入写权限拒绝、截断JSON和热重载，检查用户看到的阶段及重载后的状态；若只能靠人工重建或工具仍报告成功，则假设未实现。
+
+上次成功评审为同一固定提交。保留未验证假设。增加双轨对照，按相同计划测试锁定与 revise 的工作目录写失败、成功以及重载，分别比对工具回执、内存和磁盘。若回执与重载磁盘一致性未改善，即否定设计。
 
 #### 证据与依据
 
@@ -595,6 +875,17 @@ export function loadState(sid) {
 
 </details>
 
+**依据 2 · 源码核查**：[graded/src/tools.js:313-316](https://github.com/yjh051108/dsh-routing-suite/blob/195273352f23bff7f9023ebe2ec0cdbdf9c98f10/graded/src/tools.js#L313-L316)
+
+工具回执与保存边界的已知证据。
+
+```text
+        const gBad = (s.plan.groups || []).find((g) => !String(g.spec || '').trim() || (g.accept || []).length === 0)
+        if (gBad) throw new Error(`大类「${gBad.title}」规格不全（组任务描述 spec / 组验收标准 accept 缺失）——补全后再锁定。`)
+        saveState(sid, onLockL1(s))
+        const cur = loadState(sid) || s
+```
+
 <a id="research-q09"></a>
 
 <a id="detail-section-19"></a>
@@ -607,13 +898,16 @@ export function loadState(sid) {
 
 当前建议观察套装整体；先核对目标宿主版本与组件独立装配结果，再决定是否在隔离profile做开发实验。相对手动预设，它有结构化任务锁定及热装配增量，但版本与状态失败链尚未形成可控整体。若宿主超出声明范围或保存失败，不继续注入和推进任务，保留profile与清单并回到原生预设。
 
+上次成功评审为同一固定提交。保持观察。将最小验收拆为根包启用、装预设后发送首次消息、graded 锁定和重开三个检查；缺任何一项都不建议迁移整个 profile。
+
 #### 证据与依据
 
-**依据 1 · 作者声明**：[README.md:35-41](https://github.com/yjh051108/dsh-routing-suite/blob/195273352f23bff7f9023ebe2ec0cdbdf9c98f10/README.md#L35-L41)
+**依据 1 · 作者声明**：[README.md:34-41](https://github.com/yjh051108/dsh-routing-suite/blob/195273352f23bff7f9023ebe2ec0cdbdf9c98f10/README.md#L34-L41)
 
 声明版本限制影响采用。
 
 ````text
+**DSH Target**：`>=0.1.0-rc.6 <0.2.0`（已跟进 rc.8 / 0.1.1-rc.2 / 0.1.2-alpha.1）
 
 > DSH 目前处于 developer preview，官方明示会有破坏性变更（breaking changes）。
 > 本仓库的版本跟进记录见 `preset/CHANGELOG.md`。
@@ -622,5 +916,27 @@ export function loadState(sid) {
 
 ```powershell
 ````
+
+**依据 2 · 源码核查**：[cordis.patch.yml:3-12](https://github.com/yjh051108/dsh-routing-suite/blob/195273352f23bff7f9023ebe2ec0cdbdf9c98f10/cordis.patch.yml#L3-L12)
+
+根包的实际装配边界。
+
+<details>
+<summary>查看原文（10行）</summary>
+
+```text
+# 分发入口：插入 dsh-super-injector 引导器插件行。
+# 引导器是唯一需要官方装配的入口；它注入的超级模组全部走运行时注入（免重启）。
+#
+# 注：router-standard 是 **agent preset**，不是插件 ——
+# 它由 dsh-agent-presets 从 .agent-presets/ 目录加载，不走 bundle 机制。
+# 预设安装见 README / install.ps1。
+- insert:
+    - id: dsh-super-injector
+      name: '@dsh-external/dsh-super-injector'
+      config: {}
+```
+
+</details>
 
 [返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)

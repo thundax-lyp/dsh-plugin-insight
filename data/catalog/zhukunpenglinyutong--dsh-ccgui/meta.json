@@ -1,0 +1,35 @@
+{
+    "repository": "zhukunpenglinyutong/dsh-ccgui",
+    "repository_id": 1450265973,
+    "captured_at": "2026-12-10T03:23:35.372Z",
+    "window_start": "2026-11-10T03:23:35.372Z",
+    "stars": 62,
+    "pushed_at": "2026-11-12T09:59:38Z",
+    "issues": {
+        "open": 6,
+        "closed": 1,
+        "created_30d": 5,
+        "closed_30d": 1,
+        "updated_30d": 5
+    },
+    "errors": [],
+    "archived": false,
+    "npm": {
+        "package_name": "dsh-ccgui",
+        "captured_at": "2026-12-09T21:11:00.353Z",
+        "window_start": "2026-11-09",
+        "window_end": "2026-12-08",
+        "downloads_30d": 2739,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-09:2026-12-08/dsh-ccgui",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-11-08T13:55:30.118Z",
+            "captured_at": "2026-12-09T21:11:00.353Z",
+            "source_url": "https://registry.npmjs.org/dsh-ccgui",
+            "error": null,
+            "latest_version": "1.0.6",
+            "latest_published_at": "2026-11-12T09:57:42.900Z",
+            "latest_error": null
+        }
+    }
+}

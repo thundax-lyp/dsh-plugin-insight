@@ -140,7 +140,17 @@ export function planSnapshot(workPath, root = ROOT) {
     };
 }
 export function applySnapshot(plan, root = ROOT) {
-    if (plan?.plan_version !== 1 || digest(plan.result) !== plan.result_digest) throw Error('invalid snapshot plan');
+    if (plan?.plan_version === 1) {
+        if (!plan.result || digest(plan.result) !== plan.result_digest) throw Error('invalid snapshot plan');
+    } else if (
+        plan?.plan_version !== 2 ||
+        typeof plan.work_path !== 'string' ||
+        ![plan.base_digest, plan.work_digest, plan.result_digest].every(
+            (value) => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value)
+        )
+    ) {
+        throw Error('invalid snapshot plan');
+    }
     const file = snapshotFile(root),
         lock = `${file}.lock`;
     const fd = openSync(lock, 'wx', 0o600);

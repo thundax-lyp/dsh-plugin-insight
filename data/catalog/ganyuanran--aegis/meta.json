@@ -1,17 +1,27 @@
 {
     "repository": "GanyuanRan/Aegis",
     "repository_id": 1225840521,
-    "captured_at": "2026-11-04T13:26:04.262Z",
-    "window_start": "2026-10-05T13:26:04.262Z",
-    "stars": 1416,
-    "pushed_at": "2026-11-02T07:53:38Z",
+    "captured_at": "2026-12-10T01:53:02.131Z",
+    "window_start": "2026-11-10T01:53:02.131Z",
+    "stars": 1475,
+    "pushed_at": "2026-12-09T07:04:46Z",
     "issues": {
         "open": 1,
-        "closed": 56,
-        "created_30d": 13,
-        "closed_30d": 16,
-        "updated_30d": 17
+        "closed": 58,
+        "created_30d": 3,
+        "closed_30d": 3,
+        "updated_30d": 4
     },
     "errors": [],
-    "archived": false
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-09T12:00:37.961Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "de711f60c324499c005f72eec4e305759166ff1c",
+        "blob_sha": "064d5750989b5ebf2e63282deb11a6e629efb463",
+        "errors_blob_sha": "4477b38b11fc3b09c0479b6b015a3c8065ae11cb",
+        "latest_error": null
+    }
 }
