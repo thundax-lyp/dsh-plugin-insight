@@ -303,9 +303,63 @@
         "component_path": "integrations/dsh"
     },
     {
+        "id": "github:1324996099:root",
+        "repository": "omdsh-dev/dsh-browser",
+        "revision": "305efcb28799c4fb8515d3ae6f5b53072741bec0",
+        "reason": "根 package.json 是私有构建及启动工作区，不声明 DSH 挂载入口。scripts/install.sh 将 packages/browser/bridge-browser 链接到 DSH Web profile，该子包另有独立补丁及宿主入口。",
+        "component_path": "packages/browser/bridge-browser"
+    },
+    {
+        "id": "github:988892963:root",
+        "repository": "TencentCloudBase/CloudBase-AI-Toolkit",
+        "revision": "f46ce4c72b0e1236d5eaefa736200767500334be",
+        "reason": "根 package.json 与 pnpm-workspace.yaml 组织多宿主工具；DSH 补丁、构建映射及实际服务与客户端入口位于独立 dsh-plugin 子包。",
+        "component_path": "dsh-plugin"
+    },
+    {
+        "id": "github:1204369117:root",
+        "repository": "tong-io/tongflow",
+        "revision": "5fd66bf51160d7e16f869353782355d58a68f2ab",
+        "reason": "根 package.json 是私有 Next.js 工作流应用。宿主补丁、Studio 路由及 DSH 客户端插槽均由 packages/dsh-tongflow 独立挂载。",
+        "component_path": "packages/dsh-tongflow"
+    },
+    {
+        "id": "github:1339737707:root",
+        "repository": "zenstory-ai/oh-story-dsh",
+        "revision": "b920a75afe434ac2e104d4da3fdfd315650e333b",
+        "reason": "根 package.json 是私有工作区，构建和打包脚本指向 @oh-story/dsh。实际宿主补丁及服务、客户端入口均在 packages/dsh-plugin。",
+        "component_path": "packages/dsh-plugin"
+    },
+    {
+        "id": "github:1337347330:root",
+        "repository": "Clarklevis1995/dsh-mobile",
+        "revision": "b69f631f536ff0a7b14a61346bbf2ae88cf45ff6",
+        "reason": "固定树是 Android／iOS 原生客户端，无 npm 插件清单或 Cordis 挂载；对接 DSH 的实际插件位于独立 dsh-plugin-mobile-gateway 仓库。"
+    },
+    {
         "id": "github:995029641:root",
         "repository": "ruvnet/ruflo",
         "revision": "c2f4d419ca9e55b8087421c31e74e928ecf1ebe7",
         "reason": "根是 Claude Code/Ruflo 编排工具。带 DeepSeek Harness 名称的组件实际是 Ruflo 与 Claude Code 使用的插件，请求 DeepSeek 模型服务；固定树无 DSH 宿主入口。"
+    },
+    {
+        "id": "github:1336708336:root",
+        "repository": "WSK-build/DSHBox",
+        "revision": "e999c89378a37df141910fb0b3915451c5969332",
+        "reason": "固定版本的仓库根是独立 Android 客户端与本机 DSH 运行环境装配工程，根无 DSH 所加载的 bundle 包。三个可加载配套组件各自位于独立子目录，应由 INIT 定位，不能折算到本轮固定根 ID。",
+        "component_path": "plugin-manager/dshbox-plugins/assets/plugins/dsh-mobile-adapt/plugin"
+    },
+    {
+        "id": "github:1339714338:root",
+        "repository": "daha1216/dsh-adult-tension",
+        "revision": "bb627fa41143661d8010609f3f03be47228151b3",
+        "reason": "固定根及已查技能子树只交付跨宿主目录式 Agent Skill；安装器复制文件到宿主技能目录，未提供独立 DSH 插件包、补丁或 profile 挂载模块。"
+    },
+    {
+        "id": "github:1485411887:root",
+        "repository": "hffjjfjfqcxkxjxj-glitch/laowang-pojia",
+        "revision": "8a439440cb8b65e1f006e9b7a610ae9f4d5536bc",
+        "reason": "固定根目录提供分发识别和宿主配置层；根补丁把入口交给独立子包，根清单没有该子包依赖，实际安装器只注册独立子包。根组件不能单独形成可加载的自身能力。",
+        "component_path": "laowang-armor"
     }
 ]
