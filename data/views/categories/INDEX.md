@@ -8,20 +8,20 @@
 
 | 分类 | 适用任务 | 插件数 |
 | --- | --- | ---: |
-| [个人效率](PERSONAL-PRODUCTIVITY.md) | 输入、会话、快捷操作与个人工作体验 | 512 |
+| [个人效率](PERSONAL-PRODUCTIVITY.md) | 输入、会话、快捷操作与个人工作体验 | 519 |
 | [办公与运营](OFFICE-OPERATIONS.md) | 工作记录、日程、团队用量与日常运营 | 77 |
-| [研究与知识](RESEARCH-KNOWLEDGE.md) | 信息检索、网页读取、笔记与长期知识 | 204 |
-| [软件交付](SOFTWARE-DELIVERY.md) | 代码开发、任务编排、调试与交付流程 | 575 |
-| [内容生产](CONTENT-CREATION.md) | 写作、语音、图片与视频内容生产 | 114 |
+| [研究与知识](RESEARCH-KNOWLEDGE.md) | 信息检索、网页读取、笔记与长期知识 | 207 |
+| [软件交付](SOFTWARE-DELIVERY.md) | 代码开发、任务编排、调试与交付流程 | 578 |
+| [内容生产](CONTENT-CREATION.md) | 写作、语音、图片与视频内容生产 | 117 |
 | [客户服务](CUSTOMER-SERVICE.md) | 客户沟通、服务响应与支持流程 | 1 |
-| [基础设施](INFRASTRUCTURE.md) | 模型接入、认证、运行环境与系统支撑 | 258 |
+| [基础设施](INFRASTRUCTURE.md) | 模型接入、认证、运行环境与系统支撑 | 259 |
 | [其他](OTHER.md) | 其他尚未归入上述场景的插件 | 5 |
 
 ## 分类 Star 榜
 
 > 各类按 GitHub Star 排序。Star 反映关注度，使用建议请看完整分析。
 
-### [个人效率（512）](PERSONAL-PRODUCTIVITY.md)
+### [个人效率（519）](PERSONAL-PRODUCTIVITY.md)
 
 | 插件 | 主要用途 | GitHub Star |
 | --- | --- | ---: |
@@ -40,12 +40,12 @@
 | [Reactive Resume](../../plugins/reactive-resume--reactive-resume/INSIGHT.md) | 独立简历/求职文档应用，以认证MCP/API编辑用户文档、保留版本并生成PDF导出。 | [![GitHub Star 45,386](https://img.shields.io/static/v1?label=&message=45%2C386&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/reactive-resume/reactive-resume) |
 | [NocoBase](../../plugins/nocobase--nocobase/INSIGHT.md) | 用于构建、运行和持续演进业务系统的开源应用平台，提供权限、工作流及 Agent 集成。 | [![GitHub Star 24,868](https://img.shields.io/static/v1?label=&message=24%2C868&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/nocobase/nocobase) |
 | [BrowserSkill](../../plugins/tencent--browserskill/INSIGHT.md) | 把可调用 bsk 的 Agent 接入 Chrome 或 Edge 的任务窗口，支持网页观察、交互和人工协作。 | [![GitHub Star 10,163](https://img.shields.io/static/v1?label=&message=10%2C163&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/Tencent/BrowserSkill) |
-| [@ipollo/dsh-suite](../../plugins/devin-axis--ipollowork--plugins-ipollowork-suite/INSIGHT.md) | 为 DeepSeek Harness 提供 iPolloWork 主题、精选插件目录、账户连接和组织功能，并挂载多项项目模块。 | [![GitHub Star 7,563](https://img.shields.io/static/v1?label=&message=7%2C563&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/Devin-AXIS/iPolloWork) |
+| [iPolloWork DSH Suite](../../plugins/devin-axis--ipollowork--plugins-ipollowork-suite/INSIGHT.md) | 为 DeepSeek Harness 提供 iPolloWork 主题、精选市场、账户及组织入口，并挂载项目组件。 | [![GitHub Star 7,600](https://img.shields.io/static/v1?label=&message=7%2C600&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/Devin-AXIS/iPolloWork) |
 | [dsh-im](../../plugins/xmanrui--dsh-im/INSIGHT.md) | 将飞书、微信、Telegram 等消息渠道接入 DSH 工作区，提供机器人管理、会话绑定与回复投递。 | [![GitHub Star 3,998](https://img.shields.io/static/v1?label=&message=3%2C998&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/xmanrui/dsh-im) |
 
 [查看全部插件 →](OFFICE-OPERATIONS.md)
 
-### [研究与知识（204）](RESEARCH-KNOWLEDGE.md)
+### [研究与知识（207）](RESEARCH-KNOWLEDGE.md)
 
 | 插件 | 主要用途 | GitHub Star |
 | --- | --- | ---: |
@@ -57,7 +57,7 @@
 
 [查看全部插件 →](RESEARCH-KNOWLEDGE.md)
 
-### [软件交付（575）](SOFTWARE-DELIVERY.md)
+### [软件交付（578）](SOFTWARE-DELIVERY.md)
 
 | 插件 | 主要用途 | GitHub Star |
 | --- | --- | ---: |
@@ -69,7 +69,7 @@
 
 [查看全部插件 →](SOFTWARE-DELIVERY.md)
 
-### [内容生产（114）](CONTENT-CREATION.md)
+### [内容生产（117）](CONTENT-CREATION.md)
 
 | 插件 | 主要用途 | GitHub Star |
 | --- | --- | ---: |
@@ -89,7 +89,7 @@
 
 [查看全部插件 →](CUSTOMER-SERVICE.md)
 
-### [基础设施（258）](INFRASTRUCTURE.md)
+### [基础设施（259）](INFRASTRUCTURE.md)
 
 | 插件 | 主要用途 | GitHub Star |
 | --- | --- | ---: |
@@ -115,4 +115,4 @@
 
 ## 更新时间
 
-2026-12-10
+2026-12-11

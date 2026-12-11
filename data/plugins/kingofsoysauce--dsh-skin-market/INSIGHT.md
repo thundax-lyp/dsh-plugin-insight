@@ -2,17 +2,17 @@
 
 [返回分类](../../views/categories/PERSONAL-PRODUCTIVITY.md) · [返回首页](../../../README.md)
 
-源码版本：[932b9d2](https://github.com/kingOfSoySauce/dsh-skin-market/tree/932b9d2fa8fae2c8bda912d50a745e90aa18726b)
+源码版本：[5d11888](https://github.com/kingOfSoySauce/dsh-skin-market/tree/5d11888d986bf873cc331a3ef4dce36bc373af1a)
 
 <!-- BEGIN META -->
-[![GitHub ★ 347](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=347&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/kingOfSoySauce/dsh-skin-market) [![npm 30d 17,027](https://img.shields.io/static/v1?label=npm+30d&message=17%2C027&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-skin-market) [![最新发布 2026-11-12](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-12&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-skin-market)
+[![GitHub ★ 358](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=358&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/kingOfSoySauce/dsh-skin-market) [![npm 30d 15,197](https://img.shields.io/static/v1?label=npm+30d&message=15%2C197&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-skin-market) [![最新发布 2026-11-30](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-30&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-skin-market)
 <!-- END META -->
 
-> **功能**：在 DSH 设置内寻找皮肤、锁定来源，并检查安装和运行中启停。
+> **功能**：在 DeepSeek Harness 设置内浏览皮肤，检查安装目标，并管理皮肤的启停、更新与配置。
 
-> **亮点**：[Q01](#research-q01) 精确目标与来源守卫，宿主内复核运行状态。
+> **亮点**：目录选择、来源确认和运行回执位于同一设置入口，减少手工查找包后再跨界面核对的步骤。[Q01](#research-q01) [Q02](#research-q02)
 
-> **主要限制**：[Q03](#research-q03) 修复是否落到共享 HOME 或其他 profile？
+> **主要限制**：共享 HOME 的修复会影响其他 profile；原生管理器未知或待重启时，保存选择并不能证明皮肤已正确加载。[Q02](#research-q02) [Q03](#research-q03)
 
 **本文目录**
 
@@ -26,11 +26,10 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 市场如何把找皮肤变成可核对的目标？](#detail-section-11)
-  - [Q02 · 管理器回执如何区别落盘、加载和未知？](#detail-section-12)
-  - [Q03 · 共享覆盖批量修复如何保持一致？](#detail-section-13)
-  - [Q04 · 市场自更新与皮肤更新分别如何确定目标？](#detail-section-14)
-  - [Q05 · 怎样判断市场降低了误操作与返工？](#detail-section-15)
+  - [Q01 · 哪个目标会被拿去安装或更新？](#detail-section-11)
+  - [Q02 · 落盘和加载怎样向用户分别回执？](#detail-section-12)
+  - [Q03 · 共享覆盖何时可修复，影响范围是谁？](#detail-section-13)
+  - [Q04 · 什么任务有采用增量，怎样验证误操作减少？](#detail-section-14)
 
 <a id="detail-section-1"></a>
 
@@ -40,9 +39,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：[Q01](#research-q01) 反复尝试已审阅皮肤并恢复默认界面。
+> **用途**：有自己 DSH profile 的用户反复试验皮肤，并需要能恢复到原界面。[Q01](#research-q01)
 
-查仓库版本并手工安装、启用或禁用。
+直接按仓库说明安装精确包，随后在官方插件页检查当前外观和禁用结果。[Q04](#research-q04)
 
 <a id="detail-section-3"></a>
 
@@ -52,58 +51,62 @@
 
 | 能力 | 主要用途 | 使用条件与边界 |
 | --- | --- | --- |
-| 目录与安装 | 确定目标并交宿主 | 核对精确来源 |
-| 共享修复 | 处理配置覆盖 | 确认 HOME 作用范围 |
+| 目录与目标检查 | 选一个来源、版本可追溯的皮肤 | 目录声明不能代替构件审计 |
+| 操作回执 | 核对安装、选择与运行状态 | 等待或重启时需看实际 Host |
+| 覆盖修复 | 经用户确认调整共享开关 | 可信 HOME 与覆盖检查通过才可执行 |
 
 #### 启动与依赖
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
 | --- | --- | --- | --- |
-| 宿主设置及 profile | 是 | 正确注册和操作 | 回手工路径 |
-| 可核对安装源 | 是 | 确定精确包目标 | 暂停试用 |
+| 兼容的 DSH 客户端及 Web Server、Loader | 是 | 提供市场和管理接线 | 市场组件无法使用 |
+| 网络、允许的包及下载安装权限 | 安装时 | 获取精确构件 | 停止修改并保留旧配置 |
+| 可信 HOME 与已知覆盖层 | 仅自动修复 | 定位共享 patch | 拒绝自动修复 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
 | --- | --- | --- |
-| 对照 | 在测试 profile 选择已审包 | 版本与来源一致 |
-| 撤回 | 停用并核对重启 | 原状态复现 |
+| 选包 | 用户在隔离配置核对目录项和来源 | 锁定包与版本 |
+| 启用 | 工作台提交启用后核对状态 | 已保存或待重启分别处理 |
+| 退出 | 用户在市场或官方插件页停用 | 查看真实外观并保留原配置 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
 | --- | --- | --- | --- |
-| 安装 | 外部包和本机资源 | 复核来源与兼容 | 实测未知 |
-| 更新 | 需要宿主与包来源 | 确认和退出 | 共享影响须核 |
+| 首次 | 目录访问及构件下载 | 阅读来源和兼容性 | 首装用时未知 |
+| 持续 | Host 与包存储 | 核对跟踪和重启 | 更新和回退频次未知 |
+| 失败恢复 | 保留测试 HOME 或备份 | 核对真实启停并恢复 | 共享层改变须额外审查 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
 | --- | --- | --- |
-| 准确性 | 明确 profile 与精确来源 | 实际误装率 |
-| 启停 | 状态可区分 | 真实恢复时间 |
+| 确定目标 | 固定版本、提交与来源校验 | 实际供应链及全量兼容 |
+| 操作反馈 | 区分已落盘、等待及重启 | 真实宿主误重试是否减少 |
 
-> **思考**：[Q03](#research-q03) 修复是否落到共享 HOME 或其他 profile？
+> **思考**：共享 HOME 的修复会影响其他 profile；原生管理器未知或待重启时，保存选择并不能证明皮肤已正确加载。[Q02](#research-q02) [Q03](#research-q03)
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q01](#research-q01) 精确目标与来源守卫，宿主内复核运行状态。
+> **亮点**：目录选择、来源确认和运行回执位于同一设置入口，减少手工查找包后再跨界面核对的步骤。[Q01](#research-q01) [Q02](#research-q02)
 
-来源、配置层、回执与运行态分别处理。
+按操作跟踪原生回执与回退状态；用待重启显式保留不确定性，共享配置回滚拒绝覆盖后续外部改动。[Q02](#research-q02) [Q03](#research-q03)
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-[Q03](#research-q03) 修复是否落到共享 HOME 或其他 profile？
+共享 HOME 的修复会影响其他 profile；原生管理器未知或待重启时，保存选择并不能证明皮肤已正确加载。[Q02](#research-q02) [Q03](#research-q03)
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-[Q05](#research-q05) 用测试 profile 观察已审包。
+只在独立 HOME 试一个你原本就会核查的皮肤。官方页和市场状态冲突时先停，恢复原配置再继续。[Q04](#research-q04)
 
 <a id="detail-section-7"></a>
 
@@ -111,18 +114,18 @@
 
 **核查状态**：已检查源码。
 
-源码支持，实际宿主安装和恢复未验。
+固定提交及上次研究提交未见核心实现文件变化。本次复核了市场源码与目录策略变化，仍无完整宿主或真实安装测试。
 
-- 已检查：作者 README、包清单、源码路径 package.json、src/client/index.ts、src/configuration-override.ts、src/index.ts、src/install-policy.ts、src/managed-update.ts、src/official-desktop.ts、src/self-update.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 src/install-policy.ts、src/lifecycle.ts、src/configuration-override.ts、src/self-update.ts、src/routes.ts、README.md 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：固定根插件的普通授权皮肤流程。
-- 下一步：仅固定源码。
+- 边界：固定目录及构件策略、回执与共享覆盖逻辑。皮肤包逐件审计和真实宿主回归不在本轮核查内。
+- 下一步：同一隔离 DSH HOME 记录装前、落盘、加载、重启和退出的实际状态，再对照不同入口。[Q04](#research-q04)
 
 **分析版本**
 
 - **仓库**：[kingOfSoySauce/dsh-skin-market](https://github.com/kingOfSoySauce/dsh-skin-market)
-- **版本号**：0.1.85（[固定提交 932b9d2](https://github.com/kingOfSoySauce/dsh-skin-market/tree/932b9d2fa8fae2c8bda912d50a745e90aa18726b)）
-- **版本日期**：2026-12-02（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：0.1.85（[固定提交 5d11888](https://github.com/kingOfSoySauce/dsh-skin-market/tree/5d11888d986bf873cc331a3ef4dce36bc373af1a)）
+- **版本日期**：2026-12-11（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -130,9 +133,9 @@
 
 <a id="innovation"></a>
 
-[Q05](#research-q05) 运行收据可减少未确认时重复操作。
+待验证：将精确构件和待重启动作做成可交接回执，或可减少重复发起安装；用同包重试次数和回退结果证伪。[Q04](#research-q04)
 
-仅固定源码。
+同一隔离 DSH HOME 记录装前、落盘、加载、重启和退出的实际状态，再对照不同入口。[Q04](#research-q04)
 
 <a id="detail-section-9"></a>
 
@@ -146,7 +149,7 @@
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
 | .ts | source | 69 | 17480 | 15331 | 1090 | — |
-| .md | source | 9 | 16765 | — | — | 149649 |
+| .md | source | 9 | 17067 | — | — | 152549 |
 | .js | source | 50 | 13972 | 13197 | 803 | — |
 | .mjs | source | 27 | 4579 | 3697 | 600 | — |
 | .tsx | source | 5 | 5056 | 4595 | 199 | — |
@@ -159,103 +162,40 @@
 
 **活跃度**
 
-[![Issue 未关闭 1](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=1&color=737b86&logo=github)](https://github.com/kingOfSoySauce/dsh-skin-market/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 4](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=4&color=737b86&logo=github)](https://github.com/kingOfSoySauce/dsh-skin-market/issues?q=is%3Aissue+created%3A2026-11-02T03%3A14%3A18.784Z..2026-12-02T03%3A14%3A18.784Z) [![近30天关闭 4](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=4&color=737b86&logo=github)](https://github.com/kingOfSoySauce/dsh-skin-market/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-02T03%3A14%3A18.784Z..2026-12-02T03%3A14%3A18.784Z)
+[![Issue 未关闭 0](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=0&color=737b86&logo=github)](https://github.com/kingOfSoySauce/dsh-skin-market/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 4](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=4&color=737b86&logo=github)](https://github.com/kingOfSoySauce/dsh-skin-market/issues?q=is%3Aissue+created%3A2026-11-11T01%3A54%3A28.794Z..2026-12-11T01%3A54%3A28.794Z)
 
+暂未获取：近30天关闭。
 
-
-统计日期：2026-12-02。
+统计日期：2026-12-11。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：对照正式 76ac3c85ea878554c0831cf9f6df1dc9a75f6f73 Q01–Q05 与 932b9d2fa8fae2c8bda912d50a745e90aa18726b，检查目标、回执、共享、更新、退出。
+**插件研究总目标**：DSH Web 和桌面用户能否用市场试用可追溯的外观包，并确认安装、落盘启用和实际生效？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 市场如何把找皮肤变成可核对的目标？
+### Q01 · 哪个目标会被拿去安装或更新？
 
-**研究主题**：场景与需求、贡献与相对优势、功能与机制
+**研究主题**：场景与需求、功能与机制、贡献与相对优势
 
 #### 完整回答
 
-设置页把查找和管理汇到当前 DSH 配置。官方 Desktop 优先宿主 profileContext 路径，缺路径用明确 desktop 配置，普通 Web 另行解析。新增安装策略可解析精确版本、提交和 npm 完整性，规则不匹配回退到原目标。新提交不会继承旧审阅目标的构建批准。
+适合反复试皮肤且要回到既有 DSH 配置的使用者，相比手工找包、改 profile 和核定来源，市场能把目录行关联到具体版本、提交与完整性数据。固定提交中的安装政策只有包名匹配、无伴随件、版本范围、提交格式及来源约束均适用才将审阅项切换到新观察到的构件。npm 来源还须声明完整性，旧 commit 的构建批准不随新 commit 继承。无效政策保留原审阅安装字段。这个约束保存安装对象，不能证明构件内容可信或宿主一定兼容。
+
+皮肤更新调用对应的托管更新路径或安装路径，随后核对当前安装版本与预设来源，不匹配则走失败处理。市场升级使用自身的 npm 发布目标和构件验证，下载结束后仍可能待重启；这和刷新皮肤目录是不同操作。本轮固定仓在上次研究后主要替换目录、站点及安装政策数据，核心实现文件在比较两棵提交树时未变化。新目录项仍要按来源约束逐条适用，未逐件核验全目录包。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/index.ts:87-114](https://github.com/kingOfSoySauce/dsh-skin-market/blob/932b9d2fa8fae2c8bda912d50a745e90aa18726b/src/index.ts#L87-L114)
+**依据 1 · 源码核查**：[src/install-policy.ts:40-66](https://github.com/kingOfSoySauce/dsh-skin-market/blob/5d11888d986bf873cc331a3ef4dce36bc373af1a/src/install-policy.ts#L40-L66)
 
-Desktop 与普通 Web profile 路由分开
-
-<details>
-<summary>查看原文（28行）</summary>
-
-```text
-    const officialDesktop = desktopProfiles === undefined && (configuredProfile?.toLowerCase() === 'desktop'
-      || (configuredProfile === undefined && launchedProfile?.toLowerCase() === 'desktop'))
-    // Official Electron Desktop owns its profile through profileContext and
-    // pluginManager; its CLI rejects `--profile desktop`. Resolve this branch
-    // before the ordinary CLI fallback so actions mutate the visible profile.
-    if (officialDesktop) {
-      const profile = 'desktop'
-      // An official Desktop generation may not expose profileContext.dir until
-      // after startup. Never fall back to the Web profile in that case: the
-      // canonical Desktop directory is the explicit profile name's directory.
-      const profileDir = contextDir !== '' ? contextDir : resolveProfileDir(profile)
-      const runner = officialDesktopRunner(() => (readService('pluginManager') as OfficialPluginManagerLike | undefined), runtime, hostContext as unknown as OfficialManagementEvents, {
-        profileDir,
-        packageManager: () => hostPnpmInvocationOf(profileContext),
-      })
-      host.effect(
-        () => mountRoutes(host, { profile, profileDir, runner, hostKind: 'desktop', runtime, agents: undefined, connection, configurationOverride }),
-        'dsh-skin-market: official Desktop routes',
-      )
-      return
-    }
-    if (desktopProfiles === undefined) {
-      const profile = configuredProfile ?? launchedProfile ?? 'web'
-      const profileDir = configuredProfile === undefined && contextDir !== '' ? contextDir : resolveProfileDir(profile)
-      const appExit = readService('appExit') as ((code: number) => void) | undefined
-      const restart = appExit === undefined ? undefined : createCliRestartScheduler(appExit)
-      host.effect(() => mountRoutes(host, { profile, profileDir, runner: createPluginCliRunner(registryPlan), hostKind: 'dsh', runtime, restart, agents, connection, configurationOverride }), 'dsh-skin-market: routes')
-      return
-```
-
-</details>
-
-**依据 2 · 源码核查**：[src/client/index.ts:188-200](https://github.com/kingOfSoySauce/dsh-skin-market/blob/932b9d2fa8fae2c8bda912d50a745e90aa18726b/src/client/index.ts#L188-L200)
-
-宿主设置页登记市场
+限制消费的版本范围、提交与 npm 完整性。
 
 <details>
-<summary>查看原文（13行）</summary>
-
-```text
-  const clientRuntime = createClientSkinRuntime(ctx.loader, ctx)
-  const desktopPluginPanel = createDesktopPluginPanel(ctx)
-  ctx.effect(() => () => desktopPluginPanel.dispose?.(), 'dsh-skin-market: native install tracking')
-  ctx.slots.inject('settings.section', () => ctx.slots.register({
-    name: 'settings.section', id: 'skin-market', order: 45, label: () => t('nav.market'), locale: namespace, inject: () => ({ t: hostT }),
-  }, () => h(SkinMarketSection, { t, clientRuntime, desktopPluginPanel, layout: 'fill' })))
-  // The settings shell falls back to a gear when the section does not also own
-  // the nav icon slot. Same id and order keep the icon paired with the section;
-  // the injection stays dormant on hosts without that slot. The host renders
-  // the component inside the nav button, so it must paint with currentColor.
-  ctx.slots.inject('settings.section.icon', () => ctx.slots.register({
-    name: 'settings.section.icon', id: 'skin-market', order: 45,
-  }, (props?: MarketMarkProps) => h(MarketMark, props)))
-```
-
-</details>
-
-**依据 3 · 源码核查**：[src/install-policy.ts:40-86](https://github.com/kingOfSoySauce/dsh-skin-market/blob/932b9d2fa8fae2c8bda912d50a745e90aa18726b/src/install-policy.ts#L40-L86)
-
-解析精确来源且不沿用旧版本构建批准
-
-<details>
-<summary>查看原文（47行）</summary>
+<summary>查看原文（27行）</summary>
 
 ```text
 export function resolveSkinInstallPolicy(skin: SkinEntry, policy: InstallPolicy): InstallPolicyResolution {
@@ -285,8 +225,18 @@ export function resolveSkinInstallPolicy(skin: SkinEntry, policy: InstallPolicy)
   } else if (npm !== undefined) {
     // A GitHub policy cannot re-sign an npm tarball we have no observation for.
     return { reason: 'github-policy-with-npm-source' }
-  }
+```
 
+</details>
+
+**依据 2 · 源码核查**：[src/install-policy.ts:69-92](https://github.com/kingOfSoySauce/dsh-skin-market/blob/5d11888d986bf873cc331a3ef4dce36bc373af1a/src/install-policy.ts#L69-L92)
+
+目标变化时不沿用先前构建许可，失败政策保留旧审阅目标。
+
+<details>
+<summary>查看原文（24行）</summary>
+
+```text
   let desktop: DesktopInstallCapability | undefined = skin.install.desktop
   if (desktop?.mode === 'managed') {
     if (policy.mode !== 'npm' || resolved.integrity === undefined) return { reason: 'managed-requires-npm' }
@@ -305,143 +255,311 @@ export function resolveSkinInstallPolicy(skin: SkinEntry, policy: InstallPolicy)
     ...(skin.install.allowBuild === undefined || !sameReviewedTarget ? {} : { allowBuild: skin.install.allowBuild }),
   }
   return { skin: { ...skin, install }, policy }
+}
+
+/**
+ * Apply every valid release observation. Invalid or inapplicable policies are
+ * skipped one by one, so a bad observation can never take the whole catalog
+ * (or an individual entry) down; callers keep the reviewed v1 fallback.
+```
+
+</details>
+
+**依据 3 · 源码核查**：[src/lifecycle.ts:3072-3092](https://github.com/kingOfSoySauce/dsh-skin-market/blob/5d11888d986bf873cc331a3ef4dce36bc373af1a/src/lifecycle.ts#L3072-L3092)
+
+皮肤更新后重验目标与版本。
+
+<details>
+<summary>查看原文（21行）</summary>
+
+```text
+      if (prefetched === undefined) this.update(operation, 'resolving')
+      let installationStarted = false
+      try {
+        if (this.hostKind !== 'desktop') await this.syncPnpmMetadata(operation, '正在清理旧的兼容适配')
+        if (this.hostKind !== 'desktop' && readDependencies(this.options.profileDir)[skin.package] !== originalSpec) throw new MarketMessageError('更新来源在安装准备期间发生变化，请刷新后重试', 'failure.updateSourceChangedProblem')
+        if (prefetched === undefined) this.update(operation, 'downloading')
+        installationStarted = true
+        const managed = operation.kind === 'update' ? this.managedUpdateTargetFor(skin) : undefined
+        const appliedByHost = managed === undefined ? false : await this.managedUpdateSkin(skin, operation, managed)
+        if (!appliedByHost) await this.installPackage(skin, operation, previousState, target, prefetched)
+        skin = this.adoptInstalledLoaderRowId(skin, operation)
+        await this.applyCompatibility(skin, operation)
+        this.update(operation, 'validating')
+        const validation = validateInstalledSkin(this.options.profileDir, skin, { allowArtifactRisk: true, hostKind: this.hostKind })
+        if (!validation.ok) throw new Error(validation.reason)
+        this.assertReplacementArtifact(this.options.profileDir, skin, operation)
+        if (validation.version !== skin.install.version || !reviewedInstalledSpecMatches(this.options.profileDir, skin, readDependencies(this.options.profileDir)[skin.package], { allowArtifactRisk: true, hostKind: this.hostKind })) {
+          throw new Error(`installed package did not change to the reviewed source/version ${skin.install.target}`)
+        }
+        if (operation.kind === 'migrate' && readDependencies(this.options.profileDir)[skin.package] !== skin.install.npm?.version) {
+          throw new Error('npm 换源后未保存精确版本，已停止并恢复原有安装')
+```
+
+</details>
+
+**依据 4 · 源码核查**：[src/self-update.ts:671-696](https://github.com/kingOfSoySauce/dsh-skin-market/blob/5d11888d986bf873cc331a3ef4dce36bc373af1a/src/self-update.ts#L671-L696)
+
+市场自身安装目标再验证，报告已安装和待重启。
+
+<details>
+<summary>查看原文（26行）</summary>
+
+```text
+      // Resolve this version online. `--prefer-offline` would reuse a stale
+      // packument that still lacks the latest we just read from npm.
+      setOperation(operation, { phase: 'downloading', message: '正在下载皮肤市场更新包', messageKey: 'common.marketOperationDownloading' })
+      mutationStarted = true
+      await run(['add', `${MARKET_NPM_PACKAGE}@${targetRelease.version}`, '--reporter=ndjson'])
+      const materialized = validateNpmArtifact(profileDir, { name: MARKET_NPM_PACKAGE, ...targetRelease })
+      if (!materialized.ok || materialized.version === undefined) {
+        throw new Error(`市场更新未通过构件校验，不能确认更新成功：${materialized.reason ?? '未物化预期版本或可加载入口'}`)
+      }
+      // A managed transaction that completed remains authoritative even when
+      // cancellation arrived too late. Web cancellation still restores its
+      // frozen pre-operation state before returning a cancelled result.
+      if (controller.signal.aborted && !managerOwned) throw new Error('更新已取消')
+      installedVersion = materialized.version
+      restartRequired = true
+      const options = releaseOptions.length > 0 ? releaseOptions : [targetRelease]
+      const choice = releaseChoice(options)
+      cached = { checkedAt: Date.now(), status: choice.status, options }
+      selectedRelease = choice.release
+      // A failed installBundle refusal is not this update's outcome; the
+      // overlay replaced the package instead.
+      const appliedByManager = overlaidInPlace ? undefined : lastResult?.management?.application
+      setOperation(operation, {
+        phase: 'done',
+        ...(appliedByManager === undefined ? {} : { application: appliedByManager }),
+        restartRequired: true,
 ```
 
 </details>
 
 #### 缺口
 
-- 未执行安装或验证产物来源
-  **影响**：不能判断目录每个项目均可运行
-  **进一步探讨**：用审过的一个准确版本验证当前及来源
+- 本轮新增目录中的皮肤没有逐个安装
+  **影响**：目录扩充不能推定兼容范围扩大
+  **进一步探讨**：任选一个声明来源完整的新增条目核对 profile 与实际加载状态
 
 <a id="research-q02"></a>
 
 <a id="detail-section-12"></a>
 
-### Q02 · 管理器回执如何区别落盘、加载和未知？
+### Q02 · 落盘和加载怎样向用户分别回执？
 
-**研究主题**：功能与机制、工程质量与复用、缺陷与关键质疑
+**研究主题**：缺陷与关键质疑、工程质量与复用
 
 #### 完整回答
 
-官方结果仍包含已应用、需重启、覆盖、失败与取消。拿不到确认时保留 unknown 及可用请求 ID，普通安装恢复不能据此重复变更。客户端按包的运行状态与同步情况探测实际启停；无法探测时不能认定已经显示和退出。
+提交变更后按 operation ID 查询对象。原生管理器返回 indeterminate 时，生命周期改为 waiting 并留住未知状态，不能把提交当成功；任何一次管理动作要求重启，后续 applied 回执也不会清除先前的重启要求。兼容路径可以在确认选择已保存的情况下明确告诉用户目标未加载，须手动重启。
+
+选择回滚处理的是本次文件快照或原生组件状态，等待中的操作不贸然回滚；原生组件身份变化会报错并提示到官方插件页核对。无热更新条件下恢复选择仍可能等待重启，错误出现后要确认实际在用外观，再决定是否重试。相比只看安装命令退出码，此设计能向用户呈现实际下一步，但没有同版本 Host 的超时和恢复执行证据。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/official-desktop.ts:220-229](https://github.com/kingOfSoySauce/dsh-skin-market/blob/932b9d2fa8fae2c8bda912d50a745e90aa18726b/src/official-desktop.ts#L220-L229)
+**依据 1 · 源码核查**：[src/routes.ts:339-365](https://github.com/kingOfSoySauce/dsh-skin-market/blob/5d11888d986bf873cc331a3ef4dce36bc373af1a/src/routes.ts#L339-L365)
 
-未知回执不重复更改
+操作查询、重试语义与找不到 ID 的明确分支。
 
 <details>
-<summary>查看原文（10行）</summary>
+<summary>查看原文（27行）</summary>
 
 ```text
-function unknownResult(error: unknown, requestId?: string, cancellationStatus?: string): CommandResult {
-  // Keep carrier diagnostics structured: generic pnpm recovery must not repeat an unconfirmed mutation.
-  return {
-    exitCode: 1, stdout: '', stderr: '官方管理结果未确认；请刷新状态后核对，不能自动重复操作', timedOut: false, aborted: false,
-    management: {
-      application: 'unknown', indeterminate: true, ...(requestId === undefined ? {} : { requestId }),
-      error: { code: 'result-unconfirmed', diagnostic: error instanceof Error ? error.message : String(error) },
-      ...(cancellationStatus === undefined ? {} : { cancellationStatus }),
-    },
-  }
+    register({ kind: 'prefix', path: '/dsh-skin-market/operations', handler: async (request, response) => {
+      const parts = new URL(request.url ?? '/', 'http://localhost').pathname.split('/').filter(Boolean)
+      const cancelling = parts.at(-1) === 'cancel'
+      const retrying = parts.at(-1) === 'retry'
+      const id = cancelling || retrying ? parts.at(-2) ?? '' : parts.at(-1) ?? ''
+      if (cancelling || retrying) {
+        if (!method(request, response, 'POST')) return
+        if (!matchesOrigin(request)) return sendError(response, 403, 'same-origin request required')
+        try {
+          if (cancelling) return sendJson(response, 202, lifecycle.cancel(id))
+          if (updaterBusy() !== undefined) return sendError(response, 409, updaterBusy())
+          const { action, acknowledgeCompatibility, compatibilityContext, artifactContext, configurationContext } = await readOperationRetry(request)
+          if (updaterBusy() !== undefined) return sendError(response, 409, updaterBusy())
+          const retried = configurationContext !== undefined
+            ? lifecycle.retry(id, action, acknowledgeCompatibility, compatibilityContext, artifactContext, configurationContext)
+            : artifactContext !== undefined
+              ? lifecycle.retry(id, action, acknowledgeCompatibility, compatibilityContext, artifactContext)
+              : lifecycle.retry(id, action, acknowledgeCompatibility, compatibilityContext)
+          return sendJson(response, 202, { operationId: retried.id })
+        } catch (error) {
+          return sendError(response, 409, error)
+        }
+      }
+      if (!method(request, response, 'GET')) return
+      const operation = lifecycle.operations.get(id)
+      if (operation === undefined) return sendError(response, 404, 'operation not found')
+      sendJson(response, 200, operation)
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[src/client/index.ts:53-77](https://github.com/kingOfSoySauce/dsh-skin-market/blob/932b9d2fa8fae2c8bda912d50a745e90aa18726b/src/client/index.ts#L53-L77)
+**依据 2 · 源码核查**：[src/lifecycle.ts:730-745](https://github.com/kingOfSoySauce/dsh-skin-market/blob/5d11888d986bf873cc331a3ef4dce36bc373af1a/src/lifecycle.ts#L730-L745)
 
-逐包查运行中加载和同步状态
+indeterminate、覆盖和 restart-required 状态不同。
 
 <details>
-<summary>查看原文（25行）</summary>
+<summary>查看原文（16行）</summary>
 
 ```text
-export function probeClientSkinSelection(runtime: ClientSkinRuntime, expected: readonly ClientSkinExpectation[]): ClientSkinSelectionStatus {
-  const targets = new Map<string, boolean>()
-  for (const target of expected) {
-    if (targets.has(target.package) && targets.get(target.package) !== target.active) return { status: 'unavailable', package: target.package, activity: 'unknown' }
-    targets.set(target.package, target.active)
-  }
-  let syncing: boolean | undefined
-  try { syncing = runtime.probeSyncing?.() } catch { /* An older host cannot confirm graph settlement. */ }
-  if (syncing === true) return { status: 'switching', activity: 'loading' }
-  const unresolved = [...targets].flatMap(([packageName, active]) => {
-    let activity: ClientSkinActivity
-    try { activity = runtime.probeActive?.(packageName) ?? 'unknown' } catch { activity = 'unknown' }
-    if (active ? activity === 'active' : activity === 'disabled' || activity === 'missing') {
-      // Entries leave the roster before their fibers finish disposing. Only
-      // the graph's settled snapshot confirms that an absent old skin is gone.
-      if (!active && syncing !== false) return [{ package: packageName, activity: 'unknown' as const }]
-      return []
+  private acceptManagement(result: CommandResult, operation?: Operation, subject?: SkinEntry): void {
+    const managed = result.management
+    if (managed?.indeterminate === true) {
+      this.unresolvedManager = true
+      if (operation !== undefined) this.update(operation, 'waiting', this.waitingReason, this.unresolvedManager ? 'common.operationResultUnknown' : 'common.operationResultPending')
+      throw new Error(this.waitingReason)
     }
-    return [{ package: packageName, activity }]
-  })
-  const unavailable = unresolved.find(item => item.activity === 'failed' || item.activity === 'unknown')
-  if (unavailable !== undefined) return { status: 'unavailable', ...unavailable }
-  const switching = unresolved.find(item => item.activity === 'loading' || item.activity === 'pending')
-  if (switching !== undefined) return { status: 'switching', ...switching }
-  const pending = unresolved[0]
+    if (managed?.application !== undefined && operation !== undefined) {
+      // A selection change can involve several native calls. A later applied
+      // toggle does not make an earlier restart requirement disappear.
+      if (managed.application !== 'applied' || operation.application !== 'restart-required') operation.application = managed.application
+      if (managed.application === 'restart-required') operation.restartRequired = true
+      if (managed.pendingBuilds !== undefined) this.pendingBuildKeys.set(operation.id, managed.pendingBuilds)
+    }
+    if (result.exitCode !== 0 || managed?.application === 'overridden') {
+      throw new ManagedOperationError(result, officialOperationFailure(result)?.message || result.stderr || result.stdout || '官方插件管理操作未完成', subject?.id)
 ```
 
 </details>
+
+**依据 3 · 源码核查**：[src/lifecycle.ts:2732-2762](https://github.com/kingOfSoySauce/dsh-skin-market/blob/5d11888d986bf873cc331a3ef4dce36bc373af1a/src/lifecycle.ts#L2732-L2762)
+
+恢复选择与恢复运行态的差异，恢复失败要求人工核对。
+
+<details>
+<summary>查看原文（31行）</summary>
+
+```text
+  private async rollbackSelection(previous: PersistedMarketState, snapshot: { manifest: FileSnapshot; patch: FileSnapshot }): Promise<void> {
+    if (this.disposed || this.waitingReason !== undefined) return
+    const operation = this.profileLockOwner === null ? undefined : this.operations.get(this.profileLockOwner)
+    try {
+      if (this.management === undefined) {
+        restoreManifest(this.options.profileDir, snapshot.manifest)
+        restoreFile(profilePatchFile(this.options.profileDir), snapshot.patch)
+      }
+      if (this.management !== undefined && operation !== undefined) {
+        await this.restoreNativeBundles(operation, false)
+        for (const { skin, enabled } of this.componentUndo.get(operation.id)?.values() ?? []) {
+          const manifest = packageManifest(this.options.profileDir, skin.package)
+          const bundled = (manifest?.dsh as { bundle?: unknown } | undefined)?.bundle !== undefined
+          const component = await this.officialComponent(skin, bundled)
+          if (component === undefined) throw new Error('回退时皮肤主组件身份已变化，请在官方插件页核对状态')
+          if (component.enabled !== enabled) this.acceptManagement(await this.awaitLifecycle(this.management.setPluginEnabled(component.entryId, enabled)), operation, skin)
+        }
+        await this.restoreNativeBundles(operation)
+      }
+      writeMarketState(this.options.profileDir, previous)
+      if (this.management === undefined) await this.replayLocked(false)
+      if (this.management !== undefined && operation?.restartRequired === true) {
+        // Rollback restores the saved selection, but a native no-HMR result
+        // cannot confirm that the currently loaded appearance was restored.
+        const restored = readMarketState(this.options.profileDir)
+        for (const skinId of new Set([...this.enabledSkinIds(restored), operation.skinId])) this.recordRestart(restored, skinId, true)
+        writeMarketState(this.options.profileDir, restored)
+      }
+    } catch (error) {
+      if (operation !== undefined && this.waitingReason === undefined) this.recoveryErrors.set(operation.id, '原有启停选择恢复未完成，请先核对实际状态后再操作')
+      throw error
+```
+
+</details>
+
+**依据 4 · 源码核查**：[src/lifecycle.ts:2822-2828](https://github.com/kingOfSoySauce/dsh-skin-market/blob/5d11888d986bf873cc331a3ef4dce36bc373af1a/src/lifecycle.ts#L2822-L2828)
+
+已保存但不加载的具体提示。
+
+```text
+    operation.application = 'restart-required'
+    operation.restartRequired = true
+    this.recordRestart(next, skin.id, true)
+    writeMarketState(this.options.profileDir, next)
+    writeOperationMessage(operation, `启停选择已保存，目标当前未加载；请手动重启 Desktop App\n${diagnostic}`, 'common.operationSelectionSavedRestartDesktop', { diagnostic })
+    logEvent('warn', 'selection-saved-restart-required', diagnostic, operation.id)
+    return true
+```
 
 #### 缺口
 
-- 无真实宿主重启回执
-  **影响**：回执与视觉恢复不能互推
-  **进一步探讨**：在目标宿主记录目录、回执、重启后主题
+- 官方桌面和 Web 的实际回执顺序未验证
+  **影响**：不能承诺关闭后立即回到默认外观
+  **进一步探讨**：在隔离 profile 比较已保存、已启用、可视外观和异常恢复
 
 <a id="research-q03"></a>
 
 <a id="detail-section-13"></a>
 
-### Q03 · 共享覆盖批量修复如何保持一致？
+### Q03 · 共享覆盖何时可修复，影响范围是谁？
 
-**研究主题**：工程质量与复用、依赖、兼容与流程、缺陷与关键质疑
+**研究主题**：依赖、兼容与流程、缺陷与关键质疑
 
 #### 完整回答
 
-HOME 共享层与 profile 存在独立作用范围。新版批次从同一快照检查目标，有一个阻断停止整批；写前重建并比对上下文，回滚不覆盖之后的改动。即使只试在一个 profile，涉及 HOME 时仍需在确认前核共享影响。
+使用已信任的宿主配置位置，目标是 DSH HOME 内共享 patch。现有运行环境提供未知或非空覆盖、HOME 不可信或共享 patch 等于当前 profile patch 时会阻止自动修复。可修组合先从一个原始快照检查全部目标，合并变动到内存后将目标、文件位置、目录身份和原内容纳入确认摘要，同 HOME 其他 profile 可能看到该修改。
+
+应用时重新建计划并比较摘要，匹配才单次替换并留备份。回滚前重验备份文件和当前版本，拒绝覆盖修复以后的外部编辑。相比手改多个副本，精确识别共享层降低漏项，但使用者仍要确认所有共享 HOME 使用者接受一致设置。使用自己新建 HOME 的测试实例能把这种影响限制在试验里。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/configuration-override.ts:337-350](https://github.com/kingOfSoySauce/dsh-skin-market/blob/932b9d2fa8fae2c8bda912d50a745e90aa18726b/src/configuration-override.ts#L337-L350)
+**依据 1 · 源码核查**：[src/configuration-override.ts:227-236](https://github.com/kingOfSoySauce/dsh-skin-market/blob/5d11888d986bf873cc331a3ef4dce36bc373af1a/src/configuration-override.ts#L227-L236)
 
-一个共享覆盖目标受阻即阻断批次
+信任来源、启动覆盖与路径重合门槛。
 
 <details>
-<summary>查看原文（14行）</summary>
+<summary>查看原文（10行）</summary>
 
 ```text
-/** Inspect every target from one source snapshot. A blocked target blocks the whole batch. */
-export function inspectConfigurationOverrides(options: ConfigurationOverrideOptions, targets: readonly ConfigurationOverrideTarget[]): ConfigurationOverrideBatchPlan {
-  try {
-    const result = prepareBatch(options, targets)
-    return 'plan' in result ? result.plan : result
-  } catch (error) {
-    const failure = error instanceof ConfigurationOverrideError ? error : undefined
-    return {
-      status: 'blocked', changes: [],
-      reason: failure?.message ?? REASONS.unavailable,
-      reasonKey: failure === undefined ? REASON_KEYS.unavailable : REASON_KEYS[failure.code],
-    }
-  }
-}
+function trustedSource(options: ConfigurationOverrideOptions): SourceResult {
+  if (options.overlays !== undefined && (!Array.isArray(options.overlays) || options.overlays.length > 0)) return { status: 'blocked', reason: '当前宿主含启动覆盖，无法只通过共享配置确认修复结果。', reasonKey: 'failure.configHostOverlays' }
+  if (typeof options.home !== 'string' || options.home.trim() === '' || !isAbsolute(options.home)) return { status: 'blocked', reason: '宿主未提供可信的共享配置位置。', reasonKey: 'failure.configHomeUntrusted' }
+  const home = resolve(options.home)
+  const file = join(home, 'cordis.patch.yml')
+  if (options.patchPath !== undefined && resolve(options.patchPath) === file) return { status: 'blocked', reason: '宿主的共享配置与当前配置位置重合，无法确认配置层级。', reasonKey: 'failure.configPathOverlap' }
+  try { return readSource(file, home) } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
+      try { homeIdentity(home) } catch { throw new ConfigurationOverrideError('unavailable') }
+      return { status: 'none', file, reason: '共享配置中未找到目标开关覆盖。' }
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[src/configuration-override.ts:420-433](https://github.com/kingOfSoySauce/dsh-skin-market/blob/932b9d2fa8fae2c8bda912d50a745e90aa18726b/src/configuration-override.ts#L420-L433)
+**依据 2 · 源码核查**：[src/configuration-override.ts:307-319](https://github.com/kingOfSoySauce/dsh-skin-market/blob/5d11888d986bf873cc331a3ef4dce36bc373af1a/src/configuration-override.ts#L307-L319)
 
-确认摘要重查，回滚保护后续更改
+批量修复锁定单一快照及共享影响。
 
 <details>
-<summary>查看原文（14行）</summary>
+<summary>查看原文（13行）</summary>
 
 ```text
+  if (changes.length === 0) return { status: 'none', changes: [], reason: '共享配置没有阻止本次操作的组件开关覆盖。' }
+  // All targets were inspected against the original snapshot. Combine edits in memory only;
+  // no disk changes or intermediate backups occur until the whole batch is approved.
+  let contents = source.contents
+  for (const change of changes) {
+    const target = canonical.find(target => target.skinId === change.skinId)!
+    const result = prepareTarget(options, target, { ...source, contents })
+    if (!('plan' in result)) throw new ConfigurationOverrideError('unsafe')
+    contents = result.contents
+  }
+  const context = createHash('sha256').update(JSON.stringify({ targets: canonical, file: source.file,
+    patchPath: options.patchPath, homeIdentity: source.homeIdentity, identity: source.identity.value, contents: source.contents })).digest('hex')
+  return { source, contents, plan: { status: 'repairable', context, changes, reason: '可一次移除本次操作涉及的共享开关覆盖；同一 DSH home 下的所有配置共用这些设置。' } }
+```
+
+</details>
+
+**依据 3 · 源码核查**：[src/configuration-override.ts:419-433](https://github.com/kingOfSoySauce/dsh-skin-market/blob/5d11888d986bf873cc331a3ef4dce36bc373af1a/src/configuration-override.ts#L419-L433)
+
+确认摘要、回滚时拒绝覆盖并发编辑。
+
+<details>
+<summary>查看原文（15行）</summary>
+
+```text
+/** Apply all approved removals in one atomic replacement, with one backup and receipt. */
 export function applyConfigurationOverrides(options: ConfigurationOverrideOptions, targets: readonly ConfigurationOverrideTarget[], context: string): { plan: ConfigurationOverrideBatchPlan; receipt: ConfigurationOverrideReceipt } {
   const prepared = prepareBatch(options, targets)
   if (!('plan' in prepared) || prepared.plan.context !== context || !/^[a-f0-9]{64}$/.test(context)) throw new ConfigurationOverrideError('changed')
@@ -460,371 +578,132 @@ export function rollbackConfigurationOverride(receipt: ConfigurationOverrideRece
 
 </details>
 
-**依据 3 · 源码核查**：[src/index.ts:87-114](https://github.com/kingOfSoySauce/dsh-skin-market/blob/932b9d2fa8fae2c8bda912d50a745e90aa18726b/src/index.ts#L87-L114)
-
-Desktop 与普通 Web profile 路由分开
-
-<details>
-<summary>查看原文（28行）</summary>
-
-```text
-    const officialDesktop = desktopProfiles === undefined && (configuredProfile?.toLowerCase() === 'desktop'
-      || (configuredProfile === undefined && launchedProfile?.toLowerCase() === 'desktop'))
-    // Official Electron Desktop owns its profile through profileContext and
-    // pluginManager; its CLI rejects `--profile desktop`. Resolve this branch
-    // before the ordinary CLI fallback so actions mutate the visible profile.
-    if (officialDesktop) {
-      const profile = 'desktop'
-      // An official Desktop generation may not expose profileContext.dir until
-      // after startup. Never fall back to the Web profile in that case: the
-      // canonical Desktop directory is the explicit profile name's directory.
-      const profileDir = contextDir !== '' ? contextDir : resolveProfileDir(profile)
-      const runner = officialDesktopRunner(() => (readService('pluginManager') as OfficialPluginManagerLike | undefined), runtime, hostContext as unknown as OfficialManagementEvents, {
-        profileDir,
-        packageManager: () => hostPnpmInvocationOf(profileContext),
-      })
-      host.effect(
-        () => mountRoutes(host, { profile, profileDir, runner, hostKind: 'desktop', runtime, agents: undefined, connection, configurationOverride }),
-        'dsh-skin-market: official Desktop routes',
-      )
-      return
-    }
-    if (desktopProfiles === undefined) {
-      const profile = configuredProfile ?? launchedProfile ?? 'web'
-      const profileDir = configuredProfile === undefined && contextDir !== '' ? contextDir : resolveProfileDir(profile)
-      const appExit = readService('appExit') as ((code: number) => void) | undefined
-      const restart = appExit === undefined ? undefined : createCliRestartScheduler(appExit)
-      host.effect(() => mountRoutes(host, { profile, profileDir, runner: createPluginCliRunner(registryPlan), hostKind: 'dsh', runtime, restart, agents, connection, configurationOverride }), 'dsh-skin-market: routes')
-      return
-```
-
-</details>
-
 #### 缺口
 
-- 未验共享 HOME 下的多 profile 恢复
-  **影响**：预期作用域仍需核对
-  **进一步探讨**：准备独立 HOME 测试样本对照一次配置及后写保护
+- 实际托管宿主何时提供可验证 HOME 与 overlays 未测
+  **影响**：无法给定统一自动修复可用列表
+  **进一步探讨**：面对被拒绝的配置保留原状，在官方插件页检查真实设置层级
 
 <a id="research-q04"></a>
 
 <a id="detail-section-14"></a>
 
-### Q04 · 市场自更新与皮肤更新分别如何确定目标？
+### Q04 · 什么任务有采用增量，怎样验证误操作减少？
 
-**研究主题**：功能与机制、依赖、兼容与流程、效果与总成本
+**研究主题**：效果与总成本、新假设与验证、采用判断
 
 #### 完整回答
 
-市场自身更新如遇明确重复安装拒绝，且宿主提供包管理器与精确版本，源码走同一 profile 的原地更换，避免中途卸掉市场。受管理的第三方皮肤有独立更新目标解析，要求已保存来源匹配及版本严格较新。未能确认官方结果时，应先恢复可观测状态。依赖修复和版本产物落盘都仍需核对运行中加载。
+对同一个隔离 DSH HOME 反复试验来源清楚的皮肤，市场将搜索、选目标、检查运行状态和停用串在一个设置页。经常手工核对 commit 的操作者可以少在终端、目录和设置之间切换一次，但仍要看包来源、构建许可和硬件或版本差异。网络和包下载发生在安装时，重启和按需恢复会占用人工时间，未验证具体开销。出错时停止重复发安装请求，通过官方插件页确认已安装和已启用项，需要共享修复先停下核对不同 profile 的设置。
+
+待验证：把精确构件、当前加载与待重启动作做成可复制短回执，可能减少任务交接时另一人重新安装。拿同一受信皮肤，对照现有市场按钮与独立外部回执，在一台只用于此任务的 DSH 上统计误重试、复核操作次数和用户能否恢复默认外观。若错误率不降低或回执经常过时，沿用现有状态页。这个设想没有用来提高对已实现功能的评分。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/self-update.ts:600-628](https://github.com/kingOfSoySauce/dsh-skin-market/blob/932b9d2fa8fae2c8bda912d50a745e90aa18726b/src/self-update.ts#L600-L628)
+**依据 1 · 源码核查**：[src/routes.ts:258-274](https://github.com/kingOfSoySauce/dsh-skin-market/blob/5d11888d986bf873cc331a3ef4dce36bc373af1a/src/routes.ts#L258-L274)
 
-自更新只在特定结果和先决条件下选择原地更换
+市场状态接口返回管理、安装环境及组件列表。
 
 <details>
-<summary>查看原文（29行）</summary>
+<summary>查看原文（17行）</summary>
 
 ```text
-          const managed = lastResult.management
-          const manualSpec = targetRelease === undefined ? MARKET_NPM_PACKAGE : `${MARKET_NPM_PACKAGE}@${targetRelease.version}`
-          // HMR Desktop refuses installBundle for a dependency that already
-          // exists, and the only managed update is remove-then-install.
-          // Removing this package unloads the module that would run the
-          // install, so the replacement never lands and the profile is left
-          // without the market. Overlay the new build with the host's own
-          // pnpm instead: `pnpm add` on an existing dependency replaces it in
-          // place, so this code stays loaded and can report the result.
-          if (managed?.application === 'failed' && managed.error?.code === 'already-installed') {
-            if (runner.hostPnpm === undefined || targetRelease === undefined) {
-              throw new Error(`当前 DSH 拒绝覆盖已安装的皮肤市场，也没有提供宿主 pnpm；市场没有被卸载。请完全退出 DSH，在 profile 目录执行 pnpm add ${manualSpec}，然后重新启动。`)
-            }
-            logEvent('info', 'market-update-overlay', '宿主拒绝重复安装，改用宿主 pnpm 就地覆盖新版本，不卸载市场', operation.id)
-            // pnpm 11 reads only the first matching exact-version rule, so a
-            // duplicated row would silently ignore a valid exemption. Merge
-            // them before the overlay reads the profile policy.
-            repairReleaseAgeExcludes(profileDir)
-            overlaidInPlace = true
-            await runPnpmWithRecovery(['add', `${MARKET_NPM_PACKAGE}@${targetRelease.version}`, '--reporter=ndjson'], {
-              profileDir,
-              attempt: async (attemptArgs, attemptOptions) => {
-                lastResult = await runner.hostPnpm!(attemptArgs, {
-                  signal: controller.signal,
-                  env: { pnpm_config_fetch_timeout: String(PNPM_FETCH_TIMEOUT_MS), ...attemptOptions?.env },
-                  onStdout: report,
-                  onStderr: report,
-                })
-                return lastResult
+    register({ kind: 'exact', path: '/dsh-skin-market/state', handler: async (request, response) => {
+      if (!method(request, response, 'GET')) return
+      try {
+        const profileBusy = lifecycle.waitingReason ?? updaterBusy()
+        const profileBusyFields = profileBusy === undefined ? {} : routeMessageFields(profileBusy)
+        sendJson(response, 200, {
+          hostKind,
+          installEnvironment: getInstallEnvironment(options.profile, profileDir),
+          selectionPlanAvailable: options.runner.management !== undefined,
+          management: options.runner.management === undefined ? undefined : { official: true, installRequiresRestart: options.runner.management.installRequiresRestart, capabilities: options.runner.management.capabilities() },
+          profileBusy,
+          ...(profileBusyFields.messageKey === undefined ? {} : { profileBusyKey: profileBusyFields.messageKey }),
+          ...(profileBusyFields.messageParams === undefined ? {} : { profileBusyParams: profileBusyFields.messageParams }),
+          runtime: options.runtime,
+          skins: await lifecycle.runtimeStates(),
+          installedClientPlugins: installedClientPlugins(profileDir, lifecycle.catalog),
+          operation: lifecycle.currentOperation(),
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[src/managed-update.ts:25-49](https://github.com/kingOfSoySauce/dsh-skin-market/blob/932b9d2fa8fae2c8bda912d50a745e90aa18726b/src/managed-update.ts#L25-L49)
+**依据 2 · 源码核查**：[src/lifecycle.ts:730-745](https://github.com/kingOfSoySauce/dsh-skin-market/blob/5d11888d986bf873cc331a3ef4dce36bc373af1a/src/lifecycle.ts#L730-L745)
 
-已安装皮肤更新目标要求新版同源
-
-<details>
-<summary>查看原文（25行）</summary>
-
-```text
-/**
- * The official `pluginManager.updateBundle` target for an installed skin, or undefined when the
- * saved spec is a form the Host cannot replace in place: a local path or link, a registry alias,
- * an unpinned or foreign Git copy, an unreviewed npm source, or no strictly newer semver version.
- * The caller still decides whether the installed package is a bundle and whether the operation
- * may run; this helper only reads catalog metadata and the profile's saved spec.
- * @param skin - the catalog entry, with its resolved `install` fields.
- * @param currentSpec - the profile's saved dependency spec for the package.
- * @param installedVersion - the installed package manifest version.
- */
-export function managedUpdateTarget(skin: SkinEntry, currentSpec: string | undefined, installedVersion: string | null | undefined): ManagedUpdateTarget | undefined {
-  if (currentSpec === undefined || currentSpec === '') return undefined
-  const version = newerVersion(skin.install.version, installedVersion)
-  if (version === undefined) return undefined
-  // A Git copy updates only to another commit of the reviewed repository directory.
-  if (parseGithubTarget(currentSpec) !== null) {
-    if (!githubArtifactSourceMatches(skin, currentSpec)) return undefined
-    if (parseGithubTarget(skin.install.target) === null) return undefined
-    return { kind: 'git', version, spec: skin.install.target }
-  }
-  // A registry copy updates only through the reviewed npm source under the package's own name.
-  if (isNpmDependencySpec(currentSpec, skin.package) && skin.install.npm !== undefined && reviewedNpmSourceError(skin) === null) {
-    return { kind: 'registry', version }
-  }
-  return undefined
-```
-
-</details>
-
-**依据 3 · 源码核查**：[src/official-desktop.ts:220-229](https://github.com/kingOfSoySauce/dsh-skin-market/blob/932b9d2fa8fae2c8bda912d50a745e90aa18726b/src/official-desktop.ts#L220-L229)
-
-未知回执不重复更改
+结果未知和待重启的直接证据。
 
 <details>
-<summary>查看原文（10行）</summary>
+<summary>查看原文（16行）</summary>
 
 ```text
-function unknownResult(error: unknown, requestId?: string, cancellationStatus?: string): CommandResult {
-  // Keep carrier diagnostics structured: generic pnpm recovery must not repeat an unconfirmed mutation.
-  return {
-    exitCode: 1, stdout: '', stderr: '官方管理结果未确认；请刷新状态后核对，不能自动重复操作', timedOut: false, aborted: false,
-    management: {
-      application: 'unknown', indeterminate: true, ...(requestId === undefined ? {} : { requestId }),
-      error: { code: 'result-unconfirmed', diagnostic: error instanceof Error ? error.message : String(error) },
-      ...(cancellationStatus === undefined ? {} : { cancellationStatus }),
-    },
-  }
-```
-
-</details>
-
-**依据 4 · 源码核查**：[src/client/index.ts:53-77](https://github.com/kingOfSoySauce/dsh-skin-market/blob/932b9d2fa8fae2c8bda912d50a745e90aa18726b/src/client/index.ts#L53-L77)
-
-逐包查运行中加载和同步状态
-
-<details>
-<summary>查看原文（25行）</summary>
-
-```text
-export function probeClientSkinSelection(runtime: ClientSkinRuntime, expected: readonly ClientSkinExpectation[]): ClientSkinSelectionStatus {
-  const targets = new Map<string, boolean>()
-  for (const target of expected) {
-    if (targets.has(target.package) && targets.get(target.package) !== target.active) return { status: 'unavailable', package: target.package, activity: 'unknown' }
-    targets.set(target.package, target.active)
-  }
-  let syncing: boolean | undefined
-  try { syncing = runtime.probeSyncing?.() } catch { /* An older host cannot confirm graph settlement. */ }
-  if (syncing === true) return { status: 'switching', activity: 'loading' }
-  const unresolved = [...targets].flatMap(([packageName, active]) => {
-    let activity: ClientSkinActivity
-    try { activity = runtime.probeActive?.(packageName) ?? 'unknown' } catch { activity = 'unknown' }
-    if (active ? activity === 'active' : activity === 'disabled' || activity === 'missing') {
-      // Entries leave the roster before their fibers finish disposing. Only
-      // the graph's settled snapshot confirms that an absent old skin is gone.
-      if (!active && syncing !== false) return [{ package: packageName, activity: 'unknown' as const }]
-      return []
+  private acceptManagement(result: CommandResult, operation?: Operation, subject?: SkinEntry): void {
+    const managed = result.management
+    if (managed?.indeterminate === true) {
+      this.unresolvedManager = true
+      if (operation !== undefined) this.update(operation, 'waiting', this.waitingReason, this.unresolvedManager ? 'common.operationResultUnknown' : 'common.operationResultPending')
+      throw new Error(this.waitingReason)
     }
-    return [{ package: packageName, activity }]
-  })
-  const unavailable = unresolved.find(item => item.activity === 'failed' || item.activity === 'unknown')
-  if (unavailable !== undefined) return { status: 'unavailable', ...unavailable }
-  const switching = unresolved.find(item => item.activity === 'loading' || item.activity === 'pending')
-  if (switching !== undefined) return { status: 'switching', ...switching }
-  const pending = unresolved[0]
+    if (managed?.application !== undefined && operation !== undefined) {
+      // A selection change can involve several native calls. A later applied
+      // toggle does not make an earlier restart requirement disappear.
+      if (managed.application !== 'applied' || operation.application !== 'restart-required') operation.application = managed.application
+      if (managed.application === 'restart-required') operation.restartRequired = true
+      if (managed.pendingBuilds !== undefined) this.pendingBuildKeys.set(operation.id, managed.pendingBuilds)
+    }
+    if (result.exitCode !== 0 || managed?.application === 'overridden') {
+      throw new ManagedOperationError(result, officialOperationFailure(result)?.message || result.stderr || result.stdout || '官方插件管理操作未完成', subject?.id)
+```
+
+</details>
+
+**依据 3 · 源码核查**：[src/lifecycle.ts:2732-2762](https://github.com/kingOfSoySauce/dsh-skin-market/blob/5d11888d986bf873cc331a3ef4dce36bc373af1a/src/lifecycle.ts#L2732-L2762)
+
+回退过程及不得视为运行态恢复的证据。
+
+<details>
+<summary>查看原文（31行）</summary>
+
+```text
+  private async rollbackSelection(previous: PersistedMarketState, snapshot: { manifest: FileSnapshot; patch: FileSnapshot }): Promise<void> {
+    if (this.disposed || this.waitingReason !== undefined) return
+    const operation = this.profileLockOwner === null ? undefined : this.operations.get(this.profileLockOwner)
+    try {
+      if (this.management === undefined) {
+        restoreManifest(this.options.profileDir, snapshot.manifest)
+        restoreFile(profilePatchFile(this.options.profileDir), snapshot.patch)
+      }
+      if (this.management !== undefined && operation !== undefined) {
+        await this.restoreNativeBundles(operation, false)
+        for (const { skin, enabled } of this.componentUndo.get(operation.id)?.values() ?? []) {
+          const manifest = packageManifest(this.options.profileDir, skin.package)
+          const bundled = (manifest?.dsh as { bundle?: unknown } | undefined)?.bundle !== undefined
+          const component = await this.officialComponent(skin, bundled)
+          if (component === undefined) throw new Error('回退时皮肤主组件身份已变化，请在官方插件页核对状态')
+          if (component.enabled !== enabled) this.acceptManagement(await this.awaitLifecycle(this.management.setPluginEnabled(component.entryId, enabled)), operation, skin)
+        }
+        await this.restoreNativeBundles(operation)
+      }
+      writeMarketState(this.options.profileDir, previous)
+      if (this.management === undefined) await this.replayLocked(false)
+      if (this.management !== undefined && operation?.restartRequired === true) {
+        // Rollback restores the saved selection, but a native no-HMR result
+        // cannot confirm that the currently loaded appearance was restored.
+        const restored = readMarketState(this.options.profileDir)
+        for (const skinId of new Set([...this.enabledSkinIds(restored), operation.skinId])) this.recordRestart(restored, skinId, true)
+        writeMarketState(this.options.profileDir, restored)
+      }
+    } catch (error) {
+      if (operation !== undefined && this.waitingReason === undefined) this.recoveryErrors.set(operation.id, '原有启停选择恢复未完成，请先核对实际状态后再操作')
+      throw error
 ```
 
 </details>
 
 #### 缺口
 
-- 无中断更新或宿主重启验收
-  **影响**：无法核对台账和新代码加载一致性
-  **进一步探讨**：在测试 profile 验证自更新与单包更新的独立收据
-
-<a id="research-q05"></a>
-
-<a id="detail-section-15"></a>
-
-### Q05 · 怎样判断市场降低了误操作与返工？
-
-**研究主题**：场景与需求、效果与总成本、采用判断、新假设与验证
-
-#### 完整回答
-
-常换皮肤且能审核来源的用户可在独立 profile 比照手工核对和市场收据。比较选定版本、加载后可用性、重启与停用恢复的操作次数。发生来源不一致、结果未决或出现共享覆盖时暂停，并用原主题复核当前界面。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[src/install-policy.ts:40-86](https://github.com/kingOfSoySauce/dsh-skin-market/blob/932b9d2fa8fae2c8bda912d50a745e90aa18726b/src/install-policy.ts#L40-L86)
-
-解析精确来源且不沿用旧版本构建批准
-
-<details>
-<summary>查看原文（47行）</summary>
-
-```text
-export function resolveSkinInstallPolicy(skin: SkinEntry, policy: InstallPolicy): InstallPolicyResolution {
-  if (policy.package !== skin.package) return { reason: 'package-mismatch' }
-  if ((skin.install.companions?.length ?? 0) > 0) return { reason: 'companions' }
-  const resolved = policy.resolved
-  if (parseVersion(resolved.version) === null) return { reason: 'invalid-version' }
-  if (!/^[0-9a-f]{40}$/i.test(resolved.commit)) return { reason: 'invalid-commit' }
-  if (policy.range !== undefined && !satisfiesVersionRange(resolved.version, policy.range)) {
-    return { reason: 'range-mismatch' }
-  }
-  const repository = repositorySlug(skin.repo)
-  if (repository === null) return { reason: 'invalid-repository' }
-  const commit = resolved.commit.toLowerCase()
-
-  let npm: NpmInstallSource | undefined = skin.install.npm
-  if (policy.mode === 'npm') {
-    if (npm === undefined) return { reason: 'missing-npm-source' }
-    if (resolved.integrity === undefined) return { reason: 'missing-integrity' }
-    npm = {
-      name: skin.package,
-      version: resolved.version,
-      integrity: resolved.integrity,
-      repository: npm.repository,
-      gitHead: commit,
-    }
-  } else if (npm !== undefined) {
-    // A GitHub policy cannot re-sign an npm tarball we have no observation for.
-    return { reason: 'github-policy-with-npm-source' }
-  }
-
-  let desktop: DesktopInstallCapability | undefined = skin.install.desktop
-  if (desktop?.mode === 'managed') {
-    if (policy.mode !== 'npm' || resolved.integrity === undefined) return { reason: 'managed-requires-npm' }
-    desktop = { ...desktop, packageVersion: resolved.version, integrity: resolved.integrity }
-  }
-
-  const sameReviewedTarget = commit === skin.install.commit.toLowerCase()
-  const install: SkinEntry['install'] = {
-    target: githubInstallTarget(repository, commit, skin.subpath),
-    version: resolved.version,
-    commit,
-    ...(npm === undefined ? {} : { npm }),
-    ...(desktop === undefined ? {} : { desktop }),
-    // A build-approval key that names the old reviewed commit must not be
-    // silently reused for a different tree; dropping it makes the host ask.
-    ...(skin.install.allowBuild === undefined || !sameReviewedTarget ? {} : { allowBuild: skin.install.allowBuild }),
-  }
-  return { skin: { ...skin, install }, policy }
-```
-
-</details>
-
-**依据 2 · 源码核查**：[src/official-desktop.ts:220-229](https://github.com/kingOfSoySauce/dsh-skin-market/blob/932b9d2fa8fae2c8bda912d50a745e90aa18726b/src/official-desktop.ts#L220-L229)
-
-未知回执不重复更改
-
-<details>
-<summary>查看原文（10行）</summary>
-
-```text
-function unknownResult(error: unknown, requestId?: string, cancellationStatus?: string): CommandResult {
-  // Keep carrier diagnostics structured: generic pnpm recovery must not repeat an unconfirmed mutation.
-  return {
-    exitCode: 1, stdout: '', stderr: '官方管理结果未确认；请刷新状态后核对，不能自动重复操作', timedOut: false, aborted: false,
-    management: {
-      application: 'unknown', indeterminate: true, ...(requestId === undefined ? {} : { requestId }),
-      error: { code: 'result-unconfirmed', diagnostic: error instanceof Error ? error.message : String(error) },
-      ...(cancellationStatus === undefined ? {} : { cancellationStatus }),
-    },
-  }
-```
-
-</details>
-
-**依据 3 · 源码核查**：[src/client/index.ts:53-77](https://github.com/kingOfSoySauce/dsh-skin-market/blob/932b9d2fa8fae2c8bda912d50a745e90aa18726b/src/client/index.ts#L53-L77)
-
-逐包查运行中加载和同步状态
-
-<details>
-<summary>查看原文（25行）</summary>
-
-```text
-export function probeClientSkinSelection(runtime: ClientSkinRuntime, expected: readonly ClientSkinExpectation[]): ClientSkinSelectionStatus {
-  const targets = new Map<string, boolean>()
-  for (const target of expected) {
-    if (targets.has(target.package) && targets.get(target.package) !== target.active) return { status: 'unavailable', package: target.package, activity: 'unknown' }
-    targets.set(target.package, target.active)
-  }
-  let syncing: boolean | undefined
-  try { syncing = runtime.probeSyncing?.() } catch { /* An older host cannot confirm graph settlement. */ }
-  if (syncing === true) return { status: 'switching', activity: 'loading' }
-  const unresolved = [...targets].flatMap(([packageName, active]) => {
-    let activity: ClientSkinActivity
-    try { activity = runtime.probeActive?.(packageName) ?? 'unknown' } catch { activity = 'unknown' }
-    if (active ? activity === 'active' : activity === 'disabled' || activity === 'missing') {
-      // Entries leave the roster before their fibers finish disposing. Only
-      // the graph's settled snapshot confirms that an absent old skin is gone.
-      if (!active && syncing !== false) return [{ package: packageName, activity: 'unknown' as const }]
-      return []
-    }
-    return [{ package: packageName, activity }]
-  })
-  const unavailable = unresolved.find(item => item.activity === 'failed' || item.activity === 'unknown')
-  if (unavailable !== undefined) return { status: 'unavailable', ...unavailable }
-  const switching = unresolved.find(item => item.activity === 'loading' || item.activity === 'pending')
-  if (switching !== undefined) return { status: 'switching', ...switching }
-  const pending = unresolved[0]
-```
-
-</details>
-
-**依据 4 · 源码核查**：[src/configuration-override.ts:420-433](https://github.com/kingOfSoySauce/dsh-skin-market/blob/932b9d2fa8fae2c8bda912d50a745e90aa18726b/src/configuration-override.ts#L420-L433)
-
-确认摘要重查，回滚保护后续更改
-
-<details>
-<summary>查看原文（14行）</summary>
-
-```text
-export function applyConfigurationOverrides(options: ConfigurationOverrideOptions, targets: readonly ConfigurationOverrideTarget[], context: string): { plan: ConfigurationOverrideBatchPlan; receipt: ConfigurationOverrideReceipt } {
-  const prepared = prepareBatch(options, targets)
-  if (!('plan' in prepared) || prepared.plan.context !== context || !/^[a-f0-9]{64}$/.test(context)) throw new ConfigurationOverrideError('changed')
-  return applyPrepared(prepared)
-}
-
-/** Refuses to overwrite any changes made after this repair. Backups remain available locally. */
-export function rollbackConfigurationOverride(receipt: ConfigurationOverrideReceipt): void {
-  const state = receipts.get(receipt)
-  if (state === undefined || state.rolledBack) throw new ConfigurationOverrideError('changed')
-  unchanged(state.backup)
-  unchanged(state.after)
-  save(state.after, state.before.contents)
-  state.rolledBack = true
-```
-
-</details>
-
-#### 缺口
-
-- 缺完成率或实际节省时间数据
-  **影响**：不能给团队迁移结论
-  **进一步探讨**：固定一个已审阅版本实际走两条路并记录退出
+- 无对照任务或宿主完整执行结果
+  **影响**：无法判断节时、误操作改善或持续采用必要性
+  **进一步探讨**：独立计数首次成本、常态使用和恢复步骤，核对实际界面状态
 
 [返回分类](../../views/categories/PERSONAL-PRODUCTIVITY.md) · [返回首页](../../../README.md)

@@ -1,0 +1,45 @@
+{
+    "repository": "wufeng0105/dsh-enhance",
+    "repository_id": 1438350341,
+    "captured_at": "2026-12-11T01:54:28.794Z",
+    "window_start": "2026-11-11T01:54:28.794Z",
+    "stars": 45,
+    "pushed_at": "2026-11-06T06:29:57Z",
+    "issues": {
+        "open": 0,
+        "closed": 0,
+        "created_30d": 0,
+        "closed_30d": 0,
+        "updated_30d": 0
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-10T18:57:36.387Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "8823b1eb895baa6df311b2cdc0fb30d3e8d3b59e",
+        "blob_sha": "5eee21a3d63a9eeeb6661f12ccbab5e405767742",
+        "errors_blob_sha": "4dc55f167ffe24a143d3e7a7695bcb6f97062831",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "@wufeng0105/dsh-enhance",
+        "captured_at": "2026-12-10T09:43:31.003Z",
+        "window_start": "2026-11-10",
+        "window_end": "2026-12-09",
+        "downloads_30d": 557,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-10:2026-12-09/%40wufeng0105%2Fdsh-enhance",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-11-03T04:23:00.182Z",
+            "captured_at": "2026-12-10T09:43:31.003Z",
+            "source_url": "https://registry.npmjs.org/%40wufeng0105%2Fdsh-enhance",
+            "error": null,
+            "latest_version": "1.4.0",
+            "latest_published_at": "2026-11-06T06:01:25.213Z",
+            "latest_error": null
+        }
+    }
+}
