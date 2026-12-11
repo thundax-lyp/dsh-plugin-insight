@@ -361,5 +361,103 @@
         "revision": "8a439440cb8b65e1f006e9b7a610ae9f4d5536bc",
         "reason": "固定根目录提供分发识别和宿主配置层；根补丁把入口交给独立子包，根清单没有该子包依赖，实际安装器只注册独立子包。根组件不能单独形成可加载的自身能力。",
         "component_path": "laowang-armor"
+    },
+    {
+        "id": "github:113965016:root",
+        "repository": "Molunerfinn/PicGo",
+        "revision": "0a1a8d085b2e93d64ef737a67b2cc8af25ddf8b4",
+        "reason": "固定源码的唯一 package.json 声明 Electron 图片上传应用，入口为 Electron 主进程，覆盖主进程、渲染和预加载的源码树未见 DSH 补丁、挂载模块或独立子包。"
+    },
+    {
+        "id": "github:1330942675:root",
+        "repository": "0xsline/awesome-deepseek-harness",
+        "revision": "e080d529318c1131c7e17e6a85ce7b5e108e8c5d",
+        "reason": "根 README 将此项目定位为 DSH 生态目录，生成脚本将外部条目汇编至 CATALOG.md；固定源码树无包清单、DSH 补丁或宿主加载模块。"
+    },
+    {
+        "id": "github:1333629201:root",
+        "repository": "kelai141/dsh-mobile-apk",
+        "revision": "be22ae0e0ac00ad31fa9f0ef283606ac904111e9",
+        "reason": "固定根为 Android 原生应用及 DSH 宿主装配。Web profile 显式挂载独立子包，Android Bridge 的包导出和实际宿主入口位于 plugins/dsh-android-bridge。",
+        "component_path": "plugins/dsh-android-bridge"
+    },
+    {
+        "id": "github:1190390511:root",
+        "repository": "agentrq/agentrq",
+        "revision": "d252a8cdd5c18ac23b454366164f845110a2406f",
+        "reason": "整个仓库根是 AgentRQ 的任务系统工程；真实 DSH 插件定位到 plugins/deepseek-harness，拥有独立的打包、补丁和宿主接线。",
+        "component_path": "plugins/deepseek-harness"
+    },
+    {
+        "id": "github:1335189481:root",
+        "repository": "beiyege-01/dsh-voice-ai-girlfriend",
+        "revision": "e0af648479901fa26e80ec35737a3d611db26886",
+        "reason": "仓库根同时容纳桥接服务、文档及浏览器插件；真正的 DSH profile 组合、构建产物与客户端挂载都处于 dsh-plugin。",
+        "component_path": "dsh-plugin"
+    },
+    {
+        "id": "github:1321152436:root",
+        "repository": "pulseaiclub/phi",
+        "revision": "37e5ffcb6ac5e49a432b7c3dd3b99836fab76247",
+        "reason": "固定仓库是独立 Go CLI，拥有自身进程入口和 PXB 扩展约定。检查了 cmd、ext、内部目录及包清单候选，没有 DSH 挂载组件。"
+    },
+    {
+        "id": "github:1232030145:root",
+        "repository": "freestylefly/wesight",
+        "revision": "00fce466168b926f9d1a0b8611858a1ef62267b5",
+        "reason": "固定根工程是管理多个 CLI 的独立 Electron 应用，DeepSeek-TUI 由桌面工作区的后端引擎适配器连接。核对全部包清单位置、OpenClaw 子包及已有 Skills 路径，未找到可装进 DSH 的组件。"
+    },
+    {
+        "id": "github:149085734:root",
+        "repository": "PicGo/PicGo-Core",
+        "revision": "a3ca68949367c40099be80cccf73f29291c6fac5",
+        "reason": "固定根是供调用的图片上传库及独立 PicGo CLI，入口和扩展机制都归 PicGo。核查固定树清单和扩展文件位置，未见 DSH 组合或子组件。"
+    },
+    {
+        "id": "github:124882400:root",
+        "repository": "platonai/Browser4",
+        "revision": "6a80a7be9b42dc39ba4d2897f7498fcc605bea6f",
+        "reason": "固定仓库是独立浏览器服务和 CLI。作者提供的 DSH 挂载入口指向另一个仓库；本仓清单、CLI、技能及浏览器插件目录未见同仓 DSH 宿主组件。"
+    },
+    {
+        "id": "github:1194748811:root",
+        "repository": "hashgraph-online/hol-guard",
+        "revision": "544f921419917b0195528542d7149a714be4fe0c",
+        "reason": "固定仓库提供扫描器和 Guard；固定树中所见 DSH 挂载位于测试夹具目录，夹具以示例注册填充扫描器输入，没有可归属于根组件的 DSH 产品挂载。"
+    },
+    {
+        "id": "github:1278033467:root",
+        "repository": "mindscale-noah/MindMemOS",
+        "revision": "29c92af18c5ad0b670aca01e241db2db9533494c",
+        "reason": "固定根身份并非实际 DSH 组件。同仓独立的 plugins/deepseek-harness-plugin 具备明确宿主挂载，须以对应子路径入档。",
+        "component_path": "plugins/deepseek-harness-plugin"
+    },
+    {
+        "id": "github:823606893:root",
+        "repository": "LazyAGI/LazyMind",
+        "revision": "6b720ae57b56aefae40db7350e54c14ffa02fa4d",
+        "reason": "根组件是独立的知识工作流运行时，DSH 工作流连接由仓内子包提供。",
+        "component_path": "integrations/dsh-workflow"
+    },
+    {
+        "id": "github:1333486649:root",
+        "repository": "ningbainb/deepseek-harness-desktop",
+        "revision": "1f3d1d9e8a0420fe44935e9183fc4bf09683df2a",
+        "reason": "根组件是 DSH 桌面发行产品的 workspace，桌面宿主和可装载扩展包分别位于子目录。",
+        "component_path": "packages/dsh-agent-inbox"
+    },
+    {
+        "id": "github:1175756746:root",
+        "repository": "mem9-ai/mem9",
+        "revision": "a8ca42e00dda434914260ffaa78061a048e65acc",
+        "reason": "仓库根是 Mem9 服务与多宿主工作区，DSH 独立子包的 manifest、补丁和源码注册均位于 dsh-plugin，根身份不能承载子包研究。",
+        "component_path": "dsh-plugin"
+    },
+    {
+        "id": "github:1334309081:root",
+        "repository": "CAPTAIN1275/dsh-ui-web",
+        "revision": "d6efc23ec4bfc3fe8616f7c5d14103d69a4f5a5f",
+        "reason": "根是私有的 workspace 和主题预览工具。实际整体套件位于 packages/dsh-web-ui-all，并组合多个可独立挂载的组件。",
+        "component_path": "packages/dsh-web-ui-all"
     }
 ]
