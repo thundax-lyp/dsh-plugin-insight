@@ -49,6 +49,7 @@
 | [DSH Antigravity](#plugin-1338409555-root) | 为 DSH Web 接入 Google Antigravity 模型适配器，提供 OAuth 登录、模型选择和配额显示。 | 先确认服务与账号授权及凭据隔离，再研究目标宿主下的请求结果。 |
 | [DSH Approve for Me](#plugin-1334373890-root) | 为 DSH 沙箱扩权请求提供规则检查和可选模型复核，无法判断时沿用宿主人工审批。 | 先保留原生人工方式，只通过既有脱敏记录确认实际需求和责任边界。 |
 | [DSH Armory](#plugin-1413052822-root) | 管理 DSH 项目与共享 MCP、技能和工具使用状态。 | [Q03](../../plugins/2026heshao--dsh-armory/INSIGHT.md#research-q03) 单项目、单受控服务观察。 |
+| [DSH Auth Cookie Guard](#plugin-1439298434-root) | 在本机 DSH 监听器上放宽请求头预算并清理历史启动 Cookie，帮助桌面欢迎页保留当前登录。 | 先核实已安装宿主是否有启动状态修复。 |
 | [DSH Auth Gate](#plugin-1334007069-root) | 为受管 DSH Web 部署挂载认证守卫和会话状态。 | 管理 DSH Web 的部署人员可在隔离服务观察。 |
 | [DSH Auto Approve](#plugin-1334058681-root) | 在宿主审批链内分类部分操作，满足条件时可能代用户一次批准。 | [Q03](../../plugins/jiao-xxx--dsh-auto-approve/INSIGHT.md#research-q03) 核对历史操作结果并确认普通宿主人审仍有效 |
 | [DSH Backup](#plugin-1333963585-root) | 备份、校验和恢复 DeepSeek Harness 会话、设置与技能，并提供预览和独立救援入口。 | [Q04](../../plugins/xiaoyuyu6420--dsh-backup/INSIGHT.md#research-q04) 先用测试目录和固定归档验证，不开启同步。 |
@@ -69,6 +70,7 @@
 | [DSH Desktop Hub](#plugin-1335654115-root) | 用桌面窗口运行 DSH Web UI，集中管理插件、MCP 和 Skills，提供转换预览、操作进度与配置备份。 | 先在隔离HOME试预览和小型扩展，分别检查配置文件、进程终态与功能；异常就停止新操作回原生工具和备份。 |
 | [DSH Download Server](#plugin-1449986921-root) | 为 DSH 提供全局持久下载队列，支持分段下载、任务状态查询、暂停和恢复。 | 只在临时授权目录用已知摘要的可信文件试用，不从任务进度猜测成品正确。 |
 | [DSH Ecosystem Spec](#plugin-1336850842-root) | 汇集 DSH 社区协议、实现与准入 Profile，并提供索引结构校验。 | [Q03](../../plugins/t-auto--dsh-ecosystem-spec/INSIGHT.md#research-q03) 小样本声明对照后评估维护负担。 |
+| [DSH Enhance](#plugin-1438350341-root) | 提供 DSH 的本地角色文字、附加提示和审批设置，并显示宿主接线与配置状态。 | 仅需改文风时在原生项目提示完成。 |
 | [DSH Full Remote](#plugin-1334709708-root) | 以设备认证代理开放同一DSH宿主完整Web特权访问，并提供跨会话远程待答控制台。 | [Q05](../../plugins/juanwang-buaa--dsh-full-remote/INSIGHT.md#research-q05)可信个人设备/隔离Host受限试用；生产全权限长期暴露先观察，核撤销和不明提交后才扩大。 |
 | [DSH Harbor](#plugin-1343028017-root) | 在 DeepSeek Harness 查看插件能力声明、源码线索、运行时注册信息与冲突，并可执行升级前兼容预检。 | [Q03](../../plugins/zseven-w--dsh-harbor/INSIGHT.md#research-q03) 先用本地报告核一项声明。 |
 | [DSH HoneyBee / DSHB](#plugin-1355618827-packages-dshb) | 在 DSH 中管理 SSH/Docker 节点并路由文件、命令与终端，提供工作区指令和多实例会话同步。 | [Q03](../../plugins/artenx--dsh-honeybee--packages-dshb/INSIGHT.md#research-q03) 保持观察。 |
@@ -117,7 +119,6 @@
 | [dsh-AuthInOne](#plugin-1333722443-root) | 在 DSH 原生模型与用量设置增加账号接入、模型切换和费用分析。 | [Q03](../../plugins/stormycry-cryp--dsh-authinone/INSIGHT.md#research-q03) 先现有 API Provider，再单账号授权验收。 |
 | [dsh-auto-mode](#plugin-1333939283-root) | 在 DSH 的 workspace-write 中为部分工具提供确定性与语义审批策略。 | [Q03](../../plugins/nanmicoder--dsh-auto-mode/INSIGHT.md#research-q03) 新配置使用适合任务的宿主手工模式，旧会话先备份后退出。 |
 | [dsh-balance-plugin（yxxbc）](#plugin-1334675743-root) | 在 DSH 中查询 DeepSeek 多账户余额、显示低余额提醒和本机会话用量，并提供插件管理入口。 | 先观察并核清凭据文件和HTTP管理权限，保持官方页面及原生管理为退路；不要用本地统计作为账单。 |
-| [dsh-builtin-browser](#plugin-1334400504-root) | 在 DSH 对话中提供浏览器导航、页面操作、网页引用、人工接手和可选远程观看。 | 先对照两个隔离会话的公开资料、浏览器归属与引用，验证停用再考虑查看。 |
 | [dsh-cap-profile](#plugin-1349267122-root) | 扫描 DSH 本地会话历史，按模型展示工具调用、错误签名和时间范围对比。 | 先确认面板显示真实数据，再选数份脱敏会话核对调用、模型和错误归属；用它缩小排查范围。 |
 | [dsh-clean-desktop-shell-pro](#plugin-1389469406-root) | 将 DSH web profile 包装为 Electron 桌面壳，并增加后端自动启动、托盘退出选择与运行时准备。 | 隔离桌面 profile 分别验本地/远程、离线下载、托盘退出与升级后再替换原版。 |
 | [dsh-codex](#plugin-1333367960-root) | 通过插件自身 OAuth 凭据把 Codex 模型、搜索和图像能力接入 DSH。 | [Q03](../../plugins/yan-zero--dsh-codex/INSIGHT.md#research-q03) 单模型核心流程完成后再加可选能力。 |
@@ -863,6 +864,22 @@
 
 [查看完整分析](../../plugins/2026heshao--dsh-armory/INSIGHT.md) · [返回表格](#category-index)
 
+<a id="plugin-1439298434-root"></a>
+
+## [DSH Auth Cookie Guard](../../plugins/jitianjiyan--dsh-auth-cookie-guard/INSIGHT.md)
+
+[![GitHub ★ 47](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=47&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/jitianjiyan/dsh-auth-cookie-guard) [![npm 30d 4,333](https://img.shields.io/static/v1?label=npm+30d&message=4%2C333&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-auth-cookie-guard) [![最新发布 2026-10-31](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-10-31&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-auth-cookie-guard)
+
+> **用途**：仍在维护旧版 DSH 桌面 profile 的管理员，需要恢复或保持欢迎页登录，同时保留原有配置。
+
+> **亮点**：在原 Profile 的本机监听器加了临时恢复与渐进清理入口，当前访问对应的启动 Cookie 保留。[Q01](../../plugins/jitianjiyan--dsh-auth-cookie-guard/INSIGHT.md#research-q01)[Q02](../../plugins/jitianjiyan--dsh-auth-cookie-guard/INSIGHT.md#research-q02)
+
+> **思考**：依赖浏览器的旧启动 Cookie 顺序和命名；同站点较早窗口可能要重新登录，装载时还须已有监听器。[Q02](../../plugins/jitianjiyan--dsh-auth-cookie-guard/INSIGHT.md#research-q02)[Q03](../../plugins/jitianjiyan--dsh-auth-cookie-guard/INSIGHT.md#research-q03)
+
+> **建议**：固定宿主版本核对与只读兼容检测可用于决定何时退出这个恢复层。[Q04](../../plugins/jitianjiyan--dsh-auth-cookie-guard/INSIGHT.md#research-q04)
+
+[查看完整分析](../../plugins/jitianjiyan--dsh-auth-cookie-guard/INSIGHT.md) · [返回表格](#category-index)
+
 <a id="plugin-1334007069-root"></a>
 
 ## [DSH Auth Gate](../../plugins/tecfancy--dsh-auth-gate/INSIGHT.md)
@@ -1182,6 +1199,22 @@
 > **建议**：[Q03](../../plugins/t-auto--dsh-ecosystem-spec/INSIGHT.md#research-q03) 真实摘要比对可能减少错误固定引用，收益未测。
 
 [查看完整分析](../../plugins/t-auto--dsh-ecosystem-spec/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1438350341-root"></a>
+
+## [DSH Enhance](../../plugins/wufeng0105--dsh-enhance/INSIGHT.md)
+
+[![GitHub ★ 45](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=45&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/wufeng0105/dsh-enhance) [![npm 30d 557](https://img.shields.io/static/v1?label=npm+30d&message=557&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@wufeng0105/dsh-enhance) [![最新发布 2026-11-06](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-06&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@wufeng0105/dsh-enhance)
+
+> **用途**：本人管理 DSH 工作区，想保持不同会话中的项目称呼和输出格式，同时确认原生审批仍有效。
+
+> **亮点**：配置界面把本地提示、加载状态与已有宿主结合在同一处，便于检查文字生效。[Q01](../../plugins/wufeng0105--dsh-enhance/INSIGHT.md#research-q01)
+
+> **思考**：提示和审批为独立作用域；停用界面无法证明已经写入的 Profile 变更会消失。[Q02](../../plugins/wufeng0105--dsh-enhance/INSIGHT.md#research-q02)[Q03](../../plugins/wufeng0105--dsh-enhance/INSIGHT.md#research-q03)
+
+> **建议**：分别报告提示来源、宿主审批和重启待办，可能让维护者更准确理解自检结果。[Q04](../../plugins/wufeng0105--dsh-enhance/INSIGHT.md#research-q04)
+
+[查看完整分析](../../plugins/wufeng0105--dsh-enhance/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1334709708-root"></a>
 
@@ -1950,22 +1983,6 @@
 > **建议**：把只读监控与包管理分权、保存凭据引用可能降低采用负担，但要以相同配置恢复任务核对权限和人工时间；这是未实现假设。[Q04](../../plugins/yxxbc--dsh-balance-plugin/INSIGHT.md#research-q04)
 
 [查看完整分析](../../plugins/yxxbc--dsh-balance-plugin/INSIGHT.md) · [返回表格](#category-index)
-
-<a id="plugin-1334400504-root"></a>
-
-## [dsh-builtin-browser](../../plugins/wqty123--dsh-browser/INSIGHT.md)
-
-[![GitHub ★ 218](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=218&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/wqty123/dsh-browser) [![npm 30d 34,363](https://img.shields.io/static/v1?label=npm+30d&message=34%2C363&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-builtin-browser) [![最新发布 2026-12-01](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-01&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-builtin-browser)
-
-> **用途**：适合在 DSH 中反复访问公开网页并把选区作为可回查依据、遇到不合格操作需要人工接手的用户。
-
-> **亮点**：把浏览器接手和引用组织到当前 DSH 会话，记录引用属主和来源，在载体不满足条件时返回解释。[Q01](../../plugins/wqty123--dsh-browser/INSIGHT.md#research-q01)
-
-> **思考**：画面虽走认证和逐帧开关仍可能暴露已登录页面。密码库有不同的密钥保护档位，坏补丁规格跳过也不代表特定宿主可用。[Q02](../../plugins/wqty123--dsh-browser/INSIGHT.md#research-q02) [Q03](../../plugins/wqty123--dsh-browser/INSIGHT.md#research-q03)
-
-> **建议**：共享前并列会话、当前载体及到期状态，引用处说明源页和保存内容的关系，可能降低误开与误归因。[Q04](../../plugins/wqty123--dsh-browser/INSIGHT.md#research-q04)
-
-[查看完整分析](../../plugins/wqty123--dsh-browser/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1349267122-root"></a>
 
@@ -4403,4 +4420,4 @@
 
 ## 更新时间
 
-2026-12-10
+2026-12-11

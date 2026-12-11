@@ -1,0 +1,27 @@
+{
+    "repository": "crafter-station/petdex",
+    "repository_id": 1227102698,
+    "captured_at": "2026-12-11T01:54:28.794Z",
+    "window_start": "2026-11-11T01:54:28.794Z",
+    "stars": 4411,
+    "pushed_at": "2026-12-08T03:23:31Z",
+    "issues": {
+        "open": 6,
+        "closed": 351,
+        "created_30d": 7,
+        "closed_30d": 17,
+        "updated_30d": 23
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-10T03:49:43.311Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "8823b1eb895baa6df311b2cdc0fb30d3e8d3b59e",
+        "blob_sha": "5eee21a3d63a9eeeb6661f12ccbab5e405767742",
+        "errors_blob_sha": "4dc55f167ffe24a143d3e7a7695bcb6f97062831",
+        "latest_error": null
+    }
+}

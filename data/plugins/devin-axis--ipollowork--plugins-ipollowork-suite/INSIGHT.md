@@ -1,18 +1,18 @@
-# @ipollo/dsh-suite
+# iPolloWork DSH Suite
 
 [返回分类](../../views/categories/OFFICE-OPERATIONS.md) · [返回首页](../../../README.md)
 
 源码版本：[707ddcf](https://github.com/Devin-AXIS/iPolloWork/tree/707ddcf3cbf84ff1da00148bb2edc4d19ffd37fb/plugins/ipollowork-suite)
 
 <!-- BEGIN META -->
-[![GitHub ★ 7,563](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=7%2C563&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Devin-AXIS/iPolloWork) [![npm 30d 762](https://img.shields.io/static/v1?label=npm+30d&message=762&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@ipollo/dsh-suite) [![最新发布 2026-11-16](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-16&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@ipollo/dsh-suite)
+[![GitHub ★ 7,600](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=7%2C600&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Devin-AXIS/iPolloWork) [![npm 30d 803](https://img.shields.io/static/v1?label=npm+30d&message=803&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@ipollo/dsh-suite) [![最新发布 2026-11-16](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-16&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@ipollo/dsh-suite)
 <!-- END META -->
 
-> **功能**：为 DeepSeek Harness 提供 iPolloWork 主题、精选插件目录、账户连接和组织功能，并挂载多项项目模块。
+> **功能**：为 DeepSeek Harness 提供 iPolloWork 主题、精选市场、账户及组织入口，并挂载项目组件。
 
-> **亮点**：用一个可挂载 bundle 把精选市场、主题和可选账户入口接入 DSH，复用原生库存、凭据与服务。见 [Q01](#research-q01) 和 [Q03](#research-q03)。
+> **亮点**：把精选目录、主题与可选账户入口带进宿主，将候选准备与原生安装的职责分开。[Q01](#research-q01)[Q02](#research-q02)
 
-> **主要限制**：本地目录可展示而安装库存尚未准备，账号登录也不代表其模型、组织或云运行可用。见 [Q02](#research-q02) 和 [Q03](#research-q03)。
+> **主要限制**：目录可读、缓存存在、安装成功、启用和组织授权是不同状态，登录也不能代替服务逐项核对。[Q02](#research-q02)[Q03](#research-q03)
 
 **本文目录**
 
@@ -26,11 +26,11 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 谁需要在原生 DSH 里使用套件而不是整个工作台？](#detail-section-11)
-  - [Q02 · 市场发现和实际安装之间有哪些动作与版本检查？](#detail-section-12)
-  - [Q03 · 账户、组织连接与可选云能力怎么分开？](#detail-section-13)
-  - [Q04 · 怎样把试用限制在可退出的范围？](#detail-section-14)
-  - [Q05 · 展示候选、归档校验和原生启用的独立回执是否有效？](#detail-section-15)
+  - [Q01 · 原生 DSH 使用者实际拿到怎样的套件入口？](#detail-section-11)
+  - [Q02 · 候选、缓存、安装和启用各由谁确认？](#detail-section-12)
+  - [Q03 · 账户状态与组织权限、云服务能分开验证吗？](#detail-section-13)
+  - [Q04 · 何种试用范围能保持退出路径清楚？](#detail-section-14)
+  - [Q05 · 能否用同一目标版本的回执减少把候选错认成已启用？](#detail-section-15)
 
 <a id="detail-section-1"></a>
 
@@ -40,9 +40,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：已有匹配 DSH 的成员可在独立 profile 看套件外观和本地精选目录，保留原生执行。见 [Q01](#research-q01)。
+> **用途**：原生 DSH 使用者想在原工作区浏览套件主题和组织整理的插件候选，同时查看真实宿主库存。
 
-原生 DSH 可独立浏览和安装插件；整套 iPolloWork 桌面则属于不同运行产品。
+使用原生管理器核对已装条目，以现有目录另行查找和筛选；这仍是无需套件即可完成的路径。
 
 <a id="detail-section-3"></a>
 
@@ -52,63 +52,63 @@
 
 | 能力 | 主要用途 | 使用条件与边界 |
 | --- | --- | --- |
-| 精选插件目录 | 看候选并与宿主库存对照 | 归档可用不等于启用 |
-| 主题 | 替换 DSH 的部分品牌和设置入口 | 依赖相应宿主 UI 服务 |
-| 账户入口 | 授权并刷新部分组织能力 | 真实账号和服务需另验 |
+| 本地精选目录 | 浏览型号与候选包 | 库存待查时不能判断启用 |
+| 安装接口 | 为原生管理器准备匹配归档 | 后续启用与重启仍需核对 |
+| 账户授权 | 承接组织授权及服务挂接 | 账户状态与每项服务状态需独立确认 |
 
 #### 启动与依赖
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
 | --- | --- | --- | --- |
-| 匹配 DSH 及 Node | 是 | 原生宿主与 UI 服务 | 不能依赖兼容声明外的运行 |
-| 本地精选目录 | 试用 | 不登录访问候选 | 读取失败时使用原生入口 |
-| 实际组织账户 | 按功能 | 线上账号和服务 | 本次试用不使用 |
+| 匹配 DSH、Node 与 Web 宿主服务 | 必需 | 装载 Host 和客户端 | 不能依据宽于清单的说法决定兼容 |
+| 可读的打包目录 | 试用必需 | 展示精选候选 | 回到原生管理器 |
+| 真实组织授权 | 仅相应功能 | 登录、发布授权和在线服务 | 作为本轮试用的范围外条件 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
 | --- | --- | --- |
-| 隔离 | 保留原 profile，单独核对构建及版本 | 仅离线或无真实账号 |
-| 查看 | 比较本地市场与原生库存 | 明确候选、归档及启用 |
-| 结束 | 退出套件回原生环境 | 状态有分歧则核对原生管理器 |
+| 准备 | 使用者保留原 profile，核对固定版 | 确认 Host/Client 来源一致 |
+| 浏览 | 查看本地目录并对照原生库存 | 候选、库存、启用可区分 |
+| 退出 | 退出试用配置，复查原生库存 | 状态不符时用原生管理器复核 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
 | --- | --- | --- | --- |
-| 首次使用 | 匹配运行时和固定制品 | 复核安装路径及默认功能 | 时长未知 |
-| 持续使用 | 可选账户、网络和模型资源 | 维护组织权限与宿主依赖 | 实际费用未测 |
-| 恢复退出 | 本地配置副本 | 重启并核对原生状态 | 恢复工时未知 |
+| 首次 | 匹配本机运行时与发布制品 | 核对版本及开关 | 构建与核对工时未知 |
+| 持续 | 可选组织请求与模型资源 | 管理缓存、权限、服务版本 | 实际组织费用未查 |
+| 失败/退出 | 独立配置和保留原配置 | 核对退出与原生状态 | 宿主重启及恢复工时未知 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
 | --- | --- | --- |
-| 目录与库存对照 | 读取固定目录与宿主库存 | 真实采用与安装成功 |
-| 账户授权分层 | 凭据与服务刷新分开 | 单位业务效果 |
-| 安全退出 | 有本地断开和原生管理器路径 | 真实组织侧撤销 |
+| 查看精选候选 | 本地目录可单独查询 | 是否降低查找时间 |
+| 安装和启用核对 | 归档预检、原生操作、缺回包回查 | 真实成功率 |
+| 账户退出 | 本地凭据清除 | 组织端撤销与持续数据 |
 
-> **思考**：本地目录可展示而安装库存尚未准备，账号登录也不代表其模型、组织或云运行可用。见 [Q02](#research-q02) 和 [Q03](#research-q03)。
+> **思考**：目录可读、缓存存在、安装成功、启用和组织授权是不同状态，登录也不能代替服务逐项核对。[Q02](#research-q02)[Q03](#research-q03)
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：用一个可挂载 bundle 把精选市场、主题和可选账户入口接入 DSH，复用原生库存、凭据与服务。见 [Q01](#research-q01) 和 [Q03](#research-q03)。
+> **亮点**：把精选目录、主题与可选账户入口带进宿主，将候选准备与原生安装的职责分开。[Q01](#research-q01)[Q02](#research-q02)
 
-用实际市场状态和摘要约束归档，再使用宿主库存读回版本。账户相关服务按依赖与开关分别挂接。
+归档校验范围和原生请求生命周期可独立追踪；按请求 ID 恢复未知安装结果比收到超时就重开更可核查。
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-本地目录可展示而安装库存尚未准备，账号登录也不代表其模型、组织或云运行可用。见 [Q02](#research-q02) 和 [Q03](#research-q03)。
+目录可读、缓存存在、安装成功、启用和组织授权是不同状态，登录也不能代替服务逐项核对。[Q02](#research-q02)[Q03](#research-q03)
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-独立配置内仅查看本地市场和主题，不登录实际组织账号，不安装或升级目录中的插件。出现设置或状态变化需求时返回原生管理器。见 [Q04](#research-q04)。
+只在独立 profile 核对主题、本地目录与原生库存，避免登录真实组织与修改安装状态。精确版号或初始化状态不符时沿原生配置继续。[Q04](#research-q04)
 
 <a id="detail-section-7"></a>
 
@@ -116,12 +116,12 @@
 
 **核查状态**：已检查源码。
 
-确认固定子包与实际宿主、市场和账户主链路，未逐项核对附带模块或进行运行验收。
+固定子包的市场和账户接线可静态追溯。实际装载、使用效果和组织系统授权待核验。
 
-- 已检查：作者 README、包清单、源码路径 plugins/ipollowork-suite/package.json、plugins/ipollowork-suite/cordis.patch.yml、plugins/ipollowork-suite/src/client/index.tsx、plugins/ipollowork-suite/README.md、plugins/ipollowork-suite/src/host/index.ts、plugins/ipollowork-suite/src/host/market-releases.ts、plugins/ipollowork-suite/src/host/account.ts 及固定范围 inventory；组件：plugins/ipollowork-suite。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 plugins/ipollowork-suite/cordis.patch.yml、plugins/ipollowork-suite/src/client/index.tsx、plugins/ipollowork-suite/README.md、plugins/ipollowork-suite/src/host/index.ts、plugins/ipollowork-suite/src/host/market-releases.ts、plugins/ipollowork-suite/src/client/market-installation.ts、plugins/ipollowork-suite/src/host/account.ts、plugins/ipollowork-suite/src/host/enterprise-activity.ts、plugins/ipollowork-suite/src/host/config.ts、plugins/ipollowork-suite/package.json、plugins/ipollowork-suite/scripts/build.mjs 及固定范围 inventory；组件：plugins/ipollowork-suite。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：纠正到具体 DSH Suite 子包。关注本地目录、主题接入及账户范围，不将真实企业服务、协作项目、IM、其他子模块和云端执行视为已验收。
-- 下一步：有授权时用固定公开包和隔离 profile 对照本地目录、原生库存和只读退回。
+- 边界：固定子包的挂载、市场、账户及活动队列。仅确认其他附带模块的装载开关，未逐项研究，也未执行源码、构建或宿主任务。
+- 下一步：将只读候选、归档、未确认安装以及已启用状态与原生库存逐项比对，记录隔离配置回退结果。
 
 **分析版本**
 
@@ -135,9 +135,9 @@
 
 <a id="innovation"></a>
 
-可比较有无绑定候选版本的回执时用户能否准确辨别缓存、安装与启用。见 [Q05](#research-q05)。
+一条与同一安装请求关联的回执或可减少用户混淆候选、缓存与启用。[Q05](#research-q05)
 
-有授权时用固定公开包和隔离 profile 对照本地目录、原生库存和只读退回。
+将只读候选、归档、未确认安装以及已启用状态与原生库存逐项比对，记录隔离配置回退结果。
 
 <a id="detail-section-9"></a>
 
@@ -161,31 +161,37 @@
 
 **活跃度**
 
-Issue 活跃度数据暂未获取（查询日期：2026-12-04），可前往 [GitHub Issues](https://github.com/Devin-AXIS/iPolloWork/issues) 查看。
+[![Issue 未关闭 60](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=60&color=737b86&logo=github)](https://github.com/Devin-AXIS/iPolloWork/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 0](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=0&color=737b86&logo=github)](https://github.com/Devin-AXIS/iPolloWork/issues?q=is%3Aissue+created%3A2026-11-11T01%3A54%3A28.794Z..2026-12-11T01%3A54%3A28.794Z) [![近30天关闭 0](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=0&color=737b86&logo=github)](https://github.com/Devin-AXIS/iPolloWork/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-11T01%3A54%3A28.794Z..2026-12-11T01%3A54%3A28.794Z)
+
+
+
+统计日期：2026-12-11。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：iPolloWork DSH Suite 如何在原生宿主呈现精选目录、主题和可选账户，实际运行和授权边界如何复核？
+**插件研究总目标**：在匹配的原生 DSH 中，固定 iPolloWork 套件能为只读查看精选候选增加什么，又如何辨别安装与组织能力是否生效？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 谁需要在原生 DSH 里使用套件而不是整个工作台？
+### Q01 · 原生 DSH 使用者实际拿到怎样的套件入口？
 
-**研究主题**：场景与需求、贡献与相对优势
+**研究主题**：场景与需求、功能与机制、贡献与相对优势
 
 #### 完整回答
 
-已有 DSH 的团队成员，想保留原生会话执行和插件管理，同时使用套件主题、精选目录与受许可的账户入口，可以评估这个独立子包。原办法是在宿主自有插件页浏览单独索引，或改用 iPolloWork 整套桌面。固定 bundle 禁用两个原账户入口并挂自己的套件、原生共享及项目相关模块，客户端在插件页面注册自己的一栏。旧研究根身份对照的是工作台如何代理 DSH 会话和投影文件；目前这个子包直接由 DSH 装载，执行仍是宿主职责，根工作台的结果投影和远控结论不能自动转入。
+匹配 DSH 的团队成员可以在原有宿主中查看统一主题、选定的插件目录和可选的账户入口。手工办法是在原生管理器查已安装条目，再四处查专用候选清单。固定 Bundle 给宿主挂入套件、上游共享组件、代理及项目模块，同时禁用两个原账户入口。客户端读取 /info，主题按开关挂载，市场与安装界面通过原生插件管理器和插槽进入同一工作区。共享页面明确在 apply 开头退出，因此同一功能不应该外推给被分享会话的访客。
+
+出站代理任务的执行和本地插件安装权限仍由 DSH 处理。项目板、IM 与通知可从补丁确定存在装载，但本次聚焦精选目录与账户，对这些项目模块仅认定接线与边界。
 
 #### 证据与依据
 
 **依据 1 · 源码核查**：[plugins/ipollowork-suite/cordis.patch.yml:1-26](https://github.com/Devin-AXIS/iPolloWork/blob/707ddcf3cbf84ff1da00148bb2edc4d19ffd37fb/plugins/ipollowork-suite/cordis.patch.yml#L1-L26)
 
-实际替换两条账户设置行并加载套件相关模块。
+组合确实在宿主替换和插入相应模块。
 
 <details>
 <summary>查看原文（26行）</summary>
@@ -221,12 +227,48 @@ Issue 活跃度数据暂未获取（查询日期：2026-12-04），可前往 [Gi
 
 </details>
 
-**依据 2 · 源码核查**：[plugins/ipollowork-suite/src/client/index.tsx:65-77](https://github.com/Devin-AXIS/iPolloWork/blob/707ddcf3cbf84ff1da00148bb2edc4d19ffd37fb/plugins/ipollowork-suite/src/client/index.tsx#L65-L77)
+**依据 2 · 源码核查**：[plugins/ipollowork-suite/src/client/index.tsx:31-54](https://github.com/Devin-AXIS/iPolloWork/blob/707ddcf3cbf84ff1da00148bb2edc4d19ffd37fb/plugins/ipollowork-suite/src/client/index.tsx#L31-L54)
 
-市场页通过原生插件槽注册。
+共享页面分流，宿主状态和原生管理器是装载条件。
 
 <details>
-<summary>查看原文（13行）</summary>
+<summary>查看原文（24行）</summary>
+
+```text
+export async function apply(ctx: ClientContext): Promise<void> {
+  // Shared pages use their scoped native services; the owner's account UI must not be mounted there.
+  if ('__DSH_LIVESHARE_VIEWER__' in globalThis) return
+  mountCurrentVersion(ctx)
+  mountNativeBrandCopy(ctx)
+  mountLocalizedPluginDocuments(ctx)
+  const lifetime = new AbortController()
+  ctx.effect(() => () => lifetime.abort(), 'ipollowork-suite: client requests')
+  const link = document.createElement('link'); link.rel = 'stylesheet'; link.href = '/ipollowork-suite/assets/client.css'
+  ctx.effect(() => { document.head.append(link); return () => link.remove() }, 'ipollowork-suite: stylesheet')
+  const info = await request<SuiteInfo & { theme: boolean; market: boolean; account: boolean; appData?: boolean; dedicatedDesktop?: boolean }>('/info', { signal: lifetime.signal })
+  if (lifetime.signal.aborted) return
+  const labels = labelSource(ctx)
+  mountOutputContinuationPresentation(ctx)
+  mountChatErrors(ctx)
+  mountConnections(ctx)
+  mountAgents(ctx)
+  mountIm(ctx)
+  ctx.inject(['pluginChanges'], scope => mountPluginToggleLimit(scope, scope.pluginChanges))
+  if (info.theme) mountTheme(ctx)
+  let enterpriseInstaller: MarketInstallation | undefined
+  ctx.inject(['remote.pluginManager'], scope => {
+    const load = (signal: AbortSignal, local = false) => request<MarketState>(
+      `/catalog?language=${language(ctx)}${local ? '&view=local' : ''}`, { signal })
+```
+
+</details>
+
+**依据 3 · 源码核查**：[plugins/ipollowork-suite/src/client/index.tsx:65-79](https://github.com/Devin-AXIS/iPolloWork/blob/707ddcf3cbf84ff1da00148bb2edc4d19ffd37fb/plugins/ipollowork-suite/src/client/index.tsx#L65-L79)
+
+原生事件维护状态，精选市场进入宿主插槽。
+
+<details>
+<summary>查看原文（15行）</summary>
 
 ```text
     mountAddPlugin(scope, installation.openManual)
@@ -242,13 +284,15 @@ Issue 活跃度数据暂未获取（查询日期：2026-12-04），可前往 [Gi
         load, installation, hooks: { labels }, language: () => language(ctx), organizationCall: info.account ? request : undefined,
         discover: async (source: string) => (await request<{ entries: MarketEntry[] }>('/catalog/discover', { method: 'POST', body: JSON.stringify({ source, language: language(ctx) }) })).entries,
         add: (entry: MarketEntry) => request<void>('/catalog/plugins', { method: 'POST', body: JSON.stringify(entry) }),
+      }),
+    }, MarketPanel))
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[plugins/ipollowork-suite/README.md:1-7](https://github.com/Devin-AXIS/iPolloWork/blob/707ddcf3cbf84ff1da00148bb2edc4d19ffd37fb/plugins/ipollowork-suite/README.md#L1-L7)
+**依据 4 · 作者声明**：[plugins/ipollowork-suite/README.md:1-7](https://github.com/Devin-AXIS/iPolloWork/blob/707ddcf3cbf84ff1da00148bb2edc4d19ffd37fb/plugins/ipollowork-suite/README.md#L1-L7)
 
-组件自述为可安装 Bundle，宿主保有执行及管理。
+作者给出原生运行和目录整理的定位。
 
 ```text
 # iPolloWork DSH suite
@@ -260,29 +304,25 @@ One installable DSH Bundle supplies the iPolloWork skin, a curated native-plugin
 Suite 0.1.46 carries independent native bundles for the former multi-engine collection. All 24 identities have a migration target; the curated market has 25 entries including the existing session-title plugin. Installable archives use SHA-256 verification and the native manager. See the [migration inventory and capability limits](../../docs/multi-engine-plugin-migration.zh.md).
 ```
 
-#### 缺口
-
-- 没有采用团队的同任务数据
-  **影响**：无法量化目录或统一入口带来的长期收益
-  **进一步探讨**：对照同版本原生 profile 和隔离套件 profile 的真实可见入口与实际工作
-
 <a id="research-q02"></a>
 
 <a id="detail-section-12"></a>
 
-### Q02 · 市场发现和实际安装之间有哪些动作与版本检查？
+### Q02 · 候选、缓存、安装和启用各由谁确认？
 
-**研究主题**：功能与机制、工程质量与复用
+**研究主题**：功能与机制、工程质量与复用、缺陷与关键质疑
 
 #### 完整回答
 
-本地视图先读打包目录，可在没有完整安装库存时返回待校对标记。一般目录视图再合并企业目录样本、管理权限、外部发布清单及宿主原生安装库存。归档请求必须符合相容身份、目标版本和更新起点，选中后由缓存层下载或读取并校验预期摘要，再次读取宿主库存，避免温和的并发变更被当作此前状态。宿主端此接口最后提供本地归档路径，安装仍交给 DSH 自身的操作，不能把目录可见、归档已缓存和安装已启用合成一个结果。固定散列可确保取回的字节与预期相符，无法证明插件功能受测试或来源被用户信任。
+本地目录先以空库存返回 inventoryPending。完整路径并行合并组织目录和管理权限、发布清单及 DSH 库存。本地候选仍可用于浏览，库存未就绪时不能判断是否启用。归档申请要带包名、精确版本以及更新来源版本，Host 重算目录与兼容性，核对 SHA-256，准备缓存后再查原生库存，对已经安装、版本变化或变更方式变化返回冲突。哈希保障所用缓存与目录声明一致，插件行为和目录授权仍是独立判断。
+
+客户端拿到缓存 spec 后才调用原生 installBundle，传递请求 ID、预期包名和版本。缺首个回包则按同一个 ID waitForInstall，没有再次提交；还没回包会为 unconfirmed。单独启用走 setBundleEnabled，其结果可为 restart-required，界面未能以 done 一项声称已生效。用户需用原生库存、启用和重启状态共同核对。
 
 #### 证据与依据
 
 **依据 1 · 源码核查**：[plugins/ipollowork-suite/src/host/index.ts:548-568](https://github.com/Devin-AXIS/iPolloWork/blob/707ddcf3cbf84ff1da00148bb2edc4d19ffd37fb/plugins/ipollowork-suite/src/host/index.ts#L548-L568)
 
-本地展示与融合发布/权限/宿主库存的全视图不同。
+区分本地候选及后续库存。
 
 <details>
 <summary>查看原文（21行）</summary>
@@ -315,7 +355,7 @@ Suite 0.1.46 carries independent native bundles for the former multi-engine coll
 
 **依据 2 · 源码核查**：[plugins/ipollowork-suite/src/host/index.ts:570-589](https://github.com/Devin-AXIS/iPolloWork/blob/707ddcf3cbf84ff1da00148bb2edc4d19ffd37fb/plugins/ipollowork-suite/src/host/index.ts#L570-L589)
 
-相容版本、更新起点、下载缓存后再核对领用状态。
+归档路径检查目标身份、摘要与变动后的宿主库存。
 
 <details>
 <summary>查看原文（20行）</summary>
@@ -345,9 +385,12 @@ Suite 0.1.46 carries independent native bundles for the former multi-engine coll
 
 </details>
 
-**依据 3 · 源码核查**：[plugins/ipollowork-suite/src/host/market-releases.ts:66-71](https://github.com/Devin-AXIS/iPolloWork/blob/707ddcf3cbf84ff1da00148bb2edc4d19ffd37fb/plugins/ipollowork-suite/src/host/market-releases.ts#L66-L71)
+**依据 3 · 源码核查**：[plugins/ipollowork-suite/src/host/market-releases.ts:66-85](https://github.com/Devin-AXIS/iPolloWork/blob/707ddcf3cbf84ff1da00148bb2edc4d19ffd37fb/plugins/ipollowork-suite/src/host/market-releases.ts#L66-L85)
 
-真实 SHA-256 比对。
+缓存按哈希校验，命中也重新检查。
+
+<details>
+<summary>查看原文（20行）</summary>
 
 ```text
 export function verifyArchive(bytes: Uint8Array, sha256: string) {
@@ -356,123 +399,140 @@ export function verifyArchive(bytes: Uint8Array, sha256: string) {
 
 function hasDigest(bytes: Uint8Array, sha256: string): boolean {
   return createHash('sha256').update(bytes).digest('hex') === sha256
+}
+
+/** Prepare only the local archive selected by the Host. DSH receives a verified cache file. */
+export async function cacheBundledArchive(target: { spec: string; archiveSha256: string }, directory: string, signal: AbortSignal) {
+  const destination = join(directory, `${target.archiveSha256}.tgz`)
+  const temporary = `${destination}.${randomUUID()}.tmp`
+  try {
+    const cached = await readFile(destination, { signal }).catch((error: NodeJS.ErrnoException) => {
+      if (error.code === 'ENOENT') return undefined
+      throw error
+    })
+    if (cached && hasDigest(cached, target.archiveSha256)) return `file:${destination}`
+    const bytes = await readFile(target.spec.slice('file:'.length), { signal })
+    verifyArchive(bytes, target.archiveSha256)
 ```
 
-**依据 4 · 源码核查**：[plugins/ipollowork-suite/README.md:59-63](https://github.com/Devin-AXIS/iPolloWork/blob/707ddcf3cbf84ff1da00148bb2edc4d19ffd37fb/plugins/ipollowork-suite/README.md#L59-L63)
+</details>
 
-作者区分缓存、宿主安装和后续启用。
+**依据 4 · 源码核查**：[plugins/ipollowork-suite/src/client/market-installation.ts:189-228](https://github.com/Devin-AXIS/iPolloWork/blob/707ddcf3cbf84ff1da00148bb2edc4d19ffd37fb/plugins/ipollowork-suite/src/client/market-installation.ts#L189-L228)
+
+调用原生安装且只重读同一请求。
+
+<details>
+<summary>查看原文（40行）</summary>
 
 ```text
-The same product bundles can be offered in DSH's native Discover tab. Build and preview the [native market snapshot](../../docs/native-plugin-market.md) before publishing it. Both catalogs display the feature requirements maintained in `catalog/plugin-requirements.json`.
+  private async run(task: Task, approvedBuilds?: string[]) {
+    if (this.signal.aborted) return
+    const { target, requestId } = task
+    let spec = target.spec
+    if (target.archive) {
+      const prepared = await this.prepareArchive?.(target.archive).catch(() => undefined)
+      if (this.signal.aborted || this.snapshot.task?.requestId !== requestId) return
+      if (!prepared) {
+        this.publish({ task: { ...task, archiveFailed: true } })
+        this.finish(requestId, 'failed')
+        return
+      }
+      spec = prepared
+      this.publish({ task: { ...task, phase: 'starting' } })
+    }
+    // Archive updates retain the existing DSH bundle selection.
+    const answer = await this.manager.installBundle(spec, {
+      requestId,
+      enabled: !target.archive?.fromVersion && target.enableOnInstall === true,
+      ...(target.name && target.version ? { expected: { name: target.name, version: target.version } } : {}),
+      ...(target.registry === undefined ? {} : { registry: target.registry }),
+      ...(approvedBuilds?.length ? { approvedBuilds } : {}),
+    }).catch(() => null)
+    if (this.signal.aborted || this.snapshot.task?.requestId !== requestId) return
+    // A missing reply does not mean that the Host stopped. Ask for the same run, never submit another one here.
+    if (answer?.ok) this.settle(task, answer.value)
+    else await this.recover(task)
+  }
 
-The default market also reads `ipollowork-plugin-releases.json` from the `plugin-market` release in the iPolloWork GitHub repository. It offers the newest compatible release of each bundled plugin. When the feed is unavailable, the bundled catalog stays usable. Installing or updating a remote release downloads its exact archive on demand. The Host verifies its SHA-256 and stores it in the retained DSH home cache before passing a local `file:` target to DSH.
+  private async recover(task: Task) {
+    const answer = await this.manager.waitForInstall(task.requestId).catch(() => null)
+    if (answer?.ok) this.settle(task, answer.value)
+    else this.finish(task.requestId, 'unconfirmed')
+  }
 
-The market compares versions against DSH's installed inventory. For an older archive installation, **Update** confirms both versions and invokes DSH's installer with the expected name and version. The existing enable selection carries over. Git installs pinned to the same repository directory use DSH's native Git update dialog. Registry installs are managed in the installed plugin's native details. The Enterprise tab reports whether an enterprise catalog is connected.
+  private settle({ target, requestId }: Task, result: ChangeResult | null) {
+    if (!result) this.finish(requestId, 'unknown')
+    else if (result.application === 'cancelled') this.finish(requestId, 'cancelled', result)
+    else if (result.application === 'failed' || !result.bundle || (target.name && result.bundle !== target.name)) this.finish(requestId, 'failed', result)
+    else this.finish(requestId, 'done', result)
 ```
+
+</details>
+
+**依据 5 · 源码核查**：[plugins/ipollowork-suite/src/client/market-installation.ts:155-178](https://github.com/Devin-AXIS/iPolloWork/blob/707ddcf3cbf84ff1da00148bb2edc4d19ffd37fb/plugins/ipollowork-suite/src/client/market-installation.ts#L155-L178)
+
+启用是独立动作，有重启分支。
+
+<details>
+<summary>查看原文（24行）</summary>
+
+```text
+  activate = async (target: MarketTarget) => {
+    if (this.hasActiveTask()) { this.show(); return }
+    if (this.signal.aborted) return
+    this.publish({
+      task: { target, requestId: crypto.randomUUID() as PluginInstallRequestId, phase: 'done', activationOnly: true },
+      open: true, manual: false, notice: false,
+    })
+    await this.enable()
+  }
+
+  enable = async () => {
+    const task = this.snapshot.task
+    if (task?.phase !== 'done' || task.target.archive?.fromVersion || task.enabling || task.result?.enabled) return
+    const name = task.activationOnly ? task.target.name : task.result?.bundle
+    if (!name) return
+    this.publish({ task: { ...task, enabling: true, enableFailed: false } })
+    const answer = await this.manager.setBundleEnabled(name, true).catch(() => null)
+    if (this.snapshot.task?.requestId !== task.requestId) return
+    const applied = answer?.ok && (answer.value.application === 'applied' || answer.value.application === 'restart-required')
+    this.publish({
+      task: { ...task, enabling: false, enableFailed: !applied,
+        ...(applied ? { result: answer.value, completedRevision: this.snapshot.revision + 1 } : {}) },
+      notice: !this.snapshot.open,
+      revision: this.snapshot.revision + 1,
+```
+
+</details>
 
 #### 缺口
 
-- 没有真实安装或并行更新试验
-  **影响**：能够确认意图、代码分支与预期核对，不能保证安装后兼容
-  **进一步探讨**：在隔离 profile 对照本地索引、过期请求与宿主库存
+- 未测宿主断连、重启和本地归档同时变动的界面结果。
+  **影响**：不能评估误判或重复处置的频率。
+  **进一步探讨**：在隔离 profile 观察同一安装请求的返回和库存状态。
 
 <a id="research-q03"></a>
 
 <a id="detail-section-13"></a>
 
-### Q03 · 账户、组织连接与可选云能力怎么分开？
+### Q03 · 账户状态与组织权限、云服务能分开验证吗？
 
 **研究主题**：依赖、兼容与流程、缺陷与关键质疑、功能与机制
 
 #### 完整回答
 
-宿主业务路由经 DSH connection 准入，有独立的 owner 判断保护部分会修改连接的操作。账户授权写入 DSH 凭据服务，来源变化时不会把旧来源的记录继续作为同源授权，退出只删该套件本地记录。刷新时模型、组织技能和 MCP 连接由各自可用的宿主服务挂接，某接缝不可用就不能由账户登录推断其激活。云项目与沙箱两行固定默认禁用，研究范围不能由默认账户入口外推到云执行。另有企业活动报告开关和队列配置，不能假定仅凭公开目录的只读试用就可使用真实企业账户；实际企业服务授权、数据流和保留应另验。
+可以分开检查。套件 API 首先调用 DSH connection.admit，修改部分 MCP 连接时要求 owner 且管理器可用。登录状态成功之后独立刷新模型、技能和 MCP；模型连接缺少 webServer.getOrigin 时标记 unsupported。凭据由宿主保存，来源变化不会加载原来源授权，退出只删除套件本地凭据；固定路径也可能清除该桌面端的企业状态，源码没有远端组织撤销结果。
+
+普通 profile 的 account 默认开启；企业活动开关也默认开启，启用账户且有工具代理服务时可进入采集。活动事件记会话和调用标识、工具或 Skill 名与结果成功布尔值，在项目绑定与登录世代核对后才发送。异常和队列容量会使计数不全，当前机制不应当作账单或合规日志。云项目、沙箱在固定补丁默认禁用，真正的远端权限、运行及保留策略仍须另查。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[plugins/ipollowork-suite/src/host/index.ts:291-311](https://github.com/Devin-AXIS/iPolloWork/blob/707ddcf3cbf84ff1da00148bb2edc4d19ffd37fb/plugins/ipollowork-suite/src/host/index.ts#L291-L311)
+**依据 1 · 源码核查**：[plugins/ipollowork-suite/src/host/index.ts:423-453](https://github.com/Devin-AXIS/iPolloWork/blob/707ddcf3cbf84ff1da00148bb2edc4d19ffd37fb/plugins/ipollowork-suite/src/host/index.ts#L423-L453)
 
-账户刷新三类服务，企业上报有独立启用和队列。
-
-<details>
-<summary>查看原文（21行）</summary>
-
-```text
-  let refreshModels = async () => {};
-  let refreshSkills = async () => {};
-  let refreshMcp = async () => {};
-  let enterpriseMcp: EnterpriseMcpRefresh | undefined;
-  let mcpConnections: ReturnType<typeof createMcpConnections> | undefined;
-  // Account changes and enterprise grant edits change both the official model list and the granted enterprise skills.
-  const refreshAccount = async () => {
-    await Promise.all([refreshModels(), refreshSkills(), refreshMcp()]);
-  };
-  const services = new Services(
-    account,
-    ctx.credentials,
-    lifetime.signal,
-    config.account,
-  );
-  ctx.provide?.("ipolloServices", services);
-  if (config.account && config.enterpriseUsageReporting)
-    ctx.inject?.(["tools", "agents"], scope => mountEnterpriseActivity(scope, account, {
-      origin: config.accountOrigin, queueLimit: config.enterpriseUsageQueueLimit, signal: lifetime.signal,
-      cloudProjectId: config.cloudRuntimeTokenEnv ? config.cloudRuntimeProjectId : "",
-    }));
-```
-
-</details>
-
-**依据 2 · 源码核查**：[plugins/ipollowork-suite/src/host/index.ts:340-371](https://github.com/Devin-AXIS/iPolloWork/blob/707ddcf3cbf84ff1da00148bb2edc4d19ffd37fb/plugins/ipollowork-suite/src/host/index.ts#L340-L371)
-
-模型、技能、MCP 依赖不同宿主注入。
+准入和部分所有者权限检查。
 
 <details>
-<summary>查看原文（32行）</summary>
-
-```text
-  ctx.inject?.(["llm", "agentDefaultModel", "sessionController", "settings", "credentials"], (scope) => {
-    if (!ctx.webServer.getOrigin) {
-      services.modelStatus = "unsupported";
-      return;
-    }
-    refreshModels = mountServiceModels(
-      scope,
-      {
-        register: (route) => ctx.webServer.register(route),
-        getOrigin: () => ctx.webServer.getOrigin!(),
-      },
-      services,
-      account,
-      providers => initializeAccountModel(scope, providers, account.cloudOnly),
-    );
-    void refreshModels().catch(() => { /* The refresh records the failure in Services. */ });
-    scope.effect(() => () => {
-      refreshModels = async () => {};
-    });
-  });
-  ctx.inject?.(["skills"], (scope) => {
-    refreshSkills = mountEnterpriseSkills(scope, account);
-    void refreshSkills().catch(() => {});
-  });
-  if (config.account) ctx.inject?.(["mcpManager"], (scope) => {
-    const web = ctx.webServer;
-    if (!web.getOrigin) return;
-    const bridge = mountEnterpriseMcp(scope, {
-      register: route => web.register(route),
-      getOrigin: () => web.getOrigin!(),
-    }, account, new McpPreferences(ctx.credentials, account, config.accountOrigin));
-    refreshMcp = bridge;
-```
-
-</details>
-
-**依据 3 · 源码核查**：[plugins/ipollowork-suite/src/host/index.ts:423-454](https://github.com/Devin-AXIS/iPolloWork/blob/707ddcf3cbf84ff1da00148bb2edc4d19ffd37fb/plugins/ipollowork-suite/src/host/index.ts#L423-L454)
-
-业务路由由连接服务处理，部分连接操作另查所有者。
-
-<details>
-<summary>查看原文（32行）</summary>
+<summary>查看原文（31行）</summary>
 
 ```text
     () =>
@@ -506,79 +566,199 @@ The market compares versions against DSH's installed inventory. For an older arc
                 const input = cloudSchema.object({ revision: cloudSchema.number().int().nonnegative().optional() }).strict().parse(await body(request, 1024));
                 await mcpConnections.action(action[1]!, action[2] as 'disconnect' | 'restart' | 'delete', input.revision);
                 json(response, 200, { ok: true }); return;
-              }
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[plugins/ipollowork-suite/src/host/account.ts:461-481](https://github.com/Devin-AXIS/iPolloWork/blob/707ddcf3cbf84ff1da00148bb2edc4d19ffd37fb/plugins/ipollowork-suite/src/host/account.ts#L461-L481)
+**依据 2 · 源码核查**：[plugins/ipollowork-suite/src/host/index.ts:291-311](https://github.com/Devin-AXIS/iPolloWork/blob/707ddcf3cbf84ff1da00148bb2edc4d19ffd37fb/plugins/ipollowork-suite/src/host/index.ts#L291-L311)
 
-本地凭据读取与可选桌面保护绑定来源。
+账户刷新及企业活动挂载条件。
 
 <details>
 <summary>查看原文（21行）</summary>
 
 ```text
-    const record = await this.credentials.readRecord(KEY);
-    if (!record) return undefined;
-    let value: unknown = record.payload;
-    if (hasEnterpriseDesktop()) {
-      if (record.kind === "grant" && object(value) && value.version === 1 && value.origin === this.config.accountOrigin) {
-        const replacement = await this.credentials.modifyRecord(KEY, async current => {
-          const payload = object(current) ? current.payload : undefined;
-          if (!object(current) || current.kind !== "grant" || !object(payload) || payload.origin !== this.config.accountOrigin)
-            throw new SuiteError("IPW_ACCOUNT_CHANGED", 409);
-          if (payload.version === 2 && typeof payload.sealed === "string") return { kind: "grant", payload };
-          if (payload.version !== 1 || typeof payload.token !== "string")
-            throw new SuiteError("IPW_INVALID_SAVED_ACCOUNT", 500);
-          return { kind: "grant", payload: await this.protectGrant({ version: 1, origin: payload.origin, token: payload.token }) };
-        });
-        if (!object(replacement) || replacement.kind !== "grant") return undefined;
-        value = replacement.payload;
-      }
-      if (object(value) && value.version === 2 && typeof value.sealed === "string") {
-        if (value.origin !== this.config.accountOrigin) return undefined;
-        const decrypted = await desktopEnterprise("unseal", { origin: value.origin, payload: value.sealed });
-        if (typeof decrypted !== "string") throw new SuiteError("IPW_INVALID_SAVED_ACCOUNT", 500);
+  let refreshModels = async () => {};
+  let refreshSkills = async () => {};
+  let refreshMcp = async () => {};
+  let enterpriseMcp: EnterpriseMcpRefresh | undefined;
+  let mcpConnections: ReturnType<typeof createMcpConnections> | undefined;
+  // Account changes and enterprise grant edits change both the official model list and the granted enterprise skills.
+  const refreshAccount = async () => {
+    await Promise.all([refreshModels(), refreshSkills(), refreshMcp()]);
+  };
+  const services = new Services(
+    account,
+    ctx.credentials,
+    lifetime.signal,
+    config.account,
+  );
+  ctx.provide?.("ipolloServices", services);
+  if (config.account && config.enterpriseUsageReporting)
+    ctx.inject?.(["tools", "agents"], scope => mountEnterpriseActivity(scope, account, {
+      origin: config.accountOrigin, queueLimit: config.enterpriseUsageQueueLimit, signal: lifetime.signal,
+      cloudProjectId: config.cloudRuntimeTokenEnv ? config.cloudRuntimeProjectId : "",
+    }));
 ```
 
 </details>
 
-**依据 5 · 源码核查**：[plugins/ipollowork-suite/src/host/account.ts:604-623](https://github.com/Devin-AXIS/iPolloWork/blob/707ddcf3cbf84ff1da00148bb2edc4d19ffd37fb/plugins/ipollowork-suite/src/host/account.ts#L604-L623)
+**依据 3 · 源码核查**：[plugins/ipollowork-suite/src/host/index.ts:340-370](https://github.com/Devin-AXIS/iPolloWork/blob/707ddcf3cbf84ff1da00148bb2edc4d19ffd37fb/plugins/ipollowork-suite/src/host/index.ts#L340-L370)
 
-持久化授权需当前状态，退出仅删除套件本地记录。
+服务独立挂载，缺少来源能力有明确分支。
 
 <details>
-<summary>查看原文（20行）</summary>
+<summary>查看原文（31行）</summary>
 
 ```text
-    const grant: Grant = {
-      version: 1,
-      origin: this.config.accountOrigin,
-      token: result.token,
-    };
-    const payload = await this.protectGrant(grant);
-    if (hasEnterpriseDesktop()) await desktopEnterprise("close");
-    await this.credentials.modifyRecord(KEY, async () => {
-      if (revision !== this.revision || this.signal.aborted)
-        throw new SuiteError("IPW_LOGIN_CANCELLED", 409);
-      return { kind: "grant", payload };
+  ctx.inject?.(["llm", "agentDefaultModel", "sessionController", "settings", "credentials"], (scope) => {
+    if (!ctx.webServer.getOrigin) {
+      services.modelStatus = "unsupported";
+      return;
+    }
+    refreshModels = mountServiceModels(
+      scope,
+      {
+        register: (route) => ctx.webServer.register(route),
+        getOrigin: () => ctx.webServer.getOrigin!(),
+      },
+      services,
+      account,
+      providers => initializeAccountModel(scope, providers, account.cloudOnly),
+    );
+    void refreshModels().catch(() => { /* The refresh records the failure in Services. */ });
+    scope.effect(() => () => {
+      refreshModels = async () => {};
     });
-    return this.state();
-  }
+  });
+  ctx.inject?.(["skills"], (scope) => {
+    refreshSkills = mountEnterpriseSkills(scope, account);
+    void refreshSkills().catch(() => {});
+  });
+  if (config.account) ctx.inject?.(["mcpManager"], (scope) => {
+    const web = ctx.webServer;
+    if (!web.getOrigin) return;
+    const bridge = mountEnterpriseMcp(scope, {
+      register: route => web.register(route),
+      getOrigin: () => web.getOrigin!(),
+    }, account, new McpPreferences(ctx.credentials, account, config.accountOrigin));
+```
+
+</details>
+
+**依据 4 · 源码核查**：[plugins/ipollowork-suite/src/host/account.ts:478-494](https://github.com/Devin-AXIS/iPolloWork/blob/707ddcf3cbf84ff1da00148bb2edc4d19ffd37fb/plugins/ipollowork-suite/src/host/account.ts#L478-L494)
+
+凭据重新加载按来源核对。
+
+<details>
+<summary>查看原文（17行）</summary>
+
+```text
+      if (object(value) && value.version === 2 && typeof value.sealed === "string") {
+        if (value.origin !== this.config.accountOrigin) return undefined;
+        const decrypted = await desktopEnterprise("unseal", { origin: value.origin, payload: value.sealed });
+        if (typeof decrypted !== "string") throw new SuiteError("IPW_INVALID_SAVED_ACCOUNT", 500);
+        value = JSON.parse(decrypted) as unknown;
+      }
+    }
+    if (
+      record.kind !== "grant" ||
+      !object(value) ||
+      value.version !== 1 ||
+      typeof value.origin !== "string" ||
+      typeof value.token !== "string"
+    )
+      throw new SuiteError("IPW_INVALID_SAVED_ACCOUNT", 500);
+    if (value.origin !== this.config.accountOrigin) return undefined;
+    return { version: 1, origin: value.origin, token: value.token };
+```
+
+</details>
+
+**依据 5 · 源码核查**：[plugins/ipollowork-suite/src/host/account.ts:618-624](https://github.com/Devin-AXIS/iPolloWork/blob/707ddcf3cbf84ff1da00148bb2edc4d19ffd37fb/plugins/ipollowork-suite/src/host/account.ts#L618-L624)
+
+退出仅能确认这里的本地清理。
+
+```text
   /** Disconnect only this suite's local account. DSH provider credentials are untouched. */
   async signOut(): Promise<HostAccountState> {
     ++this.revision;
     await this.credentials.deleteRecord(KEY);
     if (hasEnterpriseDesktop()) await desktopEnterprise("clear");
     return { status: "anonymous", origin: this.config.accountOrigin };
+  }
+```
+
+**依据 6 · 源码核查**：[plugins/ipollowork-suite/src/host/enterprise-activity.ts:23-47](https://github.com/Devin-AXIS/iPolloWork/blob/707ddcf3cbf84ff1da00148bb2edc4d19ffd37fb/plugins/ipollowork-suite/src/host/enterprise-activity.ts#L23-L47)
+
+项目绑定、事件字段和丢弃条件。
+
+<details>
+<summary>查看原文（25行）</summary>
+
+```text
+/** A bounded queue submits metadata without blocking the agent or sharing message content. */
+export function mountEnterpriseActivity(scope: ActivityScope, account: AccountService, options: {
+  origin: string; queueLimit: number; signal: AbortSignal; cloudProjectId?: string;
+}): void {
+  const { origin, queueLimit, signal, cloudProjectId } = options;
+  let active = true;
+  let pending = 0;
+  let tail = Promise.resolve();
+  function report(session: ActivitySession, callId: string, kind: "skill" | "tool", name: string, succeeded: boolean) {
+    const cwd = session.header.cwd;
+    if ((!cloudProjectId && !cwd) || !active || pending >= queueLimit || !name || name.length > 200) return;
+    const generation = account.generation;
+    const event = { sessionId: String(session.id), callId, kind, name, succeeded };
+    pending++;
+    tail = tail.then(async () => {
+      if (!active || generation !== account.generation) return;
+      const link = !cloudProjectId && cwd ? await readProjectLink(cwd, signal) : null;
+      const projectId = cloudProjectId || (link && matchesProjectAccount(link.origin, origin) ? link.projectId : null);
+      if (!projectId || !active || generation !== account.generation) return;
+      await account.request("/api/v1/projects/" + encodeURIComponent(projectId) + "/activity", event);
+    }).catch((error: unknown) => {
+      if (active && !signal.aborted && !(error instanceof SuiteError && [401, 403, 404].includes(error.status)))
+        scope.logger.warn("Enterprise usage report failed; aggregate counts may be incomplete");
+    }).finally(() => { pending--; });
+  }
 ```
 
 </details>
 
-**依据 6 · 源码核查**：[plugins/ipollowork-suite/cordis.patch.yml:27-32](https://github.com/Devin-AXIS/iPolloWork/blob/707ddcf3cbf84ff1da00148bb2edc4d19ffd37fb/plugins/ipollowork-suite/cordis.patch.yml#L27-L32)
+**依据 7 · 源码核查**：[plugins/ipollowork-suite/src/host/config.ts:45-62](https://github.com/Devin-AXIS/iPolloWork/blob/707ddcf3cbf84ff1da00148bb2edc4d19ffd37fb/plugins/ipollowork-suite/src/host/config.ts#L45-L62)
 
-可选沙箱与云项目默认禁用。
+普通配置默认值及专属桌面的强制选项。
+
+<details>
+<summary>查看原文（18行）</summary>
+
+```text
+  archiveHistoryLimit: z.number().min(10).max(10000).default(500),
+  automaticOutputArchive: z.boolean().default(false),
+  enterpriseUsageReporting: z.boolean().default(true),
+  enterpriseUsageQueueLimit: z.number().min(1).max(10000).default(200),
+  theme: z.boolean().default(true),
+  market: z.boolean().default(true),
+  account: z.boolean().default(true),
+  dedicatedDesktop: z.boolean().default(false),
+});
+export type ResolvedConfig = Required<Config>;
+/** Resolve defaults and reject remote unencrypted login destinations before registering routes. */
+export function resolveConfig(input: Config, applicationOwned = false, installationOrigin?: unknown): ResolvedConfig {
+  if (applicationOwned && installationOrigin !== undefined && typeof installationOrigin !== 'string')
+    throw new SuiteError('IPW_INVALID_ACCOUNT_ORIGIN');
+  const result = Config(applicationOwned ? {
+    ...input, accountOrigin: typeof installationOrigin === 'string' ? installationOrigin : ACCOUNT_ORIGIN,
+    dedicatedDesktop: true, theme: true, account: true,
+  } : input) as ResolvedConfig;
+```
+
+</details>
+
+**依据 8 · 源码核查**：[plugins/ipollowork-suite/cordis.patch.yml:27-32](https://github.com/Devin-AXIS/iPolloWork/blob/707ddcf3cbf84ff1da00148bb2edc4d19ffd37fb/plugins/ipollowork-suite/cordis.patch.yml#L27-L32)
+
+云项目与沙箱默认关闭。
 
 ```text
     - id: ipollowork-aliyun-sandbox
@@ -591,27 +771,29 @@ The market compares versions against DSH's installed inventory. For an older arc
 
 #### 缺口
 
-- 未检查真实服务账户、组织授权或云运行
-  **影响**：不能把配置存在视为可用、更不能代表操作许可
-  **进一步探讨**：分别核对离线、无账户、机构测试账户三种状态，试用先局限第一、第二项
+- 未取得真实组织方的授权策略、数据保留和撤销回执。
+  **影响**：无法以本地账户成功说明远端能力或治理成立。
+  **进一步探讨**：用明确授权的隔离组织检查启用、撤销与数据事件。
 
 <a id="research-q04"></a>
 
 <a id="detail-section-14"></a>
 
-### Q04 · 怎样把试用限制在可退出的范围？
+### Q04 · 何种试用范围能保持退出路径清楚？
 
 **研究主题**：效果与总成本、采用判断
 
 #### 完整回答
 
-适合已有匹配 DSH 的使用者在独立测试 profile 查看本地精选目录和实际已安装清单，无需绑定真实组织账户，亦不启动云项目、安装或更新目录插件。构建来源、宿主版本和缓存语义决定安装准备，应核对固定子包编译入口以及 profile 是否正确加载。源码安装改变运行时组装，临时使用需保留原 profile 并核对回退状态；若市场显示与原生管理器不符、出现登录或更新要求，退出并从原生入口复核。账户、通知、IM、代理生命周期、项目数据与云服务有独立持续维护成本，全部未知。
+已有匹配宿主的用户可用独立 profile 查看主题和本地精选目录，留存既有配置，设置时避开真实组织登录及目录安装。固定清单精确声明 DSH 0.2.3-alpha.2 和 Node ^24.22.3 或 >=26.13.1；作者 README 给出的 Node 较宽，试用应以清单及实际宿主服务为准。脚本将 Host 和 Browser 分别构建到导出路径；作者还指出同名宿主依赖和链接包路径会使只刷新浏览器不足以恢复原样。
+
+适合的成功判据是本地目录可辨认、原生库存与启用状态仍清楚，退出后能直接使用原 DSH。出现登录要求、命名版本不符、插件状态分歧或需要修订真实 profile 时，回到原生管理器并复核实际装载。初次准备涉及同版制品及隔离配置，在线组织功能另外需要权限、服务和维护工时；真实的成本及退出耗时未测。
 
 #### 证据与依据
 
 **依据 1 · 源码核查**：[plugins/ipollowork-suite/package.json:8-27](https://github.com/Devin-AXIS/iPolloWork/blob/707ddcf3cbf84ff1da00148bb2edc4d19ffd37fb/plugins/ipollowork-suite/package.json#L8-L27)
 
-精确 Node/DSH 要求与宿主、客户端导出。
+固定 Node/DSH 版本及导出。
 
 <details>
 <summary>查看原文（20行）</summary>
@@ -641,9 +823,36 @@ The market compares versions against DSH's installed inventory. For an older arc
 
 </details>
 
-**依据 2 · 源码核查**：[plugins/ipollowork-suite/README.md:19-25](https://github.com/Devin-AXIS/iPolloWork/blob/707ddcf3cbf84ff1da00148bb2edc4d19ffd37fb/plugins/ipollowork-suite/README.md#L19-L25)
+**依据 2 · 源码核查**：[plugins/ipollowork-suite/scripts/build.mjs:33-47](https://github.com/Devin-AXIS/iPolloWork/blob/707ddcf3cbf84ff1da00148bb2edc4d19ffd37fb/plugins/ipollowork-suite/scripts/build.mjs#L33-L47)
 
-编译缓存、版本兼容与重启边界。
+浏览产物由实际源入口封装并写入。
+
+<details>
+<summary>查看原文（15行）</summary>
+
+```text
+const browser = await build({
+  nodePaths: ['node_modules'], entryPoints: ['src/client/index.tsx'], outfile: 'lib/browser.cjs', bundle: true, platform: 'browser', format: 'cjs', target: 'es2022', loader: { '.webp': 'dataurl', '.svg': 'dataurl' }, external: ['react', 'react-dom', 'react/jsx-runtime', '@deepseek-ai/dsh-client-ui-primitives', '@deepseek-ai/dsh-client-store'], write: false })
+const js = browser.outputFiles.find(file => file.path.endsWith('.cjs'))
+const css = browser.outputFiles.find(file => file.path.endsWith('.css'))
+if (!js || !css) throw new Error('The client build must produce JavaScript and CSS')
+// The official client HMR watcher treats replacement of client.js as the completed build.
+async function publishClientFile(filename, contents) {
+  const temporary = `${filename}.build-${process.pid}`
+  try { await writeFile(temporary, contents); await rename(temporary, filename) }
+  finally { await rm(temporary, { force: true }) }
+}
+await import('./bundle-subplugins.mjs')
+await publishClientFile('lib/client.css', css.text + '\n' + pluginArtworkStyles() + '\n')
+await publishClientFile('lib/client.js', `window.__ModuleLoader__.load({id:'@ipollo/dsh-suite',factory(require){const module={exports:{}};const exports=module.exports;\n${js.text}\nreturn module.exports;}});\n`)
+JSON.parse(await readFile('catalog/index.json', 'utf8'))
+```
+
+</details>
+
+**依据 3 · 作者声明**：[plugins/ipollowork-suite/README.md:19-25](https://github.com/Devin-AXIS/iPolloWork/blob/707ddcf3cbf84ff1da00148bb2edc4d19ffd37fb/plugins/ipollowork-suite/README.md#L19-L25)
+
+作者说明依赖准备、重启和独立 profile，声明比清单宽。
 
 ```text
 Organization templates and Skills accept custom version labels up to 64 characters. MCP publications label this as the shared configuration version, separate from protocol/server versions. Labels exclude control characters and `/ \\ ? # %`; duplicate versions are rejected. Plugins require the exact published package version. Skill sharing uploads a UTF-8 `.md`/`.markdown` file up to 32 KB through the existing review and grant flow. Update both Suite and the account service before using custom labels.
@@ -655,74 +864,54 @@ Node 24.15 or newer is required. In this repository, run `npm run setup:build` f
 Install a built local checkout using `dsh plugin --profile <profile> add link:/absolute/path/to/ipollowork-dsh-suite`. Start it with the same `dsh --profile <profile>` launcher. Test in a separate profile before enabling in a working profile. Runtime compatibility is deliberately limited to the tested DSH release family. After rebuilding or moving a linked checkout, or replacing it with a packaged release, restart its DSH profile so the Host implementation and bundled catalog use the installed files; refreshing the browser alone does not clear Host module paths. The account-independent `/info` route reports the installed package version. Normal component and bundle switches apply live without a restart.
 ```
 
-**依据 3 · 源码核查**：[plugins/ipollowork-suite/src/host/index.ts:548-568](https://github.com/Devin-AXIS/iPolloWork/blob/707ddcf3cbf84ff1da00148bb2edc4d19ffd37fb/plugins/ipollowork-suite/src/host/index.ts#L548-L568)
+**依据 4 · 源码核查**：[plugins/ipollowork-suite/src/host/index.ts:498-508](https://github.com/Devin-AXIS/iPolloWork/blob/707ddcf3cbf84ff1da00148bb2edc4d19ffd37fb/plugins/ipollowork-suite/src/host/index.ts#L498-L508)
 
-只读本地视图可将库存等待状态显式展示。
+无需账户才能展示已载入版号和开关。
 
 <details>
-<summary>查看原文（21行）</summary>
+<summary>查看原文（11行）</summary>
 
 ```text
-            if (
-              request.method === "GET" &&
-              path === "/catalog" &&
-              config.market
-            ) {
-              const language = url.searchParams.get("language") === "zh" ? "zh" : "en";
-              if (url.searchParams.get("view") === "local") {
-                json(response, 200, { ...await marketState(language, { inventory: [] }), inventoryPending: true });
-                return;
-              }
-              const [catalog, permission, published, inventory] = await Promise.all([
-                account.marketCatalog().catch(() => ({ plugins: [] })),
-                account.request('/api/v1/market/manage', undefined, undefined, AbortSignal.timeout(3000)).catch(() => ({ canManage: false })),
-                marketReleases(),
-                ctx.pluginManager.listBundles(),
-              ]);
-              const curated = cloudSchema.object({ plugins: cloudSchema.array(cloudSchema.unknown()).max(200) }).parse(catalog);
-              const canManage = cloudSchema.object({ canManage: cloudSchema.boolean() }).parse(permission).canManage;
-              const state = await marketState(language, { curated: curated.plugins, published, inventory });
-              json(response, 200, { ...state, canManage });
+            if (request.method === "GET" && path === "/info") {
+              json(response, 200, {
+                name: "iPolloWork",
+                version: packageInfo.version,
+                theme: config.theme,
+                market: config.market,
+                account: config.account,
+                appData: config.account && appDataEnabled,
+                dedicatedDesktop: config.dedicatedDesktop,
+              });
               return;
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[plugins/ipollowork-suite/README.md:81-85](https://github.com/Devin-AXIS/iPolloWork/blob/707ddcf3cbf84ff1da00148bb2edc4d19ffd37fb/plugins/ipollowork-suite/README.md#L81-L85)
-
-作者区分本地、账号登录与实际服务状态。
-
-```text
-## Account behavior
-
-Account-channel defaults use the official model catalog, credential metadata and `agentDefaultModel.saveSelection()` services. A configured personal API key or an existing account-channel selection is retained. The suite does not extend `SessionController.initializeDefaultModel()`.
-
-Local work and browsing the public catalog require no iPollo login. The account page registers with an email and a password of at least 10 characters; the initial display name comes from the email’s local part. Account connection status does not imply that official services are configured; service availability is shown in Service connections. An empty service catalog is not a sign-in failure. Registration uses `/api/auth/sign-up/email` and signs in with the returned session. Email/password login uses the existing Better Auth `/api/auth/sign-in/email` and `/api/auth/get-session` endpoints. Tokens persist only in DSH's credential provider. Passwords are discarded after each request. `/api/v1/me/summary` supplies optional points; an unavailable balance is displayed as unavailable, never zero. Disconnect removes this suite's local token; it neither deletes the account nor changes DSH's other model-provider credentials.
-```
-
 #### 缺口
 
-- 没有此提交匹配的真实宿主安装与退出时间
-  **影响**：不能判为开箱可用或生产安全
-  **进一步探讨**：使用隔离 profile 与无真实账户的本地目录，观察卸载和原配置读回
+- 无真实宿主配对的装载和退出实测。
+  **影响**：不能把可识别的退路当成已证实可逆。
+  **进一步探讨**：在具备匹配依赖与授权的本机 profile 实际检查开关及退出状态。
 
 <a id="research-q05"></a>
 
 <a id="detail-section-15"></a>
 
-### Q05 · 展示候选、归档校验和原生启用的独立回执是否有效？
+### Q05 · 能否用同一目标版本的回执减少把候选错认成已启用？
 
 **研究主题**：新假设与验证
 
 #### 完整回答
 
-市场可读状态、归档缓存和宿主安装库存分别可观测，可尝试把它们与同一次操作的本地版本标识合在一条回执。目标是减少用户把已显示或已缓存错认成已安装且启用。用相同版本的公开候选比较当前表述与新增回执，加入版本被并发替换、归档预检过期和仍禁用的对照，计量状态判断错误和排查时间。若不能自动关联同一操作，或新状态来源容易漂移且不能减少误读，就否定。
+目录、预检归档、安装回包和激活目前已有独立状态，原生操作还有可重读的 requestId。由此可检验一个更窄的改进：将候选版本、缓存校验和原生应用结果用一条可对照的回执解释给用户，并把待重启和未确认保留为单独结果。它不改变安装、启用或鉴权，只改变用户理解状态的依据。
+
+让两组用户检查同一个公开候选，混入归档预检期间版本变化、断连后未确认和已安装待启用三种状况。对照核查用时、将候选错判为启用的比例，以及实际宿主库存；若回执无法和同一次请求关联，或错误率与用时均无改善，就保留当前表达。
 
 #### 证据与依据
 
 **依据 1 · 源码核查**：[plugins/ipollowork-suite/src/host/index.ts:554-568](https://github.com/Devin-AXIS/iPolloWork/blob/707ddcf3cbf84ff1da00148bb2edc4d19ffd37fb/plugins/ipollowork-suite/src/host/index.ts#L554-L568)
 
-本地目录可先呈现而安装库存未完成。
+目录视图暴露库存尚未更新。
 
 <details>
 <summary>查看原文（15行）</summary>
@@ -749,7 +938,7 @@ Local work and browsing the public catalog require no iPollo login. The account 
 
 **依据 2 · 源码核查**：[plugins/ipollowork-suite/src/host/index.ts:576-589](https://github.com/Devin-AXIS/iPolloWork/blob/707ddcf3cbf84ff1da00148bb2edc4d19ffd37fb/plugins/ipollowork-suite/src/host/index.ts#L576-L589)
 
-下载后另核宿主库存，接口结果只是归档位置。
+归档预检有版本与哈希，仍未执行安装。
 
 <details>
 <summary>查看原文（14行）</summary>
@@ -773,10 +962,46 @@ Local work and browsing the public catalog require no iPollo login. The account 
 
 </details>
 
+**依据 3 · 源码核查**：[plugins/ipollowork-suite/src/client/market-installation.ts:205-228](https://github.com/Devin-AXIS/iPolloWork/blob/707ddcf3cbf84ff1da00148bb2edc4d19ffd37fb/plugins/ipollowork-suite/src/client/market-installation.ts#L205-L228)
+
+原生请求提供可关联且可能不确定的结果。
+
+<details>
+<summary>查看原文（24行）</summary>
+
+```text
+    const answer = await this.manager.installBundle(spec, {
+      requestId,
+      enabled: !target.archive?.fromVersion && target.enableOnInstall === true,
+      ...(target.name && target.version ? { expected: { name: target.name, version: target.version } } : {}),
+      ...(target.registry === undefined ? {} : { registry: target.registry }),
+      ...(approvedBuilds?.length ? { approvedBuilds } : {}),
+    }).catch(() => null)
+    if (this.signal.aborted || this.snapshot.task?.requestId !== requestId) return
+    // A missing reply does not mean that the Host stopped. Ask for the same run, never submit another one here.
+    if (answer?.ok) this.settle(task, answer.value)
+    else await this.recover(task)
+  }
+
+  private async recover(task: Task) {
+    const answer = await this.manager.waitForInstall(task.requestId).catch(() => null)
+    if (answer?.ok) this.settle(task, answer.value)
+    else this.finish(task.requestId, 'unconfirmed')
+  }
+
+  private settle({ target, requestId }: Task, result: ChangeResult | null) {
+    if (!result) this.finish(requestId, 'unknown')
+    else if (result.application === 'cancelled') this.finish(requestId, 'cancelled', result)
+    else if (result.application === 'failed' || !result.bundle || (target.name && result.bundle !== target.name)) this.finish(requestId, 'failed', result)
+    else this.finish(requestId, 'done', result)
+```
+
+</details>
+
 #### 缺口
 
-- 关联回执未实现或实测
-  **影响**：不计入已有能力或创新得分
-  **进一步探讨**：观察隔离 profile 在几个受控中间状态时能否被准确识别
+- 缺少使用者对现有状态误读的对照证据。
+  **影响**：只有可检验的交互假设，没有收益事实。
+  **进一步探讨**：以同候选和相同失败分支做界面比较。
 
 [返回分类](../../views/categories/OFFICE-OPERATIONS.md) · [返回首页](../../../README.md)

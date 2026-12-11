@@ -1,0 +1,58 @@
+{
+    "repository": "AssassinVIX/fairy-zzz-plugin",
+    "repository_id": 1430547172,
+    "captured_at": "2026-12-11T01:54:28.794Z",
+    "window_start": "2026-11-11T01:54:28.794Z",
+    "stars": 46,
+    "pushed_at": "2026-11-10T01:41:17Z",
+    "issues": {
+        "open": null,
+        "closed": null,
+        "created_30d": null,
+        "closed_30d": 0,
+        "updated_30d": 1
+    },
+    "errors": [
+        {
+            "target": "open",
+            "message": "GitHub request failed for search/issues?q=repo%3AAssassinVIX%2Ffairy-zzz-plugin%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID C656:333435:96D5EF:1AC7B81:6B1B5972 and timestamp 2026-12-11 02:01:22 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed",
+            "message": "GitHub request failed for search/issues?q=repo%3AAssassinVIX%2Ffairy-zzz-plugin%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID C6A2:C07E0:AC814E:1E9AB97:6B1B5973 and timestamp 2026-12-11 02:01:24 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "created_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3AAssassinVIX%2Ffairy-zzz-plugin%20is%3Aissue%20created%3A2026-11-11T01%3A54%3A28.794Z..2026-12-11T01%3A54%3A28.794Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID C72A:37C9CC:9E7BE3:1C25210:6B1B5976 and timestamp 2026-12-11 02:01:26 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-10T18:57:36.387Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "8823b1eb895baa6df311b2cdc0fb30d3e8d3b59e",
+        "blob_sha": "5eee21a3d63a9eeeb6661f12ccbab5e405767742",
+        "errors_blob_sha": "4dc55f167ffe24a143d3e7a7695bcb6f97062831",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-fairy-zzz",
+        "captured_at": "2026-12-09T21:11:00.353Z",
+        "window_start": "2026-11-09",
+        "window_end": "2026-12-08",
+        "downloads_30d": 3087,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-09:2026-12-08/dsh-fairy-zzz",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-10-25T03:18:53.883Z",
+            "captured_at": "2026-12-09T21:11:00.353Z",
+            "source_url": "https://registry.npmjs.org/dsh-fairy-zzz",
+            "error": null,
+            "latest_version": "1.0.3",
+            "latest_published_at": "2026-10-29T13:50:19.247Z",
+            "latest_error": null
+        }
+    }
+}

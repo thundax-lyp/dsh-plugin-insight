@@ -1,27 +1,27 @@
 {
     "repository": "MemTensor/memmy-agent",
     "repository_id": 1302496224,
-    "captured_at": "2026-12-09T02:26:15.955Z",
-    "window_start": "2026-11-09T02:26:15.955Z",
+    "captured_at": "2026-12-11T01:54:28.794Z",
+    "window_start": "2026-11-11T01:54:28.794Z",
     "stars": 2383,
-    "pushed_at": "2026-12-08T15:35:38Z",
+    "pushed_at": "2026-12-10T12:56:52Z",
     "issues": {
         "open": 12,
         "closed": 69,
         "created_30d": 4,
-        "closed_30d": 5,
-        "updated_30d": 9
+        "closed_30d": 4,
+        "updated_30d": 8
     },
     "errors": [],
     "archived": false,
     "git_cache": {
-        "captured_at": "2026-12-08T23:55:08.831Z",
+        "captured_at": "2026-12-10T03:49:43.311Z",
         "source_repository": "thundax-lyp/dsh-plugin-meta",
         "path": "data/GIT-META.jsonl",
         "errors_path": "data/GIT-ERRORS.jsonl",
-        "commit_sha": "364f400656115944900292d049eddf78cd58208e",
-        "blob_sha": "a275a64244746e9b1d5bada6f7a1b63e5cafccfd",
-        "errors_blob_sha": "934beb8ba858533bb350fca9d988fdd09237d27b",
+        "commit_sha": "8823b1eb895baa6df311b2cdc0fb30d3e8d3b59e",
+        "blob_sha": "5eee21a3d63a9eeeb6661f12ccbab5e405767742",
+        "errors_blob_sha": "4dc55f167ffe24a143d3e7a7695bcb6f97062831",
         "latest_error": null
     }
 }

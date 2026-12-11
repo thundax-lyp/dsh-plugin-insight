@@ -1,0 +1,66 @@
+{
+    "repository": "IndieXiaoLong/DSH-Enhance",
+    "repository_id": 1430616772,
+    "captured_at": "2026-12-11T01:54:28.794Z",
+    "window_start": "2026-11-11T01:54:28.794Z",
+    "stars": 48,
+    "pushed_at": "2026-10-23T06:38:56Z",
+    "issues": {
+        "open": null,
+        "closed": null,
+        "created_30d": null,
+        "closed_30d": null,
+        "updated_30d": null
+    },
+    "errors": [
+        {
+            "target": "open",
+            "message": "GitHub request failed for search/issues?q=repo%3AIndieXiaoLong%2FDSH-Enhance%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID C2A8:C71C5:9DF45B:1BFFF1A:6B1B595F and timestamp 2026-12-11 02:01:04 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed",
+            "message": "GitHub request failed for search/issues?q=repo%3AIndieXiaoLong%2FDSH-Enhance%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID C2FC:2EB7FE:9A2CD0:1B5F5BB:6B1B5961 and timestamp 2026-12-11 02:01:05 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "created_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3AIndieXiaoLong%2FDSH-Enhance%20is%3Aissue%20created%3A2026-11-11T01%3A54%3A28.794Z..2026-12-11T01%3A54%3A28.794Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID C332:1CB93B:A28C19:1CD1EC7:6B1B5963 and timestamp 2026-12-11 02:01:07 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3AIndieXiaoLong%2FDSH-Enhance%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-11T01%3A54%3A28.794Z..2026-12-11T01%3A54%3A28.794Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID C38A:3DB587:969075:1AB0694:6B1B5964 and timestamp 2026-12-11 02:01:09 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3AIndieXiaoLong%2FDSH-Enhance%20is%3Aissue%20updated%3A2026-11-11T01%3A54%3A28.794Z..2026-12-11T01%3A54%3A28.794Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID C3E4:2D54EB:9D2B6E:1BDBFAE:6B1B5966 and timestamp 2026-12-11 02:01:11 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-10T18:57:36.387Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "8823b1eb895baa6df311b2cdc0fb30d3e8d3b59e",
+        "blob_sha": "5eee21a3d63a9eeeb6661f12ccbab5e405767742",
+        "errors_blob_sha": "4dc55f167ffe24a143d3e7a7695bcb6f97062831",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-enhance",
+        "captured_at": "2026-12-09T21:11:00.353Z",
+        "window_start": "2026-11-09",
+        "window_end": "2026-12-08",
+        "downloads_30d": 3555,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-09:2026-12-08/dsh-enhance",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-10-26T03:37:52.519Z",
+            "captured_at": "2026-12-09T21:11:00.353Z",
+            "source_url": "https://registry.npmjs.org/dsh-enhance",
+            "error": null,
+            "latest_version": "0.4.2",
+            "latest_published_at": "2026-12-06T06:38:30.141Z",
+            "latest_error": null
+        }
+    }
+}
