@@ -5,14 +5,14 @@
 源码版本：[0a55f5e](https://github.com/Devin-AXIS/deepseek-design/tree/0a55f5e98a3046ed9c6d8e9f8692c99d46a9f5c2/packages/deepseek-idesign)
 
 <!-- BEGIN META -->
-[![GitHub ★ 1,661](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=1%2C661&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Devin-AXIS/deepseek-design) [![npm 30d 2,432](https://img.shields.io/static/v1?label=npm+30d&message=2%2C432&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/deepseek-idesign) [![最新发布 2026-08-15](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-08-15&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/deepseek-idesign)
+[![GitHub ★ 2,238](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=2%2C238&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Devin-AXIS/deepseek-design) [![npm 30d 3,136](https://img.shields.io/static/v1?label=npm+30d&message=3%2C136&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/deepseek-idesign) [![最新发布 2026-11-16](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-16&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/deepseek-idesign)
 <!-- END META -->
 
-> **功能**：在 DSH 对话中提供 iPolloWork Design Studio 可视化设计视图。
+> **功能**：在 DSH Web 对话内打开 iPolloWork Design Studio，从模板创建设计、编辑画布并将选区变成对话草稿。
 
-> **亮点**：将选区编辑和对话草稿接到 DSH；PPT/Video 属其他包。[Q01](#research-q01) [Q02](#research-q02)
+> **亮点**：把同会话的原型预览和可复核的选区草稿接在一起，设计者可继续沿用工作区里的 HTML 和样式文件，交接时少一步手工描述定位。[Q01](#research-q01)
 
-> **主要限制**：冲突检查依赖非 force、基线与现存文件，不能保证所有并发写入不覆盖。[Q03](#research-q03)
+> **主要限制**：普通保存的修改时间检测有前提，模板成功替换后还会移除旧备份。两个渠道同时写的恢复边界需用副本核对。[Q02](#research-q02)
 
 **本文目录**
 
@@ -26,11 +26,9 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 谁需要 iDesign，比普通对话和手工工具多什么？](#detail-section-11)
-  - [Q02 · 选区如何进入草稿，来源如何校验？](#detail-section-12)
-  - [Q03 · 保存冲突检查是否无条件保护人工编辑？](#detail-section-13)
-  - [Q04 · 兼容与许可如何限制采用？](#detail-section-14)
-  - [Q05 · 如何验证跨 AI 与人工编辑交接？](#detail-section-15)
+  - [Q01 · Design 视图如何把选区变成对话任务，何时仍要手工交接？](#detail-section-11)
+  - [Q02 · 模板和编辑文件怎样写进工作区，冲突和半成品能否恢复？](#detail-section-12)
+  - [Q03 · 谁应试用，依赖与退出成本如何，版本提示能否减少误覆盖？](#detail-section-13)
 
 <a id="detail-section-1"></a>
 
@@ -40,9 +38,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：需要在 DSH 对话旁手动精调设计的用户；基线是直接改文件或独立工具。[Q01](#research-q01)
+> **用途**：在 DSH Web 对话中反复修订 HTML 原型的设计协作者需要在当前文件中精确定位元素，再把一项改动交给对话。[Q01](#research-q01)
 
-普通 DSH 对话修改 HTML/CSS 或在独立设计工具手工交接。[Q01](#research-q01)
+普通对话人工附文件和元素定位，或在独立工具修改后重新交接文件。已有可靠定位且只需改简单文字时，普通对话已足够。[Q01](#research-q01)
 
 <a id="detail-section-3"></a>
 
@@ -52,60 +50,63 @@
 
 | 能力 | 主要用途 | 使用条件与边界 |
 | --- | --- | --- |
-| 选区交接 | 形成 AI 草稿 | 用户确认后发送 |
-| 可视编辑 | 修改设计文件 | 宿主和许可须核对 |
-| 保存 | 写工作区文件 | mtime 检查有条件 |
+| Design 会话视图 | 打开当前会话的网页设计工作台 | 需要 DSH Web 与注册工作区 |
+| 选区对话草稿 | 带入文件与元素定位 | 用户核对后发送，内容变动须重新定位 |
+| 应用模板 | 初始化会话设计项目 | 可能替换原项目，保留副本 |
+| 保存文件 | 保留当前设计改动 | 条件冲突检测无法覆盖所有并发 |
 
-**流程与依赖**
+#### 启动与依赖
 
-| 依赖或条件 | 是否必需 | 用途 | 缺失时 |
+| 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
 | --- | --- | --- | --- |
-| 兼容 DSH Web 与 host | 必需 | 视图和文件 | 不加载 |
-| 合适工作区和许可 | 必需 | 设计保存 | 不使用 |
-| 人工复核 | 交接需要 | 避免覆盖 | 暂停编辑 |
+| 兼容 DSH Web 与 React 客户端 | 是 | 注册会话视图 | 界面不加载，先核对版本 |
+| Host Web Server、Workspace Registry 和已注册会话 | 是 | 发布资源并定位可写工作区 | 视图提示缺工作区，API 无法读取项目 |
+| 现有对话模型及有权限的文件工具 | 发出 Ask AI 草稿后需要 | 实施设计改动 | 用户可保留草稿并手工改文件 |
 
-| 步骤 | 执行者与动作 | 判据或失败处理 |
+#### 启动步骤
+
+| 步骤 | 执行者与动作 | 成功判据或失败处理 |
 | --- | --- | --- |
-| 准备 | 核对版本与许可 | 不符则停止 |
-| 编辑 | 选取测试元素并审阅草稿 | 用户确认后发送 |
-| 保存 | 模拟并发并回读 | 冲突停止覆盖 |
+| 准备 | 用户核对宿主和许可，另建副本及会话 | Design 显示该会话的工作区 |
+| 编辑 | 用户挑一个元素，检查草稿再发送 | 草稿明确文件和定位，文件差异与目标一致 |
+| 保存 | 用户回读改动并核对版本状态 | 有冲突先刷新，失败则对照 Git 副本 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
 | --- | --- | --- | --- |
-| 首次 | 包及模型资源 | 环境和许可核对 | 宿主未测 |
-| 持续 | 模型及渲染资源 | 审核视觉与草稿 | 效率未知 |
-| 恢复 | 文件备份 | 对照版本 | 条件冲突检查非锁 |
+| 首次 | 依赖 Web 宿主及其运行资源 | 核对许可、版本和测试工作区 | 兼容组合尚未实测 |
+| 持续 | 可能产生对话模型消耗 | 核对草稿及最终差异 | 工时与调用量未量化 |
+| 失败恢复 | 保留独立文件副本或 Git 版本 | 比对文件、刷新基线或回退改动 | 无跨进程并发恢复结果 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
 | --- | --- | --- |
-| 选区交接 | 同源消息生成草稿 | 用户结果质量 |
-| 保存保护 | 条件 mtime 检查 | 所有并发不覆盖 |
+| 局部修改的上下文交接 | 选区被转换成文件、元素与定位指令 | 实际减少多少反复描述 |
+| 项目写入 | 单文件条件检测和临时替换，模板有目录暂存和回滚 | 真实宿主的外部并发与停止恢复效果 |
 
-> **思考**：冲突检查依赖非 force、基线与现存文件，不能保证所有并发写入不覆盖。[Q03](#research-q03)
+> **思考**：普通保存的修改时间检测有前提，模板成功替换后还会移除旧备份。两个渠道同时写的恢复边界需用副本核对。[Q02](#research-q02)
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：将选区编辑和对话草稿接到 DSH；PPT/Video 属其他包。[Q01](#research-q01) [Q02](#research-q02)
+> **亮点**：把同会话的原型预览和可复核的选区草稿接在一起，设计者可继续沿用工作区里的 HTML 和样式文件，交接时少一步手工描述定位。[Q01](#research-q01)
 
-iframe 消息检查来源并填草稿；mtime 冲突只在特定条件触发。[Q02](#research-q02) [Q03](#research-q03)
+客户端职责和宿主文件服务各自有入口。单文件临时替换与模板暂存各有可借鉴的错误边界；覆盖前检查与写入之间仍需调用者处理外部并发。[Q02](#research-q02)
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-冲突检查依赖非 force、基线与现存文件，不能保证所有并发写入不覆盖。[Q03](#research-q03)
+普通保存的修改时间检测有前提，模板成功替换后还会移除旧备份。两个渠道同时写的恢复边界需用副本核对。[Q02](#research-q02)
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-核对宿主与许可，用测试工作区验证草稿及并发保存；异常回原工具。[Q04](#research-q04)
+在兼容版本上先用无真实数据的 Git 副本测试一个选区。核对草稿与渲染结果，如不一致就撤销该文件的实验改动并回到熟悉的编辑器。[Q03](#research-q03)
 
 <a id="detail-section-7"></a>
 
@@ -113,12 +114,12 @@ iframe 消息检查来源并填草稿；mtime 冲突只在特定条件触发。[
 
 **核查状态**：已检查源码。
 
-固定发布 lib 支持草稿和条件保存机制；宿主、视觉结果及许可适用未运行验证。
+固定发布包源码支持对话草稿和条件文件保存，未做宿主验收、视觉交付或多人写入测试。
 
-- 已检查：作者 README、包清单、源码路径 packages/deepseek-idesign/README.md、packages/deepseek-idesign/package.json、packages/deepseek-idesign/lib/client.js、packages/deepseek-idesign/lib/index.js 及固定范围 inventory；组件：packages/deepseek-idesign。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 packages/deepseek-idesign/lib/client.js、packages/deepseek-idesign/lib/index.js、packages/deepseek-idesign/README.md 及固定范围 inventory；组件：packages/deepseek-idesign。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：固定子组件 inventory 4 个指定扩展名文件、排除 57、错误 0；额外静态读取发布 lib，未运行 Studio 或 DSH。
-- 下一步：固定宿主及包，在隔离工作区验证消息、草稿、并发保存与退出。
+- 边界：只核查 deepseek-idesign 固定发布子包的客户端和宿主 JS、使用说明及其模板边界。
+- 下一步：固定源码阅读。建议在目标 DSH Web 的隔离副本比对草稿、文件回读和禁用后文件保留。[Q03](#research-q03)
 
 **分析版本**
 
@@ -132,9 +133,9 @@ iframe 消息检查来源并填草稿；mtime 冲突只在特定条件触发。[
 
 <a id="innovation"></a>
 
-未验证假设：显示文件基线和选区影响可减少误覆盖；须对照现有保护与实际保存。[Q05](#research-q05)
+待验证：在覆盖或换模板前展示文件差异与读取基线，可让人发现外部改动。若对照中误覆盖未降，或更慢且没有减错，停止采用该交互。[Q03](#research-q03)
 
-固定宿主及包，在隔离工作区验证消息、草稿、并发保存与退出。
+固定源码阅读。建议在目标 DSH Web 的隔离副本比对草稿、文件回读和禁用后文件保留。[Q03](#research-q03)
 
 <a id="detail-section-9"></a>
 
@@ -154,133 +155,45 @@ iframe 消息检查来源并填草稿；mtime 冲突只在特定条件触发。[
 
 **活跃度**
 
-Issue 活跃度数据暂未获取（查询日期：2026-11-01），可前往 [GitHub Issues](https://github.com/Devin-AXIS/deepseek-design/issues) 查看。
+[![Issue 未关闭 6](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=6&color=737b86&logo=github)](https://github.com/Devin-AXIS/deepseek-design/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 0](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=0&color=737b86&logo=github)](https://github.com/Devin-AXIS/deepseek-design/issues?q=is%3Aissue+created%3A2026-11-11T01%3A54%3A28.794Z..2026-12-11T01%3A54%3A28.794Z) [![近30天关闭 0](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=0&color=737b86&logo=github)](https://github.com/Devin-AXIS/deepseek-design/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-11T01%3A54%3A28.794Z..2026-12-11T01%3A54%3A28.794Z)
+
+
+
+统计日期：2026-12-11。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：iDesign 如何在 DSH 交接选区、草稿和保存，冲突保护有哪些条件？
+**插件研究总目标**：有已注册工作区的 DSH Web 用户能否用 iDesign 启动网页设计、把局部改动交给对话并安全保留可编辑文件？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 谁需要 iDesign，比普通对话和手工工具多什么？
+### Q01 · Design 视图如何把选区变成对话任务，何时仍要手工交接？
 
-**研究主题**：场景与需求、贡献与相对优势
+**研究主题**：场景与需求、功能与机制、贡献与相对优势
 
 #### 完整回答
 
-希望在 DSH 对话旁可视化调整网页、卡片等设计的用户可使用此独立 Design 包；作者描述选区、模板和工作区 HTML/CSS。基线是普通对话改文件或独立设计工具。它将视图和草稿交接到 DSH，但视觉质量、节时和真实产物未运行验证，PPT 和 Video 是其他包。
+适合在 DSH Web 对话里反复修改已有 HTML 原型局部的设计者或前端协作者。普通对话中要人工找文件、复制类名和描述选区，外部设计工具还要另行把意图和文件交给对话。这里客户端通过 conversation.view 注册 Design，按当前会话查工作区，若找不到工作区则渲染提示而非进入编辑器。进入时把工作区和会话标识交给 Studio iframe。
+
+当 iframe 发来选区请求，宿主先核对消息来源窗口、同源和消息形状，再从文件路径、元素名称、CSS 定位和限长预览生成草稿。整份文档请求给出会话项目和 manifest、入口文件及主题令牌的阅读指引。两者都调用输入框动作准备文字，依然由用户检查与发送，也依赖模型或其工具真正读取磁盘文件。定位可能因文件已变而过期，普通对话对纯文本改动仍然足够。模板、画布和局部提示属于当前设计包，幻灯片与视频是独立包，文章里提到的画布能力也未做浏览器实测。
 
 #### 证据与依据
 
-**依据 1 · 作者声明**：[packages/deepseek-idesign/README.md:19-28](https://github.com/Devin-AXIS/deepseek-design/blob/0a55f5e98a3046ed9c6d8e9f8692c99d46a9f5c2/packages/deepseek-idesign/README.md#L19-L28)
+**依据 1 · 源码核查**：[packages/deepseek-idesign/lib/client.js:32-58](https://github.com/Devin-AXIS/deepseek-design/blob/0a55f5e98a3046ed9c6d8e9f8692c99d46a9f5c2/packages/deepseek-idesign/lib/client.js#L32-L58)
 
-作者描述功能和工作区产物。
-
-<details>
-<summary>查看原文（10行）</summary>
-
-```text
-### 核心能力
-
-- 作为 DeepSeek Harness 对话中的原生 **Design** 视图运行
-- AI 对话生成、全局修改与选区级 **Ask AI**
-- 画布内文字、排版、颜色、尺寸、间距、背景、链接和图片编辑
-- 桌面与移动端预览
-- 主题与设计令牌统一控制
-- Design 模板市场
-- 保存、撤销与文件冲突检测
-- 真实 HTML、CSS 和项目文件保存在当前 Harness 工作区
-```
-
-</details>
-
-**依据 2 · 作者声明**：[packages/deepseek-idesign/README.md:54-62](https://github.com/Devin-AXIS/deepseek-design/blob/0a55f5e98a3046ed9c6d8e9f8692c99d46a9f5c2/packages/deepseek-idesign/README.md#L54-L62)
-
-作者描述交互步骤与包边界。
-
-```text
-## 使用方式
-
-1. 在项目目录中启动 DeepSeek Harness。
-2. 创建对话并打开 **Design** 视图。
-3. 点击 `+` 选择模板，或直接让 AI 创建设计。
-4. 打开编辑模式并选择画布元素进行精调。
-5. 点击 **Ask AI** 时，插件会把当前元素和文件信息填入对话草稿；确认后再由你发送。
-
-项目保存在 `design/<sessionId>/`。插件自带浏览器资源，不会安装或启动 iPolloWork 桌面端，也不会载入 PPT 或 Video Studio。
-```
-
-**依据 3 · 源码核查**：[packages/deepseek-idesign/package.json:1-27](https://github.com/Devin-AXIS/deepseek-design/blob/0a55f5e98a3046ed9c6d8e9f8692c99d46a9f5c2/packages/deepseek-idesign/package.json#L1-L27)
-
-包入口和 DSH client。
+校验消息形状后从选区关键字段生成自然语言指令。
 
 <details>
 <summary>查看原文（27行）</summary>
 
 ```text
-{
-  "name": "deepseek-idesign",
-  "version": "0.2.2",
-  "description": "iPolloWork Design Studio and its curated design templates as a native DeepSeek Harness conversation view.",
-  "type": "module",
-  "main": "lib/index.js",
-  "exports": {
-    ".": "./lib/index.js",
-    "./client": "./lib/client.js",
-    "./package.json": "./package.json"
-  },
-  "files": [
-    "lib",
-    "studio/dist",
-    "cordis.patch.yml",
-    "README.md",
-    "LICENSE"
-  ],
-  "dsh": {
-    "bundle": {
-      "patch": "./cordis.patch.yml"
-    },
-    "client": {
-      "platform": "web",
-      "inject": [
-        "@deepseek-ai/dsh-client-runtime",
-        "@deepseek-ai/dsh-client-ui-conversation"
-```
-
-</details>
-
-#### 缺口
-
-- 未运行 DSH、Studio 或打包工件
-  **影响**：无法证明宿主兼容、保存和视觉结果
-  **进一步探讨**：固定宿主与包，在隔离工作区验证草稿、冲突与回退
-
-<a id="research-q02"></a>
-
-<a id="detail-section-12"></a>
-
-### Q02 · 选区如何进入草稿，来源如何校验？
-
-**研究主题**：功能与机制、工程质量与复用
-
-#### 完整回答
-
-客户端收到 message 时检查 origin 与 iframe 来源及消息形状；Ask AI 将文件路径、定位器和目标摘要构成文本并调用 setDraft，而不是此段代码直接发送模型请求。监听器退出时移除。它支持人工确认的交接，但 iframe 内内容与用户最终修改仍需实际核对。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[packages/deepseek-idesign/lib/client.js:35-58](https://github.com/Devin-AXIS/deepseek-design/blob/0a55f5e98a3046ed9c6d8e9f8692c99d46a9f5c2/packages/deepseek-idesign/lib/client.js#L35-L58)
-
-验证请求字段并生成选区草稿。
-
-<details>
-<summary>查看原文（24行）</summary>
-
-```text
+		function isDesignStudioHostMessage(value) {
+			if (!value || typeof value !== "object") return false;
+			if (Reflect.get(value, "channel") !== "ipollowork-design-studio-host-v1") return false;
 			const type = Reflect.get(value, "type");
 			if (type === "ask-document-ai") return true;
 			if (type !== "ask-ai") return false;
@@ -309,12 +222,12 @@ Issue 活跃度数据暂未获取（查询日期：2026-11-01），可前往 [Gi
 
 </details>
 
-**依据 2 · 源码核查**：[packages/deepseek-idesign/lib/client.js:63-85](https://github.com/Devin-AXIS/deepseek-design/blob/0a55f5e98a3046ed9c6d8e9f8692c99d46a9f5c2/packages/deepseek-idesign/lib/client.js#L63-L85)
+**依据 2 · 源码核查**：[packages/deepseek-idesign/lib/client.js:63-93](https://github.com/Devin-AXIS/deepseek-design/blob/0a55f5e98a3046ed9c6d8e9f8692c99d46a9f5c2/packages/deepseek-idesign/lib/client.js#L63-L93)
 
-同源/窗口检查与 setDraft。
+会话匹配、来源筛选、草稿动作和缺失工作区的显式分支。
 
 <details>
-<summary>查看原文（23行）</summary>
+<summary>查看原文（31行）</summary>
 
 ```text
 		function createDeepSeekDesignStudioClient(options) {
@@ -340,45 +253,319 @@ Issue 活跃度数据暂未获取（查询日期：2026-11-01），可前往 [Gi
 					};
 					window.addEventListener("message", receive);
 					return () => window.removeEventListener("message", receive);
+				}, [inputActions, projectId]);
+				if (!workspace) return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
+					style: emptyStyle,
+					children: [/* @__PURE__ */ (0, react_jsx_runtime.jsxs)("strong", { children: [options.studioTitle, " needs a workspace"] }), /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", { children: "Open this conversation from a registered DeepSeek Harness workspace." })]
+				});
+				const query = new URLSearchParams({
+					workspaceId: String(workspace.workspaceId),
+					sessionId: String(sessionId)
 ```
 
 </details>
 
+**依据 3 · 源码核查**：[packages/deepseek-idesign/lib/client.js:107-121](https://github.com/Devin-AXIS/deepseek-design/blob/0a55f5e98a3046ed9c6d8e9f8692c99d46a9f5c2/packages/deepseek-idesign/lib/client.js#L107-L121)
+
+实际注册 Design 会话视图。
+
+<details>
+<summary>查看原文（15行）</summary>
+
+```text
+			return function apply(ctx) {
+				ctx.slots.inject("conversation.view", () => ctx.slots.register({
+					name: "conversation.view",
+					id: options.viewId,
+					order: 20,
+					label: options.label
+				}, StudioView));
+			};
+		}
+		const apply = createDeepSeekDesignStudioClient({
+			routeRoot: "/ipollowork-design",
+			viewId: "ipollowork-design-studio",
+			label: "Design",
+			studioTitle: "DeepSeek iDesign"
+		});
+```
+
+</details>
+
+**依据 4 · 作者声明**：[packages/deepseek-idesign/README.md:54-62](https://github.com/Devin-AXIS/deepseek-design/blob/0a55f5e98a3046ed9c6d8e9f8692c99d46a9f5c2/packages/deepseek-idesign/README.md#L54-L62)
+
+作者描述发送确认和项目位置。
+
+```text
+## 使用方式
+
+1. 在项目目录中启动 DeepSeek Harness。
+2. 创建对话并打开 **Design** 视图。
+3. 点击 `+` 选择模板，或直接让 AI 创建设计。
+4. 打开编辑模式并选择画布元素进行精调。
+5. 点击 **Ask AI** 时，插件会把当前元素和文件信息填入对话草稿；确认后再由你发送。
+
+项目保存在 `design/<sessionId>/`。插件自带浏览器资源，不会安装或启动 iPolloWork 桌面端，也不会载入 PPT 或 Video Studio。
+```
+
 #### 缺口
 
-- 未运行 DSH、Studio 或打包工件
-  **影响**：无法证明宿主兼容、保存和视觉结果
-  **进一步探讨**：固定宿主与包，在隔离工作区验证草稿、冲突与回退
+- 未做相同任务与手工输入的对照
+  **影响**：草稿是否减少错误定位、减少来回说明仍未知
+  **进一步探讨**：选同一个双列原型，比较两种方式的定位修正次数和最终差异
+
+<a id="research-q02"></a>
+
+<a id="detail-section-12"></a>
+
+### Q02 · 模板和编辑文件怎样写进工作区，冲突和半成品能否恢复？
+
+**研究主题**：功能与机制、缺陷与关键质疑、工程质量与复用
+
+#### 完整回答
+
+文件读取回传修改时间，普通保存传数字基线时才用它比较现存文件的 mtime，超过 0.5 ms 才返回冲突。没有数字基线、目标已消失或显式授权覆盖时，该分支不触发。写入先生成同目录独占临时文件，再改名替换并清理临时文件，可减少截断的单文件，但检查和改名之间没有为外部编辑器持有事务锁；二者同时认为自己持有同一基线仍可能覆盖。
+
+模板应用是另一条链。它在按操作键排队后复制到暂存目录，验证模板清单与版本，准备初始文件，再移动旧项目、装入新目录并回读；失败尝试移除新目录并复原备份，恢复改名失败会被压下后继续抛初始异常。这种目录级替换不能当作文件级混合并，成功后旧备份会被删。对外部 Agent 同时写入或进程被强行终止后的多文件状态没有获得运行证据。准备试用时应在自己的 Git 分支或独立副本使用新会话，把换模板和直接编辑视为两种不同操作。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[packages/deepseek-idesign/lib/index.js:3673-3709](https://github.com/Devin-AXIS/deepseek-design/blob/0a55f5e98a3046ed9c6d8e9f8692c99d46a9f5c2/packages/deepseek-idesign/lib/index.js#L3673-L3709)
+
+读取时间、条件检测、临时文件替换与保存回执。
+
+<details>
+<summary>查看原文（37行）</summary>
+
+```text
+async function readStudioText(input) {
+	const path = await verifiedExistingPath$1(input.root, input.requested, input.prefix, input.studioTitle);
+	const info = await stat(path);
+	if (!info.isFile()) throw new StudioHttpError(400, `${input.studioTitle} path is not a file.`);
+	if (info.size > input.maxBytes) throw new StudioHttpError(413, `${input.studioTitle} file is too large.`);
+	return {
+		path: input.requested,
+		content: await readFile(path, "utf8"),
+		bytes: info.size,
+		updatedAt: info.mtimeMs
+	};
+}
+async function writeStudioText(input) {
+	if (Buffer.byteLength(input.content) > input.maxBytes) throw new StudioHttpError(413, `${input.studioTitle} file is too large.`);
+	const path = await verifiedWritePath$1(input.root, input.requested, input.prefix, input.studioTitle);
+	const current = await stat(path).catch((error) => {
+		if (errorCode(error) === "ENOENT") return null;
+		throw error;
+	});
+	if (!input.force && input.baseUpdatedAt != null && current && Math.abs(current.mtimeMs - input.baseUpdatedAt) > .5) throw new StudioHttpError(409, input.conflictMessage ?? `${input.studioTitle} changed since it was loaded. Reload before saving.`);
+	const temporary = resolve(dirname(path), `.${basename(path)}.${randomUUID()}.tmp`);
+	try {
+		await writeFile(temporary, input.content, {
+			encoding: "utf8",
+			flag: "wx"
+		});
+		await rename(temporary, path);
+	} finally {
+		await unlink(temporary).catch(() => void 0);
+	}
+	const info = await stat(path);
+	return {
+		ok: true,
+		path: input.requested,
+		bytes: info.size,
+		updatedAt: info.mtimeMs,
+		revision: `${info.mtimeMs}-${info.size}`
+```
+
+</details>
+
+**依据 2 · 源码核查**：[packages/deepseek-idesign/lib/index.js:3852-3879](https://github.com/Devin-AXIS/deepseek-design/blob/0a55f5e98a3046ed9c6d8e9f8692c99d46a9f5c2/packages/deepseek-idesign/lib/index.js#L3852-L3879)
+
+实际复制与旧项目归档、模板一致性校验。
+
+<details>
+<summary>查看原文（28行）</summary>
+
+```text
+async function applyBundledTemplate(input) {
+	const target = resolve(input.projectsRoot, input.projectId);
+	if (!inside(input.projectsRoot, target)) throw new StudioHttpError(403, "Template target escaped the workspace.");
+	const staged = resolve(input.projectsRoot, `.${input.projectId}.${randomUUID()}.staged`);
+	const backup = resolve(input.projectsRoot, `.${input.projectId}.${randomUUID()}.replaced`);
+	return withOperationLock(input.operations, input.operationKey, async () => {
+		await mkdir(input.projectsRoot, { recursive: true });
+		let movedCurrent = false;
+		let installedNew = false;
+		try {
+			await cp(input.template.directory, staged, {
+				recursive: true,
+				errorOnExist: true
+			});
+			const stagedManifest = templateManifestV1Schema.parse(JSON.parse(await readFile(resolve(staged, "manifest.json"), "utf8")));
+			if (stagedManifest.id !== input.template.manifest.id || stagedManifest.version !== input.template.manifest.version) throw new StudioHttpError(409, "Template changed while it was being applied.");
+			if (input.prepareStaged) await input.prepareStaged(staged);
+			else await writeFile(resolve(staged, "brief.json"), "{}\n", "utf8");
+			const current = await lstat(target).catch((error) => {
+				if (errorCode(error) === "ENOENT") return null;
+				throw error;
+			});
+			if (current) {
+				if (!current.isDirectory() || current.isSymbolicLink()) throw new StudioHttpError(409, "The current Studio project path is not replaceable.");
+				await rename(target, backup);
+				movedCurrent = true;
+			}
+			await rename(staged, target);
+```
+
+</details>
+
+**依据 3 · 源码核查**：[packages/deepseek-idesign/lib/index.js:3880-3899](https://github.com/Devin-AXIS/deepseek-design/blob/0a55f5e98a3046ed9c6d8e9f8692c99d46a9f5c2/packages/deepseek-idesign/lib/index.js#L3880-L3899)
+
+安装回读及异常恢复路径，备份回滚失败未替代原异常。
+
+<details>
+<summary>查看原文（20行）</summary>
+
+```text
+			installedNew = true;
+			const result = await input.validateInstalled();
+			if (movedCurrent) await rm(backup, {
+				recursive: true,
+				force: true
+			});
+			return result;
+		} catch (error) {
+			await rm(staged, {
+				recursive: true,
+				force: true
+			});
+			if (installedNew) await rm(target, {
+				recursive: true,
+				force: true
+			});
+			if (movedCurrent) await rename(backup, target).catch(() => void 0);
+			throw error;
+		}
+	});
+```
+
+</details>
+
+**依据 4 · 源码核查**：[packages/deepseek-idesign/lib/index.js:4151-4159](https://github.com/Devin-AXIS/deepseek-design/blob/0a55f5e98a3046ed9c6d8e9f8692c99d46a9f5c2/packages/deepseek-idesign/lib/index.js#L4151-L4159)
+
+后端按字段决定是否带上数字基线和强制开关。
+
+```text
+	if (req.method === "POST" && action === "/file") {
+		const body = await requestObject(req);
+		const bodyWorkspaceId = stringField(field(body, "workspaceId"), "workspaceId");
+		const path = stringField(field(body, "path"), "path");
+		const content = field(body, "content");
+		if (typeof content !== "string") throw new StudioHttpError(400, "Missing content.");
+		const rawBaseUpdatedAt = field(body, "baseUpdatedAt");
+		sendJson(res, 200, await writeText(workspaceRoot(ctx, bodyWorkspaceId), path, content, typeof rawBaseUpdatedAt === "number" ? rawBaseUpdatedAt : null, field(body, "force") === true));
+		return;
+```
+
+#### 缺口
+
+- 同一项目的多写者与故障恢复尚未实测
+  **影响**：条件冲突检测不足以承诺任意编辑器并发安全
+  **进一步探讨**：用可丢弃副本，比较普通保存、换模板失败与备份回读后的文件清单
 
 <a id="research-q03"></a>
 
 <a id="detail-section-13"></a>
 
-### Q03 · 保存冲突检查是否无条件保护人工编辑？
+### Q03 · 谁应试用，依赖与退出成本如何，版本提示能否减少误覆盖？
 
-**研究主题**：缺陷与关键质疑、功能与机制
+**研究主题**：依赖、兼容与流程、效果与总成本、新假设与验证、采用判断
 
 #### 完整回答
 
-发布包的写入路径仅当未 force、提供 baseUpdatedAt 且目标当前存在时比较 mtime，差异超过阈值返回 409；随后写临时文件并 rename。缺基线、force 或目标不存在不触发该比较，mtime 也不是内容哈希或跨所有写入者的锁，因此不能断言并发永不覆盖。
+有 DSH Web、符合包版本范围的宿主服务和可写的注册工作区，而且愿意人工确认原型差异的人，可先以一个无真实客户数据的测试副本试用。宿主初始化要求工作区注册和 Web 路由服务，内置静态产物随包分发；模型参与是用户发出草稿之后的独立流程。首次投入是版本与许可证核查、建副本、校准运行环境；持续投入是设计差异和模型改动复核，模型实际调用量及人工工时未知。启动失败便用普通对话或独立编辑器，停止前比对原工作区与试用副本，按所需 SHA 恢复。研究未确认各候选 host 版本上的安装、许可证在项目内的解释或团队需求频率。
+
+一个待验证方案是在确认覆盖或应用模板前显示读取基线和当前文件差异摘要，加上明确的刷新操作。理由是保存响应已给版本值，现有草稿和模板操作又可能留下外部编辑窗口。以现有冲突提示作对照，在两个都能正常渲染的隔离副本中准备相同的外部文件改动，比较误覆盖件数、恢复所需操作和误拦截；若覆盖件数没降，或额外复核导致基线任务更慢且没有减错，放弃该交互。这个设想不替代底层锁，也不是现有功能。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[packages/deepseek-idesign/lib/index.js:3685-3701](https://github.com/Devin-AXIS/deepseek-design/blob/0a55f5e98a3046ed9c6d8e9f8692c99d46a9f5c2/packages/deepseek-idesign/lib/index.js#L3685-L3701)
+**依据 1 · 源码核查**：[packages/deepseek-idesign/lib/index.js:4178-4204](https://github.com/Devin-AXIS/deepseek-design/blob/0a55f5e98a3046ed9c6d8e9f8692c99d46a9f5c2/packages/deepseek-idesign/lib/index.js#L4178-L4204)
 
-条件化 mtime 冲突检查及临时文件替换。
+宿主服务需求与内置客户端静态目录挂载。
 
 <details>
-<summary>查看原文（17行）</summary>
+<summary>查看原文（27行）</summary>
 
 ```text
-async function writeStudioText(input) {
-	if (Buffer.byteLength(input.content) > input.maxBytes) throw new StudioHttpError(413, `${input.studioTitle} file is too large.`);
-	const path = await verifiedWritePath$1(input.root, input.requested, input.prefix, input.studioTitle);
-	const current = await stat(path).catch((error) => {
-		if (errorCode(error) === "ENOENT") return null;
-		throw error;
-	});
+function createDeepSeekDesignStudioPlugin(options) {
+	const runtime = {
+		...options,
+		token: randomBytes(32).toString("base64url"),
+		studioRoot: resolve(packageRoot, "studio/dist"),
+		templatesRoot: resolve(packageRoot, "lib/templates"),
+		templatePromise: null,
+		operations: /* @__PURE__ */ new Map()
+	};
+	return {
+		inject: ["webServer", "workspaceRegistry"],
+		apply(ctx) {
+			ctx.effect(() => ctx.webServer.register({
+				kind: "prefix",
+				path: runtime.routeRoot,
+				handler: async (req, res) => {
+					try {
+						const url = new URL(req.url ?? runtime.routeRoot, "http://localhost");
+						if (url.pathname.startsWith(`${runtime.routeRoot}/api`)) await handleApi(runtime, ctx, req, res, url);
+						else if (url.pathname === `${runtime.routeRoot}/studio` || url.pathname.startsWith(`${runtime.routeRoot}/studio/`)) await handleStudioStatic({
+							routeRoot: runtime.routeRoot,
+							studioRoot: runtime.studioRoot,
+							token: runtime.token,
+							tokenPlaceholder: "__IPOLLOWORK_DESIGN_STUDIO_TOKEN_VALUE__",
+							res,
+							url
+						});
+```
+
+</details>
+
+**依据 2 · 源码核查**：[packages/deepseek-idesign/lib/client.js:87-104](https://github.com/Devin-AXIS/deepseek-design/blob/0a55f5e98a3046ed9c6d8e9f8692c99d46a9f5c2/packages/deepseek-idesign/lib/client.js#L87-L104)
+
+缺工作区时无编辑器，启用时关联工作区与会话。
+
+<details>
+<summary>查看原文（18行）</summary>
+
+```text
+				if (!workspace) return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
+					style: emptyStyle,
+					children: [/* @__PURE__ */ (0, react_jsx_runtime.jsxs)("strong", { children: [options.studioTitle, " needs a workspace"] }), /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", { children: "Open this conversation from a registered DeepSeek Harness workspace." })]
+				});
+				const query = new URLSearchParams({
+					workspaceId: String(workspace.workspaceId),
+					sessionId: String(sessionId)
+				});
+				return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("section", {
+					style: shellStyle,
+					"aria-label": `iPolloWork ${options.studioTitle}`,
+					children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("iframe", {
+						ref: iframeRef,
+						title: `iPolloWork ${options.studioTitle}`,
+						src: `${options.routeRoot}/studio/?${query.toString()}`,
+						style: frameStyle,
+						sandbox: "allow-downloads allow-forms allow-modals allow-popups allow-same-origin allow-scripts"
+					})
+```
+
+</details>
+
+**依据 3 · 源码核查**：[packages/deepseek-idesign/lib/index.js:3692-3709](https://github.com/Devin-AXIS/deepseek-design/blob/0a55f5e98a3046ed9c6d8e9f8692c99d46a9f5c2/packages/deepseek-idesign/lib/index.js#L3692-L3709)
+
+现有冲突条件与回执中的版本信息。
+
+<details>
+<summary>查看原文（18行）</summary>
+
+```text
 	if (!input.force && input.baseUpdatedAt != null && current && Math.abs(current.mtimeMs - input.baseUpdatedAt) > .5) throw new StudioHttpError(409, input.conflictMessage ?? `${input.studioTitle} changed since it was loaded. Reload before saving.`);
 	const temporary = resolve(dirname(path), `.${basename(path)}.${randomUUID()}.tmp`);
 	try {
@@ -389,183 +576,49 @@ async function writeStudioText(input) {
 		await rename(temporary, path);
 	} finally {
 		await unlink(temporary).catch(() => void 0);
+	}
+	const info = await stat(path);
+	return {
+		ok: true,
+		path: input.requested,
+		bytes: info.size,
+		updatedAt: info.mtimeMs,
+		revision: `${info.mtimeMs}-${info.size}`
 ```
 
 </details>
 
-**依据 2 · 作者声明**：[packages/deepseek-idesign/README.md:64-69](https://github.com/Devin-AXIS/deepseek-design/blob/0a55f5e98a3046ed9c6d8e9f8692c99d46a9f5c2/packages/deepseek-idesign/README.md#L64-L69)
+**依据 4 · 作者声明**：[packages/deepseek-idesign/README.md:30-44](https://github.com/Devin-AXIS/deepseek-design/blob/0a55f5e98a3046ed9c6d8e9f8692c99d46a9f5c2/packages/deepseek-idesign/README.md#L30-L44)
 
-作者说明保存与消息边界。
-
-```text
-## 数据边界
-
-- 只访问 DeepSeek Harness 已注册工作区中的 `design/` 目录。
-- Studio iframe 使用进程级随机令牌并校验同源消息。
-- 写入带冲突检查并采用原子替换。
-- **Ask AI** 只准备草稿，不会自动发送消息。
-```
-
-#### 缺口
-
-- 未运行 DSH、Studio 或打包工件
-  **影响**：无法证明宿主兼容、保存和视觉结果
-  **进一步探讨**：固定宿主与包，在隔离工作区验证草稿、冲突与回退
-
-<a id="research-q04"></a>
-
-<a id="detail-section-14"></a>
-
-### Q04 · 兼容与许可如何限制采用？
-
-**研究主题**：依赖、兼容与流程、效果与总成本、采用判断
-
-#### 完整回答
-
-包声明 DSH Web client、workspace 与 host peer 版本范围小于 0.2.0；实际安装的宿主和构建产物仍须核对。先核对完整许可证及包来源，在测试工作区验证草稿、并发保存与回退；冲突无法确认或超出许可时停止并回原设计工具。当前子目录统计 4 个指定扩展名文件、57 项生成/资源排除，实际检查发布 lib，但不把它当完整源码覆盖。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[packages/deepseek-idesign/package.json:19-27](https://github.com/Devin-AXIS/deepseek-design/blob/0a55f5e98a3046ed9c6d8e9f8692c99d46a9f5c2/packages/deepseek-idesign/package.json#L19-L27)
-
-DSH client 接入声明。
-
-```text
-  "dsh": {
-    "bundle": {
-      "patch": "./cordis.patch.yml"
-    },
-    "client": {
-      "platform": "web",
-      "inject": [
-        "@deepseek-ai/dsh-client-runtime",
-        "@deepseek-ai/dsh-client-ui-conversation"
-```
-
-**依据 2 · 源码核查**：[packages/deepseek-idesign/package.json:50-56](https://github.com/Devin-AXIS/deepseek-design/blob/0a55f5e98a3046ed9c6d8e9f8692c99d46a9f5c2/packages/deepseek-idesign/package.json#L50-L56)
-
-peer 版本范围。
-
-```text
-  "peerDependencies": {
-    "@deepseek-ai/cordis": "^4.0.1",
-    "@deepseek-ai/dsh-client-runtime": ">=0.0.1-rc.1 <0.2.0-0",
-    "@deepseek-ai/dsh-client-ui-conversation": ">=0.0.1-rc.1 <0.2.0-0",
-    "@deepseek-ai/dsh-host-webserver": ">=0.0.1-rc.1 <0.2.0-0",
-    "@deepseek-ai/dsh-workspace": ">=0.0.1-rc.1 <0.2.0-0",
-    "react": "^18.2.0"
-```
-
-**依据 3 · 作者声明**：[packages/deepseek-idesign/README.md:64-73](https://github.com/Devin-AXIS/deepseek-design/blob/0a55f5e98a3046ed9c6d8e9f8692c99d46a9f5c2/packages/deepseek-idesign/README.md#L64-L73)
-
-数据边界与上游贡献路径。
+作者的 Web 启动和界面入口条件。
 
 <details>
-<summary>查看原文（10行）</summary>
+<summary>查看原文（15行）</summary>
 
-```text
-## 数据边界
+````text
+## 安装并启动
 
-- 只访问 DeepSeek Harness 已注册工作区中的 `design/` 目录。
-- Studio iframe 使用进程级随机令牌并校验同源消息。
-- 写入带冲突检查并采用原子替换。
-- **Ask AI** 只准备草稿，不会自动发送消息。
-
-## 参与贡献
-
-请在 [`deepseek-design`](https://github.com/Devin-AXIS/deepseek-design) 仓库的 `source/plugins/deepseek-idesign` 下提交适配器改动。合并后的修改会作为可审查 PR 回到 iPolloWork 主库，并在上游合并后重新构建、同步和发布。
+```sh
+npx @deepseek-ai/dsh plugin --profile web add deepseek-idesign
+npx @deepseek-ai/dsh web
 ```
+
+如果已经安装 `dsh`，可使用：
+
+```sh
+dsh plugin --profile web add deepseek-idesign
+dsh web
+```
+
+DeepSeek Harness Web 界面默认运行在 [http://127.0.0.1:3080](http://127.0.0.1:3080)。打开对话后选择 **Design**，即可进入 Studio。
+````
 
 </details>
 
 #### 缺口
 
-- 未运行 DSH、Studio 或打包工件
-  **影响**：无法证明宿主兼容、保存和视觉结果
-  **进一步探讨**：固定宿主与包，在隔离工作区验证草稿、冲突与回退
-
-<a id="research-q05"></a>
-
-<a id="detail-section-15"></a>
-
-### Q05 · 如何验证跨 AI 与人工编辑交接？
-
-**研究主题**：新假设与验证、工程质量与复用
-
-#### 完整回答
-
-未验证假设：在草稿提交和保存前显示文件基线、受影响元素及冲突状态，可减少误覆盖。已有同源消息检查、setDraft 和条件 mtime 保护是反证；增加提示不构成锁。以同大小编辑、并发保存、force 与缺基线样本对照现有流程，测覆盖率、误报、恢复时间和视觉保真；无改善则否定。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[packages/deepseek-idesign/lib/client.js:63-85](https://github.com/Devin-AXIS/deepseek-design/blob/0a55f5e98a3046ed9c6d8e9f8692c99d46a9f5c2/packages/deepseek-idesign/lib/client.js#L63-L85)
-
-已有来源校验与草稿。
-
-<details>
-<summary>查看原文（23行）</summary>
-
-```text
-		function createDeepSeekDesignStudioClient(options) {
-			function StudioView({ sessionId, useWorkspaces, inputActions }) {
-				const iframeRef = react.useRef(null);
-				const workspace = useWorkspaces((state) => state.items.find((item) => item.sessionIds.includes(sessionId)));
-				const projectId = `${String(sessionId)}${options.projectSuffix ?? ""}`;
-				react.useEffect(() => {
-					const receive = (event) => {
-						if (event.origin !== window.location.origin || event.source !== iframeRef.current?.contentWindow) return;
-						if (!isDesignStudioHostMessage(event.data)) return;
-						if (event.data.type === "ask-document-ai") {
-							inputActions.setDraft([
-								`Help me improve the current ${options.studioTitle} document.`,
-								`Project: design/${projectId}`,
-								"Read manifest.json, then read its entry file and linked design-tokens.css before editing.",
-								"Preserve the existing structure unless I request a redesign.",
-								"My requested change:"
-							].join("\n"));
-							return;
-						}
-						inputActions.setDraft(designStudioAskAiPrompt(event.data.request));
-					};
-					window.addEventListener("message", receive);
-					return () => window.removeEventListener("message", receive);
-```
-
-</details>
-
-**依据 2 · 源码核查**：[packages/deepseek-idesign/lib/index.js:3685-3701](https://github.com/Devin-AXIS/deepseek-design/blob/0a55f5e98a3046ed9c6d8e9f8692c99d46a9f5c2/packages/deepseek-idesign/lib/index.js#L3685-L3701)
-
-已有条件冲突检查和替换。
-
-<details>
-<summary>查看原文（17行）</summary>
-
-```text
-async function writeStudioText(input) {
-	if (Buffer.byteLength(input.content) > input.maxBytes) throw new StudioHttpError(413, `${input.studioTitle} file is too large.`);
-	const path = await verifiedWritePath$1(input.root, input.requested, input.prefix, input.studioTitle);
-	const current = await stat(path).catch((error) => {
-		if (errorCode(error) === "ENOENT") return null;
-		throw error;
-	});
-	if (!input.force && input.baseUpdatedAt != null && current && Math.abs(current.mtimeMs - input.baseUpdatedAt) > .5) throw new StudioHttpError(409, input.conflictMessage ?? `${input.studioTitle} changed since it was loaded. Reload before saving.`);
-	const temporary = resolve(dirname(path), `.${basename(path)}.${randomUUID()}.tmp`);
-	try {
-		await writeFile(temporary, input.content, {
-			encoding: "utf8",
-			flag: "wx"
-		});
-		await rename(temporary, path);
-	} finally {
-		await unlink(temporary).catch(() => void 0);
-```
-
-</details>
-
-#### 缺口
-
-- 未运行 DSH、Studio 或打包工件
-  **影响**：无法证明宿主兼容、保存和视觉结果
-  **进一步探讨**：固定宿主与包，在隔离工作区验证草稿、冲突与回退
+- 没有同版本宿主实测与当事人计时
+  **影响**：可控试用建议不承诺安装或效益
+  **进一步探讨**：以实际需采用的 DSH 版本验证入口、草稿、修改结果和禁用后的文件回读
 
 [返回分类](../../views/categories/CONTENT-CREATION.md) · [返回首页](../../../README.md)

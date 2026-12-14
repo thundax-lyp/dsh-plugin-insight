@@ -91,6 +91,7 @@
 | [DSH Video Lens](#plugin-1338640495-root) | 将本地视频抽样、可选转写和视觉问答接入 DSH | [Q04](../../plugins/dundunhan--dsh-video-lens/INSIGHT.md#research-q04) 只用虚构短片验收抽样、时间和传输。 |
 | [DSH Web Search Pro](#plugin-1333320049-root) | 以按需动作和有出处的证据包组织多来源搜索 | [Q04](../../plugins/anweat--dsh-web-search-pro/INSIGHT.md#research-q04) 公开来源起步，对照规则和远程评分。 |
 | [DSH Web Tools](#plugin-1335219884-root) | 为 DeepSeek Harness 提供多来源网页搜索与抓取，支持可配置后备链及 X、小红书原生访问。 | 仅在隔离 Profile 测普通双源与单源。 |
+| [DSH Workflow Canvas](#plugin-1464899108-root) | 在 DSH 侧栏编辑工作流图，调度并行子代理、条件分支、有限重试，并通过主会话接收结果。 | 从独立 profile 的两路只读资料核对开始，明确最终合并是谁负责；查看原生子会话直到状态一致。 |
 | [DSH Zotero](#plugin-1334739972-root) | 将 Zotero 本地文库的检索、原文片段定位与受控修改接入 DSH。 | 已经在 Zotero 管理资料且经常验证引用的研究者，可以对一份核心组件只读的公开副本做证据片段对照。 |
 | [DSH Zotero](#plugin-1409970706-root) | 在 DSH 浏览 Zotero 文献与 PDF，检索并引用摘录、笔记、标注和出处到会话。 | [Q04](../../plugins/peijiping--dsh-plugin-zotero/INSIGHT.md#research-q04) 用两篇公开论文检查每项出处，保存手工页码退路。 |
 | [DSH 插件周榜面板](#plugin-1400385991-packages-dsh-weekly-panel) | 在 DSH 侧栏查看插件周榜、免费模型摘要与推荐，并复制安装命令。 | [Q04](../../plugins/514006234--dsh-weekly-check--packages-dsh-weekly-panel/INSIGHT.md#research-q04) 先只看摘要和来源，再决定是否复制命令。 |
@@ -101,6 +102,7 @@
 | [dsh-antigravity-auth](#plugin-1341349497-root) | 在 DeepSeek Harness 本地管理 Antigravity OAuth 账号，并接入模型、搜索、图片与实验性视频能力。 | [Q04](../../plugins/suntianc--dsh-antigravity-auth/INSIGHT.md#research-q04) 当前先观察接线与本地设置。 |
 | [dsh-artifact](#plugin-1335079681-root) | 在 DSH 对话中渲染交互式 ECharts 图表、Mermaid 图和自定义 HTML 卡片，并可下载部分画布。 | [Q05](../../plugins/sumarilkkxx--dsh-artifact/INSIGHT.md#research-q05) 先用独立 Web profile 和公开表格试做纯声明式图，核对真实画布与输出文件；发现出图错误时回退数据表或图源。 |
 | [dsh-better-deepseek](#plugin-1334388245-root) | 为 Better DeepSeek 浏览器扩展提供 DeepSeek Harness 会话控制与事件桥接。 | [Q04](../../plugins/edgetype--dsh-better-deepseek/INSIGHT.md#research-q04) 真实任务保留原生界面，只有隔离验收能证实无交叉事件和控制后再评估。 |
+| [dsh-builtin-browser](#plugin-1334400504-root) | 在 DSH 中提供侧栏浏览、页面引用、后台浏览任务及可选人工接手与远程观看。 | 先用不登录的公开任务验收引用归属和退出，再决定是否引入其他浏览载体。 |
 | [dsh-chinese-traditional-wisdom-skill](#plugin-1335061439-root) | 将玄枢传统文化 Skill、本地 TypeScript 计算和结构化事实核验资源封装进 DSH。 | 先阅读Skill和RULES，把目标限定为文化学习或核验流程研究；优先用不含个人身份的公开fixture查一个已有verifier的工具。 |
 | [dsh-codevault](#plugin-1359423472-root) | 把源码阅读认识按仓库/文件/符号合并为Markdown对象卡，以JSONL保存条目并可选关联本地vault。 | 单人单写者独立备份档案可试用，vaultDir先不配置；广泛vault读取前优先修边界。 |
 | [dsh-deep-research](#plugin-1324772199-root) | 基于 DeepSeek Harness 工作流编排子题研究、补证、综合报告和可选审阅。 | [Q03](../../plugins/omdsh-dev--dsh-deep-research/INSIGHT.md#research-q03) 在隔离 profile 小范围观察，按 [Q02](../../plugins/omdsh-dev--dsh-deep-research/INSIGHT.md#research-q02) 逐题核对覆盖。 |
@@ -162,6 +164,7 @@
 | [Hanai Worth 值见](#plugin-1334675451-root) | 将行情快照、研究会话与可校验报告归档集中在独立 DSH 工作台 | [Q04](../../plugins/hancao97--hanai-investment-dsh/INSIGHT.md#research-q04) 用虚构历史材料确认缓存、封存与迁移。 |
 | [hello-dsh](#plugin-1333303761-root) | 提供中文 DSH 入门教程、示例 Skill 和最小代码插件。 | [Q03](../../plugins/pingfanfan--hello-dsh/INSIGHT.md#research-q03) 先用临时环境和单个固定示例。 |
 | [hn](#plugin-1211255316-root) | 在终端浏览 Hacker News 故事和评论，并提供可选翻译。 | [Q03](../../plugins/heartleo--hn-cli/INSIGHT.md#research-q03) 先用公开帖子并核模型端点；内容不全或不接受外发时返回网页和原文。 |
+| [Horon Harness](#plugin-1280301451-root) | 给 DSH 提供 Horon 记忆命令和会话挂钩，可读取既有笔记并根据上下文显示提醒。 | 当前保留原笔记流程，只在隔离配置观察显式查询。 |
 | [Idea2Paper for DSH](#plugin-1190567416-integrations-dsh) | 在 DSH 中持续运行研究项目、计算实验、编写论文，并以独立评审和版本检查约束交付。 | 先在专用Linux/DSH profile中用本地Docker核对一个结果可人工复算的小任务，不立即接集群或昂贵外部服务。 |
 | [Jacobian](#plugin-1309745037-root) | 为 Agent 提供可搜索的数学操作、执行结果和类型化接口。 | [Q03](../../plugins/morluto--jacobian/INSIGHT.md#research-q03) 先检查后端和操作合同，以已知题及独立方法对照；结果不完整或不一致则停止依赖。 |
 | [KRouter](#plugin-1341648244-root) | 让多个编程Agent共享Markdown记忆，通过DSH七个查询工具提供canonical路由、分层全文召回、弱匹配拒答和来源收据。 | 有条件试用lookup-only。 |
@@ -1481,6 +1484,22 @@
 
 [查看完整分析](../../plugins/a3boy--dsh-web-tools/INSIGHT.md) · [返回表格](#category-index)
 
+<a id="plugin-1464899108-root"></a>
+
+## [DSH Workflow Canvas](../../plugins/wasabi2575--dsh-workflow-canvas/INSIGHT.md)
+
+[![GitHub ★ 49](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=49&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Wasabi2575/dsh-workflow-canvas) [![npm 30d 12,212](https://img.shields.io/static/v1?label=npm+30d&message=12%2C212&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-workflow-canvas) [![最新发布 2026-12-03](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-03&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-workflow-canvas)
+
+> **用途**：已经在同一 DSH 会话重复派发资料核对的人，可以为两路只读工作定好依赖并汇总。
+
+> **亮点**：在模型与子代理仍由宿主执行的情况下，留存依赖、并行结果、条件和局部重跑边界。[Q01](../../plugins/wasabi2575--dsh-workflow-canvas/INSIGHT.md#research-q01)[Q02](../../plugins/wasabi2575--dsh-workflow-canvas/INSIGHT.md#research-q02)
+
+> **思考**：停止返回和后台收尾分开，画布可保存但暂停中的执行缺少磁盘续跑状态。[Q03](../../plugins/wasabi2575--dsh-workflow-canvas/INSIGHT.md#research-q03)
+
+> **建议**：给复用回执附上对应输入版本和失效原因，可能减少误用旧证据。[Q04](../../plugins/wasabi2575--dsh-workflow-canvas/INSIGHT.md#research-q04)
+
+[查看完整分析](../../plugins/wasabi2575--dsh-workflow-canvas/INSIGHT.md) · [返回表格](#category-index)
+
 <a id="plugin-1334739972-root"></a>
 
 ## [DSH Zotero](../../plugins/vncntvx--dsh-zotero/INSIGHT.md)
@@ -1640,6 +1659,22 @@
 > **建议**：[Q04](../../plugins/edgetype--dsh-better-deepseek/INSIGHT.md#research-q04) 将订阅和控制统一绑定身份与会话，可能保留浏览器接线并阻断串流。
 
 [查看完整分析](../../plugins/edgetype--dsh-better-deepseek/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1334400504-root"></a>
+
+## [dsh-builtin-browser](../../plugins/wqty123--dsh-browser/INSIGHT.md)
+
+[![GitHub ★ 224](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=224&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/wqty123/dsh-browser) [![npm 30d 32,295](https://img.shields.io/static/v1?label=npm+30d&message=32%2C295&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-builtin-browser) [![最新发布 2026-12-04](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-04&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-builtin-browser)
+
+> **用途**：需要在 DSH 中反复浏览公开资料并保留引用出处的用户。
+
+> **亮点**：引用消费绑定会话，连续浏览任务在宿主有独立进度和交付检查，减少人工搬运与去重。[Q01](../../plugins/wqty123--dsh-browser/INSIGHT.md#research-q01) [Q03](../../plugins/wqty123--dsh-browser/INSIGHT.md#research-q03)
+
+> **思考**：载体支持需逐项确认。观看可能显示敏感画面，持久日志与完成后的真实交付文件应分别核对。[Q02](../../plugins/wqty123--dsh-browser/INSIGHT.md#research-q02) [Q03](../../plugins/wqty123--dsh-browser/INSIGHT.md#research-q03)
+
+> **建议**：并列展示会话归属、载体和任务产物状态，可能减少误引用和错窗口接手。[Q04](../../plugins/wqty123--dsh-browser/INSIGHT.md#research-q04)
+
+[查看完整分析](../../plugins/wqty123--dsh-browser/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1335061439-root"></a>
 
@@ -2617,6 +2652,22 @@
 
 [查看完整分析](../../plugins/heartleo--hn-cli/INSIGHT.md) · [返回表格](#category-index)
 
+<a id="plugin-1280301451-root"></a>
+
+## [Horon Harness](../../plugins/dataojitori--horon/INSIGHT.md)
+
+[![GitHub ★ 247](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=247&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Dataojitori/horon) [![npm 30d 1,484](https://img.shields.io/static/v1?label=npm+30d&message=1%2C484&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/horon-harness) [![最新发布 2026-12-08](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-08&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/horon-harness)
+
+> **用途**：跨多个 DSH 会话反复引用本人控制的公开项目笔记，希望快速带回约定并能查到来源。
+
+> **亮点**：将跨会话的本机记忆工具与提醒接到 DSH 会话，保持不同事件的独立入口。[Q01](../../plugins/dataojitori--horon/INSIGHT.md#research-q01)[Q02](../../plugins/dataojitori--horon/INSIGHT.md#research-q02)
+
+> **思考**：网关失效会继续原宿主流程，挂钩能接触较广的会话和工具输入，不能用作默认隔离保护。[Q02](../../plugins/dataojitori--horon/INSIGHT.md#research-q02)
+
+> **建议**：给记忆和规则反馈标注来源与触发模式，可能减少把自动上下文误认为用户已确认事实。[Q04](../../plugins/dataojitori--horon/INSIGHT.md#research-q04)
+
+[查看完整分析](../../plugins/dataojitori--horon/INSIGHT.md) · [返回表格](#category-index)
+
 <a id="plugin-1190567416-integrations-dsh"></a>
 
 ## [Idea2Paper for DSH](../../plugins/kaust-ark--ark--integrations-dsh/INSIGHT.md)
@@ -3485,4 +3536,4 @@
 
 ## 更新时间
 
-2026-12-10
+2026-12-11

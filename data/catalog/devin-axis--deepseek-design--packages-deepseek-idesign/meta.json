@@ -1,65 +1,44 @@
 {
     "repository": "Devin-AXIS/deepseek-design",
     "repository_id": 1335095892,
-    "captured_at": "2026-11-01T09:18:30.076Z",
-    "window_start": "2026-10-02T09:18:30.076Z",
-    "stars": 1661,
-    "pushed_at": "2026-10-30T09:20:44Z",
+    "captured_at": "2026-12-11T01:54:28.794Z",
+    "window_start": "2026-11-11T01:54:28.794Z",
+    "stars": 2238,
+    "pushed_at": "2026-11-28T03:42:30Z",
     "issues": {
-        "open": null,
-        "closed": null,
-        "created_30d": null,
-        "closed_30d": null,
-        "updated_30d": null
+        "open": 6,
+        "closed": 0,
+        "created_30d": 0,
+        "closed_30d": 0,
+        "updated_30d": 0
     },
-    "errors": [
-        {
-            "target": "open",
-            "message": "GitHub request failed for search/issues?q=repo%3ADevin-AXIS%2Fdeepseek-design%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID D070:3A58EC:1685ED:190569:6AE70415 and timestamp 2026-11-01 09:19:18 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "closed",
-            "message": "GitHub request failed for search/issues?q=repo%3ADevin-AXIS%2Fdeepseek-design%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID D0AA:A86E9:15EBC1:1862C1:6AE70417 and timestamp 2026-11-01 09:19:19 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "created_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3ADevin-AXIS%2Fdeepseek-design%20is%3Aissue%20created%3A2026-10-02T09%3A18%3A30.076Z..2026-11-01T09%3A18%3A30.076Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID D0E6:267D27:1583CE:180134:6AE70418 and timestamp 2026-11-01 09:19:20 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "closed_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3ADevin-AXIS%2Fdeepseek-design%20is%3Aissue%20is%3Aclosed%20closed%3A2026-10-02T09%3A18%3A30.076Z..2026-11-01T09%3A18%3A30.076Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID D120:D4775:15F394:1873CA:6AE70419 and timestamp 2026-11-01 09:19:21 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "updated_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3ADevin-AXIS%2Fdeepseek-design%20is%3Aissue%20updated%3A2026-10-02T09%3A18%3A30.076Z..2026-11-01T09%3A18%3A30.076Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID D14C:18DDEC:13D822:164B89:6AE7041A and timestamp 2026-11-01 09:19:23 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        }
-    ],
+    "errors": [],
     "archived": false,
     "git_cache": {
-        "captured_at": "2026-11-01T06:52:54.214Z",
+        "captured_at": "2026-12-10T03:49:43.311Z",
         "source_repository": "thundax-lyp/dsh-plugin-meta",
         "path": "data/GIT-META.jsonl",
         "errors_path": "data/GIT-ERRORS.jsonl",
-        "commit_sha": "e516f5be7e2f7ff8db48c971647e2f477431d394",
-        "blob_sha": "90647688e043f3e8cb48336310b10dfa141e2dc1",
-        "errors_blob_sha": "ac6cffe6189fff0ecceed3b66bd3d9efa3b397b7",
+        "commit_sha": "8823b1eb895baa6df311b2cdc0fb30d3e8d3b59e",
+        "blob_sha": "5eee21a3d63a9eeeb6661f12ccbab5e405767742",
+        "errors_blob_sha": "4dc55f167ffe24a143d3e7a7695bcb6f97062831",
         "latest_error": null
     },
     "npm": {
         "package_name": "deepseek-idesign",
-        "captured_at": "2026-11-01T00:10:01.346Z",
-        "window_start": "2026-10-02",
-        "window_end": "2026-10-31",
-        "downloads_30d": 2432,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-02:2026-10-31/deepseek-idesign",
+        "captured_at": "2026-12-09T21:11:00.353Z",
+        "window_start": "2026-11-09",
+        "window_end": "2026-12-08",
+        "downloads_30d": 3136,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-09:2026-12-08/deepseek-idesign",
         "error": null,
         "publication": {
             "first_published_at": "2026-08-15T11:26:28.550Z",
-            "captured_at": "2026-11-01T00:10:01.346Z",
+            "captured_at": "2026-12-09T21:11:00.353Z",
             "source_url": "https://registry.npmjs.org/deepseek-idesign",
             "error": null,
-            "latest_version": "0.2.2",
-            "latest_published_at": "2026-08-15T15:20:31.282Z",
+            "latest_version": "1.0.0-beta.30",
+            "latest_published_at": "2026-11-16T07:55:38.841Z",
             "latest_error": null
         }
     }

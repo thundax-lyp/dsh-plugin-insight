@@ -26,6 +26,7 @@
 | [@pbfuzz/dsh-kanalyzer](#plugin-1227673478-packages-dsh-kanalyzer) | 为 DSH 提供 C/C++ LLVM bitcode 准备、KAMain 静态可达分析及调用关系查询。 | 先在可信小项目核对一条已知路径；没有距离时保留未知并使用动态覆盖。 |
 | [@pbfuzz/dsh-pbfuzz](#plugin-1227673478-packages-dsh-pbfuzz) | 为 DSH 提供定向 fuzz 的计划、生成、执行、复盘与触发证据报告。 | 在隔离授权的教学项目上先检查一次构建、停止和独立回放；不满足时回手工 harness。 |
 | [7d-code-reviewer](#plugin-1336021761-root) | 一个注册到 DSH skills 的模板驱动代码审查 Skill，要求模型输出分级问题、评分与文字/HTML 报告。 | 以小范围 diff 试用，人工核行号/复现与 HTML 安全；避免分数代替审查结论。 |
+| [AceFlow for DSH](#plugin-1266218243-dsh-plugin) | 为 DSH 提供角色协作、任务看板及需要审阅的 LangX 或 YAML 状态机工作流。 | 从隔离的普通文档任务做两个角色的依赖和审阅。 |
 | [Aegis](#plugin-1225840521-root) | 一套供 AI 编程助手使用的工程方法包，在 DeepSeek Harness 中提供任务路由和按需加载的工程 Skill。 | [Q04](../../plugins/ganyuanran--aegis/INSIGHT.md#research-q04) 在隔离 profile 选一道可逆、以前漏过核验的缺陷修复。 |
 | [Agent Crop](#plugin-1457507582-root) | 在本地记录 DSH 会话的任务、用时和工具事件，提供提醒、复盘和改进台账。 | 只在隔离的无敏感工作试用，先确认记录的短文本、触发提醒和时间口径，不能用显示的时间替代成果验收。 |
 | [Agent Handoff Skill](#plugin-1230123793-root) | 为多种编码 Agent 建立仓库级交接文件，并辅助初始化、维护和归档。 | 先用测试仓库预览，核对规则差异后再试一次新会话。 |
@@ -164,6 +165,7 @@
 | [DSH Integration Settings](#plugin-1429103083-root) | 为 DSH 设置增加 MCP JSON 导入、网关配置及模型清单和思考档位的预览同步。 | 有可信固定产物、熟悉 profile 且能逐文件恢复的管理员，可以先在隔离副本手动试一组 MCP 或单网关配置，保持定时关闭。 |
 | [DSH iOS](#plugin-1339882322-root) | 在 macOS/Xcode 侧为 DSH 提供模拟器与 USB 测试 iPhone 的构建、观察和输入工具，并在会话中显示可交互实时画面。 | 自有小App模拟器先测，真机独立授权/签名/恢复，失败核状态，见 [Q03](../../plugins/zseven-w--dsh-ios/INSIGHT.md#research-q03)。 |
 | [DSH Kanban](#plugin-1340294768-root) | 在 DeepSeek Harness 中提供看板和工作流阶段、任务成果及人工审阅。 | [Q04](../../plugins/alpacachen--dsh-kanban/INSIGHT.md#research-q04) 限虚构两阶段试用，要求核实实际用户与附件。 |
+| [DSH Leader Agent](#plugin-1430878890-root) | 在 DSH 项目中使用 Leader、Worker 会话和任务卡片进行派工、查看进度与接收回报。 | 从两个独立的只读文档任务练习。 |
 | [DSH Lighthouse](#plugin-1422364992-root) | 汇总作品的本地、GitHub、市场与 npm 状态，并生成观察面板和报告。 | [Q05](../../plugins/7gzgn--dsh-lighthouse/INSIGHT.md#research-q05) 建议先观察并在隔离公开名册下核对接口、数据及文件恢复；监听范围或来源不明时回到官方页面。 |
 | [DSH Live Stats](#plugin-1335248751-packages-dsh-live-stats) | 为 DSH Web 提供流式输入输出用量估计和生成速度显示。 | 用中文、代码和一个故障回合作隔离对照，观察实时速率与实际时间。 |
 | [DSH Local AI](#plugin-1336545880-root) | 把 Ollama 等本机模型接入 DSH，提供模型查看与可选的自动路由。 | [Q03](../../plugins/perrylink--dsh-local-ai/INSIGHT.md#research-q03) 先核本机状态，再用公开任务比较真实出口。 |
@@ -212,6 +214,7 @@
 | [DSH Skill Hub](#plugin-1334303719-root) | 在 DSH 中浏览、筛查、安装、更新和恢复本地 Skill。 | [Q04](../../plugins/cheshireez--dsh-skill-hub/INSIGHT.md#research-q04) 只建议先用自控固定来源完成单个试验并核对文件。 |
 | [DSH Skills Manager](#plugin-1334830521-root) | 在 DeepSeek Harness 中管理用户、项目和预设技能，支持仓库来源、标签、更新与回收。 | 只对已获授权的本地技能在隔离 Profile 试一次更新和恢复；实际 Agent 所见和文件记录对不上时先保全备份。 |
 | [DSH Soul](#plugin-1431748006-root) | 为 DSH 维护按项目读取的本地会话记忆与原文索引，提供独立图压缩和可选演化。 | 在独立 profile 使用非敏感任务，仅开启默认记忆并核对项目边界。 |
+| [DSH STM32 固件工具](#plugin-1429667106-root) | 把 STM32 设备信息、工程生成、配置修改、构建和硬件调试接入 DSH。 | 先对工程副本做配置和纯离线构建，核对最终报告再决定是否使用后续设备能力。 |
 | [DSH Subagent](#plugin-1425006726-root) | 将本机外部 CLI 注册为 DSH 子代理后端，支持调度、进度及模型回退。 | [Q04](../../plugins/1373700184--dsh-subagent/INSIGHT.md#research-q04) 先检查后端权限、工作目录与费用；不能接受默认绕过审批时不要启动相应后端。 |
 | [DSH Submodel](#plugin-1439981016-root) | 给 DSH 官方子代理加模型选择与受限故障转接。 | 对照无副作用公开摘要，在实际回执上判断成本和质量。 |
 | [DSH Super Code](#plugin-1367482095-root) | 为 DSH 编码任务提供专家委派、分层记忆与删除保护。 | 隔离试用、限定分工并独立检查 diff 和测试；审批或版本异常即停止。 |
@@ -491,7 +494,7 @@
 | [Matt Skills Deck](#plugin-1336488925-root) | 在 DSH 中提供内置工程 Skill、工作区任务面板和工单交接，支持不同 Tracker 后端。 | 先用隔离 Profile 和只读测试仓库验证一个工单交接，发现引用或权限不一致就回到原 Tracker。 |
 | [MC Mods Dev Bridge](#plugin-1426070939-root) | 驱动真实 Minecraft 服务端与客户端运行场景 JSON，采集探针证据并覆盖 Fabric、Forge、NeoForge。 | 适合维护 MC 26.3 多 loader 模组、已有合法实例且能承担真实进程成本的团队观察；先只做 preflight 和一个 smoke 场景，验收 teardown、证据目录、/mods 双侧一致与端口恢复。 |
 | [MCP Hub DSH 插件](#plugin-1253348207-root) | 在 DSH 会话清点多客户端 MCP 配置、提示静态规则及提供指定服务连通性状态。 | [Q03](../../plugins/jiale-cheng-ning--mcp-hub/INSIGHT.md#research-q03) 先观察静态清点与审计，主动探测只面向明确获准的可信配置。 |
-| [Memmy Memory DSH 适配器](#plugin-1302496224-memory-adapters-dsh) | 将 DSH 会话接入 Memmy Memory 服务，支持历史召回、对话捕获和主动检索。 | 先维持人工查阅。 |
+| [Memmy Memory DSH 适配器](#plugin-1302496224-memory-adapters-dsh) | 将 DSH 会话接入 Memmy Memory，支持历史召回、回答捕获和主动检索。 | 先用无敏感内容的小会话分别核对召回和服务端的完整记录；无法确认私包加载或写回时沿用人工查询。 |
 | [MemOS Local Plugin](#plugin-1014729376-apps-memos-local-plugin) | 为 DSH 等宿主提供本地记忆、按轮召回和后台捕获的多宿主插件。 | 按 [Q05](../../plugins/memtensor--memos--apps-memos-local-plugin/INSIGHT.md#research-q05) 用非敏感项目做可核对纠正，对比手工笔记。 |
 | [Midscene Bridge](#plugin-1374007757-plugins-dsh-midscene-plugin) | 让 Midscene 的受控界面测试通过本地桥复用 DSH 模型，支持职责选模与图像请求。 | [Q04](../../plugins/fnosp--fnos-dsh--plugins-dsh-midscene-plugin/INSIGHT.md#research-q04) 给出主机可控和合成页面的本地对照。 |
 | [Minecraft Dev](#plugin-1336062434-root) | Minecraft 开发技能与工具集，用契约、清单审计和错误归属辅助多分片集成。 | 可试用临时虚拟项目的契约、brief 与 dryRun，只喂合成日志；不开 Codex、不启动 Gradle，不使用真实仓库。 |
@@ -515,7 +518,7 @@
 | [OPC-Nexus](#plugin-1318562243-root) | 以 Hermes 项目对话和 Electron 工作台组织数字员工的计划、审批、派工、产物验收与交付。 | [Q03](../../plugins/h4dex--opc-nexus/INSIGHT.md#research-q03) 对正式复杂交付先observe；待小项目走通真实多员工、独立验收、返工／取消／崩溃恢复和退出，再判断迁入。 |
 | [open-record-replay](#plugin-1276135867-root) | 在 macOS 记录桌面操作并为 Agent 技能创建整理证据包。 | [Q03](../../plugins/humblebanana--open-record-replay/INSIGHT.md#research-q03) 用合成流程录制，单独验证并检查证据后再交接。 |
 | [OpenBitFun Agent 工作区](#plugin-1147866277-root) | 独立 Agent 工作区，支持跨设备控制、远程工作区与可选 DSH 会话。 | 用测试账号和可回滚仓库先跑一次短任务，再从第二设备核对任务 ID 与审批。 |
-| [OpenBitFun for DSH](#plugin-1147866277-extensions-dsh-openbitfun) | 在 DSH 中注册连接本机 OpenBitFun SDK Host 的委派工具，设计上返回会话和查询结果。 | 继续使用已验证可用的独立客户端。 |
+| [OpenBitFun for DSH](#plugin-1147866277-extensions-dsh-openbitfun) | 在 DSH 中注册连接本机 OpenBitFun SDK Host 的委派工具，返回文本及会话标识。 | 先保留现有的人工交接；等到配对版本能核验初始化、正文和终止，在无持久写入的工作目录做同题对照。 |
 | [opencode2dsh](#plugin-1350368388-packages-plugin) | 为 DeepSeek Harness 提供 OpenCode Zen 模型适配与可选的本地 OpenCode 委派。 | 有资格和兼容证据前维持观察。 |
 | [OpenDesign](#plugin-1223170290-root) | 连接编码 Agent、设计系统、原型预览和团队反馈的独立设计工作区。 | [Q05](../../plugins/nexu-io--open-design/INSIGHT.md#research-q05) 先核独立客户端环境和 DSH probe，限定一份本地 HTML 与副本，不启云同步；逐次核运行是否截断、文件/manifest 和视觉结果。 |
 | [OrcaReplay](#plugin-1350419329-root) | 外置 CLI 调试工具，记录 Agent 请求、工具和文件变化，支持模型响应回放、检查点分叉与模型比较。 | 先用可丢弃、无真实秘密的项目做严格回放，只把匹配视为协议重现；分叉需另看真实任务质量与费用。 |
@@ -811,6 +814,22 @@
 > **建议**：加入安全模板渲染与残留占位检查，并用已标注缺陷集校准严重度/分数，可提高可复核性；待验证。详见[Q02](../../plugins/7dgroup-ai--dsh-skill-7d-code-reviewer/INSIGHT.md#research-q02)、[Q03](../../plugins/7dgroup-ai--dsh-skill-7d-code-reviewer/INSIGHT.md#research-q03)。
 
 [查看完整分析](../../plugins/7dgroup-ai--dsh-skill-7d-code-reviewer/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1266218243-dsh-plugin"></a>
+
+## [AceFlow for DSH](../../plugins/theaceteam--aceharness--dsh-plugin/INSIGHT.md)
+
+[![GitHub ★ 102](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=102&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/TheAceTeam/AceHarness)
+
+> **用途**：已有 DSH Web，想在一个主会话追踪文档草稿或评审等可核验小任务的协调者。
+
+> **亮点**：OPC 用依赖验收和输出复核约束任务交接，DSL 模式把经确认的角色与模型分配记录到运行。[Q02](../../plugins/theaceteam--aceharness--dsh-plugin/INSIGHT.md#research-q02)
+
+> **思考**：本地状态可回读，中断后的子会话及文件副作用仍需核对。重试也要检查原工作目录。[Q03](../../plugins/theaceteam--aceharness--dsh-plugin/INSIGHT.md#research-q03)
+
+> **建议**：重试面板若同时显示上次任务关联文件与验收状态，有机会降低重复生成。[Q03](../../plugins/theaceteam--aceharness--dsh-plugin/INSIGHT.md#research-q03)
+
+[查看完整分析](../../plugins/theaceteam--aceharness--dsh-plugin/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1225840521-root"></a>
 
@@ -3020,6 +3039,22 @@
 
 [查看完整分析](../../plugins/alpacachen--dsh-kanban/INSIGHT.md) · [返回表格](#category-index)
 
+<a id="plugin-1430878890-root"></a>
+
+## [DSH Leader Agent](../../plugins/fengshenx--dsh-leader-agent/INSIGHT.md)
+
+[![GitHub ★ 40](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=40&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/fengshenx/dsh-leader-agent) [![npm 30d 3,275](https://img.shields.io/static/v1?label=npm+30d&message=3%2C275&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-leader-agent) [![最新发布 2026-12-04](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-04&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-leader-agent)
+
+> **用途**：需要并行核对多份文档且想按项目保存归属与证据的 DSH 维护者。[Q01](../../plugins/fengshenx--dsh-leader-agent/INSIGHT.md#research-q01)
+
+> **亮点**：将项目和任务身份同持久 worker 及回报绑定，减少人工辨认这次对话究竟在处理哪件事。[Q01](../../plugins/fengshenx--dsh-leader-agent/INSIGHT.md#research-q01) [Q02](../../plugins/fengshenx--dsh-leader-agent/INSIGHT.md#research-q02)
+
+> **思考**：冷恢复会话、恢复角色和未结算任务是三个不同概念。权限继承只发生一次，现场卡死要用户进 worker 会话处理。[Q02](../../plugins/fengshenx--dsh-leader-agent/INSIGHT.md#research-q02) [Q03](../../plugins/fengshenx--dsh-leader-agent/INSIGHT.md#research-q03)
+
+> **建议**：待验证：让任务卡显示最后一次已持久化回报和人工接回入口，可能减少误判；同任务对照不减少漏报或人工负担就不采用。[Q03](../../plugins/fengshenx--dsh-leader-agent/INSIGHT.md#research-q03)
+
+[查看完整分析](../../plugins/fengshenx--dsh-leader-agent/INSIGHT.md) · [返回表格](#category-index)
+
 <a id="plugin-1422364992-root"></a>
 
 ## [DSH Lighthouse](../../plugins/7gzgn--dsh-lighthouse/INSIGHT.md)
@@ -3787,6 +3822,22 @@
 > **建议**：将小卡片与原文定位结合可能降低交接漏读；用相同模型和任务对照交接笔记验证。[Q01](../../plugins/icyaaaww--dsh-soul/INSIGHT.md#research-q01) [Q04](../../plugins/icyaaaww--dsh-soul/INSIGHT.md#research-q04)
 
 [查看完整分析](../../plugins/icyaaaww--dsh-soul/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1429667106-root"></a>
+
+## [DSH STM32 固件工具](../../plugins/jingyu-er--dsh-stm32/INSIGHT.md)
+
+[![GitHub ★ 40](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=40&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/JingYu-er/dsh-stm32) [![npm 30d 2,935](https://img.shields.io/static/v1?label=npm+30d&message=2%2C935&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-stm32) [![最新发布 2026-11-21](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-21&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-stm32)
+
+> **用途**：在普通 STM32 开发板项目中反复配置、生成和编译的固件开发者，可用宿主工具处理前置检查与配置。
+
+> **亮点**：把单文件配置变更绑定到固定计划，从同一宿主报出构建与设备相关检查结果。[Q01](../../plugins/jingyu-er--dsh-stm32/INSIGHT.md#research-q01) [Q02](../../plugins/jingyu-er--dsh-stm32/INSIGHT.md#research-q02)
+
+> **思考**：配置回滚不涵盖生成代码和设备状态，后台任务提交和硬件写入各需补核最终结果。[Q02](../../plugins/jingyu-er--dsh-stm32/INSIGHT.md#research-q02) [Q03](../../plugins/jingyu-er--dsh-stm32/INSIGHT.md#research-q03)
+
+> **建议**：在配置和构建证据间加入目标和产物绑定，可能降低把旧固件当成本轮输出的错误。[Q03](../../plugins/jingyu-er--dsh-stm32/INSIGHT.md#research-q03)
+
+[查看完整分析](../../plugins/jingyu-er--dsh-stm32/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1425006726-root"></a>
 
@@ -8258,13 +8309,13 @@
 
 [![GitHub ★ 2,383](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=2%2C383&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/MemTensor/memmy-agent)
 
-> **用途**：已有 Memmy 服务，反复在 DSH 会话恢复项目约定的开发者。
+> **用途**：已有 Memmy 服务，常在新 DSH 会话重新交代项目约定的开发者。
 
-> **亮点**：本组件将同一 Memmy 服务接入 DSH 预处理、会话捕获和主动工具，使得历史查阅可在当前对话中完成。[Q01](../../plugins/memtensor--memmy-agent--memory-adapters-dsh/INSIGHT.md#research-q01) [Q02](../../plugins/memtensor--memmy-agent--memory-adapters-dsh/INSIGHT.md#research-q02)
+> **亮点**：适配器把过去靠手工复制的历史查询接入模型步，并保留主动检索。检索和存储沿用 Memmy 服务。[Q02](../../plugins/memtensor--memmy-agent--memory-adapters-dsh/INSIGHT.md#research-q02)
 
-> **思考**：私有包与默认安装产物不同。助手事件消费捕获槽后只发异步请求，缺少可见成功回执。[Q01](../../plugins/memtensor--memmy-agent--memory-adapters-dsh/INSIGHT.md#research-q01) [Q03](../../plugins/memtensor--memmy-agent--memory-adapters-dsh/INSIGHT.md#research-q03)
+> **思考**：默认安装生成另一套文件。这个私有适配器拿到助手事件后即消耗活动槽，读取成功也可能遇到写入授权不足。[Q01](../../plugins/memtensor--memmy-agent--memory-adapters-dsh/INSIGHT.md#research-q01) [Q03](../../plugins/memtensor--memmy-agent--memory-adapters-dsh/INSIGHT.md#research-q03)
 
-> **建议**：按宿主最终状态和服务凭据绑定一次写回，可能减少重复与早取回答。可以按同一任务对照实际记录的遗漏和完整性。[Q03](../../plugins/memtensor--memmy-agent--memory-adapters-dsh/INSIGHT.md#research-q03) [Q05](../../plugins/memtensor--memmy-agent--memory-adapters-dsh/INSIGHT.md#research-q05)
+> **建议**：等宿主确认最终轮次再提交，并让操作者看到服务写回回执，可能降低早取与漏写。这个设计仍需同任务验证。[Q03](../../plugins/memtensor--memmy-agent--memory-adapters-dsh/INSIGHT.md#research-q03) [Q04](../../plugins/memtensor--memmy-agent--memory-adapters-dsh/INSIGHT.md#research-q04)
 
 [查看完整分析](../../plugins/memtensor--memmy-agent--memory-adapters-dsh/INSIGHT.md) · [返回表格](#category-index)
 
@@ -8640,15 +8691,15 @@
 
 ## [OpenBitFun for DSH](../../plugins/openbitfun--openbitfun--extensions-dsh-openbitfun/INSIGHT.md)
 
-[![GitHub ★ 4,735](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=4%2C735&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/openBitFun/OpenBitFun)
+[![GitHub ★ 4,756](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=4%2C756&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/openBitFun/OpenBitFun)
 
-> **用途**：已有 OpenBitFun 本机环境的 DSH 使用者，想从原对话委派一个边界清楚的任务并带回结果。
+> **用途**：同机使用 OpenBitFun 与 DSH 的人，希望把一项有明确工作目录的短任务交给另一个执行器，再把回执留在当前对话。
 
-> **亮点**：工具注册及会话回执能为跨运行时委派提供一致入口。当前证据限于接线，查询与回执还依赖同版协议握手。[Q01](../../plugins/openbitfun--openbitfun--extensions-dsh-openbitfun/INSIGHT.md#research-q01)
+> **亮点**：固定包把第二执行器接成 DSH 的模型工具，将任务输入和回执形状留在同一对话；真正执行任务的能力来自 OpenBitFun。[Q01](../../plugins/openbitfun--openbitfun--extensions-dsh-openbitfun/INSIGHT.md#research-q01)
 
-> **思考**：同版初始化缺少模型和权限响应能力字段。取消缺少关联身份，桥接也没有读取终态正文。管理员须核查停止回执和结果完整性。[Q02](../../plugins/openbitfun--openbitfun--extensions-dsh-openbitfun/INSIGHT.md#research-q02) [Q03](../../plugins/openbitfun--openbitfun--extensions-dsh-openbitfun/INSIGHT.md#research-q03) [Q05](../../plugins/openbitfun--openbitfun--extensions-dsh-openbitfun/INSIGHT.md#research-q05)
+> **思考**：同提交握手缺少模型与权限响应声明，取消关联字段及终态正文也未完整接入。[Q02](../../plugins/openbitfun--openbitfun--extensions-dsh-openbitfun/INSIGHT.md#research-q02) [Q03](../../plugins/openbitfun--openbitfun--extensions-dsh-openbitfun/INSIGHT.md#research-q03) [Q04](../../plugins/openbitfun--openbitfun--extensions-dsh-openbitfun/INSIGHT.md#research-q04)
 
-> **建议**：两端共用协议合同并联验握手、结果与取消回执，可能更早拦截版本漂移。验证采用同一任务和失败注入，比对工时与误判。[Q04](../../plugins/openbitfun--openbitfun--extensions-dsh-openbitfun/INSIGHT.md#research-q04)
+> **建议**：两端共享的验收夹具可望在交付前发现握手、正文和退出字段漂移，其价值要与人工交接比较。[Q05](../../plugins/openbitfun--openbitfun--extensions-dsh-openbitfun/INSIGHT.md#research-q05)
 
 [查看完整分析](../../plugins/openbitfun--openbitfun--extensions-dsh-openbitfun/INSIGHT.md) · [返回表格](#category-index)
 
@@ -9792,4 +9843,4 @@
 
 ## 更新时间
 
-2026-12-10
+2026-12-11

@@ -1,0 +1,45 @@
+{
+    "repository": "JingYu-er/dsh-stm32",
+    "repository_id": 1429667106,
+    "captured_at": "2026-12-11T01:54:28.794Z",
+    "window_start": "2026-11-11T01:54:28.794Z",
+    "stars": 40,
+    "pushed_at": "2026-12-10T06:44:12Z",
+    "issues": {
+        "open": 0,
+        "closed": 0,
+        "created_30d": 0,
+        "closed_30d": 0,
+        "updated_30d": 0
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-10T18:57:36.387Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "8823b1eb895baa6df311b2cdc0fb30d3e8d3b59e",
+        "blob_sha": "5eee21a3d63a9eeeb6661f12ccbab5e405767742",
+        "errors_blob_sha": "4dc55f167ffe24a143d3e7a7695bcb6f97062831",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-stm32",
+        "captured_at": "2026-12-06T07:40:49.246Z",
+        "window_start": "2026-11-06",
+        "window_end": "2026-12-05",
+        "downloads_30d": 2935,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-06:2026-12-05/dsh-stm32",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-10-23T13:56:26.120Z",
+            "captured_at": "2026-12-06T07:40:49.246Z",
+            "source_url": "https://registry.npmjs.org/dsh-stm32",
+            "error": null,
+            "latest_version": "0.1.10",
+            "latest_published_at": "2026-11-21T10:41:26.878Z",
+            "latest_error": null
+        }
+    }
+}

@@ -1,0 +1,66 @@
+{
+    "repository": "Darianliu23/dsh-stardew-blind-whale-farmer",
+    "repository_id": 1440634562,
+    "captured_at": "2026-12-11T01:54:28.794Z",
+    "window_start": "2026-11-11T01:54:28.794Z",
+    "stars": 48,
+    "pushed_at": "2026-12-08T04:17:53Z",
+    "issues": {
+        "open": null,
+        "closed": null,
+        "created_30d": null,
+        "closed_30d": null,
+        "updated_30d": null
+    },
+    "errors": [
+        {
+            "target": "open",
+            "message": "GitHub request failed for search/issues?q=repo%3ADarianliu23%2Fdsh-stardew-blind-whale-farmer%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID C3A2:1E6619:9726C6:1AD4100:6B1B5965 and timestamp 2026-12-11 02:01:10 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed",
+            "message": "GitHub request failed for search/issues?q=repo%3ADarianliu23%2Fdsh-stardew-blind-whale-farmer%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID C402:7AC4A:A0E5C2:1CAD97B:6B1B5967 and timestamp 2026-12-11 02:01:11 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "created_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3ADarianliu23%2Fdsh-stardew-blind-whale-farmer%20is%3Aissue%20created%3A2026-11-11T01%3A54%3A28.794Z..2026-12-11T01%3A54%3A28.794Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID C462:21DAC3:9B2952:1B870B2:6B1B5968 and timestamp 2026-12-11 02:01:13 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3ADarianliu23%2Fdsh-stardew-blind-whale-farmer%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-11T01%3A54%3A28.794Z..2026-12-11T01%3A54%3A28.794Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID C4C0:3FC416:9D71B5:1BE43A8:6B1B596A and timestamp 2026-12-11 02:01:15 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3ADarianliu23%2Fdsh-stardew-blind-whale-farmer%20is%3Aissue%20updated%3A2026-11-11T01%3A54%3A28.794Z..2026-12-11T01%3A54%3A28.794Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID C53C:161D7D:9BA641:1B9D310:6B1B596C and timestamp 2026-12-11 02:01:16 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-10T18:57:36.387Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "8823b1eb895baa6df311b2cdc0fb30d3e8d3b59e",
+        "blob_sha": "5eee21a3d63a9eeeb6661f12ccbab5e405767742",
+        "errors_blob_sha": "4dc55f167ffe24a143d3e7a7695bcb6f97062831",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-stardew-blind-whale-farmer",
+        "captured_at": "2026-12-11T01:54:28.794Z",
+        "window_start": "2026-11-11",
+        "window_end": "2026-12-10",
+        "downloads_30d": null,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-11:2026-12-10/dsh-stardew-blind-whale-farmer",
+        "error": "HTTP 404",
+        "publication": {
+            "first_published_at": null,
+            "captured_at": "2026-12-11T01:54:28.794Z",
+            "source_url": "https://registry.npmjs.org/dsh-stardew-blind-whale-farmer",
+            "error": "HTTP 404",
+            "latest_version": null,
+            "latest_published_at": null,
+            "latest_error": "HTTP 404"
+        }
+    }
+}

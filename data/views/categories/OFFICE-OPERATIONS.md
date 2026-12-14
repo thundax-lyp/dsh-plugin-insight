@@ -13,7 +13,6 @@
 | 插件 | 主要用途 | 关键使用条件 |
 | --- | --- | --- |
 | [@awiki/dsh-plugin](#plugin-1334428397-root) | 将AWiki身份、私信、群聊与邮件接入DSH，提供Web界面和通信工具。 | 已有AWiki需求者可在关闭入站监听的前提下试用收发工具，先固定身份、审批和失败重放边界。 |
-| [@ipollo/dsh-suite](#plugin-1044010907-plugins-ipollowork-suite) | 为 DeepSeek Harness 提供 iPolloWork 主题、精选插件目录、账户连接和组织功能，并挂载多项项目模块。 | 独立配置内仅查看本地市场和主题，不登录实际组织账号，不安装或升级目录中的插件。 |
 | [@zzerx/dsh-plugin-daily-log](#plugin-1363429979-plugin-daily-log) | 汇总Git和本地Agent活动，按需下钻并由会话模型按模板撰写工作报告。 | 先观察，匿名样本验证日期/partial/写入和启用恢复后再评真实数据范围。 |
 | [AItelier DSH Director](#plugin-1201143178-integrations-dsh-director) | 把 AItelier 的协调会话、工作记录和请求者确认接入 DSH。 | 需要跨会话汇总长期项目待办、并处理人工确认的协调者，可用本地假宿主试查虚构任务及确认拒绝。 |
 | [AX Feishu Bridge](#plugin-1249325080-root) | 把飞书或 Lark 消息和回复卡片桥接到本机 DeepSeek Harness 或 Pi。 | [Q03](../../plugins/ax1202--ax-feishu-bridge/INSIGHT.md#research-q03) 先核隔离 app 的身份和 Host 工具，无法证实时保留 Web 工作流。 |
@@ -70,6 +69,7 @@
 | [Fruit Pi](#plugin-1250332704-root) | 为 DSH 提供收集水果公开报价的 Skill，带可配置来源、单位与币种换算脚本。 | [Q03](../../plugins/kobenfang--fruitpi/INSIGHT.md#research-q03) 只观察原始挂牌线索，无法核验单位或币种时使用人工表格。 |
 | [InvoiceFlowAI DSH 发票插件](#plugin-1170373459-dsh-invoice-downloader) | 在 DSH 边栏收集邮箱发票、识别字段、分类归档并导出 Excel | 仅在 Windows x64 或 macOS Apple Silicon 上，用测试邮箱和有真值的混合批次试用；先验收原件、关键字段和可用导出，再比较人工总时间。 |
 | [InvoiceFlowAI 发票整理工具](#plugin-1170373459-root) | 从邮箱收集电子发票和下载链接，识别分类并生成 Excel 汇总 | 用测试邮箱与混合票据真值批次试用，按原件、关键字段、邮箱范围和可用导出验收；不合格先人工补齐，再决定是否继续。 |
+| [iPolloWork DSH Suite](#plugin-1044010907-plugins-ipollowork-suite) | 为 DeepSeek Harness 提供 iPolloWork 主题、精选市场、账户及组织入口，并挂载项目组件。 | 只在独立 profile 核对主题、本地目录与原生库存，避免登录真实组织与修改安装状态。 |
 | [Kiwi DSH 采购助手](#plugin-1322298114-integrations-plugins-kiwi-dsh-plugin) | 在 DSH 装采购技能和独立 MCP 服务接线。 | 管理询价的团队可先用虚构样本核连接。 |
 | [LazyMind](#plugin-823606893-root) | 提供知识、技能和可审核工作流的独立运行环境，并支持连接 DSH。 | 先用测试账号连接隔离 profile，用非敏感素材做一次带人工检查点的短演示稿。 |
 | [LeLogin for DeepSeek Harness](#plugin-1226490932-root) | 在 DSH 注册 LeLogin Skill，指导凭据引用、注入和已认证应用的本地使用。 | 先观察注册和假账号发现；对实际凭据操作保留手工退路，直到验证运行时与审批。 |
@@ -105,22 +105,6 @@
 > **建议**：未来可探索：可将入站消息ID、身份、租户和每个副作用阶段绑定到执行日志，对未知效果禁止自动重放。该方向由现有贡献与限制推导，尚未实现；失败或恢复负担不改善即应否定。详见[Q08](../../plugins/agentconnect--dsh-awiki/INSIGHT.md#research-q08)。
 
 [查看完整分析](../../plugins/agentconnect--dsh-awiki/INSIGHT.md) · [返回表格](#category-index)
-
-<a id="plugin-1044010907-plugins-ipollowork-suite"></a>
-
-## [@ipollo/dsh-suite](../../plugins/devin-axis--ipollowork--plugins-ipollowork-suite/INSIGHT.md)
-
-[![GitHub ★ 7,563](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=7%2C563&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Devin-AXIS/iPolloWork) [![npm 30d 762](https://img.shields.io/static/v1?label=npm+30d&message=762&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@ipollo/dsh-suite) [![最新发布 2026-11-16](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-16&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@ipollo/dsh-suite)
-
-> **用途**：已有匹配 DSH 的成员可在独立 profile 看套件外观和本地精选目录，保留原生执行。见 [Q01](../../plugins/devin-axis--ipollowork--plugins-ipollowork-suite/INSIGHT.md#research-q01)。
-
-> **亮点**：用一个可挂载 bundle 把精选市场、主题和可选账户入口接入 DSH，复用原生库存、凭据与服务。见 [Q01](../../plugins/devin-axis--ipollowork--plugins-ipollowork-suite/INSIGHT.md#research-q01) 和 [Q03](../../plugins/devin-axis--ipollowork--plugins-ipollowork-suite/INSIGHT.md#research-q03)。
-
-> **思考**：本地目录可展示而安装库存尚未准备，账号登录也不代表其模型、组织或云运行可用。见 [Q02](../../plugins/devin-axis--ipollowork--plugins-ipollowork-suite/INSIGHT.md#research-q02) 和 [Q03](../../plugins/devin-axis--ipollowork--plugins-ipollowork-suite/INSIGHT.md#research-q03)。
-
-> **建议**：可比较有无绑定候选版本的回执时用户能否准确辨别缓存、安装与启用。见 [Q05](../../plugins/devin-axis--ipollowork--plugins-ipollowork-suite/INSIGHT.md#research-q05)。
-
-[查看完整分析](../../plugins/devin-axis--ipollowork--plugins-ipollowork-suite/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1363429979-plugin-daily-log"></a>
 
@@ -1018,6 +1002,22 @@
 
 [查看完整分析](../../plugins/ethanyoq--invoice-downloader/INSIGHT.md) · [返回表格](#category-index)
 
+<a id="plugin-1044010907-plugins-ipollowork-suite"></a>
+
+## [iPolloWork DSH Suite](../../plugins/devin-axis--ipollowork--plugins-ipollowork-suite/INSIGHT.md)
+
+[![GitHub ★ 7,600](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=7%2C600&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Devin-AXIS/iPolloWork) [![npm 30d 803](https://img.shields.io/static/v1?label=npm+30d&message=803&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@ipollo/dsh-suite) [![最新发布 2026-11-16](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-16&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@ipollo/dsh-suite)
+
+> **用途**：原生 DSH 使用者想在原工作区浏览套件主题和组织整理的插件候选，同时查看真实宿主库存。
+
+> **亮点**：把精选目录、主题与可选账户入口带进宿主，将候选准备与原生安装的职责分开。[Q01](../../plugins/devin-axis--ipollowork--plugins-ipollowork-suite/INSIGHT.md#research-q01)[Q02](../../plugins/devin-axis--ipollowork--plugins-ipollowork-suite/INSIGHT.md#research-q02)
+
+> **思考**：目录可读、缓存存在、安装成功、启用和组织授权是不同状态，登录也不能代替服务逐项核对。[Q02](../../plugins/devin-axis--ipollowork--plugins-ipollowork-suite/INSIGHT.md#research-q02)[Q03](../../plugins/devin-axis--ipollowork--plugins-ipollowork-suite/INSIGHT.md#research-q03)
+
+> **建议**：一条与同一安装请求关联的回执或可减少用户混淆候选、缓存与启用。[Q05](../../plugins/devin-axis--ipollowork--plugins-ipollowork-suite/INSIGHT.md#research-q05)
+
+[查看完整分析](../../plugins/devin-axis--ipollowork--plugins-ipollowork-suite/INSIGHT.md) · [返回表格](#category-index)
+
 <a id="plugin-1322298114-integrations-plugins-kiwi-dsh-plugin"></a>
 
 ## [Kiwi DSH 采购助手](../../plugins/harrylabsj--kiwi--integrations-plugins-kiwi-dsh-plugin/INSIGHT.md)
@@ -1326,4 +1326,4 @@
 
 ## 更新时间
 
-2026-12-10
+2026-12-11

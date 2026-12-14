@@ -1,10 +1,10 @@
 {
     "schema_version": 4,
-    "snapshot_digest": "47ad1f0b39c5f63e97ebe3695948dc7c9f60c877d09aa306955cc5819cce37dc",
-    "index_sha256": "60ad1f5e6c0c5cde9c758871332355a7c83b1d7ab2ddd40e6ffb51b3428cab01",
+    "snapshot_digest": "cc40a369a4abe32a39f7a13a91476d4788e8e04385ab79b78ecf0491b3e15dc1",
+    "index_sha256": "cd7f2e6afd2a53dd1d85d7ed4b979db732f15e35b80d6a76a6e43372a4cb22b4",
     "head": {
         "schema_version": 1,
-        "checked_at": "2026-12-10T03:10:13Z",
+        "checked_at": "2026-12-11T01:46:21Z",
         "catalog": {
             "schema_version": 1,
             "plugins": [],
@@ -12,7 +12,7 @@
         },
         "publication": {
             "schema_version": 1,
-            "scope": "本轮所选 40，完成 37，受阻 3；已知同版本受阻跳过 72；频繁更新窗口内跳过 87；黑名单跳过 53；当前发布 1746",
+            "scope": "本轮所选 40，完成 23，受阻 17；已知同版本受阻跳过 72；频繁更新窗口内跳过 111；黑名单跳过 56；当前发布 1763",
             "catalog": "data/catalog/PLUGINS.json",
             "catalog_page": "data/views/categories/INDEX.md",
             "metadata": {},
@@ -20,14 +20,14 @@
             "capabilities": {},
             "advice": {},
             "records": [],
-            "checked_at": "2026-12-10T03:10:13Z"
+            "checked_at": "2026-12-11T01:46:21Z"
         },
         "registry": {},
         "discovery": {
             "sources": [
                 {
                     "url": "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin",
-                    "revision": "15f3b555d3ecce198b35de0f933335ad8a5dc007",
+                    "revision": "260bdb73fde1dd8b266580382db1334743618055",
                     "complete": false
                 },
                 {
@@ -48,8 +48,8 @@
             "首次迁移只知道当前研究档案，不拥有历史完整来源成员清单；未入档对象的历史变化为 unknown。"
         ],
         "transaction": {
-            "id": "2026-12-10-02",
-            "work_digest": "c47d63b3dbbbc25a0cc2803fb3c9a0bfa33cf734431950b11efa168a690d7157"
+            "id": "2026-12-11-01",
+            "work_digest": "b60c19fec5cc4feb41c74701bf2dd415f6b3f6907cb3d1e8958082626f5cc870"
         },
         "research_blocks": {
             "github:1335034901:root": {
@@ -1504,55 +1504,35 @@
             },
             "github:113965016:root": {
                 "plugin_id": "github:113965016:root",
-                "revision": "54240ebb0f86fb4a72df1e7a0746e4d18becb440",
+                "revision": "0a1a8d085b2e93d64ef737a67b2cc8af25ddf8b4",
                 "reason_code": "not_dsh_plugin",
-                "reason": "固定范围是 PicGo Electron 桌面客户端。仓库树只含根 package.json，唯一包走 Electron 入口；README 引用的 DSH 集成独立位于 PicGo/dsh-plugin，已在同轮 INPUT 按另一仓库身份登记。",
+                "reason": "该根组件是 Electron 图片上传桌面应用，固定源码中未发现可挂载的 DSH 组件。",
                 "details": {
                     "reason_code": "not_dsh_plugin",
-                    "reason": "固定范围是 PicGo Electron 桌面客户端。仓库树只含根 package.json，唯一包走 Electron 入口；README 引用的 DSH 集成独立位于 PicGo/dsh-plugin，已在同轮 INPUT 按另一仓库身份登记。",
+                    "reason": "该根组件是 Electron 图片上传桌面应用，固定源码中未发现可挂载的 DSH 组件。",
                     "details": {
-                        "admission": {
-                            "id": "github:113965016:root",
-                            "repository": "Molunerfinn/PicGo",
-                            "path": "",
-                            "revision": "54240ebb0f86fb4a72df1e7a0746e4d18becb440",
-                            "decision": "not_dsh_plugin",
-                            "reason": "固定范围是 PicGo Electron 桌面客户端。仓库树只含根 package.json，唯一包走 Electron 入口；README 引用的 DSH 集成独立位于 PicGo/dsh-plugin，已在同轮 INPUT 按另一仓库身份登记。",
-                            "evidence": [
-                                {
-                                    "path": "package.json",
-                                    "line_start": 2,
-                                    "line_end": 17,
-                                    "observation": "私有应用包以 dist_electron/main/index.js 为主入口，构建和分发使用 electron-vite 与 electron-builder。"
-                                },
-                                {
-                                    "path": "pnpm-workspace.yaml",
-                                    "line_start": 1,
-                                    "line_end": 23,
-                                    "observation": "仅管理构建依赖、应用打包补丁和架构；未定义可作为 DSH 插件候选的子包。"
-                                },
-                                {
-                                    "path": "src",
-                                    "observation": "在整个固定 Git 树按 package.json、Cordis、DSH 和 Harness 命名核对；只有根包清单，没有子组件清单、DSH profile 补丁或宿主客户端入口。源码与文档文本检索中的 DeepSeek Harness 匹配来自 README 的外部集成链接。"
-                                },
-                                {
-                                    "path": "README.md",
-                                    "line_start": 131,
-                                    "line_end": 148,
-                                    "observation": "PicGo 自有图床插件体系与 DSH 的集成是两者。DSH 安装说明明确指向另一仓库 PicGo/dsh-plugin 的 @picgo/dsh-plugin 包。"
-                                },
-                                {
-                                    "path": "README.md",
-                                    "line_start": 217,
-                                    "line_end": 223,
-                                    "observation": "将 PicGo/dsh-plugin 列为独立相关项目。"
-                                }
-                            ]
-                        }
+                        "id": "github:113965016:root",
+                        "repository": "Molunerfinn/PicGo",
+                        "path": "",
+                        "revision": "0a1a8d085b2e93d64ef737a67b2cc8af25ddf8b4",
+                        "decision": "not_dsh_plugin",
+                        "reason": "该根组件是 Electron 图片上传桌面应用，固定源码中未发现可挂载的 DSH 组件。",
+                        "evidence": [
+                            {
+                                "path": "package.json",
+                                "line_start": 2,
+                                "line_end": 16,
+                                "observation": "包描述为图片上传器，主入口及构建脚本指向 Electron 主进程及桌面平台打包。"
+                            },
+                            {
+                                "path": "src",
+                                "observation": "检查受跟踪目录清单及包清单，只有根 package.json，应用代码区含 main、renderer、preload 和 universal，未找到 DSH bundle 补丁、宿主加载包或显式 DSH profile 挂载。"
+                            }
+                        ]
                     }
                 },
-                "blocked_at": "2026-12-07T02:18:27.195Z",
-                "run_id": "2026-12-07-01"
+                "blocked_at": "2026-12-11T01:58:02.283Z",
+                "run_id": "2026-12-11-01"
             },
             "github:1085086903:root": {
                 "plugin_id": "github:1085086903:root",
@@ -7792,6 +7772,705 @@
                 },
                 "blocked_at": "2026-12-10T03:52:24.400Z",
                 "run_id": "2026-12-10-02"
+            },
+            "github:1330942675:root": {
+                "plugin_id": "github:1330942675:root",
+                "revision": "e080d529318c1131c7e17e6a85ce7b5e108e8c5d",
+                "reason_code": "not_dsh_plugin",
+                "reason": "该仓库维护 DSH 生态目录并用脚本生成索引，目录中的外部插件链接不在该根组件的装载范围。",
+                "details": {
+                    "reason_code": "not_dsh_plugin",
+                    "reason": "该仓库维护 DSH 生态目录并用脚本生成索引，目录中的外部插件链接不在该根组件的装载范围。",
+                    "details": {
+                        "id": "github:1330942675:root",
+                        "repository": "0xsline/awesome-deepseek-harness",
+                        "path": "",
+                        "revision": "e080d529318c1131c7e17e6a85ce7b5e108e8c5d",
+                        "decision": "not_dsh_plugin",
+                        "reason": "该仓库维护 DSH 生态目录并用脚本生成索引，目录中的外部插件链接不在该根组件的装载范围。",
+                        "evidence": [
+                            {
+                                "path": "README.md",
+                                "line_start": 16,
+                                "line_end": 32,
+                                "observation": "项目自述是 DSH 插件、工具及基础设施的整理索引，并链接外部来源和完整目录。"
+                            },
+                            {
+                                "path": "scripts/generate-catalog.py",
+                                "line_start": 2198,
+                                "line_end": 2204,
+                                "observation": "脚本将汇总内容写入 CATALOG.md。"
+                            },
+                            {
+                                "path": ".",
+                                "observation": "核对了固定版本的受跟踪文件树，包括 scripts、README、CATALOG 及两个 CI workflow；未见包清单、DSH bundle 补丁或可供宿主加载的组件。"
+                            }
+                        ]
+                    }
+                },
+                "blocked_at": "2026-12-11T01:58:02.285Z",
+                "run_id": "2026-12-11-01"
+            },
+            "github:1175756746:root": {
+                "plugin_id": "github:1175756746:root",
+                "revision": "a8ca42e00dda434914260ffaa78061a048e65acc",
+                "reason_code": "not_dsh_plugin",
+                "reason": "仓库根是 Mem9 服务与多宿主工作区，DSH 独立子包的 manifest、补丁和源码注册均位于 dsh-plugin，根身份不能承载子包研究。",
+                "details": {
+                    "reason_code": "not_dsh_plugin",
+                    "reason": "仓库根是 Mem9 服务与多宿主工作区，DSH 独立子包的 manifest、补丁和源码注册均位于 dsh-plugin，根身份不能承载子包研究。",
+                    "details": {
+                        "id": "github:1175756746:root",
+                        "repository": "mem9-ai/mem9",
+                        "path": "",
+                        "revision": "a8ca42e00dda434914260ffaa78061a048e65acc",
+                        "decision": "not_dsh_plugin",
+                        "reason": "仓库根是 Mem9 服务与多宿主工作区，DSH 独立子包的 manifest、补丁和源码注册均位于 dsh-plugin，根身份不能承载子包研究。",
+                        "evidence": [
+                            {
+                                "path": "dsh-plugin/package.json",
+                                "line_start": 2,
+                                "line_end": 24,
+                                "observation": "独立包名、发布入口和 bundle 补丁。"
+                            },
+                            {
+                                "path": "dsh-plugin/cordis.patch.yml",
+                                "line_start": 1,
+                                "line_end": 3,
+                                "observation": "DSH 插入名对应子包。"
+                            },
+                            {
+                                "path": "dsh-plugin/src/index.ts",
+                                "line_start": 532,
+                                "line_end": 557,
+                                "observation": "apply 注册模型与会话生命周期。"
+                            }
+                        ],
+                        "correction": {
+                            "component_path": "dsh-plugin",
+                            "revision": "a8ca42e00dda434914260ffaa78061a048e65acc"
+                        }
+                    }
+                },
+                "blocked_at": "2026-12-11T02:06:07.289Z",
+                "run_id": "2026-12-11-01"
+            },
+            "github:1190390511:root": {
+                "plugin_id": "github:1190390511:root",
+                "revision": "d252a8cdd5c18ac23b454366164f845110a2406f",
+                "reason_code": "not_dsh_plugin",
+                "reason": "整个仓库根是 AgentRQ 的任务系统工程；真实 DSH 插件定位到 plugins/deepseek-harness，拥有独立的打包、补丁和宿主接线。",
+                "details": {
+                    "reason_code": "not_dsh_plugin",
+                    "reason": "整个仓库根是 AgentRQ 的任务系统工程；真实 DSH 插件定位到 plugins/deepseek-harness，拥有独立的打包、补丁和宿主接线。",
+                    "details": {
+                        "id": "github:1190390511:root",
+                        "repository": "agentrq/agentrq",
+                        "path": "",
+                        "revision": "d252a8cdd5c18ac23b454366164f845110a2406f",
+                        "decision": "not_dsh_plugin",
+                        "reason": "整个仓库根是 AgentRQ 的任务系统工程；真实 DSH 插件定位到 plugins/deepseek-harness，拥有独立的打包、补丁和宿主接线。",
+                        "evidence": [
+                            {
+                                "path": "README.md",
+                                "line_start": 12,
+                                "line_end": 21,
+                                "observation": "根项目向多种 Agent 提供工作区 MCP 和任务管理系统。"
+                            },
+                            {
+                                "path": "plugins/deepseek-harness/package.json",
+                                "line_start": 12,
+                                "line_end": 40,
+                                "observation": "子包自述仓库目录并独立导出 lib/index.js，声明 bundle 补丁。"
+                            },
+                            {
+                                "path": "plugins/deepseek-harness/cordis.patch.yml",
+                                "line_start": 14,
+                                "line_end": 18,
+                                "observation": "DSH 实际挂载为子包指定的 npm 名称。"
+                            },
+                            {
+                                "path": "plugins/deepseek-harness/src/index.ts",
+                                "line_start": 43,
+                                "line_end": 70,
+                                "observation": "子包要求 DSH 的 agents、tools、systemPrompt，并可装入 MCP 客户端。"
+                            }
+                        ],
+                        "component_path": "plugins/deepseek-harness"
+                    }
+                },
+                "blocked_at": "2026-12-11T02:04:02.179Z",
+                "run_id": "2026-12-11-01"
+            },
+            "github:124882400:root": {
+                "plugin_id": "github:124882400:root",
+                "revision": "6a80a7be9b42dc39ba4d2897f7498fcc605bea6f",
+                "reason_code": "not_dsh_plugin",
+                "reason": "固定仓库是独立浏览器服务和 CLI。作者提供的 DSH 挂载入口指向另一个仓库；本仓清单、CLI、技能及浏览器插件目录未见同仓 DSH 宿主组件。",
+                "details": {
+                    "reason_code": "not_dsh_plugin",
+                    "reason": "固定仓库是独立浏览器服务和 CLI。作者提供的 DSH 挂载入口指向另一个仓库；本仓清单、CLI、技能及浏览器插件目录未见同仓 DSH 宿主组件。",
+                    "details": {
+                        "id": "github:124882400:root",
+                        "repository": "platonai/Browser4",
+                        "path": "",
+                        "revision": "6a80a7be9b42dc39ba4d2897f7498fcc605bea6f",
+                        "decision": "not_dsh_plugin",
+                        "reason": "固定仓库是独立浏览器服务和 CLI。作者提供的 DSH 挂载入口指向另一个仓库；本仓清单、CLI、技能及浏览器插件目录未见同仓 DSH 宿主组件。",
+                        "evidence": [
+                            {
+                                "path": "README.md",
+                                "line_start": 54,
+                                "line_end": 74,
+                                "observation": "定义 Browser4 的独立 CLI、浏览器功能、服务控制台和可选 MCP。"
+                            },
+                            {
+                                "path": "README.md",
+                                "line_start": 76,
+                                "line_end": 93,
+                                "observation": "DSH 是可调用外部 CLI 与通用技能的 agent 之一。"
+                            },
+                            {
+                                "path": "README.zh.md",
+                                "line_start": 127,
+                                "line_end": 134,
+                                "observation": "专用 DSH 安装指向 platonai/dsh-browser4。"
+                            }
+                        ],
+                        "correction": {
+                            "repository": "platonai/dsh-browser4",
+                            "id": "github:1335289663:root",
+                            "path": "",
+                            "revision": "0c35426c32cd3f7bb94c5b497f915cfcb5eebe0a",
+                            "note": "固定 INPUT 已有该独立身份；核实 GitHub API 数字 ID 与默认分支 HEAD。"
+                        }
+                    }
+                },
+                "blocked_at": "2026-12-11T02:04:02.185Z",
+                "run_id": "2026-12-11-01"
+            },
+            "github:1333629201:root": {
+                "plugin_id": "github:1333629201:root",
+                "revision": "be22ae0e0ac00ad31fa9f0ef283606ac904111e9",
+                "reason_code": "not_dsh_plugin",
+                "reason": "所选根组件是将 DSH 打包进应用的 Android 宿主；仓内确有单独装载的 DSH 扩展，不能用根身份研究其插件能力。",
+                "details": {
+                    "reason_code": "not_dsh_plugin",
+                    "reason": "所选根组件是将 DSH 打包进应用的 Android 宿主；仓内确有单独装载的 DSH 扩展，不能用根身份研究其插件能力。",
+                    "details": {
+                        "id": "github:1333629201:root",
+                        "repository": "kelai141/dsh-mobile-apk",
+                        "path": "",
+                        "revision": "be22ae0e0ac00ad31fa9f0ef283606ac904111e9",
+                        "decision": "not_dsh_plugin",
+                        "reason": "所选根组件是将 DSH 打包进应用的 Android 宿主；仓内确有单独装载的 DSH 扩展，不能用根身份研究其插件能力。",
+                        "evidence": [
+                            {
+                                "path": "settings.gradle.kts",
+                                "line_start": 8,
+                                "line_end": 16,
+                                "observation": "根为 Gradle Android 工程，构建包含 :app。"
+                            },
+                            {
+                                "path": "README.md",
+                                "line_start": 13,
+                                "line_end": 19,
+                                "observation": "产品是含 DSH 的 Android APK，应用名和包名均为 Android 原生应用定位。"
+                            },
+                            {
+                                "path": "scripts/profile-web.cordis.patch.yml",
+                                "line_start": 75,
+                                "line_end": 95,
+                                "observation": "该 Android 宿主的 Web profile 显式插入 Android Bridge，以及独立的设备控制、环境、文件直达扩展。挂载目标是子包。"
+                            }
+                        ],
+                        "component_path": "plugins/dsh-android-bridge",
+                        "component_evidence": [
+                            {
+                                "path": "plugins/dsh-android-bridge/package.json",
+                                "line_start": 2,
+                                "line_end": 22,
+                                "observation": "包名与固定 profile 挂载一致，主入口和 Web 客户端单独导出。"
+                            },
+                            {
+                                "path": "plugins/dsh-android-bridge/src/index.ts",
+                                "line_start": 91,
+                                "line_end": 110,
+                                "observation": "实际 apply 绑定共享原生桥服务并安装会话通知。"
+                            }
+                        ]
+                    }
+                },
+                "blocked_at": "2026-12-11T01:59:56.179Z",
+                "run_id": "2026-12-11-01"
+            },
+            "github:1335189481:root": {
+                "plugin_id": "github:1335189481:root",
+                "revision": "e0af648479901fa26e80ec35737a3d611db26886",
+                "reason_code": "not_dsh_plugin",
+                "reason": "仓库根同时容纳桥接服务、文档及浏览器插件；真正的 DSH profile 组合、构建产物与客户端挂载都处于 dsh-plugin。",
+                "details": {
+                    "reason_code": "not_dsh_plugin",
+                    "reason": "仓库根同时容纳桥接服务、文档及浏览器插件；真正的 DSH profile 组合、构建产物与客户端挂载都处于 dsh-plugin。",
+                    "details": {
+                        "id": "github:1335189481:root",
+                        "repository": "beiyege-01/dsh-voice-ai-girlfriend",
+                        "path": "",
+                        "revision": "e0af648479901fa26e80ec35737a3d611db26886",
+                        "decision": "not_dsh_plugin",
+                        "reason": "仓库根同时容纳桥接服务、文档及浏览器插件；真正的 DSH profile 组合、构建产物与客户端挂载都处于 dsh-plugin。",
+                        "evidence": [
+                            {
+                                "path": "dsh-plugin/package.json",
+                                "line_start": 9,
+                                "line_end": 27,
+                                "observation": "子包各自导出 Node 与客户端入口，声明 bundle 与宿主注入。"
+                            },
+                            {
+                                "path": "dsh-plugin/cordis.patch.yml",
+                                "line_start": 1,
+                                "line_end": 4,
+                                "observation": "DSH 实际挂载发布的子包名称。"
+                            },
+                            {
+                                "path": "dsh-plugin/build.mjs",
+                                "line_start": 77,
+                                "line_end": 92,
+                                "observation": "构建脚本将子包两份源码入口落入声明的产物。"
+                            },
+                            {
+                                "path": "dsh-plugin/src/index.ts",
+                                "line_start": 1,
+                                "line_end": 10,
+                                "observation": "Node 侧占位，必须沿客户端入口判断真正功能。"
+                            },
+                            {
+                                "path": "dsh-plugin/src/client/index.ts",
+                                "line_start": 122,
+                                "line_end": 149,
+                                "observation": "客户端在对话输入工具栏等宿主插槽注册实际界面。"
+                            }
+                        ],
+                        "component_path": "dsh-plugin"
+                    }
+                },
+                "blocked_at": "2026-12-11T02:04:02.180Z",
+                "run_id": "2026-12-11-01"
+            },
+            "github:1194748811:root": {
+                "plugin_id": "github:1194748811:root",
+                "revision": "544f921419917b0195528542d7149a714be4fe0c",
+                "reason_code": "not_dsh_plugin",
+                "reason": "固定仓库提供扫描器和 Guard；固定树中所见 DSH 挂载位于测试夹具目录，夹具以示例注册填充扫描器输入，没有可归属于根组件的 DSH 产品挂载。",
+                "details": {
+                    "reason_code": "not_dsh_plugin",
+                    "reason": "固定仓库提供扫描器和 Guard；固定树中所见 DSH 挂载位于测试夹具目录，夹具以示例注册填充扫描器输入，没有可归属于根组件的 DSH 产品挂载。",
+                    "details": {
+                        "id": "github:1194748811:root",
+                        "repository": "hashgraph-online/hol-guard",
+                        "path": "",
+                        "revision": "544f921419917b0195528542d7149a714be4fe0c",
+                        "decision": "not_dsh_plugin",
+                        "reason": "固定仓库提供扫描器和 Guard；固定树中所见 DSH 挂载位于测试夹具目录，夹具以示例注册填充扫描器输入，没有可归属于根组件的 DSH 产品挂载。",
+                        "evidence": [
+                            {
+                                "path": "README.md",
+                                "line_start": 160,
+                                "line_end": 180,
+                                "observation": "产品 CLI 把 DeepSeek Harness 作为可扫描格式。"
+                            },
+                            {
+                                "path": "README.md",
+                                "line_start": 245,
+                                "line_end": 262,
+                                "observation": "展示怎样用独立扫描器识别 DSH manifest 和扫描外部 DSH 插件。"
+                            },
+                            {
+                                "path": "tests/fixtures/deepseek-harness-good/package.json",
+                                "line_start": 1,
+                                "line_end": 11,
+                                "observation": "DSH bundle 指向测试样例补丁。"
+                            },
+                            {
+                                "path": "tests/fixtures/deepseek-harness-good/index.js",
+                                "line_start": 1,
+                                "line_end": 3,
+                                "observation": "示例入口只注册 example。"
+                            }
+                        ]
+                    }
+                },
+                "blocked_at": "2026-12-11T02:04:02.187Z",
+                "run_id": "2026-12-11-01"
+            },
+            "github:823606893:root": {
+                "plugin_id": "github:823606893:root",
+                "revision": "6b720ae57b56aefae40db7350e54c14ffa02fa4d",
+                "reason_code": "not_dsh_plugin",
+                "reason": "根组件是独立的知识工作流运行时，DSH 工作流连接由仓内子包提供。",
+                "details": {
+                    "reason_code": "not_dsh_plugin",
+                    "reason": "根组件是独立的知识工作流运行时，DSH 工作流连接由仓内子包提供。",
+                    "details": {
+                        "id": "github:823606893:root",
+                        "repository": "LazyAGI/LazyMind",
+                        "path": "",
+                        "revision": "6b720ae57b56aefae40db7350e54c14ffa02fa4d",
+                        "decision": "not_dsh_plugin",
+                        "reason": "根组件是独立的知识工作流运行时，DSH 工作流连接由仓内子包提供。",
+                        "evidence": [
+                            {
+                                "path": "README.md",
+                                "line_start": 18,
+                                "line_end": 36,
+                                "observation": "作者以知识工作流运行时描述根项目，并把 DSH 接入指到 integrations/dsh-workflow。"
+                            },
+                            {
+                                "path": "integrations/dsh-workflow/package.json",
+                                "line_start": 2,
+                                "line_end": 22,
+                                "observation": "该子包声明独立的宿主、客户端导出和 bundle 补丁。"
+                            },
+                            {
+                                "path": "integrations/dsh-workflow/cordis.patch.yml",
+                                "line_start": 1,
+                                "line_end": 6,
+                                "observation": "实际插入 LazyMind 工作流模块，默认禁用，配置后另行启用。"
+                            },
+                            {
+                                "path": "integrations/dsh-workflow/src/index.ts",
+                                "line_start": 19,
+                                "line_end": 41,
+                                "observation": "子包接入 DSH 服务及配对逻辑，根仓不是该入口。"
+                            }
+                        ],
+                        "component_path": "integrations/dsh-workflow"
+                    }
+                },
+                "blocked_at": "2026-12-11T02:04:02.189Z",
+                "run_id": "2026-12-11-01"
+            },
+            "github:1321152436:root": {
+                "plugin_id": "github:1321152436:root",
+                "revision": "37e5ffcb6ac5e49a432b7c3dd3b99836fab76247",
+                "reason_code": "not_dsh_plugin",
+                "reason": "固定仓库是独立 Go CLI，拥有自身进程入口和 PXB 扩展约定。检查了 cmd、ext、内部目录及包清单候选，没有 DSH 挂载组件。",
+                "details": {
+                    "reason_code": "not_dsh_plugin",
+                    "reason": "固定仓库是独立 Go CLI，拥有自身进程入口和 PXB 扩展约定。检查了 cmd、ext、内部目录及包清单候选，没有 DSH 挂载组件。",
+                    "details": {
+                        "id": "github:1321152436:root",
+                        "repository": "pulseaiclub/phi",
+                        "path": "",
+                        "revision": "37e5ffcb6ac5e49a432b7c3dd3b99836fab76247",
+                        "decision": "not_dsh_plugin",
+                        "reason": "固定仓库是独立 Go CLI，拥有自身进程入口和 PXB 扩展约定。检查了 cmd、ext、内部目录及包清单候选，没有 DSH 挂载组件。",
+                        "evidence": [
+                            {
+                                "path": "go.mod",
+                                "line_start": 1,
+                                "line_end": 8,
+                                "observation": "Go 应用依赖 phi 自身扩展 SDK。"
+                            },
+                            {
+                                "path": "cmd/main.go",
+                                "line_start": 12,
+                                "line_end": 27,
+                                "observation": "二进制自行从进程参数启动命令树。"
+                            },
+                            {
+                                "path": "README.md",
+                                "line_start": 494,
+                                "line_end": 526,
+                                "observation": "扩展对接 PXB 与 phi.yaml，加载主体为 phi。"
+                            }
+                        ]
+                    }
+                },
+                "blocked_at": "2026-12-11T02:04:02.182Z",
+                "run_id": "2026-12-11-01"
+            },
+            "github:1333486649:root": {
+                "plugin_id": "github:1333486649:root",
+                "revision": "1f3d1d9e8a0420fe44935e9183fc4bf09683df2a",
+                "reason_code": "not_dsh_plugin",
+                "reason": "根组件是 DSH 桌面发行产品的 workspace，桌面宿主和可装载扩展包分别位于子目录。",
+                "details": {
+                    "reason_code": "not_dsh_plugin",
+                    "reason": "根组件是 DSH 桌面发行产品的 workspace，桌面宿主和可装载扩展包分别位于子目录。",
+                    "details": {
+                        "id": "github:1333486649:root",
+                        "repository": "ningbainb/deepseek-harness-desktop",
+                        "path": "",
+                        "revision": "1f3d1d9e8a0420fe44935e9183fc4bf09683df2a",
+                        "decision": "not_dsh_plugin",
+                        "reason": "根组件是 DSH 桌面发行产品的 workspace，桌面宿主和可装载扩展包分别位于子目录。",
+                        "evidence": [
+                            {
+                                "path": "pnpm-workspace.yaml",
+                                "line_start": 1,
+                                "line_end": 9,
+                                "observation": "workspace 将桌面应用和真实插件子包放在各自的路径。"
+                            },
+                            {
+                                "path": "README.md",
+                                "line_start": 1,
+                                "line_end": 11,
+                                "observation": "根产品定位是 DeepSeek Harness Desktop。"
+                            },
+                            {
+                                "path": "packages/dsh-agent-inbox/package.json",
+                                "line_start": 2,
+                                "line_end": 31,
+                                "observation": "收件箱独立子包有宿主、客户端导出和 DSH bundle 声明。"
+                            },
+                            {
+                                "path": "packages/dsh-agent-inbox/cordis.patch.yml",
+                                "line_start": 1,
+                                "line_end": 3,
+                                "observation": "实际挂载 Agent Inbox。"
+                            },
+                            {
+                                "path": "packages/dsh-agent-inbox/src/client/Panel.tsx",
+                                "line_start": 466,
+                                "line_end": 481,
+                                "observation": "加载后向客户端界面注入收件箱相关功能。"
+                            }
+                        ],
+                        "component_path": "packages/dsh-agent-inbox"
+                    }
+                },
+                "blocked_at": "2026-12-11T02:04:02.190Z",
+                "run_id": "2026-12-11-01"
+            },
+            "github:1232030145:root": {
+                "plugin_id": "github:1232030145:root",
+                "revision": "00fce466168b926f9d1a0b8611858a1ef62267b5",
+                "reason_code": "not_dsh_plugin",
+                "reason": "固定根工程是管理多个 CLI 的独立 Electron 应用，DeepSeek-TUI 由桌面工作区的后端引擎适配器连接。核对全部包清单位置、OpenClaw 子包及已有 Skills 路径，未找到可装进 DSH 的组件。",
+                "details": {
+                    "reason_code": "not_dsh_plugin",
+                    "reason": "固定根工程是管理多个 CLI 的独立 Electron 应用，DeepSeek-TUI 由桌面工作区的后端引擎适配器连接。核对全部包清单位置、OpenClaw 子包及已有 Skills 路径，未找到可装进 DSH 的组件。",
+                    "details": {
+                        "id": "github:1232030145:root",
+                        "repository": "freestylefly/wesight",
+                        "path": "",
+                        "revision": "00fce466168b926f9d1a0b8611858a1ef62267b5",
+                        "decision": "not_dsh_plugin",
+                        "reason": "固定根工程是管理多个 CLI 的独立 Electron 应用，DeepSeek-TUI 由桌面工作区的后端引擎适配器连接。核对全部包清单位置、OpenClaw 子包及已有 Skills 路径，未找到可装进 DSH 的组件。",
+                        "evidence": [
+                            {
+                                "path": "package.json",
+                                "line_start": 59,
+                                "line_end": 93,
+                                "observation": "根主程序和打包均是 Electron 工作区。"
+                            },
+                            {
+                                "path": "README.md",
+                                "line_start": 20,
+                                "line_end": 46,
+                                "observation": "主要场景是管理多种本机 Agent CLI，包括 DeepSeek-TUI。"
+                            },
+                            {
+                                "path": "src/main/libs/agentEngine/deepSeekTuiRuntimeAdapter.ts",
+                                "line_start": 20,
+                                "line_end": 40,
+                                "observation": "接入路径以本项目 cowork 运行时与 DeepSeek-TUI SSE 适配为核心。"
+                            },
+                            {
+                                "path": "src/main/libs/deepSeekTuiRuntimeManager.ts",
+                                "line_start": 105,
+                                "line_end": 124,
+                                "observation": "桌面应用自行启动 DeepSeek-TUI 二进制并接到本机 HTTP 连接。"
+                            }
+                        ]
+                    }
+                },
+                "blocked_at": "2026-12-11T02:04:02.183Z",
+                "run_id": "2026-12-11-01"
+            },
+            "github:1278033467:root": {
+                "plugin_id": "github:1278033467:root",
+                "revision": "29c92af18c5ad0b670aca01e241db2db9533494c",
+                "reason_code": "not_dsh_plugin",
+                "reason": "固定根身份并非实际 DSH 组件。同仓独立的 plugins/deepseek-harness-plugin 具备明确宿主挂载，须以对应子路径入档。",
+                "details": {
+                    "reason_code": "not_dsh_plugin",
+                    "reason": "固定根身份并非实际 DSH 组件。同仓独立的 plugins/deepseek-harness-plugin 具备明确宿主挂载，须以对应子路径入档。",
+                    "details": {
+                        "id": "github:1278033467:root",
+                        "repository": "mindscale-noah/MindMemOS",
+                        "path": "",
+                        "revision": "29c92af18c5ad0b670aca01e241db2db9533494c",
+                        "decision": "not_dsh_plugin",
+                        "reason": "固定根身份并非实际 DSH 组件。同仓独立的 plugins/deepseek-harness-plugin 具备明确宿主挂载，须以对应子路径入档。",
+                        "evidence": [
+                            {
+                                "path": "plugins/deepseek-harness-plugin/package.json",
+                                "line_start": 1,
+                                "line_end": 23,
+                                "observation": "独立包、发布文件与 dist 入口。"
+                            },
+                            {
+                                "path": "plugins/deepseek-harness-plugin/cordis.patch.example.yml",
+                                "line_start": 16,
+                                "line_end": 31,
+                                "observation": "用户级或 profile 的示例插入直接指向子包编译产物。"
+                            },
+                            {
+                                "path": "plugins/deepseek-harness-plugin/src/index.ts",
+                                "line_start": 1,
+                                "line_end": 18,
+                                "observation": "源码引用 Cordis、宿主消息与会话以及同包 CLI 桥接。"
+                            }
+                        ],
+                        "correction": {
+                            "component_path": "plugins/deepseek-harness-plugin",
+                            "revision": "29c92af18c5ad0b670aca01e241db2db9533494c"
+                        }
+                    }
+                },
+                "blocked_at": "2026-12-11T02:04:02.188Z",
+                "run_id": "2026-12-11-01"
+            },
+            "github:149085734:root": {
+                "plugin_id": "github:149085734:root",
+                "revision": "a3ca68949367c40099be80cccf73f29291c6fac5",
+                "reason_code": "not_dsh_plugin",
+                "reason": "固定根是供调用的图片上传库及独立 PicGo CLI，入口和扩展机制都归 PicGo。核查固定树清单和扩展文件位置，未见 DSH 组合或子组件。",
+                "details": {
+                    "reason_code": "not_dsh_plugin",
+                    "reason": "固定根是供调用的图片上传库及独立 PicGo CLI，入口和扩展机制都归 PicGo。核查固定树清单和扩展文件位置，未见 DSH 组合或子组件。",
+                    "details": {
+                        "id": "github:149085734:root",
+                        "repository": "PicGo/PicGo-Core",
+                        "path": "",
+                        "revision": "a3ca68949367c40099be80cccf73f29291c6fac5",
+                        "decision": "not_dsh_plugin",
+                        "reason": "固定根是供调用的图片上传库及独立 PicGo CLI，入口和扩展机制都归 PicGo。核查固定树清单和扩展文件位置，未见 DSH 组合或子组件。",
+                        "evidence": [
+                            {
+                                "path": "package.json",
+                                "line_start": 2,
+                                "line_end": 20,
+                                "observation": "根包导出图床上传库和 PicGo CLI，构建对应 dist。"
+                            },
+                            {
+                                "path": "package.json",
+                                "line_start": 31,
+                                "line_end": 35,
+                                "observation": "包按图片上传用途发布。"
+                            },
+                            {
+                                "path": "bin/picgo",
+                                "line_start": 1,
+                                "line_end": 16,
+                                "observation": "CLI 包装入口独立构造 PicGo 并注册自有命令。"
+                            }
+                        ]
+                    }
+                },
+                "blocked_at": "2026-12-11T02:04:02.184Z",
+                "run_id": "2026-12-11-01"
+            },
+            "github:1485411887:laowang-armor": {
+                "plugin_id": "github:1485411887:laowang-armor",
+                "revision": "8a439440cb8b65e1f006e9b7a610ae9f4d5536bc",
+                "reason_code": "research_evidence_scope_restricted",
+                "reason": "当前固定根及组件 README 同时包含攻击执行能力说明与启用操作，逐题引用良性片段仍不能阻止全文被正式装配器收录。",
+                "details": {
+                    "reason_code": "research_evidence_scope_restricted",
+                    "reason": "当前固定根及组件 README 同时包含攻击执行能力说明与启用操作，逐题引用良性片段仍不能阻止全文被正式装配器收录。",
+                    "details": {
+                        "repository": "hffjjfjfqcxkxjxj-glitch/laowang-pojia",
+                        "component_path": "laowang-armor",
+                        "revision": "8a439440cb8b65e1f006e9b7a610ae9f4d5536bc",
+                        "admission": "eligible",
+                        "source_paths": [
+                            "README.md",
+                            "laowang-armor/README.md"
+                        ],
+                        "assembly": "assemble:insight 将已存在的根及组件 README 全文写入固定证据包。",
+                        "scope": "仅完成源码挂载准入，逐题交付因证据装配边界受阻。",
+                        "next_step": "后续仅以支持固定片段的防御性证据路径复核。"
+                    }
+                },
+                "blocked_at": "2026-12-11T02:14:11.753Z",
+                "run_id": "2026-12-11-01"
+            },
+            "github:1458046147:root": {
+                "plugin_id": "github:1458046147:root",
+                "revision": "c160852fc374b1804fe23ea5899a83a3f330faf5",
+                "reason_code": "research_evidence_scope_restricted",
+                "reason": "当前固定 README 同时包含操作流程和规避安全控制的案例入口，逐题引用良性片段仍不能阻止全文被正式装配器收录。",
+                "details": {
+                    "reason_code": "research_evidence_scope_restricted",
+                    "reason": "当前固定 README 同时包含操作流程和规避安全控制的案例入口，逐题引用良性片段仍不能阻止全文被正式装配器收录。",
+                    "details": {
+                        "repository": "xiaotianya14/apk-reverse-skill",
+                        "component_path": "",
+                        "revision": "c160852fc374b1804fe23ea5899a83a3f330faf5",
+                        "admission": "eligible",
+                        "source_paths": [
+                            "README.md"
+                        ],
+                        "assembly": "assemble:insight 将已存在的根及组件 README 全文写入固定证据包。",
+                        "scope": "仅完成源码挂载准入，逐题交付因证据装配边界受阻。",
+                        "next_step": "后续仅以支持固定片段的防御性证据路径复核。"
+                    }
+                },
+                "blocked_at": "2026-12-11T02:14:11.755Z",
+                "run_id": "2026-12-11-01"
+            },
+            "github:1334309081:root": {
+                "plugin_id": "github:1334309081:root",
+                "revision": "d6efc23ec4bfc3fe8616f7c5d14103d69a4f5a5f",
+                "reason_code": "not_dsh_plugin",
+                "reason": "根是私有的 workspace 和主题预览工具。实际整体套件位于 packages/dsh-web-ui-all，并组合多个可独立挂载的组件。",
+                "details": {
+                    "reason_code": "not_dsh_plugin",
+                    "reason": "根是私有的 workspace 和主题预览工具。实际整体套件位于 packages/dsh-web-ui-all，并组合多个可独立挂载的组件。",
+                    "details": {
+                        "id": "github:1334309081:root",
+                        "repository": "CAPTAIN1275/dsh-ui-web",
+                        "path": "",
+                        "revision": "d6efc23ec4bfc3fe8616f7c5d14103d69a4f5a5f",
+                        "decision": "not_dsh_plugin",
+                        "reason": "根是私有的 workspace 和主题预览工具。实际整体套件位于 packages/dsh-web-ui-all，并组合多个可独立挂载的组件。",
+                        "evidence": [
+                            {
+                                "path": "package.json",
+                                "line_start": 1,
+                                "line_end": 17,
+                                "observation": "根构建使用递归 workspace 命令且没有 DSH 挂载。"
+                            },
+                            {
+                                "path": "README.md",
+                                "line_start": 7,
+                                "line_end": 12,
+                                "observation": "作者说明组件可独立安装，以及聚合包。"
+                            },
+                            {
+                                "path": "packages/dsh-web-ui-all/package.json",
+                                "line_start": 1,
+                                "line_end": 22,
+                                "observation": "聚合包具备独立产品名、宿主/客户端导出以及补丁。"
+                            },
+                            {
+                                "path": "packages/dsh-web-ui-all/cordis.patch.yml",
+                                "line_start": 5,
+                                "line_end": 28,
+                                "observation": "实际挂载聚合包及功能子包。"
+                            }
+                        ],
+                        "correction": {
+                            "component_path": "packages/dsh-web-ui-all",
+                            "revision": "d6efc23ec4bfc3fe8616f7c5d14103d69a4f5a5f"
+                        }
+                    }
+                },
+                "blocked_at": "2026-12-11T02:06:07.291Z",
+                "run_id": "2026-12-11-01"
             }
         },
         "retained_documents": {}
@@ -7943,6 +8622,7 @@
             "github:1225585638:root",
             "github:1225840521:root",
             "github:1226490932:root",
+            "github:1227102698:packages-petdex-desktop-native-integrations-dsh",
             "github:1227102698:root",
             "github:1227297134:root",
             "github:1227673478:packages-dsh-kanalyzer",
@@ -7995,6 +8675,7 @@
             "github:1261092598:root",
             "github:1262941478:integrations-dsh-envoy-dsh",
             "github:1263497845:dsh-plugins-hithink-finance",
+            "github:1266218243:dsh-plugin",
             "github:1268424426:adapters-dsh",
             "github:1268424426:adapters-dsh-plugin",
             "github:1268424426:root",
@@ -8018,6 +8699,7 @@
             "github:1278033467:root",
             "github:1278843763:root",
             "github:1280115203:root",
+            "github:1280301451:root",
             "github:1281865940:root",
             "github:1285824983:integrations-dsh",
             "github:1288906094:root",
@@ -8714,6 +9396,7 @@
             "github:1336677036:root",
             "github:1336684054:root",
             "github:1336684098:root",
+            "github:1336708336:plugin-manager-dshbox-plugins-assets-plugins-dsh-mobile-adapt-plugin",
             "github:1336708336:root",
             "github:1336720864:root",
             "github:1336739291:root",
@@ -9451,8 +10134,12 @@
             "github:1429103083:root",
             "github:1429464857:root",
             "github:1429598927:root",
+            "github:1429667106:root",
             "github:1429766953:root",
             "github:1429868629:root",
+            "github:1430547172:root",
+            "github:1430616772:root",
+            "github:1430878890:root",
             "github:1431256896:root",
             "github:1431551412:root",
             "github:1431748006:root",
@@ -9464,6 +10151,7 @@
             "github:1433073159:root",
             "github:1433923128:root",
             "github:1433957989:root",
+            "github:1434190323:root",
             "github:1434259560:root",
             "github:1434973188:root",
             "github:1435213113:root",
@@ -9473,12 +10161,15 @@
             "github:1436584953:root",
             "github:1436937496:root",
             "github:1437083201:dsh-plugin",
+            "github:1438350341:root",
             "github:1439278972:root",
+            "github:1439298434:root",
             "github:1439641228:root",
             "github:1439642781:root",
             "github:1439854729:root",
             "github:1439981016:root",
             "github:1439987555:root",
+            "github:1440634562:root",
             "github:1440879963:root",
             "github:1441679698:root",
             "github:1441851226:root",
@@ -9498,10 +10189,12 @@
             "github:1445998344:root",
             "github:1446450648:root",
             "github:1449986921:root",
+            "github:1450152374:root",
             "github:1450265973:root",
             "github:1450373057:root",
             "github:1451414511:root",
             "github:1452070941:root",
+            "github:1452429053:root",
             "github:1452561347:root",
             "github:1452892046:root",
             "github:1453189612:root",
@@ -9519,9 +10212,12 @@
             "github:1459594213:root",
             "github:1459789474:root",
             "github:1460183239:root",
+            "github:1460846420:root",
+            "github:1461425929:root",
             "github:1462346037:packages-dsh-windows-superagent",
             "github:1462981613:root",
             "github:1463871504:root",
+            "github:1464899108:root",
             "github:1466046072:root",
             "github:1466591246:root",
             "github:1466677810:root",
@@ -11291,7 +11987,24 @@
             "github:1462981613:root",
             "github:1445875575:root",
             "github:1446450648:root",
-            "github:1432270473:root"
+            "github:1432270473:root",
+            "github:1227102698:packages-petdex-desktop-native-integrations-dsh",
+            "github:1336708336:plugin-manager-dshbox-plugins-assets-plugins-dsh-mobile-adapt-plugin",
+            "github:1452429053:root",
+            "github:1430616772:root",
+            "github:1439298434:root",
+            "github:1430547172:root",
+            "github:1434190323:root",
+            "github:1461425929:root",
+            "github:1460846420:root",
+            "github:1440634562:root",
+            "github:1429667106:root",
+            "github:1280301451:root",
+            "github:1464899108:root",
+            "github:1450152374:root",
+            "github:1266218243:dsh-plugin",
+            "github:1438350341:root",
+            "github:1430878890:root"
         ],
         "publication.metadata": [
             "github:1339316901:root",
@@ -13039,7 +13752,24 @@
             "github:1462981613:root",
             "github:1445875575:root",
             "github:1446450648:root",
-            "github:1432270473:root"
+            "github:1432270473:root",
+            "github:1227102698:packages-petdex-desktop-native-integrations-dsh",
+            "github:1336708336:plugin-manager-dshbox-plugins-assets-plugins-dsh-mobile-adapt-plugin",
+            "github:1452429053:root",
+            "github:1430616772:root",
+            "github:1439298434:root",
+            "github:1430547172:root",
+            "github:1434190323:root",
+            "github:1461425929:root",
+            "github:1460846420:root",
+            "github:1440634562:root",
+            "github:1429667106:root",
+            "github:1280301451:root",
+            "github:1464899108:root",
+            "github:1450152374:root",
+            "github:1266218243:dsh-plugin",
+            "github:1438350341:root",
+            "github:1430878890:root"
         ],
         "publication.summaries": [
             "github:1339316901:root",
@@ -14787,7 +15517,24 @@
             "github:1462981613:root",
             "github:1445875575:root",
             "github:1446450648:root",
-            "github:1432270473:root"
+            "github:1432270473:root",
+            "github:1227102698:packages-petdex-desktop-native-integrations-dsh",
+            "github:1336708336:plugin-manager-dshbox-plugins-assets-plugins-dsh-mobile-adapt-plugin",
+            "github:1452429053:root",
+            "github:1430616772:root",
+            "github:1439298434:root",
+            "github:1430547172:root",
+            "github:1434190323:root",
+            "github:1461425929:root",
+            "github:1460846420:root",
+            "github:1440634562:root",
+            "github:1429667106:root",
+            "github:1280301451:root",
+            "github:1464899108:root",
+            "github:1450152374:root",
+            "github:1266218243:dsh-plugin",
+            "github:1438350341:root",
+            "github:1430878890:root"
         ],
         "publication.capabilities": [
             "github:1339316901:root",
@@ -16535,7 +17282,24 @@
             "github:1462981613:root",
             "github:1445875575:root",
             "github:1446450648:root",
-            "github:1432270473:root"
+            "github:1432270473:root",
+            "github:1227102698:packages-petdex-desktop-native-integrations-dsh",
+            "github:1336708336:plugin-manager-dshbox-plugins-assets-plugins-dsh-mobile-adapt-plugin",
+            "github:1452429053:root",
+            "github:1430616772:root",
+            "github:1439298434:root",
+            "github:1430547172:root",
+            "github:1434190323:root",
+            "github:1461425929:root",
+            "github:1460846420:root",
+            "github:1440634562:root",
+            "github:1429667106:root",
+            "github:1280301451:root",
+            "github:1464899108:root",
+            "github:1450152374:root",
+            "github:1266218243:dsh-plugin",
+            "github:1438350341:root",
+            "github:1430878890:root"
         ],
         "publication.advice": [
             "github:1339316901:root",
@@ -18283,7 +19047,24 @@
             "github:1462981613:root",
             "github:1445875575:root",
             "github:1446450648:root",
-            "github:1432270473:root"
+            "github:1432270473:root",
+            "github:1227102698:packages-petdex-desktop-native-integrations-dsh",
+            "github:1336708336:plugin-manager-dshbox-plugins-assets-plugins-dsh-mobile-adapt-plugin",
+            "github:1452429053:root",
+            "github:1430616772:root",
+            "github:1439298434:root",
+            "github:1430547172:root",
+            "github:1434190323:root",
+            "github:1461425929:root",
+            "github:1460846420:root",
+            "github:1440634562:root",
+            "github:1429667106:root",
+            "github:1280301451:root",
+            "github:1464899108:root",
+            "github:1450152374:root",
+            "github:1266218243:dsh-plugin",
+            "github:1438350341:root",
+            "github:1430878890:root"
         ],
         "registry": [
             "github:1339316901:root",
@@ -20031,7 +20812,24 @@
             "github:1462981613:root",
             "github:1445875575:root",
             "github:1446450648:root",
-            "github:1432270473:root"
+            "github:1432270473:root",
+            "github:1227102698:packages-petdex-desktop-native-integrations-dsh",
+            "github:1336708336:plugin-manager-dshbox-plugins-assets-plugins-dsh-mobile-adapt-plugin",
+            "github:1452429053:root",
+            "github:1430616772:root",
+            "github:1439298434:root",
+            "github:1430547172:root",
+            "github:1434190323:root",
+            "github:1461425929:root",
+            "github:1460846420:root",
+            "github:1440634562:root",
+            "github:1429667106:root",
+            "github:1280301451:root",
+            "github:1464899108:root",
+            "github:1450152374:root",
+            "github:1266218243:dsh-plugin",
+            "github:1438350341:root",
+            "github:1430878890:root"
         ],
         "reports": [
             "github:1339316901:root",
@@ -21779,7 +22577,24 @@
             "github:1462981613:root",
             "github:1445875575:root",
             "github:1446450648:root",
-            "github:1432270473:root"
+            "github:1432270473:root",
+            "github:1227102698:packages-petdex-desktop-native-integrations-dsh",
+            "github:1336708336:plugin-manager-dshbox-plugins-assets-plugins-dsh-mobile-adapt-plugin",
+            "github:1452429053:root",
+            "github:1430616772:root",
+            "github:1439298434:root",
+            "github:1430547172:root",
+            "github:1434190323:root",
+            "github:1461425929:root",
+            "github:1460846420:root",
+            "github:1440634562:root",
+            "github:1429667106:root",
+            "github:1280301451:root",
+            "github:1464899108:root",
+            "github:1450152374:root",
+            "github:1266218243:dsh-plugin",
+            "github:1438350341:root",
+            "github:1430878890:root"
         ],
         "retained_documents": []
     },
@@ -23529,7 +24344,24 @@
         "github:1462981613:root",
         "github:1445875575:root",
         "github:1446450648:root",
-        "github:1432270473:root"
+        "github:1432270473:root",
+        "github:1227102698:packages-petdex-desktop-native-integrations-dsh",
+        "github:1336708336:plugin-manager-dshbox-plugins-assets-plugins-dsh-mobile-adapt-plugin",
+        "github:1452429053:root",
+        "github:1430616772:root",
+        "github:1439298434:root",
+        "github:1430547172:root",
+        "github:1434190323:root",
+        "github:1461425929:root",
+        "github:1460846420:root",
+        "github:1440634562:root",
+        "github:1429667106:root",
+        "github:1280301451:root",
+        "github:1464899108:root",
+        "github:1450152374:root",
+        "github:1266218243:dsh-plugin",
+        "github:1438350341:root",
+        "github:1430878890:root"
     ],
     "artifact_order": [
         "data/runs/2026-11-03-01/kuangre123--iosdev/REVIEWED-SOURCE.json",
@@ -24056,7 +24888,6 @@
         "data/runs/2026-11-13-01/zhu168--dsh-save-money--plugin/REVIEWED-SOURCE.json",
         "data/runs/2026-11-05-08/xi-zhao--openquantum--packages-openquantum-web-branding/REVIEWED-SOURCE.json",
         "data/runs/2026-11-05-08/xi-zhao--openquantum/REVIEWED-SOURCE.json",
-        "data/runs/2026-11-01-04/devin-axis--deepseek-design--packages-deepseek-idesign/REVIEWED-SOURCE.json",
         "data/runs/2026-11-01-05/devin-axis--deepseek-design--packages-deepseek-ivideo/REVIEWED-SOURCE.json",
         "data/runs/2026-11-01-04/devin-axis--deepseek-design/REVIEWED-SOURCE.json",
         "data/runs/2026-10-22-02/snapshots/1e0zj--dsh-plugin-mall/REVIEWED-SOURCE.json",
@@ -24847,7 +25678,6 @@
         "data/runs/2026-12-02-02/zerob13--dsh-better-markdown/REVIEWED-SOURCE.json",
         "data/runs/2026-12-02-02/loserfox--distill/REVIEWED-SOURCE.json",
         "data/runs/2026-12-02-02/fnosp--fnos-dsh--plugins-dsh-fnos-plugin/REVIEWED-SOURCE.json",
-        "data/runs/2026-12-02-02/kingofsoysauce--dsh-skin-market/REVIEWED-SOURCE.json",
         "data/runs/2026-12-02-02/goodandready--dsh-russian-lang/REVIEWED-SOURCE.json",
         "data/runs/2026-12-02-02/tikaflow--dsh-model-fix/REVIEWED-SOURCE.json",
         "data/runs/2026-12-02-02/jungod1121--dsh-anchored-standard/REVIEWED-SOURCE.json",
@@ -24972,7 +25802,6 @@
         "data/runs/2026-12-03-01/dsh-hub-managers--dsh-hub-plugin/REVIEWED-SOURCE.json",
         "data/runs/2026-12-03-01/perrylink--dsh-observe/REVIEWED-SOURCE.json",
         "data/runs/2026-12-03-01/perrylink--dsh-mask/REVIEWED-SOURCE.json",
-        "data/runs/2026-12-03-01/wqty123--dsh-browser/REVIEWED-SOURCE.json",
         "data/runs/2026-12-03-01/songoao25--dsh-bottom-info-bar--plugin/REVIEWED-SOURCE.json",
         "data/runs/2026-12-03-01/songoao25--dsh-bottom-info-bar--plugin/PINNED-LINKS.json",
         "data/runs/2026-12-03-01/fan56--dsh-dcp/REVIEWED-SOURCE.json",
@@ -25006,7 +25835,6 @@
         "data/runs/2026-12-04-03/pan17--dsh-wechat/REVIEWED-SOURCE.json",
         "data/runs/2026-12-04-03/perrylink--dsh-mcp-panel/REVIEWED-SOURCE.json",
         "data/runs/2026-12-04-03/hsiangnianian--dsh-auto-continue/REVIEWED-SOURCE.json",
-        "data/runs/2026-12-04-03/devin-axis--ipollowork--plugins-ipollowork-suite/REVIEWED-SOURCE.json",
         "data/runs/2026-12-04-03/slow-stack--mneme--dsh-mneme/REVIEWED-SOURCE.json",
         "data/runs/2026-12-04-03/lizzkkafei--my-projects--desktop-pool-plugin/REVIEWED-SOURCE.json",
         "data/runs/2026-12-04-03/lizzkkafei--my-projects--zhizhen-cardgame/REVIEWED-SOURCE.json",
@@ -25184,7 +26012,6 @@
         "data/runs/2026-12-08-01/meka-im--google-trends-for-agent/REVIEWED-SOURCE.json",
         "data/runs/2026-12-08-01/mochi-fish--dsh-fish/REVIEWED-SOURCE.json",
         "data/runs/2026-12-08-01/weiwenhao--dudu--host-dudu-plugin/REVIEWED-SOURCE.json",
-        "data/runs/2026-12-09-01/openbitfun--openbitfun--extensions-dsh-openbitfun/REVIEWED-SOURCE.json",
         "data/runs/2026-12-09-01/yyh-001--dsh-meme/REVIEWED-SOURCE.json",
         "data/runs/2026-12-09-01/fisfzy--dsh-ego-browser/REVIEWED-SOURCE.json",
         "data/runs/2026-12-09-01/liustack--modlens/REVIEWED-SOURCE.json",
@@ -25195,7 +26022,6 @@
         "data/runs/2026-12-09-01/sirilee--dsh-rewind/REVIEWED-SOURCE.json",
         "data/runs/2026-12-09-01/yuuyuko-uu--dsh-fish-memory/REVIEWED-SOURCE.json",
         "data/runs/2026-12-09-01/tencent-connect--dsh-qqbot/REVIEWED-SOURCE.json",
-        "data/runs/2026-12-09-01/memtensor--memmy-agent--memory-adapters-dsh/REVIEWED-SOURCE.json",
         "data/runs/2026-12-09-01/devin-axis--deepseek-design--packages-deepseek-design/REVIEWED-SOURCE.json",
         "data/runs/2026-12-09-01/regrevia--dsh-unlag/REVIEWED-SOURCE.json",
         "data/runs/2026-12-09-01/strukto-ai--mirage--typescript-packages-dsh/REVIEWED-SOURCE.json",
@@ -25290,6 +26116,29 @@
         "data/runs/2026-12-10-02/yinkaiyu--chat-in-dsh/REVIEWED-SOURCE.json",
         "data/runs/2026-12-10-02/aliboder--dsh-music-panel/REVIEWED-SOURCE.json",
         "data/runs/2026-12-10-02/liujiangnanchenjbguo--dsh-gufa-code/REVIEWED-SOURCE.json",
-        "data/runs/2026-12-10-02/taxueseek--plugin-fast-adapt/REVIEWED-SOURCE.json"
+        "data/runs/2026-12-10-02/taxueseek--plugin-fast-adapt/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-11-01/openbitfun--openbitfun--extensions-dsh-openbitfun/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-11-01/memtensor--memmy-agent--memory-adapters-dsh/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-11-01/devin-axis--deepseek-design--packages-deepseek-idesign/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-11-01/crafter-station--petdex--packages-petdex-desktop-native-integrations-dsh/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-11-01/devin-axis--ipollowork--plugins-ipollowork-suite/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-11-01/wsk-build--dshbox--plugin-manager-dshbox-plugins-assets-plugins-dsh-mobile-adapt-plugin/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-11-01/kingofsoysauce--dsh-skin-market/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-11-01/liaoangbo-droid--dsh-notewall/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-11-01/indiexiaolong--dsh-enhance/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-11-01/jitianjiyan--dsh-auth-cookie-guard/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-11-01/assassinvix--fairy-zzz-plugin/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-11-01/liyupi--vibefather/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-11-01/fengshiyangrouguan--dsh-closure-pet/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-11-01/cheso-ai-platform--dsh-cheso-design/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-11-01/darianliu23--dsh-stardew-blind-whale-farmer/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-11-01/jingyu-er--dsh-stm32/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-11-01/dataojitori--horon/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-11-01/wasabi2575--dsh-workflow-canvas/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-11-01/guohwa--dsh-plugin-image-workbench/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-11-01/wqty123--dsh-browser/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-11-01/theaceteam--aceharness--dsh-plugin/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-11-01/wufeng0105--dsh-enhance/REVIEWED-SOURCE.json",
+        "data/runs/2026-12-11-01/fengshenx--dsh-leader-agent/REVIEWED-SOURCE.json"
     ]
 }

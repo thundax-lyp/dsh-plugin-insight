@@ -20,11 +20,13 @@
 | [AnyAudio](#plugin-1436514499-root) | 在 DSH 会话中生成旁白、音乐和音效，用可编辑时间轴审听与改稿，再导出音频或带声视频。 | [Q04](../../plugins/cloudoyx--any-audio/INSIGHT.md#research-q04) 边界内优先小样试用，验收保存工程、导出 WAV 与复改位置，必要时用保留的原始文件迁回已有 DAW。 |
 | [Atlas Cloud Skills](#plugin-1175716983-root) | 提供 Atlas Cloud 多媒体生成指南、视频提示技能和示例工作流。 | [Q04](../../plugins/atlascloudai--atlas-cloud-skills/INSIGHT.md#research-q04) 建议先核素材许可、服务政策和预算，使用非敏感小样；任务状态未知时保留 ID 回查，不盲目新提交。 |
 | [Awesome GPT-Image2](#plugin-1220744720-root) | 收录 GPT-Image2 画廊案例和工业提示词模板，并提供辅助选择模板与风格的 Skill。 | [Q04](../../plugins/freestylefly--awesome-gpt-image-2/INSIGHT.md#research-q04) 先用一份商品海报简报对比两种写法，再按文案、比例、构图和返工次数决定是否继续参考。 |
+| [Bluxe 生图工作台](#plugin-1450152374-root) | 在 DSH 侧栏提供图像生成工作台，支持设置服务、排队生成及管理本地图片。 | 只向你授权的图像服务提交无敏感内容。 |
+| [Cheso Design](#plugin-1460846420-root) | 在 DSH 中提交 Cheso 创作任务、答复项目提问，并预览演示稿、海报和视频等产物。 | 以公开素材及短任务为限先看任务回执是否可回读，核对原项目的最终状态。 |
 | [Cutline 切线](#plugin-1232876215-zhizhen-cut) | 从 DeepSeek Harness 会话打开浏览器视频编辑台，导入素材、剪辑、制作字幕并导出。 | 仅在隔离 profile 使用可重新取得的公开短样，首次应实际导出后从独立播放器验证。 |
 | [DeepBlend Studio Bundle](#plugin-1368481604-packages-deepblend-bundle) | 组合 DSH 中的 Blender runtime、业务 host 与工作台。 | [Q03](../../plugins/pearjelly--deep-blend--packages-deepblend-bundle/INSIGHT.md#research-q03) 固定 DSH、Node、Blender 和视频工具版本，使用独立工作目录与最小场景。 |
 | [DeepSeek Design](#plugin-1335095892-packages-deepseek-design) | 把 HTML 设计与演示编辑器接入 DeepSeek Harness 原生面板，支持修改文本、管理版本和标注会话。 | [Q06](../../plugins/devin-axis--deepseek-design--packages-deepseek-design/INSIGHT.md#research-q06) 用非敏感模板副本确认替换、冲突、历史及交付，发现错文件、输出失真或无法判断数据去向时退出该路径。 |
 | [DeepSeek Design 分发与贡献入口](#plugin-1335095892-root) | 组织面向 DSH 的 Design、PPT 和 Video 可视化创作插件与上游源码。 | 核对完整许可和具体包版本，先在隔离样例验收，异常时回原设计工具。 |
-| [DeepSeek iDesign](#plugin-1335095892-packages-deepseek-idesign) | 在 DSH 对话中提供 iPolloWork Design Studio 可视化设计视图。 | 核对宿主与许可，用测试工作区验证草稿及并发保存；异常回原工具。 |
+| [DeepSeek iDesign](#plugin-1335095892-packages-deepseek-idesign) | 在 DSH Web 对话内打开 iPolloWork Design Studio，从模板创建设计、编辑画布并将选区变成对话草稿。 | 在兼容版本上先用无真实数据的 Git 副本测试一个选区。 |
 | [deepseek-ivideo](#plugin-1335095892-packages-deepseek-ivideo) | 在 DeepSeek Harness 对话中编辑、预览和导出视频。 | [Q04](../../plugins/devin-axis--deepseek-design--packages-deepseek-ivideo/INSIGHT.md#research-q04) 确认 peer 范围后在隔离工作区备份并试一段视频；审查成片再使用，失败时手动核对恢复。 |
 | [DirectorX视频生产插件](#plugin-1335058602-root) | 将DSH Agent接到分镜/生成提案、外部媒体模型、可重渲染时间线及技术质检与画布交付。 | [Q06](../../plugins/laplaceyoung--dsh-directorx/INSIGHT.md#research-q06)观察；可丢弃项目先mock+小额代表provider，人工查账/创作验收，企业无人值守需先补授权恢复实证。 |
 | [DrawAI](#plugin-1371788896-root) | DSH 画布和剪辑工具共享文档关联的时间线，Web 与 Host 可导入、编辑和生成产物。 | 重复做流程演示的研发可用自制样图验证短片路径。 |
@@ -114,6 +116,7 @@
 | [Superdesign Skill](#plugin-1139329853-root) | 为编码Agent提供UI、演示稿和图形设计流程，并通过CLI连接Superdesign画布。 | 有设计迭代需求者可先用可公开UI片段试用，核对发送文件、费用和目标草稿后再生成；私密源码或确定性小修优先本地直接修改，不把缓存状态当持续上传许可。 |
 | [TavernWeave X DSH](#plugin-1308599537-host-adapters-dsh-plugin) | 把 TavernWeave Skill、角色卡工程预设与世界书管理面板打包接入 DSH。 | [Q04](../../plugins/liarmttt--tavernweave--host-adapters-dsh-plugin/INSIGHT.md#research-q04)非商业独立profile/副本小改，核备份与重开；异常停写回编辑器。 |
 | [TongFlow](#plugin-1204369117-root) | 提供跨文本、图像、音频和视频的生成式工作流平台。 | 明确预算并以短样例逐节点验证；未知结果先查询供应商。 |
+| [VibeFather](#plugin-1434190323-root) | 在 DSH 内连接 VibeFather 模板服务，并提供选择模板和应用设计规范的本地 Agent Skill。 | 挑有明确用途许可的单页，在副本里只比较设计层。 |
 | [Vox Director](#plugin-1296647613-root) | 以主题和 beats 配置编排拼贴视频的图像、运动、旁白、音乐和字幕，并用 ffmpeg 合成。 | 先观察编排和回执边界，付费试验需先有明确预算/逐任务对账；源码检查不授权生成。 |
 | [书童 Pagekin](#plugin-1275436512-root) | 本地优先的长篇小说桌面写作工作区，覆盖设定、蓝图、写稿、审稿、修稿和定稿。 | 长篇作者先用非敏感一章及独立备份试用，核候选/合并/定稿待发布/导出完整链。 |
 | [催更姬](#plugin-1389035449-root) | 在 DSH 中编辑小说正文、规划情节并管理人物世界设定，支持按需查阅、版本历史与作品数据管理。 | 已有DSH且愿意维护人物和规划资料的长篇作者，可在新建副本库先试修订一章：核对维护ready、作品ID和revision，用唯一patch保存后回读正文及历史，再检查关联资料。 |
@@ -255,6 +258,38 @@
 
 [查看完整分析](../../plugins/freestylefly--awesome-gpt-image-2/INSIGHT.md) · [返回表格](#category-index)
 
+<a id="plugin-1450152374-root"></a>
+
+## [Bluxe 生图工作台](../../plugins/guohwa--dsh-plugin-image-workbench/INSIGHT.md)
+
+[![GitHub ★ 42](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=42&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/guohwa/dsh-plugin-image-workbench) [![npm 30d 17,898](https://img.shields.io/static/v1?label=npm+30d&message=17%2C898&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-plugin-image-workbench) [![最新发布 2026-12-05](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-05&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-plugin-image-workbench)
+
+> **用途**：在 DSH 撰写文案、经常需要图片草稿并管理历史的内容作者。[Q01](../../plugins/guohwa--dsh-plugin-image-workbench/INSIGHT.md#research-q01)
+
+> **亮点**：把图像任务和启动诊断接入同一 DSH 界面，可少一次切换窗口并在本地继续核对历史。[Q01](../../plugins/guohwa--dsh-plugin-image-workbench/INSIGHT.md#research-q01)
+
+> **思考**：端口有响应只代表已监听，不能证明后端身份、模型可用或任务结束。失败时须以实际回执和文件确认。[Q02](../../plugins/guohwa--dsh-plugin-image-workbench/INSIGHT.md#research-q02)
+
+> **建议**：待验证：按本机端口、API 识别和上游出图分开显示状态。若不降低误诊或误重试，保留现有信息设计。[Q03](../../plugins/guohwa--dsh-plugin-image-workbench/INSIGHT.md#research-q03)
+
+[查看完整分析](../../plugins/guohwa--dsh-plugin-image-workbench/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1460846420-root"></a>
+
+## [Cheso Design](../../plugins/cheso-ai-platform--dsh-cheso-design/INSIGHT.md)
+
+[![GitHub ★ 50](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=50&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/cheso-ai-platform/dsh-cheso-design) [![npm 30d 30,345](https://img.shields.io/static/v1?label=npm+30d&message=30%2C345&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-cheso-design) [![最新发布 2026-12-07](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-07&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-cheso-design)
+
+> **用途**：已有 Cheso 工作流的内容制作人员，从 DSH 对话提交一项公开素材设计任务并验证产物。
+
+> **亮点**：保留对话上下文中的提交、项目后续问答与可回看的预览，同时保留站点和任务身份。[Q01](../../plugins/cheso-ai-platform--dsh-cheso-design/INSIGHT.md#research-q01)[Q03](../../plugins/cheso-ai-platform--dsh-cheso-design/INSIGHT.md#research-q03)
+
+> **思考**：本地授权之后附件仍进入外部服务，结束当前等待也不会自动停止外部任务。[Q02](../../plugins/cheso-ai-platform--dsh-cheso-design/INSIGHT.md#research-q02)[Q03](../../plugins/cheso-ai-platform--dsh-cheso-design/INSIGHT.md#research-q03)
+
+> **建议**：将等待结束、真正停止与已交付资产按同一任务身份呈现，可能减少误报或重复操作。[Q04](../../plugins/cheso-ai-platform--dsh-cheso-design/INSIGHT.md#research-q04)
+
+[查看完整分析](../../plugins/cheso-ai-platform--dsh-cheso-design/INSIGHT.md) · [返回表格](#category-index)
+
 <a id="plugin-1232876215-zhizhen-cut"></a>
 
 ## [Cutline 切线](../../plugins/lizzkkafei--my-projects--zhizhen-cut/INSIGHT.md)
@@ -323,15 +358,15 @@
 
 ## [DeepSeek iDesign](../../plugins/devin-axis--deepseek-design--packages-deepseek-idesign/INSIGHT.md)
 
-[![GitHub ★ 1,661](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=1%2C661&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Devin-AXIS/deepseek-design) [![npm 30d 2,432](https://img.shields.io/static/v1?label=npm+30d&message=2%2C432&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/deepseek-idesign) [![最新发布 2026-08-15](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-08-15&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/deepseek-idesign)
+[![GitHub ★ 2,238](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=2%2C238&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Devin-AXIS/deepseek-design) [![npm 30d 3,136](https://img.shields.io/static/v1?label=npm+30d&message=3%2C136&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/deepseek-idesign) [![最新发布 2026-11-16](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-16&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/deepseek-idesign)
 
-> **用途**：需要在 DSH 对话旁手动精调设计的用户；基线是直接改文件或独立工具。[Q01](../../plugins/devin-axis--deepseek-design--packages-deepseek-idesign/INSIGHT.md#research-q01)
+> **用途**：在 DSH Web 对话中反复修订 HTML 原型的设计协作者需要在当前文件中精确定位元素，再把一项改动交给对话。[Q01](../../plugins/devin-axis--deepseek-design--packages-deepseek-idesign/INSIGHT.md#research-q01)
 
-> **亮点**：将选区编辑和对话草稿接到 DSH；PPT/Video 属其他包。[Q01](../../plugins/devin-axis--deepseek-design--packages-deepseek-idesign/INSIGHT.md#research-q01) [Q02](../../plugins/devin-axis--deepseek-design--packages-deepseek-idesign/INSIGHT.md#research-q02)
+> **亮点**：把同会话的原型预览和可复核的选区草稿接在一起，设计者可继续沿用工作区里的 HTML 和样式文件，交接时少一步手工描述定位。[Q01](../../plugins/devin-axis--deepseek-design--packages-deepseek-idesign/INSIGHT.md#research-q01)
 
-> **思考**：冲突检查依赖非 force、基线与现存文件，不能保证所有并发写入不覆盖。[Q03](../../plugins/devin-axis--deepseek-design--packages-deepseek-idesign/INSIGHT.md#research-q03)
+> **思考**：普通保存的修改时间检测有前提，模板成功替换后还会移除旧备份。两个渠道同时写的恢复边界需用副本核对。[Q02](../../plugins/devin-axis--deepseek-design--packages-deepseek-idesign/INSIGHT.md#research-q02)
 
-> **建议**：未验证假设：显示文件基线和选区影响可减少误覆盖；须对照现有保护与实际保存。[Q05](../../plugins/devin-axis--deepseek-design--packages-deepseek-idesign/INSIGHT.md#research-q05)
+> **建议**：待验证：在覆盖或换模板前展示文件差异与读取基线，可让人发现外部改动。若对照中误覆盖未降，或更慢且没有减错，停止采用该交互。[Q03](../../plugins/devin-axis--deepseek-design--packages-deepseek-idesign/INSIGHT.md#research-q03)
 
 [查看完整分析](../../plugins/devin-axis--deepseek-design--packages-deepseek-idesign/INSIGHT.md) · [返回表格](#category-index)
 
@@ -1759,6 +1794,22 @@
 
 [查看完整分析](../../plugins/tong-io--tongflow/INSIGHT.md) · [返回表格](#category-index)
 
+<a id="plugin-1434190323-root"></a>
+
+## [VibeFather](../../plugins/liyupi--vibefather/INSIGHT.md)
+
+[![GitHub ★ 46](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=46&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/liyupi/vibefather) [![npm 30d 581](https://img.shields.io/static/v1?label=npm+30d&message=581&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-plugin-vibefather) [![最新发布 2026-11-26](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-26&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-plugin-vibefather)
+
+> **用途**：为小型页面寻找布局和风格参考，同时保留既有内容与路由的 DSH 用户。[Q01](../../plugins/liyupi--vibefather/INSIGHT.md#research-q01)
+
+> **亮点**：把现有模板服务和随包的采用说明一同纳入 DSH，减少分别配置连接与提示说明的步骤。[Q01](../../plugins/liyupi--vibefather/INSIGHT.md#research-q01)
+
+> **思考**：Skill 可读时并不保证模板可获取或能用于商业。多条获取路径仍可能同属一个外部服务。[Q02](../../plugins/liyupi--vibefather/INSIGHT.md#research-q02)
+
+> **建议**：待验证：在更新现有页面前显示路由、内容与外部资源变更清单，可能减少无关改动；对照无改善则沿用现状。[Q03](../../plugins/liyupi--vibefather/INSIGHT.md#research-q03)
+
+[查看完整分析](../../plugins/liyupi--vibefather/INSIGHT.md) · [返回表格](#category-index)
+
 <a id="plugin-1296647613-root"></a>
 
 ## [Vox Director](../../plugins/alisa0808--vox-director/INSIGHT.md)
@@ -1955,4 +2006,4 @@
 
 ## 更新时间
 
-2026-12-10
+2026-12-11
