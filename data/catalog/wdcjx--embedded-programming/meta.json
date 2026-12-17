@@ -1,0 +1,45 @@
+{
+    "repository": "wdcjx/Embedded-programming",
+    "repository_id": 1424277127,
+    "captured_at": "2026-12-17T10:54:07.468Z",
+    "window_start": "2026-11-17T10:54:07.468Z",
+    "stars": 90,
+    "pushed_at": "2026-12-17T08:06:45Z",
+    "issues": {
+        "open": 0,
+        "closed": 1,
+        "created_30d": 0,
+        "closed_30d": 0,
+        "updated_30d": 0
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-17T10:35:41.342Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "0b2e69adaa5e9fddef1a9efe5adb6db74502e568",
+        "blob_sha": "f479b24a8a5e8800f413e36245e470a339254fe0",
+        "errors_blob_sha": "37b576cb124fd655ca9c63eb3ca5944650bce95c",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "@wdcjx/dsh-embed",
+        "captured_at": "2026-12-17T10:54:07.468Z",
+        "window_start": "2026-11-17",
+        "window_end": "2026-12-16",
+        "downloads_30d": null,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-17:2026-12-16/%40wdcjx%2Fdsh-embed",
+        "error": "HTTP 404",
+        "publication": {
+            "first_published_at": null,
+            "captured_at": "2026-12-17T10:54:07.468Z",
+            "source_url": "https://registry.npmjs.org/%40wdcjx%2Fdsh-embed",
+            "error": "HTTP 404",
+            "latest_version": null,
+            "latest_published_at": null,
+            "latest_error": "HTTP 404"
+        }
+    }
+}

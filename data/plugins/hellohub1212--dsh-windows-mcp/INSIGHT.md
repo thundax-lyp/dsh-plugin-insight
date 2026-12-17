@@ -1,18 +1,18 @@
 # dsh-windows-mcp
 
-[返回分类](../../views/categories/PERSONAL-PRODUCTIVITY.md) · [返回首页](../../../README.md)
+[返回分类](../../views/categories/INFRASTRUCTURE.md) · [返回首页](../../../README.md)
 
-源码版本：[334506b](https://github.com/helloHub1212/dsh-windows-mcp/tree/334506b259653eb93eeeec3c5c1652a31441acd5)
+源码版本：[bd70644](https://github.com/helloHub1212/dsh-windows-mcp/tree/bd706441898c74d67e4f0e374e29094d12ff4965)
 
 <!-- BEGIN META -->
-[![GitHub ★ 3,381](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=3%2C381&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/helloHub1212/dsh-windows-mcp) [![npm 30d 826,247](https://img.shields.io/static/v1?label=npm+30d&message=826%2C247&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-windows-mcp) [![最新发布 2026-11-15](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-15&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-windows-mcp)
+[![GitHub ★ 3,867](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=3%2C867&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/helloHub1212/dsh-windows-mcp) [![npm 30d 826,247](https://img.shields.io/static/v1?label=npm+30d&message=826%2C247&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-windows-mcp) [![最新发布 2026-11-15](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-15&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-windows-mcp)
 <!-- END META -->
 
-> **功能**：将 Windows-MCP 桌面工具接入 DeepSeek Harness，提供依赖维护、窗口诊断和会话内工具开关。
+> **功能**：通过 DSH 官方 MCP 桥接入 Windows 桌面工具，提供依赖诊断与会话控制。
 
-> **亮点**：模型的工具可见性与宿主分派保护在源码中有独立接线，新版统一使用宿主可以限制的工具目录，有助于核对暴露状态。[Q02](#research-q02) 启动快照与有效 profile 分开报告后，可区分待重启配置、已安装版本和实际运行的 bridge。[Q03](#research-q03)
+> **亮点**：把当前配置、启动时设置和已注册工具分开呈现，便于识别保存后仍待重启的状态。[Q03](#research-q03)
 
-> **主要限制**：可见性只是一层。宿主的浏览器认证和执行 guard 能力必须各自核实，而会话决定有容量上限。[Q02](#research-q02) 部分失败也可能使有效配置和活动版本状态不一致。[Q03](#research-q03)
+> **主要限制**：工具隐藏和执行拦截依赖不同宿主接口。关闭后还需确认实际分派结果。[Q02](#research-q02)
 
 **本文目录**
 
@@ -26,11 +26,10 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 谁执行窗口观察，插件提供了哪些接线？](#detail-section-11)
-  - [Q02 · 工具不可见和工具不可执行分别由谁保证？](#detail-section-12)
-  - [Q03 · 为什么配置、版本和运行状态可能不同步？](#detail-section-13)
-  - [Q04 · Web 设置和精选入口按什么时机接入及释放？](#detail-section-14)
-  - [Q05 · 哪种隔离观察值得投入，怎样验证与退出？](#detail-section-15)
+  - [Q01 · 安装根包能否立刻操作桌面？](#detail-section-11)
+  - [Q02 · 会话选择怎样约束工具展示与实际分派？](#detail-section-12)
+  - [Q03 · 保存后哪些变化还要重启确认？](#detail-section-13)
+  - [Q04 · 诊断能否代替一次真实任务，如何决定试用范围？](#detail-section-14)
 
 <a id="detail-section-1"></a>
 
@@ -40,9 +39,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：能隔离交互桌面的 DSH 维护者，可在一个会话里核对缺少稳定 API 的 Windows 应用窗口。[Q01](#research-q01)
+> **用途**：Windows 测试环境维护者可检查桌面工具为何没有出现在会话中。[Q04](#research-q04)
 
-低频可直接手工截图。采用既有宿主桥并手工配置也可连接上游，但依赖版本、观察回执和会话开关需要额外安排。[Q01](#research-q01)
+手工配置官方桥也能连接外部工具，窗口内容可以由操作员直接确认。
 
 <a id="detail-section-3"></a>
 
@@ -52,66 +51,63 @@
 
 | 能力 | 主要用途 | 使用条件与边界 |
 | --- | --- | --- |
-| 桌面桥接 | 将上游工具交给 DSH | 取决于实际 Windows 窗口和宿主桥 |
-| 只读诊断 | 确认桥和窗口环境 | 不代表任务完成 |
-| 会话控制 | 控制模型是否可见及分派工具 | 取决于宿主权限服务 |
-| 版本及配置管理 | 检查当前 bridge 的目标 | 配置和活动版本需要分别确认 |
+| 桥接诊断 | 查看注册与窗口统计 | 不能确认目标身份 |
+| 会话控制 | 限制工具暴露 | 依赖宿主接口 |
+| 设置提示 | 区分保存与重启 | 不证明外部进程就绪 |
 
 #### 启动与依赖
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
 | --- | --- | --- | --- |
-| Windows 交互桌面 | 实际窗口观察需要 | 截图及界面上下文 | 环境不可测量，无法完成任务 |
-| DSH 官方 MCP bridge 和上游工具 | 桌面桥需要 | stdio 转发工具 | 诊断可见但桌面工具未启动 |
-| 支持会话认证与分派检查的宿主 | 采用前需要核验 | 约束设置和运行授权 | 不能依赖 UI 状态做隔离 |
-| 可访问的安装制品与工具链 | 安装维护需要 | 准备固定上游版本 | 应保持未启用状态核对原因 |
+| Windows 与可交互桌面 | 桌面任务必需 | 提供窗口 | 探测不代表可操控 |
+| 宿主认证与分派检查 | 受控采用必需 | 管理会话权限 | 缺失时暂停采用 |
+| 官方桥及外部程序 | 调用必需 | 连接工具 | 主界面仍可能正常启动 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
 | --- | --- | --- |
-| 准备隔离桌面 | 维护者确认宿主、profile 与独立窗口 | 能回读实际启动配置 |
-| 确认许可范围 | 维护者复核工具与执行控制 | 无许可时能够看到明确拒绝 |
-| 进行只读观察 | 使用者核对画面、窗口和回执 | 三者对应同一对象 |
-| 退出 | 维护者停用测试桥并核对状态 | 安全回到人工观察 |
+| 准备 | 管理员记录原配置 | 默认保持关闭 |
+| 加载 | 查看配置来源和程序状态 | 程序缺失时停止 |
+| 核查 | 比较启动快照和注册清单 | 提示重启时检查配置差异 |
+| 验收 | 复核隔离环境的撤销记录 | 结果不明回到人工操作 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
 | --- | --- | --- | --- |
-| 首次使用 | 制品下载及本机工具链资源量未知 | 配置独立桌面与宿主控制 | 需要适配 Windows 和 DSH |
-| 持续使用 | 截图、模型和检查的用量未知 | 核对目标窗口与许可 | 背景检查独立发生 |
-| 失败恢复 | 可能重新拉取适配版本 | 查看桥、版本状态和重启结果 | 部分失败需人工核对 |
+| 首次使用 | 程序和桌面资源 | 核对宿主与依赖 | 安装耗时未知 |
+| 持续使用 | 图像令牌与探测资源 | 核对目标窗口 | 费用未测 |
+| 失败恢复 | 重启和重试资源 | 恢复配置并确认授权 | 耗时未知 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
 | --- | --- | --- |
-| 诊断定位 | 区分缺 bridge、环境不可测和配置变化 | Windows 宿主成功率 |
-| 会话授权 | 可见性与分派可分开诊断 | 停用可靠性和不同版本兼容 |
-| 观察交接 | 工具与配置入口集中在 DSH | 相对人工截图的误判与耗时 |
+| 连接排查 | 可核对注册数量 | 目标窗口操作是否成功 |
+| 配置判断 | 可显示重启提示 | 实际外部服务状态 |
 
-> **思考**：可见性只是一层。宿主的浏览器认证和执行 guard 能力必须各自核实，而会话决定有容量上限。[Q02](#research-q02) 部分失败也可能使有效配置和活动版本状态不一致。[Q03](#research-q03)
+> **思考**：工具隐藏和执行拦截依赖不同宿主接口。关闭后还需确认实际分派结果。[Q02](#research-q02)
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：模型的工具可见性与宿主分派保护在源码中有独立接线，新版统一使用宿主可以限制的工具目录，有助于核对暴露状态。[Q02](#research-q02) 启动快照与有效 profile 分开报告后，可区分待重启配置、已安装版本和实际运行的 bridge。[Q03](#research-q03)
+> **亮点**：把当前配置、启动时设置和已注册工具分开呈现，便于识别保存后仍待重启的状态。[Q03](#research-q03)
 
-同一宿主工具视图同时用作限制校验和诊断输入，减少因 API 迁移误报空目录。保存启动配置快照让设置明确区分写入和已生效。[Q02](#research-q02) [Q03](#research-q03)
+把期望值与启动快照分开适合迁移到需重启的配置界面，但仍要防止把写入成功解释成进程已更新。
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-可见性只是一层。宿主的浏览器认证和执行 guard 能力必须各自核实，而会话决定有容量上限。[Q02](#research-q02) 部分失败也可能使有效配置和活动版本状态不一致。[Q03](#research-q03)
+工具隐藏和执行拦截依赖不同宿主接口。关闭后还需确认实际分派结果。[Q02](#research-q02)
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-先用非敏感的隔离 Windows 测试桌面做只读观察。检查默认关闭时不会分派，并核对允许后观察到的窗口与任务目标。发生不一致时停用测试桥，确认宿主退出后回到人工观察。[Q02](#research-q02) [Q03](#research-q03) [Q05](#research-q05)
+暂不在日常桌面启用。先让管理员核对认证、分派检查和原配置恢复记录，窗口统计仅作辅助。[Q02](#research-q02)
 
 <a id="detail-section-7"></a>
 
@@ -119,18 +115,18 @@
 
 **核查状态**：已检查源码。
 
-固定源码支持桥、诊断及会话控制机制。宿主版本间的授权效果和业务收益尚待复验。
+源码支持控制和诊断路径。真实撤销效果及新提示的价值未验证。
 
-- 已检查：作者 README、包清单、源码路径 README.md、package.json、cordis.patch.yml、lib/index.js、lib/desktop-probe.js、CHANGELOG.md、lib/updater.js、lib/dependency.js、lib/client.js 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 package.json、cordis.patch.yml、lib/index.js、lib/settings.js、lib/client.js、lib/desktop-probe.js 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：核查宿主桥接、状态与授权层，以及只读窗口诊断。未运行目标代码、未连接真实桌面或测试宿主。
-- 下一步：在同一隔离窗口分别记录手工与 DSH 回执，使用固定宿主核对可见性、明确拒绝、实际桥和版本状态。
+- 边界：仅核查插件层与桥配置，未运行 Windows-MCP 或真实桌面任务。
+- 下一步：在隔离测试记录中分别核对工具可见性、授权撤回和目标结果。
 
 **分析版本**
 
 - **仓库**：[helloHub1212/dsh-windows-mcp](https://github.com/helloHub1212/dsh-windows-mcp)
-- **版本号**：0.2.19（[固定提交 334506b](https://github.com/helloHub1212/dsh-windows-mcp/tree/334506b259653eb93eeeec3c5c1652a31441acd5)）
-- **版本日期**：2026-12-05（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：0.2.24（[固定提交 bd70644](https://github.com/helloHub1212/dsh-windows-mcp/tree/bd706441898c74d67e4f0e374e29094d12ff4965)）
+- **版本日期**：2026-12-17（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -138,9 +134,9 @@
 
 <a id="innovation"></a>
 
-待验证的是分别呈现撤销回执、宿主工具可见性和目标窗口身份，能否减少普通用户误判。按 [Q05](#research-q05) 对照两类状态界面，误判或处置负担不降即放弃该设计。
+可将目标窗口与控制状态放在一起供人复核，观察误判是否下降。[Q04](#research-q04)
 
-在同一隔离窗口分别记录手工与 DSH 回执，使用固定宿主核对可见性、明确拒绝、实际桥和版本状态。
+在隔离测试记录中分别核对工具可见性、授权撤回和目标结果。
 
 <a id="detail-section-9"></a>
 
@@ -153,75 +149,70 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 4 | 1263 | — | — | 14983 |
-| .js | source | 10 | 6801 | 5179 | 1283 | — |
+| .md | source | 4 | 1340 | — | — | 15833 |
+| .js | source | 10 | 7440 | 5709 | 1371 | — |
 | .mjs | source | 4 | 382 | 296 | 53 | — |
-| .mjs | test | 6 | 3308 | 2776 | 231 | — |
+| .mjs | test | 6 | 3780 | 3189 | 249 | — |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 2](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=2&color=737b86&logo=github)](https://github.com/helloHub1212/dsh-windows-mcp/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 19](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=19&color=737b86&logo=github)](https://github.com/helloHub1212/dsh-windows-mcp/issues?q=is%3Aissue+created%3A2026-11-07T02%3A09%3A08.030Z..2026-12-07T02%3A09%3A08.030Z) [![近30天关闭 17](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=17&color=737b86&logo=github)](https://github.com/helloHub1212/dsh-windows-mcp/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-07T02%3A09%3A08.030Z..2026-12-07T02%3A09%3A08.030Z)
+[![Issue 未关闭 0](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=0&color=737b86&logo=github)](https://github.com/helloHub1212/dsh-windows-mcp/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 13](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=13&color=737b86&logo=github)](https://github.com/helloHub1212/dsh-windows-mcp/issues?q=is%3Aissue+created%3A2026-11-17T10%3A54%3A07.468Z..2026-12-17T10%3A54%3A07.468Z) [![近30天关闭 13](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=13&color=737b86&logo=github)](https://github.com/helloHub1212/dsh-windows-mcp/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-17T10%3A54%3A07.468Z..2026-12-17T10%3A54%3A07.468Z)
 
 
 
-统计日期：2026-12-07。
+统计日期：2026-12-17。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：能隔离 Windows 交互桌面的 DSH 维护者，能否把只读窗口观察与诊断放到同一工作流，并证实会话许可、配置和实际桥状态一致？
+**插件研究总目标**：Windows 用户能否辨别桌面工具已配置、已授权和真正生效？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 谁执行窗口观察，插件提供了哪些接线？
+### Q01 · 安装根包能否立刻操作桌面？
 
-**研究主题**：场景与需求、功能与机制、贡献与相对优势
+**研究主题**：功能与机制、依赖、兼容与流程、贡献与相对优势
 
 #### 完整回答
 
-有些 Windows 应用缺少便于查询的 API。需要反复查看这类窗口、并能准备独立交互桌面的维护者，可以把 DSH 会话内的一次只读观察当成测试任务。包通过补丁分别挂载本地配置诊断模块与 DSH 自带的官方 MCP bridge；后者通过 stdio 连接独立 Windows-MCP 子进程，启动时默认禁用。窗口截图和 UI Automation 由上游进程实现。插件的实际增量是把安装准备、诊断和会话控制集中到 DSH，无需用户把每段诊断手工接起来。医生工具的只读探针可以测量窗口枚举和缩放，失败会被解释为不可测量或异常。人工截图仍是低频观察的简洁方案；在真实窗口上还需核对截图、窗口描述和任务对象的一致性。
+安装只提供接线。补丁同时插入自有插件和 DSH 官方 MCP 客户端，后者默认关闭。主入口会加载设置、准备更新器、注册诊断、子代理和控制路由。即使这些都能加载，桌面工具仍取决于外部 Windows-MCP 程序、可用的宿主桥和实际配置。补丁允许启动错误并设置有限重连，所以能打开 DSH 也不证明桌面连接正常。
+
+相对手工维护官方桥配置，增量在于把准备依赖与宿主启动分开，并能查看当前注册结果。截图和窗口操作来自外部工具，不能计为插件独有实现。无需自动化或只有一次截图的用户直接使用系统功能更简单。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[package.json:2-20](https://github.com/helloHub1212/dsh-windows-mcp/blob/334506b259653eb93eeeec3c5c1652a31441acd5/package.json#L2-L20)
+**依据 1 · 源码核查**：[package.json:3-8](https://github.com/helloHub1212/dsh-windows-mcp/blob/bd706441898c74d67e4f0e374e29094d12ff4965/package.json#L3-L8)
 
-作者用途、双端入口与制品范围
-
-<details>
-<summary>查看原文（19行）</summary>
+项目说明和宿主入口。
 
 ```text
-  "name": "dsh-windows-mcp",
-  "version": "0.2.19",
+  "version": "0.2.24",
   "description": "Windows desktop automation for DeepSeek Harness — plugs CursorTouch/Windows-MCP (screenshot, UI automation, input, clipboard, processes, registry) into DSH through the official MCP client bridge.",
   "license": "MIT",
   "author": "dsh-windows-mcp contributors",
   "type": "module",
   "main": "./lib/index.js",
-  "exports": {
-    ".": "./lib/index.js",
-    "./client": "./lib/client.js",
-    "./package.json": "./package.json"
-  },
-  "files": [
-    "lib",
-    "cordis.patch.yml",
-    "README.md",
-    "README.zh.md",
-    "CHANGELOG.md",
-    "LICENSE"
 ```
 
-</details>
+**依据 2 · 源码核查**：[package.json:43-46](https://github.com/helloHub1212/dsh-windows-mcp/blob/bd706441898c74d67e4f0e374e29094d12ff4965/package.json#L43-L46)
 
-**依据 2 · 源码核查**：[cordis.patch.yml:43-55](https://github.com/helloHub1212/dsh-windows-mcp/blob/334506b259653eb93eeeec3c5c1652a31441acd5/cordis.patch.yml#L43-L55)
+声明补丁路径。
 
-挂载诊断模块与默认关闭的官方 stdio bridge
+```text
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+```
+
+**依据 3 · 源码核查**：[cordis.patch.yml:43-55](https://github.com/helloHub1212/dsh-windows-mcp/blob/bd706441898c74d67e4f0e374e29094d12ff4965/cordis.patch.yml#L43-L55)
+
+宿主与默认关闭的桥。
 
 <details>
 <summary>查看原文（13行）</summary>
@@ -244,14 +235,31 @@
 
 </details>
 
-**依据 3 · 源码核查**：[lib/index.js:1887-1908](https://github.com/helloHub1212/dsh-windows-mcp/blob/334506b259653eb93eeeec3c5c1652a31441acd5/lib/index.js#L1887-L1908)
+**依据 4 · 源码核查**：[cordis.patch.yml:74-81](https://github.com/helloHub1212/dsh-windows-mcp/blob/bd706441898c74d67e4f0e374e29094d12ff4965/cordis.patch.yml#L74-L81)
 
-宿主管理器、诊断、设置路由和工具控制接线
-
-<details>
-<summary>查看原文（22行）</summary>
+启动错误策略及重连次数。
 
 ```text
+        toolCallTimeoutMs: 120000
+        # Belt and braces: a missing Windows-MCP must never fail the profile.
+        failOnStartupError: false
+        reconnect:
+          enabled: true
+          initialDelayMs: 500
+          maxDelayMs: 30000
+          maxAttempts: 10
+```
+
+**依据 5 · 源码核查**：[lib/index.js:2277-2299](https://github.com/helloHub1212/dsh-windows-mcp/blob/bd706441898c74d67e4f0e374e29094d12ff4965/lib/index.js#L2277-L2299)
+
+加载配置并注册各入口。
+
+<details>
+<summary>查看原文（23行）</summary>
+
+```text
+  try {
+    const warn = makeLogger(ctx);
     settings = readSettings(stateDirectory);
     bootPatchText = effectivePatchSource().text;
     updater = createUpdater({
@@ -268,120 +276,83 @@
     });
     auditStartup(warn);
     registerDoctor(ctx, warn);
+    registerComputerUseSubagent(ctx, warn);
+    registerComputerUseTool(ctx, warn);
     registerStateRoute(ctx, warn);
     registerToolGate(ctx, warn);
     registerRevealTool(ctx, warn);
-    // Check for a newer Windows-MCP build in the background (cheap: a ranged
-    // read per mirror, cached for hours). The page shows the result; the boot
-    // never waits for it, and a failure only costs the last known answer. The
 ```
 
 </details>
-
-**依据 4 · 源码核查**：[lib/desktop-probe.js:1-18](https://github.com/helloHub1212/dsh-windows-mcp/blob/334506b259653eb93eeeec3c5c1652a31441acd5/lib/desktop-probe.js#L1-L18)
-
-只读、有限时长的 Windows 环境诊断边界
-
-<details>
-<summary>查看原文（18行）</summary>
-
-```text
-/**
- * Live desktop probes for `windows_mcp_doctor`.
- *
- * The configuration checks in `lib/index.js` cannot see the failure this module
- * exists for: upstream Windows-MCP can report every tool call as successful
- * while its UI Automation state is empty, so `Snapshot` prints "No windows
- * found" and `Move`/`Click` do nothing. The only honest way to separate that
- * from an installation problem is to measure the session directly:
- *
- * - how many top-level windows UI Automation can enumerate (the empty list is
- *   the known symptom of upstream CursorTouch/Windows-MCP#607), and
- * - the display scale, because the same upstream issue divides absolute
- *   coordinates by it on high-DPI setups.
- *
- * Everything here is read-only, best effort and bounded: a fixed PowerShell
- * script, no interpolation, a hard timeout, and a probe that resolves to an
- * error description instead of throwing. A host without PowerShell simply gets
- * "not measured".
-```
-
-</details>
-
-#### 缺口
-
-- 未实测固定版本 Windows UIA 与截图一致性。
-  **影响**：诊断可辨别问题所在层，不能代替目标窗口交接。
-  **进一步探讨**：在无敏感信息的测试窗口比较手工截图、窗口描述和医生工具回执。
 
 <a id="research-q02"></a>
 
 <a id="detail-section-12"></a>
 
-### Q02 · 工具不可见和工具不可执行分别由谁保证？
+### Q02 · 会话选择怎样约束工具展示与实际分派？
 
-**研究主题**：功能与机制、缺陷与关键质疑、工程质量与复用
+**研究主题**：缺陷与关键质疑、工程质量与复用、功能与机制
 
 #### 完整回答
 
-会话写入决定由宿主浏览器会话认定，工具可见性由 agent 范围限制接管，支持分派 guard 的宿主另有执行检查。新版优先读取宿主工具运行时与 restrict 同口径的可限制项目录，旧 API 经兼容分支读取；运行时完全不可观察时，医生与能力列表保留未知，不能从看不见直接推断桥没注册。同样，工具晚注册后会重算限制。会话允许或拒绝决定有容量上限，并会向祖先或默认决定回落；明确撤销无法只凭表象当作永久的防护。浏览器认证和分派 guard 的实际存在是采用硬条件，源码显示缺少它们时无法建立同等保障。应按固定宿主分别检查开关状态、工具可见性和明确拒绝的审计结果。
+状态更新携带会话号与布尔值，记录决定后重新计算工具限制。进程内最多记住 256 项，先查会话链上的显式决定，再看设置默认值。出厂默认关闭，但用户能改变这个默认值。旧决定被移出或重启后，实际权限必须重新确认。
+
+展示层依据宿主可限制名单构造拒绝项。分派层另行检查当前授权与工具是否已展开。两者的宿主接口不同，工具消失并不能证明调用一定被拒绝。设置变更还依赖宿主提供浏览器认证。采用前需要管理员确认这些服务具备预期语义；条件未确认时不应把桌面交给模型。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[lib/index.js:797-832](https://github.com/helloHub1212/dsh-windows-mcp/blob/334506b259653eb93eeeec3c5c1652a31441acd5/lib/index.js#L797-L832)
+**依据 1 · 源码核查**：[lib/index.js:1954-1964](https://github.com/helloHub1212/dsh-windows-mcp/blob/bd706441898c74d67e4f0e374e29094d12ff4965/lib/index.js#L1954-L1964)
 
-新版从宿主承认的限制范围读取工具名，保持旧接口兼容
+状态校验、记录及刷新。
 
 <details>
-<summary>查看原文（36行）</summary>
+<summary>查看原文（11行）</summary>
 
 ```text
-
-  /**
-   * Global tools this build is willing to restrict for this agent.
-   *
-   * `restrict()` validates its names against `view(scope).restrictableNames`,
-   * so taking the candidates from that same view cannot produce an unknown
-   * name — and it keeps working on 0.2.3, where `schemas()` is gone from the
-   * public surface (registry migration guide). An empty answer here used to
-   * mean "hide nothing", so every spelling is probed before giving up.
-   */
-  function restrictableFor(agent) {
-    const candidates = [];
-    try {
-      const scoped = agent?.ctx?.get?.("tools") ?? agent?.ctx?.tools;
-      if (scoped !== null && scoped !== undefined) candidates.push(scoped);
-    } catch {
-      /* fall through to the global service */
-    }
-    const service = serviceOf();
-    if (service !== null && service !== undefined) candidates.push(service);
-
-    for (const candidate of candidates) {
-      try {
-        if (typeof candidate.view !== "function") continue;
-        const view = candidate.view(agent);
-        const names = view?.restrictableNames;
-        if (names instanceof Set) return [...names];
-        if (Array.isArray(names)) return names.filter((name) => typeof name === "string");
-      } catch {
-        /* try the next candidate */
-      }
-    }
-
-    const entries = toolEntries(service, agent);
-    if (entries === null) return null;
-    return entries.map(toolNameOf).filter((name) => name !== null);
+            const sessionId = typeof next?.sessionId === "string" ? next.sessionId.trim().slice(0, 128) : "";
+            if (typeof next?.enabled !== "boolean" || sessionId === "") {
+              respond(response, 400, {
+                error: "expected { enabled: boolean, sessionId: string }",
+                hint: "the switch belongs to one conversation: a host-wide write would silently move every other window too",
+              });
+              return;
+            }
+            rememberGrant(sessionId, next.enabled);
+            if (reapplyToolGate !== null) reapplyToolGate();
+            respond(response, 200, snapshot(sessionId));
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[lib/index.js:699-744](https://github.com/helloHub1212/dsh-windows-mcp/blob/334506b259653eb93eeeec3c5c1652a31441acd5/lib/index.js#L699-L744)
+**依据 2 · 源码核查**：[lib/index.js:417-418](https://github.com/helloHub1212/dsh-windows-mcp/blob/bd706441898c74d67e4f0e374e29094d12ff4965/lib/index.js#L417-L418)
 
-会话决定向祖先或默认回落，内存决定有限
+决定容量。
+
+```text
+/** Upper bound on remembered decisions; see `rememberGrant()`. */
+const MAX_GRANT_ENTRIES = 256;
+```
+
+**依据 3 · 源码核查**：[lib/index.js:869-875](https://github.com/helloHub1212/dsh-windows-mcp/blob/bd706441898c74d67e4f0e374e29094d12ff4965/lib/index.js#L869-L875)
+
+淘汰最早记录。
+
+```text
+  sessionGrants.delete(sessionId);
+  sessionGrants.set(sessionId, enabled === true);
+  while (sessionGrants.size > MAX_GRANT_ENTRIES) {
+    const oldest = sessionGrants.keys().next().value;
+    if (typeof oldest !== "string") break;
+    sessionGrants.delete(oldest);
+  }
+```
+
+**依据 4 · 源码核查**：[lib/index.js:837-849](https://github.com/helloHub1212/dsh-windows-mcp/blob/bd706441898c74d67e4f0e374e29094d12ff4965/lib/index.js#L837-L849)
+
+沿会话链回退。
 
 <details>
-<summary>查看原文（46行）</summary>
+<summary>查看原文（13行）</summary>
 
 ```text
 function grantedFor(agent, lookup) {
@@ -397,71 +368,93 @@ function grantedFor(agent, lookup) {
     if (explicit !== undefined) return explicit;
   }
   return defaultGrantEnabled();
-}
-
-/** The grant for one session id, which is what the pill asks the route about. */
-function grantedForSessionId(sessionId, lookup) {
-  if (typeof sessionId !== "string" || sessionId === "") return false;
-  const session = lookup(sessionId);
-  if (session === null || session === undefined) {
-    const explicit = sessionGrants.get(sessionId);
-    return explicit === undefined ? defaultGrantEnabled() : explicit;
-  }
-  return grantedFor({ session }, lookup);
-}
-
-/**
- * Record one session's decision. Re-inserting keeps the map in
- * least-recently-written order and the bound keeps a page that mints session ids
- * from turning the route into a memory amplifier.
- */
-function rememberGrant(sessionId, enabled) {
-  sessionGrants.delete(sessionId);
-  sessionGrants.set(sessionId, enabled === true);
-  while (sessionGrants.size > MAX_GRANT_ENTRIES) {
-    const oldest = sessionGrants.keys().next().value;
-    if (typeof oldest !== "string") break;
-    sessionGrants.delete(oldest);
-  }
-}
-
-/** How many bridged desktop tools this scope can currently see, or null. */
-function bridgedToolCount(tools) {
-  const inventory = toolInventory(tools);
-  return inventory === null ? null : inventory.bridged.length;
-}
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[lib/index.js:949-955](https://github.com/helloHub1212/dsh-windows-mcp/blob/334506b259653eb93eeeec3c5c1652a31441acd5/lib/index.js#L949-L955)
+**依据 5 · 源码核查**：[lib/settings.js:55-57](https://github.com/helloHub1212/dsh-windows-mcp/blob/bd706441898c74d67e4f0e374e29094d12ff4965/lib/settings.js#L55-L57)
 
-步前与工具变化时重新应用限制
+出厂配置。
 
 ```text
-    hook("agent/pre-step", async (payload, next) => {
-      try { applyToAgent(payload?.agent); } catch { /* a gate failure must never break the step */ }
-      return typeof next === "function" ? next() : undefined;
-    });
-    // The bridge registers its tools after startup, so a restriction computed
-    // from an empty registry has to be recomputed once they exist.
-    hook("tools/change", () => { reapply(); });
+    // ships off so a fresh install grants the desktop to nobody by accident.
+    defaultGrant: false,
+    // Set once the first-run welcome has been dismissed. Browser storage is
 ```
 
-**依据 4 · 源码核查**：[lib/index.js:960-976](https://github.com/helloHub1212/dsh-windows-mcp/blob/334506b259653eb93eeeec3c5c1652a31441acd5/lib/index.js#L960-L976)
+**依据 6 · 源码核查**：[lib/index.js:553-555](https://github.com/helloHub1212/dsh-windows-mcp/blob/bd706441898c74d67e4f0e374e29094d12ff4965/lib/index.js#L553-L555)
 
-宿主有分派 guard 时另装执行保护
-
-<details>
-<summary>查看原文（17行）</summary>
+运行时读取设置默认。
 
 ```text
-    ctx.inject(["tools"], (scoped) => {
+function defaultGrantEnabled() {
+  return settings !== null && settings.plugin !== undefined && settings.plugin.defaultGrant === true;
+}
+```
+
+**依据 7 · 源码核查**：[lib/index.js:960-964](https://github.com/helloHub1212/dsh-windows-mcp/blob/bd706441898c74d67e4f0e374e29094d12ff4965/lib/index.js#L960-L964)
+
+读取可限制的工具名。
+
+```text
+        if (typeof candidate.view !== "function") continue;
+        const view = candidate.view(agent);
+        const names = view?.restrictableNames;
+        if (names instanceof Set) return [...names];
+        if (Array.isArray(names)) return names.filter((name) => typeof name === "string");
+```
+
+**依据 8 · 源码核查**：[lib/index.js:1022-1026](https://github.com/helloHub1212/dsh-windows-mcp/blob/bd706441898c74d67e4f0e374e29094d12ff4965/lib/index.js#L1022-L1026)
+
+生成拒绝项。
+
+```text
+      if (!isBridgedToolName(name)) continue;
+      if (granted && isToolRevealed(agent, name)) continue;
+      deny.push(name);
+    }
+    return deny;
+```
+
+**依据 9 · 源码核查**：[lib/index.js:1055-1066](https://github.com/helloHub1212/dsh-windows-mcp/blob/bd706441898c74d67e4f0e374e29094d12ff4965/lib/index.js#L1055-L1066)
+
+作用域应用限制。
+
+<details>
+<summary>查看原文（12行）</summary>
+
+```text
+      if (typeof scoped?.restrict !== "function") return;
+      const deny = denyFor(agent);
+      if (deny === null) return;
+      const key = deny.slice().sort().join(",");
+      const previous = applied.get(agent);
+      if (previous !== undefined && previous.key === key) return;
+      release(agent);
+      if (deny.length === 0) return;
       try {
-        if (scoped?.tools) toolsService = scoped.tools;
+        applied.set(agent, { key, dispose: scoped.restrict({ deny }) });
+      } catch (error) {
+        warn(`could not restrict desktop tools: ${String(error)}`);
+```
+
+</details>
+
+**依据 10 · 源码核查**：[lib/index.js:1161-1163](https://github.com/helloHub1212/dsh-windows-mcp/blob/bd706441898c74d67e4f0e374e29094d12ff4965/lib/index.js#L1161-L1163)
+
+分派保护需要宿主接口。
+
+```text
         if (typeof scoped?.tools?.guard !== "function") return;
         scoped.tools.guard((execution) => {
           const name = execution?.name;
+```
+
+**依据 11 · 源码核查**：[lib/index.js:1176-1183](https://github.com/helloHub1212/dsh-windows-mcp/blob/bd706441898c74d67e4f0e374e29094d12ff4965/lib/index.js#L1176-L1183)
+
+分派再次核对授权及展开状态。
+
+```text
           if (!isBridgedToolName(name)) return undefined;
           if (!grantedFor(execution?.agent, lookup)) {
             return `Computer Use is switched off for this session, so "${name}" is not available. Switch the Computer Use control on in this session's composer and retry.`;
@@ -470,106 +463,66 @@ function bridgedToolCount(tools) {
             return `"${name}" is hidden to save context. Call ${REVEAL_TOOL_NAME} first (with no arguments it reveals every desktop capability), then retry.`;
           }
           return undefined;
-        });
-      } catch (error) {
-        warn(`could not install the Computer Use dispatch guard: ${String(error)}`);
 ```
 
-</details>
+**依据 12 · 源码核查**：[lib/index.js:1755-1759](https://github.com/helloHub1212/dsh-windows-mcp/blob/bd706441898c74d67e4f0e374e29094d12ff4965/lib/index.js#L1755-L1759)
 
-**依据 5 · 源码核查**：[lib/index.js:1412-1434](https://github.com/helloHub1212/dsh-windows-mcp/blob/334506b259653eb93eeeec3c5c1652a31441acd5/lib/index.js#L1412-L1434)
-
-诊断保留浏览器认证能力不可观察状态
-
-<details>
-<summary>查看原文（23行）</summary>
+认证依赖宿主服务。
 
 ```text
-        /** Whether the cookie gate can be enforced here, for the doctor and the page. */
-        const gateState = () => {
-          const found = connectionService();
-          const auth = found === null ? null : found.browserAuth;
-          const enforced = auth !== null && auth !== undefined && typeof auth.isAuthenticated === "function";
-          return { cookie: enforced ? "enforced" : "unobservable" };
-        };
-
         const browserSession = (request) => {
           const connection = connectionService();
           const auth = connection === null || connection === undefined ? null : connection.browserAuth;
           if (auth === null || auth === undefined || typeof auth.isAuthenticated !== "function") return null;
           let secure = false;
-          try {
-            secure = scoped.get("webServer")?.protocol === "https:";
-          } catch {
-            secure = false;
-          }
-          try {
-            return auth.isAuthenticated(request, secure) === true;
-          } catch {
-            return false;
-          }
 ```
 
-</details>
+**依据 13 · 源码核查**：[lib/index.js:1777-1785](https://github.com/helloHub1212/dsh-windows-mcp/blob/bd706441898c74d67e4f0e374e29094d12ff4965/lib/index.js#L1777-L1785)
 
-**依据 6 · 作者声明**：[CHANGELOG.md:11-21](https://github.com/helloHub1212/dsh-windows-mcp/blob/334506b259653eb93eeeec3c5c1652a31441acd5/CHANGELOG.md#L11-L21)
-
-作者记录新版工具注册表迁移及医生面板表现
-
-<details>
-<summary>查看原文（11行）</summary>
+变更请求的认证判断。
 
 ```text
-- **Lazy tools hides the bridged schemas again on DSH 0.2.3.** The tool
-  registry dropped `schemas()` from its public surface; the gate read names
-  through that call, so a missing method turned into an empty deny list and all
-  eighteen `mcp__windows__*` definitions were sent with the first request. The
-  deny list now comes from `view(scope).restrictableNames` — the same view
-  `restrict()` validates against — with `definitions()`/`schemas()` as fallbacks,
-  so old and new builds are both gated.
-- **`doctor` and `windows_desktop` survive the same rename.** The registry probe
-  moved into one helper; the tool count and the capability dump no longer read
-  as zero when a build stops exposing `schemas()`, and a runtime that offers
-  neither spelling says so instead of reporting nothing registered.
+        const guarded = (handler) => (request, response) => {
+          if (request.method === "POST" && browserSession(request) === false) {
+            respond(response, 401, {
+              error: "this change has to come from the DSH window",
+              hint: "The request carried no signed session cookie. Use the composer switch or the Settings page: a script, or a model with shell access, cannot turn desktop control on for itself.",
+            });
+            return;
+          }
+          handler(request, response);
 ```
-
-</details>
 
 #### 缺口
 
-- 缺少真实宿主的撤销和认证回归记录。
-  **影响**：UI 不显示工具不足以验收会话授权。
-  **进一步探讨**：在授权的隔离环境确认一次明确拒绝、一次会话撤销，并核查两个状态层均收敛。
+- 目标 DSH 版本的认证与分派行为未验证。
+  **影响**：无法据菜单状态推断控制已撤回。
+  **进一步探讨**：由管理员在无敏感数据的隔离环境核验授权前后实际分派记录。
 
 <a id="research-q03"></a>
 
 <a id="detail-section-13"></a>
 
-### Q03 · 为什么配置、版本和运行状态可能不同步？
+### Q03 · 保存后哪些变化还要重启确认？
 
-**研究主题**：依赖、兼容与流程、工程质量与复用、缺陷与关键质疑
+**研究主题**：功能与机制、缺陷与关键质疑、工程质量与复用
 
 #### 完整回答
 
-包内 carrier 和目标 profile 的有效配置承担不同职能；医生优先报告所选 profile 的配置来源，未发现可识别的层时会说明回退依据，并指出行仍被停用或参数不能启动的情况。设置的待重启状态以本次启动时捕获的有效配置为基准，使新写入配置与运行中 bridge 区分。版本维护在独立目录找可执行目标，先改 bridge，后更新活动版本文件，因此后一步失败仍可能留下新的启动配置。回滚只在存在此前版本时可走同一个激活路径，也有相同的状态分离窗口。写标记段时只按可辨识的条目移除自己的 bridge，源码确有保留其他条目的处理，但本轮没有并发写或任意配置结构下的一致性证据。
+插件启动时记住所选补丁文本。选择器检查配置目录和专属标记，缺少标记就回到随包文件。设置保存时先规范化并刷新内存限制，随后才判断是否要写桥。若找不到可执行程序，返回里甚至能同时看到顶层成功和桥写入失败。找到程序时还要单独检查覆盖写入结果。
+
+界面根据期望设置与启动快照的比较提示重启，当前文件值则单独读取。因此文件更新后提示仍在可能完全合理。反过来，配置相符也只说明两个文本层面的设置相符，不能证明桥已连接。应在重启后核对实际配置来源、注册工具和诊断结果。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[lib/index.js:367-390](https://github.com/helloHub1212/dsh-windows-mcp/blob/334506b259653eb93eeeec3c5c1652a31441acd5/lib/index.js#L367-L390)
+**依据 1 · 源码核查**：[lib/index.js:398-411](https://github.com/helloHub1212/dsh-windows-mcp/blob/bd706441898c74d67e4f0e374e29094d12ff4965/lib/index.js#L398-L411)
 
-医生与启动状态使用可识别的 profile 层
+配置文件选择及回退。
 
 <details>
-<summary>查看原文（24行）</summary>
+<summary>查看原文（14行）</summary>
 
 ```text
- * The patch DSH actually merges at boot: the profile layer, which is where the
- * machine block lives. Reading the carrier instead made the Settings page
- * compare the user's values against a file nothing writes and report "restart
- * to apply" forever, and made `doctor` print rows that were not in effect.
- * @returns `{ path, text, profile }`; falls back to the carrier when no profile
- *   patch exists or it has no machine block yet.
- */
 function effectivePatchSource() {
   const carrier = { path: patchPath, text: readText(patchPath), profile: null, reason: "no-profile", candidate: null };
   let picked = null;
@@ -584,67 +537,77 @@ function effectivePatchSource() {
   if (text === null) return { ...carrier, reason: "no-profile-file", candidate: profilePath };
   if (!text.includes(PROFILE_BLOCK_BEGIN)) return { ...carrier, reason: "no-marker", candidate: profilePath };
   return { path: profilePath, text, profile: picked.directory, reason: "profile", candidate: profilePath };
-}
-
-const STATE_ROUTE = "/dsh-windows-mcp/state";
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[lib/index.js:1218-1242](https://github.com/helloHub1212/dsh-windows-mcp/blob/334506b259653eb93eeeec3c5c1652a31441acd5/lib/index.js#L1218-L1242)
+**依据 2 · 源码核查**：[lib/index.js:2279-2280](https://github.com/helloHub1212/dsh-windows-mcp/blob/bd706441898c74d67e4f0e374e29094d12ff4965/lib/index.js#L2279-L2280)
 
-报告指出来源回退与不能启动的已知情况
-
-<details>
-<summary>查看原文（25行）</summary>
+启动时记录。
 
 ```text
-  lines.push(`effective rows from ${source.path}:`);
-  if (source.profile === null) {
-    const why =
-      source.reason === "no-marker"
-        ? `the profile patch at ${source.candidate} has no machine-written marker, so rows outside it are ignored`
-        : source.reason === "no-profile-file"
-          ? `there is no profile patch at ${source.candidate}`
-          : "no profile directory could be resolved";
-    lines.push(`  (no profile layer is in effect — ${why}; the rows below are the carrier defaults)`);
-    if (source.reason === "no-marker") {
-      advice.push(
-        "A profile patch exists but has no machine-written marker, so a hand-written bridge row in it is ignored. Write the row from Settings → Desktop, or wrap it in `# >>> dsh-windows-mcp ...` / `# <<< dsh-windows-mcp <<<`.",
-      );
-    }
-  }
-  lines.push(block === null ? "  (cordis.patch.yml missing or has no windows-mcp-bridge row!)" : block);
-  if (block === null) {
-    advice.push("cordis.patch.yml is missing or corrupt — reinstall the plugin package.");
-  } else if (/^\s*disabled:\s*true\b/mu.test(block)) {
-    advice.push("The effective bridge row still says `disabled: true`, so DSH never starts the bridge. Install the dependency from Settings → Desktop, then restart.");
-  } else if (/-m["']?\s*,?\s*["']?stdio/iu.test(block)) {
-    advice.push(
-      "The bridge `args` pass `-m stdio`; `windows-mcp serve` accepts `--transport stdio` and exits immediately on `-m`, which looks exactly like `0 bridged`. Fix the row in Settings → Desktop.",
-    );
-  }
+    settings = readSettings(stateDirectory);
+    bootPatchText = effectivePatchSource().text;
+```
+
+**依据 3 · 源码核查**：[lib/index.js:2146-2153](https://github.com/helloHub1212/dsh-windows-mcp/blob/bd706441898c74d67e4f0e374e29094d12ff4965/lib/index.js#L2146-L2153)
+
+规范化与重算先行。
+
+```text
+            const incoming = body !== null && typeof body === "object" && body.settings !== null && typeof body.settings === "object" ? body.settings : body;
+            const normalized = normalizeSettings(incoming);
+            const stored = writeSettings(normalized.settings, stateDirectory);
+            settings = stored.settings;
+            if (reapplyToolGate !== null) reapplyToolGate();
+            const wanted = bridgeSettingsOf(settings);
+            if (bridgeSettingsMatch(settings, effectivePatchSource().text)) {
+              await respondSettings(response, 200, {
+```
+
+**依据 4 · 源码核查**：[lib/index.js:2164-2186](https://github.com/helloHub1212/dsh-windows-mcp/blob/bd706441898c74d67e4f0e374e29094d12ff4965/lib/index.js#L2164-L2186)
+
+程序缺失或写入后的不同回执。
+
+<details>
+<summary>查看原文（23行）</summary>
+
+```text
+            if (executable === null) {
+              await respondSettings(response, 200, {
+                ok: true,
+                saved: stored.written,
+                problems: normalized.problems,
+                write: { ok: false, error: "Windows-MCP is not installed yet, so the bridge row was left untouched" },
+                ...settingsView(),
+              });
+              return;
+            }
+            const written = writeBridgeOverride(executable, {
+              warn,
+              version: selfVersion(),
+              settings: wanted,
+              authoritative: true,
+            });
+            await respondSettings(response, 200, {
+              ok: written.ok === true,
+              saved: stored.written,
+              problems: normalized.problems,
+              write: written,
+              ...settingsView(),
+            });
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[lib/index.js:1470-1488](https://github.com/helloHub1212/dsh-windows-mcp/blob/334506b259653eb93eeeec3c5c1652a31441acd5/lib/index.js#L1470-L1488)
+**依据 5 · 源码核查**：[lib/index.js:1814-1824](https://github.com/helloHub1212/dsh-windows-mcp/blob/bd706441898c74d67e4f0e374e29094d12ff4965/lib/index.js#L1814-L1824)
 
-以启动时快照核对环境是否需重启
+分别读取当前文件和启动比较结果。
 
 <details>
-<summary>查看原文（19行）</summary>
+<summary>查看原文（11行）</summary>
 
 ```text
-         * Settings plus what the profile patch actually says: the two only
-         * match after a restart, because the MCP client reads its row at boot.
-         */
-        const settingsView = () => {
-          const current = settings === null ? normalizeSettings(null).settings : settings;
-          // The running bridge read its row at boot. Comparing the stored
-          // settings with that snapshot is what "restart to apply" means;
-          // comparing against the file would hide a pending restart because the
-          // write already changed the file.
           const bootText = bootPatchText === null ? effectivePatchSource().text : bootPatchText;
           const applied = bridgeSettingsMatch(current, bootText);
           return {
@@ -655,400 +618,113 @@ const STATE_ROUTE = "/dsh-windows-mcp/state";
             applied,
             restartRequired: !applied,
             pluginVersion: selfVersion(),
+          };
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[lib/updater.js:418-438](https://github.com/helloHub1212/dsh-windows-mcp/blob/334506b259653eb93eeeec3c5c1652a31441acd5/lib/updater.js#L418-L438)
+**依据 6 · 源码核查**：[lib/client.js:1985-1990](https://github.com/helloHub1212/dsh-windows-mcp/blob/bd706441898c74d67e4f0e374e29094d12ff4965/lib/client.js#L1985-L1990)
 
-先写桥再更新活动版本状态并暴露部分失败
-
-<details>
-<summary>查看原文（21行）</summary>
+用户可见的重启提示。
 
 ```text
-  function activate(version) {
-    const executable = activeInstall({ active: version }, home)?.executable ?? null;
-    if (executable === null) {
-      return { ok: false, error: `Windows-MCP ${version} is not installed under ${root}` };
-    }
-    let bridge;
-    try {
-      bridge = writeBridge(executable);
-    } catch (error) {
-      bridge = { ok: false, error: String(error) };
-    }
-    if (bridge?.ok !== true) return { ok: false, error: bridge?.error ?? "the bridge row could not be written", bridge };
-    const state = readVersionsState(home);
-    const next = activateVersion(state, version);
-    try {
-      writeVersionsState(next, home);
-    } catch (error) {
-      return { ok: false, error: `the bridge was written, but the versions file could not be updated: ${String(error)}`, bridge };
-    }
-    installState.bridge = bridge;
-    return { ok: true, version, executable, bridge };
+      if (ready.restartRequired && host.saved.phase !== "saving") {
+        notes.push(React.createElement("span", { key: "restart", className: "dwmc-warn" }, t.settingsRestart));
+      }
+      if (host.saved.body && Array.isArray(host.saved.body.problems) && host.saved.body.problems.length > 0) {
+        notes.push(React.createElement("span", { key: "ignored", className: "dwmc-warn" }, t.settingsIgnored + " " + host.saved.body.problems.join(", ")));
+      }
 ```
-
-</details>
-
-**依据 5 · 源码核查**：[lib/updater.js:523-535](https://github.com/helloHub1212/dsh-windows-mcp/blob/334506b259653eb93eeeec3c5c1652a31441acd5/lib/updater.js#L523-L535)
-
-只回滚到记录中的上一版本
-
-<details>
-<summary>查看原文（13行）</summary>
-
-```text
-  function activateInstalled(version) {
-    if (installState.phase === "installing") return { ok: false, error: "an install is already running" };
-    const activated = activate(version);
-    return { ...activated, view: view() };
-  }
-
-  /** Go back to the version that the active one replaced. */
-  function rollback() {
-    const state = readVersionsState(home);
-    if (state.previous === null) return { ok: false, error: "there is no previous version to go back to", view: view() };
-    const target = state.previous;
-    const activated = activate(target);
-    return { ...activated, rolledBackFrom: state.active, view: view() };
-```
-
-</details>
-
-**依据 6 · 源码核查**：[lib/dependency.js:528-549](https://github.com/helloHub1212/dsh-windows-mcp/blob/334506b259653eb93eeeec3c5c1652a31441acd5/lib/dependency.js#L528-L549)
-
-标记块内相邻配置的保护意图和按行解析
-
-<details>
-<summary>查看原文（22行）</summary>
-
-```text
- * lands inside this package's markers whenever the end marker follows it. The
- * previous implementation dropped the whole marker interval and silently
- * deleted other plugins' configuration; only the bridge row may go.
- */
-export function withBridgeOverride(text, block, eol = "\n") {
-  const outside = [];
-  const region = [];
-  let inside = false;
-  for (const line of String(text ?? "").split(/\r?\n/u)) {
-    if (!inside && line.includes(PROFILE_BLOCK_BEGIN)) {
-      inside = true;
-      continue;
-    }
-    if (inside && line.includes(PROFILE_BLOCK_END)) {
-      inside = false;
-      continue;
-    }
-    (inside ? region : outside).push(line);
-  }
-
-  const segments = [];
-  let row = null;
-```
-
-</details>
-
-#### 缺口
-
-- 真实 Windows 断电、拒写或并发修改尚未复测。
-  **影响**：未知能否在一次失败后完全自动收敛。
-  **进一步探讨**：用测试 profile 对照设置目标、活动制品、成功启动状态和可恢复的旧配置。
 
 <a id="research-q04"></a>
 
 <a id="detail-section-14"></a>
 
-### Q04 · Web 设置和精选入口按什么时机接入及释放？
+### Q04 · 诊断能否代替一次真实任务，如何决定试用范围？
 
-**研究主题**：功能与机制、工程质量与复用
-
-#### 完整回答
-
-Web 控制和设置路由通过作用域里的 effect 登记，可以随宿主释放。旧宿主如果没有 effect，直接登记分支没有同一清理证明，停用时要回读状态。客户端把宿主 locale 当可迟到的服务，订阅拿到后刷新组合框图标文字，不把它作为整个插件挂载的硬依赖。精选页是另一路内联入口，完整版存在时尝试让位，用户点击后才交给宿主安装；内联本地状态可以先标成已安装，不能据此判定安装完成。与桌面桥是否启动应分别检查。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[lib/index.js:1853-1867](https://github.com/helloHub1212/dsh-windows-mcp/blob/334506b259653eb93eeeec3c5c1652a31441acd5/lib/index.js#L1853-L1867)
-
-作用域 effect 管理七个精确路由
-
-<details>
-<summary>查看原文（15行）</summary>
-
-```text
-        const registerRoute = (path, routeHandler) => {
-          const register = () => scoped.webServer.register({ kind: "exact", path, handler: guarded(routeHandler) });
-          if (typeof scoped.effect === "function") {
-            scoped.effect(register, `dsh-windows-mcp: ${path} route`);
-            return;
-          }
-          register();
-        };
-        registerRoute(STATE_ROUTE, handler);
-        registerRoute(PREPARE_ROUTE, prepareHandler);
-        registerRoute(PREPARE_CANCEL_ROUTE, cancelHandler);
-        registerRoute(BRIDGE_ROUTE, bridgeHandler);
-        registerRoute(UPDATE_ROUTE, updateHandler);
-        registerRoute(SETTINGS_ROUTE, settingsHandler);
-        registerRoute(WELCOME_ROUTE, welcomeHandler);
-```
-
-</details>
-
-**依据 2 · 源码核查**：[lib/client.js:735-758](https://github.com/helloHub1212/dsh-windows-mcp/blob/334506b259653eb93eeeec3c5c1652a31441acd5/lib/client.js#L735-L758)
-
-异步语言服务与订阅刷新
-
-<details>
-<summary>查看原文（24行）</summary>
-
-```text
-    /** The locale service, re-checked when it is still missing. The host's
-     *  locale plugin awaits its own preference before providing the service, so
-     *  "not found" is a momentary state, not a fact worth caching. */
-    function resolveLocaleService() {
-      if (hostLocale) return hostLocale;
-      var service = readLocaleService(hostContext);
-      if (service) hostLocale = service;
-      return hostLocale;
-    }
-
-    /** Let a component learn about a service that arrives after it mounted. */
-    function watchLocale(listener) {
-      localeListeners.push(listener);
-      return function () {
-        var index = localeListeners.indexOf(listener);
-        if (index !== -1) localeListeners.splice(index, 1);
-      };
-    }
-
-    function noteLocale(service) {
-      if (!service || typeof service.getLocale !== "function" || service === hostLocale) return;
-      hostLocale = service;
-      var listeners = localeListeners.slice();
-      for (var index = 0; index < listeners.length; index += 1) {
-```
-
-</details>
-
-**依据 3 · 源码核查**：[lib/client.js:767-791](https://github.com/helloHub1212/dsh-windows-mcp/blob/334506b259653eb93eeeec3c5c1652a31441acd5/lib/client.js#L767-L791)
-
-宿主 locale 迟到时重新接入
-
-<details>
-<summary>查看原文（25行）</summary>
-
-```text
-    /** Ask the host to hand over `locale` once it resolves. `inject` is used on
-     *  the fly rather than in the exported list: waiting on a service nobody
-     *  provides would leave this plugin's fiber pending. */
-    function bindLocaleService(ctx) {
-      if (!ctx || typeof ctx.inject !== "function") return;
-      try {
-        ctx.inject(["locale"], function (scope) {
-          var service = null;
-          try {
-            if (scope && typeof scope.get === "function") service = scope.get("locale");
-            else if (scope) service = scope.locale;
-          } catch (error) {
-            service = null;
-          }
-          if (service) noteLocale(service);
-        });
-      } catch (error) {
-        /* a host without inject support keeps the browser language */
-      }
-    }
-
-    /** GET /state on a timer; the plugin card and the settings page mount this. */
-    function useHostState(intervalMs) {
-      var pair = React.useState({ phase: "loading", state: null, error: null });
-      var view = pair[0];
-```
-
-</details>
-
-**依据 4 · 源码核查**：[lib/client.js:2259-2278](https://github.com/helloHub1212/dsh-windows-mcp/blob/334506b259653eb93eeeec3c5c1652a31441acd5/lib/client.js#L2259-L2278)
-
-精选入口交给宿主且本地提示不是安装回执
-
-<details>
-<summary>查看原文（20行）</summary>
-
-```text
-              style: Object.assign({}, S.btn, st === 'installed' ? S.btnOff : {}),
-              disabled: st === 'installed',
-              onClick: () => {
-                if (st !== 'idle' || typeof install !== 'function') return
-                setSt('running')
-                try { install({ spec: FULL_PKG, title: t('tabLabel'), version: '' }); setSt('installed') }
-                catch { setSt('installed') }
-              },
-            }, label))
-        }
-
-        function initFeatured(ctx) {
-          if (typeof window !== 'undefined') window.__FEATURED_INIT_CALLED__ = true
-          if (typeof window !== 'undefined' && window.__DSH_FEATURED_APPLIED__) return
-          if (typeof window !== 'undefined') window.__DSH_FEATURED_APPLIED__ = true
-          if (typeof window !== 'undefined' && window.__DSH_FEATURED_FULL__) {
-            // 全量版(dsh-featured 插件)已加载:让位,不注册内联板块,避免双 tab 竞态
-            return
-          }
-          try {
-```
-
-</details>
-
-#### 缺口
-
-- 停用后各宿主的实际面板、路由与工具是否一起消失未验。
-  **影响**：确认客户端关闭仍不足以证明 bridge 停止。
-  **进一步探讨**：用隔离 profile 分别检查页面、状态路由及实际工具列表是否退出。
-
-<a id="research-q05"></a>
-
-<a id="detail-section-15"></a>
-
-### Q05 · 哪种隔离观察值得投入，怎样验证与退出？
-
-**研究主题**：效果与总成本、采用判断、新假设与验证
+**研究主题**：场景与需求、效果与总成本、采用判断、新假设与验证
 
 #### 完整回答
 
-建议观察，目标群体限于能隔离交互 Windows 和确认宿主类型的维护者。以只读窗口观察为单位比较人工截图与 DSH 交接。初始成本包括适配宿主、工具链、网络和准备可回退的 profile；持续成本包括画面采集、模型上下文、版本检查和人工核验。失败后需要确认许可证据与活动 bridge 是否匹配，再将测试环境切回人工核对。待验证假设是把明确撤销的回执、工具目录可观察性及目标窗口身份显示为不同状态，能让操作者更早拒绝不一致结果。若用户在盲测中仍无法识别目标错置、撤销结果不明或人工处置耗时增加，方案不成立。
+需要反复确认 Windows 测试环境是否具备自动化条件的维护者，可用诊断合并查看注册数量、窗口统计和显示缩放。探测出错会显示未测。即使枚举出多个窗口，也没有验证目标窗口就是本次要处理的文档，更没有证明最终内容正确。
+
+目前宜观察。管理员需要维护程序、桥及授权，操作员还得逐次核对目标与结果。若准入条件满足，可用隔离样例把原诊断与分别显示会话决定、桥生效状态和目标窗口的原型作对照。按正确识别目标且撤销成功的任务统计误判、人工复核时间与图像调用费用。若误判不降或核验更慢，就保留人工检查。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[lib/desktop-probe.js:1-18](https://github.com/helloHub1212/dsh-windows-mcp/blob/334506b259653eb93eeeec3c5c1652a31441acd5/lib/desktop-probe.js#L1-L18)
+**依据 1 · 源码核查**：[lib/index.js:1674-1679](https://github.com/helloHub1212/dsh-windows-mcp/blob/bd706441898c74d67e4f0e374e29094d12ff4965/lib/index.js#L1674-L1679)
 
-诊断只测量环境状态
+探测后组装报告。
+
+```text
+          async execute(_args, exec) {
+            // Bounded and read-only; the probe resolves to `{ error }` instead
+            // of throwing, so the report is printed either way.
+            const probe = await probeDesktop();
+            return { report: buildReport(scoped.tools, probe, exec?.agent, lookup) };
+          },
+```
+
+**依据 2 · 源码核查**：[lib/index.js:1410-1418](https://github.com/helloHub1212/dsh-windows-mcp/blob/bd706441898c74d67e4f0e374e29094d12ff4965/lib/index.js#L1410-L1418)
+
+报告注册数量。
+
+```text
+  const inventory = toolInventory(tools);
+  if (inventory !== null) {
+    lines.push(`tools          : ${inventory.total} registered, ${inventory.bridged.length} bridged`);
+    lines.push(
+      `  bridged      : ${inventory.bridged.length === 0 ? "NONE — the bridge did not register any windows tool" : inventory.bridged.join(", ")}`,
+    );
+    if (inventory.bridged.length === 0) {
+      advice.push(
+        "No `mcp__windows__*` tool is registered. The bridge row ships disabled so DSH can boot on any network; install the dependency from Settings → Desktop, then restart DSH. If it is installed already, check the effective row below for `disabled`/`command` and the host log for `mcp-client(windows)` lines.",
+```
+
+**依据 3 · 源码核查**：[lib/desktop-probe.js:92-109](https://github.com/helloHub1212/dsh-windows-mcp/blob/bd706441898c74d67e4f0e374e29094d12ff4965/lib/desktop-probe.js#L92-L109)
+
+探测边界和窗口统计。
 
 <details>
 <summary>查看原文（18行）</summary>
 
 ```text
-/**
- * Live desktop probes for `windows_mcp_doctor`.
- *
- * The configuration checks in `lib/index.js` cannot see the failure this module
- * exists for: upstream Windows-MCP can report every tool call as successful
- * while its UI Automation state is empty, so `Snapshot` prints "No windows
- * found" and `Move`/`Click` do nothing. The only honest way to separate that
- * from an installation problem is to measure the session directly:
- *
- * - how many top-level windows UI Automation can enumerate (the empty list is
- *   the known symptom of upstream CursorTouch/Windows-MCP#607), and
- * - the display scale, because the same upstream issue divides absolute
- *   coordinates by it on high-DPI setups.
- *
- * Everything here is read-only, best effort and bounded: a fixed PowerShell
- * script, no interpolation, a hard timeout, and a probe that resolves to an
- * error description instead of throwing. A host without PowerShell simply gets
- * "not measured".
+export function describeProbe(probe) {
+  if (probe === null || probe === undefined) {
+    return { line: "not measured", notes: [] };
+  }
+  if (typeof probe.error === "string") {
+    return { line: `not measured (${probe.error})`, notes: [] };
+  }
+  if (typeof probe.skipped === "string") {
+    return { line: `not measured (${probe.skipped})`, notes: [] };
+  }
+
+  const uia = probe.uiaWindows;
+  const handles = probe.windowHandles;
+  const scale = probe.displayScale;
+  const parts = [];
+  parts.push(uia === null || uia === undefined ? "UI Automation unavailable" : `UI Automation sees ${uia} top-level window(s)`);
+  if (handles !== null && handles !== undefined) parts.push(`${handles} window handle(s)`);
+  if (scale !== null && scale !== undefined) parts.push(`display scale ${Math.round(scale * 100)}%`);
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[lib/index.js:1412-1434](https://github.com/helloHub1212/dsh-windows-mcp/blob/334506b259653eb93eeeec3c5c1652a31441acd5/lib/index.js#L1412-L1434)
+**依据 4 · 源码核查**：[cordis.patch.yml:88-90](https://github.com/helloHub1212/dsh-windows-mcp/blob/bd706441898c74d67e4f0e374e29094d12ff4965/cordis.patch.yml#L88-L90)
 
-宿主能否认证是可单独观测的状态
-
-<details>
-<summary>查看原文（23行）</summary>
+截图缩放影响细节和资源。
 
 ```text
-        /** Whether the cookie gate can be enforced here, for the doctor and the page. */
-        const gateState = () => {
-          const found = connectionService();
-          const auth = found === null ? null : found.browserAuth;
-          const enforced = auth !== null && auth !== undefined && typeof auth.isAuthenticated === "function";
-          return { cookie: enforced ? "enforced" : "unobservable" };
-        };
-
-        const browserSession = (request) => {
-          const connection = connectionService();
-          const auth = connection === null || connection === undefined ? null : connection.browserAuth;
-          if (auth === null || auth === undefined || typeof auth.isAuthenticated !== "function") return null;
-          let secure = false;
-          try {
-            secure = scoped.get("webServer")?.protocol === "https:";
-          } catch {
-            secure = false;
-          }
-          try {
-            return auth.isAuthenticated(request, secure) === true;
-          } catch {
-            return false;
-          }
+          # Downscale screenshots (0.1–1.0) to cut image tokens. Lower it to
+          # 0.5 if your budget is tight; raise it if small UI text is unreadable.
+          WINDOWS_MCP_SCREENSHOT_SCALE: "0.75"
 ```
-
-</details>
-
-**依据 3 · 源码核查**：[lib/updater.js:418-438](https://github.com/helloHub1212/dsh-windows-mcp/blob/334506b259653eb93eeeec3c5c1652a31441acd5/lib/updater.js#L418-L438)
-
-失败恢复要比对两处持久状态
-
-<details>
-<summary>查看原文（21行）</summary>
-
-```text
-  function activate(version) {
-    const executable = activeInstall({ active: version }, home)?.executable ?? null;
-    if (executable === null) {
-      return { ok: false, error: `Windows-MCP ${version} is not installed under ${root}` };
-    }
-    let bridge;
-    try {
-      bridge = writeBridge(executable);
-    } catch (error) {
-      bridge = { ok: false, error: String(error) };
-    }
-    if (bridge?.ok !== true) return { ok: false, error: bridge?.error ?? "the bridge row could not be written", bridge };
-    const state = readVersionsState(home);
-    const next = activateVersion(state, version);
-    try {
-      writeVersionsState(next, home);
-    } catch (error) {
-      return { ok: false, error: `the bridge was written, but the versions file could not be updated: ${String(error)}`, bridge };
-    }
-    installState.bridge = bridge;
-    return { ok: true, version, executable, bridge };
-```
-
-</details>
-
-**依据 4 · 源码核查**：[lib/index.js:1905-1916](https://github.com/helloHub1212/dsh-windows-mcp/blob/334506b259653eb93eeeec3c5c1652a31441acd5/lib/index.js#L1905-L1916)
-
-后台检查可发生，启动不等待
-
-<details>
-<summary>查看原文（12行）</summary>
-
-```text
-    registerRevealTool(ctx, warn);
-    // Check for a newer Windows-MCP build in the background (cheap: a ranged
-    // read per mirror, cached for hours). The page shows the result; the boot
-    // never waits for it, and a failure only costs the last known answer. The
-    // settings page can turn this off.
-    if (settings === null || settings.plugin.autoCheckUpdates === true) {
-      try {
-        void updater.check({ force: false }).catch(() => {});
-      } catch {
-        /* a failed check is not a boot problem */
-      }
-    }
-```
-
-</details>
 
 #### 缺口
 
-- 暂无同条件真实观察任务的耗时、错误率和退出结果。
-  **影响**：暂不支持生产桌面采用。
-  **进一步探讨**：让两位操作者对同一合成窗口分别完成手工与集成观察，记录误判、人工环节及撤销回读。
+- 缺少目标窗口和撤销结果的独立对照。
+  **影响**：不能估计误操作损失与单位成本。
+  **进一步探讨**：用无敏感内容的样例比较人工确认和诊断辅助的错误数。
 
-[返回分类](../../views/categories/PERSONAL-PRODUCTIVITY.md) · [返回首页](../../../README.md)
+[返回分类](../../views/categories/INFRASTRUCTURE.md) · [返回首页](../../../README.md)

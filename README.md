@@ -1,4 +1,4 @@
-# DSH Plugin Insight [![已研究 1763](https://img.shields.io/static/v1?label=%E5%B7%B2%E7%A0%94%E7%A9%B6&message=1763&color=766494&style=flat&labelColor=555555&logoColor=white)](data/views/categories/INDEX.md)
+# DSH Plugin Insight [![已研究 1782](https://img.shields.io/static/v1?label=%E5%B7%B2%E7%A0%94%E7%A9%B6&message=1782&color=766494&style=flat&labelColor=555555&logoColor=white)](data/views/categories/INDEX.md)
 
 按 DSH 使用场景查找插件与相关工具，了解用途、使用条件和核查结果。
 
@@ -38,30 +38,30 @@
 
 > 查看最近发布的版本，了解用途和使用条件。
 
-- [可露希尔桌宠](data/plugins/fengshiyangrouguan--dsh-closure-pet/INSIGHT.md) · 为 DSH 提供可露希尔桌宠、会话和审核提醒，以及余额、估算花费和自定义台词。 · [![最新发布 2026-12-10](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-10&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-closure-pet)
-- [DSH Sweeper](data/plugins/dushiqi1987--dsh-sweeper/INSIGHT.md) · 从 DSH 历史对话识别临时文件和工具产物，支持模型复核，并将选中的文件移入可尝试恢复的插件回收站。 · [![最新发布 2026-12-10](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-10&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-sweeper)
-- [DSH AGY Link](data/plugins/amlyczz--dsh-agy-link/INSIGHT.md) · 将已有 AGY CLI 接入 DSH 模型入口，管理会话交接和模型配额显示。 · [![最新发布 2026-12-10](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-10&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-agy-link)
+- [Pointy](data/plugins/pointylab--pointy--plugin/INSIGHT.md) · 通过鼠标指认屏幕内容并向 DSH 提问，支持在会话中追问。 · [![最新发布 2026-12-17](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-17&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@pointylab/dsh)
+- [AI 小说创作助手](data/plugins/wooooooooood--ai-fiction-writer/INSIGHT.md) · 为 DSH 提供长篇小说规划、角色设定、续写、进度追踪与审稿技能。 · [![最新发布 2026-12-17](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-17&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/ai-fiction-writer)
+- [AI-HUB 移动端插件](data/plugins/wnluo--dsh-mobile-plugin/INSIGHT.md) · 为手机和平板提供 DSH 桌面会话接口，支持通过局域网或中转连接电脑。 · [![最新发布 2026-12-17](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-17&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-mobile-plugin)
 
 ## [下载热门](data/views/columns/HOT.md)
 
 > 从近期下载较多的插件中，寻找适合自己任务的工具。
 
-- [DSH 移动端插件](data/plugins/wnluo--dsh-mobile-plugin/INSIGHT.md) · 为 DSH 桌面宿主提供移动 API 和传输入口，供配对手机接续会话、查看进度及操作工作区。 · [![npm 30d 11,057,053](https://img.shields.io/static/v1?label=npm+30d&message=11%2C057%2C053&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-mobile-plugin)
-- [billion-context](data/plugins/ranxianglei--billion-context/INSIGHT.md) · 为长会话提供分块上下文压缩、按需回读，并为 DSH 提供代理接线和状态界面。 · [![npm 30d 3,845,894](https://img.shields.io/static/v1?label=npm+30d&message=3%2C845%2C894&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/billion-context)
+- [AI-HUB 移动端插件](data/plugins/wnluo--dsh-mobile-plugin/INSIGHT.md) · 为手机和平板提供 DSH 桌面会话接口，支持通过局域网或中转连接电脑。 · [![npm 30d 11,601,368](https://img.shields.io/static/v1?label=npm+30d&message=11%2C601%2C368&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-mobile-plugin)
+- [billion-context](data/plugins/ranxianglei--billion-context/INSIGHT.md) · 在长会话中按范围压缩历史，支持查找和回读压缩块。 · [![npm 30d 3,470,864](https://img.shields.io/static/v1?label=npm+30d&message=3%2C470%2C864&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/billion-context)
 - [REA](data/plugins/morluto--rea/INSIGHT.md) · 通过终端或 MCP 调查原生二进制、JavaScript、Electron、.NET 与网站，输出分析证据及限制。 · [![npm 30d 1,944,247](https://img.shields.io/static/v1?label=npm+30d&message=1%2C944%2C247&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/rea-agents)
 
 ## 按场景查找
 
 | 分类 | 用途 | 数量 |
 | --- | --- | ---: |
-| [个人效率](data/views/categories/PERSONAL-PRODUCTIVITY.md) | 输入、会话、快捷操作与个人工作体验 | 519 |
-| [办公与运营](data/views/categories/OFFICE-OPERATIONS.md) | 工作记录、日程、团队用量与日常运营 | 77 |
+| [个人效率](data/views/categories/PERSONAL-PRODUCTIVITY.md) | 输入、会话、快捷操作与个人工作体验 | 523 |
+| [办公与运营](data/views/categories/OFFICE-OPERATIONS.md) | 工作记录、日程、团队用量与日常运营 | 79 |
 | [研究与知识](data/views/categories/RESEARCH-KNOWLEDGE.md) | 信息检索、网页读取、笔记与长期知识 | 207 |
-| [软件交付](data/views/categories/SOFTWARE-DELIVERY.md) | 代码开发、任务编排、调试与交付流程 | 578 |
-| [内容生产](data/views/categories/CONTENT-CREATION.md) | 写作、语音、图片与视频内容生产 | 117 |
+| [软件交付](data/views/categories/SOFTWARE-DELIVERY.md) | 代码开发、任务编排、调试与交付流程 | 586 |
+| [内容生产](data/views/categories/CONTENT-CREATION.md) | 写作、语音、图片与视频内容生产 | 121 |
 | [客户服务](data/views/categories/CUSTOMER-SERVICE.md) | 客户沟通、服务响应与支持流程 | 1 |
 | [基础设施](data/views/categories/INFRASTRUCTURE.md) | 模型接入、认证、运行环境与系统支撑 | 259 |
-| [其他](data/views/categories/OTHER.md) | 其他尚未归入上述场景的插件 | 5 |
+| [其他](data/views/categories/OTHER.md) | 其他尚未归入上述场景的插件 | 6 |
 
 [浏览全部分类](data/views/categories/INDEX.md)
 
@@ -76,4 +76,4 @@
 
 ## 更新时间
 
-2026-12-11
+2026-12-17

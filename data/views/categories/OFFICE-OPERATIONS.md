@@ -14,6 +14,7 @@
 | --- | --- | --- |
 | [@awiki/dsh-plugin](#plugin-1334428397-root) | 将AWiki身份、私信、群聊与邮件接入DSH，提供Web界面和通信工具。 | 已有AWiki需求者可在关闭入站监听的前提下试用收发工具，先固定身份、审批和失败重放边界。 |
 | [@zzerx/dsh-plugin-daily-log](#plugin-1363429979-plugin-daily-log) | 汇总Git和本地Agent活动，按需下钻并由会话模型按模板撰写工作报告。 | 先观察，匿名样本验证日期/partial/写入和启用恢复后再评真实数据范围。 |
+| [AgentRQ for DSH](#plugin-1190390511-plugins-deepseek-harness) | 在 DSH 中接入 AgentRQ 工作区工具，自动接收任务并按任务分配会话。 | 用隔离队列试两项无副作用任务，逐项核对会话和远端状态。 |
 | [AItelier DSH Director](#plugin-1201143178-integrations-dsh-director) | 把 AItelier 的协调会话、工作记录和请求者确认接入 DSH。 | 需要跨会话汇总长期项目待办、并处理人工确认的协调者，可用本地假宿主试查虚构任务及确认拒绝。 |
 | [AX Feishu Bridge](#plugin-1249325080-root) | 把飞书或 Lark 消息和回复卡片桥接到本机 DeepSeek Harness 或 Pi。 | [Q03](../../plugins/ax1202--ax-feishu-bridge/INSIGHT.md#research-q03) 先核隔离 app 的身份和 Host 工具，无法证实时保留 Web 工作流。 |
 | [BrowserSkill](#plugin-1276665883-root) | 把可调用 bsk 的 Agent 接入 Chrome 或 Edge 的任务窗口，支持网页观察、交互和人工协作。 | [Q05](../../plugins/tencent--browserskill/INSIGHT.md#research-q05) 用独立 home 和测试 profile 验证配对后再读取只读页面，给测试页加独有标记以识别错窗。 |
@@ -72,6 +73,7 @@
 | [iPolloWork DSH Suite](#plugin-1044010907-plugins-ipollowork-suite) | 为 DeepSeek Harness 提供 iPolloWork 主题、精选市场、账户及组织入口，并挂载项目组件。 | 只在独立 profile 核对主题、本地目录与原生库存，避免登录真实组织与修改安装状态。 |
 | [Kiwi DSH 采购助手](#plugin-1322298114-integrations-plugins-kiwi-dsh-plugin) | 在 DSH 装采购技能和独立 MCP 服务接线。 | 管理询价的团队可先用虚构样本核连接。 |
 | [LazyMind](#plugin-823606893-root) | 提供知识、技能和可审核工作流的独立运行环境，并支持连接 DSH。 | 先用测试账号连接隔离 profile，用非敏感素材做一次带人工检查点的短演示稿。 |
+| [LazyMind Workflow](#plugin-823606893-integrations-dsh-workflow) | 连接 LazyMind 工作流，在 DSH 会话中呈现运行卡片和面板。 | 仅试无外发流程，状态不符即回 LazyMind 核对，不重复启动。 |
 | [LeLogin for DeepSeek Harness](#plugin-1226490932-root) | 在 DSH 注册 LeLogin Skill，指导凭据引用、注入和已认证应用的本地使用。 | 先观察注册和假账号发现；对实际凭据操作保留手工退路，直到验证运行时与审批。 |
 | [ListForm](#plugin-1250331148-root) | 为 DSH 提供台账录入、筛选、汇总和附件登记的 Skill，数据由本地 Python 脚本保存。 | [Q03](../../plugins/kobenfang--listform/INSIGHT.md#research-q03) 只用可丢弃数据，看到报表与原条目不符时回到表格。 |
 | [NocoBase](#plugin-306829688-root) | 用于构建、运行和持续演进业务系统的开源应用平台，提供权限、工作流及 Agent 集成。 | [Q04](../../plugins/nocobase--nocobase/INSIGHT.md#research-q04) 先隔离 runner 和样本仓库，核查实际权限、模型和受控网络。 |
@@ -121,6 +123,22 @@
 > **建议**：活动覆盖收据、事实链接和正文/导出版本确认，能否减少漏项误报及总恢复成本待验证。见[Q06](../../plugins/0x7a7a6572--dsh-forge-studio--plugin-daily-log/INSIGHT.md#research-q06)。
 
 [查看完整分析](../../plugins/0x7a7a6572--dsh-forge-studio--plugin-daily-log/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1190390511-plugins-deepseek-harness"></a>
+
+## [AgentRQ for DSH](../../plugins/agentrq--agentrq--plugins-deepseek-harness/INSIGHT.md)
+
+[![GitHub ★ 1,214](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=1%2C214&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/agentrq/agentrq) [![npm 30d 250](https://img.shields.io/static/v1?label=npm+30d&message=250&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@agentrq/dsh-plugin-agentrq) [![最新发布 2026-10-13](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-10-13&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@agentrq/dsh-plugin-agentrq)
+
+> **用途**：多人连续分派工作时，可以在 DSH 里按任务接收后续消息，少做一次人工复制与定位。
+
+> **亮点**：自动推送可以回到原任务会话，空闲后仍会查任务状态再判断是否回收。主动拉取则把结果交给当前对话。[Q02](../../plugins/agentrq--agentrq--plugins-deepseek-harness/INSIGHT.md#research-q02)
+
+> **思考**：相同内容在真正送达前已经记入去重表，打开会话失败时也可能挡住下一次提醒。暂停不会自动停止现有工作。[Q03](../../plugins/agentrq--agentrq--plugins-deepseek-harness/INSIGHT.md#research-q03) [Q04](../../plugins/agentrq--agentrq--plugins-deepseek-harness/INSIGHT.md#research-q04)
+
+> **建议**：把收到、送入会话和远端终态分开确认，比较相同内容重复出现时的漏接和重复处理。[Q05](../../plugins/agentrq--agentrq--plugins-deepseek-harness/INSIGHT.md#research-q05)
+
+[查看完整分析](../../plugins/agentrq--agentrq--plugins-deepseek-harness/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1201143178-integrations-dsh-director"></a>
 
@@ -1050,6 +1068,22 @@
 
 [查看完整分析](../../plugins/lazyagi--lazymind/INSIGHT.md) · [返回表格](#category-index)
 
+<a id="plugin-823606893-integrations-dsh-workflow"></a>
+
+## [LazyMind Workflow](../../plugins/lazyagi--lazymind--integrations-dsh-workflow/INSIGHT.md)
+
+[![GitHub ★ 1,054](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=1%2C054&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/LazyAGI/LazyMind)
+
+> **用途**：在聊天中多次接续流程时，需要认出正在处理的运行。[Q01](../../plugins/lazyagi--lazymind--integrations-dsh-workflow/INSIGHT.md#research-q01)
+
+> **亮点**：启动请求可绑定驱动会话，历史记录按运行和事件区分，便于对照同一流程的多次结果。[Q01](../../plugins/lazyagi--lazymind--integrations-dsh-workflow/INSIGHT.md#research-q01)
+
+> **思考**：历史卡片与对话结束都不能证明远端任务已完成，更不能代替审批确认。[Q02](../../plugins/lazyagi--lazymind--integrations-dsh-workflow/INSIGHT.md#research-q02)
+
+> **建议**：可在历史记录旁标明最近核对时间，试验是否减少误选旧运行。[Q04](../../plugins/lazyagi--lazymind--integrations-dsh-workflow/INSIGHT.md#research-q04)
+
+[查看完整分析](../../plugins/lazyagi--lazymind--integrations-dsh-workflow/INSIGHT.md) · [返回表格](#category-index)
+
 <a id="plugin-1226490932-root"></a>
 
 ## [LeLogin for DeepSeek Harness](../../plugins/zcmilan--lelogin-skill/INSIGHT.md)
@@ -1326,4 +1360,4 @@
 
 ## 更新时间
 
-2026-12-11
+2026-12-17

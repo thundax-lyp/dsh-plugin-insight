@@ -2,17 +2,17 @@
 
 [返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)
 
-源码版本：[3b482bb](https://github.com/zhu1090093659/dsh-web/tree/3b482bb4e36eb031fe10c9eb42c538298ee6cb18/packages/dsh-task-board)
+源码版本：[6babea6](https://github.com/zhu1090093659/dsh-web/tree/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board)
 
 <!-- BEGIN META -->
-[![GitHub ★ 10,748](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=10%2C748&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/zhu1090093659/dsh-web) [![npm 30d 84,246](https://img.shields.io/static/v1?label=npm+30d&message=84%2C246&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-client-ui-task-board) [![最新发布 2026-11-24](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-24&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-client-ui-task-board)
+[![GitHub ★ 10,839](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=10%2C839&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/zhu1090093659/dsh-web) [![npm 30d 66,588](https://img.shields.io/static/v1?label=npm+30d&message=66%2C588&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-client-ui-task-board) [![最新发布 2026-12-13](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-13&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-client-ui-task-board)
 <!-- END META -->
 
-> **功能**：在 DSH Web 管理任务卡、宿主排程和会话执行，并查看状态与结算记录。
+> **功能**：把消息转成任务卡，支持宿主保存、会话执行和定时调度。
 
-> **亮点**：[Q01](#research-q01) 将对话消息带入可确认的卡片草稿，也支持 Host 计划执行。[Q03](#research-q03) 的回读让卡片结果可追到独立会话。
+> **亮点**：从草稿、持久卡片到运行会话都有可检查的交接点，方便定位任务卡在哪一步。[Q01](#research-q01)[Q02](#research-q02)
 
-> **主要限制**：[Q01](#research-q01) 的草稿、已创建卡片和实际会话是三个阶段。[Q02](#research-q02) 的工作区与权限需在运行前核实，[Q03](#research-q03) 的卡片完成还应回查输出。
+> **主要限制**：父任务结论可以写成没有独立会话的子记录，历史不可读也可能结算失败。验收时必须检查实际产物。[Q03](#research-q03)
 
 **本文目录**
 
@@ -26,10 +26,10 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 关掉看板页面后，谁决定调度能否打开真正的 DSH 会话？](#detail-section-11)
-  - [Q02 · 工作区、预设和复用会话如何共同约束一次运行？](#detail-section-12)
-  - [Q03 · 执行账本与会话历史怎样决定结算，何时应视为还在等待？](#detail-section-13)
-  - [Q04 · 什么对照能验证看板减少漏执行与误验收？](#detail-section-14)
+  - [Q01 · 点击消息后何时才有持久卡片？](#detail-section-11)
+  - [Q02 · 手动和定时执行如何选择会话？](#detail-section-12)
+  - [Q03 · 运行状态能否代替交付验收？](#detail-section-13)
+  - [Q04 · 如何评估重复交接的净收益？](#detail-section-14)
 
 <a id="detail-section-1"></a>
 
@@ -39,9 +39,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：适合从 DSH 对话整理后续任务、或需要重复安排会话任务并回看执行证据的用户。
+> **用途**：开发者可把反复出现的回归检查从消息转成待确认任务。[Q01](#research-q01)
 
-手工安排提醒与开启 DSH 会话也能完成同样任务，需自行关联计划、会话和回执。
+手工清单可直接记录验收件，但需要自行跟踪对话和运行时间。
 
 <a id="detail-section-3"></a>
 
@@ -50,61 +50,64 @@
 #### 能力
 
 | 能力 | 主要用途 | 使用条件与边界 |
-|---|---|---|
-| 宿主调度 | 到期启动单次或周期执行 | 宿主停止期间有错过语义 |
-| 会话启动 | 对应工作区与预设运行 | 复用需对照已记录预设 |
-| 状态回查 | 区分卡片、外部接管和独立会话 | 以实际会话结果复核 |
+| --- | --- | --- |
+| 消息转卡 | 减少重复录入 | 仍需确认创建 |
+| 运行绑定 | 定位任务会话 | 权限与预设需满足 |
+| 计划调度 | 到期分派 | 依赖宿主持续运行 |
 
 #### 启动与依赖
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
-|---|---|---|---|
-| 兼容 DSH Host 与 Web 面板 | 必需 | 持久状态、调度与操作 | 页面或执行不可用 |
-| 已授权的工作区和预设 | 运行所需 | 确定权限与会话范围 | 可能拒绝启动 |
+| --- | --- | --- | --- |
+| 网页与宿主网关 | 远端任务必需 | 传递动作 | 本地卡不证明持久化 |
+| 工作区和预设 | 执行需要 | 绑定目标 | 不符时启动受阻 |
+| 可写账本和历史 | 持续跟踪需要 | 保存并结算 | 不可读时结果不明 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
-|---|---|---|
-| 建卡 | 用户限定只读工作区和单次时刻 | 输入与权限可核对 |
-| 核查 | 打开实际执行会话及来源 | 状态与预期输出一致 |
-| 收尾 | 检查未运行计划及开放执行 | 不确定时回退手工 |
+| --- | --- | --- |
+| 准备 | 开发者建测试工作区 | 确认费用与权限 |
+| 创建 | 从消息打开草稿并确认 | 重开核对 ID |
+| 运行 | 仅发起一次测试任务 | 检查绑定会话 |
+| 验收 | 独立读取产物 | 不可读先排查再重试 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
-|---|---|---|---|
-| 首次使用 | 兼容宿主与测试目录 | 配置模型、工作区和预设 | 未测工时 |
-| 持续及恢复 | 模型调用、常驻宿主与账本 | 核对漏跑与输出 | 故障恢复成本未知 |
+| --- | --- | --- | --- |
+| 首次使用 | 宿主存储资源 | 核对工作区与权限 | 工时未测 |
+| 持续使用 | 模型调用与调度资源 | 核查任务输出 | 单次费用未知 |
+| 失败恢复 | 可能重复调用 | 排查已执行动作 | 重复损失未知 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
-|---|---|---|
-| 计划执行 | Host 计时、准入及预算 | 实际按时执行率 |
-| 结算回查 | 会话与卡片来源可核对 | 实际误验收率 |
+| --- | --- | --- |
+| 交接 | 保留消息正文 | 实际节时 |
+| 结算 | 读取会话结束事件 | 业务是否合格 |
 
-> **思考**：[Q01](#research-q01) 的草稿、已创建卡片和实际会话是三个阶段。[Q02](#research-q02) 的工作区与权限需在运行前核实，[Q03](#research-q03) 的卡片完成还应回查输出。
+> **思考**：父任务结论可以写成没有独立会话的子记录，历史不可读也可能结算失败。验收时必须检查实际产物。[Q03](#research-q03)
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q01](#research-q01) 将对话消息带入可确认的卡片草稿，也支持 Host 计划执行。[Q03](#research-q03) 的回读让卡片结果可追到独立会话。
+> **亮点**：从草稿、持久卡片到运行会话都有可检查的交接点，方便定位任务卡在哪一步。[Q01](#research-q01)[Q02](#research-q02)
 
-[Q03](#research-q03) 保留无法读取时的运行状态，而非提前落成；完整历史边界支持减少重复读取。
+账本替换与会话事件读取各有失败语义，迁移时应保留待定和无法判断的区别。
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-[Q01](#research-q01) 的草稿、已创建卡片和实际会话是三个阶段。[Q02](#research-q02) 的工作区与权限需在运行前核实，[Q03](#research-q03) 的卡片完成还应回查输出。
+父任务结论可以写成没有独立会话的子记录，历史不可读也可能结算失败。验收时必须检查实际产物。[Q03](#research-q03)
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-[Q04](#research-q04) 先用无害消息试一次转草稿与取消，再创建单次只读卡。核对目标、确认和实际会话后才扩大使用。
+先手动运行一张测试卡，对照会话和产物后再考虑定时。遇到无法判断的失败，暂停新任务。[Q03](#research-q03)
 
 <a id="detail-section-7"></a>
 
@@ -112,18 +115,18 @@
 
 **核查状态**：已检查源码。
 
-源码支持调度、预设检查与账本回读。实际计划及时度、失败恢复及效率未运行验证。
+已核查本地运行与结算分支。来源提示效果及真实调度可靠性尚未验证。
 
-- 已检查：作者 README、包清单、源码路径 packages/dsh-task-board/README.md、packages/dsh-task-board/cordis.patch.yml、packages/dsh-task-board/package.json、packages/dsh-task-board/src/client/board/NewTaskModal.tsx、packages/dsh-task-board/src/client/board/TaskBoard.tsx、packages/dsh-task-board/src/client/index.ts、packages/dsh-task-board/src/client/user-message-action.tsx、packages/dsh-task-board/src/core/controller.ts、packages/dsh-task-board/src/core/freeze-snapshot.ts、packages/dsh-task-board/src/host-ledger.ts、packages/dsh-task-board/src/host-runner.ts、packages/dsh-task-board/src/host-service.ts、packages/dsh-task-board/tsdown.config.ts 及固定范围 inventory；组件：packages/dsh-task-board。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 packages/dsh-task-board/package.json、packages/dsh-task-board/cordis.patch.yml、packages/dsh-task-board/src/index.ts、packages/dsh-task-board/src/client/index.ts、packages/dsh-task-board/src/client/user-message-action.tsx、packages/dsh-task-board/src/core/controller.ts、packages/dsh-task-board/src/host-ledger.ts、packages/dsh-task-board/src/host-service.ts、packages/dsh-task-board/src/host-runner.ts 及固定范围 inventory；组件：packages/dsh-task-board。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：固定任务看板子包的入口、调度、预设、结算与界面，未验证现场宿主或执行任务。
-- 下一步：同一测试请求比较手工会话和单次卡片，核查权限、实际结果和取消后的计划状态。
+- 边界：本地创建、执行、宿主计划与结果读取。未验证外部接管、全部子任务拓扑和长时间运行。
+- 下一步：比较人工验收与来源标注样例，记录误判、重跑及费用。
 
 **分析版本**
 
 - **仓库**：[zhu1090093659/dsh-web](https://github.com/zhu1090093659/dsh-web)
-- **版本号**：0.4.23（[固定提交 3b482bb](https://github.com/zhu1090093659/dsh-web/tree/3b482bb4e36eb031fe10c9eb42c538298ee6cb18)）
-- **版本日期**：2026-12-07（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：0.4.28（[固定提交 6babea6](https://github.com/zhu1090093659/dsh-web/tree/6babea6685462ca39c027301b76653606607f39e)）
+- **版本日期**：2026-12-17（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -131,9 +134,9 @@
 
 <a id="innovation"></a>
 
-[Q04](#research-q04) 提出并列显示独立会话、继承或外部接管证据，验证误验收是否减少。
+可给结算状态补上结果来源与原件入口，比较误判和重复运行次数。[Q04](#research-q04)
 
-同一测试请求比较手工会话和单次卡片，核查权限、实际结果和取消后的计划状态。
+比较人工验收与来源标注样例，记录误判、重跑及费用。
 
 <a id="detail-section-9"></a>
 
@@ -147,141 +150,125 @@
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
 | .md | source | 3 | 503 | — | — | 28037 |
-| .ts | source | 72 | 14227 | 12321 | 739 | — |
-| .tsx | source | 25 | 6295 | 5833 | 153 | — |
-| .ts | test | 83 | 21594 | 17073 | 2072 | — |
+| .ts | source | 60 | 13072 | 11458 | 567 | — |
+| .tsx | source | 22 | 5483 | 5114 | 102 | — |
+| .ts | test | 84 | 21819 | 17265 | 2090 | — |
 | .tsx | test | 34 | 8042 | 6289 | 710 | — |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 0](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=0&color=737b86&logo=github)](https://github.com/zhu1090093659/dsh-web/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 85](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=85&color=737b86&logo=github)](https://github.com/zhu1090093659/dsh-web/issues?q=is%3Aissue+created%3A2026-11-07T02%3A09%3A08.030Z..2026-12-07T02%3A09%3A08.030Z) [![近30天关闭 86](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=86&color=737b86&logo=github)](https://github.com/zhu1090093659/dsh-web/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-07T02%3A09%3A08.030Z..2026-12-07T02%3A09%3A08.030Z)
+[![Issue 未关闭 0](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=0&color=737b86&logo=github)](https://github.com/zhu1090093659/dsh-web/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 60](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=60&color=737b86&logo=github)](https://github.com/zhu1090093659/dsh-web/issues?q=is%3Aissue+created%3A2026-11-17T10%3A54%3A07.468Z..2026-12-17T10%3A54%3A07.468Z) [![近30天关闭 61](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=61&color=737b86&logo=github)](https://github.com/zhu1090093659/dsh-web/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-17T10%3A54%3A07.468Z..2026-12-17T10%3A54%3A07.468Z)
 
 
 
-统计日期：2026-12-07。
+统计日期：2026-12-17。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：如何区分看板卡片、调度尝试、实际会话和独立验收？
+**插件研究总目标**：从消息转成卡片后，怎样判断任务是否真正执行并交付？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 关掉看板页面后，谁决定调度能否打开真正的 DSH 会话？
+### Q01 · 点击消息后何时才有持久卡片？
 
-**研究主题**：场景与需求、贡献与相对优势、功能与机制
+**研究主题**：功能与机制、贡献与相对优势、工程质量与复用
 
 #### 完整回答
 
-适合需要把重复的只读仓库任务明确安排、执行并回查的 DSH 用户。相对手工提醒再开聊天，插件让宿主定时器、账本和会话结果共享一条记录。浏览器只提供操作界面。Host 启动恢复会安排未来时刻，避免把离线期间错过的运行当成自动补做。到期先由账本检查预算、已有执行和统一 launch gate。外部提供方接管时，卡片进入运行状态但不生成常规会话执行，必须由提供方回报结果。看到卡片或计划时间不能判断任务已启动。
+网页动作取消息文字和可解析的工作区，选第一条非空行作标题并保留完整去空白正文。点击打开草稿。标题被截断时尤其要检查正文与目标目录。连接宿主时确认创建先做本地预检，再发送带 ID 的创建请求，只有远端提交成功才查找返回的卡片。没有传输层时会使用本地创建分支，不能用它证明宿主持久化。
 
-新增用户消息入口可将现场需求转成任务草稿。只有提取到消息文字才显示动作，点击后以首行预填标题、以文本预填提示，并尝试匹配会话 cwd 的工作区。控制器保存内存草稿，会话看板消费时清空并弹出新建表单。此刻没有创建卡片，也没有开始执行。用户须确认表单后才提交给宿主。成功创建和选择立即运行走两步，若创建成功而启动失败，界面回到该卡片而不自动重建。若工作区无法自动匹配，可查看和调整表单所用目标。新增项目可先选目录并填入路径，再由独立按钮确认建立工作区，目录选择本身只填表。
+宿主检查重复 ID、启用的计划和任务输入，普通创建进入提交。失去锁时拒写；正常路径先写临时文件并同步，再重命名替换。相比直接把对话复制到备忘录，卡片有可回查身份和明确的提交边界。界面能打开草稿仍不足以证明创建成功，应重开看板核对 ID。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[packages/dsh-task-board/src/host-service.ts:225-235](https://github.com/zhu1090093659/dsh-web/blob/3b482bb4e36eb031fe10c9eb42c538298ee6cb18/packages/dsh-task-board/src/host-service.ts#L225-L235)
+**依据 1 · 源码核查**：[packages/dsh-task-board/package.json:23-40](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/package.json#L23-L40)
 
-由宿主计时与恢复调度，重启不盲补已过期运行。
+声明双端依赖。
 
 <details>
-<summary>查看原文（11行）</summary>
+<summary>查看原文（18行）</summary>
 
 ```text
-  start(): void {
-    if (this.disposed || this.pollTimer !== undefined) return
-    this.syncPowerReasons()
-    this.pollTimer = this.timers.interval(() => { this.schedulePoll() }, sessionPollMs(this.sessionPollSeconds))
-    this.schedulePoll()
-    // Boot is a recovery point: an occurrence armed while the Host was down is
-    // not replayed, and each schedule rolls to its next future target. A
-    // schedule the Board should have served while running is then armed
-    // normally by the timer below.
-    this.recoverSchedule()
-  }
+  "dsh": {
+    "engines": {
+      "dsh": ">=0.3.0-rc.3"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-api-session-controller",
+        "@deepseek-ai/dsh-api-workspace-controller",
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-client-ui-workspace"
+      ],
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[packages/dsh-task-board/src/host-service.ts:773-791](https://github.com/zhu1090093659/dsh-web/blob/3b482bb4e36eb031fe10c9eb42c538298ee6cb18/packages/dsh-task-board/src/host-service.ts#L773-L791)
+**依据 2 · 源码核查**：[packages/dsh-task-board/cordis.patch.yml:10-12](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/cordis.patch.yml#L10-L12)
 
-到期运行受账本预算控制。
-
-<details>
-<summary>查看原文（19行）</summary>
+实际挂载。
 
 ```text
-    if (now - target > RECOVERY_TOLERANCE_MS) {
-      this.recoverSchedule()
-      return
+- insert:
+    - id: ui-task-board
+      name: '@linxin666/dsh-client-ui-task-board'
+```
+
+**依据 3 · 源码核查**：[packages/dsh-task-board/src/index.ts:415-427](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/index.ts#L415-L427)
+
+宿主注册与释放路由。
+
+<details>
+<summary>查看原文（13行）</summary>
+
+```text
+      for (const route of routes) disposers.push(ctx.webServer.register(route))
+    } catch (error) {
+      setToolsEnabled(false)
+      for (const dispose of disposers) dispose()
+      host.dispose()
+      throw error
     }
-    const before = this.statusMap()
-    for (const schedule of this.ledger.dueSchedules(now)) {
-      // The ledger owns budget enforcement and one-shot termination for every due fire.
-      this.dispatchRuns(
-        this.ledger.openScheduled(schedule.taskId, now),
-        {
-          triggeredAt: now,
-          timeZone: schedule.timeZone,
-          mode: schedule.mode,
-          ...(schedule.cron === undefined ? {} : { cron: schedule.cron }),
-        },
-      )
+    return () => {
+      setToolsEnabled(false)
+      for (const dispose of disposers) dispose()
+      host.dispose()
     }
-    this.emitStatusChanges(before)
-    this.armSchedule()
+  }, 'task-board: host ledger, scheduler, and routes')
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[packages/dsh-task-board/src/host-ledger.ts:1122-1147](https://github.com/zhu1090093659/dsh-web/blob/3b482bb4e36eb031fe10c9eb42c538298ee6cb18/packages/dsh-task-board/src/host-ledger.ts#L1122-L1147)
+**依据 4 · 源码核查**：[packages/dsh-task-board/src/client/index.ts:302-305](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/client/index.ts#L302-L305)
 
-拒绝、外部接管和真正打开执行使用不同分支。
-
-<details>
-<summary>查看原文（26行）</summary>
+注册消息动作。
 
 ```text
-    const before = this.document.tasks
-    const [participant] = cascadeTargets(before, root.id)
-    if (participant === undefined || participant.archivedAt !== undefined) return { runs: [], committed: false }
-    if (hasOpenExecution(participant)) return { runs: [], committed: false }
-    // Consult the gate before touching the document so an external hand-off needs no rollback.
-    const decision: TaskBoardLaunchDecision | undefined = this.launchGate?.(participant, { trigger })
-    if (decision?.kind === 'refuse') {
-      // Scheduled occurrences skip a provider refusal; other triggers receive the provider error.
-      if (progress !== undefined) return { runs: [], committed: false }
-      throw new Error(`${decision.code}: ${decision.reason}`)
-    }
-    if (decision?.kind === 'external') {
-      // External launches create no execution record; the provider closes the card with record-external-outcome.
-      let handed: readonly TaskRecord[] = before.map(task => task.id === participant.id
-        ? withStatus(participant, 'running', now)
-        : task)
-      if (progress !== undefined) handed = applyScheduleProgress(handed, root.id, progress, now)
-      this.document.tasks = [...handed]
-      this.commit()
-      return { runs: [], committed: true }
-    }
-    const groupId = crypto.randomUUID()
-    const base = rerun ? withStatus(participant, 'todo', now) : participant
-    const opened = startExecution(base, now, crypto.randomUUID(), initiator, groupId, rework)
-    let tasks: readonly TaskRecord[] = before.map(task => task.id === participant.id ? opened.task : task)
-    if (progress !== undefined) tasks = applyScheduleProgress(tasks, root.id, progress, now)
+      disposers.push(registerUserMessageTaskAction(ctx, controller, (sessionId) => {
+        const cwd = sessions.list.getSnapshot().byId[sessionId as never]?.cwd
+        if (cwd === undefined || cwd === '') return undefined
+        return workspaces.list.getSnapshot().items.find(item => item.path === cwd)?.workspaceId
 ```
 
-</details>
+**依据 5 · 源码核查**：[packages/dsh-task-board/src/client/user-message-action.tsx:94-107](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/client/user-message-action.tsx#L94-L107)
 
-**依据 4 · 源码核查**：[packages/dsh-task-board/src/client/user-message-action.tsx:94-108](https://github.com/zhu1090093659/dsh-web/blob/3b482bb4e36eb031fe10c9eb42c538298ee6cb18/packages/dsh-task-board/src/client/user-message-action.tsx#L94-L108)
-
-由用户消息预填标题、提示和可选工作区。
+派生标题与正文。
 
 <details>
-<summary>查看原文（15行）</summary>
+<summary>查看原文（14行）</summary>
 
 ```text
 export function draftFromUserMessage(text: string, workspaceId?: string): ComposeTaskDraft {
@@ -298,613 +285,22 @@ export function draftFromUserMessage(text: string, workspaceId?: string): Compos
     prompt: normalized,
     ...(workspaceId !== undefined && workspaceId !== '' ? { workspaceId } : {}),
   }
-}
 ```
 
 </details>
 
-**依据 5 · 源码核查**：[packages/dsh-task-board/src/client/user-message-action.tsx:144-170](https://github.com/zhu1090093659/dsh-web/blob/3b482bb4e36eb031fe10c9eb42c538298ee6cb18/packages/dsh-task-board/src/client/user-message-action.tsx#L144-L170)
+**依据 6 · 源码核查**：[packages/dsh-task-board/src/client/user-message-action.tsx:168-169](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/client/user-message-action.tsx#L168-L169)
 
-条件性消息按钮只触发草稿，不提交执行。
-
-<details>
-<summary>查看原文（27行）</summary>
+进入草稿。
 
 ```text
-  resolveWorkspaceId?: WorkspaceIdResolver,
-): () => void {
-  const slots = (ctx as unknown as { slots?: SlotsFace }).slots
-  if (typeof slots?.inject !== 'function' || typeof slots?.register !== 'function') {
-    return () => {}
-  }
-
-  function UserMessageTaskAction({ messageId, sessionId, useChat }: UserMessageTaskActionProps): ReactNode {
-    const selector = useCallback(
-      (snapshot: ChatSnapshotLike) => extractUserMessageText(snapshot, messageId),
-      [messageId],
-    )
-    const text = typeof useChat === 'function' ? useChat(selector) : ''
-    if (text === '') return null
-    const label = t('chat.turnIntoTask')
-    return createElement(
-      'button',
-      {
-        type: 'button',
-        className: css.chatUserAction,
-        'aria-label': label,
-        title: label,
-        'data-dsh-taskboard-action': 'turn-into-task',
-        onClick: () => {
           const workspaceId = resolveSessionWorkspaceId(resolveWorkspaceId, sessionId)
           controller.openNewTaskWithDraft(draftFromUserMessage(text, workspaceId))
-        },
 ```
 
-</details>
+**依据 7 · 源码核查**：[packages/dsh-task-board/src/core/controller.ts:341-348](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/core/controller.ts#L341-L348)
 
-**依据 6 · 源码核查**：[packages/dsh-task-board/src/client/index.ts:299-306](https://github.com/zhu1090093659/dsh-web/blob/3b482bb4e36eb031fe10c9eb42c538298ee6cb18/packages/dsh-task-board/src/client/index.ts#L299-L306)
-
-会话 cwd 查找已有工作区。
-
-```text
-    try {
-      disposers.push(registerTaskBoardPanel(ctx, controller))
-      disposers.push(registerTaskBoardSessionActivity(ctx, controller))
-      disposers.push(registerUserMessageTaskAction(ctx, controller, (sessionId) => {
-        const cwd = sessions.list.getSnapshot().byId[sessionId as never]?.cwd
-        if (cwd === undefined || cwd === '') return undefined
-        return workspaces.list.getSnapshot().items.find(item => item.path === cwd)?.workspaceId
-      }))
-```
-
-**依据 7 · 源码核查**：[packages/dsh-task-board/src/core/controller.ts:267-279](https://github.com/zhu1090093659/dsh-web/blob/3b482bb4e36eb031fe10c9eb42c538298ee6cb18/packages/dsh-task-board/src/core/controller.ts#L267-L279)
-
-草稿存在控制器内存，被读取消费后清除。
-
-<details>
-<summary>查看原文（13行）</summary>
-
-```text
-  openNewTaskWithDraft(draft: ComposeTaskDraft): void {
-    this.pendingComposeDraft = draft
-    if (!this.boardOpen) {
-      this.openBoard()
-      return
-    }
-    this.notify()
-  }
-
-  consumeComposeDraft(): ComposeTaskDraft | undefined {
-    const draft = this.pendingComposeDraft
-    this.pendingComposeDraft = undefined
-    return draft
-```
-
-</details>
-
-**依据 8 · 源码核查**：[packages/dsh-task-board/src/client/board/TaskBoard.tsx:125-131](https://github.com/zhu1090093659/dsh-web/blob/3b482bb4e36eb031fe10c9eb42c538298ee6cb18/packages/dsh-task-board/src/client/board/TaskBoard.tsx#L125-L131)
-
-读取草稿预填并打开新卡表单。
-
-```text
-  useEffect(() => {
-    const draft = controller.consumeComposeDraft?.()
-    if (draft === undefined) return
-    setNewTaskDraft(draft)
-    setNewTaskDraftSeq(seq => seq + 1)
-    setShowNew(true)
-  }, [controller, snapshot])
-```
-
-**依据 9 · 源码核查**：[packages/dsh-task-board/src/client/board/TaskBoard.tsx:166-182](https://github.com/zhu1090093659/dsh-web/blob/3b482bb4e36eb031fe10c9eb42c538298ee6cb18/packages/dsh-task-board/src/client/board/TaskBoard.tsx#L166-L182)
-
-新项目路径由用户确认，成功获得 workspaceId 后才更新项目选择。
-
-<details>
-<summary>查看原文（17行）</summary>
-
-```text
-  const projects = snapshot.executionOptions.workspaces
-  const canCreateProject = snapshot.canCreateWorkspace === true
-  const submitNewProject = async (): Promise<void> => {
-    const path = newProjectPath.trim()
-    if (path === '') return
-    setNewProjectPending(true)
-    setNewProjectError(undefined)
-    try {
-      const created = await controller.createWorkspace(path)
-      setProjectId(created.workspaceId)
-      setShowNewProject(false)
-      setNewProjectPath('')
-    } catch (error) {
-      setNewProjectError(error instanceof Error ? error.message : String(error))
-    } finally {
-      setNewProjectPending(false)
-    }
-```
-
-</details>
-
-**依据 10 · 源码核查**：[packages/dsh-task-board/src/client/board/TaskBoard.tsx:422-431](https://github.com/zhu1090093659/dsh-web/blob/3b482bb4e36eb031fe10c9eb42c538298ee6cb18/packages/dsh-task-board/src/client/board/TaskBoard.tsx#L422-L431)
-
-目录选择只是填表和关闭浏览。
-
-<details>
-<summary>查看原文（10行）</summary>
-
-```text
-          {browseProjectOpen && renderDirectoryDialog !== undefined && renderDirectoryDialog({
-            open: true,
-            busy: newProjectPending,
-            onOpen: (picked) => {
-              setNewProjectPath(picked)
-              setNewProjectError(undefined)
-              setBrowseProjectOpen(false)
-            },
-            onClose: () => { setBrowseProjectOpen(false) },
-          })}
-```
-
-</details>
-
-**依据 11 · 源码核查**：[packages/dsh-task-board/src/client/board/NewTaskModal.tsx:46-65](https://github.com/zhu1090093659/dsh-web/blob/3b482bb4e36eb031fe10c9eb42c538298ee6cb18/packages/dsh-task-board/src/client/board/NewTaskModal.tsx#L46-L65)
-
-将内容、工作区与既有默认值合并为可编辑表单。
-
-<details>
-<summary>查看原文（20行）</summary>
-
-```text
-export function NewTaskModal({ controller, onClose, initialTask, initialDraft, defaultWorkspaceId, onDuplicateSuccess, parentTask, phase }: NewTaskModalProps) {
-  const isDuplicate = initialTask !== undefined
-  const [title, setTitle] = useState(initialTask?.title ?? initialDraft?.title ?? '')
-  const [description, setDescription] = useState(initialTask?.description ?? initialDraft?.description ?? '')
-  const [prompt, setPrompt] = useState(initialTask?.prompt ?? initialDraft?.prompt ?? '')
-  const [seed] = useState(() => {
-    const source: CardTargetSource | undefined = parentTask !== undefined
-      ? { kind: 'parent', task: parentTask }
-      : initialTask !== undefined ? { kind: 'duplicate', task: initialTask } : undefined
-    return resolveCardTargets(controller.getSnapshot().host?.cardDefaults, source)
-  })
-  // A subtask starts from its parent's execution contract (issue: subtask
-  // inheritance); each picker below still overrides it for this card. The
-  // permission stays UNSET unless a default supplies one: leaving it empty is
-  // what makes the Host inherit the parent's binding together with its human
-  // confirmation, while picking a value pins this card's own binding and
-  // re-arms the gate. A parent's permission never travels here at all.
-  const [workspaceId, setWorkspaceId] = useState(initialTask?.workspaceId ?? parentTask?.workspaceId ?? initialDraft?.workspaceId ?? defaultWorkspaceId ?? '')
-  const [mode, setMode] = useState(seed.mode)
-  const [permission, setPermission] = useState(seed.permission)
-```
-
-</details>
-
-**依据 12 · 源码核查**：[packages/dsh-task-board/src/client/board/NewTaskModal.tsx:295-313](https://github.com/zhu1090093659/dsh-web/blob/3b482bb4e36eb031fe10c9eb42c538298ee6cb18/packages/dsh-task-board/src/client/board/NewTaskModal.tsx#L295-L313)
-
-创建失败保留表单，成功后的立即运行属于独立操作。
-
-<details>
-<summary>查看原文（19行）</summary>
-
-```text
-        : undefined,
-    })
-    if (task === undefined) {
-      setPending(false)
-      setError(controller.getSnapshot().transportError ?? t('new.required'))
-      return
-    }
-    if (isDuplicate && archiveOriginal && initialTask !== undefined) {
-      if (onDuplicateSuccess !== undefined) {
-        await onDuplicateSuccess(initialTask.id)
-      } else {
-        await controller.archiveTask(initialTask.id)
-      }
-    }
-    if (runAfterCreate) {
-      const started = await controller.runTask(task.id)
-      if (!started) controller.openTask(task.id)
-    }
-    onClose()
-```
-
-</details>
-
-#### 缺口
-
-- 未验证真实宿主重启和外部接管异常。
-  **影响**：无法保证现场到点及时。
-  **进一步探讨**：在隔离 profile 对照一次单次任务、手工会话和宿主重启结果。
-- 未在真实浏览器和宿主执行消息入口与新项目操作。
-  **影响**：不能证明正在输入的内容、切换项目及失败时的现场均符合所见状态。
-  **进一步探讨**：在无害本地项目核对消息转草稿、取消、确认及创建后不运行的结果。
-
-<a id="research-q02"></a>
-
-<a id="detail-section-12"></a>
-
-### Q02 · 工作区、预设和复用会话如何共同约束一次运行？
-
-**研究主题**：功能与机制、依赖、兼容与流程、缺陷与关键质疑
-
-#### 完整回答
-
-执行从卡片及交接快照确定工作区、预设和权限。工作区找不到、预设不可用或复用会话的记录不匹配时需拒绝，不能继续把同一上下文解释为预期任务。含尚未完成的子卡时，此次父卡运行可能选派发预设，但不回写卡片持久配置。与原上下文不匹配时新建运行和针对原会话的返工必须区分，后者不能静默换到新的会话。真实权限依赖宿主执行接线，应回查实际会话的工作区和权限记录。
-
-当前独立包把 DSH 声明基线由上版的 0.2.3-alpha.3 提升到 0.2.3-alpha.4，Cordis 开发依赖为 4.2.0-alpha.3 系列。会话、工作区控制器与宿主依赖需核查对应版本；没有消息槽位时的原看板入口可保留，实际宿主兼容性需要验证。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[packages/dsh-task-board/src/host-runner.ts:274-313](https://github.com/zhu1090093659/dsh-web/blob/3b482bb4e36eb031fe10c9eb42c538298ee6cb18/packages/dsh-task-board/src/host-runner.ts#L274-L313)
-
-交接优先、预设可用性和复用前判断。
-
-<details>
-<summary>查看原文（40行）</summary>
-
-```text
-  async launch(task: TaskRecord, options: {
-    reuseSessionId?: string
-    promptContext?: PromptContext
-    /** Forced preset overrides card and handover pins for this run only and must exist before session creation. */
-    agentPreset?: string
-    onSession?: (sessionId: string) => void
-    /** Catalog is read once; absent capability evidence means no effort is sent. */
-    catalog?: ModelCatalogView
-  } = {}): Promise<string> {
-    const workspaceId = task.handover?.workspaceId ?? task.workspaceId ?? this.recentWorkspaceId()
-    const mode = options.agentPreset ?? task.handover?.mode ?? task.mode
-    const permission = task.handover?.permission ?? task.permission
-
-    if (workspaceId !== undefined && this.workspaceRegistry !== undefined) {
-      if (!this.workspaceRegistry.list().some(item => item.id === workspaceId)) {
-        throw new Error('workspace not found: ' + workspaceId)
-      }
-    }
-    if (mode !== undefined) {
-      const presets = await this.invoke('agentPresets', 'list', {}) as { presets?: readonly { id: string; broken?: string }[] }
-      const preset = presets.presets?.find(item => item.id === mode)
-      if (preset === undefined && options.agentPreset !== undefined) {
-        throw new Error('agent preset not found: ' + mode + ' (a card with unfinished subtasks runs under the '
-          + LIANGSHEN_PRESET_ID + ' preset, which this deployment does not serve)')
-      }
-      if (preset === undefined) throw new Error('agent preset not found: ' + mode)
-      if (preset.broken !== undefined) throw new Error('agent preset is unavailable: ' + preset.broken)
-      if (options.agentPreset !== undefined && this.faces.legacyAgentTeams?.() === true) {
-        throw new Error(LEGACY_AGENT_TEAMS_REASON)
-      }
-    }
-    const reused = options.reuseSessionId as ExecutionSessionId | undefined
-    if (reused !== undefined) {
-      try {
-        // Assert the pinned preset against the one the session records before
-// prompting. The reuse path must not call `session/create` (that would
-// create or re-adopt a session the board only meant to continue), so
-// the recorded preset is read through `session/projections` — the
-// documented read that resolves NO Agent — and compared here. A card
-// whose session was composed from a different preset now fails closed
-```
-
-</details>
-
-**依据 2 · 源码核查**：[packages/dsh-task-board/src/host-service.ts:475-492](https://github.com/zhu1090093659/dsh-web/blob/3b482bb4e36eb031fe10c9eb42c538298ee6cb18/packages/dsh-task-board/src/host-service.ts#L475-L492)
-
-含未完子卡时只强制当次预设，复用和返工失败分别处理。
-
-<details>
-<summary>查看原文（18行）</summary>
-
-```text
-  private async launch(opened: OpenedRun, schedule?: ScheduledRunContext, freezeCatalog?: RunCatalogFreezer): Promise<void> {
-    let attached: string | undefined
-    try {
-      // One run opens ONE session: the card's own. Its unfinished subtasks are
-      // dispatched from inside that session, so a card that carries them is
-      // forced under the dispatcher preset and told which cards to pick up. The
-      // force is applied here, per execution; the card's stored `mode` is
-      // never rewritten by it.
-      const forcedPreset = this.ledger.hasOutstandingDescendants(opened.task.id) ? LIANGSHEN_PRESET_ID : undefined
-      const descendants = forcedPreset === undefined ? [] : this.ledger.outstandingDescendants(opened.task.id)
-      const rework = opened.execution.rework
-      // A forced preset is not the card's own composition, so continuing a
-      // session composed from another preset would be refused anyway: mint a
-      // fresh one and run the tree the way this execution requires. A rework
-      // has no such freedom — its whole point is the conversation the reviewer
-      // read — so it fails instead of quietly opening a new one.
-      let reuseSessionId: string | undefined
-      if (rework === undefined) {
-```
-
-</details>
-
-**依据 3 · 源码核查**：[packages/dsh-task-board/src/core/freeze-snapshot.ts:16-35](https://github.com/zhu1090093659/dsh-web/blob/3b482bb4e36eb031fe10c9eb42c538298ee6cb18/packages/dsh-task-board/src/core/freeze-snapshot.ts#L16-L35)
-
-冻结信息绑定实际可用模型与配置，记录随执行使用。
-
-<details>
-<summary>查看原文（20行）</summary>
-
-```text
-  | { ok: false; error: { code: string; message: string } }
-
-const BEGIN = '<<<FREEZE'
-const END = '>>>FREEZE'
-
-const SECTION_KEYS: ReadonlyMap<string, SectionKey> = new Map([
-  ['目标:', 'goal'],
-  ['进度:', 'progress'],
-  ['下一步:', 'next'],
-])
-
-type SectionKey = 'goal' | 'progress' | 'next'
-
-const SECTION_ORDER: readonly SectionKey[] = ['goal', 'progress', 'next']
-
-const SECTION_NAMES: Record<SectionKey, string> = {
-  goal: '目标',
-  progress: '进度',
-  next: '下一步',
-}
-```
-
-</details>
-
-**依据 4 · 源码核查**：[packages/dsh-task-board/package.json:52-71](https://github.com/zhu1090093659/dsh-web/blob/3b482bb4e36eb031fe10c9eb42c538298ee6cb18/packages/dsh-task-board/package.json#L52-L71)
-
-运行 peer 与相关开发依赖升至 alpha.4，Cordis 升到 alpha.3。
-
-<details>
-<summary>查看原文（20行）</summary>
-
-```text
-  "peerDependencies": {
-    "@deepseek-ai/dsh": ">=0.2.3-alpha.4",
-    "react": "^19.3.1"
-  },
-  "dependencies": {
-    "@deepseek-ai/schemastery": "~3.20.0-alpha.3",
-    "marked": "^18.0.14"
-  },
-  "devDependencies": {
-    "@deepseek-ai/cordis": "~4.2.0-alpha.3",
-    "@deepseek-ai/dsh-agent": "^0.2.3-alpha.4",
-    "@deepseek-ai/dsh-agent-preset-registry": "^0.2.3-alpha.4",
-    "@deepseek-ai/dsh-attachment": "^0.2.3-alpha.4",
-    "@deepseek-ai/dsh-api-gateway": "^0.2.3-alpha.4",
-    "@deepseek-ai/dsh-api-remotes": "^0.2.3-alpha.4",
-    "@deepseek-ai/dsh-api-session-controller": "^0.2.3-alpha.4",
-    "@deepseek-ai/dsh-api-workspace-controller": "^0.2.3-alpha.4",
-    "@deepseek-ai/dsh-client-connection": "^0.2.3-alpha.4",
-    "@deepseek-ai/dsh-client-locale": "^0.2.3-alpha.4",
-    "@deepseek-ai/dsh-client-store": "^0.2.3-alpha.4",
-```
-
-</details>
-
-#### 缺口
-
-- 缺宿主运行时的真实权限和工作区回执。
-  **影响**：表单值不能替代实际执行环境。
-  **进一步探讨**：用限定只读的任务对照卡片、执行快照和实际会话。
-
-<a id="research-q03"></a>
-
-<a id="detail-section-13"></a>
-
-### Q03 · 执行账本与会话历史怎样决定结算，何时应视为还在等待？
-
-**研究主题**：工程质量与复用、缺陷与关键质疑
-
-#### 完整回答
-
-卡片状态可能由外部接管、其实际会话或父子关系影响，父卡结算产生的继承信息不能当成子会话独立输出。运行器先读会话流的开头快照，读不到时保留 pending；已完整扫过且没有完成记录的旧序号可跳过重复扫描。Host 仅在读出明确结束时更新账本，瞬时检查失败不会把未读懂的会话改成失败。结果验收要核对绑定 sessionId、原会话输出与完成来源，不能只凭列顺序。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[packages/dsh-task-board/src/host-ledger.ts:1133-1147](https://github.com/zhu1090093659/dsh-web/blob/3b482bb4e36eb031fe10c9eb42c538298ee6cb18/packages/dsh-task-board/src/host-ledger.ts#L1133-L1147)
-
-外部接管和真正的执行记录不同。
-
-<details>
-<summary>查看原文（15行）</summary>
-
-```text
-    if (decision?.kind === 'external') {
-      // External launches create no execution record; the provider closes the card with record-external-outcome.
-      let handed: readonly TaskRecord[] = before.map(task => task.id === participant.id
-        ? withStatus(participant, 'running', now)
-        : task)
-      if (progress !== undefined) handed = applyScheduleProgress(handed, root.id, progress, now)
-      this.document.tasks = [...handed]
-      this.commit()
-      return { runs: [], committed: true }
-    }
-    const groupId = crypto.randomUUID()
-    const base = rerun ? withStatus(participant, 'todo', now) : participant
-    const opened = startExecution(base, now, crypto.randomUUID(), initiator, groupId, rework)
-    let tasks: readonly TaskRecord[] = before.map(task => task.id === participant.id ? opened.task : task)
-    if (progress !== undefined) tasks = applyScheduleProgress(tasks, root.id, progress, now)
-```
-
-</details>
-
-**依据 2 · 源码核查**：[packages/dsh-task-board/src/host-runner.ts:556-584](https://github.com/zhu1090093659/dsh-web/blob/3b482bb4e36eb031fe10c9eb42c538298ee6cb18/packages/dsh-task-board/src/host-runner.ts#L556-L584)
-
-只复用已充分扫描的历史区间，读取失败待定。
-
-<details>
-<summary>查看原文（29行）</summary>
-
-```text
-      const iterator = stream[Symbol.asyncIterator]()
-      const next = await iterator.next()
-      if (typeof iterator.return === 'function') await iterator.return()
-      const follow = next.done === true ? undefined : next.value as { type?: string; cursor?: number; records?: readonly SessionHistoryRecord[]; hasMore?: boolean }
-      if (follow === undefined || follow.type !== 'snapshot' || typeof follow.cursor !== 'number' || follow.records === undefined || typeof follow.hasMore !== 'boolean') {
-        return { outcome: 'pending', unreadable: true, reason: 'session/follow returned no opening frame' }
-      }
-      opening = { cursor: follow.cursor, records: follow.records, hasMore: follow.hasMore }
-    } catch (error) {
-      console.warn('[dsh-task-board] session/follow failed during execution inspection; keeping the outcome pending', error)
-      return { outcome: 'pending', unreadable: true, reason: 'session/follow failed: ' + failureText(error) }
-    }
-    const openingEvents = opening.records.map(record => ({ event: recordEvent(record) }))
-    const newestSeq = openingEvents.reduce<number | undefined>((newest, entry) => newest === undefined ? entry.event.seq : Math.max(newest, entry.event.seq), undefined)
-    const scannedThrough = this.scanMemos.get(sessionId)
-    if (newestSeq !== undefined && scannedThrough === newestSeq) return { outcome: 'pending' }
-    // The memo is not only "nothing changed": it is the seq up to which a
-    // COMPLETE walk already proved this execution has no completed turn. A
-    // session log is append-only, so records at or below it can never acquire
-    // one — this pass only has to examine what arrived after it. Without that,
-    // a working teammate (whose roster entry never stops reporting `running`,
-    // so every poll re-inspects it) re-read its whole history since the run
-    // started once per poll: a 1200-record history cost 12 page RPCs and 1223
-    // materialized records per session per poll, against 0 and 21 here.
-    const oldestOpeningSeq = openingEvents.reduce<number | undefined>((oldest, entry) => oldest === undefined ? entry.event.seq : Math.min(oldest, entry.event.seq), undefined)
-    const coveredThrough = scannedThrough !== undefined && oldestOpeningSeq !== undefined && oldestOpeningSeq <= scannedThrough
-    const events: Array<{ event: { type: string; seq: number; time: number; data: unknown } }> = [...openingEvents]
-    let beforeSeq: number | undefined
-    let reachedExecutionBoundary = !opening.hasMore || coveredThrough
-```
-
-</details>
-
-**依据 3 · 源码核查**：[packages/dsh-task-board/src/host-service.ts:673-698](https://github.com/zhu1090093659/dsh-web/blob/3b482bb4e36eb031fe10c9eb42c538298ee6cb18/packages/dsh-task-board/src/host-service.ts#L673-L698)
-
-Host 回读会话后结算，未知不提前落成。
-
-<details>
-<summary>查看原文（26行）</summary>
-
-```text
-  private async reconcileExecutions(
-    sessions: readonly SessionSummary[],
-    executions: readonly OpenExecutionReference[],
-  ): Promise<void> {
-    for (const execution of executions) {
-      if (execution.sessionId === undefined) continue
-      try {
-        // Durable historical teammates may expose their completed turn while the roster still reports running.
-        const result = await this.runner.inspect(execution.sessionId, execution.startedAt, sessions, {
-          whileRunning: execution.teamMember,
-        })
-        if (result.outcome === 'pending') {
-          if (result.unreadable === true) this.noteUnreadableInspection(execution, result.reason)
-          else this.unreadablePolls.delete(execution.executionId)
-          continue
-        }
-        this.unreadablePolls.delete(execution.executionId)
-        this.settleAndNotify(execution.taskId, execution.executionId, result.outcome, 'error' in result ? result.error : undefined, result.summary)
-      } catch {
-        // A transient inspection failure never settles a running execution.
-      }
-    }
-    const open = new Set(executions.map(execution => execution.executionId))
-    for (const executionId of [...this.unreadablePolls.keys()]) {
-      if (!open.has(executionId)) this.unreadablePolls.delete(executionId)
-    }
-```
-
-</details>
-
-#### 缺口
-
-- 没有长历史与父子继承组合的运行回执。
-  **影响**：吞吐和验收误判仍未知。
-  **进一步探讨**：在独立 profile 比对父卡、子卡实际会话及结算来源。
-
-<a id="research-q04"></a>
-
-<a id="detail-section-14"></a>
-
-### Q04 · 什么对照能验证看板减少漏执行与误验收？
-
-**研究主题**：效果与总成本、采用判断、新假设与验证
-
-#### 完整回答
-
-可以在隔离 profile 先建一张单次、只读、无需网络的仓库核查卡片。用原生手工开启相同会话对照，检查相同输入、权限、可用输出、漏跑和退出前开放执行。首轮要准备工作区与预设，之后付出模型、调度宿主资源和人工验收，实际耗时未知。若预设与实际会话无法匹配或无法取消计划，保留记录并回到手工。
-
-待验证设计是按卡片同时显示会话来源、是否继承和是否已有独立结果。用同一父子卡与外部状态各一组对照，通过真实会话输出作为评分材料。若更丰富的回执无法减少把外部或继承结果当独立运行的错误，或者拖慢常规验收，就不采用该设计。
-
-在此试用上追加一步消息转任务。先确认取消草稿后没有新卡，保存后出现卡片但不自动安排或运行，再用显式操作核对实际会话。项目路径仅靠浏览填充，测试时必须确认落在指定项目。用旧办法手动复制消息作对照，分别记录输入、确认和失败退路所耗时间。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[packages/dsh-task-board/src/host-ledger.ts:1127-1147](https://github.com/zhu1090093659/dsh-web/blob/3b482bb4e36eb031fe10c9eb42c538298ee6cb18/packages/dsh-task-board/src/host-ledger.ts#L1127-L1147)
-
-提供可区分的触发、接管和执行状态。
-
-<details>
-<summary>查看原文（21行）</summary>
-
-```text
-    const decision: TaskBoardLaunchDecision | undefined = this.launchGate?.(participant, { trigger })
-    if (decision?.kind === 'refuse') {
-      // Scheduled occurrences skip a provider refusal; other triggers receive the provider error.
-      if (progress !== undefined) return { runs: [], committed: false }
-      throw new Error(`${decision.code}: ${decision.reason}`)
-    }
-    if (decision?.kind === 'external') {
-      // External launches create no execution record; the provider closes the card with record-external-outcome.
-      let handed: readonly TaskRecord[] = before.map(task => task.id === participant.id
-        ? withStatus(participant, 'running', now)
-        : task)
-      if (progress !== undefined) handed = applyScheduleProgress(handed, root.id, progress, now)
-      this.document.tasks = [...handed]
-      this.commit()
-      return { runs: [], committed: true }
-    }
-    const groupId = crypto.randomUUID()
-    const base = rerun ? withStatus(participant, 'todo', now) : participant
-    const opened = startExecution(base, now, crypto.randomUUID(), initiator, groupId, rework)
-    let tasks: readonly TaskRecord[] = before.map(task => task.id === participant.id ? opened.task : task)
-    if (progress !== undefined) tasks = applyScheduleProgress(tasks, root.id, progress, now)
-```
-
-</details>
-
-**依据 2 · 源码核查**：[packages/dsh-task-board/src/host-service.ts:673-698](https://github.com/zhu1090093659/dsh-web/blob/3b482bb4e36eb031fe10c9eb42c538298ee6cb18/packages/dsh-task-board/src/host-service.ts#L673-L698)
-
-会话读取与结算结果可供界面解释。
-
-<details>
-<summary>查看原文（26行）</summary>
-
-```text
-  private async reconcileExecutions(
-    sessions: readonly SessionSummary[],
-    executions: readonly OpenExecutionReference[],
-  ): Promise<void> {
-    for (const execution of executions) {
-      if (execution.sessionId === undefined) continue
-      try {
-        // Durable historical teammates may expose their completed turn while the roster still reports running.
-        const result = await this.runner.inspect(execution.sessionId, execution.startedAt, sessions, {
-          whileRunning: execution.teamMember,
-        })
-        if (result.outcome === 'pending') {
-          if (result.unreadable === true) this.noteUnreadableInspection(execution, result.reason)
-          else this.unreadablePolls.delete(execution.executionId)
-          continue
-        }
-        this.unreadablePolls.delete(execution.executionId)
-        this.settleAndNotify(execution.taskId, execution.executionId, result.outcome, 'error' in result ? result.error : undefined, result.summary)
-      } catch {
-        // A transient inspection failure never settles a running execution.
-      }
-    }
-    const open = new Set(executions.map(execution => execution.executionId))
-    for (const executionId of [...this.unreadablePolls.keys()]) {
-      if (!open.has(executionId)) this.unreadablePolls.delete(executionId)
-    }
-```
-
-</details>
-
-**依据 3 · 源码核查**：[packages/dsh-task-board/src/core/controller.ts:341-349](https://github.com/zhu1090093659/dsh-web/blob/3b482bb4e36eb031fe10c9eb42c538298ee6cb18/packages/dsh-task-board/src/core/controller.ts#L341-L349)
-
-只有确认提交才请求创建卡片，并依据宿主回执取结果。
+确认时区分本地与远端。
 
 ```text
   async createTaskConfirmed(input: NewTaskInput): Promise<TaskRecord | undefined> {
@@ -915,44 +311,516 @@ Host 回读会话后结算，未知不提前落成。
     return await this.commitRemote({ kind: 'create', id, input }, id)
       ? this.tasks.find(task => task.id === id)
       : undefined
-  }
 ```
 
-**依据 4 · 源码核查**：[packages/dsh-task-board/src/client/board/NewTaskModal.tsx:295-313](https://github.com/zhu1090093659/dsh-web/blob/3b482bb4e36eb031fe10c9eb42c538298ee6cb18/packages/dsh-task-board/src/client/board/NewTaskModal.tsx#L295-L313)
+**依据 8 · 源码核查**：[packages/dsh-task-board/src/host-ledger.ts:916-926](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/host-ledger.ts#L916-L926)
 
-创建失败与已创建但未启动是两种回退。
+创建校验。
 
 <details>
-<summary>查看原文（19行）</summary>
+<summary>查看原文（11行）</summary>
 
 ```text
-        : undefined,
-    })
-    if (task === undefined) {
-      setPending(false)
-      setError(controller.getSnapshot().transportError ?? t('new.required'))
-      return
-    }
-    if (isDuplicate && archiveOriginal && initialTask !== undefined) {
-      if (onDuplicateSuccess !== undefined) {
-        await onDuplicateSuccess(initialTask.id)
-      } else {
-        await controller.archiveTask(initialTask.id)
-      }
-    }
-    if (runAfterCreate) {
-      const started = await controller.runTask(task.id)
-      if (!started) controller.openTask(task.id)
-    }
-    onClose()
+      case 'create': {
+        if (this.document.tasks.some(task => task.id === action.id)) throw new Error('task id already exists')
+        const requested = action.input.schedule
+        if (requested?.enabled === true && !this.validScheduleRequest(requested, now)) {
+          throw new Error('invalid schedule')
+        }
+        const input = action.input.freeze === undefined || initiator === undefined || initiator === ''
+          ? action.input
+          : { ...action.input, freeze: { ...action.input.freeze, frozenBy: initiator } }
+        const result = applyCreateTask(this.document.tasks, input, now, action.id, this.maxSubtaskDepth, timeZone(), this.cardDefaults())
+        if (result.task === undefined) throw new Error(result.error ?? 'invalid task')
 ```
 
 </details>
 
+**依据 9 · 源码核查**：[packages/dsh-task-board/src/host-ledger.ts:1098-1100](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/host-ledger.ts#L1098-L1100)
+
+返回状态前提交。
+
+```text
+    // The run path already committed its execution or intercepted running state, so applying again would double-bump the revision.
+    if (runs === undefined || !startCommitted) this.commit()
+    return { state: this.state(), ...(runs === undefined ? {} : { runs }) }
+```
+
+**依据 10 · 源码核查**：[packages/dsh-task-board/src/host-ledger.ts:1496-1512](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/host-ledger.ts#L1496-L1512)
+
+锁检查与文件替换。
+
+<details>
+<summary>查看原文（17行）</summary>
+
+```text
+  private commit(bumpRevision = true): void {
+    if (this.lockLost) {
+      throw new Error(`refusing to write ${this.file}: ledger lock was lost to another owner`)
+    }
+    const prevRevision = this.document.revision
+    if (bumpRevision) this.document.revision += 1
+    mkdirSync(dirname(this.file), { recursive: true })
+    const tmp = `${this.file}.tmp-${process.pid}-${crypto.randomUUID().slice(0, 8)}`
+    let fd: number | undefined
+    try {
+      fd = openSync(tmp, 'w', 0o600)
+      writeFileSync(fd, JSON.stringify(this.document, null, 2), { encoding: 'utf8' })
+      fsyncSync(fd)
+      closeSync(fd)
+      fd = undefined
+      try { chmodSync(tmp, 0o600) } catch { /* Windows ACLs own access */ }
+      renameSync(tmp, this.file)
+```
+
+</details>
+
+<a id="research-q02"></a>
+
+<a id="detail-section-12"></a>
+
+### Q02 · 手动和定时执行如何选择会话？
+
+**研究主题**：功能与机制、依赖、兼容与流程、缺陷与关键质疑
+
+#### 完整回答
+
+手动运行要经过支出检查和绑定确认检查，包含继承权限的情形。调度路径从非归档且已到时间的计划打开运行，交给调度分派。计划被发现和执行真正开始是两个阶段，排队期间宿主退出还可能取消未获得位置的任务。
+
+启动时宿主将执行与会话关联。复用既有会话要核对预设，新建时缺少解析后的工作区会在创建前拒绝。两者都要应用指定权限，没有命令分派器或没有确认时抛错。最终提示以排队方式发送。因此有会话号也可能只到命名或权限阶段。遇到失败应先检查已有会话及操作痕迹，避免直接重跑。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[packages/dsh-task-board/src/host-service.ts:395-398](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/host-service.ts#L395-L398)
+
+手动运行前置检查和分派。
+
+```text
+    const before = this.statusMap()
+    if (action.kind === 'run' || action.kind === 'rerun' || action.kind === 'rework') this.assertSpendCap()
+    const result = this.ledger.applyRequest(requestId, this.withInheritedWorkspace(action, initiator), initiator, trigger)
+    if (result.runs !== undefined) this.dispatchRuns(result.runs)
+```
+
+**依据 2 · 源码核查**：[packages/dsh-task-board/src/host-ledger.ts:1077-1091](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/host-ledger.ts#L1077-L1091)
+
+确认检查先于启动。
+
+<details>
+<summary>查看原文（15行）</summary>
+
+```text
+        const rework = action.kind === 'rework' ? this.reworkInput(task, action.instructions) : undefined
+        // The confirmation gate judges the resolved binding, including permission inherited from an ancestor.
+        const refusal = this.bindingRefusal(task)
+        if (refusal !== undefined) throw new Error(bindingRefusalMessage(refusal, this.sessionDefaultPermission, 'run'))
+        const started = this.startRun(
+          task,
+          now,
+          initiator,
+          action.kind !== 'run',
+          undefined,
+          rework,
+          action.kind === 'run' ? trigger ?? 'manual' : action.kind === 'rerun' ? 'rerun' : 'manual',
+        )
+        runs = started.runs
+        startCommitted = started.committed
+```
+
+</details>
+
+**依据 3 · 源码核查**：[packages/dsh-task-board/src/host-ledger.ts:534-545](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/host-ledger.ts#L534-L545)
+
+挑选到期项。
+
+<details>
+<summary>查看原文（12行）</summary>
+
+```text
+  dueSchedules(now: number): DueScheduleReference[] {
+    const due: DueScheduleReference[] = []
+    for (const task of this.document.tasks) {
+      if (task.archivedAt !== undefined) continue
+      const schedule = task.schedule
+      if (schedule === undefined || !schedule.enabled || schedule.nextRunAt === undefined || schedule.nextRunAt > now) continue
+      due.push({
+        taskId: task.id,
+        mode: schedule.mode,
+        ...(schedule.cron === undefined ? {} : { cron: schedule.cron }),
+        timeZone: scheduleZone(schedule),
+        nextRunAt: schedule.nextRunAt,
+```
+
+</details>
+
+**依据 4 · 源码核查**：[packages/dsh-task-board/src/host-service.ts:778-790](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/host-service.ts#L778-L790)
+
+宿主打开定时运行。
+
+<details>
+<summary>查看原文（13行）</summary>
+
+```text
+    for (const schedule of this.ledger.dueSchedules(now)) {
+      // The ledger owns budget enforcement and one-shot termination for every due fire.
+      this.dispatchRuns(
+        this.ledger.openScheduled(schedule.taskId, now),
+        {
+          triggeredAt: now,
+          timeZone: schedule.timeZone,
+          mode: schedule.mode,
+          ...(schedule.cron === undefined ? {} : { cron: schedule.cron }),
+        },
+      )
+    }
+    this.emitStatusChanges(before)
+```
+
+</details>
+
+**依据 5 · 源码核查**：[packages/dsh-task-board/src/host-service.ts:457-464](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/host-service.ts#L457-L464)
+
+退出时处理排队任务。
+
+```text
+    // Launches still waiting for a slot can never start now: settle them so
+    // their cards leave the running column here, instead of waiting for the
+    // next Host start's interrupted-start recovery. Launches already in flight
+    // are left to finish — their session may already exist.
+    const abandoned = this.launches.drain()
+    if (abandoned.length > 0) {
+      safeConsoleError(`[dsh-task-board] ${abandoned.length} run member(s) were still waiting for a launch slot when the Host stopped; each is settled as cancelled`)
+    }
+```
+
+**依据 6 · 源码核查**：[packages/dsh-task-board/src/host-service.ts:518-534](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/host-service.ts#L518-L534)
+
+绑定执行和会话。
+
+<details>
+<summary>查看原文（17行）</summary>
+
+```text
+      const { catalog } = await (freezeCatalog ?? (() => this.readRunCatalog()))()
+      const sessionId = await this.runner.launch(opened.task, {
+        ...(reuseSessionId === undefined ? {} : { reuseSessionId }),
+        ...(forcedPreset === undefined ? {} : { agentPreset: forcedPreset }),
+        ...(promptContext === undefined ? {} : { promptContext }),
+        catalog,
+        onSession: (id) => {
+          attached = id
+          this.ledger.attachSession(opened.task.id, opened.execution.id, id)
+        },
+      })
+      if (attached === undefined) this.ledger.attachSession(opened.task.id, opened.execution.id, sessionId)
+    } catch (error) {
+      const launchedSession = error instanceof SessionLaunchError ? error.sessionId : undefined
+      if (launchedSession !== undefined) {
+        this.ledger.attachSession(opened.task.id, opened.execution.id, launchedSession)
+      }
+```
+
+</details>
+
+**依据 7 · 源码核查**：[packages/dsh-task-board/src/host-runner.ts:319-345](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/host-runner.ts#L319-L345)
+
+预设复核与工作区限制。
+
+<details>
+<summary>查看原文（27行）</summary>
+
+```text
+        options.onSession?.(reused)
+        await this.assertReusedPreset(reused, mode)
+        await this.pinAndPrompt(reused, task, permission, options.promptContext, options.catalog)
+      } catch (error) {
+        throw new SessionLaunchError(reused, error)
+      }
+      return reused
+    }
+    // Nothing names a workspace and the deployment has none to resolve to, so
+    // there is no place this run may legitimately start: `session.create` would
+    // quietly land it in the Host process working directory (the desktop app's
+    // profile directory). Refuse before the session exists, with the reason the
+    // board settles the card with and the browser renders in the user's
+    // language, so the fix (pick a workspace on the card) is what the user reads.
+    if (workspaceId === undefined) throw new Error(MISSING_WORKSPACE_REASON)
+    const created = await this.invoke('session', 'create', {
+      workspaceId,
+      ...(mode === undefined ? {} : { agentPreset: mode }),
+    }) as { sessionId: ExecutionSessionId }
+    const sessionId = created.sessionId
+    options.onSession?.(sessionId)
+    try {
+      await this.invoke('session', 'rename', { sessionId, title: task.title })
+      await this.pinAndPrompt(sessionId, task, permission, options.promptContext, options.catalog)
+    } catch (error) {
+      throw new SessionLaunchError(sessionId, error)
+    }
+```
+
+</details>
+
+**依据 8 · 源码核查**：[packages/dsh-task-board/src/host-runner.ts:412-417](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/host-runner.ts#L412-L417)
+
+权限命令需要成功回应。
+
+```text
+    if (permission !== undefined) {
+      if (this.commands === undefined) throw new Error('permission command dispatcher is unavailable')
+      const command = await this.commands.execute(sessionId, '/permission ' + permission, AbortSignal.timeout(30_000))
+      if (command === undefined) throw new Error('permission command was not acknowledged')
+      if (command.kind !== 'success') throw new Error(command.text ?? 'permission command failed')
+    }
+```
+
+**依据 9 · 源码核查**：[packages/dsh-task-board/src/host-runner.ts:465-471](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/host-runner.ts#L465-L471)
+
+提示入队。
+
+```text
+    await this.invoke('session', 'prompt', {
+      sessionId,
+      requestId: 'task-board-' + crypto.randomUUID(),
+      mode: 'queue' as const,
+      content: [
+        { type: 'text' as const, text: promptText(task, promptContext) },
+        ...resolved.images,
+```
+
+<a id="research-q03"></a>
+
+<a id="detail-section-13"></a>
+
+### Q03 · 运行状态能否代替交付验收？
+
+**研究主题**：缺陷与关键质疑、工程质量与复用
+
+#### 完整回答
+
+本地检查器筛选开始时间后最早的结束事件，根据结束原因判定结果并可携带摘要。没有结束事件时保持待定。会话跟踪或分页失败会产生不可读标记，宿主连续多次收到该标记后会结算失败，并写明无法判断实际结果。这和任务代码运行失败含义不同，直接重试有重复副作用的风险。
+
+另有父任务结论生成的记录，可以带外部标记却没有自己的会话号。统计独立完成工作时必须区分继承结论、外部结果和独立会话。即使会话正常结束，也需检查业务原件，例如测试输出与目标修订是否一致。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[packages/dsh-task-board/src/host-runner.ts:563-567](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/host-runner.ts#L563-L567)
+
+跟踪失败。
+
+```text
+      opening = { cursor: follow.cursor, records: follow.records, hasMore: follow.hasMore }
+    } catch (error) {
+      console.warn('[dsh-task-board] session/follow failed during execution inspection; keeping the outcome pending', error)
+      return { outcome: 'pending', unreadable: true, reason: 'session/follow failed: ' + failureText(error) }
+    }
+```
+
+**依据 2 · 源码核查**：[packages/dsh-task-board/src/host-runner.ts:594-597](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/host-runner.ts#L594-L597)
+
+分页失败。
+
+```text
+      } catch (error) {
+        console.warn('[dsh-task-board] session/page failed during execution inspection; keeping the outcome pending', error)
+        return { outcome: 'pending', unreadable: true, reason: 'session/page failed: ' + failureText(error) }
+      }
+```
+
+**依据 3 · 源码核查**：[packages/dsh-task-board/src/host-runner.ts:614-629](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/host-runner.ts#L614-L629)
+
+结束事件筛选与结果。
+
+<details>
+<summary>查看原文（16行）</summary>
+
+```text
+    const turnEnd = events
+      .filter(entry => entry.event.type === 'turn/end' && (startedAt <= 0 || entry.event.time >= startedAt))
+      .sort((a, b) => a.event.seq - b.event.seq)[0]
+    if (turnEnd === undefined) {
+      if (newestSeq !== undefined) this.scanMemos.set(sessionId, newestSeq)
+      return { outcome: 'pending' }
+    }
+    this.scanMemos.delete(sessionId)
+    const closing = executionSummaryOf(events.map(entry => entry.event), startedAt)
+    const carried = closing === undefined ? {} : { summary: closing }
+    const reason = nonCompletedTurnEnd(turnEnd.event.data)
+    if (reason === undefined) return { outcome: 'succeeded' as const, ...carried }
+    // Preserve the historical error wording; every other non-completed reason is reported as failure.
+    return reason === 'error'
+      ? { outcome: 'failed', error: 'agent turn ended with an error', ...carried }
+      : { outcome: 'failed', error: 'agent turn ended without completing: ' + reason, ...carried }
+```
+
+</details>
+
+**依据 4 · 源码核查**：[packages/dsh-task-board/src/host-service.ts:681-692](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/host-service.ts#L681-L692)
+
+待定分支与结算。
+
+<details>
+<summary>查看原文（12行）</summary>
+
+```text
+        const result = await this.runner.inspect(execution.sessionId, execution.startedAt, sessions, {
+          whileRunning: execution.teamMember,
+        })
+        if (result.outcome === 'pending') {
+          if (result.unreadable === true) this.noteUnreadableInspection(execution, result.reason)
+          else this.unreadablePolls.delete(execution.executionId)
+          continue
+        }
+        this.unreadablePolls.delete(execution.executionId)
+        this.settleAndNotify(execution.taskId, execution.executionId, result.outcome, 'error' in result ? result.error : undefined, result.summary)
+      } catch {
+        // A transient inspection failure never settles a running execution.
+```
+
+</details>
+
+**依据 5 · 源码核查**：[packages/dsh-task-board/src/host-service.ts:724-735](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/host-service.ts#L724-L735)
+
+连续不可读转失败。
+
+<details>
+<summary>查看原文（12行）</summary>
+
+```text
+    if (polls === 1) {
+      safeConsoleError('[dsh-task-board] execution session ' + (execution.sessionId ?? 'unknown')
+        + ' history is unreadable; it stays pending for up to ' + UNREADABLE_SETTLE_POLLS + ' polls: ' + detail)
+    }
+    if (polls < UNREADABLE_SETTLE_POLLS) return
+    this.unreadablePolls.delete(execution.executionId)
+    this.settleAndNotify(
+      execution.taskId,
+      execution.executionId,
+      'failed',
+      'execution session history is unreadable (' + UNREADABLE_SETTLE_POLLS + ' consecutive polls); the outcome cannot be determined: ' + detail,
+    )
+```
+
+</details>
+
+**依据 6 · 源码核查**：[packages/dsh-task-board/src/host-ledger.ts:838-848](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/host-ledger.ts#L838-L848)
+
+父运行派生记录。
+
+<details>
+<summary>查看原文（11行）</summary>
+
+```text
+      const inherited: ExecutionRecord = {
+        id: crypto.randomUUID(),
+        sessionId: undefined,
+        startedAt: now,
+        endedAt: now,
+        result: verdict,
+        error: note,
+        initiatedBy: PARENT_RUN_INITIATOR_PREFIX + root.id,
+        external: true,
+        runGroupId: groupId,
+      }
+```
+
+</details>
+
+**依据 7 · 源码核查**：[packages/dsh-task-board/src/host-ledger.ts:983-989](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/host-ledger.ts#L983-L989)
+
+外部结果另有处理。
+
+```text
+      case 'record-external-outcome': {
+        const task = this.document.tasks.find(item => item.id === action.taskId)
+        if (task === undefined) throw new Error('task not found')
+        if (task.archivedAt !== undefined) throw new Error('archived task is read-only')
+        if (hasOpenExecution(task)) throw new Error('running task cannot receive an external outcome')
+        if (action.executionId !== undefined && task.executions.some(entry => entry.id === action.executionId)) {
+          throw new Error('execution id already recorded')
+```
+
+<a id="research-q04"></a>
+
+<a id="detail-section-14"></a>
+
+### Q04 · 如何评估重复交接的净收益？
+
+**研究主题**：场景与需求、效果与总成本、采用判断、新假设与验证
+
+#### 完整回答
+
+适合从讨论里反复整理回归任务的开发者。原来要复制上下文、另记执行时间和查找结果，转卡可减少重复录入，仍要人工确认目标工作区、模型费用和验收命令。只做一次的小修改通常直接在对话里完成更合适。先以隔离工作区的小型只读任务试跑，核实会话、输出和支出，再决定是否启用计划。退出时停用计划并核查已经排队和启动的运行。
+
+可试验给每张已结算卡标明结果来源、会话和产物链接。将继承成功、历史不可读、正常结束但缺产物混入样例，与只看状态的方式对比。按独立产物验收通过的任务记录误判数、重复调用费和人工核对时间。若误判不降或核验更慢，就保留手工验收单。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[packages/dsh-task-board/src/host-ledger.ts:838-848](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/host-ledger.ts#L838-L848)
+
+无独立会话的结果样例。
+
+<details>
+<summary>查看原文（11行）</summary>
+
+```text
+      const inherited: ExecutionRecord = {
+        id: crypto.randomUUID(),
+        sessionId: undefined,
+        startedAt: now,
+        endedAt: now,
+        result: verdict,
+        error: note,
+        initiatedBy: PARENT_RUN_INITIATOR_PREFIX + root.id,
+        external: true,
+        runGroupId: groupId,
+      }
+```
+
+</details>
+
+**依据 2 · 源码核查**：[packages/dsh-task-board/src/host-service.ts:724-735](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/host-service.ts#L724-L735)
+
+无法判断也会落到失败。
+
+<details>
+<summary>查看原文（12行）</summary>
+
+```text
+    if (polls === 1) {
+      safeConsoleError('[dsh-task-board] execution session ' + (execution.sessionId ?? 'unknown')
+        + ' history is unreadable; it stays pending for up to ' + UNREADABLE_SETTLE_POLLS + ' polls: ' + detail)
+    }
+    if (polls < UNREADABLE_SETTLE_POLLS) return
+    this.unreadablePolls.delete(execution.executionId)
+    this.settleAndNotify(
+      execution.taskId,
+      execution.executionId,
+      'failed',
+      'execution session history is unreadable (' + UNREADABLE_SETTLE_POLLS + ' consecutive polls); the outcome cannot be determined: ' + detail,
+    )
+```
+
+</details>
+
+**依据 3 · 源码核查**：[packages/dsh-task-board/src/host-runner.ts:465-471](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/host-runner.ts#L465-L471)
+
+运行包含实际模型提示。
+
+```text
+    await this.invoke('session', 'prompt', {
+      sessionId,
+      requestId: 'task-board-' + crypto.randomUUID(),
+      mode: 'queue' as const,
+      content: [
+        { type: 'text' as const, text: promptText(task, promptContext) },
+        ...resolved.images,
+```
+
 #### 缺口
 
-- 没有同场景真实效率和误验收率。
-  **影响**：只适合控制范围的试用。
-  **进一步探讨**：记录测试卡片、会话证据和手工结果，再比验收耗时与误判。
+- 缺少同工作区与模型下的交接记录。
+  **影响**：无法确认每次合格任务的节时与费用。
+  **进一步探讨**：对照手工交接和卡片流程，计入失败重跑。
 
 [返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)

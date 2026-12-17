@@ -192,9 +192,9 @@
 | [Oh-My-DSH](#plugin-1333671427-root) | 提供 DSH 插件分类目录、元数据快照与检索站点。 | [Q03](../../plugins/like-study1--oh-my-dsh/INSIGHT.md#research-q03) 先在固定快照查找目标，再到候选固定源核对身份、入口及权限。 |
 | [OpenContext](#plugin-1329484633-root) | 面向Agent应用的记忆、检索和图修订基础设施，提供库facade及MCP/HTTP入口。 | [Q04](../../plugins/melandlabs--opencontext/INSIGHT.md#research-q04) 先loopback单用户只读及dryRun，再由host加授权。 |
 | [OpenQuantum](#plugin-1335086034-root) | 面向 DeepSeek Harness Desktop 与 Codex 的量子研究 Skills 和 Tools | [Q04](../../plugins/xi-zhao--openquantum/INSIGHT.md#research-q04) 仅隔离Home试支持域的重复复核任务，保留原SDK和结果包，先验失败/停止/回退。 |
-| [OpenViking DSH Memory](#plugin-1128123594-examples-dsh-memory-plugin) | 在 DSH 会话中接入 OpenViking 记忆召回、消息捕获、Skill 和 MCP。 | [Q04](../../plugins/volcengine--openviking--examples-dsh-memory-plugin/INSIGHT.md#research-q04) 先用双项目合成对照验证身份、回读和退出。 |
 | [Oxrail DSH](#plugin-1356761900-integrations-dsh-oxrail-dsh) | 通过 DSH MCP 子包接入 Chrome，按文本预算向代理提供页面资料与可见控件。 | 先用人工核查基线建立事实和耗时标准，得到隔离环境授权后比较公开页面，失败时保留人工流程。 |
 | [Paper-Agent-Skills](#plugin-1141061224-root) | 为 DSH 注册论文修订、审稿回复和演示故事板技能，并捆绑 Python 材料与编辑校验工具。 | [Q04](../../plugins/scodive--paper-agent-skills/INSIGHT.md#research-q04) 先选一份有已知错误的稿件副本，核对diff和未解决项；科学证据不一致时停止应用，返回人工逐条修订。 |
+| [PaperEcho for DSH](#plugin-1244417430-integrations-dsh-paperecho) | 在 DSH 查询本机 PaperEcho 的可用性、运行状态与汇总计数。 | 先确认默认只读入口和授权工作区，再用同一批报告逐项比对。 |
 | [PaperMachine](#plugin-1345235144-root) | 本地运行 Python/R 并以版本化产物和来源记录支持审阅的科研桌面客户端 | 建议有限试用，见 [Q05](../../plugins/superjj007--papermachine/INSIGHT.md#research-q05)：macOS上先以去敏且已有正确答案的小CSV验证执行轨迹、版本、人工编辑和备份恢复。 |
 | [PatentRadar](#plugin-1230059993-root) | 从公开专利号组织竞品候选、技术特征对照和公开证据线索，供人工复核。 | 仅用公开、可回源案例验证一份线索表；不能支持具体特征时回到人工检索。 |
 | [Polaris](#plugin-1309135706-root) | 独立桌面/Python研究工作台，以持久Voyage驱动真实实验执行与模型反思迭代；预算审批是条件开关，运行指标和自验证不等独立科研真值。 | 可丢弃合成已知答案任务，借已核API显式confirm_budget与正max_hours，固定允许模型/Runner资源；当前创建Modal未提交确认字段，不把默认GUI当有预算人工门，见[Q03](../../plugins/zju-real--polaris/INSIGHT.md#research-q03)。 |
@@ -206,7 +206,7 @@
 | [SourceDeck / 资料台](#plugin-1422910686-root) | 在 DSH 侧栏进行后台资料研究、候选筛选与对比，并将保留资料作为快照引用回对话。 | 固定RC后隔离试用，先核候选事实及草稿/附件引用，失败回到书签和手工引用。 |
 | [Stock Analysis Plugin](#plugin-1238532570-root) | 多宿主证券研究工具集，共享 Python 行情、筛查与回测能力，另有 DSH 专用分发。 | 只在隔离 Profile 用已许可的固定样本核对复盘。 |
 | [StudyHub](#plugin-1367673687-root) | 把讲义等资料生成有来源的练习题，支持复习、题库与音频转录。 | [Q04](../../plugins/ericwang1358--dsh-web-studyhub/INSIGHT.md#research-q04) 用可外发资料先生成少量题并人工核对。 |
-| [Treg DSH](#plugin-1301657572-root) | 在 DSH 加载工具目录 Skill，并通过 MCP 按需调用托管工具服务。 | 保持原查询路径，先以一项公开查询复核结果和账单。 |
+| [treg-dsh](#plugin-1301657572-root) | 把 treg 使用说明和可选 MCP 连接接入 DSH，供用户搜索工具目录、查价和发起调用。 | 先用已有记录核对工具和账单，再决定是否用获准预算试一小批公开数据。 |
 | [Tydora](#plugin-1274335260-root) | 本地 Markdown 编辑与知识库应用，组合所见即所得编辑、双链图谱、画布、思维导图和静态站点构建。 | [Q03](../../plugins/zuorn--tydora/INSIGHT.md#research-q03) 复制小库单writer试用并核格式diff；Agent先只读，公开导出只用已核样例。 |
 | [Vibe Mathematics](#plugin-1319853777-root) | 为 DSH 提供多代理数学研究预设，支持任务、表决和形式化检查。 | 先观察配置和证据链，只用已知题核对所有步骤。 |
 | [WeKnora](#plugin-1024118326-root) | 面向团队文档的知识服务，提供检索问答、Agent 推理和 Wiki 管理。 | [Q05](../../plugins/tencent--weknora/INSIGHT.md#research-q05) 先取十几条含正例、无依据和越权哨兵的手册问题，关闭网络检索，确认模型和资料的权限边界。 |
@@ -3100,22 +3100,6 @@
 
 [查看完整分析](../../plugins/xi-zhao--openquantum/INSIGHT.md) · [返回表格](#category-index)
 
-<a id="plugin-1128123594-examples-dsh-memory-plugin"></a>
-
-## [OpenViking DSH Memory](../../plugins/volcengine--openviking--examples-dsh-memory-plugin/INSIGHT.md)
-
-[![GitHub ★ 43,268](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=43%2C268&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/volcengine/OpenViking) [![npm 30d 41,848](https://img.shields.io/static/v1?label=npm+30d&message=41%2C848&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@openviking/dsh-memory-plugin) [![最新发布 2026-12-03](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-03&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@openviking/dsh-memory-plugin)
-
-> **用途**：需要在多个 DSH 项目会话接续已有决策的维护者。
-
-> **亮点**：[Q01](../../plugins/volcengine--openviking--examples-dsh-memory-plugin/INSIGHT.md#research-q01) 将会话运行和记忆阶段接在同一宿主上，保留事件来源和原有决定。
-
-> **思考**：[Q02](../../plugins/volcengine--openviking--examples-dsh-memory-plugin/INSIGHT.md#research-q02) workdir、有效 peer、共享 MCP 和模型路由需分别核对。历史工具的默认会话不是强制授权，服务端授权未独立验证。
-
-> **建议**：[Q04](../../plugins/volcengine--openviking--examples-dsh-memory-plugin/INSIGHT.md#research-q04) 验证并列展示工作区身份、待发和服务端确认，是否减少数据去向误判。
-
-[查看完整分析](../../plugins/volcengine--openviking--examples-dsh-memory-plugin/INSIGHT.md) · [返回表格](#category-index)
-
 <a id="plugin-1356761900-integrations-dsh-oxrail-dsh"></a>
 
 ## [Oxrail DSH](../../plugins/regrevia--oxrail--integrations-dsh-oxrail-dsh/INSIGHT.md)
@@ -3147,6 +3131,22 @@
 > **建议**：[Q05](../../plugins/scodive--paper-agent-skills/INSIGHT.md#research-q05) 推导把主张绑定方法、数据集、split、指标和单位的未验证改进，以语义错配检出、误拒和总人工时间共同检验。
 
 [查看完整分析](../../plugins/scodive--paper-agent-skills/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1244417430-integrations-dsh-paperecho"></a>
+
+## [PaperEcho for DSH](../../plugins/chip-g0202--paperecho--integrations-dsh-paperecho/INSIGHT.md)
+
+[![GitHub ★ 78](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=78&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Chip-G0202/PaperEcho)
+
+> **用途**：研究者在整理文献前可先确认本机检索任务的状态。[Q03](../../plugins/chip-g0202--paperecho--integrations-dsh-paperecho/INSIGHT.md#research-q03)
+
+> **亮点**：三个只读动作将服务状态和报告计数带入对话，适合先判断是否需要打开原报告。[Q02](../../plugins/chip-g0202--paperecho--integrations-dsh-paperecho/INSIGHT.md#research-q02)
+
+> **思考**：默认包只有只读入口，完整面板来自另外的构建模式。查询成功也无法证明论文符合筛选条件。[Q01](../../plugins/chip-g0202--paperecho--integrations-dsh-paperecho/INSIGHT.md#research-q01)
+
+> **建议**：可将任务状态和人工抽检结果分列，验证是否少把流程结束当成文献合格。[Q03](../../plugins/chip-g0202--paperecho--integrations-dsh-paperecho/INSIGHT.md#research-q03)
+
+[查看完整分析](../../plugins/chip-g0202--paperecho--integrations-dsh-paperecho/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1345235144-root"></a>
 
@@ -3326,17 +3326,17 @@
 
 <a id="plugin-1301657572-root"></a>
 
-## [Treg DSH](../../plugins/superdesigndev--treg/INSIGHT.md)
+## [treg-dsh](../../plugins/superdesigndev--treg/INSIGHT.md)
 
-[![GitHub ★ 10,430](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=10%2C430&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/superdesigndev/treg)
+[![GitHub ★ 11,024](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=11%2C024&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/superdesigndev/treg)
 
-> **用途**：做公开数据研究的人希望在对话找工具、读条件和回查一次查询。[Q01](../../plugins/superdesigndev--treg/INSIGHT.md#research-q01)
+> **用途**：偶尔需要外部数据的团队，可以在 DSH 中按任务选择接口，并在使用前核对计价方式。
 
-> **亮点**：把目录和既有调用结果回读取到同一宿主操作里，并能标明空结果。[Q01](../../plugins/superdesigndev--treg/INSIGHT.md#research-q01) [Q03](../../plugins/superdesigndev--treg/INSIGHT.md#research-q03)
+> **亮点**：本地说明可以独立加载。接通服务后，可沿目录标识查询详情，并在响应丢失时尝试用调用编号找回记录。[Q01](../../plugins/superdesigndev--treg/INSIGHT.md#research-q01) [Q03](../../plugins/superdesigndev--treg/INSIGHT.md#research-q03)
 
-> **思考**：默认组合没有最终用户字段；有账单或实际结果才可判断查询状态。[Q02](../../plugins/superdesigndev--treg/INSIGHT.md#research-q02) [Q03](../../plugins/superdesigndev--treg/INSIGHT.md#research-q03)
+> **思考**：团队连接不自动提供逐人归属。没有匹配结果也不能据此断言没有扣费，必须核对实际账单。[Q02](../../plugins/superdesigndev--treg/INSIGHT.md#research-q02) [Q03](../../plugins/superdesigndev--treg/INSIGHT.md#research-q03)
 
-> **建议**：待验证对齐结果账单的连接能减少查价和错误复付，出现质量或费用退化即否决。[Q04](../../plugins/superdesigndev--treg/INSIGHT.md#research-q04)
+> **建议**：在重试前并列原调用状态和费用，检验是否减少误付且没有漏掉必要查询。[Q05](../../plugins/superdesigndev--treg/INSIGHT.md#research-q05)
 
 [查看完整分析](../../plugins/superdesigndev--treg/INSIGHT.md) · [返回表格](#category-index)
 
@@ -3536,4 +3536,4 @@
 
 ## 更新时间
 
-2026-12-11
+2026-12-17

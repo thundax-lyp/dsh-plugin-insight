@@ -8,7 +8,7 @@
     {
         "id": "github:1044010907:root",
         "repository": "Devin-AXIS/iPolloWork",
-        "revision": "707ddcf3cbf84ff1da00148bb2edc4d19ffd37fb",
+        "revision": "ced505f6c8c428bd0a6cc772ee6bcc60bcfbd894",
         "reason": "固定根包为私有工作台构建工程。仓库存在真实 DSH 插件子组件，如 plugins/ipollowork-suite；根身份只覆盖工作台，不能代替子包。",
         "component_path": "plugins/ipollowork-suite"
     },
@@ -33,21 +33,21 @@
     {
         "id": "github:1133901637:root",
         "repository": "Q00/ouroboros",
-        "revision": "0a73acfb96435c7736d51ccd1001787252fc242d",
+        "revision": "962a8cc9c9609209d8835726d32cb0c23ee53a6f",
         "reason": "根发布单元是提供 ouroboros 命令的 Python 规格工作流引擎；仓库内的 DSH 宿主挂载位于 integrations/dsh-plugin，且已作为独立组件入选。",
         "component_path": "integrations/dsh-plugin"
     },
     {
         "id": "github:1147866277:root",
         "repository": "openBitFun/OpenBitFun",
-        "revision": "ab64b210da30f8ae1154ab77b0627089583031a6",
+        "revision": "4f0ba93813ac26a6132c5fa3f55d08efd29eb11b",
         "reason": "固定根组件是 OpenBitFun 工作区；DSH 工具挂载位于独立子包 extensions/dsh-openbitfun，应按实际子包身份研究。",
         "component_path": "extensions/dsh-openbitfun"
     },
     {
         "id": "github:1153190876:root",
         "repository": "zilliztech/memsearch",
-        "revision": "6ef243fef79ab4c6c750219e9d996e2a7bd9c2c5",
+        "revision": "e40301d10f668249a1a3c8b350d94c46a10348bd",
         "reason": "根发布单元是可独立调用的 Python 记忆检索 CLI。仓库中真正接入 DSH 服务和会话的是 plugins/dsh，已有独立稳定身份。",
         "component_path": "plugins/dsh"
     },
@@ -60,7 +60,7 @@
     {
         "id": "github:1159938129:root",
         "repository": "ZSeven-W/openpencil",
-        "revision": "2f613b1558147a9f4ae9ab3752b7783548d68327",
+        "revision": "5242fb93355f3b62bc9b8449b0af6069e1cc3a49",
         "reason": "固定根组件是 OpenPencil 的 Rust 应用工作区，默认构建桌面、CLI 与 Web 服务。根没有 DSH 包清单或 Cordis 补丁。真正的 DSH 挂载是独立发布范围 packages/op-dsh，应另按组件身份进入后续 INPUT。",
         "component_path": "packages/op-dsh"
     },
@@ -110,28 +110,28 @@
     {
         "id": "github:1231135337:root",
         "repository": "strukto-ai/mirage",
-        "revision": "ace5ff9269e818533476dd1b6ad53f29b8f4e3d9",
+        "revision": "f5967d1541cfc5a2498d4ff6232c34584001b5d4",
         "reason": "固定组件根目录组织 Mirage 多语言基础设施。DSH profile bundle 单独位于 typescript/packages/dsh，不能以根身份承接。",
         "component_path": "typescript/packages/dsh"
     },
     {
         "id": "github:1269979871:root",
         "repository": "volcengine/ark-cli",
-        "revision": "48f8f2ac7286be89b168f04d48e275989b08caa0",
+        "revision": "60fd9e360320eb4d82f389cd1507dfc85102138e",
         "reason": "根仓库是 Ark CLI 与其 Skills 的文档／发行工程，根缺少宿主入口。两个真实 DSH 子组件拥有独立路径和安装身份。",
         "component_path": "dsh-plugins/ark-plan-api"
     },
     {
         "id": "github:1275436512:root",
         "repository": "EthanYoQ/Pagekin",
-        "revision": "7aae89e5fd869a43e3bf574e49e4924053b1bf4d",
+        "revision": "06cc2cdceb850df8776ee523ffe608f2c8f9d9ef",
         "reason": "所选 root 是 Electron 长篇小说桌面工作区；同一仓库下有实际插件 plugins/dsh-ai-novel-writer，应按其自己的稳定身份核查。",
         "component_path": "plugins/dsh-ai-novel-writer"
     },
     {
         "id": "github:1276665883:root",
         "repository": "Tencent/BrowserSkill",
-        "revision": "66fd687105149e77b36e4e995af1ad45031ec960",
+        "revision": "220a958fa8171b4e066f93b72bae93c7dbf2c7af",
         "reason": "固定根目录是私有 pnpm 工作区，统筹二进制、浏览器扩展及子包。README 的 DSH 安装名、Cordis 补丁和宿主接线落在独立发布的子组件，需在后续固定队列用该组件身份研究。",
         "component_path": "packages/dsh-plugin-browserskill"
     },
@@ -144,14 +144,14 @@
     {
         "id": "github:1300173275:root",
         "repository": "vshulcz/deja-vu",
-        "revision": "14ea5c5a16cf15aec31998c65093f9538e97bbe0",
+        "revision": "a5a36be5df58ba84c8bfa2083d253656d89ad034",
         "reason": "仓库根可作为 dsh-deja 的 Git 安装别名，实际复用 extensions/dsh 的宿主和浏览器入口及 Cordis 补丁。根清单不提供第二个独立插件组件。本轮固定 INPUT 已有同仓同提交的独立子包身份。",
         "component_path": "extensions/dsh"
     },
     {
         "id": "github:1302496224:root",
         "repository": "MemTensor/memmy-agent",
-        "revision": "2aa923880023c9b9ed4b5bae27312ed83e7c23c6",
+        "revision": "f2a1663b415a6680e6da3abe53b450e66c6435fa",
         "reason": "固定根清单是私有工作区，没有 DSH 挂载声明或主入口。Memory/adapters/dsh/package.json 声明独立包和 index.js 主入口，cordis.patch.yml 将该包插入宿主。index.js 注入 systemPrompt 与 tools 并注册记忆工具。",
         "component_path": "Memory/adapters/dsh"
     },
@@ -208,7 +208,7 @@
     {
         "id": "github:1333652151:root",
         "repository": "PC2005-cloud/dsh-pet",
-        "revision": "1596289b9945cf4430c9bede169d8ce1100e7918",
+        "revision": "41adc398ee51c7cd966e01f8d97a906c7a363199",
         "reason": "根是含素材、独立发行与插件源码的工程，根清单及根 DSH 挂载不存在。真实可挂载子包在 dsh-pet/，应登记独立组件并重新核对身份。",
         "component_path": "dsh-pet"
     },
@@ -221,7 +221,7 @@
     {
         "id": "github:1333718792:root",
         "repository": "dsh-tauri/deepseek-harness-desktop",
-        "revision": "31c6e11386c7f0437de71082a8f0bdcc1fc36e20",
+        "revision": "6e00b6a08f669c2900d9de2b9581acbd1fde75cb",
         "reason": "固定根目录是构建并发行桌面和移动客户端的私有工作区。内置 DSH 插件分别落在 packages 子组件，根身份需和插件身份区分。",
         "component_path": "packages/builtin-plugin-tauri"
     },
@@ -235,14 +235,14 @@
     {
         "id": "github:1334304098:root",
         "repository": "ADWMC/helm-d",
-        "revision": "0c30e17542e5d4d26ec4113f8d2ebe53fee92f1a",
+        "revision": "4a20a010787fff3c342a7d726ea6268c8fad92d6",
         "reason": "仓库根是私有 pnpm 构建与发布工作区。完整根清单没有 DSH 挂载、宿主入口或浏览器导出。实际发布宿主入口位于已独立纳入本轮 INPUT 的 packages/helmd。工作区另有带独立装配的辅助组件，根的判定不扩展到各包。",
         "component_path": "packages/helmd"
     },
     {
         "id": "github:1334710111:root",
         "repository": "wzxaaaa/dsh-w-plugin-ecosystem",
-        "revision": "6eb321a73301dac0a49a062edf2939114bd003d1",
+        "revision": "7999a3ba083dcedf9bd52411374e5f35bae3a4d0",
         "reason": "固定根是多个独立插件及安装包的合集，根无可供 DSH 加载的包清单。以已核查的归档管理子组件为例，清单、补丁、宿主服务和设置客户端各自成包。",
         "component_path": "dsh-w-archive-manager"
     },
@@ -298,35 +298,35 @@
     {
         "id": "github:849121458:root",
         "repository": "agentscope-ai/ReMe",
-        "revision": "fe9dea4322983761ac89c8a30f22729750984d1b",
+        "revision": "0f2f673494a5f601462ae470d065e9597e56e9d8",
         "reason": "固定根组件为 ReMe Python 记忆工具。DSH 服务端和 Web 接入固定在 integrations/dsh，应沿已经存在的子组件身份研究。",
         "component_path": "integrations/dsh"
     },
     {
         "id": "github:1324996099:root",
         "repository": "omdsh-dev/dsh-browser",
-        "revision": "305efcb28799c4fb8515d3ae6f5b53072741bec0",
+        "revision": "f6785b6b19aadfa3806a78b36af9450e1c287aa0",
         "reason": "根 package.json 是私有构建及启动工作区，不声明 DSH 挂载入口。scripts/install.sh 将 packages/browser/bridge-browser 链接到 DSH Web profile，该子包另有独立补丁及宿主入口。",
         "component_path": "packages/browser/bridge-browser"
     },
     {
         "id": "github:988892963:root",
         "repository": "TencentCloudBase/CloudBase-AI-Toolkit",
-        "revision": "f46ce4c72b0e1236d5eaefa736200767500334be",
+        "revision": "6f4ca391900069223e4d1c772ec4ab4a106abfe7",
         "reason": "根 package.json 与 pnpm-workspace.yaml 组织多宿主工具；DSH 补丁、构建映射及实际服务与客户端入口位于独立 dsh-plugin 子包。",
         "component_path": "dsh-plugin"
     },
     {
         "id": "github:1204369117:root",
         "repository": "tong-io/tongflow",
-        "revision": "5fd66bf51160d7e16f869353782355d58a68f2ab",
+        "revision": "726650bc5cf91ee8cc3eb913d6ce77ee9a193276",
         "reason": "根 package.json 是私有 Next.js 工作流应用。宿主补丁、Studio 路由及 DSH 客户端插槽均由 packages/dsh-tongflow 独立挂载。",
         "component_path": "packages/dsh-tongflow"
     },
     {
         "id": "github:1339737707:root",
         "repository": "zenstory-ai/oh-story-dsh",
-        "revision": "b920a75afe434ac2e104d4da3fdfd315650e333b",
+        "revision": "332d8c9db5204fc600901ff84897096ec20dd231",
         "reason": "根 package.json 是私有工作区，构建和打包脚本指向 @oh-story/dsh。实际宿主补丁及服务、客户端入口均在 packages/dsh-plugin。",
         "component_path": "packages/dsh-plugin"
     },
@@ -357,10 +357,10 @@
     },
     {
         "id": "github:1485411887:root",
-        "repository": "hffjjfjfqcxkxjxj-glitch/laowang-pojia",
-        "revision": "8a439440cb8b65e1f006e9b7a610ae9f4d5536bc",
-        "reason": "固定根目录提供分发识别和宿主配置层；根补丁把入口交给独立子包，根清单没有该子包依赖，实际安装器只注册独立子包。根组件不能单独形成可加载的自身能力。",
-        "component_path": "laowang-armor"
+        "repository": "hffjjfjfqcxkxjxj-glitch/laowu-pojia",
+        "revision": "18c8b4f030239f77cb5f6a6fb7b8793d134d2959",
+        "reason": "根目录 cordis.patch.yml 将实际挂载交给 laowu-armor，子包清单指定独立入口 index.js。根分发配置不重复作为该插件研究。",
+        "component_path": "laowu-armor"
     },
     {
         "id": "github:113965016:root",
@@ -377,14 +377,14 @@
     {
         "id": "github:1333629201:root",
         "repository": "kelai141/dsh-mobile-apk",
-        "revision": "be22ae0e0ac00ad31fa9f0ef283606ac904111e9",
+        "revision": "bee1261d1f8b1f7c548dae913e4d39a917c60e5e",
         "reason": "固定根为 Android 原生应用及 DSH 宿主装配。Web profile 显式挂载独立子包，Android Bridge 的包导出和实际宿主入口位于 plugins/dsh-android-bridge。",
         "component_path": "plugins/dsh-android-bridge"
     },
     {
         "id": "github:1190390511:root",
         "repository": "agentrq/agentrq",
-        "revision": "d252a8cdd5c18ac23b454366164f845110a2406f",
+        "revision": "170f4d0ee2378dd798280f541f566970229aedc7",
         "reason": "整个仓库根是 AgentRQ 的任务系统工程；真实 DSH 插件定位到 plugins/deepseek-harness，拥有独立的打包、补丁和宿主接线。",
         "component_path": "plugins/deepseek-harness"
     },
@@ -435,21 +435,21 @@
     {
         "id": "github:823606893:root",
         "repository": "LazyAGI/LazyMind",
-        "revision": "6b720ae57b56aefae40db7350e54c14ffa02fa4d",
+        "revision": "ea9b67ab745c61b4f341f136d0e2ab937e13dca7",
         "reason": "根组件是独立的知识工作流运行时，DSH 工作流连接由仓内子包提供。",
         "component_path": "integrations/dsh-workflow"
     },
     {
         "id": "github:1333486649:root",
         "repository": "ningbainb/deepseek-harness-desktop",
-        "revision": "1f3d1d9e8a0420fe44935e9183fc4bf09683df2a",
+        "revision": "3a0ff05ebaca254fcae6a4b908cef37036de8ee0",
         "reason": "根组件是 DSH 桌面发行产品的 workspace，桌面宿主和可装载扩展包分别位于子目录。",
         "component_path": "packages/dsh-agent-inbox"
     },
     {
         "id": "github:1175756746:root",
         "repository": "mem9-ai/mem9",
-        "revision": "a8ca42e00dda434914260ffaa78061a048e65acc",
+        "revision": "7410d37d54f74c19669a5dcb36d8c7d7e72d5e6b",
         "reason": "仓库根是 Mem9 服务与多宿主工作区，DSH 独立子包的 manifest、补丁和源码注册均位于 dsh-plugin，根身份不能承载子包研究。",
         "component_path": "dsh-plugin"
     },
@@ -459,5 +459,12 @@
         "revision": "d6efc23ec4bfc3fe8616f7c5d14103d69a4f5a5f",
         "reason": "根是私有的 workspace 和主题预览工具。实际整体套件位于 packages/dsh-web-ui-all，并组合多个可独立挂载的组件。",
         "component_path": "packages/dsh-web-ui-all"
+    },
+    {
+        "id": "github:1456329059:root",
+        "repository": "omnimux-ai/omnimux-client",
+        "revision": "5bc82d5f88099282a5786c8e4fa432382b4b5717",
+        "reason": "根包仅负责客户端构建和检查，实际挂载由 plugins/plugins/omnimux 的 cordis.patch.yml 插入，src/host/apply.js 提供 identity。按独立子组件纳入后续输入。",
+        "component_path": "plugins/plugins/omnimux"
     }
 ]

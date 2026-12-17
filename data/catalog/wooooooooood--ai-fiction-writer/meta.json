@@ -1,0 +1,45 @@
+{
+    "repository": "Wooooooooood/ai-fiction-writer",
+    "repository_id": 1283022577,
+    "captured_at": "2026-12-17T10:54:07.468Z",
+    "window_start": "2026-11-17T10:54:07.468Z",
+    "stars": 88,
+    "pushed_at": "2026-12-17T05:33:35Z",
+    "issues": {
+        "open": 0,
+        "closed": 0,
+        "created_30d": 0,
+        "closed_30d": 0,
+        "updated_30d": 0
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-17T10:35:41.342Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "0b2e69adaa5e9fddef1a9efe5adb6db74502e568",
+        "blob_sha": "f479b24a8a5e8800f413e36245e470a339254fe0",
+        "errors_blob_sha": "37b576cb124fd655ca9c63eb3ca5944650bce95c",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "ai-fiction-writer",
+        "captured_at": "2026-12-17T10:54:07.468Z",
+        "window_start": "2026-11-17",
+        "window_end": "2026-12-16",
+        "downloads_30d": null,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-17:2026-12-16/ai-fiction-writer",
+        "error": "HTTP 404",
+        "publication": {
+            "first_published_at": "2026-12-17T00:59:35.548Z",
+            "captured_at": "2026-12-17T10:54:07.468Z",
+            "source_url": "https://registry.npmjs.org/ai-fiction-writer",
+            "error": null,
+            "latest_version": "1.3.1",
+            "latest_published_at": "2026-12-17T01:09:44.600Z",
+            "latest_error": null
+        }
+    }
+}
