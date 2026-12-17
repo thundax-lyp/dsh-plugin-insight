@@ -1,0 +1,45 @@
+{
+    "repository": "omnimux-ai/omnimux-client",
+    "repository_id": 1456329059,
+    "captured_at": "2026-12-17T12:21:53.800Z",
+    "window_start": "2026-11-17T12:21:53.800Z",
+    "stars": 183,
+    "pushed_at": "2026-12-17T03:33:57Z",
+    "issues": {
+        "open": 10,
+        "closed": 356,
+        "created_30d": 348,
+        "closed_30d": 343,
+        "updated_30d": 353
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-17T10:35:41.342Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "faa2a7e6021bc8c89df41a8038204d6ad16a8d16",
+        "blob_sha": "f479b24a8a5e8800f413e36245e470a339254fe0",
+        "errors_blob_sha": "37b576cb124fd655ca9c63eb3ca5944650bce95c",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "omnimux",
+        "captured_at": "2026-12-17T12:21:53.800Z",
+        "window_start": "2026-11-17",
+        "window_end": "2026-12-16",
+        "downloads_30d": 941,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-17:2026-12-16/omnimux",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-08-20T09:58:54.454Z",
+            "captured_at": "2026-12-17T12:21:53.800Z",
+            "source_url": "https://registry.npmjs.org/omnimux",
+            "error": null,
+            "latest_version": "0.1.11",
+            "latest_published_at": "2026-12-15T19:15:16.536Z",
+            "latest_error": null
+        }
+    }
+}

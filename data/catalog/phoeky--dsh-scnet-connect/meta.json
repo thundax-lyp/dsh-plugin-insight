@@ -1,0 +1,45 @@
+{
+    "repository": "Phoeky/dsh-scnet-connect",
+    "repository_id": 1451042733,
+    "captured_at": "2026-12-17T12:21:53.800Z",
+    "window_start": "2026-11-17T12:21:53.800Z",
+    "stars": 38,
+    "pushed_at": "2026-12-17T05:44:03Z",
+    "issues": {
+        "open": 0,
+        "closed": 5,
+        "created_30d": 5,
+        "closed_30d": 5,
+        "updated_30d": 5
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-17T10:35:41.342Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "faa2a7e6021bc8c89df41a8038204d6ad16a8d16",
+        "blob_sha": "f479b24a8a5e8800f413e36245e470a339254fe0",
+        "errors_blob_sha": "37b576cb124fd655ca9c63eb3ca5944650bce95c",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-scnet-connect",
+        "captured_at": "2026-12-17T05:58:34.356Z",
+        "window_start": "2026-11-17",
+        "window_end": "2026-12-16",
+        "downloads_30d": 4061,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-17:2026-12-16/dsh-scnet-connect",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-11-09T07:10:40.289Z",
+            "captured_at": "2026-12-17T05:58:34.356Z",
+            "source_url": "https://registry.npmjs.org/dsh-scnet-connect",
+            "error": null,
+            "latest_version": "2.2.4",
+            "latest_published_at": "2026-12-17T05:49:50.951Z",
+            "latest_error": null
+        }
+    }
+}

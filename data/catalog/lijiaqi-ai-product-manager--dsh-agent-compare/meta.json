@@ -1,34 +1,65 @@
 {
     "repository": "lijiaqi-AI-Product-Manager/dsh-agent-compare",
     "repository_id": 1442340074,
-    "captured_at": "2026-12-07T02:09:08.030Z",
-    "window_start": "2026-11-07T02:09:08.030Z",
-    "stars": 577,
-    "pushed_at": "2026-12-06T18:58:16Z",
+    "captured_at": "2026-12-17T12:21:53.800Z",
+    "window_start": "2026-11-17T12:21:53.800Z",
+    "stars": 585,
+    "pushed_at": "2026-12-16T20:06:52Z",
     "issues": {
-        "open": 5,
-        "closed": 109,
-        "created_30d": 51,
-        "closed_30d": 50,
-        "updated_30d": 55
+        "open": null,
+        "closed": null,
+        "created_30d": null,
+        "closed_30d": null,
+        "updated_30d": null
     },
-    "errors": [],
+    "errors": [
+        {
+            "target": "open",
+            "message": "GitHub request failed for search/issues?q=repo%3Alijiaqi-AI-Product-Manager%2Fdsh-agent-compare%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID D63A:5C2AE:1A9D75:4BE6B9:6B23D45F and timestamp 2026-12-17 12:23:59 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed",
+            "message": "GitHub request failed for search/issues?q=repo%3Alijiaqi-AI-Product-Manager%2Fdsh-agent-compare%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID D672:2C7028:1B9460:4F4770:6B23D460 and timestamp 2026-12-17 12:24:01 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "created_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Alijiaqi-AI-Product-Manager%2Fdsh-agent-compare%20is%3Aissue%20created%3A2026-11-17T12%3A21%3A53.800Z..2026-12-17T12%3A21%3A53.800Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID D694:5C2AE:1AAD9A:4C14A5:6B23D462 and timestamp 2026-12-17 12:24:02 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Alijiaqi-AI-Product-Manager%2Fdsh-agent-compare%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-17T12%3A21%3A53.800Z..2026-12-17T12%3A21%3A53.800Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID D6BA:32904D:1BE201:4FD8BE:6B23D463 and timestamp 2026-12-17 12:24:04 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Alijiaqi-AI-Product-Manager%2Fdsh-agent-compare%20is%3Aissue%20updated%3A2026-11-17T12%3A21%3A53.800Z..2026-12-17T12%3A21%3A53.800Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID D6EA:303A4C:1D14BA:533D63:6B23D465 and timestamp 2026-12-17 12:24:05 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
     "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-17T10:35:41.342Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "faa2a7e6021bc8c89df41a8038204d6ad16a8d16",
+        "blob_sha": "f479b24a8a5e8800f413e36245e470a339254fe0",
+        "errors_blob_sha": "37b576cb124fd655ca9c63eb3ca5944650bce95c",
+        "latest_error": null
+    },
     "npm": {
         "package_name": "dsh-agent-compare",
-        "captured_at": "2026-12-07T00:18:29.306Z",
-        "window_start": "2026-11-07",
-        "window_end": "2026-12-06",
-        "downloads_30d": 500939,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-11-07:2026-12-06/dsh-agent-compare",
+        "captured_at": "2026-12-16T17:19:20.912Z",
+        "window_start": "2026-11-16",
+        "window_end": "2026-12-15",
+        "downloads_30d": 515525,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-16:2026-12-15/dsh-agent-compare",
         "error": null,
         "publication": {
             "first_published_at": "2026-11-03T10:41:11.580Z",
-            "captured_at": "2026-12-07T00:18:29.306Z",
+            "captured_at": "2026-12-16T17:19:20.912Z",
             "source_url": "https://registry.npmjs.org/dsh-agent-compare",
             "error": null,
-            "latest_version": "3.6.1",
-            "latest_published_at": "2026-12-02T02:51:03.601Z",
+            "latest_version": "4.0.0",
+            "latest_published_at": "2026-12-15T07:34:00.288Z",
             "latest_error": null
         }
     }
