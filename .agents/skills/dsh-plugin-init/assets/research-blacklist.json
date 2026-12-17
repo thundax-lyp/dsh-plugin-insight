@@ -60,7 +60,7 @@
     {
         "id": "github:1159938129:root",
         "repository": "ZSeven-W/openpencil",
-        "revision": "5242fb93355f3b62bc9b8449b0af6069e1cc3a49",
+        "revision": "6f1a065ce9e49e7c2f4c2862e7d66bb4180c15ce",
         "reason": "固定根组件是 OpenPencil 的 Rust 应用工作区，默认构建桌面、CLI 与 Web 服务。根没有 DSH 包清单或 Cordis 补丁。真正的 DSH 挂载是独立发布范围 packages/op-dsh，应另按组件身份进入后续 INPUT。",
         "component_path": "packages/op-dsh"
     },
@@ -110,7 +110,7 @@
     {
         "id": "github:1231135337:root",
         "repository": "strukto-ai/mirage",
-        "revision": "f5967d1541cfc5a2498d4ff6232c34584001b5d4",
+        "revision": "205d45f2c329b30a96f558c92674778923df871a",
         "reason": "固定组件根目录组织 Mirage 多语言基础设施。DSH profile bundle 单独位于 typescript/packages/dsh，不能以根身份承接。",
         "component_path": "typescript/packages/dsh"
     },
@@ -124,14 +124,14 @@
     {
         "id": "github:1275436512:root",
         "repository": "EthanYoQ/Pagekin",
-        "revision": "06cc2cdceb850df8776ee523ffe608f2c8f9d9ef",
+        "revision": "a2a78e01bee6f53c63aa35b42b54a1f61cf0f6a5",
         "reason": "所选 root 是 Electron 长篇小说桌面工作区；同一仓库下有实际插件 plugins/dsh-ai-novel-writer，应按其自己的稳定身份核查。",
         "component_path": "plugins/dsh-ai-novel-writer"
     },
     {
         "id": "github:1276665883:root",
         "repository": "Tencent/BrowserSkill",
-        "revision": "220a958fa8171b4e066f93b72bae93c7dbf2c7af",
+        "revision": "69e32ae70a62ab43a0fc508b7b2e13a9ab280798",
         "reason": "固定根目录是私有 pnpm 工作区，统筹二进制、浏览器扩展及子包。README 的 DSH 安装名、Cordis 补丁和宿主接线落在独立发布的子组件，需在后续固定队列用该组件身份研究。",
         "component_path": "packages/dsh-plugin-browserskill"
     },
@@ -151,7 +151,7 @@
     {
         "id": "github:1302496224:root",
         "repository": "MemTensor/memmy-agent",
-        "revision": "f2a1663b415a6680e6da3abe53b450e66c6435fa",
+        "revision": "a83299816e277ed10bc19becf0b4b44f9bbc2c29",
         "reason": "固定根清单是私有工作区，没有 DSH 挂载声明或主入口。Memory/adapters/dsh/package.json 声明独立包和 index.js 主入口，cordis.patch.yml 将该包插入宿主。index.js 注入 systemPrompt 与 tools 并注册记忆工具。",
         "component_path": "Memory/adapters/dsh"
     },
@@ -312,7 +312,7 @@
     {
         "id": "github:988892963:root",
         "repository": "TencentCloudBase/CloudBase-AI-Toolkit",
-        "revision": "6f4ca391900069223e4d1c772ec4ab4a106abfe7",
+        "revision": "d9efeea663a7799a742a95092cff3b954cba719d",
         "reason": "根 package.json 与 pnpm-workspace.yaml 组织多宿主工具；DSH 补丁、构建映射及实际服务与客户端入口位于独立 dsh-plugin 子包。",
         "component_path": "dsh-plugin"
     },
