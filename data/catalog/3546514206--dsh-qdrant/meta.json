@@ -1,0 +1,54 @@
+{
+    "repository": "3546514206/dsh-qdrant",
+    "repository_id": 1475201752,
+    "captured_at": "2026-12-17T12:21:53.800Z",
+    "window_start": "2026-11-17T12:21:53.800Z",
+    "stars": 37,
+    "pushed_at": "2026-12-12T03:18:31Z",
+    "issues": {
+        "open": 0,
+        "closed": 0,
+        "created_30d": 0,
+        "closed_30d": null,
+        "updated_30d": null
+    },
+    "errors": [
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3A3546514206%2Fdsh-qdrant%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-17T12%3A21%3A53.800Z..2026-12-17T12%3A21%3A53.800Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID FC8A:2DABAB:1F3D86:59028C:6B23D509 and timestamp 2026-12-17 12:26:49 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3A3546514206%2Fdsh-qdrant%20is%3Aissue%20updated%3A2026-11-17T12%3A21%3A53.800Z..2026-12-17T12%3A21%3A53.800Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID FCBC:303A4C:207FE6:5CF762:6B23D50A and timestamp 2026-12-17 12:26:50 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-17T10:35:41.342Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "faa2a7e6021bc8c89df41a8038204d6ad16a8d16",
+        "blob_sha": "f479b24a8a5e8800f413e36245e470a339254fe0",
+        "errors_blob_sha": "37b576cb124fd655ca9c63eb3ca5944650bce95c",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "@setsunayang/dsh-qdrant",
+        "captured_at": "2026-12-16T05:58:47.196Z",
+        "window_start": "2026-11-16",
+        "window_end": "2026-12-15",
+        "downloads_30d": 2138,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-16:2026-12-15/%40setsunayang%2Fdsh-qdrant",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-11-30T14:54:00.925Z",
+            "captured_at": "2026-12-16T05:58:47.196Z",
+            "source_url": "https://registry.npmjs.org/%40setsunayang%2Fdsh-qdrant",
+            "error": null,
+            "latest_version": "0.4.8",
+            "latest_published_at": "2026-12-06T15:41:47.913Z",
+            "latest_error": null
+        }
+    }
+}

@@ -1,4 +1,4 @@
-# DSH Plugin Insight [![已研究 1782](https://img.shields.io/static/v1?label=%E5%B7%B2%E7%A0%94%E7%A9%B6&message=1782&color=766494&style=flat&labelColor=555555&logoColor=white)](data/views/categories/INDEX.md)
+# DSH Plugin Insight [![已研究 1802](https://img.shields.io/static/v1?label=%E5%B7%B2%E7%A0%94%E7%A9%B6&message=1802&color=766494&style=flat&labelColor=555555&logoColor=white)](data/views/categories/INDEX.md)
 
 按 DSH 使用场景查找插件与相关工具，了解用途、使用条件和核查结果。
 
@@ -9,14 +9,6 @@
 ## [推荐尝试](data/views/columns/RECOMMENDED.md)
 
 > 展示最近 15 天有仓库推送或已核实 npm 发版的推荐，详情列出试用或安装条件。
-
-- **[CC Safety Net](data/plugins/kenryu42--cc-safety-net/INSIGHT.md)** ｜ 在 DSH 的工具调用前应用本地安全规则，报告拒绝原因、配置降级和部分未声明工具。
-
-    **推荐理由**：维护 DSH 工作区的开发者可以在保留原审批的临时 profile 中，只用无副作用的模拟工具验证一条拒绝规则。相比逐条手工辨认，他们可以按同一规则在进入工具之前收到判定并检查报告。若调用计数与预期不符、活动规则无法查明或宿主未提供前置入口，应回到原审批和系统权限管理。
-
-    **试用条件**：先在保留原审批的临时 profile 里用无副作用的模拟工具核对执行计数与策略原因。事实不符时停用临时插件，维持原审批和系统权限。[Q03](data/plugins/kenryu42--cc-safety-net/INSIGHT.md#research-q03)
-
-    [查看完整分析](data/plugins/kenryu42--cc-safety-net/INSIGHT.md)
 
 - **[ModLens](data/plugins/liustack--modlens/INSIGHT.md)** ｜ 为 DSH 文本模型补充贴图和图像读取能力，将截图转换成可追问的结构化文字证据。
 
@@ -34,13 +26,21 @@
 
     [查看完整分析](data/plugins/strukto-ai--mirage--typescript-packages-dsh/INSIGHT.md)
 
+- **[dsh-deja](data/plugins/vshulcz--deja-vu--extensions-dsh/INSIGHT.md)** ｜ 为 DSH 提供本机历史正文搜索、跨编码助手会话检索和可选自动回忆。
+
+    **推荐理由**：有本机 DSH 历史且经常按错误文字找旧会话的开发者可以先在独立测试配置中使用侧栏正文搜索。相比凭标题打开会话，它会给出命中片段并让用户尝试跳到原始会话。索引包含来历不明的记录、目标会话打不开或权限查不清时，用户应停止试用并用原来的会话列表和日志回查。
+
+    **试用条件**：[Q04](data/plugins/vshulcz--deja-vu--extensions-dsh/INSIGHT.md#research-q04) 先试本机 DSH 手动搜索，限制为非敏感合成记录，并检查没有已有 CLI 自动接线持续注入。原始会话打不开、命中项目不明或权限不明确就退回原生标题搜索和手工日志。
+
+    [查看完整分析](data/plugins/vshulcz--deja-vu--extensions-dsh/INSIGHT.md)
+
 ## [最近发布](data/views/columns/LATEST.md)
 
 > 查看最近发布的版本，了解用途和使用条件。
 
+- [HXM 本地模型](data/plugins/jaycehuang--dsh-hxm-bdmx/INSIGHT.md) · 管理本机推理服务，按硬件选择运行包并写入 DSH 模型设置。 · [![最新发布 2026-12-17](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-17&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-hxm-bdmx)
+- [SCNet Connect](data/plugins/phoeky--dsh-scnet-connect/INSIGHT.md) · 按目录价格标签筛选 SCNet 候选并记录模型用量。 · [![最新发布 2026-12-17](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-17&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-scnet-connect)
 - [Pointy](data/plugins/pointylab--pointy--plugin/INSIGHT.md) · 通过鼠标指认屏幕内容并向 DSH 提问，支持在会话中追问。 · [![最新发布 2026-12-17](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-17&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@pointylab/dsh)
-- [AI 小说创作助手](data/plugins/wooooooooood--ai-fiction-writer/INSIGHT.md) · 为 DSH 提供长篇小说规划、角色设定、续写、进度追踪与审稿技能。 · [![最新发布 2026-12-17](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-17&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/ai-fiction-writer)
-- [AI-HUB 移动端插件](data/plugins/wnluo--dsh-mobile-plugin/INSIGHT.md) · 为手机和平板提供 DSH 桌面会话接口，支持通过局域网或中转连接电脑。 · [![最新发布 2026-12-17](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-17&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-mobile-plugin)
 
 ## [下载热门](data/views/columns/HOT.md)
 
@@ -54,13 +54,13 @@
 
 | 分类 | 用途 | 数量 |
 | --- | --- | ---: |
-| [个人效率](data/views/categories/PERSONAL-PRODUCTIVITY.md) | 输入、会话、快捷操作与个人工作体验 | 523 |
-| [办公与运营](data/views/categories/OFFICE-OPERATIONS.md) | 工作记录、日程、团队用量与日常运营 | 79 |
-| [研究与知识](data/views/categories/RESEARCH-KNOWLEDGE.md) | 信息检索、网页读取、笔记与长期知识 | 207 |
-| [软件交付](data/views/categories/SOFTWARE-DELIVERY.md) | 代码开发、任务编排、调试与交付流程 | 586 |
-| [内容生产](data/views/categories/CONTENT-CREATION.md) | 写作、语音、图片与视频内容生产 | 121 |
+| [个人效率](data/views/categories/PERSONAL-PRODUCTIVITY.md) | 输入、会话、快捷操作与个人工作体验 | 530 |
+| [办公与运营](data/views/categories/OFFICE-OPERATIONS.md) | 工作记录、日程、团队用量与日常运营 | 80 |
+| [研究与知识](data/views/categories/RESEARCH-KNOWLEDGE.md) | 信息检索、网页读取、笔记与长期知识 | 209 |
+| [软件交付](data/views/categories/SOFTWARE-DELIVERY.md) | 代码开发、任务编排、调试与交付流程 | 583 |
+| [内容生产](data/views/categories/CONTENT-CREATION.md) | 写作、语音、图片与视频内容生产 | 126 |
 | [客户服务](data/views/categories/CUSTOMER-SERVICE.md) | 客户沟通、服务响应与支持流程 | 1 |
-| [基础设施](data/views/categories/INFRASTRUCTURE.md) | 模型接入、认证、运行环境与系统支撑 | 259 |
+| [基础设施](data/views/categories/INFRASTRUCTURE.md) | 模型接入、认证、运行环境与系统支撑 | 267 |
 | [其他](data/views/categories/OTHER.md) | 其他尚未归入上述场景的插件 | 6 |
 
 [浏览全部分类](data/views/categories/INDEX.md)

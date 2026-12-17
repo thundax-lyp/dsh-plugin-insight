@@ -1,0 +1,62 @@
+{
+    "repository": "PersistentJZH/dsh-memory-bond",
+    "repository_id": 1483607020,
+    "captured_at": "2026-12-17T12:21:53.800Z",
+    "window_start": "2026-11-17T12:21:53.800Z",
+    "stars": 45,
+    "pushed_at": "2026-12-17T11:06:43Z",
+    "issues": {
+        "open": 2,
+        "closed": null,
+        "created_30d": null,
+        "closed_30d": null,
+        "updated_30d": null
+    },
+    "errors": [
+        {
+            "target": "closed",
+            "message": "GitHub request failed for search/issues?q=repo%3APersistentJZH%2Fdsh-memory-bond%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID DEA0:7A924:1C6E8C:5140BD:6B23D49E and timestamp 2026-12-17 12:25:02 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "created_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3APersistentJZH%2Fdsh-memory-bond%20is%3Aissue%20created%3A2026-11-17T12%3A21%3A53.800Z..2026-12-17T12%3A21%3A53.800Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID DEBE:28AA9A:1B2059:4D7735:6B23D49F and timestamp 2026-12-17 12:25:04 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3APersistentJZH%2Fdsh-memory-bond%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-17T12%3A21%3A53.800Z..2026-12-17T12%3A21%3A53.800Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID DED8:1580D2:20020D:5BFDB7:6B23D4A1 and timestamp 2026-12-17 12:25:05 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3APersistentJZH%2Fdsh-memory-bond%20is%3Aissue%20updated%3A2026-11-17T12%3A21%3A53.800Z..2026-12-17T12%3A21%3A53.800Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID DEF2:18A1D8:1D9631:544041:6B23D4A2 and timestamp 2026-12-17 12:25:06 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-17T10:35:41.342Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "faa2a7e6021bc8c89df41a8038204d6ad16a8d16",
+        "blob_sha": "f479b24a8a5e8800f413e36245e470a339254fe0",
+        "errors_blob_sha": "37b576cb124fd655ca9c63eb3ca5944650bce95c",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-memory-bond",
+        "captured_at": "2026-12-17T12:21:53.800Z",
+        "window_start": "2026-11-17",
+        "window_end": "2026-12-16",
+        "downloads_30d": 2388,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-17:2026-12-16/dsh-memory-bond",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-12-03T10:22:16.143Z",
+            "captured_at": "2026-12-17T12:21:53.800Z",
+            "source_url": "https://registry.npmjs.org/dsh-memory-bond",
+            "error": null,
+            "latest_version": "1.5.2",
+            "latest_published_at": "2026-12-13T14:29:20.458Z",
+            "latest_error": null
+        }
+    }
+}

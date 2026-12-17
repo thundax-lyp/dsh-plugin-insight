@@ -1,40 +1,49 @@
 {
     "repository": "Minglink/dsh-infinite-gen-5",
     "repository_id": 1335211378,
-    "captured_at": "2026-12-07T06:43:32.995Z",
-    "window_start": "2026-11-07T06:43:32.995Z",
-    "stars": 4865,
-    "pushed_at": "2026-12-06T10:36:07Z",
+    "captured_at": "2026-12-17T12:21:53.800Z",
+    "window_start": "2026-11-17T12:21:53.800Z",
+    "stars": 5065,
+    "pushed_at": "2026-12-16T18:11:17Z",
     "issues": {
-        "open": 34,
-        "closed": 2,
-        "created_30d": 6,
+        "open": null,
+        "closed": null,
+        "created_30d": 4,
         "closed_30d": 0,
-        "updated_30d": 8
+        "updated_30d": 6
     },
-    "errors": [],
+    "errors": [
+        {
+            "target": "open",
+            "message": "GitHub request failed for search/issues?q=repo%3AMinglink%2Fdsh-infinite-gen-5%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID D6C6:394B5D:1C1595:50526D:6B23D463 and timestamp 2026-12-17 12:24:04 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed",
+            "message": "GitHub request failed for search/issues?q=repo%3AMinglink%2Fdsh-infinite-gen-5%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID D6F0:387818:1C6279:5159EF:6B23D465 and timestamp 2026-12-17 12:24:05 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
     "archived": false,
     "git_cache": {
-        "captured_at": "2026-12-06T18:31:28.122Z",
+        "captured_at": "2026-12-17T10:35:41.342Z",
         "source_repository": "thundax-lyp/dsh-plugin-meta",
         "path": "data/GIT-META.jsonl",
         "errors_path": "data/GIT-ERRORS.jsonl",
-        "commit_sha": "e072f63d84f44da6f98e25e9a7c02302c98ef721",
-        "blob_sha": "db598ee326cb6d861291f4b77aa70bff261e4c8e",
-        "errors_blob_sha": "69390855a5a29782027f9ed37ecb3caa0bbbceda",
+        "commit_sha": "faa2a7e6021bc8c89df41a8038204d6ad16a8d16",
+        "blob_sha": "f479b24a8a5e8800f413e36245e470a339254fe0",
+        "errors_blob_sha": "37b576cb124fd655ca9c63eb3ca5944650bce95c",
         "latest_error": null
     },
     "npm": {
         "package_name": "dsh-infinite-gen-5",
-        "captured_at": "2026-12-07T06:43:32.995Z",
-        "window_start": "2026-11-07",
-        "window_end": "2026-12-06",
+        "captured_at": "2026-12-17T12:21:53.800Z",
+        "window_start": "2026-11-17",
+        "window_end": "2026-12-16",
         "downloads_30d": null,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-11-07:2026-12-06/dsh-infinite-gen-5",
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-17:2026-12-16/dsh-infinite-gen-5",
         "error": "HTTP 404",
         "publication": {
             "first_published_at": null,
-            "captured_at": "2026-12-07T06:43:32.995Z",
+            "captured_at": "2026-12-17T12:21:53.800Z",
             "source_url": "https://registry.npmjs.org/dsh-infinite-gen-5",
             "error": "HTTP 404",
             "latest_version": null,

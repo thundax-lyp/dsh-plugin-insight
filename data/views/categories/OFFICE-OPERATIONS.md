@@ -27,6 +27,7 @@
 | [DSH DingTalk](#plugin-1340650048-root) | 把钉钉消息连接到 DeepSeek Harness，可用聊天机器人接收任务并返回模型答复。 | [Q04](../../plugins/dingtalk-real-ai--dsh-dingtalk/INSIGHT.md#research-q04) 当前观察一个个人测试聊天，权限、工作区和回复均能对照才考虑继续。 |
 | [DSH Files](#plugin-1333699356-root) | 在 DSH 内查找和引用已上传附件，通过宿主文件系统抽取常见办公文档的文字。 | [Q04](../../plugins/taxueseek--dsh-files/INSIGHT.md#research-q04) 在单用户测试 profile 用公开文字 PDF 验证检索、引用和按页抽取。 |
 | [DSH Generative UI](#plugin-1340581082-root) | 让回复中的 TSX 成为内联交互界面或持续画布 | [Q04](../../plugins/mindlab-research--dsh-generative-ui/INSIGHT.md#research-q04) 以隔离 Web profile 装固定版本，首先试不导入外部依赖的纯 React 计算卡。 |
+| [DSH IM](#plugin-1334561781-root) | 把飞书等消息渠道接入 DSH，管理目标、投递和同步。 | 先验证一条完整往返。 |
 | [DSH Notes Export](#plugin-1182135360-dsh-plugin) | 把整理后的对话导出为工作区便签，或通过演示服务渲染为图片。 | [Q04](../../plugins/zhaoolee--notes--dsh-plugin/INSIGHT.md#research-q04) 建议已有可信便签服务的用户先用非敏感短文本核实目的地、内容与结果；超时后先回查再决定是否重试。 |
 | [DSH Office](#plugin-1334182694-root) | 为 DSH 提供表格、PDF、PPTX 和 DOCX 文件工具，包含生成、读取、部分编辑及公式检查。 | 先在新目录用小表和短报告试用，保留原件，指定output_path并检查实际文件与页面；公式检查不写回缓存。 |
 | [DSH Office](#plugin-1404250132-root) | 在 Windows 的原生 Word、Excel 与 PowerPoint 中读取、编辑、渲染和保存当前文档。 | [Q04](../../plugins/copylee711--dsh-office/INSIGHT.md#research-q04) 用副本文稿核对连续与每页编号、批次部分失败和保存。 |
@@ -47,7 +48,6 @@
 | [dsh-feishu](#plugin-1418842530-root) | 以应用或用户身份把飞书主要办公 API 接入 DSH。 | 建议观察。 |
 | [dsh-feishu-bot](#plugin-1346023250-root) | 通过飞书WebSocket操作DSH项目与会话，支持扫码绑定、聊天审批和完成通知。 | 观察，受信owner/允许群与最低权限Profile，审批/广播分别明确，未知投递不重放任务。 |
 | [dsh-file-handover](#plugin-1422380986-root) | 将本地文件路径填入Windows原生文件框，按Win32/UIA/剪贴板回读并可确认，返回候选与动作记录。 | 先观察，单可见框probe+click=false人工核对。 |
-| [dsh-im](#plugin-1334561781-root) | 将飞书、微信、Telegram 等消息渠道接入 DSH 工作区，提供机器人管理、会话绑定与回复投递。 | 先用已有权限的隔离机器人提交一条无敏感查询，核对绑定、最终应答和接收会话。 |
 | [dsh-invoice-tools](#plugin-1344714819-root) | 本地抽取电子发票PDF的XML/文本字段并作算术核对，汇总类别与重复提示，生成Markdown或xlsx.b64。 | 先观察；无敏感样票对照可继续研究，正式草稿也需显式files与原票复核，不把high或勾稽通过当放行。 |
 | [dsh-lark-link](#plugin-1333470417-root) | DSH原生飞书/Lark桥，组合会话Agent、卡片、入站重放/出站队列及媒体回传。 | [Q06](../../plugins/amlyczz--dsh-lark-link/INSIGHT.md#research-q06)观察；所有入口/实际只读/回放副作用未核前不接真实群或生产目录，未知回官方Web和人工对账。 |
 | [dsh-mac-companion](#plugin-1384810483-root) | 通过 Mac Companion 在 DSH 发通知、运行 Shortcuts 和读写剪贴板。 | [Q03](../../plugins/173787247--dsh-mac-companion/INSIGHT.md#research-q03) 仅用隔离 Mac 和无敏感通知开始，执行状态不明时回本机。 |
@@ -78,6 +78,7 @@
 | [ListForm](#plugin-1250331148-root) | 为 DSH 提供台账录入、筛选、汇总和附件登记的 Skill，数据由本地 Python 脚本保存。 | [Q03](../../plugins/kobenfang--listform/INSIGHT.md#research-q03) 只用可丢弃数据，看到报表与原条目不符时回到表格。 |
 | [NocoBase](#plugin-306829688-root) | 用于构建、运行和持续演进业务系统的开源应用平台，提供权限、工作流及 Agent 集成。 | [Q04](../../plugins/nocobase--nocobase/INSIGHT.md#research-q04) 先隔离 runner 和样本仓库，核查实际权限、模型和受控网络。 |
 | [Plugin Session Export](#plugin-1333152408-packages-plugins-plugin-session-export) | 把 DSH live 会话投影为可读 Markdown 或自包含 HTML，并可隐藏工具参数结果 | [Q04](../../plugins/whyihaveyou--dsh-suite--packages-plugins-plugin-session-export/INSIGHT.md#research-q04) 建议个人去敏单会话有限试用，写新目录并对JSONL核查；mini必须人工审阅后才分享。 |
+| [PPT 创客](#plugin-1355387445-root) | 将演示文稿转为可协作修改的 PPTD 工程，支持导入检查、侧栏改稿、全页质检和 PPTX、PDF 导出。 | 用旧稿副本试改并检查全页报告。 |
 | [Reactive Resume](#plugin-249995750-root) | 独立简历/求职文档应用，以认证MCP/API编辑用户文档、保留版本并生成PDF导出。 | [Q05](../../plugins/reactive-resume--reactive-resume/INSIGHT.md#research-q05)独立账户虚构数据/只读起步，版本+差异核后小写，PDF逐页验；不明退Web和本机已验文档。 |
 | [Recruiting Copilot](#plugin-1294614772-root) | 将招聘 Skill、平台浏览器观察和本地招聘看板接入 DSH。 | [Q03](../../plugins/viy1204--recruiting-copilot/INSIGHT.md#research-q03) 先用独立工作区。 |
 | [Smart Charts](#plugin-1339549394-root) | 在 DeepSeek Harness 中根据 CSV、Excel 或 JSON 生成互动 ECharts 图表。 | 用非敏感样表对照已知总值、绘图结果及逐项警告；有歧义回人工透视。 |
@@ -331,6 +332,22 @@
 > **建议**：[Q05](../../plugins/mindlab-research--dsh-generative-ui/INSIGHT.md#research-q05) 交互面板可减少重新询问参数的轮数。
 
 [查看完整分析](../../plugins/mindlab-research--dsh-generative-ui/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1334561781-root"></a>
+
+## [DSH IM](../../plugins/xmanrui--dsh-im/INSIGHT.md)
+
+[![GitHub ★ 4,118](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=4%2C118&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/xmanrui/dsh-im) [![npm 30d 98,359](https://img.shields.io/static/v1?label=npm+30d&message=98%2C359&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@xmanrui/dsh-im) [![最新发布 2026-12-15](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-15&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@xmanrui/dsh-im)
+
+> **用途**：在飞书里跟进任务并核实收件。[Q01](../../plugins/xmanrui--dsh-im/INSIGHT.md#research-q01)
+
+> **亮点**：统一管理机器人和目标，并在交互时按生产策略检查操作人。[Q01](../../plugins/xmanrui--dsh-im/INSIGHT.md#research-q01)
+
+> **思考**：卡片派发后超时仍可能已送达，附件清理也可能独立停用。[Q02](../../plugins/xmanrui--dsh-im/INSIGHT.md#research-q02)
+
+> **建议**：把目标与平台编号一起交班或能减少重复投递。[Q03](../../plugins/xmanrui--dsh-im/INSIGHT.md#research-q03)
+
+[查看完整分析](../../plugins/xmanrui--dsh-im/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1182135360-dsh-plugin"></a>
 
@@ -651,22 +668,6 @@
 > **建议**：研究目标租约、精确路径集合与应用回执，拒多候选并限制全局输入，比较误投/重复确认。当前未验证。详见[Q05](../../plugins/7gzgn--dsh-file-handover/INSIGHT.md#research-q05)。
 
 [查看完整分析](../../plugins/7gzgn--dsh-file-handover/INSIGHT.md) · [返回表格](#category-index)
-
-<a id="plugin-1334561781-root"></a>
-
-## [dsh-im](../../plugins/xmanrui--dsh-im/INSIGHT.md)
-
-[![GitHub ★ 3,998](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=3%2C998&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/xmanrui/dsh-im) [![npm 30d 98,665](https://img.shields.io/static/v1?label=npm+30d&message=98%2C665&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@xmanrui/dsh-im) [![最新发布 2026-12-05](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-05&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@xmanrui/dsh-im)
-
-> **用途**：离开 DSH 桌面界面的操作者，可以在获准的机器人测试对话里提交一条查询，再核对工作区与回复落点。[Q01](../../plugins/xmanrui--dsh-im/INSIGHT.md#research-q01)
-
-> **亮点**：把指定渠道接到 DSH 已有会话并统一管理，对飞书过程与最终回答提供独立呈现，也让未知投递可单独追查。[Q01](../../plugins/xmanrui--dsh-im/INSIGHT.md#research-q01) [Q03](../../plugins/xmanrui--dsh-im/INSIGHT.md#research-q03)
-
-> **思考**：生产飞书按实际已提交策略判定普通入站，与直接 Bridge 测试兼容不同。群历史、引用范围及主动同步目标又是独立边界，必须对照最终消息确实落入预期会话。[Q02](../../plugins/xmanrui--dsh-im/INSIGHT.md#research-q02) [Q04](../../plugins/xmanrui--dsh-im/INSIGHT.md#research-q04)
-
-> **建议**：可为一次操作关联工作区、机器人、对话和平台回执，在断线或改绑后验证是否减少重复投递判断。该设想未验证。[Q04](../../plugins/xmanrui--dsh-im/INSIGHT.md#research-q04)
-
-[查看完整分析](../../plugins/xmanrui--dsh-im/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1344714819-root"></a>
 
@@ -1147,6 +1148,22 @@
 > **建议**：[Q05](../../plugins/whyihaveyou--dsh-suite--packages-plugins-plugin-session-export/INSIGHT.md#research-q05) 未验证的最少字段、授权范围、seq覆盖清单及不覆盖逐项结果契约，以秘密prompt/模型切换/第二项失败反例验收。
 
 [查看完整分析](../../plugins/whyihaveyou--dsh-suite--packages-plugins-plugin-session-export/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1355387445-root"></a>
+
+## [PPT 创客](../../plugins/omsociety--dsh-ppt-maker/INSIGHT.md)
+
+[![GitHub ★ 37](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=37&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/OMSociety/dsh-ppt-maker) [![npm 30d 9,368](https://img.shields.io/static/v1?label=npm+30d&message=9%2C368&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-ppt-maker) [![最新发布 2026-12-13](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-13&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-ppt-maker)
+
+> **用途**：团队接手旧稿，需要模型批改并保留人工复核与交付证据。
+
+> **亮点**：把导入损失、编辑冲突和质检覆盖分别记录，方便多人接手和检查成品。[Q01](../../plugins/omsociety--dsh-ppt-maker/INSIGHT.md#research-q01) [Q02](../../plugins/omsociety--dsh-ppt-maker/INSIGHT.md#research-q02)
+
+> **思考**：导出能跳过质检，结构回读也不能证明版式正确。PDF 失败时 PPTX 可能已写入。[Q02](../../plugins/omsociety--dsh-ppt-maker/INSIGHT.md#research-q02) [Q03](../../plugins/omsociety--dsh-ppt-maker/INSIGHT.md#research-q03)
+
+> **建议**：将导入异常对应到成品页，比较查漏时间与遗漏对象数。[Q04](../../plugins/omsociety--dsh-ppt-maker/INSIGHT.md#research-q04)
+
+[查看完整分析](../../plugins/omsociety--dsh-ppt-maker/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-249995750-root"></a>
 

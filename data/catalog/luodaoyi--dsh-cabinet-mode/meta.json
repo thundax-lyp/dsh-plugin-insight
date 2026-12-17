@@ -1,0 +1,54 @@
+{
+    "repository": "luodaoyi/dsh-cabinet-mode",
+    "repository_id": 1438297143,
+    "captured_at": "2026-12-17T12:21:53.800Z",
+    "window_start": "2026-11-17T12:21:53.800Z",
+    "stars": 40,
+    "pushed_at": "2026-12-15T11:49:23Z",
+    "issues": {
+        "open": 2,
+        "closed": 0,
+        "created_30d": 1,
+        "closed_30d": null,
+        "updated_30d": null
+    },
+    "errors": [
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Aluodaoyi%2Fdsh-cabinet-mode%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-17T12%3A21%3A53.800Z..2026-12-17T12%3A21%3A53.800Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 14B0:14830B:2F1BC67:87700F5:6B23D4DC and timestamp 2026-12-17 12:26:04 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Aluodaoyi%2Fdsh-cabinet-mode%20is%3Aissue%20updated%3A2026-11-17T12%3A21%3A53.800Z..2026-12-17T12%3A21%3A53.800Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 14DA:170608:2D1222D:81ADA4C:6B23D4DD and timestamp 2026-12-17 12:26:06 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-17T10:35:41.342Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "faa2a7e6021bc8c89df41a8038204d6ad16a8d16",
+        "blob_sha": "f479b24a8a5e8800f413e36245e470a339254fe0",
+        "errors_blob_sha": "37b576cb124fd655ca9c63eb3ca5944650bce95c",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-cabinet-mode",
+        "captured_at": "2026-12-16T17:19:20.912Z",
+        "window_start": "2026-11-16",
+        "window_end": "2026-12-15",
+        "downloads_30d": 3101,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-16:2026-12-15/dsh-cabinet-mode",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-11-03T14:25:46.700Z",
+            "captured_at": "2026-12-16T17:19:20.912Z",
+            "source_url": "https://registry.npmjs.org/dsh-cabinet-mode",
+            "error": null,
+            "latest_version": "0.10.0",
+            "latest_published_at": "2026-12-15T11:49:16.469Z",
+            "latest_error": null
+        }
+    }
+}

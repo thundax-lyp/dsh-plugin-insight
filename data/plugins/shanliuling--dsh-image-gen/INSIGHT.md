@@ -1,18 +1,18 @@
-# dsh-image-gen
+# DSH Image Gen
 
 [返回分类](../../views/categories/CONTENT-CREATION.md) · [返回首页](../../../README.md)
 
-源码版本：[9477ad9](https://github.com/shanliuling/dsh-image-gen/tree/9477ad91c17036e33c696ee736f97fabdc05d056)
+源码版本：[1386e95](https://github.com/shanliuling/dsh-image-gen/tree/1386e951c4b3a3cbb2aad7950470bea9107cfc4f)
 
 <!-- BEGIN META -->
-[![GitHub ★ 2,033](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=2%2C033&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/shanliuling/dsh-image-gen) [![npm 30d 92,424](https://img.shields.io/static/v1?label=npm+30d&message=92%2C424&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-image-gen) [![最新发布 2026-12-04](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-04&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-image-gen)
+[![GitHub ★ 2,149](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=2%2C149&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/shanliuling/dsh-image-gen) [![npm 30d 92,723](https://img.shields.io/static/v1?label=npm+30d&message=92%2C723&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-image-gen) [![最新发布 2026-12-14](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-14&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-image-gen)
 <!-- END META -->
 
-> **功能**：在 DSH 会话中调用图像生成和编辑渠道，生成附件、管理输出并可将文件保存到工作区。
+> **功能**：在 DSH 会话生成配图，借助画布局部重绘，并将已保存的文件登记到宿主交付列表。
 
-> **亮点**：[Q01](#research-q01) 将逐项图片和结果送到原会话，[Q02](#research-q02) 提供供应商级传输选择。
+> **亮点**：将选区合成与会话内文件登记接在一起，便于复查修改范围和交付位置。[Q02](#research-q02) [Q03](#research-q03)
 
-> **主要限制**：[Q02](#research-q02) 的本机超时无法证明供应商取消。[Q03](#research-q03) 的尺寸参数需按文件核对。
+> **主要限制**：附件可见不保证写盘和登记完成，本机超时也不能证明远端取消。[Q03](#research-q03) [Q04](#research-q04)
 
 **本文目录**
 
@@ -26,10 +26,10 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 同一会话的多条提示怎样交付成可查证的独立图片？](#detail-section-11)
-  - [Q02 · 按供应商设置传输后，失败与异步任务应怎样归因？](#detail-section-12)
-  - [Q03 · 比例、SVG 与分层产物各应该验证什么？](#detail-section-13)
-  - [Q04 · 怎样判断多渠道是否比原服务页面更值得？](#detail-section-14)
+  - [Q01 · 要改已有配图的一小块，应从哪里开始？](#detail-section-11)
+  - [Q02 · 画布外圈不变靠模型听指令吗？](#detail-section-12)
+  - [Q03 · 会话里有图，为什么交付列表仍可能为空？](#detail-section-13)
+  - [Q04 · 比直接使用服务商界面多了什么，超时后如何处理？](#detail-section-14)
 
 <a id="detail-section-1"></a>
 
@@ -39,9 +39,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：适合已经有允许渠道、需要在 DSH 会话内补充配图并核对交付的创作者。
+> **用途**：内容编辑需要只改配图局部，保留周边细节并把结果交给下游。
 
-直接在供应商网页下载有熟悉的原始回执；会话内工具减少交接操作，但要复核具体渠道。
+服务商页面可以直接生图，局部合成与文件转存可能需单独处理。
 
 <a id="detail-section-3"></a>
 
@@ -50,60 +50,63 @@
 #### 能力
 
 | 能力 | 主要用途 | 使用条件与边界 |
-|---|---|---|
-| 单项与批量生图 | 保存每项配图与结果 | 实际渠道与尺寸需核对 |
-| 供应商级传输 | 区分各渠道网络条件 | 严格下载有独立限制 |
-| 附件与保存 | 回查会话与本地文件 | 保存错误不代表未生成 |
+| --- | --- | --- |
+| 模型工具 | 生成与编辑 | 取决于渠道 |
+| 界面 | 画布圈选 | 依赖客户端 |
+| 事件监听 | 写入交付列表 | 需保存路径 |
 
 #### 启动与依赖
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
-|---|---|---|---|
-| 兼容 DSH 宿主和工具服务 | 必需 | 注册并呈现结果 | 退回原服务 |
-| 已授权的生成渠道 | 按模型 | 取得附件与输出 | 保持未使用 |
+| --- | --- | --- | --- |
+| DSH 及附件服务 | 必需 | 保存对话图片 | 交付中断 |
+| 支持编辑的渠道 | 重绘需要 | 生成修改结果 | 换渠道或人工修改 |
+| 画布许可 | 部分 HTTPS 部署 | 渲染画布 | 先核实授权 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
-|---|---|---|
-| 选渠道 | 用户核对授权与传输 | 能确认数据流向 |
-| 核结果 | 检查附件与原文件 | 不确定时先查任务和账单 |
+| --- | --- | --- |
+| 选图 | 编辑确认来源 | 锁定原图 |
+| 重绘 | 画出修改区域 | 核对外圈差异 |
+| 交付 | 检查路径和事件 | 缺失时查附件 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
-|---|---|---|---|
-| 首次 | 已批准账号或本机模型 | 复核渠道与凭据 | 用时未知 |
-| 持续与恢复 | 生成费用及保存空间 | 核对失败、附件与账单 | 单件成本未知 |
+| --- | --- | --- | --- |
+| 准备 | 许可成本未知 | 配置渠道 | 耗时未测 |
+| 生成 | 按服务计费金额未知 | 复查画质 | 响应时间不定 |
+| 异常 | 可能已计费 | 先核账再补发 | 处理耗时未知 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
-|---|---|---|
-| 会话交付 | 附件与保存独立可查 | 实际成功率 |
-| 传输设置 | 各供应商可独立选择 | 网络兼容与实际收费 |
+| --- | --- | --- |
+| 合成 | 零权重保留原像素 | 实际画质 |
+| 交付 | 可按路径登记 | 宿主兼容程度 |
 
-> **思考**：[Q02](#research-q02) 的本机超时无法证明供应商取消。[Q03](#research-q03) 的尺寸参数需按文件核对。
+> **思考**：附件可见不保证写盘和登记完成，本机超时也不能证明远端取消。[Q03](#research-q03) [Q04](#research-q04)
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q01](#research-q01) 将逐项图片和结果送到原会话，[Q02](#research-q02) 提供供应商级传输选择。
+> **亮点**：将选区合成与会话内文件登记接在一起，便于复查修改范围和交付位置。[Q02](#research-q02) [Q03](#research-q03)
 
-[Q02](#research-q02) 传输作用域局限于单供应商，[Q03](#research-q03) 区分实际输出与输入参数。
+遮罩混合对尺寸有硬条件，交付记录还依赖宿主轮次事件。[Q02](#research-q02) [Q03](#research-q03)
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-[Q02](#research-q02) 的本机超时无法证明供应商取消。[Q03](#research-q03) 的尺寸参数需按文件核对。
+附件可见不保证写盘和登记完成，本机超时也不能证明远端取消。[Q03](#research-q03) [Q04](#research-q04)
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-[Q04](#research-q04) 用少量非敏感提示验证，不从目录显示推定模型已获授权。
+先拿授权样图核对范围与路径，遇到超时先核账，必要时退回服务商界面。[Q04](#research-q04)
 
 <a id="detail-section-7"></a>
 
@@ -111,18 +114,18 @@
 
 **核查状态**：已检查源码。
 
-已核查固定源码，运行质量、实际结算、代理兼容和恢复结果未执行。
+已核对合成和登记源码，未调用模型或比较实际图片。
 
-- 已检查：作者 README、包清单、源码路径 README.md、cordis.patch.yml、package.json、src/channel-model-discovery.ts、src/client/index.tsx、src/index.ts、src/provider-transport.ts、src/seedream-layers.ts、tsdown.config.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 src/index.ts、src/client/index.tsx、README.md、src/client/tl/canvas-erase.tsx、src/client/mask-composite.ts、src/deliverables.ts、src/generation-timeout.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：检查固定根包生图、供应商传输、结果保存和部分模型目录。未运行生成。
-- 下一步：用经批准渠道比较公开素材，独立核对像素、附件及账单。
+- 边界：关注局部编辑和光栅交付，未覆盖各供应商协议。
+- 下一步：比对输出尺寸、遮罩外像素、附件编号与工作区文件。
 
 **分析版本**
 
 - **仓库**：[shanliuling/dsh-image-gen](https://github.com/shanliuling/dsh-image-gen)
-- **版本号**：0.12.6（[固定提交 9477ad9](https://github.com/shanliuling/dsh-image-gen/tree/9477ad91c17036e33c696ee736f97fabdc05d056)）
-- **版本日期**：2026-12-04（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：0.13.0（[固定提交 1386e95](https://github.com/shanliuling/dsh-image-gen/tree/1386e951c4b3a3cbb2aad7950470bea9107cfc4f)）
+- **版本日期**：2026-12-15（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -130,9 +133,9 @@
 
 <a id="innovation"></a>
 
-[Q04](#research-q04) 提出按提示、远端任务和本机文件分别留回执，验证能否减少重复提交。
+并列远端任务、附件和保存状态，观察重复计费与遗漏文件次数。[Q04](#research-q04)
 
-用经批准渠道比较公开素材，独立核对像素、附件及账单。
+比对输出尺寸、遮罩外像素、附件编号与工作区文件。
 
 <a id="detail-section-9"></a>
 
@@ -145,50 +148,47 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 8 | 1244 | — | — | 17583 |
+| .md | source | 8 | 1262 | — | — | 18521 |
 | .mjs | source | 4 | 285 | 243 | 26 | — |
 | .mjs | example | 2 | 351 | 328 | 27 | — |
-| .ts | source | 100 | 20165 | 15944 | 3024 | — |
-| .tsx | source | 21 | 11864 | 10244 | 980 | — |
-| .ts | test | 93 | 18039 | 15938 | 793 | — |
+| .ts | source | 105 | 22087 | 17511 | 3233 | — |
+| .tsx | source | 22 | 13426 | 11694 | 1017 | — |
+| .ts | test | 102 | 20824 | 18452 | 847 | — |
 | .ts | example | 1 | 18 | 13 | 4 | — |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 7](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=7&color=737b86&logo=github)](https://github.com/shanliuling/dsh-image-gen/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 37](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=37&color=737b86&logo=github)](https://github.com/shanliuling/dsh-image-gen/issues?q=is%3Aissue+created%3A2026-11-07T02%3A09%3A08.030Z..2026-12-07T02%3A09%3A08.030Z) [![近30天关闭 44](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=44&color=737b86&logo=github)](https://github.com/shanliuling/dsh-image-gen/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-07T02%3A09%3A08.030Z..2026-12-07T02%3A09%3A08.030Z)
+[![Issue 未关闭 9](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=9&color=737b86&logo=github)](https://github.com/shanliuling/dsh-image-gen/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 36](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=36&color=737b86&logo=github)](https://github.com/shanliuling/dsh-image-gen/issues?q=is%3Aissue+created%3A2026-11-17T12%3A21%3A53.800Z..2026-12-17T12%3A21%3A53.800Z) [![近30天关闭 35](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=35&color=737b86&logo=github)](https://github.com/shanliuling/dsh-image-gen/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-17T12%3A21%3A53.800Z..2026-12-17T12%3A21%3A53.800Z)
 
 
 
-统计日期：2026-12-07。
+统计日期：2026-12-17。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：DSH 内容创作者如何验证每组配图的渠道、尺寸、保存状态及失败恢复？
+**插件研究总目标**：用 DSH 局部修改配图后，怎样确认范围、文件与费用？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 同一会话的多条提示怎样交付成可查证的独立图片？
+### Q01 · 要改已有配图的一小块，应从哪里开始？
 
-**研究主题**：场景与需求、功能与机制、贡献与相对优势
+**研究主题**：场景与需求、依赖、兼容与流程、功能与机制
 
 #### 完整回答
 
-在 DSH 写文章或准备讲义的用户可把多条已授权提示交给生图工具，并在同会话获得附件或保存位置。宿主按输入顺序逐条生成，某项失败可记录而不抹掉其余成功项；取消时应对照哪些条目还未开始。合格结果是每张图能对回提示、实际格式和必要的文件位置。相较逐项打开供应商网页，聚合交付减少切换，但需核对本轮实际供应商及其可用模型。
+插件分别注册生成和编辑工具，后者允许选会话附件、工作区文件或画布选区。先锁定原图和选区，再确认渠道支持图片编辑，避免把新图生成当作局部修改。会话面板依赖宿主插槽，作者另提醒非本机 HTTPS 部署要检查画布许可。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/index.ts:688-716](https://github.com/shanliuling/dsh-image-gen/blob/9477ad91c17036e33c696ee736f97fabdc05d056/src/index.ts#L688-L716)
+**依据 1 · 源码核查**：[src/index.ts:695-699](https://github.com/shanliuling/dsh-image-gen/blob/1386e951c4b3a3cbb2aad7950470bea9107cfc4f/src/index.ts#L695-L699)
 
-宿主注册单项与批量工具，批量语义明确。
-
-<details>
-<summary>查看原文（29行）</summary>
+生成工具定义
 
 ```text
   ctx.tools.register(defineTool({
@@ -196,110 +196,201 @@
     description: 'Generate a new image with the configured provider. Use when the user asks to create or draw a new image; use edit_image instead when they want to change an existing image. Give a complete visual prompt including subject, composition, style, lighting, and any exact text that should appear. The optional provider/model arguments switch provider or model for this call only when the user asks for a specific one. A successful image is attached directly to the conversation and may also be saved under the session workspace. Do not call read, glob, or other tools to locate or verify the image.',
     parameters: {
       prompt: { type: 'string', required: true, description: 'Complete description of the image to generate.' },
-      provider: { type: 'string', enum: ['google', 'openai', 'openai-compat', 'seedream', 'dashscope', 'xai', 'zhipu', 'comfyui', 'chatgpt-sub', 'grok-sub', 'google-sub'], description: 'OMIT unless the user explicitly requests a specific image provider. Omission uses the saved default; never guess a channel or fill this with an empty string. chatgpt-sub, grok-sub, and google-sub use logged-in subscription accounts instead of API keys.' },
-      model: { type: 'string', description: 'OMIT unless the user explicitly requests a specific model; omission uses the configured model. Optional override for this call only. Not used by ComfyUI (use workflow instead) nor by the subscription providers (model fixed by the subscription).' },
-      channel: { type: 'string', description: 'Optional configured OpenAI-compatible channel id for this call only. Only meaningful with provider=openai-compat; omit to use the active channel.' },
-      aspect_ratio: { type: 'string', enum: ['1:1', '3:2', '2:3', '4:3', '3:4', '4:5', '5:4', '16:9', '9:16', '21:9'], description: aspectRatioDescription },
-      image_size: { type: 'string', enum: ['1K', '2K', '4K'], description: 'Optional output resolution for Google Gemini, xAI Grok, Grok subscription (1K/2K), or Google subscription (1K/4K). NEVER send this for chatgpt-sub; omit unused fields entirely.' },
-      size: { type: 'string', description: 'Optional dimensions or size tier for OpenAI, Seedream, or DashScope; WIDTHxHEIGHT maps to aspect_ratio for xAI Grok and sets the frame of ComfyUI workflows with {{width}}/{{height}} placeholders. Do not combine with aspect_ratio; omit instead of using an empty string.' },
-      quality: { type: 'string', description: 'Optional generation quality for OpenAI or compatible APIs, independent of pixel size (e.g. auto, low, medium, high). Omit to use the configured default.' },
-      background: { type: 'string', enum: ['auto', 'opaque', 'transparent'], description: 'Optional output background for provider=openai or openai-compat. Use "transparent" only when the user explicitly asks for a transparent PNG / transparent background; omit otherwise. When transparency is requested, pass it instead of generating on a solid background and removing the background yourself.' },
-      workflow: { type: 'string', description: 'Optional name of the ComfyUI workflow to run; omit to use the active workflow from settings. Only meaningful when the ComfyUI provider is selected.' },
-      ...gifToolParameters,
-    },
-    output: imageOutput('Generated'),
-    async execute(args, exec): Promise<GeneratedValue> {
-      return generateSingle(args, exec)
-    },
-    presentResult: (_args, result) => imagePresentation(result),
-  }))
+```
 
+**依据 2 · 源码核查**：[src/index.ts:808-813](https://github.com/shanliuling/dsh-image-gen/blob/1386e951c4b3a3cbb2aad7950470bea9107cfc4f/src/index.ts#L808-L813)
+
+编辑来源约定
+
+```text
   ctx.tools.register(defineTool({
-    name: 'generate_images',
-    description: 'Generate several images in one call, one per prompt, in order. Use for batches, variations, or illustration sets; prefer generate_image for a single image. Every successful image is attached to the conversation and may be saved under the session workspace. Items generate sequentially; a failed item is reported in the failures list and does not abort the rest. The optional provider/model/size arguments apply to every item.',
+    name: 'edit_image',
+    description: 'Edit, combine, or restyle existing images with the configured provider. Images attached inline to the latest human message are already readable DSH attachments even when no workspace file exists. In that case, call edit_image immediately with prompt only (plus output options such as output_format=gif when the user wants an animation); NEVER call read_image, glob, or shell to locate them, and NEVER invent @ paths. All inline images will be used in upload order. For specific older conversation images use source_attachment_id or source_attachment_ids; both canonical sha256: IDs and full bare SHA-256 digests are accepted. For files the user explicitly names in the workspace use source_path or source_paths. For what the user selected or drew on the image-gen workbench canvas (for example a hand-drawn sketch) use source=canvas_selection; canvas_state can verify a selection exists first. Provide exactly one selector field. Without a selector, images from the latest human message take priority; only when that message has no images does editing fall back to the newest conversation image. When the user wants a person, character, or object from the reference images kept as the same identity, write short hard identity-preservation instructions (use the same subject from the references; do not redesign it or synthesize a similar-looking replacement; change only scene, clothing, pose, lighting, style, or composition) instead of long generic appearance descriptions, which make the model replace the subject with a synthesized lookalike.',
     parameters: {
-      prompts: { type: 'array', items: { type: 'string' }, required: true, description: 'Ordered complete prompts; one image is generated per entry (1-10).' },
-      provider: { type: 'string', enum: ['google', 'openai', 'openai-compat', 'seedream', 'dashscope', 'xai', 'zhipu', 'comfyui', 'chatgpt-sub', 'grok-sub', 'google-sub'], description: 'OMIT unless the user explicitly requests a specific image provider. Uses the saved default for all items; never guess a channel or fill unused fields with empty strings.' },
+      prompt: { type: 'string', required: true, description: 'Describe the changes to make while preserving everything else that should remain.' },
+      provider: { type: 'string', enum: ['google', 'openai', 'openai-compat', 'seedream', 'dashscope', 'xai', 'zhipu', 'comfyui', 'chatgpt-sub', 'grok-sub', 'google-sub'], description: 'OMIT unless the user explicitly requests a specific image provider. Omission uses the saved default; never guess a channel or fill this with an empty string. Subscription providers edit through their logged-in accounts.' },
 ```
 
-</details>
+**依据 3 · 源码核查**：[src/client/index.tsx:507-533](https://github.com/shanliuling/dsh-image-gen/blob/1386e951c4b3a3cbb2aad7950470bea9107cfc4f/src/client/index.tsx#L507-L533)
 
-**依据 2 · 源码核查**：[src/index.ts:765-799](https://github.com/shanliuling/dsh-image-gen/blob/9477ad91c17036e33c696ee736f97fabdc05d056/src/index.ts#L765-L799)
-
-逐条处理、保留错误和成功结果。
+会话画布注册
 
 <details>
-<summary>查看原文（35行）</summary>
+<summary>查看原文（27行）</summary>
 
 ```text
-    async execute(args, exec): Promise<BatchGeneratedValue> {
-      if (args.prompts.length === 0) throw new Error('generate_images requires at least one prompt')
-      if (args.prompts.length > 10) throw new Error(`generate_images accepts at most 10 prompts per call (got ${String(args.prompts.length)}); split larger batches into several calls`)
-      const images: BatchGeneratedValue['images'] = []
-      const failures: BatchGeneratedValue['failures'] = []
-      for (const [index, prompt] of args.prompts.entries()) {
-        if (exec.signal.aborted) {
-          failures.push({ index, prompt, error: 'aborted before this image started' })
-          continue
-        }
-        try {
-          const value = await generateSingle({
-            prompt,
-            ...(args.provider !== undefined ? { provider: args.provider } : {}),
-            ...(args.model !== undefined ? { model: args.model } : {}),
-            ...(args.channel !== undefined ? { channel: args.channel } : {}),
-            ...(args.aspect_ratio !== undefined ? { aspect_ratio: args.aspect_ratio } : {}),
-            ...(args.image_size !== undefined ? { image_size: args.image_size } : {}),
-            ...(args.size !== undefined ? { size: args.size } : {}),
-            ...(args.quality !== undefined ? { quality: args.quality } : {}),
-            ...(args.background !== undefined ? { background: args.background } : {}),
-            ...(args.workflow !== undefined ? { workflow: args.workflow } : {}),
-            ...(args.output_format !== undefined ? { output_format: args.output_format } : {}),
-            ...(args.frame_count !== undefined ? { frame_count: args.frame_count } : {}),
-            ...(args.frame_duration_ms !== undefined ? { frame_duration_ms: args.frame_duration_ms } : {}),
-          }, exec)
-          images.push({ ...value, prompt })
-        } catch (error) {
-          failures.push({ index, prompt, error: error instanceof Error ? error.message : String(error) })
-        }
+  // tldraw infinite canvas + generate form + recent list - docks beside it in
+  // the old image-details seat. Two-stage registration, exactly as
+  // ui-sidebar-documentpreview does it: the type into `sidebarRightTabs`, the
+  // body into the keyed seat under the definition's id. Deferred injection
+  // keeps pre-0.1.5 hosts booting: without the service the seat simply never
+  // appears and the conversation-view gallery tab remains the only surface.
+  ;(ctx.inject as unknown as (services: string[], callback: (owner: Context) => void) => void)(
+    ['sidebarRightTabs'],
+    (owner) => {
+      const sidebarTabs = owner.get('sidebarRightTabs') as SidebarRightTabsFace
+      const sidebarTitle = (): string => {
+        const active = locale?.getSnapshot?.()?.active
+        return active?.startsWith('en') ? 'Image Studio' : '图像工作台'
       }
-      return { images, failures }
-    },
-    presentResult: (_args, result) => imagePresentation(result),
-  }))
+      // Stage one - the page type. The guide entry is the only one registered
+      // (the shipped guide declares none), so `defaultSeed` lands every new
+      // sidebar straight onto the studio tab.
+      owner.effect(() => sidebarTabs.register({
+        id: SIDEBAR_STUDIO_TAB_ID,
+        kind: SIDEBAR_STUDIO_TAB_KIND,
+        priority: 'extension',
+        title: () => sidebarTitle(),
+        guide: [{ order: 100, title: () => sidebarTitle() }],
+      }), 'dsh-image-gen: sidebar studio tab type')
+      // Stage two - the body, keyed by the definition id.
+      const ownerRegister = owner.slots.register.bind(owner.slots) as unknown as (options: object, component: unknown) => () => void
+      ;(owner.slots.inject as (key: string, factory: () => () => void) => void)('sidebar.right.pane.tab', () => ownerRegister({
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[src/index.ts:1153-1191](https://github.com/shanliuling/dsh-image-gen/blob/9477ad91c17036e33c696ee736f97fabdc05d056/src/index.ts#L1153-L1191)
+**依据 4 · 作者声明**：[README.md:212-220](https://github.com/shanliuling/dsh-image-gen/blob/1386e951c4b3a3cbb2aad7950470bea9107cfc4f/README.md#L212-L220)
 
-持久化回执独立表达保存失败。
-
-<details>
-<summary>查看原文（39行）</summary>
+作者列出渠道和部署条件
 
 ```text
-async function saveGenerated(
-  ctx: Context,
-  generated: { data: Uint8Array; mediaType: ImageAttachmentRef['mediaType'] | 'image/svg+xml'; seed?: number },
-  provider: ImageProvider,
-  model: string,
-  output: string,
-  config: Config,
-  exec: { agent?: { session: { header: { cwd?: string } } }; signal: AbortSignal },
-  knownRoots?: Set<string>,
-): Promise<GeneratedValue> {
-  if (generated.mediaType === 'image/svg+xml') {
-    if (generated.data.byteLength > ctx.attachments.imageLimits.maxImageBytes) throw new Error('SVG response exceeds the image byte limit')
-    return saveGeneratedSvg({ ...generated, mediaType: 'image/svg+xml' }, provider, model, output, config, exec)
+在无限画布上画草图、摆参考图、圈出要改的地方，然后直接用对话告诉 AI 你想要什么。**Agent 能看到画布上的内容和你当前的选区**，不需要你截图、上传或者描述位置。
+
+- **草图 → 成图**：随手画个轮廓，选中它说「画成卡通角色」。
+- **圈哪改哪**：在已有图片上用画笔圈出局部，说「把这里换成斧头」，Agent 会按圈出的位置修改。模型会重新生成整张图，圈外通常保持一致，但不做保证。
+- **擦除 / 局部重绘**：选中画布上的图片，点「擦除」或「局部重绘」，用红色画笔涂出要改的地方（画一个闭合的圈会自动填满内部）。擦除直接执行；局部重绘再写一句要改成什么。**涂抹范围以外的像素与原图逐字节一致**，结果原位替换，Ctrl+Z 一步回到原图，同时存入图库。需要工作台当前渠道支持图片编辑。
+- **组合参考**：把「最近生成」或图库里的图拖进画布，或点击缩略图上的「发送到画布」，多张一起选中作为参考。同一张历史图片重复导入会自动去重。
+- 每一步结果都留在画布上，随时可以从任意一版继续往下迭代。
+
+> **HTTPS 部署提示**：tldraw 5 在 HTTPS 域名（非 localhost）下按生产环境处理，必须配置有效的 tldraw License Key 才能渲染无限画布。请在插件设置页的「无限画布」区域填写自己的密钥（配置文件字段为 `tldrawLicenseKey`）；未配置时无限画布会在约 5 秒后停止渲染，控制台提示 `No tldraw license key provided!`，其他生图功能不受影响。许可证可在 [tldraw.dev](https://tldraw.dev/get-a-license/trial) 申请（提供 100 天试用）。
+```
+
+<a id="research-q02"></a>
+
+<a id="detail-section-12"></a>
+
+### Q02 · 画布外圈不变靠模型听指令吗？
+
+**研究主题**：功能与机制、工程质量与复用、缺陷与关键质疑
+
+#### 完整回答
+
+画布编辑路径会将处理后的结果和原图按遮罩混合，再编码为 PNG。遮罩外权重为零时逐通道拷贝原像素，内部按权重混合。尺寸不一致时合成函数报错。该约束仅覆盖此合成路径和解码后的像素，不能推到所有对话编辑或文件字节。交付前应比对实际宽高和遮罩外差异。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[src/client/tl/canvas-erase.tsx:790-800](https://github.com/shanliuling/dsh-image-gen/blob/1386e951c4b3a3cbb2aad7950470bea9107cfc4f/src/client/tl/canvas-erase.tsx#L790-L800)
+
+合成并重新编码
+
+<details>
+<summary>查看原文（11行）</summary>
+
+```text
+        const result = await imageDataFromBlob(resultBlob, width, height)
+        signal.throwIfAborted()
+
+        const distance = maskDistance(mask)
+        const radii = defaultBlendRadii(width, height)
+        const corrected = matchBoundaryColor(original, result, distance, radii)
+        const composited = await rgbaToPngBlob({ width, height, data: compositeMasked(original, corrected, blendAlpha(mask, radii)) })
+        const uploaded = await fetch(CANVAS_ASSET_ROUTE, {
+          method: 'POST',
+          credentials: 'same-origin',
+          signal,
+```
+
+</details>
+
+**依据 2 · 源码核查**：[src/client/mask-composite.ts:150-161](https://github.com/shanliuling/dsh-image-gen/blob/1386e951c4b3a3cbb2aad7950470bea9107cfc4f/src/client/mask-composite.ts#L150-L161)
+
+混合权重
+
+<details>
+<summary>查看原文（12行）</summary>
+
+```text
+/** alpha = 0 outside the mask; inside it ramps from 0 at the boundary to 1 after feather pixels, multiplied by the mask coverage byte. */
+export function blendAlpha(mask: MaskPlane, radii: BlendRadii): Float32Array {
+  const inverted = new Uint8Array(mask.data.length)
+  for (let i = 0; i < inverted.length; i += 1) inverted[i] = mask.data[i] === 0 ? 255 : 0
+  const insideDistance = maskDistance({ width: mask.width, height: mask.height, data: inverted })
+  const alpha = new Float32Array(mask.data.length)
+  for (let i = 0; i < mask.data.length; i += 1) {
+    const coverage = mask.data[i]! / 255
+    if (coverage === 0) continue
+    const edge = radii.feather === 0 ? 1 : Math.min(1, insideDistance[i]! / radii.feather)
+    alpha[i] = coverage * edge
   }
+```
+
+</details>
+
+**依据 3 · 源码核查**：[src/client/mask-composite.ts:285-307](https://github.com/shanliuling/dsh-image-gen/blob/1386e951c4b3a3cbb2aad7950470bea9107cfc4f/src/client/mask-composite.ts#L285-L307)
+
+尺寸检查与逐像素处理
+
+<details>
+<summary>查看原文（23行）</summary>
+
+```text
+/** Returns new RGBA bytes. Where alpha === 0 the 4 original bytes are copied verbatim; elsewhere each of the 4 channels (RGB and A alike) = Math.round(a * result + (1 - a) * original). */
+export function compositeMasked(original: RgbaImage, result: RgbaImage, alpha: Float32Array): Uint8ClampedArray {
+  if (original.width !== result.width || original.height !== result.height) {
+    throw new Error('compositeMasked image dimensions differ')
+  }
+  const pixels = original.width * original.height
+  if (alpha.length !== pixels) {
+    throw new Error('compositeMasked alpha length does not match image dimensions')
+  }
+  const output = new Uint8ClampedArray(pixels * 4)
+  for (let byte = 0; byte < output.length; byte += 4) {
+    const a = alpha[byte / 4]!
+    if (a === 0) {
+      output[byte] = original.data[byte]!
+      output[byte + 1] = original.data[byte + 1]!
+      output[byte + 2] = original.data[byte + 2]!
+      output[byte + 3] = original.data[byte + 3]!
+    } else {
+      for (let channel = 0; channel < 4; channel += 1) {
+        const index = byte + channel
+        output[index] = Math.round(a * result.data[index]! + (1 - a) * original.data[index]!)
+      }
+    }
+```
+
+</details>
+
+<a id="research-q03"></a>
+
+<a id="detail-section-13"></a>
+
+### Q03 · 会话里有图，为什么交付列表仍可能为空？
+
+**研究主题**：工程质量与复用、功能与机制、缺陷与关键质疑
+
+#### 完整回答
+
+光栅图先按宿主支持的媒体类型保存附件。禁用工作区保存或没有工作目录时直接返回，普通写盘失败会保留错误。交付模块只收集有保存路径的结果，还要求宿主提供轮次边界，并在工具成功后追加记录。事件写入失败仅记录警告。应分别查附件、路径和交付列表。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[src/index.ts:1192-1217](https://github.com/shanliuling/dsh-image-gen/blob/1386e951c4b3a3cbb2aad7950470bea9107cfc4f/src/index.ts#L1192-L1217)
+
+先保存附件再尝试写盘
+
+<details>
+<summary>查看原文（26行）</summary>
+
+```text
   const raster = { ...generated, mediaType: generated.mediaType as ImageAttachmentRef['mediaType'] }
   if (!ctx.attachments.imageLimits.mediaTypes.includes(raster.mediaType)) throw new Error(`This DSH deployment does not accept ${raster.mediaType} generated images`)
   const attachment = await ctx.attachments.saveImage({ data: raster.data, mediaType: raster.mediaType, name: 'generated-image' })
   const animation = animationOf(raster)
   // Kept before the workspace step so a result without a file (or a disabled
-  // workspace) still carries the animation the card plays.
-  const original = await keepGifOriginal(vaultConfigOf(config), raster, attachment, message => { ctx.logger.warn(message) })
+  // workspace) still carries animation or explicitly requested original bytes.
+  const original = await keepGeneratedOriginal(vaultConfigOf(config), raster, attachment, requestedMediaType, message => { ctx.logger.warn(message) })
   const value: GeneratedValue = {
     attachment, provider, model, output,
     ...(typeof generated.seed === 'number' ? { seed: generated.seed } : {}),
@@ -317,351 +408,153 @@ async function saveGenerated(
     ctx.logger.warn(`dsh-image-gen: failed to save image to workspace: ${error instanceof Error ? error.message : String(error)}`)
     value.saveError = error instanceof Error ? error.message : String(error)
   }
+  deliverableNote?.(exec, [value], [prompt])
   return value
 ```
 
 </details>
 
-#### 缺口
+**依据 2 · 源码核查**：[src/deliverables.ts:52-70](https://github.com/shanliuling/dsh-image-gen/blob/1386e951c4b3a3cbb2aad7950470bea9107cfc4f/src/deliverables.ts#L52-L70)
 
-- 没有实际批量生成和 DSH 附件回读结果。
-  **影响**：不能确认交付耗时和相同条件下成功率。
-  **进一步探讨**：使用批准渠道的两份非敏感样例逐张回查。
-
-<a id="research-q02"></a>
-
-<a id="detail-section-12"></a>
-
-### Q02 · 按供应商设置传输后，失败与异步任务应怎样归因？
-
-**研究主题**：功能与机制、依赖、兼容与流程、缺陷与关键质疑
-
-#### 完整回答
-
-新版为供应商选择继承、直连或独立代理，通过请求专用传输实施，不改写全局默认。模型发现和部分生成链路共用相应规则，已配置不意味连接可达。严格下载校验要求按自身约束验证目的地，与供应商代理不兼容时直接报错，不应为绕过错误降低保护。兼容渠道接受异步任务后仍有状态查询和取回结果；本机不再等待、用户取消或连接错误不能证明供应商未执行或未收费。只缺保存路径时应优先找已生成附件。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[src/provider-transport.ts:57-74](https://github.com/shanliuling/dsh-image-gen/blob/9477ad91c17036e33c696ee736f97fabdc05d056/src/provider-transport.ts#L57-L74)
-
-各供应商传输方式互相独立，严格下载明确拒绝不兼容组合。
+按轮次收集路径
 
 <details>
-<summary>查看原文（18行）</summary>
+<summary>查看原文（19行）</summary>
 
 ```text
-export function providerTransport(settings: ProviderProxySettings | undefined, provider: ImageProvider): ProviderTransport | undefined {
-  const rule = settings?.[provider]
-  if (rule === undefined || rule.mode === 'inherit') return undefined
-  if (rule.mode !== 'direct' && rule.mode !== 'proxy') throw new Error('Invalid image provider proxy mode')
-  const url = rule.mode === 'proxy' ? parseProxyEndpoint(rule.url ?? '') : undefined
-  return {
-    proxied: url !== undefined,
-    fetch: (resource, init) => {
-      // Node's fetch accepts the Undici extension but DOM RequestInit omits it.
-      const options: RequestInit & { dispatcher: Dispatcher } = { ...init, dispatcher: url === undefined ? direct : proxyAgent(url) }
-      return globalThis.fetch(resource, options)
-    },
-  }
-}
-
-/** Strict downloads pin a validated destination using node:https, which cannot use these dispatchers. */
-export function assertStrictDownloadTransport(transport: ProviderTransport | undefined): void {
-  if (transport?.proxied) throw new Error('Strict image downloads cannot use a provider proxy. Select Direct (or Inherit) for this provider, or use an inline image response if supported.')
-```
-
-</details>
-
-**依据 2 · 源码核查**：[src/index.ts:535-554](https://github.com/shanliuling/dsh-image-gen/blob/9477ad91c17036e33c696ee736f97fabdc05d056/src/index.ts#L535-L554)
-
-生成入口读取当前供应商及专用传输。
-
-<details>
-<summary>查看原文（20行）</summary>
-
-```text
-  const generateSingle = async (rawArgs: SingleGenerationArgs, exec: { agent?: { session: { header: { cwd?: string } } }; signal: AbortSignal }): Promise<GeneratedValue> => {
-    const cleaned = cleanImageToolArgs(rawArgs)
-    const requestConfig = configForToolCall(current(), providerOverrideOf(cleaned.provider), cleaned.channel)
-    const active = resolveProvider(withProviderOverrides(requestConfig, providerOverrideOf(cleaned.provider), cleaned.model))
-    const transport = providerTransport(requestConfig.providerProxies, active.provider)
-    const args = dropForeignOutputFields(cleaned, active.provider)
-    assertGifProvider(args, active.provider)
-    if (args.background !== undefined) {
-      if (args.background !== 'auto' && args.background !== 'opaque' && args.background !== 'transparent') throw new Error('background must be "auto", "opaque" or "transparent"')
-      if (active.provider !== 'openai' && active.provider !== 'openai-compat') throw new Error('background is only supported with provider=openai or openai-compat')
+    const files = values.flatMap((value, index) => {
+      if (typeof value.savedTo !== 'string' || value.savedTo.length === 0) return []
+      const description = deliveryText(prompts[index])
+      return [{ path: value.savedTo, ...(description === undefined ? {} : { description }) }]
+    })
+    if (files.length === 0 || exec.agent === undefined || typeof ctx.get !== 'function') return
+    const agents = ctx.get('agents') as AgentsFace | undefined
+    if (typeof agents?.turnBoundaryOf !== 'function') return
+    if (typeof (exec.agent.session as { append?: unknown }).append !== 'function') return
+    const session = exec.agent.session as DeliverableSession
+    const boundary = agents.turnBoundaryOf(session)
+    if (boundary === undefined || boundary.openTurnStartSeq === null) return
+    const current = pending.get(exec)
+    if (current === undefined) {
+      pending.set(exec, { session, turn: boundary.lastTurn, callId: exec.callId, files })
+      return
     }
-    if (active.provider === 'comfyui') {
-      const workflow = selectComfyUIWorkflow(active, args.workflow)
-      const slots = comfyUIWorkflowSlots(workflow.json)
-      assertImageCount(slots.images, 0)
-      const frame = comfyUIFrame(workflow.name, slots, args)
-      const generated = await generateComfyUIImage({
-        baseURL: active.baseURL,
-        transport, workflowJson: workflow.json,
-        prompt: mergeComfyUIPrompt(workflow.presetPrompt, args.prompt),
+    for (const file of files) {
+      if (!current.files.some(existing => existing.path === file.path)) current.files.push(file)
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[src/index.ts:655-674](https://github.com/shanliuling/dsh-image-gen/blob/9477ad91c17036e33c696ee736f97fabdc05d056/src/index.ts#L655-L674)
+**依据 3 · 源码核查**：[src/deliverables.ts:74-85](https://github.com/shanliuling/dsh-image-gen/blob/1386e951c4b3a3cbb2aad7950470bea9107cfc4f/src/deliverables.ts#L74-L85)
 
-特定异步格式进入长等待的任务路径。
-
-<details>
-<summary>查看原文（20行）</summary>
-
-```text
-    const asyncTask = active.provider === 'openai-compat' && active.editFormat === 'modelscopeAsync'
-    const generated = await runCloud(signal => generateOpenAICompatibleImage({
-      transport,
-      strictImageDownloads: requestConfig.strictImageDownloads === true,
-      provider: active.provider,
-      apiKey: credential,
-      baseURL: active.baseURL,
-      model: active.model,
-      prompt: args.prompt,
-      maxBytes: ctx.attachments.imageLimits.maxImageBytes,
-      signal,
-      ...(size === undefined ? {} : { size }),
-      ...(quality === undefined ? {} : { quality }),
-      ...(extraBody === undefined ? {} : { extraBody }),
-      ...(arkOptions === undefined ? {} : { arkOptions }),
-      // The ModelScope async format also switches generation to the task flow (#140).
-      ...(asyncTask ? { asyncImages: true } : {}),
-      // A polled task can run for minutes, so it gets the long default timeout like a GIF.
-    }), gifRequested || asyncTask)
-    // Report what the provider actually delivered: a relay that ignores
-```
-
-</details>
-
-**依据 4 · 源码核查**：[src/client/index.tsx:1970-1993](https://github.com/shanliuling/dsh-image-gen/blob/9477ad91c17036e33c696ee736f97fabdc05d056/src/client/index.tsx#L1970-L1993)
-
-设置按供应商保存与显示实际模式。
+成功事件与异常处理
 
 <details>
-<summary>查看原文（24行）</summary>
+<summary>查看原文（12行）</summary>
 
 ```text
-                const draft = proxyDraft(provider)
-                const saved = snapshot.value?.providerProxies?.[provider]
-                const dirty = draft.mode !== (saved?.mode ?? 'inherit') || (draft.mode === 'proxy' && draft.url.trim() !== (saved?.url ?? ''))
-                const message = providerProxyMessages[provider]
-                const label = providerLabels[provider]
-                const change = (patch: Partial<typeof draft>) => {
-                  setProviderProxyDrafts(current => ({ ...current, [provider]: { ...draft, ...patch } }))
-                  setProviderProxyMessages(current => ({ ...current, [provider]: { text: '', error: false } }))
-                }
-                return <form className="dsh-ig-proxy-row" key={provider} data-provider-proxy={provider} noValidate onSubmit={event => { event.preventDefault(); if (!disabled && dirty) void saveProviderProxy(provider) }}>
-                  <div className="dsh-ig-proxy-label">
-                    <span className="dsh-ig-label">{label}</span>
-                    {proxyFilter === 'all' ? <span className={`dsh-ig-badge ${readiness === 'configured' ? 'dsh-ig-badge-ok' : 'dsh-ig-badge-neutral'}`}>{readiness === 'unknown' ? t('badgeUnknown') : proxyFilterLabels[readiness]}</span> : null}
-                  </div>
-                  <div className="dsh-ig-proxy-controls">
-                    <select className="dsh-ig-input dsh-ig-proxy-mode" aria-label={`${label} — ${t('providerProxyMode')}`} value={draft.mode} onChange={event => change({ mode: event.target.value as ProviderProxyMode })} disabled={disabled}>
-                      <option value="inherit">{t('proxyInherit')}</option>
-                      <option value="direct">{t('proxyDirect')}</option>
-                      <option value="proxy">{t('proxyMode')}</option>
-                    </select>
-                    {draft.mode === 'proxy' ? <input className="dsh-ig-input dsh-ig-proxy-url" type="url" aria-label={`${label} — ${t('proxyURL')}`} placeholder="http://127.0.0.1:7890" value={draft.url} onChange={event => change({ url: event.target.value })} disabled={disabled} required /> : null}
-                    <button className="dsh-ig-btn-secondary" type="submit" disabled={disabled || !dirty}>{providerProxyBusy === provider ? t('saving') : t('save')}</button>
-                  </div>
-                  {message?.text ? <p className={`dsh-ig-status dsh-ig-proxy-status${message.error ? ' dsh-ig-status-error' : ''}`} role="status">{message.text}</p> : null}
-```
+  if (typeof ctx.on !== 'function') return { note }
 
-</details>
-
-#### 缺口
-
-- 没有同环境代理连接、严格下载与远端取消结果。
-  **影响**：不能据 UI 状态推断供应商已取消。
-  **进一步探讨**：仅经批准用低风险样例比较供应商正式结果和客户端回执。
-
-<a id="research-q03"></a>
-
-<a id="detail-section-13"></a>
-
-### Q03 · 比例、SVG 与分层产物各应该验证什么？
-
-**研究主题**：工程质量与复用、缺陷与关键质疑
-
-#### 完整回答
-
-固定版新增 DashScope 的比例处理，显式像素尺寸优先，比例不在能力集合则返回错误，其他路由仍要按各自支持范围。填写尺寸目标不等于最终文件达到目标像素。SVG 不按位图尺寸请求，仍按独立格式和大小分支保存。分层提取将成功部分和缺失项写入清单，真实可用要求逐层检查内容和缺席项；母图出现也不意味着完整交付。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[src/index.ts:107-120](https://github.com/shanliuling/dsh-image-gen/blob/9477ad91c17036e33c696ee736f97fabdc05d056/src/index.ts#L107-L120)
-
-DashScope 映射比例及显式尺寸优先原则。
-
-<details>
-<summary>查看原文（14行）</summary>
-
-```text
-const dashScopeRatios = CLOUD_CAPABILITIES.dashscope.ratioOptions.map(option => option.value)
-const aspectRatioDescription = `Optional output aspect ratio for Google Gemini, xAI Grok, subscription channels, and ComfyUI workflows with {{width}}/{{height}} placeholders (about one megapixel). For DashScope, ratios (${dashScopeRatios.join(', ')}) map to 1K-tier pixel dimensions; use size instead for explicit dimensions.`
-
-function dashScopeChatSize(args: { size?: string; aspect_ratio?: string }, fallbackSize: string): string {
-  if (args.size !== undefined) return args.size
-  const ratio = args.aspect_ratio
-  if (ratio === undefined) return fallbackSize
-  if (!dashScopeRatios.includes(ratio)) {
-    throw new Error(`DashScope does not support aspect_ratio "${ratio}". Supported ratios: ${dashScopeRatios.join(', ')}. Use size for explicit pixel dimensions.`)
-  }
-  return CLOUD_CAPABILITIES.dashscope.sizeFor?.(ratio, '1K') ?? fallbackSize
-}
-
-/** Capped prompt hits for the find_inspiration tool; `total` counts all matches. */
-```
-
-</details>
-
-**依据 2 · 源码核查**：[src/index.ts:630-645](https://github.com/shanliuling/dsh-image-gen/blob/9477ad91c17036e33c696ee736f97fabdc05d056/src/index.ts#L630-L645)
-
-SVG 和帧参数有独立处理条件。
-
-<details>
-<summary>查看原文（16行）</summary>
-
-```text
-      if (gifRequested) validateGifFrameSize(size)
-      else validateOfficialSize(active.model, size)
+  ctx.on('tools/result', (exec, result) => {
+    const delivery = pending.get(exec as DeliverableExecution)
+    pending.delete(exec as DeliverableExecution)
+    if (delivery === undefined || result.isError) return
+    try {
+      delivery.session.append('deliverables/presented', { turn: delivery.turn, callId: delivery.callId, files: delivery.files })
+    } catch (error) {
+      logger.warn(`dsh-image-gen: failed to register image deliverables: ${error instanceof Error ? error.message : String(error)}`)
     }
-    // A vector document has no pixel dimensions, so an explicit size is not
-    // forwarded; say so instead of letting the relay ignore it silently.
-    const sizeNotice = svgRequested && (args.size !== undefined || args.aspect_ratio !== undefined || args.image_size !== undefined)
-      ? `Note for the user: size/aspect_ratio/image_size do not apply to an SVG result, so the requested ${args.size ?? args.aspect_ratio ?? args.image_size ?? ''} was not sent.`
-      : undefined
-    const frameNotice = svgFramesDropped
-      ? 'Note for the user: frame_count/frame_duration_ms only apply to a GIF, so they were not sent with this SVG request.'
-      : undefined
-    const quality = active.provider === 'openai-compat' ? compatRequestQuality(requestConfig, args.quality) : active.provider === 'openai' ? args.quality : undefined
-    if (active.provider === 'openai' && quality !== undefined && !officialQualityOptions(active.model).some(option => option.value === quality)) throw new Error('该 OpenAI 模型不支持所选生成质量')
-    // A GIF channel's frame controls and a configured pixel size do not apply
-    // to a vector document, so an SVG request leaves them out.
-    const channelExtras = svgRequested && channelExtraBody !== undefined
+  })
 ```
 
 </details>
-
-**依据 3 · 源码核查**：[src/seedream-layers.ts:148-175](https://github.com/shanliuling/dsh-image-gen/blob/9477ad91c17036e33c696ee736f97fabdc05d056/src/seedream-layers.ts#L148-L175)
-
-图层保存、缺失和取消不同阶段。
-
-<details>
-<summary>查看原文（28行）</summary>
-
-```text
-      signal.throwIfAborted()
-      try {
-        if (remaining <= 0) throw new Error('Seedream layer files exceeded 512 MiB')
-        const data = await downloadLayer(url, input, Math.min(input.maxBytes, remaining))
-        if (detectImageMediaType(data) !== 'image/png') throw new Error(`Seedream layer ${z_index} is not PNG`)
-        remaining -= data.length
-        const file = z_index === 0 ? 'base.png' : `layer-${z_index}.png`
-        // A failed write may leave a truncated file that would pass for a whole layer.
-        await writeFile(join(staging, file), data, { signal, flag: 'wx' })
-          .catch(async (error: unknown) => { await rm(join(staging, file), { force: true }); throw error })
-        files.push({ file, z_index, name, description, bounding_box, size })
-      } catch (error) {
-        // A cancel stops the whole run; any other failure costs only this layer.
-        if (signal.aborted) throw error
-        missing.push({ z_index, ...(name === undefined ? {} : { name }), url, error: error instanceof Error ? error.message : String(error) })
-      }
-    }
-    if (!files.length) throw new Error(`Seedream layers could not be downloaded: ${missing[0]?.error ?? 'unknown'}`)
-    missing.sort((a, b) => (a.z_index ?? Infinity) - (b.z_index ?? Infinity))
-    await writeFile(join(staging, 'manifest.json'), JSON.stringify({ model, layers: files, ...(missing.length ? { missing } : {}) }, null, 2), { signal })
-    signal.throwIfAborted()
-    await rename(staging, directory)
-    if (signal.aborted) {
-      await rm(directory, { recursive: true, force: true })
-      signal.throwIfAborted()
-    }
-  } finally {
-    await rm(staging, { recursive: true, force: true })
-```
-
-</details>
-
-#### 缺口
-
-- 没有实测各供应商的实际像素、SVG 渲染及图层准确性。
-  **影响**：只能读出请求语义与回执格式。
-  **进一步探讨**：逐件核对 MIME、像素或图层清单。
 
 <a id="research-q04"></a>
 
 <a id="detail-section-14"></a>
 
-### Q04 · 怎样判断多渠道是否比原服务页面更值得？
+### Q04 · 比直接使用服务商界面多了什么，超时后如何处理？
 
-**研究主题**：采用判断、新假设与验证、效果与总成本
+**研究主题**：效果与总成本、采用判断、贡献与相对优势、新假设与验证
 
 #### 完整回答
 
-已获许可的 DSH 创作者可以选择独立 profile 与一个批准供应商，对相同输入比较原页面与会话工具。初始核对路径、凭据和数据外发，持续包含每个请求、保存和人工验收，失败补做需先核对生成或任务是否发生。工作台可展示配置和缓存目录再刷新，目录出现不等于授权及供应商受理。待验证设计是把提示词、远端任务、附件与本机落地分段回查。若重试次数不降或整体工作量上升，保留原服务或本机工作流。
+可在会话旁完成选区修改并追踪落盘，少做一次手工转存。云端处理可能产生费用，素材须允许传给所选渠道。本机计时结束只会触发取消信号，供应商仍可能在处理。先查账单和任务，再决定是否补发。可以把供应商状态、附件和落盘结果并列，比较重复计费和找不到文件的次数，若无改善沿用人工核账。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/channel-model-discovery.ts:368-391](https://github.com/shanliuling/dsh-image-gen/blob/9477ad91c17036e33c696ee736f97fabdc05d056/src/channel-model-discovery.ts#L368-L391)
+**依据 1 · 源码核查**：[src/generation-timeout.ts:1-25](https://github.com/shanliuling/dsh-image-gen/blob/1386e951c4b3a3cbb2aad7950470bea9107cfc4f/src/generation-timeout.ts#L1-L25)
 
-缓存模型视图与后台刷新不同。
+上游扣费提示与本机计时
 
 <details>
-<summary>查看原文（24行）</summary>
+<summary>查看原文（25行）</summary>
 
 ```text
-export function widenProfileModels(
-  profile: StudioProviderProfile,
-  config: Config,
-  now: number = Date.now(),
-): { profile: StudioProviderProfile; refresh: boolean } {
-  const key = profileCacheKey(profile, config)
-  if (key === undefined) return { profile, refresh: false }
-  const known = agedModels(key)
-  if (known === undefined) return { profile, refresh: true }
-  const current = studioModelOptionsForMode(profile, 'generate').map(option => option.value)
-  const widened = mergedModels(current, known)
-  if (widened.length === 0) return { profile, refresh: !isFresh(key, now) }
-  return { profile: withModelOptions(profile, widened), refresh: !isFresh(key, now) }
+export const UPSTREAM_TIMEOUT_HINT = '上游可能已扣费或仍在生成，请到服务商后台确认'
+
+export class GenerationTimeoutError extends Error {
+  constructor(timeoutMs: number) {
+    super(`生图超时（${String(timeoutMs / 1000)} 秒未返回），请检查网络或代理后重试；${UPSTREAM_TIMEOUT_HINT}`)
+    this.name = 'GenerationTimeoutError'
+  }
 }
 
-/** Start the probe a reply asked for; a rendering caller cannot act on a rejection. */
-export function refreshProfileModels(ctx: Context, config: Config, profile: StudioProviderProfile): void {
-  if (profile.provider === 'openai-compat') {
-    const channel = resolveOpenAICompatChannel(config, profile.channel)
-    void primeChannelModels(ctx, config, channel).catch(() => undefined)
-    return
-  }
-  const provider = profile.provider as CloudImageProvider
-  if (isDiscoverableOfficial(provider)) {
+export async function withGenerationTimeout<T>(
+  timeoutMs: number,
+  signal: AbortSignal,
+  operation: (signal: AbortSignal) => Promise<T>,
+): Promise<T> {
+  const watchdog = new AbortController()
+  const combinedSignal = AbortSignal.any([signal, watchdog.signal])
+  const timeout = setTimeout(() => { watchdog.abort() }, timeoutMs)
+  timeout.unref?.()
+  try {
+    return await operation(combinedSignal)
+  } catch (error) {
+    if (watchdog.signal.aborted && !signal.aborted) throw new GenerationTimeoutError(timeoutMs)
+    throw error
+  } finally {
+    clearTimeout(timeout)
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[src/index.ts:1182-1190](https://github.com/shanliuling/dsh-image-gen/blob/9477ad91c17036e33c696ee736f97fabdc05d056/src/index.ts#L1182-L1190)
+**依据 2 · 源码核查**：[src/index.ts:933-940](https://github.com/shanliuling/dsh-image-gen/blob/1386e951c4b3a3cbb2aad7950470bea9107cfc4f/src/index.ts#L933-L940)
 
-保存失败与成功附件区分。
+部分异步编辑使用云端计时
 
 ```text
-  if (workspaceRoot === undefined) return value
-  knownRoots?.add(workspaceRoot)
-  try {
-    value.savedTo = await saveImageToWorkspace({ workspaceRoot, folder: config.workspaceFolder, attachmentId: attachment.attachmentId, mediaType: raster.mediaType, data: raster.data, signal: exec.signal })
-  } catch (error) {
-    exec.signal.throwIfAborted()
-    ctx.logger.warn(`dsh-image-gen: failed to save image to workspace: ${error instanceof Error ? error.message : String(error)}`)
-    value.saveError = error instanceof Error ? error.message : String(error)
-  }
+        // ModelScope edits poll for minutes, so the configured cloud timeout
+        // must bound them exactly like generation (#143 review). Other edit
+        // formats are single synchronous requests and stay unchanged.
+        const generated = active.provider === 'openai-compat' && active.editFormat === 'modelscopeAsync'
+          ? await withGenerationTimeout(cloudTimeoutFor(current().cloudTimeoutMs, true), exec.signal, signal => editOpenAICompatibleImage({ ...editRequest, signal }))
+          : await editOpenAICompatibleImage(editRequest)
+        const output = editSize ?? 'auto'
+        const value = await saveGenerated(ctx, generated, active.provider, active.model, active.provider === 'xai' ? (xaiExtraBody?.aspect_ratio ?? 'auto') : quality === undefined ? output : `${output}, quality=${quality}`, current(), exec, knownWorkspaceRoots, undefined, args.prompt, deliverables.note)
+```
+
+**依据 3 · 源码核查**：[src/deliverables.ts:76-84](https://github.com/shanliuling/dsh-image-gen/blob/1386e951c4b3a3cbb2aad7950470bea9107cfc4f/src/deliverables.ts#L76-L84)
+
+本地登记时机
+
+```text
+  ctx.on('tools/result', (exec, result) => {
+    const delivery = pending.get(exec as DeliverableExecution)
+    pending.delete(exec as DeliverableExecution)
+    if (delivery === undefined || result.isError) return
+    try {
+      delivery.session.append('deliverables/presented', { turn: delivery.turn, callId: delivery.callId, files: delivery.files })
+    } catch (error) {
+      logger.warn(`dsh-image-gen: failed to register image deliverables: ${error instanceof Error ? error.message : String(error)}`)
+    }
 ```
 
 #### 缺口
 
-- 没有同条件的费用、出图质量和节时实测。
-  **影响**：目前只支持受控的有限试用。
-  **进一步探讨**：比较两条非敏感任务的实际请求数、输出尺寸、账单和恢复。
+- 未实测画布、账单和实际输出
+  **影响**：无法承诺成本或画质
+  **进一步探讨**：用授权测试图检查像素和服务记录
 
 [返回分类](../../views/categories/CONTENT-CREATION.md) · [返回首页](../../../README.md)

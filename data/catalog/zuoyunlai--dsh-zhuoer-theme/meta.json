@@ -1,0 +1,45 @@
+{
+    "repository": "zuoyunlai/dsh-zhuoer-theme",
+    "repository_id": 1470197886,
+    "captured_at": "2026-12-17T12:21:53.800Z",
+    "window_start": "2026-11-17T12:21:53.800Z",
+    "stars": 39,
+    "pushed_at": "2026-12-17T07:17:07Z",
+    "issues": {
+        "open": 0,
+        "closed": 5,
+        "created_30d": 5,
+        "closed_30d": 5,
+        "updated_30d": 5
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-17T10:35:41.342Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "faa2a7e6021bc8c89df41a8038204d6ad16a8d16",
+        "blob_sha": "f479b24a8a5e8800f413e36245e470a339254fe0",
+        "errors_blob_sha": "37b576cb124fd655ca9c63eb3ca5944650bce95c",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-zhuoer-theme",
+        "captured_at": "2026-11-29T07:34:47.248Z",
+        "window_start": "2026-10-30",
+        "window_end": "2026-11-28",
+        "downloads_30d": 6316,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-30:2026-11-28/dsh-zhuoer-theme",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-11-24T13:25:48.036Z",
+            "captured_at": "2026-11-29T07:34:47.248Z",
+            "source_url": "https://registry.npmjs.org/dsh-zhuoer-theme",
+            "error": null,
+            "latest_version": "0.7.3",
+            "latest_published_at": "2026-11-29T03:44:34.258Z",
+            "latest_error": null
+        }
+    }
+}

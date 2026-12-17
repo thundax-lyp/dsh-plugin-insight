@@ -1,34 +1,44 @@
 {
     "repository": "dingminhua/dsh-connect-workbuddy",
     "repository_id": 1349641014,
-    "captured_at": "2026-12-07T02:09:08.030Z",
-    "window_start": "2026-11-07T02:09:08.030Z",
-    "stars": 2322,
-    "pushed_at": "2026-12-06T05:52:25Z",
+    "captured_at": "2026-12-17T12:21:53.800Z",
+    "window_start": "2026-11-17T12:21:53.800Z",
+    "stars": 2674,
+    "pushed_at": "2026-12-17T10:40:51Z",
     "issues": {
-        "open": 7,
-        "closed": 293,
-        "created_30d": 123,
-        "closed_30d": 123,
-        "updated_30d": 130
+        "open": 5,
+        "closed": 343,
+        "created_30d": 140,
+        "closed_30d": 138,
+        "updated_30d": 143
     },
     "errors": [],
     "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-17T10:35:41.342Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "faa2a7e6021bc8c89df41a8038204d6ad16a8d16",
+        "blob_sha": "f479b24a8a5e8800f413e36245e470a339254fe0",
+        "errors_blob_sha": "37b576cb124fd655ca9c63eb3ca5944650bce95c",
+        "latest_error": null
+    },
     "npm": {
         "package_name": "dsh-connect-workbuddy",
-        "captured_at": "2026-12-07T00:18:29.306Z",
-        "window_start": "2026-11-07",
-        "window_end": "2026-12-06",
-        "downloads_30d": 149835,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-11-07:2026-12-06/dsh-connect-workbuddy",
+        "captured_at": "2026-12-16T17:19:20.912Z",
+        "window_start": "2026-11-16",
+        "window_end": "2026-12-15",
+        "downloads_30d": 181177,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-16:2026-12-15/dsh-connect-workbuddy",
         "error": null,
         "publication": {
             "first_published_at": "2026-08-30T08:16:39.982Z",
-            "captured_at": "2026-12-07T00:18:29.306Z",
+            "captured_at": "2026-12-16T17:19:20.912Z",
             "source_url": "https://registry.npmjs.org/dsh-connect-workbuddy",
             "error": null,
-            "latest_version": "5.38.3",
-            "latest_published_at": "2026-12-06T06:05:15.059Z",
+            "latest_version": "5.40.2",
+            "latest_published_at": "2026-12-16T10:56:18.818Z",
             "latest_error": null
         }
     }

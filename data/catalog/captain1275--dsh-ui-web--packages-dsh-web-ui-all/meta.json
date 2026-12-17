@@ -1,0 +1,45 @@
+{
+    "repository": "CAPTAIN1275/dsh-ui-web",
+    "repository_id": 1334309081,
+    "captured_at": "2026-12-17T12:21:53.800Z",
+    "window_start": "2026-11-17T12:21:53.800Z",
+    "stars": 43,
+    "pushed_at": "2026-11-01T06:37:59Z",
+    "issues": {
+        "open": 0,
+        "closed": 0,
+        "created_30d": 0,
+        "closed_30d": 0,
+        "updated_30d": 0
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-17T02:03:17.535Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "faa2a7e6021bc8c89df41a8038204d6ad16a8d16",
+        "blob_sha": "f479b24a8a5e8800f413e36245e470a339254fe0",
+        "errors_blob_sha": "37b576cb124fd655ca9c63eb3ca5944650bce95c",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "@captain1275/dsh-web-ui-all",
+        "captured_at": "2026-12-17T12:21:53.800Z",
+        "window_start": "2026-11-17",
+        "window_end": "2026-12-16",
+        "downloads_30d": 595,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-17:2026-12-16/%40captain1275%2Fdsh-web-ui-all",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-08-14T15:19:15.954Z",
+            "captured_at": "2026-12-17T12:21:53.800Z",
+            "source_url": "https://registry.npmjs.org/%40captain1275%2Fdsh-web-ui-all",
+            "error": null,
+            "latest_version": "0.4.0",
+            "latest_published_at": "2026-10-08T01:13:51.398Z",
+            "latest_error": null
+        }
+    }
+}
