@@ -8,20 +8,20 @@
 
 | 分类 | 适用任务 | 插件数 |
 | --- | --- | ---: |
-| [个人效率](PERSONAL-PRODUCTIVITY.md) | 输入、会话、快捷操作与个人工作体验 | 523 |
-| [办公与运营](OFFICE-OPERATIONS.md) | 工作记录、日程、团队用量与日常运营 | 79 |
-| [研究与知识](RESEARCH-KNOWLEDGE.md) | 信息检索、网页读取、笔记与长期知识 | 207 |
-| [软件交付](SOFTWARE-DELIVERY.md) | 代码开发、任务编排、调试与交付流程 | 586 |
-| [内容生产](CONTENT-CREATION.md) | 写作、语音、图片与视频内容生产 | 121 |
+| [个人效率](PERSONAL-PRODUCTIVITY.md) | 输入、会话、快捷操作与个人工作体验 | 530 |
+| [办公与运营](OFFICE-OPERATIONS.md) | 工作记录、日程、团队用量与日常运营 | 80 |
+| [研究与知识](RESEARCH-KNOWLEDGE.md) | 信息检索、网页读取、笔记与长期知识 | 209 |
+| [软件交付](SOFTWARE-DELIVERY.md) | 代码开发、任务编排、调试与交付流程 | 583 |
+| [内容生产](CONTENT-CREATION.md) | 写作、语音、图片与视频内容生产 | 126 |
 | [客户服务](CUSTOMER-SERVICE.md) | 客户沟通、服务响应与支持流程 | 1 |
-| [基础设施](INFRASTRUCTURE.md) | 模型接入、认证、运行环境与系统支撑 | 259 |
+| [基础设施](INFRASTRUCTURE.md) | 模型接入、认证、运行环境与系统支撑 | 267 |
 | [其他](OTHER.md) | 其他尚未归入上述场景的插件 | 6 |
 
 ## 分类 Star 榜
 
 > 各类按 GitHub Star 排序。Star 反映关注度，使用建议请看完整分析。
 
-### [个人效率（523）](PERSONAL-PRODUCTIVITY.md)
+### [个人效率（530）](PERSONAL-PRODUCTIVITY.md)
 
 | 插件 | 主要用途 | GitHub Star |
 | --- | --- | ---: |
@@ -33,7 +33,7 @@
 
 [查看全部插件 →](PERSONAL-PRODUCTIVITY.md)
 
-### [办公与运营（79）](OFFICE-OPERATIONS.md)
+### [办公与运营（80）](OFFICE-OPERATIONS.md)
 
 | 插件 | 主要用途 | GitHub Star |
 | --- | --- | ---: |
@@ -41,15 +41,15 @@
 | [NocoBase](../../plugins/nocobase--nocobase/INSIGHT.md) | 用于构建、运行和持续演进业务系统的开源应用平台，提供权限、工作流及 Agent 集成。 | [![GitHub Star 24,868](https://img.shields.io/static/v1?label=&message=24%2C868&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/nocobase/nocobase) |
 | [BrowserSkill](../../plugins/tencent--browserskill/INSIGHT.md) | 把可调用 bsk 的 Agent 接入 Chrome 或 Edge 的任务窗口，支持网页观察、交互和人工协作。 | [![GitHub Star 10,163](https://img.shields.io/static/v1?label=&message=10%2C163&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/Tencent/BrowserSkill) |
 | [iPolloWork DSH Suite](../../plugins/devin-axis--ipollowork--plugins-ipollowork-suite/INSIGHT.md) | 为 DeepSeek Harness 提供 iPolloWork 主题、精选市场、账户及组织入口，并挂载项目组件。 | [![GitHub Star 7,600](https://img.shields.io/static/v1?label=&message=7%2C600&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/Devin-AXIS/iPolloWork) |
-| [dsh-im](../../plugins/xmanrui--dsh-im/INSIGHT.md) | 将飞书、微信、Telegram 等消息渠道接入 DSH 工作区，提供机器人管理、会话绑定与回复投递。 | [![GitHub Star 3,998](https://img.shields.io/static/v1?label=&message=3%2C998&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/xmanrui/dsh-im) |
+| [DSH IM](../../plugins/xmanrui--dsh-im/INSIGHT.md) | 把飞书等消息渠道接入 DSH，管理目标、投递和同步。 | [![GitHub Star 4,118](https://img.shields.io/static/v1?label=&message=4%2C118&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/xmanrui/dsh-im) |
 
 [查看全部插件 →](OFFICE-OPERATIONS.md)
 
-### [研究与知识（207）](RESEARCH-KNOWLEDGE.md)
+### [研究与知识（209）](RESEARCH-KNOWLEDGE.md)
 
 | 插件 | 主要用途 | GitHub Star |
 | --- | --- | ---: |
-| [WeKnora DSH](../../plugins/tencent--weknora--packages-dsh-weknora/INSIGHT.md) | DSH 模型工具调用 WeKnora 负责检索与分段阅读，也可经独立的有状态流式问答。 | [![GitHub Star 38,964](https://img.shields.io/static/v1?label=&message=38%2C964&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/Tencent/WeKnora) |
+| [WeKnora for DSH](../../plugins/tencent--weknora--packages-dsh-weknora/INSIGHT.md) | 在 DSH 检索 WeKnora 组织资料，按文档编号翻阅段落，也可请求带参考资料的问答。 | [![GitHub Star 39,627](https://img.shields.io/static/v1?label=&message=39%2C627&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/Tencent/WeKnora) |
 | [WeKnora](../../plugins/tencent--weknora/INSIGHT.md) | 面向团队文档的知识服务，提供检索问答、Agent 推理和 Wiki 管理。 | [![GitHub Star 36,771](https://img.shields.io/static/v1?label=&message=36%2C771&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/Tencent/WeKnora) |
 | [Distilly](../../plugins/titanwings--distilly/INSIGHT.md) | 从消息、文档、访谈等材料提炼人物工作方法与表达偏好，并生成可复用的 Agent Skill。 | [![GitHub Star 26,004](https://img.shields.io/static/v1?label=&message=26%2C004&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/titanwings/distilly) |
 | [Awesome DSH Plugin](../../plugins/awesome-dsh-plugin--awesome-dsh-plugin/INSIGHT.md) | 整理 DSH 社区插件条目，生成双语目录、网站与插件市场索引。 | [![GitHub Star 23,963](https://img.shields.io/static/v1?label=&message=23%2C963&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) |
@@ -57,7 +57,7 @@
 
 [查看全部插件 →](RESEARCH-KNOWLEDGE.md)
 
-### [软件交付（586）](SOFTWARE-DELIVERY.md)
+### [软件交付（583）](SOFTWARE-DELIVERY.md)
 
 | 插件 | 主要用途 | GitHub Star |
 | --- | --- | ---: |
@@ -69,15 +69,15 @@
 
 [查看全部插件 →](SOFTWARE-DELIVERY.md)
 
-### [内容生产（121）](CONTENT-CREATION.md)
+### [内容生产（126）](CONTENT-CREATION.md)
 
 | 插件 | 主要用途 | GitHub Star |
 | --- | --- | ---: |
+| [Next AI Draw.io](../../plugins/dayuanjiang--next-ai-draw-io--packages-dsh-plugin/INSIGHT.md) | 在 DSH 侧栏展示实时绘图画布，支持在对话中绘图和人工编辑。 | [![GitHub Star 37,610](https://img.shields.io/static/v1?label=&message=37%2C610&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/DayuanJiang/next-ai-draw-io) |
 | [Awesome GPT-Image2](../../plugins/freestylefly--awesome-gpt-image-2/INSIGHT.md) | 收录 GPT-Image2 画廊案例和工业提示词模板，并提供辅助选择模板与风格的 Skill。 | [![GitHub Star 35,670](https://img.shields.io/static/v1?label=&message=35%2C670&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/freestylefly/awesome-gpt-image-2) |
 | [AiToEarn](../../plugins/yikart--aitoearn--skills-dsh-plugin-aitoearn/INSIGHT.md) | 在 DSH 中提供图文和短视频创作指引，连接 AiToEarn 查询发布渠道并发起分发。 | [![GitHub Star 29,685](https://img.shields.io/static/v1?label=&message=29%2C685&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/yikart/AiToEarn) |
 | [PicGo](../../plugins/molunerfinn--picgo/INSIGHT.md) | 桌面图片上传与管理工具，支持多图床配置、剪贴板和外部工具接入，并返回可粘贴链接。 | [![GitHub Star 27,409](https://img.shields.io/static/v1?label=&message=27%2C409&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/Molunerfinn/PicGo) |
 | [OpenPencil](../../plugins/zseven-w--openpencil--packages-op-dsh/INSIGHT.md) | 在 DSH 会话预览多帧设计并通过托管编辑器修改源文件。 | [![GitHub Star 7,629](https://img.shields.io/static/v1?label=&message=7%2C629&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/ZSeven-W/openpencil) |
-| [OpenPencil](../../plugins/zseven-w--openpencil/INSIGHT.md) | 独立桌面与 Web 设计应用，支持通过 MCP 读写可编辑 .op 文档和导出代码。 | [![GitHub Star 7,134](https://img.shields.io/static/v1?label=&message=7%2C134&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/ZSeven-W/openpencil) |
 
 [查看全部插件 →](CONTENT-CREATION.md)
 
@@ -89,7 +89,7 @@
 
 [查看全部插件 →](CUSTOMER-SERVICE.md)
 
-### [基础设施（259）](INFRASTRUCTURE.md)
+### [基础设施（267）](INFRASTRUCTURE.md)
 
 | 插件 | 主要用途 | GitHub Star |
 | --- | --- | ---: |

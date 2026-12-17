@@ -36,7 +36,7 @@
 | [agent-qa](#plugin-1232322871-root) | 用自然语言描述用户旅程，在 Web、Android 或 iOS 上执行测试并保留可检查证据的 QA 工具。 | [Q03](../../plugins/vostride--agent-qa/INSIGHT.md#research-q03) 先选可重置且不影响生产的少量旅程，把它作为探索补充并保留确定性断言。 |
 | [AgentDebugX](#plugin-1296792947-root) | 把Agent轨迹转为诊断报告、恢复建议和可区分模拟的重跑记录 | [Q04](../../plugins/agentdebugx--agentdebugx/INSIGHT.md#research-q04) [Q04](../../plugins/agentdebugx--agentdebugx/INSIGHT.md#research-q04) 先脱敏离线heuristic，live需外置审批、隔离runner与外部验收。 |
 | [AgentRQ](#plugin-1190390511-root) | 为人类与 AI Agent 提供共享工作区、任务和协作入口。 | 隔离工作区先核验授权、审批和产物；不明状态停用远程操作。 |
-| [AgentTeams](#plugin-1332073142-root) | 为 DeepSeek Harness 提供团队成员、任务依赖、消息、改派和 Web 团队监视。 | 在可弃工作区只分派独立的只读任务，逐项核对成员、attempt、邮箱与实际产物。 |
+| [AgentTeams](#plugin-1332073142-root) | 在 DSH 里拆分实现和评审工作，给成员分派任务并记录交接、签收与恢复状态。 | 先选可独立核验的两个小任务，核对成员与回报。 |
 | [AI Look-Up](#plugin-1401618027-root) | 观察代理工具行为并在长任务中注入自审提醒与时间锚点。 | 先审查各通道、数据和预算；非敏感任务试用并人工复核提醒。 |
 | [AI 残渣清运](#plugin-1406611614-root) | 按规则把代理副产物移入可恢复回收站，并支持项目结项归档。 | 适合副产物命名规律稳定、能先维护 ignore 且使用版本控制的项目试用；高价值数据目录或命名混乱仓库只运行 dry-run。 |
 | [All in Luna](#plugin-1321408361-root) | 以持久TaskGraph、资源调度、宿主动作回执和独立验收组织跨会话任务，包含DSH适配。 | 当前观察。 |
@@ -54,10 +54,9 @@
 | [Better Workspace File Manager](#plugin-1425087677-root) | 在 DSH Web 中管理工作区文件，支持上传、移动、下载和带版本检查的文本编辑。 | [Q04](../../plugins/arrosam--dsh-better-workspace-file-manager/INSIGHT.md#research-q04) 先用隔离副本测试冲突和退出。 |
 | [billion-context](#plugin-1324949198-root) | 在长会话中按范围压缩历史，支持查找和回读压缩块。 | 先记录原配置下的命令和验收结果，再在副本中压缩一段包含例外条款的讨论。 |
 | [Brooks Lint](#plugin-1192608669-root) | 在 DSH 注册代码审阅与独立 Lean 合约核查技能，提供报告与交付校验。 | 先试只读小改动评审，再以原生测试核对一条受支持合约。 |
-| [BrowserSkill for DeepSeek Harness](#plugin-1276665883-packages-dsh-plugin-browserskill) | 将 BrowserSkill 技能接入 DeepSeek Harness，并提供外部浏览器 CLI 与扩展的准备指引。 | 先在不含账号资料的测试实例读一页自有样稿，核对扩展、页面和外部任务。 |
 | [CA 参考库](#plugin-1349267272-root) | 为Clean Architecture审查提供本地参考仓全文检索、基线清单、审查留账和观察面板。 | 建议先观察，补齐可核对的外部语料并验证过滤与健康状态后再做受控审查辅助；不能自动据基线放行项目。 |
 | [Caliper](#plugin-1237259189-root) | 真实安装 Agent Skill，重复运行任务并分别评估激活、执行检查与有无 Skill 的差异。 | [Q03](../../plugins/edonadei--caliper/INSIGHT.md#research-q03)仅在独立环境对可信spec小试，先关闭user customizations并查实际工具清单。 |
-| [CC Safety Net](#plugin-1122873619-root) | 在 DSH 的工具调用前应用本地安全规则，报告拒绝原因、配置降级和部分未声明工具。 | 先在保留原审批的临时 profile 里用无副作用的模拟工具核对执行计数与策略原因。 |
+| [CC Safety Net](#plugin-1122873619-root) | 为 DSH 工具调用添加执行前规则检查，并在执行后提示部分未纳入检查的工具。 | 保留原生审批，仅在隔离样例中验证覆盖，无法确认错误策略时继续人工复核。 |
 | [CCPG One](#plugin-1340583919-dsh-plugins-dsh-ccpg-one) | 以单包安装 Workflow One 的 DSH 插件组合与可选集成。 | 先按 [Q04](../../plugins/chumingjun--dsh-harness-one--dsh-plugins-dsh-ccpg-one/INSIGHT.md#research-q04) 的小范围和停止条件试用；在 [Q03](../../plugins/chumingjun--dsh-harness-one--dsh-plugins-dsh-ccpg-one/INSIGHT.md#research-q03) 的数据/权限/恢复边界无法核实前，不扩大部署。 |
 | [Cetus](#plugin-1281865940-root) | 在一个桌面客户端中管理多个 Agent CLI 的会话，包括通过 ACP 接入 DSH。 | [Q03](../../plugins/drewnekota--cetus/INSIGHT.md#research-q03) 用临时 home 验证。 |
 | [CI Diet](#plugin-1426954291-root) | 发现GitHub Actions资源浪费，生成可审阅的局部工作流计划，提供DSH工具、批准恢复及样本比较。 | 先用可恢复仓库离线scan并人工复核一个候选，历史、写入与测量逐段启用；质量/净资源不改善就停止该规则，冲突保留后续编辑再合并。 |
@@ -88,21 +87,22 @@
 | [DeepSeek Harness for VS Code](#plugin-1333429325-root) | 在 VS Code 提供基于内置 Harness 运行时的原生工作台与会话入口。 | [Q04](../../plugins/skymecode--deepseek-harness-for-vscode/INSIGHT.md#research-q04) 先验证对应平台包并保留旧历史。 |
 | [DeepSeek Harness for VS Code](#plugin-1333721673-root) | VS Code 客户端扩展，内嵌 DSH 网页并桥接工作区、剪贴板和可选 Copilot 模型请求。 | 观察。 |
 | [DeepSeek Harness Game Studios](#plugin-1414585141-root) | 为 DSH 中的原创游戏原型提供从简报、试玩、调优到可分享构建的项目工作流。 | [Q04](../../plugins/hyclub--deepseek-harness-game-studios/INSIGHT.md#research-q04) 用自有原型比对构建与真实试玩完成率。 |
+| [DeepSeek Harness Remote](#plugin-1334325657-root) | 从桌面或移动客户端继续查看原机上的开发会话，支持共享模型和按操作标识查询上传回执。 | 限受控主机与非敏感项目先试。 |
 | [DeepSeek Harness Tauri Desktop](#plugin-1333718792-root) | 提供 DSH 桌面界面、内核与运行时管理和数据迁移。 | 先在独立测试账户用不含敏感资料的档案核对真实启动、插件加载和一次会话读取。 |
 | [DeepSeek Reasonix](#plugin-1216785679-root) | 独立多前端编码Agent，通过模型工具循环改文件/验证；另有DSH ACP配置包。 | [Q05](../../plugins/esengine--deepseek-reasonix/INSIGHT.md#research-q05)低权副本/人类普通输入小改并人工验；外部caller/来源未核不启自动委派，状态不明回IDE/VCS。 |
 | [DeepSeekGUI](#plugin-1337578630-root) | 基于 DSH 的本地桌面工作台，组合项目会话、Git、记忆、浏览器及数据管理。 | 在项目副本和独立托管 Home 先读文件再小改动，核对实际模型、审批与 diff；迁移保留旧副本，异常回到原 DSH。 |
 | [DeepSpider](#plugin-1142234916-root) | 基于 DSH 的浏览器分析工作台，组织请求证据、Cookie 独立生成、验证与 Solver 交付。 | [Q04](../../plugins/ma-pony--deepspider/INSIGHT.md#research-q04) 当前观察；在隔离环境先验证自有页面，权限、语义验收或独立重跑不清楚时停止。 |
 | [DeepTide](#plugin-1230068255-root) | 提供 DeepTide 编码客户端入口、Zero CLI 命令别名、Rust实现与 Apple Silicon 本地推理引导。 | 建议先观察并固定单一形态和上游版本；本地profile不满足或自测失败时不继续切配置，保留原客户端/云API作为退路。 |
 | [Déjà Vu](#plugin-1300173275-root) | 为编码助手索引本机会话历史，并提供跨会话检索与召回。 | [Q04](../../plugins/vshulcz--deja-vu/INSIGHT.md#research-q04) 使用隔离历史先查一条已知错误并核原文；若权限、数据去向或索引状态不清，停止自动使用并回查日志。 |
-| [Desktop CC GUI](#plugin-1148960257-root) | 多引擎 AI 编码桌面客户端，接入 DSH 原生宿主会话和结构化事件流。 | [Q05](../../plugins/zhukunpenglinyutong--desktop-cc-gui/INSIGHT.md#research-q05) 仅用低权限宿主和本地可销毁工作区试一次非敏感读取。 |
+| [Desktop CC GUI](#plugin-1148960257-root) | 通过桌面引擎接入 DSH 工作区和原生会话。 | 用样例核对会话与宿主归属。 |
 | [Desktop MCP](#plugin-1415350725-plugin) | DSH 子包将 Windows 桌面 MCP 配置成 profile 可管理的本机服务。 | 仅对离线合成窗口做观察对照，结果未核实前保留人工检查。 |
 | [dock-base](#plugin-1340492184-root) | 为DSH web提供统一布局、视图实例、命令和设置注册服务，供功能插件按需组合。 | 有多视图组合需求可试用，先核对上下文与异步关闭；逐个研究功能插件而非默认全装。 |
 | [dock-editor](#plugin-1340492335-root) | 为 dock 文件域增加同工作台的文本查看、编辑、保存与关闭提醒。 | 可对非关键小文本进行受控试用，保存后回读目标并留版本库或备份；对并发编辑和重要配置沿用有冲突检测的工具。 |
 | [dock-git](#plugin-1340492447-root) | 在 DSH Dock 中查看 Git 提交图与差异，并对会话仓库执行暂存、提交、分支和远端操作。 | 建议观察，先在隔离仓库核对钩子策略、破坏操作确认和远端失败恢复；团队质量门禁另作明确安排。 |
 | [Dockyard DSH](#plugin-1335490343-root) | 以原生provider适配和账户池在DSH管理登录、模型目录、额度与多Key请求切换。 | [Q04](../../plugins/aitabby--dockyard-dsh/INSIGHT.md#research-q04) 独立进程先核全局补丁恢复再接测试账号。 |
 | [DoYourWeb](#plugin-1417162408-root) | 在 DSH 对话引用浏览器标签、添加页面标注，并通过连接器或桌面驱动操作应用。 | [Q04](../../plugins/sheepofsheep--dsh-doyourweb/INSIGHT.md#research-q04) 只建议隔离浏览器做单标签读取，不用常用账号或上传任务作为初试。 |
-| [ds-harness-remote](#plugin-1334325657-root) | 让受信设备从 Web 或移动端接回 DeepSeek Harness 及其他后端的会话和工作区。 | 在两台授权设备和低权限测试 Host 之间只读核对合成会话。 |
 | [DSH Agency Agents](#plugin-1334939514-root) | 在 DSH 召唤专业角色或专家团，按模型路线分派并汇总成员意见。 | [Q04](../../plugins/michengai--dsh-agency-agents/INSIGHT.md#research-q04) 建议先试两项小型公开材料评审。 |
+| [DSH Agent Compare](#plugin-1442340074-root) | 对同一任务生成多份候选，支持盲选、揭晓及文件交接。 | 先比较两版并核对完整改动。 |
 | [DSH Agent Inbox](#plugin-1333486649-packages-dsh-agent-inbox) | 在社区桌面版集中查看跨会话审批和工作区 Git 变更，并返回原会话。 | 先把面板用于定位，回到原会话核对完整参数后再决定。 |
 | [DSH Agent Studio](#plugin-1376053947-root) | 在 DeepSeek Harness 中配置 Agent 的提示词、工具、技能、子代理和模型，并提供按角色委派。 | [Q04](../../plugins/thissensen--dsh-agent-studio/INSIGHT.md#research-q04) 使用独立宿主进程，记录启用前的实际 PTC 预算。 |
 | [DSH Agent Team](#plugin-1343951443-root) | 以持久成员、任务账本和验收角色组织多Agent协作 | [Q04](../../plugins/contexera--dsh-agent-team/INSIGHT.md#research-q04) 无凭据测试repo观察，外部发布仍人工控制。 |
@@ -140,7 +140,6 @@
 | [DSH Computer Use Win](#plugin-1336280167-root) | 为 DeepSeek Harness 提供 Windows 桌面和浏览器的观察、输入、截图与 OCR 支持。 | 在专用合成目标里验证一次观察、输入和回读。 |
 | [DSH Connect Doubao](#plugin-1411361485-root) | 将外部模型候选与倍率、额度、统计配置接进 DSH。 | 只做离线验证，使用真实服务前需确认授权与数据处理条件。 |
 | [DSH Connect Trae](#plugin-1349635927-root) | 把本机已授权的 Trae 模型接入 DSH，并显示模型目录与用量信息。 | 仅用一个已有授权的账号验证并保留原入口。 |
-| [DSH Connect WorkBuddy](#plugin-1349641014-root) | 在 DSH 中接入 WorkBuddy 模型、提供区域和模型设置，以及可选的媒体生成与搜索能力。 | [Q05](../../plugins/dingminhua--dsh-connect-workbuddy/INSIGHT.md#research-q05) 先用普通公开文本核对两区模型及结果，保持媒体和搜索关闭。 |
 | [DSH Continual Harness](#plugin-1337120763-root) | 将 DSH 会话轨迹整理为可回滚的提示、记忆和技能条目，按相关性投影到模型上下文，并提供配对评估。 | [Q04](../../plugins/jasen215--dsh-continual-harness/INSIGHT.md#research-q04) 先将单条经验放在隔离会话，回读状态、生成文件以及实际结果。 |
 | [DSH Custom Tool](#plugin-1333068379-root) | 为经审查的自有函数提供 DSH 注册、工作区保存与受控执行。 | [Q03](../../plugins/omdsh-dev--dsh-custom-tool/INSIGHT.md#research-q03) 对照一个无副作用任务和卸载 |
 | [DSH DeepSeek Chat](#plugin-1411190520-root) | Cordis Host 注册 Typert 协议，DSH Web 客户端登记模式、内容面板与 Desktop Browser 外壳。 | 反复切换原面板和网页资料的用户可用隔离环境测试合成页面。 |
@@ -215,6 +214,7 @@
 | [DSH Skills Manager](#plugin-1334830521-root) | 在 DeepSeek Harness 中管理用户、项目和预设技能，支持仓库来源、标签、更新与回收。 | 只对已获授权的本地技能在隔离 Profile 试一次更新和恢复；实际 Agent 所见和文件记录对不上时先保全备份。 |
 | [DSH Soul](#plugin-1431748006-root) | 为 DSH 维护按项目读取的本地会话记忆与原文索引，提供独立图压缩和可选演化。 | 在独立 profile 使用非敏感任务，仅开启默认记忆并核对项目边界。 |
 | [DSH STM32 固件工具](#plugin-1429667106-root) | 把 STM32 设备信息、工程生成、配置修改、构建和硬件调试接入 DSH。 | 先对工程副本做配置和纯离线构建，核对最终报告再决定是否使用后续设备能力。 |
+| [DSH Studio](#plugin-1450958419-root) | 用看板管理角色任务，按前置状态和负责人分发给会话。 | 先测试依赖与独立任务混排。 |
 | [DSH Subagent](#plugin-1425006726-root) | 将本机外部 CLI 注册为 DSH 子代理后端，支持调度、进度及模型回退。 | [Q04](../../plugins/1373700184--dsh-subagent/INSIGHT.md#research-q04) 先检查后端权限、工作目录与费用；不能接受默认绕过审批时不要启动相应后端。 |
 | [DSH Submodel](#plugin-1439981016-root) | 给 DSH 官方子代理加模型选择与受限故障转接。 | 对照无副作用公开摘要，在实际回执上判断成本和质量。 |
 | [DSH Super Code](#plugin-1367482095-root) | 为 DSH 编码任务提供专家委派、分层记忆与删除保护。 | 隔离试用、限定分工并独立检查 diff 和测试；审批或版本异常即停止。 |
@@ -227,6 +227,7 @@
 | [DSH Thinking Levels](#plugin-1338572270-root) | 为 DSH 提供按步骤调整推理档位、手动档位和会话成本诊断。 | [Q04](../../plugins/drscrewdriver--dsh-thinking-levels/INSIGHT.md#research-q04) 先对固定题做观察，不能核对实际档或结果时继续用固定档。 |
 | [DSH Toolbox UI](#plugin-1335954169-root) | 为 DSH Web 提供 MCP、技能与工具加载管理面板，可按全局或项目查看和调整配置。 | [Q04](../../plugins/imzl-zl--dsh-toolbox-ui/INSIGHT.md#research-q04) 仅用隔离 profile 和无凭据的只读 MCP，核对两个会话的范围；发生降级或范围错误时回宿主配置。 |
 | [DSH Toolkit](#plugin-1327795364-root) | 将时间、编码、数据检索、正则、统计与结构校验等十项工具集合装入 DSH profile。 | 有多个工具共同使用需求时，先在干净 profile 核对一项已知 CSV 和一项 JSON 校验。 |
+| [DSH TUI](#plugin-1333111893-root) | 在终端接入 DSH 会话，支持预设选择、消息展示和进程重启。 | 旧会话和新会话各核对一次。 |
 | [DSH Turn Rewind](#plugin-1333100390-root) | 为DSH消息提供文件检查点、变更预览、选择恢复及会话重新开始。 | 适合经常需要撤销Agent文件修改且愿意核对路径的开发者，在可丢弃副本中先做一次“文件恢复+消息新建”，对照受管理路径内容与原会话。 |
 | [DSH Usage Statistics](#plugin-1339889691-root) | 在 DSH Web 显示按日或小时的 token、缓存命中率与模型使用分布。 | [Q04](../../plugins/haoyueqin--dsh-usage-statistics-panel/INSIGHT.md#research-q04) 用隔离日志验证已知值，费用回供应商。 |
 | [DSH Verification Receipt](#plugin-1333370288-root) | 将 DSH 每轮观察到的验证信号写成简要 JSONL 回执。 | [Q04](../../plugins/030611--dsh-verification-receipt/INSIGHT.md#research-q04) 在可信独立路径使用摘要，并核对原始记录。 |
@@ -409,7 +410,6 @@
 | [dsh-tool-json](#plugin-1327795364-packages-dsh-tool-json) | 在 DeepSeek Harness 中按路径查询 JSON 值，支持数组通配符和方括号访问。 | [Q03](../../plugins/omdsh-dev--dsh-toolkit--packages-dsh-tool-json/INSIGHT.md#research-q03) 用公开样本验证后限小型取值试用；对照 [Q02](../../plugins/omdsh-dev--dsh-toolkit--packages-dsh-tool-json/INSIGHT.md#research-q02) 样本确认何时改用带来源 ID 的脚本。 |
 | [dsh-tool-todo-plus](#plugin-1402589370-root) | 增强 DSH 任务清单工具，提供优先级、完整清单输出和会话浮动任务面板。 | 先用可复做多步骤任务核对原工具与增强输出，手动打开浮窗；另以实际产物验收，覆盖或错显即回官方工具。 |
 | [dsh-trellis](#plugin-1335559646-root) | 为 DSH 提供任务阶段、步骤状态、会话提示与可选规划期工具过滤。 | [Q05](../../plugins/1264459640--dsh-trellis/INSIGHT.md#research-q05) 建议在隔离项目备份同名技能后试用非关键任务；人工独立验证批准、Git 状态和业务结果，异常时停止流程并恢复备份。 |
-| [dsh-TUI](#plugin-1333111893-root) | DeepSeek Harness 的终端客户端，支持会话、工具活动、交付文件和预设管理。 | 只在隔离配置中选一条真实终端交付任务，记录终端回跳前后实际预设、工作区及文件。 |
 | [dsh-ui-ux-pro-max](#plugin-1339479954-root) | 为 DSH 提供离线 UI/UX 设计检索、建议与界面审查工具。 | 适合有 UI 判断能力、在 DSH 中反复查设计规则或准备界面方案的开发者，把输出作为候选清单和本地知识入口。 |
 | [dsh-undo rollback bundle](#plugin-1338526178-packages-bundle-rollback) | 为 DSH 提供消息级文件与会话回退、归档管理及网页回退界面。 | [Q04](../../plugins/23swccp--dsh-undo--packages-bundle-rollback/INSIGHT.md#research-q04) 建议先观察。 |
 | [dsh-undo-savepoint](#plugin-1333816810-root) | 为DSH配置与插件代码保存恢复点并提供宿主及局外急救入口，逐文件恢复和秘密副本仍需独立核验。 | [Q04](../../plugins/lire1131--dsh-undo-savepoint/INSIGHT.md#research-q04) 观察，先隔离假home+非敏感副本核范围、接口权限、部分恢复与重启，独立备份不省；错恢复/缺失停写查明细/字节，回人工备份。 |
@@ -511,8 +511,8 @@
 | [Mobius](#plugin-1273324178-root) | 以项目工作台连接团队、编码 Agent、模型与设备，组织会话、任务、知识和执行记录。 | [Q03](../../plugins/nutshellai-tech--mobius/INSIGHT.md#research-q03)正式团队多设备场景observe，先独立做两用户/权限/文件与真实终止恢复矩阵。 |
 | [model-usage-plugin](#plugin-1334569518-root) | 在DSH Web设置中展示模型token、估算费用、工具指标、使用趋势与DeepSeek账户余额，并从会话日志补充历史日账。 | 先观察。 |
 | [Morning Star Harness](#plugin-1174622182-root) | 为多个编码宿主提供计划、角色分工、工作流状态与交付流程。 | [Q05](../../plugins/btspoony--mstar-harness/INSIGHT.md#research-q05) 建议先在隔离仓库使用小任务，核对实际宿主策略、身份和独立审查；退化或授权不符时暂停。 |
+| [Multi-root Workspace](#plugin-1366469793-root) | 在一个 DSH 会话登记多个项目目录，按目录配置只读、读写或继承权限。 | 先在兼容环境添加只读样例目录，不能确认有效范围时恢复原配置和分会话操作。 |
 | [Multica DSH Runtime](#plugin-1331025830-root) | 为Multica提供DSH单次JSONL执行、模型发现、会话续接与协作取消桥接。 | [Q03](../../plugins/multica-ai--dsh-multica-runtime/INSIGHT.md#research-q03) 专用profile最小工具先核协议和停止。 |
-| [Next AI Draw.io for DSH](#plugin-953521037-packages-dsh-plugin) | 在 DeepSeek Harness 接入 Draw.io MCP，并把本地图形预览同步到会话右侧画布。 | [Q04](../../plugins/dayuanjiang--next-ai-draw-io--packages-dsh-plugin/INSIGHT.md#research-q04) 比对普通 Draw.io 操作并复开文件。 |
 | [Odai](#plugin-1185828998-root) | 提供代理任务治理技能、可选职责路由及独立命令行运行时。 | [Q04](../../plugins/orziz--odai/INSIGHT.md#research-q04) 建议先在隔离项目以只读任务核实；宿主权限或配置恢复不明时暂停路由安装。 |
 | [odai-dsh-plugin](#plugin-1185828998-dsh-plugin) | 为 DSH profile 提供 Odai 职责路由、治理和控制中心。 | [Q04](../../plugins/orziz--odai--dsh-plugin/INSIGHT.md#research-q04) 先在隔离 profile 与合成数据上核对 guard、路线、证据和退出；任一边界不符时恢复宿主原配置。 |
 | [Oh My DSH](#plugin-1363525420-root) | 面向固定 DSH 宿主版本的增强插件，提供工具结果缩减、原文回查和任务工作流。 | [Q01](../../plugins/gulagala001--oh-my-dsh/INSIGHT.md#research-q01) 需要反复读取源码且已有匹配 DSH 的用户，可先在独立 profile 观察任务副本。 |
@@ -525,13 +525,12 @@
 | [OPC-Nexus](#plugin-1318562243-root) | 以 Hermes 项目对话和 Electron 工作台组织数字员工的计划、审批、派工、产物验收与交付。 | [Q03](../../plugins/h4dex--opc-nexus/INSIGHT.md#research-q03) 对正式复杂交付先observe；待小项目走通真实多员工、独立验收、返工／取消／崩溃恢复和退出，再判断迁入。 |
 | [open-record-replay](#plugin-1276135867-root) | 在 macOS 记录桌面操作并为 Agent 技能创建整理证据包。 | [Q03](../../plugins/humblebanana--open-record-replay/INSIGHT.md#research-q03) 用合成流程录制，单独验证并检查证据后再交接。 |
 | [OpenBitFun Agent 工作区](#plugin-1147866277-root) | 独立 Agent 工作区，支持跨设备控制、远程工作区与可选 DSH 会话。 | 用测试账号和可回滚仓库先跑一次短任务，再从第二设备核对任务 ID 与审批。 |
-| [OpenBitFun for DSH](#plugin-1147866277-extensions-dsh-openbitfun) | 在 DSH 中注册连接本机 OpenBitFun SDK Host 的委派工具，返回文本及会话标识。 | 先保留现有的人工交接；等到配对版本能核验初始化、正文和终止，在无持久写入的工作目录做同题对照。 |
 | [opencode2dsh](#plugin-1350368388-packages-plugin) | 为 DeepSeek Harness 提供 OpenCode Zen 模型适配与可选的本地 OpenCode 委派。 | 有资格和兼容证据前维持观察。 |
 | [OpenDesign](#plugin-1223170290-root) | 连接编码 Agent、设计系统、原型预览和团队反馈的独立设计工作区。 | [Q05](../../plugins/nexu-io--open-design/INSIGHT.md#research-q05) 先核独立客户端环境和 DSH probe，限定一份本地 HTML 与副本，不启云同步；逐次核运行是否截断、文件/manifest 和视觉结果。 |
 | [OpenViking Memory](#plugin-1128123594-examples-dsh-memory-plugin) | 为 DSH 提供会话捕获、记忆召回及 OpenViking 工具接入。 | 只在双身份隔离环境使用合成记录，若来源混淆即关闭并按服务策略核查残留。 |
 | [OrcaReplay](#plugin-1350419329-root) | 外置 CLI 调试工具，记录 Agent 请求、工具和文件变化，支持模型响应回放、检查点分叉与模型比较。 | 先用可丢弃、无真实秘密的项目做严格回放，只把匹配视为协议重现；分叉需另看真实任务质量与费用。 |
 | [Ouroboros](#plugin-1133901637-root) | 用访谈生成验收规格 Seed，再将机械检查和模型审阅投影为验收结果的 Python 工作流工具。 | [Q01](../../plugins/q00--ouroboros/INSIGHT.md#research-q01) 选择已有可执行测试的小改动，[Q04](../../plugins/q00--ouroboros/INSIGHT.md#research-q04) 在独立低权限副本先确认项目命令，再冻结经签认的 Seed。 |
-| [Ouroboros for DSH](#plugin-1133901637-integrations-dsh-plugin) | 在 DeepSeek Harness 聊天中接入 Ouroboros 的规格访谈、任务执行和评审工具。 | 固定 Python 分发版本，在可单独重载且能在宿主限制执行工具的 Profile 中，只注入选定后端的短期、最小权限凭据。 |
+| [Ouroboros for DSH](#plugin-1133901637-integrations-dsh-plugin) | 通过 DSH 配置补丁接入 Ouroboros，让团队在会话中发起需求访谈与规格验收。 | 先核对版本与子进程授权，再以小目标检查追问及清单，无法控制时保留手工配置。 |
 | [Perfect Web Clone](#plugin-1128708803-root) | 以Skill驱动宿主编码Agent，配套网页采集、分区和量化工具；root提供DSH shim，但分进程CLI活动工作区与综合门控是采用前必须核实的断点。 | 先观察。 |
 | [phi](#plugin-1321152436-root) | 提供终端编码、权限控制、子 Agent、扩展和按需 MCP 工具发现的独立 Go 客户端。 | [Q04](../../plugins/pulseaiclub--phi/INSIGHT.md#research-q04) 先在可信只读MCP任务中对照试用，保留真实权限配置；漏用工具、拒绝失配或总负担上升就回原客户端。 |
 | [PictureReader](#plugin-1335660277-root) | 为 DSH 提供截图分析、OCR、视觉路由、文档转图和本地图像编辑。 | 先观察无敏感图片，若数据出站无法确认则使用原生手工或本地 OCR。 |
@@ -590,13 +589,11 @@
 | [提示词与错误经验面板](#plugin-1418691015-root) | 在会话标题栏编辑全局和会话提示词，并审核模型自报错误的经验草稿。 | [Q04](../../plugins/1015677515--dsh-prompt-errornotes-desk/INSIGHT.md#research-q04) 先只采用经核实的合成教训。 |
 | [文件检索](#plugin-1334015817-root) | 在 DeepSeek Harness 会话侧栏浏览工作区，按名称或内容检索文件，并预览、引用或编辑文本。 | [Q04](../../plugins/jiyr0119--dsh-workspace-explorer/INSIGHT.md#research-q04) 建议在可回滚的非关键项目用相同文件验证查找、行号和写回。 |
 | [文渊阁](#plugin-1451414511-root) | 给 DSH 增加并行项目、成员任务、归属与验收账本，支持递延唤醒。 | 现阶段观察接受与恢复行为。 |
-| [无限五代](#plugin-1335211378-root) | 在 DeepSeek Harness 中接入本地审阅工作台、会话状态和日志视图。 | [Q04](../../plugins/minglink--dsh-infinite-gen-5/INSIGHT.md#research-q04) 限于观察证据和已授权的本地审查形式。 |
 | [智能 UI](#plugin-1411325562-root) | Host 提供 Skill、文件存储与经会话校验的状态 API；Web 通过 DSH 助手输出槽渲染交互式回答。 | 重复调整单一公式的 DSH 用户可用合成账单对照。 |
 | [梁神模式](#plugin-1335248751-packages-dsh-liangshen) | 在 DSH 提供梁神预设，将首阶段双工具切换到后续 Code Mode。 | 先在隔离 home 观察预设文件和请求边界。 |
 | [模型接力](#plugin-1415863200-root) | 把候选队列包装成模型，提交前切换并按会话/模板隔离，另有全局自动继续；停止与终态需核。 | 观察：先修/验失败终态和关闭/等待语义，限定可回滚任务与候选，再对照正确产物、人工和全成本；发生越过停止/重复/账实不符即查未决后回退，见[Q06](../../plugins/airisey--dsh-model-failover/INSIGHT.md#research-q06)。 |
 | [飞书 DSH 机器人](#plugin-1333496313-root) | 将 DSH 接入飞书私聊、群聊和话题，支持任务状态、通知与审批交互。 | 先用假渠道、无写权限的测试工作区核对隔离、账本和批准条件。 |
 | [鲸屿 Whale Isle](#plugin-1333141598-root) | 基于 DeepSeek Harness 的社区桌面客户端，整合对话、文件预览、终端与 Git。 | [Q04](../../plugins/chisaalter--whaleisle/INSIGHT.md#research-q04)熟悉DSH者用备份/副本工作区核home与退出重开，异常停更新回官方CLI/Web对账。 |
-| [鲸挑细选 · Agent Compare](#plugin-1442340074-root) | 在 DSH 主对话中生成两至四份回答、文件或网页方案，按共同条件比较，并审查后采用。 | [Q04](../../plugins/lijiaqi-ai-product-manager--dsh-agent-compare/INSIGHT.md#research-q04) 先对两个可丢弃页面方案设置一项共同交互检查，比较实际行为和采用前的路径清单。 |
 | [鲸鱼女仆 UI 根工程资源](#plugin-1334800188-root) | 提供鲸鱼主题项目的中英文安装/开发文档，以及委派子插件构建、测试和检查的根命令。 | 作为只读工程资源先定位子包/profile与发行证据，不把根装为主题。 |
 
 <a id="plugin-1377185339-root"></a>
@@ -987,15 +984,15 @@
 
 ## [AgentTeams](../../plugins/nanmicoder--dsh-agent-teams/INSIGHT.md)
 
-[![GitHub ★ 3,231](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=3%2C231&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/NanmiCoder/dsh-agent-teams) [![npm 30d 58,218](https://img.shields.io/static/v1?label=npm+30d&message=58%2C218&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@nanmicoder/dsh-agent-teams) [![最新发布 2026-12-01](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-01&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@nanmicoder/dsh-agent-teams)
+[![GitHub ★ 3,366](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=3%2C366&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/NanmiCoder/dsh-agent-teams) [![npm 30d 62,788](https://img.shields.io/static/v1?label=npm+30d&message=62%2C788&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@nanmicoder/dsh-agent-teams) [![最新发布 2026-12-14](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-14&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@nanmicoder/dsh-agent-teams)
 
-> **用途**：维护者想把两条互不等待的源码核查分给不同成员，又能核对后续工作属于哪一次尝试。[Q01](../../plugins/nanmicoder--dsh-agent-teams/INSIGHT.md#research-q01)
+> **用途**：队长需要把独立模块分给多个成员，再安排其他成员复核。
 
-> **亮点**：任务停放保持 attempt 归属，有界改派进度只投发给新目标。[Q01](../../plugins/nanmicoder--dsh-agent-teams/INSIGHT.md#research-q01) 同时检查独立评审和实际 fallback 模型信息，便于在验收前核对执行来源。[Q03](../../plugins/nanmicoder--dsh-agent-teams/INSIGHT.md#research-q03)
+> **亮点**：失败恢复保留原任务尝试，评审还会检查负责人与被评对象，便于查清责任。[Q02](../../plugins/nanmicoder--dsh-agent-teams/INSIGHT.md#research-q02) [Q03](../../plugins/nanmicoder--dsh-agent-teams/INSIGHT.md#research-q03)
 
-> **思考**：持久邮箱和宿主接收都要独立验证，成员的停放与停止不能只凭 Web 显示判断。[Q01](../../plugins/nanmicoder--dsh-agent-teams/INSIGHT.md#research-q01) [Q02](../../plugins/nanmicoder--dsh-agent-teams/INSIGHT.md#research-q02)
+> **思考**：团队界面出现时提供方可能还未验证，已读也不能证明成员完成工作。[Q01](../../plugins/nanmicoder--dsh-agent-teams/INSIGHT.md#research-q01) [Q02](../../plugins/nanmicoder--dsh-agent-teams/INSIGHT.md#research-q02)
 
-> **建议**：待验证尝试级停放及带归属的交接能减少并行中的不可见重复。按 [Q05](../../plugins/nanmicoder--dsh-agent-teams/INSIGHT.md#research-q05) 比较误派、总等待和队长复核量，无改善时保留串行。
+> **建议**：把尝试编号、签收和成果并列，检验能否减少重复派工及复核时间。[Q04](../../plugins/nanmicoder--dsh-agent-teams/INSIGHT.md#research-q04)
 
 [查看完整分析](../../plugins/nanmicoder--dsh-agent-teams/INSIGHT.md) · [返回表格](#category-index)
 
@@ -1271,22 +1268,6 @@
 
 [查看完整分析](../../plugins/hyhmrright--brooks-lint/INSIGHT.md) · [返回表格](#category-index)
 
-<a id="plugin-1276665883-packages-dsh-plugin-browserskill"></a>
-
-## [BrowserSkill for DeepSeek Harness](../../plugins/tencent--browserskill--packages-dsh-plugin-browserskill/INSIGHT.md)
-
-[![GitHub ★ 10,949](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=10%2C949&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Tencent/BrowserSkill) [![npm 30d 55,060](https://img.shields.io/static/v1?label=npm+30d&message=55%2C060&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@wxg-prc-cpg/browser-skill-dsh-plugin) [![最新发布 2026-11-30](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-30&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@wxg-prc-cpg/browser-skill-dsh-plugin)
-
-> **用途**：已有 BrowserSkill 环境的开发者可在 DSH 会话中只读核对获准的测试页面。[Q01](../../plugins/tencent--browserskill--packages-dsh-plugin-browserskill/INSIGHT.md#research-q01)
-
-> **亮点**：在 DSH 宿主及 Agent 作用域按需提供同一套 BrowserSkill 指引，结合本机发现为新会话补充安装提示。[Q01](../../plugins/tencent--browserskill--packages-dsh-plugin-browserskill/INSIGHT.md#research-q01) [Q02](../../plugins/tencent--browserskill--packages-dsh-plugin-browserskill/INSIGHT.md#research-q02)
-
-> **思考**：技能可见、CLI 文件存在、扩展已连接和目标页正确是四个独立条件；已有会话还可能保存旧的准备提示。[Q02](../../plugins/tencent--browserskill--packages-dsh-plugin-browserskill/INSIGHT.md#research-q02) [Q03](../../plugins/tencent--browserskill--packages-dsh-plugin-browserskill/INSIGHT.md#research-q03)
-
-> **建议**：可试验用任务标识、实际页面和关闭回执一起核对结果和退出，比较是否减少错页与未退出。尚未验证。[Q04](../../plugins/tencent--browserskill--packages-dsh-plugin-browserskill/INSIGHT.md#research-q04)
-
-[查看完整分析](../../plugins/tencent--browserskill--packages-dsh-plugin-browserskill/INSIGHT.md) · [返回表格](#category-index)
-
 <a id="plugin-1349267272-root"></a>
 
 ## [CA 参考库](../../plugins/ansonfishing--dsh-ca-ref/INSIGHT.md)
@@ -1323,15 +1304,15 @@
 
 ## [CC Safety Net](../../plugins/kenryu42--cc-safety-net/INSIGHT.md)
 
-[![GitHub ★ 2,185](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=2%2C185&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/kenryu42/cc-safety-net) [![npm 30d 205,484](https://img.shields.io/static/v1?label=npm+30d&message=205%2C484&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/cc-safety-net) [![最新发布 2026-12-03](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-03&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/cc-safety-net)
+[![GitHub ★ 2,249](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=2%2C249&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/kenryu42/cc-safety-net) [![npm 30d 219,091](https://img.shields.io/static/v1?label=npm+30d&message=219%2C091&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/cc-safety-net) [![最新发布 2026-12-12](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-12&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/cc-safety-net)
 
-> **用途**：维护 DSH 工作区的人可以在不动真实文件的测试环境里核对工具规则是否在操作前生效。[Q01](../../plugins/kenryu42--cc-safety-net/INSIGHT.md#research-q01)
+> **用途**：维护开发环境时，需要区分规则拒绝、检查故障和执行后提醒。
 
-> **亮点**：为 DSH 工具入口提供执行前的规则判断，同时报告实际策略降级和事后未覆盖项，便于维护人员定位。[Q01](../../plugins/kenryu42--cc-safety-net/INSIGHT.md#research-q01) [Q02](../../plugins/kenryu42--cc-safety-net/INSIGHT.md#research-q02)
+> **亮点**：将部分审批条件落实为可追查规则编号的判断，并附加覆盖提醒。[Q01](../../plugins/kenryu42--cc-safety-net/INSIGHT.md#research-q01) [Q02](../../plugins/kenryu42--cc-safety-net/INSIGHT.md#research-q02)
 
-> **思考**：后置提醒无法逆转已执行操作，启用守卫也不能推定所有工具已受前置规则覆盖。活动来源及原生审批应分别核对。[Q01](../../plugins/kenryu42--cc-safety-net/INSIGHT.md#research-q01) [Q02](../../plugins/kenryu42--cc-safety-net/INSIGHT.md#research-q02)
+> **思考**：事后提醒无法撤销操作，提醒去重也让沉默不足以证明已检查。[Q01](../../plugins/kenryu42--cc-safety-net/INSIGHT.md#research-q01) [Q03](../../plugins/kenryu42--cc-safety-net/INSIGHT.md#research-q03)
 
-> **建议**：可将活动规则来源、注册范围和安全的内存计数合成验收结果，测试能否较只读拒绝提示更快发现覆盖盲区。尚未验证。[Q03](../../plugins/kenryu42--cc-safety-net/INSIGHT.md#research-q03)
+> **建议**：用仅含工具名和检查阶段的统计辅助清单核对，比较工时与漏记次数。[Q03](../../plugins/kenryu42--cc-safety-net/INSIGHT.md#research-q03)
 
 [查看完整分析](../../plugins/kenryu42--cc-safety-net/INSIGHT.md) · [返回表格](#category-index)
 
@@ -1815,6 +1796,22 @@
 
 [查看完整分析](../../plugins/hyclub--deepseek-harness-game-studios/INSIGHT.md) · [返回表格](#category-index)
 
+<a id="plugin-1334325657-root"></a>
+
+## [DeepSeek Harness Remote](../../plugins/liguobao--ds-harness-remote/INSIGHT.md)
+
+[![GitHub ★ 4,785](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=4%2C785&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/liguobao/ds-harness-remote) [![npm 30d 153,569](https://img.shields.io/static/v1?label=npm+30d&message=153%2C569&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/ds-harness-remote) [![最新发布 2026-12-13](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-13&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/ds-harness-remote)
+
+> **用途**：开发者离开工位后需要核对远端工作区和任务进展，尤其要判断文件是否已经发出。
+
+> **亮点**：把工作区核验、模型来源转换和操作查询放进跨设备工作流。[Q01](../../plugins/liguobao--ds-harness-remote/INSIGHT.md#research-q01) [Q02](../../plugins/liguobao--ds-harness-remote/INSIGHT.md#research-q02) [Q03](../../plugins/liguobao--ds-harness-remote/INSIGHT.md#research-q03)
+
+> **思考**：重放状态按来源处理，正文仍需获准传输。查无回执也可能已执行，须回原机核对。[Q02](../../plugins/liguobao--ds-harness-remote/INSIGHT.md#research-q02) [Q03](../../plugins/liguobao--ds-harness-remote/INSIGHT.md#research-q03)
+
+> **建议**：在上传回执旁列出主机、会话和最后确认阶段，比较断线后的误重发次数。[Q04](../../plugins/liguobao--ds-harness-remote/INSIGHT.md#research-q04)
+
+[查看完整分析](../../plugins/liguobao--ds-harness-remote/INSIGHT.md) · [返回表格](#category-index)
+
 <a id="plugin-1333718792-root"></a>
 
 ## [DeepSeek Harness Tauri Desktop](../../plugins/dsh-tauri--deepseek-harness-desktop/INSIGHT.md)
@@ -1915,15 +1912,15 @@
 
 ## [Desktop CC GUI](../../plugins/zhukunpenglinyutong--desktop-cc-gui/INSIGHT.md)
 
-[![GitHub ★ 4,582](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=4%2C582&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/zhukunpenglinyutong/desktop-cc-gui)
+[![GitHub ★ 4,669](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=4%2C669&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/zhukunpenglinyutong/desktop-cc-gui)
 
-> **用途**：同时使用多种编码引擎的开发者希望从一个桌面界面访问同一项目，确认每次发送的引擎、会话、工具结果和结束状态。[Q01](../../plugins/zhukunpenglinyutong--desktop-cc-gui/INSIGHT.md#research-q01)
+> **用途**：需要恢复项目对话的桌面开发者。[Q01](../../plugins/zhukunpenglinyutong--desktop-cc-gui/INSIGHT.md#research-q01)
 
-> **亮点**：[Q01](../../plugins/zhukunpenglinyutong--desktop-cc-gui/INSIGHT.md#research-q01) [Q02](../../plugins/zhukunpenglinyutong--desktop-cc-gui/INSIGHT.md#research-q02) 相比逐个切换原生入口，桌面界面将多个引擎的项目与会话放在同一处。DSH 使用独立宿主传输，原生 ID 和结构化事件接进客户端记录。
+> **亮点**：已有会话沿用原生编号，减少人工重建上下文。[Q01](../../plugins/zhukunpenglinyutong--desktop-cc-gui/INSIGHT.md#research-q01)
 
-> **思考**：[Q03](../../plugins/zhukunpenglinyutong--desktop-cc-gui/INSIGHT.md#research-q03) 普通 DSH 工具审批自动回 allowed-once。计划模式的 active 回读及 typed 评审是另一层控制，批准送达只进入 Starting，当前工作区实际权限取决于宿主。
+> **思考**：普通审批会自动允许一次，计划状态不能证明只读。[Q02](../../plugins/zhukunpenglinyutong--desktop-cc-gui/INSIGHT.md#research-q02)
 
-> **建议**：[Q05](../../plugins/zhukunpenglinyutong--desktop-cc-gui/INSIGHT.md#research-q05) 分开展示普通审批、计划确认和宿主实际限制，并标示探测时效或未知，可能减少开发者把评审当执行隔离的情况。比较权限误判及错误重发。
+> **建议**：分开标出计划、审批和进程归属或能减少误判。[Q03](../../plugins/zhukunpenglinyutong--desktop-cc-gui/INSIGHT.md#research-q03)
 
 [查看完整分析](../../plugins/zhukunpenglinyutong--desktop-cc-gui/INSIGHT.md) · [返回表格](#category-index)
 
@@ -2023,22 +2020,6 @@
 
 [查看完整分析](../../plugins/sheepofsheep--dsh-doyourweb/INSIGHT.md) · [返回表格](#category-index)
 
-<a id="plugin-1334325657-root"></a>
-
-## [ds-harness-remote](../../plugins/liguobao--ds-harness-remote/INSIGHT.md)
-
-[![GitHub ★ 4,279](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=4%2C279&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/liguobao/ds-harness-remote) [![npm 30d 145,217](https://img.shields.io/static/v1?label=npm+30d&message=145%2C217&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/ds-harness-remote) [![最新发布 2026-12-01](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-01&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/ds-harness-remote)
-
-> **用途**：离开原电脑的 DSH 用户，可在已授权设备上核对原 Host 的会话及工作区状态。[Q01](../../plugins/liguobao--ds-harness-remote/INSIGHT.md#research-q01)
-
-> **亮点**：按 Host、后端、工作区和会话绑定读取，校验 scoped ACP 会话的真实目录。[Q01](../../plugins/liguobao--ds-harness-remote/INSIGHT.md#research-q01) 分块读在双方支持时核对传输边界，断线审批保留及写入未知结果各有明确处理。[Q02](../../plugins/liguobao--ds-harness-remote/INSIGHT.md#research-q02) [Q03](../../plugins/liguobao--ds-harness-remote/INSIGHT.md#research-q03)
-
-> **思考**：设备受信并不能替代实际 Host 权限和终端控制。已提交无回执仍可能执行，找不到状态时先从 Host 核对。[Q02](../../plugins/liguobao--ds-harness-remote/INSIGHT.md#research-q02) [Q03](../../plugins/liguobao--ds-harness-remote/INSIGHT.md#research-q03)
-
-> **建议**：待验证在同一视图里显示原 Host、操作阶段和可核对结果，能减少断线后的错误重试。按 [Q05](../../plugins/liguobao--ds-harness-remote/INSIGHT.md#research-q05) 对照实际回执及误判，若无改善继续采用本机核查。
-
-[查看完整分析](../../plugins/liguobao--ds-harness-remote/INSIGHT.md) · [返回表格](#category-index)
-
 <a id="plugin-1334939514-root"></a>
 
 ## [DSH Agency Agents](../../plugins/michengai--dsh-agency-agents/INSIGHT.md)
@@ -2054,6 +2035,22 @@
 > **建议**：[Q04](../../plugins/michengai--dsh-agency-agents/INSIGHT.md#research-q04) 测试冻结成员路线和交付状态能否降低人工合并成本。
 
 [查看完整分析](../../plugins/michengai--dsh-agency-agents/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1442340074-root"></a>
+
+## [DSH Agent Compare](../../plugins/lijiaqi-ai-product-manager--dsh-agent-compare/INSIGHT.md)
+
+[![GitHub ★ 585](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=585&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare) [![npm 30d 515,525](https://img.shields.io/static/v1?label=npm+30d&message=515%2C525&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-agent-compare) [![最新发布 2026-12-15](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-15&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-agent-compare)
+
+> **用途**：开发者希望先看结果再审查不同实现。[Q01](../../plugins/lijiaqi-ai-product-manager--dsh-agent-compare/INSIGHT.md#research-q01)
+
+> **亮点**：把共用验收与分阶段揭晓结合，允许先评价产物再看实现。[Q01](../../plugins/lijiaqi-ai-product-manager--dsh-agent-compare/INSIGHT.md#research-q01)
+
+> **思考**：大补丁可能被截断，撤销也会保留后续编辑冲突。[Q02](../../plugins/lijiaqi-ai-product-manager--dsh-agent-compare/INSIGHT.md#research-q02)
+
+> **建议**：盲选后再核对同一份验收单，或可减少误选。[Q03](../../plugins/lijiaqi-ai-product-manager--dsh-agent-compare/INSIGHT.md#research-q03)
+
+[查看完整分析](../../plugins/lijiaqi-ai-product-manager--dsh-agent-compare/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1333486649-packages-dsh-agent-inbox"></a>
 
@@ -2646,22 +2643,6 @@
 > **建议**：如果状态准确且所选模型明确，宿主接入应降低操作切换；反之保留原客户端。[Q04](../../plugins/dingminhua--dsh-connect-trae/INSIGHT.md#research-q04)
 
 [查看完整分析](../../plugins/dingminhua--dsh-connect-trae/INSIGHT.md) · [返回表格](#category-index)
-
-<a id="plugin-1349641014-root"></a>
-
-## [DSH Connect WorkBuddy](../../plugins/dingminhua--dsh-connect-workbuddy/INSIGHT.md)
-
-[![GitHub ★ 2,322](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=2%2C322&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/dingminhua/dsh-connect-workbuddy) [![npm 30d 149,835](https://img.shields.io/static/v1?label=npm+30d&message=149%2C835&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-connect-workbuddy) [![最新发布 2026-12-06](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-06&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-connect-workbuddy)
-
-> **用途**：适合有 WorkBuddy 使用权限且希望在 DSH 内维持开发上下文和工作流的用户。
-
-> **亮点**：[Q01](../../plugins/dingminhua--dsh-connect-workbuddy/INSIGHT.md#research-q01) 显示宿主可在原会话选择已配置模型。[Q03](../../plugins/dingminhua--dsh-connect-workbuddy/INSIGHT.md#research-q03) 的媒体链把素材检查、任务提交和已提交后的查询分开回传信息。
-
-> **思考**：[Q02](../../plugins/dingminhua--dsh-connect-workbuddy/INSIGHT.md#research-q02) 的隐私声明不能证明上游如何使用内容。[Q03](../../plugins/dingminhua--dsh-connect-workbuddy/INSIGHT.md#research-q03) 的请求返回也不能取代正式账单，轮询失败仍可能已扣费。
-
-> **建议**：[Q05](../../plugins/dingminhua--dsh-connect-workbuddy/INSIGHT.md#research-q05) 提出将交付状态、上游任务与账单分别回查验证，检验能否减少把暂时未取回当成未提交。
-
-[查看完整分析](../../plugins/dingminhua--dsh-connect-workbuddy/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1337120763-root"></a>
 
@@ -3847,6 +3828,22 @@
 
 [查看完整分析](../../plugins/jingyu-er--dsh-stm32/INSIGHT.md) · [返回表格](#category-index)
 
+<a id="plugin-1450958419-root"></a>
+
+## [DSH Studio](../../plugins/marsken88--dsh-studio/INSIGHT.md)
+
+[![GitHub ★ 41](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=41&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/marsken88/dsh-studio) [![npm 30d 47,773](https://img.shields.io/static/v1?label=npm+30d&message=47%2C773&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@marsken/dsh-studio) [![最新发布 2026-12-07](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-07&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@marsken/dsh-studio)
+
+> **用途**：多位专家合作且任务有前后顺序的团队。[Q01](../../plugins/marsken88--dsh-studio/INSIGHT.md#research-q01)
+
+> **亮点**：把在办量计入轮转份额，同时排除前置未完成的卡。[Q01](../../plugins/marsken88--dsh-studio/INSIGHT.md#research-q01)
+
+> **思考**：投递方式不能证明结论回填，前置引用缺失也会阻塞。[Q02](../../plugins/marsken88--dsh-studio/INSIGHT.md#research-q02)
+
+> **建议**：同时核对首单等待和回填情况或能识别无效调度。[Q03](../../plugins/marsken88--dsh-studio/INSIGHT.md#research-q03)
+
+[查看完整分析](../../plugins/marsken88--dsh-studio/INSIGHT.md) · [返回表格](#category-index)
+
 <a id="plugin-1425006726-root"></a>
 
 ## [DSH Subagent](../../plugins/1373700184--dsh-subagent/INSIGHT.md)
@@ -4038,6 +4035,22 @@
 > **建议**：可在接入前预报工具名称冲突，失败后把释放成功和实际残留分别列出。需用注入错误的同条件对照检查诊断是否变快。[Q04](../../plugins/omdsh-dev--dsh-toolkit/INSIGHT.md#research-q04)
 
 [查看完整分析](../../plugins/omdsh-dev--dsh-toolkit/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1333111893-root"></a>
+
+## [DSH TUI](../../plugins/ccch1mneyyy--dsh-tui/INSIGHT.md)
+
+[![GitHub ★ 9,140](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=9%2C140&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/ccch1mneyyy/dsh-TUI) [![npm 30d 67,220](https://img.shields.io/static/v1?label=npm+30d&message=67%2C220&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@deepseek-harness-tui/dsh-tui) [![最新发布 2026-12-15](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-15&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@deepseek-harness-tui/dsh-tui)
+
+> **用途**：需在升级后恢复旧工作区并更换预设的终端用户。[Q01](../../plugins/ccch1mneyyy--dsh-tui/INSIGHT.md#research-q01)
+
+> **亮点**：恢复时先读会话选择，再按实际名单解析旧名，保留仍然可用的原名。[Q02](../../plugins/ccch1mneyyy--dsh-tui/INSIGHT.md#research-q02)
+
+> **思考**：已有轮次时保存的新默认值只影响今后选择，当前工具仍要另查。[Q02](../../plugins/ccch1mneyyy--dsh-tui/INSIGHT.md#research-q02)
+
+> **建议**：并列显示运行预设和未来默认或可降低重启误判。[Q03](../../plugins/ccch1mneyyy--dsh-tui/INSIGHT.md#research-q03)
+
+[查看完整分析](../../plugins/ccch1mneyyy--dsh-tui/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1333100390-root"></a>
 
@@ -6951,22 +6964,6 @@
 
 [查看完整分析](../../plugins/1264459640--dsh-trellis/INSIGHT.md) · [返回表格](#category-index)
 
-<a id="plugin-1333111893-root"></a>
-
-## [dsh-TUI](../../plugins/ccch1mneyyy--dsh-tui/INSIGHT.md)
-
-[![GitHub ★ 8,757](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=8%2C757&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/ccch1mneyyy/dsh-TUI) [![npm 30d 76,076](https://img.shields.io/static/v1?label=npm+30d&message=76%2C076&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@deepseek-harness-tui/dsh-tui) [![最新发布 2026-11-19](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-19&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@deepseek-harness-tui/dsh-tui)
-
-> **用途**：经常留在终端的开发者可在同一会话核对产物并尝试恢复被中断的工作。[Q01](../../plugins/ccch1mneyyy--dsh-tui/INSIGHT.md#research-q01)
-
-> **亮点**：终端直接使用工具报告的产物路径，并在已有入口上复用屏幕。[Q01](../../plugins/ccch1mneyyy--dsh-tui/INSIGHT.md#research-q01) 新版以真实预设列表判定兼容回退，并将通知延后到成功挂载和可见界面之后。[Q03](../../plugins/ccch1mneyyy--dsh-tui/INSIGHT.md#research-q03)
-
-> **思考**：重启的首帧不能说明会话和文件已经恢复。已开展工作的会话也可能只更新未来默认，仍须核对实际加载的预设和工具。[Q02](../../plugins/ccch1mneyyy--dsh-tui/INSIGHT.md#research-q02) [Q03](../../plugins/ccch1mneyyy--dsh-tui/INSIGHT.md#research-q03)
-
-> **建议**：待验证将未来默认和当前运行预设并列能减少重启后的误判。按 [Q05](../../plugins/ccch1mneyyy--dsh-tui/INSIGHT.md#research-q05) 对照错归属、时间与合格任务，若无改善则保留原入口。
-
-[查看完整分析](../../plugins/ccch1mneyyy--dsh-tui/INSIGHT.md) · [返回表格](#category-index)
-
 <a id="plugin-1339479954-root"></a>
 
 ## [dsh-ui-ux-pro-max](../../plugins/chenyiming-aaa--dsh-ui-ux-pro-max/INSIGHT.md)
@@ -8583,6 +8580,22 @@
 
 [查看完整分析](../../plugins/btspoony--mstar-harness/INSIGHT.md) · [返回表格](#category-index)
 
+<a id="plugin-1366469793-root"></a>
+
+## [Multi-root Workspace](../../plugins/cherrchen--dsh-plugin-multi-root-workspace/INSIGHT.md)
+
+[![GitHub ★ 41](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=41&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/cherrchen/dsh-plugin-multi-root-workspace) [![npm 30d 6,538](https://img.shields.io/static/v1?label=npm+30d&message=6%2C538&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@dsh-electron/dsh-plugin-multi-root-workspace) [![最新发布 2026-12-14](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-14&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@dsh-electron/dsh-plugin-multi-root-workspace)
+
+> **用途**：前端开发者要参考同级接口仓库，同时把修改限定在已授权项目。
+
+> **亮点**：把目录清单接入文件操作和沙箱范围，在同一会话维护不同目录的访问级别。[Q01](../../plugins/cherrchen--dsh-plugin-multi-root-workspace/INSIGHT.md#research-q01) [Q02](../../plugins/cherrchen--dsh-plugin-multi-root-workspace/INSIGHT.md#research-q02)
+
+> **思考**：固定读写根可在只读会话中保持可写，其他插件自启进程也需另行确认。[Q02](../../plugins/cherrchen--dsh-plugin-multi-root-workspace/INSIGHT.md#research-q02)
+
+> **建议**：同时展示登记与当前有效权限，观察跨仓操作前的权限误判是否减少。[Q03](../../plugins/cherrchen--dsh-plugin-multi-root-workspace/INSIGHT.md#research-q03)
+
+[查看完整分析](../../plugins/cherrchen--dsh-plugin-multi-root-workspace/INSIGHT.md) · [返回表格](#category-index)
+
 <a id="plugin-1331025830-root"></a>
 
 ## [Multica DSH Runtime](../../plugins/multica-ai--dsh-multica-runtime/INSIGHT.md)
@@ -8598,22 +8611,6 @@
 > **建议**：[Q04](../../plugins/multica-ai--dsh-multica-runtime/INSIGHT.md#research-q04) cleanup未知信号是否改善daemon资源回收需要故障对照。
 
 [查看完整分析](../../plugins/multica-ai--dsh-multica-runtime/INSIGHT.md) · [返回表格](#category-index)
-
-<a id="plugin-953521037-packages-dsh-plugin"></a>
-
-## [Next AI Draw.io for DSH](../../plugins/dayuanjiang--next-ai-draw-io--packages-dsh-plugin/INSIGHT.md)
-
-[![GitHub ★ 37,384](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=37%2C384&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/DayuanJiang/next-ai-draw-io) [![npm 30d 6,485](https://img.shields.io/static/v1?label=npm+30d&message=6%2C485&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@next-ai-drawio/dsh) [![最新发布 2026-11-28](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-28&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@next-ai-drawio/dsh)
-
-> **用途**：在 DSH 会话绘制流程图并交给人编辑的团队。
-
-> **亮点**：[Q01](../../plugins/dayuanjiang--next-ai-draw-io--packages-dsh-plugin/INSIGHT.md#research-q01) 将成功工具回执与正确会话的预览链接结合。
-
-> **思考**：[Q02](../../plugins/dayuanjiang--next-ai-draw-io--packages-dsh-plugin/INSIGHT.md#research-q02) MCP 版本独立解析，指南的保真实际需检验；[Q03](../../plugins/dayuanjiang--next-ai-draw-io--packages-dsh-plugin/INSIGHT.md#research-q03) 浏览器同步与导出各自验收。
-
-> **建议**：[Q04](../../plugins/dayuanjiang--next-ai-draw-io--packages-dsh-plugin/INSIGHT.md#research-q04) 将画布、会话和产物版本回执并列，测试是否降低误交付。
-
-[查看完整分析](../../plugins/dayuanjiang--next-ai-draw-io--packages-dsh-plugin/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1185828998-root"></a>
 
@@ -8807,22 +8804,6 @@
 
 [查看完整分析](../../plugins/gcwing--openbitfun/INSIGHT.md) · [返回表格](#category-index)
 
-<a id="plugin-1147866277-extensions-dsh-openbitfun"></a>
-
-## [OpenBitFun for DSH](../../plugins/openbitfun--openbitfun--extensions-dsh-openbitfun/INSIGHT.md)
-
-[![GitHub ★ 4,756](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=4%2C756&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/openBitFun/OpenBitFun)
-
-> **用途**：同机使用 OpenBitFun 与 DSH 的人，希望把一项有明确工作目录的短任务交给另一个执行器，再把回执留在当前对话。
-
-> **亮点**：固定包把第二执行器接成 DSH 的模型工具，将任务输入和回执形状留在同一对话；真正执行任务的能力来自 OpenBitFun。[Q01](../../plugins/openbitfun--openbitfun--extensions-dsh-openbitfun/INSIGHT.md#research-q01)
-
-> **思考**：同提交握手缺少模型与权限响应声明，取消关联字段及终态正文也未完整接入。[Q02](../../plugins/openbitfun--openbitfun--extensions-dsh-openbitfun/INSIGHT.md#research-q02) [Q03](../../plugins/openbitfun--openbitfun--extensions-dsh-openbitfun/INSIGHT.md#research-q03) [Q04](../../plugins/openbitfun--openbitfun--extensions-dsh-openbitfun/INSIGHT.md#research-q04)
-
-> **建议**：两端共享的验收夹具可望在交付前发现握手、正文和退出字段漂移，其价值要与人工交接比较。[Q05](../../plugins/openbitfun--openbitfun--extensions-dsh-openbitfun/INSIGHT.md#research-q05)
-
-[查看完整分析](../../plugins/openbitfun--openbitfun--extensions-dsh-openbitfun/INSIGHT.md) · [返回表格](#category-index)
-
 <a id="plugin-1350368388-packages-plugin"></a>
 
 ## [opencode2dsh](../../plugins/fishbottle7--opencode2dsh--packages-plugin/INSIGHT.md)
@@ -8907,15 +8888,15 @@
 
 ## [Ouroboros for DSH](../../plugins/q00--ouroboros--integrations-dsh-plugin/INSIGHT.md)
 
-[![GitHub ★ 6,416](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=6%2C416&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Q00/ouroboros)
+[![GitHub ★ 6,450](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=6%2C450&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Q00/ouroboros)
 
-> **用途**：已有 DSH Profile 的开发团队在讨论模糊需求后要交付足够具体的规格。合格结果是执行者可以逐项核对的需求边界和验收条件。
+> **用途**：开发团队希望把目标整理为明确的验收条目，再逐条核查结果。
 
-> **亮点**：它把反复维护的宿主接线收进一个可替换的配置层，已有 DSH 会话可以直接发起规格访谈。访谈逻辑仍来自 Ouroboros，协议适配来自宿主的 MCP 客户端。增量集中在工作流入口和可维护的连接配置。[Q01](../../plugins/q00--ouroboros--integrations-dsh-plugin/INSIGHT.md#research-q01)
+> **亮点**：将启动参数和超时设置收进 DSH 补丁，减少重复配置。[Q01](../../plugins/q00--ouroboros--integrations-dsh-plugin/INSIGHT.md#research-q01)
 
-> **思考**：工具可见只能证明发现阶段有结果。若访谈模型选择 ACP 后端，需要独立可信配置和可用二进制。补丁会显式将两种已设置的模型凭据交给另外的 Python 进程，且运行分发未固定。若启用宿主执行，还要看到派工成功回写并独立验收结果。[Q02](../../plugins/q00--ouroboros--integrations-dsh-plugin/INSIGHT.md#research-q02) [Q03](../../plugins/q00--ouroboros--integrations-dsh-plugin/INSIGHT.md#research-q03)
+> **思考**：工具发现不能确认访谈后端可用，工作流版本未锁定也影响验收错误的解释。[Q02](../../plugins/q00--ouroboros--integrations-dsh-plugin/INSIGHT.md#research-q02) [Q03](../../plugins/q00--ouroboros--integrations-dsh-plugin/INSIGHT.md#research-q03)
 
-> **建议**：可以分别为工具发现、访谈产出和执行收尾记录回执，并给每种失败附独立退路。与仅检查工具列表相比，这可能降低首次接入的故障误判，仍需受控对照。[Q05](../../plugins/q00--ouroboros--integrations-dsh-plugin/INSIGHT.md#research-q05)
+> **建议**：按工具发现、访谈追问和清单产出分阶段记录结果，比较首次排障耗时。[Q04](../../plugins/q00--ouroboros--integrations-dsh-plugin/INSIGHT.md#research-q04)
 
 [查看完整分析](../../plugins/q00--ouroboros--integrations-dsh-plugin/INSIGHT.md) · [返回表格](#category-index)
 
@@ -9847,22 +9828,6 @@
 
 [查看完整分析](../../plugins/suifei--dsh-ai-team/INSIGHT.md) · [返回表格](#category-index)
 
-<a id="plugin-1335211378-root"></a>
-
-## [无限五代](../../plugins/minglink--dsh-infinite-gen-5/INSIGHT.md)
-
-[![GitHub ★ 4,865](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=4%2C865&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Minglink/dsh-infinite-gen-5)
-
-> **用途**：审查自有本地记录、需要分别追踪角色批准和工作状态的维护者。
-
-> **亮点**：[Q01](../../plugins/minglink--dsh-infinite-gen-5/INSIGHT.md#research-q01) 将可浏览状态和日志分页作为审阅入口。
-
-> **思考**：[Q02](../../plugins/minglink--dsh-infinite-gen-5/INSIGHT.md#research-q02) 日志只覆盖已留下的事件，分页游标和实际动作授权各有边界。
-
-> **建议**：[Q04](../../plugins/minglink--dsh-infinite-gen-5/INSIGHT.md#research-q04) 验证在日志视图显示原始定位与完整性状态能否减少漏查。
-
-[查看完整分析](../../plugins/minglink--dsh-infinite-gen-5/INSIGHT.md) · [返回表格](#category-index)
-
 <a id="plugin-1411325562-root"></a>
 
 ## [智能 UI](../../plugins/gulagala001--dsh-intelligent-ui/INSIGHT.md)
@@ -9942,22 +9907,6 @@
 > **建议**：[Q04](../../plugins/chisaalter--whaleisle/INSIGHT.md#research-q04)将已有forced/pending诊断形成重开待对账收据可探索，日志同效或提示误导即否定。
 
 [查看完整分析](../../plugins/chisaalter--whaleisle/INSIGHT.md) · [返回表格](#category-index)
-
-<a id="plugin-1442340074-root"></a>
-
-## [鲸挑细选 · Agent Compare](../../plugins/lijiaqi-ai-product-manager--dsh-agent-compare/INSIGHT.md)
-
-[![GitHub ★ 577](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=577&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/lijiaqi-AI-Product-Manager/dsh-agent-compare) [![npm 30d 500,939](https://img.shields.io/static/v1?label=npm+30d&message=500%2C939&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-agent-compare) [![最新发布 2026-12-02](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-02&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-agent-compare)
-
-> **用途**：适合需要比较多个同样合理的页面、文件或回答方案，并能提前约定共同验收的 DSH 用户。
-
-> **亮点**：[Q01](../../plugins/lijiaqi-ai-product-manager--dsh-agent-compare/INSIGHT.md#research-q01) 与 [Q02](../../plugins/lijiaqi-ai-product-manager--dsh-agent-compare/INSIGHT.md#research-q02) 追到同一任务快照、并行候选与一致验收。[Q03](../../plugins/lijiaqi-ai-product-manager--dsh-agent-compare/INSIGHT.md#research-q03) 表明用户能在确认受影响路径后才写入目标，并从采用记录中核查结果。
-
-> **思考**：[Q02](../../plugins/lijiaqi-ai-product-manager--dsh-agent-compare/INSIGHT.md#research-q02) 的归属判决依赖宿主产生的事件记录，无法替代宿主隔离。[Q03](../../plugins/lijiaqi-ai-product-manager--dsh-agent-compare/INSIGHT.md#research-q03) 的文件撤销只覆盖掌握的路径，项目脚本引发的外部状态需独立处理。
-
-> **建议**：[Q05](../../plugins/lijiaqi-ai-product-manager--dsh-agent-compare/INSIGHT.md#research-q05) 提出把共同验收、候选归属和采用状态交给审阅者，可能降低误选未达标方案的概率。需对照同模型、同任务的手工多版流程验证。
-
-[查看完整分析](../../plugins/lijiaqi-ai-product-manager--dsh-agent-compare/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1334800188-root"></a>
 
