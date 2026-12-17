@@ -1,0 +1,45 @@
+{
+    "repository": "Dely0/dsh-personal-workbench",
+    "repository_id": 1335309784,
+    "captured_at": "2026-12-17T10:54:07.468Z",
+    "window_start": "2026-11-17T10:54:07.468Z",
+    "stars": 49,
+    "pushed_at": "2026-12-15T08:27:57Z",
+    "issues": {
+        "open": 1,
+        "closed": 16,
+        "created_30d": 3,
+        "closed_30d": 2,
+        "updated_30d": 3
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-17T10:35:41.342Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "0b2e69adaa5e9fddef1a9efe5adb6db74502e568",
+        "blob_sha": "f479b24a8a5e8800f413e36245e470a339254fe0",
+        "errors_blob_sha": "37b576cb124fd655ca9c63eb3ca5944650bce95c",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "@dely0/dsh-personal-workbench",
+        "captured_at": "2026-12-14T14:17:26.222Z",
+        "window_start": "2026-11-14",
+        "window_end": "2026-12-13",
+        "downloads_30d": 2449,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-14:2026-12-13/%40dely0%2Fdsh-personal-workbench",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-08-20T17:19:08.167Z",
+            "captured_at": "2026-12-14T14:17:26.222Z",
+            "source_url": "https://registry.npmjs.org/%40dely0%2Fdsh-personal-workbench",
+            "error": null,
+            "latest_version": "1.17.2",
+            "latest_published_at": "2026-10-29T11:04:11.936Z",
+            "latest_error": null
+        }
+    }
+}

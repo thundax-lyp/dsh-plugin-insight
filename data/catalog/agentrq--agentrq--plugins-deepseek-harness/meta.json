@@ -1,0 +1,45 @@
+{
+    "repository": "agentrq/agentrq",
+    "repository_id": 1190390511,
+    "captured_at": "2026-12-17T10:54:07.468Z",
+    "window_start": "2026-11-17T10:54:07.468Z",
+    "stars": 1214,
+    "pushed_at": "2026-12-17T10:05:47Z",
+    "issues": {
+        "open": 0,
+        "closed": 72,
+        "created_30d": 49,
+        "closed_30d": 49,
+        "updated_30d": 50
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-17T02:03:17.535Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "0b2e69adaa5e9fddef1a9efe5adb6db74502e568",
+        "blob_sha": "f479b24a8a5e8800f413e36245e470a339254fe0",
+        "errors_blob_sha": "37b576cb124fd655ca9c63eb3ca5944650bce95c",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "@agentrq/dsh-plugin-agentrq",
+        "captured_at": "2026-12-17T10:54:07.468Z",
+        "window_start": "2026-11-17",
+        "window_end": "2026-12-16",
+        "downloads_30d": 250,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-17:2026-12-16/%40agentrq%2Fdsh-plugin-agentrq",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-08-15T19:41:36.685Z",
+            "captured_at": "2026-12-17T10:54:07.468Z",
+            "source_url": "https://registry.npmjs.org/%40agentrq%2Fdsh-plugin-agentrq",
+            "error": null,
+            "latest_version": "0.2.8",
+            "latest_published_at": "2026-10-13T06:46:33.300Z",
+            "latest_error": null
+        }
+    }
+}

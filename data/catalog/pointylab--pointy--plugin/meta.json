@@ -1,0 +1,45 @@
+{
+    "repository": "pointylab/pointy",
+    "repository_id": 1446059532,
+    "captured_at": "2026-12-17T10:54:07.468Z",
+    "window_start": "2026-11-17T10:54:07.468Z",
+    "stars": 52,
+    "pushed_at": "2026-12-16T22:17:05Z",
+    "issues": {
+        "open": 1,
+        "closed": 19,
+        "created_30d": 8,
+        "closed_30d": 9,
+        "updated_30d": 10
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-17T10:35:41.342Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "0b2e69adaa5e9fddef1a9efe5adb6db74502e568",
+        "blob_sha": "f479b24a8a5e8800f413e36245e470a339254fe0",
+        "errors_blob_sha": "37b576cb124fd655ca9c63eb3ca5944650bce95c",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "@pointylab/dsh",
+        "captured_at": "2026-12-17T10:54:07.468Z",
+        "window_start": "2026-11-17",
+        "window_end": "2026-12-16",
+        "downloads_30d": 1150,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-17:2026-12-16/%40pointylab%2Fdsh",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-11-04T18:46:05.992Z",
+            "captured_at": "2026-12-17T10:54:07.468Z",
+            "source_url": "https://registry.npmjs.org/%40pointylab%2Fdsh",
+            "error": null,
+            "latest_version": "0.6.2",
+            "latest_published_at": "2026-12-17T02:41:21.463Z",
+            "latest_error": null
+        }
+    }
+}

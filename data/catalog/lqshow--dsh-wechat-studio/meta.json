@@ -1,0 +1,45 @@
+{
+    "repository": "lqshow/dsh-wechat-studio",
+    "repository_id": 1455340527,
+    "captured_at": "2026-12-17T10:54:07.468Z",
+    "window_start": "2026-11-17T10:54:07.468Z",
+    "stars": 52,
+    "pushed_at": "2026-12-17T07:38:11Z",
+    "issues": {
+        "open": 1,
+        "closed": 2,
+        "created_30d": 3,
+        "closed_30d": 2,
+        "updated_30d": 3
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-17T10:35:41.342Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "0b2e69adaa5e9fddef1a9efe5adb6db74502e568",
+        "blob_sha": "f479b24a8a5e8800f413e36245e470a339254fe0",
+        "errors_blob_sha": "37b576cb124fd655ca9c63eb3ca5944650bce95c",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-wechat-studio",
+        "captured_at": "2026-11-29T07:34:47.248Z",
+        "window_start": "2026-10-30",
+        "window_end": "2026-11-28",
+        "downloads_30d": 4749,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-10-30:2026-11-28/dsh-wechat-studio",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-11-17T08:48:23.913Z",
+            "captured_at": "2026-11-29T07:34:47.248Z",
+            "source_url": "https://registry.npmjs.org/dsh-wechat-studio",
+            "error": null,
+            "latest_version": "0.3.2",
+            "latest_published_at": "2026-11-29T06:02:41.297Z",
+            "latest_error": null
+        }
+    }
+}

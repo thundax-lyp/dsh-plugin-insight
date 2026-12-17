@@ -1,27 +1,27 @@
 {
     "repository": "zhu1090093659/dsh-web",
     "repository_id": 1331636953,
-    "captured_at": "2026-12-07T06:43:32.995Z",
-    "window_start": "2026-11-07T06:43:32.995Z",
-    "stars": 10748,
-    "pushed_at": "2026-12-06T22:48:59Z",
+    "captured_at": "2026-12-17T10:54:07.468Z",
+    "window_start": "2026-11-17T10:54:07.468Z",
+    "stars": 10839,
+    "pushed_at": "2026-12-17T10:25:38Z",
     "issues": {
         "open": 0,
-        "closed": 1374,
-        "created_30d": 84,
-        "closed_30d": 84,
-        "updated_30d": 84
+        "closed": 1388,
+        "created_30d": 60,
+        "closed_30d": 61,
+        "updated_30d": 61
     },
     "errors": [],
     "archived": false,
     "git_cache": {
-        "captured_at": "2026-12-06T18:31:28.122Z",
+        "captured_at": "2026-12-17T10:35:41.342Z",
         "source_repository": "thundax-lyp/dsh-plugin-meta",
         "path": "data/GIT-META.jsonl",
         "errors_path": "data/GIT-ERRORS.jsonl",
-        "commit_sha": "e072f63d84f44da6f98e25e9a7c02302c98ef721",
-        "blob_sha": "db598ee326cb6d861291f4b77aa70bff261e4c8e",
-        "errors_blob_sha": "69390855a5a29782027f9ed37ecb3caa0bbbceda",
+        "commit_sha": "0b2e69adaa5e9fddef1a9efe5adb6db74502e568",
+        "blob_sha": "f479b24a8a5e8800f413e36245e470a339254fe0",
+        "errors_blob_sha": "37b576cb124fd655ca9c63eb3ca5944650bce95c",
         "latest_error": null
     }
 }

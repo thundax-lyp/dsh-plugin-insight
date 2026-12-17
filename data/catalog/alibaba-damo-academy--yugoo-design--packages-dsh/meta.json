@@ -1,0 +1,45 @@
+{
+    "repository": "alibaba-damo-academy/yugoo-design",
+    "repository_id": 1392287958,
+    "captured_at": "2026-12-17T10:54:07.468Z",
+    "window_start": "2026-11-17T10:54:07.468Z",
+    "stars": 153,
+    "pushed_at": "2026-12-17T03:39:57Z",
+    "issues": {
+        "open": 0,
+        "closed": 0,
+        "created_30d": 0,
+        "closed_30d": 0,
+        "updated_30d": 0
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-17T10:35:41.342Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "0b2e69adaa5e9fddef1a9efe5adb6db74502e568",
+        "blob_sha": "f479b24a8a5e8800f413e36245e470a339254fe0",
+        "errors_blob_sha": "37b576cb124fd655ca9c63eb3ca5944650bce95c",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "@yugoo-design/dsh-design-system-dsh",
+        "captured_at": "2026-12-10T09:43:31.003Z",
+        "window_start": "2026-11-10",
+        "window_end": "2026-12-09",
+        "downloads_30d": 3677,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-10:2026-12-09/%40yugoo-design%2Fdsh-design-system-dsh",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-10-14T03:29:50.157Z",
+            "captured_at": "2026-12-10T09:43:31.003Z",
+            "source_url": "https://registry.npmjs.org/%40yugoo-design%2Fdsh-design-system-dsh",
+            "error": null,
+            "latest_version": "0.3.17",
+            "latest_published_at": "2026-11-18T06:22:48.335Z",
+            "latest_error": null
+        }
+    }
+}

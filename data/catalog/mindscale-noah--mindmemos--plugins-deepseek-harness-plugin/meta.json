@@ -1,0 +1,45 @@
+{
+    "repository": "mindscale-noah/MindMemOS",
+    "repository_id": 1278033467,
+    "captured_at": "2026-12-17T10:54:07.468Z",
+    "window_start": "2026-11-17T10:54:07.468Z",
+    "stars": 910,
+    "pushed_at": "2026-12-16T09:05:33Z",
+    "issues": {
+        "open": 0,
+        "closed": 1,
+        "created_30d": 0,
+        "closed_30d": 0,
+        "updated_30d": 0
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-17T02:03:17.535Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "0b2e69adaa5e9fddef1a9efe5adb6db74502e568",
+        "blob_sha": "f479b24a8a5e8800f413e36245e470a339254fe0",
+        "errors_blob_sha": "37b576cb124fd655ca9c63eb3ca5944650bce95c",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "@mindmemos/deepseek-harness-plugin",
+        "captured_at": "2026-12-17T10:54:07.468Z",
+        "window_start": "2026-11-17",
+        "window_end": "2026-12-16",
+        "downloads_30d": 128,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-17:2026-12-16/%40mindmemos%2Fdeepseek-harness-plugin",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-08-18T10:45:03.452Z",
+            "captured_at": "2026-12-17T10:54:07.468Z",
+            "source_url": "https://registry.npmjs.org/%40mindmemos%2Fdeepseek-harness-plugin",
+            "error": null,
+            "latest_version": "0.1.1",
+            "latest_published_at": "2026-08-29T09:45:46.989Z",
+            "latest_error": null
+        }
+    }
+}

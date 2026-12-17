@@ -1,0 +1,45 @@
+{
+    "repository": "extracurricular-ai/dsh-filesnap",
+    "repository_id": 1347985156,
+    "captured_at": "2026-12-17T10:54:07.468Z",
+    "window_start": "2026-11-17T10:54:07.468Z",
+    "stars": 48,
+    "pushed_at": "2026-12-14T12:59:33Z",
+    "issues": {
+        "open": 0,
+        "closed": 8,
+        "created_30d": 1,
+        "closed_30d": 1,
+        "updated_30d": 1
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-16T12:04:51.430Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "0b2e69adaa5e9fddef1a9efe5adb6db74502e568",
+        "blob_sha": "f479b24a8a5e8800f413e36245e470a339254fe0",
+        "errors_blob_sha": "37b576cb124fd655ca9c63eb3ca5944650bce95c",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-filesnap",
+        "captured_at": "2026-12-17T10:54:07.468Z",
+        "window_start": "2026-11-17",
+        "window_end": "2026-12-16",
+        "downloads_30d": 1173,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-17:2026-12-16/dsh-filesnap",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-08-27T12:01:51.129Z",
+            "captured_at": "2026-12-17T10:54:07.468Z",
+            "source_url": "https://registry.npmjs.org/dsh-filesnap",
+            "error": null,
+            "latest_version": "0.4.2",
+            "latest_published_at": "2026-10-20T11:49:58.982Z",
+            "latest_error": null
+        }
+    }
+}
