@@ -1,18 +1,18 @@
-# DSH 插件市场
+# dsh-market
 
 [返回分类](../../views/categories/INFRASTRUCTURE.md) · [返回首页](../../../README.md)
 
-源码版本：[daf3d4a](https://github.com/dsh-market/dsh-market/tree/daf3d4ad25ce78985af4f15ad8932a776ea8f235)
+源码版本：[5cdbf23](https://github.com/dsh-market/dsh-market/tree/5cdbf235bf577b349b51dc65f9cc50609c692b7e)
 
 <!-- BEGIN META -->
-[![GitHub ★ 14,262](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=14%2C262&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/dsh-market/dsh-market) [![npm 30d 1,215,840](https://img.shields.io/static/v1?label=npm+30d&message=1%2C215%2C840&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dshmarket) [![最新发布 2026-11-29](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-29&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dshmarket)
+[![GitHub ★ 14,955](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=14%2C955&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/dsh-market/dsh-market) [![npm 30d 1,215,840](https://img.shields.io/static/v1?label=npm+30d&message=1%2C215%2C840&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dshmarket) [![最新发布 2026-11-29](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-29&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dshmarket)
 <!-- END META -->
 
-> **功能**：在 DeepSeek Harness 内浏览并检索社区插件、安装和更新包，管理 profile 配置备份与更新提醒。
+> **功能**：在 DeepSeek Harness 内浏览、搜索、安装和更新社区插件。
 
-> **亮点**：[Q03](#research-q03) 所示的 Desktop 子包处理能保留选择的分支及组件路径，并在宿主称已装时回查真正的依赖身份。[Q04](#research-q04) 核对了回执、配置组合和恢复信号的不同含义，便于管理者定位写入停在哪一步。
+> **亮点**：不同包也会占用同一个配置行标识。市场能在写入前指出与宿主受保护行的冲突，省去逐包手查这部分标识的步骤。[Q02](#research-q02)
 
-> **主要限制**：有目录命中与声明兼容，仍要由使用者核实实际任务。[Q02](#research-q02) 在 Desktop 等待截止后底层写入可能继续，传统重装会先移除旧包，配置备份也不保留锁文件。[Q03](#research-q03) [Q04](#research-q04) [Q05](#research-q05)
+> **主要限制**：没有拦截可能是候选包读不到。集合安装成功也可能只留下部分组件，必须按原清单核对实际功能。[Q02](#research-q02) [Q03](#research-q03)
 
 **本文目录**
 
@@ -26,12 +26,12 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 市场接入哪个宿主和 profile，服务缺失时什么还可用？](#detail-section-11)
-  - [Q02 · 市场怎样筛出候选，兼容信息与模型建议各能说明什么？](#detail-section-12)
-  - [Q03 · Desktop 如何保留 GitHub 子包的分支来源及更新目标？](#detail-section-13)
-  - [Q04 · 停止等待、写入和激活如何分别判断？](#detail-section-14)
-  - [Q05 · 备份、更新提醒与可选遥测怎样影响成本和退路？](#detail-section-15)
-  - [Q06 · 应如何试用，什么状态证据能改变采用判断？](#detail-section-16)
+  - [Q01 · 市场从哪里接入，查找能证明适用吗？](#detail-section-11)
+  - [Q02 · 哪些配置行冲突会在写入前被拒绝？](#detail-section-12)
+  - [Q03 · 成功响应等于全部插件生效吗？](#detail-section-13)
+  - [Q04 · 桌面端超时、取消后能立即重试吗？](#detail-section-14)
+  - [Q05 · 恢复能复制环境吗，怎样控制试用代价？](#detail-section-15)
+  - [Q06 · 怎样验证增加预检状态能改善决策？](#detail-section-16)
 
 <a id="detail-section-1"></a>
 
@@ -41,9 +41,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：维护多个社区插件的 DSH 管理者，需要在包变更前后核对候选来源、目标 profile 及激活结果。[Q01](#research-q01)
+> **用途**：管理多个社区插件时，维护者可在 DSH 内查找候选，安装到目标配置并检查哪些组件留下来了。
 
-手工流程需要在目录、制品与宿主管理入口之间核对来源，再读取 profile 依赖及实际激活结果。对已由组织固定来源且极少更新的包，集中发现的增量有限。[Q02](#research-q02) [Q06](#research-q06)
+手工方案可以检索目录、提取包补丁、对照当前配置再执行安装。已有同等预检脚本的团队，额外收益主要来自集中操作。
 
 <a id="detail-section-3"></a>
 
@@ -53,68 +53,65 @@
 
 | 能力 | 主要用途 | 使用条件与边界 |
 | --- | --- | --- |
-| 市场浏览与检索 | 比较目录候选及兼容声明 | 声明缺失会保留未知 |
-| AI 查找 | 依据请求筛选并解释候选 | 需要宿主模型，受召回集合限制 |
-| 安装与更新 | 将明确来源交给实际 profile 管理 | Desktop 路线取决于包管理服务，回执与激活需分别确认 |
-| 配置备份与恢复 | 保存或回退 profile 配置 | 未覆盖完整依赖与运行状态 |
-| 更新提醒 | 在满足条件时提示可处理的变更 | 提示需要重新确认来源和写入条件 |
+| 聊天查找 | 筛选目录插件 | 需命令服务和模型，受候选集限制 |
+| 安装预检 | 识别宿主配置行重名 | 候选不可读时会继续 |
+| 安装结果检查 | 辨认未保留的组件 | 集合成功仍需逐项确认 |
+| 恢复配置 | 合并备份清单 | 沿用目标构建授权 |
 
 #### 启动与依赖
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
 | --- | --- | --- | --- |
-| DSH Cordis、webServer 和 loader | 市场路由需要 | 装载服务和读取当前组合 | 路由不开启 |
-| DSH Web 的设置槽、locale 与 theme | 图形入口需要 | 显示市场和提示文字 | 相应界面不能按源码路径挂载 |
-| 官方 Desktop pluginManager | Desktop 写入需要 | 让宿主管理器写包和组合 | 等待服务或拒绝操作 |
-| 目录、目标制品或可用缓存 | 发现与变更分别依赖 | 确认来源和实际安装目标 | 查询不全或安装失败 |
-| DSH 已选模型及凭据 | AI 查找才需要 | 重排及解释候选 | AI 查找停用，仍可浏览目录 |
+| DSH 加载器与 Web 服务 | 管理路由必需 | 接入当前配置 | 路由无法按该路径挂载 |
+| 可写试验配置与包源 | 安装时必需 | 获取并写入依赖 | 下载或写入受阻 |
+| 桌面管理服务 | 按桌面类型需要 | 执行包变更 | 应先查宿主服务 |
+| 命令服务与模型 | 聊天查找需要 | 筛选候选 | 改用目录，调用费用未知 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
 | --- | --- | --- |
-| 接入独立 profile | 维护者检查市场挂载及管理目标 | 设置出现且诊断能指出预期 profile |
-| 选一个非关键包 | 维护者检查来源、版本和兼容要求 | 解析后的目标与选择一致，未知兼容另记 |
-| 请求写入 | 市场按 profile 路线委托宿主 | 核对安装回执、清单和有效组合，超时先回读 |
-| 确认功能 | 维护者运行一个代表性任务 | 同一目标版本完成任务；失败时隔离该 profile 并保留之前的运行环境 |
+| 准备 | 管理员复制配置并记录版本 | 确认可退回原目录 |
+| 加载 | 宿主加载市场层 | 核对设置入口和目标目录 |
+| 安装 | 管理员选择已核源的包 | 冲突时暂停并检查行归属 |
+| 验收 | 管理员重启并逐个调用 | 版本或功能不符则隔离副本 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
 | --- | --- | --- | --- |
-| 首次使用 | 需宿主、依赖和制品下载，金额未知 | 安装市场并核对 profile | Desktop 与普通路径不同 |
-| 持续使用 | 目录请求，AI 查找额外消耗模型额度 | 核对来源、兼容性、更新目标 | 格式异常可多请求一次，频率未知 |
-| 失败恢复 | 可能重新下载制品，资源量未知 | 等待收敛、检查配置和功能，必要时重启 | 配置备份有范围，耗时未知 |
+| 首次使用 | 配置副本占用磁盘，费用未知 | 确认权限与来源 | 准备耗时未测 |
+| 持续使用 | 下载流量和可选模型费用未知 | 逐次检查版本 | 调用频率未知 |
+| 失败恢复 | 可能重新下载，费用未知 | 等待写入并复验 | 恢复时长未知 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
 | --- | --- | --- |
-| 发现与候选筛选 | 结构化兼容声明与候选召回 | 相对人工检索准确度 |
-| 更新来源核对 | Desktop 子包身份和 ref 保留有实际代码 | 所有宿主均接受该制品 |
-| 恢复判断 | 回执、组合与在途写入有独立状态 | 给定故障下的恢复时长和成功率 |
+| 配置冲突 | 可拒绝部分同名行 | 实际拦截覆盖率 |
+| 集合安装 | 校验新增依赖 | 各组件任务成功率 |
 
-> **思考**：有目录命中与声明兼容，仍要由使用者核实实际任务。[Q02](#research-q02) 在 Desktop 等待截止后底层写入可能继续，传统重装会先移除旧包，配置备份也不保留锁文件。[Q03](#research-q03) [Q04](#research-q04) [Q05](#research-q05)
+> **思考**：没有拦截可能是候选包读不到。集合安装成功也可能只留下部分组件，必须按原清单核对实际功能。[Q02](#research-q02) [Q03](#research-q03)
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：[Q03](#research-q03) 所示的 Desktop 子包处理能保留选择的分支及组件路径，并在宿主称已装时回查真正的依赖身份。[Q04](#research-q04) 核对了回执、配置组合和恢复信号的不同含义，便于管理者定位写入停在哪一步。
+> **亮点**：不同包也会占用同一个配置行标识。市场能在写入前指出与宿主受保护行的冲突，省去逐包手查这部分标识的步骤。[Q02](#research-q02)
 
-将包来源对应到具体组件路径和配置身份使同仓多包可区分。把主机拒绝、已落盘未激活及写入仍在途分别保留，可避免把同一个后台状态变成不同的恢复动作。[Q03](#research-q03) [Q04](#research-q04)
+将受保护行归属与候选标识提取分开，便于替换解析规则。两种未拦截原因在布尔返回值上合并，调用方难以仅靠该值解释检查覆盖。[Q02](#research-q02)
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-有目录命中与声明兼容，仍要由使用者核实实际任务。[Q02](#research-q02) 在 Desktop 等待截止后底层写入可能继续，传统重装会先移除旧包，配置备份也不保留锁文件。[Q03](#research-q03) [Q04](#research-q04) [Q05](#research-q05)
+没有拦截可能是候选包读不到。集合安装成功也可能只留下部分组件，必须按原清单核对实际功能。[Q02](#research-q02) [Q03](#research-q03)
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-在独立的 Web profile 选一个已能手工安装的非关键插件。分别检查目录来源、依赖写入和重启后的核心功能。使用 Desktop 时先确认宿主的包管理服务和实际目录。出现回执不明确时暂停追加变更，待证据收敛再退出测试 profile。[Q03](#research-q03) [Q04](#research-q04) [Q06](#research-q06)
+先在副本中记录一个熟悉插件的版本和验收动作，再试用市场。桌面回执迟到时等写入结束再检查目录，无法确认结果就保留原配置。[Q04](#research-q04) [Q05](#research-q05)
 
 <a id="detail-section-7"></a>
 
@@ -122,18 +119,18 @@
 
 **核查状态**：已检查源码。
 
-已有贡献为固定源码支持的入口组合、来源校验及操作状态处理。流程收益和状态证据整合假设待验证。
+源码支持配置行冲突拦截和安装后校验。提示能否改善判断仍是假设。
 
-- 已检查：作者 README、包清单、源码路径 README.md、package.json、cordis.patch.yml、tsconfig.json、tsdown.config.ts、src/client/index.ts、src/index.ts、src/routes.ts、src/discovery-compatibility.ts、src/find-plugin.ts、src/updates.ts、src/official-desktop.ts、src/drain.ts、src/backup.ts、src/update-notifications.ts、src/telemetry.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 README.md、package.json、cordis.patch.yml、src/index.ts、src/find-plugin.ts、src/routes.ts、src/row-conflicts.ts、src/official-desktop.ts、src/backup.ts、src/telemetry.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：以运行管理、来源识别、候选查找、配置恢复及遥测为范围。效果、实际运行依赖、外部服务可用性与用户反馈未测。
-- 下一步：用同一固定制品对照市场和手工操作，独立核对选中的来源、profile 清单、宿主加载状态和任务结果；另给一次无回执场景，记录收敛前有没有重复变更。
+- 边界：抽查安装预检、桌面写入、恢复授权及命令筛选，未验证分发制品、宿主兼容性与用户效果。
+- 下一步：在可还原配置中记录候选读取状态、安装前后依赖差异和重启后的实际功能，分别统计误判和排障耗时。
 
 **分析版本**
 
 - **仓库**：[dsh-market/dsh-market](https://github.com/dsh-market/dsh-market)
-- **版本号**：1.86.1（[固定提交 daf3d4a](https://github.com/dsh-market/dsh-market/tree/daf3d4ad25ce78985af4f15ad8932a776ea8f235)）
-- **版本日期**：2026-12-07（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：1.88.4（[固定提交 5cdbf23](https://github.com/dsh-market/dsh-market/tree/5cdbf235bf577b349b51dc65f9cc50609c692b7e)）
+- **版本日期**：2026-12-17（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -141,9 +138,9 @@
 
 <a id="innovation"></a>
 
-[Q04](#research-q04) 的回执与激活分层提示一个待验证方向。把目标来源、宿主写入回执和重启后的功能核验保存在同一记录，或能减少无回执时的误重试。按 [Q06](#research-q06) 用同一制品比较正常和无回执路径，若状态仍难区分或核验增加耗时则放弃该假设。
+尝试把候选不可读单独提示，检验能否减少管理员将未知误判为通过的次数，同时记录额外核查时间。[Q06](#research-q06)
 
-用同一固定制品对照市场和手工操作，独立核对选中的来源、profile 清单、宿主加载状态和任务结果；另给一次无回执场景，记录收敛前有没有重复变更。
+在可还原配置中记录候选读取状态、安装前后依赖差异和重启后的实际功能，分别统计误判和排障耗时。
 
 <a id="detail-section-9"></a>
 
@@ -156,13 +153,13 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 13 | 2596 | — | — | 34626 |
-| .js | source | 2 | 26463 | 23485 | 4608 | — |
-| .mjs | source | 18 | 2691 | 1940 | 615 | — |
-| .ts | source | 116 | 59557 | 38807 | 18314 | — |
-| .tsx | source | 36 | 13508 | 10826 | 2379 | — |
-| .ts | test | 151 | 66876 | 51537 | 11060 | — |
-| .tsx | test | 19 | 18951 | 15869 | 1924 | — |
+| .md | source | 13 | 2612 | — | — | 35252 |
+| .js | source | 2 | 27702 | 24639 | 4743 | — |
+| .mjs | source | 20 | 3259 | 2474 | 646 | — |
+| .ts | source | 123 | 63377 | 41630 | 19144 | — |
+| .tsx | source | 37 | 14094 | 11322 | 2436 | — |
+| .ts | test | 159 | 71122 | 55098 | 11502 | — |
+| .tsx | test | 20 | 19898 | 16717 | 1967 | — |
 | .md | test | 1 | 15 | — | — | 120 |
 | .js | example | 11 | 361 | 178 | 163 | — |
 
@@ -170,38 +167,48 @@
 
 **活跃度**
 
-[![Issue 未关闭 22](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=22&color=737b86&logo=github)](https://github.com/dsh-market/dsh-market/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 113](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=113&color=737b86&logo=github)](https://github.com/dsh-market/dsh-market/issues?q=is%3Aissue+created%3A2026-11-07T02%3A09%3A08.030Z..2026-12-07T02%3A09%3A08.030Z) [![近30天关闭 175](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=175&color=737b86&logo=github)](https://github.com/dsh-market/dsh-market/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-07T02%3A09%3A08.030Z..2026-12-07T02%3A09%3A08.030Z)
+[![Issue 未关闭 31](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=31&color=737b86&logo=github)](https://github.com/dsh-market/dsh-market/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 107](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=107&color=737b86&logo=github)](https://github.com/dsh-market/dsh-market/issues?q=is%3Aissue+created%3A2026-11-17T10%3A54%3A07.468Z..2026-12-17T10%3A54%3A07.468Z) [![近30天关闭 192](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=192&color=737b86&logo=github)](https://github.com/dsh-market/dsh-market/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-17T10%3A54%3A07.468Z..2026-12-17T10%3A54%3A07.468Z)
 
 
 
-统计日期：2026-12-07。
+统计日期：2026-12-17。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：维护多个 DSH 插件的人能否在明确的 profile 和安装来源边界内，更可控地完成发现、安装、更新和故障恢复？
+**插件研究总目标**：管理员怎样判断社区插件确实装对并可用？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 市场接入哪个宿主和 profile，服务缺失时什么还可用？
+### Q01 · 市场从哪里接入，查找能证明适用吗？
 
-**研究主题**：场景与需求、依赖、兼容与流程
+**研究主题**：场景与需求、功能与机制、依赖、兼容与流程
 
 #### 完整回答
 
-市场适合在 DSH 图形界面内反复管理多个社区包的人。合格的管理操作需要能从目录候选找到一个具体包，并确认操作落在目标 profile。包补丁将 dshmarket 放进 profile，Web 客户端把市场挂到设置槽；宿主端 apply 先等 webServer 和 loader。显式配置或启动器指向 Desktop 时接入 Desktop 的 pluginManager，且启动器目录只跟随同名 profile。普通路径采用配置、启动器、命令行参数、web 的优先顺序，只有未另行配置才继承启动器目录。依赖尚未出现时不能凭挂载推断操作可用，尤其不能把图形入口可见当作 Desktop 包管理器可写。常规 Web 请求通过路由入口准入并在读取请求体后复核，Desktop 路由走自己的宿主分支。
+每次给多个工作配置（profile）添插件，维护者都要从目录找到对应包，确认准备修改的配置，再检查用户要的功能。手动搜索和逐包安装也能完成任务，反复切换目录和宿主时却可能把相似包名误作同一入口。市场把浏览和安装放到 DSH 内，根包声明设置服务，补丁插入 dshmarket，服务端等待 Web 服务及加载器后挂载路由。普通路径和桌面路径使用不同执行环境。
+
+有命令服务且未关闭时，聊天也可用 /find-plugin。模型返回的候选会按允许的标识过滤、去重并限量。这样能剔除集合外的条目，但被漏召回的适合项也无法靠这一轮排序补进来。候选说明不能替代核对来源和实际功能。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[package.json:48-82](https://github.com/dsh-market/dsh-market/blob/daf3d4ad25ce78985af4f15ad8932a776ea8f235/package.json#L48-L82)
+**依据 1 · 作者声明**：[README.md:14-14](https://github.com/dsh-market/dsh-market/blob/5cdbf235bf577b349b51dc65f9cc50609c692b7e/README.md#L14-L14)
 
-发布清单把补丁和双端入口放入可分发范围
+项目声明市场用途
+
+```text
+The plugin market inside DeepSeek Harness: browse 12,000+ community plugins, install with one click, keep them updated.
+```
+
+**依据 2 · 源码核查**：[package.json:48-57](https://github.com/dsh-market/dsh-market/blob/5cdbf235bf577b349b51dc65f9cc50609c692b7e/package.json#L48-L57)
+
+声明补丁及设置依赖
 
 <details>
-<summary>查看原文（35行）</summary>
+<summary>查看原文（10行）</summary>
 
 ```text
   "dsh": {
@@ -214,121 +221,367 @@
         "@deepseek-ai/dsh-client-ui-settings",
         "@deepseek-ai/dsh-client-ui-theme"
       ],
-      "platform": "web"
-    }
-  },
-  "exports": {
-    ".": {
-      "types": "./lib/types/index.d.ts",
-      "default": "./lib/index.js"
-    },
-    "./update-api-v1": {
-      "types": "./lib/types/update-api-v1.d.ts",
-      "default": "./lib/update-api-v1.js"
-    },
-    "./client": "./client/client.js",
-    "./cordis.patch.yml": "./cordis.patch.yml",
-    "./package.json": "./package.json",
-    "./locale/*.json": "./locale/*.json"
-  },
-  "files": [
-    "assets/logo.svg",
-    "locale",
-    "lib",
-    "client",
-    "UPDATE-API-V1.md",
-    "cordis.patch.yml",
-    "LICENSE"
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[cordis.patch.yml:1-4](https://github.com/dsh-market/dsh-market/blob/daf3d4ad25ce78985af4f15ad8932a776ea8f235/cordis.patch.yml#L1-L4)
+**依据 3 · 源码核查**：[cordis.patch.yml:2-4](https://github.com/dsh-market/dsh-market/blob/5cdbf235bf577b349b51dc65f9cc50609c692b7e/cordis.patch.yml#L2-L4)
 
-将市场包插入宿主组合
+插入市场层
 
 ```text
-# dsh bundle patch: inserts this plugin into a profile's layer stack.
 - insert:
     - id: dsh-market
       name: 'dshmarket'
 ```
 
-**依据 3 · 源码核查**：[src/client/index.ts:325-342](https://github.com/dsh-market/dsh-market/blob/daf3d4ad25ce78985af4f15ad8932a776ea8f235/src/client/index.ts#L325-L342)
+**依据 4 · 源码核查**：[src/index.ts:352-353](https://github.com/dsh-market/dsh-market/blob/5cdbf235bf577b349b51dc65f9cc50609c692b7e/src/index.ts#L352-L353)
 
-设置插槽实际注册市场入口
-
-<details>
-<summary>查看原文（18行）</summary>
+等待宿主服务
 
 ```text
-  ctx.slots.inject('settings.section', () => {
-    entries.markSettingsSection()
-    sidebar?.refresh()
-  })
+export function apply(ctx: Context, config?: Config): void {
+  ctx.inject(['webServer', 'loader'], (hostCtx: Context) => {
+```
 
-  // The opt-in sidebar row (#846). Registered only while the user has it on
-  // AND the host declares sidebar panels; see sidebar-entry.ts.
-  let layout: LayoutService | undefined
-  const sidebarGate = createSectionGate(() => {
-    const offPanel = ctx.slots.register({
-      name: 'main',
-      key: SIDEBAR_PANEL_ID,
-      locale: NS,
-      inject: () => ({ t }),
-    }, () => h('div', { className: css.panelHost }, buildMarketElement({ surface: 'sidebar' }) as ReactNode))
-    const offRow = ctx.slots.register({
-      name: 'sidebar.panellist',
-      id: SIDEBAR_PANEL_ID,
+**依据 5 · 源码核查**：[src/index.ts:506-509](https://github.com/dsh-market/dsh-market/blob/5cdbf235bf577b349b51dc65f9cc50609c692b7e/src/index.ts#L506-L509)
+
+普通设置与路由
+
+```text
+      installMarketSettings(ctx, resolved)
+      host.effect(() => {
+        const restoreTrustedHosts = useTrustedHosts(ctx)
+        const disposeRoutes = mountMarketRoutes(host, resolved, undefined, agentsLookupOf(ctx))
+```
+
+**依据 6 · 源码核查**：[src/index.ts:608-614](https://github.com/dsh-market/dsh-market/blob/5cdbf235bf577b349b51dc65f9cc50609c692b7e/src/index.ts#L608-L614)
+
+命令开关与注册
+
+```text
+  if (valueOf(config?.findPluginCommand) === false) return
+  ctx.inject(['commands'], (commandsCtx: Context) => {
+    const commands = (commandsCtx as unknown as { commands: CommandsServiceLike }).commands
+    ;(commandsCtx as unknown as MarketEffectHost).effect(
+      () => registerFindPlugin(commands, () => loadRegistry(), modelAccess()),
+      'dsh-market: /find-plugin command',
+    )
+```
+
+**依据 7 · 源码核查**：[src/find-plugin.ts:286-295](https://github.com/dsh-market/dsh-market/blob/5cdbf235bf577b349b51dc65f9cc50609c692b7e/src/find-plugin.ts#L286-L295)
+
+限制模型输出
+
+<details>
+<summary>查看原文（10行）</summary>
+
+```text
+  const picks: Array<{ id: string; why: string }> = []
+  const seen = new Set<string>()
+  if (Array.isArray(value.picks)) {
+    for (const item of value.picks) {
+      const id = typeof item?.id === 'string' ? item.id.trim() : ''
+      if (!allowed.has(id) || seen.has(id)) continue
+      seen.add(id)
+      picks.push({ id, why: typeof item?.why === 'string' ? item.why.trim().slice(0, 300) : '' })
+      if (picks.length === max) break
+    }
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[src/index.ts:351-366](https://github.com/dsh-market/dsh-market/blob/daf3d4ad25ce78985af4f15ad8932a776ea8f235/src/index.ts#L351-L366)
+#### 缺口
 
-宿主服务注入和启动 profile 线索
+- 真实检索漏选率未知
+  **影响**：不能认定自然语言查找优于目录搜索
+  **进一步探讨**：用同一批带已知目标的任务比较前列命中和人工筛选时间
+
+<a id="research-q02"></a>
+
+<a id="detail-section-12"></a>
+
+### Q02 · 哪些配置行冲突会在写入前被拒绝？
+
+**研究主题**：功能与机制、贡献与相对优势、缺陷与关键质疑、工程质量与复用
+
+#### 完整回答
+
+两个不同名称的包也可能向加载配置插入同一个行标识。只核对包名的安装清单看不到这一层冲突。安装路由在有 npm 名称时调用预检，从候选包声明的补丁及约定文件提取插入标识，并按当前配置构建受保护行映射。官方层或受保护模块的标识发生碰撞，路由返回 HTTP 409 和冲突明细，提前结束该次安装。用户补丁和个人目录补丁行被跳过，因此不能将范围扩大为所有同名行。
+
+这套办法把需要人逐份阅读的检查提前到变更之前。代价是依赖候选包可读、版本形式受支持，且预检时的配置要能代表安装时的环境。无法读取和没有插入项在拦截函数中都返回 false，后续仍可继续。迁移到其他宿主时可复用候选与现状求交的做法，但必须重写行归属规则和补丁解析器。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[src/routes.ts:10443-10447](https://github.com/dsh-market/dsh-market/blob/5cdbf235bf577b349b51dc65f9cc50609c692b7e/src/routes.ts#L10443-L10447)
+
+安装路径调用预检
+
+```text
+            // #1260: a package that re-declares a row the host owns installs
+            // cleanly and then cannot be switched off or uninstalled. Judged
+            // on the artifact pnpm is about to install; an unreadable one
+            // proceeds (see refuseProtectedRowConflict).
+            if (npmName !== null && await refuseProtectedRowConflict(npmName, pinnedTarget, entry.name, region, response)) return
+```
+
+**依据 2 · 源码核查**：[src/row-conflicts.ts:168-187](https://github.com/dsh-market/dsh-market/blob/5cdbf235bf577b349b51dc65f9cc50609c692b7e/src/row-conflicts.ts#L168-L187)
+
+读取声明与约定补丁，异常返回空值
+
+<details>
+<summary>查看原文（20行）</summary>
+
+```text
+    const manifestBytes = read(MANIFEST_ENTRY)
+    let declared: string[] = []
+    if (manifestBytes !== null) {
+      try {
+        declared = declaredPatchPaths(JSON.parse(manifestBytes.toString('utf8')) as unknown)
+      } catch {
+        return null
+      }
+    }
+    const entries = [...declared.map(path => `package/${path}`), CONVENTIONAL_PATCH_ENTRY]
+    for (const entry of entries) {
+      const bytes = read(entry)
+      if (bytes === null) continue
+      for (const id of insertedIdsOf(bytes.toString('utf8'))) ids.add(id)
+    }
+    return [...ids]
+  } catch {
+    // A registry that cannot be read is not a verdict on the package.
+    return null
+  }
+```
+
+</details>
+
+**依据 3 · 源码核查**：[src/row-conflicts.ts:57-72](https://github.com/dsh-market/dsh-market/blob/5cdbf235bf577b349b51dc65f9cc50609c692b7e/src/row-conflicts.ts#L57-L72)
+
+保护范围取决于行归属
 
 <details>
 <summary>查看原文（16行）</summary>
 
 ```text
-export function apply(ctx: Context, config?: Config): void {
-  ctx.inject(['webServer', 'loader'], (hostCtx: Context) => {
-    const host = hostCtx as unknown as MarketEffectHost
-    // Before any branch mounts: policy resolution and host-version detection
-    // both need their launcher/config inputs ready before routes serve traffic.
-    host.effect(() => useConfigPolicyPath(valueOf(config?.policy)), 'dsh-market: config policy path')
-    host.effect(() => useLauncherInstallAnchor(ctx), 'dsh-market: launcher install anchor')
-    const desktopProfiles = ctx.get('desktopProfiles') as DesktopProfilesLike | undefined
-    if (desktopProfiles === undefined) {
-      // An explicit `profile:` in cordis.yml is the operator speaking and
-      // still wins; the launcher's own answer comes next, and only then the
-      // flag-and-default guesswork. The launcher's directory rides along with
-      // its name, and never with somebody else's.
-      const profileContext = ctx.get('profileContext') as ProfileContextLike | undefined
-      const launched = launchedProfile(profileContext)
-      // The official Electron app owns this profile. Its CLI refuses
+export function protectedRowIds(report: Pick<CheckReport, 'bundles' | 'rows'>): Map<string, string> {
+  const officialLayers = new Set(
+    report.bundles.filter(bundle => bundle.kind === 'official').map(bundle => bundle.name),
+  )
+  const protectedIds = new Map<string, string>()
+  for (const row of report.rows) {
+    if (row.layer === 'user-patch' || row.layer === 'home-patch') continue
+    let owner: string | null = null
+    if (officialLayers.has(row.layer)) {
+      owner = row.layer
+    } else if (isProtectedModule(row.name)) {
+      owner = row.name ?? row.layer
+    }
+    if (owner !== null) protectedIds.set(row.id, owner)
+  }
+  return protectedIds
 ```
 
 </details>
 
-**依据 5 · 源码核查**：[src/index.ts:385-405](https://github.com/dsh-market/dsh-market/blob/daf3d4ad25ce78985af4f15ad8932a776ea8f235/src/index.ts#L385-L405)
+**依据 4 · 源码核查**：[src/routes.ts:2142-2155](https://github.com/dsh-market/dsh-market/blob/5cdbf235bf577b349b51dc65f9cc50609c692b7e/src/routes.ts#L2142-L2155)
 
-Desktop 目标和管理器选择
+区分拦截与继续，冲突响应为 409
 
 <details>
-<summary>查看原文（21行）</summary>
+<summary>查看原文（14行）</summary>
 
 ```text
-      const configuredDesktop = configured !== undefined && configured.toLowerCase() === 'desktop'
-      const officialElectron = launched !== undefined && launched.name.toLowerCase() === 'desktop'
-      // An explicitly configured `profile: desktop` takes this branch too. The
-      // CLI refuses that profile by NAME (see above — from inside the running
-      // app on every version), so routing it there — which is what
-      // an operator's own workaround for a host that hides `profileContext`
-      // does (#744) — makes every install fail for certain. The configuration
-      // still wins over the launcher for the name; it just cannot win a branch
-      // that is guaranteed to fail.
+    // `target` is either the bare name (latest) or `<pkg>@<version>`.
+    const exact = target.startsWith(`${pkg}@`) ? target.slice(pkg.length + 1) : null
+    if (exact !== null && !/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/u.test(exact)) return false
+    const inserted = await candidateInsertedIds(routesFor(region).npmRegistry, pkg, exact)
+    if (inserted === null || inserted.length === 0) return false
+    const conflicts = findRowIdConflicts(inserted, protectedRowIds(analyzeActiveProfile()))
+    if (conflicts.length === 0) return false
+    const first = conflicts[0]!
+    const extra = conflicts.length > 1 ? `（另有 ${String(conflicts.length - 1)} 处同名行）` : ''
+    logEvent('warn', 'install-rejected',
+      `${displayName}: bundle patch inserts row id "${first.rowId}" already owned by ${first.owner}${conflicts.length > 1 ? ` (+${String(conflicts.length - 1)} more)` : ''}`)
+    sendJson(response, 409, {
+      errorCode: 'ROW_ID_CONFLICT',
+      conflicts,
+```
+
+</details>
+
+<a id="research-q03"></a>
+
+<a id="detail-section-13"></a>
+
+### Q03 · 成功响应等于全部插件生效吗？
+
+**研究主题**：功能与机制、缺陷与关键质疑、工程质量与复用
+
+#### 完整回答
+
+安装路线可通过 add 命令写入配置，部分指定版本失败后还会按裸包名重试，须复核最后解析的版本。符合条件的结果还要经过新增插件校验。没有留下任何有效项时，即使命令成功，市场也会判失败。反过来，集合只保留部分内容仍可判成功。因此验收集合时要把原清单逐项对照实际保留结果，尤其要检查被移除的构建不完整项。
+
+运行中的宿主可能自行加载变更。市场会在指定窗口轮询接管状态，避免已加载时再挂一次。这个信号没有观察插件的业务输出。客户端包损坏或兼容风险可触发保存回滚信息，仅名称遮蔽告警不触发同一保存条件。应逐个重启复查目标功能，不能依赖每条提示都有撤销入口。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[src/routes.ts:10513-10523](https://github.com/dsh-market/dsh-market/blob/5cdbf235bf577b349b51dc65f9cc50609c692b7e/src/routes.ts#L10513-L10523)
+
+指定版本失败分类
+
+<details>
+<summary>查看原文（11行）</summary>
+
+```text
+            let heldByAge = false
+            // Two ways a pinned add can fail that a bare add would not, and
+            // both go back to the bare name once, with the reason logged.
+            // Any other failure keeps its own diagnosis.
+            if (pinned && (result.exitCode !== 0 || result.timedOut) && !result.cancelled) {
+              const failure = classifyPnpmFailure(`${result.stderr}\n${result.stdout}`, result.exitCode)
+              const aboutThisPackage = failure?.pkg === undefined || failure.pkg === plainTarget
+              // The profile's minimumReleaseAge, set on purpose, holds the
+              // pinned release back: let it pick the mature one as before,
+              // and leave the newer one for the update check to offer.
+              const heldBack = failure?.code === 'release-age-violation'
+```
+
+</details>
+
+**依据 2 · 源码核查**：[src/routes.ts:10560-10566](https://github.com/dsh-market/dsh-market/blob/5cdbf235bf577b349b51dc65f9cc50609c692b7e/src/routes.ts#L10560-L10566)
+
+按包名重试
+
+```text
+                  // was asked for and did not deliver. Both end on the bare
+                  // name, which is the version pnpm admits.
+                  if (heldBack) heldByAge = true
+                  target = plainTarget
+                  if (!assertDrainMutation(request, response)) return
+                  result = await runPlugin(config.profile, ['add', target])
+                }
+```
+
+**依据 3 · 源码核查**：[src/routes.ts:10592-10596](https://github.com/dsh-market/dsh-market/blob/5cdbf235bf577b349b51dc65f9cc50609c692b7e/src/routes.ts#L10592-L10596)
+
+执行添加命令
+
+```text
+                target = await acceleratedTarget(sourceTarget, region)
+                if (await refuseWorkspaceRoot(target, entry.name, response)) return
+                if (!assertDrainMutation(request, response)) return
+                result = await runPlugin(config.profile, ['add', target])
+              }
+```
+
+**依据 4 · 源码核查**：[src/routes.ts:10634-10652](https://github.com/dsh-market/dsh-market/blob/5cdbf235bf577b349b51dc65f9cc50609c692b7e/src/routes.ts#L10634-L10652)
+
+逐项验证后仍允许部分成功
+
+<details>
+<summary>查看原文（19行）</summary>
+
+```text
+            if ((result.exitCode === 0 || portCollisionLanded) && !cancelled) {
+              if (!assertDrainMutation(request, response)) return
+              const validated = await validateAddedPlugins(runPlugin, config.profile, before, activeProfileDir)
+              removedBroken = validated.removedBroken
+              conflicts = validated.conflicts
+              if (removedBroken.length > 0) {
+                logEvent('warn', 'install', `${target}: removed uninstallable pieces (no dsh manifest or missing build artifacts): ${removedBroken.join(', ')}`)
+              }
+              if (validated.keep.length === 0) {
+                ok = false
+                notAPlugin = true
+                addedNothing = validated.added.length === 0
+                logEvent('error', 'install', addedNothing
+                  ? `${target}: the plugin command reported success but added nothing to the profile`
+                  : `${target}: nothing installable survived validation (added: ${validated.added.join(', ')})`)
+              } else {
+                // Partial success across a collection still counts as success.
+                ok = true
+              }
+```
+
+</details>
+
+**依据 5 · 源码核查**：[src/routes.ts:10719-10730](https://github.com/dsh-market/dsh-market/blob/5cdbf235bf577b349b51dc65f9cc50609c692b7e/src/routes.ts#L10719-L10730)
+
+轮询宿主接管结果
+
+<details>
+<summary>查看原文（12行）</summary>
+
+```text
+                    const replayWaitMs = config.hostReplayWaitMs
+                      ?? (declaresBundle(activeProfileDir, name) && liveNames().has(PROFILE_HMR_ENTRY) ? PROFILE_HMR_REPLAY_WAIT_MS : 0)
+                    const waitUntil = Date.now() + replayWaitMs
+                    while (!adopted && Date.now() < waitUntil) {
+                      await new Promise(resolve => setTimeout(resolve, 250))
+                      adopted = isAdopted()
+                    }
+                    if (adopted && replayWaitMs > 0) {
+                      logEvent('info', 'install', `${name}: the host's own replay activated it; adopted instead of mounting a second copy (#814, #827)`)
+                    }
+                    let live = adopted
+                    if (!adopted && !pluginCategories(entry).includes('theme')) {
+```
+
+</details>
+
+**依据 6 · 源码核查**：[src/routes.ts:10791-10803](https://github.com/dsh-market/dsh-market/blob/5cdbf235bf577b349b51dc65f9cc50609c692b7e/src/routes.ts#L10791-L10803)
+
+回滚保存条件和不可用分支
+
+<details>
+<summary>查看原文（13行）</summary>
+
+```text
+              const needsRollback = risks.length > 0 || brokenBundles.length > 0
+              if (needsRollback || shadowed.length > 0) {
+                const rollbackId = needsRollback ? savePendingRollback({ kind: 'install', names: addedPackages }) : null
+                compatibility = {
+                  code: 'soft-incompatible',
+                  risks,
+                  shadowedNames: shadowed.length > 0 ? shadowed : undefined,
+                  brokenBundles: brokenBundles.length > 0 ? brokenBundles : undefined,
+                  ...(needsRollback
+                    ? rollbackId !== null
+                      ? { rollbackId }
+                      : { rollbackUnavailable: '安装完成后无法安全捕获 profile 状态，因此自动回滚不可用；需要时请手工卸载新安装的插件。 / The post-install profile state could not be captured safely, so automatic rollback is unavailable. Remove the newly installed plugin manually if needed.' }
+                    : {}),
+```
+
+</details>
+
+<a id="research-q04"></a>
+
+<a id="detail-section-14"></a>
+
+### Q04 · 桌面端超时、取消后能立即重试吗？
+
+**研究主题**：依赖、兼容与流程、工程质量与复用、缺陷与关键质疑
+
+#### 完整回答
+
+应先查当前配置目录和宿主操作状态。第三方桌面壳分支把 desktopPnpm 与当前目录交给 dsh-cli.ts 的 createDesktopPluginRuntime。桌面宿主负责重启，不能照搬普通环境的重启步骤。
+
+官方 desktop 配置由 official-desktop.ts 的 createOfficialDesktopRuntime 接入 pluginManager。其安装流程在管理器报告已安装且无法按注册表包名识别目标时，会查当前配置清单中声明的 GitHub 子包。它按仓库和子路径比对，恰好命中一项才采用其包名，否则沿用原拒绝结果。这个比对不核实安装的提交，仍要另查实际版本。
+
+官方适配器将管理操作包在截止等待中，到期返回未答复。被追踪的写入在进程全局集合中保留到实际结束，跨市场重载仍可能存在，不能由页面超时推断磁盘未改。若宿主已经成功，随后到达的取消也不把它改判为取消。此时先等管理操作结束，确认依赖和版本，再决定补装或恢复。进程内集合无法充当重启后持久记录。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[src/index.ts:395-405](https://github.com/dsh-market/dsh-market/blob/5cdbf235bf577b349b51dc65f9cc50609c692b7e/src/index.ts#L395-L405)
+
+官方管理服务
+
+<details>
+<summary>查看原文（11行）</summary>
+
+```text
       if (configuredDesktop || (configured === undefined && officialElectron)) {
         const profileName = configured ?? launched!.name
         // The launcher owns where a profile lives — and its directory rides
@@ -340,400 +593,43 @@ Desktop 目标和管理器选择
           () => hostCtx.get('pluginManager') as OfficialPluginManagerLike | undefined,
           profileName,
           profileDirectory,
-          // Hand the invocation to the runtime only. Do not register it
 ```
 
 </details>
 
-**依据 6 · 源码核查**：[src/index.ts:477-491](https://github.com/dsh-market/dsh-market/blob/daf3d4ad25ce78985af4f15ad8932a776ea8f235/src/index.ts#L477-L491)
+**依据 2 · 源码核查**：[src/index.ts:524-527](https://github.com/dsh-market/dsh-market/blob/5cdbf235bf577b349b51dc65f9cc50609c692b7e/src/index.ts#L524-L527)
 
-普通路径的 profile 选择
-
-<details>
-<summary>查看原文（15行）</summary>
+桌面包服务与目录
 
 ```text
-      // The launcher's own package manager, when it publishes one. Registering
-      // it here covers both the pnpm probe and every install spawn, since the
-      // invocation's environment reaches both through spawnEnv (#653).
-      setHostPackageManager(hostPackageManagerOf(profileContext))
-      const useLaunchedDir = config?.profile === undefined && launched !== undefined
-      const resolved: MarketConfig = {
-        profile: config?.profile ?? launched?.name ?? argvProfile() ?? 'web',
-        ...(useLaunchedDir ? { profileDirectory: launched.dir } : {}),
-        origin: {
-          profileSource: config?.profile !== undefined ? 'configured (cordis.yml)'
-            : launched !== undefined ? 'launcher profileContext'
-            : argvProfile() !== undefined ? '--profile flag'
-            : 'default (no configured profile, no launcher profileContext, no --profile flag)',
-          launcherAtStart: describeProfileContext(profileContext),
-          launcherNow: () => describeProfileContext(ctx.get('profileContext')),
+    hostCtx.inject(['desktopPnpm'], (desktopCtx: Context) => {
+      const current = desktopProfiles.current
+      const service = (desktopCtx as unknown as { desktopPnpm: DesktopPnpmLike }).desktopPnpm
+      const runtime = createDesktopPluginRuntime(service, current.dir)
 ```
 
-</details>
+**依据 3 · 源码核查**：[src/index.ts:539-545](https://github.com/dsh-market/dsh-market/blob/5cdbf235bf577b349b51dc65f9cc50609c692b7e/src/index.ts#L539-L545)
 
-**依据 7 · 源码核查**：[src/routes.ts:3591-3633](https://github.com/dsh-market/dsh-market/blob/daf3d4ad25ce78985af4f15ad8932a776ea8f235/src/routes.ts#L3591-L3633)
-
-普通 Web 路由准入与读取后复核
-
-<details>
-<summary>查看原文（43行）</summary>
+重启归宿主
 
 ```text
-  const enforceHostGate = config.desktopHost !== true
-  // Every dispose the host hands back is recorded as it arrives, so a later
-  // registration that throws can undo the ones before it: `webServer.register`
-  // fails when another plugin already owns the path, and by then the routes
-  // registered earlier have no other owner (#1309).
-  const settledRoutes: (() => void)[] = []
-  const registerRoute = (route: Parameters<WebServerService['register']>[0]): (() => void) => {
-    const handler = route.handler
-    const dispose = enforceHostGate
-      ? host.webServer.register({
-          ...route,
-          handler: (request: IncomingMessage, response: ServerResponse) => {
-            if (refuseUnadmitted(request, response)) return
-            return handler(request, response)
-          },
-        })
-      : host.webServer.register(route)
-    settledRoutes.push(dispose)
-    return dispose
-  }
-
-  type AdmittedRead<T> = { ok: true; value: T } | { ok: false }
-
-  const readAdmittedRawBody = async (
-    request: IncomingMessage,
-    response: ServerResponse,
-    maxBytes: number,
-    options?: ReadBodyOptions,
-  ): Promise<AdmittedRead<Buffer>> => {
-    let raw: Buffer
-    try {
-      raw = await readRawBody(request, maxBytes, options)
-    } catch (error) {
-      if (error instanceof RequestBodyTimeoutError) {
-        sendBodyTimeout(request, response)
-        return { ok: false }
-      }
-      throw error
-    }
-    if (!internalReplays.has(request) && enforceHostGate && refuseUnadmitted(request, response)) {
-      return { ok: false }
-    }
-    return { ok: true, value: raw }
+        desktopHost: true,
+        // A shell that cannot be asked to replay still replays on its own,
+        // shortly after the install lands (#814): wait for it and adopt.
+        ...(desktopProfiles.pluginActivation === undefined ? { hostReplayWaitMs: 8000 } : {}),
+        // Relaunching a raw Electron process would bypass Desktop's launcher
+        // lifecycle. The shell remains responsible for restart in this mode.
+        allowRestart: false,
 ```
 
-</details>
+**依据 4 · 源码核查**：[src/official-desktop.ts:509-519](https://github.com/dsh-market/dsh-market/blob/5cdbf235bf577b349b51dc65f9cc50609c692b7e/src/official-desktop.ts#L509-L519)
 
-#### 缺口
-
-- 同版本 Web 与 Desktop 各发行载体的能力清单未实测。
-  **影响**：影响能否在操作前获得管理器和设置入口。
-  **进一步探讨**：在各自独立 profile 记录实际入口、profile 名、目录和只读包列表。
-
-<a id="research-q02"></a>
-
-<a id="detail-section-12"></a>
-
-### Q02 · 市场怎样筛出候选，兼容信息与模型建议各能说明什么？
-
-**研究主题**：功能与机制、缺陷与关键质疑
-
-#### 完整回答
-
-兼容判定从清单读取 peer 及部分与宿主同一发布节奏的普通依赖，再与已识别宿主版本比较。任一声明不满足时为不兼容，全部得到肯定时才是兼容，缺宿主版本或无声明保留未知。宿主 API 在所用路径上是否完整、插件能否启动及核心任务结果仍要独立核对。AI 查找先按请求词召回并排除已授权输入中的已装项，再请求所选模型，最终只从召回白名单取结果。无模型或凭据错误会停在模型路径，格式无法解析时再发一次完整指令；因此格式恢复会增加一次调用，也无法找回第一步遗漏的候选。普通目录检索及目标插件 README 仍是人工核查入口。模型给出的理由适合排序和解释线索，需回到包来源和宿主能力判断。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[src/discovery-compatibility.ts:322-344](https://github.com/dsh-market/dsh-market/blob/daf3d4ad25ce78985af4f15ad8932a776ea8f235/src/discovery-compatibility.ts#L322-L344)
-
-只将已知宿主同发布线依赖纳入，显式区分未知
+官方桌面适配器按仓库与子路径寻找唯一匹配项
 
 <details>
-<summary>查看原文（23行）</summary>
+<summary>查看原文（11行）</summary>
 
 ```text
-    // dsh-credentials as ordinary dependencies at `^0.1.0-rc.5` over a
-    // 0.2.2-rc.1 runtime — which the peer-only check could not see.
-    // Still only the lockstep line: the range is judged against the DSH
-    // version, and cordis (4.x) / schemastery (3.x) are not on it — a plugin
-    // that depends on `@deepseek-ai/cordis@^4` would otherwise read as
-    // incompatible with every host.
-    if (!hostPackages.has(name) || !/^@deepseek-ai\/dsh(?:-|$)/.test(name)) continue
-    declarations.push({ kind: 'dependency', package: name, range: declared })
-  }
-  const requirement = displayRequirement(declarations)
-  if (declarations.length === 0) {
-    return { status: 'unknown', basis: 'undeclared', requirement: null, declarations: [] }
-  }
-  if (hostVersion === null) {
-    return { status: 'unknown', basis: 'manifest', requirement, declarations }
-  }
-  const outcomes = declarations.map(item => declarationResult(item, hostVersion))
-  const status: HostCompatibilityStatus = outcomes.some(item => item === false)
-    ? 'incompatible'
-    : outcomes.every(item => item === true)
-      ? 'compatible'
-      : 'unknown'
-  return { status, basis: 'manifest', requirement, declarations }
-```
-
-</details>
-
-**依据 2 · 源码核查**：[src/find-plugin.ts:379-413](https://github.com/dsh-market/dsh-market/blob/daf3d4ad25ce78985af4f15ad8932a776ea8f235/src/find-plugin.ts#L379-L413)
-
-凭据错误与格式重试分别处理，选择限制在候选 ID
-
-<details>
-<summary>查看原文（35行）</summary>
-
-```text
-  }
-  const attempt = async (userText: string): Promise<void> => {
-    try {
-      await callModel(userText)
-    } catch (error) {
-      const code = errorCode(error)
-      if (code === 'MISSING_CREDENTIAL' || code === 'INVALID_CREDENTIAL') throw new FindPluginError('no-model', NO_MODEL)
-      const reason = error instanceof Error ? error.message : String(error)
-      throw new FindPluginError('model-failed', `模型这次没有回答（${reason}）。请稍后重试，或换一个模型。 / The model did not answer (${reason}). Try again, or switch models.`)
-    }
-  }
-  const byId = new Map(options.candidates.map(({ plugin }, index) => [candidateId(index), plugin]))
-  const allowed = new Set(byId.keys())
-  const read = (): ReturnType<typeof parsePickReply> =>
-    // Out of budget before the answer: the thinking often already holds it.
-    text.trim() === '' && reasoning !== '' ? parsePickReply(reasoning, allowed, options.max) : parsePickReply(text, allowed, options.max)
-  // The instruction rides in the user's message too: a model that reasons
-  // before it answers can take the lists for a chat and reply in prose, which
-  // is how "AI picks for you" kept failing on thinking models (#1331).
-  await attempt(`${prompt.user}\n\n${JSON_ONLY_REMINDER}`)
-  let parsed: ReturnType<typeof parsePickReply>
-  try {
-    parsed = read()
-  } catch {
-    logEvent('warn', 'find-plugin', `unreadable model reply, asking once more with the full instruction (${String(text.length)} chars, ${String(reasoning.length)} thinking): ${text.slice(0, 300)} … ${text.slice(-200)} | chunks: ${seen.join(' ')}`)
-    await attempt(`${prompt.system}\n\n---\n\n${prompt.user}\n\n${JSON_ONLY_REMINDER}`)
-    try {
-      parsed = read()
-    } catch {
-      logEvent('warn', 'find-plugin', `unreadable model reply (${String(text.length)} chars, ${String(reasoning.length)} thinking): ${text.slice(0, 300)} … ${text.slice(-200)} | chunks: ${seen.join(' ')}`)
-      throw new FindPluginError('model-failed', text.trim() === ''
-        ? '模型没有给出回答（可能把输出额度都用在了思考上）。请重试一次，或在 DSH 里换一个模型。 / The model gave no answer (it may have spent its whole output budget thinking). Try again, or switch to another model in DSH.'
-        : '模型回答了，但没有按要求的格式，没法整理成结果。请重试一次，或在 DSH 里换一个模型。 / The model replied, but not in the format asked for, so it could not be turned into results. Try again, or switch to another model in DSH.')
-    }
-  }
-```
-
-</details>
-
-**依据 3 · 源码核查**：[src/find-plugin.ts:418-439](https://github.com/dsh-market/dsh-market/blob/daf3d4ad25ce78985af4f15ad8932a776ea8f235/src/find-plugin.ts#L418-L439)
-
-请求词召回、已装项排除及模型调用约束
-
-<details>
-<summary>查看原文（22行）</summary>
-
-```text
-export async function findPlugins(options: {
-  request: string
-  registry: Registry
-  llm: LlmLike | undefined
-  selection: ModelSelectionLike | undefined
-  /** The user's own plugins, only when they allowed reading them. */
-  have?: UserSeeds
-  signal?: AbortSignal
-}): Promise<FindResult> {
-  const request = options.request.trim()
-  if (request === '') throw new FindPluginError('empty', USAGE)
-  const { llm, registry, selection } = options
-  if (!hasModel(llm, selection)) throw new FindPluginError('no-model', NO_MODEL)
-  const { have } = options
-  const found = recall(registry, extractTerms(request), CANDIDATE_LIMIT, new Set((have?.installed ?? []).map(plugin => plugin.name)))
-  const answer = await askForPicks({
-    llm: llm!, selection, prompt: buildPickPrompt(request, registry, found, have), candidates: found.candidates,
-    max: 5, maxTokens: 6000, ...(options.signal === undefined ? {} : { signal: options.signal }),
-  })
-  const preferZh = /\p{Script=Han}/u.test(request)
-  const picks = answer.picks.map(({ plugin, why }) => toPick(plugin, registry, preferZh, why))
-  return { request, intro: answer.intro, picks, model: selection.model, at: new Date().toISOString(), selectionVersion: 2, personalized: have !== undefined }
-```
-
-</details>
-
-**依据 4 · 源码核查**：[src/find-plugin.ts:624-649](https://github.com/dsh-market/dsh-market/blob/daf3d4ad25ce78985af4f15ad8932a776ea8f235/src/find-plugin.ts#L624-L649)
-
-用户插件个性化由单独同意开关控制
-
-<details>
-<summary>查看原文（26行）</summary>
-
-```text
-export function consentFile(home: string = resolveDshHome()): string {
-  return join(home, 'dsh-market', 'ai-consent.json')
-}
-
-export function usesMyPlugins(file: string = consentFile()): boolean {
-  try {
-    return (JSON.parse(readFileSync(file, 'utf8')) as { useMyPlugins?: unknown }).useMyPlugins === true
-  } catch {
-    return false
-  }
-}
-
-export function setUsesMyPlugins(on: boolean, file: string = consentFile()): void {
-  mkdirSync(dirname(file), { recursive: true })
-  const temp = `${file}.${process.pid}.tmp`
-  writeFileSync(temp, JSON.stringify({ useMyPlugins: on }))
-  renameSync(temp, file)
-}
-
-export interface UserPluginLists { installed: string[]; favorites: string[] }
-let readUserPlugins: () => UserPluginLists = () => ({ installed: [], favorites: [] })
-/** Set by the routes, which know the active profile. */
-export function setUserPluginsReader(next: () => UserPluginLists): void { readUserPlugins = next }
-
-/** The user's own plugins for a search, or undefined when they have not allowed it. */
-function allowedSeeds(registry: Registry): UserSeeds | undefined {
-```
-
-</details>
-
-#### 缺口
-
-- 同一真实查询下的漏召率、推荐有效率和两次模型调用成本未知。
-  **影响**：无法计算优于手动检索的任务比例。
-  **进一步探讨**：固定目录与一组真实需求，由维护者独立标注可用包，比较目录检索和 AI 候选。
-
-<a id="research-q03"></a>
-
-<a id="detail-section-13"></a>
-
-### Q03 · Desktop 如何保留 GitHub 子包的分支来源及更新目标？
-
-**研究主题**：功能与机制、贡献与相对优势、工程质量与复用
-
-#### 完整回答
-
-Desktop 安装接受符合该实现条件的 GitHub ref 加子路径，将目标作为一个参数交给宿主管理器。更新目标保留非完整提交的选择器和有效子路径，完整 40 位提交 pin 会在更新目标构造时丢弃；显式 ref 探测不把默认分支包版本直接当所选发布线的答案。Desktop 优先尝试宿主原位更新，但其 Git 判据要求单一完整提交并匹配宿主已列来源；路径选择器不满足该判据。若 installBundle 返回 already-installed，可按仓库和子路径在当前 profile 清单里找唯一的真实包名，记录更新日志后执行移除与重装。匹配不唯一或无法读到上下文时保留宿主拒绝。同样是 GitHub 安装，显式分支＋子包的来源保留和安装身份查找解决的是包选错问题；其传统回退仍会跨过移除窗口，用户应单独核对新安装、配置组合和功能。宿主在预检查阶段以 not-bundle 拒绝时可以退回真实包安装路径，后者仍可能拒绝。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[src/routes.ts:356-384](https://github.com/dsh-market/dsh-market/blob/daf3d4ad25ce78985af4f15ad8932a776ea8f235/src/routes.ts#L356-L384)
-
-更新目标保留 ref 与受限子路径
-
-<details>
-<summary>查看原文（29行）</summary>
-
-```text
-function githubUpdateTarget(spec: string): string {
-  const fragmentAt = spec.indexOf('#')
-  if (fragmentAt === -1) return spec
-  const repo = spec.slice(0, fragmentAt)
-  let subpath: string | null = null
-  let ref: string | null = null
-  for (const selector of spec.slice(fragmentAt + 1).split('&')) {
-    if (!selector.startsWith('path:/')) {
-      // `semver:<range>` selects a release line, so it is preserved for the
-      // same reason a branch is.
-      const isCommitPin = /^[0-9a-f]{40}$/i.test(selector)
-      if (selector !== '' && !isCommitPin) {
-        // Two refs in one fragment is not a shape pnpm produces; refuse to
-        // guess which one the user meant and fall back to the bare repo.
-        if (ref !== null) return repo
-        ref = selector
-      }
-      continue
-    }
-    const candidate = selector.slice('path:/'.length)
-    const valid = /^[A-Za-z0-9_./-]+$/.test(candidate)
-      && !candidate.split('/').some(segment => segment === '' || segment === '.' || segment === '..')
-    // Multiple path selectors are ambiguous; an invalid selector is never
-    // forwarded to the package manager from a hand-edited profile.
-    if (subpath !== null || !valid) return repo
-    subpath = candidate
-  }
-  const selectors = [...(ref === null ? [] : [ref]), ...(subpath === null ? [] : [`path:/${subpath}`])]
-  return selectors.length === 0 ? repo : `${repo}#${selectors.join('&')}`
-```
-
-</details>
-
-**依据 2 · 源码核查**：[src/updates.ts:880-908](https://github.com/dsh-market/dsh-market/blob/daf3d4ad25ce78985af4f15ad8932a776ea8f235/src/updates.ts#L880-L908)
-
-显示更新时显式来源及默认分支探测的取舍
-
-<details>
-<summary>查看原文（29行）</summary>
-
-```text
-async function gitVersionUpdate(
-  spec: string,
-  installedVersion: string | null,
-  region: Region,
-): Promise<boolean | null> {
-  if (installedVersion === null) return null
-  // `#branch`, `#tag`, and `#semver:` installs chose a line of their own: a
-  // new commit on it is exactly what those users asked to hear about (#446).
-  // `refOfFragment` skips `semver:` ranges (they compare against the default
-  // branch), so they need their own probe — otherwise a range pinned at ^2
-  // with a 3.0.0 at HEAD would advertise an install the range cannot produce.
-  const explicitRef = spec.startsWith('github:') ? githubRefOfTarget(spec) : gitRefOfTarget(spec)
-  if (explicitRef !== null || hasSemverSelector(spec)) return null
-  const remoteVersion = await remoteGitVersion(spec, region)
-  if (remoteVersion === null) return null
-  const compared = compareVersions(remoteVersion, installedVersion)
-  return compared === null ? null : compared > 0
-}
-
-/**
- * A held update whose window has passed is available again. The cache lives
- * 30 minutes; without this a user would watch "in about 1 hour" sit there
- * after the hour ended, and could not update until the TTL happened to turn
- * over. Pure: returns the same map when nothing expired.
- */
-/**
- * When the profile's fresh-release wait ends for `latest`, or null when the
- * release is old enough to install now (or the registry cannot say).
- */
-```
-
-</details>
-
-**依据 3 · 源码核查**：[src/official-desktop.ts:446-478](https://github.com/dsh-market/dsh-market/blob/daf3d4ad25ce78985af4f15ad8932a776ea8f235/src/official-desktop.ts#L446-L478)
-
-子包目标接纳以及清单中唯一包名匹配
-
-<details>
-<summary>查看原文（33行）</summary>
-
-```text
-function pinnedGitOrigin(spec: string): string | null {
-  const hash = spec.indexOf('#')
-  if (hash === -1 || !/^[0-9a-f]{40}$/i.test(spec.slice(hash + 1))) return null
-  let location = spec.slice(0, hash)
-  const shorthand = /^(github|gitlab|bitbucket):([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)$/i.exec(location)
-  if (shorthand !== null) location = `${GIT_HOSTS[shorthand[1]!.toLowerCase()]!}/${shorthand[2]!}`
-  else if (/^(?:git\+)?https?:\/\/[^@]+$/i.test(location)) location = location.replace(/^git\+/i, '').replace(/^https?:\/\//i, '')
-  else return null
-  return location.replace(/\/+$/, '').replace(/\.git$/i, '').replace(/^[^/]+/, host => host.toLowerCase())
-}
-
-// Desktop passes the spec as a single argument to installBundle. Keep a named
-// ref for future updates, while exact rollback continues to require a commit.
-function acceptsDesktopAddTarget(target: string): boolean {
-  if (acceptsManagedAddTarget(target)) return true
-  const source = githubShortcut(target)
-  if (source?.subpath == null) return false
-  const ref = githubRefOfTarget(target)
-  return ref !== null && /^[A-Za-z0-9_][A-Za-z0-9._/-]*$/.test(ref)
-    && target === `github:${source.repo}#${ref}&path:/${source.subpath}`
-}
-
-/** Identify one declared subpackage after the manager reports already-installed. */
 function installedGithubSubpackage(spec: string, context?: UpdateContext): string | undefined {
   const source = githubShortcut(spec)
   if (source?.subpath == null || context === undefined) return undefined
@@ -744,188 +640,45 @@ function installedGithubSubpackage(spec: string, context?: UpdateContext): strin
     return installed?.repo.toLowerCase() === source.repo.toLowerCase() && installed.subpath === source.subpath
   })
   return matches.length === 1 ? matches[0]![0] : undefined
-```
-
-</details>
-
-**依据 4 · 源码核查**：[src/official-desktop.ts:525-551](https://github.com/dsh-market/dsh-market/blob/daf3d4ad25ce78985af4f15ad8932a776ea8f235/src/official-desktop.ts#L525-L551)
-
-原位更新要求可识别的完整提交来源和较新的版本
-
-<details>
-<summary>查看原文（27行）</summary>
-
-```text
-  const named = registryNameOf(spec)
-  let row: ManagedBundleRow | undefined
-  let to = ''
-  let gitSpec: string | undefined
-  if (named !== undefined) {
-    row = rows.find(entry => entry.name === named)
-    if (row?.update !== 'registry' && !(row?.update === undefined && row?.updatable === true)) return decline(row === undefined ? 'not an installed bundle' : 'the host does not list it as updatable from a registry')
-    to = targetVersionOf(spec)
-    if (to === '') return decline('the target is not an exact version')
-  } else {
-    const origin = pinnedGitOrigin(spec)
-    if (origin === null) return decline('not a Git spec pinned to one commit')
-    row = rows.find(entry => entry.update === 'git' && typeof entry.source === 'string' && pinnedGitOrigin(entry.source) === origin)
-    if (row === undefined) return decline('no installed Git bundle comes from that repository commit pin')
-    if (context?.gitVersionAt === undefined) return decline('the commit version cannot be read here')
-    try {
-      to = (await context.gitVersionAt(spec)) ?? ''
-    } catch {
-      to = ''
-    }
-    if (to === '') return decline('the commit version could not be read')
-    gitSpec = spec
-  }
-  const from = row.version
-  if (typeof from !== 'string' || !isSemver(from) || !isSemver(to)) return decline('a version is not a semver')
-  if (compareSemver(to, from) <= 0) return decline(`${to} is not newer than ${from}`)
-  return { name: row.name, from, to, ...(gitSpec === undefined ? {} : { gitSpec }) }
-```
-
-</details>
-
-**依据 5 · 源码核查**：[src/official-desktop.ts:656-675](https://github.com/dsh-market/dsh-market/blob/daf3d4ad25ce78985af4f15ad8932a776ea8f235/src/official-desktop.ts#L656-L675)
-
-预检查阶段拒绝的回退判据
-
-<details>
-<summary>查看原文（20行）</summary>
-
-```text
-  if (outcome.step === 'check') {
-    settle()
-    // The host cannot express this update at all (not newer, not updatable):
-    // nothing changed, and the ordinary path can still do it.
-    if (managementCode(last.error) === 'invalid-spec') return null
-    // `not-bundle` at the check is the host reading `dsh` out of `pnpm view`,
-    // and pnpm 11 can answer that from its own install cache, which keeps only
-    // the fields an install needs: no `dsh`. Measured on dsh 0.2.2-rc.5 with
-    // the Tencent mirror (the China region's registry): any plugin that had
-    // not been republished since it was installed was refused this way, the
-    // market included, while the same `pnpm view` with an empty cache printed
-    // the bundle. Nothing changed yet, and the ordinary path installs and
-    // checks the real package, so it takes over; a version that truly is not
-    // a bundle is still refused there, by the install, and rolled back.
-    // (Libraries never get this far: the update list leaves them out, #793.)
-    if (managementCode(last.error) === 'not-bundle') {
-      logEvent('warn', 'update-in-place', `${plan.name}: the host's registry check found no bundle in ${plan.to}, which pnpm's metadata cache can cause; using the ordinary update path instead`)
-      return null
-    }
-    return { ...asManaged(last), untouched: true }
-```
-
-</details>
-
-**依据 6 · 源码核查**：[src/official-desktop.ts:910-949](https://github.com/dsh-market/dsh-market/blob/daf3d4ad25ce78985af4f15ad8932a776ea8f235/src/official-desktop.ts#L910-L949)
-
-先安装请求，遇已装后按真实身份写恢复记录并移除
-
-<details>
-<summary>查看原文（40行）</summary>
-
-```text
-  let first: ManagedResult
-  try {
-    // Bounded like every other manager call: a plain install the host never
-    // answers used to be bounded only by the whole-operation backstop, which
-    // has to cover remove-then-install and is therefore twice as long (#1250).
-    first = await withDeadline(install(), INSTALL_DEADLINE_MS, `install ${spec}`)
-  } catch (error) {
-    if (error instanceof DeadlineExceeded) return unanswered()
-    if (managementCode(error) !== 'already-installed') throw error
-    first = { application: 'failed', error }
-  }
-  if (first.application !== 'failed' || managementCode(first.error) !== 'already-installed') return first
-  const registryName = registryNameOf(spec)
-  const name = registryName ?? installedGithubSubpackage(spec, context)
-  // A refusal we cannot turn into a name is the manager's answer to give.
-  if (name === undefined) return first
-  // Removing the market would unload this very code before the reinstall runs
-  // (#900). Overlay the version with the host's own pnpm instead — no remove.
-  if (SELF_NAMES.has(name)) {
-    if (registryName === undefined) return first
-    return updateMarketInPlace(manager, spec, name, options, context)
-  }
-  const record = context === undefined
-    ? undefined
-    : context.journal.begin({
-      profile: context.profile,
-      name,
-      from: readInstalledVersion(context.profile, name, context.profileDirectory) ?? '',
-      to: targetVersionOf(spec),
-      spec,
-    })
-  progress.lastLine = '先移除旧版本，桌面端才能装新版本 / Removing the old version so the desktop app can install the new one'
-  let removed: ManagedResult
-  try {
-    removed = await withDeadline(trackManagerWrite(manager.removeBundle(name)), REMOVE_DEADLINE_MS, `remove ${name}`)
-  } catch (error) {
-    if (error instanceof DeadlineExceeded) return interrupted()
-    if (record !== undefined) context?.journal.finish(record.id)
-    throw error
-  }
-```
-
-</details>
-
-#### 缺口
-
-- 实际 Desktop 对带分支和子路径的制品回执及完整失败恢复未实测。
-  **影响**：源码分支无法证明宿主自身接受所有目标，也无法证明失败后可立即工作。
-  **进一步探讨**：在目标 Desktop 挑一个专用子包验证安装来源、更新及失败恢复，核对 package、lockfile 和实际功能。
-
-<a id="research-q04"></a>
-
-<a id="detail-section-14"></a>
-
-### Q04 · 停止等待、写入和激活如何分别判断？
-
-**研究主题**：缺陷与关键质疑、工程质量与复用
-
-#### 完整回答
-
-Desktop 的等待截止意味着市场失去明确回执。管理器调用在另一个持续跟踪集合里直到真正 settle；超时回执标出需重启修复，不能当成写入未发生的证据。已成功应用却与取消竞争时保留成功语义。原位更新的恢复如果进入启用阶段失败，市场要求旧版本确实落盘且仍参与组合才收敛旧构建已保留，单看 node_modules 不够。普通宿主卸载后如由 profile HMR watcher 接管，会有界等待旧 loader 条目消失以减少立即重装合并为同一次变更的机会；有界等待仍需回读。Agent drain 在写入前以固定意图复核目标并在最终用执行结果收敛任务状态，是否激活和执行合格功能需另看宿主输出和实际任务。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[src/official-desktop.ts:389-403](https://github.com/dsh-market/dsh-market/blob/daf3d4ad25ce78985af4f15ad8932a776ea8f235/src/official-desktop.ts#L389-L403)
-
-截止后的回执携带修复标记
-
-<details>
-<summary>查看原文（15行）</summary>
-
-```text
-/** A manager call that never settled: the profile may be half-updated. */
-function interrupted(): ManagedResult {
-  return { application: 'failed', error: { code: 'update-incomplete' }, repairOnRestart: true }
-}
-
-/**
- * A manager call the market stopped waiting for.
- *
- * Neither "nothing happened" nor "undo it": the manager may have written the
- * change already, so the next start reconciles against disk instead of the
- * market inventing an answer here (#1066).
- */
-function unanswered(): ManagedResult {
-  return { application: 'failed', error: { code: 'operation-incomplete' }, repairOnRestart: true }
 }
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[src/official-desktop.ts:1089-1100](https://github.com/dsh-market/dsh-market/blob/daf3d4ad25ce78985af4f15ad8932a776ea8f235/src/official-desktop.ts#L1089-L1100)
+**依据 5 · 源码核查**：[src/official-desktop.ts:1435-1447](https://github.com/dsh-market/dsh-market/blob/5cdbf235bf577b349b51dc65f9cc50609c692b7e/src/official-desktop.ts#L1435-L1447)
 
-保留实际管理调用是否仍在途
+等待截止处理
+
+<details>
+<summary>查看原文（13行）</summary>
+
+```text
+      const deadline = command === 'remove'
+        ? REMOVE_DEADLINE_MS
+        : typeof manager.updateBundle === 'function' ? IN_PLACE_OPERATION_DEADLINE_MS : OPERATION_DEADLINE_MS
+      operation = withDeadline(
+        command === 'remove'
+          ? trackManagerWrite(manager.removeBundle(target))
+          : installOrReinstall(manager, spec, options, updateContext),
+        deadline,
+        `${command} ${target}`,
+      ).catch((error: unknown) => {
+        if (!(error instanceof DeadlineExceeded)) throw error
+        return unanswered()
+      })
+```
+
+</details>
+
+**依据 6 · 源码核查**：[src/official-desktop.ts:1255-1266](https://github.com/dsh-market/dsh-market/blob/5cdbf235bf577b349b51dc65f9cc50609c692b7e/src/official-desktop.ts#L1255-L1266)
+
+尚未结束的写入
 
 <details>
 <summary>查看原文（12行）</summary>
 
 ```text
+/** Keep the native promises across a market reload, including after a route deadline. */
 function pendingManagerWrites(): Set<Promise<unknown>> {
   const processState = globalThis as { [WRITE_SLOT]?: Set<Promise<unknown>> }
   return processState[WRITE_SLOT] ??= new Set()
@@ -937,31 +690,15 @@ function trackManagerWrite<T>(work: Promise<T>): Promise<T> {
   const remove = () => pending.delete(work)
   void work.then(remove, remove)
   return work
-}
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[src/official-desktop.ts:1295-1319](https://github.com/dsh-market/dsh-market/blob/daf3d4ad25ce78985af4f15ad8932a776ea8f235/src/official-desktop.ts#L1295-L1319)
+**依据 7 · 源码核查**：[src/official-desktop.ts:1517-1523](https://github.com/dsh-market/dsh-market/blob/5cdbf235bf577b349b51dc65f9cc50609c692b7e/src/official-desktop.ts#L1517-L1523)
 
-落盘成功与取消竞争、未写入与需修复独立
-
-<details>
-<summary>查看原文（25行）</summary>
+取消服从实际应用结果
 
 ```text
-      // The manager never settled: the profile may be half-updated, so this
-      // is neither "nothing happened" nor something the route can restore
-      // through the same stuck manager (#928).
-      const repairOnRestart = !ok && result.repairOnRestart === true
-      return {
-        // `||`, not `??`: a failure at stage `enable` follows a SUCCESSFUL
-        // pnpm step, so packageResult.exitCode is 0 there — and every route
-        // reads exit 0 as success. A failed application must never be 0.
-        exitCode: ok ? 0 : (result.packageResult?.exitCode || 1),
-        timedOut: false,
-        stdout: output,
-        stderr: message,
         // A cancel request that raced an already-applied manager result did not
         // cancel the change — the host already applied it on disk (#1360).
         // Returning `{ exitCode: 0, cancelled: true }` turned a landed update
@@ -969,381 +706,127 @@ function trackManagerWrite<T>(work: Promise<T>): Promise<T> {
         // check whenever the updated plugin reloaded the market tree.
         cancelled: !ok && (current.cancelled || result.application === 'cancelled'),
         // No package result means the manager stopped before it ran pnpm: the
-        // profile is untouched, and the route must not try to "restore" it.
-        // A pre-install host check (#912) is the same shape even when the
-        // manager attached a package result to its refusal.
-        wroteNothing: !ok && !repairOnRestart
-          && (result.untouched === true || result.packageResult === undefined || prePnpmHostFailure(result)),
-        ...(repairOnRestart ? { repairOnRestart: true } : {}),
 ```
 
-</details>
+**依据 8 · 源码核查**：[src/index.ts:9-10](https://github.com/dsh-market/dsh-market/blob/5cdbf235bf577b349b51dc65f9cc50609c692b7e/src/index.ts#L9-L10)
 
-**依据 4 · 源码核查**：[src/official-desktop.ts:685-715](https://github.com/dsh-market/dsh-market/blob/daf3d4ad25ce78985af4f15ad8932a776ea8f235/src/official-desktop.ts#L685-L715)
-
-旧版本落盘和组合状态共同决定恢复
-
-<details>
-<summary>查看原文（31行）</summary>
+两条桌面执行路线来自不同模块
 
 ```text
-  // The install failed or was cancelled. With HMR the host removed the old
-  // version first and has tried to put it back.
-  if (outcome.restore !== undefined) {
-    if (kept(outcome.restore)) {
-      settle()
-      return {
-        ...asManaged(last),
-        untouched: true,
-        note: '旧版本已经装回，没有丢东西。 / The old version was put back; nothing was lost.',
-      }
-    }
-    // The restore's install landed and only its activation failed (#1354).
-    // `stage: 'enable'` comes after pnpm wrote the files, so the old build is
-    // on disk even though the host calls its own restore `failed` — and the
-    // disk, not the host's verdict, is what says whether anything is missing.
-    // A version in `node_modules` is not enough either (#928 / #949): the
-    // manager can write the files and fail before the profile declares the
-    // package, so the same version check that `repairInterruptedUpdates` uses
-    // applies here — otherwise a half-removed profile is called untouched and
-    // its repair record is cleared.
-    if (outcome.restore.stage === 'enable'
-      && context !== undefined
-      && readInstalledVersion(context.profile, plan.name, context.profileDirectory) === plan.from
-      && isPackageComposed(context.profile, context.profileDirectory, plan.name)) {
-      settle()
-      return {
-        ...asManaged(last),
-        untouched: true,
-        note: `新版本没能启用，旧版本 ${plan.from} 还在，没有丢东西。可以完全退出 DSH 再打开，然后重试这次更新。 / The new version failed to start; ${plan.from} is still installed and nothing was lost. Quit DSH completely, reopen it, then try the update again.`,
-      }
-    }
+import { createDesktopPluginRuntime, setHostPackageManager, type DesktopPnpmLike, type HostPackageManager } from './dsh-cli.ts'
+import { createOfficialDesktopRuntime, type OfficialPluginManagerLike } from './official-desktop.ts'
 ```
 
-</details>
+**依据 9 · 源码核查**：[src/official-desktop.ts:1051-1057](https://github.com/dsh-market/dsh-market/blob/5cdbf235bf577b349b51dc65f9cc50609c692b7e/src/official-desktop.ts#L1051-L1057)
 
-**依据 5 · 源码核查**：[src/routes.ts:9591-9616](https://github.com/dsh-market/dsh-market/blob/daf3d4ad25ce78985af4f15ad8932a776ea8f235/src/routes.ts#L9591-L9616)
-
-HMR 等待旧 loader 条目退出
-
-<details>
-<summary>查看原文（26行）</summary>
+官方安装函数追踪管理器写入
 
 ```text
-              // When the host runs its own profile HMR watcher, wait for it to
-              // drop the uninstalled bundle's loader entry (and evict its ESM
-              // modules) before returning. Returning while chokidar is still in
-              // its write-finish debounce lets an immediate reinstall coalesce
-              // the remove+add into a no-op, leaving the disabled entry behind
-              // and preventing the reinstalled version from loading (#1317).
-              if (!hostActivation) {
-                const ownedSet = new Set(ownedRows)
-                const hasHostLoaderEntry = (): boolean => [...host.loader.entries()].some(entry => {
-                  const id = loaderEntryId(entry)
-                  const bare = id.split(':').pop() ?? id
-                  if (bare.startsWith('mkt-')) return false
-                  const entryName = entry.options.name
-                  if (typeof entryName === 'string' && (entryName === name || packageOfEntryName(entryName) === name)) return true
-                  return ownedSet.has(bare)
-                })
-                const replayWaitMs = hasHostLoaderEntry()
-                  ? (config.hostReplayWaitMs ?? (liveNames().has(PROFILE_HMR_ENTRY) ? PROFILE_HMR_REPLAY_WAIT_MS : 0))
-                  : 0
-                if (replayWaitMs > 0) {
-                  const waitUntil = Date.now() + replayWaitMs
-                  while (hasHostLoaderEntry() && Date.now() < waitUntil && !disposed) {
-                    await new Promise(resolve => setTimeout(resolve, 250))
-                  }
-                }
-              }
+async function installOrReinstall(
+  manager: OfficialPluginManagerLike,
+  spec: string,
+  options: { requestId?: string; registry?: string; approvedBuilds?: readonly string[] },
+  context?: UpdateContext,
+): Promise<ManagedResult> {
+  const install = (): Promise<ManagedResult> => trackManagerWrite(manager.installBundle(spec, options))
 ```
 
-</details>
+**依据 10 · 源码核查**：[src/official-desktop.ts:1081-1091](https://github.com/dsh-market/dsh-market/blob/5cdbf235bf577b349b51dc65f9cc50609c692b7e/src/official-desktop.ts#L1081-L1091)
 
-**依据 6 · 源码核查**：[src/routes.ts:9991-10019](https://github.com/dsh-market/dsh-market/blob/daf3d4ad25ce78985af4f15ad8932a776ea8f235/src/routes.ts#L9991-L10019)
-
-等待 Agent 后重新核对变更意图
+已安装拒绝后尝试恢复子包名，无法识别则保留拒绝
 
 <details>
-<summary>查看原文（29行）</summary>
+<summary>查看原文（11行）</summary>
 
 ```text
-            if (drainCall !== undefined) {
-              // Only a deferred operation needs an immutable target. The
-              // inline path runs immediately, exactly like an ordinary
-              // install, so a registry that cannot pin a version must not
-              // turn into a refusal there.
-              if (drainCall.role === 'probe' || drainCall.expected !== null) {
-                const exact = NPM_NAME_RE.test(plainTarget)
-                  ? requestedVersion !== null || registryLatest !== null
-                  : /^https?:|^file:/i.test(target)
-                    || githubCommitOfTarget(target) !== null
-                    || gitCommitOfTarget(target) !== null
-                if (!exact) {
-                  sendJson(response, 409, {
-                    targetChanged: true,
-                    error: '无法确认这次要装的精确版本，因此不会在等待后执行。请刷新市场后重新选择。 / The exact release could not be verified, so it will not run after waiting. Refresh the market and choose again.',
-                  })
-                  return
-                }
-              }
-              const intent: DrainIntent = { kind: 'install', name: entry.name, url, expected: { target } }
-              if (drainCall.role === 'probe') {
-                drainCall.onIntent(intent)
-                sendJson(response, 200, { ok: true, drainPreflight: true })
-                return
-              }
-              if (drainCall.expected !== null && !drainIntentMatches(drainCall.expected, intent)) {
-                sendJson(response, 409, {
-                  targetChanged: true,
-                  error: '等待期间要安装的版本或来源变了，没有执行安装。请重新确认后再试。 / The release or source to install changed while waiting; nothing was installed. Confirm it again and retry.',
+    first = await withDeadline(install(), INSTALL_DEADLINE_MS, `install ${spec}`)
+  } catch (error) {
+    if (error instanceof DeadlineExceeded) return unanswered()
+    if (managementCode(error) !== 'already-installed') throw error
+    first = { application: 'failed', error }
+  }
+  if (first.application !== 'failed' || managementCode(first.error) !== 'already-installed') return first
+  const registryName = registryNameOf(spec)
+  const name = registryName ?? installedGithubSubpackage(spec, context)
+  // A refusal we cannot turn into a name is the manager's answer to give.
+  if (name === undefined) return first
 ```
 
 </details>
-
-**依据 7 · 源码核查**：[src/drain.ts:1083-1094](https://github.com/dsh-market/dsh-market/blob/daf3d4ad25ce78985af4f15ad8932a776ea8f235/src/drain.ts#L1083-L1094)
-
-终态依据真实路由回执
-
-<details>
-<summary>查看原文（12行）</summary>
-
-```text
-  private finishFromResult(operation: Operation, result: DrainExecutionResult): void {
-    const payload = record(result.payload)
-    const cancelled = payload?.cancelled === true
-    const ok = result.status >= 200 && result.status < 300 && payload?.ok !== false && !cancelled
-    const state: DrainTerminalState = cancelled ? 'cancelled' : ok ? 'succeeded' : 'failed'
-    const failure = ok || cancelled
-      ? null
-      : {
-          code: failureCode(result.status, payload),
-          message: safeMessage(payload?.error) ?? `mutation failed with HTTP ${String(result.status)}`,
-        }
-    this.finish(operation, state, failure, ok ? outcomeOf(operation.kind, operation.name, payload) : null)
-```
-
-</details>
-
-#### 缺口
-
-- 重启后因宿主 watcher 和在途任务引起的修复时延未知。
-  **影响**：无法承诺超时后可立刻进行下一次写入。
-  **进一步探讨**：针对一次无回执操作记录任务、目录和 loader 时间线，待稳定后再比较重启前后状态。
 
 <a id="research-q05"></a>
 
 <a id="detail-section-15"></a>
 
-### Q05 · 备份、更新提醒与可选遥测怎样影响成本和退路？
+### Q05 · 恢复能复制环境吗，怎样控制试用代价？
 
-**研究主题**：效果与总成本、依赖、兼容与流程
+**研究主题**：效果与总成本、采用判断、依赖、兼容与流程
 
 #### 完整回答
 
-配置备份适用于回退一部分 profile 文件。导出排除 lockfile、依赖目录、市场状态、缓存和符号链接，且受文件数及体积限制。选中插件可单独保存其依赖项和 bundle 引用，勾选配置会把可采集的 profile 配置整体纳入而不是做插件归属判断，隐藏配置文件仍可能含凭据。恢复对覆盖文件留存此前内容并逐文件替换，出错回滚触及文件，其边界限于配置，不重建精确的依赖安装环境和会话状态。更新提醒依赖调用方开关和可取得的检查结果，维护者仍要核对目标来源。遥测默认开启，可按开关、组织策略及环境关闭；请求含随机 ID、宿主版本、运行类型及区域，使用者应把对外流量纳入部署条件。首次配置和持续核对由维护者承担，节省时间、流量和跨环境恢复成功率均未知。
+恢复逻辑合并清单后仍需安装依赖。它跳过备份中的构建授权和钩子，保留目标侧对应设置。这样可以沿用本地决定，但换机后相同包清单可能仍需重新审批和构建。首次试用应保留独立副本，记录原配置、依赖与审批，并检查默认开启的统计设置。持续使用要付出目录与包下载、升级核查和必要的模型调用成本。失败时由管理员等待写入结束、检查清单并重做功能验收。
+
+对多包维护者，值得先在可丢弃配置上比较一次有明确验收动作的安装。若不能确认写入范围或恢复结果，丢弃副本并退回手工安装。偶尔安装单个已知包的人可能更适合继续用原流程。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/backup.ts:72-110](https://github.com/dsh-market/dsh-market/blob/daf3d4ad25ce78985af4f15ad8932a776ea8f235/src/backup.ts#L72-L110)
+**依据 1 · 源码核查**：[src/routes.ts:3154-3162](https://github.com/dsh-market/dsh-market/blob/5cdbf235bf577b349b51dc65f9cc50609c692b7e/src/routes.ts#L3154-L3162)
 
-排除项、数量边界及配置不按插件切分
-
-<details>
-<summary>查看原文（39行）</summary>
+合并恢复清单
 
 ```text
-function profileFiles(root: string, dir = root): string[] {
-  const files: string[] = []
-  for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    // Any .bak marker, not just the numeric-suffixed one this codebase
-    // writes. Recovery and the host's own repair paths leave other shapes —
-    // `package.json.bak-asm`, `cordis.patch.yml.rp-merged.bak` — and a
-    // backup that carried them restored them too, so the profile came back
-    // with the wreckage that made it need repairing (#205 by @Rudyy898).
-    if (SKIP_NAMES.has(entry.name) || /\.bak\b/.test(entry.name)) continue
-    // Plugin caches live in hidden directories (`.dsh-mattskillsdeck-cache`,
-    // `.plugin-manager`, …). Walking them counted megabytes of logs as
-    // "configuration" and blew the 2 MB cap (#972). Hidden FILES stay —
-    // `.env` and `.npmrc` are real profile config.
-    if (entry.isDirectory() && entry.name.startsWith('.')) continue
-    // Same rule, one name the dot check cannot cover (#1064).
-    if (entry.isDirectory() && SKIP_DIRS.has(entry.name)) continue
-    const path = resolve(dir, entry.name)
-    if (entry.isSymbolicLink()) continue
-    if (entry.isDirectory()) files.push(...profileFiles(root, path))
-    else if (entry.isFile()) files.push(relative(root, path).split(sep).join('/'))
-    // Told in the user's words, with the way out: this is the cap a heavy
-    // profile actually hits, and the per-plugin export is the answer.
-    if (files.length > MAX_FILES) {
-      throw new Error(`这个 profile 的配置文件超过 ${MAX_FILES} 个，整份备份放不下。${EXPORT_SELECTED_ZH}。 / this profile has more than ${MAX_FILES} configuration files, which is too many for one whole-profile backup; ${EXPORT_SELECTED_EN}.`)
-    }
-  }
-  return files
-}
-
-/** Serialize every profile file except dependencies, lock state, and market cache. */
-export interface BackupOptions {
-  /** Partial export: only these plugins (dependency names) are kept. */
-  includeDeps?: string[]
-  /**
-   * With includeDeps, also carry the profile's other configuration files.
-   * Config files are profile-scoped and cannot be attributed to individual
-   * plugins, so this is all-or-nothing — the UI warns about secrets before
-   * enabling it (the backup itself is one-to-one, never masked).
-   */
+      // lists are unioned. Full exports merge to the backup view unchanged.
+      const mergedManifest = mergeRestoreManifest(
+        JSON.parse(readFileSync(join(activeProfileDir, 'package.json'), 'utf8')) as Record<string, unknown>,
+        manifestBefore,
+      )
+      // This profile belongs to the process running the restore, and the
+      // market is part of it: a backup written by another market version
+      // would have the install below swap this package's files under the
+      // live module — the mixed state the update route refuses (#608), and
 ```
 
-</details>
+**依据 2 · 源码核查**：[src/routes.ts:3183-3187](https://github.com/dsh-market/dsh-market/blob/5cdbf235bf577b349b51dc65f9cc50609c692b7e/src/routes.ts#L3183-L3187)
 
-**依据 2 · 源码核查**：[src/backup.ts:125-157](https://github.com/dsh-market/dsh-market/blob/daf3d4ad25ce78985af4f15ad8932a776ea8f235/src/backup.ts#L125-L157)
-
-依赖裁剪和配置选项
-
-<details>
-<summary>查看原文（33行）</summary>
+恢复时安装
 
 ```text
-  if (opts?.includeDeps !== undefined) {
-    const include = new Set(opts.includeDeps)
-    if (include.size === 0) throw new Error('no plugins selected')
-    const dependencies = manifest.dependencies === null || typeof manifest.dependencies !== 'object' || Array.isArray(manifest.dependencies)
-      ? {}
-      : manifest.dependencies as Record<string, unknown>
-    const filteredDeps: Record<string, unknown> = {}
-    for (const [name, spec] of Object.entries(dependencies)) if (include.has(name)) filteredDeps[name] = spec
-    const dsh = manifest.dsh === null || typeof manifest.dsh !== 'object' || Array.isArray(manifest.dsh)
-      ? undefined
-      : manifest.dsh as { profile?: unknown }
-    const profileBlock = dsh?.profile === null || typeof dsh?.profile !== 'object' || Array.isArray(dsh?.profile)
-      ? undefined
-      : dsh.profile as { bundles?: unknown }
-    const bundles = Array.isArray(profileBlock?.bundles) ? profileBlock.bundles as unknown[] : []
-    const filteredBundles = bundles.filter((name): name is string => typeof name === 'string' && include.has(name))
-    if (Object.keys(filteredDeps).length === 0 && filteredBundles.length === 0) {
-      throw new Error('none of the selected plugins are in this profile')
-    }
-    const filteredManifest: Record<string, unknown> = { ...manifest }
-    filteredManifest.dependencies = filteredDeps
-    if (dsh !== undefined) {
-      filteredManifest.dsh = { ...dsh, profile: { ...(profileBlock ?? {}), bundles: filteredBundles } }
-    }
-    const files: BackupFile[] = [{ path: 'package.json', json: filteredManifest }]
-    if (opts.includeConfig === true) {
-      for (const path of profileFiles(root).sort()) {
-        if (path === 'package.json') continue
-        files.push({ path, lines: readFileSync(resolve(root, path), 'utf8').split(/\r?\n/) })
+        logEvent('warn', 'restore', `machine-specific dependency paths in the restored manifest — ${unportable.map(dep => `${dep.name}: ${dep.spec}`).join('; ')}`)
+      }
+      const result = await runPlugin(config.profile, ['install'])
+      if (result.exitCode === 0 && !result.timedOut && !result.cancelled) {
+        invalidateUpdates()
+```
+
+**依据 3 · 源码核查**：[src/backup.ts:758-769](https://github.com/dsh-market/dsh-market/blob/5cdbf235bf577b349b51dc65f9cc50609c692b7e/src/backup.ts#L758-L769)
+
+保留目标侧授权和钩子
+
+<details>
+<summary>查看原文（12行）</summary>
+
+```text
+    const pnpmMerged: Record<string, unknown> = {}
+    if (backupPnpm !== undefined) {
+      for (const [key, val] of Object.entries(backupPnpm)) {
+        if (key === 'onlyBuiltDependencies' || key === 'allowBuilds' || key === 'hooks') continue
+        pnpmMerged[key] = val
       }
     }
-    const partial: ProfileBackup = { format: BACKUP_FORMAT, version: 0.2, createdAt: new Date().toISOString(), profile, files }
-    if (Buffer.byteLength(JSON.stringify(partial)) > MAX_BACKUP_BYTES) throw new Error(BACKUP_TOO_LARGE)
+    if (currentPnpm !== undefined) {
+      if (Object.hasOwn(currentPnpm, 'onlyBuiltDependencies')) pnpmMerged.onlyBuiltDependencies = currentPnpm.onlyBuiltDependencies
+      if (Object.hasOwn(currentPnpm, 'allowBuilds')) pnpmMerged.allowBuilds = currentPnpm.allowBuilds
+      if (Object.hasOwn(currentPnpm, 'hooks')) pnpmMerged.hooks = currentPnpm.hooks
+    }
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[src/backup.ts:212-242](https://github.com/dsh-market/dsh-market/blob/daf3d4ad25ce78985af4f15ad8932a776ea8f235/src/backup.ts#L212-L242)
+**依据 4 · 源码核查**：[src/telemetry.ts:47-53](https://github.com/dsh-market/dsh-market/blob/5cdbf235bf577b349b51dc65f9cc50609c692b7e/src/telemetry.ts#L47-L53)
 
-配置文件覆盖时的有限回退
-
-<details>
-<summary>查看原文（31行）</summary>
+缺省状态允许统计
 
 ```text
-export function restoreProfileBackup(profile: string, value: unknown, explicitDir?: string): { files: number; rollback(): void } {
-  const backup = validatedBackup(value)
-  const root = resolve(explicitDir ?? profileDir(profile))
-  const previous = new Map<string, Buffer | null>()
-  mkdirSync(root, { recursive: true })
-  const rollback = (): void => {
-    for (const [target, content] of previous) {
-      if (content === null) rmSync(target, { force: true })
-      else writeFileSync(target, content)
-    }
-  }
-  try {
-    for (const file of backup.files) {
-      const { path } = file
-      const target = resolve(root, path)
-      if (!target.startsWith(root + sep)) throw new Error(`unsafe backup path: ${path}`)
-      ensureSafeParent(root, dirname(target), path)
-      if (existsSync(target) && !lstatSync(target).isFile()) throw new Error(`backup path is not a file: ${path}`)
-      previous.set(target, existsSync(target) ? readFileSync(target) : null)
-      const temp = `${target}.dsh-restore-${String(process.pid)}`
-      writeFileSync(temp, 'json' in file ? `${JSON.stringify(file.json, null, 2)}\n` : file.lines.join('\n'), 'utf8')
-      renameSync(temp, target)
-    }
-  } catch (error) {
-    rollback()
-    throw error
-  }
-  return {
-    files: previous.size,
-    rollback,
-  }
-```
-
-</details>
-
-**依据 4 · 源码核查**：[src/update-notifications.ts:61-96](https://github.com/dsh-market/dsh-market/blob/daf3d4ad25ce78985af4f15ad8932a776ea8f235/src/update-notifications.ts#L61-L96)
-
-提醒依赖检查条件及开关
-
-<details>
-<summary>查看原文（36行）</summary>
-
-```text
-export function createUpdateNotificationMonitor(deps: MonitorDependencies): UpdateNotificationMonitor {
-  let enabled = deps.enabled
-  let intervalHours = isUpdateCheckIntervalHours(deps.intervalHours) ? deps.intervalHours : DEFAULT_UPDATE_CHECK_INTERVAL_HOURS
-  let disposed = false
-  let timer: ReturnType<typeof setTimeout> | undefined
-  let nextCheckAt: number | null = null
-  let checkedAt: number | null = null
-  let lastSuccessAt: number | null = null
-  let error: string | null = null
-  let stale = false
-  let failures = 0
-  let updates: Record<string, UpdateStatus> = {}
-  let identity = deps.inventory()
-  let pending: Promise<Record<string, UpdateStatus>> | null = null
-  let pendingForced = false
-  let queuedForce: Promise<Record<string, UpdateStatus>> | null = null
-
-  const reconcile = (): UpdateNotificationInventory => {
-    const current = deps.inventory()
-    if (current.context !== identity.context) {
-      updates = {}
-      checkedAt = null
-      lastSuccessAt = null
-      error = null
-      stale = true
-    } else {
-      const kept: Record<string, UpdateStatus> = {}
-      for (const [name, status] of Object.entries(updates)) {
-        if (current.packages[name] !== undefined && current.packages[name] === identity.packages[name]) kept[name] = status
-        else stale = true
-      }
-      if (Object.keys(current.packages).some(name => current.packages[name] !== identity.packages[name])) stale = true
-      updates = kept
-    }
-    identity = current
-    return current
-```
-
-</details>
-
-**依据 5 · 源码核查**：[src/telemetry.ts:43-64](https://github.com/dsh-market/dsh-market/blob/daf3d4ad25ce78985af4f15ad8932a776ea8f235/src/telemetry.ts#L43-L64)
-
-默认开启与开关持久化
-
-<details>
-<summary>查看原文（22行）</summary>
-
-```text
-export function readTelemetryState(file: string = telemetryFile()): TelemetryState {
-  try {
-    const value = JSON.parse(readFileSync(file, 'utf8')) as Record<string, unknown>
-    return {
       ...(typeof value.id === 'string' && /^[0-9a-f]{32}$/.test(value.id) ? { id: value.id } : {}),
       ...(typeof value.lastDay === 'string' ? { lastDay: value.lastDay } : {}),
       ...(typeof value.lastOpenDay === 'string' ? { lastOpenDay: value.lastOpenDay } : {}),
@@ -1351,246 +834,71 @@ export function readTelemetryState(file: string = telemetryFile()): TelemetrySta
     }
   } catch { return { enabled: true } }
 }
-
-function writeState(state: TelemetryState, file: string): void {
-  mkdirSync(dirname(file), { recursive: true })
-  const temp = `${file}.${process.pid}.tmp`
-  writeFileSync(temp, JSON.stringify(state))
-  renameSync(temp, file)
-}
-
-/** Turn the count on or off. Keeps the rest of the file; deletes nothing else. */
-export function setTelemetryEnabled(enabled: boolean, file: string = telemetryFile()): void {
-  writeState({ ...readTelemetryState(file), enabled }, file)
 ```
 
-</details>
+**依据 5 · 源码核查**：[src/telemetry.ts:96-100](https://github.com/dsh-market/dsh-market/blob/5cdbf235bf577b349b51dc65f9cc50609c692b7e/src/telemetry.ts#L96-L100)
 
-**依据 6 · 源码核查**：[src/telemetry.ts:70-79](https://github.com/dsh-market/dsh-market/blob/daf3d4ad25ce78985af4f15ad8932a776ea8f235/src/telemetry.ts#L70-L79)
-
-关闭条件
-
-<details>
-<summary>查看原文（10行）</summary>
+关闭后跳过
 
 ```text
-export function suppressedBy(env: Record<string, string | undefined>): string | null {
-  // An organization that forbids the count wins over the user's own switch.
-  if (getPolicy().telemetry === false) return 'organization policy'
-  if (env.DSH_MARKET_TELEMETRY === '0') return 'DSH_MARKET_TELEMETRY=0'
-  if (env.DO_NOT_TRACK === '1') return 'DO_NOT_TRACK=1'
-  // Tests and CI never count, unless a test points the URL at its own server.
-  const overridden = (env.DSH_MARKET_TELEMETRY_URL ?? '') !== ''
-  if (!overridden && env.CI !== undefined && env.CI !== '' && env.CI !== '0' && env.CI !== 'false') return 'CI'
-  if (!overridden && (env.VITEST !== undefined || env.NODE_ENV === 'test')) return 'test run'
-  return null
-```
-
-</details>
-
-**依据 7 · 源码核查**：[src/telemetry.ts:93-116](https://github.com/dsh-market/dsh-market/blob/daf3d4ad25ce78985af4f15ad8932a776ea8f235/src/telemetry.ts#L93-L116)
-
-发送内容、日限与成功记账
-
-<details>
-<summary>查看原文（24行）</summary>
-
-```text
-async function send(options: HeartbeatOptions, opened: boolean): Promise<'sent' | 'skipped' | 'failed'> {
-  try {
-    const env = options.env ?? process.env
     const file = options.file ?? telemetryFile()
     if (suppressedBy(env) !== null) return 'skipped'
     const state = readTelemetryState(file)
     if (!state.enabled) return 'skipped'
     const day = utcDay((options.now ?? Date.now)())
-    if ((opened ? state.lastOpenDay : state.lastDay) === day) return 'skipped'
-    const id = state.id ?? randomBytes(16).toString('hex')
-    const ping: Ping = {
-      id, v: options.version, hv: options.hostVersion(), kind: options.kind(), region: options.region(),
-      ...(opened ? { opened: true as const } : {}),
-    }
-    const response = await (options.fetch ?? marketFetch)(env.DSH_MARKET_TELEMETRY_URL || TELEMETRY_URL, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(ping),
-      signal: AbortSignal.timeout(TIMEOUT_MS),
-    })
-    if (response.status < 200 || response.status > 299) return 'failed'
-    // Re-read: the user may have turned it off while the request was in flight.
-    // An open also counts as today's heartbeat: the server row is the same.
-    writeState({ ...readTelemetryState(file), id, lastDay: day, ...(opened ? { lastOpenDay: day } : {}) }, file)
 ```
-
-</details>
 
 #### 缺口
 
-- 带真实配置和插件状态的恢复工时未测。
-  **影响**：不能把备份功能折算为已验证可回滚整次更新。
-  **进一步探讨**：用同一已脱敏 profile 分别比较配置导出与独立副本能恢复的状态。
+- 每次成功激活的总费用及耗时缺少对照
+  **影响**：无法断言节时或省钱
+  **进一步探讨**：同版本交替使用市场与手工流程，将排障、下载、模型费用和人工分钟分列，按重启后通过的任务计量
 
 <a id="research-q06"></a>
 
 <a id="detail-section-16"></a>
 
-### Q06 · 应如何试用，什么状态证据能改变采用判断？
+### Q06 · 怎样验证增加预检状态能改善决策？
 
-**研究主题**：新假设与验证、采用判断
+**研究主题**：新假设与验证、贡献与相对优势
 
 #### 完整回答
 
-建议维护多个社区包的人在隔离 Web profile 中试用一个非关键插件；实际以可检查的来源、配置写入和重启后可用功能为完成标准。已有做法是在同一个测试 profile 内手工查看目录、执行宿主安装及回读结果；市场将这些操作集中，并用 Desktop 进度和待修复信号提供判断线索。对于只维护少量固定包，或无法核实 Desktop 运行目录的团队，维持原有方式较容易审计。待验证假设是将目标来源身份、宿主回执以及启动后的功能验收分别保留到同一操作记录，能减少超时后的人工误重试。可让两位维护者分别用手工检查与市场记录处理一项正常更新和一项模拟无回执任务，比较是否选对目标、是否再次发出变更及完成核验用时；若无回执时仍判断不了在途、最终写入与激活，或核验时间反而增加，假设不成立。
+预检函数把未能读取与没有冲突交给相同的继续分支。可以试验将候选读取情况和受保护行比较结果分别呈现，让管理员在证据不足时选择人工核查。相比一律阻断，这保留了对暂时不可读候选的判断空间。若管理员已逐一查看补丁，额外提示可能只增加点击。
+
+用一致的配置副本准备明确冲突、无冲突、候选不可读三类样本，交叉比较现有流程与增加状态提示的原型，记录把未知误判为通过的次数，以及每次正确决策耗时。如果误判不降，或延时超过团队预定容忍值，就不支持采用这项改动。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/index.ts:416-425](https://github.com/dsh-market/dsh-market/blob/daf3d4ad25ce78985af4f15ad8932a776ea8f235/src/index.ts#L416-L425)
+**依据 1 · 源码核查**：[src/routes.ts:2143-2148](https://github.com/dsh-market/dsh-market/blob/5cdbf235bf577b349b51dc65f9cc50609c692b7e/src/routes.ts#L2143-L2148)
 
-进度按请求 ID 关联，但还不是功能验收
-
-<details>
-<summary>查看原文（10行）</summary>
+同一返回值对应多个继续原因
 
 ```text
-            watchUpdateSteps: (requestId, listener) => {
-              const subscribe = (hostCtx as unknown as {
-                on?: (event: string, listener: (progress: { requestId?: string; step?: string }) => void) => () => void
-              }).on
-              if (typeof subscribe !== 'function') return () => {}
-              const dispose = subscribe.call(hostCtx, 'plugin-manager/update-state', progress => {
-                if (progress.requestId === requestId && typeof progress.step === 'string') listener(progress.step)
-              })
-              return typeof dispose === 'function' ? dispose : () => {}
-            },
+    const exact = target.startsWith(`${pkg}@`) ? target.slice(pkg.length + 1) : null
+    if (exact !== null && !/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/u.test(exact)) return false
+    const inserted = await candidateInsertedIds(routesFor(region).npmRegistry, pkg, exact)
+    if (inserted === null || inserted.length === 0) return false
+    const conflicts = findRowIdConflicts(inserted, protectedRowIds(analyzeActiveProfile()))
+    if (conflicts.length === 0) return false
 ```
 
-</details>
+**依据 2 · 源码核查**：[src/row-conflicts.ts:183-187](https://github.com/dsh-market/dsh-market/blob/5cdbf235bf577b349b51dc65f9cc50609c692b7e/src/row-conflicts.ts#L183-L187)
 
-**依据 2 · 源码核查**：[src/official-desktop.ts:1295-1319](https://github.com/dsh-market/dsh-market/blob/daf3d4ad25ce78985af4f15ad8932a776ea8f235/src/official-desktop.ts#L1295-L1319)
-
-可辨识待修复和已有成功回执
-
-<details>
-<summary>查看原文（25行）</summary>
+读取失败不同于确实没有插入项
 
 ```text
-      // The manager never settled: the profile may be half-updated, so this
-      // is neither "nothing happened" nor something the route can restore
-      // through the same stuck manager (#928).
-      const repairOnRestart = !ok && result.repairOnRestart === true
-      return {
-        // `||`, not `??`: a failure at stage `enable` follows a SUCCESSFUL
-        // pnpm step, so packageResult.exitCode is 0 there — and every route
-        // reads exit 0 as success. A failed application must never be 0.
-        exitCode: ok ? 0 : (result.packageResult?.exitCode || 1),
-        timedOut: false,
-        stdout: output,
-        stderr: message,
-        // A cancel request that raced an already-applied manager result did not
-        // cancel the change — the host already applied it on disk (#1360).
-        // Returning `{ exitCode: 0, cancelled: true }` turned a landed update
-        // into `{ ok: false, cancelled: true }` and defeated drain's `landed()`
-        // check whenever the updated plugin reloaded the market tree.
-        cancelled: !ok && (current.cancelled || result.application === 'cancelled'),
-        // No package result means the manager stopped before it ran pnpm: the
-        // profile is untouched, and the route must not try to "restore" it.
-        // A pre-install host check (#912) is the same shape even when the
-        // manager attached a package result to its refusal.
-        wroteNothing: !ok && !repairOnRestart
-          && (result.untouched === true || result.packageResult === undefined || prePnpmHostFailure(result)),
-        ...(repairOnRestart ? { repairOnRestart: true } : {}),
-```
-
-</details>
-
-**依据 3 · 源码核查**：[src/routes.ts:356-384](https://github.com/dsh-market/dsh-market/blob/daf3d4ad25ce78985af4f15ad8932a776ea8f235/src/routes.ts#L356-L384)
-
-来源选择器作为独立核验字段
-
-<details>
-<summary>查看原文（29行）</summary>
-
-```text
-function githubUpdateTarget(spec: string): string {
-  const fragmentAt = spec.indexOf('#')
-  if (fragmentAt === -1) return spec
-  const repo = spec.slice(0, fragmentAt)
-  let subpath: string | null = null
-  let ref: string | null = null
-  for (const selector of spec.slice(fragmentAt + 1).split('&')) {
-    if (!selector.startsWith('path:/')) {
-      // `semver:<range>` selects a release line, so it is preserved for the
-      // same reason a branch is.
-      const isCommitPin = /^[0-9a-f]{40}$/i.test(selector)
-      if (selector !== '' && !isCommitPin) {
-        // Two refs in one fragment is not a shape pnpm produces; refuse to
-        // guess which one the user meant and fall back to the bare repo.
-        if (ref !== null) return repo
-        ref = selector
-      }
-      continue
-    }
-    const candidate = selector.slice('path:/'.length)
-    const valid = /^[A-Za-z0-9_./-]+$/.test(candidate)
-      && !candidate.split('/').some(segment => segment === '' || segment === '.' || segment === '..')
-    // Multiple path selectors are ambiguous; an invalid selector is never
-    // forwarded to the package manager from a hand-edited profile.
-    if (subpath !== null || !valid) return repo
-    subpath = candidate
-  }
-  const selectors = [...(ref === null ? [] : [ref]), ...(subpath === null ? [] : [`path:/${subpath}`])]
-  return selectors.length === 0 ? repo : `${repo}#${selectors.join('&')}`
-```
-
-</details>
-
-**依据 4 · 源码核查**：[src/backup.ts:212-242](https://github.com/dsh-market/dsh-market/blob/daf3d4ad25ce78985af4f15ad8932a776ea8f235/src/backup.ts#L212-L242)
-
-退路可覆盖的 profile 文件范围
-
-<details>
-<summary>查看原文（31行）</summary>
-
-```text
-export function restoreProfileBackup(profile: string, value: unknown, explicitDir?: string): { files: number; rollback(): void } {
-  const backup = validatedBackup(value)
-  const root = resolve(explicitDir ?? profileDir(profile))
-  const previous = new Map<string, Buffer | null>()
-  mkdirSync(root, { recursive: true })
-  const rollback = (): void => {
-    for (const [target, content] of previous) {
-      if (content === null) rmSync(target, { force: true })
-      else writeFileSync(target, content)
-    }
-  }
-  try {
-    for (const file of backup.files) {
-      const { path } = file
-      const target = resolve(root, path)
-      if (!target.startsWith(root + sep)) throw new Error(`unsafe backup path: ${path}`)
-      ensureSafeParent(root, dirname(target), path)
-      if (existsSync(target) && !lstatSync(target).isFile()) throw new Error(`backup path is not a file: ${path}`)
-      previous.set(target, existsSync(target) ? readFileSync(target) : null)
-      const temp = `${target}.dsh-restore-${String(process.pid)}`
-      writeFileSync(temp, 'json' in file ? `${JSON.stringify(file.json, null, 2)}\n` : file.lines.join('\n'), 'utf8')
-      renameSync(temp, target)
-    }
-  } catch (error) {
-    rollback()
-    throw error
-  }
-  return {
-    files: previous.size,
-    rollback,
+    return [...ids]
+  } catch {
+    // A registry that cannot be read is not a verdict on the package.
+    return null
   }
 ```
-
-</details>
 
 #### 缺口
 
-- 尚无独立维护者的任务对照。
-  **影响**：只支持隔离范围试用，无法评价高频批量发布时的收益。
-  **进一步探讨**：按同一制品、宿主和 profile 对照，分别记录来源、落盘、激活与实际成功。
+- 提示对管理员判断的净影响未知
+  **影响**：不能计入当前效果
+  **进一步探讨**：按上述三组比较并分开报告误判和耗时
 
 [返回分类](../../views/categories/INFRASTRUCTURE.md) · [返回首页](../../../README.md)

@@ -17,6 +17,7 @@
 | [dsh-armor-switch](#plugin-1409096911-root) | 向DSH注册可切换交付规则与普通偏好，提供显式权限预设和既有改动诊断恢复。 | 普通偏好优先使用既有窄配置；当前不建议新增采用整套覆盖契约。 |
 | [dsh-piano](#plugin-1412161923-root) | 在 DSH web 提供可拖按钮、浮动键盘与 Web Audio 合成的单音和刮奏。 | 娱乐用途可观察或在隔离浏览器小范围试用，先核发声、刮奏与停用后资源；不用于需 MIDI/录音交付的场景。 |
 | [竹知了](#plugin-1319484586-root) | 在浏览器中模拟甩动传统竹知了，可按住画圈、自动甩或使用手机体感，并随动作发出模拟叫声。 | [Q04](../../plugins/imsai-sh--zhuzhiliao/INSIGHT.md#research-q04) 对源码学习可先对照指针目标、角速度和音频更新，再比较手绘与 3D 消费同一状态的方式。 |
+| [老吴破甲](#plugin-1485411887-laowu-armor) | 在 DSH 中提供会话状态条和插件版本元数据，并介入系统提示上下文。 | 不建议采用。 |
 
 <a id="plugin-1089365685-root"></a>
 
@@ -98,8 +99,24 @@
 
 [查看完整分析](../../plugins/imsai-sh--zhuzhiliao/INSIGHT.md) · [返回表格](#category-index)
 
+<a id="plugin-1485411887-laowu-armor"></a>
+
+## [老吴破甲](../../plugins/hffjjfjfqcxkxjxj-glitch--laowu-pojia--laowu-armor/INSIGHT.md)
+
+[![GitHub ★ 70](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=70&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/hffjjfjfqcxkxjxj-glitch/laowu-pojia)
+
+> **用途**：审核会话时，读者容易把输入区状态当成交付凭证。[Q01](../../plugins/hffjjfjfqcxkxjxj-glitch--laowu-pojia--laowu-armor/INSIGHT.md#research-q01)
+
+> **亮点**：把消息状态移到输入区便于观察，但显示范围只覆盖文本分类。[Q01](../../plugins/hffjjfjfqcxkxjxj-glitch--laowu-pojia--laowu-armor/INSIGHT.md#research-q01)
+
+> **思考**：没有投影时也可能看到已激活。界面无法证明宿主正常工作或任务完成。[Q02](../../plugins/hffjjfjfqcxkxjxj-glitch--laowu-pojia--laowu-armor/INSIGHT.md#research-q02)
+
+> **建议**：可用静态示意图检验审核者能否区分分类标签与验收记录。[Q04](../../plugins/hffjjfjfqcxkxjxj-glitch--laowu-pojia--laowu-armor/INSIGHT.md#research-q04)
+
+[查看完整分析](../../plugins/hffjjfjfqcxkxjxj-glitch--laowu-pojia--laowu-armor/INSIGHT.md) · [返回表格](#category-index)
+
 [全部分类](INDEX.md) · [返回首页](../../../README.md)
 
 ## 更新时间
 
-2026-12-11
+2026-12-17
