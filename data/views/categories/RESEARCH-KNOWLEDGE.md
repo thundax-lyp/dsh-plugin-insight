@@ -37,6 +37,7 @@
 | [Bili Watch](#plugin-1425680604-root) | DSH Host 工具衔接视频提取子流程与结构化回执，Web 提供设置。 | 有重复视频资料核对任务的开发者可用自制短片测试。 |
 | [BioDSH](#plugin-1351845049-packages-dsh-biodsh) | 为生信分析组合技能选择、步数收敛、公共输出合同与重放检查的 DSH 预设包 | [Q05](../../plugins/sagirimo--biodsh--packages-dsh-biodsh/INSIGHT.md#research-q05) 建议观察，先由熟悉统计的用户在新鲜去敏金标合同上核打包资源、覆盖、重放及恢复。 |
 | [BioDSH](#plugin-1351845049-root) | 内嵌 DSH 与 Python 环境的桌面生信分析工具，组织项目、脚本和可复跑交付。 | [Q05](../../plugins/sagirimo--biodsh/INSIGHT.md#research-q05) 仅用合成数据比较固定脚本及参考输出。 |
+| [BloomTutor](#plugin-1177971308-root) | 为 DSH 提供课程大纲、按反馈逐篇教学的导师技能以及六种学习方法。 | [Q03](../../plugins/li-evan--bloomtutor/INSIGHT.md#research-q03) 先用两节短课和一条已知疑问试读，检查续篇是否回应。 |
 | [Bohrium CLI for DSH](#plugin-1195780662-dsh-bohr-cli) | 为 DeepSeek Harness 的 profile 提供固定版本的 Bohrium 命令行启动器，并注册读取内置指南的 Skill。 | 在隔离 profile 只读核对本地版本和内嵌指南，不登录或运行科研任务。 |
 | [BrowserSkill for DSH](#plugin-1276665883-packages-dsh-plugin-browserskill) | 在 DSH 按本机 bsk 安装状态提供浏览器技能说明，并可托管前台服务。 | 先核对公开样页及关闭结果。 |
 | [Capital Generation](#plugin-1335734923-root) | 为 DeepSeek Harness 提供投研 Agent 预设、数据整理、图表及定时简报。 | [Q04](../../plugins/v587d--capital-generation/INSIGHT.md#research-q04) 先观察固定公告信息能否逐项回到来源，遇到时点不符或缺原件就退回手工。 |
@@ -182,6 +183,7 @@
 | [Meow Memory](#plugin-1333986968-root) | 为 DSH 工作区保存跨会话记忆，按项目和关键词提取，并可控制压缩后的快照重注入。 | [Q04](../../plugins/phant0meow--dsh-meow-memory/INSIGHT.md#research-q04) 维持小范围试用建议。 |
 | [Mimir](#plugin-1340749561-root) | 在DSH中组织文献、论文编译、实验和研究记录，提供工具与工作台，编译或任务状态不替代研究结果核验。 | [Q04](../../plugins/1692775560--dsh-mimir-academic-research/INSIGHT.md#research-q04) 现有DSH用户从本地论文副本编译诊断试用，核实际PDF与源修改；远端unknown不自动重提。 |
 | [MindMemOS](#plugin-1278033467-root) | 提供长期记忆服务、检索与写入接口，并通过CLI和Agent插件共享跨会话记忆。 | 有记忆服务运维能力且有跨任务复用需求的团队可用非敏感双用户样本试用；先核对身份、最终写回和错误恢复；若混用范围与纠错无法确认，继续明确的项目笔记或手动记忆。 |
+| [MindMemOS 记忆插件](#plugin-1278033467-plugins-deepseek-harness-plugin) | 通过 mindmemos 命令行在 DSH 回合开始时检索记忆，并写入已完成回合。 | [Q03](../../plugins/mindscale-noah--mindmemos--plugins-deepseek-harness-plugin/INSIGHT.md#research-q03) 先用隔离身份和虚构约定做两轮回读，不允许提交工具内容时保留人工摘录。 |
 | [MinerU文档解析桥](#plugin-1328601495-root) | 把本地文档上传到外部MinerU服务，通过DSH模型工具查询异步任务并返回Markdown/结果路径。 | [Q03](../../plugins/huanlinoto--dsh-plugin-mineru/INSIGHT.md#research-q03)观察；可信服务和可丢弃小样前提下人工核验，不敏感批量无人值守。 |
 | [Minta DSH 插件](#plugin-1255088873-dsh-plugin) | 用 Cordis Skill 与独立引擎为 DSH 提供跨会话记忆工作流。 | [Q03](../../plugins/xinchen03--minta--dsh-plugin/INSIGHT.md#research-q03) 先观察虚构记录的检索、修正及日志范围。 |
 | [Mnemon](#plugin-1162230313-root) | 为 Agent 提供由宿主模型监督的本地持久记忆、图关联、意图检索与生命周期管理 CLI。 | [Q04](../../plugins/mnemon-dev--mnemon/INSIGHT.md#research-q04) 先在非敏感副本库试用 Memory CLI，明确指定库并保留笔记备份。 |
@@ -193,6 +195,7 @@
 | [Oh-My-DSH](#plugin-1333671427-root) | 提供 DSH 插件分类目录、元数据快照与检索站点。 | [Q03](../../plugins/like-study1--oh-my-dsh/INSIGHT.md#research-q03) 先在固定快照查找目标，再到候选固定源核对身份、入口及权限。 |
 | [OpenContext](#plugin-1329484633-root) | 面向Agent应用的记忆、检索和图修订基础设施，提供库facade及MCP/HTTP入口。 | [Q04](../../plugins/melandlabs--opencontext/INSIGHT.md#research-q04) 先loopback单用户只读及dryRun，再由host加授权。 |
 | [OpenQuantum](#plugin-1335086034-root) | 面向 DeepSeek Harness Desktop 与 Codex 的量子研究 Skills 和 Tools | [Q04](../../plugins/xi-zhao--openquantum/INSIGHT.md#research-q04) 仅隔离Home试支持域的重复复核任务，保留原SDK和结果包，先验失败/停止/回退。 |
+| [OpenViking DSH Memory](#plugin-1128123594-examples-dsh-memory-plugin) | 在 DSH 会话中接入 OpenViking 记忆召回、消息捕获、Skill 和 MCP。 | [Q04](../../plugins/volcengine--openviking--examples-dsh-memory-plugin/INSIGHT.md#research-q04) 先用双项目合成对照验证身份、回读和退出。 |
 | [Oxrail DSH](#plugin-1356761900-integrations-dsh-oxrail-dsh) | 通过 DSH MCP 子包接入 Chrome，按文本预算向代理提供页面资料与可见控件。 | 先用人工核查基线建立事实和耗时标准，得到隔离环境授权后比较公开页面，失败时保留人工流程。 |
 | [Paper-Agent-Skills](#plugin-1141061224-root) | 为 DSH 注册论文修订、审稿回复和演示故事板技能，并捆绑 Python 材料与编辑校验工具。 | [Q04](../../plugins/scodive--paper-agent-skills/INSIGHT.md#research-q04) 先选一份有已知错误的稿件副本，核对diff和未解决项；科学证据不一致时停止应用，返回人工逐条修订。 |
 | [PaperEcho for DSH](#plugin-1244417430-integrations-dsh-paperecho) | 在 DSH 查询本机 PaperEcho 的可用性、运行状态与汇总计数。 | 先确认默认只读入口和授权工作区，再用同一批报告逐项比对。 |
@@ -205,9 +208,10 @@
 | [SandBase Skills](#plugin-1315919904-root) | 提供可移植 Agent 工作流技能集合，含 DSH 目录挂载、单技能复制工具和多源研究证据账本样本。 | [Q04](../../plugins/sandbaseai--sandbase-skills/INSIGHT.md#research-q04) 可在测试项目只取multi-source-search，预读资源并对一个不敏感主张试用；用真实能力名，不为通过伪造第二来源。 |
 | [SGME Git 装载入口](#plugin-1330609336-root) | 从 Git 根装入 DSH 的 SGME 记忆桥，提供上下文注入、状态查询与回合写入。 | [Q04](../../plugins/freehul--sgme/INSIGHT.md#research-q04) 先定两个合成项目，人工和插件并行。 |
 | [SourceDeck / 资料台](#plugin-1422910686-root) | 在 DSH 侧栏进行后台资料研究、候选筛选与对比，并将保留资料作为快照引用回对话。 | 固定RC后隔离试用，先核候选事实及草稿/附件引用，失败回到书签和手工引用。 |
+| [Stock Analysis](#plugin-1238532570-dsh) | 在 DSH 中接入行情查询、筛选与回测工具，并提供网页自选股仪表盘。 | 只观察。 |
 | [Stock Analysis Plugin](#plugin-1238532570-root) | 多宿主证券研究工具集，共享 Python 行情、筛查与回测能力，另有 DSH 专用分发。 | 只在隔离 Profile 用已许可的固定样本核对复盘。 |
 | [StudyHub](#plugin-1367673687-root) | 把讲义等资料生成有来源的练习题，支持复习、题库与音频转录。 | [Q04](../../plugins/ericwang1358--dsh-web-studyhub/INSIGHT.md#research-q04) 用可外发资料先生成少量题并人工核对。 |
-| [treg-dsh](#plugin-1301657572-root) | 把 treg 使用说明和可选 MCP 连接接入 DSH，供用户搜索工具目录、查价和发起调用。 | 先用已有记录核对工具和账单，再决定是否用获准预算试一小批公开数据。 |
+| [Treg DSH](#plugin-1301657572-root) | 在 DSH 加载工具目录 Skill，并通过 MCP 按需调用托管工具服务。 | 保持原查询路径，先以一项公开查询复核结果和账单。 |
 | [Tydora](#plugin-1274335260-root) | 本地 Markdown 编辑与知识库应用，组合所见即所得编辑、双链图谱、画布、思维导图和静态站点构建。 | [Q03](../../plugins/zuorn--tydora/INSIGHT.md#research-q03) 复制小库单writer试用并核格式diff；Agent先只读，公开导出只用已核样例。 |
 | [Vibe Mathematics](#plugin-1319853777-root) | 为 DSH 提供多代理数学研究预设，支持任务、表决和形式化检查。 | 先观察配置和证据链，只用已知题核对所有步骤。 |
 | [WeKnora](#plugin-1024118326-root) | 面向团队文档的知识服务，提供检索问答、Agent 推理和 Wiki 管理。 | [Q05](../../plugins/tencent--weknora/INSIGHT.md#research-q05) 先取十几条含正例、无依据和越权哨兵的手册问题，关闭网络检索，确认模型和资料的权限边界。 |
@@ -621,6 +625,22 @@
 > **建议**：[Q05](../../plugins/sagirimo--biodsh/INSIGHT.md#research-q05) 将合同是否适用、重放是否一致与独立参考是否通过分别交付，可能减少把运行完毕当作科学验证的判断错误。
 
 [查看完整分析](../../plugins/sagirimo--biodsh/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1177971308-root"></a>
+
+## [BloomTutor](../../plugins/li-evan--bloomtutor/INSIGHT.md)
+
+[![GitHub ★ 385](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=385&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Li-Evan/BloomTutor) [![npm 30d 1,074](https://img.shields.io/static/v1?label=npm+30d&message=1%2C074&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/bloomtutor-dsh) [![最新发布 2026-11-17](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-17&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/bloomtutor-dsh)
+
+> **用途**：想长期维护同一门课的中文自学者可把疑问写在课文里供下次续课。[Q02](../../plugins/li-evan--bloomtutor/INSIGHT.md#research-q02)
+
+> **亮点**：[Q01](../../plugins/li-evan--bloomtutor/INSIGHT.md#research-q01) 可在一个 profile 统一引入七份技能。[Q02](../../plugins/li-evan--bloomtutor/INSIGHT.md#research-q02) 把批注、下一课和进度记录连到同一课题目录。
+
+> **思考**：[Q02](../../plugins/li-evan--bloomtutor/INSIGHT.md#research-q02) 的进度勾选依据是已覆盖的内容。模型即使漏读反馈，也可能继续推进课程。
+
+> **建议**：[Q03](../../plugins/li-evan--bloomtutor/INSIGHT.md#research-q03) 可用独立复述检查已勾项目，看能否提前发现误解。
+
+[查看完整分析](../../plugins/li-evan--bloomtutor/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1195780662-dsh-bohr-cli"></a>
 
@@ -2942,6 +2962,22 @@
 
 [查看完整分析](../../plugins/mindscale-noah--mindmemos/INSIGHT.md) · [返回表格](#category-index)
 
+<a id="plugin-1278033467-plugins-deepseek-harness-plugin"></a>
+
+## [MindMemOS 记忆插件](../../plugins/mindscale-noah--mindmemos--plugins-deepseek-harness-plugin/INSIGHT.md)
+
+[![GitHub ★ 906](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=906&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/mindscale-noah/MindMemOS) [![npm 30d 146](https://img.shields.io/static/v1?label=npm+30d&message=146&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@mindmemos/deepseek-harness-plugin) [![最新发布 2026-08-29](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-08-29&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@mindmemos/deepseek-harness-plugin)
+
+> **用途**：在连续任务中反复引用项目约定的开发者，可让首步查询历史并在结束后留存过程。[Q01](../../plugins/mindscale-noah--mindmemos--plugins-deepseek-harness-plugin/INSIGHT.md#research-q01)
+
+> **亮点**：[Q01](../../plugins/mindscale-noah--mindmemos--plugins-deepseek-harness-plugin/INSIGHT.md#research-q01) 和 [Q02](../../plugins/mindscale-noah--mindmemos--plugins-deepseek-harness-plugin/INSIGHT.md#research-q02) 把手动查阅与摘录放进两处会话事件，还会跳过插件注入的用户消息，减少直接重复写入。
+
+> **思考**：[Q02](../../plugins/mindscale-noah--mindmemos--plugins-deepseek-harness-plugin/INSIGHT.md#research-q02) 的工具结果和技能内容可能一并提交。完成回合时后台写入可能还未结束，进程成功也不能证明下一轮能查到。
+
+> **建议**：[Q03](../../plugins/mindscale-noah--mindmemos--plugins-deepseek-harness-plugin/INSIGHT.md#research-q03) 提出将命令退出和首次查到新记录分开显示，检验能否减少过早引用旧约定。
+
+[查看完整分析](../../plugins/mindscale-noah--mindmemos--plugins-deepseek-harness-plugin/INSIGHT.md) · [返回表格](#category-index)
+
 <a id="plugin-1328601495-root"></a>
 
 ## [MinerU文档解析桥](../../plugins/huanlinoto--dsh-plugin-mineru/INSIGHT.md)
@@ -3117,6 +3153,22 @@
 > **建议**：[Q05](../../plugins/xi-zhao--openquantum/INSIGHT.md#research-q05) 同输入比较第三方重验率、误接受、总准备/人工时间；一次虚假passed即可否定。
 
 [查看完整分析](../../plugins/xi-zhao--openquantum/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1128123594-examples-dsh-memory-plugin"></a>
+
+## [OpenViking DSH Memory](../../plugins/volcengine--openviking--examples-dsh-memory-plugin/INSIGHT.md)
+
+[![GitHub ★ 43,940](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=43%2C940&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/volcengine/OpenViking) [![npm 30d 43,911](https://img.shields.io/static/v1?label=npm+30d&message=43%2C911&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@openviking/dsh-memory-plugin) [![最新发布 2026-12-18](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-18&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@openviking/dsh-memory-plugin)
+
+> **用途**：需要在多个 DSH 项目会话接续已有决策的维护者。
+
+> **亮点**：[Q01](../../plugins/volcengine--openviking--examples-dsh-memory-plugin/INSIGHT.md#research-q01) 将会话运行和记忆阶段接在同一宿主上，保留事件来源和原有决定。
+
+> **思考**：只读仍允许检索，历史工具只补全缺省会话，待发成功也不等于服务端已经完成。应分别核对归属和提交回执。[Q02](../../plugins/volcengine--openviking--examples-dsh-memory-plugin/INSIGHT.md#research-q02) [Q03](../../plugins/volcengine--openviking--examples-dsh-memory-plugin/INSIGHT.md#research-q03)
+
+> **建议**：[Q04](../../plugins/volcengine--openviking--examples-dsh-memory-plugin/INSIGHT.md#research-q04) 验证并列展示工作区身份、待发和服务端确认，是否减少数据去向误判。
+
+[查看完整分析](../../plugins/volcengine--openviking--examples-dsh-memory-plugin/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1356761900-integrations-dsh-oxrail-dsh"></a>
 
@@ -3310,6 +3362,22 @@
 
 [查看完整分析](../../plugins/archaofan--dsh-source-deck/INSIGHT.md) · [返回表格](#category-index)
 
+<a id="plugin-1238532570-dsh"></a>
+
+## [Stock Analysis](../../plugins/weaxs--stock-analysis-plugin--dsh/INSIGHT.md)
+
+[![GitHub ★ 122](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=122&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Weaxs/stock-analysis-plugin) [![npm 30d 2,986](https://img.shields.io/static/v1?label=npm+30d&message=2%2C986&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@weaxs/dsh-stock-analysis) [![最新发布 2026-12-20](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-20&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@weaxs/dsh-stock-analysis)
+
+> **用途**：研究人员可在会话和自选列表之间复核历史样本。[Q01](../../plugins/weaxs--stock-analysis-plugin--dsh/INSIGHT.md#research-q01)
+
+> **亮点**：按代理搜索工具并把批量刷新放进面板，减少来回翻阅命令的步骤。[Q02](../../plugins/weaxs--stock-analysis-plugin--dsh/INSIGHT.md#research-q02) [Q03](../../plugins/weaxs--stock-analysis-plugin--dsh/INSIGHT.md#research-q03)
+
+> **思考**：同码可能走不同标的分支，刷新失败也可能保留旧值。[Q01](../../plugins/weaxs--stock-analysis-plugin--dsh/INSIGHT.md#research-q01) [Q03](../../plugins/weaxs--stock-analysis-plugin--dsh/INSIGHT.md#research-q03)
+
+> **建议**：统一展示类型和最后成功时间可能降低误认，若错误不降则放弃。[Q04](../../plugins/weaxs--stock-analysis-plugin--dsh/INSIGHT.md#research-q04)
+
+[查看完整分析](../../plugins/weaxs--stock-analysis-plugin--dsh/INSIGHT.md) · [返回表格](#category-index)
+
 <a id="plugin-1238532570-root"></a>
 
 ## [Stock Analysis Plugin](../../plugins/weaxs--stock-analysis-plugin/INSIGHT.md)
@@ -3344,17 +3412,17 @@
 
 <a id="plugin-1301657572-root"></a>
 
-## [treg-dsh](../../plugins/superdesigndev--treg/INSIGHT.md)
+## [Treg DSH](../../plugins/superdesigndev--treg/INSIGHT.md)
 
-[![GitHub ★ 11,024](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=11%2C024&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/superdesigndev/treg)
+[![GitHub ★ 11,206](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=11%2C206&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/superdesigndev/treg)
 
-> **用途**：偶尔需要外部数据的团队，可以在 DSH 中按任务选择接口，并在使用前核对计价方式。
+> **用途**：做公开数据研究的人希望在对话找工具、读条件和回查一次查询。[Q01](../../plugins/superdesigndev--treg/INSIGHT.md#research-q01)
 
-> **亮点**：本地说明可以独立加载。接通服务后，可沿目录标识查询详情，并在响应丢失时尝试用调用编号找回记录。[Q01](../../plugins/superdesigndev--treg/INSIGHT.md#research-q01) [Q03](../../plugins/superdesigndev--treg/INSIGHT.md#research-q03)
+> **亮点**：把目录和既有调用结果回读取到同一宿主操作里，并能标明空结果。[Q01](../../plugins/superdesigndev--treg/INSIGHT.md#research-q01) [Q03](../../plugins/superdesigndev--treg/INSIGHT.md#research-q03)
 
-> **思考**：团队连接不自动提供逐人归属。没有匹配结果也不能据此断言没有扣费，必须核对实际账单。[Q02](../../plugins/superdesigndev--treg/INSIGHT.md#research-q02) [Q03](../../plugins/superdesigndev--treg/INSIGHT.md#research-q03)
+> **思考**：默认组合没有最终用户字段；有账单或实际结果才可判断查询状态。[Q02](../../plugins/superdesigndev--treg/INSIGHT.md#research-q02) [Q03](../../plugins/superdesigndev--treg/INSIGHT.md#research-q03)
 
-> **建议**：在重试前并列原调用状态和费用，检验是否减少误付且没有漏掉必要查询。[Q05](../../plugins/superdesigndev--treg/INSIGHT.md#research-q05)
+> **建议**：待验证对齐结果账单的连接能减少查价和错误复付，出现质量或费用退化即否决。[Q04](../../plugins/superdesigndev--treg/INSIGHT.md#research-q04)
 
 [查看完整分析](../../plugins/superdesigndev--treg/INSIGHT.md) · [返回表格](#category-index)
 
@@ -3570,4 +3638,4 @@
 
 ## 更新时间
 
-2026-12-17
+2026-12-22

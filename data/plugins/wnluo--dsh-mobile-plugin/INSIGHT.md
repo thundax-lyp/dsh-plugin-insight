@@ -1,18 +1,18 @@
-# AI-HUB 移动端插件
+# DSH 移动端插件
 
 [返回分类](../../views/categories/PERSONAL-PRODUCTIVITY.md) · [返回首页](../../../README.md)
 
-源码版本：[59c6d11](https://github.com/WNLUO/dsh-mobile-plugin/tree/59c6d11811c63a5c828b5f8e02450b009e0245ed)
+源码版本：[7a62384](https://github.com/WNLUO/dsh-mobile-plugin/tree/7a623847742a112a3035195dc4bba22d7ff3df60)
 
 <!-- BEGIN META -->
-[![GitHub ★ 988](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=988&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/WNLUO/dsh-mobile-plugin) [![npm 30d 11,601,368](https://img.shields.io/static/v1?label=npm+30d&message=11%2C601%2C368&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-mobile-plugin) [![最新发布 2026-12-17](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-17&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-mobile-plugin)
+[![GitHub ★ 1,062](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=1%2C062&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/WNLUO/dsh-mobile-plugin) [![npm 30d 11,830,514](https://img.shields.io/static/v1?label=npm+30d&message=11%2C830%2C514&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-mobile-plugin) [![最新发布 2026-12-20](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-20&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-mobile-plugin)
 <!-- END META -->
 
-> **功能**：为手机和平板提供 DSH 桌面会话接口，支持通过局域网或中转连接电脑。
+> **功能**：为 DSH 手机应用提供移动 API、会话查看和中转客户端。
 
-> **亮点**：手机没拿到发送响应时，还能结合宿主接收记录与近期历史核实普通消息，减少仅凭聊天文本猜测的需要。[Q03](#research-q03)
+> **亮点**：按父会话取子任务缩小了手机核对范围，宿主收据还能补足历史写入前的空档。[Q01](#research-q01) [Q02](#research-q02)
 
-> **主要限制**：投递命中不代表模型已完成。已派发命令的记录键又与普通查询不同，不能据一次未命中决定重发。[Q03](#research-q03) [Q04](#research-q04)
+> **主要限制**：空列表未必代表无任务。更新等待会到期，且送达与执行结果需分别核验。[Q01](#research-q01) [Q03](#research-q03)
 
 **本文目录**
 
@@ -26,12 +26,10 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 手机续聊依赖哪一端持续运行？](#detail-section-11)
-  - [Q02 · 能查看会话的手机也能发送和撤销设备吗？](#detail-section-12)
-  - [Q03 · 手机丢失发送响应后，如何判断宿主收到了普通消息？](#detail-section-13)
-  - [Q04 · 斜杠命令可以直接套用普通投递判断吗？](#detail-section-14)
-  - [Q05 · 哪些情况下值得承担额外的部署与维护？](#detail-section-15)
-  - [Q06 · 如何检验更细的回执提示是否有用？](#detail-section-16)
+  - [Q01 · 离桌后如何核对同一任务的子会话？](#detail-section-11)
+  - [Q02 · 断连后怎样区分已受理、已完成与已撤销？](#detail-section-12)
+  - [Q03 · 在线时插件更新一定会等用户同意吗？](#detail-section-13)
+  - [Q04 · 把运行版本和收据并排展示能减少误重发吗？](#detail-section-14)
 
 <a id="detail-section-1"></a>
 
@@ -41,9 +39,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：离开工位的用户可以在手机上继续电脑里的 DSH 会话，查看上一条消息的接收情况。
+> **用途**：需要离桌跟踪多项子任务的维护者可用手机查同一父会话。[Q01](#research-q01)
 
-远程桌面可以查看原窗口，复制聊天摘要也能异地接续。前者需操作完整桌面，后者需重新匹配原任务。
+回桌面直接查历史省去配对和线路维护，但需等待返回。
 
 <a id="detail-section-3"></a>
 
@@ -53,63 +51,63 @@
 
 | 能力 | 主要用途 | 使用条件与边界 |
 | --- | --- | --- |
-| 手机续聊 | 向原会话发送内容 | 需要输入权限 |
-| 回查 | 确认接收与轮次状态 | 受历史保留范围限制 |
-| 设备管理 | 撤销配对设备 | 断流另需验证 |
+| 设备管理 | 配对及撤销 | 需回查活动连接 |
+| 团队查看 | 按父会话查看子任务 | 空投影有歧义 |
+| 投递查询 | 核实宿主收件 | 历史和收据有限 |
+| 更新等待 | 在线时暂缓切换 | 存在截止时间 |
 
 #### 启动与依赖
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
 | --- | --- | --- | --- |
-| 匹配的 DSH 与 Web 服务 | 必需 | 挂载移动接口 | 无法接入当前会话 |
-| 已配对的移动端 | 远程操作需要 | 按设备权限请求 | 可能只能查看 |
-| 可达线路 | 必需 | 连接宿主 | 需检查宿主和网络 |
+| DSH 与网页服务 | 必需 | 托管移动接口 | 无法接入 |
+| 手机与可达线路 | 必需 | 跨设备读写 | 回到桌面 |
+| 凭据库 | 撤销必需 | 管理设备 | 无法完成注销 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
 | --- | --- | --- |
-| 准备 | 用户核对宿主和配对权限 | 确认可撤销 |
-| 加载 | 宿主启动运行时 | 核对当前版本 |
-| 试发 | 用户在独立会话发送一条消息 | 原会话能查回执 |
-| 验收 | 用户比对两端答复并撤销设备 | 检查旧连接及重连结果 |
+| 准备 | 维护者配对测试手机 | 比对目标父会话 |
+| 观察 | 使用者发送无副作用提示 | 核对桌面历史与序号 |
+| 退出 | 管理员撤销测试设备 | 复查连接并停止测试线路 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
 | --- | --- | --- | --- |
-| 首次使用 | 客户端与网络费用未知 | 安装配对和核对线路 | 耗时未测 |
-| 持续使用 | 宿主在线、流量与模型额度 | 跟进权限及版本 | 费用依部署而变 |
-| 失败恢复 | 重新下载和联网费用未知 | 复核设备与消息状态 | 恢复时间未知 |
+| 首次 | 手机和网络投入未知 | 准备宿主与测试账号 | 需可达线路 |
+| 持续 | 流量和模型费用待测 | 核实看板与收件 | 更新可能打断 |
+| 恢复 | 重连费用未知 | 检查版本和重复消息 | 旧收据会过期 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
 | --- | --- | --- |
-| 投递回查 | 可合并接收记录与历史 | 弱网误重发率 |
-| 设备撤销 | 返回撤销量和断流数 | 所有线路的退出效果 |
+| 离桌查看 | 按父会话筛选 | 手机显示完整性 |
+| 消息确认 | 回查两类记录 | 任务完成和节时 |
 
-> **思考**：投递命中不代表模型已完成。已派发命令的记录键又与普通查询不同，不能据一次未命中决定重发。[Q03](#research-q03) [Q04](#research-q04)
+> **思考**：空列表未必代表无任务。更新等待会到期，且送达与执行结果需分别核验。[Q01](#research-q01) [Q03](#research-q03)
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：手机没拿到发送响应时，还能结合宿主接收记录与近期历史核实普通消息，减少仅凭聊天文本猜测的需要。[Q03](#research-q03)
+> **亮点**：按父会话取子任务缩小了手机核对范围，宿主收据还能补足历史写入前的空档。[Q01](#research-q01) [Q02](#research-q02)
 
-同一上下文中的并发请求可共用结果，持久接收记录又独立支持回查。移植时需要宿主保留请求标识，并区分命令与对话事件。[Q03](#research-q03) [Q04](#research-q04)
+传输与实现生命周期分开，复用前提是运行版本和设备连接可观察。[Q03](#research-q03)
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-投递命中不代表模型已完成。已派发命令的记录键又与普通查询不同，不能据一次未命中决定重发。[Q03](#research-q03) [Q04](#research-q04)
+空列表未必代表无任务。更新等待会到期，且送达与执行结果需分别核验。[Q01](#research-q01) [Q03](#research-q03)
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-先用独立会话验证手机和电脑看到同一轮答复，再核对设备撤销和重新连接。无法确认线路或退出效果时，关闭移动入口并回到桌面。[Q02](#research-q02) [Q05](#research-q05)
+仅观察。用测试设备对齐父会话和收据，状态不一致就暂停重发，撤销设备并回桌面核查。[Q02](#research-q02) [Q04](#research-q04)
 
 <a id="detail-section-7"></a>
 
@@ -117,18 +115,18 @@
 
 **核查状态**：已检查源码。
 
-源码确认普通消息回查与权限区分，跨设备体验和提示收益尚未验证。
+固定源码覆盖桌面入口、设备撤销、子任务、送达与自动更新。未执行插件或测试手机。 并列显示运行版本和受理状态可能减少误发，若漏发增加则放弃。[Q04](#research-q04)
 
-- 已检查：作者 README、包清单、源码路径 README.md、package.json、cordis.patch.yml、lib/index.js、lib/shell/runtime.js、lib/impl.js、lib/routes/mobile-api.js、lib/mobile/guarded.js、lib/mobile/permissions.js、lib/mobile/paired-devices.js、lib/mobile/session-send.js、lib/mobile/session-cache.js、lib/mobile/delivery-receipts.js、lib/mobile/session-delivery.js、lib/mobile/turn-step-pages.js、lib/shared/binary-download.cjs 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 package.json、cordis.patch.yml、lib/index.js、lib/impl.js、lib/client.js、lib/routes/mobile-api.js、lib/mobile/sessions.js、lib/mobile/session-send.js、lib/mobile/delivery-receipts.js、lib/mobile/session-delivery.js、lib/mobile/paired-devices.js、lib/shell/auto-updater.js、lib/shell/update-consent.js 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：核查桌面插件及包内实现，未验证手机端实际展示、运营中转或系统更新。
-- 下一步：在可控会话对照两端消息、命令事件和最后答复，记录断线恢复与设备撤销后的实际状态。
+- 边界：固定源码覆盖桌面入口、设备撤销、子任务、送达与自动更新。未执行插件或测试手机。
+- 下一步：模拟断连后核对单次投递与活动连接。
 
 **分析版本**
 
 - **仓库**：[WNLUO/dsh-mobile-plugin](https://github.com/WNLUO/dsh-mobile-plugin)
-- **版本号**：0.5.197（[固定提交 59c6d11](https://github.com/WNLUO/dsh-mobile-plugin/tree/59c6d11811c63a5c828b5f8e02450b009e0245ed)）
-- **版本日期**：2026-12-17（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：0.5.209（[固定提交 7a62384](https://github.com/WNLUO/dsh-mobile-plugin/tree/7a623847742a112a3035195dc4bba22d7ff3df60)）
+- **版本日期**：2026-12-21（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -136,9 +134,9 @@
 
 <a id="innovation"></a>
 
-把接收、历史出现和任务结束分开提示，观察弱网下的误重发是否减少。[Q06](#research-q06)
+并列显示运行版本和受理状态可能减少误发，若漏发增加则放弃。[Q04](#research-q04)
 
-在可控会话对照两端消息、命令事件和最后答复，记录断线恢复与设备撤销后的实际状态。
+模拟断连后核对单次投递与活动连接。
 
 <a id="detail-section-9"></a>
 
@@ -151,78 +149,55 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 51 | 5550 | — | — | 106803 |
-| .js | source | 260 | 71082 | 48978 | 18039 | — |
-| .mjs | source | 27 | 5439 | 4089 | 983 | — |
-| .cjs | source | 145 | 31218 | 22603 | 6981 | — |
-| .cjs | test | 423 | 109594 | 89652 | 12367 | — |
-| .ts | source | 42 | 15779 | 13824 | 1590 | — |
-| .tsx | source | 54 | 13588 | 10791 | 2171 | — |
+| .md | source | 50 | 5504 | — | — | 107265 |
+| .js | source | 267 | 75307 | 51715 | 19345 | — |
+| .mjs | source | 28 | 5668 | 4264 | 1021 | — |
+| .cjs | source | 142 | 32185 | 23114 | 7421 | — |
+| .cjs | test | 452 | 120745 | 99075 | 13179 | — |
+| .ts | source | 43 | 16198 | 14202 | 1633 | — |
+| .tsx | source | 55 | 14083 | 11182 | 2282 | — |
 | .mjs | test | 3 | 644 | 515 | 81 | — |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 5](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=5&color=737b86&logo=github)](https://github.com/WNLUO/dsh-mobile-plugin/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 78](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=78&color=737b86&logo=github)](https://github.com/WNLUO/dsh-mobile-plugin/issues?q=is%3Aissue+created%3A2026-11-17T10%3A54%3A07.468Z..2026-12-17T10%3A54%3A07.468Z) [![近30天关闭 73](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=73&color=737b86&logo=github)](https://github.com/WNLUO/dsh-mobile-plugin/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-17T10%3A54%3A07.468Z..2026-12-17T10%3A54%3A07.468Z)
+[![Issue 未关闭 12](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=12&color=737b86&logo=github)](https://github.com/WNLUO/dsh-mobile-plugin/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 85](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=85&color=737b86&logo=github)](https://github.com/WNLUO/dsh-mobile-plugin/issues?q=is%3Aissue+created%3A2026-11-22T03%3A19%3A54.695Z..2026-12-22T03%3A19%3A54.695Z) [![近30天关闭 77](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=77&color=737b86&logo=github)](https://github.com/WNLUO/dsh-mobile-plugin/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-22T03%3A19%3A54.695Z..2026-12-22T03%3A19%3A54.695Z)
 
 
 
-统计日期：2026-12-17。
+统计日期：2026-12-22。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：离开电脑后，能否可靠判断同一消息已被宿主接收？
+**插件研究总目标**：移动会话如何在断连和插件更新时可核对地继续？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 手机续聊依赖哪一端持续运行？
+### Q01 · 离桌后如何核对同一任务的子会话？
 
-**研究主题**：场景与需求、功能与机制、依赖、兼容与流程
+**研究主题**：场景与需求、功能与机制、贡献与相对优势
 
 #### 完整回答
 
-需要离开工位又想跟进长任务的人，可以在手机上操作电脑里的既有会话。与把摘要复制到另一段聊天相比，原工作区和会话身份得以保留。若只是偶尔看最终结果，回到电脑再查看也许更简单。移动端合格的结果要能对应原会话和实际轮次。
-
-桌面补丁把服务插入当前配置，依赖 Web 服务的外壳启动运行时，再由选中的实现挂载移动路由。当前包中的实现允许公用中转保底，只有显式关闭该选项才禁用这条装配。中转和同网直连都需要可达的宿主，不能据此推断电脑休眠后仍能续聊。更新后还要核对实际运行版本，不能仅凭磁盘文件推断。
+需要跟踪多名子代理的维护者，离桌前可在设置中准备移动连接。补丁挂载桌面外壳，宿主提供 webServer，外壳安装分派器并启动实现，移动路由接入配对批准与凭据服务。手机按父会话查询团队，服务端筛出来源为子代理且父标识匹配的行，叠加设备视图后返回。相比等回电脑再翻全量会话，手机只需读取一组任务。但首次生成投影失败时可能成功返回空列表，不能认定团队已结束。
 
 #### 证据与依据
 
-**依据 1 · 作者声明**：[README.md:40-44](https://github.com/WNLUO/dsh-mobile-plugin/blob/59c6d11811c63a5c828b5f8e02450b009e0245ed/README.md#L40-L44)
+**依据 1 · 源码核查**：[package.json:2-20](https://github.com/WNLUO/dsh-mobile-plugin/blob/7a623847742a112a3035195dc4bba22d7ff3df60/package.json#L2-L20)
 
-作者描述两端工作区和已读同步
-
-```text
-
-- 新建、接着聊、改名、搜索会话，也能从任意一条分出分支单独往下走。
-- 工作区建、改名、删除、置顶、归档都在手机上完成，排序会同步回电脑。
-- 回复逐块流式到达，跑到一半就能看见；工具调用也是实时的。
-- 手机上读过，电脑那边的未读绿点跟着消失；侧边栏的展开状态两边同步。
-```
-
-**依据 2 · 作者声明**：[README.md:58-59](https://github.com/WNLUO/dsh-mobile-plugin/blob/59c6d11811c63a5c828b5f8e02450b009e0245ed/README.md#L58-L59)
-
-列出连接方式
-
-```text
-- 连法有好几条，手机自己挨个试、挑能通的那条：经 relay v2 隧道从公网连回来、同一个 Wi-Fi 下走局域网直连，也能用自建穿透的直连地址、IPv6 直连、TCP 直连和点对点直连。
-- 局域网默认端口是 **51887**，已有配置沿用保存的端口。占用时先重试原端口，仍被占就自动换到可用端口并保存——不看你配了什么、也不看手机是什么版本；只有自己勾了「固定端口」才保留原端口并提示释放占用。公网入口另走插件专属回环入口，不再依赖局域网默认端口；被占时自动绕开，绕不开时面板弹窗给指引。
-```
-
-**依据 3 · 源码核查**：[package.json:2-11](https://github.com/WNLUO/dsh-mobile-plugin/blob/59c6d11811c63a5c828b5f8e02450b009e0245ed/package.json#L2-L11)
-
-包入口与宿主版本声明
+作者说明与双端导出
 
 <details>
-<summary>查看原文（10行）</summary>
+<summary>查看原文（19行）</summary>
 
 ```text
   "name": "dsh-mobile-plugin",
-  "version": "0.5.197",
+  "version": "0.5.209",
   "description": "Mobile API (/api/mobile/v1) and relay client for the DSH mobile app — desktop profile build (dsh 0.2.x / 0.3.x, peers resolved by the host)",
   "license": "MIT",
   "icon": "./icon.png",
@@ -231,54 +206,48 @@
   },
   "type": "module",
   "main": "lib/index.js",
+  "bin": {
+    "dsh-mobile-plugin": "host.js",
+    "dsh-mobile-plugin-pair": "lib/cli/pair.cjs"
+  },
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[package.json:103-113](https://github.com/WNLUO/dsh-mobile-plugin/blob/59c6d11811c63a5c828b5f8e02450b009e0245ed/package.json#L103-L113)
+**依据 2 · 源码核查**：[cordis.patch.yml:18-21](https://github.com/WNLUO/dsh-mobile-plugin/blob/7a623847742a112a3035195dc4bba22d7ff3df60/cordis.patch.yml#L18-L21)
 
-补丁与客户端依赖
-
-<details>
-<summary>查看原文（11行）</summary>
+桌面挂载
 
 ```text
-  "dsh": {
-    "bundle": {
-      "patch": "./cordis.patch.yml"
-    },
-    "client": {
-      "platform": "web",
-      "immediately": true,
-      "inject": [
-        "@deepseek-ai/dsh-client-locale",
-        "@deepseek-ai/dsh-client-ui-renderer"
-      ]
-```
-
-</details>
-
-**依据 5 · 源码核查**：[cordis.patch.yml:19-21](https://github.com/WNLUO/dsh-mobile-plugin/blob/59c6d11811c63a5c828b5f8e02450b009e0245ed/cordis.patch.yml#L19-L21)
-
-加载插件
-
-```text
+# 无头宿主的挂载点。
 - insert:
     - id: dsh-mobile
       name: 'dsh-mobile-plugin'
 ```
 
-**依据 6 · 源码核查**：[lib/index.js:44-44](https://github.com/WNLUO/dsh-mobile-plugin/blob/59c6d11811c63a5c828b5f8e02450b009e0245ed/lib/index.js#L44-L44)
+**依据 3 · 源码核查**：[lib/index.js:160-167](https://github.com/WNLUO/dsh-mobile-plugin/blob/7a623847742a112a3035195dc4bba22d7ff3df60/lib/index.js#L160-L167)
 
-声明 Web 依赖
+注册依赖及缺失分支
 
 ```text
-export const inject = ['webServer']
+  // 分派器归外壳；只有实现代拿到的 webServer 包装参与 staging，不改宿主的共享方法。
+  ctx.effect(() => {
+    const server = ctx.webServer
+    const outer = server?.register
+    const outerUpgrade = server?.registerUpgrade
+    if (typeof outer !== 'function') return () => {}
+    runtime.installDispatch(server, outer, outerUpgrade)
+    return () => runtime.detach()
 ```
 
-**依据 7 · 源码核查**：[lib/index.js:220-224](https://github.com/WNLUO/dsh-mobile-plugin/blob/59c6d11811c63a5c828b5f8e02450b009e0245ed/lib/index.js#L220-L224)
+**依据 4 · 源码核查**：[lib/index.js:220-225](https://github.com/WNLUO/dsh-mobile-plugin/blob/7a623847742a112a3035195dc4bba22d7ff3df60/lib/index.js#L220-L225)
 
-运行时启动并报告版本
+启动实现
 
 ```text
   runtime
@@ -286,44 +255,15 @@ export const inject = ['webServer']
     .then(() => {
       log('info', 'dsh-mobile-plugin: 已装载 %s（来源 %s）', runtime.status().version, runtime.status().source)
       // 每 2 分钟让已落盘的正式版接管 OTA，并补上「盘上比运行中新」的那次换代（补换代不
+      // 受开关管：它不下载任何东西）；自动安装由开关控制，开着就不等正在跑的对话。
 ```
 
-**依据 8 · 源码核查**：[lib/shell/runtime.js:326-336](https://github.com/WNLUO/dsh-mobile-plugin/blob/59c6d11811c63a5c828b5f8e02450b009e0245ed/lib/shell/runtime.js#L326-L336)
+**依据 5 · 源码核查**：[lib/impl.js:875-889](https://github.com/WNLUO/dsh-mobile-plugin/blob/7a623847742a112a3035195dc4bba22d7ff3df60/lib/impl.js#L875-L889)
 
-执行所选代的实现
+接入移动路由
 
 <details>
-<summary>查看原文（11行）</summary>
-
-```text
-    // 用代自己声明的 inject，不写死：`lib/impl.js` 的 inject 是**按运行时二选一**的
-    // （旧运行时多一个 `apiProxy`，0.2.0 没有）。写死成 `['webServer','sessions']` 会让
-    // 旧运行时上读 `ctx.apiProxy` 抛 "cannot get property apiProxy without inject"。
-    // 测试里的假代没声明 inject 时退回外壳默认值。
-    const inject = Array.isArray(loaded.inject) && loaded.inject.length > 0 ? loaded.inject : DEFAULT_INJECT
-    beginActivation()
-    const owner = stageHttp
-    const apply = (generationCtx, config) => loaded.apply(generationCtx.extend({
-      get webServer() {
-        // 按调用方重新取服务，保留子插件的 Context 与 Service 内部 effect 归属。
-        const server = Reflect.get(generationCtx, 'webServer', this)
-```
-
-</details>
-
-**依据 9 · 源码核查**：[lib/impl.js:475-477](https://github.com/WNLUO/dsh-mobile-plugin/blob/59c6d11811c63a5c828b5f8e02450b009e0245ed/lib/impl.js#L475-L477)
-
-中转开关
-
-```text
-  // 2026-12-14：publicRelayFallback 显式 false 时不装配公用中转保底，开关从 relay.json 的配置投影里读。
-  const publicRelay = mountPublicRelay({ enabled: settings.get().publicRelayFallback !== false, mount, warn, settings, getState: () => state, ctx, name, upstreamPortOf: () => ctx.webServer.port, upstreamHostOf: () => ctx.webServer.host, ipVersionPolicy: state.ipVersionPolicy })
-  publicRelayFacade = publicRelay
-```
-
-**依据 10 · 源码核查**：[lib/impl.js:834-838](https://github.com/WNLUO/dsh-mobile-plugin/blob/59c6d11811c63a5c828b5f8e02450b009e0245ed/lib/impl.js#L834-L838)
-
-注册移动路由
+<summary>查看原文（15行）</summary>
 
 ```text
   mount('移动端路由', () => registerMobileRoutes({
@@ -331,158 +271,130 @@ export const inject = ['webServer']
     remoteComputers,
     // 直连隧道：已配对的手机走这条拿到自己的入口地址，不用重新扫码。
     tailcat,
+    // 点对点隧道：会合那一步（手机报上候选、这里把它拉起来并回自己的候选）。
+    p2p,
+    // Cloudflare 兜底隧道：`/status` 心跳里那一格取的就是它的 `status()`（与面板
+    // `/api/relay/status` 同一个取值器）。少了这一格，手机永远按「没有这条线路」画。
+    cloudflare,
+    // Cloudflare 命名隧道：与上面那格并列，面板/心跳都能取到（见 wiring.cjs）。
+    cloudflareNamed,
+    // 预览是 WebSocket 升级路由，走的是 webServer 的另一套名字空间；与 registerRoute
+    // 一样必须包在 ctx.effect 里，否则插件重载时重复注册会直接抛错。
+    registerUpgradeRoute: (route) => mountRoute(route, true),
 ```
+
+</details>
+
+**依据 6 · 源码核查**：[lib/client.js:3155-3166](https://github.com/WNLUO/dsh-mobile-plugin/blob/7a623847742a112a3035195dc4bba22d7ff3df60/lib/client.js#L3155-L3166)
+
+网页设置入口
+
+<details>
+<summary>查看原文（12行）</summary>
+
+```text
+        ctx.slots.inject('settings.section', () => ctx.slots.register({
+          name: 'settings.section',
+          id: 'mobile',
+          order: 20,
+          label: () => t('nav'),
+          locale: NS,
+          inject: () => ({ t }),
+        }, MobileSettingsSection));
+        // 侧边栏底部那颗手机图标：它是设置那一项的快捷方式，进的是同一个页面。走外壳给插件
+        // 留的动作位注册（`name` 与 `inject()` 的路径必须是同一个槽名，改一处不报错、只是
+        // 静默挂不上）；展开态再自己插进设置那一行，细节见 `MobileWebEntry` 上面那段注释。
+        ctx.slots.inject(FOOTER_SLOT, () => ctx.slots.register({
+```
+
+</details>
+
+**依据 7 · 源码核查**：[lib/routes/mobile-api.js:905-914](https://github.com/WNLUO/dsh-mobile-plugin/blob/7a623847742a112a3035195dc4bba22d7ff3df60/lib/routes/mobile-api.js#L905-L914)
+
+设备配对依赖
+
+<details>
+<summary>查看原文（10行）</summary>
+
+```text
+  const pairHandler = pairing.createPairHandler({
+    state,
+    core,
+    credentials: credentialsEntry(),
+    pairingApproval,
+    // 配对响应顺手把宿主当前的直连候选带回去（与 `/connection-info` 同一份取值）：
+    // 手输公网地址配对时没有二维码，这是手机拿到内网地址的唯一机会。
+    lanCandidates: safeLanCandidates,
+    ipv6Candidates: safeIpv6Candidates,
+    lanPort: lanPortInUse,
+```
+
+</details>
+
+**依据 8 · 源码核查**：[lib/routes/mobile-api.js:1027-1029](https://github.com/WNLUO/dsh-mobile-plugin/blob/7a623847742a112a3035195dc4bba22d7ff3df60/lib/routes/mobile-api.js#L1027-L1029)
+
+子会话路由
+
+```text
+  // 一条会话直接派出去的子会话（侧栏清单不再带子会话行，团队看板按父会话取这一份）。
+  route('/api/mobile/v1/session/children', sessions.handleSessionChildren)
+  route('/api/mobile/v1/session/messages', sessions.handleMessages)
+```
+
+**依据 9 · 源码核查**：[lib/mobile/sessions.js:257-273](https://github.com/WNLUO/dsh-mobile-plugin/blob/7a623847742a112a3035195dc4bba22d7ff3df60/lib/mobile/sessions.js#L257-L273)
+
+父子筛选与空投影
+
+<details>
+<summary>查看原文（17行）</summary>
+
+```text
+async function handleSessionChildren(ctx, req, res) {
+  const sessionId = (new URL(req.url, 'http://x').searchParams.get('sessionId') || '').trim();
+  if (!sessionId) return sendJson(res, 400, { ok: false, error: { code: 'bad-request', message: '缺少 sessionId' } });
+  const deviceKey = canonicalDeviceKey(req);
+  const projection = sessionListProjectionOf(ctx);
+  if (!Array.isArray(projection.rows)) {
+    try {
+      await buildSessionsResponse(ctx, deviceKey);
+    } catch { /* 下面按空列表回，别把一次宿主抖动变成错误弹窗 */ }
+  }
+  const children = (projection.rows || []).filter((row) => row && row.base
+    && row.base.origin === 'subagent' && row.base.parentSessionId === sessionId);
+  const { rows } = applyDeviceOverlay(ctx, deviceKey, children);
+  // 不要预览：看板只用标题 / 运行态 / 上一轮结果，为它读历史是白花。
+  const { body } = bodyFromRows(rows, null, Date.now());
+  sendJson(res, 200, { ok: true, items: body.items, generatedAt: body.generatedAt });
+}
+```
+
+</details>
+
+#### 缺口
+
+- 未核对手机实际渲染。
+  **影响**：空看板可能误导用户。
+  **进一步探讨**：对照桌面已知的子会话标识和状态。
 
 <a id="research-q02"></a>
 
 <a id="detail-section-12"></a>
 
-### Q02 · 能查看会话的手机也能发送和撤销设备吗？
+### Q02 · 断连后怎样区分已受理、已完成与已撤销？
 
-**研究主题**：依赖、兼容与流程、缺陷与关键质疑、工程质量与复用
-
-#### 完整回答
-
-这些操作走带守卫的路由，权限表把投递查询、输入和设备撤销分开。缺少对应权限会被拒绝。只查看结果的设备无需为此授予管理权限，能查回执也不能证明可以续发。
-
-设备撤销路由把当前实例的凭据库与可用的断流回调交给处理器。先调用库撤销，随后尽力关闭流，后一步失败不会撤回前一步。这样能保留已完成的管理操作，但返回成功时仍需分别核对撤销量、现有连接和重新连接结果。不能把设备管理界面的一次操作扩展为所有网络路径已退出。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[lib/routes/mobile-api.js:291-291](https://github.com/WNLUO/dsh-mobile-plugin/blob/59c6d11811c63a5c828b5f8e02450b009e0245ed/lib/routes/mobile-api.js#L291-L291)
-
-路由套用守卫
-
-```text
-  const route = (path, handler) => registerRoute({ kind: 'exact', path, handler: guarded(activity.withInteractionNote(path, handler)) })
-```
-
-**依据 2 · 源码核查**：[lib/mobile/guarded.js:56-71](https://github.com/WNLUO/dsh-mobile-plugin/blob/59c6d11811c63a5c828b5f8e02450b009e0245ed/lib/mobile/guarded.js#L56-L71)
-
-权限不足时拒绝
-
-<details>
-<summary>查看原文（16行）</summary>
-
-```text
-    // 按设备权限子集校验本条路由（见 lib/mobile/permissions.js）。位置定死在「已鉴权、
-    // 已挂 record」之后、「解封」之前：越权能直接回**明文 403**，客户端不必解信封就能读懂；
-    // 而 401（没登录/被踢/过期）与 403（登录了但缺这一位）必须是两种处置，不能混。
-    // BASE 路由 resolve 回 null、老凭据 / 无记录 has 恒真，都自然放行。
-    if (resolvePermission) {
-      const need = resolvePermission(req.url || req.originalUrl || '', req.method)
-      if (need === 'unknown') {
-        // 没分类的路由 fail-closed：宁可这条功能报错，也别给它开一个静默的全权口子。
-        return sendJson(res, 403, { ok: false, error: { code: 'permission-unclassified', message: '这条接口没有登记所需权限，暂不放行' } })
-      }
-      if (need && (!hasPermission || !hasPermission(req.__dshRecord, need))) {
-        const granted = req.__dshRecord && Array.isArray(req.__dshRecord.permissions) ? req.__dshRecord.permissions.slice() : null
-        return sendJson(res, 403, {
-          ok: false,
-          error: { code: 'permission-denied', message: '这台手机没有这个操作的权限，请到电脑端的插件里把权限提上来', required: need, granted },
-        })
-```
-
-</details>
-
-**依据 3 · 源码核查**：[lib/mobile/permissions.js:179-179](https://github.com/WNLUO/dsh-mobile-plugin/blob/59c6d11811c63a5c828b5f8e02450b009e0245ed/lib/mobile/permissions.js#L179-L179)
-
-查看权限
-
-```text
-  '/api/mobile/v1/session/delivery': V.VIEW,
-```
-
-**依据 4 · 源码核查**：[lib/mobile/permissions.js:302-302](https://github.com/WNLUO/dsh-mobile-plugin/blob/59c6d11811c63a5c828b5f8e02450b009e0245ed/lib/mobile/permissions.js#L302-L302)
-
-输入权限
-
-```text
-  '/api/mobile/v1/session/send': V.INPUT,
-```
-
-**依据 5 · 源码核查**：[lib/mobile/permissions.js:415-415](https://github.com/WNLUO/dsh-mobile-plugin/blob/59c6d11811c63a5c828b5f8e02450b009e0245ed/lib/mobile/permissions.js#L415-L415)
-
-管理权限
-
-```text
-  '/api/mobile/v1/paired-devices/revoke': V.MANAGE,
-```
-
-**依据 6 · 源码核查**：[lib/routes/mobile-api.js:809-813](https://github.com/WNLUO/dsh-mobile-plugin/blob/59c6d11811c63a5c828b5f8e02450b009e0245ed/lib/routes/mobile-api.js#L809-L813)
-
-传递撤销依赖
-
-```text
-  route('/api/mobile/v1/paired-devices/revoke', (ctx, req, res) => pairedDevices.handlePairedDevicesRevoke(req, res, {
-    store: credentials,
-    instanceId: state.instanceId || '',
-    dropDeviceStreams: typeof dropDeviceStreams === 'function' ? dropDeviceStreams : undefined,
-  }))
-```
-
-**依据 7 · 源码核查**：[lib/mobile/paired-devices.js:156-166](https://github.com/WNLUO/dsh-mobile-plugin/blob/59c6d11811c63a5c828b5f8e02450b009e0245ed/lib/mobile/paired-devices.js#L156-L166)
-
-撤销与断流分别处理
-
-<details>
-<summary>查看原文（11行）</summary>
-
-```text
-  let revoked = 0;
-  try {
-    revoked = store.revokeDevice(instanceId, deviceId);
-  } catch (error) {
-    return sendJson(res, 500, { ok: false, error: { code: 'internal', message: String(error && error.message ? error.message : error) } });
-  }
-  let closed = 0;
-  try {
-    closed = typeof deps.dropDeviceStreams === 'function' ? deps.dropDeviceStreams(deviceId, res) : 0;
-  } catch { /* 尽力：断流失败不影响吊销已经落地 */ }
-  return sendJson(res, 200, { ok: true, revoked, closed });
-```
-
-</details>
-
-<a id="research-q03"></a>
-
-<a id="detail-section-13"></a>
-
-### Q03 · 手机丢失发送响应后，如何判断宿主收到了普通消息？
-
-**研究主题**：功能与机制、贡献与相对优势、缺陷与关键质疑、工程质量与复用
+**研究主题**：缺陷与关键质疑、工程质量与复用
 
 #### 完整回答
 
-发送方给出客户端消息标识后，插件将它和会话标识结合，在同一上下文中复用进行中的请求。宿主成功接收后记录回执，明确拒绝时释放记录。省略标识就直接调用，缺少这层关联。持久副本写入失败不会改变发送响应，落盘成功的记录按三天有效期读取。持久记录用于回查，不能仅据此承诺跨重启发送只执行一次。
-
-回查同时看接收记录和最近 200 条消息。任一命中都可表示已投递，只有对应消息带序号时才返回序号。没有回执且历史读取失败会分别报告会话不存在或宿主调用异常。历史窗口之外且回执过期时，未命中也无法证明当初没收到。要判断任务是否结束，还要看具体轮次的步骤与最终答复，步骤本身也可能已不可取。
+普通提示按会话与客户端消息标识进入防重函数。回查既看内存和未过期的落盘收据，也查近期历史，任一命中即可报告送达；只有历史匹配才可能带序号。这可以覆盖受理后历史尚未更新的间隔，但无法证明任务完成。收据写失败不会改变发送结果，过期后若历史窗口也未命中，不能据此盲发。设备退出另有路径，先撤销凭据，再尝试关闭流、撤销票据和通知。关闭数与撤销数分别返回，凭据库不可用时直接报错。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[lib/routes/mobile-api.js:608-611](https://github.com/WNLUO/dsh-mobile-plugin/blob/59c6d11811c63a5c828b5f8e02450b009e0245ed/lib/routes/mobile-api.js#L608-L611)
+**依据 1 · 源码核查**：[lib/mobile/session-send.js:104-111](https://github.com/WNLUO/dsh-mobile-plugin/blob/7a623847742a112a3035195dc4bba22d7ff3df60/lib/mobile/session-send.js#L104-L111)
 
-分别注册发送与回查
-
-```text
-  route('/api/mobile/v1/session/send', sessions.handleSend)
-  // 「这一发到底进没进」：App 的离线发件箱在重发之前先问一句（按 clientMessageId 回查
-  // 会话正文）。只读、只看最近一窗，见 mobile/session-delivery.js。
-  route('/api/mobile/v1/session/delivery', sessionDelivery.handleSessionDelivery)
-```
-
-**依据 2 · 源码核查**：[lib/mobile/session-send.js:100-110](https://github.com/WNLUO/dsh-mobile-plugin/blob/59c6d11811c63a5c828b5f8e02450b009e0245ed/lib/mobile/session-send.js#L100-L110)
-
-有无标识走不同路径
-
-<details>
-<summary>查看原文（11行）</summary>
+提示投递键与回执回调
 
 ```text
-function promptOnce(ctx, clientMessageId, payload) {
-  const rpcId = mobilePromptRpcId(clientMessageId);
-  // 把这一发认回去的身份一起送进宿主的 prompt 请求（`request.requestId`，见
-  // host-bridge/endpoints.js）。宿主要是不认识它，user 消息的 `source.rpcId` 就是那个
   // 端点自己生成的 `mobile-prompt-<uuid>` —— App 那边 `clientMessageId` 永远对不上，
   // 只能靠「同文本 + 同图数」猜着认领乐观行（实时帧里的图一旦漏读，张数对不上就彻底认领不了）。
   const request = clientMessageId ? { ...payload, requestId: rpcId } : payload;
@@ -490,111 +402,41 @@ function promptOnce(ctx, clientMessageId, payload) {
   // 同一个 clientMessageId 在本会话里只承诺一次：内核重试、以及隔了几分钟用户手点的
   // 那次，都拿同一份结果（口径见 session-cache 的 `promptOnceFor`）。
   return promptOnceFor(ctx, `${payload.sessionId}:${clientMessageId}`, () => callSessions(ctx, 'prompt', request, rpcId), rememberHostAccepted);
+}
 ```
 
-</details>
+**依据 2 · 源码核查**：[lib/routes/mobile-api.js:1065-1067](https://github.com/WNLUO/dsh-mobile-plugin/blob/7a623847742a112a3035195dc4bba22d7ff3df60/lib/routes/mobile-api.js#L1065-L1067)
 
-**依据 3 · 源码核查**：[lib/mobile/session-send.js:201-220](https://github.com/WNLUO/dsh-mobile-plugin/blob/59c6d11811c63a5c828b5f8e02450b009e0245ed/lib/mobile/session-send.js#L201-L220)
+投递查询挂载
 
-提交与成功响应
+```text
+  // 会话正文）。只读、只看最近一窗，见 mobile/session-delivery.js。
+  route('/api/mobile/v1/session/delivery', sessionDelivery.handleSessionDelivery)
+  // 正文水位探针：App 进对话前先问一句「这条会话的正文到哪个水位了」，跟本地缓存水位
+```
+
+**依据 3 · 源码核查**：[lib/mobile/delivery-receipts.js:60-82](https://github.com/WNLUO/dsh-mobile-plugin/blob/7a623847742a112a3035195dc4bba22d7ff3df60/lib/mobile/delivery-receipts.js#L60-L82)
+
+写失败和读取过期处理
 
 <details>
-<summary>查看原文（20行）</summary>
+<summary>查看原文（23行）</summary>
 
 ```text
-  let promptResponse;
-  try {
-    promptResponse = await promptOnce(ctx, typeof body.clientMessageId === 'string' ? body.clientMessageId : '', {
-      sessionId: body.sessionId,
-      // 继续只接受 queue 模式（宿主 `prompt` 对空内容只在这一档放行）。
-      ...(continuation ? { mode: 'queue' } : mode !== undefined ? { mode } : {}),
-      content,
-    });
-  } catch (error) {
-    const normalized = promptErrorObject(error);
-    if (normalized.code === MODEL_UNAVAILABLE_ERROR.code) invalidateSessionModels(ctx, req, body.sessionId);
-    return sendJson(res, 400, { ok: false, error: continuation ? continuationError(normalized) : normalized });
-  }
-  const { error } = unwrap(promptResponse);
-  if (error) {
-    const normalized = promptErrorObject(error);
-    if (normalized.code === MODEL_UNAVAILABLE_ERROR.code) invalidateSessionModels(ctx, req, body.sessionId);
-    return sendJson(res, 400, { ok: false, error: continuation ? continuationError(normalized) : normalized });
-  }
-  sendJson(res, 200, { ok: true, accepted: true });
-```
-
-</details>
-
-**依据 4 · 源码核查**：[lib/mobile/session-cache.js:497-522](https://github.com/WNLUO/dsh-mobile-plugin/blob/59c6d11811c63a5c828b5f8e02450b009e0245ed/lib/mobile/session-cache.js#L497-L522)
-
-复用请求与成功后回调
-
-<details>
-<summary>查看原文（26行）</summary>
-
-```text
-function promptOnceFor(ctx, key, run, onAccepted) {
-  const state = sendIdempotencyStateOf(ctx);
-  const existing = state.get(key);
-  if (existing) return existing.promise;
-
-  const promise = Promise.resolve().then(run);
-  const record = { promise, accepted: false };
-  state.set(key, record);
-  const release = () => { if (state.get(key) === record) state.delete(key); };
-  promise.then(
-    (response) => {
-      // 留下的这条记录就是「这一发已经交给宿主了」的回执；宿主明确拒绝（信封 ok 不为真）
-      // 就当场释放 —— 一次业务错误不能被固化成「这个 id 永远只回这一句」。这里只看收没
-      // 收下，不拆错误信封（拆信封在 envelope.js，这里只认信封的 ok）。
-      const accepted = Boolean(response && response.result && response.result.ok === true);
-      if (!accepted) {
-        release();
-        return;
-      }
-      record.accepted = true;
-      // 回包前把「已收下」写进持久记录：重启后 delivery 回查还能认出这一发。
-      if (typeof onAccepted === 'function') onAccepted(key);
-    },
-    release,
-  );
-  return promise;
-```
-
-</details>
-
-**依据 5 · 源码核查**：[lib/mobile/delivery-receipts.js:10-12](https://github.com/WNLUO/dsh-mobile-plugin/blob/59c6d11811c63a5c828b5f8e02450b009e0245ed/lib/mobile/delivery-receipts.js#L10-L12)
-
-回执有效期
-
-```text
-const DELIVERY_RECEIPT_VERSION = 1;
-const DELIVERY_RECEIPT_TTL_MS = 3 * 24 * 60 * 60 * 1000;
-const DELIVERY_RECEIPT_FILE = 'session-delivery-receipts.json';
-```
-
-**依据 6 · 源码核查**：[lib/mobile/delivery-receipts.js:56-64](https://github.com/WNLUO/dsh-mobile-plugin/blob/59c6d11811c63a5c828b5f8e02450b009e0245ed/lib/mobile/delivery-receipts.js#L56-L64)
-
-持久化失败被容忍
-
-```text
-function rememberHostAccepted(key, at = Date.now()) {
-  try {
-    const file = deliveryReceiptFile();
-    const entries = liveReceipts(readReceipts(file), at);
     entries[key] = { acceptedAt: at };
     saveReceipts(file, entries);
   } catch {
     /* 第三道防线写不进去，不改变这次发送的结果 */
   }
-```
+}
 
-**依据 7 · 源码核查**：[lib/mobile/delivery-receipts.js:74-82](https://github.com/WNLUO/dsh-mobile-plugin/blob/59c6d11811c63a5c828b5f8e02450b009e0245ed/lib/mobile/delivery-receipts.js#L74-L82)
-
-内存与磁盘查询
-
-```text
+/**
+ * 回查用：这一投递身份是不是已经被宿主收下过（按 ctx 看内存表 + 看盘）。
+ *
+ * 内存表只认拿到成功信封的那一条（`accepted`），还在飞的不算 —— 那种时候把手机端的发件箱
+ * 划掉，请求一失败就真丢了。盘上的回执是同一件事的持久副本，插件重启后靠它接手。
+ * 文件坏 / 不存在 / 过期都当没收到，绝不抛给回查路由。
+ */
 function wasHostAccepted(ctx, key, at = Date.now()) {
   try {
     const record = sendIdempotencyStateOf(ctx).get(key);
@@ -606,22 +448,18 @@ function wasHostAccepted(ctx, key, at = Date.now()) {
   }
 ```
 
-**依据 8 · 源码核查**：[lib/mobile/session-delivery.js:27-27](https://github.com/WNLUO/dsh-mobile-plugin/blob/59c6d11811c63a5c828b5f8e02450b009e0245ed/lib/mobile/session-delivery.js#L27-L27)
+</details>
 
-历史窗口
+**依据 4 · 源码核查**：[lib/mobile/session-delivery.js:45-67](https://github.com/WNLUO/dsh-mobile-plugin/blob/7a623847742a112a3035195dc4bba22d7ff3df60/lib/mobile/session-delivery.js#L45-L67)
 
-```text
-const DELIVERY_HISTORY_WINDOW = 200;
-```
-
-**依据 9 · 源码核查**：[lib/mobile/session-delivery.js:47-58](https://github.com/WNLUO/dsh-mobile-plugin/blob/59c6d11811c63a5c828b5f8e02450b009e0245ed/lib/mobile/session-delivery.js#L47-L58)
-
-回执和读取错误分支
+回执与历史合并
 
 <details>
-<summary>查看原文（12行）</summary>
+<summary>查看原文（23行）</summary>
 
 ```text
+  const signal = requestSignal(res);
+  // 持久回执补上「宿主收下了、user/message 还没写出」那一段；内存表由查询函数一并看。
   const accepted = wasHostAccepted(ctx, `${sessionId}:${clientMessageId}`);
   const { value, error } = unwrap(await callSessions(ctx, 'history', { sessionId, maxMessages: DELIVERY_HISTORY_WINDOW }, 'mobile', signal));
   if (signal.aborted) return;
@@ -634,13 +472,256 @@ const DELIVERY_HISTORY_WINDOW = 200;
         message: typeof error.message === 'string' && error.message ? error.message : '读取会话历史失败',
       },
     });
+  }
+  const events = (value && Array.isArray(value.events)) ? value.events : [];
+  const messages = deriveMessages(events);
+  const hit = messages.find((message) => message.clientMessageId === clientMessageId);
+  sendJson(res, 200, {
+    ok: true,
+    delivered: Boolean(hit) || accepted,
+    ...(hit && typeof hit.seq === 'number' ? { seq: hit.seq } : {}),
+  });
 ```
 
 </details>
 
-**依据 10 · 源码核查**：[lib/mobile/session-delivery.js:60-67](https://github.com/WNLUO/dsh-mobile-plugin/blob/59c6d11811c63a5c828b5f8e02450b009e0245ed/lib/mobile/session-delivery.js#L60-L67)
+**依据 5 · 源码核查**：[lib/routes/mobile-api.js:1270-1279](https://github.com/WNLUO/dsh-mobile-plugin/blob/7a623847742a112a3035195dc4bba22d7ff3df60/lib/routes/mobile-api.js#L1270-L1279)
 
-命中和序号条件
+设备列表及撤销接线
+
+<details>
+<summary>查看原文（10行）</summary>
+
+```text
+  route('/api/mobile/v1/paired-devices', (ctx, req, res) => pairedDevices.handlePairedDevices(req, res, {
+    store: credentials,
+    instanceId: state.instanceId || '',
+  }))
+  route('/api/mobile/v1/paired-devices/revoke', (ctx, req, res) => pairedDevices.handlePairedDevicesRevoke(req, res, {
+    store: credentials,
+    instanceId: state.instanceId || '',
+    dropDeviceStreams: typeof dropDeviceStreams === 'function' ? dropDeviceStreams : undefined,
+    ticketStore: transferTickets,
+  }))
+```
+
+</details>
+
+**依据 6 · 源码核查**：[lib/mobile/paired-devices.js:167-198](https://github.com/WNLUO/dsh-mobile-plugin/blob/7a623847742a112a3035195dc4bba22d7ff3df60/lib/mobile/paired-devices.js#L167-L198)
+
+凭据、连接与异步通知各自处理
+
+<details>
+<summary>查看原文（32行）</summary>
+
+```text
+  const store = deps && deps.store;
+  if (!store || typeof store.revokeDevice !== 'function') {
+    return sendJson(res, 503, { ok: false, error: { code: 'unavailable', message: '凭据库不可用' } });
+  }
+  // 协议 v2 的 body 由守卫解好后放在 req.body；明文老会话的 body 还挂在流上，现读。
+  const body = req.body && typeof req.body === 'object'
+    ? req.body
+    : ((await readJsonBody(req, 16 * 1024)) || {});
+  const deviceId = normalizeDeviceId(body.deviceId);
+  if (!deviceId) {
+    return sendJson(res, 400, { ok: false, error: { code: 'bad-request', message: '需要 { deviceId }' } });
+  }
+  let revoked = 0;
+  try {
+    revoked = store.revokeDevice(instanceId, deviceId);
+  } catch (error) {
+    return sendJson(res, 500, { ok: false, error: { code: 'internal', message: String(error && error.message ? error.message : error) } });
+  }
+  let closed = 0;
+  try {
+    closed = typeof deps.dropDeviceStreams === 'function' ? deps.dropDeviceStreams(deviceId, res) : 0;
+  } catch { /* 尽力：断流失败不影响吊销已经落地 */ }
+  // 票随设备一起作废：它还攥在手里的券不删，被撤销的设备照样能把新手机配进来。
+  // 撤券失败不挡吊销回执 —— 本地凭据已经没了，下一张券它本来就领不到。
+  try {
+    if (deps.ticketStore && typeof deps.ticketStore.revokeIssuedBy === 'function') {
+      deps.ticketStore.revokeIssuedBy(instanceId, deviceId);
+    }
+  } catch { /* 尽力：撤券失败不影响吊销已经落地 */ }
+  // 回包之后再撤推送登记：总控可达性不该拖慢一次已经落地的本地吊销。
+  afterResponse(res, () => revokePushedNotifications(deviceId).catch(() => false));
+  return sendJson(res, 200, { ok: true, revoked, closed });
+```
+
+</details>
+
+#### 缺口
+
+- 没有断网重连和退出后的设备实测。
+  **影响**：无法保证只执行一次或所有连接同时退出。
+  **进一步探讨**：用无副作用测试消息核对桌面记录、序号和注销后的连接状态。
+
+<a id="research-q03"></a>
+
+<a id="detail-section-13"></a>
+
+### Q03 · 在线时插件更新一定会等用户同意吗？
+
+**研究主题**：依赖、兼容与流程、效果与总成本
+
+#### 完整回答
+
+不会无限等待。外壳将传输进程与可替换实现分开，以复用连接基础。自动检查把多路连接数转成活跃标记，检测失败回落到未活跃。对可更新版本，有活跃连接时可暂缓，达到等待截止后仍允许更新。更新成功或异常都尝试恢复暂停的线路。维护者需区分传输进程存活、运行版本变化和消息送达；即使自检可用也需单独确认手机能访问，公网中转的费用和维护量取决于部署。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[lib/index.js:52-58](https://github.com/WNLUO/dsh-mobile-plugin/blob/7a623847742a112a3035195dc4bba22d7ff3df60/lib/index.js#L52-L58)
+
+外壳管理传输进程
+
+```text
+export function apply(ctx) {
+  const runtime = createRuntime()
+  // 传输进程（sidecar / FRP / 总控上报）由稳定外壳持有，跨代存活；细节在 shell/transport-host.js。
+  installTransportHosts(ctx)
+  const deviceOta = createDeviceOta({ installed: installedVersion, runtime })
+  // 跑着的外壳的指纹。它必须在**启动时**算：之后盘上那份可能已经被市场换掉了。
+  const runningShellHash = updater.shellFingerprint(path.dirname(path.dirname(fileURLToPath(import.meta.url))))
+```
+
+**依据 2 · 源码核查**：[lib/index.js:131-144](https://github.com/WNLUO/dsh-mobile-plugin/blob/7a623847742a112a3035195dc4bba22d7ff3df60/lib/index.js#L131-L144)
+
+更新后恢复及错误处理
+
+<details>
+<summary>查看原文（14行）</summary>
+
+```text
+  async function applyUpdate(options = {}) {
+    const { force = false, auto = false } = options
+    // 真要装了：之前记的「待确认 / 推迟」就作废了（手动允许、或自动兜底都走到这儿）。
+    updateConsent.clear()
+    try {
+      const result = await updater.performUpdate({ runtime, base, hostService, updateState, force, auto, log, beforeInstall: snapshotRunning, runningShellHash })
+      // 换代成功后也补一次恢复：这条线路若因指纹未变而沿用了被暂停的旧 door，需要拉回来；
+      // 真重建了/正在跑则 status.running 为真、resume 自动跳过。没换过去也把旧的拉回。
+      await tailcatGate.resume()
+      return result
+    } catch (error) {
+      await tailcatGate.resume()
+      throw error
+    }
+```
+
+</details>
+
+**依据 3 · 源码核查**：[lib/index.js:151-158](https://github.com/WNLUO/dsh-mobile-plugin/blob/7a623847742a112a3035195dc4bba22d7ff3df60/lib/index.js#L151-L158)
+
+读取连接数与缺失回落
+
+```text
+  const autoUpdater = createAutoUpdater({
+    consent: updateConsent,
+    check,
+    applyUpdate,
+    log,
+    runningVersion: () => { try { return runtime.status()?.version ?? null } catch { return null } },
+    activeMuxConnections: () => { try { const h = hostService('dshMobileTransportMux'); return h && typeof h.activeMuxConnections === 'number' ? h.activeMuxConnections : 0 } catch { return 0 } },
+  })
+```
+
+**依据 4 · 源码核查**：[lib/shell/auto-updater.js:14-44](https://github.com/WNLUO/dsh-mobile-plugin/blob/7a623847742a112a3035195dc4bba22d7ff3df60/lib/shell/auto-updater.js#L14-L44)
+
+自动检查与等待决策
+
+<details>
+<summary>查看原文（31行）</summary>
+
+```text
+export function createAutoUpdater({ consent, check, applyUpdate, log = () => {}, runningVersion = () => null, activeMuxConnections = () => 0 }) {
+  const appActive = () => {
+    try {
+      return Number(activeMuxConnections()) > 0;
+    } catch {
+      return false;
+    }
+  };
+
+  /**
+   * 自动更新的一拍：查到有没有新版，再按「有没有手机连着 / 有没有推迟」决定装还是先停。
+   *
+   * 有人连着就停住等确认（最多 10 分钟，见 `shell/update-consent.js`）；没人用照旧直接装。
+   * 手动更新（手机上点「更新」）不走这条，直接 `applyUpdate`。
+   */
+  async function tick() {
+    const result = await check();
+    const decision = consent.evaluate({
+      runningVersion: (() => { try { return runningVersion(); } catch { return null; } })(),
+      latestVersion: result?.latestVersion ?? null,
+      updateAvailable: result?.updateAvailable === true,
+      appActive: appActive(),
+    });
+    if (decision.action !== 'update') {
+      if (decision.action === 'hold') {
+        log('info', 'dsh-mobile-plugin: 有手机正连着，插件更新先等用户确认（%s）', decision.status.pendingVersion ?? '');
+      }
+      return null;
+    }
+    return applyUpdate({ auto: true });
+  }
+```
+
+</details>
+
+**依据 5 · 源码核查**：[lib/shell/update-consent.js:56-73](https://github.com/WNLUO/dsh-mobile-plugin/blob/7a623847742a112a3035195dc4bba22d7ff3df60/lib/shell/update-consent.js#L56-L73)
+
+无人连接和等待过期的行为
+
+<details>
+<summary>查看原文（18行）</summary>
+
+```text
+    if (snoozeUntil) snoozeUntil = 0; // 推迟到点了，作废
+
+    // 没人在用：照旧直接装。
+    if (!appActive) {
+      clearPending();
+      return { action: 'update', status: status() };
+    }
+
+    // 有人连着：进入等待。换了目标版本就重排一次窗口（绝不先更旧的再更新的）。
+    if (!pending || pending.version !== latestVersion) {
+      pending = { version: latestVersion, since: t, deadline: t + windowMs };
+    }
+    // 等过上限还没人理：当他不在，直接装。
+    if (t >= pending.deadline) {
+      return { action: 'update', status: status() };
+    }
+    return { action: 'hold', status: status() };
+  }
+```
+
+</details>
+
+#### 缺口
+
+- 未测更新期间连接连续性。
+  **影响**：不能保证无人值守任务没有中断。
+  **进一步探讨**：在测试时段记录更新前后运行版本、连接状态和消息收据。
+
+<a id="research-q04"></a>
+
+<a id="detail-section-14"></a>
+
+### Q04 · 把运行版本和收据并排展示能减少误重发吗？
+
+**研究主题**：新假设与验证、采用判断、效果与总成本
+
+#### 完整回答
+
+建议观察。版本切换和会话历史刷新彼此独立，用户可能把暂时空白当成发送失败。可在同样的模拟断连任务中，对照仅提示重连、并列展示版本与受理状态、回桌面手工核查三种办法，比较每次正确接续所需工时、流量、重复消息及遗漏。若误重发未降或漏发增加，则放弃这一界面方案。少量偶发任务直接回电脑核对更省事。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[lib/mobile/session-delivery.js:60-67](https://github.com/WNLUO/dsh-mobile-plugin/blob/7a623847742a112a3035195dc4bba22d7ff3df60/lib/mobile/session-delivery.js#L60-L67)
+
+已送达未必有序号
 
 ```text
   const events = (value && Array.isArray(value.events)) ? value.events : [];
@@ -653,267 +734,34 @@ const DELIVERY_HISTORY_WINDOW = 200;
   });
 ```
 
-**依据 11 · 源码核查**：[lib/routes/mobile-api.js:580-580](https://github.com/WNLUO/dsh-mobile-plugin/blob/59c6d11811c63a5c828b5f8e02450b009e0245ed/lib/routes/mobile-api.js#L580-L580)
+**依据 2 · 源码核查**：[lib/index.js:214-225](https://github.com/WNLUO/dsh-mobile-plugin/blob/7a623847742a112a3035195dc4bba22d7ff3df60/lib/index.js#L214-L225)
 
-注册步骤读取
-
-```text
-  route('/api/mobile/v1/session/turn-steps', turnStepPages.handleTurnSteps)
-```
-
-**依据 12 · 源码核查**：[lib/mobile/turn-step-pages.js:259-267](https://github.com/WNLUO/dsh-mobile-plugin/blob/59c6d11811c63a5c828b5f8e02450b009e0245ed/lib/mobile/turn-step-pages.js#L259-L267)
-
-步骤缺失返回错误
-
-```text
-    const result = await fetchTurnSteps(ctx, { sessionId, turn, cursor, limit, address, signal });
-    if (signal.aborted) return;
-    if (!result) {
-      return sendJson(res, 404, {
-        ok: false,
-        error: { code: 'turn-not-found', message: '这一轮的步骤已经不在电脑上了' },
-      });
-    }
-    return sendJson(res, 200, { ok: true, ...result });
-```
-
-<a id="research-q04"></a>
-
-<a id="detail-section-14"></a>
-
-### Q04 · 斜杠命令可以直接套用普通投递判断吗？
-
-**研究主题**：缺陷与关键质疑、功能与机制
-
-#### 完整回答
-
-单个斜杠文本会先尝试命令派发。命中的命令返回命令专用标记，未命中时仍可能走普通文本。两条分支虽然共用内存去重函数，命令记录在会话和客户端标识之间还插入 command 标记。普通投递查询直接拼接会话与客户端标识，因此查不到单独以命令键写下的记录。即便历史事件可能另行提供线索，也不能把普通投递阴性当作重新执行命令的许可。应先看命令事件和目标状态。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[lib/mobile/session-send.js:160-180](https://github.com/WNLUO/dsh-mobile-plugin/blob/59c6d11811c63a5c828b5f8e02450b009e0245ed/lib/mobile/session-send.js#L160-L180)
-
-命令派发、专用键和成功响应
-
-<details>
-<summary>查看原文（21行）</summary>
-
-```text
-  // 已知命令：注册表执行（command/run + command/done 随事件流回传），响应标注 handledAs 供
-  // 客户端跳过「乐观 pending 气泡 + running 态」；未知命令/语法不符（execute 返回 undefined）
-  // 与网关未组合时回退普通消息（对齐桌面 miss 落入默认 sink，`/foo` 仍按文本发送）。
-  const singleText = singleTextOf(content);
-  if (singleText !== null && singleText.trim().startsWith('/')) {
-    const line = singleText.trim();
-    const clientMessageId = typeof body.clientMessageId === 'string' ? body.clientMessageId : '';
-    // 命令同样按 clientMessageId 去重：传输内核换通道重投同一次发送时，命令绝不能执行第二遍。
-    // 口径与普通消息的 promptOnceFor 一致 —— 只有真正派发成功才留下去重记录；未知命令 / 网关
-    // 未组合 / 派发失败都释放，允许重投真的再试一次。
-    const runCommand = () => executeCommand(ctx, body.sessionId, line).then((outcome) => ({ outcome, result: { ok: outcome.execution !== undefined } }));
-    const dispatched = clientMessageId ? await promptOnceFor(ctx, `${body.sessionId}:command:${clientMessageId}`, runCommand, rememberHostAccepted) : await runCommand();
-    const outcome = dispatched.outcome;
-    if (outcome.error) {
-      const failure = outcome.error.failure
-        || { code: 'command-error', message: outcome.error.message || String(outcome.error), details: {} };
-      return sendJson(res, 400, { ok: false, error: failure });
-    }
-    if (outcome.execution !== undefined) {
-      return sendJson(res, 200, { ok: true, accepted: true, handledAs: 'command' });
-    }
-```
-
-</details>
-
-**依据 2 · 源码核查**：[lib/mobile/session-send.js:106-110](https://github.com/WNLUO/dsh-mobile-plugin/blob/59c6d11811c63a5c828b5f8e02450b009e0245ed/lib/mobile/session-send.js#L106-L110)
-
-普通消息键
-
-```text
-  const request = clientMessageId ? { ...payload, requestId: rpcId } : payload;
-  if (!clientMessageId) return callSessions(ctx, 'prompt', request, rpcId);
-  // 同一个 clientMessageId 在本会话里只承诺一次：内核重试、以及隔了几分钟用户手点的
-  // 那次，都拿同一份结果（口径见 session-cache 的 `promptOnceFor`）。
-  return promptOnceFor(ctx, `${payload.sessionId}:${clientMessageId}`, () => callSessions(ctx, 'prompt', request, rpcId), rememberHostAccepted);
-```
-
-**依据 3 · 源码核查**：[lib/mobile/session-delivery.js:46-48](https://github.com/WNLUO/dsh-mobile-plugin/blob/59c6d11811c63a5c828b5f8e02450b009e0245ed/lib/mobile/session-delivery.js#L46-L48)
-
-查询使用普通键
-
-```text
-  // 持久回执补上「宿主收下了、user/message 还没写出」那一段；内存表由查询函数一并看。
-  const accepted = wasHostAccepted(ctx, `${sessionId}:${clientMessageId}`);
-  const { value, error } = unwrap(await callSessions(ctx, 'history', { sessionId, maxMessages: DELIVERY_HISTORY_WINDOW }, 'mobile', signal));
-```
-
-**依据 4 · 源码核查**：[lib/mobile/session-delivery.js:60-65](https://github.com/WNLUO/dsh-mobile-plugin/blob/59c6d11811c63a5c828b5f8e02450b009e0245ed/lib/mobile/session-delivery.js#L60-L65)
-
-还可能命中历史
-
-```text
-  const events = (value && Array.isArray(value.events)) ? value.events : [];
-  const messages = deriveMessages(events);
-  const hit = messages.find((message) => message.clientMessageId === clientMessageId);
-  sendJson(res, 200, {
-    ok: true,
-    delivered: Boolean(hit) || accepted,
-```
-
-#### 缺口
-
-- 手机端响应丢失后是否另查命令事件未核实
-  **影响**：无法量化用户实际重发概率
-  **进一步探讨**：用无副作用命令比较命令事件、历史记录与客户端展示
-
-<a id="research-q05"></a>
-
-<a id="detail-section-15"></a>
-
-### Q05 · 哪些情况下值得承担额外的部署与维护？
-
-**研究主题**：采用判断、效果与总成本、依赖、兼容与流程
-
-#### 完整回答
-
-对反复离开工位且电脑可持续运行的用户，可先在可信局域网、独立会话和受限设备权限下试用。显式核对中转开关并验证实际线路。首次需安装匹配的移动客户端并配对，持续需要宿主在线、网络和原有推理额度。不能可靠撤销设备或任务必须依赖不允许的线路时，应停用移动接入并回到桌面。
-
-维护时，共享下载器设置空闲和总时限，并核对最终摘要。这可以识别等待过久或内容不符，不能保证所有更新都走该函数，更不能证明新版本能挂载。失败后需要核对实际加载版本、恢复线路并检查原会话进度。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[lib/impl.js:475-477](https://github.com/WNLUO/dsh-mobile-plugin/blob/59c6d11811c63a5c828b5f8e02450b009e0245ed/lib/impl.js#L475-L477)
-
-可选中转条件
-
-```text
-  // 2026-12-14：publicRelayFallback 显式 false 时不装配公用中转保底，开关从 relay.json 的配置投影里读。
-  const publicRelay = mountPublicRelay({ enabled: settings.get().publicRelayFallback !== false, mount, warn, settings, getState: () => state, ctx, name, upstreamPortOf: () => ctx.webServer.port, upstreamHostOf: () => ctx.webServer.host, ipVersionPolicy: state.ipVersionPolicy })
-  publicRelayFacade = publicRelay
-```
-
-**依据 2 · 源码核查**：[lib/shared/binary-download.cjs:143-150](https://github.com/WNLUO/dsh-mobile-plugin/blob/59c6d11811c63a5c828b5f8e02450b009e0245ed/lib/shared/binary-download.cjs#L143-L150)
-
-下载等待限制
-
-```text
-    if (!controller) return;
-    clearTimeoutImpl(idleTimer);
-    idleTimer = setTimeoutImpl(() => { timedOut = true; controller.abort(); }, idleMs);
-  };
-  if (controller) {
-    armIdle();
-    hardTimer = setTimeoutImpl(() => { timedOut = true; controller.abort(); }, hardMs);
-  }
-```
-
-**依据 3 · 源码核查**：[lib/shared/binary-download.cjs:217-228](https://github.com/WNLUO/dsh-mobile-plugin/blob/59c6d11811c63a5c828b5f8e02450b009e0245ed/lib/shared/binary-download.cjs#L217-L228)
-
-摘要与结果
+更新等待状态与运行版本可分开读取
 
 <details>
 <summary>查看原文（12行）</summary>
 
 ```text
-    const got = hash.digest('hex');
-    if (expectedSha256 && got !== expectedSha256) {
-      try { fs.rmSync(targetPath, { force: true }); } catch { /* 半截坏字节也不留 */ }
-      return {
-        ok: false,
-        code: 'checksum',
-        message: `下载内容的 sha256 与预期不一致（预期 ${expectedSha256}，实际 ${got}）`,
-        partialBytes: 0,
-        timedOut: false,
-      };
-    }
-    return { ok: true, path: targetPath, bytes: written, sha256: got };
-```
+    /** 「过一会儿」：按分钟推迟插件更新；手机在更新页点「以后再说」时调用。 */
+    deferUpdate: minutes => updateConsent.snooze(minutes),
+    /** 现在在等哪一版 / 推迟到什么时候（面板与手机诊断用）。 */
+    consentStatus: () => updateConsent.status(),
+  })
 
-</details>
-
-**依据 4 · 源码核查**：[lib/index.js:220-224](https://github.com/WNLUO/dsh-mobile-plugin/blob/59c6d11811c63a5c828b5f8e02450b009e0245ed/lib/index.js#L220-L224)
-
-启动时回读版本
-
-```text
   runtime
     .start(ctx, { log })
     .then(() => {
       log('info', 'dsh-mobile-plugin: 已装载 %s（来源 %s）', runtime.status().version, runtime.status().source)
       // 每 2 分钟让已落盘的正式版接管 OTA，并补上「盘上比运行中新」的那次换代（补换代不
-```
-
-**依据 5 · 源码核查**：[lib/mobile/paired-devices.js:156-166](https://github.com/WNLUO/dsh-mobile-plugin/blob/59c6d11811c63a5c828b5f8e02450b009e0245ed/lib/mobile/paired-devices.js#L156-L166)
-
-退出后的复查范围
-
-<details>
-<summary>查看原文（11行）</summary>
-
-```text
-  let revoked = 0;
-  try {
-    revoked = store.revokeDevice(instanceId, deviceId);
-  } catch (error) {
-    return sendJson(res, 500, { ok: false, error: { code: 'internal', message: String(error && error.message ? error.message : error) } });
-  }
-  let closed = 0;
-  try {
-    closed = typeof deps.dropDeviceStreams === 'function' ? deps.dropDeviceStreams(deviceId, res) : 0;
-  } catch { /* 尽力：断流失败不影响吊销已经落地 */ }
-  return sendJson(res, 200, { ok: true, revoked, closed });
+      // 受开关管：它不下载任何东西）；自动安装由开关控制，开着就不等正在跑的对话。
 ```
 
 </details>
 
 #### 缺口
 
-- 线路费用、排障分钟和每次续聊成功率缺少实测
-  **影响**：不能推算远程操作节省的总时间
-  **进一步探讨**：对照远程与返回工位处理的相同任务，分别记录在线费用、等待和排障时间
-
-<a id="research-q06"></a>
-
-<a id="detail-section-16"></a>
-
-### Q06 · 如何检验更细的回执提示是否有用？
-
-**研究主题**：新假设与验证、贡献与相对优势
-
-#### 完整回答
-
-回执命中与消息序号可以分离，轮次步骤又依赖电脑保留记录。可试验把已接收、历史已出现和任务已结束分别显示，命令另列执行状态。若用户真正等待的是线路恢复，多一层状态可能只增加阅读负担。使用同一批无副作用任务，分别安排回包丢失、历史延迟和步骤过期，对照现有展示与分层提示。若误重发没有减少或正确判断耗时明显增加，就放弃该改动。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[lib/mobile/session-delivery.js:63-66](https://github.com/WNLUO/dsh-mobile-plugin/blob/59c6d11811c63a5c828b5f8e02450b009e0245ed/lib/mobile/session-delivery.js#L63-L66)
-
-已投递与序号分开
-
-```text
-  sendJson(res, 200, {
-    ok: true,
-    delivered: Boolean(hit) || accepted,
-    ...(hit && typeof hit.seq === 'number' ? { seq: hit.seq } : {}),
-```
-
-**依据 2 · 源码核查**：[lib/mobile/turn-step-pages.js:261-267](https://github.com/WNLUO/dsh-mobile-plugin/blob/59c6d11811c63a5c828b5f8e02450b009e0245ed/lib/mobile/turn-step-pages.js#L261-L267)
-
-步骤未必仍存在
-
-```text
-    if (!result) {
-      return sendJson(res, 404, {
-        ok: false,
-        error: { code: 'turn-not-found', message: '这一轮的步骤已经不在电脑上了' },
-      });
-    }
-    return sendJson(res, 200, { ok: true, ...result });
-```
-
-#### 缺口
-
-- 尚无分层提示对照结果
-  **影响**：不计入已实现收益
-  **进一步探讨**：对普通消息和命令分别统计误重发与决策耗时
+- 缺少跨设备工作频率和网络支出。
+  **影响**：无法判断投入是否可摊薄。
+  **进一步探讨**：记录配对、故障恢复和设备注销所需时间及服务账单。
 
 [返回分类](../../views/categories/PERSONAL-PRODUCTIVITY.md) · [返回首页](../../../README.md)

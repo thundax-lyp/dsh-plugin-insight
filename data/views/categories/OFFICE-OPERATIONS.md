@@ -24,6 +24,7 @@
 | [DSH Agent Conductor](#plugin-1335177841-root) | 在 DSH 房间分派成员任务，回收独立结果与失败原因，供人汇总。 | [Q04](../../plugins/mjorgin--dsh-agent-conductor/INSIGHT.md#research-q04) 先做两成员公开文稿实验。 |
 | [DSH ASR](#plugin-1401606577-root) | 在 Apple Silicon macOS 本机导入或录制会议音频，提供可引用的带时间戳转写稿。 | 试验合成样例，检查真实稿件权限、准确度和导出再决定继续。 |
 | [DSH Bot](#plugin-1424482818-packages-dsh-bot) | 在 DSH 中配置长期使用的 Bot，按成员和角色组成群组，并保存群会话与参考记忆。 | [Q04](../../plugins/mj-cjm--dsh-bot--packages-dsh-bot/INSIGHT.md#research-q04) 并行对照同一份公开稿件，比较成稿和转交成本。 |
+| [DSH CUA Turbo](#plugin-1498742593-root) | 在授权窗口中批量处理重复表单与核对任务，也可按模型逐步生成的指令操作桌面。 | 先在无敏感信息的隔离窗口查通道状态，再核对两条模拟记录。 |
 | [DSH DingTalk](#plugin-1340650048-root) | 把钉钉消息连接到 DeepSeek Harness，可用聊天机器人接收任务并返回模型答复。 | [Q04](../../plugins/dingtalk-real-ai--dsh-dingtalk/INSIGHT.md#research-q04) 当前观察一个个人测试聊天，权限、工作区和回复均能对照才考虑继续。 |
 | [DSH Files](#plugin-1333699356-root) | 在 DSH 内查找和引用已上传附件，通过宿主文件系统抽取常见办公文档的文字。 | [Q04](../../plugins/taxueseek--dsh-files/INSIGHT.md#research-q04) 在单用户测试 profile 用公开文字 PDF 验证检索、引用和按页抽取。 |
 | [DSH Generative UI](#plugin-1340581082-root) | 让回复中的 TSX 成为内联交互界面或持续画布 | [Q04](../../plugins/mindlab-research--dsh-generative-ui/INSIGHT.md#research-q04) 以隔离 Web profile 装固定版本，首先试不导入外部依赖的纯 React 计算卡。 |
@@ -284,6 +285,22 @@
 > **建议**：[Q04](../../plugins/mj-cjm--dsh-bot--packages-dsh-bot/INSIGHT.md#research-q04) 待验证资料范围旁可见的成员版本能否减少误发。
 
 [查看完整分析](../../plugins/mj-cjm--dsh-bot--packages-dsh-bot/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1498742593-root"></a>
+
+## [DSH CUA Turbo](../../plugins/howtomakeaname--dsh-cua-turbo/INSIGHT.md)
+
+[![GitHub ★ 169](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=169&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/howtomakeaname/dsh-cua-turbo) [![npm 30d 625](https://img.shields.io/static/v1?label=npm+30d&message=625&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-cua-turbo) [![最新发布 2026-12-18](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-18&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-cua-turbo)
+
+> **用途**：在同一测试窗口核对多个条目的相同字段。
+
+> **亮点**：重复核对可共享菜单路径和目标字段，动态任务还能边生成边读取步骤。[Q01](../../plugins/howtomakeaname--dsh-cua-turbo/INSIGHT.md#research-q01) [Q02](../../plugins/howtomakeaname--dsh-cua-turbo/INSIGHT.md#research-q02)
+
+> **思考**：首次输入提前仍可能整轮更慢。已发送也可能尚未保存，停止后应按项回查。[Q01](../../plugins/howtomakeaname--dsh-cua-turbo/INSIGHT.md#research-q01) [Q03](../../plugins/howtomakeaname--dsh-cua-turbo/INSIGHT.md#research-q03)
+
+> **建议**：逐行突出缺失回执可能减少误报完成，仍待对照。[Q05](../../plugins/howtomakeaname--dsh-cua-turbo/INSIGHT.md#research-q05)
+
+[查看完整分析](../../plugins/howtomakeaname--dsh-cua-turbo/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1340650048-root"></a>
 
@@ -1377,4 +1394,4 @@
 
 ## 更新时间
 
-2026-12-17
+2026-12-22

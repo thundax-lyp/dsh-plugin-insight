@@ -1,18 +1,18 @@
-# MindMemOS for DSH
+# MindMemOS 记忆插件
 
-[返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)
+[返回分类](../../views/categories/RESEARCH-KNOWLEDGE.md) · [返回首页](../../../README.md)
 
 源码版本：[29c92af](https://github.com/mindscale-noah/MindMemOS/tree/29c92af18c5ad0b670aca01e241db2db9533494c/plugins/deepseek-harness-plugin)
 
 <!-- BEGIN META -->
-[![GitHub ★ 910](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=910&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/mindscale-noah/MindMemOS) [![npm 30d 128](https://img.shields.io/static/v1?label=npm+30d&message=128&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@mindmemos/deepseek-harness-plugin) [![最新发布 2026-08-29](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-08-29&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@mindmemos/deepseek-harness-plugin)
+[![GitHub ★ 906](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=906&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/mindscale-noah/MindMemOS) [![npm 30d 146](https://img.shields.io/static/v1?label=npm+30d&message=146&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@mindmemos/deepseek-harness-plugin) [![最新发布 2026-08-29](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-08-29&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@mindmemos/deepseek-harness-plugin)
 <!-- END META -->
 
-> **功能**：通过 mindmemos 命令行工具为 DSH 召回历史记录并写入会话内容。
+> **功能**：通过 mindmemos 命令行在 DSH 回合开始时检索记忆，并写入已完成回合。
 
-> **亮点**：查询结果可以带时间和编号直接进入模型输入，少一次从终端到聊天框的复制。[Q01](#research-q01)
+> **亮点**：[Q01](#research-q01) 和 [Q02](#research-q02) 把手动查阅与摘录放进两处会话事件，还会跳过插件注入的用户消息，减少直接重复写入。
 
-> **主要限制**：写入成功日志只确认子进程正常退出，工具结果和技能内容也可能进入提交材料。[Q02](#research-q02)
+> **主要限制**：[Q02](#research-q02) 的工具结果和技能内容可能一并提交。完成回合时后台写入可能还未结束，进程成功也不能证明下一轮能查到。
 
 **本文目录**
 
@@ -26,9 +26,9 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 检索失败会怎样影响会话？](#detail-section-11)
-  - [Q02 · 轮次记录包含哪些内容，成功日志可以证明什么？](#detail-section-12)
-  - [Q03 · 如何限定试用和核对成本？](#detail-section-13)
+  - [Q01 · 什么条件下模型能读到历史记忆？](#detail-section-11)
+  - [Q02 · 完成的回合如何进入记忆，什么内容会同行？](#detail-section-12)
+  - [Q03 · 怎样判断自动交接值得保留？](#detail-section-13)
 
 <a id="detail-section-1"></a>
 
@@ -38,9 +38,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：已有 MindMemOS 项目的开发者可评估新对话是否能沿用上次约定。[Q03](#research-q03)
+> **用途**：在连续任务中反复引用项目约定的开发者，可让首步查询历史并在结束后留存过程。[Q01](#research-q01)
 
-人工查找旧规则需要选择并粘贴，但可以先删去无关工具输出。
+人工方式可以只摘录结论。此处的检索、抽取与保存能力仍由外部服务提供。
 
 <a id="detail-section-3"></a>
 
@@ -50,62 +50,61 @@
 
 | 能力 | 主要用途 | 使用条件与边界 |
 | --- | --- | --- |
-| 记忆召回 | 把历史记录带入新步骤 | 需 CLI 返回可解析结果 |
-| 轮次写入 | 提交完成对话 | 正常退出不保证已可检索 |
+| 历史召回 | 为首步附加相关记忆 | 依赖 CLI 登录与查询长度 |
+| 回合留存 | 提交对话及技能上下文 | 仅完成回合，写入另行确认 |
 
 #### 启动与依赖
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
 | --- | --- | --- | --- |
-| 显式配置与构建产物 | 必需 | 加载入口 | 模板路径不可直接用 |
-| 已配置 CLI | 必需 | 查询和写入 | 进程失败时缺记忆 |
-| 项目边界 | 采用需要 | 限制资料范围 | 范围未知则不接入 |
+| DSH 与 agents | 必需 | 提供步骤与会话事件 | 不能触发检索 |
+| 已认证的 mindmemos | 必需 | 访问记忆服务 | 调用失败并记警告 |
+| 服务端队列 | 异步模式需要 | 接收异步写入 | 可能拒绝写入 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
 | --- | --- | --- |
-| 准备 | 管理员检查示例与实际路径 | 使用独立样例环境 |
-| 加载 | 观察插件日志 | 仅证明已启动 |
-| 检查 | 对比已完成轮次和查询结果 | 核实工具文本范围 |
-| 退出 | 移除配置层 | 另核远端内容 |
+| 准备 | 维护者检查 CLI 身份与测试 profile | 确认可独立检索 |
+| 挂载 | 维护者指定编译入口 | 检查加载日志和首步查询 |
+| 回读 | 用户提交假数据后再查询 | 不符时停用并核查外部存储 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
 | --- | --- | --- | --- |
-| 首次使用 | CLI 与服务资源 | 配置项目和范围 | 费用未知 |
-| 持续使用 | 子进程和模型上下文 | 检查误命中 | 延迟未测 |
-| 失败恢复 | 补查请求 | 核对留存与原文 | 耗时未知 |
+| 首次使用 | 安装包与服务账号 | 准备隔离身份 | 费率未知 |
+| 持续使用 | 查询、抽取和额外上下文 | 检查正确项目 | 等待时间未知 |
+| 失败恢复 | 重查外部服务 | 核实已存内容再决定补写 | 清除成本未知 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
 | --- | --- | --- |
-| 检索 | 可追加快照 | 命中质量 |
-| 写回 | 会提交消息 | 最终可查时间 |
+| 重复输入 | 首步自动附加命中 | 引用正确率 |
+| 交接 | 已完成消息提交 CLI | 下轮是否可见 |
 
-> **思考**：写入成功日志只确认子进程正常退出，工具结果和技能内容也可能进入提交材料。[Q02](#research-q02)
+> **思考**：[Q02](#research-q02) 的工具结果和技能内容可能一并提交。完成回合时后台写入可能还未结束，进程成功也不能证明下一轮能查到。
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：查询结果可以带时间和编号直接进入模型输入，少一次从终端到聊天框的复制。[Q01](#research-q01)
+> **亮点**：[Q01](#research-q01) 和 [Q02](#research-q02) 把手动查阅与摘录放进两处会话事件，还会跳过插件注入的用户消息，减少直接重复写入。
 
-检索解析输出而写入只看退出码，监控应分别标注进程、服务和读回状态。
+使用调用标识配对读取结果，避免把同时执行的文件操作混为一项。移植需要同等事件结构。CLI 将消息数据与进程参数分开，但检索等待没有显式上限。[Q02](#research-q02) [Q03](#research-q03)
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-写入成功日志只确认子进程正常退出，工具结果和技能内容也可能进入提交材料。[Q02](#research-q02)
+[Q02](#research-q02) 的工具结果和技能内容可能一并提交。完成回合时后台写入可能还未结束，进程成功也不能证明下一轮能查到。
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-先审核样例中工具结果与技能内容，未确认资料范围前不接真实项目。[Q02](#research-q02)
+[Q03](#research-q03) 先用隔离身份和虚构约定做两轮回读，不允许提交工具内容时保留人工摘录。
 
 <a id="detail-section-7"></a>
 
@@ -113,12 +112,12 @@
 
 **核查状态**：已检查源码。
 
-已核对 CLI 调用和日志语义，远端提炼与检索效果未测。
+固定源码支持首步查询及完成回合提交。检索质量、外部留存与时延未经实测。
 
-- 已检查：作者 README、包清单、源码路径 plugins/deepseek-harness-plugin/cordis.patch.example.yml、plugins/deepseek-harness-plugin/src/index.ts、plugins/deepseek-harness-plugin/src/mindmemos-cli.ts 及固定范围 inventory；组件：plugins/deepseek-harness-plugin。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 plugins/deepseek-harness-plugin/README.md、plugins/deepseek-harness-plugin/cordis.patch.example.yml、plugins/deepseek-harness-plugin/package.json、plugins/deepseek-harness-plugin/src/index.ts、plugins/deepseek-harness-plugin/src/mindmemos-cli.ts、plugins/deepseek-harness-plugin/tsconfig.json 及固定范围 inventory；组件：plugins/deepseek-harness-plugin。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：只核查 DSH 子包和配置示例，未安装 CLI 或调用远端服务。
-- 下一步：用相反规则对照不同项目的命中范围与首次可查时间。
+- 边界：固定源码支持首步查询及完成回合提交。检索质量、外部留存与时延未经实测。
+- 下一步：比较人工、原插件及带回读提示的试验版，若误引未减或耗时超过手工则停止。
 
 **分析版本**
 
@@ -132,9 +131,9 @@
 
 <a id="innovation"></a>
 
-可区分进程结束与检索确认，验证读者是否更少误判交接成功。[Q03](#research-q03)
+[Q03](#research-q03) 提出将命令退出和首次查到新记录分开显示，检验能否减少过早引用旧约定。
 
-用相反规则对照不同项目的命中范围与首次可查时间。
+比较人工、原插件及带回读提示的试验版，若误引未减或耗时超过手工则停止。
 
 <a id="detail-section-9"></a>
 
@@ -154,37 +153,104 @@
 
 **活跃度**
 
-[![Issue 未关闭 0](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=0&color=737b86&logo=github)](https://github.com/mindscale-noah/MindMemOS/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 0](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=0&color=737b86&logo=github)](https://github.com/mindscale-noah/MindMemOS/issues?q=is%3Aissue+created%3A2026-11-17T10%3A54%3A07.468Z..2026-12-17T10%3A54%3A07.468Z) [![近30天关闭 0](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=0&color=737b86&logo=github)](https://github.com/mindscale-noah/MindMemOS/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-17T10%3A54%3A07.468Z..2026-12-17T10%3A54%3A07.468Z)
+[![Issue 未关闭 0](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=0&color=737b86&logo=github)](https://github.com/mindscale-noah/MindMemOS/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 0](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=0&color=737b86&logo=github)](https://github.com/mindscale-noah/MindMemOS/issues?q=is%3Aissue+created%3A2026-11-22T03%3A19%3A54.695Z..2026-12-22T03%3A19%3A54.695Z) [![近30天关闭 0](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=0&color=737b86&logo=github)](https://github.com/mindscale-noah/MindMemOS/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-22T03%3A19%3A54.695Z..2026-12-22T03%3A19%3A54.695Z)
 
 
 
-统计日期：2026-12-17。
+统计日期：2026-12-22。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：已有 MindMemOS 项目能否在 DSH 中可靠续接先前约定？
+**插件研究总目标**：维护跨回合项目上下文时，谁可以把检索与留存交给 MindMemOS？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 检索失败会怎样影响会话？
+### Q01 · 什么条件下模型能读到历史记忆？
 
-**研究主题**：功能与机制、依赖、兼容与流程、贡献与相对优势
+**研究主题**：场景与需求、依赖、兼容与流程、功能与机制
 
 #### 完整回答
 
-该包需要显式配置层，示例指向本地构建文件，实际环境需替换路径并确保宿主可以启动已配置的 CLI。步骤监听先等下游决定，只有第一步且未被拒绝或中止才继续。它从人工消息提取查询，默认最短长度 2，取前 5 条。命中可带记录编号、时间和图片链接，再作为插件快照追加。相较手工搜索后复制，常规查询和插入都在步骤内发生。
-
-查询进程退出异常或输出不能解析时，捕获错误并沿用原决定。因而对话正常继续也可能没用到记忆。等待查询期间仍需承担进程启动和服务响应时间，不能把异常回退理解为立即返回。
+需要反复把项目约定带入新回合的 DSH 用户，先要让宿主能执行已认证的 mindmemos。包清单只发布 dist 和说明，示例要求将编译入口写进 profile，不能假定装包即启用。插件要求 agents 服务。它先等后续处理器返回，只有第一步、未被拒绝或取消且真人文本满足长度要求时才查询。搜索会带应用、会话及可选用户标识，默认取五项，格式化后把命中追加成带插件来源的用户消息。空结果或搜索异常会沿用原决定。相比自行复制旧约定省去每轮检索操作，但是否命中正确项目仍取决于外部检索。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[plugins/deepseek-harness-plugin/cordis.patch.example.yml:17-25](https://github.com/mindscale-noah/MindMemOS/blob/29c92af18c5ad0b670aca01e241db2db9533494c/plugins/deepseek-harness-plugin/cordis.patch.example.yml#L17-L25)
+**依据 1 · 作者声明**：[plugins/deepseek-harness-plugin/README.md:3-16](https://github.com/mindscale-noah/MindMemOS/blob/29c92af18c5ad0b670aca01e241db2db9533494c/plugins/deepseek-harness-plugin/README.md#L3-L16)
 
-示例指向构建产物。
+项目自述与 CLI 前置条件
+
+<details>
+<summary>查看原文（14行）</summary>
+
+```text
+A [DeepSeek Harness](https://deepseek-harness.github.io/deepseek-harness/) (dsh)
+plugin that wires [MindMemOS](https://github.com/mindscale-noah/MindMemOS) long-term
+memory into the harness. It:
+
+- **recalls** memories before each turn by running `mindmemos memory search` and
+  injecting the hits as model context, and
+- **stores** each completed turn by running `mindmemos memory add`.
+
+It is a thin shell-out layer over the `mindmemos` CLI — the same integration the
+[OpenClaw plugin](../openclaw-plugin) provides for a different host.
+
+**Prerequisite:** the `mindmemos` CLI must be installed and authenticated
+first. Installing this plugin alone does nothing — it spawns the CLI for every
+operation.
+```
+
+</details>
+
+**依据 2 · 源码核查**：[plugins/deepseek-harness-plugin/package.json:15-35](https://github.com/mindscale-noah/MindMemOS/blob/29c92af18c5ad0b670aca01e241db2db9533494c/plugins/deepseek-harness-plugin/package.json#L15-L35)
+
+发布范围与宿主同伴依赖
+
+<details>
+<summary>查看原文（21行）</summary>
+
+```text
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1",
+    "@deepseek-ai/dsh-agent": "^0.1.0-rc.6",
+    "@deepseek-ai/dsh-llm": "^0.1.0-rc.6",
+    "@deepseek-ai/dsh-session": "^0.1.0-rc.6",
+    "@deepseek-ai/schemastery": "^3.18.1"
+  },
+```
+
+</details>
+
+**依据 3 · 源码核查**：[plugins/deepseek-harness-plugin/tsconfig.json:8-10](https://github.com/mindscale-noah/MindMemOS/blob/29c92af18c5ad0b670aca01e241db2db9533494c/plugins/deepseek-harness-plugin/tsconfig.json#L8-L10)
+
+源码与产物映射
+
+```text
+    "sourceMap": true,
+    "outDir": "dist",
+    "rootDir": "src",
+```
+
+**依据 4 · 源码核查**：[plugins/deepseek-harness-plugin/cordis.patch.example.yml:17-25](https://github.com/mindscale-noah/MindMemOS/blob/29c92af18c5ad0b670aca01e241db2db9533494c/plugins/deepseek-harness-plugin/cordis.patch.example.yml#L17-L25)
+
+手工加载路径
 
 ```text
 - insert:
@@ -198,14 +264,26 @@
         addMode: async
 ```
 
-**依据 2 · 源码核查**：[plugins/deepseek-harness-plugin/src/index.ts:98-110](https://github.com/mindscale-noah/MindMemOS/blob/29c92af18c5ad0b670aca01e241db2db9533494c/plugins/deepseek-harness-plugin/src/index.ts#L98-L110)
+**依据 5 · 源码核查**：[plugins/deepseek-harness-plugin/src/index.ts:67-70](https://github.com/mindscale-noah/MindMemOS/blob/29c92af18c5ad0b670aca01e241db2db9533494c/plugins/deepseek-harness-plugin/src/index.ts#L67-L70)
 
-默认配置。
-
-<details>
-<summary>查看原文（13行）</summary>
+agents 依赖
 
 ```text
+export const name = "mindmemos-memory";
+
+/** The agent registry owns pre-step processing; depend on it so recall runs after agents exist. */
+export const inject = ["agents"];
+```
+
+**依据 6 · 源码核查**：[plugins/deepseek-harness-plugin/src/index.ts:97-111](https://github.com/mindscale-noah/MindMemOS/blob/29c92af18c5ad0b670aca01e241db2db9533494c/plugins/deepseek-harness-plugin/src/index.ts#L97-L111)
+
+检索与写入默认值
+
+<details>
+<summary>查看原文（15行）</summary>
+
+```text
+export const Config: z<Config> = z.object({
   cli: z.string().default("mindmemos"),
   topK: z.natural().min(1).default(5),
   multimodal: z.boolean().default(true),
@@ -219,18 +297,23 @@
   sessionId: z.string(),
   minQueryLength: z.natural().min(1).default(2),
   maxConversationMessages: z.natural().min(1).default(80),
+});
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[plugins/deepseek-harness-plugin/src/index.ts:117-139](https://github.com/mindscale-noah/MindMemOS/blob/29c92af18c5ad0b670aca01e241db2db9533494c/plugins/deepseek-harness-plugin/src/index.ts#L117-L139)
+**依据 7 · 源码核查**：[plugins/deepseek-harness-plugin/src/index.ts:113-164](https://github.com/mindscale-noah/MindMemOS/blob/29c92af18c5ad0b670aca01e241db2db9533494c/plugins/deepseek-harness-plugin/src/index.ts#L113-L164)
 
-步骤检查及查询。
+首步筛选、注入和回退
 
 <details>
-<summary>查看原文（23行）</summary>
+<summary>查看原文（52行）</summary>
 
 ```text
+export function apply(ctx: Context, config: Config): void {
+  // Recall: search and inject memories before the first step of each turn.
+  // `agent/pre-step` is a waterfall; prepending lets our injection land ahead of
+  // later listeners while preserving whatever messages `next()` already claimed.
   ctx.on(
     "agent/pre-step",
     async ({ agent, messages, step, signal }, next) => {
@@ -254,18 +337,10 @@
         if (!context) {
           return decision;
         }
-```
 
-</details>
-
-**依据 4 · 源码核查**：[plugins/deepseek-harness-plugin/src/index.ts:144-162](https://github.com/mindscale-noah/MindMemOS/blob/29c92af18c5ad0b670aca01e241db2db9533494c/plugins/deepseek-harness-plugin/src/index.ts#L144-L162)
-
-追加与异常回退。
-
-<details>
-<summary>查看原文（19行）</summary>
-
-```text
+        ctx.logger(name).info(
+          `recall hit ${result.memories?.length ?? 0} memories, injected ${context.length} chars`,
+        );
         return {
           kind: "enter",
           messages: [
@@ -285,30 +360,18 @@
         ctx.logger(name).warn(`memory search failed: ${errorMessage(error)}`);
         return decision;
       }
+    },
+    { prepend: true },
 ```
 
 </details>
 
-**依据 5 · 源码核查**：[plugins/deepseek-harness-plugin/src/index.ts:263-269](https://github.com/mindscale-noah/MindMemOS/blob/29c92af18c5ad0b670aca01e241db2db9533494c/plugins/deepseek-harness-plugin/src/index.ts#L263-L269)
+**依据 8 · 源码核查**：[plugins/deepseek-harness-plugin/src/index.ts:195-210](https://github.com/mindscale-noah/MindMemOS/blob/29c92af18c5ad0b670aca01e241db2db9533494c/plugins/deepseek-harness-plugin/src/index.ts#L195-L210)
 
-用户来源过滤。
-
-```text
-function extractQuery(messages: readonly UserMessage[]): string {
-  return messages
-    .filter((message) => message.source.kind === "user")
-    .map((message) => textFromContent(message.content))
-    .filter(Boolean)
-    .join("\n")
-    .trim();
-```
-
-**依据 6 · 源码核查**：[plugins/deepseek-harness-plugin/src/index.ts:195-209](https://github.com/mindscale-noah/MindMemOS/blob/29c92af18c5ad0b670aca01e241db2db9533494c/plugins/deepseek-harness-plugin/src/index.ts#L195-L209)
-
-CLI 查询参数。
+检索参数
 
 <details>
-<summary>查看原文（15行）</summary>
+<summary>查看原文（16行）</summary>
 
 ```text
 async function searchMemories(config: Config, query: string, sessionId: string): Promise<MemorySearchResult> {
@@ -326,77 +389,63 @@ async function searchMemories(config: Config, query: string, sessionId: string):
     args.push("--user-id", config.userId);
   }
   return spawnFileJson<MemorySearchResult>(config.cli, args);
+}
 ```
 
 </details>
 
-**依据 7 · 源码核查**：[plugins/deepseek-harness-plugin/src/index.ts:232-248](https://github.com/mindscale-noah/MindMemOS/blob/29c92af18c5ad0b670aca01e241db2db9533494c/plugins/deepseek-harness-plugin/src/index.ts#L232-L248)
+**依据 9 · 源码核查**：[plugins/deepseek-harness-plugin/src/index.ts:262-270](https://github.com/mindscale-noah/MindMemOS/blob/29c92af18c5ad0b670aca01e241db2db9533494c/plugins/deepseek-harness-plugin/src/index.ts#L262-L270)
 
-记录格式化。
-
-<details>
-<summary>查看原文（17行）</summary>
+只用真人输入
 
 ```text
-function formatMemoryContext(memories: MemoryHit[], userId: string | undefined): string {
-  let hasImage = false;
-  const lines = memories
-    .map((hit, index) => {
-      const text = typeof hit.memory === "string" ? hit.memory.trim() : "";
-      const imageUrl =
-        typeof hit.metadata?.image_url === "string" && hit.metadata.image_url
-          ? hit.metadata.image_url
-          : undefined;
-      if (!text && !imageUrl) {
-        return null;
-      }
-      hasImage = hasImage || Boolean(imageUrl);
-      const label = hit.id ? `${index + 1}. [${hit.id}]` : `${index + 1}.`;
-      const when = hit.last_update_at ?? hit.event_time ?? hit.source_timestamp;
-      const body = [text || "[image memory]", imageUrl ? `<image: ${imageUrl}>` : ""].filter(Boolean).join(" ");
-      return when ? `${label} ${body} (${when})` : `${label} ${body}`;
+/** The recall query: the real human prompt(s) entering step 1, not injected context. */
+function extractQuery(messages: readonly UserMessage[]): string {
+  return messages
+    .filter((message) => message.source.kind === "user")
+    .map((message) => textFromContent(message.content))
+    .filter(Boolean)
+    .join("\n")
+    .trim();
+}
 ```
 
-</details>
+**依据 10 · 源码核查**：[plugins/deepseek-harness-plugin/src/index.ts:360-362](https://github.com/mindscale-noah/MindMemOS/blob/29c92af18c5ad0b670aca01e241db2db9533494c/plugins/deepseek-harness-plugin/src/index.ts#L360-L362)
 
-**依据 8 · 源码核查**：[plugins/deepseek-harness-plugin/src/mindmemos-cli.ts:8-16](https://github.com/mindscale-noah/MindMemOS/blob/29c92af18c5ad0b670aca01e241db2db9533494c/plugins/deepseek-harness-plugin/src/mindmemos-cli.ts#L8-L16)
-
-查询解析。
+可按配置覆盖会话标识
 
 ```text
-export async function spawnFileJson<T>(command: string, args: string[]): Promise<T> {
-  const result = await spawnFile(command, args);
-  try {
-    return JSON.parse(result.stdout) as T;
-  } catch (error) {
-    const firstLine = result.stdout.trim().split("\n")[0] ?? "";
-    const message = error instanceof Error ? error.message : String(error);
-    throw new Error(`failed to parse mindmemos JSON output: ${message}; stdout=${firstLine}`);
-  }
+function resolveSessionId(config: Config, id: string): string {
+  return sanitizeSessionId(config.sessionId ?? id);
+}
 ```
+
+#### 缺口
+
+- 服务端如何解释不同会话的检索范围尚未验证。
+  **影响**：不能据参数推断跨项目隔离。
+  **进一步探讨**：用两个虚构项目分开写入标记并交换查询。
 
 <a id="research-q02"></a>
 
 <a id="detail-section-12"></a>
 
-### Q02 · 轮次记录包含哪些内容，成功日志可以证明什么？
+### Q02 · 完成的回合如何进入记忆，什么内容会同行？
 
-**研究主题**：缺陷与关键质疑、工程质量与复用、功能与机制
+**研究主题**：贡献与相对优势、工程质量与复用、缺陷与关键质疑
 
 #### 完整回答
 
-完成事件触发后台写入，插件从日志尾向前寻找相应开始事件，默认只留末尾 80 条。工具结果也可进入消息，去掉结构化调用字段并不会删除正文。另一个检测分支会把技能文件内容作为附加上下文传入。读取会检查工具成功结果，写入和编辑分支则可直接使用调用参数。这些材料不能视作已核实的最终文件，真实项目采用前需要确认哪些内容允许交给服务。
-
-配置默认同步，示例却选择异步。两种模式下宿主监听都没有等待整个写入完成，而是注册后续日志。写入包装只看子进程是否正常退出，没有像搜索那样解析输出并读回。若服务仍在处理或提炼时漏掉规则，成功日志也无法排除。
+只在 completed 结束事件出现时回溯至本轮起点，默认保留末尾最多 80 条。插件来源的用户消息被排除，可减少把检索结果原样重复入库的机会，但助手复述及工具结果文本仍可进入载荷。识别到技能文件的读取或修改还可能附加路径与内容。普通消息通过标准输入传递，技能上下文另用命令参数。相对人工只摘取项目决策，保留过程更自动，也扩大了外发范围。默认同步模式描述 CLI 请求，监听器本身并不等待写入。返回码为零即可进入成功日志，未解析写入结果或确认后续可检索。异步模式还需核实服务端队列。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[plugins/deepseek-harness-plugin/src/index.ts:171-189](https://github.com/mindscale-noah/MindMemOS/blob/29c92af18c5ad0b670aca01e241db2db9533494c/plugins/deepseek-harness-plugin/src/index.ts#L171-L189)
+**依据 1 · 源码核查**：[plugins/deepseek-harness-plugin/src/index.ts:171-190](https://github.com/mindscale-noah/MindMemOS/blob/29c92af18c5ad0b670aca01e241db2db9533494c/plugins/deepseek-harness-plugin/src/index.ts#L171-L190)
 
-完成轮次后台触发。
+只处理完成回合且不等待写入
 
 <details>
-<summary>查看原文（19行）</summary>
+<summary>查看原文（20行）</summary>
 
 ```text
   ctx.on("session/event", (session, event) => {
@@ -418,18 +467,20 @@ export async function spawnFileJson<T>(command: string, args: string[]): Promise
       .catch((error: unknown) => {
         ctx.logger(name).warn(`memory add failed: ${errorMessage(error)}`);
       });
+  });
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[plugins/deepseek-harness-plugin/src/index.ts:273-286](https://github.com/mindscale-noah/MindMemOS/blob/29c92af18c5ad0b670aca01e241db2db9533494c/plugins/deepseek-harness-plugin/src/index.ts#L273-L286)
+**依据 2 · 源码核查**：[plugins/deepseek-harness-plugin/src/index.ts:272-327](https://github.com/mindscale-noah/MindMemOS/blob/29c92af18c5ad0b670aca01e241db2db9533494c/plugins/deepseek-harness-plugin/src/index.ts#L272-L327)
 
-倒序收集并截取尾部。
+逆向收集、裁剪和角色筛选
 
 <details>
-<summary>查看原文（14行）</summary>
+<summary>查看原文（56行）</summary>
 
 ```text
+/** Collect the surface messages of one completed turn, walking the log back to its `turn/start`. */
 function collectTurnMessages(session: Session, turn: number, maxMessages: number): MemoryMessage[] {
   const events = session.events;
   const collected: MemoryMessage[] = [];
@@ -444,18 +495,31 @@ function collectTurnMessages(session: Session, turn: number, maxMessages: number
     }
   }
   return collected.length <= maxMessages ? collected : collected.slice(collected.length - maxMessages);
-```
+}
 
-</details>
-
-**依据 3 · 源码核查**：[plugins/deepseek-harness-plugin/src/index.ts:312-324](https://github.com/mindscale-noah/MindMemOS/blob/29c92af18c5ad0b670aca01e241db2db9533494c/plugins/deepseek-harness-plugin/src/index.ts#L312-L324)
-
-工具文本进入消息。
-
-<details>
-<summary>查看原文（13行）</summary>
-
-```text
+function messageFromEvent(event: SessionEvent): MemoryMessage | null {
+  switch (event.type) {
+    case "user/message": {
+      // Only real human input is stored; plugin-injected context (our own recall,
+      // other plugins' snapshots) is excluded to avoid a feedback loop.
+      if (event.data.source.kind !== "user") {
+        return null;
+      }
+      const content = textFromContent(event.data.content);
+      return content ? { role: "user", content, timestamp: event.time } : null;
+    }
+    case "assistant/message": {
+      const content = textFromContent(event.data.message.content);
+      if (!content) {
+        return null;
+      }
+      return {
+        role: "assistant",
+        content,
+        timestamp: event.time,
+        toolCalls: toolCallsFromContent(event.data.message.content),
+      };
+    }
     case "tool/result": {
       const content = textFromContent(event.data.message.content);
       if (!content) {
@@ -469,16 +533,59 @@ function collectTurnMessages(session: Session, turn: number, maxMessages: number
         toolCallId: String(event.data.message.source.callId),
         isError: resultBlock?.isError === true || event.data.error !== undefined,
       };
+    }
+    default:
+      return null;
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[plugins/deepseek-harness-plugin/src/index.ts:212-229](https://github.com/mindscale-noah/MindMemOS/blob/29c92af18c5ad0b670aca01e241db2db9533494c/plugins/deepseek-harness-plugin/src/index.ts#L212-L229)
+**依据 3 · 源码核查**：[plugins/deepseek-harness-plugin/src/index.ts:385-412](https://github.com/mindscale-noah/MindMemOS/blob/29c92af18c5ad0b670aca01e241db2db9533494c/plugins/deepseek-harness-plugin/src/index.ts#L385-L412)
 
-写入参数及附加上下文。
+按调用标识关联技能文件及结果
 
 <details>
-<summary>查看原文（18行）</summary>
+<summary>查看原文（28行）</summary>
+
+```text
+function detectSkillContext(messages: MemoryMessage[]): SkillContext[] {
+  const candidates = new Map<string, { path: string; content: string; usage: "injected" | "modified" }>();
+  const results = toolResultsByCallId(messages);
+  for (const message of messages) {
+    if (message.role !== "assistant") {
+      continue;
+    }
+    for (const call of message.toolCalls ?? []) {
+      const path = toolArgPath(call.args);
+      if (!path || !isSkillMdPath(path)) {
+        continue;
+      }
+      const key = skillDirKey(path);
+      if (call.tool === "read") {
+        const result = call.callId ? results.get(call.callId) : undefined;
+        if (result && !result.isError && result.content) {
+          candidates.set(key, { path, content: result.content, usage: strongestUsage(candidates.get(key)?.usage, "injected") });
+        }
+      } else if (call.tool === "write") {
+        const content = toolArgText(call.args, "content");
+        if (content) {
+          candidates.set(key, { path, content, usage: "modified" });
+        }
+      } else if (call.tool === "edit") {
+        const content = editedContent(candidates.get(key)?.content, call.args);
+        if (content) {
+          candidates.set(key, { path, content, usage: "modified" });
+        }
+```
+
+</details>
+
+**依据 4 · 源码核查**：[plugins/deepseek-harness-plugin/src/index.ts:212-230](https://github.com/mindscale-noah/MindMemOS/blob/29c92af18c5ad0b670aca01e241db2db9533494c/plugins/deepseek-harness-plugin/src/index.ts#L212-L230)
+
+消息流与技能参数分离
+
+<details>
+<summary>查看原文（19行）</summary>
 
 ```text
 async function addConversation(config: Config, messages: MemoryMessage[], sessionId: string): Promise<void> {
@@ -499,53 +606,37 @@ async function addConversation(config: Config, messages: MemoryMessage[], sessio
   // sees the same message shape it always has.
   const payload = messages.map(({ role, content, timestamp }) => ({ role, content, timestamp }));
   await spawnFileOk(config.cli, args, `${JSON.stringify(payload)}\n`);
+}
 ```
 
 </details>
 
-**依据 5 · 源码核查**：[plugins/deepseek-harness-plugin/src/index.ts:398-413](https://github.com/mindscale-noah/MindMemOS/blob/29c92af18c5ad0b670aca01e241db2db9533494c/plugins/deepseek-harness-plugin/src/index.ts#L398-L413)
+**依据 5 · 源码核查**：[plugins/deepseek-harness-plugin/src/mindmemos-cli.ts:19-27](https://github.com/mindscale-noah/MindMemOS/blob/29c92af18c5ad0b670aca01e241db2db9533494c/plugins/deepseek-harness-plugin/src/mindmemos-cli.ts#L19-L27)
 
-读取结果和写入参数的不同来源。
-
-<details>
-<summary>查看原文（16行）</summary>
-
-```text
-      if (call.tool === "read") {
-        const result = call.callId ? results.get(call.callId) : undefined;
-        if (result && !result.isError && result.content) {
-          candidates.set(key, { path, content: result.content, usage: strongestUsage(candidates.get(key)?.usage, "injected") });
-        }
-      } else if (call.tool === "write") {
-        const content = toolArgText(call.args, "content");
-        if (content) {
-          candidates.set(key, { path, content, usage: "modified" });
-        }
-      } else if (call.tool === "edit") {
-        const content = editedContent(candidates.get(key)?.content, call.args);
-        if (content) {
-          candidates.set(key, { path, content, usage: "modified" });
-        }
-      }
-```
-
-</details>
-
-**依据 6 · 源码核查**：[plugins/deepseek-harness-plugin/src/mindmemos-cli.ts:19-21](https://github.com/mindscale-noah/MindMemOS/blob/29c92af18c5ad0b670aca01e241db2db9533494c/plugins/deepseek-harness-plugin/src/mindmemos-cli.ts#L19-L21)
-
-写入忽略输出对象。
+写入只等进程退出
 
 ```text
 export async function spawnFileOk(command: string, args: string[], stdin?: string): Promise<void> {
   await spawnFile(command, args, stdin);
 }
+
+function spawnFile(command: string, args: string[], stdin?: string): Promise<SpawnResult> {
+  return new Promise((resolve, reject) => {
+    const child = spawn(command, args, {
+      stdio: ["pipe", "pipe", "pipe"],
+      // The MindMemOS CLI is Python. On Windows, Python encodes its standard
 ```
 
-**依据 7 · 源码核查**：[plugins/deepseek-harness-plugin/src/mindmemos-cli.ts:52-59](https://github.com/mindscale-noah/MindMemOS/blob/29c92af18c5ad0b670aca01e241db2db9533494c/plugins/deepseek-harness-plugin/src/mindmemos-cli.ts#L52-L59)
+**依据 6 · 源码核查**：[plugins/deepseek-harness-plugin/src/mindmemos-cli.ts:50-65](https://github.com/mindscale-noah/MindMemOS/blob/29c92af18c5ad0b670aca01e241db2db9533494c/plugins/deepseek-harness-plugin/src/mindmemos-cli.ts#L50-L65)
 
-退出码判定。
+以退出码判断结果
+
+<details>
+<summary>查看原文（16行）</summary>
 
 ```text
+    });
+
     child.on("error", reject);
     child.on("close", (code) => {
       if (code === 0) {
@@ -554,89 +645,42 @@ export async function spawnFileOk(command: string, args: string[], stdin?: strin
       }
       reject(new Error(`mindmemos exited with code ${code}: ${stderr || stdout}`.trim()));
     });
+
+    if (stdin !== undefined) {
+      child.stdin.end(stdin);
+    } else {
+      child.stdin.end();
+    }
 ```
 
-**依据 8 · 源码核查**：[plugins/deepseek-harness-plugin/cordis.patch.example.yml:23-25](https://github.com/mindscale-noah/MindMemOS/blob/29c92af18c5ad0b670aca01e241db2db9533494c/plugins/deepseek-harness-plugin/cordis.patch.example.yml#L23-L25)
+</details>
 
-示例异步配置。
+#### 缺口
 
-```text
-      config:
-        topK: 5
-        addMode: async
-```
+- 未观察后台完成与下一次查询间隔。
+  **影响**：紧接的下一轮可能读不到此前决定。
+  **进一步探讨**：记录退出、首次可检索和下一次请求时间，并单独核对技能字段。
 
 <a id="research-q03"></a>
 
 <a id="detail-section-13"></a>
 
-### Q03 · 如何限定试用和核对成本？
+### Q03 · 怎样判断自动交接值得保留？
 
-**研究主题**：场景与需求、效果与总成本、采用判断、新假设与验证
+**研究主题**：效果与总成本、采用判断、新假设与验证
 
 #### 完整回答
 
-已有隔离测试项目的开发者可以评估是否值得把常用交接约定放进自动检索。应用和会话参数参与查询与写入，用户参数可选，配置还允许覆盖会话标识。标识相同或缺少用户限制时不能凭本地窗口认定服务端一定隔离。建议先观察，尤其不要用真实工具输出测试外发边界。退出时撤销示例挂载并单独核查已存材料。
-
-可用两组相反的合成约定，在写入返回后分别记录首次查到原句的时间和跨项目误命中。试验将“进程完成”和“检索确认”分列，相比只显示完成日志，统计错误交接、查询费和人工复核时间。若误判没有下降或额外查询明显增加等待，就改用人工维护的规则文档。
+仅建议能使用虚构数据且已有专用 CLI 身份的维护者试用。安装和认证由操作者承担，每次有效查询启动进程并等待，子进程封装中未见超时，命中还会占模型上下文。写入失败只记警告，服务费和人工复查时间未知。若希望下一轮立即引用约定，可试验在上一轮显示写入已退出和已回读两个状态。与手工摘录及原插件对照，用相同约定发起紧邻两轮任务，统计命中、误引和等待。若回读提示不能减少漏引或耗时超过手工，就放弃这一改动。发现跨项目命中时停用挂载，核对远端已存内容，恢复人工摘要。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[plugins/deepseek-harness-plugin/src/index.ts:205-209](https://github.com/mindscale-noah/MindMemOS/blob/29c92af18c5ad0b670aca01e241db2db9533494c/plugins/deepseek-harness-plugin/src/index.ts#L205-L209)
+**依据 1 · 源码核查**：[plugins/deepseek-harness-plugin/src/mindmemos-cli.ts:23-67](https://github.com/mindscale-noah/MindMemOS/blob/29c92af18c5ad0b670aca01e241db2db9533494c/plugins/deepseek-harness-plugin/src/mindmemos-cli.ts#L23-L67)
 
-查询的用户条件可选。
-
-```text
-  args.push("--app-id", config.appId, "--session-id", sessionId);
-  if (config.userId) {
-    args.push("--user-id", config.userId);
-  }
-  return spawnFileJson<MemorySearchResult>(config.cli, args);
-```
-
-**依据 2 · 源码核查**：[plugins/deepseek-harness-plugin/src/index.ts:213-220](https://github.com/mindscale-noah/MindMemOS/blob/29c92af18c5ad0b670aca01e241db2db9533494c/plugins/deepseek-harness-plugin/src/index.ts#L213-L220)
-
-写入范围参数。
-
-```text
-  const args = ["memory", "add", "--messages-json-file", "-", "--json"];
-  args.push("--app-id", config.appId, "--session-id", sessionId);
-  if (config.addMode === "async") {
-    args.push("--async");
-  }
-  if (config.userId) {
-    args.push("--user-id", config.userId);
-  }
-```
-
-**依据 3 · 源码核查**：[plugins/deepseek-harness-plugin/src/index.ts:359-368](https://github.com/mindscale-noah/MindMemOS/blob/29c92af18c5ad0b670aca01e241db2db9533494c/plugins/deepseek-harness-plugin/src/index.ts#L359-L368)
-
-会话标识可覆盖。
+子进程等待关闭，读取标准流，无显式截止参数
 
 <details>
-<summary>查看原文（10行）</summary>
-
-```text
-/** Apply the config override or sanitize the harness session id for use as a CLI argument. */
-function resolveSessionId(config: Config, id: string): string {
-  return sanitizeSessionId(config.sessionId ?? id);
-}
-
-/** Strip control characters (notably NUL) so the value is safe as a CLI argument. */
-function sanitizeSessionId(value: string): string {
-  // eslint-disable-next-line no-control-regex
-  const cleaned = value.replace(/[\u0000-\u001f\u007f]/g, "");
-  return cleaned || "deepseek-harness:default";
-```
-
-</details>
-
-**依据 4 · 源码核查**：[plugins/deepseek-harness-plugin/src/mindmemos-cli.ts:23-33](https://github.com/mindscale-noah/MindMemOS/blob/29c92af18c5ad0b670aca01e241db2db9533494c/plugins/deepseek-harness-plugin/src/mindmemos-cli.ts#L23-L33)
-
-CLI 子进程与管道。
-
-<details>
-<summary>查看原文（11行）</summary>
+<summary>查看原文（45行）</summary>
 
 ```text
 function spawnFile(command: string, args: string[], stdin?: string): Promise<SpawnResult> {
@@ -650,14 +694,101 @@ function spawnFile(command: string, args: string[], stdin?: string): Promise<Spa
       // Force UTF-8 on all three streams so the `utf-8` decoding below and the
       // UTF-8 stdin round-trip correctly regardless of locale.
       env: {
+        ...process.env,
+        PYTHONIOENCODING: "utf-8",
+        PYTHONUTF8: "1",
+      },
+    });
+
+    let stdout = "";
+    let stderr = "";
+
+    child.stdout.setEncoding("utf-8");
+    child.stderr.setEncoding("utf-8");
+    child.stdout.on("data", (chunk: string) => {
+      stdout += chunk;
+    });
+    child.stderr.on("data", (chunk: string) => {
+      stderr += chunk;
+    });
+
+    child.on("error", reject);
+    child.on("close", (code) => {
+      if (code === 0) {
+        resolve({ stdout, stderr });
+        return;
+      }
+      reject(new Error(`mindmemos exited with code ${code}: ${stderr || stdout}`.trim()));
+    });
+
+    if (stdin !== undefined) {
+      child.stdin.end(stdin);
+    } else {
+      child.stdin.end();
+    }
+  });
+}
+```
+
+</details>
+
+**依据 2 · 源码核查**：[plugins/deepseek-harness-plugin/src/index.ts:133-151](https://github.com/mindscale-noah/MindMemOS/blob/29c92af18c5ad0b670aca01e241db2db9533494c/plugins/deepseek-harness-plugin/src/index.ts#L133-L151)
+
+同步等待搜索并增加消息
+
+<details>
+<summary>查看原文（19行）</summary>
+
+```text
+      try {
+        const sessionId = resolveSessionId(config, agentSessionId(agent));
+        const result = await searchMemories(config, query, sessionId);
+        const context = formatMemoryContext(result.memories ?? [], config.userId);
+        if (!context) {
+          return decision;
+        }
+
+        ctx.logger(name).info(
+          `recall hit ${result.memories?.length ?? 0} memories, injected ${context.length} chars`,
+        );
+        return {
+          kind: "enter",
+          messages: [
+            ...decision.messages,
+            createUserMessage({
+              content: [{ type: "text", text: context }],
+              source: {
+                kind: "plugin",
+```
+
+</details>
+
+**依据 3 · 源码核查**：[plugins/deepseek-harness-plugin/src/index.ts:180-189](https://github.com/mindscale-noah/MindMemOS/blob/29c92af18c5ad0b670aca01e241db2db9533494c/plugins/deepseek-harness-plugin/src/index.ts#L180-L189)
+
+写入回执仅记日志
+
+<details>
+<summary>查看原文（10行）</summary>
+
+```text
+    const sessionId = resolveSessionId(config, String(session.id));
+    void addConversation(config, messages, sessionId)
+      .then(() => {
+        ctx.logger(name).info(
+          `stored ${messages.length} message(s) from turn ${event.data.turn} (session_id=${sessionId})`,
+        );
+      })
+      .catch((error: unknown) => {
+        ctx.logger(name).warn(`memory add failed: ${errorMessage(error)}`);
+      });
 ```
 
 </details>
 
 #### 缺口
 
-- CLI 和远端项目的隔离与可检索时间未验证。
-  **影响**：不能确认跨会话交接的可靠性。
-  **进一步探讨**：在批准的独立测试项目做有明确归属的读回对照。
+- 缺少同一任务的成本和准确性对照。
+  **影响**：无法证明持续启用更省时。
+  **进一步探讨**：用固定约定和两个隔离身份比较手工与自动流程。
 
-[返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)
+[返回分类](../../views/categories/RESEARCH-KNOWLEDGE.md) · [返回首页](../../../README.md)
