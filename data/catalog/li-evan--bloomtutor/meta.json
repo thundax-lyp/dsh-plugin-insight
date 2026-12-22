@@ -1,0 +1,45 @@
+{
+    "repository": "Li-Evan/BloomTutor",
+    "repository_id": 1177971308,
+    "captured_at": "2026-12-22T03:19:54.695Z",
+    "window_start": "2026-11-22T03:19:54.695Z",
+    "stars": 385,
+    "pushed_at": "2026-12-02T13:20:53Z",
+    "issues": {
+        "open": 2,
+        "closed": 5,
+        "created_30d": 1,
+        "closed_30d": 0,
+        "updated_30d": 1
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-22T01:09:36.446Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "93e6e96218863496aeb8c5bd22a818369c82b345",
+        "blob_sha": "496517eacc89fd83e582b3a4e1d27d603a95fd00",
+        "errors_blob_sha": "4d143019e2a8a80a84cd3feafc91943012985115",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "bloomtutor-dsh",
+        "captured_at": "2026-12-22T03:19:54.695Z",
+        "window_start": "2026-11-22",
+        "window_end": "2026-12-21",
+        "downloads_30d": 1074,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-22:2026-12-21/bloomtutor-dsh",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-11-17T04:41:58.769Z",
+            "captured_at": "2026-12-22T03:19:54.695Z",
+            "source_url": "https://registry.npmjs.org/bloomtutor-dsh",
+            "error": null,
+            "latest_version": "0.1.0",
+            "latest_published_at": "2026-11-17T04:43:15.006Z",
+            "latest_error": null
+        }
+    }
+}

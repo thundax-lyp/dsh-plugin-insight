@@ -1,44 +1,49 @@
 {
     "repository": "dsh-market/dsh-market",
     "repository_id": 1333807290,
-    "captured_at": "2026-12-17T10:54:07.468Z",
-    "window_start": "2026-11-17T10:54:07.468Z",
-    "stars": 14955,
-    "pushed_at": "2026-12-17T06:54:36Z",
+    "captured_at": "2026-12-22T03:19:54.695Z",
+    "window_start": "2026-11-22T03:19:54.695Z",
+    "stars": 15225,
+    "pushed_at": null,
     "issues": {
-        "open": 31,
-        "closed": 718,
-        "created_30d": 107,
-        "closed_30d": 192,
-        "updated_30d": 218
+        "open": null,
+        "closed": null,
+        "created_30d": null,
+        "closed_30d": null,
+        "updated_30d": null
     },
-    "errors": [],
+    "errors": [
+        {
+            "target": "dsh-market/dsh-market",
+            "message": "GitHub request failed for repositories/1333807290: Get \"https://api.github.com/repositories/1333807290\": net/http: TLS handshake timeout"
+        }
+    ],
     "archived": false,
     "git_cache": {
-        "captured_at": "2026-12-17T10:35:41.342Z",
+        "captured_at": "2026-12-22T01:01:43.502Z",
         "source_repository": "thundax-lyp/dsh-plugin-meta",
         "path": "data/GIT-META.jsonl",
         "errors_path": "data/GIT-ERRORS.jsonl",
-        "commit_sha": "0b2e69adaa5e9fddef1a9efe5adb6db74502e568",
-        "blob_sha": "f479b24a8a5e8800f413e36245e470a339254fe0",
-        "errors_blob_sha": "37b576cb124fd655ca9c63eb3ca5944650bce95c",
+        "commit_sha": "93e6e96218863496aeb8c5bd22a818369c82b345",
+        "blob_sha": "496517eacc89fd83e582b3a4e1d27d603a95fd00",
+        "errors_blob_sha": "4d143019e2a8a80a84cd3feafc91943012985115",
         "latest_error": null
     },
     "npm": {
         "package_name": "dshmarket",
-        "captured_at": "2026-11-29T07:34:47.248Z",
-        "window_start": "2026-10-30",
-        "window_end": "2026-11-28",
-        "downloads_30d": 1215840,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-10-30:2026-11-28/dshmarket",
+        "captured_at": "2026-12-20T05:10:04.903Z",
+        "window_start": "2026-11-20",
+        "window_end": "2026-12-19",
+        "downloads_30d": 1128364,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-20:2026-12-19/dshmarket",
         "error": null,
         "publication": {
             "first_published_at": "2026-08-13T15:33:59.185Z",
-            "captured_at": "2026-11-29T07:34:47.248Z",
+            "captured_at": "2026-12-20T05:10:04.903Z",
             "source_url": "https://registry.npmjs.org/dshmarket",
             "error": null,
-            "latest_version": "1.85.1",
-            "latest_published_at": "2026-11-29T05:41:47.123Z",
+            "latest_version": "1.88.6",
+            "latest_published_at": "2026-12-19T20:13:05.600Z",
             "latest_error": null
         }
     }
