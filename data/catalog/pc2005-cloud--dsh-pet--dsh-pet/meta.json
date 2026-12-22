@@ -1,40 +1,45 @@
 {
     "repository": "PC2005-cloud/dsh-pet",
     "repository_id": 1333652151,
-    "captured_at": "2026-12-17T10:54:07.468Z",
-    "window_start": "2026-11-17T10:54:07.468Z",
-    "stars": 7285,
+    "captured_at": "2026-12-22T03:19:54.695Z",
+    "window_start": "2026-11-22T03:19:54.695Z",
+    "stars": 7368,
     "pushed_at": "2026-12-12T04:45:15Z",
     "issues": {
-        "open": 10,
-        "closed": 314,
-        "created_30d": 65,
+        "open": null,
+        "closed": 315,
+        "created_30d": 56,
         "closed_30d": 63,
-        "updated_30d": 74
+        "updated_30d": 79
     },
-    "errors": [],
+    "errors": [
+        {
+            "target": "open",
+            "message": "GitHub request failed for search/issues?q=repo%3APC2005-cloud%2Fdsh-pet%20is%3Aissue%20is%3Aopen&per_page=1: Get \"https://api.github.com/search/issues?q=repo%3APC2005-cloud%2Fdsh-pet%20is%3Aissue%20is%3Aopen&per_page=1\": net/http: TLS handshake timeout"
+        }
+    ],
     "archived": false,
     "git_cache": {
-        "captured_at": "2026-12-17T10:35:41.342Z",
+        "captured_at": "2026-12-22T01:01:43.502Z",
         "source_repository": "thundax-lyp/dsh-plugin-meta",
         "path": "data/GIT-META.jsonl",
         "errors_path": "data/GIT-ERRORS.jsonl",
-        "commit_sha": "0b2e69adaa5e9fddef1a9efe5adb6db74502e568",
-        "blob_sha": "f479b24a8a5e8800f413e36245e470a339254fe0",
-        "errors_blob_sha": "37b576cb124fd655ca9c63eb3ca5944650bce95c",
+        "commit_sha": "93e6e96218863496aeb8c5bd22a818369c82b345",
+        "blob_sha": "496517eacc89fd83e582b3a4e1d27d603a95fd00",
+        "errors_blob_sha": "4d143019e2a8a80a84cd3feafc91943012985115",
         "latest_error": null
     },
     "npm": {
         "package_name": "dsh-pet",
-        "captured_at": "2026-12-17T00:11:33.318Z",
-        "window_start": "2026-11-17",
-        "window_end": "2026-12-16",
-        "downloads_30d": 242718,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-11-17:2026-12-16/dsh-pet",
+        "captured_at": "2026-12-18T00:40:19.853Z",
+        "window_start": "2026-11-18",
+        "window_end": "2026-12-17",
+        "downloads_30d": 246105,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-18:2026-12-17/dsh-pet",
         "error": null,
         "publication": {
             "first_published_at": "2026-08-14T08:48:57.448Z",
-            "captured_at": "2026-12-17T00:11:33.318Z",
+            "captured_at": "2026-12-18T00:40:19.853Z",
             "source_url": "https://registry.npmjs.org/dsh-pet",
             "error": null,
             "latest_version": "0.4.14",

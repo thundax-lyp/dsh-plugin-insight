@@ -17,7 +17,7 @@
 | [AI Novel Writer for DeepSeek Harness](#plugin-1275436512-plugins-dsh-ai-novel-writer) | 在 DSH 小说工作台内读取创作项目，提出可由人工决定是否应用的变更。 | [Q04](../../plugins/ethanyoq--ai-novel-writer--plugins-dsh-ai-novel-writer/INSIGHT.md#research-q04) 仍建议观察，已有用户只在独立副本测人审与恢复。 |
 | [AI 小说创作助手](#plugin-1283022577-root) | 为 DSH 提供长篇小说规划、角色设定、续写、进度追踪与审稿技能。 | 从副本中选择顺序续写场景，逐一核实来源。 |
 | [AIGC Canvas](#plugin-1332164591-root) | DSH Host 通过模型工具得到媒体文件，再把文件和参考节点编排为独立会话的画布。 | 有重复素材小样的人员可先用内置替身核一张图。 |
-| [AiToEarn](#plugin-937970237-skills-dsh-plugin-aitoearn) | 在 DSH 中提供图文和短视频创作指引，连接 AiToEarn 查询发布渠道并发起分发。 | 仅试用只读查询。 |
+| [AiToEarn](#plugin-937970237-skills-dsh-plugin-aitoearn) | 在 DeepSeek Harness 中连接 AiToEarn，协助制作图文和短视频素材，并对接多平台发布及渠道任务查询。 | 在目标会话先查 list_channel_platforms，再用 list_channel_accounts 单独核实账号。 |
 | [Answer Me With HTML](#plugin-1401476500-root) | 将 Markdown 讲解稿生成可交互的单页 HTML。 | 先试重叠范围和打印版。 |
 | [AnyAudio](#plugin-1436514499-root) | 在 DSH 会话中生成旁白、音乐和音效，用可编辑时间轴审听与改稿，再导出音频或带声视频。 | [Q04](../../plugins/cloudoyx--any-audio/INSIGHT.md#research-q04) 边界内优先小样试用，验收保存工程、导出 WAV 与复改位置，必要时用保留的原始文件迁回已有 DAW。 |
 | [Atlas Cloud Skills](#plugin-1175716983-root) | 提供 Atlas Cloud 多媒体生成指南、视频提示技能和示例工作流。 | [Q04](../../plugins/atlascloudai--atlas-cloud-skills/INSIGHT.md#research-q04) 建议先核素材许可、服务政策和预算，使用非敏感小样；任务状态未知时保留 ID 回查，不盲目新提交。 |
@@ -125,10 +125,10 @@
 | [TongFlow](#plugin-1204369117-root) | 提供跨文本、图像、音频和视频的生成式工作流平台。 | 明确预算并以短样例逐节点验证；未知结果先查询供应商。 |
 | [VibeFather](#plugin-1434190323-root) | 在 DSH 内连接 VibeFather 模板服务，并提供选择模板和应用设计规范的本地 Agent Skill。 | 挑有明确用途许可的单页，在副本里只比较设计层。 |
 | [Vox Director](#plugin-1296647613-root) | 以主题和 beats 配置编排拼贴视频的图像、运动、旁白、音乐和字幕，并用 ffmpeg 合成。 | 先观察编排和回执边界，付费试验需先有明确预算/逐任务对账；源码检查不授权生成。 |
-| [Yugoo Design for DSH](#plugin-1392287958-packages-dsh) | 通过配置包装入网页设计套件、知识服务、设计面板与 Studio 创作入口。 | 只在空白项目检查一次生成与读回，不把命令通知当成完成凭据。 |
 | [书童 Pagekin](#plugin-1275436512-root) | 本地优先的长篇小说桌面写作工作区，覆盖设定、蓝图、写稿、审稿、修稿和定稿。 | 长篇作者先用非敏感一章及独立备份试用，核候选/合并/定稿待发布/导出完整链。 |
 | [催更姬](#plugin-1389035449-root) | 在 DSH 中编辑小说正文、规划情节并管理人物世界设定，支持按需查阅、版本历史与作品数据管理。 | 已有DSH且愿意维护人物和规划资料的长篇作者，可在新建副本库先试修订一章：核对维护ready、作品ID和revision，用唯一patch保存后回读正文及历史，再检查关联资料。 |
 | [公众号成稿台](#plugin-1455340527-root) | 在 DSH 中起草公众号文章、按段修改、核对检测报告并预览和复制排版。 | 先在样稿上比较保存前后的预览，确认最终正文与粘贴内容一致。 |
+| [千星奇域模拟器](#plugin-1383697697-root) | 在 DSH 会话中编辑 UI 和 Lua 工程、切换教学示例并查看试玩截图。 | 用独立测试工程先核对原标记，再改一处教学控件。 |
 | [大肥鱼的小说工坊](#plugin-1337043852-root) | 用阶段门禁、设定注入和版本归档管理连载小说 | [Q04](../../plugins/akira399--dsh-novel-writer/INSIGHT.md#research-q04) 先用虚构三章验证门禁、预算与导出。 |
 | [歸藏设计](#plugin-1439854729-root) | 在 DSH 里制作网页演示、图文卡和排版网页，登记作品并生成同风格下一份的提示。 | [Q04](../../plugins/op7418--dsh-guizang-design/INSIGHT.md#research-q04) 用合成副本对照两期，先备份旧草稿，试用不读取真实历史。 |
 | [毛颖](#plugin-1426480332-root) | 以本地文件维护连载的章纲、正文和伏笔账本，在 DSH 创作台审稿协作并导出作品。 | [Q04](../../plugins/lifangjin--dsh-maoying/INSIGHT.md#research-q04) 用有权试用的短篇及人工副本检查章节与账本。 |
@@ -223,15 +223,15 @@
 
 ## [AiToEarn](../../plugins/yikart--aitoearn--skills-dsh-plugin-aitoearn/INSIGHT.md)
 
-[![GitHub ★ 29,685](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=29%2C685&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/yikart/AiToEarn)
+[![GitHub ★ 30,803](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=30%2C803&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/yikart/AiToEarn)
 
-> **用途**：编辑在起草跨平台内容前，可以先在 DSH 核对所选站点列出的发布渠道。[Q01](../../plugins/yikart--aitoearn--skills-dsh-plugin-aitoearn/INSIGHT.md#research-q01)
+> **用途**：已有渠道的运营人员可在 DSH 准备一件样稿，并把最终素材地址和逐渠道任务状态交给审核人。[Q01](../../plugins/yikart--aitoearn--skills-dsh-plugin-aitoearn/INSIGHT.md#research-q01)
 
-> **亮点**：把内容操作指南和动态发现的工具放进同一会话，编辑可以边起草边查渠道。与手工维护工具清单相比，登录变化后可重新获取站点提供的工具和参数，实际分发仍依赖服务端。[Q01](../../plugins/yikart--aitoearn--skills-dsh-plugin-aitoearn/INSIGHT.md#research-q01) [Q02](../../plugins/yikart--aitoearn--skills-dsh-plugin-aitoearn/INSIGHT.md#research-q02)
+> **亮点**：把按内容任务编排的本地 Skill 与当前站点的 OAuth 工具接到同一 DSH profile。用户可用一套操作约定追踪素材任务与渠道记录，具体工具仍随站点和账号变化。[Q01](../../plugins/yikart--aitoearn--skills-dsh-plugin-aitoearn/INSIGHT.md#research-q01) [Q02](../../plugins/yikart--aitoearn--skills-dsh-plugin-aitoearn/INSIGHT.md#research-q02)
 
-> **思考**：工具显示就绪时，编辑究竟能确认什么？任务模式可能阻止执行，平台列表也只证明站点列出这些平台。即使拿到发布流程编号，入队失败的记录仍可能退回等待。[Q02](../../plugins/yikart--aitoearn--skills-dsh-plugin-aitoearn/INSIGHT.md#research-q02) [Q04](../../plugins/yikart--aitoearn--skills-dsh-plugin-aitoearn/INSIGHT.md#research-q04)
+> **思考**：命令行验证只要求发现诊断以外的工具，仍可能无法查询渠道。注册中途失败还会丢失旧工具。即便能创建发布流，排队和人工接力仍需逐渠道确认。[Q02](../../plugins/yikart--aitoearn--skills-dsh-plugin-aitoearn/INSIGHT.md#research-q02) [Q03](../../plugins/yikart--aitoearn--skills-dsh-plugin-aitoearn/INSIGHT.md#research-q03) [Q04](../../plugins/yikart--aitoearn--skills-dsh-plugin-aitoearn/INSIGHT.md#research-q04)
 
-> **建议**：可试验在注册中断时重新发现工具并限次重试，减少编辑反复登录的需要。若服务持续拒绝或旧权限残留，应停止重试并显式提示人工核对。[Q03](../../plugins/yikart--aitoearn--skills-dsh-plugin-aitoearn/INSIGHT.md#research-q03)
+> **建议**：可试验逐渠道证据回执，用现有任务 ID、记录状态及链接区分排队、人工交接和终态，并检查它会不会减少误判或重复提交。这个设计尚未验证。[Q06](../../plugins/yikart--aitoearn--skills-dsh-plugin-aitoearn/INSIGHT.md#research-q06)
 
 [查看完整分析](../../plugins/yikart--aitoearn--skills-dsh-plugin-aitoearn/INSIGHT.md) · [返回表格](#category-index)
 
@@ -1947,22 +1947,6 @@
 
 [查看完整分析](../../plugins/alisa0808--vox-director/INSIGHT.md) · [返回表格](#category-index)
 
-<a id="plugin-1392287958-packages-dsh"></a>
-
-## [Yugoo Design for DSH](../../plugins/alibaba-damo-academy--yugoo-design--packages-dsh/INSIGHT.md)
-
-[![GitHub ★ 153](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=153&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/alibaba-damo-academy/yugoo-design) [![npm 30d 3,677](https://img.shields.io/static/v1?label=npm+30d&message=3%2C677&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@yugoo-design/dsh-design-system-dsh) [![最新发布 2026-11-18](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-18&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@yugoo-design/dsh-design-system-dsh)
-
-> **用途**：网页团队可以在 DSH 中组织设计迭代，并核对交接文件的来源。[Q04](../../plugins/alibaba-damo-academy--yugoo-design--packages-dsh/INSIGHT.md#research-q04)
-
-> **亮点**：一份补丁同时给出设计套件、会话面板和执行预算，降低逐项找配置的负担。[Q01](../../plugins/alibaba-damo-academy--yugoo-design--packages-dsh/INSIGHT.md#research-q01)
-
-> **思考**：保存后仍可能缺少文件来源回执，设计清晰度也可能尚未评估。[Q03](../../plugins/alibaba-damo-academy--yugoo-design--packages-dsh/INSIGHT.md#research-q03)
-
-> **建议**：可分别展示发布、文件认证和评审状态，观察是否少把保存当成验收。[Q04](../../plugins/alibaba-damo-academy--yugoo-design--packages-dsh/INSIGHT.md#research-q04)
-
-[查看完整分析](../../plugins/alibaba-damo-academy--yugoo-design--packages-dsh/INSIGHT.md) · [返回表格](#category-index)
-
 <a id="plugin-1275436512-root"></a>
 
 ## [书童 Pagekin](../../plugins/ethanyoq--ai-novel-writer/INSIGHT.md)
@@ -2010,6 +1994,22 @@
 > **建议**：可把保存、检测和复制时间放在一起，检验能否减少交错版本。[Q04](../../plugins/lqshow--dsh-wechat-studio/INSIGHT.md#research-q04)
 
 [查看完整分析](../../plugins/lqshow--dsh-wechat-studio/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1383697697-root"></a>
+
+## [千星奇域模拟器](../../plugins/duduk233--miliastra-beyond-simulator/INSIGHT.md)
+
+[![GitHub ★ 118](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=118&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/duduk233/miliastra-beyond-simulator)
+
+> **用途**：创作者在同一会话往返示例与原工程，核对控件和试玩画面。
+
+> **亮点**：同一会话保留教学和原工程两份状态，工具随当前副本切换，减少手工交接。[Q01](../../plugins/duduk233--miliastra-beyond-simulator/INSIGHT.md#research-q01)
+
+> **思考**：内存状态可能清退，截图也依赖附件服务。可切回不等于已经保存。[Q03](../../plugins/duduk233--miliastra-beyond-simulator/INSIGHT.md#research-q03)
+
+> **建议**：把副本归属加到截图说明或能减少串图，需配对对照。[Q05](../../plugins/duduk233--miliastra-beyond-simulator/INSIGHT.md#research-q05)
+
+[查看完整分析](../../plugins/duduk233--miliastra-beyond-simulator/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1337043852-root"></a>
 
@@ -2159,4 +2159,4 @@
 
 ## 更新时间
 
-2026-12-17
+2026-12-22

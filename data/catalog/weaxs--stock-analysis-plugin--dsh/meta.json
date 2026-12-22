@@ -1,0 +1,45 @@
+{
+    "repository": "Weaxs/stock-analysis-plugin",
+    "repository_id": 1238532570,
+    "captured_at": "2026-12-22T03:19:54.695Z",
+    "window_start": "2026-11-22T03:19:54.695Z",
+    "stars": 122,
+    "pushed_at": "2026-12-19T18:43:08Z",
+    "issues": {
+        "open": 2,
+        "closed": 36,
+        "created_30d": 16,
+        "closed_30d": 15,
+        "updated_30d": 16
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-22T01:01:43.502Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "93e6e96218863496aeb8c5bd22a818369c82b345",
+        "blob_sha": "496517eacc89fd83e582b3a4e1d27d603a95fd00",
+        "errors_blob_sha": "4d143019e2a8a80a84cd3feafc91943012985115",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "@weaxs/dsh-stock-analysis",
+        "captured_at": "2026-12-22T02:42:03.762Z",
+        "window_start": "2026-11-22",
+        "window_end": "2026-12-21",
+        "downloads_30d": 2986,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-22:2026-12-21/%40weaxs%2Fdsh-stock-analysis",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-08-18T10:36:51.598Z",
+            "captured_at": "2026-12-22T02:42:03.762Z",
+            "source_url": "https://registry.npmjs.org/%40weaxs%2Fdsh-stock-analysis",
+            "error": null,
+            "latest_version": "0.2.21",
+            "latest_published_at": "2026-12-19T19:05:19.147Z",
+            "latest_error": null
+        }
+    }
+}

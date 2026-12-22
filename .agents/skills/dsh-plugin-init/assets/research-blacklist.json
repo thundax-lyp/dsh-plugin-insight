@@ -463,8 +463,34 @@
     {
         "id": "github:1456329059:root",
         "repository": "omnimux-ai/omnimux-client",
-        "revision": "5bc82d5f88099282a5786c8e4fa432382b4b5717",
-        "reason": "根包仅负责客户端构建和检查，实际挂载由 plugins/plugins/omnimux 的 cordis.patch.yml 插入，src/host/apply.js 提供 identity。按独立子组件纳入后续输入。",
+        "revision": "da9b010eb3f57181cbb2bc32a5317f83473ac545",
+        "reason": "根包是私有 pnpm 工作区，未声明 DSH 入口。工作台插件 omnimux 和工作流插件 omnimux-workflow 均由各自子包挂载。工作流、剪辑及市场已有独立 INPUT，工作台主插件可补入后续输入。",
         "component_path": "plugins/plugins/omnimux"
+    },
+    {
+        "id": "github:1014729376:root",
+        "repository": "MemTensor/MemOS",
+        "revision": "6c63b6eb8c0345c3075d00014899736b527d9073",
+        "reason": "根是 MemoryOS Python 工程，不含根 package.json。实际本地插件的独立身份 github:1014729376:apps-memos-local-plugin 已在同轮 INPUT，不能将子包研究归给根。云插件另有独立包名。",
+        "component_path": "apps/memos-local-plugin"
+    },
+    {
+        "id": "github:1187455604:root",
+        "repository": "sesori-ai/sesori_apps_monorepo",
+        "revision": "6bc71ca9bf81bde9f529c600c2b6af6a9627562c",
+        "reason": "根仓是 Sesori 客户端与 Bridge。已核对 Git 全部 package.json 和 cordis.patch 文件路径，未发现 DSH 挂载。DeepSeek 部分是依赖 Sesori 运行时的 Dart 插件，另调外仓 ACP 适配器。"
+    },
+    {
+        "id": "github:1468587428:root",
+        "repository": "EveningStudy/verre",
+        "revision": "b8abadec4993811984d95bdfaed6cdb54a57e5d1",
+        "reason": "Verre 是外部桌面客户端，通过 ACP 启动 DSH。检查全仓 582 个跟踪文件，唯一 package.json 为 apps/web 私有前端，无补丁或 profile 内加载的 DSH 插件模块。"
+    },
+    {
+        "id": "github:1477781781:root",
+        "repository": "bekov001/dsh-android",
+        "revision": "dc7f3c6dc6c1f36bd05298c4689006cd3274b2fd",
+        "reason": "根是 Android 客户端项目，固定树唯一包清单与补丁位于 host/dsh-ping。该子包独立注册通知工具与会话投影，需按子组件身份建档。",
+        "component_path": "host/dsh-ping"
     }
 ]

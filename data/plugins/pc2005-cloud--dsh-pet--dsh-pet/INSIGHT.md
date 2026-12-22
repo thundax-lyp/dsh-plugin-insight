@@ -1,18 +1,18 @@
-# DSH Pet
+# dsh-pet
 
 [返回分类](../../views/categories/PERSONAL-PRODUCTIVITY.md) · [返回首页](../../../README.md)
 
 源码版本：[41adc39](https://github.com/PC2005-cloud/dsh-pet/tree/41adc398ee51c7cd966e01f8d97a906c7a363199/dsh-pet)
 
 <!-- BEGIN META -->
-[![GitHub ★ 7,285](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=7%2C285&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/PC2005-cloud/dsh-pet) [![npm 30d 242,718](https://img.shields.io/static/v1?label=npm+30d&message=242%2C718&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-pet) [![最新发布 2026-12-12](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-12&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-pet)
+[![GitHub ★ 7,368](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=7%2C368&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/PC2005-cloud/dsh-pet) [![npm 30d 246,105](https://img.shields.io/static/v1?label=npm+30d&message=246%2C105&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-pet) [![最新发布 2026-12-12](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-12&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-pet)
 <!-- END META -->
 
-> **功能**：在 DSH 中提供桌宠陪伴、工作状态提醒与聊天入口。
+> **功能**：在 DSH 网页和桌面展示宠物，联动会话状态、待办、聊天和余额查询。
 
-> **亮点**：通知保留了触发会话的标识。用户不必仅凭完成文案猜测该打开哪个任务。[Q01](#research-q01)
+> **亮点**：审批携带来源，用户可从提示回到相关会话。完成状态延迟检查活动任务，有助于区分轮次结束与任务结束。[Q01](#research-q01) [Q02](#research-q02)
 
-> **主要限制**：桌面启动进程成功后，用户看到的仍可能是原窗口或其他会话。通知单槽也不能保证逐条送达。[Q02](#research-q02)
+> **主要限制**：进程启动无法证明焦点正确，提醒状态写入也无法确认用户已看到气泡。[Q02](#research-q02) [Q03](#research-q03)
 
 **本文目录**
 
@@ -26,10 +26,10 @@
 - [2 未来设计假设（未验证）](#detail-section-8)
 - [3 辅助信息](#detail-section-9)
 - [4 研究问题与完整回答](#detail-section-10)
-  - [Q01 · 通知比普通提醒多带来什么？](#detail-section-11)
-  - [Q02 · 唤起成功能否证明导航完成？](#detail-section-12)
-  - [Q03 · 新笔记接线如何改变采用和退出？](#detail-section-13)
-  - [Q04 · 怎样检验误跳？](#detail-section-14)
+  - [Q01 · 用户在别的窗口工作时如何找回待审批的会话？](#detail-section-11)
+  - [Q02 · 任务结束和窗口唤起分别能证明什么？](#detail-section-12)
+  - [Q03 · 待办提醒和宠物聊天分别需要什么投入？](#detail-section-13)
+  - [Q04 · 怎样验证回到正确会话比窗口弹出更有用？](#detail-section-14)
 
 <a id="detail-section-1"></a>
 
@@ -39,9 +39,9 @@
 
 ### 1.1 用途与适用场景
 
-> **用途**：同时跑多个任务时，用户可从桌宠通知请求回到触发提醒的会话。[Q01](#research-q01)
+> **用途**：并行任务中的用户可借宠物提醒找回需要回复的会话。[Q01](#research-q01)
 
-直接查看会话列表能核对全部任务，但需要主动切回。
+人工逐个查看标签能直接核实待办，代价是频繁切换。
 
 <a id="detail-section-3"></a>
 
@@ -51,60 +51,63 @@
 
 | 能力 | 主要用途 | 使用条件与边界 |
 | --- | --- | --- |
-| 会话提醒 | 请求回到目标会话 | 需要系统权限与导航服务 |
+| 会话提示 | 定位审批 | 受自动化静默影响 |
+| 待办提醒 | 到期显示气泡 | 需要在线端与可用宠物 |
+| 聊天和余额命令 | 按需交互 | 相关模型和凭据需配置 |
+| 桌面唤起 | 请求显示宿主 | 无法确认实际焦点 |
 
 #### 启动与依赖
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
 | --- | --- | --- | --- |
-| Node ≥22.12.0 和匹配 DSH | 必需 | 运行宿主 | 清单列 0.2.2-alpha.2、rc.1、rc.5，其他组合未知 |
-| 系统通知授权 | 弹窗必需 | 显示提醒 | 不创建通知 |
-| uiWorkspace | 跳转必需 | 打开会话 | 可能只聚焦 |
+| DSH 服务与加载器 | 必需 | 挂载两端 | 无法显示会话联动 |
+| 活动客户端 | 待办必需 | 接收气泡 | 跳过该次检查 |
+| 可用模型 | 聊天需要 | 生成宠物回复 | 聊天失败 |
 
 #### 启动步骤
 
 | 步骤 | 执行者与动作 | 成功判据或失败处理 |
 | --- | --- | --- |
-| 准备 | 用户启用测试配置 | 核对通知权限 |
-| 触发 | 让两个无敏感任务交错完成 | 检查弹窗归属 |
-| 验收 | 点击后检查前台和会话 | 错跳时手动查看列表 |
+| 准备 | 用户核对网页插件与测试会话 | 确认覆盖层可见 |
+| 验证 | 用户点击模拟审批 | 核对会话与工具名称 |
+| 退出 | 用户关闭提示并停用助手 | 改用宿主列表 |
 
 #### 成本
 
 | 阶段 | 现金与资源成本 | 人工与时间投入 | 已知条件与未知项 |
 | --- | --- | --- | --- |
-| 首次使用 | 宿主安装资源 | 配置权限 | 耗时未知 |
-| 持续使用 | 轮询与桌面资源 | 核对通知 | 占用未知 |
-| 失败恢复 | 日志与本地存储 | 手查任务和残留 | 退出成本未知 |
+| 首次 | 助手下载与存储量未知 | 配置显示和通知 | 平台兼容待测 |
+| 持续 | 常驻资源与模型费用未知 | 处理提示及聊天历史 | 干扰程度待测 |
+| 恢复 | 重新加载消耗未测 | 人工查找会话 | 聚焦可能失败 |
 
 #### 效果
 
 | 效果项 | 当前证据支持 | 尚不能确定 |
 | --- | --- | --- |
-| 定位 | 标识透传至导航 | 实际命中率 |
-| 唤起 | 请求系统启动 | 窗口是否前置 |
+| 审批定位 | 通知携带来源 | 真实落点 |
+| 待办 | 在线时尝试写气泡 | 是否阅读 |
 
-> **思考**：桌面启动进程成功后，用户看到的仍可能是原窗口或其他会话。通知单槽也不能保证逐条送达。[Q02](#research-q02)
+> **思考**：进程启动无法证明焦点正确，提醒状态写入也无法确认用户已看到气泡。[Q02](#research-q02) [Q03](#research-q03)
 
 <a id="detail-section-4"></a>
 
 ### 1.3 工程亮点
 
-> **亮点**：通知保留了触发会话的标识。用户不必仅凭完成文案猜测该打开哪个任务。[Q01](#research-q01)
+> **亮点**：审批携带来源，用户可从提示回到相关会话。完成状态延迟检查活动任务，有助于区分轮次结束与任务结束。[Q01](#research-q01) [Q02](#research-q02)
 
-导航缺失时仍尝试聚焦，两个结果应分别验证。
+延迟判定结合代际检查，可避免旧事件覆盖新活动；查询异常仍放行是可靠性边界。[Q02](#research-q02)
 
 <a id="detail-section-5"></a>
 
 ### 1.4 主要限制
 
-桌面启动进程成功后，用户看到的仍可能是原窗口或其他会话。通知单槽也不能保证逐条送达。[Q02](#research-q02)
+进程启动无法证明焦点正确，提醒状态写入也无法确认用户已看到气泡。[Q02](#research-q02) [Q03](#research-q03)
 
 <a id="detail-section-6"></a>
 
 ### 1.5 使用建议
 
-只试非敏感通知，检查控制台输出，漏接或误跳时关提醒并回会话列表。[Q03](#research-q03)
+建议观察。在两个模拟会话中验证导航和通知范围，出现误跳或漏报时停用提醒并回到宿主清单。[Q04](#research-q04)
 
 <a id="detail-section-7"></a>
 
@@ -112,12 +115,12 @@
 
 **核查状态**：已检查源码。
 
-源码支持导航请求，前台结果及短队列效果未知。
+源码覆盖桌宠双端入口、通知、待办和聊天写回。未执行插件。 点击后比对工作区会话标识或可减少误跳，若误跳未降则放弃。[Q04](#research-q04)
 
-- 已检查：作者 README、包清单、源码路径 dsh-pet/package.json、dsh-pet/cordis.patch.yml、dsh-pet/src/host/index.ts、dsh-pet/src/host/plugin/session-watch.ts、dsh-pet/src/host/plugin/session-notify.ts、dsh-pet/src/client/pet/multi.ts、dsh-pet/src/client/notify.ts、dsh-pet/src/client/app.ts、dsh-pet/src/host/routes/reveal.ts、dsh-pet/src/host/reveal.ts、dsh-pet/src/host/routes/notes.ts、dsh-pet/src/host/note/store.ts 及固定范围 inventory；组件：dsh-pet。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 dsh-pet/package.json、dsh-pet/cordis.patch.yml、dsh-pet/tsdown.config.mjs、dsh-pet/src/host/index.ts、dsh-pet/src/host/plugin/session-watch.ts、dsh-pet/src/host/notify-events.ts、dsh-pet/src/client/app.ts、dsh-pet/src/client/notify.ts、dsh-pet/src/host/plugin/completion-settle.ts、dsh-pet/src/shared/focus.ts、dsh-pet/src/host/reveal.ts、dsh-pet/src/client/index.ts、dsh-pet/src/host/plugin/todo-reminders.ts、dsh-pet/src/host/plugin/chat-memory.ts 及固定范围 inventory；组件：dsh-pet。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
-- 边界：未核实真实系统权限、聊天与天气服务或笔记全流程。
-- 下一步：按事件到达顺序对照目标会话、前台窗口与失效提醒。
+- 边界：源码覆盖桌宠双端入口、通知、待办和聊天写回。未执行插件。
+- 下一步：分别记录窗口激活、目标会话和最终审批。
 
 **分析版本**
 
@@ -131,9 +134,9 @@
 
 <a id="innovation"></a>
 
-可试验短时保留待处理会话，并按真实前台和目标会话共同确认，检查是否减少漏接。[Q04](#research-q04)
+点击后比对工作区会话标识或可减少误跳，若误跳未降则放弃。[Q04](#research-q04)
 
-按事件到达顺序对照目标会话、前台窗口与失效提醒。
+分别记录窗口激活、目标会话和最终审批。
 
 <a id="detail-section-9"></a>
 
@@ -159,75 +162,91 @@
 
 **活跃度**
 
-[![Issue 未关闭 10](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=10&color=737b86&logo=github)](https://github.com/PC2005-cloud/dsh-pet/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 65](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=65&color=737b86&logo=github)](https://github.com/PC2005-cloud/dsh-pet/issues?q=is%3Aissue+created%3A2026-11-17T10%3A54%3A07.468Z..2026-12-17T10%3A54%3A07.468Z) [![近30天关闭 63](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=63&color=737b86&logo=github)](https://github.com/PC2005-cloud/dsh-pet/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-17T10%3A54%3A07.468Z..2026-12-17T10%3A54%3A07.468Z)
+[![近30天新建 56](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=56&color=737b86&logo=github)](https://github.com/PC2005-cloud/dsh-pet/issues?q=is%3Aissue+created%3A2026-11-22T03%3A19%3A54.695Z..2026-12-22T03%3A19%3A54.695Z) [![近30天关闭 63](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=63&color=737b86&logo=github)](https://github.com/PC2005-cloud/dsh-pet/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-22T03%3A19%3A54.695Z..2026-12-22T03%3A19%3A54.695Z)
 
+暂未获取：Issue 未关闭。
 
-
-统计日期：2026-12-17。
+统计日期：2026-12-22。
 
 <a id="detail-section-10"></a>
 
 ## 4 研究问题与完整回答
 
-**插件研究总目标**：判断多会话用户离开 DSH 后能否通过桌宠提醒回到正确会话。
+**插件研究总目标**：桌宠提示能否帮助用户准确找回待办会话？
 
 <a id="research-q01"></a>
 
 <a id="detail-section-11"></a>
 
-### Q01 · 通知比普通提醒多带来什么？
+### Q01 · 用户在别的窗口工作时如何找回待审批的会话？
 
-**研究主题**：场景与需求、贡献与相对优势、功能与机制
+**研究主题**：场景与需求、功能与机制、贡献与相对优势
 
 #### 完整回答
 
-同时跟进两段任务的用户离开页面时，普通完成提示仍要靠人回忆任务归属。桌宠在监听会话事件时过滤静默轮，按事件决定延后完成通知或构造带会话标识的帧，写入通知区。客户端消费单槽状态，把标识传给通知点击处理。这样可从一次提醒请求返回目标会话，但连续变化可能在读取前覆盖，不能替代逐条任务清单。关闭开关、页面活跃且不允许打扰、权限未获准或通知构造失败都可能没有弹窗。合格提醒应在实测中同时匹配事件与目标，不能只数弹窗。
+并行跑多个任务的开发者通常要逐个回看 DSH 标签。子包的宿主模块监听会话事件，把审批的工具名、原因以及可识别的会话标识装进通知，客户端将通知交给提示层，点击可请求工作区打开对应会话。用户仍须在宿主确认审批内容。来源明确的子代理和静默自动化轮次可能不发通知，因此不能把它当作所有任务的审批清单。与固定时间回看相比，增量在于从提醒直接定位原会话。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[dsh-pet/package.json:114-129](https://github.com/PC2005-cloud/dsh-pet/blob/41adc398ee51c7cd966e01f8d97a906c7a363199/dsh-pet/package.json#L114-L129)
+**依据 1 · 源码核查**：[dsh-pet/package.json:2-5](https://github.com/PC2005-cloud/dsh-pet/blob/41adc398ee51c7cd966e01f8d97a906c7a363199/dsh-pet/package.json#L2-L5)
 
-声明宿主与客户端。
-
-<details>
-<summary>查看原文（16行）</summary>
+桌宠用途
 
 ```text
-  "dsh": {
-    "bundle": {
-      "patch": "./cordis.patch.yml"
-    },
-    "compatibility": {
-      "dshReleases": {
-        "0.2.2-alpha.2": "compatible",
-        "0.2.2-rc.1": "compatible",
-        "0.2.2-rc.5": "compatible"
-      }
-    },
-    "client": {
-      "inject": [
-        "@deepseek-ai/dsh-client-connection"
-      ],
-      "platform": "web"
+  "name": "dsh-pet",
+  "version": "0.4.14",
+  "description": "吃白饭的蓝色大肥鱼，赖在 DeepSeek Harness 里不走了。平时爱玩魔方、爱吃各种零食、偶尔打个盹，闲不住就在桌面上溜达两圈，被你拖来甩去也照旧赖着；你忙起来它跟着忙前忙后，也会帮你打理余额钱包，闲下来爱碎碎念，还乐意陪你唠两句。",
+  "icon": "assets/logo.png",
 ```
 
-</details>
+**依据 2 · 源码核查**：[dsh-pet/cordis.patch.yml:23-25](https://github.com/PC2005-cloud/dsh-pet/blob/41adc398ee51c7cd966e01f8d97a906c7a363199/dsh-pet/cordis.patch.yml#L23-L25)
 
-**依据 2 · 源码核查**：[dsh-pet/cordis.patch.yml:24-25](https://github.com/PC2005-cloud/dsh-pet/blob/41adc398ee51c7cd966e01f8d97a906c7a363199/dsh-pet/cordis.patch.yml#L24-L25)
-
-注册插件。
+挂载子包
 
 ```text
+- insert:
     - id: dsh-pet
       name: 'dsh-pet'             # 模块名：解析到 lib/index.js
 ```
 
-**依据 3 · 源码核查**：[dsh-pet/src/host/index.ts:231-242](https://github.com/PC2005-cloud/dsh-pet/blob/41adc398ee51c7cd966e01f8d97a906c7a363199/dsh-pet/src/host/index.ts#L231-L242)
+**依据 3 · 源码核查**：[dsh-pet/tsdown.config.mjs:38-57](https://github.com/PC2005-cloud/dsh-pet/blob/41adc398ee51c7cd966e01f8d97a906c7a363199/dsh-pet/tsdown.config.mjs#L38-L57)
 
-监听接线。
+宿主和网页构建映射
 
 <details>
-<summary>查看原文（12行）</summary>
+<summary>查看原文（20行）</summary>
+
+```text
+    ...shared,
+    entry: {
+      client: 'src/client/index.ts',
+    },
+    external: [/^@deepseek-ai\//, /^@electron\//, /^node:/],
+    // 浏览器半侧必须能被**重复执行**：DSH 把 lib/client.js 当经典脚本加载，而 bundle
+    // 重建后（HMR 换 rev）或 combo 请求重试时，同一个文件会在同一页面里再执行一次。
+    // 经典脚本的顶层 const/let/function 落在页面的全局词法作用域，第二次解析直接
+    // SyntaxError（Identifier 'PET_DISPLAYS' has already been declared），entry 激活
+    // 失败 → 桌宠 overlay 与设置页插槽都不注册，只能刷新才恢复。因此整份产物包一层
+    // IIFE，让所有模块体声明留在函数作用域内；前导 ';' 抵消 combo 拼接（多个插件
+    // bundle 连成一个脚本）时的 ASI 歧义。
+    outputOptions: { banner: ';(()=>{', footer: '})();' },
+  },
+  {
+    ...shared,
+    // 宿主半侧保持 ESM（由 DSH 的 Loader import），绝不能包 IIFE。
+    entry: {
+      index: 'src/host/index.ts',
+    },
+```
+
+</details>
+
+**依据 4 · 源码核查**：[dsh-pet/src/host/index.ts:231-250](https://github.com/PC2005-cloud/dsh-pet/blob/41adc398ee51c7cd966e01f8d97a906c7a363199/dsh-pet/src/host/index.ts#L231-L250)
+
+注册会话观察与余额命令
+
+<details>
+<summary>查看原文（20行）</summary>
 
 ```text
   registerHttpRoute(ctx, httpRoute.handlePetRoute);
@@ -242,19 +261,26 @@
     publishWorkStatus,
     pushNotifyFrame,
     scheduleCompletionNotify,
+    scheduleTerminalCleanup,
+    terminalTimers,
+    toolsInFlight,
+    turnFlags,
+    workStatus,
+  });
+
+  registerBalanceCommand({ ctx, effectivePetList, refreshBalance, sleep, sleepRefusalText });
 ```
 
 </details>
 
-**依据 4 · 源码核查**：[dsh-pet/src/host/plugin/session-watch.ts:317-344](https://github.com/PC2005-cloud/dsh-pet/blob/41adc398ee51c7cd966e01f8d97a906c7a363199/dsh-pet/src/host/plugin/session-watch.ts#L317-L344)
+**依据 5 · 源码核查**：[dsh-pet/src/host/plugin/session-watch.ts:318-344](https://github.com/PC2005-cloud/dsh-pet/blob/41adc398ee51c7cd966e01f8d97a906c7a363199/dsh-pet/src/host/plugin/session-watch.ts#L318-L344)
 
-筛选并携带会话身份。
+筛选事件并附加会话标识
 
 <details>
-<summary>查看原文（28行）</summary>
+<summary>查看原文（27行）</summary>
 
 ```text
-    const sessionDispose = ctx.on(
       'session/event',
       // eslint-disable-next-line @typescript-eslint/no-explicit-any -- session/event 载荷无公开类型，any 只用于接收，函数内立刻交给 shouldNotifySession / reduceNotifyFrame 推导
       (session: any, event: any) => {
@@ -286,91 +312,23 @@
 
 </details>
 
-**依据 5 · 源码核查**：[dsh-pet/src/host/plugin/session-notify.ts:37-39](https://github.com/PC2005-cloud/dsh-pet/blob/41adc398ee51c7cd966e01f8d97a906c7a363199/dsh-pet/src/host/plugin/session-notify.ts#L37-L39)
+**依据 6 · 源码核查**：[dsh-pet/src/host/notify-events.ts:164-170](https://github.com/PC2005-cloud/dsh-pet/blob/41adc398ee51c7cd966e01f8d97a906c7a363199/dsh-pet/src/host/notify-events.ts#L164-L170)
 
-写入通知区。
-
-```text
-  const pushNotifyFrame = (frame: HostNotifyFrame): void => {
-    state.writeSection('notify', frame);
-  };
-```
-
-**依据 6 · 源码核查**：[dsh-pet/src/client/pet/multi.ts:254-257](https://github.com/PC2005-cloud/dsh-pet/blob/41adc398ee51c7cd966e01f8d97a906c7a363199/dsh-pet/src/client/pet/multi.ts#L254-L257)
-
-按单槽处理。
+审批事件生成通知
 
 ```text
-          case 'notify':
-            // 系统通知：单槽，由 host 决定保留哪一条，内部有开关与权限门。
-            notifyFromFrame(leaf.data);
-            return;
+    case 'approval/asked': {
+      const data = event.data ?? {};
+      return {
+        type: 'approval/requested',
+        ...(typeof data.toolName === 'string' && data.toolName ? { toolName: data.toolName } : {}),
+        ...(typeof data.reason === 'string' && data.reason ? { reason: data.reason } : {}),
+      };
 ```
 
-**依据 7 · 源码核查**：[dsh-pet/src/client/notify.ts:156-169](https://github.com/PC2005-cloud/dsh-pet/blob/41adc398ee51c7cd966e01f8d97a906c7a363199/dsh-pet/src/client/notify.ts#L156-L169)
+**依据 7 · 源码核查**：[dsh-pet/src/client/app.ts:101-109](https://github.com/PC2005-cloud/dsh-pet/blob/41adc398ee51c7cd966e01f8d97a906c7a363199/dsh-pet/src/client/app.ts#L101-L109)
 
-显示前的权限和焦点条件。
-
-<details>
-<summary>查看原文（14行）</summary>
-
-```text
-  if (!notifyEnabled) return;
-  // 开关关着时维持「聚焦不打扰」；打开后照常弹，不再看页面是否活跃。
-  if (!shouldRemind(notifyWhenFocused, isPageActive())) return;
-  if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
-  console.log('[dsh-pet] 【弹窗】' + title + (body ? '：' + body : ''));
-  try {
-    const opts: NotificationOptions = {};
-    if (body) opts.body = clip(body);
-    if (icon) opts.icon = icon;
-    // 点击行为与真实事件通知共用 wireNotificationClick；图标加载失败只降级为无图标，不会关闭弹窗。
-    const n = new Notification(title, opts);
-    wireNotificationClick(n, sessionId);
-  } catch {
-    /* 个别桌面壳在构造时抛错：忽略，不打断业务。 */
-```
-
-</details>
-
-**依据 8 · 源码核查**：[dsh-pet/src/client/notify.ts:174-181](https://github.com/PC2005-cloud/dsh-pet/blob/41adc398ee51c7cd966e01f8d97a906c7a363199/dsh-pet/src/client/notify.ts#L174-L181)
-
-传递标识。
-
-```text
- * 帧 → toast 并发出；未知帧静默跳过，帧里的 sessionId 一并透传给点击行为。
- * 标题优先用会话名：同一个宿主上可以并行跑多条会话，通知里必须能认出是哪一条回来了。
- */
-function toastFrame(frame: NotifyFrame): void {
-  const sessionId = typeof frame.sessionId === 'string' ? frame.sessionId : undefined;
-  const t = frameToToast(frame, sessionTitleFrom(sessionNavigator, sessionId));
-  if (!t) return;
-  toast(t.title, t.body, PIC(t.icon), sessionId);
-```
-
-#### 缺口
-
-- 相邻事件间隔与丢失比例未测。
-  **影响**：不能用于必须送达的提醒。
-  **进一步探讨**：用两会话按不同间隔交错完成，比对事件与点击记录。
-
-<a id="research-q02"></a>
-
-<a id="detail-section-12"></a>
-
-### Q02 · 唤起成功能否证明导航完成？
-
-**研究主题**：工程质量与复用、缺陷与关键质疑
-
-#### 完整回答
-
-导航和窗口激活彼此独立。点击先请求 uiWorkspace 打开会话，服务缺失时可跳过，同步异常也不妨碍后续聚焦。浏览器分支向宿主请求聚焦，异常静默；桌面分支调用 reveal，宿主路由只转发启动结果。子进程触发 spawn 即算成功，不能证明首实例已在前台，更不能证明异步导航完成。拆开两条路径有助于保留人工找回窗口的机会，移植时仍需平台激活接口和当前会话读数。
-
-#### 证据与依据
-
-**依据 1 · 源码核查**：[dsh-pet/src/client/app.ts:101-108](https://github.com/PC2005-cloud/dsh-pet/blob/41adc398ee51c7cd966e01f8d97a906c7a363199/dsh-pet/src/client/app.ts#L101-L108)
-
-惰性取导航服务。
+连接工作区导航
 
 ```text
       // 系统通知：host 把通知帧写进 /state 的 sections.notify，统一轮询发现变化后弹 toast。
@@ -381,17 +339,135 @@ function toastFrame(frame: NotifyFrame): void {
             // eslint-disable-next-line @typescript-eslint/no-explicit-any -- DSH 注入服务无静态类型
             openSession: (sessionId: string) => (ctx as any).get?.('uiWorkspace')?.openSession?.(sessionId),
             // 通知标题用会话名：会话列表里那一行的 title；空白会话 / 未命名会话取到空串就返回 undefined。
+            sessionTitle: (sessionId: string) => {
 ```
 
-**依据 2 · 源码核查**：[dsh-pet/src/client/notify.ts:123-150](https://github.com/PC2005-cloud/dsh-pet/blob/41adc398ee51c7cd966e01f8d97a906c7a363199/dsh-pet/src/client/notify.ts#L123-L150)
+**依据 8 · 源码核查**：[dsh-pet/src/client/notify.ts:230-245](https://github.com/PC2005-cloud/dsh-pet/blob/41adc398ee51c7cd966e01f8d97a906c7a363199/dsh-pet/src/client/notify.ts#L230-L245)
 
-点击、切换与分支。
+提示入口与设置
 
 <details>
-<summary>查看原文（28行）</summary>
+<summary>查看原文（16行）</summary>
 
 ```text
-export function jumpToSession(sessionId?: string): void {
+/** 一帧通知 → toast；由容器统一轮询 `/state` 发现 `sections.notify` 变化后调用。 */
+export function notifyFromFrame(frame: unknown): void {
+  toastFrame(frame as NotifyFrame);
+}
+
+/**
+ * 初始化通知引擎：记住会话跳转器、读总开关、兜底申请权限并跟踪页面聚焦；不做轮询。
+ * @param navigator - 会话跳转与命名服务；不传时点击只叫窗口、标题回落固定文案。
+ * @returns 释放函数，摘掉聚焦监听。
+ */
+export function initNotify(navigator?: SessionNavigator): () => void {
+  sessionNavigator = navigator;
+  // 总开关读成品配置（拉取失败不阻塞，默认开启）；之后由设置页保存后 reloadNotifications 重读。
+  void readNotifySettings().then((settings) => {
+    notifyEnabled = settings.enabled;
+    notifyWhenFocused = settings.whenFocused;
+```
+
+</details>
+
+#### 缺口
+
+- 没有真实系统通知投递数据。
+  **影响**：不能保证用户看见审批。
+  **进一步探讨**：用两条测试会话记录通知标识和实际落点。
+
+<a id="research-q02"></a>
+
+<a id="detail-section-12"></a>
+
+### Q02 · 任务结束和窗口唤起分别能证明什么？
+
+**研究主题**：工程质量与复用、缺陷与关键质疑
+
+#### 完整回答
+
+并行工具尚未返回时，气泡可继续展示活动任务。轮次结束后先等待，再查询是否仍有工作；代际变化会作废旧判断，但查询异常时仍可提交成功状态。点击通知则先尝试打开会话，即使跳转失败也继续唤起窗口。浏览器分支请求宿主聚焦，桌面分支请求重新唤起。后者仅在请求成功且正文明确成功时返回真，然而宿主以启动进程事件作为成功依据，点击处也未等待结果。故前台窗口出现、正确会话可见和所有任务结束要分别判断。
+
+#### 证据与依据
+
+**依据 1 · 源码核查**：[dsh-pet/src/host/plugin/session-watch.ts:103-113](https://github.com/PC2005-cloud/dsh-pet/blob/41adc398ee51c7cd966e01f8d97a906c7a363199/dsh-pet/src/host/plugin/session-watch.ts#L103-L113)
+
+活动工具详情优先
+
+<details>
+<summary>查看原文（11行）</summary>
+
+```text
+    return { task: phase.detail, keepWorking: true };
+  }
+  const pending = ledger.get(sessionId);
+  // 缺标识的结果只释放一个匿名条目：不猜它是哪个具名调用，宁可少记一条也不删错别人的。
+  const key = phase.callId ?? [...(pending?.keys() ?? [])].find((id) => typeof id === 'symbol');
+  if (key !== undefined) pending?.delete(key);
+  const remaining = [...(pending?.values() ?? [])];
+  if (pending?.size === 0) ledger.delete(sessionId);
+  const active = remaining.pop();
+  if (active !== undefined) return { task: active, keepWorking: true };
+  return { task: lastTodo, keepWorking: false };
+```
+
+</details>
+
+**依据 2 · 源码核查**：[dsh-pet/src/host/plugin/session-watch.ts:271-276](https://github.com/PC2005-cloud/dsh-pet/blob/41adc398ee51c7cd966e01f8d97a906c7a363199/dsh-pet/src/host/plugin/session-watch.ts#L271-L276)
+
+延迟更新成功状态
+
+```text
+        // 完成态先挂起：与通知同口径，确认这条会话确实没活了才写；有活什么都不写（不合成状态）。
+        settle.schedule(sessionId, () => {
+          if (!workStatus.setState(sessionId, 'success', seq)) return;
+          publishWorkStatus();
+          scheduleTerminalCleanup(sessionId);
+        });
+```
+
+**依据 3 · 源码核查**：[dsh-pet/src/host/plugin/completion-settle.ts:68-89](https://github.com/PC2005-cloud/dsh-pet/blob/41adc398ee51c7cd966e01f8d97a906c7a363199/dsh-pet/src/host/plugin/completion-settle.ts#L68-L89)
+
+异常放行与代际检查
+
+<details>
+<summary>查看原文（22行）</summary>
+
+```text
+  const schedule = (sessionId: string, commit: () => void): void => {
+    if (disposed) return;
+    invalidate(sessionId); // 代际 +1：之后任何事件再 invalidate 都会让这次判定作废
+    const generation = generations.get(sessionId) ?? 0;
+    const timer = setTimeout(() => {
+      timers.delete(sessionId);
+      void (async () => {
+        try {
+          if (await deps.hasRunningWork(sessionId)) {
+            // 有活：不写、不清理、不补发；本次判定到此为止，释放键。
+            release(sessionId, generation);
+            return;
+          }
+        } catch {
+          /* 判据抛错按放行处理，与通知链路一致 */
+        }
+        if (disposed || generations.get(sessionId) !== generation) return;
+        commit();
+        release(sessionId, generation);
+      })();
+    }, delayMs);
+    timers.set(sessionId, timer);
+```
+
+</details>
+
+**依据 4 · 源码核查**：[dsh-pet/src/client/notify.ts:124-142](https://github.com/PC2005-cloud/dsh-pet/blob/41adc398ee51c7cd966e01f8d97a906c7a363199/dsh-pet/src/client/notify.ts#L124-L142)
+
+导航失败仍继续请求聚焦
+
+<details>
+<summary>查看原文（19行）</summary>
+
+```text
   if (sessionId !== undefined) {
     // 跳转失败（会话已删 / 旧版没有该服务）绝不能连累「把窗口叫回来」那条腿。
     try {
@@ -411,42 +487,30 @@ export function jumpToSession(sessionId?: string): void {
   // restore + show + focus。页内导航 `dsh://` 不再兜底——协议归属由注册表决定，内嵌 dsh 运行时的
   // 宿主会被拉起别的应用（点了自己的通知却弹出别人的窗口）。
   void revealHost(ROUTE_PATH);
-}
-
-/** 点通知：收起弹窗并跳到它指的那条会话（跳转细化见 {@link jumpToSession}）。 */
-export function wireNotificationClick(n: Notification, sessionId?: string): void {
-  n.onclick = () => {
-    n.close();
-    jumpToSession(sessionId);
-  };
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[dsh-pet/src/host/routes/reveal.ts:35-40](https://github.com/PC2005-cloud/dsh-pet/blob/41adc398ee51c7cd966e01f8d97a906c7a363199/dsh-pet/src/host/routes/reveal.ts#L35-L40)
+**依据 5 · 源码核查**：[dsh-pet/src/shared/focus.ts:24-28](https://github.com/PC2005-cloud/dsh-pet/blob/41adc398ee51c7cd966e01f8d97a906c7a363199/dsh-pet/src/shared/focus.ts#L24-L28)
 
-返回唤起结果。
+明确检查响应正文
 
 ```text
-  if (input.rest === 'reveal') {
-    // 只有 POST：GET 会被浏览器预取/缓存，唤起窗口有副作用，必须是显式动作。
-    if (input.method !== 'POST') return methodNotAllowed();
-    const outcome = await revealDesktopWindow(revealSchemeOf(deps), deps.log);
-    if (outcome.revealed) return okResult({ revealed: true });
-    return okResult({ revealed: false, reason: outcome.reason });
+ * @returns 仅当 2xx 且 `revealed === true` 时为 true。
+ */
+export function revealSucceeded(status: number, body: unknown): boolean {
+  if (status < 200 || status >= 300) return false;
+  return typeof body === 'object' && body !== null && (body as { revealed?: unknown }).revealed === true;
 ```
 
-**依据 4 · 源码核查**：[dsh-pet/src/host/reveal.ts:101-117](https://github.com/PC2005-cloud/dsh-pet/blob/41adc398ee51c7cd966e01f8d97a906c7a363199/dsh-pet/src/host/reveal.ts#L101-L117)
+**依据 6 · 源码核查**：[dsh-pet/src/host/reveal.ts:104-119](https://github.com/PC2005-cloud/dsh-pet/blob/41adc398ee51c7cd966e01f8d97a906c7a363199/dsh-pet/src/host/reveal.ts#L104-L119)
 
-进程事件判定。
+成功仅代表进程启动
 
 <details>
-<summary>查看原文（17行）</summary>
+<summary>查看原文（16行）</summary>
 
 ```text
-export function spawnOpener(spec: { command: string; args: string[] }, logger?: RevealLogger): Promise<RevealOutcome> {
-  return new Promise((resolve) => {
-    let child: ReturnType<typeof spawn>;
     try {
       child = spawn(spec.command, spec.args, openerSpawnOptions(process.env));
     } catch (e: unknown) {
@@ -461,147 +525,292 @@ export function spawnOpener(spec: { command: string; args: string[] }, logger?: 
       // unref 之后父进程不再等它：explorer 会把请求转给 shell 再自己退出，与我们无关。
       child.unref();
       resolve({ revealed: true, command: spec.command });
+    });
+  });
 ```
 
 </details>
 
 #### 缺口
 
-- 不同窗口管理器能否实际激活未知。
-  **影响**：有提示也可能需要手动找窗口。
-  **进一步探讨**：分别记录活动窗口和当前会话，对照已删除会话和最小化场景。
+- 未在桌面和浏览器分别测量前台焦点。
+  **影响**：可能唤起窗口却没有切到预期目标。
+  **进一步探讨**：对照目标会话、可见窗口和工作清单，记录三者不一致的次数。
 
 <a id="research-q03"></a>
 
 <a id="detail-section-13"></a>
 
-### Q03 · 新笔记接线如何改变采用和退出？
+### Q03 · 待办提醒和宠物聊天分别需要什么投入？
 
-**研究主题**：依赖、兼容与流程、效果与总成本、采用判断
+**研究主题**：依赖、兼容与流程、效果与总成本
 
 #### 完整回答
 
-只建议在独立配置里用无敏感任务试验提醒。清单列出三个 DSH 预发布版本，运行环境和系统权限都要匹配。通知代码会将标题及正文写入控制台，不能把裁剪后的弹窗视为全部暴露范围。宿主还会为笔记建立用户目录存储，路由支持增改删，落盘采用临时文件替换。此处只核查宿主数据路径，未确认端到端笔记编辑。试用无需启用聊天或输入真实笔记。退出要停用通知和插件，检查日志与个人文件，勿假定卸载自动清除。以一次准确返回为单位分记宿主资源和人工复查时间，低频用户手查列表更直接。
+包发布范围含桌面助手，网页宠物通过宿主加载器与覆盖层展示。提醒循环读取等待客户端数，无监听者时跳过；到期后还要有未休眠且未被占用的宠物。写入气泡后才标记已提醒，语音受独立开关控制，没有看到用户确认步骤。监听事件本身不必生成聊天回复，启用聊天则涉及模型调用、历史读取和生成后的本地记录。只想跟踪审批时应先关闭无关播报并避免额外聊天，减少打扰和历史维护。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[dsh-pet/package.json:103-105](https://github.com/PC2005-cloud/dsh-pet/blob/41adc398ee51c7cd966e01f8d97a906c7a363199/dsh-pet/package.json#L103-L105)
+**依据 1 · 源码核查**：[dsh-pet/package.json:43-74](https://github.com/PC2005-cloud/dsh-pet/blob/41adc398ee51c7cd966e01f8d97a906c7a363199/dsh-pet/package.json#L43-L74)
 
-Node 约束。
+导出与助手文件范围
+
+<details>
+<summary>查看原文（32行）</summary>
 
 ```text
-  "engines": {
-    "node": ">=22.12.0"
+  "type": "module",
+  "main": "lib/index.js",
+  "bin": {
+    "dsh-pet-standalone": "lib/standalone.js"
   },
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./src/*": "./src/*",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "src",
+    "assets/webm",
+    "runtime/electron-helper",
+    "assets/fonts",
+    "assets/pic",
+    "assets/memes",
+    "assets/sound",
+    "assets/config.jsonc",
+    "assets/logo.png",
+    "assets/main-character.png",
+    "scripts/ensure-electron.mjs",
+    "cordis.patch.yml"
 ```
 
-**依据 2 · 源码核查**：[dsh-pet/src/client/notify.ts:159-164](https://github.com/PC2005-cloud/dsh-pet/blob/41adc398ee51c7cd966e01f8d97a906c7a363199/dsh-pet/src/client/notify.ts#L159-L164)
+</details>
 
-日志在正文裁剪之前。
+**依据 2 · 源码核查**：[dsh-pet/src/host/index.ts:50-58](https://github.com/PC2005-cloud/dsh-pet/blob/41adc398ee51c7cd966e01f8d97a906c7a363199/dsh-pet/src/host/index.ts#L50-L58)
+
+宿主服务要求
 
 ```text
-  if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
-  console.log('[dsh-pet] 【弹窗】' + title + (body ? '：' + body : ''));
-  try {
-    const opts: NotificationOptions = {};
-    if (body) opts.body = clip(body);
-    if (icon) opts.icon = icon;
+export const inject = ['webServer', 'agentDefaultModel', 'credentials', 'llm', 'commands', 'connection'];
+
+/** 检索查询的改写提示词：结合最近几轮还原指代，只要一条能拿去检索的查询，不要解释、不要多行。 */
+const REWRITE_QUERY_SYSTEM =
+  '把用户这句话改写成一条用于检索长期记忆的查询：结合最近几轮对话还原「它」「那个」「继续」这类指代，保留检索需要的名词与限定词，去掉寒暄、语气词与称呼，不要解释、不要引号、不要换行。只输出这条查询本身。';
+
+/** 宿主插件主体：注册 `/dsh-pet-7340` 前缀路由与斜杠命令（/balance /pet /chat）；ctx 暂用 any（peer 类型包本地不可解析）。 */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- DSH 注入的 ctx（webServer/locale 等 service 无静态类型）
+export function apply(ctx: any): void {
 ```
 
-**依据 3 · 源码核查**：[dsh-pet/src/host/index.ts:113-117](https://github.com/PC2005-cloud/dsh-pet/blob/41adc398ee51c7cd966e01f8d97a906c7a363199/dsh-pet/src/host/index.ts#L113-L117)
+**依据 3 · 源码核查**：[dsh-pet/src/client/index.ts:17-20](https://github.com/PC2005-cloud/dsh-pet/blob/41adc398ee51c7cd966e01f8d97a906c7a363199/dsh-pet/src/client/index.ts#L17-L20)
 
-创建用户目录笔记存储。
+客户端工厂
 
 ```text
-  const todos = new TodoStore({ file: join(userRoot, TODO_FILE_NAME), log });
-
-  // 笔记清单：同样是一份用户级数据（不分宠物）。与待办各占一个文件、各有一条串行队列，
-  // 互不阻塞——笔记保存要重写整个文件，不该排在待办提醒后面。
-  const notes = new NoteStore({ file: join(userRoot, NOTE_FILE_NAME), log });
+window.__ModuleLoader__.load({
+  id: 'dsh-pet',
+  factory: makeFactory(),
+});
 ```
 
-**依据 4 · 源码核查**：[dsh-pet/src/host/routes/notes.ts:151-160](https://github.com/PC2005-cloud/dsh-pet/blob/41adc398ee51c7cd966e01f8d97a906c7a363199/dsh-pet/src/host/routes/notes.ts#L151-L160)
+**依据 4 · 源码核查**：[dsh-pet/src/client/app.ts:190-199](https://github.com/PC2005-cloud/dsh-pet/blob/41adc398ee51c7cd966e01f8d97a906c7a363199/dsh-pet/src/client/app.ts#L190-L199)
 
-更新和删除处理。
+覆盖层和设置
 
 <details>
 <summary>查看原文（10行）</summary>
 
 ```text
-      if (patch.todoId !== undefined && !(await todoIdAccepted(deps, patch.todoId))) {
-        return failResult('bad-request', 'todoId 指向的待办不存在');
-      }
-      const note = await notes.update(id, patch);
-      if (note === null) return failResult('note-not-found', '没有这篇笔记');
-      return okResult({ ok: true, note });
-    }
+      ctx.slots.inject('shell.overlay', function* () {
+        yield ctx.slots.register({ name: 'shell.overlay', id: 'pet', order: 1000 }, () => h(PetMulti, {}));
+      });
 
-    if (method === 'DELETE') return okResult({ ok: true, removed: await notes.remove(id) });
-
+      // 设置页「桌宠配置」：大小、位置、模型，保存即时生效。
+      // useRef 供「AI 模型」下拉的浮层定位与外部点击判定使用。
+      const PetConfigSection = makePetConfigSection({ h, useState, useEffect, useRef, useCallback, t }, ctx);
+      ctx.slots.inject('settings.section', function* () {
+        yield ctx.slots.register(
+          { name: 'settings.section', id: 'pet-config', order: 30, label: () => t('nav'), inject: () => ({ t }) },
 ```
 
 </details>
 
-**依据 5 · 源码核查**：[dsh-pet/src/host/note/store.ts:247-254](https://github.com/PC2005-cloud/dsh-pet/blob/41adc398ee51c7cd966e01f8d97a906c7a363199/dsh-pet/src/host/note/store.ts#L247-L254)
+**依据 5 · 源码核查**：[dsh-pet/src/host/index.ts:272-284](https://github.com/PC2005-cloud/dsh-pet/blob/41adc398ee51c7cd966e01f8d97a906c7a363199/dsh-pet/src/host/index.ts#L272-L284)
 
-临时文件替换。
+待办与等待者计数
+
+<details>
+<summary>查看原文（13行）</summary>
 
 ```text
-  /** 原子写：临时文件写完再 rename，进程中途退出不会留下半个 JSON。 */
-  private async persist(next: readonly NoteRecord[]): Promise<void> {
-    const file: NoteFile = { version: NOTE_FILE_VERSION, notes: [...next] };
-    await mkdir(dirname(this.file), { recursive: true });
-    const temp = this.file + '.tmp';
-    await writeFile(temp, JSON.stringify(file, null, 2) + '\n', 'utf8');
-    await rename(temp, this.file);
-    this.cached = [...next];
+  // 待办提醒：随插件生命周期起停；锁被第三方持有时由 pickReminderSpeaker 跳过该宠物。
+  // 播报开关现读现用：改配置后下一次提醒即生效，不必重启。
+  registerTodoReminders({
+    ctx,
+    effectivePetList,
+    isVoiceTodoEnabled: () => readAllConfig(configPaths).main?.voiceTodoEnabled === true,
+    lock,
+    log,
+    sleep,
+    state,
+    todos,
+    waiterCount: () => state.waiterCount(),
+  });
 ```
+
+</details>
+
+**依据 6 · 源码核查**：[dsh-pet/src/host/plugin/todo-reminders.ts:125-138](https://github.com/PC2005-cloud/dsh-pet/blob/41adc398ee51c7cd966e01f8d97a906c7a363199/dsh-pet/src/host/plugin/todo-reminders.ts#L125-L138)
+
+按在线监听者决定是否进入提醒
+
+<details>
+<summary>查看原文（14行）</summary>
+
+```text
+  const tick = async (): Promise<void> => {
+    try {
+      await tickTodoReminders({
+        effectivePetList,
+        hasListener: () => waiterCount() > 0,
+        isSleeping: (petId) => sleep.sleeping(petId),
+        isVoiceTodoEnabled,
+        lock,
+        log,
+        state,
+        todos,
+      });
+    } catch (error) {
+      log.warn('[dsh-pet] 待办提醒失败：' + (error instanceof Error ? error.message : String(error)));
+```
+
+</details>
+
+**依据 7 · 源码核查**：[dsh-pet/src/host/plugin/todo-reminders.ts:88-110](https://github.com/PC2005-cloud/dsh-pet/blob/41adc398ee51c7cd966e01f8d97a906c7a363199/dsh-pet/src/host/plugin/todo-reminders.ts#L88-L110)
+
+选宠物、写入气泡、标记已提醒
+
+<details>
+<summary>查看原文（23行）</summary>
+
+```text
+export async function tickTodoReminders(deps: TodoReminderTickDeps): Promise<void> {
+  // 没有端在线时整拍跳过、不推进 lastRemindedAt：下一次有人连上时还是「到点」状态。
+  if (deps.hasListener !== undefined && !deps.hasListener()) return;
+  const now = deps.now?.() ?? Date.now();
+  const due = pickReminder(await deps.todos.list(), now);
+  if (due === null) return;
+  const pets = deps.effectivePetList();
+  const speaker = pickReminderSpeaker(
+    pets,
+    (petId) => deps.lock.locked(petId),
+    (petId) => deps.isSleeping?.(petId) ?? false,
+  );
+  if (speaker === null) return;
+  // 该由哪一端念：pickReminderSpeaker 已排除 display=none，所以这里不会是 null（防御性保留可选）；
+  // 播报开关关掉时干脆不写这个键（叶子不带 = 谁都不念），气泡照旧弹。
+  const display = String(pets.find((pet) => String(pet.id ?? '') === speaker)?.display ?? '');
+  const voiceTo = deps.isVoiceTodoEnabled() ? pickVoiceSurface(display) : null;
+  deps.state.writePet(speaker, 'say', {
+    text: reminderText(due.todo, now),
+    duration: BUBBLE_DURATION_MS,
+    ...(voiceTo ? { voiceTo } : {}),
+  });
+  await deps.todos.markReminded(due.todo.id, now);
+```
+
+</details>
+
+**依据 8 · 源码核查**：[dsh-pet/src/host/plugin/chat-memory.ts:516-532](https://github.com/PC2005-cloud/dsh-pet/blob/41adc398ee51c7cd966e01f8d97a906c7a363199/dsh-pet/src/host/plugin/chat-memory.ts#L516-L532)
+
+历史、模型及写回路径
+
+<details>
+<summary>查看原文（17行）</summary>
+
+```text
+      ctx,
+      system: body.system,
+      history: body.history,
+      userText: body.userText,
+      pool,
+      actions,
+      preferred: configuredModel(found.conf, 'chatModel'),
+      image,
+    });
+    if (!generated.ok) return generated;
+    const now = Date.now();
+    // 写回再读一次拿最新内容，占一次短锁；生成期间历史被删过（代数变了）就整轮丢弃。
+    const persisted = await writeTurn({
+      petId,
+      entryKey: found.entry,
+      text,
+      reply: {
+```
+
+</details>
 
 #### 缺口
 
-- 资源消耗与退出后保留情况未实测。
-  **影响**：不能承诺轻量或无残留。
-  **进一步探讨**：用临时配置对比关闭前后的进程与文件清单。
+- 未测前后台资源与聊天费用。
+  **影响**：无法认定常驻成本可忽略。
+  **进一步探讨**：区分仅提醒、桌面助手和聊天三种配置，记录资源和历史清理工作。
 
 <a id="research-q04"></a>
 
 <a id="detail-section-14"></a>
 
-### Q04 · 怎样检验误跳？
+### Q04 · 怎样验证回到正确会话比窗口弹出更有用？
 
-**研究主题**：新假设与验证
+**研究主题**：新假设与验证、采用判断、效果与总成本
 
 #### 完整回答
 
-可在本地短时保留待处理会话标识，并在观察到前台和目标会话一致后才消除提醒。与当前单槽加启动回执相比，可区分未观察到的事件和已经点击却未跳转的事件。删除会话后应失效，避免把陈旧提醒带回工作区。低并发时额外提醒可能反而增加打扰。
+建议观察。可在提醒点击后读取当前工作区的会话标识，不一致时提示手动选择。以相同的多会话模拟审批对照定时人工回看、现有提醒与增加落点核验的提醒，记录每次正确处理的耗时、误跳率和漏回率。若误跳未降，或额外提示使总耗时超过人工回看，就放弃。低并发或静默环境可直接使用宿主会话列表。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[dsh-pet/src/client/pet/multi.ts:254-257](https://github.com/PC2005-cloud/dsh-pet/blob/41adc398ee51c7cd966e01f8d97a906c7a363199/dsh-pet/src/client/pet/multi.ts#L254-L257)
+**依据 1 · 源码核查**：[dsh-pet/src/client/notify.ts:124-132](https://github.com/PC2005-cloud/dsh-pet/blob/41adc398ee51c7cd966e01f8d97a906c7a363199/dsh-pet/src/client/notify.ts#L124-L132)
 
-只有一条通知槽。
+导航可失败而点击仍继续
 
 ```text
-          case 'notify':
-            // 系统通知：单槽，由 host 决定保留哪一条，内部有开关与权限门。
-            notifyFromFrame(leaf.data);
-            return;
+  if (sessionId !== undefined) {
+    // 跳转失败（会话已删 / 旧版没有该服务）绝不能连累「把窗口叫回来」那条腿。
+    try {
+      sessionNavigator?.openSession(sessionId);
+    } catch {
+      /* 不跳会话而已，继续叫窗口。 */
+    }
+  }
+  window.focus();
 ```
 
-**依据 2 · 源码核查**：[dsh-pet/src/host/reveal.ts:93-95](https://github.com/PC2005-cloud/dsh-pet/blob/41adc398ee51c7cd966e01f8d97a906c7a363199/dsh-pet/src/host/reveal.ts#L93-L95)
+**依据 2 · 源码核查**：[dsh-pet/src/host/reveal.ts:114-118](https://github.com/PC2005-cloud/dsh-pet/blob/41adc398ee51c7cd966e01f8d97a906c7a363199/dsh-pet/src/host/reveal.ts#L114-L118)
 
-启动不代表前台。
+启动回执不足以验收
 
 ```text
- * 起一个进程去打开协议，`spawn` 事件到达即算成功。
- *
- * 判定只看「进程起没起来」：真正把窗口提到前台的是协议处理器与首实例，opener 成功启动后自己会退出。
+    child.once('spawn', () => {
+      // unref 之后父进程不再等它：explorer 会把请求转给 shell 再自己退出，与我们无关。
+      child.unref();
+      resolve({ revealed: true, command: spec.command });
+    });
 ```
 
 #### 缺口
 
-- 短队列可能制造过期提醒。
-  **影响**：仅作候选设计。
-  **进一步探讨**：对照单槽与短队列，交错完成、删除目标并切换窗口。漏提醒不降或误跳增加即推翻。
+- 没有用户中断成本和漏回率数据。
+  **影响**：无法据此替代原审批渠道。
+  **进一步探讨**：先在无真实权限操作的演练中记录各组结果。
 
 [返回分类](../../views/categories/PERSONAL-PRODUCTIVITY.md) · [返回首页](../../../README.md)
