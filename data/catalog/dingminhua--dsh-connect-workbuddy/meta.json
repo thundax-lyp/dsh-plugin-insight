@@ -1,44 +1,65 @@
 {
     "repository": "dingminhua/dsh-connect-workbuddy",
     "repository_id": 1349641014,
-    "captured_at": "2026-12-17T12:21:53.800Z",
-    "window_start": "2026-11-17T12:21:53.800Z",
-    "stars": 2674,
-    "pushed_at": "2026-12-17T10:40:51Z",
+    "captured_at": "2026-12-23T02:56:04.089Z",
+    "window_start": "2026-11-23T02:56:04.089Z",
+    "stars": 2851,
+    "pushed_at": "2026-12-22T14:59:56Z",
     "issues": {
-        "open": 5,
-        "closed": 343,
-        "created_30d": 140,
-        "closed_30d": 138,
-        "updated_30d": 143
+        "open": null,
+        "closed": null,
+        "created_30d": null,
+        "closed_30d": null,
+        "updated_30d": null
     },
-    "errors": [],
+    "errors": [
+        {
+            "target": "open",
+            "message": "GitHub request failed for search/issues?q=repo%3Adingminhua%2Fdsh-connect-workbuddy%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID C786:2294BA:1A75845:1BD6504:6B2B388F and timestamp 2026-12-23 02:57:19 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed",
+            "message": "GitHub request failed for search/issues?q=repo%3Adingminhua%2Fdsh-connect-workbuddy%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID C78E:202E54:1AE0BA3:1C41EE5:6B2B3890 and timestamp 2026-12-23 02:57:21 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "created_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Adingminhua%2Fdsh-connect-workbuddy%20is%3Aissue%20created%3A2026-11-23T02%3A56%3A04.089Z..2026-12-23T02%3A56%3A04.089Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID C7BC:1E25F0:1AC29A6:1C23F36:6B2B3891 and timestamp 2026-12-23 02:57:22 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Adingminhua%2Fdsh-connect-workbuddy%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-23T02%3A56%3A04.089Z..2026-12-23T02%3A56%3A04.089Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID C7DC:2294BA:1A75C05:1BD68F2:6B2B3893 and timestamp 2026-12-23 02:57:23 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Adingminhua%2Fdsh-connect-workbuddy%20is%3Aissue%20updated%3A2026-11-23T02%3A56%3A04.089Z..2026-12-23T02%3A56%3A04.089Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID C830:287B68:1A40EC3:1BA30CA:6B2B3895 and timestamp 2026-12-23 02:57:25 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
     "archived": false,
     "git_cache": {
-        "captured_at": "2026-12-17T10:35:41.342Z",
+        "captured_at": "2026-12-23T02:02:44.189Z",
         "source_repository": "thundax-lyp/dsh-plugin-meta",
         "path": "data/GIT-META.jsonl",
         "errors_path": "data/GIT-ERRORS.jsonl",
-        "commit_sha": "faa2a7e6021bc8c89df41a8038204d6ad16a8d16",
-        "blob_sha": "f479b24a8a5e8800f413e36245e470a339254fe0",
-        "errors_blob_sha": "37b576cb124fd655ca9c63eb3ca5944650bce95c",
+        "commit_sha": "17dcfe0a1942314c6a1149c8933b62ea4b0820ec",
+        "blob_sha": "13bf6de92166fc9dee09e30c3823b7edf8c19742",
+        "errors_blob_sha": "d1bac057622a43d22371d1d8a26ea0a93ecc3804",
         "latest_error": null
     },
     "npm": {
         "package_name": "dsh-connect-workbuddy",
-        "captured_at": "2026-12-16T17:19:20.912Z",
-        "window_start": "2026-11-16",
-        "window_end": "2026-12-15",
-        "downloads_30d": 181177,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-11-16:2026-12-15/dsh-connect-workbuddy",
+        "captured_at": "2026-12-22T02:42:03.762Z",
+        "window_start": "2026-11-22",
+        "window_end": "2026-12-21",
+        "downloads_30d": 188497,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-22:2026-12-21/dsh-connect-workbuddy",
         "error": null,
         "publication": {
             "first_published_at": "2026-08-30T08:16:39.982Z",
-            "captured_at": "2026-12-16T17:19:20.912Z",
+            "captured_at": "2026-12-22T02:42:03.762Z",
             "source_url": "https://registry.npmjs.org/dsh-connect-workbuddy",
             "error": null,
-            "latest_version": "5.40.2",
-            "latest_published_at": "2026-12-16T10:56:18.818Z",
+            "latest_version": "5.43.0",
+            "latest_published_at": "2026-12-21T16:48:18.167Z",
             "latest_error": null
         }
     }

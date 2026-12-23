@@ -1,0 +1,62 @@
+{
+    "repository": "wildcrane-ai/wildcrane",
+    "repository_id": 1296090089,
+    "captured_at": "2026-12-23T02:56:04.089Z",
+    "window_start": "2026-11-23T02:56:04.089Z",
+    "stars": 52,
+    "pushed_at": "2026-12-21T07:48:51Z",
+    "issues": {
+        "open": 0,
+        "closed": null,
+        "created_30d": null,
+        "closed_30d": null,
+        "updated_30d": null
+    },
+    "errors": [
+        {
+            "target": "closed",
+            "message": "GitHub request failed for search/issues?q=repo%3Awildcrane-ai%2Fwildcrane%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 3B26:23F633:1A82AEB:1BE3E0D:6B2B3969 and timestamp 2026-12-23 03:00:57 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "created_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Awildcrane-ai%2Fwildcrane%20is%3Aissue%20created%3A2026-11-23T02%3A56%3A04.089Z..2026-12-23T02%3A56%3A04.089Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 3B3C:2953F0:1AAEF44:1C0F8C2:6B2B396A and timestamp 2026-12-23 03:00:59 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Awildcrane-ai%2Fwildcrane%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-23T02%3A56%3A04.089Z..2026-12-23T02%3A56%3A04.089Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 2902:37CDA0:1A52B16:1BB2149:6B2B396C and timestamp 2026-12-23 03:01:00 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Awildcrane-ai%2Fwildcrane%20is%3Aissue%20updated%3A2026-11-23T02%3A56%3A04.089Z..2026-12-23T02%3A56%3A04.089Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 291A:1E25F0:1AD0FE1:1C332A4:6B2B396D and timestamp 2026-12-23 03:01:02 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-23T02:02:44.189Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "17dcfe0a1942314c6a1149c8933b62ea4b0820ec",
+        "blob_sha": "13bf6de92166fc9dee09e30c3823b7edf8c19742",
+        "errors_blob_sha": "d1bac057622a43d22371d1d8a26ea0a93ecc3804",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "wildcrane-dsh",
+        "captured_at": "2026-12-23T02:56:04.089Z",
+        "window_start": "2026-11-23",
+        "window_end": "2026-12-22",
+        "downloads_30d": 1436,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-23:2026-12-22/wildcrane-dsh",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-11-08T06:51:14.246Z",
+            "captured_at": "2026-12-23T02:56:04.089Z",
+            "source_url": "https://registry.npmjs.org/wildcrane-dsh",
+            "error": null,
+            "latest_version": "0.1.28",
+            "latest_published_at": "2026-12-21T07:51:35.350Z",
+            "latest_error": null
+        }
+    }
+}

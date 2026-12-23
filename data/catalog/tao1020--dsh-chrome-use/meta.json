@@ -1,0 +1,58 @@
+{
+    "repository": "tao1020/dsh-chrome-use",
+    "repository_id": 1436488446,
+    "captured_at": "2026-12-23T02:56:04.089Z",
+    "window_start": "2026-11-23T02:56:04.089Z",
+    "stars": 36,
+    "pushed_at": "2026-12-22T13:20:40Z",
+    "issues": {
+        "open": 0,
+        "closed": 14,
+        "created_30d": null,
+        "closed_30d": null,
+        "updated_30d": null
+    },
+    "errors": [
+        {
+            "target": "created_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Atao1020%2Fdsh-chrome-use%20is%3Aissue%20created%3A2026-11-23T02%3A56%3A04.089Z..2026-12-23T02%3A56%3A04.089Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 21AA:2D17DA:1A6DAA1:1BD0598:6B2B39A5 and timestamp 2026-12-23 03:01:58 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Atao1020%2Fdsh-chrome-use%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-23T02%3A56%3A04.089Z..2026-12-23T02%3A56%3A04.089Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 09F2:62053:1A95292:1BF47AC:6B2B39A7 and timestamp 2026-12-23 03:02:00 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Atao1020%2Fdsh-chrome-use%20is%3Aissue%20updated%3A2026-11-23T02%3A56%3A04.089Z..2026-12-23T02%3A56%3A04.089Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 09FA:1E914D:1AE834C:1C499DB:6B2B39AA and timestamp 2026-12-23 03:02:05 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-23T02:02:44.189Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "17dcfe0a1942314c6a1149c8933b62ea4b0820ec",
+        "blob_sha": "13bf6de92166fc9dee09e30c3823b7edf8c19742",
+        "errors_blob_sha": "d1bac057622a43d22371d1d8a26ea0a93ecc3804",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-chrome-use",
+        "captured_at": "2026-12-22T02:42:03.762Z",
+        "window_start": "2026-11-22",
+        "window_end": "2026-12-21",
+        "downloads_30d": 9808,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-22:2026-12-21/dsh-chrome-use",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-10-28T06:28:24.606Z",
+            "captured_at": "2026-12-22T02:42:03.762Z",
+            "source_url": "https://registry.npmjs.org/dsh-chrome-use",
+            "error": null,
+            "latest_version": "0.30.1",
+            "latest_published_at": "2026-12-21T02:44:00.464Z",
+            "latest_error": null
+        }
+    }
+}

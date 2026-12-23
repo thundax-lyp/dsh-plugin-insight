@@ -1,44 +1,65 @@
 {
     "repository": "zhu1090093659/dsh-web",
     "repository_id": 1331636953,
-    "captured_at": "2026-12-17T12:21:53.800Z",
-    "window_start": "2026-11-17T12:21:53.800Z",
-    "stars": 10839,
-    "pushed_at": "2026-12-17T10:25:38Z",
+    "captured_at": "2026-12-23T02:56:04.089Z",
+    "window_start": "2026-11-23T02:56:04.089Z",
+    "stars": 10876,
+    "pushed_at": "2026-12-23T01:38:45Z",
     "issues": {
-        "open": 0,
-        "closed": 1388,
-        "created_30d": 60,
-        "closed_30d": 61,
-        "updated_30d": 61
+        "open": null,
+        "closed": null,
+        "created_30d": null,
+        "closed_30d": null,
+        "updated_30d": null
     },
-    "errors": [],
+    "errors": [
+        {
+            "target": "open",
+            "message": "GitHub request failed for search/issues?q=repo%3Azhu1090093659%2Fdsh-web%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID C79E:403B2:1B727AD:1CD2D13:6B2B3891 and timestamp 2026-12-23 02:57:21 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed",
+            "message": "GitHub request failed for search/issues?q=repo%3Azhu1090093659%2Fdsh-web%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID C7C6:11007:1A63320:1BC1A73:6B2B3892 and timestamp 2026-12-23 02:57:22 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "created_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Azhu1090093659%2Fdsh-web%20is%3Aissue%20created%3A2026-11-23T02%3A56%3A04.089Z..2026-12-23T02%3A56%3A04.089Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID C820:5E2D5:1A4922C:1BA8883:6B2B3894 and timestamp 2026-12-23 02:57:25 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Azhu1090093659%2Fdsh-web%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-23T02%3A56%3A04.089Z..2026-12-23T02%3A56%3A04.089Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID C83A:33A07:1A2C8A5:1B8C881:6B2B3896 and timestamp 2026-12-23 02:57:26 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Azhu1090093659%2Fdsh-web%20is%3Aissue%20updated%3A2026-11-23T02%3A56%3A04.089Z..2026-12-23T02%3A56%3A04.089Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID C860:40994:19F0ABA:1B4FABE:6B2B3898 and timestamp 2026-12-23 02:57:28 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
     "archived": false,
     "git_cache": {
-        "captured_at": "2026-12-17T10:35:41.342Z",
+        "captured_at": "2026-12-23T02:02:44.189Z",
         "source_repository": "thundax-lyp/dsh-plugin-meta",
         "path": "data/GIT-META.jsonl",
         "errors_path": "data/GIT-ERRORS.jsonl",
-        "commit_sha": "faa2a7e6021bc8c89df41a8038204d6ad16a8d16",
-        "blob_sha": "f479b24a8a5e8800f413e36245e470a339254fe0",
-        "errors_blob_sha": "37b576cb124fd655ca9c63eb3ca5944650bce95c",
+        "commit_sha": "17dcfe0a1942314c6a1149c8933b62ea4b0820ec",
+        "blob_sha": "13bf6de92166fc9dee09e30c3823b7edf8c19742",
+        "errors_blob_sha": "d1bac057622a43d22371d1d8a26ea0a93ecc3804",
         "latest_error": null
     },
     "npm": {
         "package_name": "@linxin666/dsh-web-all",
-        "captured_at": "2026-12-13T05:59:02.182Z",
-        "window_start": "2026-11-13",
-        "window_end": "2026-12-12",
-        "downloads_30d": 44895,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-11-13:2026-12-12/%40linxin666%2Fdsh-web-all",
+        "captured_at": "2026-12-21T21:06:40.258Z",
+        "window_start": "2026-11-21",
+        "window_end": "2026-12-20",
+        "downloads_30d": 50436,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-21:2026-12-20/%40linxin666%2Fdsh-web-all",
         "error": null,
         "publication": {
             "first_published_at": "2026-08-24T13:12:56.160Z",
-            "captured_at": "2026-12-13T05:59:02.182Z",
+            "captured_at": "2026-12-21T21:06:40.258Z",
             "source_url": "https://registry.npmjs.org/%40linxin666%2Fdsh-web-all",
             "error": null,
-            "latest_version": "0.4.25",
-            "latest_published_at": "2026-12-11T18:18:22.214Z",
+            "latest_version": "0.4.33",
+            "latest_published_at": "2026-12-21T04:41:44.706Z",
             "latest_error": null
         }
     }

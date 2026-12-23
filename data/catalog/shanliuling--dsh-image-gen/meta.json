@@ -1,44 +1,61 @@
 {
     "repository": "shanliuling/dsh-image-gen",
     "repository_id": 1336998801,
-    "captured_at": "2026-12-17T12:21:53.800Z",
-    "window_start": "2026-11-17T12:21:53.800Z",
-    "stars": 2149,
-    "pushed_at": "2026-12-17T10:00:02Z",
+    "captured_at": "2026-12-23T02:56:04.089Z",
+    "window_start": "2026-11-23T02:56:04.089Z",
+    "stars": 2193,
+    "pushed_at": "2026-12-22T16:36:46Z",
     "issues": {
-        "open": 9,
-        "closed": 120,
-        "created_30d": 36,
-        "closed_30d": 35,
-        "updated_30d": 43
+        "open": 7,
+        "closed": null,
+        "created_30d": null,
+        "closed_30d": null,
+        "updated_30d": null
     },
-    "errors": [],
+    "errors": [
+        {
+            "target": "closed",
+            "message": "GitHub request failed for search/issues?q=repo%3Ashanliuling%2Fdsh-image-gen%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 9686:1986E6:67FFC:B612B:6B2B38D4 and timestamp 2026-12-23 02:58:28 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "created_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Ashanliuling%2Fdsh-image-gen%20is%3Aissue%20created%3A2026-11-23T02%3A56%3A04.089Z..2026-12-23T02%3A56%3A04.089Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 197C:1B2BFB:6A3FF:BA54B:6B2B38D6 and timestamp 2026-12-23 02:58:30 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Ashanliuling%2Fdsh-image-gen%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-23T02%3A56%3A04.089Z..2026-12-23T02%3A56%3A04.089Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 1980:23720C:6848E:B859E:6B2B38D7 and timestamp 2026-12-23 02:58:32 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Ashanliuling%2Fdsh-image-gen%20is%3Aissue%20updated%3A2026-11-23T02%3A56%3A04.089Z..2026-12-23T02%3A56%3A04.089Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 198E:3D2F4D:6E56F:BE799:6B2B38D9 and timestamp 2026-12-23 02:58:34 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
     "archived": false,
     "git_cache": {
-        "captured_at": "2026-12-17T10:35:41.342Z",
+        "captured_at": "2026-12-23T02:02:44.189Z",
         "source_repository": "thundax-lyp/dsh-plugin-meta",
         "path": "data/GIT-META.jsonl",
         "errors_path": "data/GIT-ERRORS.jsonl",
-        "commit_sha": "faa2a7e6021bc8c89df41a8038204d6ad16a8d16",
-        "blob_sha": "f479b24a8a5e8800f413e36245e470a339254fe0",
-        "errors_blob_sha": "37b576cb124fd655ca9c63eb3ca5944650bce95c",
+        "commit_sha": "17dcfe0a1942314c6a1149c8933b62ea4b0820ec",
+        "blob_sha": "13bf6de92166fc9dee09e30c3823b7edf8c19742",
+        "errors_blob_sha": "d1bac057622a43d22371d1d8a26ea0a93ecc3804",
         "latest_error": null
     },
     "npm": {
         "package_name": "dsh-image-gen",
-        "captured_at": "2026-12-17T00:11:33.318Z",
-        "window_start": "2026-11-17",
-        "window_end": "2026-12-16",
-        "downloads_30d": 92723,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-11-17:2026-12-16/dsh-image-gen",
+        "captured_at": "2026-12-22T10:21:42.167Z",
+        "window_start": "2026-11-22",
+        "window_end": "2026-12-21",
+        "downloads_30d": 111304,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-22:2026-12-21/dsh-image-gen",
         "error": null,
         "publication": {
             "first_published_at": "2026-08-17T13:59:38.856Z",
-            "captured_at": "2026-12-17T00:11:33.318Z",
+            "captured_at": "2026-12-22T10:21:42.167Z",
             "source_url": "https://registry.npmjs.org/dsh-image-gen",
             "error": null,
-            "latest_version": "0.13.0",
-            "latest_published_at": "2026-12-14T07:37:40.294Z",
+            "latest_version": "0.14.0",
+            "latest_published_at": "2026-12-21T04:32:29.872Z",
             "latest_error": null
         }
     }

@@ -1,0 +1,66 @@
+{
+    "repository": "sunxin-ai/dsh-design-qa",
+    "repository_id": 1337271325,
+    "captured_at": "2026-12-23T02:56:04.089Z",
+    "window_start": "2026-11-23T02:56:04.089Z",
+    "stars": 44,
+    "pushed_at": "2026-12-18T09:03:28Z",
+    "issues": {
+        "open": null,
+        "closed": null,
+        "created_30d": null,
+        "closed_30d": null,
+        "updated_30d": null
+    },
+    "errors": [
+        {
+            "target": "open",
+            "message": "GitHub request failed for search/issues?q=repo%3Asunxin-ai%2Fdsh-design-qa%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 3B1E:1DFD55:1ABC6F2:1C1B55A:6B2B3968 and timestamp 2026-12-23 03:00:56 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed",
+            "message": "GitHub request failed for search/issues?q=repo%3Asunxin-ai%2Fdsh-design-qa%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 3B38:290C4:1B61637:1CC1066:6B2B3969 and timestamp 2026-12-23 03:00:58 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "created_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Asunxin-ai%2Fdsh-design-qa%20is%3Aissue%20created%3A2026-11-23T02%3A56%3A04.089Z..2026-12-23T02%3A56%3A04.089Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 28FE:2715E7:1B3CC61:1C9C344:6B2B396B and timestamp 2026-12-23 03:00:59 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "closed_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Asunxin-ai%2Fdsh-design-qa%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-23T02%3A56%3A04.089Z..2026-12-23T02%3A56%3A04.089Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 2904:2E4261:1AF78DC:1C575E6:6B2B396C and timestamp 2026-12-23 03:01:01 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        },
+        {
+            "target": "updated_30d",
+            "message": "GitHub request failed for search/issues?q=repo%3Asunxin-ai%2Fdsh-design-qa%20is%3Aissue%20updated%3A2026-11-23T02%3A56%3A04.089Z..2026-12-23T02%3A56%3A04.089Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 292A:2CE6B2:1A2DDAE:1B8D8DB:6B2B396E and timestamp 2026-12-23 03:01:02 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-23T02:02:44.189Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "17dcfe0a1942314c6a1149c8933b62ea4b0820ec",
+        "blob_sha": "13bf6de92166fc9dee09e30c3823b7edf8c19742",
+        "errors_blob_sha": "d1bac057622a43d22371d1d8a26ea0a93ecc3804",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-design-qa",
+        "captured_at": "2026-12-22T02:42:03.762Z",
+        "window_start": "2026-11-22",
+        "window_end": "2026-12-21",
+        "downloads_30d": 1261,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-22:2026-12-21/dsh-design-qa",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-08-18T06:13:45.982Z",
+            "captured_at": "2026-12-22T02:42:03.762Z",
+            "source_url": "https://registry.npmjs.org/dsh-design-qa",
+            "error": null,
+            "latest_version": "0.1.4",
+            "latest_published_at": "2026-08-20T04:30:25.539Z",
+            "latest_error": null
+        }
+    }
+}

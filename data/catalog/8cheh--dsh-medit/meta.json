@@ -1,0 +1,45 @@
+{
+    "repository": "8cheh/dsh-medit",
+    "repository_id": 1477828057,
+    "captured_at": "2026-12-23T02:56:04.089Z",
+    "window_start": "2026-11-23T02:56:04.089Z",
+    "stars": 178,
+    "pushed_at": "2026-12-19T17:05:20Z",
+    "issues": {
+        "open": 0,
+        "closed": 0,
+        "created_30d": 0,
+        "closed_30d": 0,
+        "updated_30d": 0
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-23T02:02:44.189Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "17dcfe0a1942314c6a1149c8933b62ea4b0820ec",
+        "blob_sha": "13bf6de92166fc9dee09e30c3823b7edf8c19742",
+        "errors_blob_sha": "d1bac057622a43d22371d1d8a26ea0a93ecc3804",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-medit",
+        "captured_at": "2026-12-22T10:21:42.167Z",
+        "window_start": "2026-11-22",
+        "window_end": "2026-12-21",
+        "downloads_30d": 300,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-22:2026-12-21/dsh-medit",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-12-21T16:36:59.213Z",
+            "captured_at": "2026-12-22T10:21:42.167Z",
+            "source_url": "https://registry.npmjs.org/dsh-medit",
+            "error": null,
+            "latest_version": "1.0.0",
+            "latest_published_at": "2026-12-21T16:37:55.399Z",
+            "latest_error": null
+        }
+    }
+}

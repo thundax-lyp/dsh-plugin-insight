@@ -1,44 +1,44 @@
 {
     "repository": "zhu1090093659/dsh-web",
     "repository_id": 1331636953,
-    "captured_at": "2026-12-17T10:54:07.468Z",
-    "window_start": "2026-11-17T10:54:07.468Z",
-    "stars": 10839,
-    "pushed_at": "2026-12-17T10:25:38Z",
+    "captured_at": "2026-12-23T02:56:04.089Z",
+    "window_start": "2026-11-23T02:56:04.089Z",
+    "stars": 10876,
+    "pushed_at": "2026-12-23T01:38:45Z",
     "issues": {
         "open": 0,
-        "closed": 1388,
-        "created_30d": 60,
+        "closed": 1404,
+        "created_30d": 61,
         "closed_30d": 61,
-        "updated_30d": 61
+        "updated_30d": 62
     },
     "errors": [],
     "archived": false,
     "git_cache": {
-        "captured_at": "2026-12-17T10:35:41.342Z",
+        "captured_at": "2026-12-23T02:02:44.189Z",
         "source_repository": "thundax-lyp/dsh-plugin-meta",
         "path": "data/GIT-META.jsonl",
         "errors_path": "data/GIT-ERRORS.jsonl",
-        "commit_sha": "0b2e69adaa5e9fddef1a9efe5adb6db74502e568",
-        "blob_sha": "f479b24a8a5e8800f413e36245e470a339254fe0",
-        "errors_blob_sha": "37b576cb124fd655ca9c63eb3ca5944650bce95c",
+        "commit_sha": "17dcfe0a1942314c6a1149c8933b62ea4b0820ec",
+        "blob_sha": "13bf6de92166fc9dee09e30c3823b7edf8c19742",
+        "errors_blob_sha": "d1bac057622a43d22371d1d8a26ea0a93ecc3804",
         "latest_error": null
     },
     "npm": {
         "package_name": "@linxin666/dsh-client-ui-task-board",
-        "captured_at": "2026-12-14T14:17:26.222Z",
-        "window_start": "2026-11-14",
-        "window_end": "2026-12-13",
-        "downloads_30d": 66588,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-11-14:2026-12-13/%40linxin666%2Fdsh-client-ui-task-board",
+        "captured_at": "2026-12-23T01:27:07.744Z",
+        "window_start": "2026-11-23",
+        "window_end": "2026-12-22",
+        "downloads_30d": 67931,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-23:2026-12-22/%40linxin666%2Fdsh-client-ui-task-board",
         "error": null,
         "publication": {
             "first_published_at": "2026-08-13T15:05:56.624Z",
-            "captured_at": "2026-12-14T14:17:26.222Z",
+            "captured_at": "2026-12-23T01:27:07.744Z",
             "source_url": "https://registry.npmjs.org/%40linxin666%2Fdsh-client-ui-task-board",
             "error": null,
-            "latest_version": "0.4.26",
-            "latest_published_at": "2026-12-13T09:45:34.203Z",
+            "latest_version": "0.4.33",
+            "latest_published_at": "2026-12-21T04:41:54.062Z",
             "latest_error": null
         }
     }

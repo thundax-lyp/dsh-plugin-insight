@@ -1,0 +1,45 @@
+{
+    "repository": "ThinkFlowLab/OpenDirector",
+    "repository_id": 1434365270,
+    "captured_at": "2026-12-23T02:56:04.089Z",
+    "window_start": "2026-11-23T02:56:04.089Z",
+    "stars": 1076,
+    "pushed_at": "2026-12-23T02:57:25Z",
+    "issues": {
+        "open": 274,
+        "closed": 254,
+        "created_30d": 313,
+        "closed_30d": 162,
+        "updated_30d": 395
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-23T02:02:44.189Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "17dcfe0a1942314c6a1149c8933b62ea4b0820ec",
+        "blob_sha": "13bf6de92166fc9dee09e30c3823b7edf8c19742",
+        "errors_blob_sha": "d1bac057622a43d22371d1d8a26ea0a93ecc3804",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-opendirector",
+        "captured_at": "2026-12-23T02:56:04.089Z",
+        "window_start": "2026-11-23",
+        "window_end": "2026-12-22",
+        "downloads_30d": 1932,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-23:2026-12-22/dsh-opendirector",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-12-07T09:43:35.777Z",
+            "captured_at": "2026-12-23T02:56:04.089Z",
+            "source_url": "https://registry.npmjs.org/dsh-opendirector",
+            "error": null,
+            "latest_version": "0.2.5",
+            "latest_published_at": "2026-12-22T07:38:48.653Z",
+            "latest_error": null
+        }
+    }
+}
