@@ -1,0 +1,45 @@
+{
+    "repository": "hulibuld/dsh-get-it-for-free",
+    "repository_id": 1431937652,
+    "captured_at": "2026-12-23T02:56:04.089Z",
+    "window_start": "2026-11-23T02:56:04.089Z",
+    "stars": 38,
+    "pushed_at": "2026-12-20T07:08:09Z",
+    "issues": {
+        "open": 12,
+        "closed": 1,
+        "created_30d": 10,
+        "closed_30d": 1,
+        "updated_30d": 10
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-23T02:02:44.189Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "17dcfe0a1942314c6a1149c8933b62ea4b0820ec",
+        "blob_sha": "13bf6de92166fc9dee09e30c3823b7edf8c19742",
+        "errors_blob_sha": "d1bac057622a43d22371d1d8a26ea0a93ecc3804",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-get-it-for-free",
+        "captured_at": "2026-12-20T12:26:53.687Z",
+        "window_start": "2026-11-20",
+        "window_end": "2026-12-19",
+        "downloads_30d": 5879,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-20:2026-12-19/dsh-get-it-for-free",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-10-24T08:37:38.266Z",
+            "captured_at": "2026-12-20T12:26:53.687Z",
+            "source_url": "https://registry.npmjs.org/dsh-get-it-for-free",
+            "error": null,
+            "latest_version": "3.8.2",
+            "latest_published_at": "2026-12-16T08:56:22.984Z",
+            "latest_error": null
+        }
+    }
+}

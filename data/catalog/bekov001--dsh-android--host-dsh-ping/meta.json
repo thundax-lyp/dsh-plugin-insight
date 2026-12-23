@@ -1,0 +1,27 @@
+{
+    "repository": "bekov001/dsh-android",
+    "repository_id": 1477781781,
+    "captured_at": "2026-12-23T02:56:04.089Z",
+    "window_start": "2026-11-23T02:56:04.089Z",
+    "stars": 190,
+    "pushed_at": "2026-12-17T10:47:26Z",
+    "issues": {
+        "open": 2,
+        "closed": 2,
+        "created_30d": 4,
+        "closed_30d": 2,
+        "updated_30d": 4
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-23T02:10:57.888Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "17dcfe0a1942314c6a1149c8933b62ea4b0820ec",
+        "blob_sha": "13bf6de92166fc9dee09e30c3823b7edf8c19742",
+        "errors_blob_sha": "d1bac057622a43d22371d1d8a26ea0a93ecc3804",
+        "latest_error": null
+    }
+}

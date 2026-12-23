@@ -130,6 +130,7 @@
 | [dsh-daruma](#plugin-1348357631-packages-dsh-daruma) | 在 DSH 请求路径内按故障与预算切换模型通道。 | [Q03](../../plugins/sischoi--daruma--packages-dsh-daruma/INSIGHT.md#research-q03) 先用可计数的模拟模型。 |
 | [dsh-device-bridge](#plugin-1384810806-root) | 在 DSH 中列出配置设备、探测 Companion 状态并请求命名动作。 | [Q03](../../plugins/173787247--dsh-device-bridge/INSIGHT.md#research-q03) 先用隔离 mock 对照请求与设备日志，再评估真实服务。 |
 | [dsh-find-plugin](#plugin-1333689922-root) | 在 DSH 对话中搜索插件仓库，补充目录描述和安装命令，并在在线搜索失败时回退目录关键词匹配。 | [Q03](../../plugins/awesome-dsh-plugin--dsh-find-plugin/INSIGHT.md#research-q03) 把工具当候选入口，读来源note并回仓库核固定提交、兼容与权限。 |
+| [dsh-get-it-for-free](#plugin-1431937652-root) | 将账号渠道接入模型选择器并提供模型池同步。 | 暂保留渠道原始清单，看到陈旧或错误标记便停止据此选型。 |
 | [dsh-gitbash-preset](#plugin-1334692596-root) | 复制旧式用户预设文件并提供 Git Bash 执行器，已记录版本发现障碍。 | [Q03](../../plugins/liceses--dsh-gitbash-preset/INSIGHT.md#research-q03) 先验收预设发现和权限，适配前维持官方入口。 |
 | [dsh-gov](#plugin-1336647931-root) | 为DSH提供规则式工具allow/deny/ask、JSONL审计查询与按Agent累计token的预算警告。 | 观察，只作可信单用户辅助诊断继续探讨，强权限/预算/审计在宿主受权面另保证。 |
 | [dsh-green-meter](#plugin-1333913099-root) | Electron DSH 桌面整合 GPU 采样、能碳估算账本和费用控制台。 | [Q03](../../plugins/dclichang2022--dsh-green-meter/INSIGHT.md#research-q03) 校准前仅观察趋势。 |
@@ -279,7 +280,6 @@
 | [WorkDSH 企业连接](#plugin-1363739656-packages-enterprise-connection) | 从个人空间安装管理员归档后连接 WorkDSH 企业账号与协作。 | [Q03](../../plugins/techflag--workdsh--packages-enterprise-connection/INSIGHT.md#research-q03) 有匹配 Desktop 与测试后台才验证归档、身份和退出；任一边界未确认即暂停分发并退回个人空间。 |
 | [Yao Agents](#plugin-403559729-root) | 自托管的 Agent、任务与工作区管理平台，通过自己的设备运行任务，并接入 DeepSeek Harness。 | [Q04](../../plugins/yaoapp--yao/INSIGHT.md#research-q04) 若需要验证，先让隔离节点只处理可公开样例，分别核对正常、掉线和取消。 |
 | [ybkkasi](#plugin-1416699252-root) | 基于 DSH 和 Cordis 的企业 Agent 治理平台，提供组织、任务、审批、用量及审计。 | [Q03](../../plugins/01men--ybkkasi/INSIGHT.md#research-q03) 在隔离实例先完成双组织拒绝验收与单任务回读，再评估真实接入。 |
-| [无限五代 IG5](#plugin-1335211378-root) | 在 DSH 中提供工作台、会话状态与审批记录视图。 | 不为只读审核安装完整组件，继续使用批准的独立档案。 |
 | [鲸鱼记事本 DeepTrace](#plugin-1334073773-root) | 从 DSH 会话事件生成日报、周报和自选区间使用报告。 | 优先比较只读报表和已知日志。 |
 
 <a id="plugin-1335046216-packages-docker"></a>
@@ -1086,7 +1086,7 @@
 
 ## [DSH Connect WorkBuddy](../../plugins/dingminhua--dsh-connect-workbuddy/INSIGHT.md)
 
-[![GitHub ★ 2,674](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=2%2C674&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/dingminhua/dsh-connect-workbuddy) [![npm 30d 181,177](https://img.shields.io/static/v1?label=npm+30d&message=181%2C177&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-connect-workbuddy) [![最新发布 2026-12-16](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-16&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-connect-workbuddy)
+[![GitHub ★ 2,851](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=2%2C851&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/dingminhua/dsh-connect-workbuddy) [![npm 30d 188,497](https://img.shields.io/static/v1?label=npm+30d&message=188%2C497&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-connect-workbuddy) [![最新发布 2026-12-22](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-22&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-connect-workbuddy)
 
 > **用途**：审核既有对话费用时，需要区分单轮读数和账户总额。[Q01](../../plugins/dingminhua--dsh-connect-workbuddy/INSIGHT.md#research-q01)
 
@@ -1438,7 +1438,7 @@
 
 ## [DSH Plugin Manager](../../plugins/zhu1090093659--dsh-web--packages-dsh-plugin-manager/INSIGHT.md)
 
-[![GitHub ★ 10,839](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=10%2C839&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/zhu1090093659/dsh-web) [![npm 30d 42,553](https://img.shields.io/static/v1?label=npm+30d&message=42%2C553&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-client-ui-plugin-manager) [![最新发布 2026-12-16](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-16&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-client-ui-plugin-manager)
+[![GitHub ★ 10,876](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=10%2C876&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/zhu1090093659/dsh-web) [![npm 30d 44,791](https://img.shields.io/static/v1?label=npm+30d&message=44%2C791&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-client-ui-plugin-manager) [![最新发布 2026-12-21](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-21&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-client-ui-plugin-manager)
 
 > **用途**：管理多份配置时，需要查清哪些依赖有版本差异。[Q01](../../plugins/zhu1090093659--dsh-web--packages-dsh-plugin-manager/INSIGHT.md#research-q01)
 
@@ -1694,7 +1694,7 @@
 
 ## [DSH SSH](../../plugins/zhu1090093659--dsh-web--packages-dsh-ssh/INSIGHT.md)
 
-[![GitHub ★ 10,839](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=10%2C839&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/zhu1090093659/dsh-web) [![npm 30d 51,504](https://img.shields.io/static/v1?label=npm+30d&message=51%2C504&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-ssh) [![最新发布 2026-12-16](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-16&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-ssh)
+[![GitHub ★ 10,876](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=10%2C876&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/zhu1090093659/dsh-web) [![npm 30d 54,361](https://img.shields.io/static/v1?label=npm+30d&message=54%2C361&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-ssh) [![最新发布 2026-12-21](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-21&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-ssh)
 
 > **用途**：交接多个项目时，维护者需要区分当前状态与缓存记录。[Q01](../../plugins/zhu1090093659--dsh-web--packages-dsh-ssh/INSIGHT.md#research-q01)
 
@@ -1758,7 +1758,7 @@
 
 ## [DSH Web All](../../plugins/zhu1090093659--dsh-web--packages-dsh-web-all/INSIGHT.md)
 
-[![GitHub ★ 10,839](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=10%2C839&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/zhu1090093659/dsh-web) [![npm 30d 44,895](https://img.shields.io/static/v1?label=npm+30d&message=44%2C895&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-web-all) [![最新发布 2026-12-12](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-12&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-web-all)
+[![GitHub ★ 10,876](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=10%2C876&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/zhu1090093659/dsh-web) [![npm 30d 50,436](https://img.shields.io/static/v1?label=npm+30d&message=50%2C436&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-web-all) [![最新发布 2026-12-21](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-21&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-web-all)
 
 > **用途**：维护多套看板环境时，可集中核对主插件和扩展顺序。[Q01](../../plugins/zhu1090093659--dsh-web--packages-dsh-web-all/INSIGHT.md#research-q01)
 
@@ -2169,6 +2169,22 @@
 > **建议**：[Q04](../../plugins/awesome-dsh-plugin--dsh-find-plugin/INSIGHT.md#research-q04) 在已有来源note上增加有限范围、时间与未核状态的候选交接说明，比较是否减少把目录收录误认安全认可；收益和阅读成本未验证。
 
 [查看完整分析](../../plugins/awesome-dsh-plugin--dsh-find-plugin/INSIGHT.md) · [返回表格](#category-index)
+
+<a id="plugin-1431937652-root"></a>
+
+## [dsh-get-it-for-free](../../plugins/hulibuld--dsh-get-it-for-free/INSIGHT.md)
+
+[![GitHub ★ 38](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=38&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/hulibuld/dsh-get-it-for-free) [![npm 30d 5,879](https://img.shields.io/static/v1?label=npm+30d&message=5%2C879&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-get-it-for-free) [![最新发布 2026-12-16](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-16&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-get-it-for-free)
+
+> **用途**：渠道维护者要知道哪些模型刚加入、退出或改变。
+
+> **亮点**：把多轮清单整理成增删变更记录，减少人工对表。[Q02](../../plugins/hulibuld--dsh-get-it-for-free/INSIGHT.md#research-q02)
+
+> **思考**：没有变化也可能是没拿到新列表，旧记录的时间不能独立证明可用性。[Q02](../../plugins/hulibuld--dsh-get-it-for-free/INSIGHT.md#research-q02)
+
+> **建议**：分列成功读取和最近尝试时间，或能减少误读。[Q03](../../plugins/hulibuld--dsh-get-it-for-free/INSIGHT.md#research-q03)
+
+[查看完整分析](../../plugins/hulibuld--dsh-get-it-for-free/INSIGHT.md) · [返回表格](#category-index)
 
 <a id="plugin-1334692596-root"></a>
 
@@ -4554,22 +4570,6 @@
 
 [查看完整分析](../../plugins/01men--ybkkasi/INSIGHT.md) · [返回表格](#category-index)
 
-<a id="plugin-1335211378-root"></a>
-
-## [无限五代 IG5](../../plugins/minglink--dsh-infinite-gen-5/INSIGHT.md)
-
-[![GitHub ★ 5,065](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=5%2C065&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Minglink/dsh-infinite-gen-5)
-
-> **用途**：审阅既有记录时需要分清批准、执行和日志完整性。[Q01](../../plugins/minglink--dsh-infinite-gen-5/INSIGHT.md#research-q01)
-
-> **亮点**：页面能把审核线索集中起来，并提示部分记录未扫描的情况。[Q02](../../plugins/minglink--dsh-infinite-gen-5/INSIGHT.md#research-q02)
-
-> **思考**：批准结果不代表交付已完成，空页也可能来自读取失败。[Q01](../../plugins/minglink--dsh-infinite-gen-5/INSIGHT.md#research-q01) [Q02](../../plugins/minglink--dsh-infinite-gen-5/INSIGHT.md#research-q02)
-
-> **建议**：可在审核表单独列出证据完整性，检验错误签收是否减少。[Q04](../../plugins/minglink--dsh-infinite-gen-5/INSIGHT.md#research-q04)
-
-[查看完整分析](../../plugins/minglink--dsh-infinite-gen-5/INSIGHT.md) · [返回表格](#category-index)
-
 <a id="plugin-1334073773-root"></a>
 
 ## [鲸鱼记事本 DeepTrace](../../plugins/senmuuuuw--dsh-whale-report/INSIGHT.md)
@@ -4590,4 +4590,4 @@
 
 ## 更新时间
 
-2026-12-22
+2026-12-23

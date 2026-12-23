@@ -1,0 +1,50 @@
+{
+    "repository": "gtt116/enikk",
+    "repository_id": 1258189993,
+    "captured_at": "2026-12-23T02:56:04.089Z",
+    "window_start": "2026-11-23T02:56:04.089Z",
+    "stars": 79,
+    "pushed_at": "2026-12-19T00:54:12Z",
+    "issues": {
+        "open": null,
+        "closed": 18,
+        "created_30d": 0,
+        "closed_30d": 3,
+        "updated_30d": 5
+    },
+    "errors": [
+        {
+            "target": "open",
+            "message": "GitHub request failed for search/issues?q=repo%3Agtt116%2Fenikk%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID ACDC:2C6B07:1B07ED0:1C67678:6B2B3934 and timestamp 2026-12-23 03:00:05 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+        }
+    ],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-23T02:02:44.189Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "17dcfe0a1942314c6a1149c8933b62ea4b0820ec",
+        "blob_sha": "13bf6de92166fc9dee09e30c3823b7edf8c19742",
+        "errors_blob_sha": "d1bac057622a43d22371d1d8a26ea0a93ecc3804",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "enikk",
+        "captured_at": "2026-12-23T02:56:04.089Z",
+        "window_start": "2026-11-23",
+        "window_end": "2026-12-22",
+        "downloads_30d": null,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-23:2026-12-22/enikk",
+        "error": "HTTP 404",
+        "publication": {
+            "first_published_at": null,
+            "captured_at": "2026-12-23T02:56:04.089Z",
+            "source_url": "https://registry.npmjs.org/enikk",
+            "error": "HTTP 404",
+            "latest_version": null,
+            "latest_published_at": null,
+            "latest_error": "HTTP 404"
+        }
+    }
+}

@@ -1,61 +1,49 @@
 {
     "repository": "NanmiCoder/dsh-agent-teams",
     "repository_id": 1332073142,
-    "captured_at": "2026-12-17T12:21:53.800Z",
-    "window_start": "2026-11-17T12:21:53.800Z",
-    "stars": 3366,
-    "pushed_at": "2026-12-13T18:41:35Z",
+    "captured_at": "2026-12-23T02:56:04.089Z",
+    "window_start": "2026-11-23T02:56:04.089Z",
+    "stars": 3441,
+    "pushed_at": "2026-12-22T14:22:01Z",
     "issues": {
-        "open": null,
-        "closed": null,
-        "created_30d": null,
+        "open": 61,
+        "closed": 189,
+        "created_30d": 16,
         "closed_30d": null,
         "updated_30d": null
     },
     "errors": [
         {
-            "target": "open",
-            "message": "GitHub request failed for search/issues?q=repo%3ANanmiCoder%2Fdsh-agent-teams%20is%3Aissue%20is%3Aopen&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID D646:26C92F:1B3427:4D9A33:6B23D45F and timestamp 2026-12-17 12:24:00 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "closed",
-            "message": "GitHub request failed for search/issues?q=repo%3ANanmiCoder%2Fdsh-agent-teams%20is%3Aissue%20is%3Aclosed&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID D67A:26C92F:1B3BFC:4DB015:6B23D461 and timestamp 2026-12-17 12:24:01 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
-            "target": "created_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3ANanmiCoder%2Fdsh-agent-teams%20is%3Aissue%20created%3A2026-11-17T12%3A21%3A53.800Z..2026-12-17T12%3A21%3A53.800Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID D6AA:2D3AB4:19FFA3:4A2903:6B23D463 and timestamp 2026-12-17 12:24:03 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
-        },
-        {
             "target": "closed_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3ANanmiCoder%2Fdsh-agent-teams%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-17T12%3A21%3A53.800Z..2026-12-17T12%3A21%3A53.800Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID D6D4:394B5D:1C17CF:50587F:6B23D464 and timestamp 2026-12-17 12:24:04 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+            "message": "GitHub request failed for search/issues?q=repo%3ANanmiCoder%2Fdsh-agent-teams%20is%3Aissue%20is%3Aclosed%20closed%3A2026-11-23T02%3A56%3A04.089Z..2026-12-23T02%3A56%3A04.089Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 964E:1411D5:6BFC8:BC31B:6B2B38D2 and timestamp 2026-12-23 02:58:26 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
         },
         {
             "target": "updated_30d",
-            "message": "GitHub request failed for search/issues?q=repo%3ANanmiCoder%2Fdsh-agent-teams%20is%3Aissue%20updated%3A2026-11-17T12%3A21%3A53.800Z..2026-12-17T12%3A21%3A53.800Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID D6F8:CF750:1E977C:578045:6B23D465 and timestamp 2026-12-17 12:24:06 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
+            "message": "GitHub request failed for search/issues?q=repo%3ANanmiCoder%2Fdsh-agent-teams%20is%3Aissue%20updated%3A2026-11-23T02%3A56%3A04.089Z..2026-12-23T02%3A56%3A04.089Z&per_page=1: gh: API rate limit exceeded for user ID 84020791. If you reach out to GitHub Support for help, please include the request ID 967A:3A52B:6759D:B7342:6B2B38D4 and timestamp 2026-12-23 02:58:28 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)"
         }
     ],
     "archived": false,
     "git_cache": {
-        "captured_at": "2026-12-17T10:35:41.342Z",
+        "captured_at": "2026-12-23T02:02:44.189Z",
         "source_repository": "thundax-lyp/dsh-plugin-meta",
         "path": "data/GIT-META.jsonl",
         "errors_path": "data/GIT-ERRORS.jsonl",
-        "commit_sha": "faa2a7e6021bc8c89df41a8038204d6ad16a8d16",
-        "blob_sha": "f479b24a8a5e8800f413e36245e470a339254fe0",
-        "errors_blob_sha": "37b576cb124fd655ca9c63eb3ca5944650bce95c",
+        "commit_sha": "17dcfe0a1942314c6a1149c8933b62ea4b0820ec",
+        "blob_sha": "13bf6de92166fc9dee09e30c3823b7edf8c19742",
+        "errors_blob_sha": "d1bac057622a43d22371d1d8a26ea0a93ecc3804",
         "latest_error": null
     },
     "npm": {
         "package_name": "@nanmicoder/dsh-agent-teams",
-        "captured_at": "2026-12-16T05:58:47.196Z",
-        "window_start": "2026-11-16",
-        "window_end": "2026-12-15",
-        "downloads_30d": 62788,
-        "source_url": "https://api.npmjs.org/downloads/point/2026-11-16:2026-12-15/%40nanmicoder%2Fdsh-agent-teams",
+        "captured_at": "2026-12-23T01:27:07.744Z",
+        "window_start": "2026-11-23",
+        "window_end": "2026-12-22",
+        "downloads_30d": 71495,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-23:2026-12-22/%40nanmicoder%2Fdsh-agent-teams",
         "error": null,
         "publication": {
             "first_published_at": "2026-08-14T10:27:18.824Z",
-            "captured_at": "2026-12-16T05:58:47.196Z",
+            "captured_at": "2026-12-23T01:27:07.744Z",
             "source_url": "https://registry.npmjs.org/%40nanmicoder%2Fdsh-agent-teams",
             "error": null,
             "latest_version": "0.1.34",

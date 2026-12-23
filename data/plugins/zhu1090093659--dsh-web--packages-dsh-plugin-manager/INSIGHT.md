@@ -2,10 +2,10 @@
 
 [返回分类](../../views/categories/INFRASTRUCTURE.md) · [返回首页](../../../README.md)
 
-源码版本：[6babea6](https://github.com/zhu1090093659/dsh-web/tree/6babea6685462ca39c027301b76653606607f39e/packages/dsh-plugin-manager)
+源码版本：[e7174d9](https://github.com/zhu1090093659/dsh-web/tree/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-plugin-manager)
 
 <!-- BEGIN META -->
-[![GitHub ★ 10,839](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=10%2C839&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/zhu1090093659/dsh-web) [![npm 30d 42,553](https://img.shields.io/static/v1?label=npm+30d&message=42%2C553&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-client-ui-plugin-manager) [![最新发布 2026-12-16](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-16&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-client-ui-plugin-manager)
+[![GitHub ★ 10,876](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=10%2C876&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/zhu1090093659/dsh-web) [![npm 30d 44,791](https://img.shields.io/static/v1?label=npm+30d&message=44%2C791&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-client-ui-plugin-manager) [![最新发布 2026-12-21](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-21&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-client-ui-plugin-manager)
 <!-- END META -->
 
 > **功能**：在 DSH 插件页检查安装版本和注册表版本，并提示宿主兼容条件。
@@ -57,7 +57,7 @@
 
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
 | --- | --- | --- | --- |
-| DSH ≥0.3.0-rc.3 | 清单要求 | 挂载 | 兼容未证 |
+| DSH ≥0.3.0-rc.4 | 清单要求 | 挂载 | 兼容未证 |
 | 可读配置与注册表 | 检查所需 | 取清单 | 可能漏项 |
 
 #### 启动步骤
@@ -113,7 +113,7 @@
 
 核实网关和页面分支，未验证实际升级。
 
-- 已检查：作者 README、包清单、源码路径 packages/dsh-plugin-manager/cordis.patch.yml、packages/dsh-plugin-manager/src/client/index.ts、packages/dsh-plugin-manager/src/host/routes.ts、packages/dsh-plugin-manager/src/client/PluginUpdatePatch.tsx、packages/dsh-plugin-manager/src/core/updates.ts、packages/dsh-plugin-manager/package.json、packages/dsh-plugin-manager/src/index.ts、packages/dsh-plugin-manager/src/host/gateway.ts 及固定范围 inventory；组件：packages/dsh-plugin-manager。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 packages/dsh-plugin-manager/cordis.patch.yml、packages/dsh-plugin-manager/src/client/index.ts、packages/dsh-plugin-manager/src/host/routes.ts、packages/dsh-plugin-manager/src/client/BuiltinPlugins.tsx、packages/dsh-plugin-manager/src/client/PluginUpdatePatch.tsx、packages/dsh-plugin-manager/src/core/updates.ts、packages/dsh-plugin-manager/package.json、packages/dsh-plugin-manager/src/index.ts、packages/dsh-plugin-manager/src/host/gateway.ts 及固定范围 inventory；组件：packages/dsh-plugin-manager。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
 - 边界：没有查询真实注册表或执行更新。
 - 下一步：以混合来源清单测试空结果解释。
@@ -121,8 +121,8 @@
 **分析版本**
 
 - **仓库**：[zhu1090093659/dsh-web](https://github.com/zhu1090093659/dsh-web)
-- **版本号**：0.4.28（[固定提交 6babea6](https://github.com/zhu1090093659/dsh-web/tree/6babea6685462ca39c027301b76653606607f39e)）
-- **版本日期**：2026-12-17（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：0.4.33（[固定提交 e7174d9](https://github.com/zhu1090093659/dsh-web/tree/e7174d92105a0264ea4c9389a6d870cf7aa93b61)）
+- **版本日期**：2026-12-23（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -145,21 +145,21 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 3 | 349 | — | — | 12323 |
-| .tsx | source | 5 | 1276 | 1131 | 35 | — |
-| .ts | source | 25 | 4987 | 4346 | 247 | — |
-| .ts | test | 32 | 8229 | 6355 | 837 | — |
-| .tsx | test | 5 | 1975 | 1410 | 245 | — |
+| .md | source | 3 | 377 | — | — | 13572 |
+| .tsx | source | 4 | 1447 | 1295 | 38 | — |
+| .ts | source | 25 | 5045 | 4402 | 246 | — |
+| .ts | test | 32 | 8233 | 6359 | 837 | — |
+| .tsx | test | 5 | 2052 | 1465 | 258 | — |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 0](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=0&color=737b86&logo=github)](https://github.com/zhu1090093659/dsh-web/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 60](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=60&color=737b86&logo=github)](https://github.com/zhu1090093659/dsh-web/issues?q=is%3Aissue+created%3A2026-11-17T12%3A21%3A53.800Z..2026-12-17T12%3A21%3A53.800Z) [![近30天关闭 61](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=61&color=737b86&logo=github)](https://github.com/zhu1090093659/dsh-web/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-17T12%3A21%3A53.800Z..2026-12-17T12%3A21%3A53.800Z)
+[![近30天新建 61](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=61&color=737b86&logo=github)](https://github.com/zhu1090093659/dsh-web/issues?q=is%3Aissue+created%3A2026-11-23T02%3A56%3A04.089Z..2026-12-23T02%3A56%3A04.089Z) [![近30天关闭 61](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=61&color=737b86&logo=github)](https://github.com/zhu1090093659/dsh-web/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-23T02%3A56%3A04.089Z..2026-12-23T02%3A56%3A04.089Z)
 
+暂未获取：Issue 未关闭。
 
-
-统计日期：2026-12-17。
+统计日期：2026-12-23。
 
 <a id="detail-section-10"></a>
 
@@ -177,11 +177,11 @@
 
 #### 完整回答
 
-管理多个 profile 的人员可在原生详情页查看插件版本差异，免去逐个打开注册表查包名。网关按当前配置快照收集直接注册表依赖和迁移目标，并发上限为六。读取失败会被转换为缺少清单。普通依赖缺清单、版本相同或来源不匹配都会跳过；版本不等也不自动表示远端更新。因此空列表不能作为全量已更新的凭据，合格盘点要保留已装项、来源和未确认项。
+管理多个 profile 的人员可在原生详情页查看插件版本差异，免去逐个打开注册表查包名。网关按当前配置快照收集直接注册表依赖和迁移目标，并发上限为六。读取失败会被转换为缺少清单。普通依赖缺清单、版本相同或来源不匹配都会跳过；版本不等也不自动表示远端更新。因此空列表不能作为全量已更新的凭据，合格盘点要保留已装项、来源和未确认项。内置插件和 Agent 预设通过独立页签注册。预设行显示模块状态和损坏原因，这些信息不能用更新列表代替。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[packages/dsh-plugin-manager/cordis.patch.yml:4-5](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-plugin-manager/cordis.patch.yml#L4-L5)
+**依据 1 · 源码核查**：[packages/dsh-plugin-manager/cordis.patch.yml:4-5](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-plugin-manager/cordis.patch.yml#L4-L5)
 
 装配入口。
 
@@ -190,11 +190,49 @@
       name: '@linxin666/dsh-client-ui-plugin-manager'
 ```
 
-**依据 2 · 源码核查**：[packages/dsh-plugin-manager/src/client/index.ts:387-393](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-plugin-manager/src/client/index.ts#L387-L393)
+**依据 2 · 源码核查**：[packages/dsh-plugin-manager/src/client/index.ts:360-401](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-plugin-manager/src/client/index.ts#L360-L401)
 
 详情视图。
 
+<details>
+<summary>查看原文（42行）</summary>
+
 ```text
+  ctx.slots.inject('plugins.tab', () => {
+    try {
+      return ctx.slots.register({
+        name: 'plugins.tab',
+        id: 'builtin-plugins',
+        order: 20,
+        label: () => ctx.locale.bind(NS)('builtinGroup'),
+        locale: NS,
+        inject: () => ({ resolveText: (text: DisplayText) => ctx.locale.resolveText(text) }),
+      }, BuiltinPluginsTab)
+    } catch (error) {
+      console.warn('plugin-manager: registering the built-in plugins tab failed', error)
+      return () => {}
+    }
+  })
+
+  ctx.slots.inject('plugins.tab', () => {
+    try {
+      return ctx.slots.register({
+        name: 'plugins.tab',
+        id: 'agent-presets',
+        order: 30,
+        label: () => ctx.locale.bind(NS)('presetGroup'),
+        locale: NS,
+        inject: () => ({ resolveText: (text: DisplayText) => ctx.locale.resolveText(text) }),
+      }, AgentPresetsTab)
+    } catch (error) {
+      console.warn('plugin-manager: registering the agent presets tab failed', error)
+      return () => {}
+    }
+  })
+
+  // The official page declares this slot at runtime; inject waits for that declaration.
+  ctx.slots.inject('plugins.detail.section', () => {
+    try {
       return ctx.slots.register({
         name: 'plugins.detail.section',
         id: 'family-update-check',
@@ -204,7 +242,9 @@
       }, PluginUpdatePatch)
 ```
 
-**依据 3 · 源码核查**：[packages/dsh-plugin-manager/src/host/routes.ts:63-63](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-plugin-manager/src/host/routes.ts#L63-L63)
+</details>
+
+**依据 3 · 源码核查**：[packages/dsh-plugin-manager/src/host/routes.ts:63-63](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-plugin-manager/src/host/routes.ts#L63-L63)
 
 并发上限。
 
@@ -212,7 +252,7 @@
 const REGISTRY_FETCH_CONCURRENCY = 6
 ```
 
-**依据 4 · 源码核查**：[packages/dsh-plugin-manager/src/host/routes.ts:78-89](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-plugin-manager/src/host/routes.ts#L78-L89)
+**依据 4 · 源码核查**：[packages/dsh-plugin-manager/src/host/routes.ts:78-89](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-plugin-manager/src/host/routes.ts#L78-L89)
 
 失败转为空值。
 
@@ -236,7 +276,7 @@ const REGISTRY_FETCH_CONCURRENCY = 6
 
 </details>
 
-**依据 5 · 源码核查**：[packages/dsh-plugin-manager/src/host/routes.ts:540-549](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-plugin-manager/src/host/routes.ts#L540-L549)
+**依据 5 · 源码核查**：[packages/dsh-plugin-manager/src/host/routes.ts:540-549](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-plugin-manager/src/host/routes.ts#L540-L549)
 
 来源筛选。
 
@@ -258,7 +298,7 @@ const REGISTRY_FETCH_CONCURRENCY = 6
 
 </details>
 
-**依据 6 · 源码核查**：[packages/dsh-plugin-manager/src/host/routes.ts:584-598](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-plugin-manager/src/host/routes.ts#L584-L598)
+**依据 6 · 源码核查**：[packages/dsh-plugin-manager/src/host/routes.ts:584-598](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-plugin-manager/src/host/routes.ts#L584-L598)
 
 清单比较与输出。
 
@@ -285,6 +325,36 @@ const REGISTRY_FETCH_CONCURRENCY = 6
 
 </details>
 
+**依据 7 · 源码核查**：[packages/dsh-plugin-manager/src/client/BuiltinPlugins.tsx:652-669](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-plugin-manager/src/client/BuiltinPlugins.tsx#L652-L669)
+
+预设行状态与异常提示
+
+<details>
+<summary>查看原文（18行）</summary>
+
+```text
+                    return (
+                      <li
+                        key={row.entryId ?? `${selectedPreset.id}:${String(index)}`}
+                        className={css.presetRow}
+                        data-dsh-part="preset-row"
+                        data-preset-state={presetRowState(row)}
+                      >
+                        <span className={css.presetRowMain}>
+                          <span className={css.presetRowName}>{title}</span>
+                          {details.length > 0 && <span className={css.presetRowModule}>{details.join(' · ')}</span>}
+                        </span>
+                        <span className={css.presetRowState}>{presetRowText(row, t)}</span>
+                      </li>
+                    )
+                  })}
+                </ul>
+              ) : (
+                <p className={css.presetBroken} role="alert">{t('presetBroken', { reason: selectedPreset.broken })}</p>
+```
+
+</details>
+
 #### 缺口
 
 - 真实注册表失查比例未知。
@@ -305,7 +375,7 @@ const REGISTRY_FETCH_CONCURRENCY = 6
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[packages/dsh-plugin-manager/src/client/PluginUpdatePatch.tsx:79-85](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-plugin-manager/src/client/PluginUpdatePatch.tsx#L79-L85)
+**依据 1 · 源码核查**：[packages/dsh-plugin-manager/src/client/PluginUpdatePatch.tsx:79-85](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-plugin-manager/src/client/PluginUpdatePatch.tsx#L79-L85)
 
 开放与未核实判定。
 
@@ -319,7 +389,7 @@ export function dshGateOf(item: Pick<PluginUpdateItem, 'compatible' | 'hostVersi
 }
 ```
 
-**依据 2 · 源码核查**：[packages/dsh-plugin-manager/src/core/updates.ts:41-46](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-plugin-manager/src/core/updates.ts#L41-L46)
+**依据 2 · 源码核查**：[packages/dsh-plugin-manager/src/core/updates.ts:41-46](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-plugin-manager/src/core/updates.ts#L41-L46)
 
 批量过滤条件。
 
@@ -332,7 +402,7 @@ export function applicableUpdates(items: readonly PluginUpdateItem[]): PluginUpd
   return thirdPartyUpdates(items).filter(isUpdateApplicable)
 ```
 
-**依据 3 · 源码核查**：[packages/dsh-plugin-manager/src/host/routes.ts:383-399](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-plugin-manager/src/host/routes.ts#L383-L399)
+**依据 3 · 源码核查**：[packages/dsh-plugin-manager/src/host/routes.ts:383-399](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-plugin-manager/src/host/routes.ts#L383-L399)
 
 锁前预取和锁内重读。
 
@@ -361,7 +431,7 @@ export function applicableUpdates(items: readonly PluginUpdateItem[]): PluginUpd
 
 </details>
 
-**依据 4 · 源码核查**：[packages/dsh-plugin-manager/src/client/PluginUpdatePatch.tsx:208-224](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-plugin-manager/src/client/PluginUpdatePatch.tsx#L208-L224)
+**依据 4 · 源码核查**：[packages/dsh-plugin-manager/src/client/PluginUpdatePatch.tsx:208-224](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-plugin-manager/src/client/PluginUpdatePatch.tsx#L208-L224)
 
 完成、重启和错误状态。
 
@@ -406,24 +476,24 @@ export function applicableUpdates(items: readonly PluginUpdateItem[]): PluginUpd
 
 #### 完整回答
 
-建议只用隔离配置做只读检查。宿主无法解析目标配置或目录不存在时不装配网关。通道检测等待 CLI 输出有单独时限，非零退出会返回否定，不能据此断言官方通道永久缺失。管理员需核对宿主版本、网络和目标 profile，按一次可解释的版本清单分别计请求量与排障时间。遇到覆盖缺口回到逐包核对，退出清理路由不代表撤销已经发生的升级。
+建议只用隔离配置做只读检查。宿主无法解析目标配置或目录不存在时不装配网关。通道检测等待 CLI 输出有单独时限，非零退出会返回否定，不能据此断言官方通道永久缺失。管理员需核对宿主版本、网络和目标 profile，按一次可解释的版本清单分别计请求量与排障时间。遇到覆盖缺口回到逐包核对，退出清理路由不代表撤销已经发生的升级。最低宿主为 0.3.0-rc.4。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[packages/dsh-plugin-manager/package.json:23-28](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-plugin-manager/package.json#L23-L28)
+**依据 1 · 源码核查**：[packages/dsh-plugin-manager/package.json:23-28](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-plugin-manager/package.json#L23-L28)
 
 最低宿主。
 
 ```text
   "dsh": {
     "engines": {
-      "dsh": ">=0.3.0-rc.3"
+      "dsh": ">=0.3.0-rc.4"
     },
     "bundle": {
       "patch": "./cordis.patch.yml"
 ```
 
-**依据 2 · 源码核查**：[packages/dsh-plugin-manager/src/index.ts:30-42](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-plugin-manager/src/index.ts#L30-L42)
+**依据 2 · 源码核查**：[packages/dsh-plugin-manager/src/index.ts:30-42](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-plugin-manager/src/index.ts#L30-L42)
 
 目标配置。
 
@@ -448,7 +518,7 @@ function applyImpl(ctx: Context): void {
 
 </details>
 
-**依据 3 · 源码核查**：[packages/dsh-plugin-manager/src/host/gateway.ts:17-19](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-plugin-manager/src/host/gateway.ts#L17-L19)
+**依据 3 · 源码核查**：[packages/dsh-plugin-manager/src/host/gateway.ts:17-19](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-plugin-manager/src/host/gateway.ts#L17-L19)
 
 检测等待时间。
 
@@ -458,7 +528,7 @@ const REMOVE_TIMEOUT_MS = 2 * 60_000
 const DETECT_CHANNELS_TIMEOUT_MS = 30_000
 ```
 
-**依据 4 · 源码核查**：[packages/dsh-plugin-manager/src/host/gateway.ts:430-438](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-plugin-manager/src/host/gateway.ts#L430-L438)
+**依据 4 · 源码核查**：[packages/dsh-plugin-manager/src/host/gateway.ts:430-438](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-plugin-manager/src/host/gateway.ts#L430-L438)
 
 通道检测。
 
@@ -474,7 +544,7 @@ const DETECT_CHANNELS_TIMEOUT_MS = 30_000
 }
 ```
 
-**依据 5 · 源码核查**：[packages/dsh-plugin-manager/src/index.ts:47-53](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-plugin-manager/src/index.ts#L47-L53)
+**依据 5 · 源码核查**：[packages/dsh-plugin-manager/src/index.ts:47-53](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-plugin-manager/src/index.ts#L47-L53)
 
 路由释放。
 
@@ -504,11 +574,11 @@ const DETECT_CHANNELS_TIMEOUT_MS = 30_000
 
 #### 完整回答
 
-若把查到、未查和无需比较的数量随清单显示，维护者可能更少误读空结果。仅显示失败总数又可能掩盖不同来源的正常排除。
+若把查到、未查和无需比较的数量随清单显示，维护者可能更少误读空结果。仅显示失败总数又可能掩盖不同来源的正常排除。对照已知包清单，分别统计误报全部最新次数与复核分钟数。若误报不降，继续人工逐包检查。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[packages/dsh-plugin-manager/src/host/routes.ts:84-85](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-plugin-manager/src/host/routes.ts#L84-L85)
+**依据 1 · 源码核查**：[packages/dsh-plugin-manager/src/host/routes.ts:84-85](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-plugin-manager/src/host/routes.ts#L84-L85)
 
 读取失败状态。
 
@@ -517,7 +587,7 @@ const DETECT_CHANNELS_TIMEOUT_MS = 30_000
       results.set(current, manifest)
 ```
 
-**依据 2 · 源码核查**：[packages/dsh-plugin-manager/src/host/routes.ts:584-586](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-plugin-manager/src/host/routes.ts#L584-L586)
+**依据 2 · 源码核查**：[packages/dsh-plugin-manager/src/host/routes.ts:584-586](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-plugin-manager/src/host/routes.ts#L584-L586)
 
 过滤原因不同。
 

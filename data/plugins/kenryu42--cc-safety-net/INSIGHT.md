@@ -2,10 +2,10 @@
 
 [返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)
 
-源码版本：[9adb419](https://github.com/kenryu42/cc-safety-net/tree/9adb419b1c98fdfc52ca5242feef09a1cb15d146)
+源码版本：[01dd651](https://github.com/kenryu42/cc-safety-net/tree/01dd651930caf03774678164d8bb635c916a5433)
 
 <!-- BEGIN META -->
-[![GitHub ★ 2,249](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=2%2C249&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/kenryu42/cc-safety-net) [![npm 30d 219,091](https://img.shields.io/static/v1?label=npm+30d&message=219%2C091&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/cc-safety-net) [![最新发布 2026-12-12](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-12&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/cc-safety-net)
+[![GitHub ★ 2,278](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=2%2C278&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/kenryu42/cc-safety-net) [![npm 30d 219,328](https://img.shields.io/static/v1?label=npm+30d&message=219%2C328&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/cc-safety-net) [![最新发布 2026-12-18](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-18&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/cc-safety-net)
 <!-- END META -->
 
 > **功能**：为 DSH 工具调用添加执行前规则检查，并在执行后提示部分未纳入检查的工具。
@@ -114,7 +114,7 @@
 
 已核查守卫和审计分支，未运行插件或测试实际拦截率。
 
-- 已检查：作者 README、包清单、源码路径 package.json、src/entries/deepseek-harness/index.ts、src/hosts/deepseek-harness/guard.ts、src/gate/pipeline.ts、src/hosts/hook/plugin-adapter.ts、src/hosts/deepseek-harness/install.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 package.json、src/entries/deepseek-harness/index.ts、src/hosts/deepseek-harness/guard.ts、dist/deepseek-harness/cordis.patch.yml、src/gate/pipeline.ts、src/hosts/hook/plugin-adapter.ts、src/gate/secret/secret-protection.ts、src/hosts/deepseek-harness/install.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
 - 边界：仅限 DSH 工具入口和防御性使用边界，不评价其他宿主。
 - 下一步：使用无敏感内容的模拟记录对照启用清单、判定阶段及审批结果。
@@ -122,8 +122,8 @@
 **分析版本**
 
 - **仓库**：[kenryu42/cc-safety-net](https://github.com/kenryu42/cc-safety-net)
-- **版本号**：2.10.0（[固定提交 9adb419](https://github.com/kenryu42/cc-safety-net/tree/9adb419b1c98fdfc52ca5242feef09a1cb15d146)）
-- **版本日期**：2026-12-17（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：2.10.3（[固定提交 01dd651](https://github.com/kenryu42/cc-safety-net/tree/01dd651930caf03774678164d8bb635c916a5433)）
+- **版本日期**：2026-12-22（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -146,19 +146,19 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 65 | 3870 | — | — | 39263 |
-| .ts | source | 308 | 59697 | 54779 | 188 | — |
-| .ts | test | 265 | 70197 | 64934 | 1413 | — |
+| .md | source | 65 | 3880 | — | — | 39377 |
+| .ts | source | 308 | 59821 | 54681 | 415 | — |
+| .ts | test | 265 | 70426 | 64904 | 1678 | — |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 7](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=7&color=737b86&logo=github)](https://github.com/kenryu42/cc-safety-net/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 38](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=38&color=737b86&logo=github)](https://github.com/kenryu42/cc-safety-net/issues?q=is%3Aissue+created%3A2026-11-17T12%3A21%3A53.800Z..2026-12-17T12%3A21%3A53.800Z) [![近30天关闭 33](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=33&color=737b86&logo=github)](https://github.com/kenryu42/cc-safety-net/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-17T12%3A21%3A53.800Z..2026-12-17T12%3A21%3A53.800Z)
+[![Issue 未关闭 8](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=8&color=737b86&logo=github)](https://github.com/kenryu42/cc-safety-net/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 37](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=37&color=737b86&logo=github)](https://github.com/kenryu42/cc-safety-net/issues?q=is%3Aissue+created%3A2026-11-23T02%3A56%3A04.089Z..2026-12-23T02%3A56%3A04.089Z) [![近30天关闭 31](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=31&color=737b86&logo=github)](https://github.com/kenryu42/cc-safety-net/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-23T02%3A56%3A04.089Z..2026-12-23T02%3A56%3A04.089Z)
 
 
 
-统计日期：2026-12-17。
+统计日期：2026-12-23。
 
 <a id="detail-section-10"></a>
 
@@ -180,7 +180,7 @@
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[package.json:135-143](https://github.com/kenryu42/cc-safety-net/blob/9adb419b1c98fdfc52ca5242feef09a1cb15d146/package.json#L135-L143)
+**依据 1 · 源码核查**：[package.json:135-143](https://github.com/kenryu42/cc-safety-net/blob/01dd651930caf03774678164d8bb635c916a5433/package.json#L135-L143)
 
 环境与补丁
 
@@ -196,7 +196,7 @@
   },
 ```
 
-**依据 2 · 源码核查**：[src/entries/deepseek-harness/index.ts:1-6](https://github.com/kenryu42/cc-safety-net/blob/9adb419b1c98fdfc52ca5242feef09a1cb15d146/src/entries/deepseek-harness/index.ts#L1-L6)
+**依据 2 · 源码核查**：[src/entries/deepseek-harness/index.ts:1-6](https://github.com/kenryu42/cc-safety-net/blob/01dd651930caf03774678164d8bb635c916a5433/src/entries/deepseek-harness/index.ts#L1-L6)
 
 绑定守卫
 
@@ -209,7 +209,7 @@ export default {
   apply: registerDeepSeekHarnessGuard,
 ```
 
-**依据 3 · 源码核查**：[src/hosts/deepseek-harness/guard.ts:49-69](https://github.com/kenryu42/cc-safety-net/blob/9adb419b1c98fdfc52ca5242feef09a1cb15d146/src/hosts/deepseek-harness/guard.ts#L49-L69)
+**依据 3 · 源码核查**：[src/hosts/deepseek-harness/guard.ts:49-69](https://github.com/kenryu42/cc-safety-net/blob/01dd651930caf03774678164d8bb635c916a5433/src/hosts/deepseek-harness/guard.ts#L49-L69)
 
 拒绝格式及事件顺序
 
@@ -242,6 +242,16 @@ export function registerDeepSeekHarnessGuard(ctx: DeepSeekHarnessContext): void 
 
 </details>
 
+**依据 4 · 源码核查**：[dist/deepseek-harness/cordis.patch.yml:1-3](https://github.com/kenryu42/cc-safety-net/blob/01dd651930caf03774678164d8bb635c916a5433/dist/deepseek-harness/cordis.patch.yml#L1-L3)
+
+相对路径挂载守卫
+
+```text
+- insert:
+    - id: cc-safety-net
+      name: ./index.js
+```
+
 <a id="research-q02"></a>
 
 <a id="detail-section-12"></a>
@@ -252,11 +262,11 @@ export function registerDeepSeekHarnessGuard(ctx: DeepSeekHarnessContext): void 
 
 #### 完整回答
 
-守卫先取会话目录并核实工作根，无法识别的工作区有独立处理。规则管线结合已声明的工具和语义信息分析请求，命中敏感资料保护时生成拒绝、规则编号与证据。异常路径另有审计和失败策略，不能从一次正常拒绝推断分析故障时的行为。拒绝证据可能带原始命令和目标，应限制记录访问并在分享前脱敏。
+守卫先取会话目录并核实工作根，无法识别的工作区有独立处理。规则管线结合已声明的工具和语义信息分析请求，命中敏感资料保护时生成拒绝、规则编号与证据。异常路径另有审计和失败策略，不能从一次正常拒绝推断分析故障时的行为。拒绝证据可能带原始命令和目标，应限制记录访问并在分享前脱敏。处理 Git 操作数时会单独检查目标是否也出现在重定向集合中，按上下文归属区分路径。需在自有模拟目录校验审计所指对象，尚未核实不同命令组合的覆盖率。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/hosts/deepseek-harness/guard.ts:125-145](https://github.com/kenryu42/cc-safety-net/blob/9adb419b1c98fdfc52ca5242feef09a1cb15d146/src/hosts/deepseek-harness/guard.ts#L125-L145)
+**依据 1 · 源码核查**：[src/hosts/deepseek-harness/guard.ts:125-145](https://github.com/kenryu42/cc-safety-net/blob/01dd651930caf03774678164d8bb635c916a5433/src/hosts/deepseek-harness/guard.ts#L125-L145)
 
 会话根处理
 
@@ -289,7 +299,7 @@ function getDeepSeekHarnessToolCall(
 
 </details>
 
-**依据 2 · 源码核查**：[src/gate/pipeline.ts:138-156](https://github.com/kenryu42/cc-safety-net/blob/9adb419b1c98fdfc52ca5242feef09a1cb15d146/src/gate/pipeline.ts#L138-L156)
+**依据 2 · 源码核查**：[src/gate/pipeline.ts:138-156](https://github.com/kenryu42/cc-safety-net/blob/01dd651930caf03774678164d8bb635c916a5433/src/gate/pipeline.ts#L138-L156)
 
 声明与语义事实
 
@@ -320,7 +330,7 @@ function getDeepSeekHarnessToolCall(
 
 </details>
 
-**依据 3 · 源码核查**：[src/gate/pipeline.ts:284-298](https://github.com/kenryu42/cc-safety-net/blob/9adb419b1c98fdfc52ca5242feef09a1cb15d146/src/gate/pipeline.ts#L284-L298)
+**依据 3 · 源码核查**：[src/gate/pipeline.ts:284-298](https://github.com/kenryu42/cc-safety-net/blob/01dd651930caf03774678164d8bb635c916a5433/src/gate/pipeline.ts#L284-L298)
 
 规则编号和拒绝证据
 
@@ -347,7 +357,7 @@ function getDeepSeekHarnessToolCall(
 
 </details>
 
-**依据 4 · 源码核查**：[src/hosts/hook/plugin-adapter.ts:76-100](https://github.com/kenryu42/cc-safety-net/blob/9adb419b1c98fdfc52ca5242feef09a1cb15d146/src/hosts/hook/plugin-adapter.ts#L76-L100)
+**依据 4 · 源码核查**：[src/hosts/hook/plugin-adapter.ts:76-100](https://github.com/kenryu42/cc-safety-net/blob/01dd651930caf03774678164d8bb635c916a5433/src/hosts/hook/plugin-adapter.ts#L76-L100)
 
 异常决策及审计
 
@@ -384,7 +394,7 @@ function answerDenial<Result>(
 
 </details>
 
-**依据 5 · 源码核查**：[src/hosts/hook/plugin-adapter.ts:126-152](https://github.com/kenryu42/cc-safety-net/blob/9adb419b1c98fdfc52ca5242feef09a1cb15d146/src/hosts/hook/plugin-adapter.ts#L126-L152)
+**依据 5 · 源码核查**：[src/hosts/hook/plugin-adapter.ts:126-152](https://github.com/kenryu42/cc-safety-net/blob/01dd651930caf03774678164d8bb635c916a5433/src/hosts/hook/plugin-adapter.ts#L126-L152)
 
 正常判定与分析异常
 
@@ -423,6 +433,21 @@ function answerDenial<Result>(
 
 </details>
 
+**依据 6 · 源码核查**：[src/gate/secret/secret-protection.ts:951-958](https://github.com/kenryu42/cc-safety-net/blob/01dd651930caf03774678164d8bb635c916a5433/src/gate/secret/secret-protection.ts#L951-L958)
+
+Git 候选路径的归属判断
+
+```text
+  if (command === 'git') {
+    return [
+      ...preludeTargets,
+      ...extractGitOperandPathTargets(post, cwd, environment, budget).map((candidate) =>
+        redirectionTargets.has(candidate.target) ? here(candidate.target) : candidate,
+      ),
+    ];
+  }
+```
+
 <a id="research-q03"></a>
 
 <a id="detail-section-13"></a>
@@ -437,7 +462,7 @@ function answerDenial<Result>(
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/hosts/deepseek-harness/guard.ts:72-97](https://github.com/kenryu42/cc-safety-net/blob/9adb419b1c98fdfc52ca5242feef09a1cb15d146/src/hosts/deepseek-harness/guard.ts#L72-L97)
+**依据 1 · 源码核查**：[src/hosts/deepseek-harness/guard.ts:72-97](https://github.com/kenryu42/cc-safety-net/blob/01dd651930caf03774678164d8bb635c916a5433/src/hosts/deepseek-harness/guard.ts#L72-L97)
 
 按会话和工具去重
 
@@ -475,7 +500,7 @@ function noticeUndeclaredCommandTool(execution: unknown, noticed: Set<string>) {
 
 </details>
 
-**依据 2 · 源码核查**：[src/hosts/deepseek-harness/install.ts:21-29](https://github.com/kenryu42/cc-safety-net/blob/9adb419b1c98fdfc52ca5242feef09a1cb15d146/src/hosts/deepseek-harness/install.ts#L21-L29)
+**依据 2 · 源码核查**：[src/hosts/deepseek-harness/install.ts:21-29](https://github.com/kenryu42/cc-safety-net/blob/01dd651930caf03774678164d8bb635c916a5433/src/hosts/deepseek-harness/install.ts#L21-L29)
 
 桌面配置变更条件
 
@@ -491,7 +516,7 @@ const hasProfile = (environment: Environment, name: 'desktop' | 'web') =>
   existsSync(join(getDeepSeekHarnessProfilesDir(environment), name, 'package.json'));
 ```
 
-**依据 3 · 源码核查**：[src/hosts/hook/plugin-adapter.ts:126-136](https://github.com/kenryu42/cc-safety-net/blob/9adb419b1c98fdfc52ca5242feef09a1cb15d146/src/hosts/hook/plugin-adapter.ts#L126-L136)
+**依据 3 · 源码核查**：[src/hosts/hook/plugin-adapter.ts:126-136](https://github.com/kenryu42/cc-safety-net/blob/01dd651930caf03774678164d8bb635c916a5433/src/hosts/hook/plugin-adapter.ts#L126-L136)
 
 执行判断与审计配置
 

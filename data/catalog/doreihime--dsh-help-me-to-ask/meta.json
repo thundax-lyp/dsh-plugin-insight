@@ -1,0 +1,45 @@
+{
+    "repository": "DoreiHime/dsh-help-me-to-ask",
+    "repository_id": 1432632684,
+    "captured_at": "2026-12-23T02:56:04.089Z",
+    "window_start": "2026-11-23T02:56:04.089Z",
+    "stars": 48,
+    "pushed_at": "2026-10-26T15:33:48Z",
+    "issues": {
+        "open": 0,
+        "closed": 0,
+        "created_30d": 0,
+        "closed_30d": 0,
+        "updated_30d": 0
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-23T02:02:44.189Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "17dcfe0a1942314c6a1149c8933b62ea4b0820ec",
+        "blob_sha": "13bf6de92166fc9dee09e30c3823b7edf8c19742",
+        "errors_blob_sha": "d1bac057622a43d22371d1d8a26ea0a93ecc3804",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-help-me-to-ask",
+        "captured_at": "2026-12-19T05:20:19.386Z",
+        "window_start": "2026-11-19",
+        "window_end": "2026-12-18",
+        "downloads_30d": 7281,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-19:2026-12-18/dsh-help-me-to-ask",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-10-24T21:44:58.441Z",
+            "captured_at": "2026-12-19T05:20:19.386Z",
+            "source_url": "https://registry.npmjs.org/dsh-help-me-to-ask",
+            "error": null,
+            "latest_version": "1.0.5",
+            "latest_published_at": "2026-10-26T15:36:40.188Z",
+            "latest_error": null
+        }
+    }
+}

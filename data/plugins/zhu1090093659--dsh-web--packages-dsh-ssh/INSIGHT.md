@@ -2,10 +2,10 @@
 
 [返回分类](../../views/categories/INFRASTRUCTURE.md) · [返回首页](../../../README.md)
 
-源码版本：[6babea6](https://github.com/zhu1090093659/dsh-web/tree/6babea6685462ca39c027301b76653606607f39e/packages/dsh-ssh)
+源码版本：[e7174d9](https://github.com/zhu1090093659/dsh-web/tree/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-ssh)
 
 <!-- BEGIN META -->
-[![GitHub ★ 10,839](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=10%2C839&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/zhu1090093659/dsh-web) [![npm 30d 51,504](https://img.shields.io/static/v1?label=npm+30d&message=51%2C504&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-ssh) [![最新发布 2026-12-16](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-16&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-ssh)
+[![GitHub ★ 10,876](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=10%2C876&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/zhu1090093659/dsh-web) [![npm 30d 54,361](https://img.shields.io/static/v1?label=npm+30d&message=54%2C361&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-ssh) [![最新发布 2026-12-21](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-21&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-ssh)
 <!-- END META -->
 
 > **功能**：在 DSH Web 管理已授权的远程主机与项目状态。
@@ -58,7 +58,7 @@
 | 依赖或条件 | 是否必需 | 用途 | 缺失或不满足时 |
 | --- | --- | --- | --- |
 | Node ^24.22.3 或 ≥26.13.1 | 必需 | 运行 | 兼容未知 |
-| DSH ≥0.3.0-rc.3 | 声明要求 | 装配与显示 | 服务可能缺失 |
+| DSH ≥0.3.0-rc.4 | 声明要求 | 装配与显示 | 服务可能缺失 |
 
 #### 启动步骤
 
@@ -121,8 +121,8 @@
 **分析版本**
 
 - **仓库**：[zhu1090093659/dsh-web](https://github.com/zhu1090093659/dsh-web)
-- **版本号**：0.4.28（[固定提交 6babea6](https://github.com/zhu1090093659/dsh-web/tree/6babea6685462ca39c027301b76653606607f39e)）
-- **版本日期**：2026-12-17（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：0.4.33（[固定提交 e7174d9](https://github.com/zhu1090093659/dsh-web/tree/e7174d92105a0264ea4c9389a6d870cf7aa93b61)）
+- **版本日期**：2026-12-23（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -145,21 +145,22 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 3 | 391 | — | — | 9672 |
-| .ts | source | 33 | 13839 | 12099 | 603 | — |
-| .tsx | source | 18 | 5650 | 5100 | 145 | — |
-| .ts | test | 33 | 8739 | 7053 | 582 | — |
-| .tsx | test | 10 | 3519 | 2790 | 206 | — |
+| .md | source | 3 | 454 | — | — | 23037 |
+| .mjs | source | 1 | 23 | 21 | 0 | — |
+| .ts | source | 51 | 26991 | 24192 | 983 | — |
+| .tsx | source | 26 | 10013 | 9243 | 176 | — |
+| .ts | test | 78 | 32963 | 28740 | 1748 | — |
+| .tsx | test | 14 | 7743 | 6427 | 478 | — |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 0](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=0&color=737b86&logo=github)](https://github.com/zhu1090093659/dsh-web/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 60](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=60&color=737b86&logo=github)](https://github.com/zhu1090093659/dsh-web/issues?q=is%3Aissue+created%3A2026-11-17T12%3A21%3A53.800Z..2026-12-17T12%3A21%3A53.800Z) [![近30天关闭 61](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=61&color=737b86&logo=github)](https://github.com/zhu1090093659/dsh-web/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-17T12%3A21%3A53.800Z..2026-12-17T12%3A21%3A53.800Z)
+[![Issue 未关闭 0](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=0&color=737b86&logo=github)](https://github.com/zhu1090093659/dsh-web/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 61](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=61&color=737b86&logo=github)](https://github.com/zhu1090093659/dsh-web/issues?q=is%3Aissue+created%3A2026-11-23T02%3A56%3A04.089Z..2026-12-23T02%3A56%3A04.089Z) [![近30天关闭 61](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=61&color=737b86&logo=github)](https://github.com/zhu1090093659/dsh-web/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-23T02%3A56%3A04.089Z..2026-12-23T02%3A56%3A04.089Z)
 
 
 
-统计日期：2026-12-17。
+统计日期：2026-12-23。
 
 <a id="detail-section-10"></a>
 
@@ -181,7 +182,7 @@
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[packages/dsh-ssh/cordis.patch.yml:2-3](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-ssh/cordis.patch.yml#L2-L3)
+**依据 1 · 源码核查**：[packages/dsh-ssh/cordis.patch.yml:2-3](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-ssh/cordis.patch.yml#L2-L3)
 
 子包挂载。
 
@@ -190,26 +191,29 @@
       name: '@linxin666/dsh-ssh'
 ```
 
-**依据 2 · 源码核查**：[packages/dsh-ssh/src/index.ts:177-178](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-ssh/src/index.ts#L177-L178)
+**依据 2 · 源码核查**：[packages/dsh-ssh/src/index.ts:187-192](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-ssh/src/index.ts#L187-L192)
 
-管理器绑定。
+路由绑定项目管理对象及清理
 
 ```text
-  const { routes, upgrade, projectsUpgrade, closeProjectsStream, terminalSessions, remoteProjects } = makeRoutes({ store, engine, connection })
-  ctx.effect(() => () => { remoteProjects.dispose() }, 'dsh-ssh: remote projects')
+  // Capture connection trust in a scope that injects both halves before routes use it.
+  const connection = captureConnection(ctx, 'dsh-ssh: connection trust')
+
+
+  const { routes, upgrade, projectsUpgrade, closeProjectsStream, terminalSessions, remoteProjects, mirror } = makeRoutes({ store, engine, connection, ctx })
+  ctx.effect(() => () => { mirror?.dispose(); remoteProjects.dispose() }, 'dsh-ssh: remote projects')
 ```
 
-**依据 3 · 源码核查**：[packages/dsh-ssh/src/client/index.ts:126-128](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-ssh/src/client/index.ts#L126-L128)
+**依据 3 · 源码核查**：[packages/dsh-ssh/src/client/index.ts:169-170](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-ssh/src/client/index.ts#L169-L170)
 
 客户端注册。
 
 ```text
     disposers.push(registerSshPanel(ctx, controller, api, terminalFont, remoteProjects))
     disposers.push(registerSshSessionActivity(ctx, controller))
-    disposers.push(registerRemoteProjectsSurfaces(ctx, remoteProjects, api))
 ```
 
-**依据 4 · 源码核查**：[packages/dsh-ssh/src/client/panel/ProjectsTab.tsx:44-48](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-ssh/src/client/panel/ProjectsTab.tsx#L44-L48)
+**依据 4 · 源码核查**：[packages/dsh-ssh/src/client/panel/ProjectsTab.tsx:44-48](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-ssh/src/client/panel/ProjectsTab.tsx#L44-L48)
 
 初次加载。
 
@@ -221,12 +225,12 @@
 
 ```
 
-**依据 5 · 源码核查**：[packages/dsh-ssh/src/client/remote-projects/controller.ts:293-311](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-ssh/src/client/remote-projects/controller.ts#L293-L311)
+**依据 5 · 源码核查**：[packages/dsh-ssh/src/client/remote-projects/controller.ts:655-677](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-ssh/src/client/remote-projects/controller.ts#L655-L677)
 
 条件刷新。
 
 <details>
-<summary>查看原文（19行）</summary>
+<summary>查看原文（23行）</summary>
 
 ```text
   async loadDevices(options: { syncStale?: boolean } = {}): Promise<void> {
@@ -238,6 +242,10 @@
       const res = await this.api.listRemoteProjects()
       if (this.disposed) return
       this.applyDevices(res.devices, res.config)
+      this.applyMirrorIds(res.mirrors)
+      this.setMirrorTargets(res.mirrorTargets)
+      this.setMirrorParents(res.mirrorParents)
+      this.setMirrorModes(res.mirrorModes)
       this.loadingDevices = false
       this.commit()
 
@@ -252,7 +260,7 @@
 
 </details>
 
-**依据 6 · 源码核查**：[packages/dsh-ssh/src/client/panel/ProjectsTab.tsx:87-91](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-ssh/src/client/panel/ProjectsTab.tsx#L87-L91)
+**依据 6 · 源码核查**：[packages/dsh-ssh/src/client/panel/ProjectsTab.tsx:87-91](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-ssh/src/client/panel/ProjectsTab.tsx#L87-L91)
 
 独立刷新入口。
 
@@ -264,7 +272,7 @@
             {snap.syncingAliases.size > 0 ? tt('projects.status.syncing') : tt('projects.action.syncAll')}
 ```
 
-**依据 7 · 源码核查**：[packages/dsh-ssh/src/remote-projects/manager.ts:503-515](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-ssh/src/remote-projects/manager.ts#L503-L515)
+**依据 7 · 源码核查**：[packages/dsh-ssh/src/remote-projects/manager.ts:752-764](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-ssh/src/remote-projects/manager.ts#L752-L764)
 
 成功保存，异常分流。
 
@@ -277,7 +285,7 @@
         latencyMs,
         stale: false,
         projects,
-        ungroupedSessions: payload.ungroupedSessions ?? [],
+        ungroupedSessions: (payload.ungroupedSessions ?? []).map(reconcileSession),
       }
       this.snapshots.set(host.alias, snapshot)
       this.persistCache()
@@ -309,12 +317,12 @@
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[packages/dsh-ssh/src/remote-projects/manager.ts:531-555](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-ssh/src/remote-projects/manager.ts#L531-L555)
+**依据 1 · 源码核查**：[packages/dsh-ssh/src/remote-projects/manager.ts:780-810](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-ssh/src/remote-projects/manager.ts#L780-L810)
 
 继承旧项目与时间。
 
 <details>
-<summary>查看原文（25行）</summary>
+<summary>查看原文（31行）</summary>
 
 ```text
     const prev = this.snapshots.get(host.alias)
@@ -331,6 +339,12 @@
       dshHome: prev?.dshHome,
       dshAvailable: prev?.dshAvailable ?? false,
       dshPath: prev?.dshPath,
+      hostTurnAvailable: prev?.hostTurnAvailable,
+      hostTurnPresetsAvailable: prev?.hostTurnPresetsAvailable,
+      ...(prev?.models !== undefined ? { models: prev.models } : {}),
+      ...(prev?.defaultModel !== undefined ? { defaultModel: prev.defaultModel } : {}),
+      ...(prev?.agentPresets !== undefined ? { agentPresets: prev.agentPresets } : {}),
+      ...(prev?.reading !== undefined ? { reading: prev.reading } : {}),
       fingerprint: prev?.fingerprint,
       fetchedAt: prev?.fetchedAt,
       latencyMs: Math.max(0, latencyMs),
@@ -346,7 +360,7 @@
 
 </details>
 
-**依据 2 · 源码核查**：[packages/dsh-ssh/src/client/panel/ProjectsTab.tsx:25-35](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-ssh/src/client/panel/ProjectsTab.tsx#L25-L35)
+**依据 2 · 源码核查**：[packages/dsh-ssh/src/client/panel/ProjectsTab.tsx:25-35](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-ssh/src/client/panel/ProjectsTab.tsx#L25-L35)
 
 状态文案。
 
@@ -369,16 +383,81 @@ function deviceStatusText(dev: RemoteDeviceSnapshot, syncing: boolean): string {
 
 </details>
 
-**依据 3 · 源码核查**：[packages/dsh-ssh/src/remote-projects/manager.ts:558-561](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-ssh/src/remote-projects/manager.ts#L558-L561)
+**依据 3 · 源码核查**：[packages/dsh-ssh/src/remote-projects/manager.ts:813-876](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-ssh/src/remote-projects/manager.ts#L813-L876)
 
 持久化候选。
+
+<details>
+<summary>查看原文（64行）</summary>
 
 ```text
   private persistCache(): void {
     const all = [...this.snapshots.values()].filter(s => s.enabled || s.projects.length > 0)
     this.configStore.writeCache(all)
   }
+
+  private withReading(
+    snapshot: RemoteDeviceSnapshot,
+    records: Map<string, RemoteSessionReading> | undefined,
+  ): RemoteDeviceSnapshot {
+    if (records === undefined) return snapshot
+    const reading: Record<string, RemoteSessionReading> = {}
+    for (const [id, rec] of records) {
+      reading[id] = { ...rec }
+    }
+    return { ...snapshot, reading }
+  }
+
+  async refreshRemoteReading(alias: string): Promise<void> {
+    const records = await this.listRemoteReading(alias, { force: true })
+    const snap = this.snapshots.get(alias)
+    if (snap === undefined || records === undefined) return
+    this.snapshots.set(alias, this.withReading(snap, records))
+  }
+
+  async listRemoteReading(
+    alias: string,
+    options: { force?: boolean } = {},
+  ): Promise<Map<string, RemoteSessionReading> | undefined> {
+    const prev = this.snapshots.get(alias)
+    if (prev?.hostTurnAvailable === false) return undefined
+    const cached = this.readingByAlias.get(alias)
+    if (!options.force && cached !== undefined && this.now() - cached.fetchedAt < READING_CACHE_TTL_MS) {
+      return cached.records
+    }
+    const inflight = this.readingInflight.get(alias)
+    if (inflight !== undefined) return inflight
+    const task = (async () => {
+      try {
+        const responses = await this.hostTurnResponses(alias, { op: 'list-reading' }, 'reading list', { timeoutMs: 8_000 })
+        for (const response of responses) {
+          if (response.type !== 'reading-list') continue
+          const records = new Map<string, RemoteSessionReading>()
+          for (const item of response.items) {
+            if (typeof item.sessionId !== 'string' || item.sessionId === '') continue
+            records.set(item.sessionId, {
+              completedTurn: Number.isFinite(item.completedTurn) && item.completedTurn >= 0 ? item.completedTurn : 0,
+              readTurn: Number.isFinite(item.readTurn) && item.readTurn >= 0 ? item.readTurn : 0,
+              manualUnread: item.manualUnread === true,
+              failed: item.failed === true,
+            })
+          }
+          this.readingByAlias.set(alias, { fetchedAt: this.now(), records })
+          return records
+        }
+      } catch {
+        // Reading reminders degrade gracefully when the bridge or service is absent.
+      }
+      return cached?.records
+    })().finally(() => {
+      this.readingInflight.delete(alias)
+    })
+    this.readingInflight.set(alias, task)
+    return task
+  }
 ```
+
+</details>
 
 #### 缺口
 
@@ -396,11 +475,11 @@ function deviceStatusText(dev: RemoteDeviceSnapshot, syncing: boolean): string {
 
 #### 完整回答
 
-只建议管理方先做离线治理审阅。关闭模型提示与停用整个插件是不同操作，前者不等于撤销服务。总开关关闭时撤回路由、工具和服务，宿主卸载另有处理引擎和项目流的清理函数。空闲回收也排除固定连接和在途操作。团队需承担宿主版本匹配、授权核验和退出检查；按一次可确认的项目交接分记资源费用与人工时间。没有现成治理条件时继续使用组织原有只读记录更合适。
+只建议管理方先做离线治理审阅。关闭模型提示与停用整个插件是不同操作，前者不等于撤销服务。总开关关闭时撤回路由、工具和服务，宿主卸载另有处理引擎和项目流的清理函数。空闲回收也排除固定连接和在途操作。团队需承担宿主版本匹配、授权核验和退出检查；按一次可确认的项目交接分记资源费用与人工时间。没有现成治理条件时继续使用组织原有只读记录更合适。尤其要核对生效配置。若关闭值来自继承、当前配置未明确设置开关且仍有已保存主机，解析函数会改为启用。部署前应确认配置层级，不能依据聚合包的默认关闭值推断结果。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[packages/dsh-ssh/package.json:8-11](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-ssh/package.json#L8-L11)
+**依据 1 · 源码核查**：[packages/dsh-ssh/package.json:8-11](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-ssh/package.json#L8-L11)
 
 Node 范围。
 
@@ -411,26 +490,26 @@ Node 范围。
   "main": "lib/index.js",
 ```
 
-**依据 2 · 源码核查**：[packages/dsh-ssh/package.json:27-33](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-ssh/package.json#L27-L33)
+**依据 2 · 源码核查**：[packages/dsh-ssh/package.json:27-33](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-ssh/package.json#L27-L33)
 
 DSH 声明。
 
 ```text
   "dsh": {
     "engines": {
-      "dsh": ">=0.3.0-rc.3"
+      "dsh": ">=0.3.0-rc.4"
     },
     "bundle": {
       "patch": "./cordis.patch.yml"
     },
 ```
 
-**依据 3 · 源码核查**：[packages/dsh-ssh/src/index.ts:203-223](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-ssh/src/index.ts#L203-L223)
+**依据 3 · 源码核查**：[packages/dsh-ssh/src/index.ts:222-244](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-ssh/src/index.ts#L222-L244)
 
 开关范围。
 
 <details>
-<summary>查看原文（21行）</summary>
+<summary>查看原文（23行）</summary>
 
 ```text
     const wantSection = value.enabled && value.announceToAgent
@@ -439,6 +518,8 @@ DSH 声明。
       disposeSection = undefined
     }
     if (!value.enabled) {
+      hostTurnServer?.close()
+      hostTurnServer = undefined
       if (disposeRoutes !== undefined) {
         disposeRoutes()
         disposeRoutes = undefined
@@ -458,24 +539,57 @@ DSH 声明。
 
 </details>
 
-**依据 4 · 源码核查**：[packages/dsh-ssh/src/index.ts:157-159](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-ssh/src/index.ts#L157-L159)
+**依据 4 · 源码核查**：[packages/dsh-ssh/src/index.ts:171-192](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-ssh/src/index.ts#L171-L192)
 
 引擎释放。
+
+<details>
+<summary>查看原文（22行）</summary>
 
 ```text
 function applyImpl(ctx: Context, config: ResolvedConfig | undefined, store: HostStore): void {
   const engine = new SshEngine(store, { connectTimeoutMs: readConfigField(config?.connectTimeoutMs, DEFAULT_CONNECT_TIMEOUT_MS) })
   ctx.effect(() => () => { engine.dispose() }, 'dsh-ssh: engine')
+
+  const resolve = (): { announceToAgent: boolean; enabled: boolean } => {
+    let enabled = readConfigField(config?.enabled, DEFAULT_ENABLED)
+    // Keep an inherited disabled seed enabled when the profile never set the switch and stored hosts still exist.
+    if (enabled === false && profileConfig(ctx)?.enabled === undefined && store.hasStoredHosts()) {
+      enabled = true
+    }
+    return {
+      announceToAgent: readConfigField(config?.announceToAgent, DEFAULT_ANNOUNCE),
+      enabled,
+    }
+  }
+
+  // Capture connection trust in a scope that injects both halves before routes use it.
+  const connection = captureConnection(ctx, 'dsh-ssh: connection trust')
+
+
+  const { routes, upgrade, projectsUpgrade, closeProjectsStream, terminalSessions, remoteProjects, mirror } = makeRoutes({ store, engine, connection, ctx })
+  ctx.effect(() => () => { mirror?.dispose(); remoteProjects.dispose() }, 'dsh-ssh: remote projects')
 ```
 
-**依据 5 · 源码核查**：[packages/dsh-ssh/src/remote-projects/manager.ts:1422-1429](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-ssh/src/remote-projects/manager.ts#L1422-L1429)
+</details>
+
+**依据 5 · 源码核查**：[packages/dsh-ssh/src/remote-projects/manager.ts:2897-2910](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-ssh/src/remote-projects/manager.ts#L2897-L2910)
 
 流与内存清理。
+
+<details>
+<summary>查看原文（14行）</summary>
 
 ```text
   dispose(): void {
     this.disposed = true
     this.stopAllStreams()
+    for (const entry of this.inFlightSession.values()) entry.controller.abort()
+    this.inFlightSession.clear()
+    this.detachedRunsCache.clear()
+    this.detachedRunsInFlight.clear()
+    for (const worker of this.workers.values()) worker.dispose()
+    this.workers.clear()
     this.parsedLru.clear()
     this.parsedLruBytes = 0
     this.imageLru.clear()
@@ -483,7 +597,9 @@ function applyImpl(ctx: Context, config: ResolvedConfig | undefined, store: Host
     this.inFlightImage.clear()
 ```
 
-**依据 6 · 源码核查**：[packages/dsh-ssh/src/engine/connection-pool.ts:500-507](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-ssh/src/engine/connection-pool.ts#L500-L507)
+</details>
+
+**依据 6 · 源码核查**：[packages/dsh-ssh/src/engine/connection-pool.ts:503-510](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-ssh/src/engine/connection-pool.ts#L503-L510)
 
 空闲判定。
 
@@ -514,11 +630,11 @@ export function sweepPool(engine: PoolEngine): void {
 
 #### 完整回答
 
-在交接单并列展示上次成功时间和本次同步结果，可能减少把离线缓存当作当前清单的情况。若现有状态文字已足够，额外时间戳可能只增加阅读负担。
+在交接单并列展示上次成功时间和本次同步结果，可能减少把离线缓存当作当前清单的情况。若现有状态文字已足够，额外时间戳可能只增加阅读负担。可用同一批脱敏离线样例比较两组误判次数与所需时间。若误判没有减少，保留现有状态文字。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[packages/dsh-ssh/src/remote-projects/manager.ts:546-553](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-ssh/src/remote-projects/manager.ts#L546-L553)
+**依据 1 · 源码核查**：[packages/dsh-ssh/src/remote-projects/manager.ts:801-808](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-ssh/src/remote-projects/manager.ts#L801-L808)
 
 状态与旧时间共存。
 

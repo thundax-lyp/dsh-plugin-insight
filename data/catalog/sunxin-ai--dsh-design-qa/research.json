@@ -1,0 +1,441 @@
+{
+    "schema_version": 4,
+    "id": "e3698a5a8ffa427f08331ff26b919cd0",
+    "identity": "github:1337271325:root",
+    "slug": "sunxin-ai--dsh-design-qa",
+    "data": {
+        "catalog.plugins": {
+            "id": "github:1337271325:root",
+            "repository_id": 1337271325,
+            "component_id": "root",
+            "repository": "sunxin-ai/dsh-design-qa",
+            "path": "",
+            "aliases": [],
+            "name": "dsh-design-qa",
+            "entry_type": "plugin",
+            "technical_category": "model-provider",
+            "business_category": "software-delivery",
+            "tags": [],
+            "availability": "unknown",
+            "research_depth": "source",
+            "fingerprints": {
+                "directory": "4b52e6a4e75811f8c89f3896bd79d00c4a2971d16f4d28c2bce72422015b070d",
+                "code": "4174127f90c8dc34820ab9e6eee741561eaedb8a",
+                "maintenance": "c5eb16ac7ee0caefa93f9bc2fb9f8278911410d8e0c0cbb4d16935699714b175"
+            },
+            "sources": [
+                {
+                    "id": "2026-12-23-01-github-1337271325-root-directory-0",
+                    "url": "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin",
+                    "revision": "156e5287560f201652261e51ed6184fc23b25263",
+                    "retrieved_at": "2026-12-23T03:10:12.012Z",
+                    "membership": "present"
+                }
+            ],
+            "evidence": [
+                {
+                    "id": "2026-12-23-01-github-1337271325-root-author",
+                    "kind": "author_claim",
+                    "url": "https://github.com/sunxin-ai/dsh-design-qa/blob/4174127f90c8dc34820ab9e6eee741561eaedb8a/README.md",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/sunxin-ai/dsh-design-qa",
+                            "commit": "4174127f90c8dc34820ab9e6eee741561eaedb8a",
+                            "path": "README.md",
+                            "content_sha256": "af4312c17b3acdaf1dddaac8b0ad31aef92a974d1eaca99a59cab4a7a507f7b4"
+                        }
+                    ],
+                    "revision": "4174127f90c8dc34820ab9e6eee741561eaedb8a",
+                    "captured_at": "2026-12-23T03:10:12.012Z",
+                    "summary": "让纯文本模型通过另一条多模态路由询问图片内容。",
+                    "artifact": "data/runs/2026-12-23-01/sunxin-ai--dsh-design-qa/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "功能摘要根据作者固定版本材料归纳，不是逐字引文或独立效果验证。"
+                    ]
+                },
+                {
+                    "id": "2026-12-23-01-github-1337271325-root-source",
+                    "kind": "source_inspection",
+                    "url": "https://github.com/sunxin-ai/dsh-design-qa/blob/4174127f90c8dc34820ab9e6eee741561eaedb8a/README.md",
+                    "git_refs": [
+                        {
+                            "repository_url": "https://github.com/sunxin-ai/dsh-design-qa",
+                            "commit": "4174127f90c8dc34820ab9e6eee741561eaedb8a",
+                            "path": "README.md",
+                            "content_sha256": "af4312c17b3acdaf1dddaac8b0ad31aef92a974d1eaca99a59cab4a7a507f7b4"
+                        },
+                        {
+                            "repository_url": "https://github.com/sunxin-ai/dsh-design-qa",
+                            "commit": "4174127f90c8dc34820ab9e6eee741561eaedb8a",
+                            "path": "package.json",
+                            "content_sha256": "ffbedc9de72a39333c744d8ef582f1dd201cd0bdf84c8de8bb13347e176c1115"
+                        },
+                        {
+                            "repository_url": "https://github.com/sunxin-ai/dsh-design-qa",
+                            "commit": "4174127f90c8dc34820ab9e6eee741561eaedb8a",
+                            "path": "cordis.patch.yml",
+                            "content_sha256": "3c849810ef7497e80c29c1f98f2d851520148ffa8cf770953c798913238b4bb9"
+                        },
+                        {
+                            "repository_url": "https://github.com/sunxin-ai/dsh-design-qa",
+                            "commit": "4174127f90c8dc34820ab9e6eee741561eaedb8a",
+                            "path": "lib/index.js",
+                            "content_sha256": "243eedcb8641903ef7624ffff80d43e255871f97f0725eb19e139ed8506968ab"
+                        }
+                    ],
+                    "revision": "4174127f90c8dc34820ab9e6eee741561eaedb8a",
+                    "captured_at": "2026-12-23T03:10:12.012Z",
+                    "summary": "核查 README.md、package.json、cordis.patch.yml、lib/index.js；工具提交图片及问题，汇总返回文本。",
+                    "artifact": "data/runs/2026-12-23-01/sunxin-ai--dsh-design-qa/REVIEWED-SOURCE.json",
+                    "limitations": [
+                        "仅检查工具转问，不确认模型供应商实际可用。",
+                        "只执行本工程的统计和结构验证；没有执行目标插件、测试、安装或真实宿主验收。",
+                        "GitHub/npm 活跃度只作采集背景，未核实独立用户采用或同条件收益对照。"
+                    ]
+                }
+            ],
+            "findings": [
+                {
+                    "id": "scenario",
+                    "topic": "positioning",
+                    "basis": "interpretation",
+                    "text": "前端开发者要把设计稿上的文字和位置交给纯文本模型核对。",
+                    "evidence_ids": [
+                        "2026-12-23-01-github-1337271325-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1337271325:root",
+                            "area": "code",
+                            "fingerprint": "4174127f90c8dc34820ab9e6eee741561eaedb8a"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-23T03:10:12.012Z",
+                    "status": "current"
+                },
+                {
+                    "id": "mechanism",
+                    "topic": "mechanism",
+                    "basis": "supported",
+                    "text": "工具提交图片及问题，汇总返回文本。",
+                    "evidence_ids": [
+                        "2026-12-23-01-github-1337271325-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1337271325:root",
+                            "area": "code",
+                            "fingerprint": "4174127f90c8dc34820ab9e6eee741561eaedb8a"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-23T03:10:12.012Z",
+                    "status": "current"
+                },
+                {
+                    "id": "scope",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "仅检查工具转问，不确认模型供应商实际可用。",
+                    "evidence_ids": [
+                        "2026-12-23-01-github-1337271325-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1337271325:root",
+                            "area": "code",
+                            "fingerprint": "4174127f90c8dc34820ab9e6eee741561eaedb8a"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-23T03:10:12.012Z",
+                    "status": "current"
+                },
+                {
+                    "id": "distribution",
+                    "topic": "engineering",
+                    "basis": "supported",
+                    "text": "导出 lib/index.js。",
+                    "evidence_ids": [
+                        "2026-12-23-01-github-1337271325-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1337271325:root",
+                            "area": "code",
+                            "fingerprint": "4174127f90c8dc34820ab9e6eee741561eaedb8a"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-23T03:10:12.012Z",
+                    "status": "current"
+                },
+                {
+                    "id": "dependencies",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "| 依赖或条件|是否必需|用途|缺失或不满足时 |\n| ---|---|---|--- |\n| 纯文本主模型|工具必需|发起转问|视觉主模型遭拒 |\n| 支持图片的路由|必需|执行识别|配置名称不保证可用 |\n| 附件和本地目录|粘贴场景需要|暂存图片|写入可能失败 |",
+                    "evidence_ids": [
+                        "2026-12-23-01-github-1337271325-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1337271325:root",
+                            "area": "code",
+                            "fingerprint": "4174127f90c8dc34820ab9e6eee741561eaedb8a"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-23T03:10:12.012Z",
+                    "status": "current"
+                },
+                {
+                    "id": "cost",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "| 阶段|现金与资源成本|人工与时间投入|已知条件与未知项 |\n| ---|---|---|--- |\n| 首次使用|路由费用未知|检查权限|接入时长未知 |\n| 持续使用|视觉请求及磁盘副本|逐项校验|单项价格未知 |\n| 失败恢复|重试可能收费|手工转述并核对残留|耗时未知 |",
+                    "evidence_ids": [
+                        "2026-12-23-01-github-1337271325-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1337271325:root",
+                            "area": "code",
+                            "fingerprint": "4174127f90c8dc34820ab9e6eee741561eaedb8a"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-23T03:10:12.012Z",
+                    "status": "current"
+                },
+                {
+                    "id": "adoption",
+                    "topic": "adoption",
+                    "basis": "interpretation",
+                    "text": "只试允许外发的样图，先问已知文字，有误就回看原图。[Q03](#research-q03)",
+                    "evidence_ids": [
+                        "2026-12-23-01-github-1337271325-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1337271325:root",
+                            "area": "code",
+                            "fingerprint": "4174127f90c8dc34820ab9e6eee741561eaedb8a"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-23T03:10:12.012Z",
+                    "status": "current"
+                },
+                {
+                    "id": "value",
+                    "topic": "business_value",
+                    "basis": "interpretation",
+                    "text": "| 效果项|当前证据支持|尚不能确定 |\n| ---|---|--- |\n| 图像问答|输出回答文本|设计还原准确性未知 |",
+                    "evidence_ids": [
+                        "2026-12-23-01-github-1337271325-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1337271325:root",
+                            "area": "code",
+                            "fingerprint": "4174127f90c8dc34820ab9e6eee741561eaedb8a"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-23T03:10:12.012Z",
+                    "status": "current"
+                },
+                {
+                    "id": "engineering",
+                    "topic": "engineering",
+                    "basis": "interpretation",
+                    "text": "在工具执行时检查当前路由，避免有视觉输入能力时重复转发。",
+                    "evidence_ids": [
+                        "2026-12-23-01-github-1337271325-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1337271325:root",
+                            "area": "code",
+                            "fingerprint": "4174127f90c8dc34820ab9e6eee741561eaedb8a"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-23T03:10:12.012Z",
+                    "status": "current"
+                },
+                {
+                    "id": "contribution",
+                    "topic": "comparison",
+                    "basis": "interpretation",
+                    "text": "可把截图问题直接交给视觉模型，减少人工转述。[Q01](#research-q01)",
+                    "evidence_ids": [
+                        "2026-12-23-01-github-1337271325-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1337271325:root",
+                            "area": "code",
+                            "fingerprint": "4174127f90c8dc34820ab9e6eee741561eaedb8a"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-23T03:10:12.012Z",
+                    "status": "current"
+                },
+                {
+                    "id": "critical_question",
+                    "topic": "limitations",
+                    "basis": "interpretation",
+                    "text": "拒绝截断答案仍无法排除流畅的错读，谁来验收按钮文字？[Q02](#research-q02)",
+                    "evidence_ids": [
+                        "2026-12-23-01-github-1337271325-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1337271325:root",
+                            "area": "code",
+                            "fingerprint": "4174127f90c8dc34820ab9e6eee741561eaedb8a"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-23T03:10:12.012Z",
+                    "status": "current"
+                },
+                {
+                    "id": "innovation_hypothesis",
+                    "topic": "technical_innovation",
+                    "basis": "unverified",
+                    "text": "分区域提问并允许报告看不清，或能减少密集界面上的遗漏。[Q03](#research-q03)",
+                    "evidence_ids": [
+                        "2026-12-23-01-github-1337271325-root-source"
+                    ],
+                    "dependencies": [
+                        {
+                            "plugin_id": "github:1337271325:root",
+                            "area": "code",
+                            "fingerprint": "4174127f90c8dc34820ab9e6eee741561eaedb8a"
+                        }
+                    ],
+                    "reviewed_at": "2026-12-23T03:10:12.012Z",
+                    "status": "current"
+                }
+            ],
+            "last_checked_at": "2026-12-23T03:10:12.012Z",
+            "innovation_scores": {
+                "rubric": "innovation-v1",
+                "revision": "4174127f90c8dc34820ab9e6eee741561eaedb8a",
+                "reviewed_at": "2026-12-23T03:10:12.012Z",
+                "status": "current",
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1337271325:root",
+                        "area": "code",
+                        "fingerprint": "4174127f90c8dc34820ab9e6eee741561eaedb8a"
+                    }
+                ],
+                "technical": {
+                    "basis": "interpretation",
+                    "rationale": "比转述多了条件路由与附件桥接，组合常规，移植需要宿主附件接口，仍要配置双路由。",
+                    "criteria": {
+                        "novelty": 9,
+                        "mechanism": 15,
+                        "transferability": 10,
+                        "simplification": 4
+                    },
+                    "score": 38,
+                    "evidence_ids": [
+                        "2026-12-23-01-github-1337271325-root-source"
+                    ]
+                },
+                "business": {
+                    "basis": "interpretation",
+                    "rationale": "为文本路线开发者增加读图入口，设计验收物未变，未见计费结构改善。",
+                    "criteria": {
+                        "workflow": 9,
+                        "delivery": 0,
+                        "reach": 5,
+                        "economics": 0
+                    },
+                    "score": 14,
+                    "evidence_ids": [
+                        "2026-12-23-01-github-1337271325-root-source"
+                    ]
+                }
+            },
+            "recommendation": {
+                "rubric": "adoption-v1",
+                "decision": "trial",
+                "reason": "已有合规视觉路由的开发者可用公开样图试查按钮文字。插件让纯文本模型转问视觉模型，减少手工描述。若答案与原图不符，开发者应停用转问并逐项看图核对。",
+                "criteria": {
+                    "scenario": {
+                        "score": 15,
+                        "rationale": "[Q01](#research-q01) README 的设计还原有明确验收对象，超过一般问图，重复需求频率未知。"
+                    },
+                    "advantage": {
+                        "score": 13,
+                        "rationale": "[Q01](#research-q01) execute 跨模型传图超出入口包装，原生视觉路线无此增益。"
+                    },
+                    "evidence": {
+                        "score": 13,
+                        "rationale": "[Q02](#research-q02) 流式失败和空答案有代码判据，超过声明但未实测。"
+                    },
+                    "cost": {
+                        "score": 10,
+                        "rationale": "[Q02](#research-q02) 能回原图，双路配置和磁盘副本仍需人工管理。"
+                    }
+                },
+                "score": 51,
+                "revision": "4174127f90c8dc34820ab9e6eee741561eaedb8a",
+                "reviewed_at": "2026-12-23T03:10:12.012Z",
+                "status": "current",
+                "evaluator": "ai",
+                "evidence_ids": [
+                    "2026-12-23-01-github-1337271325-root-source"
+                ],
+                "dependencies": [
+                    {
+                        "plugin_id": "github:1337271325:root",
+                        "area": "code",
+                        "fingerprint": "4174127f90c8dc34820ab9e6eee741561eaedb8a"
+                    }
+                ]
+            }
+        },
+        "publication.records": {
+            "id": "github:1337271325:root",
+            "repository": "sunxin-ai/dsh-design-qa",
+            "path": "",
+            "revision": "4174127f90c8dc34820ab9e6eee741561eaedb8a",
+            "fingerprints": {
+                "directory": "4b52e6a4e75811f8c89f3896bd79d00c4a2971d16f4d28c2bce72422015b070d",
+                "code": "4174127f90c8dc34820ab9e6eee741561eaedb8a",
+                "maintenance": "c5eb16ac7ee0caefa93f9bc2fb9f8278911410d8e0c0cbb4d16935699714b175"
+            },
+            "source_urls": [
+                "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin"
+            ],
+            "status": "complete",
+            "checked_at": "2026-12-23T02:47:29Z",
+            "analysis_sha256": "3dcbbd39090360d2da21c1ae583cb51f257739fad224b1ac77577397dfa1971c"
+        },
+        "publication.metadata": "data/catalog/sunxin-ai--dsh-design-qa/meta.json",
+        "publication.summaries": {
+            "text": "让纯文本模型通过另一条多模态路由询问图片内容。",
+            "revision": "4174127f90c8dc34820ab9e6eee741561eaedb8a",
+            "source_url": "https://github.com/sunxin-ai/dsh-design-qa/blob/4174127f90c8dc34820ab9e6eee741561eaedb8a/README.md"
+        },
+        "publication.capabilities": {
+            "revision": "4174127f90c8dc34820ab9e6eee741561eaedb8a",
+            "items": {
+                "模型工具": "deepseek_vision 图片问答",
+                "事件监听": "步骤前保存图片"
+            },
+            "table": "| 能力|主要用途|使用条件与边界 |\n| ---|---|--- |\n| 图像转问|读取界面细节|需要另一条视觉路由 |"
+        },
+        "publication.advice": {
+            "revision": "4174127f90c8dc34820ab9e6eee741561eaedb8a",
+            "text": "只试允许外发的样图，先问已知文字，有误就回看原图。[Q03](#research-q03)"
+        },
+        "registry": "data/plugins/sunxin-ai--dsh-design-qa",
+        "reports": "# dsh-design-qa\n\n> 让纯文本模型通过另一条多模态路由询问图片内容。\n\n## 研究范围\n\n- **仓库**：[sunxin-ai/dsh-design-qa](https://github.com/sunxin-ai/dsh-design-qa)\n- **版本号**：0.1.4（[固定提交 4174127f90c8dc34820ab9e6eee741561eaedb8a](https://github.com/sunxin-ai/dsh-design-qa/tree/4174127f90c8dc34820ab9e6eee741561eaedb8a)）\n- **版本日期**：2026-12-18（固定提交日期，北京时间；不是包发布日期）\n\n## 结论状态\n\n转问机制已核，识别效果与分区方案未实测。\n\n## 洞察短评\n\n- **用途**：前端开发者要把设计稿上的文字和位置交给纯文本模型核对。\n- **亮点**：可把截图问题直接交给视觉模型，减少人工转述。[Q01](#research-q01)\n- **思考**：拒绝截断答案仍无法排除流畅的错读，谁来验收按钮文字？[Q02](#research-q02)\n- **建议**：分区域提问并允许报告看不清，或能减少密集界面上的遗漏。[Q03](#research-q03)\n\n采用建议：只试允许外发的样图，先问已知文字，有误就回看原图。[Q03](#research-q03)\n\n## 核心贡献\n\n可把截图问题直接交给视觉模型，减少人工转述。[Q01](#research-q01)\n\n## 关键质疑\n\n拒绝截断答案仍无法排除流畅的错读，谁来验收按钮文字？[Q02](#research-q02)\n\n<a id=\"innovation\"></a>\n\n## 重点创新推演与最小验证\n\n分区域提问并允许报告看不清，或能减少密集界面上的遗漏。[Q03](#research-q03)\n\n比较开放和分区提问的逐项错读率。\n\n## 场景与替代办法\n\n前端开发者要把设计稿上的文字和位置交给纯文本模型核对。\n\n人工查看截图并转述给模型。\n\n## 依赖与流程\n\n| 依赖或条件|是否必需|用途|缺失或不满足时 |\n| ---|---|---|--- |\n| 纯文本主模型|工具必需|发起转问|视觉主模型遭拒 |\n| 支持图片的路由|必需|执行识别|配置名称不保证可用 |\n| 附件和本地目录|粘贴场景需要|暂存图片|写入可能失败 |\n\n| 步骤|执行者与动作|成功判据或失败处理 |\n| ---|---|--- |\n| 准备|开发者核实外发许可|准备已标注截图 |\n| 加载|启用插件并单独核对路由|确认工具可见 |\n| 提问|指定控件与文字|截断时缩小问题 |\n| 验收|对照原图|错读就手工核验 |\n\n## 成本与效果\n\n| 阶段|现金与资源成本|人工与时间投入|已知条件与未知项 |\n| ---|---|---|--- |\n| 首次使用|路由费用未知|检查权限|接入时长未知 |\n| 持续使用|视觉请求及磁盘副本|逐项校验|单项价格未知 |\n| 失败恢复|重试可能收费|手工转述并核对残留|耗时未知 |\n\n| 效果项|当前证据支持|尚不能确定 |\n| ---|---|--- |\n| 图像问答|输出回答文本|设计还原准确性未知 |\n\n## 研究问题与完整回答\n\n**插件研究总目标**：纯文本主模型能否可靠核对设计稿中的具体元素？\n\n<a id=\"research-q01\"></a>\n\n### Q01 · 截图如何变成主模型可用的答案？\n\n**研究主题**：场景与需求、功能与机制、贡献与相对优势\n\n#### 完整回答\n\n纯文本主模型可以通过工具转问另一条识图路由。对照稿件还原界面的开发者原先要把截图内容手工描述给模型；现在进入步骤时会尝试保存图片，工具解析图片参数，把附件和具体问题交给视觉模型，取回文字供主模型继续使用。已有原生视觉能力的路由会被拒绝转问。作者期待实现设计还原，但返回文字并不等于完成画面对比。\n\n#### 证据与依据\n\n**依据 1 · 作者声明**：[README.md:9-13](https://github.com/sunxin-ai/dsh-design-qa/blob/4174127f90c8dc34820ab9e6eee741561eaedb8a/README.md#L9-L13)\n\n作者目标。\n\n```text\n**让 DeepSeek Harness 里的纯文本模型能看图。**\n\n做这个是为了在 DSH 上实现**产品设计**这项能力：从设计稿写出实现、再自己判断实现得像不像、\n不像就修 —— 而 DeepSeek 写得了代码却看不见图，判定那一环做不了。本插件通过一个工具把\n多模态能力借给它，让它具备执行产品设计功能所需的那只眼睛。\n```\n\n**依据 2 · 源码核查**：[package.json:58-62](https://github.com/sunxin-ai/dsh-design-qa/blob/4174127f90c8dc34820ab9e6eee741561eaedb8a/package.json#L58-L62)\n\n入口与补丁。\n\n```text\n  \"main\": \"./lib/index.js\",\n  \"dsh\": {\n    \"bundle\": {\n      \"patch\": \"./cordis.patch.yml\"\n    }\n```\n\n**依据 3 · 源码核查**：[cordis.patch.yml:12-17](https://github.com/sunxin-ai/dsh-design-qa/blob/4174127f90c8dc34820ab9e6eee741561eaedb8a/cordis.patch.yml#L12-L17)\n\n加载配置。\n\n```text\n- insert:\n    - id: design-qa\n      name: dsh-design-qa\n      config:\n        provider: bailian\n        model: qwen3.8-max\n```\n\n**依据 4 · 源码核查**：[lib/index.js:412-421](https://github.com/sunxin-ai/dsh-design-qa/blob/4174127f90c8dc34820ab9e6eee741561eaedb8a/lib/index.js#L412-L421)\n\n注册监听和工具。\n\n<details>\n<summary>查看原文（10行）</summary>\n\n```text\nfunction apply(ctx, config) {\n\tctx.on(\"agent/pre-step\", async (payload, next) => {\n\t\tconst decision = await next();\n\t\tif (decision.kind !== \"enter\") return decision;\n\t\tfor (const message of decision.messages) if (Array.isArray(message.content)) await spillImages(ctx, message.content);\n\t\treturn decision;\n\t});\n\tctx.tools.register(defineTool({\n\t\tname: \"deepseek_vision\",\n\t\tdescription: \"看一张图并回答关于它的问题。图片不进入本模型的上下文 —— 它被转交给配置的多模态模型，只有回答的文字回到这里。用户粘贴图片时，你看到的是一行 `[图片 …]` 提示；想知道图上是什么，把提示里的附件 id 传给本工具。\\n\\n一次把要读的点**一起问完**（\\\"标题是什么？按钮文案是什么？右上角图标是什么？\\\"），不要一个问题调一次 —— 每次调用都要重新把整张图送进识图模型，按像素计费。\\n\\n返回的内容与你的记忆或常识冲突时，**以本工具看到的为准**：图可能被改过、可能不是你以为的那个版本。需要确认就带着更具体的问题再调一次本工具。不要改用读源码、下载图片自己做像素分析、或凭印象作答来代替看图 —— 那既慢又不可靠。\",\n```\n\n</details>\n\n**依据 5 · 源码核查**：[lib/index.js:459-469](https://github.com/sunxin-ai/dsh-design-qa/blob/4174127f90c8dc34820ab9e6eee741561eaedb8a/lib/index.js#L459-L469)\n\n执行条件和输出。\n\n<details>\n<summary>查看原文（11行）</summary>\n\n```text\n\t\tasync execute(args, exec) {\n\t\t\tif (await routeAcceptsImages(ctx, exec.agent, exec.signal)) throw new Error(\"dsh-design-qa: 当前模型本身就能看图，请直接看，不要用 deepseek_vision 转一手。 本工具只服务于看不到图片内容的纯文本模型。\");\n\t\t\tawait assertVisionRoute(ctx, config, exec.signal);\n\t\t\tconst resolved = await resolveImageArg(args.image_path);\n\t\t\tconst answer = await askVision(ctx, config, resolved, args.question, exec.signal);\n\t\t\tif (answer.trim().length === 0) throw new Error(\"dsh-design-qa: 识图返回空内容\");\n\t\t\treturn {\n\t\t\t\timage_path: resolved,\n\t\t\t\tquestion: args.question,\n\t\t\t\tanswer: answer.trim()\n\t\t\t};\n```\n\n</details>\n\n**依据 6 · 源码核查**：[lib/index.js:85-97](https://github.com/sunxin-ai/dsh-design-qa/blob/4174127f90c8dc34820ab9e6eee741561eaedb8a/lib/index.js#L85-L97)\n\n图片与问题组合。\n\n<details>\n<summary>查看原文（13行）</summary>\n\n```text\n\t\tmessages: [createUserMessage({\n\t\t\tcontent: [{\n\t\t\t\ttype: \"image\",\n\t\t\t\tattachment: ref\n\t\t\t}, {\n\t\t\t\ttype: \"text\",\n\t\t\t\ttext: prompt\n\t\t\t}],\n\t\t\tsource: {\n\t\t\t\tkind: \"plugin\",\n\t\t\t\tplugin: name\n\t\t\t}\n\t\t})],\n```\n\n</details>\n\n**依据 7 · 源码核查**：[lib/index.js:453-456](https://github.com/sunxin-ai/dsh-design-qa/blob/4174127f90c8dc34820ab9e6eee741561eaedb8a/lib/index.js#L453-L456)\n\n展示回答。\n\n```text\n\t\t\trender: (_args, value) => [{\n\t\t\t\ttype: \"text\",\n\t\t\t\ttext: value.answer\n\t\t\t}]\n```\n\n<a id=\"research-q02\"></a>\n\n### Q02 · 何时拿不到可信答案？\n\n**研究主题**：依赖、兼容与流程、工程质量与复用、缺陷与关键质疑\n\n#### 完整回答\n\n需要可接收图片的第二路模型，安装补丁只写供应商与模型名称。粘贴图片会尝试落盘，单个附件写失败被忽略，因而不能据工具出现推断图片可取。流被取消、报错、达到输出上限或结果为空都会拒绝交付；正常结束仍可能读错按钮文案。仅用可外发图片，核对磁盘副本和原图，避免把非空文本当作验收。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[cordis.patch.yml:9-11](https://github.com/sunxin-ai/dsh-design-qa/blob/4174127f90c8dc34820ab9e6eee741561eaedb8a/cordis.patch.yml#L9-L11)\n\n路由配置另行处理。\n\n```text\n# 识图路由不在这里声明 —— 补丁层的 config 是整体替换而非深合并，\n# 在这里写 llm-pi-ai 会抹掉 $DSH_HOME/settings.yaml 里已有的其它路由。\n# 路由、skill、本体补丁由 `node install.mjs --route-only` 补齐，见 README。\n```\n\n**依据 2 · 源码核查**：[lib/index.js:42-42](https://github.com/sunxin-ai/dsh-design-qa/blob/4174127f90c8dc34820ab9e6eee741561eaedb8a/lib/index.js#L42-L42)\n\n识图路由要求。\n\n```text\n\tif ((await ctx.llm.resolveModelInfo(config.provider, config.model, signal)).inputModalities?.includes(\"image\") !== true) throw new Error(`dsh-design-qa: 路由 \"${config.provider}/${config.model}\" 未声明 image 输入。 在 $DSH_HOME/settings.yaml 的 llm-pi-ai.providers 下补上该路由，并在其 models 条目里写 input: [text, image]； 未声明 image 的路由会被图像通路的门禁拒绝，这与 read_image 的行为一致。`);\n```\n\n**依据 3 · 源码核查**：[lib/index.js:369-380](https://github.com/sunxin-ai/dsh-design-qa/blob/4174127f90c8dc34820ab9e6eee741561eaedb8a/lib/index.js#L369-L380)\n\n附件保存及异常。\n\n<details>\n<summary>查看原文（12行）</summary>\n\n```text\n\tconst images = blocks.filter((block) => block.type === \"image\");\n\tif (images.length === 0) return;\n\tawait mkdir(SPILL_DIR, { recursive: true });\n\tfor (const block of images) {\n\t\tconst ref = block.attachment;\n\t\tif (spilled.has(ref.attachmentId)) continue;\n\t\tconst path = spillPath(ref.attachmentId, ref.mediaType);\n\t\ttry {\n\t\t\tawait writeFile(path, (await ctx.attachments.readImage(ref)).data);\n\t\t\tspilled.set(ref.attachmentId, path);\n\t\t} catch {}\n\t}\n```\n\n</details>\n\n**依据 4 · 源码核查**：[lib/index.js:100-104](https://github.com/sunxin-ai/dsh-design-qa/blob/4174127f90c8dc34820ab9e6eee741561eaedb8a/lib/index.js#L100-L104)\n\n流式结束判断。\n\n```text\n\tfor await (const chunk of ctx.llm.stream(options)) assembler.push(chunk);\n\tconst finish = assembler.finish;\n\tif (finish.kind === \"error\" || finish.kind === \"aborted\") throw new Error(`dsh-design-qa: 识图调用失败（${finish.failure.code}）：${finish.failure.message}`);\n\tif (finish.kind === \"max-tokens\") throw new Error(`dsh-design-qa: 识图输出被 maxTokens=${config.maxTokens} 截断。请调高插件配置的 maxTokens，或把问题问得更具体 —— 具体问题的回答本来也更短、更可靠。`);\n\treturn assembler.blocks().filter((block) => block.type === \"text\").map((block) => block.text).join(\"\");\n```\n\n**依据 5 · 源码核查**：[lib/index.js:464-464](https://github.com/sunxin-ai/dsh-design-qa/blob/4174127f90c8dc34820ab9e6eee741561eaedb8a/lib/index.js#L464-L464)\n\n空回答处理。\n\n```text\n\t\t\tif (answer.trim().length === 0) throw new Error(\"dsh-design-qa: 识图返回空内容\");\n```\n\n<a id=\"research-q03\"></a>\n\n### Q03 · 与手工读图相比值得吗？\n\n**研究主题**：效果与总成本、新假设与验证、采用判断\n\n#### 完整回答\n\n对重复核对文案和控件位置的任务，可先试一次合并提问，避免逐项上传。提出按区域列出待查项并允许明确回答看不清，可能减少遗漏，但密集截图仍可能混淆。将已标注截图分别交给人工、开放提问和分区提问，若分区没有减少误读或复核时间反增就退回人工。\n\n#### 证据与依据\n\n**依据 1 · 源码核查**：[lib/index.js:420-432](https://github.com/sunxin-ai/dsh-design-qa/blob/4174127f90c8dc34820ab9e6eee741561eaedb8a/lib/index.js#L420-L432)\n\n工具建议具体提问。\n\n<details>\n<summary>查看原文（13行）</summary>\n\n```text\n\t\tname: \"deepseek_vision\",\n\t\tdescription: \"看一张图并回答关于它的问题。图片不进入本模型的上下文 —— 它被转交给配置的多模态模型，只有回答的文字回到这里。用户粘贴图片时，你看到的是一行 `[图片 …]` 提示；想知道图上是什么，把提示里的附件 id 传给本工具。\\n\\n一次把要读的点**一起问完**（\\\"标题是什么？按钮文案是什么？右上角图标是什么？\\\"），不要一个问题调一次 —— 每次调用都要重新把整张图送进识图模型，按像素计费。\\n\\n返回的内容与你的记忆或常识冲突时，**以本工具看到的为准**：图可能被改过、可能不是你以为的那个版本。需要确认就带着更具体的问题再调一次本工具。不要改用读源码、下载图片自己做像素分析、或凭印象作答来代替看图 —— 那既慢又不可靠。\",\n\t\tparameters: {\n\t\t\timage_path: {\n\t\t\t\ttype: \"string\",\n\t\t\t\trequired: true,\n\t\t\t\tdescription: \"三选一：图片的绝对路径；http(s) 图片地址（文档、网页里的图直接传 URL）；或上下文 `[图片 …]` 提示里的附件 id（`attachment=<id>` 或裸 id 都行）。\"\n\t\t\t},\n\t\t\tquestion: {\n\t\t\t\ttype: \"string\",\n\t\t\t\trequired: true,\n\t\t\t\tdescription: \"要问的问题。问得越具体，回答越可靠；「这是什么」这类开放问题只会得到概览。\"\n\t\t\t}\n```\n\n</details>\n\n**依据 2 · 源码核查**：[lib/index.js:100-104](https://github.com/sunxin-ai/dsh-design-qa/blob/4174127f90c8dc34820ab9e6eee741561eaedb8a/lib/index.js#L100-L104)\n\n文本输出仍需复核。\n\n```text\n\tfor await (const chunk of ctx.llm.stream(options)) assembler.push(chunk);\n\tconst finish = assembler.finish;\n\tif (finish.kind === \"error\" || finish.kind === \"aborted\") throw new Error(`dsh-design-qa: 识图调用失败（${finish.failure.code}）：${finish.failure.message}`);\n\tif (finish.kind === \"max-tokens\") throw new Error(`dsh-design-qa: 识图输出被 maxTokens=${config.maxTokens} 截断。请调高插件配置的 maxTokens，或把问题问得更具体 —— 具体问题的回答本来也更短、更可靠。`);\n\treturn assembler.blocks().filter((block) => block.type === \"text\").map((block) => block.text).join(\"\");\n```\n\n#### 缺口\n\n- 缺少标注集与账单\n  **影响**：无法比较每项正确核对的代价\n  **进一步探讨**：按区域记录错读、耗时和调用费用。\n\n## 工程统计\n\n统计范围：git tracked files at exact commit; component scope only；组件：根；内容摘要：564ae23e8c874256ba9d10f7f12a4f8004b2095ff1fce87657ea914a7711cbb6。sloc 0.3.2，TypeScript 5.9.3。\n\n仅统计 Markdown 和指定的 JavaScript／TypeScript 扩展名；Python 等其他语言不纳入，表格不代表全语言代码规模。\n\n| 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |\n|---|---|---:|---:|---:|---:|---:|\n| .mjs | source | 6 | 1666 | 1124 | 450 | — |\n| .md | source | 41 | 3044 | — | — | 37104 |\n| .js | source | 1 | 483 | 370 | 121 | — |\n| .ts | source | 1 | 637 | 411 | 199 | — |\n| .mjs | test | 1 | 245 | 234 | 0 | — |\n\n排除 0 项，解析错误 0 项；默认排除规则是启发式，源文件与打包产物可能重复，不能从行数推算原创量或工时。Markdown 字数与代码行分别计量，未知不填0。\n\n## 能力清单\n\n| 能力|主要用途|使用条件与边界 |\n| ---|---|--- |\n| 图像转问|读取界面细节|需要另一条视觉路由 |\n\n## 工程亮点\n\n在工具执行时检查当前路由，避免有视觉输入能力时重复转发。\n\n## 验证与边界\n\n- 已检查：作者 README、包清单、源码路径 README.md、package.json、cordis.patch.yml、lib/index.js 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。\n- 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。\n- 边界：仅检查工具转问，不确认模型供应商实际可用。\n- 下一步：比较开放和分区提问的逐项错读率。\n"
+    },
+    "artifacts": {
+        "data/runs/2026-12-23-01/sunxin-ai--dsh-design-qa/REVIEWED-SOURCE.json": {
+            "content": "{\n  \"repository\": \"sunxin-ai/dsh-design-qa\",\n  \"revision\": \"4174127f90c8dc34820ab9e6eee741561eaedb8a\",\n  \"component\": \"\",\n  \"inspected_paths\": [\n    \"README.md\",\n    \"package.json\",\n    \"cordis.patch.yml\",\n    \"lib/index.js\"\n  ],\n  \"research_questions\": {\n    \"goal\": \"纯文本主模型能否可靠核对设计稿中的具体元素？\",\n    \"questions\": [\n      {\n        \"id\": \"Q01\",\n        \"question\": \"截图如何变成主模型可用的答案？\",\n        \"topics\": [\n          \"scenario\",\n          \"mechanism\",\n          \"contribution\"\n        ],\n        \"answer\": \"纯文本主模型可以通过工具转问另一条识图路由。对照稿件还原界面的开发者原先要把截图内容手工描述给模型；现在进入步骤时会尝试保存图片，工具解析图片参数，把附件和具体问题交给视觉模型，取回文字供主模型继续使用。已有原生视觉能力的路由会被拒绝转问。作者期待实现设计还原，但返回文字并不等于完成画面对比。\",\n        \"evidence\": [\n          {\n            \"source_path\": \"README.md\",\n            \"line_start\": 9,\n            \"line_end\": 13,\n            \"observation\": \"作者目标。\",\n            \"kind\": \"author_claim\"\n          },\n          {\n            \"source_path\": \"package.json\",\n            \"line_start\": 58,\n            \"line_end\": 62,\n            \"observation\": \"入口与补丁。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"cordis.patch.yml\",\n            \"line_start\": 12,\n            \"line_end\": 17,\n            \"observation\": \"加载配置。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"lib/index.js\",\n            \"line_start\": 412,\n            \"line_end\": 421,\n            \"observation\": \"注册监听和工具。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"lib/index.js\",\n            \"line_start\": 459,\n            \"line_end\": 469,\n            \"observation\": \"执行条件和输出。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"lib/index.js\",\n            \"line_start\": 85,\n            \"line_end\": 97,\n            \"observation\": \"图片与问题组合。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"lib/index.js\",\n            \"line_start\": 453,\n            \"line_end\": 456,\n            \"observation\": \"展示回答。\",\n            \"kind\": \"source_inspection\"\n          }\n        ],\n        \"unknowns\": [],\n        \"status\": \"answered\"\n      },\n      {\n        \"id\": \"Q02\",\n        \"question\": \"何时拿不到可信答案？\",\n        \"topics\": [\n          \"dependencies\",\n          \"engineering\",\n          \"limitations\"\n        ],\n        \"answer\": \"需要可接收图片的第二路模型，安装补丁只写供应商与模型名称。粘贴图片会尝试落盘，单个附件写失败被忽略，因而不能据工具出现推断图片可取。流被取消、报错、达到输出上限或结果为空都会拒绝交付；正常结束仍可能读错按钮文案。仅用可外发图片，核对磁盘副本和原图，避免把非空文本当作验收。\",\n        \"evidence\": [\n          {\n            \"source_path\": \"cordis.patch.yml\",\n            \"line_start\": 9,\n            \"line_end\": 11,\n            \"observation\": \"路由配置另行处理。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"lib/index.js\",\n            \"line_start\": 42,\n            \"line_end\": 42,\n            \"observation\": \"识图路由要求。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"lib/index.js\",\n            \"line_start\": 369,\n            \"line_end\": 380,\n            \"observation\": \"附件保存及异常。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"lib/index.js\",\n            \"line_start\": 100,\n            \"line_end\": 104,\n            \"observation\": \"流式结束判断。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"lib/index.js\",\n            \"line_start\": 464,\n            \"line_end\": 464,\n            \"observation\": \"空回答处理。\",\n            \"kind\": \"source_inspection\"\n          }\n        ],\n        \"unknowns\": [],\n        \"status\": \"answered\"\n      },\n      {\n        \"id\": \"Q03\",\n        \"question\": \"与手工读图相比值得吗？\",\n        \"topics\": [\n          \"cost\",\n          \"hypothesis\",\n          \"adoption\"\n        ],\n        \"answer\": \"对重复核对文案和控件位置的任务，可先试一次合并提问，避免逐项上传。提出按区域列出待查项并允许明确回答看不清，可能减少遗漏，但密集截图仍可能混淆。将已标注截图分别交给人工、开放提问和分区提问，若分区没有减少误读或复核时间反增就退回人工。\",\n        \"evidence\": [\n          {\n            \"source_path\": \"lib/index.js\",\n            \"line_start\": 420,\n            \"line_end\": 432,\n            \"observation\": \"工具建议具体提问。\",\n            \"kind\": \"source_inspection\"\n          },\n          {\n            \"source_path\": \"lib/index.js\",\n            \"line_start\": 100,\n            \"line_end\": 104,\n            \"observation\": \"文本输出仍需复核。\",\n            \"kind\": \"source_inspection\"\n          }\n        ],\n        \"unknowns\": [\n          {\n            \"issue\": \"缺少标注集与账单\",\n            \"impact\": \"无法比较每项正确核对的代价\",\n            \"next_step\": \"按区域记录错读、耗时和调用费用。\"\n          }\n        ],\n        \"status\": \"partial\"\n      }\n    ]\n  },\n  \"files\": [\n    {\n      \"path\": \"README.md\",\n      \"content\": \"# dsh-design-qa\\n\\n[![npm](https://img.shields.io/npm/v/dsh-design-qa)](https://www.npmjs.com/package/dsh-design-qa)\\n[![CI](https://github.com/sunxin-ai/dsh-design-qa/actions/workflows/ci.yml/badge.svg)](https://github.com/sunxin-ai/dsh-design-qa/actions/workflows/ci.yml)\\n[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)\\n\\n简体中文 | [English](README.en.md)\\n\\n**让 DeepSeek Harness 里的纯文本模型能看图。**\\n\\n做这个是为了在 DSH 上实现**产品设计**这项能力：从设计稿写出实现、再自己判断实现得像不像、\\n不像就修 —— 而 DeepSeek 写得了代码却看不见图，判定那一环做不了。本插件通过一个工具把\\n多模态能力借给它，让它具备执行产品设计功能所需的那只眼睛。\\n\\n- **任何纯文本模型都能读图。** 不只是 DeepSeek —— 你在 DSH 里自己接的那些 OpenAI 兼容端点\\n  同样适用（实测过 OpenRouter 上的 `z-ai/glm-5.2`）。**前提是该模型支持 tool calling**：\\n  它得能自己调 `deepseek_vision`。官方多模态上线那天，本插件自动让位、可原样留着。\\n- **把识图做成一个 tool。** 图片不进主模型上下文；它看到一行 `[图片 …]` 提示，需要时自己调\\n  `deepseek_vision`。不看就不产生任何成本，问什么由模型自己决定。\\n- **附 eval 与原始输出。** 4 组夹具、23 处注入缺陷、四条通过线 —— 回答的是「借来的这只眼\\n  够不够格当判定闭环里的裁判」，而不是「模型跑没跑通」。**能看见 ≠ 可用于判定**：看得见但不\\n  主动看、会编、不稳、说不清，四种失效各对应一条通过线。真值四组齐全、有像素级注入断言，\\n  **跑分脚本目前接通的是其中 `landing` 一组**；基准那一节每个数字的逐格模型原文都在\\n  [`eval/runs/`](https://github.com/sunxin-ai/dsh-design-qa/tree/main/eval/runs)，\\n  **哪几项没有原文，也在那里标明**。\\n\\n---\\n\\n## 三步装好\\n\\n**环境要求**：一个**已经能正常对话**的 DSH —— 也就是工作区选好了、主模型的 key 配好了，\\n随便发一句能收到回复。npm 安装或源码运行都可以，Node `^22.19 || >=24`（与 DSH 一致）。\\nmacOS / Linux / Windows 通用，安装脚本是一份 Node 实现。\\n\\n> 刚下载 DSH 还没配过的话先把这一步做完 —— 本插件只负责识图那条链路（`BAILIAN_API_KEY`），\\n> 主模型的 key 是 DSH 自己的事。两者分开：主模型不通，粘图也不会有反应。\\n\\n### 1. 拿一个百炼 API Key\\n\\n去 [阿里云百炼控制台](https://bailian.console.aliyun.com/) 开通并创建 API-KEY。\\n\\n**新用户每款模型送 100 万输入 + 100 万输出 Token，有效期 90 天**（[官方说明](https://help.aliyun.com/zh/model-studio/new-free-quota)）。\\n本插件一次识图约 2000 输入 + 400 输出 token，**免费额度够看几百次图**，日常用基本不花钱。\\n\\n### 2. 装插件\\n\\n```sh\\ndsh plugin --profile web add dsh-design-qa\\n```\\n\\n> 也可以直接从 GitHub 装（拿到的是 main 上最新的，未必等于 npm 上那版）：\\n> `dsh plugin --profile web add github:sunxin-ai/dsh-design-qa`\\n\\n### 3. 补配套并重启\\n\\n```sh\\ncd \\\"${DSH_HOME:-$HOME/.dsh}/profiles/web/node_modules/dsh-design-qa\\\"\\nexport BAILIAN_API_KEY=<第 1 步拿到的 key>\\nnode install.mjs --route-only\\nnode install.mjs --restart          # 冷启动。HMR 是关的，刷新浏览器不算\\n```\\n\\n装好了。**在对话框里粘一张图，直接问「这是啥」即可。**\\n\\n> 图片走**粘贴或拖拽**进对话框 —— DSH 的输入框没有单独的上传按钮，\\n> 左下那个 `+` 是命令菜单不是附件入口，别去找。\\n> 也可以直接把图片的**绝对路径**或 **http(s) 地址**发给模型，让它自己调 `deepseek_vision`。\\n\\n不需要告诉脚本 DSH 装在哪 —— 它从 profile 的 `node_modules` 自己解析出本体位置，\\nnpm 装的和源码跑的都认。密钥也不经它的手，只写变量名 `apiKeyEnv: BAILIAN_API_KEY`。\\n\\n<details>\\n<summary>第 3 步顺带改了 DSH 本体三处 —— 点开看改了什么、怎么还原</summary>\\n\\n「在对话框里粘贴图片」这件事插件自己做不到：拦截在 `api-proxy` 的消息准入里，\\n而 `resolveModelInfo` 直接返回适配器自述、没有 waterfall，插件改不了适配器\\n硬编码的 `inputModalities: ['text']`。所以只能改本体，三处：\\n\\n| 落点 | 改动 |\\n|---|---|\\n| `dsh-host-apiproxy` | 删掉纯文本路由的图片准入拒绝（一个 `if` 块） |\\n| `dsh-llm-deepseek` | 图片准入处不再抛错，改成把图片块换成一行 `[图片 … attachment=<id>]` 文字指针；声明了 `image` 的模型照走原生通路 |\\n| `dsh-llm-pi-ai` | 同上 —— 这条覆盖你自己接的**所有** OpenAI 兼容纯文本端点 |\\n\\n前两处只让 DeepSeek 路由能粘图；第三处才让「**任何**纯文本模型都能读图」成立。\\n\\n改动前原文另存为 `<原文件名>.dsh-design-qa-orig`，一条命令还原：\\n\\n```sh\\nnode install.mjs --revert-patches\\n```\\n\\n**完全不想动本体**就加 `--no-patches`。此时粘贴仍会被拒，但**给文件路径、图片 URL\\n或附件 id 让模型调 `deepseek_vision` 一样可用** —— 只是多贴一次路径。\\n\\n细节见 [`patches/README.md`](patches/README.md)。\\n\\n</details>\\n\\n### 让 DSH 自己装\\n\\n不想手敲的话，把下面这段整体发给 DSH，它有 bash，会自己跑完：\\n\\n```text\\n装 dsh-design-qa，按这五步，不要自己发挥：\\n\\n1. dsh plugin --profile web add dsh-design-qa\\n2. cd \\\"${DSH_HOME:-$HOME/.dsh}/profiles/web/node_modules/dsh-design-qa\\\"\\n3. export BAILIAN_API_KEY=<你的 key>      # 用 export，下一条命令也要用到它\\n4. node install.mjs --route-only\\n5. node install.mjs --restart      # 不要用 pkill，那会杀掉你自己\\n\\n第 4 步会顺带改 DSH 本体三处（粘贴图片必须的），原文自动备份，\\nnode install.mjs --revert-patches 可一键还原。把第 4 步的完整输出贴回给我。\\n```\\n\\n**「不要自己发挥」这句请保留。** 三处最容易被自由发挥搞砸：\\n\\n- **漏掉 `--route-only`** —— 会写进一条与 bundle 重复的插件行，DSH 启动直接抛\\n  `duplicate loader entry id`，**整个 profile 起不来**。脚本内置了防护会跳过，但不是所有 agent 都读得懂提示。\\n- **自己 `pkill` 重启** —— agent 通常就跑在那个要被重启的进程里，杀掉等于自杀，\\n  它拿不到结果也无法确认是否成功。`--restart` 立即返回，重启在它身后完成。\\n- **自己编一个 key** —— 脚本不代经手密钥，自检会明确报缺少 `BAILIAN_API_KEY`，它应当回来向你要。\\n\\n**本体补丁没打成会以非零码退出**；缺 key、路由没写这类则是自检里的黄色告警（退出码仍为 0）。\\n所以别只看退出码 —— 让它把输出原样贴回来，看最后那段自检有没有黄字。\\n\\n> DSH 的自修改工具（`cordis_define` / `cordis_run`）**不能**用来做持久安装 ——\\n> 那套是内存态的：不产生插件文件、不改 `cordis.yml`、重启即消失。持久安装必须落到文件，所以走上面这条。\\n\\n---\\n\\n## 引擎为什么是 Qwen：它通过了基准测试\\n\\n不是随手挑的。基准规范在 [`eval/`](https://github.com/sunxin-ai/dsh-design-qa/tree/main/eval)。\\n下面两组数字**来自两批实验、两组夹具**，逐格原始输出都在\\n[`eval/runs/`](https://github.com/sunxin-ai/dsh-design-qa/tree/main/eval/runs)。\\n\\n**三模型横评** —— 6 个定向探针 × 4 种送检方式，跑在一组 mobile dashboard 夹具上。\\n那组夹具随附于 [`eval/runs/probe-mobile/`](https://github.com/sunxin-ai/dsh-design-qa/tree/main/eval/runs/probe-mobile)，\\n**不是 `evalset/` 里那 4 组** —— 拿 `evalset/` 复现不出这张表：\\n\\n| 模型 | 定向探针 | 难档（字重 800 vs 500） | 原始输出 |\\n|---|---|---|---|\\n| **`qwen3.8-max`** | **24/24** | **12/12 方向全对** | 逐格可查 |\\n| `qwen3-vl-plus` | 21/24 | 1/4 | ⚠️ 只留下聚合数字 |\\n| `moonshot-v1-128k-vision` | 18/24 | 8/15 ≈ 随机 | 逐格可查 |\\n\\n**零差异对照** —— 把设计稿和它自己配对，报出的任何差异都是幻觉。这是另一批实验，\\n跑在 `evalset/landing` 上：**`qwen3.8-max` 6/6 全报一致，0 条幻觉。**\\n横评那组夹具测不出幻觉率（它的 `v1` 本身就不忠实，模型报的「差异」大多为真），\\n**因此横评表里另外两个模型没有这项数据。**\\n\\n`qwen3.8-max` 是唯一在难档上稳定的 —— 另外两家在字重方向上等同掷硬币，\\n而**方向错的判断比漏检更危险**，它会让修复朝反方向走。\\n\\n## 换成别的模型\\n\\n**默认值只是默认值。** 插件对模型没有任何硬编码假设，换供应商只改两处：\\n\\n```yaml\\n# 1) $DSH_HOME/settings.yaml —— 加一条你自己的路由\\nllm-pi-ai:\\n  providers:\\n    my-vision:\\n      api: openai-completions\\n      baseURL: https://your-endpoint/v1\\n      apiKeyEnv: MY_VISION_API_KEY\\n      models:\\n        - id: your-model-id\\n          input: [text, image]      # ← 必须有，否则被门禁拒绝\\n```\\n\\n```yaml\\n# 2) profile 的 cordis.patch.yml —— 覆盖插件行的 config\\n- id: design-qa\\n  config:\\n    provider: my-vision\\n    model: your-model-id\\n```\\n\\n**注意这里不能写 `- insert:`。** 插件行已经由 bundle 层插好了，再 insert 一条同 id 的\\n不是覆盖而是**并存**，DSH 启动时抛 `duplicate loader entry id: design-qa`。\\n上面这种「给出 `id` + 要改的字段」的写法才是按 id 覆盖。\\n\\n**唯一的硬性要求：那个模型必须真的支持多模态输入，且路由声明了 `input: [text, image]`。**\\n这是「对端点的声明，不是对端点的检查」（上游 JSDoc 原话）——\\n声明了但端点实际不收图，会在调用时被供应商拒绝，而不是在配置时报错。\\n\\n换模型后建议用 [`eval/`](https://github.com/sunxin-ai/dsh-design-qa/tree/main/eval)\\n重跑一遍基准（只在 GitHub 仓库里，不随包分发），尤其看难档与零差异对照那两项：\\n**能看见 ≠ 可用**，一个召回高但幻觉多、或每次结论都漂移的模型会让判定循环发散。\\n\\n这两项分属两组夹具：难档用 `tilebench.py probe`，跑 `runs/probe-mobile/` 那组；\\n零差异对照用 `tilebench.py pairs`，跑 `evalset/landing`。\\n\\n## 工具\\n\\n### `deepseek_vision(image_path, question)`\\n\\n看一张图并回答问题。`image_path` 三选一：\\n\\n- 文件绝对路径\\n- **http(s) 图片地址** —— 文档、网页里的图直接传 URL。走系统代理\\n  （`HTTP_PROXY` / `HTTPS_PROXY` / `NO_PROXY`），上限 20 MB，跟随重定向\\n- 上下文 `[图片 …]` 提示里的附件 id（`attachment=<id>` 或裸 id 都行）\\n\\n调用方**自己就是多模态模型时会被拒绝** —— 它直接看更准也更省，绕一手转述反而丢信息。\\n这同时是官方多模态上线时的自动让位机制：DeepSeek 声明 `image` 那天，本工具自己退出。\\n\\n### 配置\\n\\n| 字段 | 默认 | 说明 |\\n|---|---|---|\\n| `provider` | `bailian` | 识图路由名，须声明 `input: [text, image]` |\\n| `model` | `qwen3.8-max` | 识图模型 |\\n| `maxTokens` | `4000` | 单次识图输出上限 |\\n| `reasoningEffort` | `off` | 读数式提问不需要思维链 |\\n\\n## 提问方式决定成败\\n\\n以下是实测结论，不是风格偏好。完整版在 [`skills/design-qa/SKILL.md`](skills/design-qa/SKILL.md)。\\n\\n| 提问形式 | 零差异对照的幻觉 | 难档缺陷召回 |\\n|---|---|---|\\n| 「你自己找差异」 | 0/30 | 0/2 |\\n| 「这个方面有区别吗」 | 0/30 | 0/2 —— 判定题，模型默认答否 |\\n| 「哪个更大」 | 0/36 | 1/2 —— 留白类被系统性答反 3/3 |\\n| **「各自是多少」** | **0/12** | **2/2** |\\n\\n同一个模型、同一批图，**召回从 0/2 走到 2/2，幻觉全程为 0**。换的只是问法。\\n\\n> **这张表只有第二行可以复核。** 评测脚本里只实现了一种问法 —— `tilebench.py` 的 `FACETS`，\\n> 五个保真面统统以「有区别吗」结尾，正是第二行；它的 0/30 有逐格原文可查。第一行的开放式提问\\n> 大致对应 `cmd_pairs`，但没有单独计过分；**「哪个更大」「各自是多少」两行没有任何代码路径** ——\\n> 没有提示词常量、没有命令、没有输出文件，`0/36` 与 `0/12` 这两个网格在脚本里也找不到对应。\\n>\\n> 这张表记录的是真实做过的事，**方向可信，数字请打折扣**。细节见\\n> [`eval/README.md`](eval/README.md)。\\n\\n**读数方向可信，量级不可信**：字重真值 800/500 读作 800/700，间距 80/25 读作 72/38 ——\\n被测侧总被拉向参照侧。用它判断「有没有差异、往哪个方向」，不要当测量值；\\n实现侧的精确值用 `getComputedStyle` 或像素测量取得。\\n\\n## 成本\\n\\n图像 token ≈ 像素数 / 1024（实测 1023–1127 px/token，与长宽比无关）。\\n\\n| | 均值 | 区间 |\\n|---|---|---|\\n| 单次判定 | 0.037 元 | 0.027 – 0.051 元 |\\n| 延迟 | 9.0s | 6.6 – 11.6s |\\n\\n**看一次图约 4 分钱。** 单价按 12 元/百万输入、36 元/百万输出估算，上线前请在控制台核对。\\n\\n## 它什么时候该退休\\n\\nDeepSeek 官方声明 `inputModalities` 含 `image` 的那天。\\n\\n届时不需要改任何东西 —— 让位在**两层**上各有一道：\\n\\n- **运行时**：`deepseek_vision` 查到调用方本身就能看图，**自我拒绝**并让模型直接看，\\n  图片走官方原生通路，绕一手反而丢信息。\\n- **安装期**：`install.mjs` 会先读 `llm-deepseek` 声明的 `inputModalities`。\\n  已经含 `image` 就**拒绝再打那处补丁**并说明原因 —— 上游支持之后，\\n  那处补丁会把模型本来看得见的图换成一行文字指针，从修复变成破坏。\\n  判断按找到的每一份 DSH 分别做，机器上有多份时互不影响。\\n\\n另外两处不设退休判据：`api-proxy` 的门禁对所有路由通用，只要还存在纯文本路由就需要；\\n`llm-pi-ai` 那处本就按 `model.input` 动态放行，能看图的端点自然走原生通路。\\n\\n插件可以原样留着，也可以直接卸载。\\n\\n## 什么时候别用这个\\n\\n只是想「随手看张图」——**用 modlens 更省事**，零配置、不改本体。\\n\\n本插件的定位是**设计稿保真度判定**：要求每条结论可回溯到证据，\\n因此不惜多配一条路由、多改三处本体，换取图片走原生通路、判定可回放。\\n如果你不需要这个保证，这些成本就是纯负担。\\n\\n---\\n\\n## 参考\\n\\n### `install.mjs` 的全部开关\\n\\n```sh\\nnode install.mjs [profile]         # 完整安装（不走 dsh plugin add 时用这条）\\n```\\n\\n| 开关 | 作用 |\\n|---|---|\\n| `[profile]` | 目标 profile，默认 `web` |\\n| `--route-only` | 不写插件行。**用 `dsh plugin add` 装过就必须加**，见下 |\\n| `--no-patches` | 不改 DSH 本体。粘贴图片将仍被拒绝 |\\n| `--revert-patches` | 还原本体补丁并退出 |\\n| `--restart` | 只冷启动，可从 dsh 自己的进程内部调用 |\\n| `--force` | 无视重启前的体检拦截 |\\n\\n环境变量（都只在自动探测不成时才需要）：\\n\\n| 变量 | 作用 |\\n|---|---|\\n| `DSH_HOME` | DSH 的家目录，默认 `~/.dsh` |\\n| `DSH_REPO` | DSH 源码仓库根。只在本体自动定位不对时给 |\\n| `DSH_PROCESS_PATTERN` | 用来认出 dsh 进程的命令行片段 |\\n| `DSH_CWD` | dsh 的工作目录。**Windows 上必须给** —— 那里既没有 `/proc` 也没有 `lsof` |\\n| `DSH_RESTART_CMD` | dsh 的完整启动命令 |\\n\\n完整安装做六件事，全部幂等、改动前自动备份：软链 `node_modules` → 软链 skill →\\n写识图路由 → 写插件行 → 改本体三处 → 自检。\\n\\n### 用 `dsh plugin add` 装过之后，`--route-only` 不能省\\n\\n不加它会往 profile 的 `cordis.patch.yml` 再写一条同 id 的行，与 bundle 提供的那条撞车，\\nDSH 启动时直接抛 `duplicate loader entry id: design-qa`，**整个 profile 起不来** ——\\n不是插件加载失败，是 dsh 根本启动不了。\\n（脚本已内置防护：检测到本包已作为 bundle 装入就会跳过写入。）\\n\\n### 安装后必须冷启动\\n\\n**HMR 是关闭的**，插件、skill、profile 补丁、本体改动都不热加载，**刷新浏览器不算**：\\n\\n```sh\\nnode install.mjs --restart\\n```\\n\\n它从运行中的进程读出原本的启动命令与工作目录再拉起，不会丢掉你启动时带的 `--patch` 参数；\\n并且**立即返回** —— 所以跑在 dsh 里的 agent 也能安全调用（自己 `pkill` 会把自己一起杀掉）。\\n\\n新进程**继承调用方当前的环境**。杀旧进程之前先做三项体检，任一不过就停手并保留旧进程\\n（确认无妨可以 `--force`）：\\n\\n- 实际要用的那个 `node` 不满足 DSH 的 `^22.19 || >=24`；\\n- 旧进程持有、而当前 shell 没有的密钥类环境变量（例如只 export 在另一个终端里的\\n  `BAILIAN_API_KEY`）—— 丢掉它会让插件「装好了却用不了」。只比对变量名，不读值；\\n- 读到的启动命令被切碎了。Linux 上取的是 `/proc` 里的精确 argv，不受影响；\\n  别的平台只拿得到用空格拼起来的命令行，参数里带空格时会切错 —— 此时用\\n  `DSH_RESTART_CMD` 显式给出完整命令。\\n\\n新进程的输出写到 `$DSH_HOME/dsh-design-qa-restart.log`。\\n\\n**Windows** 上还需要显式给 `DSH_CWD`，否则读不到工作目录、会拒绝重启。\\n\\n### 改插件源码\\n\\n`src/index.ts` 改完要建到 `lib/index.js`（DSH 加载的是构建产物）：\\n\\n```sh\\nnpx tsdown --entry src/index.ts --format esm --out-dir lib --dts false --no-config\\n```\\n\\n注意 `install.mjs` 第 1 步会把本目录的 `node_modules` 换成指向 profile 的软链，\\n而 `npm install` 又会把它换回真目录 —— 两者互相拆台。所以构建工具建议用 `npx`\\n或装在别处，不要 `npm install` 到本目录。\\n\\n### 识图路由长什么样\\n\\n`install.mjs` 会写进 `$DSH_HOME/settings.yaml`；手工配的话：\\n\\n```yaml\\nllm-pi-ai:\\n  providers:\\n    bailian:\\n      displayName: 阿里百炼\\n      apiKeyEnv: BAILIAN_API_KEY      # 只写变量名，密钥不落盘\\n      api: openai-completions\\n      baseURL: https://dashscope.aliyuncs.com/compatible-mode/v1\\n      compat:\\n        thinkingFormat: qwen          # 不能省，见下\\n      models:\\n        - id: qwen3.8-max\\n          input: [text, image]        # ← 打开图像门禁的那一行\\n          contextWindow: 262144\\n          maxTokens: 8192\\n          reasoningEfforts:\\n            off:\\n            high: high\\n```\\n\\n`input: [text, image]` 会成为 `LlmModel.inputModalities`，DSH 的图像门禁查的正是它。\\n\\n**`thinkingFormat: qwen` 不能省。** 不关思维时一次读数会产生 5000+ 字推理\\n（1582 输出 token，关掉后只要 14），读数结果完全相同 —— 113 倍的无谓开销。\\n\\n### 卸载\\n\\n```sh\\nnode install.mjs --revert-patches                     # 1. 先还原本体补丁\\ndsh plugin --profile web remove dsh-design-qa   # 2. 插件行\\nrm -rf ~/.agents/skills/design-qa               # 3. skill 软链（Windows 上可能是复制的目录）\\n# 4. 从 $DSH_HOME/settings.yaml 里删掉 llm-pi-ai.providers.bailian 整段\\n```\\n\\n**第 1 步不能漏，而且要放在最前面。** 只留序列化那处改动的话，粘图后模型会被告知去调一个\\n已经不存在的工具；插件先被摘掉的话，`--revert-patches` 也就跟着没了。\\n\\n## 已知限制\\n\\n- **本体改动不能自失效。** 补丁是磁盘上的文件改动，而卸载插件只摘掉插件行、不会去重写那些文件。\\n  所以卸载必须显式 `--revert-patches`，顺序见上面的卸载一节。\\n- **升级 DSH 会冲掉本体改动**（文件被新版覆盖）。表现是「粘图又被拒了」，重跑一次\\n  `node install.mjs --route-only` 即可。这也是有意的：新版 DSH 万一自己支持了图片，补丁不该悄悄留着。\\n  升级后即使备份文件还在，`--revert-patches` 也只会清掉那份过期备份、不会把新版文件覆盖回旧内容。\\n- **按代码形态定位锚点，不按版本号。** 上游改写了那三处时，脚本会**报错并列出文件**，\\n  而不是打半个补丁。两种形态都会被改到（源码运行的 `src/*.ts`、npm 安装的 `lib/index.js`）——\\n  无法可靠判断哪份是活的，宁可都改；源码仓库里因此会多出未跟踪的 `.dsh-design-qa-orig` 备份文件。\\n- **模型必须支持 tool calling。** 整套机制是「模型看到指针 → 自己调工具」，不支持工具调用的\\n  纯文本模型只会看到一行 `[图片 …]` 而无法进一步。配路由前先确认端点支持 `tools` 参数。\\n- **`attachment=<id>` 形式只在进程内有效**：id → 路径的索引是内存态，重启后失效，需改用文件路径。\\n- **未覆盖多图对比**：`deepseek_vision` 一次只看一张图。设计稿与实现的并排对比图需调用方自己拼。\\n- **私有文档的图取不到**：飞书、Notion 这类需要登录态的图片，直传 URL 会 401/403。\\n  需先用对应 skill 下载到本地再传路径。工具会在报错里指明这条路，但没有内建凭据通路。\\n- **自检是宽松匹配**：`settings.yaml` 由 DSH 的设置写入器维护并会规范化格式，\\n  因此自检只做模糊匹配 —— 它查的是「像不像配过」，不是「配得对不对」。\\n\"\n    },\n    {\n      \"path\": \"package.json\",\n      \"content\": \"{\\n  \\\"name\\\": \\\"dsh-design-qa\\\",\\n  \\\"version\\\": \\\"0.1.4\\\",\\n  \\\"description\\\": \\\"让 DeepSeek Harness 里任何纯文本模型都能读图。识图是按需调用的 tool —— 图片不进主模型上下文，不看就不花钱；附 23 处缺陷的评测集，换模型可自测。\\\",\\n  \\\"type\\\": \\\"module\\\",\\n  \\\"license\\\": \\\"MIT\\\",\\n  \\\"keywords\\\": [\\n    \\\"deepseek-harness\\\",\\n    \\\"dsh-plugin\\\",\\n    \\\"dsh\\\",\\n    \\\"vision\\\",\\n    \\\"design-qa\\\",\\n    \\\"visual-regression\\\",\\n    \\\"design-review\\\",\\n    \\\"multimodal\\\",\\n    \\\"qwen-vl\\\",\\n    \\\"openai-compatible\\\"\\n  ],\\n  \\\"exports\\\": {\\n    \\\".\\\": \\\"./lib/index.js\\\"\\n  },\\n  \\\"files\\\": [\\n    \\\"lib\\\",\\n    \\\"src\\\",\\n    \\\"skills\\\",\\n    \\\"patches\\\",\\n    \\\"cordis.patch.yml\\\",\\n    \\\"install.mjs\\\",\\n    \\\"README.md\\\",\\n    \\\"README.en.md\\\",\\n    \\\"LICENSE\\\",\\n    \\\"NOTICE\\\"\\n  ],\\n  \\\"peerDependencies\\\": {\\n    \\\"@deepseek-ai/cordis\\\": \\\"*\\\",\\n    \\\"@deepseek-ai/dsh-attachment\\\": \\\"*\\\",\\n    \\\"@deepseek-ai/dsh-llm\\\": \\\"*\\\",\\n    \\\"@deepseek-ai/dsh-tools\\\": \\\"*\\\",\\n    \\\"@deepseek-ai/schemastery\\\": \\\"*\\\"\\n  },\\n  \\\"engines\\\": {\\n    \\\"node\\\": \\\"^22.19 || >=24\\\"\\n  },\\n  \\\"scripts\\\": {\\n    \\\"build\\\": \\\"tsdown --entry src/index.ts --format esm --out-dir lib --dts false --no-config\\\",\\n    \\\"install-plugin\\\": \\\"node install.mjs\\\",\\n    \\\"restart\\\": \\\"node install.mjs --restart\\\"\\n  },\\n  \\\"author\\\": \\\"sunxin-ai\\\",\\n  \\\"repository\\\": {\\n    \\\"type\\\": \\\"git\\\",\\n    \\\"url\\\": \\\"git+https://github.com/sunxin-ai/dsh-design-qa.git\\\"\\n  },\\n  \\\"bugs\\\": {\\n    \\\"url\\\": \\\"https://github.com/sunxin-ai/dsh-design-qa/issues\\\"\\n  },\\n  \\\"homepage\\\": \\\"https://github.com/sunxin-ai/dsh-design-qa#readme\\\",\\n  \\\"main\\\": \\\"./lib/index.js\\\",\\n  \\\"dsh\\\": {\\n    \\\"bundle\\\": {\\n      \\\"patch\\\": \\\"./cordis.patch.yml\\\"\\n    }\\n  },\\n  \\\"devDependencies\\\": {\\n    \\\"tsdown\\\": \\\"0.15.12\\\"\\n  }\\n}\\n\"\n    },\n    {\n      \"path\": \"cordis.patch.yml\",\n      \"content\": \"# dsh-design-qa 的 bundle 补丁层。\\n#\\n# DSH 通过 package.json 的 `dsh.bundle.patch` 找到本文件，在 `dsh plugin add` 时\\n# 自动把本包追加进 profile 的 `dsh.profile.bundles`。\\n#\\n# 行的 `name` 写**包名**而不是文件路径：Loader 的 baseUrl 是 profile 目录，\\n# 相对路径会解析到 profile 而不是包内。\\n#\\n# 识图路由不在这里声明 —— 补丁层的 config 是整体替换而非深合并，\\n# 在这里写 llm-pi-ai 会抹掉 $DSH_HOME/settings.yaml 里已有的其它路由。\\n# 路由、skill、本体补丁由 `node install.mjs --route-only` 补齐，见 README。\\n- insert:\\n    - id: design-qa\\n      name: dsh-design-qa\\n      config:\\n        provider: bailian\\n        model: qwen3.8-max\\n\"\n    },\n    {\n      \"path\": \"lib/index.js\",\n      \"content\": \"import { createHash } from \\\"node:crypto\\\";\\nimport { mkdir, readFile, writeFile } from \\\"node:fs/promises\\\";\\nimport { request } from \\\"node:http\\\";\\nimport { request as request$1 } from \\\"node:https\\\";\\nimport { tmpdir } from \\\"node:os\\\";\\nimport { basename, extname, join } from \\\"node:path\\\";\\nimport Schema from \\\"@deepseek-ai/schemastery\\\";\\nimport { BlockAssembler, createUserMessage } from \\\"@deepseek-ai/dsh-llm\\\";\\nimport { defineTool } from \\\"@deepseek-ai/dsh-tools\\\";\\n\\n//#region src/index.ts\\nconst name = \\\"dsh-design-qa\\\";\\n/** `tools` 注册工具，`llm` 发起识图调用，`attachments` 提供图片的持久化通路。 */\\nconst inject = [\\n\\t\\\"tools\\\",\\n\\t\\\"llm\\\",\\n\\t\\\"attachments\\\"\\n];\\n/** `read_image` 接受的扩展名到媒体类型；字节层校验仍由 attachment 服务负责。 */\\nconst IMAGE_MEDIA_TYPES = {\\n\\t\\\".png\\\": \\\"image/png\\\",\\n\\t\\\".jpg\\\": \\\"image/jpeg\\\",\\n\\t\\\".jpeg\\\": \\\"image/jpeg\\\",\\n\\t\\\".webp\\\": \\\"image/webp\\\",\\n\\t\\\".gif\\\": \\\"image/gif\\\"\\n};\\nconst Config = Schema.object({\\n\\tprovider: Schema.string().default(\\\"bailian\\\").description(\\\"识图供应商路由名\\\"),\\n\\tmodel: Schema.string().default(\\\"qwen3.8-max\\\").description(\\\"识图模型 id\\\"),\\n\\tmaxTokens: Schema.natural().default(4e3).description(\\\"单次识图的输出上限\\\"),\\n\\treasoningEffort: Schema.string().default(\\\"off\\\").description(\\\"识图调用的 reasoning effort；读数式提问用 off\\\")\\n});\\n/**\\n* 断言目标路由声明了 image 输入。与 `read_image` 的门禁同源：查的是\\n* `resolveModelInfo(provider, model).inputModalities`。\\n* @param ctx - 提供 `llm` 服务的上下文。\\n* @param config - 识图路由配置。\\n* @param signal - 可选取消信号。\\n* @throws 路由未声明 image 输入时抛出，错误信息给出可直接照抄的配置片段。\\n*/\\nasync function assertVisionRoute(ctx, config, signal) {\\n\\tif ((await ctx.llm.resolveModelInfo(config.provider, config.model, signal)).inputModalities?.includes(\\\"image\\\") !== true) throw new Error(`dsh-design-qa: 路由 \\\"${config.provider}/${config.model}\\\" 未声明 image 输入。 在 $DSH_HOME/settings.yaml 的 llm-pi-ai.providers 下补上该路由，并在其 models 条目里写 input: [text, image]； 未声明 image 的路由会被图像通路的门禁拒绝，这与 read_image 的行为一致。`);\\n}\\n/**\\n* 把一张本地图片存入 attachment 服务，换回可进模型上下文的引用。\\n* @param ctx - 提供 `attachments` 服务的上下文。\\n* @param path - 图片的绝对路径。\\n* @returns 持久化后的图像引用。\\n* @throws 扩展名不是受支持的图片格式，或部署的 attachment 策略不接受该媒体类型。\\n*/\\nasync function commitImage(ctx, path) {\\n\\tconst mediaType = IMAGE_MEDIA_TYPES[extname(path).toLowerCase()];\\n\\tif (mediaType === void 0) throw new Error(`dsh-design-qa: \\\"${path}\\\" 不是 PNG/JPEG/WebP/GIF。 image_path 接受三种形式：文件绝对路径、http(s) 图片地址、或上下文里 \\\\`[图片 …]\\\\` 提示中的附件 id（带不带 attachment= 前缀都可以）。`);\\n\\tif (!ctx.attachments.imageLimits.mediaTypes.includes(mediaType)) throw new Error(`dsh-design-qa: 本部署不接受 ${mediaType} 图片`);\\n\\tlet data;\\n\\ttry {\\n\\t\\tdata = await readFile(path);\\n\\t} catch (error) {\\n\\t\\tthrow new Error(`dsh-design-qa: 读不到 \\\"${path}\\\"：${error instanceof Error ? error.message : String(error)}。 image_path 接受三种形式：文件绝对路径、http(s) 图片地址、或上下文 \\\\`[图片 …]\\\\` 提示中的附件 id（带不带 attachment= 前缀都可以）。`, { cause: error });\\n\\t}\\n\\treturn ctx.attachments.saveImage({\\n\\t\\tdata,\\n\\t\\tmediaType,\\n\\t\\tname: basename(path)\\n\\t});\\n}\\n/**\\n* 向识图路由发一次带图请求，返回纯文本输出。\\n* @param ctx - 提供 `llm` 与 `attachments` 服务的上下文。\\n* @param config - 识图路由配置。\\n* @param imagePath - 图片的绝对路径。\\n* @param prompt - 提问。\\n* @param signal - 可选取消信号。\\n* @returns 模型输出的文本。\\n* @throws 调用失败或输出被 `maxTokens` 截断时抛出。\\n*/\\nasync function askVision(ctx, config, imagePath, prompt, signal) {\\n\\tconst ref = await commitImage(ctx, imagePath);\\n\\tconst assembler = new BlockAssembler();\\n\\tconst options = {\\n\\t\\tprovider: config.provider,\\n\\t\\tmodel: config.model,\\n\\t\\tmaxTokens: config.maxTokens,\\n\\t\\treasoningEffort: config.reasoningEffort,\\n\\t\\tmessages: [createUserMessage({\\n\\t\\t\\tcontent: [{\\n\\t\\t\\t\\ttype: \\\"image\\\",\\n\\t\\t\\t\\tattachment: ref\\n\\t\\t\\t}, {\\n\\t\\t\\t\\ttype: \\\"text\\\",\\n\\t\\t\\t\\ttext: prompt\\n\\t\\t\\t}],\\n\\t\\t\\tsource: {\\n\\t\\t\\t\\tkind: \\\"plugin\\\",\\n\\t\\t\\t\\tplugin: name\\n\\t\\t\\t}\\n\\t\\t})],\\n\\t\\t...signal === void 0 ? {} : { signal }\\n\\t};\\n\\tfor await (const chunk of ctx.llm.stream(options)) assembler.push(chunk);\\n\\tconst finish = assembler.finish;\\n\\tif (finish.kind === \\\"error\\\" || finish.kind === \\\"aborted\\\") throw new Error(`dsh-design-qa: 识图调用失败（${finish.failure.code}）：${finish.failure.message}`);\\n\\tif (finish.kind === \\\"max-tokens\\\") throw new Error(`dsh-design-qa: 识图输出被 maxTokens=${config.maxTokens} 截断。请调高插件配置的 maxTokens，或把问题问得更具体 —— 具体问题的回答本来也更短、更可靠。`);\\n\\treturn assembler.blocks().filter((block) => block.type === \\\"text\\\").map((block) => block.text).join(\\\"\\\");\\n}\\n/**\\n* 图片落盘目录。命名规则完整地留在本文件 —— `llm-deepseek` 的本地补丁只打印附件 id，\\n* 不推算路径，因此改这里不会与本体失配 —— 两边各写一份规则的话，改一边就会静默失配。\\n*\\n* 附件 id 形如 `sha256:<hex>`，冒号在 APFS 上合法但在别处不是，统一替换。\\n*/\\nconst SPILL_DIR = join(tmpdir(), \\\"dsh-design-qa\\\");\\n/** 附件 id → 落盘路径，由 {@link spillImages} 填充，{@link resolveImageArg} 查询。 */\\nconst spilled = /* @__PURE__ */ new Map();\\n/** 由附件 id 与媒体类型推出落盘路径。 */\\nfunction spillPath(attachmentId, mediaType) {\\n\\tconst extension = Object.entries(IMAGE_MEDIA_TYPES).find(([, type]) => type === mediaType)?.[0] ?? \\\".png\\\";\\n\\treturn join(SPILL_DIR, `${attachmentId.replace(/[^a-zA-Z0-9._-]/g, \\\"-\\\")}${extension}`);\\n}\\n/**\\n* 远程图片的下载上限。识图按像素计费，超大图既贵又会被降采样。\\n* 先看 `Content-Length`，没有那个头就边收边数，收满上限即断开 ——\\n* 不把一张几百 MB 的图整个拉完再判。\\n*/\\nconst MAX_REMOTE_BYTES = 20 * 1024 * 1024;\\n/** 取图的超时。图站慢是常态，但吊死一个工具调用更糟。 */\\nconst REMOTE_TIMEOUT_MS = 2e4;\\n/** 环境变量取值，大小写两种写法都认（POSIX 下 `http_proxy` 与 `HTTP_PROXY` 都有人用）。 */\\nfunction envValue(...names) {\\n\\tfor (const name$1 of names) {\\n\\t\\tconst value = process.env[name$1] ?? process.env[name$1.toLowerCase()];\\n\\t\\tif (value !== void 0 && value !== \\\"\\\") return value;\\n\\t}\\n}\\n/**\\n* 该地址要不要走代理，走哪个。\\n* @param target - 目标地址。\\n* @returns 代理地址；`NO_PROXY` 命中或没配代理时返回 undefined。\\n*/\\nfunction proxyFor(target) {\\n\\tfor (const rule of (envValue(\\\"NO_PROXY\\\") ?? \\\"\\\").split(\\\",\\\").map((part) => part.trim()).filter(Boolean)) {\\n\\t\\tif (rule === \\\"*\\\") return void 0;\\n\\t\\tconst bare = rule.replace(/^\\\\./, \\\"\\\");\\n\\t\\tif (target.hostname === bare || target.hostname.endsWith(`.${bare}`)) return void 0;\\n\\t}\\n\\tconst raw = target.protocol === \\\"https:\\\" ? envValue(\\\"HTTPS_PROXY\\\", \\\"ALL_PROXY\\\") : envValue(\\\"HTTP_PROXY\\\", \\\"ALL_PROXY\\\");\\n\\tif (raw === void 0) return void 0;\\n\\ttry {\\n\\t\\treturn new URL(/^[a-z0-9+.-]+:\\\\/\\\\//i.test(raw) ? raw : `http://${raw}`);\\n\\t} catch {\\n\\t\\treturn;\\n\\t}\\n}\\n/** 代理的 Basic 认证头；代理地址里没带用户名就没有这个头。 */\\nfunction proxyAuth(proxy) {\\n\\tif (proxy.username === \\\"\\\") return {};\\n\\tconst token = Buffer.from(`${decodeURIComponent(proxy.username)}:${decodeURIComponent(proxy.password)}`);\\n\\treturn { \\\"proxy-authorization\\\": `Basic ${token.toString(\\\"base64\\\")}` };\\n}\\n/** 超限时抛这个，让调用方能给出带具体字节数的提示。 */\\nvar TooLargeError = class extends Error {\\n\\tconstructor(bytes) {\\n\\t\\tsuper(\\\"too large\\\");\\n\\t\\tthis.bytes = bytes;\\n\\t}\\n};\\n/**\\n* 取一个 http(s) 地址的字节，**按系统代理走**。\\n*\\n* 不用内置 `fetch`：Node 的 fetch（undici）默认不认 `HTTP_PROXY` / `HTTPS_PROXY`，\\n* 那要靠**启动时**的 `NODE_USE_ENV_PROXY=1`，而 DSH 怎么启动不归本插件管。\\n* 于是在代理后面的机器上，每个外网图片地址都会以一句没有线索的 `fetch failed` 收场 ——\\n* 而「文档里的图直接传 URL」正是本工具的主用法之一。\\n*\\n* 两种代理情形分开处理：http 目标把绝对 URL 交给代理即可；\\n* https 目标要先 `CONNECT` 打隧道，再在隧道上做 TLS。\\n* @param rawUrl - 目标地址。\\n* @param hops - 已跟随的重定向次数，防止环。\\n*/\\nfunction getRemote(rawUrl, hops = 0) {\\n\\treturn new Promise((resolveWith, rejectWith) => {\\n\\t\\tconst target = new URL(rawUrl);\\n\\t\\tconst secure = target.protocol === \\\"https:\\\";\\n\\t\\tconst port = Number(target.port) || (secure ? 443 : 80);\\n\\t\\tconst proxy = proxyFor(target);\\n\\t\\tconst headers = {\\n\\t\\t\\thost: target.host,\\n\\t\\t\\taccept: \\\"image/*,*/*;q=0.8\\\",\\n\\t\\t\\t\\\"user-agent\\\": \\\"dsh-design-qa\\\"\\n\\t\\t};\\n\\t\\tconst path = `${target.pathname}${target.search}`;\\n\\t\\tconst open = [];\\n\\t\\tlet done = false;\\n\\t\\tconst guard = setTimeout(() => {\\n\\t\\t\\tfor (const handle of open) try {\\n\\t\\t\\t\\thandle.destroy();\\n\\t\\t\\t} catch {}\\n\\t\\t\\tfail(/* @__PURE__ */ new Error(\\\"ETIMEDOUT\\\"));\\n\\t\\t}, REMOTE_TIMEOUT_MS);\\n\\t\\tfunction settle(value) {\\n\\t\\t\\tif (done) return;\\n\\t\\t\\tdone = true;\\n\\t\\t\\tclearTimeout(guard);\\n\\t\\t\\tresolveWith(value);\\n\\t\\t}\\n\\t\\tfunction fail(error) {\\n\\t\\t\\tif (done) return;\\n\\t\\t\\tdone = true;\\n\\t\\t\\tclearTimeout(guard);\\n\\t\\t\\trejectWith(error);\\n\\t\\t}\\n\\t\\tconst onResponse = (response) => {\\n\\t\\t\\tconst status = response.statusCode ?? 0;\\n\\t\\t\\tconst location = response.headers.location;\\n\\t\\t\\tif (status >= 300 && status < 400 && location !== void 0) {\\n\\t\\t\\t\\tresponse.resume();\\n\\t\\t\\t\\tif (hops >= 5) {\\n\\t\\t\\t\\t\\tfail(/* @__PURE__ */ new Error(\\\"重定向次数过多\\\"));\\n\\t\\t\\t\\t\\treturn;\\n\\t\\t\\t\\t}\\n\\t\\t\\t\\tgetRemote(new URL(location, target).href, hops + 1).then(settle, fail);\\n\\t\\t\\t\\treturn;\\n\\t\\t\\t}\\n\\t\\t\\tconst declared = Number(response.headers[\\\"content-length\\\"]);\\n\\t\\t\\tif (Number.isFinite(declared) && declared > MAX_REMOTE_BYTES) {\\n\\t\\t\\t\\tresponse.destroy();\\n\\t\\t\\t\\tfail(new TooLargeError(declared));\\n\\t\\t\\t\\treturn;\\n\\t\\t\\t}\\n\\t\\t\\tconst chunks = [];\\n\\t\\t\\tlet size = 0;\\n\\t\\t\\tresponse.on(\\\"data\\\", (chunk) => {\\n\\t\\t\\t\\tsize += chunk.length;\\n\\t\\t\\t\\tif (size > MAX_REMOTE_BYTES) {\\n\\t\\t\\t\\t\\tresponse.destroy();\\n\\t\\t\\t\\t\\tfail(new TooLargeError(size));\\n\\t\\t\\t\\t\\treturn;\\n\\t\\t\\t\\t}\\n\\t\\t\\t\\tchunks.push(chunk);\\n\\t\\t\\t});\\n\\t\\t\\tresponse.on(\\\"end\\\", () => settle({\\n\\t\\t\\t\\tstatus,\\n\\t\\t\\t\\tcontentType: String(response.headers[\\\"content-type\\\"] ?? \\\"\\\").split(\\\";\\\")[0].trim(),\\n\\t\\t\\t\\tdata: Buffer.concat(chunks)\\n\\t\\t\\t}));\\n\\t\\t\\tresponse.on(\\\"error\\\", fail);\\n\\t\\t};\\n\\t\\tconst onError = (error) => {\\n\\t\\t\\tconst code = error?.code ?? error?.message ?? \\\"未知错误\\\";\\n\\t\\t\\tfail(/* @__PURE__ */ new Error(`dsh-design-qa: 连不上 ${target.origin}（${code}）` + (proxy === void 0 ? \\\"。\\\" : `，用的代理是 ${proxy.origin}（经代理时域名拼错也会报成连接被重置，先核对地址）。`) + \\\" 网络不通或该站点需要登录态时，最省事的办法是**先把图下载到本地，再把本地路径传给本工具**，例如 `curl -L -o /tmp/x.png <地址>`。 不要改用读源码、猜内容或自己做像素分析来代替看图 —— 那既慢又不可靠。\\\"));\\n\\t\\t};\\n\\t\\tconst arm = (request$2) => {\\n\\t\\t\\topen.push(request$2);\\n\\t\\t\\trequest$2.on(\\\"error\\\", onError);\\n\\t\\t\\trequest$2.setTimeout(REMOTE_TIMEOUT_MS, () => request$2.destroy(/* @__PURE__ */ new Error(\\\"ETIMEDOUT\\\")));\\n\\t\\t\\trequest$2.end();\\n\\t\\t};\\n\\t\\tif (proxy === void 0) {\\n\\t\\t\\tarm((secure ? request$1 : request)({\\n\\t\\t\\t\\thostname: target.hostname,\\n\\t\\t\\t\\tport,\\n\\t\\t\\t\\tpath,\\n\\t\\t\\t\\theaders\\n\\t\\t\\t}, onResponse));\\n\\t\\t\\treturn;\\n\\t\\t}\\n\\t\\tconst proxyPort = Number(proxy.port) || 80;\\n\\t\\tif (!secure) {\\n\\t\\t\\tarm(request({\\n\\t\\t\\t\\thostname: proxy.hostname,\\n\\t\\t\\t\\tport: proxyPort,\\n\\t\\t\\t\\tpath: target.href,\\n\\t\\t\\t\\theaders: {\\n\\t\\t\\t\\t\\t...headers,\\n\\t\\t\\t\\t\\t...proxyAuth(proxy)\\n\\t\\t\\t\\t}\\n\\t\\t\\t}, onResponse));\\n\\t\\t\\treturn;\\n\\t\\t}\\n\\t\\tconst tunnel = request({\\n\\t\\t\\tmethod: \\\"CONNECT\\\",\\n\\t\\t\\thostname: proxy.hostname,\\n\\t\\t\\tport: proxyPort,\\n\\t\\t\\tpath: `${target.hostname}:${port}`,\\n\\t\\t\\theaders: {\\n\\t\\t\\t\\thost: `${target.hostname}:${port}`,\\n\\t\\t\\t\\t...proxyAuth(proxy)\\n\\t\\t\\t}\\n\\t\\t});\\n\\t\\topen.push(tunnel);\\n\\t\\ttunnel.on(\\\"connect\\\", (proxyResponse, socket) => {\\n\\t\\t\\topen.push(socket);\\n\\t\\t\\tif (proxyResponse.statusCode !== 200) {\\n\\t\\t\\t\\tsocket.destroy();\\n\\t\\t\\t\\tfail(/* @__PURE__ */ new Error(`dsh-design-qa: 代理 ${proxy.origin} 拒绝了 CONNECT（HTTP ${proxyResponse.statusCode}）。请检查代理设置或改用本地文件路径。`));\\n\\t\\t\\t\\treturn;\\n\\t\\t\\t}\\n\\t\\t\\tarm(request$1({\\n\\t\\t\\t\\tsocket,\\n\\t\\t\\t\\tservername: target.hostname,\\n\\t\\t\\t\\tALPNProtocols: [\\\"http/1.1\\\"],\\n\\t\\t\\t\\thostname: target.hostname,\\n\\t\\t\\t\\tport,\\n\\t\\t\\t\\tpath,\\n\\t\\t\\t\\theaders,\\n\\t\\t\\t\\tagent: false\\n\\t\\t\\t}, onResponse));\\n\\t\\t});\\n\\t\\ttunnel.on(\\\"error\\\", onError);\\n\\t\\ttunnel.setTimeout(REMOTE_TIMEOUT_MS, () => tunnel.destroy(/* @__PURE__ */ new Error(\\\"ETIMEDOUT\\\")));\\n\\t\\ttunnel.end();\\n\\t});\\n}\\n/**\\n* 下载一张远程图片到落盘目录。\\n*\\n* 文档（飞书、Notion、网页）里的图片是 URL，既不是本地文件也不是 DSH 附件，\\n* 没有这条路径时模型只能看到一个 `<img>` 标签而无从下手。\\n*\\n* 只接受 `Content-Type: image/*`：URL 来自文档正文，属于外部内容，\\n* 拿回来的若不是图片就直接拒绝，不猜也不落盘。\\n* @param url - http/https 图片地址。\\n* @returns 落盘后的绝对路径。\\n* @throws 请求失败、类型不是图片、或超过 {@link MAX_REMOTE_BYTES} 时抛出。\\n*/\\nasync function fetchRemoteImage(url) {\\n\\tconst mb = (bytes) => `${(bytes / 1024 / 1024).toFixed(1)} MB`;\\n\\tconst response = await getRemote(url).catch((error) => {\\n\\t\\tif (error instanceof TooLargeError) throw new Error(`dsh-design-qa: 图片 ${mb(error.bytes)}，超过上限 ${mb(MAX_REMOTE_BYTES)}。 识图按像素计费，超大图既贵又会被降采样。请先裁剪或压缩到上限以内再传，或只截取你真正要看的那一块 —— 局部图的判定精度本来也更高。`);\\n\\t\\tthrow error;\\n\\t});\\n\\tif (response.status < 200 || response.status >= 300) throw new Error(`dsh-design-qa: 下载图片失败 HTTP ${response.status}。 若该图需要登录态（飞书、Notion 等私有文档），请先用对应的 skill 或带凭据的命令把它下载到本地，再把本地路径传给本工具。`);\\n\\tconst contentType = response.contentType;\\n\\tconst mediaType = Object.values(IMAGE_MEDIA_TYPES).includes(contentType) ? contentType : void 0;\\n\\tif (mediaType === void 0) throw new Error(`dsh-design-qa: ${url} 返回的是 ${contentType || \\\"未知类型\\\"}，只支持 PNG / JPEG / WebP / GIF。` + (contentType.includes(\\\"svg\\\") ? \\\" SVG 等矢量格式请先转成位图再传。\\\" : \\\" 请确认该地址直接指向图片文件，而不是包含图片的网页。\\\"));\\n\\tconst data = response.data;\\n\\tawait mkdir(SPILL_DIR, { recursive: true });\\n\\tconst path = join(SPILL_DIR, `remote-${createHash(\\\"sha256\\\").update(url).digest(\\\"hex\\\").slice(0, 32)}${Object.entries(IMAGE_MEDIA_TYPES).find(([, type]) => type === mediaType)?.[0] ?? \\\".png\\\"}`);\\n\\tawait writeFile(path, data);\\n\\treturn path;\\n}\\n/**\\n* 解析工具收到的图片参数：文件路径、`attachment=<id>`、或 http(s) 图片地址。\\n* @param raw - 工具参数原值。\\n* @returns 可读取的绝对路径。\\n* @throws 该 id 没有落盘记录时抛出，并说明它只在图片出现过的会话里有效。\\n*/\\nasync function resolveImageArg(raw) {\\n\\tconst trimmed = raw.trim();\\n\\tif (/^https?:\\\\/\\\\//i.test(trimmed)) return fetchRemoteImage(trimmed);\\n\\tconst id = /^attachment[=:]\\\\s*(\\\\S+)$/.exec(trimmed)?.[1] ?? trimmed;\\n\\tconst hit = spilled.get(id);\\n\\tif (hit !== void 0) return hit;\\n\\tif (!id.includes(\\\"/\\\") && !id.includes(\\\"\\\\\\\\\\\") && /^[a-z0-9]+:/i.test(id)) throw new Error(`dsh-design-qa: 附件 ${id} 没有落盘记录。 该形式只在本次进程内、图片出现过的会话里有效；否则请给文件路径或 http(s) 地址。`);\\n\\treturn trimmed;\\n}\\n/**\\n* 把消息里的图片落到磁盘，**不改动任何内容块**。\\n*\\n* 不改内容是关键：界面渲染的就是这些块，替换掉图片块会让用户看到一串路径而不是一张图。\\n* 纯文本模型看不到图这件事，由 `llm-deepseek` 的本地补丁在序列化前的最后一刻处理 ——\\n* 那时消息已经写进会话日志、界面也已渲染完毕。\\n*\\n* 内容寻址意味着同一张图重复出现只写一次，重复写入是幂等的。\\n* @param ctx - 提供 `attachments` 服务的上下文。\\n* @param blocks - 内容块。\\n*/\\nasync function spillImages(ctx, blocks) {\\n\\tconst images = blocks.filter((block) => block.type === \\\"image\\\");\\n\\tif (images.length === 0) return;\\n\\tawait mkdir(SPILL_DIR, { recursive: true });\\n\\tfor (const block of images) {\\n\\t\\tconst ref = block.attachment;\\n\\t\\tif (spilled.has(ref.attachmentId)) continue;\\n\\t\\tconst path = spillPath(ref.attachmentId, ref.mediaType);\\n\\t\\ttry {\\n\\t\\t\\tawait writeFile(path, (await ctx.attachments.readImage(ref)).data);\\n\\t\\t\\tspilled.set(ref.attachmentId, path);\\n\\t\\t} catch {}\\n\\t}\\n}\\n/**\\n* 判断当前请求所走的路由是否接受图片输入。\\n*\\n* 判据与 `read_image` 门禁、`api-proxy` 的图片准入完全一致：`inputModalities` 明确含 `image` 才算接受。\\n*\\n* 唯一用途是让 `deepseek_vision` 在调用方本身就是多模态模型时自我拒绝 —— 它直接看更准也更省。\\n* 这同时是官方多模态上线时的自动让位机制：DeepSeek 声明 `image` 那天，本工具自己退出。\\n* 解析不出路由时返回 false，即**不拒绝**：宁可多转一手，也好过让一次正常提问失败。\\n* @param ctx - 提供 `llm` 服务的上下文。\\n* @param agent - 当前 agent，用于解析实际生效的路由。\\n* @param signal - 可选取消信号。\\n* @returns 路由明确声明接受图片时为 true。\\n*/\\nasync function routeAcceptsImages(ctx, agent, signal) {\\n\\tconst owner = agent;\\n\\tconst routed = owner?.session?.requestHeader?.()?.config;\\n\\tconst provider = routed?.provider ?? owner?.options?.provider;\\n\\tconst model = routed?.model ?? owner?.options?.model;\\n\\tif (provider === void 0 || model === void 0) return false;\\n\\ttry {\\n\\t\\treturn (await ctx.llm.resolveModelInfo(provider, model, signal)).inputModalities?.includes(\\\"image\\\") === true;\\n\\t} catch {\\n\\t\\treturn false;\\n\\t}\\n}\\n/**\\n* 注册 `deepseek_vision` 工具，并在 `agent/pre-step` 上把出现过的图片落盘。\\n* @param ctx - 注册作用域；执行期使用其 `llm` 与 `attachments` 服务。\\n* @param config - 已校验的插件配置。\\n*/\\nfunction apply(ctx, config) {\\n\\tctx.on(\\\"agent/pre-step\\\", async (payload, next) => {\\n\\t\\tconst decision = await next();\\n\\t\\tif (decision.kind !== \\\"enter\\\") return decision;\\n\\t\\tfor (const message of decision.messages) if (Array.isArray(message.content)) await spillImages(ctx, message.content);\\n\\t\\treturn decision;\\n\\t});\\n\\tctx.tools.register(defineTool({\\n\\t\\tname: \\\"deepseek_vision\\\",\\n\\t\\tdescription: \\\"看一张图并回答关于它的问题。图片不进入本模型的上下文 —— 它被转交给配置的多模态模型，只有回答的文字回到这里。用户粘贴图片时，你看到的是一行 `[图片 …]` 提示；想知道图上是什么，把提示里的附件 id 传给本工具。\\\\n\\\\n一次把要读的点**一起问完**（\\\\\\\"标题是什么？按钮文案是什么？右上角图标是什么？\\\\\\\"），不要一个问题调一次 —— 每次调用都要重新把整张图送进识图模型，按像素计费。\\\\n\\\\n返回的内容与你的记忆或常识冲突时，**以本工具看到的为准**：图可能被改过、可能不是你以为的那个版本。需要确认就带着更具体的问题再调一次本工具。不要改用读源码、下载图片自己做像素分析、或凭印象作答来代替看图 —— 那既慢又不可靠。\\\",\\n\\t\\tparameters: {\\n\\t\\t\\timage_path: {\\n\\t\\t\\t\\ttype: \\\"string\\\",\\n\\t\\t\\t\\trequired: true,\\n\\t\\t\\t\\tdescription: \\\"三选一：图片的绝对路径；http(s) 图片地址（文档、网页里的图直接传 URL）；或上下文 `[图片 …]` 提示里的附件 id（`attachment=<id>` 或裸 id 都行）。\\\"\\n\\t\\t\\t},\\n\\t\\t\\tquestion: {\\n\\t\\t\\t\\ttype: \\\"string\\\",\\n\\t\\t\\t\\trequired: true,\\n\\t\\t\\t\\tdescription: \\\"要问的问题。问得越具体，回答越可靠；「这是什么」这类开放问题只会得到概览。\\\"\\n\\t\\t\\t}\\n\\t\\t},\\n\\t\\toutput: {\\n\\t\\t\\tschema: {\\n\\t\\t\\t\\ttype: \\\"object\\\",\\n\\t\\t\\t\\tadditionalProperties: false,\\n\\t\\t\\t\\tproperties: {\\n\\t\\t\\t\\t\\timage_path: {\\n\\t\\t\\t\\t\\t\\ttype: \\\"string\\\",\\n\\t\\t\\t\\t\\t\\trequired: true\\n\\t\\t\\t\\t\\t},\\n\\t\\t\\t\\t\\tquestion: {\\n\\t\\t\\t\\t\\t\\ttype: \\\"string\\\",\\n\\t\\t\\t\\t\\t\\trequired: true\\n\\t\\t\\t\\t\\t},\\n\\t\\t\\t\\t\\tanswer: {\\n\\t\\t\\t\\t\\t\\ttype: \\\"string\\\",\\n\\t\\t\\t\\t\\t\\trequired: true\\n\\t\\t\\t\\t\\t}\\n\\t\\t\\t\\t}\\n\\t\\t\\t},\\n\\t\\t\\trender: (_args, value) => [{\\n\\t\\t\\t\\ttype: \\\"text\\\",\\n\\t\\t\\t\\ttext: value.answer\\n\\t\\t\\t}]\\n\\t\\t},\\n\\t\\tisConcurrencySafe: () => true,\\n\\t\\tasync execute(args, exec) {\\n\\t\\t\\tif (await routeAcceptsImages(ctx, exec.agent, exec.signal)) throw new Error(\\\"dsh-design-qa: 当前模型本身就能看图，请直接看，不要用 deepseek_vision 转一手。 本工具只服务于看不到图片内容的纯文本模型。\\\");\\n\\t\\t\\tawait assertVisionRoute(ctx, config, exec.signal);\\n\\t\\t\\tconst resolved = await resolveImageArg(args.image_path);\\n\\t\\t\\tconst answer = await askVision(ctx, config, resolved, args.question, exec.signal);\\n\\t\\t\\tif (answer.trim().length === 0) throw new Error(\\\"dsh-design-qa: 识图返回空内容\\\");\\n\\t\\t\\treturn {\\n\\t\\t\\t\\timage_path: resolved,\\n\\t\\t\\t\\tquestion: args.question,\\n\\t\\t\\t\\tanswer: answer.trim()\\n\\t\\t\\t};\\n\\t\\t},\\n\\t\\tpresentCall(args) {\\n\\t\\t\\treturn {\\n\\t\\t\\t\\tcard: \\\"generic\\\",\\n\\t\\t\\t\\ttitle: `Look: ${args.question}`,\\n\\t\\t\\t\\tkind: \\\"read\\\",\\n\\t\\t\\t\\tlocations: [{ path: args.image_path }]\\n\\t\\t\\t};\\n\\t\\t}\\n\\t}));\\n}\\n\\n//#endregion\\nexport { Config, apply, inject, name };\"\n    }\n  ],\n  \"inventory\": {\n    \"schema_version\": 1,\n    \"revision\": \"4174127f90c8dc34820ab9e6eee741561eaedb8a\",\n    \"component\": \"\",\n    \"coverage\": \"git tracked files at exact commit; component scope only\",\n    \"omitted_non_regular\": [],\n    \"tools\": {\n      \"loc\": {\n        \"name\": \"sloc\",\n        \"version\": \"0.3.2\",\n        \"command\": \"node node_modules/sloc/bin/sloc --format json --details <selected-files-directory>\"\n      },\n      \"parser\": {\n        \"name\": \"typescript\",\n        \"version\": \"5.9.3\"\n      }\n    },\n    \"content_digest\": \"564ae23e8c874256ba9d10f7f12a4f8004b2095ff1fce87657ea914a7711cbb6\",\n    \"groups\": [\n      {\n        \"extension\": \".mjs\",\n        \"role\": \"source\",\n        \"files\": 6,\n        \"lines\": 1666,\n        \"code\": 1124,\n        \"comments\": 450,\n        \"blank\": 123\n      },\n      {\n        \"extension\": \".md\",\n        \"role\": \"source\",\n        \"files\": 41,\n        \"lines\": 3044,\n        \"words\": 37104\n      },\n      {\n        \"extension\": \".js\",\n        \"role\": \"source\",\n        \"files\": 1,\n        \"lines\": 483,\n        \"code\": 370,\n        \"comments\": 121,\n        \"blank\": 2\n      },\n      {\n        \"extension\": \".ts\",\n        \"role\": \"source\",\n        \"files\": 1,\n        \"lines\": 637,\n        \"code\": 411,\n        \"comments\": 199,\n        \"blank\": 31\n      },\n      {\n        \"extension\": \".mjs\",\n        \"role\": \"test\",\n        \"files\": 1,\n        \"lines\": 245,\n        \"code\": 234,\n        \"comments\": 0,\n        \"blank\": 11\n      }\n    ],\n    \"excluded\": [],\n    \"skills\": {\n      \"entry_candidates\": [\n        {\n          \"path\": \"skills/design-qa/SKILL.md\",\n          \"name\": \"design-qa\",\n          \"description\": \"用 deepseek_vision 看图 —— 判定设计稿与前端实现的保真度、读取图上的具体数值、核对截图内容。当上下文里出现「[图片 …]」这样的文字指针，或需要比对设计稿与实现时使用。\",\n          \"role\": \"source\",\n          \"status\": \"entry_candidate\"\n        }\n      ],\n      \"non_example_candidates\": 1,\n      \"status\": \"ownership_and_runtime_registration_require_review\"\n    },\n    \"capabilities\": {\n      \"agents\": [],\n      \"tools\": [\n        {\n          \"path\": \"lib/index.js\",\n          \"line\": 419,\n          \"api\": \"ctx.tools.register\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"lib/index.js\",\n          \"line\": 419,\n          \"api\": \"defineTool\",\n          \"name\": \"deepseek_vision\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"src/index.ts\",\n          \"line\": 576,\n          \"api\": \"ctx.tools.register\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"src/index.ts\",\n          \"line\": 576,\n          \"api\": \"defineTool\",\n          \"name\": \"deepseek_vision\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        }\n      ],\n      \"commands\": [],\n      \"events\": [\n        {\n          \"path\": \"lib/index.js\",\n          \"line\": 232,\n          \"api\": \"response.on\",\n          \"name\": \"data\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"lib/index.js\",\n          \"line\": 241,\n          \"api\": \"response.on\",\n          \"name\": \"end\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"lib/index.js\",\n          \"line\": 246,\n          \"api\": \"response.on\",\n          \"name\": \"error\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"lib/index.js\",\n          \"line\": 254,\n          \"api\": \"request$2.on\",\n          \"name\": \"error\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"lib/index.js\",\n          \"line\": 291,\n          \"api\": \"tunnel.on\",\n          \"name\": \"connect\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"lib/index.js\",\n          \"line\": 309,\n          \"api\": \"tunnel.on\",\n          \"name\": \"error\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"lib/index.js\",\n          \"line\": 413,\n          \"api\": \"ctx.on\",\n          \"name\": \"agent/pre-step\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"src/index.ts\",\n          \"line\": 339,\n          \"api\": \"response.on\",\n          \"name\": \"data\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"src/index.ts\",\n          \"line\": 344,\n          \"api\": \"response.on\",\n          \"name\": \"end\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"src/index.ts\",\n          \"line\": 349,\n          \"api\": \"response.on\",\n          \"name\": \"error\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"src/index.ts\",\n          \"line\": 369,\n          \"api\": \"request.on\",\n          \"name\": \"error\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"src/index.ts\",\n          \"line\": 393,\n          \"api\": \"tunnel.on\",\n          \"name\": \"connect\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"src/index.ts\",\n          \"line\": 414,\n          \"api\": \"tunnel.on\",\n          \"name\": \"error\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"src/index.ts\",\n          \"line\": 567,\n          \"api\": \"ctx.on\",\n          \"name\": \"agent/pre-step\",\n          \"aliases\": [],\n          \"status\": \"literal_candidate\",\n          \"role\": \"source\"\n        }\n      ],\n      \"timers\": [\n        {\n          \"path\": \"install.mjs\",\n          \"line\": 386,\n          \"api\": \"setTimeout\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"install.mjs\",\n          \"line\": 391,\n          \"api\": \"setTimeout\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"lib/index.js\",\n          \"line\": 194,\n          \"api\": \"setTimeout\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"lib/index.js\",\n          \"line\": 255,\n          \"api\": \"request$2.setTimeout\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"lib/index.js\",\n          \"line\": 310,\n          \"api\": \"tunnel.setTimeout\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"src/index.ts\",\n          \"line\": 305,\n          \"api\": \"setTimeout\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"src/index.ts\",\n          \"line\": 370,\n          \"api\": \"request.setTimeout\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        },\n        {\n          \"path\": \"src/index.ts\",\n          \"line\": 415,\n          \"api\": \"tunnel.setTimeout\",\n          \"name\": null,\n          \"aliases\": [],\n          \"status\": \"dynamic_unresolved\",\n          \"role\": \"source\"\n        }\n      ],\n      \"ui\": []\n    },\n    \"capability_summary\": {\n      \"agents\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"tools\": {\n        \"literal_names\": [\n          \"deepseek_vision\"\n        ],\n        \"unresolved_sites\": 2,\n        \"literal_count\": 1,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"commands\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"events\": {\n        \"literal_names\": [\n          \"agent/pre-step\",\n          \"connect\",\n          \"data\",\n          \"end\",\n          \"error\"\n        ],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 5,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"timers\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 8,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      },\n      \"ui\": {\n        \"literal_names\": [],\n        \"unresolved_sites\": 0,\n        \"literal_count\": 0,\n        \"confirmed_count\": null,\n        \"status\": \"static_candidates_require_review\"\n      }\n    },\n    \"parse_errors\": [],\n    \"limitations\": [\n      \"LOC uses pinned sloc total; comment and source counts can overlap. Files use visible synthetic staging names because sloc ignores dot-prefixed paths; Markdown is staged as HTML for total lines only, and cjs/mts/cts are staged as js/ts because CLI aliases are ineffective.\",\n      \"Markdown words: one Han character or one contiguous non-Han letter/number word; markup and fenced code included.\",\n      \"Generated/vendor exclusions are heuristics; manually identify copied or bundled third-party code.\",\n      \"Agent counts are preset-definition candidates, not AGENTS.md, prompt roles, spawned instances or runtime availability.\",\n      \"Zero static candidates means not detected, not confirmed absent. YAML/JSON preset composition, aliases, dynamic factories and external providers need manual review.\"\n    ]\n  }\n}\n",
+            "sha256": "d63282ac3635c5637a10ac6f0bb10fcf750629bae38f93576526f6079ec058dc"
+        }
+    },
+    "unavailable_artifacts": []
+}

@@ -1,0 +1,45 @@
+{
+    "repository": "lzx6133-cloud-all/dsh-skydive-win",
+    "repository_id": 1504099487,
+    "captured_at": "2026-12-23T02:56:04.089Z",
+    "window_start": "2026-11-23T02:56:04.089Z",
+    "stars": 59,
+    "pushed_at": "2026-12-22T17:27:39Z",
+    "issues": {
+        "open": 0,
+        "closed": 0,
+        "created_30d": 0,
+        "closed_30d": 0,
+        "updated_30d": 0
+    },
+    "errors": [],
+    "archived": false,
+    "git_cache": {
+        "captured_at": "2026-12-23T02:02:44.189Z",
+        "source_repository": "thundax-lyp/dsh-plugin-meta",
+        "path": "data/GIT-META.jsonl",
+        "errors_path": "data/GIT-ERRORS.jsonl",
+        "commit_sha": "17dcfe0a1942314c6a1149c8933b62ea4b0820ec",
+        "blob_sha": "13bf6de92166fc9dee09e30c3823b7edf8c19742",
+        "errors_blob_sha": "d1bac057622a43d22371d1d8a26ea0a93ecc3804",
+        "latest_error": null
+    },
+    "npm": {
+        "package_name": "dsh-skydive-win",
+        "captured_at": "2026-12-23T02:56:04.089Z",
+        "window_start": "2026-11-23",
+        "window_end": "2026-12-22",
+        "downloads_30d": 2725,
+        "source_url": "https://api.npmjs.org/downloads/point/2026-11-23:2026-12-22/dsh-skydive-win",
+        "error": null,
+        "publication": {
+            "first_published_at": "2026-12-20T08:31:34.897Z",
+            "captured_at": "2026-12-23T02:56:04.089Z",
+            "source_url": "https://registry.npmjs.org/dsh-skydive-win",
+            "error": null,
+            "latest_version": "3.1.7",
+            "latest_published_at": "2026-12-22T17:32:18.879Z",
+            "latest_error": null
+        }
+    }
+}

@@ -2,10 +2,10 @@
 
 [返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)
 
-源码版本：[f248802](https://github.com/liguobao/ds-harness-remote/tree/f2488029489925d50073d5fc2e7e0bb3914a9b75)
+源码版本：[c4bfb15](https://github.com/liguobao/ds-harness-remote/tree/c4bfb151bcfe3ea075e0aae2e262f5acdf64c1c1)
 
 <!-- BEGIN META -->
-[![GitHub ★ 4,785](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=4%2C785&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/liguobao/ds-harness-remote) [![npm 30d 153,569](https://img.shields.io/static/v1?label=npm+30d&message=153%2C569&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/ds-harness-remote) [![最新发布 2026-12-13](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-13&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/ds-harness-remote)
+[![GitHub ★ 5,018](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=5%2C018&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/liguobao/ds-harness-remote) [![npm 30d 144,457](https://img.shields.io/static/v1?label=npm+30d&message=144%2C457&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/ds-harness-remote) [![最新发布 2026-12-21](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-21&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/ds-harness-remote)
 <!-- END META -->
 
 > **功能**：从桌面或移动客户端继续查看原机上的开发会话，支持共享模型和按操作标识查询上传回执。
@@ -117,7 +117,7 @@
 
 已核查目录、消息投影和上传状态，未实测跨端通信。
 
-- 已检查：作者 README、包清单、源码路径 README.md、packages/plugin/src/index.ts、packages/plugin/src/acp/gateway.ts、packages/plugin/src/model-share/adapter.ts、packages/plugin/src/model-share/replay-source.ts、packages/plugin/src/model-share/host.ts、packages/plugin/src/remote-session-tools.ts、packages/plugin/src/server-connection.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 README.md、packages/plugin/src/index.ts、packages/plugin/src/acp/gateway.ts、cordis.patch.yml、packages/plugin/src/model-share/adapter.ts、packages/plugin/src/model-share/replay-source.ts、packages/plugin/src/model-share/host.ts、packages/plugin/src/remote-session-tools.ts、packages/plugin/src/server-connection.ts 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
 - 边界：检查桌面入口、ACP 目录、共享模型与上传回执，未验证加密实现或移动端兼容性。
 - 下一步：用已知目录和样本文件比对客户端显示、主机接收记录及操作状态。
@@ -125,8 +125,8 @@
 **分析版本**
 
 - **仓库**：[liguobao/ds-harness-remote](https://github.com/liguobao/ds-harness-remote)
-- **版本号**：0.6.12（[固定提交 f248802](https://github.com/liguobao/ds-harness-remote/tree/f2488029489925d50073d5fc2e7e0bb3914a9b75)）
-- **版本日期**：2026-12-17（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：0.6.12（[固定提交 c4bfb15](https://github.com/liguobao/ds-harness-remote/tree/c4bfb151bcfe3ea075e0aae2e262f5acdf64c1c1)）
+- **版本日期**：2026-12-23（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -149,26 +149,27 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 71 | 11192 | — | — | 189288 |
-| .tsx | source | 143 | 52182 | 49040 | 1066 | — |
-| .ts | source | 537 | 166156 | 148550 | 7938 | — |
-| .cjs | source | 1 | 179 | 175 | 0 | — |
-| .js | source | 14 | 1775 | 1562 | 111 | — |
-| .ts | test | 330 | 152333 | 139596 | 3788 | — |
-| .mjs | source | 21 | 2694 | 1993 | 550 | — |
+| .md | source | 71 | 11554 | — | — | 201791 |
+| .tsx | source | 144 | 53619 | 50350 | 1141 | — |
+| .ts | source | 592 | 200934 | 181276 | 8677 | — |
+| .cjs | source | 1 | 204 | 200 | 0 | — |
+| .js | source | 14 | 1977 | 1728 | 131 | — |
+| .ts | test | 354 | 171947 | 157719 | 4272 | — |
+| .mjs | source | 21 | 2708 | 2005 | 551 | — |
+| .js | example | 1 | 32 | 29 | 0 | — |
+| .md | example | 3 | 110 | — | — | 1224 |
 | .mjs | test | 2 | 495 | 470 | 0 | — |
 | .mjs | example | 1 | 56 | 54 | 2 | — |
-| .md | example | 2 | 79 | — | — | 575 |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 46](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=46&color=737b86&logo=github)](https://github.com/liguobao/ds-harness-remote/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 171](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=171&color=737b86&logo=github)](https://github.com/liguobao/ds-harness-remote/issues?q=is%3Aissue+created%3A2026-11-17T12%3A21%3A53.800Z..2026-12-17T12%3A21%3A53.800Z) [![近30天关闭 175](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=175&color=737b86&logo=github)](https://github.com/liguobao/ds-harness-remote/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-17T12%3A21%3A53.800Z..2026-12-17T12%3A21%3A53.800Z)
+[![Issue 未关闭 50](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=50&color=737b86&logo=github)](https://github.com/liguobao/ds-harness-remote/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 174](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=174&color=737b86&logo=github)](https://github.com/liguobao/ds-harness-remote/issues?q=is%3Aissue+created%3A2026-11-23T02%3A56%3A04.089Z..2026-12-23T02%3A56%3A04.089Z) [![近30天关闭 147](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=147&color=737b86&logo=github)](https://github.com/liguobao/ds-harness-remote/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-23T02%3A56%3A04.089Z..2026-12-23T02%3A56%3A04.089Z)
 
 
 
-统计日期：2026-12-17。
+统计日期：2026-12-23。
 
 <a id="detail-section-10"></a>
 
@@ -190,7 +191,7 @@
 
 #### 证据与依据
 
-**依据 1 · 作者声明**：[README.md:45-51](https://github.com/liguobao/ds-harness-remote/blob/f2488029489925d50073d5fc2e7e0bb3914a9b75/README.md#L45-L51)
+**依据 1 · 作者声明**：[README.md:45-51](https://github.com/liguobao/ds-harness-remote/blob/c4bfb151bcfe3ea075e0aae2e262f5acdf64c1c1/README.md#L45-L51)
 
 作者列出客户端与连接方式
 
@@ -204,12 +205,16 @@
 - Access workspace files, read-only previews, remote terminals, and authorized local development-service previews through the native Harness sidebar.
 ```
 
-**依据 2 · 源码核查**：[packages/plugin/src/index.ts:122-130](https://github.com/liguobao/ds-harness-remote/blob/f2488029489925d50073d5fc2e7e0bb3914a9b75/packages/plugin/src/index.ts#L122-L130)
+**依据 2 · 源码核查**：[packages/plugin/src/index.ts:126-135](https://github.com/liguobao/ds-harness-remote/blob/c4bfb151bcfe3ea075e0aae2e262f5acdf64c1c1/packages/plugin/src/index.ts#L126-L135)
 
 入口定位配置
 
+<details>
+<summary>查看原文（10行）</summary>
+
 ```text
 export function apply(ctx: Context, entry: EntryConfig | ConfigShape | undefined = undefined): void {
+  ctx.inject(['webServer'], observeWebRoutes)
   const readConfig = (): ConfigInput => readEntryConfig(entry)
   const entryId = locateEntryId(ctx)
   // rc.1 (DSH-0.1.7-RC1-04): the settings-namespace registry is gone. The
@@ -220,7 +225,9 @@ export function apply(ctx: Context, entry: EntryConfig | ConfigShape | undefined
   //
 ```
 
-**依据 3 · 源码核查**：[packages/plugin/src/index.ts:831-844](https://github.com/liguobao/ds-harness-remote/blob/f2488029489925d50073d5fc2e7e0bb3914a9b75/packages/plugin/src/index.ts#L831-L844)
+</details>
+
+**依据 3 · 源码核查**：[packages/plugin/src/index.ts:845-858](https://github.com/liguobao/ds-harness-remote/blob/c4bfb151bcfe3ea075e0aae2e262f5acdf64c1c1/packages/plugin/src/index.ts#L845-L858)
 
 释放后重注册
 
@@ -246,7 +253,7 @@ export function apply(ctx: Context, entry: EntryConfig | ConfigShape | undefined
 
 </details>
 
-**依据 4 · 源码核查**：[packages/plugin/src/acp/gateway.ts:3037-3061](https://github.com/liguobao/ds-harness-remote/blob/f2488029489925d50073d5fc2e7e0bb3914a9b75/packages/plugin/src/acp/gateway.ts#L3037-L3061)
+**依据 4 · 源码核查**：[packages/plugin/src/acp/gateway.ts:3158-3182](https://github.com/liguobao/ds-harness-remote/blob/c4bfb151bcfe3ea075e0aae2e262f5acdf64c1c1/packages/plugin/src/acp/gateway.ts#L3158-L3182)
 
 目录及会话复核
 
@@ -283,6 +290,20 @@ export function apply(ctx: Context, entry: EntryConfig | ConfigShape | undefined
 
 </details>
 
+**依据 5 · 源码核查**：[cordis.patch.yml:7-13](https://github.com/liguobao/ds-harness-remote/blob/c4bfb151bcfe3ea075e0aae2e262f5acdf64c1c1/cordis.patch.yml#L7-L13)
+
+宿主注入网页服务
+
+```text
+- insert:
+    - id: ds-harness-remote
+      name: ds-harness-remote
+      inject:
+        - webServer
+      config:
+        enabled: true
+```
+
 <a id="research-q02"></a>
 
 <a id="detail-section-12"></a>
@@ -297,7 +318,7 @@ export function apply(ctx: Context, entry: EntryConfig | ConfigShape | undefined
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[packages/plugin/src/model-share/adapter.ts:510-521](https://github.com/liguobao/ds-harness-remote/blob/f2488029489925d50073d5fc2e7e0bb3914a9b75/packages/plugin/src/model-share/adapter.ts#L510-L521)
+**依据 1 · 源码核查**：[packages/plugin/src/model-share/adapter.ts:510-521](https://github.com/liguobao/ds-harness-remote/blob/c4bfb151bcfe3ea075e0aae2e262f5acdf64c1c1/packages/plugin/src/model-share/adapter.ts#L510-L521)
 
 发起端传目标主机
 
@@ -321,7 +342,7 @@ export function apply(ctx: Context, entry: EntryConfig | ConfigShape | undefined
 
 </details>
 
-**依据 2 · 源码核查**：[packages/plugin/src/model-share/replay-source.ts:103-146](https://github.com/liguobao/ds-harness-remote/blob/f2488029489925d50073d5fc2e7e0bb3914a9b75/packages/plugin/src/model-share/replay-source.ts#L103-L146)
+**依据 2 · 源码核查**：[packages/plugin/src/model-share/replay-source.ts:103-146](https://github.com/liguobao/ds-harness-remote/blob/c4bfb151bcfe3ea075e0aae2e262f5acdf64c1c1/packages/plugin/src/model-share/replay-source.ts#L103-L146)
 
 分类复制消息
 
@@ -377,7 +398,7 @@ export function projectBorrowerMessagesForHost(
 
 </details>
 
-**依据 3 · 源码核查**：[packages/plugin/src/model-share/host.ts:625-634](https://github.com/liguobao/ds-harness-remote/blob/f2488029489925d50073d5fc2e7e0bb3914a9b75/packages/plugin/src/model-share/host.ts#L625-L634)
+**依据 3 · 源码核查**：[packages/plugin/src/model-share/host.ts:629-638](https://github.com/liguobao/ds-harness-remote/blob/c4bfb151bcfe3ea075e0aae2e262f5acdf64c1c1/packages/plugin/src/model-share/host.ts#L629-L638)
 
 主机恢复旧来源
 
@@ -399,7 +420,7 @@ export function projectBorrowerMessagesForHost(
 
 </details>
 
-**依据 4 · 源码核查**：[packages/plugin/src/model-share/replay-source.ts:163-192](https://github.com/liguobao/ds-harness-remote/blob/f2488029489925d50073d5fc2e7e0bb3914a9b75/packages/plugin/src/model-share/replay-source.ts#L163-L192)
+**依据 4 · 源码核查**：[packages/plugin/src/model-share/replay-source.ts:163-192](https://github.com/liguobao/ds-harness-remote/blob/c4bfb151bcfe3ea075e0aae2e262f5acdf64c1c1/packages/plugin/src/model-share/replay-source.ts#L163-L192)
 
 按本机标识匹配
 
@@ -451,11 +472,11 @@ export function restoreLegacyBorrowedSources(
 
 #### 完整回答
 
-上传工具按操作标识查账，并核对参数指纹。同标识同参数复用已有结果，指纹不同则报冲突。确认远端支持和目标会话后才进入上传。此前失败记作拒绝，此后失败可能已经发布文件，因此记作未知。查询找不到记录只说明当前运行实例没有回执。此时应从原机会话确认附件和结果，再决定是否需要重新发送。
+上传工具按操作标识查账，并核对参数指纹。同标识同参数复用已有结果，指纹不同则报冲突。确认远端支持和目标会话后才进入上传。此前失败记作拒绝，此后失败可能已经发布文件，因此记作未知。查询找不到记录只说明当前运行实例没有回执。此时应从原机会话确认附件和结果，再决定是否需要重新发送。账本达到 1024 条时会拒绝新的操作编号。上传和下载都检查授权代次变化，但下载走独立分支，不能假定它有同样的回执查询。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[packages/plugin/src/remote-session-tools.ts:111-132](https://github.com/liguobao/ds-harness-remote/blob/f2488029489925d50073d5fc2e7e0bb3914a9b75/packages/plugin/src/remote-session-tools.ts#L111-L132)
+**依据 1 · 源码核查**：[packages/plugin/src/remote-session-tools.ts:162-183](https://github.com/liguobao/ds-harness-remote/blob/c4bfb151bcfe3ea075e0aae2e262f5acdf64c1c1/packages/plugin/src/remote-session-tools.ts#L162-L183)
 
 复用、冲突及目标检查
 
@@ -489,9 +510,12 @@ export function restoreLegacyBorrowedSources(
 
 </details>
 
-**依据 2 · 源码核查**：[packages/plugin/src/remote-session-tools.ts:133-140](https://github.com/liguobao/ds-harness-remote/blob/f2488029489925d50073d5fc2e7e0bb3914a9b75/packages/plugin/src/remote-session-tools.ts#L133-L140)
+**依据 2 · 源码核查**：[packages/plugin/src/remote-session-tools.ts:184-202](https://github.com/liguobao/ds-harness-remote/blob/c4bfb151bcfe3ea075e0aae2e262f5acdf64c1c1/packages/plugin/src/remote-session-tools.ts#L184-L202)
 
 进入上传前后分别处理
+
+<details>
+<summary>查看原文（19行）</summary>
 
 ```text
         })).then(result => Object.assign(receipt, result), () => {
@@ -502,9 +526,22 @@ export function restoreLegacyBorrowedSources(
         })
         this.ledger.set(args.operationId, { fingerprint, receipt, pending })
         return pending
+      }
+      case 'remote_download_file': {
+        const args = sessionToolInputs[operation].parse(input)
+        const generation = this.generation
+        return this.onHost(args, signal, async (gateway, active) => {
+          await this.requireSession(gateway, args, active)
+          return downloadRemoteFile(gateway, args.sessionId, args.path, active, () => {
+            if (generation !== this.generation) fail('REMOTE_AUTHORITY_CHANGED')
+          })
+        })
+      }
 ```
 
-**依据 3 · 源码核查**：[packages/plugin/src/remote-session-tools.ts:152-156](https://github.com/liguobao/ds-harness-remote/blob/f2488029489925d50073d5fc2e7e0bb3914a9b75/packages/plugin/src/remote-session-tools.ts#L152-L156)
+</details>
+
+**依据 3 · 源码核查**：[packages/plugin/src/remote-session-tools.ts:203-207](https://github.com/liguobao/ds-harness-remote/blob/c4bfb151bcfe3ea075e0aae2e262f5acdf64c1c1/packages/plugin/src/remote-session-tools.ts#L203-L207)
 
 无记录提示
 
@@ -530,7 +567,7 @@ export function restoreLegacyBorrowedSources(
 
 #### 证据与依据
 
-**依据 1 · 作者声明**：[README.md:117-117](https://github.com/liguobao/ds-harness-remote/blob/f2488029489925d50073d5fc2e7e0bb3914a9b75/README.md#L117-L117)
+**依据 1 · 作者声明**：[README.md:117-117](https://github.com/liguobao/ds-harness-remote/blob/c4bfb151bcfe3ea075e0aae2e262f5acdf64c1c1/README.md#L117-L117)
 
 作者说明自建条件
 
@@ -538,7 +575,7 @@ export function restoreLegacyBorrowedSources(
 For self-hosting, use the repository's [minimal Server](apps/server/README.md). The current version includes WebRTC LAN/P2P/TURN coordination (TURN requires your own coturn deployment) and an encrypted Relay Server, but does not provide the full hosted Remote Web experience.
 ```
 
-**依据 2 · 源码核查**：[packages/plugin/src/server-connection.ts:691-718](https://github.com/liguobao/ds-harness-remote/blob/f2488029489925d50073d5fc2e7e0bb3914a9b75/packages/plugin/src/server-connection.ts#L691-L718)
+**依据 2 · 源码核查**：[packages/plugin/src/server-connection.ts:794-821](https://github.com/liguobao/ds-harness-remote/blob/c4bfb151bcfe3ea075e0aae2e262f5acdf64c1c1/packages/plugin/src/server-connection.ts#L794-L821)
 
 撤销与普通断开
 
@@ -556,7 +593,7 @@ For self-hosting, use the repository's [minimal Server](apps/server/README.md). 
           retryable: payload.retryable,
         })
         const fields = {
-          code: payload.code,
+          code: safeControlLogCode(payload.code),
           connectionId: shortId(payload.connectionId),
           retryable: payload.retryable,
         }
@@ -566,19 +603,19 @@ For self-hosting, use the repository's [minimal Server](apps/server/README.md). 
         if (payload.retryable) this.logger.info('server closed a remote connection', fields)
         else this.logger.warn('server closed a remote connection', fields)
       } else if (payload.code === 'AUTH_INVALID' || payload.code === 'TOKEN_EXPIRED') {
-        this.logger.warn('server returned a control error', { code: payload.code, retryable: payload.retryable })
+        this.logger.warn('server returned a control error', { code: safeControlLogCode(payload.code), retryable: payload.retryable })
         if (this.forceCloseSocket) this.forceCloseSocket(4002, payload.code)
         else this.socket?.close(4002, payload.code)
       } else if (payload.code === 'UNSUPPORTED_VERSION') {
         this.terminalError = payload.code
-        this.logger.warn('server returned a control error', { code: payload.code, retryable: payload.retryable })
+        this.logger.warn('server returned a control error', { code: safeControlLogCode(payload.code), retryable: payload.retryable })
         if (this.forceCloseSocket) this.forceCloseSocket(4011, 'unsupported version')
         else this.socket?.close(4011, 'unsupported version')
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[packages/plugin/src/remote-session-tools.ts:152-156](https://github.com/liguobao/ds-harness-remote/blob/f2488029489925d50073d5fc2e7e0bb3914a9b75/packages/plugin/src/remote-session-tools.ts#L152-L156)
+**依据 3 · 源码核查**：[packages/plugin/src/remote-session-tools.ts:203-207](https://github.com/liguobao/ds-harness-remote/blob/c4bfb151bcfe3ea075e0aae2e262f5acdf64c1c1/packages/plugin/src/remote-session-tools.ts#L203-L207)
 
 核验依赖本机记录
 

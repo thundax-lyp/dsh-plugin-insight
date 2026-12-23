@@ -40,8 +40,8 @@
     {
         "id": "github:1147866277:root",
         "repository": "openBitFun/OpenBitFun",
-        "revision": "4f0ba93813ac26a6132c5fa3f55d08efd29eb11b",
-        "reason": "固定根组件是 OpenBitFun 工作区；DSH 工具挂载位于独立子包 extensions/dsh-openbitfun，应按实际子包身份研究。",
+        "revision": "e293b480d5def5827bdb12d8dc270b8da2972ef3",
+        "reason": "固定根组件是 OpenBitFun 工作区；DSH 工具挂载位于独立子包 extensions/dsh-openbitfun，其 package.json 指向 cordis.patch.yml，补丁插入 dsh-openbitfun，lib/index.js:23、490 声明宿主依赖并提供 apply。",
         "component_path": "extensions/dsh-openbitfun"
     },
     {
@@ -492,5 +492,11 @@
         "revision": "dc7f3c6dc6c1f36bd05298c4689006cd3274b2fd",
         "reason": "根是 Android 客户端项目，固定树唯一包清单与补丁位于 host/dsh-ping。该子包独立注册通知工具与会话投影，需按子组件身份建档。",
         "component_path": "host/dsh-ping"
+    },
+    {
+        "id": "github:1148960257:root",
+        "repository": "zhukunpenglinyutong/desktop-cc-gui",
+        "revision": "385764b61f3aa4eec0ab763e01dc8374895cacb4",
+        "reason": "固定根是独立桌面客户端，由 Tauri 启动或连接 dsh web。全仓三个包清单均无 DSH 挂载，未找到由 DSH 加载的客户端入口、补丁或 profile 注册。"
     }
 ]

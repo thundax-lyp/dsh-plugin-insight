@@ -12,14 +12,35 @@
 
 | 插件 | 主要用途 | 最&#8288;新&#8288;版&#8288;本 | 发&#8288;布&#8288;日&#8288;期 |
 | --- | --- | --- | --- |
+| [DSH SkyDive Panel](#plugin-1504099487-root) | 在 Windows 浮窗使用独立会话、提出问题并回复授权请求。 | 3.1.7 | [2026&#8288;-&#8288;12&#8288;-&#8288;23](https://www.npmjs.com/package/dsh-skydive-win) |
+| [Harness Bus](#plugin-1418281101-integrations-dsh) | 为 DSH 注册 Harness Bus 技能，提供分派本机编程助手的命令入口。 | 0.2.14 | [2026&#8288;-&#8288;12&#8288;-&#8288;22](https://www.npmjs.com/package/@leavewhite9088/dsh-plugin-harness-bus) |
+| [边做边压 Live Compact](#plugin-1444141525-root) | 为 DSH 长会话提供本地上下文提取、原文备份和模型摘要。 | 1.2.1 | [2026&#8288;-&#8288;12&#8288;-&#8288;22](https://www.npmjs.com/package/dsh-live-compact) |
+| [DSH Explore](#plugin-1497566839-root) | 在宿主内浏览、预览和改编互动 AI 作品。 | 0.6.18 | [2026&#8288;-&#8288;12&#8288;-&#8288;22](https://www.npmjs.com/package/@beacon-ai-labs/dsh-explore) |
+| [OpenDirector](#plugin-1434365270-plugins-deepseek-harness) | 在 DSH 中连接 OpenDirector，查询剪辑项目和可用命令。 | 0.2.5 | [2026&#8288;-&#8288;12&#8288;-&#8288;22](https://www.npmjs.com/package/dsh-opendirector) |
+| [dsh-remote](#plugin-1333787962-root) | 在 DSH 中连接 SSH 工作区，浏览目录并编辑远程文件。 | 2.1.1 | [2026&#8288;-&#8288;12&#8288;-&#8288;22](https://www.npmjs.com/package/dsh-remote) |
 | [DSH Bots](#plugin-1462645663-root) | 在 DSH 创建机器人团队，以工单分派任务、传回报告，并管理记忆、定时任务与用量。 | 0.30.0 | [2026&#8288;-&#8288;12&#8288;-&#8288;22](https://www.npmjs.com/package/@kadaliao/dsh-bots) |
 | [dsh-context](#plugin-1333961389-root) | 展示 DSH 会话上下文的组成、演变和请求指标，并提供上下文仪表盘、历史查看及会话命令。 | 0.99.0 | [2026&#8288;-&#8288;12&#8288;-&#8288;22](https://www.npmjs.com/package/dsh-context) |
+| [DSH Session Delete](#plugin-1396925462-root) | 在 DSH 中将会话移入回收站，支持恢复及永久清理。 | 0.23.0 | [2026&#8288;-&#8288;12&#8288;-&#8288;22](https://www.npmjs.com/package/@xrn1997/dsh-session-delete) |
+| [DSH Connect WorkBuddy](#plugin-1349641014-root) | 提供 WorkBuddy 模型适配和账户积分显示。 | 5.43.0 | [2026&#8288;-&#8288;12&#8288;-&#8288;22](https://www.npmjs.com/package/dsh-connect-workbuddy) |
+| [dsh-medit](#plugin-1477828057-root) | 在 DSH 内打开 medit 音乐编辑器，配置 MCP 工具及助手模型连接。 | 1.0.0 | [2026&#8288;-&#8288;12&#8288;-&#8288;22](https://www.npmjs.com/package/dsh-medit) |
 | [ModelGo](#plugin-1464974957-root) | 将 ModelGo 模型接入 DSH 选择器，管理显示偏好、查看用量估算并按需开启生图。 | 0.7.0 | [2026&#8288;-&#8288;12&#8288;-&#8288;21](https://www.npmjs.com/package/@model-go/dsh-modelgo-provider) |
 | [Hindsight Coding Agents](#plugin-1086419061-hindsight-integrations-coding-agents) | Host 将 prompt 前检索、轮停处理及显式工具绑定到会话工作区；共享客户端按标签枚举服务端 bank。 | 0.10.1 | [2026&#8288;-&#8288;12&#8288;-&#8288;21](https://www.npmjs.com/package/@vectorize-io/hindsight-coding-agents) |
+| [DeepSeek Harness Remote](#plugin-1334325657-root) | 从桌面或移动客户端继续查看原机上的开发会话，支持共享模型和按操作标识查询上传回执。 | 0.6.12 | [2026&#8288;-&#8288;12&#8288;-&#8288;21](https://www.npmjs.com/package/ds-harness-remote) |
+| [DSH Provider Qoder](#plugin-1361080830-root) | 在 DSH 中接入 Qoder 订阅模型，并按配置路由网页搜索。 | 0.7.0 | [2026&#8288;-&#8288;12&#8288;-&#8288;21](https://www.npmjs.com/package/dsh-provider-qoder) |
+| [WildCrane for dsh](#plugin-1296090089-plugins-dsh) | 把会话目标交给本机 WildCrane，继续讨论、修订或实施已有任务。 | 0.1.28 | [2026&#8288;-&#8288;12&#8288;-&#8288;21](https://www.npmjs.com/package/wildcrane-dsh) |
 | [DSH Skill Explorer](#plugin-1331636953-packages-dsh-skill-explorer) | 在 DSH Web 浏览按来源分组的技能，并提供启停、创建、编辑、导入与移除入口。 | 0.4.33 | [2026&#8288;-&#8288;12&#8288;-&#8288;21](https://www.npmjs.com/package/@linxin666/dsh-client-ui-skill-explorer) |
+| [DSH SSH](#plugin-1331636953-packages-dsh-ssh) | 在 DSH Web 管理已授权的远程主机与项目状态。 | 0.4.33 | [2026&#8288;-&#8288;12&#8288;-&#8288;21](https://www.npmjs.com/package/@linxin666/dsh-ssh) |
+| [DSH Plugin Manager](#plugin-1331636953-packages-dsh-plugin-manager) | 在 DSH 插件页检查安装版本和注册表版本，并提示宿主兼容条件。 | 0.4.33 | [2026&#8288;-&#8288;12&#8288;-&#8288;21](https://www.npmjs.com/package/@linxin666/dsh-client-ui-plugin-manager) |
+| [DSH Task Board](#plugin-1331636953-packages-dsh-task-board) | 把消息转成任务卡，支持宿主保存、会话执行和定时调度。 | 0.4.33 | [2026&#8288;-&#8288;12&#8288;-&#8288;21](https://www.npmjs.com/package/@linxin666/dsh-client-ui-task-board) |
+| [DSH Web All](#plugin-1331636953-packages-dsh-web-all) | 聚合装配 DSH 网页插件，提供响应式布局及旧配置兼容层。 | 0.4.33 | [2026&#8288;-&#8288;12&#8288;-&#8288;21](https://www.npmjs.com/package/@linxin666/dsh-web-all) |
+| [dsh-image-gen](#plugin-1336998801-root) | 在 DSH 中生成、编辑图片，提交视频任务并查看结果。 | 0.14.0 | [2026&#8288;-&#8288;12&#8288;-&#8288;21](https://www.npmjs.com/package/dsh-image-gen) |
+| [DSH Chrome Use](#plugin-1436488446-root) | 在 DSH 中操作 Chrome 标签页，支持页面截图和本地保存。 | 0.30.1 | [2026&#8288;-&#8288;12&#8288;-&#8288;21](https://www.npmjs.com/package/dsh-chrome-use) |
 | [DSH 移动端插件](#plugin-1414092901-root) | 为 DSH 手机应用提供移动 API、会话查看和中转客户端。 | 0.5.209 | [2026&#8288;-&#8288;12&#8288;-&#8288;20](https://www.npmjs.com/package/dsh-mobile-plugin) |
+| [DSH Free Search](#plugin-1334384058-root) | 在 DSH 内按来源检索网页，控制失败回退并汇总多源结果。 | 1.3.7 | [2026&#8288;-&#8288;12&#8288;-&#8288;20](https://www.npmjs.com/package/dsh-free-search) |
 | [DSH 插件市场](#plugin-1333807290-root) | 在 DeepSeek Harness 内浏览并检索社区插件、安装和更新包，管理 profile 配置备份与更新提醒。 | 1.88.6 | [2026&#8288;-&#8288;12&#8288;-&#8288;20](https://www.npmjs.com/package/dshmarket) |
 | [Stock Analysis](#plugin-1238532570-dsh) | 在 DSH 中接入行情查询、筛选与回测工具，并提供网页自选股仪表盘。 | 0.2.21 | [2026&#8288;-&#8288;12&#8288;-&#8288;20](https://www.npmjs.com/package/@weaxs/dsh-stock-analysis) |
+| [MemOS Local Plugin](#plugin-1014729376-apps-memos-local-plugin) | 为 DSH 等宿主提供本地记忆、按轮召回和后台捕获的多宿主插件。 | 2.0.22 | [2026&#8288;-&#8288;12&#8288;-&#8288;19](https://www.npmjs.com/package/@memtensor/memos-local-plugin) |
+| [CC Safety Net](#plugin-1122873619-root) | 为 DSH 工具调用添加执行前规则检查，并在执行后提示部分未纳入检查的工具。 | 2.10.1 | [2026&#8288;-&#8288;12&#8288;-&#8288;18](https://www.npmjs.com/package/cc-safety-net) |
 | [dsh-myintent](#plugin-1380950524-root) | 在 DSH 会话里查看模型记录的意图、修正需求并跟踪尚未验证的标准。 | 2.0.0 | [2026&#8288;-&#8288;12&#8288;-&#8288;18](https://www.npmjs.com/package/dsh-myintent) |
 | [OpenViking DSH Memory](#plugin-1128123594-examples-dsh-memory-plugin) | 在 DSH 会话中接入 OpenViking 记忆召回、消息捕获、Skill 和 MCP。 | 1.0.9 | [2026&#8288;-&#8288;12&#8288;-&#8288;18](https://www.npmjs.com/package/@openviking/dsh-memory-plugin) |
 | [OneClickVirt](#plugin-1062346086-root) | 在 DSH 内查看和管理 OneClickVirt 虚拟机、容器、节点与任务。 | 20261218.32950.0 | [2026&#8288;-&#8288;12&#8288;-&#8288;18](https://www.npmjs.com/package/dsh-plugin-oneclickvirt) |
@@ -29,10 +50,9 @@
 | [Pointy](#plugin-1446059532-plugin) | 通过鼠标指认屏幕内容并向 DSH 提问，支持在会话中追问。 | 0.6.2 | [2026&#8288;-&#8288;12&#8288;-&#8288;17](https://www.npmjs.com/package/@pointylab/dsh) |
 | [AI 小说创作助手](#plugin-1283022577-root) | 为 DSH 提供长篇小说规划、角色设定、续写、进度追踪与审稿技能。 | 1.3.1 | [2026&#8288;-&#8288;12&#8288;-&#8288;17](https://www.npmjs.com/package/ai-fiction-writer) |
 | [dsh-windows-mcp](#plugin-1413849053-root) | 把 Windows-MCP 接入 DSH，提供桌面诊断、依赖管理和桌面子代理委派。 | 0.2.24 | [2026&#8288;-&#8288;12&#8288;-&#8288;16](https://www.npmjs.com/package/dsh-windows-mcp) |
-| [DSH Connect WorkBuddy](#plugin-1349641014-root) | 提供 WorkBuddy 模型适配和账户积分显示。 | 5.40.2 | [2026&#8288;-&#8288;12&#8288;-&#8288;16](https://www.npmjs.com/package/dsh-connect-workbuddy) |
+| [MCP Manager Plus](#plugin-1373746790-root) | 在 DSH 设置页查看、添加和配置 MCP 服务，将改动保存到用户补丁层。 | 0.5.3 | [2026&#8288;-&#8288;12&#8288;-&#8288;16](https://www.npmjs.com/package/dsh-mcp-manager-plus) |
+| [dsh-get-it-for-free](#plugin-1431937652-root) | 将账号渠道接入模型选择器并提供模型池同步。 | 3.8.2 | [2026&#8288;-&#8288;12&#8288;-&#8288;16](https://www.npmjs.com/package/dsh-get-it-for-free) |
 | [OmniMux](#plugin-1456329059-plugins-plugins-omnimux) | 为跨境电商运营提供带商品事实约束的创作工作台。 | 0.1.11 | [2026&#8288;-&#8288;12&#8288;-&#8288;16](https://www.npmjs.com/package/omnimux) |
-| [DSH SSH](#plugin-1331636953-packages-dsh-ssh) | 在 DSH Web 管理已授权的远程主机与项目状态。 | 0.4.27 | [2026&#8288;-&#8288;12&#8288;-&#8288;16](https://www.npmjs.com/package/@linxin666/dsh-ssh) |
-| [DSH Plugin Manager](#plugin-1331636953-packages-dsh-plugin-manager) | 在 DSH 插件页检查安装版本和注册表版本，并提示宿主兼容条件。 | 0.4.27 | [2026&#8288;-&#8288;12&#8288;-&#8288;16](https://www.npmjs.com/package/@linxin666/dsh-client-ui-plugin-manager) |
 | [内阁模式](#plugin-1438297143-root) | 为 DSH 添加首辅与成员分工预设，配套任务面板、成员提示和模型选择。 | 0.10.0 | [2026&#8288;-&#8288;12&#8288;-&#8288;15](https://www.npmjs.com/package/dsh-cabinet-mode) |
 | [DSH Agent Compare](#plugin-1442340074-root) | 对同一任务生成多份候选，支持盲选、揭晓及文件交接。 | 4.0.0 | [2026&#8288;-&#8288;12&#8288;-&#8288;15](https://www.npmjs.com/package/dsh-agent-compare) |
 | [DSH TUI](#plugin-1333111893-root) | 在终端接入 DSH 会话，支持预设选择、消息展示和进程重启。 | 0.21.3 | [2026&#8288;-&#8288;12&#8288;-&#8288;15](https://www.npmjs.com/package/@deepseek-harness-tui/dsh-tui) |
@@ -42,18 +62,13 @@
 | [Multi-root Workspace](#plugin-1366469793-root) | 在一个 DSH 会话登记多个项目目录，按目录配置只读、读写或继承权限。 | 0.1.27 | [2026&#8288;-&#8288;12&#8288;-&#8288;14](https://www.npmjs.com/package/@dsh-electron/dsh-plugin-multi-root-workspace) |
 | [BrowserSkill for DSH](#plugin-1276665883-packages-dsh-plugin-browserskill) | 在 DSH 按本机 bsk 安装状态提供浏览器技能说明，并可托管前台服务。 | 0.7.0 | [2026&#8288;-&#8288;12&#8288;-&#8288;14](https://www.npmjs.com/package/@wxg-prc-cpg/browser-skill-dsh-plugin) |
 | [DSH Agnes Studio](#plugin-1371849030-root) | 为 DSH 提供影视创作面板，可将一份片源裁成多个规格。 | 1.1.8 | [2026&#8288;-&#8288;12&#8288;-&#8288;14](https://www.npmjs.com/package/dsh-agnes-studio) |
-| [DSH Image Gen](#plugin-1336998801-root) | 在 DSH 会话生成配图，借助画布局部重绘，并将已保存的文件登记到宿主交付列表。 | 0.13.0 | [2026&#8288;-&#8288;12&#8288;-&#8288;14](https://www.npmjs.com/package/dsh-image-gen) |
-| [AgentTeams](#plugin-1332073142-root) | 在 DSH 里拆分实现和评审工作，给成员分派任务并记录交接、签收与恢复状态。 | 0.1.34 | [2026&#8288;-&#8288;12&#8288;-&#8288;14](https://www.npmjs.com/package/@nanmicoder/dsh-agent-teams) |
-| [DSH Free Search](#plugin-1334384058-root) | 在 DSH 内按来源检索网页，控制失败回退并汇总多源结果。 | 1.1.2 | [2026&#8288;-&#8288;12&#8288;-&#8288;14](https://www.npmjs.com/package/dsh-free-search) |
+| [DSH Agent Teams](#plugin-1332073142-root) | 在一个 DSH 会话中组织多个成员，分配任务并协调评审。 | 0.1.34 | [2026&#8288;-&#8288;12&#8288;-&#8288;14](https://www.npmjs.com/package/@nanmicoder/dsh-agent-teams) |
 | [Memory Bond](#plugin-1483607020-root) | 将项目记忆索引送入新会话，按模式管理读写。 | 1.5.2 | [2026&#8288;-&#8288;12&#8288;-&#8288;13](https://www.npmjs.com/package/dsh-memory-bond) |
 | [PPT 创客](#plugin-1355387445-root) | 将演示文稿转为可协作修改的 PPTD 工程，支持导入检查、侧栏改稿、全页质检和 PPTX、PDF 导出。 | 2.3.0 | [2026&#8288;-&#8288;12&#8288;-&#8288;13](https://www.npmjs.com/package/dsh-ppt-maker) |
 | [DSH Wallpaper Engine](#plugin-1336114531-root) | 将本地 Wallpaper Engine 素材作为 DSH 网页的聊天背景，管理播放与显示效果。 | 1.5.4 | [2026&#8288;-&#8288;12&#8288;-&#8288;13](https://www.npmjs.com/package/dsh-plugin-wallpaper-engine) |
-| [DeepSeek Harness Remote](#plugin-1334325657-root) | 从桌面或移动客户端继续查看原机上的开发会话，支持共享模型和按操作标识查询上传回执。 | 0.6.11 | [2026&#8288;-&#8288;12&#8288;-&#8288;13](https://www.npmjs.com/package/ds-harness-remote) |
-| [DSH Task Board](#plugin-1331636953-packages-dsh-task-board) | 把消息转成任务卡，支持宿主保存、会话执行和定时调度。 | 0.4.26 | [2026&#8288;-&#8288;12&#8288;-&#8288;13](https://www.npmjs.com/package/@linxin666/dsh-client-ui-task-board) |
 | [DSH Better Sidebar](#plugin-1326893710-root) | 为 DeepSeek Harness 提供会话侧栏和底部工作台，集中查看文件、Git 变更、任务与侧聊，并支持插件扩展标签与预览。 | 0.35.1 | [2026&#8288;-&#8288;12&#8288;-&#8288;13](https://www.npmjs.com/package/dsh-better-sidebar) |
+| [千星沙箱知识工具箱](#plugin-1333298104-root) | 在 DSH 会话查询千星沙箱的节点、指南和客户端脚本资料。 | 0.2.0 | [2026&#8288;-&#8288;12&#8288;-&#8288;13](https://www.npmjs.com/package/dsh-plugin-miliastra-toolbox) |
 | [dsh-pet](#plugin-1333652151-dsh-pet) | 在 DSH 网页和桌面展示宠物，联动会话状态、待办、聊天和余额查询。 | 0.4.14 | [2026&#8288;-&#8288;12&#8288;-&#8288;12](https://www.npmjs.com/package/dsh-pet) |
-| [CC Safety Net](#plugin-1122873619-root) | 为 DSH 工具调用添加执行前规则检查，并在执行后提示部分未纳入检查的工具。 | 2.9.6 | [2026&#8288;-&#8288;12&#8288;-&#8288;12](https://www.npmjs.com/package/cc-safety-net) |
-| [DSH Web All](#plugin-1331636953-packages-dsh-web-all) | 聚合装配 DSH 网页插件，提供响应式布局及旧配置兼容层。 | 0.4.25 | [2026&#8288;-&#8288;12&#8288;-&#8288;12](https://www.npmjs.com/package/@linxin666/dsh-web-all) |
 | [可露希尔桌宠](#plugin-1461425929-root) | 为 DSH 提供可露希尔桌宠、会话和审核提醒，以及余额、估算花费和自定义台词。 | 3.4.1 | [2026&#8288;-&#8288;12&#8288;-&#8288;10](https://www.npmjs.com/package/dsh-closure-pet) |
 | [DSH Sweeper](#plugin-1463871504-root) | 从 DSH 历史对话识别临时文件和工具产物，支持模型复核，并将选中的文件移入可尝试恢复的插件回收站。 | 1.5.52 | [2026&#8288;-&#8288;12&#8288;-&#8288;10](https://www.npmjs.com/package/dsh-sweeper) |
 | [DSH AGY Link](#plugin-1339101586-root) | 将已有 AGY CLI 接入 DSH 模型入口，管理会话交接和模型配额显示。 | 0.6.153 | [2026&#8288;-&#8288;12&#8288;-&#8288;10](https://www.npmjs.com/package/dsh-agy-link) |
@@ -125,7 +140,6 @@
 | [DSH CodeArts Connect](#plugin-1397289333-root) | 在 DSH 装配 CodeArts 模型适配器、模型目录和本机状态界面。 | 1.4.18 | [2026&#8288;-&#8288;12&#8288;-&#8288;04](https://www.npmjs.com/package/dsh-codearts) |
 | [dsh-chief](#plugin-1457347194-root) | 以根会话为单位为 DSH 长任务提供工作看板、前置保护、顾问与档案。 | 2.3.0 | [2026&#8288;-&#8288;12&#8288;-&#8288;04](https://www.npmjs.com/package/dsh-chief) |
 | [Command Code Provider](#plugin-1334118559-root) | 在 DSH 中提供已授权的 Command Code 模型入口，显示模型目录并处理流式异常。 | 0.19.6 | [2026&#8288;-&#8288;12&#8288;-&#8288;04](https://www.npmjs.com/package/@mars-sea/dsh-commandcode-provider) |
-| [DSH Remote](#plugin-1333787962-root) | Host 以插件工具与 Web 路由连接获准 SSH 工作区，并管理本机镜像、选择和命令状态。 | 1.6.7 | [2026&#8288;-&#8288;12&#8288;-&#8288;04](https://www.npmjs.com/package/dsh-remote) |
 | [Notify Me](#plugin-1361444540-root) | 插件按实际可见面板决定提醒，经不同承载通道把用户引回原会话，宿主有可配置的兜底。 | 1.28.8 | [2026&#8288;-&#8288;12&#8288;-&#8288;04](https://www.npmjs.com/package/dsh-notify-me) |
 | [DSH Fish](#plugin-1432411549-root) | 在 DSH 中以本地事件记录对话、记忆和判断变化，并提供分阶段成长与查阅。 | 1.1.8 | [2026&#8288;-&#8288;12&#8288;-&#8288;04](https://www.npmjs.com/package/@ssamurias/dsh-fish) |
 | [OpenCode Go](#plugin-1371644959-root) | 在 DSH 接入已授权的 OpenCode Go 与可选 Free，查看额度和官方用量。 | 0.5.4 | [2026&#8288;-&#8288;12&#8288;-&#8288;03](https://www.npmjs.com/package/dsh-opencode-go) |
@@ -259,6 +273,7 @@
 | [DSH Local AI](#plugin-1336545880-root) | 把 Ollama 等本机模型接入 DSH，提供模型查看与可选的自动路由。 | 0.2.33 | [2026&#8288;-&#8288;11&#8288;-&#8288;26](https://www.npmjs.com/package/dsh-local-ai) |
 | [dsh-voice-mode](#plugin-1342970553-plugin-dsh-voice-mode) | 为 DSH 会话提供流式语音输入、可编辑转写、回复朗读和字幕，并支持按住说话及发声打断。 | 0.7.46 | [2026&#8288;-&#8288;11&#8288;-&#8288;26](https://www.npmjs.com/package/dsh-voice-mode) |
 | [Thinking Guard](#plugin-1419615061-thinking-guard) | DSH pre-step 钩子扫会话尾部，对重复片段启发式分级，支持诊断与有限的折叠动作。 | 0.4.4 | [2026&#8288;-&#8288;11&#8288;-&#8288;26](https://www.npmjs.com/package/dsh-thinking-guard) |
+| [QuoteMem](#plugin-1464264141-root) | 通过自动记忆、显式工具和技能为 DSH 会话提供长期记忆接入。 | 0.3.2 | [2026&#8288;-&#8288;11&#8288;-&#8288;26](https://www.npmjs.com/package/quotemem) |
 | [DSH Pilot 桌面助手](#plugin-1390951068-root) | 在 DSH 查看桌面并在受控场景观察批量回执。 | 0.7.7 | [2026&#8288;-&#8288;11&#8288;-&#8288;26](https://www.npmjs.com/package/@momasiku/dsh-pilot) |
 | [Study Mate](#plugin-1374986657-root) | 在 DSH 中组织自学课程、阅读课件、作答和答疑，并保存学习进度与笔记。 | 2.1.0 | [2026&#8288;-&#8288;11&#8288;-&#8288;25](https://www.npmjs.com/package/@yunmiao/studymate) |
 | [星汐](#plugin-1445086194-root) | 把 DSH 会话的记忆卡和日记呈现为时间星图，支持按关键词找原话，并可按批整理历史对话。 | 0.4.8 | [2026&#8288;-&#8288;11&#8288;-&#8288;25](https://www.npmjs.com/package/dsh-xingxi) |
@@ -288,24 +303,114 @@
 | [dsh-convenient-window · 便捷窗口](#plugin-1318161506-apps-dsh-plugin) | 在 DSH 侧栏管理 Windows 窗口贴边、触发角、鼠标手势和布局，并提供截图与识别入口。 | 0.2.0-beta.3 | [2026&#8288;-&#8288;11&#8288;-&#8288;24](https://www.npmjs.com/package/dsh-convenient-window) |
 | [DSH Engram](#plugin-1353296006-root) | 为 DSH 提供项目和用户记忆、可选后台摄取以及分会话的检索证据核对。 | 0.13.17 | [2026&#8288;-&#8288;11&#8288;-&#8288;24](https://www.npmjs.com/package/@kenz1117/dsh-engram) |
 | [OSS Prompt Optimizer](#plugin-1335739077-root) | 在 DeepSeek Harness 内调用宿主模型，将原始指令改写为更明确的任务提示，并提供命令和可选自动改写。 | 1.13.4 | [2026&#8288;-&#8288;11&#8288;-&#8288;24](https://www.npmjs.com/package/oss-prompt-optimizer) |
-| [游戏日常代理](#plugin-1431551412-root) | 汇总四款游戏的 Windows 排班、执行及报告入口。 | 0.3.13 | [2026&#8288;-&#8288;11&#8288;-&#8288;23](https://www.npmjs.com/package/dsh-game-daily) |
-| [DSH 插件工具管理](#plugin-1366979533-root) | 观察并管理当前会话的工具表，区分手动条目、宿主限制及派发守卫。 | 0.23.0 | [2026&#8288;-&#8288;11&#8288;-&#8288;23](https://www.npmjs.com/package/dsh-plugin-tool-management) |
-| [dsh-plugin-chatgpt](#plugin-1403436778-root) | 为 DSH 注册 ChatGPT 模型适配器和 Web 设置，通过宿主消息实现请求与历史回放。 | 0.1.24 | [2026&#8288;-&#8288;11&#8288;-&#8288;23](https://www.npmjs.com/package/dsh-plugin-chatgpt) |
-| [DSH Bili Scroll](#plugin-1418639621-root) | 通过 DeepSeek Harness 定时筛选 B 站内容、保存值班报告，并按需使用评论、私信和本地转写。 | 2.5.3 | [2026&#8288;-&#8288;11&#8288;-&#8288;23](https://www.npmjs.com/package/dsh-bili-scroll) |
-| [DSH Infinite Canvas](#plugin-1412882758-root) | 组织短剧的剧本、分镜与生成节点，支持独立预算和供应商定义检查。 | 0.21.3 | [2026&#8288;-&#8288;11&#8288;-&#8288;23](https://www.npmjs.com/package/@ninkch/dsh-infinite-canvas) |
-| [DSH Auth Gate](#plugin-1334007069-root) | 为受管 DSH Web 部署挂载认证守卫和会话状态。 | 0.25.0 | [2026&#8288;-&#8288;11&#8288;-&#8288;23](https://www.npmjs.com/package/dsh-auth-gate) |
-| [DSH 主动搭话](#plugin-1421952578-root) | 按可配置时间、概率和会话状态触发 DSH 伙伴搭话，并提供演练与设置面板。 | 0.3.4 | [2026&#8288;-&#8288;11&#8288;-&#8288;23](https://www.npmjs.com/package/dsh-speak-up) |
-| [DSH Observe](#plugin-1336147683-root) | 将 DSH 会话的回合、工具、模型调用和用量导出到 OpenTelemetry 或 Langfuse，并提供脱敏和离线缓冲。 | 0.2.31 | [2026&#8288;-&#8288;11&#8288;-&#8288;23](https://www.npmjs.com/package/dsh-observe) |
-| [dsh-click](#plugin-1336055574-root) | 将 Windows 原生桌面窗口观察和用户批准的输入暴露给 DSH 工具，保留过程结果。 | 0.3.34 | [2026&#8288;-&#8288;11&#8288;-&#8288;23](https://www.npmjs.com/package/dsh-click) |
-| [dsh-plugin-guide](#plugin-1333351747-root) | 为 DSH 插件提供入口、用户流程与 Cordis 实践指南，引导作者找到相应检查与搭建工具。 | 0.5.12 | [2026&#8288;-&#8288;11&#8288;-&#8288;23](https://www.npmjs.com/package/dsh-plugin-guide) |
-| [dsh-login](#plugin-1336864972-root) | 为 DeepSeek Harness Web 提供多用户登录、账户管理与按角色控制的界面和会话访问。 | 0.3.20 | [2026&#8288;-&#8288;11&#8288;-&#8288;23](https://www.npmjs.com/package/@islibaodong/dsh-login) |
-| [dsh-pstack](#plugin-1429598927-root) | 将 Cursor pstack 工程工作流带到 DeepSeek Harness，提供编程 Skill、会话检查点与角色委派。 | 0.5.2 | [2026&#8288;-&#8288;11&#8288;-&#8288;23](https://www.npmjs.com/package/dsh-pstack) |
-| [dsh-meme](#plugin-1333232606-root) | 在 DSH 输入框选择并发送表情，支持图库筛选、多库检索、学习图片与 ZIP 图库管理。 | 0.1.86 | [2026&#8288;-&#8288;11&#8288;-&#8288;23](https://www.npmjs.com/package/dsh-meme) |
-| [Archify DSH](#plugin-1211139949-integrations-deepseek-harness) | 按需为 DeepSeek Harness 提供 Archify 架构图技能包。 | 1.2.0 | [2026&#8288;-&#8288;11&#8288;-&#8288;23](https://www.npmjs.com/package/@tt-a1i/archify-dsh) |
-| [OpenPencil](#plugin-1159938129-packages-op-dsh) | 在 DSH 会话预览多帧设计并通过托管编辑器修改源文件。 | 0.1.0-rc.16 | [2026&#8288;-&#8288;11&#8288;-&#8288;23](https://www.npmjs.com/package/@zseven-w/dsh-openpencil) |
-| [DSH Talk](#plugin-1336229928-root) | 为 DSH 会话加入麦克风转写和语音提示。 | 0.3.32 | [2026&#8288;-&#8288;11&#8288;-&#8288;23](https://www.npmjs.com/package/dsh-talk) |
-| [dsh-library](#plugin-1336216162-root) | 在 DeepSeek Harness 内导入、搜索和管理文本资料，通过关键词与向量取回片段，并检查回答中的引用。 | 0.3.3 | [2026&#8288;-&#8288;11&#8288;-&#8288;23](https://www.npmjs.com/package/dsh-library) |
-| [DSH Composer History](#plugin-1333460974-root) | 让 DSH 网页输入框召回旧输入，同时保护未完成的草稿与光标。 | 0.8.19 | [2026&#8288;-&#8288;11&#8288;-&#8288;23](https://www.npmjs.com/package/dsh-composer-history) |
+
+<a id="plugin-1504099487-root"></a>
+
+## [DSH SkyDive Panel](../../plugins/lzx6133-cloud-all--dsh-skydive-win/INSIGHT.md)
+
+[![GitHub ★ 59](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=59&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/lzx6133-cloud-all/dsh-skydive-win) [![npm 30d 2,725](https://img.shields.io/static/v1?label=npm+30d&message=2%2C725&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-skydive-win) [![最新发布 2026-12-23](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-23&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-skydive-win)
+
+**主要用途**：在 Windows 浮窗使用独立会话、提出问题并回复授权请求。
+
+**最新发布**：[3.1.7 · 2026-12-23（北京时间）](https://www.npmjs.com/package/dsh-skydive-win)。
+
+**源码版本**：[3d1b3c1e](https://github.com/lzx6133-cloud-all/dsh-skydive-win/commit/3d1b3c1e35b10fd4b9d1139740f5b798dd29741e)（与该发布版本的对应关系未核实）。
+
+**使用条件**：暂用主界面，待隔离环境确认接管和退出效果后再考虑浮窗。[Q03](../../plugins/lzx6133-cloud-all--dsh-skydive-win/INSIGHT.md#research-q03)
+
+[查看完整分析 →](../../plugins/lzx6133-cloud-all--dsh-skydive-win/INSIGHT.md)
+
+[返回表格](#column-index)
+
+<a id="plugin-1418281101-integrations-dsh"></a>
+
+## [Harness Bus](../../plugins/leavewhite9088--harness-bus--integrations-dsh/INSIGHT.md)
+
+[![GitHub ★ 200](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=200&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/leaveWhite9088/harness-bus) [![npm 30d 421](https://img.shields.io/static/v1?label=npm+30d&message=421&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@leavewhite9088/dsh-plugin-harness-bus) [![最新发布 2026-12-22](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-22&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@leavewhite9088/dsh-plugin-harness-bus)
+
+**主要用途**：为 DSH 注册 Harness Bus 技能，提供分派本机编程助手的命令入口。
+
+**最新发布**：[0.2.14 · 2026-12-22（北京时间）](https://www.npmjs.com/package/@leavewhite9088/dsh-plugin-harness-bus)。
+
+**源码版本**：[2a16e2d2](https://github.com/leaveWhite9088/harness-bus/commit/2a16e2d27f94644d191bb722c8f2f2b8bda90934)（与该发布版本的对应关系未核实）。
+
+**使用条件**：[Q03](../../plugins/leavewhite9088--harness-bus--integrations-dsh/INSIGHT.md#research-q03) 先用非敏感样例验证下游回执，找不到任务编号时改回单终端。
+
+[查看完整分析 →](../../plugins/leavewhite9088--harness-bus--integrations-dsh/INSIGHT.md)
+
+[返回表格](#column-index)
+
+<a id="plugin-1444141525-root"></a>
+
+## [边做边压 Live Compact](../../plugins/tranquillitatis-lab--dsh-live-compact/INSIGHT.md)
+
+[![GitHub ★ 492](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=492&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Tranquillitatis-Lab/dsh-live-compact) [![npm 30d 11,045](https://img.shields.io/static/v1?label=npm+30d&message=11%2C045&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-live-compact) [![最新发布 2026-12-22](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-22&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-live-compact)
+
+**主要用途**：为 DSH 长会话提供本地上下文提取、原文备份和模型摘要。
+
+**最新发布**：[1.2.1 · 2026-12-22（北京时间）](https://www.npmjs.com/package/dsh-live-compact)。
+
+**源码版本**：[fe2bd667](https://github.com/Tranquillitatis-Lab/dsh-live-compact/commit/fe2bd6676b541db822afed442366a5a32c9e7d0f)（与该发布版本的对应关系未核实）。
+
+**使用条件**：[Q02](../../plugins/tranquillitatis-lab--dsh-live-compact/INSIGHT.md#research-q02) 仅在保有独立原文的测试会话中检查两类失败，不把压缩副本当唯一档案。
+
+[查看完整分析 →](../../plugins/tranquillitatis-lab--dsh-live-compact/INSIGHT.md)
+
+[返回表格](#column-index)
+
+<a id="plugin-1497566839-root"></a>
+
+## [DSH Explore](../../plugins/beacon-ai-labs--dsh-explore/INSIGHT.md)
+
+[![GitHub ★ 69](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=69&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/beacon-ai-labs/dsh-explore) [![npm 30d 56,981](https://img.shields.io/static/v1?label=npm+30d&message=56%2C981&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@beacon-ai-labs/dsh-explore) [![最新发布 2026-12-22](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-22&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@beacon-ai-labs/dsh-explore)
+
+**主要用途**：在宿主内浏览、预览和改编互动 AI 作品。
+
+**最新发布**：[0.6.18 · 2026-12-22（北京时间）](https://www.npmjs.com/package/@beacon-ai-labs/dsh-explore)。
+
+**源码版本**：[c2e3ebcc](https://github.com/beacon-ai-labs/dsh-explore/commit/c2e3ebcc7869c83a299b1ca54b24439f35a789ea)（与该发布版本的对应关系未核实）。
+
+**使用条件**：只用公开样例测试，先检查列表更新提示，再确认新会话内容，缺少原作信息就回网站复制。[Q03](../../plugins/beacon-ai-labs--dsh-explore/INSIGHT.md#research-q03)
+
+[查看完整分析 →](../../plugins/beacon-ai-labs--dsh-explore/INSIGHT.md)
+
+[返回表格](#column-index)
+
+<a id="plugin-1434365270-plugins-deepseek-harness"></a>
+
+## [OpenDirector](../../plugins/thinkflowlab--opendirector--plugins-deepseek-harness/INSIGHT.md)
+
+[![GitHub ★ 1,076](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=1%2C076&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/ThinkFlowLab/OpenDirector) [![npm 30d 1,932](https://img.shields.io/static/v1?label=npm+30d&message=1%2C932&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-opendirector) [![最新发布 2026-12-22](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-22&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-opendirector)
+
+**主要用途**：在 DSH 中连接 OpenDirector，查询剪辑项目和可用命令。
+
+**最新发布**：[0.2.5 · 2026-12-22（北京时间）](https://www.npmjs.com/package/dsh-opendirector)。
+
+**源码版本**：[43a5948c](https://github.com/ThinkFlowLab/OpenDirector/commit/43a5948cdbec7f5b7d4f3bc4a88689cb691ff590)（与该发布版本的对应关系未核实）。
+
+**使用条件**：[Q03](../../plugins/thinkflowlab--opendirector--plugins-deepseek-harness/INSIGHT.md#research-q03) 先建立同名测试副本，切换后重新查询地址和 ID，无法区分就回到画布手改。
+
+[查看完整分析 →](../../plugins/thinkflowlab--opendirector--plugins-deepseek-harness/INSIGHT.md)
+
+[返回表格](#column-index)
+
+<a id="plugin-1333787962-root"></a>
+
+## [dsh-remote](../../plugins/flymysql--dsh-remote/INSIGHT.md)
+
+[![GitHub ★ 474](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=474&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/flymysql/dsh-remote) [![npm 30d 651,556](https://img.shields.io/static/v1?label=npm+30d&message=651%2C556&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-remote) [![最新发布 2026-12-22](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-22&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-remote)
+
+**主要用途**：在 DSH 中连接 SSH 工作区，浏览目录并编辑远程文件。
+
+**最新发布**：[2.1.1 · 2026-12-22（北京时间）](https://www.npmjs.com/package/dsh-remote)。
+
+**源码版本**：[c62f2097](https://github.com/flymysql/dsh-remote/commit/c62f2097258d236da789f07e13fb94b32dbaa88b)（与该发布版本的对应关系未核实）。
+
+**使用条件**：[Q02](../../plugins/flymysql--dsh-remote/INSIGHT.md#research-q02) 先在隔离副本核对目录与只读内容，再审阅差异；结果不明时回到原有维护会话。
+
+[查看完整分析 →](../../plugins/flymysql--dsh-remote/INSIGHT.md)
+
+[返回表格](#column-index)
 
 <a id="plugin-1462645663-root"></a>
 
@@ -340,6 +445,60 @@
 **使用条件**：[Q04](../../plugins/bowenliang123--dsh-context/INSIGHT.md#research-q04) 在独立测试会话保留原始请求序号，对照窗口与完整事件。只做观察时保持主动提示词为空，观察依据不足时回到日志。
 
 [查看完整分析 →](../../plugins/bowenliang123--dsh-context/INSIGHT.md)
+
+[返回表格](#column-index)
+
+<a id="plugin-1396925462-root"></a>
+
+## [DSH Session Delete](../../plugins/xrn1997--dsh-session-delete/INSIGHT.md)
+
+[![GitHub ★ 37](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=37&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/xrn1997/dsh-session-delete) [![npm 30d 22,426](https://img.shields.io/static/v1?label=npm+30d&message=22%2C426&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@xrn1997/dsh-session-delete) [![最新发布 2026-12-22](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-22&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@xrn1997/dsh-session-delete)
+
+**主要用途**：在 DSH 中将会话移入回收站，支持恢复及永久清理。
+
+**最新发布**：[0.23.0 · 2026-12-22（北京时间）](https://www.npmjs.com/package/@xrn1997/dsh-session-delete)。
+
+**源码版本**：[4fc9eaee](https://github.com/xrn1997/dsh-session-delete/commit/4fc9eaee336270215594575b3ad46123d0675149)（与该发布版本的对应关系未核实）。
+
+**使用条件**：先在隔离副本比对目录与工作区，回退有误立刻停止。 [Q04](../../plugins/xrn1997--dsh-session-delete/INSIGHT.md#research-q04)
+
+[查看完整分析 →](../../plugins/xrn1997--dsh-session-delete/INSIGHT.md)
+
+[返回表格](#column-index)
+
+<a id="plugin-1349641014-root"></a>
+
+## [DSH Connect WorkBuddy](../../plugins/dingminhua--dsh-connect-workbuddy/INSIGHT.md)
+
+[![GitHub ★ 2,851](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=2%2C851&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/dingminhua/dsh-connect-workbuddy) [![npm 30d 188,497](https://img.shields.io/static/v1?label=npm+30d&message=188%2C497&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-connect-workbuddy) [![最新发布 2026-12-22](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-22&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-connect-workbuddy)
+
+**主要用途**：提供 WorkBuddy 模型适配和账户积分显示。
+
+**最新发布**：[5.43.0 · 2026-12-22（北京时间）](https://www.npmjs.com/package/dsh-connect-workbuddy)。
+
+**源码版本**：[320a25ea](https://github.com/dingminhua/dsh-connect-workbuddy/commit/320a25ea4ed96e4f041dab52ac8741223a577197)（与该发布版本的对应关系未核实）。
+
+**使用条件**：只观察已有授权记录，缺凭据或账单时停止判断。[Q03](../../plugins/dingminhua--dsh-connect-workbuddy/INSIGHT.md#research-q03)
+
+[查看完整分析 →](../../plugins/dingminhua--dsh-connect-workbuddy/INSIGHT.md)
+
+[返回表格](#column-index)
+
+<a id="plugin-1477828057-root"></a>
+
+## [dsh-medit](../../plugins/8cheh--dsh-medit/INSIGHT.md)
+
+[![GitHub ★ 178](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=178&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/8cheh/dsh-medit) [![npm 30d 300](https://img.shields.io/static/v1?label=npm+30d&message=300&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-medit) [![最新发布 2026-12-22](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-22&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-medit)
+
+**主要用途**：在 DSH 内打开 medit 音乐编辑器，配置 MCP 工具及助手模型连接。
+
+**最新发布**：[1.0.0 · 2026-12-22（北京时间）](https://www.npmjs.com/package/dsh-medit)。
+
+**源码版本**：[46c89c56](https://github.com/8cheh/dsh-medit/commit/46c89c56e872233d0dc6f194b7e5125c01c59529)（与该发布版本的对应关系未核实）。
+
+**使用条件**：[Q03](../../plugins/8cheh--dsh-medit/INSIGHT.md#research-q03) 先用副本分别测试助手和工具，原连接无法恢复时回到独立编辑器。
+
+[查看完整分析 →](../../plugins/8cheh--dsh-medit/INSIGHT.md)
 
 [返回表格](#column-index)
 
@@ -379,6 +538,60 @@
 
 [返回表格](#column-index)
 
+<a id="plugin-1334325657-root"></a>
+
+## [DeepSeek Harness Remote](../../plugins/liguobao--ds-harness-remote/INSIGHT.md)
+
+[![GitHub ★ 5,018](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=5%2C018&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/liguobao/ds-harness-remote) [![npm 30d 144,457](https://img.shields.io/static/v1?label=npm+30d&message=144%2C457&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/ds-harness-remote) [![最新发布 2026-12-21](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-21&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/ds-harness-remote)
+
+**主要用途**：从桌面或移动客户端继续查看原机上的开发会话，支持共享模型和按操作标识查询上传回执。
+
+**最新发布**：[0.6.12 · 2026-12-21（北京时间）](https://www.npmjs.com/package/ds-harness-remote)。
+
+**源码版本**：[c4bfb151](https://github.com/liguobao/ds-harness-remote/commit/c4bfb151bcfe3ea075e0aae2e262f5acdf64c1c1)（与该发布版本的对应关系未核实）。
+
+**使用条件**：限受控主机与非敏感项目先试。失去授权或回执不明时停止远程提交并回原机查验。[Q04](../../plugins/liguobao--ds-harness-remote/INSIGHT.md#research-q04)
+
+[查看完整分析 →](../../plugins/liguobao--ds-harness-remote/INSIGHT.md)
+
+[返回表格](#column-index)
+
+<a id="plugin-1361080830-root"></a>
+
+## [DSH Provider Qoder](../../plugins/mo-n--dsh-provider-qoder/INSIGHT.md)
+
+[![GitHub ★ 36](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=36&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/mo-n/dsh-provider-qoder) [![npm 30d 4,173](https://img.shields.io/static/v1?label=npm+30d&message=4%2C173&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-provider-qoder) [![最新发布 2026-12-21](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-21&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-provider-qoder)
+
+**主要用途**：在 DSH 中接入 Qoder 订阅模型，并按配置路由网页搜索。
+
+**最新发布**：[0.7.0 · 2026-12-21（北京时间）](https://www.npmjs.com/package/dsh-provider-qoder)。
+
+**源码版本**：[016e610b](https://github.com/mo-n/dsh-provider-qoder/commit/016e610bacd194d516f7fcd98b652a73897598d1)（与该发布版本的对应关系未核实）。
+
+**使用条件**：先只审阅授权及路由配置，查询目的地不明时停用并核对原设置。 [Q04](../../plugins/mo-n--dsh-provider-qoder/INSIGHT.md#research-q04)
+
+[查看完整分析 →](../../plugins/mo-n--dsh-provider-qoder/INSIGHT.md)
+
+[返回表格](#column-index)
+
+<a id="plugin-1296090089-plugins-dsh"></a>
+
+## [WildCrane for dsh](../../plugins/wildcrane-ai--wildcrane--plugins-dsh/INSIGHT.md)
+
+[![GitHub ★ 52](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=52&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/wildcrane-ai/wildcrane) [![npm 30d 1,436](https://img.shields.io/static/v1?label=npm+30d&message=1%2C436&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/wildcrane-dsh) [![最新发布 2026-12-21](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-21&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/wildcrane-dsh)
+
+**主要用途**：把会话目标交给本机 WildCrane，继续讨论、修订或实施已有任务。
+
+**最新发布**：[0.1.28 · 2026-12-21（北京时间）](https://www.npmjs.com/package/wildcrane-dsh)。
+
+**源码版本**：[eb4359d9](https://github.com/wildcrane-ai/wildcrane/commit/eb4359d956918ce2df30b516c16b3eff9b85b784)（与该发布版本的对应关系未核实）。
+
+**使用条件**：暂保留任务网页，能核实运行端、登录和任务归属后再评估只读讨论。[Q03](../../plugins/wildcrane-ai--wildcrane--plugins-dsh/INSIGHT.md#research-q03)
+
+[查看完整分析 →](../../plugins/wildcrane-ai--wildcrane--plugins-dsh/INSIGHT.md)
+
+[返回表格](#column-index)
+
 <a id="plugin-1331636953-packages-dsh-skill-explorer"></a>
 
 ## [DSH Skill Explorer](../../plugins/zhu1090093659--dsh-web--packages-dsh-skill-explorer/INSIGHT.md)
@@ -397,6 +610,114 @@
 
 [返回表格](#column-index)
 
+<a id="plugin-1331636953-packages-dsh-ssh"></a>
+
+## [DSH SSH](../../plugins/zhu1090093659--dsh-web--packages-dsh-ssh/INSIGHT.md)
+
+[![GitHub ★ 10,876](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=10%2C876&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/zhu1090093659/dsh-web) [![npm 30d 54,361](https://img.shields.io/static/v1?label=npm+30d&message=54%2C361&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-ssh) [![最新发布 2026-12-21](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-21&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-ssh)
+
+**主要用途**：在 DSH Web 管理已授权的远程主机与项目状态。
+
+**最新发布**：[0.4.33 · 2026-12-21（北京时间）](https://www.npmjs.com/package/@linxin666/dsh-ssh)。
+
+**源码版本**：[e7174d92](https://github.com/zhu1090093659/dsh-web/commit/e7174d92105a0264ea4c9389a6d870cf7aa93b61)（与该发布版本的对应关系未核实）。
+
+**使用条件**：暂观察，只核查已有脱敏记录，无法确认时沿用组织台账。[Q03](../../plugins/zhu1090093659--dsh-web--packages-dsh-ssh/INSIGHT.md#research-q03)
+
+[查看完整分析 →](../../plugins/zhu1090093659--dsh-web--packages-dsh-ssh/INSIGHT.md)
+
+[返回表格](#column-index)
+
+<a id="plugin-1331636953-packages-dsh-plugin-manager"></a>
+
+## [DSH Plugin Manager](../../plugins/zhu1090093659--dsh-web--packages-dsh-plugin-manager/INSIGHT.md)
+
+[![GitHub ★ 10,876](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=10%2C876&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/zhu1090093659/dsh-web) [![npm 30d 44,791](https://img.shields.io/static/v1?label=npm+30d&message=44%2C791&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-client-ui-plugin-manager) [![最新发布 2026-12-21](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-21&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-client-ui-plugin-manager)
+
+**主要用途**：在 DSH 插件页检查安装版本和注册表版本，并提示宿主兼容条件。
+
+**最新发布**：[0.4.33 · 2026-12-21（北京时间）](https://www.npmjs.com/package/@linxin666/dsh-client-ui-plugin-manager)。
+
+**源码版本**：[e7174d92](https://github.com/zhu1090093659/dsh-web/commit/e7174d92105a0264ea4c9389a6d870cf7aa93b61)（与该发布版本的对应关系未核实）。
+
+**使用条件**：只在副本盘点，若清单缺失改为逐包复核。[Q03](../../plugins/zhu1090093659--dsh-web--packages-dsh-plugin-manager/INSIGHT.md#research-q03)
+
+[查看完整分析 →](../../plugins/zhu1090093659--dsh-web--packages-dsh-plugin-manager/INSIGHT.md)
+
+[返回表格](#column-index)
+
+<a id="plugin-1331636953-packages-dsh-task-board"></a>
+
+## [DSH Task Board](../../plugins/zhu1090093659--dsh-web--packages-dsh-task-board/INSIGHT.md)
+
+[![GitHub ★ 10,876](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=10%2C876&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/zhu1090093659/dsh-web) [![npm 30d 67,931](https://img.shields.io/static/v1?label=npm+30d&message=67%2C931&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-client-ui-task-board) [![最新发布 2026-12-21](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-21&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-client-ui-task-board)
+
+**主要用途**：把消息转成任务卡，支持宿主保存、会话执行和定时调度。
+
+**最新发布**：[0.4.33 · 2026-12-21（北京时间）](https://www.npmjs.com/package/@linxin666/dsh-client-ui-task-board)。
+
+**源码版本**：[e7174d92](https://github.com/zhu1090093659/dsh-web/commit/e7174d92105a0264ea4c9389a6d870cf7aa93b61)（与该发布版本的对应关系未核实）。
+
+**使用条件**：先手动运行一张测试卡，对照会话和产物后再考虑定时。遇到无法判断的失败，暂停新任务。[Q03](../../plugins/zhu1090093659--dsh-web--packages-dsh-task-board/INSIGHT.md#research-q03)
+
+[查看完整分析 →](../../plugins/zhu1090093659--dsh-web--packages-dsh-task-board/INSIGHT.md)
+
+[返回表格](#column-index)
+
+<a id="plugin-1331636953-packages-dsh-web-all"></a>
+
+## [DSH Web All](../../plugins/zhu1090093659--dsh-web--packages-dsh-web-all/INSIGHT.md)
+
+[![GitHub ★ 10,876](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=10%2C876&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/zhu1090093659/dsh-web) [![npm 30d 50,436](https://img.shields.io/static/v1?label=npm+30d&message=50%2C436&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-web-all) [![最新发布 2026-12-21](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-21&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-web-all)
+
+**主要用途**：聚合装配 DSH 网页插件，提供响应式布局及旧配置兼容层。
+
+**最新发布**：[0.4.33 · 2026-12-21（北京时间）](https://www.npmjs.com/package/@linxin666/dsh-web-all)。
+
+**源码版本**：[e7174d92](https://github.com/zhu1090093659/dsh-web/commit/e7174d92105a0264ea4c9389a6d870cf7aa93b61)（与该发布版本的对应关系未核实）。
+
+**使用条件**：先对照实际成员创建并读回测试卡，再检查退出后的页面。[Q04](../../plugins/zhu1090093659--dsh-web--packages-dsh-web-all/INSIGHT.md#research-q04)
+
+[查看完整分析 →](../../plugins/zhu1090093659--dsh-web--packages-dsh-web-all/INSIGHT.md)
+
+[返回表格](#column-index)
+
+<a id="plugin-1336998801-root"></a>
+
+## [dsh-image-gen](../../plugins/shanliuling--dsh-image-gen/INSIGHT.md)
+
+[![GitHub ★ 2,193](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=2%2C193&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/shanliuling/dsh-image-gen) [![npm 30d 111,304](https://img.shields.io/static/v1?label=npm+30d&message=111%2C304&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-image-gen) [![最新发布 2026-12-21](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-21&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-image-gen)
+
+**主要用途**：在 DSH 中生成、编辑图片，提交视频任务并查看结果。
+
+**最新发布**：[0.14.0 · 2026-12-21（北京时间）](https://www.npmjs.com/package/dsh-image-gen)。
+
+**源码版本**：[6cfcfdfd](https://github.com/shanliuling/dsh-image-gen/commit/6cfcfdfd358ac53d33577fd040b70f1423e985a5)（与该发布版本的对应关系未核实）。
+
+**使用条件**：[Q02](../../plugins/shanliuling--dsh-image-gen/INSIGHT.md#research-q02) 先用授权样图在副本上验证落盘，超时暂停重做，回到渠道核对原任务。
+
+[查看完整分析 →](../../plugins/shanliuling--dsh-image-gen/INSIGHT.md)
+
+[返回表格](#column-index)
+
+<a id="plugin-1436488446-root"></a>
+
+## [DSH Chrome Use](../../plugins/tao1020--dsh-chrome-use/INSIGHT.md)
+
+[![GitHub ★ 36](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=36&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/tao1020/dsh-chrome-use) [![npm 30d 9,808](https://img.shields.io/static/v1?label=npm+30d&message=9%2C808&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-chrome-use) [![最新发布 2026-12-21](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-21&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-chrome-use)
+
+**主要用途**：在 DSH 中操作 Chrome 标签页，支持页面截图和本地保存。
+
+**最新发布**：[0.30.1 · 2026-12-21（北京时间）](https://www.npmjs.com/package/dsh-chrome-use)。
+
+**源码版本**：[ac948a7c](https://github.com/tao1020/dsh-chrome-use/commit/ac948a7c2128540909698695ebac557cce02559c)（与该发布版本的对应关系未核实）。
+
+**使用条件**：仅用公开测试页先验证本地截图，再核对内联结果，最后清理测试副本。 [Q04](../../plugins/tao1020--dsh-chrome-use/INSIGHT.md#research-q04)
+
+[查看完整分析 →](../../plugins/tao1020--dsh-chrome-use/INSIGHT.md)
+
+[返回表格](#column-index)
+
 <a id="plugin-1414092901-root"></a>
 
 ## [DSH 移动端插件](../../plugins/wnluo--dsh-mobile-plugin/INSIGHT.md)
@@ -412,6 +733,24 @@
 **使用条件**：仅观察。用测试设备对齐父会话和收据，状态不一致就暂停重发，撤销设备并回桌面核查。[Q02](../../plugins/wnluo--dsh-mobile-plugin/INSIGHT.md#research-q02) [Q04](../../plugins/wnluo--dsh-mobile-plugin/INSIGHT.md#research-q04)
 
 [查看完整分析 →](../../plugins/wnluo--dsh-mobile-plugin/INSIGHT.md)
+
+[返回表格](#column-index)
+
+<a id="plugin-1334384058-root"></a>
+
+## [DSH Free Search](../../plugins/dddmuc--dsh-free-search/INSIGHT.md)
+
+[![GitHub ★ 2,393](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=2%2C393&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/DDDMUC/dsh-free-search) [![npm 30d 185,279](https://img.shields.io/static/v1?label=npm+30d&message=185%2C279&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-free-search) [![最新发布 2026-12-20](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-20&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-free-search)
+
+**主要用途**：在 DSH 内按来源检索网页，控制失败回退并汇总多源结果。
+
+**最新发布**：[1.3.7 · 2026-12-20（北京时间）](https://www.npmjs.com/package/dsh-free-search)。
+
+**源码版本**：[3c23ef8b](https://github.com/DDDMUC/dsh-free-search/commit/3c23ef8b79243dd103c91a7338f7c48c4d7fe6c9)（与该发布版本的对应关系未核实）。
+
+**使用条件**：只用公开编号试查。[Q03](../../plugins/dddmuc--dsh-free-search/INSIGHT.md#research-q03)
+
+[查看完整分析 →](../../plugins/dddmuc--dsh-free-search/INSIGHT.md)
 
 [返回表格](#column-index)
 
@@ -448,6 +787,42 @@
 **使用条件**：只观察。先查脱敏历史样本，来源不明或出现旧值就回原数据源，不用于交易判断。[Q04](../../plugins/weaxs--stock-analysis-plugin--dsh/INSIGHT.md#research-q04)
 
 [查看完整分析 →](../../plugins/weaxs--stock-analysis-plugin--dsh/INSIGHT.md)
+
+[返回表格](#column-index)
+
+<a id="plugin-1014729376-apps-memos-local-plugin"></a>
+
+## [MemOS Local Plugin](../../plugins/memtensor--memos--apps-memos-local-plugin/INSIGHT.md)
+
+[![GitHub ★ 12,686](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=12%2C686&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/MemTensor/MemOS) [![npm 30d 37,131](https://img.shields.io/static/v1?label=npm+30d&message=37%2C131&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@memtensor/memos-local-plugin) [![最新发布 2026-12-19](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-19&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@memtensor/memos-local-plugin)
+
+**主要用途**：为 DSH 等宿主提供本地记忆、按轮召回和后台捕获的多宿主插件。
+
+**最新发布**：[2.0.22 · 2026-12-19（北京时间）](https://www.npmjs.com/package/@memtensor/memos-local-plugin)。
+
+**源码版本**：[6c63b6eb](https://github.com/MemTensor/MemOS/commit/6c63b6eb8c0345c3075d00014899736b527d9073)（与该发布版本的对应关系未核实）。
+
+**使用条件**：按 [Q05](../../plugins/memtensor--memos--apps-memos-local-plugin/INSIGHT.md#research-q05) 用非敏感项目做可核对纠正，对比手工笔记。如果召回仍引用旧事实，先回读捕获是否完成。模型出口或数据边界不满足时停用并回到明确的项目笔记。
+
+[查看完整分析 →](../../plugins/memtensor--memos--apps-memos-local-plugin/INSIGHT.md)
+
+[返回表格](#column-index)
+
+<a id="plugin-1122873619-root"></a>
+
+## [CC Safety Net](../../plugins/kenryu42--cc-safety-net/INSIGHT.md)
+
+[![GitHub ★ 2,278](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=2%2C278&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/kenryu42/cc-safety-net) [![npm 30d 219,328](https://img.shields.io/static/v1?label=npm+30d&message=219%2C328&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/cc-safety-net) [![最新发布 2026-12-18](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-18&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/cc-safety-net)
+
+**主要用途**：为 DSH 工具调用添加执行前规则检查，并在执行后提示部分未纳入检查的工具。
+
+**最新发布**：[2.10.1 · 2026-12-18（北京时间）](https://www.npmjs.com/package/cc-safety-net)。
+
+**源码版本**：[01dd6519](https://github.com/kenryu42/cc-safety-net/commit/01dd651930caf03774678164d8bb635c916a5433)（与该发布版本的对应关系未核实）。
+
+**使用条件**：保留原生审批，仅在隔离样例中验证覆盖，无法确认错误策略时继续人工复核。[Q03](../../plugins/kenryu42--cc-safety-net/INSIGHT.md#research-q03)
+
+[查看完整分析 →](../../plugins/kenryu42--cc-safety-net/INSIGHT.md)
 
 [返回表格](#column-index)
 
@@ -613,21 +988,39 @@
 
 [返回表格](#column-index)
 
-<a id="plugin-1349641014-root"></a>
+<a id="plugin-1373746790-root"></a>
 
-## [DSH Connect WorkBuddy](../../plugins/dingminhua--dsh-connect-workbuddy/INSIGHT.md)
+## [MCP Manager Plus](../../plugins/appthin--dsh-mcp-manager-plus/INSIGHT.md)
 
-[![GitHub ★ 2,674](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=2%2C674&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/dingminhua/dsh-connect-workbuddy) [![npm 30d 181,177](https://img.shields.io/static/v1?label=npm+30d&message=181%2C177&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-connect-workbuddy) [![最新发布 2026-12-16](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-16&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-connect-workbuddy)
+[![GitHub ★ 36](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=36&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/appthin/dsh-mcp-manager-plus) [![npm 30d 4,313](https://img.shields.io/static/v1?label=npm+30d&message=4%2C313&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-mcp-manager-plus) [![最新发布 2026-12-16](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-16&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-mcp-manager-plus)
 
-**主要用途**：提供 WorkBuddy 模型适配和账户积分显示。
+**主要用途**：在 DSH 设置页查看、添加和配置 MCP 服务，将改动保存到用户补丁层。
 
-**最新发布**：[5.40.2 · 2026-12-16（北京时间）](https://www.npmjs.com/package/dsh-connect-workbuddy)。
+**最新发布**：[0.5.3 · 2026-12-16（北京时间）](https://www.npmjs.com/package/dsh-mcp-manager-plus)。
 
-**源码版本**：[f49789f2](https://github.com/dingminhua/dsh-connect-workbuddy/commit/f49789f213b26227276bbada83b15da5e217e9a1)（与该发布版本的对应关系未核实）。
+**源码版本**：[ca4c48f6](https://github.com/appthin/dsh-mcp-manager-plus/commit/ca4c48f69ebf2bc956bee0906ff48f8de2a4b3d0)（与该发布版本的对应关系未核实）。
 
-**使用条件**：只观察已有授权记录，缺凭据或账单时停止判断。[Q03](../../plugins/dingminhua--dsh-connect-workbuddy/INSIGHT.md#research-q03)
+**使用条件**：在隔离配置保留补丁及绑定副本，先验证改名和只读调用，再考虑日常使用。 [Q04](../../plugins/appthin--dsh-mcp-manager-plus/INSIGHT.md#research-q04)
 
-[查看完整分析 →](../../plugins/dingminhua--dsh-connect-workbuddy/INSIGHT.md)
+[查看完整分析 →](../../plugins/appthin--dsh-mcp-manager-plus/INSIGHT.md)
+
+[返回表格](#column-index)
+
+<a id="plugin-1431937652-root"></a>
+
+## [dsh-get-it-for-free](../../plugins/hulibuld--dsh-get-it-for-free/INSIGHT.md)
+
+[![GitHub ★ 38](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=38&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/hulibuld/dsh-get-it-for-free) [![npm 30d 5,879](https://img.shields.io/static/v1?label=npm+30d&message=5%2C879&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-get-it-for-free) [![最新发布 2026-12-16](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-16&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-get-it-for-free)
+
+**主要用途**：将账号渠道接入模型选择器并提供模型池同步。
+
+**最新发布**：[3.8.2 · 2026-12-16（北京时间）](https://www.npmjs.com/package/dsh-get-it-for-free)。
+
+**源码版本**：[ee30b185](https://github.com/hulibuld/dsh-get-it-for-free/commit/ee30b185252f7f4d9f7037bd3f2ddc1464ac973d)（与该发布版本的对应关系未核实）。
+
+**使用条件**：暂保留渠道原始清单，看到陈旧或错误标记便停止据此选型。[Q03](../../plugins/hulibuld--dsh-get-it-for-free/INSIGHT.md#research-q03)
+
+[查看完整分析 →](../../plugins/hulibuld--dsh-get-it-for-free/INSIGHT.md)
 
 [返回表格](#column-index)
 
@@ -646,42 +1039,6 @@
 **使用条件**：先用独立配置制作样品并对账。[Q03](../../plugins/omnimux-ai--omnimux-client--plugins-plugins-omnimux/INSIGHT.md#research-q03)
 
 [查看完整分析 →](../../plugins/omnimux-ai--omnimux-client--plugins-plugins-omnimux/INSIGHT.md)
-
-[返回表格](#column-index)
-
-<a id="plugin-1331636953-packages-dsh-ssh"></a>
-
-## [DSH SSH](../../plugins/zhu1090093659--dsh-web--packages-dsh-ssh/INSIGHT.md)
-
-[![GitHub ★ 10,839](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=10%2C839&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/zhu1090093659/dsh-web) [![npm 30d 51,504](https://img.shields.io/static/v1?label=npm+30d&message=51%2C504&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-ssh) [![最新发布 2026-12-16](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-16&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-ssh)
-
-**主要用途**：在 DSH Web 管理已授权的远程主机与项目状态。
-
-**最新发布**：[0.4.27 · 2026-12-16（北京时间）](https://www.npmjs.com/package/@linxin666/dsh-ssh)。
-
-**源码版本**：[6babea66](https://github.com/zhu1090093659/dsh-web/commit/6babea6685462ca39c027301b76653606607f39e)（与该发布版本的对应关系未核实）。
-
-**使用条件**：暂观察，只核查已有脱敏记录，无法确认时沿用组织台账。[Q03](../../plugins/zhu1090093659--dsh-web--packages-dsh-ssh/INSIGHT.md#research-q03)
-
-[查看完整分析 →](../../plugins/zhu1090093659--dsh-web--packages-dsh-ssh/INSIGHT.md)
-
-[返回表格](#column-index)
-
-<a id="plugin-1331636953-packages-dsh-plugin-manager"></a>
-
-## [DSH Plugin Manager](../../plugins/zhu1090093659--dsh-web--packages-dsh-plugin-manager/INSIGHT.md)
-
-[![GitHub ★ 10,839](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=10%2C839&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/zhu1090093659/dsh-web) [![npm 30d 42,553](https://img.shields.io/static/v1?label=npm+30d&message=42%2C553&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-client-ui-plugin-manager) [![最新发布 2026-12-16](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-16&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-client-ui-plugin-manager)
-
-**主要用途**：在 DSH 插件页检查安装版本和注册表版本，并提示宿主兼容条件。
-
-**最新发布**：[0.4.27 · 2026-12-16（北京时间）](https://www.npmjs.com/package/@linxin666/dsh-client-ui-plugin-manager)。
-
-**源码版本**：[6babea66](https://github.com/zhu1090093659/dsh-web/commit/6babea6685462ca39c027301b76653606607f39e)（与该发布版本的对应关系未核实）。
-
-**使用条件**：只在副本盘点，若清单缺失改为逐包复核。[Q03](../../plugins/zhu1090093659--dsh-web--packages-dsh-plugin-manager/INSIGHT.md#research-q03)
-
-[查看完整分析 →](../../plugins/zhu1090093659--dsh-web--packages-dsh-plugin-manager/INSIGHT.md)
 
 [返回表格](#column-index)
 
@@ -725,15 +1082,15 @@
 
 ## [DSH TUI](../../plugins/ccch1mneyyy--dsh-tui/INSIGHT.md)
 
-[![GitHub ★ 9,140](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=9%2C140&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/ccch1mneyyy/dsh-TUI) [![npm 30d 67,220](https://img.shields.io/static/v1?label=npm+30d&message=67%2C220&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@deepseek-harness-tui/dsh-tui) [![最新发布 2026-12-15](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-15&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@deepseek-harness-tui/dsh-tui)
+[![GitHub ★ 9,314](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=9%2C314&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/ccch1mneyyy/dsh-TUI) [![npm 30d 68,343](https://img.shields.io/static/v1?label=npm+30d&message=68%2C343&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@deepseek-harness-tui/dsh-tui) [![最新发布 2026-12-15](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-15&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@deepseek-harness-tui/dsh-tui)
 
 **主要用途**：在终端接入 DSH 会话，支持预设选择、消息展示和进程重启。
 
 **最新发布**：[0.21.3 · 2026-12-15（北京时间）](https://www.npmjs.com/package/@deepseek-harness-tui/dsh-tui)。
 
-**源码版本**：[6c1aaa8a](https://github.com/ccch1mneyyy/dsh-TUI/commit/6c1aaa8a280df5fa3b11d00245ea40f2767076a5)（与该发布版本的对应关系未核实）。
+**源码版本**：[62060fb6](https://github.com/ccch1mneyyy/dsh-TUI/commit/62060fb69fcc5195521cff413c572978799cf42b)（与该发布版本的对应关系未核实）。
 
-**使用条件**：旧会话和新会话各核对一次。[Q03](../../plugins/ccch1mneyyy--dsh-tui/INSIGHT.md#research-q03)
+**使用条件**：先比对只读会话的目录、末条消息及输入回显，再分别核对旧会话和新会话预设。缺失时回原后端查证。[Q03](../../plugins/ccch1mneyyy--dsh-tui/INSIGHT.md#research-q03) [Q04](../../plugins/ccch1mneyyy--dsh-tui/INSIGHT.md#research-q04)
 
 [查看完整分析 →](../../plugins/ccch1mneyyy--dsh-tui/INSIGHT.md)
 
@@ -815,15 +1172,15 @@
 
 ## [BrowserSkill for DSH](../../plugins/tencent--browserskill--packages-dsh-plugin-browserskill/INSIGHT.md)
 
-[![GitHub ★ 11,137](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=11%2C137&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Tencent/BrowserSkill) [![npm 30d 46,750](https://img.shields.io/static/v1?label=npm+30d&message=46%2C750&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@wxg-prc-cpg/browser-skill-dsh-plugin) [![最新发布 2026-12-14](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-14&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@wxg-prc-cpg/browser-skill-dsh-plugin)
+[![GitHub ★ 11,188](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=11%2C188&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Tencent/BrowserSkill) [![npm 30d 51,605](https://img.shields.io/static/v1?label=npm+30d&message=51%2C605&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@wxg-prc-cpg/browser-skill-dsh-plugin) [![最新发布 2026-12-14](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-14&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@wxg-prc-cpg/browser-skill-dsh-plugin)
 
 **主要用途**：在 DSH 按本机 bsk 安装状态提供浏览器技能说明，并可托管前台服务。
 
 **最新发布**：[0.7.0 · 2026-12-14（北京时间）](https://www.npmjs.com/package/@wxg-prc-cpg/browser-skill-dsh-plugin)。
 
-**源码版本**：[69e32ae7](https://github.com/Tencent/BrowserSkill/commit/69e32ae70a62ab43a0fc508b7b2e13a9ab280798)（与该发布版本的对应关系未核实）。
+**源码版本**：[e311bc6d](https://github.com/Tencent/BrowserSkill/commit/e311bc6d8d057e08551ef2efde761b9c17e96968)（与该发布版本的对应关系未核实）。
 
-**使用条件**：先核对公开样页及关闭结果。若需登录敏感页面或无法确认来源，改用人工浏览。[Q04](../../plugins/tencent--browserskill--packages-dsh-plugin-browserskill/INSIGHT.md#research-q04)
+**使用条件**：在两个新 Agent 中分别核对安装前后的提示，确认扩展已连接，再试读并关闭公开样页。[Q01](../../plugins/tencent--browserskill--packages-dsh-plugin-browserskill/INSIGHT.md#research-q01) [Q04](../../plugins/tencent--browserskill--packages-dsh-plugin-browserskill/INSIGHT.md#research-q04)
 
 [查看完整分析 →](../../plugins/tencent--browserskill--packages-dsh-plugin-browserskill/INSIGHT.md)
 
@@ -847,57 +1204,21 @@
 
 [返回表格](#column-index)
 
-<a id="plugin-1336998801-root"></a>
-
-## [DSH Image Gen](../../plugins/shanliuling--dsh-image-gen/INSIGHT.md)
-
-[![GitHub ★ 2,149](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=2%2C149&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/shanliuling/dsh-image-gen) [![npm 30d 92,723](https://img.shields.io/static/v1?label=npm+30d&message=92%2C723&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-image-gen) [![最新发布 2026-12-14](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-14&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-image-gen)
-
-**主要用途**：在 DSH 会话生成配图，借助画布局部重绘，并将已保存的文件登记到宿主交付列表。
-
-**最新发布**：[0.13.0 · 2026-12-14（北京时间）](https://www.npmjs.com/package/dsh-image-gen)。
-
-**源码版本**：[1386e951](https://github.com/shanliuling/dsh-image-gen/commit/1386e951c4b3a3cbb2aad7950470bea9107cfc4f)（与该发布版本的对应关系未核实）。
-
-**使用条件**：先拿授权样图核对范围与路径，遇到超时先核账，必要时退回服务商界面。[Q04](../../plugins/shanliuling--dsh-image-gen/INSIGHT.md#research-q04)
-
-[查看完整分析 →](../../plugins/shanliuling--dsh-image-gen/INSIGHT.md)
-
-[返回表格](#column-index)
-
 <a id="plugin-1332073142-root"></a>
 
-## [AgentTeams](../../plugins/nanmicoder--dsh-agent-teams/INSIGHT.md)
+## [DSH Agent Teams](../../plugins/nanmicoder--dsh-agent-teams/INSIGHT.md)
 
-[![GitHub ★ 3,366](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=3%2C366&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/NanmiCoder/dsh-agent-teams) [![npm 30d 62,788](https://img.shields.io/static/v1?label=npm+30d&message=62%2C788&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@nanmicoder/dsh-agent-teams) [![最新发布 2026-12-14](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-14&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@nanmicoder/dsh-agent-teams)
+[![GitHub ★ 3,441](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=3%2C441&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/NanmiCoder/dsh-agent-teams) [![npm 30d 71,495](https://img.shields.io/static/v1?label=npm+30d&message=71%2C495&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@nanmicoder/dsh-agent-teams) [![最新发布 2026-12-14](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-14&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@nanmicoder/dsh-agent-teams)
 
-**主要用途**：在 DSH 里拆分实现和评审工作，给成员分派任务并记录交接、签收与恢复状态。
+**主要用途**：在一个 DSH 会话中组织多个成员，分配任务并协调评审。
 
 **最新发布**：[0.1.34 · 2026-12-14（北京时间）](https://www.npmjs.com/package/@nanmicoder/dsh-agent-teams)。
 
-**源码版本**：[1a75e07e](https://github.com/NanmiCoder/dsh-agent-teams/commit/1a75e07e5e287632e53bfe7c2427933b441ed323)（与该发布版本的对应关系未核实）。
+**源码版本**：[770f87b6](https://github.com/NanmiCoder/dsh-agent-teams/commit/770f87b6063efdc03b418e78a296046fbc6eaa63)（与该发布版本的对应关系未核实）。
 
-**使用条件**：先选可独立核验的两个小任务，核对成员与回报。协调成本高于等待收益时恢复串行。[Q04](../../plugins/nanmicoder--dsh-agent-teams/INSIGHT.md#research-q04)
+**使用条件**：[Q03](../../plugins/nanmicoder--dsh-agent-teams/INSIGHT.md#research-q03) 用可独立核验的模块做对照，队长按产物验收，协调耗时过长就切回串行。
 
 [查看完整分析 →](../../plugins/nanmicoder--dsh-agent-teams/INSIGHT.md)
-
-[返回表格](#column-index)
-
-<a id="plugin-1334384058-root"></a>
-
-## [DSH Free Search](../../plugins/dddmuc--dsh-free-search/INSIGHT.md)
-
-[![GitHub ★ 2,170](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=2%2C170&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/DDDMUC/dsh-free-search) [![npm 30d 172,540](https://img.shields.io/static/v1?label=npm+30d&message=172%2C540&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-free-search) [![最新发布 2026-12-14](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-14&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-free-search)
-
-**主要用途**：在 DSH 内按来源检索网页，控制失败回退并汇总多源结果。
-
-**最新发布**：[1.1.2 · 2026-12-14（北京时间）](https://www.npmjs.com/package/dsh-free-search)。
-
-**源码版本**：[1a49fec5](https://github.com/DDDMUC/dsh-free-search/commit/1a49fec5a51ef5b516d85417d0187e72e1965c00)（与该发布版本的对应关系未核实）。
-
-**使用条件**：只用公开编号试查。[Q03](../../plugins/dddmuc--dsh-free-search/INSIGHT.md#research-q03)
-
-[查看完整分析 →](../../plugins/dddmuc--dsh-free-search/INSIGHT.md)
 
 [返回表格](#column-index)
 
@@ -955,42 +1276,6 @@
 
 [返回表格](#column-index)
 
-<a id="plugin-1334325657-root"></a>
-
-## [DeepSeek Harness Remote](../../plugins/liguobao--ds-harness-remote/INSIGHT.md)
-
-[![GitHub ★ 4,785](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=4%2C785&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/liguobao/ds-harness-remote) [![npm 30d 153,569](https://img.shields.io/static/v1?label=npm+30d&message=153%2C569&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/ds-harness-remote) [![最新发布 2026-12-13](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-13&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/ds-harness-remote)
-
-**主要用途**：从桌面或移动客户端继续查看原机上的开发会话，支持共享模型和按操作标识查询上传回执。
-
-**最新发布**：[0.6.11 · 2026-12-13（北京时间）](https://www.npmjs.com/package/ds-harness-remote)。
-
-**源码版本**：[f2488029](https://github.com/liguobao/ds-harness-remote/commit/f2488029489925d50073d5fc2e7e0bb3914a9b75)（与该发布版本的对应关系未核实）。
-
-**使用条件**：限受控主机与非敏感项目先试。失去授权或回执不明时停止远程提交并回原机查验。[Q04](../../plugins/liguobao--ds-harness-remote/INSIGHT.md#research-q04)
-
-[查看完整分析 →](../../plugins/liguobao--ds-harness-remote/INSIGHT.md)
-
-[返回表格](#column-index)
-
-<a id="plugin-1331636953-packages-dsh-task-board"></a>
-
-## [DSH Task Board](../../plugins/zhu1090093659--dsh-web--packages-dsh-task-board/INSIGHT.md)
-
-[![GitHub ★ 10,839](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=10%2C839&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/zhu1090093659/dsh-web) [![npm 30d 66,588](https://img.shields.io/static/v1?label=npm+30d&message=66%2C588&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-client-ui-task-board) [![最新发布 2026-12-13](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-13&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-client-ui-task-board)
-
-**主要用途**：把消息转成任务卡，支持宿主保存、会话执行和定时调度。
-
-**最新发布**：[0.4.26 · 2026-12-13（北京时间）](https://www.npmjs.com/package/@linxin666/dsh-client-ui-task-board)。
-
-**源码版本**：[6babea66](https://github.com/zhu1090093659/dsh-web/commit/6babea6685462ca39c027301b76653606607f39e)（与该发布版本的对应关系未核实）。
-
-**使用条件**：先手动运行一张测试卡，对照会话和产物后再考虑定时。遇到无法判断的失败，暂停新任务。[Q03](../../plugins/zhu1090093659--dsh-web--packages-dsh-task-board/INSIGHT.md#research-q03)
-
-[查看完整分析 →](../../plugins/zhu1090093659--dsh-web--packages-dsh-task-board/INSIGHT.md)
-
-[返回表格](#column-index)
-
 <a id="plugin-1326893710-root"></a>
 
 ## [DSH Better Sidebar](../../plugins/omdsh-dev--dsh-better-sidebar/INSIGHT.md)
@@ -1009,6 +1294,24 @@
 
 [返回表格](#column-index)
 
+<a id="plugin-1333298104-root"></a>
+
+## [千星沙箱知识工具箱](../../plugins/duduk233--dsh-plugin-miliastra-toolbox/INSIGHT.md)
+
+[![GitHub ★ 43](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=43&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/duduk233/dsh-plugin-miliastra-toolbox) [![npm 30d 941](https://img.shields.io/static/v1?label=npm+30d&message=941&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-plugin-miliastra-toolbox) [![最新发布 2026-12-13](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-13&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-plugin-miliastra-toolbox)
+
+**主要用途**：在 DSH 会话查询千星沙箱的节点、指南和客户端脚本资料。
+
+**最新发布**：[0.2.0 · 2026-12-13（北京时间）](https://www.npmjs.com/package/dsh-plugin-miliastra-toolbox)。
+
+**源码版本**：[59f978a9](https://github.com/duduk233/dsh-plugin-miliastra-toolbox/commit/59f978a9a5b94e0685424f9aa53df944b4d9066e)（与该发布版本的对应关系未核实）。
+
+**使用条件**：用有出处的客户端问题试查，拿不到匹配正文便回查原文。[Q03](../../plugins/duduk233--dsh-plugin-miliastra-toolbox/INSIGHT.md#research-q03)
+
+[查看完整分析 →](../../plugins/duduk233--dsh-plugin-miliastra-toolbox/INSIGHT.md)
+
+[返回表格](#column-index)
+
 <a id="plugin-1333652151-dsh-pet"></a>
 
 ## [dsh-pet](../../plugins/pc2005-cloud--dsh-pet--dsh-pet/INSIGHT.md)
@@ -1024,42 +1327,6 @@
 **使用条件**：建议观察。在两个模拟会话中验证导航和通知范围，出现误跳或漏报时停用提醒并回到宿主清单。[Q04](../../plugins/pc2005-cloud--dsh-pet--dsh-pet/INSIGHT.md#research-q04)
 
 [查看完整分析 →](../../plugins/pc2005-cloud--dsh-pet--dsh-pet/INSIGHT.md)
-
-[返回表格](#column-index)
-
-<a id="plugin-1122873619-root"></a>
-
-## [CC Safety Net](../../plugins/kenryu42--cc-safety-net/INSIGHT.md)
-
-[![GitHub ★ 2,249](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=2%2C249&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/kenryu42/cc-safety-net) [![npm 30d 219,091](https://img.shields.io/static/v1?label=npm+30d&message=219%2C091&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/cc-safety-net) [![最新发布 2026-12-12](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-12&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/cc-safety-net)
-
-**主要用途**：为 DSH 工具调用添加执行前规则检查，并在执行后提示部分未纳入检查的工具。
-
-**最新发布**：[2.9.6 · 2026-12-12（北京时间）](https://www.npmjs.com/package/cc-safety-net)。
-
-**源码版本**：[9adb419b](https://github.com/kenryu42/cc-safety-net/commit/9adb419b1c98fdfc52ca5242feef09a1cb15d146)（与该发布版本的对应关系未核实）。
-
-**使用条件**：保留原生审批，仅在隔离样例中验证覆盖，无法确认错误策略时继续人工复核。[Q03](../../plugins/kenryu42--cc-safety-net/INSIGHT.md#research-q03)
-
-[查看完整分析 →](../../plugins/kenryu42--cc-safety-net/INSIGHT.md)
-
-[返回表格](#column-index)
-
-<a id="plugin-1331636953-packages-dsh-web-all"></a>
-
-## [DSH Web All](../../plugins/zhu1090093659--dsh-web--packages-dsh-web-all/INSIGHT.md)
-
-[![GitHub ★ 10,839](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=10%2C839&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/zhu1090093659/dsh-web) [![npm 30d 44,895](https://img.shields.io/static/v1?label=npm+30d&message=44%2C895&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-web-all) [![最新发布 2026-12-12](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-12&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-web-all)
-
-**主要用途**：聚合装配 DSH 网页插件，提供响应式布局及旧配置兼容层。
-
-**最新发布**：[0.4.25 · 2026-12-12（北京时间）](https://www.npmjs.com/package/@linxin666/dsh-web-all)。
-
-**源码版本**：[6babea66](https://github.com/zhu1090093659/dsh-web/commit/6babea6685462ca39c027301b76653606607f39e)（与该发布版本的对应关系未核实）。
-
-**使用条件**：先对照实际成员创建并读回测试卡，再检查退出后的页面。[Q04](../../plugins/zhu1090093659--dsh-web--packages-dsh-web-all/INSIGHT.md#research-q04)
-
-[查看完整分析 →](../../plugins/zhu1090093659--dsh-web--packages-dsh-web-all/INSIGHT.md)
 
 [返回表格](#column-index)
 
@@ -2338,24 +2605,6 @@
 **使用条件**：[Q03](../../plugins/mars-sea--dsh-commandcode-provider/INSIGHT.md#research-q03) 与 [Q04](../../plugins/mars-sea--dsh-commandcode-provider/INSIGHT.md#research-q04) 支持在授权范围内小样核查。
 
 [查看完整分析 →](../../plugins/mars-sea--dsh-commandcode-provider/INSIGHT.md)
-
-[返回表格](#column-index)
-
-<a id="plugin-1333787962-root"></a>
-
-## [DSH Remote](../../plugins/flymysql--dsh-remote/INSIGHT.md)
-
-[![GitHub ★ 401](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=401&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/flymysql/dsh-remote) [![npm 30d 513,718](https://img.shields.io/static/v1?label=npm+30d&message=513%2C718&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-remote) [![最新发布 2026-12-04](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-04&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-remote)
-
-**主要用途**：Host 以插件工具与 Web 路由连接获准 SSH 工作区，并管理本机镜像、选择和命令状态。
-
-**最新发布**：[1.6.7 · 2026-12-04（北京时间）](https://www.npmjs.com/package/dsh-remote)。
-
-**源码版本**：[bc5bfb91](https://github.com/flymysql/dsh-remote/commit/bc5bfb91cc424e7151d07f7eff19203fa3bd7858)（与该发布版本的对应关系未核实）。
-
-**使用条件**：有多机测试环境的维护者可用独立假机检查只读路径。相比把目录手工传进 DSH，插件有可核的路径选择和状态。目标身份或处置状态不符就回已有批准的 SSH 会话。[Q03](../../plugins/flymysql--dsh-remote/INSIGHT.md#research-q03)
-
-[查看完整分析 →](../../plugins/flymysql--dsh-remote/INSIGHT.md)
 
 [返回表格](#column-index)
 
@@ -4753,6 +5002,24 @@
 
 [返回表格](#column-index)
 
+<a id="plugin-1464264141-root"></a>
+
+## [QuoteMem](../../plugins/quotemem--quotemem/INSIGHT.md)
+
+[![GitHub ★ 39](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=39&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/QuoteMem/QuoteMem) [![npm 30d 1,057](https://img.shields.io/static/v1?label=npm+30d&message=1%2C057&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/quotemem) [![最新发布 2026-11-26](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-26&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/quotemem)
+
+**主要用途**：通过自动记忆、显式工具和技能为 DSH 会话提供长期记忆接入。
+
+**最新发布**：[0.3.2 · 2026-11-26（北京时间）](https://www.npmjs.com/package/quotemem)。
+
+**源码版本**：[1deda53e](https://github.com/QuoteMem/QuoteMem/commit/1deda53e33714e8921268976e48ae34072495497)（与该发布版本的对应关系未核实）。
+
+**使用条件**：先观察，仅用虚构记录核验保存和删除，未核清前沿用手写交接。[Q03](../../plugins/quotemem--quotemem/INSIGHT.md#research-q03)
+
+[查看完整分析 →](../../plugins/quotemem--quotemem/INSIGHT.md)
+
+[返回表格](#column-index)
+
 <a id="plugin-1390951068-root"></a>
 
 ## [DSH Pilot 桌面助手](../../plugins/momasiku--dsh-pilot/INSIGHT.md)
@@ -5275,332 +5542,8 @@
 
 [返回表格](#column-index)
 
-<a id="plugin-1431551412-root"></a>
-
-## [游戏日常代理](../../plugins/gychen-nju--dsh-game-daily/INSIGHT.md)
-
-[![GitHub ★ 78](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=78&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/gychen-NJU/dsh-game-daily) [![npm 30d 3,627](https://img.shields.io/static/v1?label=npm+30d&message=3%2C627&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-game-daily) [![最新发布 2026-11-23](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-23&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-game-daily)
-
-**主要用途**：汇总四款游戏的 Windows 排班、执行及报告入口。
-
-**最新发布**：[0.3.13 · 2026-11-23（北京时间）](https://www.npmjs.com/package/dsh-game-daily)。
-
-**源码版本**：[bb5fc376](https://github.com/gychen-NJU/dsh-game-daily/commit/bb5fc3768daa79b6337cb2ab010dbf3a9397753a)（与该发布版本的对应关系未核实）。
-
-**使用条件**：先观察兼容工具下单游戏空跑。根据系统任务、报告和实际退出核对是否值得进一步试用。[Q04](../../plugins/gychen-nju--dsh-game-daily/INSIGHT.md#research-q04)
-
-[查看完整分析 →](../../plugins/gychen-nju--dsh-game-daily/INSIGHT.md)
-
-[返回表格](#column-index)
-
-<a id="plugin-1366979533-root"></a>
-
-## [DSH 插件工具管理](../../plugins/ouli-1242--dsh-plugin-tool-management/INSIGHT.md)
-
-[![GitHub ★ 63](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=63&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/ouli-1242/dsh-plugin-tool-management) [![npm 30d 8,153](https://img.shields.io/static/v1?label=npm+30d&message=8%2C153&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-plugin-tool-management) [![最新发布 2026-11-23](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-23&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-plugin-tool-management)
-
-**主要用途**：观察并管理当前会话的工具表，区分手动条目、宿主限制及派发守卫。
-
-**最新发布**：[0.23.0 · 2026-11-23（北京时间）](https://www.npmjs.com/package/dsh-plugin-tool-management)。
-
-**源码版本**：[bcb8d067](https://github.com/ouli-1242/dsh-plugin-tool-management/commit/bcb8d06722b074d9137fb1c576a63a210b563274)（与该发布版本的对应关系未核实）。
-
-**使用条件**：先只观察无敏感测试 profile，状态异常回宿主原有配置和日志，见 [Q05](../../plugins/ouli-1242--dsh-plugin-tool-management/INSIGHT.md#research-q05)。
-
-[查看完整分析 →](../../plugins/ouli-1242--dsh-plugin-tool-management/INSIGHT.md)
-
-[返回表格](#column-index)
-
-<a id="plugin-1403436778-root"></a>
-
-## [dsh-plugin-chatgpt](../../plugins/ckanner--dsh-plugin-chatgpt/INSIGHT.md)
-
-[![GitHub ★ 31](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=31&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/ckanner/dsh-plugin-chatgpt) [![npm 30d 10,322](https://img.shields.io/static/v1?label=npm+30d&message=10%2C322&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-plugin-chatgpt) [![最新发布 2026-11-23](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-23&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-plugin-chatgpt)
-
-**主要用途**：为 DSH 注册 ChatGPT 模型适配器和 Web 设置，通过宿主消息实现请求与历史回放。
-
-**最新发布**：[0.1.24 · 2026-11-23（北京时间）](https://www.npmjs.com/package/dsh-plugin-chatgpt)。
-
-**源码版本**：[7552df76](https://github.com/ckanner/dsh-plugin-chatgpt/commit/7552df76c165a82ea2148e2ebde696064b86a8ed)（与该发布版本的对应关系未核实）。
-
-**使用条件**：限实际拥有的授权范围在本地验证正常文本及失败恢复。[Q05](../../plugins/ckanner--dsh-plugin-chatgpt/INSIGHT.md#research-q05)
-
-[查看完整分析 →](../../plugins/ckanner--dsh-plugin-chatgpt/INSIGHT.md)
-
-[返回表格](#column-index)
-
-<a id="plugin-1418639621-root"></a>
-
-## [DSH Bili Scroll](../../plugins/c1overzz--dsh-bili-scroll/INSIGHT.md)
-
-[![GitHub ★ 1,489](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=1%2C489&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/c1overzz/dsh-bili-scroll) [![npm 30d 48,750](https://img.shields.io/static/v1?label=npm+30d&message=48%2C750&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-bili-scroll) [![最新发布 2026-11-23](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-23&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-bili-scroll)
-
-**主要用途**：通过 DeepSeek Harness 定时筛选 B 站内容、保存值班报告，并按需使用评论、私信和本地转写。
-
-**最新发布**：[2.5.3 · 2026-11-23（北京时间）](https://www.npmjs.com/package/dsh-bili-scroll)。
-
-**源码版本**：[9af98321](https://github.com/c1overzz/dsh-bili-scroll/commit/9af983215cfe82117dff870b0d38021e53d18975)（与该发布版本的对应关系未核实）。
-
-**使用条件**：关闭评论、私信、监听和自动收藏，核对实际 profile，使用无平台写权的测试账号试做一轮日报。权限、报告或转写状态不符时停止，见 [Q04](../../plugins/c1overzz--dsh-bili-scroll/INSIGHT.md#research-q04)。
-
-[查看完整分析 →](../../plugins/c1overzz--dsh-bili-scroll/INSIGHT.md)
-
-[返回表格](#column-index)
-
-<a id="plugin-1412882758-root"></a>
-
-## [DSH Infinite Canvas](../../plugins/ninkch--dsh-infinite_canvas/INSIGHT.md)
-
-[![GitHub ★ 129](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=129&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/NINKCH/dsh-infinite_canvas) [![npm 30d 9,997](https://img.shields.io/static/v1?label=npm+30d&message=9%2C997&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@ninkch/dsh-infinite-canvas) [![最新发布 2026-11-23](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-23&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@ninkch/dsh-infinite-canvas)
-
-**主要用途**：组织短剧的剧本、分镜与生成节点，支持独立预算和供应商定义检查。
-
-**最新发布**：[0.21.3 · 2026-11-23（北京时间）](https://www.npmjs.com/package/@ninkch/dsh-infinite-canvas)。
-
-**源码版本**：[4ca3b12d](https://github.com/NINKCH/dsh-infinite_canvas/commit/4ca3b12dccf6c334ee253697437d3526d8199a31)（与该发布版本的对应关系未核实）。
-
-**使用条件**：[Q03](../../plugins/ninkch--dsh-infinite_canvas/INSIGHT.md#research-q03) 只观察无实际计费素材。
-
-[查看完整分析 →](../../plugins/ninkch--dsh-infinite_canvas/INSIGHT.md)
-
-[返回表格](#column-index)
-
-<a id="plugin-1334007069-root"></a>
-
-## [DSH Auth Gate](../../plugins/tecfancy--dsh-auth-gate/INSIGHT.md)
-
-[![GitHub ★ 21](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=21&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/TecFancy/dsh-auth-gate) [![npm 30d 6,055](https://img.shields.io/static/v1?label=npm+30d&message=6%2C055&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-auth-gate) [![最新发布 2026-11-23](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-23&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-auth-gate)
-
-**主要用途**：为受管 DSH Web 部署挂载认证守卫和会话状态。
-
-**最新发布**：[0.25.0 · 2026-11-23（北京时间）](https://www.npmjs.com/package/dsh-auth-gate)。
-
-**源码版本**：[625a694e](https://github.com/TecFancy/dsh-auth-gate/commit/625a694e15a5eed213cc152eee878f9b34abad06)（与该发布版本的对应关系未核实）。
-
-**使用条件**：管理 DSH Web 的部署人员可在隔离服务观察。相比只依赖已有宿主入口，插件增加守卫自检和会话失效机制。若代理、拒绝行为或退出恢复不符，就回已验收的原入口。 [Q03](../../plugins/tecfancy--dsh-auth-gate/INSIGHT.md#research-q03)
-
-[查看完整分析 →](../../plugins/tecfancy--dsh-auth-gate/INSIGHT.md)
-
-[返回表格](#column-index)
-
-<a id="plugin-1421952578-root"></a>
-
-## [DSH 主动搭话](../../plugins/yuuyuko-uu--dsh-speak-up/INSIGHT.md)
-
-[![GitHub ★ 241](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=241&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Yuuyuko-uu/dsh-speak-up) [![npm 30d 29,219](https://img.shields.io/static/v1?label=npm+30d&message=29%2C219&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-speak-up) [![最新发布 2026-11-23](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-23&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-speak-up)
-
-**主要用途**：按可配置时间、概率和会话状态触发 DSH 伙伴搭话，并提供演练与设置面板。
-
-**最新发布**：[0.3.4 · 2026-11-23（北京时间）](https://www.npmjs.com/package/dsh-speak-up)。
-
-**源码版本**：[de0bb390](https://github.com/Yuuyuko-uu/dsh-speak-up/commit/de0bb3903d8bb61c93a61a3c7f0267e5a01af6ac)（与该发布版本的对应关系未核实）。
-
-**使用条件**：先在测试环境只看演练。核实最近活跃、忙会话与关闭状态再决定是否开真实提醒。[Q04](../../plugins/yuuyuko-uu--dsh-speak-up/INSIGHT.md#research-q04)
-
-[查看完整分析 →](../../plugins/yuuyuko-uu--dsh-speak-up/INSIGHT.md)
-
-[返回表格](#column-index)
-
-<a id="plugin-1336147683-root"></a>
-
-## [DSH Observe](../../plugins/perrylink--dsh-observe/INSIGHT.md)
-
-[![GitHub ★ 19](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=19&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/PerryLink/dsh-observe) [![npm 30d 3,654](https://img.shields.io/static/v1?label=npm+30d&message=3%2C654&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-observe) [![最新发布 2026-11-23](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-23&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-observe)
-
-**主要用途**：将 DSH 会话的回合、工具、模型调用和用量导出到 OpenTelemetry 或 Langfuse，并提供脱敏和离线缓冲。
-
-**最新发布**：[0.2.31 · 2026-11-23（北京时间）](https://www.npmjs.com/package/dsh-observe)。
-
-**源码版本**：[51cdec91](https://github.com/PerryLink/dsh-observe/commit/51cdec9172b4a8d4a0148240997ad209926a733c)（与该发布版本的对应关系未核实）。
-
-**使用条件**：[Q04](../../plugins/perrylink--dsh-observe/INSIGHT.md#research-q04) 只在有授权和受控接收端的测试先看 PII 空样本。发现数据范围或停用行为不明确时回到本机日志。
-
-[查看完整分析 →](../../plugins/perrylink--dsh-observe/INSIGHT.md)
-
-[返回表格](#column-index)
-
-<a id="plugin-1336055574-root"></a>
-
-## [dsh-click](../../plugins/perrylink--dsh-click/INSIGHT.md)
-
-[![GitHub ★ 28](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=28&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/PerryLink/dsh-click) [![npm 30d 7,005](https://img.shields.io/static/v1?label=npm+30d&message=7%2C005&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-click) [![最新发布 2026-11-23](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-23&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-click)
-
-**主要用途**：将 Windows 原生桌面窗口观察和用户批准的输入暴露给 DSH 工具，保留过程结果。
-
-**最新发布**：[0.3.34 · 2026-11-23（北京时间）](https://www.npmjs.com/package/dsh-click)。
-
-**源码版本**：[2d36434c](https://github.com/PerryLink/dsh-click/commit/2d36434c4f42ea1bd565ff5aa7966e721663db39)（与该发布版本的对应关系未核实）。
-
-**使用条件**：[Q03](../../plugins/perrylink--dsh-click/INSIGHT.md#research-q03) 只在受控 Windows profile 的测试文本窗口试用，核截图数据范围并保留每次写入审批。若落点或重新观察不符合预期，停用并改回手工。
-
-[查看完整分析 →](../../plugins/perrylink--dsh-click/INSIGHT.md)
-
-[返回表格](#column-index)
-
-<a id="plugin-1333351747-root"></a>
-
-## [dsh-plugin-guide](../../plugins/perrylink--dsh-plugin-guide/INSIGHT.md)
-
-[![GitHub ★ 74](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=74&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/PerryLink/dsh-plugin-guide) [![npm 30d 19,549](https://img.shields.io/static/v1?label=npm+30d&message=19%2C549&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-plugin-guide) [![最新发布 2026-11-23](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-23&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-plugin-guide)
-
-**主要用途**：为 DSH 插件提供入口、用户流程与 Cordis 实践指南，引导作者找到相应检查与搭建工具。
-
-**最新发布**：[0.5.12 · 2026-11-23（北京时间）](https://www.npmjs.com/package/dsh-plugin-guide)。
-
-**源码版本**：[db20b978](https://github.com/PerryLink/dsh-plugin-guide/commit/db20b9783552cd7a60f741492814b94479bd79de)（与该发布版本的对应关系未核实）。
-
-**使用条件**：先用一个固定版本插件做一次分层自查，另保存检查器版本与输出。已有同等发布流程时可直接查手册。若技能未加载、外部工具身份不清或证据互相矛盾，暂停依赖该结论并核对原件。[Q04](../../plugins/perrylink--dsh-plugin-guide/INSIGHT.md#research-q04)
-
-[查看完整分析 →](../../plugins/perrylink--dsh-plugin-guide/INSIGHT.md)
-
-[返回表格](#column-index)
-
-<a id="plugin-1336864972-root"></a>
-
-## [dsh-login](../../plugins/islibaodong--dsh-login/INSIGHT.md)
-
-[![GitHub ★ 34](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=34&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/islibaodong/dsh-login) [![npm 30d 4,977](https://img.shields.io/static/v1?label=npm+30d&message=4%2C977&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@islibaodong/dsh-login) [![最新发布 2026-11-23](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-23&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@islibaodong/dsh-login)
-
-**主要用途**：为 DeepSeek Harness Web 提供多用户登录、账户管理与按角色控制的界面和会话访问。
-
-**最新发布**：[0.3.20 · 2026-11-23（北京时间）](https://www.npmjs.com/package/@islibaodong/dsh-login)。
-
-**源码版本**：[5bd294f1](https://github.com/islibaodong/dsh-login/commit/5bd294f13497ea7098d49862c8912654f3f1502a)（与该发布版本的对应关系未核实）。
-
-**使用条件**：[Q03](../../plugins/islibaodong--dsh-login/INSIGHT.md#research-q03) 仅用私有隔离配置观察并核对常规角色动作。无法证明入口与版本匹配时保持原部署。
-
-[查看完整分析 →](../../plugins/islibaodong--dsh-login/INSIGHT.md)
-
-[返回表格](#column-index)
-
-<a id="plugin-1429598927-root"></a>
-
-## [dsh-pstack](../../plugins/l246804--dsh-pstack/INSIGHT.md)
-
-[![GitHub ★ 67](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=67&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/l246804/dsh-pstack) [![npm 30d 4,401](https://img.shields.io/static/v1?label=npm+30d&message=4%2C401&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-pstack) [![最新发布 2026-11-23](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-23&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-pstack)
-
-**主要用途**：将 Cursor pstack 工程工作流带到 DeepSeek Harness，提供编程 Skill、会话检查点与角色委派。
-
-**最新发布**：[0.5.2 · 2026-11-23（北京时间）](https://www.npmjs.com/package/dsh-pstack)。
-
-**源码版本**：[c0f2df55](https://github.com/l246804/dsh-pstack/commit/c0f2df55891d92698dfd37c13f2d64c2bed7d6d6)（与该发布版本的对应关系未核实）。
-
-**使用条件**：[Q04](../../plugins/l246804--dsh-pstack/INSIGHT.md#research-q04) 先限制在单一可逆任务和隔离数据根，记录提示、模型和验证凭据。[Q02](../../plugins/l246804--dsh-pstack/INSIGHT.md#research-q02) 如不满足预期，关闭当前会话模式后核对原生工具。
-
-[查看完整分析 →](../../plugins/l246804--dsh-pstack/INSIGHT.md)
-
-[返回表格](#column-index)
-
-<a id="plugin-1333232606-root"></a>
-
-## [dsh-meme](../../plugins/yyh-001--dsh-meme/INSIGHT.md)
-
-[![GitHub ★ 620](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=620&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/yyh-001/dsh-meme) [![npm 30d 42,202](https://img.shields.io/static/v1?label=npm+30d&message=42%2C202&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-meme) [![最新发布 2026-11-23](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-23&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-meme)
-
-**主要用途**：在 DSH 输入框选择并发送表情，支持图库筛选、多库检索、学习图片与 ZIP 图库管理。
-
-**最新发布**：[0.1.86 · 2026-11-23（北京时间）](https://www.npmjs.com/package/dsh-meme)。
-
-**源码版本**：[65de1a24](https://github.com/yyh-001/dsh-meme/commit/65de1a2433616aabfe4b7a6b9788876e6ec018ee)（与该发布版本的对应关系未核实）。
-
-**使用条件**：[Q04](../../plugins/yyh-001--dsh-meme/INSIGHT.md#research-q04) 用自有素材和两个空白会话，关闭点击即发与外部嵌入，先核草稿和会话，再确认图片类型。看不到附件或草稿变化不符就回到原生上传。其他渠道需独立核对接收结果。
-
-[查看完整分析 →](../../plugins/yyh-001--dsh-meme/INSIGHT.md)
-
-[返回表格](#column-index)
-
-<a id="plugin-1211139949-integrations-deepseek-harness"></a>
-
-## [Archify DSH](../../plugins/tt-a1i--archify--integrations-deepseek-harness/INSIGHT.md)
-
-[![GitHub ★ 113,031](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=113%2C031&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/tt-a1i/archify) [![npm 30d 54,748](https://img.shields.io/static/v1?label=npm+30d&message=54%2C748&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@tt-a1i/archify-dsh) [![最新发布 2026-11-23](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-23&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@tt-a1i/archify-dsh)
-
-**主要用途**：按需为 DeepSeek Harness 提供 Archify 架构图技能包。
-
-**最新发布**：[1.2.0 · 2026-11-23（北京时间）](https://www.npmjs.com/package/@tt-a1i/archify-dsh)。
-
-**源码版本**：[35b22303](https://github.com/tt-a1i/archify/commit/35b223035dc0f99287838ed3d51f9ac373877ffe)（与该发布版本的对应关系未核实）。
-
-**使用条件**：只在目标 CLI 的隔离配置试用，先核对路径和正文再复核三条图上关系。若基础技能受影响，卸载测试包并回查配置。[Q03](../../plugins/tt-a1i--archify--integrations-deepseek-harness/INSIGHT.md#research-q03) [Q04](../../plugins/tt-a1i--archify--integrations-deepseek-harness/INSIGHT.md#research-q04)
-
-[查看完整分析 →](../../plugins/tt-a1i--archify--integrations-deepseek-harness/INSIGHT.md)
-
-[返回表格](#column-index)
-
-<a id="plugin-1159938129-packages-op-dsh"></a>
-
-## [OpenPencil](../../plugins/zseven-w--openpencil--packages-op-dsh/INSIGHT.md)
-
-[![GitHub ★ 7,629](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=7%2C629&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/ZSeven-W/openpencil) [![npm 30d 3,120](https://img.shields.io/static/v1?label=npm+30d&message=3%2C120&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@zseven-w/dsh-openpencil) [![最新发布 2026-11-23](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-23&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@zseven-w/dsh-openpencil)
-
-**主要用途**：在 DSH 会话预览多帧设计并通过托管编辑器修改源文件。
-
-**最新发布**：[0.1.0-rc.16 · 2026-11-23（北京时间）](https://www.npmjs.com/package/@zseven-w/dsh-openpencil)。
-
-**源码版本**：[5242fb93](https://github.com/ZSeven-W/openpencil/commit/5242fb93355f3b62bc9b8449b0af6069e1cc3a49)（与该发布版本的对应关系未核实）。
-
-**使用条件**：用副本试用，若降级或冲突就回原编辑器逐帧复核。[Q03](../../plugins/zseven-w--openpencil--packages-op-dsh/INSIGHT.md#research-q03)
-
-[查看完整分析 →](../../plugins/zseven-w--openpencil--packages-op-dsh/INSIGHT.md)
-
-[返回表格](#column-index)
-
-<a id="plugin-1336229928-root"></a>
-
-## [DSH Talk](../../plugins/perrylink--dsh-talk/INSIGHT.md)
-
-[![GitHub ★ 22](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=22&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/PerryLink/dsh-talk) [![npm 30d 4,643](https://img.shields.io/static/v1?label=npm+30d&message=4%2C643&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-talk) [![最新发布 2026-11-23](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-23&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-talk)
-
-**主要用途**：为 DSH 会话加入麦克风转写和语音提示。
-
-**最新发布**：[0.3.32 · 2026-11-23（北京时间）](https://www.npmjs.com/package/dsh-talk)。
-
-**源码版本**：[a98cd32a](https://github.com/PerryLink/dsh-talk/commit/a98cd32a3ca8ca653b6024235843d4d3c3b4b6b6)（与该发布版本的对应关系未核实）。
-
-**使用条件**：希望用语音输入短句的 DSH 用户可观察转写草稿。比键盘多由获准麦克风形成可编辑草稿和单独的语音提示。引擎去向、识别或采集结束不可确认时使用键盘。 见 [Q04](../../plugins/perrylink--dsh-talk/INSIGHT.md#research-q04)。
-
-[查看完整分析 →](../../plugins/perrylink--dsh-talk/INSIGHT.md)
-
-[返回表格](#column-index)
-
-<a id="plugin-1336216162-root"></a>
-
-## [dsh-library](../../plugins/perrylink--dsh-library/INSIGHT.md)
-
-[![GitHub ★ 34](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=34&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/PerryLink/dsh-library) [![npm 30d 5,566](https://img.shields.io/static/v1?label=npm+30d&message=5%2C566&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-library) [![最新发布 2026-11-23](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-23&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-library)
-
-**主要用途**：在 DeepSeek Harness 内导入、搜索和管理文本资料，通过关键词与向量取回片段，并检查回答中的引用。
-
-**最新发布**：[0.3.3 · 2026-11-23（北京时间）](https://www.npmjs.com/package/dsh-library)。
-
-**源码版本**：[e296d8f6](https://github.com/PerryLink/dsh-library/commit/e296d8f6670423707a8b24486eb7bd2d9cb493ea)（与该发布版本的对应关系未核实）。
-
-**使用条件**：[Q03](../../plugins/perrylink--dsh-library/INSIGHT.md#research-q03) 用一份可公开资料和内置嵌入试检索，先不开注入。[Q02](../../plugins/perrylink--dsh-library/INSIGHT.md#research-q02) 手工核对来源及移除。无法复核就回文件搜索。
-
-[查看完整分析 →](../../plugins/perrylink--dsh-library/INSIGHT.md)
-
-[返回表格](#column-index)
-
-<a id="plugin-1333460974-root"></a>
-
-## [DSH Composer History](../../plugins/perrylink--dsh-composer-history/INSIGHT.md)
-
-[![GitHub ★ 22](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=22&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/PerryLink/dsh-composer-history) [![npm 30d 3,870](https://img.shields.io/static/v1?label=npm+30d&message=3%2C870&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-composer-history) [![最新发布 2026-11-23](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-11-23&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-composer-history)
-
-**主要用途**：让 DSH 网页输入框召回旧输入，同时保护未完成的草稿与光标。
-
-**最新发布**：[0.8.19 · 2026-11-23（北京时间）](https://www.npmjs.com/package/dsh-composer-history)。
-
-**源码版本**：[6d865ee0](https://github.com/PerryLink/dsh-composer-history/commit/6d865ee06658cc686981ba477fabafad46060e2d)（与该发布版本的对应关系未核实）。
-
-**使用条件**：[Q03](../../plugins/perrylink--dsh-composer-history/INSIGHT.md#research-q03) 以临时浏览器配置对照复用和退出，再恢复原输入路径
-
-[查看完整分析 →](../../plugins/perrylink--dsh-composer-history/INSIGHT.md)
-
-[返回表格](#column-index)
-
 [返回首页](../../../README.md)
 
 ## 更新时间
 
-2026-12-22
+2026-12-23
