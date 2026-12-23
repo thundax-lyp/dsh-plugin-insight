@@ -2,10 +2,10 @@
 
 [返回分类](../../views/categories/INFRASTRUCTURE.md) · [返回首页](../../../README.md)
 
-源码版本：[6babea6](https://github.com/zhu1090093659/dsh-web/tree/6babea6685462ca39c027301b76653606607f39e/packages/dsh-web-all)
+源码版本：[e7174d9](https://github.com/zhu1090093659/dsh-web/tree/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-web-all)
 
 <!-- BEGIN META -->
-[![GitHub ★ 10,839](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=10%2C839&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/zhu1090093659/dsh-web) [![npm 30d 44,895](https://img.shields.io/static/v1?label=npm+30d&message=44%2C895&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-web-all) [![最新发布 2026-12-12](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-12&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-web-all)
+[![GitHub ★ 10,876](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=10%2C876&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/zhu1090093659/dsh-web) [![npm 30d 50,436](https://img.shields.io/static/v1?label=npm+30d&message=50%2C436&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-web-all) [![最新发布 2026-12-21](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-21&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-web-all)
 <!-- END META -->
 
 > **功能**：聚合装配 DSH 网页插件，提供响应式布局及旧配置兼容层。
@@ -122,8 +122,8 @@
 **分析版本**
 
 - **仓库**：[zhu1090093659/dsh-web](https://github.com/zhu1090093659/dsh-web)
-- **版本号**：0.4.28（[固定提交 6babea6](https://github.com/zhu1090093659/dsh-web/tree/6babea6685462ca39c027301b76653606607f39e)）
-- **版本日期**：2026-12-17（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：0.4.33（[固定提交 e7174d9](https://github.com/zhu1090093659/dsh-web/tree/e7174d92105a0264ea4c9389a6d870cf7aa93b61)）
+- **版本日期**：2026-12-23（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -146,7 +146,7 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 3 | 280 | — | — | 5655 |
+| .md | source | 3 | 280 | — | — | 5665 |
 | .ts | source | 8 | 976 | 683 | 242 | — |
 | .ts | test | 10 | 1896 | 1491 | 231 | — |
 | .ts | example | 4 | 34 | 22 | 9 | — |
@@ -155,11 +155,7 @@
 
 **活跃度**
 
-[![Issue 未关闭 0](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=0&color=737b86&logo=github)](https://github.com/zhu1090093659/dsh-web/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 60](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=60&color=737b86&logo=github)](https://github.com/zhu1090093659/dsh-web/issues?q=is%3Aissue+created%3A2026-11-17T12%3A21%3A53.800Z..2026-12-17T12%3A21%3A53.800Z) [![近30天关闭 61](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=61&color=737b86&logo=github)](https://github.com/zhu1090093659/dsh-web/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-17T12%3A21%3A53.800Z..2026-12-17T12%3A21%3A53.800Z)
-
-
-
-统计日期：2026-12-17。
+Issue 活跃度数据暂未获取（查询日期：2026-12-23），可前往 [GitHub Issues](https://github.com/zhu1090093659/dsh-web/issues) 查看。
 
 <a id="detail-section-10"></a>
 
@@ -179,11 +175,11 @@
 
 聚合清单把看板排在 GitHub 和团队扩展之前，生成补丁按此顺序分别指向真实包。比手动逐包添加多了一份可审阅的装配顺序。补丁也明确关闭 SSH 和技能浏览行，安装依赖不表示这些入口启用。
 
-包声明 DSH 至少 0.3.0-rc.3。本地看板使用工作区引用，外部皮肤等指定版本；部署时仍要核实解析结果和用户覆盖。即使看板先出现，也不能从顺序推断外部提供方已完成登记。
+包声明 DSH 至少 0.3.0-rc.4。本地看板使用工作区引用，外部皮肤等指定版本；部署时仍要核实解析结果和用户覆盖。即使看板先出现，也不能从顺序推断外部提供方已完成登记。补丁也在 Agents 行后挂载 Claude Code、Codex、Kimi Code 和 Antigravity 四个模块。应单独核实每个模块在目标环境中的可用性。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[packages/dsh-web-all/aggregate.yml:1-13](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-web-all/aggregate.yml#L1-L13)
+**依据 1 · 源码核查**：[packages/dsh-web-all/aggregate.yml:1-13](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-web-all/aggregate.yml#L1-L13)
 
 基础能力与提供方顺序。
 
@@ -208,12 +204,12 @@ patchFrom:
 
 </details>
 
-**依据 2 · 源码核查**：[packages/dsh-web-all/cordis.patch.yml:28-41](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-web-all/cordis.patch.yml#L28-L41)
+**依据 2 · 源码核查**：[packages/dsh-web-all/cordis.patch.yml:28-66](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-web-all/cordis.patch.yml#L28-L66)
 
 生成行直接引用成员。
 
 <details>
-<summary>查看原文（14行）</summary>
+<summary>查看原文（39行）</summary>
 
 ```text
 # from ../dsh-task-board
@@ -230,11 +226,36 @@ patchFrom:
 - insert:
     - id: web-ui-task-board-team
       name: '@linxin666/dsh-client-ui-task-board-team'
+
+# from ../dsh-agents
+- insert:
+    - id: web-ui-agents
+      name: '@linxin666/dsh-agents'
+
+# from ../dsh-agents-claude-code
+- insert:
+    - id: web-ui-dsh-agents-claude-code
+      name: '@linxin666/dsh-agents-claude-code'
+
+# from ../dsh-agents-codex
+- insert:
+    - id: web-ui-dsh-agents-codex
+      name: '@linxin666/dsh-agents-codex'
+
+# from ../dsh-agents-kimi-code
+- insert:
+    - id: web-ui-dsh-agents-kimi-code
+      name: '@linxin666/dsh-agents-kimi-code'
+
+# from ../dsh-agents-antigravity
+- insert:
+    - id: web-ui-dsh-agents-antigravity
+      name: '@linxin666/dsh-agents-antigravity'
 ```
 
 </details>
 
-**依据 3 · 源码核查**：[packages/dsh-web-all/cordis.patch.yml:109-114](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-web-all/cordis.patch.yml#L109-L114)
+**依据 3 · 源码核查**：[packages/dsh-web-all/cordis.patch.yml:129-134](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-web-all/cordis.patch.yml#L129-L134)
 
 默认关闭。
 
@@ -247,7 +268,7 @@ patchFrom:
   disabled: true
 ```
 
-**依据 4 · 源码核查**：[packages/dsh-web-all/package.json:107-117](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-web-all/package.json#L107-L117)
+**依据 4 · 源码核查**：[packages/dsh-web-all/package.json:107-117](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-web-all/package.json#L107-L117)
 
 兼容声明。
 
@@ -257,7 +278,7 @@ patchFrom:
 ```text
   "dsh": {
     "engines": {
-      "dsh": ">=0.3.0-rc.3"
+      "dsh": ">=0.3.0-rc.4"
     },
     "bundle": {
       "patch": "./cordis.patch.yml"
@@ -270,7 +291,7 @@ patchFrom:
 
 </details>
 
-**依据 5 · 源码核查**：[packages/dsh-web-all/package.json:162-169](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-web-all/package.json#L162-L169)
+**依据 5 · 源码核查**：[packages/dsh-web-all/package.json:162-169](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-web-all/package.json#L162-L169)
 
 工作区依赖。
 
@@ -282,18 +303,18 @@ patchFrom:
     "@linxin666/dsh-client-ui-task-board-github": "workspace:*",
     "@linxin666/dsh-client-ui-task-board-team": "workspace:*",
     "@linxin666/dsh-agents": "workspace:*",
-    "@linxin666/dsh-remote-bridge": "workspace:*",
+    "@linxin666/dsh-agents-claude-code": "workspace:*",
 ```
 
-**依据 6 · 源码核查**：[packages/dsh-web-all/package.json:182-185](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-web-all/package.json#L182-L185)
+**依据 6 · 源码核查**：[packages/dsh-web-all/package.json:186-189](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-web-all/package.json#L186-L189)
 
 外部版本。
 
 ```text
-    "@linxin666/dsh-client-ui-community-plugins": "0.4.28",
-    "@linxin666/dsh-client-ui-preset-center": "0.4.28",
-    "@linxin666/dsh-client-ui-skin-center": "0.4.28",
-    "@linxin666/dsh-pet": "0.4.28"
+    "@linxin666/dsh-client-ui-community-plugins": "0.4.33",
+    "@linxin666/dsh-client-ui-preset-center": "0.4.33",
+    "@linxin666/dsh-client-ui-skin-center": "0.4.33",
+    "@linxin666/dsh-pet": "0.4.33"
 ```
 
 <a id="research-q02"></a>
@@ -310,7 +331,7 @@ patchFrom:
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[packages/dsh-web-all/src/index.ts:2-9](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-web-all/src/index.ts#L2-L9)
+**依据 1 · 源码核查**：[packages/dsh-web-all/src/index.ts:2-9](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-web-all/src/index.ts#L2-L9)
 
 转交入口。
 
@@ -325,7 +346,7 @@ export function apply(ctx: Context, config: ShellConfigInput): Promise<void> {
 }
 ```
 
-**依据 2 · 源码核查**：[packages/dsh-web-all/src/shell.ts:77-81](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-web-all/src/shell.ts#L77-L81)
+**依据 2 · 源码核查**：[packages/dsh-web-all/src/shell.ts:77-81](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-web-all/src/shell.ts#L77-L81)
 
 返回降级列表。
 
@@ -337,7 +358,7 @@ export function apply(ctx: Context, config: ShellConfigInput): Promise<void> {
     },
 ```
 
-**依据 3 · 源码核查**：[packages/dsh-web-all/src/shell.ts:219-235](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-web-all/src/shell.ts#L219-L235)
+**依据 3 · 源码核查**：[packages/dsh-web-all/src/shell.ts:219-235](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-web-all/src/shell.ts#L219-L235)
 
 注册与空配置分支。
 
@@ -366,7 +387,7 @@ export async function apply(ctx: Context, config: ShellConfigInput): Promise<voi
 
 </details>
 
-**依据 4 · 源码核查**：[packages/dsh-web-all/src/shell.ts:252-273](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-web-all/src/shell.ts#L252-L273)
+**依据 4 · 源码核查**：[packages/dsh-web-all/src/shell.ts:252-273](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-web-all/src/shell.ts#L252-L273)
 
 动态导入与异常分类。
 
@@ -400,7 +421,7 @@ export async function apply(ctx: Context, config: ShellConfigInput): Promise<voi
 
 </details>
 
-**依据 5 · 源码核查**：[packages/dsh-web-all/src/shell.ts:283-289](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-web-all/src/shell.ts#L283-L289)
+**依据 5 · 源码核查**：[packages/dsh-web-all/src/shell.ts:283-289](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-web-all/src/shell.ts#L283-L289)
 
 观察嵌套状态。
 
@@ -414,7 +435,7 @@ export async function apply(ctx: Context, config: ShellConfigInput): Promise<voi
   await schedule()
 ```
 
-**依据 6 · 源码核查**：[packages/dsh-web-all/src/shell.ts:215-217](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-web-all/src/shell.ts#L215-L217)
+**依据 6 · 源码核查**：[packages/dsh-web-all/src/shell.ts:215-217](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-web-all/src/shell.ts#L215-L217)
 
 记录异步失败。
 
@@ -438,7 +459,7 @@ function recordDeferredStartFailure(spec: string, fiber: NestedFiber): void {
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[packages/dsh-web-all/src/client/index.ts:365-373](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-web-all/src/client/index.ts#L365-L373)
+**依据 1 · 源码核查**：[packages/dsh-web-all/src/client/index.ts:365-373](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-web-all/src/client/index.ts#L365-L373)
 
 样式复用。
 
@@ -454,7 +475,7 @@ function ensureResponsiveStyle(): HTMLStyleElement {
 }
 ```
 
-**依据 2 · 源码核查**：[packages/dsh-web-all/src/client/index.ts:465-482](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-web-all/src/client/index.ts#L465-L482)
+**依据 2 · 源码核查**：[packages/dsh-web-all/src/client/index.ts:465-482](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-web-all/src/client/index.ts#L465-L482)
 
 设置页面属性。
 
@@ -484,7 +505,7 @@ function applyShims(): boolean {
 
 </details>
 
-**依据 3 · 源码核查**：[packages/dsh-web-all/src/client/index.ts:419-427](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-web-all/src/client/index.ts#L419-L427)
+**依据 3 · 源码核查**：[packages/dsh-web-all/src/client/index.ts:419-427](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-web-all/src/client/index.ts#L419-L427)
 
 排除条件。
 
@@ -500,7 +521,7 @@ function applyShims(): boolean {
     const toggle = frame.querySelector<HTMLElement>('[data-dsh-responsive-part="sidebar-toggle"]')
 ```
 
-**依据 4 · 源码核查**：[packages/dsh-web-all/src/client/index.ts:440-460](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-web-all/src/client/index.ts#L440-L460)
+**依据 4 · 源码核查**：[packages/dsh-web-all/src/client/index.ts:440-460](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-web-all/src/client/index.ts#L440-L460)
 
 点击和取消。
 
@@ -533,7 +554,7 @@ function applyShims(): boolean {
 
 </details>
 
-**依据 5 · 源码核查**：[packages/dsh-web-all/src/client/index.ts:531-560](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-web-all/src/client/index.ts#L531-L560)
+**依据 5 · 源码核查**：[packages/dsh-web-all/src/client/index.ts:531-560](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-web-all/src/client/index.ts#L531-L560)
 
 重绑定与清理。
 
@@ -589,7 +610,7 @@ export function apply(ctx: Context): void {
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[packages/dsh-web-all/cordis.patch.yml:28-41](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-web-all/cordis.patch.yml#L28-L41)
+**依据 1 · 源码核查**：[packages/dsh-web-all/cordis.patch.yml:28-41](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-web-all/cordis.patch.yml#L28-L41)
 
 独立成员需分别核对。
 
@@ -615,7 +636,7 @@ export function apply(ctx: Context): void {
 
 </details>
 
-**依据 2 · 源码核查**：[packages/dsh-web-all/src/shell.ts:80-80](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-web-all/src/shell.ts#L80-L80)
+**依据 2 · 源码核查**：[packages/dsh-web-all/src/shell.ts:80-80](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-web-all/src/shell.ts#L80-L80)
 
 健康输出的粒度。
 

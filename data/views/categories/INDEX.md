@@ -8,11 +8,11 @@
 
 | 分类 | 适用任务 | 插件数 |
 | --- | --- | ---: |
-| [个人效率](PERSONAL-PRODUCTIVITY.md) | 输入、会话、快捷操作与个人工作体验 | 533 |
-| [办公与运营](OFFICE-OPERATIONS.md) | 工作记录、日程、团队用量与日常运营 | 81 |
+| [个人效率](PERSONAL-PRODUCTIVITY.md) | 输入、会话、快捷操作与个人工作体验 | 538 |
+| [办公与运营](OFFICE-OPERATIONS.md) | 工作记录、日程、团队用量与日常运营 | 82 |
 | [研究与知识](RESEARCH-KNOWLEDGE.md) | 信息检索、网页读取、笔记与长期知识 | 213 |
-| [软件交付](SOFTWARE-DELIVERY.md) | 代码开发、任务编排、调试与交付流程 | 584 |
-| [内容生产](CONTENT-CREATION.md) | 写作、语音、图片与视频内容生产 | 126 |
+| [软件交付](SOFTWARE-DELIVERY.md) | 代码开发、任务编排、调试与交付流程 | 595 |
+| [内容生产](CONTENT-CREATION.md) | 写作、语音、图片与视频内容生产 | 129 |
 | [客户服务](CUSTOMER-SERVICE.md) | 客户沟通、服务响应与支持流程 | 1 |
 | [基础设施](INFRASTRUCTURE.md) | 模型接入、认证、运行环境与系统支撑 | 269 |
 | [其他](OTHER.md) | 其他尚未归入上述场景的插件 | 6 |
@@ -21,7 +21,7 @@
 
 > 各类按 GitHub Star 排序。Star 反映关注度，使用建议请看完整分析。
 
-### [个人效率（533）](PERSONAL-PRODUCTIVITY.md)
+### [个人效率（538）](PERSONAL-PRODUCTIVITY.md)
 
 | 插件 | 主要用途 | GitHub Star |
 | --- | --- | ---: |
@@ -33,7 +33,7 @@
 
 [查看全部插件 →](PERSONAL-PRODUCTIVITY.md)
 
-### [办公与运营（81）](OFFICE-OPERATIONS.md)
+### [办公与运营（82）](OFFICE-OPERATIONS.md)
 
 | 插件 | 主要用途 | GitHub Star |
 | --- | --- | ---: |
@@ -50,14 +50,14 @@
 | 插件 | 主要用途 | GitHub Star |
 | --- | --- | ---: |
 | [OpenViking DSH Memory](../../plugins/volcengine--openviking--examples-dsh-memory-plugin/INSIGHT.md) | 在 DSH 会话中接入 OpenViking 记忆召回、消息捕获、Skill 和 MCP。 | [![GitHub Star 43,940](https://img.shields.io/static/v1?label=&message=43%2C940&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/volcengine/OpenViking) |
-| [WeKnora for DSH](../../plugins/tencent--weknora--packages-dsh-weknora/INSIGHT.md) | 在 DSH 检索 WeKnora 组织资料，按文档编号翻阅段落，也可请求带参考资料的问答。 | [![GitHub Star 39,627](https://img.shields.io/static/v1?label=&message=39%2C627&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/Tencent/WeKnora) |
+| [WeKnora for DSH](../../plugins/tencent--weknora--packages-dsh-weknora/INSIGHT.md) | 在 DSH 检索 WeKnora 组织资料，按文档编号翻阅段落，也可请求带参考资料的问答。 | [![GitHub Star 39,851](https://img.shields.io/static/v1?label=&message=39%2C851&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/Tencent/WeKnora) |
 | [WeKnora](../../plugins/tencent--weknora/INSIGHT.md) | 面向团队文档的知识服务，提供检索问答、Agent 推理和 Wiki 管理。 | [![GitHub Star 36,771](https://img.shields.io/static/v1?label=&message=36%2C771&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/Tencent/WeKnora) |
 | [Distilly](../../plugins/titanwings--distilly/INSIGHT.md) | 从消息、文档、访谈等材料提炼人物工作方法与表达偏好，并生成可复用的 Agent Skill。 | [![GitHub Star 26,004](https://img.shields.io/static/v1?label=&message=26%2C004&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/titanwings/distilly) |
 | [Awesome DSH Plugin](../../plugins/awesome-dsh-plugin--awesome-dsh-plugin/INSIGHT.md) | 整理 DSH 社区插件条目，生成双语目录、网站与插件市场索引。 | [![GitHub Star 23,963](https://img.shields.io/static/v1?label=&message=23%2C963&color=9a742f&style=flat&labelColor=555555&logoColor=white)](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) |
 
 [查看全部插件 →](RESEARCH-KNOWLEDGE.md)
 
-### [软件交付（584）](SOFTWARE-DELIVERY.md)
+### [软件交付（595）](SOFTWARE-DELIVERY.md)
 
 | 插件 | 主要用途 | GitHub Star |
 | --- | --- | ---: |
@@ -69,7 +69,7 @@
 
 [查看全部插件 →](SOFTWARE-DELIVERY.md)
 
-### [内容生产（126）](CONTENT-CREATION.md)
+### [内容生产（129）](CONTENT-CREATION.md)
 
 | 插件 | 主要用途 | GitHub Star |
 | --- | --- | ---: |
@@ -115,4 +115,4 @@
 
 ## 更新时间
 
-2026-12-22
+2026-12-23

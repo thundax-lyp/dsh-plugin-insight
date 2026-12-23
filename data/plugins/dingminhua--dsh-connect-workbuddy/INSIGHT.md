@@ -2,10 +2,10 @@
 
 [返回分类](../../views/categories/INFRASTRUCTURE.md) · [返回首页](../../../README.md)
 
-源码版本：[f49789f](https://github.com/dingminhua/dsh-connect-workbuddy/tree/f49789f213b26227276bbada83b15da5e217e9a1)
+源码版本：[320a25e](https://github.com/dingminhua/dsh-connect-workbuddy/tree/320a25ea4ed96e4f041dab52ac8741223a577197)
 
 <!-- BEGIN META -->
-[![GitHub ★ 2,674](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=2%2C674&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/dingminhua/dsh-connect-workbuddy) [![npm 30d 181,177](https://img.shields.io/static/v1?label=npm+30d&message=181%2C177&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-connect-workbuddy) [![最新发布 2026-12-16](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-16&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-connect-workbuddy)
+[![GitHub ★ 2,851](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=2%2C851&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/dingminhua/dsh-connect-workbuddy) [![npm 30d 188,497](https://img.shields.io/static/v1?label=npm+30d&message=188%2C497&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-connect-workbuddy) [![最新发布 2026-12-22](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-22&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-connect-workbuddy)
 <!-- END META -->
 
 > **功能**：提供 WorkBuddy 模型适配和账户积分显示。
@@ -120,8 +120,8 @@
 **分析版本**
 
 - **仓库**：[dingminhua/dsh-connect-workbuddy](https://github.com/dingminhua/dsh-connect-workbuddy)
-- **版本号**：5.40.3（[固定提交 f49789f](https://github.com/dingminhua/dsh-connect-workbuddy/tree/f49789f213b26227276bbada83b15da5e217e9a1)）
-- **版本日期**：2026-12-17（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：5.43.1（[固定提交 320a25e](https://github.com/dingminhua/dsh-connect-workbuddy/tree/320a25ea4ed96e4f041dab52ac8741223a577197)）
+- **版本日期**：2026-12-22（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -144,24 +144,20 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 90 | 28240 | — | — | 633290 |
+| .md | source | 90 | 28326 | — | — | 636237 |
 | .mjs | source | 24 | 5817 | 4115 | 1311 | — |
 | .cjs | source | 1 | 140 | 95 | 34 | — |
-| .ts | source | 112 | 66165 | 30570 | 32961 | — |
-| .tsx | source | 18 | 14747 | 7930 | 6539 | — |
-| .ts | test | 244 | 69552 | 47959 | 16227 | — |
-| .tsx | test | 55 | 15601 | 10033 | 4505 | — |
+| .ts | source | 117 | 68614 | 31979 | 33905 | — |
+| .tsx | source | 20 | 15382 | 8432 | 6649 | — |
+| .ts | test | 257 | 72838 | 50742 | 16484 | — |
+| .tsx | test | 58 | 15987 | 10347 | 4551 | — |
 | .mjs | example | 1 | 15 | 14 | 0 | — |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 5](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=5&color=737b86&logo=github)](https://github.com/dingminhua/dsh-connect-workbuddy/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 140](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=140&color=737b86&logo=github)](https://github.com/dingminhua/dsh-connect-workbuddy/issues?q=is%3Aissue+created%3A2026-11-17T12%3A21%3A53.800Z..2026-12-17T12%3A21%3A53.800Z) [![近30天关闭 138](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=138&color=737b86&logo=github)](https://github.com/dingminhua/dsh-connect-workbuddy/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-17T12%3A21%3A53.800Z..2026-12-17T12%3A21%3A53.800Z)
-
-
-
-统计日期：2026-12-17。
+Issue 活跃度数据暂未获取（查询日期：2026-12-23），可前往 [GitHub Issues](https://github.com/dingminhua/dsh-connect-workbuddy/issues) 查看。
 
 <a id="detail-section-10"></a>
 
@@ -183,7 +179,7 @@
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[cordis.patch.yml:5-6](https://github.com/dingminhua/dsh-connect-workbuddy/blob/f49789f213b26227276bbada83b15da5e217e9a1/cordis.patch.yml#L5-L6)
+**依据 1 · 源码核查**：[cordis.patch.yml:5-6](https://github.com/dingminhua/dsh-connect-workbuddy/blob/320a25ea4ed96e4f041dab52ac8741223a577197/cordis.patch.yml#L5-L6)
 
 根挂载。
 
@@ -192,7 +188,7 @@
       name: dsh-connect-workbuddy
 ```
 
-**依据 2 · 源码核查**：[src/index.ts:6368-6371](https://github.com/dingminhua/dsh-connect-workbuddy/blob/f49789f213b26227276bbada83b15da5e217e9a1/src/index.ts#L6368-L6371)
+**依据 2 · 源码核查**：[src/index.ts:6523-6526](https://github.com/dingminhua/dsh-connect-workbuddy/blob/320a25ea4ed96e4f041dab52ac8741223a577197/src/index.ts#L6523-L6526)
 
 注册模型。
 
@@ -203,7 +199,7 @@
             {
 ```
 
-**依据 3 · 源码核查**：[src/adapter.ts:1748-1761](https://github.com/dingminhua/dsh-connect-workbuddy/blob/f49789f213b26227276bbada83b15da5e217e9a1/src/adapter.ts#L1748-L1761)
+**依据 3 · 源码核查**：[src/adapter.ts:1748-1761](https://github.com/dingminhua/dsh-connect-workbuddy/blob/320a25ea4ed96e4f041dab52ac8741223a577197/src/adapter.ts#L1748-L1761)
 
 包装流。
 
@@ -229,7 +225,7 @@
 
 </details>
 
-**依据 4 · 源码核查**：[src/shim.ts:867-873](https://github.com/dingminhua/dsh-connect-workbuddy/blob/f49789f213b26227276bbada83b15da5e217e9a1/src/shim.ts#L867-L873)
+**依据 4 · 源码核查**：[src/shim.ts:886-892](https://github.com/dingminhua/dsh-connect-workbuddy/blob/320a25ea4ed96e4f041dab52ac8741223a577197/src/shim.ts#L886-L892)
 
 消费积分字段。
 
@@ -243,7 +239,7 @@
     }
 ```
 
-**依据 5 · 源码核查**：[src/shim.ts:2743-2744](https://github.com/dingminhua/dsh-connect-workbuddy/blob/f49789f213b26227276bbada83b15da5e217e9a1/src/shim.ts#L2743-L2744)
+**依据 5 · 源码核查**：[src/shim.ts:2772-2773](https://github.com/dingminhua/dsh-connect-workbuddy/blob/320a25ea4ed96e4f041dab52ac8741223a577197/src/shim.ts#L2772-L2773)
 
 关联采集器。
 
@@ -252,7 +248,7 @@
     const writer = new RecoveryStream(res, gate, logger, notice, onUpstreamUsage, onStreamSummary, onCredit)
 ```
 
-**依据 6 · 源码核查**：[src/turn-credit-capture.ts:22-27](https://github.com/dingminhua/dsh-connect-workbuddy/blob/f49789f213b26227276bbada83b15da5e217e9a1/src/turn-credit-capture.ts#L22-L27)
+**依据 6 · 源码核查**：[src/turn-credit-capture.ts:22-27](https://github.com/dingminhua/dsh-connect-workbuddy/blob/320a25ea4ed96e4f041dab52ac8741223a577197/src/turn-credit-capture.ts#L22-L27)
 
 有效性判断。
 
@@ -265,7 +261,7 @@ export function recordWorkBuddyCredit(id: string | string[] | undefined, credit:
 }
 ```
 
-**依据 7 · 源码核查**：[src/turn-credit-capture.ts:43-55](https://github.com/dingminhua/dsh-connect-workbuddy/blob/f49789f213b26227276bbada83b15da5e217e9a1/src/turn-credit-capture.ts#L43-L55)
+**依据 7 · 源码核查**：[src/turn-credit-capture.ts:43-55](https://github.com/dingminhua/dsh-connect-workbuddy/blob/320a25ea4ed96e4f041dab52ac8741223a577197/src/turn-credit-capture.ts#L43-L55)
 
 延迟输出用量。
 
@@ -290,7 +286,7 @@ export function recordWorkBuddyCredit(id: string | string[] | undefined, credit:
 
 </details>
 
-**依据 8 · 源码核查**：[src/client/index.tsx:932-938](https://github.com/dingminhua/dsh-connect-workbuddy/blob/f49789f213b26227276bbada83b15da5e217e9a1/src/client/index.tsx#L932-L938)
+**依据 8 · 源码核查**：[src/client/index.tsx:932-938](https://github.com/dingminhua/dsh-connect-workbuddy/blob/320a25ea4ed96e4f041dab52ac8741223a577197/src/client/index.tsx#L932-L938)
 
 挂载视图。
 
@@ -324,7 +320,7 @@ export function recordWorkBuddyCredit(id: string | string[] | undefined, credit:
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/adapter.ts:1756-1762](https://github.com/dingminhua/dsh-connect-workbuddy/blob/f49789f213b26227276bbada83b15da5e217e9a1/src/adapter.ts#L1756-L1762)
+**依据 1 · 源码核查**：[src/adapter.ts:1756-1762](https://github.com/dingminhua/dsh-connect-workbuddy/blob/320a25ea4ed96e4f041dab52ac8741223a577197/src/adapter.ts#L1756-L1762)
 
 辅助调用边界。
 
@@ -338,7 +334,7 @@ export function recordWorkBuddyCredit(id: string | string[] | undefined, credit:
   }
 ```
 
-**依据 2 · 源码核查**：[src/turn-credit-capture.ts:46-59](https://github.com/dingminhua/dsh-connect-workbuddy/blob/f49789f213b26227276bbada83b15da5e217e9a1/src/turn-credit-capture.ts#L46-L59)
+**依据 2 · 源码核查**：[src/turn-credit-capture.ts:46-59](https://github.com/dingminhua/dsh-connect-workbuddy/blob/320a25ea4ed96e4f041dab52ac8741223a577197/src/turn-credit-capture.ts#L46-L59)
 
 输出条件和清理。
 
@@ -364,7 +360,7 @@ export function recordWorkBuddyCredit(id: string | string[] | undefined, credit:
 
 </details>
 
-**依据 3 · 源码核查**：[src/client/WorkBuddyTurnCredits.tsx:33-52](https://github.com/dingminhua/dsh-connect-workbuddy/blob/f49789f213b26227276bbada83b15da5e217e9a1/src/client/WorkBuddyTurnCredits.tsx#L33-L52)
+**依据 3 · 源码核查**：[src/client/WorkBuddyTurnCredits.tsx:33-52](https://github.com/dingminhua/dsh-connect-workbuddy/blob/320a25ea4ed96e4f041dab52ac8741223a577197/src/client/WorkBuddyTurnCredits.tsx#L33-L52)
 
 聚合及中断。
 
@@ -396,7 +392,7 @@ export function recordWorkBuddyCredit(id: string | string[] | undefined, credit:
 
 </details>
 
-**依据 4 · 源码核查**：[src/client/WorkBuddyTurnCredits.tsx:70-80](https://github.com/dingminhua/dsh-connect-workbuddy/blob/f49789f213b26227276bbada83b15da5e217e9a1/src/client/WorkBuddyTurnCredits.tsx#L70-L80)
+**依据 4 · 源码核查**：[src/client/WorkBuddyTurnCredits.tsx:70-80](https://github.com/dingminhua/dsh-connect-workbuddy/blob/320a25ea4ed96e4f041dab52ac8741223a577197/src/client/WorkBuddyTurnCredits.tsx#L70-L80)
 
 零值先于部分提示。
 
@@ -435,11 +431,11 @@ function TurnCreditReading({ messageId, useChat, t }: FooterProps & Required<Pic
 
 #### 完整回答
 
-仅观察现有记录，不建议为核账新增第三方连接。作者说明第三方接入有账号受限风险，正常扣费也不代表获得授权。模型调用和另行计费的媒体能力不能仅靠聊天页脚估算。管理员应先核对宿主范围和组织批准状态，保留上游账单为准；缺授权就停止，缺数据由账户负责人对账。以一轮可归因记录为单位，分别登记积分、现金换算依据和复核人工时间。
+仅观察现有记录，不建议为核账新增第三方连接。作者说明第三方接入有账号受限风险，正常扣费也不代表获得授权。模型调用和另行计费的媒体能力不能仅靠聊天页脚估算。管理员应先核对宿主范围和组织批准状态，保留上游账单为准；缺授权就停止，缺数据由账户负责人对账。以一轮可归因记录为单位，分别登记积分、现金换算依据和复核人工时间。批量兑换成长权益时，插件取得目标账号凭据后再次检查归属，只读来源会触发错误。普通聊天能显示积分并不能证明该账号可执行兑换。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[package.json:18-21](https://github.com/dingminhua/dsh-connect-workbuddy/blob/f49789f213b26227276bbada83b15da5e217e9a1/package.json#L18-L21)
+**依据 1 · 源码核查**：[package.json:18-21](https://github.com/dingminhua/dsh-connect-workbuddy/blob/320a25ea4ed96e4f041dab52ac8741223a577197/package.json#L18-L21)
 
 宿主版本范围。
 
@@ -450,7 +446,7 @@ function TurnCreditReading({ messageId, useChat, t }: FooterProps & Required<Pic
   },
 ```
 
-**依据 2 · 作者声明**：[README.md:68-68](https://github.com/dingminhua/dsh-connect-workbuddy/blob/f49789f213b26227276bbada83b15da5e217e9a1/README.md#L68-L68)
+**依据 2 · 作者声明**：[README.md:68-68](https://github.com/dingminhua/dsh-connect-workbuddy/blob/320a25ea4ed96e4f041dab52ac8741223a577197/README.md#L68-L68)
 
 媒体另有消费。
 
@@ -458,13 +454,42 @@ function TurnCreditReading({ messageId, useChat, t }: FooterProps & Required<Pic
 | 生图 / 生视频 | `workbuddy_draw_image` / `workbuddy_draw_video`，默认关闭、逐区授权，**会真实扣费** | [功能特性](docs/README/02-功能特性.md) |
 ```
 
-**依据 3 · 作者声明**：[README.md:122-122](https://github.com/dingminhua/dsh-connect-workbuddy/blob/f49789f213b26227276bbada83b15da5e217e9a1/README.md#L122-L122)
+**依据 3 · 作者声明**：[README.md:122-122](https://github.com/dingminhua/dsh-connect-workbuddy/blob/320a25ea4ed96e4f041dab52ac8741223a577197/README.md#L122-L122)
 
 作者披露第三方接入风险。
 
 ```text
 本项目**仅供个人学习和研究使用**，第三方接入存在账号或功能受限、**账号封禁**等风险；能够正常调用、正常扣费不代表获得官方授权。因使用本项目产生的后果由使用者自行承担，作者不对任何直接或间接损失负责。
 ```
+
+**依据 4 · 源码核查**：[src/index.ts:6040-6056](https://github.com/dingminhua/dsh-connect-workbuddy/blob/320a25ea4ed96e4f041dab52ac8741223a577197/src/index.ts#L6040-L6056)
+
+检查兑换凭据归属
+
+<details>
+<summary>查看原文（17行）</summary>
+
+```text
+  async function runGrowthBatch(
+    cap: GrowthCapability,
+    region: WorkBuddyRegion,
+    targets: readonly GrowthTarget[],
+  ): Promise<ReturnType<typeof redeemGrowthAll>> {
+    const store = stacks[region].store
+    if (cap === 'growth-redeem') {
+      return redeemGrowthAll(targets, {
+        credentialFor: async id => {
+          const credential = await store.credentialForUse(id)
+          if (credential !== undefined && !isRenewableCredentialOwner(credentialOwnerOf(credential))) {
+            throw new WorkBuddyReadOnlyCredentialError(credentialOwnerOf(credential) === 'desktop' ? 'desktop' : 'import')
+          }
+          return credential
+        },
+        readStreak: credential => client.fetchGrowthStreak(credential as WorkBuddyCredential),
+        redeem: (credential, tier) => client.redeemGrowthTier(credential as WorkBuddyCredential, tier),
+```
+
+</details>
 
 #### 缺口
 
@@ -482,11 +507,11 @@ function TurnCreditReading({ messageId, useChat, t }: FooterProps & Required<Pic
 
 #### 完整回答
 
-把本轮缺报数和未覆盖请求类型与金额并列，可能比单独显示零值更有助于识别漏算。若读者只关心已结算总额，新增字段反而会分散注意力。
+把本轮缺报数和未覆盖请求类型与金额并列，可能比单独显示零值更有助于识别漏算。若读者只关心已结算总额，新增字段反而会分散注意力。用同一批已经脱敏的历史账单比较两种显示下错把缺报当零的次数和每轮核对时间。若错误未降或成本过高，仍保留原账单核对。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/client/WorkBuddyTurnCredits.tsx:75-78](https://github.com/dingminhua/dsh-connect-workbuddy/blob/f49789f213b26227276bbada83b15da5e217e9a1/src/client/WorkBuddyTurnCredits.tsx#L75-L78)
+**依据 1 · 源码核查**：[src/client/WorkBuddyTurnCredits.tsx:75-78](https://github.com/dingminhua/dsh-connect-workbuddy/blob/320a25ea4ed96e4f041dab52ac8741223a577197/src/client/WorkBuddyTurnCredits.tsx#L75-L78)
 
 零值分支顺序。
 

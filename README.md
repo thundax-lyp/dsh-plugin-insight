@@ -1,4 +1,4 @@
-# DSH Plugin Insight [![已研究 1813](https://img.shields.io/static/v1?label=%E5%B7%B2%E7%A0%94%E7%A9%B6&message=1813&color=766494&style=flat&labelColor=555555&logoColor=white)](data/views/categories/INDEX.md)
+# DSH Plugin Insight [![已研究 1833](https://img.shields.io/static/v1?label=%E5%B7%B2%E7%A0%94%E7%A9%B6&message=1833&color=766494&style=flat&labelColor=555555&logoColor=white)](data/views/categories/INDEX.md)
 
 按 DSH 使用场景查找插件与相关工具，了解用途、使用条件和核查结果。
 
@@ -38,9 +38,9 @@
 
 > 查看最近发布的版本，了解用途和使用条件。
 
-- [DSH Bots](data/plugins/kadaliao--dsh-bots/INSIGHT.md) · 在 DSH 创建机器人团队，以工单分派任务、传回报告，并管理记忆、定时任务与用量。 · [![最新发布 2026-12-22](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-22&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@kadaliao/dsh-bots)
-- [dsh-context](data/plugins/bowenliang123--dsh-context/INSIGHT.md) · 展示 DSH 会话上下文的组成、演变和请求指标，并提供上下文仪表盘、历史查看及会话命令。 · [![最新发布 2026-12-22](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-22&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-context)
-- [ModelGo](data/plugins/modelgo--dsh-modelgo-provider/INSIGHT.md) · 将 ModelGo 模型接入 DSH 选择器，管理显示偏好、查看用量估算并按需开启生图。 · [![最新发布 2026-12-21](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-21&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@model-go/dsh-modelgo-provider)
+- [DSH SkyDive Panel](data/plugins/lzx6133-cloud-all--dsh-skydive-win/INSIGHT.md) · 在 Windows 浮窗使用独立会话、提出问题并回复授权请求。 · [![最新发布 2026-12-23](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-23&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-skydive-win)
+- [Harness Bus](data/plugins/leavewhite9088--harness-bus--integrations-dsh/INSIGHT.md) · 为 DSH 注册 Harness Bus 技能，提供分派本机编程助手的命令入口。 · [![最新发布 2026-12-22](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-22&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@leavewhite9088/dsh-plugin-harness-bus)
+- [边做边压 Live Compact](data/plugins/tranquillitatis-lab--dsh-live-compact/INSIGHT.md) · 为 DSH 长会话提供本地上下文提取、原文备份和模型摘要。 · [![最新发布 2026-12-22](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-22&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-live-compact)
 
 ## [下载热门](data/views/columns/HOT.md)
 
@@ -54,11 +54,11 @@
 
 | 分类 | 用途 | 数量 |
 | --- | --- | ---: |
-| [个人效率](data/views/categories/PERSONAL-PRODUCTIVITY.md) | 输入、会话、快捷操作与个人工作体验 | 533 |
-| [办公与运营](data/views/categories/OFFICE-OPERATIONS.md) | 工作记录、日程、团队用量与日常运营 | 81 |
+| [个人效率](data/views/categories/PERSONAL-PRODUCTIVITY.md) | 输入、会话、快捷操作与个人工作体验 | 538 |
+| [办公与运营](data/views/categories/OFFICE-OPERATIONS.md) | 工作记录、日程、团队用量与日常运营 | 82 |
 | [研究与知识](data/views/categories/RESEARCH-KNOWLEDGE.md) | 信息检索、网页读取、笔记与长期知识 | 213 |
-| [软件交付](data/views/categories/SOFTWARE-DELIVERY.md) | 代码开发、任务编排、调试与交付流程 | 584 |
-| [内容生产](data/views/categories/CONTENT-CREATION.md) | 写作、语音、图片与视频内容生产 | 126 |
+| [软件交付](data/views/categories/SOFTWARE-DELIVERY.md) | 代码开发、任务编排、调试与交付流程 | 595 |
+| [内容生产](data/views/categories/CONTENT-CREATION.md) | 写作、语音、图片与视频内容生产 | 129 |
 | [客户服务](data/views/categories/CUSTOMER-SERVICE.md) | 客户沟通、服务响应与支持流程 | 1 |
 | [基础设施](data/views/categories/INFRASTRUCTURE.md) | 模型接入、认证、运行环境与系统支撑 | 269 |
 | [其他](data/views/categories/OTHER.md) | 其他尚未归入上述场景的插件 | 6 |
@@ -76,4 +76,4 @@
 
 ## 更新时间
 
-2026-12-22
+2026-12-23

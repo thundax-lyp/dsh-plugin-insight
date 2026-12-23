@@ -2,10 +2,10 @@
 
 [返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)
 
-源码版本：[3a16e5f](https://github.com/MemTensor/MemOS/tree/3a16e5fe3048a209f722806f4123fa2e533588fd/apps/memos-local-plugin)
+源码版本：[6c63b6e](https://github.com/MemTensor/MemOS/tree/6c63b6eb8c0345c3075d00014899736b527d9073/apps/memos-local-plugin)
 
 <!-- BEGIN META -->
-[![GitHub ★ 12,402](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=12%2C402&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/MemTensor/MemOS) [![npm 30d 11,176](https://img.shields.io/static/v1?label=npm+30d&message=11%2C176&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@memtensor/memos-local-plugin) [![最新发布 2026-10-29](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-10-29&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@memtensor/memos-local-plugin)
+[![GitHub ★ 12,686](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=12%2C686&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/MemTensor/MemOS) [![npm 30d 37,131](https://img.shields.io/static/v1?label=npm+30d&message=37%2C131&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@memtensor/memos-local-plugin) [![最新发布 2026-12-19](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-19&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@memtensor/memos-local-plugin)
 <!-- END META -->
 
 > **功能**：为 DSH 等宿主提供本地记忆、按轮召回和后台捕获的多宿主插件。
@@ -121,7 +121,7 @@
 
 首步召回、异步捕获和宿主辅助模型接线有固定源码依据。效果、隔离以及写入收据的收益未验证。
 
-- 已检查：作者 README、包清单、源码路径 apps/memos-local-plugin/adapters/deepseek-harness/index.ts、apps/memos-local-plugin/core/config/defaults.ts、apps/memos-local-plugin/adapters/deepseek-harness/README.md、apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts、apps/memos-local-plugin/adapters/deepseek-harness/deadline.ts、apps/memos-local-plugin/core/pipeline/memory-core.ts、apps/memos-local-plugin/adapters/deepseek-harness/namespace.ts、apps/memos-local-plugin/adapters/deepseek-harness/host-llm.ts、apps/memos-local-plugin/README.md、apps/memos-local-plugin/package.json 及固定范围 inventory；组件：apps/memos-local-plugin。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 apps/memos-local-plugin/adapters/deepseek-harness/index.ts、apps/memos-local-plugin/core/config/defaults.ts、apps/memos-local-plugin/adapters/deepseek-harness/README.md、apps/memos-local-plugin/adapters/deepseek-harness/cordis.patch.yml、apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts、apps/memos-local-plugin/adapters/deepseek-harness/deadline.ts、apps/memos-local-plugin/core/pipeline/memory-core.ts、apps/memos-local-plugin/adapters/deepseek-harness/namespace.ts、apps/memos-local-plugin/adapters/deepseek-harness/host-llm.ts 及固定范围 inventory；组件：apps/memos-local-plugin。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
 - 边界：统计覆盖子包指定的 Markdown、JS/TS 文件。抽读 DSH 适配、共享核心相关入口和配置，未审全部召回算法与存储策略，不涵盖 MemOS 根服务、其他宿主适配或真实安装。未运行插件、测试、模型和网络。 本轮当前版本复核：d326a641..3a16e5fe（固定提交 3a16e5fe3048a209f722806f4123fa2e533588fd）；比较目标组件差异并补充其影响。
 - 下一步：用同一项目、模型和纠正做手工与插件对照，检查实际命中与数据出口，再用 [Q06](#research-q06) 验证拟议收据是否降低旧记忆误引。 当前源码固定于 3a16e5fe3048a209f722806f4123fa2e533588fd；未运行插件或做生产验证。
@@ -129,8 +129,8 @@
 **分析版本**
 
 - **仓库**：[MemTensor/MemOS](https://github.com/MemTensor/MemOS)
-- **版本号**：2.0.16-beta.1（[固定提交 3a16e5f](https://github.com/MemTensor/MemOS/tree/3a16e5fe3048a209f722806f4123fa2e533588fd)）
-- **版本日期**：2026-11-09（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：2.0.16-beta.1（[固定提交 6c63b6e](https://github.com/MemTensor/MemOS/tree/6c63b6eb8c0345c3075d00014899736b527d9073)）
+- **版本日期**：2026-12-19（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -153,25 +153,25 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 65 | 14658 | — | — | 99472 |
-| .ts | source | 291 | 75394 | 57837 | 12422 | — |
+| .md | source | 65 | 15028 | — | — | 102710 |
+| .ts | source | 294 | 77107 | 59194 | 12675 | — |
 | .cts | source | 1 | 678 | 467 | 171 | — |
 | .mts | source | 1 | 580 | 406 | 135 | — |
-| .mjs | source | 3 | 375 | 347 | 19 | — |
+| .mjs | source | 4 | 475 | 430 | 32 | — |
 | .cjs | source | 7 | 239 | 190 | 28 | — |
-| .ts | test | 201 | 49148 | 42910 | 2246 | — |
+| .ts | test | 206 | 50948 | 44549 | 2287 | — |
 | .md | test | 1 | 44 | — | — | 221 |
-| .tsx | source | 32 | 16589 | 14629 | 1299 | — |
+| .tsx | source | 33 | 16806 | 14830 | 1303 | — |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 47](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=47&color=737b86&logo=github)](https://github.com/MemTensor/MemOS/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 22](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=22&color=737b86&logo=github)](https://github.com/MemTensor/MemOS/issues?q=is%3Aissue+created%3A2026-10-17T02%3A08%3A04.910Z..2026-11-16T02%3A08%3A04.910Z) [![近30天关闭 35](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=35&color=737b86&logo=github)](https://github.com/MemTensor/MemOS/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-10-17T02%3A08%3A04.910Z..2026-11-16T02%3A08%3A04.910Z)
+[![Issue 未关闭 67](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=67&color=737b86&logo=github)](https://github.com/MemTensor/MemOS/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 17](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=17&color=737b86&logo=github)](https://github.com/MemTensor/MemOS/issues?q=is%3Aissue+created%3A2026-11-23T02%3A56%3A04.089Z..2026-12-23T02%3A56%3A04.089Z) [![近30天关闭 1](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=1&color=737b86&logo=github)](https://github.com/MemTensor/MemOS/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-23T02%3A56%3A04.089Z..2026-12-23T02%3A56%3A04.089Z)
 
 
 
-统计日期：2026-11-16。
+统计日期：2026-12-23。
 
 <a id="detail-section-10"></a>
 
@@ -193,7 +193,7 @@
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/index.ts:409-442](https://github.com/MemTensor/MemOS/blob/3a16e5fe3048a209f722806f4123fa2e533588fd/apps/memos-local-plugin/adapters/deepseek-harness/index.ts#L409-L442)
+**依据 1 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/index.ts:409-442](https://github.com/MemTensor/MemOS/blob/6c63b6eb8c0345c3075d00014899736b527d9073/apps/memos-local-plugin/adapters/deepseek-harness/index.ts#L409-L442)
 
 固定 DSH 生命周期与工具接线。
 
@@ -239,7 +239,7 @@
 
 </details>
 
-**依据 2 · 源码核查**：[apps/memos-local-plugin/core/config/defaults.ts:103-110](https://github.com/MemTensor/MemOS/blob/3a16e5fe3048a209f722806f4123fa2e533588fd/apps/memos-local-plugin/core/config/defaults.ts#L103-L110)
+**依据 2 · 源码核查**：[apps/memos-local-plugin/core/config/defaults.ts:107-114](https://github.com/MemTensor/MemOS/blob/6c63b6eb8c0345c3075d00014899736b527d9073/apps/memos-local-plugin/core/config/defaults.ts#L107-L114)
 
 轻量记忆默认开启。
 
@@ -254,7 +254,7 @@
       embedTraces: true,
 ```
 
-**依据 3 · 作者声明**：[apps/memos-local-plugin/adapters/deepseek-harness/README.md:375-394](https://github.com/MemTensor/MemOS/blob/3a16e5fe3048a209f722806f4123fa2e533588fd/apps/memos-local-plugin/adapters/deepseek-harness/README.md#L375-L394)
+**依据 3 · 作者声明**：[apps/memos-local-plugin/adapters/deepseek-harness/README.md:397-416](https://github.com/MemTensor/MemOS/blob/6c63b6eb8c0345c3075d00014899736b527d9073/apps/memos-local-plugin/adapters/deepseek-harness/README.md#L397-L416)
 
 作者分开默认摘要与完整演化。
 
@@ -286,6 +286,33 @@ lightweight mode keeps its local startup cleanup because that path does not run
 
 </details>
 
+**依据 4 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/cordis.patch.yml:1-15](https://github.com/MemTensor/MemOS/blob/6c63b6eb8c0345c3075d00014899736b527d9073/apps/memos-local-plugin/adapters/deepseek-harness/cordis.patch.yml#L1-L15)
+
+默认启用召回、捕获和宿主模型
+
+<details>
+<summary>查看原文（15行）</summary>
+
+```text
+- insert:
+    - id: memos-local-memory
+      name: '@memtensor/memos-local-plugin/dist/adapters/deepseek-harness/index.js'
+      config:
+        enabled: true
+        profileId: default
+        home: ''
+        recallEnabled: true
+        captureEnabled: true
+        toolsEnabled: true
+        hostLlmEnabled: true
+        viewerEnabled: true
+        viewerPort: 18801
+        recallTimeoutMs: 3000
+        contextMaxChars: 6000
+```
+
+</details>
+
 #### 缺口
 
 - 没有同条件项目任务比较
@@ -302,11 +329,11 @@ lightweight mode keeps its local startup cleanup because that path does not run
 
 #### 完整回答
 
-适配器在 agent/pre-step 调 Bridge。Bridge 先等待下游 next 的决定，只在第 1 步、enter、召回开启且有来自 user 的文本时进行检索，因此不会把被下游删改之前的输入当查询，也不会以插件消息递归查询。同一 Session turn 通过 recallAttempted 去重。searchMemory 收到同一个绝对截止，适配器再用计时器与调用竞速，配置上限为 3 秒。若命中，正文截长、包入 memos_context，并在原被接受消息后追加一个 plugin 来源的 user 消息。超时、拒绝、空包或检索失败时返回原决策。竞速能在计时器得到调度后停止等候，不等于正在加载的模型或其他搜索分支立即终止；也不能由此证明所有机器严格小于 3 秒。提示将上下文标为不可信历史数据，但实际回答仍需检查。
+适配器在 agent/pre-step 调 Bridge。Bridge 先等待下游 next 的决定，只在第 1 步、enter、召回开启且有来自 user 的文本时进行检索，因此不会把被下游删改之前的输入当查询，也不会以插件消息递归查询。同一 Session turn 通过 recallAttempted 去重。searchMemory 收到同一个绝对截止，适配器再用计时器与调用竞速，配置上限为 3 秒。若命中，正文截长、包入 memos_context，并在原被接受消息后追加一个 plugin 来源的 user 消息。超时、拒绝、空包或检索失败时返回原决策。竞速能在计时器得到调度后停止等候，不等于正在加载的模型或其他搜索分支立即终止；也不能由此证明所有机器严格小于 3 秒。提示将上下文标为不可信历史数据，但实际回答仍需检查。首步若提供 modelSelection，会将这份选择连同会话编号保存为路由，否则从 Agent 提取。查询会带入这个路由并关闭格式错误后的额外重试，不能预设辅助调用总是使用固定模型。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/index.ts:97-110](https://github.com/MemTensor/MemOS/blob/3a16e5fe3048a209f722806f4123fa2e533588fd/apps/memos-local-plugin/adapters/deepseek-harness/index.ts#L97-L110)
+**依据 1 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/index.ts:97-110](https://github.com/MemTensor/MemOS/blob/6c63b6eb8c0345c3075d00014899736b527d9073/apps/memos-local-plugin/adapters/deepseek-harness/index.ts#L97-L110)
 
 前台预算钳制和对历史内容的提示。
 
@@ -332,7 +359,7 @@ export function deepSeekHarnessMemoryGuidance(toolsEnabled: boolean): string {
 
 </details>
 
-**依据 2 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/index.ts:47-51](https://github.com/MemTensor/MemOS/blob/3a16e5fe3048a209f722806f4123fa2e533588fd/apps/memos-local-plugin/adapters/deepseek-harness/index.ts#L47-L51)
+**依据 2 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/index.ts:47-51](https://github.com/MemTensor/MemOS/blob/6c63b6eb8c0345c3075d00014899736b527d9073/apps/memos-local-plugin/adapters/deepseek-harness/index.ts#L47-L51)
 
 召回消息创建时标记来源。
 
@@ -344,7 +371,7 @@ export function createDeepSeekHarnessRecallMessage(text: string): ReturnType<typ
   });
 ```
 
-**依据 3 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/index.ts:409-414](https://github.com/MemTensor/MemOS/blob/3a16e5fe3048a209f722806f4123fa2e533588fd/apps/memos-local-plugin/adapters/deepseek-harness/index.ts#L409-L414)
+**依据 3 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/index.ts:409-414](https://github.com/MemTensor/MemOS/blob/6c63b6eb8c0345c3075d00014899736b527d9073/apps/memos-local-plugin/adapters/deepseek-harness/index.ts#L409-L414)
 
 真实接线将 pre-step 交给 Bridge。
 
@@ -357,12 +384,12 @@ export function createDeepSeekHarnessRecallMessage(text: string): ReturnType<typ
     }));
 ```
 
-**依据 4 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts:194-223](https://github.com/MemTensor/MemOS/blob/3a16e5fe3048a209f722806f4123fa2e533588fd/apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts#L194-L223)
+**依据 4 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts:200-232](https://github.com/MemTensor/MemOS/blob/6c63b6eb8c0345c3075d00014899736b527d9073/apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts#L200-L232)
 
 下游决定、首步、直接用户文本与去重。
 
 <details>
-<summary>查看原文（30行）</summary>
+<summary>查看原文（33行）</summary>
 
 ```text
   async beforeStep(
@@ -374,7 +401,10 @@ export function createDeepSeekHarnessRecallMessage(text: string): ReturnType<typ
 
     const session = payload.agent.session;
     const state = this.ensureTurn(session, payload.turn);
-    const preStepRoute = extractDeepSeekHarnessLlmRoute(payload.agent);
+    // Keep the selection atomic. An omitted effort uses the new model's default.
+    const preStepRoute = payload.modelSelection
+      ? { ...payload.modelSelection, sessionId: session.id }
+      : extractDeepSeekHarnessLlmRoute(payload.agent);
     if (preStepRoute) this.rememberLlmRoute(state, preStepRoute);
 
     // `next()` is the authoritative waterfall decision. A downstream policy
@@ -399,7 +429,7 @@ export function createDeepSeekHarnessRecallMessage(text: string): ReturnType<typ
 
 </details>
 
-**依据 5 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts:225-258](https://github.com/MemTensor/MemOS/blob/3a16e5fe3048a209f722806f4123fa2e533588fd/apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts#L225-L258)
+**依据 5 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts:234-267](https://github.com/MemTensor/MemOS/blob/6c63b6eb8c0345c3075d00014899736b527d9073/apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts#L234-L267)
 
 向核心传递截止，并设置外层守卫。
 
@@ -445,7 +475,7 @@ export function createDeepSeekHarnessRecallMessage(text: string): ReturnType<typ
 
 </details>
 
-**依据 6 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/deadline.ts:17-42](https://github.com/MemTensor/MemOS/blob/3a16e5fe3048a209f722806f4123fa2e533588fd/apps/memos-local-plugin/adapters/deepseek-harness/deadline.ts#L17-L42)
+**依据 6 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/deadline.ts:17-42](https://github.com/MemTensor/MemOS/blob/6c63b6eb8c0345c3075d00014899736b527d9073/apps/memos-local-plugin/adapters/deepseek-harness/deadline.ts#L17-L42)
 
 超时和 abort 参与竞速，仍处理迟到的拒绝。
 
@@ -483,7 +513,7 @@ export function createDeepSeekHarnessRecallMessage(text: string): ReturnType<typ
 
 </details>
 
-**依据 7 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts:260-284](https://github.com/MemTensor/MemOS/blob/3a16e5fe3048a209f722806f4123fa2e533588fd/apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts#L260-L284)
+**依据 7 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts:269-293](https://github.com/MemTensor/MemOS/blob/6c63b6eb8c0345c3075d00014899736b527d9073/apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts#L269-L293)
 
 附加消息或失败回到原决策。
 
@@ -501,7 +531,7 @@ export function createDeepSeekHarnessRecallMessage(text: string): ReturnType<typ
       if (!context) return decision;
 
       return {
-        kind: "enter",
+        ...decision,
         // Match DSH's native context ordering: accepted user input is recorded
         // first, then source-labelled context. This keeps the conversation UI
         // chronological while preserving the context in the same model step.
@@ -520,7 +550,7 @@ export function createDeepSeekHarnessRecallMessage(text: string): ReturnType<typ
 
 </details>
 
-**依据 8 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts:855-862](https://github.com/MemTensor/MemOS/blob/3a16e5fe3048a209f722806f4123fa2e533588fd/apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts#L855-L862)
+**依据 8 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts:864-871](https://github.com/MemTensor/MemOS/blob/6c63b6eb8c0345c3075d00014899736b527d9073/apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts#L864-L871)
 
 仅收集直接用户来源。
 
@@ -535,7 +565,7 @@ function userTextFromMessages(messages: readonly DshUserMessageLike[]): string {
 }
 ```
 
-**依据 9 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts:917-928](https://github.com/MemTensor/MemOS/blob/3a16e5fe3048a209f722806f4123fa2e533588fd/apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts#L917-L928)
+**依据 9 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts:926-937](https://github.com/MemTensor/MemOS/blob/6c63b6eb8c0345c3075d00014899736b527d9073/apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts#L926-L937)
 
 截长与上下文标记。
 
@@ -579,7 +609,7 @@ function renderRecallContext(raw: string, maxChars: number): string {
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts:355-377](https://github.com/MemTensor/MemOS/blob/3a16e5fe3048a209f722806f4123fa2e533588fd/apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts#L355-L377)
+**依据 1 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts:364-386](https://github.com/MemTensor/MemOS/blob/6c63b6eb8c0345c3075d00014899736b527d9073/apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts#L364-L386)
 
 回合结束去重并后台排队。
 
@@ -614,7 +644,7 @@ function renderRecallContext(raw: string, maxChars: number): string {
 
 </details>
 
-**依据 2 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts:505-516](https://github.com/MemTensor/MemOS/blob/3a16e5fe3048a209f722806f4123fa2e533588fd/apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts#L505-L516)
+**依据 2 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts:514-525](https://github.com/MemTensor/MemOS/blob/6c63b6eb8c0345c3075d00014899736b527d9073/apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts#L514-L525)
 
 按 sessionId 串行，失败记警告。
 
@@ -638,7 +668,7 @@ function renderRecallContext(raw: string, maxChars: number): string {
 
 </details>
 
-**依据 3 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts:551-576](https://github.com/MemTensor/MemOS/blob/3a16e5fe3048a209f722806f4123fa2e533588fd/apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts#L551-L576)
+**依据 3 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts:560-585](https://github.com/MemTensor/MemOS/blob/6c63b6eb8c0345c3075d00014899736b527d9073/apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts#L560-L585)
 
 路由失败时还能使用惰性 episode。
 
@@ -676,7 +706,7 @@ function renderRecallContext(raw: string, maxChars: number): string {
 
 </details>
 
-**依据 4 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts:578-603](https://github.com/MemTensor/MemOS/blob/3a16e5fe3048a209f722806f4123fa2e533588fd/apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts#L578-L603)
+**依据 4 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts:587-612](https://github.com/MemTensor/MemOS/blob/6c63b6eb8c0345c3075d00014899736b527d9073/apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts#L587-L612)
 
 调用核心捕获及 finally 清回合。
 
@@ -714,7 +744,7 @@ function renderRecallContext(raw: string, maxChars: number): string {
 
 </details>
 
-**依据 5 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts:393-424](https://github.com/MemTensor/MemOS/blob/3a16e5fe3048a209f722806f4123fa2e533588fd/apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts#L393-L424)
+**依据 5 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts:402-433](https://github.com/MemTensor/MemOS/blob/6c63b6eb8c0345c3075d00014899736b527d9073/apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts#L402-L433)
 
 closeSession 等本会话队列。
 
@@ -758,7 +788,7 @@ closeSession 等本会话队列。
 
 </details>
 
-**依据 6 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts:435-459](https://github.com/MemTensor/MemOS/blob/3a16e5fe3048a209f722806f4123fa2e533588fd/apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts#L435-L459)
+**依据 6 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts:444-468](https://github.com/MemTensor/MemOS/blob/6c63b6eb8c0345c3075d00014899736b527d9073/apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts#L444-L468)
 
 插件销毁等待队列和核心关停。
 
@@ -795,7 +825,7 @@ closeSession 等本会话队列。
 
 </details>
 
-**依据 7 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/index.ts:423-431](https://github.com/MemTensor/MemOS/blob/3a16e5fe3048a209f722806f4123fa2e533588fd/apps/memos-local-plugin/adapters/deepseek-harness/index.ts#L423-L431)
+**依据 7 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/index.ts:423-431](https://github.com/MemTensor/MemOS/blob/6c63b6eb8c0345c3075d00014899736b527d9073/apps/memos-local-plugin/adapters/deepseek-harness/index.ts#L423-L431)
 
 DSH 销毁会话事件不等待这项工作。
 
@@ -811,7 +841,7 @@ DSH 销毁会话事件不等待这项工作。
       });
 ```
 
-**依据 8 · 作者声明**：[apps/memos-local-plugin/adapters/deepseek-harness/README.md:69-85](https://github.com/MemTensor/MemOS/blob/3a16e5fe3048a209f722806f4123fa2e533588fd/apps/memos-local-plugin/adapters/deepseek-harness/README.md#L69-L85)
+**依据 8 · 作者声明**：[apps/memos-local-plugin/adapters/deepseek-harness/README.md:70-86](https://github.com/MemTensor/MemOS/blob/6c63b6eb8c0345c3075d00014899736b527d9073/apps/memos-local-plugin/adapters/deepseek-harness/README.md#L70-L86)
 
 作者描述下一轮不等及关闭边界。
 
@@ -860,7 +890,7 @@ a bounded, best-effort drain before shutting down the core.
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[apps/memos-local-plugin/core/pipeline/memory-core.ts:225-235](https://github.com/MemTensor/MemOS/blob/3a16e5fe3048a209f722806f4123fa2e533588fd/apps/memos-local-plugin/core/pipeline/memory-core.ts#L225-L235)
+**依据 1 · 源码核查**：[apps/memos-local-plugin/core/pipeline/memory-core.ts:254-264](https://github.com/MemTensor/MemOS/blob/6c63b6eb8c0345c3075d00014899736b527d9073/apps/memos-local-plugin/core/pipeline/memory-core.ts#L254-L264)
 
 实际宿主 Node 版本早期拒绝。
 
@@ -883,7 +913,7 @@ export async function bootstrapMemoryCoreFull(
 
 </details>
 
-**依据 2 · 源码核查**：[apps/memos-local-plugin/core/pipeline/memory-core.ts:257-262](https://github.com/MemTensor/MemOS/blob/3a16e5fe3048a209f722806f4123fa2e533588fd/apps/memos-local-plugin/core/pipeline/memory-core.ts#L257-L262)
+**依据 2 · 源码核查**：[apps/memos-local-plugin/core/pipeline/memory-core.ts:286-291](https://github.com/MemTensor/MemOS/blob/6c63b6eb8c0345c3075d00014899736b527d9073/apps/memos-local-plugin/core/pipeline/memory-core.ts#L286-L291)
 
 存储打开和迁移入口。
 
@@ -896,7 +926,7 @@ export async function bootstrapMemoryCoreFull(
     runMigrations(db);
 ```
 
-**依据 3 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/index.ts:44-45](https://github.com/MemTensor/MemOS/blob/3a16e5fe3048a209f722806f4123fa2e533588fd/apps/memos-local-plugin/adapters/deepseek-harness/index.ts#L44-L45)
+**依据 3 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/index.ts:44-45](https://github.com/MemTensor/MemOS/blob/6c63b6eb8c0345c3075d00014899736b527d9073/apps/memos-local-plugin/adapters/deepseek-harness/index.ts#L44-L45)
 
 宿主服务注入声明。
 
@@ -905,7 +935,7 @@ export const name = DEEPSEEK_HARNESS_PLUGIN;
 export const inject = ["systemPrompt", "tools", "llm"];
 ```
 
-**依据 4 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/index.ts:113-135](https://github.com/MemTensor/MemOS/blob/3a16e5fe3048a209f722806f4123fa2e533588fd/apps/memos-local-plugin/adapters/deepseek-harness/index.ts#L113-L135)
+**依据 4 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/index.ts:113-135](https://github.com/MemTensor/MemOS/blob/6c63b6eb8c0345c3075d00014899736b527d9073/apps/memos-local-plugin/adapters/deepseek-harness/index.ts#L113-L135)
 
 默认 home 与 host LLM fallback 条件。
 
@@ -940,7 +970,7 @@ export function configureDeepSeekHarnessHostLlm(
 
 </details>
 
-**依据 5 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/namespace.ts:4-16](https://github.com/MemTensor/MemOS/blob/3a16e5fe3048a209f722806f4123fa2e533588fd/apps/memos-local-plugin/adapters/deepseek-harness/namespace.ts#L4-L16)
+**依据 5 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/namespace.ts:4-16](https://github.com/MemTensor/MemOS/blob/6c63b6eb8c0345c3075d00014899736b527d9073/apps/memos-local-plugin/adapters/deepseek-harness/namespace.ts#L4-L16)
 
 命名空间用 profile、工作区、会话，不用预设作权限。
 
@@ -965,7 +995,7 @@ export function deepSeekHarnessNamespace(
 
 </details>
 
-**依据 6 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/host-llm.ts:80-105](https://github.com/MemTensor/MemOS/blob/3a16e5fe3048a209f722806f4123fa2e533588fd/apps/memos-local-plugin/adapters/deepseek-harness/host-llm.ts#L80-L105)
+**依据 6 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/host-llm.ts:80-105](https://github.com/MemTensor/MemOS/blob/6c63b6eb8c0345c3075d00014899736b527d9073/apps/memos-local-plugin/adapters/deepseek-harness/host-llm.ts#L80-L105)
 
 路由快照保存在 AsyncLocalStorage。
 
@@ -1003,7 +1033,7 @@ export class DeepSeekHarnessLlmRouteContext {
 
 </details>
 
-**依据 7 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/host-llm.ts:133-165](https://github.com/MemTensor/MemOS/blob/3a16e5fe3048a209f722806f4123fa2e533588fd/apps/memos-local-plugin/adapters/deepseek-harness/host-llm.ts#L133-L165)
+**依据 7 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/host-llm.ts:133-165](https://github.com/MemTensor/MemOS/blob/6c63b6eb8c0345c3075d00014899736b527d9073/apps/memos-local-plugin/adapters/deepseek-harness/host-llm.ts#L133-L165)
 
 真实辅助请求经宿主注册后的流执行。
 
@@ -1048,7 +1078,7 @@ export class DeepSeekHarnessLlmRouteContext {
 
 </details>
 
-**依据 8 · 源码核查**：[apps/memos-local-plugin/core/config/defaults.ts:35-45](https://github.com/MemTensor/MemOS/blob/3a16e5fe3048a209f722806f4123fa2e533588fd/apps/memos-local-plugin/core/config/defaults.ts#L35-L45)
+**依据 8 · 源码核查**：[apps/memos-local-plugin/core/config/defaults.ts:35-45](https://github.com/MemTensor/MemOS/blob/6c63b6eb8c0345c3075d00014899736b527d9073/apps/memos-local-plugin/core/config/defaults.ts#L35-L45)
 
 本地 embedding 默认配置未强制 offline。
 
@@ -1071,7 +1101,7 @@ export class DeepSeekHarnessLlmRouteContext {
 
 </details>
 
-**依据 9 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/index.ts:275-314](https://github.com/MemTensor/MemOS/blob/3a16e5fe3048a209f722806f4123fa2e533588fd/apps/memos-local-plugin/adapters/deepseek-harness/index.ts#L275-L314)
+**依据 9 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/index.ts:275-314](https://github.com/MemTensor/MemOS/blob/6c63b6eb8c0345c3075d00014899736b527d9073/apps/memos-local-plugin/adapters/deepseek-harness/index.ts#L275-L314)
 
 核心接线未提供 telemetry 实例，Viewer 限制 loopback。
 
@@ -1123,7 +1153,7 @@ export class DeepSeekHarnessLlmRouteContext {
 
 </details>
 
-**依据 10 · 源码核查**：[apps/memos-local-plugin/core/pipeline/memory-core.ts:554-561](https://github.com/MemTensor/MemOS/blob/3a16e5fe3048a209f722806f4123fa2e533588fd/apps/memos-local-plugin/core/pipeline/memory-core.ts#L554-L561)
+**依据 10 · 源码核查**：[apps/memos-local-plugin/core/pipeline/memory-core.ts:588-595](https://github.com/MemTensor/MemOS/blob/6c63b6eb8c0345c3075d00014899736b527d9073/apps/memos-local-plugin/core/pipeline/memory-core.ts#L588-L595)
 
 未传入遥测时核心收到 null。
 
@@ -1138,7 +1168,7 @@ export class DeepSeekHarnessLlmRouteContext {
         db.close();
 ```
 
-**依据 11 · 作者声明**：[apps/memos-local-plugin/adapters/deepseek-harness/README.md:582-597](https://github.com/MemTensor/MemOS/blob/3a16e5fe3048a209f722806f4123fa2e533588fd/apps/memos-local-plugin/adapters/deepseek-harness/README.md#L582-L597)
+**依据 11 · 作者声明**：[apps/memos-local-plugin/adapters/deepseek-harness/README.md:604-619](https://github.com/MemTensor/MemOS/blob/6c63b6eb8c0345c3075d00014899736b527d9073/apps/memos-local-plugin/adapters/deepseek-harness/README.md#L604-L619)
 
 作者区别模型、可选远端和宿主遥测。
 
@@ -1186,7 +1216,7 @@ export class DeepSeekHarnessLlmRouteContext {
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/index.ts:452-469](https://github.com/MemTensor/MemOS/blob/3a16e5fe3048a209f722806f4123fa2e533588fd/apps/memos-local-plugin/adapters/deepseek-harness/index.ts#L452-L469)
+**依据 1 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/index.ts:452-469](https://github.com/MemTensor/MemOS/blob/6c63b6eb8c0345c3075d00014899736b527d9073/apps/memos-local-plugin/adapters/deepseek-harness/index.ts#L452-L469)
 
 启动失败清理和是否继续宿主的分支。
 
@@ -1216,7 +1246,7 @@ export class DeepSeekHarnessLlmRouteContext {
 
 </details>
 
-**依据 2 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/index.ts:472-484](https://github.com/MemTensor/MemOS/blob/3a16e5fe3048a209f722806f4123fa2e533588fd/apps/memos-local-plugin/adapters/deepseek-harness/index.ts#L472-L484)
+**依据 2 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/index.ts:472-484](https://github.com/MemTensor/MemOS/blob/6c63b6eb8c0345c3075d00014899736b527d9073/apps/memos-local-plugin/adapters/deepseek-harness/index.ts#L472-L484)
 
 实际禁用路径注销挂钩、关闭 Viewer、等待 Bridge。
 
@@ -1241,7 +1271,7 @@ export class DeepSeekHarnessLlmRouteContext {
 
 </details>
 
-**依据 3 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts:393-424](https://github.com/MemTensor/MemOS/blob/3a16e5fe3048a209f722806f4123fa2e533588fd/apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts#L393-L424)
+**依据 3 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts:402-433](https://github.com/MemTensor/MemOS/blob/6c63b6eb8c0345c3075d00014899736b527d9073/apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts#L402-L433)
 
 等待本会话后台工作不等于删除已有记录。
 
@@ -1285,7 +1315,7 @@ export class DeepSeekHarnessLlmRouteContext {
 
 </details>
 
-**依据 4 · 作者声明**：[apps/memos-local-plugin/adapters/deepseek-harness/README.md:369-375](https://github.com/MemTensor/MemOS/blob/3a16e5fe3048a209f722806f4123fa2e533588fd/apps/memos-local-plugin/adapters/deepseek-harness/README.md#L369-L375)
+**依据 4 · 作者声明**：[apps/memos-local-plugin/adapters/deepseek-harness/README.md:391-397](https://github.com/MemTensor/MemOS/blob/6c63b6eb8c0345c3075d00014899736b527d9073/apps/memos-local-plugin/adapters/deepseek-harness/README.md#L391-L397)
 
 作者说明辅助请求计入实际 provider 用量。
 
@@ -1319,7 +1349,7 @@ Those auxiliary requests consume the selected provider's normal quota and can
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts:214-226](https://github.com/MemTensor/MemOS/blob/3a16e5fe3048a209f722806f4123fa2e533588fd/apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts#L214-L226)
+**依据 1 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts:223-235](https://github.com/MemTensor/MemOS/blob/6c63b6eb8c0345c3075d00014899736b527d9073/apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts#L223-L235)
 
 现有机制是单轮去重与截止。
 
@@ -1344,7 +1374,7 @@ Those auxiliary requests consume the selected provider's normal quota and can
 
 </details>
 
-**依据 2 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts:505-516](https://github.com/MemTensor/MemOS/blob/3a16e5fe3048a209f722806f4123fa2e533588fd/apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts#L505-L516)
+**依据 2 · 源码核查**：[apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts:514-525](https://github.com/MemTensor/MemOS/blob/6c63b6eb8c0345c3075d00014899736b527d9073/apps/memos-local-plugin/adapters/deepseek-harness/bridge.ts#L514-L525)
 
 已有会话队列没有前台可见的提交收据。
 
@@ -1368,7 +1398,7 @@ Those auxiliary requests consume the selected provider's normal quota and can
 
 </details>
 
-**依据 3 · 作者声明**：[apps/memos-local-plugin/adapters/deepseek-harness/README.md:69-85](https://github.com/MemTensor/MemOS/blob/3a16e5fe3048a209f722806f4123fa2e533588fd/apps/memos-local-plugin/adapters/deepseek-harness/README.md#L69-L85)
+**依据 3 · 作者声明**：[apps/memos-local-plugin/adapters/deepseek-harness/README.md:70-86](https://github.com/MemTensor/MemOS/blob/6c63b6eb8c0345c3075d00014899736b527d9073/apps/memos-local-plugin/adapters/deepseek-harness/README.md#L70-L86)
 
 下一轮读当前已提交状态，构成假设基线。
 

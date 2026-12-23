@@ -2,10 +2,10 @@
 
 [返回分类](../../views/categories/SOFTWARE-DELIVERY.md) · [返回首页](../../../README.md)
 
-源码版本：[6babea6](https://github.com/zhu1090093659/dsh-web/tree/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board)
+源码版本：[e7174d9](https://github.com/zhu1090093659/dsh-web/tree/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-task-board)
 
 <!-- BEGIN META -->
-[![GitHub ★ 10,839](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=10%2C839&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/zhu1090093659/dsh-web) [![npm 30d 66,588](https://img.shields.io/static/v1?label=npm+30d&message=66%2C588&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-client-ui-task-board) [![最新发布 2026-12-13](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-13&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-client-ui-task-board)
+[![GitHub ★ 10,876](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=10%2C876&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/zhu1090093659/dsh-web) [![npm 30d 67,931](https://img.shields.io/static/v1?label=npm+30d&message=67%2C931&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-client-ui-task-board) [![最新发布 2026-12-21](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-21&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@linxin666/dsh-client-ui-task-board)
 <!-- END META -->
 
 > **功能**：把消息转成任务卡，支持宿主保存、会话执行和定时调度。
@@ -117,7 +117,7 @@
 
 已核查本地运行与结算分支。来源提示效果及真实调度可靠性尚未验证。
 
-- 已检查：作者 README、包清单、源码路径 packages/dsh-task-board/package.json、packages/dsh-task-board/cordis.patch.yml、packages/dsh-task-board/src/index.ts、packages/dsh-task-board/src/client/index.ts、packages/dsh-task-board/src/client/user-message-action.tsx、packages/dsh-task-board/src/core/controller.ts、packages/dsh-task-board/src/host-ledger.ts、packages/dsh-task-board/src/host-service.ts、packages/dsh-task-board/src/host-runner.ts 及固定范围 inventory；组件：packages/dsh-task-board。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 packages/dsh-task-board/package.json、packages/dsh-task-board/cordis.patch.yml、packages/dsh-task-board/src/index.ts、packages/dsh-task-board/src/client/index.ts、packages/dsh-task-board/src/client/user-message-action.tsx、packages/dsh-task-board/src/core/controller.ts、packages/dsh-task-board/src/host-ledger.ts、packages/dsh-task-board/src/host-service.ts、packages/dsh-task-board/src/host-runner.ts、packages/dsh-task-board/src/core/subtask.ts 及固定范围 inventory；组件：packages/dsh-task-board。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
 - 边界：本地创建、执行、宿主计划与结果读取。未验证外部接管、全部子任务拓扑和长时间运行。
 - 下一步：比较人工验收与来源标注样例，记录误判、重跑及费用。
@@ -125,8 +125,8 @@
 **分析版本**
 
 - **仓库**：[zhu1090093659/dsh-web](https://github.com/zhu1090093659/dsh-web)
-- **版本号**：0.4.28（[固定提交 6babea6](https://github.com/zhu1090093659/dsh-web/tree/6babea6685462ca39c027301b76653606607f39e)）
-- **版本日期**：2026-12-17（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：0.4.33（[固定提交 e7174d9](https://github.com/zhu1090093659/dsh-web/tree/e7174d92105a0264ea4c9389a6d870cf7aa93b61)）
+- **版本日期**：2026-12-23（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -149,21 +149,21 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 3 | 503 | — | — | 28037 |
-| .ts | source | 60 | 13072 | 11458 | 567 | — |
-| .tsx | source | 22 | 5483 | 5114 | 102 | — |
-| .ts | test | 84 | 21819 | 17265 | 2090 | — |
-| .tsx | test | 34 | 8042 | 6289 | 710 | — |
+| .md | source | 3 | 505 | — | — | 28929 |
+| .ts | source | 60 | 13224 | 11605 | 571 | — |
+| .tsx | source | 22 | 5582 | 5210 | 104 | — |
+| .ts | test | 86 | 22249 | 17599 | 2141 | — |
+| .tsx | test | 34 | 8183 | 6377 | 736 | — |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 0](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=0&color=737b86&logo=github)](https://github.com/zhu1090093659/dsh-web/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 60](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=60&color=737b86&logo=github)](https://github.com/zhu1090093659/dsh-web/issues?q=is%3Aissue+created%3A2026-11-17T10%3A54%3A07.468Z..2026-12-17T10%3A54%3A07.468Z) [![近30天关闭 61](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=61&color=737b86&logo=github)](https://github.com/zhu1090093659/dsh-web/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-17T10%3A54%3A07.468Z..2026-12-17T10%3A54%3A07.468Z)
+[![Issue 未关闭 0](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=0&color=737b86&logo=github)](https://github.com/zhu1090093659/dsh-web/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 61](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=61&color=737b86&logo=github)](https://github.com/zhu1090093659/dsh-web/issues?q=is%3Aissue+created%3A2026-11-23T02%3A56%3A04.089Z..2026-12-23T02%3A56%3A04.089Z) [![近30天关闭 61](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=61&color=737b86&logo=github)](https://github.com/zhu1090093659/dsh-web/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-23T02%3A56%3A04.089Z..2026-12-23T02%3A56%3A04.089Z)
 
 
 
-统计日期：2026-12-17。
+统计日期：2026-12-23。
 
 <a id="detail-section-10"></a>
 
@@ -187,7 +187,7 @@
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[packages/dsh-task-board/package.json:23-40](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/package.json#L23-L40)
+**依据 1 · 源码核查**：[packages/dsh-task-board/package.json:23-40](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-task-board/package.json#L23-L40)
 
 声明双端依赖。
 
@@ -197,7 +197,7 @@
 ```text
   "dsh": {
     "engines": {
-      "dsh": ">=0.3.0-rc.3"
+      "dsh": ">=0.3.0-rc.4"
     },
     "bundle": {
       "patch": "./cordis.patch.yml"
@@ -217,7 +217,7 @@
 
 </details>
 
-**依据 2 · 源码核查**：[packages/dsh-task-board/cordis.patch.yml:10-12](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/cordis.patch.yml#L10-L12)
+**依据 2 · 源码核查**：[packages/dsh-task-board/cordis.patch.yml:10-12](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-task-board/cordis.patch.yml#L10-L12)
 
 实际挂载。
 
@@ -227,7 +227,7 @@
       name: '@linxin666/dsh-client-ui-task-board'
 ```
 
-**依据 3 · 源码核查**：[packages/dsh-task-board/src/index.ts:415-427](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/index.ts#L415-L427)
+**依据 3 · 源码核查**：[packages/dsh-task-board/src/index.ts:421-433](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-task-board/src/index.ts#L421-L433)
 
 宿主注册与释放路由。
 
@@ -252,7 +252,7 @@
 
 </details>
 
-**依据 4 · 源码核查**：[packages/dsh-task-board/src/client/index.ts:302-305](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/client/index.ts#L302-L305)
+**依据 4 · 源码核查**：[packages/dsh-task-board/src/client/index.ts:302-305](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-task-board/src/client/index.ts#L302-L305)
 
 注册消息动作。
 
@@ -263,7 +263,7 @@
         return workspaces.list.getSnapshot().items.find(item => item.path === cwd)?.workspaceId
 ```
 
-**依据 5 · 源码核查**：[packages/dsh-task-board/src/client/user-message-action.tsx:94-107](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/client/user-message-action.tsx#L94-L107)
+**依据 5 · 源码核查**：[packages/dsh-task-board/src/client/user-message-action.tsx:94-107](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-task-board/src/client/user-message-action.tsx#L94-L107)
 
 派生标题与正文。
 
@@ -289,7 +289,7 @@ export function draftFromUserMessage(text: string, workspaceId?: string): Compos
 
 </details>
 
-**依据 6 · 源码核查**：[packages/dsh-task-board/src/client/user-message-action.tsx:168-169](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/client/user-message-action.tsx#L168-L169)
+**依据 6 · 源码核查**：[packages/dsh-task-board/src/client/user-message-action.tsx:168-169](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-task-board/src/client/user-message-action.tsx#L168-L169)
 
 进入草稿。
 
@@ -298,7 +298,7 @@ export function draftFromUserMessage(text: string, workspaceId?: string): Compos
           controller.openNewTaskWithDraft(draftFromUserMessage(text, workspaceId))
 ```
 
-**依据 7 · 源码核查**：[packages/dsh-task-board/src/core/controller.ts:341-348](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/core/controller.ts#L341-L348)
+**依据 7 · 源码核查**：[packages/dsh-task-board/src/core/controller.ts:341-348](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-task-board/src/core/controller.ts#L341-L348)
 
 确认时区分本地与远端。
 
@@ -313,7 +313,7 @@ export function draftFromUserMessage(text: string, workspaceId?: string): Compos
       : undefined
 ```
 
-**依据 8 · 源码核查**：[packages/dsh-task-board/src/host-ledger.ts:916-926](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/host-ledger.ts#L916-L926)
+**依据 8 · 源码核查**：[packages/dsh-task-board/src/host-ledger.ts:916-926](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-task-board/src/host-ledger.ts#L916-L926)
 
 创建校验。
 
@@ -336,7 +336,7 @@ export function draftFromUserMessage(text: string, workspaceId?: string): Compos
 
 </details>
 
-**依据 9 · 源码核查**：[packages/dsh-task-board/src/host-ledger.ts:1098-1100](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/host-ledger.ts#L1098-L1100)
+**依据 9 · 源码核查**：[packages/dsh-task-board/src/host-ledger.ts:1098-1100](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-task-board/src/host-ledger.ts#L1098-L1100)
 
 返回状态前提交。
 
@@ -346,7 +346,7 @@ export function draftFromUserMessage(text: string, workspaceId?: string): Compos
     return { state: this.state(), ...(runs === undefined ? {} : { runs }) }
 ```
 
-**依据 10 · 源码核查**：[packages/dsh-task-board/src/host-ledger.ts:1496-1512](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/host-ledger.ts#L1496-L1512)
+**依据 10 · 源码核查**：[packages/dsh-task-board/src/host-ledger.ts:1496-1512](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-task-board/src/host-ledger.ts#L1496-L1512)
 
 锁检查与文件替换。
 
@@ -387,11 +387,11 @@ export function draftFromUserMessage(text: string, workspaceId?: string): Compos
 
 手动运行要经过支出检查和绑定确认检查，包含继承权限的情形。调度路径从非归档且已到时间的计划打开运行，交给调度分派。计划被发现和执行真正开始是两个阶段，排队期间宿主退出还可能取消未获得位置的任务。
 
-启动时宿主将执行与会话关联。复用既有会话要核对预设，新建时缺少解析后的工作区会在创建前拒绝。两者都要应用指定权限，没有命令分派器或没有确认时抛错。最终提示以排队方式发送。因此有会话号也可能只到命名或权限阶段。遇到失败应先检查已有会话及操作痕迹，避免直接重跑。
+启动时宿主将执行与会话关联。复用既有会话要核对预设，新建时缺少解析后的工作区会在创建前拒绝。两者都要应用指定权限，没有命令分派器或没有确认时抛错。最终提示以排队方式发送。因此有会话号也可能只到命名或权限阶段。遇到失败应先检查已有会话及操作痕迹，避免直接重跑。另需单独核对仍有未完成后代的父任务。宿主在此时解析分派预设，去掉首尾空白后若为空则使用默认值。只查看卡片所选预设可能误判实际执行者。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[packages/dsh-task-board/src/host-service.ts:395-398](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/host-service.ts#L395-L398)
+**依据 1 · 源码核查**：[packages/dsh-task-board/src/host-service.ts:431-434](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-task-board/src/host-service.ts#L431-L434)
 
 手动运行前置检查和分派。
 
@@ -402,7 +402,7 @@ export function draftFromUserMessage(text: string, workspaceId?: string): Compos
     if (result.runs !== undefined) this.dispatchRuns(result.runs)
 ```
 
-**依据 2 · 源码核查**：[packages/dsh-task-board/src/host-ledger.ts:1077-1091](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/host-ledger.ts#L1077-L1091)
+**依据 2 · 源码核查**：[packages/dsh-task-board/src/host-ledger.ts:1077-1091](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-task-board/src/host-ledger.ts#L1077-L1091)
 
 确认检查先于启动。
 
@@ -429,7 +429,7 @@ export function draftFromUserMessage(text: string, workspaceId?: string): Compos
 
 </details>
 
-**依据 3 · 源码核查**：[packages/dsh-task-board/src/host-ledger.ts:534-545](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/host-ledger.ts#L534-L545)
+**依据 3 · 源码核查**：[packages/dsh-task-board/src/host-ledger.ts:534-545](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-task-board/src/host-ledger.ts#L534-L545)
 
 挑选到期项。
 
@@ -453,7 +453,7 @@ export function draftFromUserMessage(text: string, workspaceId?: string): Compos
 
 </details>
 
-**依据 4 · 源码核查**：[packages/dsh-task-board/src/host-service.ts:778-790](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/host-service.ts#L778-L790)
+**依据 4 · 源码核查**：[packages/dsh-task-board/src/host-service.ts:814-826](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-task-board/src/host-service.ts#L814-L826)
 
 宿主打开定时运行。
 
@@ -478,7 +478,7 @@ export function draftFromUserMessage(text: string, workspaceId?: string): Compos
 
 </details>
 
-**依据 5 · 源码核查**：[packages/dsh-task-board/src/host-service.ts:457-464](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/host-service.ts#L457-L464)
+**依据 5 · 源码核查**：[packages/dsh-task-board/src/host-service.ts:493-500](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-task-board/src/host-service.ts#L493-L500)
 
 退出时处理排队任务。
 
@@ -493,7 +493,7 @@ export function draftFromUserMessage(text: string, workspaceId?: string): Compos
     }
 ```
 
-**依据 6 · 源码核查**：[packages/dsh-task-board/src/host-service.ts:518-534](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/host-service.ts#L518-L534)
+**依据 6 · 源码核查**：[packages/dsh-task-board/src/host-service.ts:554-570](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-task-board/src/host-service.ts#L554-L570)
 
 绑定执行和会话。
 
@@ -522,7 +522,7 @@ export function draftFromUserMessage(text: string, workspaceId?: string): Compos
 
 </details>
 
-**依据 7 · 源码核查**：[packages/dsh-task-board/src/host-runner.ts:319-345](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/host-runner.ts#L319-L345)
+**依据 7 · 源码核查**：[packages/dsh-task-board/src/host-runner.ts:322-348](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-task-board/src/host-runner.ts#L322-L348)
 
 预设复核与工作区限制。
 
@@ -561,7 +561,7 @@ export function draftFromUserMessage(text: string, workspaceId?: string): Compos
 
 </details>
 
-**依据 8 · 源码核查**：[packages/dsh-task-board/src/host-runner.ts:412-417](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/host-runner.ts#L412-L417)
+**依据 8 · 源码核查**：[packages/dsh-task-board/src/host-runner.ts:415-420](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-task-board/src/host-runner.ts#L415-L420)
 
 权限命令需要成功回应。
 
@@ -574,7 +574,7 @@ export function draftFromUserMessage(text: string, workspaceId?: string): Compos
     }
 ```
 
-**依据 9 · 源码核查**：[packages/dsh-task-board/src/host-runner.ts:465-471](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/host-runner.ts#L465-L471)
+**依据 9 · 源码核查**：[packages/dsh-task-board/src/host-runner.ts:468-474](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-task-board/src/host-runner.ts#L468-L474)
 
 提示入队。
 
@@ -586,6 +586,51 @@ export function draftFromUserMessage(text: string, workspaceId?: string): Compos
       content: [
         { type: 'text' as const, text: promptText(task, promptContext) },
         ...resolved.images,
+```
+
+**依据 10 · 源码核查**：[packages/dsh-task-board/src/host-service.ts:516-535](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-task-board/src/host-service.ts#L516-L535)
+
+检查后代并决定强制预设
+
+<details>
+<summary>查看原文（20行）</summary>
+
+```text
+      // forced under the dispatcher preset and told which cards to pick up. The
+      // force is applied here, per execution; the card's stored `mode` is
+      // never rewritten by it.
+      const forcedPreset = this.ledger.hasOutstandingDescendants(opened.task.id) ? resolveParentDispatchPreset(this.parentDispatchPreset()) : undefined
+      const descendants = forcedPreset === undefined ? [] : this.ledger.outstandingDescendants(opened.task.id)
+      const rework = opened.execution.rework
+      // A forced preset is not the card's own composition, so continuing a
+      // session composed from another preset would be refused anyway: mint a
+      // fresh one and run the tree the way this execution requires. A rework
+      // has no such freedom — its whole point is the conversation the reviewer
+      // read — so it fails instead of quietly opening a new one.
+      let reuseSessionId: string | undefined
+      if (rework === undefined) {
+        reuseSessionId = forcedPreset === undefined ? await this.reuseSessionFor(opened.task) : undefined
+      } else {
+        if (forcedPreset !== undefined) throw new Error(REWORK_SESSION_REASON)
+        reuseSessionId = await this.reworkSessionFor(opened.task)
+      }
+      // A cron-triggered run additionally states its own firing instant and
+      // rule zone, so a scheduled job can resolve "today" without guessing.
+```
+
+</details>
+
+**依据 11 · 源码核查**：[packages/dsh-task-board/src/core/subtask.ts:163-168](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-task-board/src/core/subtask.ts#L163-L168)
+
+空预设回退
+
+```text
+export const DEFAULT_PARENT_DISPATCH_PRESET = LIANGSHEN_PRESET_ID
+
+export function resolveParentDispatchPreset(preset: string | undefined): string {
+  const trimmed = preset?.trim() ?? ''
+  return trimmed === '' ? DEFAULT_PARENT_DISPATCH_PRESET : trimmed
+}
 ```
 
 <a id="research-q03"></a>
@@ -604,7 +649,7 @@ export function draftFromUserMessage(text: string, workspaceId?: string): Compos
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[packages/dsh-task-board/src/host-runner.ts:563-567](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/host-runner.ts#L563-L567)
+**依据 1 · 源码核查**：[packages/dsh-task-board/src/host-runner.ts:566-570](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-task-board/src/host-runner.ts#L566-L570)
 
 跟踪失败。
 
@@ -616,7 +661,7 @@ export function draftFromUserMessage(text: string, workspaceId?: string): Compos
     }
 ```
 
-**依据 2 · 源码核查**：[packages/dsh-task-board/src/host-runner.ts:594-597](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/host-runner.ts#L594-L597)
+**依据 2 · 源码核查**：[packages/dsh-task-board/src/host-runner.ts:597-600](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-task-board/src/host-runner.ts#L597-L600)
 
 分页失败。
 
@@ -627,7 +672,7 @@ export function draftFromUserMessage(text: string, workspaceId?: string): Compos
       }
 ```
 
-**依据 3 · 源码核查**：[packages/dsh-task-board/src/host-runner.ts:614-629](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/host-runner.ts#L614-L629)
+**依据 3 · 源码核查**：[packages/dsh-task-board/src/host-runner.ts:617-632](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-task-board/src/host-runner.ts#L617-L632)
 
 结束事件筛选与结果。
 
@@ -655,7 +700,7 @@ export function draftFromUserMessage(text: string, workspaceId?: string): Compos
 
 </details>
 
-**依据 4 · 源码核查**：[packages/dsh-task-board/src/host-service.ts:681-692](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/host-service.ts#L681-L692)
+**依据 4 · 源码核查**：[packages/dsh-task-board/src/host-service.ts:717-728](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-task-board/src/host-service.ts#L717-L728)
 
 待定分支与结算。
 
@@ -679,7 +724,7 @@ export function draftFromUserMessage(text: string, workspaceId?: string): Compos
 
 </details>
 
-**依据 5 · 源码核查**：[packages/dsh-task-board/src/host-service.ts:724-735](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/host-service.ts#L724-L735)
+**依据 5 · 源码核查**：[packages/dsh-task-board/src/host-service.ts:760-771](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-task-board/src/host-service.ts#L760-L771)
 
 连续不可读转失败。
 
@@ -703,7 +748,7 @@ export function draftFromUserMessage(text: string, workspaceId?: string): Compos
 
 </details>
 
-**依据 6 · 源码核查**：[packages/dsh-task-board/src/host-ledger.ts:838-848](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/host-ledger.ts#L838-L848)
+**依据 6 · 源码核查**：[packages/dsh-task-board/src/host-ledger.ts:838-848](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-task-board/src/host-ledger.ts#L838-L848)
 
 父运行派生记录。
 
@@ -726,7 +771,7 @@ export function draftFromUserMessage(text: string, workspaceId?: string): Compos
 
 </details>
 
-**依据 7 · 源码核查**：[packages/dsh-task-board/src/host-ledger.ts:983-989](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/host-ledger.ts#L983-L989)
+**依据 7 · 源码核查**：[packages/dsh-task-board/src/host-ledger.ts:983-989](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-task-board/src/host-ledger.ts#L983-L989)
 
 外部结果另有处理。
 
@@ -756,7 +801,7 @@ export function draftFromUserMessage(text: string, workspaceId?: string): Compos
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[packages/dsh-task-board/src/host-ledger.ts:838-848](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/host-ledger.ts#L838-L848)
+**依据 1 · 源码核查**：[packages/dsh-task-board/src/host-ledger.ts:838-848](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-task-board/src/host-ledger.ts#L838-L848)
 
 无独立会话的结果样例。
 
@@ -779,7 +824,7 @@ export function draftFromUserMessage(text: string, workspaceId?: string): Compos
 
 </details>
 
-**依据 2 · 源码核查**：[packages/dsh-task-board/src/host-service.ts:724-735](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/host-service.ts#L724-L735)
+**依据 2 · 源码核查**：[packages/dsh-task-board/src/host-service.ts:760-771](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-task-board/src/host-service.ts#L760-L771)
 
 无法判断也会落到失败。
 
@@ -803,7 +848,7 @@ export function draftFromUserMessage(text: string, workspaceId?: string): Compos
 
 </details>
 
-**依据 3 · 源码核查**：[packages/dsh-task-board/src/host-runner.ts:465-471](https://github.com/zhu1090093659/dsh-web/blob/6babea6685462ca39c027301b76653606607f39e/packages/dsh-task-board/src/host-runner.ts#L465-L471)
+**依据 3 · 源码核查**：[packages/dsh-task-board/src/host-runner.ts:468-474](https://github.com/zhu1090093659/dsh-web/blob/e7174d92105a0264ea4c9389a6d870cf7aa93b61/packages/dsh-task-board/src/host-runner.ts#L468-L474)
 
 运行包含实际模型提示。
 

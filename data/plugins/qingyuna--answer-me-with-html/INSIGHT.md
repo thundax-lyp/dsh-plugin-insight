@@ -2,10 +2,10 @@
 
 [返回分类](../../views/categories/CONTENT-CREATION.md) · [返回首页](../../../README.md)
 
-源码版本：[954545c](https://github.com/QingYunA/answer-me-with-html/tree/954545c7b6b8fefb18890be5bc8dfe65ce8882e6)
+源码版本：[2025df5](https://github.com/QingYunA/answer-me-with-html/tree/2025df59acca9ebf3eccb3cd3ccb73b9fac6157a)
 
 <!-- BEGIN META -->
-[![GitHub ★ 7,003](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=7%2C003&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/QingYunA/answer-me-with-html)
+[![GitHub ★ 7,073](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=7%2C073&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/QingYunA/answer-me-with-html)
 <!-- END META -->
 
 > **功能**：将 Markdown 讲解稿生成可交互的单页 HTML。
@@ -103,7 +103,7 @@
 
 ### 1.5 使用建议
 
-先试重叠范围和打印版。[Q03](#research-q03)
+用两段行号有重叠的示例对照交互版与打印版。分享前检查内嵌原稿和图片，复制回复后另请对方确认收到。停止试用时按保存位置清理可控副本。[Q02](#research-q02) [Q03](#research-q03)
 
 <a id="detail-section-7"></a>
 
@@ -113,7 +113,7 @@
 
 源码支持上述流程，实际效果和投入尚待验证。
 
-- 已检查：作者 README、包清单、源码路径 cordis.patch.yml、package.json、skills/answer-me-with-html/SKILL.md、src/steps.js、src/cli.js、src/render.js、src/page.js、src/images.js、src/runtime/reply.js、src/serve.js 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
+- 已检查：作者 README、包清单、源码路径 cordis.patch.yml、package.json、skills/answer-me-with-html/SKILL.md、src/steps.js、src/cli.js、index.js、src/render.js、src/page.js、src/images.js、src/runtime/reply.js、src/serve.js 及固定范围 inventory；组件：仓库根。抽读不冒充完整审计，来源和原文嵌入正式快照时保留。
 - 未执行：插件安装、目标代码与测试、真实宿主及模型任务。源码存在不等于运行通过。
 - 边界：仅对当前版本作静态分析。
 - 下一步：按正确定位的代码段记录总用时。
@@ -121,8 +121,8 @@
 **分析版本**
 
 - **仓库**：[QingYunA/answer-me-with-html](https://github.com/QingYunA/answer-me-with-html)
-- **版本号**：0.6.4（[固定提交 954545c](https://github.com/QingYunA/answer-me-with-html/tree/954545c7b6b8fefb18890be5bc8dfe65ce8882e6)）
-- **版本日期**：2026-12-15（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：0.6.5（[固定提交 2025df5](https://github.com/QingYunA/answer-me-with-html/tree/2025df59acca9ebf3eccb3cd3ccb73b9fac6157a)）
+- **版本日期**：2026-12-18（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -145,7 +145,7 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .md | source | 91 | 5253 | — | — | 80358 |
+| .md | source | 92 | 5386 | — | — | 82118 |
 | .mjs | source | 15 | 18086 | 17196 | 666 | — |
 | .js | source | 144 | 21176 | 17584 | 2354 | — |
 | .md | example | 10 | 613 | — | — | 3794 |
@@ -155,7 +155,7 @@
 
 **活跃度**
 
-Issue 活跃度数据暂未获取（查询日期：2026-12-17），可前往 [GitHub Issues](https://github.com/QingYunA/answer-me-with-html/issues) 查看。
+Issue 活跃度数据暂未获取（查询日期：2026-12-23），可前往 [GitHub Issues](https://github.com/QingYunA/answer-me-with-html/issues) 查看。
 
 <a id="detail-section-10"></a>
 
@@ -173,11 +173,11 @@ Issue 活跃度数据暂未获取（查询日期：2026-12-17），可前往 [Gi
 
 #### 完整回答
 
-讲解函数时，作者可让模型写短稿，由本地 CLI 形成单页。宿主从安装包解析专用技能目录，Node 下限为 20。行号标记按步骤范围反向匹配，重叠处归到最后一个匹配步骤。无脚本阅读另有编号清单。相比把截图和说明分开发，读者有对应位置可查，但需先消除歧义。
+讲解函数时，作者可让模型写短稿，由本地 CLI 形成单页。宿主从安装包解析专用技能目录，Node 下限为 20。行号标记按步骤范围反向匹配，重叠处归到最后一个匹配步骤。无脚本阅读另有编号清单。相比把截图和说明分开发，读者有对应位置可查，但需先消除歧义。包的 index.js 为空导出。配置关闭默认根并从已安装的包解析 skills 目录，实际加载依赖文件系统技能提供方和可调用 process.getBuiltinModule 的 Node 环境。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[cordis.patch.yml:13-19](https://github.com/QingYunA/answer-me-with-html/blob/954545c7b6b8fefb18890be5bc8dfe65ce8882e6/cordis.patch.yml#L13-L19)
+**依据 1 · 源码核查**：[cordis.patch.yml:13-19](https://github.com/QingYunA/answer-me-with-html/blob/2025df59acca9ebf3eccb3cd3ccb73b9fac6157a/cordis.patch.yml#L13-L19)
 
 专用源。
 
@@ -191,7 +191,7 @@ Issue 活跃度数据暂未获取（查询日期：2026-12-17），可前往 [Gi
         bundledSkillDir: !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('answer-me-with-html/package.json')), 'skills')
 ```
 
-**依据 2 · 源码核查**：[package.json:8-11](https://github.com/QingYunA/answer-me-with-html/blob/954545c7b6b8fefb18890be5bc8dfe65ce8882e6/package.json#L8-L11)
+**依据 2 · 源码核查**：[package.json:8-11](https://github.com/QingYunA/answer-me-with-html/blob/2025df59acca9ebf3eccb3cd3ccb73b9fac6157a/package.json#L8-L11)
 
 命令入口。
 
@@ -202,7 +202,7 @@ Issue 活跃度数据暂未获取（查询日期：2026-12-17），可前往 [Gi
   },
 ```
 
-**依据 3 · 源码核查**：[package.json:27-29](https://github.com/QingYunA/answer-me-with-html/blob/954545c7b6b8fefb18890be5bc8dfe65ce8882e6/package.json#L27-L29)
+**依据 3 · 源码核查**：[package.json:27-29](https://github.com/QingYunA/answer-me-with-html/blob/2025df59acca9ebf3eccb3cd3ccb73b9fac6157a/package.json#L27-L29)
 
 运行要求。
 
@@ -212,7 +212,7 @@ Issue 活跃度数据暂未获取（查询日期：2026-12-17），可前往 [Gi
   },
 ```
 
-**依据 4 · 源码核查**：[skills/answer-me-with-html/SKILL.md:5-9](https://github.com/QingYunA/answer-me-with-html/blob/954545c7b6b8fefb18890be5bc8dfe65ce8882e6/skills/answer-me-with-html/SKILL.md#L5-L9)
+**依据 4 · 源码核查**：[skills/answer-me-with-html/SKILL.md:5-9](https://github.com/QingYunA/answer-me-with-html/blob/2025df59acca9ebf3eccb3cd3ccb73b9fac6157a/skills/answer-me-with-html/SKILL.md#L5-L9)
 
 起草分工。
 
@@ -224,7 +224,7 @@ Issue 活跃度数据暂未获取（查询日期：2026-12-17），可前往 [Gi
   structure, state machine, lifecycle, history); any comparison, trade-off or decision with pros and
 ```
 
-**依据 5 · 源码核查**：[src/steps.js:105-121](https://github.com/QingYunA/answer-me-with-html/blob/954545c7b6b8fefb18890be5bc8dfe65ce8882e6/src/steps.js#L105-L121)
+**依据 5 · 源码核查**：[src/steps.js:105-121](https://github.com/QingYunA/answer-me-with-html/blob/2025df59acca9ebf3eccb3cd3ccb73b9fac6157a/src/steps.js#L105-L121)
 
 反向关联与清单。
 
@@ -253,7 +253,7 @@ export function stepsList(steps, ui) {
 
 </details>
 
-**依据 6 · 源码核查**：[src/cli.js:842-857](https://github.com/QingYunA/answer-me-with-html/blob/954545c7b6b8fefb18890be5bc8dfe65ce8882e6/src/cli.js#L842-L857)
+**依据 6 · 源码核查**：[src/cli.js:842-857](https://github.com/QingYunA/answer-me-with-html/blob/2025df59acca9ebf3eccb3cd3ccb73b9fac6157a/src/cli.js#L842-L857)
 
 页面写入。
 
@@ -281,6 +281,17 @@ export function stepsList(steps, ui) {
 
 </details>
 
+**依据 7 · 源码核查**：[index.js:1-4](https://github.com/QingYunA/answer-me-with-html/blob/2025df59acca9ebf3eccb3cd3ccb73b9fac6157a/index.js#L1-L4)
+
+根入口仅供安装器存在性检查
+
+```text
+// Package entry for installers that require one: dsh-plugin-hub 1.6.6 and older block a git install
+// whose package.json entry (index.js by default) is missing. DSH itself loads this package only through
+// dsh.bundle.patch (cordis.patch.yml), and the CLI is bin/am.js. Importing this module does nothing.
+export {};
+```
+
 <a id="research-q02"></a>
 
 <a id="detail-section-12"></a>
@@ -291,11 +302,11 @@ export function stepsList(steps, ui) {
 
 #### 完整回答
 
-页面可带回原稿，本地图也可能作为数据写入，分享前需读回全文确认范围。回复状态可在浏览器保存，服务模式另有服务端记录。复制成功只把回复送到剪贴板，还需人工转交。撤下页面不能确保已发出的副本或另存状态被一并清理。
+页面可带回原稿，本地图也可能作为数据写入，分享前需读回全文确认范围。回复状态可在浏览器保存，服务模式另有服务端记录。复制成功只把回复送到剪贴板，还需人工转交。撤下页面不能确保已发出的副本或另存状态被一并清理。服务端先写入临时文件再改名，写入失败仍会尝试移除临时文件。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/render.js:409-412](https://github.com/QingYunA/answer-me-with-html/blob/954545c7b6b8fefb18890be5bc8dfe65ce8882e6/src/render.js#L409-L412)
+**依据 1 · 源码核查**：[src/render.js:409-412](https://github.com/QingYunA/answer-me-with-html/blob/2025df59acca9ebf3eccb3cd3ccb73b9fac6157a/src/render.js#L409-L412)
 
 附加原稿。
 
@@ -306,7 +317,7 @@ ${lightboxShell(ui, body.includes('class="am-diagram'))}${sourceTag(source)}
 <script>${script}</script>
 ```
 
-**依据 2 · 源码核查**：[src/page.js:39-48](https://github.com/QingYunA/answer-me-with-html/blob/954545c7b6b8fefb18890be5bc8dfe65ce8882e6/src/page.js#L39-L48)
+**依据 2 · 源码核查**：[src/page.js:39-48](https://github.com/QingYunA/answer-me-with-html/blob/2025df59acca9ebf3eccb3cd3ccb73b9fac6157a/src/page.js#L39-L48)
 
 提取正文。
 
@@ -328,7 +339,7 @@ export function readPage(html) {
 
 </details>
 
-**依据 3 · 源码核查**：[src/images.js:96-99](https://github.com/QingYunA/answer-me-with-html/blob/954545c7b6b8fefb18890be5bc8dfe65ce8882e6/src/images.js#L96-L99)
+**依据 3 · 源码核查**：[src/images.js:96-99](https://github.com/QingYunA/answer-me-with-html/blob/2025df59acca9ebf3eccb3cd3ccb73b9fac6157a/src/images.js#L96-L99)
 
 图片编码。
 
@@ -339,7 +350,7 @@ export function readPage(html) {
   return `data:${type};base64,${buf.toString('base64')}`;
 ```
 
-**依据 4 · 源码核查**：[src/runtime/reply.js:67-82](https://github.com/QingYunA/answer-me-with-html/blob/954545c7b6b8fefb18890be5bc8dfe65ce8882e6/src/runtime/reply.js#L67-L82)
+**依据 4 · 源码核查**：[src/runtime/reply.js:67-82](https://github.com/QingYunA/answer-me-with-html/blob/2025df59acca9ebf3eccb3cd3ccb73b9fac6157a/src/runtime/reply.js#L67-L82)
 
 本地保存。
 
@@ -367,9 +378,12 @@ export function readPage(html) {
 
 </details>
 
-**依据 5 · 源码核查**：[src/serve.js:327-335](https://github.com/QingYunA/answer-me-with-html/blob/954545c7b6b8fefb18890be5bc8dfe65ce8882e6/src/serve.js#L327-L335)
+**依据 5 · 源码核查**：[src/serve.js:327-336](https://github.com/QingYunA/answer-me-with-html/blob/2025df59acca9ebf3eccb3cd3ccb73b9fac6157a/src/serve.js#L327-L336)
 
 服务端记录。
+
+<details>
+<summary>查看原文（10行）</summary>
 
 ```text
   const dir = join(home, STATE_DIR);
@@ -381,9 +395,12 @@ export function readPage(html) {
     renameSync(tmp, path);
   } finally {
     rmSync(tmp, { force: true });
+  }
 ```
 
-**依据 6 · 源码核查**：[src/runtime/reply.js:187-201](https://github.com/QingYunA/answer-me-with-html/blob/954545c7b6b8fefb18890be5bc8dfe65ce8882e6/src/runtime/reply.js#L187-L201)
+</details>
+
+**依据 6 · 源码核查**：[src/runtime/reply.js:187-201](https://github.com/QingYunA/answer-me-with-html/blob/2025df59acca9ebf3eccb3cd3ccb73b9fac6157a/src/runtime/reply.js#L187-L201)
 
 复制与降级。
 
@@ -424,7 +441,7 @@ export function readPage(html) {
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[src/steps.js:105-121](https://github.com/QingYunA/answer-me-with-html/blob/954545c7b6b8fefb18890be5bc8dfe65ce8882e6/src/steps.js#L105-L121)
+**依据 1 · 源码核查**：[src/steps.js:105-121](https://github.com/QingYunA/answer-me-with-html/blob/2025df59acca9ebf3eccb3cd3ccb73b9fac6157a/src/steps.js#L105-L121)
 
 重叠优先级和静态阅读。
 
@@ -453,7 +470,7 @@ export function stepsList(steps, ui) {
 
 </details>
 
-**依据 2 · 源码核查**：[src/runtime/reply.js:187-201](https://github.com/QingYunA/answer-me-with-html/blob/954545c7b6b8fefb18890be5bc8dfe65ce8882e6/src/runtime/reply.js#L187-L201)
+**依据 2 · 源码核查**：[src/runtime/reply.js:187-201](https://github.com/QingYunA/answer-me-with-html/blob/2025df59acca9ebf3eccb3cd3ccb73b9fac6157a/src/runtime/reply.js#L187-L201)
 
 回执出口。
 

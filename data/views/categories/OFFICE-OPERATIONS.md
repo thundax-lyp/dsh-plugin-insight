@@ -83,6 +83,7 @@
 | [Reactive Resume](#plugin-249995750-root) | 独立简历/求职文档应用，以认证MCP/API编辑用户文档、保留版本并生成PDF导出。 | [Q05](../../plugins/reactive-resume--reactive-resume/INSIGHT.md#research-q05)独立账户虚构数据/只读起步，版本+差异核后小写，PDF逐页验；不明退Web和本机已验文档。 |
 | [Recruiting Copilot](#plugin-1294614772-root) | 将招聘 Skill、平台浏览器观察和本地招聘看板接入 DSH。 | [Q03](../../plugins/viy1204--recruiting-copilot/INSIGHT.md#research-q03) 先用独立工作区。 |
 | [Smart Charts](#plugin-1339549394-root) | 在 DeepSeek Harness 中根据 CSV、Excel 或 JSON 生成互动 ECharts 图表。 | 用非敏感样表对照已知总值、绘图结果及逐项警告；有歧义回人工透视。 |
+| [Smart PPT Studio](#plugin-1456110084-smart-ppt-studio) | 在 DSH 网页设计台预览演示稿、选择模板并查看排版报告。 | 仅在本机可信工作区用两个同名不同目录的样稿试审，若提示和原报告不符就回到原文件逐页核对。 |
 | [SystemOne 决策插件](#plugin-1369398336-packages-dsh-decision) | 为 DeepSeek Harness 提供 SystemOne 兼容的结构化判断工具，支持分类、条件概率和量表评分。 | [Q04](../../plugins/ecnu--eduwork--packages-dsh-decision/INSIGHT.md#research-q04) 用获准的样例问三个明确问题，再让复核人核对证据和拒选。 |
 | [Tencent Meeting CLI](#plugin-1203725733-root) | 基于 OAuth2 的腾讯会议命令行工具，支持会议、录制、纪要、报告及事件操作。 | [Q04](../../plugins/tencentcloud--tencentmeeting-cli/INSIGHT.md#research-q04) 小范围只读核身份/分页/原文，写和上传须具体授权；状态不明停并回GUI。 |
 | [WeLink DSH 插件](#plugin-1184366339-plugins-dsh-welink) | 在 DSH 中按需查看授权 WeLink 会话的日期，并在获准时读取或搜索有限消息。 | 先用虚构聊天与假后端，区分日期与正文许可；无法验证后端拒绝或结果去向时保留手工复制。 |
@@ -1230,6 +1231,22 @@
 
 [查看完整分析](../../plugins/hherosoul--dsh-smart-charts/INSIGHT.md) · [返回表格](#category-index)
 
+<a id="plugin-1456110084-smart-ppt-studio"></a>
+
+## [Smart PPT Studio](../../plugins/hemu996--smart-ppt-designer--smart-ppt-studio/INSIGHT.md)
+
+[![GitHub ★ 64](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=64&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/hemu996/smart-ppt-designer)
+
+> **用途**：审稿人在多个演示稿之间切换时，需要确认屏幕上的问题属于手头这份稿件。
+
+> **亮点**：选稿后按路径筛掉其他稿件的报告，换稿时还会放弃旧请求，减少手工配对步骤。[Q02](../../plugins/hemu996--smart-ppt-designer--smart-ppt-studio/INSIGHT.md#research-q02)
+
+> **思考**：同路径覆盖稿件后，修改时间还能代表版本吗？保留时间戳会让过期提示漏报。[Q02](../../plugins/hemu996--smart-ppt-designer--smart-ppt-studio/INSIGHT.md#research-q02)
+
+> **建议**：可试验在检测时绑定稿件内容摘要，补上时间相同但内容已变的判别缺口。[Q03](../../plugins/hemu996--smart-ppt-designer--smart-ppt-studio/INSIGHT.md#research-q03)
+
+[查看完整分析](../../plugins/hemu996--smart-ppt-designer--smart-ppt-studio/INSIGHT.md) · [返回表格](#category-index)
+
 <a id="plugin-1369398336-packages-dsh-decision"></a>
 
 ## [SystemOne 决策插件](../../plugins/ecnu--eduwork--packages-dsh-decision/INSIGHT.md)
@@ -1394,4 +1411,4 @@
 
 ## 更新时间
 
-2026-12-22
+2026-12-23

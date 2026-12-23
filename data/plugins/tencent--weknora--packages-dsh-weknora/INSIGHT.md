@@ -2,10 +2,10 @@
 
 [返回分类](../../views/categories/RESEARCH-KNOWLEDGE.md) · [返回首页](../../../README.md)
 
-源码版本：[9934eb9](https://github.com/Tencent/WeKnora/tree/9934eb99935cae283c988a4abb340e0244b4f8a3/packages/dsh-weknora)
+源码版本：[291ca9f](https://github.com/Tencent/WeKnora/tree/291ca9f57b02317636063ce4cb7bcaf701b6af20/packages/dsh-weknora)
 
 <!-- BEGIN META -->
-[![GitHub ★ 39,627](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=39%2C627&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Tencent/WeKnora) [![npm 30d 6,921](https://img.shields.io/static/v1?label=npm+30d&message=6%2C921&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@wxg-prc-cpg/dsh-weknora) [![最新发布 2026-08-21](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-08-21&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@wxg-prc-cpg/dsh-weknora)
+[![GitHub ★ 39,851](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=39%2C851&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/Tencent/WeKnora) [![npm 30d 6,807](https://img.shields.io/static/v1?label=npm+30d&message=6%2C807&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@wxg-prc-cpg/dsh-weknora) [![最新发布 2026-08-21](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-08-21&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/@wxg-prc-cpg/dsh-weknora)
 <!-- END META -->
 
 > **功能**：在 DSH 检索 WeKnora 组织资料，按文档编号翻阅段落，也可请求带参考资料的问答。
@@ -123,8 +123,8 @@
 **分析版本**
 
 - **仓库**：[Tencent/WeKnora](https://github.com/Tencent/WeKnora)
-- **版本号**：0.1.0（[固定提交 9934eb9](https://github.com/Tencent/WeKnora/tree/9934eb99935cae283c988a4abb340e0244b4f8a3)）
-- **版本日期**：2026-12-17（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：0.1.0（[固定提交 291ca9f](https://github.com/Tencent/WeKnora/tree/291ca9f57b02317636063ce4cb7bcaf701b6af20)）
+- **版本日期**：2026-12-22（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -155,11 +155,11 @@
 
 **活跃度**
 
-[![Issue 未关闭 668](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=668&color=737b86&logo=github)](https://github.com/Tencent/WeKnora/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 256](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=256&color=737b86&logo=github)](https://github.com/Tencent/WeKnora/issues?q=is%3Aissue+created%3A2026-11-17T12%3A21%3A53.800Z..2026-12-17T12%3A21%3A53.800Z) [![近30天关闭 114](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=114&color=737b86&logo=github)](https://github.com/Tencent/WeKnora/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-17T12%3A21%3A53.800Z..2026-12-17T12%3A21%3A53.800Z)
+[![Issue 未关闭 695](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=695&color=737b86&logo=github)](https://github.com/Tencent/WeKnora/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 254](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=254&color=737b86&logo=github)](https://github.com/Tencent/WeKnora/issues?q=is%3Aissue+created%3A2026-11-23T02%3A56%3A04.089Z..2026-12-23T02%3A56%3A04.089Z) [![近30天关闭 112](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=112&color=737b86&logo=github)](https://github.com/Tencent/WeKnora/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-23T02%3A56%3A04.089Z..2026-12-23T02%3A56%3A04.089Z)
 
 
 
-统计日期：2026-12-17。
+统计日期：2026-12-23。
 
 <a id="detail-section-10"></a>
 
@@ -181,7 +181,7 @@ DSH 加载配置后按开关注册工具，使用指定的 WeKnora 服务和可�
 
 #### 证据与依据
 
-**依据 1 · 作者声明**：[packages/dsh-weknora/README.md:7-12](https://github.com/Tencent/WeKnora/blob/9934eb99935cae283c988a4abb340e0244b4f8a3/packages/dsh-weknora/README.md#L7-L12)
+**依据 1 · 作者声明**：[packages/dsh-weknora/README.md:7-12](https://github.com/Tencent/WeKnora/blob/291ca9f57b02317636063ce4cb7bcaf701b6af20/packages/dsh-weknora/README.md#L7-L12)
 
 作者定位为组织资料查询
 
@@ -194,7 +194,7 @@ dsh ships no retrieval, embedding or knowledge-base capability of its own — it
 workspace, and `web_search` reads the internet. This plugin fills that gap with your organization's documents.
 ```
 
-**依据 2 · 源码核查**：[packages/dsh-weknora/src/index.ts:28-36](https://github.com/Tencent/WeKnora/blob/9934eb99935cae283c988a4abb340e0244b4f8a3/packages/dsh-weknora/src/index.ts#L28-L36)
+**依据 2 · 源码核查**：[packages/dsh-weknora/src/index.ts:28-36](https://github.com/Tencent/WeKnora/blob/291ca9f57b02317636063ce4cb7bcaf701b6af20/packages/dsh-weknora/src/index.ts#L28-L36)
 
 按配置注册
 
@@ -210,7 +210,7 @@ export function apply(ctx: HarnessContext, config: unknown): void {
   ctx.logger?.info(`dsh-weknora: registered ${registered.join(', ')} against ${resolved.baseUrl}`)
 ```
 
-**依据 3 · 源码核查**：[packages/dsh-weknora/src/tools.ts:121-146](https://github.com/Tencent/WeKnora/blob/9934eb99935cae283c988a4abb340e0244b4f8a3/packages/dsh-weknora/src/tools.ts#L121-L146)
+**依据 3 · 源码核查**：[packages/dsh-weknora/src/tools.ts:121-146](https://github.com/Tencent/WeKnora/blob/291ca9f57b02317636063ce4cb7bcaf701b6af20/packages/dsh-weknora/src/tools.ts#L121-L146)
 
 按范围筛选标题
 
@@ -248,7 +248,7 @@ function projectNamedDocuments(
 
 </details>
 
-**依据 4 · 源码核查**：[packages/dsh-weknora/src/tools.ts:331-358](https://github.com/Tencent/WeKnora/blob/9934eb99935cae283c988a4abb340e0244b4f8a3/packages/dsh-weknora/src/tools.ts#L331-L358)
+**依据 4 · 源码核查**：[packages/dsh-weknora/src/tools.ts:331-358](https://github.com/Tencent/WeKnora/blob/291ca9f57b02317636063ce4cb7bcaf701b6af20/packages/dsh-weknora/src/tools.ts#L331-L358)
 
 并行检索与局部降级
 
@@ -302,7 +302,7 @@ function projectNamedDocuments(
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[packages/dsh-weknora/src/tools.ts:411-424](https://github.com/Tencent/WeKnora/blob/9934eb99935cae283c988a4abb340e0244b4f8a3/packages/dsh-weknora/src/tools.ts#L411-L424)
+**依据 1 · 源码核查**：[packages/dsh-weknora/src/tools.ts:411-424](https://github.com/Tencent/WeKnora/blob/291ca9f57b02317636063ce4cb7bcaf701b6af20/packages/dsh-weknora/src/tools.ts#L411-L424)
 
 分页提示及请求
 
@@ -328,7 +328,7 @@ function projectNamedDocuments(
 
 </details>
 
-**依据 2 · 源码核查**：[packages/dsh-weknora/src/tools.ts:428-448](https://github.com/Tencent/WeKnora/blob/9934eb99935cae283c988a4abb340e0244b4f8a3/packages/dsh-weknora/src/tools.ts#L428-L448)
+**依据 2 · 源码核查**：[packages/dsh-weknora/src/tools.ts:428-448](https://github.com/Tencent/WeKnora/blob/291ca9f57b02317636063ce4cb7bcaf701b6af20/packages/dsh-weknora/src/tools.ts#L428-L448)
 
 排序、裁剪和两个独立标志
 
@@ -371,16 +371,16 @@ function projectNamedDocuments(
 
 #### 完整回答
 
-普通问答先解析可查范围，指定 Agent 时允许沿用其配置。没有提供会话编号就会创建服务端会话，并以问题开头生成标题。网络搜索需显式传入 true。收到完整结束事件才交付拼接答案和参考资料，提前断流会抛错，但此前的会话可能已经建立。完成事件只能说明流结束，不能证明每条引文可靠。
+普通问答先解析可查范围，指定 Agent 时允许沿用其配置。没有提供会话编号就会创建服务端会话，并以问题开头生成标题。网络搜索需显式传入 true。收到完整结束事件才交付拼接答案和参考资料，提前断流会抛错，但此前的会话可能已经建立。完成事件只能说明流结束，不能证明每条引文可靠。参考条目还会按 maxResults 截取，单条内容受 maxChunkChars 限制。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[packages/dsh-weknora/src/tools.ts:524-540](https://github.com/Tencent/WeKnora/blob/9934eb99935cae283c988a4abb340e0244b4f8a3/packages/dsh-weknora/src/tools.ts#L524-L540)
+**依据 1 · 源码核查**：[packages/dsh-weknora/src/tools.ts:524-549](https://github.com/Tencent/WeKnora/blob/291ca9f57b02317636063ce4cb7bcaf701b6af20/packages/dsh-weknora/src/tools.ts#L524-L549)
 
 范围与新会话标题
 
 <details>
-<summary>查看原文（17行）</summary>
+<summary>查看原文（26行）</summary>
 
 ```text
         // KBSelectionMode, and ids sent here would override that as an explicit
@@ -400,11 +400,20 @@ function projectNamedDocuments(
         return {
           answer: streamed.answer.trim(),
           session_id: streamed.sessionId,
+          pipeline: agentId === undefined ? 'rag' : 'agent',
+          tool_calls: streamed.toolCalls,
+          references: streamed.references.slice(0, config.maxResults).map(reference => ({
+            knowledge_id: typeof reference.knowledge_id === 'string' ? reference.knowledge_id : '',
+            document: documentLabel(reference),
+            chunk_index: typeof reference.chunk_index === 'number' ? reference.chunk_index : -1,
+            content: clip(typeof reference.content === 'string' ? reference.content : '', config.maxChunkChars).text,
+          })),
+        }
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[packages/dsh-weknora/src/client.ts:261-271](https://github.com/Tencent/WeKnora/blob/9934eb99935cae283c988a4abb340e0244b4f8a3/packages/dsh-weknora/src/client.ts#L261-L271)
+**依据 2 · 源码核查**：[packages/dsh-weknora/src/client.ts:261-271](https://github.com/Tencent/WeKnora/blob/291ca9f57b02317636063ce4cb7bcaf701b6af20/packages/dsh-weknora/src/client.ts#L261-L271)
 
 会话请求
 
@@ -427,7 +436,7 @@ function projectNamedDocuments(
 
 </details>
 
-**依据 3 · 源码核查**：[packages/dsh-weknora/src/client.ts:423-432](https://github.com/Tencent/WeKnora/blob/9934eb99935cae283c988a4abb340e0244b4f8a3/packages/dsh-weknora/src/client.ts#L423-L432)
+**依据 3 · 源码核查**：[packages/dsh-weknora/src/client.ts:423-432](https://github.com/Tencent/WeKnora/blob/291ca9f57b02317636063ce4cb7bcaf701b6af20/packages/dsh-weknora/src/client.ts#L423-L432)
 
 缺少完成事件时报错
 
@@ -459,16 +468,16 @@ function projectNamedDocuments(
 
 #### 完整回答
 
-反复在 DSH 核对多份材料时，可先只启用检索和阅读，减少来回切换及主动问答的会话记录。仍需维护访问范围，检索会发往指定服务，逐页读取也增加请求与上下文。可将文档编号、页码、裁剪标志并排放在引文旁，与门户对照记录核对时间和漏引例外条款的次数。若漏引增加或耗时不降，仍用门户。
+反复在 DSH 核对多份材料时，可先只启用检索和阅读，减少来回切换及主动问答的会话记录。仍需维护访问范围，检索会发往指定服务，逐页读取也增加请求与上下文。可将文档编号、页码、裁剪标志并排放在引文旁，与门户对照记录核对时间和漏引例外条款的次数。若漏引增加或耗时不降，仍用门户。四个工具默认都开启。若要完全退出，应移除配置行，全部关掉会触发配置错误。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[packages/dsh-weknora/src/config.ts:167-188](https://github.com/Tencent/WeKnora/blob/9934eb99935cae283c988a4abb340e0244b4f8a3/packages/dsh-weknora/src/config.ts#L167-L188)
+**依据 1 · 源码核查**：[packages/dsh-weknora/src/config.ts:167-190](https://github.com/Tencent/WeKnora/blob/291ca9f57b02317636063ce4cb7bcaf701b6af20/packages/dsh-weknora/src/config.ts#L167-L190)
 
 范围、超时和工具开关
 
 <details>
-<summary>查看原文（22行）</summary>
+<summary>查看原文（24行）</summary>
 
 ```text
   const resolved: ResolvedConfig = {
@@ -493,11 +502,13 @@ function projectNamedDocuments(
 
   if (!Object.values(resolved.tools).some(Boolean)) {
     violations.push('at least one tool must stay enabled; remove the plugin row instead of disabling all of them')
+  }
+  if (violations.length > 0) throw new ConfigError(violations)
 ```
 
 </details>
 
-**依据 2 · 源码核查**：[packages/dsh-weknora/src/client.ts:123-141](https://github.com/Tencent/WeKnora/blob/9934eb99935cae283c988a4abb340e0244b4f8a3/packages/dsh-weknora/src/client.ts#L123-L141)
+**依据 2 · 源码核查**：[packages/dsh-weknora/src/client.ts:123-141](https://github.com/Tencent/WeKnora/blob/291ca9f57b02317636063ce4cb7bcaf701b6af20/packages/dsh-weknora/src/client.ts#L123-L141)
 
 服务请求配置
 
@@ -528,7 +539,7 @@ function projectNamedDocuments(
 
 </details>
 
-**依据 3 · 源码核查**：[packages/dsh-weknora/src/tools.ts:438-448](https://github.com/Tencent/WeKnora/blob/9934eb99935cae283c988a4abb340e0244b4f8a3/packages/dsh-weknora/src/tools.ts#L438-L448)
+**依据 3 · 源码核查**：[packages/dsh-weknora/src/tools.ts:438-448](https://github.com/Tencent/WeKnora/blob/291ca9f57b02317636063ce4cb7bcaf701b6af20/packages/dsh-weknora/src/tools.ts#L438-L448)
 
 可用于复核的字段
 

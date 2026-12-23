@@ -2,10 +2,10 @@
 
 [返回分类](../../views/categories/RESEARCH-KNOWLEDGE.md) · [返回首页](../../../README.md)
 
-源码版本：[1a49fec](https://github.com/DDDMUC/dsh-free-search/tree/1a49fec5a51ef5b516d85417d0187e72e1965c00)
+源码版本：[3c23ef8](https://github.com/DDDMUC/dsh-free-search/tree/3c23ef8b79243dd103c91a7338f7c48c4d7fe6c9)
 
 <!-- BEGIN META -->
-[![GitHub ★ 2,170](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=2%2C170&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/DDDMUC/dsh-free-search) [![npm 30d 172,540](https://img.shields.io/static/v1?label=npm+30d&message=172%2C540&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-free-search) [![最新发布 2026-12-14](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-14&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-free-search)
+[![GitHub ★ 2,393](https://img.shields.io/static/v1?label=GitHub+%E2%98%85&message=2%2C393&color=9a742f&logo=github&style=flat&labelColor=555555&logoColor=white)](https://github.com/DDDMUC/dsh-free-search) [![npm 30d 185,279](https://img.shields.io/static/v1?label=npm+30d&message=185%2C279&color=4f769b&logo=npm&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-free-search) [![最新发布 2026-12-20](https://img.shields.io/static/v1?label=%E6%9C%80%E6%96%B0%E5%8F%91%E5%B8%83&message=2026-12-20&color=557c63&style=flat&labelColor=555555&logoColor=white)](https://www.npmjs.com/package/dsh-free-search)
 <!-- END META -->
 
 > **功能**：在 DSH 内按来源检索网页，控制失败回退并汇总多源结果。
@@ -121,8 +121,8 @@
 **分析版本**
 
 - **仓库**：[DDDMUC/dsh-free-search](https://github.com/DDDMUC/dsh-free-search)
-- **版本号**：1.3.3（[固定提交 1a49fec](https://github.com/DDDMUC/dsh-free-search/tree/1a49fec5a51ef5b516d85417d0187e72e1965c00)）
-- **版本日期**：2026-12-17（固定提交日期，北京时间；不是包发布日期）
+- **版本号**：1.4.4（[固定提交 3c23ef8](https://github.com/DDDMUC/dsh-free-search/tree/3c23ef8b79243dd103c91a7338f7c48c4d7fe6c9)）
+- **版本日期**：2026-12-23（固定提交日期，北京时间；不是包发布日期）
 
 <a id="detail-section-8"></a>
 
@@ -145,19 +145,19 @@
 
 | 扩展名 | 范围 | 文件数 | 总行 | 代码行 | 注释行 | 字数 |
 |---|---|---:|---:|---:|---:|---:|
-| .js | source | 101 | 33746 | 28083 | 4409 | — |
-| .md | source | 37 | 2630 | — | — | 35988 |
-| .mjs | source | 176 | 24990 | 20793 | 2694 | — |
+| .js | source | 129 | 50226 | 42377 | 6179 | — |
+| .md | source | 41 | 2875 | — | — | 42632 |
+| .mjs | source | 192 | 27673 | 23185 | 2829 | — |
 
 </details>
 
 **活跃度**
 
-[![Issue 未关闭 5](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=5&color=737b86&logo=github)](https://github.com/DDDMUC/dsh-free-search/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 56](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=56&color=737b86&logo=github)](https://github.com/DDDMUC/dsh-free-search/issues?q=is%3Aissue+created%3A2026-11-17T12%3A21%3A53.800Z..2026-12-17T12%3A21%3A53.800Z) [![近30天关闭 59](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=59&color=737b86&logo=github)](https://github.com/DDDMUC/dsh-free-search/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-17T12%3A21%3A53.800Z..2026-12-17T12%3A21%3A53.800Z)
+[![Issue 未关闭 5](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=Issue+%E6%9C%AA%E5%85%B3%E9%97%AD&message=5&color=737b86&logo=github)](https://github.com/DDDMUC/dsh-free-search/issues?q=is%3Aissue+is%3Aopen) [![近30天新建 47](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E6%96%B0%E5%BB%BA&message=47&color=737b86&logo=github)](https://github.com/DDDMUC/dsh-free-search/issues?q=is%3Aissue+created%3A2026-11-23T02%3A56%3A04.089Z..2026-12-23T02%3A56%3A04.089Z) [![近30天关闭 52](https://img.shields.io/static/v1?style=flat&labelColor=555555&logoColor=white&label=%E8%BF%9130%E5%A4%A9%E5%85%B3%E9%97%AD&message=52&color=737b86&logo=github)](https://github.com/DDDMUC/dsh-free-search/issues?q=is%3Aissue+is%3Aclosed+closed%3A2026-11-23T02%3A56%3A04.089Z..2026-12-23T02%3A56%3A04.089Z)
 
 
 
-统计日期：2026-12-17。
+统计日期：2026-12-23。
 
 <a id="detail-section-10"></a>
 
@@ -179,7 +179,7 @@
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[cordis.patch.yml:28-33](https://github.com/DDDMUC/dsh-free-search/blob/1a49fec5a51ef5b516d85417d0187e72e1965c00/cordis.patch.yml#L28-L33)
+**依据 1 · 源码核查**：[cordis.patch.yml:28-33](https://github.com/DDDMUC/dsh-free-search/blob/3c23ef8b79243dd103c91a7338f7c48c4d7fe6c9/cordis.patch.yml#L28-L33)
 
 插入行。
 
@@ -192,7 +192,7 @@
         bingMarket: zh-CN
 ```
 
-**依据 2 · 源码核查**：[lib/index.js:3551-3551](https://github.com/DDDMUC/dsh-free-search/blob/1a49fec5a51ef5b516d85417d0187e72e1965c00/lib/index.js#L3551-L3551)
+**依据 2 · 源码核查**：[lib/index.js:3639-3639](https://github.com/DDDMUC/dsh-free-search/blob/3c23ef8b79243dd103c91a7338f7c48c4d7fe6c9/lib/index.js#L3639-L3639)
 
 检索注册。
 
@@ -200,7 +200,7 @@
   registerOnce(() => ctx.web.registerSearchProvider(provider), provider, "search provider");
 ```
 
-**依据 3 · 源码核查**：[lib/index.js:3595-3595](https://github.com/DDDMUC/dsh-free-search/blob/1a49fec5a51ef5b516d85417d0187e72e1965c00/lib/index.js#L3595-L3595)
+**依据 3 · 源码核查**：[lib/index.js:3683-3683](https://github.com/DDDMUC/dsh-free-search/blob/3c23ef8b79243dd103c91a7338f7c48c4d7fe6c9/lib/index.js#L3683-L3683)
 
 抓取注册。
 
@@ -208,7 +208,7 @@
   registerOnce(() => ctx.web.registerFetchProvider(fetchProvider), fetchProvider, "fetch provider");
 ```
 
-**依据 4 · 源码核查**：[lib/index.js:3251-3256](https://github.com/DDDMUC/dsh-free-search/blob/1a49fec5a51ef5b516d85417d0187e72e1965c00/lib/index.js#L3251-L3256)
+**依据 4 · 源码核查**：[lib/index.js:3329-3334](https://github.com/DDDMUC/dsh-free-search/blob/3c23ef8b79243dd103c91a7338f7c48c4d7fe6c9/lib/index.js#L3329-L3334)
 
 空结果。
 
@@ -221,7 +221,7 @@
           }
 ```
 
-**依据 5 · 源码核查**：[lib/index.js:3286-3298](https://github.com/DDDMUC/dsh-free-search/blob/1a49fec5a51ef5b516d85417d0187e72e1965c00/lib/index.js#L3286-L3298)
+**依据 5 · 源码核查**：[lib/index.js:3372-3384](https://github.com/DDDMUC/dsh-free-search/blob/3c23ef8b79243dd103c91a7338f7c48c4d7fe6c9/lib/index.js#L3372-L3384)
 
 停止条件。
 
@@ -256,36 +256,40 @@
 
 #### 完整回答
 
-多源路径单独记录每个引擎的结果，到达共同截止时间时给未完成者标超时，已有结果仍可用。竞速结束只代表应用停止等待，无法据此判定供应商是否继续处理。论文比对还会移除 arXiv 版本后缀，命中同一作品仍要到原文核实引用版次。
+多源路径单独记录每个引擎的结果，到达共同截止时间时给未完成者标超时，已有结果仍可用。竞速结束只代表应用停止等待，无法据此判定供应商是否继续处理。论文比对还会移除 arXiv 版本后缀，命中同一作品仍要到原文核实引用版次。并发查询只有获取到活动记录才写入面板的引擎起止信息。错误分支记错误，成功分支记录来源数量和访问模式，均不构成收费凭证。
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[lib/index.js:4017-4044](https://github.com/DDDMUC/dsh-free-search/blob/1a49fec5a51ef5b516d85417d0187e72e1965c00/lib/index.js#L4017-L4044)
+**依据 1 · 源码核查**：[lib/index.js:4144-4175](https://github.com/DDDMUC/dsh-free-search/blob/3c23ef8b79243dd103c91a7338f7c48c4d7fe6c9/lib/index.js#L4144-L4175)
 
 逐源记录与竞速。
 
 <details>
-<summary>查看原文（28行）</summary>
+<summary>查看原文（32行）</summary>
 
 ```text
     // 到点时**已返回的引擎照常入账**（部分结果优先），未返回的记为 timeout。
-    const multiDeadlineAt = Date.now() + SEARCH_BUDGET_MS;
+    const multiBudgetMs = effectiveSearchBudgetMs({
+      searchBudgetMs: cfgMulti.searchBudgetMs,
+      searchProfile: cfgMulti.searchProfile,
+    });
+    const multiDeadlineAt = Date.now() + multiBudgetMs;
     const outcomes = [];
     // #144：面板要看到每个引擎的起止，否则 multi 那条记录只剩「引擎 暂无」。
     const runEngine = async (engine) => {
       attemptedEngines.push(engine);
-      const act = activityCurrentRun();
-      if (act) activityEngineStart(act, engine);
+      const act = currentRun();
+      if (act) engineStart(act, engine);
       try {
         const res = await runEngineTest(engine, q, timeRange, limit);
         outcomes.push({ engine, res });
         if (act) {
-          if (res?.ok === false) activityEngineEnd(act, engine, { error: res.error, accessMode: accessModeOf(res) });
-          else activityEngineEnd(act, engine, { count: res?.sources?.length ?? 0, accessMode: accessModeOf(res) });
+          if (res?.ok === false) engineEnd(act, engine, { error: res.error, accessMode: accessModeOf(res) });
+          else engineEnd(act, engine, { count: res?.sources?.length ?? 0, accessMode: accessModeOf(res) });
         }
       } catch (error) {
         outcomes.push({ engine, res: { ok: false, error: error instanceof Error ? error.message : String(error) } });
-        if (act) activityEngineEnd(act, engine, { error });
+        if (act) engineEnd(act, engine, { error });
       }
     };
     await Promise.race([
@@ -300,7 +304,7 @@
 
 </details>
 
-**依据 2 · 源码核查**：[lib/domain_engines.js:312-324](https://github.com/DDDMUC/dsh-free-search/blob/1a49fec5a51ef5b516d85417d0187e72e1965c00/lib/domain_engines.js#L312-L324)
+**依据 2 · 源码核查**：[lib/domain_engines.js:312-324](https://github.com/DDDMUC/dsh-free-search/blob/3c23ef8b79243dd103c91a7338f7c48c4d7fe6c9/lib/domain_engines.js#L312-L324)
 
 剥离版本再核对。
 
@@ -339,7 +343,7 @@
 
 #### 证据与依据
 
-**依据 1 · 源码核查**：[cordis.patch.yml:7-8](https://github.com/DDDMUC/dsh-free-search/blob/1a49fec5a51ef5b516d85417d0187e72e1965c00/cordis.patch.yml#L7-L8)
+**依据 1 · 源码核查**：[cordis.patch.yml:7-8](https://github.com/DDDMUC/dsh-free-search/blob/3c23ef8b79243dd103c91a7338f7c48c4d7fe6c9/cordis.patch.yml#L7-L8)
 
 部分引擎有单次成本。
 
@@ -348,7 +352,7 @@
 #   (openai/gemini/claude are model-based and bill per search; they run only when selected explicitly)
 ```
 
-**依据 2 · 源码核查**：[lib/index.js:4037-4044](https://github.com/DDDMUC/dsh-free-search/blob/1a49fec5a51ef5b516d85417d0187e72e1965c00/lib/index.js#L4037-L4044)
+**依据 2 · 源码核查**：[lib/index.js:4168-4175](https://github.com/DDDMUC/dsh-free-search/blob/3c23ef8b79243dd103c91a7338f7c48c4d7fe6c9/lib/index.js#L4168-L4175)
 
 超时标志。
 
